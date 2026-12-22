@@ -15,9 +15,7 @@ var heavy_radius: float = 16.0  # heavy models (stalled importer LODs) switch cl
 var budget: int = 600           # [orbB] pieces shown/hidden per frame when the ring moves
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
 var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
-var _mound_mesh_res: ArrayMesh
-var _rubble: Array[StandardMaterial3D] = []
-var _cell_mounds: Dictionary = {}  # [orbB] cell -> Array of [MeshInstance3D, StaticBody3D, Vector4]
+var piles := TrashPileView.new()
 var _cell_props: Dictionary = {}   # [orbB] cell -> Node3D (its landmark)
 # [orbB] JunkLOD on the globe (planet/junk_lod.gd's scheme, for a growing piece set): per model a
 # NEAR MultiMesh (the flat game's junk mesh) and a FAR one (JunkLod.far_mesh), instances packed
@@ -59,6 +57,9 @@ var _vol0 := PackedFloat32Array()  # pid -> its volume when first drawn (0 = not
 var _worn := PackedFloat32Array()  # pid -> share of it taken, as drawn (0 = whole)
 var _jolts: Dictionary = {}        # pid -> seconds of the dip left
 var _sinks: Dictionary = {}        # pid -> seconds since swept (negative: waiting its turn)
+## Pieces rolling down a heap after one under them was taken: pid -> [where it lay, seconds, how long].
+const ROLL_S: float = 0.62
+var _rolls: Dictionary = {}
 
 ## [planet-looks] The planet's junk coat (PlanetLook.junk_coat: dust, frost, salt, rust): rgb and
 ## amount in alpha. Alpha 0 (Verdance) adds nothing; otherwise one overlay on every junk MultiMesh.
@@ -88,6 +89,12 @@ func setup(p_field: HexField) -> void:
 	quality = clampi(Settings.quality, 0, 3)
 	near_radius = JunkLod.NEAR_RADIUS[quality]
 	heavy_radius = JunkLod.HEAVY_RADIUS[quality]
+	if piles.get_parent() == null:
+		piles.name = "Piles"
+		add_child(piles)
+		piles.setup(sfield, quality)
+		if DevHooks.has("pile-shots"):
+			add_child(load("res://tools/pile_shots.gd").new())
 	if DevHooks.has("no-junk-lod"):
 		near_radius = 1e9
 		heavy_radius = 1e9
@@ -101,7 +108,7 @@ func _process(delta: float) -> void:
 		h = Hitch.t()
 		_build_far(_far_todo.pop_front())
 		Hitch.mark("junk far mesh", h)
-	if not _jolts.is_empty() or not _sinks.is_empty():
+	if not _jolts.is_empty() or not _sinks.is_empty() or not _rolls.is_empty():
 		_animate_pieces(delta)
 	_t -= delta
 	if _t <= 0.0:
@@ -251,6 +258,8 @@ func _xf(pid: int) -> Transform3D:
 		_street_lift[pid] = lift
 	if lift > 0.0:
 		xf.origin += xf.origin.normalized() * lift
+	if _rolls.has(pid):
+		xf = _rolling(xf, _rolls[pid])
 	var k: float = _draw_scale(pid)
 	return xf if k == 1.0 else _scaled_on_ground(xf, g, k, false)
 
@@ -281,7 +290,53 @@ func _scaled_on_ground(xf: Transform3D, g: int, k: float, top: bool) -> Transfor
 	return xf
 
 
+## Between where a piece lay and where it comes to rest: it tips over, turns and bounces once.
+func _rolling(to: Transform3D, roll: Array) -> Transform3D:
+	var from: Transform3D = roll[0]
+	var u: float = clampf(float(roll[1]) / float(roll[2]), 0.0, 1.0)
+	if u <= 0.0:
+		return from
+	var up: Vector3 = to.origin.normalized()
+	var way: Vector3 = to.origin - from.origin
+	var side: Vector3 = up.cross(way)
+	var hop: float = absf(sin(u * PI * 1.6)) * (1.0 - u) * 0.22
+	var basis := Basis(from.basis.get_rotation_quaternion().slerp(to.basis.get_rotation_quaternion(), u)).scaled_local(to.basis.get_scale())
+	if side.length_squared() > 0.0001:
+		basis = Basis(side.normalized(), (1.0 - u) * u * 4.0 * 1.2) * basis
+	return Transform3D(basis, from.origin + way * (u * u * (1.6 - 0.6 * u)) + up * hop)
+
+
+## A piece of a heap was taken: what rested on it comes loose, one piece after another.
+func _loosen(pid: int) -> void:
+	var heap: TrashPiles.Pile = sfield.pile_of(pid)
+	var cam: Camera3D = get_viewport().get_camera_3d() if heap != null and is_inside_tree() else null
+	if cam == null or Settings.reduced_motion or _where[pid] == 0:
+		return
+	var at: Vector3 = sfield.piece_pos[pid]
+	if cam.global_position.distance_to(at) > near_radius:
+		return
+	var old: Dictionary = {}
+	for p: int in sfield.pieces_in(heap.cell):
+		if sfield.pile_of(p) == heap and _where[p] != 0:
+			old[p] = _xf(p)
+	var n: int = 0
+	for p: int in sfield.loosen(pid, cam.global_position):
+		if old.has(p):
+			_rolls[p] = [old[p], -0.09 * n, ROLL_S]
+			n += 1
+	if n > 0:
+		Audio.pile(str(heap.spec()["sound"]), clampf(heap.shape.w / 3.0, 0.1, 1.0), at)
+
+
 func _animate_pieces(delta: float) -> void:
+	for pid: int in _rolls.keys():
+		var roll: Array = _rolls[pid]
+		roll[1] = float(roll[1]) + delta
+		if float(roll[1]) >= float(roll[2]) or _where[pid] == 0:
+			_rolls.erase(pid)
+			if _where[pid] != 0 and _rolls.size() < 3:
+				Vfx.burst("dust", sfield.piece_pos[pid], Color(0.5, 0.46, 0.38, 0.4), 0.3)
+		_set_xf(pid)
 	for pid: int in _jolts.keys():
 		var left: float = float(_jolts[pid]) - delta
 		if left <= 0.0 or _where[pid] == 0:
@@ -522,8 +577,8 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 			if _shown_cells.has(c):
 				continue
 			_shown_cells[c] = true
-			_ensure_extras(c)  # [orbB] heaps and wrecks of the near ring (made once, kept)
 			var band: int = _band_for(c, cam.global_position, 0) if cam else 2
+			_ensure_extras(c, band == 2)  # [orbB] heaps and wrecks of the near ring (made once, kept)
 			_band[c] = band
 			var lift := INF if _streets.has(c) else 0.0
 			# Count collected slots too. A partially swept street must keep
@@ -582,6 +637,7 @@ func update_bands(cam: Vector3) -> void:
 		if now == was:
 			continue
 		_band[c] = now
+		piles.set_near(c, now == 2)
 		flips += 1
 		for pid: int in sfield.pieces_in(c):
 			if _where[pid] != 0:
@@ -663,6 +719,8 @@ func _on_swept(_cell: int, pids: PackedInt32Array) -> void:
 
 
 func hide_piece(pid: int) -> void:
+	if pid < _where.size():
+		_loosen(pid)
 	_remove(pid)
 
 
@@ -703,7 +761,7 @@ func refresh_hex(id: int, _flipped_now: bool = false) -> void:
 		return
 	for pid: int in sfield.resettle(id):
 		_set_xf(pid)
-	_update_mounds(id)
+	piles.refresh(id)
 
 
 ## [v8fix] A cell lost heaps or its wreck (SphereField.clear_piles_near): its pieces were
@@ -713,7 +771,7 @@ func piles_changed(id: int) -> void:
 		return
 	for pid: int in sfield.pieces_in(id):
 		_reseat_piece(pid)
-	_update_mounds(id)
+	piles.refresh(id)
 	if _cell_props.has(id) and not sfield._cell_landmark.has(id):  # its wreck went too
 		var n: Node = _cell_props[id]
 		if is_instance_valid(n):
@@ -732,33 +790,8 @@ func _on_landmark_cleared(id: int) -> void:
 
 # --- [orbB] Heaps and landmarks --------------------------------------------------------------
 
-func _ensure_extras(c: int) -> void:
-	if not _cell_mounds.has(c):
-		var list: Array = []
-		for pile: Vector4 in sfield.hex_piles[c]:
-			if _mound_mesh_res == null:
-				_mound_mesh_res = FieldView._mound_mesh()
-				# Reuse the same maps. Different grades of broken masonry keep
-				# neighbouring heaps from repeating the exact same stones.
-				for tint: Color in [Color("938275"), Color("7d807c"), Color("976e53")]:
-					var grade := float(_rubble.size())
-					var rubble := AssetLib.pbr_material("rubble", 0.98 + 0.22 * grade, tint, true)
-					rubble.uv1_offset = Vector3(0.39, 0.66, 0.28) * grade
-					_rubble.append(rubble)
-				_mound_mesh_res.surface_set_material(0, _rubble[0])
-			var root := Node3D.new()
-			root.name = "Mound%d" % c
-			add_child(root)
-			root.global_transform = sfield.pile_transform(c, pile)
-			var mi := MeshInstance3D.new()
-			mi.mesh = _mound_mesh_res
-			mi.material_override = _rubble[hash([c, pile.x, pile.y]) % _rubble.size()]
-			mi.position = Vector3(0, -0.02, 0)
-			root.add_child(mi)
-			var body: StaticBody3D = MoundColliders.make(root, Vector4(0, 0, pile.z, pile.w))
-			list.append([mi, body, pile])
-		_cell_mounds[c] = list
-		_update_mounds(c)
+func _ensure_extras(c: int, near: bool) -> void:
+	piles.show_cell(c, near)
 	if not _cell_props.has(c) and sfield._cell_landmark.has(c):
 		_cell_props[c] = _build_landmark(sfield.landmarks[sfield._cell_landmark[c]])
 
@@ -768,34 +801,12 @@ func _ensure_extras(c: int) -> void:
 ## and per wreck, with a collider each (one tour of Verdance's bases: about 2,400 cells, 7,000 nodes,
 ## a second tour 3,000 more). _ensure_extras makes them again, as they stand, from the field.
 func _drop_extras(c: int) -> void:
-	for e: Array in _cell_mounds.get(c, []):
-		var mi: Node = e[0]
-		if is_instance_valid(mi) and mi.get_parent() != null:
-			mi.get_parent().queue_free()
-	_cell_mounds.erase(c)
+	piles.drop_cell(c)
 	if _cell_props.has(c):
 		var n: Node = _cell_props[c]
 		if is_instance_valid(n):
 			n.queue_free()
 		_cell_props.erase(c)
-
-
-func _update_mounds(id: int) -> void:
-	var list: Array = _cell_mounds.get(id, [])
-	if list.is_empty():
-		return
-	var left: float = 0.0 if sfield.hex_clean[id] == 1 else (0.3 + 0.7 * (1.0 - sfield.removed_fraction(id)))
-	var piles: Array = sfield.hex_piles[id]
-	for e: Array in list:
-		var mi: MeshInstance3D = e[0]
-		var pile: Vector4 = e[2]
-		if not piles.has(pile):  # [v8fix] cleared off an outpost's ground (SphereField.clear_piles_near)
-			mi.visible = false
-			MoundColliders.update(e[1], Vector3.ZERO, false)
-			continue
-		mi.visible = left > 0.0
-		mi.scale = Vector3(pile.z * 1.1, maxf(pile.w * left * 0.9, 0.001), pile.z * 1.1)
-		MoundColliders.update(e[1], mi.scale, mi.visible, 1.0 - sfield.removed_fraction(id))
 
 
 ## [orbE] Landmark triangle budget per quality preset (Low, Medium, High, Ultra).
@@ -832,10 +843,7 @@ func _build_landmark(lm: Dictionary) -> Node3D:
 
 
 func mound_count() -> int:
-	var n: int = 0
-	for c: int in _cell_mounds:
-		n += (_cell_mounds[c] as Array).size()
-	return n
+	return piles.count()
 
 
 func landmark_count() -> int:

@@ -302,6 +302,9 @@ void fragment() {
 	// reflects the full sky. Footprint shade masks it immediately under sacks.
 	float pool = max(puddle, 0.37 * wetness * smoothstep(0.59, 0.71, pn));
 	float sky = (0.68 * pool + 0.096 * damp) * (1.0 - contact) * (1.0 - 0.82 * seam) * (1.0 - moss);
+	// While the block still has junk, silt clouds its pools: a swept spot beside the dirt would
+	// otherwise shine like spilled paint. The full mirror comes back as the block gets clean.
+	sky *= 1.0 - 0.68 * smoothstep(0.04, 0.4, v_junk);
 	float mirror = smoothstep(0.035, 0.35, pool) * (1.0 - smoothstep(20.0, 38.0, length(VERTEX)));
 	if (mirror_roofs && mirror > 0.001 && sky > 0.002) {
 		// The town basis is orthonormal, including sites on the far side

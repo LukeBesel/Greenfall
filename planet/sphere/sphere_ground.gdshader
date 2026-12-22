@@ -478,6 +478,9 @@ void fragment() {
 	float silt = dirty * (1.0 - smoothstep(0.12, 0.4, wet)) * (1.0 - far_shell);
 	float puddle = smoothstep(0.575, 0.64, pn) * soak * level * (1.0 - far_shell);
 	puddle *= (1.0 - 0.74 * silt) * (1.0 - contact);
+	// While the cell still has junk, silt clouds its pools (as town_road.gdshader): a swept spot
+	// beside the dirt would otherwise shine like spilled paint. A clean cell mirrors in full.
+	float murk = smoothstep(0.04, 0.4, junk) * (1.0 - smoothstep(0.12, 0.4, wet)) * (1.0 - far_shell);
 	// [first-hour] A puddle mirrors our own sky (as the water does: the renderer's probe showed a grey
 	// smear on opengl3), warm toward a low sun; damp ground takes a faint sheen of it.
 	if (damp > 0.01 && far_shell < 0.5) {
@@ -488,7 +491,7 @@ void fragment() {
 		vec3 psd = sun_dir - up * dot(sun_dir, up);
 		float ptw = pow(max(dot(normalize(prh + vec3(1e-5)), normalize(psd + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
 		psky = mix(psky, sun_col * vec3(1.0, 0.84, 0.66), ptw * 0.55);
-		sheen += psky * pf * (1.0 - 0.32 * surface) * (puddle * 0.85 + damp * (1.0 - puddle) * 0.1) * mix(1.4, 1.0, sky_day);
+		sheen += psky * pf * (1.0 - 0.32 * surface) * (puddle * 0.85 * (1.0 - 0.78 * murk) + damp * (1.0 - puddle) * 0.1) * mix(1.4, 1.0, sky_day);
 	}
 	col *= mix(1.0, 0.66, wetness * (1.0 - green * 0.6) * (1.0 - water) * 0.6);  // the whole ground sits darker
 	col *= mix(1.0, 0.7, damp);
@@ -497,7 +500,7 @@ void fragment() {
 	col = mix(col, col * lod_color, lod_tint);
 	ALBEDO = col;
 	ROUGHNESS = mix(mix(mix(mix(0.78, 0.96, dirty), 0.6, water), 1.0, ow), 0.3, damp * (1.0 - ow) * (1.0 - dirty * 0.8));  // [a2] swept earth: its wet patches mirror the sky (art direction's ruling of 9 Dec: 0.25-0.35 in the wet mask); grime is matt
-	ROUGHNESS = mix(ROUGHNESS, 0.14 + 0.2 * silt + 0.19 * surface, puddle);
+	ROUGHNESS = mix(ROUGHNESS, 0.14 + max(0.2 * silt, 0.4 * murk) + 0.19 * surface, puddle);
 	ROUGHNESS = mix(ROUGHNESS, 0.5, film * (1.0 - ow) * 0.6);  // [water] the swash film
 	SPECULAR = mix(mix(mix(0.35, 0.4, water), 0.0, ow), 0.6, puddle);  // [v4world] open water: the sky is our own (wem)
 	// Low sun catches the puddles between the weeds. The plants themselves

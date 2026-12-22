@@ -33,7 +33,7 @@ const FLAT_DISTRICT_HEXES: float = 61.0  # a radius-4 flat district: landmark co
 const FLAT_HEX_VOL: float = 407.0
 const FLAT_LAKE_VOL: float = 75.0  # a flat lake hex: 70-110 floaters of ~0.8
 const FLAT_BITE_VOL: float = 1.22
-const PILE_EMBED := Vector2(0.55, 1.02)
+const PILE_EMBED := Vector2(0.86, 1.03)  # a heap's own pieces lie in its skin (TrashPileView fills the inside)
 const FLOATERS: Array = [["plastic", "plastic_bottle_gallon"], ["plastic", "bleach_bottle"], ["plastic", "trashbag"], ["plastic", "multi_cleaner_bottle"], ["rubber", "rubber_duck_toy"], ["rubber", "old_tyre"], ["rubber", "dirty_football"], ["glass", "wine_bottles_01"], ["paper", "cardboard_box_01"], ["plastic", "plastic_crate_01"]]
 const LYING_FLOATERS: Array = ["plastic_bottle_gallon", "bleach_bottle", "multi_cleaner_bottle", "old_tyre", "wine_bottles_01"]
 
@@ -76,6 +76,10 @@ var empty_cell: Callable
 var before_lay: Callable  # [v6qa] (cell) -> void: called before a land cell's pieces are laid (the hinterland decides its roads there)
 ## [v1yard] Cells with no big items (cell -> true): the start's cells, as the flat game's first hexes.
 var small_only: Dictionary = {}
+## Trash piles: every pile laid so far, a cell's piles by shape, and the pile of each piece in one.
+var all_piles: Array[TrashPiles.Pile] = []
+var _cell_piles: Dictionary = {}  # cell -> {Vector4 (hex_piles entry): Pile}
+var _piece_pile: Dictionary = {}  # pid -> Pile
 ## [o036] Cells round the start pad, past small_only, that hold nothing over Lift I (no tyres, TVs,
 ## fridges): "Lift I clears all junk within 80 m of the start pad" (StartArea.lift1_radius_m).
 var lift1_only: Dictionary = {}
@@ -282,14 +286,16 @@ func _mz_begin(cell: int) -> bool:
 	var count: int = int(round(DRAW_PIECES * density))  # [v1world]; [planet-looks] density 1 on Verdance
 	var ctr: Vector3 = grid.centers[cell]
 	var f: Basis = SphereGrid.frame(ctr)
-	var piles: Array = [] if cells.has_flag(cell, SphereCells.F_SITE) or (pile_block.is_valid() and bool(pile_block.call(cell))) else _clear_of(cell, _roll_piles(cell))  # [orbD] mounds wedged against kerbs and kit walls stalled Lumi; site cells keep loose junk only
-	hex_piles[cell] = piles
+	var heaps: Array[TrashPiles.Pile] = []
+	if not (pile_block.is_valid() and bool(pile_block.call(cell))):
+		heaps = _roll_piles(cell)
+	hex_piles[cell] = heaps.map(func(p: TrashPiles.Pile) -> Vector4: return p.shape)
 	var lm: Dictionary = landmarks[_cell_landmark[cell]] if _cell_landmark.has(cell) else {}
 	var lm_at: Vector2 = cell_local(cell, lm["pos"]) if not lm.is_empty() else Vector2.ZERO
 	var lm_clear: float = float(lm.get("clear", 2.2)) + 0.3
 	materialized[cell] = 0  # until its pieces are all laid (_mz_run), the cell counts as not made
 	_mz_cell = cell
-	_mz = {"rng": rng, "left": left, "count": count, "ctr": ctr, "f": f, "piles": piles, "lm": lm, "lm_at": lm_at, "lm_clear": lm_clear,
+	_mz = {"rng": rng, "left": left, "count": count, "ctr": ctr, "f": f, "piles": heaps, "lm": lm, "lm_at": lm_at, "lm_clear": lm_clear,
 		"vol_sum": 0.0, "k": 0, "out": out}
 	return true
 
@@ -304,7 +310,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 	var count: int = _mz["count"]
 	var ctr: Vector3 = _mz["ctr"]
 	var f: Basis = _mz["f"]
-	var piles: Array = _mz["piles"]
+	var heaps: Array[TrashPiles.Pile] = _mz["piles"]
+	var skirt: float = float(TrashPiles.data()["skirt_share"])
 	var lm: Dictionary = _mz["lm"]
 	var lm_at: Vector2 = _mz["lm_at"]
 	var lm_clear: float = _mz["lm_clear"]
@@ -323,12 +330,20 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		var a: float = rng.randf() * TAU
 		var lx: float = cos(a) * r
 		var lz: float = sin(a) * r
-		var in_pile: bool = not piles.is_empty() and rng.randf() < 0.6
-		if in_pile:  # on a heap: inside its footprint
-			var pile: Vector4 = piles[rng.randi() % piles.size()]
-			var rr: float = sqrt(rng.randf()) * pile.z
-			lx = pile.x + cos(a) * rr
-			lz = pile.y + sin(a) * rr
+		var ti: int = _pick_type(rng)
+		var heap: TrashPiles.Pile = null
+		if not heaps.is_empty():
+			var at_heap: int = TrashPiles.join(rng, heaps, Economy.junk_ids[ti])
+			var to: TrashPiles.Pile = heaps[at_heap if at_heap >= 0 else rng.randi() % heaps.size()]
+			if at_heap >= 0:  # in the heap's skin
+				heap = to
+				r = sqrt(rng.randf()) * to.shape.z * 0.94
+			elif rng.randf() < skirt:  # spilled round its foot, thinning out
+				r = to.shape.z * (0.85 + 0.9 * rng.randf() * rng.randf())
+			if heap != null or r < to.shape.z * 1.8:
+				lx = to.shape.x + cos(a) * r
+				lz = to.shape.y + sin(a) * r
+		var in_pile: bool = heap != null
 		if not lm.is_empty():  # pushed off the wreck, radially from it
 			var dv := Vector2(lx, lz) - lm_at
 			if dv.length() < lm_clear:
@@ -350,7 +365,7 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 			if bool(keep_out.call(d)):
 				continue
 			in_pile = false
-		var ti: int = _pick_type(rng)
+			heap = null
 		var models: Array = Economy.junk_types[Economy.junk_ids[ti]].get("models", [])
 		var mdl: Dictionary = _pick_model(rng, models) if not models.is_empty() else {}
 		if not biome_set.is_empty() and not mdl.is_empty():  # [planet-looks] the planet's own junk (own RNG: the main draws never shift)
@@ -374,9 +389,13 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 			b = Basis(b.x, PI * 0.5) * b
 		if in_pile:  # heaped junk leans every which way
 			b = Basis(b.z, rng.randf_range(-0.5, 0.5)) * b
+			b = Basis(lf.x * sin(a) - lf.z * cos(a), -0.55 * r / heap.shape.z) * b  # and with the slope
 		b = b.scaled(Vector3.ONE * sc)
 		var lift: float = float(_lifts(mid)[1 if lie else 0]) * sc - 0.02
 		var pid: int = _add_piece(cell, d, b, lift, ti, mid, 1 if lie else 0, vol, sc, rng.randf_range(PILE_EMBED.x, PILE_EMBED.y) if in_pile else 0.0)
+		if heap != null:
+			_piece_pile[pid] = heap
+			heap.total += 1
 		out.append(pid)
 		vol_sum += vol
 	hex_pieces[cell] = out
@@ -407,6 +426,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		out = lying
 	hex_left[cell] = FLAT_HEX_VOL * left
 	hex_total[cell] = FLAT_HEX_VOL
+	if left < 1.0:
+		resettle(cell)
 	materialized[cell] = 1
 	_mz_cell = -1
 	_mz = {}
@@ -691,6 +712,7 @@ func resettle(cell: int) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	if (hex_piles[cell] as Array).is_empty():
 		return out
+	_count_piles(cell)
 	for pid: int in pieces_in(cell):
 		if piece_alive[pid] == 1 and piece_embed[pid] > 0.0:
 			_seat(pid, piece_pos[pid].normalized())
@@ -703,12 +725,72 @@ func ground_height(id: int, pos: Vector3) -> float:
 	if id < 0 or hex_clean[id] == 1 or (hex_piles[id] as Array).is_empty():
 		return 0.0
 	var l: Vector2 = cell_local(id, pos)
+	var known: Dictionary = _cell_piles.get(id, {})
 	var h: float = 0.0
-	for pile: Vector4 in hex_piles[id]:
-		var dd: float = Vector2(l.x - pile.x, l.y - pile.y).length() / pile.z
-		if dd < 1.0:
-			h = maxf(h, pile.w * sqrt(1.0 - dd * dd))
-	return h * (0.3 + 0.7 * (1.0 - removed_fraction(id)))
+	for shape: Vector4 in hex_piles[id]:
+		if known.has(shape):
+			h = maxf(h, TrashPiles.height_at(known[shape], l))
+		else:  # a plain mound set by hand
+			var dd: float = Vector2(l.x - shape.x, l.y - shape.y).length() / shape.z
+			if dd < 1.0:
+				h = maxf(h, shape.w * sqrt(1.0 - dd * dd) * (0.3 + 0.7 * (1.0 - removed_fraction(id))))
+	return h
+
+
+## The heaps of a cell that still stand in hex_piles.
+func piles_of(cell: int) -> Array[TrashPiles.Pile]:
+	var out: Array[TrashPiles.Pile] = []
+	for shape: Vector4 in hex_piles[cell]:
+		var p: TrashPiles.Pile = (_cell_piles.get(cell, {}) as Dictionary).get(shape)
+		if p != null:
+			out.append(p)
+	return out
+
+
+func pile_of(pid: int) -> TrashPiles.Pile:
+	return _piece_pile.get(pid)
+
+
+func _count_piles(cell: int) -> void:
+	var n: Dictionary = {}
+	for pid: int in pieces_in(cell):
+		if piece_alive[pid] == 1 and _piece_pile.has(pid):
+			n[_piece_pile[pid]] = int(n.get(_piece_pile[pid], 0)) + 1
+	for p: TrashPiles.Pile in piles_of(cell):
+		p.left = 0.0 if hex_clean[cell] == 1 or p.total == 0 else float(n.get(p, 0)) / p.total
+
+
+## A piece was taken out of a heap: up to its size's "roll" pieces resting above it come loose and
+## roll down toward `to` (a world point). Returns their pids; piece_pos is where they end up.
+func loosen(taken: int, to: Vector3) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	var p: TrashPiles.Pile = _piece_pile.get(taken)
+	if p == null or p.left <= 0.0:
+		return out
+	var from: Vector3 = piece_pos[taken]
+	var up: Vector3 = from.normalized()
+	var mid: Vector3 = pile_transform(p.cell, p.shape).origin
+	var near: Array = []
+	for pid: int in pieces_in(p.cell):
+		if piece_alive[pid] == 0 or _piece_pile.get(pid) != p:
+			continue
+		var gap: Vector3 = piece_pos[pid] - from
+		if gap.dot(up) > 0.12 and gap.length() < 1.3:
+			near.append([gap.length(), pid])
+	near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+	for k: int in mini(int(p.size_spec()["roll"]), near.size()):
+		var pid: int = near[k][1]
+		var way: Vector3 = piece_pos[pid] - mid
+		way = (way - up * way.dot(up)).normalized() + (to - from - up * (to - from).dot(up)).normalized() * 0.6
+		var roll: float = 0.5 + 0.5 * fposmod(pid * 0.618, 1.0)
+		var d: Vector3 = into_cell(p.cell, (piece_pos[pid] + way.normalized() * roll).normalized())
+		if keep_out.is_valid() and bool(keep_out.call(d)):
+			continue
+		if cell_local(p.cell, d).distance_to(Vector2(p.shape.x, p.shape.y)) > p.shape.z * TrashPiles.radius_k(p.left):
+			piece_embed[pid] = 0.0  # rolled clear of the heap
+		_seat(pid, d)
+		out.append(pid)
+	return out
 
 
 ## A world point in a cell's own frame (x east, z south, metres along the ground from its centre).
@@ -781,16 +863,31 @@ func _clear_of(cell: int, piles: Array) -> Array:
 	return kept
 
 
-func _roll_piles(cell: int) -> Array:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, cell, 31])
-	var piles: Array = []
-	var roll: float = rng.randf()
-	var n: int = 0 if roll < 0.12 else (1 if roll < 0.6 else 2)  # [v1world] was 30% / 50% / 20%: heaps on most cells, as on the flat landfill
-	for k: int in n:
-		var pc := Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.35, 0.35)) * hex_size
-		piles.append(Vector4(pc.x, pc.y, rng.randf_range(1.7, 2.6), rng.randf_range(0.8, 1.5)))
-	return piles
+func _roll_piles(cell: int) -> Array[TrashPiles.Pile]:
+	var ctr: Vector3 = grid.centers[cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	var lm: Dictionary = landmarks[_cell_landmark[cell]] if _cell_landmark.has(cell) else {}
+	var lm_at: Vector2 = cell_local(cell, lm["pos"]) if not lm.is_empty() else Vector2.INF
+	var lm_clear: float = float(lm.get("clear", 2.2))
+	var free := func(at: Vector2, r: float) -> bool:
+		if at.distance_to(lm_at) < r + lm_clear:
+			return false
+		if _clear_hit((ctr + (f.x * at.x + f.z * at.y) / grid.radius_m).normalized(), r):
+			return false
+		if keep_out.is_valid():
+			for k: int in 17:
+				var q: Vector2 = at + (Vector2.ZERO if k == 0 else Vector2.from_angle(k * TAU / 8.0) * r * (1.0 if k > 8 else 0.55))
+				if bool(keep_out.call((ctr + (f.x * q.x + f.z * q.y) / grid.radius_m).normalized())):
+					return false
+		return true
+	var out: Array[TrashPiles.Pile] = TrashPiles.roll(cell, seed_value, hex_size * 0.86, small_only.has(cell), free)
+	var by_shape: Dictionary = {}
+	for p: TrashPiles.Pile in out:
+		p.id = all_piles.size()
+		all_piles.append(p)
+		by_shape[p.shape] = p
+	_cell_piles[cell] = by_shape
+	return out
 
 
 # --- [orbB] Parts ------------------------------------------------------------------------------
