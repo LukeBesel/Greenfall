@@ -870,13 +870,35 @@ func bind_text(ctl: Control, make: Callable) -> void:
 	apply.call()
 	input_device_changed.connect(on_dev)
 	changed.connect(apply)
-	_text_binds = _text_binds.filter(func(a: Array) -> bool: return not a.is_empty())  # [health]
+	_prune_text_binds()
 	_text_binds.append(cbs)
+	_text_refs.append(ref)
 
 
 ## [health] Bindings still alive at quit: their callables and arrays reference each other, so they
 ## are cleared here or they (and every script their lambdas came from) leak at exit.
 var _text_binds: Array[Array] = []
+## [O053] The control of each entry in _text_binds. A binding used to be let go only when its
+## lambda next ran (a settings or device change) and found its control gone: a player who never
+## switched devices kept every binding of every scene, 10 more per planet load (two listeners each).
+var _text_refs: Array[WeakRef] = []
+
+
+func _prune_text_binds() -> void:
+	for i: int in range(_text_binds.size() - 1, -1, -1):
+		var cbs: Array = _text_binds[i]
+		var gone: bool = cbs.is_empty() or i >= _text_refs.size() or _text_refs[i].get_ref() == null
+		if not gone:
+			continue
+		for cb: Variant in cbs:
+			if input_device_changed.is_connected(cb):
+				input_device_changed.disconnect(cb)
+			if changed.is_connected(cb):
+				changed.disconnect(cb)
+		cbs.clear()
+		_text_binds.remove_at(i)
+		if i < _text_refs.size():
+			_text_refs.remove_at(i)
 
 
 func _exit_tree() -> void:
@@ -888,6 +910,7 @@ func _exit_tree() -> void:
 				changed.disconnect(cb)
 		cbs.clear()
 	_text_binds.clear()
+	_text_refs.clear()
 
 
 ## Window mode, vsync and 3D render scale. No-op for the window parts when headless.

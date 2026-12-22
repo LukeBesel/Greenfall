@@ -36,6 +36,8 @@ static func board_job(board: Contracts, bench: bool, payout: String = "") -> Dic
 			continue
 		if payout == "parts":
 			continue  # Prefer a new block over starting a request for Parts.
+		if not Contracts.junk_left(board.world):
+			continue  # [O103] No junk left here: point to sales, not a request that cannot move.
 		var total := int(slot.get("n", 0))
 		if total <= 0:
 			continue

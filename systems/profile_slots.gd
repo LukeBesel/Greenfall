@@ -52,23 +52,27 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 
 ## The profile's own name, or "Profile N".
 static func display_name(prof: Dictionary, n: int) -> String:
-	var nm: String = str(prof.get("name", "")).strip_edges()
+	# Names already on disk (older builds, hand edits, cloud copies) get the same cleaning as typed ones.
+	var raw: Variant = prof.get("name", "")
+	var nm: String = clean_name(raw) if raw is String else ""
 	return nm if nm != "" else TranslationServer.translate("Profile %d") % n
 
 
-## A typed name made safe: trimmed, one line, at most NAME_MAX characters (pure).
-static func clean_name(s: String) -> String:
+## A typed name made safe: trimmed, one line, at most `max_len` characters (pure).
+static func clean_name(s: String, max_len: int = NAME_MAX) -> String:
 	var t := RegEx.create_from_string(r"[\p{Cc}\p{Zl}\p{Zp}]").sub(s, " ", true).strip_edges()
-	if t.length() <= NAME_MAX:
+	if t.length() <= max_len:
 		return t
 	# Never split an accented letter, flag pair or joined emoji at the limit.
 	var cluster := RegEx.create_from_string(r"\X")
 	var end := 0
-	while end < NAME_MAX:
+	while end < max_len:
 		var found := cluster.search(t, end)
-		if not found or found.get_end() > NAME_MAX:
+		if not found or found.get_end() > max_len:
 			break
 		end = found.get_end()
+	if end == 0:
+		end = max_len  # one oversized cluster (a letter with stacked marks): keep it visible
 	return t.left(end).strip_edges()
 
 
@@ -82,7 +86,7 @@ static func read_profile(n: int) -> Dictionary:
 		return CradleMode.profile
 	# Apply the same world selection as Continue before reading a parked
 	# world's money or play time. A missing profile must still look empty.
-	var saved := SaveManager.read_save(profile_file(n))
+	var saved := CradleMode.read_profile_copy(profile_file(n))  # [O012]
 	return CradleMode.from_dict(saved) if not saved.is_empty() else {}
 
 
@@ -109,15 +113,15 @@ static func summary(n: int) -> Dictionary:
 ## Renames profile n (written to its profile.save; it syncs to the cloud like any save).
 static func rename(n: int, new_name: String) -> bool:
 	var nm: String = clean_name(new_name)
-	if nm == "":
+	if nm == "" or profile_unreadable(n):
 		return false
 	if n == SaveManager.profile_slot:
 		CradleMode.profile["name"] = nm
 		if CradleMode.persist:
 			return CradleMode.save_profile()
 		return true
-	var d: Dictionary = SaveManager.read_save(profile_file(n))
-	if d.is_empty():
+	var d: Dictionary = CradleMode.read_profile_copy(profile_file(n))  # [O012]
+	if d.is_empty():  # no profile file at all (profile_unreadable above): a new, named profile
 		d = CradleMode.default_profile()
 	d["name"] = nm
 	d["saved_unix"] = Time.get_unix_time_from_system()
@@ -126,6 +130,18 @@ static func rename(n: int, new_name: String) -> bool:
 	if ok:
 		SteamService.on_saved(profile_file(n))
 	return ok
+
+
+## [O125] Profile n has profile files but none of them reads as a profile (torn, emptied
+## or wrong-typed main, .tmp and .bak). A rename then writes nothing: it used to write a
+## blank one-world profile over them and rotate the last copies away, so a later recovery
+## (by hand or by a tool) had nothing left to work from.
+static func profile_unreadable(n: int) -> bool:
+	var p := profile_file(n)
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+		if FileAccess.file_exists(p + ext):
+			return CradleMode.read_profile_copy(p).is_empty()
+	return false
 
 
 ## "2:05 h" style play time (pure).

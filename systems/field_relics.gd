@@ -6,11 +6,14 @@ extends Node3D
 const DISTANCES := [110.0, 285.0, 475.0, 650.0]
 const OFFSETS := [-14.0, 24.0, -30.0, 20.0]
 const MINT := Color("#74ffbd")
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 var orbit: SliceOrbit
 var registry: Interactables
 var trail: Array[Dictionary] = []
 var poll := 0.0
 var clock := 0.0
+## Keep-out version the placed relics were last fitted against (YardKeepOut.version).
+var _fit_ver := -1
 
 
 static func catalog() -> Array[Dictionary]:
@@ -50,7 +53,7 @@ static func reward(id: String) -> bool:
 	if not Codex.unlock("relics:" + id):
 		return false
 	if id == "fare":
-		GameState.add_all({"parts": 30})
+		Settlement.pay_parts_once("relic:fare", 30.0)  # [x018] the Codex key is world state
 	return true
 
 
@@ -87,6 +90,20 @@ func _place(e: Dictionary) -> void:
 	registry.register(node, 3.0, prompt, _recover.bind(e), func() -> bool: return node.visible)
 
 
+## Footprints can register after a relic was placed (a town or hinterland hex that finishes
+## building with Lumi already near). Move placed relics out again, as Shards does.
+func refit() -> void:
+	var t := TargetReach.for_world(orbit.w)
+	var ver: int = t.keep_out.version if t and t.keep_out else 0
+	if ver == _fit_ver:
+		return
+	_fit_ver = ver
+	for e: Dictionary in trail:
+		if e.has("node") and is_instance_valid(e.node):
+			var pos := TargetReach.beacon_point(orbit.w, e.pos)
+			(e.node as Node3D).global_transform = Transform3D(SphereGrid.frame(pos), pos)
+
+
 func _recover(e: Dictionary) -> void:
 	if not trail.has(e):
 		return
@@ -96,13 +113,26 @@ func _recover(e: Dictionary) -> void:
 	n.queue_free()
 	if reward(e.info.id):
 		Treasures._sfx("find", 1.0, -6.0, "servo", 1.3, -12.0)
-		var lines := [
-			tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
-			tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
-			tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
-			tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
-		EventBus.toast.emit(lines[e.i], "story")
+		EventBus.toast.emit(recovery_line(e.i), "story")
 	set_process(not trail.is_empty())
+
+
+## The reward line for relic `i`. Finds work in any order, so the pointer
+## names the next relic only while it is still out there, otherwise the
+## first one left (by its own hint), otherwise nothing.
+func recovery_line(i: int) -> String:
+	var lines := [
+		tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
+		tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
+		tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
+		tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
+	if i >= 2 or not Codex.is_unlocked("relics:" + str(catalog()[i + 1].id)):
+		return lines[i]
+	var line := tr("Juno fitted the lenses! +40 m of signal.") if i == 0 else tr("+30 Parts!")
+	for d: Dictionary in catalog():
+		if not Codex.is_unlocked("relics:" + str(d.id)):
+			return line + " " + str(d.hint)
+	return line
 
 
 func _process(delta: float) -> void:
@@ -114,6 +144,7 @@ func _process(delta: float) -> void:
 	var player := orbit.w.get("patch") as Node3D
 	if not player or not orbit.cam or orbit.cam.view != "follow" or orbit.w.get("building"):
 		return
+	refit()
 	for e: Dictionary in trail:
 		var distance := player.global_position.distance_to(e.pos)
 		if distance < 80 and not e.has("node"):

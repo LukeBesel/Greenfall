@@ -99,7 +99,10 @@ func recycle(cube: JunkCube) -> Dictionary:
 	var y: float = Stations.yield_mult()
 	var fill: float = clampf(float(cube.info.get("fill", 1.0)), 0.25, 1.2)
 	var vol: float = float(cube.info.get("volume", fill * 12.0))
-	var parts: float = maxf(1.0, round(float(d.get("parts_per_bale", 10.0)) * (0.5 + fill) * y))
+	# The flat share scales with the junk inside (a full 12-unit bale is unchanged), so pressing
+	# the same junk into many small bales cannot multiply the Parts.
+	var share: float = clampf(vol / float(d.get("full_bale_volume", 12.0)), 0.0, 1.0)
+	var parts: float = maxf(1.0, round(float(d.get("parts_per_bale", 10.0)) * (0.5 + fill) * share * y))
 	var cubes: BigNum = cube.value.mul_f(float(d.get("cube_mult", 0.25)))
 	if _hub_data.is_empty():
 		_hub_data = Economy.read_json("res://data/hub.json")
@@ -166,7 +169,7 @@ func _physics_process(delta: float) -> void:
 	var target_spin: float = 9.0 if _cur else 1.2
 	_drum_spin = lerpf(_drum_spin, target_spin, clampf(delta * 3.0, 0.0, 1.0))
 	for i: int in _drums.size():
-		_drums[i].rotation.x += delta * _drum_spin * (1.0 if i == 0 else -1.0)
+		_drums[i].rotation.x = wrapf(_drums[i].rotation.x + delta * _drum_spin * (1.0 if i == 0 else -1.0), -PI, PI)  # [O060]
 	_glow = lerpf(_glow, 1.0 if _cur else 0.25, clampf(delta * (1.5 if _cur else 0.4), 0.0, 1.0))
 	var flicker: float = 0.85 + 0.15 * sin(_clock * 17.0) * sin(_clock * 5.3)
 	if _glow_mat:

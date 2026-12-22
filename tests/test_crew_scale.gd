@@ -296,6 +296,7 @@ func test_empty_yard_rechecks_the_cells_without_rebuilding_the_search() -> void:
 	var first := grid.neighbors(AWAY)[0]
 	var second := grid.neighbors(AWAY)[1]
 	for role: String in ["clean", "skim"]:
+		crew._inside.clear()  # a cold search: the yard disc is cached across searches
 		grid.distances = 0
 		assert_eq(crew.claim_dirty(AWAY, AWAY, -1, role), -1)
 		assert_gt(grid.distances, 100)

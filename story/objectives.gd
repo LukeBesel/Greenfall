@@ -524,8 +524,20 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
 		for k: int in Homeward.planets().size():
 			if not Homeward.restored(k):
 				var here := Homeward.current_planet()
-				if not local_done or here < 0 or not StoryArc.full():
+				if not local_done or here < 0:
 					return {}
+				if not StoryArc.full():
+					# Away crews can open a gate while Lumi is elsewhere. Once this world
+					# is finished, send her to collect that gift.
+					# [O237] Also once nothing is left to clean here (at the tool cap): a gift
+					# whose gate a later threshold raised still needs a visit to that world.
+					var spent := Homeward.restored(here) or Homeward.stored_pct(here) >= Homeward.cap_for(here) - Homeward.SHARE_EPS
+					var owed := StoryArc.owed_gift(here) if here > 0 and spent else -1
+					if owed < 0:
+						return {}
+					return {"id": "home_restore", "type": "ending", "_ending": true, "_home_route": true,
+						"text": TranslationServer.translate("Fly to %s") % Homeward.planet_name(owed),
+						"desc": StoryArc.gives_text(owed)}
 				# The local story can end at 15%. A return visit still
 				# needs a land target until the planet is finished.
 				var work := {"id": "home_restore", "_home_route": true}
@@ -717,6 +729,10 @@ func current() -> Dictionary:
 		var fd: Dictionary = _far_step(chain[step])
 		if not fd.is_empty():  # [v13goals] at the far base: the card says what to do there now
 			return _far_card((chain[step] as Dictionary).duplicate(), fd)
+		if _survey_route.finishes_planet(chain[step]):  # O037: the last cells can lie past the 14-ring beam
+			var whole := _survey_route.task((chain[step] as Dictionary).duplicate(), world)
+			if int(whole.get("_survey_cell", -1)) >= 0 or whole.has("_survey_stop"):
+				return whole
 		return _travel_step(chain[step])
 	var gi: int = _goal_index()
 	if gi < 0:
@@ -1606,7 +1622,11 @@ func _far_step(def: Dictionary) -> Dictionary:
 		return {}
 	if _other_base(def, os_):
 		var target := plan_site(int(sid.get_slice("_", 2)))
-		return {"text": tr("Back to %s") % HubPlan.hub_name(hp.planet, target)}
+		var town := HubPlan.hub_name(hp.planet, target)
+		# The beam can lead to the parked rocket instead. Say so.
+		if _back_point(def, os_) != os_.sm.pad_xf(target).origin:
+			return {"text": tr("Next stop, %s. Pick it at the rocket.") % town}
+		return {"text": tr("Back to %s") % town}
 	if hp.site <= 0 or HubPlan.woken(hp.site):
 		return {}
 	var st: Dictionary = hp.current_step(hp.site)
@@ -2398,7 +2418,9 @@ func _update_focus() -> void:
 const BENCH_STATS: Array[String] = ["upgrades_bought", "robots_built", "research_done", "builder_full_custom", "builder_parts_fitted",
 	"decor_placed", "decor_kinds", "decor_charm_best", "greenhouses_built", "water_tanks", "heaters_placed", "drive_tier", "robots_retired", "radio_plays"]
 ## [v9d] Goal stats done at a yard build: the beam stands on it (they pointed at the bench before).
-const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "nursery", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
+## [O075] A robot retires from the Locker's builder (its Retire button), once the nursery stands
+## (Nursery.retire_block_reason): the nursery itself has no E, and the beam on it led nowhere.
+const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "locker", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
 const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps"]
 const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made", "perfect_cubes", "hexes_restored", "hexes_thawed",
 	"plants_planted", "plants_bloomed", "garden_stipend", "eggs_found", "cats_petted"]
@@ -2408,7 +2430,7 @@ const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made",
 ## card's why line says how.
 ## [beam] "Robots press N bales": the robots do it wherever they work; the beam stood on the scale.
 const NO_PLACE_STATS: Array[String] = ["robot_bales", "cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
-	"decor_charm_best", "heirloom_levels"]
+	"decor_charm_best", "heirloom_levels", "ark_bridge_opened", "worlds_seeded"]  # [o071] menu actions (Pause > Ark Bridge): a dirty hex can't advance them
 
 
 ## Mixed blocks across the Wend contain fridges. Offer Lift II while Lumi
@@ -2590,7 +2612,9 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "bench", "row": ["patch", key]}
 		"robot":
 			if def.get("id") == "tw_dredger" and bench_short(def):
-				out = {"to": "bench" if BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "bot_bay"]}
+				# A new planet has no tower yet: the Bay's first blocker is bought at the bench too.
+				var no_tower := SignalTower.tier() < 1
+				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "signal_tower" if no_tower else "bot_bay"]}
 			else:
 				out = {"to": "bench", "row": ["bots", "build_dredger" if def.get("id") == "tw_dredger" else ""]}
 		"tier":
@@ -2631,7 +2655,7 @@ func step_target(def: Dictionary) -> Dictionary:
 				out["to"] = "bin" if p and not p.compartment.is_empty() else "hex"
 			elif key in GROW_STATS:  # [v9d]
 				out = _grow_target(HexLevels.MAX_LEVEL)
-			elif key in YARD_STATS and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
+			elif key in YARD_STATS and (key != "robots_retired" or YardBuilds.built("nursery")) and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
 				out = {"to": "place", "pos": _yard_point(str(YARD_STATS[key])), "row": []}
 			elif key == "bales_recycled":  # [beam] at the Recycler's feed plate (it stood on the scale), else build one
 				var stn: Stations = Stations.of(world)
@@ -2719,7 +2743,14 @@ func _yard_point(anchor: String) -> Variant:
 	if not (so is SliceOrbit) or not YardBuilds.built(anchor):
 		return null
 	var at: Vector3 = (so as SliceOrbit).yard_point(anchor)
-	return at if at != Vector3.ZERO else null
+	if at == Vector3.ZERO:
+		return null
+	# [O075] The build's own E spot when one is in reach of its anchor: the anchor stands inside the
+	# build's collider, and the beam moved off it to open ground 2.4 m from the Locker's E spot (reach
+	# 2.2): standing at the beam, E offered nothing.
+	var ia: Interactables = world.get("interactables") as Interactables
+	var e: Dictionary = ia.nearest(at) if ia else {}
+	return (e["node"] as Node3D).global_position if not e.is_empty() else at
 
 
 func _resolve(t: Dictionary) -> Dictionary:
@@ -2830,11 +2861,9 @@ func waypoint_target() -> Variant:
 	if not sit.is_empty():
 		# Follow the selected scale, including a working outpost. Hand
 		# deliveries from the east bank need the ramp before the scale.
-		if situation_to == "depot" and sit[0] is Vector3 and Bellford.active():
-			var sites := OrbitSites.of(world)
-			if not sites or not sites.purpose or sites.purpose.hud_site() == 0:
-				return Bellford.bank_leg(world, sit[0])
-		return sit[0]
+		if situation_to == "depot":
+			return _bank_safe(sit[0], true)
+		return _bank_safe(sit[0])
 	var def := current()
 	var stt: Dictionary = step_target(def)
 	var pos: Variant = stt.get("pos", null)
@@ -2855,7 +2884,26 @@ func waypoint_target() -> Variant:
 			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take
 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
 		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
-	return pos
+	elif def.get("type", "") == "river":
+		return pos  # Bellford.crossing_target already chose the dry leg.
+	return _bank_safe(pos)
+
+
+## Any place across the Wend at home: the ramp (or, with the bridge down, the dry
+## way round to its controls), never a straight line over the water. Hand
+## deliveries from the east bank also keep the bank's own dry bends.
+func _bank_safe(pos: Variant, same_bank := false) -> Variant:
+	if not pos is Vector3 or not Bellford.active():
+		return pos
+	var sites := OrbitSites.of(world)
+	if sites and sites.purpose and sites.purpose.hud_site() != 0:
+		return pos
+	var pilot := world.get("patch") as Patch
+	# With the bridge down every leg is checked: past the river's end the
+	# half-plane calls both sides "west" with the water still between.
+	if not same_bank and Bellford.bridge_fixed() and (pilot == null or Bellford.on_east(pilot.global_position) == Bellford.on_east(pos)):
+		return pos
+	return Bellford.bank_leg(world, pos)
 
 
 ## [beam] Owner, 8 Dec: the beam points only when there is a mission to walk to. Nothing to walk
@@ -3475,6 +3523,54 @@ func _price_for(def: Dictionary) -> Dictionary:
 	return {}
 
 
+## Lumi can walk to another base and leave the rocket kilometres behind.
+## Send him on foot only when a land path to the named base is shorter
+## than the straight line to the rocket, so the beam never asks for more
+## walking than the rocket does. Each pair of pads is searched once.
+const BACK_EXPAND := 12000
+var _back_walks: Dictionary = {}  # "from:to" cells -> metres on foot (-1: none found)
+
+
+func _back_point(def: Dictionary, sites: OrbitSites) -> Variant:
+	var pad := sites.sm.pad_xf(plan_site(int(str(def.get("id", "")).get_slice("_", 2)))).origin
+	if not sites.rocket_unlocked():
+		return pad
+	var ship: Variant = sites.purpose.goal_target("rocket")
+	var here := sites.purpose.site
+	if not (ship is Vector3) or here < 0 or here >= sites.sm.sites.size():
+		return ship
+	return pad if _walk_beats_ship(sites.sm.pad_xf(here).origin, pad, ship) else ship
+
+
+func _walk_beats_ship(start: Vector3, pad: Vector3, ship: Vector3) -> bool:
+	if Bellford.active() and Bellford.on_east(start) != Bellford.on_east(pad):
+		return false
+	var limit := OrbitUp.ground_dist(start, ship)
+	if OrbitUp.ground_dist(start, pad) >= limit:
+		return false
+	var walk := _walk_m(start, pad)
+	return walk >= 0.0 and walk < limit
+
+
+func _walk_m(a: Vector3, b: Vector3) -> float:
+	var field := world.get("field") as SphereField if world else null
+	if field == null or field.grid == null:
+		return -1.0
+	var from := field.hex_at_exact(a)
+	var to := field.hex_at_exact(b)
+	if from < 0 or to < 0:
+		return -1.0
+	var key := "%d:%d" % [from, to]
+	if not _back_walks.has(key):
+		var hover := world.has_meta("hover_water")
+		var path := SpherePath.astar_grid(field.grid, from, to, func(c: int) -> bool: return hover or not field.is_water(c), BACK_EXPAND)
+		var m := -1.0 if path.is_empty() else 0.0
+		for k: int in range(1, path.size()):
+			m += field.hex_center(path[k - 1]).distance_to(field.hex_center(path[k]))
+		_back_walks[key] = m
+	return float(_back_walks[key])
+
+
 ## The main route names a station. While visiting a different town
 ## show the path back, without charging for the local machines.
 func _other_base(def: Dictionary, sites: OrbitSites) -> bool:
@@ -3520,9 +3616,7 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 	if os_ == null or os_.purpose == null:
 		return null
 	if kind == "landmark" and _other_base(def, os_):
-		if os_.rocket_unlocked():
-			return os_.purpose.goal_target("rocket")
-		return os_.sm.pad_xf(plan_site(int(sid.get_slice("_", 2)))).origin
+		return _back_point(def, os_)
 	if kind == "landmark" and os_.purpose.site <= 0 and not Hub.rocket_built():
 		# [playtest] Out past the edge of the base Lumi walked to (Garden Row: no rocket yet), the beam
 		# found no landmark and no rocket, the step fell back to the home bench and the card said
@@ -3799,8 +3893,11 @@ func situation_hint(dt: float = 0.0) -> String:
 			return _carry_line(fy, far)
 		situation_kind = ""
 	# [v9c] At a far station with no hex the card can outline (none finishable with this Lift): say so.
+	# [o145] _none_near only means no finishable hex within 6 rings. Dirty ground further out (the
+	# last block of a far base the crew nearly cleaned, often not laid yet) is a walk, not a Lift
+	# problem: while trash_beam() still has a place with trash, keep that beam and say nothing.
 	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
-			and (field_bench() is Vector3 or away_rocket() is Vector3) and _hold <= 0.0:
+			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and trash_beam() == null:
 		situation_kind = "lock"
 		situation_to = "bench"
 		return tr("Too heavy. Buy Lift Strength at the workbench.")

@@ -142,7 +142,7 @@ static func persist_state() -> Dictionary:
 # --- Node ---------------------------------------------------------------------------------------
 
 func _ready() -> void:
-	rng.randomize()
+	DevHooks.seed_rng(rng, "events")
 	streak = Streak.new(cfg().get("streak", {}))
 	persist_state()
 	hud = EventHUD.new()
@@ -153,7 +153,16 @@ func _ready() -> void:
 		for k: String in wl:
 			world.wren.lines[k] = wl[k]
 	EventBus.cube_made.connect(_on_cube_made)
+	Settings.changed.connect(_refresh_hint)  # [O199] a rebind mid-event: the banner names the new key
+	Settings.input_device_changed.connect(_refresh_hint)  # and the pad's button after a device switch
 	_dev_hooks.call_deferred()
+
+
+## [O199] The running event's hint names the key bound now ({interact} resolved again).
+func _refresh_hint(_pad: bool = false) -> void:
+	if active.is_empty() or not active.has("hint"):
+		return
+	active["hint"] = Tutorial.glyphs(tr(str(def(str(active["id"])).get("hud", ""))))
 
 
 func _dev_hooks() -> void:
@@ -200,7 +209,16 @@ func _dev_look(at: Vector3, dist: float) -> void:
 func _paused() -> bool:
 	if world == null:
 		return true
+	# Behind the loading screen (warm-up and fade: the new scene already runs) the play clock,
+	# the crew and the Bay stand still; a saved event keeps its time left and none starts.
+	if Loader.active:
+		return true
 	if bool(world.get("launching")):
+		return true
+	# [O223] A rocket hop between bases is a rocket flight too: the clock waits, as it does for a
+	# launch to another planet (that world's save keeps the event as it was).
+	var sites := OrbitSites.of(world)
+	if sites and sites.hop and sites.hop.flying:
 		return true
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return true
@@ -392,7 +410,8 @@ func _finish(handled: bool, text: String = "") -> void:
 
 # --- The running event in the save [v15qa] ------------------------------------------------------
 
-const SAVED_KEYS: Array[String] = ["hex", "took", "part", "n0", "landed", "robot_name", "animal_id"]
+## No "part": a buried part's index is its materialisation order on the globe, and the signal is retired.
+const SAVED_KEYS: Array[String] = ["hex", "took", "n0", "landed", "robot_name", "animal_id"]
 
 
 ## What a save keeps of the running event: plain numbers and strings (the save is JSON).
@@ -451,7 +470,9 @@ func resume_saved() -> bool:
 	var d: Dictionary = def(id)
 	var left: float = float(saved.get("left", 0.0))
 	var ok: bool = false
-	if not d.is_empty() and left >= 2.0:
+	# A legacy save can hold an event that has since been switched off (data/events.json
+	# enabled:false: supply_drop, rare_part_signal). It is dropped like one that cannot come back.
+	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
 			"progress": "", "pos": null}

@@ -23,6 +23,7 @@ signal hub_bale_cashed(hub: int, value: float)
 signal reporting
 
 const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 var crossing: BellfordRoute
 var _haul_bridge_open := false
 var _yard_drive := preload("res://robots/sphere/yard_drive.gd").new()
@@ -53,6 +54,13 @@ var planet_id: String = "verdance"
 var visuals: bool = true
 ## Seconds between far-crew steps (records are cheap; a step can be any length).
 var far_every: float = 0.25
+## [X005] Far robots take turns: split by roster slot into this many groups, one group every
+## far_every / far_turns seconds, so no frame steps the whole far crew (F094, O251). Each robot
+## still steps about once per far_every and is handed all the time since its own last step.
+var far_turns: int = 4
+## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
+var far_per_turn: int = 240
+const FAR_TURNS_MAX := 16
 var units: Array[Dictionary] = []
 var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
 ## Painted Command zones: role -> {cell: true}. Empty = the whole hub region.
@@ -60,6 +68,12 @@ var zones: Dictionary = {}
 var _pending_area: Dictionary = {}  # Only real work should trigger a completion cue.
 ## A cleaner goes on within this many rings of the painted patch it worked.
 const STAY_RINGS: int = 2
+## A cleaner sweeping unpainted ground beside a painted patch answers open
+## paint elsewhere after at most this long (plus the tile it is on).
+var sweep_bound_s: float = 90.0
+## Ground beside a patch that a bounded sweeper left for paint: hub -> {cell: true}.
+## Served before ordinary work once no paint is open, oldest area first.
+var _owed: Dictionary = {}
 var _patches: Dictionary = {}  # painted clean cell -> {cells, area} of its edge-connected patch
 var cashed: float = 0.0
 var depots: Dictionary = {}  # hub cell -> depot cell
@@ -121,6 +135,10 @@ var _left: Dictionary = {}  # cell -> work target (junk left 0..1) while robots 
 var _skip: Dictionary = {}  # cell -> time it may be claimed again
 var _bale_seq: int = 0
 var _far_acc: float = 0.0
+var _far_next: int = 0  # [X005] the group whose turn is next
+var _far_due: int = 0  # [X005] groups due this frame, from _far_first on
+var _far_first: int = 0
+var _far_k: int = 1  # [X005] groups in the current round
 var _t: float = 0.0
 var _next_delivery_fx := 0.0
 var _report_done: bool = false
@@ -170,6 +188,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	if cells != null and cells.cell_changed.is_connected(_work_changed):
 		cells.cell_changed.disconnect(_work_changed)
 	_empty_work.clear()
+	_inside.clear()  # yard discs belong to one grid
 	_skim_hint.clear()
 	_surveys.clear()
 	_home_blocks.clear()
@@ -230,6 +249,7 @@ func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String 
 	# Transfers keep the same roster entry. Continue spawns every saved
 	# worker in order, so its slot is stable even when two names match.
 	u["slot"] = units.size()
+	u["far_t"] = _t  # [X005] crew time of this robot's last far step (not saved)
 	units.append(u)
 	_first_jobs[u.slot] = true
 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
@@ -767,7 +787,8 @@ func _stop(u: Dictionary) -> void:
 
 
 ## Preflight before releasing the current job, its progress or its claim.
-func order(u: Dictionary, cell: int) -> void:
+## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
+func order(u: Dictionary, cell: int, manual: bool = true) -> void:
 	if is_same(u, rescue):
 		return
 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
@@ -786,6 +807,8 @@ func order(u: Dictionary, cell: int) -> void:
 	if u.role != "find":
 		_claimed[cell] = u["name"]
 	u["job"] = cell
+	if manual:
+		u["ordered"] = cell
 	_go(u, path)
 	u["mode"] = "go"
 
@@ -1092,7 +1115,24 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
 		if zc >= 0:
 			return zc
 		zone = {}
+	if zone.is_empty() and role in ["clean", "skim"]:
+		# Finish what was started first. A call, order, transfer or stall can take a robot off a hex
+		# part way through. Nothing else returns to it before the nearest-first search does.
+		var started := _started_cells(hub, lim, role)
+		if not started.is_empty():
+			var resume := _claim_in(from, hub, lim, role, who, started)
+			if resume >= 0:
+				return resume
 	return _claim_in(from, hub, lim, role, who, zone)
+
+
+## Unclaimed hexes in `hub`'s region that a robot left part way through (work_cell's targets).
+func _started_cells(hub: int, lim: float, role: String) -> Dictionary:
+	var out := {}
+	for c: int in _left:
+		if not _claimed.has(c) and grid.distance_m(c, hub) < lim and wants(role, c):
+			out[c] = true
+	return out
 
 
 ## Skip a search for a finished or fully claimed order.
@@ -1126,11 +1166,11 @@ func _home_target(from: int, lim: float, who: String, avoid: Dictionary) -> int:
 ## misses the corners of the survey and can include uncounted streets.
 ## Keep the ordinary range too. Bellford uses its own two-bank routes.
 func _survey_for(hub: int) -> Dictionary:
-	if hub == hub_cell or planet_id != "verdance" or rings >= SiteManager.REGION_RINGS:
+	if (hub == hub_cell and crossing != null) or rings >= SiteManager.REGION_RINGS:
 		return {}
 	if not _surveys.has(hub):
 		var site := hubs.find(hub)
-		if site <= 0 or not HubPlan.woken(site):
+		if site < 0 or (site > 0 and not HubPlan.woken(site)):
 			return {}
 		var survey := {}
 		for c: int in grid.cells_around(hub, SiteManager.REGION_RINGS):
@@ -1193,10 +1233,75 @@ func _still_empty(yard: Dictionary, role: String, start: int) -> bool:
 
 
 func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
+	if role == "clean" and zone.size() > 1 and not bank_goal:
+		var due := _overdue_order(zone, avoid)
+		if not due.is_empty():
+			var first := _free_target(from, hub, lim, role, due, avoid, bank_goal, true)
+			if first >= 0:
+				_claimed[first] = who
+				return first
 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
 	if target >= 0 and role != "find":
 		_claimed[target] = who
+	if target >= 0 and role == "skim" and skim_band >= 0 and who != "" and zone.is_empty() and avoid.is_empty():
+		return _skim_near_base(from, hub, lim, who, target)
 	return target
+## [O151] The tiles of the oldest open order once it has waited ORDER_AGE_BOUND_S, else {}.
+func _overdue_order(zone: Dictionary, avoid: Dictionary) -> Dictionary:
+	var oldest := INF
+	for c: int in zone:
+		if not _painted_at.has(c):
+			_painted_at[c] = _t  # painted before a load
+		if not _claimed.has(c) and not avoid.has(c) and cells.is_dirty(c):
+			oldest = minf(oldest, float(_painted_at[c]))
+	if oldest == INF or _t - oldest < ORDER_AGE_BOUND_S:
+		return {}
+	var due: Dictionary = {}
+	for c: int in zone:
+		if float(_painted_at[c]) <= oldest + ORDER_AGE_WINDOW_S:
+			due[c] = true
+	return due
+
+
+
+
+## [O045] A Skimmer serves the water closest to the base it spawned at (Lucas, 15 Dec). The plain
+## search takes the water nearest the boat, so a boat works its way out along a shore or across a
+## lake while water beside its base is still free. A pick more than `skim_band` rings outside the
+## innermost ring of free floating junk round its own base is swapped for the free water nearest
+## the boat within that band; nothing there keeps the pick. Painted water is untouched. -1: off.
+var skim_band: int = 2
+const SKIM_STEP_M := 17.35  # one hex ring, as region_m() counts it
+
+
+func _skim_near_base(from: int, hub: int, lim: float, who: String, pick: int) -> int:
+	var free := {}
+	var inner := 1 << 30
+	for c: int in grid.cells_around(hub, int(lim / SKIM_STEP_M) + 1):
+		if water_dirty(c) and grid.distance_m(c, hub) < lim and (c == pick or not _claimed.has(c)) and float(_skip.get(c, -1.0)) < _t:
+			var r := roundi(grid.distance_m(c, hub) / SKIM_STEP_M)
+			free[c] = r
+			inner = mini(inner, r)
+	if free.is_empty() or roundi(grid.distance_m(pick, hub) / SKIM_STEP_M) <= inner + skim_band:
+		return pick
+	var band := {}
+	for c: int in free:
+		if int(free[c]) <= inner + skim_band:
+			band[c] = true
+	release(pick)
+	var better := _claim_in(from, hub, lim, "skim", who, band)
+	if better >= 0:
+		return better
+	_claimed[pick] = who
+	return pick
+
+
+## A search's visited set: one stamp per cell, reused (as SpherePath's buffers).
+var _seen_stamp := PackedInt32Array()
+var _seen_gen := 0
+## Vector2(hub, lim) -> per cell 0 unknown, 1 inside the yard disc, 2 outside. Filled by the
+## same distance test the search used before, so boundary cells compare exactly as they did.
+var _inside: Dictionary = {}
 
 
 ## Hiring probes and real workers share the route and empty-search caches.
@@ -1223,9 +1328,29 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 	var saw_water := false
 	if zone.is_empty() and grid.distance_m(from, hub) >= lim and not survey.has(from) and not (home and crossing.includes(from)):
 		from = hub  # outside its region (just built, or ordered away): search from the hub
+	var n := grid.cell_count()
+	if _seen_stamp.size() != n:
+		_seen_stamp.resize(n)
+		_seen_stamp.fill(0)
+		_seen_gen = 0
+	_seen_gen += 1
+	if _seen_gen >= 2147483000:
+		_seen_stamp.fill(0)
+		_seen_gen = 1
+	var gen := _seen_gen
+	var key := Vector2(hub, lim)
+	var inside: PackedByteArray = _inside.get(key, PackedByteArray())
+	_inside.erase(key)  # sole owner while searching: no copy on write
+	if inside.size() != n:
+		inside.resize(n)
+		inside.fill(0)
 	var area := PackedInt32Array()
-	var seen: Dictionary = {from: true}
+	_seen_stamp[from] = gen
 	var front := PackedInt32Array([from])
+	# [O027] Ground cleaners search the land joined to them first. A lake crossed hex by hex
+	# was "nearest" while the road round it ran hundreds of metres (Ochre hub 5: bales 250 m
+	# out, one Haul Bug at half its rate). Ground across water still comes, after that land.
+	var wet := PackedInt32Array()
 	var steps: int = 0
 	var depth := 0
 	var best := -1
@@ -1247,16 +1372,23 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
 				if saw_water and not roads.has(c):
 					roads = haul_land(hub, c)
-				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
+				var local := _local_cell(hub, c, lim, survey)
+				# [O027] Painted ground past this base's haul reach (a patch running out of the
+				# region): its bales would lie where no Haul Bug of this base may collect them.
+				if role == "clean" and not local and not can_haul(hub, c):
+					pass
+				elif roads.is_empty() or roads.has(c) or not local:
 					if not bank_goal:
 						# The pickup radius also reaches beyond the counted streets.
 						# When all yards are awake, keep the nearest extra job in
 						# hand while looking for a reachable survey job. Probes and
 						# player orders still take the first suitable pickup.
 						if not prefer_survey or (survey.has(c) and not cells.has_flag(c, SphereCells.F_HUB)):
+							_inside[key] = inside
 							return c
 						if best < 0:
 							if HubPlan.next_site(planet_id) >= 0:
+								_inside[key] = inside
 								return c
 							best = c
 					# An unfinished block Lumi left nearby can take seconds
@@ -1266,17 +1398,29 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 						if score < cost or (score == cost and blocked.has(best) and not blocked.has(c)):
 							best = c
 							cost = score
+			var base := c * SphereGrid.MAX_N
 			for k: int in grid.nbr_count[c]:
-				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
-				if seen.has(j):
+				var j: int = grid.nbr[base + k]
+				if _seen_stamp[j] == gen:
 					continue
-				seen[j] = true
-				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
-					nxt.append(j)
+				_seen_stamp[j] = gen
+				var m := inside[j]
+				if m == 0:
+					m = 1 if grid.distance_m(j, hub) < lim else 2
+					inside[j] = m
+				if m == 1 or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
+					if role == "clean" and cells.state[j] == 5 and cells.state[c] != 5:
+						wet.append(j)
+					else:
+						nxt.append(j)
 		front = nxt
+		if front.is_empty() and not wet.is_empty():
+			front = wet
+			wet = PackedInt32Array()
 		depth += 1
 		if depth >= cost:
 			break
+	_inside[key] = inside
 	if best < 0 and share and front.is_empty():
 		_rest_search(hub, role, lim)
 		if repeatable:
@@ -1515,6 +1659,7 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 		_site_obs.erase(key)
 	else:
 		_site_obs[key] = circles
+	var before := blocked.duplicate()
 	blocked.clear()
 	for k: Variant in _site_obs:
 		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
@@ -1522,6 +1667,86 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 	_pocket.clear()  # [g11] the buildings changed
 	_obs_t = INF  # refresh the swarm's list on the next tick
 	_evict = true
+	# A route planned before this building may lead through it. pull_path
+	# reads the swarm's walls, so rebuild them first, then re-plan.
+	var fresh := {}
+	for c: int in blocked:
+		if not before.has(c):
+			fresh[c] = true
+	_refresh_swarm_obstacles(0.0)
+	_replan_through(fresh, circles)
+
+
+const REPLAN_STEP_M := 3.0
+
+
+## Re-plan every moving robot whose remaining way crosses a newly blocked cell
+## or a new circle, to the same final point. Its job, claim, bale and cargo
+## stay. No new route (walled in): keep the old one; steering and the stall
+## check still apply.
+func _replan_through(fresh: Dictionary, circles: Array) -> void:
+	if fresh.is_empty() and circles.is_empty():
+		return
+	for u: Dictionary in units:
+		if not str(u["mode"]) in ["go", "to_bale", "to_depot", "to_baler", "to_refill"]:
+			continue
+		var pts := _way_left(u)
+		if pts.size() < 2:
+			continue
+		if not _way_hits(pts, fresh, circles, (u["bot"] as SphereBot).body_radius if u["bot"] != null else 0.7):
+			continue
+		var end: Vector3 = pts[-1]
+		if _in_circles(end, circles):
+			continue  # the destination itself is walled: a new route ends there too
+		var c := grid.cell_at(end)
+		var path := _route_from_worker(u, c)
+		if path.is_empty() or path[-1] != c:
+			continue
+		_go(u, path)
+		if end.angle_to(grid.centers[c]) * surface.radius > 0.3:
+			_append_goal(u, end)
+
+
+func _in_circles(d: Vector3, circles: Array) -> bool:
+	for ob: Array in circles:
+		if d.angle_to(ob[0]) * surface.radius < float(ob[1]):
+			return true
+	return false
+
+
+func _way_left(u: Dictionary) -> Array[Vector3]:
+	var pts: Array[Vector3] = [unit_dir(u)]
+	var b: SphereBot = u["bot"]
+	if b != null:
+		if b.goal != Vector3.ZERO:
+			pts.append(b.goal)
+		pts.append_array(b.path)
+	else:
+		var r: Dictionary = u["rec"]
+		if r.get("goal", Vector3.ZERO) != Vector3.ZERO:
+			pts.append(r["goal"])
+		for p: Variant in r.get("path", []):
+			pts.append(p)
+	return pts
+
+
+## Small machines block no hex (a hex is 17 m): test the swept body against
+## the new circles too.
+func _way_hits(pts: Array[Vector3], fresh: Dictionary, circles: Array, body: float) -> bool:
+	var hint := grid.cell_at(pts[0])
+	for i: int in range(1, pts.size()):
+		var a := pts[i - 1]
+		var b := pts[i]
+		var n := maxi(1, int(ceil(a.angle_to(b) * surface.radius / REPLAN_STEP_M)))
+		for k: int in n + 1:
+			var p := a.slerp(b, float(k) / float(n)).normalized()
+			hint = grid.cell_at_from(p, hint)
+			if fresh.has(hint):
+				return true
+			for ob: Array in circles:
+				if p.angle_to(ob[0]) * surface.radius < float(ob[1]) + body + 0.3:
+					return true
+	return false
 
 
 ## A far delivery must still respect the buildings around its pickup.
@@ -1569,9 +1794,23 @@ func _refresh_swarm_obstacles(delta: float) -> void:
 				_drop_job(u)
 
 
+## [O151] Painted tiles are served nearest-first. Once the oldest open painted tile has waited
+## ORDER_AGE_BOUND_S, a cleaner looking for paint takes that order first (tiles painted within
+## ORDER_AGE_WINDOW_S of it), still nearest-first inside it, so newer, nearer paint cannot
+## overtake an order without bound. Paint times are not saved: a load starts every tile's clock.
+const ORDER_AGE_BOUND_S: float = 600.0
+const ORDER_AGE_WINDOW_S: float = 30.0
+var _painted_at: Dictionary = {}  # cell -> _t when painted ("clean" zone)
+
+
 func set_zone_cell(role: String, cell: int, on: bool) -> void:
 	if (zones.get(role, {}) as Dictionary).has(cell) == on:
 		return  # A held brush can sample the same cell every frame.
+	if role == "clean":
+		if on:
+			_painted_at[cell] = _t
+		else:
+			_painted_at.erase(cell)
 	_zone_hub.clear()  # [v6crew]
 	_patches.clear()
 	_assign_dirty = true  # [v8bot]
@@ -1591,6 +1830,14 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 		(zones[role] as Dictionary).erase(cell)
 		if role == "clean":
 			_pending_area.erase(cell)
+		# A called robot still driving to an erased tile answers the rest of
+		# its zone, so the requested count stays on the paint.
+		for u: Dictionary in units:
+			if int(u["job"]) == cell and str(u["role"]) == role and is_called(u) and str(u["mode"]) == "go" \
+					and int(u.get("ordered", -1)) != cell and not zone_for(role, int(u["hub"])).is_empty():
+				_drop_job(u)
+				u["pid"] = -1
+				u["rescan"] = 0.0
 
 
 ## [zones-clear] Is painted cell `c` finished for `role`? Past its stage, not merely "no work yet":
@@ -1646,6 +1893,8 @@ func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
 			u["sweep_near"] = true
 			u["sweep_area"] = beside
 			u.erase("stay_at")
+			if not u.has("sweep_t"):
+				u["sweep_t"] = _t  # an earlier sweep beside the unfinished patch keeps its clock
 			if not groups.has(u.hub):
 				groups[u.hub] = []
 			(groups[u.hub] as Array).append(u)
@@ -1709,6 +1958,7 @@ func _leave_patch(u: Dictionary) -> void:
 	u.erase("sweep_area")
 	u.erase("last_local")
 	u.erase("return_to_orders")
+	u.erase("sweep_t")
 	if u.has("sweep_near"):
 		u.erase("sweep_near")
 		_assign_dirty = true  # the painted zones may call it again
@@ -1745,14 +1995,46 @@ func _claim_beside(u: Dictionary, here: int) -> int:
 		if u.has("return_to_orders") and _open_paint(zone):
 			_leave_patch(u)
 			return -1
+		if _t - float(u.get("sweep_t", _t)) >= sweep_bound_s and _open_paint(zone):
+			_owe(hub, area, zone)  # someone comes back for it once the paint is done
+			_leave_patch(u)
+			return -1
+		var debt := _owed_cells(hub)
+		if not debt.is_empty():
+			var back := _claim_in(here, hub, lim, "clean", who, debt, zone)
+			if back >= 0:
+				return back
 		var c2 := _claim_in(here, hub, lim, "clean", who, area, zone)
 		if c2 >= 0:
+			if not u.has("sweep_t"):
+				u["sweep_t"] = _t  # first unpainted pickup: the bound starts
 			if u.has("last_local"):
 				u.erase("last_local")
 				u["return_to_orders"] = true
 			return c2
 	_leave_patch(u)
 	return -1
+
+
+func _owe(hub: int, area: Dictionary, zone: Dictionary) -> void:
+	if not _owed.has(hub):
+		_owed[hub] = {}
+	for c: int in area:
+		if cells.is_dirty(c) and not zone.has(c):
+			_owed[hub][c] = true
+
+
+## The owed ground of `hub` that is still dirty (pruned as it goes).
+func _owed_cells(hub: int) -> Dictionary:
+	if not _owed.has(hub):
+		return {}
+	var d: Dictionary = _owed[hub]
+	for c: int in d.keys():
+		if not cells.is_dirty(c):
+			d.erase(c)
+	if d.is_empty():
+		_owed.erase(hub)
+	return d
 
 
 ## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
@@ -1936,12 +2218,15 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 		return  # hello, carrying, refilling: it comes when that is done
 	if int(u["job"]) >= 0 and z.has(int(u["job"])):
 		return
+	# The player's own dispatch outside the zone finishes first.
+	if int(u["job"]) >= 0 and not z.is_empty() and int(u.get("ordered", -1)) == int(u["job"]):
+		return
 	# A single deliberate pin is an exact destination. Recheck the actual
 	# path even if a previous autonomous search deferred that block.
 	if z.size() == 1 and u.role == "clean" and u.carry.is_empty():
 		var cell := int(z.keys()[0])
 		if wants("clean", cell) and not _claimed.has(cell):
-			order(u, cell)
+			order(u, cell, false)
 			if u.job == cell:
 				return
 	if int(u["job"]) >= 0:
@@ -2026,6 +2311,14 @@ func _check_rescue() -> void:
 		return
 
 
+## [O208] Job searches (_find_job: a claim, an A* route and a string-pulled path) near robots may
+## start in one tick.
+## A finished painted patch frees its whole group at once (sweep_near); 35 searches in one tick
+## were a 70-110 ms frame. The rest look on the next ticks (4 a tick clears 35 in 9 frames, about 0.15 s).
+const FINDS_PER_TICK: int = 4
+var _finds_left: int = FINDS_PER_TICK
+
+
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
 ## are stepped every far_every seconds; demotion and promotion with hysteresis.
 func tick(delta: float) -> void:
@@ -2034,6 +2327,7 @@ func tick(delta: float) -> void:
 	if Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
+	_finds_left = FINDS_PER_TICK
 	_talk_t -= delta
 	if _talk_t <= 0.0:  # [v6crew]
 		_talk_t = 1.0
@@ -2048,11 +2342,7 @@ func tick(delta: float) -> void:
 		_assign_t = _t + ASSIGN_EVERY_S
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
-	_far_acc += delta
-	var far_step: bool = _far_acc >= far_every
-	var far_dt: float = _far_acc
-	if far_step:
-		_far_acc = 0.0
+	_far_turn(delta)
 	for u: Dictionary in units:
 		var near: bool = u["bot"] != null
 		if is_same(u, rescue):
@@ -2070,7 +2360,11 @@ func tick(delta: float) -> void:
 				_think(u, delta)
 				_update_centre(u)
 				continue
-		if not far_step:
+		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
+			continue
+		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
+		u["far_t"] = _t
+		if far_dt <= 0.0:
 			continue
 		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
 		_think(u, far_dt)
@@ -2079,6 +2373,25 @@ func tick(delta: float) -> void:
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
+
+
+## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
+## _far_k turns spans far_every (or _far_k frames if longer), so at 60 fps one group a frame; a
+## long frame steps every group that came due in it (all of them past far_every, as before).
+## The group count is set at the start of a round from the far crew's size.
+func _far_turn(delta: float) -> void:
+	if _far_next == 0:
+		_far_k = maxi(1, far_turns)
+		if far_per_turn > 0:
+			_far_k = clampi(ceili(float(units.size() - _near_n) / float(far_per_turn)), _far_k, maxi(_far_k, FAR_TURNS_MAX))
+	_far_acc += delta
+	var turn: float = far_every / float(_far_k)
+	_far_first = _far_next
+	_far_due = mini(_far_k, int(_far_acc / turn))
+	if _far_due == 0:
+		return
+	_far_acc = 0.0  # as before: the remainder is not carried (each robot's own clock keeps its time)
+	_far_next = (_far_next + _far_due) % _far_k
 
 
 ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
@@ -2092,6 +2405,8 @@ func run_far(seconds: float, step_s: float = 1.0) -> void:
 			if u["bot"] == null:
 				SphereCrewSim.advance(u["rec"], dt, surface.radius)
 				_think(u, dt)
+	for u: Dictionary in units:
+		u["far_t"] = _t  # [X005] run_far already handed this time on
 
 
 ## Demote the farthest near robots while there are more than max_near.
@@ -2178,6 +2493,7 @@ func _demote(u: Dictionary) -> void:
 	u["rec"] = SphereCrewSim.demote(b)
 	(u["rec"] as Dictionary)["cell"] = keep_cell
 	u["bot"] = null
+	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
 	_near_n -= 1
 	if streamer:
 		streamer.remove_centre("bot:" + str(u["name"]))
@@ -2201,7 +2517,7 @@ func _think(u: Dictionary, dt: float) -> void:
 	# Keep its hopper and move on without reporting another completed hex.
 	var job: int = int(u["job"])
 	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
-		_left.erase(job)
+		_settle_pieces(u, job)  # O046: pay pieces it removed ahead of its account
 		_close_paint(u, job)
 		_drop_job(u)
 		u["rescan"] = 0.0
@@ -2232,6 +2548,12 @@ func _think(u: Dictionary, dt: float) -> void:
 				# right on it, and separation would keep this one circling).
 				if b != null and not b.path.is_empty():
 					var wd: float = b.dir.angle_to(b.goal) * surface.radius
+					# The clock belongs to one waypoint. The body also takes the next one itself
+					# (a corner, or the end of the bridge lane) without resetting it.
+					if u.get("wp_goal", Vector3.ZERO) != b.goal:
+						u["wp_goal"] = b.goal
+						u["wp_best"] = INF
+						u["wp_t"] = 0.0
 					# Orbit breaker: a waypoint that gets no closer for 3 s (steering round a wall
 					# or a parked robot) is passed; the next one leads on.
 					if wd < float(u.get("wp_best", INF)) - 0.3:
@@ -2266,9 +2588,13 @@ func _think(u: Dictionary, dt: float) -> void:
 				u["rescan"] = 0.0
 		_:
 			u["rescan"] = float(u["rescan"]) - dt
-			if float(u["rescan"]) > 0.0:
+			# [O208] A near robot over this tick's budget looks next tick (far records and run_far
+			# are stepped once a second or by tests, and stay unlimited).
+			if float(u["rescan"]) > 0.0 or (b != null and _finds_left <= 0):
 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
 				return
+			if b != null:
+				_finds_left -= 1
 			if not _find_job(u):
 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
 				u["rescan"] = 0.6 + randf() * 0.4
@@ -2305,6 +2631,12 @@ func _find_job(u: Dictionary) -> bool:
 			# Its sweep just ended. Let the painted zones call it before it
 			# claims, or it starts toward unpainted ground for one beat.
 			_assign_zones()
+			if int(u["job"]) >= 0:
+				return true  # a single pinned tile called it: order() routed and claimed it
+	if c < 0 and role == "clean" and _owed.has(int(u["hub"])) and not (is_called(u) and _open_paint(zone_for("clean", int(u["hub"])))):
+		var debt := _owed_cells(int(u["hub"]))
+		if not debt.is_empty():
+			c = _claim_in(here, int(u["hub"]), region_m(), "clean", str(u["name"]), debt)
 	if c < 0:
 		c = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))
 	if c < 0:
@@ -2430,14 +2762,19 @@ func _arrive(u: Dictionary) -> void:
 				cube.global_position = spots[k]
 			var rest: float = 0.0
 			var weighed := 0.0
+			var lumis := 0  # Lumi's own bales weighed on a scale
 			for k: int in range(spots.size(), cargo.size()):
 				if depot and (outpost or manual.has(str(k))):
 					weighed += float(manual.get(str(k), cargo[k]))
+					if manual.has(str(k)):
+						lumis += 1
 				else:
 					rest += float(cargo[k])
 			if depot and rest + weighed > 0.0:
 				weighed *= depot.sell_factor()
 				depot.cashed += cargo.size() - spots.size()
+				if lumis > 0 and _card_sells_bales():
+					GameState.inc_stat("cubes_cashed", lumis)
 				if outpost:
 					GameState.inc_stat("outpost_bales", cargo.size())
 				if u["bot"] and u.get("drop") != "conveyor":
@@ -2483,9 +2820,11 @@ func _work(u: Dictionary, dt: float) -> void:
 			# Mark before wallet signals. A synchronous save must not repeat this find.
 			searched[c] = true
 			_finish_job(u)
-			# One specialist serves all six yards. Scale with local bases, never lifetime stats.
-			var yield_parts := 2.0 * (1 + mini(5, Hub.far_restored()))
-			GameState.add_currency("parts", BigNum.from_float(yield_parts))
+			# One specialist serves every yard. Scale with local bases, never lifetime stats.
+			# [O030] No Verdance-sized cap: far-hub Parts prices keep growing x1.4 per hub on
+			# the 8-20 hub planets, so the find keeps pace with the bases woken here.
+			var yield_parts := 2.0 * (1 + Hub.far_restored())
+			Settlement.pay_parts_once("finder:%d" % c, yield_parts)  # [x018] one receipt per searched cell
 		return
 	if role == "plant" or role == "water":
 		var rate: float = maxf(Economy.robot_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)
@@ -2534,15 +2873,22 @@ const PIECE_GIVEUP_S: float = 6.0
 ## Far simulation removes whole pieces for fractional work. On the first
 ## visible step settle the difference once, excluding anything Lumi took
 ## since the last write. Clear the ledger before any cargo listeners run.
+## O046: the balance is signed. Far work can also be paid ahead of the
+## pieces (a piece still lying is already in the hopper); the near sweep would
+## pay that piece again, so the robot gives the prepaid part back.
 func _settle_pieces(u: Dictionary, c: int) -> void:
 	if not _left.has(c):
 		return
-	var owed := maxf(0.0, junk_left(c) - _real_left(c)) * units_per(c)
+	var a: Array = _left[c]
+	var owed := (float(a[0]) - float(a[1])) * units_per(c)
 	_left.erase(c)
-	if owed > 0.0:
-		u["hopper"] = float(u["hopper"]) + owed
-		u["log"]["junk"] = float(u["log"]["junk"]) + owed
-		_show_hopper(u)
+	if owed == 0.0:
+		return
+	var hop: float = float(u["hopper"])
+	var d: float = owed if owed > 0.0 else -minf(-owed, hop)
+	u["hopper"] = hop + d
+	u["log"]["junk"] = maxf(0.0, float(u["log"]["junk"]) + d)
+	_show_hopper(u)
 
 
 func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
@@ -2589,8 +2935,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	_touched[c] = true
 	var pickup := field.piece_pos[pid]
 	var was_dirty: bool = cells.is_dirty(c) or water_dirty(c)
-	if field.remove_piece(pid) and (field.hex_hub[c] == 1 or field.hex_water[c] == 1):
-		field.cleaned_count -= 1  # HexField counts every hex; the globe's load rule skips hub ground and lakes
+	field.remove_piece(pid)  # SphereField counts land flips only (the load rule)
 	if junk_view != null:
 		junk_view.call("hide_piece", pid)
 		if junk_view.has_method("refresh_hex"):
@@ -2824,6 +3169,7 @@ func _close_paint(u: Dictionary, cell: int) -> void:
 func _finish_job(u: Dictionary) -> void:
 	_close_paint(u, int(u.job))
 	u.erase("brush_from")
+	u.erase("ordered")
 	if u.role != "find":
 		release(int(u["job"]))
 	u["job"] = -1
@@ -2833,6 +3179,7 @@ func _finish_job(u: Dictionary) -> void:
 
 func _drop_job(u: Dictionary) -> void:
 	u.erase("brush_from")
+	u.erase("ordered")
 	if int(u["job"]) >= 0 and u.role != "find":
 		release(int(u["job"]))
 	u["job"] = -1
@@ -3432,6 +3779,17 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
+## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
+## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
+## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
+func _card_sells_bales() -> bool:
+	var ob: Variant = world.get("objectives") if is_instance_valid(world) else null
+	if not (ob is Object and (ob as Object).has_method("current")):
+		return false
+	var step: Dictionary = (ob as Object).call("current")
+	return step.get("type") == "stat" and step.get("key") == "cubes_cashed"
+
+
 ## Record the final price in the yard's shift. A conveyor's scale handles
 ## its own wallet credit and receipt when the bale actually reaches it.
 func record_sale(hub: int, paid: float) -> void:
@@ -3575,7 +3933,12 @@ func to_dict() -> Dictionary:
 	var hl: Dictionary = {}  # [v6crew] what each hub's crew did since Lumi last stood there
 	for h: Variant in hub_log:
 		hl[str(h)] = (hub_log[h] as Dictionary).duplicate(true)
-	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
+	# [O108] The work account of cells in progress (work_cell): whole pieces run a little ahead of
+	# or behind it, and a new scene that starts from the pieces loses or repeats that difference.
+	var wl: Dictionary = {}
+	for c: Variant in _left:
+		wl[str(c)] = (_left[c] as Array).duplicate()
+	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl, "work_left": wl}  # [v8bot] zone_n
 
 
 func from_dict(d: Dictionary) -> void:
@@ -3592,6 +3955,13 @@ func from_dict(d: Dictionary) -> void:
 	_first_jobs.clear()
 	_empty_work.clear()
 	_skim_hint.clear()
+	_left.clear()
+	var wl: Variant = d.get("work_left", {})
+	if wl is Dictionary:
+		for k: Variant in wl:
+			var a: Variant = (wl as Dictionary)[k]
+			if str(k).is_valid_int() and int(k) >= 0 and int(k) < grid.cell_count() and a is Array and (a as Array).size() == 2:
+				_left[int(k)] = [float(a[0]), float(a[1])]
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()

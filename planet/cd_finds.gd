@@ -43,7 +43,7 @@ var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening
 
 func _ready() -> void:
 	name = "CdFinds"
-	rng.randomize()
+	DevHooks.seed_rng(rng, "cd_finds")
 	EventBus.hex_cleaned.connect(func(hid: int, _p: Vector3, _b: BigNum) -> void: on_hex_cleaned(hid))
 	_restore.call_deferred()
 
@@ -77,8 +77,14 @@ static func chance(since: int) -> float:
 static func candidates(planet: String, hub: int) -> Array[String]:
 	var out: Array[String] = []
 	var pend: Dictionary = pending()
+	# [treasures] CDs hidden at a base are found there, not in the rubble. One pass over the
+	# hidden list: Treasures.cd_hidden walks the whole song table per call, and this runs on
+	# every cleaned hex (O057: 3-5 ms a hex on Verdance).
+	var hidden: Dictionary = {}
+	for d: Dictionary in Treasures.cds(planet):
+		hidden[str(d["cd"])] = true
 	for id: String in Tunes.cds_left(planet):
-		if Treasures.cd_hidden(planet, id):  # [treasures] it lies hidden at a base: found there, not in the rubble
+		if hidden.has(id):
 			continue
 		var p: Variant = pend.get(id)
 		if p is Dictionary and int((p as Dictionary).get("hub", -1)) == hub and str((p as Dictionary).get("planet", "")) == planet:
@@ -188,6 +194,9 @@ func _restore() -> void:
 ## planet's first base.
 func _place_first() -> void:
 	var song: String = Tunes.first_cd_id()
+	if song != "" and Tunes.first_cd_found() and bool(Tunes.st().get("card_due", false)):
+		_show_card(Tunes.first_cd_text(song))  # found, then saved before its card could show
+		return
 	if song == "" or Tunes.first_cd_found() or GameState.current_hub != 0 \
 			or SolarSystem.current_id() != str(Tunes.first_cd_cfg().get("planet", "verdance")):
 		return
@@ -290,6 +299,7 @@ static func reading_first_card(slice: Node) -> bool:
 func _show_card(text: String) -> void:
 	_restore()  # CDs lying in old saves wait until Sunbaked has joined the collection.
 	first_card_text = text
+	Tunes.st()["card_due"] = true  # saved until _reveal_card shows it: a save while it waits brings it back on Continue
 	var layer := CanvasLayer.new()
 	layer.name = "FirstCdCard"
 	layer.layer = 24
@@ -306,6 +316,7 @@ func _reveal_card() -> void:
 		return
 	var layer := _waiting_card
 	_waiting_card = null
+	Tunes.st().erase("card_due")
 	layer.show()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -39,11 +39,23 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	return s
 
 
+## [O051] SiteBuilders' async entry: the same site as place(), handing frames back between
+## its build steps behind the loading screen (and in play under the hub's play budget).
+static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
+	var s := TideSite.new()
+	s.name = "TideSite_" + p_site
+	root.add_child(s)
+	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))), true)
+	if is_instance_valid(s):
+		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+
+
 func _process(_delta: float) -> void:
 	pass
 
 
-func _make(p_site: String, seed_v: int, water_r: float) -> void:
+## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
+func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) -> void:
 	site_id = p_site
 	radius = water_r
 	_rng.seed = seed_v
@@ -65,6 +77,8 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
 		"hub_stilts":
 			islands = [{"c": Vector2(6, 4), "r": 20.0, "h": 2.6, "kind": "isle", "yaw": 0.6, "stretch": 1.4}]
 			_site_stilts()
+			if yielding:
+				await BuildBudget.check("tide:stilts")
 		"wreck":
 			islands = [{"c": Vector2(-24, 18), "r": 12.0, "h": 0.35, "kind": "bar", "yaw": 1.1, "stretch": 2.0}]
 			_barge(Vector3(0, SEA_Y, 0), 0.7)
@@ -85,7 +99,11 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
 			_site_buoys()
 	if BERTHS.has(site_id):
 		_landing_berth()
+	if yielding:
+		await BuildBudget.check("tide:berth")
 	_site_water(water_r)
+	if yielding:
+		await BuildBudget.check("tide:water")
 	_site_junk(float(SITES.get(site_id, {}).get("radius", 50.0)))
 
 

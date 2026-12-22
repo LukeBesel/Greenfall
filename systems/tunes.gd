@@ -826,7 +826,8 @@ static func pick_main_rule(pool: Array[String], recent: Array, rng: RandomNumber
 	var main_ok: bool = main in pool and last != main
 	if main_ok and (others.is_empty() or rng.randf() < share):
 		return main
-	return _weighted(others, recent, rng, w)
+	var id: String = _weighted(others, recent, rng, w)
+	return main if main_ok and id == last else id  # the only other song just played: the main theme
 
 
 ## The last song heard before now, skipping cinematic songs (the intro's score).

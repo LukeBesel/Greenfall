@@ -61,6 +61,20 @@ static func care_cfg() -> Dictionary:
 
 # --- Pure maths --------------------------------------------------------------------------
 
+## [O021] What every away sale on planet `pid` is multiplied by, from its own SiteManager.built
+## (a save's site_state.built): Hub.trade_mult()'s maths (sell_growth per restored far hub, over
+## pace) without reading the loaded scene, so another planet's estimate uses that planet's bases.
+static func away_trade_mult(pid: String, built: Array) -> float:
+	var c: Dictionary = (Hub._hub_cfg().get("far_hub", {}) as Dictionary).duplicate()
+	var po: Variant = Homeward.planet_def(Homeward.planet_index(pid)).get("far_hub", {})
+	if po is Dictionary:
+		c.merge(po as Dictionary, true)
+	var n: int = 0
+	for i: int in range(1, built.size()):
+		n += 1 if int(built[i]) != 0 else 0
+	return pow(float(c.get("sell_growth", 1.0)), float(n)) / maxf(0.05, float(c.get("pace", 1.0)))
+
+
 ## Effective work seconds: elapsed plus the extra speed of a boost, never past the cap.
 static func effective_seconds(elapsed_s: float, boost_s: float = 0.0, boost_mult: float = 1.0) -> float:
 	var e: float = maxf(elapsed_s, 0.0)
@@ -174,6 +188,17 @@ static func snapshot(w: Dictionary) -> Dictionary:
 	return snap
 
 
+## [O180] A save was written or deleted at `path` (SaveManager._saved / delete_save, main thread):
+## drop its cached snapshot. The mtime key above has whole-second resolution, so two writes in
+## one second (an autosave and the launch save) or a recreated slot looked unchanged.
+static func forget(path: String) -> void:
+	for slot: Variant in _snaps.keys():
+		var c: Variant = _snaps[slot]
+		if c is Dictionary and str((c as Dictionary).get("path", "")) == path:
+			_snaps.erase(slot)
+			_gains.erase(slot)
+
+
 ## Pure: a snapshot from a save dictionary (SaveManager format) and its profile record.
 static func snapshot_from_save(d: Dictionary, w: Dictionary = {}) -> Dictionary:
 	if d.is_empty():
@@ -282,11 +307,13 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 		clean[i] = 1
 		levels[i] = 1
 	var per_cell: float = dirty_u / dirty if dirty > 0.0 else SphereWork.UNITS_PER_CELL
+	var ss: Dictionary = od.get("site_state", {}) if od.get("site_state") is Dictionary else {}
+	var built: Array = ss.get("built", []) if ss.get("built") is Array else []
 	var hw: Dictionary = od.get("hub_worlds", {}) if od.get("hub_worlds") is Dictionary else {}
 	var h0: Dictionary = hw.get("0", {}) if hw.get("0") is Dictionary else {}
 	return {
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
-		"planet_id": pid, "globe": true, "guessed": guessed,
+		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
@@ -354,7 +381,17 @@ static func make_sample() -> void:
 
 ## Play seconds Lumi has spent elsewhere since she left world `w` (never past CAP_S).
 static func away_s(w: Dictionary) -> float:
-	return clampf(float(w.get("away_s", 0.0)), 0.0, CAP_S)
+	var v: Variant = w.get("away_s", 0.0)
+	var s: float = float(v) if (v is float or v is int) else 0.0
+	return 0.0 if is_nan(s) else clampf(s, 0.0, CAP_S)  # [O110] a NaN or non-number record pays nothing
+
+
+## [o169] Away seconds ever credited to world `w`'s record (see add_away). [X016] Bounded like
+## away_s (O110): a NaN or non-number record reads 0, so it cannot carry NaN into landing_claim.
+static func away_total(w: Dictionary) -> float:
+	var v: Variant = w.get("away_total_s", 0.0)
+	var s: float = float(v) if (v is float or v is int) else 0.0
+	return 0.0 if not is_finite(s) else maxf(s, 0.0)
 
 
 ## Seconds of a care package still to run on world `w`, and the seconds of it already worked.
@@ -375,9 +412,14 @@ static func _snap_whole_seconds(value: float) -> float:
 
 ## Adds `dt` seconds of play to one world record that Lumi is not on (pure: no profile, no clock).
 static func add_away(w: Dictionary, dt: float) -> void:
-	if dt <= 0.0:
+	if not (dt > 0.0):  # [O110] also NaN
 		return
-	w["away_s"] = minf(_snap_whole_seconds(away_s(w) + dt), CAP_S)
+	var before: float = away_s(w)
+	w["away_s"] = minf(_snap_whole_seconds(before + dt), CAP_S)
+	# [o169] Every away second ever credited to this record, never reset: a landing records how far
+	# it paid (flags.landing_paid_upto in the slot), so a profile rolled back to before that landing
+	# cannot pay the same stay again.
+	w["away_total_s"] = _snap_whole_seconds(away_total(w) + float(w["away_s"]) - before)
 	var bl: float = boost_left(w)
 	if bl > 0.0:
 		var d: float = minf(bl, dt)
@@ -419,7 +461,7 @@ static func flush() -> void:
 ## What the crew on a saved world has earned since Lumi left it (live, for the telescope). A round
 ## planet's save: estimate() (its crews' own regions, as arrive() will clean them).
 static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
-	# Landing before the minimum discards the whole stay, including any boost.
+	# Under the minimum the stay pays nothing yet; it is kept and adds to the next one (arrive()).
 	if away_s(w) + maxf(extra_s, 0.0) < min_away_s():
 		w = {}
 		extra_s = 0.0
@@ -436,6 +478,9 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	var t: float = minf(away_s(w) + maxf(extra_s, 0.0), CAP_S)
 	var fleet: Array = snap.get("robots", [])
 	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), t * boost_share(fleet, t, boost_used(w)), factor())
+	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
+	r["cubes"] = float(r["cubes"]) * m
+	r["waiting_value"] = float(r["waiting_value"]) * m
 	r["elapsed"] = t
 	var n: int = int(snap.get("pct_n", 0))
 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
@@ -485,7 +530,10 @@ static func saved_pct(w: Dictionary) -> float:
 ## The profile can save in the loading screen, but the destination slot
 ## cannot. Keep the last eligible interval in the profile until the slot
 ## itself has recorded the same claim alongside the crew, cash and cells.
-static func landing_claim(w: Dictionary, saved_id: int) -> Dictionary:
+## [o169] paid_upto: the slot's flags.landing_paid_upto (-1 for a slot written before it existed).
+## Seconds the record credited up to that mark were paid by that slot's landing: a profile that
+## rolled back (its .bak, an older cloud copy) still lists them in away_s and must not pay them again.
+static func landing_claim(w: Dictionary, saved_id: int, paid_upto: float = -1.0) -> Dictionary:
 	var last: Dictionary = w.get("landing_claim", {})
 	var paid := int(last.get("id", 0)) <= saved_id
 	var secs := away_s(w)
@@ -493,15 +541,17 @@ static func landing_claim(w: Dictionary, saved_id: int) -> Dictionary:
 	if not paid:
 		secs = minf(CAP_S, secs + float(last.get("seconds", 0.0)))
 		boost += float(last.get("boost", 0.0))
+	if paid_upto >= 0.0 and w.has("away_total_s"):
+		secs = minf(secs, maxf(0.0, away_total(w) - paid_upto))
 	if secs < min_away_s():
 		return {}
-	return {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs)}
+	return {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs), "upto": away_total(w)}
 
 
 ## Called once when a world is up after its saved crews have been restored.
 static func arrive(crews: OrbitCrews) -> Dictionary:
 	var w: Dictionary = CradleMode.current_world()
-	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)))
+	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)), float(GameState.flags.get("landing_paid_upto", -1.0)))
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
@@ -511,16 +561,25 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var eligible := not claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
 	if eligible:
 		w["landing_claim"] = claim
-	for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
-		w.erase(k)
+	# [O021] Lucas, 15 Dec: short stays add up. A stay under min_away_s stays in the record and
+	# joins the next one (Lumi is on this world now, so tick() adds nothing to it meanwhile). A
+	# world without robots drops it: robots hired later never earn for time before they existed.
+	var short_kept: bool = claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
+	if not short_kept:
+		for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
+			w.erase(k)
 	if had and not CradleMode.save_profile() and CradleMode.persist:
 		_dirty = true  # retry the claim alongside the next save
-	_snaps.clear()  # [away] a new world is up: the other saves are read again when asked
+	# [O209] Keep the other worlds' snapshots: each is keyed by its save's path and mtime, and a
+	# world's save is only written while Lumi is on it, so only the world just left (saved on
+	# departure, new mtime) is read again. Clearing them all re-read every other save on the first
+	# map or telescope view after each landing (Anvil's alone is 11 M characters of JSON).
 	_gains.clear()
 	if not eligible:
 		return {}
 	# The slot only becomes saveable after the whole synchronous payout.
 	GameState.flags["landing_claim_id"] = claim["id"]
+	GameState.flags["landing_paid_upto"] = claim["upto"]
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
@@ -531,6 +590,13 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * boost_share(fleet, minf(t, CAP_S), bo), factor())
 	res["elapsed"] = minf(t, CAP_S)
 	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
+	# [O021] Lucas, 15 Dec: away pay gets the trade multiplier, like every crew sale at play:
+	# Hub.trade_mult()'s maths on this planet's own SiteManager (loaded just before arrive(), so
+	# Hub's once-a-frame count of the scene's sites could still be stale here).
+	var mult: float = away_trade_mult(sm.planet_id, Array(sm.built)) if sm != null else Hub.trade_mult()
+	res["cubes"] = float(res["cubes"]) * mult
+	res["waiting_value"] = float(res["waiting_value"]) * mult
+	res["trade_mult"] = mult
 	var pay: float = float(res["cubes"]) + float(res["waiting_value"])
 	if pay > 0.0:
 		GameState.add_away_cubes(pay)

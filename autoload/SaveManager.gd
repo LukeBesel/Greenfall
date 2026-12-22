@@ -3,6 +3,7 @@ extends Node
 ## Nodes in the "persist" group get `persist_save()` called before a save so they can write
 ## their state into GameState.world.
 
+const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_INTERVAL: float = 60.0
 
@@ -86,15 +87,37 @@ static func migrate_to_profiles(root: String) -> int:
 		return 0
 	var p1: String = root.path_join("p1")
 	DirAccess.make_dir_recursive_absolute(p1)
-	for nm: String in DirAccess.get_files_at(p1):
-		if nm.ends_with(".save"):
-			return 0  # p1 is in use already: leave the old files where they are
+	# [O219] A move that stopped part way (a file held by another program, a crash) is finished on a
+	# later start: MIGRATION_LOG in p1 lists the files this migration already moved there.
+	var log_path: String = p1.path_join(MIGRATION_LOG)
+	var done: PackedStringArray = FileAccess.get_file_as_string(log_path).split("\n", false) if FileAccess.file_exists(log_path) else PackedStringArray()
+	if done.is_empty():
+		for nm: String in DirAccess.get_files_at(p1):
+			if nm.ends_with(".save"):
+				return 0  # p1 is in use already: leave the old files where they are
 	var moved: int = 0
 	for nm: String in legacy:
+		if FileAccess.file_exists(p1.path_join(nm)):
+			continue  # never over a file in p1 (the game may have saved it since)
 		if DirAccess.rename_absolute(root.path_join(nm), p1.path_join(nm)) == OK:
 			moved += 1
+			done.append(nm)
+	var left: bool = false
+	for nm: String in DirAccess.get_files_at(root):
+		if (nm.ends_with(".save") or nm.ends_with(".save.tmp")) and not FileAccess.file_exists(p1.path_join(nm)):
+			left = true
+	if left and not done.is_empty():
+		var f := FileAccess.open(log_path, FileAccess.WRITE)
+		if f:
+			f.store_string("\n".join(done))
+	elif not left:
+		DirAccess.remove_absolute(log_path)
 	print("[save] moved %d save files into the first profile (%s)" % [moved, p1])
 	return moved
+
+
+## [O219] In p1 while a migrate_to_profiles move is unfinished: the names it already moved.
+const MIGRATION_LOG: String = "profiles_migration.log"
 
 
 func read_profile_choice() -> int:
@@ -123,10 +146,30 @@ func delete_profile(n: int) -> void:
 	var dir: String = profile_dir(n)
 	if not DirAccess.dir_exists_absolute(dir):
 		return
+	var gone: Array = []
+	var newest := 0.0  # [X016] see record_erased
 	for nm: String in DirAccess.get_files_at(dir):
+		if nm.begins_with(ERASED_FILE):
+			continue  # [O121] the record of earlier deletions stays
+		if nm.ends_with(".save") or nm.ends_with(BACKUP_EXT) or nm.ends_with(".tmp"):
+			newest = maxf(newest, _stamp_of(dir.path_join(nm)))
 		DirAccess.remove_absolute(dir.path_join(nm))
 		if nm.ends_with(".save"):
+			gone.append(nm)
 			SteamService.on_deleted(dir.path_join(nm))
+	record_erased(dir, gone, newest)
+	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
+
+
+## [o170] Removes a folder and everything under it (no-op when absent).
+static func remove_tree(path: String) -> void:
+	if not DirAccess.dir_exists_absolute(path):
+		return
+	for d: String in DirAccess.get_directories_at(path):
+		remove_tree(path.path_join(d))
+	for f: String in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(f))
+	DirAccess.remove_absolute(path)
 
 
 ## [steam] Full game, first run after the demo: carry the demo's slots over (never overwrites).
@@ -184,9 +227,25 @@ static func import_flat_tree(src_root: String, dst_root: String) -> int:
 		if not _save_files(dst).is_empty():
 			continue  # this round profile is in use: leave it alone
 		DirAccess.make_dir_recursive_absolute(dst)
+		var mine: Array[String] = []
+		var whole: bool = true
 		for nm: String in files:
-			if DirAccess.copy_absolute(src.path_join(nm), dst.path_join(nm)) == OK:
-				copied.append("p%d/%s" % [n, nm])
+			# [O219] A copy is checked byte for byte (a full disk cuts it and close() reports nothing).
+			# One bad copy undoes this profile's copies and leaves the marker unwritten, so the next
+			# start imports the profile again instead of keeping a cut world for good.
+			if DirAccess.copy_absolute(src.path_join(nm), dst.path_join(nm)) == OK \
+					and FileAccess.get_file_as_bytes(dst.path_join(nm)) == FileAccess.get_file_as_bytes(src.path_join(nm)):
+				mine.append(nm)
+			else:
+				whole = false
+				DirAccess.remove_absolute(dst.path_join(nm))
+		if not whole:
+			for nm: String in mine:
+				DirAccess.remove_absolute(dst.path_join(nm))
+			push_error("[save] old flat saves of p%d did not copy whole: trying again next start" % n)
+			return 0
+		for nm: String in mine:
+			copied.append("p%d/%s" % [n, nm])
 	if not seen:
 		return 0  # nothing there (yet): Steam Cloud may still sync old saves down, so look again next start
 	if not FileAccess.file_exists(dst_root.path_join(PROFILES_CFG)) and FileAccess.file_exists(src_root.path_join(PROFILES_CFG)):
@@ -228,6 +287,17 @@ var _write_task: int = -1
 var _write_box: Array = [false]
 var _write_path: String = ""
 var _write_parts: Dictionary = {}
+## [x004] While true (the autosave's gather), a large section may be handed to the save thread:
+## persist_save puts a GardenSaveJob's shell in GameState and registers the job with
+## defer_to_worker(); the worker builds the real section and splices it in before the JSON.
+var gathering_for_worker: bool = false
+var _gather_jobs: Array = []
+var _write_jobs: Array = []
+
+
+## [x004] Called from persist_save during the autosave's gather (gathering_for_worker).
+func defer_to_worker(job: GardenSaveJob) -> void:
+	_gather_jobs.append(job)
 
 
 ## Waits for a background autosave's file (if any) and announces it. Safe to call any time.
@@ -238,11 +308,15 @@ func finish_write() -> void:
 	_write_task = -1
 	var parts := _write_parts
 	_write_parts = {}
+	for j: GardenSaveJob in _write_jobs:  # [x004] the hub dict gets this frame's real garden back
+		j.land()
+	_write_jobs = []
 	if bool(_write_box[0]):
 		_saved(_write_path, parts)
 
 
 func _saved(path: String, parts: Dictionary) -> void:
+	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
 		# can repair a missed profile write on the next load.
@@ -310,16 +384,31 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 			return false
 		if in_flight():
 			return false
+		_gather_jobs = []
+		gathering_for_worker = background  # [x004] only the autosave hands the garden to its thread
 		get_tree().call_group("persist", "persist_save")
+		gathering_for_worker = false
+	# [X016] A new game in an erased slot is stamped after the deletion record (to_dict adds 1 s).
+	var gone := erased_at(slot_path().get_base_dir(), slot_path().get_file())
+	if gone > 0.0 and is_finite(GameState.saved_unix) and GameState.saved_unix < gone:
+		GameState.saved_unix = gone
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)
 	if background:
 		var box: Array = [false]
+		var jobs: Array = _gather_jobs
+		_gather_jobs = []
 		_write_box = box
 		_write_path = path
 		_write_parts = parts
-		_write_task = WorkerThreadPool.add_task(func() -> void: box[0] = SaveManager.write_dict(path, d), false, "autosave")
+		_write_jobs = jobs
+		# [x004] The garden is built here, off the main thread, from copies taken in this frame;
+		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
+		_write_task = WorkerThreadPool.add_task(func() -> void:
+			GardenSaveJob.finish(d, jobs)
+			box[0] = SaveManager.write_dict(path, d)
+			d.clear(), false, "autosave")
 		Hitch.mark("autosave gather", h)
 		return true
 	var ok: bool = write_dict(path, d)
@@ -347,9 +436,8 @@ func load_game() -> bool:
 			d = {}
 			if ext == "":
 				# Out of the way, so the next save never rotates the unreadable file over the good backup.
-				DirAccess.remove_absolute(path + BROKEN_EXT)
-				DirAccess.rename_absolute(path, path + BROKEN_EXT)
-				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, (path + BROKEN_EXT).get_file()])
+				var kept := set_aside(path, path)  # [O126] never over an older .broken
+				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, kept.get_file()])
 	if d.is_empty():
 		return false
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
@@ -360,6 +448,13 @@ func load_game() -> bool:
 			DirAccess.copy_absolute(path, newer)
 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
 	GameState.from_dict(migrate(d))
+	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
+	# apply the other half of every settlement only one of them recorded. Before the shared Parts
+	# wallet is restored, which then replaces the world's Parts with the newer receipt.
+	# [X015] After O135's settle_paid_drive, which charges an older world for the same drive token
+	# first; reconcile's drive half then sees the token and skips (no double charge).
+	Homeward.settle_paid_drive()
+	Settlement.reconcile(d)
 	CradleMode.CampaignParts.restore(d)
 	Pace.sync_flags()  # [pace]
 	EventBus.game_loaded.emit()
@@ -369,15 +464,70 @@ func load_game() -> bool:
 func delete_save(s: int = -1) -> void:
 	finish_write()  # [v5load]
 	var path: String = slot_path(s)
+	RemoteProgress.forget(path)  # [O180] a slot reused by a new campaign is read again
 	var dir: String = path.get_base_dir()
+	var removed := false
+	var newest := 0.0  # [X016] the erased copies' own newest stamp (see record_erased)
 	if DirAccess.dir_exists_absolute(dir):
 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
-			var ext: String = nm.trim_prefix(path.get_file())
-			if ext != nm and (ext in [".tmp", BACKUP_EXT, BROKEN_EXT] or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):
-				DirAccess.remove_absolute(dir.path_join(nm))
+			var ext: String = nm.to_lower().trim_prefix(path.get_file())  # [O217] a folding disk's other spelling is the same file
+			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
+				newest = maxf(newest, _stamp_of(dir.path_join(nm)))
+				removed = DirAccess.remove_absolute(dir.path_join(nm)) == OK or removed
 	if FileAccess.file_exists(path):
+		newest = maxf(newest, _stamp_of(path))
 		DirAccess.remove_absolute(path)
 		SteamService.on_deleted(path)  # [steam]
+		removed = true
+	if removed:
+		record_erased(dir, [path.get_file()], newest)
+	# [o170] The erased world's album pictures: the next world in this slot draws the same seed and
+	# would otherwise find them at the same paths.
+	remove_tree(dir.path_join("album").path_join("slot_%d" % (slot if s < 0 else s)))
+
+
+## [O121] What the player erased on purpose, kept next to the saves (and synced like one):
+## {"saved_unix", "erased": {file name: unix time}}. Without it a deletion leaves exactly the
+## files a sync or outside loss leaves, and another computer's cloud sync uploads the erased
+## files again. It only says what is gone on purpose: it never restores or imports anything.
+const ERASED_FILE: String = "erased.save"
+
+
+## [X016] A file's saved_unix (0 when unreadable).
+static func _stamp_of(path: String) -> float:
+	var v: Variant = read_dict(path).get("saved_unix", 0.0)
+	return float(v) if _number(v) else 0.0
+
+
+static func erased_record(dir: String) -> Dictionary:
+	var e: Variant = read_dict(dir.path_join(ERASED_FILE)).get("erased")
+	var out := {}
+	if e is Dictionary:
+		for nm: Variant in e:
+			if nm is String and _number(e[nm]):
+				out[nm] = float(e[nm])
+	return out
+
+
+## When `name` in `dir` was last erased on purpose, 0 if never. A copy saved after that is live.
+static func erased_at(dir: String, name: String) -> float:
+	return float(erased_record(dir).get(name, 0.0))
+
+
+## [X016] `newest`: the highest saved_unix among the erased copies. O110 lets a stamp run ahead of
+## this computer's clock (a save loaded from a computer whose clock is ahead, or several saves in
+## one second), and SteamCloud treats a copy stamped after the record as live: the record is
+## never older than what it erases.
+static func record_erased(dir: String, names: Array, newest: float = 0.0) -> void:
+	if names.is_empty():
+		return
+	var e := erased_record(dir)
+	var t := maxf(Time.get_unix_time_from_system(), newest if is_finite(newest) else 0.0)
+	for nm: String in names:
+		e[nm] = t
+	var path := dir.path_join(ERASED_FILE)
+	if write_dict(path, {"version": 1, "saved_unix": t, "erased": e}):
+		SteamService.on_saved(path)
 
 
 ## The save written before the current one stays next to it as <name>.bak: what load_game and the
@@ -387,9 +537,26 @@ const BACKUP_EXT: String = ".bak"
 const BROKEN_EXT: String = ".broken"
 
 
+## [O126] Moves an unreadable file out of the way as <save>.broken, or <save>.broken.2, .3, ...
+## when an older one is already there: a second damaged write must never delete the first
+## (it may be the only evidence, or the only partly recoverable copy, of an earlier loss).
+## Returns the path used.
+static func set_aside(from: String, save_path: String) -> String:
+	var to := save_path + BROKEN_EXT
+	var n := 2
+	while FileAccess.file_exists(to):
+		to = "%s%s.%d" % [save_path, BROKEN_EXT, n]
+		n += 1
+	DirAccess.rename_absolute(from, to)
+	return to
+
+
 static func write_dict(path: String, d: Dictionary) -> bool:
 	var tmp: String = path + ".tmp"
-	var bytes: PackedByteArray = JSON.stringify(d).to_utf8_buffer()
+	if GardenSaveJob.holds_shell(d):  # [x004] a garden left unbuilt: never write that file
+		push_error("Save still holds a garden placeholder, the last save is kept: %s" % path)
+		return false
+	var bytes: PackedByteArray = json_bytes(d)
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		push_error("Could not open save for writing: %s" % tmp)
@@ -409,8 +576,35 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path + BACKUP_EXT)
 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
+			# [O218] The rename was refused: keep the previous checkpoint as the backup by copying it
+			# (a file held open for reading still copies) before it is replaced below.
+			DirAccess.copy_absolute(path, path + BACKUP_EXT)
 			DirAccess.remove_absolute(path)
 	return DirAccess.rename_absolute(tmp, path) == OK
+
+
+## [O207] The UTF-8 bytes of JSON.stringify(d), the same bytes, built one value at a time two levels
+## down (the save's keys, then each key of a dictionary under them, such as orbit's cells and
+## planet), so the whole save never exists as one String: Godot strings hold 4 bytes a character, and
+## that String was the largest allocation of a save (Anvil: 11.4 M characters, 45+ MB, more than the
+## rest of the write together; the autosave's worker thread peaked at +83 MB).
+static func json_bytes(d: Variant, depth: int = 2) -> PackedByteArray:
+	if depth <= 0 or not (d is Dictionary) or (d as Dictionary).is_empty():
+		return JSON.stringify(d).to_utf8_buffer()
+	var keys: Array = (d as Dictionary).keys()
+	for k: Variant in keys:
+		if not (k is String):  # mixed key types sort differently here than inside JSON.stringify
+			return JSON.stringify(d).to_utf8_buffer()
+	keys.sort()  # JSON.stringify's sort_keys order
+	var out := PackedByteArray([0x7B])  # {
+	for i: int in keys.size():
+		if i > 0:
+			out.append(0x2C)  # ,
+		out.append_array(JSON.stringify(keys[i]).to_utf8_buffer())
+		out.append(0x3A)  # :
+		out.append_array(json_bytes((d as Dictionary)[keys[i]], depth - 1))
+	out.append(0x7D)  # }
+	return out
 
 
 ## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
@@ -532,7 +726,38 @@ static func migrate(d: Dictionary) -> Dictionary:
 		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
 		v = 7
 	d["version"] = v
+	unique_finds(d)  # [O190] every load, after the renames above
 	return d
+
+
+## [O190] Owned-find lists hold each id once. A legacy save can repeat one (a v4 save with both the
+## Ledger memo and the pause memo it was renamed to, two worlds' lists joined): the counters, the
+## Museum plinths and the eggs_wild achievement read list sizes, so a repeat filled them early.
+## Order and every distinct id are kept. CD copies (songs.scratched) repeat on purpose and are left.
+const UNIQUE_FLAGS: Array[String] = ["trinkets", "treasures", "shards_found", "eggs_found", "eggs_wild", "museum_eggs",
+	"codex", "skins_unlocked", "pet_friends"]
+const UNIQUE_NESTED: Dictionary = {"songs": "found", "glim": "owned"}
+static func unique_finds(d: Dictionary) -> void:
+	var flags: Variant = d.get("flags")
+	if not (flags is Dictionary):
+		return
+	var lists: Array = []
+	for k: String in UNIQUE_FLAGS:
+		if (flags as Dictionary).get(k) is Array:
+			lists.append(flags[k])
+	for k: String in UNIQUE_NESTED:
+		var b: Variant = (flags as Dictionary).get(k)
+		if b is Dictionary and (b as Dictionary).get(UNIQUE_NESTED[k]) is Array:
+			lists.append(b[UNIQUE_NESTED[k]])
+	for list: Array in lists:
+		var seen: Dictionary = {}
+		var out: Array = []
+		for v: Variant in list:
+			if not seen.has(str(v)):
+				seen[str(v)] = true
+				out.append(v)
+		if out.size() != list.size():
+			list.assign(out)
 
 
 ## [money] v1 -> v2: fold the old currencies (bolts, sheet metal, plastic, glass, Data, compost,

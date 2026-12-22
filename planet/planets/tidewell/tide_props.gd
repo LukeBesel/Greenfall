@@ -1006,6 +1006,7 @@ static func prim_of(mesh: Mesh, mask: int = -1) -> Array:
 	var key: String = "prim_%d_%d" % [mesh.get_instance_id(), mask]
 	if _cache.has(key):
 		return _cache[key]
+	_prune_prims()
 	var a: Array = mesh.surface_get_arrays(0)
 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
@@ -1031,7 +1032,21 @@ static func prim_of(mesh: Mesh, mask: int = -1) -> Array:
 		idx.append_array([src_idx[t], src_idx[t + 1], src_idx[t + 2]])
 	var out: Array = [v, n, cols, uv, idx]
 	_cache[key] = out
+	_prim_src[key] = weakref(mesh)
 	return out
+
+
+## [O206] prim key -> WeakRef of its source mesh. Meshes from a scene file (rocks, coils, hulls) come
+## back as new objects on every Tidewell load, so their keys (instance ids) were never hit again
+## and each visit kept 7 more primitive sets (about 79 KB) for the session. Gone sources are dropped.
+static var _prim_src: Dictionary = {}
+
+
+static func _prune_prims() -> void:
+	for k: Variant in _prim_src.keys():
+		if (_prim_src[k] as WeakRef).get_ref() == null:
+			_prim_src.erase(k)
+			_cache.erase(k)
 
 
 ## A kit primitive as a plain ArrayMesh (for custom-material batches such as Rime's glassy ice).

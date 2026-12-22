@@ -4,6 +4,7 @@ extends Node3D
 
 const RANGE_M := 18.0
 const MIN_YARD_M := 220.0
+const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const REWARD := 5
 const TOSS_S := 0.45
 const ACCENT := Color("#ffbd48")
@@ -36,6 +37,8 @@ static func claim(flags: Dictionary, id: int) -> bool:
 	if id < 0 or flags.has(key):
 		return false
 	flags[key] = true
+	if is_same(flags, GameState.flags):
+		Settlement.note_once(key)  # [x007] the Parts go to the shared wallet, the flag stays in the world
 	return true
 
 
@@ -64,7 +67,10 @@ func _physics_process(delta: float) -> void:
 		_find()
 		if cell < 0:
 			return
-	if not so.globe.cells.is_dirty(cell) or global_position.distance_squared_to(lumi.global_position) > 65.0 * 65.0:
+	# A started fight (a hit landed or a tin in the air) outlives tile completion:
+	# the reward belongs to the kill. An untouched beetle still leaves restored ground.
+	var engaged := hits > 0 or _flight >= 0.0
+	if (not engaged and not so.globe.cells.is_dirty(cell)) or global_position.distance_squared_to(lumi.global_position) > 65.0 * 65.0:
 		_clear()
 		return
 	_clock += delta

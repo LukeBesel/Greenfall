@@ -389,6 +389,38 @@ func _hex(cam: Camera3D, surf: SphereSurface, c: int) -> PackedVector2Array:
 	return hull
 
 
+## [O056] The four side planes of the pyramid of rays through `rect` (outward normals). A ground
+## point whose screen position lies in `rect` is inside it, so a hex whose centre lies more than
+## HEX_SLACK_M outside any plane has no corner in `rect`: the paint loop's on-screen test
+## (poly[0] in the same rect) cannot pass. Empty when the camera is not set up (no shortcut).
+const HEX_SLACK_M: float = 15.0  # > any hex's centre-to-corner distance (10 m hexes: about 6 m)
+
+
+static func view_pyramid(cam: Camera3D, rect: Rect2) -> Array[Plane]:
+	var out: Array[Plane] = []
+	if cam == null or not cam.is_inside_tree():
+		return out
+	var o := cam.project_ray_origin(rect.get_center())
+	var pts: Array[Vector2] = [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]
+	var rays: Array[Vector3] = []
+	for p: Vector2 in pts:
+		rays.append(cam.project_ray_normal(p))
+	var inside := cam.project_ray_normal(rect.get_center())
+	for i: int in 4:
+		var n := rays[i].cross(rays[(i + 1) % 4]).normalized()
+		if n.dot(inside) > 0.0:
+			n = -n
+		out.append(Plane(n, o))
+	return out
+
+
+static func outside_view(planes: Array[Plane], p: Vector3) -> bool:
+	for pl: Plane in planes:
+		if pl.distance_to(p) > HEX_SLACK_M:
+			return true
+	return false
+
+
 var _opening := 0.0
 
 
@@ -448,6 +480,7 @@ func _draw() -> void:
 			draw_arc(size * 0.5, maxf(0.1, radius - i * 6), 0, TAU, 96, Color(0.27, 0.94, 1.0, _opening * (0.65 - 0.2 * i)), 2.0 + i * 3, true)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
+	var view_planes := view_pyramid(cam, Rect2(Vector2(-80, -80), size + Vector2(160, 160)))
 	var order: Array = crew.zones.keys()
 	order.erase(cmd.role)
 	order.append(cmd.role)
@@ -462,6 +495,8 @@ func _draw() -> void:
 				continue
 			if drawn > 900:
 				break
+			if outside_view(view_planes, surf.ground(cmd.grid.centers[c])):
+				continue  # [O056] cannot pass the test below; skips six projections and a hull
 			var poly: PackedVector2Array = _hex(cam, surf, c)
 			if poly.size() < 3 or not Rect2(Vector2(-80, -80), size + Vector2(160, 160)).has_point(poly[0]):
 				continue

@@ -203,6 +203,7 @@ func test_each_slot_column_and_raised_bed_remain_independent_on_repeat_saves() -
 	assert_true(g.persist().cells.is_empty())
 	# An old three-column cell loads with no partial growth. A cell whose
 	# slots cannot be materialized still needs to survive the next save.
+	latest = latest.duplicate(true)  # [O055] a snapshot is read-only: edit a copy
 	latest.cells["1"].pop_back()
 	latest.cells["3"] = first.cells["1"].duplicate()
 	GameState.world = {"garden": latest}
@@ -252,7 +253,7 @@ func test_budgeted_restore_gives_the_loader_frames_between_complete_cells() -> v
 		g.slot_stage[slot] = h % 4
 		g.slot_water[slot] = 2.75
 		g.slot_progress[slot] = 0.375
-	var saved := g.persist()
+	var saved := g.persist().duplicate(true)  # [O055] a snapshot is read-only: edit a copy
 	saved["beds"] = [[2, 1, 5.4]]
 	GameState.world = {"garden": saved}
 	var restored: Garden = autofree(QuietGarden.new())

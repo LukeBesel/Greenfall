@@ -85,6 +85,10 @@ func rebuild() -> void:
 ## the full meshes before: all 98k triangles of him, rebuilt every few seconds in Command view.
 ## Kept per mesh and surface: the rig's meshes do not change, only where they are.
 static var _coarse_cache: Dictionary = {}
+## [O053] key -> WeakRef of the rig mesh. Lumi's rig is loaded again with every planet scene: its
+## meshes come back as new objects with new RIDs, so the old keys could never be hit again (4 meshes,
+## about 0.25 MB, kept per planet load). Entries whose rig mesh is gone are dropped.
+static var _coarse_src: Dictionary = {}
 
 
 static func _coarse(mesh: Mesh, s: int) -> Mesh:
@@ -108,7 +112,12 @@ static func _coarse(mesh: Mesh, s: int) -> Mesh:
 	arrays[Mesh.ARRAY_WEIGHTS] = null
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	for k: Variant in _coarse_src.keys():
+		if (_coarse_src[k] as WeakRef).get_ref() == null:
+			_coarse_src.erase(k)
+			_coarse_cache.erase(k)
 	_coarse_cache[key] = out
+	_coarse_src[key] = weakref(mesh)
 	return out
 
 

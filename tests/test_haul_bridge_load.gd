@@ -148,7 +148,9 @@ func test_haulers_take_the_open_street_without_skipping_either_bridge_ramp() -> 
 		if visible:
 			crew._refresh_swarm_obstacles(2.5)
 		else:
-			assert_true(crew.swarm.obstacles.is_empty(), "Lumi is away from town")
+			# [o042] set_obstacles now builds the swarm's walls at once so a re-plan can pull round them.
+			# With Lumi away from town no near body reads them: clear them so the record route is planned alone.
+			crew.swarm.obstacles = []
 		for returning: bool in [false, true]:
 			var route := _town_route(visible, returning)
 			var lane: Array = crew.crossing.lanes[crew.crossing.west_end if returning else crew.crossing.east_end]

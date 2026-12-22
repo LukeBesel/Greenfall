@@ -34,6 +34,13 @@
       "rocket_tier_": "A bigger rocket can fly to more bases."
     },
     "by_kind": {
+      "stat:ark_bridge_opened": "Pause > Ark Bridge: the Cradle's world select and Heirloom shop.",
+      "stat:worlds_seeded": "Pause > Ark Bridge: choose a seed from the vault to start a new world.",
+      "stat:heirloom_levels": "Heirlooms are bought in Pause > Ark Bridge and travel to every world.",
+      "stat:decor_placed": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
+      "stat:decor_kinds": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
+      "stat:decor_charm_best": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
+      "stat:eggs_found": "Find every curiosity. Codex > Curiosities has the hints.",
       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
       "stat:junk_dumps": "The bin turns trash into cubes.",
       "stat:upgrades_bought": "Better tools mean more trash in every trip.",

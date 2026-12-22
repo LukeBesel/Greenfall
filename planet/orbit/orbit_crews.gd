@@ -446,9 +446,9 @@ func region_summary(sm: SiteManager) -> Dictionary:
 ## The home crew has its own river routes. Lake jobs keep their old range.
 func _land_rings(h: int) -> int:
 	var sm := globe.site_manager
-	if h != crew.hub_cell and sm and sm.planet_id == "verdance" and crew.rings < SiteManager.REGION_RINGS:
-		for i: int in range(1, sm.sites.size()):
-			if int(sm.sites[i]["cell"]) == h and HubPlan.woken(i):
+	if (h != crew.hub_cell or crew.crossing == null) and sm and crew.rings < SiteManager.REGION_RINGS:
+		for i: int in sm.sites.size():
+			if int(sm.sites[i]["cell"]) == h and (i == 0 or HubPlan.woken(i)):
 				return SiteManager.REGION_RINGS
 	return crew.rings
 
@@ -468,7 +468,35 @@ func _region_lists(h: int) -> Array:
 		land = crew.crossing.region(land)
 	# The saved estimate and the actual landing use the same connected land.
 	# haul_land refreshes on a bridge repair. Skimmers still get every lake.
-	return [crew.filter_land(h, land), _regions[h][1]]
+	return [_order_first(h, crew.filter_land(h, land)), _regions[h][1]]
+
+
+## A loaded or far crew works its painted clean order before the rest of
+## its region (SphereCrew.claim_dirty). Away work takes cells in list order
+## (SphereWork.take_units), so the order goes first, nearest the hub first,
+## including painted cells just past the region ring that the crew reaches.
+func _order_first(h: int, land: PackedInt32Array) -> PackedInt32Array:
+	var zone: Dictionary = crew.zone_for("clean", h)
+	if zone.is_empty():
+		return land
+	var painted: Array = []
+	for c: Variant in zone:
+		if globe.cells.state[int(c)] != 5:
+			painted.append(int(c))
+	painted.sort_custom(func(a: int, b: int) -> bool: return globe.grid.distance_m(h, a) < globe.grid.distance_m(h, b))
+	var first := PackedInt32Array(painted)
+	if crew.crossing != null and h == crew.hub_cell:
+		first = crew.crossing.region(first)
+	first = crew.filter_land(h, first)
+	if first.is_empty():
+		return land
+	var seen: Dictionary = {}
+	for c: int in first:
+		seen[c] = true
+	for c: int in land:
+		if not seen.has(c):
+			first.append(c)
+	return first
 
 
 ## This planet's crews catch up on `play_s` seconds of PLAY they worked while Lumi was on another

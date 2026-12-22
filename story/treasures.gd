@@ -129,10 +129,11 @@ static func cds(pid: String) -> Array[Dictionary]:
 	if sites.is_empty():
 		return out
 	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))
+	var bonus: String = str(Tunes.cfg().get("first_cd", {}).get("bonus_track", ""))  # owned with the first CD: no base of its own
 	var i: int = 0
 	for s: Dictionary in Tunes.songs():
 		var sid: String = str(s["id"])
-		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or not Tunes.has_file(sid):
+		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or sid == bonus or not Tunes.has_file(sid):
 			continue
 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
 			"name": Tunes.title(sid)})

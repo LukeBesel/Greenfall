@@ -14612,7 +14612,7 @@ msgstr "Un televisor sobre una silla de jardín sigue encendido. Ajusta la anten
 msgid "The Golden Cube"
 msgstr "El Cubo Dorado"
 
-#: data/museum.json:exhibits[curiosities].hint
+#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
 msgid "Find every curiosity. Codex > Curiosities has the hints."
 msgstr "Encuentra todas las curiosidades. Las pistas están en Códice > Curiosidades."
 
@@ -18071,6 +18071,22 @@ msgstr "Una base despierta sigue limpiando y hace más fuerte la señal."
 #: data/story_reasons.json:goal_reasons
 msgid "A bigger rocket can fly to more bases."
 msgstr "Un cohete más grande puede volar a más bases."
+
+#: data/story_reasons.json:goal_reasons
+msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
+msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."

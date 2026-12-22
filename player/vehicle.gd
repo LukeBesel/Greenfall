@@ -41,6 +41,7 @@ var _pitch: float = 0.0
 var _prev_fwd := Vector3.ZERO
 var _prev_spd: float = 0.0
 var _own_t: float = 0.0
+var _ride_bales: Array[JunkCube] = []  # [O081] bales Lumi pressed on this ride: E picks them up first
 
 
 ## Adds the hover-sled to the Upgrades list for this session (globe scenes only, so the flat
@@ -71,6 +72,7 @@ func _ready() -> void:
 	_model = _build_model()
 	add_child(_model)
 	visible = owned_tier() > 0  # [v1yard]
+	EventBus.cube_made.connect(_on_cube_made)
 
 
 func _process(delta: float) -> void:
@@ -79,6 +81,8 @@ func _process(delta: float) -> void:
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
 		_own_t = 0.5
 		visible = mounted or owned_tier() > 0
+		if visible and not mounted:
+			_unbury()
 	if not visible:
 		return
 	_set_lit(mounted)
@@ -130,7 +134,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
 	if mounted:
 		dismount()
-	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
+	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
 		mount()
 	else:
 		return
@@ -139,17 +143,66 @@ func _unhandled_input(event: InputEvent) -> void:
 		(lumi.input as PlayerInput).swallow()
 
 
+## [O224] A town that streams in (or grows) where the sled was parked can bury it in a building, out
+## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground.
+func _unbury() -> void:
+	if lumi == null or lumi.world == null or not is_inside_tree() or global_position.distance_to(lumi.global_position) > 60.0:
+		return
+	var q := PhysicsShapeQueryParameters3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.0, 0.6, 1.8)
+	q.shape = box
+	q.collision_mask = PhysLayers.SOLID
+	var u: Vector3 = global_position.normalized()
+	q.transform = Transform3D(global_basis, global_position + u * 0.5)
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 4):
+		var co: Object = hit.get("collider")
+		if co is Node and (co as Node).is_in_group("ground"):
+			continue
+		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
+		if t == null:
+			return
+		var to: Vector3 = t.open_spot(global_position)
+		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
+		return
+
+
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
 func prompt() -> String:
 	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return ""  # [v1yard] not there until it is bought
+	if _bale_first():
+		return ""  # [O081] Patch's "pick up" prompt has E
 	return tr("Ride the hover-sled")
+
+
+## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
+## leaves him 1.6 m from the sled, inside REACH, and E rode the sled again instead. [X012] Only
+## those bales: any other bale lying by the parked sled leaves E to the sled, as before
+## (tools/walk_input.gd "E by the sled: Lumi gets on").
+func _bale_first() -> bool:
+	for i: int in range(_ride_bales.size() - 1, -1, -1):
+		if not is_instance_valid(_ride_bales[i]) or _ride_bales[i].carried:
+			_ride_bales.remove_at(i)  # sold, merged or already picked up
+	if _ride_bales.is_empty():
+		return false
+	var c: JunkCube = lumi.pickup_target()
+	return c != null and _ride_bales.has(c)
+
+
+func _on_cube_made(_info: Dictionary) -> void:
+	if not mounted or lumi == null:
+		return
+	var c: Variant = lumi.get("_ejected_bale")  # Patch._spawn_cube sets it just before cube_made
+	if c is JunkCube and is_instance_valid(c):
+		_ride_bales.append(c)
 
 
 func mount() -> void:
 	if mounted or lumi == null or lumi.sphere_motor == null:
 		return
 	tier = maxi(owned_tier(), 1)
+	_ride_bales.clear()  # [X012] bales of the last ride left on the ground are plain bales now
 	var m: SphereMotor = lumi.sphere_motor
 	_saved = {"speed_mult": m.speed_mult, "boost_mult": m.boost_mult, "accel": m.accel, "decel": m.decel,
 		"turn": m.turn_rate, "ride": m.ride_height}
@@ -172,6 +225,7 @@ func mount() -> void:
 func dismount() -> void:
 	if not mounted or lumi == null:
 		return
+	var step: Vector3 = _clear_step()  # [O088] while he still rides: the ground under the sled
 	var m: SphereMotor = lumi.sphere_motor
 	m.speed_mult = float(_saved.get("speed_mult", 1.0))
 	m.boost_mult = float(_saved.get("boost_mult", 4.0))
@@ -181,16 +235,79 @@ func dismount() -> void:
 	m.ride_height = float(_saved.get("ride", 0.0))
 	var up: Vector3 = lumi.up()
 	var at: Vector3 = lumi.global_position - up * RIDE_LIFT
-	var side: Vector3 = lumi.global_basis.x
 	var root: Node = lumi.get_parent()
 	lumi.remove_child(self)
 	root.add_child(self)
 	global_transform = Transform3D(lumi.global_basis, at)
 	_model.position = Vector3.ZERO
 	_model.rotation = Vector3.ZERO
-	lumi.global_position += side * 1.6
+	lumi.global_position += step
 	mounted = false
 	mounted_changed.emit(false)
+
+
+## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the
+## same at 2.4 m), the first spot his body fits with nothing solid in between (a wall, a fence, a
+## bridge railing), ground within STEP_DROP of what the sled rides on (not off a deck, a roof or a
+## crate) and no lake he could not walk on (unless the sled is over water already). None: he
+## gets off in place, over the parked sled (it has no collider), so he can always get back on.
+const STEP_OFFSETS: Array[Vector2] = [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]
+const STEP_RANGES: Array[float] = [1.6, 2.4]
+const STEP_DROP: float = 0.6
+
+
+func _clear_step() -> Vector3:
+	var b: Basis = lumi.global_basis
+	if not lumi.is_inside_tree() or lumi.sphere == null:
+		return b.x * 1.6
+	var space := lumi.get_world_3d().direct_space_state
+	var u: Vector3 = lumi.up()
+	var deck: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
+	var wet: bool = lumi._water_at(lumi.global_position)
+	var hover: bool = lumi.stat("hover_water") >= 1.0 or (lumi.world != null and lumi.world.has_meta("hover_water"))
+	for r: float in STEP_RANGES:
+		for o: Vector2 in STEP_OFFSETS:
+			var d: Vector3 = (b.x * o.x + b.z * o.y) * r
+			if _step_fits(space, u, deck, d, wet or hover):
+				return d
+	return Vector3.ZERO
+
+
+func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: Vector3, wet_ok: bool) -> bool:
+	var to: Vector3 = deck + d
+	if not wet_ok and lumi._water_at(to):
+		return false
+	var ex: Array[RID] = [lumi.get_rid()]
+	var gnd: Vector3 = to - u * lumi.sphere.altitude(to)
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(to + u * 1.2, to - u * 3.0, PhysLayers.SOLID, ex))
+	if not hit.is_empty() and ((hit["position"] as Vector3) - gnd).dot(u) > 0.0:
+		gnd = hit["position"]
+	if (deck - gnd).dot(u) > STEP_DROP:
+		return false
+	# Nothing solid on the way at body height: a slim box swept from the sled to the spot (rays
+	# slipped between a railing's two bars).
+	var sweep := PhysicsShapeQueryParameters3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(0.3, 0.9, 0.3)
+	sweep.shape = slab
+	sweep.collision_mask = PhysLayers.SOLID
+	sweep.exclude = ex
+	sweep.transform = Transform3D(lumi.global_basis, deck + u * 0.75)
+	sweep.motion = gnd - deck
+	if space.cast_motion(sweep)[0] < 1.0:
+		return false
+	var cs: CollisionShape3D = lumi._shape
+	if cs == null or cs.shape == null:
+		return true
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cs.shape
+	q.collision_mask = PhysLayers.SOLID
+	q.exclude = ex
+	q.transform = Transform3D(lumi.global_basis, gnd + u * (cs.position.y + 0.02))
+	for h2: Dictionary in space.intersect_shape(q, 8):
+		if not (h2["collider"] is Node and (h2["collider"] as Node).is_in_group("ground")):
+			return false
+	return true
 
 
 # --- Model ------------------------------------------------------------------------------------

@@ -80,12 +80,7 @@ static func write_cell(cells: SphereCells, field: SphereField, c: int, left: flo
 	if SphereCells.clean_left(left):  # [v2feel] the shared clean rule (95% cleared sweeps the rest)
 		left = 0.0  # SphereCells.is_dirty's threshold: a crumb is a clean cell
 	if field != null and field.materialized[c] == 1:
-		var was_clean: bool = field.hex_clean[c] == 1
-		gone = field.reduce_to(c, left)
-		# HexField counts every flip. The globe tracks land only, just as in
-		# SphereCrew's visible piece work and when rebuilding a saved field.
-		if not was_clean and field.hex_clean[c] == 1 and (field.hex_water[c] == 1 or field.hex_hub[c] == 1):
-			field.cleaned_count -= 1
+		gone = field.reduce_to(c, left)  # SphereField.remove_piece counts land flips only
 		var real_left: float = 1.0 - field.removed_fraction(c) if field.hex_clean[c] == 0 else 0.0
 		cells.set_junk(c, real_left if left > 0.0 else 0.0)
 	else:

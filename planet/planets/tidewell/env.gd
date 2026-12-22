@@ -357,7 +357,7 @@ func _process(delta: float) -> void:
 		ocean_mat.set_shader_parameter("clarity_bonus", Economy.stat("lake_clarity") if Economy.has_method("stat") else 0.0)
 	for b: Node3D in _beams:
 		if b.is_visible_in_tree():
-			b.rotation.y += delta * 0.6
+			b.rotation.y = wrapf(b.rotation.y + delta * 0.6, -PI, PI)  # [O060] float32 angle
 	if _beam_mat:
 		# A hair-thin sweep by day, a soft (still thin) beam at night.
 		var sd: Node = world.get("sky_director")

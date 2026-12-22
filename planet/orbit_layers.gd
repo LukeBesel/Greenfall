@@ -43,7 +43,11 @@ func _build() -> void:
 	sky.player_fn = func() -> Vector3: return patch.global_position
 	sky.eye_fn = func() -> Vector3: return so.cam.camera.global_position if so.cam and so.cam.camera else patch.global_position
 	sky.space_fn = func() -> bool: return day.space_view
-	sky.clean_fn = func() -> float: return g.cells.clean_fraction()
+	# O057: SphereCells keeps world_counts as cells change; clean_fraction() walked every cell
+	# (655k on Anvil: ~20 ms every 4 s).
+	sky.clean_fn = func() -> float:
+		var wc: Vector2i = g.cells.world_counts
+		return float(wc.x) / maxf(1.0, float(wc.y))
 	sky.fog_scale = 0.27 if so.view_mode == "command" else 1.0
 	w.add_child(sky)
 	var forced: bool = DevHooks.has("orbit-time") or not GameState.flags.has("orbit_spin")

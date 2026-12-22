@@ -69,7 +69,8 @@ func test_saved_mixed_crew_splits_the_last_load_by_pickup_rate() -> void:
 	]
 	save.orbit.robots.robots = bots
 	var stay := {"away_s": 600.0}
-	var expected := (10.0 * 0.5 + 30.0 * 1.5) * CrewRate.AVG_VALUE_PER_UNIT
+	# [O021] the saved planet's trade multiplier (no far base restored in this save)
+	var expected := (10.0 * 0.5 + 30.0 * 1.5) * CrewRate.AVG_VALUE_PER_UNIT * RemoteProgress.away_trade_mult("verdance", [])
 	var waiting := RemoteProgress.pending(RemoteProgress.snapshot_from_save(save), stay)
 	assert_eq(waiting.units, 40.0)
 	assert_eq(waiting.cubes, 0.0)
@@ -665,7 +666,8 @@ func test_globe_estimate_follows_the_arrival_maths() -> void:
 	var land_500: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 1}, {"type": "haulbug", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
 	var land_900: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
 	assert_almost_eq(float(e["units"]), float(land_500["units"]) + float(land_900["units"]), 0.01, "each hub's crew on its own region, at factor()")
-	assert_almost_eq(float(e["cubes"]) + float(e["waiting_value"]), float(land_500["cubes"]) + float(land_900["waiting_value"]), 0.01,
+	var m: float = float(s.get("trade_mult", 1.0))  # [O021] arrive() pays the planet's trade multiplier
+	assert_almost_eq(float(e["cubes"]) + float(e["waiting_value"]), (float(land_500["cubes"]) + float(land_900["waiting_value"])) * m, 0.01,
 		"hub 900 has no hauler: its bales wait (paid all the same)")
 	var capped: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S * 3.0})
 	var at_cap: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S})
@@ -804,4 +806,4 @@ func test_unfinished_landing_retries_only_before_destination_checkpoint() -> voi
 	assert_true(RemoteProgress.landing_claim(w, 1).is_empty(), "a saved payout never repeats")
 	RemoteProgress.add_away(w, 180.0)
 	var next := RemoteProgress.landing_claim(w, 1)
-	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0})
+	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0, "upto": 180.0})  # [o169] the claim records how far it pays

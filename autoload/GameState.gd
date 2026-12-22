@@ -170,7 +170,12 @@ func _credit_currency(id: String, amount: BigNum, kind: Credit) -> void:
 func can_afford(id: String, amount: BigNum) -> bool:
 	if not Currencies.is_currency(id) and Currencies.is_legacy(id):  # [money]
 		return get_currency(Currencies.canonical(id)).gte(amount.mul_f(float(Currencies.resolve(id, 1.0)[1])))
-	return get_currency(id).gte(amount)
+	var balance := get_currency(id)
+	if balance.exponent < 15 and amount.exponent < 15:
+		# [O109] Below 1e15 the wallet is a double: compare the snapped values exactly. BigNum's
+		# relative tolerance (4e-15 of the larger) exceeds a whole unit above 2.5e14 and waived it.
+		return Currencies.snap_amount(balance.to_float()) >= Currencies.snap_amount(amount.to_float())
+	return balance.gte(amount)
 
 
 func spend(id: String, amount: BigNum) -> bool:
@@ -429,7 +434,29 @@ func to_dict() -> Dictionary:
 	for k: String in currencies:
 		cur[k] = (currencies[k] as BigNum).serialize()
 	# The stamp is for the title screen and Steam Cloud ("which file is newer"), nothing else.
-	saved_unix = Time.get_unix_time_from_system()
+	# [O110] Never behind the stamp this game was loaded with: a clock set back, or a computer
+	# whose clock is behind the one that wrote the loaded save, still writes the newer file.
+	saved_unix = Time.get_unix_time_from_system() if not is_finite(saved_unix) else maxf(Time.get_unix_time_from_system(), saved_unix + 1.0)
+	# [O055] A read-only garden (Garden.persist_sparse, made fresh for each save and never changed
+	# after) is shared with the save thread, not deep-copied: on a planted planet the copy was
+	# 100+ ms of the autosave's frame. The copy keeps its key and place.
+	var gd: Variant = world.get("garden")
+	if gd is Dictionary and (gd as Dictionary).is_read_only():
+		world["garden"] = null
+		var d: Dictionary = _to_dict(cur)
+		world["garden"] = gd
+		var hubs: Array = [d["world"]]
+		hubs.append_array((d["districts"] as Dictionary).values())
+		if (d["orbit"] as Dictionary).get("hub_worlds") is Dictionary:
+			hubs.append_array((d["orbit"]["hub_worlds"] as Dictionary).values())
+		for h: Variant in hubs:
+			if h is Dictionary and (h as Dictionary).has("garden") and h["garden"] == null:
+				h["garden"] = gd
+		return d
+	return _to_dict(cur)
+
+
+func _to_dict(cur: Dictionary) -> Dictionary:
 	return {
 		"version": SAVE_VERSION,
 		"created_unix": created_unix,
@@ -462,6 +489,10 @@ func from_dict(d: Dictionary) -> void:
 	var ups: Dictionary = d.get("upgrades", {})
 	for k: String in ups:
 		upgrades[k] = int(ups[k])
+		# [O015] A level the data no longer allows (a balance pass lowered max_level, a damaged
+		# or edited save) grants only the maximum. Unknown ids are kept as they are.
+		if Economy.upgrade_defs.has(k) and Economy.upgrade_max(k) >= 0:
+			upgrades[k] = clampi(int(upgrades[k]), 0, Economy.upgrade_max(k))
 	var st: Dictionary = d.get("stats", {})
 	for k: String in st:
 		stats[k] = st[k]

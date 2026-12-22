@@ -202,8 +202,8 @@ func _carried_n() -> int:
 	return (c as Array).size() if c is Array else 0
 
 
-## What Patch._handle_interact would act on now: a prompt, a bale in hand, a bale in reach, a
-## buried part, or something of the world's (the bench, a shard, the seed tin). Not mid bale press.
+## What Patch._handle_interact would act on now: a prompt, a bale in hand, a bale in reach
+## or something of the world's (the bench, a shard, the seed tin). Not mid bale press.
 func _usable_now() -> bool:
 	var b: Node = body
 	if not is_instance_valid(b):
@@ -219,9 +219,6 @@ func _usable_now() -> bool:
 		return true
 	if b.has_method("nearest_loose_cube") and b.call("nearest_loose_cube") != null \
 			and (not b.has_method("carry_cap") or n < int(b.call("carry_cap"))):
-		return true
-	var det: Variant = b.get("detector")
-	if det is Object and (det as Object).has_method("can_dig") and bool((det as Object).call("can_dig")):
 		return true
 	var w: Variant = b.get("world")
 	return w is Object and (w as Object).has_method("interact_prompt") and str((w as Object).call("interact_prompt", b)) != ""

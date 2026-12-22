@@ -57,7 +57,8 @@ var _cell_parts: Dictionary = {}  # cell -> PackedInt32Array of part ids
 var _part_key := PackedInt32Array()  # part id -> cell * 4 + k (save key)
 var _found_keys: Dictionary = {}  # saved found parts (cell * 4 + k -> true), applied on materialize
 var _cell_landmark: Dictionary = {}  # cell -> index into landmarks
-var _saved_unlocked: Dictionary = {}  # cells of a locked biome a save says are open
+var _saved_unlocked: Dictionary = {}
+var _saved_taken: Dictionary = {}  # [o167] cell -> base64 bitmask of slots already gone (to_dict "taken")  # cells of a locked biome a save says are open
 ## [v1yard] func(dir: Vector3) -> bool: ground where no piece may lie (the start yard's pad, the
 ## pod, building footprints; YardKeepOut). Pieces that land there are re-rolled, then dropped.
 var keep_out: Callable
@@ -68,9 +69,16 @@ var pile_block: Callable  # [v5look] (cell) -> bool: no junk mounds on this cell
 ## heap there wedged its colliders in between the ruin's and boxed Lumi in (clear_piles_near).
 var pile_clear: Array = []
 var after_lay: Callable  # [v8hex] (cell) -> void: a land cell's pieces are all laid (the start area's collider tidy queues it)
+## [opus O031] (cell) -> void: a dirty land cell laid no piece at all (every draw fell in the
+## keep-out: wholly under hinterland or outskirts buildings). Nothing there can ever be scooped,
+## so SiteManager makes it building ground (F_HUB), as it does for town footprints.
+var empty_cell: Callable
 var before_lay: Callable  # [v6qa] (cell) -> void: called before a land cell's pieces are laid (the hinterland decides its roads there)
 ## [v1yard] Cells with no big items (cell -> true): the start's cells, as the flat game's first hexes.
 var small_only: Dictionary = {}
+## [o036] Cells round the start pad, past small_only, that hold nothing over Lift I (no tyres, TVs,
+## fridges): "Lift I clears all junk within 80 m of the start pad" (StartArea.lift1_radius_m).
+var lift1_only: Dictionary = {}
 const KEEP_OUT_TRIES: int = 8
 
 
@@ -109,9 +117,8 @@ func _init(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 		var j: float = jk[i]
 		if st[i] == 5:
 			hex_water[i] = 1
-			if j > SphereCells.CLEAN_LEFT:
+			if j > SphereCells.CLEAN_LEFT:  # [opus O038] a lake is cleaned but never counted (counts_hex)
 				hex_left[i] = j
-				junk_hex_count += 1
 			else:
 				hex_left[i] = 0.0
 				hex_clean[i] = 1
@@ -270,7 +277,9 @@ func _mz_begin(cell: int) -> bool:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, cell, 911])
 	var left: float = cells.junk[cell]
-	var count: int = int(round(DRAW_PIECES * density * left))  # [v1world]; [planet-looks] density 1 on Verdance
+	# [o167] Always the whole draw: a part-cleared cell lays every slot and its first slots go (the
+	# order reduce_to takes them in), so the pieces left are the same ones after a revisit.
+	var count: int = int(round(DRAW_PIECES * density))  # [v1world]; [planet-looks] density 1 on Verdance
 	var ctr: Vector3 = grid.centers[cell]
 	var f: Basis = SphereGrid.frame(ctr)
 	var piles: Array = [] if cells.has_flag(cell, SphereCells.F_SITE) or (pile_block.is_valid() and bool(pile_block.call(cell))) else _clear_of(cell, _roll_piles(cell))  # [orbD] mounds wedged against kerbs and kit walls stalled Lumi; site cells keep loose junk only
@@ -302,9 +311,10 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 	var vol_sum: float = _mz["vol_sum"]
 	var out: PackedInt32Array = _mz["out"]
 	var k: int = int(_mz["k"]) - 1
+	var k0: int = k
 	while k + 1 < count:
 		k += 1
-		if budget_us > 0 and (k & 3) == 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if (k & 3) == 0 and BuildBudget.slice_over(t0, budget_us, k - k0):
 			_mz["k"] = k
 			_mz["vol_sum"] = vol_sum
 			_mz["out"] = out
@@ -347,6 +357,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 			mdl = biome_model(mdl, Economy.junk_ids[ti], cell, cell * 4096 + k)  # keyed by cell and slot: the same swap after a reload
 		if small_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.MEDIUM_VOL:  # [v1yard] no big items at the start; [v2feel] nor medium: all liftable at Lift 0
 			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size())
+		elif lift1_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.LARGE_VOL:  # [o036] Lift I lifts it
+			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size(), Pace.LARGE_VOL)
 		var mid: String = str(mdl.get("id", ""))
 		var vol: float = float(mdl.get("vol", 0.5))
 		var lie: bool = rng.randf() < float(mdl.get("lie", 0.3))
@@ -369,28 +381,55 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		vol_sum += vol
 	hex_pieces[cell] = out
 	# The cell's ledger in volume: total so that left / total stays the cell's junk fraction.
-	_scale_cell(out, vol_sum, FLAT_HEX_VOL * left)
+	_scale_cell(out, vol_sum, FLAT_HEX_VOL)
+	var gone: float = FLAT_HEX_VOL * (1.0 - left)  # [o167] the part already cleared
+	if _saved_taken.has(cell):  # the very slots that went (saved); then, if more went since, first slots
+		var bits: PackedByteArray = Marshalls.base64_to_raw(str(_saved_taken[cell]))
+		for k2: int in out.size():
+			if (k2 >> 3) < bits.size() and (bits[k2 >> 3] >> (k2 & 7)) & 1 == 1 and gone > piece_vol[out[k2]] * 0.5:
+				piece_alive[out[k2]] = 0
+				gone -= piece_vol[out[k2]]
+	for pid: int in out:
+		if gone <= piece_vol[pid] * 0.5:
+			break
+		if piece_alive[pid] == 0:
+			continue
+		piece_alive[pid] = 0
+		gone -= piece_vol[pid]
+	if left < 1.0:  # callers get the pieces that lie there (hex_pieces keeps every slot)
+		var lying := PackedInt32Array()
+		var lying_sum: float = 0.0
+		for pid: int in out:
+			if piece_alive[pid] == 1:
+				lying.append(pid)
+				lying_sum += piece_vol[pid]
+		_scale_cell(lying, lying_sum, FLAT_HEX_VOL * left)  # the ledger stays exact, as before
+		out = lying
 	hex_left[cell] = FLAT_HEX_VOL * left
 	hex_total[cell] = FLAT_HEX_VOL
 	materialized[cell] = 1
 	_mz_cell = -1
 	_mz = {}
 	_mz_done = out
+	_lay_catch_up(cell, left)  # [opus O040]
 	if _mz_recheck:  # [v6qa] (before the view draws them)
 		_mz_recheck = false
 		relocate_blocked(cell)
+	if out.is_empty() and count > 0 and empty_cell.is_valid():  # [opus O031]
+		empty_cell.call(cell)
+		return out
 	if after_lay.is_valid():  # [v8hex]
 		after_lay.call(cell)
 	return out
 
 
 ## [v2feel] A small-class model (liftable at Lift Strength 0) of a junk type, else a trash bag.
-func _tiny_model(t: Dictionary, type_id: String, pid: int) -> Dictionary:
+func _tiny_model(t: Dictionary, type_id: String, pid: int, under_vol: float = Pace.MEDIUM_VOL) -> Dictionary:
 	var r := RandomNumberGenerator.new()
 	r.seed = hash([seed_value, pid, 4142])
 	var pool: Array = []
 	for m: Variant in (biome_set.get("models", {}) as Dictionary).get(type_id, []) + t.get("models", []):
-		if float((m as Dictionary).get("vol", 1.0)) < Pace.MEDIUM_VOL:
+		if float((m as Dictionary).get("vol", 1.0)) < under_vol:
 			pool.append(m)
 	if pool.is_empty():
 		return {"id": "trashbag", "vol": 1.4, "lie": 0.0}
@@ -405,9 +444,16 @@ signal hex_swept(cell: int, pids: PackedInt32Array)
 signal landmark_cleared(cell: int)
 
 
+## Set while reduce_to takes many pieces: the leftover rule's physics test is asked once after
+## the loop, not once per piece (F093, O054: 30 calls and 35-47 ms per tile near Lumi).
+var _defer_leftover: bool = false
+
+
 func remove_piece(pid: int) -> bool:
 	var flipped: bool = super(pid)
-	if not flipped and pid >= 0 and pid < piece_hex.size():
+	if flipped and not counts_hex(piece_hex[pid]):
+		cleaned_count -= 1  # [opus O038] HexField counts every flip; lakes and hub ground never count
+	if not flipped and not _defer_leftover and pid >= 0 and pid < piece_hex.size():
 		flipped = _leftover_flip(piece_hex[pid])  # [v8hex]
 	if flipped:
 		sweep_cell(piece_hex[pid])
@@ -437,9 +483,16 @@ func _leftover_flip(cell: int) -> bool:
 	return _flip_clean(cell)
 
 
+## [opus O038] Whether a cell is in cleaned_count / junk_hex_count: land off hub ground, the load
+## rule of _init. Every live flip uses it, so the live counts equal a reload's.
+func counts_hex(cell: int) -> bool:
+	return hex_hub[cell] == 0 and hex_water[cell] == 0
+
+
 func _flip_clean(cell: int) -> bool:
 	hex_clean[cell] = 1
-	cleaned_count += 1  # as HexField.remove_piece (callers that skip hub ground and lakes take it off)
+	if counts_hex(cell):  # [opus O038] a lake Lumi empties is clean, not a cleaned land hex
+		cleaned_count += 1
 	clear_junk_landmark(cell)
 	hex_became_clean.emit(cell)
 	return true
@@ -742,7 +795,16 @@ func _roll_piles(cell: int) -> Array:
 
 # --- [orbB] Parts ------------------------------------------------------------------------------
 
+## [X020] Off: nothing is buried (no digging, Lucas 15 Dec). Tests that need old parts set it.
+static var BURY_PARTS: bool = false
+
 func _roll_parts(cell: int) -> void:
+	# [X020] Lucas, 15 Dec: "Digging should not be part of the game." Parts are found inside the
+	# junk only (Lumi's scoop and the one parts-finder robot). No part is buried any more, so the
+	# detector, the dig prompt and every hint gated on a signal have nothing to find. A save's
+	# "parts_found" keys still load into _found_keys and are written back unchanged (to_dict).
+	if not BURY_PARTS:
+		return
 	var rar: Array = parts_def.get("rarities", [])
 	var types: Array = parts_def.get("types", [])
 	if rar.is_empty() or types.is_empty():
@@ -894,9 +956,10 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 	var ctr: Vector3 = grid.centers[cell]
 	var f: Basis = SphereGrid.frame(ctr)
 	var k: int = int(_mz["k"]) - 1
+	var k0: int = k
 	while k + 1 < count:
 		k += 1
-		if budget_us > 0 and (k & 3) == 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if (k & 3) == 0 and BuildBudget.slice_over(t0, budget_us, k - k0):
 			_mz["k"] = k
 			_mz["vol_sum"] = vol_sum
 			_mz["out"] = out
@@ -905,7 +968,7 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 		var a: float = rng.randf() * TAU
 		var d: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())  # [v14qa]
 		var fl: Array = FLOATERS[rng.randi() % FLOATERS.size()]
-		if fl[1] == "old_tyre" and small_only.has(cell):  # [v2feel] no heavy floaters at the start
+		if fl[1] == "old_tyre" and (small_only.has(cell) or lift1_only.has(cell)):  # [v2feel] no heavy floaters at the start
 			fl = FLOATERS[0]
 		var tyre: bool = fl[1] == "old_tyre"
 		var vol: float = 2.5 if tyre else 0.6 * rng.randf_range(0.8, 1.3)
@@ -928,7 +991,27 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 	_mz_cell = -1
 	_mz = {}
 	_mz_done = out
+	_lay_catch_up(cell, left)  # [opus O040]
 	return out
+
+
+## [opus O040] A cell laid across frames (materialize_step) reads as not made until its last piece,
+## so a crew (SphereWork.write_cell, OrbitCrews.work_cell) or the green reach (SiteManager.grow)
+## that worked it meanwhile wrote SphereCells and the ledger only. The pieces were drawn from the
+## junk read at _mz_begin (`left`): take them down to what the cells hold now, so a finished cell
+## shows no junk and partial work does not grow back.
+func _lay_catch_up(cell: int, left: float) -> void:
+	var now: float = cells.junk[cell] if cell_dirty(cell) else 0.0
+	if now >= left - 0.0001:
+		return
+	reduce_to(cell, now)
+	if not cell_dirty(cell):
+		sweep_cell(cell)
+		if hex_clean[cell] == 0:
+			hex_clean[cell] = 1
+			if hex_hub[cell] == 0 and hex_water[cell] == 0:
+				cleaned_count += 1
+		clear_junk_landmark(cell)
 
 
 # --- [orbB] Locked cells -----------------------------------------------------------------------
@@ -945,7 +1028,37 @@ func to_dict() -> Dictionary:
 		if part_found[i] == 1 and not _found_keys.has(_part_key[i]):
 			found.append(_part_key[i])
 	found.sort()
-	return {"seed": seed_value, "parts_found": _b64(found), "unlocked": _b64(PackedInt32Array(_unlocked_keys()))}
+	var out: Dictionary = {"seed": seed_value, "parts_found": _b64(found), "unlocked": _b64(PackedInt32Array(_unlocked_keys()))}
+	var taken: Dictionary = _taken_slots()
+	if not taken.is_empty():
+		out["taken"] = taken
+	return out
+
+
+## [o167] Part-cleared made cells: which slots are gone ("cell" -> base64 bitmask, one bit per slot).
+## Without it a revisit lays the cell's first slots as gone and the pieces Lumi took from one side
+## come back there. Cells laid whole-cell gone or never touched are not written.
+func _taken_slots() -> Dictionary:
+	var out: Dictionary = {}
+	for c: int in hex_pieces.size():
+		if materialized[c] == 0 or hex_clean[c] == 1 or hex_water[c] == 1:
+			continue
+		var ps: PackedInt32Array = hex_pieces[c]
+		if ps.is_empty():
+			continue
+		var bits := PackedByteArray()
+		bits.resize((ps.size() + 7) / 8)
+		var any: bool = false
+		for k: int in ps.size():
+			if piece_alive[ps[k]] == 0:
+				bits[k >> 3] |= 1 << (k & 7)
+				any = true
+		if any:
+			out[str(c)] = Marshalls.raw_to_base64(bits)
+	for c: Variant in _saved_taken:  # saved but not made this session: keep as loaded
+		if not out.has(str(c)) and materialized[int(c)] == 0 and cell_dirty(int(c)):
+			out[str(c)] = _saved_taken[c]
+	return out
 
 
 static func _b64(a: PackedInt32Array) -> String:
@@ -962,6 +1075,11 @@ func apply_dict(d: Dictionary) -> bool:
 	for i: int in part_found.size():
 		if _found_keys.has(_part_key[i]):
 			part_found[i] = 1
+	_saved_taken.clear()
+	var tk: Variant = d.get("taken", {})
+	if tk is Dictionary:
+		for c: Variant in tk:
+			_saved_taken[int(c)] = str(tk[c])
 	_saved_unlocked.clear()
 	for c: int in Marshalls.base64_to_raw(str(d.get("unlocked", ""))).to_int32_array():
 		_saved_unlocked[c] = true
@@ -1006,12 +1124,17 @@ func reduce_to(cell: int, left: float) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	if materialized[cell] == 0:
 		return out
+	_defer_leftover = true
 	for pid: int in pieces_in(cell):
 		if removed_fraction(cell) >= 1.0 - left - 0.001:
 			break
 		if piece_alive[pid] == 1:
 			remove_piece(pid)
 			out.append(pid)
+	_defer_leftover = false
+	if not out.is_empty() and hex_clean[cell] == 0 and _leftover_flip(cell):
+		sweep_cell(cell)
+		clear_junk_landmark(cell)
 	return out
 
 
@@ -1023,7 +1146,8 @@ func settle(cell: int) -> void:
 		hex_total[cell] = 1.0
 	if not cell_dirty(cell) and hex_clean[cell] == 0:  # [orbB] lakes too
 		hex_clean[cell] = 1
-		cleaned_count += 1
+		if counts_hex(cell):  # [opus O038] but only land counts
+			cleaned_count += 1
 	if hex_clean[cell] == 1:
 		clear_junk_landmark(cell)
 

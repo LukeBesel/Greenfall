@@ -82,7 +82,7 @@ func build() -> void:
 			await (made as Node).made  # [v6qa] the site's own signal: dropped cleanly if the town is freed mid-build
 	content = holder
 	if not _has_own_bodies(holder):
-		body = collision_for(holder, self, previous)
+		body = collision_for(holder, self, previous, true)
 	_default_anchors()
 	build_ms = Time.get_ticks_msec() - t0
 	is_built = true
@@ -113,6 +113,15 @@ func set_state(l: int, r: float) -> void:
 
 func _restyle() -> void:
 	if content and restyler.is_valid() and bool(restyler.call(content, stage, restoration)):
+		# A re-dress shows and hides stage groups. A generated body must follow what is shown.
+		if body and not _has_own_bodies(content):
+			var previous: Dictionary = {}
+			for child: Node in body.get_children():
+				var cs := child as CollisionShape3D
+				if cs and cs.shape is ConcavePolygonShape3D:
+					previous[(cs.shape as ConcavePolygonShape3D).get_faces()] = cs.shape
+			body.free()
+			body = collision_for(content, self, previous, true)
 		return
 	build()
 
@@ -200,7 +209,7 @@ static func _has_own_bodies(n: Node) -> bool:
 
 ## One StaticBody3D under `owner_node` with a trimesh shape per solid mesh of `root` (in the
 ## owner's space). MultiMeshes (junk, plants, litter) get none.
-static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary = {}) -> StaticBody3D:
+static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary = {}, shown_only: bool = false) -> StaticBody3D:
 	var sb := StaticBody3D.new()
 	sb.name = "SiteBody"
 	sb.collision_layer = 1
@@ -209,8 +218,8 @@ static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary
 	var inv: Transform3D = owner_node.global_transform.affine_inverse() if owner_node.is_inside_tree() else Transform3D.IDENTITY
 	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = n
-		if mi.mesh == null or not mi.visible:
-			continue
+		if mi.mesh == null or not mi.visible or shown_only and not _shown(mi, root):
+			continue  # hidden itself or by a stage group (TideSite Ruin / Green / Future)
 		var ab: AABB = mi.mesh.get_aabb()
 		if ab.size.y < MIN_COLLIDE_H or mi.has_meta("no_collide"):
 			continue
@@ -227,6 +236,13 @@ static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary
 		sb.add_child(cs)
 	return sb
 
+
+static func _shown(n: Node, root: Node) -> bool:
+	while n != null and n != root:
+		if n is Node3D and not (n as Node3D).visible:
+			return false
+		n = n.get_parent()
+	return true
 
 static func _rel_xf(n: Node3D, owner_node: Node3D, inv: Transform3D) -> Transform3D:
 	if n.is_inside_tree() and owner_node.is_inside_tree():

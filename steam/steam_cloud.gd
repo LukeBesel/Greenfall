@@ -10,6 +10,8 @@ extends RefCounted
 ## A cloud copy that replaces a local save leaves the old local file as <name>.local_bak.
 
 var api: Object
+## [O121] A local save that was erased on another computer is renamed to this, not deleted.
+const ERASED_ASIDE: String = ".erased"
 # After a failed download an autosave must not bypass the failed sync.
 var _unread: Dictionary = {}
 
@@ -148,9 +150,11 @@ func list(suffix: String = ".save") -> PackedStringArray:
 	return out
 
 
-## Bring `dir` and the cloud in step, newest save wins per file. Returns {name: "cloud"|"local"}.
+## [o114] Bring `dir` and the cloud in step as ONE set: the side with the newest save wins every file of
+## the profile; the losing side's files are kept in <dir>/conflict_<unix>/. Returns {name: "cloud"|"local"|"archived"}.
+## (Was: newest save wins per file, which mixed two machines' histories.)
 ## [worlds2] `prefix` picks one save profile's cloud files ("p2_"); the result uses local names.
-func sync_dir(dir: String, prefix: String = "") -> Dictionary:
+func sync_dir_per_file(dir: String, prefix: String = "") -> Dictionary:  # [o114] the old rule, unused
 	var result: Dictionary = {}
 	if not enabled():
 		return result
@@ -164,9 +168,21 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:
 	for nm: String in DirAccess.get_files_at(dir):
 		if nm.ends_with(".save"):
 			names.get_or_add(nm, false)
+	# [O121] Deletions recorded here or on another computer: an erased file's older copy is
+	# neither uploaded nor downloaded again. The sync deletes and imports nothing.
+	var erased := SaveManager.erased_record(dir)
+	var cloud_erased := read(prefix + SaveManager.ERASED_FILE)
+	if not cloud_erased.is_empty() and _stage(dir.path_join(SaveManager.ERASED_FILE + ".download"), cloud_erased):
+		var e: Variant = SaveManager.read_dict(dir.path_join(SaveManager.ERASED_FILE + ".download")).get("erased")
+		DirAccess.remove_absolute(dir.path_join(SaveManager.ERASED_FILE + ".download"))
+		if e is Dictionary:
+			for k: Variant in e:
+				if k is String and SaveManager._number(e[k]):
+					erased[k] = maxf(float(erased.get(k, 0.0)), float(e[k]))
 	for nm: String in names:
 		if nm != nm.get_file() or not nm.is_valid_filename():
 			continue
+		var gone_at := float(erased.get(nm, 0.0))
 		var path := dir.path_join(nm)
 		var remote := prefix + nm
 		var listed := bool(names[nm]) or cloud_exists(remote)
@@ -184,8 +200,19 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:
 				DirAccess.remove_absolute(tmp)
 				continue
 			stamp = float(incoming.get("saved_unix", 0))
+			if stamp <= gone_at:  # [O121] the cloud copy was erased on purpose
+				DirAccess.remove_absolute(tmp)
+				_unread.erase(remote)
+				bytes = PackedByteArray()
 		var exists := FileAccess.file_exists(path)
 		var valid := exists and not SaveManager.read_dict(path).is_empty()
+		if valid and gone_at > 0.0 and saved_unix_of_file(path) <= gone_at:
+			# [O121] Erased on another computer: kept aside, inactive like a lone backup, never uploaded.
+			DirAccess.remove_absolute(path + ERASED_ASIDE)
+			if DirAccess.rename_absolute(path, path + ERASED_ASIDE) != OK:
+				continue
+			exists = false
+			valid = false
 		var pick := pick_newer(valid, saved_unix_of_file(path) if valid else 0.0, not bytes.is_empty(), stamp)
 		if pick == "cloud":
 			if exists and not _stage(path + ".local_bak", FileAccess.get_file_as_bytes(path)):
@@ -235,3 +262,193 @@ static func complete_save(data: PackedByteArray) -> bool:
 	for i in blocks:
 		size += data.decode_u32(16 + i * 4)
 	return size == data.size()
+
+
+const KEEP: int = 3
+const BAK: String = ".bak"
+
+var last_conflict: String = ""  # folder of the last archived losing set ("" = none)
+
+
+func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one profile = one set
+	var result: Dictionary = {}
+	last_conflict = ""
+	if not enabled():
+		return result
+	DirAccess.make_dir_recursive_absolute(dir)
+	var cloud_names: Dictionary = {}
+	for nm: String in list():
+		if prefix == "" or nm.begins_with(prefix):
+			var local_nm: String = nm.substr(prefix.length())
+			if local_nm == local_nm.get_file() and local_nm.is_valid_filename() and local_nm != SaveManager.ERASED_FILE:
+				cloud_names[local_nm] = true
+	# [O121 ported into the set rule, X015] The deletion record is not part of either history: it
+	# is merged (both computers' deletions, newest time per file), kept here and uploaded. A file
+	# erased on purpose is then left out of both sets before they are compared, so neither side's
+	# old copy of it can win the set and bring the erased game back.
+	var erased := _merge_erased(dir, prefix)
+	var local_names: Dictionary = {}
+	for nm: String in DirAccess.get_files_at(dir):
+		if nm.ends_with(".save") and nm != SaveManager.ERASED_FILE:
+			var gone_at := float(erased.get(nm, 0.0))
+			var lp := dir.path_join(nm)
+			if gone_at > 0.0 and not SaveManager.read_dict(lp).is_empty() and saved_unix_of_file(lp) <= gone_at:
+				# Erased on another computer: kept aside, inactive like a lone backup, never uploaded.
+				DirAccess.remove_absolute(lp + ERASED_ASIDE)
+				if DirAccess.rename_absolute(lp, lp + ERASED_ASIDE) == OK:
+					continue
+			local_names[nm] = true
+	# Read the whole cloud set first. One unreadable listed file: keep everything local, upload nothing.
+	var cloud: Dictionary = {}
+	var cloud_stamp: float = 0.0
+	for nm: String in cloud_names:
+		var bytes: PackedByteArray = read(prefix + nm)
+		var tmp: String = dir.path_join(nm + ".download")
+		if bytes.is_empty() or not _stage(tmp, bytes):
+			for n2: String in cloud_names:
+				_unread[prefix + n2] = true
+			for n3: String in local_names:
+				_unread[prefix + n3] = true
+			_drop_downloads(dir, cloud)
+			return {}
+		var d: Dictionary = SaveManager.read_dict(tmp)
+		if d.is_empty():
+			DirAccess.remove_absolute(tmp)
+			continue  # a cloud file that is not a save is ignored, as before
+		if float(d.get("saved_unix", 0.0)) <= float(erased.get(nm, 0.0)):
+			DirAccess.remove_absolute(tmp)  # [O121] the cloud copy was erased on purpose: never imported
+			_unread.erase(prefix + nm)
+			continue
+		cloud[nm] = tmp
+		cloud_stamp = maxf(cloud_stamp, float(d.get("saved_unix", 0.0)))
+	var local_stamp: float = 0.0
+	for nm: String in local_names:
+		var p: String = dir.path_join(nm)
+		var d2: Dictionary = SaveManager.read_dict(p)
+		if not d2.is_empty():
+			local_stamp = maxf(local_stamp, saved_unix_of_file(p))
+	var same: bool = cloud.size() == local_names.size()
+	if same:
+		for nm: String in cloud:
+			if not local_names.has(nm) or FileAccess.get_file_as_bytes(cloud[nm]) != FileAccess.get_file_as_bytes(dir.path_join(nm)):
+				same = false
+				break
+	if same:
+		_drop_downloads(dir, cloud)
+		for nm: String in local_names:
+			_unread.erase(prefix + nm)
+		return result
+	if not cloud.is_empty() and cloud_stamp > local_stamp + 0.5:
+		# Cloud history wins: archive the local set, then take every cloud file.
+		var arch: String = _archive_dir(dir, local_stamp)
+		for nm: String in local_names:
+			if not cloud.has(nm) or FileAccess.get_file_as_bytes(cloud[nm]) != FileAccess.get_file_as_bytes(dir.path_join(nm)):
+				if not _move(dir.path_join(nm), arch.path_join(nm)):
+					_drop_downloads(dir, cloud)
+					return {}  # could not keep the loser: change nothing
+				if FileAccess.file_exists(dir.path_join(nm) + BAK):
+					_move(dir.path_join(nm) + BAK, arch.path_join(nm) + BAK)
+		for nm: String in cloud:
+			if DirAccess.rename_absolute(cloud[nm], dir.path_join(nm)) == OK:
+				result[nm] = "cloud"
+				_unread.erase(prefix + nm)
+		for nm: String in local_names:
+			if not cloud.has(nm):
+				result[nm] = "archived"
+		last_conflict = arch if DirAccess.get_files_at(arch).size() > 0 else ""
+		if last_conflict == "":
+			DirAccess.remove_absolute(arch)
+		_prune(dir)
+		return result
+	# Local history wins: keep the losing cloud set aside (every copy that differs, so the other
+	# machine's game survives here even if that machine never syncs again), then upload the local set.
+	var arch2: String = ""
+	for nm: String in cloud:
+		var differs: bool = not local_names.has(nm) or FileAccess.get_file_as_bytes(cloud[nm]) != FileAccess.get_file_as_bytes(dir.path_join(nm))
+		if differs:
+			if arch2 == "":
+				arch2 = _archive_dir(dir, cloud_stamp)
+			DirAccess.rename_absolute(cloud[nm], arch2.path_join(nm))
+			if not local_names.has(nm):
+				delete(prefix + nm)
+				result[nm] = "archived"
+		else:
+			DirAccess.remove_absolute(cloud[nm])
+	for nm: String in local_names:
+		_unread.erase(prefix + nm)
+		if push(dir.path_join(nm), prefix + nm):
+			result[nm] = "local"
+	last_conflict = arch2
+	_prune(dir)
+	return result
+
+
+## [O121, X015] The deletion record of this folder merged with the cloud's copy (newest time per
+## file). Written here when the cloud knew more, uploaded when this computer knew more.
+## A cloud record that cannot be read is ignored (the local one stays as it is).
+func _merge_erased(dir: String, prefix: String) -> Dictionary:
+	var erased := SaveManager.erased_record(dir)
+	var mine := erased.duplicate()
+	var theirs: Dictionary = {}
+	var bytes := read(prefix + SaveManager.ERASED_FILE)
+	var tmp := dir.path_join(SaveManager.ERASED_FILE + ".download")
+	if not bytes.is_empty() and _stage(tmp, bytes):
+		var e: Variant = SaveManager.read_dict(tmp).get("erased")
+		DirAccess.remove_absolute(tmp)
+		if e is Dictionary:
+			for k: Variant in e:
+				if k is String and SaveManager._number(e[k]):
+					theirs[k] = float(e[k])
+					erased[k] = maxf(float(erased.get(k, 0.0)), float(e[k]))
+	var path := dir.path_join(SaveManager.ERASED_FILE)
+	if erased != mine:
+		var t := 0.0
+		for k: String in erased:
+			t = maxf(t, float(erased[k]))
+		if not SaveManager.write_dict(path, {"version": 1, "saved_unix": t, "erased": erased}):
+			return erased  # still used for this sync; the next one tries the write again
+	if erased != theirs and FileAccess.file_exists(path):
+		push(path, prefix + SaveManager.ERASED_FILE)
+	return erased
+
+
+func _archive_dir(dir: String, stamp: float) -> String:
+	var a: String = dir.path_join("conflict_%d" % int(stamp))
+	var n: int = 1
+	while DirAccess.dir_exists_absolute(a):
+		a = dir.path_join("conflict_%d_%d" % [int(stamp), n])
+		n += 1
+	DirAccess.make_dir_recursive_absolute(a)
+	return a
+
+
+static func _move(from: String, to: String) -> bool:
+	if DirAccess.rename_absolute(from, to) == OK:
+		return true
+	return DirAccess.copy_absolute(from, to) == OK and DirAccess.remove_absolute(from) == OK
+
+
+static func _drop_downloads(dir: String, cloud: Dictionary) -> void:
+	for nm: String in cloud:
+		DirAccess.remove_absolute(cloud[nm])
+	for f: String in DirAccess.get_files_at(dir):
+		if f.ends_with(".download"):
+			DirAccess.remove_absolute(dir.path_join(f))
+
+
+static func conflicts(dir: String) -> Array:
+	var out: Array = []
+	for d: String in DirAccess.get_directories_at(dir):
+		if d.begins_with("conflict_"):
+			out.append(d)
+	out.sort()
+	return out
+
+
+static func _prune(dir: String) -> void:
+	var all: Array = conflicts(dir)
+	while all.size() > KEEP:
+		var old: String = dir.path_join(str(all.pop_front()))
+		for f: String in DirAccess.get_files_at(old):
+			DirAccess.remove_absolute(old.path_join(f))
+		DirAccess.remove_absolute(old)

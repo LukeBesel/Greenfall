@@ -91,7 +91,7 @@ func test_wake_opens_the_last_two_survey_rings_with_the_same_forecast_and_rate()
 	assert_true(_globe.cells.is_dirty(edge))
 	var last := _crews.catch_up(3600, RemoteProgress.factor())
 	assert_eq(last.cleaned_land, PackedInt32Array([next, edge]))
-	assert_almost_eq(float(first.cubes + last.cubes), float(all.cubes), 0.001)
+	assert_almost_eq(float(first.cubes + last.cubes) * RemoteProgress.away_trade_mult("verdance", []), float(all.cubes), 0.001)  # [O021]
 	assert_eq(_sites.planet_fraction(), 1.0)
 	assert_true(_globe.cells.is_dirty(outside))
 	assert_eq(_crews.catch_up(3600, RemoteProgress.factor()).cells, 0)
@@ -132,30 +132,39 @@ func test_local_work_in_the_outer_rings_leaves_only_the_unscooped_share_to_the_c
 	assert_almost_eq(float(after.units), float(before.units) * 0.25, 0.001)
 	var arrival := _crews.catch_up(3600, RemoteProgress.factor())
 	assert_eq(arrival.cleaned_land, PackedInt32Array([two]))
-	assert_almost_eq(float(arrival.cubes), float(after.cubes), 0.001)
+	assert_almost_eq(float(arrival.cubes) * RemoteProgress.away_trade_mult("verdance", []), float(after.cubes), 0.001)  # [O021]
 
 
-func test_the_extra_land_does_not_change_lake_home_or_other_planet_ranges() -> void:
+## [o039] Robots stay on their own planet, so every world's crews reach every counted cell of their sections
+## (18 rings), the home section too when it has no Bellford crossing (Ochre, pre-river Verdance saves).
+## Was Verdance-only: Ochre's crews worked 15 rings and its away % stopped at 68% (docs/opus/O039.md).
+## Water inside the rings (the lake) is never claimed.
+func test_the_extra_land_reaches_every_counted_section_on_every_planet_but_not_the_lake() -> void:
 	var shore := _grid.cells_around(_hub, 18)[-1]
 	var lake := _grid.cells_around(_hub, 18)[-20]
 	var home_edge := _grid.cells_around(HOME, 18)[-1]
 	_globe.cells.set_state(lake, 5)
-	for c: int in [shore, lake, home_edge]:
-		_globe.cells.set_junk(c, 1.0)
 	_wake()
 	_team.spawn("scoopie", 0, HOME, HOME)
 	_team.spawn("scoopie", 0, _hub, _hub)
 	_team.spawn("skimmer", 0, _hub, _hub)
-	_sites.planet_id = "ochre"
-	_globe.planet_id = "ochre"
-	_team.planet_id = "ochre"
-	assert_eq(_crews.catch_up(3600).cells, 0)
+	for pid: String in ["ochre", "verdance"]:
+		for c: int in [shore, home_edge]:
+			_globe.cells.set_state(c, 0)  # dirty again for the second world
+		for c: int in [shore, lake, home_edge]:
+			_globe.cells.set_junk(c, 1.0)
+		_sites.planet_id = pid
+		_globe.planet_id = pid
+		_team.planet_id = pid
+		var got: Array = Array(_crews.catch_up(3600).cleaned_land)
+		got.sort()
+		var want: Array = [shore, home_edge]
+		want.sort()
+		assert_eq(got, want, "%s: the woken yard's and the home section's ring-18 land" % pid)
+		assert_eq(_globe.cells.junk[lake], 1.0, "%s: the lake stays" % pid)
 	_sites.planet_id = "verdance"
 	_globe.planet_id = "verdance"
 	_team.planet_id = "verdance"
-	assert_eq(_crews.catch_up(3600).cleaned_land, PackedInt32Array([shore]))
-	assert_eq(_globe.cells.junk[lake], 1.0)
-	assert_true(_globe.cells.is_dirty(home_edge))
 
 
 func _farthest(rings: int) -> int:

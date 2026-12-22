@@ -438,9 +438,11 @@ func _dry_line(pos: Vector3, goal: Vector3, cell: int) -> bool:
 ## Surveys and hand deliveries keep their own destination. Only the
 ## approach, crossing and dry bends along the way belong to Bellford.
 static func bank_leg(world: Node, goal: Vector3) -> Vector3:
-	if not active() or not bridge_fixed() or not inst.bridge or not inst.so or inst.so != world.get("orbit"):
+	if not active() or not inst.bridge or not inst.so or inst.so != world.get("orbit"):
 		return goal
 	var at := (world.get("patch") as Patch).global_position
+	if not bridge_fixed():
+		return inst.broken_leg(at, goal)
 	var east := on_east(goal)
 	if on_east(at) != east or deck_at(at):
 		var hop := inst.crossing_target({"bank": "east" if east else "west"}, at)
@@ -459,17 +461,45 @@ func crossing_target(task: Dictionary, pos: Vector3) -> Dictionary:
 		bank = "west"
 	var east := bank == "east"
 	var district := BellfordRiver.to_site(geo, pos)
+	if not bridge_fixed() and not east and inland() and on_east(pos):
+		# Across a broken bridge: the same dry way round to the controls as a paid repair.
+		return {"to": "place", "pos": broken_leg(pos, spot), "row": []}
 	if bridge_fixed():
 		var turn := _bridge_turn(district, east, deck_at(pos))
 		if not turn.is_empty():
 			var aim := world_at(turn.point)
 			return {"to": "place", "pos": _bank_target(pos, aim) if turn.approach else aim, "row": []}
+	if not east and not bridge_fixed() and spot != Vector3.ZERO:
+		# Lumi can walk round the end of the Wend before the repair. When the
+		# controls are across water from him, lead him back the long way on land
+		# (as the repair step does) instead of at the river opposite a west block.
+		var back := _bank_target(pos, spot, true)
+		if back != spot:
+			return {"to": "place", "pos": back, "row": []}
 	if not east and district.length() > float(cfgv("city_r_m", 430.0)) - 15.0:
-		return {"to": "place", "pos": world_at(Vector2.ZERO), "row": []}
+		return {"to": "place", "pos": broken_leg(pos, world_at(Vector2.ZERO)), "row": []}
 	if east and not BellfordRiver.in_east_town(geo, district):
 		return {"to": "place", "pos": world_at(BellfordRiver.east_core(geo)), "row": []}
 	return {"to": "hex", "row": []}
 
+
+
+## With the bridge down, a west-bank goal seen from the east bank leads over dry
+## ground to the repair controls (the way the first walk already goes). One shared
+## goal keeps the beam, Juno, the route badge and the home badge on one bearing.
+func broken_leg(pos: Vector3, goal: Vector3) -> Vector3:
+	if bridge_fixed() or not inland():
+		return goal
+	var panel := repair_spot()
+	if on_east(pos) and not on_east(goal) and panel != Vector3.ZERO:
+		goal = panel
+	# Past the river's end the half-plane can call Lumi "west" with water still between.
+	return _bank_target(pos, goal, true)
+
+
+## The banks reach past the city circle into the east town (as _split_banks).
+func _in_banks(p: Vector2) -> bool:
+	return p.length() <= float(cfgv("city_r_m", 430.0)) or BellfordRiver.in_east_town(geo, p)
 
 
 ## Share the ramp geometry without replacing the mission's cached bank path.
@@ -507,8 +537,7 @@ func compass_turn(pos: Vector3, goal: Vector3) -> Vector3:
 		return goal
 	var start := BellfordRiver.to_site(geo, pos)
 	var end := BellfordRiver.to_site(geo, goal)
-	var radius := float(cfgv("city_r_m", 430.0))
-	if start.length() > radius or end.length() > radius:
+	if not _in_banks(start) or not _in_banks(end):
 		return goal
 	var west := BellfordRiver.west(geo, start)
 	var going_east := not BellfordRiver.west(geo, end)
@@ -516,7 +545,9 @@ func compass_turn(pos: Vector3, goal: Vector3) -> Vector3:
 		return goal
 	if not bridge_fixed():
 		var panel := repair_spot()
-		return panel if west and panel != Vector3.ZERO else goal
+		if panel == Vector3.ZERO:
+			return goal
+		return panel if west else broken_leg(pos, goal)
 	var turn := _bridge_turn(start, going_east, deck_at(pos))
 	if turn.is_empty():
 		return goal

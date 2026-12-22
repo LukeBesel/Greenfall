@@ -67,6 +67,10 @@ func play() -> void:
 	if playing:
 		return
 	mark_playing()
+	# A second play on a finished profile (a replay, a dev --homecoming) rolls no second credits.
+	# Keyed on Homeward done, not credits_seen: a save that saw the old ark finale already has
+	# credits_seen and must still get the true ending's roll the first time.
+	var credits_due: bool = not Homeward.done()
 	print("[home] homecoming: the rocket rises to the Cradle")
 	Homeward.state()["launched"] = true
 	Homeward.save()
@@ -84,8 +88,7 @@ func play() -> void:
 		await _vault()
 	Homeward.state()["done"] = true
 	CradleMode.profile["unlocked"] = true
-	Homeward.mirror_stats()
-	GameState.inc_stat("homecoming")
+	Homeward.mirror_stats()  # sets stats.homecoming to 1 now that done is set (no inc_stat on top)
 	Codex.unlock("homeward:homecoming")
 	# Keep the orbital reunion as the ending. The separate one-planet
 	# release still uses BloomFinale. Mark the milestone before free play.
@@ -94,15 +97,18 @@ func play() -> void:
 	# Cine.end restores controls and fades back to the play camera. Have
 	# Lumi in place before either that fade or the credits fade reveals him.
 	_land_lumi()
-	Homeward.save()
 	await _c.end()
 	_c = null
 	# Homeward.save persists the profile only. After the launch lock clears,
-	# checkpoint the world's last seed and ending flags before the roll.
+	# checkpoint the world's last seed and ending flags before the roll, and
+	# only then the profile's "done": a quit between the two writes must
+	# leave the ending to replay, never "done" with no finale or credits.
 	SaveManager.save_game()
+	Homeward.save()
 	Audio.music_sting("level_up")
-	var roll: CreditsRoll = CreditsRoll.play(world)
-	await roll.finished
+	if credits_due:
+		var roll: CreditsRoll = CreditsRoll.play(world)
+		await roll.finished
 	playing = false
 	queue_free()
 

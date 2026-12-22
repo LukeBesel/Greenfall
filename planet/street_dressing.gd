@@ -415,7 +415,7 @@ func _process(delta: float) -> void:
 		else:
 			h.position = base + Vector3(0, sin(_t * 1.1 + i) * 0.12, 0)
 			if not h.has_meta("nospin"):
-				h.rotation.y += delta * 0.3
+				h.rotation.y = wrapf(h.rotation.y + delta * 0.3, -PI, PI)  # [O060] float32: an unbounded angle froze after ~80 h
 
 
 # --- Geometry helper -----------------------------------------------------------------

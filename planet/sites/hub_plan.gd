@@ -9,6 +9,7 @@ extends RefCounted
 ## State per site: {"seen": bool, "base": clean cells at first arrival, "woken": bool}.
 
 # l10n:begin
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 const TOWN_NAMES: Dictionary = {
 	"oldtown": "Old town",
 	"downtown": "Downtown",
@@ -223,19 +224,21 @@ static func seen(site: int) -> bool:
 	return bool(peek(site).get("seen", false))
 
 
-## Named Verdance jobs require their own landmark. Visiting an optional
-## town cannot substitute for the Windpump, the crane or a later stop.
+## Named hub jobs require their own landmark, on every planet. Visiting an
+## optional town, or a later base first, cannot substitute for the Windpump,
+## the crane, The Fallen Wheel or any other stop the card names.
 ## Return -1 for legacy saves with only aggregate totals.
 static func story_progress(job: Dictionary) -> int:
 	var sid := str(job.get("id", ""))
-	if not (sid.begins_with("hub_fly_") or sid.begins_with("hub_wake_")) or PlanetSteps.planet() != "verdance":
+	if not (sid.begins_with("hub_fly_") or sid.begins_with("hub_wake_")):
 		return -1
 	if not GameState.orbit.get("hub_plan") is Dictionary:
 		return -1
+	var planet := PlanetSteps.planet()
 	var order := int(sid.get_slice("_", 2))
 	var visit := sid.begins_with("hub_fly_")
 	var recorded := false
-	for e: Dictionary in entries("verdance"):
+	for e: Dictionary in entries(planet):
 		var i := int(e["site"])
 		if i > 0 and (woken(i) or (visit and seen(i))):
 			recorded = true
@@ -387,6 +390,10 @@ static func wake(planet: String, site: int) -> Array[String]:
 	var e: Dictionary = entry(planet, site)
 	if e.is_empty() or woken(site):
 		return out
+	# The base's yard record starts here if nothing was built first, so FarYard.is_built's
+	# fallback for saves from before the build spots (a free bench) never applies to a new wake.
+	if not (state(site).get("yard") is Dictionary):
+		state(site)["yard"] = {"bench": false}
 	state(site)["woken"] = true
 	GameState.flags["hub_woken_%d" % site] = true
 	GameState.inc_stat("hubs_woken")
@@ -407,7 +414,7 @@ static func wake(planet: String, site: int) -> Array[String]:
 
 	var gift: Variant = e.get("gift", null)
 	if gift is Dictionary:
-		out.append_array(grant(gift))
+		out.append_array(grant(gift, "hub_gift:%s:%d" % [planet, site]))  # [x018]
 	var bs: Variant = e.get("boosts", [])
 	if bs is Array:
 		for b: Variant in bs:
@@ -417,7 +424,8 @@ static func wake(planet: String, site: int) -> Array[String]:
 	return out
 
 
-static func grant(gift: Dictionary) -> Array[String]:
+## [x018] key: the one-shot receipt of the gift's Parts (a base's wake); "" pays them as before.
+static func grant(gift: Dictionary, key: String = "") -> Array[String]:
 	var out: Array[String] = []
 	var pay: Dictionary = {}
 	for c: String in ["cubes", "parts", "seeds"]:
@@ -431,9 +439,14 @@ static func grant(gift: Dictionary) -> Array[String]:
 			# TRANSLATORS: a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
 			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": BigNum.from_float(float(pay["cubes"])).format(), "money": Currencies.local_name()}))  # [planets-money]
 			pay.erase("cubes")
+		var parts_paid := float(pay.get("parts", 0.0))
+		if key != "" and pay.has("parts"):
+			# [x018] The base's flag is world state; the Parts are the shared wallet's.
+			parts_paid = Settlement.pay_parts_once(key, parts_paid)
+			pay.erase("parts")
 		GameState.add_all(pay)
-		if pay.has("parts"):
-			out.append(TranslationServer.translate("+%d Parts") % int(pay["parts"]))
+		if parts_paid > 0.0:
+			out.append(TranslationServer.translate("+%d Parts") % int(parts_paid))
 		if pay.has("seeds"):
 			out.append(TranslationServer.translate("+%d Seeds") % int(pay["seeds"]))
 	var rid: String = str(gift.get("research", ""))

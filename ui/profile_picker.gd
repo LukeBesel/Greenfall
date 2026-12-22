@@ -53,9 +53,20 @@ func _ready() -> void:
 	UITheme.juice(_back)
 	foot.add_child(_back)
 	_rebuild()
+	go.connect(_lock_after_go)
+
+
+## [o212] A profile/world is chosen and the title is leaving: nothing here takes another confirm.
+## Enter and pad A together ran Continue twice, and in the 0.45 s fade the pad could still switch
+## to another profile (the game then loaded that one) or start over / delete in it.
+func _lock_after_go() -> void:
+	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 
 
 func open_picker() -> void:
+	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
 	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
 	visible = true
 	modulate.a = 0.0
@@ -120,6 +131,10 @@ func _card(n: int) -> Control:
 		btns.append(_btn(row, tr("Rename"), _rename.bind(n)))
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Delete"), _delete.bind(n)))
+	# [O122] Only for the active profile (the scan needs its live world list), and only when a
+	# planet is offered or tied. Nothing is restored without the dialog's confirmation.
+	if active and not _recoverable().is_empty():
+		btns.append(_btn(row, tr("Recover a planet"), _recover.bind(n)))
 	_grid.append(btns)
 	return pc
 
@@ -145,7 +160,8 @@ static func summary_text(s: Dictionary) -> Array[String]:
 	# Only the game's three currencies: Cubes, Seeds, Parts.
 	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
 	parts.append(TranslationServer.translate("%s seeds") % Settings.fmt(BigNum.from_float(float(s.get("seeds", 0.0)))))
-	parts.append(TranslationServer.translate_plural("%d part", "%d parts", int(s.get("parts", 0.0))) % int(s.get("parts", 0.0)))
+	# "%s part" / "%s parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
+	parts.append(L10nFmt.amount("parts", float(s.get("parts", 0.0))))
 	return [a, "  ·  ".join(parts)]
 
 
@@ -291,6 +307,52 @@ func _delete(n: int) -> void:
 	_confirm(tr("DELETE %s?") % ProfileSlots.summary(n)["name"],
 		tr("This profile's progress will be erased. This can't be undone."),
 		tr("Delete"), del, Vector2i(n - 1, 0))
+
+
+## [O122] Offered or tied orphans of the active profile (read-only scan).
+func _recoverable() -> Array:
+	if not CradleMode.persist:
+		return []
+	var r: Dictionary = CradleMode.RecoveryCandidates.scan(SaveManager.save_dir(), CradleMode.profile)
+	return (r["candidates"] as Array).filter(func(c: Dictionary) -> bool: return c["status"] in ["offer", "tie"])
+
+
+## [O122] One line per candidate with what a player recognises; a tie says so. Each choice
+## opens a confirmation naming the slot before anything is written.
+func _recover(n: int) -> void:
+	_close_dialog()
+	var box: VBoxContainer = _dialog_box(tr("RECOVER A PLANET"))
+	var intro := UITheme.label(tr("These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."), 14)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.custom_minimum_size = Vector2(440, 0)
+	box.add_child(intro)
+	for c: Dictionary in _recoverable():
+		var k := Homeward.planet_index(str(c["planet"]))
+		var f: Dictionary = c["facts"]
+		var when := Time.get_datetime_string_from_unix_time(int(f.get("saved_unix", 0.0)), true)
+		var text := tr("%s · saved %s · played %s") % [Homeward.planet_name(k), when, ProfileSlots.hours(float(f.get("time_played", 0.0)))]
+		if c["status"] == "tie":
+			text += "  " + tr("(another save claims this planet too)")
+		var pick := c.duplicate()
+		_btn_in(box, text, func() -> void:
+			_confirm(tr("RECOVER %s?") % Homeward.planet_name(k).to_upper(),
+				tr("This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."),
+				tr("Recover"), func() -> void:
+					if CradleMode.restore_orphan(int(pick["slot"]), pick["status"] == "tie"):
+						_changed = true
+					else:
+						_subtitle.text = tr("Couldn’t recover this save. Your files are unchanged.")
+					_rebuild()
+					_focus(Vector2i(n - 1, 0)),
+				Vector2i(n - 1, 0)))
+	_dialog_buttons(box, tr("Cancel"), tr("Close"), _close_dialog, Vector2i(n - 1, 0))
+
+
+func _btn_in(box: VBoxContainer, text: String, cb: Callable) -> void:
+	var b := Button.new()
+	b.text = text
+	b.pressed.connect(cb)
+	box.add_child(b)
 
 
 func _rename(n: int) -> void:

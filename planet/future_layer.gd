@@ -811,7 +811,8 @@ func _process(delta: float) -> void:
 	_clock += delta
 	_since_build += delta
 	(_mats["light"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
-	(_mats["holo"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
+	# [O060] Shader floats are 32-bit: an unwrapped clock turned the flicker into noise after ~1 day.
+	(_mats["holo"] as ShaderMaterial).set_shader_parameter("t_now", fposmod(_clock, 3600.0))
 	_poll += delta
 	if _poll >= 1.0:
 		_poll = 0.0

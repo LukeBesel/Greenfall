@@ -853,8 +853,9 @@ func _achievement_card(a: Dictionary) -> Button:
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(d)
 	if got:
-		var when: String = Time.get_date_string_from_unix_time(int(float(Achievements.unlocked_map()[id])))
-		var l := UITheme.label(tr("Unlocked  ·  %s") % when, 11, UITheme.GOLD)
+		var stamp: Variant = Achievements.unlocked_map()[id]
+		var dated: bool = (stamp is float or stamp is int) and float(stamp) > 86400.0  # [o181] an old world's plain true has no date
+		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 11, UITheme.GOLD)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
 	else:

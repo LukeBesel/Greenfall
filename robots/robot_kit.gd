@@ -590,7 +590,7 @@ func _process(delta: float) -> void:
 		var amp: float = clampf(spd * 0.35, 0.0, 0.45)
 		leg.rotation.x = sin(_t * (4.0 + spd * 5.0) + ph) * amp + (sin(_t * 1.2 + i) * 0.04 if working else 0.0)
 	for r: Node3D in _rollers:
-		r.rotation.x -= spd * delta / maxf(float(r.get_meta("r", 0.1)) * 0.7, 0.03)
+		r.rotation.x = wrapf(r.rotation.x - spd * delta / maxf(float(r.get_meta("r", 0.1)) * 0.7, 0.03), -PI, PI)  # [O060]
 	for b: Node3D in _bobble:
 		var kk: float = float(b.get_meta("k", 1.0))
 		b.rotation.x = sin(_t * 6.0 * kk) * (0.04 + clampf(spd, 0.0, 2.0) * 0.06)

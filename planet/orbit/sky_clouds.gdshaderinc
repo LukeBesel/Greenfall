@@ -49,7 +49,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	vec3 sh = sun1_dir - up_dir * s1e;
 	float toward = 0.5 + 0.5 * dot(normalize(d - up_dir * e + vec3(1e-4)), normalize(sh + vec3(1e-4)));
 	float storm_k = clamp(storm, 0.0, 1.0);
-	vec3 wind = vec3(cloud_t * 3.0, cloud_t * 0.35, cloud_t * 1.4);
+	vec3 wind = cloud_wind;
 
 	// --- Cirrus: a faint veil of combed streaks far above the deck.
 	float cir_amt = mix(0.22, 0.85, clarity) * (1.0 - 0.45 * haze) * (1.0 - storm_k) * (1.0 - 0.75 * rain);

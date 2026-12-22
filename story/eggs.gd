@@ -90,7 +90,32 @@ func globe_eggs(data: Dictionary, planet: String, field_seed: int) -> Array[Stri
 	# Append only, so the seeded positions of the other curiosities stay put.
 	var frontier := EggPropsLate.globe_frontier(planet, hub_index)
 	ids.append_array(EggPropsLate.frontier_eggs(order, defs, frontier))
+	ids.append_array(orphan_eggs(order, defs, data, planet, field_seed, hub_index))  # [o091]
 	return ids
+
+
+## [o091] Campaign eggs that no hub of this planet draws for this field seed (with the shipped
+## seed 4471 no globe draws "weatherman", so the Curiosities page and the Museum could never fill).
+## Dealt round the hubs after the start hub, append only: every drawn egg keeps its seeded spot.
+static func orphan_eggs(all_ids: Array[String], all_defs: Dictionary, data: Dictionary, planet: String,
+		field_seed: int, hub: int) -> Array[String]:
+	var out: Array[String] = []
+	var n: int = SphereWork.hub_count(planet)
+	if n < 2 or hub <= 0:
+		return out
+	var drawn: Dictionary = {}
+	for h: int in n:
+		for id: String in district_eggs(all_ids, all_defs, h, field_seed + h * 977, int(data.get("per_district", 9)),
+				h != 0, "", int(data.get("wild_per_district", 4))):
+			drawn[id] = true
+	var k: int = 0
+	for id: String in all_ids:
+		if str(all_defs[id].get("where", "")) in ["frontier", "new_world"] or drawn.has(id):
+			continue
+		if 1 + k % (n - 1) == hub:
+			out.append(id)
+		k += 1
+	return out
 
 
 func _setup_globe(data: Dictionary) -> void:
@@ -192,10 +217,13 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 	var used: Array[Vector3] = avoid.duplicate()
 	var out: Array[Dictionary] = []
 	var hexes: Array[int] = []
+	var open_n: int = 0
 	for c: int in cells:
-		if f.hex_hub[c] == 0 and not f.is_water(c):
-			hexes.append(c)
-	if hexes.is_empty():
+		if not f.is_water(c):
+			hexes.append(c)  # [o168] hub ground stays in the draw (rejected below): a base growing over a cell must not reshuffle every spot
+			if f.hex_hub[c] == 0:
+				open_n += 1
+	if open_n == 0:
 		return out
 	var lms: Array[Vector3] = []
 	for lm: Dictionary in f.landmarks:
@@ -212,6 +240,8 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 				var hid: int = hexes[r.randi() % hexes.size()]
 				var c: Vector3 = frame.to_local(f.hex_center(hid))
 				var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
+				if f.hex_hub[hid] != 0:
+					continue  # [o168] after the draws: the same stream whichever cells are hub ground
 				var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
 				if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
 					continue
@@ -1274,7 +1304,10 @@ func found(id: String) -> void:
 	var rew: Dictionary = d.get("reward", {})
 	var bits: Array[String] = []
 	for k: String in rew:
-		GameState.add_currency(k, BigNum.from_float(float(rew[k])))
+		if k == Currencies.CUBES:
+			GameState.award_scaled_cubes(float(rew[k]))  # [opus O159] a find's reward, not production
+		else:
+			GameState.add_currency(k, BigNum.from_float(float(rew[k])))
 		bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
 	var pos: Vector3 = world.patch.global_position + OrbitUp.up(world.patch.global_position) * 1.8 if world and world.patch else Vector3.ZERO
 	Vfx.burst("confetti", pos, Color.WHITE, 0.5)

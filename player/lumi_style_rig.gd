@@ -354,7 +354,7 @@ func _process(delta: float) -> void:
 			var off := Vector3(cos(a) * 0.5 + sin(_t * 1.9) * 0.06, 0.12 + sin(_t * 1.3 + _seed) * 0.12, sin(a) * 0.38 + 0.1)
 			var pos: Vector3 = c + b * off
 			var heading: Vector3 = (b * Vector3(-sin(a), 0.0, cos(a) * 0.76)).normalized()
-			_comp.global_transform = Transform3D(Basis.looking_at(heading, Vector3.UP), pos)
+			_comp.global_transform = Transform3D(Basis.looking_at(heading, b.y.normalized()), pos)  # [opus O033] Lumi's up, not the world's
 			for h: Node3D in _comp_wings:
 				h.rotation.z = (sin(_t * 40.0) * 0.6 + 0.3) * float(h.get_meta("side", 1.0))
 			if _comp_glow:
@@ -366,10 +366,10 @@ func _process(delta: float) -> void:
 			var p: Vector3 = _comp.global_position.lerp(target, k)
 			if p.distance_to(target) > 3.0:
 				p = target
-			var fwd: Vector3 = -b.z
-			fwd.y = 0.0
+			var lup: Vector3 = b.y.normalized()  # [opus O033] Lumi's up on the globe, not the world's +Y
+			var fwd: Vector3 = SphereMath.tangent_dir(-b.z, lup, SphereMath.any_perpendicular(lup))
 			var tilt: float = clampf((target - _comp.global_position).dot(b.x) * 2.0, -0.4, 0.4)
-			var basis_d := Basis.looking_at(fwd.normalized() if fwd.length() > 0.01 else Vector3.FORWARD, Vector3.UP).rotated(fwd.normalized() if fwd.length() > 0.01 else Vector3.FORWARD, -tilt)
+			var basis_d := Basis.looking_at(fwd, lup).rotated(fwd, -tilt)
 			_comp.global_transform = Transform3D(basis_d, p)
 			for r: Node3D in _comp_wings:
 				r.rotation.y = _t * 40.0

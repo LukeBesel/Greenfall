@@ -187,8 +187,7 @@ func _start_press() -> void:
 			store.erase(t2)
 	_press_contents = contents
 	_press_take = take
-	_bale_info = Economy.evaluate_cube(contents, cap, float(cfg().get("value_mult", 0.85)))
-	_bale_info["perfect"] = false
+	_bale_info = Economy.evaluate_cube(contents, cap, float(cfg().get("value_mult", 0.85)), false)
 	Audio.play_machine("servo", self, 0.7, -8.0)
 
 
@@ -326,11 +325,19 @@ func restore(d: Dictionary) -> void:
 
 
 func held_dicts() -> Array:
+	# [O013] Marked so Continue puts it at this press's ramp end, where _eject would have left it.
+	# [O086] Both the bale in the press and a claimed one on the ramp are kept (the second was lost).
+	var out: Array = []
 	if _bale and is_instance_valid(_bale):
-		return [_bale.to_dict()]
+		out.append(_bale)
 	if _ejecting and is_instance_valid(_ejecting) and _ejecting.claimed:
-		return [_ejecting.to_dict()]
-	return []
+		out.append(_ejecting)
+	var records: Array = []
+	for c: JunkCube in out:
+		var record := c.to_dict()
+		record["baler_out"] = true
+		records.append(record)
+	return records
 
 
 # --- Construction -------------------------------------------------------------------

@@ -539,6 +539,7 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, compass_turn(here, pin), cam.global_basis))
 			var pet := personal_label()
 			_nav.personal = (pet + "  " if pet != "" else "") + Badge.distance_text(metres)
+			_nav.pin_yields = personal_pet() == "" and pet != ""  # an automatic CD clue, not a choice
 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
 	_nav.show()
 	_nav.queue_redraw()

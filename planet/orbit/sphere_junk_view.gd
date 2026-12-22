@@ -552,6 +552,7 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 				continue
 			_shown_cells.erase(c)
 			_band.erase(c)
+			_drop_extras(c)  # [O053] made again from the field when the cell comes back
 			for pid: int in sfield.pieces_in(c):
 				_remove(pid)
 				done += 1
@@ -760,6 +761,23 @@ func _ensure_extras(c: int) -> void:
 		_update_mounds(c)
 	if not _cell_props.has(c) and sfield._cell_landmark.has(c):
 		_cell_props[c] = _build_landmark(sfield.landmarks[sfield._cell_landmark[c]])
+
+
+## [O053] A cell left the near ring: its heaps and wreck go with its pieces. They used to be kept
+## for the rest of the visit, so every cell a flight or a walk ever streamed held 4 nodes per heap
+## and per wreck, with a collider each (one tour of Verdance's bases: about 2,400 cells, 7,000 nodes,
+## a second tour 3,000 more). _ensure_extras makes them again, as they stand, from the field.
+func _drop_extras(c: int) -> void:
+	for e: Array in _cell_mounds.get(c, []):
+		var mi: Node = e[0]
+		if is_instance_valid(mi) and mi.get_parent() != null:
+			mi.get_parent().queue_free()
+	_cell_mounds.erase(c)
+	if _cell_props.has(c):
+		var n: Node = _cell_props[c]
+		if is_instance_valid(n):
+			n.queue_free()
+		_cell_props.erase(c)
 
 
 func _update_mounds(id: int) -> void:

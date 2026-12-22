@@ -32,6 +32,7 @@ func _setup() -> void:
 	if sm:
 		sm.focus_node = patch
 		sm.anchors_fixed.connect(_on_anchors_fixed)
+		sm.site_built.connect(_on_site_built_keep_out)  # [opus O034]
 	HoverSled.register_upgrade()
 	if DevHooks.has("orbit-sled"):
 		GameState.upgrades[HoverSled.UPGRADE_ID] = clampi(int(DevHooks.get_f("orbit-sled", 1.0)), 1, 3)
@@ -780,6 +781,17 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
 				_late_q.append(c2)
 
 
+## [opus O034] A hub town's buildings and outskirts join the junk keep-out only when the town is
+## built. Junk already laid round it (Lumi there first: a fast sled ride in, a second town still
+## building ahead of it) lay inside them, out of Lumi's reach yet counted. Sweep it off as the
+## hinterland's late keep-out is.
+func _on_site_built_keep_out(i: int, _p: SitePrefab) -> void:
+	if i <= 0 or sm == null or not PlanetCfg.uses_towns(sm.planet_id):
+		return
+	var dir: Vector3 = sm.grid.centers[int(sm.sites[i]["cell"])]
+	_sweep_late_keep_out(sm.grid.cells_within(dir, OrbitPlanet.VERDANCE_HUB_SITE_M + 30.0))
+
+
 const LATE_SWEEP_US: int = 1500
 var _late_q: Array[int] = []
 var _late_seen: Dictionary = {}
@@ -905,12 +917,96 @@ func hop_to(i: int, passenger: Dictionary = {}) -> bool:
 
 
 func save_state() -> Dictionary:
-	return sm.save_state() if sm else {}
+	var d: Dictionary = sm.save_state() if sm else {}
+	# [O222] A save made on the sled (autosave, focus-out, quit) remembers it. The sled is saved
+	# nowhere else, so Continue parked it back at the start pad and left Lumi wherever he rode:
+	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
+	if sled != null and sled.mounted:
+		d["sled_mounted"] = true
+	return d
 
 
 func load_state(d: Dictionary) -> void:
 	if sm and not d.is_empty():
 		sm.load_state(d)
+	# [O222] Saved on the sled: park it under Lumi (as dismount does), so E takes him on again.
+	# restore_world has already put him at the saved spot.
+	if bool(d.get("sled_mounted", false)) and sled != null and not sled.mounted:
+		var patch: Patch = so.w.get("patch")
+		if patch != null:
+			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
+	_unstrand_on_load()  # [X001] saves from before the key: the sled is still at the pad
+
+
+## [X001] A save made on the sled before it was remembered (O222) left Lumi, after Continue, on dry
+## ground ringed by water with the sled parked back at the start pad. Nothing takes him off: the
+## shore clamp stops him at the edge, the pocket rescue calls more than 9 m of dry ground "not a
+## pocket", and Upgrades (Hover Jets) open only at the bench. Once on load: if he stands on land
+## whose dry cells (flood fill over the hex grid, at most STRAND_MAX_CELLS) close inside water and
+## reach no site (pad, rocket, bench), and he cannot hover, park the sled under him, as
+## dismount() leaves it; with no sled bought, put him back at the start pad.
+const STRAND_MAX_CELLS: int = 4096
+const STRAND_SITE_M: float = 40.0
+var unstrand_us: int = 0  # cost of the last check (dev probes read it)
+
+
+func _unstrand_on_load() -> void:
+	var patch: Patch = so.w.get("patch") as Patch
+	if patch == null or sm == null or so.globe.field == null or patch.can_hover_water():
+		return
+	if sled != null and (sled.mounted or sled.global_position.distance_to(patch.global_position) < HoverSled.REACH):
+		return
+	var t0: int = Time.get_ticks_usec()
+	var n: int = stranded_land(patch.global_position)
+	unstrand_us = Time.get_ticks_usec() - t0
+	if n <= 0:
+		return
+	if sled != null and HoverSled.owned_tier() > 0:
+		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
+		print("[unstrand] Lumi loaded on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
+	else:
+		var p: SitePrefab = sm.prefab(0)
+		if p == null:
+			return
+		var at: Vector3 = (p.global_transform * Transform3D(Basis(), p.anchor_local("rocket_pad").origin + Vector3(7.0, 0, -2.0))).origin
+		patch.place_on_sphere(so.globe.terrain.ground(at.normalized()), patch.forward())
+		so.cam.reset_frame(patch.forward())
+		so.cam.snap()
+		print("[unstrand] Lumi loaded on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+
+
+## [X001] Cells of the dry land under `at` when it is cut off: closed inside water within
+## STRAND_MAX_CELLS cells and no site within STRAND_SITE_M. 0 when he is in water, the land is
+## bigger than the bound (taken as connected) or reaches a site (the fill stops there).
+func stranded_land(at: Vector3) -> int:
+	var field: SphereField = so.globe.field
+	var grid: SphereGrid = field.grid
+	var start: int = field.hex_at_exact(at)
+	if start < 0 or field.is_water(start):
+		return 0
+	var near_site: Dictionary = {}
+	for s: Dictionary in sm.sites:
+		for c: int in grid.cells_within((s["transform"] as Transform3D).origin.normalized(), STRAND_SITE_M):
+			near_site[c] = true
+	if near_site.has(start):
+		return 0
+	var bridge: bool = Bellford.active()
+	var seen: Dictionary = {start: true}
+	var q := PackedInt32Array([start])
+	var qi: int = 0
+	while qi < q.size():
+		var c: int = q[qi]
+		qi += 1
+		for nb: int in grid.neighbors(c):
+			if seen.has(nb):
+				continue
+			if field.is_water(nb) and not (bridge and Bellford.deck_at(so.globe.terrain.ground(grid.center(nb)))):
+				continue
+			if near_site.has(nb) or q.size() >= STRAND_MAX_CELLS:
+				return 0  # a site is on this land, or it is too big to be an islet
+			seen[nb] = true
+			q.append(nb)
+	return q.size()
 
 
 func _dev_hop() -> void:

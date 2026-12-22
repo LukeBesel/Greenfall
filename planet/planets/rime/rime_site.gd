@@ -70,6 +70,20 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	return s
 
 
+## [O051] SiteBuilders' async entry: the same site as place(), handing frames back between
+## its build steps behind the loading screen (and in play under the hub's play budget).
+static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
+	var s := RimeHubSite.new()
+	s.name = "RimeSite_" + p_site
+	var hub: Variant = opts.get("hub", {})
+	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	s.set_notify_transform(true)
+	root.add_child(s)
+	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
+	if is_instance_valid(s):
+		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+
+
 # Sites sit on different tangent planes. A moving globe must carry the
 # snow line and the internal fracture pattern with it.
 func _notification(what: int) -> void:
@@ -85,7 +99,8 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func _make(p_site: String, seed_v: int, r: float) -> void:
+## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
+func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> void:
 	site_id = p_site
 	radius = r
 	pad_r = float(SITES.get(p_site, {}).get("pad", 14.0))
@@ -111,6 +126,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 	_ground()
 	_pad_dressing()
 	_ice_rocks()
+	if yielding:
+		await BuildBudget.check("rime:ground")
 	match site_id:
 		"hub_camp":
 			_site_camp()
@@ -123,6 +140,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 		_:
 			if RimeBases.has(site_id):
 				RimeBases.build(self)
+	if yielding:
+		await BuildBudget.check("rime:site")
 	_ice_bounds.clear()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])

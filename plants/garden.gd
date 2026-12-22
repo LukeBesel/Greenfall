@@ -648,7 +648,11 @@ func persist_sparse() -> Dictionary:
 		r["sowing"] = {"cells": _sow_cells.slice(_sow_at), "dt": _sow_dt, "elapsed": _auto_t}
 	var beds: Array = persist_beds()  # [v8seed]
 	if not beds.is_empty():
-		r["beds"] = beds
+		r["beds"] = beds.duplicate(true)  # [O055] never the live _saved_beds
+	# [O055] Made fresh for this save and never changed after: read-only, so GameState.to_dict
+	# can hand it to the save thread without a deep copy (100-180 ms on a planted planet).
+	out.make_read_only()
+	r.make_read_only()
 	return r
 
 
@@ -681,6 +685,9 @@ func _resume_sowing(state: Variant) -> void:
 
 func _load_sparse(sliced: bool) -> void:
 	var d: Dictionary = GameState.world.get("garden", {})
+	if d.has(GardenSaveJob.MARK):  # [x004] an autosave still writing: take its garden back first
+		SaveManager.finish_write()
+		d = GameState.world.get("garden", {})
 	_resume_sowing(d.get("sowing"))
 	_saved_beds = d.get("beds", [])  # [v8seed] restored as the beds come (add_bed)
 	var cells: Dictionary = d.get("cells", {})

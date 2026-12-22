@@ -21,6 +21,8 @@ const SETTING_CLOUD_MODE: String = "greenfall/steam/cloud_mode"
 ## Steam's test app (Spacewar). Placeholder until the owner has a real app id.
 const PLACEHOLDER_APP_ID: int = 480
 const STORE_DELAY: float = 2.0
+## [o183] A refused store or unlock is tried again this long after (offline, stats not received yet).
+const RETRY_S: float = 30.0
 
 ## The Steam singleton while active (or a fake object injected by tests through attach()).
 var api: Object = null
@@ -31,6 +33,7 @@ var cloud: SteamCloud
 var _store_pending: bool = false
 var _store_t: float = 0.0
 var _stats: Array = []
+var _resync: bool = false
 
 
 func _ready() -> void:
@@ -163,8 +166,15 @@ static func api_name(achievement_id: String) -> String:
 func _on_achievement(id: String) -> void:
 	if not active or PerfBench.active:  # [perf] the speed test's route unlocks nothing (its state is thrown away)
 		return
-	api.call("setAchievement", api_name(id))
+	_set_ach(api_name(id))
 	_store_soon()
+
+
+## [o183] setAchievement / setStat* answer false before the user's stats arrive: replay later.
+func _set_ach(nm: String) -> void:
+	var ok: Variant = api.call("setAchievement", nm)
+	if ok is bool and not ok:
+		_resync = true
 
 
 ## Push current achievements from the save to Steam (old saves, offline unlocks, a cloud save from another PC).
@@ -182,7 +192,7 @@ func sync_achievements() -> void:
 		var have: Variant = api.call("getAchievement", nm) if api.has_method("getAchievement") else {}
 		if have is Dictionary and bool((have as Dictionary).get("achieved", false)):
 			continue
-		api.call("setAchievement", nm)
+		_set_ach(nm)
 		n += 1
 	if n > 0:
 		_store_soon()
@@ -207,22 +217,42 @@ func push_stats() -> void:
 		return
 	var vals: Dictionary = stat_values()
 	for k: String in vals:
+		# [o185] Lifetime stats belong to the account, the save to a profile: a younger profile
+		# (or an older cloud save) must not wind the account's numbers back.
 		if vals[k] is int:
-			api.call("setStatInt", k, vals[k])
+			var have: int = int(api.call("getStatInt", k)) if api.has_method("getStatInt") else 0
+			api.call("setStatInt", k, maxi(int(vals[k]), have))
 		else:
-			api.call("setStatFloat", k, vals[k])
+			var have_f: float = float(api.call("getStatFloat", k)) if api.has_method("getStatFloat") else 0.0
+			api.call("setStatFloat", k, maxf(float(vals[k]), have_f))
 	_store_soon()
 
 
 func _store_soon() -> void:
 	_store_pending = true
+	_store_t = maxf(_store_t, 0.0)  # [o183] new work does not wait out a refused store's back-off
+
+
+## [o113] The close request's save (SaveManager) queues a store; the process exits before
+## STORE_DELAY. Send it now, and again on the way out of the tree for a quit() without a request.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
+		if _store_pending:
+			store_now()
 
 
 func store_now() -> void:
 	_store_pending = false
 	_store_t = 0.0
-	if active and api.has_method("storeStats"):
-		api.call("storeStats")
+	if not (active and api.has_method("storeStats")):
+		return
+	if _resync:
+		_resync = false
+		sync_achievements()  # queues the store again: this one carries the replay
+	var ok: Variant = api.call("storeStats")
+	if (ok is bool and not ok) or _resync:
+		_store_pending = true
+		_store_t = STORE_DELAY - RETRY_S
 
 
 # --- Cloud --------------------------------------------------------------------------------
