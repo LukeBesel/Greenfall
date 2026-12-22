@@ -89,7 +89,7 @@ func test_skimmer_defined_and_in_crews() -> void:
 	assert_eq(str(Economy.robots["skimmer"]["role"]), "skim")
 	assert_true(Fleet.ROLES.has("skim"))
 	assert_eq(Fleet.types_for_role("skim"), ["skimmer"] as Array[String])
-	assert_false(Economy.robots.has("drip"), "[v13goals] no watering robot: nothing gets thirsty")
+	assert_eq(Fleet.types_for_role("water"), ["drip"] as Array[String])
 
 
 func test_crew_cap_follows_base_level() -> void:

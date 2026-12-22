@@ -6,10 +6,20 @@ extends CanvasLayer
 ## Any press closes it; then free play. Once per save (flags.end_seen_<planet id>; the older
 ## "to be continued" card's flag, tbc_seen_<id>, is not read: such a save gets the ending once).
 ## All text is data: data/homeward.json closed.card {title, line, hint}.
-## Shown by HomewardDirector (systems/homeward_director.gd, maybe_show_tbc); dev: --open=tbc.
+## [ending] With the next planet open the same card is the way on instead: open_next(k) shows planet k
+## itself, what it is for and two buttons, stay here or look at the star map (`answered`).
+## The closed card is shown by HomewardDirector (systems/homeward_director.gd, maybe_show_tbc); dev: --open=tbc.
 
 signal closed
 signal opened  # [v9c]
+signal answered(to_map: bool)  # [ending] open_next: true for the star map
+
+# l10n:begin
+const NEXT_TITLE := "Next: {planet}"
+const NEXT_LINE := "Verdance will still be here. Stay as long as you like, and come back any time."
+const STAY := "Keep playing"
+const MAP := "Look at the star map"
+# l10n:end
 
 var is_open: bool = false
 var _root: Control
@@ -17,6 +27,9 @@ var _title: Label
 var _line: Label
 var _hint: PromptLabel
 var _t: float = 0.0
+var _next: int = -1  # [ending] the planet open_next shows
+var _foot: VBoxContainer
+var _art: Control
 
 
 func _ready() -> void:
@@ -31,6 +44,7 @@ func _ready() -> void:
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(art)
+	_art = art
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side: String in ["left", "right"]:
@@ -62,6 +76,7 @@ func _ready() -> void:
 	foot.add_theme_constant_override("separation", 6)
 	foot.add_child(_line)
 	foot.add_child(_hint)
+	_foot = foot
 	vb.add_child(_plate(foot, 16))
 	_root.visible = false
 
@@ -111,8 +126,81 @@ func open_card() -> void:
 	print("[home] end card")
 
 
+## [ending] The way on after a planet's ending: the next planet turning in the light of its two
+## suns, what it is good for, and the choice. The caller stops the game and gives it back.
+func open_next(k: int) -> void:
+	if is_open:
+		return
+	_next = k
+	_t = 0.0
+	is_open = true
+	_art.visible = false
+	var view := SubViewportContainer.new()
+	view.stretch = true
+	view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(view)
+	_root.move_child(view, 0)
+	var vp := SubViewport.new()
+	vp.own_world_3d = true
+	vp.msaa_3d = Viewport.MSAA_2X
+	view.add_child(vp)
+	var cam := Camera3D.new()
+	cam.position = Vector3(0, 0.25, 7.4)
+	cam.fov = 34.0
+	vp.add_child(cam)
+	var env := Environment.new()  # a solid sky: the ring needs something behind it to show through the air
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.008, 0.011, 0.018)
+	cam.environment = env
+	cam.current = true
+	var globe := PlanetGlobe.new()
+	globe.radius = 1.0
+	globe.position = Vector3(0, 0.25, 0)
+	globe.spin_scale = 0.0 if Settings.reduced_motion else 1.0
+	vp.add_child(globe)
+	globe.setup(str(Homeward.planet_def(k).get("id", "")), Homeward.stored_pct(k))
+	_title.text = tr(NEXT_TITLE).format({"planet": Homeward.planet_name(k)}).to_upper()
+	_line.text = "%s\n%s" % [StoryArc.reason(k), tr(NEXT_LINE)]
+	_line.custom_minimum_size.x = 640
+	_hint.visible = false
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	_foot.add_child(row)
+	for to_map: bool in [false, true]:
+		var b := Button.new()
+		b.text = tr(MAP) if to_map else tr(STAY)
+		b.custom_minimum_size = Vector2(230, 46)
+		b.add_theme_font_size_override("font_size", 18)
+		if to_map:
+			Inst.secondary(b)
+		else:
+			Inst.primary(b)
+		b.pressed.connect(_answer.bind(to_map))
+		row.add_child(b)
+		if not to_map:
+			b.grab_focus.call_deferred()
+	_root.visible = true
+	_root.modulate.a = 0.0
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.8)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	print("[home] next planet card: %s" % str(Homeward.planet_def(k).get("id", "")))
+
+
+func _answer(to_map: bool) -> void:
+	if not is_open or _t < 0.5:
+		return
+	is_open = false
+	_root.visible = false
+	answered.emit(to_map)
+
+
 func close_card() -> void:
 	if not is_open:
+		return
+	if _next >= 0:
+		_answer(false)
 		return
 	is_open = false
 	_root.visible = false
@@ -130,6 +218,11 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _next >= 0:  # [ending] the buttons take Enter / A and clicks; Esc / B stays; nothing else gets through
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+			_answer(false)
+		get_viewport().set_input_as_handled()
 		return
 	var back: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")  # B / Esc: at once
 	var press: bool = _t >= 1.2 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") \

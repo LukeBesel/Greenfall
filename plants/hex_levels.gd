@@ -284,6 +284,18 @@ func _push(hid: int, v: int) -> void:
 	_ring_i[hid] = (i + 1) % _window
 
 
+## A waterer robot finished this hex: it comes to Blooming now if its plants are there, and `share`
+## of the wait for Lush is over. Lush still needs the plants (lush_life). Levels past Clean pay nothing.
+func tended(hid: int, share: float) -> void:
+	if not levels.has(hid) or int(levels[hid]) >= 4:
+		return
+	if int(levels[hid]) < 3 and _target_level(hid, _measure(hid)) >= 3:
+		_level_up(hid, int(levels[hid]), 3)
+	if int(levels[hid]) == 3:
+		for i: int in int(_window * share) - int(_ring_n.get(hid, 0)):
+			_push(hid, 100)
+
+
 func _clear_ring(hid: int) -> void:
 	_ring.erase(hid)
 	_ring_i.erase(hid)

@@ -547,6 +547,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if centered() or not _over_controls(aim):
 				_set_pin(pick_cell(cam.camera, aim, surface, grid))
 			return
+		var job_key := job_binding(pad)
+		if not hover_unit.is_empty() and job_key and Settings.same_event(event, job_key) and not _map_pressed and _paint == 0 and _pad_paint == 0:
+			get_viewport().set_input_as_handled()
+			next_job(hover_unit)
+			return
 	if _map_pressed:
 		if event is InputEventMouseMotion:
 			_drag_map(event.position)
@@ -566,12 +571,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 			var chosen := drag_worker
+			var tapped: bool = select and overlay != null and is_same(overlay.worker_at(event.position), chosen)
 			var drop := _map_dragging and not chosen.is_empty() and not _over_controls(event.position)
 			cancel_stroke()
 			if crew and not chosen.is_empty() and is_same(chosen, crew.rescue) and worker_visible(chosen):
 				_set_pin(crew.unit_cell(chosen))
 			elif drop and cam.camera:
 				_dispatch(pick_cell(cam.camera, event.position, surface, grid), chosen)
+			elif tapped and not chosen.is_empty():
+				next_job(chosen)
 			elif select and cell >= 0 and chosen.is_empty():
 				_brush(cell, 1)
 				if in_signal(cell):
@@ -723,6 +731,49 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		cancel_stroke()
 		cam.recenter_command()
+
+
+## One press on a robot gives it the next job whose crew has room. Only a Multibot can change.
+func next_job(u: Dictionary) -> void:
+	if not worker_visible(u):
+		_count_refused(signal_hint())
+		return
+	var jobs := SphereRobotKinds.JOBS
+	var fleet := crew.world.get("fleet") as Fleet if is_instance_valid(crew.world) else null
+	var why := ""
+	for i: int in range(1, jobs.size()):
+		var job := jobs[(jobs.find(str(u["role"])) + i) % jobs.size()]
+		var taken := 0
+		for o: Dictionary in crew.hub_robots(int(u["hub"])):
+			taken += 1 if str(o["role"]) == job else 0
+		if fleet != null and taken >= fleet.crew_cap() and str(u["type"]) == "multibot":
+			why = "full"
+			continue
+		why = crew.set_job(u, job)
+		if why == "":
+			dispatch_hint = "%s  ·  %s" % [u["name"], tr(str(CommandOverlay.ROLE_NAME[job]))]
+			_hint_left = 2.0
+			Audio.play("focus", 1.2, -10.0)
+		break
+	match why:
+		"full":
+			_count_refused(tr("The other crews here are full."))
+		"only":
+			_count_refused(tr("%s has one job. A Multibot can change jobs.") % tr(str(Economy.robots.get(str(u["type"]), {}).get("name", u["type"]))))
+		"busy":
+			_count_refused(tr("This robot is busy."))
+
+
+## Pad and keys: the robot under the cursor changes jobs. Leaves a rebound control alone.
+static func job_binding(pad: bool) -> InputEvent:
+	if pad:
+		var down := Settings._joy(JOY_BUTTON_DPAD_DOWN)
+		return down if Settings.find_conflict("tool_scoop", down).is_empty() else null
+	for key: Key in [KEY_J, KEY_K, KEY_U, KEY_N]:
+		var ev := Settings._key(key)
+		if Settings.find_conflict("", ev).is_empty() and not Settings.same_event(ev, pin_binding(false)):
+			return ev
+	return null
 
 
 ## Reuse the instruction line so orders never queue over story dialogue.

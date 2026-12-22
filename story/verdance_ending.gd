@@ -8,13 +8,23 @@ extends Node3D
 ##   3. descent wide, from the side: the ark comes down over the town, Lumi small in front of it;
 ##   4. face    close on Lumi, the ark's light on him;
 ##   5. home    high and wide: the ark at rest over the town; the title on a plate; fade to black.
-## Then the credits roll once and the game carries on (the ark stays over the town, also on later
-## loads: on_world_ready). Esc / B skips to the end. Nothing here names another planet.
+## Then the numbers of this save (ui/ending_stats.gd), the credits, and the game carries on (the
+## ark stays over the town, also on later loads: on_world_ready). Nothing here names another planet.
 ##
-## Hook for the travel track: `VerdanceEnding.play(world)` where the "to be continued" card used
-## to open; `VerdanceEnding.playing` while it owns the screen; `finished` when the game has the
-## controls back; `VerdanceEnding.seen()` afterwards. Dev: --verdance-ending[=S] plays it S seconds
-## after the world is up (add --intro-frames=DIR --fixed-fps 10 in a rendered run to save frames).
+## [ending] With the other planets open (the game as it is now, Homeward.ends_here() false) the
+## Cradle only comes home after all five worlds (story/homecoming.gd), so Verdance ends on its own
+## film, the "onward" cut: Lumi looks up from the work; the yard as it was when the pod fell, wiped
+## away by the yard as it is now, from the same spot; Verdance from the Cradle, brown turning green;
+## Lumi again and the title. Then the numbers, the credits and a card that points at Ochre
+## (ui/to_be_continued.gd open_next). story/ending_watch.gd starts it once 15% is clean and WREN has
+## said her exit lines, at Landing Yard. How far it got is in the save (STEP): a game closed in the
+## middle goes on from the same place on the next load, and nothing is shown twice.
+##
+## `VerdanceEnding.play(world)`; `playing` while the film owns the screen; `finished` when the game
+## has the controls back; `seen()` after the Cradle's film, `onward_done()` after the onward one.
+## Space / A pauses, Esc / B skips to the numbers. Dev: --verdance-ending[=S] plays it S seconds
+## after the world is up (--close-planets for the Cradle's film); --ending-shots=PREFIX saves a
+## picture of every step and quits; --ending-still=PREFIX renders the "before" picture's views.
 
 signal finished
 
@@ -24,6 +34,9 @@ static var playing: bool = false
 const FLAG := "verdance_ending_seen"
 ## Where Lumi stood when it played ([x, y, z]): the ark is parked over that spot on later loads.
 const FLAG_AT := "verdance_ending_at"
+## [ending] What the save has behind it: "" nothing, then each of STEPS as it is finished.
+const STEP := "verdance_end_step"
+const STEPS: Array[String] = ["film", "stats", "credits", "done"]
 ## Where the ark comes to rest, from Lumi (x right, y up, -z ahead), and where it comes from.
 const PARK := Vector3(-10.0, 44.0, -90.0)
 ## Low over the far horizon: it crosses the sky toward the town, it does not drop from overhead.
@@ -50,6 +63,17 @@ const LINES: Array[Array] = [
 	[33.4, "Welcome home, Lumi.", 3.6],
 ]
 const AFTER_TOAST := "The Cradle is home. You can keep cleaning Verdance for as long as you like."
+## [ending] The onward cut: [part (its place in PARTS), second in that part, text, seconds].
+const ONWARD_LINES: Array[Array] = [
+	[0, 1.2, "Put the scoop down a moment, Lumi. Look around.", 4.4],
+	[1, 0.8, "This is how the yard looked when you fell.", 4.2],
+	[2, 1.0, "And this is what you made of it.", 3.6],
+	[2, 6.4, "The seeds were only sleeping. You let the light in.", 4.6],
+	[3, 0.8, "Every night we looked down and found no green.", 4.4],
+	[3, 7.0, "Look at Verdance tonight.", 3.4],
+	[4, 0.8, "Rest a little, Lumi. The next garden can wait.", 4.4],
+]
+const ONWARD_TITLE := "Verdance is growing again"
 # l10n:end
 
 ## The shots: [id, start second, camera from, camera to, look from, look to, fov from, fov to].
@@ -70,7 +94,38 @@ const TITLE_AT: float = 37.4
 const FADE_AT: float = 41.8
 const TOTAL: float = 45.0
 
+## [ending] The parts of the onward cut: [id, seconds, only at Landing Yard].
+const PARTS: Array[Array] = [
+	["look", 6.4, false],
+	["before", 5.6, true],
+	["now", 11.6, true],
+	["space", 11.8, false],
+	["rest", 11.0, false],
+]
+const WIPE_S: float = 3.4  ## the old yard is wiped away in the first seconds of "now"
+const STILL := "res://ui/pictures/ending_before.jpg"
+## The camera both yards are seen from, in the home pad's own metres: where it stands, what it
+## looks at, and where it drifts to once the old yard is gone. The picture was rendered from here.
+const YARD_CAM := Vector3(17.0, 7.5, 17.0)
+const YARD_LOOK := Vector3(-6.0, 3.0, -8.0)
+const YARD_RISE := Vector3(19.0, 12.0, 20.0)
+const YARD_FOV: float = 58.0
+const HOME_R: float = 45.0  ## Lumi counts as in the yard within this many metres of the pad
+
 var world: Node
+var onward: bool = false
+var _parts: Array[Array] = []  # [id, start, end]
+var _lines: Array[Array] = LINES
+var _title_at: float = TITLE_AT
+var _fade_at: float = FADE_AT
+var _total: float = TOTAL
+var _stage: SpaceStage
+var _stage_layer: CanvasLayer
+var _globe: PlanetGlobe
+var _still: TextureRect
+var _hint: Label
+var _pauser: StoryPause
+var _wrapping: bool = false
 var _t: float = 0.0
 var _fb := Basis()
 var _c := Vector3.ZERO
@@ -103,8 +158,68 @@ static func play(w: Node) -> VerdanceEnding:
 	var e := VerdanceEnding.new()
 	e.name = "VerdanceEnding"
 	e.world = w
+	e.onward = not Homeward.ends_here()
 	w.add_child(e)
 	return e
+
+
+## [ending] The save's place in the ending ("" before the film is over).
+static func step() -> String:
+	return str(GameState.flags.get(STEP, ""))
+
+
+static func onward_done() -> bool:
+	return step() == STEPS[-1]
+
+
+## The film is behind the player and something after it is still owed (the game was closed there).
+static func owes_rest() -> bool:
+	return step() in STEPS and not onward_done()
+
+
+## Goes on after the film where a closed game left off: numbers, credits, card.
+static func resume(w: Node) -> VerdanceEnding:
+	if playing or w == null or not owes_rest() or other_story_busy(w):
+		return null
+	var e := VerdanceEnding.new()
+	e.name = "VerdanceEnding"
+	e.world = w
+	e.onward = not Homeward.ends_here()
+	e._restored = true  # no film: nothing to hand back
+	w.add_child(e)
+	return e
+
+
+## The onward cut's timeline: parts [id, start, end], lines [second, text, seconds], and when it
+## ends. Away from Landing Yard the two yard parts are left out.
+static func onward_cut(at_yard: bool) -> Dictionary:
+	var parts: Array[Array] = []
+	var lines: Array[Array] = []
+	var t: float = 0.0
+	for i: int in PARTS.size():
+		if bool(PARTS[i][2]) and not at_yard:
+			continue
+		for l: Array in ONWARD_LINES:
+			if int(l[0]) == i:
+				lines.append([t + float(l[1]), l[2], l[3]])
+		parts.append([PARTS[i][0], t, t + float(PARTS[i][1])])
+		t += float(PARTS[i][1])
+	return {"parts": parts, "lines": lines, "total": t}
+
+
+## Lumi is in the home yard (hub 0), where the two pictures of it can be shown.
+static func in_yard(w: Node) -> bool:
+	var os_: OrbitSites = OrbitSites.of(w) if w else null
+	if os_ == null or os_.purpose == null or os_.purpose.site != 0 or (os_.hop and os_.hop.flying):
+		return false
+	var p: Node3D = w.get("patch") as Node3D
+	return p != null and p.global_position.distance_to(yard_point(w, Vector3.ZERO)) <= HOME_R
+
+
+## A point of the home pad (metres from its centre, y up) in the world.
+static func yard_point(w: Node, local: Vector3) -> Vector3:
+	var orb: SliceOrbit = w.get("orbit") as SliceOrbit
+	return orb.globe.site_point(0, local) if orb and orb.globe else local
 
 
 ## True while another story scene owns the screen (the ending never starts over one).
@@ -126,6 +241,9 @@ static func on_world_ready(w: Node) -> void:
 	var at: Variant = GameState.flags.get(FLAG_AT, null)
 	if seen() and at is Array and (at as Array).size() == 3 and w.get_node_or_null("CradleParked") == null:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
+	EndingWatch.attach(w)
+	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
+		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
 	if DevHooks.has("verdance-ending"):
 		_dev_start(w, maxf(0.5, DevHooks.get_f("verdance-ending", 3.0)))
 
@@ -140,6 +258,25 @@ static func _dev_start(w: Node, after_s: float) -> void:
 		await w.get_tree().create_timer(1.0).timeout
 	if is_instance_valid(w):
 		play(w)
+
+
+## Every mark the game draws for the player that has no place in a picture: guides, target outlines,
+## the frames of building spots and of the recycler's plate.
+static func guide_marks(w: Node) -> Array[Node]:
+	var out: Array[Node] = w.get_tree().get_nodes_in_group("guide_3d") + w.get_tree().get_nodes_in_group("film_hide")
+	for n: Node in w.find_children("*", "Node3D", true, false):
+		if n is BuildSpot or n.name == "DepositBorder" or n is CdFinds or n is PickupFx:  # the CD notice, the pickup ring
+			out.append(n)
+	return out
+
+
+## Lumi's own frame: z points out of the back, so a camera at +z looks where Lumi looks.
+static func facing(patch: Node3D) -> Basis:
+	var up: Vector3 = patch.call("up")
+	var ahead: Vector3 = (patch.call("forward") as Vector3).slide(up)
+	if ahead.length() < 0.1:
+		return patch.global_basis.orthonormalized()
+	return Basis.looking_at(ahead.normalized(), up)
 
 
 ## The ark at rest over the town.
@@ -157,6 +294,11 @@ static func park_ark(w: Node, c: Vector3) -> CradleShip:
 
 
 func _ready() -> void:
+	if _restored:  # [ending] a resumed ending: the film is behind it
+		_build_screen()
+		_fade.color.a = 0.0
+		_after_film()
+		return
 	playing = true
 	# Every other story beat (memories, the Cradle's answers, WREN's queue) already waits while the
 	# ark finale plays: the ending is that finale now, so it holds them off the same way. Found by a
@@ -164,10 +306,18 @@ func _ready() -> void:
 	BloomFinale.playing = true
 	Subtitles.film_hold(true)  # toasts waiting or earned in these seconds are shown after the film
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	print("[ending] Verdance: the Cradle comes home")
+	print("[ending] Verdance: %s" % ("onward" if onward else "the Cradle comes home"))
 	var patch: Node3D = world.get("patch") as Node3D
 	_c = patch.global_position
 	_fb = BloomFinale.frame_at(world, _c)
+	if onward:
+		_fb = facing(patch)
+		var cut: Dictionary = onward_cut(in_yard(world) and ResourceLoader.exists(STILL))
+		_parts = cut["parts"]
+		_lines = cut["lines"]
+		_total = cut["total"]
+		_title_at = _total - 5.8
+		_fade_at = _total - 1.9
 	_build_screen()
 	if world.get("music") != null:
 		world.music.set_cinematic(true)
@@ -179,7 +329,7 @@ func _ready() -> void:
 		(patch.get("input") as PlayerInput).enabled = false
 	# Out of the picture: the objective's beam and outlines (the HUD is hidden, they are 3D).
 	# They show themselves again every frame, so they are stopped as well as hidden.
-	for n: Node in get_tree().get_nodes_in_group("guide_3d") + get_tree().get_nodes_in_group("film_hide"):
+	for n: Node in guide_marks(world):
 		if n is Node3D:
 			_hidden.append([n, (n as Node3D).visible, n.process_mode])
 			n.process_mode = Node.PROCESS_MODE_DISABLED
@@ -189,6 +339,11 @@ func _ready() -> void:
 			var edge: Variant = n.get("arrow")  # the guide's arrow on the screen edge
 			if edge is CanvasItem:
 				(edge as CanvasItem).visible = false
+			# Its badge is drawn on a layer of its own: it hung in the middle of every shot.
+			for l: Node in n.get_children():
+				if l is CanvasLayer:
+					_hidden.append([l, (l as CanvasLayer).visible, l.process_mode])
+					(l as CanvasLayer).visible = false
 	if patch.get("cine_hold") != null:  # Lumi stands still and does not doze off
 		patch.set("cine_hold", true)
 	var sd: Variant = world.get("sky_director")
@@ -198,18 +353,21 @@ func _ready() -> void:
 		_sky_frozen = _sky.frozen
 		_sky.frozen = true
 		_sky.spin = _sky.phase_for(FILM_HOUR, _c)
-	_ark = park_ark(world, _c)
-	_park = _ark.global_position
-	_ark.global_position = _c + _fb * FAR
-	_ark.thrust = 1.4
-	# The ship's own light on the pad as it comes over: a soft warm key from where it will rest.
-	_key_light = OmniLight3D.new()
-	_key_light.light_color = Color(1.0, 0.93, 0.82)
-	_key_light.light_energy = 0.0
-	_key_light.omni_range = 60.0
-	_key_light.shadow_enabled = false
-	add_child(_key_light)
-	_key_light.global_position = _c + _fb * Vector3(-3.0, 14.0, -12.0)
+	if onward:
+		_build_onward()
+	else:
+		_ark = park_ark(world, _c)
+		_park = _ark.global_position
+		_ark.global_position = _c + _fb * FAR
+		_ark.thrust = 1.4
+		# The ship's own light on the pad as it comes over: a soft warm key from where it will rest.
+		_key_light = OmniLight3D.new()
+		_key_light.light_color = Color(1.0, 0.93, 0.82)
+		_key_light.light_energy = 0.0
+		_key_light.omni_range = 60.0
+		_key_light.shadow_enabled = false
+		add_child(_key_light)
+		_key_light.global_position = _c + _fb * Vector3(-3.0, 14.0, -12.0)
 	_prev_cam = get_viewport().get_camera_3d()
 	_cam = Camera3D.new()
 	_cam.far = 4000.0
@@ -265,11 +423,136 @@ func _build_screen() -> void:
 	band.color = Inst.ORANGE
 	band.custom_minimum_size = Vector2(10, 36)
 	row.add_child(band)
-	row.add_child(Inst.text("GREENFALL", 36, Inst.CREAM, Inst.stencil()))
+	row.add_child(Inst.text(tr(ONWARD_TITLE).to_upper() if onward else "GREENFALL", 30 if onward else 36, Inst.CREAM, Inst.stencil()))
 	plate.modulate.a = 0.0
 	_title = plate
 	_layer.add_child(plate)
 	_layer.move_child(_fade, -1)  # the fade to black takes the plate with it
+	_hint = UITheme.label("", 12, Color(1, 1, 1, 0.55))
+	Settings.bind_text(_hint, func() -> String: return StoryPause.hint())
+	_hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_hint.offset_left = -320
+	_hint.offset_right = -24
+	_hint.offset_top = 24
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.visible = not _restored
+	_layer.add_child(_hint)
+	_pauser = StoryPause.new()
+	add_child(_pauser)
+
+
+## [ending] The onward cut's own pictures: the old yard over the live one, and Verdance from space.
+func _build_onward() -> void:
+	if _parts.any(func(p: Array) -> bool: return p[0] == "before"):
+		_still = TextureRect.new()
+		_still.texture = load(STILL) as Texture2D
+		_still.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_still.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sh := Shader.new()
+		sh.code = WIPE_CODE
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		_still.material = m
+		_still.visible = false
+		_layer.add_child(_still)
+		_layer.move_child(_still, 0)  # under the bars
+	_stage_layer = CanvasLayer.new()
+	_stage_layer.layer = 2
+	_stage_layer.visible = false
+	add_child(_stage_layer)
+	_stage = SpaceStage.new()
+	_stage.orbit_only = true
+	_stage_layer.add_child(_stage)
+	_stage.set_live(false)
+	_stage.planet.visible = false  # the whole globe instead of its limb
+	_globe = PlanetGlobe.new()
+	_globe.radius = 30.0
+	_globe.position = Vector3(0, -8, -78)
+	_globe.lod_fixed = 2
+	_globe.spin_scale = 0.0 if Settings.reduced_motion else 0.4
+	_stage.root_of("space").add_child(_globe)
+	_globe.setup("verdance", 0.0)
+	var suns: Dictionary = SolarSystem.suns_for("verdance", _stage.sun.global_basis.z)
+	_globe.set_sun_dirs(suns["a"]["dir"], suns["b"]["dir"])
+	_stage.ark.position = Vector3(30, 17, -62)
+	_stage.ark.rotation = Vector3(0.05, -2.2, 0.0)
+	_stage.ark.thrust = 0.2
+
+
+## The old yard goes from left to right behind a soft edge.
+const WIPE_CODE := """
+shader_type canvas_item;
+uniform float k = 0.0;
+void fragment() {
+	COLOR.a *= smoothstep(k - 0.14, k, SCREEN_UV.x);
+}
+"""
+
+
+## The part playing at second `t`: [id, 0..1 through it, seconds into it].
+func _part_at(t: float) -> Array:
+	var p: Array = _parts[-1]
+	for q: Array in _parts:
+		if t >= float(q[1]) and t < float(q[2]):
+			p = q
+			break
+	return [p[0], clampf((t - float(p[1])) / (float(p[2]) - float(p[1])), 0.0, 1.0), t - float(p[1])]
+
+
+func _frame_onward(t: float) -> void:
+	var now: Array = _part_at(t)
+	var id: String = now[0]
+	var u: float = now[1]
+	var e: float = u * u * (3.0 - 2.0 * u)
+	if Settings.reduced_motion:
+		e = 0.5
+	var in_space: bool = id == "space"
+	if _stage_layer.visible != in_space:
+		_stage_layer.visible = in_space
+		_stage.set_live(in_space)
+		get_viewport().disable_3d = in_space
+	if _still:
+		_still.visible = id == "before" or (id == "now" and float(now[2]) < WIPE_S)
+		(_still.material as ShaderMaterial).set_shader_parameter("k", 0.0 if id == "before" else 1.14 * smoothstep(0.0, 1.0, float(now[2]) / WIPE_S))
+	match id:
+		"look":
+			_aim(_clear(_c + _fb * Vector3(1.3, 1.25, 4.6).lerp(Vector3(1.0, 1.15, 3.9), e)), _c + _fb * Vector3(0, 1.3, -8).lerp(Vector3(-1.0, 2.2, -14), e), _fb.y, lerpf(46.0, 42.0, e))
+		"before", "now":
+			var up: Vector3 = WorldUp.at(world, yard_point(world, Vector3.ZERO))
+			var rise: float = 0.0
+			if id == "now" and not Settings.reduced_motion:
+				rise = smoothstep(WIPE_S, float(PARTS[2][1]), float(now[2]))
+			_aim(yard_point(world, YARD_CAM.lerp(YARD_RISE, rise)), yard_point(world, YARD_LOOK), up, YARD_FOV)
+		"space":
+			_globe.set_restoration(globe_green() * smoothstep(0.38, 0.86, u))
+			_stage.aim(Vector3(4, 5, 34).lerp(Vector3(1, 3, 20), e), Vector3(4, -2, -78), 46.0)
+		"rest":
+			_aim(_clear(_c + _fb * Vector3(-0.35, 0.95, -2.3).lerp(Vector3(-1.2, 1.7, -4.8), e)), _c + _fb.y * lerpf(1.0, 1.25, e), _fb.y, lerpf(34.0, 44.0, e))
+	var model: PatchModel = (world.get("patch") as Node).get("model") as PatchModel
+	if model:
+		model.set_happy(0.6 if id != "rest" else lerpf(0.6, 1.0, minf(1.0, u * 3.0)))
+	# Short dips to black into and out of space, where the picture cannot match.
+	var dip: float = 0.0
+	for p: Array in _parts:
+		if p[0] == "space":
+			dip = maxf(1.0 - absf(t - float(p[1])) / 0.45, 1.0 - absf(t - float(p[2])) / 0.45)
+	_title.modulate.a = smoothstep(_title_at, _title_at + 1.2, t)
+	_fade.color.a = maxf(clampf(dip, 0.0, 1.0), smoothstep(_fade_at, _fade_at + 1.6, t))
+
+
+## How green the globe gets: what is clean, and at least enough to see from the Cradle
+## (story/homecoming.gd shows an awake world the same way).
+static func globe_green() -> float:
+	return clampf(maxf(Homeward.stored_pct(0), 0.4), 0.0, 1.0)
+
+
+func _aim(at: Vector3, look: Vector3, up: Vector3, fov: float) -> void:
+	_cam.global_position = at
+	if not at.is_equal_approx(look):
+		_cam.look_at(look, up)
+	_cam.fov = fov
 
 
 ## Second `t` of the film: where the ark is (0 far .. 1 at rest).
@@ -317,6 +600,9 @@ func _clear(want: Vector3) -> Vector3:
 
 
 func _frame(t: float) -> void:
+	if onward:
+		_frame_onward(t)
+		return
 	var k: float = descent_k(t)
 	_ark.global_transform = Transform3D(_fb * Basis(Vector3.UP, lerpf(YAW_FLY, YAW_REST, smoothstep(0.3, 1.0, k))) * Basis().scaled(Vector3.ONE * ARK_SCALE), (_c + _fb * FAR).lerp(_park, k))
 	_ark.thrust = lerpf(1.4, 0.25, k)
@@ -345,11 +631,11 @@ func _process(delta: float) -> void:
 	if _restored:
 		return
 	_t += delta
-	while _line_i < LINES.size() and _t >= float(LINES[_line_i][0]):
-		_subs().queue_line(tr(str(LINES[_line_i][1])), "wren")
+	while _line_i < _lines.size() and _t >= float(_lines[_line_i][0]):
+		_subs().queue_line(tr(str(_lines[_line_i][1])), "wren")
 		_line_i += 1
-	_frame(minf(_t, TOTAL))
-	if _t >= TOTAL:
+	_frame(minf(_t, _total))
+	if _t >= _total:
 		_end()
 
 
@@ -364,33 +650,105 @@ func _subs() -> Subtitles:
 	return sub
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _restored or _t < 1.0:
+func _input(event: InputEvent) -> void:
+	if _restored:
 		return
-	if StoryPause.is_skip_event(event):
-		_skipped = true
+	if StoryPause.is_pause_event(event):
 		get_viewport().set_input_as_handled()
-		_end()
+		_pauser.toggle()
+	elif StoryPause.is_skip_event(event):
+		get_viewport().set_input_as_handled()
+		if _t >= 1.0:
+			_pauser.set_paused(false)
+			_skipped = true
+			_end()
+	elif (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
+		get_viewport().set_input_as_handled()  # the world's keys (Codex, map, bench) do nothing behind the film
 
 
 func _end() -> void:
 	if _restored:
 		return
 	_fade.color.a = 1.0  # the hour goes back under black
+	if _skipped:
+		_subs().clear()  # WREN does not talk on over the numbers
 	_restore()
-	GameState.flags[FLAG] = true
-	if not (GameState.flags.get(FLAG_AT) is Array):  # a replay leaves the ark where it first parked
-		GameState.flags[FLAG_AT] = [_c.x, _c.y, _c.z]
-	print("[ending] done%s" % (" (skipped)" if _skipped else ""))
-	if not GameState.flags.get("credits_seen", false) and not _skipped:
-		GameState.flags["credits_seen"] = true
+	if not onward:
+		GameState.flags[FLAG] = true
+		if not (GameState.flags.get(FLAG_AT) is Array):  # a replay leaves the ark where it first parked
+			GameState.flags[FLAG_AT] = [_c.x, _c.y, _c.z]
+	print("[ending] film done%s" % (" (skipped)" if _skipped else ""))
+	if not onward_done():  # a dev replay on a finished save shows everything again but owes nothing
+		_reach("film")
+	_after_film()
+
+
+## Marks a step as behind the player and writes the save, so a closed game goes on from here.
+func _reach(id: String) -> void:
+	GameState.flags[STEP] = id
+	SaveManager.save_game()
+
+
+## The numbers, the credits and (with a planet to fly to) the card, each once; then the game. The
+## game stands still under them, the HUD is away, and every step is saved as it closes.
+func _after_film() -> void:
+	_wrapping = true
+	BloomFinale.wrapping_up = true  # no other story moment or end card starts in between
+	var tree: SceneTree = get_tree()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	tree.paused = true
+	EventBus.ui_modal_changed.emit(true)
+	_set_world_input(false)
+	var from: int = STEPS.find(step()) if not onward_done() else 0
+	create_tween().tween_property(_fade, "color:a", 0.0, 0.8)
+	if from < STEPS.find("stats"):
+		var numbers: EndingStats = EndingStats.open(self)
+		await numbers.closed
+		_reach("stats")
+	if from < STEPS.find("credits"):
+		if not onward:  # the roll at the end of all five worlds is still to come
+			GameState.flags["credits_seen"] = true
 		var roll: CreditsRoll = CreditsRoll.play(world)
 		await roll.finished
-	create_tween().tween_property(_fade, "color:a", 0.0, 1.2)
-	EventBus.toast.emit(tr(AFTER_TOAST), "story")
+		_reach("credits")
+	var to_map: bool = false
+	if onward and Homeward.current_planet() == 0 and Homeward.planet_open(1):
+		var card := ToBeContinued.new()
+		add_child(card)
+		card.open_next(1)
+		to_map = await card.answered
+	_reach(STEPS[-1])
+	_give_back()
+	print("[ending] done, the game goes on")
+	if not onward:
+		EventBus.toast.emit(tr(AFTER_TOAST), "story")
 	finished.emit()
-	await get_tree().create_timer(1.4).timeout
+	if to_map:
+		var d: HomewardDirector = HomewardDirector.of(world)
+		if d and d.map:
+			d.map.open_map()
 	queue_free()
+
+
+func _give_back() -> void:
+	if not _wrapping:
+		return
+	_wrapping = false
+	BloomFinale.wrapping_up = false
+	if is_inside_tree():
+		get_tree().paused = false
+	_set_world_input(true)
+	EventBus.ui_modal_changed.emit(false)
+
+
+func _set_world_input(on: bool) -> void:
+	if not is_instance_valid(world):
+		return
+	if world.get("hud"):
+		world.hud.visible = on
+	var orb: SliceOrbit = world.get("orbit") as SliceOrbit
+	if orb:
+		orb.set_input(on)
 
 
 func _restore() -> void:
@@ -400,15 +758,23 @@ func _restore() -> void:
 	playing = false
 	BloomFinale.playing = false
 	Subtitles.film_hold(false)
-	_ark.global_transform = Transform3D(_fb * Basis(Vector3.UP, YAW_REST) * Basis().scaled(Vector3.ONE * ARK_SCALE), _park)
-	_ark.thrust = 0.25
+	if _ark and is_instance_valid(_ark):
+		_ark.global_transform = Transform3D(_fb * Basis(Vector3.UP, YAW_REST) * Basis().scaled(Vector3.ONE * ARK_SCALE), _park)
+		_ark.thrust = 0.25
+	if _stage_layer and is_instance_valid(_stage_layer):
+		_stage_layer.queue_free()
+		if is_inside_tree():
+			get_viewport().disable_3d = false
+	if _still:
+		_still.visible = false
+	_hint.visible = false
 	for r: ColorRect in _bars:
 		r.visible = false
 	_title.visible = false
 	for h: Array in _hidden:
 		if is_instance_valid(h[0]):
 			(h[0] as Node).process_mode = h[2]
-			(h[0] as Node3D).visible = h[1]
+			(h[0] as Node).set("visible", h[1])
 	_hidden.clear()
 	if _sky and is_instance_valid(_sky):  # the planet's clock goes on from where it stood
 		_sky.spin = _sky_spin
@@ -439,4 +805,6 @@ func _restore() -> void:
 
 func _exit_tree() -> void:
 	if playing and not _restored:
+		get_viewport().disable_3d = false
 		_restore()
+	_give_back()

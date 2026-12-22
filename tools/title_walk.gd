@@ -104,7 +104,8 @@ func _run() -> void:
 	await _click(_dialog_btn(pk, tr("Cancel")))
 	_check(pk.get("_dialog") == null and _has_save(2) and not bool(m.get("_leaving")), "Cancel keeps the save")
 	await _click(_row_btn(pk, 2, tr("Start over")))
-	await _click(_dialog_btn(pk, tr("Erase and start")), true)
+	await _click(_dialog_btn(pk, tr("Erase and start")))
+	await _name_and_start(m)
 	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 2 and not _has_save(2) and _has_save(1), "Erase and start: that profile starts over, the other keeps its save")
 	_check(float(GameState.stats.get("time_played", 0.0)) == 0.0, "the game about to start is a new one")
 
@@ -115,7 +116,8 @@ func _run() -> void:
 	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 1 and _has_save(1), "the other profile's button switches to it and continues")
 	m = await _title()
 	_check(_names(m).slice(0, 3) == ["Continue", "NewProfile", "Profiles"], "back at the title: CONTINUE is that profile (%s)" % str(_names(m)))
-	await _click(m.get("_new_profile") as Button, true)
+	await _click(m.get("_new_profile") as Button)
+	await _name_and_start(m)
 	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 2 and _has_save(1) and float(GameState.stats.get("time_played", 0.0)) == 0.0, "NEW PROFILE starts a new game in the free slot (profile %d), the played one untouched" % SaveManager.profile_slot)
 
 	# 6. First launch again: PLAY loads the game.
@@ -125,7 +127,8 @@ func _run() -> void:
 	CradleMode.reload_for_profile()
 	m = await _title()
 	_check(_names(m)[0] == "Play", "all profiles deleted: PLAY again")
-	await _click(m.get("_play") as Button, true)
+	await _click(m.get("_play") as Button)
+	await _name_and_start(m)
 	_check(bool(m.get("_leaving")), "PLAY starts")
 	var loaded: bool = false
 	for k: int in 600:
@@ -217,6 +220,21 @@ func _dialog_btn(pk: ProfilePicker, text: String) -> Button:
 				return b as Button
 	_check(false, "the question has a %s button" % text)
 	return null
+
+
+## A new game asks for a name first: the box's own button, whatever it is called, starts the game.
+func _name_and_start(m: Node) -> void:
+	var pk: ProfilePicker = m.get("_picker")
+	_check(pk.get("_dialog") != null, "a new game asks for a name")
+	await _shot("name")
+	var d: Node = pk.get("_dialog")
+	var go: Button = null
+	if d != null:
+		for b: Node in d.find_children("*", "Button", true, false):
+			if (b as Button).text not in [tr("Cancel"), tr("Back")]:
+				go = b as Button
+	_check(go != null, "the name box has a start button")
+	await _click(go, true)
 
 
 ## A real click: the mouse moves there, the left button goes down and up, through the window.

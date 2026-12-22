@@ -1,14 +1,16 @@
 class_name MapGlyphs
 extends RefCounted
 ## [v2map] Small hand-drawn glyphs for the seed-keeper's survey hologram (ui/globe_view.gd), painted
-## once into textures from soft-edged shapes (no art files, no text): a sprout for a hub, a Lumi
-## head for "you are here", a smoke plume for the crashed pod. Also drawn on the legend rows.
+## once into textures from soft-edged shapes (no art files, no text): a base's state
+## (a padlock, a litter heap, a half-full ring, a sprout once it is restored), a Lumi head for "you are here", a smoke plume for the crashed pod. Also drawn on the legend rows.
 
 const SIZE: int = 64
 const TEAL := Color(0.47, 0.86, 0.78)
 const CREAM := Color(0.98, 0.93, 0.8)
 const LEAF := Color(0.58, 0.92, 0.45)
 const SMOKE := Color(0.36, 0.37, 0.4)  # dark, so it reads against the pale hologram
+const LITTER := Color(0.68, 0.6, 0.5)
+const LOCKED := Color(0.74, 0.76, 0.78)
 const EMBER := Color(1.0, 0.66, 0.32)
 
 static var _cache: Dictionary = {}
@@ -30,6 +32,20 @@ static func texture(kind: String) -> ImageTexture:
 				[_box.bind(Vector2(32, 36), Vector2(22, 18), 9.0), CREAM],
 				[_circle.bind(Vector2(24, 35), 6.0), TEAL],
 				[_circle.bind(Vector2(40, 35), 6.0), TEAL]]
+		"locked":
+			shapes = [[_ring.bind(Vector2(32, 25), 8.0, 2.4), LOCKED],
+				[_box.bind(Vector2(32, 42), Vector2(14, 11), 4.0), LOCKED],
+				[_circle.bind(Vector2(32, 41), 3.4), SMOKE]]
+		"dirty":
+			shapes = [[_box.bind(Vector2(32, 26), Vector2(8, 9), 2.0), CREAM],
+				[_circle.bind(Vector2(18, 45), 11.0), SMOKE],
+				[_box.bind(Vector2(44, 43), Vector2(13, 12), 3.0), LITTER],
+				[_seg.bind(Vector2(32, 43), Vector2(56, 43), 1.4), SMOKE],
+				[_seg.bind(Vector2(8, 58), Vector2(58, 58), 3.0), LITTER]]
+		"progress":
+			shapes = [[_circle.bind(Vector2(32, 36), 18.0), Color(SMOKE, 0.9)],
+				[_filled.bind(Vector2(32, 36), 15.0, 36.0), TEAL],
+				[_ring.bind(Vector2(32, 36), 18.0, 3.0), CREAM]]
 		"plume":
 			shapes = [[_circle.bind(Vector2(30, 46), 9.0), SMOKE],
 				[_circle.bind(Vector2(36, 31), 11.0), SMOKE],
@@ -61,6 +77,15 @@ static func texture(kind: String) -> ImageTexture:
 	var t := ImageTexture.create_from_image(img)
 	_cache[kind] = t
 	return t
+
+
+static func _ring(p: Vector2, c: Vector2, r: float, half_w: float) -> float:
+	return absf(p.distance_to(c) - r) - half_w
+
+
+## The lower part of a disc, below the height `top`.
+static func _filled(p: Vector2, c: Vector2, r: float, top: float) -> float:
+	return maxf(p.distance_to(c) - r, top - p.y)
 
 
 static func _circle(p: Vector2, c: Vector2, r: float) -> float:

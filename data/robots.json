@@ -126,6 +126,106 @@
       ]
     },
 {
+      "id": "seedling",
+      "requires_research": "seedling_blueprint",
+      "name": "Seedling",
+      "role": "plant",
+      "desc": "A planter. It sets sprouts in clean ground, so it turns green much sooner.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "arm",
+        "hopper"
+      ],
+      "cost": 700,
+      "parts": 45,
+      "stats": {
+        "speed": 1.6,
+        "work_rate": 1.0,
+        "scoop_rate": 0.5,
+        "capacity": 8.0,
+        "efficiency": 0.5
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Speed",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 200,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "work_rate",
+          "name": "Work speed",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 260,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "x"
+        }
+      ]
+    },
+    {
+      "id": "drip",
+      "requires_research": "drip_blueprint",
+      "name": "Drip",
+      "role": "water",
+      "desc": "A waterer. It sprays new sprouts until they flower. It refills at the base or a clean lake.",
+      "recipe": [
+        "chassis",
+        "locomotion",
+        "hopper",
+        "battery"
+      ],
+      "cost": 700,
+      "parts": 45,
+      "stats": {
+        "speed": 1.8,
+        "work_rate": 1.0,
+        "tank": 24.0,
+        "refill_rate": 5.0,
+        "scoop_rate": 0.5,
+        "capacity": 8.0,
+        "efficiency": 0.5
+      },
+      "upgrades": [
+        {
+          "stat": "speed",
+          "name": "Speed",
+          "mode": "mul_pct",
+          "amount": 0.12,
+          "base_cost": 200,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": " m/s"
+        },
+        {
+          "stat": "work_rate",
+          "name": "Work speed",
+          "mode": "mul_pct",
+          "amount": 0.15,
+          "base_cost": 260,
+          "growth": 1.6,
+          "max_level": 15,
+          "unit": "x"
+        },
+        {
+          "stat": "tank",
+          "name": "Water tank",
+          "mode": "add",
+          "amount": 8.0,
+          "base_cost": 240,
+          "growth": 1.65,
+          "max_level": 10,
+          "unit": ""
+        }
+      ]
+    },
+    {
       "id": "skimmer",
       "requires_research": "skimmer_rig",
       "name": "Skimmer",
@@ -183,7 +283,7 @@
       "requires_research": "multibot_blueprint",
       "name": "Multibot",
       "role": "any",
-      "desc": "A robot for any job. It cleans or carries bales, wherever its crew is short. Slower than a Scoopie or a Haul Bug.",
+      "desc": "A robot for any job: clean, haul, plant or water. Change its job in Robot Command. Slower than a specialist.",
       "recipe": [
         "chassis",
         "locomotion",

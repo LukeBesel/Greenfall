@@ -7,6 +7,10 @@ extends RefCounted
 
 const LOCKED_SHOWN: int = 2
 
+## How many levels one press buys: 1, 10, or 0 for as many as the player can pay for. The strip
+## under the row's numbers sets it (ui/bench_amount.gd); each visit to a bench starts at 1.
+static var amount: int = 1
+
 # l10n:begin
 const UPGRADE_CATS: Array = [["lumi", "Lumi"], ["base", "Base"], ["machines", "Machines"], ["glim", "Juno"], ["rocket", "Rocket"]]
 const BUILD_CATS: Array = [["story", "Story"], ["yard", "Yard"], ["machines", "Machines"]]  # [v1guide] the signal tower first: it's the first build the story asks for
@@ -38,6 +42,15 @@ static func _price_text(cost: Dictionary) -> String:
 
 # --- Upgrades -----------------------------------------------------------------------------
 
+## The levels one press buys now: never more than the player can pay for, and at least one, so a
+## row that is still too dear quotes its next level.
+static func buy_count(id: String) -> int:
+	if amount == 1:
+		return 1
+	var can := maxi(1, Economy.max_affordable(id))
+	return can if amount <= 0 else mini(amount, can)
+
+
 ## The bin retires when the press is fitted. Several locks can also
 ## bite the same large piece before the scoop moves on.
 static func upgrade_description(id: String, shown_value: float) -> String:
@@ -53,21 +66,24 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 	var lv: int = GameState.level_of(id)
 	var mx: int = Economy.upgrade_max(id)
 	var unit: String = _tr(str(d.get("unit", "")))
-	var cost: Dictionary = {"cubes": Economy.upgrade_cost(id).to_float()}
+	var n: int = buy_count(id)
+	var cost: Dictionary = {"cubes": Economy.cost_for_n(id, n).to_float()}
 	# The local yard can gate the next purchase. Fully fitted equipment
 	# still works on arrival, even at a level-one bench.
 	var fitted: bool = d.get("travels", false) and Economy.is_maxed(id)
 	var locked: bool = not fitted and not Economy.is_unlocked(id)
 	var now: float = Economy.stat_with_upgrade_level(id, lv)
-	var nxt: float = Economy.stat_with_upgrade_level(id, lv + 1)
+	var nxt: float = Economy.stat_with_upgrade_level(id, lv + n)
 	var it: Dictionary = {"id": id, "cat": cat, "icon": str(d.get("icon", "cube")), "icon_set": "ui", "name": _tr(str(d.get("name", id))),
-		"desc": upgrade_description(id, now if fitted else nxt), "lv": lv, "max": mx, "price": cost, "_cost": cost.get("cubes", 0.0),
+		"desc": upgrade_description(id, now if fitted else nxt), "lv": lv, "max": mx, "count": n, "price": cost, "_cost": cost.get("cubes", 0.0),
 		"state": "locked" if locked else ("done" if Economy.is_maxed(id) else _state(cost)),
 		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
 			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
-		"action": _tr("Buy level %d") % (lv + 1),
-		"act": func() -> bool: return Economy.buy_upgrade(id, 1) > 0}
+		"action": _tr("Buy level %d") % (lv + 1) if n == 1 else _tr("Buy %d levels") % n,
+		"act": func() -> bool: return Economy.buy_upgrade(id, n) > 0}
+	if n > 1:
+		it.table[0][1] = "%d → %d" % [lv, lv + n] + (" / %d" % mx if mx > 0 else "")
 	# Show the same load on both sides. The hotbar already counts
 	# scrap in flight, including overfill and fractional capacity bonuses.
 	if id == "compartment_size" and pilot:

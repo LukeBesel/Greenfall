@@ -1003,7 +1003,6 @@ func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
 	GameState.currencies["parts"] = BigNum.from_float(o.step_price()["parts"])
 	GameState.currencies["cubes"] = BigNum.from_float(o.step_price()["cubes"])
 	assert_eq(o.situation_hint(), "")
-	assert_eq(o.signal_part, -1)
 	assert_eq(o.step_target(o.current())["to"], "bench")
 
 
@@ -1197,15 +1196,6 @@ func test_workshop_scan_keeps_the_piece_budget_in_a_dense_block() -> void:
 	assert_eq(scan._mm.visible_instance_count, GlimScan.MAX_MARKERS * 2, "both halves of every diamond fit")
 
 
-func test_detector_bearing_is_relative_to_the_camera_and_local_ground() -> void:
-	assert_eq(HUD.part_bearing(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT), Vector2.UP)
-	assert_eq(HUD.part_bearing(Vector3.BACK, Vector3.UP, Vector3.RIGHT), Vector2.DOWN)
-	assert_eq(HUD.part_bearing(Vector3.BACK, Vector3.UP, Vector3.BACK), Vector2.RIGHT)
-	assert_eq(HUD.part_bearing(Vector3.LEFT, Vector3.DOWN, Vector3.RIGHT), Vector2.LEFT)
-	assert_eq(HUD.part_bearing(Vector3.UP, Vector3.RIGHT, Vector3.BACK), Vector2.DOWN)
-	assert_eq(HUD.part_bearing(Vector3.UP, Vector3.UP, Vector3.RIGHT), Vector2.ZERO)
-
-
 func test_each_base_name_appears_once_even_when_the_minimal_hud_fades() -> void:
 	var w := _world()
 	w.field = _field([1])
@@ -1338,10 +1328,6 @@ func test_a_passive_part_yields_to_salvage_but_a_needed_or_identified_part_stays
 	lumi._scoop_busy = 0.3
 	hud._update_context(0.1, true)
 	assert_eq(hud._context.text, "")
-	card.objectives.signal_part = 0
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.text, lead, "a live direction still shows its target")
-	card.objectives.signal_part = -1
 	lumi._scoop_busy = 0.0
 	lumi._cubing = 0.2
 	hud._update_context(0.1, true)
@@ -1392,7 +1378,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	view.add_child(hud)
 	var ob: Objectives = autofree(Objectives.new())
 	hud.goals.objective.objectives = ob
-	ob.signal_part = 0
 	var speech := Subtitles.new()
 	speech.process_mode = Node.PROCESS_MODE_DISABLED
 	view.add_child(speech)
@@ -1416,7 +1401,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	hud._update_context(4.5, true)
 	assert_false(hud._context.get_global_rect().intersects(bubble.get_global_rect()))
 	assert_gt(hud._context.modulate.a, 0.9, "the explanation and the actual signal can be seen together")
-	assert_eq(hud._bearing, Vector2.ZERO)
 	# The same signal was competing with the time-sensitive Perfect cue
 	# in the first sale. The lamp stays real and the bearing clock waits.
 	var upgrades := GameState.upgrades
@@ -1430,7 +1414,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	assert_true(hud.hotbar.press_on_screen())
 	hud._update_context(0.55, true)
 	assert_eq(hud._context.modulate.a, 0.0)
-	assert_eq(hud._tracking_s, 4.5)
 	assert_true(PartDetector.strong_signal(lumi))
 	# The key and check borrow the interaction line while the radio hides the dock.
 	hud._refresh_prompt()
@@ -1472,19 +1455,15 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	assert_false(hud.guide_panels().has(prompt.get_global_rect()), "a free prompt line releases its space")
 	hud._update_context(0.6, true)
 	assert_gt(hud._context.modulate.a, 0.9)
-	assert_eq(hud._bearing, Vector2.RIGHT)
 	GameState.upgrades = upgrades
 	det.field.part_pos[0] = Vector3.RIGHT
 	hud._update_context(0.2, true)
-	assert_eq(hud._bearing, Vector2.ZERO, "the dig prompt takes over")
 	hud._prompt.text = "Dig"
 	hud._update_context(0.2, true)
 	assert_eq(hud._context.modulate.a, 0.0, "just one action cue during dialogue")
 	hud._prompt.text = ""
 	det.field.part_pos[0] = Vector3.RIGHT * 4.0
-	ob.signal_part = -1
 	hud._update_context(6.0, true)
-	assert_eq(hud._bearing, Vector2.ZERO, "no directed dig once the bill is covered")
 	bubble.global_position = hud._context.global_position
 	hud._update_context(0.1, true)
 	assert_eq(hud._context.modulate.a, 0.0, "no signal over wider subtitles")

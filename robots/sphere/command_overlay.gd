@@ -709,6 +709,12 @@ func _draw() -> void:
 			var line: String = CrewTalk.look_text(crew, hu)
 			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
 				line += "  ·  " + tr("Drag to a work hex.")
+			if hu.type == "multibot" and not is_same(hu, crew.rescue):
+				var job_key := SphereCommand.job_binding(cmd.using_pad)
+				if not cmd.centered():
+					line += "  ·  " + tr("Click to change its job.")
+				elif job_key:
+					line += "  ·  " + tr("%s to change its job.") % (PadGlyphs.event_name(job_key) if cmd.using_pad else Settings.event_label(job_key))
 			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			var box := _look_rect(hs, w, size, card)
 			draw_style_box(_box, box)

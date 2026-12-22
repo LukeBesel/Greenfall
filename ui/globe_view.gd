@@ -117,6 +117,7 @@ var areas_fn: Callable = Callable()
 var survey_fn: Callable = Callable()
 var _areas_lbl: Label
 var _card_title: Label
+var _card_glyph: TextureRect  # the state of the base the card is about
 var _card_sub: Label
 var _area_rows: VBoxContainer
 var _area_sig: String = ""
@@ -218,6 +219,7 @@ func _ready() -> void:
 	left.add_child(c1[0])
 	var b1: VBoxContainer = c1[1]
 	_card_title = b1.get_child(0).get_child(1).get_child(0) as Label
+	_card_glyph = b1.get_child(0).get_node("Glyph") as TextureRect
 	_card_sub = b1.get_child(0).get_child(1).get_child(1) as Label
 	_pct = UITheme.label("0.0 %", 40, CREAM)
 	b1.add_child(_pct)
@@ -234,17 +236,24 @@ func _ready() -> void:
 	_areas_lbl.visible = false
 	b1.add_child(_areas_lbl)
 	_area_rows = VBoxContainer.new()
-	_area_rows.add_theme_constant_override("separation", 3)
+	_area_rows.add_theme_constant_override("separation", 1)
 	_area_rows.visible = false
 	b1.add_child(_area_rows)
 	_legend = HFlowContainer.new()  # the globe's colours in three words
-	_legend.add_theme_constant_override("h_separation", 12)
+	_legend.add_theme_constant_override("h_separation", 8)
+	_legend.add_theme_constant_override("v_separation", 2)
 	_legend.visible = false
 	for lg: Array in [[_legend_col(PlanetData.State.JUNK), tr("Trash")], [_legend_col(PlanetData.State.CLEAN), tr("Clean")], [_legend_col(PlanetData.State.RESTORED), tr("Green")]]:
 		var lr: HBoxContainer = UITheme.stat_row(lg[0], lg[1])
 		(lr.get_child(1) as Label).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		(lr.get_child(1) as Label).add_theme_font_size_override("font_size", 12)
 		_legend.add_child(lr)
+	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
+		var entry := HBoxContainer.new()
+		entry.add_theme_constant_override("separation", 4)
+		entry.add_child(_glyph_rect(key[0], 14.0))
+		entry.add_child(UITheme.label(key[1], 12, CREAM))
+		_legend.add_child(entry)
 	b1.add_child(_legend)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 4)
@@ -398,6 +407,7 @@ func _holo_card(title: String, width: float, subtitle: String) -> Array:
 	glyph.custom_minimum_size = Vector2(30, 30)
 	glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glyph.name = "Glyph"
 	head.add_child(glyph)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 0)
@@ -762,6 +772,7 @@ func _refresh_progress() -> void:
 		_bar.value = 100.0 * hok / maxf(hn, 1.0)
 		if _card_title:
 			_card_title.text = str(here.get("name", ""))
+			_card_glyph.texture = MapGlyphs.texture(state_glyph(area_state(here)))
 			_card_sub.text = str(bank.name) if not bank.is_empty() else tr("This base")
 		# The route stays below the headline, even when a side town is selected.
 		_areas_lbl.text = tr("%s · Base areas · %s%% clean") % [planet_name, planet_pct]
@@ -771,6 +782,7 @@ func _refresh_progress() -> void:
 		_bar.value = float(pr["frac"]) * 100.0
 		if _card_title:
 			_card_title.text = planet_name
+			_card_glyph.texture = MapGlyphs.texture("sprout")
 			_card_sub.text = tr("Base areas")
 		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
 	var note := _restoration_note(pr)
@@ -808,6 +820,8 @@ func _refresh_progress() -> void:
 		c.queue_free()
 	for a: Dictionary in areas:
 		_area_rows.add_child(_area_row(a))
+	if _pin:  # the globe shows the same states
+		_place_glyphs()
 
 
 ## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.
@@ -839,7 +853,40 @@ func read_progress() -> Dictionary:
 		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": _areas_lbl.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
 
 
-const AREA_PICS: Dictionary = {"home": "house", "awake": "flag", "asleep": "flag", "locked": "lock"}
+## A base's state, on the globe, in its row and in the key: the same four pictures.
+static func area_state(a: Dictionary) -> String:
+	if str(a.get("kind", "locked")) == "locked":
+		return "locked"
+	if _area_done(a):
+		return "restored"
+	return "progress" if int(a.get("ok", 0)) > 0 else "dirty"
+
+
+static func state_glyph(state: String) -> String:
+	return "sprout" if state == "restored" else state
+
+
+static func _glyph_rect(kind: String, px: float) -> TextureRect:
+	var pic := TextureRect.new()
+	pic.texture = MapGlyphs.texture(kind)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.custom_minimum_size = Vector2(px, px)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pic
+
+
+## The state of the base with this name on the map ("" = not found yet, so locked).
+func _named_state(label: String) -> String:
+	if label == "":
+		return "locked"
+	var survey: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
+	var areas: Array = (areas_fn.call() if areas_fn.is_valid() else []) + survey.get("side_areas", []) + [survey.get("local", {})]
+	for a: Dictionary in areas:
+		if str(a.get("name", "")) == label:
+			return area_state(a)
+	return "dirty"
 
 
 static func _area_pct(a: Dictionary) -> String:
@@ -853,10 +900,9 @@ func _area_row(a: Dictionary) -> Control:
 	var col: Color = Color(CREAM, 0.6) if locked else (UITheme.GREEN if done else CREAM)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 6)
-	var pic := StepIcons.Picture.new(str(AREA_PICS.get(kind, "flag")), 22.0, UITheme.GOLD if bool(a.get("here", false)) else col)
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(pic)
-	var nm := UITheme.label("?" if locked else str(a.get("name", "")), 14, col)
+	var here := bool(a.get("here", false))
+	hb.add_child(_glyph_rect("lumi" if here else state_glyph(area_state(a)), 20.0))
+	var nm := UITheme.label(tr("Locked") if locked else str(a.get("name", "")), 14, col)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.custom_minimum_size = Vector2(96, 0)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1711,7 +1757,8 @@ func _place_glyphs() -> void:
 		_placed_names = hub_names.call() if hub_names.is_valid() else []
 		for hi: int in _hub_dirs.size():
 			var d: Vector3 = _hub_dirs[hi]
-			var g: Sprite3D = MapGlyphs.sprite("sprout", GLYPH_PX)
+			var label := str(_placed_names[hi]) if hi < _placed_names.size() else ""
+			var g: Sprite3D = MapGlyphs.sprite(state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout", GLYPH_PX)
 			g.position = d.normalized() * 1.006
 			_glyphs.add_child(g)
 			if hi < _placed_names.size() and str(_placed_names[hi]) != "":  # [v6hubs] the hub's name under its sprout

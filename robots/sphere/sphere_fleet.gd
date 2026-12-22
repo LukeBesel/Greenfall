@@ -305,6 +305,53 @@ func spawn_kit(type_id: String, p_name: String) -> Dictionary:
 	return u
 
 
+## Multibots per job at the base Lumi is at (the allocation board).
+func allocation() -> Dictionary:
+	var a: Dictionary = {}
+	for j: String in SphereRobotKinds.JOBS:
+		a[j] = 0
+	for u: Dictionary in _multibots():
+		a[str(u["role"])] += 1
+	return a
+
+
+func _multibots() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var here := here_hub()
+	for u: Dictionary in crew.robots() if crew else ([] as Array[Dictionary]):
+		if u["type"] == "multibot" and (here < 0 or int(u["hub"]) == here):
+			out.append(u)
+	return out
+
+
+func move_job(from_job: String, to_job: String) -> bool:
+	if from_job == to_job or crew_size(to_job) >= crew_cap():
+		return false
+	for u: Dictionary in _multibots():
+		if str(u["role"]) == from_job and crew.set_job(u, to_job) == "":
+			return true
+	return false
+
+
+## The board's presets: shares of the Multibots that clean and plant. The rest water.
+func apply_preset(clean_pct: float, plant_pct: float) -> void:
+	var mb := _multibots()
+	var want := {"clean": roundi(mb.size() * clean_pct), "plant": roundi(mb.size() * plant_pct)}
+	want["water"] = maxi(0, mb.size() - int(want["clean"]) - int(want["plant"]))
+	var movers: Array[Dictionary] = []
+	for u: Dictionary in mb:
+		if int(want.get(u["role"], 0)) > 0:
+			want[u["role"]] -= 1
+		else:
+			movers.append(u)
+	for u: Dictionary in movers:
+		for j: String in want:
+			if int(want[j]) > 0 and crew_size(j) < crew_cap():
+				want[j] -= 1
+				crew.set_job(u, j)
+				break
+
+
 func upgrade_tier(type_id: String) -> bool:
 	if not super(type_id):
 		return false

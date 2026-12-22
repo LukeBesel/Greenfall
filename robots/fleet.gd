@@ -127,7 +127,7 @@ static func types_for_role(role_id: String) -> Array[String]:
 ## Multibot jobs, in the order a new one fills them.
 const MULTI_JOBS: Array[String] = ["clean", "plant", "water"]
 ## [v13goals] A Multibot's jobs while clean ground greens by itself.
-const AUTO_JOBS: Array[String] = ["clean", "haul"]
+const AUTO_JOBS: Array[String] = ["clean", "haul", "plant", "water"]
 
 
 ## First crew a new robot of this type can join without breaking the cap ("" = all full).

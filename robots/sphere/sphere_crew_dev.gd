@@ -15,12 +15,17 @@ extends RefCounted
 ##   --crew-bench=type,type[@S]      [rime-robots] after S s (default 6) lists the workbench's Build rows
 ##                                    here and builds each type through the fleet (as the Build button),
 ##                                    printing [bench] lines (offered, built, where, first job)
-##   --crew-cam=i[,dist,height]      [v6crew] a dev camera on robot i (rendered audits of the crew)
+##   --crew-cam=i[,dist,height[,hold]] [v6crew] a dev camera on robot i (rendered audits of the crew);
+##                                    hold: it stays at the first hex the robot plants or waters
 ##   --crew-tour=PREFIX --crew-tour-start=S --crew-tour-stops="i,time,wait_s[,cam_dist,cam_pitch[,ahead_m,side_m]];..."
 ##                                    [art6] play-camera frames: Lumi is put ahead_m in front of robot i and
 ##                                    side_m to its right, looking back at it; the local time is set, PREFIX_<k>.png saved
 ##   --crew-command=S                 [v6crew] opens the Command view after S seconds (as pressing B)
 ##                                    and prints its card's lines as [cmd] (renders, headless checks)
+##   --crew-tend=S[,PREFIX]           every S seconds a [tend] line: hexes planted and watered, their
+##                                    levels, what each robot does; with PREFIX also PREFIX_<n>.png.
+##                                    Use with --robots=seedling:1,drip:1. --crew-tend-clean=N first
+##                                    cleans the N land hexes nearest the start, as a crew would
 
 
 ## The globe's planet id (OrbitPlanet.spec, GlobeSpec.of), Verdance for the phase A scene.
@@ -145,6 +150,8 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 				print("[cmd] %s" % str(l["text"]))
 			print("[cmd] view %s, hints: %s" % [cmd.cam.view if cmd.cam != null else "?", " | ".join(CommandOverlay.hint_lines(cmd))])
 		open_cmd.call_deferred()
+	if DevHooks.has("crew-tend"):
+		_tend_log.call_deferred(parent, crew)
 	if DevHooks.has("orbit-far-crew"):
 		var si: int = clampi(int(DevHooks.get_f("orbit-far-crew", 0.0)), 0, src.sites.size() - 1)
 		if si <= 1:  # a bare flag reads as "1"  # default: the hub nearest the start (~1.6-1.7 km on Verdance)
@@ -192,6 +199,55 @@ static func bench_check(parent: Node, crew: SphereCrew, spec: String) -> void:
 						int(u["job"]), str(u.get("idle", "")), int(u["log"].get("cells", 0)), int(u["log"].get("bales", 0)), int(u["log"].get("hauled", 0)),
 						"yes" if u.get("bot") != null else "far"])
 	run.call_deferred()
+
+
+static func _tend_log(parent: Node, crew: SphereCrew) -> void:
+	var a := DevHooks.get_s("crew-tend", "10").split(",")
+	var n := 0
+	if DevHooks.has("crew-tend-clean"):
+		await parent.get_tree().create_timer(3.0, false).timeout
+		var left := int(DevHooks.get_f("crew-tend-clean", 7.0))
+		for c: int in crew.grid.cells_around(crew.hub_cell, 9):
+			if left > 0 and crew.cells.is_dirty(c) and crew.cells.state[c] != 5:
+				crew.work_cell(c, 0.0)
+				left -= 1
+	while is_instance_valid(crew) and crew.is_inside_tree():
+		await parent.get_tree().create_timer(maxf(float(a[0]), 1.0), false).timeout
+		if not is_instance_valid(crew):
+			return
+		n += 1
+		var planted := 0
+		var watered := 0
+		var by_level := [0, 0, 0, 0, 0, 0]
+		for c: int in crew.tending.tended:
+			planted += int(crew.tending.steps(c) >= CrewTending.PLANT_STEPS)
+			watered += int(crew.tending.steps(c) >= CrewTending.DONE)
+			by_level[crew.cells.level[c]] += 1
+		var who: PackedStringArray = []
+		for u: Dictionary in crew.units:
+			who.append("%s %s as %s %s job=%d%s idle='%s'" % [u["name"], u["type"], SphereCrew.task(u), u["mode"], int(u["job"]),
+				" near" if u["bot"] != null else " far", u.get("idle", "")])
+		print("[tend] t=%.0f live=%s hexes started %d planted %d watered %d levels %s | %s" % [n * float(a[0]), crew.tending.live(),
+			crew.tending.tended.size(), planted, watered, by_level, "; ".join(who)])
+		var tint := {}  # the ground's own green and level: hexes the robots finished, and the rest
+		for c: int in crew.grid.cells_around(crew.hub_cell, 8):
+			if CellVerdure.is_land_clean(crew.cells.state[c]) and crew.cells.level[c] > 0 and (crew.tending.garden().soil_count(c) >= 6):
+				var kind := "done" if crew.tending.steps(c) >= CrewTending.DONE else ("started" if crew.tending.steps(c) > 0 else "alone")
+				var row: Array = tint.get_or_add(kind, [0, 0.0, 0.0])
+				tint[kind] = [row[0] + 1, row[1] + crew.cells.green[c] / 255.0, row[2] + crew.cells.level[c]]
+		for kind: String in tint:
+			print("[tend] %s: %d hexes, green %.2f, level %.2f" % [kind, tint[kind][0], tint[kind][1] / tint[kind][0], tint[kind][2] / tint[kind][0]])
+		var near := {"clean": 0, "levels": {}, "soil": 0, "wanted": 0}
+		for c: int in crew.grid.cells_around(crew.hub_cell, 8):
+			if CellVerdure.is_land_clean(crew.cells.state[c]):
+				near["clean"] += 1
+				near["levels"][crew.cells.level[c]] = int(near["levels"].get(crew.cells.level[c], 0)) + 1
+				near["soil"] += int(bool(crew.tending._soil.get(c, false)))
+				near["wanted"] += int(crew.wants("plant", c))
+		print("[tend] round the hub: %s; soil of the started hexes %s" % [str(near),
+			crew.tending.tended.keys().map(func(c: int) -> String: return "%d:%d" % [c, crew.tending.garden().soil_count(c)])])
+		if a.size() > 1:
+			DevHooks.save_viewport("%s_%d.png" % [a[1], n])
 
 
 ## Watches the far shell's big hex over a far hub and prints how its colour moved.
@@ -278,12 +334,15 @@ class CrewCam extends Camera3D:
 	var _i: int = 0
 	var _dist: float = 5.0
 	var _h: float = 2.2
+	var _hold: bool = false
+	var _held: Vector3 = Vector3.ZERO
 
 	func _ready() -> void:
 		var a: PackedStringArray = DevHooks.get_s("crew-cam", "0").split(",")
 		_i = int(a[0])
 		_dist = float(a[1]) if a.size() > 1 else 5.0
 		_h = float(a[2]) if a.size() > 2 else 2.2
+		_hold = a.size() > 3 and a[3] == "hold"
 		fov = 60.0
 		process_priority = 100
 
@@ -292,6 +351,10 @@ class CrewCam extends Camera3D:
 			return
 		var u: Dictionary = crew.units[clampi(_i, 0, crew.units.size() - 1)]
 		var d: Vector3 = crew.unit_dir(u)
+		if _hold and _held == Vector3.ZERO and int(u["job"]) >= 0 and SphereCrew.task(u) in CrewTending.ROLES:
+			_held = crew.grid.centers[int(u["job"])]
+		if _held != Vector3.ZERO:
+			d = _held
 		var p: Vector3 = crew.surface.ground(d)
 		var side: Vector3 = SphereMath.any_perpendicular(d)
 		global_position = p + side * _dist + d * _h

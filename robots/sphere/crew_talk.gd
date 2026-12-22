@@ -26,14 +26,15 @@ const IDLE_LINE: Dictionary = {
 	"no bales": "No bales to carry right now.",
 	"nothing to plant": "No clean ground to plant.",
 	"out of seeds": "Out of seeds.",
-	"nothing to water": "Nothing to water yet. Plant something first.",
+	"nothing to water": "Nothing to water yet.",
 	"no water": "No water nearby to fill my tank.",
 	"no lake junk": "No trash on the lakes here.",
 	"no path": "I can't find a way there. Trying another spot.",
 }
+const HELP_CLEAN: Dictionary = {"plant": "Nothing to plant yet. I am helping clean up.", "water": "Nothing to water yet. I am helping clean up."}
 # l10n:end
 ## Idle reasons the player can do something about (the badge shows "!" instead of "z").
-const HELP_REASONS: Array[String] = ["zone done", "out of seeds", "no water", "nothing to water", "islands"]
+const HELP_REASONS: Array[String] = ["zone done", "out of seeds", "no water", "islands"]
 
 
 
@@ -110,6 +111,8 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 	if crew and is_same(u, crew.rescue):
 		return TranslationServer.translate("Stuck! Walk up to free me.")
 	var role: String = str(u["role"])
+	if SphereCrew.task(u) != role and str(u["mode"]) in ["go", "work"]:
+		return TranslationServer.translate(str(HELP_CLEAN.get(role, WORK_LINE["clean"])))
 	match str(u["mode"]):
 		"hello":
 			return TranslationServer.translate("Just built. Looking around.")

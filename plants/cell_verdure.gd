@@ -281,14 +281,27 @@ static func next_green(now: float, dt: float, first: float) -> float:
 	return first + (dt - remaining) * GROW_PER_S
 
 
+## A crew robot planted or watered this cell: its green catches up with its level at TEND_SPEED for
+## a while, so the ground turns while the robot is still there. Not saved.
+const TEND_SPEED: float = 6.0
+const TEND_S: float = 40.0
+var _clock: float = 0.0
+var _tend: Dictionary = {}  # cell -> clock time until which it grows fast
+
+
+func tend(i: int) -> void:
+	_tend[i] = _clock + TEND_S
+
+
 ## Advances growing cells by dt seconds. Returns how many cells are still growing.
 func step(dt: float) -> int:
+	_clock += dt
 	if _grow.is_empty():
 		return 0
 	var done: Array[int] = []
 	for i: int in _grow:
 		var want: float = target_of(cells.state[i], cells.level[i], cells.flags[i]) * _dev_k
-		var cur: float = minf(next_green(float(_grow[i]), dt, TARGET[1] * _dev_k), want)
+		var cur: float = minf(next_green(float(_grow[i]), dt * (TEND_SPEED if float(_tend.get(i, -1.0)) > _clock else 1.0), TARGET[1] * _dev_k), want)
 		_grow[i] = cur
 		var b: int = int(cur * 255.0 + 0.5)
 		if cur >= want:
@@ -298,6 +311,8 @@ func step(dt: float) -> int:
 			cells.set_green(i, b)
 	for i: int in done:
 		_grow.erase(i)
+		if float(_tend.get(i, INF)) <= _clock:
+			_tend.erase(i)
 	stats["growing"] = _grow.size()
 	return _grow.size()
 

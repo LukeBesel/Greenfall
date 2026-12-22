@@ -20,6 +20,8 @@ const TABS: Array[Dictionary] = [
 ## [ui2] Old tab ids (dev hooks, other branches) and where they went.
 const TAB_ALIASES: Dictionary = {"upgrades": "patch", "cosmetics": "patch", "builder": "patch", "locker": "patch", "trade": "bots", "hub": "patch", "rockets": "patch"}  # [ui3] Hub and Rockets folded into Upgrades  # [qafix] "upgrades" is the Upgrades tab (id patch)
 const TAB_FONT: int = 19
+const BenchAmount := preload("res://ui/bench_amount.gd")
+const PinnedGoal := preload("res://ui/pinned_goal.gd")
 
 ## [v10pace] Owner: "Make the bot bay another thing like the tool bench. seperate from other stuff."
 ## Tabs that are not on the workbench: each is a machine's own screen (the Bot Bay: systems/camp/
@@ -260,6 +262,21 @@ func _dev_open_bench() -> void:
 		open_screen()
 
 
+## Dev (shots): --bench-row=ID opens on that row ("crew" = the first crew page), --bench-amount=10,
+## --bench-bays=1,2 gives those bases a Bot Bay (with --hub-wake).
+func _dev_view() -> void:
+	for site: String in DevHooks.get_s("bench-bays", "").split(",", false):
+		FarYard.mark_built(int(site), "bot_bay")
+	if DevHooks.has("bench-amount"):
+		BenchLists.amount = int(DevHooks.get_f("bench-amount", 1.0))
+	var row := DevHooks.get_s("bench-row", "")
+	if row == "" or not _panel is ListDetail:
+		return
+	if row == "crew" and fleet is SphereFleet and (fleet as SphereFleet).crew:
+		row = "crew_%d" % (fleet as SphereFleet).crew.hub_cell
+	(_panel as ListDetail).select_id(row)
+
+
 ## [v1guide] Dev (--bench-report[=S]): the open tabs and every row of the list tabs, in order.
 func print_report() -> void:
 	var w: Node = fleet.world if fleet else null
@@ -277,6 +294,21 @@ func print_report() -> void:
 		for r: Dictionary in rows:
 			names.append("%s:%s(%s)" % [str(r.get("cat", "")), str(r.get("id", "")), str(r.get("state", ""))])
 		print("[bench]   %s: %s" % [tid, "  ".join(names)])
+
+
+## Adds the buy amount and the "Pin goal" button to every row that can be bought.
+func _with_strips(rows: Array) -> Array:
+	for row: Dictionary in rows:
+		if row.has("custom") or row.get("setting", false) or str(row.get("action", "")) == "" or not str(row.get("state")) in ["ready", "short"]:
+			continue
+		var id := str(row.id)
+		var levels := false
+		if Economy.upgrade_defs.has(id):
+			var top := Economy.available_levels(id)
+			levels = top < 0 or top - GameState.level_of(id) > 1
+		row["custom"] = func(_w: Node) -> Control: return BenchAmount.make(_tab, id, levels)
+		row["custom_id"] = "%s|%s" % [id, levels]
+	return rows
 
 
 func _populate() -> void:
@@ -315,24 +347,28 @@ func _populate() -> void:
 		ld.world = w
 		match _tab:
 			"patch":
-				ld.provider = func() -> Array: return BenchLists.upgrades(w)
+				ld.provider = func() -> Array: return _with_strips(BenchLists.upgrades(w))
 				ld.categories = BenchLists.UPGRADE_CATS
 				# [v10ui] Critic 18: "INSTALLED 6 / 135" and "BUILT 1" were numbers with no meaning
 				# for a child; each row shows its own level, so the corner stays empty here.
 			"build":
-				ld.provider = func() -> Array: return BenchLists.builds(w)
+				ld.provider = func() -> Array: return _with_strips(BenchLists.builds(w))
 				ld.categories = BenchLists.BUILD_CATS
 			"bots":  # [ui7] Build / Tiers / Fleet / Fabricator (ui/bench_bots.gd)
 				var fl: Fleet = fleet
 				var ba: Callable = build_at
-				ld.provider = func() -> Array: return BenchBots.rows(fl, ba)
+				ld.provider = func() -> Array: return _with_strips(BenchBots.rows(fl, ba))
 				ld.categories = BenchBots.CATS
 				ld.counter = func() -> String: return BenchBots.counter(fl)
 			"research":
-				ld.provider = BenchLists.research
+				ld.provider = func() -> Array: return _with_strips(BenchLists.research())
 				ld.categories = BenchLists.research_cats()
 				ld.counter = BenchLists.research_counter
 		ld.modules = true  # [ui7] list and detail float as their own glass modules
+		var tab := _tab
+		ld.acted.connect(func(id: String) -> void:
+			if PinnedGoal.is_pinned(tab, id):  # bought: the goal is met
+				PinnedGoal.clear())
 		_list_host.add_child(ld)
 		_panel = ld
 		return
@@ -502,6 +538,7 @@ func _crew_tool_row(obj: Objectives) -> Array:
 
 func open_screen() -> void:
 	is_open = true
+	BenchLists.amount = 1
 	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
 	if _tab == "contracts" and not Contracts.unlocked():  # [onboard]
@@ -526,6 +563,7 @@ func open_screen() -> void:
 				_offered_crew_tool = true
 			if selected and intro:
 				intro.controls_seen()
+	_dev_view()
 	_style_tabs()  # [onboard] the Requests tab appears once the board is open
 	_root.visible = true
 	_refresh_all()
