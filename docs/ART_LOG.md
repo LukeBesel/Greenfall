@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Replace the white blocks behind the stripped wheel with buckled sill supports. Check them upright and tipped at the crossing. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the separate tyre and steel fork on all four trolley wheels at 320 and 700 triangles, upright and on its side. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -88,7 +88,7 @@ The full car has stamped floor panels, holes along both frame rails, a ribbed ta
 
 **Landmarks on their sides** — [Low](bakeoff/codex/production/land30_low_side.jpg) · [Medium](bakeoff/codex/production/land30_medium_side.jpg) · [High](bakeoff/codex/production/land30_high_side.jpg) · [Ultra](bakeoff/codex/production/rest30_full_rest_near.jpg)
 
-The field tilt would bury the full car’s mirror by 333 mm before shader displacement. For optional tipped landmarks on level pavement, use the rotation below before yaw. Set the height to the pavement plus the lift times scale. I checked the selected index lists in Godot at scale 1. All twelve sit within 5 mm of the road. These are suggested placements for the lead.
+The field tilt would bury the full car’s mirror by 333 mm before shader displacement. For optional tipped landmarks on level pavement, use the rotation below before yaw. Set the height to the pavement plus the lift times scale. I checked the selected index lists in Godot at scale 1. All 24 upright and tipped placements sit within 5 mm of the road. These are suggested placements for the lead.
 
 | Landmark | Local rotation (x, y, z, w) | Lift (m) |
 |---|---|---:|
@@ -109,7 +109,7 @@ The standard quarter turn puts weight on the open doors. For a fall onto the opp
 
 **Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
 
-The three meshes support all four landmark budgets in `SphereJunkView`. The [6,000](bakeoff/codex/production/land30_medium_detail.jpg) and [11,994](bakeoff/codex/production/land30_high_detail.jpg) triangle cars keep the exhaust pipe, frame rails, stamped floor and ribbed tank. The smaller one uses simpler edges behind the lamps and grille. I checked both ends of the car and its underside. Ultra uses the full mesh. I reused the wheel, door, wing and broken glass sections of the car’s 2K sheet on the [Low landmark](bakeoff/codex/production/lm30_low_detail.jpg). The [other side](bakeoff/codex/production/lm30_low_back.jpg) keeps the fuel cap and both door handles. On [Medium](bakeoff/codex/production/lm30_medium_detail.jpg) the wheel holes and exposed brake read at 7.25 m. The [Low underside](bakeoff/codex/production/land30_low_detail.jpg) now has the stamped floor, frame rails, tank, exhaust and suspension arms. It uses 2,986 triangles. Of the 11 sets of indices, only the Low landmark and its shadow changed. The whole car still uses 30,163 vertices and the original texture files from this round. The seven street meshes are unchanged.
+The three meshes support all four landmark budgets in `SphereJunkView`. The [6,000](bakeoff/codex/production/land30_medium_detail.jpg) and [11,994](bakeoff/codex/production/land30_high_detail.jpg) triangle cars keep the exhaust pipe, frame rails, stamped floor and ribbed tank. The smaller one uses simpler edges behind the lamps and grille. I checked both ends of the car and its underside. Ultra uses the full mesh. I reused the wheel, door, wing and broken glass sections of the car’s 2K sheet on the [Low landmark](bakeoff/codex/production/lm30_low_detail.jpg). The [other side](bakeoff/codex/production/lm30_low_back.jpg) keeps the fuel cap and both door handles. On [Medium](bakeoff/codex/production/lm30_medium_detail.jpg) the wheel holes and exposed brake read at 7.25 m. The [Low underside](bakeoff/codex/production/land30_low_detail.jpg) now has the stamped floor, frame rails, tank, exhaust and suspension arms. It uses 2,986 triangles. Of the 11 sets of indices, only the Low landmark and its shadow changed. The car now has 30,165 vertices across all levels. Two folded steel channels behind the exposed brake replace the pale blocks. They have stamped slots, worn edges and an oxidised interior. See the [full underside](bakeoff/codex/production/rest30_full_rest_near_detail.jpg) and the [simpler flanges at street distance](bakeoff/codex/production/car_game.jpg). I fitted their 38 texture patches into unused space on the same three maps and checked both poses again.
 
 With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer checks, 828 sampled transforms and 24 material checks across four presets. In each run 271 pickups shrank, 1,200 were removed and 7,200 remained after rebuilding. The test measures correctness. Frame rate was outside its scope.
 
