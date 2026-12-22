@@ -239,6 +239,9 @@ func _take_shots() -> void:
 		return
 	var at: Vector3 = _bugs.global_position
 	var way := (_lumi.global_position - at).normalized()
+	_stand(_ground(at + way * 18.0), at)  # the camera is about 7 m behind Lumi: the light mesh at 25 m
+	await _frames(60)
+	await _shoot("0_far")
 	_stand(_ground(at + way * 16.0), at)
 	_lumi.get("compartment").add("metal", 8.0)
 	await _frames(60)

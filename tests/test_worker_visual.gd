@@ -86,7 +86,9 @@ func test_scoop_throws_over_the_head_and_comes_back() -> void:
 ## 8k triangles, counted on what draws inside FAR_M (the far mesh and the ground glow apart).
 const NEAR_BUDGET := {"meshes": 12, "surfaces": 16, "casters": 6, "tris": 8000}
 ## (9 Dec: +1 mesh and +1 surface for the contact patch under each robot, agreed with the integrator.)
-const NEAR_CEILING := {"meshes": 42, "surfaces": 46, "casters": 9, "tris": 10500}
+## (22 Dec: 15,000 triangles for the approved Hover pods. Raised by the lead together with the cap on how
+## many robots draw their full body at once, tests/test_near_crew.gd, so a crew costs less than before.)
+const NEAR_CEILING := {"meshes": 42, "surfaces": 46, "casters": 9, "tris": 15000}
 func test_near_draw_budget() -> void:
 	for t: String in ["scoopie", "haulbug", "seedling", "drip", "multibot"]:
 		for l: String in ["salvage", "restored", "modern", "hover"]:

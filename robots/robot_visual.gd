@@ -89,6 +89,7 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		remove_child(c)
 		c.queue_free()
 	_worker = false
+	full_body = true
 	_base = null
 	_far = null
 	_bucket = null
@@ -128,6 +129,11 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		_build_worker(base_type)
 	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
+		for n: Node in _body.find_children("*", "GeometryInstance3D", true, false):
+			var g: GeometryInstance3D = n
+			if g.visibility_range_end <= 0.0:  # the far mesh stands in for the kit too
+				g.visibility_range_end = FAR_M
+				g.visibility_range_end_margin = 3.0
 		# [a1] A job kit (seed drum, water tank, tool rack) is small parts on the body: only its big
 		# pieces (25 cm and up) cast a shadow.
 		for n: Node in _body.find_children("*", "MeshInstance3D", true, false):
@@ -156,6 +162,8 @@ func set_hopper(fraction: float, source: Variant = null) -> void:
 		if fraction <= 0.0 or type_id not in WorkerLoad.FIT or _body == null:
 			return
 		_salvage = WorkerLoad.new(self)
+		if not full_body:
+			_cut_full_body()
 	_salvage.sync(self, fraction, source)
 
 
@@ -478,9 +486,11 @@ func _round_eye(parent: Node3D, pos: Vector3, r: float, col: Color, bezel: Mater
 # glow, eye. Colours and wear per look are in WORKER_LOOKS / WORKER_PAINT below.
 
 const WORKERS_PATH := "res://art/models/robots/workers.glb"
+## The scrap-built bodies laid over them, part by part under the same names (docs/ART_LOG.md, slots
+## 39 and 40): bare metal wears the file's own "Forge" material, the rest the slots above.
+const CREW_PATHS: Array[String] = ["res://assets/helpers/scoopie.glb", "res://assets/helpers/haulbug.glb"]
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
-const WORKER_WHEEL := preload("res://art/shaders/worker_wheel.gdshader")
 const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
 ## Beyond this many metres from the camera a worker is one mesh (a few hundred triangles, one
 ## draw) and its part animation rests.
@@ -607,7 +617,12 @@ var _load_seen: int = -1
 const FORK_LIFT_S := 0.16
 const BALE_FLIGHT_S := 0.88
 const FORK_REACH_S := 0.21
-const FORK_SEAT := Vector3(0, -0.025, -1.16)
+const FORK_SEAT := Vector3(0, -0.007, -1.385)  # far enough out that a big bale clears the visor
+const FORK_LONG := 1.761                       # the tines reach under it
+## The deepest the Haul Bug's body may drop at its wheels, tilt and all: any more and the tyres come
+## up through the deck into the bales. Measured at these distances from the middle (m).
+const WHEEL_DROP_M := 0.063
+const WHEEL_AT := Vector2(0.44, 0.52)
 var _reach_left := 0.0
 var _reach_from := Transform3D.IDENTITY
 var _reach_side := 0.0
@@ -621,6 +636,10 @@ var _clamp_kick: float = 0.0
 var _bump_t: float = 0.0
 var _lod_t: float = 0.0
 var _is_far: bool = false
+## False while enough other robots are nearer the camera (robots/near_crew.gd): the far mesh shows.
+var full_body: bool = true
+const NearCrew := preload("res://robots/near_crew.gd")
+const NEVER_M: float = 0.01  # a full body that ends here is never seen
 var _dumped: bool = false
 ## Life (set by BotLife on the globe; the defaults change nothing). `attend`: a world point the
 ## head turns to (ZERO: none). `mood`: 0 at work or ready, 1 resting (head down, lids half shut,
@@ -638,6 +657,34 @@ var _plain_pitch: float = 0.0
 var _happy_t: float = 0.0     # [faces] > 0: the family face shows happy eyes (PlanetRobots.feel)
 
 
+func _enter_tree() -> void:
+	NearCrew.add(self)
+
+
+func _exit_tree() -> void:
+	NearCrew.remove(self)
+
+
+func show_full_body(on: bool) -> void:
+	if on == full_body or _far == null:
+		return
+	full_body = on
+	_cut_full_body()
+	_far.visibility_range_begin = FAR_M if on else 0.0
+	_far.visibility_range_begin_margin = 3.0 if on else 0.0
+	_lod_t = 0.0  # the springs start or rest with it
+
+
+## Everything on the robot that ends at FAR_M ends at once instead, or is given back.
+func _cut_full_body() -> void:
+	var was: float = NEVER_M if full_body else FAR_M
+	for n: Node in find_children("*", "GeometryInstance3D", true, false):
+		var g: GeometryInstance3D = n
+		if g != _far and is_equal_approx(g.visibility_range_end, was):
+			g.visibility_range_end = FAR_M if full_body else NEVER_M
+			g.visibility_range_end_margin = 3.0 if full_body else 0.0
+
+
 ## One small nod: a job done, or a hello. The antenna flicks and the springs take it.
 func nod(strength: float = 1.0) -> void:
 	_head_pitch_v -= 3.2 * strength
@@ -649,11 +696,12 @@ func nod(strength: float = 1.0) -> void:
 static func _load_wparts() -> void:
 	if not _wparts.is_empty():
 		return
-	var inst: Node = (load(WORKERS_PATH) as PackedScene).instantiate()
-	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = n
-		_wparts[str(mi.name)] = mi.mesh
-	inst.free()
+	for path: String in [WORKERS_PATH] + CREW_PATHS:
+		var inst: Node = (load(path) as PackedScene).instantiate()
+		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
+			var mi: MeshInstance3D = n
+			_wparts[str(mi.name)] = mi.mesh
+		inst.free()
 	# Fixed lamps (headlights, tail lights): their colour is in the vertex colours.
 	_lamp_mat = StandardMaterial3D.new()
 	_lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -704,15 +752,6 @@ static func _shade_tex() -> GradientTexture2D:
 		_shade_tx.width = 64
 		_shade_tx.height = 64
 	return _shade_tx
-
-
-## [a1] A wheel is one surface: rubber, and the hub in the panel colour (worker_wheel.gdshader).
-func _wheel_mat(hub: Color, grime: float) -> ShaderMaterial:
-	var m := ShaderMaterial.new()
-	m.shader = WORKER_WHEEL
-	m.set_shader_parameter("hub", hub)
-	m.set_shader_parameter("grime", grime)
-	return m
 
 
 func _hero(c: Color, seed_: float, lk: Dictionary, metal: float = 0.0, rough: float = 0.4, cover_add: float = 0.0) -> ShaderMaterial:
@@ -804,7 +843,6 @@ func _build_worker(base_type: String) -> void:
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
-		"tyre": _wheel_mat(second, float(lk["grime"])),
 		"glass": _visor_mat,
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),
@@ -892,6 +930,8 @@ func _build_worker(base_type: String) -> void:
 	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, helmet, _mats["trim"], eye_c,
 		{"antenna": false, "squash": squash, "energy": float(lk["eye"])})
 	_head = face.get_parent()
+	if type_id in ["scoopie", "haulbug"]:  # the job variants carry their fittings on the body
+		_wpart(_head, pre + "guard", Vector3.ZERO, false)
 	var vcol := func(m: Mesh, key: String) -> Mesh:
 		if not _wparts.has(key):
 			var arr: Array = m.surface_get_arrays(0)
@@ -990,7 +1030,7 @@ func _build_worker(base_type: String) -> void:
 			_feelers.append(f)
 		_mats["accent"] = worked
 		_arm = _node(_body, a["fork"])
-		_wpart(_arm, pre + "fork").scale = Vector3(1.08, 1, 1.1)
+		_wpart(_arm, pre + "fork").scale = Vector3(1.08, 1, FORK_LONG)
 		for s: float in [-1.0, 1.0]:
 			var c := _node(_body, (a["hinge"] as Vector3) * Vector3(s, 1, 1))
 			_wpart(c, pre + ("clamp_r" if s > 0.0 else "clamp_l")).scale = Vector3(1, 1.12, 1.16)
@@ -1009,6 +1049,7 @@ func _build_worker(base_type: String) -> void:
 	# One cheap mesh for the far view.
 	_far = MeshInstance3D.new()
 	_far.mesh = _wparts[pre + "far"]
+	_show_far_load(false)
 	_far_mat = ShaderMaterial.new()
 	_far_mat.shader = WORKER_FAR
 	# [r3] Far away the shell and the worked parts (the far mesh's "accent": booms, bucket, fork)
@@ -1100,10 +1141,18 @@ func lift_bale(cargo: Node3D, source: MeshInstance3D = null) -> void:
 	# away or the drive recovered from a blocked street.
 	if source and source.global_position.distance_squared_to(global_position) < 4.0 * 4.0:
 		_reach_from = source.global_transform
-		_reach_side = -0.85 if cargo.to_local(_reach_from.origin).x < 0.0 else 0.85
+		_reach_side = -1.1 if cargo.to_local(_reach_from.origin).x < 0.0 else 1.1
 		_reach_left = FORK_REACH_S
 		_lift_bale.global_transform = _reach_from
 		_lift_strap.transform = _lift_bale.transform
+
+
+## Far away the one mesh shows an empty bed or a full one.
+func _show_far_load(loaded: bool) -> void:
+	var part := ("sc_far" if _bucket != null else ("hb_far_carry" if loaded else "hb_far_open"))
+	if hover:
+		part = "sc_far_hover" if _bucket != null else ("hb_far_hover_carry" if loaded else "hb_far_hover")
+	_far.mesh = _wparts[part]
 
 
 func _bed_impulse(loading: bool) -> void:
@@ -1162,9 +1211,10 @@ func _reach_bale(cargo: Node3D, delta: float) -> void:
 	var from := cargo.global_transform.affine_inverse() * _reach_from
 	var pose := from.interpolate_with(Transform3D(_lift_rest.basis, FORK_SEAT), t)
 	var arc := 4.0 * t * (1.0 - t)
-	var behind := smoothstep(-0.7, 0.3, from.origin.z)
+	var behind := smoothstep(-1.2, 0.3, from.origin.z)
 	pose.origin.x += arc * behind * _reach_side
 	pose.origin.y += arc * (0.22 + 0.42 * behind)
+	pose.origin.z -= 0.55 * arc * t * behind
 	_lift_bale.transform = pose
 	_lift_strap.transform = pose
 
@@ -1197,14 +1247,19 @@ func _tint_ground() -> void:
 ## the sun for the paint's rim.
 func _slow_tick() -> void:
 	_tint_ground()
+	if not _clamps.is_empty():
+		var cargo: Node = get_parent().get_node_or_null("Cargo") if get_parent() != null else null
+		# Up close the bales on the bed are the real ones, whichever body shows.
+		_show_far_load(full_body and (cargo.get_child_count() > 0 if cargo != null else _load > 0 and not get_parent() is SphereBot))
 	if not is_inside_tree():
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	_is_far = cam != null and cam.global_position.distance_squared_to(global_position) > (FAR_M + 2.0) * (FAR_M + 2.0)
+	var away: bool = cam != null and cam.global_position.distance_squared_to(global_position) > (FAR_M + 2.0) * (FAR_M + 2.0)
+	_is_far = away or not full_body
 	# [a1] The glow lies on the floor that is really under the robot (a pad deck, a street slab):
 	# one ray down, a few times a second. It sat at a fixed 9 cm over the robot's origin, which on
 	# the globe is under the drawn ground almost everywhere, so it never showed there.
-	if _ground != null and not _is_far:
+	if _ground != null and not away:
 		var up: Vector3 = global_basis.y.normalized()
 		var q := PhysicsRayQueryParameters3D.create(global_position + up * 0.35, global_position - up * 1.5)
 		q.collide_with_areas = false
@@ -1361,10 +1416,13 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	_roll_v += ((roll_to - _roll) * 85.0 / inertia - _roll_v * 8.0) * dt
 	_roll = clampf(_roll + _roll_v * dt, -0.12, 0.12)
 	var bob: float = sin(_t * 2.2 + _seed) * 0.03 if hover else 0.0
-	_body.position = Vector3(0, _sq + bob, lunge * 0.5)
-	_body.rotation = Vector3(_pitch - (clampf(speed * 0.03, 0.0, 0.08) if hover else 0.0),
+	var held: float = 1.0
+	if not _clamps.is_empty() and not hover:
+		held = WHEEL_DROP_M / maxf(WHEEL_DROP_M, sin(absf(_pitch)) * WHEEL_AT.y + sin(absf(_roll)) * WHEEL_AT.x - _sq)
+	_body.position = Vector3(0, _sq * held + bob, lunge * 0.5)
+	_body.rotation = Vector3(_pitch * held - (clampf(speed * 0.03, 0.0, 0.08) if hover else 0.0),
 		0.0,
-		_roll + (sin(_t * 1.3 + _seed) * 0.02 if hover else 0.0))
+		_roll * held + (sin(_t * 1.3 + _seed) * 0.02 if hover else 0.0))
 	if cargo != null:
 		cargo.transform = transform * _body.transform * Transform3D(Basis.IDENTITY, _bed_at + Vector3(0, 0.005, 0))
 		if _reach_left > 0.0:
@@ -1790,6 +1848,7 @@ func _animate_kit_bits(delta: float) -> void:
 
 func animate(speed: float, working: bool, delta: float) -> void:
 	_t += delta
+	NearCrew.tick()
 	if _worker and _body != null:
 		_animate_worker(speed, working, delta)
 		if _salvage:

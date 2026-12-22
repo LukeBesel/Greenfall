@@ -72,6 +72,77 @@ func test_clear_resets_inflight_tin_and_body() -> void:
 	assert_lt(bugs._flight, 0.0)
 
 
+func test_near_and_far_bodies_share_their_hinges_and_each_beetle_has_its_own_lamps() -> void:
+	var glow: Array[Material] = []
+	for k: int in 2:
+		var bugs := Beetles.new()
+		add_child_autofree(bugs)
+		bugs.set_physics_process(false)
+		bugs._model()
+		assert_eq(bugs._feelers.size(), 2)
+		var tris: Array[int] = [0, 0]
+		for joint: Node in bugs._rig.get_children():
+			assert_eq(joint.get_child_count(), 2, "%s has a near and a far mesh" % joint.name)
+			for level: int in 2:
+				var seen: MeshInstance3D = joint.get_child(level)
+				for i: int in seen.mesh.get_surface_count():
+					tris[level] += seen.mesh.surface_get_array_index_len(i) / 3
+				assert_eq(seen.visibility_range_begin, Beetles.num("far_from_m") if level == 1 else 0.0)
+				assert_eq(seen.visibility_range_end, Beetles.num("far_from_m") if level == 0 else 0.0)
+		assert_lt(tris[0], 6000)
+		assert_lt(tris[1], 1250)
+		var body: Node = bugs._rig.get_node("Body")
+		assert_same((body.get_child(0) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
+		assert_same((body.get_child(1) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
+		glow.append(bugs._eyes[0])
+		# Godot writes one shader per set of material settings: the beetle wears sets the game has.
+		var had: Array = Economy.read_json("res://data/shader_preheat.json")["materials"].map(func(d: Dictionary) -> String: return var_to_str(_plain(d)))
+		for seen: MeshInstance3D in bugs._rig.find_children("*", "MeshInstance3D", true, false):
+			for i: int in seen.mesh.get_surface_count():
+				var wears := var_to_str(_plain(ShaderPreheat.settings_of(seen.get_active_material(i))))
+				assert_true(had.has(wears), "%s: a new shader for %s" % [seen.get_parent().name, wears])
+	assert_not_same(glow[0], glow[1], "a warning flash is one beetle's own")
+
+
+func _plain(d: Dictionary) -> Dictionary:
+	var out := {}
+	var keys := d.keys()
+	keys.sort()
+	for k: Variant in keys:
+		out[str(k)] = int(d[k]) if not d[k] is String else d[k]
+	return out
+
+
+## Every mood, folding in and out, flat ground and rough: no shoe goes into the ground and one stands on it.
+func test_shoes_stay_on_the_ground() -> void:
+	for rough: float in [0.0, 1.2]:
+		var bugs := _scene(11.0)
+		var globe: OrbitPlanet = bugs.sites.so.globe
+		globe.terrain.set_noise(rough, 0.05, rough, 0.1)
+		bugs._stand_at(globe.terrain.ground(bugs.global_position.normalized()))
+		var low := INF
+		var high := -INF
+		var steep := 0.0
+		var bumped := 0
+		bugs._size = 0.05
+		for i: int in 1500:
+			if i == 700:
+				bugs.hits = 1
+				bugs._recover = 0.32
+			bugs._physics_process(TICK)
+			if bugs.cell < 0:
+				break
+			var at: float = bugs.lowest_shoe()
+			low = minf(low, at)
+			high = maxf(high, at)
+			bumped = maxi(bumped, bugs.bumps)
+			steep = maxf(steep, (bugs._under as Array).max())
+		gut.p("rough %.1f: lowest shoe %.1f to %.1f mm, ground under the shoes up to %.0f mm off the plane" % [rough, low * 1000.0, high * 1000.0, steep * 1000.0])
+		assert_between(low, -0.002, 0.002)
+		assert_between(high, -0.002, 0.002)
+		assert_gt(bumped, 0, "the run holds a tell, a walk and a bump")
+
+
 func test_only_dirty_open_country_can_spawn_a_beetle() -> void:
 	var bugs := Beetles.new()
 	add_child_autofree(bugs)
