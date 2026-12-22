@@ -395,7 +395,7 @@ func _impact(at: Vector3) -> void:
 	_recover = 0.32
 	hits += 1
 	Vfx.burst("sparkle", at, ACCENT, 0.55)
-	Audio.play("blip", 0.8 if hits == 1 else 1.6, -6.0)
+	Audio.play("clunk", 1.5 if hits == 1 else 1.2, -10.0)
 	if hits < int(num("hits")):
 		GameState.flags[FIGHT] = {"cell": cell, "hits": hits}
 		return

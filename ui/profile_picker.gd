@@ -207,7 +207,14 @@ func _chain() -> void:
 func _focus(at: Vector2i) -> void:
 	var r: int = clampi(at.x, 0, _grid.size() - 1)
 	var row: Array = _grid[r]
-	(row[clampi(at.y, 0, row.size() - 1)] as Button).call_deferred("grab_focus")
+	_grab.call_deferred(row[clampi(at.y, 0, row.size() - 1)])
+
+
+## Deferred: a question may have come up over the page meanwhile (PLAY opens the page and the name
+## box at once), and its cards take no focus then.
+func _grab(b: Variant) -> void:
+	if _dialog == null and is_instance_valid(b) and (b as Button).is_inside_tree():
+		(b as Button).grab_focus()
 
 
 # --- Actions -------------------------------------------------------------------------------
@@ -405,6 +412,7 @@ func _dialog_box(title: String) -> VBoxContainer:
 	_dialog = Control.new()
 	_dialog.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_dialog)
+	_hold_page(true)
 	var dim := ColorRect.new()
 	dim.color = Color(0.02, 0.02, 0.03, 0.55)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -453,6 +461,15 @@ func _close_dialog() -> void:
 	if _dialog and is_instance_valid(_dialog):
 		_dialog.queue_free()
 	_dialog = null
+	_hold_page(false)
+
+
+## While a question is up the page behind it takes no focus: the D-pad walked off the box onto
+## its cards and Back, and A there acted under the dim.
+func _hold_page(held: bool) -> void:
+	for c: Node in get_children():
+		if c is Control and c != _dialog:
+			(c as Control).focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED if held else Control.FOCUS_BEHAVIOR_INHERITED
 
 
 func _unhandled_input(event: InputEvent) -> void:

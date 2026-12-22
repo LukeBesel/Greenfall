@@ -1,0 +1,40 @@
+extends GutTest
+## The recorded effects: every file in data/sound_files.json loads and is what the game plays, and
+## the trash pickup keeps the synthesized layers Lucas likes (22 Dec 2026).
+
+var _data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
+
+
+func test_every_file_is_there_and_is_what_plays() -> void:
+	var files: Dictionary = _data["sounds"]
+	assert_gt(files.size(), 40)
+	for sound: String in files:
+		var takes: Array = Audio.streams_of(sound)
+		assert_eq(takes.size(), (files[sound] as Array).size(), sound)
+		for k: int in takes.size():
+			assert_eq((takes[k] as AudioStream).resource_path, "res://audio/sfx/" + str(files[sound][k]))
+
+
+func test_no_file_is_left_over() -> void:
+	var used: Array = []
+	for sound: String in _data["sounds"]:
+		used.append_array(_data["sounds"][sound])
+	for file: String in ResourceLoader.list_directory("res://audio/sfx"):
+		assert_has(used, file)
+
+
+func test_the_scoop_keeps_its_own_sounds() -> void:
+	for sound: String in ["whoosh", "servo", "sparkle"]:
+		var kept: Array = Audio.streams_of("scoop:" + sound)
+		assert_gt(kept.size(), 0, sound)
+		for stream: AudioStream in kept:
+			assert_eq(stream.resource_path, "", "%s is the synthesized one" % sound)
+	for sound: String in ["clink", "pop", "bin_spill", "hex_done", "mat_metal", "mat_paper", "pile_slump"]:
+		assert_false((_data["sounds"] as Dictionary).has(sound), "%s stays as it was" % sound)
+
+
+func test_the_film_only_asks_for_sounds_that_exist() -> void:
+	var film: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/intro_shots.json"))
+	for shot: Dictionary in film["shots"]:
+		for x: Array in shot.get("sfx", []):
+			assert_true(Audio.has_sound(str(x[1])), "%s in %s" % [x[1], shot["id"]])

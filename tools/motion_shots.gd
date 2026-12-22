@@ -1,7 +1,7 @@
 extends Node
 ## Dev, rendered: consecutive frames while Lumi drives and the camera turns, to judge smearing.
 ##   -- --fresh --orbit --no-intro --motion-shots=/abs/folder
-## Six frames with MetalFX, then the same drive at full size with TAA (High and Ultra on a Mac).
+## Six frames as the game draws them, then the same drive with MetalFX's temporal kind (High on a Mac).
 
 const FRAMES: int = 6
 const TURN: float = 0.9  # radians a second
@@ -16,13 +16,13 @@ func _ready() -> void:
 	while Loader.busy() or bool(_so.w.get("building")):
 		await get_tree().process_frame
 	await get_tree().create_timer(4.0).timeout
-	await _drive("metalfx")
+	await _drive("now")
 	var vp: Viewport = get_viewport()
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.scaling_3d_scale = 1.0
-	vp.use_taa = true
-	await get_tree().create_timer(1.0).timeout
-	await _drive("taa")
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_METALFX_TEMPORAL
+	vp.scaling_3d_scale = 0.67
+	await get_tree().create_timer(20.0).timeout  # its shaders compile
+	await _drive("temporal")
 	get_tree().quit()
 
 

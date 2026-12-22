@@ -86,6 +86,31 @@
     ["Every plinth is full. Whoever comes next will know who lived here, and what they loved."],
     ["You didn't only clean this world, {name}. You remembered it."]
   ],
+  "vision_sea": [
+    ["So much water. So much light in it."],
+    ["Nothing that size has a word in my files. I will make one."],
+    ["They were here first, {name}. By a very long way."]
+  ],
+  "vision_ferns": [
+    ["Listen to how many of them there are."],
+    ["All of that grew by itself. Nobody planted it."],
+    ["A forest can come back. It has done it before."]
+  ],
+  "vision_birds": [
+    ["That is the Wend. Before it had a name."],
+    ["That bend in the river is where Old Town stands now."],
+    ["The sky was empty until that morning. Think of that."]
+  ],
+  "vision_town": [
+    ["That street is still there. You have driven down it."],
+    ["They were happy here. I want you to know that too."],
+    ["Somebody should hang those lamps again one day."]
+  ],
+  "vision_leaving": [
+    ["That was the last one. I was waiting for them, up here."],
+    ["The street was clean that morning. I had not known."],
+    ["That is the day it began, {name}. You are the day it ends."]
+  ],
   "egg_tv": [
     ["The last broadcast. 'We will be back.'"],
     ["That was the last news from Old Town. The rigs, the waste, the ships up to me. I carried every one of those people."],

@@ -213,6 +213,25 @@ happened here").
 - The Cradle Returns frontier and the late-game goals: off Verdance's first visit. They keep the
   Homeward canon in docs/DECISIONS.md.
 
+## Visions on old TVs
+
+Five rare TVs in the dirty land still flicker (owner: "rare tvs give you visions or flashbacks from
+history of what the planet use to be. not neccessarily human life either"). Lumi tunes one in and
+sees about 20 seconds of Verdance as it was. Numbers: data/visions.json. Code: story/vision_tvs.gd.
+
+| Age | Vision | What it says |
+|---|---|---|
+| 1 | The warm sea: huge calm drifters over the sand | The world was alive long before anyone came |
+| 2 | The fern forest: a herd passing under tree-high ferns | It has been green by itself before, so it can be again |
+| 3 | The first birds over the Wend's valley at sunrise | This is where Old Town will stand |
+| 4 | A summer evening in the Settlers' street, seen from afar, no faces | They were happy here; nobody is the villain |
+| 5 | The last rocket leaves, the first litter blows down the empty street | The day the trash began, about three hundred years ago |
+
+Found in any order: a set shows its own vision whichever comes first, and the Codex numbers them by
+age, so the gaps show. Nothing asks for them and nothing waits on them. WREN says one short line
+after a first viewing (wren_lines.json `vision_*`). She knows what came after the Settlers; for the
+older ones she is seeing it for the first time too.
+
 ## Ties to the whole-game arc (v7arc)
 
 docs/STORY_ARC.md is the spine across all five planets. Two small changes it makes here, proposed

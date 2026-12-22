@@ -90,6 +90,7 @@ func _ready() -> void:
 	_rng.seed = 1234
 	_setup_buses()
 	_generate_all()
+	_load_recorded()
 	for i: int in 24:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
@@ -298,10 +299,10 @@ func film_cue(sound: String, pitch: float, volume_db: float) -> void:
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
-	var list: Array = _sounds.get(sound, [])
+	var key: String = sound if tag == "" else tag + ":" + sound
+	var list: Array = _sounds.get(key, _sounds.get(sound, []))
 	if list.is_empty():
 		return
-	var key: String = sound if tag == "" else tag + ":" + sound
 	if tag != "film" and film_quiet_now() and film_holds(sound):
 		if sound_log:
 			sound_log.call("dropped", key)
@@ -615,6 +616,32 @@ func streams_of(sound: String) -> Array:
 
 func override(sound: String, streams: Array) -> void:
 	_sounds[sound] = streams
+
+
+## Puts the recorded effects (data/sound_files.json, audio/sfx/) in place of the synthesized ones
+## of the same name. A tag in keep_for keeps the synthesized sound, stored as "tag:sound".
+func _load_recorded() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
+	var keep: Dictionary = data.get("keep_for", {})
+	for tag: String in keep:
+		for sound: String in keep[tag]:
+			_sounds["%s:%s" % [tag, sound]] = _sounds[sound]
+	var files: Dictionary = data["sounds"]
+	for sound: String in files:
+		var takes: Array = []
+		for file: String in files[sound]:
+			var stream: AudioStream = load("res://audio/sfx/" + file)
+			if stream == null:
+				push_error("[audio] %s is missing: %s keeps its synthesized sound" % [file, sound])
+			else:
+				takes.append(stream)
+		if not takes.is_empty():
+			_sounds[sound] = takes
+	for sound: String in data.get("loops", []):
+		for wav: AudioStreamWAV in _sounds[sound]:
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
 
 
 func has_sound(sound: String) -> bool:
