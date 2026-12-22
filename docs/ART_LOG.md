@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Build cracked tyre 02 in atlas slot 11, verify its split tread at street distance and in the far band, then do tyre 03.
+**Next step** — Verify the open carcass of tyre 03 at slot 12 from the front and back, then deliver the rusted barrels.
 
 ## Production art
 
@@ -8,9 +8,9 @@ The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below fol
 
 [Blender material study](bakeoff/codex/production/litter_studio.png) · [In game by day](bakeoff/codex/production/verdance_day.png) · [At night](bakeoff/codex/production/verdance_night.png) · [Closer view](bakeoff/codex/production/verdance_near.png)
 
-**Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All ten passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
+**Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
 
-**Atlas** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside the GLBs. The three 2048² maps share four columns and eight rows, filled left to right from the top. Each 512 × 256 slot has six pixels of edge padding on every side. ORM packs occlusion in red, roughness in green and metalness in blue. All ten use one mesh, one surface, metres, Y up and a ground pivot. These are scoopable visuals. They have no static colliders.
+**Atlas** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside the GLBs. The three 2048² maps share four columns and eight rows, filled left to right from the top. Each 512 × 256 slot has six pixels of edge padding on every side. ORM packs occlusion in red, roughness in green and metalness in blue. All litter pieces use one mesh, one surface, metres, Y up and a ground pivot. These are scoopable visuals. They have no static colliders.
 
 **Material check** — The field's `JunkLooks.piece_material` reads the individual texture slots of StandardMaterial3D. The shared material points all three slots at the same ORM texture. A direct ORMMaterial3D lost all three channels when the game wrapped it. With the revised material, the normal, color and packed maps passed through on both distance bands at all four quality settings.
 
@@ -26,6 +26,14 @@ The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below fol
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) · [Mesh](../assets/litter/bag_02.res) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Check tear from behind | APPROVED |
 | Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) · [Mesh](../assets/litter/bag_03.res) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Check tear from behind | APPROVED |
 | Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) · [Mesh](../assets/litter/tyre_01.res) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | APPROVED |
+
+## Litter · slots 11 onward
+
+Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical FOV, with the High near mesh and field material on a test plane. Detail views show the source mesh with the shared material. I also inspected the Low near mesh, the reverse side and a Low far view at 30 m. The staging floor uses the project’s existing Worn Asphalt from Poly Haven (CC0). It is absent from the models.
+
+| Asset | Path | Triangles | Textures | Render | Known issues | Status |
+|---|---|---:|---|---|---|---|
+| Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
 
 ## Verdance field check · first ten
 
@@ -53,7 +61,7 @@ The atlas uses mesh-baked occlusion, broken paint on the can folds, scuffed plas
 
 Color and ORM use high-quality GPU compression. The normal uses two-channel compression. Each has 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the three imported maps on the desktop test renderer, down from 48 MiB.
 
-## Distance checks
+## Distance checks · first ten
 
 [Low at 7.25 m](bakeoff/codex/production/low_10.png) · [Low detail](bakeoff/codex/production/low_detail.png) · [Far at 30 m](bakeoff/codex/production/far_10.png) · [Far detail](bakeoff/codex/production/far_detail.png)
 
