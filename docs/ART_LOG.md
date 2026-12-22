@@ -1,51 +1,124 @@
 # Art log
 
-**Next step** — Check the lead’s decisions on the ten queued pieces. Fix any requested changes first. When a review slot opens, build cracked tyre 02 in atlas slot 11.
+**Next step** — Check the lead’s review of slots 11–20 and fix any requested changes. With a free slot, build the fractured amber jar in slot 21, then the three food containers.
 
 ## Production art
 
-**Atlas layout** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside all GLBs. One shared 2048² set with six-pixel edge padding per tile. Slots run left to right from the top in four columns and eight rows. ORM uses red for occlusion, green for roughness and blue for metal. External image URI notices in the validator are expected.
+**In-game placement, slots 1–10** — [Crossing](bakeoff/codex/production/shade10_game.jpg) · [Reverse](bakeoff/codex/production/shade10_reverse.jpg) · Earlier lighting at the [crossing](bakeoff/codex/production/lead10_game.jpg) and [reverse angle](bakeoff/codex/production/lead10_reverse.jpg)
 
-Original, unbranded meshes in metres with Y up and one surface each. Load the linked **Mesh** resources for MultiMesh. Each is a Godot 4.7.2 ArrayMesh with the same [ORM material](../assets/litter/litter.tres) already assigned. If using a source GLB directly, assign that material as the MultiMeshInstance3D override. The two-sided material keeps torn edges visible. Godot 4.7.2 loaded all ten with that single resource in an isolated test. [Shared material at play distance](bakeoff/codex/production/shared_10.png) · [Close comparison](bakeoff/codex/production/shared_detail.png). All ten GLBs passed Khronos validation with zero errors or warnings. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
+I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Verdance chose all placements in fresh single-hub sessions on Low with a 60 m far plane. The new lighting makes the dark sacks easier to distinguish from shaded pavement. Both builds loaded all ten approved models across 2,178 field pieces and six of them across 1,276 pile fillers. These counts include pieces outside the camera. The first integration passed all ten tests and 5,118 assertions in `test_junk_looks.gd`.
+
+| Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
+|---|---|---|---|---|
+| 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
+| 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
+
+The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below follows that review. The geometry and LODs of those ten pieces are unchanged.
+
+**Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
+
+**Model IDs** — Register the litter meshes under distinct keys such as `litter_barrel_03`. The vendor catalog already uses `barrel_03` and `Barrel_01`. Keep the source paths and old save IDs intact.
+
+**Atlas** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside the GLBs. The three 2048² maps share four columns and eight rows, filled left to right from the top. Each 512 × 256 slot has six pixels of edge padding on every side. ORM packs occlusion in red, roughness in green and metalness in blue. All litter pieces use one mesh, one surface, metres, Y up and a ground pivot. These are scoopable visuals. They have no static colliders.
+
+**Material check** — The field's `JunkLooks.piece_material` reads the individual texture slots of StandardMaterial3D. The shared material points all three slots at the same ORM texture. A direct ORMMaterial3D lost all three channels when the game wrapped it. With the revised material, the normal, color and packed maps passed through on both distance bands at all four quality settings.
 
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
-| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) · [Mesh](../assets/litter/can_01.res) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
-| Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) · [Mesh](../assets/litter/can_02.res) | 796 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
-| Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) · [Mesh](../assets/litter/can_03.res) | 796 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | READY FOR REVIEW |
-| Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) · [Mesh](../assets/litter/bottle_01.res) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | Use street height for prone pose | READY FOR REVIEW |
-| Plastic bottle · folded neck | [bottle_02.glb](../assets/litter/bottle_02.glb) · [Mesh](../assets/litter/bottle_02.res) | 796 | 2K · slot 5 | [Game](bakeoff/codex/production/bottle_02_game.png) · [Detail](bakeoff/codex/production/bottle_02_detail.png) · [Scale](bakeoff/codex/production/scale_5.png) | Use street height for prone pose | READY FOR REVIEW |
-| Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) · [Mesh](../assets/litter/bottle_03.res) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Small at distance | READY FOR REVIEW |
-| Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) · [Mesh](../assets/litter/bag_01.res) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) · [Mesh](../assets/litter/bag_02.res) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) · [Mesh](../assets/litter/bag_03.res) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) · [Mesh](../assets/litter/tyre_01.res) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | READY FOR REVIEW |
+| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) · [Mesh](../assets/litter/can_01.res) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | APPROVED |
+| Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) · [Mesh](../assets/litter/can_02.res) | 796 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | APPROVED |
+| Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) · [Mesh](../assets/litter/can_03.res) | 796 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | APPROVED |
+| Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) · [Mesh](../assets/litter/bottle_01.res) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | See side pose below | APPROVED |
+| Plastic bottle · folded neck | [bottle_02.glb](../assets/litter/bottle_02.glb) · [Mesh](../assets/litter/bottle_02.res) | 796 | 2K · slot 5 | [Game](bakeoff/codex/production/bottle_02_game.png) · [Detail](bakeoff/codex/production/bottle_02_detail.png) · [Scale](bakeoff/codex/production/scale_5.png) | See side pose below | APPROVED |
+| Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) · [Mesh](../assets/litter/bottle_03.res) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Small at distance | APPROVED |
+| Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) · [Mesh](../assets/litter/bag_01.res) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Check tear from behind | APPROVED |
+| Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) · [Mesh](../assets/litter/bag_02.res) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Check tear from behind | APPROVED |
+| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) · [Mesh](../assets/litter/bag_03.res) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Check tear from behind | APPROVED |
+| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) · [Mesh](../assets/litter/tyre_01.res) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | APPROVED |
+
+## Litter · slots 11 onward
+
+Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical FOV, with the High near mesh and field material on a test plane. Detail views show the source mesh with the shared material. I also inspected the Low near mesh, the reverse side and a Low far view at 30 m. The staging floor uses the project’s existing Worn Asphalt from Poly Haven (CC0). It is absent from the models.
+
+| Asset | Path | Triangles | Textures | Render | Known issues | Status |
+|---|---|---:|---|---|---|---|
+| Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
+| Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 794 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Exposed cords stay embedded through the reductions. Turn the split toward the player for close views. | READY FOR REVIEW |
+| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 800 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid plugs flatten in the far band | READY FOR REVIEW |
+| Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | READY FOR REVIEW |
+| Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 800 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Use a distinct key. The vendor catalog already has barrel_03 | READY FOR REVIEW |
+| Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
+| Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Layers stay in contact through all six reductions. Preserve pavement height for the thin edges. | READY FOR REVIEW |
+| Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Water damage starts at the foot of the carton. Keep its torn flaps upright on the street. | READY FOR REVIEW |
+| Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | READY FOR REVIEW |
+| Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | READY FOR REVIEW |
+
+## Verdance field check · slots 11–20
+
+I inspected the second set in Godot 4.7.2 at the same crossing by day and at night on Low. These are staged tests on the live sphere with one hub, a 90 m far plane, the normal camera and the game's MultiMeshes. The closer view uses 5.9 m and −0.55 rad. The Blender 5.3.1 study uses the same GLBs on a procedural wet floor with studio lights. All floor and lighting setups are for inspection only.
+
+**Street placement** — [All 20 at game distance](bakeoff/codex/production/batch20_native_all.jpg) · [Default overlap](bakeoff/codex/production/batch20_native_close.jpg) · [4 mm overlap on light pieces](bakeoff/codex/production/batch20_native_fix.jpg)
+
+In a separate test on `1801808d5`, I gave each model a temporary ID and placed it once in its authored pose at full scale. The test ran `SphereField._lifts`, `_add_piece` and `SphereJunkView._xf`. All twenty were visible. The model bounds after the shader offset sat 12 mm into the street for the broken bottle, 30 mm for the wired pane and 19–46 mm for the cardboard. This hides individual shards and folded layers. The comparison raises just cans, cardboard and glass to 4 mm of overlap with the road grid at this crossing. For those models, try 2–4 mm of overlap on solid pavement, allowing for the shader's 12 mm sink. Keep the terrain, water and heap cases separate. The bottle remains small at this distance. No changes to scripts, placement rules or saved games.
+
+**Sideways bottles** — [Sunrise on the street](bakeoff/codex/production/batch20_sunrise.jpg) · [Closer view of the contact points](bakeoff/codex/production/batch20_pose.jpg)
+
+I checked the three rotations below with the Low near and far meshes on the lead’s `4c6aa5a4c` build plus this art. The six lowest points were within 0.8 mm of the intended plane. This staged test used a 60 m far plane, the regular 7.25 m camera and a closer 5.85 m view at −0.63 rad. Cans, bottles, paper and glass used 38 mm above terrain here, including the 12 mm shader allowance. Tyres, bags and drums used the game's placement height.
+
+**Distance and pickup** — I checked the second set in Forward+ and Compatibility on software GPUs. The [Forward+ sheet](bakeoff/codex/production/batch20_forward.jpg) shows the source, then the Low, Medium and High near meshes, followed by the four far meshes from Low to Ultra, read left to right by row.
+
+The full twenty passed the same 8,400-instance sphere test described below across all four quality presets. All 5,520 sampled transforms matched. The loose and pile checks covered 160 combinations of piece, quality and band. All retained the color, normal and packed maps. Each preset kept 7,200 visible pieces after removing 1,200 and streaming out and back. These are correctness checks, with no frame-rate claim.
+
+## Placement check for the lead · piles
+
+[Tyres as placed](bakeoff/codex/production/heap_tyres_full.jpg) · [Adjusted](bakeoff/codex/production/heap_tyres_seated.jpg) · [Mixed drums as placed](bakeoff/codex/production/heap_municipal_full.jpg) · [Adjusted](bakeoff/codex/production/heap_municipal_seated.jpg)
+
+A temporary harness tested the first 15 assets with `TrashPileView` from `1801808d5` on flat ground. The three test mixes used tyres, mixed industrial waste and household rubbish. These are synthetic distributions for inspection. Each 2.35 m radius heap had 130 filler pieces and one core, switched near → far → near, then emptied through five stages down to zero instances. No changes to the game's tables or scripts.
+
+**Issue for integration** — A grounded pivot can put the rim of a tipped drum or an upright tyre through the road. At full height 37 of 390 filler meshes reached more than 12 cm below the test plane. At 51% remaining it was 48 of 318. I measured the lowest indexed vertex after the final rotation and scaling, before shader displacement. The deepest reached 44.5 cm below the plane.
+
+**Tested in the harness** — Leave each piece's pivot at ground level. After applying lean and the random turn, raise only the pieces whose lowest point would sit more than 36 mm below the local ground. Cache that point relative to the pivot when the tilt changes and reuse it during settling. With the 12 mm shader offset the visible allowance here is about 48 mm. The test brought both counts over 12 cm to zero. This still allows overlaps between pieces. Use fewer barrels near the edge and retest on slopes.
 
 ## Verdance field check · first ten
 
-[Default camera](bakeoff/codex/production/verdance_day.png) · [Night](bakeoff/codex/production/verdance_night.png) · [Closer view](bakeoff/codex/production/verdance_near.png)
+The tyre is on the left of the open patch in front of Lumi. Three bags sit behind the cans and bottles. The green and blue-cap bottles lie on their sides. Everything beyond these pieces comes from the game.
 
-The ten pieces in the open patch of asphalt in front of Lumi use the shared material. The tyre is on the left. The three bags sit behind the cans and bottles. Two bottles are on their sides. Distant litter and the surrounding city come from the game.
+I inspected all ten in Godot 4.7.2 in fresh single-hub Verdance sessions by day and night. The Low preset used a 90 m far plane. The game camera measured 7.25 m, −0.27 rad pitch and 62° vertical FOV. The closer view used 5.9 m and −0.55 rad. The tiny cans and the dark bags have less contrast at night. A temporary harness hid overlapping pieces and placed these with `SphereJunkView` and the existing field shader. Production spawning, actual pickup and frame time on target hardware still need integration testing.
 
-I inspected each model in Godot 4.7.2 and in fresh single-hub Verdance sessions by day and night on Low, with a 130 m far plane. The game camera measured 7.25 m, −0.27 rad pitch and 62° vertical FOV. On Low at night, contact shadows soften and the dark bags rely on the creases and tears for contrast. The closer view used 5.9 m and −0.55 rad. A temporary harness hid overlapping pieces and placed the new meshes as MultiMesh instances for these captures. Production spawning, collection and performance at full density still need integration testing.
+**Placement** — Preserve the street height. This crossing stands about 26 mm above raw terrain. A flat can may disappear if placed on terrain alone. The field shader lowers the pieces another 12 mm, so the test started them 38 mm above terrain. Count that compensation once. The blue can and the tyre already lie flat.
 
-- Keep the fitted street offset when spawning these pieces. This crossing sits about 3 cm above the terrain. Fitting to raw terrain alone can bury most of a flat can. Use the rotated mesh bounds for sideways bottles. The blue can and tyre already lie flat.
-- Each tracked Godot import enables generated LODs and a shadow mesh. The inspected imports produced four to six simpler levels per can, seven per bottle, two per bag and three for the tyre. Bag film, torn edges and paper are thin, two-sided surfaces. Treat these scoopable pieces as visual meshes.
-- Original procedural geometry and PBR maps for Greenfall. No external source art or real product marks in this set.
+Optional bottle poses below are local rotations in Godot quaternion order. Normalize each, then add heading around the surface normal. Offsets are measured from the visible surface along its normal, before any shader correction, at unit scale. I checked the contact height against all seven levels. The largest difference was 0.72 mm.
 
-### Import check
+| Bottle | Local rotation (x, y, z, w) | Raise pivot |
+|---|---|---:|
+| Blue cap | (0.001473, -0.001473, 0.668504, 0.743706) | 26.10 mm |
+| Folded neck | (0.083842, 0.083842, -0.678568, 0.724905) | 38.37 mm |
+| Amber cap | (-0.111756, -0.111756, -0.737892, 0.656153) | 37.87 mm |
 
-The color and ORM maps use high-quality GPU compression. The normal map uses two-channel compression. All three retain 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the set on the desktop test renderer, down from 48 MiB. The source PNGs are unchanged. The neutral-floor renders and the Verdance captures above use the revised import settings. The street views show the Low near meshes.
+## Materials and scale
 
-On the GLBs, the automatic reductions selected by `AssetLib.lite` and `JunkLod.far_mesh` can drop the bag ties, collapse the tyre or lift parts of a bag above the ground. The linked Mesh resources have hand-built reductions instead. The full-detail surface matches the imported GLB including UVs, normals and tangents. Each has six reduced index buffers, with corresponding shadow levels. Load one version of a piece. Keep the source GLB for interchange.
+[Shared material at play distance](bakeoff/codex/production/shared_10.png) · [Close comparison](bakeoff/codex/production/shared_detail.png) · [First five](bakeoff/codex/production/scale_5.png) · [All ten](bakeoff/codex/production/scale_10.png)
 
-### Distance checks
+I inspected the individual Game views and the scale sheets on a neutral floor at 8.6 m, −0.34 rad and 70° FOV. The Detail views use a narrower lens. The supplemental Blender 5.3.1 Cycles render shows the same ten GLBs without mesh smoothing modifiers. Its wet floor and lights are staging only.
+
+The atlas uses mesh-baked occlusion, broken paint on the can folds, scuffed plastic with torn labels, dirt at bag contact points and worn tread. The PET is opaque to preserve batching. The shared material is two-sided for thin bag film and paper. The stock field shader uses its own culling. Original procedural geometry and PBR maps for Greenfall. No external source art or real product marks.
+
+Color and ORM use high-quality GPU compression. The normal uses two-channel compression. Each has 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the three imported maps on the desktop test renderer, down from 48 MiB.
+
+## Distance checks · first ten
 
 [Low at 7.25 m](bakeoff/codex/production/low_10.png) · [Low detail](bakeoff/codex/production/low_detail.png) · [Far at 30 m](bakeoff/codex/production/far_10.png) · [Far detail](bakeoff/codex/production/far_detail.png)
 
-I checked each piece at every distinct reduction in Godot. With the .res meshes supplied to the existing selectors in a temporary test, Low near uses 300–320 triangles per piece. Medium, High and Ultra near use 468–500. Far uses 70–80, 110–120, 160–180 and 220–240 respectively. The tyre keeps an open centre and each bag keeps its knot. At the lowest two levels, the bags omit the protruding rubbish. The cans are only a few pixels across at 30 m.
+Feed the full ArrayMesh to both `AssetLib.lite` and `JunkLod.far_mesh`. Its full surface matches the imported GLB including UVs, normals and tangents. Godot's automatic GLB reductions can drop the ties or collapse the tyre. The hand-built reductions preserve the open centre of the tyre and the knots. The two lowest levels omit the protruding rubbish. Cans are only a few pixels across at 30 m.
 
-For integration, use the same full ArrayMesh as the input for both distance bands. The measured counts assume the current budgets in `AssetLib.lite` and `JunkLod.far_mesh`. An import of the source GLB alone generates different reductions. The field tests used temporary placement only.
+| Quality | Near triangles per piece | Far triangles per piece |
+|---|---:|---:|
+| Low | 300–320 | 70–80 |
+| Medium | 468–500 | 110–120 |
+| High | 468–500 | 160–180 |
+| Ultra | 468–500 | 220–240 |
+
+I inspected the distinct reductions on both Compatibility and Forward+ with software rendering. A separate synthetic test loaded 8,400 instances across 42 cells through the game's sphere field and MultiMesh buffers at each quality setting. It moved the camera through the distance bands, shrank 271 pieces, hid 1,200 and streamed the cells out and back. Each pass retained the expected 7,200 pieces. All 2,760 sampled transforms matched, with zero buffer or texture binding failures. This checks placement and counts. It does not measure frame rate.
 
 ## Closed character tests
 
