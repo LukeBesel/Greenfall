@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/hero_paint.gdshader" id="1_paint"]
+
+[resource]
+resource_name = "Lumi enamel finish"
+shader = ExtResource("1_paint")
+shader_parameter/edge_wear = 0.91
+shader_parameter/specks = 0.37
+shader_parameter/stain = 0.31
+shader_parameter/dust = 0.22
+shader_parameter/paint_metallic = 0.17
+shader_parameter/paint_roughness = 0.425
+shader_parameter/clearcoat = 0.29
+shader_parameter/metallic_bare = 0.54
+shader_parameter/rust_chips = 0.39
+shader_parameter/rust_stain = 0.42
+shader_parameter/rim_strength = 0.155
