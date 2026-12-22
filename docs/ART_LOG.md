@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the five-piece scale view and submit the front-loading washer in slot 30. Recount reviews before adding more.
+**Next step** — Ten pieces await review. Check the car, trolley and washer together on Verdance in daylight and at night. Finish the fridge when review space opens.
 
 ## Production art
 
@@ -71,6 +71,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 |---|---|---:|---|---|---|---|---|
 | Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. Low closes the broken windows. | READY FOR REVIEW |
 | Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 2870 / 700 / 500 / 320 / 236 / 180 / 116 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The basket stays open. Wires thin out and the wheel forks become wedges at distance. | READY FOR REVIEW |
+| Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 2838 / 680 / 490 / 284 / 228 / 164 / 120 / 76 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m of depth for the swung door. Far meshes simplify the drum, hose and broken fascia. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
 
