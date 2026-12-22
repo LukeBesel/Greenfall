@@ -89,7 +89,7 @@ func test_unlock_progress_uses_the_live_goal_and_never_previews_a_locked_bot() -
 	assert_true(editor._ld._d_custom.is_visible_in_tree())
 	assert_true(editor._ld.select_id("theme_bolt"))
 	var detail := editor._ld
-	assert_eq(detail._d_name.text, tr(Designs.def("bolt").name))
+	assert_eq(detail._d_name.text, tr(LumiStyle.LOCKED_NAME))
 	assert_not_null(detail._d_custom.material)
 	assert_false(detail._d_btn.visible)
 	assert_true(detail.get("_goal_card").is_visible_in_tree())

@@ -156,7 +156,11 @@ func test_locker_hides_unearned_designs_and_rejects_an_early_equip() -> void:
 		hidden += 1
 		assert_eq(row["name"], "???")
 		assert_ne(row["requires"], "")
-		assert_false(row.has("custom") or row.has("act"), "no model or action on a locked row")
+		assert_false(row.has("act"), "no action on a locked row")
+		# Since the Locker silhouettes (15 Dec) a locked row has a picture, but only a dark shape.
+		var picture := (row["custom"] as Callable).call(null) as SubViewportContainer
+		assert_not_null(picture.material, "the model is masked")
+		picture.free()
 	assert_eq(hidden, 10, "five suits and their matching light choices")
 
 
@@ -255,8 +259,9 @@ func test_globe_job_refreshes_in_place_and_new_promotions_inherit_the_same_look(
 	add_child_autofree(fleet)
 	var bot := _bot("haulbug")
 	var rv := bot.visual as RobotVisual
-	fleet.crew.units.append({"bot": bot, "type": "haulbug", "tier": 0})
-	fleet.crew.units.append({"bot": null, "type": "haulbug", "tier": 1})
+	# Every real crew unit carries its far record (SphereCrew._add_unit and demotion).
+	fleet.crew.units.append({"bot": bot, "type": "haulbug", "tier": 0, "rec": {}})
+	fleet.crew.units.append({"bot": null, "type": "haulbug", "tier": 1, "rec": {}})
 	rv.animate(0.0, false, DT)
 	SphereBales.dress_cargo(bot, 1)
 	var bale := bot.get_node("Cargo").get_child(0) as Node3D

@@ -140,7 +140,7 @@ static func _locked_look(cat: String, id: String, goal: String, type_id: String,
 		hint = Designs.unlock_text(goal)
 		label = Designs.progress_text(goal)
 		progress = Designs.progress(goal)
-	return {"id": cat + "_" + id, "cat": cat, "name": _tr(str(Designs.def(goal).get("name",id))),
+	return {"id": cat + "_" + id, "cat": cat, "name": _tr(LumiStyle.LOCKED_NAME),
 		"custom_id": "shadow_%s_%d_%s" % [type_id,tier,cat],
 		"custom": func(_w: Node) -> Control:
 			var studio := LockerEditors._bot_preview(type_id, {}, tier) as Studio
