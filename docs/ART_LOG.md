@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Compare the roofing bolts at 7.25 m, then check the torn edges at both distance switches. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Compare the Haul Bug pickup from the front and behind in Verdance, then check Drip’s gauge. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -58,7 +58,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The [rounded rim](bakeoff/codex/production/food_01_range.jpg) keeps its width on Low. The raised foot keeps the interior clear of paved streets in the tested poses. | READY FOR REVIEW |
 | Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | The [torn seal](bakeoff/codex/production/food_02_range.jpg) keeps its split at every distance. The pressed base keeps the foil floor visible on pavement. | READY FOR REVIEW |
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The [pull tab and rivet](bakeoff/codex/production/food_03_bands.jpg) stay attached down to 120 triangles. Low far omits them. | READY FOR REVIEW |
-| Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | [Low near](bakeoff/codex/production/scrap_01_lowdetail.jpg) shows the rusty corrugations. [Far](bakeoff/codex/production/scrap_01_fardetail.jpg) retains the two upturned points. One hides the nearest trough head-on. | READY FOR REVIEW |
+| Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | [Low near](bakeoff/codex/production/scrap_01_lowdetail.jpg) keeps the two rusty bolt heads. [Far](bakeoff/codex/production/scrap_01_fardetail.jpg) keeps both torn tips. One hides the nearest trough head-on. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | [Low near](bakeoff/codex/production/scrap_02_lowdetail.jpg) retains the crimped shield. [Far](bakeoff/codex/production/scrap_02_fardetail.jpg) drops the flange studs. Both pipes stay attached [on every preset](bakeoff/codex/production/scrap_02_bands.jpg). | READY FOR REVIEW |
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | READY FOR REVIEW |
 
@@ -145,7 +145,7 @@ I staged the seven pickups on the Verdance crossing using the gameplay code from
 
 Both tray floors clear the street. At night the thin end of the coil and the small glass chips blend into the pavement. The larger shard catches more light, especially at 5.9 m. The Blender scale comparison predates the tin and loose glass revisions. The game chooses its own spawns.
 
-All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,431, 6,309, 4,714, 3,150 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,471, 6,309, 4,714, 3,150 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
 **Forward+** — [Seven pickups on asphalt](bakeoff/codex/production/forward27.jpg). I inspected 16 Vulkan frames on llvmpipe. The upper strips show the regular 7.25 m view and the views just past each preset’s changeover. The lower views use the same 32° inspection lens and 3.55 m distance throughout. Medium and High use the same near geometry. All seven keep their material maps in both bands. Hardware performance remains untested.
 
@@ -186,6 +186,8 @@ The last column gives the overlap I tried on a flat 30 mm street, measured to th
 | 25 · Roofing | `metal_jerrycan` | 1.88 | Yes | 4 mm |
 | 26 · Exhaust | `rusted_wheel_rim_01` | 1.46 | Yes | 4 mm |
 | 27 · Cable | `rusted_wheel_rim_01` | 1.68 | Yes | 3 mm |
+
+**[Torn roofing](bakeoff/codex/production/scrap_01_range.jpg)** — Both fasteners are visible on approach at 5.9 m. Low near uses 316 of 320 triangles. The 180, 120 and 80 triangle meshes follow the two torn edges more closely. At 80 triangles, the ridges soften where the sheet buckles. Same 564 vertices and 784 triangle original.
 
 **Tin detail** — [Low near](bakeoff/codex/production/food_03_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_03_fardetail.jpg)
 
