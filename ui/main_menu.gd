@@ -277,12 +277,24 @@ func _process(delta: float) -> void:
 		_pivot.rotation.z = sin(_t * 0.9) * 0.025
 		_model.look_toward(_cam.global_position)
 		_place_camera()
-	if _intro_ms >= 0 and not _leaving:
+	if _intro_ms >= 0 and not _leaving and Loader.busy():
+		# The loading picture fades to this black, and only then does the title come up: the two are
+		# never on screen at once.
+		_intro_ms = Time.get_ticks_msec()
+	elif _intro_ms >= 0 and not _leaving:
+		_focus_first()
 		var s: float = (Time.get_ticks_msec() - _intro_ms) / 1000.0
 		_fade.color.a = 1.0 - smoothstep(0.0, 1.1, s)
 		_main.modulate.a = smoothstep(0.35, 1.15, s)
 		if s > 1.2:
 			_intro_ms = -1
+
+
+## The first button takes the focus once the menu shows, unless a sub-screen has it already. (While
+## the loading screen still covers the title, Enter or A must not start a game unseen.)
+func _focus_first() -> void:
+	if _first_btn and _main.visible and get_viewport().gui_get_focus_owner() == null:
+		_first_btn.grab_focus()
 
 
 # --- UI -------------------------------------------------------------------------------
@@ -295,21 +307,12 @@ func _build_ui() -> void:
 	_ui.theme = UITheme.get_theme()
 	layer.add_child(_ui)
 
-	# Soft dark wash on the left so the menu reads over the bright sky.
-	var wash := TextureRect.new()
-	var g := Gradient.new()
-	g.set_color(0, Color(0.03, 0.03, 0.05, 0.72))
-	g.set_color(1, Color(0.03, 0.03, 0.05, 0.0))
-	g.add_point(0.45, Color(0.03, 0.03, 0.05, 0.45))
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(1, 0)
-	wash.texture = gt
-	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	wash.stretch_mode = TextureRect.STRETCH_SCALE
-	wash.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	wash.anchor_right = 0.62
+	# Soft dark shade on the left so the menu reads over the bright sky (ui/title_wash.gdshader).
+	var wash := ColorRect.new()
+	var wash_mat := ShaderMaterial.new()
+	wash_mat.shader = preload("res://ui/title_wash.gdshader")
+	wash.material = wash_mat
+	wash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(wash)
 
@@ -326,8 +329,8 @@ func _build_ui() -> void:
 
 	var title := UITheme.label("GREENFALL", 92, Color(1.0, 0.95, 0.86))
 	title.add_theme_font_override("font", _title_font())
-	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
-	title.add_theme_constant_override("shadow_offset_y", 4)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.22))
+	title.add_theme_constant_override("shadow_offset_y", 2)
 	title.add_theme_constant_override("shadow_offset_x", 0)
 	col.add_child(title)
 	_fit_refs["title"] = title  # [v6screens]
@@ -429,7 +432,7 @@ func _build_ui() -> void:
 	col.add_child(spacer2)
 	_fit_refs["spacer2"] = spacer2  # [v6screens]
 	var ver: String = str(ProjectSettings.get_setting("application/config/version", ""))
-	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 12, Color(1, 1, 1, 0.4))
+	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 13, Color(1, 1, 1, 0.7))
 	ver_l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # [v8ui] its rect is its text, not the column (the song tag sits beside it)
 	col.add_child(ver_l)
 	_fit_refs["version"] = ver_l  # [v6screens]
@@ -455,7 +458,6 @@ func _build_ui() -> void:
 	_ui.add_child(_fade)
 	_main.modulate.a = 0.0
 	_intro_ms = Time.get_ticks_msec()
-	buttons[0].call_deferred("grab_focus")
 	# --menu=settings / --menu=credits / --menu=confirm open a sub-screen (screenshots).
 	match DevHooks.get_s("menu", ""):
 		"settings":
@@ -629,7 +631,7 @@ func _fit_song() -> void:
 	var hb: Control = song.get_child(0) as Control
 	var ver: Control = _fit_refs.get("version") as Control
 	var menu_right: float = 84.0 + maxf(_menu_box.get_combined_minimum_size().x, ver.get_combined_minimum_size().x if ver != null and ver.visible else 0.0) + 24.0
-	var fits: bool = _ui.size.x - 36.0 - hb.get_combined_minimum_size().x > menu_right
+	var fits: bool = _main.visible and _ui.size.x - 36.0 - hb.get_combined_minimum_size().x > menu_right
 	if song.visible != fits:
 		song.visible = fits
 
@@ -793,6 +795,7 @@ func _load_game() -> void:
 ## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.
 func _open_profiles() -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
+	_main.visible = false
 	_picker.open_picker()
 
 
