@@ -11,7 +11,7 @@ aurora_turnaround.png, aurora_portrait.png, world_target.jpg (notes in studio/BA
 |---|---|---|---|
 | Light, sky, night lake | sky_director, orbit_sky, water | frames, numbers | --look-fx (fog shafts, SSR) never seen: needs the Mac |
 | Ground | damp, puddles (sphere_ground `wetness`) | renders without error | hardly visible from the pad; not tuned on open ground |
-| Lumi | hero v2 + concept match (outline overlap 0.82 mean, was 0.74) | suite, 2 turnarounds | head commit's last tweaks unrendered (list in docs/HANDOVER_AURORA.md); portrait, play camera, other designs, film, title not rendered; shell too clean, arms thin, back views wide |
+| Lumi | hero v2 + concept match (outline overlap 0.82 mean, was 0.74) | suite, 2 turnarounds | head commit's last tweaks unrendered (list in docs/archive/HANDOVER_AURORA.md); portrait, play camera, other designs, film, title not rendered; shell too clean, arms thin, back views wide |
 | Bases round 1 | quay pad, bench, bin, lamps | suite, walks, board | night crush 2% on the built yard |
 | Bases round 2 | NOT merged: studio/pending/bases_round2.patch | its own test, one headless run | never rendered; new shader never compiled. `git am studio/pending/bases_round2.patch`, render, then keep or drop |
 | Buildings | window depth, staining, roofs, pilings; 8 Dec (A2): streets and pavements (town_road), ivy on by default, mipmaps on kit textures, faded murals and bunting | suite, city-walk, frames; docs/art/TOWN_LOOK.md | ivy mass shape, mural design, skyline, far shore, forecourts |
@@ -21,7 +21,7 @@ aurora_turnaround.png, aurora_portrait.png, world_target.jpg (notes in studio/BA
 | Junk | kit pieces as looks, aged colour, contact dirt; 8 Dec (A2): litter art default, in drifts | own test, yard-probe, walks; boards docs/art/town_stage1_*.jpg | heaps and clusters; kit plastics too bright |
 
 Changed names and positions for other code: see each helper's commit messages and reports summarised
-in docs/HANDOVER_AURORA.md (Lumi), and: ShipModel points and paths (art/models/shuttle), RobotVisual
+in docs/archive/HANDOVER_AURORA.md (Lumi), and: ShipModel points and paths (art/models/shuttle), RobotVisual
 points (hopper/fork/emitter, wheels under `_base`), SphereJunkView.piece_transform/piece_mesh return
 the drawn look, BuildingDetail.Geo.mat uv2 packing, CellVerdure child nodes Tufts/Flowers removed,
 YardArt.state_for threshold and KitMat "repaired" wear (global: all kit buildings look more used).

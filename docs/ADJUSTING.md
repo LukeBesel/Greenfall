@@ -37,7 +37,7 @@ The rocket hop between hubs and the arrival are `hub_defaults.hop` in the same e
 The title's "why we came" line is the hub's `reason`, else `hub_fly_<order>` in
 data/story_reasons.json (the same line as the goal card), else its `desc`.
 After changing hubs, run the six-base walkthrough:
-`godot --headless --path . -- --fresh --orbit --no-intro --hop-skip --hub-walkthrough` (PASS/FAIL, docs/QA_VERDANCE.md).
+`godot --headless --path . -- --fresh --orbit --no-intro --hop-skip --hub-walkthrough` (PASS/FAIL, docs/archive/QA_VERDANCE.md).
 A new planet gets the same by adding `hub_defaults` and `hubs` to its entry.
 
 ## Music and sound (v6sound)

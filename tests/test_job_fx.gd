@@ -1,6 +1,6 @@
 extends GutTest
 ## [fx] The feel of the job (track A5): the clean trail's map, and the effects' palette (nothing
-## cyan by default: docs/HELPERS.md, the owner's direction of 8 Dec).
+## cyan by default: docs/archive/HELPERS.md, the owner's direction of 8 Dec).
 
 
 func test_stamp_is_a_soft_disc_kept_with_max() -> void:

@@ -5,7 +5,7 @@ extends Node
 ## tools/shared_roundtrip.gd), then the scene-free ones (old save versions, Homeward, profiles).
 ## Prints PASS/FAIL lines and exits with code 1 on any failure.
 ## [v6flat] The flat district's round trip went with the flat world; its shared checks moved
-## onto the globe (docs/FLAT_REMOVAL.md).
+## onto the globe (docs/archive/FLAT_REMOVAL.md).
 
 var _fails: int = 0
 

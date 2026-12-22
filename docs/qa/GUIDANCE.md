@@ -114,7 +114,7 @@ Frames: `docs/qa/guide/steps_day_newart.jpg` (day, the checklist's first and las
   workbench" and the key as an amber chip under it (`docs/qa/guide/step1_card_after.jpg`); the chip takes whatever glyph the
   active device has (`ObjectiveCard.key_of`, `split_key`; `story/tutorial.gd` text "Fix the workbench  {interact}", six languages).
 
-## 9 Dec, after G4's first-timer play of batch 5 (docs/PLAYTEST_CRITIC.md on game/playtest)
+## 9 Dec, after G4's first-timer play of batch 5 (docs/archive/PLAYTEST_CRITIC.md on game/playtest)
 | # | Found | Done |
 |---|---|---|
 | 1 | Bursts: 7.0-7.3 min three toasts, three WREN lines and two card changes in 20 s, two keys taught at once; 39.7 min five things in 10 s | The message bar (`ui/subtitles.gd`) starts at most 3 messages (a toast, or one whole WREN line) in any 32 s of its clock and one new hint per 20 s; the rest wait in their order; a hint or goal line held back 45 s is stale and goes; story and WREN lines are never dropped. The film's lines are not paced. The clarity log counts a message when it STARTS ON THE BAR and a burst is `FAULT(burst)`. |

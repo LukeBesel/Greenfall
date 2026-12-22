@@ -54,7 +54,7 @@ of surface detail, wear and glow is the target for hardware too.
    Screenshots go under screenshots/art/<your-part>/before and /after (git-ignored); put ONE board
    jpg in docs/art/ (quality 88).
 8. Commit your work on your worktree's branch with clear messages. Do NOT push and do not touch
-   other branches. Do not edit studio/*.md, docs/ROADMAP.md or CLAUDE.md (the lead does).
+   other branches. Do not edit studio/*.md, docs/archive/ROADMAP.md or CLAUDE.md (the lead does).
 
 ## Report (plain text, short)
 What you replaced and why it now meets the bar; the board path; before/after numbers (load, hitch,

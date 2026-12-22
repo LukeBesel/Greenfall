@@ -1,5 +1,5 @@
 extends GutTest
-## [qafix] Fixes from docs/QA_REPORT.md (claude/greenfall-qa); status per item in docs/QA_STATUS.md.
+## [qafix] Fixes from docs/QA_REPORT.md (claude/greenfall-qa); status per item in docs/archive/QA_STATUS.md.
 
 var _flags: Dictionary
 var _stats: Dictionary

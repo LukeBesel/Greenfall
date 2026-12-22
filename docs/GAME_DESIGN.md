@@ -56,7 +56,7 @@ Use [the December 11 plan](LUCAS_PLAN.md) and its later revisions for the active
 ## 8. Built to scale to every planet
 - All planet content lives in a data-driven PlanetDefinition resource (biomes, trash tables, bot unlocks, part drop tables, hubs, story beats, visuals, music). Planet 2+ should mostly be new data and assets, not new code.
 - Organize the content folders per planet. Keep shared systems planet-agnostic.
-- Record every lesson, pipeline step, and gotcha in docs/PLANET_PLAYBOOK.md so building the next planet is a checklist.
+- Record every lesson, pipeline step, and gotcha in docs/archive/PLANET_PLAYBOOK.md so building the next planet is a checklist.
 
 
 ## Acceptance scenarios

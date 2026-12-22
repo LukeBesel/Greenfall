@@ -1,4 +1,4 @@
-# Track G10 (words), stage 9: rulings from the first-time playtest (docs/PLAYTEST_CRITIC.md), 9 Dec.
+# Track G10 (words), stage 9: rulings from the first-time playtest (docs/archive/PLAYTEST_CRITIC.md), 9 Dec.
 # "shuttle" and "bench" were already gone. "District" goes: the player knows bases. "Thriving" stays only as the name
 # of the top hex level (the HUD shows the ladder); in sentences it is "fully green". "Bloom Core" stays: WREN's
 # briefing teaches it at first use: "Green is what your Bloom Core runs on".

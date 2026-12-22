@@ -1,7 +1,7 @@
 class_name FxBurst
 extends RefCounted
 ## [fx] Frame bursts of the core loop from the play camera, to LOOK at how the job feels
-## (docs/HELPERS.md track A5). A rendered run with --fixed-fps 30:
+## (docs/archive/HELPERS.md track A5). A rendered run with --fixed-fps 30:
 ##   --fx-burst=/abs/dir [--fx-burst-only=scoop,bale,sell,hex,robot] [--fx-burst-every=3]
 ## plays each moment with real key events and saves every Nth frame as <seq>_NN.png:
 ##   scoop  Lumi walks into junk with the scoop held (pieces lift, fly in, the chest fills)

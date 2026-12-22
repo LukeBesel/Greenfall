@@ -1,5 +1,5 @@
 extends GutTest
-## [g11] The crew, track G11 (docs/HELPERS.md): faults of the 100-minute soak of 8 Dec and how a
+## [g11] The crew, track G11 (docs/archive/HELPERS.md): faults of the 100-minute soak of 8 Dec and how a
 ## Scoopie works its hex. (The conveyor column and the far-island bales are fixed and tested by the
 ## bugs track: tests/test_qa_bugs*.gd; these stay as checks of what the player sees.)
 ## - an upgraded Haul Bug (19 m/s) circled its bale for good;
