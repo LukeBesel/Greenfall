@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Refresh the litter group views with the folded seal, hinged lid and raised tray bases. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the tin, exhaust and coil on terrain edges in Godot and record the results for the lead. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -102,7 +102,7 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 ## Verdance field check · slots 21–27 and full atlas
 
-I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
+I staged all seven revised pieces on the Verdance crossing in two fresh sessions on Low using the lead’s runtime and the art in `ba5a261cc`. I checked the in-game camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch by day and at night. The closer view uses 5.9 m and −0.55 rad. Both tray floors clear the street. The amber opening, separate lid and curl of copper read at night, though the fine end of the wire is subtle. The Blender 5.3.1 view uses the source GLBs at the same relative sizes, including the folded foil seal and the hinge on the can. These are staged material checks. The live game chooses its own spawns.
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,297, 4,712, 3,136 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
@@ -136,11 +136,11 @@ The folded joint spans 20.5 mm on Low near, up from 3.3 mm. The smallest mesh ke
 
 **Clamshell** — [Reverse](bakeoff/codex/production/food_01_back.jpg) · [Low near](bakeoff/codex/production/food_01_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_01_fardetail.jpg)
 
-The old floor sat 12.7–13.4 mm below the road. The pressed base now leaves 1.9–6.4 mm of clearance in all 48 road checks using the fit above, after the shader sink. The ribs, grease spots and latch read on Low. The 80-triangle mesh drops the latch. Earlier street and studio group views show the shallower foot. Raw terrain needs a separate placement check.
+The old floor sat 12.7–13.4 mm below the road. The pressed base now leaves 1.9–6.4 mm of clearance in all 48 road checks using the fit above, after the shader sink. The ribs, grease spots and latch read on Low. The 80-triangle mesh drops the latch. See the terrain tests above for unpaved surfaces.
 
 **Foil tray** — [Printed side](bakeoff/codex/production/food_02_back.jpg) · [Low near](bakeoff/codex/production/food_02_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_02_fardetail.jpg)
 
-The new fold exposes the fluting and keeps the split in the lid visible as Lumi approaches. Contact along the crimp now spans at least 193 mm at all seven levels, up from 0.6 mm on the simplest mesh. I checked both sides, both ends, and Low at 26.3, 14, 7.25 and 5.9 m. The smallest silhouette loses the split. The stepped base raises the foil floor from 7.4–10.8 mm below the road to 4.3–7.0 mm above it in the same 48 paved tests as the clamshell. Both feet still meet the ground. The earlier studio and street group shots predate the fold and the new foot.
+The new fold exposes the fluting and keeps the split in the lid visible as Lumi approaches. Contact along the crimp now spans at least 193 mm at all seven levels, up from 0.6 mm on the simplest mesh. I checked both sides, both ends, and Low at 26.3, 14, 7.25 and 5.9 m. The smallest silhouette loses the split. The stepped base raises the foil floor from 7.4–10.8 mm below the road to 4.3–7.0 mm above it in the same 48 paved tests as the clamshell. Both feet still meet the ground.
 
 ## Verdance field check · slots 11–20
 
