@@ -108,10 +108,12 @@ func _line(kind: String, text: String) -> Control:
 
 ## The roll as [kind, text] rows (pure: tests read it). Assets are grouped by author.
 static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
-	var out: Array = [["title", "GREENFALL"], ["sub", TranslationServer.translate("The Cradle is home.")], ["gap", ""]]
-	var by_author: Dictionary = {}
-	var authors: Array[String] = []
-	var kinds: Dictionary = {}
+	# [ending] After Verdance alone the Cradle is still on its way; it is home after all five worlds.
+	var home: bool = VerdanceEnding.step() == "" or Homeward.ends_here() or bool(GameState.flags.get("bloom_finale_seen", false))
+	var said_first: String = TranslationServer.translate("The Cradle is home.") if home else TranslationServer.translate(VerdanceEnding.ONWARD_TITLE) + "."
+	var out: Array = [["title", "GREENFALL"], ["sub", said_first], ["gap", ""]]
+	# [ending] By where they came from: Quaternius's animals stood under the Poly Haven heading.
+	var by_source: Dictionary = {"POLY HAVEN": {}, "QUATERNIUS": {}}
 	var intro: Array[String] = []
 	var tail: Array = []
 	var in_tail: bool = false
@@ -126,34 +128,41 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 			var paren: int = asset.find(" (`")
 			if paren > 0:
 				asset = asset.substr(0, paren)
-			kinds[cells[1].strip_edges()] = true
+			var source: String = "QUATERNIUS" if line.contains("quaternius.com") else "POLY HAVEN"
+			var by_author: Dictionary = by_source[source]
 			for a: String in cells[2].strip_edges().split(","):
 				var who: String = a.strip_edges()
 				if who == "":
 					continue
 				if not by_author.has(who):
 					by_author[who] = []
-					authors.append(who)
 				(by_author[who] as Array).append(asset)
 		elif line.begins_with("## "):
 			in_tail = true
 			tail.append(["gap", ""])
 			tail.append(["head", line.substr(3).to_upper()])
 		elif in_tail and line != "":
-			tail.append(["small", line])
+			tail.append(["small", credit_text(line)])
 		elif not in_tail and line != "" and not line.begins_with("#") and not line.begins_with("|") and not line.begins_with("Regenerated"):
-			intro.append(credit_text(line))
+			var said: String = credit_text(line)
+			if said != "":
+				intro.append(said)
 	out.append(["head", TranslationServer.translate("MADE FROM TRASH, WITH CARE")])
 	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
 	out.append(["small", TranslationServer.translate("Built with the Godot Engine.")])
 	out.append(["gap", ""])
-	if not authors.is_empty():
-		out.append(["head", TranslationServer.translate("MODELS AND TEXTURES FROM POLY HAVEN")])
-		for s: String in intro:
-			out.append(["small", s])
+	for s: String in intro:
+		out.append(["small", s])
+	for source: String in by_source:
+		var by_author: Dictionary = by_source[source]
+		if by_author.is_empty():
+			continue
 		out.append(["gap", ""])
-		for who: String in authors:
+		# TRANSLATORS: a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
+		out.append(["head", TranslationServer.translate("MODELS AND TEXTURES FROM {source}").format({"source": source})])
+		out.append(["small", TranslationServer.translate("Free for everyone to use (CC0). Thank you.")])
+		for who: String in by_author:
 			out.append(["name", who])
 			out.append(["small", ", ".join(PackedStringArray(by_author[who]))])
 	out.append_array(tail)
@@ -208,6 +217,16 @@ func _exit_tree() -> void:
 		get_tree().paused = _was_paused
 
 
+## A line of docs/CREDITS.md as it is read on screen: links and code marks go, and so do the notes
+## to the people who keep the file ("Review the ...", "The table below ...", file paths in brackets).
 static func credit_text(line: String) -> String:
 	var links := RegEx.create_from_string(r"\[([^\]]+)\]\([^)]+\)")
-	return links.sub(line, "$1", true).replace(" (https://polyhaven.com)", "").replace("`", "").strip_edges()
+	var paths := RegEx.create_from_string(r",? ?`[^`]*/[^`]*`( and `[^`]*`)?")
+	var t: String = links.sub(line, "$1", true).replace(" (https://polyhaven.com)", "")
+	var keep: PackedStringArray = []
+	for part: String in t.split(". ", false):
+		if part.begins_with("Review the") or part.begins_with("The table below"):
+			continue
+		keep.append(part)
+	t = paths.sub(". ".join(keep), "", true).replace(" in were ", " were ").replace("`", "").strip_edges()
+	return t

@@ -1,0 +1,201 @@
+class_name EndingStats
+extends CanvasLayer
+## [ending] The numbers at the end of a planet: what this save did, read from GameState when the
+## screen opens (values()). It lies over the stopped game between the ending film and the credits
+## (story/verdance_ending.gd). Enter / A / a click on Continue goes on; Esc / B too.
+## Dev: --verdance-ending --ending-shots=PREFIX saves a picture of it.
+
+signal closed
+
+const COUNT_S: float = 1.4  ## the numbers count up to their value in this long
+const READ_S: float = 0.6  ## a key still held from the film cannot close it before this
+const COLUMNS: int = 4
+
+var _root: Control
+var _button: Button
+var _tiles: Array[Dictionary] = []  # {label, value, format}
+var _t: float = 0.0
+var _done: bool = false
+
+
+static func open(parent: Node) -> EndingStats:
+	var s := EndingStats.new()
+	s.name = "EndingStats"
+	parent.add_child(s)
+	return s
+
+
+## The eight numbers, in reading order: [id, label, value, format]. All of them are lifetime counts
+## the game keeps anyway (the Codex Stats page shows the same ones).
+static func values() -> Array[Array]:
+	var st: Dictionary = GameState.stats
+	var out: Array[Array] = [
+		["time", TranslationServer.translate("Time played"), _num(st, "time_played"), "time"],
+		# Clean ground turns green by itself, so every hex cleaned (by Lumi or a robot) is one brought back.
+		["hexes", TranslationServer.translate("Hexes restored"), _num(st, "hexes_cleaned"), "int"],
+		["trash", TranslationServer.translate("Trash cleaned"), Codex.junk_kg("*"), "kg"],
+		["cubes", TranslationServer.translate("Cubes earned"), BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float(), "money"],
+		["robots", TranslationServer.translate("Robots built"), _num(st, "robots_built"), "int"],
+		["plants", TranslationServer.translate("Plants grown"), _num(st, "plants_sprouted"), "int"],
+		["finds", TranslationServer.translate("Things found"), float(finds()), "int"],
+		["songs", TranslationServer.translate("Songs collected"), float(Tunes.found_count()), "int"],
+	]
+	return out
+
+
+## Curiosities, memory shards, treasures and trinkets: everything Lumi found by looking around.
+static func finds() -> int:
+	return EasterEggs.found_count() + _size("shards_found") + _size("treasures") + _size("trinkets")
+
+
+static func _size(flag: String) -> int:
+	var v: Variant = GameState.flags.get(flag)
+	return (v as Array).size() if v is Array else 0
+
+
+static func _num(st: Dictionary, key: String) -> float:
+	var v: Variant = st.get(key, 0.0)
+	return float(v) if v is float or v is int else 0.0
+
+
+static func shown(value: float, format: String) -> String:
+	match format:
+		"time":
+			return CodexScreen._time(value)
+		"kg":
+			return CodexScreen._kg(value)
+		"money":
+			return Currencies.have_text(value)
+	return CodexScreen._int(value)
+
+
+func _ready() -> void:
+	layer = 36
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.theme = UITheme.get_theme()
+	add_child(_root)
+	var shade := ColorRect.new()  # the town stays in view behind the numbers
+	shade.color = Color(0.015, 0.02, 0.025, 0.72)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(shade)
+	var centre := CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(centre)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	centre.add_child(col)
+	col.add_child(_head())
+	var grid := GridContainer.new()
+	grid.columns = COLUMNS
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	col.add_child(grid)
+	for v: Array in values():
+		grid.add_child(_tile(str(v[1]), float(v[2]), str(v[3])))
+	col.add_child(_survey())
+	_button = Button.new()
+	_button.text = tr("Continue")
+	_button.custom_minimum_size = Vector2(240, 48)
+	_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_button.add_theme_font_size_override("font_size", 20)
+	Inst.primary(_button)
+	_button.pressed.connect(close)
+	col.add_child(_button)
+	_button.grab_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_root.modulate.a = 0.0
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.6)
+	Audio.play("chime", 0.9, -8.0)
+	_count(1.0 if Settings.reduced_motion else 0.0)
+
+
+func _head() -> Control:
+	var h: Control = Inst.header(Homeward.planet_name(maxi(Homeward.current_planet(), 0)))
+	h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	return h
+
+
+func _tile(label: String, value: float, format: String) -> Control:
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", Inst.panel(16))
+	pc.custom_minimum_size = Vector2(236, 116)
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 4)
+	pc.add_child(vb)
+	var number: Label = Inst.text("", 36, Inst.CREAM, Inst.strong())
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(number)
+	var name_: Label = Inst.text(label, 17, Color(0.78, 0.79, 0.77))
+	name_.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(name_)
+	_tiles.append({"label": number, "value": value, "format": format})
+	return pc
+
+
+## How much of the planet is clean, as the HUD counts it, on a bar.
+func _survey() -> Control:
+	var k: int = maxi(Homeward.current_planet(), 0)
+	var share: float = clampf(Homeward.stored_pct(k), 0.0, 1.0)
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", Inst.panel(14))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	pc.add_child(vb)
+	# TRANSLATORS: {pct} is a whole number, {planet} a planet's name.
+	var line: Label = Inst.text(tr("{pct}% of {planet} is clean. Your robots keep going.").format({"pct": floori(share * 100.0 + 0.0001), "planet": Homeward.planet_name(k)}), 18)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(line)
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = 1.0
+	bar.step = 0.0
+	bar.value = share
+	bar.custom_minimum_size = Vector2(0, 10)
+	bar.add_theme_stylebox_override("background", Inst.box(Color(1, 1, 1, 0.1), Color.TRANSPARENT, 0, 0))
+	bar.add_theme_stylebox_override("fill", Inst.box(Inst.GREEN, Color.TRANSPARENT, 0, 0))
+	vb.add_child(bar)
+	return pc
+
+
+func _count(k: float) -> void:
+	for t: Dictionary in _tiles:
+		(t["label"] as Label).text = shown(float(t["value"]) * k, str(t["format"]))
+
+
+func _process(delta: float) -> void:
+	if _done:
+		return
+	var dt: float = delta / maxf(Engine.time_scale, 0.001)
+	var before: float = _t
+	_t += dt
+	if not Settings.reduced_motion and before < COUNT_S:
+		_count(1.0 - pow(1.0 - clampf(_t / COUNT_S, 0.0, 1.0), 3.0))
+	if _t > 3.0 and not DevHooks.has("ending-shots") and (DevHooks.has("autoplay") or DevHooks.args.keys().any(func(a: Variant) -> bool: return str(a).begins_with("walk-"))):
+		close()  # the bots read it and go on, as a player would
+
+
+func _input(event: InputEvent) -> void:
+	if _done:
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		if _t >= READ_S:
+			close()
+	elif event is InputEventKey or event is InputEventJoypadButton:
+		get_viewport().set_input_as_handled()  # no other screen opens over it
+
+
+func close() -> void:
+	if _done:
+		return
+	_done = true
+	var tw := create_tween()
+	tw.tween_property(_root, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(func() -> void:
+		closed.emit()
+		queue_free())
