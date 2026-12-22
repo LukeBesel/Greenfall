@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the chassis marks on the tipped estate car against its full exhaust, rails and fuel tank. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Test a continuous mid-height rail on the trolley at the 26 m and 32 m switches. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -72,7 +72,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
-The revised Low models use 320 triangles each. The car keeps its broken side windows open, two tapered front seat backs and a steel support behind the exposed brake. [Medium](bakeoff/codex/production/car_med.jpg) also keeps the dashboard and door frame. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The landmark and full-detail models are unchanged.
+The revised Low models use 320 triangles each. The car keeps its broken side windows open, two tapered front seat backs and a steel support behind the exposed brake. [Medium](bakeoff/codex/production/car_med.jpg) also keeps the dashboard and door frame. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The new underside and cabin materials keep the same geometry at all eleven levels.
 
 **Moving camera** — [Near](bakeoff/codex/production/motion30_close.png) · [Distance change](bakeoff/codex/production/motion30_switch.png)
 
@@ -82,7 +82,22 @@ I moved the camera sideways through 17 quarter-pixel steps per view and inspecte
 
 I measured the lowest drawn vertices after the field transform and shader sink. The previous models floated in 55 of 288 checks, up to 305 mm on a tipped car. The revised meshes touched the surface in all 288 checks across two poses, two surfaces, three scales, four settings and both distance bands. The largest near-to-far change in contact depth was 10.6 mm.
 
-**Optional side poses** — [Low](bakeoff/codex/production/rest30_low_rest_near.jpg) · [High](bakeoff/codex/production/rest30_high_rest_near.jpg) · [Low underside](bakeoff/codex/production/rest30_low_rest_near_detail.jpg) · [High underside](bakeoff/codex/production/rest30_high_rest_near_detail.jpg)
+**Tipped car** — [Full model at game distance](bakeoff/codex/production/rest30_full_rest_near.jpg) · [Chassis detail](bakeoff/codex/production/rest30_full_rest_near_detail.jpg) · [Low at 26 m](bakeoff/codex/production/rest30_low_rest_far_range.jpg)
+
+The full car has stamped floor panels, holes along both frame rails, a ribbed tank and a heat shield behind the exhaust. I baked the underside, seat cushions and steering wheel from the full car into the field materials. At 80 triangles the wheel pairs merge across the floor.
+
+**Landmarks on their sides** — [Low](bakeoff/codex/production/land30_low_side.jpg) · [Medium](bakeoff/codex/production/land30_medium_side.jpg) · [High](bakeoff/codex/production/land30_high_side.jpg) · [Ultra](bakeoff/codex/production/rest30_full_rest_near.jpg)
+
+The field tilt would bury the full car’s mirror by 333 mm before shader displacement. For optional tipped landmarks on level pavement, use the rotation below before yaw. Set the height to the pavement plus the lift times scale. I checked the selected index lists in Godot at scale 1. All twelve sit within 5 mm of the road. These are suggested placements for the lead.
+
+| Landmark | Local rotation (x, y, z, w) | Lift (m) |
+|---|---|---:|
+| Estate car · Low | (-0.724219, 0, 0.004116, 0.689558) | 0.897515 |
+| Estate car · Medium through Ultra | (-0.592098, 0, -0.001059, 0.805865) | 0.795548 |
+| Trolley · all | (0.544586, 0, -0.437928, 0.715294) | 0.509173 |
+| Washer · all | (0, 0, 0.707107, 0.707107) | 0.305000 |
+
+**Optional field poses** — [Low](bakeoff/codex/production/rest30_low_rest_near.jpg) · [High](bakeoff/codex/production/rest30_high_rest_near.jpg) · [Low underside](bakeoff/codex/production/rest30_low_rest_near_detail.jpg) · [High underside](bakeoff/codex/production/rest30_high_rest_near_detail.jpg)
 
 The standard quarter turn puts weight on the open doors. For a fall onto the opposite flank, apply the normalized local quaternion before yaw. Set height to surface plus lift × scale. Leave the 12 mm shader sink in place and skip the usual per-piece lift and street adjustment. I staged these poses on flat ground at scale 1. The spread measures how much the lowest point varies across the seven field meshes.
 
