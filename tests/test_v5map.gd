@@ -70,7 +70,7 @@ func test_survey_card_shows_the_hud_planet_percent() -> void:
 		assert_almost_eq(float(head[2]), f, 0.000001, "the bar follows the same number")
 		assert_ne(str(head[1]), str(flat[1]), "the line under it names the HUD's meaning")
 	assert_eq(HUD.fmt_small_pct(0.261), "0.261")
-	assert_eq(HUD.fmt_small_pct(0.0), "0.0000")
+	assert_eq(HUD.fmt_small_pct(0.0), "0")
 	assert_eq(HUD.fmt_small_pct(0.01), "0.010")
 	assert_eq(HUD.fmt_small_pct(15.0), "15.00")
 	assert_eq(HUD.fmt_small_pct(100.0), "100.00")

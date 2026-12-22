@@ -10,10 +10,11 @@ extends RefCounted
 ##   Fabricator - plans at Gantry, then automatic orders and the next arm upgrade.
 
 # l10n:begin
-const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["fabricator", "Fabricator"]]
+const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["crew", "Crew"], ["fabricator", "Fabricator"]]
 # l10n:end
 const ROLE_ICON: Dictionary = {"clean": "scoop", "haul": "cube", "plant": "plant", "water": "water", "skim": "water", "any": "star"}
 const LaunchJobs := preload("res://story/launch_jobs.gd")
+const CrewBoard := preload("res://ui/crew_board.gd")
 const PICKUP_SPEED := "bot_scoopie_scoop_rate"
 
 static var _fabricator: Callable
@@ -98,11 +99,11 @@ static func driver_as_partner(fleet: SphereFleet) -> bool:
 
 ## A Speed level over the road limit buys fork space. Show both outcomes
 ## for the player's actual model, including research and whole-bale rounding.
-static func _haul_stats(rid: String, tier: int, upgrade: String = "") -> Dictionary:
+static func _haul_stats(rid: String, tier: int, upgrade: String = "", count: int = 1) -> Dictionary:
 	var levels: Variant = null
 	if upgrade != "":
 		levels = GameState.upgrades.duplicate()
-		levels[upgrade] = GameState.level_of(upgrade) + 1
+		levels[upgrade] = GameState.level_of(upgrade) + count
 	return {"speed": SphereRobotKinds.speed(rid, tier, levels),
 		"load": SphereRobotKinds.bale_limit(rid, tier, levels)}
 
@@ -122,17 +123,18 @@ static func _haul_table(now: Dictionary, after: Dictionary) -> Array:
 ## capped road speed and time to pick up a piece all affect the result.
 static func _quote_fleet(item: Dictionary, rid: String, tier: int) -> void:
 	var id: String = item.id
+	var count := int(item.get("count", 1))
 	var maxed := Economy.is_maxed(id)
 	if rid == "haulbug":
 		var now := _haul_stats(rid, tier)
-		var after := now if maxed else _haul_stats(rid, tier, id)
+		var after := now if maxed else _haul_stats(rid, tier, id, count)
 		item.table = [item.table[0]] + _haul_table(now, after) + [item.table.back()]
 		if id == "bot_haulbug_speed" and not maxed and now.speed == after.speed:
 			item.desc += "\n" + (_tr("More bales per trip at the same speed.") if after.load > now.load else _tr("No extra bale fits at this level."))
 		return
 	var levels := GameState.upgrades.duplicate()
 	if not maxed:
-		levels[id] = GameState.level_of(id) + 1
+		levels[id] = GameState.level_of(id) + count
 	var d: Dictionary = Economy.upgrade_defs[id]
 	var stat := str(d.stat).get_slice(".", 1)
 	var unit := _tr(str(d.get("unit", "")))
@@ -473,6 +475,8 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		it["icon_set"] = "hud"
 		fleet_rows.append(it)
 	out.append_array(BenchLists._trim(fleet_rows))
+	if fleet is SphereFleet:
+		out.append_array(CrewBoard.rows(fleet))
 	# Keep the paid upgrade separate from the live controls. The ordinary
 	# purchase row shows the price and shortfall, and guards against repeats.
 	var fab: BotFabricator = BotFabricator.of(world) if world else null

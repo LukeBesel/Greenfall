@@ -41,6 +41,8 @@ var lumi: LumiLevel
 var _root: Control
 var _currency: CurrencyCluster
 var _district: VBoxContainer
+const PinnedGoal := preload("res://ui/pinned_goal.gd")
+var _pinned: PanelContainer  # the goal the player pinned at a bench
 var _district_card: PanelContainer  # [v7look] the glass card around the base / planet lines
 var _field_label: Label
 var _field_bar: Control
@@ -72,9 +74,6 @@ var _context_idle: float = 99.0
 var _signal_text: String = ""
 var _signal_color: Color = Color.WHITE
 var _signal_strength: float = 0.0
-var _tracked_part: int = -1
-var _tracking_s: float = 0.0
-var _bearing := Vector2.ZERO
 var _top_left: MarginContainer
 var _top_right: MarginContainer
 var _hints_give: float = 1.0  # [v7look] 0 while WREN's bar overlaps the key-hint pill
@@ -251,6 +250,9 @@ func _build_top_right() -> void:
 	# [v7look] under the goal stack: what to do comes first, and when the card fades (minimal HUD)
 	# it leaves no hole above the goal card
 	vb.add_child(_district_card)
+	_pinned = PinnedGoal.new()
+	_pinned.set("world", world)
+	vb.add_child(_pinned)
 
 
 ## [hudpro] One row of the base card: [HBox, name label, value label (right-aligned)].
@@ -381,7 +383,7 @@ func corner_rect() -> Rect2:
 	if not _top_right.is_visible_in_tree() or _top_right.modulate.a <= 0.1:
 		return Rect2()
 	var r := Rect2()
-	for c: Control in [_district_card, goals]:
+	for c: Control in [_district_card, goals, _pinned]:
 		if c and c.is_visible_in_tree() and c.modulate.a > 0.1:
 			r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 	return r
@@ -515,6 +517,7 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_fit_safe()
+	_pinned.call("tick", delta)
 	_lift_laid = _prompt_lift  # [hud2] set last frame, laid out since: the prompt's rect shows it now
 	if _prompt is WorldPrompt:  # [hud2] a long prompt wraps inside the safe frame, never past it
 		(_prompt as WorldPrompt).max_w = maxf(WorldPrompt.MIN_COLUMN, _safe.size.x - 2.0 * HudReadable.SAFE)
@@ -636,8 +639,6 @@ func _needs_part(target: int) -> bool:
 	var card := goals.objective if goals else null
 	if not card or target < 0:
 		return false
-	if card.objectives and card.objectives.signal_part == target:
-		return true
 	var cost := float(card._price.get("parts", 0.0))
 	return cost > 0.0 and Currencies.missing("parts", cost) > 0.0
 
@@ -728,7 +729,6 @@ func _update_context(delta: float, minimal: bool) -> void:
 	var hold_signal := strong and patch.carried.is_empty() and (hotbar.press_on_screen() or _watching_wave())
 	if hold_signal:
 		_context.modulate.a = 0.0
-	_track_part(0.0 if hold_signal else delta, clear_signal and want > 0.0 and (hold_signal or _context.modulate.a > 0.05) and _context.is_visible_in_tree())
 	# [v9d] The interact prompt is the one thing to press: it never hides under the subtitle bar.
 	# It rises above the bar while they would overlap (measured where it would sit unlifted).
 	var sc: float = maxf(_prompt_mc.get_global_transform().get_scale().y, 0.01)
@@ -798,35 +798,6 @@ func _short_level(h: int) -> String:
 	return s
 
 
-## Help only after five seconds on the same strong signal during a Parts
-## shortfall. The dig prompt takes over when Lumi reaches it.
-func _track_part(delta: float, visible_signal: bool) -> void:
-	var id := -1
-	if visible_signal and goals and goals.objective and goals.objective.objectives:
-		var det := patch.detector
-		if det.target == goals.objective.objectives.signal_part and not det.can_dig():
-			id = det.target
-	if id != _tracked_part:
-		_tracking_s = 0.0
-		_tracked_part = id
-	var point := Vector2.ZERO
-	if id >= 0:
-		_tracking_s += delta
-		if _tracking_s >= 5.0:
-			var cam := get_viewport().get_camera_3d()
-			if cam:
-				var offset := patch.detector.field.part_pos[id] - patch.global_position
-				point = part_bearing(offset, patch.up(), cam.global_basis.x)
-	if not point.is_equal_approx(_bearing):
-		_bearing = point
-		_finder.queue_redraw()
-
-
-static func part_bearing(offset: Vector3, up: Vector3, camera_right: Vector3) -> Vector2:
-	var right := camera_right.slide(up).normalized()
-	return Vector2(offset.dot(right), offset.dot(right.cross(up))).normalized()
-
-
 ## Keep rarity on the gauge. Lift darker lettering off the pavement.
 static func finder_ink(c: Color) -> Color:
 	return c.lerp(Color.WHITE, 0.46) if c.get_luminance() < 0.62 else c
@@ -844,11 +815,7 @@ func _draw_finder() -> void:
 	if width >= w + 56:
 		CurrencyIcon.draw_token(_finder, "parts", Vector2(panel.position.x + 16, y), 7.5, Color.WHITE)
 		var at := Vector2(panel.end.x - 16, y)
-		if _bearing != Vector2.ZERO:
-			var base := at - _bearing * 3.0
-			var side := _bearing.orthogonal() * 5.0
-			_finder.draw_polyline(PackedVector2Array([base + side, at + _bearing * 4.0, base - side]), UITheme.CREAM, 2.5, true)
-		elif not _find_digging:
+		if not _find_digging:
 			for i: int in 4:
 				var h := 4.0 + 3.0 * i
 				var lit := _find_fill > i * 0.25
@@ -881,7 +848,7 @@ static func fmt_small_pct(p: float) -> String:
 
 static func _fmt_small_pct(p: float) -> String:
 	if p <= 0.0:
-		return "0.0000"
+		return "0"
 	if p < 0.01:
 		return "%.4f" % p
 	if p < 1.0:

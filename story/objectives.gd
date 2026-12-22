@@ -3338,7 +3338,6 @@ var _took_offer := false
 ## agree: "bin", "depot" (the scale), "bench", "home", or "" (the line names no place, e.g. "press
 ## the key for a bale": the beam stays on the step's own target).
 var situation_to: String = ""
-var signal_part: int = -1  # always -1 since digging went; ui/hud.gd still reads it
 var _empty_t: float = 0.0
 var _was_full: bool = false
 
