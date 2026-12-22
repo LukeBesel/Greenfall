@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Read the lead’s decisions on the ten pending litter meshes. Address requested corrections first. Once a review slot opens, build cracked tyre 02 in atlas slot 11 and check it on Verdance asphalt.
+**Next step** — Check the review queue. Resolve corrections first, then verify authored near and far detail on the ten pending pieces. Inspect the bags and tyre especially. Wait for an open slot before building cracked tyre 02.
 
 ## Production art
 
@@ -32,6 +32,12 @@ I inspected each model in Godot 4.7.2 and in fresh single-hub Verdance sessions 
 - Keep the fitted street offset when spawning these pieces. This crossing sits about 3 cm above the terrain. Fitting to raw terrain alone can bury most of a flat can. Use the rotated mesh bounds for sideways bottles. The blue can and tyre already lie flat.
 - Each tracked Godot import enables generated LODs and a shadow mesh. The inspected imports produced four to six simpler levels per can, seven per bottle, two per bag and three for the tyre. Bag film, torn edges and paper are thin, two-sided surfaces. Treat these scoopable pieces as visual meshes.
 - Original procedural geometry and PBR maps for Greenfall. No external source art or real product marks in this set.
+
+### Import check
+
+The color and ORM maps use high-quality GPU compression. The normal map uses two-channel compression. All three retain 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the set on the desktop test renderer, down from 48 MiB. The source PNGs are unchanged. The neutral-floor renders use the revised import settings. The Verdance captures above predate compression.
+
+The automatic reductions selected by `AssetLib.lite` and `JunkLod.far_mesh` can drop the bag ties, collapse the tyre or lift parts of a bag above the ground. Use the full models for close inspection until the distance checks below are complete.
 
 ## Closed character tests
 

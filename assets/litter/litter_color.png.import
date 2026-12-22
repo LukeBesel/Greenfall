@@ -3,20 +3,22 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qlg1d81twsah"
-path="res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.ctex"
+path.bptc="res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.bptc.ctex"
+path.astc="res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/litter/litter_color.png"
-dest_files=["res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.ctex"]
+dest_files=["res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.bptc.ctex", "res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc97df.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
