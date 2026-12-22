@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish the wrecked estate car’s field meshes and game-camera review, then the cart and washer. Recheck the approval count before any fourth large item.
+**Next step** — Submit the wire shopping trolley, then check the five-piece scale view before the washer.
 
 ## Production art
 
@@ -60,6 +60,16 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | Two turns replace the wound bundle at the lowest level. | READY FOR REVIEW |
+
+## Large junk
+
+**Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and eight custom distance levels. The counts run from the first reduction to High, Medium and Low near, then Ultra, High, Medium and Low far. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across its nine levels. Use distinct asset keys to avoid replacing old save IDs.
+
+**Review views** — Game uses the actual High field mesh and material, 7.25 m camera distance, −0.27 rad pitch and 62° vertical field of view on the existing Poly Haven Worn Asphalt test surface (CC0). Detail and Back are close views of the full mesh. I checked the distance levels, including the Low far mesh at 30 m. Art and textures are original procedural work for Greenfall. The staging surface is excluded from the models.
+
+| Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
+|---|---|---:|---|---|---|---|---|
+| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. Low closes the broken windows. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
 
