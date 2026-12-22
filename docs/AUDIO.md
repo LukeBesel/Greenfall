@@ -8,7 +8,8 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 
 | Moment | What plays | Source |
 | --- | --- | --- |
-| Scoop | A soft beam hum while the beam is busy, and a material or combo clink as junk reaches the chest, with a quiet pop, servo and whoosh under it. Heavy pieces get a hydraulic accent. The per-piece beep stays muted (owner items 50, 86). | [PickupFx](../player/pickup_fx.gd), [Patch](../player/patch.gd) |
+| Scoop | A soft beam hum while the beam is busy, and the sound of the piece's own material as it reaches the chest (a little higher as a combo builds), with a quiet pop, servo and whoosh under it. Heavy pieces get a hydraulic accent. The per-piece beep stays muted (owner items 50, 86). | [PickupFx](../player/pickup_fx.gd), [Audio](../autoload/Audio.gd), [MaterialSynth](../audio/material_synth.gd) |
+| Trash piles | `Audio.pile(material, size, world_pos)` for a piece coming loose or landing, `Audio.pile_slump(size, world_pos)` for a heap settling. size 0..1: bigger is lower and louder. Full level within 12 m of the camera, silent past 36 m. | [Audio](../autoload/Audio.gd) |
 | Loose bin dump | Scrap spills against a hollow bin wall. A separate payout tone plays when cubes are credited. | [Pace](../core/pace.gd) |
 | Baler | Hydraulics and a motor groan begin the chest press. A short bite and chassis knock mark compression. The hatch clunks on ejection. The Auto Baler has its own intake, press, vent and output timing and uses the same synthesized press bite. | [Patch](../player/patch.gd), [FeelFx](../art/feel_fx.gd), [Auto Baler](../automation/auto_baler.gd) |
 | Bale scale | A suction sweep at intake, a clunk at the chute and a rising readout when the bale pays. Consecutive sales raise the pitch. | [Depot](../automation/depot.gd) |
@@ -36,6 +37,15 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
   themes below cover those worlds while most recordings are still pending. Small Robot, Big Sky
   is the direction for a future launch recording with driving rhythm, rising strings and a
   bright lead. The launch currently has no recorded moment track.
+
+## Junk materials
+
+Nine materials, six takes each ([material_synth.gd](../audio/material_synth.gd)): metal, plastic, glass, paper
+(and cardboard), rubber, wood, cloth (and bags), electronics, organic. Junk type ids are material names; other
+names are in `data/sound.json` `junk.aliases`, and an unknown one sounds like plastic. Every take of a material
+has the same loudness in its loudest 50 ms. Junk has its own six players, so it never cuts off another sound:
+at most two of one material and two heaps at once, never two of one within 50 ms, softer in quick runs, and a
+sound with no room is dropped. All numbers are in `data/sound.json` `junk`.
 
 ## Handoff
 
@@ -65,6 +75,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 | `audio/ambience.gd`, `audio/ambience_synth.gd` | Planet ambience beds (loops + random events) |
 | `audio/music_hooks.gd` | Drives mood, intensity, restoration and activity from the game |
 | `audio/crew_sounds.gd` | The globe's robots at work, heard (reads the crew, plays at each robot's place) |
+| `audio/material_synth.gd` | The nine junk materials and the heap slump, registered by Audio._generate_all() |
 | `audio/crew_synth.gd` | The crew's own timbres per robot kind (crew_pick, crew_net, crew_bed, crew_tip, crew_roll), registered by Audio._generate_all() |
 
 ## How the score plays
