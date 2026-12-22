@@ -4,6 +4,10 @@
 
 ## Production art
 
+**In-game placement, slots 1–10** — [Crossing](bakeoff/codex/production/lead10_game.jpg) · [Reverse](bakeoff/codex/production/lead10_reverse.jpg)
+
+I inspected four views after merging the lead’s `7404f942a`. Verdance chose all placements in a fresh single-hub session on Low with a 60 m far plane. All ten approved models appeared among 2,178 loaded pieces using the new art. Six also appeared among 1,276 pieces of pile filler using that art. These are loaded instance counts, including pieces outside the camera. I checked the normal distance and the closer views. `test_junk_looks.gd` passed all ten tests and 5,118 assertions.
+
 | Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
 |---|---|---|---|---|
 | 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
