@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Recheck the shadows of slots 28–30 on Verdance, then add the street and studio comparisons. Once reviews open, finish the fridge.
+**Next step** — Check how the three large props sit in a shrinking landfill pile. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -10,6 +10,7 @@ I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Ve
 
 | Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
 |---|---|---|---|---|
+| 28–30 | [Car, trolley and washer](bakeoff/codex/production/road30.png) | [Day](bakeoff/codex/production/road30_street.jpg) | [Night](bakeoff/codex/production/road30_dusk.jpg) | [Closer](bakeoff/codex/production/road30_street_near.jpg) |
 | 21–27 | [Glass, takeaway and metal](bakeoff/codex/production/batch27_studio.png) | [Day](bakeoff/codex/production/batch27_street.jpg) | [Night](bakeoff/codex/production/batch27_dusk.jpg) | [Closer](bakeoff/codex/production/batch27_street_near.jpg) |
 | 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
 | 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
@@ -63,9 +64,11 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 ## Large junk
 
-**Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and custom distance levels. The last seven counts are High, Medium and Low near, then Ultra, High, Medium and Low far. The three counts before those are for High, Medium and Low landmarks. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across its nine levels. Use distinct asset keys to avoid replacing old save IDs.
+**Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and custom distance levels. The last seven counts are High, Medium and Low near, then Ultra, High, Medium and Low far. The three counts before those are for High, Medium and Low landmarks. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across all its levels. Use distinct asset keys to avoid replacing old save IDs.
 
 **Review views** — Game uses the actual High field mesh and material, 7.25 m camera distance, −0.27 rad pitch and 62° vertical field of view on the existing Poly Haven Worn Asphalt test surface (CC0). Detail and Back are close views of the full mesh. I checked the distance levels, including the Low far mesh at 30 m. Art and textures are original procedural work for Greenfall. The staging surface is excluded from the models.
+
+**Verdance crossing, slots 28–30** — I staged the three models next to Lumi in fresh Low sessions on `23c930055`. The day and night views show the Low field meshes. Compare [High field](bakeoff/codex/production/road30_high.jpg), [High landmark by day](bakeoff/codex/production/road30_landmark.jpg) and [High landmark at night](bakeoff/codex/production/road30_landmark_night.jpg) in the same lighting. The closer view uses the High landmark meshes with a narrower field of view. Use a separate model key for each large prop. `SphereJunkView` enables near shadows at group creation for volume ≥ 1.2. With small-litter settings the wheels lose their shadows and appear to float. These are placement tests. The lead controls spawns.
 
 **Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
 
