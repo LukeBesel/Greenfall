@@ -85,11 +85,45 @@ var _pile_run: int = 0
 var _scoop_step: int = 0  # the combo step of the scoop's last ladder call
 
 
+## What make_early() built, until _ready() takes it.
+static var _early: Dictionary = {}
+
+
+## The synthesised sounds (over a second of maths, ten on a slow laptop), made on a worker by
+## autoload/FirstPicture.gd while the window shows its first picture. No autoload exists then:
+## nothing here may ask one. Without this call _ready() makes the same sounds itself.
+static func make_early() -> void:
+	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
+	var rng: RandomNumberGenerator = a.get("_rng")
+	rng.seed = 1234
+	a.call("_generate_all")
+	# The recorded effects too: held here, _load_recorded() finds them in memory.
+	var files: Array = []
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
+	for takes: Array in (data["sounds"] as Dictionary).values():
+		for file: String in takes:
+			if ResourceLoader.exists("res://audio/sfx/" + file):
+				files.append(load("res://audio/sfx/" + file))
+	_early = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set(), "files": files}
+	a.free()
+
+
+static func _music_set() -> Dictionary:
+	var out: Dictionary = MusicSynth.build_all()
+	out.merge(PlanetSynth.build("groove", out))  # [sound] Verdance's upbeat tracks
+	return out
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_rng.seed = 1234
 	_setup_buses()
-	_generate_all()
+	if _early.is_empty():
+		_rng.seed = 1234
+		_generate_all()
+	else:
+		_sounds = _early["sounds"]
+		_loops = _early["loops"]
+		_rng.state = _early["rng"]
 	_load_recorded()
 	for i: int in 24:
 		var p := AudioStreamPlayer.new()
@@ -103,8 +137,10 @@ func _ready() -> void:
 		add_child(p)
 		_pile_players.append(p)
 	EventBus.junk_scooped.connect(_on_junk_scooped)
-	var music_samples: Dictionary = MusicSynth.build_all()
-	music_samples.merge(PlanetSynth.build("groove", music_samples))  # [sound] Verdance's upbeat tracks
+	var music_samples: Dictionary = _early.get("music", {})
+	if music_samples.is_empty():
+		music_samples = _music_set()
+	_early = {}
 	_music_samples = music_samples
 	_music_voices = MusicVoices.new()
 	_music_voices.name = "MusicVoices"

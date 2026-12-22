@@ -1,0 +1,68 @@
+extends GutTest
+## autoload/FirstPicture.gd: the picture before the scripts, the sounds made beside them, and the
+## way out once everything is saved.
+
+const FirstPicture := preload("res://autoload/FirstPicture.gd")
+const PATH := "res://autoload/FirstPicture.gd"
+
+
+func test_it_is_the_first_autoload_and_names_nothing_of_the_game() -> void:
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load("res://project.godot"), OK)
+	assert_eq(cfg.get_section_keys("autoload")[0], "FirstPicture", "first in the list: first in, last out")
+	assert_eq(FirstPicture._autoloads().size(), cfg.get_section_keys("autoload").size() - 1)
+	# One class name here would compile the game before the picture: the blank window again.
+	var code := ""
+	for line: String in FileAccess.get_file_as_string(PATH).split("\n"):
+		code += line.get_slice("#", 0) + "\n"
+	var strings := RegEx.create_from_string("\"[^\"]*\"")
+	code = strings.sub(code, "", true)
+	var words := {}
+	for m: RegExMatch in RegEx.create_from_string("[A-Za-z_][A-Za-z0-9_]*").search_all(code):
+		words[m.get_string()] = true
+	for c: Dictionary in ProjectSettings.get_global_class_list():
+		assert_false(words.has(str(c["class"])), "names the class %s" % c["class"])
+	for key: String in cfg.get_section_keys("autoload"):
+		assert_false(words.has(key), "names the autoload %s" % key)
+
+
+func test_only_a_players_window_stops_at_once() -> void:
+	var none := PackedStringArray()
+	assert_true(FirstPicture.quick_exit("windows", none, none))
+	assert_true(FirstPicture.quick_exit("macOS", none, none))
+	assert_false(FirstPicture.quick_exit("headless", none, none), "tests and walks report their exit code")
+	assert_false(FirstPicture.quick_exit("windows", PackedStringArray(["-s", "x.gd"]), none))
+	assert_false(FirstPicture.quick_exit("windows", none, PackedStringArray(["--fresh"])))
+	assert_true(FirstPicture.quick_exit("windows", none, PackedStringArray(["--quick-exit"])))
+
+
+func test_sounds_made_early_are_the_same_sounds() -> void:
+	var script := load("res://autoload/Audio.gd") as GDScript
+	script.call("make_early")
+	var early: Dictionary = script.get("_early")
+	var own: Node = script.new()
+	(own.get("_rng") as RandomNumberGenerator).seed = 1234
+	own.call("_generate_all")
+	assert_eq(early["rng"], (own.get("_rng") as RandomNumberGenerator).state, "later draws go on from the same place")
+	var sounds: Dictionary = own.get("_sounds")
+	assert_eq((early["sounds"] as Dictionary).keys(), sounds.keys())
+	for id: String in sounds:
+		var a: Array = early["sounds"][id]
+		var b: Array = sounds[id]
+		assert_eq(a.size(), b.size(), id)
+		for i: int in mini(a.size(), b.size()):
+			if (a[i] as AudioStreamWAV).data != (b[i] as AudioStreamWAV).data:
+				fail_test("%s take %d differs" % [id, i])
+	assert_eq((early["loops"] as Dictionary).keys(), (own.get("_loops") as Dictionary).keys())
+	assert_true((early["music"] as Dictionary).has("piano"))
+	assert_gt((early["files"] as Array).size(), 100, "the recorded effects are read there as well")
+	own.free()
+	script.set("_early", {})
+
+
+func test_a_language_is_read_when_it_is_chosen() -> void:
+	var have := TranslationServer.get_loaded_locales()
+	for e: Array in Settings.LANGUAGES:
+		if e[0] != "" and e[0] != "en":
+			assert_true(have.has(e[0]), "headless runs have %s" % e[0])
+	assert_false(FileAccess.get_file_as_string("res://project.godot").contains("locale/translations="), "every language at every start")

@@ -518,9 +518,24 @@ static func system_locale_for(os_locale: String) -> String:
 	return "en"
 
 
+## The language files are 1 MB each. The project's own translation list read all of them before the
+## first picture, on every start; now only the one in use is read (autoload/FirstPicture.gd has it
+## ready). Tests and tools (headless) switch languages freely: they get every file.
+func _load_translation(locale: String) -> void:
+	var want: Array = [locale]
+	if DisplayServer.get_name() == "headless":
+		want = LANGUAGES.map(func(e: Array) -> String: return e[0])
+	var have := TranslationServer.get_loaded_locales()
+	for l: String in want:
+		var path := "res://locale/%s.po" % l
+		if l != "" and not have.has(l) and ResourceLoader.exists(path):
+			TranslationServer.add_translation(load(path) as Translation)
+
+
 ## [l10n] Applies the language to TranslationServer. Controls showing a plain msgid update at once;
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
+	_load_translation(resolved_locale())
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 

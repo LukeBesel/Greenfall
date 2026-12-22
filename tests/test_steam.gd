@@ -30,6 +30,8 @@ class FakeSteam:
 	func storeStats() -> bool:
 		stored += 1
 		return true
+	var shut := false
+	func steamShutdown() -> void: shut = true
 	func isCloudEnabledForAccount() -> bool: return cloud_on
 	func isCloudEnabledForApp() -> bool: return cloud_on
 	func fileWrite(n: String, data: PackedByteArray, _size: int = 0) -> bool:
@@ -103,6 +105,18 @@ func test_achievement_unlock_is_mirrored_and_stored() -> void:
 	assert_true(_fake.achievements.has("FIRST_SCOOP"))
 	SteamService.store_now()
 	assert_gt(_fake.stored, 0)
+
+
+func test_the_last_stats_go_out_before_steam_is_closed() -> void:
+	SteamService.attach(_fake, false)
+	SteamService.store_now()
+	var before: int = _fake.stored
+	SteamService.push_stats()
+	SteamService.close_down()
+	assert_eq(_fake.stored, before + 1, "stats queued by the last save")
+	assert_true(_fake.shut)
+	assert_false(SteamService.active)
+	SteamService.close_down()  # twice does no harm
 
 
 func test_existing_unlocks_sync_on_load() -> void:
