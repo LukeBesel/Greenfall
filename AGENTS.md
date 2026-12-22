@@ -1,3 +1,22 @@
+# READ FIRST: the three-AI team (22 Dec 2026, Lucas's newest brief)
+
+This section wins over anything older below or in other docs where they conflict.
+
+**The main branch is `lead`.** Wherever a brief says "merge the main branch", run `git merge lead`. Do NOT use the branch called `main`: on GitHub it is only a README, and pushing to `main` or to any `claude/**` branch builds and replaces the public `latest` release. Nobody pushes there.
+
+| Who | Branch / folder | Owns (only they edit these) |
+|---|---|---|
+| Lead (Claude) | `lead`, `Greenfall/game` | Scripts, scenes, UI, lighting, shaders, project settings, AGENTS.md, docs/TASKS.md, docs/ART_REQUESTS.md, docs/QA_REQUESTS.md, assets/claude/, docs/bakeoff/claude/, all merging |
+| Codex (art) | `art`, `Greenfall/art` | assets/ (except assets/claude/) for models, textures and materials, docs/bakeoff/codex/, docs/ART_LOG.md |
+| Second Claude (QA) | `qa`, `Greenfall/qa` | tests/, balance and economy data (list in docs/QA_REQUESTS.md), docs/QA_LOG.md, docs/PACING.md, bug fixes under about 30 lines |
+
+- Each branch pushes to `team/<name>` on GitHub (already configured, because old `art/...` and `qa/...` branches block the short names). Plain `git push` does the right thing. Only the lead merges into `lead`. No force pushes, no deleted branches.
+- Read another branch without switching: `git show art:docs/ART_LOG.md`.
+- Godot 4.7.2 on this Mac: `/Users/lucasbesel/Documents/Codex/2026-11-24/sql-work-on-my-godot-game/work/toolchain/Godot.app/Contents/MacOS/Godot`. Blender 5.3.1: `/Applications/Blender.app/Contents/MacOS/Blender`. Run `Godot --headless --path . --import` once in a new worktree.
+- Existing models live in `art/`. New art goes in `assets/`; the lead wires it into the game.
+- The player's robot is **Lumi** and his companion is **Juno** (`glim` in code). In this repo "Patch" is one of Lumi's colour looks, not a separate character. Where a brief says Patch the main robot, read Lumi.
+- Standing choices from Lucas: no digging mechanic, no gold rings, no timed salvage surges, calm effects, realistic materials, nothing that resembles a known character.
+
 # Greenfall
 
 **Game-wide rule for every contributor.** Treat each [playthrough example](docs/ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](docs/HANDOFF.md#how-to-verify-a-shared-fix).

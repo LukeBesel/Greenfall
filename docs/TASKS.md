@@ -1,3 +1,22 @@
+# Lead board (22 Dec 2026)
+
+**NEEDS FROM LUCAS:** nothing right now.
+
+**In progress:** Lumi and Juno face-off, Claude's side (docs/ART_REQUESTS.md section 1).
+
+**Exact next step:** finish docs/bakeoff/claude/, show Lucas, then audit the game from a new save and start the trash piles.
+
+**Queue**
+1. Claude's Lumi and Juno: models, hero, turnaround and play-camera renders. Then the shared Godot scene for both sides, then docs/bakeoff/COMPARE.png when Codex is done.
+2. Full audit from a new save with screenshots. Rank the gaps here by how much a player would notice.
+3. Trash piles (brief C2): one excellent pile first, before and after from the play camera, then six types in three sizes.
+4. Review the Opus fix patch (branch opus/X015-6762a034, all_ready v2, about 143 fixes, two reported to break things) and the 17 check fixes on claude/kind-wright-rhxixd. Merge what passes the tests.
+5. Planting and watering as bot jobs beside cleaning.
+
+**Base:** `lead` starts at 6762a0349 (codex/night-skies-659d3015, 16 Dec), which contains all of codex/planet-one. Tag: `before-big-push`. Not contained: game/chatgpt-fold (310 commits) and its open pull requests.
+
+---
+
 # Greenfall · current work
 
 **Current objective.** Follow the [full game completion plan](FINISH_GAME.md) for all five existing worlds, with Verdance first. Realistic materials, believable companion anatomy and clear controls apply throughout.
