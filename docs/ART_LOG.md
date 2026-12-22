@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Submit the wire shopping trolley, then check the five-piece scale view before the washer.
+**Next step** — Check the five-piece scale view and submit the front-loading washer in slot 30. Recount reviews before adding more.
 
 ## Production art
 
@@ -70,6 +70,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|---|
 | Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. Low closes the broken windows. | READY FOR REVIEW |
+| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 2870 / 700 / 500 / 320 / 236 / 180 / 116 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The basket stays open. Wires thin out and the wheel forks become wedges at distance. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
 
