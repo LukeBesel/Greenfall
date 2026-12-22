@@ -1,0 +1,463 @@
+{
+  "purpose": "Test only. Zero-based vertex indices on the fitted Godot 4.7.2 ArrayMesh for each distance band at unit scale. Recompute for other orientations or a new vertex order.",
+  "art": "6b2a98371",
+  "samples": {
+    "food_01": {
+      "file": "assets/litter/food_01.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 312,
+            "indices": [
+              137,
+              142,
+              145,
+              139,
+              141,
+              144,
+              140,
+              143
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              137,
+              144,
+              145,
+              139
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 480,
+            "indices": [
+              137,
+              457,
+              458,
+              451,
+              141,
+              452,
+              142,
+              145,
+              143,
+              140,
+              144,
+              139
+            ]
+          },
+          "far": {
+            "triangles": 176,
+            "indices": [
+              137,
+              142,
+              145,
+              139,
+              141,
+              144,
+              140,
+              143
+            ]
+          }
+        }
+      },
+      "sha256": "57ab8a5a1fb6129743ecb69f912fcc1452f2ad0cb3b578cfc16479f952a0d3c4"
+    },
+    "food_02": {
+      "file": "assets/litter/food_02.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 300,
+            "indices": [
+              386,
+              397,
+              391,
+              57,
+              395,
+              387,
+              127,
+              58,
+              125,
+              128,
+              60,
+              59
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              212,
+              59,
+              125,
+              57,
+              60,
+              396
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              212,
+              397,
+              391,
+              392,
+              395,
+              60,
+              387,
+              215,
+              58,
+              386,
+              125,
+              128
+            ]
+          },
+          "far": {
+            "triangles": 164,
+            "indices": [
+              212,
+              128,
+              125,
+              57,
+              60,
+              59,
+              127,
+              58,
+              396
+            ]
+          }
+        }
+      },
+      "sha256": "63b39f247601cb7443489c13826986c1fb4e594c795fcc1cfac12cad253b68bf"
+    },
+    "food_03": {
+      "file": "assets/litter/food_03.res",
+      "pose": "side",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 318,
+            "indices": [
+              21,
+              128,
+              547,
+              107,
+              472,
+              238
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              21,
+              128
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 464,
+            "indices": [
+              21,
+              128,
+              547,
+              437,
+              107,
+              544,
+              8,
+              419,
+              472,
+              421,
+              238
+            ]
+          },
+          "far": {
+            "triangles": 176,
+            "indices": [
+              21,
+              128,
+              72,
+              472,
+              238
+            ]
+          }
+        }
+      },
+      "sha256": "020989c0fe70720a6a14cce20a91db794d6161da27859f64f365bd932ca44028"
+    },
+    "glass_03": {
+      "file": "assets/litter/glass_03.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 316,
+            "indices": [
+              173,
+              43,
+              59,
+              48,
+              167,
+              455,
+              303,
+              195,
+              122,
+              441,
+              153,
+              46
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              445,
+              153,
+              356,
+              48,
+              218,
+              152,
+              46,
+              31,
+              43,
+              0,
+              435
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 500,
+            "indices": [
+              173,
+              43,
+              59,
+              48,
+              167,
+              2,
+              303,
+              195,
+              122,
+              218,
+              153,
+              441
+            ]
+          },
+          "far": {
+            "triangles": 180,
+            "indices": [
+              445,
+              284,
+              356,
+              277,
+              152,
+              218,
+              31,
+              283,
+              286,
+              0,
+              122,
+              220
+            ]
+          }
+        }
+      },
+      "sha256": "ca1fdf9fcd197c1d2d174c9b761a021c336a6692bdce3527344b315bd7021d97"
+    },
+    "scrap_01": {
+      "file": "assets/litter/scrap_01.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 276,
+            "indices": [
+              262,
+              141,
+              440,
+              476,
+              163,
+              484,
+              242,
+              55,
+              241,
+              236
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              262,
+              141,
+              476,
+              163,
+              242,
+              46
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 404,
+            "indices": [
+              262,
+              141,
+              440,
+              476,
+              163,
+              484,
+              242,
+              55,
+              241,
+              236
+            ]
+          },
+          "far": {
+            "triangles": 180,
+            "indices": [
+              262,
+              141,
+              476,
+              163,
+              484,
+              46,
+              242,
+              55,
+              241,
+              236
+            ]
+          }
+        }
+      },
+      "sha256": "fc8c48938edbac9fdeaaaefe9bcb390553be70defc9b5cde302258e0fd3bd58d"
+    },
+    "scrap_02": {
+      "file": "assets/litter/scrap_02.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 300,
+            "indices": [
+              235,
+              284,
+              344,
+              234,
+              2,
+              286,
+              46,
+              423
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              247,
+              284,
+              343
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 492,
+            "indices": [
+              235,
+              284,
+              643,
+              234,
+              2,
+              286,
+              46,
+              423,
+              344,
+              646,
+              425
+            ]
+          },
+          "far": {
+            "triangles": 176,
+            "indices": [
+              235,
+              284,
+              566,
+              234,
+              46,
+              423
+            ]
+          }
+        }
+      },
+      "sha256": "fa7670868cec59fc2bf9c41f1586d91f599e38ed8b3585fb40f68d291004e01e"
+    },
+    "scrap_03": {
+      "file": "assets/litter/scrap_03.res",
+      "pose": "base",
+      "quality": {
+        "Low": {
+          "near": {
+            "triangles": 288,
+            "indices": [
+              54,
+              326,
+              118,
+              235,
+              93,
+              18,
+              0,
+              82,
+              367,
+              231
+            ]
+          },
+          "far": {
+            "triangles": 80,
+            "indices": [
+              367,
+              23,
+              118,
+              93,
+              18,
+              375
+            ]
+          }
+        },
+        "High": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              54,
+              326,
+              118,
+              235,
+              93,
+              18,
+              0,
+              82,
+              15,
+              230,
+              231
+            ]
+          },
+          "far": {
+            "triangles": 152,
+            "indices": [
+              54,
+              231,
+              118,
+              226,
+              93,
+              236,
+              215
+            ]
+          }
+        }
+      },
+      "sha256": "95d969309ac3bb7daf85086e8ae53659e32aeda19b14328f54f91fd8d3252a5a"
+    }
+  }
+}

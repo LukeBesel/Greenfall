@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the tin, exhaust and coil on terrain edges in Godot and record the results for the lead. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Refine the washer drum and door at the Low, Medium and High field budgets. Check each at 7.25 m and on its side. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -112,7 +112,15 @@ Left shows the usual field lift. Right shows the same poses aligned to the rende
 
 In a separate check I placed each Low near mesh at the centres of 5,316 dry triangles across 24 chunks, at unit scale with a fixed heading per piece. The height query differed from the visible surface by −47 to +48 mm. Across 37,212 trials, 103 pieces floated by over 5 mm. Terrain covered the whole cap on 1,851 jars and the entire inside floor on 3,065 clamshells and 3,460 foil trays. Applying the small street overlaps to the height query alone left 9,116 pieces floating by over 5 mm.
 
-For small loose items inside one triangle, try rotating the local up axis onto its normal and seating the lowest drawn point against that plane. I used the overlaps below after the 12 mm shader sink. All 18 staged contacts landed within 0.45 mm of target. Pieces crossing triangle boundaries, coarser terrain and live spawning still need checks. These are placement trials only.
+For small loose items inside one triangle, try rotating the local up axis onto its normal and seating the lowest drawn point against that plane. I used the overlaps below after the 12 mm shader sink. All 18 staged contacts landed within 0.45 mm of target. The next test covers pieces on triangle boundaries. Coarser terrain and live spawning still need checks.
+
+**Where terrain triangles meet** — [7.25 m](bakeoff/codex/production/contact27_game.png) · [5.9 m](bakeoff/codex/production/contact27_walk.png) · [Close](bakeoff/codex/production/contact27_edge.png) · [Contact points used for this test](bakeoff/codex/production/contact27_support.json)
+
+Each row shows the same pose with the current height query, then fitted to one face, then fitted across the seam. I inspected the tin, exhaust and coil on Low in Godot. The exhaust sank 40.9 mm at a junction of six triangles. Using one face reduced that to 17.4 mm. Sampling both distance meshes across the junction reduced it to 4.0 mm and exposed the inlet bend.
+
+I tested the seven fitted pickups below at 120 shared edge midpoints and 120 corners on Verdance seed 4471, with four headings on Low and High. These 13,440 near/far pairs include deliberately steep cases. The current fit left 18 floating draws. The joint fit left none. Across 95% of samples the error against target depth was at most 0.38 mm near and 0.62 mm far. This measures contact for the whole item, including shapes with detached chips. I did not measure runtime cost.
+
+For a static pickup, try the mean normal of the incident faces. Use up to twelve lower vertices per band, including the lowest point and points supporting different tilt directions. Measure their clearance over the actual triangle below each point after the 12 mm shader sink. Use one height adjustment for both meshes to seat the near one at its trial overlap and keep at least 0.5 mm of the far one below the surface. The linked indices document the tested meshes only.
 
 **Ground contact, slots 21–27** — [Regular camera](bakeoff/codex/production/fitted27_base.jpg) · [Shallower placement](bakeoff/codex/production/fitted27_thin.jpg) · [Close before](bakeoff/codex/production/fitted27_base_near.jpg) · [Close after](bakeoff/codex/production/fitted27_thin_near.jpg) · [Other side](bakeoff/codex/production/fitted27_reverse.jpg)
 
