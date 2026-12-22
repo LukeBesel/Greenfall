@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the porthole seal, trolley grips and seat backs on the Verdance crossing. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the washer seal in bright light and on its side. Then compare the trolley grips on the Verdance crossing. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -72,7 +72,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
-The revised Low models use 320 triangles each. The car keeps its broken side windows open and has a steel support behind the exposed brake. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The landmark and full-detail models are unchanged.
+The revised Low models use 320 triangles each. The car keeps its broken side windows open, two tapered front seat backs and a steel support behind the exposed brake. [Medium](bakeoff/codex/production/car_med.jpg) also keeps the dashboard and door frame. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The landmark and full-detail models are unchanged.
 
 **Moving camera** — [Near](bakeoff/codex/production/motion30_close.png) · [Distance change](bakeoff/codex/production/motion30_switch.png)
 
