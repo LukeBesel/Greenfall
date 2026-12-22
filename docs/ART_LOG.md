@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check how the three large props sit in a shrinking landfill pile. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the revised Low car, trolley and washer on Verdance by day and night. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -103,6 +103,20 @@ I checked the three rotations below with the Low near and far meshes on the lead
 **Distance and pickup** — I checked the second set in Forward+ and Compatibility on software GPUs. The [Forward+ sheet](bakeoff/codex/production/batch20_forward.jpg) shows the source, then the Low, Medium and High near meshes, followed by the four far meshes from Low to Ultra, read left to right by row.
 
 The full twenty passed the same 8,400-instance sphere test described below across all four quality presets. All 5,520 sampled transforms matched. The loose and pile checks covered 160 combinations of piece, quality and band. All retained the color, normal and packed maps. Each preset kept 7,200 visible pieces after removing 1,200 and streaming out and back. These are correctness checks, with no frame-rate claim.
+
+## Landfill review for the lead · slots 1–30
+
+**The pile is open on the side facing the camera.** In `planet/orbit/trash_pile_view.gd` on `23c930055`, the triangles in `_core_mesh()` face inward. Mean local normal Y was −0.671 with back-face culling. The middle row of [Landfill A](bakeoff/codex/production/pile30.jpg) reverses the winding and normals alone. This closes the hole even at 15% remaining. For the runtime fix, reverse the triangle winding before generating normals. The lead owns that change.
+
+**Placement is a separate issue.** I used the game's High pile renderer with a temporary mix of the 30 models, including large props. These are visual fillers on level ground. The counts omit the core and collectible pieces. Compare [Landfill B](bakeoff/codex/production/pile30b.jpg), [Landfill C](bakeoff/codex/production/pile30c.jpg), [A at 11.6 m](bakeoff/codex/production/pile30_wide.jpg) and [A from behind and at 30 m](bakeoff/codex/production/pile30_side.jpg). I checked all three heaps at the 7.25 m camera and verified each emptied completely. The staged examples use the same pieces, scales, removal order and core dimensions.
+
+| Pile remaining | Filler pieces | Without support in game placement | More than 35 mm underground | Without support in staged placement |
+|---|---:|---:|---:|---:|
+| 100% | 1,927 | 834 | 72 | 0 |
+| 51% | 1,545 | 265 | 144 | 0 |
+| 15% | 258 | 62 | 96 | 0 |
+
+I checked actual High triangle contacts in Blender, allowing 3 mm at the pavement and including the 12 mm shader drop. A piece counts as supported if it touches the pavement, the core or a connected neighbour. The bottom rows stage the cars lengthwise around the foot, with washers and carts upright on the ground. I spread most of the last pieces over the centre at the start to keep the mound covered as it shrinks. I then stacked the other pieces over the surface below. Between stages, surviving pieces only move down. The offline test measures contact at three points in time. It does not establish physical stability, street clearance or performance. Check the largest footprints against walls before placing them.
 
 ## Placement check for the lead · piles
 
