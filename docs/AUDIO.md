@@ -1,8 +1,26 @@
 # Greenfall audio
 
-Greenfall synthesizes its effects, ambience and procedural score in GDScript. The seven recorded
+Film, engine, machine, button and reward effects are recordings (see below). The scoop's sounds,
+animals, ambience and procedural score are synthesized in GDScript. The seven recorded
 songs under [audio/songs](../audio/songs/README.md) run through the title, opening film and CD
 player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
+
+## Recorded effects
+
+- [data/sound_files.json](../data/sound_files.json) lists the files in [audio/sfx](../audio/sfx/) by
+  the name the game plays. At startup `Audio._load_recorded()` puts them in place of the synthesized
+  sound of the same name. To undo one, delete its line: the synthesized sound comes back (a sound
+  that is only recorded, such as `reentry`, goes silent). `keep_for` holds the tags that still get
+  the synthesized sound: the scoop's whoosh, servo and sparkle, which Lucas likes.
+- To change one, edit its recipe in [tools/build_sounds.py](../tools/build_sounds.py) and run it with
+  `--only=name`. New files need `--import`, with `compress/mode=0` in the `.import` of a WAV so the
+  tests can read it. Sources and licences: [ASSET_SOURCES.md](ASSET_SOURCES.md).
+- Each replacement was levelled to the loudness of the sound it replaced (loudest 100 ms, A-weighted),
+  so the trims in `data/sound.json` still hold. The film's hits are a few dB louder.
+- Only the film and the ships use `meteor_pass`, `air_out`, `ship_alarm`, `pod_door`, `reentry`, `pod_fall`,
+  `incoming`, `pod_hatch`, `lift_off` and `ark_arrive`. `radio` is Juno's line opening. `zap`, `error` and
+  `upgrade` were played by the game before but had no sound.
+- Measured in the cloud, not heard. Lucas judges by ear.
 
 ## Where sounds play
 

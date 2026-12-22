@@ -92,6 +92,7 @@ const SHOTS: Array[Array] = [
 ## integrator and the art director asked for it over the frame, on the screens' plate: ui/inst.gd.)
 const TITLE_AT: float = 37.4
 const FADE_AT: float = 41.8
+const ARK_SOUND_AT: float = 12.0  ## the ark's engines come in just before the wide shot of it
 const TOTAL: float = 45.0
 
 ## [ending] The parts of the onward cut: [id, seconds, only at Landing Yard].
@@ -631,6 +632,8 @@ func _process(delta: float) -> void:
 	if _restored:
 		return
 	_t += delta
+	if not onward and _t >= ARK_SOUND_AT and _t - delta < ARK_SOUND_AT:
+		Audio.film_cue("ark_arrive", 1.0, -5.0)
 	while _line_i < _lines.size() and _t >= float(_lines[_line_i][0]):
 		_subs().queue_line(tr(str(_lines[_line_i][1])), "wren")
 		_line_i += 1

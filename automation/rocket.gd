@@ -272,9 +272,8 @@ func _launch_step(dt: float) -> void:
 			_dust.emitting = true
 		_shake = 0.6
 		_flash(Color(1.0, 0.95, 0.86), 0.18)
-		Audio.play("thud", 0.5, 0.0)
-		Audio.play("whoosh", 0.5, -2.0)
-		_roar_next = _ig
+		Audio.play("lift_off", 1.0, -3.0)
+		_roar_next = _ig + 2.4
 		Input.start_joy_vibration(0, 0.5, 0.8, 2.0)
 		EventBus.shake_requested.emit(0.45))
 	var tau: float = t - _lo

@@ -209,6 +209,7 @@ func _space() -> void:
 	_c.fade_to(0.0, 1.2)
 	_c.caption(tr("Homecoming"))
 	Audio.film_cue("fanfare", 0.8, -8.0)
+	Audio.film_cue("roar", 0.75, -12.0)
 	var skipped: bool = await _run(SPACE_LINES if full else SPACE_LINES_AWAKE, func(t: float, total: float, _dt: float) -> void:
 		var k: float = clampf(t / (total - 3.0), 0.0, 1.0)
 		rocket.transform = dock_pose(start, dock, k)
@@ -223,7 +224,7 @@ func _space() -> void:
 			_c.caption("")
 		if k >= 1.0 and not rocket.has_meta("docked"):
 			rocket.set_meta("docked", true)
-			Audio.play("clunk", 0.8, -4.0)
+			Audio.play("bay_release", 0.9, -6.0)
 			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5)
 	if skipped:
 		return
