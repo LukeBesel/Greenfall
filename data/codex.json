@@ -8,7 +8,7 @@
     {"id": "landmarks", "name": "Landmarks", "icon": "map"},
     {"id": "relics", "name": "Trail Finds", "icon": "map"},
     {"id": "animals", "name": "Animals", "icon": "leaf"},
-    {"id": "frontiers", "name": "Frontiers", "icon": "map"},
+    {"id": "frontiers", "name": "Frontiers", "icon": "map", "hide": true},
     {"id": "homeward", "name": "Homeward", "icon": "map"},
     {"id": "sightings", "name": "Sightings", "icon": "star"}
   ],

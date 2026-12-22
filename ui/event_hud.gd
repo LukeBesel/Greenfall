@@ -141,6 +141,7 @@ func _build_banner() -> void:
 	_nudge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_nudge.custom_minimum_size.x = BANNER_W
 	_nudge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_nudge.add_theme_stylebox_override("normal", Inst.panel(8))  # bare gold text was lost over the street
 	_nudge.modulate.a = 0.0
 	vb.add_child(_nudge)
 

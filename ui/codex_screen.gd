@@ -31,6 +31,7 @@ const CAT_COLORS: Dictionary = {
 }
 
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []
 var _root: Control
 var _panel: PanelContainer
 var _body: Control
@@ -177,6 +178,8 @@ func _fit_header() -> void:
 func open_screen(tab: String = "") -> void:
 	if tab != "":
 		_tab = tab
+	if not is_open:
+		_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # a message showed through the glass
 	is_open = true
 	Codex.scan(null)
 	if tab == "" and str(GameState.flags.get("codex_lesson", "")) != "":
@@ -200,6 +203,7 @@ func close_screen() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	EventBus.ui_modal_changed.emit(false)
 	Audio.play("click", 0.8, -8.0)
 	if _tween:
@@ -262,7 +266,8 @@ func _build_tab() -> void:
 		"achievements":
 			_summary.text = tr("%d / %d achievements") % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]
 		"codex":
-			_summary.text = tr("%d / %d entries") % [Codex.count(), Codex.total()]
+			var entries := _entry_counts()
+			_summary.text = tr("%d / %d entries") % [entries.x, entries.y]
 		_:
 			_summary.text = ""
 	var first: Control = null
@@ -301,6 +306,32 @@ func _scroll() -> ScrollContainer:
 	return sc
 
 
+## Name tiles share one width: the longest name fits, and each row fills the list. (They were a fixed
+## width and cut long names, "Employee of the Mont".) Names past TILE_MAX take a second line.
+const TILE_MAX: float = 300.0
+
+
+static func _fit_tiles(flow: HFlowContainer, base: float) -> void:
+	var need: float = base
+	for b: Node in flow.get_children():
+		var tile := b as Button
+		tile.clip_text = false
+		var font := tile.get_theme_font("font")
+		var fs := tile.get_theme_font_size("font_size")
+		var w := ceilf(font.get_string_size(tile.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) + tile.get_theme_stylebox("normal").get_minimum_size().x + 4.0
+		need = maxf(need, minf(w, TILE_MAX))
+		if w > TILE_MAX:
+			tile.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var place := func() -> void:
+		var per_row := maxi(1, floori((flow.size.x + 8.0) / (need + 8.0)))
+		var width := maxf(need, floorf((flow.size.x - 8.0 * (per_row - 1)) / per_row))
+		for b: Node in flow.get_children():
+			if (b as Button).custom_minimum_size.x != width:
+				(b as Button).custom_minimum_size.x = width
+	flow.resized.connect(place)
+	place.call()
+
+
 static func _glass(radius: int = 12, pad: int = 12) -> StyleBoxFlat:
 	return UITheme.box(Color(0.04, 0.045, 0.055, 0.85), Color(1, 1, 1, 0.07), 1, radius, pad)
 
@@ -322,7 +353,7 @@ func _build_codex() -> Control:
 	var chosen: Dictionary = {}
 	var pending := str(GameState.flags.get("codex_lesson", ""))
 	var wanted := pending if pending != "" else _last_entry
-	for cat: Dictionary in Codex.categories():
+	for cat: Dictionary in _listed_categories():
 		var cid: String = str(cat["id"])
 		var col: Color = CAT_COLORS.get(cid, UITheme.GOLD)
 		var head := HBoxContainer.new()
@@ -343,6 +374,7 @@ func _build_codex() -> Control:
 			if first == null or (e["key"] == wanted and Codex.is_unlocked(wanted)):
 				first = b
 				chosen = e
+		_fit_tiles(flow, 150.0)
 	# Detail pane.
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", _glass(14, 20))
@@ -372,6 +404,19 @@ func _build_codex() -> Control:
 		if pending != "":
 			GameState.flags["codex_lesson"] = ""
 	return first
+
+
+## Pages nothing in the game unlocks (data/codex.json "hide") are left out, unless a save holds one.
+static func _listed_categories() -> Array:
+	return Codex.categories().filter(func(c: Dictionary) -> bool: return not bool(c.get("hide", false)) or Codex.count(str(c["id"])) > 0)
+
+
+## Found and listed entries.
+static func _entry_counts() -> Vector2i:
+	var out := Vector2i.ZERO
+	for c: Dictionary in _listed_categories():
+		out += Vector2i(Codex.count(str(c["id"])), Codex.total(str(c["id"])))
+	return out
 
 
 func _entry_button(e: Dictionary, col: Color) -> Button:
@@ -480,6 +525,7 @@ func _build_curiosities() -> Control:
 			flow.add_child(b)
 			if first == null:
 				first = b
+		_fit_tiles(flow, 168.0)
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", _glass(14, 20))
 	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -617,6 +663,7 @@ func _build_collection() -> Control:
 				first = b
 			if pick.is_empty() and got:
 				pick = t
+		_fit_tiles(flow, 168.0)
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", _glass(14, 20))
 	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -929,13 +976,14 @@ func _build_stats() -> Control:
 		[UITheme.CREAM, tr("Bales by robots"), _int(st.get("robot_bales", 0))],
 		[UITheme.GOLD, tr("Parts found"), _int(st.get("parts_found", 0))],
 	])
+	var entries := _entry_counts()
 	_stat_card(grid, tr("Exploring"), "", [
 		[UITheme.CREAM, tr("Distance rolled"), _dist(float(st.get("distance_m", 0.0)))],
 		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
-		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [Codex.count(), Codex.total()]],
+		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],
 	])
-	var projects := Research.shown_counts()
+	var projects := BenchLists.study_counts()
 	_stat_card(grid, tr("Progress"), "", [
 		[UITheme.GOLD, tr("Upgrades bought"), _int(st.get("upgrades_bought", 0))],
 		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],

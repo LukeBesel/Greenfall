@@ -1394,6 +1394,8 @@ func test_a_later_world_can_also_need_the_trip_while_verdance_is_below_its_limit
 
 
 func test_research_row_keeps_the_planet_target_and_the_local_prerequisite() -> void:
+	var study := Research.def("dune_charts")
+	study["study_only"] = false  # the lists leave studies without an effect out; its row still shows the rule
 	for id: String in ["field_notebook", "conveyor", "auto_baler", "recycler", "haul_routes"]:
 		Research.grant(id)
 	Homeward.state().drive = 5
@@ -1416,6 +1418,8 @@ func test_research_row_keeps_the_planet_target_and_the_local_prerequisite() -> v
 	assert_false(Research.can_start("dune_charts"))
 	Research.grant("rocket_cargo")
 	assert_eq(BenchLists.research().filter(find)[0].state, "short", "cost still applies")
+	study["study_only"] = true
+	assert_eq(BenchLists.research().filter(find), [])
 
 
 func test_verdance_return_follows_legacy_unlock_order_and_never_promises_blocked_land() -> void:

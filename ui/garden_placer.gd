@@ -67,31 +67,28 @@ func _build_ui() -> void:
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
 	var top := PanelContainer.new()
-	top.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM, UITheme.RUST, 1, 6, 12))
+	top.add_theme_stylebox_override("panel", Inst.panel(12))
 	top.position = Vector2(24, 22)
 	_root.add_child(top)
 	_title = UITheme.label("", 15, UITheme.GREEN)
 	top.add_child(_title)
-	var bottom := PanelContainer.new()
-	bottom.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM, UITheme.RUST, 1, 6, 14))
-	bottom.anchor_left = 0.5
-	bottom.anchor_right = 0.5
-	bottom.anchor_top = 1.0
-	bottom.anchor_bottom = 1.0
-	bottom.offset_left = -330
-	bottom.offset_right = 330
-	bottom.offset_top = -150
-	bottom.offset_bottom = -22
-	_root.add_child(bottom)
+	# Under the title: at the bottom it lay over Lumi and the subtitles, and a taller text ran off
+	# the screen.
+	var info := PanelContainer.new()
+	info.add_theme_stylebox_override("panel", Inst.panel(14))
+	info.position = Vector2(24, 80)
+	info.custom_minimum_size.x = 400
+	_root.add_child(info)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
-	bottom.add_child(vb)
+	info.add_child(vb)
 	_name = UITheme.label("", 20, UITheme.CREAM)
 	vb.add_child(_name)
 	_info = UITheme.label("", 13, UITheme.MUTED)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_info)
 	_reason = UITheme.label("", 13, UITheme.GOLD)
+	_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_reason)
 	_hint = UITheme.label("", 12, UITheme.MUTED)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

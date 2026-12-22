@@ -429,22 +429,28 @@ func open_survey() -> void:
 	Audio.play("focus", 1.32, -11.0, 0.0)
 
 
-static func remaining_text(counts: Vector2i) -> String:
+## Clean share and hexes, in the words of the survey map: "0.4% clean  ·  3 of 743 hexes".
+static func clean_text(counts: Vector2i) -> String:
 	if counts.y <= 0:
 		return ""
-	var left := clampi(counts.y - counts.x, 0, counts.y)
-	var pct := float(left) * 100.0 / counts.y
-	var label := "%.1f" % pct
-	if left == counts.y:
-		label = "100"
-	elif pct > 99.9:
-		label = ">99.9"
-	elif left > 0 and pct < 0.1:
-		label = "<0.1"
-	var digits := str(left)
-	for pos in range(digits.length() - 3, 0, -3):
-		digits = digits.insert(pos, " ")
-	return TranslationServer.translate_plural("%s hex left  ·  %s%%", "%s hexes left  ·  %s%%", left) % [digits, label]
+	return _clean_line(float(counts.x) / counts.y, counts.x, counts.y)
+
+
+static func _clean_line(share: float, done: int, of: int) -> String:
+	return TranslationServer.translate("%s%% clean") % HUD.fmt_area_pct(share) + "  ·  " \
+		+ TranslationServer.translate("%s of %s hexes") % [GlobeView._num(done), GlobeView._num(of)]
+
+
+## The planet's lines: [heading, text]. Until its goal (Homeward.leave_pct on the base areas, the
+## HUD's %) is met, the hexes count toward that goal, not toward every hex on the globe.
+static func planet_lines(name: String, counts: Vector2i, goal: float, met: bool) -> Array[String]:
+	if counts.y <= 0:
+		return []
+	if goal <= 0.0 or met:
+		return [name, clean_text(counts)]
+	var need := ceili(goal * counts.y - 1e-9)
+	return [TranslationServer.translate("%s · Goal %d%% clean") % [name, roundi(goal * 100.0)],
+		_clean_line(float(counts.x) / counts.y, mini(counts.x, need), need)]
 
 
 func _draw() -> void:
@@ -601,15 +607,18 @@ func _draw() -> void:
 	if orbit and orbit.globe and orbit.globe.site_manager:
 		var sm := orbit.globe.site_manager
 		if sm.cells and sm.cells.world_counts.y > 0:
-			var planet := Homeward.planet_name(Homeward.current_planet())
-			progress.append({"text": (tr("%s · World") % planet).to_upper(), "col": Color("#65edff"), "size": 14})
-			progress.append({"text": remaining_text(sm.cells.world_counts), "col": UITheme.CREAM, "size": 16})
+			var k := Homeward.current_planet()
+			var goal := Homeward.leave_pct(k) if k >= 0 else 0.0
+			var planet := planet_lines(Homeward.planet_name(k), sm.live_counts(), goal, goal > 0.0 and Homeward.leave_ready(k))
+			if not planet.is_empty():
+				progress.append({"text": planet[0].to_upper(), "col": Color("#65edff"), "size": 14})
+				progress.append({"text": planet[1], "col": UITheme.CREAM, "size": 16})
 			# Anchor local progress to Lumi, independent of where Juno pans.
 			if is_instance_valid(cmd.cam.target):
 				var cell := sm.grid.cell_at(surf.up_at(cmd.cam.target.global_position))
 				var site := sm.region_at(cell, yard)
 				if site >= 0:
-					var local := remaining_text(sm.region_counts(site))
+					var local := clean_text(sm.region_counts(site))
 					if not local.is_empty():
 						progress.append({"text": HubPlan.hub_name(crew.planet_id, site).to_upper(), "col": Color("#65edff"), "size": 14})
 						progress.append({"text": local, "col": UITheme.CREAM, "size": 16})

@@ -286,6 +286,8 @@ var first_card_text: String = ""
 var _waiting_card: CanvasLayer
 var _card_label: Label
 var _card_playing := false
+var _card_layer: CanvasLayer  # the card on screen, and its fade in, wait and fade out
+var _card_tween: Tween
 
 
 ## This card has its own layer. The subtitle bar can look empty while the
@@ -309,10 +311,25 @@ func _show_card(text: String) -> void:
 	_reveal_card()
 
 
+## A scene can start while the card is up: it would lie over the faces in the shot. The card steps
+## out of the way and its reading time stops until the scene is over.
+func _yield_card() -> void:
+	if not is_instance_valid(_card_layer) or _card_tween == null or not _card_tween.is_valid():
+		return
+	var away := Subtitles.scene_up()
+	if _card_layer.visible == not away:
+		return
+	_card_layer.visible = not away
+	if away:
+		_card_tween.pause()
+	else:
+		_card_tween.play()
+
+
 func _reveal_card() -> void:
 	# Let speech already on the bar finish. WREN's next line waits for
 	# the visible card, so never wait for her own queue here.
-	if is_instance_valid(Subtitles.current) and Subtitles.current.is_busy():
+	if Subtitles.scene_up() or (is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()):
 		return
 	var layer := _waiting_card
 	_waiting_card = null
@@ -356,6 +373,8 @@ func _reveal_card() -> void:
 	hb.add_child(lab)
 	root.modulate.a = 0.0
 	var tw: Tween = layer.create_tween()
+	_card_layer = layer
+	_card_tween = tw
 	tw.tween_property(root, "modulate:a", 1.0, 0.3)
 	tw.tween_interval(8.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
@@ -417,6 +436,7 @@ func _show(id: String, hid: int, fresh: bool) -> void:
 
 func _process(delta: float) -> void:
 	_spin += delta
+	_yield_card()
 	# [v11film] Hidden while the opening film plays: the first CD's ray of gold light stood over
 	# the yard in the crash shots, like part of the crash. (A rewatch stops this node: Intro hides
 	# the "film_hide" group itself then.)

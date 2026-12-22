@@ -72,7 +72,7 @@ func _add_card_section(title: String, tab: String) -> void:
 		var d: Dictionary = Economy.upgrade_defs[id]
 		if str(d.get("tab", "patch")) != tab:
 			continue
-		if d.has("chart_levels") and Economy.available_levels(id) == 0:
+		if (d.has("chart_levels") and Economy.available_levels(id) == 0) or Economy.upgrade_hidden(id):
 			continue
 		var rs: String = str(d.get("requires_station", ""))
 		if rs != "" and not Stations.built_in_state(rs):

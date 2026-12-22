@@ -199,7 +199,7 @@ func test_research_for_other_planets_is_not_listed() -> void:
 		_clean("%s | %s" % [Research.def(id).get("name", ""), Research.def(id).get("desc", "")], "research %s" % id, ["telescope"])
 	var rows: Array = BenchLists.research()
 	assert_eq(rows.filter(func(r: Dictionary) -> bool: return str(r["id"]) == "observatory").size(), 0)
-	assert_string_ends_with(BenchLists.research_counter(), "/ %d" % ids.size())
+	assert_string_ends_with(BenchLists.research_counter(), "/ %d" % BenchLists.studies().size())
 	Research.grant("observatory")  # an old save has it
 	assert_eq(Research.shown_done(), 0, "a hidden project is not counted")
 	Research.state().clear()
