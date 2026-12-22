@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check Seedling at the Verdance crossing for slot 41, both with the chute visible and with the lift moving. Follow with Drip, Parts Finder, Multibot and Skimmer.
+**Next step** — Inspect Seedling’s rear chute and bucket lift with the fast crew textures, then hand off slot 41. Follow with Drip, Parts Finder, Multibot and Skimmer.
 
 ## Production art
 
@@ -178,6 +178,8 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 | Haul Bug | [haulbug.glb](../assets/helpers/haulbug.glb) | 9,466 / 9,936 / 10,354 / 14,710 | 660 per variant | [Load test](bakeoff/codex/production/haul40_load.jpg) · [Closer](bakeoff/codex/production/haul40_detail.jpg) · [After dark](bakeoff/codex/production/crew40_dusk.jpg) · [Shared scale 36–40](bakeoff/codex/production/stage40.jpg) | APPROVED |
 
 ¹ Restored, Salvage, Modern, Hover. These are full open-eye assemblies with the existing faces, instanced wheels or pods, arms and lights. They exclude cargo, the ground effect, inactive options and the unused beam. Scoopie stores 8,746 triangles including alternatives and a 12-triangle hull. One unit is one metre, Y up, local forward −Z. The part origins are the live worker sockets. The GLB is a library for the current robot rig. Spawning its scene as a single robot would overlap the alternatives.
+
+**Scoopie shading check** — I corrected the normals and tangents on two small triangles inside the hopper mount. Geometry, UVs and sockets are identical. [Both workers at the crossing](bakeoff/codex/production/crew39_fast.jpg) use the faster import setting. Godot 4.7.2 regenerated the colour and ORM texture paths for S3TC and ETC2.
 
 **Shared crew atlas** — 2,048² [colour](../assets/helpers/crew_color.png), [OpenGL normal](../assets/helpers/crew_normal.png) and [occlusion, roughness, metal](../assets/helpers/crew_orm.png). Greenfall's original workers and live materials, with new geometry and original procedural maps for steel, cast hubs, tread, lacquer, vents and fasteners. Retain the `Forge` material from the file. Keep the usual material-name substitutions for the painted surfaces, glass, rubber, lights and tools. Do not override the entire mesh with one material.
 
