@@ -4,7 +4,7 @@
 
 ## Quayside replacements · slots 51–57
 
-### 51 · Quay shop display · READY FOR REVIEW
+### 51 · Quay shop display · APPROVED 22 Dec
 
 [Model](../assets/buildings/shop_window.glb) · [Street comparison](bakeoff/codex/production/window51_game.jpg) · [Joinery and damage](bakeoff/codex/production/window51_trim.jpg) · [Full and Low](bakeoff/codex/production/window51_low.jpg) · [Distance](bakeoff/codex/production/window51_range.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
 
@@ -16,7 +16,7 @@ I replaced those three draws in a private Verdance test at block (−1, 0), buil
 
 ## Landing yard · slots 46–50
 
-### 50 · Signal tower · READY FOR REVIEW
+### 50 · Signal tower · APPROVED 22 Dec
 
 [Model](../assets/yard/signal.glb) · [Four upgrades](bakeoff/codex/production/signal50_game.jpg) · [Full and Low](bakeoff/codex/production/signal50_low.jpg) · [Cabinet and receivers](bakeoff/codex/production/signal50_detail.jpg) · [Sign comparison](bakeoff/codex/production/signal50_sign.jpg) · [Distance](bakeoff/codex/production/signal50_range.jpg) · [Beacon](bakeoff/codex/production/signal50_dusk.jpg) · [Five machines to scale](bakeoff/codex/production/yard50_scale.jpg) · [Editable sources and sockets](bakeoff/codex/checkpoint/signal/README.md)
 
@@ -28,7 +28,7 @@ I checked a temporary mesh swap on the real Verdance landing pad, including the 
 
 **Handoff after 50** — The lead approved slots 1–47, including all seven helpers, the workbench and the Bot Bay. Slots 48–50 cover the five incinerator upgrades, the recharge pad and this tower. The [source index](bakeoff/codex/checkpoint/README.md) tracks all five machines. Lumi and Juno stay as shipped. The shop and factory have geometry studies in both growth states. Their shared material, fit in the current city and in-game proofs are still open. The next performance pass covers Low meshes for the earlier assets, especially the helpers. The remaining art includes nature stages, other stations, ground surfaces, markings and icons from the models. The lead owns runtime integration.
 
-### 49 · Recharge pad · READY FOR REVIEW
+### 49 · Recharge pad · APPROVED 22 Dec
 
 [Model](../assets/yard/charger.glb) · [Follow camera](bakeoff/codex/production/charger49_game.jpg) · [Service views](bakeoff/codex/production/charger49_detail.jpg) · [Full and Low](bakeoff/codex/production/charger49_low.jpg) · [Low detail](bakeoff/codex/production/charger49_lowdetail.jpg) · [Terrain fit](bakeoff/codex/production/charger49_terrain.jpg) · [Distance comparison](bakeoff/codex/production/charger49_range.jpg) · [Mesh sources and sockets](bakeoff/codex/checkpoint/charger/README.md)
 
@@ -36,7 +36,7 @@ The level 3 charger lives at `Outpost.CHARGER` in `automation/outpost.gd`. This 
 
 I checked the 2 → 3 upgrade at Verdance outpost 0 using a temporary model swap. At all three detail levels the same single post cylinder kept the deck clear. The station retained all ten fitted shapes. The deck and post pulsed between 1.4 and 3.6. The light varied between 0.6 and 1.5. The first rim sank into the uphill approach. The revised skirt and tread meet all 6,105 sampled terrain points across the three stations at all three levels of detail. The terrain comparison shows the original trial on the left. The deck pivot remains at ground level. Some scattered rubbish can still mask the approach. The Low comparison uses the same follow camera, first full on the left and then Low on the right. The distance pair uses full and far at 18.2 m. Khronos validation passed with zero errors or warnings.
 
-### 48 · Chest incinerator · READY FOR REVIEW
+### 48 · Chest incinerator · APPROVED 22 Dec
 
 [Model](../assets/yard/incinerator.glb) · [Five upgrades](bakeoff/codex/production/incinerator48_game.jpg) · [Intake and press](bakeoff/codex/production/incinerator48_intake.jpg) · [Coils and rear access](bakeoff/codex/production/incinerator48_service.jpg) · [Light test](bakeoff/codex/production/incinerator48_pulse.jpg) · [Distance comparison](bakeoff/codex/production/incinerator48_range.jpg) · [Part list, sockets and motion tests](bakeoff/codex/checkpoint/incinerator/README.md)
 
