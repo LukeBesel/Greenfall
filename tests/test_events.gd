@@ -89,6 +89,24 @@ func test_reward_scaling_is_a_spike_not_a_flood() -> void:
 	assert_eq(WorldEvents.scaled_cubes(1.0, 1.0e7, 90.0, 0.004, 40.0), 40000.0, "lifetime floor")
 
 
+## A full stack sold a moment before the claim used to quote 18 times its price, past the drive.
+func test_a_big_sale_never_turns_a_request_into_a_jackpot() -> void:
+	var was := GameState.to_dict()
+	var log_was: Array[Vector2] = GameState._income_log.duplicate()
+	var clock := GameState._clock
+	GameState.new_game()
+	GameState.add_currency("cubes", BigNum.from_float(2000000.0))
+	GameState._clock += 60.1
+	GameState.add_currency("cubes", BigNum.from_float(87000.0))
+	assert_gt(GameState.income_rate() * 180.0, 1200000.0, "the rate alone would pay for the drive")
+	var paid := WorldEvents.progress_cubes(180.0)
+	assert_almost_eq(paid, 208700.0, 1.0, "a tenth of all sales here")
+	assert_lt(paid, float(Homeward.drive_def(5).cost.cubes) * 0.2)
+	GameState._clock = clock
+	GameState.from_dict(was)
+	GameState._income_log = log_was
+
+
 func test_director_state_persists_in_flags() -> void:
 	var st: Dictionary = WorldEvents.persist_state()
 	assert_almost_eq(float(st["next_in"]), float(WorldEvents.sched()["first_after_s"]), 0.01)

@@ -1182,7 +1182,7 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		var keep := BotFabricator.reserve_for(yard, "verdance")
 		assert_eq(details[1][0], "Drive reserve" if stage == 5 else "Keep in reserve")
 		assert_eq(details[1][1], Currencies.cost_text(keep, 1.0, true))
-		assert_eq(keep.parts, 350.0 if stage == 2 else 300.0)
+		assert_eq(keep.parts, 300.0)
 		assert_eq(keep.cubes, 1200000.0 if stage == 5 else 12500.0)
 		var balance := func() -> Dictionary:
 			return BenchLists.builds(yard).filter(func(item: Dictionary) -> bool: return item.id == "bot_fabricator")[0]
@@ -1225,9 +1225,9 @@ func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_pa
 	var depot := card._price_for({"id": "base3", "type": "hub_level", "target": 3})
 	var driver := BotFabricator.robot_cost("haulbug", f.planet_id)
 	var keep := f.reserve()
-	assert_eq(keep.parts, depot.parts)
+	assert_eq(keep.parts, maxf(standard.parts, depot.parts), "the larger of the usual reserve and the Depot bill")
 	assert_eq(keep.cubes, standard.cubes)
-	_give(keep.cubes + driver.cubes, depot.parts)
+	_give(keep.cubes + driver.cubes, keep.parts)
 	f.set_paused(false)
 	f.tick(0.1)
 	assert_eq(f.display_status().tag, "SAVING", "the mix must leave the Depot funded")
@@ -1247,7 +1247,7 @@ func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_pa
 			assert_string_contains(panel._status.text, "Haul Bug")
 			assert_eq(panel._status.text.contains("You still need 40 parts."), protected)
 			if protected:
-				assert_eq(panel._funds.get_child(4).text, Currencies.exact_text(depot.parts))
+				assert_eq(panel._funds.get_child(4).text, Currencies.exact_text(keep.parts))
 		for row: BenchKit.CostRow in [mix._costs.haulbug, priority._prices.haulbug]:
 			assert_eq(row.get_child(4).text, Currencies.exact_text(driver.parts))
 			assert_eq(row.get_child(4).get_theme_color("font_color"), BenchKit.SHORT if protected else BenchKit.OK)
@@ -1259,7 +1259,7 @@ func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_pa
 		GameState.add_currency("parts", BigNum.from_float(driver.parts))
 	f.tick(0.1)
 	assert_eq(BotFabricator.state(f.planet_id).cur, "haulbug")
-	assert_eq(GameState.can_afford_all(depot), not override_savings)
+	assert_eq(GameState.can_afford_all(keep), not override_savings)
 	assert_eq(f.protected_funds(), not override_savings)
 	hub.level = 3
 	assert_eq(f.reserve(), standard)

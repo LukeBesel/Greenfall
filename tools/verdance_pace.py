@@ -12,13 +12,16 @@ from math import acos, ceil, floor, log10, sqrt
 from pathlib import Path
 from random import Random
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @cache
 def data(name):
-    return json.loads((ROOT / "data" / (name + ".json")).read_text())
+    # --data has to be known before the module constants below read their files.
+    folder = Path(sys.argv[sys.argv.index("--data") + 1]) if "--data" in sys.argv[:-1] else ROOT / "data"
+    return json.loads((folder / (name + ".json")).read_text())
 
 
 def by_id(items):
@@ -46,6 +49,11 @@ FAB = data("fabricator")["verdance"]
 CELLS = 10 * PLANET["globe"]["frequency"] ** 2 + 2
 FLEET_CAP = round(CELLS * data("fabricator")["cap_per_kcell"] / 1000)
 PATCH = data("patch")["stats"]
+TOWERS = data("signal_tower")["tiers"]
+STUDIES = by_id(n for n in data("research")["nodes"]
+                if not (n.get("study_only") or n.get("hidden") or n.get("retired") or n.get("requires_tech")))
+# Levels bought in a new game before the first hire, or without a use on dry land.
+SHELF_SKIP = {"baler", "auto_collect", "air_conditioner", "heater", "hover_jets"}
 CLEAN = data("hex_levels")["auto_levels"][1]["reward"]["cubes"]
 HEX = data("planet")["slice_field"]
 JUNK = data("junk")["types"]
@@ -187,6 +195,8 @@ class Route:
     uptime: float = 0.84  # cleaner work after travel
     sales: float = 0.86  # share of production reaching a hauler
     active: float = 0.65  # share of post-hire earning time spent doing manual loops
+    browse: float = 0  # minutes between optional purchases at a bench, 0 = never look
+    share: float = 0.25  # most of either balance spent on one optional purchase
 
     @property
     def held(self):
@@ -242,6 +252,15 @@ class Run:
         self.r = route
         self.drops = PartDrops(drop_seed) if drop_seed is not None else None
         self.log = []
+        # The Bot Bay's kit includes this one.
+        self.studied = set(data("workbench")["tiers"][1].get("grants_research", []))
+        self.queue = []  # [node id, seconds left], at most max_queue
+        self.owned = set()  # one-off optional purchases
+        self.shopping = False
+        self.bill = (0, 0)  # cubes and Parts of the purchase being saved for
+        self.went_home = False
+        self.looked = 0.0
+        self.plan = {}
         self.saving = []
         self.times = {}
         self.longest = (0, "")
@@ -266,6 +285,7 @@ class Run:
             self.tech["scoop_speed"] = 1
         elif route.opening in ("compactor_pressure", "carry_stack"):
             self.tech[route.opening] = 1
+        self.start_tech = dict(self.tech)
         self.perfect_paid = opening.perfect_at_power >= PERFECT["target"]
         self.money, self.parts, self.earned = opening.cubes, opening.parts, opening.earned
         self.clean[0] = opening.clean
@@ -286,7 +306,97 @@ class Run:
             if d["stat"] == stat:
                 amount = level * d["amount"]
                 value = value + amount if d["mode"] == "add" else value * (1 + amount)
+        return value * self.studied_mult(stat)
+
+    def studied_mult(self, stat):
+        """Studies that multiply a stat. Flat reach and unlocks do not change the estimate."""
+        value = 1
+        for uid in self.studied:
+            for e in STUDIES[uid]["effects"]:
+                if e.get("stat") == stat and e.get("mode") == "mul_pct":
+                    value *= 1 + e["amount"]
         return value
+
+    def shelf(self):
+        """Optional things a player can see and buy now: (rank, cubes, Parts, name, action).
+        Machines and new robots come first, then studies, then another level of a tool."""
+        out = []
+        def add(name, cost, action, rank=0):
+            out.append((rank, cost.get("cubes", 0), cost.get("parts", 0), name, action))
+        for uid, d in UPGRADES.items():
+            level = self.tech.get(uid, 0)
+            if (uid in SHELF_SKIP or d.get("retired") or d.get("requires_station") or level >= d["max_level"] > 0
+                    or self.base < d.get("min_base_level", 1)
+                    or d.get("requires_research") and d["requires_research"] not in self.studied
+                    or any(self.tech.get(k, 0) < v for k, v in d.get("requires", {}).items())):
+                continue
+            add(f"{uid} {level+1}", {"cubes": self.upgrade_price(uid)},
+                lambda uid=uid, level=level: self.tech.update({uid: level + 1}), 2 if level else 0)
+        if self.r.bridge and "Bridge" not in self.times and self.clean[0] >= self.r.bridge:
+            # Needs cleared blocks and Parts, not the Workshop.
+            add("Bridge", RIVER["bridge"]["cost"], lambda: None)
+        desk = data("workbench")["tiers"]
+        if self.base >= 2 and "Research Desk" not in self.owned:
+            add("Research Desk", desk[2]["cost"], lambda: self.owned.add("Research Desk"))
+        if self.base >= 3 and "Research Desk" in self.owned and "Request Board" not in self.owned:
+            add("Request Board", desk[3]["cost"], lambda: self.owned.add("Request Board"))
+        if "Research Desk" in self.owned and len(self.queue) < data("research")["max_queue"]:
+            waiting = {q[0] for q in self.queue}
+            for uid, n in STUDIES.items():
+                if (uid not in self.studied | waiting and self.base >= n.get("min_base_level", 1)
+                        and self.studied.issuperset(n["requires"])):
+                    add("Study " + n["name"], {"cubes": n["cost"]}, lambda uid=uid: self.start_study(uid), 1)
+        # The first of each optional robot. They do not add to cleaning or sales here:
+        # Seedling and Drip plant and water, a Finder digs, a Skimmer works the lakes.
+        for uid, opened in (("finder", self.count("haulbug") > 0),
+                            ("skimmer", self.base >= 3 or self.time > self.times.get("Scoopie", 0) + 35 and self.count("haulbug")),
+                            ("seedling", "seedling_blueprint" in self.studied),
+                            ("drip", "drip_blueprint" in self.studied),
+                            ("multibot", "multibot_blueprint" in self.studied)):
+            if opened and uid not in self.owned:
+                add("First " + ROBOTS[uid]["name"], {"cubes": ROBOTS[uid]["cost"], "parts": ROBOTS[uid]["parts"]},
+                    lambda uid=uid: self.owned.add(uid))
+        for tier in (3, 4):
+            if f"Tower {tier-1}" in self.owned and f"Tower {tier}" not in self.owned:
+                add(f"Tower {tier}", TOWERS[tier-1]["cost"], lambda tier=tier: self.owned.add(f"Tower {tier}"))
+        return out
+
+    def start_study(self, uid):
+        self.queue.append([uid, STUDIES[uid]["time_s"]])
+
+    def look(self):
+        """At the bench now and then: take one optional thing the wallet can spare, new kinds first."""
+        if not self.r.browse or self.shopping or self.time - self.looked < self.r.browse:
+            return
+        if self.crossing and (self.went_home or self.time - self.log[-1][0] < 4):
+            return  # the only bench is back over the bridge: one trip home, when nothing else is new
+        self.looked = self.time
+
+        def spare(pick):
+            # Another level is a small treat. A new kind of thing is worth twice as much.
+            limit = min(1, self.r.share * (1 if pick[0] == 2 else 2))
+            for price, wallet, bill in ((pick[1], self.money, self.bill[0]), (pick[2], self.parts, self.bill[1])):
+                # Once 60% of the next big bill is there, only spend what is left over from it.
+                if price and price > (wallet - bill if bill and wallet >= 0.6 * bill else limit * wallet):
+                    return False
+            return True
+        picks = [p for p in self.shelf() if spare(p)]
+        if not picks:
+            return
+        _, cubes, parts, name, action = min(picks, key=lambda p: p[:4])
+        self.shopping = True
+        if self.crossing:
+            # Lumi rolls home alone at Lumi's speed. The crew keeps working.
+            self.went_home = True
+            self.advance(self.walk(2 * RIVER["river"]["offset_m"]) / 60, False)
+        self.spent += cubes
+        self.spent_parts += parts
+        self.money -= cubes
+        self.parts -= parts
+        action()
+        self.advance(0.5, False)
+        self.mark(name)
+        self.shopping = False
 
     def count(self, robot):
         return sum(y.get(robot, 0) for y in self.fleet)
@@ -407,6 +517,19 @@ class Run:
         self.mark(f"Auto {robot} {self.made[robot]} at {site+1}")
 
     def advance(self, dt=MINUTES, work=True, moving=False):
+        self.advance_line(dt, work, moving)
+        if self.queue:
+            self.queue[0][1] -= dt * 60 * (1.1 if "field_notebook" in self.studied else 1)
+            if self.queue[0][1] <= 0:
+                uid = self.queue.pop(0)[0]
+                self.studied.add(uid)
+                self.counts["research_done"] += 1
+                if self.r.browse:
+                    self.mark(STUDIES[uid]["name"] + " done")
+        if work:
+            self.look()
+
+    def advance_line(self, dt, work, moving):
         if "Bot Fabricator" not in self.times:
             self.advance_work(dt, work, moving)
             return
@@ -464,7 +587,7 @@ class Run:
             robots = team["scoopie"]
             if not robots or moving:
                 continue
-            units = robots * dt * 60 * bot["scoop_rate"] * 0.35 * 0.9 * mk * pickup * r.uptime
+            units = robots * dt * 60 * bot["scoop_rate"] * 0.35 * 0.9 * mk * pickup * r.uptime * self.studied_mult("scoopie.scoop_rate")
             away = 0
             if 0 < i <= self.woken and i != self.here:
                 level = FAR["level"] + sum(self.clean[i] >= f * region for f in RULES["level_at"])
@@ -496,12 +619,14 @@ class Run:
         loads, manual, crew = self.loads, self.manual_sold, self.sold
         cubes_needed = cost.get("cubes", 0) + (keep or {}).get("cubes", 0)
         parts_needed = cost.get("parts", 0) + (keep or {}).get("parts", 0)
+        self.bill = (cubes_needed, parts_needed)
         while self.money < cubes_needed or self.parts < parts_needed:
             if self.money >= cubes_needed:
                 self.parts_wait += MINUTES
             elif self.parts >= parts_needed:
                 self.cash_wait += MINUTES
             self.advance()
+        self.bill = (0, 0)
         if story_bench and self.r.builder_tip:
             self.offer_builder(cost)
         if name in ("Base level 2", "Orbital drive"):
@@ -517,6 +642,8 @@ class Run:
             # the drive reserve applies before another order can start.
             self.woken += 1
             gift = wake.get("gift", {})
+            if "research" in gift:
+                self.studied.add(gift["research"])
             self.credit(gift.get("cubes", 0), gift.get("parts", 0))
         self.advance(0.5, False)  # approach, compare, build
         self.mark(name)
@@ -529,12 +656,19 @@ class Run:
         self.buy(f"{robot} {n+1}", price)
         self.fleet[self.here][robot] += 1
 
-    def upgrade(self, uid):
+    def upgrade_price(self, uid):
         d = UPGRADES[uid]
         level = self.tech.get(uid, 0)
-        price = d["base_cost"] * d["growth"]**level if level else d.get("first_cost", d["base_cost"])
-        self.buy(f"{uid} {level+1}", {"cubes": round_price(price)})
-        self.tech[uid] = level + 1
+        return round_price(d["base_cost"] * d["growth"]**level if level else d.get("first_cost", d["base_cost"]))
+
+    def upgrade(self, uid):
+        # Planned levels already taken while browsing are not bought twice.
+        self.plan[uid] = self.plan.get(uid, 1 if uid in self.start_tech else 0) + 1
+        level = self.tech.get(uid, 0)
+        if level >= self.plan[uid]:
+            return
+        self.buy(f"{uid} {level+1}", {"cubes": self.upgrade_price(uid)})
+        self.tech[uid] = max(level + 1, self.tech.get(uid, 0))
 
     def improve_home(self):
         self.buy("Base level " + str(self.base + 1), data("hub")["levels"][self.base]["cost"], story_bench=True)
@@ -551,7 +685,8 @@ class Run:
             return
         while self.clean[0] < self.r.bridge:
             self.advance()
-        self.buy("Bridge", data("bellford")["bridge"]["cost"])
+        if "Bridge" not in self.times:
+            self.buy("Bridge", data("bellford")["bridge"]["cost"])
         if self.r.gear:
             # Heavy debris in mixed hexes can exceed the final sweep's 5%.
             # Buy Lift II near home before heading over the bridge.
@@ -672,11 +807,16 @@ class Run:
         self.station(2)
         self.buy("Tower II", data("signal_tower")["tiers"][1]["cost"], story_bench=True)
         self.fold()
-        self.buy("Research Desk", data("workbench")["tiers"][2]["cost"], story_bench=True)
-        project = by_id(data("research")["nodes"])["scoop_beam"]
-        self.buy("Scoop Beam", {"cubes": project["cost"]}, story_bench=True)
-        self.advance(project["time_s"] / 60)
-        self.counts["research_done"] = 1
+        self.owned.add("Tower 2")
+        if "Research Desk" not in self.owned:
+            self.buy("Research Desk", data("workbench")["tiers"][2]["cost"], story_bench=True)
+            self.owned.add("Research Desk")
+        if not self.counts["research_done"] and not self.queue:
+            project = STUDIES["scoop_beam"]
+            self.buy("Scoop Beam", {"cubes": project["cost"]}, story_bench=True)
+            self.start_study("scoop_beam")
+        while not self.counts["research_done"]:
+            self.advance()
         self.fold()
         self.rocket(2)
         self.improve_home()
@@ -775,9 +915,38 @@ def compare_part_drops(direct, samples):
             print(f"{budget:10} {label:9} {table:7.1f} {payment:8.1f} {first:9.1f} {wait:7.1f} {gate:7.1f} {drive:7.1f}")
 
 
+STYLES = {
+    "typical": {"browse": 3},
+    "looks rarely": {"browse": 5},
+    "never browses": {},
+    "spends freely": {"browse": 2, "share": 0.4},
+    "fast, focused": {"aim": 8, "boost": 0.8, "explore": 5, "active": 0.8, "browse": 3},
+    "slow explorer": {"aim": 16, "boost": 0.2, "explore": 10, "active": 0.52, "browse": 3},
+    "low salvage": {"parts": 0.65, "browse": 3},
+}
+
+
+def show_gaps(direct, trace=False):
+    """Quiet time is the wait between two ledger rows. Rows are purchases, arrivals and map goals."""
+    for name, changes in STYLES.items():
+        run = Run(replace(direct, name=name, **changes)).play()
+        gaps = [(b[0] - a[0], a[0], a[1], b[1]) for a, b in zip(run.log, run.log[1:])]
+        quiet = [g for g in gaps if g[0] > 6]
+        print(f"\n{name}: drive at {run.times['Orbital drive']:.1f}m, longest gap {max(gaps)[0]:.1f}m, "
+              f"{len(quiet)} over 6m, {len(run.log)} rows")
+        if trace:
+            for t, event, pct, money, parts in run.log:
+                print(f"  {t:5.1f}m {event:26} {pct:5.2f}% {floor(money):9,} cubes {floor(parts):5,} Parts")
+        for wait, start, a, b in quiet:
+            print(f"  {start:5.1f} to {start + wait:5.1f}m  {wait:4.1f}m  {a} to {b}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--trace", action="store_true", help="show the direct ledger and compare Workshop and drive costs")
+    parser.add_argument("--gaps", action="store_true",
+                        help="list every quiet stretch over 6 minutes from the first robot to the drive for several play styles")
+    parser.add_argument("--data", type=Path, help="read another data folder, to compare prices with the same model")
     parser.add_argument("--cells", type=int, default=LAND, help="qualifying land cells from SiteManager.planet_counts().y")
     parser.add_argument("--part-drop-runs", type=int, metavar="N",
                         help="compare N seeded routes with and without the Fabricator using extra Parts from manual metal and electronics pickups")
@@ -835,6 +1004,9 @@ def main():
         for name, a in OPENINGS.items():
             print(f"{name:21} {a.dumps:4} {a.juno:8} {a.loads-a.dumps:6} {a.sold:5} {a.trips(name):8} {a.work:7}s "
                   f"{a.cubes:9.1f} cubes {a.parts:3} Parts")
+    if args.gaps:
+        show_gaps(direct, args.trace)
+        return
     print("Route           first  haul   ready bridge  east  banks  yard2  yard3  yard4  yard5  yard6  gate  depart   Parts-only  cash-only  longest gap")
     for name, changes in routes.items():
         run = Run(replace(direct, name=name, **changes)).play()

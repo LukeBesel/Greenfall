@@ -556,11 +556,11 @@ func _claim_three(tier: int, reload_after: int, expected: float) -> void:
 
 func test_recent_sale_and_two_adjacent_claims_before_continue() -> void:
 	GameState.add_currency("cubes", BigNum.from_float(5000.0))
-	_claim_three(0, 2, 45000.0)
+	_claim_three(0, 2, 1000.0)  # the cap: one 5,000 sale used to quote 45,000
 	GameState._clock += 60.1
 	assert_eq(WorldEvents.progress_cubes(90.0), 40.0, "awards cannot increase the fallback price")
 	GameState.add_currency("cubes", BigNum.from_float(500.0))
-	assert_eq(WorldEvents.progress_cubes(90.0), 4500.0, "new production still increases the quote")
+	assert_eq(WorldEvents.progress_cubes(90.0), 1000.0, "new production still increases the quote, up to the cap")
 
 
 func test_steady_crew_income_and_two_adjacent_claims_after_continue() -> void:
@@ -568,7 +568,7 @@ func test_steady_crew_income_and_two_adjacent_claims_after_continue() -> void:
 		GameState._clock = float(i)
 		GameState.add_currency("cubes", BigNum.from_float(50.0))
 	GameState._clock = 60.0
-	_claim_three(3, 1, 9000.0)
+	_claim_three(3, 1, 2000.0)  # capped: only 3,000 cubes were ever sold here
 	assert_eq(GameState.income_rate(), 50.0)
 
 
@@ -636,9 +636,12 @@ func test_an_hour_of_crew_work_is_not_a_single_sale_when_lumi_lands() -> void:
 func test_full_minute_at_the_stack_works_scoop_quote() -> void:
 	# The earned 1x trace showed a 561,285 wallet delta. Model the full
 	# amount as a 180 s quote, holding production constant between clicks.
+	# Ten million sold earlier here keeps the lifetime cap out of the way.
 	GameState._clock = 0.0
+	GameState.add_currency("cubes", BigNum.from_float(10000000.0))
+	GameState._clock = 61.0
 	GameState.add_currency("cubes", BigNum.from_float(187095.0))
-	GameState._clock = 60.0
+	GameState._clock = 121.0
 	_claim_three(3, 2, 561285.0)
 
 
@@ -713,7 +716,7 @@ func test_signal_mast_gift_keeps_rain_and_request_prices_based_on_sales_after_co
 	GameState._clock += 50.0
 	var rain: Dictionary = WorldEvents.def("rain_shower").reward
 	var quote := WorldEvents.progress_cubes(float(rain.income_s))
-	assert_eq(quote, 3600.0)
+	assert_eq(quote, 333.0)
 	HubPlan.grant(HubPlan.entry("verdance", 8).gift)
 	assert_eq(WorldEvents.progress_cubes(float(rain.income_s)), quote)
 	assert_true(SaveManager.save_game(false))
@@ -753,7 +756,7 @@ func test_a_ready_launch_request_keeps_its_live_quote_across_a_long_break() -> v
 	GameState._clock = 54031.4
 	GameState.add_currency("cubes", BigNum.from_float(5000.0))
 	var quote := WorldEvents.progress_cubes(90.0)
-	assert_eq(quote, 45000.0)
+	assert_eq(quote, 1000.0)
 	assert_true(SaveManager.save_game(false))
 	var saved := SaveManager.read_dict(SaveManager.slot_path())
 	saved.saved_unix = Time.get_unix_time_from_system() - 365.0 * 86400.0

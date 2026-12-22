@@ -316,7 +316,7 @@ These are checkpoints in intended order. Record actual elapsed play time, availa
 | First Scoopie | Starts the automation clock and leaves bales for collection | 150 | 30 |
 | Second Scoopie | Guided after 3 clean hexes. Same-type cost scales with ownership | 203 | 36 |
 | Haul Bug | Optional once a busy yard qualifies. Guided after 10 clean hexes. Sells both Lumi’s and the crew’s bales | 400 | 40 |
-| Home Workshop | Upgrade home base to level 2 | 1,500 | 80 |
+| Home Workshop | Upgrade home base to level 2 | 1,500 | 40 |
 | Wend Bridge | On a fresh landing, clean 1% of West Bellford and repair the crossing. Reach 2% on each bank before leaving town | — | 25 |
 | Garden Row yard | Walk to base 2, clear 1 local hex, buy a bench and Bot Bay | 600 | 20 |
 | Garden Row Scoopie | Build the third Scoopie, then finish 4 local hexes together, including the first | 274 | 44 |
@@ -1016,6 +1016,26 @@ In a 4× controller run with a 320 ms press response, Lumi already had 20,475 cu
 The `Juno at bench` route in `python3 tools/verdance_pace.py --trace` takes early drivers and fleet tips and visits each story upgrade as soon as its price is covered. Between the Gantry repair and Stack Works it accepts the optional builder offer only if a first order leaves enough for both protected savings and the story purchase. The larger balance covers both. It never waits to trigger the tip.
 
 On 8,864 cells the model reached 15% at 213.8 minutes without receiving the offer. Across bonus Part seeds 0–99 on each of 8,864 and 8,727 cells, no route had spare funds at these visits. Median survey times were 211.1 and 209.8 minutes. To repeat, run `Run(Route(land=n, builder_tip=True, early_haul=True, fleet_tips=True), drop_seed=i).play()` from `tools.verdance_pace` and check for `"Bot Fabricator"` in each run’s `times`. These estimates sample checkout opportunities only. In the [scripted return to Gantry](qa/verdance_reach.md#finding-the-builder-after-continue), Lumi arrived with enough surplus and Juno did speak. Test discovery with low savings as well as with an already funded table.
+
+## No quiet stretch over six minutes · 22 December 2026
+
+Run `python3 tools/verdance_pace.py --gaps` (Python 3.10 or newer). It lists every wait over 6 minutes between two new things, from the first robot to the drive, for seven play styles. Add `--trace` for each full ledger, and `--data FOLDER` to read another data folder and compare prices.
+
+The older routes only buy a fixed list, so they show waits a player would fill with a small upgrade. The play styles also browse: every 3 minutes at a bench they take one optional thing that costs at most a quarter of the wallet for another tool level, or half for a new machine, robot or study. Once 60% of the next big bill is there, they only spend what is left over. Seedling, Drip, Parts Finder, Skimmer and Multibot are each bought once and add no cleaning or sales in the model.
+
+| Style | Longest wait before | After | Waits over 6 min | Drive before | After |
+|---|---:|---:|---:|---:|---:|
+| Typical, looks every 3 min | 8.2 | 6.0 | 2 → 0 | 216 | 212 |
+| Fast and focused | 6.8 | 5.5 | 1 → 0 | 191 | 190 |
+| Slow explorer | 10.5 | 7.2 | 4 → 3 | 246 | 242 |
+| 35% less salvage | 12.0 | 9.2 | 1 → 1 | 222 | 217 |
+| Spends freely | 9.4 | 8.0 | 2 → 2 | 225 | 226 |
+| Looks every 5 min | 13.8 | 11.0 | 4 → 5 | 223 | 215 |
+| Never browses | 16.5 | 14.5 | 10 → 9 | 220 | 214 |
+
+Prices changed: base level 2 Parts 80 → 40, level 3 9,000 cubes and 350 Parts → 7,500 and 70, level 4 60,000 and 140 → 40,000 and 80, level 5 Parts 60 → 90, Research Desk 2,500 and 60 → 1,000 and 25, Lift Strength II 500 → 350. Base level Parts now climb 40, 70, 80, 90. Keep levels 4 and 5 at two digits: 200 and 280 made the Spanish goal card hide its price row. With 40 Parts left over, the Wend Bridge (25 Parts) can be repaired while saving cubes for the Workshop.
+
+Still long: a player who never browses waits 14.5 minutes between Mk II cleaners and the 13% goal, with only the cleanup and the drive left. That one wait grew from 11.2, because the bases before it now come sooner. The tables further down were made before these prices.
 
 ## Estimated active minutes to leave Verdance
 

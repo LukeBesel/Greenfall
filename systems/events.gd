@@ -128,7 +128,12 @@ static func scaled_cubes(rate: float, earned: float, secs: float, frac: float, m
 static func progress_cubes(secs: float) -> float:
 	var rw: Dictionary = cfg().get("reward", {})
 	var earned := GameState.production_earnings()
-	return round(scaled_cubes(GameState.income_rate(), earned, secs, float(rw.get("earned_frac", 0.004)) * secs / 90.0, float(rw.get("min_cubes", 40))))
+	var share := secs / 90.0
+	# One big sale reads as a very high rate for a few seconds. Limit the payment to a share of
+	# everything sold here so far, so a Request stays near 1 to 3 minutes of steady income.
+	var cap := maxf(float(rw.get("cap_min_cubes", 1000)), earned * float(rw.get("cap_earned_frac", 0.05))) * share
+	var pay := scaled_cubes(GameState.income_rate(), earned, secs, float(rw.get("earned_frac", 0.004)) * share, float(rw.get("min_cubes", 40)))
+	return round(minf(pay, maxf(cap, float(rw.get("min_cubes", 40)))))
 
 
 static func persist_state() -> Dictionary:

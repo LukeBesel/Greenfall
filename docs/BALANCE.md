@@ -981,3 +981,9 @@ size-scaled fleet cap and far crews carry the bigger planets (orbit autoplay is 
 bot spends greedily, so the Fabricator's fleet stays near 20 robots on a flat district; a person who
 sets the mix and lets it run gets more. Two bot runs stalled with the tree paused (a modal the bot
 does not close) at random times; the watchdog in those runs found `paused=true`, cause still open.
+
+## Requests are a bonus, never a jackpot (22 Dec 2026)
+
+A cube Request, a world event and a Lumi level all price themselves through `WorldEvents.progress_cubes`. The income rate behind it averages a window that can be as short as 10 seconds, so one sale just before claiming a 180-second Request paid 18 times that sale. In the pace model a typical player at minute 192 sells a full stack for about 87,000 cubes, which quoted about 1.57 million: more than the 1.2 million drive.
+
+The payment is now limited to `max(cap_min_cubes, production_earned * cap_earned_frac) * income_s / 90` (`data/events.json` `reward`, 1,000 and 0.05). A 180-second Request pays at most 10% of everything sold on that planet, about 1.3 to 3 minutes of steady income in the model from minute 144 on, more in a brief lull such as a flight. The 1,000 floor keeps the first level-ups as they were.
