@@ -590,7 +590,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 			if bale and bale.get_parent() is SphereBales and fleet and fleet.crew_size("clean") > 0 and fleet.crew_size("haul") == 0:
 				cue["text"] = tr("Haul the crew’s bales while they clear the next hex.")
 			else:
-				cue["text"] = tr("Let's clear ten hexes. I'll count the crew's, too.")
+				cue["text"] = tr("Let's clear five hexes. I'll count the crew's, too.")
 		"ochre_depot":
 			if target.get("row") == ["patch", Pace.UP_LIFT]:
 				cue["text"] = ob.depot_tip()

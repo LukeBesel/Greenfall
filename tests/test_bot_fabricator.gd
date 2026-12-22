@@ -932,6 +932,30 @@ func test_verdance_full_line_stops_speed_purchases_but_not_local_hires() -> void
 	await get_tree().process_frame  # the Bay queues its temporary preview for deletion
 
 
+## A full planet used to refuse the one robot a new base needs before it can be woken, and only a
+## woken base can be sent a robot: that base stayed asleep for good.
+func test_full_planet_still_lets_a_new_base_hire_its_first_robot() -> void:
+	const FAR := 1500
+	var fleet := SphereFleet.new()
+	fleet.crew = _crew()
+	add_child_autofree(fleet)
+	Research.grant("salvage_logic")
+	fleet.crew.hubs = PackedInt32Array([100, FAR])
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	fleet.crew.focus = lumi
+	_give(1e7, 1e6)
+	for i: int in fleet.planet_cap():
+		fleet.crew.spawn("haulbug", 0, 100)
+	lumi.global_position = fleet.crew.surface.center_fn.call(100) * _g5.radius_m
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "the home base keeps the limit")
+	lumi.global_position = fleet.crew.surface.center_fn.call(FAR) * _g5.radius_m
+	assert_eq(fleet.here_hub(), FAR)
+	assert_eq(fleet.build_block_reason("scoopie"), "", "the first robot here")
+	fleet.crew.spawn("scoopie", 0, FAR, FAR)
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "only the first")
+
+
 func test_verdance_manual_last_hire_refunds_only_the_paid_order_once() -> void:
 	GameState.flags.erase("fabricator")
 	var crew := _crew()
@@ -1203,6 +1227,51 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		_give(table.cubes, table.parts)
 		assert_false(BotFabricator.built(yard))
 		assert_true(GameState.can_afford_all(table))
+
+
+## F191: the fourth wake (38,000) is dearer than the usual 12,500. The line keeps earning helpers
+## until the player can pay, then it may not take the next base away again.
+func test_automatic_orders_never_take_back_an_affordable_wake() -> void:
+	var f := _verdance_fab()
+	GameState.flags.erase("rocket_piece_fuel")
+	GameState.flags.erase("rocket_piece_plates")
+	var usual: Dictionary = f.settings("verdance")["reserve"]
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(entry.site)).woken = HubPlan.woken_count("verdance") < 3 and not HubPlan.is_home("verdance", int(entry.site))
+	assert_eq(HubPlan.woken_count("verdance"), 3)
+	var wake := HubPlan.wake_cost("verdance")
+	assert_gt(float(wake.cubes), float(usual.cubes))
+	var bot := BotFabricator.robot_cost("scoopie", "verdance")
+	f.set_mix({"scoopie": 1})
+	f.set_paused(false)
+	# Still saving: one cube or one Part short of the wake, the line works as before.
+	_give(float(wake.cubes) - 1.0, 5000.0)
+	assert_eq(f.reserve().cubes, usual.cubes)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie", "a line that waits here would only delay the wake")
+	assert_true(f.reserve().cubes == usual.cubes)
+	# Affordable: no automatic order may go below it, up to the last cube.
+	BotFabricator.state("verdance")["cur"] = ""
+	BotFabricator.state("verdance").erase("paid")
+	var most := float(wake.cubes) + float(bot.cubes) - 1.0
+	_give(most, 5000.0)
+	assert_eq(float(f.reserve().cubes), float(wake.cubes))
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "")
+	assert_eq(GameState.get_currency("cubes").to_float(), most)
+	_give(most + 1.0, 5000.0)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie")
+	assert_true(GameState.can_afford_all(wake), "the next base is still paid for")
+	# The player's own buys are never held back, and the switch still turns the rule off.
+	assert_true(GameState.spend("cubes", BigNum.from_float(1000.0)))
+	assert_eq(f.reserve().cubes, usual.cubes, "after a purchase of their own the line goes on as before")
+	BotFabricator.state("verdance")["cur"] = ""
+	BotFabricator.state("verdance").erase("paid")
+	f.set_protected_funds(false)
+	_give(float(wake.cubes), 5000.0)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie")
 
 
 func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_parameters([false, true])) -> void:

@@ -45,7 +45,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	var ob := w.get("objectives") as Objectives
 	WalkTravel._set_story(ob, "hub_fly_2")
 	_check(ob.current().get("id") == "wend_approach", "the first task is on the landing side")
-	var expected := "0 / 16" if legacy else "0 / 100"
+	var expected := "0 / 16" if legacy else "0 / 50"
 	_check(ob.progress()[1] == expected, "opening west quota %s (got %s)" % [expected, ob.progress()[1]])
 	var g: Dictionary = bf.geo
 	var br: Dictionary = g.get("bridge", {})

@@ -313,9 +313,30 @@ func finish_write() -> void:
 	_write_jobs = []
 	if bool(_write_box[0]):
 		_saved(_write_path, parts)
+	else:
+		_failed()
+
+
+## Play time (ms) until which a failed save is not announced again.
+const FAIL_REPEAT_MS: int = 300000
+var _fail_quiet_until: int = 0
+## The last write to disk failed, so what happened since the save before it is not kept.
+var write_failed: bool = false
+
+
+## The last save is still whole, but nothing since then is kept: the player has to know, or hours
+## of play go with the window. Said at once, then every few minutes while it goes on.
+func _failed() -> void:
+	write_failed = true
+	if Time.get_ticks_msec() < _fail_quiet_until:
+		return
+	_fail_quiet_until = Time.get_ticks_msec() + FAIL_REPEAT_MS
+	EventBus.toast.emit(tr("The game could not be saved. Check for free disk space."), "warn")
 
 
 func _saved(path: String, parts: Dictionary) -> void:
+	_fail_quiet_until = 0
+	write_failed = false
 	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
@@ -415,6 +436,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	Hitch.mark("save", h)
 	if ok:
 		_saved(path, parts)
+	else:
+		_failed()
 	return ok
 
 

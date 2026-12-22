@@ -363,7 +363,7 @@ func _build(id: String) -> bool:
 	if id == "bot_bay":
 		var first_hire := _fleet.build_cost("scoopie").to_float()
 		assert_almost_eq(_balance("cubes"), cubes - float(entry["cost"]["cubes"]) + first_hire, 0.001, "the kit funds the first Scoopie even at zero balance")
-		assert_eq(_balance("parts"), parts - float(entry["cost"]["parts"]) + 40.0, "the starter kit pays 40 Parts")
+		assert_eq(_balance("parts"), parts - float(entry["cost"]["parts"]) + float(entry["grants"]["parts"]), "the starter kit pays its Parts")
 		assert_true(_fleet.can_build("scoopie"), _report("the seeded opening funds a Scoopie as soon as the Bay stands"))
 		print(_report("after the starter kit"))
 	return true

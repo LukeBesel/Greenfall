@@ -65,6 +65,10 @@ msgstr "Requiere base de nivel %d"
 msgid "Mk I"
 msgstr "Mk I"
 
+#: autoload/SaveManager.gd:334 ui/pause_menu.gd:246
+msgid "The game could not be saved. Check for free disk space."
+msgstr "No se pudo guardar la partida. Comprueba que haya espacio libre en el disco."
+
 #: autoload/Settings.gd:15
 msgid "Move forward"
 msgstr "Avanzar"
@@ -127,7 +131,7 @@ msgid "Lens view"
 msgstr "Vista de lente"
 
 #: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:557
-#: ui/codex_screen.gd:18 ui/pause_menu.gd:92
+#: ui/codex_screen.gd:18 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "Códice"
 
@@ -520,7 +524,7 @@ msgstr "OBSERVATORIO"
 msgid "E   Telescope: look across the system"
 msgstr "E   Telescopio: mirar el sistema"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1098
+#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "Aún necesitas %s."
 
@@ -708,7 +712,7 @@ msgstr "FLOREZCAMOS JUNTOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:285 planet/sites/orbit_sites.gd:446 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:285 planet/sites/orbit_sites.gd:450 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -982,7 +986,7 @@ msgstr "Nuevo"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormida: %d de %d hexágonos limpios"
 
-#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1067 ui/bench_bots.gd:689
+#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
 #: ui/globe_view.gd:787 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpias"
@@ -1015,35 +1019,35 @@ msgstr "%s · Zonas de bases · %s%% limpio"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:207
+#: planet/sites/orbit_sites.gd:211
 msgid "The rocket is in flight."
 msgstr "El cohete está en vuelo."
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_opening_garden.gd:755
+#: planet/sites/orbit_sites.gd:243 tools/walk_opening_garden.gd:762
 msgid "Bases awake: %d of %d"
 msgstr "Bases despiertas: %d de %d"
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1492 ui/rockets_panel.gd:51
+#: planet/sites/orbit_sites.gd:243 tools/walk_travel.gd:1492 ui/rockets_panel.gd:51
 msgid "Flying costs nothing."
 msgstr "Volar no cuesta nada."
 
-#: planet/sites/orbit_sites.gd:288
+#: planet/sites/orbit_sites.gd:292
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Cohete: elige adónde volar"
 
-#: planet/sites/orbit_sites.gd:371
+#: planet/sites/orbit_sites.gd:375
 msgid "HOME"
 msgstr "CASA"
 
-#: planet/sites/orbit_sites.gd:371 planet/sites/orbit_sites.gd:425 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:375 planet/sites/orbit_sites.gd:429 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:373 story/objectives.gd:1589
+#: planet/sites/orbit_sites.gd:377 story/objectives.gd:1589
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
-#: planet/sites/orbit_sites.gd:445
+#: planet/sites/orbit_sites.gd:449
 msgid "%s site"
 msgstr "Lugar: %s"
 
@@ -1345,9 +1349,9 @@ msgstr "Se construye en %s"
 msgid "Locked · research %s"
 msgstr "Bloqueado · investigación %s"
 
-#: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:953 robots/fabricator/bot_fabricator.gd:983
-#: robots/fabricator/bot_fabricator.gd:1022 robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071
-#: robots/sphere/sphere_fleet.gd:85 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:991
+#: robots/fabricator/bot_fabricator.gd:1030 robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079
+#: robots/sphere/sphere_fleet.gd:92 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:714 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1392,8 +1396,8 @@ msgstr "volviendo a la base"
 msgid "idle · %s"
 msgstr "inactivo · %s"
 
-#: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:1061 robots/fabricator/bot_fabricator.gd:1067
-#: robots/fabricator/bot_fabricator.gd:1076 robots/fabricator/bot_fabricator.gd:1077 robots/fabricator/bot_fabricator.gd:1084
+#: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:1069 robots/fabricator/bot_fabricator.gd:1075
+#: robots/fabricator/bot_fabricator.gd:1084 robots/fabricator/bot_fabricator.gd:1085 robots/fabricator/bot_fabricator.gd:1092
 #: tools/walk_opening_drive.gd:450
 msgid "idle"
 msgstr "inactivo"
@@ -1536,75 +1540,75 @@ msgstr "AGUA"
 msgid "Not yet."
 msgstr "Todavía no."
 
-#: robots/fabricator/bot_fabricator.gd:456 robots/fabricator/bot_fabricator.gd:1067 robots/fabricator/bot_fabricator.gd:1069
+#: robots/fabricator/bot_fabricator.gd:464 robots/fabricator/bot_fabricator.gd:1075 robots/fabricator/bot_fabricator.gd:1077
 #: tools/audit_fabricator.gd:515 ui/bench_bots.gd:693
 msgid "Crew shuttle"
 msgstr "Transporte de robots"
 
-#: robots/fabricator/bot_fabricator.gd:538 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
+#: robots/fabricator/bot_fabricator.gd:546 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "Voy de camino al trabajo."
 
-#: robots/fabricator/bot_fabricator.gd:976 robots/fabricator/bot_fabricator.gd:1053 tools/audit_fabricator.gd:522
+#: robots/fabricator/bot_fabricator.gd:984 robots/fabricator/bot_fabricator.gd:1061 tools/audit_fabricator.gd:522
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:691
 msgid "Paused."
 msgstr "En pausa."
 
-#: robots/fabricator/bot_fabricator.gd:993 robots/fabricator/bot_fabricator.gd:1000 robots/fabricator/bot_fabricator.gd:1077
+#: robots/fabricator/bot_fabricator.gd:1001 robots/fabricator/bot_fabricator.gd:1008 robots/fabricator/bot_fabricator.gd:1085
 #: ui/bench_bots.gd:683 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr "Esperando trabajo."
 
-#: robots/fabricator/bot_fabricator.gd:1000 robots/fabricator/bot_fabricator.gd:1076 ui/bench_bots.gd:681
+#: robots/fabricator/bot_fabricator.gd:1008 robots/fabricator/bot_fabricator.gd:1084 ui/bench_bots.gd:681
 msgid "Set a mix to start."
 msgstr "Elige una mezcla para empezar."
 
-#: robots/fabricator/bot_fabricator.gd:1003
+#: robots/fabricator/bot_fabricator.gd:1011
 msgid "Waiting for cubes and parts."
 msgstr "Esperando cubos y piezas."
 
-#: robots/fabricator/bot_fabricator.gd:1013 story/objectives.gd:676
+#: robots/fabricator/bot_fabricator.gd:1021 story/objectives.gd:676
 msgid "Building."
 msgstr "Construyendo."
 
-#: robots/fabricator/bot_fabricator.gd:1025 robots/fabricator/bot_fabricator.gd:1033 robots/fabricator/bot_fabricator.gd:1061
+#: robots/fabricator/bot_fabricator.gd:1033 robots/fabricator/bot_fabricator.gd:1041 robots/fabricator/bot_fabricator.gd:1069
 msgid "Waiting for delivery."
 msgstr "Entrega pendiente."
 
-#: robots/fabricator/bot_fabricator.gd:1051
+#: robots/fabricator/bot_fabricator.gd:1059
 msgid "Robots %d / %d"
 msgstr "Robots %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1056 ui/pause_menu.gd:66
+#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:68 ui/pause_menu.gd:263
 msgid "PAUSED"
 msgstr "EN PAUSA"
 
-#: robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071 robots/sphere/crew_talk.gd:73
+#: robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
 #: ui/bench_bots.gd:422 ui/bench_bots.gd:716 ui/bench_bots.gd:750
 #: ui/settings_panel.gd:726
 msgid "Full"
 msgstr "Completo"
 
-#: robots/fabricator/bot_fabricator.gd:1063 robots/fabricator/bot_fabricator.gd:1069 robots/fabricator/bot_fabricator.gd:1086
+#: robots/fabricator/bot_fabricator.gd:1071 robots/fabricator/bot_fabricator.gd:1077 robots/fabricator/bot_fabricator.gd:1094
 #: ui/list_detail.gd:587 ui/profile_picker.gd:115
 msgid "ACTIVE"
 msgstr "ACTIVO"
 
-#: robots/fabricator/bot_fabricator.gd:1063
+#: robots/fabricator/bot_fabricator.gd:1071
 msgid "Building a %s, %d%%"
 msgstr "Construyendo: %s, %d%%"
 
-#: robots/fabricator/bot_fabricator.gd:1069
+#: robots/fabricator/bot_fabricator.gd:1077
 msgid "Next check in %s"
 msgstr "Próxima revisión en %s"
 
-#: robots/fabricator/bot_fabricator.gd:1084 tools/audit_fabricator.gd:438
+#: robots/fabricator/bot_fabricator.gd:1092 tools/audit_fabricator.gd:438
 msgid "SAVING"
 msgstr "AHORRO"
 
-#: robots/fabricator/bot_fabricator.gd:1086 tools/audit_fabricator.gd:349 ui/bench_bots.gd:489
+#: robots/fabricator/bot_fabricator.gd:1094 tools/audit_fabricator.gd:349 ui/bench_bots.gd:489
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:718 ui/bench_lists.gd:81
 #: ui/bench_lists.gd:228 ui/holo_frame.gd:336 ui/list_detail.gd:991
 #: ui/rockets_panel.gd:132 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
@@ -2078,31 +2082,31 @@ msgstr "¡%s se atascó en la arena! Abre el mapa de Juno y ve a Ayuda."
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "¡%s se atascó en el barro! Abre el mapa de Juno y ve a Ayuda."
 
-#: robots/sphere/sphere_fleet.gd:88
+#: robots/sphere/sphere_fleet.gd:95
 msgid "Your Parts Finder is already on duty."
 msgstr "Tu Buscapiezas ya está trabajando."
 
-#: robots/sphere/sphere_fleet.gd:91
+#: robots/sphere/sphere_fleet.gd:98
 msgid "A Parts Finder is already on order."
 msgstr "Ya has pedido un Buscapiezas."
 
-#: robots/sphere/sphere_fleet.gd:110
+#: robots/sphere/sphere_fleet.gd:117
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "Tardará 1 min. Puedes seguir limpiando."
 
-#: robots/sphere/sphere_fleet.gd:122 story/objectives.gd:1565
+#: robots/sphere/sphere_fleet.gd:129 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "¡%s listo! Vuelve al taller de robots para sacarlo."
 
-#: robots/sphere/sphere_fleet.gd:251 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:258 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "%s construido."
 
-#: robots/sphere/sphere_fleet.gd:254
+#: robots/sphere/sphere_fleet.gd:261
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "¡Te presento a %s! Tu primer Scoopie ya está limpiando."
 
-#: robots/sphere/sphere_fleet.gd:256
+#: robots/sphere/sphere_fleet.gd:263
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s está construido. Empieza a limpiar."
 
@@ -3838,7 +3842,7 @@ msgstr "Constrúyelo en el Patio de aterrizaje de Verdance."
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
-#: systems/homeward_director.gd:557 ui/pause_menu.gd:95
+#: systems/homeward_director.gd:557 ui/pause_menu.gd:97
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
@@ -4057,7 +4061,7 @@ msgstr "E   saludar a la Patrulla de gnomos"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Todos los pedestales están llenos. El Museo está completo: todo lo que Lumi encontró, guardado para quien venga después."
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "F9: prueba de velocidad"
 
@@ -4446,7 +4450,7 @@ msgstr "de %s, de %s"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4803,8 +4807,8 @@ msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "Lleva los fardos mientras el equipo limpia el siguiente hexágono."
 
 #: systems/glim/glim_guide.gd:593 data/objectives.json:objectives[hex10].lines
-msgid "Let's clear ten hexes. I'll count the crew's, too."
-msgstr "Vamos a limpiar diez hexágonos. También contaré los del equipo."
+msgid "Let's clear five hexes. I'll count the crew's, too."
+msgstr "Vamos a limpiar cinco hexágonos. También contaré los del equipo."
 
 #: systems/glim/glim_guide.gd:603
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
@@ -4988,8 +4992,9 @@ msgstr "El fabricador cobra cada robot al empezar a construirlo."
 msgid "Machines"
 msgstr "Máquinas"
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:176 tools/walk_opening.gd:1188
-#: tools/walk_pad.gd:573 ui/main_menu.gd:427 ui/pause_menu.gd:144
+#: tools/focus_shot.gd:65 tools/full_run.gd:469 tools/title_walk.gd:176
+#: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:427
+#: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "Salir"
 
@@ -4998,7 +5003,7 @@ msgstr "Salir"
 msgid "Upgrade"
 msgstr "Mejorar"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:100
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:102
 msgid "Watch the opening again"
 msgstr "Ver el comienzo otra vez"
 
@@ -5033,7 +5038,7 @@ msgid "Erase and start"
 msgstr "Borrar y empezar"
 
 #: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:425
-#: ui/main_menu.gd:832 ui/pause_menu.gd:140
+#: ui/main_menu.gd:832 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -6451,7 +6456,7 @@ msgstr "Foto"
 msgid "Photos you take in photo mode show up here."
 msgstr "Las fotos que hagas en el modo foto aparecen aquí."
 
-#: ui/extras_panel.gd:283 ui/pause_menu.gd:114 ui/pause_menu.gd:123
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:116 ui/pause_menu.gd:125
 msgid "Photo mode  [%s]"
 msgstr "Modo foto  [%s]"
 
@@ -6535,7 +6540,7 @@ msgstr "Mezcla · Usa 0 para omitir un modelo."
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "Se paga al iniciar el montaje. Pon la proporción a cero para omitir ese modelo."
 
-#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "Reanudar"
 
@@ -7686,21 +7691,25 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "Genérico"
 
-#: ui/pause_menu.gd:107
+#: ui/pause_menu.gd:109
 msgid "Skip tutorial"
 msgstr "Saltar tutorial"
 
-#: ui/pause_menu.gd:125 ui/pause_menu.gd:132 ui/pause_menu.gd:267
+#: ui/pause_menu.gd:127 ui/pause_menu.gd:134 ui/pause_menu.gd:286
 msgid "Radio  [%s]"
 msgstr "Radio  [%s]"
 
-#: ui/pause_menu.gd:135 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:137 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Recuerdos"
 
-#: ui/pause_menu.gd:145
+#: ui/pause_menu.gd:148 ui/pause_menu.gd:266
 msgid "Saves the game and goes back to the title screen."
 msgstr "Guarda la partida y vuelve a la pantalla de título."
+
+#: ui/pause_menu.gd:249
+msgid "Quit without saving"
+msgstr "Salir sin guardar"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -13857,7 +13866,7 @@ msgstr "Construye un Scoopie"
 msgid "Earn 3,000 cubes"
 msgstr "Gana 3.000 cubos"
 
-#: data/goals.json:goals[hex_5].text
+#: data/goals.json:goals[hex_5].text data/objectives.json:objectives[hex10].text
 msgid "Clean 5 hexes"
 msgstr "Limpia 5 hexágonos"
 
@@ -13865,7 +13874,7 @@ msgstr "Limpia 5 hexágonos"
 msgid "Clean 7 hexes"
 msgstr "Limpia 7 hexágonos"
 
-#: data/goals.json:goals[hex_10].text data/objectives.json:objectives[hex10].text data/radio.json:songs[verdance_sweep].hint
+#: data/goals.json:goals[hex_10].text data/radio.json:songs[verdance_sweep].hint
 msgid "Clean 10 hexes"
 msgstr "Limpia 10 hexágonos"
 
@@ -20654,6 +20663,9 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Let's clear ten hexes. I'll count the crew's, too."
+#~ msgstr "Vamos a limpiar diez hexágonos. También contaré los del equipo."
 
 #~ msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
 #~ msgstr "Encontrado: %s. Guardado en Pausa > Recuerdos > Tesoros."
