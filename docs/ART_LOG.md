@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check for review changes first. Deliver the verified distance meshes for tyre_01 next. Wait for a review slot before starting cracked tyre 02.
+**Next step** — Check the lead’s decisions on the ten queued pieces. Fix any requested changes first. When a review slot opens, build cracked tyre 02 in atlas slot 11.
 
 ## Production art
 
@@ -19,7 +19,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Load the li
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) · [Mesh](../assets/litter/bag_01.res) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) · [Mesh](../assets/litter/bag_02.res) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) · [Mesh](../assets/litter/bag_03.res) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | READY FOR REVIEW |
+| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) · [Mesh](../assets/litter/tyre_01.res) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | READY FOR REVIEW |
 
 ## Verdance field check · first ten
 
@@ -35,9 +35,17 @@ I inspected each model in Godot 4.7.2 and in fresh single-hub Verdance sessions 
 
 ### Import check
 
-The color and ORM maps use high-quality GPU compression. The normal map uses two-channel compression. All three retain 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the set on the desktop test renderer, down from 48 MiB. The source PNGs are unchanged. The neutral-floor renders use the revised import settings. The Verdance captures above predate compression.
+The color and ORM maps use high-quality GPU compression. The normal map uses two-channel compression. All three retain 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the set on the desktop test renderer, down from 48 MiB. The source PNGs are unchanged. The neutral-floor renders and the Verdance captures above use the revised import settings. The street views show the Low near meshes.
 
 On the GLBs, the automatic reductions selected by `AssetLib.lite` and `JunkLod.far_mesh` can drop the bag ties, collapse the tyre or lift parts of a bag above the ground. The linked Mesh resources have hand-built reductions instead. The full-detail surface matches the imported GLB including UVs, normals and tangents. Each has six reduced index buffers, with corresponding shadow levels. Load one version of a piece. Keep the source GLB for interchange.
+
+### Distance checks
+
+[Low at 7.25 m](bakeoff/codex/production/low_10.png) · [Low detail](bakeoff/codex/production/low_detail.png) · [Far at 30 m](bakeoff/codex/production/far_10.png) · [Far detail](bakeoff/codex/production/far_detail.png)
+
+I checked each piece at every distinct reduction in Godot. With the .res meshes supplied to the existing selectors in a temporary test, Low near uses 300–320 triangles per piece. Medium, High and Ultra near use 468–500. Far uses 70–80, 110–120, 160–180 and 220–240 respectively. The tyre keeps an open centre and each bag keeps its knot. At the lowest two levels, the bags omit the protruding rubbish. The cans are only a few pixels across at 30 m.
+
+For integration, use the same full ArrayMesh as the input for both distance bands. The measured counts assume the current budgets in `AssetLib.lite` and `JunkLod.far_mesh`. An import of the source GLB alone generates different reductions. The field tests used temporary placement only.
 
 ## Closed character tests
 
