@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the rearward mast adjustment on Parts Finder at full lift for slot 43. Then Multibot and Skimmer.
+**Next step** — Check Multibot’s cartridge rack and raised scoop for slot 44, then check Skimmer at the lake.
 
 ## Production art
 
@@ -199,6 +199,7 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 |---|---|---:|---:|---|---|
 | Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
 | Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | READY FOR REVIEW |
+| Parts Finder | [finder.glb](../assets/helpers/finder.glb) · 4,286 stored | 10,428 / 10,978 / 11,076 / 13,236 | 572 / 596 | [Verdance](bakeoff/codex/production/finder43_lane.jpg) · [Detail](bakeoff/codex/production/finder43_shop.jpg) | READY FOR REVIEW |
 
 ¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
 
@@ -217,6 +218,8 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 | Restored | (.30, .60, .10) | (.24, .49, −.41) | (0, −.13, .03) |
 | Salvage | (−.30, .50, .10) | (−.24, .49, −.41) | (.07, −.11, −.05) |
 | Modern | (.30, .60, .10) | (.24, .49, −.41) | (−.05, −.15, −.07) |
+
+**Parts Finder** — `sc_body_finder` carries the lead screw, twin feeds and heat sinks. The original throw clips the scanner. The support in this file is already 80 mm farther aft. Shift the game’s mast, dish and glowing ring as a unit by adding 0.08 to `top.z` in the Finder branch before computing `sensor`. Leave the body where it is. With this adjustment I found no strikes in the 428 captured poses.
 
 ## Haul Bug · current game, for the lead
 
