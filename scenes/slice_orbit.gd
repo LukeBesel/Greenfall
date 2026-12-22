@@ -634,6 +634,8 @@ func interact_prompt(p: Patch) -> String:
 
 
 func any_modal_open() -> bool:
+	if not w.is_inside_tree():  # on the way out to the title, the input guard still asks for a frame
+		return false
 	var radio := w.get_node_or_null("TunesPicker") as TunesPicker
 	if radio and radio.is_open:
 		return true
@@ -651,6 +653,8 @@ func any_modal_open() -> bool:
 ## the system map, the rocket's list) and any screen that pauses the game (photo mode):
 ## no key opens a second screen over it. Also while the opening film plays.
 func any_screen_open() -> bool:
+	if not w.is_inside_tree():
+		return false
 	if any_modal_open() or w.get_tree().paused:
 		return true
 	var film: Variant = w.get("intro")
