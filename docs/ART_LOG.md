@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the corroded inner wall of barrel 02 and run the day and night checks. Check the lead’s review before slot 21.
+**Next step** — Inspect the second batch in Verdance by day and at night. Check the lead’s decisions for slots 11–20, then resume with glass 03 when a slot opens.
 
 ## Production art
 
