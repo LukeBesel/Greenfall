@@ -77,10 +77,17 @@ func planet_cap() -> int:
 	return BotFabricator.cap_for_cells(GlobeSpec.cells_for(freq)) if crew != null else 0
 
 
+## Lumi stands at a far base with no robot of its own yet. The base cannot be woken without one, and
+## no robot can be sent to a base that is not awake: a full planet must not stop that hire.
+func first_here() -> bool:
+	var here := here_hub()
+	return here >= 0 and here != crew.hub_cell and crew.hub_robots(here).is_empty()
+
+
 func build_block_reason(type_id: String) -> String:
-	# The one Parts Finder is not a crew robot and stays exempt.
+	# The one Parts Finder is not a crew robot and stays exempt. So is a far base's first robot.
 	var cap := planet_cap()
-	if type_id != "finder" and cap > 0 and robot_total() >= cap \
+	if type_id != "finder" and cap > 0 and robot_total() >= cap and not first_here() \
 			and PlanetRobots.allowed_here(type_id, count(type_id)) and Research.robot_unlocked(type_id):
 		return tr("No room for more robots.")
 	if type_id == "finder":
