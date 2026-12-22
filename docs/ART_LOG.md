@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Recheck both closed barrel lids and test the second set by day and night. Check the lead’s review before starting slot 21.
+**Next step** — Review the deformed lid, side folds and seal on barrel 03. Check the lead’s decisions before slot 21.
 
 ## Production art
 
@@ -35,7 +35,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 |---|---|---:|---|---|---|---|
 | Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
 | Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 792 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Split reads best facing the player | READY FOR REVIEW |
-| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 796 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid hardware flattens in the far band | READY FOR REVIEW |
+| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 800 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid plugs flatten in the far band | READY FOR REVIEW |
 | Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | READY FOR REVIEW |
 | Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 796 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Crushed to 0.62 m tall | READY FOR REVIEW |
 | Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
