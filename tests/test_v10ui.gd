@@ -262,12 +262,14 @@ func test_new_install_starts_on_high() -> void:
 	var src: String = (load("res://autoload/Settings.gd") as GDScript).source_code
 	assert_true(src.contains("var quality: int = Quality.HIGH"), "the default preset is High")
 	for info: Dictionary in [_info("Apple M1", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU), _info("Apple M2 Max", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU),
-			_info("Intel(R) UHD Graphics 620", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "Windows", {"arch": "x86_64"}),
 			_info("NVIDIA GeForce GTX 1050 Ti", RenderingDevice.DEVICE_TYPE_DISCRETE_GPU, "Windows", {"arch": "x86_64"})]:
 		assert_eq(QualityDetect.first_run_quality(QualityDetect.pick(info)), QualityDetect.HIGH, str(info["adapter"]))
 
 
 func test_hardware_that_cannot_run_high_keeps_low() -> void:
+	for pc: Dictionary in [_info("Intel(R) Graphics", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "Windows", {"arch": "x86_64"}),
+			_info("Intel(R) Iris(TM) Plus Graphics", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "macOS", {"arch": "x86_64"})]:
+		assert_eq(QualityDetect.first_run_quality(QualityDetect.pick(pc)), QualityDetect.LOW, "built-in PC graphics: %s on %s" % [pc["adapter"], pc["os"]])
 	var soft: Dictionary = QualityDetect.pick(_info("llvmpipe (LLVM 15.0.7, 256 bits)", RenderingDevice.DEVICE_TYPE_CPU, "Linux", {"arch": "x86_64"}))
 	assert_eq(QualityDetect.first_run_quality(soft), QualityDetect.LOW, "software GPU (this box)")
 	var compat: Dictionary = QualityDetect.pick(_info("NVIDIA GeForce RTX 4090", RenderingDevice.DEVICE_TYPE_DISCRETE_GPU, "Windows", {"method": "gl_compatibility"}))

@@ -372,3 +372,18 @@ func test_compact_checkbox_tracks_keyboard_and_click_state() -> void:
 	button.gui_input.emit(left)
 	assert_false(button.get_meta("selected"))
 	assert_eq(changes,[true,false])
+
+
+func test_clicking_the_left_arrow_of_a_choice_goes_back() -> void:
+	var panel: SettingsPanel = autofree(SettingsPanel.new())
+	var rows: VBoxContainer = add_child_autofree(VBoxContainer.new())
+	var got: Array[int] = []
+	panel._cycler(rows, "Preset", ["Low", "Medium", "High"], 1, func(i: int) -> void: got.append(i))
+	var b: Button = rows.find_children("*", "Button", true, false)[0]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	for x: float in [0.1, 0.9, 0.5]:
+		click.position = Vector2(x * b.size.x, 18)
+		b.gui_input.emit(click)
+		b.pressed.emit()
+	assert_eq(got, [0, 1, 2] as Array[int], "left arrow back, right arrow and the name forward")
