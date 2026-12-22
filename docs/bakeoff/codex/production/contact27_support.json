@@ -1,6 +1,6 @@
 {
-  "purpose": "Test only. Zero-based vertex indices on the fitted Godot 4.7.2 ArrayMesh for each distance band at unit scale. Recompute for other orientations or a new vertex order.",
-  "art": "6b2a98371",
+  "purpose": "Study only, 22 Dec. Zero-based vertex indices on the fitted Godot 4.7.2 ArrayMesh for each graphics setting and distance band at unit scale. Recompute if the pose or vertex order changes. Seeds and target overlaps are in ART_LOG.md.",
+  "art": "871107fc2",
   "samples": {
     "food_01": {
       "file": "assets/litter/food_01.res",
@@ -30,6 +30,34 @@
             ]
           }
         },
+        "Medium": {
+          "near": {
+            "triangles": 480,
+            "indices": [
+              137,
+              457,
+              458,
+              451,
+              141,
+              452,
+              142,
+              145,
+              143,
+              140,
+              144,
+              139
+            ]
+          },
+          "far": {
+            "triangles": 112,
+            "indices": [
+              137,
+              144,
+              145,
+              139
+            ]
+          }
+        },
         "High": {
           "near": {
             "triangles": 480,
@@ -50,6 +78,38 @@
           },
           "far": {
             "triangles": 176,
+            "indices": [
+              137,
+              142,
+              145,
+              139,
+              141,
+              144,
+              140,
+              143
+            ]
+          }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 480,
+            "indices": [
+              137,
+              457,
+              458,
+              451,
+              141,
+              452,
+              142,
+              145,
+              143,
+              140,
+              144,
+              139
+            ]
+          },
+          "far": {
+            "triangles": 232,
             "indices": [
               137,
               142,
@@ -99,6 +159,38 @@
             ]
           }
         },
+        "Medium": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              212,
+              397,
+              391,
+              392,
+              395,
+              60,
+              387,
+              215,
+              58,
+              386,
+              125,
+              128
+            ]
+          },
+          "far": {
+            "triangles": 112,
+            "indices": [
+              212,
+              128,
+              125,
+              57,
+              60,
+              59,
+              127,
+              58
+            ]
+          }
+        },
         "High": {
           "near": {
             "triangles": 476,
@@ -131,6 +223,41 @@
               396
             ]
           }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              212,
+              397,
+              391,
+              392,
+              395,
+              60,
+              387,
+              215,
+              58,
+              386,
+              125,
+              128
+            ]
+          },
+          "far": {
+            "triangles": 200,
+            "indices": [
+              212,
+              128,
+              125,
+              57,
+              395,
+              60,
+              127,
+              58,
+              59,
+              396,
+              394
+            ]
+          }
         }
       },
       "sha256": "63b39f247601cb7443489c13826986c1fb4e594c795fcc1cfac12cad253b68bf"
@@ -143,19 +270,44 @@
           "near": {
             "triangles": 318,
             "indices": [
-              21,
-              128,
+              12,
+              295,
               547,
-              107,
+              128,
               472,
-              238
+              266
             ]
           },
           "far": {
             "triangles": 80,
             "indices": [
-              21,
-              128
+              12,
+              295
+            ]
+          }
+        },
+        "Medium": {
+          "near": {
+            "triangles": 464,
+            "indices": [
+              12,
+              295,
+              547,
+              437,
+              128,
+              544,
+              3,
+              419,
+              472,
+              421,
+              266
+            ]
+          },
+          "far": {
+            "triangles": 120,
+            "indices": [
+              12,
+              295
             ]
           }
         },
@@ -163,32 +315,59 @@
           "near": {
             "triangles": 464,
             "indices": [
-              21,
-              128,
+              12,
+              295,
               547,
               437,
-              107,
+              128,
               544,
-              8,
+              3,
               419,
               472,
               421,
-              238
+              266
             ]
           },
           "far": {
-            "triangles": 176,
+            "triangles": 180,
             "indices": [
-              21,
+              12,
+              295,
+              60,
+              472
+            ]
+          }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 464,
+            "indices": [
+              12,
+              295,
+              547,
+              437,
               128,
-              72,
+              544,
+              3,
+              419,
               472,
-              238
+              421,
+              266
+            ]
+          },
+          "far": {
+            "triangles": 240,
+            "indices": [
+              12,
+              295,
+              60,
+              472,
+              266
             ]
           }
         }
       },
-      "sha256": "020989c0fe70720a6a14cce20a91db794d6161da27859f64f365bd932ca44028"
+      "sha256": "51e7605117c547336ebb4b629620880ff57bb16cab522f645dbb9a1e7f89e41a"
     },
     "glass_03": {
       "file": "assets/litter/glass_03.res",
@@ -215,17 +394,54 @@
           "far": {
             "triangles": 80,
             "indices": [
-              445,
-              153,
+              97,
               356,
-              48,
+              153,
               218,
+              48,
               152,
               46,
-              31,
+              445,
               43,
+              31,
               0,
-              435
+              158
+            ]
+          }
+        },
+        "Medium": {
+          "near": {
+            "triangles": 500,
+            "indices": [
+              173,
+              43,
+              59,
+              48,
+              167,
+              2,
+              303,
+              195,
+              122,
+              218,
+              153,
+              441
+            ]
+          },
+          "far": {
+            "triangles": 120,
+            "indices": [
+              97,
+              356,
+              153,
+              218,
+              48,
+              152,
+              46,
+              445,
+              43,
+              122,
+              31,
+              0
             ]
           }
         },
@@ -250,23 +466,59 @@
           "far": {
             "triangles": 180,
             "indices": [
-              445,
-              284,
+              97,
               356,
+              284,
+              218,
               277,
               152,
-              218,
+              445,
+              286,
               31,
-              283,
+              0,
+              158,
+              122
+            ]
+          }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 500,
+            "indices": [
+              173,
+              43,
+              59,
+              48,
+              167,
+              2,
+              303,
+              195,
+              122,
+              218,
+              153,
+              441
+            ]
+          },
+          "far": {
+            "triangles": 240,
+            "indices": [
+              97,
+              356,
+              284,
+              218,
+              277,
+              152,
+              445,
+              304,
               286,
               0,
-              122,
-              220
+              303,
+              31
             ]
           }
         }
       },
-      "sha256": "ca1fdf9fcd197c1d2d174c9b761a021c336a6692bdce3527344b315bd7021d97"
+      "sha256": "7750e897959a669670321c8821dd723e0aaeb5740511bbfe68ff1401db741e32"
     },
     "scrap_01": {
       "file": "assets/litter/scrap_01.res",
@@ -297,6 +549,35 @@
               163,
               242,
               46
+            ]
+          }
+        },
+        "Medium": {
+          "near": {
+            "triangles": 404,
+            "indices": [
+              262,
+              141,
+              440,
+              476,
+              163,
+              484,
+              242,
+              55,
+              241,
+              236
+            ]
+          },
+          "far": {
+            "triangles": 120,
+            "indices": [
+              262,
+              141,
+              476,
+              163,
+              46,
+              242,
+              55
             ]
           }
         },
@@ -331,6 +612,38 @@
               236
             ]
           }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 404,
+            "indices": [
+              262,
+              141,
+              440,
+              476,
+              163,
+              484,
+              242,
+              55,
+              241,
+              236
+            ]
+          },
+          "far": {
+            "triangles": 240,
+            "indices": [
+              262,
+              141,
+              440,
+              476,
+              163,
+              484,
+              242,
+              55,
+              241,
+              236
+            ]
+          }
         }
       },
       "sha256": "fc8c48938edbac9fdeaaaefe9bcb390553be70defc9b5cde302258e0fd3bd58d"
@@ -341,16 +654,14 @@
       "quality": {
         "Low": {
           "near": {
-            "triangles": 300,
+            "triangles": 320,
             "indices": [
               235,
               284,
               344,
               234,
-              2,
-              286,
               46,
-              423
+              425
             ]
           },
           "far": {
@@ -358,7 +669,33 @@
             "indices": [
               247,
               284,
-              343
+              570
+            ]
+          }
+        },
+        "Medium": {
+          "near": {
+            "triangles": 492,
+            "indices": [
+              235,
+              284,
+              643,
+              234,
+              2,
+              286,
+              46,
+              423,
+              344,
+              646,
+              425
+            ]
+          },
+          "far": {
+            "triangles": 120,
+            "indices": [
+              235,
+              284,
+              570
             ]
           }
         },
@@ -380,19 +717,44 @@
             ]
           },
           "far": {
-            "triangles": 176,
+            "triangles": 174,
             "indices": [
               235,
               284,
               566,
+              425
+            ]
+          }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 492,
+            "indices": [
+              235,
+              284,
+              643,
               234,
+              2,
+              286,
               46,
-              423
+              423,
+              344,
+              646,
+              425
+            ]
+          },
+          "far": {
+            "triangles": 240,
+            "indices": [
+              235,
+              284,
+              570,
+              425
             ]
           }
         }
       },
-      "sha256": "fa7670868cec59fc2bf9c41f1586d91f599e38ed8b3585fb40f68d291004e01e"
+      "sha256": "bbf3c87e93e7678d0c317024cd7578a6af6a5110d392cf973f8ac757316e19f6"
     },
     "scrap_03": {
       "file": "assets/litter/scrap_03.res",
@@ -417,12 +779,46 @@
           "far": {
             "triangles": 80,
             "indices": [
-              367,
-              23,
+              691,
+              597,
+              717,
+              704,
+              614,
+              608,
+              639,
+              606,
+              664,
+              669,
+              655
+            ]
+          }
+        },
+        "Medium": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              54,
+              326,
               118,
+              235,
               93,
               18,
-              375
+              0,
+              82,
+              15,
+              230,
+              231
+            ]
+          },
+          "far": {
+            "triangles": 120,
+            "indices": [
+              15,
+              230,
+              118,
+              93,
+              235,
+              0
             ]
           }
         },
@@ -455,9 +851,41 @@
               215
             ]
           }
+        },
+        "Ultra": {
+          "near": {
+            "triangles": 476,
+            "indices": [
+              54,
+              326,
+              118,
+              235,
+              93,
+              18,
+              0,
+              82,
+              15,
+              230,
+              231
+            ]
+          },
+          "far": {
+            "triangles": 240,
+            "indices": [
+              367,
+              326,
+              118,
+              93,
+              226,
+              236,
+              82,
+              215,
+              231
+            ]
+          }
         }
       },
-      "sha256": "95d969309ac3bb7daf85086e8ae53659e32aeda19b14328f54f91fd8d3252a5a"
+      "sha256": "01dc07e0d72ae4befe8e7df3bae3df8db73177a7e5a28c090c61893de11a298f"
     }
   }
 }

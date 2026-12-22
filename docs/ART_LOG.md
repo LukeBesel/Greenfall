@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Refresh the contact samples on Verdance’s shared terrain edges for slots 21–27 at all four graphics settings. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Test slots 21–27 together at street scale in the latest Verdance day and night lighting on Low and High. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -145,9 +145,9 @@ For small loose items inside one triangle, try rotating the local up axis onto i
 
 Each row shows the same pose with the current height query, then fitted to one face, then fitted across the seam. I inspected the tin, exhaust and coil on Low in Godot. The exhaust sank 40.9 mm at a junction of six triangles. Using one face reduced that to 17.4 mm. Sampling both distance meshes across the junction reduced it to 4.0 mm and exposed the inlet bend.
 
-I tested the seven fitted pickups below at 120 shared edge midpoints and 120 corners on Verdance seed 4471, with four headings on Low and High. These 13,440 near/far pairs include deliberately steep cases. The current fit left 18 floating draws. The joint fit left none. Across 95% of samples the error against target depth was at most 0.38 mm near and 0.62 mm far. This measures contact for the whole item, including shapes with detached chips. I did not measure runtime cost.
+After updating the jar, tin, exhaust and coil, I retested all seven pickups at 120 edge midpoints and 120 corners on Verdance seed 4471. Four headings on Low, Medium, High and Ultra gave 26,880 near/far pairs. The usual height query left 32 of 53,760 draws floating. The shared offset left none. In 95% of cases the depth error was under 0.37 mm near and 0.58 mm far. The largest far error was 4.16 mm on the exhaust. This measures contact for the whole item. Individual chips can still float. The geometry check includes contact along edges. In the nine staged poses, vertex heights alone matched Godot within 0.05 mm. Runtime cost is untested.
 
-For a static pickup, try the mean normal of the incident faces. Use up to twelve lower vertices per band, including the lowest point and points supporting different tilt directions. Measure their clearance over the actual triangle below each point after the 12 mm shader sink. Use one height adjustment for both meshes to seat the near one at its trial overlap and keep at least 0.5 mm of the far one below the surface. The linked indices document the earlier meshes at `6b2a98371`. Check the file hashes before reusing them.
+For a static pickup, try the mean normal of the incident faces. Use up to twelve lower vertices per band, including the lowest point and points supporting different tilt directions. Measure their clearance over the actual triangle below each point after the 12 mm shader sink. Use one height adjustment for both meshes to seat the near one at its trial overlap and keep at least 0.5 mm of the far one below the surface. The linked indices cover all 56 combinations of item, setting and distance at `871107fc2`. Check the file hashes before reuse.
 
 **Ground contact, slots 21–27** — [Regular camera](bakeoff/codex/production/fitted27_base.jpg) · [Shallower placement](bakeoff/codex/production/fitted27_thin.jpg) · [Close before](bakeoff/codex/production/fitted27_base_near.jpg) · [Close after](bakeoff/codex/production/fitted27_thin_near.jpg) · [Other side](bakeoff/codex/production/fitted27_reverse.jpg)
 
