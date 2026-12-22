@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the full litter atlas and distance bands. Finish the wrecked car, shopping cart and washer for the first large junk review.
+**Next step** — Finish the wrecked estate car’s field meshes and game-camera review, then the cart and washer. Recheck the approval count before any fourth large item.
 
 ## Production art
 
@@ -10,6 +10,7 @@ I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Ve
 
 | Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
 |---|---|---|---|---|
+| 21–27 | [Glass, takeaway and metal](bakeoff/codex/production/batch27_studio.png) | [Day](bakeoff/codex/production/batch27_street.jpg) | [Night](bakeoff/codex/production/batch27_dusk.jpg) | [Closer](bakeoff/codex/production/batch27_street_near.jpg) |
 | 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
 | 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
 
@@ -59,6 +60,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | Two turns replace the wound bundle at the lowest level. | READY FOR REVIEW |
+
+## Verdance field check · slots 21–27 and full atlas
+
+I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
+
+All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,005, 8,385, 6,239, 4,672, 3,128 and 2,116. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
 ## Verdance field check · slots 11–20
 
