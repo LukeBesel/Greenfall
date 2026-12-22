@@ -1,6 +1,42 @@
 # Art log
 
-**Next step** — Check Drip’s four tank fittings, fill indicator and nozzle clearances for slot 42. Then Parts Finder, Multibot and Skimmer.
+**Next step** — Finish [slot 48, the chest incinerator](bakeoff/codex/checkpoint/incinerator/README.md) on the shared yard atlas. Check the five tier swaps at the landing Depot, the mouth, the intake glow, the press stroke and reduced motion. Then test the charger and signal tower.
+
+## Landing yard · slots 46–50
+
+### 47 · Bot Bay · READY FOR REVIEW
+
+[Model](../assets/yard/bot_bay.glb) · [Follow camera](bakeoff/codex/production/bay47_game.jpg) · [Rollout detail](bakeoff/codex/production/bay47_rollout.jpg) · [Side and rear](bakeoff/codex/production/bay47_workshop.jpg) · [Distance comparison](bakeoff/codex/production/bay47_range.jpg) · [Sources and sockets](bakeoff/codex/checkpoint/bay/README.md)
+
+The near bay draws 12,606 triangles idle or 12,822 powered. `BayShell` includes the badge, hoist, stowed arm, loaded shelves, terminal and frame. Keep `BayPad` in place and toggle the 18 indicators on its child `BayRing` with `yard_shaft`. `BayFar` replaces all three with 860 triangles on one surface. Total stored 13,718, including three optional box hulls. Keep the live colliders, anchors, light nodes and purchase logic. Remove `kit_state` and old material overrides from the two mesh nodes. Same 2K yard PBR set as slot 46, original work for Greenfall. The glTF validator reported zero errors and warnings.
+
+I checked the empty and powered workshop, both exit directions and the far mesh at 22.28 m and 28.39 m in temporary Verdance sessions. The follow camera used a 62° field of view and a 7.25 m arm at 10.68 m. The pad light and indicators were on at 3.99 s and off at 4.01 s. I raised the tread and turntable above the uneven paving and retested the supports over 128 angle intervals. The original travel height leaves at least 37 mm between the combined crew envelope and the upright hardware on level ground. A simulated 100 mm lift still left 7 mm of clearance. Prefer the near mesh during a build and keep it until the bay is under 70 pixels wide. The distance panels show both meshes at the same positions, full on the left.
+
+**Integration checks** — [Timer](bakeoff/codex/production/bay47_timer.jpg) shows the stock label obscured by the badge and the tested local position (0, 3.50, 0.50) clear of it. [Wheel height](bakeoff/codex/production/bay47_clearance.jpg) shows the approved bots at terrain height on the left and the tested lift on the right. The close views use those trial offsets. Scoopie at +96 mm was within 4 mm of all four contacts. Haul Bug at +94 mm, 0.43 m into rollout, had five wheels within 6 mm and one 29 mm above the lower paving. Follow the visual deck height onto the quay and taper the offset as the wheels leave it. No runtime changes here.
+
+**Handoff after 46** — The lead approved slots 1–40. The five helpers and this workbench are ready for review. The [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) have geometry but still need materials, validation and in-game checks. The charger and signal tower have mesh studies, with export, socket and light tests still to do. The [building studies](bakeoff/codex/checkpoint/README.md) need finished materials and field tests. Nature, decals and model icons follow the remaining buildings and stations. Lumi and Juno are unchanged.
+
+### 46 · Settlers’ workbench · READY FOR REVIEW
+
+[Model](../assets/yard/workbench.glb) · [Before and after repair](bakeoff/codex/production/workbench46_game.jpg) · [Tools, cabinet and lamps](bakeoff/codex/production/workbench46_detail.jpg) · [Distance check](bakeoff/codex/production/workbench46_range.jpg)
+
+The broken bench draws 9,778 triangles near or 648 far. The repaired bench draws 9,134 or 600. The library stores 20,172 triangles including the alternate states and one 12-triangle `BenchSolid-convcolonly` hull. Metres, +Y up, +Z towards the operator, origin at the floor. The glTF validator reported zero errors and warnings.
+
+I inspected both states in a temporary Verdance session with the new meshes fitted to the existing bench. The first pair uses the 62° follow camera, 7.25 m arm and 9.97 m range. The last strip shows the full repaired mesh, the far replacement and the broken far mesh at 25.73 m, enlarged 3×. I adjusted the distant drawers after the first comparison. The repair tween brought the board and drawer back to their sockets, hid the scraps and settled both lights on at 1.15 s. The loose props still have the old straight return path through the cabinet. [Assembly notes and suggested arcs](bakeoff/codex/checkpoint/workbench/README.md) are for the lead. No gameplay code changed.
+
+Keep child 0 and its `yard_bench` metadata. Replace its mesh with `Body`. Keep `Upper` with its sign, `Drawer` at (−0.65, 0.54, 0) once, `Lantern` and `Scraps` under that child. Add `Worn` to the first four names while broken, then `Far` to any name for distance. Hide scraps after repair. Keep the existing lights and use `LanternWorn` for the unlit frames of the flicker. Remove old `kit_state` metadata and material overrides on replaced meshes. Match the `Yard`, `Lamp` and `Pilot` surfaces by name. Use the site's existing collision when integrating.
+
+**Shared yard materials** — Original meshes and procedural surfaces made for Greenfall, using the team's yard dimensions and sockets. No outside assets. The five stations share one 2,048 × 2,048 PBR set with [base colour](../assets/yard/yard_color.png), [tangent normal](../assets/yard/yard_normal.png) and [occlusion, roughness and metalness](../assets/yard/yard_orm.png). Keep the textures beside the GLBs. Godot 4.7.2 imports use `compress/high_quality=false` with mipmaps. Each GLB is a parts library. Mount one state and detail level at a time.
+
+## Earlier checkpoint · 22 December 2026, 21:22 UTC
+
+**Done** — The lead approved and merged slots 1–40, including the 27 litter pieces, large junk, Vision TV, scrap beetle, Scoopie and Haul Bug. Slots 41–45 are pushed and awaiting review. [Seedling, Drip, Parts Finder, Multibot and Skimmer](bakeoff/codex/production/stage45.jpg) share the crew atlas. All five have game-camera views and attachment notes below. No rework requests are open. The in-game Lumi and Juno remain unchanged.
+
+**For the lead** — The five new helpers still need game integration. See the notes below for Drip’s hose, the Finder mast offset and Skimmer’s lift clearance and far materials. The [lake view](bakeoff/codex/production/skimmer45_lake.jpg) shows a gap under the pontoons at the current spawn height. I left the waterline and game scripts untouched.
+
+**Half finished** — The [source checkpoint](bakeoff/codex/checkpoint/README.md) contains 62 editable meshes, ten building material fields, assembly notes and construction previews. The workbench, [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five chest incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) still need the yard atlas, export, motion checks and game-camera review. The [shop](bakeoff/codex/checkpoint/shop/README.md) and [factory](bakeoff/codex/checkpoint/factory/README.md) studies need leaf, stem and glass materials, a finished trim sheet and checks on adjacent walls. These drafts are outside the review queue.
+
+**After the workbench** — Finish Bot Bay (47), the chest drop-off incinerator (48), charger (49) and signal tower (50), in that order. Use `compress/high_quality=false` for new textures. Keep at most ten assets awaiting review. Then resume buildings, nature, remaining stations, ground decals and icons rendered from the models.
 
 ## Production art
 
@@ -198,6 +234,10 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 | Job | Body library | Near, assembled¹ | Far | Gameplay | Status |
 |---|---|---:|---:|---|---|
 | Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
+| Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | READY FOR REVIEW |
+| Parts Finder | [finder.glb](../assets/helpers/finder.glb) · 4,286 stored | 10,428 / 10,978 / 11,076 / 13,236 | 572 / 596 | [Verdance](bakeoff/codex/production/finder43_lane.jpg) · [Detail](bakeoff/codex/production/finder43_shop.jpg) | READY FOR REVIEW |
+| Multibot | [multibot.glb](../assets/helpers/multibot.glb) · 4,246 stored | 10,772 / 11,322 / 11,420 / 13,580 | 572 / 596 | [Verdance](bakeoff/codex/production/multibot44_lane.jpg) · [Detail](bakeoff/codex/production/multibot44_shop.jpg) | READY FOR REVIEW |
+| Skimmer | [skimmer.glb](../assets/helpers/skimmer.glb) · 11,820 stored | 8,894 / 9,438 / 8,918 / 9,002 | 632 / 640 | [Verdance](bakeoff/codex/production/skimmer45_lake.jpg) · [Catch](bakeoff/codex/production/skimmer45_catch.jpg) | READY FOR REVIEW |
 
 ¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
 
@@ -206,6 +246,28 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Distance switch** — The live role attachments created with `_mi` and `_rod` can stay visible beyond the worker’s 34 m cutoff. I tested giving those meshes the same visibility end and 3 m margin as `_wpart`. Set that before any shadow-only early exit. This removes 384–1,288 unnecessary triangles per distant unit. Keep the existing face and lamp behaviour.
 
 **Seedling** — `sc_body_seedling` adds a raised seed drum mount, a graduated inspection slot, band latches and a chute collar. The sprout and SEEDS stencil are the game’s. Checked all 107 captured poses on each finish, including the overhead throw. No moving part hit the new fittings. No role socket moves.
+
+**Drip** — Choose `sc_body_drip_restored` (3,854 triangles), `_salvage` (3,878), `_modern` (3,838) or `_hover` (3,702). The four pressure fittings share the tank’s body pivot. Keep the moving level, gauge and spray effect. I checked the [live fill indicators](bakeoff/codex/production/drip42_fill.jpg) at settings of 24%, 57% and 98% on all four versions. The added round pressure dial is a fixed part.
+
+**Hose clearance for the lead** — The original cable and nozzle cross the lift and visor. These are the body-local points I tested in metres. Keep the original tank end, radius and material. Change the other two cable points and apply the last column to all front nozzle pieces and `nozzle_point`. Hover needs no change. These offsets hide part of the hose inside the body. I checked the reroute on screen and in a sweep of 107 captured poses and 318 intermediate poses per wheeled look.
+
+| Finish | Cable control | Cable end | Nozzle translation |
+|---|---|---|---|
+| Restored | (.30, .60, .10) | (.24, .49, −.41) | (0, −.13, .03) |
+| Salvage | (−.30, .50, .10) | (−.24, .49, −.41) | (.07, −.11, −.05) |
+| Modern | (.30, .60, .10) | (.24, .49, −.41) | (−.05, −.15, −.07) |
+
+**Parts Finder** — `sc_body_finder` carries the lead screw, twin feeds and heat sinks. The original throw clips the scanner. The support in this file is already 80 mm farther aft. Shift the game’s mast, dish and glowing ring as a unit by adding 0.08 to `top.z` in the Finder branch before computing `sensor`. Leave the body where it is. With this adjustment I found no strikes in the 428 captured poses.
+
+**Multibot** — `sc_body_multibot` adds a braced tool tray, hose couplings, a valve on the green cartridge, jaw inserts and retaining rails. The three tool colours and MULTI stencil remain live. No socket changes. The lift clears the rack in all 107 recorded poses per finish.
+
+**Skimmer** — [Five helpers at the same scale](bakeoff/codex/production/stage45.jpg). The four lake views are native crops from Verdance cell 99802 with the real follow camera. The count above includes visible rig meshes at rest, excluding the ground card. With a wet catch I counted 10,094 / 10,638 / 10,118 / 10,202 triangles. The 11,820 stored triangles include all alternatives and a 12-triangle placement hull.
+
+Keep the procedural Skimmer, its moving catch, corks, net, facial expressions, live glow and paint. After `RobotFarProxy.build`, use `_wpart` with shadows off and identity transforms. Attach one of `sk_restored` (also Modern), `sk_salvage` or `sk_hover` to `_body`, `sk_head` to `_head`, and `sk_lift` and `sk_hoop` to the existing lift and hoop under the `sk` metadata. Keep the imported `Forge` material. `sk_launch-convcolonly` is for placement checks.
+
+**Distance check** — Save the live far mesh’s material from surface 0 before switching to the matching `sk_far_restored`, `sk_far_salvage` or `sk_far_hover`. Override surface 0 with that same vertex-colour material and surface 1 with `_eye_mat`. The bare imported material rendered white at range in Godot 4.7.2. [31.3 m above, 40.7 m below](bakeoff/codex/production/skimmer45_range.jpg) shows the corrected result. Far counts dropped from 1,027 / 1,331 / 1,027 / 1,043 to 632 / 640 / 632 / 640.
+
+**Motion and height for the lead** — The game’s high lift can carry the wet catch through the head. In the temporary test I moved the neck forward by up to 75 mm after the existing bob, using `neck.position.z = NECK_Z - .075 * smoothstep(70.0, 100.0, float(shown[1]))`. The pontoons sit visibly above the lake in the current placement. Water height, gameplay and animation code are unchanged.
 
 ## Haul Bug · current game, for the lead
 
