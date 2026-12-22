@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish the scrap beetle for slot 38. Test the separate amber lamps, shell hinges, six leg pivots and feelers under the game’s walk and notice motions. Then hand off Scoopie.
+**Next step** — Test both scrap beetle meshes for slot 38 against the walk, notice and recoil poses in Godot. Check that each beetle can brighten its own lamps. Scoopie follows.
 
 ## Production art
 
@@ -10,12 +10,17 @@ I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Ve
 
 | Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
 |---|---|---|---|---|
+| 31–35 | [Appliances, metal, computers](bakeoff/codex/production/stage35.jpg) | [Day](bakeoff/codex/production/avenue36_street.jpg) | [Night](bakeoff/codex/production/avenue36_dusk.jpg) | [Closer](bakeoff/codex/production/avenue36_street_near.jpg) |
 | 28–30 | [Car, trolley and washer](bakeoff/codex/production/road30.png) | [Day](bakeoff/codex/production/road30_street.jpg) | [Night](bakeoff/codex/production/road30_dusk.jpg) | [Closer](bakeoff/codex/production/road30_street_near.jpg) |
 | 21–27 | [Glass, takeaway and metal](bakeoff/codex/production/batch27_studio.png) | [Day](bakeoff/codex/production/batch27_street.jpg) | [Night](bakeoff/codex/production/batch27_dusk.jpg) | [Closer](bakeoff/codex/production/batch27_street_near.jpg) |
 | 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
 | 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
 
-The lead approved slots 1–10 in `1f6c7e50f`, 11–20 in `23c930055` and 21–30 in `195335530`. All 30 are merged. The lead reports placement complete for 1–20 and in progress for 21–30. The next six are the fridge, dumpster, tangled metal, CRT monitor, computer case and a compact hatchback.
+The lead approved and merged slots 1–10 in `1f6c7e50f`, 11–20 in `23c930055`, 21–30 in `195335530` and 31–35 in `c57056c37`. The last report places 1–10 in game and says 11–30 are being added to streets and heaps.
+
+**Two wrecks, slots 28 and 36** — [Low](bakeoff/codex/production/avenue36_pair.jpg) · [High geometry](bakeoff/codex/production/avenue36_pairhigh.jpg) · [Landmarks](bakeoff/codex/production/avenue36_pairfull.jpg) · [Rear impact](bakeoff/codex/production/avenue36_pairrear.jpg) · [Night](bakeoff/codex/production/avenue36_pairnight.jpg)
+
+I placed both cars and the five objects in the row above in two passes at the same Verdance crossing on `c57056c37`. The daylight and night views use the actual 7.25 m follow camera at pitch −0.27, vertical FOV 62°, 1920 × 1080. The staged placement checks scale and ground contact. The town, roads and distant litter come from the game. Low draws 320 triangles for the blue estate and 316 for the mustard hatch. High geometry uses 700 each with the same Low lighting. The close view of the five appliances and scrap pieces uses a longer lens and the landmark meshes.
 
 **Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
 
