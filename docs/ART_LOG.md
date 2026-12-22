@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check whether the open clamshell needs deeper moulding to clear paved streets. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the foil tray floor at 90%, 100% and 110% street scale. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -55,7 +55,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | APPROVED |
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | APPROVED |
 | Broken glass · amber preserve jar | [glass_03.glb](../assets/litter/glass_03.glb) · [Mesh](../assets/litter/glass_03.res) | 792 | 2K · slot 21 | [Game](bakeoff/codex/production/glass_03_game.jpg) · [Detail](bakeoff/codex/production/glass_03_detail.jpg) | Opaque amber. [Low](bakeoff/codex/production/glass_03_lowdetail.jpg) retains all three chips and the rolled cap edge. [Far](bakeoff/codex/production/glass_03_fardetail.jpg) drops the chips. | READY FOR REVIEW |
-| Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The base falls into shade behind the lid. | READY FOR REVIEW |
+| Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The raised foot keeps the interior clear of paved streets in the tested poses. | READY FOR REVIEW |
 | Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | The paper seal bends back at the torn corners. Its printed side faces away from the opening. | READY FOR REVIEW |
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
@@ -125,6 +125,10 @@ The last column gives the overlap I tried on a flat 30 mm street, measured to th
 **Tin detail** — [Low near](bakeoff/codex/production/food_03_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_03_fardetail.jpg)
 
 The folded joint spans 20.5 mm on Low near, up from 3.3 mm. The smallest mesh keeps the outer rim in contact when tipped. With the default placement, three small gaps became zero across 672 fitted checks covering the seven pieces, two poses, three scales, two surfaces, four quality settings and both distance bands. Blender confirmed the lid meets the can at all seven levels. Triangle counts and atlas maps are unchanged.
+
+**Clamshell** — [Reverse](bakeoff/codex/production/food_01_back.jpg) · [Low near](bakeoff/codex/production/food_01_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_01_fardetail.jpg)
+
+The old floor sat 12.7–13.4 mm below the road. The pressed base now leaves 1.9–6.4 mm of clearance in all 48 road checks using the fit above, after the shader sink. The ribs, grease spots and latch read on Low. The 80-triangle mesh drops the latch. Earlier street and studio group views show the shallower foot. Raw terrain needs a separate placement check.
 
 **Foil tray** — [Printed side](bakeoff/codex/production/food_02_back.jpg) · [Low near](bakeoff/codex/production/food_02_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_02_fardetail.jpg)
 
