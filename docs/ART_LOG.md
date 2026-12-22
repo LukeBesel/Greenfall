@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect and submit plastic bottle · amber cap on the shared litter atlas.
+**Next step** — Inspect and submit torn bag · can on the shared litter atlas.
 
 ## Production art
 
@@ -15,6 +15,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Reuse the f
 | Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) | 780 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | Check on terrain | READY FOR REVIEW |
 | Plastic bottle · folded neck | [bottle_02.glb](../assets/litter/bottle_02.glb) | 796 | 2K · slot 5 | [Game](bakeoff/codex/production/bottle_02_game.png) · [Detail](bakeoff/codex/production/bottle_02_detail.png) · [Scale](bakeoff/codex/production/scale_5.png) | Check on terrain | READY FOR REVIEW |
+| Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Check on terrain | READY FOR REVIEW |
 
 ## Closed character tests
 
