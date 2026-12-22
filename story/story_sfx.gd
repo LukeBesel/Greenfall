@@ -57,6 +57,11 @@ static func finish_pending() -> void:
 	if _box_task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_box_task)
 		_box_task = -1
+	if _vision_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_vision_task)
+		_vision_task = -1
+		_visions.merge(_vision_made, true)
+		_vision_made = {}
 
 
 static func stream(id: String) -> AudioStream:
@@ -191,4 +196,248 @@ static func _music_box() -> PackedFloat32Array:
 				var t: float = float(i) / RATE
 				b[s0 + i] += sin(TAU * fl * t) * exp(-t * 2.5) * 0.08
 		start += float(n[1]) * beat
+	return b
+
+
+# --- The visions on the old TVs (story/vision_player.gd) ------------------------------------------
+# Long quiet beds, made on a worker thread when Lumi comes near a set, kept for the session.
+
+## What each vision plays: [bed, volume dB, loops].
+const VISION_BEDS: Dictionary = {
+	"static": [["v_static", -16.0, true]],
+	"sea": [["v_deep", -15.0, true], ["v_songs", -12.0, false]],
+	"ferns": [["v_insects", 0.0, true], ["v_herd", -6.0, false]],
+	"birds": [["v_wind", -2.0, true], ["v_cranes", 0.0, false]],
+	"town": [["v_crickets", 2.0, true], ["v_street", 3.0, true], ["v_box", -17.0, false]],
+	"leaving": [["v_wind", -2.0, true], ["v_rocket", -10.0, false], ["v_empty", -6.0, false]],
+}
+
+static var _visions: Dictionary = {}      # bed -> AudioStreamWAV
+static var _vision_made: Dictionary = {}  # filled by the worker, merged when it is done
+static var _vision_task: int = -1
+
+
+## Starts making a vision's sounds; cheap to call again.
+static func prewarm_vision(kind: String) -> void:
+	if _vision_task >= 0:
+		if not WorkerThreadPool.is_task_completed(_vision_task):
+			return
+		finish_pending()
+	var want: Array[String] = []
+	for k: String in ["static", kind]:
+		for b: Array in VISION_BEDS.get(k, []):
+			if not _visions.has(b[0]):
+				want.append(str(b[0]))
+	if want.is_empty():
+		return
+	_vision_task = WorkerThreadPool.add_task(func() -> void:
+		for id: String in want:
+			_vision_made[id] = _vision_bed(id))
+
+
+static func vision_ready(kind: String) -> bool:
+	if _vision_task >= 0 and WorkerThreadPool.is_task_completed(_vision_task):
+		finish_pending()
+	for b: Array in VISION_BEDS.get(kind, []):
+		if not _visions.has(b[0]):
+			return false
+	return true
+
+
+## A bed, or null while it is still being made.
+static func vision_bed(id: String) -> AudioStreamWAV:
+	return _visions.get(id) as AudioStreamWAV
+
+
+static func _vision_bed(id: String) -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(id)
+	match id:
+		"v_static": return wav(FaunaSounds.loopify(_v_static(rng), 0.4), true)
+		"v_deep": return wav(FaunaSounds.loopify(_v_deep(rng), 1.5), true)
+		"v_songs": return wav(_v_songs())
+		"v_insects": return FaunaSounds.wav(FaunaSounds.insects(rng), true)
+		"v_herd": return wav(_v_herd(rng))
+		"v_wind": return FaunaSounds.wav(FaunaSounds.wind(rng), true)
+		"v_cranes": return wav(_v_cranes(rng))
+		"v_crickets": return FaunaSounds.wav(FaunaSounds.crickets(rng), true)
+		"v_street": return wav(FaunaSounds.loopify(_v_street(rng), 1.0), true)
+		"v_box": return wav(_music_box())
+		"v_rocket": return wav(_v_rocket(rng))
+		"v_empty": return wav(_v_empty(rng))
+	return wav(_buf(0.1))
+
+
+## Snow on an old set, with the edge taken off.
+static func _v_static(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(2.4)
+	var lp: float = 0.0
+	var slow: float = 0.0
+	for i: int in b.size():
+		var n: float = rng.randf_range(-1.0, 1.0)
+		lp += (n - lp) * 0.32
+		slow += (rng.randf_range(-1.0, 1.0) - slow) * 0.0006
+		b[i] = lp * (0.55 + 6.0 * slow) * 0.7
+	return b
+
+
+## Under water: a slow pressure, and small bubbles far off.
+static func _v_deep(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(9.5)
+	var a: float = 0.0
+	var c: float = 0.0
+	for i: int in b.size():
+		var t: float = float(i) / RATE
+		a += (rng.randf_range(-1.0, 1.0) - a) * 0.03
+		c += (a - c) * 0.03
+		b[i] = c * 3.2 * (0.7 + 0.3 * sin(TAU * t / 4.0))
+	for k: int in 26:
+		var at: int = int(rng.randf_range(0.0, 9.0) * RATE)
+		var f: float = rng.randf_range(260.0, 620.0)
+		var amp: float = rng.randf_range(0.01, 0.035)
+		var ph: float = 0.0
+		for i: int in mini(int(0.09 * RATE), b.size() - at):
+			var u: float = float(i) / (0.09 * RATE)
+			ph += TAU * f * (1.0 + u * 0.9) / RATE
+			b[at + i] += sin(ph) * sin(PI * u) * amp
+	return b
+
+
+## Adds one long voiced call, gliding through `path` (Hz), soft at both ends, with an echo.
+static func _v_call(b: PackedFloat32Array, at_s: float, dur: float, path: Array, amp: float, bright: float, echo_s: float) -> void:
+	var n: int = int(dur * RATE)
+	for e: int in 3:
+		var start: int = int((at_s + echo_s * e) * RATE)
+		var g: float = amp * pow(0.42, e)
+		var ph: float = 0.0
+		for i: int in n:
+			if start + i >= b.size():
+				break
+			var u: float = float(i) / n
+			var x: float = u * (path.size() - 1)
+			var k: int = mini(int(x), path.size() - 2)
+			var s: float = x - k
+			s = s * s * (3.0 - 2.0 * s)
+			ph += TAU * lerpf(float(path[k]), float(path[k + 1]), s) * (1.0 + 0.006 * sin(TAU * 4.3 * u * dur)) / RATE
+			var v: float = sin(ph) + bright * (0.5 * sin(ph * 2.0) + 0.3 * sin(ph * 3.0) + 0.16 * sin(ph * 4.0))
+			b[start + i] += v * pow(sin(PI * u), 1.4) * g
+
+
+## The giants of the warm sea: long, low and unhurried.
+static func _v_songs() -> PackedFloat32Array:
+	var b := _buf(20.0)
+	_v_call(b, 1.4, 4.2, [96.0, 128.0, 112.0, 84.0], 0.26, 0.35, 0.7)
+	_v_call(b, 6.6, 2.6, [188.0, 214.0, 170.0], 0.1, 0.3, 0.8)
+	_v_call(b, 9.2, 5.0, [72.0, 88.0, 132.0, 96.0], 0.3, 0.4, 0.75)
+	_v_call(b, 15.0, 3.2, [150.0, 126.0, 168.0], 0.13, 0.3, 0.8)
+	return b
+
+
+## Heavy feet on soft ground, and two low calls through the trees.
+static func _v_herd(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(20.0)
+	var t: float = 0.6
+	while t < 19.0:
+		var amp: float = rng.randf_range(0.1, 0.26)
+		var f: float = rng.randf_range(38.0, 50.0)
+		var ph: float = 0.0
+		var lp: float = 0.0
+		for i: int in int(0.42 * RATE):
+			var at: int = int(t * RATE) + i
+			if at >= b.size():
+				break
+			var s: float = float(i) / RATE
+			ph += TAU * f * (1.0 + 0.8 * exp(-s * 30.0)) / RATE
+			lp += (rng.randf_range(-1.0, 1.0) - lp) * 0.12
+			b[at] += (sin(ph) * exp(-s * 11.0) + lp * 0.7 * exp(-s * 16.0)) * minf(s * 120.0, 1.0) * amp
+		t += rng.randf_range(0.42, 0.95)
+	_v_call(b, 4.2, 2.6, [104.0, 142.0, 118.0], 0.13, 0.9, 0.35)
+	_v_call(b, 11.8, 3.0, [88.0, 120.0, 134.0, 96.0], 0.11, 0.9, 0.4)
+	return b
+
+
+## Rolling two-part calls of big birds, near and then far.
+static func _v_cranes(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(20.0)
+	var t: float = 1.5
+	while t < 17.5:
+		var far: float = rng.randf_range(0.35, 1.0)
+		var base: float = rng.randf_range(430.0, 560.0)
+		for k: int in rng.randi_range(2, 4):
+			_v_call(b, t, 0.36, [base, base * 1.32, base * 1.26, base * 1.05], 0.075 * far, 0.8, 0.27)
+			t += 0.44
+		t += rng.randf_range(0.7, 2.2)
+	return b
+
+
+## People at tables down the street: many voices, no words, now and then a laugh.
+static func _v_street(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(12.0)
+	for v: int in 9:
+		var f0: float = rng.randf_range(105.0, 235.0)
+		var t: float = rng.randf_range(0.0, 1.5)
+		while t < 11.4:
+			for w: int in rng.randi_range(3, 9):
+				_v_syll(b, t, rng.randf_range(0.09, 0.2), f0 * rng.randf_range(0.88, 1.2), rng.randf_range(420.0, 820.0), rng.randf_range(0.012, 0.03))
+				t += rng.randf_range(0.12, 0.25)
+			t += rng.randf_range(0.5, 2.2)
+	for l: Array in [[2.3, 230.0], [6.1, 310.0], [8.8, 185.0]]:
+		for k: int in 5:
+			_v_syll(b, float(l[0]) + k * 0.17, 0.11, float(l[1]) * (1.12 - 0.05 * k), 760.0, 0.05 * pow(0.84, k))
+	return b
+
+
+## One voiced syllable: a buzz through a single soft formant.
+static func _v_syll(b: PackedFloat32Array, at_s: float, dur: float, f: float, formant: float, amp: float) -> void:
+	var at: int = int(at_s * RATE)
+	var ph: float = 0.0
+	var lo: float = 0.0
+	var bp: float = 0.0
+	var g: float = TAU * formant / RATE
+	for i: int in int(dur * RATE):
+		if at + i >= b.size():
+			return
+		var u: float = float(i) / (dur * RATE)
+		ph = fmod(ph + f * (1.0 - 0.1 * u) / RATE, 1.0)
+		var x: float = ph * 2.0 - 1.0
+		lo += g * bp
+		bp += g * (x - lo - 0.45 * bp)
+		b[at + i] += (bp * 0.6 + lo * 0.5) * sin(PI * u) * amp
+
+
+## The last big engine, a long way off: it arrives late, fills the street and goes.
+static func _v_rocket(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(17.0)
+	var a: float = 0.0
+	var c: float = 0.0
+	var crk: float = 1.0
+	for i: int in b.size():
+		var t: float = float(i) / RATE
+		var env: float = smoothstep(1.7, 5.0, t) * (1.0 - smoothstep(8.0, 16.5, t))
+		var n: float = rng.randf_range(-1.0, 1.0)
+		a += (n - a) * 0.05
+		c += (a - c) * 0.05
+		if i % 260 == 0:
+			crk = rng.randf_range(0.65, 1.25)
+		b[i] = (c * 4.6 + (n * 0.05 + a * 0.5) * crk * smoothstep(3.0, 6.0, t) * 0.5) * env * 0.8
+	return b
+
+
+## After it: a can turning over on the road, paper, nothing else.
+static func _v_empty(rng: RandomNumberGenerator) -> PackedFloat32Array:
+	var b := _buf(20.0)
+	for t0: float in [9.4, 9.9, 10.25, 12.6, 13.0, 15.7, 16.0, 16.5, 18.1]:
+		var f: float = rng.randf_range(1500.0, 2100.0)
+		var amp: float = rng.randf_range(0.05, 0.13)
+		for i: int in int(0.16 * RATE):
+			var s: float = float(i) / RATE
+			b[int(t0 * RATE) + i] += (sin(TAU * f * s) + 0.6 * sin(TAU * f * 1.53 * s) + 0.4 * sin(TAU * f * 2.31 * s)) * exp(-s * 45.0) * minf(s * 900.0, 1.0) * amp
+	for k: int in 7:
+		var at: float = 8.0 + k * 1.6 + rng.randf_range(-0.4, 0.4)
+		var lp: float = 0.0
+		for i: int in int(0.5 * RATE):
+			var u: float = float(i) / (0.5 * RATE)
+			var n: float = rng.randf_range(-1.0, 1.0)
+			lp += (n - lp) * 0.3
+			b[int(at * RATE) + i] += (n - lp) * pow(sin(PI * u), 2.0) * 0.045 * (0.5 + 0.5 * sin(u * 60.0))
 	return b
