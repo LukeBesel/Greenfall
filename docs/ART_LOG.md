@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect and submit crushed can · compressed green on the shared litter atlas.
+**Next step** — Inspect and submit crushed can · fallen blue on the shared litter atlas.
 
 ## Production art
 
@@ -11,6 +11,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Reuse the f
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
 | Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) | 780 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
+| Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) | 780 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
 
 ## Closed character tests
 
