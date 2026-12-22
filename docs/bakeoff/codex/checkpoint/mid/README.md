@@ -17,3 +17,9 @@ Use worker_faces_mid for the land jobs. Keep one r3_neck and one set of four fac
 ## Scoopie
 
 The 19 sc_ keys in scoopie_mid store 1,778 triangles. The original socket names, local origins, material order, scales and overrides carry across. The body carries the lamps, ring, status, optional patch, guts and body glow. Keep the base on its unsprung pivot with four rolling tyres or use the four body pods with their glow. Wheels have separate hub lighting on Modern. Keep the antenna and beacon on the animated whip. The head guard is specific to Scoopie. The boom and bucket articulate separately with the original cylinder and rod on each side. Preserve the shovel shader and culling margin. Other land cleaners reuse these moving parts with their own body and tools.
+
+## Haul Bug
+
+Use the 19 hb_ keys in haulbug_mid, 1,580 stored triangles. Preserve the six unsprung rolling pivots and six Modern light strips. Hover uses the six pairs of pod and pod glow under the sprung body. Keep the powered state, beacon and meter overrides, both feelers and the moving head guard. Keep the existing bed anchor on the vehicle.
+
+The load check keeps the game’s wheel-line drop limit of 63 mm including pitch and roll contributions at 520 mm fore and aft and 440 mm either side. Keep cargo with the moving body. The 5 mm vertical offset clears the seat. These are the same constraints as Near. The comparison uses the live rig with these placements also enforced for the loaded poses. No second clamp is needed.

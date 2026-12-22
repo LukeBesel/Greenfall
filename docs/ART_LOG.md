@@ -1,8 +1,16 @@
 # Art log
 
-**Next step** — Finish the Haul Bug middle mesh handoff in slot 40M. Check the six wheel contacts and loaded bed against the same paired views. Then finish the other five workers and the beetle before shop entry 52.
+**Next step** — Check the reduced Seedling hopper against its chute and the Multibot rack at full lift. Submit Seedling 41M next. Drip, Parts Finder, Multibot, Skimmer and the beetle follow before shop entry 52.
 
 ## Laptop meshes · slots 38–45
+
+### 40M · Haul Bug · READY FOR REVIEW
+
+[Haul Bug](../assets/helpers/haulbug_mid.glb) · [Street](bakeoff/codex/production/crew39m_street.jpg) · [Loaded bed](bakeoff/codex/production/crew39m_work.jpg) · [Tailgate](bakeoff/codex/production/crew39m_rear.jpg) · [Detail](bakeoff/codex/production/crew39m_detail.jpg) · [Expressions](bakeoff/codex/production/crew39m_faces.jpg) · [Mounts and sources](bakeoff/codex/checkpoint/mid/README.md)
+
+Haul Bug is the orange carrier to Lumi’s right in the chase view. Inspected all four finishes in Verdance at the same scale as Scoopie. The exposed hubs, long forks and slatted cargo bed keep the carrier easy to identify. Near and Mid share the same six axle centres. Restored, Salvage, Modern and Hover go from 9,454 / 9,924 / 10,342 / 14,698 to **2,164 / 2,256 / 2,394 / 2,406** active triangles empty with open eyes. Add 12 when the load meter shows, plus the separate cargo.
+
+Use the shared 560 mm head and eyes in 39M. Keep the existing moving guard, 63 mm wheel-line limit and 5 mm cargo seat offset. The private loaded comparisons also apply those limits. GLB validation and fresh import passed. The approved full and distant model remains unchanged. Lead handles the live switch.
 
 ### 39M · Scoopie · READY FOR REVIEW
 
