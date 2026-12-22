@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the copper coil at 80 triangles against its current 120-triangle form at the distance switch. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Refresh the contact samples on Verdance’s shared terrain edges for slots 21–27 at all four graphics settings. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -60,7 +60,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The [pull tab and rivet](bakeoff/codex/production/food_03_bands.jpg) stay attached down to 120 triangles. Low far omits them. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | [Low near](bakeoff/codex/production/scrap_01_lowdetail.jpg) shows the rusty corrugations. [Far](bakeoff/codex/production/scrap_01_fardetail.jpg) retains the two upturned points. One hides the nearest trough head-on. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | [Low near](bakeoff/codex/production/scrap_02_lowdetail.jpg) retains the crimped shield. [Far](bakeoff/codex/production/scrap_02_fardetail.jpg) drops the flange studs. Both pipes stay attached [on every preset](bakeoff/codex/production/scrap_02_bands.jpg). | READY FOR REVIEW |
-| Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) preserves the two ends but skips the middle winding. | READY FOR REVIEW |
+| Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | READY FOR REVIEW |
 
 ## Large junk
 
@@ -126,6 +126,8 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 I staged all seven revised pieces on the Verdance crossing in two fresh sessions on Low using the lead’s runtime and the art in `ba5a261cc`. I checked the in-game camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch by day and at night. The closer view uses 5.9 m and −0.55 rad. Both tray floors clear the street. The amber opening, separate lid and curl of copper read at night, though the fine end of the wire is subtle. The Blender 5.3.1 view uses the source GLBs at the same relative sizes, including the folded foil seal and the hinge on the can. These are staged material checks. The live game chooses its own spawns.
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,431, 6,309, 4,714, 3,150 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+
+**Copper coil** — The 80-triangle mesh now has a hollow core with two bent ends. Three bands use the dark jacket and exposed copper from the same atlas. The middle winding looks solid when magnified. At 120 triangles and above the turns are separate. I checked the new mesh at the actual Low switch and forced it at 7.25 m for the comparison.
 
 **Amber jar** — Reusing the lid and base perimeter freed eight triangles for a shard on Low, Medium and High far. The shard rests on the same three points in all three meshes. Ultra keeps the same shard with a fuller edge. The 240-triangle mesh and all closer levels are unchanged.
 
