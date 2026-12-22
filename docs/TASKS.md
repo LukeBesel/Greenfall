@@ -1,9 +1,10 @@
 # Lead board (22 Dec 2026)
 
 **NEEDS FROM LUCAS**
-- Before any paid release: seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md lists them). Remake them on a paid plan, pick replacements, or launch with only the game's own 11 songs, which our scripts composed without samples (docs/steam/music_rights.json). Nothing else waits on this.
+- Nothing right now.
 
-**Before Steam is connected**
+**Before the game is sold on Steam**
+- Seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md, docs/steam/music_rights.json). Lucas, 22 Dec: keep using them for now. Before the game is sold: remake them on a paid plan, replace them, or launch with only our own 11 songs.
 - Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
 
 **In progress:** launch push with helpers, each on its own files.
