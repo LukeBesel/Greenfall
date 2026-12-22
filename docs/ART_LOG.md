@@ -1,8 +1,16 @@
 # Art log
 
-**Next step** — Test the level-three outpost charger at Verdance outpost 0 for slot 49. Check terrain fit, approach clearance, the sign, both pulse channels and the post collider before submitting. Then finish the four signal tower tiers and the five-machine scale sheet.
+**Next step** — Finish the signal tower for slot 50. Check the four levels at the starter yard with the live sign and pulsing lamp, including a Low mesh for each. Render the five yard machines together to scale. Then fit the shop and factory studies as replacements on the existing grids and follow the lead’s integrated graphics targets.
 
 ## Landing yard · slots 46–50
+
+### 49 · Recharge pad · READY FOR REVIEW
+
+[Model](../assets/yard/charger.glb) · [Follow camera](bakeoff/codex/production/charger49_game.jpg) · [Service views](bakeoff/codex/production/charger49_detail.jpg) · [Full and Low](bakeoff/codex/production/charger49_low.jpg) · [Low detail](bakeoff/codex/production/charger49_lowdetail.jpg) · [Terrain fit](bakeoff/codex/production/charger49_terrain.jpg) · [Distance comparison](bakeoff/codex/production/charger49_range.jpg) · [Mesh sources and sockets](bakeoff/codex/checkpoint/charger/README.md)
+
+The level 3 charger lives at `Outpost.CHARGER` in `automation/outpost.gd`. This checkout has no separate landing charger. Original geometry, **3,992 triangles near, 1,056 Low and 640 far** and one 44-triangle post proxy (5,732 stored). Uses the shared 2,048² yard colour, normal and ORM maps. Keep the local `ChargerDeck`, `ChargerPost` and `ChargerTip` pivots, or their `Low` or `Far` counterparts. Keep the original field, label, amber lens and charge light. Bind the deck and post `Flux` surfaces to the same pulsing material. Keep the live post collider only.
+
+I checked the 2 → 3 upgrade at Verdance outpost 0 using a temporary model swap. At all three detail levels the same single post cylinder kept the deck clear. The station retained all ten fitted shapes. The deck and post pulsed between 1.4 and 3.6. The light varied between 0.6 and 1.5. The first rim sank into the uphill approach. The revised skirt and tread meet all 6,105 sampled terrain points across the three stations at all three levels of detail. The terrain comparison shows the original trial on the left. The deck pivot remains at ground level. Some scattered rubbish can still mask the approach. The Low comparison uses the same follow camera, first full on the left and then Low on the right. The distance pair uses full and far at 18.2 m. Khronos validation passed with zero errors or warnings.
 
 ### 48 · Chest incinerator · READY FOR REVIEW
 
