@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check both car bodies in nighttime Verdance. Verify the separate picture material on the Vision TV for slot 37 before the scrap beetle.
+**Next step** — Finish the scrap beetle for slot 38. Test the separate amber lamps, shell hinges, six leg pivots and feelers under the game’s walk and notice motions. Then hand off Scoopie.
 
 ## Production art
 
@@ -134,6 +134,20 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 | Punctured CRT monitor | [crt.glb](../assets/junk/crt/crt.glb) · [Mesh](../assets/junk/crt/crt.res) · [PBR](../assets/junk/crt/crt.tres) | 10,008 + 44 | 6000 / 2922 / 700 / 500 / 320 / 236 / 176 / 108 / 76 | 2K | [Game](bakeoff/codex/production/crt_game.jpg) · [Detail](bakeoff/codex/production/crt_detail.jpg) · [Back](bakeoff/codex/production/crt_back.jpg) | Set on its broken swivel foot. [Low](bakeoff/codex/production/crt_low.jpg) keeps the opening and branching cracks. The [76-triangle model](bakeoff/codex/production/crt_far.jpg) shades the hole into the glass and drops the wiring. | APPROVED |
 | Open computer case | [tower.glb](../assets/junk/tower/tower.glb) · [Mesh](../assets/junk/tower/tower.res) · [PBR](../assets/junk/tower/tower.tres) | 13,198 + 38 | 11990 / 5990 / 2604 / 700 / 500 / 320 / 240 / 180 / 120 / 78 | 2K | [Game](bakeoff/codex/production/tower_game.jpg) · [Detail](bakeoff/codex/production/tower_detail.jpg) · [Back](bakeoff/codex/production/tower_back.jpg) · [Scale](bakeoff/codex/production/scale_35.jpg) · [Group](bakeoff/codex/production/scale_35_detail.jpg) | The peeled panel, loose lead and extended disc tray remain distinct on [Low](bakeoff/codex/production/tower_lowdetail.jpg). Face the open side toward the path where possible. From [30 m](bakeoff/codex/production/tower_far.jpg) it reads as a small tower. | APPROVED |
 | Rear-ended hatchback | [hatch.glb](../assets/junk/hatch/hatch.glb) · [Mesh](../assets/junk/hatch/hatch.res) · [PBR](../assets/junk/hatch/hatch.tres) | 14,758 + 38 | 11988 / 5992 / 2798 / 700 / 500 / 316 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/hatch_game.jpg) · [Detail](bakeoff/codex/production/hatch_detail.jpg) · [Back](bakeoff/codex/production/hatch_back.jpg) | 3.54 m long, nose at −X. Leave the bent bumper and raised hatch clear. [Low](bakeoff/codex/production/hatch_low.jpg) shades the glass over the open cabin. At [30 m](bakeoff/codex/production/hatch_far.jpg) the wheel arches merge with the body. The collider omits loose fragments and projecting mirrors. | READY FOR REVIEW |
+
+## Vision TV · slot 37
+
+| Model | Files | Visible + hull | Reduced totals, picture included | Camera | Status |
+|---|---|---:|---|---|---|
+| Walnut living room set | [GLB](../assets/junk/vision/vision.glb) · [Mesh](../assets/junk/vision/vision.res) · [Cabinet material](../assets/junk/vision/vision.tres) | 11,806 + 28 | 5,910 / 2,842 / 698 / 494 / 318 / 238 / 174 / 118 / 78 | [Off](bakeoff/codex/production/vision_game.jpg) · [On](bakeoff/codex/production/vision_active.jpg) · [Low](bakeoff/codex/production/vision_low.jpg) · [Far](bakeoff/codex/production/vision_far.jpg) | READY FOR REVIEW |
+
+[Walnut and tuners](bakeoff/codex/production/vision_detail.jpg) · [Service panel](bakeoff/codex/production/vision_back.jpg) · [Calibration](bakeoff/codex/production/vision_plate.jpg) · [Imported GLB](bakeoff/codex/production/vision_glb.jpg) · [One active set, one dark](bakeoff/codex/production/vision_twin.jpg)
+
+`VisionTV` is 0.721 m across, 0.509 m deep and 0.917 m tall with aerial. The ground origin is between the feet. The front faces +Z. The 16-point hull stops at the case so the wire aerial cannot catch Lumi. The cabinet uses [colour](../assets/junk/vision/vision_color.png), [normal](../assets/junk/vision/vision_normal.png) and [ORM](../assets/junk/vision/vision_orm.png) maps at 2048². The intact glass has its own [phosphor](../assets/junk/vision/vision_tube_color.png), [optical normal](../assets/junk/vision/vision_tube_normal.png) and [ORM](../assets/junk/vision/vision_tube_orm.png) at 512 × 384. These maps give the powered-off tube a curved reflection while the projected picture stays flat.
+
+**For the lead** — Keep both surfaces. Use a separate `MeshInstance3D` for a set that can play visions. Surface 0 is the cabinet. Surface 1 is `Picture`, a 464 × 348 mm quad with UV0 running from (0, 0) at the upper left to (1, 1) at the lower right. Duplicate its material and use `set_surface_override_material(1, copy)` on that instance. Assign the same 4∶3 texture to albedo and emission. Use `EMISSION_OP_MULTIPLY` so the picture keeps its blacks. Clear the override to turn it off. The side-by-side test shares the cabinet and mesh and only the right set gets the override. The test card exists only in the review images. The lead supplies playback and story content.
+
+Godot 4.7.2 verified the UV corners and all ten levels including shadows. I inspected the 7.25 m, 62° vertical FOV, −0.27 rad follow view on worn asphalt, the 30 m proxy and close checks of every level. To select an authored total of at most `n` triangles with the two-surface version of `AssetLib.lite`, request `2 * (n - 2)`. The reducer currently splits the request evenly between surfaces.
 
 ## Haul Bug · current game, for the lead
 
