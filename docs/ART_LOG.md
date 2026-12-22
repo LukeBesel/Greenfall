@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check road contact as the car, trolley and washer switch to their far meshes. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check how the amber jar, food containers and scrap sit on open ground and roads. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -72,7 +72,21 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
-The revised Low models use 320 triangles each. The car keeps its broken side windows open and has a steel support behind the exposed brake. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. I compared positions, normals, UVs and tangents on the ten other levels and confirmed that the texture edits stayed inside the Low tile. Both crossing images above use the revised Low meshes.
+The revised Low models use 320 triangles each. The car keeps its broken side windows open and has a steel support behind the exposed brake. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. The landmark and full-detail models are unchanged.
+
+**Road contact, slots 28–30** — [Low at 26 m](bakeoff/codex/production/rest30_low_standing_far_range.jpg) · [High at 32 m](bakeoff/codex/production/rest30_high_standing_far_range.jpg) · [Far mesh detail](bakeoff/codex/production/reverse30_low_far_front_detail.jpg) · [Reverse](bakeoff/codex/production/reverse30_low_far_back_detail.jpg)
+
+I measured the lowest drawn vertices after the field transform and shader sink. The previous models floated in 55 of 288 checks, up to 305 mm on a tipped car. The revised meshes touched the surface in all 288 checks across two poses, two surfaces, three scales, four settings and both distance bands. The largest near-to-far change in contact depth was 10.6 mm.
+
+**Optional side poses** — [Low](bakeoff/codex/production/rest30_low_rest_near.jpg) · [High](bakeoff/codex/production/rest30_high_rest_near.jpg) · [Low underside](bakeoff/codex/production/rest30_low_rest_near_detail.jpg) · [High underside](bakeoff/codex/production/rest30_high_rest_near_detail.jpg)
+
+The standard quarter turn puts weight on the open doors. For a fall onto the opposite flank, apply the normalized local quaternion before yaw. Set height to surface plus lift × scale. Leave the 12 mm shader sink in place and skip the usual per-piece lift and street adjustment. I staged these poses on flat ground at scale 1. The spread measures how much the lowest point varies across the seven field meshes.
+
+| Piece | Local rotation (x, y, z, w) | Lift (m) | Spread (mm) |
+|---|---|---:|---:|
+| Car | (-0.768208, 0.0, 0.002069, 0.640198) | 0.946051 | 51.2 |
+| Trolley | (0.615876, 0.0, 0.369625, 0.695754) | 0.312333 | 36.0 |
+| Washer | (-0.011717, 0.0, 0.706153, 0.707962) | 0.303454 | 3.6 |
 
 **Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
 
@@ -82,8 +96,8 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 | Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|---|
-| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. The side windows stay open on Low. The wheels and hub become hexagonal. | READY FOR REVIEW |
-| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 236 / 180 / 116 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The basket stays open. Wires thin out on Low and the forks simplify in the far meshes. | READY FOR REVIEW |
+| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The door stays ajar and the stripped brake remains visible. Far meshes close the side windows and simplify the wheels. | READY FOR REVIEW |
+| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The rim and orange seat stay visible at distance. Far meshes use angular casters and fewer wires. | READY FOR REVIEW |
 | Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 11996 / 5994 / 2838 / 680 / 490 / 320 / 228 / 164 / 120 / 76 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m of depth for the swung door. Far meshes simplify the drum, hose and broken fascia. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
