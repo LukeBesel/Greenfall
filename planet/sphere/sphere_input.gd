@@ -109,6 +109,18 @@ func update(delta: float) -> void:
 ## A full screen is still up, or the window is in the background, where a controller goes on
 ## sending. The old TV and the telescope's eyepiece are not in the world's own list of screens.
 func keys_withheld() -> bool:
+	return _screens_up() if _held < 0 else _held == 1
+
+
+## Lumi's physics tick asks about 29 times whether a screen is up. For the length of that tick the
+## answer from its start stands.
+var _held: int = -1
+
+func hold_screens(on: bool) -> void:
+	_held = int(_screens_up()) if on else -1
+
+
+func _screens_up() -> bool:
 	if InputGuard.away:
 		return true
 	if not is_instance_valid(body) and _find_body() == null:
