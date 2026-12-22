@@ -297,6 +297,24 @@ func test_sightings_photos_and_adoption_persist_in_flags() -> void:
 	assert_eq(str(back["fauna_cat"]["name"]), str(info["name"]))
 
 
+func test_a_small_patch_by_the_water_is_not_a_whole_habitat() -> void:
+	var g := SphereGrid.new()
+	g.generate(3)
+	var nb := func(c: int) -> Array: return Array(g.neighbors(c))
+	var h := 300
+	var window := {h: true}
+	for ring: int in 2:
+		for c: int in window.keys():
+			for j: int in g.neighbors(c):
+				window[j] = true
+	var up: Vector3 = g.centers[h].normalized()
+	var side: Vector3 = up.cross(Vector3.RIGHT).normalized()
+	var land := func(c: int) -> bool: return g.centers[c].normalized().dot(side) > -0.02  # water on one side
+	var near := func(c: int) -> bool: return window.has(c)
+	assert_lt(FaunaRules.area_share(h, nb, land, near), 0.7, "only the shore patch is clean: too small for a deer")
+	assert_almost_eq(FaunaRules.area_share(h, nb, land, func(_c: int) -> bool: return true), 1.0, 0.001, "the whole shore is clean: a habitat")
+
+
 func test_restoration_requires_connected_land_and_excludes_water_and_yards() -> void:
 	# Centre, six immediate neighbours, six outer tiles. The sixth spoke
 	# ends in water and the fifth ends in a yard.
@@ -307,5 +325,5 @@ func test_restoration_requires_connected_land_and_excludes_water_and_yards() -> 
 	var counted := func(c: int) -> bool: return c < 11
 	var scattered := func(c: int) -> bool: return c not in [2, 3, 4]
 	assert_eq(FaunaRules.area_share(0, nb, counted, scattered), 0.0, "seven scattered tiles are not a habitat")
-	assert_almost_eq(FaunaRules.area_share(0, nb, counted, func(c: int) -> bool: return c < 7), 7.0 / 11.0, 0.001)
+	assert_almost_eq(FaunaRules.area_share(0, nb, counted, func(c: int) -> bool: return c < 7), 7.0 / 19.0, 0.001, "the window is short of land: the patch still counts by its own size")
 	assert_eq(FaunaRules.area_share(0, nb, func(c: int) -> bool: return c > 0, func(_c: int) -> bool: return true), 0.0, "yard cannot join separate patches")

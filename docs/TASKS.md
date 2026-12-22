@@ -3,6 +3,9 @@
 **NEEDS FROM LUCAS**
 - Before any paid release: seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md lists them). Remake them on a paid plan, pick replacements, or launch with only the game's own 11 songs, which our scripts composed without samples (docs/steam/music_rights.json). Nothing else waits on this.
 
+**Before Steam is connected**
+- Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
+
 **In progress:** launch push with helpers, each on its own files.
 
 **Exact next step:** review and merge the three running helpers (speed round two, scripted walks, full playthrough to the ending), then the macOS build.

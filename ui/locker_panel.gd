@@ -50,6 +50,7 @@ static func is_open_for(_w: Node) -> bool:
 ## [ui6] The Locker over the game (from the cabinet's E prompt): [ui7] floating holo modules, Close / Esc / B.
 ## Pauses the world while open. Returns the layer (it frees itself on close).
 static func open_overlay(w: Node) -> CanvasLayer:
+	RobotBuilder.starter_looks()  # the first two robot looks lie in it once a robot exists
 	var cl := CanvasLayer.new()
 	cl.layer = 40
 	cl.process_mode = Node.PROCESS_MODE_ALWAYS

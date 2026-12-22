@@ -19,6 +19,7 @@ const PATH: String = "res://data/fauna.json"
 ## cleaned hex in a junked town (or the start yard) no longer draws birds or cats.
 const AREA_RINGS: int = 2
 const MIN_PATCH: int = 7  # at least a full hex and its six neighbours in area
+const FULL_WINDOW: int = 19  # hexes within AREA_RINGS of open land
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
@@ -256,7 +257,34 @@ static func area_share(h: int, nbrs: Callable, counted: Callable, clean: Callabl
 					todo.append(nb)
 			i += 1
 		biggest = maxi(biggest, todo.size())
-	return float(biggest) / float(n) if biggest >= MIN_PATCH else 0.0
+	if biggest < MIN_PATCH:
+		return 0.0
+	var share: float = float(biggest) / float(n)
+	if n >= FULL_WINDOW:
+		return share
+	# By water or a yard the window holds little land: a tiny cleaned patch would count as a whole
+	# habitat. The clean land it belongs to has to be as large as an inland window asks for.
+	return minf(share, float(_patch_size(starts, nbrs, counted, clean, FULL_WINDOW)) / float(FULL_WINDOW))
+
+
+## The largest connected clean land from `starts`, counted no further than `most`.
+static func _patch_size(starts: Array[int], nbrs: Callable, counted: Callable, clean: Callable, most: int) -> int:
+	var biggest := 0
+	var seen := {}
+	for start: int in starts:
+		if start < 0 or seen.has(start) or not counted.call(start) or not clean.call(start):
+			continue
+		seen[start] = true
+		var todo: Array[int] = [start]
+		var i := 0
+		while i < todo.size() and todo.size() < most:
+			for nb: int in nbrs.call(todo[i]):
+				if nb >= 0 and not seen.has(nb) and counted.call(nb) and clean.call(nb):
+					seen[nb] = true
+					todo.append(nb)
+			i += 1
+		biggest = maxi(biggest, mini(todo.size(), most))
+	return biggest
 
 
 ## Hex contexts for a live district. level_of: Callable(hid) -> int (-1 when untracked).
