@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Compare the revised containers on unpaved slopes and record the placement limits. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Test the lightest trolley meshes from both directions and on their side. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -105,6 +105,14 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,269, 4,688, 3,134 and 2,118. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+
+**On slopes, slots 21–27** — [Player camera](bakeoff/codex/production/hill27_game.png) · [Closer](bakeoff/codex/production/hill27_close.png)
+
+Left shows the usual field lift. Right shows the same poses aligned to the rendered slope. I used Low in Godot with Verdance seed 4471, staged these pieces on four actual terrain triangles and kept the original pixels from 1080p frames. Rows are cells 39417, 25478, 23432 and 101401. Look for the jar lid and both tray floors on row two, and the shadows under the metal on row four.
+
+In a separate check I placed each Low near mesh at the centres of 5,316 dry triangles across 24 chunks, at unit scale with a fixed heading per piece. The height query differed from the visible surface by −47 to +48 mm. Across 37,212 trials, 103 pieces floated by over 5 mm. Terrain covered the whole cap on 1,851 jars and the entire inside floor on 3,065 clamshells and 3,460 foil trays. Applying the small street overlaps to the height query alone left 9,116 pieces floating by over 5 mm.
+
+For small loose items inside one triangle, try rotating the local up axis onto its normal and seating the lowest drawn point against that plane. I used the overlaps below after the 12 mm shader sink. All 18 staged contacts landed within 0.45 mm of target. Pieces crossing triangle boundaries, coarser terrain and live spawning still need checks. These are placement trials only.
 
 **Ground contact, slots 21–27** — [Regular camera](bakeoff/codex/production/fitted27_base.jpg) · [Shallower placement](bakeoff/codex/production/fitted27_thin.jpg) · [Close before](bakeoff/codex/production/fitted27_base_near.jpg) · [Close after](bakeoff/codex/production/fitted27_thin_near.jpg) · [Other side](bakeoff/codex/production/fitted27_reverse.jpg)
 
