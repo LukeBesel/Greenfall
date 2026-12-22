@@ -1,10 +1,10 @@
 # Planet 1 art in progress
 
-These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Nothing here is submitted for review.
+These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Source files here do not count as separate submissions.
 
 ## Editable sources and remaining work
 
-Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All five submitted workers and the other two approved workers use the crew atlas. Keep that atlas independent of the yard machines.
+Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All seven approved workers use the crew atlas. Keep that atlas independent of the yard machines.
 
 | Source folder | What to reopen | Status and integration |
 |---|---|---|
@@ -12,10 +12,11 @@ Recheck the lead’s current assets and mount points before export. The last che
 | [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
 | [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Submitted in slot 48. Retain the live mouth, ram and intake events. See the tested lift path and light comparison. |
 | [charger](charger/README.md) | Deck, coil post and signal cap at three levels of detail | Submitted in slot 49. Retain the point light, charge field and label. Keep only the post solid. |
+| [signal](signal/README.md) | Four mast levels, four Low, four far and two optional signs | Submitted in slot 50. Leave the pulse, data-controlled sign and interaction volume with the game. |
 | [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Complete the shared building textures. Check joined rows in the game for both growth states. |
 | [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
 
-The five landing yard machines have priority over the building drafts. After the first three, match the level-three recharge pad and coil at `Outpost.CHARGER` in `automation/outpost.gd` and the live `YardArt.signal_tower` tiers. Check the lead’s latest station names before starting.
+All five yard machines share the same textures. The building studies need a separate shared trim sheet and must replace existing surfaces. Preserve the original openings and the current building count. Keep each far mesh below 600 triangles.
 
 ## How to read the mesh files
 

@@ -1,8 +1,20 @@
 # Art log
 
-**Next step** — Finish the signal tower for slot 50. Check the four levels at the starter yard with the live sign and pulsing lamp, including a Low mesh for each. Render the five yard machines together to scale. Then fit the shop and factory studies as replacements on the existing grids and follow the lead’s integrated graphics targets.
+**Next step** — Fit the shop display bay to a live storefront in slot 51. Bake the shared building trim sheet, replace a matching wall section in a test copy, then compare ruined and overgrown at full, Low and far. Check the latest review status before staging another model.
 
 ## Landing yard · slots 46–50
+
+### 50 · Signal tower · READY FOR REVIEW
+
+[Model](../assets/yard/signal.glb) · [Four upgrades](bakeoff/codex/production/signal50_game.jpg) · [Full and Low](bakeoff/codex/production/signal50_low.jpg) · [Cabinet and receivers](bakeoff/codex/production/signal50_detail.jpg) · [Sign comparison](bakeoff/codex/production/signal50_sign.jpg) · [Distance](bakeoff/codex/production/signal50_range.jpg) · [Beacon](bakeoff/codex/production/signal50_dusk.jpg) · [Five machines to scale](bakeoff/codex/production/yard50_scale.jpg) · [Editable sources and sockets](bakeoff/codex/checkpoint/signal/README.md)
+
+One tower replaces the existing `SignalTower` mast as WREN goes from 25% to 100% signal. Select one of `Signal1` to `Signal4`, with the optional suffix `Low` or `Far`. Original geometry and yard textures, metres and +Y up. Full **5,962 / 8,118 / 8,958 / 10,146** triangles. Low **1,442 / 1,966 / 2,196 / 2,488**. Far **352 / 532 / 530 / 570**. The five machines share 2,048² colour, normal and ORM maps. Keep the live pulsing tip, optional light and one 0.55 m radius cylinder. Omit the separate 44-triangle proxy in the game.
+
+The original two-sided sign is part of the old mast draw. Keep the live sign at close range. For the stock sign, `SignalMarkLow` (268 triangles) or `SignalMarkFar` (28) can replace that 1,888-triangle draw at the same pivot. Honour the data’s visibility flag. At close range the Low rim looks more angular and the far plate omits the graphic. Use one sign and one mast. The largest far combination is 598 triangles. The whole library stores 43,600 triangles. Khronos validation passed with zero errors or warnings.
+
+I checked a temporary mesh swap on the real Verdance landing pad, including the hidden zero stage and the four live heights. The first comparison shows full then Low for each level at 14.6 m. The second shows full then far at 23.9 m. Both use the standard 7.25 m camera arm and 62° field of view. I adjusted the concrete tint and improved the visibility of distant trusses after the first test. The beacon remains on the live socket at 3.565 / 4.765 / 5.965 / 7.365 m and pulses between 0.4 and 3.0. The beacon comparison shows sunset and night, then the pulse minimum and maximum on the same night socket. The five-machine view uses an orthographic Blender camera with a one-metre ruler.
+
+**Handoff after 50** — The lead approved slots 1–47, including all seven helpers, the workbench and the Bot Bay. Slots 48–50 cover the five incinerator upgrades, the recharge pad and this tower. The [source index](bakeoff/codex/checkpoint/README.md) tracks all five machines. Lumi and Juno stay as shipped. The shop and factory have geometry studies in both growth states. Their shared material, fit in the current city and in-game proofs are still open. The next performance pass covers Low meshes for the earlier assets, especially the helpers. The remaining art includes nature stages, other stations, ground surfaces, markings and icons from the models. The lead owns runtime integration.
 
 ### 49 · Recharge pad · READY FOR REVIEW
 
