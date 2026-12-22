@@ -66,6 +66,9 @@ func build(p_world: Node3D) -> void:
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+	if BuildBudget.active():
+		await ShaderPreheat.run(w)
+	QualityUpscale.follow()
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
@@ -306,6 +309,8 @@ func build(p_world: Node3D) -> void:
 	dev.name = "OrbitDev"
 	dev.so = self
 	w.add_child(dev)
+	if DevHooks.has("perf-split"):
+		w.add_child(PerfSplit.new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	w.add_to_group("persist")

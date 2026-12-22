@@ -69,6 +69,11 @@ func start(scene: Node) -> void:
 				mi.visible = false
 				_pending.append(mi)
 		_rigs.append(rig)
+	if DevHooks.has("record-shaders"):
+		var all: Array[Material] = []
+		for vp: Viewport in by_vp:
+			all.append_array(by_vp[vp])
+		ShaderPreheat.record(all)
 	print("[warmup] %d materials across %d viewports" % [_count, _rigs.size()])
 
 

@@ -2,6 +2,50 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## First launch and High on a Mac (22 Dec 2026)
+
+M5, 1920x1080, High, Metal, `--fresh --orbit --no-intro --autoplay --perf --load-report`.
+
+**First launch.** Godot compiles shaders on worker threads, but the main thread stops in the first
+frame that needs one that is not ready. The GI and motion-vector variants made it worse: they are
+switched on by the first view that uses them, for every shader made so far, in that one frame.
+`systems/shader_preheat.gd` now runs before the build: it draws a tiny hidden view with the preset's
+effects, then puts the materials in `data/shader_preheat.json` on meshes out of sight there, six at a
+time, and keeps drawing frames until the workers are free. **After adding a shader or a new kind of
+material, run once with `--bench --record-shaders`, and once more with `--bench-late`** (rendered):
+the loaded scene and every step of the speed test add what they use to the list. A missing entry
+freezes the game for up to a few seconds the first time that thing comes into view (a kitten 15 m
+away cost 0.7 s, the late-game town 1.8 s and 3.4 s). Recorded on Verdance only so far; shaders
+written in code are not covered.
+
+macOS keeps its own copy of compiled Metal shaders, so deleting the game's `shader_cache` only gives
+a real first launch the first time on a machine. Judge the longest frame, not only the total.
+
+**Frame rate.** The main thread needs under 2 ms on High here: the GPU sets the frame rate. The
+74 fps and 5M primitives in older notes are Medium; High draws about twice the triangles (four sun
+shadow splits, heavier junk) and adds SDFGI, SSIL and TAA.
+- `systems/quality_upscale.gd`: High and Ultra on Metal draw 3D at 67% / 77% and MetalFX rebuilds
+  the picture in place of TAA.
+- `JunkLod.NEAR_RADIUS`: full junk meshes, and with them their shadows, to 32 m on High (was 40).
+
+**`--perf-split`** (`systems/perf_split.gd`) shows where a frame goes: one effect off or one group of
+the scene hidden at a time, vsync off, median frame of each. `--perf-split=DIR` saves a picture of
+every case from the same camera. It also names the lights when a frame draws far more shadow
+triangles than usual.
+
+| | Before | After |
+|---|---|---|
+| First launch, longest frame (Godot cache empty, macOS cache warm) | 11.3 s | 0.7 s |
+| First launch, ready in (same) | 27 s | 34 s |
+| Speed test (`--bench --bench-scale=0.6`), average | 43 fps | 53 fps |
+| ... 1% low | 10 fps | 20 fps |
+| ... longest frame | 662 ms | 149 ms |
+| Late game (`--bench-late`), average | 66 fps | 79 fps |
+| ... longest frame | 1.2 s to 1.8 s | 0.7 s |
+
+`Performance.TIME_PROCESS` is the longest frame of the last second, not an average: right after
+loading it still shows the loader's last long frame.
+
 ## Flat landing pads
 
 On a fully flat pad, `SphereTerrain.height` can use the tangent plane without sampling either noise layer or looking up a grid triangle. In the transition ring retain the original interpolation and site order. `test_flat_pad_skips_natural_height_but_keeps_the_blend_ring` checks both the result and the number of natural height samples at the boundaries.

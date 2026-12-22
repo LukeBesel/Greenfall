@@ -1,0 +1,335 @@
+{
+	"materials": [
+		{
+			"ao_enabled": true,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"texture_filter": 5,
+			"uv1_triplanar": true
+		},
+		{
+			"backlight_enabled": true,
+			"cull_mode": 2,
+			"diffuse_mode": 2,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"backlight_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"blend_mode": 1,
+			"disable_fog": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"blend_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"blend_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"depth_draw_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 3,
+			"cull_mode": 2,
+			"distance_fade_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"billboard_mode": 3,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_mode": 3,
+			"shading_mode": 0
+		},
+		{
+			"blend_mode": 1,
+			"cull_mode": 2,
+			"disable_fog": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"cull_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"cull_mode": 2,
+			"shading_mode": 0
+		},
+		{
+			"blend_mode": 1,
+			"disable_fog": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"disable_fog": true,
+			"shading_mode": 0
+		},
+		{
+			"blend_mode": 1,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"clearcoat_enabled": true,
+			"cull_mode": 2
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true,
+			"rim_enabled": true
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true
+		},
+		{
+			"clearcoat_enabled": true,
+			"transparency": 1
+		},
+		{
+			"clearcoat_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"clearcoat_enabled": true
+		},
+		{
+			"cull_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"cull_mode": 2,
+			"emission_enabled": true
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"texture_filter": 5,
+			"transparency": 4
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"texture_filter": 5
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"transparency": 1
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"transparency": 2
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1,
+			"transparency": 4
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1
+		},
+		{
+			"cull_mode": 2,
+			"metallic_texture_channel": 2,
+			"roughness_texture_channel": 1,
+			"transparency": 2
+		},
+		{
+			"cull_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"cull_mode": 2,
+			"shading_mode": 0
+		},
+		{
+			"cull_mode": 2,
+			"transparency": 1
+		},
+		{
+			"cull_mode": 2,
+			"uv1_triplanar": true,
+			"uv1_world_triplanar": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2
+		},
+		{
+			"emission_enabled": true,
+			"transparency": 1
+		},
+		{
+			"emission_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"emission_enabled": true
+		},
+		{
+			"normal_enabled": true,
+			"uv1_triplanar": true
+		},
+		{
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"shading_mode": 0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"shading_mode": 0
+		},
+		{
+			"texture_filter": 5,
+			"transparency": 2
+		},
+		{
+			"transparency": 1
+		},
+		{
+			"transparency": 2
+		},
+		{
+			"uv1_triplanar": true
+		},
+		{
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"vertex_color_use_as_albedo": true
+		},
+		{}
+	],
+	"shaders": [
+		"res://art/kit/kit_surface.gdshader",
+		"res://art/kit/kit_trim.gdshader",
+		"res://art/models/outpost/outpost_pad.gdshader",
+		"res://art/shaders/ark_dome.gdshader",
+		"res://art/shaders/ark_hull.gdshader",
+		"res://art/shaders/building_city.gdshader",
+		"res://art/shaders/building_ivy.gdshader",
+		"res://art/shaders/deco.gdshader",
+		"res://art/shaders/fabric.gdshader",
+		"res://art/shaders/fauna.gdshader",
+		"res://art/shaders/fauna_eye.gdshader",
+		"res://art/shaders/fauna_fur.gdshader",
+		"res://art/shaders/hero_paint.gdshader",
+		"res://art/shaders/hologram.gdshader",
+		"res://art/shaders/junk_far.gdshader",
+		"res://art/shaders/junk_piece.gdshader",
+		"res://art/shaders/lamp_pool.gdshader",
+		"res://art/shaders/light_seam.gdshader",
+		"res://art/shaders/litter_carpet.gdshader",
+		"res://art/shaders/litter_item.gdshader",
+		"res://art/shaders/mural.gdshader",
+		"res://art/shaders/neon.gdshader",
+		"res://art/shaders/parked_vehicles.gdshader",
+		"res://art/shaders/pickup_fx.gdshader",
+		"res://art/shaders/pickup_glow.gdshader",
+		"res://art/shaders/pod_cloth.gdshader",
+		"res://art/shaders/pod_paint.gdshader",
+		"res://art/shaders/puddle.gdshader",
+		"res://art/shaders/quay_props.gdshader",
+		"res://art/shaders/road_paint.gdshader",
+		"res://art/shaders/salvage_models.gdshader",
+		"res://art/shaders/smoke_plume.gdshader",
+		"res://art/shaders/space_atmosphere.gdshader",
+		"res://art/shaders/space_planet.gdshader",
+		"res://art/shaders/street_glass.gdshader",
+		"res://art/shaders/sun_disc.gdshader",
+		"res://art/shaders/town_road.gdshader",
+		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/tractor_beam.gdshader",
+		"res://art/shaders/vault_panel.gdshader",
+		"res://art/shaders/worker_far.gdshader",
+		"res://art/shaders/worker_wheel.gdshader",
+		"res://art/shaders/worn_metal.gdshader",
+		"res://planet/sphere/sphere_ground.gdshader",
+		"res://planet/sphere/sphere_shell.gdshader",
+		"res://plants/flora.gdshader",
+		"res://player/lumi_hatch.gdshader",
+		"res://player/lumi_plume.gdshader",
+		"res://player/lumi_vent.gdshader",
+		"res://player/lumi_visor.gdshader",
+		"res://robots/worker_tool.gdshader",
+		"res://systems/glim/glim_display.gdshader",
+		"res://systems/glim/glim_enamel.gdshader",
+		"res://systems/glim/glim_lift.gdshader"
+	]
+}

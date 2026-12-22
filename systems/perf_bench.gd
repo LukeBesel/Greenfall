@@ -421,6 +421,8 @@ func _run() -> void:
 				_action("open_globe", true)
 				_action("open_globe", false)
 				await _wall(secs * 0.25)
+		if DevHooks.has("record-shaders"):
+			ShaderPreheat.record_tree(_tree.root)
 		if _orbit() == so:
 			var d: float = (so.w.get("patch") as Node3D).global_position.distance_to(from)
 			moved += d

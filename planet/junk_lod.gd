@@ -10,7 +10,7 @@ extends RefCounted
 ## instances would still be vertex-shaded and counted as primitives).
 
 const HIDDEN := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3(0, -50, 0))
-const NEAR_RADIUS: Array[float] = [26.0, 32.0, 40.0, 52.0]  # by quality preset, metres to hex centre
+const NEAR_RADIUS: Array[float] = [26.0, 32.0, 32.0, 44.0]  # by quality preset, metres to hex centre
 const FAR_TRIS: Array[int] = [80, 120, 180, 240]
 ## Models whose near mesh stays heavy (importer LODs stall: the 10k-triangle plastic crate)
 ## switch closer, to a far mesh with 4x the usual budget.

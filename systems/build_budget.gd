@@ -44,6 +44,8 @@ var _frame_us: int = 0  # smoothed cost of one yielded frame
 var _from: float = 0.0
 var _to: float = 0.0
 var _sub: float = 0.0
+var _share: float = 0.0
+var _share_done: float = 0.0
 
 
 ## [v3city] A budget opened in play (a hub town building as Lumi comes near): a fixed slice of
@@ -173,7 +175,18 @@ static func sub(f: float) -> void:
 
 ## Build progress 0..1.
 func progress() -> float:
-	return lerpf(_from, _to, _sub)
+	return _share * _share_done + (1.0 - _share) * lerpf(_from, _to, _sub)
+
+
+## A step before the build proper (ShaderPreheat on a first launch) takes the first `share` of the
+## bar; the build's own spans fill the rest. reserved() moves inside it.
+func reserve(share: float) -> void:
+	_share = clampf(share, 0.0, 0.9)
+	_share_done = 0.0
+
+
+func reserved(f: float) -> void:
+	_share_done = clampf(f, _share_done, 1.0)
 
 
 ## [v5load] Builders that carry on across frames after their caller returned (a setup() that a
