@@ -968,12 +968,12 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
-		vp.use_taa = q >= Quality.HIGH and vp.scaling_3d_mode != Viewport.SCALING_3D_MODE_METALFX_TEMPORAL  # MetalFX does its own
+		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)
 		# Compatibility lacks FXAA and TAA. Keep hardware coverage AA on its
 		# 3D pass instead. The UI still renders at native canvas resolution.
 		var compat := renderer == "gl_compatibility"
 		vp.msaa_3d = Viewport.MSAA_2X if compat else Viewport.MSAA_DISABLED
-		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM and not compat else Viewport.SCREEN_SPACE_AA_DISABLED
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if compat else (Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM else Viewport.SCREEN_SPACE_AA_SMAA)
 		vp.mesh_lod_threshold = [2.0, 1.5, 1.0, 0.5][q]
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096, 8192][q], true)
 	# [deck] Shadow filtering: fewer PCF taps on Low (still soft-edged).
