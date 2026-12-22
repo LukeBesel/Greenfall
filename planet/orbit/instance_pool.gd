@@ -5,6 +5,7 @@ extends Node3D
 
 var _index: Dictionary = {}           # key -> group
 var _mm: Array[MultiMesh] = []
+var _cast: Array[MultiMesh] = []      # group -> the same copies as light meshes that only cast shadows (null: none)
 var _ids: Array[PackedInt32Array] = []  # group -> handle per slot
 var _group := PackedInt32Array()      # handle -> group (-1 free)
 var _slot := PackedInt32Array()
@@ -12,8 +13,9 @@ var _xf: Array[Transform3D] = []      # handle -> transform
 var _free := PackedInt32Array()
 
 
-## The group of a key, made from make.call() (a Mesh) the first time.
-func group(key: String, make: Callable, shadows: bool) -> int:
+## The group of a key, made from make.call() (a Mesh) the first time. shadow_mesh, called the same
+## way, makes the lighter mesh that casts the copies' shadows; without it they cast none.
+func group(key: String, make: Callable, shadow_mesh := Callable()) -> int:
 	if _index.has(key):
 		return _index[key]
 	var g: int = _mm.size()
@@ -25,11 +27,27 @@ func group(key: String, make: Callable, shadows: bool) -> int:
 	node.name = key.validate_node_name().replace("#", "_")
 	node.multimesh = mm
 	node.extra_cull_margin = 4.0
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 	_mm.append(mm)
+	var cast: MultiMeshInstance3D = caster(shadow_mesh.call()) if shadow_mesh.is_valid() else null
+	if cast:
+		add_child(cast)
+	_cast.append(cast.multimesh if cast else null)
 	_ids.append(PackedInt32Array())
 	return g
+
+
+## Copies of a mesh that show only as shadows. The full meshes cost as much in every shadow split
+## as in the picture itself.
+static func caster(mesh: Mesh) -> MultiMeshInstance3D:
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = MultiMesh.new()
+	node.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	node.multimesh.mesh = mesh
+	node.extra_cull_margin = 4.0
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	return node
 
 
 func add(g: int, xf: Transform3D) -> int:
@@ -47,33 +65,46 @@ func add(g: int, xf: Transform3D) -> int:
 	var n: int = _ids[g].size()
 	if n >= mm.instance_count:
 		mm.instance_count = maxi(32, n * 2)
+		if _cast[g]:
+			_cast[g].instance_count = mm.instance_count
 		for i: int in n:  # resizing clears the copies: put them back
-			mm.set_instance_transform(i, _xf[_ids[g][i]])
+			_put(g, i, _xf[_ids[g][i]])
 	_ids[g].append(h)
 	_slot[h] = n
 	_xf[h] = xf
-	mm.set_instance_transform(n, xf)
-	mm.visible_instance_count = n + 1
+	_put(g, n, xf)
+	_count(g, n + 1)
 	return h
 
 
 func move(h: int, xf: Transform3D) -> void:
 	_xf[h] = xf
-	_mm[_group[h]].set_instance_transform(_slot[h], xf)
+	_put(_group[h], _slot[h], xf)
+
+
+func _put(g: int, i: int, xf: Transform3D) -> void:
+	_mm[g].set_instance_transform(i, xf)
+	if _cast[g]:
+		_cast[g].set_instance_transform(i, xf)
+
+
+func _count(g: int, n: int) -> void:
+	_mm[g].visible_instance_count = n
+	if _cast[g]:
+		_cast[g].visible_instance_count = n
 
 
 func drop(h: int) -> void:
 	var g: int = _group[h]
-	var mm: MultiMesh = _mm[g]
 	var last: int = _ids[g].size() - 1
 	var i: int = _slot[h]
 	if i != last:
 		var moved: int = _ids[g][last]
-		mm.set_instance_transform(i, _xf[moved])
+		_put(g, i, _xf[moved])
 		_ids[g][i] = moved
 		_slot[moved] = i
 	_ids[g].resize(last)
-	mm.visible_instance_count = last
+	_count(g, last)
 	_group[h] = -1
 	_free.append(h)
 

@@ -968,7 +968,7 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
-		vp.use_taa = q >= Quality.HIGH
+		vp.use_taa = q >= Quality.HIGH and vp.scaling_3d_mode != Viewport.SCALING_3D_MODE_METALFX_TEMPORAL  # MetalFX does its own
 		# Compatibility lacks FXAA and TAA. Keep hardware coverage AA on its
 		# 3D pass instead. The UI still renders at native canvas resolution.
 		var compat := renderer == "gl_compatibility"

@@ -527,28 +527,36 @@ static func solid(parent: Node3D, size: Vector3, pos: Vector3, nm: String = "Sol
 
 ## Restyles the yard pieces scenes/slice.gd _build_board made, in place: same nodes, names,
 ## transforms and colliders (camp.gd and the slice's ruin pass keep driving them).
+## Behind the loading screen it hands frames back between parts (await it); otherwise it is done at once.
 static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 	var frame: MeshInstance3D = bits.get("frame") as MeshInstance3D
 	if frame:
 		shack_frame().into(frame, 0.2)
+		await BuildBudget.check("yard board")
 		_shack_clutter(frame)
+	await BuildBudget.check("yard board")
 	var roof: MeshInstance3D = bits.get("roof") as MeshInstance3D
 	if roof:
 		shack_roof().into(roof, 0.2)
+	await BuildBudget.check("yard board")
 	var back: MeshInstance3D = bits.get("back") as MeshInstance3D
 	if back:
 		shack_back().into(back, 0.18)
 		set_powered(back, true)  # only shows once the lean-to is built
+	await BuildBudget.check("yard board")
 	var side: MeshInstance3D = bits.get("side") as MeshInstance3D
 	if side:
 		shack_side().into(side, 0.2)
+	await BuildBudget.check("yard board")
 	var bulb: MeshInstance3D = bits.get("bulb") as MeshInstance3D
 	if bulb:
 		shack_bulb().into(bulb, 0.15)
 		set_powered(bulb, true)  # shown only while the lean-to's lamp is on
+	await BuildBudget.check("yard board")
 	var bench: Node3D = bits.get("bench") as Node3D
 	if bench and bench.get_child_count() > 0 and bench.get_child(0) is MeshInstance3D:
-		dress_bench(bench)
+		await dress_bench(bench)
+	await BuildBudget.check("yard board")
 	var sl: MeshInstance3D = bits.get("street_lamp") as MeshInstance3D
 	if sl:
 		street_lamp().into(sl, 0.15)
@@ -560,6 +568,7 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 			var follow := func() -> void: set_powered(sl, lt.visible)
 			lt.visibility_changed.connect(follow)
 			follow.call()
+	await BuildBudget.check("yard board")
 	var gen: MeshInstance3D = bits.get("generator") as MeshInstance3D
 	if gen:
 		# Out from under the lean-to's open side (it hid the bench), panel and cable toward the shack.
@@ -811,11 +820,14 @@ static func _shack_clutter(frame: Node3D) -> void:
 static func dress_bench(bench: Node3D) -> void:
 	var body: MeshInstance3D = bench.get_child(0)
 	bench_body().into(body, 0.15)
+	await BuildBudget.check("yard bench")
 	var upper: MeshInstance3D = bench_upper().mi(0.15, "Upper")
 	body.add_child(upper)
+	await BuildBudget.check("yard bench")
 	var drawer: MeshInstance3D = bench_drawer().mi(0.15, "Drawer")
 	drawer.position = Vector3(-0.65, 0.54, 0.0)
 	body.add_child(drawer)
+	await BuildBudget.check("yard bench")
 	var scraps: MeshInstance3D = bench_scraps().mi(0.6, "Scraps")
 	body.add_child(scraps)
 	body.set_meta("yard_bench", true)
@@ -824,6 +836,7 @@ static func dress_bench(bench: Node3D) -> void:
 	# stutter of a lamp finding power, the moment Lumi fixes the bench: the lamp coming on is the
 	# reward for step 1, and from then on the bench stands in a warm pool at night. A child of the
 	# body, so bench_state's set_powered(body, ok) drives it with the bench's other lights.
+	await BuildBudget.check("yard bench")
 	if body.get_node_or_null("Lantern") == null:
 		body.add_child(bench_lantern().mi(0.15, "Lantern"))
 

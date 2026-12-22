@@ -158,7 +158,7 @@ func _build() -> void:
 	light.light_color = Color(0.55, 0.92, 1.0)
 	light.omni_attenuation = 1.4
 	light.light_specular = 0.25
-	light.shadow_enabled = Settings.quality >= Settings.Quality.HIGH  # never on Low / Medium
+	light.shadow_enabled = false  # it drew the street round him six more times every frame (1.3 ms)
 	light.light_volumetric_fog_energy = 0.0
 	light.position = Vector3(0, -0.05, 0)
 	add_child(light)

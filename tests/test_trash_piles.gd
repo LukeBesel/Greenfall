@@ -144,7 +144,7 @@ func test_the_view_follows_a_heap_down_and_leaves_nothing() -> void:
 func test_instance_pool_keeps_handles_when_copies_go() -> void:
 	var pool := InstancePool.new()
 	add_child_autofree(pool)
-	var g: int = pool.group("box", func() -> Mesh: return BoxMesh.new(), false)
+	var g: int = pool.group("box", func() -> Mesh: return BoxMesh.new(), func() -> Mesh: return QuadMesh.new())
 	var hs: Array[int] = []
 	for i: int in 70:
 		hs.append(pool.add(g, Transform3D(Basis(), Vector3(i, 0, 0))))
@@ -154,5 +154,7 @@ func test_instance_pool_keeps_handles_when_copies_go() -> void:
 	assert_eq(pool.live(), 68)
 	assert_eq(pool._xf[hs[40]].origin.x, 400.0)
 	assert_eq(pool._ids[g].size(), 68)
+	assert_eq(pool._cast[g].visible_instance_count, 68, "every copy keeps its shadow")
+	assert_eq(pool._cast[g].instance_count, pool._mm[g].instance_count)
 	for h: int in [hs[0], hs[40], hs[68]]:
 		assert_eq(pool._ids[g][pool._slot[h]], h, "slot and handle agree")
