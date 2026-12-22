@@ -1,7 +1,7 @@
 # Lead board (22 Dec 2026)
 
 **NEEDS FROM LUCAS**
-- Before any paid release: seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md lists them). Remake them on a paid plan, or pick replacements. Nothing else waits on this.
+- Before any paid release: seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md lists them). Remake them on a paid plan, pick replacements, or launch with only the game's own 11 songs, which our scripts composed without samples (docs/steam/music_rights.json). Nothing else waits on this.
 
 **In progress:** launch push with helpers, each on its own files.
 
