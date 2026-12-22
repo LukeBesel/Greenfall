@@ -593,7 +593,14 @@ static func play_count(id: String) -> int:
 
 ## Muting either slider must not silently spend the only listen.
 static func scratch_muted() -> bool:
-	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.music_volume <= 0.0001
+	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.music_volume <= 0.0001 \
+		or no_sound_device(AudioServer.get_driver_name(), DisplayServer.get_name())
+
+
+## The engine's Dummy driver "plays" without a sound: a listen would be spent unheard. Headless runs
+## (tests) always use it and are exempt.
+static func no_sound_device(driver: String, display: String) -> bool:
+	return driver == "Dummy" and display != "headless"
 
 
 ## A full case can play a disc straight from its saved spot in the rubble.
