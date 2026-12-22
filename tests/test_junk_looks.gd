@@ -50,13 +50,16 @@ func test_a_look_sits_on_its_hosts_base_and_centre_or_pickup_pivot() -> void:
 		assert_almost_eq(box.position.y, host.position.y, 0.002, look + " stands on the host's base")
 		assert_almost_eq(box.get_center().x, center.x, 0.002, look + " centred in x")
 		assert_almost_eq(box.get_center().z, center.z, 0.002, look + " centred in z")
-		assert_gte(JunkLooks.lie_drop(look), 0.0, look + " is never pushed up")
+		var litter: bool = JunkLooks.is_litter(str(JunkLooks.spec(look)["mesh"]))
+		if not litter:  # a litter piece is seated on its own side instead (test_litter_lies_on_the_ground)
+			assert_gte(JunkLooks.lie_drop(look), 0.0, look + " is never pushed up")
 		var limit: float = maxf(host.size.length() * 0.577, JunkLooks.MAX_SIZE)
 		assert_lte(box.size.length() * 0.577, limit + 0.001, look + " is drawn no bigger than its model (StartArea's 0.6 m rule, with the 1.1 scale jitter)")
 		var near: Mesh = JunkLooks.look_mesh(look, 0)
 		var far: Mesh = JunkLooks.look_mesh(look, 1)
 		assert_eq(near.get_surface_count(), 1, look + " is one draw")
-		assert_lt(JunkLod._tris(near), 360, look + " near mesh stays within the Low budget")
+		var budget: int = JunkLooks.litter_tris(0) if litter else 359
+		assert_lte(JunkLod._tris(near), budget, look + " near mesh stays within its budget")
 		assert_lt(JunkLod._tris(far), JunkLod._tris(near), look + " far mesh is lighter")
 
 
@@ -68,7 +71,7 @@ func test_pick_is_stable_and_follows_the_shares() -> void:
 		n[a] = int(n.get(a, 0)) + 1
 	var share: float = float(JunkLooks.variants("Television_01")[0]["share"])
 	assert_almost_eq(float(n.get("Television_01#0", 0)) / 4000.0, share, 0.04)
-	assert_eq(JunkLooks.pick("old_tyre", 5), "", "a model without looks draws as itself")
+	assert_eq(JunkLooks.pick("cement_bag", 5), "", "a model without looks draws as itself")
 
 
 func test_open_shipping_cartons_and_crates_keep_their_bases_down() -> void:
@@ -130,3 +133,55 @@ func test_litter_kinds_match_the_atlas() -> void:
 	assert_eq(SphereLitter.ITEM_SLOTS.size(), SphereLitter.LOGIC_MESHES - 4, "nine tiny-item draws map onto the item meshes")
 	for s: int in SphereLitter.ITEM_SLOTS:
 		assert_between(s, 1, 3)
+
+
+## The ten litter pieces (assets/litter): all of them turn up, in the shared atlas and the piece
+## shader, with their own hand-built reductions at every quality preset.
+func test_every_litter_piece_is_shown_in_one_atlas_at_every_quality() -> void:
+	var was: int = Settings.quality
+	var used: Dictionary = {}
+	for look: String in JunkLooks.all_looks():
+		var piece: String = str(JunkLooks.spec(look)["mesh"])
+		if not JunkLooks.is_litter(piece):
+			continue
+		used[piece] = true
+		for q: int in 4:
+			Settings.quality = q
+			for lod: int in 2:
+				var mesh: Mesh = JunkLooks.look_mesh(look, lod)
+				var tris: int = JunkLod._tris(mesh)
+				var budget: int = JunkLooks.litter_tris(lod)
+				assert_between(tris, int(budget * 0.8), budget, "%s lod %d at quality %d" % [look, lod, q])
+				var m: ShaderMaterial = mesh.surface_get_material(0)
+				assert_eq(m.shader.resource_path, JunkLooks.PIECE_SHADER)
+				assert_eq((m.get_shader_parameter("albedo_tex") as Texture2D).resource_path, "res://assets/litter/litter_color.png")
+				assert_almost_eq(mesh.get_aabb().position.y, JunkLooks.look_aabb(look, "").position.y, 0.004, look + " keeps its foot in every reduction")
+	Settings.quality = was
+	assert_eq(used.size(), JunkLooks.LITTER.size(), str(used.keys()))
+
+
+## Lying or standing, a litter piece's lowest point is where its host's was: neither floating nor buried.
+func test_litter_lies_on_the_ground() -> void:
+	var grid := SphereGrid.for_freq(2)
+	var field := SphereField.new(grid, SphereTerrain.new(grid), SphereCells.new(grid.cell_count()))
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(field)
+	var up: Vector3 = grid.centers[0]
+	for look: String in JunkLooks.all_looks():
+		if not JunkLooks.is_litter(str(JunkLooks.spec(look)["mesh"])):
+			continue
+		var model: String = JunkLooks.host(look)
+		for pose: int in 2:
+			if model == "trashbag" and pose == 1:
+				continue  # bags never lie on their side (junk.json lie 0)
+			var frame: Basis = SphereGrid.frame(up) * Basis(Vector3.UP, 0.72) * Basis(Vector3.RIGHT, pose * PI * 0.5)
+			var pid: int = field._add_piece(0, up, frame, field._lifts(model)[pose], 0, model, pose, 0.5, 1.0, 0.0)
+			view._grow_pid_arrays()
+			view._grp[pid] = view._group_for(model, 0.5, look)
+			var xf: Transform3D = view._xf(pid)
+			var low: float = INF
+			for v: Vector3 in JunkLooks.look_mesh(look, 0).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				low = minf(low, (xf * v - field.terrain.ground(up)).dot(up))
+			assert_almost_eq(low, 0.0, 0.004, "%s pose %d" % [look, pose])
