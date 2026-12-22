@@ -64,10 +64,11 @@ func release() -> void:
 
 
 ## A fresh crew on the home yard. The caller adds it to the tree and frees it.
-func new_crew(bridge_open: bool, rings: int = 16) -> SphereCrew:
+## `kind` is a script that extends SphereCrew (a test double), or null.
+func new_crew(bridge_open: bool, rings: int = 16, kind: GDScript = null) -> SphereCrew:
 	GameState.flags[Bellford.FLAG_FIXED] = bridge_open
 	globe.cells.junk.fill(0.0)
-	var crew := SphereCrew.new()
+	var crew: SphereCrew = kind.new() if kind else SphereCrew.new()
 	crew.visuals = false
 	crew.setup(globe.grid, globe.cells, null, globe.surface, SphereSwarm.new(globe.surface))
 	crew.rings = rings
