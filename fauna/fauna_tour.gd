@@ -94,7 +94,7 @@ static func run(fa: Fauna) -> void:
 			patch.place_on_sphere(wp, fwd)
 			cam.distance = 6.2
 			cam.pitch = -0.32
-			cam.reset_frame(fwd)
+			cam.reset_frame(fwd.rotated(wp.normalized(), 0.34))  # a little past it: straight behind Lumi he hides it
 			cam.snap()
 			(cam.get("camera") as Camera3D).current = true
 			await _frames(tree, 6)
