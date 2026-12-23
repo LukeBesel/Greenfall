@@ -730,7 +730,6 @@ func _extra_screens() -> Array[Dictionary]:
 				row.song = "sunbaked"
 				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
 				row._name.text = tr(Tunes.title(row.song))
-				row._fraction = 0.4
 				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
 					b.focus_mode = Control.FOCUS_NONE
 				var refit := func() -> void: row._fit((row.get_parent() as Control).size)

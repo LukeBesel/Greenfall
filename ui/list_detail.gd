@@ -127,6 +127,7 @@ func _ready() -> void:
 	dsc.follow_focus = true
 	(dp[1] as VBoxContainer).add_child(dsc)
 	_slim_bar(dsc)
+	PadScroll.on(dsc)
 	_detail = VBoxContainer.new()
 	_detail.add_theme_constant_override("separation", 8)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
