@@ -16677,18 +16677,6 @@ msgstr ""
 msgid "That was fast."
 msgstr ""
 
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr ""
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr ""
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr ""
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
 msgstr ""

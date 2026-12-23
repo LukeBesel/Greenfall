@@ -16933,18 +16933,6 @@ msgstr "スコップの音が、ここまで聞こえるよ。"
 msgid "That was fast."
 msgstr "早かったね。"
 
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "古い作業指示がひとつ片づいた。ありがとう。"
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "それは、ずいぶん長くリストに残っていたんだ。"
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "ボードの依頼が、またひとつ減ったね。"
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
 msgstr "自動でロボットを作る。「ボットベイ → ファブリケーター」で起動・強化。使うのは余った資金だけ。"
@@ -30358,6 +30346,15 @@ msgstr ""
 "\n"
 "そして、もう一人分の空き：\n"
 "______________________"
+
+#~ msgid "One old work order done. Thank you."
+#~ msgstr "古い作業指示がひとつ片づいた。ありがとう。"
+
+#~ msgid "That one was on the list a long time."
+#~ msgstr "それは、ずいぶん長くリストに残っていたんだ。"
+
+#~ msgid "Another one off the board."
+#~ msgstr "ボードの依頼が、またひとつ減ったね。"
 
 #~ msgid "All %d bases stand. Build the drive at the rocket."
 #~ msgstr "基地%dか所がすべてそろった。ロケットでドライブを建造しよう。"

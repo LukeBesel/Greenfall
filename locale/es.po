@@ -16963,18 +16963,6 @@ msgstr "Oigo la pala desde aquí."
 msgid "That was fast."
 msgstr "Qué rápido."
 
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "Una vieja orden de trabajo menos. Gracias."
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "Esa llevaba mucho tiempo en la lista."
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "Otra menos en el tablón."
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
 msgstr "Fabrica robots él solo. Actívalo y mejóralo en Bahía de robots → Fabricador. Solo usa los fondos que sobran."
@@ -30388,6 +30376,15 @@ msgstr ""
 "\n"
 "Y sitio para uno más:\n"
 "______________________"
+
+#~ msgid "One old work order done. Thank you."
+#~ msgstr "Una vieja orden de trabajo menos. Gracias."
+
+#~ msgid "That one was on the list a long time."
+#~ msgstr "Esa llevaba mucho tiempo en la lista."
+
+#~ msgid "Another one off the board."
+#~ msgstr "Otra menos en el tablón."
 
 #~ msgid "All %d bases stand. Build the drive at the rocket."
 #~ msgstr "Las %d bases están en pie. Construye el motor en el cohete."

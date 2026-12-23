@@ -16960,18 +16960,6 @@ msgstr "[Î çàñ ĥéàŕ ţĥé šçôôþ ƒŕôm ĥéŕé. ~~~~~~~~]"
 msgid "That was fast."
 msgstr "[Ţĥàţ ŵàš ƒàšţ. ~~]"
 
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "[Ôñé ôļð ŵôŕķ ôŕðéŕ ðôñé. Ţĥàñķ ýôû. ~~~~~~~~~]"
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "[Ţĥàţ ôñé ŵàš ôñ ţĥé ļîšţ à ļôñĝ ţîmé. ~~~~~~~~~~]"
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "[Àñôţĥéŕ ôñé ôƒƒ ţĥé bôàŕð. ~~~~~~]"
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
 msgstr "[Bûîļðš ŕôbôţš bý îţšéļƒ. Šţàŕţ àñð ûþĝŕàðé îţ îñ Bôţ Bàý → Fàbŕîçàţôŕ. Îţ ûšéš ôñļý šþàŕé ƒûñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"

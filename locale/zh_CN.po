@@ -16933,18 +16933,6 @@ msgstr "我在这里都能听见铲子的声音。"
 msgid "That was fast."
 msgstr "真快。"
 
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "一张旧工作单完成了。谢谢你。"
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "这一张在清单上搁了很久。"
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "委托板上又少了一张。"
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
 msgstr "自动制造机器人。在“机器人舱 → 制造机”中启动和升级。只动用余钱。"
@@ -30358,6 +30346,15 @@ msgstr ""
 "\n"
 "还能再写一位：\n"
 "______________________"
+
+#~ msgid "One old work order done. Thank you."
+#~ msgstr "一张旧工作单完成了。谢谢你。"
+
+#~ msgid "That one was on the list a long time."
+#~ msgstr "这一张在清单上搁了很久。"
+
+#~ msgid "Another one off the board."
+#~ msgstr "委托板上又少了一张。"
 
 #~ msgid "All %d bases stand. Build the drive at the rocket."
 #~ msgstr "%d 座基地都建起来了。到火箭那里造推进器吧。"
