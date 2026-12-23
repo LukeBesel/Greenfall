@@ -23903,8 +23903,8 @@ msgid "Switch on the line"
 msgstr "明かりを入れる"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "資材置き場の信号塔でEを押そう。"
+msgid "At the depot's signal tower, press {interact}."
+msgstr "資材置き場の信号塔で{interact}を押そう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -23919,8 +23919,8 @@ msgid "Answer OH-7"
 msgstr "OH-7に応答"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "トラック休憩所OH-7で、古いトラックの前に立ってEを押そう。"
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "トラック休憩所OH-7で、古いトラックの前に立って{interact}を押そう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -23935,8 +23935,8 @@ msgid "Load the Glass"
 msgstr "ガラスを積む"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつEを押そう。"
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -23967,8 +23967,8 @@ msgid "Load the plants"
 msgstr "苗を積む"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつEを押そう。"
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24031,8 +24031,8 @@ msgid "Plant the garden"
 msgstr "庭を作る"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "古いトラックの前にある丸い花壇で、ひとつずつEを押そう。"
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25113,6 +25113,21 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "資材置き場の信号塔でEを押そう。"
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "トラック休憩所OH-7で、古いトラックの前に立ってEを押そう。"
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつEを押そう。"
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつEを押そう。"
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "古いトラックの前にある丸い花壇で、ひとつずつEを押そう。"
 
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "作業台の「アップグレード」タブ。何も育たなかったこの場所に、庭のあるヤードを。"

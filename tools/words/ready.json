@@ -575,29 +575,29 @@
   "pt_BR": "Com 25%, o calor da forja de Anvil pode ajudar Verdance a crescer de novo.",
   "zh_CN": "达到 25% 时，Anvil 的熔炉热能可以帮 Verdance 重新生长。"
  },
- "At Slag Dunes, press E at each crate beside the little truck.": {
-  "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster E.",
-  "es": "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito.",
-  "fr": "Aux Dunes de Scories, appuie sur E devant chaque caisse à côté du petit camion.",
-  "ja": "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつEを押そう。",
-  "pt_BR": "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho.",
-  "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 E。"
+ "At Slag Dunes, press {interact} at each crate beside the little truck.": {
+  "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster {interact}.",
+  "es": "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito.",
+  "fr": "Aux Dunes de Scories, appuie sur {interact} devant chaque caisse à côté du petit camion.",
+  "ja": "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho.",
+  "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
  },
- "At Spring Terraces, press E at each pot beside the truck.": {
-  "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster E.",
-  "es": "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión.",
-  "fr": "Aux Terrasses de la source, appuie sur E devant chaque pot à côté du camion.",
-  "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつEを押そう。",
-  "pt_BR": "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão.",
-  "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 E。"
+ "At Spring Terraces, press {interact} at each pot beside the truck.": {
+  "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster {interact}.",
+  "es": "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión.",
+  "fr": "Aux Terrasses de la source, appuie sur {interact} devant chaque pot à côté du camion.",
+  "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão.",
+  "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
  },
- "At Truck Stop OH-7, press E in front of the old truck.": {
-  "de": "Drück am Rastplatz OH-7 vor dem alten Laster E.",
-  "es": "En la Parada de Camiones OH-7, pulsa E delante del camión viejo.",
-  "fr": "Au Relais Routier OH-7, appuie sur E devant le vieux camion.",
-  "ja": "トラック休憩所OH-7で、古いトラックの前に立ってEを押そう。",
-  "pt_BR": "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho.",
-  "zh_CN": "在卡车驿站 OH-7，走到老卡车前面按 E。"
+ "At Truck Stop OH-7, press {interact} in front of the old truck.": {
+  "de": "Drück am Rastplatz OH-7 vor dem alten Laster {interact}.",
+  "es": "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo.",
+  "fr": "Au Relais Routier OH-7, appuie sur {interact} devant le vieux camion.",
+  "ja": "トラック休憩所OH-7で、古いトラックの前に立って{interact}を押そう。",
+  "pt_BR": "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho.",
+  "zh_CN": "在卡车驿站 OH-7，走到老卡车前面按 {interact}。"
  },
  "At the Bot Bay, build a Frost Plow to thaw trash out of the ice.": {
   "de": "Bau in der Bot-Bucht einen Frost Plow, der den Müll aus dem Eis taut.",
@@ -647,13 +647,13 @@
   "pt_BR": "Na Baia de robôs. A próxima estrada passa pelas dunas.",
   "zh_CN": "在机器人舱建造。下一条路要穿过沙丘。"
  },
- "At the depot's signal tower, press E.": {
-  "de": "Drück am Funkturm des Depots E.",
-  "es": "En la torre de señal del depósito, pulsa E.",
-  "fr": "À la tour radio du dépôt, appuie sur E.",
-  "ja": "資材置き場の信号塔でEを押そう。",
-  "pt_BR": "Na torre de sinal do depósito, aperte E.",
-  "zh_CN": "在仓库的信号塔旁按 E。"
+ "At the depot's signal tower, press {interact}.": {
+  "de": "Drück am Funkturm des Depots {interact}.",
+  "es": "En la torre de señal del depósito, pulsa {interact}.",
+  "fr": "À la tour radio du dépôt, appuie sur {interact}.",
+  "ja": "資材置き場の信号塔で{interact}を押そう。",
+  "pt_BR": "Na torre de sinal do depósito, aperte {interact}.",
+  "zh_CN": "在仓库的信号塔旁按 {interact}。"
  },
  "At the workbench, choose Bot Bay under Base.": {
   "de": "Wähle an der Werkbank unter „Basis“ die Bot-Bucht.",
@@ -4495,14 +4495,6 @@
   "pt_BR": "Plante o jardim ao lado do OH-7",
   "zh_CN": "在 OH-7 旁边种下花园"
  },
- "Press E at each round bed in front of the old truck.": {
-  "de": "Drück an jedem runden Beet vor dem alten Laster E.",
-  "es": "Pulsa E junto a cada parterre redondo delante del camión viejo.",
-  "fr": "Appuie sur E devant chaque parterre rond, face au vieux camion.",
-  "ja": "古いトラックの前にある丸い花壇で、ひとつずつEを押そう。",
-  "pt_BR": "Aperte E em cada canteiro redondo na frente do caminhão velho.",
-  "zh_CN": "到老卡车前面的每个圆形花坛旁按 E。"
- },
  "Press a bale": {
   "de": "Press einen Ballen",
   "es": "Prensa una paca",
@@ -4542,6 +4534,14 @@
   "ja": "持っているものをベールにしよう。ここのはかりはインゴットで払ってくれるよ。",
   "pt_BR": "Prense em fardos o que você carrega. Aqui a balança paga em Lingotes.",
   "zh_CN": "把你带的东西压成捆包。这里的磅秤用铁锭付钱。"
+ },
+ "Press {interact} at each round bed in front of the old truck.": {
+  "de": "Drück an jedem runden Beet vor dem alten Laster {interact}.",
+  "es": "Pulsa {interact} junto a cada parterre redondo delante del camión viejo.",
+  "fr": "Appuie sur {interact} devant chaque parterre rond, face au vieux camion.",
+  "ja": "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Aperte {interact} em cada canteiro redondo na frente do caminhão velho.",
+  "zh_CN": "到老卡车前面的每个圆形花坛旁按 {interact}。"
  },
  "Pressed trash melts down into more Ingots than loose trash.": {
   "de": "Gepresster Müll ergibt mehr Barren als loser.",

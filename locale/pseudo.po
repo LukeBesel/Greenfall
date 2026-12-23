@@ -23929,8 +23929,8 @@ msgid "Switch on the line"
 msgstr "[Šŵîţçĥ ôñ ţĥé ļîñé ~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "[Àţ ţĥé ðéþôţ'š šîĝñàļ ţôŵéŕ, þŕéšš É. ~~~~~~~~~~]"
+msgid "At the depot's signal tower, press {interact}."
+msgstr "[Àţ ţĥé ðéþôţ'š šîĝñàļ ţôŵéŕ, þŕéšš {interact}. ~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -23945,8 +23945,8 @@ msgid "Answer OH-7"
 msgstr "[Àñšŵéŕ ÔĤ-7 ~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "[Àţ Ţŕûçķ Šţôþ ÔĤ-7, þŕéšš É îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~~]"
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "[Àţ Ţŕûçķ Šţôþ ÔĤ-7, þŕéšš {interact} îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -23961,8 +23961,8 @@ msgid "Load the Glass"
 msgstr "[Ļôàð ţĥé Ĝļàšš ~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "[Àţ Šļàĝ Ðûñéš, þŕéšš É àţ éàçĥ çŕàţé béšîðé ţĥé ļîţţļé ţŕûçķ. ~~~~~~~~~~~~~~~~~~]"
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "[Àţ Šļàĝ Ðûñéš, þŕéšš {interact} àţ éàçĥ çŕàţé béšîðé ţĥé ļîţţļé ţŕûçķ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -23993,8 +23993,8 @@ msgid "Load the plants"
 msgstr "[Ļôàð ţĥé þļàñţš ~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "[Àţ Šþŕîñĝ Ţéŕŕàçéš, þŕéšš É àţ éàçĥ þôţ béšîðé ţĥé ţŕûçķ. ~~~~~~~~~~~~~~~~~]"
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "[Àţ Šþŕîñĝ Ţéŕŕàçéš, þŕéšš {interact} àţ éàçĥ þôţ béšîðé ţĥé ţŕûçķ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24057,8 +24057,8 @@ msgid "Plant the garden"
 msgstr "[Þļàñţ ţĥé ĝàŕðéñ ~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "[Þŕéšš É àţ éàçĥ ŕôûñð béð îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~]"
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "[Þŕéšš {interact} àţ éàçĥ ŕôûñð béð îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."

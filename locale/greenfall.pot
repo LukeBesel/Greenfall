@@ -23640,7 +23640,7 @@ msgid "Switch on the line"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
+msgid "At the depot's signal tower, press {interact}."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
@@ -23656,7 +23656,7 @@ msgid "Answer OH-7"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
@@ -23672,7 +23672,7 @@ msgid "Load the Glass"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
@@ -23704,7 +23704,7 @@ msgid "Load the plants"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
@@ -23768,7 +23768,7 @@ msgid "Plant the garden"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
+msgid "Press {interact} at each round bed in front of the old truck."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines

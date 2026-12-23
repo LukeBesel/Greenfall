@@ -23932,8 +23932,8 @@ msgid "Switch on the line"
 msgstr "Ligar a linha"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "Na torre de sinal do depósito, aperte E."
+msgid "At the depot's signal tower, press {interact}."
+msgstr "Na torre de sinal do depósito, aperte {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -23948,8 +23948,8 @@ msgid "Answer OH-7"
 msgstr "Responda ao OH-7"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -23964,8 +23964,8 @@ msgid "Load the Glass"
 msgstr "Carregue o Vidro"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -23996,8 +23996,8 @@ msgid "Load the plants"
 msgstr "Carregue as mudas"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24060,8 +24060,8 @@ msgid "Plant the garden"
 msgstr "Plante o jardim"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "Aperte {interact} em cada canteiro redondo na frente do caminhão velho."
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25142,6 +25142,21 @@ msgstr "Limpe até o último hexágono. Depois veja a maré subir."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Falta pouco. Quero ver como fica este mar sem nada dentro dele."
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "Na torre de sinal do depósito, aperte E."
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho."
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho."
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão."
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
 
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "Bancada, aba Melhorias. Um pátio com jardim, aqui onde nada crescia."

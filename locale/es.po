@@ -23932,8 +23932,8 @@ msgid "Switch on the line"
 msgstr "Encender la línea"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "En la torre de señal del depósito, pulsa E."
+msgid "At the depot's signal tower, press {interact}."
+msgstr "En la torre de señal del depósito, pulsa {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -23948,8 +23948,8 @@ msgid "Answer OH-7"
 msgstr "Responde a OH-7"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "En la Parada de Camiones OH-7, pulsa E delante del camión viejo."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -23964,8 +23964,8 @@ msgid "Load the Glass"
 msgstr "Carga el Vidrio"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -23996,8 +23996,8 @@ msgid "Load the plants"
 msgstr "Carga las plantas"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24060,8 +24060,8 @@ msgid "Plant the garden"
 msgstr "Planta el jardín"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "Pulsa E junto a cada parterre redondo delante del camión viejo."
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "Pulsa {interact} junto a cada parterre redondo delante del camión viejo."
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25142,6 +25142,21 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "En la torre de señal del depósito, pulsa E."
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "En la Parada de Camiones OH-7, pulsa E delante del camión viejo."
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito."
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión."
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "Pulsa E junto a cada parterre redondo delante del camión viejo."
 
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "Banco de trabajo, pestaña Mejoras. Un patio con jardín, aquí donde no crecía nada."
