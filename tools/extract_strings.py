@@ -312,6 +312,8 @@ def scan_json(cat: Catalog, path: str) -> None:
             continue
         if k in pools:
             take_all(x, r + ":" + k)
+        elif k in keys and isinstance(x, str):
+            take_all(x, r + ":" + k, True)  # a file with one thing in it (data/telescope.json)
         else:
             walk(x, k)
 

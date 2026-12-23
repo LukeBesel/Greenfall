@@ -2502,8 +2502,8 @@ func _check_rescue() -> void:
 		_rescue_until = _t + 240.0
 		_drop_job(u)
 		_assign_dirty = true
-		var message := tr("%s is stuck in sand! Open Juno’s map and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Open Juno’s map and walk to Help.")
-		EventBus.toast.emit(message % u.name, "info")
+		var message := tr("%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.")
+		EventBus.toast.emit(Tutorial.glyphs(message % u.name), "info")
 		return
 
 
