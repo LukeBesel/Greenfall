@@ -33,7 +33,11 @@ func test_the_film_waits_at_the_cut_until_the_world_is_ready() -> void:
 	BehindFilm.choose(true)
 	var b := BehindFilm.begin(self)
 	assert_not_null(b)
-	await get_tree().process_frame
+	assert_true(ShaderPreheat._behind, "what the film draws itself is finished first")
+	for i: int in 600:
+		if not ShaderPreheat._behind:
+			break
+		await get_tree().process_frame
 	assert_false(ShaderPreheat._behind, "the pipelines may be made now")
 	assert_true(b.hold(0.1))
 	assert_null(b._note, "a short wait needs no word")

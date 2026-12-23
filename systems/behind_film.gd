@@ -41,13 +41,23 @@ func _ready() -> void:
 func _make() -> void:
 	var t0: int = Time.get_ticks_msec()
 	_last = t0
+	# The rehearsal drew every scene of the film, and the engine then builds a shorter, faster shader for each
+	# thing it drew. Those first: until they are there, the film is drawn with the long general ones.
+	await ShaderPreheat._settled()
+	var own: int = _short_ones()
+	var t_own: int = Time.get_ticks_msec()
 	await ShaderPreheat.make_world()
 	var t1: int = Time.get_ticks_msec()
 	await _ask_world()
 	if DevHooks.has("load-report"):
-		print("[behind-film] pipelines in %d ms, the world's own in %d ms, longest gap between two pictures %d ms" % [t1 - t0, Time.get_ticks_msec() - t1, _longest])
+		print("[behind-film] the film's %d short shaders after %d ms, %d more while the world's were made" % [own, t_own - t0, _short_ones() - own])
+		print("[behind-film] pipelines in %d ms, the world's own in %d ms, longest gap between two pictures %d ms" % [t1 - t_own, Time.get_ticks_msec() - t1, _longest])
 	on = false
 	ready_now = true
+
+
+static func _short_ones() -> int:
+	return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION)
 
 
 ## What the list does not have: a view of the world that shows nothing makes the engine ask for all of it.

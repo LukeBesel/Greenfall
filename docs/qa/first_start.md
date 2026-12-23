@@ -51,6 +51,7 @@ A first start that leads into the film now waits for all the shaders (short), an
 | after | 13.2 to 18.8 s for 54 kinds, and the shaders of the rest | the other 120, ready 25 s into the film |
 
 - **If the world isn't ready at 75 s**, the film holds its last space picture and says "The first start takes longer. After that it is quick." A skip goes to black and waits there.
+- **The film's own shaders come first.** Godot draws a thing with a long general shader until a short one for it is built. The rehearsal behind the loading screen asks for all of the film's (130), and the world's start only when they are there: 1.2 s into the film here, and none was asked for later.
 - **Continue, a start without the film, and any later start** are as before.
 - **The film's stage has no multisampling any more.** It made Godot build each of the stage's pipelines a second time, at first sight. On High and Ultra it draws 1.4 times as many pixels each way instead. Three moments compared on Low and High look the same.
 - **What the film's stage draws is listed** in `film_...` of `data/shader_preheat.json`, with its kinds of meshes.
