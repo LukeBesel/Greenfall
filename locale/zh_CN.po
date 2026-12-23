@@ -1901,7 +1901,7 @@ msgstr "%s  ·  移动旗子，在原地再按一次即可清除"
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  移动路标     Shift + %s  ·  清除"
 
-#: robots/sphere/crew_ride.gd:234 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:250 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "可在此接上机器人"
 

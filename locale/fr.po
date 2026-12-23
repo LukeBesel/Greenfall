@@ -1905,7 +1905,7 @@ msgstr "%s  ·  Déplace le drapeau ou marque-le à nouveau pour l'effacer"
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Déplacer le repère     Maj + %s  ·  Effacer"
 
-#: robots/sphere/crew_ride.gd:234 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:250 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "Prends un robot ici"
 

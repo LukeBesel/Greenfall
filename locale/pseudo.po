@@ -1902,7 +1902,7 @@ msgstr "[%s  ·  Môvé ƒļàĝ ôŕ màŕķ îţ àĝàîñ ţô çļéàŕ ~~
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "[%s  ·  Môvé ŵàýþôîñţ     Šĥîƒţ + %s  ·  Çļéàŕ ~~~~~~~~~~~~~]"
 
-#: robots/sphere/crew_ride.gd:234 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:250 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "[Þîçķ ûþ à ŕôbôţ ĥéŕé ~~~~]"
 

@@ -1905,7 +1905,7 @@ msgstr "%s  ·  Mueve la bandera o vuelve a marcarla para quitarla"
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Mover destino     Shift + %s  ·  Borrar"
 
-#: robots/sphere/crew_ride.gd:234 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:250 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "Recoge un robot aquí"
 
