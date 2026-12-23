@@ -132,7 +132,7 @@
      "lines": ["The weather crew only ever looked down. Let's look up. I miss Verdance a little."]},
     {"hub": 9},
     {"id": "rime_lake_skates", "text": "Find the ferry crew's skates", "short": "Find the skates",
-     "desc": "At Ferry Cut, by the ice. The ferry crew left them on a rack.", "hint": "They hang on the rack at the edge of the ice. Press E there.",
+     "desc": "At Ferry Cut, by the ice. The ferry crew left them on a rack.", "hint": "They hang on the rack at the edge of the ice. Press {interact} there.",
      "type": "stat", "key": "rime_lake_skates", "target": 1, "trail": "lake", "from": 13,
      "lines": ["The ferry crew never owned a drill, Lumi. The log says they opened the lake on skates."]},
     {"id": "rime_lake_1", "text": "Skate between the lantern poles", "short": "Skate past the lanterns",
