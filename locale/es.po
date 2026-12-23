@@ -28977,8 +28977,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "La Loma del Repetidor sigue emitiendo, Lumi. Nadie le ha respondido en trescientos años."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 10% of Rime"
-msgstr "Limpia el 10% de Rime"
+msgid "Clean 8% of Rime"
+msgstr "Limpia el 8% de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -30335,6 +30335,9 @@ msgstr ""
 "\n"
 "Y sitio para uno más:\n"
 "______________________"
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "Limpia el 10% de Rime"
 
 #~ msgid "Clean 15% of Rime"
 #~ msgstr "Limpia el 15% de Rime"

@@ -36,8 +36,8 @@
     "rime": {
       "way": [
         {"at": 0, "pace": 1, "unseen": 0.35, "away": 0.35},
-        {"at": 0.03, "pace": 1, "unseen": 0.15, "away": 0.17},
-        {"at": 0.1, "pace": 1, "unseen": 0.08, "away": 0.1}
+        {"at": 0.03, "pace": 1, "unseen": 0.22, "away": 0.24},
+        {"at": 0.1, "pace": 1, "unseen": 0.12, "away": 0.14}
       ],
       "after": [
         {"at": 0, "pace": 1, "unseen": 0.25, "away": 0.35}
