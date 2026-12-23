@@ -3672,7 +3672,7 @@ msgstr "连击"
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1718
+#: player/patch.gd:1721
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -4611,11 +4611,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1298
+#: scenes/slice_orbit.gd:1299
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1448 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -19413,6 +19413,182 @@ msgstr "唤醒第 4 座基地（共 6 座）"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "修复火箭制导系统"
+
+#: data/odd_finds.json:finds[trophy].line
+msgid "Second place. I wonder what the winner threw away."
+msgstr "第二名。不知道第一名扔了什么。"
+
+#: data/odd_finds.json:finds[boot_10].line
+msgid "Boot number ten. Left."
+msgstr "第十只靴子。左脚的。"
+
+#: data/odd_finds.json:finds[boot_11].line
+msgid "Boot eleven. Left. I checked twice."
+msgstr "第十一只。左脚的。我看了两遍。"
+
+#: data/odd_finds.json:finds[boot_12].line
+msgid "Boot twelve. Left. Somebody out there only hops."
+msgstr "第十二只。左脚的。有人一直在单脚跳吧。"
+
+#: data/odd_finds.json:finds[boot_right].line
+msgid "Wait. This one bends the other way."
+msgstr "等等。这只是往另一边弯的。"
+
+#: data/odd_finds.json:finds[umbrella].line
+msgid "It still opens. It was just waiting to be asked."
+msgstr "还能打开。它只是在等人开口。"
+
+#: data/odd_finds.json:finds[clock].line
+msgid "Good morning. You're about three hundred years late."
+msgstr "早上好。你晚了大约三百年。"
+
+#: data/odd_finds.json:finds[key].line
+msgid "That saves me trying it."
+msgstr "那我就不用试了。"
+
+#: data/odd_finds.json:finds[chicken].line
+msgid "It has one opinion, and it's loud."
+msgstr "它只有一个意见，而且很大声。"
+
+#: data/odd_finds.json:finds[card].line
+msgid "Happy birthday. To whoever is nearest."
+msgstr "生日快乐。送给离我最近的那位。"
+
+#: data/odd_finds.json:finds[jar].line
+msgid "Spare air. I'll keep it, just in case."
+msgstr "备用空气。留着吧，万一呢。"
+
+#: data/odd_finds.json:finds[cone].line
+msgid "For very small road works."
+msgstr "给非常小的修路工程用的。"
+
+#: data/odd_finds.json:finds[globe].line
+msgid "The city in here is cleaner than mine."
+msgstr "里面的城市比我的干净。"
+
+#: data/odd_finds.json:finds[remote].line
+msgid "It works a street lamp somewhere. Sorry, whoever that was."
+msgstr "它能开关某处的一盏路灯。不管是谁，对不起。"
+
+#: data/odd_finds.json:finds[glove].line
+msgid "A left glove. Juno has no hands. Juno wants it."
+msgstr "一只左手手套。Juno没有手。Juno想要。"
+
+#: data/odd_finds.json:finds[wet_paint].line
+msgid "It is, though. Still."
+msgstr "还真是。到现在还没干。"
+
+#: data/odd_finds.json:finds[frame].line
+msgid "The founder looks very comfortable."
+msgstr "创始人看起来很舒服。"
+
+#: data/odd_finds.json:finds[door].line
+msgid "I knocked. You never know."
+msgstr "我敲了敲门。万一有人呢。"
+
+#: data/odd_finds.json:finds[dice].line
+msgid "Nothing but sixes. Somebody had a very good year."
+msgstr "全是六点。有人那一年过得很好。"
+
+#: data/odd_finds.json:finds[page].line
+msgid "Step 40: 'Now turn it the right way up.'"
+msgstr "第40步：“现在把它正过来。”"
+
+#: data/odd_finds.json:finds[toy].line
+msgid "He's shorter than me. I've waited a long time for this."
+msgstr "他比我矮。这一天我等了很久。"
+
+#: data/odd_finds.json:finds[bell].line
+msgid "I rang it. Then I came. I'm the service."
+msgstr "我按了铃。然后我来了。服务就是我。"
+
+#: data/odd_finds.json:finds[bulb].line
+msgid "It lights up when I hold it. I'm not asking why."
+msgstr "我一拿它就亮。我不问为什么。"
+
+#: data/odd_finds.json:finds[plant].line
+msgid "The only plant that never gave up. It's plastic."
+msgstr "唯一没有放弃的植物。是塑料的。"
+
+#: data/odd_finds.json:pair.line
+msgid "A left and a right. Somebody will be so pleased."
+msgstr "一只左，一只右。有人会很高兴的。"
+
+#: data/odd_finds.json:painted.words
+msgid "LOST AND FOUND"
+msgstr "失物招领"
+
+#: data/odd_finds.json:painted.words
+msgid "SIZE 42. TAKE THEM."
+msgstr "42码。请自取。"
+
+#: data/odd_finds.json:painted.words
+msgid "LEFT"
+msgstr "左"
+
+#: data/odd_finds.json:painted.words
+msgid "RIGHT"
+msgstr "右"
+
+#: data/odd_finds.json:painted.words
+msgid "2ND PLACE"
+msgstr "第二名"
+
+#: data/odd_finds.json:painted.words
+msgid "NOT THIS ONE"
+msgstr "不是这把"
+
+#: data/odd_finds.json:painted.words
+msgid "SPARE AIR"
+msgstr "备用空气"
+
+#: data/odd_finds.json:painted.words
+msgid "WET PAINT"
+msgstr "油漆未干"
+
+#: data/odd_finds.json:painted.words
+msgid "OUR FOUNDER"
+msgstr "创始人"
+
+#: data/odd_finds.json:painted.words
+msgid "PAGE 9 OF 9"
+msgstr "第9页，共9页"
+
+#: data/odd_finds.json:painted.words
+msgid "RING FOR SERVICE"
+msgstr "服务请按铃"
+
+#: data/odd_finds.json:bales.kinds[quack].line
+msgid "There's no duck in there. I'm almost sure."
+msgstr "里面没有鸭子。我几乎可以肯定。"
+
+#: data/odd_finds.json:bales.kinds[tick].line
+msgid "It's ticking. Something in there is still on time."
+msgstr "它在滴答响。里面有东西还很准时。"
+
+#: data/odd_finds.json:bales.kinds[hat].line
+msgid "Somebody in there is wearing a hat."
+msgstr "里面有谁戴着帽子。"
+
+#: data/odd_finds.json:bales.kinds[umbrella].line
+msgid "This one packed for rain."
+msgstr "这一捆做好了下雨的准备。"
+
+#: data/odd_finds.json:bales.kinds[teddy].line
+msgid "It waved. I waved back."
+msgstr "它挥手了。我也挥了挥。"
+
+#: data/odd_finds.json:bales.kinds[mew].line
+msgid "It said meow. I'll put it down gently."
+msgstr "它像猫一样叫了一声。我轻轻放下。"
+
+#: data/odd_finds.json:bales.kinds[round].line
+msgid "Look at those corners. I made those."
+msgstr "看看这些角。是我压出来的。"
+
+#: data/odd_finds.json:bales.kinds[hum].line
+msgid "It knows the tune. I didn't teach it that."
+msgstr "它会这首曲子。不是我教的。"
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"

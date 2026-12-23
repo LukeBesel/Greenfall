@@ -3674,7 +3674,7 @@ msgstr "SEQUÊNCIA"
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1718
+#: player/patch.gd:1721
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -4620,11 +4620,11 @@ msgstr "E   Abrir a bancada"
 msgid "E   Fix the workbench"
 msgstr "E   Consertar a bancada"
 
-#: scenes/slice_orbit.gd:1298
+#: scenes/slice_orbit.gd:1299
 msgid "The radio is by the workbench now, out of the way."
 msgstr "O rádio agora fica ao lado da bancada, fora do caminho."
 
-#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1448 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
@@ -19444,6 +19444,182 @@ msgstr "Acorde a base 4 de 6"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "Restaure o sistema de orientação"
+
+#: data/odd_finds.json:finds[trophy].line
+msgid "Second place. I wonder what the winner threw away."
+msgstr "Segundo lugar. O que será que o vencedor jogou fora?"
+
+#: data/odd_finds.json:finds[boot_10].line
+msgid "Boot number ten. Left."
+msgstr "Bota número dez. Pé esquerdo."
+
+#: data/odd_finds.json:finds[boot_11].line
+msgid "Boot eleven. Left. I checked twice."
+msgstr "Bota onze. Pé esquerdo. Conferi duas vezes."
+
+#: data/odd_finds.json:finds[boot_12].line
+msgid "Boot twelve. Left. Somebody out there only hops."
+msgstr "Bota doze. Pé esquerdo. Alguém por aí só anda pulando num pé só."
+
+#: data/odd_finds.json:finds[boot_right].line
+msgid "Wait. This one bends the other way."
+msgstr "Espera. Esta aqui curva pro outro lado."
+
+#: data/odd_finds.json:finds[umbrella].line
+msgid "It still opens. It was just waiting to be asked."
+msgstr "Ainda abre. Só estava esperando alguém pedir."
+
+#: data/odd_finds.json:finds[clock].line
+msgid "Good morning. You're about three hundred years late."
+msgstr "Bom dia. Você está uns trezentos anos atrasado."
+
+#: data/odd_finds.json:finds[key].line
+msgid "That saves me trying it."
+msgstr "Assim nem preciso testar."
+
+#: data/odd_finds.json:finds[chicken].line
+msgid "It has one opinion, and it's loud."
+msgstr "Ele só tem uma opinião, e fala bem alto."
+
+#: data/odd_finds.json:finds[card].line
+msgid "Happy birthday. To whoever is nearest."
+msgstr "Feliz aniversário. Pra quem estiver mais perto."
+
+#: data/odd_finds.json:finds[jar].line
+msgid "Spare air. I'll keep it, just in case."
+msgstr "Ar de reserva. Vou guardar, por via das dúvidas."
+
+#: data/odd_finds.json:finds[cone].line
+msgid "For very small road works."
+msgstr "Pra obras bem pequenas."
+
+#: data/odd_finds.json:finds[globe].line
+msgid "The city in here is cleaner than mine."
+msgstr "A cidade aqui dentro é mais limpa que a minha."
+
+#: data/odd_finds.json:finds[remote].line
+msgid "It works a street lamp somewhere. Sorry, whoever that was."
+msgstr "Isso controla um poste em algum lugar. Desculpa, seja lá quem for."
+
+#: data/odd_finds.json:finds[glove].line
+msgid "A left glove. Juno has no hands. Juno wants it."
+msgstr "Uma luva esquerda. Juno não tem mãos. Juno quer a luva."
+
+#: data/odd_finds.json:finds[wet_paint].line
+msgid "It is, though. Still."
+msgstr "E está mesmo. Até hoje."
+
+#: data/odd_finds.json:finds[frame].line
+msgid "The founder looks very comfortable."
+msgstr "O fundador parece muito confortável."
+
+#: data/odd_finds.json:finds[door].line
+msgid "I knocked. You never know."
+msgstr "Eu bati. Nunca se sabe."
+
+#: data/odd_finds.json:finds[dice].line
+msgid "Nothing but sixes. Somebody had a very good year."
+msgstr "Só tem seis. Alguém teve um ano muito bom."
+
+#: data/odd_finds.json:finds[page].line
+msgid "Step 40: 'Now turn it the right way up.'"
+msgstr "Passo 40: \"Agora vire do lado certo.\""
+
+#: data/odd_finds.json:finds[toy].line
+msgid "He's shorter than me. I've waited a long time for this."
+msgstr "Ele é mais baixo que eu. Esperei muito por isso."
+
+#: data/odd_finds.json:finds[bell].line
+msgid "I rang it. Then I came. I'm the service."
+msgstr "Eu toquei. Aí eu vim. O serviço sou eu."
+
+#: data/odd_finds.json:finds[bulb].line
+msgid "It lights up when I hold it. I'm not asking why."
+msgstr "Ela acende quando eu seguro. Nem vou perguntar por quê."
+
+#: data/odd_finds.json:finds[plant].line
+msgid "The only plant that never gave up. It's plastic."
+msgstr "A única planta que nunca desistiu. É de plástico."
+
+#: data/odd_finds.json:pair.line
+msgid "A left and a right. Somebody will be so pleased."
+msgstr "Uma esquerda e uma direita. Alguém vai ficar muito feliz."
+
+#: data/odd_finds.json:painted.words
+msgid "LOST AND FOUND"
+msgstr "ACHADOS E PERDIDOS"
+
+#: data/odd_finds.json:painted.words
+msgid "SIZE 42. TAKE THEM."
+msgstr "TAMANHO 42. PODE LEVAR."
+
+#: data/odd_finds.json:painted.words
+msgid "LEFT"
+msgstr "ESQ."
+
+#: data/odd_finds.json:painted.words
+msgid "RIGHT"
+msgstr "DIR."
+
+#: data/odd_finds.json:painted.words
+msgid "2ND PLACE"
+msgstr "2º LUGAR"
+
+#: data/odd_finds.json:painted.words
+msgid "NOT THIS ONE"
+msgstr "NÃO É ESTA"
+
+#: data/odd_finds.json:painted.words
+msgid "SPARE AIR"
+msgstr "AR DE RESERVA"
+
+#: data/odd_finds.json:painted.words
+msgid "WET PAINT"
+msgstr "TINTA FRESCA"
+
+#: data/odd_finds.json:painted.words
+msgid "OUR FOUNDER"
+msgstr "NOSSO FUNDADOR"
+
+#: data/odd_finds.json:painted.words
+msgid "PAGE 9 OF 9"
+msgstr "PÁGINA 9 DE 9"
+
+#: data/odd_finds.json:painted.words
+msgid "RING FOR SERVICE"
+msgstr "TOQUE A CAMPAINHA"
+
+#: data/odd_finds.json:bales.kinds[quack].line
+msgid "There's no duck in there. I'm almost sure."
+msgstr "Não tem pato aí dentro. Tenho quase certeza."
+
+#: data/odd_finds.json:bales.kinds[tick].line
+msgid "It's ticking. Something in there is still on time."
+msgstr "Está fazendo tique-taque. Algo aí dentro ainda é pontual."
+
+#: data/odd_finds.json:bales.kinds[hat].line
+msgid "Somebody in there is wearing a hat."
+msgstr "Alguém aí dentro está de chapéu."
+
+#: data/odd_finds.json:bales.kinds[umbrella].line
+msgid "This one packed for rain."
+msgstr "Este veio preparado pra chuva."
+
+#: data/odd_finds.json:bales.kinds[teddy].line
+msgid "It waved. I waved back."
+msgstr "Ele acenou. Eu acenei de volta."
+
+#: data/odd_finds.json:bales.kinds[mew].line
+msgid "It said meow. I'll put it down gently."
+msgstr "Ele fez miau. Vou pôr no chão com cuidado."
+
+#: data/odd_finds.json:bales.kinds[round].line
+msgid "Look at those corners. I made those."
+msgstr "Olha esses cantos. Fui eu que fiz."
+
+#: data/odd_finds.json:bales.kinds[hum].line
+msgid "It knows the tune. I didn't teach it that."
+msgstr "Ele conhece a música. Não fui eu que ensinei."
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"

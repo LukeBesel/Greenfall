@@ -3672,7 +3672,7 @@ msgstr "コンボ"
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1718
+#: player/patch.gd:1721
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -4611,11 +4611,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1298
+#: scenes/slice_orbit.gd:1299
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1448 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -19413,6 +19413,182 @@ msgstr "基地4/6を目覚めさせよう"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "ロケットの誘導システムを直そう"
+
+#: data/odd_finds.json:finds[trophy].line
+msgid "Second place. I wonder what the winner threw away."
+msgstr "2位。1位の人は何をすてたんだろう。"
+
+#: data/odd_finds.json:finds[boot_10].line
+msgid "Boot number ten. Left."
+msgstr "長ぐつ、10こ目。左。"
+
+#: data/odd_finds.json:finds[boot_11].line
+msgid "Boot eleven. Left. I checked twice."
+msgstr "長ぐつ、11こ目。左。2回たしかめた。"
+
+#: data/odd_finds.json:finds[boot_12].line
+msgid "Boot twelve. Left. Somebody out there only hops."
+msgstr "長ぐつ、12こ目。左。だれか、ずっと片足とびだ。"
+
+#: data/odd_finds.json:finds[boot_right].line
+msgid "Wait. This one bends the other way."
+msgstr "まって。これ、まがる向きが逆だ。"
+
+#: data/odd_finds.json:finds[umbrella].line
+msgid "It still opens. It was just waiting to be asked."
+msgstr "まだ開く。たのまれるのを待ってただけだ。"
+
+#: data/odd_finds.json:finds[clock].line
+msgid "Good morning. You're about three hundred years late."
+msgstr "おはよう。300年くらい、ちこくだよ。"
+
+#: data/odd_finds.json:finds[key].line
+msgid "That saves me trying it."
+msgstr "ためす手間がはぶけた。"
+
+#: data/odd_finds.json:finds[chicken].line
+msgid "It has one opinion, and it's loud."
+msgstr "言いたいことは1つだけ。しかも大声だ。"
+
+#: data/odd_finds.json:finds[card].line
+msgid "Happy birthday. To whoever is nearest."
+msgstr "たんじょう日おめでとう。いちばん近くのだれかへ。"
+
+#: data/odd_finds.json:finds[jar].line
+msgid "Spare air. I'll keep it, just in case."
+msgstr "よびの空気。ねんのため、とっておこう。"
+
+#: data/odd_finds.json:finds[cone].line
+msgid "For very small road works."
+msgstr "とても小さな道路工事用だ。"
+
+#: data/odd_finds.json:finds[globe].line
+msgid "The city in here is cleaner than mine."
+msgstr "この中の町は、ぼくの町よりきれいだ。"
+
+#: data/odd_finds.json:finds[remote].line
+msgid "It works a street lamp somewhere. Sorry, whoever that was."
+msgstr "どこかの街灯がつくみたい。だれだか知らないけど、ごめん。"
+
+#: data/odd_finds.json:finds[glove].line
+msgid "A left glove. Juno has no hands. Juno wants it."
+msgstr "左の手ぶくろ。Junoには手がない。Junoはほしいって。"
+
+#: data/odd_finds.json:finds[wet_paint].line
+msgid "It is, though. Still."
+msgstr "ほんとだ。まだかわいてない。"
+
+#: data/odd_finds.json:finds[frame].line
+msgid "The founder looks very comfortable."
+msgstr "創業者は、すわりごこちがよさそうだ。"
+
+#: data/odd_finds.json:finds[door].line
+msgid "I knocked. You never know."
+msgstr "ノックしてみた。ねんのため。"
+
+#: data/odd_finds.json:finds[dice].line
+msgid "Nothing but sixes. Somebody had a very good year."
+msgstr "ぜんぶ6だ。とてもいい年だった人がいる。"
+
+#: data/odd_finds.json:finds[page].line
+msgid "Step 40: 'Now turn it the right way up.'"
+msgstr "手順40：「ここで、正しい向きにもどします」"
+
+#: data/odd_finds.json:finds[toy].line
+msgid "He's shorter than me. I've waited a long time for this."
+msgstr "ぼくより小さい。ずっとこの日を待ってた。"
+
+#: data/odd_finds.json:finds[bell].line
+msgid "I rang it. Then I came. I'm the service."
+msgstr "鳴らした。そしてぼくが来た。係はぼくだ。"
+
+#: data/odd_finds.json:finds[bulb].line
+msgid "It lights up when I hold it. I'm not asking why."
+msgstr "ぼくが持つと光る。わけは聞かないでおく。"
+
+#: data/odd_finds.json:finds[plant].line
+msgid "The only plant that never gave up. It's plastic."
+msgstr "あきらめなかった、ただ1つの植物。プラスチックだ。"
+
+#: data/odd_finds.json:pair.line
+msgid "A left and a right. Somebody will be so pleased."
+msgstr "左と右。きっと、だれかがよろこぶ。"
+
+#: data/odd_finds.json:painted.words
+msgid "LOST AND FOUND"
+msgstr "おとしもの"
+
+#: data/odd_finds.json:painted.words
+msgid "SIZE 42. TAKE THEM."
+msgstr "42サイズ。ご自由にどうぞ。"
+
+#: data/odd_finds.json:painted.words
+msgid "LEFT"
+msgstr "左"
+
+#: data/odd_finds.json:painted.words
+msgid "RIGHT"
+msgstr "右"
+
+#: data/odd_finds.json:painted.words
+msgid "2ND PLACE"
+msgstr "2位"
+
+#: data/odd_finds.json:painted.words
+msgid "NOT THIS ONE"
+msgstr "これじゃない"
+
+#: data/odd_finds.json:painted.words
+msgid "SPARE AIR"
+msgstr "よびの空気"
+
+#: data/odd_finds.json:painted.words
+msgid "WET PAINT"
+msgstr "ペンキぬりたて"
+
+#: data/odd_finds.json:painted.words
+msgid "OUR FOUNDER"
+msgstr "創業者"
+
+#: data/odd_finds.json:painted.words
+msgid "PAGE 9 OF 9"
+msgstr "9 / 9 ページ"
+
+#: data/odd_finds.json:painted.words
+msgid "RING FOR SERVICE"
+msgstr "ご用の方はベルを"
+
+#: data/odd_finds.json:bales.kinds[quack].line
+msgid "There's no duck in there. I'm almost sure."
+msgstr "中にアヒルはいない。たぶん、いない。"
+
+#: data/odd_finds.json:bales.kinds[tick].line
+msgid "It's ticking. Something in there is still on time."
+msgstr "チクタク鳴ってる。まだ時間を守ってるものがいる。"
+
+#: data/odd_finds.json:bales.kinds[hat].line
+msgid "Somebody in there is wearing a hat."
+msgstr "中のだれかが、ぼうしをかぶってる。"
+
+#: data/odd_finds.json:bales.kinds[umbrella].line
+msgid "This one packed for rain."
+msgstr "これは雨のしたくがすんでる。"
+
+#: data/odd_finds.json:bales.kinds[teddy].line
+msgid "It waved. I waved back."
+msgstr "手をふってくれた。ふり返した。"
+
+#: data/odd_finds.json:bales.kinds[mew].line
+msgid "It said meow. I'll put it down gently."
+msgstr "ニャーって言った。そっとおろそう。"
+
+#: data/odd_finds.json:bales.kinds[round].line
+msgid "Look at those corners. I made those."
+msgstr "見て、このかど。ぼくが作ったんだ。"
+
+#: data/odd_finds.json:bales.kinds[hum].line
+msgid "It knows the tune. I didn't teach it that."
+msgstr "この曲を知ってる。ぼくは教えてないのに。"
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"

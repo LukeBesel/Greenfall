@@ -1493,8 +1493,11 @@ func _spawn_cube() -> void:
 		info = world.events.apply_bale_bonus(info)  # [events] streak tier
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
+	var first_odd: bool = OddBales.mark(info)  # now and then one is odd; it weighs and sells the same
 	var cube: JunkCube = JunkCube.create(info["value"], info)
 	world.add_cube(cube)
+	if cube.odd:
+		cube.odd.fresh(first_odd)
 	_ejected_bale = cube
 	_full_feedback_sent = false
 	cube.global_position = to_global(model.back_hatch_point + Vector3(0, 0.05, 0.3))

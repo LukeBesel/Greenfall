@@ -30,6 +30,7 @@ static func ensure() -> void:
 	_reg("phone_ring", [_ring()])
 	_reg("arcade", [_arcade(0), _arcade(1)])
 	_reg("tv_static", [_static(rng)])
+	_reg("tine", [_tine()])
 
 
 static var _box: AudioStreamWAV
@@ -167,6 +168,15 @@ static func _static(rng: RandomNumberGenerator) -> PackedFloat32Array:
 	for i: int in b.size():
 		var t: float = float(i) / RATE
 		b[i] = rng.randf_range(-1.0, 1.0) * (0.6 + 0.4 * sin(TAU * 60.0 * t)) * sin(PI * t / 0.8) * 0.12
+	return b
+
+
+## One note of the music box (C5), for what only knows the start of the tune (story/odd_bales.gd).
+static func _tine() -> PackedFloat32Array:
+	var b := _buf(0.9)
+	for i: int in b.size():
+		var t: float = float(i) / RATE
+		b[i] = (sin(TAU * 523.25 * t) * exp(-t * 4.0) + 0.3 * sin(TAU * 1046.5 * t) * exp(-t * 7.0) + 0.12 * sin(TAU * 2825.0 * t) * exp(-t * 16.0)) * 0.24
 	return b
 
 
