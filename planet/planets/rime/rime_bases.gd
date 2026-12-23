@@ -190,6 +190,17 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var ang: float = TAU * (k + 0.5) / 24.0
 		if k % 2 == 0:
 			TideProps.box(a, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 3.9 + Vector3(0, 0.13, 0), Vector3(0.35, 0.03, 0.95), "hazard", Vector3(0, -rad_to_deg(ang), 0), 0.01)
+	# Welded from eight plates round a middle one: seams with a row of bolts, so it reads as a made deck.
+	for k: int in 8:
+		var ang: float = TAU * k / 8.0
+		var out := Vector3(cos(ang), 0, sin(ang))
+		TideProps.box(a, rp, Basis(Vector3.UP, -ang), Vector3(2.6, 0.122, 0), Vector3(2.7, 0.012, 0.1), M("steel"), Vector3.ZERO, 0.004)
+		var next := Vector3(cos(ang + TAU / 8.0), 0, sin(ang + TAU / 8.0))
+		var chord: Vector3 = (next - out) * 1.25
+		TideProps.box(a, rp, Basis(Vector3.UP, atan2(-chord.z, chord.x)), Basis(Vector3.UP, atan2(-chord.z, chord.x)).inverse() * ((out + next) * 0.625 + Vector3(0, 0.122, 0)), Vector3(chord.length() + 0.04, 0.012, 0.1), M("steel"), Vector3.ZERO, 0.004)
+		for j: int in 5:
+			for sd: float in [-0.16, 0.16]:
+				a.add(M("steel"), KitMesh.bolt(0.03, 0.02), Transform3D(Basis(), rp + out * (1.55 + j * 0.55) + Vector3(-out.z, 0, out.x) * sd + Vector3(0, 0.12, 0)))
 	for k: int in 4:
 		var ang: float = TAU * k / 4.0 + PI * 0.25
 		TideProps.pipe(a, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.12, 0), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.2, 0), 0.12, M("steel"), 8)
@@ -311,14 +322,6 @@ static func _light(g: KitMesh.Builder, p: Vector3, rng: float, energy: float) ->
 
 ## A lantern string from p0 to p1 (sagging): a thin dark wire always, warm bulbs when restored.
 static func _string(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder, p0: Vector3, p1: Vector3, n: int, sag: float) -> void:
-	var bulb: SphereMesh = s._mats.get("_rb_bulb")
-	if bulb == null:
-		bulb = SphereMesh.new()
-		bulb.radius = 0.09
-		bulb.height = 0.2
-		bulb.radial_segments = 8
-		bulb.rings = 4
-		s._mats["_rb_bulb"] = bulb
 	var prev: Vector3 = p0
 	for k: int in n + 1:
 		var t: float = float(k) / n
@@ -327,8 +330,7 @@ static func _string(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder, p0: 
 			a.rod(M("dark"), prev, q, 0.012, 4)
 		prev = q
 		if k > 0 and k < n:
-			g.rod(M("dark_rubber"), q, q - Vector3.UP * 0.09, 0.036, 5)
-			TideProps.add_mesh(g, M("bulb"), bulb, Transform3D(Basis(), q - Vector3(0, 0.12, 0)))
+			TideProps.hung_bulb(s, g, q)
 
 
 ## A cabin (RimeHubSite._cabin) at a layout point, footprint remembered.
@@ -727,6 +729,7 @@ static func _tank(s: RimeHubSite, a: KitMesh.Builder, x: float, z: float, yaw: f
 ## lanterns on poles across the ice; a little timber lantern tower at the shore.
 static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var lc: Vector3 = G(s, 22.0, 3.0)
+	lc.y = 0.0  # the ice keeps its own height over the globe: a hand above the snow it would hide feet
 	var lr: float = 14.0
 	# The ice sheet: the pool surface frozen over (thaw stays 0: the lake never opens), big and
 	# flat just proud of the snow, with a frosted, snow-banked rim.

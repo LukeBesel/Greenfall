@@ -829,6 +829,13 @@ func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
 		assert_gte(e, t * SphereCrew.late_pace_at("ochre", 1.0) - 0.01)
 		last = e
 	assert_lt(last, RemoteProgress.CAP_S * 0.9)
+	assert_eq(RemoteProgress.eased_seconds(snap, 3601.0), RemoteProgress.eased_seconds(snap.duplicate(), 3601.0), "what is kept of a longer trip gives the same")
+	# The map and the goal card ask every second: an hour of asking must not work the whole trip out each time.
+	RemoteProgress.eased_seconds(snap, 36000.0)
+	var steps: int = (RemoteProgress._eased["ochre"]["sums"] as PackedFloat64Array).size()
+	RemoteProgress.eased_seconds(snap, 36001.0)
+	assert_eq((RemoteProgress._eased["ochre"]["sums"] as PackedFloat64Array).size(), steps)
+	assert_true(is_same(RemoteProgress._eased["ochre"]["snap"], snap))
 	Homeward.state()["pct"]["ochre"] = 0.6
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "the robots' own rate already holds the pace")
 	Homeward.state()["pct"]["verdance"] = 0.2

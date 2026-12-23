@@ -1,5 +1,11 @@
 # Pacing sheet · 13 December 2026
 
+## Planet 1 is on Lucas's targets, 23 December 2026
+
+Measured with everything merged up to batch thirteen: 15% at minutes 118.5 to 126 (slow player 151), 100% of the ground at 269 and 275 (slow player 340).
+For a person that is about 2.5 to 3.2 hours and 5.7 to 6.9 hours (estimate). Targets: 2.5 to 3 and about 7. Nothing was changed.
+Table and runs in [QA_LOG.md](QA_LOG.md).
+
 ## Solid trash does not make Planet 1 longer, 23 December 2026
 
 Free play after the ending, new game, normal player: 124.3 to 127.9 minutes in four runs before trash was solid (PR 223),

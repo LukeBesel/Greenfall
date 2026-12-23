@@ -54,8 +54,14 @@ void fragment() {
 	// Damp from the ground, soot under the coping.
 	col *= 1.0 - 0.45 * smoothstep(1.5, 0.0, p.y) * (0.5 + noise(p * 2.0));
 	col *= 1.0 - 0.35 * smoothstep(1.2, 0.0, size.y - p.y) * noise(vec2(p.x * 6.0, p.y * 0.3));
+	// A course of worn stone caps the bricked-up wall where it meets the building's own front.
+	float top = size.y - p.y;
+	float stone = 1.0 - step(0.24, top);
+	float joint = smoothstep(0.012, 0.0, abs(fract(p.x / 1.15) - 0.5) * 1.15) + smoothstep(0.03, 0.0, abs(top - 0.24));
+	vec3 cap = vec3(0.46, 0.42, 0.36) * (0.75 + 0.4 * noise(p * vec2(3.0, 9.0) + seed));
+	col = mix(col, cap, stone) * (1.0 - 0.6 * clamp(joint, 0.0, 1.0) * (1.0 - step(0.27, top)));
 	ALBEDO = col;
 	ROUGHNESS = 0.92;
 	NORMAL_MAP = texture(wall_nrm, p * BRICKS).rgb;
-	NORMAL_MAP_DEPTH = 0.8;
+	NORMAL_MAP_DEPTH = 0.8 * (1.0 - stone);
 }
