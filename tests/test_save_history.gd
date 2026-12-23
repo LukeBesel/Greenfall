@@ -310,5 +310,16 @@ func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	assert_true(SaveManager.save_game(false))
 	assert_string_contains(SaveManager.damage_notice, "Part of your save could not be read")
 	var kept := History.copies(SaveManager.slot_path()).filter(func(c: Dictionary) -> bool: return c["tag"] == "kept")
-	assert_eq(kept.size(), 1)
+	assert_eq(kept.size(), 2, "the loaded file and the backup this save replaced")
 	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"] as Dictionary).size(), 60)
+
+
+func test_an_impossible_save_time_does_not_stick() -> void:
+	_play(3.0)
+	var d := GameState.to_dict()
+	d["saved_unix"] = 1e300
+	assert_true(SaveManager.write_dict(SaveManager.slot_path(), d))
+	assert_true(SaveManager.load_game())
+	assert_true(SaveManager.save_game(false))
+	assert_lt(GameState.saved_unix, SaveManager.STAMP_MAX)
+	assert_eq(History.copies(SaveManager.slot_path()).size(), 1, "and the file it came from is kept")

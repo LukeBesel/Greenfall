@@ -249,6 +249,9 @@ static func before_write(path: String, first: Dictionary, d: Dictionary = {}) ->
 		if first["tag"] == "start":  # after an update a changed layout is expected
 			first["lost"] = lost
 			first["tag"] = "kept"
+		var bak := path + SaveManager.BACKUP_EXT  # this write deletes it, and it may be the last whole one
+		if FileAccess.file_exists(bak):
+			keep(path, SaveManager._stamp_of(bak), "kept", bak)
 	if keep(path, first["stamp"], first["tag"]):
 		_write_build(path)
 
@@ -264,13 +267,17 @@ static func after_write(path: String, stamp: float, tag: String = "") -> void:
 
 
 ## Copies the file as it is, checked byte for byte. False when there is no copy.
-static func keep(path: String, stamp: float, tag: String) -> bool:
+static func keep(path: String, stamp: float, tag: String, from: String = "") -> bool:
+	if from == "":
+		from = path
+	if stamp < 1.0 or stamp > SaveManager.STAMP_MAX:
+		stamp = Time.get_unix_time_from_system()
 	for c: Dictionary in copies(path):
 		if int(c["stamp"]) == int(stamp):
 			if tag in ["update", "kept"] and c["tag"] != tag:  # this one must outlive the usual thinning
 				DirAccess.rename_absolute(c["file"], _name(path, stamp, tag))
 			return true
-	var bytes := FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else PackedByteArray()
+	var bytes := FileAccess.get_file_as_bytes(from) if FileAccess.file_exists(from) else PackedByteArray()
 	if not SteamCloud.complete_save(bytes):
 		return false
 	var dir := folder(path)
@@ -355,10 +362,12 @@ static func forget(path: String) -> float:
 	var t := 0.0
 	for c: Dictionary in copies(path):
 		t = maxf(t, c["stamp"])
-		DirAccess.remove_absolute(c["file"])
-	var b := folder(path).path_join(path.get_file().get_basename() + "." + BUILD_FILE)
-	if FileAccess.file_exists(b):
-		DirAccess.remove_absolute(b)
+	var dir := folder(path)
+	if DirAccess.dir_exists_absolute(dir):
+		var stem := path.get_file().get_basename()
+		for nm: String in DirAccess.get_files_at(dir):
+			if nm.begins_with(stem + "-") or nm.begins_with(stem + "."):
+				DirAccess.remove_absolute(dir.path_join(nm))
 	return t
 
 

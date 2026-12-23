@@ -938,6 +938,9 @@ static func well_formed(d: Dictionary) -> bool:
 	return true
 
 
+const STAMP_MAX: float = 4.0e9  # [ss-damage] the year 2096: a save time after it is damage
+
+
 static func _number(v: Variant) -> bool:
 	return (v is float or v is int) and is_finite(float(v))
 
@@ -947,6 +950,8 @@ static func _number(v: Variant) -> bool:
 ## null (JSON writes NaN as null). The currency or level then starts from zero instead of stopping
 ## the load half-way with an empty world in memory.
 static func mend(d: Dictionary) -> void:
+	if d.has("saved_unix") and _number(d["saved_unix"]) and (float(d["saved_unix"]) < 0.0 or float(d["saved_unix"]) > STAMP_MAX):
+		d["saved_unix"] = 0.0  # [ss-damage] every later save would be stamped after it, for good
 	if d.get("currencies") is Dictionary:
 		var cur: Dictionary = d["currencies"]
 		for k: Variant in cur.keys():

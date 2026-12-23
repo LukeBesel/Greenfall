@@ -107,8 +107,10 @@ static func load_profile() -> void:
 	if not d.get("worlds") is Array:
 		var had: bool = not d.is_empty() or History.source(profile_path())["damaged"]
 		d = recover_index(d)
-		if d.has("worlds") and had:
+		if d.has("worlds") and (had or (d["worlds"] as Array).size() > 1):
 			SaveManager.tell_later(TranslationServer.translate("Your profile was damaged and was put together again from your planets."))
+		elif d.has("index_hold"):
+			SaveManager.tell_later(TranslationServer.translate("Your profile was damaged and could not be matched to all of your planets. Their saves are kept."))
 	profile = from_dict(d)
 	_bring_back_worlds()
 	# The game may have stopped after paying for a drive but before publishing
