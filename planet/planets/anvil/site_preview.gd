@@ -95,7 +95,7 @@ func _ready() -> void:
 				a[0] = str(h.get("prefab", a[0]))
 	var built: Node3D = AnvilSites.build(site_root, a[0], stage, _r if a.size() > 2 else 0.0, opts)
 	if DevHooks.has("anvil-stats"):
-		print("[anvil-stats] %s stage %d r %.2f %s" % [a[0], stage, _r, JSON.stringify(stats(built))])
+		print("[anvil-stats] %s stage %d r %.2f %s" % [a[0], stage, _r, JSON.stringify(stats(built, 12.0, SitePrefab.yard_for(SiteBuilders.find("anvil", a[0])).origin))])
 	var v: PackedStringArray = DevHooks.get_s("planet-view", "0,26,48,0,4,-18,60").split(",")
 	var cam := Camera3D.new()
 	cam.far = 2600.0
@@ -111,23 +111,35 @@ func _ready() -> void:
 
 ## [anvil-looks] --anvil-board=DIR --anvil-list=id,id,...: one run, one picture per site (the
 ## site of --anvil-site first, then each listed id at the same stage and restoration), saved as
-## DIR/<id>_s<stage>.png. Then quits.
+## DIR/<id>_s<stage>.png. Then quits. [anvil-old] An entry may name its own stage (id@1), and
+## --anvil-views="x,y,z,lx,ly,lz,fov;..." takes every site from each of these cameras instead
+## (DIR/<id>_s<stage>_v0.png, _v1.png, ...).
 func _board(site_root: Node3D, cam: Camera3D, dir: String, a: PackedStringArray, opts: Dictionary) -> void:
 	var ids: PackedStringArray = DevHooks.get_s("anvil-list", a[0]).split(",")
-	var stage: int = int(a[1]) if a.size() > 1 else 1
+	var stage0: int = int(a[1]) if a.size() > 1 else 1
+	var views: PackedStringArray = DevHooks.get_s("anvil-views", "").split(";", false)
 	var wait: int = int(DevHooks.get_f("anvil-board-frames", 90.0))
 	DirAccess.make_dir_recursive_absolute(dir)
-	for id: String in ids:
+	for entry: String in ids:
+		var id: String = entry.get_slice("@", 0)
+		var stage: int = int(entry.get_slice("@", 1)) if entry.contains("@") else stage0
+		if entry.contains("@"):
+			_r = 1.0 if stage >= 4 else AnvilSites.eff(stage, 0.0)
 		for c: Node in site_root.get_children():
 			c.free()
-		var built: Node3D = AnvilSites.build(site_root, id, stage, _r if a.size() > 2 else 0.0, opts)
+		var built: Node3D = AnvilSites.build(site_root, id, stage, _r if a.size() > 2 or entry.contains("@") else 0.0, opts)
 		print("[anvil-stats] %s stage %d r %.2f %s" % [id, stage, _r, JSON.stringify(stats(built))])
-		for k: int in wait:
-			await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		var path: String = "%s/%s_s%d.png" % [dir, id, stage]
-		get_viewport().get_texture().get_image().save_png(path)
-		print("[anvil-board] saved " + path)
+		for n: int in maxi(views.size(), 1):
+			if not views.is_empty():
+				var v: PackedFloat64Array = views[n].split_floats(",")
+				cam.fov = v[6] if v.size() > 6 else 55.0
+				cam.look_at_from_position(Vector3(v[0], v[1], v[2]), Vector3(v[3], v[4], v[5]))
+			for k: int in wait:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			var path: String = "%s/%s_s%d%s.png" % [dir, id, stage, "" if views.is_empty() else "_v%d" % n]
+			get_viewport().get_texture().get_image().save_png(path)
+			print("[anvil-board] saved " + path)
 	get_tree().quit()
 
 
@@ -148,8 +160,9 @@ func _process(_delta: float) -> void:
 
 ## [anvil-bases] What a built site costs to draw: visible meshes, surfaces (draw calls before
 ## shadows), triangles (MultiMesh instances counted), lights; and what stands in the clear core
-## (vertices of collidable meshes above 0.3 m within core_r of the origin).
-static func stats(root: Node3D, core_r: float = 12.0) -> Dictionary:
+## (vertices of collidable meshes above 0.3 m within core_r of `core`, the middle of the clear
+## yard: SitePrefab.yard_for of the site's entry; the landmark sites keep theirs off the origin).
+static func stats(root: Node3D, core_r: float = 12.0, core: Vector3 = Vector3.ZERO) -> Dictionary:
 	var out: Dictionary = {"meshes": 0, "multimeshes": 0, "surfaces": 0, "tris": 0, "mm_tris": 0, "lights": 0, "core_hits": 0}
 	var hits: Array = []
 	for n: Node in root.find_children("*", "", true, false):
@@ -172,7 +185,7 @@ static func stats(root: Node3D, core_r: float = 12.0) -> Dictionary:
 				if collide and String(n.name) != "Ground":
 					for v: Vector3 in vs:
 						var w: Vector3 = xf * v
-						if w.y > 0.3 and Vector2(w.x, w.z).length() < core_r:
+						if w.y > 0.3 and Vector2(w.x - core.x, w.z - core.z).length() < core_r:
 							out["core_hits"] += 1
 							if hits.size() < 6:
 								hits.append("%s(%.1f,%.1f,%.1f)" % [n.name, w.x, w.y, w.z])

@@ -150,6 +150,13 @@ func _groups(shut: Array[Vector2i], high: Dictionary) -> Array:
 	return out
 
 
+## The heading the base's yard is turned to (AnvilSites._vary).
+func _heading(p: SitePrefab) -> float:
+	for n: Node in p.content.find_children("AnvilSite_*", "Node3D", true, false):
+		return (n as Node3D).rotation.y
+	return 0.0
+
+
 ## Pocket points Lumi can get to: the group's lowest surface is no higher than he hops.
 func _low(groups: Array) -> int:
 	var k: int = 0
@@ -173,16 +180,19 @@ func test_where_the_rescue_fires_at_each_kind_of_base() -> void:
 		total_rule += n_rule
 		total_real += n_real
 		gut.p("[anvil-pockets] base %d %s (%s): %d standing points; the rescue fires at %d of them today, at %d with a drop counted as a way out" % [hub + 1, HubPlan.hub_name("anvil", hub), p.site_id, int(rule["free"]), n_rule, n_real])
+		var yaw := Transform2D(_heading(p), Vector2.ZERO)  # to the design's own metres, as anvil_hubs.gd writes them
 		var shown: int = 0
 		for g: Array in g_real:
 			if float(g[3]) <= REACH_M and shown < 6:
 				shown += 1
-				gut.p("    hollow: %4d points round x %.1f z %.1f (site metres), surface %.2f to %.2f m up" % [int(g[0]), float(g[1]), float(g[2]), float(g[3]), float(g[4])])
+				var at: Vector2 = yaw * Vector2(g[1], g[2])
+				gut.p("    hollow: %4d points round x %.1f z %.1f (the design's own metres), surface %.2f to %.2f m up" % [int(g[0]), at.x, at.y, float(g[3]), float(g[4])])
 		shown = 0
 		for g: Array in g_rule:
 			if float(g[3]) <= REACH_M and float(g[3]) > 0.05 and shown < 4:
 				shown += 1
-				gut.p("    raised: %4d points round x %.1f z %.1f, surface %.2f to %.2f m up" % [int(g[0]), float(g[1]), float(g[2]), float(g[3]), float(g[4])])
+				var at: Vector2 = yaw * Vector2(g[1], g[2])
+				gut.p("    raised: %4d points round x %.1f z %.1f, surface %.2f to %.2f m up" % [int(g[0]), at.x, at.y, float(g[3]), float(g[4])])
 		assert_gt(int(rule["free"]), 4000, "%s: most of the base is open ground" % p.site_id)
 		assert_lte(n_real, int(KNOWN.get(p.site_id, 0)) + MARGIN, "%s has no more spots Lumi cannot leave than on 23 Dec" % p.site_id)
 		p.free()

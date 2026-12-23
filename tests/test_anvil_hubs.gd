@@ -1,7 +1,7 @@
 extends GutTest
 ## [anvil-looks] Anvil's 20 bases: every one builds at stage 1 and stage 5, the ten bases with a
 ## design of their own (11-20) are not their prefab again, each keeps the yard core clear for the
-## player's machines, names its own landmark spot and stays in line with the older hubs' cost.
+## player's machines, names its own landmark spot and costs no more than Cinder Gate.
 
 const PREVIEW := preload("res://planet/planets/anvil/site_preview.gd")
 
@@ -34,7 +34,7 @@ func _build(prefab: String, hub: Dictionary, index: int, stage: int) -> Dictiona
 		lm_hits = _solid_near(built, (built.get_meta("landmark") as Dictionary)["pos"], 1.4)
 	var out: Dictionary = {"lm_hits": lm_hits, "ok": built != null, "children": built.get_child_count(), "stage": int(built.get_meta("stage")),
 		"look": str(built.get_meta("look", "")), "landmark": built.get_meta("landmark", {}), "names": names,
-		"stats": PREVIEW.stats(built)}
+		"stats": PREVIEW.stats(built, 12.0, SitePrefab.yard_for(SiteBuilders.find("anvil", prefab)).origin)}
 	site_root.free()
 	_made[key] = out
 	return out
@@ -70,15 +70,29 @@ func test_every_base_builds_ruined_and_restored() -> void:
 			assert_eq(int(built["stage"]), stage)
 
 
-func test_core_is_clear_everywhere() -> void:
+## [anvil-old] The ground the player builds on (12 m round the yard's middle, which three bases keep
+## off the site's origin: yard_frame) and the spot where the landmark is woken, for every base at
+## every stage: nothing solid stands on either, and the spot is outside the building ground.
+func test_core_and_landmark_spot_are_free_at_every_base_and_stage() -> void:
 	var hubs: Array = _hubs()
 	for i: int in hubs.size():
 		var hub: Dictionary = hubs[i]
-		if str(hub["prefab"]) in ["foundry_tower", "lava_forge", "ruined_smelter"]:
-			continue  # the landmark sites keep their yard off-centre (yard_frame)
-		for stage: int in [1, 5]:
-			var s: Dictionary = _build(str(hub["prefab"]), hub, i, stage)["stats"]
+		var prefab: String = str(hub["prefab"])
+		var core: Vector3 = SitePrefab.yard_for(SiteBuilders.find("anvil", prefab)).origin
+		for stage: int in [1, 2, 3, 4, 5]:
+			var made: Dictionary = _build(prefab, hub, i, stage)
+			var s: Dictionary = made["stats"]
 			assert_eq(int(s["core_hits"]), 0, "%s stage %d: something stands in the 12 m core: %s" % [hub["id"], stage, str(s["core_where"])])
+			if i == 0:
+				continue  # the home base has no landmark to wake
+			var lm: Dictionary = made["landmark"]
+			assert_true(lm.has("pos"), "%s stage %d: the base places its own landmark spot" % [hub["id"], stage])
+			if not lm.has("pos"):
+				continue
+			var pos: Vector3 = lm["pos"]
+			assert_eq(int(made["lm_hits"]), 0, "%s stage %d: something solid stands on the landmark spot" % [hub["id"], stage])
+			assert_gt(Vector2(pos.x - core.x, pos.z - core.z).length(), 13.0, "%s: the landmark spot is outside the core" % hub["id"])
+			assert_gt((lm["top"] as Vector3).y, 11.5, "%s: the landmark stands tall" % hub["id"])
 
 
 func test_ten_extra_bases_have_their_own_design() -> void:
@@ -120,23 +134,28 @@ func test_bases_one_to_ten_are_unchanged() -> void:
 		assert_eq(AnvilHubs.look_id(str(hubs[i]["prefab"]), {"hub": hubs[i]}), "", str(hubs[i]["id"]) + " keeps its prefab")
 
 
-func test_cost_stays_in_line() -> void:
+## [anvil-old] No base costs more to draw than Cinder Gate restored.
+func test_cost_stays_under_cinder_gate() -> void:
 	var hubs: Array = _hubs()
-	var worst_old: Dictionary = {"tris": 0, "surfaces": 0, "lights": 0}
-	var rows: Array = []
+	var top: Dictionary = _build(str(hubs[0]["prefab"]), hubs[0], 0, 5)["stats"]
 	for i: int in hubs.size():
 		var hub: Dictionary = hubs[i]
 		for stage: int in [1, 5]:
 			var s: Dictionary = _build(str(hub["prefab"]), hub, i, stage)["stats"]
-			rows.append("[anvil-hubs] %-16s stage %d tris %6d mm_tris %7d surfaces %3d meshes %3d lights %2d" % [hub["id"], stage, s["tris"], s["mm_tris"], s["surfaces"], s["meshes"], s["lights"]])
-			if i < 10:
-				for k: String in worst_old:
-					worst_old[k] = maxi(int(worst_old[k]), int(s[k]))
-			else:
-				for k: String in worst_old:
-					assert_lte(int(s[k]), int(worst_old[k]), "%s stage %d: %s over the heaviest older base" % [hub["id"], stage, k])
-	for row: String in rows:
-		print(row)
+			print("[anvil-hubs] %-16s stage %d tris %6d mm_tris %7d surfaces %3d meshes %3d lights %2d" % [hub["id"], stage, s["tris"], s["mm_tris"], s["surfaces"], s["meshes"], s["lights"]])
+			for k: String in ["tris", "surfaces", "lights"]:
+				assert_lte(int(s[k]), int(top[k]), "%s stage %d: %s over Cinder Gate's" % [hub["id"], stage, k])
+
+
+## [anvil-old] Bases 2 to 10 keep their place in the story but each reads as its own: its own paint,
+## and the landmark its entry names standing in it.
+func test_bases_two_to_seven_have_their_own_paint() -> void:
+	var seen: Dictionary = {}
+	for id: String in AnvilHubs.IDS:
+		var a: String = AnvilHubs.variation(id, {"hub_index": 1, "seed": 5}).accent
+		assert_eq(a, AnvilHubs.variation(id, {"hub_index": 4, "seed": 99}).accent, id + " keeps one paint on every map")
+		assert_false(seen.has(a), id + ": paint used twice")
+		seen[a] = true
 
 
 func test_ten_designs_build_at_every_stage() -> void:
