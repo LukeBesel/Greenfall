@@ -1,147 +1,363 @@
 {
-  "climate": {"module": "air_conditioner", "exposure_s": 52, "night_heat": 0.0},
-  "globe": {"radius": 0.85, "frequency": 109, "hub_count": 8},
-  "id": "ochre",
-  "name": "Ochre",
-  "world_type": "desert",
-  "order": 1,
-  "junk_biome": "ochre_pit",
-  "prefer_biome": "dust_dunes",
-  "music_mood": "desert_heat",
-  "sky": {
-    "horizon_ruined": [0.96, 0.72, 0.46],
-    "horizon_restored": [1.0, 0.78, 0.48],
-    "zenith_ruined": [0.36, 0.5, 0.74],
-    "zenith_restored": [0.2, 0.45, 0.9],
-    "haze": [0.98, 0.6, 0.3],
-    "night_zenith": [0.02, 0.025, 0.06],
-    "night_horizon": [0.12, 0.07, 0.07],
-    "sun_separation_deg": 24.0,
-    "sun_a_size": 2.0,
-    "sun_b_size": 1.15,
-    "halo": 0.35,
-    "energy": 0.75
-  },
-  "fog": {
-    "color_ruined": [0.86, 0.6, 0.38],
-    "color_restored": [0.7, 0.76, 0.86],
-    "density_ruined": 0.00035,
-    "density_restored": 0.00012,
-    "aerial": 0.12,
-    "height_fog": [-14.0, 0.0008]
-  },
-  "sun": {
-    "color": [1.0, 0.94, 0.8],
-    "energy": 3.4,
-    "b_color": [1.0, 0.6, 0.36],
-    "b_energy": 0.9
-  },
-  "ambient": {
-    "energy": 0.7,
-    "color": [1.0, 0.88, 0.7]
-  },
-  "palette": {
-    "ochre": [0.86, 0.5, 0.19],
-    "terracotta": [0.68, 0.24, 0.12],
-    "cream": [0.94, 0.83, 0.62],
-    "plum": [0.4, 0.2, 0.23],
-    "salt": [0.8, 0.77, 0.7],
-    "oasis": [0.1, 0.55, 0.54],
-    "leaf": [0.36, 0.55, 0.22],
-    "rig_yellow": [0.86, 0.62, 0.12],
-    "line": [0.78, 0.94, 1.0]
-  },
-  "junk_tint": [0.82, 0.58, 0.36, 0.45],
-  "ground_tint": [0.8, 0.55, 0.32, 0.62],
-  "env": "res://planet/planets/ochre/env.gd",
-  "biome": "ochre_pit",
-  "tagline": "The miners' first open-pit strip mine, closest to the twin suns.",
-  "no_lakes": true,
-  "pieces_mult": 1.6,
-  "exposure": 0.82,
-  "sites": {
-    "script": "res://planet/planets/ochre/sites.gd",
-    "api": "OchreSites.build(id, root, stage 1..5, restoration 0..1) -> Node3D, local +Y up, origin at the site centre",
-    "list": {
-      "hub_base": {
-        "name": "Old Haul Depot",
-        "diameter_m": 92
-      },
-      "toppled_excavator": {
-        "name": "The Fallen Wheel",
-        "diameter_m": 96
-      },
-      "pit_fragment": {
-        "name": "Bench Cut",
-        "diameter_m": 100
-      },
-      "oasis": {
-        "name": "Spring Terraces",
-        "diameter_m": 80
-      }
-    }
-  },
-  "_doc_hubs": "[planet-ochre] Ochre's eight bases (thread 'Make Ochre worth the trip'). Each names its own prefab from sites.list; 'variant' is read by OchreSites through the per-hub opts. The landmark is part of the prefab (OchreSites sets the site's 'landmark' meta for HubPurpose; the kit ones are HubLandmarks windpump, smokestack, radio_mast in data/landmarks.json planets.ochre colours), so no landmark.kind. The story: power from the sun mirrors and the wind pump, fuel from the parked haul truck OH-7 (data/story_arc.json ochre).",
-  "look": {
-    "ground": {
-      "dirt_tex": "red_laterite_soil_stones",
-      "rubble_tex": "rubble",
-      "clean_tex": "terrain_red_01",
-      "grass_tex": "sparse_grass",
-      "dirt": [1.12, 0.86, 0.66],
-      "clean": [1.1, 0.92, 0.74],
-      "grass": [1.0, 1.0, 0.7]
-    },
-    "junk": {"biome": "dust_dunes", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
-  },
-  "hub_defaults": {
-    "main_path": 6,
-    "clean_hexes": 6,
-    "build": ["bench"]
-  },
-  "hubs": [
-    {"site": 0, "order": 1, "id": "haul_depot", "home": true, "prefab": "hub_base", "name": "Old Haul Depot",
-     "landmark": {"name": "Ore Silo"},
-     "desc": "Home on Ochre. The miners' depot, the ore silo and your landing pad."},
-    {"site": 1, "order": 2, "id": "fallen_wheel", "prefab": "toppled_excavator", "name": "The Fallen Wheel",
-     "landmark": {"name": "Bucket Wheel"},
-     "desc": "The giant digger fell over the day the mine closed. Its wheel can still turn.",
-     "reason": "The big digger's wheel still turns. Clear it and it can grind the slag for us.",
-     "hint": "The Fallen Wheel. Clear the bucket wheel and wake it.",
-     "gift": {"parts": 120}},
-    {"site": 2, "order": 3, "id": "spring_terraces", "prefab": "oasis", "name": "Spring Terraces",
-     "landmark": {"name": "Spring Dome"},
-     "desc": "A spring under a glass dome. The first green on Ochre could start here.",
-     "reason": "There is water under that dome. Water means green, even here.",
-     "hint": "Spring Terraces. Clear the terraces and open the spring.",
-     "gift": {"cubes": 1500}},
-    {"site": 3, "order": 4, "id": "bench_cut", "prefab": "hub_base", "variant": "bench", "name": "Bench Cut",
-     "landmark": {"name": "Wind Pump"},
-     "desc": "The steps of the first pit. A wind pump still stands on the top bench.",
-     "reason": "The wind never stops in the pit. Wake the wind pump and it makes power for home.",
-     "hint": "Bench Cut. The wind pump on the top bench is the first of Ochre's power.",
-     "gift": {"parts": 200}},
-    {"site": 4, "order": 5, "id": "mirror_field", "prefab": "hub_base", "variant": "mirrors", "name": "Mirror Field",
-     "landmark": {"name": "Sun Mirrors"},
-     "desc": "Rows of sun mirrors, all pointing at the ground under the dust.",
-     "reason": "Two suns and a field of mirrors. Clean them and they fill the rest of our power.",
-     "hint": "Mirror Field. Clear the dust and turn the mirrors back to the suns.",
-     "gift": {"cubes": 4000}},
-    {"site": 5, "order": 6, "id": "truck_stop", "prefab": "toppled_excavator", "variant": "truck", "name": "Truck Stop OH-7",
-     "landmark": {"name": "Haul Truck OH-7"},
-     "desc": "A haul truck parked here for years with a full fuel tank. A lizard lives under it.",
-     "reason": "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre.",
-     "hint": "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard.",
-     "gift": {"parts": 300, "flag": "ochre_truck_fuel"}},
-    {"site": 6, "order": 7, "id": "slag_dunes", "prefab": "hub_base", "variant": "slag", "name": "Slag Dunes",
-     "landmark": {"name": "Smelter Stack"},
-     "desc": "Dunes of waste rock round the old smelter.",
-     "hint": "Slag Dunes. Light the old smelter stack again.",
-     "gift": {"cubes": 6000}},
-    {"site": 7, "order": 8, "id": "glass_flats", "prefab": "oasis", "variant": "glass", "name": "Sun-Glass Flats",
-     "landmark": {"name": "Survey Mast"},
-     "desc": "Sand melted to glass by the two suns. The miners' survey mast still stands.",
-     "hint": "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in.",
-     "gift": {"parts": 400}}
+ "climate": {
+  "module": "air_conditioner",
+  "exposure_s": 52,
+  "night_heat": 0.0
+ },
+ "globe": {
+  "radius": 0.85,
+  "frequency": 109,
+  "hub_count": 8
+ },
+ "id": "ochre",
+ "name": "Ochre",
+ "world_type": "desert",
+ "order": 1,
+ "junk_biome": "ochre_pit",
+ "prefer_biome": "dust_dunes",
+ "music_mood": "desert_heat",
+ "sky": {
+  "horizon_ruined": [
+   0.96,
+   0.72,
+   0.46
+  ],
+  "horizon_restored": [
+   1.0,
+   0.78,
+   0.48
+  ],
+  "zenith_ruined": [
+   0.36,
+   0.5,
+   0.74
+  ],
+  "zenith_restored": [
+   0.2,
+   0.45,
+   0.9
+  ],
+  "haze": [
+   0.98,
+   0.6,
+   0.3
+  ],
+  "night_zenith": [
+   0.02,
+   0.025,
+   0.06
+  ],
+  "night_horizon": [
+   0.12,
+   0.07,
+   0.07
+  ],
+  "sun_separation_deg": 24.0,
+  "sun_a_size": 2.0,
+  "sun_b_size": 1.15,
+  "halo": 0.35,
+  "energy": 0.75
+ },
+ "fog": {
+  "color_ruined": [
+   0.86,
+   0.6,
+   0.38
+  ],
+  "color_restored": [
+   0.7,
+   0.76,
+   0.86
+  ],
+  "density_ruined": 0.00035,
+  "density_restored": 0.00012,
+  "aerial": 0.12,
+  "height_fog": [
+   -14.0,
+   0.0008
   ]
+ },
+ "sun": {
+  "color": [
+   1.0,
+   0.94,
+   0.8
+  ],
+  "energy": 3.4,
+  "b_color": [
+   1.0,
+   0.6,
+   0.36
+  ],
+  "b_energy": 0.9
+ },
+ "ambient": {
+  "energy": 0.7,
+  "color": [
+   1.0,
+   0.88,
+   0.7
+  ]
+ },
+ "palette": {
+  "ochre": [
+   0.86,
+   0.5,
+   0.19
+  ],
+  "terracotta": [
+   0.68,
+   0.24,
+   0.12
+  ],
+  "cream": [
+   0.94,
+   0.83,
+   0.62
+  ],
+  "plum": [
+   0.4,
+   0.2,
+   0.23
+  ],
+  "salt": [
+   0.8,
+   0.77,
+   0.7
+  ],
+  "oasis": [
+   0.1,
+   0.55,
+   0.54
+  ],
+  "leaf": [
+   0.36,
+   0.55,
+   0.22
+  ],
+  "rig_yellow": [
+   0.86,
+   0.62,
+   0.12
+  ],
+  "line": [
+   0.78,
+   0.94,
+   1.0
+  ]
+ },
+ "junk_tint": [
+  0.82,
+  0.58,
+  0.36,
+  0.45
+ ],
+ "ground_tint": [
+  0.8,
+  0.55,
+  0.32,
+  0.62
+ ],
+ "env": "res://planet/planets/ochre/env.gd",
+ "biome": "ochre_pit",
+ "tagline": "The miners' first open-pit strip mine, closest to the twin suns.",
+ "no_lakes": true,
+ "pieces_mult": 1.6,
+ "exposure": 0.82,
+ "sites": {
+  "script": "res://planet/planets/ochre/sites.gd",
+  "api": "OchreSites.build(id, root, stage 1..5, restoration 0..1) -> Node3D, local +Y up, origin at the site centre",
+  "list": {
+   "hub_base": {
+    "name": "Old Haul Depot",
+    "diameter_m": 92
+   },
+   "toppled_excavator": {
+    "name": "The Fallen Wheel",
+    "diameter_m": 96
+   },
+   "pit_fragment": {
+    "name": "Bench Cut",
+    "diameter_m": 100
+   },
+   "oasis": {
+    "name": "Spring Terraces",
+    "diameter_m": 80
+   }
+  }
+ },
+ "_doc_hubs": "[planet-ochre] Ochre's eight bases (thread 'Make Ochre worth the trip'). Each names its own prefab from sites.list; 'variant' is read by OchreSites through the per-hub opts. The landmark is part of the prefab (OchreSites sets the site's 'landmark' meta for HubPurpose; the kit ones are HubLandmarks windpump, smokestack, radio_mast in data/landmarks.json planets.ochre colours), so no landmark.kind. The story: power from the sun mirrors and the wind pump, fuel from the parked haul truck OH-7 (data/story_arc.json ochre).",
+ "look": {
+  "ground": {
+   "dirt_tex": "red_laterite_soil_stones",
+   "rubble_tex": "rubble",
+   "clean_tex": "terrain_red_01",
+   "grass_tex": "sparse_grass",
+   "dirt": [
+    1.12,
+    0.86,
+    0.66
+   ],
+   "clean": [
+    1.1,
+    0.92,
+    0.74
+   ],
+   "grass": [
+    1.0,
+    1.0,
+    0.7
+   ]
+  },
+  "junk": {
+   "biome": "dust_dunes",
+   "tint": [
+    0.86,
+    0.6,
+    0.38,
+    0.32
+   ],
+   "density": 1.25
+  }
+ },
+ "hub_defaults": {
+  "main_path": 6,
+  "clean_hexes": 6,
+  "build": [
+   "bench"
+  ]
+ },
+ "hubs": [
+  {
+   "site": 0,
+   "order": 1,
+   "id": "haul_depot",
+   "home": true,
+   "prefab": "hub_base",
+   "name": "Old Haul Depot",
+   "landmark": {
+    "name": "Ore Silo"
+   },
+   "desc": "Home on Ochre. The miners' depot, the ore silo and your landing pad."
+  },
+  {
+   "site": 1,
+   "order": 2,
+   "id": "fallen_wheel",
+   "prefab": "toppled_excavator",
+   "name": "The Fallen Wheel",
+   "landmark": {
+    "name": "Bucket Wheel"
+   },
+   "desc": "The giant digger fell over the day the mine closed. Its wheel can still turn.",
+   "reason": "The big digger's wheel still turns. Clear it and it can grind the slag for us.",
+   "hint": "The Fallen Wheel. Clear the bucket wheel and wake it.",
+   "gift": {
+    "parts": 120
+   }
+  },
+  {
+   "site": 2,
+   "order": 3,
+   "id": "spring_terraces",
+   "prefab": "oasis",
+   "name": "Spring Terraces",
+   "landmark": {
+    "name": "Spring Dome"
+   },
+   "desc": "A spring under a glass dome. The first green on Ochre could start here.",
+   "reason": "There is water under that dome. Water means green, even here.",
+   "hint": "Spring Terraces. Clear the terraces and open the spring.",
+   "gift": {
+    "cubes": 1500
+   }
+  },
+  {
+   "site": 3,
+   "order": 4,
+   "id": "bench_cut",
+   "prefab": "hub_base",
+   "variant": "bench",
+   "name": "Bench Cut",
+   "landmark": {
+    "name": "Wind Pump"
+   },
+   "desc": "The steps of the first pit. A wind pump still stands on the top bench.",
+   "reason": "The wind never stops in the pit. Wake the wind pump and it makes power for home.",
+   "hint": "Bench Cut. The wind pump on the top bench is the first of Ochre's power.",
+   "gift": {
+    "parts": 200
+   }
+  },
+  {
+   "site": 4,
+   "order": 5,
+   "id": "mirror_field",
+   "prefab": "hub_base",
+   "variant": "mirrors",
+   "name": "Mirror Field",
+   "landmark": {
+    "name": "Sun Mirrors"
+   },
+   "desc": "Rows of sun mirrors, all pointing at the ground under the dust.",
+   "reason": "Two suns and a field of mirrors. Clean them and they fill the rest of our power.",
+   "hint": "Mirror Field. Clear the dust and turn the mirrors back to the suns.",
+   "gift": {
+    "cubes": 4000
+   }
+  },
+  {
+   "site": 5,
+   "order": 6,
+   "id": "truck_stop",
+   "prefab": "toppled_excavator",
+   "variant": "truck",
+   "name": "Truck Stop OH-7",
+   "landmark": {
+    "name": "Haul Truck OH-7"
+   },
+   "desc": "A haul truck parked here for years with a full fuel tank. A lizard lives under it.",
+   "reason": "The truck's tank is still full. That fuel is for our last flight home.",
+   "hint": "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard.",
+   "gift": {
+    "parts": 300,
+    "flag": "ochre_truck_fuel"
+   }
+  },
+  {
+   "site": 6,
+   "order": 7,
+   "id": "slag_dunes",
+   "prefab": "hub_base",
+   "variant": "slag",
+   "name": "Slag Dunes",
+   "landmark": {
+    "name": "Smelter Stack"
+   },
+   "desc": "Dunes of waste rock round the old smelter.",
+   "hint": "Slag Dunes. Light the old smelter stack again.",
+   "gift": {
+    "cubes": 6000
+   },
+   "reason": "The old smelter made every brick of Glass. Light it and the dunes get a crew."
+  },
+  {
+   "site": 7,
+   "order": 8,
+   "id": "glass_flats",
+   "prefab": "oasis",
+   "variant": "glass",
+   "name": "Sun-Glass Flats",
+   "landmark": {
+    "name": "Survey Mast"
+   },
+   "desc": "Sand melted to glass by the two suns. The miners' survey mast still stands.",
+   "hint": "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in.",
+   "gift": {
+    "parts": 400
+   },
+   "reason": "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+  }
+ ],
+ "outskirts": true
 }
