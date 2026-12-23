@@ -465,6 +465,7 @@ func water(slot: int, amount_s: float) -> void:
 	if was_dry:
 		_perk[slot] = PERK_S  # [v4grow] it straightens up with a little bounce
 		_update_inst(slot)
+	touched[slot_hex[slot]] = true
 	watered.emit(slot, was_dry)
 
 
@@ -510,40 +511,91 @@ func _process(delta: float) -> void:
 	# [beat] The garden ramp (~1 h in): research such as Pollinator Survey raises these.
 	grow_mult *= maxf(Economy.stat("plant_growth"), 0.1)
 	seed_mult *= maxf(Economy.stat("seed_yield"), 0.1)
-	for s: int in slot_species.size():
-		if slot_species[s] < 0:
-			continue
-		var sp: Dictionary = species[slot_species[s]]
-		if auto and slot_water[s] < AUTO_WATER * 0.5:
-			slot_water[s] = AUTO_WATER  # [v13goals] a plant from an older save: it never gets thirsty now
-			_update_inst(s)
-		if slot_water[s] > 0.0:
-			if not auto:
-				slot_water[s] = maxf(0.0, slot_water[s] - drain)
-				if slot_water[s] <= 0.0:
-					_update_inst(s)  # droop
-			if slot_stage[s] < 4:
-				var hr: float = float(auto_rate.get(slot_hex[s], 1.0)) * rain_mult if auto else 1.0  # [v13goals] the neighbourhood, the rain
-				slot_progress[s] += dt * hr * (grow_mult + float(hex_grow_bonus.get(slot_hex[s], 0.0))) / float(sp.get("grow_s", 40))  # [biomes] greenhouses
-				if slot_progress[s] >= 1.0:
-					slot_progress[s] = 0.0
-					slot_stage[s] += 1
-					_update_inst(s)
-					changed_hexes[slot_hex[s]] = true
-					var near: bool = not auto or _near_lumi(slot_pos[s])  # [v13goals] no pops from all over the planet
-					if slot_stage[s] == 1 and near:
-						Audio.play("pop", 1.4, -16.0)
-					if slot_stage[s] == 4:
-						if not auto:
-							GameState.add_currency("seeds", BigNum.from_float(float(sp.get("seed_yield", 0.5)) * seed_mult))
-						GameState.inc_stat("plants_bloomed")
-						if near:
-							Vfx.burst("sparkle", slot_pos[s] + OrbitUp.up(slot_pos[s]) * 0.5, Color(1.0, 0.95, 0.6), 0.25)  # [orbB]
+	if _grow_s.size() != species.size():
+		_grow_s.resize(species.size())
+		for i: int in species.size():
+			_grow_s[i] = float((species[i] as Dictionary).get("grow_s", 40))
+	var spans := _growing_spans(auto)
+	var hex := -1
+	var gain := 0.0
+	for k: int in range(0, spans.size(), 2):
+		var left := false  # something here still grows
+		for s: int in range(spans[k], spans[k + 1]):
+			if slot_species[s] < 0:
+				continue
+			if auto and slot_water[s] < AUTO_WATER * 0.5:
+				slot_water[s] = AUTO_WATER  # [v13goals] a plant from an older save: it never gets thirsty now
+				_update_inst(s)
+				touched[slot_hex[s]] = true
+			if slot_water[s] > 0.0:
+				if not auto:
+					slot_water[s] = maxf(0.0, slot_water[s] - drain)
+					if slot_water[s] <= 0.0:
+						_update_inst(s)  # droop
+				if slot_stage[s] < 4:
+					left = true
+					if slot_hex[s] != hex:
+						hex = slot_hex[s]
+						var hr: float = float(auto_rate.get(hex, 1.0)) * rain_mult if auto else 1.0  # [v13goals] the neighbourhood, the rain
+						gain = dt * hr * (grow_mult + float(hex_grow_bonus.get(hex, 0.0)))  # [biomes] greenhouses
+					slot_progress[s] += gain / _grow_s[slot_species[s]]
+					if slot_progress[s] >= 1.0:
+						slot_progress[s] = 0.0
+						slot_stage[s] += 1
+						_update_inst(s)
+						changed_hexes[slot_hex[s]] = true
+						var near: bool = not auto or _near_lumi(slot_pos[s])  # [v13goals] no pops from all over the planet
+						if slot_stage[s] == 1 and near:
+							Audio.play("pop", 1.4, -16.0)
+						if slot_stage[s] == 4:
+							if not auto:
+								GameState.add_currency("seeds", BigNum.from_float(float((species[slot_species[s]] as Dictionary).get("seed_yield", 0.5)) * seed_mult))
+							GameState.inc_stat("plants_bloomed")
+							if near:
+								Vfx.burst("sparkle", slot_pos[s] + OrbitUp.up(slot_pos[s]) * 0.5, Color(1.0, 0.95, 0.6), 0.25)  # [orbB]
+		if not left and not bed_slots.has(spans[k]) and _growing.erase(slot_hex[spans[k]]):
+			_spans_stale = true  # grown up: it rests until something is sown or changed in it (_recount)
 	for h: int in changed_hexes:
 		_recount(h)
 
 
+## Hexes with a plant that may still grow. A finished planet has 400,000 and more grown plants, and
+## looking at each of them twice a second was one long frame every half second. Anything that sows,
+## waters or loads a hex ends in _recount(), which puts it back here.
+var _growing: Dictionary = {}
+var _spans := PackedInt32Array()
+var _spans_stale := true
+var _grow_s := PackedFloat64Array()  # species -> seconds a stage
+## Hexes whose plants changed since HexLevels last looked at them (it empties this).
+var touched: Dictionary = {}
+
+
+## [first slot, end) of every hex that may still grow, in slot order, and of each raised bed.
+func _growing_spans(auto: bool) -> PackedInt32Array:
+	if not sparse or not auto:
+		return PackedInt32Array([0, slot_species.size()]) if not slot_species.is_empty() else PackedInt32Array()
+	if not _spans_stale:
+		return _spans
+	_spans_stale = false
+	var firsts := PackedInt32Array()
+	for h: int in _growing:
+		var ids: PackedInt32Array = hex_slots.get(h, PackedInt32Array())
+		if not ids.is_empty():
+			firsts.append(ids[0])
+	firsts.append_array(bed_slots)
+	firsts.sort()
+	_spans = PackedInt32Array()
+	for first: int in firsts:
+		_spans.append(first)
+		_spans.append(first + 1 if bed_slots.has(first) else first + (hex_slots[slot_hex[first]] as PackedInt32Array).size())
+	return _spans
+
+
 func _recount(hid: int) -> void:
+	touched[hid] = true
+	if not _growing.has(hid):
+		_growing[hid] = true
+		_spans_stale = true
 	var ids: PackedInt32Array = hex_slots.get(hid, PackedInt32Array())
 	if ids.is_empty():
 		return
@@ -998,6 +1050,7 @@ func add_bed(points: PackedVector3Array) -> PackedInt32Array:
 		_chunk_cap[ck] = int(_chunk_cap.get(ck, 0)) + 1
 		var k: int = bed_slots.size()
 		bed_slots.append(s)
+		_spans_stale = true
 		ids.append(s)
 		if k < _saved_beds.size() and _saved_beds[k] is Array and (_saved_beds[k] as Array).size() == 3:
 			var e: Array = _saved_beds[k]
