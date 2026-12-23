@@ -402,3 +402,26 @@ func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> 
 	for pid: String in ["verdance", "ochre"]:
 		crew.planet_id = pid
 		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
+
+
+## The map counts a planet left behind from its save, the landing counts it from the live crew. The
+## landing took each robot at its bare rate, so on these planets it paid more than the map had said.
+func test_the_landing_pays_what_the_map_promised(pid: String = use_parameters(OTHERS)) -> void:
+	crew.planet_id = pid
+	crew.cells.junk.fill(1.0)
+	for i: int in crew.cells.state.size():
+		crew.cells.state[i] = 0
+	crew.spawn("scoopie", 1, HOME, HOME)
+	crew.spawn("multibot", 0, HOME, HOME)
+	var orbit: OrbitCrews = autofree(OrbitCrews.new())
+	orbit.globe = autofree(OrbitPlanet.new())
+	orbit.globe.grid = grid
+	orbit.globe.cells = crew.cells
+	orbit.crew = crew
+	var land := SphereWork.units_left(crew.cells, SphereWork.region(grid, crew.cells, HOME, crew.rings))
+	var saved: Array = crew.to_dict()["robots"]
+	var said := SphereWork.estimate([{"cell": HOME, "robots": saved, "land_units": land}], 600.0, 0.5)
+	var paid := orbit.catch_up(600.0, 0.5)
+	assert_gt(float(said["units"]), 0.0)
+	assert_almost_eq(float(paid["units"]), float(said["units"]), 0.01, pid)
+	assert_almost_eq(float(paid["cubes"]), float(said["cubes"]), 0.01, pid)

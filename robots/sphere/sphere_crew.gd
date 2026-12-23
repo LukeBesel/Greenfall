@@ -248,6 +248,15 @@ func work_rate(type_id: String, tier: int) -> float:
 	return CrewRate.unit_rate(type_id, tier) * ground_pace(type_id)
 
 
+## A robot as the landing counts its time away: at the same rate to_dict() saves for the map, with this
+## planet's pace in it. At its bare rate the landing paid more than the map had promised.
+func away_robot(u: Dictionary) -> Dictionary:
+	var r := CrewRate.away_robot(u["type"], u["tier"], u["role"])
+	if not r.has("unit_rate"):
+		r["unit_rate"] = work_rate(u["type"], u["tier"])
+	return r
+
+
 ## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
 ## repeat, a driver checking its bale is still there, Scoopies brushing their lane, deliveries
 ## that look at each yard's open work). On every planet unless its planet.json says
