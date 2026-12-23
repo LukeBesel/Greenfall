@@ -8942,5 +8942,181 @@
   "ja": "10 km移動する。",
   "pt_BR": "Percorra 10 km.",
   "zh_CN": "行进 10 公里。"
+ },
+ "Clear the marked hex. A beam from the bridge is under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter liegt ein Träger der Brücke.",
+  "es": "Limpia el hexágono marcado. Debajo hay una viga del puente.",
+  "fr": "Nettoie l'hexagone indiqué. Une poutre du pont est dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下に橋の鉄骨があるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Uma viga da ponte está embaixo.",
+  "zh_CN": "清理标记的六角格。下面有桥的一根钢梁。"
+ },
+ "Clear the marked hex. One of the wheel's buckets is under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter liegt eine Schaufel des Rads.",
+  "es": "Limpia el hexágono marcado. Debajo hay un cangilón de la rueda.",
+  "fr": "Nettoie l'hexagone indiqué. Un godet de la roue est dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下にホイールのバケットがあるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Uma das caçambas da roda está embaixo.",
+  "zh_CN": "清理标记的六角格。下面有斗轮的一个矿斗。"
+ },
+ "Clear the marked hex. The potters left bricks under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter haben die Töpfer Ziegel liegen lassen.",
+  "es": "Limpia el hexágono marcado. Los alfareros dejaron ladrillos debajo.",
+  "fr": "Nettoie l'hexagone indiqué. Les potiers ont laissé des briques dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下に陶工が残したレンガがあるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Os oleiros deixaram tijolos embaixo.",
+  "zh_CN": "清理标记的六角格。陶工在下面留了一些砖。"
+ },
+ "Find the bridge's steel beams: %d / %d": {
+  "de": "Finde die Stahlträger der Brücke: %d / %d",
+  "es": "Encuentra las vigas de acero del puente: %d / %d",
+  "fr": "Retrouve les poutres d'acier du pont : %d / %d",
+  "ja": "橋の鉄骨を見つけよう：%d / %d",
+  "pt_BR": "Encontre as vigas de aço da ponte: %d / %d",
+  "zh_CN": "找到桥的钢梁：%d / %d"
+ },
+ "Find the wheel's lost buckets: %d / %d": {
+  "de": "Finde die verlorenen Schaufeln des Rads: %d / %d",
+  "es": "Encuentra los cangilones perdidos de la rueda: %d / %d",
+  "fr": "Retrouve les godets perdus de la roue : %d / %d",
+  "ja": "ホイールのなくなったバケットを見つけよう：%d / %d",
+  "pt_BR": "Encontre as caçambas perdidas da roda: %d / %d",
+  "zh_CN": "找回斗轮丢失的矿斗：%d / %d"
+ },
+ "Five buckets, all back in a row. The wheel can dig again.": {
+  "de": "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann wieder graben.",
+  "es": "Cinco cangilones, todos en fila otra vez. La rueda ya puede volver a excavar.",
+  "fr": "Cinq godets, tous de nouveau alignés. La roue peut recommencer à creuser.",
+  "ja": "バケットが5つ、またきれいに並んだ。これでホイールはまた掘れるね。",
+  "pt_BR": "Cinco caçambas, todas em fila de novo. A roda já pode voltar a escavar.",
+  "zh_CN": "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+ },
+ "Not one squeak left. The engines can roll out now.": {
+  "de": "Kein Quietschen mehr. Die Loks können jetzt hinausrollen.",
+  "es": "Ni un chirrido. Las locomotoras ya pueden salir.",
+  "fr": "Plus un seul grincement. Les locomotives peuvent sortir maintenant.",
+  "ja": "もうどこもきしまない。機関車はいつでも出発できるよ。",
+  "pt_BR": "Nem um rangido. As locomotivas já podem sair.",
+  "zh_CN": "一点吱嘎声都没有了。机车可以开出去了。"
+ },
+ "Oil the engine wheels: %d / %d": {
+  "de": "Öle die Räder der Loks: %d / %d",
+  "es": "Engrasa las ruedas de las locomotoras: %d / %d",
+  "fr": "Huile les roues des locomotives : %d / %d",
+  "ja": "機関車の車輪に油をさそう：%d / %d",
+  "pt_BR": "Lubrifique as rodas das locomotivas: %d / %d",
+  "zh_CN": "给机车的车轮上油：%d / %d"
+ },
+ "Set the small rain funnels upright: %d / %d": {
+  "de": "Stell die kleinen Regentrichter auf: %d / %d",
+  "es": "Endereza los embudos pequeños: %d / %d",
+  "fr": "Redresse les petits entonnoirs à pluie : %d / %d",
+  "ja": "小さな雨のじょうごを起こそう：%d / %d",
+  "pt_BR": "Endireite os funis pequenos de chuva: %d / %d",
+  "zh_CN": "把小雨水漏斗扶正：%d / %d"
+ },
+ "Seven funnels are up again. Now it only has to rain.": {
+  "de": "Sieben Trichter stehen wieder. Jetzt muss es nur noch regnen.",
+  "es": "Siete embudos otra vez en pie. Ahora solo falta que llueva.",
+  "fr": "Sept entonnoirs sont de nouveau debout. Il n'y a plus qu'à attendre la pluie.",
+  "ja": "じょうごが7つ、また立ったよ。あとは雨を待つだけ。",
+  "pt_BR": "Sete funis de pé outra vez. Agora só falta chover.",
+  "zh_CN": "七个漏斗又立起来了。现在就等下雨了。"
+ },
+ "Seven neat stacks. The potters could start again tomorrow.": {
+  "de": "Sieben ordentliche Stapel. Die Töpfer könnten morgen wieder anfangen.",
+  "es": "Siete pilas bien ordenadas. Los alfareros podrían empezar mañana mismo.",
+  "fr": "Sept piles bien droites. Les potiers pourraient reprendre demain.",
+  "ja": "きれいな山が7つ。陶工たちは、明日からでもまた始められそうだね。",
+  "pt_BR": "Sete pilhas bem arrumadas. Os oleiros poderiam recomeçar amanhã.",
+  "zh_CN": "整整齐齐的七堆。陶工们明天就能重新开工了。"
+ },
+ "Stack the potters' bricks: %d / %d": {
+  "de": "Staple die Ziegel der Töpfer: %d / %d",
+  "es": "Apila los ladrillos de los alfareros: %d / %d",
+  "fr": "Empile les briques des potiers : %d / %d",
+  "ja": "陶工のレンガを積もう：%d / %d",
+  "pt_BR": "Empilhe os tijolos dos oleiros: %d / %d",
+  "zh_CN": "把陶工的砖堆好：%d / %d"
+ },
+ "Take the beam to the trestles by the stacks: %d / %d": {
+  "de": "Bring den Träger zu den Böcken bei den Schloten: %d / %d",
+  "es": "Lleva la viga a los caballetes junto a las chimeneas: %d / %d",
+  "fr": "Apporte la poutre aux tréteaux près des cheminées : %d / %d",
+  "ja": "鉄骨を煙突のそばの台へ運ぼう：%d / %d",
+  "pt_BR": "Leve a viga aos cavaletes ao lado das chaminés: %d / %d",
+  "zh_CN": "把钢梁送到烟囱旁的支架上：%d / %d"
+ },
+ "Take the bucket to the rack by the wheel: %d / %d": {
+  "de": "Bring die Schaufel zum Gestell am Rad: %d / %d",
+  "es": "Lleva el cangilón al soporte junto a la rueda: %d / %d",
+  "fr": "Apporte le godet au râtelier près de la roue : %d / %d",
+  "ja": "バケットをホイールのそばの棚へ運ぼう：%d / %d",
+  "pt_BR": "Leve a caçamba ao suporte ao lado da roda: %d / %d",
+  "zh_CN": "把矿斗送到斗轮旁的架子上：%d / %d"
+ },
+ "That's every beam. The bridge can be whole again.": {
+  "de": "Das sind alle Träger. Die Brücke kann wieder ganz werden.",
+  "es": "Ya están todas las vigas. El puente puede volver a estar entero.",
+  "fr": "Toutes les poutres sont là. Le pont peut redevenir entier.",
+  "ja": "鉄骨がぜんぶそろった。橋はもとどおりになれるね。",
+  "pt_BR": "São todas as vigas. A ponte pode ficar inteira de novo.",
+  "zh_CN": "钢梁都齐了。这座桥又能完整了。"
+ },
+ "hang the bucket on the rack": {
+  "de": "die Schaufel ans Gestell hängen",
+  "es": "colgar el cangilón en el soporte",
+  "fr": "accrocher le godet au râtelier",
+  "ja": "バケットを棚に掛ける",
+  "pt_BR": "pendurar a caçamba no suporte",
+  "zh_CN": "把矿斗挂到架子上"
+ },
+ "lay the beam on the trestles": {
+  "de": "den Träger auf die Böcke legen",
+  "es": "poner la viga en los caballetes",
+  "fr": "poser la poutre sur les tréteaux",
+  "ja": "鉄骨を台にのせる",
+  "pt_BR": "colocar a viga nos cavaletes",
+  "zh_CN": "把钢梁放到支架上"
+ },
+ "oil the wheels": {
+  "de": "die Räder ölen",
+  "es": "engrasar las ruedas",
+  "fr": "huiler les roues",
+  "ja": "車輪に油をさす",
+  "pt_BR": "lubrificar as rodas",
+  "zh_CN": "给车轮上油"
+ },
+ "pick up the beam": {
+  "de": "den Träger aufheben",
+  "es": "recoger la viga",
+  "fr": "ramasser la poutre",
+  "ja": "鉄骨を拾う",
+  "pt_BR": "pegar a viga",
+  "zh_CN": "捡起钢梁"
+ },
+ "pick up the bucket": {
+  "de": "die Schaufel aufheben",
+  "es": "recoger el cangilón",
+  "fr": "ramasser le godet",
+  "ja": "バケットを拾う",
+  "pt_BR": "pegar a caçamba",
+  "zh_CN": "捡起矿斗"
+ },
+ "set the funnel upright": {
+  "de": "den Trichter aufstellen",
+  "es": "enderezar el embudo",
+  "fr": "redresser l'entonnoir",
+  "ja": "じょうごを起こす",
+  "pt_BR": "endireitar o funil",
+  "zh_CN": "扶正漏斗"
+ },
+ "stack the bricks": {
+  "de": "die Ziegel stapeln",
+  "es": "apilar los ladrillos",
+  "fr": "empiler les briques",
+  "ja": "レンガを積む",
+  "pt_BR": "empilhar os tijolos",
+  "zh_CN": "堆好砖"
  }
 }
