@@ -60,6 +60,11 @@ static func reads() -> void:
 		RemoteProgress.snapshot_from_save(d, w)
 		say("read %s: file %d bytes, JSON %d bytes, read %.0f ms (memory +%d MB), map forecast %.1f ms" % [p.get_file(),
 			FileAccess.open(p, FileAccess.READ).get_length(), json, read, status("VmHWM") - was, ms(t)])
+		t = cpu()
+		var ends := SaveManager.read_world_head(p)
+		var took := ms(t)
+		d.erase("orbit")
+		say("  its two ends: %.0f ms, %s" % [took, "the same" if hash(ends) == hash(d) else "NOT the same"])
 	var t2 := cpu()
 	CradleMode.load_profile()
 	say("profile load %.0f ms" % ms(t2))
