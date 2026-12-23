@@ -1,0 +1,36 @@
+extends RefCounted
+## [rime] Rime's hooks for the shared planet code (interface v1, 23 Dec 2026).
+## All static and optional. The shared code calls them by path, so there is no class_name.
+##   outskirts(host, ctx)  the land between Rime's bases (planet/planets/rime/rime_outskirts.gd)
+##   finish(world, ctx)    Rime's own moment at 100% clean (planet/planets/rime/rime_finish.gd)
+## Each piece lives in its own script, loaded here on first use, so a missing piece is skipped
+## and the planet still plays.
+
+const OUTSKIRTS_PATH := "res://planet/planets/rime/rime_outskirts.gd"
+const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
+
+
+## Called once when the globe is ready. ctx: planet, grid, terrain, cells, hubs, seed, keep_out,
+## focus. Returns the node it added to host, or null when the piece is not there.
+static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
+	_restore_finish(host, ctx)
+	if not ResourceLoader.exists(OUTSKIRTS_PATH):
+		return null
+	var script: GDScript = load(OUTSKIRTS_PATH)
+	return script.build(host, ctx)
+
+
+## A Rime whose moment has played keeps its opened water and wider aurora: laid again each time
+## the globe is built (rime_finish.gd restore(); nothing happens before the moment).
+static func _restore_finish(host: Node, ctx: Dictionary) -> void:
+	if ResourceLoader.exists(FINISH_PATH) and GameState.flags.has("rime_lead"):
+		(load(FINISH_PATH) as GDScript).restore(host, ctx)
+
+
+## Called once at 100% when no screen is open. ctx: planet, index, lumi, site. Returns a node
+## with the signal `finished`, emitted once, or null when the piece is not there.
+static func finish(world: Node, ctx: Dictionary) -> Node:
+	if not ResourceLoader.exists(FINISH_PATH):
+		return null
+	var script: GDScript = load(FINISH_PATH)
+	return script.play(world, ctx)

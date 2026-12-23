@@ -9,13 +9,21 @@ extends Node3D
 ## Dev hooks: --stations=all (or conveyor,baler,recycler) builds them free, --route=N sets auto-route,
 ## --stations-demo puts bales on the belts, --stations-pose=K freezes the baler at press progress K.
 
-const HOPPER_POS := Vector3(7.0, 0.0, -0.8)
-const RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
+## Where the feeder's hopper pad and the recycler stand, in this node's frame (the scale is at
+## (0, 0, -1.8)). A base with "stations" and "recycler" anchors says so itself (seat).
+const HOPPER_POS := Vector3(6.4, 0.0, -0.2)
+const RECYCLER_POS := Vector3(8.6, 0.0, -4.5)
+## Without those anchors (VerdanceSite.CAMP_YARDS).
+const CAMP_HOPPER_POS := Vector3(7.0, 0.0, -0.8)
+const CAMP_RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
+const SCALE_POS := Vector3(0.0, 0.0, -1.8)
 const DEMO_BALER_POS := Vector3(-5.8, 0.0, -2.2)
 const FRONTIER_REFRESH_MS := 3000
 ## Auto-route settings: 0 = off, N = every Nth bale on the feeder goes to the recycler.
 const ROUTES: Array[int] = [0, 4, 2, 1]
 
+var hopper_at := HOPPER_POS
+var recycler_at := RECYCLER_POS
 var world: Node
 var data: Dictionary = {}
 var conveyor: Conveyor
@@ -55,6 +63,26 @@ func _ready() -> void:
 	st.erase("held")
 	if DevHooks.has("stations-demo"):
 		_demo_feed.call_deferred()
+
+
+## Stands the hopper and the recycler on these spots (this node's frame), the belts between them.
+## Bales riding the belts keep their place on them.
+func seat(hopper: Vector3, recycler_spot: Vector3) -> void:
+	hopper.y = 0.0
+	recycler_spot.y = 0.0
+	if hopper.is_equal_approx(hopper_at) and recycler_spot.is_equal_approx(recycler_at):
+		return
+	hopper_at = hopper
+	recycler_at = recycler_spot
+	if recycler:
+		recycler.position = recycler_at
+	if conveyor:
+		var held: Array = conveyor.held_dicts()
+		remove_child(conveyor)
+		conveyor.queue_free()
+		conveyor = null
+		_spawn_conveyor()
+		_restore_held(held)
 
 
 static func of(n: Node) -> Stations:
@@ -128,8 +156,6 @@ func block_reason(id: String) -> String:
 	if Research.exists(id) and not Research.has(id):
 		return tr("Requires research: %s.") % tr(str(Research.def(id).get("name", id)))
 	var d: Dictionary = def(id)
-	if hub_level() < int(d.get("requires_level", 1)):
-		return tr("Requires base level %d.") % int(d.get("requires_level", 1))
 	if not Hub.can_pay(d.get("cost", {})):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money]
@@ -148,13 +174,13 @@ func build(id: String) -> bool:
 			_spawn_conveyor()
 			conveyor.build_in()
 			EventBus.toast.emit(tr("Conveyor Feeder online. Drop bales on the yellow pad."), "story")
-			MachineReveal.reveal(world, tr(str(def("conveyor").get("name", "Conveyor Feeder"))), HOPPER_POS, false)  # [camp]
+			MachineReveal.reveal(world, tr(str(def("conveyor").get("name", "Conveyor Feeder"))), hopper_at, false)  # [camp]
 		"recycler":
 			st["recycler"] = true
 			_spawn_recycler()
 			recycler.build_in()
 			EventBus.toast.emit(tr("Recycler lit. Bales that go in here are gone for good."), "story")
-			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), RECYCLER_POS, false)  # [camp]
+			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), recycler_at, false)  # [camp]
 		"auto_baler":
 			var p := _baler_destination(true)
 			_spawn_baler(p, true)
@@ -252,7 +278,7 @@ func _spawn_recycler() -> void:
 	recycler = Recycler.new()
 	recycler.name = "Recycler"
 	recycler.stations = self
-	recycler.position = RECYCLER_POS
+	recycler.position = recycler_at
 	add_child(recycler)
 	if conveyor:
 		conveyor.add_recycler_line()

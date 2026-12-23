@@ -108,6 +108,11 @@ func _send(want: Vector3, fwd: Vector3) -> bool:
 	return true
 
 
+## Where the sled comes down while it is `flying` (a save keeps this, not the spot in the air).
+func landing() -> Transform3D:
+	return _to
+
+
 func _process(delta: float) -> void:
 	_wait = maxf(0.0, _wait - delta)
 	if not flying:

@@ -14,6 +14,7 @@ class LoudGuide extends MuseumGuide:
 
 var _kept: Array
 var _dev: Dictionary
+var _profile: Dictionary
 
 
 func before_each() -> void:
@@ -24,6 +25,9 @@ func before_each() -> void:
 	GameState.orbit = {"schema": 1}
 	GameState.currencies = {}
 	DevHooks.args["open-planets"] = true
+	DevHooks.args["museum-planet"] = "anvil"  # the whole hall; the tests of one planet's own say so
+	_profile = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 
 
 func after_each() -> void:
@@ -34,6 +38,12 @@ func after_each() -> void:
 	DevHooks.args.clear()
 	DevHooks.args.merge(_dev)
 	MuseumGuide.offer = false
+	CradleMode.profile = _profile
+
+
+## A planet Lumi has been to besides Verdance.
+func _been_to(planet: String) -> void:
+	CradleMode.worlds().append({"index": CradleMode.worlds().size(), "planet": planet})
 
 
 func _hall() -> Museum:
@@ -84,7 +94,7 @@ func test_every_find_has_a_place_of_its_own() -> void:
 	assert_eq(on_plinths, want)
 	var d: float = MuseumHall.depth(Museum.rows().size())
 	for p: Array in [["eggs", Codex.curiosities_total()], ["trinkets", Collection.total()], ["cds", Tunes.listed().size()]]:
-		var slots: Array = Museum.case_slots(p[0], d)
+		var slots: Array = Museum.case_slots(p[0], MuseumHall.WIDTH, d)
 		assert_eq(slots.size(), p[1], "%s: a place for each" % p[0])
 		for i: int in slots.size():
 			var at: Vector3 = (slots[i]["at"] as Transform3D).origin
@@ -138,6 +148,7 @@ func test_a_new_find_redoes_only_its_own_bay() -> void:
 func test_old_saves_keep_their_hall_and_their_finish() -> void:
 	# A save from before the CDs, visions and ferry finds counted.
 	GameState.flags = {"museum_built": true, "museum_complete": true, "egg_duck": true, "treasures": ["tin_rocket"]}
+	DevHooks.args["museum-planet"] = "verdance"
 	assert_true(Museum.unlocked())
 	assert_true(Museum.built())
 	var m := _hall()
@@ -153,7 +164,7 @@ func test_e_reads_the_exhibit_in_front_of_lumi() -> void:
 	var m := _hall()
 	for id: String in ["duck", "tin_rocket", "mitten"]:
 		assert_eq(m.nearest_exhibit((m.plinths[id] as Node3D).position + Vector3(0, 0, 0.9)), id)
-	var c: Vector3 = MuseumHall.case_span(m._depth, -1.0)
+	var c: Vector3 = MuseumHall.case_span(m._w, m._depth, -1.0)
 	assert_eq(m.nearest_exhibit(Vector3(c.x + 0.4, 0, c.z + 0.2)), "curiosities")
 	assert_eq(m.nearest_exhibit(Vector3(0, 0, 1.5)), "", "the doorway belongs to nothing")
 	(m.world as Yard).patch.position = (m.plinths["duck"] as Node3D).position + Vector3(0, 0, 0.9)
@@ -162,40 +173,132 @@ func test_e_reads_the_exhibit_in_front_of_lumi() -> void:
 	assert_eq((m.world as Yard).interactables.prompt((m.world as Yard).patch.global_position), tr("E   read the plaque"))
 
 
-func test_verdance_has_a_finish_of_its_own() -> void:
+func test_each_planet_has_a_hall_of_its_own_finds() -> void:
+	for k: int in Homeward.planets().size() - 1:
+		var id: String = str(Homeward.planet_def(k)["id"])
+		DevHooks.args["museum-planet"] = id
+		assert_false(Museum.whole())
+		var on_plinths: Array = []
+		for r: Array in Museum.rows():
+			assert_lte(r.size(), 8 if k == 0 else 4)
+			on_plinths.append_array(r)
+		for x: Dictionary in Museum.shown():
+			assert_true(str(x["planet"]) == id or str(x.get("scope", "")) == id, "%s belongs to %s" % [x["id"], id])
+			assert_ne(str(x["kind"]), "trinkets", "trinkets belong to no planet: only the last hall has them")
+			assert_eq(str(x["id"]) in on_plinths, not str(x["kind"]) in Museum.CASES)
+			assert_true(Museum.hint(x) != "", "%s has a hint" % x["id"])
+			if str(x["kind"]) in Museum.CASES:
+				var size: Vector2 = Museum.size()
+				var slots: Array = Museum.case_slots(str(x["kind"]), size.x, size.y, id)
+				assert_eq(slots.size(), Museum.progress(x).y, "%s %s: a place for each" % [id, x["id"]])
+				for i: int in slots.size():
+					var at: Vector3 = (slots[i]["at"] as Transform3D).origin
+					assert_true(absf(at.x) < size.x * 0.5 and at.z > -size.y and at.z < 0.0 and at.y < MuseumHall.WALL_H)
+					for j: int in i:
+						assert_gt(at.distance_to((slots[j]["at"] as Transform3D).origin), 0.25)
+		GameState.flags["museum_built"] = true
+		var m := _hall()
+		m.fill_all()
+		assert_eq(m.plinths.size(), Museum.shown().size(), "%s sets out only its own" % id)
+
+
+func test_every_curiosity_and_cd_belongs_to_one_planet() -> void:
+	var eggs: Array = []
+	var discs: Array = []
+	for k: int in Homeward.planets().size():
+		eggs.append_array(Museum.egg_ids(str(Homeward.planet_def(k)["id"])))
+		discs.append_array(Museum.cd_ids(str(Homeward.planet_def(k)["id"])))
+	for id: String in eggs:
+		assert_eq(eggs.count(id), 1, id)
+	assert_eq(discs.size(), Tunes.listed().size())
+	# The two that only grow in the last planet's new world stand in the whole hall alone.
+	assert_eq(eggs.size(), Codex.curiosities_total() - 2)
+
+
+func test_a_planet_has_a_finish_of_its_own() -> void:
 	_find_everything()
-	Homeward.relics().clear()
-	assert_false(Museum.check_complete())
-	assert_true(Museum.check_verdance())
-	assert_false(Museum.check_verdance(), "once")
+	assert_false(Museum.check_planet(), "the whole hall has the big one")
+	assert_true(Museum.check_complete())
+	for id: String in ["verdance", "ochre", "tidewell", "rime"]:
+		DevHooks.args["museum-planet"] = id
+		GameState.flags.erase("museum_complete")
+		assert_false(Museum.check_complete(), "only the last planet's hall completes the collection")
+		assert_true(Museum.check_planet(), id)
+		assert_false(Museum.check_planet(), "once")
 	assert_eq(Museum.tally("verdance").x, Museum.tally("verdance").y)
 
 
-func test_the_ending_opens_it_and_a_fresh_game_does_not() -> void:
+func test_a_planets_museum_waits_for_the_next_planet() -> void:
+	DevHooks.args["museum-planet"] = "verdance"
 	assert_false(Museum.unlocked())
-	assert_false(MuseumGuide.due())
+	assert_ne(Museum.blocker(), "")
 	GameState.flags[VerdanceEnding.STEP] = VerdanceEnding.STEPS[-1]
+	Homeward.state()["answered"] = true
+	assert_false(Museum.unlocked(), "Verdance's own ending is not enough")
+	assert_false(MuseumGuide.due())
+	assert_eq(MuseumGuide.note_for(), "")
+	_been_to("ochre")
 	assert_true(Museum.unlocked())
+	assert_true(MuseumGuide.due())
+	DevHooks.args["museum-planet"] = "ochre"
+	assert_false(Museum.unlocked(), "Ochre's waits for Tidewell")
+	assert_eq(MuseumGuide.note_for(), "verdance", "Ochre brings the news")
+	GameState.flags["museum_established"] = true
+	assert_eq(MuseumGuide.note_for(), "", "not to a save that built it long ago")
+	_been_to("tidewell")
+	assert_true(Museum.unlocked())
+	DevHooks.args["museum-planet"] = "anvil"
+	assert_true(Museum.unlocked(), "the last one is there on arrival")
+	assert_false(MuseumGuide.due(), "but nobody speaks of it before Lumi can pay")
+	for id: String in Museum.cost():
+		GameState.currencies[id] = BigNum.from_float(1e8)
 	assert_true(MuseumGuide.due())
 	GameState.flags["museum_built"] = true
 	assert_false(MuseumGuide.due(), "nothing to say once it stands")
 
 
 func test_the_card_never_takes_the_money_for_the_way_on() -> void:
+	DevHooks.args["museum-planet"] = "verdance"
 	for id: String in Museum.cost():
 		assert_has(["cubes", "parts"], id)
 		GameState.currencies[id] = BigNum.from_float(float(Museum.cost()[id]))
 	assert_true(GameState.can_afford_all(Museum.cost()))
-	assert_false(MuseumGuide.affordable(), "the Mk V comes first")
+	assert_false(MuseumGuide.affordable(), "the next drive comes first")
 	for id: String in Museum.cost():
 		GameState.currencies[id] = BigNum.from_float(float(Museum.cost()[id]) + float(Homeward.next_drive()["cost"][id]))
 	assert_true(MuseumGuide.affordable())
 
 
 func test_lines_and_card_fit() -> void:
-	for l: String in MuseumGuide.LINES:
+	for l: String in MuseumGuide.LINES + MuseumGuide.LAST_LINES:
 		assert_lte(l.length(), 60)
 	assert_lt(MuseumGuide.WHY.length(), 60)
+	assert_lt(MuseumGuide.LAST_WHY.length(), 60)
 	var s: Dictionary = MuseumGuide.step()
 	assert_true(s.has("_ending"), "the card never completes a goal of the story by itself")
 	assert_eq(s["_yard_price"], Museum.cost())
+
+
+func test_every_museum_has_a_place_at_its_base() -> void:
+	for k: int in Homeward.planets().size():
+		var id: String = str(Homeward.planet_def(k)["id"])
+		assert_gt(float(Museum.setting("cost", {}, id)["cubes"]), 0.0)
+		assert_true((Museum.cfg()["planets"][id] as Dictionary).has("pos"), "%s says where its Museum stands" % id)
+		var g: Rect2 = Museum.ground(id)
+		assert_lt(maxf(g.position.length(), g.end.length()), 48.0, "%s: at the home base" % id)
+		assert_false(g.has_point(Vector2.ZERO))
+		for r: Array in (Museum.cfg()["planets"][id] as Dictionary).get("rows", []):
+			for x: String in r:
+				assert_true(Museum.shown(id).any(func(e: Dictionary) -> bool: return str(e["id"]) == x), "%s: %s is one of its exhibits" % [id, x])
+
+
+## Anvil's bases take their heading from the map's seed. The home base must not: its machines, pad and
+## Museum are placed for one heading, and a new map once turned the Foundry into the hall.
+func test_anvils_home_base_faces_the_same_way_on_every_map() -> void:
+	for seed_v: int in [4471, 88019, 7]:
+		var home: Node3D = autofree(Node3D.new())
+		AnvilSites._vary(home, "foundry_yard", {"seed": seed_v, "hub_index": 0})
+		assert_eq(home.rotation.y, AnvilSites.HOME_YAW, "seed %d" % seed_v)
+	var other: Node3D = autofree(Node3D.new())
+	AnvilSites._vary(other, "foundry_yard", {"seed": 88019, "hub_index": 3})
+	assert_ne(other.rotation.y, AnvilSites.HOME_YAW, "the other bases keep their own")

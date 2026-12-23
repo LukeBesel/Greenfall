@@ -474,8 +474,9 @@ func _pick_species(slot: int) -> int:
 	var gh: bool = hex_grow_bonus.has(slot_hex[slot])
 	var ws: Array[float] = []
 	var sum: float = 0.0
+	var own: Dictionary = cfg.get("planets", {})
 	for sp: Dictionary in species:
-		ws.append(float(sp.get("weight", 1.0)) * Frontiers.species_mult(sp, biome, gh))
+		ws.append(float(sp.get("weight", 1.0)) * Frontiers.planet_mult(sp, own, PlanetCfg.current, biome, gh))
 		sum += ws[-1]
 	if sum <= 0.0:
 		return 0

@@ -429,6 +429,14 @@ static func species_mult(sp: Dictionary, biome: String, greenhouse: bool = false
 	return float(k.get("native_mult", 1.0))
 
 
+## The same on a planet of its own (data/plants.json "planets"); Verdance and unlisted planets go by the land.
+static func planet_mult(sp: Dictionary, planets: Dictionary, planet: String, biome: String, greenhouse: bool = false) -> float:
+	var own: Dictionary = planets.get(planet, {})
+	if own.is_empty():
+		return species_mult(sp, biome, greenhouse)
+	return 0.0 if sp["id"] in (own.get("never", []) as Array) else species_mult(sp, str(own["as"]), greenhouse)
+
+
 ## Water drains this much faster from plants here (Dust Flats heat).
 static func plant_drain_mult(biome: String) -> float:
 	return float(def_for_biome(biome).get("water", {}).get("plant_drain_mult", 1.0))

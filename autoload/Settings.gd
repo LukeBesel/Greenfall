@@ -462,9 +462,11 @@ func load_settings() -> void:
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
-	_quiet_keys_yield()
+	# Before the unnamed keys give way: the player's own G stays where they put it, shown or not (as
+	# their own J and Tab do), and the goals are in Juno's tabs.
 	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
-		_set_events("open_goals", [] as Array[InputEvent])  # the player's own G stays; the goals are in Juno's tabs
+		_set_events("open_goals", [] as Array[InputEvent])
+	_quiet_keys_yield()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -557,6 +559,7 @@ func _load_translation(locale: String) -> void:
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
 	_load_translation(resolved_locale())
+	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
@@ -617,15 +620,21 @@ func set_binding(action: String, ev: InputEvent) -> void:
 	_quiet_keys_yield()
 
 
-## A key the player gave to something shown leaves the unnamed action that had it.
+## A key the player gave to something shown leaves the unnamed action that had it, and comes back
+## to it when it is free again (no row in Settings could give it back, only Reset).
 func _quiet_keys_yield() -> void:
 	for quiet: String in QUIET:
-		var evs: Array[InputEvent] = []
 		var had := InputMap.action_get_events(quiet)
+		var own: bool = false  # the player's own binding from an older file: left as it is
 		for ev: InputEvent in had:
+			if not (_defaults[quiet] as Array).any(func(d: InputEvent) -> bool: return same_event(d, ev)):
+				own = true
+		var from: Array = had if own else _defaults[quiet]
+		var evs: Array[InputEvent] = []
+		for ev: InputEvent in from:
 			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
 				evs.append(ev)
-		if evs.size() < had.size():
+		if evs.size() != had.size():
 			_set_events(quiet, evs)
 
 
@@ -694,6 +703,16 @@ func _yield_map_keys() -> void:
 func _move_keys_to_juno(cfg: ConfigFile) -> void:
 	if _overrides.has("open_juno"):
 		return
+	# The map had View until Juno took it, and a saved map binding holds the whole list, View
+	# included: Juno then ended up on the Share button, which many controllers do not have.
+	if _overrides.has("open_globe") and (_overrides["open_globe"] as Array).any(func(e: InputEvent) -> bool: return same_event(e, _joy(JOY_BUTTON_BACK))):
+		var map_evs: Array[InputEvent] = []
+		for ev: InputEvent in _overrides["open_globe"]:
+			if not same_event(ev, _joy(JOY_BUTTON_BACK)):
+				map_evs.append(ev)
+			elif find_conflict("open_globe", _joy(JOY_BUTTON_Y)) == "":
+				map_evs.append(_joy(JOY_BUTTON_Y))
+		_set_events("open_globe", map_evs)
 	var keys: Array[InputEvent] = []
 	var pads: Array[InputEvent] = []
 	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
@@ -879,18 +898,11 @@ static func event_label(ev: InputEvent) -> String:
 	return ""
 
 
-## On a Mac trackpad, teach the keys for scooping and timing a press
-## without requiring a held click or secondary click. Keep custom bindings
-## and the primary inputs shown in the rebinding screen intact.
-func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "macOS") -> InputEvent:
+## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+func prompt_binding(action: String, pad: bool) -> InputEvent:
 	var ev := binding(action, pad)
-	if ev == null:
-		ev = binding(action, not pad)
-	if mac and action in ["scoop", "cube"] and ev is InputEventMouseButton and same_event(ev, _defaults[action][0]):
-		for alt: InputEvent in InputMap.action_get_events(action):
-			if alt is InputEventKey:
-				return alt
-	return ev
+	return ev if ev != null else binding(action, not pad)
 
 
 ## A rebind replaces the first desktop control and may leave a second one.
@@ -997,8 +1009,8 @@ func _exit_tree() -> void:
 func apply_display() -> void:
 	if is_inside_tree():
 		get_tree().root.scaling_3d_scale = render_scale
-		# [deck] FSR 1 upscaling when rendering below native (Forward+ / Mobile only).
-		var fsr_ok: bool = RenderingServer.get_current_rendering_method() != "gl_compatibility"
+		# [deck] FSR 1 upscaling when rendering below native (Forward+ only).
+		var fsr_ok: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return

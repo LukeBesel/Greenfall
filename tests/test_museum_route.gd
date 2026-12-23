@@ -1,5 +1,5 @@
 extends GutTest
-## A single hall on Verdance displays the player's collection from every world.
+## Every planet has a hall for its own finds, the last one a hall for all of them.
 ## Give it a real site manager and a tilted yard without generating a planet.
 
 class YardOrbit extends SliceOrbit:
@@ -63,11 +63,8 @@ func after_each() -> void:
 	DevHooks.args.merge(_dev)
 
 
-func _ready_to_leave() -> void:
-	Homeward.state()["pct"]["verdance"] = Homeward.leave_pct(0)
-	for e: Dictionary in HubPlan.entries("verdance"):
-		if HubPlan.is_main("verdance", int(e["site"])):
-			HubPlan.state(int(e["site"]))["woken"] = true
+func _been_to_ochre() -> void:
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
 
 
 func _yard() -> YardWorld:
@@ -89,17 +86,25 @@ func _yard() -> YardWorld:
 	return yard
 
 
-func test_hall_opens_with_the_last_main_town_and_departure_share() -> void:
-	Homeward.state()["pct"]["verdance"] = Homeward.leave_pct(0)
-	assert_false(Museum.unlocked())
-	_ready_to_leave()
-	assert_true(Museum.unlocked())
-	Homeward.state()["pct"]["verdance"] = 0.0
-	assert_false(Museum.unlocked())
+func test_nothing_offers_the_hall_before_the_next_planet() -> void:
+	Homeward.state()["pct"]["verdance"] = 1.0
+	for e: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(e["site"]))["woken"] = true
+	var yard := _yard()
+	assert_false(HubBuilds.listed(yard, "museum"))
+	assert_null(Museum.attach(yard))
+	var panel := CodexScreen.new()
+	add_child_autofree(panel)
+	panel._build_collection()
+	assert_eq(panel._c_reward.text, "", "the Codex keeps it to itself")
+	_been_to_ochre()
+	assert_true(HubBuilds.listed(yard, "museum"))
+	panel._show_exhibit(Museum.exhibit("duck"))
+	assert_ne(panel._c_reward.text, "")
 
 
 func test_single_tilted_hall_displays_late_finds_and_survives_a_reload() -> void:
-	_ready_to_leave()
+	_been_to_ochre()
 	var yard := _yard()
 	yard.orbit.sites.sm.nearest = 1
 	assert_null(Museum.attach(yard))
@@ -113,7 +118,7 @@ func test_single_tilted_hall_displays_late_finds_and_survives_a_reload() -> void
 	assert_gt(hall.global_basis.y.dot((yard.orbit as YardOrbit).site.global_basis.y), 0.999)
 	assert_false(hall.build_from_hub())
 	assert_almost_eq(GameState.get_currency("parts").to_float(), float(Museum.cost()["parts"]), 0.001)
-	assert_eq(hall.plinths.size(), Museum.exhibits().size())
+	assert_eq(hall.plinths.size(), Museum.shown("verdance").size())
 	yard.patch.global_position = hall.to_global(Vector3(0, 1, -6))
 	hall._process(0.1)
 	assert_false(hall._roof.visible)
@@ -126,7 +131,7 @@ func test_single_tilted_hall_displays_late_finds_and_survives_a_reload() -> void
 	hall._refresh_exhibits()
 	assert_not_null(hall.plinths["tin_rocket"].find_child("Treasure_tin_rocket", true, false))
 	assert_same(hall.plinths["seed_tin"], neighbour)
-	assert_eq(hall._count.text, tr("%d / %d complete") % [1, Museum.exhibits().size()])
+	assert_eq(hall._count.text, tr("%d / %d complete") % [1, Museum.shown("verdance").size()])
 	var reloaded := Museum.attach(_yard())
 	reloaded.fill_all()
 	assert_not_null(reloaded.plinths["tin_rocket"].find_child("Treasure_tin_rocket", true, false))
@@ -189,6 +194,8 @@ func test_each_keepsake_counts_and_completion_happens_once() -> void:
 	assert_eq(Museum.filled(), Museum.exhibits().size() - 1)
 	assert_false(Museum.check_complete())
 	Treasures.keep("harmonica")
+	assert_false(Museum.check_complete(), "Verdance's hall shows only its own")
+	DevHooks.args["museum-planet"] = "anvil"
 	assert_true(Museum.check_complete())
 	assert_false(Museum.check_complete())
 
@@ -231,7 +238,7 @@ func test_large_sets_give_every_pickup_a_marker() -> void:
 	tray.free()
 	for id: String in ["trinkets", "curiosities", "cds"]:  # these have a case or a wall with a place for each
 		var each := Museum.exhibit(id)
-		assert_eq(Museum.case_slots(str(each["kind"]), 13.3).size(), Museum.progress(each).y)
+		assert_eq(Museum.case_slots(str(each["kind"]), MuseumHall.WIDTH, 13.3).size(), Museum.progress(each).y)
 
 
 func test_every_curiosity_is_in_the_campaign_plan() -> void:

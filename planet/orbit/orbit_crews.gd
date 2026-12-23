@@ -9,6 +9,8 @@ extends Node
 var globe: OrbitPlanet
 var bots: Array[SphereBot] = []
 var crews: Array[Dictionary] = []
+## How often on_view() ran: headless has no mouse mode, so the tests count the calls instead.
+var view_syncs: int = 0
 var _claimed: Dictionary = {}
 signal cell_worked(cell: int, left: float)
 
@@ -509,7 +511,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 		var h: int = int(u["hub"])
 		if not by_hub.has(h):
 			by_hub[h] = []
-		(by_hub[h] as Array).append({"type": u["type"], "tier": u["tier"], "role": u["role"]})
+		(by_hub[h] as Array).append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
 	var hubs: Array = []
 	for h: int in by_hub:
 		hubs.append({"cell": h, "robots": by_hub[h], "rings": crew.rings, "land_cells": _region_lists(h)[0]})
@@ -536,6 +538,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 
 ## Command view on: free the mouse to paint zones and pick hexes; off: capture it again.
 func on_view(so: Node) -> void:
+	view_syncs += 1
 	var cam: SphereCam = so.get("cam")
 	var w: Node = so.get("w")
 	if cam == null or w.get("bot") or DisplayServer.get_name() == "headless":

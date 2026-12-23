@@ -14,6 +14,7 @@ uniform float thin = 0.72;  // share of the pieces gone at the far end
 uniform float grow = 0.9;   // how much the rest grow there
 uniform vec3 far_mean : source_color = vec3(0.19, 0.165, 0.14);
 uniform float far_amt = 0.78;
+uniform vec4 coat : source_color = vec4(1.0, 1.0, 1.0, 0.0);  // [planet-world] the planet's dust, frost, salt or rust; a = amount
 uniform float normal_depth = 0.9;
 
 varying vec3 v_tint;
@@ -111,6 +112,7 @@ void fragment() {
 	c *= mix(0.55, 1.0, smoothstep(0.5, 0.95, a.a));
 	c *= 1.0 - (0.16 + 0.27 * quiet) * smoothstep(OUTPUT_IS_SRGB ? 0.36 : 0.14, 0.76, max(c.r, max(c.g, c.b)));
 	float foot = v_foot * v_foot;
+	c = mix(c, coat.rgb * (0.35 + 0.65 * smoothstep(0.0, 0.5, dot(c, vec3(0.333)))), coat.a);
 	ALBEDO = mix(c, far_mean, max(v_far, 0.58 * quiet) * far_amt) * (1.0 - 0.34 * foot);
 	AO = 1.0 - 0.56 * foot;
 	ROUGHNESS = mix(0.92, 0.65, v_foil * (1.0 - quiet));

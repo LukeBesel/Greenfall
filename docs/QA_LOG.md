@@ -1,5 +1,117 @@
 # QA log (second Claude owns this file)
 
+## Can anyone get stuck, how long for a person, and 15% to 100%, 23 December 2026 (branch `team/stuck-players`)
+
+**Nobody got stuck for good.** Scripted players with real keys and clicks, planet seed 4471, game minutes, no graphics card, one run each, builds `08c1b02b` and later. No script errors in the game in any of them.
+
+| Player | From | Free play after the ending |
+|---|---|---:|
+| Buys badly: every cube and Part into the dearest thing nobody asks for | base 3 (minute 66) | 128.3 |
+| Buys badly | minute 15 | 149.1, about 5 of them my script tripping over a bale |
+| A minute of random keys and clicks before each town and at each percent | base 3 | 125.9 |
+| Random keys, other dice (seed 7) | minute 15 | 131.6 |
+
+**One dead end found: Garden Row with Lift Strength 1.** The walk in stopped 200 m short of the blocks Lift 1 can finish, with no outline and no arrow (0 of 112 laid blocks there could be finished). PR 229 leads the player on. The blocks themselves exist at every town: 43 to 94 within 130 m of each pad (`--hex-audit-hubs --hex-audit-lift=1`). On `b23e8a750` the same save builds the trash bin, cleans four blocks and has Garden Row awake 8.3 minutes after loading.
+
+**How much slower is a person?** `--slow-player` reads each new card, looks around, stops on long walks and takes a wrong turn now and then; `=2` doubles it. My guesses at a first-time player, not a measurement.
+
+| Milestone | Normal | Slow | Twice as slow |
+|---|---:|---:|---:|
+| West bank done | 42.9 | 52.3 | 70.4 |
+| Base 2 awake | 58.8 | 74.1 | 104.8 |
+| Base 3 awake | 69.9 | 89.3 | 118.0 |
+| Base 4 awake | 77.9 | 99.2 | 138.1 |
+| Base 5 awake | 89.3 | 113.3 | 149.6 |
+| Base 6 awake | 97.9 | 125.7 | 161.8 |
+| 15% clean | 122.5 | 150.6 | 196.8 |
+| Free play | 125.2 | 153.1 | 200.2 |
+
+About 8 minutes of the last column are my script standing in an open menu. So the factor is about 1.25 to 1.6 over the planet, and up to 1.8 in the first hour. It shrinks later because robots clean by the clock. Use 1.5 until the laptop has timed a real first game.
+
+**15% to 100%, normal player, every town woken**
+
+| Clean | Minute | | Clean | Minute |
+|---|---:|---|---|---:|
+| 15% | 125.2 | | 65% | 191.3 |
+| 25% | 138.3 | | 70% | 198.3 |
+| 35% | 152.8 | | 75% | 213.1 |
+| 45% | 166.1 | | 80% | 230.3 |
+| 50% | 172.2 | | 85% | 244.9 |
+| 60% | 184.5 | | 90% | 262.8 |
+
+95% came at 295.8 and 100% (8,574 of 8,574 blocks) at 363.4. That is 238 minutes after the ending. Times 1.25 to 1.5 a person needs 5 to 6 hours for it, so about 7.5 to 9 hours to 100% with the first part. Lucas's target is about 7. Nothing stopped the climb.
+
+**The finish moment works, STAGED.** On the finished save I handed over the four other planets' tools, which a real player earns by visiting them. The recorded share went from 68 to 100% at once, the 75% and 100% lines came 6 seconds apart, the finish played and Lumi could move again. Not played: earning the tools for real and coming back.
+
+**A new game on `b23e8a750`, start to free play: 125.4 minutes.** Trash bin built at every landing, no script errors, two script slips at the bridge.
+
+**What hurts there, worst first**
+1. **The number stops while the trash still goes.** By design the recorded share holds at 68% until Ochre's Deep Drill, then 80, 90 and 97%. My player passed 68% at about minute 196 and cleaned 25 points more that the planet's recorded number does not show. The card says "Build the Mk V drive" all that time.
+2. **The last quarter drags.** 50 to 70% took 26 minutes, 70 to 90% took 65, 90 to 100% took 101. Robots only work round their own base. From minute 260 seven of the ten towns were clean and their crews had nothing left to add, while one town's ground took the last 60 minutes. My player had 100 to 200 million cubes and hired few extra robots, so a keen buyer is faster. An offer to move a finished town's crew to a dirty one would shorten this most.
+3. **Nothing points to towns 7 to 10.** After the ending no block is outlined and no goal names them. With six towns and no player the crews level off near 55%.
+
+**UNTESTED:** screen sizes, frame rate, feel, sound, the shores of the far bases, a real person.
+
+Commands: the two of the launch run below, plus `--full-run-spender`, `--full-run-random=60 --full-run-random-seed=7`, `--slow-player=2`, or `--full-clean` on a save from after the ending. Flags are described at the top of `tools/full_run.gd` and `tools/full_clean.gd`.
+
+## Limited boost, and away pay, 23 December 2026
+
+**Limited boost does not slow the first hour.** One scripted run each, same planet, game minutes. The boosting players hold boost on every open stretch longer than 10 m; none bought a Boost Cell.
+
+| Milestone | No boost, `3da44a1a` | Limited boost, `3da44a1a` | Free boost, `66ea2448` |
+|---|---:|---:|---:|
+| West bank done | 40.4 | 41.3 | 40.2 |
+| Base 2 awake | 56.8 | 57.2 | 55.5 |
+| Base 3 awake | 68.4 | 68.1 | 66.7 |
+
+The gaps are inside the noise of single runs. In the first hour cleaning and saving take the time, not walking. The free-boost run stopped twice because the script pressed E at the CD player while still sliding past the workbench, and went on from its last save.
+
+**Launch run on `f346e5058` with PR 209 merged in: Planet 1 can be finished.** Two scripted players, no early film.
+
+| Player | Result |
+|---|---|
+| Follows the goals, no early tips, no boost | Free play after the ending at 124.3 min, no script errors in the game |
+| Follows the goals, boosts | Ending film at 122.3 min. The run then stopped: a test flag beginning with `walk-` lets the page of numbers close by itself, and the script still wanted to read it. The flag is now `--hurry` |
+
+Three times a new base's Workbench was not built on the first E. The boosting script had slid out of reach while the prompt it had read was still the old one. It now steps back to the spot, as a player would, and the replay built it both times.
+
+**Away pay (bug hunt, PR 214): no change proposed.** With nine far bases the trade multiplier is 3.5^9 / 3.2, about 24,600, against 164 at the ending with five. Robots Lumi left behind work at half their rate, so 16.9 million in ten minutes for two robots is half of what the same two earn while he is there. The size comes from the trade multiplier, not from being away. After the ending it follows the same easing as idle money. From reading the code and the numbers in PR 214, not from a new run.
+
+**Care package: no change proposed.** The cap of 300 is counted before the trade multiplier, so 400 Glass can add up to about 49,000 cubes on a Verdance with five far bases. One load there sells for 47,000 to 280,000. Capping after the multiplier would leave 300 cubes, which is nothing by then. From reading, not from a run.
+
+**walk_planets** now fails on a doubled robot (PR 220). It ran and passed.
+
+## Launch run and the two slow spots, 23 December 2026 (branch `team/slow-spots`)
+
+**Planet 1 can be played from a new game to the ending, with nothing blocking it.** Five scripted players, real keys and clicks, no graphics card, no early film (`--no-intro`), planet seed 4471:
+
+| Player | Build | Ending reached |
+|---|---|---:|
+| Follows the goals, 5 Continues | `ffae1da6c` | 126.2 min |
+| No early tips, robots at most one a minute | `0ac4bfeb0` | 131.9 min |
+| Forced quit eight times, then Continue | `ffae1da6c`, then `0ac4bfeb0` | 130.2 min |
+| Launch run, follows the goals | `966cd5704` | 122.9 min |
+| Launch run, no early tips | `966cd5704` | 128.2 min |
+
+No script errors in any of them. Commands: `--fresh --orbit --no-intro --walk-opening --walk-opening-full --walk-opening-crew --full-run-log --clarity-log --time-scale=6`, then `--orbit --no-intro --full-run --ending-auto --full-run-reload=5,14 --clarity-log --time-scale=8` on the same save. Do not add another `--seed`: real players always get 4471.
+
+**What was slow, and what changed**
+1. **"Clean the west bank" without the early robot tips.** After two and a half minutes on a bank the card now offers the next robot the Bay can build without touching the bridge money, shows its clock, then leads back to the Bay. A player who hires only what the card asks for finished the bank at minute 42.5; without the change at 48.2. Same start save (minute 18), one run each.
+2. **From the last base to 15% was only cleaning.** From 8% the card points once to this town's unwatched old TV, from 11.5% to its hidden keepsake. Each gives up after two and a half minutes. In the replay the TV was watched at 9.9% and the harmonica hint came at about 12.4%. The unlock stays at 15%. It adds something to do, it does not make the stretch shorter.
+3. **"Fill the trash bin 3 times" counted a visit with one piece.** After the first unload only a load of three quarters of the chest counts. Small loads still pay.
+
+**Left as it is**
+- A full chest pays about 5 cubes while saving for the Baler. My player sees the same as the laptop tester, and it is what the data says. It needs 13 loads, about 75 seconds of perfect play; the tester at 8 to 13 frames a second needed over 5 minutes. A Baler at 60 cubes was tried: `test_verdance_departure` then failed, because the first two upgrades could both be bought at once and there was no choice left. The price stays 80.
+- Flight worries from the bug hunt, checked by reading the code only: the price is flat, and the flight list opens only beside the rocket, over a kilometre from any other base, so the listed and charged price agree. The wait for a town to be built could only hang if the town were freed while building, and Lumi is parked 260 m away while towns are freed past 650 m.
+
+**What still hurts, worst first**
+1. Frame rate and loading on weak laptops, and the graphics hang on the 2019 Intel MacBooks (other threads).
+2. The stretch from the last base to 15% is still over 20 minutes.
+3. Saving for the Baler is slow for a real person on a slow computer.
+4. After the ending the money levels off near 14 million after two idle hours, with little to spend it on.
+
+**UNTESTED:** a player who makes bad purchases, one who presses everything at random, screen sizes, frame rate, feel, sound, and the shores of the far bases.
+
 ## Flights and the wreck, 23 December 2026 (branch `team/flight-cost`)
 
 - **A rocket flight between bases now costs cubes (Lucas).** The price is `far_hub.flight` in `data/hub.json` (200) times the trade multiplier: 770 with two bases awake, 2,700 with three, 9,400 with four. The flight list shows it under each Fly button. A short wallet pays what it has and still flies. The first climb that ends in the crash is free. Trips to other planets are still free: the drive is what they cost. The fare is taken after the lift-off save, so a quit in the air loses nothing.

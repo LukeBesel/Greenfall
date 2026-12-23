@@ -27,6 +27,8 @@ var _heir_box: VBoxContainer
 var _seeds_label: Label
 var _banked_label: Label
 var _first: Control
+var _was_paused: bool = false
+var _mouse_was: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
@@ -48,6 +50,8 @@ func open_bridge() -> void:
 	_root.visible = true
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.2)
+	_was_paused = get_tree().paused
+	_mouse_was = Input.mouse_mode
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
@@ -64,7 +68,8 @@ func close_bridge() -> void:
 		return
 	is_open = false
 	_root.visible = false
-	get_tree().paused = false
+	get_tree().paused = _was_paused
+	Input.mouse_mode = _mouse_was
 	if world and world.get("hud") != null:
 		world.hud.visible = true
 	EventBus.ui_modal_changed.emit(false)

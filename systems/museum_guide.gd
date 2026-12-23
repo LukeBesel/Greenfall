@@ -1,9 +1,11 @@
 class_name MuseumGuide
 extends Node
-## Points the player to the Museum (systems/museum.gd) once Verdance's ending is over. In the first
-## quiet moment at Landing Yard WREN says once that there is room for it. After that the goal card
-## offers it, but only at the yard, only while Lumi can pay for it and still pay for the drive that
-## flies on, and only for CARD_S altogether: the hall is optional, so the card lets go by itself.
+## Points the player to a planet's Museum (systems/museum.gd) once it is unlocked, and never before.
+## On reaching a new planet a short note says that the planet before it can have a Museum now. Back at
+## that planet's home base WREN says once, in a quiet moment, that there is room for it. After that the
+## goal card offers it, but only at the base, only while Lumi can pay for it and still pay for the next
+## drive, and only for CARD_S altogether: the hall is optional, so the card lets go by itself. The last
+## planet's Museum is offered there as soon as Lumi can pay for it.
 ## The Museum stays in the workbench's Build list either way.
 ## Tool runs (--walk-*, --autoplay) are left alone unless they pass --museum-guide.
 
@@ -13,11 +15,15 @@ const CARD_S := 600.0
 const CARD_POS := 50000        ## the card's place on the timeline (Objectives.position)
 const TOLD := "museum_told"
 const SHOWN := "museum_card_s"
+const NOTED := "museum_noted"   ## this planet told Lumi about the Museum of the one before
 
 # l10n:begin
 const LINES: Array[String] = ["There is room for a museum by the pad, Lumi.", "Somewhere for all the things you kept."]
 const CARD := "Build the Museum"
-const WHY := "A place by the pad for everything Lumi found."
+const WHY := "A place for everything Lumi found on this planet."
+const LAST_LINES: Array[String] = ["There is room for all of it here, Lumi.", "One hall for every world you woke."]
+const LAST_WHY := "One hall for every find of every planet."
+const NOTE := "%s can have a museum of its own now, at its home base."
 # l10n:end
 
 static var offer := false      ## the goal card shows the Museum now
@@ -52,24 +58,43 @@ func _process(delta: float) -> void:
 	tick(dt)
 
 
-## The ending and all that follows it are done, and the Museum is not there yet.
+## The Museum of this planet is unlocked and not there yet, and no ending is under way.
 static func due() -> bool:
-	return not Museum.built() and Museum.after_ending() and VerdanceEnding.step() in ["", VerdanceEnding.STEPS[-1]]
+	return not Museum.built() and Museum.unlocked() and VerdanceEnding.step() in ["", VerdanceEnding.STEPS[-1]] \
+		and (not Museum.whole() or affordable())
+
+
+## The planet before this one that Lumi has just been told about, "" for none.
+static func note_for() -> String:
+	var k: int = Homeward.planet_index(Museum.here()) - 1
+	if k < 0 or OnePlanet.on() or GameState.flags.get(NOTED, false):
+		return ""
+	if k == 0 and GameState.flags.get("museum_established", false):
+		return ""  # an older save built Verdance's before
+	return str(Homeward.planet_def(k)["id"])
 
 
 ## The Museum's price on top of the rocket drive Lumi still needs.
 static func affordable() -> bool:
 	var bill: Dictionary = Museum.cost().duplicate()
-	if Homeward.drive() < 5:
-		var drive: Dictionary = Homeward.next_drive().get("cost", {})
-		for id: String in drive:
-			bill[id] = float(bill.get(id, 0.0)) + float(drive[id])
+	var drive: Dictionary = Homeward.next_drive().get("cost", {})
+	for id: String in drive:
+		bill[id] = float(bill.get(id, 0.0)) + float(drive[id])
 	return GameState.can_afford_all(bill)
 
 
-## One look, `dt` seconds after the last. Returns what it did ("", "told" or "card").
+## One look, `dt` seconds after the last. Returns what it did ("", "noted", "told" or "card").
 func tick(dt: float) -> String:
 	offer = false
+	var before: String = note_for()
+	if before != "" and VerdanceEnding.in_yard(world):
+		_calm = _calm + dt if quiet() else 0.0
+		if _calm < CALM_S:
+			return ""
+		_calm = 0.0
+		GameState.flags[NOTED] = true
+		EventBus.toast.emit(tr(NOTE) % Homeward.planet_name(Homeward.planet_index(before)), "story")
+		return "noted"
 	if not due() or not VerdanceEnding.in_yard(world):
 		_calm = 0.0
 		return ""
@@ -79,7 +104,7 @@ func tick(dt: float) -> String:
 			return ""
 		GameState.flags[TOLD] = true
 		var said: Array[String] = []
-		for l: String in LINES:
+		for l: String in (LAST_LINES if Museum.whole() else LINES):
 			said.append(tr(l))
 		StoryArc.speak(world, said)
 		return "told"
@@ -100,4 +125,4 @@ func quiet() -> bool:
 ## The step the goal card shows while the Museum is on offer (story/objectives.gd).
 static func step() -> Dictionary:
 	return {"id": "museum", "type": "ending", "_ending": true, "_museum": true, "_yard_price": Museum.cost(),
-		"text": TranslationServer.translate(CARD), "desc": TranslationServer.translate(WHY)}
+		"text": TranslationServer.translate(CARD), "desc": TranslationServer.translate(LAST_WHY if Museum.whole() else WHY)}

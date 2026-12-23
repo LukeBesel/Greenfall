@@ -106,8 +106,12 @@ func _setup() -> void:
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
 		BaseShots.run_dev(so)
+	if DevHooks.has("yard-spots"):  # dev: every machine of the start yard on its own ground (tools/yard_spots.gd)
+		(load("res://tools/yard_spots.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
 		WalkPlanets.run_dev(so)
+	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
+		WalkLanding.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
 		ShuttleShots.run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)
@@ -450,13 +454,14 @@ func _picker_destinations() -> Array:
 ## The card names one unlocked flight. Bring it into view beside Home
 ## without changing the distance order Juno uses when choosing a town.
 static func _return_offers(rows: Array, stop: String, planet := "verdance") -> void:
+	var guided := PlanetSteps.guided(planet)
 	var marked := -1
 	var pickup := -1
 	for j: int in rows.size():
 		var row: Dictionary = rows[j]
 		var site := int(row.site)
-		if planet == "verdance" and not HubPlan.is_main(planet, site) and not HubPlan.woken(site):
-			row["gift"] = HubPlan.entry("verdance", site).get("gift", {})
+		if guided and not HubPlan.is_main(planet, site) and not HubPlan.woken(site) and HubPlan.entry(planet, site).has("gift"):
+			row["gift"] = HubPlan.entry(planet, site).get("gift", {})
 		if not stop.is_empty() and row.name == stop and not row.has("locked") and not row.get("home", false):
 			marked = j
 		if pickup < 0 and row.get("pickup", false) and not row.has("locked"):
@@ -467,8 +472,8 @@ static func _return_offers(rows: Array, stop: String, planet := "verdance") -> v
 		pick.tag = TranslationServer.translate("NEXT STOP")
 		pick.preferred = true  # Confirm follows the card. Up still reaches Home from a far yard.
 		rows.insert(slot, pick)
-	elif planet == "verdance" and pickup > 0 and stop.is_empty() and HubPlan.next_site("verdance") < 0:
-		# At ten yards a spare robot can be several screens down.
+	elif guided and pickup > 0 and stop.is_empty() and HubPlan.next_site(planet) < 0:
+		# At ten yards or more a spare robot can be several screens down.
 		# Show the closest pickup near Home without marking it as a mission.
 		var slot := 1 if rows[0].get("home", false) else 0
 		var source: Dictionary = rows.pop_at(pickup)
@@ -543,7 +548,7 @@ func _sync_rocket() -> void:
 ## On Continue the solid can already be in place when the crew first loads.
 func _sync_rocket_obstacle(ship: ShipModel, fitted: bool) -> void:
 	var crew := so.crews.crew if so.crews else null
-	if crew == null or crew.planet_id != "verdance" or crew.surface == null:
+	if crew == null or not crew.smart() or crew.surface == null:
 		return
 	if not fitted and crew == _rocket_crew and ship.global_position == _rocket_at:
 		return
@@ -746,7 +751,7 @@ func _on_anchors_fixed(i: int, p: SitePrefab) -> void:
 		if d is Depot:
 			(d as Depot).seat_bin(p)  # [v3clear]
 		if stations:
-			stations.transform = (d as Node3D).transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+			_seat_stations(d as Node3D)
 
 
 ## Ground litter on junk cells near Lumi (planet/sites/sphere_litter.gd, the flat LitterView's
@@ -857,6 +862,12 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
 				_late_q.append(c2)
 
 
+## A building the player just placed (the Museum) joined the keep-out: junk already laid within r_m
+## of p goes, or moves off it, the same way.
+func sweep_ground(p: Vector3, r_m: float) -> void:
+	_sweep_late_keep_out(sm.grid.cells_within(p.normalized(), r_m))
+
+
 ## [opus O034] A hub town's buildings and outskirts join the junk keep-out only when the town is
 ## built. Junk already laid round it (Lumi there first: a fast sled ride in, a second town still
 ## building ahead of it) lay inside them, out of Lumi's reach yet counted. Sweep it off as the
@@ -889,6 +900,10 @@ func _sweep_late_step() -> void:
 			for pid: int in r[1]:
 				jv.hide_piece(pid)
 		so.globe.call("write_cell", c)
+		if jv and not (r[1] as PackedInt32Array).is_empty() and fld.check_clean(c):
+			so.globe.call("write_cell", c)  # a building took the last of this hex: it counts as cleaned
+			jv.refresh_hex(c, true)
+			so.on_hex_clean(c, true)
 		moved_off_roads += (r[0] as PackedInt32Array).size() + (r[1] as PackedInt32Array).size()
 	Hitch.mark("late keep-out sweep", t0 if Hitch.on else 0)
 
@@ -944,10 +959,22 @@ func _build_stations() -> void:
 	stations.world = so.w
 	# _ready restores belt cargo into the world's Cubes node at the hopper.
 	# Set the feeder frame first or the bales stay behind at the site origin.
-	stations.transform = dep.transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+	_seat_stations(dep)
 	dep.get_parent().add_child(stations)
 	if "stations" in so.w:
 		so.w.set("stations", stations)
+
+
+## The stations' frame puts their scale spot on the site's depot; the hopper and the recycler stand
+## on the site's "stations" and "recycler" anchors.
+func _seat_stations(dep: Node3D) -> void:
+	stations.transform = dep.transform * Transform3D(Basis(), -Stations.SCALE_POS)
+	var p: SitePrefab = sm.prefab(0) if sm else null
+	if p and p.anchor("stations") and p.anchor("recycler"):
+		var inv: Transform3D = (p.anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)).affine_inverse()
+		stations.seat(inv * p.anchor_local("stations").origin, inv * p.anchor_local("recycler").origin)
+	else:
+		stations.seat(Stations.CAMP_HOPPER_POS, Stations.CAMP_RECYCLER_POS)
 
 
 func interact_prompt() -> String:
@@ -1013,8 +1040,17 @@ func save_state() -> Dictionary:
 	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
 		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
 		# long walk from where he got off (direction + height above the ground, then its basis).
-		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
+		var at: Transform3D = sled_rest()
+		d["sled_at"] = so.globe.to_dirh(at.origin) + SliceOrbit._basis_arr(at.basis)
 	return d
+
+
+## Where the parked sled is, for a save. Called (player/sled_call.gd) and still in the air, that is
+## where it is going to land: a save made in those seconds left it hanging in the sky after
+## Continue, out of E's reach.
+func sled_rest() -> Transform3D:
+	var c: SledCall = get_node_or_null("SledCall") as SledCall
+	return c.landing() if c != null and c.flying else sled.global_transform
 
 
 func load_state(d: Dictionary) -> void:

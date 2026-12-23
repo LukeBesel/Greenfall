@@ -751,7 +751,7 @@ func _bench_rows(cfg: String, screen: String, up: UpgradesScreen) -> void:
 	# significant, otherwise a closed screen could report a perfect pass.
 	var ld := up._panel as ListDetail
 	if ld == null or not ld.is_visible_in_tree():
-		if DevHooks.has("bench-all") and up._tab in ["patch", "build", "research", "bots"]:
+		if DevHooks.has("bench-all") and up._tab in ["patch", "research", "bots"]:
 			_report(cfg, "missing", up._tab, "expected a visible item list")
 		return
 	var keep := ld._sel

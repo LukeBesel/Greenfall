@@ -1,6 +1,6 @@
 class_name YardBuilds
 extends RefCounted
-## [camp] Things built into the yard from the Hub tab (ui/yard_builds_panel.gd): the lean-to,
+## [camp] Things built into the yard from the workbench (Upgrades, Base): the lean-to,
 ## generator, yard lamps, compost press, CD player and robot nursery. Nothing here exists on a fresh base. Data: data/camp.json "builds".
 ## State (per district): GameState.world["camp"] = {"bench": bool (repaired), "built": {id: true}}.
 
@@ -78,7 +78,7 @@ static func unlocked(id: String, hub_level: int) -> bool:
 	var flag: String = str(d.get("requires_flag", ""))
 	if flag != "" and not bool(GameState.flags.get(flag, false)):
 		return false
-	if hub_level >= int(d.get("requires_level", 1)):
+	if hub_level >= HubBuilds.base_level(id):
 		return true
 	return d.has("or_played_s") and float(GameState.stats.get("time_played", 0.0)) >= float(d["or_played_s"])
 
@@ -96,7 +96,7 @@ static func block_reason(id: String, hub_level: int) -> String:
 		return TranslationServer.translate("Built.")
 	if bool(d.get("requires_bench", false)) and not Camp.bench_ok():
 		return TranslationServer.translate("Repair the workbench first.")
-	var req: int = int(d.get("requires_level", 1))
+	var req: int = HubBuilds.base_level(id)
 	if hub_level < req and not unlocked(id, hub_level):
 		return TranslationServer.translate("Requires base level %d.") % req
 	var flag: String = str(d.get("requires_flag", ""))

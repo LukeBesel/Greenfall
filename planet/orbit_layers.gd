@@ -16,12 +16,17 @@ var system_map: SystemMap
 var lumi_lod: LumiLod
 
 
+## Gives frames back between its parts: in one piece it held the loading screen for a quarter second.
 static func attach(p_so: SliceOrbit) -> OrbitLayers:
 	var l := OrbitLayers.new()
 	l.name = "OrbitLayers"
 	l.so = p_so
 	p_so.w.add_child(l)
-	l._build()
+	l.set_process(false)  # until all of it stands
+	l.set_process_unhandled_input(false)
+	await l._build()
+	l.set_process(true)
+	l.set_process_unhandled_input(true)
 	return l
 
 
@@ -73,6 +78,8 @@ func _build() -> void:
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()
 	day.update_lamp(sky.daylight)
+	BuildBudget.lap("layers sky")
+	await BuildBudget.check("layers sky")
 	# The Future Layer per cell on the near chunks.
 	future = FutureLayerSphere.new()
 	future.name = "FutureLayer"
@@ -82,6 +89,8 @@ func _build() -> void:
 	future.sky = sky
 	if DevHooks.has("orbit-future"):
 		print("[future] dev levels on %d cells" % FutureLayerSphere.dev_seed(g.cells, g.grid, g.grid.cell_at(patch.global_position), int(DevHooks.get_f("orbit-future", 10.0))))
+	BuildBudget.lap("layers future")
+	await BuildBudget.check("layers future")
 	# Survey hologram, system map, photo mode.
 	survey = GlobeView.new()
 	survey.planet = g.planet
@@ -111,8 +120,12 @@ func _build() -> void:
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)
 	w.set("globe", survey)
+	BuildBudget.lap("layers survey")
+	await BuildBudget.check("layers survey")
 	system_map = SystemMap.shared(w)  # [v5text] one map: the Homeward campaign uses this same node
 	survey.open_system = func() -> void: system_map.open_map(true)
+	BuildBudget.lap("layers system map")
+	await BuildBudget.check("layers system map")
 	var lens := LensOverlay.new()  # [orbE] the lens view's dressing (SphereCam.lens_view)
 	lens.name = "LensOverlay"
 	lens.cam = so.cam
@@ -122,24 +135,33 @@ func _build() -> void:
 	w.add_child(lens)
 	if DevHooks.has("lens"):  # as on the flat slice: start in the lens view
 		so.cam.lens_view = true
+	BuildBudget.lap("layers lens")
+	await BuildBudget.check("layers lens")
 	var photo := PhotoMode.new()
 	photo.world = w
 	w.add_child(photo)
 	w.set("photo", photo)
+	BuildBudget.lap("layers photo")
+	await BuildBudget.check("layers photo")
 	OrbitQuality.apply_world(sky, future, Settings.quality)
 	if DevHooks.has("orbit-survey"):
 		get_tree().create_timer(DevHooks.get_f("orbit-survey", 3.0)).timeout.connect(open_survey)
 	if DevHooks.has("orbit-sysmap"):
 		get_tree().create_timer(DevHooks.get_f("orbit-sysmap", 3.0)).timeout.connect(func() -> void: system_map.open_map(true))
+	BuildBudget.lap("layers quality")
+	await BuildBudget.check("layers quality")
 	# Lumi far away (Command view): one merged proxy without shadows instead of the 27-mesh rig.
 	var model: Node3D = patch.get("model") as Node3D
 	if model:
+		await LumiLod.prepare(model)
 		lumi_lod = LumiLod.new()
 		lumi_lod.name = "LumiLod"
 		add_child(lumi_lod)
 		lumi_lod.setup(model, sky.eye_fn)
 		if DevHooks.has("load-report"):
 			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
+	BuildBudget.lap("layers lumi lod")
+	await BuildBudget.check("layers lumi lod")
 	if TickRate.wanted():
 		add_child(TickRate.new())
 	if DisplayServer.get_name() != "headless":
@@ -211,7 +233,7 @@ func _journey(sm: SiteManager) -> Dictionary:
 	var card := ob.current()
 	if card.has("_survey_stop"):
 		return {"destination": card["_survey_stop"]}
-	if sm.planet_id != "verdance" or card.get("_supply_upgrade", false):
+	if not PlanetSteps.guided(sm.planet_id) or card.get("_supply_upgrade", false):
 		return {}
 	var id := str(card.get("id", ""))
 	var trip := id.begins_with("hub_fly_")
@@ -242,7 +264,7 @@ func map_names() -> Array:
 		return []
 	var pid := sm.planet_id
 	var rocket := so.sites != null and so.sites.rocket_unlocked()
-	var trip := -1 if rocket or pid != "verdance" else int(_journey(sm).get("site", -1))
+	var trip := -1 if rocket or not PlanetSteps.guided(pid) else int(_journey(sm).get("site", -1))
 	var names := []
 	for i: int in sm.sites.size():
 		var known := i == trip or hub_named(pid, i, rocket)
@@ -269,7 +291,7 @@ func map_areas() -> Array:
 		idx = range(sm.sites.size())
 	var out: Array = []
 	var here := _map_site(sm)
-	var trip := int(_journey(sm).get("site", -1)) if pid == "verdance" else -1
+	var trip := int(_journey(sm).get("site", -1)) if PlanetSteps.guided(pid) else -1
 	for i: int in idx:
 		out.append(_map_area(sm, i, plan, i == here and i != trip, i == trip))
 	return out
@@ -308,7 +330,7 @@ func map_survey() -> Dictionary:
 	# Count the same network as the rocket, keeping the six route rows.
 	# A sleeping town still needs a complete survey to earn its tick.
 	var pid := sm.planet_id
-	if pid == "verdance" and HubPlan.awake_progress(pid).y > HubPlan.main_total(pid):
+	if PlanetSteps.guided(pid) and HubPlan.awake_progress(pid).y > HubPlan.main_total(pid):
 		var sides := []
 		for entry: Dictionary in HubPlan.entries(pid):
 			var site := int(entry.site)
@@ -337,6 +359,9 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 func open_survey() -> void:
 	if survey.is_open or system_map.is_open or so.any_screen_open():
 		return
+	var late := LateDirector.of(so.w)
+	if late and late.placer and late.placer.is_open:
+		return  # Garden Mode has the screen: Tab opened the map over it, and closing the map gave Lumi his legs back under the placer
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return
 	so.set_input(false)

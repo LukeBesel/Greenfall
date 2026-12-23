@@ -186,6 +186,8 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 				out.append({"sp": sid, "hex": -1, "n": nd})
 				total += nd
 			continue
+		if not in_region(d, regs) or not time_ok(d, night):
+			continue  # suits() no hex (it asks this for each one)
 		for ctx: Dictionary in order:
 			if used >= cap:
 				break
@@ -290,7 +292,9 @@ static func _patch_size(starts: Array[int], nbrs: Callable, counted: Callable, c
 ## Hex contexts for a live district. level_of: Callable(hid) -> int (-1 when untracked).
 static func contexts(field: HexField, level_of: Callable, cells := PackedInt32Array()) -> Array:
 	if field is SphereField:  # [orbB] the globe: a hub region's cells
-		return _contexts_cells(field as SphereField, level_of, cells) if not cells.is_empty() else []  # [v6qa] none between hubs (the flat walk below read hex_axial, which the globe has not)
+		var scan := CellScan.new(field as SphereField, level_of, cells)  # [v6qa] none between hubs (the flat walk below read hex_axial, which the globe has not)
+		scan.run()
+		return scan.out
 	var out: Array = []
 	var lv := PackedInt32Array()
 	lv.resize(field.hex_count())
@@ -328,54 +332,76 @@ static func contexts(field: HexField, level_of: Callable, cells := PackedInt32Ar
 
 
 ## [orbB] contexts() over a globe region (cell ids, grid neighbours; a cell outside the region is
-## the region's edge, like a hex outside the flat field).
-static func _contexts_cells(field: SphereField, level_of: Callable, cells: PackedInt32Array) -> Array:
+## the region's edge, like a hex outside the flat field). run() reads it in one go or a slice a
+## frame: in one frame it was the largest part of a replan's hitch.
+class CellScan:
+	extends RefCounted
 	var out: Array = []
+	var field: SphereField
+	var cells: PackedInt32Array
 	var inr: Dictionary = {}
 	var lv: Dictionary = {}
-	for h: int in cells:
-		inr[h] = true
-		lv[h] = int(level_of.call(h))
-	# [wildlife] The sea (FaunaSea: cached per field; a shore counts clean like the contexts' own "clean").
-	var sea := FaunaSea.of(field)
-	var wf: Callable = field.is_water
-	var nf: Callable = field.grid.neighbors
-	var land_clean: Callable = func(c: int) -> bool: return field.is_clean(c) or field.hex_hub[c] != 0
-	var counted: Callable = func(c: int) -> bool: return not field.is_water(c) and field.hex_hub[c] == 0  # [fauna-area]
-	var cleanf: Callable = func(c: int) -> bool: return field.is_clean(c)
-	for h: int in cells:
-		var water: bool = field.is_water(h)
-		var hub: bool = field.hex_hub[h] != 0
-		var near: int = -1
-		var edge: bool = false
-		var shore: bool = false
-		var sea_shore: bool = false
-		var lake_shore: bool = false
-		for j: int in field.grid.neighbors(h):
-			if not water and field.is_water(j):  # [wildlife] (outside the region too: water is water)
-				if sea.is_sea(j, wf, nf):
-					sea_shore = true
-				else:
-					lake_shore = true
-			if not inr.has(j):
-				edge = true
-				continue
-			if field.is_water(j):
-				shore = true
-				continue
-			if field.hex_hub[j] == 0:  # [fauna-area] a base yard next door lends no level
-				near = maxi(near, int(lv[j]))
-			if int(lv[j]) < 4 and field.hex_hub[j] == 0:
-				edge = true
-		var c: Dictionary = {"area": 0.0 if water else area_share(h, nf, counted, cleanf), "hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": (shore or sea_shore) and not water,
-			"clean": field.is_clean(h) or hub, "removed": field.removed_fraction(h), "locked": field.locked.has(h),
-			"edge": edge and int(lv[h]) >= 4, "near_level": near, "sea_shore": sea_shore, "lake_shore": lake_shore}
-		if water and sea.is_sea(h, wf, nf):  # [wildlife]
-			c["sea"] = true
-			c["sea_far"] = sea.land_rings(h, wf, nf) >= FaunaSea.FAR_RINGS
-			c["sea_clean"] = bool(c["clean"]) or sea.shore_clean(h, wf, nf, land_clean)
-		out.append(c)
-	return out
+	var _i: int = 0
+
+
+	func _init(p_field: SphereField, level_of: Callable, p_cells: PackedInt32Array) -> void:
+		field = p_field
+		cells = p_cells
+		for h: int in cells:
+			inr[h] = true
+			lv[h] = int(level_of.call(h))
+
+
+	## Reads on, for at most budget_us (0: to the end). True when every cell is read.
+	func run(budget_us: int = 0) -> bool:
+		if _i >= cells.size():
+			return true
+		var t0: int = Time.get_ticks_usec()
+		var i0: int = _i
+		# [wildlife] The sea (FaunaSea: cached per field; a shore counts clean like the contexts' own "clean").
+		var sea := FaunaSea.of(field)
+		var wf: Callable = field.is_water
+		var nf: Callable = field.grid.neighbors
+		var land_clean: Callable = func(c: int) -> bool: return field.is_clean(c) or field.hex_hub[c] != 0
+		var counted: Callable = func(c: int) -> bool: return not field.is_water(c) and field.hex_hub[c] == 0  # [fauna-area]
+		var cleanf: Callable = func(c: int) -> bool: return field.is_clean(c)
+		while _i < cells.size():
+			if BuildBudget.slice_over(t0, budget_us, _i - i0):
+				return false
+			var h: int = cells[_i]
+			_i += 1
+			var water: bool = field.is_water(h)
+			var hub: bool = field.hex_hub[h] != 0
+			var near: int = -1
+			var edge: bool = false
+			var shore: bool = false
+			var sea_shore: bool = false
+			var lake_shore: bool = false
+			for j: int in field.grid.neighbors(h):
+				if not water and field.is_water(j):  # [wildlife] (outside the region too: water is water)
+					if sea.is_sea(j, wf, nf):
+						sea_shore = true
+					else:
+						lake_shore = true
+				if not inr.has(j):
+					edge = true
+					continue
+				if field.is_water(j):
+					shore = true
+					continue
+				if field.hex_hub[j] == 0:  # [fauna-area] a base yard next door lends no level
+					near = maxi(near, int(lv[j]))
+				if int(lv[j]) < 4 and field.hex_hub[j] == 0:
+					edge = true
+			var c: Dictionary = {"area": 0.0 if water else FaunaRules.area_share(h, nf, counted, cleanf), "hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": (shore or sea_shore) and not water,
+				"clean": field.is_clean(h) or hub, "removed": field.removed_fraction(h), "locked": field.locked.has(h),
+				"edge": edge and int(lv[h]) >= 4, "near_level": near, "sea_shore": sea_shore, "lake_shore": lake_shore}
+			if water and sea.is_sea(h, wf, nf):  # [wildlife]
+				c["sea"] = true
+				c["sea_far"] = sea.land_rings(h, wf, nf) >= FaunaSea.FAR_RINGS
+				c["sea_clean"] = bool(c["clean"]) or sea.shore_clean(h, wf, nf, land_clean)
+			out.append(c)
+		return true
 
 
 ## A point an animal may stand on: inside the field, no junk piece within r, not a building
