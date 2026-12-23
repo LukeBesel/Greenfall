@@ -289,7 +289,7 @@ func _catch_up() -> void:
 
 func _after_intro(intro: Intro) -> void:
 	if intro.brief_spoken >= brief_lines.size():
-		_reveal()
+		_brief_over()
 	else:
 		_brief_after(1.2, intro.brief_spoken)
 
@@ -300,30 +300,39 @@ func _brief_after(delay: float, heard := 0) -> void:
 	get_tree().create_timer(delay).timeout.connect(_play_brief.bind(heard))
 
 
+var _brief_last := ""  # the line that ends her plan (_on_brief_line)
+
+
 ## WREN's plan, then the card. The card shows when her last line starts (or after a while).
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
-	GameState.flags["onboard_brief"] = true
 	var w: Wren = _wren()
 	if w == null or heard >= brief_lines.size() or w.awake():
-		_reveal()
+		_brief_over()
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	_brief_last = tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
-	var on_line := func(text: String, _st: int) -> void:
-		if text == last:
-			_reveal()
-	w.line_started.connect(on_line)
-	changed.connect(func(_s: int) -> void:
-		if w.line_started.is_connected(on_line):
-			w.line_started.disconnect(on_line), CONNECT_ONE_SHOT)
+	w.line_started.connect(_on_brief_line)
 	for i: int in range(heard, brief_lines.size()):
-		w.speak(last if i == brief_lines.size() - 1 else tr(str(brief_lines[i])), 0, true)
+		w.speak(_brief_last if i == brief_lines.size() - 1 else tr(str(brief_lines[i])), 0, true)
 	get_tree().create_timer(30.0).timeout.connect(_reveal)
+
+
+func _on_brief_line(text: String, _st: int) -> void:
+	if text == _brief_last:
+		_wren().line_started.disconnect(_on_brief_line)
+		_brief_over()
+
+
+## Her plan has been said. The save learns it here and not when the lines are queued: they wait
+## behind any open screen, and a game closed before their turn came back without them for good.
+func _brief_over() -> void:
+	GameState.flags["onboard_brief"] = true
+	_reveal()
 
 
 ## The player asks for the goals (Juno's Goals page) while WREN is still explaining: the card comes now.
