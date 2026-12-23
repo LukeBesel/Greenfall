@@ -100,6 +100,8 @@ func _setup() -> void:
 		(load("res://tools/explore.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
 		(load("res://tools/save_storm.gd") as GDScript).call("run_dev", so)
+	if DevHooks.has("save-anywhere"):  # dev: a save at any moment gives everything back (tools/save_anywhere/)
+		(load("res://tools/save_anywhere/save_anywhere.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
 		(load("res://tools/walk_pad.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
