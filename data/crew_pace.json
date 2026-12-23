@@ -44,16 +44,16 @@
       ]
     },
     "anvil": {
-      "_doc": "No planet comes after Anvil, so the crews speed up once its story's last cleaning mark (anvil_count, 20%) is reached.",
+      "_doc": "No planet comes after Anvil, so the crews speed up once its story's last cleaning mark (anvil_count, 20%) is reached. Measured with 0.25 and 0.35 there: 0.8 points a minute, 100% near minute 315 instead of 560.",
       "way": [
         {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
         {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
         {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06},
         {"at": 0.2, "pace": 1, "unseen": 0.05, "away": 0.06},
-        {"at": 0.21, "pace": 1, "unseen": 0.25, "away": 0.35}
+        {"at": 0.21, "pace": 1, "unseen": 0.11, "away": 0.15}
       ],
       "after": [
-        {"at": 0, "pace": 1, "unseen": 0.25, "away": 0.35}
+        {"at": 0, "pace": 1, "unseen": 0.11, "away": 0.15}
       ]
     }
   }
