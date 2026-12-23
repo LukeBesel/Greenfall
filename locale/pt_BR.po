@@ -317,23 +317,23 @@ msgstr "Base melhorada: %s. Novo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Purificador de Ar construído. Agora o céu limpa mais rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BALANÇA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "POSTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  CONTÊINER GRANDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "POSTO %d  ·  ONLINE"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -855,23 +855,23 @@ msgstr "%s   carregar a caixa"
 msgid "%s   load the plant"
 msgstr "%s   carregar a planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   rolar a pedra para o lado"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   abrir o portão"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   pôr a caixa de volta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   plantar aqui"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregue."
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Uma semente velha e seca, ainda lacrada na casca. O lixo esconde algumas dessas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas florindo dão mais."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regador vazio. Reabasteça na base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -2198,15 +2198,15 @@ msgstr "Nenhum robô livre consegue chegar lá. Tente um quarteirão mais próxi
 msgid "Robots heading there or working: %d"
 msgstr "Robôs a caminho ou trabalhando lá: %d"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2466
 msgid "%s is free! Back to work."
 msgstr "%s está livre! De volta ao trabalho."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s ficou preso na areia! Abra o mapa de Juno e vá até Ajuda."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s ficou preso na lama! Abra o mapa de Juno e vá até Ajuda."
 
@@ -4312,27 +4312,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
