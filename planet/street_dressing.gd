@@ -1812,9 +1812,12 @@ func _build_weeds() -> void:
 	var ids: Array[String] = ["grass_medium_01", "weed_plant_02", "dandelion_01", "celandine_01", "flower_gazania"]
 	var add: Callable = func(p: Vector3, scl: float) -> void:
 		var id: String = ids[_rng.randi() % ids.size()] if _rng.randf() < 0.55 else ids[_rng.randi() % 2]
+		var xf := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p)
+		if kit_yard:  # a globe base's thick slabs lie over this square: only leaf tips stuck out of them
+			return
 		if not _weeds.has(id):
 			_weeds[id] = []
-		(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p))
+		(_weeds[id] as Array).append(xf)
 	for pts: PackedVector2Array in _cracks:
 		for s: int in pts.size():
 			if _rng.randf() < 0.45:
