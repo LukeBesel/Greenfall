@@ -2202,12 +2202,12 @@ msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
 #: robots/sphere/sphere_crew.gd:2471
-msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
-msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
+msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
+msgstr "%sが砂にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。"
 
 #: robots/sphere/sphere_crew.gd:2471
-msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
-msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
+msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
+msgstr "%sが泥にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。"
 
 #: robots/sphere/sphere_fleet.gd:119
 msgid "Your Parts Finder is already on duty."
@@ -5011,8 +5011,8 @@ msgid "Press %s and choose Scan. I'll light up the last scraps. My upgrades are 
 msgstr "%sを押してスキャンを選ぶと、残ったゴミを照らすよ。僕の強化もそこだよ。"
 
 #: systems/glim/glim_guide.gd:164
-msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
-msgstr "%sで僕のマップを開いてね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。"
+msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
+msgstr "%sで「ロボット」を選んでね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。"
 
 #: systems/glim/glim_guide.gd:183
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
@@ -25222,6 +25222,15 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
+#~ msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
+
+#~ msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
+#~ msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
+
+#~ msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
+#~ msgstr "%sで僕のマップを開いてね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。"
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Verdanceの珍品29個をすべて見つける。"

@@ -2211,12 +2211,12 @@ msgid "%s is free! Back to work."
 msgstr "%s est libre ! Au travail."
 
 #: robots/sphere/sphere_crew.gd:2471
-msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
-msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère Aide."
+msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
+msgstr "%s est coincé dans le sable ! Appuie sur {open_juno}, choisis Robots et va au repère Aide."
 
 #: robots/sphere/sphere_crew.gd:2471
-msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
-msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
+msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
+msgstr "%s est coincé dans la boue ! Appuie sur {open_juno}, choisis Robots et va au repère Aide."
 
 #: robots/sphere/sphere_fleet.gd:119
 msgid "Your Parts Finder is already on duty."
@@ -5034,8 +5034,8 @@ msgid "Press %s and choose Scan. I'll light up the last scraps. My upgrades are 
 msgstr "Appuie sur %s et choisis Scan : j'éclairerai les derniers déchets. Mes améliorations y sont aussi."
 
 #: systems/glim/glim_guide.gd:164
-msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
-msgstr "Appuie sur %s pour voir ma carte. Choisis un hexagone sale pour que Scoopie commence par là."
+msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
+msgstr "Appuie sur %s et choisis Robots. Choisis un hexagone sale pour que Scoopie commence par là."
 
 #: systems/glim/glim_guide.gd:183
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
@@ -25251,6 +25251,15 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
+#~ msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère Aide."
+
+#~ msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
+#~ msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
+
+#~ msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
+#~ msgstr "Appuie sur %s pour voir ma carte. Choisis un hexagone sale pour que Scoopie commence par là."
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Trouve les 29 curiosités de Verdance."

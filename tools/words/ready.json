@@ -8550,5 +8550,29 @@
   "ja": "遠くまで見えるレンズをそなえた小さな天文台。訪れたほかの星をながめて、そこで働く仲間のようすを見られる。",
   "pt_BR": "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá.",
   "zh_CN": "一座带远程镜片的小天文台。可以眺望你去过的其他星球，看你的队伍在那里工作。"
+ },
+ "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first.": {
+  "de": "Drücke %s und wähle „Roboter“. Wähle ein schmutziges Hexfeld, damit Scoopie dort anfängt.",
+  "es": "Pulsa %s y elige Robots. Elige un hexágono sucio para que Scoopie empiece ahí.",
+  "fr": "Appuie sur %s et choisis Robots. Choisis un hexagone sale pour que Scoopie commence par là.",
+  "ja": "%sで「ロボット」を選んでね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。",
+  "pt_BR": "Aperte %s e escolha Robôs. Escolha um hexágono sujo para o Scoopie começar por lá.",
+  "zh_CN": "按%s，选择“机器人”。选一个脏的六角格，让 Scoopie 先去那里。"
+ },
+ "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.": {
+  "de": "%s steckt im Sand fest! Drücke {open_juno}, wähle „Roboter“ und geh zu „Hilfe“.",
+  "es": "¡%s se atascó en la arena! Pulsa {open_juno}, elige Robots y ve a Ayuda.",
+  "fr": "%s est coincé dans le sable ! Appuie sur {open_juno}, choisis Robots et va au repère Aide.",
+  "ja": "%sが砂にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。",
+  "pt_BR": "%s ficou preso na areia! Aperte {open_juno}, escolha Robôs e vá até Ajuda.",
+  "zh_CN": "%s陷进沙里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
+ },
+ "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.": {
+  "de": "%s steckt im Schlamm fest! Drücke {open_juno}, wähle „Roboter“ und geh zu „Hilfe“.",
+  "es": "¡%s se atascó en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda.",
+  "fr": "%s est coincé dans la boue ! Appuie sur {open_juno}, choisis Robots et va au repère Aide.",
+  "ja": "%sが泥にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。",
+  "pt_BR": "%s ficou preso na lama! Aperte {open_juno}, escolha Robôs e vá até Ajuda.",
+  "zh_CN": "%s陷进泥里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
  }
 }

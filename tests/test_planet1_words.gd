@@ -55,3 +55,8 @@ func test_sled_pets_telescope_and_juno_are_translated() -> void:
 		for w: String in words:
 			assert_ne(str(t.get_message(w)), "", "%s: %s" % [lang, w])
 	assert_false("hub" in words[1], "the game calls them bases")
+
+
+func test_the_robots_page_is_not_called_a_second_map() -> void:
+	for key: String in _known:
+		assert_false("my map" in key or "Juno’s map" in key or "Juno's map" in key, key)
