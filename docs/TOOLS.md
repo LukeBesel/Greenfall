@@ -100,6 +100,8 @@ Run `tools/check_planet_one.sh` after importing. Use the station and homecoming 
 
 `tools/pipe_watch.gd` says for every frame over 1 s whether it built graphics pipelines (first-time shader work). How to add it to a test copy is at its top.
 
+`tools/gpu_scene_stress.gd` works the lamp and decal loops of the Forward+ renderer hard, to make the graphics hang of the 2019 MacBooks come sooner. It needs no game; how to start it is at its top.
+
 ## Graphics chip probe
 
 `tools/gpu_lamp_probe.gd` counts wrong answers from the graphics chip in the steps of Godot's Forward+ lamp code that can hang AMD RDNA1 chips. It needs no game; how to run it is at its top. `--selftest` must end in WRONG. CLEAN only means that none was seen in that time. INVALID means that nothing was drawn, so nothing was tested.
