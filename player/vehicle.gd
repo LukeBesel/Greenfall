@@ -321,13 +321,14 @@ func _under(p: Vector3, with_trash: bool = false) -> Vector3:
 		return p - u * RIDE_LIFT
 	var gnd: Vector3 = p - u * lumi.sphere.altitude(p)
 	var skip: Array[RID] = [lumi.get_rid()]
+	var junk: Node = lumi._junk_node() if lumi.world else null  # its wrecks (a stove, a tank) are on PROP only
 	for i: int in 8:
 		var hit := lumi.get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(p, gnd, lumi.sphere_motor.ray_mask, skip))
 		if hit.is_empty():
 			break
 		var on := hit["collider"] as CollisionObject3D
-		if with_trash or on == null or on.collision_layer & PhysLayers.MOUND == 0:
+		if with_trash or on == null or on.collision_layer & PhysLayers.MOUND == 0 and not (junk and junk.is_ancestor_of(on)):
 			return hit["position"]
 		skip.append(hit["rid"])
 	return gnd
