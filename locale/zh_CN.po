@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
-#: art/vfx.gd:508
+#: art/vfx.gd:571
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -351,7 +351,7 @@ msgstr "先清理它周围的垃圾（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:260 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:276 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%s或零件不足。"
@@ -360,7 +360,7 @@ msgstr "%s或零件不足。"
 msgid "Repair it first."
 msgstr "请先修复。"
 
-#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:721
+#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:726
 #: ui/bench_tiers.gd:100
 msgid "Fully upgraded."
 msgstr "已满级。"
@@ -441,7 +441,7 @@ msgstr "空格 / Esc  跳过"
 msgid "Top tier"
 msgstr "最高阶"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:363 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "建造火箭"
 
@@ -449,7 +449,7 @@ msgstr "建造火箭"
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:880
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:884
 msgid "Not enough %s or parts"
 msgstr "%s或零件不足"
 
@@ -549,31 +549,31 @@ msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在没有散落的垃圾了。按 [%s] 压一个捆包，再把它放到磅秤上。"
 
-#: fauna/fauna.gd:2517
+#: fauna/fauna.gd:2520
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:2518
+#: fauna/fauna.gd:2521
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:2576
+#: fauna/fauna.gd:2579
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:2624
+#: fauna/fauna.gd:2627
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:2680
+#: fauna/fauna.gd:2683
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:3090 ui/subtitles.gd:858
+#: fauna/fauna.gd:3093 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3179
+#: fauna/fauna.gd:3182
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
@@ -713,13 +713,13 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
+#: planet/orbit_layers.gd:318 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
 #: robots/sphere/command_overlay.gd:301 story/treasures.gd:220 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:358
+#: planet/orbit_layers.gd:360
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
@@ -759,7 +759,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4348
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4353
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -805,7 +805,7 @@ msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:415
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
-msgstr "%s已经干净了，那里的机器人会前往%s。从现在起，完成工作的队伍会去还有垃圾的地方。"
+msgstr "%s已经干净，那里的机器人会前往%s。从现在起，完工的队伍会去还有垃圾的地方。"
 
 #: planet/orbit/orbit_crews.gd:267
 msgid "Since your last visit to %s"
@@ -883,17 +883,987 @@ msgstr "听到了吗，Lumi？这就是湖的声音。"
 msgid "And look up. The sky came out to listen."
 msgstr "再抬头看看。天空也出来听了。"
 
+#: planet/planets/tidewell/crane_play.gd:213
+msgid "pick up the lens"
+msgstr "捡起透镜"
+
+#: planet/planets/tidewell/crane_play.gd:218
+msgid "put the lens in"
+msgstr "装上透镜"
+
+#: planet/planets/tidewell/crane_play.gd:322
+msgid "take the crane's lever"
+msgstr "握住起重机的操纵杆"
+
+#: planet/planets/tidewell/crane_play.gd:326
+msgid "set it down"
+msgstr "放下"
+
+#: planet/planets/tidewell/crane_play.gd:329
+msgid "let go of the lever"
+msgstr "松开操纵杆"
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "hook it"
+msgstr "挂上吊钩"
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "That one goes on later."
+msgstr "那一块要晚点再装。"
+
+#: planet/planets/tidewell/grove_run.gd:330
+msgid "%s   plant the mangrove"
+msgstr "%s   种下红树"
+
+#: planet/planets/tidewell/grove_run.gd:449
+msgid "%s   load the young mangroves"
+msgstr "%s   装上红树苗"
+
+#: planet/planets/tidewell/grove_run.gd:450
+msgid "%s   hang up Mr. Haddow's hat"
+msgstr "%s   挂上哈多先生的帽子"
+
+#: planet/planets/tidewell/grove_run.gd:461
+msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
+msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "%s   set the deck chair up"
+msgstr "%s   支起躺椅"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "Pinned to the deck chair"
+msgstr "别在躺椅上的字条"
+
+#: planet/planets/tidewell/grove_words.gd:15
+msgid ""
+"To whom it may concern,\n"
+"\n"
+"I have moved out here because of the noise. The gulls do not come this far. It is perfectly quiet.\n"
+"\n"
+"I shall stay for good.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"敬启者：\n"
+"\n"
+"因噪音之故，本人已迁居此地。海鸥飞不到这么远。这里十分安静。\n"
+"\n"
+"本人将长住于此。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "%s   立起牌子"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "On the back of the sign"
+msgstr "牌子背面"
+
+#: planet/planets/tidewell/grove_words.gd:18
+msgid ""
+"Notice.\n"
+"\n"
+"The gulls have found me. I counted two on Monday and nineteen on Tuesday. I did not give them my lunch. They took it.\n"
+"\n"
+"I am moving to the next islet. This sign stays here to tell them off.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"告示\n"
+"\n"
+"海鸥找到我了。星期一我数到两只，星期二十九只。我没有把午饭给它们。是它们抢走的。\n"
+"\n"
+"我将搬往下一座小岛。此牌留在这里训斥它们。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "%s   light the stove"
+msgstr "%s   点燃炉子"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "Inside the kettle"
+msgstr "水壶里"
+
+#: planet/planets/tidewell/grove_words.gd:21
+msgid ""
+"Day nine without neighbours.\n"
+"\n"
+"It rained. The stove works. I said good morning to the kettle and caught myself waiting for an answer.\n"
+"\n"
+"It is very quiet.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"没有邻居的第九天。\n"
+"\n"
+"下雨了。炉子能用。我对水壶说了声早安，然后发现自己竟在等它回答。\n"
+"\n"
+"非常安静。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "%s   cut the net away"
+msgstr "%s   割开渔网"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "On the net post"
+msgstr "网桩上的字条"
+
+#: planet/planets/tidewell/grove_words.gd:24
+msgid ""
+"A turtle comes ashore here every spring. She makes no noise at all, and she is still the best company I have had this year.\n"
+"\n"
+"I mend my net so that it never catches her. If it has torn loose again, please cut it away. She knows the way from there.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"每年春天，都有一只海龟在这里上岸。她一点声音也没有，却是我今年最好的伴。\n"
+"\n"
+"我一直补着渔网，免得缠住她。如果网又松脱了，请把它割开。剩下的路她认得。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "%s   pick up the hat"
+msgstr "%s   捡起帽子"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "Under the hat"
+msgstr "帽子下面"
+
+#: planet/planets/tidewell/grove_words.gd:27
+msgid ""
+"I give up.\n"
+"\n"
+"A gull has nested in my hat. Three eggs. For a week I have been walking on tiptoe so as not to wake them.\n"
+"\n"
+"I am going home to plant trees along the quay. Gulls need somewhere to sit. They will be noisy. I believe I have missed it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"我认输。\n"
+"\n"
+"一只海鸥在我的帽子里筑了巢。三个蛋。这一周我走路都轻手轻脚，生怕吵醒它们。\n"
+"\n"
+"我要回家，沿着码头种树。海鸥总得有地方落脚。它们会很吵。我想，我是怀念那声音了。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:33
+msgid "The first mangroves are in. Their roots will hold this shore together."
+msgstr "第一批红树种下了。它们的根会护住这片岸。"
+
+#: planet/planets/tidewell/grove_words.gd:34
+msgid "Two islets planted. The sign says NO GULLS. A gull is sitting on it."
+msgstr "两座小岛种好了。牌子上写着“海鸥禁入”。上面正蹲着一只海鸥。"
+
+#: planet/planets/tidewell/grove_words.gd:35
+msgid "Three islets planted. The kettle is singing again."
+msgstr "三座小岛种好了。水壶又唱起歌来了。"
+
+#: planet/planets/tidewell/grove_words.gd:36
+msgid "Four islets planted. The turtle is back in the water."
+msgstr "四座小岛种好了。海龟回到水里了。"
+
+#: planet/planets/tidewell/grove_words.gd:37
+msgid "All five islets are planted. The roots keep them clean from now on."
+msgstr "五座小岛都种好了。从现在起，树根会让它们保持干净。"
+
 #: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "%s   回应港口的无线电"
+
+#: planet/planets/tidewell/lost_chart.gd:293
+msgid "Very close. The crossing is a pencil's width away."
+msgstr "很近了。交点只差一支铅笔的宽度。"
+
+#: planet/planets/tidewell/lost_chart.gd:295
+msgid "Not here. Follow the lines to the spot where all three meet."
+msgstr "不是这里。顺着线找到三条线相交的地方。"
+
+#: planet/planets/tidewell/lost_chart.gd:297
+msgid "Only fish out here. The three lines meet somewhere else."
+msgstr "这里只有鱼。三条线在别的地方相交。"
+
+#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:127
+msgid "{interact}  skip"
+msgstr "{interact}  跳过"
+
+#: planet/planets/tidewell/lost_chart.gd:330
+msgid "{@move}[k]  or mouse[/k]   move the dividers        {interact}   mark the spot        {ui_cancel}   later"
+msgstr "{@move}[k]  或鼠标[/k]   移动圆规        {interact}   标记位置        {ui_cancel}   以后再说"
+
+#: planet/planets/tidewell/lost_chart.gd:340 ui/document_view.gd:47
+msgid "{interact}  [k]/ Esc  [/k]close"
+msgstr "{interact}  [k]/ Esc  [/k]关闭"
+
+#: planet/planets/tidewell/lost_chart.gd:602
+msgid "Marigold?"
+msgstr "金盏花号？"
+
+#: planet/planets/tidewell/lost_chart.gd:705
+msgid "BEARINGS TAKEN"
+msgstr "已测方位"
+
+#: planet/planets/tidewell/lost_chart.gd:727
+msgid "The islands of Tidewell"
+msgstr "Tidewell群岛"
+
+#: planet/planets/tidewell/lost_chart.gd:738
+msgid "Depths in metres"
+msgstr "水深（米）"
+
+#: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
+msgid "N"
+msgstr "北"
+
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
+#: story/objectives.gd:4491 story/waypoint_badge.gd:121
+msgid "%d m"
+msgstr "%d 米"
+
+#: planet/planets/tidewell/lost_dive.gd:443
+msgid "It has caught. Haul away."
+msgstr "钩住了。拉吧。"
+
+#: planet/planets/tidewell/lost_dive.gd:443 planet/planets/tidewell/lost_dive.gd:445 planet/planets/tidewell/lost_dive.gd:452
+msgid "{interact}  hold to haul     {ui_cancel}  leave"
+msgstr "{interact}  按住往上拉     {ui_cancel}  离开"
+
+#: planet/planets/tidewell/lost_dive.gd:445
+msgid "It has caught. Haul while the swell lifts the boat, rest while it drops."
+msgstr "钩住了。浪把船托起来时就拉，船落下去时就歇一歇。"
+
+#: planet/planets/tidewell/lost_dive.gd:452
+msgid "The sea has gone calm. Just haul."
+msgstr "海面平静下来了。只管拉吧。"
+
+#: planet/planets/tidewell/lost_dive.gd:497
+msgid "Everything is up. She can rest now."
+msgstr "东西都捞上来了。它现在可以休息了。"
+
+#: planet/planets/tidewell/lost_dive.gd:505
+msgid "{@move}  move the hook     {interact}  hold to lower     {ui_cancel}  leave"
+msgstr "{@move}  移动吊钩     {interact}  按住放下     {ui_cancel}  离开"
+
+#: planet/planets/tidewell/lost_dive.gd:507
+msgid "Hook the old net and pull it clear."
+msgstr "钩住旧渔网，把它拉开。"
+
+#: planet/planets/tidewell/lost_dive.gd:508
+msgid "There is her bell. Hook it and bring it up."
+msgstr "那是它的钟。钩住它，拉上来。"
+
+#: planet/planets/tidewell/lost_dive.gd:509
+msgid "The bell's rope pulled the hatch open. Down there: the purser's tin box."
+msgstr "钟绳把舱口拉开了。下面是事务长的铁皮盒。"
+
+#: planet/planets/tidewell/lost_dive.gd:510
+msgid "Nothing left to fetch. She can rest now."
+msgstr "没有要捞的东西了。它现在可以休息了。"
+
+#: planet/planets/tidewell/lost_dive.gd:575
+msgid "Calm: haul"
+msgstr "平静：拉"
+
+#: planet/planets/tidewell/lost_dive.gd:575
+msgid "Lifting: haul"
+msgstr "上升：拉"
+
+#: planet/planets/tidewell/lost_dive.gd:575
+msgid "Dropping: rest"
+msgstr "下降：歇"
+
+#: planet/planets/tidewell/lost_props.gd:313
+msgid "FERRY"
+msgstr "渡船"
+
+#: planet/planets/tidewell/lost_run.gd:465
+msgid "%s   read the ferry's log"
+msgstr "%s   读渡船日志"
+
+#: planet/planets/tidewell/lost_run.gd:466
+msgid "%s   hang up the Marigold's bell"
+msgstr "%s   挂上金盏花号的钟"
+
+#: planet/planets/tidewell/lost_run.gd:480
+msgid "The Marigold's bell hangs at the dock again. Everyone on her list got home."
+msgstr "金盏花号的钟又挂在渡口了。名单上的每个人都平安到家了。"
+
+#: planet/planets/tidewell/lost_run.gd:532
+msgid "%s   look through the spyglass"
+msgstr "%s   用望远镜看"
+
+#: planet/planets/tidewell/lost_run.gd:533
+msgid "%s   spread out the sea chart"
+msgstr "%s   摊开海图"
+
+#: planet/planets/tidewell/lost_run.gd:692
+msgid "Sail into the ring."
+msgstr "把船开进圈里。"
+
+#: planet/planets/tidewell/lost_run.gd:694
+msgid "Stop to lower the line."
+msgstr "停下来再放绳。"
+
+#: planet/planets/tidewell/lost_run.gd:697
+msgid "Lower the line here."
+msgstr "在这里放绳。"
+
+#: planet/planets/tidewell/lost_run.gd:697
+msgid "Try another place."
+msgstr "换个地方试试。"
+
+#: planet/planets/tidewell/lost_run.gd:699
+msgid "Shallower. Getting closer."
+msgstr "变浅了。越来越近。"
+
+#: planet/planets/tidewell/lost_run.gd:699
+msgid "Deeper. Wrong way."
+msgstr "变深了。方向不对。"
+
+#: planet/planets/tidewell/lost_run.gd:699
+msgid "As deep as the last one."
+msgstr "和上次一样深。"
+
+#: planet/planets/tidewell/lost_run.gd:721
+msgid "%s   lower the sounding line"
+msgstr "%s   放下测深绳"
+
+#: planet/planets/tidewell/lost_run.gd:723
+msgid "%s   look down through the water glass"
+msgstr "%s   用观水镜往下看"
+
+#: planet/planets/tidewell/lost_run.gd:797
+msgid "%d m, and a knock on wood. That is her deck."
+msgstr "%d 米，碰到了木头。那是它的甲板。"
+
+#: planet/planets/tidewell/lost_run.gd:799
+msgid "%d m. On the lead: %s"
+msgstr "%d 米。铅锤上沾着：%s"
+
+#: planet/planets/tidewell/lost_run.gd:801
+msgid "A shoal of fish stands still over one spot. The marker shows it."
+msgstr "有一群鱼停在一个地方不动。标记指着那里。"
+
+#: planet/planets/tidewell/lost_scope.gd:285
+msgid "From the lookout's log"
+msgstr "摘自守望台日志"
+
+#: planet/planets/tidewell/lost_scope.gd:313
+msgid "[k]{@look} {@move}[/k][p]{@look}[/p]  turn"
+msgstr "[k]{@look} {@move}[/k][p]{@look}[/p]  转动"
+
+#: planet/planets/tidewell/lost_scope.gd:313
+msgid "{interact}  take the bearing"
+msgstr "{interact}  测方位"
+
+#: planet/planets/tidewell/lost_scope.gd:314
+msgid "[k]{pause}[/k][p]{ui_cancel}[/p]  step back"
+msgstr "[k]{pause}[/k][p]{ui_cancel}[/p]  离开"
+
+#: planet/planets/tidewell/lost_scope.gd:421
+msgid "one finger"
+msgstr "一指宽"
+
+#: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
+msgid "E"
+msgstr "东"
+
+#: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
+msgid "S"
+msgstr "南"
+
+#: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
+msgid "W"
+msgstr "西"
+
+#: planet/planets/tidewell/lost_scope.gd:566
+msgid "The hair line isn't on what the note describes yet."
+msgstr "细线还没对准纸条上写的东西。"
+
+#: planet/planets/tidewell/lost_scope.gd:668
+msgid "Try a little further to the right."
+msgstr "再往右一点试试。"
+
+#: planet/planets/tidewell/lost_scope.gd:668
+msgid "Try a little further to the left."
+msgstr "再往左一点试试。"
+
+#: planet/planets/tidewell/lost_scope.gd:680
+msgid "Bearing %d°"
+msgstr "方位 %d°"
+
+#: planet/planets/tidewell/lost_words.gd:12
+msgid "The ferry's log, last page"
+msgstr "渡船日志，最后一页"
+
+#: planet/planets/tidewell/lost_words.gd:13
+msgid ""
+"Saturday.\n"
+"\n"
+"The Marigold cast off last night with everyone aboard, out to the big ship. At seven the fog came down. The big ship blew its horn until morning. The Marigold never came alongside.\n"
+"\n"
+"Three lookouts saw her lamp, once each. They wrote down what it stood behind. I have to leave at noon, so I can't go and ask them.\n"
+"\n"
+"Whoever reads this: take my spyglass and a boat. Three bearings, and where they cross, look for her.\n"
+"\n"
+"Fenna, harbour master"
+msgstr ""
+"星期六。\n"
+"\n"
+"金盏花号昨晚载着所有人出发，开往大船。七点钟起了雾。大船的汽笛一直响到早上。金盏花号始终没有靠过来。\n"
+"\n"
+"三座守望台各看见过一次它的灯。他们记下了灯在什么东西后面。我中午就得走，没法去问他们了。\n"
+"\n"
+"读到这一页的人：带上我的望远镜，找一条船。测三个方位，在它们相交的地方找它。\n"
+"\n"
+"港务长 芬娜"
+
+#: planet/planets/tidewell/lost_words.gd:18
+msgid "Red Cape"
+msgstr "红角"
+
+#: planet/planets/tidewell/lost_words.gd:18
+msgid "Long Neck"
+msgstr "长颈角"
+
+#: planet/planets/tidewell/lost_words.gd:18
+msgid "Gull Head"
+msgstr "鸥头角"
+
+#: planet/planets/tidewell/lost_words.gd:23
+msgid "Fog like porridge. Saw her lamp once, right behind the red and white pole with the ball on top. Not the plain red one. Jonna"
+msgstr "雾浓得像粥。看见它的灯一次，就在顶上有圆球的红白杆正后面。不是那根全红的。约娜"
+
+#: planet/planets/tidewell/lost_words.gd:24
+msgid "One light, low on the water, exactly halfway between the two white posts. Then the fog shut the door. Old Marten"
+msgstr "一盏灯，贴着水面，正好在两根白柱子中间。然后雾就把门关上了。老马登"
+
+#: planet/planets/tidewell/lost_words.gd:25
+msgid "Two fingers to the left of the leaning mast. We both measured. We have the same fingers. Ada and Wim"
+msgstr "斜桅杆往左两指宽。我们俩都量过。我们的手指一样粗。阿达和维姆"
+
+#: planet/planets/tidewell/lost_words.gd:32
+msgid "Grey sand, and nothing else."
+msgstr "灰色的沙子，别的什么也没有。"
+
+#: planet/planets/tidewell/lost_words.gd:34
+msgid "Sand with a little coal dust in it."
+msgstr "沙子里混着一点煤灰。"
+
+#: planet/planets/tidewell/lost_words.gd:36
+msgid "A flake of dark green paint."
+msgstr "一小片深绿色的漆。"
+
+#: planet/planets/tidewell/lost_words.gd:37
+msgid "A curl of varnished wood. She's right here somewhere."
+msgstr "一小卷上过清漆的木屑。它就在这附近。"
+
+#: planet/planets/tidewell/lost_words.gd:41
+msgid "The purser's list"
+msgstr "事务长的名单"
+
+#: planet/planets/tidewell/lost_words.gd:42
+msgid ""
+"The Marigold, last crossing. 412 people, three dogs, one gull (no ticket).\n"
+"\n"
+"Touched the bank at half past eight. Nobody ran. Ruth sat at the light and called on channel 9 all night, and every boat on this sea came out to us, with lamps, in that fog.\n"
+"\n"
+"Pim: Coral Reach boat, front seat.\n"
+"Pim's grandad: same boat, under protest.\n"
+"The gull: went by itself.\n"
+"Ruth: staying at the light. Olga will fetch her.\n"
+"\n"
+"All off. Counted twice. They took us straight to the big ship. Let the old girl have her rest."
+msgstr ""
+"金盏花号，最后一次航行。412 人，三条狗，一只海鸥（没买票）。\n"
+"\n"
+"八点半搁浅在沙洲上。没有人乱跑。露丝守在灯塔，整夜在 9 频道呼叫。这片海上的每一条船都提着灯，在那样的大雾里赶来接我们。\n"
+"\n"
+"Pim：珊瑚水道的船，最前排。\n"
+"Pim 的爷爷：同一条船，嘴里一直抗议。\n"
+"海鸥：自己飞走了。\n"
+"露丝：留在灯塔。奥尔加会去接她。\n"
+"\n"
+"全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
+
+#: planet/planets/tidewell/mail_run.gd:338
+msgid "%s   step off"
+msgstr "%s   下船"
+
+#: planet/planets/tidewell/mail_run.gd:339
+msgid "%s   get the mail boat going"
+msgstr "%s   启动邮船"
+
+#: planet/planets/tidewell/mail_run.gd:339
+msgid "%s   take the wheel"
+msgstr "%s   掌舵"
+
+#: planet/planets/tidewell/mail_run.gd:425
+msgid "%s   haul the sack aboard"
+msgstr "%s   把邮袋拉上船"
+
+#: planet/planets/tidewell/mail_run.gd:430
+msgid "%s   right the bell buoy"
+msgstr "%s   扶正钟浮标"
+
+#: planet/planets/tidewell/mail_run.gd:441
+msgid "%s   open the letter box"
+msgstr "%s   打开信箱"
+
+#: planet/planets/tidewell/mail_run.gd:441
+msgid "%s   post the letter"
+msgstr "%s   投进信件"
+
+#: planet/planets/tidewell/mail_run.gd:510
+msgid "A postcard: %s"
+msgstr "一张明信片：%s"
+
+#: planet/planets/tidewell/mail_words.gd:12
+msgid "To Coral Reach"
+msgstr "致珊瑚水道"
+
+#: planet/planets/tidewell/mail_words.gd:12
+msgid ""
+"Dear Ines,\n"
+"\n"
+"you asked if the reef will miss us. I think it will hardly notice. It was here before the first boat and it is in no hurry.\n"
+"\n"
+"Leave your diving mask on the hook. Someone will need it one day, and they will wonder who kept it so clean.\n"
+"\n"
+"Your neighbour across the water,\n"
+"Bram"
+msgstr ""
+"亲爱的伊内丝：\n"
+"\n"
+"你问珊瑚礁会不会想念我们。我想它几乎不会察觉。第一艘船来之前它就在这里了，它一点也不着急。\n"
+"\n"
+"把你的潜水面镜留在挂钩上吧。总有一天会有人用到它，还会好奇是谁把它保养得这么干净。\n"
+"\n"
+"你隔海的邻居\n"
+"布拉姆"
+
+#: planet/planets/tidewell/mail_words.gd:13
+msgid "To North Quay"
+msgstr "致北码头"
+
+#: planet/planets/tidewell/mail_words.gd:13
+msgid ""
+"Dear Mr. Haddow,\n"
+"\n"
+"your complaint about the noise has reached us. We have spoken to the seagulls. They have a complaint about you.\n"
+"\n"
+"We suggest you share your lunch. It worked for the rest of us.\n"
+"\n"
+"The harbour office"
+msgstr ""
+"尊敬的哈多先生：\n"
+"\n"
+"您关于噪音的投诉我们已经收到。我们和海鸥谈过了。它们也要投诉您。\n"
+"\n"
+"我们建议您把午饭分给它们一点。我们其他人都是这么解决的。\n"
+"\n"
+"港口办公室"
+
+#: planet/planets/tidewell/mail_words.gd:14
+msgid "To the Old Ferry Dock"
+msgstr "致旧渡口"
+
+#: planet/planets/tidewell/mail_words.gd:14
+msgid ""
+"Dear all,\n"
+"\n"
+"the last ferry leaves on Friday. We counted the seats and we counted the people, and then we took out the seats.\n"
+"\n"
+"Nobody stays behind. That is the only rule on the timetable now.\n"
+"\n"
+"The ferry crew"
+msgstr ""
+"各位：\n"
+"\n"
+"最后一班渡船星期五开。我们数了座位，也数了人，然后把座位都拆掉了。\n"
+"\n"
+"一个人也不会留下。现在时刻表上只剩这一条规定。\n"
+"\n"
+"渡船全体船员"
+
+#: planet/planets/tidewell/mail_words.gd:15
+msgid "To the Ore Barge"
+msgstr "致矿石驳船"
+
+#: planet/planets/tidewell/mail_words.gd:15
+msgid ""
+"To the night shift,\n"
+"\n"
+"you still owe the post office eleven stamps and one teapot. I have decided to forget the stamps.\n"
+"\n"
+"Thank you for the light you left on for me every foggy night. You said it was for the loading. It never was.\n"
+"\n"
+"Olga, mail boat"
+msgstr ""
+"致夜班的各位：\n"
+"\n"
+"你们还欠邮局十一张邮票和一把茶壶。邮票我决定就算了。\n"
+"\n"
+"谢谢你们在每个大雾的夜里为我留着灯。你们说是为了装货。其实从来都不是。\n"
+"\n"
+"邮船 奥尔加"
+
+#: planet/planets/tidewell/mail_words.gd:16
+msgid "To Pim's Hill"
+msgstr "致 Pim 的小山"
+
+#: planet/planets/tidewell/mail_words.gd:16
+msgid ""
+"Dear Pim,\n"
+"\n"
+"the ferry is full, so Grandad's chair stays on the hill. I turned it to face the harbour. That way somebody is always watching for the boats.\n"
+"\n"
+"When you are big you can come back and sit in it. The view will have improved.\n"
+"\n"
+"Love,\n"
+"Aunt Tilde"
+msgstr ""
+"亲爱的 Pim：\n"
+"\n"
+"渡船坐满了，所以爷爷的椅子就留在山上了。我把它转过来，朝着港口。这样就总有人在等着船回来。\n"
+"\n"
+"等你长大了，可以回来坐一坐。到那时，风景一定更好了。\n"
+"\n"
+"爱你的\n"
+"蒂尔德阿姨"
+
+#: planet/planets/tidewell/mail_words.gd:17
+msgid "To whoever hears the big bell"
+msgstr "致听见大钟的人"
+
+#: planet/planets/tidewell/mail_words.gd:17
+msgid ""
+"Hello,\n"
+"\n"
+"if this bell is ringing again, then somebody has stood it up. It weighs four tons, so you must be stronger than I was, or you have a very good boat.\n"
+"\n"
+"We steered by it for sixty years. In fog you cannot see your own hands, but you can always hear home.\n"
+"\n"
+"Olga, mail boat"
+msgstr ""
+"你好：\n"
+"\n"
+"如果这口钟又响了，那就是有人把它扶起来了。它有四吨重，所以你要么力气比我大，要么有一艘非常好的船。\n"
+"\n"
+"六十年来，我们一直靠它认路。大雾里连自己的手都看不见，但总能听见家的声音。\n"
+"\n"
+"邮船 奥尔加"
+
+#: planet/planets/tidewell/mail_words.gd:18
+msgid "To the next captain"
+msgstr "致下一任船长"
+
+#: planet/planets/tidewell/mail_words.gd:18
+msgid ""
+"Dear captain,\n"
+"\n"
+"this one is for you. I left it in the home box because every round ends here.\n"
+"\n"
+"She pulls a little to the left. She likes to be talked to. The mail was never really about the paper. It was so that nobody on this sea could think they were forgotten.\n"
+"\n"
+"She is yours now. Keep the bell polished.\n"
+"\n"
+"Olga"
+msgstr ""
+"亲爱的船长：\n"
+"\n"
+"这封信是给你的。我把它留在家门口的信箱里，因为每一趟都在这里结束。\n"
+"\n"
+"这艘船有点往左偏。它喜欢有人跟它说话。送信从来都不只是为了那几张纸，而是为了让这片海上的每个人都不会觉得自己被忘记了。\n"
+"\n"
+"现在它是你的了。记得把钟擦亮。\n"
+"\n"
+"奥尔加"
+
+#: planet/planets/tidewell/mail_words.gd:24
+msgid "\"The soup was better at your place. Don't tell Mum.\""
+msgstr "“还是你家的汤好喝。别告诉妈妈。”"
+
+#: planet/planets/tidewell/mail_words.gd:25
+msgid "\"Saw a whale. Bram says it was a rock. It waved.\""
+msgstr "“我看见鲸鱼了。布拉姆说那是块石头。可它朝我挥手了。”"
+
+#: planet/planets/tidewell/mail_words.gd:26
+msgid "\"Your left boot is here. Your right boot is anyone's guess.\""
+msgstr "“你的左靴子在这儿。右靴子嘛，谁也不知道。”"
+
+#: planet/planets/tidewell/mail_words.gd:27
+msgid "\"We named the new gull after you. It is also very loud.\""
+msgstr "“我们给新来的海鸥起了你的名字。它也特别吵。”"
+
+#: planet/planets/tidewell/mail_words.gd:28
+msgid "\"Practice on Tuesday. Bring the other half of the tuba.\""
+msgstr "“星期二排练。把大号的另一半带来。”"
+
+#: planet/planets/tidewell/mail_words.gd:29
+msgid "\"Happy birthday! The cake is in the second sack. Was.\""
+msgstr "“生日快乐！蛋糕在第二个袋子里。曾经在。”"
+
+#: planet/planets/tidewell/mail_words.gd:30
+msgid "\"The sea is flat, the sky is pink, and I can hear your bell from here.\""
+msgstr "“海面很平静，天空是粉色的，我在这儿都能听见你的钟声。”"
+
+#: planet/planets/tidewell/mail_words.gd:31
+msgid "\"Wish you were here. There is room, everybody else is fishing.\""
+msgstr "“要是你也在就好了。地方很空，别人都去钓鱼了。”"
+
+#: planet/planets/tidewell/mail_words.gd:32
+msgid "\"I won the regatta! I was the only boat. Still counts.\""
+msgstr "“帆船赛我赢了！虽然只有我一艘船。那也算赢。”"
+
+#: planet/planets/tidewell/mail_words.gd:33
+msgid "\"The mangroves are up to my knee now. Come and see.\""
+msgstr "“红树已经长到我膝盖那么高了。来看看吧。”"
+
+#: planet/planets/tidewell/mail_words.gd:34
+msgid "\"Tell the lighthouse I said good night.\""
+msgstr "“替我跟灯塔说声晚安。”"
+
+#: planet/planets/tidewell/mail_words.gd:35
+msgid "\"If you find this, write back. I have all the time in the world.\""
+msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
+
+#: planet/planets/tidewell/song_run.gd:346
+msgid "%s   read the page in the buoy"
+msgstr "%s   读浮标里的那一页"
+
+#: planet/planets/tidewell/song_run.gd:352
+msgid "%s   tie the clapper of the bell"
+msgstr "%s   绑住钟舌"
+
+#: planet/planets/tidewell/song_run.gd:368
+msgid "%s   put the whale log in the box"
+msgstr "%s   把鲸鱼日志放进箱子"
+
+#: planet/planets/tidewell/song_run.gd:431
+msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
+msgstr "一个黑黑的东西，比船还大。它呼了口气，然后就不见了。"
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "There it is again. It pulls something behind it."
+msgstr "它又出现了。身后拖着什么东西。"
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "It is tired. It hardly comes up any more."
+msgstr "它累了，几乎不再浮上来了。"
+
+#: planet/planets/tidewell/song_run.gd:508
+msgid "Take the wheel of the mail boat."
+msgstr "去掌邮船的舵。"
+
+#: planet/planets/tidewell/song_run.gd:511
+msgid "An old buoy from the school. There is a page in it."
+msgstr "学校的旧浮标。里面有一页纸。"
+
+#: planet/planets/tidewell/song_run.gd:513
+msgid "It has to be over there. Follow the marker."
+msgstr "一定就在那边。跟着标记走。"
+
+#: planet/planets/tidewell/song_run.gd:515
+msgid "Very loud now. It is right here somewhere."
+msgstr "现在很响了。就在这附近。"
+
+#: planet/planets/tidewell/song_run.gd:517
+msgid "The song is getting louder."
+msgstr "歌声越来越响了。"
+
+#: planet/planets/tidewell/song_run.gd:518
+msgid "The song is getting quieter. Turn the boat."
+msgstr "歌声越来越轻了。掉转船头。"
+
+#: planet/planets/tidewell/song_run.gd:519 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: data/planets/tidewell/route.json:objectives[tw_song_3].desc
+msgid "Sail and listen. The rings on the water come from the song's side."
+msgstr "一边航行一边听。水面的波纹来自歌声那边。"
+
+#: planet/planets/tidewell/song_run.gd:522
+msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
+msgstr "它害怕船。等它再浮上来，然后慢慢靠近。"
+
+#: planet/planets/tidewell/song_run.gd:524
+msgid "It drags the nets on. Stay beside it."
+msgstr "它拖着渔网往前游。待在它旁边。"
+
+#: planet/planets/tidewell/song_run.gd:525
+msgid "Bring the boat slowly alongside and cut the net."
+msgstr "把船慢慢靠到它身边，割断渔网。"
+
+#: planet/planets/tidewell/song_run.gd:529
+msgid "It can't hear where you are. Go back to it."
+msgstr "它听不见你在哪里。回到它身边去。"
+
+#: planet/planets/tidewell/song_run.gd:531
+msgid "It won't swim through trash. Clear the way with the bow."
+msgstr "它不肯从垃圾里游过去。用船头清出一条路。"
+
+#: planet/planets/tidewell/song_run.gd:533
+msgid "The bell frightens it. Tie the clapper."
+msgstr "钟声吓到它了。把钟舌绑住。"
+
+#: planet/planets/tidewell/song_run.gd:534 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+msgid "Sail slowly ahead. It follows the boat."
+msgstr "慢慢在前面开。它会跟着船。"
+
+#: planet/planets/tidewell/song_run.gd:536 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+msgid "The last bit, out to deep water. It is right behind you."
+msgstr "最后一段，开到深水去。它就在你身后。"
+
+#: planet/planets/tidewell/song_run.gd:536
+msgid "Listen."
+msgstr "听。"
+
+#: planet/planets/tidewell/song_run.gd:592
+msgid "Too fast. It hides under the water when the boat rushes at it."
+msgstr "太快了。船一冲过去，它就躲到水下。"
+
+#: planet/planets/tidewell/song_run.gd:650
+msgid "Wait until it comes up."
+msgstr "等它浮上来。"
+
+#: planet/planets/tidewell/song_run.gd:652
+msgid "Stay beside it."
+msgstr "待在它旁边。"
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "%s   cut the net"
+msgstr "%s   割断渔网"
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "Slowly."
+msgstr "慢一点。"
+
+#: planet/planets/tidewell/song_run.gd:678
+msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
+msgstr "最后一张网解开了。它现在想去哪儿都行，却还待在船边。"
+
+#: planet/planets/tidewell/song_run.gd:746
+msgid "The last bell is quiet. Listen how still it is now."
+msgstr "最后一口钟也安静了。听，现在多么宁静。"
+
+#: planet/planets/tidewell/song_words.gd:11
+msgid "Whale log of class two"
+msgstr "二年级的鲸鱼日志"
+
+#: planet/planets/tidewell/song_words.gd:16
+msgid ""
+"Monday.\n"
+"\n"
+"We put our buoy in the water today. It has an ear at the bottom. Mats says buoys don't have ears. This one does, we built it.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one! Or it was Mats.\n"
+"\n"
+"Class two, North Quay school"
+msgstr ""
+"星期一。\n"
+"\n"
+"今天我们把浮标放进了水里。它下面有一只耳朵。马茨说浮标没有耳朵。这个就有，是我们自己做的。\n"
+"\n"
+"看见的鲸鱼：没有。\n"
+"听见的鲸鱼：一头！也可能是马茨。\n"
+"\n"
+"北码头学校二年级"
+
+#: planet/planets/tidewell/song_words.gd:17
+msgid ""
+"Thursday.\n"
+"\n"
+"We heard it again. Miss Oda says it sings so that the others know where it is. When nobody answers, it sings louder.\n"
+"\n"
+"We all answered. It is hard to sing like a whale. The baker came out to see if we were all right.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one. It was not Mats."
+msgstr ""
+"星期四。\n"
+"\n"
+"我们又听见它了。奥达老师说，它唱歌是为了让别的鲸鱼知道它在哪儿。没人回答的时候，它就唱得更大声。\n"
+"\n"
+"我们全都回答了。学鲸鱼唱歌好难。面包店的叔叔跑出来，看我们是不是没事。\n"
+"\n"
+"看见的鲸鱼：没有。\n"
+"听见的鲸鱼：一头。不是马茨。"
+
+#: planet/planets/tidewell/song_words.gd:18
+msgid ""
+"Friday.\n"
+"\n"
+"The Corran men hung their old nets in the water because it was cheaper than taking them home. Miss Oda wrote them a letter. Then she wrote another one.\n"
+"\n"
+"We think the whale should know which way is out, so we want to paint arrows on the bells. Miss Oda says whales can't read.\n"
+"\n"
+"Whales seen: a tail!!!\n"
+"Whales heard: one. It sounded sad."
+msgstr ""
+"星期五。\n"
+"\n"
+"Corran 的人把旧渔网挂在水里，因为这比带回家便宜。奥达老师给他们写了一封信。后来她又写了一封。\n"
+"\n"
+"我们觉得应该让鲸鱼知道出去的路，所以想在钟上画箭头。奥达老师说鲸鱼不识字。\n"
+"\n"
+"看见的鲸鱼：一条尾巴！！！\n"
+"听见的鲸鱼：一头。它听起来很难过。"
+
+#: planet/planets/tidewell/song_words.gd:19
+msgid ""
+"Last day of school.\n"
+"\n"
+"We are going on the ferry tomorrow. The buoys stay here and keep listening. Somebody has to.\n"
+"\n"
+"There is one line left on this page. If you see our whale, please fill it in.\n"
+"\n"
+"Whales seen:                    \n"
+"\n"
+"Under it, in fresh ink: two."
+msgstr ""
+"上学的最后一天。\n"
+"\n"
+"明天我们就要坐渡船走了。浮标留在这里继续听。总得有人听着。\n"
+"\n"
+"这一页还剩一行。如果你看见我们的鲸鱼，请把它填上。\n"
+"\n"
+"看见的鲸鱼：                    \n"
+"\n"
+"下面是新写的墨迹：两头。"
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the foreman's board"
+msgstr "看工头的告示板"
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the board again"
+msgstr "再看一遍告示板"
+
+#: planet/planets/tidewell/valve_play.gd:83
+msgid "turn the valve with the %s"
+msgstr "转动“%s”阀门"
+
+#: planet/planets/tidewell/valve_play.gd:102
+msgid "It springs back. Not that one yet."
+msgstr "它弹回去了。还没轮到这个。"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "垃圾桶"
 
-#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:528 ui/bench_bots.gd:530
-#: ui/objective_card.gd:526 ui/objective_card.gd:531 ui/objective_card.gd:546
-#: ui/objective_card.gd:563 data/workbench.json:tiers[0].name
+#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:533 ui/bench_bots.gd:535
+#: ui/objective_card.gd:532 ui/objective_card.gd:537 ui/objective_card.gd:552
+#: ui/objective_card.gd:569 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "工作台"
 
@@ -937,10 +1907,6 @@ msgstr "建好了：%s。它属于这座基地。"
 #: planet/sites/far_yard.gd:785
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
-
-#: planet/sites/hub_hop.gd:127
-msgid "{interact}  skip"
-msgstr "{interact}  跳过"
 
 #: planet/sites/hub_hop.gd:1019
 msgid "Losing height. Set down at Gantry Works."
@@ -1003,126 +1969,130 @@ msgstr "新获得：%s"
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
-#: planet/sites/hub_purpose.gd:292 story/objectives.gd:1809 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1809 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "先清理 %d 个六角格。"
 
-#: planet/sites/hub_purpose.gd:295
+#: planet/sites/hub_purpose.gd:301
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "清理这里的六角格来唤醒：%s  %d / %d"
 
-#: planet/sites/hub_purpose.gd:297
+#: planet/sites/hub_purpose.gd:303
 msgid "Repair an outpost here: %d / %d"
 msgstr "修好这里的前哨站：%d / %d"
 
-#: planet/sites/hub_purpose.gd:300
+#: planet/sites/hub_purpose.gd:306
 msgid "Build the trash bin on the marked spot."
 msgstr "在标记的位置建造垃圾桶。"
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:307
 msgid "Build on the marked spot: %s (%s)"
 msgstr "在标记的位置建造：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:304 robots/sphere/command_overlay.gd:155
+#: planet/sites/hub_purpose.gd:310
+msgid "Build a %s at the Bot Bay"
+msgstr "在机器人舱建造一台%s"
+
+#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:155
 msgid "Build a robot at the Bot Bay"
 msgstr "在机器人舱建造一台机器人"
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:313
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "在机器人舱建造机器人：%d / %d"
 
-#: planet/sites/hub_purpose.gd:310
+#: planet/sites/hub_purpose.gd:318
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "先升级火箭，再唤醒：%s"
 
-#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:361
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:363
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:362 tools/ui_audit_run.gd:774
+#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:774
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
-#: planet/sites/hub_purpose.gd:363
+#: planet/sites/hub_purpose.gd:371
 msgid "%s: asleep. %s"
 msgstr "%s：沉睡中。%s"
 
-#: planet/sites/hub_purpose.gd:368
+#: planet/sites/hub_purpose.gd:376
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "火箭最多能给 %d 座基地运送补给。去工作台升级火箭。"
 
-#: planet/sites/hub_purpose.gd:384
+#: planet/sites/hub_purpose.gd:392
 msgid "Waking the %s needs %s."
 msgstr "唤醒%s需要 %s。"
 
-#: planet/sites/hub_purpose.gd:410
+#: planet/sites/hub_purpose.gd:418
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:458
 msgid "%s grows: level %d."
 msgstr "%s 成长了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:490
+#: planet/sites/hub_purpose.gd:512
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自动清理 · 每分钟 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:493
+#: planet/sites/hub_purpose.gd:515
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合计每分钟约 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:498
+#: planet/sites/hub_purpose.gd:520
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
 
-#: planet/sites/hub_purpose.gd:520
+#: planet/sites/hub_purpose.gd:542
 msgid "Home: %s%% clean"
 msgstr "家：已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:544
 msgid "Awake: %s%% clean"
 msgstr "已醒来：已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:524
+#: planet/sites/hub_purpose.gd:546
 msgid "New"
 msgstr "新基地"
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:549
 msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
-#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
+#: planet/sites/hub_purpose.gd:570 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:703
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
-#: planet/sites/hub_purpose.gd:551
+#: planet/sites/hub_purpose.gd:573
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:553 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:575 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:687
+#: planet/sites/hub_purpose.gd:709
 msgid "This base is awake. Next: fly to %s."
 msgstr "这座基地醒来了。下一步：飞往 %s。"
 
-#: planet/sites/hub_purpose.gd:694
+#: planet/sites/hub_purpose.gd:716
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 座基地都建起来了。到火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:1043
+#: planet/sites/hub_purpose.gd:1065
 msgid "100% restored"
 msgstr "已恢复 100%"
 
-#: planet/sites/hub_purpose.gd:1050
+#: planet/sites/hub_purpose.gd:1072
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周边 · 已清理%s%%"
 
-#: planet/sites/hub_purpose.gd:1060
+#: planet/sites/hub_purpose.gd:1082
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1174,7 +2144,7 @@ msgstr "按住 %s 扔垃圾  ·  %d/%d"
 msgid "Scrap beetle cleared!"
 msgstr "赶走了垃圾甲虫！"
 
-#: planet/sites/sphere_water.gd:422
+#: planet/sites/sphere_water.gd:438
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr "这水……我能看见底了。Lumi，下面有东西在动。"
 
@@ -1256,75 +2226,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着几颗这样的种子。"
 
-#: player/patch.gd:473
+#: player/patch.gd:482
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:696
+#: player/patch.gd:705
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:920
+#: player/patch.gd:929
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:921
+#: player/patch.gd:930
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:968 player/patch.gd:996
+#: player/patch.gd:977 player/patch.gd:1005
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:975
+#: player/patch.gd:984
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:979
+#: player/patch.gd:988
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:998
+#: player/patch.gd:1007
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1000
+#: player/patch.gd:1009
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1001
+#: player/patch.gd:1010
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1002
+#: player/patch.gd:1011
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1373
+#: player/patch.gd:1382
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1435 ui/objective_card.gd:848
+#: player/patch.gd:1444 ui/objective_card.gd:854
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1437
+#: player/patch.gd:1446
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1439
+#: player/patch.gd:1448
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1452 ui/event_hud.gd:211 ui/event_hud.gd:374
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1444 ui/lens_overlay.gd:68
+#: player/patch.gd:1453 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1667
+#: player/patch.gd:1676
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -1478,8 +2448,8 @@ msgstr "未解锁 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:116 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
-#: ui/bench_bots.gd:672 ui/bench_bots.gd:723 ui/fabricator_panel.gd:251
+#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: ui/bench_bots.gd:677 ui/bench_bots.gd:728 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
 msgstr "没有地方再放机器人了。"
@@ -1488,14 +2458,14 @@ msgstr "没有地方再放机器人了。"
 msgid "Crew full (%d/%d): upgrade the base"
 msgstr "队伍已满（%d/%d）：请升级基地"
 
-#: robots/fleet.gd:165 robots/fleet.gd:252 ui/bench_bots.gd:400
+#: robots/fleet.gd:165 robots/fleet.gd:252 ui/bench_bots.gd:405
 msgid "Not enough parts"
 msgstr "零件不足"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:400 ui/globe_view.gd:704
+#: ui/bench_bots.gd:405 ui/globe_view.gd:704
 msgid "Not enough %s"
 msgstr "%s不足"
 
@@ -1667,7 +2637,7 @@ msgid "Not yet."
 msgstr "还不行。"
 
 #: robots/fabricator/bot_fabricator.gd:500 robots/fabricator/bot_fabricator.gd:1111 robots/fabricator/bot_fabricator.gd:1113
-#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:702
+#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:707
 msgid "Crew shuttle"
 msgstr "班车"
 
@@ -1677,16 +2647,16 @@ msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
 #: robots/fabricator/bot_fabricator.gd:1020 robots/fabricator/bot_fabricator.gd:1097 tools/audit_fabricator.gd:522
-#: ui/bench_bots.gd:672 ui/bench_bots.gd:700
+#: ui/bench_bots.gd:677 ui/bench_bots.gd:705
 msgid "Paused."
 msgstr "已暂停。"
 
 #: robots/fabricator/bot_fabricator.gd:1037 robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1121
-#: ui/bench_bots.gd:692 ui/fabricator_panel.gd:431
+#: ui/bench_bots.gd:697 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr "等待工作。"
 
-#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:690
+#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:695
 msgid "Set a mix to start."
 msgstr "先设定配比再开始。"
 
@@ -1711,8 +2681,8 @@ msgid "PAUSED"
 msgstr "已暂停"
 
 #: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:322
-#: ui/bench_bots.gd:431 ui/bench_bots.gd:725 ui/bench_bots.gd:759
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:323
+#: ui/bench_bots.gd:436 ui/bench_bots.gd:730 ui/bench_bots.gd:764
 msgid "Full"
 msgstr "已满"
 
@@ -1733,20 +2703,20 @@ msgstr "%s 后再次检查"
 msgid "SAVING"
 msgstr "储备中"
 
-#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:498
-#: ui/bench_bots.gd:686 ui/bench_bots.gd:727 ui/bench_lists.gd:74
+#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:503
+#: ui/bench_bots.gd:691 ui/bench_bots.gd:732 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:236 ui/holo_frame.gd:336 ui/list_detail.gd:991
 #: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:202
 msgid "Next"
 msgstr "下一个"
 
-#: robots/sphere/command_overlay.gd:18 ui/bench_bots.gd:404 ui/bench_bots.gd:770
+#: robots/sphere/command_overlay.gd:18 ui/bench_bots.gd:409 ui/bench_bots.gd:775
 #: ui/crew_board.gd:11
 msgid "Cleaners"
 msgstr "清洁队"
 
 #: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:304 robots/sphere/crew_talk.gd:73
-#: ui/bench_bots.gd:404 ui/bench_bots.gd:772 ui/coin_flight.gd:171
+#: ui/bench_bots.gd:409 ui/bench_bots.gd:777 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr "运输队"
@@ -1806,7 +2776,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:163 ui/bench_bots.gd:784
+#: robots/sphere/command_overlay.gd:163 ui/bench_bots.gd:789
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
@@ -1822,8 +2792,8 @@ msgstr "1台被困 · 前往救援"
 msgid "1 stuck · Outside signal"
 msgstr "1台被困 · 信号范围外"
 
-#: robots/sphere/command_overlay.gd:223 ui/bench_bots.gd:499 ui/bench_bots.gd:530
-#: ui/bench_bots.gd:723 data/fabricator.json:name
+#: robots/sphere/command_overlay.gd:223 ui/bench_bots.gd:504 ui/bench_bots.gd:535
+#: ui/bench_bots.gd:728 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
@@ -1924,8 +2894,8 @@ msgstr "基地周边"
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:664
-#: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:677
+#: ui/settings_panel.gd:1028 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
@@ -2189,43 +3159,43 @@ msgstr "没有空闲机器人能到那里。试试近一点的街区。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d台"
 
-#: robots/sphere/sphere_crew.gd:2483
+#: robots/sphere/sphere_crew.gd:2500
 msgid "%s is free! Back to work."
 msgstr "%s脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2505
+#: robots/sphere/sphere_crew.gd:2522
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2505
+#: robots/sphere/sphere_crew.gd:2522
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_fleet.gd:119
+#: robots/sphere/sphere_fleet.gd:137
 msgid "Your Parts Finder is already on duty."
 msgstr "你的零件搜寻机器人已经在工作了。"
 
-#: robots/sphere/sphere_fleet.gd:122
+#: robots/sphere/sphere_fleet.gd:140
 msgid "A Parts Finder is already on order."
 msgstr "你已经订购了零件搜寻机器人。"
 
-#: robots/sphere/sphere_fleet.gd:141
+#: robots/sphere/sphere_fleet.gd:168
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "组装需要1分钟。你可以继续清理。"
 
-#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1683
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1683
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s 已就绪！返回机器人舱放它出来。"
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "%s 建好了。"
 
-#: robots/sphere/sphere_fleet.gd:287
+#: robots/sphere/sphere_fleet.gd:314
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "认识一下%s！你的第一台 Scoopie 开始清理啦。"
 
-#: robots/sphere/sphere_fleet.gd:289
+#: robots/sphere/sphere_fleet.gd:316
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s 造好了。它开始清理。"
 
@@ -2241,12 +3211,12 @@ msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:593 ui/objective_card.gd:853
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:859
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
 #: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
-#: ui/hud.gd:810
+#: ui/hud.gd:838
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
@@ -2254,11 +3224,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1280
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1429 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2286,7 +3256,7 @@ msgstr "你的基地已经成长到试玩版的极限。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "在完整版中，Lumi 会把基地建到 5 级，种满一片片区域直到繁茂，让它们成长为明亮的未来城市，还会乘火箭飞往星球上的数十座基地。你的试玩进度会被保留。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1071
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1090
 msgid "Hexes cleaned"
 msgstr "已清理六角格"
 
@@ -2295,11 +3265,11 @@ msgid "Bales made"
 msgstr "已制作捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:493 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:39
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:34
 msgid "Time played"
 msgstr "游戏时长"
 
@@ -2315,7 +3285,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:685
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -2629,11 +3599,11 @@ msgstr "鸭子吱吱地说出一个秘密：“%s”可以解锁 %s 外观。"
 msgid "The duck has taught you everything it knows."
 msgstr "鸭子知道的，都教给你了。"
 
-#: story/eggs.gd:1321
+#: story/eggs.gd:1322
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "发现奇物：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1333
+#: story/eggs.gd:1334
 msgid "Every curiosity on the list is found."
 msgstr "清单上的奇物都找到了。"
 
@@ -2679,11 +3649,11 @@ msgstr "按  {tool_plant}  拿出种子。然后在温室苗床上按住  {scoop
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "也可以先在%s组建一支队伍。火箭可以飞到那里。"
+msgstr "也可以先在%s组建队伍。火箭能到那里。"
 
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "%s目前最多算%d%%干净。剩下的部分需要%s（来自%s）。你清理的垃圾以后仍会计入。"
+msgstr "%s目前最多算作 %d%% 干净。剩下的需要%s（%s）。你清掉的垃圾以后仍会计入。"
 
 #: story/goals.gd:113 story/objectives.gd:526
 msgid "Clean Verdance to %d%%"
@@ -2736,11 +3706,6 @@ msgstr "{name}，看见工作台上方的灯了吗？我一直给你留着。"
 #: story/homecoming.gd:35
 msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
 msgstr "听，五支队伍都来报到了。以前我等一声滴响就要等上一整夜。欢迎回家。"
-
-#: story/homecoming.gd:234 data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name
-#: data/radio.json:songs[homecoming].name
-msgid "Homecoming"
-msgstr "归乡"
 
 #: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
@@ -2802,7 +3767,7 @@ msgstr "在工作台研究%s，为自动捆包做准备。"
 msgid "Research Bigger Chest for fewer presses."
 msgstr "研究更大的胸舱，减少压捆次数。"
 
-#: story/launch_jobs.gd:139 ui/bench_bots.gd:448 data/robots.json:types[seedling].upgrades[1].name
+#: story/launch_jobs.gd:139 ui/bench_bots.gd:453 data/robots.json:types[seedling].upgrades[1].name
 #: data/robots.json:types[drip].upgrades[1].name
 msgid "Work speed"
 msgstr "工作速度"
@@ -2836,9 +3801,9 @@ msgstr "拾取速度"
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有 Scoopie 都会提速。"
 
-#: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:351
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:709
-#: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
+#: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:714
+#: ui/bench_lists.gd:360 ui/codex_screen.gd:1193
 msgid "%ds"
 msgstr "%d秒"
 
@@ -2871,7 +3836,7 @@ msgid "Other planets"
 msgstr "其他星球"
 
 #: story/objectives.gd:548 story/objectives.gd:813 story/objectives.gd:1743
-#: ui/ark_bridge.gd:167 ui/ark_bridge.gd:276
+#: ui/ark_bridge.gd:168 ui/ark_bridge.gd:277
 msgid "Back to %s"
 msgstr "返回%s"
 
@@ -2900,7 +3865,7 @@ msgstr "种下最后一颗种子"
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "目标%d%%：清理%s（现在%d%%）"
 
-#: story/objectives.gd:623 systems/homeward.gd:258
+#: story/objectives.gd:623 systems/homeward.gd:260
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "将 %s 恢复到 %d%%（%d%%）"
 
@@ -2938,15 +3903,15 @@ msgstr "在这里建造 Haul Bug，卖掉队伍的捆包。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 
-#: story/objectives.gd:807 ui/objective_card.gd:648 ui/objective_card.gd:864
+#: story/objectives.gd:807 ui/objective_card.gd:654 ui/objective_card.gd:870
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:813 story/objectives.gd:4199
+#: story/objectives.gd:813 story/objectives.gd:4202
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:858 story/vision_tvs.gd:396
+#: story/objectives.gd:858 story/vision_tvs.gd:444 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   调好这台老电视"
 
@@ -2970,14 +3935,14 @@ msgstr "完美！按{cube}打包。再卖一个，额外获得%d方块。"
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "完美！按{cube}打包。完成销售后额外获得%d方块。"
 
-#: story/objectives.gd:992 ui/bench_kit.gd:184 ui/objective_card.gd:653
-#: ui/objective_card.gd:1116 ui/upgrade_card.gd:272
+#: story/objectives.gd:992 ui/bench_kit.gd:184 ui/objective_card.gd:659
+#: ui/objective_card.gd:1150 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "还差%s"
 
 #: story/objectives.gd:1010 story/objectives.gd:1071 story/objectives.gd:1108
-#: story/objectives.gd:1762 story/objectives.gd:4033 story/survey_route.gd:203
-#: systems/glim/glim_guide.gd:217 ui/objective_card.gd:539
+#: story/objectives.gd:1762 story/objectives.gd:4036 story/survey_route.gd:203
+#: systems/glim/glim_guide.gd:217 ui/objective_card.gd:545
 msgid "Sell bales at the scale for cubes."
 msgstr "在磅秤上卖掉捆包，赚取方块。"
 
@@ -2986,7 +3951,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "你不在时，队伍也能自己清理和出售捆包。"
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4345 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4350 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 
@@ -2994,14 +3959,14 @@ msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "趁队伍清理时，到磅秤上卖掉捆包。"
 
-#: story/objectives.gd:1046 story/objectives.gd:1112 ui/objective_card.gd:445
+#: story/objectives.gd:1046 story/objectives.gd:1112 ui/objective_card.gd:446
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "清理新的六角格获取零件，卖掉捆包赚取方块。"
 
 #: story/objectives.gd:1047 story/objectives.gd:1050 story/objectives.gd:1055
 #: story/objectives.gd:1073 story/objectives.gd:1112 story/objectives.gd:1198
-#: story/objectives.gd:3939 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
-#: ui/objective_card.gd:446
+#: story/objectives.gd:3942 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: ui/objective_card.gd:447
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
 
@@ -3018,7 +3983,7 @@ msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1110 story/objectives.gd:3937 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1110 story/objectives.gd:3940 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
@@ -3026,7 +3991,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "收集金属获取零件，卖掉捆包赚取方块。"
 
-#: story/objectives.gd:1142 story/objectives.gd:4336
+#: story/objectives.gd:1142 story/objectives.gd:4341
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -3034,7 +3999,7 @@ msgstr "继续清理。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "推进器的钱攒够了。帮队伍清理下一个六角格。"
 
-#: story/objectives.gd:1165 story/objectives.gd:4346
+#: story/objectives.gd:1165 story/objectives.gd:4351
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -3070,11 +4035,11 @@ msgstr "先留好推进器的预算，再赚一点就能升级到 Mk II。"
 msgid "%s left"
 msgstr "剩余 %s"
 
-#: story/objectives.gd:1680 ui/bench_bots.gd:359
+#: story/objectives.gd:1680 ui/bench_bots.gd:364
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "继续清理吧。机器人造好后再回来。"
 
-#: story/objectives.gd:1682 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
+#: story/objectives.gd:1682 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
 
@@ -3103,7 +4068,7 @@ msgstr "攒够材料修理前哨站。"
 msgid "Repair outpost"
 msgstr "修复前哨站"
 
-#: story/objectives.gd:1789 ui/objective_card.gd:545 ui/telescope_panel.gd:46
+#: story/objectives.gd:1789 ui/objective_card.gd:551 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "建造%s"
@@ -3120,124 +4085,120 @@ msgstr "清理%d个六角格，就在%s附近。"
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2653 story/objectives.gd:4121 story/objectives.gd:4165
+#: story/objectives.gd:2653 story/objectives.gd:4124 story/objectives.gd:4168
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:3355
+#: story/objectives.gd:3358
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍。"
 
-#: story/objectives.gd:3450
+#: story/objectives.gd:3453
 msgid "The way on opens with %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "清理到 %d%%（现在 %d%%），并且故事进行到第 %d 章，前进的路就会打开。"
 
-#: story/objectives.gd:3522
+#: story/objectives.gd:3525
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3559 story/objectives.gd:4082 tools/walk_opening.gd:1386
+#: story/objectives.gd:3562 story/objectives.gd:4085 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3934
+#: story/objectives.gd:3937
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "趁队伍卖捆包时，收集金属获取零件。"
 
-#: story/objectives.gd:4039
+#: story/objectives.gd:4042
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:4040 ui/settings_panel.gd:975
+#: story/objectives.gd:4043 ui/settings_panel.gd:1003
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
-#: story/objectives.gd:4055
+#: story/objectives.gd:4058
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "先建造垃圾桶。旁边的秤会收购你的捆包。"
 
-#: story/objectives.gd:4057
+#: story/objectives.gd:4060
 msgid "Walk onto the outpost scale to sell."
 msgstr "走上前哨站的磅秤就能卖出捆包。"
 
-#: story/objectives.gd:4059 tools/walk_travel.gd:492
+#: story/objectives.gd:4062 tools/walk_travel.gd:492
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把捆包搬到这座基地垃圾桶旁的磅秤上。"
 
-#: story/objectives.gd:4061
+#: story/objectives.gd:4064
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：磅秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:4083
+#: story/objectives.gd:4086
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 
-#: story/objectives.gd:4084
+#: story/objectives.gd:4087
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:4120 story/objectives.gd:4154
+#: story/objectives.gd:4123 story/objectives.gd:4157
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
-#: story/objectives.gd:4132
+#: story/objectives.gd:4135
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的胸舱满了。%s 也有垃圾桶。"
 
-#: story/objectives.gd:4136
+#: story/objectives.gd:4139
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把捆包带到 %s。那里有磅秤。"
 
-#: story/objectives.gd:4140
+#: story/objectives.gd:4143
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 
-#: story/objectives.gd:4140
+#: story/objectives.gd:4143
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4190 ui/list_detail.gd:1053 ui/objective_card.gd:537
-#: ui/objective_card.gd:920
+#: story/objectives.gd:4193 ui/list_detail.gd:1053 ui/objective_card.gd:543
+#: ui/objective_card.gd:947
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡起电子设备和金属来寻找零件。"
 
-#: story/objectives.gd:4200
+#: story/objectives.gd:4203
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4208
+#: story/objectives.gd:4211
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4292
+#: story/objectives.gd:4297
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4293
+#: story/objectives.gd:4298
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4303
+#: story/objectives.gd:4308
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4414 story/objectives.gd:4486 story/waypoint_badge.gd:121
-msgid "%d m"
-msgstr "%d 米"
-
-#: story/objectives.gd:4436
+#: story/objectives.gd:4441
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
 
-#: story/objectives.gd:4475
+#: story/objectives.gd:4480
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "走到一半了，Lumi。你的队伍在基地卖掉了一车货。"
 
-#: story/objectives.gd:4479
+#: story/objectives.gd:4484
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4485 ui/rocket_picker.gd:182
+#: story/objectives.gd:4490 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -3249,7 +4210,7 @@ msgstr "唤醒第 %d 座基地（共 %d 座）"
 msgid "A memory shard lay under the trash."
 msgstr "垃圾下面有一块记忆碎片。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:557
+#: story/signal_tower.gd:36 ui/hud.gd:570
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -3377,7 +4338,7 @@ msgstr "信号丢失"
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "4频道  ·  老城区新闻  ·  最后一次播报"
 
-#: story/tv_broadcast.gd:118 story/vision_player.gd:105
+#: story/tv_broadcast.gd:118 story/vision_player.gd:106
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]关掉"
 
@@ -3457,15 +4418,15 @@ msgstr "歇一会儿吧，Lumi。下一座花园可以等等。"
 msgid "Verdance is growing again"
 msgstr "Verdance 再次生长"
 
-#: story/vision_tvs.gd:396
+#: story/vision_tvs.gd:444 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   再看一遍"
 
-#: story/vision_tvs.gd:495
+#: story/vision_tvs.gd:546
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重看。"
 
-#: story/waypoint.gd:575
+#: story/waypoint.gd:595
 msgid "CD"
 msgstr "CD"
 
@@ -3501,19 +4462,19 @@ msgstr "Lumi，我在轨道上都能听见你的队伍干活。刚才基地的�
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。"
 
-#: systems/achievements.gd:257
+#: systems/achievements.gd:275
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_juno}）里查看。"
 
-#: systems/achievements.gd:264 ui/subtitles.gd:856
+#: systems/achievements.gd:282 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
-#: systems/achievements.gd:271
+#: systems/achievements.gd:289
 msgid "Codex: %d new entries."
 msgstr "图鉴：%d 条新条目。"
 
-#: systems/achievements.gd:274
+#: systems/achievements.gd:292
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
@@ -3549,11 +4510,11 @@ msgstr "在它所属的星球上找到。"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "你发现了%s！图鉴会记下你的发现。用%s打开图鉴。"
 
-#: systems/codex.gd:249 ui/codex_screen.gd:621
+#: systems/codex.gd:249 ui/codex_screen.gd:640
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:621
+#: systems/codex.gd:253 ui/codex_screen.gd:640
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
@@ -3562,7 +4523,7 @@ msgid " · often %s"
 msgstr " · 常见于%s"
 
 #: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
-#: ui/codex_screen.gd:621 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:640 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
@@ -3570,11 +4531,11 @@ msgstr "边境"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:265 ui/codex_screen.gd:621
+#: systems/codex.gd:265 ui/codex_screen.gd:640
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:266 ui/codex_screen.gd:621
+#: systems/codex.gd:266 ui/codex_screen.gd:640
 msgid "Anywhere"
 msgstr "任何地方"
 
@@ -3693,19 +4654,19 @@ msgstr "完成 %d 个委托后解锁"
 msgid "Locked"
 msgstr "未解锁"
 
-#: systems/cradle_mode.gd:472
+#: systems/cradle_mode.gd:478
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝已解锁：%s，等级 %d。它会随 Lumi 去往每个世界。"
 
-#: systems/cradle_mode.gd:529 systems/cradle_mode.gd:535
+#: systems/cradle_mode.gd:535 systems/cradle_mode.gd:541
 msgid "Fully grown"
 msgstr "已满级"
 
-#: systems/cradle_mode.gd:536
+#: systems/cradle_mode.gd:542
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "恢复一个星球可获得一次选择，或随方舟里程碑解锁（下一个：%s，恢复度 %d）"
 
-#: systems/cradle_mode.gd:549
+#: systems/cradle_mode.gd:555
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝：%s，等级 %d。它会随 Lumi 前往每一个世界。"
 
@@ -3840,27 +4801,27 @@ msgstr "%s 自己止住了嗝。它看起来有点不好意思。"
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:1046
+#: systems/events.gd:1051
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1052
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:1088
+#: systems/events.gd:1093
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:1091
+#: systems/events.gd:1096
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1126
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1126
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
@@ -3944,71 +4905,71 @@ msgstr "零件 +30！"
 msgid "Follow the mint light to recover the %s."
 msgstr "跟着薄荷绿的光走，取回%s。"
 
-#: systems/homeward.gd:255
+#: systems/homeward.gd:257
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr "唤醒 %d 座旧基地（%s）到 %d 级（已完成 %d 座）"
 
-#: systems/homeward.gd:257
+#: systems/homeward.gd:259
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 
-#: systems/homeward.gd:265
+#: systems/homeward.gd:267
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:397
+#: systems/homeward.gd:399
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "已经够干净了。跟着卡片找到前进的路吧。"
 
-#: systems/homeward.gd:400
+#: systems/homeward.gd:402
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "清理基地周边的%d%%（当前%d%%）"
 
-#: systems/homeward.gd:468
+#: systems/homeward.gd:470
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:668
+#: systems/homeward.gd:670
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:733
+#: systems/homeward.gd:737
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:737
+#: systems/homeward.gd:741
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:760
+#: systems/homeward.gd:764
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "这台电脑上仍有 %s 的存档，但未关联到当前档案"
 
-#: systems/homeward.gd:857
+#: systems/homeward.gd:861
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:860
+#: systems/homeward.gd:864
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle号得先回应（“Cradle号归来”）"
 
-#: systems/homeward.gd:865
+#: systems/homeward.gd:869
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和电力都满。%s"
 
-#: systems/homeward.gd:867
+#: systems/homeward.gd:871
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:873
+#: systems/homeward.gd:877
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复每一个星球（%d%%）"
 
-#: systems/homeward.gd:875
+#: systems/homeward.gd:879
 msgid "Build it at Verdance's Landing Yard"
 msgstr "在 Verdance 的降落场建造"
 
-#: systems/homeward.gd:900
+#: systems/homeward.gd:904
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
@@ -4160,7 +5121,11 @@ msgstr "{robot} {stat} +{amount}"
 msgid "The Ark Bridge opens once the Cradle has come home."
 msgstr "Cradle号回家之后，方舟舰桥才会开放。"
 
-#: systems/late_director.gd:148
+#: systems/late_director.gd:149
+msgid "Pause > Ark Bridge shows the Heirlooms your restoration has unlocked. Garden Mode ({open_juno}) is open too."
+msgstr "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
+
+#: systems/late_director.gd:151
 msgid "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({open_juno}) is open too."
 msgstr "Cradle 模式：方舟的种子库里存着给其他世界的种子。暂停 > 方舟舰桥可以查看它们和你的恢复度解锁的传家宝，或者播种一个新世界。花园模式（{open_juno}）也已开放。"
 
@@ -4176,55 +5141,59 @@ msgstr "成就：%s"
 msgid "Buy for %s"
 msgstr "花费%s购买"
 
-#: systems/museum.gd:258
+#: systems/museum.gd:274
 msgid "Reach the next planet first."
 msgstr "先到达下一颗星球。"
 
-#: systems/museum.gd:422
+#: systems/museum.gd:438
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物馆建好了。Lumi 找到的一切都有了归处，留给后来的人。"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "归来博物馆"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF %s"
 msgstr "%s 博物馆"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:466
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:466
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumi 在这里找到的东西，为后来的人保存"
 
-#: systems/museum.gd:521 ui/codex_screen.gd:291 ui/codex_screen.gd:734
+#: systems/museum.gd:537 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: systems/museum.gd:535 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:551 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: systems/museum.gd:548 ui/codex_screen.gd:898
+#: systems/museum.gd:564 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: systems/museum.gd:620
+#: systems/museum.gd:638
 msgid "E   salute the Gnome Patrol"
 msgstr "E   向地精巡逻队敬礼"
 
-#: systems/museum.gd:620 tools/walk_museum.gd:85
+#: systems/museum.gd:639
+msgid "E   Watch a vision"
+msgstr "E   看一段影像"
+
+#: systems/museum.gd:639 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   阅读铭牌"
 
-#: systems/museum.gd:732
+#: systems/museum.gd:774
 msgid "Every find of %s has its place in the Museum."
 msgstr "在 %s 找到的一切，都在博物馆里有了位置。"
 
-#: systems/museum.gd:991
+#: systems/museum.gd:1045
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
@@ -4260,7 +5229,7 @@ msgstr "一座大厅，收藏所有星球上找到的一切。"
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s 现在可以在主基地建一座自己的博物馆了。"
 
-#: systems/perf_bench.gd:698 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:699 ui/pause_menu.gd:166
 msgid "F9: speed test"
 msgstr "F9：速度测试"
 
@@ -4272,20 +5241,20 @@ msgstr "存档 %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
-#: ui/settings_panel.gd:763
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
+#: ui/settings_panel.gd:791
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Ultra"
 msgstr "超高"
 
@@ -4345,7 +5314,7 @@ msgstr "已在队列中"
 msgid "Queue is full"
 msgstr "队列已满"
 
-#: systems/research.gd:471 systems/research.gd:538
+#: systems/research.gd:471 systems/research.gd:544
 msgid "Research: %s"
 msgstr "研究：%s"
 
@@ -4417,23 +5386,27 @@ msgstr "每朵花的种子"
 msgid "Counts as one research project"
 msgstr "计为一项研究"
 
-#: systems/research.gd:513
+#: systems/research.gd:503
+msgid "+{amount}% {stat} for all robots"
+msgstr "所有机器人的{stat} +{amount}%"
+
+#: systems/research.gd:519
 msgid "Unlocks the %s robot"
 msgstr "解锁 %s 机器人"
 
-#: systems/research.gd:515
+#: systems/research.gd:521
 msgid "Unlocks %s seeds"
 msgstr "解锁%s种子"
 
-#: systems/research.gd:517
+#: systems/research.gd:523
 msgid "Unlocks: %s"
 msgstr "解锁：%s"
 
-#: systems/research.gd:780
+#: systems/research.gd:786
 msgid "New robot plans: %s. %s"
 msgstr "新的机器人图纸：%s。%s"
 
-#: systems/research.gd:785
+#: systems/research.gd:791
 msgid "Research complete: %s."
 msgstr "研究完成：%s。"
 
@@ -4683,7 +5656,7 @@ msgstr "跟着 Juno 的标记走，清理那个街区。"
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:800
+#: systems/camp/bot_bay.gd:129 ui/hud.gd:828
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
@@ -5150,7 +6123,7 @@ msgstr "该唤醒%s了。走这边！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "给 Juno 找到了“%s”。去储物柜试戴吧。"
 
-#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:605
+#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:610
 msgid "Recent deliveries"
 msgstr "最近交付"
 
@@ -5167,7 +6140,7 @@ msgstr "加入队列"
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:481 ui/fabricator_panel.gd:456
 #: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
-#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
+#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:249
 msgid "Cancel"
 msgstr "取消"
 
@@ -5175,7 +6148,7 @@ msgstr "取消"
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "尚未付款。组装开始前可取消。"
 
-#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:664
+#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:669
 msgid "Use shuttle"
 msgstr "启用班车"
 
@@ -5201,24 +6174,24 @@ msgid "Crew shuttle moves spare robots for free."
 msgstr "班车可免费调动空闲的机器人。"
 
 #: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:782
-#: ui/bench_bots.gd:671 ui/bench_bots.gd:689
+#: ui/bench_bots.gd:676 ui/bench_bots.gd:694
 msgid "Stop shuttle"
 msgstr "停用班车"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:685 ui/bench_lists.gd:374
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:690 ui/bench_lists.gd:374
 #: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "预留资源"
 
-#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:667
+#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:672
 msgid "Resume hiring"
 msgstr "恢复雇用"
 
-#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:668
+#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:673
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "制造机在开始组装每个新机器人时扣款。"
 
-#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:528 ui/bench_lists.gd:15
+#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:533 ui/bench_lists.gd:15
 #: ui/upgrades_panel.gd:39
 msgid "Base"
 msgstr "基础"
@@ -5239,7 +6212,7 @@ msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:100 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "继续"
 
@@ -5269,12 +6242,12 @@ msgid "Erase and start"
 msgstr "删除并开始"
 
 #: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:808 ui/pause_menu.gd:139
+#: ui/main_menu.gd:799 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "设置"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
-#: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/licenses_page.gd:47
+#: ui/profile_picker.gd:50 ui/settings_panel.gd:249 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
 
@@ -5287,12 +6260,12 @@ msgstr "关闭"
 msgid "Build the drive"
 msgstr "建造推进器"
 
-#: tools/walk_map.gd:81 ui/hud.gd:635
+#: tools/walk_map.gd:81 ui/hud.gd:648
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_museum.gd:89 ui/codex_screen.gd:577 ui/codex_screen.gd:703
-#: ui/codex_screen.gd:899 ui/codex_screen.gd:922 ui/treasure_shelf.gd:90
+#: tools/walk_museum.gd:91 ui/codex_screen.gd:596 ui/codex_screen.gd:722
+#: ui/codex_screen.gd:918 ui/codex_screen.gd:941 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "尚未发现"
 
@@ -5300,7 +6273,7 @@ msgstr "尚未发现"
 msgid "Each load here helps pay for the Baler."
 msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 
-#: tools/walk_opening.gd:567 ui/objective_card.gd:528
+#: tools/walk_opening.gd:567 ui/objective_card.gd:534
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
@@ -5313,11 +6286,11 @@ msgstr "起飞"
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/walk_travel.gd:1483 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "火箭尚未就绪"
 
-#: tools/walk_travel.gd:1559 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "免费"
 
@@ -5378,85 +6351,85 @@ msgstr "通过种子方舟波次和恢复星球赚取更多"
 msgid "WORLDS"
 msgstr "世界"
 
-#: ui/ark_bridge.gd:148
+#: ui/ark_bridge.gd:149
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "传家宝  ·  每个世界都保留"
 
-#: ui/ark_bridge.gd:163 ui/juno_hub.gd:469 ui/rocket_picker.gd:270
+#: ui/ark_bridge.gd:164 ui/juno_hub.gd:469 ui/rocket_picker.gd:270
 #: ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  确认"
 
-#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:97 ui/rocket_picker.gd:271
+#: ui/ark_bridge.gd:164 ui/rocket_picker.gd:97 ui/rocket_picker.gd:271
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  关闭"
 
-#: ui/ark_bridge.gd:201
+#: ui/ark_bridge.gd:202
 msgid "WORLD %d"
 msgstr "世界 %d"
 
-#: ui/ark_bridge.gd:207 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:208 ui/world_picker.gd:115
 msgid "Not visited yet"
 msgstr "尚未造访"
 
-#: ui/ark_bridge.gd:209
+#: ui/ark_bridge.gd:210
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr "%s  ·  %d 个六角格  ·  %d 波方舟播种  ·  %d 件奇物"
 
-#: ui/ark_bridge.gd:211 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:212 ui/world_picker.gd:119
 msgid "restored"
 msgstr "已恢复"
 
-#: ui/ark_bridge.gd:218 ui/frontier_rockets.gd:40 ui/system_map.gd:1029
+#: ui/ark_bridge.gd:219 ui/frontier_rockets.gd:40 ui/system_map.gd:1029
 msgid "You are here"
 msgstr "你在这里"
 
-#: ui/ark_bridge.gd:221
+#: ui/ark_bridge.gd:222
 msgid "By rocket"
 msgstr "乘火箭"
 
-#: ui/ark_bridge.gd:224
+#: ui/ark_bridge.gd:225
 msgid "Travel"
 msgstr "出发"
 
-#: ui/ark_bridge.gd:249
+#: ui/ark_bridge.gd:250
 msgid "SEED A NEW WORLD"
 msgstr "播种新世界"
 
-#: ui/ark_bridge.gd:251
+#: ui/ark_bridge.gd:252
 msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
-#: ui/ark_bridge.gd:267 ui/frontier_rockets.gd:42 ui/globe_view.gd:565
+#: ui/ark_bridge.gd:268 ui/frontier_rockets.gd:42 ui/globe_view.gd:565
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "发射"
 
-#: ui/ark_bridge.gd:287
+#: ui/ark_bridge.gd:288
 msgid "%d seeds"
 msgstr "%d 种子"
 
-#: ui/ark_bridge.gd:289 ui/world_banner.gd:122
+#: ui/ark_bridge.gd:290 ui/world_banner.gd:122
 msgid "robots waiting: %d"
 msgstr "等候的机器人：%d"
 
-#: ui/ark_bridge.gd:291 ui/world_banner.gd:126
+#: ui/ark_bridge.gd:292 ui/world_banner.gd:126
 msgid "research tier %d known"
 msgstr "已掌握第 %d 阶研究"
 
-#: ui/ark_bridge.gd:293 ui/world_banner.gd:128
+#: ui/ark_bridge.gd:294 ui/world_banner.gd:128
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "初始配置：只有 Lumi。传家宝会添加更多。"
 
-#: ui/ark_bridge.gd:294 ui/world_banner.gd:129
+#: ui/ark_bridge.gd:295 ui/world_banner.gd:129
 msgid "Starting kit: %s"
 msgstr "初始配置：%s"
 
-#: ui/ark_bridge.gd:326
+#: ui/ark_bridge.gd:327
 msgid "Take  (%d picks)"
 msgstr "领取（%d 次选择）"
 
-#: ui/ark_bridge.gd:326
+#: ui/ark_bridge.gd:327
 msgid "Milestone"
 msgstr "里程碑"
 
@@ -5488,7 +6461,7 @@ msgstr "取消固定"
 msgid "pin"
 msgstr "固定"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:526 ui/bench_lists.gd:392
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:531 ui/bench_lists.gd:392
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
@@ -5497,8 +6470,8 @@ msgstr "建造"
 msgid "Models"
 msgstr "型号"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:450 ui/bench_bots.gd:724
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:455 ui/bench_bots.gd:729
+#: ui/codex_screen.gd:1105 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -5527,157 +6500,157 @@ msgstr "行驶速度"
 msgid "Top sweep speed"
 msgstr "清扫最高速度"
 
-#: ui/bench_bots.gd:351
+#: ui/bench_bots.gd:356
 msgid "Build time"
 msgstr "组装时间"
 
-#: ui/bench_bots.gd:359
+#: ui/bench_bots.gd:364
 msgid "%s is ready."
 msgstr "%s准备好了。"
 
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:363 ui/loading_screen.gd:333
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "就绪"
 
-#: ui/bench_bots.gd:364
+#: ui/bench_bots.gd:369
 msgid "Crew full · Refund order"
 msgstr "队伍已满 · 退款"
 
-#: ui/bench_bots.gd:404
+#: ui/bench_bots.gd:409
 msgid "Finders"
 msgstr "搜寻机器人"
 
-#: ui/bench_bots.gd:404 ui/robot_card.gd:78
+#: ui/bench_bots.gd:409 ui/robot_card.gd:78
 msgid "Working here"
 msgstr "在此工作"
 
-#: ui/bench_bots.gd:405
+#: ui/bench_bots.gd:410
 msgid "You have"
 msgstr "已有"
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:442 ui/robot_card.gd:92
+#: ui/bench_bots.gd:411 ui/bench_bots.gd:447 ui/robot_card.gd:92
 msgid "Model"
 msgstr "型号"
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:451 ui/bench_lists.gd:74
+#: ui/bench_bots.gd:411 ui/bench_bots.gd:456 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:273 ui/bench_lists.gd:294
 #: ui/bench_lists.gd:312 ui/bench_lists.gd:386 ui/bench_lists.gd:454
-#: ui/list_detail.gd:992 ui/objective_card.gd:547 ui/objective_card.gd:577
-#: ui/objective_card.gd:583
+#: ui/list_detail.gd:992 ui/objective_card.gd:553 ui/objective_card.gd:583
+#: ui/objective_card.gd:589
 msgid "Cost"
 msgstr "费用"
 
-#: ui/bench_bots.gd:408
+#: ui/bench_bots.gd:413
 msgid "Tanks"
 msgstr "水箱"
 
-#: ui/bench_bots.gd:414
+#: ui/bench_bots.gd:419
 msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
 msgstr "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
 
-#: ui/bench_bots.gd:416
+#: ui/bench_bots.gd:421
 msgid "The trash that is left lies deeper. Every robot here needs longer for it now."
 msgstr "剩下的垃圾埋得更深。这里的每台机器人现在都要花更长时间。"
 
-#: ui/bench_bots.gd:427
+#: ui/bench_bots.gd:432
 msgid "Build a %s"
 msgstr "建造%s"
 
-#: ui/bench_bots.gd:427
+#: ui/bench_bots.gd:432
 msgid "Build your first %s"
 msgstr "建造第一台%s"
 
-#: ui/bench_bots.gd:441
+#: ui/bench_bots.gd:446
 msgid "Every %s gets the new look and works faster."
 msgstr "每台%s都会换上新外观，干活更快。"
 
-#: ui/bench_bots.gd:445 ui/bench_bots.gd:475
+#: ui/bench_bots.gd:450 ui/bench_bots.gd:480
 msgid "Upgrades %d robot on this planet"
 msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "升级本星球上的 %d 台机器人"
 
-#: ui/bench_bots.gd:455 ui/bench_bots.gd:751 ui/robot_card.gd:267
+#: ui/bench_bots.gd:460 ui/bench_bots.gd:756 ui/robot_card.gd:267
 #: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
 
-#: ui/bench_bots.gd:459
+#: ui/bench_bots.gd:464
 msgid "Multibot jobs"
 msgstr "Multibot 任务"
 
-#: ui/bench_bots.gd:482 ui/world_banner.gd:102
+#: ui/bench_bots.gd:487 ui/world_banner.gd:102
 msgid "Levels from earlier crews"
 msgstr "继承等级"
 
-#: ui/bench_bots.gd:501 ui/bench_lists.gd:73 ui/bench_lists.gd:234
+#: ui/bench_bots.gd:506 ui/bench_lists.gd:73 ui/bench_lists.gd:234
 #: ui/bench_lists.gd:273 ui/bench_lists.gd:294 ui/bench_lists.gd:312
-#: ui/bench_lists.gd:388 ui/hotbar.gd:379 ui/list_detail.gd:989
+#: ui/bench_lists.gd:388 ui/hotbar.gd:408 ui/list_detail.gd:989
 msgid "Level"
 msgstr "等级"
 
-#: ui/bench_bots.gd:515
+#: ui/bench_bots.gd:520
 msgid "Build next"
 msgstr "优先制造"
 
-#: ui/bench_bots.gd:528 ui/juno_hub.gd:17 ui/objective_card.gd:531
-#: ui/objective_card.gd:546 ui/upgrades_screen.gd:13
+#: ui/bench_bots.gd:533 ui/juno_hub.gd:17 ui/objective_card.gd:537
+#: ui/objective_card.gd:552 ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "升级"
 
-#: ui/bench_bots.gd:529 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:534 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
 
-#: ui/bench_bots.gd:531
+#: ui/bench_bots.gd:536
 msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "在 Verdance 的任意机器人舱启动自动生产。"
 
-#: ui/bench_bots.gd:665
+#: ui/bench_bots.gd:670
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
 
-#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
+#: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:873
+#: ui/settings_panel.gd:901
 msgid "On"
 msgstr "开"
 
-#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:102
+#: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:873
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:901
 msgid "Off"
 msgstr "关"
 
-#: ui/bench_bots.gd:716 ui/bench_lists.gd:73 ui/bench_lists.gd:235
+#: ui/bench_bots.gd:721 ui/bench_lists.gd:73 ui/bench_lists.gd:235
 #: ui/crew_board.gd:63 ui/list_detail.gd:990
 msgid "Now"
 msgstr "当前"
 
-#: ui/bench_bots.gd:718
+#: ui/bench_bots.gd:723
 msgid "Build speed"
 msgstr "组装速度"
 
-#: ui/bench_bots.gd:728
+#: ui/bench_bots.gd:733
 msgid "An extra arm shortens the time to build each robot."
 msgstr "增加一条机械臂，缩短每台机器人的组装时间。"
 
-#: ui/bench_bots.gd:737
+#: ui/bench_bots.gd:742
 msgid "Time left on %s"
 msgstr "%s 剩余时间"
 
-#: ui/bench_bots.gd:748
+#: ui/bench_bots.gd:753
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:770 ui/globe_view.gd:817
+#: ui/bench_bots.gd:775 ui/globe_view.gd:817
 msgid "This base"
 msgstr "这个基地"
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1000
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1028
 #: ui/tunes_picker.gd:334 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
@@ -5762,7 +6735,7 @@ msgstr "升级工作台"
 msgid "Upgrade the rocket"
 msgstr "升级火箭"
 
-#: ui/bench_lists.gd:319 ui/objective_card.gd:505
+#: ui/bench_lists.gd:319 ui/objective_card.gd:511
 msgid "Launch pad"
 msgstr "发射台"
 
@@ -5782,7 +6755,7 @@ msgstr "购买后，要组装%s还需攒够%s。"
 msgid "Enough for the table, %s and reserve."
 msgstr "资金足够购买装配台和%s，还能留足储备。"
 
-#: ui/bench_lists.gd:404 ui/objective_card.gd:645
+#: ui/bench_lists.gd:404 ui/objective_card.gd:651
 msgid "Reward"
 msgstr "奖励"
 
@@ -6053,7 +7026,7 @@ msgstr "你的 CD（%d / %d）：%s"
 msgid "Codex"
 msgstr "图鉴"
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:1104
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:1123
 msgid "Achievements"
 msgstr "成就"
 
@@ -6065,7 +7038,7 @@ msgstr "统计"
 msgid "Curiosities"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:409
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:752 ui/tunes_picker.gd:409
 #: ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
 msgid "Collection"
 msgstr "收藏"
@@ -6106,11 +7079,11 @@ msgstr "再看一遍"
 msgid "Somewhere in the junk, an old TV still flickers."
 msgstr "垃圾里的某个地方，还有一台老电视在闪烁。"
 
-#: ui/codex_screen.gd:466 ui/codex_screen.gd:572
+#: ui/codex_screen.gd:482 ui/codex_screen.gd:591
 msgid "Visions on old TVs"
 msgstr "老电视里的影像"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:600
 msgid ""
 "\n"
 "\n"
@@ -6120,221 +7093,221 @@ msgstr ""
 "\n"
 "已清理：%s"
 
-#: ui/codex_screen.gd:588 ui/codex_screen.gd:709 ui/codex_screen.gd:903
+#: ui/codex_screen.gd:607 ui/codex_screen.gd:728 ui/codex_screen.gd:922
 msgid "Hint: %s"
 msgstr "提示：%s"
 
-#: ui/codex_screen.gd:610
+#: ui/codex_screen.gd:629
 msgid "CURIOSITIES"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:611 ui/codex_screen.gd:831
+#: ui/codex_screen.gd:630 ui/codex_screen.gd:850
 msgid "%d / %d found"
 msgstr "已找到 %d / %d"
 
-#: ui/codex_screen.gd:707
+#: ui/codex_screen.gd:726
 msgid "Found  ·  %s"
 msgstr "已找到  ·  %s"
 
-#: ui/codex_screen.gd:710
+#: ui/codex_screen.gd:729
 msgid "Parts found: %d / %d"
 msgstr "已找到零件：%d / %d"
 
-#: ui/codex_screen.gd:711
+#: ui/codex_screen.gd:730
 msgid "Reward: a small surprise"
 msgstr "奖励：一个小惊喜"
 
-#: ui/codex_screen.gd:828 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:847 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "宝物"
 
-#: ui/codex_screen.gd:840
+#: ui/codex_screen.gd:859
 msgid "LUMI'S COLLECTION"
 msgstr "Lumi 的收藏"
 
-#: ui/codex_screen.gd:884
+#: ui/codex_screen.gd:903
 msgid "TRINKETS AND CURIOS"
 msgstr "小玩意与珍奇"
 
-#: ui/codex_screen.gd:901
+#: ui/codex_screen.gd:920
 msgid "In Lumi's collection."
 msgstr "在 Lumi 的收藏里。"
 
-#: ui/codex_screen.gd:906
+#: ui/codex_screen.gd:925
 msgid "Keep exploring."
 msgstr "继续探索。"
 
-#: ui/codex_screen.gd:911
+#: ui/codex_screen.gd:930
 msgid "The Museum: built"
 msgstr "博物馆：已建成"
 
-#: ui/codex_screen.gd:913
+#: ui/codex_screen.gd:932
 msgid "There is room for a Museum at this planet's home base."
 msgstr "这颗星球的主基地有地方建一座博物馆。"
 
-#: ui/codex_screen.gd:925
+#: ui/codex_screen.gd:944
 msgid "In your collection"
 msgstr "已收藏"
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:949
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "提示：一位害羞的访客会来到茂盛和繁茂的六角格。带上相机。"
 
-#: ui/codex_screen.gd:931
+#: ui/codex_screen.gd:950
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "提示：大地恢复后，动物就会回来。用拍照模式（{open_juno}）给它们拍照吧。"
 
-#: ui/codex_screen.gd:932
+#: ui/codex_screen.gd:951
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "提示：完成 %d 个委托（工作台的“委托”页签）。"
 
-#: ui/codex_screen.gd:933
+#: ui/codex_screen.gd:952
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "提示：奇物胶囊在工作台委托的奖励进度里。"
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:953
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "提示：不停地铲，直到连击条满。"
 
-#: ui/codex_screen.gd:935
+#: ui/codex_screen.gd:954
 msgid "Hint: turns up during %s."
 msgstr "提示：在%s期间出现。"
 
-#: ui/codex_screen.gd:1017
+#: ui/codex_screen.gd:1036
 msgid "Unlocked  ·  %s"
 msgstr "已解锁  ·  %s"
 
-#: ui/codex_screen.gd:1017 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "已解锁"
 
-#: ui/codex_screen.gd:1068
+#: ui/codex_screen.gd:1087
 msgid "Total"
 msgstr "总计"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "Trash removed"
 msgstr "清除的垃圾"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "by type"
 msgstr "按种类"
 
-#: ui/codex_screen.gd:1070 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1089 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:36
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
-#: ui/codex_screen.gd:1073
+#: ui/codex_screen.gd:1092
 msgid "Bales pressed"
 msgstr "压制的捆包"
 
-#: ui/codex_screen.gd:1074
+#: ui/codex_screen.gd:1093
 msgid "Pure bales"
 msgstr "纯净捆包"
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1094
 msgid "Perfect bales"
 msgstr "完美捆包"
 
-#: ui/codex_screen.gd:1076
+#: ui/codex_screen.gd:1095
 msgid "Lumpy bales"
 msgstr "不平整捆包"
 
-#: ui/codex_screen.gd:1077
+#: ui/codex_screen.gd:1096
 msgid "Bales cashed in"
 msgstr "兑现的捆包"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1079
+#: ui/codex_screen.gd:1098
 msgid "{money} earned"
 msgstr "赚到的{money}"
 
-#: ui/codex_screen.gd:1081
+#: ui/codex_screen.gd:1100
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:40
 msgid "Plants grown"
 msgstr "长出的植物"
 
-#: ui/codex_screen.gd:1082
+#: ui/codex_screen.gd:1101
 msgid "Seeds planted"
 msgstr "播下的种子"
 
-#: ui/codex_screen.gd:1083
+#: ui/codex_screen.gd:1102
 msgid "Plants bloomed"
 msgstr "开花的植物"
 
-#: ui/codex_screen.gd:1084
+#: ui/codex_screen.gd:1103
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:1088
+#: ui/codex_screen.gd:1107
 msgid "Bales by robots"
 msgstr "机器人压的捆包"
 
-#: ui/codex_screen.gd:1089
+#: ui/codex_screen.gd:1108
 msgid "Parts found"
 msgstr "找到的零件"
 
-#: ui/codex_screen.gd:1092
+#: ui/codex_screen.gd:1111
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:1093
+#: ui/codex_screen.gd:1112
 msgid "Distance traveled"
 msgstr "行进距离"
 
-#: ui/codex_screen.gd:1094
+#: ui/codex_screen.gd:1113
 msgid "Memory shards read"
 msgstr "读过的记忆碎片"
 
-#: ui/codex_screen.gd:1095
+#: ui/codex_screen.gd:1114
 msgid "Codex entries"
 msgstr "图鉴条目"
 
-#: ui/codex_screen.gd:1099
+#: ui/codex_screen.gd:1118
 msgid "Progress"
 msgstr "进度"
 
-#: ui/codex_screen.gd:1100
+#: ui/codex_screen.gd:1119
 msgid "Upgrades bought"
 msgstr "购买的升级"
 
-#: ui/codex_screen.gd:1101
+#: ui/codex_screen.gd:1120
 msgid "Field notes logged"
 msgstr "已记录的野外笔记"
 
-#: ui/codex_screen.gd:1102
+#: ui/codex_screen.gd:1121
 msgid "Projects known"
 msgstr "已掌握的项目"
 
-#: ui/codex_screen.gd:1103
+#: ui/codex_screen.gd:1122
 msgid "Paid projects finished"
 msgstr "自费完成的研究"
 
-#: ui/codex_screen.gd:1105
+#: ui/codex_screen.gd:1124
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:1158
+#: ui/codex_screen.gd:1177
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1178
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:1163
+#: ui/codex_screen.gd:1182
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1192
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -6421,46 +7394,13 @@ msgstr "已解锁。按下即可穿戴。"
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
-#: ui/credits_roll.gd:60
+#: ui/credits_roll.gd:14 ui/main_menu.gd:382
+msgid "One small robot. One very big cleanup."
+msgstr "一个小机器人。一场超大的清扫。"
+
+#: ui/credits_roll.gd:108
 msgid "Esc  Skip"
 msgstr "Esc  跳过"
-
-#: ui/credits_roll.gd:121
-msgid "The Cradle is home."
-msgstr "Cradle号到家了。"
-
-#: ui/credits_roll.gd:158
-msgid "MADE FROM TRASH, WITH CARE"
-msgstr "以垃圾制成，用心打造"
-
-#: ui/credits_roll.gd:159
-msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
-msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
-
-#: ui/credits_roll.gd:160 ui/main_menu.gd:863
-msgid "Music by Lucas"
-msgstr "音乐：Lucas"
-
-#: ui/credits_roll.gd:161
-msgid "Built with the Godot Engine."
-msgstr "使用 Godot 引擎制作。"
-
-#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
-#: ui/credits_roll.gd:171
-msgid "MODELS AND TEXTURES FROM {source}"
-msgstr "模型与贴图来自 {source}"
-
-#: ui/credits_roll.gd:172
-msgid "Free for everyone to use (CC0). Thank you."
-msgstr "所有人均可自由使用（CC0）。谢谢。"
-
-#: ui/credits_roll.gd:179
-msgid "Thank you for playing."
-msgstr "感谢游玩。"
-
-#: ui/credits_roll.gd:180
-msgid "Your crews are still tending the worlds below."
-msgstr "你的队伍还在照料下方的星球。"
 
 #: ui/crew_board.gd:75 ui/crew_board.gd:113
 msgid "Busy. Try again in a moment."
@@ -6519,11 +7459,11 @@ msgstr "{name} 已取消。{money}已退还。"
 msgid "Bale bonus"
 msgstr "捆包奖励"
 
-#: ui/design_toast.gd:58
+#: ui/design_toast.gd:67
 msgid "NEW DESIGN UNLOCKED"
 msgstr "新外观已解锁"
 
-#: ui/design_toast.gd:66 ui/tunes_picker.gd:911
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:911
 msgid "Wear it at the Locker"
 msgstr "在储物柜换上它"
 
@@ -6531,56 +7471,52 @@ msgstr "在储物柜换上它"
 msgid "1 PLAY"
 msgstr "仅播1次"
 
-#: ui/document_view.gd:47
-msgid "{interact}  [k]/ Esc  [/k]close"
-msgstr "{interact}  [k]/ Esc  [/k]关闭"
-
 #: ui/document_view.gd:77
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "记 忆 碎 片   ·   %s"
 
-#: ui/ending_stats.gd:36
+#: ui/ending_stats.gd:37
 msgid "Trash cleaned"
 msgstr "已清理垃圾"
 
-#: ui/ending_stats.gd:37
+#: ui/ending_stats.gd:38
 msgid "Cubes earned"
 msgstr "获得的方块"
 
-#: ui/ending_stats.gd:40
+#: ui/ending_stats.gd:41
 msgid "Things found"
 msgstr "发现的物品"
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:42
 msgid "Songs collected"
 msgstr "收集的歌曲"
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:149
+#: ui/ending_stats.gd:150
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} 已清理 {pct}%。你的机器人会继续工作。"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:328
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:328
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:345
 msgid "Rain  ·  %s× growth"
 msgstr "降雨  ·  生长速度×%s"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:345
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:374
 msgid "BALE"
 msgstr "本捆"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:374
 msgid "NEXT"
 msgstr "下捆"
 
@@ -7084,7 +8020,7 @@ msgstr "拖动可以转动星球。滚动可以缩放。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
-#: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:848
+#: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:854
 msgid "DONE"
 msgstr "完成"
 
@@ -7108,15 +8044,15 @@ msgstr "铲子"
 msgid "PLANT"
 msgstr "种植"
 
-#: ui/hotbar.gd:378
+#: ui/hotbar.gd:407
 msgid "+%d XP"
 msgstr "+%d 经验"
 
-#: ui/hotbar.gd:399
+#: ui/hotbar.gd:428
 msgid "BOOST %d%%"
 msgstr "加速 %d%%"
 
-#: ui/hotbar.gd:402
+#: ui/hotbar.gd:431
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 
@@ -7208,56 +8144,56 @@ msgstr ""
 msgid "All built"
 msgstr "已全部建成"
 
-#: ui/hud.gd:115
+#: ui/hud.gd:118
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:229
+#: ui/hud.gd:232
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:628
+#: ui/hud.gd:641
 msgid "HEX  %d%% CLEAN"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:655
+#: ui/hud.gd:668
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:747
+#: ui/hud.gd:775
 msgid "HEX  CLEAN"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:751
+#: ui/hud.gd:779
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:754
+#: ui/hud.gd:782
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:756
+#: ui/hud.gd:784
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:844
+#: ui/hud.gd:872
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:845
+#: ui/hud.gd:873
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:846
+#: ui/hud.gd:874
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:847
+#: ui/hud.gd:875
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:848
+#: ui/hud.gd:876
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -7309,7 +8245,7 @@ msgstr "加速"
 msgid "jump"
 msgstr "跳"
 
-#: ui/key_names.gd:14 ui/settings_panel.gd:247
+#: ui/key_names.gd:14 ui/settings_panel.gd:248
 msgid "Confirm"
 msgstr "确认"
 
@@ -7493,6 +8429,31 @@ msgstr "最后一格 · 后方 %d 米"
 #: ui/lens_overlay.gd:117
 msgid "Block repair · %d hexes left"
 msgstr "街区修复 · 还剩 %d 个六角格"
+
+#: ui/licenses_page.gd:36 ui/settings_panel.gd:750
+msgid "Licenses"
+msgstr "许可证"
+
+#: ui/licenses_page.gd:150
+msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
+msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
+
+#: ui/licenses_page.gd:151
+msgid "Music by Lucas"
+msgstr "音乐：Lucas"
+
+#: ui/licenses_page.gd:152
+msgid "Built with the Godot Engine."
+msgstr "使用 Godot 引擎制作。"
+
+#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
+#: ui/licenses_page.gd:162
+msgid "MODELS AND TEXTURES FROM {source}"
+msgstr "模型与贴图来自 {source}"
+
+#: ui/licenses_page.gd:163
+msgid "Free for everyone to use (CC0). Thank you."
+msgstr "所有人均可自由使用（CC0）。谢谢。"
 
 #: ui/list_detail.gd:106
 msgid "Nothing here yet. Keep playing."
@@ -7814,10 +8775,6 @@ msgstr "保持“{preset}”"
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
-#: ui/main_menu.gd:382
-msgid "One small robot. One very big cleanup."
-msgstr "一个小机器人。一场超大的清扫。"
-
 #: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个区域"
@@ -7838,117 +8795,91 @@ msgstr "存档"
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:684
+#: ui/main_menu.gd:685
 msgid "%dm"
 msgstr "%d分钟"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Dec"
 msgstr "12月"
-
-#: ui/main_menu.gd:808
-msgid "Credits"
-msgstr "制作人员"
-
-#: ui/main_menu.gd:834
-msgid "CREDITS"
-msgstr "制作人员"
-
-#: ui/main_menu.gd:862
-msgid ""
-"[b][color=#%s]GREENFALL[/color][/b]\n"
-"Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
-"\n"
-msgstr ""
-"[b][color=#%s]GREENFALL[/color][/b]\n"
-"代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
-"\n"
-
-#: ui/main_menu.gd:866
-msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
-msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
-
-#: ui/main_menu.gd:884
-msgid "%s [color=#%s]by %s[/color]"
-msgstr "%s [color=#%s]作者：%s[/color]"
 
 #: ui/objective_card.gd:273
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "可选 9/10 · 搬一个捆包到磅秤上。Haul Bug 直接售出的不计入进度。"
 
-#: ui/objective_card.gd:464
+#: ui/objective_card.gd:465
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "接下来 · Wend 桥（西岸街区 %d / %d）"
 
-#: ui/objective_card.gd:466
+#: ui/objective_card.gd:467
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "接下来 · 修理 Wend 桥（%s）"
 
-#: ui/objective_card.gd:530 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:536 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "购买打包机"
 
-#: ui/objective_card.gd:545 data/hub.json:levels[1].name
+#: ui/objective_card.gd:551 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "车间"
 
-#: ui/objective_card.gd:594
+#: ui/objective_card.gd:600
 msgid "Clean near %s"
 msgstr "清理%s附近的垃圾"
 
-#: ui/objective_card.gd:598
+#: ui/objective_card.gd:604
 msgid "Finish the marked hex near %s."
 msgstr "清理完%s附近标记的六角格。"
 
-#: ui/objective_card.gd:598
+#: ui/objective_card.gd:604
 msgid "Finish the marked hex."
 msgstr "清理完标记的六角格。"
 
-#: ui/objective_card.gd:853
+#: ui/objective_card.gd:859
 msgid "First hex clean!"
 msgstr "首个六角格已清理！"
 
@@ -8056,7 +8987,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:522
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:528
 msgid "Camera"
 msgstr "相机"
 
@@ -8064,7 +8995,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:530
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:536
 msgid "Field of view"
 msgstr "视野"
 
@@ -8339,19 +9270,19 @@ msgctxt "key"
 msgid "double-tap %s"
 msgstr "双击 %s"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Previous track"
 msgstr "上一首"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Resume music"
 msgstr "继续播放"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Pause music"
 msgstr "暂停播放"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Next track"
 msgstr "下一首"
 
@@ -8609,357 +9540,369 @@ msgstr "游戏"
 msgid "Accessibility"
 msgstr "辅助功能"
 
-#: ui/settings_panel.gd:77
+#: ui/settings_panel.gd:78
 msgid "SETTINGS"
 msgstr "设置"
 
-#: ui/settings_panel.gd:80
+#: ui/settings_panel.gd:81
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "{ui_tab_prev}{ui_tab_next}  切换页面     {ui_cancel}  返回"
 
-#: ui/settings_panel.gd:84 ui/system_map.gd:895
+#: ui/settings_panel.gd:85 ui/system_map.gd:895
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  返回"
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Reset %s?"
 msgstr "重置%s？"
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Changes are saved automatically."
 msgstr "更改会自动保存。"
 
-#: ui/settings_panel.gd:247
+#: ui/settings_panel.gd:248
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+#: ui/settings_panel.gd:343 ui/settings_panel.gd:446
 msgid "Master"
 msgstr "总音量"
 
-#: ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Quality preset"
 msgstr "画质预设"
 
-#: ui/settings_panel.gd:345 ui/settings_panel.gd:479
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:485
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: ui/settings_panel.gd:351
+#: ui/settings_panel.gd:357
 msgid "Look speed"
 msgstr "视角速度"
 
-#: ui/settings_panel.gd:361 ui/settings_panel.gd:724
+#: ui/settings_panel.gd:367 ui/settings_panel.gd:730
 msgid "System default"
 msgstr "跟随系统"
 
-#: ui/settings_panel.gd:362 ui/settings_panel.gd:721 ui/settings_panel.gd:725
+#: ui/settings_panel.gd:368 ui/settings_panel.gd:727 ui/settings_panel.gd:731
 msgid "Language"
 msgstr "语言"
 
-#: ui/settings_panel.gd:367
+#: ui/settings_panel.gd:373
 msgid "More settings"
 msgstr "更多设置"
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Everything else"
 msgstr "其他全部"
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Graphics, controls, subtitles and accessibility."
 msgstr "画面、操作、字幕和辅助功能。"
 
-#: ui/settings_panel.gd:425
+#: ui/settings_panel.gd:431
 msgid "Sound effects"
 msgstr "音效"
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:435
 msgid "Reward sounds"
 msgstr "奖励音效"
 
-#: ui/settings_panel.gd:433
+#: ui/settings_panel.gd:439
 msgid "Wind and animals"
 msgstr "风声和动物"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:445
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:447 ui/settings_panel.gd:730
+#: ui/settings_panel.gd:453 ui/settings_panel.gd:736
 msgid "Interface"
 msgstr "界面"
 
-#: ui/settings_panel.gd:454
+#: ui/settings_panel.gd:460
 msgid "Rendering"
 msgstr "渲染"
 
-#: ui/settings_panel.gd:455 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:461 ui/settings_panel.gd:467
 msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
 msgstr "“低”运行最快。“超高”画面最好，需要性能强的显卡。"
 
-#: ui/settings_panel.gd:456
+#: ui/settings_panel.gd:462
 msgid "This renderer always uses the Low preset."
 msgstr "此渲染器始终使用“低”预设。"
 
-#: ui/settings_panel.gd:458
+#: ui/settings_panel.gd:464
 msgid "Detected: %s for %s. "
 msgstr "检测到：%s，适用于 %s。"
 
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:465
 msgid "Your choice (hardware: %s). "
 msgstr "你的选择（硬件：%s）。"
 
-#: ui/settings_panel.gd:467
+#: ui/settings_panel.gd:473
 msgid "Renderer"
 msgstr "渲染器"
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Standard"
 msgstr "标准"
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Light"
 msgstr "轻量"
 
-#: ui/settings_panel.gd:469
+#: ui/settings_panel.gd:475
 msgid "Light suits older integrated graphics. Restart the game to change it (now: %s)."
 msgstr "“轻量”适合较旧的集成显卡。重启游戏后生效（当前：%s）。"
 
-#: ui/settings_panel.gd:475
+#: ui/settings_panel.gd:481
 msgid "Render scale"
 msgstr "渲染缩放"
 
-#: ui/settings_panel.gd:477
+#: ui/settings_panel.gd:483
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "调低会以较小尺寸渲染 3D；界面保持清晰。"
 
-#: ui/settings_panel.gd:478
+#: ui/settings_panel.gd:484
 msgid "Display"
 msgstr "显示"
 
-#: ui/settings_panel.gd:482
+#: ui/settings_panel.gd:488
 msgid "V-Sync"
 msgstr "垂直同步"
 
-#: ui/settings_panel.gd:488 ui/settings_panel.gd:517
+#: ui/settings_panel.gd:494 ui/settings_panel.gd:523
 msgid "Bindings"
 msgstr "按键绑定"
 
-#: ui/settings_panel.gd:491
+#: ui/settings_panel.gd:497
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "操作   （选择一个绑定来重新设置）"
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "KEYBOARD / MOUSE"
 msgstr "键盘 / 鼠标"
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "CONTROLLER"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:510
+#: ui/settings_panel.gd:516
 msgid "Reset bindings"
 msgstr "重置按键"
 
-#: ui/settings_panel.gd:517
+#: ui/settings_panel.gd:523
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:525
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:521
+#: ui/settings_panel.gd:527
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:523
+#: ui/settings_panel.gd:529
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:526
+#: ui/settings_panel.gd:532
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:529
+#: ui/settings_panel.gd:535
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:533
+#: ui/settings_panel.gd:539
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:534
+#: ui/settings_panel.gd:540
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:541
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Hold"
 msgstr "按住"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:587
+#: ui/settings_panel.gd:593
 msgid "Also: %s"
 msgstr "另外：%s"
 
-#: ui/settings_panel.gd:609
+#: ui/settings_panel.gd:615
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:733
+#: ui/settings_panel.gd:739
 msgid "Show control hints"
 msgstr "显示操作提示"
 
-#: ui/settings_panel.gd:735
+#: ui/settings_panel.gd:741
 msgid "Lumi and Juno's chats"
 msgstr "Lumi 和 Juno 的闲聊"
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:742
 msgid "Now and then they share a thought. Just for fun."
 msgstr "他们偶尔会冒出点想法。只为好玩。"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "完整"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:738
+#: ui/settings_panel.gd:744
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
 #: ui/settings_panel.gd:745
+msgid "About"
+msgstr "关于"
+
+#: ui/settings_panel.gd:747
+msgid "Read"
+msgstr "阅读"
+
+#: ui/settings_panel.gd:750
+msgid "Notices for the engine, fonts, models and textures."
+msgstr "引擎、字体、模型和贴图的声明。"
+
+#: ui/settings_panel.gd:773
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:750
+#: ui/settings_panel.gd:778
 msgid "Text size"
 msgstr "文字大小"
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:779
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:785
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:787
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:760 ui/settings_panel.gd:761
+#: ui/settings_panel.gd:788 ui/settings_panel.gd:789
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:790
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:765 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:793 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "无"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Soft"
 msgstr "半透明"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:766
+#: ui/settings_panel.gd:794
 msgid "The dark band behind subtitle text."
 msgstr "字幕文字后面的深色底条。"
 
-#: ui/settings_panel.gd:768
+#: ui/settings_panel.gd:796
 msgid "Colour"
 msgstr "颜色"
 
-#: ui/settings_panel.gd:769
+#: ui/settings_panel.gd:797
 msgid "Colour-blind mode"
 msgstr "色盲模式"
 
-#: ui/settings_panel.gd:770
+#: ui/settings_panel.gd:798
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
 
-#: ui/settings_panel.gd:772
+#: ui/settings_panel.gd:800
 msgid "Motion"
 msgstr "动态效果"
 
-#: ui/settings_panel.gd:773
+#: ui/settings_panel.gd:801
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:774
+#: ui/settings_panel.gd:802
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "无闪屏、震动和闪烁；镜头更平稳。"
 
-#: ui/settings_panel.gd:775
+#: ui/settings_panel.gd:803
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:971
+#: ui/settings_panel.gd:999
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Next step"
 msgstr "下一步"
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Can't / danger"
 msgstr "不可 / 危险"
 
@@ -9303,7 +10246,7 @@ msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "从废墟中找出刮花的 CD。每张只能再播放一次。"
 
 #: ui/tunes_picker.gd:472 ui/tunes_picker.gd:745 data/planets/ochre/route.json:goals[ochre_cd_1].short
-#: data/planets/tidewell/route.json:objectives[tw_cd].short
+#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "寻找一张 CD"
 
@@ -9815,9 +10758,9 @@ msgstr "一口新鲜空气"
 msgid "Filter 500 units of dusty air."
 msgstr "过滤 500 单位的多尘空气。"
 
-#: data/achievements.json:achievements[codex_20].name data/achievements.json:achievements[naturalist].name
-msgid "Naturalist"
-msgstr "博物学家"
+#: data/achievements.json:achievements[codex_20].name
+msgid "Well Read"
+msgstr "博览群书"
 
 #: data/achievements.json:achievements[codex_20].desc
 msgid "Fill in 20 codex entries."
@@ -9868,8 +10811,8 @@ msgid "Every Last Secret"
 msgstr "每一个秘密"
 
 #: data/achievements.json:achievements[curio_all].desc
-msgid "Find all 29 curiosities on Verdance."
-msgstr "找到 Verdance 上全部 29 件奇物。"
+msgid "Find every curiosity on Verdance."
+msgstr "找到 Verdance 上的全部奇物。"
 
 #: data/achievements.json:achievements[wild_curio].name
 msgid "Off the Beaten Path"
@@ -9884,8 +10827,8 @@ msgid "Wild at Heart"
 msgstr "心向荒野"
 
 #: data/achievements.json:achievements[wild_curio_all].desc
-msgid "Find all six wilderness curiosities."
-msgstr "找到全部六件荒野奇物。"
+msgid "Find every wilderness curiosity."
+msgstr "找到全部荒野奇物。"
 
 #: data/achievements.json:achievements[biome_1].name
 msgid "Off-Road"
@@ -9900,8 +10843,8 @@ msgid "Postcards From Verdance"
 msgstr "来自 Verdance 的明信片"
 
 #: data/achievements.json:achievements[biome_3].desc
-msgid "Visit wilderness bases in three different biomes."
-msgstr "造访三种不同生物群系中的荒野基地。"
+msgid "Land on three planets beyond Verdance."
+msgstr "降落在 Verdance 以外的三个星球上。"
 
 #: data/achievements.json:achievements[campfire].name
 msgid "Sit a While"
@@ -10034,6 +10977,10 @@ msgstr "清澈见底"
 #: data/achievements.json:achievements[lake_fish].desc
 msgid "See fish in a clean lake."
 msgstr "在干净的湖里看到鱼。"
+
+#: data/achievements.json:achievements[naturalist].name
+msgid "Naturalist"
+msgstr "博物学家"
 
 #: data/achievements.json:achievements[naturalist].desc
 msgid "Spot 10 different animals."
@@ -10190,6 +11137,10 @@ msgstr "折叠空间"
 #: data/achievements.json:achievements[home_drive_6].desc
 msgid "Build the Mk VI Interplanetary drive."
 msgstr "建造 Mk VI 星际推进器。"
+
+#: data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name data/radio.json:songs[homecoming].name
+msgid "Homecoming"
+msgstr "归乡"
 
 #: data/achievements.json:achievements[home_homecoming].desc
 msgid "Launch home to the Cradle."
@@ -12044,8 +12995,8 @@ msgid "Rat"
 msgstr "老鼠"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
-msgstr "出没：垃圾还堆着的地方。"
+msgid "Where: Piled-up trash, and clean towns at night."
+msgstr "出没：垃圾堆里，以及夜晚干净的城镇。"
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
@@ -14372,7 +15323,7 @@ msgid "Contract Pen"
 msgstr "委托之笔"
 
 #: data/events.json:trinkets[contract_pen].desc
-msgid "Your first contract signed. The pen has a tiny leaf on top."
+msgid "Your first request signed off. The pen has a tiny leaf on top."
 msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
 
 #: data/events.json:trinkets[contract_clipboard].name
@@ -14380,7 +15331,7 @@ msgid "Foreman's Clipboard"
 msgstr "工头的写字板"
 
 #: data/events.json:trinkets[contract_clipboard].desc
-msgid "Ten contracts done. Every box ticked, every box green."
+msgid "Ten requests done. Every box ticked, every box green."
 msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
 
 #: data/events.json:trinkets[contract_crown].name
@@ -14388,7 +15339,7 @@ msgid "Contractor's Crown"
 msgstr "承包商之冠"
 
 #: data/events.json:trinkets[contract_crown].desc
-msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+msgid "Twenty-five requests. The crown is a bent can. You wear it anyway."
 msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
 
 #: data/events.json:trinkets[capsule_rubber_frog].name
@@ -14929,7 +15880,7 @@ msgstr "火箭升到 Mk III"
 msgid "Upgrade the base to level 5"
 msgstr "将基地升到 5 级"
 
-#: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:goals[rime_base_5].short
+#: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:objectives[rime_base5].short
 msgid "Base to level 5"
 msgstr "基地升到 5 级"
 
@@ -15871,8 +16822,8 @@ msgid "Old TV Visions"
 msgstr "旧电视的画面"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
+msgid "Some old TVs still flicker in the junk. Tune them in."
+msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"
 
 #: data/museum.json:exhibits[ferry].name
 msgid "Night Ferry Kit"
@@ -15958,8 +16909,7 @@ msgstr "把胸舱里的垃圾倒进垃圾桶，赚取方块。"
 msgid "With a Baler, you can pack each load on the spot, Lumi."
 msgstr "Lumi，有了打包机，你就能就地打包了。"
 
-#: data/objectives.json:objectives[power].text data/planets/anvil/route.json:objectives[anvil_ingots].short data/planets/rime/route.json:objectives[rime_ice].short
-#: data/planets/tidewell/route.json:objectives[tw_salt].short
+#: data/objectives.json:objectives[power].text data/planets/anvil/route.json:objectives[anvil_ingots].short data/planets/tidewell/route.json:objectives[tw_salt].short
 msgid "Sell 3 bales"
 msgstr "卖掉 3 个捆包"
 
@@ -17385,6 +18335,34 @@ msgstr "浅滩。唤醒海带桅杆，队伍就能找到从前的海带林。"
 msgid "Corran scraped the kelp off this seabed. Kelp grows back fast in clean water."
 msgstr "Corran 把海带从海底刮走了。在干净的水里，海带很快就会长回来。"
 
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].text
+msgid "Fetch the lost tern chicks: %d / %d"
+msgstr "找回走失的燕鸥雏鸟：%d / %d"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].home_text
+msgid "Lead the chicks to the Tern Light: %d / %d"
+msgstr "把雏鸟带到燕鸥灯：%d / %d"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].lost_text
+msgid "The chicks have sat down. Go back for them."
+msgstr "雏鸟都坐下了。回去接它们。"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].clear_text
+msgid "Clear the marked hex. The chicks are sitting behind it."
+msgstr "清理标记的六角格。雏鸟就蹲在后面。"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].way_text
+msgid "The chicks won't walk over trash. Clear the marked hex on their way."
+msgstr "雏鸟不肯从垃圾上走。清理它们路上标记的六角格。"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].prompt
+msgid "call the chicks"
+msgstr "呼唤雏鸟"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].done
+msgid "All six broods are home, and the terns are sitting with them."
+msgstr "六窝雏鸟都回家了，燕鸥正守着它们。"
+
 #: data/planets.json:tidewell.hubs[tern_rocks].name
 msgid "Tern Rocks"
 msgstr "燕鸥礁"
@@ -17405,6 +18383,54 @@ msgstr "礁石。点亮燕鸥灯，海鸟就有地方可以回来了。"
 msgid "Terns nested on these rocks. They won't land while the nets are here."
 msgstr "燕鸥以前在这些礁石上筑巢。只要渔网还在，它们就不会落下来。"
 
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].text
+msgid "Close the cannery's valves: %d / %d"
+msgstr "关上罐头厂的阀门：%d / %d"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].read_text
+msgid "Read the foreman's board by the Pier Stack."
+msgstr "看看栈桥烟囱旁边工头的告示板。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].clear_text
+msgid "Clear the marked hex. There is a valve under it."
+msgstr "清理标记的六角格。下面有一个阀门。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].board_title
+msgid "The foreman's board"
+msgstr "工头的告示板"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].board
+msgid "Six valves. Close them in this order and no other, or they spring back. I can't draw, so here it is in words."
+msgstr "六个阀门。只能按这个顺序关，不然会弹回去。我不会画画，就用文字写在这里。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "First, the one who walks sideways."
+msgstr "第一个，横着走路的那位。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one that keeps a ship from leaving."
+msgstr "然后，不让船离开的那个。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Next, the star that has never seen the sky."
+msgstr "接着，从没见过天空的那颗星。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "After that, eight arms and not one sleeve."
+msgstr "再往后，八条胳膊，一只袖子也没有。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one we put in cans."
+msgstr "然后，被我们装进罐头的那个。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Last, the one that calls us home."
+msgstr "最后，叫我们回家的那个。"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].done
+msgid "The last valve is shut. Nothing more washes out of the cannery."
+msgstr "最后一个阀门关上了。罐头厂不会再有东西漂出来。"
+
 #: data/planets.json:tidewell.hubs[sunk_pier].name
 msgid "Sunk Pier"
 msgstr "沉没的栈桥"
@@ -17424,6 +18450,46 @@ msgstr "罐头厂的栈桥。清理栈桥烟囱，就不会再有东西冲进海
 #: data/planets.json:tidewell.hubs[sunk_pier].reason
 msgid "The cannery slid into the sea with its stores. Cans are still washing out."
 msgstr "罐头厂连同存货一起滑进了海里。现在还有罐头漂出来。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].text
+msgid "Hook the next piece of the Far Light: %d / %d"
+msgstr "吊起远海灯的下一个部件：%d / %d"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].set_text
+msgid "Set it down on the round foot."
+msgstr "把它放到圆形底座上。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].girder_text
+msgid "An old girder lies on the round foot. Hook it."
+msgstr "圆形底座上压着一根旧钢梁。用吊钩挂住它。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].aside_text
+msgid "Set the girder down beside the crane."
+msgstr "把钢梁放到起重机旁边。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].lens_clear
+msgid "The lens was washed away from here. Clear the marked hex and look for it."
+msgstr "透镜从这里被水冲走了。清理标记的六角格，找找看。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].lens_text
+msgid "There is the lens of the Far Light. Pick it up."
+msgstr "那就是远海灯的透镜。把它捡起来。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].door_text
+msgid "Carry the lens back and put it in."
+msgstr "把透镜带回去装好。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].lever_text
+msgid "Take the lever of the little crane."
+msgstr "握住小起重机的操纵杆。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].clear_text
+msgid "Clear the marked hex. The crane needs room."
+msgstr "清理标记的六角格。起重机需要地方。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].done
+msgid "The Far Light stands again. It shines past the edge of the charts."
+msgstr "远海灯又立起来了。它的光照到了海图边缘之外。"
 
 #: data/planets.json:tidewell.hubs[far_rig].name
 msgid "Far Rig"
@@ -17585,6 +18651,30 @@ msgstr "清理码头，然后唤醒装船机。"
 msgid "The canal ran dry when the pumps stopped. Stillwater can fill it again."
 msgstr "水泵停了以后，运河就干了。静水塔群可以重新把它灌满。"
 
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].text
+msgid "Find the wheel's lost buckets: %d / %d"
+msgstr "找回斗轮丢失的矿斗：%d / %d"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].clear_text
+msgid "Clear the marked hex. One of the wheel's buckets is under it."
+msgstr "清理标记的六角格。下面有斗轮的一个矿斗。"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].carry_text
+msgid "Take the bucket to the rack by the wheel: %d / %d"
+msgstr "把矿斗送到斗轮旁的架子上：%d / %d"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].prompt
+msgid "pick up the bucket"
+msgstr "捡起矿斗"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].take_prompt
+msgid "hang the bucket on the rack"
+msgstr "把矿斗挂到架子上"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
+msgid "Five buckets, all back in a row. The wheel can dig again."
+msgstr "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+
 #: data/planets.json:anvil.hubs[bucket_bend].name
 msgid "Bucket Bend"
 msgstr "矿斗湾"
@@ -17600,6 +18690,18 @@ msgstr "从斗轮伸到水面上方的地方开始。"
 #: data/planets.json:anvil.hubs[bucket_bend].reason
 msgid "The barges are stuck nose to tail in the bend. Clear the canal for them."
 msgstr "驳船首尾相接，卡在了弯道里。替它们把运河清通吧。"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].text
+msgid "Set the small rain funnels upright: %d / %d"
+msgstr "把小雨水漏斗扶正：%d / %d"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].prompt
+msgid "set the funnel upright"
+msgstr "扶正漏斗"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].done
+msgid "Seven funnels are up again. Now it only has to rain."
+msgstr "七个漏斗又立起来了。现在就等下雨了。"
 
 #: data/planets.json:anvil.hubs[raincatch].name
 msgid "Raincatch"
@@ -17620,6 +18722,22 @@ msgstr "从水池沿着管道走，然后启动大漏斗。"
 #: data/planets.json:anvil.hubs[raincatch].reason
 msgid "These funnels caught rain for the whole works. The canal needs that water."
 msgstr "这些漏斗曾为整座工厂收集雨水。运河需要这些水。"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].text
+msgid "Stack the potters' bricks: %d / %d"
+msgstr "把陶工的砖堆好：%d / %d"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].clear_text
+msgid "Clear the marked hex. The potters left bricks under it."
+msgstr "清理标记的六角格。陶工在下面留了一些砖。"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].prompt
+msgid "stack the bricks"
+msgstr "堆好砖"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].done
+msgid "Seven neat stacks. The potters could start again tomorrow."
+msgstr "整整齐齐的七堆。陶工们明天就能重新开工了。"
 
 #: data/planets.json:anvil.hubs[kiln_street].name
 msgid "Kiln Street"
@@ -17672,6 +18790,18 @@ msgstr "清理坡脚，然后启动信号楼。"
 #: data/planets.json:anvil.hubs[switchback_yard].reason
 msgid "Loaded wagons still sit on the climb. Clear the bank and they can roll down."
 msgstr "满载的货车还停在坡上。清理好坡道，它们就能滑下去。"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].text
+msgid "Oil the engine wheels: %d / %d"
+msgstr "给机车的车轮上油：%d / %d"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].prompt
+msgid "oil the wheels"
+msgstr "给车轮上油"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
+msgid "Not one squeak left. The engines can roll out now."
+msgstr "一点吱嘎声都没有了。机车可以开出去了。"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -17768,6 +18898,30 @@ msgstr "从管道树开始，沿着一排排往外清理。"
 #: data/planets.json:anvil.hubs[pipe_orchard].reason
 msgid "Someone has planted a fruit tree between the pipes. Give it clean water."
 msgstr "有人在管道之间种了一棵果树。给它一些干净的水吧。"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].text
+msgid "Find the bridge's steel beams: %d / %d"
+msgstr "找到桥的钢梁：%d / %d"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].clear_text
+msgid "Clear the marked hex. A beam from the bridge is under it."
+msgstr "清理标记的六角格。下面有桥的一根钢梁。"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].carry_text
+msgid "Take the beam to the trestles by the stacks: %d / %d"
+msgstr "把钢梁送到烟囱旁的支架上：%d / %d"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].prompt
+msgid "pick up the beam"
+msgstr "捡起钢梁"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].take_prompt
+msgid "lay the beam on the trestles"
+msgstr "把钢梁放到支架上"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].done
+msgid "That's every beam. The bridge can be whole again."
+msgstr "钢梁都齐了。这座桥又能完整了。"
 
 #: data/planets.json:anvil.hubs[twin_flues].name
 msgid "Twin Flues"
@@ -18702,12 +19856,8 @@ msgid "Lucky Clover"
 msgstr "幸运草"
 
 #: data/robot_parts.json:parts[lucky_clover].desc
-msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
-
-#: data/robot_parts.json:parts[lucky_clover].source.hint
-msgid "Rare salvage find (robots with a good Scan)"
-msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
+msgid "A four-leaf clover that floats."
+msgstr "一片漂浮的四叶草。"
 
 #: data/robot_parts.json:parts[maker_crest].name
 msgid "Settler Crest"
@@ -20001,6 +21151,18 @@ msgstr "启动渡口起重机，让木筏在岛屿之间运送捆包。"
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
 msgstr "启动海带桅杆，让队伍找到从前的海带林。"
 
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_10.why
+msgid "Wake the Tern Light so the terns can find their rocks at night."
+msgstr "唤醒燕鸥灯，让燕鸥夜里也能找到它们的礁石。"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_11.why
+msgid "Wake the Pier Stack and nothing more washes off the pier into the bay."
+msgstr "唤醒栈桥烟囱，就不会再有东西从栈桥冲进海湾。"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_12.why
+msgid "Wake the Far Crane so the furthest shallows get a crew."
+msgstr "唤醒远海起重机，让最远的浅滩也有一支队伍。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_pad].lines
 msgid "Clear a little ground by the pad, Lumi. Then we listen."
 msgstr "Lumi，先把平台旁边清理一下。然后我们仔细听听。"
@@ -20080,6 +21242,22 @@ msgstr "矿工们一直没来领最后一笔工钱。它还放在绞车房里。
 #: data/story_arc.json:planets.rime.steps.hub_wake_7.why
 msgid "Someone meant to come back for these seedlings. We can keep them warm instead."
 msgstr "有人本打算回来接这些幼苗。那就由我们来替他给它们保暖吧。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_8.why
+msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
+msgstr "日志在一页的中间断了。把桅杆立起来，我就能读到后面的内容。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_9.why
+msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
+msgstr "我答应过让你听听湖的声音，Lumi。这里是 Rime 上冰层最薄的地方。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_10.why
+msgid "All the heat went past this valve on its way to the ships. I want to see the meter."
+msgstr "所有的热量都经过这个阀门，送上了飞船。我想看看那块表。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_11.why
+msgid "Forty years of memos went through this mast. The same name is on all of them."
+msgstr "四十年的通告都经过这根桅杆发出。每一份上都是同一个名字。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -23350,6 +24528,42 @@ msgstr "把 Anvil 全部清理干净"
 msgid "When the last hex is clean, the last furnace can go out."
 msgstr "等最后一个六角格清理干净，最后一座熔炉就能熄灭了。"
 
+#: data/planets/anvil/visions.json:visions[anvil_meadow].name
+msgid "The red meadows"
+msgstr "红色的草地"
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].desc
+msgid "Anvil was red before anyone built a furnace on it. It was the leaves."
+msgstr "早在有人建起熔炉之前，Anvil 就是红色的。那是叶子的颜色。"
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].wren
+msgid "All that red, and not one flake of it was rust."
+msgstr "那么多红色，没有一点是铁锈。"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].name
+msgid "The night of lanterns"
+msgstr "灯笼之夜"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].desc
+msgid "Once a year the furnaces were banked, so that people could see the stars. Everyone let a lantern go."
+msgstr "每年有一天，熔炉会压低炉火，好让人们看见星星。每个人都放飞一盏灯笼。"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
+msgid "One night a year they let the sky in. You are giving it back, {name}."
+msgstr "一年里只有一夜，他们让天空进来。你正在把天空还回来，{name}。"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].name
+msgid "The last light on"
+msgstr "最后一盏灯"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].desc
+msgid "The office emptied one window at a time. Somebody forgot to tell the night shift."
+msgstr "办公楼的窗户一扇接一扇地暗了。有人忘了告诉夜班。"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].wren
+msgid "One light left on. He was still counting, all this time."
+msgstr "还有一盏灯亮着。这么久以来，他一直在数。"
+
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
 msgstr "两个太阳"
@@ -24278,6 +25492,42 @@ msgstr "Ochre 到 100%"
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "最后一片地面了。清完之后，泉水会冲出来，流过整个矿坑。"
 
+#: data/planets/ochre/visions.json:visions[ochre_river].name
+msgid "The river"
+msgstr "河流"
+
+#: data/planets/ochre/visions.json:visions[ochre_river].desc
+msgid "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning."
+msgstr "在矿坑出现之前，这里有一条河，太阳照得到的地方全是青草。每天早晨，兽群都会下来喝水。"
+
+#: data/planets/ochre/visions.json:visions[ochre_river].wren
+msgid "There was a whole river. That spring is the last of it, {name}."
+msgstr "这里曾经有一整条河。那眼泉水是它最后剩下的部分，{name}。"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].name
+msgid "First shift"
+msgstr "第一班"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].desc
+msgid "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back."
+msgstr "第一批矿工在日出前就下了矿。每个人都提着一盏灯，每一盏灯都回来了。"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].wren
+msgid "They sang on the way down. The records never mentioned that."
+msgstr "他们一路唱着歌下去。记录里从没提过这件事。"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].name
+msgid "The last convoy"
+msgstr "最后的车队"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].desc
+msgid "The trucks left Ochre at dusk, one behind the other. One of them had not been told."
+msgstr "黄昏时分，卡车一辆接一辆离开了 Ochre。其中有一辆，没有人通知过。"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].wren
+msgid "He kept his lights on for them. Of course he did."
+msgstr "他一直为他们亮着车灯。他当然会这么做。"
+
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
 msgstr "冰封的营地"
@@ -24338,7 +25588,7 @@ msgstr "这里的每条管道都朝同一个方向。我们去看看通向哪里
 msgid "Melt Works can turn ice into fuel again."
 msgstr "融冰厂又能把冰变成燃料了。"
 
-#: data/planets/rime/chapters.json:chapters[rime_heart].title
+#: data/planets/rime/chapters.json:chapters[rime_heart].title data/planets/rime/visions.json:visions[rime_heart].name
 msgid "The warm heart"
 msgstr "温暖的内核"
 
@@ -24349,6 +25599,30 @@ msgstr "钻井一路通到最深处。我想知道为什么。"
 #: data/planets/rime/chapters.json:chapters[rime_heart].done
 msgid "We know what the miners took, and the domes are warm."
 msgstr "我们知道矿工们拿走了什么，穹顶也暖起来了。"
+
+#: data/planets/rime/chapters.json:chapters[rime_lakes].title
+msgid "The day the lakes froze"
+msgstr "湖水结冰的那一天"
+
+#: data/planets/rime/chapters.json:chapters[rime_lakes].line
+msgid "The Weather Hut kept a log. Let's find the day it went wrong."
+msgstr "气象小屋留有日志。我们来找出事的那一天。"
+
+#: data/planets/rime/chapters.json:chapters[rime_lakes].done
+msgid "The Ferry Lantern is lit. There is water under that ice."
+msgstr "渡口提灯亮了。那层冰下面有水。"
+
+#: data/planets/rime/chapters.json:chapters[rime_sold].title
+msgid "Off the moon"
+msgstr "运离卫星"
+
+#: data/planets/rime/chapters.json:chapters[rime_sold].line
+msgid "The biggest pipe on Rime turns here. I think I know why."
+msgstr "Rime 上最粗的管道在这里转弯。我想我知道原因。"
+
+#: data/planets/rime/chapters.json:chapters[rime_sold].done
+msgid "The heat went up the pipe, onto the ships, and away."
+msgstr "热量顺着管道上了飞船，然后被运走了。"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].title
 msgid "Signed by head office"
@@ -24375,8 +25649,12 @@ msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
 msgstr "我还以为这颗卫星早就冻透了。Lumi，快看那股蒸汽！"
 
 #: data/planets/rime/route.json:objectives[rime_ice].text
-msgid "Sell three bales for Ice"
-msgstr "卖掉三个捆包换冰"
+msgid "Sell 40 bales for Ice"
+msgstr "卖掉 40 个捆包，换取冰"
+
+#: data/planets/rime/route.json:objectives[rime_ice].short
+msgid "Sell 40 bales"
+msgstr "卖掉 40 个捆包"
 
 #: data/planets/rime/route.json:objectives[rime_ice].desc
 msgid "Carry bales to the scale by the bin. On Rime it pays in Ice."
@@ -24397,6 +25675,22 @@ msgstr "工作台的“升级”页签。它能让你更久不受寒冷影响。
 #: data/planets/rime/route.json:objectives[rime_heater].lines
 msgid "You'll frost over out there, Lumi. Fit a Heater before you go far."
 msgstr "Lumi，你在外面会结霜的。走远之前先装上加热器。"
+
+#: data/planets/rime/route.json:objectives[rime_cd].text
+msgid "Find a CD on Rime"
+msgstr "在 Rime 上寻找一张 CD"
+
+#: data/planets/rime/route.json:objectives[rime_cd].desc
+msgid "There was music at the Thaw Springs baths. A CD is still under the trash."
+msgstr "融雪泉的浴场里曾经有音乐。还有一张 CD 埋在垃圾下面。"
+
+#: data/planets/rime/route.json:objectives[rime_cd].hint
+msgid "Clean the hexes round Thaw Springs. The CD shows when its hex is clear."
+msgstr "清理融雪泉周围的六角格。CD 所在的六角格清干净后，它就会出现。"
+
+#: data/planets/rime/route.json:objectives[rime_cd].lines
+msgid "Somebody danced in that bathhouse, Lumi. I'd like to know what to."
+msgstr "有人在那间浴场里跳过舞，Lumi。我想知道放的是什么曲子。"
 
 #: data/planets/rime/route.json:objectives[rime_heater2].text
 msgid "Upgrade the Heater to level 2"
@@ -24434,29 +25728,121 @@ msgstr "在机器人舱建造 Frost Plow，把垃圾从冰里化出来。"
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
 msgstr "Frost Plow 有一片温热的铲刃。它把垃圾化开，身后留下捆包。"
 
+#: data/planets/rime/route.json:objectives[rime_keepsake].text
+msgid "Find a keepsake on Rime"
+msgstr "在 Rime 上寻找一件纪念品"
+
+#: data/planets/rime/route.json:objectives[rime_keepsake].short data/planets/tidewell/route.json:objectives[tw_keepsake].short
+msgid "Find a keepsake"
+msgstr "找到一件纪念品"
+
+#: data/planets/rime/route.json:objectives[rime_keepsake].desc
+msgid "Someone called Drill Camp home. One of their things is under the trash."
+msgstr "有人曾把钻探营地当作家。那个人的一件东西还埋在垃圾下面。"
+
+#: data/planets/rime/route.json:objectives[rime_keepsake].hint
+msgid "Clear the hexes round Drill Camp. Keepsakes lie under the trash."
+msgstr "清理钻探营地周围的六角格。纪念品就埋在垃圾下面。"
+
+#: data/planets/rime/route.json:objectives[rime_keepsake].lines
+msgid "Someone scratched TOMAS by the camp door. See if he left anything, Lumi."
+msgstr "营地门边刻着“TOMAS”。Lumi，看看他有没有留下什么。"
+
+#: data/planets/rime/route.json:objectives[rime_research3].text data/planets/tidewell/route.json:objectives[tw_research3].text
+msgid "Finish three research projects"
+msgstr "完成 3 个研究项目"
+
+#: data/planets/rime/route.json:objectives[rime_research3].short data/planets/tidewell/route.json:objectives[tw_research3].short
+msgid "3 research projects"
+msgstr "3 个研究项目"
+
+#: data/planets/rime/route.json:objectives[rime_research3].desc
+msgid "Workbench, Research tab. A project runs on while you clean."
+msgstr "工作台的“研究”页签。你清理的时候，研究会继续进行。"
+
+#: data/planets/rime/route.json:objectives[rime_research3].hint data/planets/rime/route.json:objectives[rime_research8].hint
+msgid "At the workbench, add the Research Desk in the Upgrades tab."
+msgstr "在工作台的“升级”页签里加装研究桌。"
+
+#: data/planets/rime/route.json:objectives[rime_research3].lines
+msgid "The rig crew wrote down everything the cold broke. That's a long list, and a useful one."
+msgstr "钻塔的工人记下了所有被冻坏的东西。单子很长，也很有用。"
+
+#: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
+msgid "Recycle 12 bales"
+msgstr "回收 12 个捆包"
+
+#: data/planets/rime/route.json:objectives[rime_recycle].desc
+msgid "Build the Recycler at the workbench. It turns bales into Parts."
+msgstr "在工作台建造回收炉。它能把捆包变成零件。"
+
+#: data/planets/rime/route.json:objectives[rime_recycle].lines
+msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it."
+msgstr "钻头、电缆、半个炉子。回收炉能把它们全变成零件。"
+
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 5% of Rime"
-msgstr "把 Rime 清理到 5%"
+msgid "Clean 3% of Rime"
+msgstr "把 Rime 清理到 3%"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
 msgstr "矿工们从冰层下取热。这些旧管道通往融冰厂。"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].text
-msgid "Run two Frost Plows"
-msgstr "运行 2 台 Frost Plow"
+msgid "Run three Frost Plows"
+msgstr "运行 3 台 Frost Plow"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].short
-msgid "Two Frost Plows"
-msgstr "2 台 Frost Plow"
+msgid "Three Frost Plows"
+msgstr "3 台 Frost Plow"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
-msgid "Build another at the Bot Bay. Plows keep working when you fly on."
-msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
+msgid "Build more at the Bot Bay. Plows keep working when you fly on."
+msgstr "在机器人舱多造几台。你飞走以后，Plow 会继续干活。"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
 msgstr "融冰厂每天能用这些冰装满一艘运输船。我们只需要够一枚火箭用的量。"
+
+#: data/planets/rime/route.json:objectives[rime_requests].text
+msgid "Fill three requests"
+msgstr "完成 3 份委托"
+
+#: data/planets/rime/route.json:objectives[rime_requests].short
+msgid "Fill 3 requests"
+msgstr "完成 3 份委托"
+
+#: data/planets/rime/route.json:objectives[rime_requests].desc
+msgid "Workbench, Requests tab. Do the job, then claim the pay there."
+msgstr "工作台的“委托”页签。完成工作，再回到那里领取报酬。"
+
+#: data/planets/rime/route.json:objectives[rime_requests].hint
+msgid "At the workbench, add the Request Board in the Upgrades tab."
+msgstr "在工作台的“升级”页签里加装委托板。"
+
+#: data/planets/rime/route.json:objectives[rime_requests].lines
+msgid "The mine's job board still works. Nobody told it that the miners left."
+msgstr "矿上的委托板还在运转。没人告诉它，矿工们已经走了。"
+
+#: data/planets/rime/route.json:objectives[rime_keepsakes].text
+msgid "Find all three of Tomas's things"
+msgstr "找齐 Tomas 的三件东西"
+
+#: data/planets/rime/route.json:objectives[rime_keepsakes].short
+msgid "Tomas's three things"
+msgstr "Tomas 的三件东西"
+
+#: data/planets/rime/route.json:objectives[rime_keepsakes].desc
+msgid "One at Drill Camp, one at Thaw Springs, one at Derrick Nine."
+msgstr "一件在钻探营地，一件在融雪泉，一件在九号钻塔。"
+
+#: data/planets/rime/route.json:objectives[rime_keepsakes].hint
+msgid "Fly back to those bases. What he left lies under the trash near each one."
+msgstr "飞回那几个基地。他留下的东西就埋在每个基地附近的垃圾下面。"
+
+#: data/planets/rime/route.json:objectives[rime_keepsakes].lines
+msgid "Tomas took readings here for years. I think he saw where the heat went."
+msgstr "Tomas 在这里测了很多年的数据。我想他看到了热量去了哪里。"
 
 #: data/planets/rime/route.json:objectives[rime_base4].text
 msgid "Rebuild Drill Camp to level 4"
@@ -24469,6 +25855,94 @@ msgstr "工作台的“升级”页签。钻井的冰能帮着付这笔钱。"
 #: data/planets/rime/route.json:objectives[rime_base4].lines
 msgid "They drilled down to this moon's warm heart and sold it by the tanker. So the lakes froze."
 msgstr "他们一直钻到这颗卫星温暖的内核，一船一船地卖掉。湖泊就这样冻住了。"
+
+#: data/planets/rime/route.json:objectives[rime_research8].text data/planets/tidewell/route.json:objectives[tw_research8].text
+msgid "Finish eight research projects"
+msgstr "完成 8 个研究项目"
+
+#: data/planets/rime/route.json:objectives[rime_research8].short data/planets/tidewell/route.json:objectives[tw_research8].short
+msgid "8 research projects"
+msgstr "8 个研究项目"
+
+#: data/planets/rime/route.json:objectives[rime_research8].desc
+msgid "Workbench, Research tab. Keep one running while you fly."
+msgstr "工作台的“研究”页签。飞行的时候，也让一项研究进行着。"
+
+#: data/planets/rime/route.json:objectives[rime_research8].lines
+msgid "The keeper left notes on growing beans at forty below. We can use those, Lumi."
+msgstr "看守温室的人留下了笔记，讲怎样在零下四十度种豆子。我们用得上，Lumi。"
+
+#: data/planets/rime/route.json:objectives[rime_telescope].text data/planets/rime/route.json:objectives[rime_telescope].short
+msgid "Build the Telescope"
+msgstr "建造望远镜"
+
+#: data/planets/rime/route.json:objectives[rime_telescope].desc
+msgid "Workbench, under Base. See how your crews are doing on the other planets."
+msgstr "工作台，“基地”分类。看看你的队伍在其他星球上过得怎么样。"
+
+#: data/planets/rime/route.json:objectives[rime_telescope].hint
+msgid "At the workbench, choose the Telescope under Base."
+msgstr "在工作台的“基地”分类选择望远镜。"
+
+#: data/planets/rime/route.json:objectives[rime_telescope].lines
+msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
+msgstr "气象队的人总是只看着脚下。我们抬头看看吧。我有点想念 Verdance。"
+
+#: data/planets/rime/route.json:objectives[rime_plow5].text
+msgid "Run five Frost Plows"
+msgstr "运行 5 台 Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow5].short
+msgid "Five Frost Plows"
+msgstr "5 台 Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow5].desc
+msgid "Two more from the Bot Bay. The lake ice is the hardest on Rime."
+msgstr "在机器人舱再造两台。湖冰是 Rime 上最硬的冰。"
+
+#: data/planets/rime/route.json:objectives[rime_plow5].lines
+msgid "Five plows could have that channel open by summer. I should check if Rime has one."
+msgstr "五台 Plow 到夏天就能打通那条水道。我该查查 Rime 有没有夏天。"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].text
+msgid "Clean 10% of Rime"
+msgstr "把 Rime 清理到 10%"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].desc
+msgid "Clean marked hexes near any base. Every base you woke is helping."
+msgstr "清理任意基地附近的标记六角格。你唤醒的每个基地都在帮忙。"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].lines
+msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "快到一颗卫星的十分之一了，Lumi。我数了两遍。这里的夜很长。"
+
+#: data/planets/rime/route.json:objectives[rime_base5].text
+msgid "Rebuild Drill Camp to level 5"
+msgstr "把钻探营地重建到 5 级"
+
+#: data/planets/rime/route.json:objectives[rime_base5].desc
+msgid "Workbench, Upgrades tab. Make it a camp that people could come back to."
+msgstr "工作台的“升级”页签。把它建成一个人们愿意回来的营地。"
+
+#: data/planets/rime/route.json:objectives[rime_base5].lines
+msgid "Drill Camp was built to be left behind. Build it to stay, Lumi."
+msgstr "钻探营地当初建起来，就是要被丢下的。Lumi，把它建成能留下来的地方吧。"
+
+#: data/planets/rime/route.json:objectives[rime_tower4].text
+msgid "Boost the signal tower to Mk IV"
+msgstr "把信号塔增强到 Mk IV"
+
+#: data/planets/rime/route.json:objectives[rime_tower4].short
+msgid "Tower to Mk IV"
+msgstr "信号塔升到 Mk IV"
+
+#: data/planets/rime/route.json:objectives[rime_tower4].desc
+msgid "Workbench, Upgrades tab. Relay Ridge is faint. A taller tower can hear it."
+msgstr "工作台的“升级”页签。中继山脊的信号很弱，更高的塔才能听到。"
+
+#: data/planets/rime/route.json:objectives[rime_tower4].lines
+msgid "Relay Ridge is still sending, very quietly. Give me a taller tower and I'll listen."
+msgstr "中继山脊还在发信号，声音很轻。给我一座更高的塔，我来听。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 15% of Rime"
@@ -24483,16 +25957,12 @@ msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bou
 msgstr "Lumi，玻璃又起雾了。再看看供暖账单。Anvil 买的热量够一整座城用。"
 
 #: data/planets/rime/route.json:goals[rime_plow_3].text
-msgid "Run three Frost Plows"
-msgstr "运行 3 台 Frost Plow"
+msgid "Run eight Frost Plows"
+msgstr "运行 8 台 Frost Plow"
 
 #: data/planets/rime/route.json:goals[rime_plow_3].short
-msgid "Three Frost Plows"
-msgstr "3 台 Frost Plow"
-
-#: data/planets/rime/route.json:goals[rime_base_5].text
-msgid "Rebuild Drill Camp to level 5"
-msgstr "把钻探营地重建到 5 级"
+msgid "Eight Frost Plows"
+msgstr "8 台 Frost Plow"
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"
@@ -24509,6 +25979,38 @@ msgstr "把 Rime 清理到 50%"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "Rime 达到 50%"
+
+#: data/planets/rime/visions.json:visions[rime_heart].desc
+msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
+msgstr "冰层深处有一片从未见过天空的海。它是温暖的，也不是空的。"
+
+#: data/planets/rime/visions.json:visions[rime_heart].wren
+msgid "They drilled for the heat. I do not think they ever looked."
+msgstr "他们为了热量往下钻。我想，他们从来没有好好看过一眼。"
+
+#: data/planets/rime/visions.json:visions[rime_lake].name
+msgid "The lake that never froze"
+msgstr "从不结冰的湖"
+
+#: data/planets/rime/visions.json:visions[rime_lake].desc
+msgid "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge."
+msgstr "Rime 表面寒冷，地下温暖。晴朗的夜里，湖面冒着热气，森林一直长到湖边。"
+
+#: data/planets/rime/visions.json:visions[rime_lake].wren
+msgid "So that is what a lake sounds like. I had always wondered."
+msgstr "原来湖是这样的声音。我一直很想知道。"
+
+#: data/planets/rime/visions.json:visions[rime_snow].name
+msgid "The first snow"
+msgstr "第一场雪"
+
+#: data/planets/rime/visions.json:visions[rime_snow].desc
+msgid "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful."
+msgstr "一天傍晚，温泉上下起了雪，在大家的记忆里这还是头一回。所有人都出来看。美极了。"
+
+#: data/planets/rime/visions.json:visions[rime_snow].wren
+msgid "They thought it was a gift. It was the heat, leaving."
+msgstr "他们以为那是一份礼物。其实是热量正在离开。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].title
 msgid "The harbour radio"
@@ -24594,6 +26096,90 @@ msgstr "还有三座岛，Lumi。第一座岛上有个孩子给我们写过信�
 msgid "The outer islands are awake, and Rime is on the chart."
 msgstr "外围的岛屿都已唤醒，星图上也有了 Rime。"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].title
+msgid "The last mail"
+msgstr "最后一趟邮件"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
+msgid "The islands are awake. They only need somebody to sail between them."
+msgstr "岛屿都醒了。现在只缺一个在它们之间航行的人。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+msgid "Every letter is home, and every bell on the sea is ringing."
+msgstr "每封信都到家了，海上的每一口钟都在响。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].title
+msgid "The terns' light"
+msgstr "燕鸥的灯"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].line
+msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+msgstr "燕鸥礁上空有鸟，Lumi。它们一直盘旋，从不落下来。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].done
+msgid "The terns have landed. Every nest under the light is full."
+msgstr "燕鸥落下来了。灯下的每个窝都满满的。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr "工头的歌谣"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still running. Somebody has to turn it off."
+msgstr "旧罐头厂还在运转。得有人去把它关掉。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The cannery is quiet, and the bay is clearing."
+msgstr "罐头厂安静了，海湾也渐渐变清。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].title
+msgid "The song under the water"
+msgstr "水下的歌声"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].line
+msgid "Listen to the radio, Lumi. Something is singing, and it isn't us."
+msgstr "听听无线电，Lumi。有什么在唱歌，而且不是我们。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].done
+msgid "Two whales are out in deep water, and they are not quiet about it."
+msgstr "两头鲸鱼游在深水里，一点儿也不安静。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].title
+msgid "The walking forest"
+msgstr "会走路的森林"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].line
+msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
+msgstr "红树会走路，Lumi。走得很慢。最开始这一段，我们来送它们。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].done
+msgid "Five islets are green, and their roots keep the sea clean."
+msgstr "五座小岛绿了，它们的根让大海保持干净。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
+msgid "The lost ferry"
+msgstr "失踪的渡船"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
+msgid "The last ferry sailed into the fog. Let's find out where it went."
+msgstr "最后一班渡船开进了雾里。我们去查查它去了哪儿。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
+msgid "The Marigold's bell hangs at the dock. Everyone got home."
+msgstr "金盏花号的钟挂在渡口。每个人都平安到家了。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].title
+msgid "The edge of the charts"
+msgstr "海图的边缘"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].line
+msgid "One island left. The charts stop there, and so did the last light."
+msgstr "还剩一座岛。海图到那里为止，最后的灯光也是。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].done
+msgid "The Far Light is shining. Now the whole sea can find its way home."
+msgstr "远海灯亮了。现在整片大海都能找到回家的路。"
+
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
 msgstr "潮水涨起来"
@@ -24661,10 +26247,6 @@ msgstr "Dredger 会把垃圾从水里捞出来，打包放在岸边。"
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
 msgstr "在 Tidewell 上找到一件纪念品"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
-msgid "Find a keepsake"
-msgstr "找到一件纪念品"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
 msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
@@ -24773,14 +26355,6 @@ msgstr "Tidewell 很大，几乎全是水。我们还需要人手和浮具。"
 #: data/planets/tidewell/route.json:objectives[tw_crew10].lines
 msgid "Corran dug this seabed bare in a few years. We have more time than they did. Not much more."
 msgstr "Corran 只用了几年就把这片海床挖空了。我们的时间多一点。也就多一点。"
-
-#: data/planets/tidewell/route.json:objectives[tw_research3].text
-msgid "Finish three research projects"
-msgstr "完成 3 个研究项目"
-
-#: data/planets/tidewell/route.json:objectives[tw_research3].short
-msgid "3 research projects"
-msgstr "3 个研究项目"
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
@@ -24938,14 +26512,6 @@ msgstr "跟着标记找到更多垃圾。每清干净一个六角格，都是在
 msgid "A message from Coral Reach, Lumi. Someone spotted a blue fish under the pier. The first one back."
 msgstr "Lumi，珊瑚水道来消息了。有人在码头下看到一条蓝色的鱼。第一条回来的鱼。"
 
-#: data/planets/tidewell/route.json:objectives[tw_research8].text
-msgid "Finish eight research projects"
-msgstr "完成 8 个研究项目"
-
-#: data/planets/tidewell/route.json:objectives[tw_research8].short
-msgid "8 research projects"
-msgstr "8 个研究项目"
-
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
 msgstr "工作台的“研究”页签。飞行的时候也让一个项目继续进行。"
@@ -25002,6 +26568,474 @@ msgstr "在机器人舱建造第 4 台 Dredger。海带林需要清澈的水。"
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr "疏浚计划把海带林叫作“废土”。我叫它“摇篮”。"
 
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
+msgid "Get the old mail boat going"
+msgstr "启动旧邮船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
+msgid "The mail boat"
+msgstr "邮船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "它就停在你第一座基地外的水面上。跟着标记走过去吧。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
+msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
+msgstr "九座岛都醒了，可岛与岛之间什么也没有来往。着陆平台外停着一艘旧邮船，Lumi。船上的邮袋还是满的。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
+msgid "Sail the mail to Coral Reach"
+msgstr "把邮件送到珊瑚水道"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
+msgid "Mail to Coral Reach"
+msgstr "送信：珊瑚水道"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
+msgid "Steer along the cork floats. The bow clears the sea. Right the sunken bells you pass."
+msgstr "沿着软木浮标航行。船头会清理海面。把路上沉下去的钟扶起来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
+msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+msgstr "七封没人送的信。第一封是给珊瑚水道的。以前的船长靠钟声认路，我们把那些钟重新扶起来吧。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
+msgid "Sail the mail to North Quay"
+msgstr "把邮件送到北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
+msgid "Mail to North Quay"
+msgstr "送信：北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
+msgid "Follow the floats, right the bells and pick up the lost sacks."
+msgstr "跟着浮标走，扶起钟，捡回丢失的邮袋。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
+msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+msgstr "听见了吗？一口钟响了，另一口在回应。下一封信是对一份投诉的答复。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
+msgid "Sail the mail to the Old Ferry Dock"
+msgstr "把邮件送到旧渡口"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
+msgid "Mail to the ferry dock"
+msgstr "送信：旧渡口"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
+msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+msgstr "我应该会喜欢哈多先生。这封上面盖着渡船的邮戳，Lumi。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
+msgid "Sail the mail to the Ore Barge"
+msgstr "把邮件送到矿石驳船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
+msgid "Mail to the Ore Barge"
+msgstr "送信：矿石驳船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
+msgid "The longest stretch. Right the bells and pick up the lost sacks."
+msgstr "最长的一段路。扶起钟，捡回丢失的邮袋。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
+msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+msgstr "他们把座位拆了。原来大家就是这样离开的。去驳船吧，夜班的人还等着信呢。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
+msgid "Sail the mail to Pim's Hill"
+msgstr "把邮件送到 Pim 的小山"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
+msgid "Mail to Pim's Hill"
+msgstr "送信：Pim 的小山"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
+msgid "The next letter has Pim's name on it. The writing is very large and very neat."
+msgstr "下一封信上写着 Pim 的名字。字写得很大，也很工整。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_bell].text
+msgid "Sail out to the big bell"
+msgstr "出海去找大钟"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_bell].short
+msgid "Out to the big bell"
+msgstr "前往大钟"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_bell].desc
+msgid "It stands out at sea, halfway home. Follow the floats."
+msgstr "它立在海上，就在回家的半路上。跟着浮标走。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_bell].lines
+msgid "This one has no island on it. It says: to whoever hears the big bell. That is a long way out."
+msgstr "这封没写岛名。上面写着：致听见大钟的人。那可是在很远的海上。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_home].text
+msgid "Bring the mail boat home"
+msgstr "把邮船开回家"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_home].short
+msgid "The last letter"
+msgstr "最后一封信"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
+msgid "Follow the floats back to your first base. One letter is left."
+msgstr "跟着浮标回到你的第一座基地。还剩一封信。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
+msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
+msgstr "我在这上面都听见了，Lumi。海上的每支队伍都停下来听。还剩一封信，信箱就在家里。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].text
+msgid "Take the mail boat out"
+msgstr "开邮船出海"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].short
+msgid "A song"
+msgstr "一首歌"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].desc
+msgid "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base."
+msgstr "港口的无线电里有什么在唱歌，声音来自水下。邮船停在你的第一座基地。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].lines
+msgid "Do you hear that, Lumi? It's on every channel. I thought the radio was broken. It isn't a bell and it isn't a ship. I think something is singing down there."
+msgstr "你听见了吗，Lumi？每个频道都有。我还以为无线电坏了。不是钟，也不是船。我觉得有什么在下面唱歌。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].text
+msgid "Follow the song over the sea"
+msgstr "循着歌声出海"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].short
+msgid "Follow the song"
+msgstr "循着歌声走"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].lines
+msgid "There is no place on the map for a song, Lumi. Listen, and steer to where it gets louder. I'll listen too."
+msgstr "地图上可没有歌声的位置，Lumi。仔细听，往声音更响的地方开。我也一起听。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].text
+msgid "Follow the song further out"
+msgstr "循着歌声去更远的海上"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].short
+msgid "Further out"
+msgstr "更远的海上"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].lines
+msgid "A whale. A real one, Lumi. I have nothing in my files that is still alive and that big. It's calling again, further out."
+msgstr "是鲸鱼。真正的鲸鱼，Lumi。我的资料里没有哪种还活着的东西有这么大。它又在叫了，在更远的地方。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].text
+msgid "Find out where the song ends"
+msgstr "找到歌声的尽头"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].short
+msgid "Where it ends"
+msgstr "歌声的尽头"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].lines
+msgid "Whales heard: one. That was years ago, and it's still the same one. Why would it stay here?"
+msgstr "听见的鲸鱼：一头。那是好多年前的事了，可现在还是同一头。它为什么要留在这里？"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].text
+msgid "Cut the whale out of the nets"
+msgstr "把鲸鱼从渔网里救出来"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].short
+msgid "The nets"
+msgstr "渔网"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].desc
+msgid "Follow the floats. Bring the boat slowly alongside and cut the net."
+msgstr "跟着浮标走。把船慢慢靠到它身边，割断渔网。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].lines
+msgid "Those are Corran's nets. They hung them here and went home. Go gently, Lumi. It doesn't know yet that you're different."
+msgstr "那是 Corran 的渔网。他们把网挂在这儿，就回家了。轻一点，Lumi。它还不知道你和他们不一样。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].text
+msgid "Lead the whale past the old bells"
+msgstr "带鲸鱼穿过那些旧钟"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].short
+msgid "Lead the whale"
+msgstr "给鲸鱼带路"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].lines
+msgid "It listens to find its way, and all it can hear is scrap. Every one of those wreck bells is clanging. Sail ahead, tie them up, and it will follow you out."
+msgstr "它靠听声音认路，可听到的全是破铜烂铁。那些沉船的钟全在哐哐响。你开在前面，把钟绑住，它就会跟着你出去。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].text
+msgid "Bring the whale to deep water"
+msgstr "带鲸鱼去深水"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].short
+msgid "Deep water"
+msgstr "深水"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
+msgid "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+msgstr "那是最后一口钟。我听见海浪了，Lumi。只有海浪。带它去水深的地方吧。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].text
+msgid "Take the whale log to North Quay"
+msgstr "把鲸鱼日志送到北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].short
+msgid "The whale log"
+msgstr "鲸鱼日志"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].desc
+msgid "The school's box still hangs on the landing at North Quay. Follow the floats."
+msgstr "学校的箱子还挂在北码头的着陆平台上。跟着浮标走。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].lines
+msgid "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+msgstr "原来有两头，Lumi。一直以来，一头在呼唤，另一头也在回应。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].text
+msgid "Load the young mangroves at North Quay"
+msgstr "在北码头装上红树苗"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].short
+msgid "Young mangroves"
+msgstr "红树苗"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].desc
+msgid "A tray of them waits on the landing at North Quay. The mail boat comes along."
+msgstr "一盘树苗放在北码头的着陆平台上。邮船会一起去。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].lines
+msgid "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
+msgstr "外海有些小岛，哪支队伍都到不了，Lumi。太小了，穿梭机停不下，而且还满是垃圾。有人在码头上留了一盘红树苗。它们的根能护住一片岸。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].text
+msgid "Plant the mangroves on Chair Islet"
+msgstr "在椅子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].short
+msgid "Chair Islet"
+msgstr "椅子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].desc
+msgid "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair."
+msgstr "跟着浮标走，然后上岸。清理每个标记的六角格，在那里种一棵红树，再看看那把躺椅。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].lines
+msgid "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
+msgstr "先去最远的那座，再一路往回走。海图上叫它椅子小岛。我不知道为什么。这张海图很小。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].text
+msgid "Plant the mangroves on Sign Islet"
+msgstr "在牌子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].short
+msgid "Sign Islet"
+msgstr "牌子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].desc
+msgid "Sail on, clear the marked hexes and plant. Somebody left a sign there."
+msgstr "继续航行，清理标记的六角格，然后种树。有人在那里留了一块牌子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].lines
+msgid "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
+msgstr "A. 哈多。就是投诉海鸥的那个人。下一座小岛上有他的笔迹，字写得非常大。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].text
+msgid "Plant the mangroves on Kettle Islet"
+msgstr "在水壶小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].short
+msgid "Kettle Islet"
+msgstr "水壶小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
+msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+msgstr "就在附近。清理标记的六角格，种树，再看看炉子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "It is only a short way to the next one. He did not get far from those gulls."
+msgstr "下一座很近。他没能躲开那些海鸥多远。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].text
+msgid "Plant the mangroves on Turtle Islet"
+msgstr "在海龟小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].short
+msgid "Turtle Islet"
+msgstr "海龟小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
+msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+msgstr "继续航行，清理标记的六角格，然后种树。那里有什么东西被网缠住了。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
+msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
+msgstr "下一座小岛上有东西在动，Lumi。很慢。我想它需要你。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].text
+msgid "Plant the mangroves on Hat Islet"
+msgstr "在帽子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].short
+msgid "Hat Islet"
+msgstr "帽子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
+msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+msgstr "最后一座，靠近码头。清理标记的六角格，种树，再找到哈多先生留下的最后一样东西。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "One islet left. From up here I can see six stakes and one hat."
+msgstr "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
+msgid "Bring Mr. Haddow's hat back to North Quay"
+msgstr "把哈多先生的帽子送回北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].short
+msgid "The hat"
+msgstr "帽子"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].desc
+msgid "It belongs on the landing at the quay, by the trees he planted."
+msgstr "它该放在码头的着陆平台边，挨着他种的那些树。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].lines
+msgid "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
+msgstr "原来码头上的树是他种的。躲了那么久的清静，最后却给海鸥种了一个家。把帽子还给他吧，Lumi。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_log].text
+msgid "Read the ferry's log at the Old Ferry Dock"
+msgstr "在旧渡口读渡船日志"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_log].short
+msgid "The ferry's log"
+msgstr "渡船日志"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_log].desc
+msgid "It lies open on the landing. The mail boat comes along."
+msgstr "它摊开放在渡口上。邮船会一起去。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_log].lines
+msgid "Pim's letter keeps coming back to me, Lumi. They left on the last ferry. I have looked through every harbour book on this sea, and nobody wrote down that it came in."
+msgstr "我总想起 Pim 的那封信，Lumi。他们坐最后一班渡船走了。我翻遍了这片海上每一本港口记录，没有人写过它到港。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_1].text
+msgid "Take a bearing from Red Cape"
+msgstr "在红角测方位"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_1].short
+msgid "Bearing: Red Cape"
+msgstr "方位：红角"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_1].desc
+msgid "Sail to the lookout and look through the spyglass. Find the sea mark its note describes."
+msgstr "开船去守望台，用望远镜看。找到纸条上写的海上标志。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_1].lines
+msgid "Three people saw her lamp. If we know which way each of them was looking, we know where she was. The first lookout is on Red Cape."
+msgstr "有三个人看见过它的灯。只要知道他们各自朝哪边看，就知道它当时在哪里。第一座守望台在红角。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_2].text
+msgid "Take a bearing from Long Neck"
+msgstr "在长颈角测方位"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_2].short
+msgid "Bearing: Long Neck"
+msgstr "方位：长颈角"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_2].desc
+msgid "The second lookout. Look for the two white posts out at sea."
+msgstr "第二座守望台。找海上的两根白柱子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_2].lines
+msgid "One line on the chart. She was somewhere along it. A second line will cross it, and then we have a place."
+msgstr "海图上有了一条线。它就在这条线上的某个地方。再有一条线和它相交，我们就有位置了。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_3].text
+msgid "Take a bearing from Gull Head"
+msgstr "在鸥头角测方位"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_3].short
+msgid "Bearing: Gull Head"
+msgstr "方位：鸥头角"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_3].desc
+msgid "The last lookout. This note counts in fingers, and the spyglass shows them."
+msgstr "最后一座守望台。这张纸条用手指来量，望远镜里会显示指宽。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_3].lines
+msgid "Two lines cross in open water. I would like to be sure, though. The last lookout had two people in it. They will have argued about it."
+msgstr "两条线在开阔的海面上相交。不过我还想再确认一下。最后那座守望台里有两个人。他们肯定为这事争过。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_chart].text
+msgid "Mark the crossing on the sea chart"
+msgstr "在海图上标出交点"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_chart].short
+msgid "Mark the crossing"
+msgstr "标出交点"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_chart].desc
+msgid "The chart lies at the lookout on Gull Head. Mark the spot where the lines meet."
+msgstr "海图在鸥头角的守望台。标出几条线相交的地方。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_chart].lines
+msgid "All three meet, Lumi. Mark the spot."
+msgstr "三条线都交上了，Lumi。把那个地方标出来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_sound].text
+msgid "Find the wreck with the sounding line"
+msgstr "用测深绳找到沉船"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_sound].short
+msgid "The sounding line"
+msgstr "测深绳"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_sound].desc
+msgid "Sail into the ring of floats and stop. Lower the line in different places. The shallower, the closer."
+msgstr "把船开进浮子围成的圈里停下。在不同的地方放绳。越浅就越近。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_sound].lines
+msgid "That is where they saw her, not where she lies. She may have drifted. There is a sounding line on the boat: a lead weight and a lot of rope. The sea floor should rise where she is."
+msgstr "那是他们看见它的地方，不是它沉没的地方。它可能漂走了。船上有一根测深绳：一个铅锤和很长的绳子。它在哪里，哪里的海底就应该高一些。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_raise].text
+msgid "Bring up what the Marigold left behind"
+msgstr "捞起金盏花号留下的东西"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_raise].short
+msgid "The Marigold"
+msgstr "金盏花号"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_raise].desc
+msgid "Stop over the wreck and look down through the water glass. Three things to lift with the hook."
+msgstr "停在沉船上方，用观水镜往下看。有三样东西要用吊钩捞上来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_raise].lines
+msgid "Wood. That is her deck, Lumi. I am not going to guess what is down there. You have a hook and a steady hand. Look for her bell, and for the purser's box."
+msgstr "是木头。那是它的甲板，Lumi。下面有什么，我不想乱猜。你有吊钩，手也很稳。找找它的钟，还有事务长的盒子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_home].text
+msgid "Hang the Marigold's bell at the Old Ferry Dock"
+msgstr "把金盏花号的钟挂在旧渡口"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_home].short
+msgid "Hang up the bell"
+msgstr "挂上钟"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_home].desc
+msgid "Bring the bell and the list home to the ferry's own landing."
+msgstr "把钟和名单带回渡船自己的渡口。"
+
+#: data/planets/tidewell/route.json:objectives[tw_lost_home].lines
+msgid "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
+msgstr "四百一十二个人，每个名字旁边都打了勾。我读了三遍。把它的钟带回家吧，Lumi。"
+
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
 msgstr "从信号塔回应港口的无线电"
@@ -25015,8 +27049,8 @@ msgid "The radio has been calling all this time. Go to the signal tower at your 
 msgstr "无线电一直在呼叫。去你第一个基地的信号塔，给它回音吧。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
-msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
+msgstr "信都送到了，钟声也响起来了。港口的无线电还在问有没有人。去告诉它吧，Lumi。"
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
@@ -25042,18 +27076,6 @@ msgstr "清理任意基地附近标记的六角格。你留下的队伍会继续
 msgid "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
 msgstr "五分之一的海。红树林的根抓住了淤泥，和电台里说的一样。"
 
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].text data/planets/tidewell/route.json:goals[tw_tern_rocks].short
-msgid "Wake Tern Rocks"
-msgstr "唤醒燕鸥礁"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].desc
-msgid "Fly to Tern Rocks and light the Tern Light."
-msgstr "飞到燕鸥礁，点亮燕鸥灯。"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].lines
-msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
-
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
 msgstr "把 Tidewell 清理到 30%"
@@ -25069,30 +27091,6 @@ msgstr "清理任意基地附近标记的六角格。每座基地的机器人也
 #: data/planets/tidewell/route.json:goals[tw_pct30].lines
 msgid "The grey is going out of the water. From orbit the shallows look like glass."
 msgstr "水里的灰色正在褪去。从轨道上看，浅滩就像玻璃一样。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].text data/planets/tidewell/route.json:goals[tw_sunk_pier].short
-msgid "Wake the Sunk Pier"
-msgstr "唤醒沉没的栈桥"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].desc
-msgid "Fly to the Sunk Pier and clear the Pier Stack."
-msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].lines
-msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].text data/planets/tidewell/route.json:goals[tw_far_rig].short
-msgid "Wake Far Rig"
-msgstr "唤醒远海平台"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].desc
-msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].lines
-msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
@@ -25142,6 +27140,42 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
 
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].name
+msgid "The reef awake"
+msgstr "醒着的珊瑚礁"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].desc
+msgid "On a warm night the whole reef lit itself. Everything that lived there came out to see."
+msgstr "一个温暖的夜晚，整片珊瑚礁自己亮了起来。住在那里的生灵全都出来看。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].wren
+msgid "It made its own light. We only have to give it clean water."
+msgstr "它自己就会发光。我们只要给它干净的水。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
+msgid "The evening ferry"
+msgstr "傍晚的渡船"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].desc
+msgid "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea."
+msgstr "每天傍晚，渡船把岛上的人们送回家。海上还有几条船没回来，就有人挂起几盏灯笼。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].wren
+msgid "They counted the boats in every night. I like these people."
+msgstr "他们每晚都数着船一条条回来。我喜欢这些人。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].name
+msgid "The gardeners"
+msgstr "种树的人"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].desc
+msgid "It rained on the day they planted the mangroves. The last boat waited until they were done."
+msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
+msgid "They knew they would never see them grown. You have, {name}."
+msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
 #~ msgid "Clean 15% of Ochre"
 #~ msgstr "把 Ochre 清理到 15%"
 
@@ -25168,6 +27202,111 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 
 #~ msgid "Ochre to 11%"
 #~ msgstr "Ochre 达到 11%"
+
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "唤醒燕鸥礁"
+
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "飞到燕鸥礁，点亮燕鸥灯。"
+
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
+
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "唤醒沉没的栈桥"
+
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
+
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
+
+#~ msgid "Wake Far Rig"
+#~ msgstr "唤醒远海平台"
+
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
+
+#~ msgid "The Cradle is home."
+#~ msgstr "Cradle号到家了。"
+
+#~ msgid "MADE FROM TRASH, WITH CARE"
+#~ msgstr "以垃圾制成，用心打造"
+
+#~ msgid "Thank you for playing."
+#~ msgstr "感谢游玩。"
+
+#~ msgid "Your crews are still tending the worlds below."
+#~ msgstr "你的队伍还在照料下方的星球。"
+
+#~ msgid "Credits"
+#~ msgstr "制作人员"
+
+#~ msgid "CREDITS"
+#~ msgstr "制作人员"
+
+#~ msgid ""
+#~ "[b][color=#%s]GREENFALL[/color][/b]\n"
+#~ "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
+#~ "\n"
+#~ msgstr ""
+#~ "[b][color=#%s]GREENFALL[/color][/b]\n"
+#~ "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
+#~ "\n"
+
+#~ msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
+#~ msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
+
+#~ msgid "%s [color=#%s]by %s[/color]"
+#~ msgstr "%s [color=#%s]作者：%s[/color]"
+
+#~ msgid "Where: Wherever trash is still piled up."
+#~ msgstr "出没：垃圾还堆着的地方。"
+
+#~ msgid "Sell three bales for Ice"
+#~ msgstr "卖掉三个捆包换冰"
+
+#~ msgid "Clean 5% of Rime"
+#~ msgstr "把 Rime 清理到 5%"
+
+#~ msgid "Run two Frost Plows"
+#~ msgstr "运行 2 台 Frost Plow"
+
+#~ msgid "Two Frost Plows"
+#~ msgstr "2 台 Frost Plow"
+
+#~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
+
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "找到 Verdance 上全部 29 件奇物。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "找到全部六件荒野奇物。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "造访三种不同生物群系中的荒野基地。"
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
 
 #~ msgid "Distance rolled"
 #~ msgstr "行驶距离"
@@ -25199,6 +27338,9 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "Jets under the treads. Lumi floats across lakes."
 #~ msgstr "履带下面的喷口。Lumi 能飘过湖面。"
 
+#~ msgid "It lies on the water off your first base. Follow the marker and press E."
+#~ msgstr "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
+
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "委托完成。去工作台领取。"
 
@@ -25223,8 +27365,14 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "Press E at each round bed in front of the old truck."
 #~ msgstr "到老卡车前面的每个圆形花坛旁按 E。"
 
+#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
+#~ msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "工作台，“升级”页签。在这片寸草不生的地方，建起一座花园院子。"
+
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "轧钢厂的吊车还能用。清理钢卷堆场，启动吊车。"
@@ -25361,39 +27509,6 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
 
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "海图边缘，Corran 的最后一座平台。"
-
-#~ msgid "Clean 10% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 10%"
-
-#~ msgid "Tidewell to 10%"
-#~ msgstr "Tidewell 达到 10%"
-
-#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "岛屿已经清理了十分之一。从驳船上能看见浅滩渐渐变绿。"
-
-#~ msgid "Clean 14% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 14%"
-
-#~ msgid "Tidewell to 14%"
-#~ msgstr "Tidewell 达到 14%"
-
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
-
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
-
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
-
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
-
 #~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
 #~ msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
 
@@ -25403,8 +27518,17 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
 
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "在工作台的“建造”页签选择机器人舱。"
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
+
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
+
+#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
+#~ msgstr "CD 藏在北码头、Corran 平台和矿石驳船。"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
@@ -25414,9 +27538,6 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 
 #~ msgid "An old station off the route. Wake it for parts."
 #~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
-
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "把 Rime 清理到 10%"
 
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "先在“建造”页签建好机器人苗圃。"
@@ -25445,8 +27566,74 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
 
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "在工作台的“建造”页签选择机器人舱。"
+
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "机架修复完毕。在工作台的“建造 → 机器”中可以找到机器人制造机。"
+
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
+
+#~ msgid "One more base. The boats here steered home by a bell."
+#~ msgstr "还差一座基地。这里的船以前是跟着钟声回家的。"
+
+#~ msgid "The bell is ringing, and Rime is on the chart."
+#~ msgstr "钟声响起来了，Rime 也标在了海图上。"
+
+#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
+#~ msgstr "工作台，“建造”页签。没有它，WREN 联系不到 Tidewell。"
+
+#~ msgid "The tower is in the workbench's Build tab."
+#~ msgstr "信号塔在工作台的“建造”页签里。"
+
+#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
+#~ msgstr "岛上的人在每个码头都放着音乐。在你去过的基地周围找找看。"
+
+#~ msgid "Wake Pim's Hill"
+#~ msgstr "唤醒 Pim 的小山"
+
+#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
+#~ msgstr "飞到 Pim 的小山，唤醒山顶水泵。从山顶能看到整座港口。"
+
+#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
+#~ msgstr "那座小山漂来过一封瓶中信。写信的 Pim 才九岁。我们去看看 Pim 当时能看到什么。"
+
+#~ msgid "Wake the Old Ferry Dock"
+#~ msgstr "唤醒旧渡口"
+
+#~ msgid "Wake the Ferry Dock"
+#~ msgstr "唤醒渡口"
+
+#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
+#~ msgstr "飞到旧渡口，唤醒渡口起重机。"
+
+#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
+#~ msgstr "渡船以前开往这片海上的每座岛。时刻表还贴在墙上。"
+
+#~ msgid "Wake Kelp Shallows"
+#~ msgstr "唤醒海带浅滩"
+
+#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
+#~ msgstr "飞到海带浅滩，唤醒海带桅杆。"
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "海图边缘，Corran 的最后一座平台。"
+
+#~ msgid "Clean 10% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 10%"
+
+#~ msgid "Tidewell to 10%"
+#~ msgstr "Tidewell 达到 10%"
+
+#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
+#~ msgstr "岛屿已经清理了十分之一。从驳船上能看见浅滩渐渐变绿。"
+
+#~ msgid "Clean 14% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 14%"
+
+#~ msgid "Tidewell to 14%"
+#~ msgstr "Tidewell 达到 14%"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "唤醒全部六座基地，达成离开 Verdance 的目标。"

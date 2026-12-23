@@ -254,6 +254,7 @@ func _globe_save(pct: Array = [1200, 10000], hubs: Dictionary = {"500": [80000.0
 
 func _save_two_worlds(home_save: Dictionary = {}) -> String:
 	var keep_dir := SaveManager.dev_dir
+	SaveManager._timer = 0.0  # a dev folder turns the autosave on: not in the middle of this test, over slot 0
 	SaveManager.dev_dir = "away_sparse_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	CradleMode.profile = CradleMode.from_dict({"current": 2, "worlds": [
 		{"index": 0, "slot": 0, "name": "Verdance", "planet": "verdance"},

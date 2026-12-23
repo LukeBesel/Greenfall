@@ -4,6 +4,7 @@ extends Control
 
 const Art := preload("res://ui/album_art.gd")
 const Controls := preload("res://ui/record_controls.gd")
+const Wave := preload("res://ui/song_wave.gd")
 const ICE := Color("53f6ff")
 const HONEY := Color("ffc167")
 const GAP := 14.0
@@ -20,7 +21,8 @@ var song := ""
 var _name: Label
 var _cover := Art.photo()
 var _sleeve := Panel.new()
-var _fraction := 0.0
+var wave := Wave.new()  # the song's place, drawn as a line that moves with the music
+var _scratched := false
 var _tick := 0.0
 var _glass: StyleBoxFlat
 var _inset := 0.0
@@ -63,6 +65,7 @@ func _ready() -> void:
 	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_name)
+	add_child(wave)
 	add_child(remote)
 	remote.activated.connect(func(_step: int) -> void: _tick = 0.0)
 
@@ -80,8 +83,11 @@ func _fit(view: Vector2) -> void:
 	remote.scale = Vector2.ONE * (1.0 if touch else KEYS)
 	var keys := Vector2(Controls.WIDTH, Controls.HEIGHT) * remote.scale
 	remote.position = Vector2(size.x - keys.x - 4.0, (size.y - keys.y) * 0.5)
-	_name.position = Vector2(_inset, 5.0)
-	_name.size = Vector2(maxf(0, remote.position.x - _inset - 4), size.y - 19.0)
+	_name.position = Vector2(_inset, 4.0)
+	_name.size = Vector2(maxf(0, remote.position.x - _inset - 4), size.y * 0.5 - 3.0)
+	wave.position = Vector2(_inset + 1, _name.position.y + _name.size.y)
+	wave.size = Vector2(maxf(0, _name.size.x - 4), size.y - 3.0 - wave.position.y)
+	queue_redraw()
 
 
 func _process(dt: float) -> void:
@@ -107,10 +113,14 @@ func _process(dt: float) -> void:
 		_name.text = tr(Tunes.title(song))
 		accessibility_name = _name.text
 		tooltip_text = _name.text  # a long title is cut short in the row
+		queue_redraw()
 	visible = true
-	_fraction = clampf(d.position() / maxf(d.track_length(),0.1), 0.0, 1.0)
 	remote.sync(d, false)
-	queue_redraw()
+	if _scratched != remote.scratched:
+		_scratched = remote.scratched
+		queue_redraw()
+	wave.show_song(clampf(d.position() / maxf(d.track_length(),0.1), 0.0, 1.0),
+		not remote.latched and not d.paused, HONEY if _scratched else ICE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -131,12 +141,7 @@ func _draw() -> void:
 	if not _glass:
 		return
 	draw_style_box(_glass,Rect2(Vector2.ZERO,size))
-	var ink := HONEY if remote.scratched else ICE
+	var ink := HONEY if _scratched else ICE
 	if not _sleeve.visible:
 		draw_arc(_sleeve.get_rect().get_center(),_sleeve.size.x*0.38,0,TAU,40,ink,2,true)
 		draw_circle(_sleeve.get_rect().get_center(),4,ink)
-	var w := _name.size.x - 4
-	var p := Vector2(_inset + 1, size.y - 10.0)
-	draw_line(p,p+Vector2(w,0),Color(1,1,1,0.28),2,true)
-	draw_line(p,p+Vector2(w*_fraction,0),ink,2,true)
-	draw_circle(p+Vector2(w*_fraction,0),2.6,Color.WHITE,true,-1,true)

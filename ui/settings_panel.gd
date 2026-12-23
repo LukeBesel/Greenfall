@@ -21,6 +21,7 @@ const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.5]
 ## Darken whatever is behind the panel (off when the host already dims).
 var dim_background: bool = true
 var is_open: bool = false
+var _licenses: LicensesPage
 
 var _tab_buttons: Array[Button] = []
 var _pages: Array[VBoxContainer] = []
@@ -273,6 +274,11 @@ func _back_pressed() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _licenses != null:  # it is on top: only its own keys
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+			_licenses.close()
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		_back_pressed()
@@ -736,6 +742,28 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
+	_section(p, tr("About"))
+	var lic := _value_button()
+	lic.text = tr("Read")
+	lic.pressed.connect(open_licenses)
+	_licenses_btn = lic
+	_row(p, tr("Licenses"), lic, tr("Notices for the engine, fonts, models and textures."))
+
+
+var _licenses_btn: Button
+
+
+## The notices the game has to carry, over this panel. Back or Esc returns to the row.
+func open_licenses() -> void:
+	if _licenses != null:
+		return
+	_licenses = LicensesPage.new()
+	add_child(_licenses)
+	_licenses.closed.connect(func() -> void:
+		_licenses.queue_free()
+		_licenses = null
+		if is_instance_valid(_licenses_btn) and _licenses_btn.is_visible_in_tree():
+			_licenses_btn.grab_focus())
 
 
 ## [a11y] Every accessibility option in one place, each with a line on what it does. Every change

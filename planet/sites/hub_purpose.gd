@@ -21,6 +21,7 @@ const POLL_S: float = 0.5
 ## a second beam beside the card's, and over every woken base for good.)
 const BEACON_H: float = 7.0
 const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
+const LANDMARK_KEEP_M: float = 5.0  # this near, a wake that can be paid keeps E from a bale
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
 const CREAM := Color(0.98, 0.93, 0.8)
@@ -97,8 +98,9 @@ func _register_spot() -> bool:
 		return true
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		(ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying,
+		var e: Dictionary = (ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying,
 			func() -> Dictionary: return HubPlan.wake_cost(planet))
+		(ia as Interactables).mark_build(e, false, LANDMARK_KEEP_M, func() -> bool: return can_wake(site) and not needs_supply_upgrade(site))
 		_spot_registered = true
 	return _spot_registered
 
@@ -251,7 +253,11 @@ func steps(i: int) -> Array:
 				d["have"] = 1 if FarYard.is_built(i, str(d["id"])) else 0
 			"robot":  # this base's own robots, built at its Bot Bay
 				d["need"] = int(s.get("count", 1))
-				d["have"] = mini(int(crew_summary(i).get("robots", 0)), int(d["need"]))
+				d["have"] = int(crew_summary(i).get("robots", 0))
+				d["kind"] = _asked_kind(s)
+				if d["kind"] != "":
+					d["have"] = _of_kind(i, str(d["kind"]))
+				d["have"] = mini(int(d["have"]), int(d["need"]))
 			"job":  # work only this base has
 				var count: Vector2i = HubPlan.job_count(i, s)
 				d["id"] = str(s.get("id", ""))
@@ -300,6 +306,8 @@ func step_text(i: int, d: Dictionary) -> String:
 				return tr("Build the trash bin on the marked spot.")
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
 		"robot":
+			if d.get("kind", "") != "":
+				return tr("Build a %s at the Bot Bay") % tr(str(Economy.robots[d["kind"]].name))
 			if int(d.get("need", 1)) <= 1:
 				return tr("Build a robot at the Bot Bay")
 			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
@@ -458,6 +466,20 @@ func _update_levels() -> void:
 
 
 # --- Robots (v6crew's SphereCrew.hub_summary when present) ------------------------------------------
+
+## A chain's robot step may name the robot its base needs ("kind": a water robot where the trash
+## lies in the sea). Until its plans are in, any robot will do.
+static func _asked_kind(step: Dictionary) -> String:
+	var kind: String = str(step.get("kind", ""))
+	return kind if Economy.robots.has(kind) and Research.robot_unlocked(kind) else ""
+
+
+func _of_kind(i: int, kind: String) -> int:
+	var crew: SphereCrew = so.crews.crew if so.crews else null
+	if crew == null:
+		return 0
+	return crew.hub_robots(int(sm.sites[i]["cell"])).filter(func(u: Dictionary) -> bool: return str(u.get("type", "")) == kind).size()
+
 
 func crew_summary(i: int) -> Dictionary:
 	var crew: Variant = so.crews.crew if so.crews else null

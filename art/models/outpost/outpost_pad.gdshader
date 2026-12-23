@@ -22,6 +22,9 @@ uniform float normal_strength = 0.115;
 uniform float brightness = 1.0;
 uniform float spec = 0.36;
 uniform bool patched_apron = false;
+// Which base this is (0 = as painted). The far bases share one picture: with it each has its own
+// dry and wet slabs, so they do not all show the same puddle in the same place.
+instance uniform float lot = 0.0;
 
 varying vec3 opos;
 varying vec3 onrm;
@@ -32,6 +35,20 @@ void vertex() {
 	onrm = NORMAL;
 	// The full landing pad belongs to the central TownLife block.
 	v_repair = life_on > 0.5 ? textureLod(life_tex, vec2(8.5) / 16.0, 0.0).a : 0.0;
+}
+
+float pad_hash(vec2 p) {
+	p = fract(p * vec2(0.1031, 0.1030));
+	p += dot(p, p.yx + 33.33);
+	return fract((p.x + p.y) * p.x);
+}
+
+float pad_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(pad_hash(i), pad_hash(i + vec2(1.0, 0.0)), f.x),
+			mix(pad_hash(i + vec2(0.0, 1.0)), pad_hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
 void fragment() {
@@ -46,6 +63,20 @@ void fragment() {
 	float bed = textureLod(orm_tex, UV, slab_lod + v_repair).g;
 	float stone = smoothstep(0.65, 0.98, orm.r) * (1.0 - orm.b);
 	orm.g = mix(orm.g, bed, 0.87 * stone);
+	if (lot > 0.5) {
+		vec2 at = opos.xz + lot * vec2(37.3, 19.1);
+		float low = pad_noise(at * 0.21) * 0.65 + pad_noise(at * 0.83) * 0.35;
+		float slab_top = (1.0 - orm.b) * (1.0 - smoothstep(9.0, 9.3, max(abs(opos.x), abs(opos.z))));
+		orm.g = mix(orm.g, max(orm.g, 0.66), slab_top * (1.0 - smoothstep(0.46, 0.60, low)));  // dried up here
+		orm.g = mix(orm.g, 0.09, slab_top * smoothstep(0.715, 0.745, low + 0.05 * (pad_noise(at * 3.1) - 0.5)));  // stands here
+		a *= mix(1.0, mix(0.84, 1.14, pad_noise(at * 0.13 + 7.0)), slab_top);
+		// The one bright rusted plate is not at every base. Rust
+		// has over twice as much red as green; the yellow safety paint has not.
+		vec3 lin = OUTPUT_IS_SRGB ? a * a : a;
+		float oxide = smoothstep(1.65, 2.1, lin.r / (lin.g + 0.002));
+		float rust = oxide * step(0.4, fract(lot * 0.37));
+		a = mix(a, vec3(dot(a, vec3(0.4, 0.4, 0.2))) * vec3(1.05, 1.0, 0.94), rust);
+	}
 	vec3 n = textureLod(nrm_tex, UV, max(2.15, slab_lod - 0.48)).xyz;
 	float upright = 1.0 - smoothstep(0.35, 0.7, abs(onrm.y));
 	vec2 duv = mix(opos.xz, vec2(opos.x + opos.z, opos.y * 1.7), upright) * detail_scale;
@@ -91,7 +122,8 @@ void fragment() {
 		orm.g = mix(orm.g, 0.57, coat);
 		// Refinish the three bolted panels from build_pad_maps.py. Their
 		// oxidised pixels have almost zero metallic, just like the apron.
-		if (patched_apron) {
+		// The far bases have the same three panels in the same places.
+		if (patched_apron || lot > 0.5) {
 			vec2 m = (UV - 0.5) * 21.0;
 			vec2 p = abs(m - vec2(2.3, 2.7)) - vec2(0.85, 0.575);
 			vec2 q = abs(m - vec2(-3.3, -8.0)) - vec2(0.625);

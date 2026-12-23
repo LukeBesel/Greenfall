@@ -1991,13 +1991,13 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
 	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
-	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre and Tidewell have every base in their story
 	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
 	assert_false(rows[1].has("gift"), "the main path names its own reward")
-	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
+	assert_eq(rows[2].get("gift", {}), {} if sides.is_empty() else HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)

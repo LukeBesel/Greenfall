@@ -1,0 +1,23 @@
+{
+  "_doc": "The last mail (mail_run.gd, mail_boat.gd): the mail boat's round over the sea before the harbour radio is answered. Metres, metres per second. stops: the bases the round calls at, in order; -1 is the big bell halfway to the next stop. spots: what lies in the lane of each leg; every sack_every-th is a floating mail sack, the others are sunken bell buoys. A leg's card step in route.json has target = its spots + 1, the letter.",
+  "stops": [0, 4, 1, 7, 3, 6, -1, 0],
+  "spots": [7, 7, 6, 8, 5, 3, 3],
+  "sack_every": 3,
+  "side_m": 6.0,
+  "use_m": 10.0,
+  "landing_m": 16.0,
+  "float_every_m": 45.0,
+  "see_m": 450.0,
+  "boat": {
+    "clean_ms": 15.0,
+    "plough_ms": 11.0,
+    "boost": 1.35,
+    "accel": 5.0,
+    "decel": 4.0,
+    "turn": 2.6,
+    "deck_m": 0.72,
+    "plough_ahead_m": 9.0,
+    "plough_every_s": 0.1,
+    "board_m": 5.0
+  }
+}

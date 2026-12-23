@@ -698,6 +698,7 @@ func _after_film() -> void:
 	BloomFinale.wrapping_up = true  # no other story moment or end card starts in between
 	var tree: SceneTree = get_tree()
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Audio.film_plays = true  # the ending's music goes on under the numbers, the title and the card
 	tree.paused = true
 	EventBus.ui_modal_changed.emit(true)
 	_set_world_input(false)
@@ -705,12 +706,16 @@ func _after_film() -> void:
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.8)
 	if from < STEPS.find("stats"):
 		var numbers: EndingStats = EndingStats.open(self)
+		# Black comes up behind the fading numbers, so the yard does not show before the title.
+		numbers.closing.connect(func() -> void: create_tween().tween_property(_fade, "color:a", 1.0, 0.2))
 		await numbers.closed
+		_fade.color.a = 1.0
 		_reach("stats")
 	if from < STEPS.find("credits"):
 		if not onward:  # the roll at the end of all five worlds is still to come
 			GameState.flags["credits_seen"] = true
-		var roll: CreditsRoll = CreditsRoll.play(world)
+		var roll: CreditsRoll = CreditsRoll.play(world, _fade.color.a >= 1.0)
+		_fade.color.a = 0.0  # the title's own black is over it now
 		await roll.finished
 		_reach("credits")
 	var to_map: bool = false
@@ -740,6 +745,7 @@ func _give_back(pointer: bool = true) -> void:
 		return
 	_wrapping = false
 	BloomFinale.wrapping_up = false
+	Audio.film_plays = false
 	if is_inside_tree():
 		get_tree().paused = false
 	_set_world_input(true, pointer)

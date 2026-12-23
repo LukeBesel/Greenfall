@@ -218,6 +218,15 @@ job_walk_museum() {
 	run walk_museum_last -- --fresh --orbit --no-intro --open-planets --orbit-planet=anvil --walk-museum --museum-guide --save-dir=check_exit_museum_last_$$
 }
 
+job_walk_visions() {
+	# Every old TV of a planet flown to, tuned in, left with Esc and kept through a restart (tools/walk_visions.gd).
+	local pl
+	for pl in ochre tidewell rime anvil; do
+		run walk_visions_$pl -- --fresh --orbit --no-intro --planet-start=$pl --orbit-planet=$pl --walk-visions --save-dir=check_exit_visions_${pl}_$$
+		run walk_visions_${pl}_reload -- --orbit --no-intro --walk-visions=reload --save-dir=check_exit_visions_${pl}_$$
+	done
+}
+
 job_walk_home() {
 	# [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 	# with real keys and mouse clicks on the workbench (tools/walk_home.gd).

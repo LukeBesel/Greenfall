@@ -252,6 +252,7 @@ func _ground() -> void:
 	# Site pads can sit on any side of the sphere. Keep masks, grain and slope
 	# in the tangent frame of the camp, even when it is moved after construction.
 	ground_mat.set_shader_parameter("site_local", true)
+	ground_mat.set_shader_parameter("site_r", radius)
 	var gp := Vector3.ZERO
 	ground_mat.set_shader_parameter("moss_centre", Vector2(gp.x, gp.z))
 	ground_mat.set_shader_parameter("moss_off", 0.0)

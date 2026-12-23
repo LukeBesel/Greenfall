@@ -78,16 +78,34 @@ func planet_cap() -> int:
 	return BotFabricator.cap_for_cells(GlobeSpec.cells_for(freq)) if crew != null else 0
 
 
-## Lumi stands at a far base with no robot of its own yet. The base cannot be woken without one, and
-## no robot can be sent to a base that is not awake: a full planet must not stop that hire. Once the
-## base is awake robots can be sent there and away, so an emptied one is not new: the limit holds.
-## One robot only: a paid order waiting in this base's Bay is already its first.
-func first_here() -> bool:
+## Lumi stands at a far base that is not awake yet and has fewer robots than its own steps ask for
+## (one, or two at many bases of Ochre, Tidewell and Anvil; Coral Reach asks for a Dredger). It cannot
+## be woken without them, and no robot can be sent to a base that is not awake: a full planet must
+## not stop those hires. Once the base is awake robots can be sent there and away, so an emptied one
+## is not new: the limit holds. A paid order waiting in this base's Bay counts as hired.
+func base_wants(type_id: String) -> bool:
 	var here := here_hub()
-	if here < 0 or here == crew.hub_cell or not crew.hub_robots(here).is_empty():
+	if here < 0 or here == crew.hub_cell:
 		return false
 	var site := crew.hubs.find(here)
-	return not HubPlan.woken(site) and not bay_orders().has(str(site))
+	if HubPlan.woken(site):
+		return false
+	var team: Array[String] = []
+	for u: Dictionary in crew.hub_robots(here):
+		team.append(str(u["type"]))
+	if bay_orders().has(str(site)):
+		team.append(str(bay_orders()[str(site)].get("type", "")))
+	if team.is_empty():
+		return true
+	for step: Dictionary in HubPlan.chain(PlanetSteps.planet(), site):
+		if str(step.get("do", "")) != "robot":
+			continue
+		var kind := str(step.get("kind", ""))
+		if not Economy.robots.has(kind) or not Research.robot_unlocked(kind):
+			kind = ""  # any robot does, as HubPurpose counts it
+		if (kind == "" or kind == type_id) and (team.size() if kind == "" else team.count(kind)) < int(step.get("count", 1)):
+			return true
+	return false
 
 
 ## The goal card asks for this planet's own robot (a Frost Plow, three Sand Sifters) and there are
@@ -108,10 +126,10 @@ func join_crew(type_id: String) -> String:
 
 
 func build_block_reason(type_id: String) -> String:
-	# The one Parts Finder is not a crew robot and stays exempt. So is a far base's first robot, and the
+	# The one Parts Finder is not a crew robot and stays exempt. So are the robots a far base needs to wake, and the
 	# planet's own robot while the card asks for it (the Fabricator can fill the planet before that step).
 	var cap := planet_cap()
-	if type_id != "finder" and cap > 0 and robot_total() >= cap and not first_here() and not card_wants(type_id) \
+	if type_id != "finder" and cap > 0 and robot_total() >= cap and not base_wants(type_id) and not card_wants(type_id) \
 			and PlanetRobots.allowed_here(type_id, count(type_id)) and Research.robot_unlocked(type_id):
 		return tr("No room for more robots.")
 	if type_id == "finder":
@@ -121,6 +139,15 @@ func build_block_reason(type_id: String) -> String:
 			if order.get("type") == type_id:
 				return tr("A Parts Finder is already on order.")
 	return super.build_block_reason(type_id)
+
+
+## A robot paid for and waiting in another base's Bay already raises the next one's price. Without it
+## several Bays sold the same robot at one price, and the price jumped when the first was released.
+func _priced_count(type_id: String) -> int:
+	var n := super(type_id)
+	for order: Dictionary in bay_orders().values():
+		n += int(order.get("type") == type_id)
+	return n
 
 
 func start_order(bay: BotBay, rid: String) -> bool:

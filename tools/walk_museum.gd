@@ -77,7 +77,9 @@ func _run() -> void:
 	await _shot("wall", 1.0)
 	_place(m, orbit, Vector3(0, 0, -0.6))
 	await _shot("inside", 2.0)
-	var first: String = Museum.rows()[0][-1]
+	var row: Array = Museum.rows()[0].duplicate()
+	row.erase("visions")  # E plays a vision there (tests/test_vision_rewatch.gd)
+	var first: String = row[-1]
 	_place(m, orbit, (m.plinths[first] as Node3D).position + Vector3(0, 0, 1.1))
 	_check(await _until(func() -> bool: return m._focus_id == first, 5.0), "the plaque in front of Lumi: %s" % m._focus_id)
 	await _shot("plinth", 2.0)
