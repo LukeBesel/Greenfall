@@ -37,6 +37,7 @@ func _run() -> void:
 	_stage(ob)
 	if _dir != "":  # a software-rendered run is too slow to wait for WREN's quiet moment
 		GameState.flags[MuseumGuide.TOLD] = true
+		GameState.flags[MuseumGuide.NOTED] = true
 	_check(not Museum.built() and HubBuilds.listed(_w, "museum"), "now the Build list offers the Museum")
 	if Museum.here() != "verdance" and _dir == "":
 		_check(await _until(func() -> bool: return bool(GameState.flags.get(MuseumGuide.NOTED, false)), 120.0), "a note says the planet before can have one")
