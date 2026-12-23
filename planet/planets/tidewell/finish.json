@@ -17,13 +17,13 @@
   "schools": [
     {"_doc": "from, to: the path's ends; at_s, for_s: when it is swum; n: fish; spread: the school's half size; size: a fish's length; coat: 0 silver blue, 1 yellow, 2 orange, 3 violet", "from": [9.0, -3.3, -38.0], "to": [-9.0, -3.9, -43.0], "at_s": 19.4, "for_s": 5.6, "n": 60, "spread": [2.6, 0.9, 1.7], "size": 0.30, "coat": 0},
     {"from": [-6.0, -5.3, -40.0], "to": [6.0, -5.0, -39.0], "at_s": 19.0, "for_s": 7.0, "n": 14, "spread": [1.5, 0.45, 0.9], "size": 0.34, "coat": 1},
-    {"from": [1.0, -5.4, -36.6], "to": [-3.5, -5.5, -39.2], "at_s": 18.6, "for_s": 7.5, "n": 9, "spread": [0.8, 0.3, 0.6], "size": 0.22, "coat": 2},
-    {"from": [-10.0, -2.6, -49.0], "to": [12.0, -3.2, -52.0], "at_s": 22.8, "for_s": 10.0, "n": 80, "spread": [3.6, 1.1, 2.0], "size": 0.32, "coat": 0},
-    {"from": [2.6, -5.5, -42.6], "to": [-3.0, -5.2, -43.6], "at_s": 23.0, "for_s": 11.0, "n": 12, "spread": [1.2, 0.4, 0.7], "size": 0.32, "coat": 3},
+    {"from": [1.0, -5.4, -36.6], "to": [-3.5, -5.5, -39.2], "at_s": 18.4, "for_s": 5.4, "n": 9, "spread": [0.8, 0.3, 0.6], "size": 0.22, "coat": 2},
+    {"from": [-9.0, -1.3, -46.0], "to": [12.0, -1.7, -49.0], "at_s": 22.8, "for_s": 10.0, "n": 80, "spread": [3.6, 1.1, 2.0], "size": 0.32, "coat": 0},
+    {"from": [2.8, -4.7, -42.6], "to": [-3.0, -4.6, -43.6], "at_s": 23.0, "for_s": 11.0, "n": 12, "spread": [1.2, 0.4, 0.7], "size": 0.32, "coat": 3},
     {"from": [6.5, -0.55, 1.0], "to": [-1.5, -0.5, 3.2], "at_s": 12.6, "for_s": 5.5, "n": 14, "spread": [1.3, 0.12, 0.7], "size": 0.26, "coat": 1}
   ],
   "turtle": {"at_s": 24.0, "for_s": 8.0, "from": [3.4, -4.1, -42.0], "to": [-5.0, -3.3, -43.6], "size": 1.25},
-  "longback": {"at_s": 23.6, "for_s": 9.0, "from": [21.0, -4.6, -61.0], "to": [-13.0, -3.0, -53.0], "size": 1.7},
+  "longback": {"at_s": 23.6, "for_s": 9.0, "from": [19.0, -3.6, -58.0], "to": [-13.0, -2.7, -50.5], "size": 1.7},
   "lights": {
     "_doc": "Who answers, in this order: [x, y, z, second it comes on, kind (0 a town's lamps, 1 a lighthouse), size m]. The seconds follow the notes of tidewell_lamps (0, 0.9, 1.9, 3.0, 4.2 s after its cue). quay: the lamps on the north quay itself.",
     "up_s": 0.9,

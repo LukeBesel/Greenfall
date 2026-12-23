@@ -57,7 +57,7 @@ void fragment() {
 	float d_wake = smoothstep(-2.0, 1.5, wake_r - distance(wpos.xz, wake_at));
 	float k = tree > 0.5 ? alive : d_wake;
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(nrm, 0.0)).xyz);
-	vec3 dead = mix(vec3(0.085, 0.078, 0.06), vec3(0.19, 0.175, 0.14), clamp(wn.y * 0.6 + 0.4, 0.0, 1.0)) * (0.6 + 0.8 * grain);
+	vec3 dead = mix(vec3(0.13, 0.12, 0.095), vec3(0.29, 0.27, 0.22), clamp(wn.y * 0.6 + 0.4, 0.0, 1.0)) * (0.6 + 0.8 * grain);
 	if (tree > 0.5) {
 		dead = vec3(0.21, 0.19, 0.165) * (0.6 + 0.8 * grain);
 		alb = mix(vec3(0.30, 0.225, 0.165) * (0.6 + 0.8 * vnoise3(lpos * vec3(14.0, 3.0, 14.0))), alb, leaf);

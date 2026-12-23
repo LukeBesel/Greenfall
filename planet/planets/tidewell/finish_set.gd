@@ -43,7 +43,7 @@ const REEF: Array[Array] = [  # name, share, size from, to, how far it sinks in,
 	["sponge", 0.12, 0.6, 1.3, 0.04, [Color("ffb02e"), Color("c05be8"), Color("ff6f52"), Color("49c5b1")]],
 	["fingers", 0.19, 0.7, 1.4, 0.02, [Color("7fe0b0"), Color("ff9fb4"), Color("d5f07a"), Color("9ec4ff")]],
 ]
-const COATS: Array[Color] = [Color(0.42, 0.66, 0.92), Color(1.0, 0.84, 0.16), Color(1.0, 0.47, 0.12), Color(0.66, 0.42, 0.95)]
+const COATS: Array[Color] = [Color(0.42, 0.66, 0.92), Color(1.0, 0.84, 0.16), Color(1.0, 0.47, 0.12), Color(0.72, 0.52, 0.90)]
 
 var t: float = 0.0
 var camera: Camera3D
@@ -762,7 +762,7 @@ func seek(at: float) -> void:
 	var wake: Dictionary = _d["wake"]
 	var woke: float = maxf(0.0, t - float(wake["at_s"]))
 	var wake_r: float = woke * float(wake["mps"]) - 3.0 if id != "before" and id != "tide" else 60.0
-	var under_clean: float = lerpf(0.42, 1.0, smoothstep(0.0, 2.6, woke))
+	var under_clean: float = lerpf(0.55, 1.0, smoothstep(0.0, 2.6, woke))
 	var sun_dir: Vector3 = (SUN_DUSK if mood.z > 0.5 else SUN_DAY).normalized()
 	for pair: Array in [["mood", mood], ["sun_dir", sun_dir], ["front", front], ["clock", t], ["under", 1.0 if under else 0.0], ["under_clean", under_clean], ["wake_at", Vector2(float(wake["at"][0]), float(wake["at"][1]))], ["wake_r", wake_r]]:
 		_all(pair[0], pair[1])
@@ -832,7 +832,7 @@ func _quay_at(front: float, id: String) -> void:
 	_tree_mats[2].set_shader_parameter("leaf_k", 1.0)
 	_tree_mats[2].set_shader_parameter("alive", 1.0 if later else smoothstep(8.6, 11.5, t) * 0.88 + 0.12)
 	var by: Vector2 = Vector2(5.4, -66.0)
-	_buoy.visible = later
+	_buoy.visible = id in ["lights", "watch"]  # its float would hang over the reef
 	_buoy.transform = Transform3D(Basis(Vector3.RIGHT, 0.06 * sin(t * 1.1)) * Basis(Vector3.FORWARD, 0.09 * sin(t * 0.83 + 1.0)), Vector3(by.x, _swell(by, t), by.y))
 
 

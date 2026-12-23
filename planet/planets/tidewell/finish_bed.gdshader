@@ -43,6 +43,7 @@ void fragment() {
 	good = mix(good, turf, smoothstep(0.35, 0.65, COLOR.g + (n1 - 0.5) * 0.5) * (1.0 - wet));
 	// Foul: silt over everything, darker in the hollows; on land dead crust.
 	vec3 silt = mix(vec3(0.105, 0.095, 0.075), vec3(0.20, 0.185, 0.15), n1) * (0.55 + 0.75 * grain);
+	silt *= 1.0 + 0.5 * under;
 	vec3 alb = mix(silt, good, clean);
 	vec3 tint = sunk(wpos.y);
 	float over = 1.0 - under;

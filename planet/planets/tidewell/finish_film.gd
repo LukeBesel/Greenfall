@@ -97,6 +97,7 @@ func busy() -> bool:
 
 
 var _waited: float = 0.0
+var _dip: ColorRect
 
 
 func _process(delta: float) -> void:
@@ -147,6 +148,7 @@ func _run() -> void:
 			if _t > before and not _cine.skipped:
 				_beats(before, _t)
 				film_set.seek(_t)
+				_dip.color.a = dip_at(_d, _t)
 		skipped = _cine.skipped
 		if skipped:
 			_cine.fade_to(1.0, 0.4)
@@ -174,19 +176,13 @@ func _wait(s: float) -> void:
 		w += get_process_delta_time()
 
 
-## What falls between two seconds: sounds, and the dips to black where time or place jumps.
+## What falls between two seconds: the sounds, and the last fade.
 func _beats(before: float, now: float) -> void:
 	var fade: Dictionary = _d["fade"]
-	var dip: float = float(fade["cut_s"])
 	for s: Array in _d["shots"]:
 		var at: float = float(s[1])
 		if _crossed(before, now, at):
 			print("[tw-finish] %5.1f s  %s" % [at, str(s[0])])
-		if str(s[0]) in (_d["dips"] as Array):
-			if _crossed(before, now, at - dip):
-				_cine.fade_to(1.0, dip * 0.9)
-			elif _crossed(before, now, at):
-				_cine.fade_to(0.0, dip * 1.8)
 	if _crossed(before, now, float(_d["total_s"]) - float(fade["out_s"])):
 		_cine.fade_to(1.0, float(fade["out_s"]) * 0.95)
 	var snd: Dictionary = _d["sound"]
@@ -195,6 +191,18 @@ func _beats(before: float, now: float) -> void:
 			Audio.film_cue(str(c[1]), 1.0, 0.0)
 	if _crossed(before, now, float(snd["sting_s"])) and str(snd["sting"]) != "":
 		Audio.music_sting(str(snd["sting"]))
+
+
+## How black second `at` is: a dip where time or place jumps. Read off the clock, not started as a fade, so
+## one long frame over a cut cannot leave the screen dark.
+static func dip_at(d: Dictionary, at: float) -> float:
+	var cut: float = float(d["fade"]["cut_s"])
+	var k: float = 0.0
+	for s: Array in d["shots"]:
+		if str(s[0]) in (d["dips"] as Array):
+			var by: float = at - float(s[1])
+			k = maxf(k, smoothstep(-cut, -cut * 0.1, by) if by < 0.0 else 1.0 - smoothstep(0.0, cut * 1.8, by))
+	return k
 
 
 static func _crossed(before: float, now: float, at: float) -> bool:
@@ -212,6 +220,11 @@ func _open() -> void:
 	box.stretch = true
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(box)
+	_dip = ColorRect.new()
+	_dip.color = Color(0, 0, 0, 0)
+	_dip.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_dip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer.add_child(_dip)
 	_view = get_viewport()
 	var vp := SubViewport.new()
 	vp.world_3d = World3D.new()

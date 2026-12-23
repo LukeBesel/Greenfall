@@ -277,3 +277,16 @@ func test_with_nothing_to_play_in_it_still_finishes_once() -> void:
 func test_a_second_call_gets_the_film_already_playing() -> void:
 	var film: Node = Film.play(_world, {})
 	assert_eq(Film.play(_world, {}), film, "one film at a time")
+
+
+## A dip is read off the clock: dark on the cut, clear soon after it, whatever frames fell in between.
+func test_the_dips_open_again() -> void:
+	var film: GDScript = load("res://planet/planets/tidewell/finish_film.gd")
+	var d: Dictionary = film.call("data")
+	for s: Array in d["shots"]:
+		if not str(s[0]) in (d["dips"] as Array):
+			continue
+		var at: float = float(s[1])
+		assert_almost_eq(float(film.call("dip_at", d, at)), 1.0, 0.01, "%s: dark on the cut" % s[0])
+		assert_almost_eq(float(film.call("dip_at", d, at + 0.6)), 0.0, 0.01, "%s: open after it" % s[0])
+		assert_almost_eq(float(film.call("dip_at", d, at - 0.6)), 0.0, 0.01, "%s: open before it" % s[0])
