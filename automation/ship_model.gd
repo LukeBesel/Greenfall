@@ -645,8 +645,8 @@ func _build_banners() -> void:
 		_banners.append(mi)
 
 
-## The grounded wreck shows the damage. The coil can still make a short
-## emergency hop for supplies. Only the Gantry Crane adds a permanent frame.
+## The grounded wreck shows the damage and cannot fly. Only the Gantry Crane
+## adds a permanent frame.
 ## A rebuild drops the parked solid, which OrbitSites refits after this call.
 func refit(p_tier: int, for_flight: bool = false) -> void:
 	var fitted := HubPlan.rocket_fittings(GameState.flags)
