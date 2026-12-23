@@ -100,6 +100,10 @@ static func value_of(cond: Dictionary) -> float:
 						return 1.0
 			# [o099] Curiosities: the page counts flags.eggs_found; never read the stat lower than that.
 			if key == "eggs_found":
+				# A condition with a "planet" ("on Verdance") counts the finds made there, not the whole collection.
+				if cond.has("planet"):
+					var own: Array = GameState.flags.get("eggs_found", [])
+					return maxf(count, float(own.size())) if str(cond["planet"]) == PlanetSteps.planet() else 0.0
 				count = maxf(count, float(EasterEggs.found_count()))
 			return count
 		"junk_kg":
@@ -157,6 +161,8 @@ static func _earned_by(a: Dictionary) -> float:
 	var um: Dictionary = unlocked_map()
 	for b: Dictionary in defs():
 		var bc: Dictionary = b.get("cond", {})
+		if c.has("planet") and bc.get("planet") != c["planet"]:  # 40 finds anywhere say nothing about one planet
+			continue
 		var s: Variant = um.get(b["id"])
 		if (s is float or s is int) and str(bc.get("type", "")) == str(c.get("type", "")) and str(bc.get("key", "")) == str(c.get("key", "")) \
 				and float(bc.get("target", 1.0)) > float(c.get("target", 1.0)):

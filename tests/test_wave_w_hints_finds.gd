@@ -145,6 +145,30 @@ func test_the_find_receipt_counts_as_the_codex_does_on_a_later_world() -> void:
 	assert_eq(EasterEggs.found_count(), 4, "a find counts once")
 
 
+func _ids(tag: String, n: int) -> Array[String]:
+	var out: Array[String] = []
+	for i: int in n:
+		out.append("%s_%d" % [tag, i])
+	return out
+
+
+## "Find all 29 curiosities on Verdance" counts the finds made there; the others count them all.
+func test_the_achievement_for_one_planet_counts_only_its_own_finds() -> void:
+	GameState.stats = {"junk_removed": {}, "cubes_earned_total": [0.0, 0]}
+	GameState.flags["eggs_found"] = _ids("here", 20)
+	GameState.flags["museum_eggs"] = _ids("elsewhere", 20)
+	var got := Achievements.check_all()
+	assert_has(got, "curio_5")
+	assert_has(got, "curio_15")
+	assert_does_not_have(got, "curio_all", "20 here and 20 elsewhere are not 29 on Verdance")
+	assert_almost_eq(Achievements.progress("curio_all"), 20.0 / 29.0, 0.001)
+	GameState.flags["eggs_found"] = _ids("here", 29)
+	PlanetCfg.current = "ochre"
+	assert_does_not_have(Achievements.check_all(), "curio_all", "29 on another planet are not on Verdance")
+	PlanetCfg.current = "verdance"
+	assert_has(Achievements.check_all(), "curio_all")
+
+
 ## The line comes 6 s after the find that completes the list, never for an old one found again.
 func test_the_whole_list_is_announced_only_by_a_new_find(again: bool = use_parameters([false, true])) -> void:
 	var eggs := EasterEggs.new()

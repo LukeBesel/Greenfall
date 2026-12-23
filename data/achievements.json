@@ -594,7 +594,8 @@
    "cond": {
     "type": "stat",
     "target": 29,
-    "key": "eggs_found"
+    "key": "eggs_found",
+    "planet": "verdance"
    }
   },
   {
