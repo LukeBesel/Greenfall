@@ -508,7 +508,7 @@ func _make_gantry_works() -> void:
 		if k > 0:
 			b.box("paint:#6b6250", Vector3(0.006, 0.006, 0.24), _x(Vector3(x, 0.746, 0.262)), 0.0)
 			if not [0, 3].has(k % 7):
-				b.box("paint:#15130f", Vector3(0.028, 0.04, 0.14), _x(Vector3(x, 0.76, 0.21)), 0.006)
+				b.box("paint:#15130f", Vector3(0.028, 0.04, 0.14), _x(Vector3(x, 0.76, 0.21)), 0.0)
 	b.box(wood, Vector3(1.46, 0.3, 0.03), _x(Vector3(0, 1.0, 0.075), Vector3(-10, 0, 0)), 0.01)
 	b.box("paint:#d8cda9", Vector3(0.42, 0.3, 0.012), _x(Vector3(0.02, 1.04, 0.115), Vector3(-10, 0, 0)), 0.002)
 	for sx: float in [-0.12, 0.12]:
