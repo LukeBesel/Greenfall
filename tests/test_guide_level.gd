@@ -46,11 +46,11 @@ class Pilot extends Patch:
 
 class Juno extends GlimDirector:
 	var asked := 0
-	var free := true
+	var bar_free := true
 
 	func say_lost() -> bool:
 		asked += 1
-		return free
+		return bar_free
 
 
 ## The mail boat's two answers: the letter box behind an island, and the lane round it.
@@ -228,13 +228,28 @@ func test_lost_follows_the_level_and_waits_for_the_bar() -> void:
 	_lost(o, Objectives.LOST_S * 2.0)
 	assert_eq(juno.asked, 0)
 	Settings.guide_level = Access.Guide.STRONG
-	juno.free = false
+	juno.bar_free = false
 	_lost(o, Objectives.LOST_STRONG_S + 3.0)
 	assert_gt(juno.asked, 0)
 	assert_eq(o.lost_tips, 0)
-	juno.free = true
+	juno.bar_free = true
 	_lost(o, 1.0)
 	assert_eq(o.lost_tips, 1, "said as soon as the bar is free")
+
+
+func test_a_wait_is_not_lost() -> void:
+	var w := _world([{"id": "wait", "text": "Wait", "type": "stat", "key": "test_guide_level", "target": 1, "wait_flag": "test_guide_level_plans"}])
+	var o := w.objectives as Card
+	var juno := _juno(w)
+	_lost(o, Objectives.LOST_S * 2.0)
+	assert_eq(juno.asked, 0, "the plans come by themselves")
+	GameState.flags["test_guide_level_plans"] = true
+	o.target = {"to": "", "row": []}
+	_lost(o, Objectives.LOST_S * 2.0)
+	assert_eq(juno.asked, 0, "nor is a step without a place")
+	o.target = {"to": "bench", "row": []}
+	_lost(o, Objectives.LOST_S + 5.0)
+	assert_eq(juno.asked, 1)
 
 
 # --- Show me the way ---------------------------------------------------------------------------------
