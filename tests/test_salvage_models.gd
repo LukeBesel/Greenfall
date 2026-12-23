@@ -345,7 +345,7 @@ func test_street_finds_stay_one_pickup_in_their_existing_slots() -> void:
 
 
 func test_street_looks_keep_some_signs_and_shards_and_skip_the_many_surface_row() -> void:
-	var glass_counts := [0, 0, 0, 0]
+	var glass_counts := [0, 0, 0, 0, 0, 0]
 	var pails := 0
 	for k: int in 1024:
 		var glass := JunkLooks.pick("wine_bottles_01", 16 * 4096 + k)
@@ -355,8 +355,9 @@ func test_street_looks_keep_some_signs_and_shards_and_skip_the_many_surface_row(
 		if plastic == "WetFloorSign_01#0":
 			pails += 1
 	assert_eq(glass_counts.reduce(func(a, b): return a + b), 1024)
-	for count: int in glass_counts:
-		assert_between(count, 196, 316)
+	for k: int in glass_counts.size():
+		var due: float = 1024.0 * float(JunkLooks.variants("wine_bottles_01")[k]["share"])
+		assert_between(float(glass_counts[k]), due * 0.7, due * 1.3)
 	assert_between(pails, 590, 750)
 
 
@@ -394,8 +395,8 @@ func test_street_glass_varies_in_one_hex_and_survives_a_partial_sweep() -> void:
 			else:
 				assert_eq(key, before[pid], "collecting one piece leaves every other silhouette alone")
 		if pass_id == 0:
-			assert_eq(shown.size(), 4)
+			assert_gt(shown.size(), 4, "most of the six kinds of glass among eight pieces")
 			for count: int in shown.values():
-				assert_eq(count, 2)
+				assert_lt(count, 3)
 			field.piece_alive[0] = 0
 			field.piece_alive[3] = 0

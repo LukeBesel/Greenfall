@@ -339,7 +339,25 @@ func _focus_first() -> void:
 
 # --- UI -------------------------------------------------------------------------------
 
+var _ui_locale: String = ""  # the language the menu was built in
+
+
+## Another language was chosen in Settings: the menu is built again in it, at once and without the
+## fade of the first time. CONTINUE, PROFILES and QUIT stayed in the old one until the next start.
+func _rebuild_ui() -> void:
+	_ui.get_parent().queue_free()
+	_fit_refs.clear()
+	_continue = null
+	_play = null
+	_profiles_btn = null
+	_build_ui()
+	_fade.color.a = 0.0
+	_main.modulate.a = 1.0
+	_intro_ms = -1
+
+
 func _build_ui() -> void:
+	_ui_locale = TranslationServer.get_locale()
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_ui = Control.new()
@@ -816,6 +834,8 @@ func _open_settings() -> void:
 
 ## Back from a sub-screen (2 = settings, 4 = profiles): refocus the right button.
 func _on_sub_closed(which: int) -> void:
+	if which == 2 and _ui_locale != TranslationServer.get_locale():
+		_rebuild_ui()
 	_main.process_mode = Node.PROCESS_MODE_INHERIT
 	_main.visible = true
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
