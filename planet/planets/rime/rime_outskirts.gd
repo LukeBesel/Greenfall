@@ -447,7 +447,7 @@ func _plan_edge(e: Dictionary) -> void:
 		var cs: float = snappedf(ln * f + rng.randf_range(-40.0, 40.0), 1.0)
 		# A camp stands on firm ground: the nearest stretch of the trail that has it.
 		var found: bool = false
-		for shift: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 130.0, -130.0]:
+		for shift: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 130.0, -130.0, 180.0, -180.0, 240.0, -240.0]:
 			var s3: float = cs + shift
 			if s3 < HUB_FREE_M + 40.0 or s3 > ln - HUB_FREE_M - 40.0:
 				continue
