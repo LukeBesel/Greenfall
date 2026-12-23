@@ -11,7 +11,9 @@ const SLED_KEYS: Dictionary = {"speed_mult": "speed_mult", "boost_mult": "boost_
 const TOP: float = 8.6          # m/s on dark ice
 const WHITE_TOP: float = 3.0
 const FEEL: Dictionary = {"boost_mult": 1.35, "boost_lift": 0.0, "accel": 5.5, "decel": 1.5, "turn_rate": 9.0, "turn_max": 7.0, "ease_rate": 1.7, "ease_floor": 0.8}
-const EDGE: float = 16.0        # m/s2 sideways that the blades hold: at full speed a bow of 4.6 m
+const TOP_FAST: float = 11.0    # m/s, however fast his upgrades make him on foot: the lines are drawn for skating
+const EDGE: float = 16.0        # m/s2 sideways that the blades hold: at TOP a bow of 4.6 m
+const BOW: float = TOP * TOP / EDGE  # m: a faster Lumi must still be able to follow the lines' bends
 const SPIN: float = 4.5         # rad/s, the fastest turn when slow
 const BRAKE: float = 10.0       # m/s2 when he is steered back the way he came
 const BRAKE_AT: float = 2.2     # rad
@@ -103,7 +105,7 @@ func tick(delta: float, white: bool, groove: Vector3) -> void:
 		return
 	var m: SphereMotor = lumi.sphere_motor
 	var walk: float = maxf(lumi.stat("move_speed"), 0.1)
-	m.speed_mult = (WHITE_TOP if white else maxf(TOP, walk * 1.25)) / walk
+	m.speed_mult = (WHITE_TOP if white else clampf(walk * 1.25, TOP, TOP_FAST)) / walk
 	var want: Vector3 = wish()
 	var v: float = m.hv.length()
 	m.decel = 7.0 if white else (3.0 if v < 1.6 else float(FEEL["decel"]))
@@ -117,7 +119,7 @@ func tick(delta: float, white: bool, groove: Vector3) -> void:
 			m.hv = m.hv.move_toward(Vector3.ZERO, BRAKE * delta)
 			turn = 0.0
 		else:
-			var most: float = minf(EDGE / v, SPIN) * delta
+			var most: float = minf(maxf(EDGE / v, v / BOW), SPIN) * delta
 			turn = clampf(turn, -most, most)
 			m.hv = m.hv.rotated(lumi.up(), turn)
 	push = move_toward(push, clampf(want.length(), 0.0, 1.0) * float(v < m.speed * m.speed_mult * 0.93), delta * 3.0)

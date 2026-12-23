@@ -340,6 +340,21 @@ func test_he_holds_his_speed_in_a_bow_and_brakes_when_he_steers_back() -> void:
 	assert_lt(p.sphere_motor.hv.length(), 3.5)
 
 
+## With all his speed upgrades he skated at 15 m/s, and the bends of the ferrymen's knot threw him off.
+func test_a_fast_lumi_still_gets_round_the_bends() -> void:
+	var stick := Stick.new()
+	var p: Patch = _lumi(stick)
+	var s: Node = autofree(Skates.new())
+	s.put_on(p)
+	var fast: float = Skates.TOP_FAST
+	p.sphere_motor.hv = Vector3(fast, 0, 0)
+	stick.v = Vector3(0, 0, 1)
+	s.tick(DT, false, Vector3.ZERO)
+	assert_lte(p.sphere_motor.speed_mult * maxf(p.stat("move_speed"), 0.1), fast + 0.01, "never faster than the lines are drawn for")
+	var turned: float = Vector3(fast, 0, 0).angle_to(p.sphere_motor.hv)
+	assert_almost_eq(fast * DT / turned, Skates.BOW, 0.05, "the same bow as at the usual speed")
+
+
 # --- Saving, and the card -----------------------------------------------------------------------------
 
 func test_a_save_in_the_middle_of_a_line_goes_on_there() -> void:
