@@ -1,17 +1,18 @@
 class_name UITheme
 extends RefCounted
-## The interface theme, built in code: graphite glass panels, hairline borders, cream text, one
-## amber accent (docs/ART_DIRECTION.md "Interface" on art/direction). Typeface: Barlow (see face()).
+## The interface theme, built in code: smoky blue glass, cyan hairlines, cool white text, and amber
+## for the one thing to do (Lucas's choice; docs/UI_STYLE.md). Typeface: Barlow (see face()).
 
-# Industrial palette: dark translucent slate panels, hairline borders, one amber accent.
-const PLUM := Color(0.055, 0.06, 0.065, 0.62)        # panel background
-const PLUM_LIGHT := Color(0.1, 0.105, 0.11, 0.78)    # raised / hovered panel
-const RUST := Color(1.0, 1.0, 1.0, 0.12)             # hairline border
-const CREAM := Color(0.9, 0.9, 0.87)                 # primary text
-const TEAL := Color(0.16, 0.17, 0.18, 0.9)           # button
+# The palette of every screen. Old names, newest look: the colours were graphite, cream and white lines.
+const PLUM := Color(0.025, 0.07, 0.1, 0.7)           # panel background
+const PLUM_LIGHT := Color(0.06, 0.15, 0.2, 0.82)     # raised / hovered panel
+const RUST := Color(0.475, 0.914, 0.969, 0.2)        # hairline border
+const CREAM := Color(0.945, 0.955, 0.945)            # primary text
+const TEAL := Color(0.055, 0.137, 0.184, 0.92)       # button
 const GOLD := Color(1.0, 0.702, 0.259)               # accent: amber #ffb342 (docs/ART_DIRECTION.md)
 const GREEN := Color(0.62, 0.86, 0.66)               # positive numbers
-const MUTED := Color(0.58, 0.6, 0.6)                 # secondary text
+const MUTED := Color(0.62, 0.725, 0.77)              # secondary text
+const ICE := Color(0.475, 0.914, 0.969)              # cyan: edges, the open tab, the chosen row
 
 static var _theme: Theme
 
@@ -91,19 +92,19 @@ static func get_theme() -> Theme:
 	# focus ring are the HUD track's ([focus] below).
 	t.set_stylebox("panel", "PanelContainer", Inst.panel(12))
 	t.set_stylebox("panel", "Panel", Inst.panel(12))
-	# [focus] One set of button states: a quiet brighten on hover, amber when pressed, clearly dim
+	# [focus] One set of button states: a quiet brighten on hover, cyan when chosen, clearly dim
 	# when disabled. The focus is drawn by the FocusRing (ui/focus_ring.gd) once a control has it.
 	t.set_stylebox("normal", "Button", box(TEAL, RUST, 1, 2, 8))
-	t.set_stylebox("hover", "Button", box(BTN_HOVER, Color(1, 1, 1, 0.26), 1, 2, 8))
-	t.set_stylebox("pressed", "Button", box(BTN_PRESSED, Color(GOLD, 0.65), 1, 2, 8))
-	t.set_stylebox("hover_pressed", "Button", box(BTN_PRESSED, Color(GOLD, 0.8), 1, 2, 8))
-	t.set_stylebox("disabled", "Button", box(BTN_DISABLED, Color(1, 1, 1, 0.05), 1, 2, 8))
+	t.set_stylebox("hover", "Button", box(BTN_HOVER, Color(ICE, 0.6), 1, 2, 8))
+	t.set_stylebox("pressed", "Button", box(CHOSEN, Color(ICE, 0.75), 1, 2, 8))
+	t.set_stylebox("hover_pressed", "Button", box(CHOSEN.lightened(0.06), Color(ICE, 0.9), 1, 2, 8))
+	t.set_stylebox("disabled", "Button", box(BTN_DISABLED, Color(ICE, 0.08), 1, 2, 8))
 	t.set_color("font_color", "Button", CREAM)
 	t.set_color("font_focus_color", "Button", CREAM)
 	t.set_color("font_disabled_color", "Button", FONT_DISABLED)
 	t.set_color("font_hover_color", "Button", Color.WHITE)
-	t.set_color("font_pressed_color", "Button", GOLD)
-	t.set_color("font_hover_pressed_color", "Button", GOLD)
+	t.set_color("font_pressed_color", "Button", CHOSEN_INK)
+	t.set_color("font_hover_pressed_color", "Button", CHOSEN_INK)
 	t.set_constant("outline_size", "Button", 0)
 	t.set_font_size("font_size", "Button", 16)
 	for ty: String in FOCUS_TYPES:
@@ -123,10 +124,12 @@ static func get_theme() -> Theme:
 
 
 ## [focus] Button states shared by the theme (and by screens that style their own buttons).
-const BTN_HOVER := Color(0.21, 0.22, 0.23, 0.92)
-const BTN_PRESSED := Color(0.1, 0.095, 0.08, 0.95)
-const BTN_DISABLED := Color(0.08, 0.085, 0.09, 0.45)
-const FONT_DISABLED := Color(0.45, 0.46, 0.46, 0.8)
+const BTN_HOVER := Color(0.086, 0.27, 0.35, 0.95)
+const CHOSEN := Color(0.063, 0.224, 0.275, 0.96)  # the open tab, a switch that is on
+const CHOSEN_INK := Color(0.52, 0.973, 1.0)
+const BTN_PRESSED := Color(0.03, 0.1, 0.13, 0.96)
+const BTN_DISABLED := Color(0.04, 0.085, 0.11, 0.5)
+const FONT_DISABLED := Color(0.46, 0.55, 0.6, 0.85)
 ## Control types that get the theme's focus box (the FocusRing takes over once one has the focus).
 const FOCUS_TYPES: Array[String] = ["Button", "CheckBox", "CheckButton", "OptionButton", "MenuButton", "LinkButton",
 	"HSlider", "VSlider", "LineEdit", "TextEdit", "SpinBox", "ItemList", "Tree", "TabBar", "TabContainer",
@@ -165,7 +168,7 @@ static func silent_tooltip_theme() -> Theme:
 
 ## [focus] The tooltip's panel: dark glass, a neutral hairline, a little lift off the screen.
 static func tip_box() -> StyleBoxFlat:
-	var sb: StyleBoxFlat = box(Color(0.035, 0.04, 0.045, 0.95), Color(1, 1, 1, 0.16), 1, 3, 0)
+	var sb: StyleBoxFlat = box(Color(0.02, 0.055, 0.08, 0.96), Color(ICE, 0.35), 1, 3, 0)
 	sb.content_margin_left = 10
 	sb.content_margin_right = 10
 	sb.content_margin_top = 7
@@ -187,7 +190,7 @@ static func label(text: String, size: int = 20, color: Color = CREAM) -> Label:
 # --- Station panels (map screens): dark card, hazard-stripe top, bold caps title -----------
 
 const ORANGE := Color(1.0, 0.5, 0.15)
-const CARD_BG := Color(0.085, 0.09, 0.105, 0.94)
+const CARD_BG := Color(0.03, 0.08, 0.115, 0.94)
 static var _stripe_tex: ImageTexture
 
 
@@ -196,7 +199,7 @@ static var _stripe_tex: ImageTexture
 static func hazard_strip(_height: int = 7) -> TextureRect:
 	if _stripe_tex == null:
 		var img := Image.create(4, 1, false, Image.FORMAT_RGBA8)
-		img.fill(Color(1, 1, 1, 0.14))
+		img.fill(Color(ICE, 0.22))
 		_stripe_tex = ImageTexture.create_from_image(img)
 	var tr_ := TextureRect.new()
 	tr_.texture = _stripe_tex
@@ -259,7 +262,7 @@ static func orange_button(b: Button) -> void:
 
 ## Dark row box used for list entries (waypoints, destinations, crews).
 static func row_box() -> StyleBoxFlat:
-	return box(Color(0.05, 0.055, 0.065, 0.9), Color(1, 1, 1, 0.06), 1, 5, 8)
+	return box(Color(0.035, 0.095, 0.13, 0.9), Color(ICE, 0.12), 1, 5, 8)
 
 
 ## Subtle hover/focus feedback: the control brightens a little (and grows a hair, at most 1 %, not

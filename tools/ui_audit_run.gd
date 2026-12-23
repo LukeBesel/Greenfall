@@ -16,6 +16,9 @@ extends Node
 ##   --ui-audit-cards-all                  the objective card on every step of the planet, not five of them
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-flat                       with it: the world is drawn only behind the HUD (software rendering is slow)
+##   --ui-audit-still[=/abs/picture.jpg]   with it: the world is never drawn at all, not even while loading;
+##                                         the picture (or flat grey) stands behind the screens. By far the
+##                                         fastest way to look at menus on a machine without a graphics card
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -108,7 +111,7 @@ func _set_locale(loc: String) -> void:
 ## Calls `check(cfg)` at every size and interface scale (awaited).
 func _each_size(name_: String, check: Callable) -> void:
 	var root: Window = get_tree().root
-	if DevHooks.has("ui-audit-flat"):
+	if DevHooks.has("ui-audit-flat") and not DevHooks.has("ui-audit-still"):
 		root.disable_3d = name_.get_slice("/", 0) not in ["hud", "arrival", "photo", "toasts"]
 	for sz: Vector2i in sizes():
 		for sc: float in scales():
@@ -121,7 +124,7 @@ func _each_size(name_: String, check: Callable) -> void:
 
 
 ## --ui-audit-shots=/abs/dir (rendered run): a picture of every screen at every size and scale,
-## DIR/<WxH>@<scale>/<screen>.png, for the contact sheets (tools/screens_sheet.py).
+## DIR/<WxH>@<scale>/<screen>[.<language>].png, for the contact sheets (tools/screens_sheet.py).
 func _shot(name_: String, sz: Vector2i, sc: float) -> void:
 	var dir: String = DevHooks.get_s("ui-audit-shots", "")
 	if dir == "" or DisplayServer.get_name() == "headless":
@@ -131,10 +134,32 @@ func _shot(name_: String, sz: Vector2i, sc: float) -> void:
 	var sub: String = "%s/%dx%d@%.2f" % [dir, sz.x, sz.y, sc]
 	DirAccess.make_dir_recursive_absolute(sub)
 	var img: Image = get_viewport().get_texture().get_image()
-	img.save_png("%s/%s.png" % [sub, name_.replace("/", "_")])
+	var loc: String = TranslationServer.get_locale()
+	img.save_png("%s/%s%s.png" % [sub, name_.replace("/", "_"), "" if loc == "en" else "." + loc])
+
+
+## --ui-audit-still: a picture where the world would be.
+func _backdrop() -> void:
+	if not DevHooks.has("ui-audit-still"):
+		return
+	get_tree().root.disable_3d = true
+	var cl := CanvasLayer.new()
+	cl.layer = -100
+	add_child(cl)
+	var img: Image = Image.load_from_file(DevHooks.get_s("ui-audit-still", "")) if FileAccess.file_exists(DevHooks.get_s("ui-audit-still", "")) else null
+	if img == null:
+		img = Image.create(4, 4, false, Image.FORMAT_RGB8)
+		img.fill(Color(0.42, 0.44, 0.42))
+	var t := TextureRect.new()
+	t.texture = ImageTexture.create_from_image(img)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(t)
 
 
 func _run() -> void:
+	_backdrop()
 	await _frames(int(DevHooks.get_f("ui-audit-wait", 120.0)))
 	var root: Window = get_tree().root
 	var size0: Vector2i = root.size
