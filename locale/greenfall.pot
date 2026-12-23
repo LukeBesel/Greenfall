@@ -450,7 +450,7 @@ msgstr ""
 msgid "Top tier"
 msgstr ""
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 ui/locker_panel.gd:311
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:369 ui/locker_panel.gd:311
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr ""
@@ -459,7 +459,7 @@ msgstr ""
 msgid "Needs the Rocket Cargo research"
 msgstr ""
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:893
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:897
 msgid "Not enough %s or Parts"
 msgstr ""
 
@@ -3039,7 +3039,7 @@ msgstr ""
 msgid "Upgrade the rocket, then wake the %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:363
+#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:367
 msgid "Wake the %s (%s)"
 msgstr ""
 
@@ -6034,59 +6034,59 @@ msgstr ""
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr ""
 
-#: systems/homeward.gd:399
+#: systems/homeward.gd:403
 msgid "Clean enough. Follow the card to find the way on."
 msgstr ""
 
-#: systems/homeward.gd:402
+#: systems/homeward.gd:406
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr ""
 
-#: systems/homeward.gd:470
+#: systems/homeward.gd:474
 msgid "Needs %s: found on %s"
 msgstr ""
 
-#: systems/homeward.gd:679
+#: systems/homeward.gd:683
 msgid "New tech: %s. %s"
 msgstr ""
 
-#: systems/homeward.gd:746
+#: systems/homeward.gd:750
 msgid "Needs the %s drive"
 msgstr ""
 
-#: systems/homeward.gd:750
+#: systems/homeward.gd:754
 msgid "No chart yet: restore %s to %d%%"
 msgstr ""
 
-#: systems/homeward.gd:773
+#: systems/homeward.gd:777
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr ""
 
-#: systems/homeward.gd:870
+#: systems/homeward.gd:874
 msgid "The Homeward rocket is built"
 msgstr ""
 
-#: systems/homeward.gd:873
+#: systems/homeward.gd:877
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr ""
 
-#: systems/homeward.gd:878
+#: systems/homeward.gd:882
 msgid "Needs full fuel and power. %s"
 msgstr ""
 
-#: systems/homeward.gd:880
+#: systems/homeward.gd:884
 msgid "Needs %d planet relics (%d)"
 msgstr ""
 
-#: systems/homeward.gd:886
+#: systems/homeward.gd:890
 msgid "Restore every planet first (%d%%)"
 msgstr ""
 
-#: systems/homeward.gd:888
+#: systems/homeward.gd:892
 msgid "Build it at Verdance's Landing Yard"
 msgstr ""
 
-#: systems/homeward.gd:913
+#: systems/homeward.gd:917
 msgid "Rocket drive built: %s."
 msgstr ""
 
@@ -6399,27 +6399,27 @@ msgstr ""
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr ""
 
-#: systems/remote_progress.gd:708
+#: systems/remote_progress.gd:722
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:724
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:733 systems/remote_progress.gd:739
+#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
 msgid "No world in view."
 msgstr ""
 
-#: systems/remote_progress.gd:735
+#: systems/remote_progress.gd:749
 msgid "A care package is already on its way."
 msgstr ""
 
-#: systems/remote_progress.gd:741
+#: systems/remote_progress.gd:755
 msgid "A care package won’t help this crew clean any faster."
 msgstr ""
 
-#: systems/remote_progress.gd:743
+#: systems/remote_progress.gd:757
 msgid "Needs %s."
 msgstr ""
 

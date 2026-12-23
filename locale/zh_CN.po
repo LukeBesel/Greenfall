@@ -451,7 +451,7 @@ msgstr "空格 / Esc  跳过"
 msgid "Top tier"
 msgstr "最高阶"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 ui/locker_panel.gd:311
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:369 ui/locker_panel.gd:311
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "建造火箭"
@@ -460,7 +460,7 @@ msgstr "建造火箭"
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:893
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:897
 msgid "Not enough %s or Parts"
 msgstr "%s或零件不足"
 
@@ -3224,7 +3224,7 @@ msgstr "在机器人舱建造机器人：%d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "先升级火箭，再唤醒%s"
 
-#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:363
+#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:367
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
@@ -6224,59 +6224,59 @@ msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:399
+#: systems/homeward.gd:403
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "已经够干净了。跟着卡片找到前进的路吧。"
 
-#: systems/homeward.gd:402
+#: systems/homeward.gd:406
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "把基地周边清理到 %d%%（当前 %d%%）"
 
-#: systems/homeward.gd:470
+#: systems/homeward.gd:474
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:679
+#: systems/homeward.gd:683
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:746
+#: systems/homeward.gd:750
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:750
+#: systems/homeward.gd:754
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:773
+#: systems/homeward.gd:777
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "这台电脑上仍有 %s 的存档，但未关联到当前档案"
 
-#: systems/homeward.gd:870
+#: systems/homeward.gd:874
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:873
+#: systems/homeward.gd:877
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle号得先回应（“Cradle号归来”）"
 
-#: systems/homeward.gd:878
+#: systems/homeward.gd:882
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和电力都满。%s"
 
-#: systems/homeward.gd:880
+#: systems/homeward.gd:884
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:886
+#: systems/homeward.gd:890
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复所有星球（%d%%）"
 
-#: systems/homeward.gd:888
+#: systems/homeward.gd:892
 msgid "Build it at Verdance's Landing Yard"
 msgstr "在 Verdance 的降落场建造"
 
-#: systems/homeward.gd:913
+#: systems/homeward.gd:917
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
@@ -6575,27 +6575,27 @@ msgstr "经帧率检测后降低"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
-#: systems/remote_progress.gd:708
+#: systems/remote_progress.gd:722
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "我们离开期间，你的机器人一直在 %s 上工作。%s。"
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:724
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "我们离开期间，你的机器人清理了 %s%% 的 %s。%s。"
 
-#: systems/remote_progress.gd:733 systems/remote_progress.gd:739
+#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:735
+#: systems/remote_progress.gd:749
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:741
+#: systems/remote_progress.gd:755
 msgid "A care package won’t help this crew clean any faster."
 msgstr "送补给包也无法让这支队伍清理得更快。"
 
-#: systems/remote_progress.gd:743
+#: systems/remote_progress.gd:757
 msgid "Needs %s."
 msgstr "需要 %s。"
 

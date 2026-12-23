@@ -451,7 +451,7 @@ msgstr "Espacio / Esc  saltar"
 msgid "Top tier"
 msgstr "Rango máximo"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 ui/locker_panel.gd:311
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:369 ui/locker_panel.gd:311
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "Construye el cohete"
@@ -460,7 +460,7 @@ msgstr "Construye el cohete"
 msgid "Needs the Rocket Cargo research"
 msgstr "Requiere la investigación Carga de cohete"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:893
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:897
 msgid "Not enough %s or Parts"
 msgstr "Necesitas más %s o piezas"
 
@@ -3225,7 +3225,7 @@ msgstr "Construye robots en la Bahía de robots: %d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Mejora el cohete y luego despierta «%s»"
 
-#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:363
+#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:367
 msgid "Wake the %s (%s)"
 msgstr "Despierta «%s» (%s)"
 
@@ -6233,59 +6233,59 @@ msgstr "Restaura %s al %d%% (%d%%) o sube una base al nivel %d"
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaura otro planeta al %d%% (récord %d%%)"
 
-#: systems/homeward.gd:399
+#: systems/homeward.gd:403
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "Ya está bastante limpio. Sigue la tarjeta para encontrar el camino."
 
-#: systems/homeward.gd:402
+#: systems/homeward.gd:406
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "Limpia el %d%% de las zonas de bases (llevas %d%%)"
 
-#: systems/homeward.gd:470
+#: systems/homeward.gd:474
 msgid "Needs %s: found on %s"
 msgstr "Necesita %s: se encuentra en %s"
 
-#: systems/homeward.gd:679
+#: systems/homeward.gd:683
 msgid "New tech: %s. %s"
 msgstr "Nueva tecnología: %s. %s"
 
-#: systems/homeward.gd:746
+#: systems/homeward.gd:750
 msgid "Needs the %s drive"
 msgstr "Necesita el motor %s"
 
-#: systems/homeward.gd:750
+#: systems/homeward.gd:754
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Aún no hay carta: restaura %s al %d%%"
 
-#: systems/homeward.gd:773
+#: systems/homeward.gd:777
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "En este equipo aún hay una partida de %s, pero no está vinculada a este perfil"
 
-#: systems/homeward.gd:870
+#: systems/homeward.gd:874
 msgid "The Homeward rocket is built"
 msgstr "El cohete del Regreso está construido"
 
-#: systems/homeward.gd:873
+#: systems/homeward.gd:877
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "El Cradle tiene que responder primero (Regreso del Cradle)"
 
-#: systems/homeward.gd:878
+#: systems/homeward.gd:882
 msgid "Needs full fuel and power. %s"
 msgstr "Necesita el máximo de combustible y energía. %s"
 
-#: systems/homeward.gd:880
+#: systems/homeward.gd:884
 msgid "Needs %d planet relics (%d)"
 msgstr "Necesita %d reliquias planetarias (%d)"
 
-#: systems/homeward.gd:886
+#: systems/homeward.gd:890
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaura primero todos los planetas (%d%%)"
 
-#: systems/homeward.gd:888
+#: systems/homeward.gd:892
 msgid "Build it at Verdance's Landing Yard"
 msgstr "Constrúyelo en el Patio de aterrizaje de Verdance"
 
-#: systems/homeward.gd:913
+#: systems/homeward.gd:917
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
@@ -6598,27 +6598,27 @@ msgstr "reducido tras comprobar la tasa de imágenes"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos en %s para que todo vaya fluido. Puedes cambiarlo en Ajustes."
 
-#: systems/remote_progress.gd:708
+#: systems/remote_progress.gd:722
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tus robots han seguido trabajando en %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:724
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tus robots han limpiado el %s%% de %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:733 systems/remote_progress.gd:739
+#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
 msgid "No world in view."
 msgstr "Ningún mundo a la vista."
 
-#: systems/remote_progress.gd:735
+#: systems/remote_progress.gd:749
 msgid "A care package is already on its way."
 msgstr "Ya hay un paquete de ayuda en camino."
 
-#: systems/remote_progress.gd:741
+#: systems/remote_progress.gd:755
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un paquete de ayuda no hará que este equipo limpie más rápido."
 
-#: systems/remote_progress.gd:743
+#: systems/remote_progress.gd:757
 msgid "Needs %s."
 msgstr "Necesita %s."
 

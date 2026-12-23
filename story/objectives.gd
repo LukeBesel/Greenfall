@@ -3495,7 +3495,7 @@ func chapter_label() -> String:
 static func way_label() -> String:
 	var k := Homeward.current_planet()
 	var step_id := str(Homeward.leave_def(k).get("story", "")) if k > 0 else ""
-	if step_id == "" or Homeward.beat_done(StoryArc.exit_beat(k)):
+	if step_id == "" or Homeward.leave_ready(k):  # open already on an older save: the map says so too
 		return ""
 	var pid := str(Homeward.planet_def(k)["id"])
 	var ids := Chapters.story_ids(pid)
