@@ -581,6 +581,13 @@ func _may_film() -> bool:
 	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
 	if orbit != null and (orbit.any_screen_open() or (orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying)):
 		return false
+	# Juno's page with the robots leaves the game running and is not among those screens. Nor is the base's
+	# name after a landing: it lay over the first picture, and an Esc still meant for the landing skipped it all.
+	var juno := JunoHub.of(world)
+	if juno != null and juno.is_open:
+		return false
+	if orbit != null and orbit.sites != null and orbit.sites.purpose != null and orbit.sites.purpose.title_node() != null:
+		return false
 	var oh7: Variant = _on_stop(OH7)
 	return oh7 != null and (oh7 as Transform3D).origin.distance_to(line.land.focus.global_position) < 200.0 and not StoryScene.busy(world)
 
