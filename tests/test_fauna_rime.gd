@@ -51,3 +51,30 @@ func test_the_reindeer_has_its_own_actions() -> void:
 		assert_true(r.anim.has_animation(one), one)
 	assert_gt(FaunaRig.gait_speed("reindeer", "Walk"), 0.1, "its feet do not slide")
 	r.free()
+
+
+## The snow round a base lies over the globe's ground: animals stand on it, not in it.
+func test_they_stand_on_a_bases_snow() -> void:
+	var site: RimeHubSite = RimeHubSite.new()
+	add_child_autofree(site)
+	site._make("hub_camp", 5, 44.0)
+	var fa: Fauna = autofree(Fauna.new())
+	var s := RIME.Snow.new()
+	fa._snow = s
+	add_child_autofree(Node3D.new())
+	assert_true(site.is_in_group("snow_ground"))
+	s.site = site
+	s.r = site.radius - 0.6
+	s.n = int(ceilf(s.r / RIME.Snow.STEP)) * 2 + 3
+	s.h.resize(s.n * s.n)
+	s.h.fill(INF)
+	var off: float = 0.0
+	var top: float = 0.0
+	for k: int in 200:
+		var p := Vector3(cos(k * 2.4), 0, sin(k * 2.4)) * (2.0 + 0.2 * k)
+		var y: float = RIME.on_snow(fa, p, 0.0)
+		off += absf(y - maxf(site.ground_y(p.x, p.z), 0.0))
+		top = maxf(top, y)
+	assert_lt(off / 200.0, 0.06, "close to the drawn snow")
+	assert_gt(top, 0.5, "there are drifts to stand on")
+	assert_eq(RIME.on_snow(fa, Vector3(60, 0, 0), 0.25), 0.25, "past the snow: the ground")

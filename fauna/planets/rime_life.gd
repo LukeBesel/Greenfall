@@ -34,6 +34,61 @@ static func bed(fa: Fauna, a: Fauna.Animal) -> Vector3:
 	return Vector3.INF
 
 
+## The snow round a base of Rime is a mesh of its own over the globe's ground, up to some metres high.
+## Its height (RimeHubSite.ground_y) is kept in half-metre steps, worked out the first time it is asked for.
+class Snow:
+	const STEP: float = 0.5
+	var site: Node3D = null
+	var to_site: Transform3D
+	var r: float = 0.0
+	var n: int = 0
+	var h: PackedFloat32Array
+	var next_look: int = 0
+
+	func look(fa: Fauna) -> void:
+		next_look = Time.get_ticks_msec() + 1500
+		for s: Node in fa.get_tree().get_nodes_in_group("snow_ground"):
+			var s3 := s as Node3D
+			if s3 != null and s3.is_inside_tree() and s3.global_position.distance_to(fa.global_position) < 20.0:
+				site = s3
+				to_site = s3.global_transform.affine_inverse() * fa.global_transform
+				r = float(s3.get("radius")) - 0.6
+				n = int(ceilf(r / STEP)) * 2 + 3
+				h.resize(n * n)
+				h.fill(INF)
+
+	func corner(i: int, j: int) -> float:
+		var v: float = h[j * n + i]
+		if v == INF:
+			v = float(site.call("ground_y", (i - n / 2) * STEP, (j - n / 2) * STEP))
+			h[j * n + i] = v
+		return v
+
+	func height(q: Vector3) -> float:
+		var fx: float = q.x / STEP + n / 2
+		var fz: float = q.z / STEP + n / 2
+		var i: int = int(fx)
+		var j: int = int(fz)
+		return lerpf(lerpf(corner(i, j), corner(i + 1, j), fx - i), lerpf(corner(i, j + 1), corner(i + 1, j + 1), fx - i), fz - j)
+
+
+## The height an animal stands at: the ground's, or the base's snow where that lies over it.
+static func on_snow(fa: Fauna, p: Vector3, ground: float) -> float:
+	var s := fa._snow as Snow
+	if s == null:
+		s = Snow.new()
+		fa._snow = s
+	if not is_instance_valid(s.site):
+		if Time.get_ticks_msec() >= s.next_look and fa.is_inside_tree():
+			s.look(fa)
+		if not is_instance_valid(s.site):
+			return ground
+	var q: Vector3 = s.to_site * Vector3(p.x, 0.0, p.z)
+	if Vector2(q.x, q.z).length() >= s.r:
+		return ground
+	return maxf(ground, s.height(q))
+
+
 ## Warm places within reach of p, nearest first: Vector4(x, y, z, metres to stay clear of its middle).
 static func warm_places(fa: Fauna, p: Vector3, reach: float) -> Array:
 	var out: Array = []

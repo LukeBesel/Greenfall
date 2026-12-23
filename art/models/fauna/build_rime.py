@@ -14,6 +14,8 @@ import sys
 import os
 import math
 from mathutils import Vector, Matrix, Euler, noise
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 _args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -43,12 +45,54 @@ def col(c, a=0.0):
 	return (c[0], c[1], c[2], a)
 
 
-def build(parts, pose, budgets):
+def skin_of(parts, keys):
+	"""One smooth skin over all the furred parts together: (tree, its vertex normals by triangle)."""
+	bm = bmesh.new()
+	for p in parts:
+		if p.name.rstrip("_").rstrip("0123456789") in keys and not p.gloss and p.voxel:
+			for s in p.solids:
+				fb.merge_bm(bm, s.copy())
+	o = fb.mesh_obj("skin", bm)
+	fb.activate(o)
+	m = o.modifiers.new("r", 'REMESH')
+	m.mode = 'VOXEL'
+	m.voxel_size = 0.006
+	m = o.modifiers.new("s", 'SMOOTH')
+	m.factor = 0.7
+	m.iterations = 26
+	for m in list(o.modifiers):
+		bpy.ops.object.modifier_apply(modifier=m.name)
+	b2 = bmesh.new()
+	b2.from_mesh(o.data)
+	bmesh.ops.triangulate(b2, faces=b2.faces[:])
+	b2.normal_update()
+	vs = [v.co.copy() for v in b2.verts]
+	ns = [v.normal.copy() for v in b2.verts]
+	fs = [[v.index for v in f.verts] for f in b2.faces]
+	b2.free()
+	bpy.data.objects.remove(o)
+	return BVHTree.FromPolygons(vs, fs), vs, ns, fs
+
+
+def skin_normal(skin, co, n):
+	"""The normal of the joined skin at co, eased back to the part's own where the two lie apart."""
+	tree, vs, ns, fs = skin
+	at, _, i, d = tree.find_nearest(co)
+	if at is None:
+		return n
+	a, b, c = fs[i]
+	m = barycentric_transform(at, vs[a], vs[b], vs[c], ns[a], ns[b], ns[c]).normalized()
+	w = ss(0.024, 0.010, d)
+	return n.lerp(m, w * 0.8).normalized() if m.length > 0.5 else n
+
+
+def build(parts, pose, budgets, skin_keys=()):
 	"""bs.build with a triangle budget per part and an optional downy surface."""
 	root = fb.link(bpy.data.objects.new(pose, None))
 	mat = fb.material("Mat", (1, 1, 1, 1), 0.7)
 	gl = fb.material("Gloss", (0.05, 0.05, 0.05, 1), 0.05)
 	total = 0
+	skin = skin_of(parts, skin_keys) if skin_keys else None  # before the parts use their solids up
 	for p in parts:
 		bm = bmesh.new()
 		for s in p.solids:
@@ -67,6 +111,8 @@ def build(parts, pose, budgets):
 		for m in list(o.modifiers):
 			bpy.ops.object.modifier_apply(modifier=m.name)
 		down = getattr(p, "down", 0.0)
+		if skin and "HIND" in skin_keys and p.voxel:  # a hare's coat: a soft, slightly tufted outline
+			down = 0.0011 if p.name == "HEAD" else 0.0022
 		if down:  # clumps of down: the outline is soft, not a balloon
 			o.data.update()
 			for v in o.data.vertices:
@@ -89,9 +135,19 @@ def build(parts, pose, budgets):
 			b2.free()
 		bpy.ops.object.shade_smooth()
 		total += sum(len(f.vertices) - 2 for f in o.data.polygons)
-		fb.colors(o, lambda co, n: p.color(co, n))
+		joined = skin and p.voxel and p.name.rstrip("_").rstrip("0123456789") in skin_keys
+		if joined:  # parts that meet share one skin's light: no seam at neck, thigh or shoulder
+			nn = [skin_normal(skin, v.co, v.normal.copy()) for v in o.data.vertices]
+			cs = [p.color(v.co.copy(), nn[i]) for i, v in enumerate(o.data.vertices)]
+			it = iter(cs)
+			fb.colors(o, lambda co, n: next(it))
+		else:
+			fb.colors(o, lambda co, n: p.color(co, n))
 		o.data.transform(Matrix.Translation(-p.pivot))
 		o.data.transform(G)
+		if joined:
+			o.data.use_auto_smooth = True
+			o.data.normals_split_custom_set_from_vertices([(G.to_3x3() @ n).normalized() for n in nn])
 		o.location = G @ p.pivot
 		o.parent = root
 	print("[rime] %s: %d tris" % (pose, total))
@@ -117,7 +173,7 @@ def penguin_parts():
 		fb.ellipsoid(V(0, 0.250, -0.006), V(0.150, 0.200, 0.147)),             # belly, low and full
 		fb.ellipsoid(V(0, 0.375, -0.016), V(0.143, 0.270, 0.134), rot=(3, 0, 0)),  # breast, carried forward
 		fb.ellipsoid(V(0, 0.540, -0.006), V(0.112, 0.150, 0.102)),             # shoulders
-		fb.capsule(V(0, 0.59, 0.0), V(0, 0.700, -0.002), 0.088, 0.071, segs=18),  # neck, going into the head part's
+		fb.capsule(V(0, 0.58, 0.0), V(0, 0.668, -0.002), 0.090, 0.078, segs=20),  # neck, going into the head part's
 		fb.ellipsoid(V(0, 0.10, 0.055), V(0.088, 0.085, 0.09)),                # rump
 		fb.ellipsoid(V(0, 0.055, 0.135), V(0.042, 0.016, 0.07), rot=(26, 0, 0)),  # stub tail, touching the ground
 	]
@@ -171,7 +227,7 @@ def penguin_parts():
 	nb = V(0, 0.66, 0.0)
 	hc = V(0, 0.845, -0.018)
 	head = [
-		fb.capsule(V(0, 0.655, 0.0), V(0, 0.80, -0.008), 0.0755, 0.0605, segs=20),
+		fb.capsule(V(0, 0.655, 0.0), V(0, 0.80, -0.008), 0.0715, 0.0605, segs=20),
 		fb.ellipsoid(hc, V(0.0585, 0.0565, 0.069)),
 		fb.ellipsoid(hc + V(0, -0.006, -0.055), V(0.031, 0.029, 0.034)),
 	]
@@ -201,7 +257,7 @@ def penguin_parts():
 		return col((0.11, 0.105, 0.115))
 	parts.append(Part("HEAD2__", nb, bill, billc, gloss=True))
 	parts.append(eyes(nb, hc, V(0.049, 0.008, -0.030), 0.0078))
-	return parts, {"BODY": 1000, "HEAD": 800, "LEG_BL": 180, "LEG_BR": 180, "WING_L": 160, "WING_R": 160, "HEAD2": 100, "HEAD3": 140}
+	return parts, {"BODY": 1300, "HEAD": 800, "LEG_BL": 180, "LEG_BR": 180, "WING_L": 160, "WING_R": 160, "HEAD2": 100, "HEAD3": 140}
 
 
 def chick_parts():
@@ -263,7 +319,8 @@ def harec(co, n, warm=0.0):
 	c = mix(H_SIDE, H_TOP, ss(-0.1, 0.65, n.y))
 	c = mix(c, H_UNDER, ss(-0.05, -0.6, n.y))
 	c = mix(c, H_WARM, warm)
-	return mix(c, H_SIDE, max(0.0, fbm(co, 30.0)) * 0.35)
+	c = mix(c, H_UNDER, ss(0.0, 0.5, fbm(co, 34.0)) * 0.45)             # the coat lies in tufts
+	return mix(c, H_WARM, ss(0.05, 0.5, fbm(co + Vector((3, 1, 2)), 17.0)) * 0.30)
 
 
 def hare_head(parts, hp, c, pitch, ears_deg):
@@ -318,7 +375,7 @@ def snow_hare_parts():
 	body = [fb.ellipsoid(V(0, 0.128, 0.055), V(0.090, 0.108, 0.125), rot=(8, 0, 0)), fb.ellipsoid(V(0, 0.122, -0.035), V(0.080, 0.092, 0.125)),
 		fb.ellipsoid(V(0, 0.120, -0.100), V(0.066, 0.076, 0.075)), fb.ellipsoid(V(0, 0.085, 0.0), V(0.078, 0.062, 0.14))]
 	parts.append(Part("BODY", V(0, 0, 0), body, lambda co, n: col(harec(co, n, 0.38 * ss(0.62, 0.95, n.y) * ss(0.1, -0.02, co.z))), voxel=0.0052, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.12, 0.185), [fb.ellipsoid(V(0, 0.095, 0.180), V(0.025, 0.028, 0.022))], lambda co, n: col((0.93, 0.93, 0.93)), voxel=0.0045, smooth=3))
+	parts.append(Part("TAIL", V(0, 0.12, 0.185), [fb.ellipsoid(V(0, 0.098, 0.180), V(0.021, 0.031, 0.016), rot=(-18, 0, 0))], lambda co, n: col((0.93, 0.93, 0.93)), voxel=0.0045, smooth=3))
 	for x in (-1, 1):
 		hind = [fb.ellipsoid(V(0.062 * x, 0.090, 0.085), V(0.034, 0.072, 0.082), rot=(14, 0, 0)), fb.ellipsoid(V(0.068 * x, 0.045, 0.110), V(0.024, 0.036, 0.045)), fb.ellipsoid(V(0.070 * x, 0.016, 0.050), V(0.021, 0.016, 0.080))]
 		parts.append(Part("HIND%d" % (x + 2), V(0.066 * x, 0.12, 0.115), hind, lambda co, n: col(harec(co, n)), voxel=0.0048, smooth=5))
@@ -331,9 +388,10 @@ def snow_hare_parts():
 def snow_hare_sit_parts():
 	"""Up on its haunches to look round: back straight, forepaws held at the chest, ears high."""
 	parts = []
-	body = [fb.ellipsoid(V(0, 0.100, 0.040), V(0.096, 0.098, 0.105)), fb.ellipsoid(V(0, 0.190, 0.008), V(0.083, 0.125, 0.086), rot=(-10, 0, 0)), fb.ellipsoid(V(0, 0.265, -0.020), V(0.068, 0.085, 0.067))]
-	parts.append(Part("BODY", V(0, 0, 0), body, lambda co, n: col(harec(co, n, 0.38 * ss(0.3, 0.9, n.z) * ss(0.12, 0.25, co.y))), voxel=0.0052, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.05, 0.14), [fb.ellipsoid(V(0, 0.040, 0.142), V(0.025, 0.026, 0.022))], lambda co, n: col((0.93, 0.93, 0.93)), voxel=0.0045, smooth=3))
+	body = [fb.ellipsoid(V(0, 0.098, 0.045), V(0.094, 0.096, 0.108)), fb.capsule(V(0, 0.110, 0.034), V(0, 0.262, -0.024), 0.096, 0.060, segs=20),
+		fb.capsule(V(0, 0.250, -0.018), V(0, 0.325, -0.024), 0.062, 0.046, segs=18)]
+	parts.append(Part("BODY", V(0, 0, 0), body, lambda co, n: col(harec(co, n, 0.38 * ss(0.3, 0.9, n.z) * ss(0.12, 0.22, co.y) * ss(0.31, 0.24, co.y))), voxel=0.0052, smooth=8))
+	parts.append(Part("TAIL", V(0, 0.05, 0.14), [fb.ellipsoid(V(0, 0.040, 0.144), V(0.021, 0.030, 0.016), rot=(-22, 0, 0))], lambda co, n: col((0.93, 0.93, 0.93)), voxel=0.0045, smooth=3))
 	for x in (-1, 1):
 		hind = [fb.ellipsoid(V(0.070 * x, 0.075, 0.035), V(0.033, 0.066, 0.078), rot=(-8, 0, 0)), fb.ellipsoid(V(0.074 * x, 0.016, -0.015), V(0.021, 0.016, 0.080))]
 		parts.append(Part("HIND%d" % (x + 2), V(0.07 * x, 0.1, 0.05), hind, lambda co, n: col(harec(co, n)), voxel=0.0048, smooth=5))
@@ -454,6 +512,6 @@ for sid in (only[0] if only else JOBS):
 	print("[rime] ", sid)
 	for fn, pose in JOBS[sid]:
 		parts, budgets = fn()
-		build(parts, pose, budgets)
+		build(parts, pose, budgets, ("BODY", "HEAD", "HIND", "FRONT", "TAIL") if "hare" in sid else ("BODY", "HEAD") if "ptarmigan" in sid else ())
 	bpy.ops.object.select_all(action='SELECT')
 	bpy.ops.export_scene.gltf(filepath=os.path.join(HERE, "%s_parts.glb" % sid), export_format='GLB', export_colors=True, export_yup=True, export_apply=False, export_animations=False)

@@ -151,6 +151,7 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 	elif RimeBases.has(site_id):
 		RimeBases.plan(self)
 	_ground()
+	add_to_group("snow_ground")  # the animals stand on this snow (rime_life.gd)
 	_pad_dressing()
 	_ice_rocks()
 	if yielding:

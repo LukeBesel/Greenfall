@@ -468,9 +468,12 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 
 # --- Spawning ----------------------------------------------------------------------------------
 
+var _snow: Object = null  # [rime] the base's snow under these animals (rime_life.gd Snow)
+
+
 func _ground_y(p: Vector3) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
-		return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+		return RIME.on_snow(self, p, to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y)
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
