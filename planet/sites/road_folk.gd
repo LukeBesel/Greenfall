@@ -11,6 +11,8 @@ extends Node3D
 
 const Props := preload("res://planet/sites/road_folk_props.gd")
 const FLAG: String = "road_folk"
+## What the gnome leaves behind.
+const CRATE: String = "crate"
 const KIN: Array[String] = ["gnome", "scarecrow", "phone", "trolley", "signs", "robot"]
 ## Put down hidden, shown a moment later: a new material stops no picture (see fauna/pet_friends.gd).
 const READY_MS: int = 1200
@@ -105,7 +107,7 @@ func ahead(m: float) -> Vector3:
 func stand(n: Node3D, m: float, side: float, look: Vector3) -> void:
 	var up := dir_at(m, side)
 	var z := look.slide(up).normalized()
-	n.global_transform = Transform3D(Basis(up.cross(z), up, z), terrain.ground(up))
+	n.global_transform = Transform3D(Basis(up.cross(z), up, z) * Basis.from_scale(n.scale), terrain.ground(up))
 
 
 func start_m(id: String) -> float:
@@ -153,7 +155,7 @@ func _lumi() -> Patch:
 func _look_round(lumi: Patch) -> void:
 	var near: float = float(cfg()["place_m"])
 	var flying: bool = orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying
-	for id: String in KIN:
+	for id: String in KIN + [CRATE]:
 		if live.has(id):
 			var n: Node3D = live[id]["node"]
 			var d := lumi.global_position.distance_to(n.global_position)
@@ -173,6 +175,8 @@ func _where(id: String) -> Vector3:
 		var pad := _pad()
 		var near: float = 24.0 if int(s["gnome"]) == 1 else 70.0
 		return pad.origin if pad != Transform3D.IDENTITY and _lumi().global_position.distance_to(pad.origin) < near else Vector3.INF
+	if id == CRATE:
+		return terrain.ground(dir_at(start_m("gnome"), float(def("gnome")["side"]))) if int(s["gnome"]) > 0 else Vector3.INF
 	var m := start_m(id)
 	if id == "trolley":
 		m += float(s["trolley"][0])
@@ -183,14 +187,18 @@ func _where(id: String) -> Vector3:
 
 func _place(id: String) -> void:
 	var s := st()
-	var d := def(id)
-	var e: Dictionary = {"m": start_m(id), "side": float(d["side"]), "shown_from": Time.get_ticks_msec() + READY_MS}
+	var spot: String = "gnome" if id == CRATE else id
+	var d := def(spot)
+	var e: Dictionary = {"m": start_m(spot), "side": float(d["side"]), "shown_from": Time.get_ticks_msec() + READY_MS}
 	var n: Node3D
 	var look: Vector3 = ahead(e["m"]) * -1.0  # toward whoever comes from home
 	var road_ := terrain.service_normal * -signf(e["side"])  # across the road
 	match id:
 		"gnome":
 			n = Props.gnome(int(s["gnome"]) == 0)
+			look += road_ * 0.8
+		CRATE:
+			n = Props.crate()
 			look += road_ * 0.8
 		"scarecrow":
 			n = Props.scarecrow()
@@ -240,7 +248,7 @@ func _make_solid(id: String, n: Node3D) -> void:
 		return
 	var body := PropColliders.body(n, "RoadFolkBody")
 	for post: Node3D in (n.get_children().filter(func(c: Node) -> bool: return c.name.begins_with("Sign")) if id == "signs" else [n]):
-		var size: Vector3 = {"gnome": Vector3(0.4, 0.9, 0.4), "phone": Vector3(0.6, 2.0, 0.4)}.get(id, Vector3(0.25, 1.9, 0.25))
+		var size: Vector3 = {"gnome": Vector3(0.6, 1.2, 0.5), CRATE: Vector3(0.6, 0.34, 0.5), "phone": Vector3(0.6, 2.0, 0.4)}.get(id, Vector3(0.25, 1.9, 0.25))
 		PropColliders.add_box(body, post.global_transform.translated_local(Vector3(0, size.y * 0.5, 0)), size)
 
 
@@ -265,6 +273,8 @@ func _signs(m: float) -> Node3D:
 
 ## One frame of whoever is near and shown. at: Lumi by the road (by_road).
 func step(id: String, e: Dictionary, lumi: Node3D, at: Vector2, delta: float) -> void:
+	if id == CRATE:
+		return
 	var n: Node3D = e["node"]
 	var to := lumi.global_position - n.global_position
 	var d: float = to.length()
@@ -287,7 +297,7 @@ static func turn(n: Node3D, to: Vector3, rate: float) -> void:
 	var flat := to.slide(b.y)
 	if flat.length_squared() > 0.01:
 		var a := b.z.signed_angle_to(flat, b.y)
-		n.global_basis = b.rotated(b.y, clampf(a, -rate, rate))
+		n.global_basis = b.rotated(b.y, clampf(a, -rate, rate)) * Basis.from_scale(n.scale)
 
 
 static func _yaw_to(n: Node3D, to: Vector3, most: float) -> float:
@@ -299,9 +309,11 @@ func _step_gnome(e: Dictionary, to: Vector3, d: float, delta: float) -> void:
 	if e.has("leaving"):
 		return
 	var n: Node3D = e["node"]
-	if d < 14.0:
+	if d < 14.0 and int(st()["gnome"]) != 0:
 		turn(n, to, delta * 2.0)
-	if d < 9.0 and not e.has("hopped"):
+	elif d < 14.0:  # on his crate only he turns, not the crate
+		turn(n.get_node("Gnome"), to, delta * 2.0)
+	if d < 12.0 and not e.has("hopped"):
 		e["hopped"] = true
 		_hop(n.get_node("Gnome") as Node3D, 2)
 	elif d > 20.0:
@@ -309,12 +321,13 @@ func _step_gnome(e: Dictionary, to: Vector3, d: float, delta: float) -> void:
 
 
 func _hop(body: Node3D, times: int) -> void:
+	var low: float = body.position.y
 	if Settings.reduced_motion:
 		return
 	var t := body.create_tween()
 	for i: int in times:
-		t.tween_property(body, "position:y", 0.2, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		t.tween_property(body, "position:y", 0.0, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(body, "position:y", low + 0.2, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(body, "position:y", low, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	Audio.play_at("hop", body.global_position, 1.5, -12.0)
 
 
@@ -328,11 +341,15 @@ func take_gnome() -> void:
 	var n: Node3D = e["node"]
 	var lumi := _lumi()
 	e["leaving"] = true
+	var box: Node3D = n.get_node("Crate")  # it stays where it is
+	box.reparent(self)
+	live[CRATE] = {"node": box, "m": e["m"], "side": e["side"], "shown_from": 0}
 	Audio.play_at("pop", n.global_position, 1.1, -5.0)
 	_say(def("gnome")["take"], lumi if lumi else n)
 	if lumi == null or not n.is_inside_tree():
 		_free("gnome")
 		return
+	(n.get_node("Card") as Node3D).hide()
 	var from := n.global_position
 	var up := from.normalized()
 	var t := n.create_tween()
@@ -483,6 +500,9 @@ func _step_trolley(e: Dictionary, to: Vector3, at: Vector2, delta: float) -> voi
 		turn(n, to, delta * 1.4)
 	_aside(e, at, delta)
 	stand(n, e["m"], e["side"], n.global_basis.z)
+	var glad: float = 1.0 - smoothstep(7.0, 12.0, to.length())  # the pennant wags while he is near
+	e["wag"] = fmod(float(e.get("wag", 0.0)) + delta * 15.0, TAU)
+	(n.get_node("Flag") as Node3D).rotation.z = 0.0 if Settings.reduced_motion else 0.30 * glad * sin(float(e["wag"]))
 	var cart: Node3D = n.get_node("Cart")
 	cart.position.y = 0.0 if Settings.reduced_motion or v < 0.5 else absf(sin(float(e["m"]) * 2.3)) * 0.012
 
@@ -500,7 +520,7 @@ func _aside(e: Dictionary, at: Vector2, delta: float) -> void:
 func _step_signs(e: Dictionary, d: float) -> void:
 	if d > 25.0:
 		e.erase("argued")
-	if d > 11.0 or e.has("argued") or Settings.reduced_motion:
+	if d > 13.0 or e.has("argued") or Settings.reduced_motion:
 		return
 	e["argued"] = true
 	var n: Node3D = e["node"]
@@ -528,7 +548,7 @@ func _step_robot(e: Dictionary, to: Vector3, d: float, delta: float) -> void:
 	var head: Node3D = body.get_node("Head")
 	var there: bool = float(s["robot"]) >= robot_room() - 0.01
 	if d < float(c["greet_m"]) and not e.has("greet"):
-		e["greet"] = 0.0
+		e["greet"] = 0.0  # still ahead of him, where the camera sees it
 		Audio.play_at("tick", n.global_position, 0.8, -8.0)
 	elif d > 18.0:
 		e.erase("greet")
@@ -546,7 +566,7 @@ func _step_robot(e: Dictionary, to: Vector3, d: float, delta: float) -> void:
 		e["m"] = float(e["m"]) - go
 	s["robot_t"] = _clock()
 	_aside(e, by_road(n.global_position + to), delta)
-	turn(n, to if pause and d < 9.0 else -ahead(e["m"]), delta * 2.4)
+	turn(n, to if pause else -ahead(e["m"]), delta * 2.4)
 	stand(n, e["m"], e["side"], n.global_basis.z)
 	e["step"] = float(e.get("step", 0.0)) + go
 	var a: float = sin(float(e["step"]) * TAU / 0.34)

@@ -7,6 +7,7 @@ const TIN_LIGHT := Color(0.86, 0.80, 0.66)
 const RED := Color(0.72, 0.21, 0.15)
 const DARK := Color(0.13, 0.13, 0.15)
 const BRASS := Color(0.80, 0.62, 0.28)
+const CRATE_M: float = 0.34  # the gnome's crate, so he is seen over the trash
 const CROW := Color(0.055, 0.06, 0.08)
 
 
@@ -35,6 +36,10 @@ static func gnome(with_sign: bool) -> Node3D:
 	face.scale = Vector3.ONE / 1.75
 	if not with_sign:
 		return n
+	var box := crate()
+	box.name = "Crate"
+	n.add_child(box)
+	body.position.y = CRATE_M
 	var card := Node3D.new()
 	card.name = "Card"
 	card.position = Vector3(0.40, 0, 0.10)
@@ -45,6 +50,22 @@ static func gnome(with_sign: bool) -> Node3D:
 		_p(ProcMesh.box(Vector3(0.74, 0.36, 0.018)), Vector3(0, 0.88, 0), Color(0.72, 0.55, 0.36)),
 		_p(ProcMesh.box(Vector3(0.74, 0.012, 0.022)), Vector3(0, 0.80, 0), Color(0.62, 0.46, 0.29))], Vector3.ZERO, 0.95)
 	letters(card, HubPlan.hub_name("verdance", site_id()).to_upper(), Vector3(0, 0.885, 0.013), Vector2(0.66, 0.2), Color(0.14, 0.1, 0.08))
+	return n
+
+
+## An upturned fruit crate.
+static func crate() -> Node3D:
+	var n := Node3D.new()
+	var wood := Color(0.66, 0.47, 0.28)
+	var parts: Array = []
+	for i: int in 4:
+		parts.append(_p(ProcMesh.box(Vector3(0.62, 0.02, 0.115)), Vector3(0, CRATE_M - 0.01, -0.189 + 0.126 * i), wood.lightened(0.06 * (i % 2))))
+	for y: int in 3:
+		for s: float in [-1.0, 1.0]:
+			parts.append(_p(ProcMesh.box(Vector3(0.62, 0.082, 0.018)), Vector3(0, 0.05 + 0.108 * y, s * 0.24), wood.darkened(0.05 * y)))
+			parts.append(_p(ProcMesh.box(Vector3(0.018, 0.082, 0.46)), Vector3(s * 0.30, 0.05 + 0.108 * y, 0), wood.darkened(0.12)))
+	parts.append(_p(ProcMesh.box(Vector3(0.54, CRATE_M - 0.03, 0.42)), Vector3(0, (CRATE_M - 0.03) * 0.5, 0), Color(0.10, 0.07, 0.05)))
+	_node(n, "Wood", parts, Vector3.ZERO, 0.9)
 	return n
 
 
@@ -140,6 +161,12 @@ static func trolley() -> Node3D:
 	cart.mesh = JunkLooks._litter_full("cart")
 	cart.material_override = load("res://assets/junk/cart/cart.tres")
 	n.add_child(cart)
+	# A child's bicycle pennant: from far off it is this trolley and no other, and it wags.
+	var flag := _node(n, "Flag", [
+		_p(ProcMesh.cyl(0.009, 0.011, 0.95, 6), Vector3(0, 0.475, 0), Color(0.9, 0.9, 0.86)),
+		_p(ProcMesh.box(Vector3(0.012, 0.20, 0.30)), Vector3(0, 0.83, -0.16), Color(0.93, 0.42, 0.10)),
+		_p(ProcMesh.box(Vector3(0.014, 0.05, 0.30)), Vector3(0, 0.83, -0.16), Color(0.96, 0.92, 0.80))], Vector3(0.24, 0.92, -0.44), 0.6)
+	flag.rotation_degrees.x = -7.0
 	return n
 
 
@@ -210,4 +237,5 @@ static func robot() -> Node3D:
 		_node(n, "Leg%d" % (0 if s < 0.0 else 1), [
 			_p(ProcMesh.cyl(0.045, 0.05, 0.18, 10), Vector3(0, -0.09, 0), DARK),
 			_p(ProcMesh.rounded_box(Vector3(0.13, 0.075, 0.21), 0.025, 2), Vector3(0, -0.20, 0.035), RED)], Vector3(s * 0.10, 0.24, 0), 0.4, 0.2)
+	n.scale = Vector3.ONE * 1.2
 	return n

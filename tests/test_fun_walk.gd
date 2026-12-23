@@ -92,7 +92,7 @@ func test_everyone_can_be_put_down_and_freed() -> void:
 		road._place(id)
 		var n: Node3D = road.live[id]["node"]
 		assert_false(n.visible, "%s is put down hidden" % id)
-		assert_almost_eq(n.global_basis.y.dot(n.global_position.normalized()), 1.0, 0.001, "%s stands upright" % id)
+		assert_almost_eq(n.global_basis.y.normalized().dot(n.global_position.normalized()), 1.0, 0.001, "%s stands upright" % id)
 		assert_almost_eq(terrain.altitude(n.global_position), 0.0, 0.01, "%s on the ground" % id)
 		road._make_solid(id, n)
 		assert_eq(n.has_node("RoadFolkBody"), not id in ["trolley", "robot"])
@@ -111,7 +111,7 @@ func test_trolley_follows_forty_metres_then_looks_after_him_and_stays() -> void:
 	_walk("trolley", m + 20.0, m + 70.0)
 	assert_almost_eq(float(Folk.st()["trolley"][1]), 40.0, 0.2)
 	var n: Node3D = road.live["trolley"]["node"]
-	assert_gt(n.global_basis.z.dot((lumi.global_position - n.global_position).normalized()), 0.9, "it looks after him")
+	assert_gt(n.global_basis.z.normalized().dot((lumi.global_position - n.global_position).normalized()), 0.9, "it looks after him")
 	assert_true(Folk.met("trolley"))
 	road._free("trolley")
 	_reload()
@@ -200,7 +200,8 @@ func test_gnome_comes_along_once_and_survives_a_load() -> void:
 	assert_true(road.registry.try_use(n.global_position))
 	JunkCube.planet_radius = 0.0
 	assert_eq(int(Folk.st()["gnome"]), 1)
-	assert_true(road.live.is_empty())
+	assert_eq(road.live.keys(), [Folk.CRATE], "his crate stays")
+	assert_almost_eq((road.live[Folk.CRATE]["node"] as Node3D).global_position.distance_to(road._where(Folk.CRATE)), 0.0, 0.05)
 	road.take_gnome()
 	_reload()
 	assert_eq(int(Folk.st()["gnome"]), 1, "he is still along")
@@ -215,6 +216,15 @@ func test_gnome_gets_a_clear_place_on_the_yard() -> void:
 	for t: Array in taken:
 		assert_gt(p.distance_to(t[0]), float(t[1]))
 	assert_lt(p.distance_to(from), pad.origin.distance_to(from), "on the side he came from")
+
+
+func test_turning_keeps_their_size() -> void:
+	road._place("robot")
+	var n: Node3D = road.live["robot"]["node"]
+	var big := n.scale.x
+	_walk("robot", road.start_m("robot") - 15.0, road.start_m("robot") + 5.0)
+	assert_gt(big, 1.1)
+	assert_almost_eq(n.scale.x, big, 0.001)
 
 
 func test_calm_motion_keeps_signs_still() -> void:
