@@ -8,6 +8,8 @@ const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned",
 	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
 const SECRETS := ["jukebox_encore", "egg_lost_cat"]
+## Blink, the camera robot (CameraBot.ID): built once for the whole game (data/camp.json "global").
+const BLINK := "camera_bot"
 
 
 static func _dict(src: Dictionary, key: String) -> Dictionary:
@@ -84,6 +86,9 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
+	# Blink follows Lumi and photo mode comes with him. The other machines stay in their yards.
+	if _dict(local, "yard_global").get(BLINK, false) or _dict(shared, "yard_global").get(BLINK, false):
+		out["yard_global"] = {BLINK: true}
 	# A companion travels like a worn outfit. Preserve explicit solo and hat removal.
 	for source: Dictionary in ([shared, local] if recent else [local, shared]):
 		if source.has("trail_cat"):
@@ -210,7 +215,9 @@ static func restore(profile: Dictionary, flags: Dictionary, stats: Dictionary) -
 		jobs[job] = look
 	flags["robot_designs"] = jobs
 	items.erase("robot_designs")
-	for key: String in ["glim", "songs", "radio", "ship_style"]:
+	for key: String in ["glim", "songs", "radio", "ship_style", "yard_global"]:
+		if not items.has(key):
+			continue
 		var bucket := _dict(flags, key)
 		bucket.merge(items[key], true)
 		flags[key] = bucket
