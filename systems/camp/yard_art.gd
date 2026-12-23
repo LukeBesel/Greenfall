@@ -436,14 +436,22 @@ static func night_light(l: Light3D, energy: float) -> void:
 ## Sets every night light for the sun's direction (`to_sun`: unit vector toward the sun, world space).
 ## On the globe "up" at a light is away from the planet's centre. Cheap: a few dozen lights.
 static func drive_night_lights(tree: SceneTree, to_sun: Vector3) -> void:
+	_to_sun = to_sun
 	for n: Node in tree.get_nodes_in_group(NIGHT_GROUP):
 		var l: Light3D = n as Light3D
 		if l == null or not l.is_inside_tree() or not l.visible:
 			continue
-		var at: Vector3 = l.global_position
-		var up: Vector3 = at.normalized() if at.length() > 500.0 else Vector3.UP
-		var night: float = smoothstep(0.22, -0.04, to_sun.dot(up))
-		l.light_energy = float(l.get_meta("night_e", l.light_energy)) * lerpf(DAY_K, 1.0, night)
+		_drive_night_light(l, to_sun)
+
+
+static var _to_sun: Vector3 = Vector3.ZERO  # as last driven (zero: nothing drives the lights)
+
+
+static func _drive_night_light(l: Light3D, to_sun: Vector3) -> void:
+	var at: Vector3 = l.global_position
+	var up: Vector3 = at.normalized() if at.length() > 500.0 else Vector3.UP
+	var night: float = smoothstep(0.22, -0.04, to_sun.dot(up))
+	l.light_energy = float(l.get_meta("night_e", l.light_energy)) * lerpf(DAY_K, 1.0, night)
 
 
 # --- States ---------------------------------------------------------------------------------------
@@ -531,6 +539,8 @@ static func _fade_lights(node: Node) -> void:
 	for n: Node in list:
 		var l := n as Light3D
 		if l.visible and l.is_inside_tree() and l.has_meta("yard_light"):
+			if l.is_in_group(NIGHT_GROUP) and _to_sun != Vector3.ZERO:
+				_drive_night_light(l, _to_sun)  # a dark light kept its night energy: by day the fade overshot
 			l.create_tween().tween_property(l, "light_energy", l.light_energy, PowerFx.FADE_S).from(0.0)
 
 
