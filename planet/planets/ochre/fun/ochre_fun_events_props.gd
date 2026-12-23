@@ -93,8 +93,8 @@ static func _horn(b: KitMesh.Builder) -> void:
 	for k: int in 6:
 		var a: float = TAU * k / 6.0
 		b.box("paint:#1c1412", Vector3(0.05, 0.012, 0.12), KitMesh.xf(Vector3(cos(a) * 0.158, 0.28 + sin(a) * 0.158, -0.07), Vector3(0, 0, rad_to_deg(a) + 90.0)), 0.0)
-	var bell := PackedVector3Array([Vector3(0.05, 0, 1), Vector3(0.065, 0.16, 1), Vector3(0.1, 0.32, 1), Vector3(0.17, 0.44, 1), Vector3(0.28, 0.53, 1), Vector3(0.29, 0.54, 1), Vector3(0.27, 0.535, 1), Vector3(0.155, 0.43, 1), Vector3(0.085, 0.31, 1), Vector3(0.05, 0.16, 1), Vector3(0.0, 0.14, 1)])
-	b.add(TIN, KitMesh.lathe(bell, 22), KitMesh.xf(Vector3(0, 0.28, 0.04), Vector3(90, 0, 0)))
+	var bell := PackedVector3Array([Vector3(0.05, 0, 0), Vector3(0.065, 0.16, 0), Vector3(0.1, 0.32, 0), Vector3(0.17, 0.44, 0), Vector3(0.28, 0.53, 0), Vector3(0.29, 0.54, 0.6), Vector3(0.27, 0.535, 0), Vector3(0.155, 0.43, 0), Vector3(0.085, 0.31, 0), Vector3(0.05, 0.16, 0), Vector3(0.0, 0.14, 0)])
+	b.add("paint:#cdb88e", KitMesh.lathe(bell, 22), KitMesh.xf(Vector3(0, 0.28, 0.04), Vector3(90, 0, 0)))
 	# The crank that nobody turns any more.
 	b.rod("steel", Vector3(0.12, 0.28, -0.1), Vector3(0.26, 0.28, -0.1), 0.014, 6)
 	b.rod("steel", Vector3(0.26, 0.28, -0.1), Vector3(0.26, 0.42, -0.1), 0.014, 6)
@@ -167,7 +167,7 @@ static func _wheel(b: KitMesh.Builder, r: float, w: float) -> void:
 	for sy: float in [-1.0, 1.0]:
 		# One side's rim is painted: it shows that the wheel turns.
 		var rim: String = RIG if sy < 0.0 else TIN
-		b.add(rim, KitMesh.lathe(PackedVector3Array([Vector3(r * 0.53, 0.0, 1), Vector3(r * 0.53, h * 0.72, 1), Vector3(r * 0.49, h * 0.78, 1), Vector3(r * 0.46, h * 0.7, 1), Vector3(r * 0.42, h * 0.3, 1), Vector3(r * 0.16, h * 0.42, 1), Vector3(r * 0.14, h * 0.52, 1), Vector3(0, h * 0.52, 1)]), 28), t * KitMesh.xf(Vector3.ZERO, Vector3(0, 0, 0.0 if sy > 0.0 else 180.0)))
+		b.add(rim, KitMesh.lathe(PackedVector3Array([Vector3(r * 0.53, 0.0, 0.25), Vector3(r * 0.53, h * 0.72, 0.25), Vector3(r * 0.49, h * 0.78, 0.25), Vector3(r * 0.46, h * 0.7, 0.25), Vector3(r * 0.42, h * 0.3, 0.25), Vector3(r * 0.16, h * 0.42, 0.25), Vector3(r * 0.14, h * 0.52, 0.25), Vector3(0, h * 0.52, 0.25)]), 28), t * KitMesh.xf(Vector3.ZERO, Vector3(0, 0, 0.0 if sy > 0.0 else 180.0)))
 		for k: int in 8:
 			var a2: float = TAU * k / 8.0
 			b.add("dark_steel", KitMesh.bolt(0.035 * r, 0.05 * r), t * KitMesh.xf(Vector3(cos(a2) * r * 0.26, sy * h * 0.36, sin(a2) * r * 0.26), Vector3(0.0 if sy > 0.0 else 180.0, 0, 0)))

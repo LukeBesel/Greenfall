@@ -39,7 +39,7 @@ void fragment() {
 	vec3 col = sheet;
 	if (part == 0) {
 		vec2 p = (UV - 0.5) * vec2(1.25, 1.0);
-		col *= 0.93 + 0.12 * v_fold * 0.5;
+		col *= 0.84 + 0.3 * v_fold;
 		col = mix(col, sun_a, disc(p, vec2(-0.12, -0.06), 0.2));
 		col = mix(col, sun_b, disc(p, vec2(0.22, 0.13), 0.115));
 		vec2 e = min(UV, 1.0 - UV) * vec2(1.25, 1.0);
@@ -59,5 +59,5 @@ void fragment() {
 	}
 	ALBEDO = col;
 	ROUGHNESS = 0.75;
-	BACKLIGHT = col * 0.55;
+	BACKLIGHT = col * 0.2;
 }

@@ -267,10 +267,15 @@ static func bench(what: String) -> Array[Node3D]:
 
 ## `what`: ids joined by "+", or nothing for all. Each is played from start to end and photographed.
 func demo(p: Node, what: String) -> void:
+	RenderingServer.render_loop_enabled = DisplayServer.get_name() == "headless"
 	p.call("noon")
 	var kinds: PackedStringArray = what.split("+") if what != "" else PackedStringArray(KINDS)
 	await _demo_ground(p)
 	for kind: String in kinds:
+		for i: int in 80:  # the first minute has things of its own to say
+			if fun.quiet():
+				break
+			await p.call("wait", 0.5)
 		var ok: bool = begin(kind, true)
 		for i: int in 20:
 			if ok:
@@ -293,7 +298,7 @@ func demo(p: Node, what: String) -> void:
 					pressed = true
 					await p.call("go", (ev.get("_use") as Node3D).global_position, 1.6)
 					await p.call("press")
-			await p.call("picture")
+			await _pic(p)
 			var c: Vector3 = ev.global_position
 			if kind == "wheel" and not (ev.get("_wheels") as Array).is_empty():
 				c = ((ev.get("_wheels") as Array)[0]["node"] as Node3D).global_position
@@ -302,7 +307,7 @@ func demo(p: Node, what: String) -> void:
 			var u: Vector3 = c.normalized()
 			var side: Vector3 = (all.land.focus.global_position - c).slide(u)
 			side = side.normalized() if side.length() > 0.3 else ev.global_basis.z
-			await p.call("picture", c + side.rotated(u, 0.5) * 6.5 + u * 2.9, c + u * 0.7)
+			await _pic(p, c + side.rotated(u, 0.5) * 6.5 + u * 2.9, c + u * 0.7)
 		while is_instance_valid(running) and t < 110.0:
 			await p.call("wait", 0.5)
 			t += 0.5
@@ -321,3 +326,14 @@ func _demo_ground(p: Node, out_m: float = 46.0) -> void:
 		field.force_clean(h)
 	(p.get("lumi") as Patch).place_on_sphere(all.land.terrain.ground(dir) + dir * 0.6, way)
 	await p.call("wait", 2.0)
+
+## A picture with everything held still. Between pictures nothing is drawn: on a machine without a
+## graphics card the game would otherwise crawl.
+func _pic(p: Node, eye: Variant = null, look: Variant = null) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	get_tree().paused = true
+	RenderingServer.render_loop_enabled = true
+	await p.call("picture", eye, look)
+	RenderingServer.render_loop_enabled = false
+	get_tree().paused = false

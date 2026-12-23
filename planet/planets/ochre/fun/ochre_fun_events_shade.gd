@@ -158,7 +158,7 @@ func _shade(wide: float) -> MeshInstance3D:
 func lay(mi: MeshInstance3D, feet: Vector3, sun: Vector3, tall: float, grown: float) -> void:
 	var n: Vector3 = feet.normalized()
 	var high: float = clampf(sun.dot(n), 0.2, 0.95)
-	var long: float = clampf(tall * 1.45 * sqrt(1.0 - high * high) / high, 1.1, 3.4) * lerpf(0.4, 1.0, grown)
+	var long: float = clampf(tall * 1.45 * sqrt(1.0 - high * high) / high, 1.75, 3.4) * lerpf(0.4, 1.0, grown)
 	var way: Vector3 = (-sun).slide(n).normalized()
 	var end: Vector3 = host.all.land.mesh_ground((feet + way * long).normalized())
 	if end.length() < feet.length() - 0.5:

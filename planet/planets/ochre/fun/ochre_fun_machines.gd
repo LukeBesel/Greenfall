@@ -348,6 +348,7 @@ static func bench(what: String) -> Array[Node3D]:
 
 ## `what`: bases joined by "+" ("0+4+5"), or nothing for the ones worth a picture.
 func demo(p: Node, what: String) -> void:
+	RenderingServer.render_loop_enabled = DisplayServer.get_name() == "headless"
 	p.call("noon")
 	var bases: PackedStringArray = what.split("+") if what != "" else PackedStringArray(["0", "4", "5"])
 	for b: String in bases:
@@ -463,34 +464,45 @@ func _demo_shots(p: Node, act: String, m: Dictionary) -> void:
 	match act:
 		"bin_burp":
 			await p.call("wait", 2.0)
-			await p.call("picture", at + f * 4.2 + side * 2.6 + up * 2.6, at + up * 1.9)
+			await _pic(p, at + f * 4.2 + side * 2.6 + up * 2.6, at + up * 1.9)
 		"bench_spanner":
 			await p.call("wait", 0.9)
-			await p.call("picture", at + f * 2.4 + side * 1.6 + up * 1.4, at + up * 0.8)
+			await _pic(p, at + f * 2.4 + side * 1.6 + up * 1.4, at + up * 0.8)
 		"bench_flag":
 			await p.call("wait", 2.2)
-			await p.call("picture", at + f * 2.4 + side * 1.6 + up * 1.7, at + up * 1.1)
+			await _pic(p, at + f * 2.4 + side * 1.6 + up * 1.7, at + up * 1.1)
 		"bay_duster":
 			await p.call("wait", 1.8)
-			await p.call("picture", at + f * 4.0 + side * 3.6 + up * 2.2, at + f * 1.3 + up * 0.9)
-			await p.call("picture")
+			await _pic(p, at + f * 4.0 + side * 3.6 + up * 2.2, at + f * 1.3 + up * 0.9)
+			await _pic(p)
 		"silo_pebble":
 			await p.call("wait", 2.6)
-			await p.call("picture")
+			await _pic(p)
 		"mirrors_look":
 			var me: Vector3 = all.land.focus.global_position
-			await p.call("picture", me + f * 9.0 + up * 6.0, me + up * 1.5)
+			await _pic(p, me + f * 9.0 + up * 6.0, me + up * 1.5)
 			await p.call("wait", 3.4)
-			await p.call("picture", me + f * 9.0 + up * 6.0, me + up * 1.5)
-			await p.call("picture")
+			await _pic(p, me + f * 9.0 + up * 6.0, me + up * 1.5)
+			await _pic(p)
 		"oh7_lamps":
 			await p.call("wait", 2.6)
 			var t: Transform3D = _oh7()
-			await p.call("picture", t * Vector3(15.0, 2.4, 3.5), t * Vector3(4.0, 2.0, 0))
+			await _pic(p, t * Vector3(15.0, 2.4, 3.5), t * Vector3(4.0, 2.0, 0))
 		"stack_ring":
 			await p.call("wait", 4.6)
-			await p.call("picture", at + f * 52.0 + up * 14.0, (m["top"] as Vector3) + up * 3.0)
+			await _pic(p, at + f * 52.0 + up * 14.0, (m["top"] as Vector3) + up * 3.0)
 		"dome_drops":
 			await p.call("wait", 2.2)
 			var o: Vector3 = site_xf(int(m["site"])).origin
-			await p.call("picture", o + side * 9.0 + up * 5.0, o)
+			await _pic(p, o + side * 9.0 + up * 5.0, o)
+
+## A picture with everything held still. Between pictures nothing is drawn: on a machine without a
+## graphics card the game would otherwise crawl.
+func _pic(p: Node, eye: Variant = null, look: Variant = null) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	get_tree().paused = true
+	RenderingServer.render_loop_enabled = true
+	await p.call("picture", eye, look)
+	RenderingServer.render_loop_enabled = false
+	get_tree().paused = false
