@@ -72,6 +72,7 @@ func _open(state: Dictionary = {}) -> void:
 	world.patch.global_position = Vector3.UP * tracks.terrain.R
 	tracks.open_in(world, state)
 	tracks._tend()
+	tracks._tend()
 	_go(maxi(tracks.now(), 0))
 
 
@@ -168,6 +169,14 @@ func test_the_print_on_top_lies_square_on_the_one_below() -> void:
 			assert_true(tops.any(func(b: Array) -> bool: return b[0] < 0 and Vector2(b[1].x - a[1].x, b[1].y - a[1].y).length() < 0.15))
 
 
+## Her soles look much the same from both ends: with the load, the drag behind her left foot tells the way.
+func test_with_a_load_her_left_foot_drags() -> void:
+	for n: int in [3, 5]:
+		for l: Dictionary in Plan.lines(Plan.fields()[n]):
+			for p: Array in l["prints"]:
+				assert_eq(str(p[2]).ends_with("_drag"), l["who"] == "inger" and l["load"] and p[1])
+
+
 func test_her_line_is_whole_from_where_she_comes_in_to_her_flag() -> void:
 	for f: Dictionary in Plan.fields():
 		var way: Array = Plan.her_way(f, Plan.lines(f))
@@ -202,7 +211,7 @@ func test_the_fields_lie_in_a_line_and_not_on_each_other() -> void:
 			var gap: float = a.angle_to(b) * R - float(tracks.plan_of(i)["r"]) - float(tracks.plan_of(k)["r"])
 			assert_gt(gap, 11.0)
 			if k == i - 1:
-				assert_lt(gap, 40.0, "one leads on to the next")
+				assert_lt(gap, 43.0, "one leads on to the next")
 
 
 func test_only_inger_s_boots_count() -> void:

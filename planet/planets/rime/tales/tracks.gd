@@ -36,6 +36,7 @@ var _yards: Dictionary = {}       # field name -> {"n", "lines", "way", "nodes",
 var _glow: Array[int] = []        # [first, last] of her way that glow now
 var _glow_k: float = 0.0
 var _puff_wait: float = 0.0
+var _search: Field.Search         # while the fields look for their places
 var _shelter: Node3D
 var _case: Node3D
 
@@ -83,7 +84,8 @@ func _wake() -> void:
 
 
 func _tend() -> void:
-	if (state["turn"] as Dictionary).is_empty() and not _string_out():
+	if (state["turn"] as Dictionary).is_empty():
+		_string_out()
 		return
 	var n: int = now()
 	if n != _now:
@@ -93,14 +95,16 @@ func _tend() -> void:
 		_now = n
 		_since = 0.0
 		_glow.clear()
+	if n > 0:
+		Field.clear_way(self, "way%d" % n, place_of(name_of(n - 1)), place_of(name_of(n)))
 	for k: int in range(fields.size() if _all_laid else maxi(n, 0), -1, -1):
 		ice(name_of(k), SITE, float(plan_of(k)["r"]), SEE_FIELD_M)
 
 
-## The places of all fields at once, so that the walk leads on from one to the next.
-func _string_out() -> bool:
-	if not land.call("is_settled"):
-		return false
+## The places of all fields at once, so that the walk leads on from one to the next. _live() looks for them.
+func _string_out() -> void:
+	if _search != null or not land.call("is_settled"):
+		return
 	var specs: Array = []
 	for n: int in fields.size() + 1:
 		var turn: float = 0.0
@@ -108,11 +112,19 @@ func _string_out() -> bool:
 			var out: Vector2 = Plan.v2(fields[n]["flags"][Plan.right_flag(fields[n])]["at"])
 			turn = atan2(out.x, -out.y)
 		specs.append([name_of(n), float(plan_of(n)["r"]), turn])
-	var got: Dictionary = Field.string_out(self, SITE, specs, _all_places())
+	_search = Field.Search.new(self, SITE, specs, _all_places())
+	if world.get("orbit") == null:  # the picture stage and the tests: at once
+		while not _search.step():
+			pass
+		_placed()
+
+
+func _placed() -> void:
+	var got: Dictionary = _search.result()
+	_search = null
 	state["ice"] = got["ice"]
 	state["turn"] = got["turn"]
 	keep()
-	return true
 
 
 # --- A field -------------------------------------------------------------------------------------------
@@ -398,6 +410,10 @@ func _puff(f: Field, at: Vector2) -> void:
 # --- Every frame --------------------------------------------------------------------------------------
 
 func _live(delta: float) -> void:
+	if _search != null:
+		if _search.step() or _search.step():
+			_placed()
+		return
 	_puff_wait -= delta
 	for id: String in _yards:
 		var y: Dictionary = _yards[id]
@@ -583,7 +599,8 @@ func _mark(_def: Dictionary) -> Variant:
 	var n: int = now()
 	var y: Dictionary = _yards.get(name_of(maxi(n, 0)), {})
 	if y.is_empty():
-		return place_of(name_of(maxi(n, 0)))
+		var there: Variant = place_of(name_of(maxi(n, 0)))
+		return there if there != null else terrain.ground(hubs[SITE])  # a moment, while the fields look for their places
 	var f: Field = y["field"]
 	if n < 0:
 		return f.from_plan(RACK + Vector2(0.0, -1.2))
@@ -666,7 +683,7 @@ func stage_shots() -> Array:
 		out.append(_take("over_%d" % (n + 1), n, Vector3(0, r * 1.25, r * 1.2), Vector3(0, 0, 1.5), {"blow": true, "plan_lumi": Vector2(0, r - 1.5)}))
 	# as the player's camera sees it: 8.6 m behind Lumi, 3 m up
 	for v: Array in [["boots", 0, Vector2(1.6, 7.6), 180.0], ["soles", 0, Vector2(-2.6, 3.2), 0.0], ["crowd", 2, Vector2(0, 6.5), 0.0], ["crowd_exit", 2, Vector2(7, -9), 40.0], ["load", 3, Vector2(1.5, 7.5), 0.0],
-			["sledge", 4, Vector2(-1, 14.5), -20.0], ["sledge_off", 4, Vector2(6.5, -1.6), 20.0], ["cross", 5, Vector2(6.8, 10.5), -40.0], ["cross_2", 5, Vector2(-6, -2.5), -50.0], ["looked_back", 1, Vector2(1.5, 2.5), 0.0]]:
+			["crossing", 5, Vector2(3, 4.5), 0.0], ["box", 3, Vector2(1.6, 1.2), 0.0], ["sledge", 4, Vector2(-1, 14.5), -20.0], ["sledge_off", 4, Vector2(6.5, -1.6), 20.0], ["cross", 5, Vector2(6.8, 10.5), -40.0], ["cross_2", 5, Vector2(-6, -2.5), -50.0], ["looked_back", 1, Vector2(1.5, 2.5), 0.0]]:
 		for hour: String in ["", "_day"]:
 			out.append(_play_shot(v[0] + hour, v[1], v[2], deg_to_rad(v[3]), {"blow": true, "day": hour != ""}))
 	out.append(_play_shot("powder", 1, Vector2(-3, 10), 0.0, {}))

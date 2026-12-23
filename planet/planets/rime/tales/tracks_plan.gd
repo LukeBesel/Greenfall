@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## A print is [Vector3(x, z, angle), left foot, sole, depth 0..1, size]; at angle a the toes point to
 ## (sin a, cos a). A walker has a sole, a size, a stride and a depth; with a load the stride is shorter
-## and the print is pressed harder, so today it stands higher.
+## and the print is pressed harder, so today it stands higher; Inger also drags her left toe then.
 
 const PATH: String = "res://planet/planets/rime/tales/tracks.json"
 const FINE_M: float = 0.1
@@ -143,7 +143,9 @@ static func _walk(l: Dictionary, def: Dictionary) -> void:
 			left = true
 		var q: Vector2 = _at(line, s) + Vector2(way.y, -way.x) * side * (1.0 if left else -1.0)
 		var turn: float = 0.12 * (1.0 if left else -1.0)  # toes a little out
-		prints.append([Vector3(q.x, q.y, atan2(way.x, way.y) + turn), left, l["sole"], l["depth"], l["size"]])
+		# With a load she drags her left toe: the ridge behind that foot tells which way she went.
+		var drags: bool = left and l["load"] and bool(who.get("drags", false)) and not def.has("one")
+		prints.append([Vector3(q.x, q.y, atan2(way.x, way.y) + turn), left, l["sole"] + ("_drag" if drags else ""), l["depth"], l["size"]])
 		left = not left
 	for p: Array in def.get("stands", []):  # both feet side by side, looking somewhere: [x, z, angle in degrees]
 		var a: float = deg_to_rad(float(p[2]))
@@ -192,7 +194,7 @@ static func signs(field: Dictionary, all: Array) -> Array:
 					var a: Vector3 = prints[k if end == 0 else n - k][0]
 					var b: Vector3 = prints[k - 1 if end == 0 else n - k - 1][0]
 					step += Vector2(a.x - b.x, a.y - b.y).length() / 5.0
-				here.append({"line": i, "sole": prints[end][2], "size": prints[end][4], "stride": step, "depth": prints[end][3],
+				here.append({"line": i, "sole": str(prints[end][2]).trim_suffix("_drag"), "size": prints[end][4], "stride": step, "depth": prints[end][3],
 					"out": Vector2(sin(p.z), cos(p.z)).dot(at.normalized()) > 0.0})
 		out.append(here)
 	return out
