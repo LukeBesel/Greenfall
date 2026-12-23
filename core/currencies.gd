@@ -248,6 +248,7 @@ static func cost_text(cost: Dictionary, mult: float = 1.0, exact: bool = false) 
 # cube you cannot spend). Costs keep amount_text() (rounded up).
 
 static var _hud_shown: float = 0.0
+static var _hud_parts_held: float = 0.0  # found Parts still flying into the counter
 static var _hud_frame: int = -10
 
 
@@ -290,17 +291,20 @@ static func have_text(v: float) -> String:
 	return Settings.fmt(BigNum.from_float(have_units(v)))
 
 
-## How much of `id` to show right now. Cubes follow the HUD counter while it is on screen (it
-## counts up as the coins land), so the card never runs ahead of the corner; else the real amount.
+## How much of `id` to show right now. Cubes and Parts follow the HUD counter while it is on screen
+## (it counts up as they land), so the card never runs ahead of the corner; else the real amount.
 static func shown(id: String) -> float:
-	if id == "cubes" and Engine.get_process_frames() - _hud_frame <= 1:
+	var on_hud := Engine.get_process_frames() - _hud_frame <= 1
+	if id == "cubes" and on_hud:
 		return _hud_shown
-	return GameState.get_currency(id).to_float()
+	var have_now := GameState.get_currency(id).to_float()
+	return maxf(0.0, have_now - _hud_parts_held) if id == PARTS and on_hud else have_now
 
 
 ## The HUD counter reports what it is showing this frame (ui/currency_cluster.gd).
-static func hud_shows(v: float) -> void:
+static func hud_shows(v: float, parts_held: float = 0.0) -> void:
 	_hud_shown = v
+	_hud_parts_held = parts_held
 	_hud_frame = Engine.get_process_frames()
 
 

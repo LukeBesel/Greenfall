@@ -51,6 +51,7 @@ var _ice_bounds: Array[AABB] = []
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
+var _landmark: Dictionary = {}  # landmark_info()
 ## Flattened discs (x, z, radius) under structures: the drift noise fades out over them.
 var _flat: Array[Vector3] = []
 ## Keep-clear discs (x, z, radius) round the anchors: no clutter, no props.
@@ -167,6 +168,24 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 
 # --- Ground ----------------------------------------------------------------------------------------
 
+## The ploughed lanes from the yard to the rim: directions from +Z (the way in) in radians, half
+## width and the snow left lying on them, in metres.
+const LANES: Array[float] = [0.0, 2.1, -2.1]
+const LANE_M: float = 2.6
+const LANE_H: float = 0.3
+
+
+## Metres from the middle of the nearest ploughed lane.
+static func _off_lane(x: float, z: float) -> float:
+	var off: float = INF
+	for a: float in LANES:
+		var dir := Vector2(sin(a), cos(a))
+		var p := Vector2(x, z)
+		if p.dot(dir) > 0.0:
+			off = minf(off, absf(p.cross(dir)))
+	return off
+
+
 ## Height and masks (crevasse, drift, ridge, hollow) at local x, z.
 func _hm(x: float, z: float) -> Array:
 	var d: float = Vector2(x, z).length()
@@ -183,6 +202,10 @@ func _hm(x: float, z: float) -> Array:
 	var crev: float = smoothstep(0.86, 0.97, _rn.get_noise_2d(x * 2.2 + 40.0, z * 2.2)) * pad
 	var hollow: float = clampf(-n, 0.0, 1.0) * pad
 	h -= crev * 0.5
+	# Ploughed ways out of the camp. The drifts rise over a robot's head and they are walls to the
+	# crew (SphereObstacles): without a lane some bases were a closed ring of snow.
+	if d > pad_r:
+		h = lerpf(minf(h, LANE_H), h, smoothstep(LANE_M, LANE_M + 2.5, _off_lane(x, z)))
 	# The rim blends down to the globe surface (y = 0).
 	# The pad is boot-trodden, compacted snow (never bare blue ice), with grit near its middle.
 	var snow: float = lerpf(0.75 - 0.25 * clampf(_hn.get_noise_2d(x * 3.0, z * 3.0), 0.0, 1.0), drift, pad)
@@ -393,7 +416,7 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 5.0, radius * 0.9)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if _in_flat(p, 1.5):
+		if _in_flat(p, 1.5) or _off_lane(p.x, p.z) < LANE_M + 2.0:
 			continue
 		p.y = ground_y(p.x, p.z) - 0.3
 		var s: float = _rng.randf_range(0.8, 2.6)
@@ -409,7 +432,7 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 7.0, radius * 0.88)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55 or _in_flat(p, 2.0):
+		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55 or _in_flat(p, 2.0) or _off_lane(p.x, p.z) < LANE_M + 2.0:
 			continue
 		placed += 1
 		p.y = ground_y(p.x, p.z) - 0.4
@@ -700,6 +723,19 @@ func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void
 
 
 ## A lattice comms mast with a dish, guy lines and a red beacon (lit when restored).
+## Names what the builder has just put up at p (its foot, h metres tall) as the base's landmark. The
+## wake point is `out` metres from the foot, on the side of the yard.
+func mark_landmark(lk: String, p: Vector3, h: float, out: float) -> void:
+	var at: Vector3 = p + Vector3(-p.x, 0, -p.z).normalized() * out
+	at.y = ground_y(at.x, at.z)
+	_landmark = {"kind": lk, "pos": at, "top": Vector3(p.x, ground_y(p.x, p.z) + h, p.z)}
+
+
+## HubPurpose.landmark(): {kind, pos (where Lumi wakes it), top (the beacon)}, {} without one.
+func landmark_info() -> Dictionary:
+	return _landmark
+
+
 func _mast(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, h: float) -> void:
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
 	var bs := Basis()
@@ -791,6 +827,7 @@ func _site_camp() -> void:
 	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
 	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
+	mark_landmark("radio_mast", Vector3(15.0, 0, -10.0), 14.0, 2.5)
 	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
 	# Covered walkway between the first two cabins.
 	var w0 := Vector3(-3.6, ground_y(-3.6, -7.5) + 1.9, -7.5)

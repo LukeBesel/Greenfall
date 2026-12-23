@@ -116,6 +116,24 @@ func test_builds_robots_pays_and_stops_at_the_cap() -> void:
 	assert_eq(int((BotFabricator.state("test_planet")["made"] as Dictionary).get("scoopie", 0)), 5, "3:1 mix after 6 robots: 5 + 1 (ties go to the bigger share)")
 
 
+func test_no_line_on_any_planet_builds_faster_than_one_a_minute() -> void:
+	for id: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
+		var line: Dictionary = BotFabricator.settings(id)
+		assert_gte(float(line.build_s), 60.0, id)
+		for arm: Dictionary in line.get("upgrades", []):
+			assert_gte(float(arm.build_s), 60.0, id + ", upgraded")
+	var crew: SphereCrew = _crew()
+	var f: BotFabricator = _fab(crew, [{"cell": 100}])
+	f.cap = 50
+	_give(1e12, 1e9)
+	for i: int in 605:
+		f.tick(1.0)
+	assert_eq(crew.robots().size(), 10, "ten in ten minutes with endless money")
+	f.tick(3600.0)
+	f.tick(1.0)
+	assert_eq(crew.robots().size(), 11, "an hour-long stall does not pay out a burst")
+
+
 func test_waits_for_money_and_pauses() -> void:
 	var crew: SphereCrew = _crew()
 	var f: BotFabricator = _fab(crew, [{"cell": 100}])
