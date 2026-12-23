@@ -210,7 +210,7 @@ func _begin() -> void:
 		_cam_from = _cine.cam.global_transform
 		_cam_fov_from = _cine.cam.fov
 	if DevHooks.has("intro-frames"):  # dev: the moment as a frame sequence (tools/intro_capture.gd)
-		var cap := IntroCapture.new()
+		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
 	print("[rime-finish] begins (%.0f s, lead %.0f m, laid in %.1f ms%s)" % [_total(), _len, (Time.get_ticks_usec() - t0) / 1000.0,
@@ -1594,7 +1594,7 @@ func _probe() -> void:
 		var nearest: float = INF
 		var t: float = 0.0
 		while t < 6.0:
-			WalkJourney._keys(p, _fb * Vector3(-sgn, 0, 0))
+			DevHooks.tool("walk_journey")._keys(p, _fb * Vector3(-sgn, 0, 0))
 			await get_tree().create_timer(0.1).timeout
 			t += 0.1
 			var l: Vector3 = _fb.inverse() * (p.global_position - _o)
@@ -1604,10 +1604,10 @@ func _probe() -> void:
 		var moved_in: float = (hw * 1.25 + 6.0) - d1
 		t = 0.0
 		while t < 3.0:
-			WalkJourney._keys(p, _fb * Vector3(sgn, 0, 0))
+			DevHooks.tool("walk_journey")._keys(p, _fb * Vector3(sgn, 0, 0))
 			await get_tree().create_timer(0.1).timeout
 			t += 0.1
-		WalkJourney._release()
+		DevHooks.tool("walk_journey")._release()
 		var l2: Vector3 = _fb.inverse() * (p.global_position - _o)
 		var d2: float = absf(l2.x - _path_at(l2.z).x)
 		var ok: bool = moved_in > 2.0 and nearest > 0.0 and d2 > d1 + 2.0

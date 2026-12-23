@@ -8806,5 +8806,69 @@
   "ja": "ボットベイで%sを作ろう",
   "pt_BR": "Construa na Baia de robôs: %s",
   "zh_CN": "在机器人舱建造一台%s"
+ },
+ "Another request done. Your reward is waiting.": {
+  "de": "Noch ein Auftrag erledigt. Deine Belohnung wartet.",
+  "es": "Otro encargo hecho. Tu recompensa te espera.",
+  "fr": "Encore une demande terminée. Ta récompense t'attend.",
+  "ja": "また依頼達成。報酬が待ってるよ。",
+  "pt_BR": "Mais um pedido feito. Sua recompensa está esperando.",
+  "zh_CN": "又完成一个委托。奖励在等你。"
+ },
+ "At Slag Dunes, press {interact} at each crate beside the little truck.": {
+  "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster {interact}.",
+  "es": "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito.",
+  "fr": "Aux Dunes de Scories, appuie sur {interact} devant chaque caisse à côté du petit camion.",
+  "ja": "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho.",
+  "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
+ },
+ "At Spring Terraces, press {interact} at each pot beside the truck.": {
+  "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster {interact}.",
+  "es": "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión.",
+  "fr": "Aux Terrasses de la source, appuie sur {interact} devant chaque pot à côté du camion.",
+  "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão.",
+  "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
+ },
+ "At Truck Stop OH-7, press {interact} in front of the old truck.": {
+  "de": "Drück am Rastplatz OH-7 vor dem alten Laster {interact}.",
+  "es": "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo.",
+  "fr": "Au Relais Routier OH-7, appuie sur {interact} devant le vieux camion.",
+  "ja": "トラック休憩所OH-7で、古いトラックの前に立って{interact}を押そう。",
+  "pt_BR": "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho.",
+  "zh_CN": "在卡车驿站 OH-7，走到老卡车前面按 {interact}。"
+ },
+ "At the depot's signal tower, press {interact}.": {
+  "de": "Drück am Funkturm des Depots {interact}.",
+  "es": "En la torre de señal del depósito, pulsa {interact}.",
+  "fr": "À la tour radio du dépôt, appuie sur {interact}.",
+  "ja": "資材置き場の信号塔で{interact}を押そう。",
+  "pt_BR": "Na torre de sinal do depósito, aperte {interact}.",
+  "zh_CN": "在仓库的信号塔旁按 {interact}。"
+ },
+ "Press {interact} at each round bed in front of the old truck.": {
+  "de": "Drück an jedem runden Beet vor dem alten Laster {interact}.",
+  "es": "Pulsa {interact} junto a cada parterre redondo delante del camión viejo.",
+  "fr": "Appuie sur {interact} devant chaque parterre rond, face au vieux camion.",
+  "ja": "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Aperte {interact} em cada canteiro redondo na frente do caminhão velho.",
+  "zh_CN": "到老卡车前面的每个圆形花坛旁按 {interact}。"
+ },
+ "Request complete. Collect at the workbench.": {
+  "de": "Auftrag erledigt. An der Werkbank abholen.",
+  "es": "Encargo completado. Recógelo en el banco de trabajo.",
+  "fr": "Demande terminée. À récupérer à l'établi.",
+  "ja": "依頼達成。作業台で受け取ろう。",
+  "pt_BR": "Pedido concluído. Receba na bancada.",
+  "zh_CN": "委托完成。去工作台领取。"
+ },
+ "Request done. The board's lit up green.": {
+  "de": "Auftrag erfüllt. Die Tafel leuchtet grün.",
+  "es": "Encargo cumplido. El tablero se ilumina en verde.",
+  "fr": "Demande honorée. Le tableau s'allume en vert.",
+  "ja": "依頼完了。ボードが緑に光った。",
+  "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
+  "zh_CN": "委托达成。面板亮绿灯了。"
  }
 }

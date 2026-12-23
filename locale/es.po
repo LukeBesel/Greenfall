@@ -2492,32 +2492,32 @@ msgstr "Camina hasta el cohete en la plataforma de lanzamiento y pulsa [%s] para
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Celdas de energía recargando: %s. Las mejoras del cohete las recargan más rápido."
 
-#: scenes/slice_orbit.gd:560
+#: scenes/slice_orbit.gd:571
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "¡Encontraste pintura %s! Pruébala en la Taquilla, junto al banco de trabajo."
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "Hito: ¡%d hexágonos limpios!"
 
-#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
 #: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   Abrir el banco de trabajo"
 
-#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:678 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1268
+#: scenes/slice_orbit.gd:1279
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
 msgid "Setting the scene"
 msgstr "Preparando la escena"
 
@@ -5796,7 +5796,7 @@ msgstr "Tiempo de montaje"
 msgid "%s is ready."
 msgstr "%s está listo."
 
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:332
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "Listo"
 
@@ -7800,31 +7800,31 @@ msgstr "Recoge basura para ganar más."
 msgid "You still need %s. %s"
 msgstr "Aún necesitas %s. %s"
 
-#: ui/loading_screen.gd:325
+#: ui/loading_screen.gd:326
 msgid "Engines steady"
 msgstr "Motores estables"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "In transit"
 msgstr "En tránsito"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "Approaching the landing pad"
 msgstr "Aproximación a la plataforma"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:330
 msgid "Loading"
 msgstr "Cargando"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "Calentando motores"
 
-#: ui/loading_screen.gd:716
+#: ui/loading_screen.gd:718
 msgid "The first start takes longer. After that it is quick."
 msgstr "El primer inicio tarda más. Después es rápido."
 
-#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Primera órbita"
 
@@ -14763,16 +14763,16 @@ msgid "Look at you go."
 msgstr "Mírate."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "Contrato completado. Cobra la recompensa en el banco de trabajo."
+msgid "Request complete. Collect at the workbench."
+msgstr "Encargo completado. Recógelo en el banco de trabajo."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Otro contrato hecho. Las fichas te esperan."
+msgid "Another request done. Your reward is waiting."
+msgstr "Otro encargo hecho. Tu recompensa te espera."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "Contrato cumplido. El tablero se ilumina en verde."
+msgid "Request done. The board's lit up green."
+msgstr "Encargo cumplido. El tablero se ilumina en verde."
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
@@ -24206,8 +24206,8 @@ msgid "Switch on the line"
 msgstr "Encender la línea"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "En la torre de señal del depósito, pulsa E."
+msgid "At the depot's signal tower, press {interact}."
+msgstr "En la torre de señal del depósito, pulsa {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -24222,8 +24222,8 @@ msgid "Answer OH-7"
 msgstr "Responde a OH-7"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "En la Parada de Camiones OH-7, pulsa E delante del camión viejo."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -24238,8 +24238,8 @@ msgid "Load the Glass"
 msgstr "Carga el Vidrio"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -24270,8 +24270,8 @@ msgid "Load the plants"
 msgstr "Carga las plantas"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24334,8 +24334,8 @@ msgid "Plant the garden"
 msgstr "Planta el jardín"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "Pulsa E junto a cada parterre redondo delante del camión viejo."
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "Pulsa {interact} junto a cada parterre redondo delante del camión viejo."
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25548,6 +25548,30 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Contrato completado. Cobra la recompensa en el banco de trabajo."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Otro contrato hecho. Las fichas te esperan."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Contrato cumplido. El tablero se ilumina en verde."
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "En la torre de señal del depósito, pulsa E."
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "En la Parada de Camiones OH-7, pulsa E delante del camión viejo."
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito."
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión."
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "Pulsa E junto a cada parterre redondo delante del camión viejo."
 
 #~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
 #~ msgstr "Nueve islas despiertas, Lumi. La radio del puerto sigue preguntando si hay alguien. Vuelve a casa y díselo."

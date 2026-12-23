@@ -2483,32 +2483,32 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:560
+#: scenes/slice_orbit.gd:571
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
 #: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:678 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1268
+#: scenes/slice_orbit.gd:1279
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
@@ -5773,7 +5773,7 @@ msgstr "组装时间"
 msgid "%s is ready."
 msgstr "%s准备好了。"
 
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:332
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "就绪"
 
@@ -7772,31 +7772,31 @@ msgstr "捡垃圾就能赚到更多。"
 msgid "You still need %s. %s"
 msgstr "还需要%s。%s"
 
-#: ui/loading_screen.gd:325
+#: ui/loading_screen.gd:326
 msgid "Engines steady"
 msgstr "引擎稳定"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "In transit"
 msgstr "航行中"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "Approaching the landing pad"
 msgstr "正在接近着陆平台"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:330
 msgid "Loading"
 msgstr "加载中"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "预热中"
 
-#: ui/loading_screen.gd:716
+#: ui/loading_screen.gd:718
 msgid "The first start takes longer. After that it is quick."
 msgstr "首次启动需要更长时间，之后会很快。"
 
-#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "首次进入轨道"
 
@@ -14734,15 +14734,15 @@ msgid "Look at you go."
 msgstr "看看你多厉害。"
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
+msgid "Request complete. Collect at the workbench."
 msgstr "委托完成。去工作台领取。"
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "又完成一个委托。代币在等你。"
+msgid "Another request done. Your reward is waiting."
+msgstr "又完成一个委托。奖励在等你。"
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
+msgid "Request done. The board's lit up green."
 msgstr "委托达成。面板亮绿灯了。"
 
 #: data/fabricator.json:verdance.desc
@@ -24177,8 +24177,8 @@ msgid "Switch on the line"
 msgstr "接通灯线"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "在仓库的信号塔旁按 E。"
+msgid "At the depot's signal tower, press {interact}."
+msgstr "在仓库的信号塔旁按 {interact}。"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -24193,8 +24193,8 @@ msgid "Answer OH-7"
 msgstr "回应 OH-7"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "在卡车驿站 OH-7，走到老卡车前面按 E。"
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "在卡车驿站 OH-7，走到老卡车前面按 {interact}。"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -24209,8 +24209,8 @@ msgid "Load the Glass"
 msgstr "装上玻璃"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "在矿渣沙丘，到小卡车旁边的每只箱子前按 E。"
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -24241,8 +24241,8 @@ msgid "Load the plants"
 msgstr "装上幼苗"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "在泉水梯田，到卡车旁边的每个花盆前按 E。"
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24305,8 +24305,8 @@ msgid "Plant the garden"
 msgstr "种下花园"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "到老卡车前面的每个圆形花坛旁按 E。"
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "到老卡车前面的每个圆形花坛旁按 {interact}。"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25519,6 +25519,30 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "委托完成。去工作台领取。"
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "又完成一个委托。代币在等你。"
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "委托达成。面板亮绿灯了。"
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "在仓库的信号塔旁按 E。"
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "在卡车驿站 OH-7，走到老卡车前面按 E。"
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "在矿渣沙丘，到小卡车旁边的每只箱子前按 E。"
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "在泉水梯田，到卡车旁边的每个花盆前按 E。"
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "到老卡车前面的每个圆形花坛旁按 E。"
 
 #~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
 #~ msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"

@@ -37,13 +37,13 @@ func _ready() -> void:
 		_go.call_deferred(false)
 		return
 	if DevHooks.has("title-walk"):  # [v10ui] the title's profile buttons clicked with a real mouse (tools/title_walk.gd)
-		TitleWalk.attach(get_tree())
+		DevHooks.tool("title_walk").attach(get_tree())
 	if DevHooks.has("walk-pad-title"):  # [g4pad] the title played with a controller alone (tools/walk_pad_title.gd)
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
-		UIAuditRun.attach_title(get_tree())
+		DevHooks.tool("ui_audit_run").attach_title(get_tree())
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false

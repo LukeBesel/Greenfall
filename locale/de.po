@@ -2492,32 +2492,32 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:560
+#: scenes/slice_orbit.gd:571
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Farbe %s gefunden! Probiere sie am Spind neben der Werkbank aus."
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
 #: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:678 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1268
+#: scenes/slice_orbit.gd:1279
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
 msgid "Setting the scene"
 msgstr "Die Bühne wird bereitet"
 
@@ -5796,7 +5796,7 @@ msgstr "Bauzeit"
 msgid "%s is ready."
 msgstr "%s ist bereit."
 
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:332
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "Bereit"
 
@@ -7800,31 +7800,31 @@ msgstr "Sammle Müll, um mehr zu verdienen."
 msgid "You still need %s. %s"
 msgstr "Du brauchst noch %s. %s"
 
-#: ui/loading_screen.gd:325
+#: ui/loading_screen.gd:326
 msgid "Engines steady"
 msgstr "Triebwerke stabil"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "In transit"
 msgstr "Unterwegs"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "Approaching the landing pad"
 msgstr "Im Landeanflug"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:330
 msgid "Loading"
 msgstr "Lädt"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "Wärmt auf"
 
-#: ui/loading_screen.gd:716
+#: ui/loading_screen.gd:718
 msgid "The first start takes longer. After that it is quick."
 msgstr "Der erste Start dauert länger. Danach geht es schnell."
 
-#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Erster Orbit"
 
@@ -14763,15 +14763,15 @@ msgid "Look at you go."
 msgstr "Du bist ja nicht zu bremsen."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
+msgid "Request complete. Collect at the workbench."
 msgstr "Auftrag erledigt. An der Werkbank abholen."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Noch ein Auftrag erledigt. Die Marken warten."
+msgid "Another request done. Your reward is waiting."
+msgstr "Noch ein Auftrag erledigt. Deine Belohnung wartet."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
+msgid "Request done. The board's lit up green."
 msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
 
 #: data/fabricator.json:verdance.desc
@@ -24206,8 +24206,8 @@ msgid "Switch on the line"
 msgstr "Strecke einschalten"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "Drück am Funkturm des Depots E."
+msgid "At the depot's signal tower, press {interact}."
+msgstr "Drück am Funkturm des Depots {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -24222,8 +24222,8 @@ msgid "Answer OH-7"
 msgstr "OH-7 antworten"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "Drück am Rastplatz OH-7 vor dem alten Laster E."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "Drück am Rastplatz OH-7 vor dem alten Laster {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -24238,8 +24238,8 @@ msgid "Load the Glass"
 msgstr "Glas aufladen"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster E."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -24270,8 +24270,8 @@ msgid "Load the plants"
 msgstr "Pflanzen aufladen"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "Drück auf den Quellterrassen an jedem Topf neben dem Laster E."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "Drück auf den Quellterrassen an jedem Topf neben dem Laster {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24334,8 +24334,8 @@ msgid "Plant the garden"
 msgstr "Garten anlegen"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "Drück an jedem runden Beet vor dem alten Laster E."
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "Drück an jedem runden Beet vor dem alten Laster {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25548,6 +25548,30 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Auftrag erledigt. An der Werkbank abholen."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Noch ein Auftrag erledigt. Die Marken warten."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "Drück am Funkturm des Depots E."
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "Drück am Rastplatz OH-7 vor dem alten Laster E."
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster E."
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "Drück auf den Quellterrassen an jedem Topf neben dem Laster E."
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "Drück an jedem runden Beet vor dem alten Laster E."
 
 #~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
 #~ msgstr "Neun Inseln sind wach, Lumi. Der Hafenfunk fragt immer noch, ob jemand da ist. Komm nach Hause und sag es ihm."
