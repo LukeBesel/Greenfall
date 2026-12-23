@@ -18,7 +18,6 @@ const ROLE_STATS: Dictionary = {
 	"water": [["speed", "Speed", " m/s"], ["work_rate", "Spray rate", "/s"], ["tank", "Tank", ""], ["spray_radius", "Spray reach", " m"], ["refill_rate", "Refill", "/s"], ["scan", "Scan", "%"]],
 }
 # l10n:end
-const CREW_NAMES: Dictionary = {"clean": "Clean", "haul": "Haul", "plant": "Plant", "water": "Water", "skim": "Skim"}  # l10n
 
 var fleet: Fleet
 ## [ui2] Inside the Locker: no fleet list (the Locker's selector picks the robot), no stat table,
@@ -56,6 +55,17 @@ var _t: float = 0.0
 var _bin_t: float = 0.0
 var _sel_key: String = ""
 var _dev_done: bool = false
+
+
+## The job in a preset's name. "Clean" and "Water" have a second meaning (clean ground, the research branch).
+static func crew_name(crew: String) -> String:
+	match crew:
+		"clean": return TranslationServer.translate("Clean", "robot job")
+		"haul": return TranslationServer.translate("Haul")
+		"plant": return TranslationServer.translate("Plant")
+		"water": return TranslationServer.translate("Water", "robot job")
+		"skim": return TranslationServer.translate("Skim")
+	return TranslationServer.translate(crew.capitalize())
 
 
 func _ready() -> void:
@@ -396,7 +406,7 @@ func _focus_option(i: int) -> void:
 
 func _refresh_presets() -> void:
 	var crew: String = _sel.role()
-	var cn: String = tr(str(CREW_NAMES.get(crew, crew.capitalize())))
+	var cn: String = crew_name(crew)
 	var pre: Dictionary = RobotBuilder.preset(crew)
 	_preset_save.text = tr("Save as %s preset") % cn
 	var n: int = fleet.robots_with_role(crew).size() if fleet else 0
@@ -587,7 +597,7 @@ func _on_save_preset() -> void:
 	if _sel == null:
 		return
 	RobotBuilder.save_preset(_sel.role(), _sel.build)
-	EventBus.toast.emit(tr("Saved %s's build as the %s crew preset.") % [_sel.robot_name, tr(str(CREW_NAMES.get(_sel.role(), "")))], "hint")
+	EventBus.toast.emit(tr("Saved %s's build as the %s crew preset.") % [_sel.robot_name, crew_name(_sel.role())], "hint")
 	_refresh_all()
 
 
@@ -595,7 +605,7 @@ func _on_apply_preset() -> void:
 	if _sel == null:
 		return
 	var n: int = RobotBuilder.apply_preset(fleet, _sel.role())
-	EventBus.toast.emit(tr_n("Fitted %d part across the %s crew.", "Fitted %d parts across the %s crew.", n) % [n, tr(str(CREW_NAMES.get(_sel.role(), "")))] if n > 0 else tr("Nothing to fit: the bin is short of those parts, or the crew already has them."), "hint")
+	EventBus.toast.emit(tr_n("Fitted %d part across the %s crew.", "Fitted %d parts across the %s crew.", n) % [n, crew_name(_sel.role())] if n > 0 else tr("Nothing to fit: the bin is short of those parts, or the crew already has them."), "hint")
 	_pv_key = ""
 	_refresh_all()
 

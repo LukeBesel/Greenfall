@@ -1127,6 +1127,8 @@ const TITLE_TOP: float = 0.1
 const TITLE_MAX_W: float = 640.0
 const TITLE_W_SHARE: float = 0.62
 const RENEWAL_W: float = 350.0
+const TITLE_MIN_W: float = 320.0
+const TITLE_GAP: float = 8.0
 
 
 ## [v7look] Sizes the arrival title's column to the screen (again whenever the screen changes size).
@@ -1147,11 +1149,25 @@ func fit_title() -> void:
 				var px := line.get_theme_font_size("font_size")
 				needed = maxf(needed, ceilf(font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, px).x) + 16.0)
 		w = minf(w, needed)
+	# The cube counter stays up beside the title: on a wide window with a large interface the full
+	# column ran under it. The plate reaches 20 px past the column.
+	var hud: Variant = so.w.get("hud") if so and so.w else null
+	if hud is HUD:
+		var counter: Rect2 = (hud as HUD).top_left_rect()
+		if counter.size.x > 0.0:
+			w = clampf(vw - 2.0 * (counter.end.x + 20.0 + TITLE_GAP), minf(w, TITLE_MIN_W), w)
 	_title.custom_minimum_size.x = w
 	_title.offset_left = -w * 0.5
 	_title.offset_right = w * 0.5
-	if root and not root.resized.is_connected(fit_title):
-		root.resized.connect(fit_title)
+	if root and not root.resized.is_connected(_refit_title):
+		root.resized.connect(_refit_title)
+
+
+## The counter finds its new place a frame after the screen changes size.
+func _refit_title() -> void:
+	fit_title()
+	if is_inside_tree() and not get_tree().process_frame.is_connected(fit_title):
+		get_tree().process_frame.connect(fit_title, CONNECT_ONE_SHOT)
 
 
 ## The arrival title while it is up (tools/ui_audit_run.gd), else null.
