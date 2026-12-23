@@ -213,3 +213,50 @@ func test_under_a_wide_roof_it_does_not_come_through_it() -> void:
 	assert_true(_call._send(_fr.origin, _fr.basis.z))
 	assert_eq(_fly(), 0)
 	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05)
+
+
+## The same rise everywhere round one spot: 37 degrees, across both of TargetReach's axes and under its
+## MAX_RISE on each. Lumi walks up 42.
+class Slope:
+	extends SphereTerrain
+	var along: Vector3
+
+	func raw_height(dir: Vector3) -> float:
+		return 0.75 * R * asin(clampf(dir.dot(along), -1.0, 1.0))
+
+
+## The planet's own ground has a collider too (SphereStreamer's chunks near Lumi), and every look for
+## obstacles took it for one on a slope: the parked sled was moved away, and Lumi got off in place, on
+## top of it.
+func test_on_a_slope_the_ground_itself_is_no_obstacle() -> void:
+	var t := Slope.new(_grid, 4471)
+	t.along = (SphereGrid.frame(_dir).x + SphereGrid.frame(_dir).z).normalized()
+	var cells := SphereCells.new(_grid.cell_count())
+	var at := Transform3D(SphereGrid.frame(_dir), t.ground(_dir))
+	var streamer := SphereStreamer.new()
+	add_child_autofree(streamer)
+	streamer.setup(_grid, t, cells)
+	streamer.set_centre("lumi", at.origin, SphereStreamer.BODY)
+	streamer.settle()
+	assert_true(streamer.has_collision(_grid.cell_chunk[_grid.cell_at(_dir)]), "(set-up) the ground has its collider")
+	_world.field = SphereField.new(_grid, t, cells, 4471)
+	var lumi: Patch = _world.patch
+	var keys := FeelProbe.FeelInput.new()
+	keys.world_space = true
+	lumi.input = keys
+	lumi.world = _world
+	lumi.sphere.height_fn = t.height
+	lumi.global_transform = at
+	_sled.global_transform = at
+	await wait_physics_frames(3)
+	assert_eq(TargetReach.for_world(_world, true, lumi).why(_dir), "", "open ground he walks up")
+	_sled._unbury()
+	assert_almost_eq(_sled.global_position.distance_to(at.origin), 0.0, 0.05, "the parked sled stays where it was left")
+	_sled.mount()
+	for i: int in 30:
+		lumi._move(1.0 / 60.0)
+	_sled.dismount()
+	for i: int in 60:
+		lumi._move(1.0 / 60.0)
+	assert_between(lumi.global_position.distance_to(_sled.global_position), 1.0, HoverSled.REACH, "he steps off beside it")
+	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), 0.0, 0.3, "and stands on the slope")

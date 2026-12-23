@@ -489,6 +489,7 @@ func _apply(job: SphereChunkJob) -> void:
 	if not job.faces.is_empty():
 		var body := StaticBody3D.new()
 		body.name = "Collision"
+		body.add_to_group("ground")  # how a look for obstacles tells it from a wall (TargetReach, HoverSled)
 		var cs := CollisionShape3D.new()
 		var shp := ConcavePolygonShape3D.new()
 		shp.backface_collision = true
