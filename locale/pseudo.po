@@ -1115,6 +1115,7 @@ msgid "Depths in metres"
 msgstr "[Ðéþţĥš îñ méţŕéš ~~~]"
 
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "N"
 msgstr "[Ñ ~]"
 
@@ -1268,14 +1269,17 @@ msgid "one finger"
 msgstr "[ôñé ƒîñĝéŕ ~]"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "E"
 msgstr "[É ~]"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "S"
 msgstr "[Š ~]"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "W"
 msgstr "[Ŵ ~]"
 

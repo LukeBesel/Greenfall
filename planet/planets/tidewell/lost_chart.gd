@@ -773,7 +773,7 @@ func _draw_rose(c: Control, at: Vector2, radius: float) -> void:
 			c.draw_polyline(PackedVector2Array([m, left, tip, right, m]), INK, maxf(0.8 * k, 0.8), true)
 	c.draw_circle(m, 3.0 * k, Color(0.88, 0.80, 0.65), true, -1.0, true)
 	c.draw_arc(m, 3.0 * k, 0.0, TAU, 20, INK, 1.0, true)
-	_type(c, at + Vector2(0.0, -radius - 12.0), tr("N"), 19.0, INK, "bold")
+	_type(c, at + Vector2(0.0, -radius - 12.0), tr("N", "compass"), 19.0, INK, "bold")
 	_type(c, at + Vector2(radius + 13.0, 0.0), "90", 11.0, SEPIA)
 	_type(c, at + Vector2(0.0, radius + 11.0), "180", 11.0, SEPIA)
 	_type(c, at + Vector2(-radius - 15.0, 0.0), "270", 11.0, SEPIA)

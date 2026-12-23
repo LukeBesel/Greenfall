@@ -97,7 +97,7 @@ func _draw() -> void:
 func _north(at: Vector2) -> void:
 	draw_colored_polygon(PackedVector2Array([at, at + Vector2(-4.5, 13.0), at + Vector2(0.0, 10.0)]), Chart.INK)
 	draw_polyline(PackedVector2Array([at, at + Vector2(4.5, 13.0), at + Vector2(0.0, 10.0), at]), Chart.INK, 1.0, true)
-	draw_string(UITheme.face("bold"), at + Vector2(-10.0, 27.0), tr("N"), HORIZONTAL_ALIGNMENT_CENTER, 20.0, 13, Chart.INK)
+	draw_string(UITheme.face("bold"), at + Vector2(-10.0, 27.0), tr("N", "compass"), HORIZONTAL_ALIGNMENT_CENTER, 20.0, 13, Chart.INK)
 
 
 func _dot(at: Vector2, depth: int, near: float) -> void:

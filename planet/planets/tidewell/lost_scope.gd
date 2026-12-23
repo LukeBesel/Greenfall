@@ -463,7 +463,7 @@ func _draw_card(c: Vector2, top: float) -> void:
 		_reticle.draw_string(font, Vector2(-font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5, 0.0), number, HORIZONTAL_ALIGNMENT_LEFT, -1, px, INK)
 		if deg % 90 == 0:
 			@warning_ignore("integer_division")
-			var wind: String = [tr("N"), tr("E"), tr("S"), tr("W")][deg / 90]
+			var wind: String = [tr("N", "compass"), tr("E", "compass"), tr("S", "compass"), tr("W", "compass")][deg / 90]
 			_reticle.draw_string(font, Vector2(-font.get_string_size(wind, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x * 0.5, small * 1.05), wind, HORIZONTAL_ALIGNMENT_LEFT, -1, small, Color(0.50, 0.13, 0.08))
 		_reticle.draw_set_transform(Vector2.ZERO)
 	# The brass lubber point the hair line ends in.

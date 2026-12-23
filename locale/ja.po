@@ -1118,8 +1118,9 @@ msgid "Depths in metres"
 msgstr "水深（メートル）"
 
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "N"
-msgstr ""
+msgstr "北"
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1180,7 +1181,7 @@ msgstr "下がる：休む"
 
 #: planet/planets/tidewell/lost_props.gd:313
 msgid "FERRY"
-msgstr ""
+msgstr "フェリー"
 
 #: planet/planets/tidewell/lost_run.gd:465
 msgid "%s   read the ferry's log"
@@ -1271,16 +1272,19 @@ msgid "one finger"
 msgstr "指1本"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "E"
-msgstr ""
+msgstr "東"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "S"
-msgstr ""
+msgstr "南"
 
 #: planet/planets/tidewell/lost_scope.gd:466
+msgctxt "compass"
 msgid "W"
-msgstr ""
+msgstr "西"
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
