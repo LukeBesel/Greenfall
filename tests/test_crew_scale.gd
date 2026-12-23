@@ -171,7 +171,7 @@ func test_local_route_uses_the_long_detour_when_the_small_search_runs_out() -> v
 	var expected := SpherePath.astar_grid(grid, HOME, goal, _open, 6000)
 	assert_true(expected.has(exit))
 	assert_eq(crew.route(HOME, goal, "haul"), expected)
-	assert_true(crew._pocket.is_empty(), "a way that is soon found needs no survey of the town")
+	assert_true(crew._pocket.is_empty(), "two joined hexes are no closed pocket, so nothing is kept")
 	assert_true(crew._loose_to.is_empty(), "the short search cannot mark a legal route as blocked")
 
 
