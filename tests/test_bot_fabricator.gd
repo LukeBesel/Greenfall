@@ -485,10 +485,13 @@ func test_build_next_checks_the_local_table_roster_and_current_work() -> void:
 	assert_true(f.priority_options().is_empty())
 	assert_false(f.prioritize("haulbug"))
 	st.built = true
-	f.planet_id = "ochre"
+	f.planet_id = "test_planet"  # no planet data, so the older campaign line
 	BotFabricator.state(f.planet_id).built = true
 	assert_true(f.priority_options().is_empty())
 	assert_false(f.prioritize("haulbug"))
+	f.planet_id = "ochre"  # [planet-features] Verdance's orders on every planet
+	BotFabricator.state(f.planet_id).built = true
+	assert_eq(f.priority_options(), ["scoopie", "haulbug"])
 	f.planet_id = "verdance"
 	var jobs := ["haulbug", "skimmer"]
 	f.work_fn = func(id: String) -> bool: return jobs.has(id)

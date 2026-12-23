@@ -872,7 +872,8 @@ func test_an_occupied_shuttle_crossing_the_yard_keeps_its_cargo_until_touchdown(
 	cubes.add_child(cargo)
 	cargo.global_position = lumi.global_position
 	lumi.pick_up(cargo)
-	lumi.compartment.add("metal", 1.0)
+	var load := lumi.capacity()  # a full chest, so the bin trip counts
+	lumi.compartment.add("metal", load)
 	hop.park(pad)
 	hop.flying = true
 	hop._board(pad, lumi, cam)
@@ -885,7 +886,7 @@ func test_an_occupied_shuttle_crossing_the_yard_keeps_its_cargo_until_touchdown(
 		depot._physics_process(1.0)
 	assert_eq(depot.cashed, 0)
 	assert_eq(lumi.carried.size(), 1)
-	assert_eq(lumi.compartment.fill, 1.0)
+	assert_eq(lumi.compartment.fill, load)
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 	var delivery := JunkCube.create(BigNum.from_float(5.0), {})
 	cubes.add_child(delivery)

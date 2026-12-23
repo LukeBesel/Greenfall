@@ -1612,6 +1612,7 @@ static func _scoop_load(frac: float, max_s: float) -> void:
 	_check(_p.compartment.fill >= _p.capacity() * frac * 0.9, "scoop: holding over the junk fills the chest (%.1f / %.1f, Lumi at %s)" % [_p.compartment.fill, _p.capacity(), _yard(_p.global_position)])
 
 
+const BACK_OUT := "where he came from (backing out)"
 static var _unstick: bool = false
 static var _unstick_to: Vector3
 
@@ -1644,7 +1645,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	if _unstick:  # wedged (the lakeside by the bin bay): go back the way he came, as a player turns round
 		_unstick = false
 		var c: Vector3 = _unstick_to
-		await _walk_to(func() -> Vector3: return c, func() -> bool: return _flat(c - _p.global_position).length() < 1.5, "where he came from (backing out)", 0.0, 30.0)
+		await _walk_to(func() -> Vector3: return c, func() -> bool: return _flat(c - _p.global_position).length() < 1.5, BACK_OUT, 0.0, 30.0)
 		return
 	_hold_action("scoop", true)
 	var t0: float = _gt()
@@ -1828,6 +1829,8 @@ static func _open_bay(site: int = -1) -> void:
 		return
 	await _walk_to(func() -> Vector3: return bay.stand_point(), func() -> bool: return _p.global_position.distance_to(bay.stand_point()) < 1.6, "the Bot Bay", 1.2)
 	await _secs(0.4)
+	for i: int in 3:  # fast-forwarded, one drawn frame can be longer than that wait: let the HUD catch up
+		await _tree.process_frame
 	var prompt := _shown_prompt()
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
@@ -2070,6 +2073,9 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 					_skip[pid] = true
 				_unstick = true
 				_unstick_to = from_pos
+				return
+			if _full and what == BACK_OUT:  # only a way to get clear of a mound: from wherever he is now he goes on
+				print("%s note: did not get back to where he came from in %.0f s, goes on from %s" % [TAG, max_s, _yard(_p.global_position)])
 				return
 			_stuck_report(what, at)
 			if _full:
@@ -2480,7 +2486,25 @@ static func _check(ok: bool, what: String) -> void:
 static func _wait(cond: Callable, secs: float) -> void:
 	var t0: float = _gt()
 	while not bool(cond.call()) and _gt() - t0 < secs:
+		await _close_cd_prompt()
 		await _frames(6)
+
+
+## A scratched CD he walks over opens its own question and pauses the game. The driver closes it
+## with Esc, as a player can (it goes into the CD case), or the walk waits for ever.
+static func _close_cd_prompt() -> void:
+	var ui: Node = _w.get_node_or_null("ScratchedCdUI") if is_instance_valid(_w) else null
+	if ui == null or str(ui.get("_ask_id")) == "":
+		return
+	print("%s a scratched CD asks: Esc keeps it" % TAG)
+	for down: bool in [true, false]:
+		var esc := InputEventKey.new()
+		esc.keycode = KEY_ESCAPE
+		esc.physical_keycode = KEY_ESCAPE
+		esc.pressed = down
+		Input.parse_input_event(esc)
+	for i: int in 3:  # read on a drawn frame: a second Esc before that would open the pause menu
+		await _tree.process_frame
 
 
 ## Game seconds waited by physics frames (a slow or busy machine runs the same game time; a

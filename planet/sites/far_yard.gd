@@ -649,9 +649,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 		"locker":
 			m = Node3D.new()
 			m.name = "Locker"
-			var body: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
-			m.add_child(body)
-			YardArt.set_powered(body, true)
+			YardModels.locker(m)
 			YardArt.solid(m, Vector3(1.3, 2.2, 0.75), Vector3(0, 1.1, 0), "LockerSolid")
 		"bot_bay":
 			var bay := BotBay.new()

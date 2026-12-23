@@ -118,18 +118,15 @@ func build_in() -> void:
 # --- Construction -------------------------------------------------------------------
 
 func _build_pad() -> void:
-	# [v6yard] The pad, gantry, sign and drive are MachineArt's kit model (one mesh), the turntable
-	# another on its own node. Colours and the sign: data/machine_art.json.
+	# The pad, gantry and drive are one modelled part, the turntable another on its own node
+	# (systems/camp/machines/conveyor_model.gd). The sign: data/machine_art.json.
 	var hp: Vector3 = hopper_pos()
-	var pad: MeshInstance3D = MachineArt.belt_pad(PAD_HALF).mi(0.15, "Pad")
-	pad.position = hp
-	add_child(pad)
-	YardArt.set_powered(pad, true)
+	ConveyorModel.pad(self, hp, PAD_HALF)
 	_turntable = Node3D.new()
 	_turntable.name = "Turntable"
 	_turntable.position = hp + Vector3(0, 0.1, 0)
 	add_child(_turntable)
-	_turntable.add_child(MachineArt.belt_turntable().mi(0.15, "Disc"))
+	ConveyorModel.turntable(_turntable)
 	var lamp := MeshInstance3D.new()
 	lamp.mesh = ProcMesh.sphere(0.08, 12, 6)
 	_lamp = Mats.lamp(Color(1.0, 0.6, 0.15), 0.6)
@@ -176,26 +173,10 @@ func _belt_segment(a: Vector3, b: Vector3, first: bool, last: bool) -> void:
 	belt.material_override = bm
 	seg.add_child(belt)
 	_belt_mats.append(bm)
-	# [v6yard] Skirts, bed, drums, idlers and bolts: one kit mesh (MachineArt.belt_segment).
-	seg.add_child(MachineArt.belt_segment(length, BELT_W, first, last).mi(0.15, "Frame"))
-	# Legs down to the ground (in world space) every ~1.3 m: one kit mesh per run.
-	var n_legs: int = maxi(1, int(length / 1.3) + 1)
-	var lk := YardArt.Kit.new()
-	var any_leg: bool = false
-	for k: int in n_legs:
-		var t: float = (k + 0.5) / n_legs
-		var p: Vector3 = a.lerp(b, t) - y * 0.22
-		if p.y < 0.12:
-			continue
-		any_leg = true
-		for s: float in [-1.0, 1.0]:
-			var q: Vector3 = p + z * s * (BELT_W * 0.5 + 0.04)
-			lk.box(Vector3(0.07, q.y, 0.07), Vector3(q.x, q.y * 0.5, q.z), YardArt.GUNMETAL, Vector3.ZERO, 0.015)
-			lk.box(Vector3(0.18, 0.03, 0.18), Vector3(q.x, 0.015, q.z), YardArt.DARK, Vector3.ZERO, 0.008)
-		if p.y > 0.45:
-			lk.box(Vector3(0.045, 0.045, BELT_W + 0.1), Vector3(p.x, p.y * 0.45, p.z), YardArt.GUNMETAL, Vector3(0, rad_to_deg(atan2(z.x, z.z)), 0), 0.01)
-	if any_leg:
-		add_child(lk.mi(0.15, "Legs"))
+	# Frame, drums, idlers and the knuckle between runs: one modelled mesh for the run, and one
+	# for its legs down to the ground (in this node's space).
+	ConveyorModel.run(seg, length, first, last)
+	ConveyorModel.legs(self, a, b)
 	var sb := StaticBody3D.new()
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
