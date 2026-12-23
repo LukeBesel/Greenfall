@@ -105,7 +105,7 @@ void fragment() {
 	float out_m = d - hw;
 	float ragged = vnoise(lpos.xz * 2.2);
 	float lip_w = (0.14 + 0.55 * ragged) * mix(0.25, 1.0, lip);
-	float crush = pow(1.0 - smoothstep(0.0, lip_w, out_m), 1.5) * (0.4 + 0.6 * vnoise(lpos.xz * 9.0));
+	float crush = pow(1.0 - smoothstep(0.0, lip_w, out_m), 1.5) * (0.4 + 0.6 * vnoise(lpos.xz * 9.0)) * (0.55 + 0.55 * vnoise(lpos.xz * 26.0) + 0.35 * vnoise(lpos.xz * 61.0));
 	// Cracks run beside the break and away from it, each on its own, and die out.
 	float seam = 0.0;
 	float loose = (1.0 - smoothstep(0.1, 0.95, out_m)) * lip;

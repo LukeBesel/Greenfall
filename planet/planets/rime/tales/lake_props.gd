@@ -536,7 +536,7 @@ static func _lamp_glow(n: Node3D, at: Vector3, halo: float, pool: float) -> void
 	mi.position = at
 	mi.scale = Vector3.ONE * halo * 0.6
 	n.add_child(mi)
-	_pool(n, at, pool, Color(1.0, 0.56, 0.24), 0.42)
+	_pool(n, at, pool, Color(1.0, 0.53, 0.17), 0.38)
 
 
 ## A piece of cloth: kinds of one mesh each. It hangs from `at`, turned `yaw`.
@@ -720,7 +720,7 @@ static func _lantern(b: KitMesh.Builder, at: Vector3, lit: bool, s: float = 1.0)
 
 ## A low mound of snow round a foot, r metres.
 static func _mound(b: KitMesh.Builder, at: Vector3, r: float, h: float, seed: int, stretch: Vector3 = Vector3.ONE) -> void:
-	b.add("snow", _dome(seed, 18 if r > 0.55 else 12, 6 if r > 0.55 else 4), Transform3D(Basis(Vector3.UP, seed * 1.3) * Basis.from_scale(Vector3(r, h, r) * stretch), at))
+	b.add("snow", _dome(seed, 15 if r > 0.55 else 11, 5 if r > 0.55 else 4), Transform3D(Basis(Vector3.UP, seed * 1.3) * Basis.from_scale(Vector3(r, h, r) * stretch), at))
 
 
 ## An uneven dome, radius and height 1, its rim a little under y = 0.
@@ -825,15 +825,15 @@ static func _build_rack() -> ArrayMesh:
 	var b := _b(11)
 	for sd: float in [-1.0, 1.0]:
 		_box(b, DARK, Vector3(0.1, 1.95, 0.1), Vector3(sd * 1.05, 0.93, 0), Vector3(0, 3.0 * sd, sd * 0.8), 0.014)
-		_box(b, DARK, Vector3(0.09, 0.08, 0.72), Vector3(sd * 1.05, 0.05, 0.02), Vector3(0, sd * 2.0, 0), 0.012)
-		_box(b, OLD, Vector3(0.05, 0.62, 0.06), Vector3(sd * 1.05, 0.29, 0.2), Vector3(-42, 0, 0))
-		_box(b, OLD, Vector3(0.05, 0.62, 0.06), Vector3(sd * 1.05, 0.29, -0.2), Vector3(42, 0, 0))
+		_slat(b, DARK, Vector3(0.09, 0.08, 0.72), Vector3(sd * 1.05, 0.05, 0.02), Vector3(0, sd * 2.0, 0))
+		_slat(b, OLD, Vector3(0.05, 0.62, 0.06), Vector3(sd * 1.05, 0.29, 0.2), Vector3(-42, 0, 0))
+		_slat(b, OLD, Vector3(0.05, 0.62, 0.06), Vector3(sd * 1.05, 0.29, -0.2), Vector3(42, 0, 0))
 		_mound(b, Vector3(sd * 1.05, -0.01, 0), 0.42, 0.11, 5 + int(sd), Vector3(1, 1, 1.25))
 	_box(b, OLD, Vector3(2.3, 0.11, 0.045), Vector3(0, 1.28, 0.06), Vector3(0, 0, 0.6))
 	_box(b, OLD, Vector3(2.3, 0.1, 0.045), Vector3(0, 0.62, 0.06), Vector3(0, 0, -0.7))
 	# two boards for a roof, with snow
-	_box(b, OLD, Vector3(2.62, 0.03, 0.27), Vector3(0, 1.93, 0.1), Vector3(24, 0, 0.5))
-	_box(b, OLD, Vector3(2.6, 0.03, 0.27), Vector3(0, 1.93, -0.12), Vector3(-26, 0, -0.4))
+	_slat(b, OLD, Vector3(2.62, 0.03, 0.27), Vector3(0, 1.93, 0.1), Vector3(24, 0, 0.5))
+	_slat(b, OLD, Vector3(2.6, 0.03, 0.27), Vector3(0, 1.93, -0.12), Vector3(-26, 0, -0.4))
 	b.add("snow", _dome(21, 14, 4), Transform3D(Basis.from_scale(Vector3(1.24, 0.12, 0.2)), Vector3(-0.03, 1.95, -0.01)))
 	# four pairs, by their straps from pegs, toes down
 	for k: int in 7:
@@ -866,11 +866,11 @@ static func _build_rack() -> ArrayMesh:
 		wave.append(Vector2(0.03 + i * 0.045, sin(i * 0.9) * 0.05 + 0.01))
 	cut.call(wave, 0.014)
 	for sd: float in [-1.0, 1.0]:
-		b.rod(IRON, Vector3(sd * 0.42, 1.64, 0.1), Vector3(sd * 0.42, 1.64, 0.125), 0.012, 6)
+		_stick(b, IRON, Vector3(sd * 0.42, 1.64, 0.1), Vector3(sd * 0.42, 1.64, 0.125), 0.012)
 	# the lamp on its arm
-	b.rod(IRON, Vector3(1.07, 1.7, 0.03), Vector3(1.22, 1.74, 0.24), 0.011, 5)
-	b.rod(IRON, Vector3(1.07, 1.5, 0.03), Vector3(1.17, 1.72, 0.17), 0.008, 4)
-	b.rod(IRON, Vector3(1.22, 1.74, 0.24), Vector3(1.22, 1.45, 0.24), 0.005, 4)
+	_stick(b, IRON, Vector3(1.07, 1.7, 0.03), Vector3(1.22, 1.74, 0.24), 0.011)
+	_stick(b, IRON, Vector3(1.07, 1.5, 0.03), Vector3(1.17, 1.72, 0.17), 0.008)
+	_stick(b, IRON, Vector3(1.22, 1.74, 0.24), Vector3(1.22, 1.45, 0.24), 0.005)
 	_lantern(b, Vector3(1.22, 1.2, 0.24), true, 1.15)
 	return _bake(b)
 

@@ -97,6 +97,11 @@ func _go() -> void:
 		for s: int in m.get_surface_count():
 			t += (m.surface_get_arrays(s)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		print("[props] %-14s %5d tris %d surfaces" % [k, t, m.get_surface_count()])
+	for mi: Node in find_children("Slabs", "MeshInstance3D", true, false) + [_line, _channel]:
+		var n: int = 0
+		for f: int in (mi as MeshInstance3D).mesh.get_surface_count():
+			n += ((mi as MeshInstance3D).mesh.surface_get_arrays(f)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		print("[props] %-14s %5d tris" % [mi.name, n])
 	print("[props] landing: %d boxes, nearest %.2f m" % [(_dress.get_meta("solid") as Array).size(), _nearest()])
 	var spots: Dictionary = _dress.get_meta("spots")
 	var on := func(a: float, r: float, y: float) -> Vector3: return Vector3(cos(a) * r, y, sin(a) * r)
@@ -118,6 +123,7 @@ func _go() -> void:
 		["chan_half", Vector3(0, 5.0, -3.0), Vector3(0, 0, -12), func() -> void: Props.set_channel(_channel, 0.8, 17.0)],
 		["chan_open", Vector3(3.0, 5.0, -3.0), Vector3(1, 0, -11), func() -> void: Props.set_channel(_channel, 1.0)],
 		["chan_near", Vector3(1.0, 1.8, -7.6), Vector3(3, -0.3, -10.4), null],
+		["chan_low", Vector3(1.6, 1.1, -7.9), Vector3(5.0, -0.1, -10.6), null],
 		["boat", on.call(spots["boat"] + 0.1, R - 5.5, 2.3), on.call(spots["boat"] + 0.03, R, 0.4), null],
 		["break", on.call(spots["windbreak"] + 0.06, R - 4.0, 1.7), on.call(spots["windbreak"], R + 1, 0.9), null],
 		["shore", on.call(spots["boat"] - 0.2, R - 14.0, 5.5), on.call(spots["boat"] - 0.2, R, 0.3), null],
