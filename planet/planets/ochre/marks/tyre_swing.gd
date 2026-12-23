@@ -4,7 +4,7 @@ extends CleanMark
 
 const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
 const Ride := preload("res://planet/planets/ochre/marks/marks_late_ride.gd")
-const AT := Vector2(-8.0, 38.0)
+const AT := Vector2(-7.0, 41.0)
 const YAW: float = 2.9
 const BAR_Y: float = 7.6
 const ROPE: float = 5.0          # from the bar to the tyre's middle

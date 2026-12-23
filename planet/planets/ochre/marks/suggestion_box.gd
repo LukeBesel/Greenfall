@@ -103,6 +103,12 @@ static func _slot(k: int) -> Transform3D:
 
 static func fill_board(on: Node3D, stamped: int) -> void:
 	on.add_child(P.kit(4, _board_model))
+	var slips: Array = []
+	for k: int in P.SLIPS.size():
+		slips.append([Vector3(0.42, 0.52, 0.012), _slot(k), P.PAPER if k % 3 != 1 else P.PAPER.darkened(0.12)])
+		for l: int in 3:
+			slips.append([Vector3(0.28 - 0.05 * ((k + l) % 3), 0.012, 0.004), _slot(k) * P.X(Vector3(-0.02, -0.06 - 0.055 * l, 0.008)), Color("#6b6258")])
+	on.add_child(P.plain(slips))
 	P.words(on, on.tr("SUGGESTIONS"), P.X(Vector3(0, 2.25, 0.12)), 0.26, P.INK, 70.0)
 	for k: int in P.SLIPS.size():
 		P.words(on, on.tr("NO %d") % (10 - k), _slot(k) * P.X(Vector3(-0.02, 0.12, 0.02), Vector3(0, 0, 6)), 0.13, P.OFFICE, 32.0)
@@ -122,10 +128,7 @@ static func _board_model(b: KitMesh.Builder) -> void:
 	b.box(P.CREAM, Vector3(2.5, 0.34, 0.03), P.X(Vector3(0, 2.25, 0.09)), 0.01)
 	b.box("paint:#8a8f90", Vector3(3.3, 0.04, 0.7), P.X(Vector3(0, 2.56, 0.1), Vector3(-9, 0, 0)), 0.01)
 	for k: int in 10:
-		b.box(P.CREAM if k % 3 != 1 else "paint:#d9c79c", Vector3(0.42, 0.52, 0.012), _slot(k), 0.0)
 		b.cyl("dark_steel", 0.018, 0.03, _slot(k) * P.X(Vector3(0, 0.22, 0), Vector3(90, 0, 0)), 0.0, 6)
-		for l: int in 3:
-			b.box("paint:#6b6258", Vector3(0.28 - 0.05 * ((k + l) % 3), 0.012, 0.004), _slot(k) * P.X(Vector3(-0.02, -0.06 - 0.055 * l, 0.008)), 0.0)
 	# The box itself hangs at the board's end: red tin, a slot, a lid that no longer shuts.
 	b.box(P.RED, Vector3(0.42, 0.5, 0.3), P.X(Vector3(1.78, 1.2, 0.1)), 0.03)
 	b.box(P.RED, Vector3(0.46, 0.05, 0.36), P.X(Vector3(1.78, 1.5, 0.04), Vector3(-24, 0, 0)), 0.015)

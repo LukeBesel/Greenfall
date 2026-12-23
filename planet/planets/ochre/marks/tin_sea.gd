@@ -110,7 +110,7 @@ static func _shore(b: KitMesh.Builder) -> void:
 		var a: float = PI + PI * (k - 0.6) / 17.0
 		var s: float = 0.95 + 0.3 * sin(k * 2.3)
 		OchreHinterProps._stone(b, Vector3(cos(a), 0, sin(a)) * (R + 0.28) + Vector3(0, 0.1, 0), s * 0.62, k * 67.0, 3 + k % 4)
-	b.add("paint:#dcc39a", KitMesh.lathe(PackedVector3Array([Vector3(R + 2.3, -0.1, 0), Vector3(R + 1.4, 0.16, 0), Vector3(R + 0.3, 0.34, 0), Vector3(R - 0.35, 0.27, 0), Vector3(R - 0.35, 0.1, 0)]), 30, 180.0), Transform3D.IDENTITY, 0.5, 0.0)
+	b.add("paint:#a98a5e", KitMesh.lathe(PackedVector3Array([Vector3(R + 2.3, -0.1, 0), Vector3(R + 1.4, 0.16, 0), Vector3(R + 0.3, 0.34, 0), Vector3(R - 0.35, 0.27, 0), Vector3(R - 0.35, 0.1, 0)]), 30, 180.0), Transform3D.IDENTITY, 0.5, 0.0)
 	# The lighthouse: a flask with a lamp for a lid, on the biggest rock.
 	var l := Vector3(1.5, 0.3, -R - 0.05)
 	OchreHinterProps._stone(b, l + Vector3(0, -0.2, 0), 1.25, 40.0, 5)

@@ -4,7 +4,7 @@ extends CleanMark
 ## "not me". Each has a sprung foot, so after a while they stand up again by themselves.
 
 const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
-const AT := Vector2(-37.0, 31.0)
+const AT := Vector2(-38.0, 33.0)
 const YAW: float = 2.2
 const TILE := Vector3(0.78, 1.0, 0.06)
 const STEP: float = 0.58         # from one to the next

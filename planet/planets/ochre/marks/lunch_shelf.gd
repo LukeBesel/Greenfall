@@ -22,6 +22,7 @@ func stand() -> void:
 	_xf = on_ground(AT.x, AT.y, YAW)
 	put(P.kit(90, _hut), _xf)
 	_lid = put(P.kit(91, _lid_model), _xf * _lid_at(true)) as Node3D
+	put(clues(), _xf)
 	names(put(Node3D.new(), _xf))
 	solid(_xf * Transform3D(Basis(), Vector3(0, 0, -0.5)), Vector3(4.6, 2.9, 1.0))
 	use_at(_xf * Transform3D(Basis(), Vector3(0.0, 0, 1.3)), tr("%s   read the note in Sam's tin"), _read, 2.6)
@@ -102,20 +103,22 @@ static func _hut(b: KitMesh.Builder) -> void:
 	for k: int in 5:
 		b.box("paint:#e8dcc0", Vector3(0.085, 0.2, 0.24), P.X(s + Vector3(-0.22 + 0.11 * k, 0.19, 0.02), Vector3(0, 0, [4, -3, 2, -5, 3][k])), 0.012)
 		b.box(P.SHIFT[[1, 2, 0, 3, 4][k]], Vector3(0.09, 0.205, 0.03), P.X(s + Vector3(-0.22 + 0.11 * k, 0.19, 0.02), Vector3(0, 0, [4, -3, 2, -5, 3][k])), 0.0)
-	# The robots' wall of clues.
-	for k: int in 4:
-		b.box(P.CREAM, Vector3(0.5, 0.36, 0.015), P.X(_card(k), Vector3(0, 0, [3, -2, 2, -4][k])), 0.0)
-		b.cyl("paint:#d8412c", 0.035, 0.04, P.X(_card(k) + Vector3(0, 0.13, 0), Vector3(90, 0, 0)), 0.0, 8)
-		b.rod("paint:#d8412c", _card(k) + Vector3(0, 0.13, 0.03), Vector3(0, 2.0, -0.36), 0.014, 5)
-	var c := Vector3(0, 2.0, -0.43)
-	b.box(P.CREAM, Vector3(0.86, 0.3, 0.015), P.X(Vector3(0, 2.46, -0.43), Vector3(0, 0, -2)), 0.0)
-	b.box(P.CREAM, Vector3(0.62, 0.52, 0.015), P.X(c), 0.0)
-	b.box("paint:#a86a34", Vector3(0.42, 0.09, 0.02), P.X(c + Vector3(-0.01, 0.08, 0.01)), 0.0)
-	b.box("paint:#5f8a3a", Vector3(0.46, 0.035, 0.02), P.X(c + Vector3(0, 0.015, 0.012)), 0.0)
-	b.box("paint:#d9a02c", Vector3(0.42, 0.035, 0.02), P.X(c + Vector3(0, -0.022, 0.01)), 0.0)
-	b.box("paint:#a86a34", Vector3(0.42, 0.075, 0.02), P.X(c + Vector3(-0.01, -0.08, 0.01)), 0.0)
-	b.box(P.CREAM, Vector3(0.09, 0.09, 0.024), P.X(c + Vector3(0.2, 0.1, 0.012), Vector3(0, 0, 45)), 0.0)
 
+
+## The robots' wall of clues: cards, a drawing, red string.
+static func clues() -> MeshInstance3D:
+	var c := Vector3(0, 2.0, -0.43)
+	var red := Color("#c8321f")
+	var rows: Array = [[Vector3(0.86, 0.3, 0.015), P.X(Vector3(0, 2.46, -0.43), Vector3(0, 0, -2)), P.PAPER], [Vector3(0.62, 0.52, 0.015), P.X(c), P.PAPER]]
+	for k: int in 4:
+		rows.append([Vector3(0.5, 0.36, 0.015), P.X(_card(k), Vector3(0, 0, [3, -2, 2, -4][k])), P.PAPER])
+		var a: Vector3 = _card(k) + Vector3(0, 0.13, 0.03)
+		var z := Vector3(signf(a.x) * 0.36, 2.0 + 0.08 * signf(a.y - 2.0), a.z)  # to the edge of the drawing, not over it
+		rows.append([Vector3(0.06, 0.06, 0.03), P.X(a), red])
+		rows.append([Vector3(0.022, a.distance_to(z), 0.022), KitMesh.look_y((a + z) * 0.5, z - a), red])
+	for q: Array in [[0.0, 0.09, 0.44, 0.1, "#9a5a28"], [0.01, 0.018, 0.5, 0.04, "#4f7a2c"], [0.0, -0.024, 0.44, 0.04, "#d08f1c"], [0.0, -0.09, 0.44, 0.09, "#9a5a28"], [0.2, 0.12, 0.1, 0.1, ""], [0.2, -0.1, 0.08, 0.08, ""]]:
+		rows.append([Vector3(q[2], q[3], 0.004), P.X(c + Vector3(q[0], q[1], 0.01 if q[4] != "" else 0.013), Vector3(0, 0, 0.0 if q[4] != "" else 45.0)), Color(q[4]) if q[4] != "" else P.PAPER])
+	return P.plain(rows)
 
 ## Its origin is the hinge.
 static func _lid_model(b: KitMesh.Builder) -> void:
@@ -131,5 +134,6 @@ static func bench(_what: String) -> Array[Node3D]:
 	var l: MeshInstance3D = P.kit(91, _lid_model)
 	l.transform = _lid_at(true)
 	n.add_child(l)
+	n.add_child(clues())
 	names(n)
 	return [n]

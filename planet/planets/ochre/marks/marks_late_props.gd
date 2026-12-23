@@ -13,6 +13,7 @@ const TIN: String = "paint:#bfae8c"
 const RED: String = "paint:#a3372a"
 const BLUE: String = "paint:#3b5f8a"
 const CREAM: String = "paint:#e6d9bd"
+const PAPER := Color("#d9ccb0")
 const INK := Color(0.2, 0.13, 0.1)
 const OFFICE := Color(0.62, 0.16, 0.12)
 const YES := Color(0.13, 0.4, 0.24)
@@ -77,6 +78,42 @@ static func colour_mat(col: Color, rough: float = 0.9) -> StandardMaterial3D:
 	m.roughness = rough
 	m.metallic_specular = 0.3
 	return m
+
+
+## Paper, string and chalk: boxes without the art kit's wear, which eats anything as thin as this. One mesh, a row
+## for each: [size, Transform3D, Color].
+static func plain(rows: Array) -> MeshInstance3D:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var idx := PackedInt32Array()
+	for row: Array in rows:
+		var box := BoxMesh.new()
+		box.size = row[0]
+		var t: Transform3D = row[1]
+		var a: Array = box.get_mesh_arrays()
+		for i: int in (a[Mesh.ARRAY_INDEX] as PackedInt32Array):
+			idx.append(v.size() + i)
+		for p: Vector3 in (a[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+			v.append(t * p)
+			c.append(row[2])
+		for q: Vector3 in (a[Mesh.ARRAY_NORMAL] as PackedVector3Array):
+			n.append(t.basis * q)
+	var all: Array = []
+	all.resize(Mesh.ARRAY_MAX)
+	all[Mesh.ARRAY_VERTEX] = v
+	all[Mesh.ARRAY_NORMAL] = n
+	all[Mesh.ARRAY_COLOR] = c
+	all[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, all)
+	var m: StandardMaterial3D = colour_mat(Color.WHITE, 0.95)
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = m
+	return mi
 
 
 ## A cloth or skin over a grid of points (rows of equal length), seen from both sides, a colour for every column.
