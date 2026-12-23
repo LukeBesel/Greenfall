@@ -1284,6 +1284,11 @@ func near_bench() -> bool:
 	return patch != null and patch.global_position.distance_to(bench_position()) < BENCH_RANGE
 
 
+## At a later planet's landing yard, by the marked spot where E builds its first workbench (free).
+func at_bench_spot() -> bool:
+	return Camp.bench_missing() and near_bench() and not (sites and sites.purpose and sites.purpose.bench_point() is Vector3)
+
+
 func _build_upgrades() -> void:
 	var up := UpgradesScreen.new()
 	up.fleet = w.get("fleet")

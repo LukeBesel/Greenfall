@@ -154,7 +154,7 @@ static func _hub(so: SliceOrbit, hub: int) -> Array:
 		for f: int in 6:
 			await tree.physics_frame
 		var prompt: String = str(p.prompt)
-		var builds: bool = p._at_build_spot()  # the middle of a build he can pay for: E builds, and the bale is next
+		var builds: bool = p._at_build_spot()  # a build he can pay for: E builds, and the bale is next
 		await _tap(tree, "interact")
 		for f: int in 20:
 			await tree.physics_frame
