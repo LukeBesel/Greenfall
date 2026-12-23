@@ -210,6 +210,7 @@ func close_map(keep_paused: bool = false) -> void:
 	if not is_open or _locked:
 		return
 	is_open = false
+	_handing_over = false  # B while it zooms in on the planet: the globe does not open after all
 	_root.visible = false
 	_teardown()
 	get_viewport().disable_3d = false
@@ -1107,6 +1108,8 @@ func _hand_to_globe() -> void:
 	_frame(_planet_frame(selected, 1.2 * _globe_r(selected)), _zoom_off(), 0.9)
 	_fade.create_tween().tween_property(_fade, "color:a", 1.0, 0.8)
 	await get_tree().create_timer(0.85, true, false, true).timeout
+	if not _handing_over:
+		return
 	_handing_over = false
 	close_map(true)
 	var g: GlobeView = world.globe

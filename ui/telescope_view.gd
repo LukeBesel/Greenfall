@@ -50,6 +50,7 @@ var _focus_goal := Vector3.ZERO
 var _look_i: int = 0
 var _spot_t: Dictionary = {}
 var _drag: bool = false
+var _zoom_tw: Tween
 
 
 func _ready() -> void:
@@ -97,6 +98,8 @@ func close_view() -> void:
 	if not is_open:
 		return
 	is_open = false
+	if _zoom_tw:
+		_zoom_tw.kill()  # B while it zooms to a world: the view it would show is gone
 	_root.visible = false
 	for c: Node in _root.get_children():
 		c.queue_free()
@@ -537,7 +540,10 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 		_show_remote(i)
 		return
 	Audio.play("whoosh", 1.2, -10.0)
+	if _zoom_tw:
+		_zoom_tw.kill()
 	var tw := create_tween()
+	_zoom_tw = tw
 	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
 	tw.tween_callback(_show_remote.bind(i))
 	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)

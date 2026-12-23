@@ -10,6 +10,7 @@ extends Node
 ##   --ui-audit-scales=0.8,1,1.5           (default SCALES)
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
+##   --ui-audit-pad-only=NAME,...         the screen "pad": only these of the one-by-one visits (tools/pad_pass.gd)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],...  chosen workbench rows in chosen states (_bench_picks)
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
@@ -33,6 +34,7 @@ extends Node
 ## it is and expanded. The bar must not touch Lumi's body (LumiScreen) or the goal stack, and where
 ## it covers the hotbar the hotbar must be dimmed.
 
+const PadPass := preload("res://tools/pad_pass.gd")
 ## [v8ui] 1500x1000: a 3:2 laptop window (the owner's MacBook, item 76).
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
@@ -1282,6 +1284,7 @@ func _pad_pass() -> void:
 			await _wait_s(0.4)
 		get_tree().paused = false
 		await _frames(4)
+	await PadPass.run(self)
 
 
 func _pad_title(mm: Node) -> void:
@@ -1304,6 +1307,7 @@ func _pad_title(mm: Node) -> void:
 		sp.close_panel()
 	else:
 		_pad_focus_ok(cfg, [ui], "back on the title menu")
+	await PadPass.run_title(self, mm)
 
 
 # --- Title screen ------------------------------------------------------------------------

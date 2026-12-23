@@ -126,7 +126,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	cl.set_meta("shut", shut)
 	var catcher := _OverlayInput.new()
 	catcher.on_close = shut
-	catcher.on_tab = lp.step_tab
+	catcher.on_tab = lp.next_tab
 	cl.add_child(catcher)
 	(w if w and w.is_inside_tree() else tree.root).add_child(cl)
 	tree.paused = true
@@ -151,11 +151,9 @@ class _OverlayInput extends Node:
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 			on_close.call()
 			get_viewport().set_input_as_handled()
-		elif event is InputEventJoypadButton:  # the shoulders change tabs, as on every other screen
-			for step: int in [-1, 1]:
-				if event.is_action_pressed("ui_tab_prev" if step < 0 else "ui_tab_next"):
-					on_tab.call(step)
-					get_viewport().set_input_as_handled()
+		elif not get_parent().has_meta("closing") and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
+			on_tab.call(1 if event.is_action_pressed("ui_tab_next") else -1)
+			get_viewport().set_input_as_handled()
 
 
 func _ready() -> void:
@@ -355,6 +353,12 @@ func _tab_of(id: String) -> Button:
 		if str(b.get_meta("who")) == id:
 			return b
 	return null
+
+
+## LB / RB (and their keys): the next open tab, with the focus on it: the old page's controls are gone.
+func next_tab(step: int) -> void:
+	step_tab(step)
+	_tab_of(_who).grab_focus()
 
 
 func _available(id: String) -> bool:

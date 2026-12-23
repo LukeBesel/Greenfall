@@ -297,7 +297,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open and event.is_action_pressed(JunoHub.ACTION) and not event.is_echo():
 		close()
 		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_cancel"):
+	elif is_open and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		if not _armed.is_empty():
 			_disarm()
 		else:
