@@ -436,7 +436,7 @@ func _rebuild_rows(rows: Array) -> void:
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(hb)
 		var icon_box := CenterContainer.new()
-		icon_box.custom_minimum_size = Vector2(ICON_PX, ICON_PX)
+		icon_box.custom_minimum_size = Vector2(ICON_PX + 4.0, ICON_PX)
 		icon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(icon_box)
 		var nm: Label = Inst.text("", NAME_PX, UITheme.CREAM, UITheme.face("medium"))
@@ -514,11 +514,16 @@ static func _icon(kind: String, set_: String, px: float, col: Color) -> Control:
 			pic.texture = ItemPicture.texture(kind)
 			pic.custom_minimum_size = Vector2(px, px)
 			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED  # the picture's empty sides are cut
 			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if col == Inst.DIM:  # locked
 				pic.modulate = Color(0.6, 0.6, 0.6)
 			return pic
+		"step":
+			var sg := _StepGlyph.new(kind)
+			sg.col = col
+			sg.custom_minimum_size = Vector2(px, px)
+			return sg
 		"ui":
 			return UIIcon.new(kind, px, col)
 		"research":
@@ -539,6 +544,15 @@ class _HazardEdge extends Control:
 
 	func _draw() -> void:
 		draw_rect(Rect2(0, 0, size.x, 1.0), Inst.LINE)  # [g7] a hairline (it was a hazard strip)
+
+
+## A picture from the goal card (ui/step_icons.gd), in the same ring as the other icons.
+class _StepGlyph extends BenchKit.Glyph:
+	func _draw() -> void:
+		var r: float = minf(size.x, size.y) * 0.5
+		draw_circle(size * 0.5, r, Color(col, 0.08))
+		draw_arc(size * 0.5, r - 1.0, 0.0, TAU, 40, Color(col, 0.35), 1.2, true)
+		StepIcons.draw(self, kind, size * 0.5, r * 0.62, col, w)
 
 
 class _ResearchGlyph extends Control:
@@ -572,7 +586,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 			icon_box.remove_child(c)
 			c.queue_free()
 		# A locked row keeps its own icon, dimmed, so every name starts on the same line.
-		var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), ICON_PX, Inst.DIM if locked else (ObjectiveCard.ICE if factory and not on else Inst.row_ink(on)))
+		var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), ICON_PX + (4.0 if it.get("icon_set", "") == "picture" else 0.0), Inst.DIM if locked else (ObjectiveCard.ICE if factory and not on else Inst.row_ink(on)))
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon_box.add_child(ic)
 	# [v3clear] Locked rows keep their name (the detail says what unlocks them); the goal's row is cyan;
@@ -655,7 +669,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 ## detail pane has it).
 func _set_sub(b: Button, text: String) -> void:
 	var sub: Label = b.get_meta("sub") as Label if b.has_meta("sub") else null
-	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - ICON_PX - TAG_W - 48.0
+	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - ICON_PX - TAG_W - 52.0
 	if text == "" or UITheme.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > room:
 		if sub:
 			sub.visible = false
@@ -772,7 +786,7 @@ func _fit_picture() -> void:
 	if _d_pic != null:
 		_d_pic.visible = false
 		_d_pic.custom_minimum_size.y = 0.0
-	_d_icon_box.visible = true
+	_d_icon_box.visible = not _tight()  # the row beside it shows the same icon
 	if _d_pic == null or _d_pic_want == null:
 		return
 	var rest: float = _detail.get_combined_minimum_size().y  # everything but the picture, icon shown
@@ -784,6 +798,11 @@ func _fit_picture() -> void:
 	_d_pic.modulate = Color(0.55, 0.55, 0.55) if _d_pic_locked else Color.WHITE
 	_d_pic.custom_minimum_size = Vector2(0, minf(room, 260.0))
 	_d_pic.visible = true
+
+
+## A short screen (interface scale 1.5 at 720p).
+func _tight() -> bool:
+	return bench and size.y > 1.0 and size.y < 400.0
 
 
 ## True when the detail pane shows everything without scrolling (tools/ui_audit_run.gd: with a
@@ -803,12 +822,12 @@ static func _space_row(row: HBoxContainer) -> void:
 		row.add_theme_constant_override("separation", gap)
 
 
-## [v6screens] A row name that does not fit its width steps down from 18 px to 14 px before the
+## [v6screens] A row name that does not fit its width steps down from 18 px to 13 px before the
 ## ellipsis cuts it (long names in German, French and Portuguese on a narrow screen).
 const ICON_PX: float = 34.0
 const TAG_W: float = 92.0
 const NAME_PX: int = 18
-const NAME_MIN_PX: int = 14
+const NAME_MIN_PX: int = 13
 
 
 static func _fit_name(nm: Label) -> void:
@@ -975,6 +994,8 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = str(it.get("ready_note", tr("You can buy this now."))) if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Inst.MUTED)
 	_d_req.visible = _d_req.text != ""
+	if _tight() and st == "ready" and _d_req.text == tr("You can buy this now."):
+		_d_req.visible = false  # the amber button says it too; the room goes to what the thing gives
 	var action: String = str(it.get("action", ""))
 	_d_btn.visible = action != "" and not locked
 	_d_btn.text = action
