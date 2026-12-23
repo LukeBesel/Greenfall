@@ -25,6 +25,7 @@ const POLL_S: float = 0.3
 const DOCK_WITHIN_M: float = 420.0
 const DOCK_TRIES: int = 3
 const BESIDE_M: float = 6.2      # from a landing's middle to the boat lying at it
+const AHEAD_STEPS: int = 5       # so many steps before the boat the lanes are looked for
 const BACK_M: float = 700.0      # further than this from the boat, the card sends Lumi to a base by it
 
 var hubs: Array[Vector3] = []
@@ -45,6 +46,7 @@ var _floats: MultiMeshInstance3D
 var _floats_leg: int = -1
 var _wait: float = 0.0
 var _laying: bool = false
+var _ahead: Dictionary = {}     # the round, looked for before the story asks for it
 
 
 func _init() -> void:
@@ -60,7 +62,11 @@ func _process(delta: float) -> void:
 	_wait = POLL_S
 	if _world == null:
 		_world = get_parent()
-	if _world.get("objectives") == null or _world.get("interactables") == null or OrbitSites.of(_world) == null or not open():
+	if _world.get("objectives") == null or _world.get("interactables") == null or OrbitSites.of(_world) == null:
+		return
+	if not open():
+		if _ahead.is_empty() and _steps_to_go() <= AHEAD_STEPS:
+			_think_ahead()
 		return
 	if not ready_:
 		_lay_out()
@@ -84,13 +90,16 @@ static func key_of(leg: int) -> String:
 
 ## Whether the story has come to the mail boat. Before that nothing of it is seen.
 func open() -> bool:
-	if GameState.flags.has(STATE):
-		return true
+	return GameState.flags.has(STATE) or _steps_to_go() <= 0
+
+
+## Steps on the card before the one that asks for the boat.
+func _steps_to_go() -> int:
 	var steps: Objectives = _world.get("objectives") as Objectives
 	for i: int in steps.chain.size():
 		if steps.chain[i].get("id") == BOAT_STEP:
-			return steps.step >= i
-	return false
+			return i - steps.step
+	return 1 << 20
 
 
 func _step() -> Dictionary:
@@ -145,8 +154,18 @@ func _skip() -> void:
 
 # --- The round ------------------------------------------------------------------------------------
 
-func _lay_out() -> void:
+## A slow computer looks for the lanes for a while: it does so during the last island, and the boat
+## is there as soon as the card asks for it. Nothing of this is saved or seen.
+func _think_ahead() -> void:
 	_laying = true
+	_look_at_sea()
+	_ahead = await _plan()
+	if _ahead.is_empty():
+		_ahead = {"none": true}  # asked once more when it is the boat's turn
+	_laying = false
+
+
+func _look_at_sea() -> void:
 	var globe: OrbitPlanet = _world.get("orbit").get("globe")
 	_grid = globe.grid
 	_r = globe.terrain.R
@@ -154,12 +173,17 @@ func _lay_out() -> void:
 	lane.setup(_grid, globe.cells, _r)
 	if field_out != null and field_out.has_method("solid_circles_near"):
 		lane.solids = field_out.solid_circles_near
+
+
+func _lay_out() -> void:
+	_laying = true
+	_look_at_sea()
 	_state = GameState.flags.get(STATE, {})
 	if not _state.has("lanes"):
 		if GameState.flags.get(ANSWERED, false):
 			_skip()
 			return
-		var found: Dictionary = await _plan()
+		var found: Dictionary = _ahead if _ahead.has("lanes") else await _plan()
 		if found.is_empty():
 			push_warning("[tw-mail] no way over the sea; the mail is left out")
 			_skip()

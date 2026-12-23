@@ -37,9 +37,16 @@ func _go() -> void:
 		return _end()
 	card.revealed = true
 	var ids: Array = card.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
+	var t0: int = Time.get_ticks_msec()
+	if not _pictures() and not GameState.flags.has("tw_mail"):  # the lanes are looked for during the last island, the boat waits for its step
+		card.step = ids.find("tw_mail_boat") - 3
+		GameState.flags["objective_step"] = card.step
+		while _run_._ahead.is_empty() and Time.get_ticks_msec() - t0 < 60000:
+			await get_tree().process_frame
+		_say("the lanes are found before the boat's step (%.1f s)" % ((Time.get_ticks_msec() - t0) / 1000.0), _run_._ahead.has("lanes") and _run_.boat == null)
 	card.step = ids.find("tw_mail_boat")
 	GameState.flags["objective_step"] = card.step
-	var t0: int = Time.get_ticks_msec()
+	t0 = Time.get_ticks_msec()
 	while not _run_.ready_ and Time.get_ticks_msec() - t0 < (60000 if not _pictures() else 900000):
 		await get_tree().process_frame
 	_say("the round is laid out (%.1f s)" % ((Time.get_ticks_msec() - t0) / 1000.0), _run_.ready_ and _run_.boat != null)

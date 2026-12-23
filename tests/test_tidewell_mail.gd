@@ -115,6 +115,28 @@ func test_an_older_save_that_answered_the_radio_has_its_mail_out() -> void:
 		assert_gte(int(GameState.stats.get(d["key"], 0)), int(d["target"]), d["id"])
 
 
+## The world of the round as far as the card goes.
+class Card extends Node3D:
+	var objectives: Objectives
+
+
+func test_the_round_is_looked_for_before_the_card_asks_for_the_boat() -> void:
+	var world: Card = autofree(Card.new())
+	world.objectives = autofree(Objectives.new())
+	var chain: Array[Dictionary] = []
+	for i: int in 12:
+		chain.append({"id": "s%d" % i})
+	chain[9]["id"] = Run.BOAT_STEP
+	world.objectives.chain = chain
+	var run: Node3D = autofree(Run.new())
+	run._world = world
+	for at: Array in [[0, 9, false], [4, 5, false], [9, 0, true], [11, -2, true]]:
+		world.objectives.step = at[0]
+		assert_eq(run._steps_to_go(), at[1])
+		assert_eq(run.open(), at[2], "nothing of it is seen before its step")
+	assert_gte(run.AHEAD_STEPS, 2, "the lanes are ready when the boat is asked for")
+
+
 func test_what_is_done_counts_and_is_saved() -> void:
 	var run: Node3D = autofree(Run.new())
 	run._state = JSON.parse_string(JSON.stringify({"done": ["0:0", "0:3"], "read": [0], "lanes": []}))

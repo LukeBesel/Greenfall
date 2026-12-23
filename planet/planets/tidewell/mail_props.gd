@@ -6,7 +6,8 @@ const TideProps := preload("res://planet/planets/tidewell/tide_props.gd")
 const TIMBER := "paint:#8f6a47"
 const TIMBER_DARK := "paint:#664a33"
 const ROPE := "paint:#a08a60"
-const CANVAS := "paint:#cdbf9a"
+const CANVAS := "paint:#9c7f52"
+const BLUE := "paint:#2f5f86"
 const RED := "paint:#c8402f"
 const CREAM := "paint:#f1e8d2"
 const YELLOW := "paint:#f2b233"
@@ -82,17 +83,23 @@ static func boat(running: bool) -> Node3D:
 
 
 static func _sack(b: KitMesh.Builder, at: Transform3D, size: float) -> void:
-	b.add(CANVAS, KitMesh.pebble(1), at * Transform3D(Basis().scaled(Vector3(0.5, 0.52, 0.42) * size), Vector3(0, 0.27 * size, 0)))
-	b.cyl(CANVAS, 0.13 * size, 0.2 * size, at * KitMesh.xf(Vector3(0, 0.5 * size, 0)), 0.05 * size, 8)
-	b.cyl(ROPE, 0.15 * size, 0.05 * size, at * KitMesh.xf(Vector3(0, 0.53 * size, 0)), 0.02 * size, 8)
-	b.box(RED, Vector3(0.2, 0.12, 0.02) * size, at * KitMesh.xf(Vector3(0, 0.3 * size, 0.42 * size)), 0.003)
+	# A tall bag, full at the bottom, tied under its ruffled top. Vector3(radius, height, edge).
+	var bag := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.3, 0, 0), Vector3(0.4, 0.08, 0), Vector3(0.43, 0.22, 0),
+		Vector3(0.4, 0.42, 0), Vector3(0.32, 0.6, 0), Vector3(0.2, 0.72, 0), Vector3(0.09, 0.79, 0),
+		Vector3(0.11, 0.85, 0), Vector3(0.21, 0.96, 0.6), Vector3(0.15, 0.94, 0), Vector3(0, 0.84, 0)])
+	var band := PackedVector3Array([Vector3(0.432, 0.27, 0), Vector3(0.436, 0.28, 0), Vector3(0.418, 0.4, 0), Vector3(0.405, 0.41, 0)])
+	var fit: Transform3D = at * Transform3D(Basis().scaled(Vector3(size, size, size * 0.86)))
+	b.add(CANVAS, KitMesh.lathe(bag, 12), fit)
+	b.add(BLUE, KitMesh.lathe(band, 12), fit)
+	b.cyl(ROPE, 0.115 * size, 0.06 * size, at * KitMesh.xf(Vector3(0, 0.76 * size, 0)), 0.02 * size, 8)
+	b.box(CREAM, Vector3(0.22, 0.15, 0.02) * size, at * KitMesh.xf(Vector3(0, 0.54 * size, 0.315 * size), Vector3(-26, 0, 0)), 0.003)
 
 
 ## A mail sack afloat, kept up by two corks.
 static func sack() -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5202, {}, "restored")
-	_sack(b, KitMesh.xf(Vector3(0, -0.22, 0), Vector3(24, 0, 12)), 1.7)
+	_sack(b, KitMesh.xf(Vector3(0, -0.3, -0.55), Vector3(62, 0, 0)), 1.7)
 	for s: float in [-1.0, 1.0]:
 		b.cyl("paint:#e06a2c", 0.2, 0.36, KitMesh.xf(Vector3(s * 0.75, -0.12, 0.15)), 0.09, 10)
 	b.rod(ROPE, Vector3(-0.75, 0.1, 0.15), Vector3(0.75, 0.1, 0.15), 0.025, 5)
