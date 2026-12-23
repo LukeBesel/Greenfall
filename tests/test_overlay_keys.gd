@@ -169,6 +169,10 @@ func test_numbers_and_triggers_change_the_page() -> void:
 			m.axis_value = v
 			get_viewport().push_input(m, true)
 		assert_eq(hub.page, str(pull[1]), "one page for one pull")
+	hub.go("goals")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_gte(hub._goals().get_global_rect().position.y, JunoHub.inset, "the goal card is under the tabs")
 	hub.go("robots")
 	hub.step(-1)
 	assert_eq(hub.page, "map", "round the end")
@@ -223,6 +227,7 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 			hub._refresh()
 			await get_tree().process_frame
 			assert_lte(hub._bar.get_combined_minimum_size().x, 853.0 - 24.0, "%s, UI scale 1.5" % code)
+			assert_almost_eq(hub._bar.get_global_rect().get_center().x, hub._bar.get_viewport_rect().size.x * 0.5, 1.0, "%s: in the middle" % code)
 	TranslationServer.set_locale(language)
 	Settings.last_input_pad = pad
 	hub.close()

@@ -422,6 +422,13 @@ func _fit() -> void:
 				b.add_theme_font_size_override("font_size", px)
 				b.custom_minimum_size = Vector2(0, BAR_H - 10.0)
 			if _bar.get_combined_minimum_size().x <= room and (not bare or px <= 14):
-				_bar.reset_size()
+				_centre()
 				return
-	_bar.reset_size()
+	_centre()
+
+
+func _centre() -> void:
+	var half := _bar.get_combined_minimum_size().x * 0.5
+	_bar.offset_left = -half
+	_bar.offset_right = half
+	_bar.offset_bottom = BAR_TOP + BAR_H
