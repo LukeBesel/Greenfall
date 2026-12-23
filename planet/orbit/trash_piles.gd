@@ -42,9 +42,9 @@ class Pile:
 	var shapes: Array = []              # per piece: its drawn shape on the map (HeapSettle.Shape), null until looked at
 	var exact: bool = false             # stacked by the drawn shapes (HeapSettle), not by discs
 	var spread: bool = false            # its pieces have slid to where they lie (HeapSettle.spread, once)
-	var spread_at: int = 0              # the piece that goes on with (a few a frame)
 	var ex_n: int = 0                   # the map the shapes are laid on (HeapSettle.size)
 	var ex_half: float = 0.0
+	var outline := PackedVector3Array() # TrashPiles.hull of the map as it is, where a worker made it already
 
 	func spec() -> Dictionary:
 		return TrashPiles.kind_of(kind)
@@ -140,6 +140,7 @@ static func lay(p: Pile, limit: float, repose: float) -> void:
 				break
 			c = best
 		p.at[i] = c
+		hs = PackedFloat32Array()  # let go of it: _drop writes in place
 		_drop(p, i)
 		hs = p.heights
 		p.reach = maxf(p.reach, c.length() + p.foot[i])
@@ -169,15 +170,24 @@ static func _drop(p: Pile, i: int) -> float:
 	var z1: int = clampi(int((c.y + wide + p.half) / step), 0, n - 1)
 	var inner: float = maxf(p.foot[i] * REST_K, step * 0.75)
 	var base: float = 0.0
+	# Members into locals, and no copy of the map a piece (HeapSettle says why).
+	var hs: PackedFloat32Array = p.heights
+	p.heights = PackedFloat32Array()
+	var half: float = p.half
+	var in2: float = inner * inner
 	for z: int in range(z0, z1 + 1):
 		for x: int in range(x0, x1 + 1):
-			if Vector2((x + 0.5) * step - p.half, (z + 0.5) * step - p.half).distance_squared_to(c) <= inner * inner:
-				base = maxf(base, p.heights[z * n + x])
+			var h: float = hs[z * n + x]
+			if h > base and Vector2((x + 0.5) * step - half, (z + 0.5) * step - half).distance_squared_to(c) <= in2:
+				base = h
 	var up: float = base + p.thick[i] * PRESS
+	var wide2: float = wide * wide
 	for z: int in range(z0, z1 + 1):
 		for x: int in range(x0, x1 + 1):
-			if Vector2((x + 0.5) * step - p.half, (z + 0.5) * step - p.half).distance_squared_to(c) <= wide * wide:
-				p.heights[z * n + x] = maxf(p.heights[z * n + x], up)
+			var k: int = z * n + x
+			if up > hs[k] and Vector2((x + 0.5) * step - half, (z + 0.5) * step - half).distance_squared_to(c) <= wide2:
+				hs[k] = up
+	p.heights = hs
 	p.top = maxf(p.top, up)
 	return base
 
@@ -215,15 +225,18 @@ static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
 	if foot.size() < 3:
 		return PackedVector3Array()
 	var peak: int = 0
-	for k: int in p.heights.size():
-		if p.heights[k] > p.heights[peak]:
+	var most: float = -INF
+	var hs: PackedFloat32Array = p.heights
+	for k: int in hs.size():
+		if hs[k] > most:
+			most = hs[k]
 			peak = k
-	out.append(Vector3((peak % p.n + 0.5) * step - p.half, p.heights[peak], (peak / p.n + 0.5) * step - p.half))
+	out.append(Vector3((peak % p.n + 0.5) * step - p.half, most, (peak / p.n + 0.5) * step - p.half))
 	# How high it may stand this far in from its outline. (The body is the convex hull of these
 	# points: held under this everywhere, for the limit itself bends inwards nowhere.)
 	var climb: Dictionary = data().get("climb", {})
-	var rim: float = float(climb.get("rim_m", 0.6))
-	var rise_k: float = tan(deg_to_rad(float(climb.get("side_deg", 38.0))))
+	var rim: float = float(climb.get("rim_m", 0.5))
+	var rise_k: float = tan(deg_to_rad(float(climb.get("side_deg", 36.0))))
 	var line: PackedVector2Array = Geometry2D.convex_hull(foot)
 	for k: int in out.size():
 		var l := Vector2(out[k].x, out[k].z)

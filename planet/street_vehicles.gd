@@ -31,6 +31,7 @@ const FAR_NAMES := ["SaloonsFar", "HatchesFar", "VansFar", "WheelsFar", "BrakesF
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
+var _views: Dictionary = {}     # MultiMesh -> the node that draws it
 var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model
 var _far_views: Array[MultiMeshInstance3D] = []  # the lighter bodies: their shadows follow the preset
 var _is_far := PackedByteArray()  # car -> 1 while it is drawn from the lighter model
@@ -61,6 +62,7 @@ func build(parent: Node3D, radius: float) -> void:
 		mm.instance_count = counts[i]
 		_batches[i] = mm
 		var view := MultiMeshInstance3D.new()
+		_views[mm] = view
 		view.name = ["Saloons", "Hatches", "Vans", "Wheels", "Brakes"][i]
 		view.multimesh = mm
 		if i == TYRE or i == STRIPPED:
@@ -100,6 +102,7 @@ func _build_far(parent: Node3D) -> void:
 		mm.visible_instance_count = 0
 		_far[i] = mm
 		var view := MultiMeshInstance3D.new()
+		_views[mm] = view
 		view.name = FAR_NAMES[i]
 		view.multimesh = mm
 		view.cast_shadow = _far_shadow() if i < TYRE else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -190,9 +193,15 @@ func show_repairs(life: TownLife) -> void:
 			batch.set_instance_custom_data(counts[part], tint)
 			counts[part] += 1
 	for i: int in _batches:
-		(_batches[i] as MultiMesh).visible_instance_count = counts[i]
+		_show_count(_batches[i], counts[i])
 	for i: int in _far:
-		(_far[i] as MultiMesh).visible_instance_count = far_counts[i]
+		_show_count(_far[i], far_counts[i])
+
+
+## A batch with no cars in it still costs its draws, so it is hidden.
+func _show_count(mm: MultiMesh, n: int) -> void:
+	mm.visible_instance_count = n
+	(_views[mm] as MultiMeshInstance3D).visible = n > 0
 
 
 ## One car in the lighter batches: the same pose, paint and wheels.

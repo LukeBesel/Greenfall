@@ -56,14 +56,14 @@ func _ready() -> void:
 		if not cells.has(p.cell):
 			cells.append(p.cell)
 		var mid: Vector3 = _at(p)
+		var b: Basis = SphereGrid.frame(mid.normalized())
+		await _stand(mid + b.x * (p.reach + 3.0), -b.x)
+		await _wait(0.6)  # its cell near him, its pieces down, its body there
 		var peak: float = 0.0
 		for v: Vector3 in TrashPiles.hull(p):
 			peak = maxf(peak, v.y)
 		sunk += p.top - peak
 		sunk_most = maxf(sunk_most, p.top - peak)
-		var b: Basis = SphereGrid.frame(mid.normalized())
-		await _stand(mid + b.x * (p.reach + 3.0), -b.x)
-		await _wait(0.6)  # its cell near him, its pieces down, its body there
 		for k: int in 4:
 			var way: Vector3 = b.x * cos(k * PI * 0.5 + 0.4) + b.z * sin(k * PI * 0.5 + 0.4)
 			var from: Vector3 = _ground(mid - way * (p.reach + 1.6))
@@ -126,7 +126,7 @@ func _ready() -> void:
 	for c: int in cells.slice(0, 16):
 		var mid: Vector3 = _f.hex_center(c)
 		var b: Basis = SphereGrid.frame(mid.normalized())
-		var half: float = _f._inner_m(c) if _f.has_method("_inner_m") else 5.0
+		var half: float = 5.0
 		for k: int in 3:
 			var way: Vector3 = b.x * cos(k * PI / 3.0) + b.z * sin(k * PI / 3.0)
 			var from: Vector3 = _ground(mid - way * half)

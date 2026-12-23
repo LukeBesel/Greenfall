@@ -119,23 +119,40 @@ static func surf_clear() -> void:
 
 ## Lighter version of any mesh (see model_mesh_lite).
 static func lite(full: Mesh, max_tris: int) -> Mesh:
-	var key: String = "%d@%d" % [full.get_rid().get_id(), max_tris]
+	var key: String = _lite_key(full, max_tris)
 	if _lite_by_rid.has(key):
 		return _lite_by_rid[key]
-	var out := ArrayMesh.new()
+	return _lite_mesh(full, max_tris, _thin(_surfaces(full), max_tris))
+
+
+static func _lite_key(full: Mesh, max_tris: int) -> String:
+	return "%d@%d" % [full.get_rid().get_id(), max_tris]
+
+
+## A mesh's surfaces and importer LODs, as _thin() reads them (main thread).
+static func _surfaces(full: Mesh) -> Array:
+	var out: Array = []
+	for s: int in full.get_surface_count():
+		out.append([surf_arrays(full, s), surf_lods(full, s)])
+	return out
+
+
+## The slow half of lite(): the thinned arrays of each surface, or [] where nothing got lighter. Plain
+## data in and out, nothing shared and nothing drawn, so a worker thread may do it.
+static func _thin(surfaces: Array, max_tris: int) -> Array:
 	var total_full: int = 0
 	var total_lite: int = 0
 	var made: Array = []
-	for s: int in full.get_surface_count():
-		var arrays: Array = surf_arrays(full, s)
+	for surface: Array in surfaces:
+		var arrays: Array = surface[0]
 		var idx_full: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 		@warning_ignore("integer_division")
 		total_full += idx_full.size() / 3
 		var best: PackedInt32Array = idx_full
 		var vcount: int = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
 		@warning_ignore("integer_division")
-		var budget: int = max_tris * 3 / maxi(full.get_surface_count(), 1)
-		var lods: Array = surf_lods(full, s)
+		var budget: int = max_tris * 3 / maxi(surfaces.size(), 1)
+		var lods: Array = surface[1]
 		if best.size() > budget and lods.is_empty():
 			# No importer LODs (merged or odd meshes): generate them now.
 			var im := ImporterMesh.new()
@@ -168,18 +185,55 @@ static func lite(full: Mesh, max_tris: int) -> Mesh:
 			arrays = used_points(arrays)
 		@warning_ignore("integer_division")
 		total_lite += best.size() / 3
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		out.surface_set_material(s, full.surface_get_material(s))
 		made.append(arrays)
+	return made if total_lite < total_full else []
+
+
+static func _lite_mesh(full: Mesh, max_tris: int, made: Array) -> Mesh:
+	var key: String = _lite_key(full, max_tris)
 	_prune_lite()
-	if total_lite >= total_full:
+	_lite_src[key] = weakref(full)
+	if made.is_empty():
 		_lite_by_rid[key] = full
-		_lite_src[key] = weakref(full)
 		return full
+	var out := ArrayMesh.new()
+	for s: int in made.size():
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, made[s])
+		out.surface_set_material(s, full.surface_get_material(s))
 	surf_note(out, made)
 	_lite_by_rid[key] = out
-	_lite_src[key] = weakref(full)
 	return out
+
+
+## In play: gets model_mesh_lite(id, max_tris) ready without stopping the game. The file loads on a
+## loader thread and the mesh is thinned on a worker (0.2-0.5 s for a dense plant); only the merge of its
+## parts is left for the main thread. Await it, then model_mesh_lite() is a cache hit.
+static func lite_ahead(id: String, max_tris: int) -> void:
+	var tree: SceneTree = Engine.get_main_loop()
+	if _lite.has("%s@%d" % [id, max_tris]):
+		return
+	var path: String = MODEL_DIR % [id, id]
+	var file: Resource = null
+	if not _meshes.has(id) and FileLine.ask(path):
+		while FileLine.busy(path):
+			await tree.process_frame
+		file = FileLine.take(path)
+	var full: Mesh = model_mesh(id)
+	file = null
+	if full == null or _lite_by_rid.has(_lite_key(full, max_tris)):
+		return
+	await tree.process_frame
+	var surfaces: Array = _surfaces(full)
+	var made: Array = []
+	var task: int = BuildBudget.add_task(_thin_into.bind(surfaces, max_tris, made), "thin " + id)
+	while BuildBudget.running(task):
+		await tree.process_frame
+	if not _lite_by_rid.has(_lite_key(full, max_tris)):  # made meanwhile by someone who could not wait
+		_lite_mesh(full, max_tris, made)
+
+
+static func _thin_into(surfaces: Array, max_tris: int, made: Array) -> void:
+	made.append_array(_thin(surfaces, max_tris))
 
 
 ## The same triangles without the points none of them uses. A light mesh used to keep every point of
