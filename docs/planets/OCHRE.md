@@ -109,14 +109,14 @@ the play camera or from the air. Code: `planet/planets/ochre/` (`sites.gd` build
 
 | # | Base | Landmark (height) | Ground | Ruined (stage 1) | Woken (stage 2+) |
 |---|---|---|---|---|---|
-| 1 | Old Haul Depot (home) | Ore silo with conveyor gallery (19 m) | plated yard on sand | rust, gallery fallen, cap missing | patched and lit, gallery up |
+| 1 | Old Haul Depot (home) | Ore silo with conveyor gallery (19 m); the gate and name board north of the pad; rail spur with two ore carts under a loading conveyor; shed frame north-east of the yard | plated yard on sand | rust, gallery fallen, cap missing, name board hanging by one end, conveyor head down on the track, one cart off the rails with its ore spilled, shed bare ribs | patched and lit, gallery up, board straight and lit, carts in line under the chute, half the shed sheeted with a lamp under it |
 | 2 | The Fallen Wheel | Bucket wheel, 20 m across | pale sand | wheel on its rim, a third under sand, leaning, buckets missing | wheel in a cradle of two A-frames, turning (about a minute a turn) |
 | 3 | Spring Terraces | Glass spring dome (13 m) | salt pan, then crops | bare ribs, sand banked on the dome, dry pan | glass, pool, stone flume with running water from dome to pool (stage 3+) |
 | 4 | Bench Cut | Wind pump on the top bench (top 33 m above the yard) | red pit gravel, three 4 m benches in banded rock | wheel missing blades, tail hanging, tower leaning, dry tank | wheel turns, tank full, rail on the top bench, crops along the benches |
 | 5 | Mirror Field | Receiver tower (27 m) and about 50 sun mirrors, 4.6 x 3.2 m each | pale salt floor | sanded panes, drooped or off their posts, dark receiver | bright panes that turn with the brighter sun, warm receiver |
-| 6 | Truck Stop OH-7 | Haul truck OH-7 (12 m) and the stop's sign (13 m) | oil-darkened sand | wheels in drifts, sign hanging by a corner | dug out, rig yellow, number plates, lit sign, fuel hose |
+| 6 | Truck Stop OH-7 | Haul truck OH-7 (12 m), the fuel island under its two-bay canopy, the tin diner, a stack of haul tyres (6 m across each), the stop's sign (13 m) where the lane comes in | oil-darkened sand, a concrete apron with oil stains, ruts in and out | truck low on flat tyres in drifts, far canopy bay down, a pump over, tyres thrown about and half buried, awning hanging, sign by a corner | dug out, rig yellow, canopy straight and lit, hoses on the pumps, tyres stacked, lamp over the diner's door, lit sign |
 | 7 | Slag Dunes | Brick smelter stack (36 m) | dark clinker, slag tips up to 7 m | top third fallen and lying at the foot, loose bands | whole, a calm column of heat over the mouth (no smoke), slow red lamps |
-| 8 | Sun-Glass Flats | Guyed survey mast (37 m) | sheets of fused green glass, glass pan | folded over at two thirds, guys slack | straight, cups turning, top lamp swelling and fading every 5 s |
+| 8 | Sun-Glass Flats | Guyed survey mast (37 m); the pan, one 22 m sheet of deep green fused glass; five glass-cutters' racks | salt crust and dull glass, then pale swept ground with dark glass sheets | mast folded over at two thirds, guys slack, pan sanded over, racks down, sheets in pieces | mast straight, cups turning, top lamp swelling and fading every 5 s, pan clean and catching the suns, cut sheets standing in the racks, low desert plants only |
 
 Rules the builders keep:
 
@@ -125,6 +125,25 @@ Rules the builders keep:
 - Hub 0 keeps |x|, |z| < 11 m clear for the start yard. Landmarks stand 20 m or more from the centre.
 - Every base starts empty of machines. The kit buildings (office, shed, tanks) appear from stage 2
   and differ per base: see the `match variant` at the end of `OchreSites._hub_base`.
+- Truck Stop OH-7 is laid out in `OchreHubs.truck_stop`: the yard's own spots are inside 15 m of
+  the centre, the stop stands round its north side (truck north-west, tank north, island and
+  diner north-east, tyres west, sign east). The lizard Load 42 is never shown: under OH-7's front
+  bumper there is a worn hollow, a flat rock in the sun, a thin trail between them and a
+  driver's tin tag with the name (`_load_42`).
+- Old Haul Depot's scenery is `OchreHubs.depot_works` (hub 0 only). The name on the gate is the
+  base's own name from the data, translated, in capitals.
+- Sun-Glass Flats' glass is one mesh and one material (`OchreHubs.glass_works`, `sunglass_mat`):
+  roughness 0.10 to 0.19, no emission, so the suns give a soft highlight and nothing blooms.
+- Flat things on the sand (ruts, oil, slab joints, aprons, rail bed) are laid with
+  `OchreSites.ground_y`, the exact height of the site's ground patch, and never collide. Rails
+  and sleepers do not collide either (too low to be a wall).
+- The woken Bucket Wheel turns, so its meshes have no collider; `OchreExcavator._wheel_block` is
+  a still, undrawn slab the wheel's size (square below the axle, a block over the cradle's feet).
+- Stage 2-3 ("repaired") kit surfaces get a cleaner twin of their material
+  (`OchreSites._clean_repaired`): the art kit's repaired wear is half rust.
+- A site's kit builder has its own dice. Scrap in a yard is laid with them, and the far yard's
+  build spots are laid round that scrap: scenery added before the scrap must put the dice back
+  (see the oasis, `okb.rng.state`).
 - Per-base ground is set in `OchreSites.ground_look` (uniforms of `ochre_terrain.gdshader`:
   `ground_tint`, `salt_floor`, `slag_amt`, `glass_amt`, `crop_amt`).
 - Motion is one `OchreMotion` node per moving part (spinner, blinker, tracker) and is slow by
@@ -146,6 +165,13 @@ It writes `h<hub>_s<stage>_<cam>.png` and prints draw calls, triangles and a cen
 Draw calls measured this way, air camera, stage 5, before -> after this pass: depot 228 -> 228,
 wheel 151 -> 156, terraces 130 -> 131, bench 229 -> 165, mirrors 204 -> 161, truck stop 121 -> 128,
 slag 224 -> 229, glass flats 155 -> 142.
+Round 2 (same camera; this run's "before" counts): depot 228 -> 245 (ruined 89 -> 102), truck
+stop 129 -> 101 (ruined 85 -> 97), glass flats 140 -> 123 (ruined 85 -> 84).
+
+Still weak after round 2: the truck stop's ruts are pale bands, not worn-in ruts, and its oil
+stains are hard to see outside the canopy's shade; from the air the ruined depot differs little
+from before (the new things are low among the junk); the diner and the shed are plain boxes and
+frames close up; the terrain's own mint glass patches at the flats are paler than the new glass.
 
 ## Land between bases
 

@@ -1227,7 +1227,11 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		var mp := Vector3(-27.0, 0, 13.0)
 		lm = OchreLandmarks.survey_mast(site, mp, atan2(-mp.x, -mp.z), stage)
 		_avoid.append([Vector2(mp.x, mp.z), 14.0])
+		# The kit builder's own dice decide where the pan's scrap lies below; the racks must not
+		# reshuffle it (the yard's build spots were laid out round that scrap).
+		var dice: int = okb.rng.state
 		OchreHubs.glass_works(site, okb, stage, restore, rng)
+		okb.rng.state = dice
 	else:
 		greenhouse(okb, KitMesh.xf(Vector3(-27.0, 0, 13.0), Vector3(0, 60, 0)) * Transform3D(Basis.from_scale(Vector3.ONE * 1.45), Vector3.ZERO), stage, site)  # the hero
 		_avoid.append([Vector2(-27.0, 13.0), 14.0])
