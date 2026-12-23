@@ -3437,6 +3437,23 @@ func chapter_label() -> String:
 	return Chapters.label(chapter()) if _home_route.is_empty() else ""
 
 
+## Both parts of a later planet's way onward, from its first step until it opens ("" elsewhere): the
+## share to clean and the chapter it waits for (planets[k].leave.story). Nobody should reach 15% and
+## wonder why the way stays shut.
+static func way_label() -> String:
+	var k := Homeward.current_planet()
+	var step_id := str(Homeward.leave_def(k).get("story", "")) if k > 0 else ""
+	if step_id == "" or Homeward.beat_done(StoryArc.exit_beat(k)):
+		return ""
+	var pid := str(Homeward.planet_def(k)["id"])
+	var ids := Chapters.story_ids(pid)
+	var at := Chapters.of_step(ids.find(step_id), ids, pid)
+	if at < 0:
+		return ""
+	return TranslationServer.translate("The way on opens with %d%% clean (%d%% now) and chapter %d of the story.") % [
+		roundi(Homeward.leave_pct(k) * 100.0), floori((Homeward.clean_share(k) + Homeward.SHARE_EPS) * 100.0), Chapters.number(at)]
+
+
 ## Marks chapters 0..upto as seen, quietly.
 func _see_chapters(upto: int) -> void:
 	if upto < 0:

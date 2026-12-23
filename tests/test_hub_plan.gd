@@ -929,7 +929,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.site = 5
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
-	assert_eq(card.chapter_text(), "Chapter 7 · Slag and glass", "Ochre has chapters now: the last one titles the survey")
+	assert_eq(card.chapter_text(), "Chapter 10 · The last order", "Ochre has chapters now: the last one titles the survey")
 	assert_true(o.step_price().is_empty())
 	yard.site = 6
 	o._refresh_route()

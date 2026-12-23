@@ -10174,5 +10174,29 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
+ },
+ "All eight bases are awake, and WREN hears a call in the static.": {
+  "de": "Alle acht Basen sind wach, und WREN hört im Rauschen einen Ruf.",
+  "es": "Las ocho bases están despiertas y WREN oye una llamada entre la estática.",
+  "fr": "Les huit bases sont réveillées, et WREN entend un appel dans les parasites.",
+  "ja": "8つの拠点がすべて目を覚ました。WRENには、雑音の中の呼び声が聞こえている。",
+  "pt_BR": "As oito bases estão despertas, e WREN ouve um chamado na estática.",
+  "zh_CN": "八座基地都醒来了，WREN 在杂音里听到了呼叫。"
+ },
+ "Clean enough. Follow the card to find the way on.": {
+  "de": "Sauber genug. Folge der Karte, dann findest du den Weg weiter.",
+  "es": "Ya está bastante limpio. Sigue la tarjeta para encontrar el camino.",
+  "fr": "C'est assez propre. Suis la carte pour trouver la suite du chemin.",
+  "ja": "もうじゅうぶんきれいだよ。カードをたどって、先へ進む道を見つけよう。",
+  "pt_BR": "Já está limpo o bastante. Siga o cartão para achar o caminho adiante.",
+  "zh_CN": "已经够干净了。跟着卡片找到前进的路吧。"
+ },
+ "The way on opens with %d%% clean (%d%% now) and chapter %d of the story.": {
+  "de": "Der Weg weiter öffnet sich bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der Geschichte.",
+  "es": "El camino se abre con un %d %% limpio (ahora %d %%) y el capítulo %d de la historia.",
+  "fr": "La suite s'ouvre à %d %% propre (%d %% maintenant) et au chapitre %d de l'histoire.",
+  "ja": "先へ進む道は、きれいな場所が%d%%（今は%d%%）になり、物語が第%d章まで進むと開くよ。",
+  "pt_BR": "O caminho adiante abre com %d%% limpo (%d%% agora) e no capítulo %d da história.",
+  "zh_CN": "清理到 %d%%（现在 %d%%），并且故事进行到第 %d 章，前进的路就会打开。"
  }
 }
