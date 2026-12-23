@@ -378,8 +378,9 @@ func _leave() -> void:
 	m.can_jump = _saved["can_jump"]
 	lumi.remove_meta("aboard")
 	var cam: SphereCam = _cam()
-	if is_instance_valid(cam) and cam.target == _eye:
-		cam.target = lumi
+	if is_instance_valid(cam):  # also when a flight or a film has taken the view meanwhile
+		if cam.target == _eye:
+			cam.target = lumi
 		for k: String in ["distance", "collide_mask", "prop_mask"]:
 			cam.set(k, _saved[k])
 

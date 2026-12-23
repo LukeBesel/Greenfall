@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at 15% clean, during it; after base 9 comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at the last step (tw_pct25: 25% clean, homeward.json leave), after the story; after base 9 comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
   "objectives": [
     {
       "id": "tw_pad",
@@ -242,13 +242,13 @@
     },
     {
       "id": "tw_pct10",
-      "text": "Clean 5% of Tidewell",
-      "short": "Tidewell to 5%",
+      "text": "Clean 2% of Tidewell",
+      "short": "Tidewell to 2%",
       "desc": "Clear the marked hex. Robots at every base help too.",
       "type": "planet_pct",
-      "target": 0.05,
+      "target": 0.02,
       "lines": [
-        "The shallows by the barge are going green. I had to check it was not paint."
+        "The first islands are coming clean. You can see the shallows going green from the barge."
       ]
     },
     {
@@ -294,11 +294,11 @@
     },
     {
       "id": "tw_pct15",
-      "text": "Clean 9% of Tidewell",
-      "short": "Tidewell to 9%",
+      "text": "Clean 4% of Tidewell",
+      "short": "Tidewell to 4%",
       "desc": "Follow the marker to more trash. Each clean hex helps the reef.",
       "type": "planet_pct",
-      "target": 0.09,
+      "target": 0.04,
       "lines": [
         "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
       ]
@@ -321,24 +321,13 @@
     },
     {
       "id": "tw_pct20",
-      "text": "Clean 12% of Tidewell",
-      "short": "Tidewell to 12%",
-      "desc": "Keep clearing hexes near any base. Rime opens at 15%.",
+      "text": "Clean 6% of Tidewell",
+      "short": "Tidewell to 6%",
+      "desc": "Keep clearing hexes near any base. The crews keep going while you follow the story.",
       "type": "planet_pct",
-      "target": 0.12,
+      "target": 0.06,
       "lines": [
         "The bell buoy rang all night. I kept the channel open. It is good company."
-      ]
-    },
-    {
-      "id": "tw_pct25",
-      "text": "Clean 15% of Tidewell",
-      "short": "Tidewell to 15%",
-      "desc": "Clear the last few marked hexes. Rime opens, and the islands here still need you.",
-      "type": "planet_pct",
-      "target": 0.15,
-      "lines": [
-        "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
       ]
     },
     {
@@ -802,8 +791,8 @@
       "lines": [
         "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
       ]
-      },
-      {
+    },
+    {
       "hub": 12
     },
     {
@@ -821,6 +810,17 @@
       "radio": true,
       "lines": [
         "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
+      ]
+    },
+    {
+      "id": "tw_pct25",
+      "text": "Clean 25% of Tidewell",
+      "short": "Tidewell to 25%",
+      "desc": "Clear the marked hexes. The harbour is answered, so then we can fly to Rime.",
+      "type": "planet_pct",
+      "target": 0.25,
+      "lines": [
+        "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
       ]
     }
   ],

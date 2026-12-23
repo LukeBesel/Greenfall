@@ -4,6 +4,8 @@ extends GutTest
 ## give add up to exactly what home needs, and Verdance's exit beat reports the right numbers and
 ## says the reason to fly on once. The profile is kept in memory (not written).
 
+const Ways := preload("res://tests/support/ways.gd")
+
 var _keep: Array
 var _profile: Dictionary
 
@@ -662,7 +664,7 @@ func test_campaign_cards_follow_the_local_route_and_inherited_rocket() -> void:
 				assert_eq(ob.value_of(d), 3.0, "the rocket comes with Lumi")
 			if d["type"] == "planet_pct":
 				assert_eq(ob.step_target(d)["to"], "hex", planet)
-				if float(d["target"]) == (0.2 if planet == "anvil" else 0.15):
+				if float(d["target"]) == (0.2 if planet == "anvil" else Homeward.leave_pct(Homeward.planet_index(planet))):
 					exit_share = true
 		assert_eq(wakes, HubPlan.main_total(planet) - 1, planet)
 		assert_true(exit_share, planet)
@@ -871,6 +873,7 @@ func test_all_six_yards_and_system_button_fit_above_the_fold_after_a_tool_unlock
 
 
 func test_tidewell_opens_the_next_drive_without_cancelling_the_existing_survey() -> void:
+	Ways.told()
 	Homeward.state().drive = 5
 	Homeward.make_planet_world(1)
 	var offered := _arrival(5933.0 / 8726.0).goals
@@ -928,9 +931,9 @@ func test_old_verdance_survey_is_paid_once_when_crew_and_restoration_finished_wh
 
 
 func test_clean_verdance_points_to_each_reachable_tool_before_hunting_for_optional_shards() -> void:
+	Ways.told()
 	Homeward.state().drive = 5
 	Homeward.make_planet_world(1)
-	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	# The 8,726-block earned return finished 42 goals, up to Chest Size 3.
 	GameState.flags["goals_done"] = ["home_land_1", "verdance_return_68", "perfect_1", "compartment_3"]
 	GameState.flags["verdance_return_job"] = {"id": "verdance_return_68", "target": 16}
@@ -1485,6 +1488,7 @@ func test_verdance_return_follows_legacy_unlock_order_and_never_promises_blocked
 
 
 func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase() -> void:
+	Ways.told()
 	var map := SystemMap.new()
 	add_child_autofree(map)
 	Homeward.state().drive = 5
@@ -1516,7 +1520,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	assert_true(trip._tool_trip.is_empty(), "no drive price before the survey is complete")
 	assert_true(Homeward.spot(3))
 	assert_eq(map._rocket_destination(0), 2, "a sighting cannot replace the trip back to Tidewell")
-	Homeward.state().pct.tidewell = 0.15
+	Homeward.state().pct.tidewell = Homeward.leave_pct(2)
 	assert_eq(Objectives._return_trip().text, tr("Build the Mk VI drive"))
 	for id: String in Homeward.next_drive().cost:
 		GameState.currencies[id] = BigNum.from_float(Homeward.next_drive().cost[id])
@@ -1551,6 +1555,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 
 
 func test_verdance_cleanup_yields_to_the_next_drive_and_the_home_trip() -> void:
+	Ways.told()
 	Homeward.make_planet_world(1)
 	Homeward.make_planet_world(2)
 	Homeward.state().drive = 5
@@ -1772,13 +1777,13 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	assert_true(Objectives._onward_flight().is_empty(), "keep the first boarding lesson")
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
-	Homeward.hud_override = 0.149
+	Homeward.hud_override = Homeward.leave_pct(1) - 0.001
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Objectives._onward_flight().is_empty())
-	Homeward.hud_override = 0.15
+	Homeward.hud_override = Homeward.leave_pct(1)
 	var o: Objectives = autofree(Objectives.new())
 	o.revealed = true
-	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": 0.15}]
+	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": Homeward.leave_pct(1)}]
 	o._refresh_route()
 	assert_true(o._home_route.is_empty(), "finish the cleanup step first")
 	o.step = 1
@@ -1787,6 +1792,7 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	assert_string_contains(str(o.current().get("desc")), "Other planets")
 	assert_ne(o.step_target(o.current()).get("to"), "hex")
 	Homeward.make_planet_world(2)
+	Ways.told()
 	assert_true(Objectives._onward_flight().is_empty(), "return visits keep their own objectives")
 	CradleMode.profile["current"] = 2
 	assert_true(Objectives._onward_flight().is_empty(), "Rime needs the next drive")
