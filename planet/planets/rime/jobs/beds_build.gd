@@ -647,8 +647,8 @@ static func sign_board(to: Node3D, lines: PackedStringArray) -> MeshInstance3D:
 		l.pixel_size = minf(0.0021 if j == 0 else 0.0018, 1.36 / maxf(wide, 1.0))  # a long language writes smaller
 		l.modulate = Color(0.13, 0.09, 0.07)
 		l.shaded = true
-		l.position = Vector3(-0.01 * j, 1.17 - j * 0.2, 0.026)
-		l.rotation_degrees = Vector3(0, 0, [2.2, -1.2, 1.4][j % 3])
+		l.position = Vector3(-0.01 * j, 1.18 - j * 0.2, 0.034)
+		l.rotation_degrees = Vector3(0, 0, [1.3, -0.9, 0.9][j % 3])
 		l.visibility_range_end = 40.0
 		to.add_child(l)
 	var s := _b()
