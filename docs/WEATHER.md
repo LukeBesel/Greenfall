@@ -12,6 +12,7 @@ Rules: no flashes, no camera shake, nothing sudden, and the way ahead always sho
 ## The file
 
 - `first_rest`, `rests` [from, to]: seconds of calm before the first spell and between spells.
+- `from_hexes` (optional): no spell comes before the save has cleaned this many hexes (Verdance: the guided start).
 - `layers`: what the air can carry. Each is one draw that moves in its shader.
   - `kind` "drift": small pieces. `count`, `box` half extents round the camera (m), `size` (m), `stretch` (seconds of path a piece is drawn out to; 0 round), `sway` / `sway_speed`, `shape` (0 grain, 1 tumbling leaf), `drift` [x, up, z] m/s, `alpha`(`_clean`), `color` / `color_b` (`_clean`), `glow` + `glow_color` + `glow_day` (own light; night only unless `glow_day`), `glint` (lit from behind toward a low sun).
   - `kind` "veil": wide thin upright sheets. `count`, `box`, `card` [w, h] m, `clear_m` (none nearer than this), `ribbon` (0 soft banks, 1 low streamers), `rise` (m climbed in a life: steam), `drift`, `alpha`, `color`, `glint`.

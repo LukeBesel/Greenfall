@@ -180,7 +180,7 @@ func turn(delta: float) -> void:
 	if not fading:
 		left -= delta
 	if spell == "":
-		if left <= 0.0 and _event_near():
+		if left <= 0.0 and (_event_near() or _too_early()):
 			left = 30.0
 		elif left <= 0.0:
 			spell = _pick()
@@ -218,6 +218,11 @@ func _event_near() -> bool:
 	if ev == null:
 		return false
 	return not ev.active.is_empty() or float(WorldEvents.persist_state().get("next_in", 999.0)) < EASE_S * 2.0
+
+
+## "from_hexes": no spell before the save has cleaned this many hexes (the first lesson has clear air).
+func _too_early() -> bool:
+	return int(GameState.stats.get("hexes_cleaned", 0)) < int(cfg.get("from_hexes", 0))
 
 
 ## The other way round, for the events: a spell is just coming in, so an event should wait a little.
