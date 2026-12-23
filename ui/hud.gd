@@ -125,12 +125,52 @@ func _ready() -> void:
 	EventBus.robot_built.connect(_on_hire)
 
 
+## The screen that still lies over the game although another one just said it closed (a screen opened
+## from it, or one that opened before the first had gone). The HUD waits for it too.
+var _cover: Variant = null
+
+
 func _on_modal(open: bool) -> void:
+	_cover = null if open else open_screen(get_tree())
+	var on: bool = not open and _cover == null
 	# The Bay can close between process frames. Refresh before bringing the
 	# old interaction back on screen, including on that very first frame.
-	if not open:
+	if on:
 		_refresh_prompt()
-	_root.visible = not open
+	_root.visible = on
+	# The compass and the goal marker are drawn on layers of their own (story/waypoint.gd). They go and
+	# come back with the HUD: under Juno's pages, the telescope and the map they stayed.
+	for g: Node in get_tree().get_nodes_in_group("guide_3d"):
+		for c: Node in g.get_children():
+			if c is CanvasLayer:
+				(c as CanvasLayer).visible = on
+
+
+## True while a full screen lies over the game: nothing of the HUD shows.
+func covered() -> bool:
+	return is_node_ready() and not _root.visible
+
+
+## A full screen that is open now, or null. Juno's bar is none: his goals page is the HUD's own card.
+static func open_screen(tree: SceneTree) -> CanvasLayer:
+	for n: Node in tree.root.find_children("*", "CanvasLayer", true, false):
+		if n is CanvasLayer and not n is JunoHub and _is_up(n):
+			return n
+	return null
+
+
+static func _is_up(n: Node) -> bool:
+	if n.is_queued_for_deletion():
+		return false
+	return n.get("is_open") == true or (n.has_meta("shut") and not n.has_meta("closing"))  # the Locker (LockerPanel.open_overlay)
+
+
+## Closed without a word (the globe after a flight, the Locker one line later): the HUD comes back.
+func _check_cover() -> void:
+	if typeof(_cover) == TYPE_NIL:
+		return
+	if not is_instance_valid(_cover) or not _is_up(_cover as Node):
+		EventBus.ui_modal_changed.emit(false)  # and the message bar and the event card with it
 
 
 func _margin(preset: Control.LayoutPreset, m: int = HudReadable.SAFE) -> MarginContainer:
@@ -531,6 +571,7 @@ func _match_look() -> void:
 
 
 func _process(delta: float) -> void:
+	_check_cover()
 	_fit_safe()
 	_match_look()
 	_pinned.call("tick", delta)
@@ -608,6 +649,9 @@ func _process(delta: float) -> void:
 	# The last block belongs to the entire crew. Give the planet its
 	# moment even if a delivery comes in while Lumi is beside the ship.
 	_top_left.modulate.a = move_toward(_top_left.modulate.a, 0.0 if _renewal and all_held() else 1.0, delta * 4.0)
+	# At a large interface Juno's bar of tabs reaches the corner: it cut through the cube counter.
+	var juno := JunoHub.of(world) if world else null
+	_currency.visible = not (juno and juno.is_open and juno._bar.get_global_rect().intersects(_currency.get_global_rect()))
 	if _prompt_mc:
 		_prompt_mc.visible = not bottom_out
 	_bottom.modulate.a = move_toward(_bottom.modulate.a, 0.0 if bottom_out else 1.0, delta * 4.0)

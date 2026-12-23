@@ -86,7 +86,7 @@ func test_each_tree_takes_some_of_the_wind_and_the_last_one_the_rest() -> void:
 
 
 func test_the_trees_grow_up() -> void:
-	var now: float = Time.get_unix_time_from_system()
+	var now: float = WorldParcels.clock()
 	assert_almost_eq(Trees.grown(now), 0.0, 0.01)
 	assert_almost_eq(Trees.grown(now - Trees.GROW_S * 2.0), 1.0, 0.001)
 

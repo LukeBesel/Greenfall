@@ -1,7 +1,7 @@
 extends ParcelWork
 ## Trees for Ochre: six young trees from Verdance become a windbreak at Bench Cut. The dust that blows over
 ## the yard gets thinner with each tree and is gone with the last; the trees grow up over GROW_S.
-## own: {"row": the windbreak's side of the yard, "set": [[x, y, z, kind, unix time]..]}.
+## own: {"row": the windbreak's side of the yard, "set": [[x, y, z, kind, WorldParcels.clock()]..]}.
 
 const ROW_M: float = 30.0           # the windbreak's middle, from the pad
 const ROW_LONG: float = 17.0        # half its length
@@ -176,7 +176,7 @@ func _plant() -> void:
 		return
 	var row: Array = planted(def)
 	var p: Vector3 = _ghost.global_position
-	row.append([p.x, p.y, p.z, cargo(def)[row.size()], Time.get_unix_time_from_system()])
+	row.append([p.x, p.y, p.z, cargo(def)[row.size()], WorldParcels.clock()])
 	Audio.play("chime", 0.8 + 0.07 * row.size(), -7.0)
 	Vfx.burst("dust", p + p.normalized() * 0.3, FxPalette.dust(0.5), 0.9)
 	_ghost.visible = false
@@ -208,7 +208,7 @@ func stand() -> void:
 
 
 static func grown(since: float) -> float:
-	return clampf((Time.get_unix_time_from_system() - since) / GROW_S, 0.0, 1.0)
+	return clampf((WorldParcels.clock() - since) / GROW_S, 0.0, 1.0)
 
 
 static func wind(d: Dictionary) -> float:

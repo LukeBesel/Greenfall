@@ -7,6 +7,9 @@
   "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
   "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.", "Melt enough of that ice and the rocket can fly on it, Lumi."],
   "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."],
+  "hall": ["Once a year they sat here and nobody talked about work. There is no memo about it.", "This is the sky they came out to look at. It never sent anyone a bill.", "The door stays open. If anyone comes back, they will see the light from the ridge."],
+  "lake_voice": ["There. That is what a lake sounds like. I had almost forgotten it myself.", "You asked me every night, Lumi. I always said tomorrow. This is tomorrow.", "We can stay a while. Nobody is waiting, and it has a lot to say."],
+  "light": ["There. They think it is morning.", "He did this every night for eleven years, so that something here would be green.", "I said it was a long night, Lumi. I never said it was a bad one."],
   "steps": {
     "hub_wake_2": {"why": "The pump house is full of spare Parts. A crew here can keep the springs clear."},
     "hub_wake_3": {"why": "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."},

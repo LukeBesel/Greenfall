@@ -2,6 +2,7 @@ extends GutTest
 ## The work only one of Anvil's bases has: chain step "job" (planet/planets/anvil/foundry_jobs.gd
 ## on Tidewell's island_jobs.gd). The bases themselves are walked by tools/tw_jobs_preview.gd.
 
+const FoundryJobs := preload("res://planet/planets/anvil/foundry_jobs.gd")
 const Props := preload("res://planet/planets/anvil/foundry_job_props.gd")
 const JOBS: Dictionary = {3: "chairs", 4: "clocks", 5: "turf", 6: "valves", 7: "moorings", 8: "buckets", 9: "funnels", 10: "bricks", 11: "points", 12: "wheels", 13: "pots", 14: "orchard", 15: "beams", 16: "stands", 17: "logbooks", 18: "lanterns", 19: "gates"}
 
@@ -96,6 +97,22 @@ func test_the_stopped_clocks_disagree() -> void:
 		seen[_bytes(made)] = true
 		made.free()
 	assert_eq(seen.size(), 4)
+
+
+## Slagback's grass lay behind its quarry wall: the wall turns with the base, the pad does not.
+func test_in_front_is_measured_on_the_turned_base() -> void:
+	var base := SitePrefab.new()
+	add_child_autofree(base)
+	base.position = Vector3(5, 0, 0)
+	base.content = Node3D.new()
+	base.add_child(base.content)
+	assert_eq(FoundryJobs.heading_xf(base), base.global_transform, "a base that is not turned")
+	var made := Node3D.new()
+	base.content.add_child(made)
+	AnvilSites._vary(made, "slag_quarry", {"hub_index": 4})
+	assert_ne(made.rotation.y, 0.0)
+	var wall: Vector3 = made.global_transform * Vector3(0, 0, -22)
+	assert_almost_eq((FoundryJobs.heading_xf(base).affine_inverse() * wall).z, -22.0, 0.01, "the wall is behind")
 
 
 static func _bytes(root: Node3D) -> int:

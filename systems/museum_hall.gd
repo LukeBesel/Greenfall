@@ -246,7 +246,7 @@ class Baked:
 	func mesh() -> ArrayMesh:
 		var out := ArrayMesh.new()
 		for s: Array in surfaces:
-			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s[1])
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s[1], [], {}, MuseumHall.format(s[1]))
 			out.surface_set_material(out.get_surface_count() - 1, s[0])
 		return out
 
@@ -300,9 +300,15 @@ static func joined(parts: Array) -> ArrayMesh:
 			(by[s[0]] as Array).append([s[1], p[1]])
 	var out := ArrayMesh.new()
 	for m: Material in by:
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _join(by[m]))
+		var arr: Array = _join(by[m])
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, format(arr))
 		out.surface_set_material(out.get_surface_count() - 1, m)
 	return out
+
+
+## A model's extra numbers for its shader (story/things/anvil.gd) are four floats to a corner.
+static func format(arr: Array) -> int:
+	return Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT if arr[Mesh.ARRAY_CUSTOM0] is PackedFloat32Array else 0
 
 
 static func _join(list: Array) -> Array:
@@ -339,8 +345,10 @@ static func _take(mi: MeshInstance3D, s: int, xf: Transform3D, flat: bool, sets:
 	var own := false
 	if st:
 		if st.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and st.albedo_color.a < 0.5:
-			return  # beams and haze
-		own = st.albedo_texture != null
+			if st.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED or st.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
+				return  # beams and haze
+			own = true  # glass and ice stay clear
+		own = own or st.albedo_texture != null
 		col = st.albedo_color
 		tinted = st.vertex_color_use_as_albedo
 		if st.emission_enabled:

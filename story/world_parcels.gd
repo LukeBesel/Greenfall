@@ -141,6 +141,11 @@ static func _way_on(k: int) -> bool:
 	return Homeward.leave_ready(k) or Homeward.leave_pct(k) <= 0.0 and Homeward.clean_share(k) >= LAST_SHARE
 
 
+## Seconds played on this planet: what a parcel left there grows or melts by.
+static func clock() -> float:
+	return float(GameState.stats.get("time_played", 0.0))
+
+
 func keep() -> void:
 	_shown = 0.0
 	Homeward.save()

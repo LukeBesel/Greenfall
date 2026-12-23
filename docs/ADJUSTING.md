@@ -349,7 +349,9 @@ Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
 `godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
 
-It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime keeps its older spots (`CAMP_YARD_ANCHORS`), because its own camp buildings stand where this plan puts machines; it still needs a plan of its own.
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime's Drill Camp uses the same plan: its cabins, dome, tanks and lamp posts stand round the machines' ground (`RimeHubSite._camp_anchors`, `_site_camp`; tests/test_rime_yard.gd), so move those when a machine moves.
+
+**Ice at Rime's bases: `planet/planets/rime/rime_site.gd`.** Floes and boulders up to `LOW_ICE_M` (0.45 m, what Lumi hovers over) are scenery; bigger ones are solid, all in one body a base ("SolidIce"). `ICE_GAP_M` (1.5) is the room they leave at walls, spots and the landmark, `ICE_RING_M` (2.0) how close two of them may stand before they count as one wall that must not close a ring; what would stand in the way is broken down to a low shard. No trash is laid in them (the planet's keep-out). After a change run `tests/test_rime_bases.gd`.
 
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).

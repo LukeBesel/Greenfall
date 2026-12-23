@@ -237,7 +237,7 @@ func fly(from_k: int, to_k: int, duration: float) -> void:
 		open_map()
 	else:
 		_rebuild_cards()
-	Audio.play("whoosh", 0.5, -4.0)
+	Audio.play("whoosh", 0.5, -14.0)
 
 
 # --- 3D scene ----------------------------------------------------------------------------------

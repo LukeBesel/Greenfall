@@ -20,10 +20,13 @@ const FieldRelics := preload("res://systems/field_relics.gd")
 ## Kinds that hang on a wall or fill a case instead of standing on a plinth.
 const CASES: Array[String] = ["eggs", "trinkets", "cds"]
 const BAY := 7               # finds to one mesh in a case
+## What people left at a planet's later bases ("things") fills both cases of that planet's own hall.
+## The last hall's cases are taken, so there a planet's things stand together on one plinth.
+const THINGS := "things"
 
 static var _cfg: Dictionary = {}
 static var _shard_total: int = -1
-static var _small: Dictionary = {}  # curiosity id -> its model, baked for a shelf
+static var _small: Dictionary = {}  # curiosity or thing id -> its model, baked for a shelf
 
 var world: Node
 var planet := ""             # whose Museum this is
@@ -157,11 +160,26 @@ static func vision_ids(planet_: String = "") -> Array[String]:
 	return out
 
 
+## The exhibit called `id`, or the one a thing left behind stands in.
 static func exhibit(id: String) -> Dictionary:
 	for x: Dictionary in cfg().get("exhibits", []):
 		if str(x["id"]) == id:
 			return x
+		if str(x["kind"]) == THINGS and id in thing_ids(str(x["planet"])):
+			return x
 	return {}
+
+
+static func thing_ids(planet_: String) -> Array[String]:
+	var out: Array[String] = []
+	for d: Dictionary in Treasures.others(planet_):
+		out.append(str(d["id"]))
+	return out
+
+
+## Shown in a case or on a wall of a planet's hall, not on a plinth.
+static func in_case(x: Dictionary, planet_: String = here()) -> bool:
+	return str(x["kind"]) in CASES or (str(x["kind"]) == THINGS and not whole(planet_))
 
 
 static func cost() -> Dictionary:
@@ -174,6 +192,8 @@ static func progress(x: Dictionary) -> Vector2i:
 	match str(x.get("kind", "")):
 		"treasure":
 			return Vector2i(1 if Treasures.is_found(str(x["id"])) else 0, 1)
+		THINGS:
+			return Treasures.others_tally(str(x["planet"]))
 		"egg":
 			return Vector2i(1 if Codex.kept_curiosity(ref) else 0, 1)
 		"egg_parts":
@@ -310,7 +330,7 @@ static func tally(planet_: String) -> Vector2i:
 static func rows(planet_: String = here()) -> Array:
 	var left: Dictionary = {}
 	for x: Dictionary in shown(planet_):
-		if not str(x["kind"]) in CASES:
+		if not in_case(x, planet_):
 			left[str(x["id"])] = true
 	var out: Array = []
 	var longest := 4
@@ -358,7 +378,7 @@ static func dev_sample() -> void:
 		Codex.unlock("relics:" + str(d["id"]))
 	GameState.flags["treasures"] = []
 	for planet_: String in Treasures.planets():
-		GameState.flags["treasures"].append_array(ids_of.call(Treasures.list(planet_).slice(0, -1)))
+		GameState.flags["treasures"].append_array(ids_of.call(Treasures.list(planet_).slice(0, -1)) + two_in_three.call(thing_ids(planet_)))
 
 
 # --- In the world -----------------------------------------------------------------------
@@ -481,7 +501,7 @@ func _build_hall(animate: bool) -> void:
 			p.add_child(top)
 			_set_out(x)
 	for x: Dictionary in _list:
-		if str(x["kind"]) in CASES:
+		if in_case(x, planet):
 			_build_case(hall, x)
 	if animate:
 		hall.scale = Vector3(1, 0.02, 1)
@@ -504,10 +524,10 @@ func _has_kind(kind: String) -> bool:
 
 
 ## The side walls with a case: curiosities on the left, trinkets on the right. Without trinkets the
-## curiosities take both, and a hall with neither keeps its walls free.
+## curiosities take both, or the things people left behind, and a hall with none keeps its walls free.
 func _case_sides() -> Array[float]:
 	var out: Array[float] = []
-	if _has_kind("eggs") or _has_kind("trinkets"):
+	if _has_kind("eggs") or _has_kind("trinkets") or (_has_kind(THINGS) and not whole(planet)):
 		out.assign([-1.0, 1.0])
 	return out
 
@@ -545,7 +565,7 @@ func _write_board() -> void:
 			if p.y == 1:
 				found += p.x
 				single += 1
-			elif str(x["kind"]) in CASES or p.x > 0:
+			elif in_case(x, planet) or p.x > 0:
 				names.append(tr(str(x["name"])))
 				counts.append("%d / %d" % [p.x, p.y])
 		names.insert(0, tr("Keepsakes"))
@@ -583,9 +603,9 @@ func _write_plate(p: Node3D, x: Dictionary) -> void:
 	p.set_meta("progress", prog)
 	var name_: Label3D = p.get_node("Name")
 	var count: Label3D = p.get_node("Tally")
-	name_.text = tr(str(x["name"])) if prog.x > 0 or str(x["kind"]) in CASES else "?  ?  ?"
+	name_.text = tr(str(x["name"])) if prog.x > 0 or in_case(x, planet) else "?  ?  ?"
 	# A long name in any language is set smaller, never past the edge of its brass.
-	var room: float = 1.6 if str(x["kind"]) in CASES else 0.68
+	var room: float = 1.6 if in_case(x, planet) else 0.68
 	var wide: float = name_.font.get_string_size(name_.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x * name_.pixel_size if name_.font else name_.text.length() * 0.045
 	name_.font_size = clampi(int(22.0 * room / maxf(wide, 0.01)), 12, 22)
 	count.text = "%d / %d" % [prog.x, prog.y] if prog.y > 1 else ""
@@ -695,8 +715,10 @@ func _reach(id: String, p: Vector3) -> float:
 ## The spot of an exhibit nearest to a hall-local point: a plinth's middle, or along a case's front.
 func _stand(id: String, p: Vector3) -> Vector3:
 	var at: Vector3 = (plinths[id] as Node3D).position
+	if not in_case(_x(id), planet):
+		return at
 	match str(_x(id)["kind"]):
-		"eggs", "trinkets":
+		"eggs", "trinkets", THINGS:
 			var side: float = signf(at.x)
 			if not _has_kind("trinkets"):
 				side = -1.0 if p.x < 0.0 else 1.0
@@ -757,7 +779,7 @@ func _refresh_exhibits() -> void:
 		if p == null or p.get_meta("progress") == progress(x):
 			continue
 		_write_plate(p, x)
-		if str(x["kind"]) in CASES:
+		if in_case(x, planet):
 			_fill_case(x)
 		else:
 			_dress(x)
@@ -782,6 +804,10 @@ func _set_out(x: Dictionary) -> void:
 	if str(x["kind"]) == "egg_parts":
 		_dress(x)  # the empty places wait for the rest of the set
 	elif progress(x).x > 0:
+		if str(x["kind"]) == THINGS:  # one model to a job
+			for id: String in thing_ids(str(x["planet"])):
+				if Treasures.is_found(id) and not _small.has(id):
+					_jobs.append(_small_thing.bind(id))
 		_jobs.append(_dress.bind(x))
 
 
@@ -800,6 +826,13 @@ func _dress(x: Dictionary) -> void:
 		return
 	if prog.x == 0:
 		return
+	if str(x["kind"]) == THINGS:
+		var all_ := MeshInstance3D.new()
+		all_.name = "Things"
+		all_.mesh = _stepped(str(x["planet"]))
+		all_.visibility_range_end = 50.0
+		top.add_child(all_)
+		return
 	var made: Node3D = _piece(x, prog)
 	var item := MeshInstance3D.new()
 	item.name = str(made.name) if made.name != &"" else str(x["id"]).to_pascal_case()
@@ -812,6 +845,30 @@ func _dress(x: Dictionary) -> void:
 	item.transform = baked.fitted(room, 1.7)
 	item.visibility_range_end = 50.0
 	top.add_child(item)
+
+
+## A planet's things on a small stair, a place for each, the first base in front.
+static func _stepped(planet_: String) -> ArrayMesh:
+	var ids: Array[String] = thing_ids(planet_)
+	var cols: int = maxi(2, ceili(sqrt(ids.size() * 1.25)))
+	var lines: int = ceili(ids.size() / float(cols))
+	var pitch := Vector2(0.96 / cols, 0.86 / lines)
+	var stair := Node3D.new()
+	for i: int in lines:
+		var high: float = 0.04 + i * 0.1
+		stair.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.98, high, pitch.y)), DecorProps.paint(MuseumHall.GRAPHITE, 0.6),
+			Vector3(0, high * 0.5, 0.43 - (i + 0.5) * pitch.y)))
+	var parts: Array = [[MuseumHall.bake(stair), Transform3D.IDENTITY]]
+	stair.free()
+	for i: int in ids.size():
+		var line: int = int(i / float(cols))
+		var wide: int = mini(cols, ids.size() - line * cols)
+		if not Treasures.is_found(ids[i]):
+			continue
+		var at := Vector3((i % cols - (wide - 1) * 0.5) * pitch.x, 0.04 + line * 0.1, 0.43 - (line + 0.5) * pitch.y)
+		var m: MuseumHall.Baked = _small_thing(ids[i])
+		parts.append([m, Transform3D(Basis(), at) * m.fitted(Vector3(pitch.x - 0.02, 0.26, pitch.y - 0.02), 1.0)])
+	return MuseumHall.joined(parts)
 
 
 static func _strip_colliders(n: Node) -> void:
@@ -862,6 +919,11 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 				item.position = Vector3(-0.36 + (i % 2) * 0.72, 0.18, -0.32 + int(i / 2.0) * 0.64)
 				n.add_child(item)
 		"relic":
+			var own := TreasureProps.build(str(x["ref"]))
+			if own.has_meta("made"):
+				n.free()
+				return own
+			own.free()
 			var col: Color = Color.html(str(x.get("color", "#a0e0ff")))
 			var cut := TreasureProps.mat(col.lerp(Color(0.5, 0.5, 0.5), 0.15), 0.12, 0.6)
 			match str(x.get("cut", "")):
@@ -908,14 +970,14 @@ func _build_case(hall: Node3D, x: Dictionary) -> void:
 		p.position = Vector3(0, MuseumHall.FLOOR, -_depth + MuseumHall.WALL_T)
 		_name_plate(p, x, Vector3(0, 1.08, 0.02), 0.0)
 	else:
-		var side: float = -1.0 if kind == "eggs" else 1.0
+		var side: float = 1.0 if kind == "trinkets" else -1.0
 		var c: Vector3 = MuseumHall.case_span(_w, _depth, side)
 		p.position = Vector3(c.x + side * MuseumHall.CASE_D * 0.5, 0, (c.y + c.z) * 0.5)
 		_name_plate(p, x, Vector3(-side * (MuseumHall.CASE_D * 0.5 + 0.016), 0.4, 0), -side * 90.0)
-		if kind == "eggs" and not _has_kind("trinkets"):
+		if side < 0.0 and not _has_kind("trinkets"):
 			var q: Vector3 = MuseumHall.case_span(_w, _depth, 1.0)
 			_name_plate(p, x, Vector3(q.x - 0.016 - p.position.x, 0.4, 0), -90.0)
-	var slots: Array = case_slots(kind, _w, _depth, str(x.get("scope", "")))
+	var slots: Array = case_slots(kind, _w, _depth, str(x.get("scope", x["planet"] if kind == THINGS else "")))
 	var bays: Array = []
 	for i: int in range(0, slots.size(), BAY):
 		var mi := MeshInstance3D.new()
@@ -939,6 +1001,11 @@ static func case_slots(kind: String, w: float, d: float, scope: String = "") -> 
 				var half: int = ceili(ids.size() * 0.5)
 				_shelve(out, ids.slice(0, half), w, d, -1.0)
 				_shelve(out, ids.slice(half), w, d, 1.0)
+		THINGS:
+			var ids: Array[String] = thing_ids(scope)
+			var half: int = ceili(ids.size() * 0.5)
+			_shelve(out, ids.slice(0, half), w, d, -1.0)
+			_shelve(out, ids.slice(half), w, d, 1.0)
 		"trinkets":
 			var ids: Array = Collection.defs().map(func(t: Dictionary) -> String: return str(t["id"]))
 			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), w, d, 1.0)
@@ -979,6 +1046,7 @@ static func _in_case(kind: String, id: String) -> bool:
 	match kind:
 		"eggs": return Codex.kept_curiosity(id)
 		"trinkets": return Collection.has(id)
+		THINGS: return Treasures.is_found(id)
 	return Tunes.is_found(id)
 
 
@@ -995,8 +1063,10 @@ func _fill_case(x: Dictionary) -> void:
 			var id: String = str(s["id"])
 			if kind == "eggs" and _in_case(kind, id) and not _small.has(id):
 				_jobs.append(_small_egg.bind(id))
-			elif kind == "trinkets" and MuseumSmall.is_photo(id) and _in_case(kind, id):
-				_jobs.append(MuseumSmall.photo.bind(id, true))
+			elif kind == THINGS and _in_case(kind, id) and not _small.has(id):
+				_jobs.append(_small_thing.bind(id))
+			elif kind == "trinkets" and _in_case(kind, id):
+				_jobs.append(MuseumSmall.photo.bind(id, true) if MuseumSmall.is_photo(id) else MuseumSmall.trinket.bind(id))
 		_jobs.append(_fill_bay.bind(bay, kind))
 
 
@@ -1011,8 +1081,8 @@ func _fill_bay(bay: Dictionary, kind: String) -> void:
 		elif kind == "trinkets" and MuseumSmall.is_photo(id):
 			parts.append([MuseumSmall.photo(id, have), at])
 		elif have:
-			var m: MuseumHall.Baked = _small_egg(id) if kind == "eggs" else MuseumSmall.trinket(id)
-			parts.append([m, at * m.fitted(s["room"], 1.0 if kind == "eggs" else 0.17)])
+			var m: MuseumHall.Baked = _small_egg(id) if kind == "eggs" else (_small_thing(id) if kind == THINGS else MuseumSmall.trinket(id))
+			parts.append([m, at * m.fitted(s["room"], MuseumSmall.most(id) if kind == "trinkets" else 1.2 if kind == THINGS else 1.0)])
 		else:
 			parts.append([_empty_mark(), at])
 	(bay["node"] as MeshInstance3D).mesh = MuseumHall.joined(parts)
@@ -1026,6 +1096,14 @@ static func _small_egg(id: String) -> MuseumHall.Baked:
 				var n: Node3D = EggProps.build(str(e.get("kind", id)), 0)
 				_small[id] = MuseumHall.bake(n, true)
 				n.free()
+	return _small[id]
+
+
+static func _small_thing(id: String) -> MuseumHall.Baked:
+	if not _small.has(id):
+		var n: Node3D = TreasureProps.build(str(Treasures.def(id)["kind"]))
+		_small[id] = MuseumHall.bake(n, true)
+		n.free()
 	return _small[id]
 
 

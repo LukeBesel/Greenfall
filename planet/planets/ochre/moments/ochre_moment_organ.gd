@@ -698,9 +698,21 @@ func target() -> Variant:
 	return front(_due()) if _due() >= 0 else _f.origin
 
 
-## Not while a pipe is on its way up or the organ plays: then he watches.
+## Not while a pipe is on its way up or the organ plays: then he watches. And only once the pipe that is
+## due is the nearest, or his E would play the one he walks past.
 func wants_press() -> bool:
-	return _bits().contains("0") or (_whole() and _queue.is_empty())
+	if _bits().contains("0"):
+		return true
+	return _whole() and _queue.is_empty() and (_due() < 0 or _nearest() == _due())
+
+
+func _nearest() -> int:
+	var lumi: Vector3 = all.land.focus.global_position
+	var best: int = 0
+	for i: int in N:
+		if front(i).distance_squared_to(lumi) < front(best).distance_squared_to(lumi):
+			best = i
+	return best
 
 
 # --- The sound of a pipe ---------------------------------------------------------------------------

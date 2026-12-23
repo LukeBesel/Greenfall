@@ -76,7 +76,7 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
+      "lines": ["Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
     },
     {
       "id": "hex",

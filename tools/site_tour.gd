@@ -10,6 +10,10 @@ extends SceneTree
 ##                        A view that would stand in or behind a wall turns to the nearest free side. A NAME starting
 ##                        with "eye" stands on the pad instead, BACK m off its middle, and looks out towards YAW
 ##   --tour-cars          instead: the street of the first site with the most parked cars, and what they cost to draw
+##   --tour-ways="0>9:110;4@200:6"   instead: the land between the places, at eye level. A>B:STEP stops every STEP metres
+##                        on the straight way between two pads, SITE@M:N stops at N places M metres round one pad. Each
+##                        stop looks ahead, right, back and left (--tour-look=ahead,left for fewer)
+##   --tour-clean=RINGS   cleans the ground RINGS hexes round each stop first, and lets it grow back
 ##   --tour-settle=S      wall seconds before each frame (default 4)
 ## No game class names in this file: a -s script compiles before the autoloads exist.
 
@@ -67,6 +71,12 @@ func _run() -> void:
 	if _hooks.call("has", "tour-cars"):
 		await _cars(so, sm, patch, eye, out)
 		quit(0)
+		return
+	if _hooks.call("has", "tour-ways"):
+		await _ways(so, sm, hp, patch, eye, out)
+		quit(0)
+		await _wall(3.0)
+		OS.kill(OS.get_process_id())
 		return
 	var ids: PackedStringArray = _arg("tour-sites", "").split(",", false)
 	if ids.is_empty():
@@ -134,6 +144,91 @@ func _run() -> void:
 	quit(0)
 	await _wall(3.0)
 	OS.kill(OS.get_process_id())
+
+
+## The land between the places, from Lumi's height.
+func _ways(so: Node, sm: Object, hp: Object, patch: Node3D, eye: Camera3D, out: String) -> void:
+	var r: float = so.globe.terrain.R
+	var stops: Array = []  # [name, direction from the globe's middle, way ahead]
+	for part: String in _arg("tour-ways", "").split(";", false):
+		var p: PackedStringArray = part.split(":")
+		if ">" in p[0]:
+			var ends: PackedStringArray = p[0].split(">")
+			var a: Vector3 = (sm.pad_xf(int(ends[0])).origin as Vector3).normalized()
+			var b: Vector3 = (sm.pad_xf(int(ends[1])).origin as Vector3).normalized()
+			var way: float = a.angle_to(b) * r
+			var step: float = float(p[1])
+			for k: int in range(1, int(way / step) + 1):
+				var d: Vector3 = a.slerp(b, k * step / way).normalized()
+				stops.append(["%s-%s_%04d" % [ends[0], ends[1], int(k * step)], d, (b - d * b.dot(d)).normalized()])
+		else:
+			var ring: PackedStringArray = p[0].split("@")
+			var pad: Vector3 = (sm.pad_xf(int(ring[0])).origin as Vector3).normalized()
+			var north: Vector3 = pad.cross(Vector3.RIGHT).normalized()
+			for k: int in int(p[1]):
+				var out_way: Vector3 = north.rotated(pad, TAU * k / float(p[1]))
+				var d: Vector3 = (pad + out_way * tan(float(ring[1]) / r)).normalized()
+				stops.append(["%s@%s_%d" % [ring[0], ring[1], k], d, (out_way - d * out_way.dot(d)).normalized()])
+	var only: PackedStringArray = _arg("tour-stops", "").split(",", false)
+	var looks: PackedStringArray = _arg("tour-look", "ahead,right,back,left").split(",", false)
+	var turns: Dictionary = {"ahead": 0.0, "right": -90.0, "back": 180.0, "left": 90.0}
+	var sky: Object = so.w.get("sky_director")
+	if hp.get("_layer") != null:
+		(hp.get("_layer") as CanvasLayer).visible = false
+	var first: bool = true
+	for st: Array in stops:
+		if not only.is_empty() and not st[0] in only:
+			continue
+		var up: Vector3 = st[1]
+		var at: Vector3 = so.globe.terrain.ground(up)
+		patch.call("place_on_sphere", at, st[2])
+		if sky:
+			sky.frozen = true
+			sky.weather_frozen = true
+			sky.time_of_day = 0.42
+			sky.spin = sky.call("phase_for", 0.42, at)
+		if _hooks.call("has", "tour-clean"):
+			var dev: Script = load("res://planet/sites/life_dev.gd")
+			dev.call("clean_cells", so, so.globe.grid.cells_around(so.globe.cell_at(at), int(_arg("tour-clean", "8"))), 5)
+		eye.global_position = at + up * 1.7
+		eye.look_at(eye.global_position + (st[2] as Vector3) * 20.0, up)
+		eye.current = true
+		await _settle(so, sm, hp, at, 25.0 if first else 0.0)
+		first = false
+		patch.visible = false
+		for look: String in looks:
+			var to: Vector3 = (st[2] as Vector3).rotated(up, deg_to_rad(turns[look]))
+			eye.look_at(eye.global_position + to * 20.0 + up * 0.6, up)
+			await _wall(float(_arg("tour-settle", "4")))
+			while load("res://tools/light_tour.gd").call("_skip_films", root):  # cleaning ground starts some
+				await _wall(1.0)
+			eye.current = true
+			for l: Node in root.find_children("*", "CanvasLayer", true, false):
+				(l as CanvasLayer).visible = false
+			await process_frame
+			if DisplayServer.get_name() != "headless":
+				await RenderingServer.frame_post_draw
+				_hooks.call("save_viewport", "%s_%s_%s.png" % [out, st[0], look])
+		print("[tour] %s" % st[0])
+	print("[tour] done")
+
+
+## Waits until the places near a stop, the land between them and the junk on it all stand.
+func _settle(so: Node, sm: Object, hp: Object, at: Vector3, extra: float) -> void:
+	var t0: int = Time.get_ticks_msec()
+	for i: int in sm.sites.size():
+		if (sm.pad_xf(i).origin as Vector3).distance_to(at) > 900.0:
+			continue
+		if sm.prefab(i) == null:
+			sm.build_hub(i)
+		while (sm.prefab(i) == null or not sm.prefab(i).is_built or hp.landmark(i).is_empty()) and Time.get_ticks_msec() - t0 < 90000:
+			await process_frame
+	var land: Object = so.sites.get("hinterland")
+	while land != null and not land.call("is_settled") and Time.get_ticks_msec() - t0 < 120000:
+		await process_frame
+	for k: int in int(_arg("tour-frames", "45")):
+		await process_frame
+	await _wall(float(_arg("tour-arrive", "8")) + extra)
 
 
 ## Nothing around the camera, and nothing close in front of it towards what it looks at.

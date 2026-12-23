@@ -139,7 +139,8 @@ func _build_banner() -> void:
 	tv.add_child(_b_hint)
 	_b_prog = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
-	_b_prog.clip_text = true
+	_b_prog.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_b_prog.max_lines_visible = 2
 	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tv.add_child(_b_prog)
 	_banner.visible = false
@@ -287,7 +288,7 @@ func _process(delta: float) -> void:
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _screen_up and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _screen_up and not (hud is HUD and (hud as HUD).covered()) and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs

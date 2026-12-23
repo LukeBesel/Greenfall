@@ -3,7 +3,7 @@ extends ParcelWork
 ## Quarry. On Rime Lumi knocks on a block before he takes it. At the quarry he pushes the ice along a swept
 ## path into a dry stone basin; it melts, and the water runs down a channel from one pot to the next.
 ## Whoever keeps the pots is never seen: at the end one more pot stands there, its number just painted.
-## own: {"ice": [metres along the path, metres beside it], "in": it lies in the basin, "since": unix time of
+## own: {"ice": [metres along the path, metres beside it], "in": it lies in the basin, "since": WorldParcels.clock() of
 ## that, "pots": how many are in flower, "met": WREN has said what to do}.
 
 const Props := preload("res://story/parcels/anvil_ice_props.gd")
@@ -223,6 +223,9 @@ func stand() -> void:
 
 
 func _build() -> void:
+	var patch: MeshInstance3D = OrbitSites.of(world).sm.prefab(site).content.find_child("Ground", true, false) as MeshInstance3D
+	if patch != null:
+		_floor = patch.mesh.generate_triangle_mesh()  # once, here: never while Lumi pushes
 	_spring = Node3D.new()
 	_spring.name = "Spring"
 	add_child(_spring)
@@ -297,10 +300,6 @@ func _grow(k: float) -> void:
 ## The ground as it is seen, in the spring's frame: the quarry's own patch has low bumps without a body.
 func low(x: float, z: float) -> float:
 	var q: Vector3 = _quarry().affine_inverse() * (_spring.global_transform * Vector3(x, 0, z))
-	if _floor == null:
-		var patch: MeshInstance3D = OrbitSites.of(world).sm.prefab(site).content.find_child("Ground", true, false) as MeshInstance3D
-		if patch != null:
-			_floor = patch.mesh.generate_triangle_mesh()
 	var hit: Dictionary = _floor.intersect_ray(Vector3(q.x, 5.0, q.z), Vector3.DOWN) if _floor != null else {}
 	var y: float = maxf((hit["position"] as Vector3).y, 0.0) if not hit.is_empty() else 0.0
 	return maxf(y, APRON_Y) if APRON.has_point(Vector2(q.x, q.z)) else y
@@ -533,7 +532,7 @@ func _drop() -> void:
 	_speed = Vector2.ZERO
 	var own_: Dictionary = _own()
 	own_["in"] = true
-	own_["since"] = Time.get_unix_time_from_system()
+	own_["since"] = WorldParcels.clock()
 	parcels.keep()
 	for b: Node in _ice.find_children("*", "StaticBody3D", true, false):
 		b.queue_free()
@@ -553,7 +552,7 @@ func _in_basin() -> Transform3D:
 
 ## Clean ice takes years: it is a little smaller each time Lumi comes by, and never gone.
 func _melt() -> void:
-	var k: float = clampf((Time.get_unix_time_from_system() - float(_own().get("since", 0.0))) / MELT_S, 0.0, 1.0)
+	var k: float = clampf((WorldParcels.clock() - float(_own().get("since", 0.0))) / MELT_S, 0.0, 1.0)
 	_ice.transform = _in_basin().scaled_local(Vector3.ONE * lerpf(1.0, MELT_TO, k))
 
 
