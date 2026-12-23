@@ -893,6 +893,7 @@ static func _tub(s: RimeHubSite, b: KitMesh.Builder, p: Vector3, bs: Basis, k: i
 static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var bs := Basis()
 	var lc: Vector3 = R.G(s, 24.0, 3.0)
+	lc.y = 0.0
 	var lr: float = 14.5
 	const SURFACE := 0.045
 	var pm := ShaderMaterial.new()

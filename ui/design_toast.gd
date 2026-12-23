@@ -29,11 +29,20 @@ static func show_next() -> void:
 	tree.root.add_child.call_deferred(_inst)
 
 
+## The title drops the cards still waiting: they belong to the game that was left, and played on
+## over the title and in the next profile's game.
+static func clear() -> void:
+	Designs.pending_toasts.clear()
+	if _inst and is_instance_valid(_inst):
+		_inst.queue_free()
+	_inst = null
+
+
 func _ready() -> void:
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.1), 1, 10, 0))
+	_panel.add_theme_stylebox_override("panel", Inst.panel(0))
 	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
@@ -41,7 +50,7 @@ func _ready() -> void:
 	hb.add_theme_constant_override("separation", 0)
 	_panel.add_child(hb)
 	_stripe = ColorRect.new()
-	_stripe.custom_minimum_size = Vector2(6, 0)
+	_stripe.custom_minimum_size = Vector2(4, 0)
 	hb.add_child(_stripe)
 	_preview = DesignPreview.new(Vector2i(150, 150))
 	_preview.spin_speed = 1.1
@@ -57,7 +66,7 @@ func _ready() -> void:
 	mc.add_child(vb)
 	_title = UITheme.label(tr("NEW DESIGN UNLOCKED"), 13, UITheme.MUTED)
 	vb.add_child(_title)
-	_name = UITheme.label("", 32, Color.WHITE)
+	_name = Inst.text("", 26, Color.WHITE, Inst.strong())
 	vb.add_child(_name)
 	_tag = UITheme.label("", 15, UITheme.CREAM)
 	vb.add_child(_tag)
@@ -96,7 +105,7 @@ func _play_next() -> void:
 	_preview.show_design(id)
 	_stripe.color = glow
 	_title.add_theme_color_override("font_color", glow.lightened(0.25))
-	_name.text = tr(str(d.get("name", id))).to_upper()
+	_name.text = tr(str(d.get("name", id)))
 	_tag.text = tr(str(d.get("tagline", "")))
 	_buff.text = Designs.buff_text(id)
 	_buff.visible = _buff.text != "" and not Designs.looks_only()

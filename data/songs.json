@@ -132,7 +132,7 @@
    "home": "tidewell",
    "name": "The Salty Buoys",
    "genre": "Island pop",
-   "bio": "A beach band that played on floating junk rafts, drifting between islands mid-song. Their tour schedule depended entirely on the tide."
+   "bio": "A beach band that played on rafts made of trash, drifting between islands mid-song. Their tour schedule depended entirely on the tide."
   },
   {
    "id": "barnacle_trio",
@@ -308,7 +308,7 @@
   {
    "id": "sunbaked",
    "title": "Sunbaked",
-   "sleeve": "In Ochre, café tables faced west. At the second sunset the band struck up a tango and the coffee went cold.",
+   "sleeve": "On Ochre, café tables faced west. At the second sunset the band struck up a tango and the coffee went cold.",
    "artist": "two_suns",
    "group": "ochre",
    "kind": "playlist",
@@ -1104,7 +1104,7 @@
    "unlock": "cd",
    "found_on": "verdance",
    "secret": "jukebox_encore",
-   "desc": "The diner kept this one for the last ferry home. It was stuck behind the jukebox drum."
+   "desc": "Stuck behind the jukebox drum since the last ferry sailed."
   },
   {
    "id": "pocket_orbit",

@@ -6,6 +6,8 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 signal changed
 ## Emitted when the last input switches between keyboard/mouse and a controller.
 signal input_device_changed(pad: bool)
+## The controller in use went away (its cable, its battery).
+signal pad_lost
 
 ## Gameplay actions the Controls tab can rebind: [action, display name]. All share one input
 ## context (gameplay), so a key used by two of them is a conflict. UI-only actions (ui_tab_*,
@@ -188,6 +190,7 @@ func _ready() -> void:
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
+	get_tree().root.window_input.connect(_on_window_input)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -251,6 +254,13 @@ func _notification(what: int) -> void:
 				Input.action_release(action)
 
 
+## Autoloads get _input() last, and a press that a screen takes there never came this far: LB / RB at
+## the workbench, a trigger in Juno's tabs or A in a film left the prompts on the keyboard.
+func _on_window_input(event: InputEvent) -> void:
+	if not event is InputEventMouse:  # the mouse moves are added up in _input(), once each
+		_input(event)
+
+
 func _input(event: InputEvent) -> void:
 	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
 	if _device.pad_device >= 0 and _device.pad_device != last_pad_device:
@@ -269,6 +279,7 @@ func _on_joy_connection(device: int, connected: bool) -> void:
 	if Input.get_connected_joypads().is_empty():
 		last_input_pad = false
 		input_device_changed.emit(false)
+	pad_lost.emit()
 
 
 func _key(code: Key) -> InputEventKey:
@@ -283,14 +294,21 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 	return e
 
 
+## A new event is for controller number 0 alone, and the map keeps that: with another pad, a wheel or
+## a virtual device on 0, the player's own (1 or more) only moved the focus and pressed nothing.
+const ANY_PAD: int = -1
+
+
 func _joy(button: JoyButton) -> InputEventJoypadButton:
 	var e := InputEventJoypadButton.new()
+	e.device = ANY_PAD
 	e.button_index = button
 	return e
 
 
 func _axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
 	var e := InputEventJoypadMotion.new()
+	e.device = ANY_PAD
 	e.axis = axis
 	e.axis_value = value
 	return e
@@ -419,13 +437,26 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
-	cfg.save(settings_path)
+	write_cfg(cfg, settings_path)
 	changed.emit()
+
+
+## Writes a settings file beside the old one, reads it back, then puts it in its place. ConfigFile.save
+## empties the file before it writes: on a full disk, or when the game stopped there, every setting and
+## every key the player chose was gone at the next start. False keeps the file that was there.
+static func write_cfg(cfg: ConfigFile, path: String) -> bool:
+	var tmp := path + ".tmp"
+	if cfg.save(tmp) == OK and FileAccess.get_file_as_string(tmp) == cfg.encode_to_text() \
+			and DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+	DirAccess.remove_absolute(tmp)
+	return false
 
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(settings_path) != OK:
+	# A file cut off or damaged part way still gives what stands before the damage.
+	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
@@ -559,9 +590,12 @@ func _load_translation(locale: String) -> void:
 ## [l10n] Applies the language to TranslationServer. Controls showing a plain msgid update at once;
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
+	var was: String = TranslationServer.get_locale()
 	_load_translation(resolved_locale())
 	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
+	if Engine.get_process_frames() > 0 and is_inside_tree():  # not at the start: nothing is built yet
+		(load("res://ui/relabel.gd") as GDScript).call("swap", get_tree().root, was, resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
 
@@ -642,6 +676,8 @@ func _quiet_keys_yield() -> void:
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
 	InputMap.action_erase_events(action)
 	for ev: InputEvent in evs:
+		if is_pad_event(ev):
+			ev.device = ANY_PAD  # a button picked in Controls, or read from the file
 		InputMap.action_add_event(action, ev)
 	var same: bool = evs.size() == (_defaults[action] as Array).size()
 	if same:

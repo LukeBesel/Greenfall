@@ -150,7 +150,7 @@ func test_repair_needs_a_clean_hex_and_materials() -> void:
 	assert_string_starts_with(op.repair_block(0), "Clear the trash")
 	assert_string_contains(op.prompt(0), "clear its hex")
 	_clean_hex(w, 0)
-	assert_eq(op.repair_block(0), "Not enough cubes or parts.")
+	assert_eq(op.repair_block(0), "Not enough cubes or Parts.")
 	assert_false(op.repair(0, false))
 	_rich()
 	var cubes0: float = GameState.get_currency("cubes").to_float()
@@ -165,6 +165,53 @@ func test_repair_needs_a_clean_hex_and_materials() -> void:
 	assert_false(op.repair(0, false), "only once")
 	# The second repair in a district costs more.
 	assert_gt(float(op.repair_cost(1)["cubes"]), float(op.cfg["repair_cost"]["cubes"]))
+
+
+## Lumi hopped into a notch between leaning walls and could not get out: he needs flat tops and
+## straight sides on the wreck's big parts, and nothing tall leaning over them.
+func test_nothing_tall_leans_on_the_wreck() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var props: Node = o.get_node("Ruin/Props")
+	var tall: int = 0
+	for n: Node in props.get_children():
+		var cs := n as CollisionShape3D
+		if cs == null or not cs.shape is BoxShape3D:
+			continue
+		var half: Vector3 = (cs.shape as BoxShape3D).size * 0.5
+		var b: Basis = cs.global_basis
+		var top: float = cs.global_position.y + absf(b.x.y) * half.x + absf(b.y.y) * half.y + absf(b.z.y) * half.z
+		if top < 1.3 or cs.global_position.y > 2.5 or half.x * half.z < 0.3:
+			continue  # low enough to step off, the lamp's head, thin things
+		if absf(b.y.dot(Vector3.UP)) > 0.99:
+			tall += 1
+		elif cs.global_position.y + half.y < 1.4:
+			pass  # the roof sheet: a slope that starts on the hut and runs down to the ground
+		else:
+			fail_test("a tall part leans: %s %s" % [cs.global_position, half * 2.0])
+	assert_eq(tall, 3, "the hut, its eave and the skip")
+
+
+## Gantry Works' third outpost, 23 Dec 2026: Lumi hopped onto the edge of the fallen roof sheet, beside
+## the leaning wall. He touched nothing, stood on a perch, and no way he walked moved him. That edge is
+## under the hut's flat top now. (In the game: --orbit-hop=7 --hop-skip --spot-probe-foot
+## --spot-probe=-429.9,865.7,-1574.4 --spot-probe-step=0.2 --spot-probe-drop=0.8.)
+func test_no_ledge_beside_the_wreck_where_he_hung_at_gantry_works() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var space: PhysicsDirectSpaceState3D = o.get_world_3d().direct_space_state
+	# Along the sheet's front edge, and the spot itself: straight down, the first thing met is the flat top.
+	for at: Vector2 in [Vector2(2.75, 0.55), Vector2(2.95, 0.7), Vector2(3.0, 0.95), Vector2(3.4, 0.9), Vector2(3.9, 0.8), Vector2(4.3, 0.7)]:
+		var top: Vector3 = o.to_global(Vector3(at.x, 4.0, at.y))
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(top, top + Vector3.DOWN * 6.0))
+		assert_false(hit.is_empty(), "solid at %s" % at)
+		if not hit.is_empty():
+			assert_gt((hit.normal as Vector3).y, 0.99, "flat at %s" % at)
+			assert_almost_eq(o.to_local(hit.position).y, 1.9, 0.12, "the hut's own height at %s" % at)
 
 
 func test_upgrades_bigger_skip_then_recharge_pad() -> void:

@@ -6,6 +6,10 @@ extends RefCounted
 ## its place, plus at most two "? ?" locked rows per category.
 
 const LOCKED_SHOWN: int = 2
+## Builds without a picture of their own (ui/item_picture.gd): a drawn one from the goal card.
+const STEP_ICON: Dictionary = {"trash_bin": "bin", "shack": "house", "shuttle": "rocket", "camera_bot": "bot", "glim": "lantern"}
+## Juno's rows; the others keep the star.
+const GLIM_ICON: Dictionary = {"light": "lantern", "glow": "lantern", "scan": "hex", "auto": "hex"}
 
 ## How many levels one press buys: 1, 10, or 0 for as many as the player can pay for. The strip
 ## under the row's numbers sets it (ui/bench_amount.gd); each visit to a bench starts at 1.
@@ -48,7 +52,7 @@ static func buy_count(id: String) -> int:
 ## bite the same large piece before the scoop moves on.
 static func upgrade_description(id: String, shown_value: float) -> String:
 	if id == "compartment_size" and not Pace.dump_allowed():
-		return _tr("Hold more scrap and stop less often to press bales.")
+		return _tr("Hold more trash and stop less often to press bales.")
 	if id == Pace.UP_SCOOP_SIZE:
 		return _tr("Up to %d grabs per scoop, even on one big piece.") % roundi(shown_value)
 	return _tr(str(Economy.upgrade_defs[id].get("desc", "")))
@@ -86,7 +90,11 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 		if Hotbar.chest_units(load_now, now) == Hotbar.chest_units(load_now, nxt):
 			it.table[1][1] = Hotbar.chest_text(load_now, now)
 			it.table[2][1] = Hotbar.chest_text(load_now, nxt)
-	if id in ["auto_compactor", "auto_collect"]:
+	if id == "compartment_size":  # "0 / 12 -> 0 / 17" is a load; the detail says what the chest holds
+		it["gain"] = [_tr("Holds %s") % roundi(now), _tr("Holds %s") % roundi(nxt)]
+	if mx == 1:  # one purchase, not a ladder
+		it["action"] = _tr("Buy")
+	if id in ["auto_compactor", "auto_collect", "baler", "hover_jets"]:
 		it["table"][1][1] = _tr("On") if lv > 0 else _tr("Off")
 		it["table"][2][1] = _tr("On")
 	if d.has("chart_levels"):
@@ -246,9 +254,10 @@ static func _base(world: Node) -> Array:
 				table.append([_tr("Research"), ", ".join(plans)])
 			table.append([_tr("Cost"), _price_text(cost)])
 			# [v9b] The card says "Rebuild the base to level 2"; the row said only "Workshop". Both now.
-			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
+			out.append({"id": "hub_level", "cat": "base", "icon": "house", "icon_set": "step", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
 				"desc": _tr(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
+				"gain": [_tr("Bales sell for +%d%%") % roundi(hub.sell_mult() * 100.0), _tr("Bales sell for +%d%%") % roundi(next_scale * 100.0)],
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	out.append_array(_trim(ahead))
 	return out
@@ -288,7 +297,7 @@ static func _glim() -> Array:
 			continue
 		var why: String = Glim.block_reason(id)
 		var cost: Dictionary = Glim.next_cost(id)
-		rows.append({"id": "glim_" + id, "cat": "glim", "icon": "star", "name": _tr(str(t.get("name", id))), "desc": _tr(str(t.get("desc", ""))),
+		rows.append({"id": "glim_" + id, "cat": "glim", "icon": str(GLIM_ICON.get(id, "star")), "icon_set": "step" if GLIM_ICON.has(id) else "hud", "name": _tr(str(t.get("name", id))), "desc": _tr(str(t.get("desc", ""))),
 			"lv": lv, "max": mx, "price": cost, "_cost": float(cost.get("cubes", 0.0)),
 			"state": "locked" if why != "" else _state(cost),
 			"table": [[_tr("Level"), "%d / %d" % [lv, mx]], [_tr("Cost"), _price_text(cost)]],
@@ -306,7 +315,7 @@ static func _rocket(world: Node) -> Array:
 	if not nd.is_empty() and int(nd["tier"]) <= top:
 		var cost: Dictionary = nd.get("cost", {})
 		var why: String = RocketTiers.blocker()
-		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "star", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
+		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "rocket", "icon_set": "step", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
 			"lv": RocketTiers.tier(), "max": top, "price": cost,
 			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
 			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), top]], [_tr("Cost"), _price_text(cost)]],
@@ -316,7 +325,7 @@ static func _rocket(world: Node) -> Array:
 				if ok and world and world.has_method("refresh_rocket"):
 					world.refresh_rocket()
 				return ok})
-	out.append({"id": "launch_pad", "cat": "rocket", "icon": "star", "name": _tr("Launch pad"), "desc": "",
+	out.append({"id": "launch_pad", "cat": "rocket", "icon": "rocket", "icon_set": "step", "name": _tr("Launch pad"), "desc": "",
 		"state": "busy", "tag": _tr("FLY"), "table": [], "requires": "", "action": "",
 		"custom": func(w: Node) -> Control:
 			var rp := RocketsPanel.new()
@@ -370,7 +379,7 @@ static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool,
 			if not gaps.is_empty():
 				warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
 			else:
-				ready_note = _tr("Enough for the table, %s and reserve.") % model
+				ready_note = _tr("Enough for this, %s and your reserve.") % model
 	var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive(pid) else _tr("Keep in reserve")
 	table.append([caption, Currencies.cost_text(reserve, 1.0, true), reserve, "cost"])
 	return {"rows": table, "warning": warning, "ready": ready_note}
@@ -391,7 +400,13 @@ static func _build_item(world: Node, e: Dictionary) -> Dictionary:
 		"state": "ready" if reason == "" else ("short" if short else "locked"), "table": table,
 		"requires": "" if reason == "" or short else reason, "action": _tr("Upgrade") if tiered else _tr("Build"),
 		"act": func() -> bool: return HubBuilds.build(world, id)}
-	if not tiered:
+	if STEP_ICON.has(id):
+		out["icon"] = STEP_ICON[id]
+		out["icon_set"] = "step"
+	elif ItemPicture.texture(id) != null:  # the thing itself, small
+		out["icon"] = id
+		out["icon_set"] = "picture"
+	elif not tiered:
 		out["icon_set"] = "ui"
 	if id == "bot_fabricator" and BotFabricator.local_orders(BotFabricator.planet_of(world)):
 		var quote := fabricator_quote(world, cost, reason == "", BotFabricator.planet_of(world))
@@ -491,6 +506,7 @@ static func research() -> Array:
 					if not Research.has(r) and not Research.is_active(r) and not Research.is_queued(r):
 						names.append(_tr(str(Research.def(r).get("name", r))))
 				it["requires"] = ", ".join(names) if not names.is_empty() else Research.reason(id)
+				it["requires_research"] = not names.is_empty()
 				# A project and a planet tool can both be missing. Keep both
 				# requirements once the player has visited the source world.
 				var tech := str(d.get("requires_tech", ""))

@@ -510,10 +510,11 @@ func _bottle(p: Vector3, tilt: Vector3, r: float, h: float, shell: Color, cap: C
 					_panel(d, c, below[next], below[j], shade, finish)
 				else:
 					_panel(row[j], row[next], below[next], below[j], shade, finish, stamp)
-				# Smooth the spun plastic. Keep the crease at the shoulder.
-				if _grade and k != 2:
-					_n[-4] = (row[j] - center).normalized()
-					_n[-3] = (row[next] - center).normalized()
+				# Smooth the spun plastic all round. The creases are the rings only.
+				if _grade:
+					var rise := frame.basis.y * (0.55 if k == 2 else 0.0)
+					_n[-4] = ((row[j] - center).normalized() + rise).normalized()
+					_n[-3] = ((row[next] - center).normalized() + rise).normalized()
 					_n[-2] = _n[-3]
 					_n[-1] = _n[-4]
 		below = row

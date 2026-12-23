@@ -289,7 +289,7 @@ func test_rocket_shows_real_unstaffed_rate_only_during_a_local_absence() -> void
 	var keepers := BaseKeepers.attach(yard.so.sites)
 	for world: String in ["ochre", "tidewell", "rime", "anvil"]:
 		CradleMode.current_world()["planet"] = world
-		assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % 2.5)
+		assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % (0.3 if world == "rime" else 2.5), world)  # Rime's bases leave the cleaning to its crew
 	CradleMode.current_world()["planet"] = "verdance"
 	assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % 1.9)
 	CradleMode.current_world()["planet"] = "ochre"
@@ -730,3 +730,24 @@ func test_locker_perk_refreshes_parked_and_sweeping_robots_immediately() -> void
 	Designs.set_looks_only(true)
 	assert_almost_eq(float(far.rec.speed),cruising,0.001)
 	assert_almost_eq(float(local.spd0),cruising,0.001)
+
+
+## Every Continue used to clean a block or more, and pay for it, before the loading screen was gone.
+func test_woken_bases_clean_and_earn_nothing_behind_a_loading_screen() -> void:
+	GameState.orbit = {}
+	var keepers := BaseKeepers.new()
+	var levels := HexLevels.new()
+	var was: bool = Loader.active
+	Loader.active = true
+	keepers._process(1.0)
+	levels._process(0.25)
+	assert_eq(keepers._t, 0.0, "a base waits for the world to show")
+	assert_eq(levels._tick, 0.0, "so does the garden pay")
+	Loader.active = false
+	keepers._process(1.0)
+	levels._process(0.25)
+	assert_eq(keepers._t, 1.0, "then it works as before")
+	assert_eq(levels._tick, 0.25)
+	Loader.active = was
+	keepers.free()
+	levels.free()

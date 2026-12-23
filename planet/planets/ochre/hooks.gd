@@ -2,6 +2,7 @@ extends RefCounted
 ## [planet-hooks] Ochre's own scenes, plugged into the shared game (core/planet_hooks.gd).
 ##   outskirts: the desert between the eight bases (planet/planets/ochre/ochre_hinter.gd).
 ##     and Sam's lamp line along its haul roads (planet/planets/ochre/ochre_lamp_line.gd).
+##     and the side moments that open with the next planet (planet/planets/ochre/moments/).
 ##   finish: the film at 100%, the spring breaks through (story/finish/ochre_finish.gd).
 
 
@@ -14,6 +15,14 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	var line := OchreLampLine.new()
 	line.land = land
 	host.add_child(line)
+	var moments := OchreMoments.new()
+	host.add_child(moments)
+	moments.setup(land, host)
+	line.moments = moments
+	if DevHooks.has("ochre-moment"):
+		var show: Node = (load("res://tools/ochre_moment_preview.gd") as GDScript).new()
+		show.set("moments", moments)
+		host.add_child(show)
 	if DevHooks.has("ochre-switch") or DevHooks.has("ochre-lamp-walk") or DevHooks.has("ochre-lamp-shots") or DevHooks.has("ochre-haul") or DevHooks.has("ochre-haul-shots"):
 		var dev: Node = (load("res://tools/ochre_switch_preview.gd") as GDScript).new()
 		dev.set("line", line)

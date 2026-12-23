@@ -1044,7 +1044,7 @@ func _tick_line(delta: float) -> void:
 			status = "Set a mix to start." if next_type(st.mix, st.made, allowed) == "" else "Waiting for work."  # l10n
 			return
 		if not _pay_robot(nt):
-			status = "Waiting for cubes and parts."  # l10n
+			status = "Waiting for cubes and Parts."  # l10n
 			return
 		if st.get("cur", "") != nt:
 			return  # Already refunded during the balance notification.

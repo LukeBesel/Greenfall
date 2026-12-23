@@ -20,8 +20,9 @@ extends CanvasLayer
 const FADE_AFTER_S: float = 6.0
 # At 720p, leave 39 px for one location row and 2 px for the divider.
 # The row's own minimum height is unreliable before its first layout.
-const TASK_H_WITH_LOCATION := 124.0
+const TASK_H_WITH_LOCATION := 130.0
 const CONTEXT_HOLD_S: float = 3.0
+const BASE_NAME_S: float = 5.0  # how long the base's name stands under Lumi after he comes home
 const CONTEXT_COLOR := Color(0.8, 0.82, 0.8)  # [onboard] brighter than UITheme.MUTED
 
 var _planet_t: float = 0.0  # [orbE] planet % refresh timer
@@ -51,6 +52,8 @@ var _field_frac: float = 0.0
 var _planet_label: Label
 var _relay_label: Label  # [onboard] the Signal Tower's relay signal: how well WREN can reach Lumi
 var _prompt: WorldPrompt
+var _prompt_plate: Control
+var _plate_box: StyleBoxFlat
 var _prompt_lift: float = 0.0  # [v9d] px the prompt rises to clear the subtitle bar
 var _lift_laid: float = 0.0  # [hud2] the lift the prompt's rect shows now (its margin is laid out a frame later)
 var _home_fade: bool = false  # [hudpro] the lifted prompt is fading out to step home past the line
@@ -328,6 +331,14 @@ func _build_bottom() -> void:
 	_prompt = WorldPrompt.make(HudReadable.PX_TITLE, UITheme.CREAM)  # [prompts] key badge + words, fades (ui/world_prompt.gd)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_prompt)
+	# [h4] "Open the workbench" lies across the scale's glowing border at every visit, "set bale down"
+	# across the orange bin: a quiet dark strip behind the words, drawn again only when they are.
+	_prompt_plate = Control.new()
+	_prompt_plate.show_behind_parent = true
+	_prompt_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prompt_plate.draw.connect(_draw_prompt_plate)
+	_prompt.add_child(_prompt_plate)
+	_prompt.draw.connect(_prompt_plate.queue_redraw)
 	hotbar.press_prompt = _prompt
 	_context = UITheme.label("", HudReadable.PX_BODY, CONTEXT_COLOR)  # [onboard] 13 px muted was hard to read
 	_context.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -552,8 +563,10 @@ func _process(delta: float) -> void:
 				var f: HexField = world.field
 				_field_frac = float(f.cleaned_count) / maxf(f.junk_hex_count, 1)
 				field_txt = "%s   %d%%" % [str(world.district_name).to_upper(), floori(_field_frac * 100.0)]
+		var field_was: float = _field_shown
 		_field_shown = _field_frac if absf(_field_shown - _field_frac) < 0.001 else lerpf(_field_shown, _field_frac, clampf(delta * 6.0, 0.0, 1.0))  # [hudpro] eases, no snap
-		_field_bar.queue_redraw()
+		if _field_shown != field_was:
+			_field_bar.queue_redraw()
 		var relay_txt: String = tr("WREN SIGNAL   %d%%") % SignalTower.signal_pct()
 		_planet_label.visible = planet_vis
 		_relay_label.visible = SignalTower.tier() > 0  # [v3clear] hide what isn't relevant yet: no 0% before the tower
@@ -677,7 +690,8 @@ func _update_context(delta: float, minimal: bool) -> void:
 		want = 0.0
 	# [v10base] Play-tester item 22: by the rocket the prompt, the base's name and a WREN line sat
 	# on one spot. On the base's ground the name gives way while there is something to press.
-	if text == hex_text and at_base and _prompt.text.strip_edges() != "":
+	# [h4] And it is news only on arrival: it stood under Lumi for the whole opening, across the yard's props.
+	if text == hex_text and at_base and (_prompt.text.strip_edges() != "" or _context_idle > BASE_NAME_S):
 		want = 0.0
 	var bar_up: Subtitles = Subtitles.current if is_instance_valid(Subtitles.current) else null
 	if bar_up and bar_up.current_text() != "":
@@ -727,9 +741,23 @@ func _update_context(delta: float, minimal: bool) -> void:
 		if _prompt.self_modulate.a <= 0.01:
 			_prompt_lift = want_lift
 			_home_fade = false
-	_prompt_mc.add_theme_constant_override("margin_bottom", 168 + int(round(_prompt_lift)))
+	var under: int = 168 + int(round(_prompt_lift))
+	if _prompt_mc.get_theme_constant("margin_bottom") != under:  # setting it lays the prompt out again
+		_prompt_mc.add_theme_constant_override("margin_bottom", under)
 	if not _home_fade:
 		_prompt.self_modulate.a = move_toward(_prompt.self_modulate.a, 1.0, delta * 8.0)
+	_prompt_plate.self_modulate.a = _prompt.self_modulate.a
+
+
+func _draw_prompt_plate() -> void:
+	if _prompt._alpha <= 0.0 or _prompt.shown.is_empty() or _prompt.press_painter.is_valid():
+		return
+	if _plate_box == null:
+		_plate_box = StyleBoxFlat.new()
+		_plate_box.set_corner_radius_all(5)
+	_plate_box.bg_color = Color(0.02, 0.055, 0.075, 0.6 * _prompt._alpha)
+	var wide: float = maxf(_prompt._box_w, _prompt.content_width())
+	_prompt_plate.draw_style_box(_plate_box, Rect2((_prompt.size.x - wide) * 0.5, 0.0, wide, _prompt.size.y).grow_individual(9.0, 3.0, 9.0, 3.0))
 
 
 ## [v9d] How far (canvas px) the interact prompt is lifted over the subtitle bar right now.

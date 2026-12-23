@@ -46,12 +46,18 @@ var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
 var _shown_id: String = ""
+var _screen_up: bool = false
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
 
 
 func _ready() -> void:
 	layer = 6
+	# At once and not in the next frame: a screen that stops the game left the banner behind it.
+	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
+		_screen_up = open
+		if open:
+			_root.visible = false)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -94,12 +100,12 @@ func _build_banner() -> void:
 	_banner = PanelContainer.new()
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.custom_minimum_size = Vector2(BANNER_W, 0)
-	var sb: StyleBoxFlat = UITheme.box(Color(0.03, 0.04, 0.05, 0.55), Color(0.9, 0.9, 0.85, 0.14), 1, 11, 0)
+	ObjectiveCard.quiet_frame(_banner)  # the goal card's plate
+	var sb: StyleBox = _banner.get_theme_stylebox("panel")
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 9
-	_banner.add_theme_stylebox_override("panel", sb)
 	vb.add_child(_banner)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 3)
@@ -131,7 +137,7 @@ func _build_banner() -> void:
 	_b_hint.max_lines_visible = 2
 	_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tv.add_child(_b_hint)
-	_b_prog = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_prog = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_prog.clip_text = true
 	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -281,7 +287,7 @@ func _process(delta: float) -> void:
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _screen_up and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs
@@ -295,7 +301,13 @@ func _process(delta: float) -> void:
 	_update_streak(delta)
 	if _banner_box.visible:
 		_place_banner()
-	_marker.queue_redraw()
+	var marked: bool = _banner_box.visible and events.marker_pos() is Vector3
+	if marked or _marked:  # once more to wipe it
+		_marker.queue_redraw()
+	_marked = marked
+
+
+var _marked: bool = false
 
 
 func _update_banner(delta: float) -> void:
@@ -344,7 +356,13 @@ func _update_banner(delta: float) -> void:
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
 	@warning_ignore("integer_division")
 	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
-	_b_time.add_theme_color_override("font_color", UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+	_ink(_b_time, UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+
+
+## A label's colour, set only when it changes: each setting measures, places and draws the label again.
+static func _ink(label: Label, color: Color) -> void:
+	if not label.has_theme_color_override("font_color") or label.get_theme_color("font_color") != color:
+		label.add_theme_color_override("font_color", color)
 
 
 func _update_streak(delta: float) -> void:
@@ -362,7 +380,7 @@ func _update_streak(delta: float) -> void:
 	_s_caption.text = tr("BALE") if held else (tr("NEXT") if upcoming else tr("STREAK"))
 	_s_tier.visible = not held and not upcoming
 	_s_tier.text = "%d/%d" % [tier, s.max_tier] if tier > 0 else ""
-	_s_tier.add_theme_color_override("font_color", col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
+	_ink(_s_tier, col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
 	for i: int in _s_pips.size():
 		_s_pips[i].color = Color(col, 0.9) if i < tier else Color(1, 1, 1, 0.14)
 	_s_chain.visible = not held or tier > 0
@@ -371,7 +389,7 @@ func _update_streak(delta: float) -> void:
 	_s_bar.modulate = Color(col, 0.8)
 	var bonus := s.bonus() if upcoming else s.bale_bonus()
 	_s_bonus.text = ("+%d%%" % int(round(bonus * 100.0))) if baling else ""
-	_s_bonus.add_theme_color_override("font_color", UITheme.GOLD if held else UITheme.CREAM)
+	_ink(_s_bonus, UITheme.GOLD if held else UITheme.CREAM)
 
 
 ## Diamond over the event, or an arrow at the screen edge pointing to it.

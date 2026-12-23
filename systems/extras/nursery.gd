@@ -120,7 +120,7 @@ static func retire(fleet: Fleet, r: Robot) -> Dictionary:
 	if r.get_parent():
 		r.get_parent().remove_child(r)
 	r.queue_free()
-	EventBus.toast.emit(TranslationServer.translate("%s retires to the nursery garden. +%d parts, and the flowers get a caretaker.") % [rec["name"], parts], "story")
+	EventBus.toast.emit(TranslationServer.translate("%s retires to the nursery garden. +%d Parts, and the flowers get a caretaker.") % [rec["name"], parts], "story")
 	var nu: Nursery = of(w)
 	if nu:
 		nu.rebuild()
