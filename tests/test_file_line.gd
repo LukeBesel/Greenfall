@@ -21,7 +21,7 @@ func test_a_few_at_a_time_and_every_file_arrives() -> void:
 			await get_tree().process_frame
 		assert_not_null(FileLine.take(path), path)
 	assert_true(FileLine._next.is_empty())
-	assert_false(get_tree().process_frame.is_connected(FileLine._move), "nothing runs on after the last one")
+	assert_false(get_tree().process_frame.is_connected(FileLine.move), "nothing runs on after the last one")
 
 
 func test_one_taken_early_or_missing_does_not_wait() -> void:

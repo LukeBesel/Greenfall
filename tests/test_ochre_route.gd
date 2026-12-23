@@ -229,7 +229,7 @@ func test_every_story_step_says_what_and_why_in_a_short_line() -> void:
 		_plain(title, id)
 		if d.has("short"):
 			assert_lte(str(d["short"]).length(), SHORT_MAX, "%s: the short title fits the small card" % id)
-		var why: String = Objectives.step_why(d)
+		var why: String = Objectives.step_why(d).replace("{interact}", "E")  # as long as the player sees it
 		assert_gt(why.length(), 12, "%s says why" % id)
 		# hub_fly_6's reason in data/planets.json is 85 long until story.patch shortens it.
 		assert_lte(why.length(), DESC_MAX if d.has("desc") else (WHY_MAX if id != "hub_fly_6" else 86), "%s: the why is one line (%d): %s" % [id, why.length(), why])

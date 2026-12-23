@@ -839,39 +839,39 @@ msgstr "%s   iluminar todas as estradas"
 msgid "Sam's lamp line is whole."
 msgstr "A linha de lâmpadas do Sam está completa."
 
-#: planet/planets/ochre/ochre_last_haul.gd:331
+#: planet/planets/ochre/ochre_last_haul.gd:341
 msgid "A crate fell off the truck."
 msgstr "Uma caixa caiu do caminhão."
 
-#: planet/planets/ochre/ochre_last_haul.gd:365
+#: planet/planets/ochre/ochre_last_haul.gd:375
 msgid "%s   answer OH-7"
 msgstr "%s   responder ao OH-7"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the crate"
 msgstr "%s   carregar a caixa"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the plant"
 msgstr "%s   carregar a planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   roll the stone aside"
 msgstr "%s   rolar a pedra para o lado"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   open the gate"
 msgstr "%s   abrir o portão"
 
-#: planet/planets/ochre/ochre_last_haul.gd:459
+#: planet/planets/ochre/ochre_last_haul.gd:469
 msgid "%s   put the crate back"
 msgstr "%s   pôr a caixa de volta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:524
+#: planet/planets/ochre/ochre_last_haul.gd:534
 msgid "%s   plant it here"
 msgstr "%s   plantar aqui"
 
-#: planet/planets/ochre/ochre_last_haul.gd:591
+#: planet/planets/ochre/ochre_last_haul.gd:604
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregue."
 
@@ -2246,32 +2246,32 @@ msgstr "Vá até o foguete na plataforma de lançamento e aperte [%s] para escol
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Células de energia recarregando: %s. Melhorias do foguete aceleram a recarga."
 
-#: scenes/slice_orbit.gd:560
+#: scenes/slice_orbit.gd:571
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Você achou tinta %s! Experimente no armário ao lado da bancada."
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "Marco: %d hexágonos limpos!"
 
-#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
 #: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:678 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   Consertar a bancada"
 
-#: scenes/slice_orbit.gd:1268
+#: scenes/slice_orbit.gd:1279
 msgid "The radio is by the workbench now, out of the way."
 msgstr "O rádio agora fica ao lado da bancada, fora do caminho."
 
-#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
 msgid "Setting the scene"
 msgstr "Preparando a cena"
 
@@ -5550,7 +5550,7 @@ msgstr "Tempo de montagem"
 msgid "%s is ready."
 msgstr "%s está pronto."
 
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:363 ui/loading_screen.gd:332
+#: ui/bench_bots.gd:360 ui/bench_bots.gd:363 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "Pronto"
 
@@ -6304,7 +6304,7 @@ msgid "Exploring"
 msgstr "Exploração"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
+msgid "Distance traveled"
 msgstr "Distância percorrida"
 
 #: ui/codex_screen.gd:1094
@@ -7554,31 +7554,31 @@ msgstr "Recolha lixo para ganhar mais."
 msgid "You still need %s. %s"
 msgstr "Você ainda precisa de %s. %s"
 
-#: ui/loading_screen.gd:325
+#: ui/loading_screen.gd:326
 msgid "Engines steady"
 msgstr "Motores estáveis"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "In transit"
 msgstr "Em trânsito"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "Approaching the landing pad"
 msgstr "Aproximando-se da plataforma"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:330
 msgid "Loading"
 msgstr "Carregando"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "Aquecendo"
 
-#: ui/loading_screen.gd:716
+#: ui/loading_screen.gd:718
 msgid "The first start takes longer. After that it is quick."
 msgstr "A primeira vez demora mais. Depois é rápido."
 
-#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Primeira órbita"
 
@@ -9785,16 +9785,16 @@ msgid "Long Way Round"
 msgstr "O caminho mais longo"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "Role 1 km."
+msgid "Travel 1 km."
+msgstr "Percorra 1 km."
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "Esteiras de maratona"
+msgid "Marathon Robot"
+msgstr "Robô maratonista"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "Role 10 km."
+msgid "Travel 10 km."
+msgstr "Percorra 10 km."
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12421,8 +12421,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "Os fardos são vendidos por 10% a mais por nível."
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "Esteiras velozes"
+msgid "Swift Jets"
+msgstr "Jatos velozes"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14365,12 +14365,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "Nível 20 de Lumi. Um brotinho de esmalte. A arca dava isso aos Colonos que cuidavam das suas sementes."
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "Amuleto de esteira"
+msgid "Brass Bell"
+msgstr "Sininho de latão"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "Nível 30 de Lumi. Um sininho de latão para as esteiras. Tilinta a cada solavanco."
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "Nível 30 de Lumi. Um sininho de latão. Tilinta a cada solavanco."
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -14517,16 +14517,16 @@ msgid "Look at you go."
 msgstr "Olha só você."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "Contrato concluído. Resgate na bancada."
+msgid "Request complete. Collect at the workbench."
+msgstr "Pedido concluído. Receba na bancada."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Mais um contrato feito. As fichas estão esperando."
+msgid "Another request done. Your reward is waiting."
+msgstr "Mais um pedido feito. Sua recompensa está esperando."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "Contrato cumprido. O quadro acendeu verde."
+msgid "Request done. The board's lit up green."
+msgstr "Pedido cumprido. O quadro acendeu verde."
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
@@ -17209,6 +17209,10 @@ msgstr "Daqui, a água limpa chega ao recife. Os peixes seguem a correnteza."
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].text
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "Acenda as lâmpadas de amarração ao longo da costa: %d / %d"
+
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "Limpe o hexágono marcado para chegar à próxima lâmpada."
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
@@ -21348,12 +21352,12 @@ msgid " m"
 msgstr " m"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "Velocidade das esteiras"
+msgid "Hover Speed"
+msgstr "Velocidade de voo"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "Lumi roda mais rápido."
+msgid "Lumi moves faster."
+msgstr "Lumi se move mais rápido."
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21476,8 +21480,8 @@ msgid "Hover Jets"
 msgstr "Jatos de flutuação"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "Jatos sob as esteiras. Lumi flutua sobre os lagos."
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "Jatos mais fortes. Lumi flutua sobre os lagos."
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."
@@ -23932,8 +23936,8 @@ msgid "Switch on the line"
 msgstr "Ligar a linha"
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
-msgid "At the depot's signal tower, press E."
-msgstr "Na torre de sinal do depósito, aperte E."
+msgid "At the depot's signal tower, press {interact}."
+msgstr "Na torre de sinal do depósito, aperte {interact}."
 
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
@@ -23948,8 +23952,8 @@ msgid "Answer OH-7"
 msgstr "Responda ao OH-7"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
-msgid "At Truck Stop OH-7, press E in front of the old truck."
-msgstr "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho."
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
 msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
@@ -23964,8 +23968,8 @@ msgid "Load the Glass"
 msgstr "Carregue o Vidro"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
-msgid "At Slag Dunes, press E at each crate beside the little truck."
-msgstr "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho."
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
@@ -23996,8 +24000,8 @@ msgid "Load the plants"
 msgstr "Carregue as mudas"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
-msgid "At Spring Terraces, press E at each pot beside the truck."
-msgstr "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão."
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
@@ -24060,8 +24064,8 @@ msgid "Plant the garden"
 msgstr "Plante o jardim"
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
-msgid "Press E at each round bed in front of the old truck."
-msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "Aperte {interact} em cada canteiro redondo na frente do caminhão velho."
 
 #: data/planets/ochre/route.json:objectives[ochre_garden].lines
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
@@ -25142,6 +25146,60 @@ msgstr "Limpe até o último hexágono. Depois veja a maré subir."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Falta pouco. Quero ver como fica este mar sem nada dentro dele."
+
+#~ msgid "Distance rolled"
+#~ msgstr "Distância percorrida"
+
+#~ msgid "Roll 1 km."
+#~ msgstr "Role 1 km."
+
+#~ msgid "Marathon Treads"
+#~ msgstr "Esteiras de maratona"
+
+#~ msgid "Roll 10 km."
+#~ msgstr "Role 10 km."
+
+#~ msgid "Swift Treads"
+#~ msgstr "Esteiras velozes"
+
+#~ msgid "Tread Charm"
+#~ msgstr "Amuleto de esteira"
+
+#~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
+#~ msgstr "Nível 30 de Lumi. Um sininho de latão para as esteiras. Tilinta a cada solavanco."
+
+#~ msgid "Tread Speed"
+#~ msgstr "Velocidade das esteiras"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumi roda mais rápido."
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "Jatos sob as esteiras. Lumi flutua sobre os lagos."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Contrato concluído. Resgate na bancada."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Mais um contrato feito. As fichas estão esperando."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Contrato cumprido. O quadro acendeu verde."
+
+#~ msgid "At the depot's signal tower, press E."
+#~ msgstr "Na torre de sinal do depósito, aperte E."
+
+#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
+#~ msgstr "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho."
+
+#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
+#~ msgstr "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho."
+
+#~ msgid "At Spring Terraces, press E at each pot beside the truck."
+#~ msgstr "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão."
+
+#~ msgid "Press E at each round bed in front of the old truck."
+#~ msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
 
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "Bancada, aba Melhorias. Um pátio com jardim, aqui onde nada crescia."
