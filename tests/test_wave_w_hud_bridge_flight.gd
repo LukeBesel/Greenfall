@@ -6,15 +6,30 @@ class Yard extends Node:
 	var hud: CanvasLayer
 
 var _mouse: Input.MouseMode
+var _keep: Array
 
 
+## Opening the bridge banks this world into the profile (CradleMode.bank) and counts the visit: both
+## happen to a game of the test's own.
 func before_each() -> void:
 	_mouse = Input.mouse_mode
+	_keep = [CradleMode.profile, CradleMode.persist, GameState.flags, GameState.stats, RemoteProgress._acc, RemoteProgress._dirty]
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.flags = {}
+	GameState.stats = {}
+	RemoteProgress._acc = 0.0
 
 
 func after_each() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = _mouse
+	CradleMode.profile = _keep[0]
+	CradleMode.persist = _keep[1]
+	GameState.flags = _keep[2]
+	GameState.stats = _keep[3]
+	RemoteProgress._acc = _keep[4]
+	RemoteProgress._dirty = _keep[5]
 
 
 func test_the_ark_bridge_puts_the_hud_back_as_it_was() -> void:
