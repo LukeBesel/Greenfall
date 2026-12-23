@@ -377,6 +377,10 @@ const E_POINT_M: float = 1.0
 const SLED_POST_SIZE := Vector2(0.7, 0.7)
 const SLED_PARK_SIZE := Vector2(1.8, 1.8)
 const SCRUBBER_SIZE := Vector2(1.45, 1.6)  # YardSite's body for one Air Scrubber
+const FABRICATOR_SIZE := Vector2(4.4, 3.2)  # FabricatorModel's body
+const FABRICATOR_AT := Vector3(0, 0, -0.3)  # and its middle, from the anchor
+const LAMP_M: float = 1.2  # a yard lamp is only a post
+const HAND_PLATE_M: float = 1.3  # round the recycler's hand plate (1.1 m square): Lumi carries bales onto it
 
 
 ## A base's machines, the marked spots they are built on, their E points and the rocket's pad take
@@ -420,15 +424,27 @@ func _near_anchor(p: Vector3) -> bool:
 
 
 ## Machines of the home yard that can still be bought when Garden Mode is open, on spots nothing
-## marks: the next Air Scrubbers, the recycler, the generator and the Bot Fabricator. They went up
-## inside a statue that stood there.
+## marks: the next Air Scrubbers, the recycler with its hand plate, the generator, the Bot
+## Fabricator, the yard's lamps and, while the player plants by hand, the compost press. They went
+## up inside a statue that stood there.
 func _later_machine(orbit: SliceOrbit, sm: SiteManager, p: Vector3) -> bool:
-	for nm: String in ["generator", "fabricator"]:
-		if _flat_m(to_local(orbit.yard_point(nm)), p) < ANCHOR_M:
-			return true
-	var st: Stations = Stations.of(world)
-	if st and _flat_m(to_local(st.to_global(st.recycler_at)), p) < ANCHOR_M:
+	if _flat_m(to_local(orbit.yard_point("generator")), p) < ANCHOR_M:
 		return true
+	if not AutoGrow.on() and _flat_m(to_local(orbit.yard_point("composter")), p) < ANCHOR_M:
+		return true
+	for nm: String in YardSite.LAMP_ANCHORS:
+		if _flat_m(to_local(orbit.yard_point(nm)), p) < LAMP_M:
+			return true
+	var fab: Array = orbit.yard_slot("fabricator", Vector3.ZERO)
+	var fab_xf: Transform3D = (fab[0] as Node3D).global_transform * (fab[1] as Transform3D)
+	if _in_spot(fab_xf * Transform3D(Basis(), FABRICATOR_AT), FABRICATOR_SIZE, p):
+		return true
+	var st: Stations = Stations.of(world)
+	if st:
+		if _flat_m(to_local(st.to_global(st.recycler_at)), p) < ANCHOR_M:
+			return true
+		if _flat_m(to_local(st.to_global(st.recycler_at + Recycler.PAD_LOCAL)), p) < HAND_PLATE_M:
+			return true
 	var yard: SitePrefab = sm.prefab(0) if sm else null
 	var hub := world.get("hub") as Hub
 	if yard and hub:
