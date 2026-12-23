@@ -455,6 +455,56 @@ func skip_hex(def: Dictionary) -> void:
 		_wake(k)
 
 
+# --- Finished for the player (PuzzleHelp) ----------------------------------------------------------
+
+## From anywhere: a road's lamps are all known here, near or far. The switch at the depot is one press
+## and a film, so it stays the player's own.
+func can_skip_step(def: Dictionary) -> bool:
+	if not ready_ or not open():
+		return false
+	match str(def.get("trail")):
+		"haul":
+			return _haul.can_skip_drive(def)
+		"lamp", "road":
+			return not _dark_ones(def).is_empty()
+	return false
+
+
+## As many lamps as the step asks for, on from the base it starts at. The trash over a buried one stays.
+func skip_step(def: Dictionary) -> void:
+	if not can_skip_step(def):
+		return
+	if str(def.get("trail")) == "haul":
+		_haul.skip_drive(def)
+		return
+	for k: int in _dark_ones(def):
+		_wake(k)
+		if _is_met(def):
+			return
+
+
+func _is_met(def: Dictionary) -> bool:
+	return int(GameState.stats.get(def.get("key"), 0)) >= int(def.get("target", 1))
+
+
+## The dark lamps a step still asks about, in walking order from its base.
+func _dark_ones(def: Dictionary) -> Array[int]:
+	var out: Array[int] = []
+	if _is_met(def):
+		return out
+	var r: int = _road_of(def)
+	if r < 0:  # "light the first lamp": see next_lamp
+		if str(def.get("trail")) == "lamp" and not _lit.is_empty() and _lit[0] == 0:
+			out.append(0)
+		return out
+	for k: int in range(int(roads[r]["from"]), int(roads[r]["from"]) + int(roads[r]["n"])):
+		if _lit[k] == 0:
+			out.append(k)
+	if (roads[r]["ends"] as Vector2i).x != int(def.get("from", 0)):
+		out.reverse()
+	return out
+
+
 ## For the test player: whether E is wanted at the marker (tools/autoplay.gd).
 func trail_press(def: Dictionary) -> bool:
 	return str(def.get("trail")) == "switch" or (str(def.get("trail")) == "haul" and _haul.trail_press(def))

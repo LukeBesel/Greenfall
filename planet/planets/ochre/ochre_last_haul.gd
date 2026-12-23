@@ -29,6 +29,7 @@ const SNAG_EVERY: float = 210.0
 const SNAG_KINDS: Array[String] = ["stone", "gate", "stone", "crate"]
 const STOP_SHORT: float = 11.0                  # his nose is 6 m before his middle
 const USE_M: float = 3.4
+const CLEAR_M: float = 7.0                      # half his length, and a step
 const CAB := Vector3(-6.4, 0.0, -10.3)           # before OH-7's cab, in the truck stop's own frame (hubs.gd truck_stop)
 const OH7 := Vector3(-19.0, 0.0, -18.0)
 const OH7_YAW: float = -0.55
@@ -785,6 +786,43 @@ func trail_target(def: Dictionary) -> Variant:
 ## For the test player: whether E is wanted at the marker.
 func trail_press(def: Dictionary) -> bool:
 	return bool(_mark(def)[1])
+
+
+## For PuzzleHelp (by OchreLampLine). Only the drives: the call, the loading and the garden are a few
+## presses side by side, and the garden's film needs Lumi there.
+func can_skip_drive(def: Dictionary) -> bool:
+	return str(def.get("part")) == "drive" and open() and not _path.is_empty() and truck != null \
+		and _drive() < DRIVES.size() and DRIVES[_drive()] == str(def.get("key"))
+
+
+## OH-3 stands at the end of the drive, from wherever he and Lumi are: what lay on his road is out of
+## the way, a crate that fell is back on his bed, and the rocket goes ahead as it does past the middle.
+func skip_drive(def: Dictionary) -> void:
+	if not can_skip_drive(def):
+		return
+	var leg: int = _drive()
+	var goal: float = _stop_m[leg + 1]
+	for i: int in _snags.size():
+		if float(_snags[i]["m"]) > goal or (_state["done"] as Array).has(i):
+			continue
+		if _snag_nodes.has(i):
+			_clear_snag(i)
+		else:
+			(_state["done"] as Array).append(i)
+	if is_instance_valid(_fallen):
+		_drop(_fallen)
+		_fallen.queue_free()
+	_fallen = null
+	_state["off"] = -1.0
+	_speed = 0.0
+	if (_dir_at(goal) * line.land.terrain.R).distance_to(line.land.focus.global_position) < CLEAR_M:
+		goal -= STOP_SHORT + 2.0  # Lumi stands there: he halts before him, near enough to count (_count_drive)
+	_state["at"] = maxf(goal, float(_state["at"]))
+	truck.global_transform = _frame_at(float(_state["at"]))
+	_show_cargo()
+	_save()
+	_count_drive()
+	line.rocket_to(STOPS[leg + 1])
 
 
 ## Past the middle of a drive the rocket goes on to the base ahead.
