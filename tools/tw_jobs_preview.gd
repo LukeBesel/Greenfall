@@ -11,6 +11,7 @@ extends Node
 const FREE_M: float = 1.4
 
 var _fails: int = 0
+var _ended: bool = false  # a script error in a visit ends it early without a word
 var _world: Node
 
 
@@ -31,7 +32,9 @@ func _run() -> void:
 			continue
 		for step: Dictionary in HubPlan.chain("tidewell", site):
 			if step["do"] == "job":
+				_ended = false
 				await _visit(hp, site, step)
+				_say("%s: walked to the end" % step["id"], _ended)
 	print("[tw-jobs] %s" % ("PASS" if _fails == 0 else "%d FAILED" % _fails))
 	get_tree().quit(mini(_fails, 1))
 
@@ -83,7 +86,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		var up: Vector3 = pos.normalized()
 		var side: Vector3 = (pad - pos).slide(up).normalized()
 		lumi.global_position = pos + side * FREE_M + up * 0.3
-		(_world.get("cam") as SphereCam).reset_frame(side.rotated(up, PI * 0.5))  # both side by side in the picture
+		((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame(side.rotated(up, PI * 0.5))  # both side by side in the picture
 		await _seconds(0.8)
 		if turn < 4:
 			var use: Interactables = _world.get("interactables") as Interactables
@@ -104,6 +107,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		if HubPlan.job_count(site, job).x == done and now.get("dock", false) == at.get("dock", false):
 			_say("%s: E at %s did something" % [name_, str(at)], false)
 			return
+	_ended = true
 	print("[tw-jobs]   %s: %.0f m from spot to spot" % [name_, walk])
 	if turns < 60:
 		return
