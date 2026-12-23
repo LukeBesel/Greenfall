@@ -189,6 +189,7 @@ func scan_step(budget_us: int) -> bool:
 					var gy: float = _ground_under(bb)
 					if perch_sized(bb, gy):
 						perches.append(ixf * top_point(mm.mesh, mmi))
+						_tall.append(bb)
 					if prop_sized(bb, gy):
 						_stamp_bb(bb)
 						_n += 1
@@ -201,6 +202,7 @@ func scan_step(budget_us: int) -> bool:
 				var gy2: float = _ground_under(bb2)
 				if perch_sized(bb2, gy2):
 					perches.append(mxf * top_point(mi.mesh, mi))
+					_tall.append(bb2)
 				if prop_sized(bb2, gy2):
 					_stamp_bb(bb2)
 					_n += 1
@@ -208,7 +210,35 @@ func scan_step(budget_us: int) -> bool:
 		for c: Node in node.get_children():
 			_stack.append(c)
 	_skip = []
+	_drop_covered()
 	return true
+
+
+## A lamp is several meshes: the top of its pole is inside the lantern. A perch with another
+## slim thing over it is not one (a sparrow slept out of sight in the lamp's cap).
+var _tall: Array[AABB] = []
+
+
+func _drop_covered() -> void:
+	var by_cell: Dictionary = {}
+	for b: AABB in _tall:
+		for x: int in range(floori(b.position.x), floori(b.end.x) + 1):
+			for z: int in range(floori(b.position.z), floori(b.end.z) + 1):
+				var k := Vector2i(x, z)
+				if not by_cell.has(k):
+					by_cell[k] = []
+				(by_cell[k] as Array).append(b)
+	var keep := PackedVector3Array()
+	for p: Vector3 in perches:
+		var free: bool = true
+		for b: AABB in by_cell.get(Vector2i(floori(p.x), floori(p.z)), []):
+			if b.end.y > p.y + 0.06 and b.position.y < p.y + 0.4 and p.x >= b.position.x and p.x <= b.end.x and p.z >= b.position.z and p.z <= b.end.z:
+				free = false
+				break
+		if free:
+			keep.append(p)
+	perches = keep
+	_tall = []
 
 
 ## The ground under a box, asked only for one that could be a prop or a perch at all.

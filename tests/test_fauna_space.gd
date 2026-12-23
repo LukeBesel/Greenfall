@@ -152,6 +152,14 @@ func test_props_and_trees_far_from_the_hub() -> void:
 	assert_false(s.blocked(Vector3(0, 0, 0), 0.2), "ferns are walked through")
 
 
+func test_no_perch_inside_a_lamp() -> void:
+	var s := FaunaSpace.new()
+	s.perches = PackedVector3Array([Vector3(0, 4.6, 0), Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)])
+	s._tall = [AABB(Vector3(-0.1, 0, -0.1), Vector3(0.2, 4.6, 0.2)), AABB(Vector3(-0.3, 4.4, -0.3), Vector3(0.6, 0.8, 0.6))]
+	s._drop_covered()
+	assert_eq(s.perches, PackedVector3Array([Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)]), "the pole's top is inside the lantern")
+
+
 func test_songbird_perches() -> void:
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(-0.8, 0.1, -0.2), Vector3(1.6, 5.4, 0.4))), "a lamp post")
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(0, 9.0, 0), Vector3(3.0, 0.6, 0.5))), "a roof crown")

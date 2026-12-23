@@ -27,10 +27,13 @@ static func run(fa: Fauna) -> void:
 	var list: PackedStringArray = DevHooks.get_s("fauna-tour-list", "cat,pigeon,sparrow,rat,rabbit,deer,fox,bee,songbird,fish,duck,frog,heron").split(",", false)
 	var times: PackedStringArray = DevHooks.get_s("fauna-tour-times", "0.5,0.735").split(",", false)
 	var burst: int = int(DevHooks.get_f("fauna-tour-burst", 0.0))
+	GameState.flags["core_beats"] = range(0, 101)  # no story film over the pictures
+	tree.root.disable_3d = true  # nothing to look at while they settle: the animals live on, much faster
 	await DevHooks.wait_wall(DevHooks.get_f("fauna-tour-start", 20.0))
 	fa._hide_hud()
 	var world: Node = fa.world
 	var patch: Patch = world.get("patch")
+	var home: Vector3 = patch.global_position
 	var cam: SphereCam = _find_cam(tree.root)
 	if cam == null:
 		print("[tour] no SphereCam: the tour needs the globe (--orbit)")
@@ -54,7 +57,12 @@ static func run(fa: Fauna) -> void:
 			var sid: String = item.get_slice(":", 0)
 			var pose: String = item.get_slice(":", 1) if ":" in item else ""
 			var doing: bool = pose in ["asleep", "drink", "play", "young", "glide", "tuck"]
+			tree.root.disable_3d = true
+			if patch.global_position.distance_to(home) > 20.0:  # the last stop led away from the spot
+				patch.place_on_sphere(home, patch.global_basis.z)
+				await _frames(tree, 60)
 			var a: Fauna.Animal = await _doing(fa, tree, sid, pose) if doing else _nearest(fa, sid)
+			tree.root.disable_3d = false
 			var tag: String = "%s_%s_%d" % [sid, pose if pose != "" else "free", ti]
 			if a == null and not doing:
 				a = _conjure(fa, sid)
@@ -124,9 +132,15 @@ static func run(fa: Fauna) -> void:
 	tree.quit()
 
 
-## An animal of the species that is doing it now, by itself; waits up to 25 s of game time.
+## An animal of the species that is doing it now, by itself; waits up to 40 s of game time.
 static func _doing(fa: Fauna, tree: SceneTree, sid: String, pose: String) -> Fauna.Animal:
-	var until: float = fa.age + 25.0
+	var until: float = fa.age + 40.0
+	if _nearest(fa, sid) == null:
+		var c: Fauna.Animal = _conjure(fa, sid)
+		if c == null:
+			return null
+		c.hold = false
+		print("[tour] %s: none had come; one put down" % sid)
 	while fa.age < until:
 		for a: Fauna.Animal in fa.animals:
 			if a.sp != sid or a.state == Fauna.St.LEAVE or a.pos.distance_to(fa._lumi_pos) > 60.0:
