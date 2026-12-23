@@ -59,6 +59,7 @@ float fracture(vec2 p, float w) {
 }
 
 uniform bool site_local = false;
+uniform float site_r = 1000.0;  // site_local: the camp's own snow ends about here (metres from its middle)
 varying vec3 patch_pos;
 varying vec3 patch_normal;
 void vertex() {
@@ -73,6 +74,15 @@ void fragment() {
 	vec2 p = site_local ? patch_pos.xz : wpos.xz;
 	if (hole.z > 0.0 && length(p - hole.xy) < hole.z) {
 		discard;
+	}
+	if (site_local) {
+		// The camp's snow ends in tongues and thin patches, not on a drawn circle.
+		// Only where it is thin already, so no edge stands up from the ground.
+		float out_r = length(p) / site_r;
+		float ragged = smoothstep(0.3, 0.7, fbm(p * 0.21 + 31.0)) + (vnoise(p * 1.9) - 0.5) * 0.35;
+		if (out_r > 0.84 && patch_pos.y < 0.02 + 0.2 * ragged * smoothstep(0.84, 0.97, out_r)) {
+			discard;
+		}
 	}
 	vec3 n = normalize(wnrm);
 	float slope = 1.0 - clamp(site_local ? patch_normal.y : n.y, 0.0, 1.0);
@@ -131,9 +141,15 @@ void fragment() {
 	// --- Crevasse light: cold blue from deep inside (stronger at night) -------------------
 	vec3 em = crev_col * smoothstep(0.35, 1.0, crev) * (0.16 + 0.5 * night) * (1.0 - restore * 0.3);
 	// Frost glints near the camera.
-	vec2 cell = floor(p * 8.0);
-	float g = h21(cell);
-	em += vec3(0.9, 0.95, 1.0) * step(0.997, g) * snow_amt * (1.0 - smoothstep(8.0, 40.0, dist)) * 0.8;
+	// A glint is one crystal a centimetre across, never its whole grid cell (that lay as white paper squares).
+	vec2 gp = p * 8.0;
+	vec2 cell = floor(gp);
+	float g = step(0.985, h21(cell));
+	vec2 gc = 0.25 + 0.5 * vec2(h21(cell + 3.7), h21(cell + 9.1));
+	float gpx = max(fwidth(gp.x), fwidth(gp.y));
+	float gr = 0.05 + gpx * 0.7;
+	float glint = g * (1.0 - smoothstep(gr * 0.35, gr, length(fract(gp) - gc))) * min(1.0, 0.0036 / (gr * gr) + 0.12);
+	em += vec3(0.9, 0.95, 1.0) * glint * snow_amt * (1.0 - smoothstep(6.0, 22.0, dist)) * 0.5;
 	vec3 tn = texture(snow_nrm, p * 0.11).rgb * 2.0 - 1.0;
 	float nk = (site_local ? 0.12 + snow_amt * 0.48 : snow_amt * 0.6) * (1.0 - smoothstep(40.0, 200.0, dist));
 	vec3 ripple = vec3(tn.x, 0.0, -tn.y);
@@ -153,9 +169,12 @@ void fragment() {
 	if (site_local) {
 		// Tilted sheets catch a dusting of windblown frost, not a solid
 		// band of saturated blue. Reuse the existing snow grain.
-		float dust = (1.0 - snow_amt) * (0.18 + 0.26 * n3) * (1.0 - crev);
-		alb = mix(alb, snow, dust) * mix(0.56, 0.86, snow_amt);
-		rough = max(rough, 0.33 + 0.17 * n3);
+		float dust = (1.0 - snow_amt) * (0.3 + 0.3 * n3) * (1.0 - crev);
+		alb = mix(alb, snow, dust) * mix(0.72, 0.95, snow_amt);
+		// Trodden snow, not varnish: the planet's light burned a white patch into it at night and the
+		// drifts shone like plastic by day (nothing tells a base "night" in play, so it holds always).
+		rough = max(rough, 0.62 + 0.12 * n3);
+		spec *= 0.45;
 	}
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);

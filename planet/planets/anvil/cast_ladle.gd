@@ -307,7 +307,7 @@ func tick(delta: float) -> void:
 	_idle = 0
 	_rest_s = 0.0
 	_run(delta, seat.call("axis"), bool(seat.call("held", "interact")))
-	seat.call("set_keys", _keys())
+	seat.call("set_keys", _keys() + [["drop", tr("Step off")]])
 	seat.call("say", _line())
 	var goal: Vector3 = _eye_goal()
 	_eye.position = _eye.position.lerp(goal, 1.0 - exp(-3.0 * delta))

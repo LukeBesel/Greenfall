@@ -138,7 +138,7 @@ func tick(delta: float) -> void:
 	_idle = 0
 	_rest_s = 0.0
 	_run(delta, (seat.call("axis") as Vector2).y, true)
-	seat.call("set_keys", _keys())
+	seat.call("set_keys", _keys() + [["drop", tr("Step off")]])
 	seat.call("say", _line())
 
 

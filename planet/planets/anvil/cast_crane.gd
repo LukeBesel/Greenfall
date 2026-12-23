@@ -356,7 +356,7 @@ func tick(delta: float) -> void:
 	var ax: Vector2 = seat.call("axis")
 	var down: bool = bool(seat.call("held", "interact"))
 	_run(delta, _steer(ax), down)
-	seat.call("set_keys", _keys())
+	seat.call("set_keys", _keys() + [["drop", tr("Step off")]])
 	seat.call("say", _line())
 	_look()
 

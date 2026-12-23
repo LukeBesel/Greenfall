@@ -200,7 +200,7 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 	if route == Route.SELL and (_stop >= 0 or _block < 0):
 		var sale: Variant = _sale_here(world, p)
 		if sale is Vector3 or not p.carried.is_empty() or p.prompt == "pick_up" or _stop < 0:
-			var tip := tr("Sell bales at the scale for cubes.") if sale is Vector3 else tr("Sell full bales to pay for the Orbital drive.")
+			var tip := tr("Carry bales to the scale by the bin for cubes.") if sale is Vector3 else tr("Burn full bales to pay for the Orbital drive.")
 			if sale is Vector3:
 				out["_survey_point"] = sale
 			out["desc"] = tip
@@ -216,7 +216,7 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 		out["_survey_stop"] = name
 		out["_survey_point"] = pad
 		if route != Route.RESTORE:
-			var hint := tr("Fly to %s for scrap to sell.") % name if route == Route.SELL \
+			var hint := tr("Fly to %s for more trash to burn.") % name if route == Route.SELL \
 				else tr("Next stop, %s. Pick it at the rocket.") % name
 			if route == Route.PARTS:
 				hint += " " + tr("Clean new hexes for Parts.")

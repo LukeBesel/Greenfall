@@ -195,7 +195,7 @@ func test_last_mk_v_part_routes_from_the_outer_ring_to_a_working_yard() -> void:
 	assert_eq(_ob.step_price(flight), cost)
 	assert_eq(flight.get("_survey_stop"), _site.site_name(1))
 	assert_string_contains(flight.desc, _site.site_name(1))
-	assert_false(flight.desc.contains(tr("Fly to %s for scrap to sell.") % _site.site_name(1)))
+	assert_false(flight.desc.contains(tr("Fly to %s for more trash to burn.") % _site.site_name(1)))
 	assert_eq(_ob.guide_target(), _site.rocket_spot.global_position)
 	_world.interactables = autofree(Interactables.new())
 	_site.hop = autofree(HubHop.new())

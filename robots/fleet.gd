@@ -162,7 +162,7 @@ func build_block_reason(type_id: String) -> String:
 			return tr("No room for more robots.")
 		return tr("Crew full (%d/%d): upgrade the base") % [n, cap]
 	if not GameState.can_afford("parts", build_parts(type_id)):  # [ui2] builds cost Parts + cubes
-		return tr("Not enough parts")
+		return tr("Not enough Parts")
 	if not GameState.can_afford("cubes", build_cost(type_id)):
 		return tr("Not enough %s") % Currencies.local_unit()  # [planets-money] the planet's money
 	return ""
@@ -249,7 +249,7 @@ func tier_requirements(type_id: String) -> Dictionary:
 	var ok: bool = GameState.can_afford("cubes", cost) and GameState.can_afford("parts", parts)
 	var reason: String = ""
 	if not GameState.can_afford("parts", parts):
-		reason = tr("Not enough parts")
+		reason = tr("Not enough Parts")
 	elif not GameState.can_afford("cubes", cost):
 		reason = tr("Not enough %s") % Currencies.local_unit()  # [planets-money]
 	return {"maxed": false, "cost": cost, "parts": parts, "core_rarity": 0, "ok": ok, "reason": reason, "next": nt}

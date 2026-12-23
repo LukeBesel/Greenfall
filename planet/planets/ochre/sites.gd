@@ -109,7 +109,7 @@ static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: i
 			m.set_shader_parameter("ground_tint", Vector3(1.0, 0.8, 0.7))
 		"mirrors":
 			m.set_shader_parameter("salt_floor", 0.8)
-			m.set_shader_parameter("c_salt", Vector3(0.66, 0.6, 0.5))
+			m.set_shader_parameter("c_salt", Vector3(0.42, 0.37, 0.295))
 		"slag":
 			m.set_shader_parameter("slag_amt", lerpf(0.95, 0.55, restore) if stage <= 3 else 0.5)
 		"glass":
@@ -118,7 +118,7 @@ static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: i
 			m.set_shader_parameter("glass_amt", lerpf(0.8, 0.42, clampf(restore * 1.6, 0.0, 1.0)))
 			m.set_shader_parameter("crop_amt", 0.0)
 			m.set_shader_parameter("salt_floor", clampf(restore * 1.6, 0.0, 1.0))
-			m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62).lerp(Vector3(0.86, 0.74, 0.58), clampf(restore * 1.6, 0.0, 1.0)))
+			m.set_shader_parameter("c_salt", Vector3(0.42, 0.385, 0.33).lerp(Vector3(0.48, 0.4, 0.31), clampf(restore * 1.6, 0.0, 1.0)))
 			m.set_shader_parameter("ground_tint", Vector3(1.0, 1.0, 1.0).lerp(Vector3(1.06, 1.0, 0.92), restore))
 		"truck":
 			m.set_shader_parameter("ground_tint", Vector3(0.9, 0.86, 0.82))
@@ -150,8 +150,9 @@ static func terrain_mat(restore: float, stage: int) -> ShaderMaterial:
 		m.set_shader_parameter(u, Vector3(c.r, c.g, c.b))
 	m.set_shader_parameter("restore", restore)
 	m.set_shader_parameter("stage", float(stage))
-	# Salt crust reads as crust, not a white glare (it was overbright under the closest suns).
-	m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62))
+	# Salt crust reads as crust, not a white glare (it was overbright under the closest suns; at 0.74 it
+	# still came out pure white on a graphics card, its cracks and texture gone).
+	m.set_shader_parameter("c_salt", Vector3(0.42, 0.375, 0.305))
 	m.set_shader_parameter("pan_amt", 0.0)
 	return m
 
@@ -271,8 +272,8 @@ static func mat(key: String) -> Material:
 			gk.uv1_triplanar = true
 			gk.uv1_scale = Vector3.ONE * 0.12
 			gk.metallic = 0.35
-			gk.roughness = 0.07
-			gk.metallic_specular = 0.9
+			gk.roughness = 0.18  # (0.07 threw both suns back as one white blaze)
+			gk.metallic_specular = 0.5
 			gk.emission_enabled = true
 			gk.emission = Color(0.1, 0.3, 0.26)
 			gk.emission_energy_multiplier = 0.2
@@ -283,6 +284,8 @@ static func mat(key: String) -> Material:
 			var oa: Color = _pal("oasis", Color(0.1, 0.55, 0.54))
 			wm.set_shader_parameter("oasis_deep", Vector3(oa.r, oa.g, oa.b) * 0.45)
 			wm.set_shader_parameter("oasis_shallow", Vector3(oa.r, oa.g, oa.b) * 1.3 + Vector3(0.1, 0.1, 0.1))
+			wm.set_shader_parameter("sludge", Vector3(0.2, 0.15, 0.09))
+			wm.set_shader_parameter("salt", Vector3(0.46, 0.42, 0.34))  # as the salt floor: paler came out pure white
 			m = wm
 		_:
 			m = StandardMaterial3D.new()
@@ -332,6 +335,7 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	_g_rings = rings
 	_g_spokes = spokes
 	_g_radius = radius
+	tmat.set_shader_parameter("rim_m", radius)
 	for j: int in spokes + 1:
 		var a: float = TAU * float(j % spokes) / spokes
 		var bank := smoothstep(0.10, 0.24, _path_angle(a)) if in_mine > 0.5 else 1.0
@@ -345,6 +349,7 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 			p.y = GROUND_LIFT_M + bank * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
+			st.set_uv2(Vector2(radius * f, 0.0))
 			st.add_vertex(p)
 			_gv.append(p)
 	for j: int in spokes:
@@ -1090,6 +1095,7 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 	pond.mesh = disc
 	pond.position = Vector3(0, -steps * step_h + 0.15, 0)
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
+	wm.set_shader_parameter("pond_r", disc.top_radius)
 	wm.set_shader_parameter("clean", clampf(restore * 2.5, 0.0, 1.0) if stage >= 2 else 0.0)
 	pond.material_override = wm
 	site.add_child(pond)
@@ -1170,6 +1176,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	pond.mesh = disc
 	pond.position = Vector3(0, 0.05, 0)
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
+	wm.set_shader_parameter("pond_r", disc.top_radius)
 	wm.set_shader_parameter("clean", clampf(restore * 2.0, 0.0, 1.0) if stage >= 2 else 0.05)
 	pond.material_override = wm
 	if variant == "glass":  # Sun-Glass Flats: the pan is one sheet of fused glass, not water (OchreHubs.glass_works)
