@@ -52,7 +52,7 @@ msgstr ""
 msgid "Needs %s Lv %d"
 msgstr ""
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:730
+#: autoload/Economy.gd:282 ui/list_detail.gd:735
 msgid "Needs research: %s"
 msgstr ""
 
@@ -3026,8 +3026,8 @@ msgstr ""
 msgid "Build a %s at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:413
-#: ui/extras_panel.gd:440 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
+#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr ""
 
@@ -3316,7 +3316,7 @@ msgstr ""
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1537 ui/event_hud.gd:217 ui/event_hud.gd:380
+#: player/patch.gd:1537 ui/event_hud.gd:218 ui/event_hud.gd:381
 msgid "STREAK"
 msgstr ""
 
@@ -3744,7 +3744,7 @@ msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1094
+#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1099
 #: ui/rockets_panel.gd:157 ui/stations_panel.gd:139 ui/tunes_picker.gd:219
 msgid "Next"
 msgstr ""
@@ -5215,7 +5215,7 @@ msgstr ""
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4280 ui/list_detail.gd:1175 ui/objective_card.gd:554
+#: story/objectives.gd:4280 ui/list_detail.gd:1180 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
@@ -5711,7 +5711,7 @@ msgid "Unlocks after %d requests"
 msgstr ""
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:510 ui/glim_panel.gd:802
-#: ui/holo_frame.gd:145 ui/list_detail.gd:968 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:973 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr ""
@@ -7160,7 +7160,7 @@ msgstr ""
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1017
+#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1022
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr ""
 
@@ -7352,7 +7352,7 @@ msgstr ""
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1095 ui/objective_card.gd:564
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1100 ui/objective_card.gd:564
 #: ui/objective_card.gd:594 ui/objective_card.gd:600
 msgid "Cost"
 msgstr ""
@@ -7694,7 +7694,7 @@ msgid "Take  (%d picks)"
 msgstr ""
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1082 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1087 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr ""
 
@@ -7835,8 +7835,8 @@ msgstr ""
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:961
-#: ui/list_detail.gd:1092
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:966
+#: ui/list_detail.gd:1097
 msgid "Level"
 msgstr ""
 
@@ -7867,7 +7867,7 @@ msgid "Off"
 msgstr ""
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1093 ui/list_detail.gd:1118
+#: ui/crew_board.gd:63 ui/list_detail.gd:1098 ui/list_detail.gd:1123
 msgid "Now"
 msgstr ""
 
@@ -8729,27 +8729,27 @@ msgstr ""
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr ""
 
-#: ui/event_hud.gd:334
+#: ui/event_hud.gd:335
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:334
+#: ui/event_hud.gd:335
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:351
+#: ui/event_hud.gd:352
 msgid "Rain  ·  %s× growth"
 msgstr ""
 
-#: ui/event_hud.gd:351
+#: ui/event_hud.gd:352
 msgid "Every plant is drinking"
 msgstr ""
 
-#: ui/event_hud.gd:380
+#: ui/event_hud.gd:381
 msgid "BALE"
 msgstr ""
 
-#: ui/event_hud.gd:380
+#: ui/event_hud.gd:381
 msgid "NEXT"
 msgstr ""
 
@@ -8881,7 +8881,7 @@ msgstr ""
 msgid "PHOTO MODE"
 msgstr ""
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:525
+#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
 msgid "No picture yet"
 msgstr ""
 
@@ -8897,51 +8897,51 @@ msgstr ""
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr ""
 
-#: ui/extras_panel.gd:378
+#: ui/extras_panel.gd:379
 msgid "not yet"
 msgstr ""
 
-#: ui/extras_panel.gd:390
+#: ui/extras_panel.gd:391
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr ""
 
-#: ui/extras_panel.gd:407
+#: ui/extras_panel.gd:408
 msgid "RETIRE A ROBOT"
 msgstr ""
 
-#: ui/extras_panel.gd:409 ui/extras_panel.gd:437
+#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr ""
 
-#: ui/extras_panel.gd:412 ui/extras_panel.gd:440
+#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
 msgid "No robots at this base."
 msgstr ""
 
-#: ui/extras_panel.gd:432
+#: ui/extras_panel.gd:433
 msgid "The garden is waiting for its first caretaker"
 msgstr ""
 
-#: ui/extras_panel.gd:436
+#: ui/extras_panel.gd:437
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr ""
 
-#: ui/extras_panel.gd:438
+#: ui/extras_panel.gd:439
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr ""
 
-#: ui/extras_panel.gd:452
+#: ui/extras_panel.gd:453
 msgid "CARETAKERS  ·  %d"
 msgstr ""
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:454
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr ""
 
-#: ui/extras_panel.gd:472
+#: ui/extras_panel.gd:473
 msgid "Press again to retire (+%d Parts)"
 msgstr ""
 
-#: ui/extras_panel.gd:472
+#: ui/extras_panel.gd:473
 msgid "Retire  (+%d Parts)"
 msgstr ""
 
@@ -9738,31 +9738,31 @@ msgstr ""
 msgid "FREE"
 msgstr ""
 
-#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
+#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
 msgid "To unlock: %s"
 msgstr ""
 
-#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
+#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
 msgid "Locked. Keep playing to unlock it."
 msgstr ""
 
-#: ui/list_detail.gd:1020
+#: ui/list_detail.gd:1025
 msgid "REQUIRES   %s"
 msgstr ""
 
-#: ui/list_detail.gd:1031 ui/list_detail.gd:1034
+#: ui/list_detail.gd:1036 ui/list_detail.gd:1039
 msgid "You can buy this now."
 msgstr ""
 
-#: ui/list_detail.gd:1134
+#: ui/list_detail.gd:1139
 msgid "After buying"
 msgstr ""
 
-#: ui/list_detail.gd:1175
+#: ui/list_detail.gd:1180
 msgid "Pick up trash to earn more."
 msgstr ""
 
-#: ui/list_detail.gd:1178
+#: ui/list_detail.gd:1183
 msgid "You still need %s. %s"
 msgstr ""
 
