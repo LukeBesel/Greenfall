@@ -32,7 +32,6 @@ const FAR_NAMES := ["SaloonsFar", "HatchesFar", "VansFar", "WheelsFar", "BrakesF
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
 var _views: Dictionary = {}     # MultiMesh -> the node that draws it
-var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model (Low only)
 var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model
 var _far_views: Array[MultiMeshInstance3D] = []  # the lighter bodies: their shadows follow the preset
 var _is_far := PackedByteArray()  # car -> 1 while it is drawn from the lighter model
