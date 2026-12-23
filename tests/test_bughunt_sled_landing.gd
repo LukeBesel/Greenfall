@@ -386,3 +386,16 @@ func test_a_crate_in_the_snow_is_not_landed_on() -> void:
 	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
 	assert_almost_eq(_over_drift(_call.landing().origin), 0.0, 0.15, "on the snow beside it, not on it and not under the drift")
 	assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)
+
+
+func test_a_sled_whose_nose_touches_a_fence_stays_where_he_left_it() -> void:
+	_on_foot(_terrain.height)
+	_block(Vector3(0, 1, -0.95), Vector3(3, 2, 0.2))
+	await wait_physics_frames(2)
+	_world.patch.global_position = _fr * Vector3(2, 0, 0)
+	for planet: String in ["verdance", "tidewell"]:
+		PlanetCfg.use_planet(planet)
+		_sled.global_transform = _fr
+		for i: int in 3:
+			_sled._process(0.6)
+		assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, planet)

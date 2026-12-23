@@ -180,6 +180,11 @@ func _unbury() -> void:
 		var co: Object = hit.get("collider")
 		if co is Node and (co as Node).is_in_group("ground"):
 			continue
+		# Only its nose or tail touches something (a fence, a wall): it stays where he left it. The look for
+		# a spot is half as long as the sled, so it hopped on towards him, again and again.
+		var up_m: float = (global_position - t.terrain.ground(u)).dot(u) + (0.2 if TargetReach.rolling() else 0.0)
+		if t.why_ground(u) != "building" and not t._solid(u, null, up_m):
+			break
 		var to: Vector3 = _dug_out(t, u)
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
 		return
