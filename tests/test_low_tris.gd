@@ -147,13 +147,13 @@ func test_street_furniture_squares_are_smaller_on_low_only() -> void:
 	assert_eq(street._builder(Vector2(10, 10)), street._builder(Vector2(40, 30)))
 
 
-func test_near_junk_is_not_touched() -> void:
+func test_the_other_presets_keep_their_junk() -> void:
 	assert_eq(JunkLod.FAR_TRIS, [80, 120, 180, 240] as Array[int])
-	assert_eq(JunkLod.NEAR_RADIUS, [26.0, 32.0, 32.0, 44.0] as Array[float])
+	assert_eq(JunkLod.NEAR_RADIUS.slice(1), [32.0, 32.0, 44.0] as Array[float])
 	assert_eq(JunkLod.FAR_OFF_M.slice(1), [0.0, 0.0, 0.0] as Array[float], "Medium, High and Ultra keep their far shapes")
 
 
-## Junk past 26 m was 680,000 of the 2.5 million triangles of a frame in the start yard on Low.
+## Far junk was 680,000 of the 2.5 million triangles of a frame in the start yard on Low.
 func test_far_junk_is_lighter_on_low_and_keeps_its_size() -> void:
 	var looks: PackedStringArray = ["trashbag#2", "trashbag#3", "trashbag#4", "can_rusted#1", "dirty_football#0", "bleach_bottle#1"]
 	for look: String in looks:

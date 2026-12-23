@@ -56,3 +56,16 @@ func _hold_back(names: Array) -> void:
 	for name_: String in names:
 		LowSaves.held[name_] = true
 	LowSaves.apply(get_viewport())
+	for view: Node in (get_parent() as LowDetail).world.find_children("*", "SphereJunkView", true, false):
+		_near_ring(view as SphereJunkView, JunkLod.near_low(LowSaves.held.has("ring")))
+
+
+## The junk is sorted anew for a ring this wide. A cell keeps its full shapes a little past the edge; so
+## that this does not hide the change, the ring is first drawn in by that much.
+func _near_ring(view: SphereJunkView, wide: float) -> void:
+	if is_equal_approx(view.near_radius, wide):
+		return
+	for r: float in [wide - JunkLod.HYSTERESIS, wide]:
+		view.near_radius = r
+		view._last_cam = Vector3.INF
+		view.update_bands(get_viewport().get_camera_3d().global_position)

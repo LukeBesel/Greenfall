@@ -1300,3 +1300,4 @@ from the code until that has run on such a laptop; a saving that shows nothing t
 |---|---|---|---|
 | aniso | textures seen at a slant are read 2 times at most, not 4 | ground and roads a little softer far ahead | 0.5 to 2 ms |
 | ground | texture sides worth under 2%, clean earth and grass under a full cover of dirt, paving where none shows: about 28 reads a pixel in a dirty yard become about 13 | nothing to be seen, by the sums | 0.5 to 2 ms |
+| ring | junk is drawn in full to 20 m, not 26: about 1,100 of 2,700 pieces round a busy yard drop from about 220 triangles to 45 | pieces 20 to 26 m off are coarser, the big ones there lose their shadow | 1 to 3 ms |

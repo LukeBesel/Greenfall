@@ -121,3 +121,23 @@ func test_the_sides_left_out_of_the_ground_were_worth_next_to_nothing() -> void:
 	assert_lt(most, 0.05)
 	assert_lt(step, 0.02, "no side jumps")
 	assert_gt(left_out, 700, "about one side in three is not read")
+
+
+## Junk between 20 and 26 m is drawn with its far shape on Low. Hysteresis stays: what is near stays near
+## a few metres longer.
+func test_the_ring_of_full_junk_is_smaller_on_low_only() -> void:
+	assert_eq(JunkLod.NEAR_RADIUS.slice(1), [32.0, 32.0, 44.0] as Array[float])
+	assert_eq(JunkLod.NEAR_RADIUS[0], 20.0)
+	assert_gt(JunkLod.NEAR_RADIUS[0], JunkLod.HEAVY_RADIUS[0], "the ring of the heavy models lies inside")
+	var grid := SphereGrid.for_hex_size(5, 10.0)
+	var field := SphereField.new(grid, SphereTerrain.new(grid, 4471), SphereCells.new(grid.cell_count()), 4471)
+	var cell: int = grid.cell_at(Vector3(0.3, 0.8, 0.2).normalized())
+	var at: Vector3 = field.hex_center(cell)
+	for q: int in [Settings.Quality.LOW, Settings.Quality.MEDIUM]:
+		Settings.quality = q
+		var view := SphereJunkView.new()
+		add_child_autofree(view)
+		view.setup(field)
+		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 0), 0 if q == Settings.Quality.LOW else 1, "23 m off, preset %d" % q)
+		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 1), 1, "it was near: it stays so")
+		assert_ne(view._band_for(cell, at + at.normalized() * 18.0, 0), 0, "18 m off")

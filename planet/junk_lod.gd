@@ -10,11 +10,12 @@ extends RefCounted
 ## instances would still be vertex-shaded and counted as primitives).
 
 const HIDDEN := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3(0, -50, 0))
-const NEAR_RADIUS: Array[float] = [26.0, 32.0, 32.0, 44.0]  # by quality preset, metres to hex centre
+## By quality preset, metres to hex centre.
+static var NEAR_RADIUS: Array[float] = [near_low(), 32.0, 32.0, 44.0]
 const FAR_TRIS: Array[int] = [80, 120, 180, 240]
 ## On Low a far mesh is reduced further, while the engine's own measure of how far its shape strays
-## (surface_get_lod_size, metres) stays under this, and never under LEAST_TRIS. At 26 m, where the far
-## band begins, 4 cm are one pixel of Low's picture on a 1080p screen; most of it lies 40 to 80 m away.
+## (surface_get_lod_size, metres) stays under this, and never under LEAST_TRIS. At 20 m, where the far
+## band begins, 3 cm are one pixel of Low's picture on a 1080p screen; most of it lies 40 to 80 m away.
 const FAR_OFF_M: Array[float] = [0.16, 0.0, 0.0, 0.0]
 const LEAST_TRIS: int = 16
 ## Models whose near mesh stays heavy (importer LODs stall: the 10k-triangle plastic crate)
@@ -42,6 +43,13 @@ var _heavy := PackedByteArray()  # group -> 1 heavy model
 var _t: float = 0.0
 var _forced: bool = false
 var _last_cam := Vector3(INF, INF, INF)
+
+
+## Low's near ring (LowSaves "ring"). A piece past it is drawn with about a quarter of the triangles; at
+## 26 m the ring held two thirds more pieces. Asks the command line itself: this is needed before
+## DevHooks has read it.
+static func near_low(full: bool = false) -> float:
+	return 26.0 if full or OS.get_cmdline_user_args().has("--no-low-ring") else 20.0
 
 
 func _init(p_field: HexField, quality: int) -> void:
