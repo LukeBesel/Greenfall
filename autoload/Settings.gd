@@ -1058,6 +1058,35 @@ func apply_display() -> void:
 	if is_full != fullscreen:
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	_fit_window()
+
+
+## The game opens a window of its own size also where a screen has less room than that and a title bar
+## (1366x768 with the taskbar, any low resolution): the lowest rows of the picture, with the tools and
+## the keys, lay under the taskbar.
+func _fit_window() -> void:
+	if OS.get_name() != "Windows" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var inner := Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size())
+	var outer := Rect2i(DisplayServer.window_get_position_with_decorations(), DisplayServer.window_get_size_with_decorations())
+	var to := fitted_window(inner, outer, DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen()))
+	if to != inner:
+		DisplayServer.window_set_size(to.size)
+		DisplayServer.window_set_position(to.position)
+
+
+## Where the picture of a window goes: `inner` is the picture now, `outer` the same with title bar and
+## edges, `free` the screen without the taskbar. Larger than the project's own size it was made so by
+## the player or a tool (--resolution), and stays.
+static func fitted_window(inner: Rect2i, outer: Rect2i, free: Rect2i) -> Rect2i:
+	var own := Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")), int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	if not free.has_area() or inner.size.x > own.x or inner.size.y > own.y:
+		return inner
+	if outer.size.x <= free.size.x and outer.size.y <= free.size.y:
+		return inner
+	var frame: Vector2i = outer.size - inner.size
+	var size: Vector2i = inner.size.min(free.size - frame)
+	return Rect2i(free.position + (free.size - size - frame) / 2 + inner.position - outer.position, size)
 
 
 ## Re-applies the quality preset to every WorldEnvironment and shadowed sun under `root`
