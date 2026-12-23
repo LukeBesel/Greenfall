@@ -21607,6 +21607,47 @@ msgstr "Limpia el 30% de Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "Aún no hay trineo flotante. Compra uno en el banco de trabajo."
+
+msgid "You are riding it."
+msgstr "Ya vas montado en él."
+
+msgid "The hover-sled is on its way."
+msgstr "El trineo flotante está en camino."
+
+msgid "Not now."
+msgstr "Ahora no."
+
+msgid "The hover-sled is right here."
+msgstr "El trineo flotante está aquí mismo."
+
+msgid "E   call the hover-sled"
+msgstr "E   llamar al trineo flotante"
+
+msgid "BOOST %d%%"
+msgstr "TURBO %d%%"
+
+msgid "Sled Post"
+msgstr "Poste del trineo"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "Un poste de llamada junto a la plataforma del cohete. Pulsa su botón y el trineo flotante que dejaste en algún sitio vuelve volando al patio."
+
+msgid "Boost Cell"
+msgstr "Celda de turbo"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "Una carga de turbo mayor. Lumi mantiene el turbo más tiempo antes de agotarla."
+
+msgid " s"
+msgstr " s"
+msgid "Call vehicle"
+msgstr "Llamar vehículo"
+
+msgid "Juno called the hover-sled."
+msgstr "Juno ha llamado al trineo flotante."
+
 #~ msgid "Move closer to the workbench."
 #~ msgstr "Acércate más al banco de trabajo."
 

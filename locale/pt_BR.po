@@ -21607,6 +21607,47 @@ msgstr "Limpe 30% de Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell a 30%"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "Ainda não há trenó flutuante. Compre um na bancada."
+
+msgid "You are riding it."
+msgstr "Você já está nele."
+
+msgid "The hover-sled is on its way."
+msgstr "O trenó flutuante está a caminho."
+
+msgid "Not now."
+msgstr "Agora não."
+
+msgid "The hover-sled is right here."
+msgstr "O trenó flutuante está bem aqui."
+
+msgid "E   call the hover-sled"
+msgstr "E   chamar o trenó flutuante"
+
+msgid "BOOST %d%%"
+msgstr "TURBO %d%%"
+
+msgid "Sled Post"
+msgstr "Posto do trenó"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "Um posto de chamada ao lado da plataforma do foguete. Aperte o botão e o trenó flutuante que você deixou em algum lugar volta voando para o pátio."
+
+msgid "Boost Cell"
+msgstr "Célula de turbo"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "Uma carga de turbo maior. Lumi mantém o turbo por mais tempo antes de acabar."
+
+msgid " s"
+msgstr " s"
+msgid "Call vehicle"
+msgstr "Chamar veículo"
+
+msgid "Juno called the hover-sled."
+msgstr "Juno chamou o trenó flutuante."
+
 #~ msgid "Move closer to the workbench."
 #~ msgstr "Chegue mais perto da bancada."
 

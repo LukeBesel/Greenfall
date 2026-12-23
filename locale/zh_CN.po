@@ -21578,6 +21578,47 @@ msgstr "把 Tidewell 清理到 30%"
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "还没有悬浮雪橇。到工作台买一台。"
+
+msgid "You are riding it."
+msgstr "你正骑着它。"
+
+msgid "The hover-sled is on its way."
+msgstr "悬浮雪橇正在赶来。"
+
+msgid "Not now."
+msgstr "现在不行。"
+
+msgid "The hover-sled is right here."
+msgstr "悬浮雪橇就在这里。"
+
+msgid "E   call the hover-sled"
+msgstr "E   呼叫悬浮雪橇"
+
+msgid "BOOST %d%%"
+msgstr "加速 %d%%"
+
+msgid "Sled Post"
+msgstr "雪橇呼叫桩"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "火箭发射台旁的呼叫桩。按下按钮，留在别处的悬浮雪橇就会飞回院子。"
+
+msgid "Boost Cell"
+msgstr "加速电池"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "更大的加速电量。Lumi 能加速更久才会耗尽。"
+
+msgid " s"
+msgstr " 秒"
+msgid "Call vehicle"
+msgstr "呼叫载具"
+
+msgid "Juno called the hover-sled."
+msgstr "Juno 呼叫了悬浮雪橇。"
+
 #~ msgid "Move closer to the workbench."
 #~ msgstr "再靠近工作台一些。"
 
