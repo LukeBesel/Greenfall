@@ -111,7 +111,7 @@ func test_nothing_of_the_old_models_is_built_or_loaded() -> void:
 				assert_eq(m.albedo_texture.resource_path, "res://assets/yard/yard_color.png")
 	assert_lte(mats.size(), 4, "both stations share their materials")
 	var names: Array = (YardArt as Script).get_script_method_list().map(func(d: Dictionary) -> String: return d["name"])
-	for old: String in ["bench_body", "bench_upper", "bench_drawer", "bench_scraps", "bot_bay", "bot_bay_pad"]:
+	for old: String in ["bench_body", "bench_upper", "bench_drawer", "bench_scraps", "field_bench", "bot_bay", "bot_bay_pad"]:
 		assert_false(names.has(old), "YardArt.%s is gone" % old)
 
 
