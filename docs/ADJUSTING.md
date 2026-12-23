@@ -37,6 +37,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 | Hexes to clean at a far hub before its landmark can be woken | `hub_defaults.clean_hexes`, or that hub's own `chain` |
 | First cleanup before building the crew | `hub_defaults.clean_before_crew`. Split the first cleanup at this many hexes, then finish the original total after the first robot. Omit to keep the full cleanup first. |
 | Outposts to repair first | `hub_defaults.outposts`, or `{"do": "outposts", "count": N}` in a hub's `chain` |
+| Work only one base has | `{"do": "job", "id": .., "count": N, "near": m, "far": m, ..}` in a hub's `chain`; Tidewell's are in `planet/planets/tidewell/island_jobs.gd` |
 | When a woken hub rises to level 3, 4, 5 (share of its region clean) | `hub_defaults.level_at` |
 | A hub's name, the picker's "why go" line, its arrival line | `hubs[].name`, `desc`, `hint` |
 | The order of the hubs | `hubs[].order` (1 = the start hub) |
@@ -336,7 +337,7 @@ Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
 `godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
 
-It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime and Tidewell keep their older spots (`CAMP_YARD_ANCHORS`), because their own camp buildings stand where this plan puts machines; they still need a plan of their own.
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime keeps its older spots (`CAMP_YARD_ANCHORS`), because its own camp buildings stand where this plan puts machines; it still needs a plan of its own.
 
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).

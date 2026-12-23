@@ -88,10 +88,10 @@ static func rocket_lock_text(level: int) -> String:
 
 
 ## The level a restored far hub stands at, and what restoring one costs when `n` far hubs are
-## already restored ({"cubes", "parts"}).
-static func far_cfg() -> Dictionary:
+## already restored ({"cubes", "parts"}). `planet`: another planet than the one Lumi is on.
+static func far_cfg(planet: int = -1) -> Dictionary:
 	var c: Dictionary = (_hub_cfg().get("far_hub", {}) as Dictionary).duplicate()
-	var po: Variant = Homeward.planet_def(Homeward.current_planet()).get("far_hub", {})
+	var po: Variant = Homeward.planet_def(planet if planet >= 0 else Homeward.current_planet()).get("far_hub", {})
 	if po is Dictionary:
 		c.merge(po as Dictionary, true)
 	return c
@@ -102,8 +102,8 @@ static func far_level() -> int:
 
 
 ## Owner note 63: prices multiply. base x growth^n, kept to two leading digits (1.5K, 6K, 24K...).
-static func far_cost(n: int) -> Dictionary:
-	var c: Dictionary = far_cfg()
+static func far_cost(n: int, planet: int = -1) -> Dictionary:
+	var c: Dictionary = far_cfg(planet)
 	var ov: Variant = (c.get("cost_override", {}) as Dictionary).get(str(n))
 	if ov is Dictionary:
 		return (ov as Dictionary).duplicate()

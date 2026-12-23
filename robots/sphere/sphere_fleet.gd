@@ -71,7 +71,8 @@ func bay_orders() -> Dictionary:
 ## read from the planet's globe spec (the live globe is generated from it).
 ## Every new robot needs room under it as well as under its Bay's job crew limit. A paid Bay
 ## order is checked when it is placed; at release it may still go one over (release_role), so
-## each Bay adds at most one robot past either limit. Nothing removes a robot already here.
+## each Bay adds at most one robot past either limit. The robots a card step asks for may go past
+## this limit too, up to the number it asks for. Nothing removes a robot already here.
 func planet_cap() -> int:
 	var freq := int(GlobeSpec.of(PlanetSteps.planet()).frequency)
 	return BotFabricator.cap_for_cells(GlobeSpec.cells_for(freq)) if crew != null else 0
