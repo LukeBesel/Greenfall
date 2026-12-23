@@ -403,6 +403,9 @@ static func _bin_spot(so: SliceOrbit, site: int) -> void:
 	_check(FarYard.is_built(site, FarYard.BIN) and fy.depot(site) != null, "E builds the trash bin with an empty wallet")
 	_set_money(keep[0] + GameState.get_currency("cubes").to_float(), keep[1])
 	await _shot(tree, "built_bin_%d" % site)
+	# Off the new scale again: it would take the next bale the moment it is pressed.
+	var pad: Vector3 = so.sites.sm.pad_xf(site).origin
+	_stand(so, p, (at as Vector3) + (pad - (at as Vector3)).normalized() * 9.0, at)
 
 
 ## [v10base] The far base's bin, once built: a bale carried onto its scale sells there (real keys:
@@ -471,7 +474,8 @@ static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 	if p.carried.is_empty() and not must:  # no cleaning was played at this base: nothing to sell
 		print("%s   no bale at hand here: the sale is played at station 2" % TAG)
 		return
-	_check(not p.carried.is_empty(), "Lumi carries a bale to sell (%d)" % p.carried.size())
+	_check(not p.carried.is_empty(), "Lumi carries a bale to sell (%d)%s" % [p.carried.size(), "" if not p.carried.is_empty() else
+		"; chest %.2f, flying in %.2f, pressing %.2f, held by a scene %s, input %s, press unlocked %s" % [p.compartment.fill, p.compartment.pending, p._cubing, str(p.cine_hold), str(p.input.get("enabled")), str(Pace.baler_unlocked())]])
 	if p.carried.is_empty():
 		return
 	# Play-tester item 4: with a bale in hand the card names this base's scale, and the beam stands on it
@@ -1404,6 +1408,7 @@ static func _late(so: SliceOrbit) -> void:
 	await _fly_by_click(so, site, true)
 	await _await_card(tree, ob, "hub_wake_6")
 	_check(str(ob.current().get("id", "")) == "hub_wake_6", "landed: the card says '%s'" % ob.texts(ob.current())[0])
+	await _bin_spot(so, site)
 	for k: int in 12:
 		await _wait(tree, 0.5)
 		if ob.target_hex >= 0:

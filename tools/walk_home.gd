@@ -1314,6 +1314,7 @@ static func _part_base3() -> void:
 	_check(moved, "base3 done: the card moves on (%s)" % _step_id())
 	await tree.create_timer(1.5).timeout
 	# (13 Dec) Contracts._bench_hint waits until the board can be paid: base 3 takes the whole purse.
+	_toasts.assign(_toasts.filter(func(t: String) -> bool: return not t.begins_with("Base upgraded: ")))  # that one lists what the level opens
 	_check(not _said("New at the workbench") and not _said("Request Board"), "base3: no Requests line while the Request Board can't be paid (%s)" % str(_toasts))
 	cost = BenchTiers.next_cost()
 	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))

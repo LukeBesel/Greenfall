@@ -2,8 +2,8 @@ class_name WalkStations
 extends RefCounted
 ## Every base's own setup, built and put to work (owner, 8 Dec: "Make sure each station in the game
 ## has a full correct setup you build and start to create robot workers").
-## With base 1's crew full, the rocket takes Lumi to each far base in turn. There: the bin and scale
-## stand; the Workbench and Bot Bay are paid for on their marked spots (the Locker's waits for the wake); the Bot Bay gives
+## With base 1's crew full, the rocket takes Lumi to each far base in turn. There: nothing
+## stands; the bin is built free, then the Workbench and Bot Bay are paid for on their marked spots (the Locker's waits for the wake); the Bot Bay gives
 ## the robot plans; two Scoopies and a Haul Bug are built at the bay although base 1's crew is full;
 ## they belong to this base, unload at this base's scale, stand in no machine, and within the watch
 ## time clean this base's hexes and sell bales here.
