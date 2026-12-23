@@ -191,16 +191,14 @@ static func light(canvas: CanvasItem, at: Vector2, radius: Vector2, tint: Color)
 	canvas.draw_texture_rect(_halo,Rect2(at-radius,radius*2),false,tint)
 
 
-## Static etched glass, with independent rotating layers. No per-frame geometry rebuild.
+## The round light behind a turning model: a soft blue glow, two thin circles and one slow, faint
+## arc. All cyan and quiet, so the look you try on is the brightest thing there.
 class Dial extends Control:
 	var rotor := Node2D.new()
-	var encoder := Node2D.new()
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		clip_contents = true
-		add_child(encoder)
-		encoder.draw.connect(_index_ring)
 		add_child(rotor)
 		rotor.draw.connect(_sweep)
 		resized.connect(_fit)
@@ -208,82 +206,34 @@ class Dial extends Control:
 
 	func _fit() -> void:
 		rotor.position = size*0.5
-		encoder.position = rotor.position
-		encoder.queue_redraw()
 		rotor.queue_redraw()
 		queue_redraw()
 
 	func _process(dt: float) -> void:
 		if not Settings.reduced_motion and is_visible_in_tree():
-			rotor.rotation = fposmod(rotor.rotation + minf(dt,0.06)*0.29,TAU)
-			encoder.rotation = fposmod(encoder.rotation - minf(dt,0.06)*0.38,TAU)
+			rotor.rotation = fposmod(rotor.rotation + minf(dt,0.06)*0.12,TAU)
 
-	func _index_ring() -> void:
-		var r := minf(size.x,size.y)*0.373
-		if r < 32:
-			return
-		for i in 6:
-			var a := i*TAU/6
-			var ink := SUN if i%3==0 else EDGE
-			encoder.draw_arc(Vector2.ZERO,r,a,a+0.63,48,Color(ink,0.38),1.0,true)
-			for j in 5:
-				var axis := Vector2.from_angle(a+0.67+j*0.027)
-				encoder.draw_line(axis*(r-2),axis*(r+5-j),Color(ink,0.67-0.10*j),1.6,true)
+	func _radius() -> float:
+		return minf(size.x,size.y)*0.47
 
 	func _sweep() -> void:
-		var r := minf(size.x,size.y)*0.416
+		var r := _radius()
 		if r < 1:
 			return
 		for i in 2:
-			var a := -0.56+i*PI
-			var col := SUN if i==0 else EDGE
-			var p := Vector2.from_angle(a)*r
-			for j in 9:
-				rotor.draw_arc(Vector2.ZERO,r,a-(j+1)*0.09,a-j*0.09,8,Color(col,0.94-j*0.1),2.2,true)
-			HoloFrame.light(rotor,p,Vector2.ONE*r*0.36,Color(col,0.9))
-			HoloFrame.light(rotor,p,Vector2(r*0.42,3.5),col)
-			rotor.draw_circle(p,2.6,Color.WHITE,true,-1,true)
+			rotor.draw_arc(Vector2.ZERO,r,i*PI,i*PI+0.9,48,Color(EDGE,0.42),2,true)
 
 	func _draw() -> void:
-		var c := size*0.5
-		var r := minf(c.x,c.y)*0.832
+		var r := _radius()
 		if r < 1:
 			return
-		draw_set_transform(c)
-		HoloFrame.light(self,Vector2.ZERO,Vector2.ONE*r*1.9,Color("0a4667a0"))
-		for i in 2:
-			var side := 1.0 if i==0 else -1.0
-			var col := SUN if i==0 else EDGE
-			var a := 0.0 if i==0 else PI
-			HoloFrame.light(self,Vector2(side*r,-r*0.26),Vector2(r*1.28,r*1.38),Color(col,0.23))
-			for scale_r: float in [0.8,0.94,1.0,1.05,1.17,1.39]:
-				draw_arc(Vector2.ZERO,r*scale_r,a-1.44,a+1.44,120,Color(col,0.26 if scale_r<1.2 else 0.14),1,true)
-			for j in range(-36,37):
-				var d := Vector2.from_angle(a+j*PI/76)
-				var major := j%6 == 0
-				draw_line(d*r*1.072,d*r*(1.135 if major else 1.097),Color(col,0.75 if major else 0.34),1.3 if major else 1,true)
-			for j in [-1,1]:
-				var mid: float = a+j*0.65
-				for width in [12,6,2]:
-					draw_arc(Vector2.ZERO,r*0.94,mid-0.31,mid+0.31,48,Color(col,0.95 if width==2 else 0.08),width,true)
-				for k in 7:
-					var start: float = mid+0.065*k-0.21
-					draw_arc(Vector2.ZERO,r*1.22,start,start+0.043,4,Color(col,0.8-k*0.09),4,true)
-			# Fine traces leave the centre free for the silhouette.
-			if c.x < r*1.68:
-				continue
-			for j in 5:
-				var y := [-0.72,-0.54,0.32,0.51,0.74][j] as float
-				var p := Vector2(side*sqrt(1.36-y*y),y)*r
-				var bend := p+Vector2(side,signf(y))*r*0.19
-				var end := Vector2(side*minf(c.x-18,r*(1.61+(j*3%5)*0.22)),bend.y)
-				draw_polyline(PackedVector2Array([p,bend,end]),Color(col,0.35),1,true)
-				draw_circle(p,2.8,col,false,1,true)
-				draw_circle(end,1.6,col)
-				HoloFrame.light(self,end,Vector2.ONE*11,Color(col,0.52))
-			for j in 13:
-				var p := Vector2(side*(c.x-14),float(j-6)*7)
-				draw_line(p,p-Vector2(side*(14 if j%3==0 else 5),0),Color(col,0.56),1.5,true)
+		draw_set_transform(size*0.5)
+		HoloFrame.light(self,Vector2.ZERO,Vector2.ONE*r*1.7,Color("0f5a80b0"))
+		draw_arc(Vector2.ZERO,r,0,TAU,128,Color(EDGE,0.16),1,true)
+		draw_arc(Vector2.ZERO,r*0.88,0,TAU,128,Color(EDGE,0.08),1,true)
+		for i in 60:
+			var d := Vector2.from_angle(i*TAU/60)
+			draw_line(d*r*0.955,d*r*0.975,Color(EDGE,0.26 if i%5==0 else 0.12),1,true)
 
 
 static func instrument(host: Control, behind := false) -> void:

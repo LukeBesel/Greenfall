@@ -13,6 +13,16 @@ var _key: DirectionalLight3D
 var spin: float = 0.5
 
 
+## The quiet line under a picture you can turn, in the words of the device in use.
+static func turn_hint() -> Label:
+	var l := Inst.text("", 13, UITheme.MUTED)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Settings.bind_text(l, func() -> String:
+		return TranslationServer.translate("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else TranslationServer.translate("Drag to turn  ·  Wheel to zoom"))
+	return l
+
+
 func _init(px: Vector2i = Vector2i(320, 190)) -> void:
 	custom_minimum_size = Vector2(px)
 	stretch = true
@@ -115,23 +125,17 @@ func pet_stage() -> void:
 
 
 func _build_projection() -> void:
-	# A single draw for both interrupted light tracks. No opaque plinth.
+	# One thin, broken ring of light on the floor. A single draw, no plinth.
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_color(Color("73edff"))
 	for i in 192:
-		var a := i*TAU/192
-		var col := Color("73edff") if i%64>4 else Color("ffc375")
-		for band in 2:
-			if (band==0 and i%64>=52) or (band==1 and i%3!=0):
-				continue
-			var r := 0.49+band*0.035
-			var w := 0.005 if band==0 else (0.033 if i%12==0 else 0.012)
-			var end := a+(0.033 if band==0 else 0.011)
-			var start_dir := Vector3(cos(a),0,sin(a))
-			var end_dir := Vector3(cos(end),0,sin(end))
-			for p in [start_dir*r,end_dir*r,end_dir*(r+w),start_dir*r,end_dir*(r+w),start_dir*(r+w)]:
-				st.set_color(col)
-				st.add_vertex(p)
+		if i%64 >= 54:
+			continue
+		var from := Vector3(cos(i*TAU/192),0,sin(i*TAU/192))
+		var to := Vector3(cos((i+1)*TAU/192),0,sin((i+1)*TAU/192))
+		for p: Vector3 in [from*0.49,to*0.49,to*0.496,from*0.49,to*0.496,from*0.496]:
+			st.add_vertex(p)
 	var arc := MeshInstance3D.new()
 	arc.mesh = st.commit()
 	var mat := StandardMaterial3D.new()
@@ -139,6 +143,6 @@ func _build_projection() -> void:
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.vertex_color_use_as_albedo = true
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color.a = 0.84
+	mat.albedo_color.a = 0.4
 	arc.material_override = mat
 	_projection.add_child(arc)
