@@ -813,9 +813,21 @@ msgstr "E   修好 Wend 桥  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
+#: planet/late/anvil/long_wire_root.gd:120
+msgid "E   Take the lift and ride the wire"
+msgstr "E   乘升降机上去，坐缆绳滑下来"
+
 #: planet/late/ochre/long_slide_root.gd:95
 msgid "E   Take the lift and slide down"
 msgstr "E   乘升降机上去，滑下来"
+
+#: planet/late/rime/ice_run_root.gd:84
+msgid "E   Take the lift and ride the bobsled"
+msgstr "E   乘升降机上去，坐雪橇滑下来"
+
+#: planet/late/tidewell/kite_flight_root.gd:86
+msgid "E   Take the lift and fly the glider"
+msgstr "E   乘升降机上去，驾滑翔机飞行"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
@@ -7392,15 +7404,15 @@ msgstr "E   玩一趟"
 msgid "{interact}  to the end"
 msgstr "{interact}  直接到终点"
 
-#: systems/late/late_works.gd:301
+#: systems/late/late_works.gd:304
 msgid "E   build %s: %s"
 msgstr "E   建造%s：%s"
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:320
 msgid "Stage"
 msgstr "阶段"
 
-#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
@@ -7408,17 +7420,17 @@ msgstr "阶段"
 msgid "Cost"
 msgstr "费用"
 
-#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:326 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
-#: systems/late/late_works.gd:332
+#: systems/late/late_works.gd:335
 msgid "Not enough %s."
 msgstr "%s不足。"
 
-#: systems/late/late_works.gd:453
+#: systems/late/late_works.gd:456
 msgid "%s: %s is built."
 msgstr "%s：%s建好了。"
 
@@ -18301,6 +18313,414 @@ msgstr "沿着整条滑梯的灯，夜里也能滑。"
 #: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
 msgid "Go on. One more time."
 msgstr "去吧。再来一次。"
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "The pans are full of salt, Lumi. I have run out of places to put it."
+msgstr "盐田都满了，Lumi。我找不到地方放盐了。"
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
+msgstr "有人在停机坪上留下了草图。不是任务，只是好看。喜欢就建吧。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].name
+msgid "The Rain Tree"
+msgstr "雨之树"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].desc
+msgid "A great tree of sea glass and old pipe that lets the rain fall in curtains."
+msgstr "一棵用海玻璃和旧管道做成的大树，让雨像帘子一样落下。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].name
+msgid "The Roots"
+msgstr "树根"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].desc
+msgid "A round basin on arching roots of old pipe, with a ring of low jets."
+msgstr "旧管道弯成拱形的树根，托着一座圆形水池，周围一圈低低的喷泉。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].caption
+msgid "Those pipes used to carry silt."
+msgstr "那些管子以前是运淤泥的。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].name
+msgid "The Trunk"
+msgstr "树干"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].desc
+msgid "A braided trunk, 30 metres tall, with a channel of water winding down it."
+msgstr "编织而成的树干，高30米，一道水流盘绕而下。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].caption
+msgid "The water takes the long way down."
+msgstr "水走的是远路。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].name
+msgid "The Branches"
+msgstr "树枝"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].desc
+msgid "Five broad leaves of sea glass, each letting a curtain of water fall."
+msgstr "五片宽大的海玻璃叶子，每一片都垂下一道水帘。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].caption
+msgid "You can stand behind the rain now, Lumi."
+msgstr "现在你可以站在雨的后面了，Lumi。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].name
+msgid "The Crown"
+msgstr "树冠"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].desc
+msgid "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night."
+msgstr "又添二十片叶子，水从一片落到另一片，夜里从里面发光。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].caption
+msgid "It has never once been late with the rain."
+msgstr "它下雨从来没有迟到过。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].name
+msgid "The Reef Hall"
+msgstr "珊瑚礁馆"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].desc
+msgid "A hall like an upturned boat, with a living reef behind the glass."
+msgstr "像一艘翻过来的船，玻璃后面是活的珊瑚礁。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].name
+msgid "The Upturned Hull"
+msgstr "倒扣的船身"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].desc
+msgid "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside."
+msgstr "码头上一座用弯木和海绿色玻璃建成的长厅，里面有一个巨大的珊瑚礁水箱。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].caption
+msgid "Somebody built a boat upside down. It still holds water."
+msgstr "有人把船造反了。不过还是不漏水。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].name
+msgid "The Reef Tunnel"
+msgstr "珊瑚礁隧道"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].desc
+msgid "The hall grows longer, and a glass tunnel runs under the water below a round skylight."
+msgstr "长厅变得更长，圆形天窗下，一条玻璃隧道从水中穿过。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].caption
+msgid "You can walk under the sea now. Your feet stay dry."
+msgstr "现在你可以在海底散步了。脚还是干的。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].name
+msgid "The Living Garden"
+msgstr "活的花园"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].desc
+msgid "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder."
+msgstr "沿墙的珊瑚礁水箱，门边的珊瑚塔，还有在高高的玻璃圆筒里漂动的水母。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].caption
+msgid "The jellyfish have the best view. They have not said so."
+msgstr "水母的视野最好。它们没说过。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].name
+msgid "The Kite Flight"
+msgstr "风筝飞行"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].desc
+msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
+msgstr "一架带 Lumi 飞到海上再飞回家的滑翔机。他想飞几次都行。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].name
+msgid "The Launch Mast"
+msgstr "发射桅杆"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].desc
+msgid "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard."
+msgstr "挖泥船的高桅杆，带升降机、发射轨道和一架帆布滑翔机，院子旁还有降落平台。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].caption
+msgid "It has no engine. I checked twice."
+msgstr "它没有发动机。我确认了两遍。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].name
+msgid "The Night Rigging"
+msgstr "夜间帆装"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].desc
+msgid "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water."
+msgstr "两面高高的条纹帆，一排排信号旗，第二架滑翔机，还有机翼、平台和水面上的灯。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].caption
+msgid "The flags say something. Probably hello."
+msgstr "那些旗子在说什么。大概是你好。"
+
+#: data/late_works.json:planets.rime.lines
+msgid "We have more ice than Rime does, Lumi. That cannot be right."
+msgstr "我们的冰比整个 Rime 还多，Lumi。这不可能吧。"
+
+#: data/late_works.json:planets.rime.lines
+msgid "The old crew pinned three drawings to the pad. Not work. Things they wished for."
+msgstr "以前的队员在停机坪钉了三张图。不是任务，是他们的愿望。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].name
+msgid "The Winter Wheel"
+msgstr "冬日摩天轮"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].desc
+msgid "A slow wheel with warm cabins, built from four old drill derricks."
+msgstr "用四座旧钻塔建成的慢慢转的摩天轮，座舱很暖和。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].name
+msgid "The Four Derricks"
+msgstr "四座钻塔"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].desc
+msgid "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them."
+msgstr "四座旧钻塔在雪中的石头底座上相互倚靠，中间是钢制轴心。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].caption
+msgid "They spent years going down. Now they hold something up."
+msgstr "它们多年来一直往下钻。现在它们把东西托起来。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].name
+msgid "The Great Rim"
+msgstr "巨大的轮圈"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].desc
+msgid "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still."
+msgstr "绷紧的辐条撑着双层钢轮圈，脚下是橡胶驱动轮。它还没转起来。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].caption
+msgid "It is very round, Lumi. I checked."
+msgstr "它非常圆，Lumi。我查过了。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].name
+msgid "The Cabins"
+msgstr "座舱"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].desc
+msgid "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes."
+msgstr "十八个窗户透着暖光的圆座舱，还有两个登舱平台。摩天轮四分钟转一圈。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].caption
+msgid "Four minutes to go round. Nobody here is late for anything."
+msgstr "四分钟一圈。这里没有人赶时间。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].name
+msgid "The Snow Star"
+msgstr "雪之星"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].desc
+msgid "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches."
+msgstr "辐条之间是冰柱玻璃做的星星，挂着灯；还有一个小广场，有灯笼、盆栽冷杉和长椅。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].caption
+msgid "The biggest snowflake on Rime. It does not melt. I asked."
+msgstr "Rime 上最大的雪花。它不会融化。我问过了。"
+
+#: data/late_works.json:planets.rime.works[bath_house].name
+msgid "The Warm House"
+msgstr "暖屋"
+
+#: data/late_works.json:planets.rime.works[bath_house].desc
+msgid "A bath house over the hot springs, with terraces, pools and lamps."
+msgstr "建在温泉上的浴场，有露台、水池和灯。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].name
+msgid "The Lower Hall"
+msgstr "下厅"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].desc
+msgid "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney."
+msgstr "厚雪下的木头大厅，有一个大暖水池、石头壁炉和高高的烟囱。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].caption
+msgid "Wipe your feet, Lumi. It has a proper floor."
+msgstr "擦擦脚，Lumi。这里有像样的地板。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].name
+msgid "The Terraces"
+msgstr "露台"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].desc
+msgid "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower."
+msgstr "石头露台上的两个露天水池，还有一条带纸窗的走廊，通往一座小塔。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].caption
+msgid "Outside, in the snow, in warm water. I see the point now."
+msgstr "在外面，在雪里，泡在暖水中。我现在明白了。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].name
+msgid "The Upper House"
+msgstr "上屋"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].desc
+msgid "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps."
+msgstr "带天窗的高屋，第三个水池，温暖的瀑布，苔藓，冬天的花和一串串灯。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
+msgid "The miners drilled for heat for years. It was just waiting to be asked."
+msgstr "矿工们为了热量钻了好多年。它只是在等人开口。"
+
+#: data/late_works.json:planets.rime.works[ice_run].name
+msgid "The Ice Run"
+msgstr "冰道"
+
+#: data/late_works.json:planets.rime.works[ice_run].desc
+msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
+msgstr "从钻塔一直到院子的蓝冰雪橇道。Lumi 想滑几次都行。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].name
+msgid "The Run"
+msgstr "滑道"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].desc
+msgid "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard."
+msgstr "钻塔上的出发小屋，一部升降机，还有485米带斜弯的蓝冰，穿过一大块冰，一直到院子。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].caption
+msgid "They drilled down for years. You can go down in forty seconds."
+msgstr "他们花了好多年往下钻。你四十秒就能下去。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].name data/late_works.json:planets.anvil.works[long_wire].stages[1].name
+msgid "The Night Dress"
+msgstr "夜装"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].desc
+msgid "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow."
+msgstr "冻在冰墙里的灯，支架上的灯笼，旗子，还有一座小看台，坐着雪做的客人。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].caption
+msgid "The crowd is cold, but they mean well."
+msgstr "观众很冷，但都是好意。"
+
+#: data/late_works.json:planets.anvil.lines
+msgid "We could buy a second planet, Lumi. I checked. None are for sale."
+msgstr "我们都能再买一颗星球了，Lumi。我查过了。没有在卖的。"
+
+#: data/late_works.json:planets.anvil.lines
+msgid "So here is what the founders drew when nobody was looking. Build it because it is nice."
+msgstr "所以，这些是铸工们趁没人看时画的。因为好看，就建吧。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].name
+msgid "The Great Orrery"
+msgstr "巨型天象仪"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].desc
+msgid "Iron arms that carry the five planets slowly round a sun of glass."
+msgstr "铁臂托着五颗星球，绕着玻璃太阳慢慢转动。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].name
+msgid "The Great Gears"
+msgstr "巨型齿轮"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].desc
+msgid "A round plinth of slag and iron, with three great wheels half sunk in the ground and firelight under them."
+msgstr "矿渣和铁做的圆形底座，三个大齿轮半埋在地里，下面透出火光。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].caption
+msgid "Someone wound this up and forgot to add the clock."
+msgstr "有人给它上了发条，却忘了装上钟。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].name
+msgid "The Dark Sun"
+msgstr "暗太阳"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].desc
+msgid "A tall iron pillar with gears turning in its housings, and a ball of black glass held in iron claws."
+msgstr "高高的铁柱，齿轮在里面转动，铁爪托着一个黑玻璃球。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].caption
+msgid "It is a very good sun. It is just not on."
+msgstr "这是个很好的太阳。只是没开。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].name
+msgid "Three Worlds"
+msgstr "三个世界"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].desc
+msgid "Three riveted arms carry Tidewell, Verdance and Ochre slowly round the pillar."
+msgstr "三条铆接的铁臂托着 Tidewell、Verdance 和 Ochre，绕着柱子慢慢转。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].caption
+msgid "Mind your head, Lumi. That one is an ocean."
+msgstr "小心头，Lumi。那颗是一片海洋。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].name
+msgid "Five Worlds"
+msgstr "五个世界"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].desc
+msgid "Rime and Anvil join on a mast above, every planet has its moons, and the sun is lit."
+msgstr "Rime 和 Anvil 加入上方的桅杆，每颗星球都有自己的月亮，太阳也点亮了。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].caption
+msgid "All five in one place. I can stop using the map."
+msgstr "五颗都在一个地方。我可以不用地图了。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].name
+msgid "The Hanging Gardens"
+msgstr "空中花园"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].desc
+msgid "An old casting hall turned into terraces of green, with water where the iron ran."
+msgstr "旧铸造厅变成了绿色的露台，铁水流过的地方如今流着水。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].name
+msgid "The Bare Hall"
+msgstr "空大厅"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].desc
+msgid "The old casting hall swept clean, with its crane, the first beds and a ramp up to the first terrace."
+msgstr "打扫干净的旧铸造厅，有吊车、第一批花坛，还有通往第一层露台的坡道。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].caption
+msgid "They took the roof. I call that a skylight."
+msgstr "他们把屋顶拿走了。我管那叫天窗。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].desc
+msgid "Two more terraces with bridges, ladles full of green on chains, and water running down the old pouring channel."
+msgstr "又有两层带桥的露台，铁链吊着装满绿植的浇包，水沿着旧浇铸槽流下。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].caption
+msgid "That channel used to carry iron. Water is easier to stand next to."
+msgstr "那条槽以前流的是铁水。站在水旁边可舒服多了。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].desc
+msgid "Trees on the roof terrace, a great slow fan, moss, blossom, and lamps in the old furnace doors."
+msgstr "屋顶露台上的树，慢慢转的大风扇，苔藓，花，还有旧炉门里的灯。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].caption
+msgid "The fan was for the smoke. Now it just likes turning."
+msgstr "风扇以前是排烟的。现在它只是喜欢转。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].name
+msgid "The Long Wire"
+msgstr "长缆绳"
+
+#: data/late_works.json:planets.anvil.works[long_wire].desc
+msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
+msgstr "在厂区上空从一座塔到另一座塔的缆绳，挂钩上有 Lumi 的座位。他想坐几次都行。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].name
+msgid "The Wire"
+msgstr "缆绳"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].desc
+msgid "A winch tower with a freight lift, four pylons with great wheels, and one long cable down through the old crane to the yard."
+msgstr "带货运升降机的绞车塔，四座装着大轮的支架，还有一条长缆绳，穿过旧吊车一直到院子。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].caption
+msgid "The brake works. I checked it twice."
+msgstr "刹车没问题。我查了两遍。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].desc
+msgid "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass."
+msgstr "轮子里是火红的玻璃，每座支架里都有炉火，缆绳上的灯笼在你经过时亮起。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].caption
+msgid "Now I can see where you are. Mostly up."
+msgstr "现在我能看见你在哪儿了。大多在上面。"
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."

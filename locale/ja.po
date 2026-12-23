@@ -813,9 +813,21 @@ msgstr "E   Wend橋を修理  （%s）"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これでクルーも渡れるよ。"
 
+#: planet/late/anvil/long_wire_root.gd:120
+msgid "E   Take the lift and ride the wire"
+msgstr "E   リフトで上がってワイヤーに乗る"
+
 #: planet/late/ochre/long_slide_root.gd:95
 msgid "E   Take the lift and slide down"
 msgstr "E   リフトで上がってすべりおりる"
+
+#: planet/late/rime/ice_run_root.gd:84
+msgid "E   Take the lift and ride the bobsled"
+msgstr "E   リフトで上がってボブスレーに乗る"
+
+#: planet/late/tidewell/kite_flight_root.gd:86
+msgid "E   Take the lift and fly the glider"
+msgstr "E   リフトで上がってグライダーで飛ぶ"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
@@ -7392,15 +7404,15 @@ msgstr "E   乗ってみる"
 msgid "{interact}  to the end"
 msgstr "{interact}  終わりまで進む"
 
-#: systems/late/late_works.gd:301
+#: systems/late/late_works.gd:304
 msgid "E   build %s: %s"
 msgstr "E   %sを建てる：%s"
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:320
 msgid "Stage"
 msgstr "段階"
 
-#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
@@ -7408,17 +7420,17 @@ msgstr "段階"
 msgid "Cost"
 msgstr "コスト"
 
-#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:326 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
 
-#: systems/late/late_works.gd:332
+#: systems/late/late_works.gd:335
 msgid "Not enough %s."
 msgstr "%sが足りない。"
 
-#: systems/late/late_works.gd:453
+#: systems/late/late_works.gd:456
 msgid "%s: %s is built."
 msgstr "%s：%sが完成した。"
 
@@ -18301,6 +18313,414 @@ msgstr "夜でもすべれるように、すべり台にずっと並ぶランプ
 #: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
 msgid "Go on. One more time."
 msgstr "さあ、もう一回。"
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "The pans are full of salt, Lumi. I have run out of places to put it."
+msgstr "塩田が塩でいっぱいだよ、Lumi。もう置き場所がない。"
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
+msgstr "だれかが着陸パッドにスケッチを残していった。仕事じゃなくて、ただすてきなもの。よかったら建ててみて。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].name
+msgid "The Rain Tree"
+msgstr "雨の木"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].desc
+msgid "A great tree of sea glass and old pipe that lets the rain fall in curtains."
+msgstr "海のガラスと古いパイプでできた、雨をカーテンのように降らせる大きな木。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].name
+msgid "The Roots"
+msgstr "根"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].desc
+msgid "A round basin on arching roots of old pipe, with a ring of low jets."
+msgstr "古いパイプの根がアーチになって支える丸い池。低い噴水がぐるりと囲む。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].caption
+msgid "Those pipes used to carry silt."
+msgstr "あのパイプは、昔は泥を運んでいたんだ。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].name
+msgid "The Trunk"
+msgstr "幹"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].desc
+msgid "A braided trunk, 30 metres tall, with a channel of water winding down it."
+msgstr "高さ30メートルの編みこまれた幹。水の流れが巻きつくように下りていく。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].caption
+msgid "The water takes the long way down."
+msgstr "水は遠回りして下りるんだね。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].name
+msgid "The Branches"
+msgstr "枝"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].desc
+msgid "Five broad leaves of sea glass, each letting a curtain of water fall."
+msgstr "海のガラスの大きな葉が五枚。それぞれから水のカーテンが落ちる。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].caption
+msgid "You can stand behind the rain now, Lumi."
+msgstr "これで雨の裏側に立てるよ、Lumi。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].name
+msgid "The Crown"
+msgstr "樹冠"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].desc
+msgid "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night."
+msgstr "さらに二十枚の葉。水が葉から葉へと落ち、夜は内側から光る。"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].caption
+msgid "It has never once been late with the rain."
+msgstr "雨の時間に遅れたことは一度もないよ。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].name
+msgid "The Reef Hall"
+msgstr "サンゴ礁の館"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].desc
+msgid "A hall like an upturned boat, with a living reef behind the glass."
+msgstr "ひっくり返した船のような館。ガラスの向こうに生きたサンゴ礁がある。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].name
+msgid "The Upturned Hull"
+msgstr "さかさまの船体"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].desc
+msgid "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside."
+msgstr "桟橋に建つ、曲げた木と海の色のガラスの長い館。中には大きなサンゴ礁の水そうがひとつ。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].caption
+msgid "Somebody built a boat upside down. It still holds water."
+msgstr "だれかが船をさかさまに作ったんだね。それでも水はもれない。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].name
+msgid "The Reef Tunnel"
+msgstr "サンゴ礁のトンネル"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].desc
+msgid "The hall grows longer, and a glass tunnel runs under the water below a round skylight."
+msgstr "館が長くのび、丸い天窓の下で、ガラスのトンネルが水の中を通る。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].caption
+msgid "You can walk under the sea now. Your feet stay dry."
+msgstr "これで海の中を歩けるよ。足はぬれないまま。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].name
+msgid "The Living Garden"
+msgstr "生きた庭"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].desc
+msgid "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder."
+msgstr "壁ぞいのサンゴ礁の水そう、入口のサンゴの塔、そして高いガラスの筒をただようクラゲたち。"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].caption
+msgid "The jellyfish have the best view. They have not said so."
+msgstr "いちばんいい眺めなのはクラゲたち。本人たちは何も言わないけど。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].name
+msgid "The Kite Flight"
+msgstr "空のたこ"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].desc
+msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
+msgstr "Lumiを海の上へ運び、また家に連れて帰るグライダー。何度でも飛べる。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].name
+msgid "The Launch Mast"
+msgstr "発射マスト"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].desc
+msgid "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard."
+msgstr "リフトと発射レール、帆布のグライダーをそなえた、しゅんせつ船の高いマスト。庭のそばには着陸デッキ。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].caption
+msgid "It has no engine. I checked twice."
+msgstr "エンジンはないよ。二度確認した。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].name
+msgid "The Night Rigging"
+msgstr "夜の帆かざり"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].desc
+msgid "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water."
+msgstr "高いしま模様の帆が二枚、信号旗の列、二機目のグライダー、そして翼とデッキと水面の灯り。"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].caption
+msgid "The flags say something. Probably hello."
+msgstr "旗が何か言ってる。たぶん「こんにちは」。"
+
+#: data/late_works.json:planets.rime.lines
+msgid "We have more ice than Rime does, Lumi. That cannot be right."
+msgstr "Rimeの星より、わたしたちのほうが氷を持ってるよ、Lumi。そんなはずないのに。"
+
+#: data/late_works.json:planets.rime.lines
+msgid "The old crew pinned three drawings to the pad. Not work. Things they wished for."
+msgstr "昔のクルーが、着陸パッドに三枚の図面をとめていった。仕事じゃない。ほしかったものだって。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].name
+msgid "The Winter Wheel"
+msgstr "冬の観覧車"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].desc
+msgid "A slow wheel with warm cabins, built from four old drill derricks."
+msgstr "四本の古い掘削やぐらで作った、あたたかいゴンドラのゆっくりした観覧車。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].name
+msgid "The Four Derricks"
+msgstr "四本のやぐら"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].desc
+msgid "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them."
+msgstr "雪の中の石の土台で、四本の古い掘削やぐらが寄りかかり合い、その間に鋼の軸がある。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].caption
+msgid "They spent years going down. Now they hold something up."
+msgstr "何年も下へ下へと掘ってきた。今は上のものを支えてる。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].name
+msgid "The Great Rim"
+msgstr "大きな輪"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].desc
+msgid "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still."
+msgstr "ぴんと張ったスポークに支えられた二重の鋼の輪。足元にはゴムの駆動輪。まだ動かない。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].caption
+msgid "It is very round, Lumi. I checked."
+msgstr "とても丸いよ、Lumi。確認した。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].name
+msgid "The Cabins"
+msgstr "ゴンドラ"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].desc
+msgid "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes."
+msgstr "あたたかい窓の丸いゴンドラが十八台と、二つの乗り場。四分でひと回りする。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].caption
+msgid "Four minutes to go round. Nobody here is late for anything."
+msgstr "ひと回り四分。ここでは、だれも急いでないからね。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].name
+msgid "The Snow Star"
+msgstr "雪の星"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].desc
+msgid "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches."
+msgstr "スポークの間に輝くつららガラスの星とランプ。小さな広場にはランタン、鉢植えのモミの木、ベンチ。"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].caption
+msgid "The biggest snowflake on Rime. It does not melt. I asked."
+msgstr "Rimeでいちばん大きな雪の結晶。とけないよ。聞いてみた。"
+
+#: data/late_works.json:planets.rime.works[bath_house].name
+msgid "The Warm House"
+msgstr "あたたかい家"
+
+#: data/late_works.json:planets.rime.works[bath_house].desc
+msgid "A bath house over the hot springs, with terraces, pools and lamps."
+msgstr "温泉の上に建つ湯屋。テラスとお湯とランプがある。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].name
+msgid "The Lower Hall"
+msgstr "下の広間"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].desc
+msgid "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney."
+msgstr "深い雪をかぶった木の広間。大きなお湯がひとつ、石の暖炉、高い煙突。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].caption
+msgid "Wipe your feet, Lumi. It has a proper floor."
+msgstr "足をふいてね、Lumi。ちゃんとした床があるんだから。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].name
+msgid "The Terraces"
+msgstr "テラス"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].desc
+msgid "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower."
+msgstr "石のテラスに露天のお湯がふたつ。紙の窓の渡り廊下が小さな塔へ続く。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].caption
+msgid "Outside, in the snow, in warm water. I see the point now."
+msgstr "外で、雪の中で、あたたかいお湯。よさがわかったよ。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].name
+msgid "The Upper House"
+msgstr "上の家"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].desc
+msgid "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps."
+msgstr "明かり取りのある高い家、三つ目のお湯、あたたかい滝、コケ、冬の花、つらなるランプ。"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
+msgid "The miners drilled for heat for years. It was just waiting to be asked."
+msgstr "みんな何年も熱を探して掘っていた。声をかけられるのを待っていただけなのにね。"
+
+#: data/late_works.json:planets.rime.works[ice_run].name
+msgid "The Ice Run"
+msgstr "氷のコース"
+
+#: data/late_works.json:planets.rime.works[ice_run].desc
+msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
+msgstr "やぐらから庭まで続く、青い氷のボブスレーコース。Lumiは何度でもすべれる。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].name
+msgid "The Run"
+msgstr "コース"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].desc
+msgid "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard."
+msgstr "やぐらの上のスタート小屋、リフト、そして485メートルの青い氷のコース。氷のかたまりを抜けて庭まで下りる。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].caption
+msgid "They drilled down for years. You can go down in forty seconds."
+msgstr "みんなは何年もかけて下へ掘った。きみなら四十秒で下りられるよ。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].name data/late_works.json:planets.anvil.works[long_wire].stages[1].name
+msgid "The Night Dress"
+msgstr "夜の装い"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].desc
+msgid "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow."
+msgstr "氷の壁に閉じこめたランプ、支柱のランタン、旗、そして雪でできたお客さんの小さな観客席。"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].caption
+msgid "The crowd is cold, but they mean well."
+msgstr "お客さんは冷たいけど、悪気はないよ。"
+
+#: data/late_works.json:planets.anvil.lines
+msgid "We could buy a second planet, Lumi. I checked. None are for sale."
+msgstr "星をもうひとつ買えそうだよ、Lumi。調べてみた。売ってる星はなかった。"
+
+#: data/late_works.json:planets.anvil.lines
+msgid "So here is what the founders drew when nobody was looking. Build it because it is nice."
+msgstr "だから、これ。鋳物職人たちが、だれも見ていないときに描いた絵。すてきだから建てよう。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].name
+msgid "The Great Orrery"
+msgstr "大きな天球儀"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].desc
+msgid "Iron arms that carry the five planets slowly round a sun of glass."
+msgstr "ガラスの太陽のまわりを、五つの星をのせた鉄の腕がゆっくり回る。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].name
+msgid "The Great Gears"
+msgstr "大きな歯車"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].desc
+msgid "A round plinth of slag and iron, with three great wheels half sunk in the ground and firelight under them."
+msgstr "スラグと鉄の丸い土台。三つの大きな歯車が半分地面にうまり、その下に火の光がゆれる。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].caption
+msgid "Someone wound this up and forgot to add the clock."
+msgstr "だれかがねじを巻いて、時計をつけるのを忘れたんだね。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].name
+msgid "The Dark Sun"
+msgstr "暗い太陽"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].desc
+msgid "A tall iron pillar with gears turning in its housings, and a ball of black glass held in iron claws."
+msgstr "歯車が回る高い鉄の柱と、鉄の爪がつかむ黒いガラスの玉。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].caption
+msgid "It is a very good sun. It is just not on."
+msgstr "とてもいい太陽だよ。ついてないだけ。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].name
+msgid "Three Worlds"
+msgstr "三つの世界"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].desc
+msgid "Three riveted arms carry Tidewell, Verdance and Ochre slowly round the pillar."
+msgstr "リベットどめの三本の腕が、Tidewell、Verdance、Ochreをのせて柱のまわりをゆっくり回る。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].caption
+msgid "Mind your head, Lumi. That one is an ocean."
+msgstr "頭に気をつけて、Lumi。それ、海だから。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].name
+msgid "Five Worlds"
+msgstr "五つの世界"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].desc
+msgid "Rime and Anvil join on a mast above, every planet has its moons, and the sun is lit."
+msgstr "上のマストにRimeとAnvilが加わり、どの星にも月がつき、太陽に火がともる。"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].caption
+msgid "All five in one place. I can stop using the map."
+msgstr "五つともここにある。もう地図はいらないね。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].name
+msgid "The Hanging Gardens"
+msgstr "空中庭園"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].desc
+msgid "An old casting hall turned into terraces of green, with water where the iron ran."
+msgstr "緑のテラスに生まれ変わった古い鋳造所。鉄が流れた場所を、今は水が流れる。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].name
+msgid "The Bare Hall"
+msgstr "からっぽの広間"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].desc
+msgid "The old casting hall swept clean, with its crane, the first beds and a ramp up to the first terrace."
+msgstr "きれいに掃いた古い鋳造所。クレーンと最初の花だん、一段目のテラスへのスロープがある。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].caption
+msgid "They took the roof. I call that a skylight."
+msgstr "屋根は持っていかれた。わたしは天窓って呼んでる。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].desc
+msgid "Two more terraces with bridges, ladles full of green on chains, and water running down the old pouring channel."
+msgstr "橋のあるテラスがさらに二段、鎖でつるした緑いっぱいの取鍋、そして古い湯道を流れる水。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].caption
+msgid "That channel used to carry iron. Water is easier to stand next to."
+msgstr "あの溝には鉄が流れていたんだ。水のほうが、そばに立ちやすいね。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].desc
+msgid "Trees on the roof terrace, a great slow fan, moss, blossom, and lamps in the old furnace doors."
+msgstr "屋上テラスの木々、ゆっくり回る大きなファン、コケ、花、そして古い炉の扉のランプ。"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].caption
+msgid "The fan was for the smoke. Now it just likes turning."
+msgstr "あのファンは煙のためのものだった。今はただ、回るのが好きみたい。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].name
+msgid "The Long Wire"
+msgstr "長いワイヤー"
+
+#: data/late_works.json:planets.anvil.works[long_wire].desc
+msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
+msgstr "工場の上を塔から塔へわたるワイヤーと、Lumiの席がついたフック。何度でも乗れる。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].name
+msgid "The Wire"
+msgstr "ワイヤー"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].desc
+msgid "A winch tower with a freight lift, four pylons with great wheels, and one long cable down through the old crane to the yard."
+msgstr "荷物用リフトのある巻き上げ塔、大きな輪のついた四本の柱、そして古いクレーンを抜けて庭へ下りる一本の長いワイヤー。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].caption
+msgid "The brake works. I checked it twice."
+msgstr "ブレーキはきくよ。二度確認した。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].desc
+msgid "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass."
+msgstr "輪には火の色のガラス、どの柱にも炉、そしてきみが通ると灯るワイヤーのランタン。"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].caption
+msgid "Now I can see where you are. Mostly up."
+msgstr "これできみの居場所がわかるよ。だいたい上のほう。"
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."

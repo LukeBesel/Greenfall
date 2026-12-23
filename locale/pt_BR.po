@@ -813,9 +813,21 @@ msgstr "E   Consertar a Ponte do Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Ponte do Wend aberta. Sua equipe já pode atravessar."
 
+#: planet/late/anvil/long_wire_root.gd:120
+msgid "E   Take the lift and ride the wire"
+msgstr "E   Subir no elevador e descer pelo cabo"
+
 #: planet/late/ochre/long_slide_root.gd:95
 msgid "E   Take the lift and slide down"
 msgstr "E   Subir no elevador e descer escorregando"
+
+#: planet/late/rime/ice_run_root.gd:84
+msgid "E   Take the lift and ride the bobsled"
+msgstr "E   Subir no elevador e descer de bobsled"
+
+#: planet/late/tidewell/kite_flight_root.gd:86
+msgid "E   Take the lift and fly the glider"
+msgstr "E   Subir no elevador e voar no planador"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
@@ -7415,15 +7427,15 @@ msgstr "E   Dar uma volta"
 msgid "{interact}  to the end"
 msgstr "{interact}  ir para o fim"
 
-#: systems/late/late_works.gd:301
+#: systems/late/late_works.gd:304
 msgid "E   build %s: %s"
 msgstr "E   construir %s: %s"
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:320
 msgid "Stage"
 msgstr "Etapa"
 
-#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
@@ -7431,17 +7443,17 @@ msgstr "Etapa"
 msgid "Cost"
 msgstr "Custo"
 
-#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:326 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Construir"
 
-#: systems/late/late_works.gd:332
+#: systems/late/late_works.gd:335
 msgid "Not enough %s."
 msgstr "Precisa de mais %s."
 
-#: systems/late/late_works.gd:453
+#: systems/late/late_works.gd:456
 msgid "%s: %s is built."
 msgstr "%s: %s, construção pronta."
 
@@ -18331,6 +18343,414 @@ msgstr "Lâmpadas por todo o escorregador, para descer à noite."
 #: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
 msgid "Go on. One more time."
 msgstr "Vai. Só mais uma vez."
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "The pans are full of salt, Lumi. I have run out of places to put it."
+msgstr "As salinas estão cheias, Lumi. Não tenho mais onde pôr o sal."
+
+#: data/late_works.json:planets.tidewell.lines
+msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
+msgstr "Alguém deixou esboços na plataforma. Não é trabalho, é só bonito. Construa se quiser."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].name
+msgid "The Rain Tree"
+msgstr "A Árvore da Chuva"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].desc
+msgid "A great tree of sea glass and old pipe that lets the rain fall in curtains."
+msgstr "Uma grande árvore de vidro marinho e canos velhos que deixa a chuva cair em cortinas."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].name
+msgid "The Roots"
+msgstr "As Raízes"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].desc
+msgid "A round basin on arching roots of old pipe, with a ring of low jets."
+msgstr "Uma bacia redonda sobre raízes arqueadas de cano velho, com um anel de jatos baixos."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[0].caption
+msgid "Those pipes used to carry silt."
+msgstr "Esses canos levavam lodo."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].name
+msgid "The Trunk"
+msgstr "O Tronco"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].desc
+msgid "A braided trunk, 30 metres tall, with a channel of water winding down it."
+msgstr "Um tronco trançado de 30 metros de altura, com um canal de água que desce dando voltas."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[1].caption
+msgid "The water takes the long way down."
+msgstr "A água desce pelo caminho mais longo."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].name
+msgid "The Branches"
+msgstr "Os Galhos"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].desc
+msgid "Five broad leaves of sea glass, each letting a curtain of water fall."
+msgstr "Cinco folhas largas de vidro marinho, e de cada uma cai uma cortina de água."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[2].caption
+msgid "You can stand behind the rain now, Lumi."
+msgstr "Agora você pode ficar atrás da chuva, Lumi."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].name
+msgid "The Crown"
+msgstr "A Copa"
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].desc
+msgid "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night."
+msgstr "Mais vinte folhas, com água caindo de folha em folha, iluminada por dentro à noite."
+
+#: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].caption
+msgid "It has never once been late with the rain."
+msgstr "Ela nunca se atrasou com a chuva."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].name
+msgid "The Reef Hall"
+msgstr "O Salão do Recife"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].desc
+msgid "A hall like an upturned boat, with a living reef behind the glass."
+msgstr "Um salão como um barco virado, com um recife vivo atrás do vidro."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].name
+msgid "The Upturned Hull"
+msgstr "O Casco Virado"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].desc
+msgid "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside."
+msgstr "Um salão comprido de madeira curvada e vidro verde-mar sobre um píer, com um grande tanque de recife dentro."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].caption
+msgid "Somebody built a boat upside down. It still holds water."
+msgstr "Alguém construiu um barco de cabeça para baixo. Mesmo assim, não vaza."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].name
+msgid "The Reef Tunnel"
+msgstr "O Túnel do Recife"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].desc
+msgid "The hall grows longer, and a glass tunnel runs under the water below a round skylight."
+msgstr "O salão fica mais comprido, e um túnel de vidro passa debaixo da água, sob uma claraboia redonda."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[1].caption
+msgid "You can walk under the sea now. Your feet stay dry."
+msgstr "Agora você pode andar debaixo do mar. Com os pés secos."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].name
+msgid "The Living Garden"
+msgstr "O Jardim Vivo"
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].desc
+msgid "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder."
+msgstr "Tanques de recife nas paredes, torres de coral junto à porta e águas-vivas flutuando num cilindro alto de vidro."
+
+#: data/late_works.json:planets.tidewell.works[reef_hall].stages[2].caption
+msgid "The jellyfish have the best view. They have not said so."
+msgstr "As águas-vivas têm a melhor vista. Elas não comentaram."
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].name
+msgid "The Kite Flight"
+msgstr "O Voo da Pipa"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].desc
+msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
+msgstr "Um planador que leva Lumi até o mar e de volta para casa. Ele pode voar quantas vezes quiser."
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].name
+msgid "The Launch Mast"
+msgstr "O Mastro de Lançamento"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].desc
+msgid "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard."
+msgstr "O mastro alto de uma draga com elevador, trilho de lançamento e um planador de lona, e um deque de pouso perto do pátio."
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].caption
+msgid "It has no engine. I checked twice."
+msgstr "Não tem motor. Conferi duas vezes."
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].name
+msgid "The Night Rigging"
+msgstr "O Cordame Noturno"
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].desc
+msgid "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water."
+msgstr "Duas velas altas listradas, fileiras de bandeiras de sinalização, um segundo planador e luzes nas asas, no deque e na água."
+
+#: data/late_works.json:planets.tidewell.works[kite_flight].stages[1].caption
+msgid "The flags say something. Probably hello."
+msgstr "As bandeiras dizem alguma coisa. Provavelmente oi."
+
+#: data/late_works.json:planets.rime.lines
+msgid "We have more ice than Rime does, Lumi. That cannot be right."
+msgstr "Temos mais gelo do que Rime, Lumi. Isso não pode estar certo."
+
+#: data/late_works.json:planets.rime.lines
+msgid "The old crew pinned three drawings to the pad. Not work. Things they wished for."
+msgstr "A antiga equipe prendeu três desenhos na plataforma. Não é trabalho. São coisas que eles desejavam."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].name
+msgid "The Winter Wheel"
+msgstr "A Roda de Inverno"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].desc
+msgid "A slow wheel with warm cabins, built from four old drill derricks."
+msgstr "Uma roda lenta com cabines quentinhas, feita de quatro velhas torres de perfuração."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].name
+msgid "The Four Derricks"
+msgstr "As Quatro Torres"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].desc
+msgid "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them."
+msgstr "Quatro velhas torres de perfuração se apoiam umas nas outras sobre uma base de pedra na neve, com um cubo de aço no meio."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[0].caption
+msgid "They spent years going down. Now they hold something up."
+msgstr "Passaram anos indo para baixo. Agora seguram algo no alto."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].name
+msgid "The Great Rim"
+msgstr "O Grande Aro"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].desc
+msgid "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still."
+msgstr "Um aro duplo de aço com raios esticados e rodas de tração de borracha ao pé. Ainda está parado."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[1].caption
+msgid "It is very round, Lumi. I checked."
+msgstr "É bem redonda, Lumi. Eu conferi."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].name
+msgid "The Cabins"
+msgstr "As Cabines"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].desc
+msgid "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes."
+msgstr "Dezoito cabines redondas com janelas quentinhas e dois deques de embarque. A roda dá uma volta em quatro minutos."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[2].caption
+msgid "Four minutes to go round. Nobody here is late for anything."
+msgstr "Quatro minutos por volta. Ninguém aqui está atrasado para nada."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].name
+msgid "The Snow Star"
+msgstr "A Estrela de Neve"
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].desc
+msgid "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches."
+msgstr "Uma estrela de vidro de pingente de gelo entre os raios, com lâmpadas, e uma pracinha com lanternas, pinheiros em vasos e bancos."
+
+#: data/late_works.json:planets.rime.works[winter_wheel].stages[3].caption
+msgid "The biggest snowflake on Rime. It does not melt. I asked."
+msgstr "O maior floco de neve de Rime. Não derrete. Eu perguntei."
+
+#: data/late_works.json:planets.rime.works[bath_house].name
+msgid "The Warm House"
+msgstr "A Casa Quente"
+
+#: data/late_works.json:planets.rime.works[bath_house].desc
+msgid "A bath house over the hot springs, with terraces, pools and lamps."
+msgstr "Uma casa de banhos sobre as fontes termais, com terraços, piscinas e lâmpadas."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].name
+msgid "The Lower Hall"
+msgstr "O Salão de Baixo"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].desc
+msgid "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney."
+msgstr "Um salão de madeira sob muita neve, com uma grande piscina quente, uma lareira de pedra e uma chaminé alta."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[0].caption
+msgid "Wipe your feet, Lumi. It has a proper floor."
+msgstr "Limpe os pés, Lumi. Aqui tem piso de verdade."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].name data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].name
+msgid "The Terraces"
+msgstr "Os Terraços"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].desc
+msgid "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower."
+msgstr "Duas piscinas ao ar livre em terraços de pedra e um corredor coberto com janelas de papel que sobe até uma torrezinha."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[1].caption
+msgid "Outside, in the snow, in warm water. I see the point now."
+msgstr "Lá fora, na neve, em água quente. Agora eu entendi a graça."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].name
+msgid "The Upper House"
+msgstr "A Casa de Cima"
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].desc
+msgid "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps."
+msgstr "Uma casa alta com claraboia, uma terceira piscina, uma cascata quente, musgo, flores de inverno e cordões de lâmpadas."
+
+#: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
+msgid "The miners drilled for heat for years. It was just waiting to be asked."
+msgstr "Os mineiros perfuraram anos atrás de calor. Ele só esperava que alguém pedisse."
+
+#: data/late_works.json:planets.rime.works[ice_run].name
+msgid "The Ice Run"
+msgstr "A Pista de Gelo"
+
+#: data/late_works.json:planets.rime.works[ice_run].desc
+msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
+msgstr "Uma pista de bobsled de gelo azul, de uma torre de perfuração até o pátio. Lumi pode descer quantas vezes quiser."
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].name
+msgid "The Run"
+msgstr "A Pista"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].desc
+msgid "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard."
+msgstr "Uma casa de largada numa torre, um elevador e 485 metros de gelo azul inclinado, atravessando um bloco de gelo e descendo até o pátio."
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[0].caption
+msgid "They drilled down for years. You can go down in forty seconds."
+msgstr "Eles levaram anos para descer. Você desce em quarenta segundos."
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].name data/late_works.json:planets.anvil.works[long_wire].stages[1].name
+msgid "The Night Dress"
+msgstr "O Traje da Noite"
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].desc
+msgid "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow."
+msgstr "Lâmpadas congeladas nas paredes de gelo, lanternas nos cavaletes, bandeiras e uma pequena arquibancada com convidados de neve."
+
+#: data/late_works.json:planets.rime.works[ice_run].stages[1].caption
+msgid "The crowd is cold, but they mean well."
+msgstr "A plateia é fria, mas tem boas intenções."
+
+#: data/late_works.json:planets.anvil.lines
+msgid "We could buy a second planet, Lumi. I checked. None are for sale."
+msgstr "Dava para comprar um segundo planeta, Lumi. Eu conferi. Nenhum está à venda."
+
+#: data/late_works.json:planets.anvil.lines
+msgid "So here is what the founders drew when nobody was looking. Build it because it is nice."
+msgstr "Então aqui está o que os fundidores desenhavam quando ninguém olhava. Construa porque é bonito."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].name
+msgid "The Great Orrery"
+msgstr "O Grande Planetário"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].desc
+msgid "Iron arms that carry the five planets slowly round a sun of glass."
+msgstr "Braços de ferro que levam os cinco planetas devagar em volta de um sol de vidro."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].name
+msgid "The Great Gears"
+msgstr "As Grandes Engrenagens"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].desc
+msgid "A round plinth of slag and iron, with three great wheels half sunk in the ground and firelight under them."
+msgstr "Uma base redonda de escória e ferro, com três grandes rodas meio enterradas no chão e luz de fogo embaixo delas."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[0].caption
+msgid "Someone wound this up and forgot to add the clock."
+msgstr "Alguém deu corda nisso e esqueceu de pôr o relógio."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].name
+msgid "The Dark Sun"
+msgstr "O Sol Escuro"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].desc
+msgid "A tall iron pillar with gears turning in its housings, and a ball of black glass held in iron claws."
+msgstr "Um pilar alto de ferro com engrenagens girando por dentro e uma bola de vidro preto presa em garras de ferro."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[1].caption
+msgid "It is a very good sun. It is just not on."
+msgstr "É um sol muito bom. Só não está aceso."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].name
+msgid "Three Worlds"
+msgstr "Três Mundos"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].desc
+msgid "Three riveted arms carry Tidewell, Verdance and Ochre slowly round the pillar."
+msgstr "Três braços rebitados levam Tidewell, Verdance e Ochre devagar em volta do pilar."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[2].caption
+msgid "Mind your head, Lumi. That one is an ocean."
+msgstr "Cuidado com a cabeça, Lumi. Aquele ali é um oceano."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].name
+msgid "Five Worlds"
+msgstr "Cinco Mundos"
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].desc
+msgid "Rime and Anvil join on a mast above, every planet has its moons, and the sun is lit."
+msgstr "Rime e Anvil entram num mastro mais acima, cada planeta tem suas luas, e o sol está aceso."
+
+#: data/late_works.json:planets.anvil.works[great_orrery].stages[3].caption
+msgid "All five in one place. I can stop using the map."
+msgstr "Os cinco num lugar só. Posso parar de usar o mapa."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].name
+msgid "The Hanging Gardens"
+msgstr "Os Jardins Suspensos"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].desc
+msgid "An old casting hall turned into terraces of green, with water where the iron ran."
+msgstr "Um velho salão de fundição transformado em terraços verdes, com água por onde o ferro corria."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].name
+msgid "The Bare Hall"
+msgstr "O Salão Vazio"
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].desc
+msgid "The old casting hall swept clean, with its crane, the first beds and a ramp up to the first terrace."
+msgstr "O velho salão de fundição bem varrido, com seu guindaste, os primeiros canteiros e uma rampa até o primeiro terraço."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[0].caption
+msgid "They took the roof. I call that a skylight."
+msgstr "Levaram o telhado. Eu chamo isso de claraboia."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].desc
+msgid "Two more terraces with bridges, ladles full of green on chains, and water running down the old pouring channel."
+msgstr "Mais dois terraços com pontes, panelas de fundição cheias de verde em correntes e água descendo pelo velho canal de vazamento."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[1].caption
+msgid "That channel used to carry iron. Water is easier to stand next to."
+msgstr "Esse canal levava ferro. É mais fácil ficar perto da água."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].desc
+msgid "Trees on the roof terrace, a great slow fan, moss, blossom, and lamps in the old furnace doors."
+msgstr "Árvores no terraço do telhado, um grande ventilador lento, musgo, flores e lâmpadas nas velhas portas dos fornos."
+
+#: data/late_works.json:planets.anvil.works[hanging_gardens].stages[2].caption
+msgid "The fan was for the smoke. Now it just likes turning."
+msgstr "O ventilador era para a fumaça. Agora ele só gosta de girar."
+
+#: data/late_works.json:planets.anvil.works[long_wire].name
+msgid "The Long Wire"
+msgstr "O Longo Cabo"
+
+#: data/late_works.json:planets.anvil.works[long_wire].desc
+msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
+msgstr "Um cabo de torre em torre sobre a usina e um gancho com um assento para Lumi. Ele pode andar quantas vezes quiser."
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].name
+msgid "The Wire"
+msgstr "O Cabo"
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].desc
+msgid "A winch tower with a freight lift, four pylons with great wheels, and one long cable down through the old crane to the yard."
+msgstr "Uma torre de guincho com elevador de carga, quatro pilares com grandes rodas e um longo cabo que desce pelo velho guindaste até o pátio."
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[0].caption
+msgid "The brake works. I checked it twice."
+msgstr "O freio funciona. Conferi duas vezes."
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].desc
+msgid "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass."
+msgstr "Vidro cor de brasa nas rodas, um forno em cada pilar e lanternas no cabo que acendem quando você passa."
+
+#: data/late_works.json:planets.anvil.works[long_wire].stages[1].caption
+msgid "Now I can see where you are. Mostly up."
+msgstr "Agora dá para ver onde você está. Quase sempre no alto."
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."

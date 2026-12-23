@@ -228,7 +228,10 @@ func _stand(id: String, n: int, solid: bool = true) -> Node3D:
 		push_warning("[late-works] no model for %s" % id)
 		w["stage"] = n  # asked once
 		return null
-	var root: Node3D = script.call("build", n, {"low": Settings.quality == 0, "seed": hash(id)})
+	var at: Transform3D = w["frame"]
+	var land: SphereTerrain = _orbit().globe.terrain
+	var ground := func(p: Vector3) -> float: return (at.affine_inverse() * land.ground((at * p).normalized())).y
+	var root: Node3D = script.call("build", n, {"low": Settings.quality == 0, "seed": hash(id), "ground": ground})
 	root.name = "Late_%s" % id
 	add_child(root)
 	root.global_transform = w["frame"]
