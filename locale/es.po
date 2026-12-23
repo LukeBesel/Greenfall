@@ -827,7 +827,7 @@ msgstr "El último horno se ha apagado. Anvil puede volver a respirar."
 msgid "Load 42"
 msgstr "Carga 42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "Camino iluminado: de %s a %s"
 

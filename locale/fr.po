@@ -827,7 +827,7 @@ msgstr "Le dernier fourneau est éteint. Anvil peut respirer de nouveau."
 msgid "Load 42"
 msgstr "Chargement 42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "Route éclairée : %s – %s"
 

@@ -826,7 +826,7 @@ msgstr ""
 msgid "Load 42"
 msgstr ""
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr ""
 

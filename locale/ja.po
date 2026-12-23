@@ -827,7 +827,7 @@ msgstr "最後の炉が消えた。Anvilはまた息ができる。"
 msgid "Load 42"
 msgstr "積み荷42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "道に明かりがついた：%s〜%s"
 

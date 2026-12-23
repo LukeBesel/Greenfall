@@ -827,7 +827,7 @@ msgstr "最后一座熔炉熄灭了。Anvil 又能呼吸了。"
 msgid "Load 42"
 msgstr "第 42 车"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "道路已点亮：%s至%s"
 
