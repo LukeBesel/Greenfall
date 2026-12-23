@@ -335,7 +335,7 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	var how: String
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
-			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
+			PadGlyphs.event_name(Settings.binding("cmd_paint", true)), PadGlyphs.event_name(Settings.binding("cmd_erase", true)), back_key(true)]
 	elif p_cmd._paint_key != KEY_NONE:
 		# A trackpad can still point at the block while both strokes use keys.
 		var paint := SphereCommand.paint_binding("scoop")
@@ -359,8 +359,9 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 			controls.append(TranslationServer.translate("Click %s to send the nearest robot") % label)
 		else:
 			controls.append(TranslationServer.translate("%s · Send nearest robot") % label)
-	if p_cmd.roles().size() > 1:
-		var next := PadGlyphs.event_name(Settings._joy(JOY_BUTTON_Y)) if pad else KeyNames.label(Settings._key(KEY_TAB))
+	var role_key := Settings.binding("cmd_next_role", pad)
+	if p_cmd.roles().size() > 1 and role_key:
+		var next := PadGlyphs.event_name(role_key) if pad else Settings.event_label(role_key)
 		controls.append(TranslationServer.translate("%s · Next job") % next)
 	return [what, how, "   ".join(controls)]
 
