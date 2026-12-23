@@ -24,6 +24,13 @@ static func planet() -> String:
 	return PlanetCfg.current_or("verdance")
 
 
+## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,
+## funded actions, pay shown on the card). On for every planet unless its planet.json says
+## "features": {"guidance": false}. What only belongs to Verdance's own story asks for its id.
+static func guided(p: String = "") -> bool:
+	return PlanetCfg.has_feature(p if p != "" else planet(), "guidance")
+
+
 static func generated(p: String) -> bool:
 	return str(PlanetCfg.value(p, "hub_steps", "generated")) == "generated" and HubPlan.has_plan(p)
 
@@ -117,6 +124,10 @@ static func _fly_why(p: String, e: Dictionary, k: int) -> String:
 ## minus the shared hub steps). In "objectives" an entry {"hub": k} stands for hub k's generated
 ## steps (a rocket upgrade when the rocket cannot keep k hubs, hub_fly_k, hub_wake_k); {"hubs":
 ## "rest"} for every main-path hub not placed yet. Without the file nothing changes.
+## A step may carry its own "hint": the card shows it once the player has stood still on the step for
+## a while (Objectives._nudge_tick), or while the step waits (wait_flag, needs_bench). A goal may
+## carry its own "why". A planet_pct step with bases still to come after it also offers the flight
+## to the next one ("_flights", set here).
 static func own_chain(p: String) -> Dictionary:
 	return PlanetFiles.read(p, "route.json")
 
@@ -156,4 +167,9 @@ static func expand_own(list: Array, p: String) -> Array:
 		var c: Dictionary = e.duplicate(true)
 		c["_planet"] = p
 		out.append(c)
+	var more := false
+	for i: int in range(out.size() - 1, -1, -1):
+		if more and out[i].get("type") == "planet_pct":
+			out[i]["_flights"] = true
+		more = more or is_hub_step(out[i])
 	return out
