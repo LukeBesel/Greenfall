@@ -1138,15 +1138,16 @@ func _process(delta: float) -> void:
 	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if look != Vector2.ZERO and free:
+	var here: bool = not InputGuard.away  # a controller goes on sending behind another window
+	if look != Vector2.ZERO and free and here:
 		_yaw += look.x * delta * 2.2
 		_pitch = clampf(_pitch + look.y * delta * 1.6, -PITCH_MAX, PITCH_MAX)
 		_spin = Vector2.ZERO
 		_homing = false
 		_turned()
-	if _pad_held("zoom_in"):
+	if here and _pad_held("zoom_in"):
 		_zoom_to = maxf(ZOOM_MIN, _zoom_to * (1.0 - delta * 1.2))
-	elif _pad_held("zoom_out"):
+	elif here and _pad_held("zoom_out"):
 		_zoom_to = minf(ZOOM_MAX, _zoom_to * (1.0 + delta * 1.2))
 	if _drag:  # [v10ui] what the hand is doing now is the speed the globe keeps when let go
 		_drag_still += delta
