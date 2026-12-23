@@ -50,7 +50,10 @@ func test_the_spots_have_prices_and_signs() -> void:
 		var c: Dictionary = FarYard.cost("verdance", id)
 		assert_gt(float(c.get("cubes", 0)), 0.0, "%s has a price" % id)
 		var sign_id: String = str((FarYard.SPOTS[id] as Array)[3])
-		assert_ne(str(MachineArt.sign_def(sign_id).get("icon", "")), "", "%s has a picture sign" % id)
+		if id == SLED_POST:
+			assert_eq(sign_id, "", "no picture shows a Sled Post: none, not another machine's")
+		else:
+			assert_ne(str(MachineArt.sign_def(sign_id).get("icon", "")), "", "%s has a picture sign" % id)
 		assert_ne(FarYard.title(id), id)
 	var sign := MachineArt.sign_post("locker", 2.1).mi(0.12, "S")
 	autofree(sign)
@@ -639,6 +642,32 @@ func test_a_far_sled_post_needs_a_sled_and_is_paid_for_once() -> void:
 	assert_false(yard.build(7, SLED_POST), "another base's is paid for too")
 	assert_false(FarYard.is_built(7, SLED_POST))
 	assert_false(YardBuilds.built(SLED_POST), "nor does the home yard get one")
+
+
+## A workbench lists the start yard's builds wherever it stands. With a sled and no post at home, a far
+## base's sold the start yard's Sled Post while the marked spot beside the player stayed empty.
+func test_a_far_workbench_does_not_sell_the_start_yards_sled_post() -> void:
+	var was: Dictionary = GameState.world
+	GameState.world = {}
+	Camp.set_bench_ok(true)
+	GameState.flags[SledPost.FLAG] = true
+	GameState.currencies = {"cubes": BigNum.from_float(5000.0), "parts": BigNum.from_float(500.0)}
+	_own_sled(1)
+	var yard := _yards([9])
+	var w: Node = yard.so.w
+	yard.so.hub_frame = autofree(HubFrame.new())
+	var sold := func() -> bool: return BenchLists._base(w).any(func(r: Dictionary) -> bool: return r["id"] == SLED_POST)
+	yard.so.hub_frame.hub = 0
+	assert_true(sold.call(), "the start yard's workbench has its own")
+	yard.so.hub_frame.hub = 9
+	assert_eq(yard.site(), 9)
+	assert_false(sold.call(), "base 9's leaves it to the marked spot there")
+	assert_false(HubBuilds.build(w, SLED_POST))
+	assert_false(YardBuilds.built(SLED_POST), "nothing goes up in the start yard")
+	assert_eq(GameState.get_currency("cubes").to_float(), 5000.0, "no charge")
+	yard.so.hub_frame.hub = 0
+	assert_true(HubBuilds.build(w, SLED_POST), "at home it is still for sale")
+	GameState.world = was
 
 
 func test_a_far_sled_post_is_saved_and_an_older_save_has_none() -> void:

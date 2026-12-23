@@ -306,6 +306,14 @@ static func _sled_post(fy: FarYard, site: int, nm: String) -> void:
 	if not fy.has_room(site, SledPost.ID):
 		print("%s %s: no room for a Sled Post in this yard" % [TAG, nm])
 		return
+	var ground := TargetReach.for_world(fy.so.w, true, fy.so.w.get("patch") as Node)
+	var at: Vector3 = (fy.spot_node(site, SledPost.ID).get_parent() as Node3D).global_position
+	var park: Transform3D = fy.sled_park(site)
+	var taken: PackedStringArray = []
+	for p: Vector3 in [at, park.origin, park * Vector3(0, 0, 0.85), park * Vector3(0, 0, -0.85)]:
+		if ground.why(p) != "":
+			taken.append(ground.why(p))
+	_check(taken.is_empty(), "%s: nothing stands on the Sled Post's ground or where a called sled parks%s" % [nm, "" if taken.is_empty() else " (%s)" % ", ".join(taken)])
 	var level: int = int(GameState.upgrades.get(HoverSled.UPGRADE_ID, 0))
 	var price: Dictionary = FarYard.cost(fy.planet, SledPost.ID)
 	_set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))

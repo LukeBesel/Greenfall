@@ -32,13 +32,13 @@ const SPOTS: Dictionary = {
 	"bench": [Vector3(-8.0, 0, 7.5), PI * 0.5, Vector2(2.8, 1.6), "workbench", 3.0],
 	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5, Vector2(1.9, 1.4), "locker", 2.4],
 	"bot_bay": [Vector3(8.0, 0, 7.6), -PI * 0.5, Vector2(3.2, 2.6), "bot_bay", 2.6],
-	"sled_post": [Vector3(9.3, 0, -3.6), 0.0, Vector2(1.6, 1.6), "signal_tower", 2.2],  # the rocket pad + SledPost.POST; the sign: a mast calling
+	"sled_post": [Vector3(9.3, 0, -3.6), 0.0, Vector2(1.6, 1.6), "", 2.2],  # the rocket pad + SledPost.POST; no sign: no picture of it, the prompt names it
 }
 const ORDER: Array[String] = ["bench", "locker", "bot_bay", "sled_post"]
 ## Spots whose sign post stands on the front corner away from the rocket. The Locker's stood 0.5 m
 ## from the line between the play camera and Lumi at the rocket's E spot (as after landing), its
-## panel over him (tools/walk_bases.gd sightlines). The Sled Post's near corner is the parked sled's side.
-const SIGN_FAR_CORNER: Array[String] = ["locker", "sled_post"]
+## panel over him (tools/walk_bases.gd sightlines).
+const SIGN_FAR_CORNER: Array[String] = ["locker"]
 
 ## [journey] The first rocket is built on the launch pad of the base the plan marks first_rocket
 ## (Garden Row: Lumi walks there, owner 8 Dec): a marked spot on its rocket pad while the story
@@ -201,6 +201,12 @@ func site() -> int:
 	return s if s > 0 and _roots.has(s) else -1
 
 
+## Whether Lumi is at a far base, whose machines have marked spots of their own.
+static func at_far_base(world: Node) -> bool:
+	var fy: FarYard = FarYard.of(world)
+	return fy != null and fy.site() > 0
+
+
 ## The hub Lumi is at: HubPurpose's, or (a planet with no hubs[], where HubPurpose stands idle)
 ## the hub frame's, as HubPurpose reads it. -1 between hubs and in the hop.
 func _here() -> int:
@@ -215,6 +221,12 @@ func _here() -> int:
 func spot_point(i: int, id: String) -> Variant:
 	var e: Node3D = _e.get("%d:%s" % [i, id]) as Node3D
 	return e.global_position if e and e.is_inside_tree() else null
+
+
+## Where a hover-sled called to base `i`'s Sled Post parks, built or not (its world transform), or null.
+func sled_park(i: int) -> Variant:
+	var e: Node3D = _e.get("%d:%s" % [i, SledPost.ID]) as Node3D
+	return (e.get_parent() as Node3D).global_transform * Transform3D(Basis(), SledPost.PARK - SledPost.POST) if e and e.is_inside_tree() else null
 
 
 ## The built workbench of the far base Lumi is at, else null.

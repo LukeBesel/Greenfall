@@ -287,6 +287,10 @@ static func _far_post() -> void:
 	var mark: Node3D = fy.spot_node(FAR, SledPost.ID)
 	_check(SledPost.is_built() and not post.visible and not FarYard.is_built(FAR, SledPost.ID) and mark != null and mark.visible,
 		"%s: home has its post, here only a marked spot" % nm)
+	var home_built: Dictionary = YardBuilds.state()["built"]
+	home_built.erase(SledPost.ID)  # as for a player who bought none at home
+	_check(not HubBuilds.available(w).any(func(e: Dictionary) -> bool: return e["id"] == SledPost.ID), "%s: its workbench does not sell the start yard's Sled Post" % nm)
+	home_built[SledPost.ID] = true
 	var price: Dictionary = FarYard.cost(fy.planet, SledPost.ID)
 	WalkStations._set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
 	var spot: Vector3 = fy.spot_point(FAR, SledPost.ID)

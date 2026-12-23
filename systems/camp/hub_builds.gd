@@ -177,6 +177,8 @@ static func listed(world: Node, id: String) -> bool:
 		return false
 	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
 		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
+	if id == SledPost.ID and FarYard.at_far_base(world):
+		return false  # bought at that base's own marked spot: from this list it would go up in the start yard
 	match id:
 		"trash_bin":  # its first level is built on the marked spot in the yard
 			return Camp.bin_ok()
