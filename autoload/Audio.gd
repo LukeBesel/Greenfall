@@ -1150,6 +1150,7 @@ var film_plays: bool = false:
 		_sync_world_pause()
 var _world_paused: bool = false
 var _held: Array[WeakRef] = []
+var _tree_stood: bool = false  # the tree was paused at the last look
 
 
 ## Holds the world's sound paused for `owner_id` (StoryPause) until released.
@@ -1171,8 +1172,13 @@ func holds(p: Node) -> bool:
 
 
 func _sync_world_pause() -> void:
-	var want: bool = (is_inside_tree() and get_tree().paused and not film_plays) or not _world_holds.is_empty()
+	var stands: bool = is_inside_tree() and get_tree().paused
+	var goes_on: bool = _tree_stood and not stands
+	_tree_stood = stands
+	var want: bool = (stands and not film_plays) or not _world_holds.is_empty()
 	if want == _world_paused:
+		if want and goes_on:  # the engine let go of every player that stopped with the tree; a hold still wants these quiet
+			_keep_held(true)
 		return
 	_world_paused = want
 	if want:
@@ -1182,11 +1188,15 @@ func _sync_world_pause() -> void:
 				p.set("stream_paused", true)
 				_held.append(weakref(p))
 	else:
-		for w: WeakRef in _held:
-			var p: Node = w.get_ref() as Node
-			if p != null and is_instance_valid(p):
-				p.set("stream_paused", false)
+		_keep_held(false)
 		_held.clear()
+
+
+func _keep_held(on: bool) -> void:
+	for w: WeakRef in _held:
+		var p: Node = w.get_ref() as Node
+		if p != null and is_instance_valid(p):
+			p.set("stream_paused", on)
 
 
 ## Every AudioStreamPlayer / 2D / 3D under `root` on a world bus (all except UI).
