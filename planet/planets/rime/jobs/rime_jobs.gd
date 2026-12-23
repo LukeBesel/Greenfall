@@ -16,11 +16,12 @@ func _init() -> void:
 
 
 func _leave() -> void:
-	super()
-	if is_instance_valid(game):
-		game.process_mode = Node.PROCESS_MODE_DISABLED  # its base's step is gone this very frame
+	if is_instance_valid(game):  # out of the tree while its base's step is still here: it may tidy up by it
+		if game.get_parent() != null:
+			game.get_parent().remove_child(game)
 		game.queue_free()
 	game = null
+	super()
 
 
 func _arrive() -> void:

@@ -867,7 +867,7 @@ func _on_completed(_i: int) -> void:
 		# Put the payment in the existing picture slot for this flash.
 		_pic.set_kind(Currencies.local_icon())
 	if clear_paid:
-		set_title(tr("First hex clean!") if _displayed_step == "hex" else tr("Milestone: %d hexes clean!") % 10)
+		set_title(tr("First hex clean!") if _displayed_step == "hex" else tr("Milestone: %d hexes clean!") % int(objectives.target_of(objectives.chain[_i])))
 		_count.text = "+%s %s" % [Settings.fmt(paid), Currencies.local_unit()]
 	# The last action already landed. Keep the green title, progress
 	# flash and reward together without telling Lumi to do it again.

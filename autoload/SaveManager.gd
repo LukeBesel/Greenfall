@@ -161,6 +161,8 @@ func delete_profile(n: int) -> void:
 			SteamService.on_deleted(dir.path_join(nm))
 	record_erased(dir, gone, newest)
 	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
+	for c: String in SteamCloud.conflicts(dir):  # and the other computer's versions of it
+		remove_tree(dir.path_join(c))
 
 
 ## [o170] Removes a folder and everything under it (no-op when absent).
@@ -484,6 +486,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)
+	CradleMode.ProfileEcho.stamp(d)
 	if background:
 		var box: Array = [false]
 		var jobs: Array = _gather_jobs
@@ -558,6 +561,11 @@ func load_game() -> bool:
 		if damage_notice == "":
 			damage_notice = tr("This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.")
 			_notice_wait = NOTICE_DELAY
+	if CradleMode.recovered_notice != "":
+		if damage_notice == "":
+			damage_notice = CradleMode.recovered_notice
+			_notice_wait = NOTICE_DELAY
+		CradleMode.recovered_notice = ""
 	GameState.from_dict(migrate(d))
 	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
 	# apply the other half of every settlement only one of them recorded. Before the shared Parts

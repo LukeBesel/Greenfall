@@ -749,7 +749,7 @@ func _after_film() -> void:
 		await roll.finished
 		_reach("credits")
 	var to_map: bool = false
-	if onward and Homeward.current_planet() == 0 and Homeward.planet_open(1):
+	if onward and Homeward.current_planet() == 0 and Homeward.planet_open(1) and Homeward.world_of(1) < 0:
 		var card := ToBeContinued.new()
 		add_child(card)
 		card.open_next(1)

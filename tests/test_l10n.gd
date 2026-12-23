@@ -317,6 +317,7 @@ func test_close_buttons_with_a_key_follow_a_language_change() -> void:
 	TranslationServer.set_locale("de")
 	await get_tree().process_frame
 	for screen: Node in [book, bench]:
-		var close: Button = screen.get("_close_btn")
-		assert_string_contains(close.text, "Schließen  [")
+		var close: CloseButton = screen.get("_close_btn")
+		assert_eq(close.text, "Schließen")
+		assert_eq(close.glyph.action, "ui_cancel", "with its key drawn beside the word")
 	TranslationServer.set_locale(was)

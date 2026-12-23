@@ -123,6 +123,41 @@ func test_the_codex_key_does_nothing_during_a_beat() -> void:
 	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls are back")
 
 
+## A planet's own films (Tidewell's harbour answer, Ochre's road switch, the 100% moments) are made by
+## nodes that came into the world before its screens, and those hear a key first. Tab opened the map
+## over the film, and closing the map gave Lumi's keys and the HUD back in the middle of it.
+func test_a_film_made_by_an_early_node_owns_the_keys_too() -> void:
+	await _settle()
+	var so: SliceOrbit = _so()
+	var juno: JunoHub = JunoHub.of(_world)
+	var input: PlayerInput = (_world.get("patch") as Patch).input as PlayerInput
+	var owner_ := Node3D.new()
+	_world.add_child(owner_)
+	_world.move_child(owner_, 0)
+	var film := Cine.new()
+	film.world = _world
+	owner_.add_child(film)
+	film.begin()
+	await _wait(0.3)
+	await _tap("open_globe")
+	assert_false(so.layers.survey.is_open, "the map key does not open the map over the film")
+	if so.layers.survey.is_open:
+		so.layers.survey.close_view()
+	await _tap("open_juno")
+	assert_false(juno.is_open, "nor Juno's key her pages")
+	if juno.is_open:
+		juno.close()
+	assert_false(input.enabled, "Lumi stands still while the film runs")
+	assert_false(film.skipped)
+	await _tap("pause")
+	assert_true(film.skipped, "Esc skips it")
+	film.end()
+	await _wait(1.6)
+	await _settle()
+	assert_true(input.enabled, "Lumi's controls are back")
+	owner_.queue_free()
+
+
 func test_esc_still_opens_the_pause_menu_in_play() -> void:
 	await _settle()
 	var pm: PauseMenu = _world.get("pause_menu")

@@ -143,10 +143,12 @@ func test_a_new_game_that_cannot_be_written_names_the_disk() -> void:
 ## Two looks earned just before Quit: the second card came up on the title, or in the next profile.
 func test_the_title_drops_the_unlock_cards_of_the_game_just_left() -> void:
 	var was := SaveManager.enabled
+	var music := Tunes.context()
 	Designs.pending_toasts.append("sprout")
 	var title := (load("res://scenes/main_menu.tscn") as PackedScene).instantiate()
 	add_child(title)
 	assert_eq(Designs.pending_toasts.size(), 0)
 	title.free()
+	Tunes.set_context(music)  # the title put its own song on, which would play into the next tests
 	Designs.pending_toasts.clear()
 	SaveManager.enabled = was

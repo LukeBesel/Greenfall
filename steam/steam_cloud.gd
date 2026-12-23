@@ -7,7 +7,8 @@ extends RefCounted
 ## Conflict rule: the copy with the newest save time wins. "Save time" is the saved_unix stamp
 ## inside the save (GameState.to_dict), which survives copies and clock-skewed file systems; the
 ## Steam file timestamp / local mtime are only used when a save cannot be parsed. Ties keep local.
-## A cloud copy that replaces a local save leaves the old local file as <name>.local_bak.
+## The losing side is kept in conflict_<unix>/. When both sides were played since they last agreed,
+## the title asks which one to play (steam/cloud_versions.gd, ui/version_choice.gd).
 
 var api: Object
 ## [O121] A local save that was erased on another computer is renamed to this, not deleted.
@@ -109,7 +110,52 @@ func push(local_path: String, name: String = "") -> bool:
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(local_path)
 	if not complete_save(bytes):
 		return false
-	return bool(api.call("fileWrite", remote, bytes, bytes.size()))
+	if not bool(api.call("fileWrite", remote, bytes, bytes.size())):
+		return false
+	var base := base_of(local_path.get_base_dir())
+	base[local_path.get_file()] = FileAccess.get_md5(local_path)
+	_write_base(local_path.get_base_dir(), base)
+	return true
+
+
+## What this computer and the cloud last had in common, per folder: {save file: md5}. A side that still
+## matches it has not been played since, so the other side simply goes on from there. When neither
+## matches, the game was played on two computers and the player is asked (CloudVersions).
+const BASE_FILE: String = "cloud_base.json"
+
+
+static func base_of(dir: String) -> Dictionary:
+	var path := dir.path_join(BASE_FILE)
+	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	return v if v is Dictionary else {}
+
+
+static func _write_base(dir: String, base: Dictionary) -> void:
+	var f := FileAccess.open(dir.path_join(BASE_FILE), FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(base))
+
+
+static func forget_base(path: String) -> void:
+	var base := base_of(path.get_base_dir())
+	if base.erase(path.get_file()):
+		_write_base(path.get_base_dir(), base)
+
+
+## Pure: both sides hold worlds, and neither is the other one played on. `cloud` and `local` are
+## {save file: md5} of the readable saves. Only worlds count: a profile file is also written by the title.
+static func both_played(base: Dictionary, cloud: Dictionary, local: Dictionary, cloud_newer: bool) -> bool:
+	var sets: Array[Dictionary] = []
+	for d: Dictionary in [base, cloud, local]:
+		var worlds := {}
+		for nm: String in d:
+			if nm.begins_with("slot_"):
+				worlds[nm] = d[nm]
+		sets.append(worlds)
+	if sets[1].is_empty() or sets[2].is_empty() or sets[1] == sets[2]:
+		return false
+	# A side that goes on from the common one is always stamped later (CradleMode.save_profile, O110).
+	return not (sets[2] == sets[0] if cloud_newer else sets[1] == sets[0])
 
 
 ## [worlds2] Saves uploaded before save profiles existed (no prefix) become profile 1's, so an old
@@ -300,6 +346,7 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 			local_names[nm] = true
 	# Read the whole cloud set first. One unreadable listed file: keep everything local, upload nothing.
 	var cloud: Dictionary = {}
+	var cloud_sums: Dictionary = {}
 	var cloud_stamp: float = 0.0
 	for nm: String in cloud_names:
 		var bytes: PackedByteArray = read(prefix + nm)
@@ -320,13 +367,16 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 			_unread.erase(prefix + nm)
 			continue
 		cloud[nm] = tmp
+		cloud_sums[nm] = FileAccess.get_md5(tmp)
 		cloud_stamp = maxf(cloud_stamp, float(d.get("saved_unix", 0.0)))
+	var local_sums: Dictionary = {}
 	var local_stamp: float = 0.0
 	for nm: String in local_names:
 		var p: String = dir.path_join(nm)
 		var d2: Dictionary = SaveManager.read_dict(p)
 		if not d2.is_empty():
 			local_stamp = maxf(local_stamp, saved_unix_of_file(p))
+			local_sums[nm] = FileAccess.get_md5(p)
 	var same: bool = cloud.size() == local_names.size()
 	if same:
 		for nm: String in cloud:
@@ -337,8 +387,15 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 		_drop_downloads(dir, cloud)
 		for nm: String in local_names:
 			_unread.erase(prefix + nm)
+		_write_base(dir, cloud_sums)
 		return result
-	if not cloud.is_empty() and cloud_stamp > local_stamp + 0.5:
+	var base := base_of(dir)
+	for nm: String in erased:
+		if not local_names.has(nm):
+			base.erase(nm)  # erased on purpose is not "played since"
+	var cloud_newer: bool = not cloud.is_empty() and cloud_stamp > local_stamp + 0.5
+	var ask: bool = both_played(base, cloud_sums, local_sums, cloud_newer)
+	if cloud_newer:
 		# Cloud history wins: archive the local set, then take every cloud file.
 		var arch: String = _archive_dir(dir, local_stamp)
 		for nm: String in local_names:
@@ -358,6 +415,9 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 		last_conflict = arch if DirAccess.get_files_at(arch).size() > 0 else ""
 		if last_conflict == "":
 			DirAccess.remove_absolute(arch)
+		elif ask:
+			CloudVersions.keep_whole(arch, dir, local_names, "local")
+		_write_base(dir, cloud_sums)
 		_prune(dir)
 		return result
 	# Local history wins: keep the losing cloud set aside (every copy that differs, so the other
@@ -374,6 +434,9 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 				result[nm] = "archived"
 		else:
 			DirAccess.remove_absolute(cloud[nm])
+	if ask and arch2 != "":
+		CloudVersions.keep_whole(arch2, dir, cloud, "cloud")
+	_write_base(dir, cloud_sums)
 	for nm: String in local_names:
 		_unread.erase(prefix + nm)
 		if push(dir.path_join(nm), prefix + nm):
@@ -412,7 +475,7 @@ func _merge_erased(dir: String, prefix: String) -> Dictionary:
 	return erased
 
 
-func _archive_dir(dir: String, stamp: float) -> String:
+static func _archive_dir(dir: String, stamp: float) -> String:
 	var a: String = dir.path_join("conflict_%d" % int(stamp))
 	var n: int = 1
 	while DirAccess.dir_exists_absolute(a):
@@ -445,10 +508,17 @@ static func conflicts(dir: String) -> Array:
 	return out
 
 
+## Sets that were only behind the other computer: the newest KEEP stay. Versions the player was asked
+## about have their own, longer list, and one still waiting for an answer is never removed.
 static func _prune(dir: String) -> void:
-	var all: Array = conflicts(dir)
-	while all.size() > KEEP:
-		var old: String = dir.path_join(str(all.pop_front()))
-		for f: String in DirAccess.get_files_at(old):
-			DirAccess.remove_absolute(old.path_join(f))
-		DirAccess.remove_absolute(old)
+	var behind: Array = []
+	var asked: Array = []
+	for c: String in conflicts(dir):
+		var about := CloudVersions.about(dir.path_join(c))
+		if about.is_empty():
+			behind.append(c)
+		elif bool(about.get("asked", false)):
+			asked.append(c)
+	for list: Array in [behind, asked]:
+		while list.size() > (KEEP if list == behind else CloudVersions.KEEP):
+			SaveManager.remove_tree(dir.path_join(str(list.pop_front())))
