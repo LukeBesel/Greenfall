@@ -19,6 +19,11 @@ const SHOTS: Dictionary = {
 	"bench": [Vector3(23.2, 2.2, 2.6), Vector3(20.0, 0.8, 0.0)],
 	"locker": [Vector3(-4.0, 1.9, 7.4), Vector3(-6.4, 1.1, 4.6)],
 	"builds": [Vector3(40.5, 3.6, 6.8), Vector3(40.5, 0.6, 0.0)],
+	"nursery": [Vector3(47.6, 3.4, 4.3), Vector3(44.0, 0.45, -1.6)],  # the Robot Nursery's plot, gate toward +Z
+	"nursery_back": [Vector3(40.2, 2.6, -6.4), Vector3(44.3, 0.4, -1.6)],
+	"nursery_hutch": [Vector3(43.3, 1.5, -0.2), Vector3(45.9, 0.6, -1.1)],
+	"nursery_gate": [Vector3(42.6, 1.7, 3.0), Vector3(43.4, 0.4, 0.2)],
+	"nursery_top": [Vector3(44.0, 7.5, -1.2), Vector3(44.0, 0.0, -1.5)],
 	"stations": [Vector3(66.0, 6.0, 13.0), Vector3(66.0, 0.8, 0.0)],
 	"tower": [Vector3(90.0, 4.5, 15.0), Vector3(90.0, 3.0, 0.0)],
 	"fabricator": [Vector3(115.5, 3.6, 6.5), Vector3(114.0, 1.1, -0.3)],
@@ -255,10 +260,15 @@ func _build_builds() -> void:
 	var n := Node3D.new()
 	n.position = Vector3(44.0, 0, -1.5)
 	add_child(n)
-	var g: MeshInstance3D = YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15)
-	n.add_child(g)
+	# As Nursery._build_garden lays it out: the plot, its flower beds and its name. --nursery-old: the code-built plot.
+	var g: MeshInstance3D = NurseryModel.garden(n, Vector2(5.0, 3.4) if not DevHooks.has("nursery-old") else Vector2(5.0, 3.4001))
+	for p: Vector3 in [Vector3(-1.25, 0, -0.85), Vector3(1.25, 0, -0.85), Vector3(-0.4, 0, 0.75)]:
+		var bed: Node3D = DecorProps.flower_bed()
+		bed.position = p
+		n.add_child(bed)
+	n.add_child(EggProps.label(tr("NURSERY"), 46, Color(0.24, 0.42, 0.26), Vector3(2.05, 1.0, 1.535)))
 	YardArt.set_powered(g, true)
-	n.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
+	n.add_child(NurseryModel.grass(Vector2(5.0, 3.4) if not DevHooks.has("nursery-old") else Vector2(5.0, 3.4001)))
 
 
 ## Batch 3: conveyor, auto-baler, recycler (real nodes, kitified), observatory (its model only).
