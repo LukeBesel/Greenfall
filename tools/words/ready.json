@@ -759,6 +759,14 @@
   "pt_BR": "Há CDs escondidos no Cais Norte, na Plataforma de Corran e na Barcaça de Minério.",
   "zh_CN": "CD 藏在北码头、Corran 平台和矿石驳船。"
  },
+ "CRADLE: Landing denied. Your work out there is not done.": {
+  "de": "CRADLE: Landung verweigert. Deine Arbeit da draußen ist noch nicht getan.",
+  "es": "CRADLE: Aterrizaje denegado. Tu trabajo ahí fuera no ha terminado.",
+  "fr": "CRADLE : Atterrissage refusé. Ton travail là-haut n'est pas terminé.",
+  "ja": "CRADLE：着陸不可。外での仕事は、まだ終わっていない。",
+  "pt_BR": "CRADLE: Pouso negado. Seu trabalho lá fora ainda não acabou.",
+  "zh_CN": "CRADLE：拒绝着陆。你在外面的工作还没有完成。"
+ },
  "Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat.": {
   "de": "Hütten auf Kufen rund um einen Plattenhof, eine Gewächshauskuppel, Treibstofftanks, ein Funkmast und eine Pistenraupe.",
   "es": "Cabañas sobre patines alrededor de un patio de planchas, una cúpula invernadero, depósitos de combustible, un mástil de radio y una oruga de nieve.",
@@ -3525,7 +3533,7 @@
   "fr": "Des rangées de vieilles colonnes d'eau qui se ramifient comme des arbres.",
   "ja": "古い給水管が木のように枝分かれして並んでいる。",
   "pt_BR": "Fileiras de canos velhos que se ramificam como árvores.",
-  "zh_CN": "一排排旧水管，像树一样分出枝杈。"
+  "zh_CN": "一排排旧水管，像树一样分出枝条。"
  },
  "Run 3 Sand Sifters": {
   "de": "Setze 3 Sand Sifter ein",
@@ -5766,6 +5774,14 @@
   "ja": "Lumi、外では霜だらけになってしまうよ。遠くへ行く前にヒーターを付けて。",
   "pt_BR": "Você vai ficar coberto de gelo lá fora, Lumi. Instale um Aquecedor antes de ir longe.",
   "zh_CN": "Lumi，你在外面会结霜的。走远之前先装上加热器。"
+ },
+ "You've been out there. You know what's left to do.": {
+  "de": "Du warst da draußen. Du weißt, was noch zu tun ist.",
+  "es": "Ya has estado ahí fuera. Sabes lo que queda por hacer.",
+  "fr": "Tu connais déjà le chemin. Tu sais ce qu'il reste à faire.",
+  "ja": "もう外の星へ行ってきたね。あと何が残っているか、わかるよね。",
+  "pt_BR": "Você já esteve lá fora. Sabe o que ainda falta fazer.",
+  "zh_CN": "你已经去过外面了。你知道还剩下什么要做。"
  },
  "Your chest is full. Build the trash bin to empty it.": {
   "de": "Dein Brustfach ist voll. Bau die Mülltonne, um es zu leeren.",
