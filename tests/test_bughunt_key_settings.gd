@@ -121,6 +121,24 @@ func test_j_g_and_tab_move_to_another_key_and_back(action: String = use_paramete
 		assert_true(InputMap.action_has_event(str(pair[1]), _k(pair[0])), "%s is back on %s (no row in Settings can give it back)" % [pair[1], OS.get_keycode_string(pair[0])])
 
 
+## Before Juno's one button the map was on M and View. A player who only moved the map's key has
+## View in the saved list as well.
+func test_an_old_map_key_leaves_view_to_juno() -> void:
+	_old_file({"open_globe": [{"t": "key", "code": KEY_B}]}, {"open_globe": Settings._joy(JOY_BUTTON_BACK)})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_globe", _k(KEY_B)), "the player's own map key stays")
+	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_BACK)), "View is Juno's (he was on %s)" % Settings.event_label(Settings.binding("open_juno", true)))
+	assert_true(InputMap.action_has_event("open_globe", Settings._joy(JOY_BUTTON_Y)), "the map has Y")
+	_one_each("old map key")
+	Settings.save_settings()
+	Settings.reset_bindings()
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_BACK)))
+	assert_true(InputMap.action_has_event("open_globe", Settings._joy(JOY_BUTTON_Y)))
+	assert_true(InputMap.action_has_event("open_globe", _k(KEY_B)))
+	_one_each("old map key, saved again")
+
+
 func test_reset_gives_the_new_keys() -> void:
 	_old_file({"jump": [{"t": "key", "code": KEY_J}], "boost": [{"t": "key", "code": KEY_TAB}], "cube": [{"t": "key", "code": KEY_G}], "open_globe": [{"t": "key", "code": KEY_M}]})
 	Settings.load_settings()

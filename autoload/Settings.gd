@@ -702,6 +702,16 @@ func _yield_map_keys() -> void:
 func _move_keys_to_juno(cfg: ConfigFile) -> void:
 	if _overrides.has("open_juno"):
 		return
+	# The map had View until Juno took it, and a saved map binding holds the whole list, View
+	# included: Juno then ended up on the Share button, which many controllers do not have.
+	if _overrides.has("open_globe") and (_overrides["open_globe"] as Array).any(func(e: InputEvent) -> bool: return same_event(e, _joy(JOY_BUTTON_BACK))):
+		var map_evs: Array[InputEvent] = []
+		for ev: InputEvent in _overrides["open_globe"]:
+			if not same_event(ev, _joy(JOY_BUTTON_BACK)):
+				map_evs.append(ev)
+			elif find_conflict("open_globe", _joy(JOY_BUTTON_Y)) == "":
+				map_evs.append(_joy(JOY_BUTTON_Y))
+		_set_events("open_globe", map_evs)
 	var keys: Array[InputEvent] = []
 	var pads: Array[InputEvent] = []
 	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
