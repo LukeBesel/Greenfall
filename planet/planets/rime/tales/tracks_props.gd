@@ -503,13 +503,8 @@ static func _b(sd: int) -> KitMesh.Builder:
 
 static func _snow_prop() -> Material:
 	return _once("snowprop", func() -> Material:
-		var m: StandardMaterial3D = Ice.snow().duplicate()
-		m.uv1_triplanar = true
-		m.uv1_scale = Vector3.ONE * 0.45
-		m.normal_scale = 0.7
-		m.albedo_color = Color(0.68, 0.73, 0.79)
-		m.emission_enabled = true  # what the snow round it throws back: its shaded side is not a rock
-		m.emission = Color(0.03, 0.046, 0.08)
+		var m: ShaderMaterial = snow().duplicate()
+		m.set_shader_parameter("heaped", true)
 		return m)
 
 
@@ -653,7 +648,7 @@ static func _boot(b: KitMesh.Builder, kind: String, left: bool, t: Transform3D) 
 		"bars":
 			for k: int in 5:
 				var w: float = 0.2 if k < 2 else 0.24
-				b.add("paint:#3b4046", Lake._beam(Vector3(w, 0.034, 0.066), 0.006), t * KitMesh.xf(Vector3(-0.002, -0.014, -0.245 + k * 0.1225)))
+				b.add("paint:#5a626a", Lake._beam(Vector3(w, 0.034, 0.066), 0.006), t * KitMesh.xf(Vector3(-0.002, -0.014, -0.245 + k * 0.1225)))
 		"nails":
 			for p: Vector2 in [Vector2(0.055, 0.225), Vector2(-0.05, 0.215), Vector2(0.0, 0.135), Vector2(0.082, 0.115), Vector2(-0.084, 0.105), Vector2(0.042, 0.035), Vector2(-0.045, 0.03), Vector2(0.0, -0.165), Vector2(0.0, -0.25)]:
 				b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.028, 0, 0.6), Vector3(0.02, 0.014, 1), Vector3(0, 0.018, 1)]), 6), t * KitMesh.xf(Vector3(p.x, 0.001, p.y), Vector3(180, 0, 0)))
@@ -665,7 +660,7 @@ static func _boot(b: KitMesh.Builder, kind: String, left: bool, t: Transform3D) 
 			for k: int in 7:
 				var a: float = lerpf(PI * 1.95, PI * 1.05, k / 6.0)
 				horn.append(Vector2(cos(a) * 0.05, -0.185 + sin(a) * 0.058))
-			b.add("steel", _once("horn", func() -> Array: return _plate(horn, -0.02, 0.004, 0.003)), t)
+			b.add("paint:#2b2622", _once("horn", func() -> Array: return _plate(horn, -0.02, 0.004, 0.003)), t)
 	# the upper: from the toe back to the heel, then up the leg
 	var wide: float = 1.0 if kind != "crescent" else 0.74
 	var foot: Array = []
@@ -847,7 +842,7 @@ static func finds(kind: String) -> Node3D:
 				b.add("paint:#a5452e", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.1, 0, 1), Vector3(0.112, 0.02, 0.4), Vector3(0.118, 0.13, 0.1)]), 14), t)
 				b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.118, 0.13, 1), Vector3(0.121, 0.16, 1), Vector3(0.108, 0.16, 1), Vector3(0.1, 0.03, 0), Vector3(0, 0.026, 0)]), 14), t)
 				b.tube("paint:#a5452e", PackedVector3Array([t * Vector3(0.11, 0.125, 0), t * Vector3(0.165, 0.115, 0), t * Vector3(0.165, 0.05, 0), t * Vector3(0.11, 0.035, 0)]), 0.013, 5)
-				Lake._mound(b, Vector3(0, -0.015, -0.03), 0.32, 0.09, 5)
+				Lake._mound(b, Vector3(-0.06, -0.015, -0.14), 0.34, 0.08, 5)
 			"mug":
 				const TIN := "paint:#d9dcd6"
 				var t := KitMesh.xf(Vector3(0, 0.03, 0), Vector3(7, 20, 9))
@@ -874,7 +869,9 @@ static func finds(kind: String) -> Node3D:
 					for k: int in 5:
 						var p: Vector3 = way[0 if e == 0 else 18]
 						var s: float = -1.0 if e == 0 else 1.0
-						Lake._stick(b, "paint:#b08a36", p + Vector3(0, 0.01, (k - 2) * 0.045), p + Vector3(s * 0.09, -0.015, (k - 2) * 0.052 + 0.01 * sin(k * 4.0)), 0.007)
+						var d: Vector3 = (p - way[1 if e == 0 else 17]).normalized()
+						var o := Vector3(-d.z, 0, d.x) * (k - 2) * 0.046
+						Lake._stick(b, "paint:#b08a36", p + o + Vector3(0, 0.012, 0), p + o * 1.15 + d * (0.08 + 0.012 * sin(k * 4.0 + s)) - Vector3(0, 0.012, 0), 0.007)
 				Lake._mound(b, Vector3(-0.35, -0.02, 0.1), 0.34, 0.075, 9)
 			"fort":
 				for row: int in 3:
@@ -906,8 +903,13 @@ static func finds(kind: String) -> Node3D:
 					Lake._box(b, ["wood:#8a4a34", OLD, "wood:#8a4a34", OLD][k], Vector3(0.115, 0.022, ln), t * Vector3((k - 1.5) * 0.125, 0.24, -0.03 - (1.05 - ln) * 0.5), Vector3(0, 0, -9))
 				for z: float in [-0.38, 0.3]:
 					Lake._box(b, DARK, Vector3(0.5, 0.03, 0.06), t * Vector3(0, 0.215, z), Vector3(0, 0, -9))
-				Lake._rope(b, t * Vector3(-0.2, 0.25, 0.5), Vector3(-0.1, 0.02, 1.0), 0.03, 0.011)
-				Lake._rope(b, Vector3(-0.1, 0.02, 1.0), Vector3(0.35, 0.02, 1.15), 0.0, 0.011)
+				var cord := Curve3D.new()
+				for q: Array in [[t * Vector3(-0.2, 0.25, 0.5), Vector3(0, -0.08, 0.08)], [Vector3(-0.2, 0.015, 0.86), Vector3(0.02, 0, 0.12)], [Vector3(0.12, 0.015, 1.08), Vector3(0.14, 0, -0.06)], [Vector3(0.38, 0.015, 0.92), Vector3(0.1, 0, 0.02)]]:
+					cord.add_point(q[0], -(q[1] as Vector3), q[1])
+				var line := PackedVector3Array()
+				for k: int in 15:
+					line.append(cord.sample_baked(cord.get_baked_length() * k / 14.0))
+				b.tube(ROPE, line, 0.011, 4)
 				Lake._mound(b, Vector3(0.1, -0.02, -0.35), 0.55, 0.17, 13)
 		return))
 	return n
@@ -1032,6 +1034,9 @@ static func shelter(open: bool) -> Node3D:
 			Lake._mound(b, Vector3(sin(a) * 2.3, -0.03, cos(a) * 2.3), 1.05, 0.26 + 0.07 * sin(k * 2.0), 50 + k)
 		for s: float in [-1.0, 1.0]:
 			Lake._mound(b, Vector3(s * 1.15, -0.02, 2.6), 0.72, 0.24, 60 + int(s))
+		_cap(b, Vector3(0.62, 0.12, 0.3), KitMesh.xf(Vector3(0, 1.4, 1.78)), 31)  # in the crease between way and dome
+		for s: float in [-1.0, 1.0]:
+			_cap(b, Vector3(0.36, 0.1, 0.24), KitMesh.xf(Vector3(s * 0.72, 1.13, 1.86), Vector3(0, s * 20.0, s * -48.0)), 32)
 		# the bench at the back, a hide and a folded blanket on it
 		b.add("snow", Lake._beam(Vector3(2.5, 0.34, 0.75), 0.05), KitMesh.xf(Vector3(0.1, 0.17, -1.22)))
 		Lake._box(b, "paint:#6b5540", Vector3(1.5, 0.035, 0.66), Vector3(0.35, 0.36, -1.17), Vector3(0, 2, 0), 0.012)
@@ -1161,8 +1166,8 @@ static func _case_outline(grow: float) -> PackedVector2Array:
 static func fiddle_case(open: bool) -> Node3D:
 	var n: Node3D = _node("FiddleCase", [_sbox(Vector3(0, 0.1, 0), Vector3(1.0, 0.2, 0.42))])
 	n.add_child(_kit("case", func(b: KitMesh.Builder) -> void:
-		const HIDE := "paint:#2f2723"
-		const FELT := "paint:#4a2430"
+		const HIDE := "paint:#4a3b32"
+		const FELT := "paint:#7a3a48"
 		var o: PackedVector2Array = _ccw(_case_outline(0.0))
 		var inner: PackedVector2Array = _ccw(_case_outline(-0.018))
 		var g := Geo.new()
@@ -1195,9 +1200,9 @@ static func fiddle_case(open: bool) -> Node3D:
 		g.wall(_at_y(o, 0.002), _at_y(o, 0.05), Color(0.8, 0.9, 0.5), Color(0.2, 1, 0.5), 0.0)
 		g.wall(_at_y(o, 0.05), _at_y(o, 0.075, -0.035), Color(1, 1, 0.5), Color(0.6, 1, 0.5), 1.2)
 		g.lid(_at_y(o, 0.075, -0.035), Color(0, 1, 0.5))
-		b.add("paint:#2f2723", [g.v, g.n, g.c, g.uv, g.idx], KitMesh.xf(Vector3(0, 0, 0.15)))
+		b.add("paint:#4a3b32", [g.v, g.n, g.c, g.uv, g.idx], KitMesh.xf(Vector3(0, 0, 0.15)))
 		var f: Array = _plate(_case_outline(-0.012), 0.004, 0.02, 0.002)
-		b.add("paint:#4a2430", f, KitMesh.xf(Vector3(0, 0, 0.15)))
+		b.add("paint:#7a3a48", f, KitMesh.xf(Vector3(0, 0, 0.15)))
 		for x: float in [-0.2, 0.3]:
 			Lake._box(b, "steel", Vector3(0.05, 0.02, 0.012), Vector3(x, 0.012, 0.277 if x < 0.0 else 0.342), Vector3.ZERO, 0.003)))
 	n.add_child(lid)

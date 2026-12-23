@@ -16,7 +16,7 @@ uniform vec3 light_ice : source_color = vec3(0.5, 0.74, 0.86);
 uniform vec3 heavy_ice : source_color = vec3(0.25, 0.5, 0.69);
 uniform vec3 deep : source_color = vec3(0.05, 0.17, 0.31);
 uniform vec3 snow : source_color = vec3(0.64, 0.69, 0.75);
-uniform float inner = 0.16;       // the ice's own faint light at night
+uniform float inner = 0.34;       // the ice's own faint light at night
 
 varying vec3 op;
 varying vec3 eye;
@@ -38,7 +38,7 @@ float cut(vec2 p) {
 	}
 	if (sole == 2) {
 		vec2 q = p - vec2(0.0, -0.2);
-		float d = max(length(q) - 0.078, 0.062 - length(q - vec2(0.0, 0.045)));
+		float d = max(length(q) - 0.079, 0.066 - length(q - vec2(0.0, 0.062)));
 		return 1.0 - smoothstep(-0.006, 0.006, d);
 	}
 	return 0.0;
@@ -92,7 +92,7 @@ void fragment() {
 	float top = COLOR.a;
 	col = mix(body * 0.55 + deep * 0.35, col, top);        // the sides: older, bluer
 	col *= mix(0.85 + 0.3 * layers, 1.0, top);
-	col = mix(col, deep, sunk * mix(0.92, 0.62, wall));
+	col = mix(col, deep, sunk * mix(0.94, 0.8, wall));
 	col *= COLOR.b;
 	float foot = smoothstep(0.25, 0.95, COLOR.r + (cloud - 0.5) * 0.4);
 	col = mix(col, snow * (0.82 + 0.2 * grit), foot);
@@ -103,8 +103,8 @@ void fragment() {
 	ROUGHNESS = mix(0.34 + 0.25 * grit, 0.9, foot);
 	SPECULAR = mix(0.45, 0.15, foot);
 	float ice = 1.0 - foot;
-	vec3 e = body * inner * ice * COLOR.b * mix(0.45, 1.0, top) * (1.0 - 0.93 * sunk);
+	vec3 e = body * inner * ice * COLOR.b * mix(0.2, 1.0, top) * (1.0 - 0.95 * sunk);
 	// The hint: light from inside, strongest low in the sides and in what is cut.
-	e += vec3(0.5, 0.86, 1.0) * glow * (ice * (0.34 + 0.5 * (1.0 - top) + 0.16 * cloud) + 0.16 * foot) * (1.0 - 0.55 * sunk);
+	e += vec3(0.42, 0.82, 1.0) * glow * (ice * mix(0.42, 0.2, top) * (0.7 + 0.6 * cloud) * (0.4 + 0.6 * COLOR.b) + 0.1 * foot) * (1.0 - 0.9 * sunk);
 	EMISSION = e;
 }

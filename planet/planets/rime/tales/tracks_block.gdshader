@@ -45,9 +45,10 @@ void fragment() {
 	vec3 e = warm * near * max(facing, 0.0) * room * 0.55 * col;
 	float through = COLOR.a * smoothstep(0.35, -0.5, facing);
 	// Brightest down in a joint, gone a hand's breadth away; the thinner blocks let some through all over.
-	float seam = COLOR.r + (1.0 - COLOR.r) * exp(-in_m * 22.0) * 0.55;
-	vec3 lit = mix(vec3(0.75, 0.24, 0.05), vec3(1.0, 0.55, 0.2), near) * through * (0.35 + near) * (seam * 0.95 + (0.1 + 0.5 * seed * seed) * (0.4 + cloud) * 0.5);
-	ALBEDO *= 1.0 - 0.75 * clamp(lit.r * 1.3, 0.0, 1.0) * lamp;  // the night's blue is lost in it
+	float open = smoothstep(0.25, 0.75, vnoise(op.xy * 2.3 + op.z * 1.7 + 4.0));  // some joints are packed with snow
+	float seam = (COLOR.r * 0.75 + (1.0 - COLOR.r) * exp(-in_m * 16.0) * 0.6) * (0.12 + 0.88 * open);
+	vec3 lit = mix(vec3(0.75, 0.24, 0.05), vec3(1.0, 0.55, 0.2), near) * through * (0.35 + near) * (seam * 0.95 + (0.12 + 0.6 * seed * seed) * (0.4 + cloud) * 0.62);
+	ALBEDO *= 1.0 - 0.5 * clamp(lit.r * 1.3, 0.0, 1.0) * lamp;  // the night's blue is lost in it
 	e += lit;
 	EMISSION = e * lamp + col * vec3(0.03, 0.05, 0.08);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * (vec3(cloud, grit, vnoise(q * 11.0)) - 0.5) * 0.3) + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * vec3(0.0, stroke * 0.06, 0.0));
