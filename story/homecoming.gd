@@ -84,7 +84,7 @@ func play() -> void:
 	if is_instance_valid(Subtitles.current):
 		Subtitles.current.clear()  # a line from the yard still waiting its turn would hold up the film's own
 	_c.prepare_stage()  # the ark and its sky in the dark, the vault while the rocket docks
-	await get_tree().create_timer(0.35).timeout
+	await StoryScene.wait(self, 0.35)
 	if not await _c.stage_built("space"):
 		await _space()
 	if not _c.skipped and not await _c.stage_built("vault"):
@@ -151,7 +151,7 @@ func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
 		if _c.skipped:
 			return true
 		if get_tree().paused:
-			await get_tree().process_frame
+			await _c.frame
 			continue
 		var dt: float = get_process_delta_time()
 		t += dt
@@ -160,7 +160,7 @@ func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
 			_c.wren(_spoken(lines[li]), 2)
 			li += 1
 		f.call(t, total, dt)
-		await get_tree().process_frame
+		await _c.frame
 	return false
 
 
@@ -268,7 +268,7 @@ func _space() -> void:
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.6)
-	await get_tree().create_timer(0.65).timeout
+	await StoryScene.wait(self, 0.65)
 
 
 ## Walk in from the window side of the planter, just as in the opening.
@@ -333,7 +333,7 @@ func _vault() -> void:
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.8)
-	await get_tree().create_timer(0.85).timeout
+	await StoryScene.wait(self, 0.85)
 
 
 ## Restore the player for post-credits free play in the local surface frame.

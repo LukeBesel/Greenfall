@@ -277,7 +277,7 @@ func build() -> void:
 
 func _piece() -> void:
 	if in_pieces:
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 
 
 ## Rescue outriggers. Each station describes z, inner and outer x, height of

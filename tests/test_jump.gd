@@ -656,6 +656,44 @@ func test_walk_stall_probes_only_after_sustained_stationary_input() -> void:
 	assert_false(lumi._stall_due(0.1, true, beyond), "no flood check on every tick")
 
 
+## A nook the quick look calls shut and his body fits out of is no reason to lift him, however long he
+## leans on its wall; only after three such waits on one spot is it (he does not find the gap).
+class NookLumi extends Patch:
+	var fits_out := true
+	var lifts := 0
+	func _is_shut(close: bool = false) -> bool:
+		return not (close and fits_out)
+	func _rescue() -> void:
+		lifts += 1
+
+
+class FieldWorld extends Node3D:
+	var field: SphereField
+	var orbit: Object
+
+
+func test_the_lift_waits_where_his_body_fits_out() -> void:
+	var grid := SphereGrid.for_hex_size(5, 40.0)
+	var w := FieldWorld.new()
+	w.field = SphereField.new(grid, SphereTerrain.new(grid, 4471), SphereCells.new(grid.cell_count()), 4471)
+	add_child_autofree(w)
+	for fits: bool in [true, false]:
+		var nook := NookLumi.new()
+		nook.fits_out = fits
+		nook.input = FeelProbe.FeelInput.new()
+		nook.enable_sphere(lumi.sphere, null)
+		add_child(nook)
+		nook.set_physics_process(false)
+		nook.world = w
+		for k: int in 7:
+			nook._pocket_watch(1.0, true, Vector3.FORWARD)
+		assert_eq(nook.lifts, 0 if fits else 1, "after 7 s, fits out %s" % fits)
+		for k: int in 12:
+			nook._pocket_watch(1.0, true, Vector3.FORWARD)
+		assert_gt(nook.lifts, 0, "after 19 s on one spot he is lifted all the same")
+		nook.free()
+
+
 ## Off the ground in a notch he is neither walking nor shut in, and hung there for good (a wrecked
 ## outpost, 23 Dec 2026). Tried one way and then the other for a while, and he is lifted out.
 func test_hung_up_off_the_ground_he_is_freed_after_trying_both_ways() -> void:
@@ -719,3 +757,43 @@ func test_a_test_player_hops_over_a_heap_in_its_way() -> void:
 			assert_lt(gone.dot(way), 4.0, "on foot the heap stops him")
 		lumi.input = inp
 		holder.free()
+
+
+## Two bollards 1.2 m apart by Gantry Works' yard left him his own width: he stood there for good, and
+## the lift took it for open ground (23 Dec 2026).
+func test_between_two_posts_a_body_apart_he_is_wedged() -> void:
+	for x: float in [-0.59, 0.59]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x, 0.42, 0.0))
+	await _ticks(20)
+	for way: Vector3 in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+		inp.stick = way
+		await _ticks(30)
+	inp.stick = Vector3.ZERO
+	gut.p("he stands %s from the middle" % str((lumi.global_position - _up * R).snappedf(0.01)))
+	assert_lt((lumi.global_position - _up * R).length(), 0.3, "no key moves him")
+	assert_true(lumi._is_wedged())
+
+
+func test_a_wall_a_corner_or_junk_is_no_wedge() -> void:
+	_box(Vector3(6, 1.3, 0.3), Vector3(0, 0.65, -0.66))
+	_box(Vector3(0.3, 1.3, 6), Vector3(-0.66, 0.65, 0))
+	await _ticks(20)
+	inp.stick = Vector3(-1, 0, -1)
+	await _ticks(40)
+	assert_false(lumi._is_wedged(), "in a corner he can step back")
+	_place(Vector3.UP)
+	for x: float in [-0.59, 0.59]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x, 0.42, 20.0), PhysLayers.MOUND)
+	lumi.global_position = Vector3(0, R, 20)
+	await _ticks(20)
+	assert_false(lumi._is_wedged(), "junk goes as he cleans")
+
+
+func test_he_walks_between_a_streets_bollards() -> void:
+	assert_gt(StreetFurniture.BOLLARD_STEP - 0.2, Patch.BODY_R * 2.0 + 0.25)
+	for x: float in [-0.5, 0.5]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x * StreetFurniture.BOLLARD_STEP, 0.42, -1.5))
+	await _ticks(20)
+	inp.stick = Vector3(0, 0, -1)
+	await _ticks(60)
+	assert_lt(lumi.global_position.z, -2.5, "straight through")

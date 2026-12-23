@@ -70,7 +70,7 @@ func play() -> void:
 	c.begin()
 	c.fade_to(1.0, 0.5)
 	c.prepare_stage("", true)
-	await get_tree().create_timer(0.55).timeout
+	await StoryScene.wait(self, 0.55)
 	await _show_system(c)
 	Homeward.state()["answered"] = true
 	GameState.flags["cradle_answered"] = true
@@ -113,7 +113,7 @@ func _show_system(c: Cine) -> void:
 		if _next_line >= 5 and not panned and not pl.is_empty():
 			panned = true  # the rest of the system: four dusty worlds far off
 			st.shot(Vector3(20, 6, 44), Vector3(0, -2, 0), Vector3(6, 14, 30), pl[1].position, 9.0, 40.0, 30.0)
-		await get_tree().process_frame
+		await c.frame
 
 
 ## Give each shot its minimum time and let the bar finish every translated

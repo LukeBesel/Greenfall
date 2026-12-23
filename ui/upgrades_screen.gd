@@ -534,8 +534,12 @@ func _crew_tool_row(obj: Objectives) -> Array:
 	return ["patch", id] if tab_visible("patch", fleet.world) else []
 
 
+var _taps := TapGuard.new()
+
+
 func open_screen() -> void:
 	is_open = true
+	_taps.opened()
 	BenchLists.amount = 1
 	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
@@ -577,6 +581,9 @@ func open_screen() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _taps.takes(event):
+		get_viewport().set_input_as_handled()
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
 	if event.is_action_pressed("open_globe"):

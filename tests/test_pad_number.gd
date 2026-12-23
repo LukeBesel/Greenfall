@@ -14,3 +14,19 @@ func test_a_controller_works_whatever_its_number() -> void:
 			m.axis = pair[1]
 			m.axis_value = pair[2]
 			assert_true(m.is_action_pressed(pair[0]), "pad %d: %s" % [device, pair[0]])
+
+
+## A screen that opens lets go of every action nothing holds down. It looked for the button on number 0
+## and the listed pads only: a pad in use but not listed yet lost its held trigger and stick.
+func test_what_the_pad_in_use_holds_counts_as_held() -> void:
+	var was: int = Settings.last_pad_device
+	Settings.last_pad_device = 2
+	for value: float in [1.0, 0.0]:
+		var m := InputEventJoypadMotion.new()
+		m.device = 2
+		m.axis = JOY_AXIS_TRIGGER_RIGHT
+		m.axis_value = value
+		Input.parse_input_event(m)
+		Input.flush_buffered_events()
+		assert_eq(InputGuard.bound_down("scoop"), value > 0.5, "RT on pad 2 at %.0f" % value)
+	Settings.last_pad_device = was

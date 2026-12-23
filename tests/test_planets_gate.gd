@@ -326,3 +326,31 @@ func test_arrival_card_lists_the_planets_own_kit() -> void:
 		TranslationServer.set_locale(loc)
 		assert_ne(TranslationServer.translate("PLANET %d OF %d"), "PLANET %d OF %d", "the card's header has a %s translation" % loc)
 	TranslationServer.set_locale(was)
+
+
+## [rush] The drive can be bought in the seconds between 15% and WREN's call. A player who flies to Ochre
+## there has not seen Verdance's ending: it used to be marked as over, and nobody ever saw it.
+func test_the_ending_waits_for_a_player_who_flies_on_before_it() -> void:
+	_workshops()
+	Homeward.hud_override = 0.15
+	assert_true(Homeward.buy_drive())
+	EndingWatch.leaving()  # OrbitSites.launch_planet, before the pad save
+	var verdance: Dictionary = GameState.flags.duplicate(true)
+	assert_true(bool(verdance.get(EndingWatch.WAITS, false)), "Verdance's own save remembers that the film is still to come")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_ne(Homeward.current_planet(), 0)
+	CradleMode.profile["current"] = 0
+	GameState.flags = verdance
+	Homeward.mark_beat(StoryArc.exit_beat(0))
+	assert_eq(EndingWatch.owed(), "film")
+	assert_false(EndingWatch.stale(), "home again, the film plays")
+	GameState.flags.erase(EndingWatch.WAITS)
+	assert_true(EndingWatch.stale(), "a save that flew on before there was an ending is still past it")
+
+
+func test_the_ending_does_not_wait_twice() -> void:
+	_workshops()
+	Homeward.hud_override = 0.15
+	assert_true(EndingWatch.unseen())
+	GameState.flags[VerdanceEnding.STEP] = "done"
+	assert_false(EndingWatch.unseen(), "a player who saw it owes nothing")
