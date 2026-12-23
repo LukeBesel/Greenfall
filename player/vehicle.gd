@@ -265,8 +265,7 @@ func dismount() -> void:
 	# The ride's speed stays with the sled: kept, it threw him 20 m on from a boost at level 1 and over
 	# 50 m at level 3, past the spot chosen above and far out of reach of the sled.
 	m.hv = m.hv.limit_length(m.speed)
-	var up: Vector3 = lumi.up()
-	var at: Vector3 = lumi.global_position - up * RIDE_LIFT
+	var at: Vector3 = _under_him()
 	var root: Node = lumi.get_parent()
 	lumi.remove_child(self)
 	root.add_child(self)
@@ -277,6 +276,19 @@ func dismount() -> void:
 	mounted = false
 	_got_off = true
 	mounted_changed.emit(false)
+
+
+## Where the sled is left: on the ground, deck or roof under it, however high it was. On the boost's
+## lift, over a crest or off a ledge it stayed parked in the air, now and then out of E's reach.
+func _under_him() -> Vector3:
+	var p: Vector3 = lumi.global_position
+	var u: Vector3 = lumi.up()
+	if not lumi.is_inside_tree() or lumi.sphere == null:
+		return p - u * RIDE_LIFT
+	var gnd: Vector3 = p - u * lumi.sphere.altitude(p)
+	var hit := lumi.get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(p, gnd, lumi.sphere_motor.ray_mask, [lumi.get_rid()]))
+	return hit["position"] if not hit.is_empty() else gnd
 
 
 ## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the
