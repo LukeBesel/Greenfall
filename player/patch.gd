@@ -26,7 +26,6 @@ var thermal := preload("res://systems/thermal_control.gd").new()
 var compartment := Compartment.new()
 var carried: Array[JunkCube] = []
 var model: PatchModel
-var detector: PartDetector
 var pickup_fx: PickupFx
 
 var _scoop_timer: float = 0.0
@@ -105,10 +104,6 @@ func _ready() -> void:
 	model.name = "Model"
 	add_child(model)
 	EventBus.upgrade_bought.connect(_refresh_chest_size)
-	detector = PartDetector.new()
-	detector.name = "Detector"
-	detector.patch = self
-	add_child(detector)
 	pickup_fx = PickupFx.new()
 	pickup_fx.name = "PickupFx"
 	pickup_fx.model = model
@@ -330,7 +325,7 @@ func can_hop() -> bool:
 
 ## [v11jump] A press that is both "use" and "hop" (A on a controller): use wins when there is
 ## something to use: a prompt on screen, a bale in hand to put down, or anything _handle_interact
-## would act on this frame (a bale in reach, a buried part), even before the prompt shows it.
+## would act on this frame (a bale in reach), even before the prompt shows it.
 func _use_takes_press() -> bool:
 	return input.interact_pressed() and has_use_target()
 
@@ -338,9 +333,7 @@ func _use_takes_press() -> bool:
 func has_use_target() -> bool:
 	if prompt != "" or not carried.is_empty():
 		return true
-	if nearest_loose_cube() != null and carried.size() < carry_cap():
-		return true
-	return false  # [X020] nothing to dig (was detector.can_dig())
+	return nearest_loose_cube() != null and carried.size() < carry_cap()
 
 
 ## [v11jump] How far the hop has lifted him off his take-off height (0 on the ground): the camera
@@ -1548,9 +1541,7 @@ func _handle_interact() -> void:
 				pick_up(fresh)
 		return
 	if input.interact_pressed():
-		# [v9a] The same order as the prompt (_update_hints): a bale in reach first, then the buried
-		# part. A bale pressed over a buried part showed "pick up" and E dug the part instead (the
-		# opening walk: "bale: E picks it up").
+		# [v9a] The same order as the prompt (_update_hints): a bale in reach first.
 		var c := pickup_target()
 		if c:
 			pick_up(c)
