@@ -158,18 +158,18 @@ func _input(event: InputEvent) -> void:
 			return
 		cycle(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
 		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton:
-		var jb: InputEventJoypadButton = event
-		if jb.button_index != JOY_BUTTON_LEFT_SHOULDER and jb.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+	elif Settings.is_pad_event(event):  # the zoom buttons (LB and RB, or what the player chose)
+		var act: String = "zoom_out" if event.is_action("zoom_out") else "zoom_in"
+		if not event.is_action(act):
 			return
-		var dir: int = -1 if jb.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
-		if jb.pressed:
+		var dir: int = -1 if act == "zoom_out" else 1
+		if Settings.just_pressed(event, act):
 			if not _can_take_input():
 				return
 			_bumper = dir
 			_bumper_t = 0.0
 			get_viewport().set_input_as_handled()
-		elif _bumper == dir:
+		elif _bumper == dir and event.is_action_released(act):
 			# A tap cycles; a hold was a zoom.
 			if _bumper_t < HOLD_ZOOM_S:
 				cycle(dir)
@@ -604,8 +604,10 @@ func _draw_slots(cx: float, y: float) -> void:
 			_text(Vector2(r.end.x - 6.0, r.end.y - (9.0 if i == 2 else 6.0)), cnt, HudReadable.PX_CAPTION, ccol, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Bumper glyphs on a pad.
 	if pad and multi:
-		_pill(Vector2(x0 - 22.0, y + SLOT * 0.5), "LB")
-		_pill(Vector2(x0 + rw + 22.0, y + SLOT * 0.5), "RB")
+		for side: Array in [["zoom_out", x0 - 22.0], ["zoom_in", x0 + rw + 22.0]]:
+			var turn: InputEvent = Settings.binding(side[0], true)
+			if turn:
+				_pill(Vector2(side[1], y + SLOT * 0.5), PadGlyphs.event_name(turn))
 
 
 func _pill(c: Vector2, s: String) -> void:

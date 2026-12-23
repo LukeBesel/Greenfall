@@ -82,7 +82,7 @@ func _gui_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not _model or not _model.visible or not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_manual = true
 		_angle += stick * delta * 2.4

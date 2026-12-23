@@ -22,8 +22,6 @@ const PAGES: Array[Array] = [
 const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
-const TRIGGER_ON: float = 0.5
-const TRIGGER_OFF: float = 0.3
 ## A hint that names a page ("press J for my upgrades") leads there for this long.
 const ASK_MS: int = 90000
 
@@ -39,7 +37,6 @@ var _bar: PanelContainer
 var _title: Label
 var _keys: Array[Label] = []  # LT, RT and the close key
 var _tabs: Dictionary[String, Button] = {}
-var _axis_down: Dictionary[int, bool] = {}
 var _shade: CanvasLayer
 ## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
 var _pick: String = ""
@@ -242,7 +239,6 @@ func _set_bar(on: bool) -> void:
 	page = ""
 	_pick = ""
 	inset = BAR_TOP + BAR_H + 8.0 if on else 0.0
-	_axis_down.clear()
 	_bar.visible = on
 	if on:
 		_refresh()
@@ -345,23 +341,26 @@ func _input(event: InputEvent) -> void:
 		if _over_map(event):
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(ACTION) and not event.is_echo():
+	if Settings.just_pressed(event, ACTION) and not event.is_echo():
 		close()
-	elif event.is_action_pressed("open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
+	elif Settings.just_pressed(event, "open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
 			and page not in ["map", "robots"]:  # the robots' page has Tab for the job
 		go("map")
-	elif event.is_action_pressed(GOALS) and not event.is_echo():
+	elif Settings.just_pressed(event, GOALS) and not event.is_echo():
 		if page == "goals":
 			close()
 		else:
 			go("goals")
-	elif page == "goals" and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+	elif page == "goals" and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		close()
-	elif _pick != "" and event is InputEventJoypadButton and event.is_action("ui_accept"):
-		if event.is_pressed():
+	elif _pick != "" and Settings.is_pad_event(event) and event.is_action("ui_accept"):
+		if Settings.just_pressed(event, "ui_accept"):
 			go(_pick)
-	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
-		_trigger(event as InputEventJoypadMotion)
+	elif event.is_action("juno_tab_next") or event.is_action("juno_tab_prev"):  # one page per pull of a trigger
+		if Settings.just_pressed(event, "juno_tab_next"):
+			step(1)
+		elif Settings.just_pressed(event, "juno_tab_prev"):
+			step(-1)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
 		var shown := pages()
 		var i := _digit(event as InputEventKey)
@@ -374,8 +373,8 @@ func _input(event: InputEvent) -> void:
 
 ## The map is up on its own key: Juno's button and the goals' go straight on from it.
 func _over_map(event: InputEvent) -> bool:
-	var juno := event.is_action_pressed(ACTION)
-	if event.is_echo() or not (juno or event.is_action_pressed(GOALS)):
+	var juno := Settings.just_pressed(event, ACTION)
+	if event.is_echo() or not (juno or Settings.just_pressed(event, GOALS)):
 		return false
 	var so := _so()
 	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
@@ -398,16 +397,6 @@ func _digit(k: InputEventKey) -> int:
 	return code - KEY_1 if code >= KEY_1 and code <= KEY_9 else -1
 
 
-## One page per pull of a trigger.
-func _trigger(m: InputEventJoypadMotion) -> void:
-	var down: bool = _axis_down.get(m.axis, false)
-	if down and m.axis_value < TRIGGER_OFF:
-		_axis_down[m.axis] = false
-	elif not down and m.axis_value > TRIGGER_ON:
-		_axis_down[m.axis] = true
-		step(1 if m.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
-
-
 ## The next or previous tab. What needs the whole screen only starts when chosen: a trigger marks
 ## such a tab over the page that is up, and A starts it. (They had no way in on a controller: the
 ## hint says "press View and choose Scan", and Call vehicle is nowhere else.)
@@ -428,10 +417,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open or event.is_echo():
 		return
 	var so := _so()
-	if event.is_action_pressed(GOALS):
+	if Settings.just_pressed(event, GOALS):
 		if not open("goals"):
 			return
-	elif not event.is_action_pressed(ACTION):
+	elif not Settings.just_pressed(event, ACTION):
 		return
 	elif so and so.cam and so.cam.lens_view and not so.any_screen_open():
 		so.cam.lens_view = false
@@ -463,10 +452,10 @@ func _refresh() -> void:
 		return
 	var pad := Settings.last_input_pad
 	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
-	_keys[0].text = PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)) + " " if pad else ""
-	_keys[1].text = " " + PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)) if pad else ""
+	_keys[0].text = PadGlyphs.event_name(Settings.binding("juno_tab_prev", true)) + " " if pad else ""
+	_keys[1].text = " " + PadGlyphs.event_name(Settings.binding("juno_tab_next", true)) if pad else ""
 	if _pick != "":
-		_keys[1].text += "   " + tr("{ui_accept}  confirm").replace("{ui_accept}", PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)))
+		_keys[1].text += "   " + tr("{ui_accept}  confirm").replace("{ui_accept}", PadGlyphs.event_name(Settings.binding("ui_accept", true)))
 	_keys[2].text = "   %s  " % (tr("%s  close") % Settings.glyph(ACTION))
 	var shown := pages()
 	for i: int in PAGES.size():
