@@ -1847,8 +1847,8 @@ static func _yard_flight(order: int) -> void:
 	var yard := FarYard.of(WalkOpening._w)
 	var landed := Towns._now()
 	var landed_ms := Time.get_ticks_msec()
-	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
-	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds (%d ms elapsed)"
+	await WalkOpening._wait(func() -> bool: return yard.spot_point(target, FarYard.BIN) is Vector3, 180.0)
+	WalkOpening._check(yard.bin_waits(target), "nothing stands yet and the bin's spot is marked after %.1f game seconds (%d ms elapsed)"
 		% [Towns._now() - landed, Time.get_ticks_msec() - landed_ms])
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
 	if sites.sm.planet_id in ["tidewell", "rime", "anvil"]:
@@ -1865,6 +1865,7 @@ static func _clean_yard(order: int) -> void:
 	var town := sites.site_name(target)
 	WalkOpening._check(sites.purpose.site == target, "Lumi is at " + town)
 	if WalkOpening._fails.is_empty():
+		await _yard_bin(target)
 		var step := sites.purpose.current_step(target)
 		var count := int(step.get("need", 0))
 		WalkOpening._check(step.get("do") == "clean" and count > 0, town + " asks for local cleanup")
@@ -1877,6 +1878,18 @@ static func _clean_yard(order: int) -> void:
 		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean", 5: "mirrors_clean"}.get(order, "ochre_%d_clean" % order))
 
 
+## Build the yard's trash bin on its marked spot, if it isn't there yet.
+static func _yard_bin(site: int) -> void:
+	var yard := FarYard.of(WalkOpening._w)
+	await WalkOpening._wait(func() -> bool: return yard.spot_point(site, FarYard.BIN) is Vector3, 180.0)
+	if FarYard.is_built(site, FarYard.BIN):
+		return
+	await Towns._walk(yard.spot_point(site, FarYard.BIN), "bin spot")
+	await WalkOpening._tap("interact")
+	await WalkOpening._secs(1.0)
+	WalkOpening._check(yard.depot(site) != null, "E builds the trash bin")
+
+
 ## --walk-opening-drive=restart from the six-block save. Pay both
 ## local bills with the same interaction and debit checks as Verdance.
 static func _restart_yard(order: int) -> void:
@@ -1887,7 +1900,7 @@ static func _restart_yard(order: int) -> void:
 	WalkOpening._check(hp.site == site, "continue at " + landmark)
 	if not WalkOpening._fails.is_empty():
 		return
-	await WalkOpening._wait(func() -> bool: return yard.depot(site) != null, 180.0)
+	await _yard_bin(site)
 	if hp.current_step(site).get("do") == "build" and not FarYard.is_built(site, "bench"):
 		var at: Variant = yard.spot_point(site, "bench")
 		WalkOpening._check(at is Vector3 and hp.current_step(site).get("id") == "bench", "the card points to a buildable workbench")

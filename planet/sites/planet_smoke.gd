@@ -191,7 +191,10 @@ static func _check_card(so: SliceOrbit, pid: String, bad: Array[String]) -> void
 	var ids: PackedStringArray = []
 	for d: Dictionary in hub_steps:
 		ids.append("%s(%s)" % [d["id"], "held" if ob.value_of(d) >= ob.target_of(d) else "open"])
-	var goal_hubs: int = gl.chain.filter(func(d: Dictionary) -> bool: return PlanetSteps.is_hub_step(d)).size() if gl else -1
+	# A planet's own route may count its woken bases in a goal; only the shared (Verdance) ones are left over.
+	var own_goals: Array = Economy.read_json("res://data/planets/%s/route.json" % pid).get("goals", []).map(func(d: Dictionary) -> String: return str(d.get("id", ""))) \
+		if FileAccess.file_exists("res://data/planets/%s/route.json" % pid) else []
+	var goal_hubs: int = gl.chain.filter(func(d: Dictionary) -> bool: return PlanetSteps.is_hub_step(d) and not str(d.get("id", "")) in own_goals).size() if gl else -1
 	print("[smoke] write card %s hub steps: %s; hub goals left %d" % [str(PlanetCfg.value(pid, "hub_steps", "generated")), ", ".join(ids), goal_hubs])
 	if not PlanetSteps.generated(pid):
 		return

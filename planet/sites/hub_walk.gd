@@ -22,6 +22,7 @@ extends RefCounted
 
 const WAIT_TOWN_S: float = 120.0
 const REACH_M: float = HubPurpose.LANDMARK_REACH_M
+const BENCH_M: float = 20.0  # of the pad
 const LONG_MS: int = 100
 const ARRIVAL_S: float = 6.0
 
@@ -264,17 +265,18 @@ static func _visit(hp: HubPurpose, e: Dictionary, errs: ErrCount, fw: FrameWatch
 	await tree.create_timer(HubPurpose.POLL_S * 2.5).timeout
 	var bp: Variant = hp.bench_point()
 	if bp == null:
-		bad.append("bench: no field bench")
+		if HubPlan.chain(hp.planet, i).any(func(s: Dictionary) -> bool: return s["do"] == "build" and str(s.get("id")) == "bench"):  # elsewhere the player builds it, when they like
+			bad.append("bench: no field bench")
 	else:
 		var g: Vector3 = hp.sm.terrain.ground((bp as Vector3).normalized()) if hp.sm.terrain else bp
 		var off: float = (bp as Vector3).length() - g.length()
 		if absf(off) > 0.4:
 			bad.append("bench: %.2f m off the ground" % off)
 		var pd: float = _ground_d(bp, hp.sm.pad_xf(i).origin)
-		if pd > 14.0:
+		if pd > BENCH_M:
 			bad.append("bench: %.0f m from the pad" % pd)
 	var bc: Variant = hp.get("_beacon")
-	if not (bc is Node3D and (bc as Node3D).visible):
+	if not (bc is Node3D and (bc as Node3D).visible) and not hp.beacon_waits():
 		bad.append("beacon: not lit")
 	var hud: Dictionary = hp.hud_lines()
 	var want_hud: String = "%d/%d" % [HubPlan.restored_main(hp.planet), HubPlan.main_total(hp.planet)]

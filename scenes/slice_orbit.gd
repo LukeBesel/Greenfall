@@ -1100,7 +1100,6 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 ## built state in the hub's dict, and the bin's reach is the start site's "bin" anchor. The
 ## yard models on the anchors are orbD's / yard's; Camp shows and hides what exists.
 func _attach_camp() -> void:
-	LockerCabinet.provision_landing_yard(str(globe.spec.get("id", "")))
 	var sp0: SitePrefab = globe.site_manager.prefab(0) if globe.site_manager else null  # [orbD] the yard's models on the anchors
 	if sp0:
 		var ys: YardSite = YardSite.build(w, sp0, bench)
@@ -1546,7 +1545,7 @@ func _lumi_save_pos(patch: Patch) -> Vector3:
 ## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
 ## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
 ## and each new payment went the same way.
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", FarYard.BINS_KEPT, "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
 
 
 ## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).

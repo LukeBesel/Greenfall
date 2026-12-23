@@ -211,16 +211,14 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	assert_eq(StoryArc.gives_text(1), "Gives fuel %d and power %d" % [StoryArc.gives(1).x, StoryArc.gives(1).y])
 
 
-func test_campaign_landings_skip_the_generic_arrival_only() -> void:
+func test_campaign_planets_tell_only_their_own_story() -> void:
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
 	var holder := Node.new()
 	add_child_autofree(holder)
-	var thread := WorldStory.attach(holder)
-	assert_not_null(thread)
-	assert_false(StoryArc.arrive_lines(1).is_empty(), "Ochre has its own introduction")
-	assert_eq(WorldStory.next_beat(0.0, 1, false, WorldStory.seen()), "")
-	assert_eq(WorldStory.next_beat(0.25, 1, false, WorldStory.seen()), "memory_1")
+	assert_null(WorldStory.attach(holder), "no silo, no \"halfway\" at base level 3")
+	for k: int in range(1, Homeward.planets().size()):
+		assert_false(StoryArc.arrive_lines(k).is_empty(), "%s has its own introduction" % Homeward.planet_def(k)["id"])
 
 
 func test_last_planet_points_home() -> void:

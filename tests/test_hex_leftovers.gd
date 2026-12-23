@@ -231,3 +231,18 @@ func test_big_prop_check_knows_where_pooled_junk_stands() -> void:
 	assert_eq(found.size(), 1, "a barrel by the pad is")
 	if found.size() == 1:
 		assert_almost_eq((found[0][1] as Vector3).distance_to(Vector3(7, 0, 3)), 0.0, 0.001)
+
+
+## Trash under a building the player placed goes with it. Pushed out like the rest, a wide hall's
+## would lie in one heap before its own door.
+func test_bare_ground_takes_its_trash_away() -> void:
+	var site := {"pos": Vector3(0, 100, 0), "basis": Basis()}
+	var k := YardKeepOut.new()
+	k.radius = 100.0
+	k.xf_inv = Transform3D(Basis(), site["pos"]).affine_inverse()
+	k.add_clear_box(Transform3D(Basis(), site["pos"]), Vector2(3.0, 3.0))
+	k.add_clear_box(Transform3D(Basis(), Vector3(10, 100, 0)), Vector2(3.0, 3.0), true)
+	assert_true(k.blocks(Vector3(0, 1, 0)), "the greenhouse's ground is kept clear")
+	assert_false(k.bare_ground(Vector3(0, 1, 0)), "but its trash moves aside")
+	assert_true(k.bare_ground(Vector3(10, 100, 0)), "the hall's trash goes")
+	assert_false(k.bare_ground(Vector3(20, 100, 0)), "and nothing beyond its walls")

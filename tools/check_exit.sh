@@ -201,6 +201,16 @@ job_walk_goals() {
 	run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
 }
 
+job_walk_landing() {
+	# Each later planet landed on with nothing standing: the bin and the workbench are built by hand
+	# from an empty wallet, and both are still there after Continue (tools/walk_landing.gd).
+	local pl
+	for pl in ochre tidewell rime anvil; do
+		run walk_landing_$pl -- --fresh --orbit --no-intro --planet-start=$pl --walk-landing --save-dir=check_exit_landing_${pl}_$$
+		run walk_landing_${pl}_reload -- --orbit --no-intro --walk-landing=reload --save-dir=check_exit_landing_${pl}_$$
+	done
+}
+
 job_walk_museum() {
 	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
 	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$

@@ -1,5 +1,6 @@
 {
   "look": {"ground": {"far": {"dark": [0.1, 0.11, 0.11], "mid": [0.4, 0.38, 0.31], "pale": [0.72, 0.7, 0.6], "rust": [0.3, 0.36, 0.3], "clean": [0.8, 0.75, 0.6]}, "dirt_tex": "sand_01", "clean_tex": "sand_01", "dirt": [0.86, 0.84, 0.76], "clean": [1.05, 1.0, 0.9], "grass": [0.9, 1.05, 0.85]}},
+  "crew_work": 0.7,
   "mix": {"water_fraction": 0.62, "city_count": 14, "frost_lat": 0.95, "dust_m": -0.45, "marsh_m": 0.25},
   "globe": {"seed": 66391, "radius": 1.3, "frequency": 166, "hub_count": 12},
   "name": "Tidewell",

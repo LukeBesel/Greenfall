@@ -94,12 +94,16 @@ static func is_hub(site_id: String) -> bool:
 	return site_id == "foundry_yard" or AnvilHubs.has(site_id)
 
 
+const HOME_YAW: float = 0.0
+
+
 ## [anvil-bases] A base's own heading: with opts seed / hub_index the whole hub yard turns about
 ## its clear core, so the same prefab at two bases meets the suns and the paths differently.
 static func _vary(root: Node3D, site_id: String, opts: Dictionary) -> void:
 	if not is_hub(site_id) or not (opts.has("seed") or opts.has("hub_index")):
 		return
-	root.rotation.y = AnvilHubs.variation(site_id, opts).yaw
+	# The home base keeps one heading on every map: its machines, landing pad and Museum are placed for it.
+	root.rotation.y = HOME_YAW if int(opts.get("hub_index", -1)) == 0 else AnvilHubs.variation(site_id, opts).yaw
 	root.set_meta("variation", opts.duplicate())
 
 
