@@ -215,11 +215,34 @@ func test_a_line_to_read_does_not_hold_lumi_on_the_ground() -> void:
 	assert_false(p._use_takes_press(), "so A is the hop")
 	p.prompt = "E   open the Bot Bay"
 	assert_true(p._use_takes_press(), "a prompt with a key still has A")
-	# The press that hopped uses nothing (the landmark's answer came with every hop beside it).
+
+
+## The landmark's answer came with every hop beside it. One real press here: _move reads it for the hop,
+## then _handle_interact for the use, in one tick as in play.
+func test_the_press_that_hops_uses_nothing() -> void:
+	var yard := _yard()
+	var pad := PadInput.new()
+	pad.world_space = true
+	var p := Patch.new()
+	p.input = pad
+	p.enable_sphere(SphereSurface.new(1840.0), null)
+	add_child_autofree(p)
+	p.place_on_sphere(Vector3.UP * 1840.0, Vector3.FORWARD)
+	for i: int in 30:
+		await get_tree().physics_frame
+	p.set_physics_process(false)
+	p.set_process(false)
+	await get_tree().physics_frame
+	var hops: Array[int] = [0]
+	p.sphere_motor.jumped.connect(func() -> void: hops[0] += 1)
 	p.prompt = LINE
-	p._hop_frame = Engine.get_physics_frames()
+	pad.jump = true
+	pad.interact = true
+	p._move(1.0 / 60.0)
+	p.world = yard
 	p._handle_interact()
-	assert_eq(yard.uses, 0)
-	p._hop_frame = -1
+	assert_eq(hops[0], 1, "A hops beside a line to read")
+	assert_eq(yard.uses, 0, "and the same press uses nothing")
+	await get_tree().physics_frame
 	p._handle_interact()
 	assert_eq(yard.uses, 1, "E alone still answers")
