@@ -35,7 +35,7 @@ func place(at: Vector2, angle: float, alpha: float) -> void:
 		queue_redraw()
 	modulate.a = alpha
 	var k: float = swell((Time.get_ticks_msec() - _appear_ms) / 1000.0, Settings.reduced_motion)
-	scale = Vector2.ONE * (1.0 + PULSE_GROW * k)
+	scale = Vector2.ONE * (1.0 + PULSE_GROW * k) * ReadableUI.drawn()
 
 
 func _process(_delta: float) -> void:

@@ -366,7 +366,7 @@ static func home_goal(target: Variant, home: Vector3) -> bool:
 func home_rect() -> Rect2:
 	if _up.has(_nav):
 		return Rect2()
-	return Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
+	return Badge.strip_box(_home.position) if home_visible() else Rect2()
 
 
 func home_visible() -> bool:
@@ -393,6 +393,7 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	if not at.is_finite():
 		return
 	_home.position = at
+	_home.scale = Vector2.ONE * ReadableUI.drawn()
 	_home_metres = metres
 	_home_label = Badge.distance_text(metres)
 	_put_up(_home, [at, _home_dir, _home_label])
@@ -407,7 +408,7 @@ func _draw_home() -> void:
 func route_rect() -> Rect2:
 	if _up.has(_nav):
 		return _nav.get_global_rect()
-	return Rect2(_route.position - _route_size * 0.5, _route_size) if _up.has(_route) else Rect2()
+	return Badge.strip_box(_route.position, _route_size) if _up.has(_route) else Rect2()
 
 
 const WalkRoute := preload("res://systems/glim/glim_route.gd")
@@ -491,6 +492,7 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var title := _destination_name(goal)
 	_route_size = Badge.route_size(at, get_viewport().get_visible_rect(), avoid, _route.get_theme_default_font(), title)
 	_route.position = at
+	_route.scale = Vector2.ONE * ReadableUI.drawn()
 	_route_metres = metres
 	_route_label = Badge.distance_text(metres)
 	_put_up(_route, [at, _route_dir, _route_label, _route_title, _route_size])
@@ -527,7 +529,8 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	if not cam:
 		return
 	_nav.position = space.position
-	_nav.size = space.size
+	_nav.scale = Vector2.ONE * ReadableUI.drawn()
+	_nav.size = space.size / _nav.scale
 	var north := -SphereGrid.frame(here).z
 	_nav.heading = -Badge.Navigator.angle(home_direction(here, north, cam.global_basis))
 	_nav.home = _home_label if _up.has(_home) else ""
