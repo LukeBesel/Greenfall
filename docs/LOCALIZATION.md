@@ -50,7 +50,14 @@ and are exported by the `locale/*.po` include filter in `export_presets.cfg`.
 ```
 python3 tools/extract_strings.py          # rebuild POT + pseudo.po, merge new msgids into *.po
 python3 tools/extract_strings.py --check  # CI: exit 1 if the POT is out of date
+python3 tools/extract_strings.py --missing > tools/words/new/<branch>.json  # what your branch has to translate
 ```
+
+A branch with new texts brings its translations in a file of its own, `tools/words/new/<branch>.json`
+(`{"English": {"de": "", "es": "", "fr": "", "ja": "", "pt_BR": "", "zh_CN": ""}}`), so branches never clash.
+`python3 tools/words/look_up.py "North Quay"` shows how a name was translated so far, and
+`python3 tools/words/check.py tools/words/new/<branch>.json` finds empty lines, lost `%s` and characters the
+game's fonts lack. Then run `python3 tools/extract_strings.py` once more: it fills the `.po` files.
 
 It scans:
 

@@ -33,6 +33,7 @@ var objectives: Objectives
 var _cap: Label
 var _chapter: Label  # [chapters]
 var _chapter_locale: String = ""
+var _way: Label  # both parts of a later planet's way onward (Objectives.way_label)
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
@@ -243,6 +244,12 @@ func _ready() -> void:
 	_why.visible_characters_behavior = TextServer.VC_CHARS_BEFORE_SHAPING
 	_why.custom_minimum_size = Vector2(tw, 0)
 	vb.add_child(_why)
+	_way = UITheme.label("", 13, CHAPTER)
+	lettering(_way, "semibold")
+	_way.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_way.custom_minimum_size = Vector2(tw, 0)
+	_way.visible = false
+	vb.add_child(_way)
 	_reward_row = HBoxContainer.new()
 	_reward_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reward_row.add_theme_constant_override("separation", 4)
@@ -914,6 +921,8 @@ func _look(delta: float) -> void:
 	_fit_title()
 	var brief := Hotbar.radio_active()
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
+	_way.text = Objectives.way_label() if expanded() and not brief else ""
+	_way.visible = _way.text != ""
 	# The completion tick and fade can overlap a fresh transmission too.
 	if brief and _busy:
 		_why.visible = false
