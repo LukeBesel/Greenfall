@@ -110,6 +110,8 @@ func select(id: String) -> void:
 func open() -> bool:
 	if is_open or world == null or decor == null or StoryScene.busy(world):
 		return false
+	if _taken():
+		return false
 	if not Decor.unlocked():
 		EventBus.toast.emit(tr("Garden Mode opens when this base reaches level 5, or once the Cradle comes home."), "info")
 		Audio.play("buzz", 1.2, -10.0)
@@ -331,6 +333,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		used = false
 	if used:
 		get_viewport().set_input_as_handled()
+
+
+## Something else has the screen or the camera: a rocket flight (leaving Garden Mode gave Lumi the
+## keys back in the air), the map, the rocket's list.
+func _taken() -> bool:
+	if bool(world.get("launching")):
+		return true
+	var so := world.get("orbit") as SliceOrbit
+	if so == null:
+		return false
+	return so.overlay_open() or (so.sites != null and so.sites.hop != null and so.sites.hop.flying)
 
 
 # --- [orbB] The globe: the placer works in the decor's hub frame; the camera is the SphereCam ----

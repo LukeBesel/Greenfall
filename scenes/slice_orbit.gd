@@ -683,6 +683,9 @@ func any_screen_open() -> bool:
 	var juno := JunoHub.of(w)
 	if juno and juno.holds_play():
 		return true
+	var late := LateDirector.of(w)
+	if late and late.placer and late.placer.is_open:  # Garden Mode: the map opened over it
+		return true
 	var film: Variant = w.get("intro")
 	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
 		return true
