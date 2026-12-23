@@ -22,6 +22,7 @@ const NUDGE_S: float = 12.0  # "REQUEST READY" shows this long after the count g
 var events: WorldEvents
 
 var _root: Control
+var _covered := false  # a screen is open over the game (EventBus.ui_modal_changed), as for HUD._root
 const SHOWER_NOTICE_S := 8.0
 var _shower_elapsed := 0.0
 var _banner: PanelContainer
@@ -84,8 +85,10 @@ func _ready() -> void:
 
 
 ## The pause menu stops the game in the same moment it opens, and _process with it: the banner, its
-## marker and the streak lay under the menu until it closed. _process brings them back.
+## marker and the streak lay under the menu until it closed. _process brings them back. The rocket's
+## list does not stop the game and is not in any_modal_open(): behind it they wait for _covered.
 func _on_modal(open: bool) -> void:
+	_covered = open
 	if open:
 		_root.visible = false
 
@@ -289,7 +292,7 @@ func _process(delta: float) -> void:
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _covered and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs
