@@ -367,7 +367,12 @@ func _drop(at: Vector3, model: String, vol: float) -> void:
 	f.call("materialize", c)
 	var u := at.normalized()
 	var lay := Basis(_dir(20.0, at).cross(u), u, -_dir(20.0, at)).rotated(_dir(110.0, at), PI * 0.5)
-	var pid := int(f.call("_add_piece", c, u, lay, 0.0, 0, model, 0, vol, 1.0, 0.0))
+	var ask := PhysicsRayQueryParameters3D.create(at + u * 3.0, at - u * 1.0, 1)
+	var hit: Dictionary = _so.w.get_world_3d().direct_space_state.intersect_ray(ask)  # paving lies above the bare ground
+	var floor_h := 0.0 if hit.is_empty() else maxf(0.0, (hit["position"] as Vector3).length() - at.length())
+	var lift := floor_h + float(f.call("_lifts", model)[1])
+	print("[trailer] %s laid %.2f m up at %s" % [model, lift, at])
+	var pid := int(f.call("_add_piece", c, u, lay, lift, 0, model, 1, vol, 1.0, 0.0))
 	var here: PackedInt32Array = f.hex_pieces[c]
 	here.append(pid)
 	f.hex_pieces[c] = here
@@ -482,7 +487,7 @@ func _aim(t: Dictionary, s: float) -> void:
 ## The guide beam and markers in the world count as HUD. "hide": ["part of a node's path", ...] takes more away
 ## (the parked rocket, say). "list": true prints what hangs over the pad, to find such a name.
 var _gone: Array[Node3D] = []
-const GUIDES := ["/waypoint.gd", "/waypoint_badge.gd", "/tutorial_marker.gd"]
+const GUIDES := ["/waypoint.gd", "/waypoint_badge.gd", "/tutorial_marker.gd", "/bot_badge.gd"]
 
 
 func _hide_marks(t: Dictionary) -> void:

@@ -23,7 +23,7 @@
 
 **Rules we keep**
 - Works without sound, and the first three seconds already show the game (Steam shows trailers muted at first).
-- Crews are never larger than the game allows on that planet (`data/fabricator.json`, `cap_per_kcell`).
+- Crews are never larger than the game allows on that planet (`data/fabricator.json`, `cap_per_kcell`), never more than 48 robots in view (`SphereCrew.max_near`), and all robots of a kind have the same Mk level.
 - The clean planets come from a save where all five are finished. A test tool cleaned most of that ground, so it proves the look and not the pace.
 - No release date, no price and no "wishlist now" until Lucas decides on them.
 - Steam: 1920x1080, H.264, 30 or 60 pictures a second, 5,000 kbps or more, AAC stereo at 44.1 or 48 kHz.
