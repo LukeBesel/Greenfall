@@ -2992,6 +2992,8 @@ func _resolve(t: Dictionary) -> Dictionary:
 			elif _field_bench_pending():
 				t["to"] = ""
 				t["pos"] = null
+			elif _near_yard() > 0:
+				t["pos"] = _way_back()
 			elif away_rocket() is Vector3:  # at a far base with no bench: the rocket home
 				t["pos"] = away_rocket()
 				t["fly_home"] = true
@@ -3105,7 +3107,7 @@ func waypoint_target() -> Variant:
 		if pos == null:
 			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take
 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
-		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
+		pos = _way_back()  # [v6pace] from a far base home is a rocket hop
 	elif def.get("type", "") == "river":
 		return pos  # Bellford.crossing_target already chose the dry leg.
 	return _bank_safe(pos)
@@ -3163,7 +3165,7 @@ func situation_target() -> Array:
 		return []
 	match situation_to:
 		"home":
-			return [away_rocket() if away_rocket() is Vector3 else home_pos()]
+			return [_way_back()]
 		"bin", "depot":
 			# [v10base] Every far base has its own bin and scale (FarYard): the line names them, so
 			# the beam stands on them, not on the rocket home.
@@ -3177,6 +3179,8 @@ func situation_target() -> Array:
 				return [fy.spot_point(fi, FarYard.BIN)]
 			if fi > 0 and fy.depot(fi) != null and fy.depot(fi).is_inside_tree():
 				return [fy.depot(fi).bin_world() if situation_to == "bin" else fy.depot(fi).global_position]
+			if _near_yard() > 0:
+				return [_way_back()]
 			if away_rocket() is Vector3:
 				return [away_rocket()]
 	return [_resolve({"to": situation_to, "row": []}).get("pos", null)]
@@ -3216,6 +3220,34 @@ func away_rocket() -> Variant:
 	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or os_.rocket_spot == null or not os_.rocket_spot.visible:
 		return null
 	return os_.rocket_spot.global_position
+
+
+## Lumi can stroll out of a far base's range (HubFrame.SLEEP_M). Its bench, bin and scale are still
+## the nearest ones: the card sent him home on foot instead, 2.5 km from Gantry Works. The base to
+## walk back to while he is between bases, -1 when Landing Yard is nearer or no such yard stands.
+func _near_yard() -> int:
+	var sites := OrbitSites.of(world) if world else null
+	var pilot := _patch()
+	if not sites or not sites.purpose or not sites.sm or sites.purpose.site >= 0 or not pilot or not pilot.is_inside_tree():
+		return -1
+	var best := -1
+	var bd := INF
+	for i: int in sites.sm.sites.size():
+		if not sites.sm.sites[i].get("transform") is Transform3D or (i > 0 and not FarYard.is_built(i, "bench")):
+			continue
+		var d := OrbitUp.ground_dist(pilot.global_position, sites.sm.pad_xf(i).origin)
+		if d < bd:
+			bd = d
+			best = i
+	return best if best > 0 else -1
+
+
+## Where a trip back to a bench, bin or scale leads: the rocket at a far base, the far base he just left, or home.
+func _way_back() -> Variant:
+	if away_rocket() is Vector3:
+		return away_rocket()
+	var yard := _near_yard()
+	return OrbitSites.of(world).sm.pad_xf(yard).origin if yard > 0 else home_pos()
 
 
 ## The home base's signal tower; from another base the rocket, which flies there.
@@ -4044,6 +4076,8 @@ func _carry_line(yard: FarYard, far: bool) -> String:
 	if yard and yard.site() > 0:
 		return tr("Carry your bale to this base's scale by its bin.")
 	if far:
+		if _near_yard() > 0:
+			return tr("Carry your bale on to %s. It has a scale.") % HubPlan.hub_name(PlanetSteps.planet(), _near_yard())
 		return tr("Carry your bale home: the scale is under the tall smoke.")
 	var pilot := _patch()
 	return home_delivery(pilot.carried.size() if pilot else 1)
@@ -4183,6 +4217,8 @@ func situation_hint(dt: float = 0.0) -> String:
 		situation_to = "home"
 		if away_rocket() is Vector3:
 			return tr("The rocket waits on the pad. Home is first on its list.")  # [v6pace] a far base: fly home
+		if _near_yard() > 0:
+			return tr("Back to %s") % HubPlan.hub_name(PlanetSteps.planet(), _near_yard())
 		return tr("Follow the amber marker home to the tall smoke.")
 	situation_kind = "scoop"
 	if f != null and _can_nudge_scoop(p.global_position):
