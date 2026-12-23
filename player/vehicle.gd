@@ -178,9 +178,19 @@ func _unbury() -> void:
 		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
 		if t == null:
 			return
-		var to: Vector3 = t.set_down(global_position)
+		var to: Vector3 = _dug_out(t, u)
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
 		return
+
+
+## The nearest open ground, looked for from Lumi's side while he is in reach: the first free spot round
+## the sled lay as often as not behind it, up to 5 m from him, once he had got off on a low heap.
+func _dug_out(t: TargetReach, u: Vector3) -> Vector3:
+	var him: Vector3 = lumi.global_position
+	if him.distance_to(global_position) > REACH:
+		return t.set_down(global_position)
+	var to: Vector3 = t.set_down(him + (global_position - him).slide(u).limit_length(1.2))
+	return to if (to - him).slide(u).length() < REACH - 0.4 else t.set_down(him)
 
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
@@ -289,7 +299,7 @@ func dismount() -> void:
 	# 50 m at level 3, past the spot chosen above and far out of reach of the sled. Walking pace was still
 	# too much from a boost's height: 3.4 m from it on one of six rides in the start town.
 	m.hv = Vector3.ZERO
-	var at: Vector3 = _under_him()
+	var at: Vector3 = _under(lumi.global_position)
 	var root: Node = lumi.get_parent()
 	lumi.remove_child(self)
 	root.add_child(self)
@@ -305,8 +315,7 @@ func dismount() -> void:
 ## Where the sled is left: on the ground, deck or roof under it, however high it was. On the boost's
 ## lift, over a crest or off a ledge it stayed parked in the air, now and then out of E's reach. Trash
 ## does not count: it goes as he cleans and would leave the sled in the air (_unbury moves it aside).
-func _under_him() -> Vector3:
-	var p: Vector3 = lumi.global_position
+func _under(p: Vector3, with_trash: bool = false) -> Vector3:
 	var u: Vector3 = lumi.up()
 	if not lumi.is_inside_tree() or lumi.sphere == null:
 		return p - u * RIDE_LIFT
@@ -318,7 +327,7 @@ func _under_him() -> Vector3:
 		if hit.is_empty():
 			break
 		var on := hit["collider"] as CollisionObject3D
-		if on == null or on.collision_layer & PhysLayers.MOUND == 0:
+		if with_trash or on == null or on.collision_layer & PhysLayers.MOUND == 0:
 			return hit["position"]
 		skip.append(hit["rid"])
 	return gnd
@@ -340,7 +349,7 @@ func _clear_step() -> Vector3:
 		return b.x * 1.6
 	var space := lumi.get_world_3d().direct_space_state
 	var u: Vector3 = lumi.up()
-	var deck: Vector3 = _under_him()
+	var deck: Vector3 = _under(lumi.global_position, true)
 	# In the air every spot was too deep below him, and he came down on top of the sled.
 	var aloft: bool = (lumi.global_position - deck).dot(u) > lumi.sphere_motor.ride_height + STEP_DROP
 	var wet: bool = lumi._water_at(lumi.global_position)

@@ -80,9 +80,18 @@ func before_each() -> void:
 	_call.sites = sites
 
 
-func _block(at: Vector3, size: Vector3) -> void:
+## Lumi stands on this ground and can ride.
+func _on_foot(height: Callable) -> void:
+	var keys := FeelProbe.FeelInput.new()
+	keys.world_space = true
+	_world.patch.input = keys
+	_world.patch.world = _world
+	_world.patch.sphere.height_fn = height
+
+
+func _block(at: Vector3, size: Vector3, layer: int = PhysLayers.WORLD) -> void:
 	var b := StaticBody3D.new()
-	b.collision_layer = PhysLayers.WORLD
+	b.collision_layer = layer
 	var cs := CollisionShape3D.new()
 	cs.shape = BoxShape3D.new()
 	(cs.shape as BoxShape3D).size = size
@@ -252,11 +261,7 @@ func test_on_a_slope_the_ground_itself_is_no_obstacle() -> void:
 	assert_true(streamer.has_collision(_grid.cell_chunk[_grid.cell_at(_dir)]), "(set-up) the ground has its collider")
 	_world.field = SphereField.new(_grid, t, cells, 4471)
 	var lumi: Patch = _world.patch
-	var keys := FeelProbe.FeelInput.new()
-	keys.world_space = true
-	lumi.input = keys
-	lumi.world = _world
-	lumi.sphere.height_fn = t.height
+	_on_foot(t.height)
 	lumi.global_transform = at
 	_sled.global_transform = at
 	await wait_physics_frames(3)
@@ -287,3 +292,20 @@ func test_brought_to_an_islet_it_stands_on_the_ground() -> void:
 	_field.hex_water = water
 	assert_true(moved, "(set-up) it is brought to him")
 	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, "on the ground under his feet")
+
+
+## The sled is left on the ground under a heap and comes out of it at its next look round, with Lumi
+## facing each way: the free spot it took lay in a direction of its own.
+func test_off_on_a_low_heap_the_sled_comes_out_on_his_side() -> void:
+	_on_foot(_terrain.height)
+	_block(Vector3(0, 0.1, 0), Vector3(4, 0.8, 4), PhysLayers.MOUND | PhysLayers.PROP)  # 0.5 m high
+	await wait_physics_frames(2)
+	var lumi: Patch = _world.patch
+	for k: int in 4:
+		lumi.global_transform = Transform3D(_fr.basis, _fr * Vector3(0, 0.5 + HoverSled.RIDE_LIFT, 0)).rotated_local(Vector3.UP, PI * 0.5 * k)
+		_sled.mount()
+		_sled.dismount()
+		_sled._process(0.6)
+		var at: Vector3 = _fr.affine_inverse() * _sled.global_position
+		assert_gt(maxf(absf(at.x), absf(at.z)), 2.0, "(set-up) out of the heap")
+		assert_true(_sled.takes_e(), "facing %d: E reaches it (%.1f m)" % [k * 90, _sled.global_position.distance_to(lumi.global_position)])
