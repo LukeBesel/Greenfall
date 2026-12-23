@@ -141,6 +141,15 @@ func build_block_reason(type_id: String) -> String:
 	return super.build_block_reason(type_id)
 
 
+## A robot paid for and waiting in another base's Bay already raises the next one's price. Without it
+## several Bays sold the same robot at one price, and the price jumped when the first was released.
+func _priced_count(type_id: String) -> int:
+	var n := super(type_id)
+	for order: Dictionary in bay_orders().values():
+		n += int(order.get("type") == type_id)
+	return n
+
+
 func start_order(bay: BotBay, rid: String) -> bool:
 	if not crew or bay.world != world or not BotBay.built(bay.key) or not can_build(rid):
 		return false
