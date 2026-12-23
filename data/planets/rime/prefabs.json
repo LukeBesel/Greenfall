@@ -1,0 +1,59 @@
+{
+  "_doc": "[rime-bases] The prefab each of the seven once-repeated Rime bases gets (planet/planets/rime/rime_more_bases.gd). To fold into data/planets/rime/planet.json hubs[] (and its sites list needs the seven new ids, kind hub, size_m 88; hub_shaft 92). Until then RimeBases.BY_HUB picks the same site by hub id, so the game already shows them. variant stays 1: the yard keeps the mirrored spots these bases have in old saves. landmark is unchanged from data/planets.json (the site builds it and marks it under the kind the data names).",
+  "cold_store": {
+    "prefab": "hub_coldstore",
+    "variant": 1,
+    "landmark": {
+      "kind": "smokestack",
+      "name": "Store Stack"
+    }
+  },
+  "mess_hall": {
+    "prefab": "hub_mess",
+    "variant": 1,
+    "landmark": {
+      "kind": "water_tower",
+      "name": "Hall Tank"
+    }
+  },
+  "ice_road": {
+    "prefab": "hub_halt",
+    "variant": 1,
+    "landmark": {
+      "kind": "old_bus",
+      "name": "Road Snowcat"
+    }
+  },
+  "north_shaft": {
+    "prefab": "hub_shaft",
+    "variant": 1,
+    "landmark": {
+      "kind": "crane",
+      "name": "North Headframe"
+    }
+  },
+  "ferry_cut": {
+    "prefab": "hub_ferry",
+    "variant": 1,
+    "landmark": {
+      "kind": "lighthouse",
+      "name": "Ferry Lantern"
+    }
+  },
+  "weather_hut": {
+    "prefab": "hub_weather",
+    "variant": 1,
+    "landmark": {
+      "kind": "radio_mast",
+      "name": "Weather Mast"
+    }
+  },
+  "pipe_bend": {
+    "prefab": "hub_bend",
+    "variant": 1,
+    "landmark": {
+      "kind": "crane",
+      "name": "Pipe Derrick"
+    }
+  }
+}
