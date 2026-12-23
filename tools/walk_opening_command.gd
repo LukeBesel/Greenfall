@@ -25,7 +25,7 @@ static func _command(fleet: SphereFleet) -> void:
 		"at least two earned local cleaners at Stack Works")
 	if not WalkOpening._fails.is_empty():
 		return
-	await WalkOpening._tap("open_command")
+	await WalkOpening._tap(JunoHub.ask("robots"))
 	await WalkOpening._secs(0.9)
 	WalkOpening._check(cmd.is_active() and cmd.view_hub() == hub and not WalkOpening._input_on(),
 		"Command opens on the current base and parks Lumi")

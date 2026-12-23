@@ -8,15 +8,13 @@ extends Control
 ## [prompts] One style for every prompt in the game: the badge is sized to the cap height of the
 ## text it sits in (`px`), centred on that text's cap middle (so it reads on the baseline of a
 ## Label of the same size beside it) and snapped to whole pixels. `dim` greys it (the action can't
-## be done right now), `hold` marks a long press (a faint track the fill runs along) and `fill`
-## (0..1) is the hold's progress in amber; a hold glyph follows PadHold.progress() by itself.
-## Pseudo-actions: "@move" (WASD / left stick), "@look" (mouse / right stick), "@dpad";
-## "#N" is raw controller button N (for screens that read buttons directly).
+## be done right now).
+## Pseudo-actions: "@move" (WASD / left stick), "@look" (mouse / right stick), "@dpad",
+## "@boost" (double-tap W / the boost button); "#N" is raw controller button N (for screens that read buttons directly).
 
 ## Cap height / em of the UI font (Open Sans SemiBold, measured: 0.714).
 const CAP: float = 0.714
 const BG := Color(0.07, 0.075, 0.085, 0.9)
-const AMBER := Color(1.0, 0.702, 0.259)  # #ffb342: the usable next step (here: a hold filling up)
 const DIM_A: float = 0.42
 
 var action: String = ""
@@ -28,13 +26,6 @@ var dim: bool = false:
 	set(v):
 		if v != dim:
 			dim = v
-			queue_redraw()
-## Hold progress 0..1 (drawn in amber along the hold track).
-var fill: float = 0.0:
-	set(v):
-		v = clampf(v, 0.0, 1.0)
-		if absf(v - fill) > 0.001:
-			fill = v
 			queue_redraw()
 var _spec: Dictionary = {}
 
@@ -66,17 +57,19 @@ static func has_binding(p_action: String, use_pad: bool) -> bool:
 		return true
 	if p_action.begins_with("#"):
 		return use_pad
-	if p_action == PadHold.LONG_ACTION and use_pad:
-		return Settings.binding(PadHold.SHORT_ACTION, true) != null
 	return Settings.binding(p_action, use_pad) != null
 
 
-## Spec for the current device: {shape, text, color, dir} (+ arrow, button, press, hold).
+## Spec for the current device: {shape, text, color, dir} (+ arrow, button, press).
 static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 	match p_action:
 		"@move":
 			return {"shape": "stick", "text": "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "key", "text": move_keys(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
+		"@boost":
+			if not use_pad and double_tap() != "":
+				return {"shape": "key", "text": double_tap(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
+			return spec_for("boost", use_pad)
 		"@look":
 			return {"shape": "stick", "text": "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "mouse", "button": "", "text": "", "color": UITheme.CREAM, "dir": Vector2.ZERO}
@@ -87,25 +80,15 @@ static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 		var jb := InputEventJoypadButton.new()
 		jb.button_index = int(p_action.substr(1)) as JoyButton
 		return PadGlyphs.badge(jb)
-	if p_action == PadHold.LONG_ACTION and use_pad:  # [orbD] the goals on a pad: hold the map button
-		var mb: InputEvent = Settings.binding(PadHold.SHORT_ACTION, true)
-		if mb:
-			var hs: Dictionary = PadGlyphs.badge(mb)
-			hs["hold"] = true
-			return hs
 	var ev := Settings.prompt_binding(p_action, use_pad)
 	if ev == null:
 		return {"shape": "key", "text": "—", "color": UITheme.CREAM, "dir": Vector2.ZERO}
 	return PadGlyphs.badge(ev)
 
 
-## [prompts] A button label with its shortcut, for Settings.bind_text: `fmt` holds "[%s]" for the
-## key ("Photo mode  [%s]"); with no binding on the device in use the brackets go too ("Photo
-## mode" on a pad, never "[P]").
-static func shortcut(fmt: String, p_action: String) -> String:
-	if has_binding(p_action, Settings.last_input_pad):
-		return fmt % Settings.glyph(p_action)
-	return fmt.replace("[%s]", "").replace("%s", "").strip_edges()
+## The boost on a keyboard: the forward key twice (SphereInput). "" when forward is not on a key.
+static func double_tap() -> String:
+	return TranslationServer.translate("double-tap %s", "key") % Settings.event_label(Settings.binding("move_forward", false)) if Settings.binding("move_forward", false) is InputEventKey else ""
 
 
 ## The four move keys as one cap ("WASD", "ZQSD" on AZERTY, a rebinding's own keys).
@@ -123,16 +106,9 @@ static func move_keys() -> String:
 func refresh() -> void:
 	var was: Dictionary = _spec
 	_spec = spec_for(action, pad())
-	set_process(bool(_spec.get("hold", false)))
-	if bool(was.get("hold", false)) and not bool(_spec.get("hold", false)):
-		fill = 0.0
 	if was != _spec:
 		update_minimum_size()
 		queue_redraw()
-
-
-func _process(_delta: float) -> void:
-	fill = PadHold.progress(action)
 
 
 # --- Metrics ---------------------------------------------------------------------------------
@@ -173,7 +149,7 @@ func _get_minimum_size() -> Vector2:
 	var p: int = _px()
 	var f: Font = UITheme.font()
 	var line_h: float = f.get_height(p)
-	var h: float = float(badge_h(p)) + (4.0 if bool(_spec.get("hold", false)) else 0.0)
+	var h: float = float(badge_h(p))
 	return Vector2(badge_w(_spec, p), maxf(line_h, h))
 
 
@@ -192,11 +168,11 @@ func _draw() -> void:
 	var w: float = badge_w(_spec, p)
 	var cy: float = size.y * 0.5 + cap_offset(p)
 	var r := Rect2(Vector2(roundf((size.x - w) * 0.5), roundf(cy - h * 0.5)), Vector2(w, h))
-	draw_badge(self, r, _spec, tint, inner_px(p), dim, fill)
+	draw_badge(self, r, _spec, tint, inner_px(p), dim)
 
 
 ## Draws one badge into `rect` on any canvas item (also used by the HUD prompt and key strip).
-static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Color, fs: int, dimmed: bool = false, progress: float = 0.0) -> void:
+static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Color, fs: int, dimmed: bool = false) -> void:
 	var a: float = DIM_A if dimmed else 1.0
 	var ink := Color(tint, tint.a * a)
 	var bg := Color(BG, BG.a * (0.75 if dimmed else 1.0))
@@ -209,21 +185,18 @@ static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Colo
 	var col: Color = spec.get("color", tint)
 	col = Color(col.lerp(Color(0.6, 0.6, 0.6), 0.6), a) if dimmed else col
 	var line_w: float = maxf(1.5, roundf(h * 0.09 * 2.0) * 0.5)
-	var hold: bool = bool(spec.get("hold", false))
-	var round_shape: bool = shape in ["face", "face_pos", "ps_cross", "ps_circle", "ps_square", "ps_triangle", "stick", "dpad", "plus", "minus"]
 	match shape:
 		"key":
 			var sb: StyleBoxFlat = _cap_box(bg, edge, int(roundf(h * 0.2)))
 			sb.border_width_bottom = 2
 			ci.draw_style_box(sb, rect)
-			_fill_rect(ci, rect, progress, int(roundf(h * 0.2)))
 			var arrow: Vector2 = spec.get("arrow", Vector2.ZERO)
 			if arrow != Vector2.ZERO:
 				_arrow(ci, c + Vector2(0, -0.5), arrow, h * 0.22, ink)
 			else:
 				_text(ci, f, text, c + Vector2(0, -0.5), fs, ink)
 		"mouse":
-			_mouse(ci, rect, str(spec.get("button", "")), ink, bg, edge, progress)
+			_mouse(ci, rect, str(spec.get("button", "")), ink, bg, edge)
 		"face", "face_pos", "ps_cross", "ps_circle", "ps_square", "ps_triangle", "plus", "minus":
 			var rad: float = h * 0.5 - 0.5
 			ci.draw_circle(c, rad, bg)
@@ -257,7 +230,6 @@ static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Colo
 		"bumper", "menu", "view":
 			var r2 := rect.grow_individual(0, -1, 0, -1)
 			ci.draw_style_box(_cap_box(bg, edge, int(roundf(r2.size.y * 0.45))), r2)
-			_fill_rect(ci, r2, progress, int(roundf(r2.size.y * 0.45)))
 			var u: float = h * 0.16
 			match shape:
 				"bumper":
@@ -274,7 +246,6 @@ static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Colo
 			sb3.corner_radius_top_left = int(h * 0.45)
 			sb3.corner_radius_top_right = int(h * 0.45)
 			ci.draw_style_box(sb3, rect)
-			_fill_rect(ci, rect, progress, 3)
 			_text(ci, f, text, c + Vector2(0, 1), fs, ink)
 		"dpad":
 			var arm: float = h * 0.5 - 1.0
@@ -300,20 +271,6 @@ static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Colo
 				var tip: Vector2 = c + dir * (rr - 1.0)
 				var side := Vector2(-dir.y, dir.x) * 2.5
 				ci.draw_colored_polygon(PackedVector2Array([tip, tip - dir * 3.5 + side, tip - dir * 3.5 - side]), ink)
-	if hold:  # Keep the long press distinct even on the icons-only key strip.
-		var track := Color(AMBER, 0.55 * a)
-		if round_shape:
-			var tr_r: float = h * 0.5 + 1.5
-			ci.draw_arc(c, tr_r, 0.0, TAU, 48, track, 1.5, true)
-			if progress > 0.0:
-				ci.draw_arc(c, tr_r, -PI * 0.5, -PI * 0.5 + TAU * progress, maxi(4, int(48 * progress)), AMBER, 2.0, true)
-		else:
-			var y2: float = rect.end.y + 2.5
-			ci.draw_line(Vector2(rect.position.x + 2.0, y2), Vector2(rect.end.x - 2.0, y2), track, 2.0)
-			if progress > 0.0:
-				ci.draw_line(Vector2(rect.position.x + 2.0, y2), Vector2(lerpf(rect.position.x + 2.0, rect.end.x - 2.0, progress), y2), AMBER, 2.0)
-	elif progress > 0.0 and round_shape:
-		ci.draw_arc(c, h * 0.5 + 1.5, -PI * 0.5, -PI * 0.5 + TAU * progress, maxi(4, int(48 * progress)), AMBER, 2.0, true)
 
 
 static func _cap_box(bg: Color, edge: Color, radius: int) -> StyleBoxFlat:
@@ -327,20 +284,7 @@ static func _cap_box(bg: Color, edge: Color, radius: int) -> StyleBoxFlat:
 	return sb
 
 
-## The hold's progress as a soft amber fill from the left, inside the cap.
-static func _fill_rect(ci: CanvasItem, r: Rect2, progress: float, radius: int) -> void:
-	if progress <= 0.0:
-		return
-	var inner := r.grow(-1.0)
-	inner.size.x = maxf(float(radius) * 2.0, roundf(inner.size.x * progress))
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(AMBER, 0.32)
-	sb.set_corner_radius_all(maxi(0, radius - 1))
-	sb.anti_aliasing = true
-	ci.draw_style_box(sb, inner)
-
-
-static func _mouse(ci: CanvasItem, rect: Rect2, button: String, ink: Color, bg: Color, edge: Color, progress: float) -> void:
+static func _mouse(ci: CanvasItem, rect: Rect2, button: String, ink: Color, bg: Color, edge: Color) -> void:
 	var h: float = rect.size.y
 	var mw: float = roundf(h * 0.72)
 	var body := Rect2(rect.position, Vector2(mw, h))
@@ -355,7 +299,7 @@ static func _mouse(ci: CanvasItem, rect: Rect2, button: String, ink: Color, bg: 
 	if button == "left" or button == "right":
 		var half := Rect2(Vector2(body.position.x + 1.0 if button == "left" else cx, body.position.y + 1.0), Vector2(mw * 0.5 - 1.5, split - body.position.y - 1.0))
 		var hb := StyleBoxFlat.new()
-		hb.bg_color = lit if progress <= 0.0 else Color(AMBER, lerpf(0.5, 0.95, progress))
+		hb.bg_color = lit
 		hb.anti_aliasing = true
 		if button == "left":
 			hb.corner_radius_top_left = rad - 1

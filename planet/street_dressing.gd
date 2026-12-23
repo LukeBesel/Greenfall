@@ -1766,6 +1766,11 @@ func _flush() -> void:
 		await BuildBudget.check("dress:prop mesh")  # [v6qa]
 		_mm("Prop_" + id, pmesh, items3, null, true, false)
 		await BuildBudget.check("dress:flush prop")
+	var merged: LowMerge = null
+	if LowMerge.wanted() and not _weeds.is_empty():
+		merged = LowMerge.new()
+		merged.name = "WeedsMerged"
+		_cur.add_child(merged)
 	for id: String in _weeds:
 		var wm: Mesh = AssetLib.model_mesh_lite(id, 400)
 		await BuildBudget.check("dress:weed mesh")  # [v6qa] the lite mesh (made on first use) and the MultiMeshes in separate slices
@@ -1778,7 +1783,11 @@ func _flush() -> void:
 			mi2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi2.visibility_range_end = 70.0
 			mi2.visibility_range_end_margin = VIS_MARGIN_NEAR  # [v8bld]
+			if merged:
+				merged.add(mi2)
 			await BuildBudget.check("dress:flush weeds")
+	if merged:
+		merged.build()
 
 
 const WEED_CHUNK: int = 600  # [v6qa]
@@ -2643,6 +2652,8 @@ func _build_name_sign(broken: bool) -> void:
 		board_xf = Transform3D(Basis(Vector3.BACK, -0.62).rotated(Vector3.UP, 0.12), pivot) * Transform3D(Basis(), Vector3(2.4, -0.62, 0))
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
+	else:
+		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
@@ -2786,6 +2797,21 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 	PropColliders.add_cyl(_body, base, r, h)
 
 
+## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
+## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
+## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
+## body, so no physics; under `parent`, so it is hidden with its hub layer.
+func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
+	var cs := CollisionShape3D.new()
+	cs.name = "ViewPanel"
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	cs.transform = xf
+	cs.add_to_group(&"shelter_panel")
+	parent.add_child(cs)
+
+
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
 func _build_holo_sign() -> void:
 	var z: float = -(CityLayout.YARD_HALF + 0.45)
@@ -2831,6 +2857,7 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
+	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo

@@ -82,6 +82,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
 	if BuildBudget.active():
 		await BuildBudget.join(BuildBudget.add_task(survey, "globe survey"))
+		await OrbitPreload.files_in()
 	else:
 		survey.call()
 	stats["planet_ms"] = Time.get_ticks_msec() - t0
@@ -419,6 +420,15 @@ func yard_keep_out() -> YardKeepOut:
 	return _keep_out
 
 
+## [planet-hooks] The keep-out for what a planet's own outskirts build. A prefab planet has none (its
+## bases keep whole cells clear), so it starts empty here and only blocks what is added to it.
+func outskirts_keep_out() -> YardKeepOut:
+	if yard_keep_out() == null and not sites.is_empty():
+		_keep_out = YardKeepOut.for_ground(sites[0], terrain)
+		field.keep_out = _keep_out.blocks
+	return _keep_out
+
+
 var _keep_out: YardKeepOut
 
 
@@ -676,6 +686,7 @@ func refresh_junk_async() -> void:
 		refresh_junk_now()
 		return
 	update_centres()
+	await junk_view.prepare_async()
 	while not _fill_q.is_empty():
 		var c: int = _fill_q.pop_front()
 		_fill_set.erase(c)

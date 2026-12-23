@@ -1,11 +1,9 @@
 class_name KeyHints
 extends PanelContainer
-## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   B  command ..."), large
-## enough to read over any scene. Visible by default. Hold Tab away from the
-## workbench to peek even when disabled. Pause also shows the full list.
+## [onboard] The key-hint strip: a soft dark pill with key caps ("Tab  map   J  Juno ..."), large
+## enough to read over any scene. Visible by default. Pause shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
-## the pad family's buttons; the goals on a pad are "hold View" with a fill). An action with no
-## binding on the device in use is left out (photo mode on a pad: it is in the pause menu). It
+## the pad family's buttons). An action with no binding on the device in use is left out. It
 ## rebuilds at once on a device switch or a rebind, and fades in and out, never pops.
 
 enum Mode { HUD, PAUSE }
@@ -14,13 +12,13 @@ const NAME_COLOR := Color(0.93, 0.93, 0.9)
 const NAME_PX: int = 14
 const KEY_PX: int = 13
 
+const MOVE: String = "@move"  # the four move keys as one cap
+const BOOST: String = "@boost"  # double-tap W; its button on a controller
 # l10n:begin
-# Show Juno's map beside the world map once the companion wakes.
-const SHORT: Array = [["open_globe", "map"], ["lens_view", "lens"], ["toggle_goals", "goals"]]
+const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"]]
 const FULL: Array = [
-	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
-	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
-	["open_command", "Juno"], ["lens_view", "lens"], ["toggle_goals", "goals"], ["photo_mode", "photo"],
+	[MOVE, "move"], ["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["jump", "jump"], [BOOST, "boost"],
+	["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"],
 ]
 # l10n:end
 
@@ -28,8 +26,8 @@ const FULL: Array = [
 ## [v5text] One-word lowercase names look like ids to tools/extract_strings.py and were skipped,
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
-	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
-		tr("workbench"), tr("photo"), tr("jump")]
+	return [tr("map"), tr("Juno"), tr("goals"), tr("scoop"), tr("use"), tr("move"), tr("boost"),
+		tr("jump")]
 
 var mode: int = Mode.HUD
 var world: Node
@@ -95,11 +93,6 @@ func _on_settings() -> void:
 		_rebuild()
 
 
-## Show the full list for a few seconds (Tab tapped away from the workbench).
-func peek(seconds: float = 3.0) -> void:
-	_peek = maxf(_peek, seconds)
-
-
 ## Pure: should the HUD strip show?
 static func want_shown(hud_mode: int, enabled: bool, peeking: bool) -> bool:
 	return peeking or (enabled and hud_mode != Settings.HudMode.HIDDEN)
@@ -114,38 +107,22 @@ func _items() -> Array:
 ## [onboard2] QA P2: "press bale" only once Lumi has the Baler.
 static func items_for(full: bool, baler: bool) -> Array:
 	if not full:
-		if Glim.is_found():
-			var items := SHORT.duplicate()
-			items.insert(1, ["open_command", "Juno"])
-			return items
 		return SHORT
-	return FULL.filter(func(it: Array) -> bool: return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()))  # [camp3]
+	return FULL.filter(func(it: Array) -> bool: return baler or str(it[0]) != "cube")
 
 
 func _signature() -> String:
-	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(CameraBot.available()) + TranslationServer.get_locale()
+	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(Glim.is_found()) + TranslationServer.get_locale()
 	s += str(Settings.last_input_pad)
 	for it: Array in _items():
 		s += str(it[0]) + ","
 	return s
 
 
-## The badges of one entry: the tool keys show as one D-pad on a pad, three keys on a keyboard.
-func _glyph_actions(action: String) -> Array[String]:
-	if action == "tool_scoop":
-		if Settings.last_input_pad:
-			return ["@dpad"]
-		return ["tool_scoop", "tool_plant", "tool_water"]
-	return [action]
-
-
 func _name_of(it: Array) -> String:
-	var label := tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
-	# Map and Goals share one button on a pad. Make the distinction
-	# legible before the player presses it, including in the pause menu.
-	if it[0] == PadHold.LONG_ACTION and Settings.last_input_pad:
-		return "%s (%s)" % [label, tr("Hold").to_lower()]
-	return label
+	if str(it[0]) == "open_juno" and not Glim.is_found():
+		return tr("Lumi")  # nobody has met Juno yet
+	return tr(str(it[1]))
 
 
 func _level() -> Array:
@@ -168,12 +145,7 @@ func _rebuild() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 7)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var caps := HBoxContainer.new()
-		caps.add_theme_constant_override("separation", 3)
-		caps.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		for a: String in _glyph_actions(str(it[0])):
-			caps.add_child(PromptGlyph.new(a, glyph_px(lv)))  # [prompts] the one badge style (cream caps)
-		row.add_child(caps)
+		row.add_child(PromptGlyph.new(str(it[0]), glyph_px(lv)))  # [prompts] the one badge style (cream caps)
 		var l: Label = UITheme.label(_name_of(it), int(lv[1]) if bool(lv[3]) else NAME_PX, NAME_COLOR)
 		if compact == 1:
 			l.add_theme_font_override("font", UITheme.face("cond_semibold"))
@@ -194,10 +166,7 @@ func row_width(level: int) -> float:
 	var w: float = 0.0
 	var items: Array = _items()
 	for it: Array in items:
-		var acts: Array[String] = _glyph_actions(str(it[0]))
-		for a: String in acts:
-			w += PromptGlyph.badge_w(PromptGlyph.spec_for(a, Settings.last_input_pad), glyph_px(lv))
-		w += 3.0 * maxf(0.0, acts.size() - 1)
+		w += PromptGlyph.badge_w(PromptGlyph.spec_for(str(it[0]), Settings.last_input_pad), glyph_px(lv))
 		if bool(lv[3]):
 			w += 7.0 + f.get_string_size(_name_of(it), HORIZONTAL_ALIGNMENT_LEFT, -1, int(lv[1])).x
 	return w + float(lv[2]) * maxf(0.0, items.size() - 1) + 22.0  # + the pill's padding
@@ -279,10 +248,8 @@ func _process(delta: float) -> void:
 		visible = false
 		return
 	_peek = maxf(0.0, _peek - delta)
-	if DevHooks.has("hints-full"):  # dev: the held-Tab list (shots)
+	if DevHooks.has("hints-full"):  # dev: the full list (shots)
 		_peek = 1.0
-	if Input.is_action_pressed("open_upgrades") and not _bench_or_modal():
-		_peek = maxf(_peek, 0.3)
 	var peeking: bool = _peek > 0.0
 	if peeking != _full:
 		_full = peeking
@@ -298,11 +265,3 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and mode == Mode.HUD:
 		_alpha = 0.0
 		visible = false
-
-
-func _bench_or_modal() -> bool:
-	if world == null:
-		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
-		return true
-	return world.has_method("near_bench") and bool(world.call("near_bench"))

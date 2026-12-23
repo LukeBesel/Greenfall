@@ -76,24 +76,16 @@ static func look_for_planet(planet_id: String, mods: Array = []) -> Dictionary:
 
 # --- Planet registry hook (data/planets.json, planet/planets/<id>/env.gd) -------------------
 
-const PLANETS_PATH: String = "res://data/planets.json"
 static var _planets: Dictionary = {}
 
 
-## The shared planet registry as {id: entry} (accepts {"planets": [{id...}]}, {"planets": {id: {}}}
-## or a bare {id: {}} map). {} when the file does not exist.
+## The planet registry as {id: entry}, without the file's "_" keys (core/planet_files.gd).
 static func planets() -> Dictionary:
-	if _planets.is_empty() and FileAccess.file_exists(PLANETS_PATH):
-		var raw: Dictionary = Economy.read_json(PLANETS_PATH)
-		var src: Variant = raw.get("planets", raw)
-		if src is Array:
-			for e: Variant in src:
-				if e is Dictionary and (e as Dictionary).has("id"):
-					_planets[str(e["id"])] = e
-		elif src is Dictionary:
-			for k: Variant in src:
-				if not str(k).begins_with("_") and src[k] is Dictionary:
-					_planets[str(k)] = src[k]
+	if _planets.is_empty():
+		var src: Dictionary = PlanetFiles.planets()
+		for k: Variant in src:
+			if not str(k).begins_with("_") and src[k] is Dictionary:
+				_planets[str(k)] = src[k]
 	return _planets
 
 

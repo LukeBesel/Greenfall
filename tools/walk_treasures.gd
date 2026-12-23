@@ -108,8 +108,8 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(Treasures.is_found("tin_rocket"), "E keeps it")
 	_check(not is_instance_valid(n), "it is gone from the ground")
 	# (13 Dec) The line names the Codex and its key; the HUD puts the player's own key in (HUD.show_toast).
-	var line: String = TranslationServer.translate("New for your Collection: %s. See it in the Codex ({open_codex}).") % TranslationServer.translate("Tin Rocket")
-	_check(Objectives.glyphs(line).contains(Settings.glyph("open_codex")) and not Objectives.glyphs(line).contains("{"), "the line shows the Codex key (%s)" % Objectives.glyphs(line))
+	var line: String = TranslationServer.translate("New for your Collection: %s. See it in the Codex ({open_juno}).") % TranslationServer.translate("Tin Rocket")
+	_check(Objectives.glyphs(line).contains(Settings.glyph("open_juno")) and not Objectives.glyphs(line).contains("{"), "the line shows the Codex key (%s)" % Objectives.glyphs(line))
 	_check(line in _toasts and _toasts.size() <= 2, "one line says where it is kept (%s)" % str(_toasts))
 	_check(_prompt() == "" or not _prompt().contains(TranslationServer.translate("Tin Rocket")), "no prompt is left")
 	_check(tr_.placed.is_empty() or tr_.placed.all(func(x: Dictionary) -> bool: return x["id"] != "tin_rocket"), "the base no longer lists it")
@@ -184,15 +184,15 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await WalkHome._tap("interact")
 	await tree.create_timer(Treasures.LIFT_S + 0.8).timeout
 	_check(Tunes.is_found(song) and song in Tunes.found(), "E: %s is found for good" % song)
-	var key: String = Settings.glyph(TunesPicker.ACTION)
+	var key: String = Settings.glyph(JunoHub.ACTION)
 	_check(_toasts.any(func(t: String) -> bool: return key in t and TranslationServer.translate(Tunes.title(song)) in t), "the line names the song and the radio key %s (%s)" % [key, str(_toasts)])
 	var pk: TunesPicker = WalkHome.w.find_child("TunesPicker", true, false) as TunesPicker
 	if pk:
-		await WalkHome._tap(TunesPicker.ACTION)
+		await WalkHome._tap(JunoHub.ask("music"))
 		await WalkHome._pframes(4)
 		_check(pk.is_open and pk.row(song) != null, "the radio lists the new CD")
 		if pk.is_open:
-			await WalkHome._tap(TunesPicker.ACTION)
+			await WalkHome._tap(JunoHub.ask("music"))
 			await WalkHome._pframes(4)
 
 	# 6. Kill and Continue.

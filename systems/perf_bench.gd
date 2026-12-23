@@ -50,7 +50,8 @@ const ROUTE: Array = [
 	["trash_pile", 14.0, null, null],
 	["map", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 ]
-const PILE_WITHIN_M: float = 90.0  # of the yard, so the town round it is loaded
+const PILE_WITHIN_M: float = 90.0  # of the yard, so the town round it is loaded; else the nearest pile
+const LONG_MS: float = 100.0       # a frame this long is named in the log: where it went, what was new
 ## Where the main thread's time goes, summed over a step (ms): the scripts' frame, the physics ticks,
 ## what runs between them (deferred calls, tweens, timers), the draw (which waits for the graphics
 ## chip when that is slower) and the physics engine's own step. Then the count of ticks, and what Godot measured for the picture itself: the processor's
@@ -80,6 +81,9 @@ var _after_tick: bool = false
 var _part_probes: Array[Node] = []
 var _slow: float = DevHooks.get_f("bench-slow", 1.0)
 var _load_ms: float = DevHooks.get_f("bench-load", 0.0)
+var _parts_were := PackedFloat64Array()  # at the last frame, for the long ones
+var _pipes_were: Array[int] = []
+var _new_things: Array[String] = []      # what entered the scene since the last frame
 var _banner: Label
 var _card: PanelContainer
 var _card_open: bool = false
@@ -171,11 +175,46 @@ func _process(delta: float) -> void:
 		_spent_on(7, RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		_count(_draws, RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 		_count(_prims, RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
+		_name_long(ms[-1], ms.size())
 	_last_us = now
 	if _yaw_rate != 0.0:
 		var so: SliceOrbit = _orbit()
 		if so and so.cam:
 			so.cam.add_yaw(_yaw_rate * delta / maxf(Engine.time_scale, 0.0001))
+
+
+## A long frame's line: the parts it went to (PARTS), the pipelines compiled in it (canvas, mesh,
+## surface, draw, specialization) and the last things that entered the scene.
+func _name_long(ms: float, frame: int) -> void:
+	var parts: PackedFloat64Array = _parts.get(_step, PackedFloat64Array())
+	var pipes: Array[int] = _compiled()
+	if ms >= LONG_MS and frame > 1 and _parts_were.size() == parts.size():
+		var went: Array[String] = []
+		for i: int in parts.size():
+			if parts[i] - _parts_were[i] >= 1.0:
+				went.append("%s %.0f" % [PARTS[i], parts[i] - _parts_were[i]])
+		var made: Array[int] = []
+		for i: int in pipes.size():
+			made.append(pipes[i] - _pipes_were[i])
+		print("[bench-long] at %d ms: %s frame %d: %.0f ms (%s), pipelines %s, new: %s" % [Time.get_ticks_msec(), _step, frame, ms, ", ".join(went), made, ", ".join(_new_things.slice(-12))])
+	_parts_were = parts.duplicate()
+	_pipes_were = pipes
+	_new_things.clear()
+
+
+static func _compiled() -> Array[int]:
+	var out: Array[int] = []
+	for kind: RenderingServer.RenderingInfo in [RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION]:
+		out.append(int(RenderingServer.get_rendering_info(kind)))
+	return out
+
+
+func _on_new_node(n: Node) -> void:
+	if n is VisualInstance3D or n is CanvasLayer or n is Control or n is AudioStreamPlayer:
+		var of: Node = n.get_parent()
+		_new_things.append("%s/%s" % [of.name if of else &"", n.name])
 
 
 func _count(into: Dictionary, what: RenderingServer.RenderingInfo) -> void:
@@ -211,8 +250,11 @@ func _watch_parts(on: bool) -> void:
 	if RenderingServer.frame_pre_draw.is_connected(_on_draw):
 		RenderingServer.frame_pre_draw.disconnect(_on_draw)
 		RenderingServer.frame_post_draw.disconnect(_on_drawn)
+	if _tree.node_added.is_connected(_on_new_node):
+		_tree.node_added.disconnect(_on_new_node)
 	if not on:
 		return
+	_tree.node_added.connect(_on_new_node)
 	for last: bool in [false, true]:
 		var p := Probe.new()
 		p.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -319,10 +361,18 @@ static func _biggest_pile(so: SliceOrbit) -> TrashPiles.Pile:
 	var f: SphereField = so.globe.field
 	var yard: Vector3 = so.globe.site_point(0, Vector3.ZERO)
 	var best: TrashPiles.Pile = null
+	var nearest: TrashPiles.Pile = null  # the late game has cleaned all of them round the yard
+	var least: float = INF
 	for p: TrashPiles.Pile in f.all_piles:
-		if p.left > 0.9 and f.hex_center(p.cell).distance_to(yard) < PILE_WITHIN_M and (best == null or p.shape.w > best.shape.w):
+		if p.left <= 0.9:
+			continue
+		var far: float = f.hex_center(p.cell).distance_to(yard)
+		if far < PILE_WITHIN_M and (best == null or p.shape.w > best.shape.w):
 			best = p
-	return best
+		if far < least:
+			least = far
+			nearest = p
+	return best if best else nearest
 
 
 ## On the yard's side of the heap, looking at it.
@@ -517,6 +567,7 @@ func _run() -> void:
 	for st: Array in ROUTE:
 		if _stop:
 			break
+		var step_was: String = _step
 		_step = ""
 		_release_all()
 		so = _orbit()
@@ -525,7 +576,7 @@ func _run() -> void:
 		var pile: TrashPiles.Pile = null
 		if st[2] != null:
 			_place(so, st[2], st[3])
-			await _wall(0.6)  # the camera settles; not counted
+			await _wall(0.6 if step_was != "trash_pile" else 2.0)  # the camera settles; not counted
 		else:
 			pile = _biggest_pile(so)
 			if pile == null:

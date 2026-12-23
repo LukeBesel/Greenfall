@@ -1,7 +1,8 @@
 class_name PlanetCfg
 extends RefCounted
 ## [v7planet] One place for "which planet is this, and what does its data say" (owner items 62
-## and 71: more planets built the way Verdance was, everything adjustable). data/planets.json is
+## and 71: more planets built the way Verdance was, everything adjustable). data/planets.json (with
+## each planet's own data/planets/<id>/planet.json on top, core/planet_files.gd) is
 ## keyed by planet id; its "_default" block holds what a planet gets when its own block leaves a
 ## key out, the same pattern as data/life.json. A planet block repeats only what it changes.
 ## See docs/NEW_PLANET.md (the recipe) and docs/ADJUSTING.md.
@@ -16,7 +17,6 @@ extends RefCounted
 ##   PlanetCfg.use_planet(id)       points the per-planet lookups (life, hubs, sky, sound) at it
 ##   PlanetCfg.problems(id)         what a planet's data lacks or gets wrong ([] when fine)
 
-const PATH: String = "res://data/planets.json"
 const SITE_KITS: Array[String] = ["towns", "prefab"]
 const PLANET_THEMES := preload("res://audio/planet_themes.gd")  # the built-in scores
 
@@ -148,7 +148,7 @@ static func current_or(fallback: String = "verdance") -> String:
 static func problems(id: String) -> Array[String]:
 	var out: Array[String] = []
 	if not has(id):
-		out.append("%s: no block in %s" % [id, PATH])
+		out.append("%s: no block in %s" % [id, PlanetFiles.PLANETS])
 		return out
 	var own: Dictionary = all()[id]
 	var e: Dictionary = entry(id)

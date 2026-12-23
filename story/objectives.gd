@@ -82,9 +82,14 @@ func _ready() -> void:
 	# The three new routes replace the shared Verdance tutorial. An old
 	# numeric index has no meaning here. _catch_up restores the first unmet
 	# step from saved hub counts, clean shares and rocket tier, without rewards.
-	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v1", false):
-		GameState.flags["local_route_v1"] = true
+	# v2: the signal tower became the second step, so the index moved again.
+	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
 		step = 0
+	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
+		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
+			step += 1
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step
@@ -305,6 +310,13 @@ func _play_brief(heard := 0) -> void:
 	get_tree().create_timer(30.0).timeout.connect(_reveal)
 
 
+## The player asks for the goals (Juno's Goals page) while WREN is still explaining: the card comes now.
+func show_now() -> void:
+	var tut := world.get("tutorial") as Tutorial if world else null
+	if tut == null or tut.done():
+		_reveal()
+
+
 func _reveal() -> void:
 	if revealed:
 		return
@@ -352,7 +364,7 @@ func position() -> int:
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0)
 
 
 ## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
@@ -632,6 +644,8 @@ func current() -> Dictionary:
 		return home
 	if _ending_now():  # [end]
 		return ending_step()
+	if MuseumGuide.offer:  # optional, and only for a while (systems/museum_guide.gd)
+		return MuseumGuide.step()
 	# A pilot can land before the next flight objective. Use the same
 	# local work list as the main towns only while Lumi chooses to stay.
 	if _visiting_yard >= 0:
@@ -2508,6 +2522,8 @@ func step_target(def: Dictionary) -> Dictionary:
 			if pad is Vector3:
 				return {"to": "place", "pos": pad, "row": []}
 		return out
+	if def.has("_museum"):
+		return _resolve({"to": "bench", "row": ["build", "museum"]})
 	if def.has("_ending"):  # [end] home: the rocket from a far base, else the home base's tower
 		var ar: Variant = away_rocket()
 		return {"to": "place", "pos": ar if ar is Vector3 else HomewardDirector.ending_spot(world), "row": []}
@@ -3030,8 +3046,10 @@ func _narrate() -> void:
 		return
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return
-	if not GameState.flags.get("wren_briefed", false):
-		GameState.flags["wren_briefed"] = true
+	if not GameState.flags.get("wren_briefed", false) and not _brief_queued:
+		# [bughunt] Marked as she says the last line, not here: the lines wait behind her wake line,
+		# and a game closed in those seconds came back with the briefing gone for good.
+		_brief_queued = true
 		# Firing the pod remotely is part of the first signal check. The existing
 		# briefing flag handles repeats. No new item or save gate is required.
 		var cue := Callable()
@@ -3039,8 +3057,11 @@ func _narrate() -> void:
 			var site: Variant = world.get_meta("orbit_pod")
 			if is_instance_valid(site) and site is CrashSite and not GameState.flags.get("rocket_piece_repair", false):
 				cue = (site as CrashSite).test_lift
+		var last: int = wren_brief.size() - 1
 		for i: int in wren_brief.size():
-			w.speak(tr(str(wren_brief[i])), w.stage(), false, Callable(), cue if i == 0 else Callable())
+			w.speak(tr(str(wren_brief[i])), w.stage(), false, Callable(), _brief_said.bind(cue if i == 0 else Callable(), i == last))
+		if last < 0:
+			GameState.flags["wren_briefed"] = true
 		return
 	_say_chapter(w)  # [chapters] a new chapter's line comes before its first step's
 	if step >= chain.size():
@@ -3049,7 +3070,7 @@ func _narrate() -> void:
 	# The bank jobs borrow the saved walk step. Keep their keys separate so
 	# the Windpump reveal waits for the moment Lumi can leave Bellford.
 	var id: String = _river_id if _river_id != "" else str(chain[step].get("id", ""))
-	if id in said:
+	if id in said or _lines_queued.has(id):
 		return
 	var def: Dictionary = _travel_step(chain[step])
 	if def.get("id", "") != id:
@@ -3065,23 +3086,26 @@ func _narrate() -> void:
 			return
 		if id == "tower2" and not GameState.can_afford_all(SignalTower.next_cost()):
 			return  # Juno and the marker point to work until we can pay.
-	else:
-		_mark_narrated(id)
 	# Keep radio scenes and flight discoveries with WREN. Once the repair is
 	# bought Juno handles the practical instructions, after the wake-up scene.
 	var companion := bool(GameState.flags.get("glim_repaired", false)) and GlimDirector.of(world) != null
-	if companion and not def.get("radio", false) and id not in ["tower2", "shuttle", "hub_fly_2"]:
-		return
-	if (def.get("lines", []) as Array).is_empty() and str(def.get("key", "")) in ["hubs_seen", "hubs_woken", "rocket_tier"]:
-		return  # [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
 	var wf: String = str(def.get("wait_flag", ""))
-	if wf != "" and not GameState.flags.get(wf, false):
-		# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
-		# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
-		# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
-		# (systems/research.gd), once.
-		return
 	var ls: Array = step_lines(def)
+	# [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
+	# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
+	# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+	# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
+	# (systems/research.gd), once.
+	if (companion and not def.get("radio", false) and id not in ["tower2", "shuttle", "hub_fly_2"]) \
+			or ((def.get("lines", []) as Array).is_empty() and str(def.get("key", "")) in ["hubs_seen", "hubs_woken", "rocket_tier"]) \
+			or (wf != "" and not GameState.flags.get(wf, false)) or ls.is_empty():
+		if not handoff:
+			_mark_narrated(id)  # nothing to say for this step
+		return
+	if not handoff:
+		# [bughunt] Marked as she says it (the cue below), not as it is queued: a game closed while
+		# the line waited for its turn lost it. Queued once a session meanwhile.
+		_lines_queued[id] = true
 	if not ls.is_empty():
 		if coast_walk:
 			var crew := _walk_crew()
@@ -3097,12 +3121,26 @@ func _narrate() -> void:
 				return step < chain.size() and str(_travel_step(chain[step]).get("id", "")) == id \
 					and value_of(def) < target_of(def) \
 					and (id != "tower2" or GameState.can_afford_all(SignalTower.next_cost())),
-				_mark_narrated.bind(id) if handoff and li == 0 else Callable())
+				_mark_narrated.bind(id) if li == 0 else Callable())
+
+
+## [bughunt] This session's queued briefing and step lines (runtime only: a Continue asks again).
+var _brief_queued: bool = false
+var _lines_queued: Dictionary = {}
+
+
+## A briefing line is being said: its own cue, and after the last one the briefing is behind us.
+func _brief_said(cue: Callable, last: bool) -> void:
+	if cue.is_valid():
+		cue.call()
+	if last:
+		GameState.flags["wren_briefed"] = true
 
 
 func _mark_narrated(id: String) -> void:
 	var said: Array = GameState.flags.get("wren_steps", [])
-	said.append(id)
+	if id not in said:
+		said.append(id)
 	GameState.flags["wren_steps"] = said
 
 

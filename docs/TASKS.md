@@ -49,7 +49,7 @@
 2. The Windows laptop on the new build, then whatever it shows.
 3. Minutes 43 to 57 replayed with the cheaper Depot; money after the ending; a beat between base 6 and the ending (QA requests 11 to 14).
 4. macOS build, Steam screenshot list. No publishing without Lucas.
-5. Redo ui/pictures/ending_before.jpg with the new litter and light.
+5. Redo ui/pictures/ending_before.png with the new litter and light.
 
 **UNTESTED:** a real save played to 15% and through the ending; Ultra preset and Windows speed; a first start on a Mac that never ran the game; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
 

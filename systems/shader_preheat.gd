@@ -38,6 +38,8 @@ static var _share: float = 0.0  # of that, done
 static var _title: bool = false  # this start began on the title
 static var _title_ready: bool = false
 static var _go: bool = false  # the opening is next
+static var _viewed: bool = false  # the hidden view stands
+static var _hold: bool = false  # files are being read: see release()
 
 
 ## Before the title screen builds, on a first launch: what the title itself draws. The loading
@@ -57,9 +59,27 @@ static func run() -> void:
 	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _ready:
 		return
 	_go = true
+	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
+	# the compiles into play: 20 frames over 100 ms in the first quarter minute instead of 11.
+	var beside: bool = not _begun and not _is_first() and RenderingServer.get_current_rendering_driver_name() == "metal"
+	_hold = beside
 	if not _begun:
 		_work()
-	await _wait(func() -> bool: return _ready)
+	# Beside the build only the view is made first: switching its effects on touches every shader there
+	# is, and no loader thread may be making one then. finish() waits for the rest.
+	await _wait(func() -> bool: return _viewed if beside else _ready)
+
+
+## The build's files are in: no loader thread makes shaders now, so the ones here may start.
+static func release() -> void:
+	_hold = false
+
+
+## At the end of the build: what run() left going beside it.
+static func finish() -> void:
+	release()
+	if _go and not _ready and BuildBudget.active():
+		await _wait(func() -> bool: return _ready)
 
 
 static func _wait(done: Callable) -> void:
@@ -81,6 +101,7 @@ static func _work() -> void:
 	if first_time:
 		await _unpack()
 	var vp: SubViewport = await _hidden_view(_tree().root)
+	_viewed = true
 	var known: Dictionary = {}  # done with the title
 	if _title:
 		await _compile(vp, _listed("title_"))
@@ -96,6 +117,8 @@ static func _work() -> void:
 		await _tree().process_frame
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var first: Array = _listed("").filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
+	while _hold and BuildBudget.active():
+		await _tree().process_frame
 	await _compile(vp, first)
 	_ready = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
@@ -229,6 +252,8 @@ static func _material_of(r: Resource) -> Material:
 
 
 static func _unpack() -> void:
+	if DirAccess.open(PACKED) == null:  # a source copy has none; open() says so without an error
+		return
 	for d: String in DirAccess.get_directories_at(PACKED):
 		DirAccess.make_dir_recursive_absolute(CACHE.path_join(d))
 		for f: String in DirAccess.get_files_at(PACKED.path_join(d)):

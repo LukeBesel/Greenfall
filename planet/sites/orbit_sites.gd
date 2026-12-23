@@ -46,6 +46,15 @@ func _setup() -> void:
 		sled.global_transform = Transform3D(at.basis, so.globe.terrain.ground(at.origin.normalized()))
 	if DevHooks.has("orbit-sled"):
 		sled.mount()
+	var caller := SledCall.new()  # calling a sled that was left behind (Juno, the Sled Post)
+	caller.name = "SledCall"
+	caller.sites = self
+	add_child(caller)
+	if p:  # the call spot by the pad, a yard build (systems/camp/sled_post.gd)
+		var post := SledPost.new()
+		p.add_child(post)
+		post.transform = p.anchor_local("rocket_pad") * Transform3D(Basis(), SledPost.POST)
+		post.setup(self)
 	hop = HubHop.new()
 	hop.name = "HubHop"
 	so.w.add_child(hop)
@@ -55,6 +64,7 @@ func _setup() -> void:
 	_build_stations()
 	_build_litter()
 	_build_hinterland()  # [v3city]
+	_build_outskirts()  # [planet-hooks]
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
@@ -110,8 +120,12 @@ func _setup() -> void:
 		WalkMap.run_dev(so)
 	if DevHooks.has("step-shots"):  # [v9d] dev: a rendered frame as each story step starts (tools/step_shots.gd)
 		StepShots.run_dev(so)
+	if DevHooks.has("walk-sled"):  # dev: the boost charge, the sled's levels and calling it (tools/walk_sled.gd)
+		WalkSled.run_dev(so)
 	if DevHooks.has("walk-jump"):  # [v11jump] dev: Lumi's hop played with real keys (tools/walk_jump.gd)
 		WalkJump.run_dev(so)
+	if DevHooks.has("walk-islet"):  # [bughunt] dev: off the sled over a lake, onto an islet and back (tools/walk_islet.gd)
+		WalkIslet.run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
 		WalkScreens.run_dev(so)
 	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
@@ -120,6 +134,8 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
+		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
 		BaleSpots.run_dev(so)
 	if DevHooks.has("mesh-at"):  # [v15qa] dev: what is drawn and what is solid at a spot (tools/mesh_at.gd)
@@ -180,7 +196,7 @@ static func of(world: Node) -> OrbitSites:
 	return (o as SliceOrbit).sites if o is SliceOrbit else null
 
 
-## [v2map] Owner note 40: the survey map (M) is only a map. Travel is at the rocket: it stands on
+## [v2map] Owner note 40: the survey map (Tab) is only a map. Travel is at the rocket: it stands on
 ## the pad of the hub Lumi last landed at (from the base level in data/hub.json "rocket_level", or once Lumi
 ## has flown), and E there opens the destination list (ui/rocket_picker.gd): the other hubs on
 ## this globe (a rocket hop), other planets once the system is open, and the Homeward launch.
@@ -745,9 +761,7 @@ var hinterland: Hinterland
 func _build_hinterland() -> void:
 	if sm == null or not PlanetCfg.has_hinterland(sm.planet_id) or DevHooks.has("no-hinterland"):  # [v7planet] towns planets (data/planets.json hinterland)
 		return
-	var hubs: Array[Vector3] = []
-	for s: Dictionary in sm.sites:
-		hubs.append((s["dir"] as Vector3).normalized())
+	var hubs: Array[Vector3] = _hub_dirs()
 	hinterland = Hinterland.new()
 	hinterland.name = "Hinterland"
 	so.w.add_child(hinterland)
@@ -777,6 +791,40 @@ func _build_hinterland() -> void:
 	if DevHooks.has("keepout-junk"):  # [v6qa] dev: live junk lying in the keep-out (roads, footprints) round Lumi
 		get_tree().create_timer(DevHooks.get_f("keepout-junk", 20.0)).timeout.connect(func() -> void:
 			print("[keepout] %d live pieces in the keep-out within 120 m, %d moved off late" % [keep_out_junk(120.0), moved_off_roads]))
+
+
+func _hub_dirs() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for s: Dictionary in sm.sites:
+		out.append((s["dir"] as Vector3).normalized())
+	return out
+
+
+## [planet-hooks] The land between the bases on a planet that brings its own (core/planet_hooks.gd).
+var outskirts: Node3D
+
+
+func _build_outskirts() -> void:
+	if sm == null or hinterland != null or not PlanetHooks.has(sm.planet_id, "outskirts") or DevHooks.has("no-hinterland"):
+		return
+	var globe: OrbitPlanet = so.globe
+	outskirts = PlanetHooks.run(sm.planet_id, "outskirts", so.w, {"planet": sm.planet_id, "grid": sm.grid, "terrain": sm.terrain,
+		"cells": sm.cells, "hubs": _hub_dirs(), "seed": globe.seed_value, "keep_out": globe.outskirts_keep_out(), "focus": so.w.get("patch")}) as Node3D
+	if outskirts == null:
+		return
+	if outskirts.has_signal("keep_out_late"):
+		outskirts.connect("keep_out_late", _sweep_late_keep_out)
+	if outskirts.has_method("is_track_cell"):
+		globe.field.pile_block = Callable(outskirts, "is_track_cell")
+	if outskirts.has_method("ensure_decided"):
+		globe.field.before_lay = Callable(outskirts, "ensure_decided")
+
+
+## A road or track of the land between the bases runs over this cell.
+func is_track_cell(c: int) -> bool:
+	if hinterland:
+		return hinterland.is_track_cell(c)
+	return is_instance_valid(outskirts) and outskirts.has_method("is_track_cell") and bool(outskirts.call("is_track_cell", c))
 
 
 ## [v6qa] Live pieces of made cells within r_m of Lumi whose spot is in the junk keep-out.
@@ -962,6 +1010,10 @@ func save_state() -> Dictionary:
 	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
 	if sled != null and sled.mounted:
 		d["sled_mounted"] = true
+	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
+		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
+		# long walk from where he got off (direction + height above the ground, then its basis).
+		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
 	return d
 
 
@@ -974,7 +1026,20 @@ func load_state(d: Dictionary) -> void:
 		var patch: Patch = so.w.get("patch")
 		if patch != null:
 			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
+	elif sled != null and not sled.mounted and HoverSled.owned_tier() > 0 and sled_spot_ok(d.get("sled_at")):
+		var at: Array = d["sled_at"]
+		sled.global_transform = Transform3D(SliceOrbit._arr_basis(at.slice(4)) if at.size() >= 13 else sled.global_basis, so.globe.from_dirh(at))
 	_unstrand_on_load()  # [X001] saves from before the key: the sled is still at the pad
+
+
+## A saved parked-sled spot that can be used: a direction (not zero) and a height, all numbers.
+static func sled_spot_ok(v: Variant) -> bool:
+	if not (v is Array) or (v as Array).size() < 4:
+		return false
+	for x: Variant in (v as Array):
+		if not ((x is float or x is int) and is_finite(float(x))):
+			return false
+	return Vector3(float(v[0]), float(v[1]), float(v[2])).length() > 0.5
 
 
 ## [X001] A save made on the sled before it was remembered (O222) left Lumi, after Continue, on dry
@@ -990,28 +1055,52 @@ var unstrand_us: int = 0  # cost of the last check (dev probes read it)
 
 
 func _unstrand_on_load() -> void:
+	unstrand()
+
+
+## [bughunt] Also in play (Patch._pocket_watch, after seconds of pushing with no way on): Lumi got
+## off the sled over a lake, waded onto an islet and the sled stayed out over the water, past the
+## shore the lake rule stops him at. True when it moved the sled or him.
+func unstrand() -> bool:
 	var patch: Patch = so.w.get("patch") as Patch
 	if patch == null or sm == null or so.globe.field == null or patch.can_hover_water():
-		return
+		return false
 	if sled != null and (sled.mounted or sled.global_position.distance_to(patch.global_position) < HoverSled.REACH):
-		return
+		return false
 	var t0: int = Time.get_ticks_usec()
 	var n: int = stranded_land(patch.global_position)
 	unstrand_us = Time.get_ticks_usec() - t0
 	if n <= 0:
-		return
+		return false
 	if sled != null and HoverSled.owned_tier() > 0:
 		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)
 		if p == null:
-			return
+			return false
 		var at: Vector3 = (p.global_transform * Transform3D(Basis(), p.anchor_local("rocket_pad").origin + Vector3(7.0, 0, -2.0))).origin
 		patch.place_on_sphere(so.globe.terrain.ground(at.normalized()), patch.forward())
 		so.cam.reset_frame(patch.forward())
 		so.cam.snap()
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+	return true
+
+
+## [bughunt] A sled he got off over a lake stays out there, and from any shore the lake rule keeps
+## him off the water: it was gone until the next load (which parks it back at the start pad). When
+## he pushes on with no way ahead (Patch._pocket_watch), a sled parked over water comes to him.
+func fetch_wet_sled() -> bool:
+	var patch: Patch = so.w.get("patch") as Patch
+	if patch == null or sled == null or sled.mounted or HoverSled.owned_tier() <= 0 or so.globe.field == null:
+		return false
+	if patch.can_hover_water() or patch._water_at(patch.global_position) or not patch._water_at(sled.global_position):
+		return false
+	if sled.global_position.distance_to(patch.global_position) < HoverSled.REACH:
+		return false
+	sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)
+	print("[unstrand] the sled was parked over water out of Lumi's reach: it is beside him now")
+	return true
 
 
 ## [X001] Cells of the dry land under `at` when it is cut off: closed inside water within

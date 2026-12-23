@@ -1,7 +1,7 @@
 class_name GlimPanel
 extends CanvasLayer
-## Juno's upgrade tracks. Settings return to the live game and use the same player as N.
-## Pauses the game while open. Esc / B / glim_scan closes.
+## Juno's upgrade tracks, a page of Juno's button (ui/juno_hub.gd). Pauses the game while open.
+## Esc / B closes.
 
 var world: Node
 var director: GlimDirector
@@ -84,9 +84,10 @@ func _fit() -> void:  # [v6screens]
 	var vs: Vector2 = _root.size
 	if vs.y <= 0.0:
 		return
+	(_panel_box.get_parent() as Control).offset_top = JunoHub.inset
 	_panel_box.custom_minimum_size.x = minf(580.0, vs.x - 24.0)
 	var want: float = _tracks.get_combined_minimum_size().y
-	_track_scroll.custom_minimum_size = Vector2(_tracks.custom_minimum_size.x, minf(want, maxf(160.0, vs.y - 190.0)))
+	_track_scroll.custom_minimum_size = Vector2(_tracks.custom_minimum_size.x, minf(want, maxf(160.0, vs.y - 190.0 - JunoHub.inset)))
 
 
 func open_panel() -> void:
@@ -94,6 +95,7 @@ func open_panel() -> void:
 		return
 	is_open = true
 	_rebuild()
+	_fit()
 	_root.visible = true
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
@@ -232,7 +234,10 @@ func _open_settings() -> void:
 	if not is_open:
 		return
 	var player := _settings_player()
-	if player:
+	var juno := JunoHub.of(world)
+	if player and juno and juno.is_open:
+		juno.go("music")
+	elif player:
 		close_panel()
 		player.open.call_deferred()
 
@@ -240,10 +245,7 @@ func _open_settings() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed(TunesPicker.ACTION):
-		_open_settings()
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("glim_scan"):
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed(JunoHub.ACTION):
 		close_panel()
 		get_viewport().set_input_as_handled()
 

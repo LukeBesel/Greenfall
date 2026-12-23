@@ -118,6 +118,7 @@ class Picture extends Control:
 		col = p_col
 		custom_minimum_size = Vector2(px, px)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the currency art
 		size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 
 	func set_kind(k: String) -> void:
