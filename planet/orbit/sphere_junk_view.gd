@@ -90,8 +90,9 @@ func setup(p_field: HexField) -> void:
 	if sfield and not sfield.landmark_cleared.is_connected(_on_landmark_cleared):  # Codex audit #11
 		sfield.landmark_cleared.connect(_on_landmark_cleared)
 	quality = clampi(Settings.quality, 0, 3)
-	near_radius = JunkLod.NEAR_RADIUS[quality]
-	heavy_radius = JunkLod.HEAVY_RADIUS[quality]
+	_fit_rings()
+	if not Settings.changed.is_connected(_fit_rings):
+		Settings.changed.connect(_fit_rings)
 	if piles.get_parent() == null:
 		piles.name = "Piles"
 		add_child(piles)
@@ -104,9 +105,14 @@ func setup(p_field: HexField) -> void:
 			add_child(load("res://tools/pile_shots.gd").new())
 		if DevHooks.has("pile-walk"):
 			add_child(load("res://tools/pile_walk.gd").new())
-	if DevHooks.has("no-junk-lod"):
-		near_radius = 1e9
-		heavy_radius = 1e9
+
+
+## The rings of the preset of now, also when it changes in the pause menu; the junk is then sorted anew.
+func _fit_rings() -> void:
+	var full: bool = DevHooks.has("no-junk-lod")
+	near_radius = 1e9 if full else JunkLod.NEAR_RADIUS[clampi(Settings.quality, 0, 3)]
+	heavy_radius = 1e9 if full else JunkLod.HEAVY_RADIUS[clampi(Settings.quality, 0, 3)]
+	_last_cam = Vector3(INF, INF, INF)
 
 
 func _process(delta: float) -> void:
