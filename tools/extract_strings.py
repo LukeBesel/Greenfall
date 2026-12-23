@@ -49,7 +49,7 @@ JSON_RULES: dict[str, dict] = {
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
-    "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "events.json": {"keys": COMMON_KEYS | {"use"}, "pools": {"wren", "thoughts"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs

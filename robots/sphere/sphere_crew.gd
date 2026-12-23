@@ -2412,6 +2412,30 @@ var rescue_due := 600.0
 var _rescue_hub := -1
 var _rescue_until := 0.0
 
+## A short stop for a small world event (the hiccups, ducks crossing: systems/events.gd). The robot
+## keeps its job, claim, load and route. A hold runs out by itself unless it is asked for again, and
+## a robot that leaves view drops it, so nothing can leave a robot standing. Never saved.
+var _holds: Dictionary = {}  # slot -> crew time it ends
+
+
+func hold(u: Dictionary, secs: float = 0.5) -> void:
+	if u["bot"] == null or is_same(u, rescue):
+		return
+	_holds[int(u["slot"])] = _t + secs
+	(u["bot"] as SphereBot).held = true
+
+
+func is_held(u: Dictionary) -> bool:
+	return float(_holds.get(int(u.get("slot", -1)), -1.0)) > _t
+
+
+func _held_now(u: Dictionary) -> bool:
+	if is_held(u):
+		return true
+	if _holds.erase(int(u.get("slot", -1))):
+		(u["bot"] as SphereBot).held = false
+	return false
+
 
 func _shore_ground(c: int) -> String:
 	if c < 0 or cells.state[c] == 5:
@@ -2452,7 +2476,7 @@ func _check_rescue() -> void:
 		return
 	rescue_due = _t + 30.0
 	for u: Dictionary in units:
-		if u.role != "clean" or u.mode != "work" or u.has("sweep_near"):
+		if u.role != "clean" or u.mode != "work" or u.has("sweep_near") or is_held(u):
 			continue
 		var distance := _focus_dist(unit_dir(u))
 		if distance < 25 or distance > 55 or _cleaners_at(u.hub) < 2:
@@ -2557,7 +2581,7 @@ func _tick(delta: float) -> void:
 			continue
 		if _focus_dist(unit_dir(u)) > DEMOTE_M:
 			_demote(u)
-		else:
+		elif _holds.is_empty() or not _held_now(u):
 			_think(u, delta)
 			_float(u, delta)
 			_update_centre(u)
@@ -2724,6 +2748,7 @@ func _demote(u: Dictionary) -> void:
 	u["rec"] = SphereCrewSim.demote(b)
 	(u["rec"] as Dictionary)["cell"] = keep_cell
 	u["bot"] = null
+	_holds.erase(int(u.get("slot", -1)))
 	u.erase("work_due")
 	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
 	_near_n -= 1
@@ -4428,6 +4453,7 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			_demote(u)
 	units.clear()
+	_holds.clear()
 	_near_list.clear()
 	_far_groups.clear()  # no record of the old roster is stepped again
 	tending.from_dict(d.get("tended"))

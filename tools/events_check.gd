@@ -69,15 +69,7 @@ func _ready() -> void:
 	await _frames(2)
 	_check("rain_ends", ev.active.is_empty())
 	_check("rain_growth_back_to_normal", is_equal_approx(g.rain_mult, 1.0), str(g.rain_mult))
-	# --- Robot hiccup: the robot freezes, E fixes it.
-	var r: Robot = s.fleet.spawn("scoopie", 0, Vector3(3, 0.2, 3), 0.0, "Hic")
-	await _frames(2)
-	_check("hiccup_start", ev.start("robot_hiccup", true))
-	var bot: Robot = ev.active["robot"]
-	_check("hiccup_frozen", not bot.is_physics_processing())
-	ev._fix_hiccup()
-	_check("hiccup_fixed", bot.is_physics_processing() and ev.active.is_empty())
-	r.queue_free()
+	# Robot hiccup and the passers-by need the globe's crew and streets: tests/test_fun_events.gd.
 	# --- Wildlife: a photo goes into the Collection.
 	_check("wildlife_start", ev.start("wildlife_visit", true))
 	var aid: String = str(ev.active["animal_id"])

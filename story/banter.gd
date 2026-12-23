@@ -300,6 +300,19 @@ func _next_beat() -> void:
 			_juno().celebrate(1.5)
 
 
+## Lumi's passing thought about a small world event (systems/events.gd): one bubble, off the list and
+## outside its timing. False while something else has the floor.
+func remark(text: String) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or _lumi() == null or not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+		return false
+	playing = {"id": "", "aside": true, "beats": [{"lumi": text}]}
+	beat = -1
+	Subtitles.chat_up = true
+	_next_beat()
+	return true
+
+
 ## The bar's reading speed. "And?" may be quicker than the bar's shortest line: it is half the joke.
 static func read_s(text: String) -> float:
 	var s: float = Subtitles.duration_for(text)
@@ -328,6 +341,10 @@ func stop() -> void:
 	if is_instance_valid(bubble):
 		bubble.hide_line()
 	if playing.is_empty():
+		return
+	if playing.has("aside"):
+		playing = {}
+		_quiet = 0.0
 		return
 	var id: String = playing["id"]
 	var s := st()

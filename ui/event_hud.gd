@@ -301,12 +301,13 @@ func _process(delta: float) -> void:
 func _update_banner(delta: float) -> void:
 	var a: Dictionary = events.active
 	var shower := str(a.get("id", "")) == "rain_shower"
-	if not shower:
+	var calm := shower or bool(a.get("calm", false))
+	if not calm:
 		_shower_elapsed = 0.0
 	elif _banner_box.is_visible_in_tree():
 		_shower_elapsed += delta
 	# Short, passive bonuses give way to ready jobs. Full HUD keeps the clock.
-	var quiet := shower and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
+	var quiet := calm and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
 	if a.is_empty() or quiet:
 		if _banner.visible and _shown_id != "":
 			var tw := create_tween()
@@ -342,6 +343,7 @@ func _update_banner(delta: float) -> void:
 	_b_prog.text = "" if shower else str(a.get("progress", ""))
 	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
+	_b_time.visible = bool(a.get("clock", true))
 	@warning_ignore("integer_division")
 	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
 	_b_time.add_theme_color_override("font_color", UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
@@ -379,7 +381,7 @@ func _draw_marker() -> void:
 	if events == null or not _banner_box.visible:
 		return
 	var p: Variant = events.marker_pos()
-	if not (p is Vector3):
+	if not (p is Vector3) or (bool(events.active.get("calm", false)) and _shower_elapsed >= SHOWER_NOTICE_S):
 		return
 	var cam: Camera3D = _marker.get_viewport().get_camera_3d()
 	if cam == null:

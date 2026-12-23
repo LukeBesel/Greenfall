@@ -5,8 +5,10 @@ extends Node3D
 ## a toast, a WREN line, the EventHUD banner + marker and a pin in Command view:
 ##   supply_drop       a crate parachutes onto junk; clear the junk around it to open it
 ##   rain_shower       rain keeps every plant watered (2 min), puddles shimmer
-##   robot_hiccup      a helper robot freezes; walk over and press E to fix it
+##   robot_hiccup      a robot of the crew stops and hiccups; walk over and press E, it works on
 ##   wildlife_visit    a rare animal visits a Sustained/Thriving hex; press E for a photo
+##   runaway_trolley, duck_parade, lost_balloon   small passers-by (systems/event_visitors.gd):
+##                     only to look at or join in for a moment, no clock on screen ("calm" in the data)
 ## Nothing is ever lost: an event that times out just ends. Rewards scale with progress (see
 ## progress_cubes) so they stay a spike, never a flood. Also owns the cleaning streak (Streak)
 ## and the per-bale streak bonus, applied by Patch when a bale is pressed. The Salvage Surge (a
@@ -39,6 +41,9 @@ var _tick_t: float = 0.0
 var _bale_vol: float = 0.0
 var _dev_event_t: float = -1.0
 var _resume: Dictionary = {}  # [v15qa] the saved event being put back ({} outside resume_saved)
+var _misses: int = 0  # tries in a row that found a place for nothing new
+var _thought: String = ""  # Lumi's thought about the small event that just ended, until it is shown
+var _thought_t: float = 0.0
 var _loaded: bool = false  # [v15qa] the save's event was looked at (once, on the first tick of play)
 
 
@@ -69,15 +74,17 @@ static func next_delay(r: float, s: Dictionary) -> float:
 	return lerpf(float(ev[0]), float(ev[1]), clampf(r, 0.0, 1.0))
 
 
-## Weighted pick among eligible ids, skipping the last `no_repeat` events when possible.
+## Weighted pick among eligible ids, skipping as many of the last `no_repeat` events as possible:
+## with few kinds to choose from the newest ones stay out longest, so one never follows itself while
+## another can come.
 static func pick_event(event_defs: Array, eligible: Dictionary, recent: Array, r: float, no_repeat: int = 2) -> String:
-	var tail: Array = recent.slice(maxi(0, recent.size() - no_repeat))
-	for pass_i: int in 2:
+	for skip: int in range(maxi(no_repeat, 0), -1, -1):
+		var tail: Array = recent.slice(maxi(0, recent.size() - skip))
 		var pool: Array = []
 		var total: float = 0.0
 		for e: Dictionary in event_defs:
 			var id: String = str(e["id"])
-			if not eligible.get(id, false) or (pass_i == 0 and id in tail):
+			if not eligible.get(id, false) or id in tail:
 				continue
 			pool.append(e)
 			total += float(e.get("weight", 1.0)) * CradleMode.event_weight(id)  # [late] world modifiers
@@ -114,6 +121,8 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 			ok = false  # [pace] no spontaneous reward crates (owner playtest #2): supplies are found, never dropped
 		if PlanetCfg.current_or() in (e.get("not_on", []) as Array):
 			ok = false  # no rain on a frozen moon or in a foundry
+		if e.has("only_on") and not PlanetCfg.current_or("verdance") in (e["only_on"] as Array):
+			ok = false
 		out[id] = ok
 	return out
 
@@ -198,6 +207,13 @@ func _dev_hooks() -> void:
 ## --event-look[=M]: screenshot helper, puts Patch M metres from the event, facing it.
 func _dev_look(at: Vector3, dist: float) -> void:
 	var p: Patch = world.patch
+	if OrbitUp.on_globe():
+		var u: Vector3 = at.normalized()
+		var from_dir: Vector3 = SphereMath.tangent_dir(p.global_position - at, u)
+		p.place_on_sphere(_gp(at + from_dir * dist), -from_dir)
+		if world.get("orbit") != null and world.orbit.cam != null and world.orbit.cam.has_method("snap"):
+			world.orbit.cam.snap()
+		return
 	# Stand between the base and the event, looking outward (the base's sheds stay behind the camera).
 	var d: Vector3 = at
 	d.y = 0.0
@@ -248,8 +264,10 @@ func _process(delta: float) -> void:
 		if DevHooks.has("event-look") and active.get("pos") is Vector3:
 			_dev_look(active["pos"], DevHooks.get_f("event-look", 9.0))
 	if _paused():
+		_keep_hold(delta)
 		return
 	streak.tick(delta)
+	_think_aloud(delta)
 	if not _loaded:
 		_loaded = true
 		resume_saved()
@@ -295,21 +313,29 @@ func context() -> Dictionary:
 	if hl:
 		for h: Variant in hl.levels:
 			lvl = maxi(lvl, int(hl.levels[h]))
-	var fleet: Fleet = world.get("fleet") as Fleet
-	return {"junk_hexes": junk, "planted": planted, "robots": fleet.robot_total() if fleet else 0, "max_hex_level": lvl}
+	return {"junk_hexes": junk, "planted": planted, "robots": _hiccup_robots().size(), "max_hex_level": lvl}
 
 
 func start_random() -> bool:
 	var st: Dictionary = persist_state()
 	var elig: Dictionary = eligible_ids(context())
-	# Try the weighted pick first, then anything eligible (a pick can fail if no spot fits).
-	var first: String = pick_event(defs(), elig, st.get("recent", []), rng.randf(), int(sched().get("no_repeat", 2)))
-	if first != "" and start(first):
-		return true
-	for e: Dictionary in defs():
-		var id: String = str(e["id"])
-		if id != first and elig.get(id, false) and start(id):
+	var recent: Array = st.get("recent", [])
+	var newest: String = str(recent[-1]) if not recent.is_empty() else ""
+	var tried: bool = false
+	while true:
+		var id: String = pick_event(defs(), elig, recent, rng.randf(), int(sched().get("no_repeat", 2)))
+		if id == "":
+			break
+		# Every other kind found no place just now: look again in a moment rather than play the same
+		# one twice in a row (but not for ever).
+		if id == newest and tried and _misses < int(sched().get("repeat_after", 3)):
+			break
+		if start(id):
+			_misses = 0
 			return true
+		elig[id] = false  # no spot fits it here
+		tried = true
+	_misses += 1
 	return false
 
 
@@ -342,7 +368,7 @@ func start(id: String, force: bool = false) -> bool:
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
-		"progress": "", "pos": null}
+		"progress": "", "pos": null, "calm": bool(d.get("calm", false)), "clock": bool(d.get("clock", true))}
 	var ok: bool = false
 	var arg: String = ""
 	match id:
@@ -350,6 +376,7 @@ func start(id: String, force: bool = false) -> bool:
 		"rain_shower": ok = _start_rain(d, force)
 		"robot_hiccup": ok = _start_hiccup(d, force)
 		"wildlife_visit": ok = _start_wildlife(d, force)
+		_: ok = _start_visitor(d)
 	if not ok:
 		_clear_props()
 		active = {}
@@ -382,6 +409,7 @@ func _finish(handled: bool, text: String = "") -> void:
 	if active.is_empty():
 		return
 	var id: String = str(active["id"])
+	var calm: bool = bool(active.get("calm", false))
 	_clear_props()
 	active = {}
 	var st: Dictionary = persist_state()
@@ -395,7 +423,7 @@ func _finish(handled: bool, text: String = "") -> void:
 		done[id] = int(done.get(id, 0)) + 1
 		st["done"] = done
 		GameState.inc_stat("ev_events_done")
-		if world.get("wren") != null:
+		if world.get("wren") != null and not calm:
 			world.wren.say("event_won", 0.4)
 	if text != "":
 		EventBus.toast.emit(text, "reward")  # [v4calm] item 49: no payout summaries
@@ -405,7 +433,7 @@ func _finish(handled: bool, text: String = "") -> void:
 
 # --- The running event in the save [v15qa] ------------------------------------------------------
 
-const SAVED_KEYS: Array[String] = ["hex", "took", "n0", "landed", "robot_name", "animal_id"]
+const SAVED_KEYS: Array[String] = ["hex", "took", "n0", "landed", "robot_name", "slot", "animal_id", "along", "phase"]
 
 
 ## What a save keeps of the running event: plain numbers and strings (the save is JSON).
@@ -414,7 +442,7 @@ func _saved_event() -> Dictionary:
 	for k: String in SAVED_KEYS:
 		if active.has(k):
 			out[k] = active[k]
-	for k: String in ["pos", "goal"]:
+	for k: String in ["pos", "goal", "from", "to"]:
 		if active.get(k) is Vector3:
 			var p: Vector3 = active[k]
 			out[k] = [p.x, p.y, p.z]
@@ -431,7 +459,7 @@ func _keep_saved() -> void:
 		st["active"] = _saved_event()
 		return
 	rec["left"] = float(active["left"])
-	for k: String in ["took", "landed"]:
+	for k: String in ["took", "landed", "along", "phase"]:
 		if active.has(k):
 			rec[k] = active[k]
 
@@ -469,13 +497,14 @@ func resume_saved() -> bool:
 	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
-			"progress": "", "pos": null}
+			"progress": "", "pos": null, "calm": bool(d.get("calm", false)), "clock": bool(d.get("clock", true))}
 		_resume = saved
 		match id:
 			"supply_drop": ok = _start_supply(d, false)
 			"rain_shower": ok = _start_rain(d, false)
 			"robot_hiccup": ok = _start_hiccup(d, false)
 			"wildlife_visit": ok = _start_wildlife(d, false)
+			_: ok = _start_visitor(d)
 		_resume = {}
 	if not ok:
 		_clear_props()
@@ -500,16 +529,13 @@ func _clear_props() -> void:
 			n.queue_free()
 	_props.clear()
 	if world and world.get("interactables") != null:
-		for k: String in ["animal", "robot"]:
+		for k: String in ["animal", "anchor", "visitor"]:
 			var v: Variant = active.get(k)
 			if is_instance_valid(v) and v is Node3D:
 				world.interactables.unregister(v)
-	var r: Variant = active.get("robot")
-	if is_instance_valid(r) and r is Robot:
-		(r as Robot).set_physics_process(true)
-		var m: Node = (r as Robot).get_node_or_null("Hiccup")
-		if m:
-			m.queue_free()
+	var c: SphereCrew = crew()
+	if c != null and active.get("unit") is Dictionary:
+		c.hold(active["unit"], 0.0)  # it works on from the next tick
 	if hud:
 		hud.set_rain(false)
 	var gd: Variant = world.get("garden") if world else null
@@ -548,6 +574,7 @@ func _update_active(delta: float) -> void:
 		"rain_shower": _update_rain(delta)
 		"robot_hiccup": _update_hiccup(delta)
 		"wildlife_visit": _update_wildlife(delta)
+		_: _update_visitor(delta)
 
 
 # --- Patch hooks -------------------------------------------------------------------------------
@@ -913,74 +940,309 @@ func _update_rain(delta: float) -> void:
 
 
 # --- Robot hiccup ------------------------------------------------------------------------------
+# A robot of the globe's crew (SphereCrew) near Lumi. It is only held (SphereCrew.hold): its job, load
+# and route stay, the hold is asked for again every frame, and when the event ends in any way the
+# robot goes on from where it stood.
+
+const HIC_GAPS: Array[float] = [1.7, 1.3, 0.45, 2.4, 1.6, 0.4, 0.4, 2.8]  # s: never quite when you expect it
+
+
+func crew() -> SphereCrew:
+	var fleet: SphereFleet = world.get("fleet") as SphereFleet if world else null
+	return fleet.crew if fleet != null and is_instance_valid(fleet.crew) else null
+
+
+## Crew robots that have a body now.
+func near_robots() -> Array[Dictionary]:
+	var c: SphereCrew = crew()
+	return c.near_units() if c != null else ([] as Array[Dictionary])
+
+
+## Robots that could get the hiccups: in walking distance on dry land, nearest first, busy ones before
+## those that already stand about.
+func _hiccup_robots() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var c: SphereCrew = crew()
+	if c == null:
+		return out
+	var pp: Vector3 = world.patch.global_position
+	var reach: float = float(def("robot_hiccup").get("near_m", 90.0))
+	var dist: Dictionary = {}
+	for u: Dictionary in c.near_units():
+		var b: SphereBot = u["bot"]
+		if is_same(u, c.rescue) or str(u["mode"]) in ["passenger", "hello"] or str(u["type"]) in SphereRobotKinds.AFLOAT:
+			continue
+		var d: float = OrbitUp.ground_dist(pp, b.global_position)
+		if d > reach or c.cells.state[c.unit_cell(u)] == 5 or (c.crossing != null and c.crossing.on_deck(b.dir)):
+			continue
+		dist[int(u["slot"])] = d + (0.0 if CrewTalk.busy(u) else 1000.0)
+		out.append(u)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(dist[int(a["slot"])]) < float(dist[int(b["slot"])]))
+	return out
+
 
 func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
-	var fleet: Fleet = world.get("fleet") as Fleet
-	if fleet == null or fleet.robots().is_empty():
-		return false
-	var pp: Vector3 = world.patch.global_position
-	var bots: Array[Robot] = fleet.robots()
-	bots.sort_custom(func(a: Robot, b: Robot) -> bool: return a.global_position.distance_to(pp) < b.global_position.distance_to(pp))
-	var r: Robot = bots[rng.randi() % mini(3, bots.size())]
-	if not _resume.is_empty():  # [v15qa] the saved hiccup: the same robot, if it is still here
-		r = null
-		for b: Robot in bots:
-			if b.robot_name == str(_resume.get("robot_name", "")):
-				r = b
-		if r == null:
+	var u: Dictionary = {}
+	if _resume.is_empty():
+		var able: Array[Dictionary] = _hiccup_robots()
+		if able.is_empty():
 			return false
-	r.set_physics_process(false)
-	active["robot"] = r
-	active["robot_name"] = r.robot_name
-	active["pos"] = r.global_position
-	var marker: Node3D = EventProps.hiccup_marker(active["color"])
-	marker.position = Vector3(0, 2.2, 0)
-	r.add_child(marker)
-	active["marker"] = marker
-	world.interactables.register(r, 2.8, tr("E   fix %s's hiccup") % r.robot_name, _fix_hiccup)
+		u = able[rng.randi() % mini(3, able.size())]
+	elif crew() != null:  # [v15qa] the saved hiccup: the same robot, if it is still here
+		for r: Dictionary in crew().robots():
+			if str(r["name"]) == str(_resume.get("robot_name", "")) and (u.is_empty() or int(r["slot"]) == int(_resume.get("slot", -1))):
+				u = r
+	if u.is_empty():
+		return false
+	active["unit"] = u
+	active["robot_name"] = str(u["name"])
+	active["slot"] = int(u["slot"])
+	active["pos"] = crew().surface.ground(crew().unit_dir(u))
+	active["gone_t"] = 0.0
+	active["hics"] = 0
+	_tick_t = 0.0
+	var anchor := Node3D.new()  # E's own spot: the robot's body may be made anew
+	anchor.name = "HiccupSpot"
+	add_child(anchor)
+	_keep(anchor)
+	anchor.global_position = active["pos"]
+	active["anchor"] = anchor
+	crew().hold(u, 1.0)
+	if world.get("interactables") != null:
+		world.interactables.register(anchor, 2.8, tr("E   fix %s's hiccup") % str(u["name"]), _fix_hiccup, _e_is_free)["low"] = true
 	return true
 
 
+## A screen is open: the robot waits with everything else. A flight or a launch lets it go.
+func _keep_hold(_delta: float) -> void:
+	if str(active.get("id", "")) != "robot_hiccup" or not _loaded:
+		return
+	var sites := OrbitSites.of(world)
+	if bool(world.get("launching")) or (sites and sites.hop and sites.hop.flying):
+		_finish(false)
+	elif crew() != null:
+		crew().hold(active["unit"], 1.0)
+
+
 func _update_hiccup(delta: float) -> void:
-	var r: Variant = active.get("robot")
-	if not is_instance_valid(r) or not (r is Robot):
+	var c: SphereCrew = crew()
+	var u: Dictionary = active["unit"]
+	# Moved to another base, taken apart or a new crew: whatever happened to it, it is not ours any more.
+	if c == null or int(u["slot"]) >= c.robots().size() or not is_same(c.robots()[int(u["slot"])], u) or str(u["mode"]) in ["passenger", "hello"]:
 		_finish(false)
 		return
-	var bot: Robot = r
+	if u["bot"] == null:  # out of view (or not in it yet, just after a load)
+		active["gone_t"] = float(active["gone_t"]) + delta
+		if float(active["gone_t"]) > 6.0:
+			_finish(false)
+		return
+	active["gone_t"] = 0.0
+	c.hold(u, 1.0)
+	var bot: SphereBot = u["bot"]
 	active["pos"] = bot.global_position
-	var m: Node3D = active.get("marker")
-	if is_instance_valid(m):
-		m.position.y = 2.2 + sin(_anim_t * 3.0) * 0.12
-		var ring: Node3D = m.get_node_or_null("Ring")
-		if ring:
-			ring.rotate_y(delta * 2.0)
-	# Hic! A little hop, a puff and a squeak every so often.
-	if _tick_t > 1.6:
+	(active["anchor"] as Node3D).global_position = bot.global_position
+	if _tick_t > HIC_GAPS[int(active["hics"]) % HIC_GAPS.size()]:
 		_tick_t = 0.0
-		Vfx.burst("steam", bot.global_position + OrbitUp.up(bot.global_position) * 1.0, Color(0.9, 0.9, 0.9, 0.5), 0.5)
-		Audio.play("squeak", rng.randf_range(1.3, 1.6), -10.0)
-		if bot.visual:
-			var tw := bot.visual.create_tween()
-			tw.tween_property(bot.visual, "position:y", 0.18, 0.08)
-			tw.tween_property(bot.visual, "position:y", 0.0, 0.18).set_trans(Tween.TRANS_BOUNCE)
-	var d: float = bot.global_position.distance_to(world.patch.global_position)
-	active["progress"] = tr("%s is %d m away") % [bot.robot_name, int(d)]
-	if float(active["left"]) <= 0.0:
-		_finish(false, tr("%s shook off its hiccups on its own. It looks embarrassed.") % bot.robot_name)
+		active["hics"] = int(active["hics"]) + 1
+		_hic(bot)
+	var d: float = OrbitUp.ground_dist(bot.global_position, world.patch.global_position)
+	active["progress"] = tr("%s is %d m away") % [str(active["robot_name"]), int(d)]
+	if d > float(def("robot_hiccup").get("drop_m", 160.0)):
+		_finish(false)
+	elif float(active["left"]) <= 0.0:
+		_finish(false, tr("%s shook off its hiccups on its own. It looks embarrassed.") % str(active["robot_name"]))
+
+
+## Hic! A little hop, a puff and a squeak.
+func _hic(bot: SphereBot) -> void:
+	var up: Vector3 = bot.dir
+	var top: Vector3 = bot.global_position + up * (BotBadge.top_of(bot.visual) if bot.visual else 1.0)
+	Audio.play_at("squeak", bot.global_position, rng.randf_range(1.3, 1.6), -10.0, 0.04, "", 8.0, 60.0)
+	if OrbitUp.ground_dist(bot.global_position, world.patch.global_position) > 45.0:
+		return
+	Vfx.burst("steam", top, Color(0.9, 0.9, 0.9, 0.5), 0.5)
+	Vfx.float_text(top + up * 0.25, tr("Hic!"), Color(1.0, 0.95, 0.85), 0.5, 0.5)
+	if bot.visual:
+		var high: float = 0.05 if Settings.reduced_motion else rng.randf_range(0.14, 0.26)
+		var tw := bot.visual.create_tween()
+		tw.tween_property(bot.visual, "position:y", high, 0.09).set_ease(Tween.EASE_OUT)
+		tw.tween_property(bot.visual, "position:y", 0.0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 
 func _fix_hiccup() -> void:
-	var r: Variant = active.get("robot")
-	if active.get("id", "") != "robot_hiccup" or not is_instance_valid(r) or not (r is Robot):
+	if str(active.get("id", "")) != "robot_hiccup" or (active["unit"] as Dictionary)["bot"] == null:
 		return
-	var bot: Robot = r
-	world.interactables.unregister(bot)
-	bot.set_physics_process(true)
-	Vfx.burst("sparkle", bot.global_position + OrbitUp.up(bot.global_position) * 1.0, Color(1.0, 0.75, 0.35), 0.9)
+	var bot: SphereBot = active["unit"]["bot"]
+	var robot_name: String = str(active["robot_name"])
+	Vfx.burst("sparkle", bot.global_position + bot.dir * 1.0, Color(1.0, 0.75, 0.35), 0.9)
 	Audio.play("servo", 1.0, -4.0)
 	Audio.play("ding", 1.2, -6.0)
+	if bot.visual is RobotVisual:
+		(bot.visual as RobotVisual).nod(0.0 if Settings.reduced_motion else 1.0)
+	# One last small one, already on its way.
+	var tw := bot.create_tween()
+	tw.tween_interval(3.0)
+	tw.tween_callback(_hic.bind(bot))
 	var got: String = _pay(def("robot_hiccup").get("reward", {}), bot.global_position, "robot_hiccup")
-	_finish(true, tr("%s is fixed and back to work. %s") % [bot.robot_name, got])
+	_finish(true, tr("%s is fixed and back to work. %s") % [robot_name, got])
+
+
+## A small event never takes E from the workbench, the seed tin, the composter or a memory shard
+## (SliceOrbit.try_interact asks the interactables first).
+func _e_is_free() -> bool:
+	var at: Vector3 = world.patch.global_position
+	if world.has_method("near_bench") and bool(world.call("near_bench")):
+		return false
+	var tin: Variant = world.get("first_seed")
+	if tin is FirstSeed and (tin as FirstSeed).near_tin(at):
+		return false
+	var heap: Variant = world.get("composter")
+	if heap is Composter and (heap as Composter).near(at):
+		return false
+	var sh: Variant = world.get("shards")
+	return not (sh is ShardSystem and (sh as ShardSystem).nearby(at) >= 0)
+
+
+# --- Passers-by (systems/event_visitors.gd) ------------------------------------------------------
+
+const VISITOR_FAR_M: float = 120.0
+
+
+func _start_visitor(d: Dictionary) -> bool:
+	var v: EventVisitor = EventVisitor.make(str(d["id"]))
+	if v == null:
+		return false
+	var walk: Dictionary = d.get("walk", {})
+	var ends: Array[Vector3] = []
+	if _resume.is_empty():
+		ends = find_walk(walk)
+	elif _resume.get("from") is Array and _resume.get("to") is Array:  # the same line, as far along as it was
+		ends = [_saved_v3(_resume, "from", Vector3.UP), _saved_v3(_resume, "to", Vector3.UP)]
+	if ends.size() < 2:
+		v.free()
+		return false
+	active["from"] = ends[0]
+	active["to"] = ends[1]
+	active["visitor"] = v
+	add_child(v)
+	_keep(v)
+	v.setup(self, walk, ends[0], ends[1], float(_resume.get("along", 0.0)), int(_resume.get("phase", 0)))
+	active["along"] = v.along
+	active["phase"] = v.phase
+	active["pos"] = v.spot()
+	if d.has("use") and world.get("interactables") != null:
+		world.interactables.register(v, 2.4, tr(str(d["use"])), v.use, func() -> bool: return v.can_use() and _e_is_free())["low"] = true
+	return true
+
+
+func _update_visitor(delta: float) -> void:
+	var v: EventVisitor = active["visitor"]
+	v.step(delta)
+	active["along"] = v.along
+	active["phase"] = v.phase
+	active["pos"] = v.spot()
+	if OrbitUp.ground_dist(v.spot(), world.patch.global_position) > VISITOR_FAR_M:
+		_finish(false)
+		return
+	if not v.done and float(active["left"]) > 0.0:
+		return
+	var id: String = str(active["id"])
+	_props.erase(v)  # it goes on by itself and leaves when nobody looks
+	v.leave()
+	if v.handled:
+		var rw: Dictionary = def(id).get("reward", {})
+		if not rw.is_empty():
+			_pay(rw, v.spot(), id)
+		var lines: Array = (cfg().get("thoughts", {}) as Dictionary).get(id, [])
+		if not lines.is_empty():
+			_thought = str(lines[int((persist_state().get("done", {}) as Dictionary).get(id, 0)) % lines.size()])
+			_thought_t = 14.0
+	_finish(v.handled)
+
+
+## Lumi's thought about it, as soon as nobody else is speaking; dropped if that takes too long.
+func _think_aloud(delta: float) -> void:
+	if _thought == "":
+		return
+	_thought_t -= delta
+	var chat: Variant = world.get_node_or_null("Banter")
+	if _thought_t <= 0.0 or (_thought_t < 13.0 and chat is Banter and (chat as Banter).remark(_thought)):
+		_thought = ""
+
+
+## A straight clear line on the ground beside Lumi: both ends, or nothing. walk: length [least, most],
+## beside [least, most] m from Lumi, tidy = no trash on it. The start is out of sight if it can be.
+func find_walk(walk: Dictionary) -> Array[Vector3]:
+	var none: Array[Vector3] = []
+	var f: SphereField = world.field as SphereField if world else null
+	var free: TargetReach = TargetReach.for_world(world, true) if f != null else null
+	if free == null:
+		return none
+	var here: Vector3 = f.terrain.ground(world.patch.global_position)
+	var fr: Basis = SphereGrid.frame(here.normalized())
+	var length: Array = walk.get("length", [12, 24])
+	var beside: Array = walk.get("beside", [3, 9])
+	var half: int = int(float(length[1]) * 0.5) + 6
+	var trash: Dictionary = {}
+	if bool(walk.get("tidy", true)):
+		for pid: int in f.pieces_within(here, half + float(beside[1])):
+			var v: Vector3 = f.piece_pos[pid] - here
+			trash[Vector2i(roundi(v.dot(fr.x)), roundi(v.dot(fr.z)))] = true
+	var lines: Array = []  # [score, middle offset, direction, first m, last m]
+	var turn: float = rng.randf() * PI
+	for k: int in 12:
+		var a: float = turn + k * PI / 12.0
+		var dir := Vector2(cos(a), sin(a))
+		for j: int in 6:
+			var off: float = lerpf(float(beside[0]), float(beside[1]), (j % 3) / 2.0) * (1.0 if j < 3 else -1.0)
+			var mid := Vector2(-dir.y, dir.x) * off
+			var run: Vector2i = _longest(-half, half, func(t: int) -> bool: return _swept(trash, mid + dir * t))
+			var m: int = run.y - run.x
+			if m >= int(length[0]):
+				lines.append([minf(m, float(length[1])) - absf(off) * 0.4 - absf(run.x + run.y) * 0.2 + rng.randf() * 4.0, mid, dir, run.x, run.y])
+	lines.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) > float(y[0]))
+	for line: Array in lines.slice(0, 8):
+		var on := func(t: float) -> Vector3:
+			var p: Vector2 = (line[1] as Vector2) + (line[2] as Vector2) * t
+			return f.terrain.ground((here + fr.x * p.x + fr.z * p.y).normalized())
+		var run: Vector2i = _longest(int(line[3]), int(line[4]), func(t: int) -> bool: return free.is_free((on.call(float(t)) as Vector3).normalized()))
+		var m: int = run.y - run.x
+		if m < int(length[0]):
+			continue
+		if m > int(length[1]):  # the part nearest to Lumi
+			run.x = clampi(-int(length[1]) / 2, run.x, run.y - int(length[1]))
+			run.y = run.x + int(length[1])
+		var a: Vector3 = on.call(float(run.x))
+		var b: Vector3 = on.call(float(run.y))
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		var a_seen: bool = cam != null and cam.is_position_in_frustum(a)
+		var b_seen: bool = cam != null and cam.is_position_in_frustum(b)
+		if (a_seen and not b_seen) or (a_seen == b_seen and a.distance_to(here) < b.distance_to(here)):
+			return [b, a]
+		return [a, b]
+	return none
+
+
+## The longest stretch from a to b on which ok(metre) holds: (first, last), or (0, 0).
+static func _longest(a: int, b: int, ok: Callable) -> Vector2i:
+	var best := Vector2i.ZERO
+	var start_t: int = a
+	for t: int in range(a, b + 2):
+		if t > b or not bool(ok.call(t)):
+			if t - 1 - start_t > best.y - best.x:
+				best = Vector2i(start_t, t - 1)
+			start_t = t + 1
+	return best
+
+
+static func _swept(trash: Dictionary, p: Vector2) -> bool:
+	if trash.is_empty():
+		return true
+	for x: int in [floori(p.x), ceili(p.x)]:
+		for y: int in [floori(p.y), ceili(p.y)]:
+			if trash.has(Vector2i(x, y)):
+				return false
+	return true
 
 
 # --- Wildlife visit ----------------------------------------------------------------------------

@@ -679,6 +679,10 @@ look the same on Forward+ and Compatibility. The planet seen from space is
 `art/shaders/space_atmosphere.gdshader`. On the planet the film darkens the picture a little and
 dusts the sky (`SkyDirector.film_dust`), easing back to the game's own look over the hand-off.
 
+## Small world events (fun-events)
+
+`data/events.json`. How often they come: `schedule` (`first_after_s`, `every_s`). Which one comes: `weight`, `no_repeat` (that many of the last kinds stay out of the draw) and `repeat_after` (how many tries with only the newest kind possible before it may come twice in a row). The passers-by (`runaway_trolley`, `duck_parade`, `lost_balloon`) have a `walk` block: length of their line, distance beside Lumi, speed; `thoughts` holds what Lumi thinks after taking part, two lines each, in turn. A hiccup looks for a robot within `near_m` and gives up when it is `drop_m` away. To take an event out: `"enabled": false`. The code is `systems/events.gd` (the draw, the hiccup) and `systems/event_visitors.gd` (the passers-by).
+
 ## Treasures and hidden CDs (treasures)
 
 Each world has one person's things to find, next to the silly curiosities (`data/eggs.json`). They live in

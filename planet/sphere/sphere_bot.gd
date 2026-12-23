@@ -57,6 +57,8 @@ var _wall_radius := 0.0
 var _wall_s: float = 0.0
 ## [v6crew] Turn on the spot at this rate (rad/s) while standing (a new robot looking around).
 var look_turn: float = 0.0
+## Stands still with its goal, path and load kept (SphereCrew.hold).
+var held: bool = false
 
 
 func setup(p_surface: SphereSurface, p_dir: Vector3, p_heading: Vector3 = Vector3.ZERO) -> void:
@@ -130,6 +132,11 @@ func _unseen() -> bool:
 
 func step(delta: float) -> void:
 	if surface == null:
+		return
+	if held:
+		moving_speed = 0.0
+		if visual and visual.has_method("animate"):
+			visual.call("animate", 0.0, false, delta)
 		return
 	if graph and not has_goal() and not working:
 		_think_graph()

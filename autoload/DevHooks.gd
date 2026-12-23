@@ -37,7 +37,7 @@ extends Node
 ##   [eggs2] Museum: --museum (unlocked), --museum-here (build site in this district), --museum-built, --museum-sample
 ##                      (a partly filled collection), --spawn-museum (--museum-dist/--museum-side/--museum-yaw)
 ##   --event=ID         [events] force a world event (supply_drop, rain_shower, robot_hiccup,
-##                      wildlife_visit, rare_part_signal) --event-at=S wall-clock seconds after start (default 3);
+##                      wildlife_visit, rare_part_signal, runaway_trolley, duck_parade, lost_balloon) --event-at=S wall-clock seconds after start (default 3);
 ##                      --event-land drops the supply crate from just above the junk, slowly (screenshots)
 ##   --event-look[=M]   with --event: put Patch M m from the event, facing it (screenshots)
 ##   --event-every=S    next random event in S seconds (ignores the min-hexes gate)

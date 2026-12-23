@@ -1,6 +1,6 @@
 {
-  "_doc": "World events (systems/events.gd), cleaning streak, the Requests board (contracts and world events, systems/contracts.gd) with its reward track (fleet liveries, Builder parts, capsules; it replaced the token shop) and the Collection (trinkets: collectibles, not a currency) [money]. Times are seconds of play. The payment in cubes is max(min_cubes, income_rate * income_s, production_earned * earned_frac * income_s / 90). It never goes above max(cap_min_cubes, production_earned * cap_earned_frac) * income_s / 90, because one big sale briefly reads as a huge income_rate. Requests, events and Lumi levels still count toward lifetime earnings. Their payments are excluded from the rate and production total used to price future rewards. schedule.every_s is the gap between the end of one event and the start of the next; events only start once min_hexes hexes have been cleaned (lifetime) and never in the middle of a menu, cinematic or rocket flight, nor on the story steps in schedule.quiet_steps (objective ids, e.g. the first seed).",
-  "schedule": {"first_after_s": 210, "every_s": [240, 480], "retry_s": 40, "no_repeat": 2, "min_hexes": 2, "quiet_steps": ["seed"]},
+  "_doc": "World events (systems/events.gd), cleaning streak, the Requests board (contracts and world events, systems/contracts.gd) with its reward track (fleet liveries, Builder parts, capsules; it replaced the token shop) and the Collection (trinkets: collectibles, not a currency) [money]. Times are seconds of play. The payment in cubes is max(min_cubes, income_rate * income_s, production_earned * earned_frac * income_s / 90). It never goes above max(cap_min_cubes, production_earned * cap_earned_frac) * income_s / 90, because one big sale briefly reads as a huge income_rate. Requests, events and Lumi levels still count toward lifetime earnings. Their payments are excluded from the rate and production total used to price future rewards. schedule.every_s is the gap between the end of one event and the start of the next; events only start once min_hexes hexes have been cleaned (lifetime) and never in the middle of a menu, cinematic or rocket flight, nor on the story steps in schedule.quiet_steps (objective ids, e.g. the first seed). no_repeat: that many of the last events stay out of the draw; repeat_after: tries that find room only for the newest kind before it may come twice in a row. calm: a small thing to see, its banner goes after a few seconds and nothing is lost; clock false: no time shown; only_on: planets; walk: the passer-by's line and speeds (systems/event_visitors.gd), in metres and m/s; thoughts: what Lumi thinks after taking part, in turn.",
+  "schedule": {"first_after_s": 210, "every_s": [240, 480], "retry_s": 40, "no_repeat": 3, "repeat_after": 3, "min_hexes": 2, "quiet_steps": ["seed"]},
   "reward": {"min_cubes": 40, "earned_frac": 0.004, "cap_min_cubes": 1000, "cap_earned_frac": 0.05},
   "events": [
     {"id": "supply_drop", "name": "Supply Drop", "enabled": false, "weight": 3, "duration_s": 600, "color": "#5fe6ff",
@@ -8,11 +8,11 @@
       "toast": "A supply crate landed %s of you. Clear the trash around it.",
       "hud": "Clear the trash around the crate",
       "reward": {"income_s": 80, "parts": [30, 70], "part_items": 1, "part_min_rarity": 1, "trinket_chance": 0.4}},
-    {"id": "rain_shower", "name": "Rain Shower", "not_on": ["rime", "anvil"], "weight": 2, "duration_s": 120, "color": "#7fb8ff",
+    {"id": "rain_shower", "name": "Rain Shower", "not_on": ["rime", "anvil"], "weight": 1, "duration_s": 120, "color": "#7fb8ff",
       "requires": {"planted": 4},
       "hud": "Clean ground greens faster in the rain",
       "reward": {"income_s": 30, "trinket_chance": 0.25}},
-    {"id": "robot_hiccup", "name": "Robot Hiccup", "weight": 2, "duration_s": 300, "color": "#ff9a3c",
+    {"id": "robot_hiccup", "name": "Robot Hiccup", "weight": 2, "duration_s": 300, "color": "#ff9a3c", "clock": false, "near_m": 90, "drop_m": 160,
       "requires": {"robots": 1},
       "toast": "%s has the hiccups. Walk over and press {interact}.",
       "hud": "Walk to the stuck robot and press {interact}",
@@ -21,8 +21,29 @@
       "requires": {"hex_level": 4, "flag": "photo_taught"},
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
-      "reward": {"income_s": 60, "trinket_chance": 1.0}}
+      "reward": {"income_s": 60, "trinket_chance": 1.0}},
+    {"id": "runaway_trolley", "name": "Runaway Trolley", "only_on": ["verdance"], "weight": 2, "duration_s": 150, "color": "#d8d3c6", "calm": true, "clock": false,
+      "walk": {"length": [12, 24], "beside": [3, 8], "tidy": true, "speed": 1.5, "push_speed": 2.8, "halt_at": 0.55},
+      "toast": "A shopping trolley is rolling past, %s of you.",
+      "hud": "Press {interact} to give it a push",
+      "use": "E   give the trolley a push",
+      "reward": {"income_s": 30}},
+    {"id": "duck_parade", "name": "Duck Parade", "only_on": ["verdance"], "weight": 2, "duration_s": 150, "color": "#e8c25a", "calm": true, "clock": false,
+      "walk": {"length": [14, 26], "beside": [3, 8], "tidy": true, "speed": 0.55, "ducklings": 5, "mother_size": 1.35, "duckling_size": 0.62, "robots_wait_m": 4.5, "join_m": 2.6, "join_s": 3.5},
+      "toast": "Ducks crossing, %s of you.",
+      "hud": "Let them pass, or join the end of the line",
+      "reward": {"income_s": 30}},
+    {"id": "lost_balloon", "name": "Lost Balloon", "only_on": ["verdance"], "weight": 2, "duration_s": 120, "color": "#e0463c", "calm": true, "clock": false,
+      "walk": {"length": [14, 28], "beside": [2, 6], "tidy": false, "speed": 0.5, "height": 1.35, "touch_m": 0.95, "rise_speed": 1.7},
+      "toast": "A red balloon is drifting past, %s of you.",
+      "hud": "Touch it and let it go up",
+      "reward": {"income_s": 30}}
   ],
+  "thoughts": {
+    "runaway_trolley": ["It knew where it was going. I only helped.", "The shop closed three hundred years ago. I didn't tell it."],
+    "duck_parade": ["I was the last duckling. It's a big job.", "Nobody asked me to carry anything."],
+    "lost_balloon": ["It was only waiting for someone to let go.", "Up. Good choice."]
+  },
   "animals": [
     {"id": "glowtail_fox", "name": "Glowtail Fox", "body": "fox", "color": "#d9773a", "glow": "#5fe6ff"},
     {"id": "moss_deer", "name": "Moss Deer", "body": "deer", "color": "#8a7a58", "glow": "#9dff8a"},
