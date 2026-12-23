@@ -120,6 +120,7 @@ var _lines: Array[Array] = LINES
 var _title_at: float = TITLE_AT
 var _fade_at: float = FADE_AT
 var _total: float = TOTAL
+var _pace: float = 1.0  # over 1: the whole film runs slower (pace_for)
 var _stage: SpaceStage
 var _stage_layer: CanvasLayer
 var _globe: PlanetGlobe
@@ -197,7 +198,20 @@ static func resume(w: Node) -> VerdanceEnding:
 	return e
 
 
-## The onward cut's timeline: parts [id, start, end], lines [second, text, seconds], and when it
+## How much slower the film runs so that every line is read before the next one and before the fade
+## (`end`), when the player's lines stay longer (`stay` over 1). 1 as it was made.
+static func pace_for(lines: Array[Array], end: float, stay: float) -> float:
+	var pace: float = 1.0
+	if stay <= 1.0:
+		return pace
+	for i: int in lines.size():
+		var until: float = float(lines[i + 1][0]) if i + 1 < lines.size() else end
+		var need: float = Subtitles.total_time(TranslationServer.translate(str(lines[i][1])), stay)
+		pace = maxf(pace, need / maxf(until - float(lines[i][0]), 0.5))
+	return pace
+
+
+## [ending] The onward cut's timeline: parts [id, start, end], lines [second, text, seconds], and when it
 ## ends. Away from Landing Yard the two yard parts are left out.
 static func onward_cut(at_yard: bool) -> Dictionary:
 	var parts: Array[Array] = []
@@ -320,6 +334,7 @@ func _ready() -> void:
 		_total = cut["total"]
 		_title_at = _total - 5.8
 		_fade_at = _total - 1.9
+	_pace = pace_for(_lines, _fade_at, Subtitles.hold_now())
 	_build_screen()
 	if world.get("music") != null:
 		world.music.set_cinematic(true)
@@ -434,6 +449,7 @@ func _build_screen() -> void:
 	_hint.offset_right = -24
 	_hint.offset_top = 24
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	StoryPause.dress(_hint, 0.55)
 	_hint.visible = not _restored
 	_layer.add_child(_hint)
 	_pauser = StoryPause.new()
@@ -629,6 +645,7 @@ func _frame(t: float) -> void:
 func _process(delta: float) -> void:
 	if _restored:
 		return
+	delta /= _pace
 	_t += delta
 	if not onward and _t >= ARK_SOUND_AT and _t - delta < ARK_SOUND_AT:
 		Audio.film_cue("ark_arrive", 1.0, -5.0)

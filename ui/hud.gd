@@ -913,6 +913,10 @@ static func _field_prompt(yard: Node, kind: String) -> String:
 		# Keep the interaction itself live while the new crewmate waves.
 		if _bay_rollout(yard, kind):
 			return ""
+	if kind == "" and yard:  # nothing to use: a scrap beetle in reach. Not in Patch.prompt, which would take the jump button.
+		var sites := OrbitSites.of(yard)
+		var beetles: Node = sites.get_node_or_null("ScrapBeetles") if sites else null
+		return str(beetles.get("tip")) if beetles else ""
 	return kind
 
 

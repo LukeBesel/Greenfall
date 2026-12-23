@@ -85,6 +85,7 @@ func begin() -> void:
 	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	skip.offset_left = -260
 	skip.offset_top = 24
+	StoryPause.dress(skip, 0.45)
 	root.add_child(skip)
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
@@ -190,10 +191,15 @@ func hold(s: float) -> bool:
 	# so "skip" seemed to do nothing and was pressed again). The clock is the timer's: it runs behind
 	# the pause menu and stands still while the film is paused (StoryPause: Engine.time_scale 0).
 	var t: float = 0.0
-	while t < s and not skipped:
+	while (t < s or _line_late(t - s)) and not skipped:
 		await frame
 		t += get_process_delta_time()
 	return skipped
+
+
+## With "Subtitles stay" longer, the picture waits for the line that is up (20 s at most).
+func _line_late(over: float) -> bool:
+	return over < 20.0 and Subtitles.hold_now() > 1.0 and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()
 
 
 ## Fade out, hand everything back, fade in, free.
@@ -205,7 +211,7 @@ func end() -> void:
 	var subs: Subtitles = Subtitles.current
 	if subs and is_instance_valid(subs):
 		var waited: float = 0.0
-		while subs.is_busy() and waited < 25.0 and not skipped:
+		while subs.is_busy() and waited < 25.0 * Subtitles.hold_now() and not skipped:
 			await frame
 			waited += get_process_delta_time()
 		if skipped:

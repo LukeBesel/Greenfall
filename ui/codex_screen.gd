@@ -7,6 +7,7 @@ extends CanvasLayer
 ##   Curiosities  every easter egg: a silhouette and a hint until found, then its story
 ##   Collection   keepsakes, trinkets and Museum progress
 ##   Artists      music and credits
+##   Said lately  the last lines anybody spoke (ui/said_lately.gd)
 ## Slate glass panel, amber accent; tabs switch with Q/E or the shoulder buttons; tweens in/out.
 
 signal closed
@@ -21,6 +22,7 @@ const TABS: Array[Dictionary] = [
 	{"id": "curiosities", "name": "Curiosities"},
 	{"id": "collection", "name": "Collection"},
 	{"id": "artists", "name": "Artists"},  # [tunes]
+	{"id": "said", "name": "Said lately"},
 ]
 # l10n:end
 const COLLECT_COLOR := Color(0.55, 0.95, 0.85)
@@ -310,6 +312,8 @@ func _build_tab() -> void:
 			first = _build_collection()
 		"artists":
 			first = CodexArtists.build(_body)  # [tunes]
+		"said":
+			first = SaidLately.build(_body)
 	if first:
 		_focus_first = first
 		_focus_tab.call_deferred()

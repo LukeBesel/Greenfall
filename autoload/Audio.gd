@@ -405,6 +405,10 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 		_film_players[p] = null
 
 
+## Where the sound now playing comes from (play_at), for its caption. INF: no place.
+var _caption_at: Vector3 = Vector3.INF
+
+
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
@@ -468,6 +472,8 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.volume_db = volume_db + trim
 	p.bus = SoundCfg.bus_of(sound, tag)  # UI sounds, voices, robots and animal calls have their own sliders
 	p.play()
+	if Settings.sound_captions:
+		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
 
@@ -531,7 +537,9 @@ func play_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 
 	var d: float = listener_distance(at)
 	if far_m > 0.0 and d > far_m:
 		return
+	_caption_at = at
 	play(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), jitter, tag)
+	_caption_at = Vector3.INF
 
 
 ## A machine in the world (the bin, the auto baler, the recycler, a conveyor, an outpost): heard

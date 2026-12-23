@@ -44,7 +44,7 @@ var _restored: bool = false
 func _total_time() -> float:
 	var t: float = 0.0
 	for l: Array in LINES:
-		t += float(l[1])
+		t += Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 	return t
 
 
@@ -182,7 +182,7 @@ func play() -> void:
 				_seed_rain(8 if line_i == RAIN_AT[0] else 14)
 			if line_i == BEAM_AT:
 				_open_beam(c)
-			next_line += float(l[1])
+			next_line += Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 			line_i += 1
 		var k: float = t / total
 		var still: bool = Settings.reduced_motion  # one still place: the ark comes down into the picture

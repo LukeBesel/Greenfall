@@ -241,7 +241,7 @@ func _ready() -> void:
 
 ## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --hud-size=1.5, --colorblind=protan|deutan|
 ## tritan (a bare --colorblind is deuteranopia, set by DevHooks), --reduced-motion,
-## --subtitle-size=0..3, --subtitle-backing=0..2.
+## --subtitle-size=0..3, --subtitle-backing=0..2, --subtitle-hold=1..2, --bubble-names, --sound-captions.
 func _a11y_arg(a: String) -> void:
 	var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
 	var v: String = kv[1] if kv.size() > 1 else ""
@@ -258,6 +258,12 @@ func _a11y_arg(a: String) -> void:
 			subtitle_size = clampi(int(v), 0, SubtitleSize.EXTRA_LARGE)
 		"subtitle-backing":
 			subtitle_backing = clampi(int(v), 0, SubtitleBacking.SOLID)
+		"subtitle-hold":
+			subtitle_hold = clampf(float(v), 1.0, 2.0)
+		"bubble-names":
+			bubble_names = true
+		"sound-captions":
+			sound_captions = true
 		_:
 			return
 	no_write = true

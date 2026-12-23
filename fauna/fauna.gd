@@ -3287,7 +3287,7 @@ func _sound_at(sound: String, p: Vector3, db: float) -> void:
 	var att: float = -20.0 * log(maxf(d, 2.0) / 2.0) / log(10.0)
 	if db + att < -40.0:
 		return
-	Audio.play(sound, 1.0, db + att, 0.08)
+	Audio.play_at(sound, _w(p), 1.0, db + att, 0.08, "", 1.0e6)  # the level is worked out above; the place is for its caption
 	# [v9s] Now and then a bird answers itself a moment later (another take), then silence.
 	var ph: Variant = (wild_cfg().get("phrase", {}) as Dictionary).get(sound)
 	if ph is Array and (ph as Array).size() >= 3 and _rng.randf() < float(ph[0]) and is_inside_tree():

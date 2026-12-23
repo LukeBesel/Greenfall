@@ -473,7 +473,7 @@ static func line_time(key: String) -> float:
 	var text: String = str(l[0])
 	if l.size() > 2 and str(l[2]) == "tail":
 		text = glitch_tail(text)
-	return Subtitles.total_time(text)
+	return Subtitles.total_time(text, Subtitles.hold_now())
 
 
 ## The table's shots with their real times: "d" (the length, grown where the shot's lines need
@@ -3104,6 +3104,7 @@ func _build_overlay() -> void:
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_skip.offset_left = -260
 	_skip.offset_top = 24
+	StoryPause.dress(_skip, 0.45)
 	root.add_child(_skip)
 	_build_battery(root)
 
