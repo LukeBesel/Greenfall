@@ -467,6 +467,16 @@ func _refresh_route() -> void:
 			visit = hp.site
 			if not hp.woke.is_connected(_on_yard_woken):
 				hp.woke.connect(_on_yard_woken)
+	elif settled and k > 0 and gi >= 0 and (goals().chain[gi] as Dictionary).get("type") == "planet_pct":
+		# A first stay on a later planet: "Clean 100%" leads to a side base (Anvil's Old Smelt) that still
+		# sleeps. No crew rides there until it wakes, so the card says how to wake it.
+		var sites := OrbitSites.of(world)
+		var hp := sites.purpose if sites else null
+		if hp and hp.planet == PlanetSteps.planet() and hp.site > 0 and not HubPlan.is_main(hp.planet, hp.site) and not HubPlan.woken(hp.site) \
+				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty():
+			visit = hp.site
+			if not hp.woke.is_connected(_on_yard_woken):
+				hp.woke.connect(_on_yard_woken)
 	if route != _home_route or visit != _visiting_yard:
 		# The crew can move the next restoration mark while Lumi is
 		# mid-block. Let _pick_hex recheck the existing outline.
