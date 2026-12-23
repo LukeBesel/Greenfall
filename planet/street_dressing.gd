@@ -106,6 +106,7 @@ var _twigs: Array = []
 var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
+var terraces: Array[Dictionary] = []  # shops with a sign for food or drink: tables stand here once the block is clean
 var _shops: Array = []      # {pos, out, along, width, bd}
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
@@ -718,6 +719,8 @@ func _build_shopfronts() -> void:
 			var spec: Array = NEON[NEON.size() - neon_left]
 			neon_left -= 1
 			var txt: String = spec[0]
+			if txt in ["CAFE", "BAR", "NOODLES"]:
+				terraces.append({"c": c, "face": face, "along": along, "width": width})
 			var ncol: Color = spec[1]
 			var blade: bool = txt == "24h" or txt == "BAR"
 			if blade:
