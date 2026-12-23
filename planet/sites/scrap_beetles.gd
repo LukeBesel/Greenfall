@@ -267,7 +267,7 @@ func _notice() -> void:
 		GameState.flags[MET] = true
 		Subtitles.say(tr("A scrap beetle. Toss some scrap at it for cubes, or just walk away."), "glim")
 	Audio.play_at("squeak", global_position, 1.5, -12.0)
-	Audio.play_at("servo", global_position, 1.25, -14.0)
+	Audio.play_at("servo", global_position, 1.25, -14.0, 0.04, "beetle")
 
 
 func _go_home() -> void:

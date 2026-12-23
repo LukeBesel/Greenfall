@@ -234,7 +234,7 @@ func play_repair() -> void:
 	var at: Vector3 = stuck.global_position
 	var up: Vector3 = OrbitUp.up(at)
 	Vfx.burst("sparkle", at, Color(1.0, 0.7, 0.3), 0.9)
-	Audio.play("buzz", 1.8, -14.0)
+	Audio.play("buzz", 1.8, -14.0, 0.04, "spark")
 	await get_tree().create_timer(0.55).timeout
 	if not is_instance_valid(stuck):
 		_moment = false
