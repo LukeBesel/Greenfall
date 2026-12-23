@@ -200,11 +200,14 @@ static func rise(p: Pile, l: Vector2, span: float) -> Vector2:
 
 ## The points of the heap's solid shape, from its middle (x, up, z): its top along `segs` spokes and
 ## the ground at their ends. Empty when no part of it stands SOLID_FROM_M high.
+## Its rim is never higher than Lumi hops and its sides never steeper than he climbs (data "climb"),
+## however the pieces lie: he always gets onto a heap with one hop and walks on up it.
 static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
 	var out := PackedVector3Array()
 	if p.top < SOLID_FROM_M or p.n == 0:
 		return out
 	var step: float = p.half * 2.0 / p.n
+	var foot := PackedVector2Array()
 	for k: int in segs:
 		var way: Vector2 = Vector2.from_angle(float(k) / segs * TAU)
 		var far: float = 0.0
@@ -215,11 +218,11 @@ static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
 			d += step
 		if far <= 0.0:
 			continue
+		foot.append(way * far)
 		for share: float in [0.3, 0.6, 0.85, 1.0]:
 			var l: Vector2 = way * far * share
 			out.append(Vector3(l.x, height_local(p, l), l.y))
-		out.append(Vector3(way.x * far, -0.3, way.y * far))
-	if out.size() < 8:
+	if foot.size() < 3:
 		return PackedVector3Array()
 	var peak: int = 0
 	var most: float = -INF
@@ -229,6 +232,20 @@ static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
 			most = hs[k]
 			peak = k
 	out.append(Vector3((peak % p.n + 0.5) * step - p.half, most, (peak / p.n + 0.5) * step - p.half))
+	# How high it may stand this far in from its outline. (The body is the convex hull of these
+	# points: held under this everywhere, for the limit itself bends inwards nowhere.)
+	var climb: Dictionary = data().get("climb", {})
+	var rim: float = float(climb.get("rim_m", 0.6))
+	var rise_k: float = tan(deg_to_rad(float(climb.get("side_deg", 38.0))))
+	var line: PackedVector2Array = Geometry2D.convex_hull(foot)
+	for k: int in out.size():
+		var l := Vector2(out[k].x, out[k].z)
+		var inside: float = INF
+		for e: int in line.size() - 1:
+			inside = minf(inside, l.distance_to(Geometry2D.get_closest_point_to_segment(l, line[e], line[e + 1])))
+		out[k].y = minf(out[k].y, rim + (inside if Geometry2D.is_point_in_polygon(l, line) else 0.0) * rise_k)
+	for q: Vector2 in foot:
+		out.append(Vector3(q.x, -0.3, q.y))
 	return out
 
 

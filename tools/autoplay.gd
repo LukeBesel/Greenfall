@@ -193,7 +193,47 @@ func interact_pressed() -> bool:
 	return i
 
 
+func jump_pressed() -> bool:
+	var j: bool = _jump
+	_jump = false
+	return j
+
+
+func jump_held() -> bool:
+	return true
+
+
 # --- Movement --------------------------------------------------------------------------
+
+## Trash is solid (Lucas, 23 Dec 2026): where a heap or a big piece stops him he hops onto it, as a
+## player does. After HOPS hops that got him nowhere the sidesteps below take over for a while.
+const HOPS: int = 4
+const HOP_WAIT_S: float = 0.5
+const SCOOP_WAIT_S: float = 2.5
+var _jump: bool = false
+var _leaps: int = 0
+var _leap_t: float = 0.0
+var _leap_from := Vector3.ZERO
+
+
+func _leap_trash(p: Patch, delta: float) -> void:
+	if _move.length() < 0.2 or p.global_position.distance_to(_leap_from) > 0.6:
+		_leap_from = p.global_position
+		_leap_t = 0.0
+		_leaps = 0
+		return
+	_leap_t += delta
+	if _leaps >= HOPS:
+		if _leap_t > 6.0:
+			_leaps = 0
+		return
+	# With the scoop at a piece he waits longer: it may just be a big one.
+	if _leap_t >= (SCOOP_WAIT_S if _scoop else HOP_WAIT_S) and JunkSolids.ahead(p, _move):
+		_leap_t = 0.0
+		_leaps += 1
+		_jump = true
+
+
 
 var _detour_t: float = 0.0
 var _detour := Vector3.ZERO
@@ -335,6 +375,7 @@ func update(delta: float) -> void:
 		return
 	if not (_do_find(p) or _do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
+	_leap_trash(p, delta)
 	_watch_stuck(p, delta)
 
 
