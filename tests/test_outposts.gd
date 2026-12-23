@@ -167,6 +167,32 @@ func test_repair_needs_a_clean_hex_and_materials() -> void:
 	assert_gt(float(op.repair_cost(1)["cubes"]), float(op.cfg["repair_cost"]["cubes"]))
 
 
+## Lumi hopped into a notch between leaning walls and could not get out: he needs flat tops and
+## straight sides on the wreck's big parts, and nothing tall leaning over them.
+func test_nothing_tall_leans_on_the_wreck() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var props: Node = o.get_node("Ruin/Props")
+	var tall: int = 0
+	for n: Node in props.get_children():
+		var cs := n as CollisionShape3D
+		if cs == null or not cs.shape is BoxShape3D:
+			continue
+		var half: Vector3 = (cs.shape as BoxShape3D).size * 0.5
+		var b: Basis = cs.global_basis
+		var top: float = cs.global_position.y + absf(b.x.y) * half.x + absf(b.y.y) * half.y + absf(b.z.y) * half.z
+		if top < 1.3 or cs.global_position.y > 2.5 or half.x * half.z < 0.3:
+			continue  # low enough to step off, the lamp's head, thin things
+		if absf(b.y.dot(Vector3.UP)) > 0.99:
+			tall += 1
+		elif cs.global_position.y + half.y < 1.4:
+			pass  # the roof sheet: a slope that starts on the hut and runs down to the ground
+		else:
+			fail_test("a tall part leans: %s %s" % [cs.global_position, half * 2.0])
+	assert_eq(tall, 2, "the hut and the skip")
+
+
 func test_upgrades_bigger_skip_then_recharge_pad() -> void:
 	var w: FakeWorld = _world()
 	var op: Outposts = w.outposts

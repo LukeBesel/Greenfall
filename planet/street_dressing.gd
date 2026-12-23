@@ -1022,7 +1022,8 @@ func _build_murals() -> void:
 		var r: Rect2 = bd["rect"]
 		var blk: Rect2 = layout.blocks[f["block"]]["rect"]
 		var face: Vector2 = f["face"]
-		var h: float = minf(int(bd["floors"]) * FLOOR_H, 10.5)
+		# Whole storeys: a taller sheet cut the next row of windows in half.
+		var h: float = mini(int(bd["floors"]), 3) * FLOOR_H
 		if h < 6.0:
 			continue
 		# End walls perpendicular to the facade, on the block edge.
