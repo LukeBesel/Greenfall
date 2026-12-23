@@ -2773,6 +2773,7 @@ func _demote(u: Dictionary) -> void:
 	u.erase("brush_from")
 	var b: SphereBot = u["bot"]
 	_yard_drive.forget(b)
+	_yard_drive.leave(u, b)
 	var keep_cell: int = int((u["rec"] as Dictionary).get("cell", 0))
 	# The visible sweep slows for each pickup. Far work is by cell, so the
 	# temporary lane speed must never become the drive speed between jobs.
@@ -2840,6 +2841,7 @@ func _think(u: Dictionary, dt: float) -> void:
 		# Piece work: the stand points are outside the walls, so only the last couple of metres skip
 		# building avoidance (it would keep a robot off a piece lying against a wall).
 		b.avoid_static = not b.working or b.distance_to_goal() > 2.5
+		_yard_drive.guide(u, b, dt)
 	match str(u["mode"]):
 		"passenger":
 			return  # Reserved for this flight. Still at the departure yard in the launch save.

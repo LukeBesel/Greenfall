@@ -4,7 +4,7 @@ extends SceneTree
 ## hangs over (or cuts into) the drawn ground, sideways sliding and the turn rate.
 ##   godot --path . --resolution 1920x1080 --fixed-fps 30 -s tools/robot_film.gd -- --fresh --quality=2 \
 ##     --orbit --no-intro --no-hud --film-out=/abs/dir/a "--film=scoopie:0:work;haulbug:1:haul;skimmer:0:work"
-##   --film=TYPE:TIER:WHAT[:ROLE];...   WHAT: drive, work, haul (from the first bale on), unload, idle,
+##   --film=TYPE:TIER:WHAT[:ROLE];...   WHAT: drive, work, plant, water, haul (from the first bale on), unload, idle,
 ##                      or sled (Lumi rides: TYPE sled, TIER 1 to 3)
 ##   --film-shots=12    pictures a strip (4 across)
 ##   --film-every=0.3   game seconds between them
@@ -103,6 +103,8 @@ func _wanted(u: Dictionary, what: String) -> bool:
 			return float(b.get("moving_speed")) > 0.5 and str(u["mode"]) != "work"
 		"work":
 			return str(u["mode"]) == "work" and bool(b.get("working"))
+		"plant", "water":
+			return str(u["mode"]) == "work" and str(_crew.call("task", u)) == what
 		"haul":
 			return str(u["mode"]) == "to_bale" and b.get_node_or_null("Cargo") == null and _to_goal(b) < 2.6
 		"unload":
@@ -136,6 +138,13 @@ func _strip(a: PackedStringArray) -> void:
 		var around: PackedInt32Array = _crew.grid.cells_around(hub, 2)
 		if type in ["skimmer", "dredger"]:
 			around = _wet(hub)
+		if what in ["plant", "water"]:  # the land round the base swept bare, or planted and dry
+			for c: int in _crew.grid.cells_around(hub, 3):
+				if int(_crew.cells.state[c]) < 4 and c != hub:
+					_crew.call("work_cell", c, 0.0)
+					_crew.cells.call("set_level", c, 1)
+					if what == "water":
+						_crew.tending.tended[c] = 4
 		for k: int in 1 + int(_arg("film-extra", "0")):
 			var n: Dictionary = _crew.call("spawn", type, tier, around[(7 + k * 3) % around.size()], hub, "Film-%s-%d-%d" % [type, tier, k], a[3] if a.size() > 3 else "")
 			if k == 0:
@@ -186,6 +195,13 @@ func _strip(a: PackedStringArray) -> void:
 			prev_f = f
 		for l: Node in root.find_children("*", "CanvasLayer", true, false):
 			(l as CanvasLayer).visible = false
+		if type == "sled":  # where his hands are, in the sled's own metres (the bar's grips: +-0.43, 0.40, -0.41)
+			var ride: Node3D = _find(root, "/vehicle.gd")
+			var hands: PackedStringArray = []
+			for h: String in ["hand_l", "hand_r"]:
+				for n: Node in _lumi.find_children(h, "Node3D", true, false):
+					hands.append("%.2v" % ride.to_local((n as Node3D).global_position))
+			print("[film] hands ", " ".join(hands))
 		var gaps := _gaps(subject)
 		for g: float in gaps:
 			low = minf(low, g)
