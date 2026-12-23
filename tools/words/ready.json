@@ -1,4 +1,100 @@
 {
+ "\"Happy birthday! The cake is in the second sack. Was.\"": {
+  "de": "„Alles Gute zum Geburtstag! Der Kuchen ist im zweiten Sack. War.“",
+  "es": "«¡Feliz cumpleaños! La tarta está en la segunda saca. Estaba».",
+  "fr": "« Joyeux anniversaire ! Le gâteau est dans le deuxième sac. Était. »",
+  "ja": "「誕生日おめでとう！ケーキは2つ目の袋の中。…だったんだけど。」",
+  "pt_BR": "“Feliz aniversário! O bolo está no segundo saco. Estava.”",
+  "zh_CN": "“生日快乐！蛋糕在第二个袋子里。曾经在。”"
+ },
+ "\"I won the regatta! I was the only boat. Still counts.\"": {
+  "de": "„Ich habe die Regatta gewonnen! Ich war das einzige Boot. Zählt trotzdem.“",
+  "es": "«¡Gané la regata! El mío era el único barco. Cuenta igual».",
+  "fr": "« J'ai gagné la régate ! Il n'y avait que mon bateau. Ça compte quand même. »",
+  "ja": "「レースで優勝したよ！船は私だけだったけど。それでも優勝は優勝。」",
+  "pt_BR": "“Ganhei a regata! Só tinha o meu barco. Mas vale.”",
+  "zh_CN": "“帆船赛我赢了！虽然只有我一艘船。那也算赢。”"
+ },
+ "\"If you find this, write back. I have all the time in the world.\"": {
+  "de": "„Wenn du das findest, schreib zurück. Ich habe alle Zeit der Welt.“",
+  "es": "«Si encuentras esto, contéstame. Tengo todo el tiempo del mundo».",
+  "fr": "« Si tu trouves cette carte, réponds-moi. J'ai tout mon temps. »",
+  "ja": "「これを見つけたら、返事をください。時間ならいくらでもあるから。」",
+  "pt_BR": "“Se você achar isto, responda. Tenho todo o tempo do mundo.”",
+  "zh_CN": "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
+ },
+ "\"Practice on Tuesday. Bring the other half of the tuba.\"": {
+  "de": "„Probe am Dienstag. Bring die andere Hälfte der Tuba mit.“",
+  "es": "«Ensayo el martes. Trae la otra mitad de la tuba».",
+  "fr": "« Répétition mardi. Apporte l'autre moitié du tuba. »",
+  "ja": "「練習は火曜日。チューバのもう半分を持ってきて。」",
+  "pt_BR": "“Ensaio na terça. Traga a outra metade da tuba.”",
+  "zh_CN": "“星期二排练。把大号的另一半带来。”"
+ },
+ "\"Saw a whale. Bram says it was a rock. It waved.\"": {
+  "de": "„Hab einen Wal gesehen. Bram sagt, es war ein Felsen. Er hat gewinkt.“",
+  "es": "«Vi una ballena. Bram dice que era una roca. Me saludó».",
+  "fr": "« J'ai vu une baleine. Bram dit que c'était un rocher. Il a fait coucou. »",
+  "ja": "「クジラを見たよ。ブラムは岩だって言う。でも、手をふってくれた。」",
+  "pt_BR": "“Vi uma baleia. O Bram diz que era uma pedra. Ela acenou.”",
+  "zh_CN": "“我看见鲸鱼了。布拉姆说那是块石头。可它朝我挥手了。”"
+ },
+ "\"Tell the lighthouse I said good night.\"": {
+  "de": "„Sag dem Leuchtturm Gute Nacht von mir.“",
+  "es": "«Dale las buenas noches al faro de mi parte».",
+  "fr": "« Souhaite bonne nuit au phare de ma part. »",
+  "ja": "「灯台に、おやすみって伝えて。」",
+  "pt_BR": "“Diga boa noite ao farol por mim.”",
+  "zh_CN": "“替我跟灯塔说声晚安。”"
+ },
+ "\"The mangroves are up to my knee now. Come and see.\"": {
+  "de": "„Die Mangroven gehen mir jetzt bis zum Knie. Komm und schau.“",
+  "es": "«Los mangles ya me llegan a la rodilla. Ven a verlos».",
+  "fr": "« Les palétuviers m'arrivent au genou maintenant. Viens voir. »",
+  "ja": "「マングローブがひざの高さまで育ったよ。見にきて。」",
+  "pt_BR": "“Os mangues já batem no meu joelho. Venha ver.”",
+  "zh_CN": "“红树已经长到我膝盖那么高了。来看看吧。”"
+ },
+ "\"The sea is flat, the sky is pink, and I can hear your bell from here.\"": {
+  "de": "„Das Meer ist glatt, der Himmel ist rosa, und ich höre deine Glocke bis hierher.“",
+  "es": "«El mar está en calma, el cielo está rosa y oigo tu campana desde aquí».",
+  "fr": "« La mer est plate, le ciel est rose, et j'entends ta cloche d'ici. »",
+  "ja": "「海は静かで、空はピンク色。君の鐘がここまで聞こえるよ。」",
+  "pt_BR": "“O mar está liso, o céu está rosa e dá para ouvir o seu sino daqui.”",
+  "zh_CN": "“海面很平静，天空是粉色的，我在这儿都能听见你的钟声。”"
+ },
+ "\"The soup was better at your place. Don't tell Mum.\"": {
+  "de": "„Bei dir war die Suppe besser. Sag Mama nichts.“",
+  "es": "«La sopa estaba mejor en tu casa. No se lo digas a mamá».",
+  "fr": "« La soupe était meilleure chez toi. Ne le dis pas à maman. »",
+  "ja": "「スープは、そっちで食べたほうがおいしかった。母さんにはないしょだよ。」",
+  "pt_BR": "“A sopa era melhor na sua casa. Não conte para a mamãe.”",
+  "zh_CN": "“还是你家的汤好喝。别告诉妈妈。”"
+ },
+ "\"We named the new gull after you. It is also very loud.\"": {
+  "de": "„Wir haben die neue Möwe nach dir benannt. Sie ist auch sehr laut.“",
+  "es": "«Le pusimos tu nombre a la nueva gaviota. También es muy ruidosa».",
+  "fr": "« On a donné ton nom à la nouvelle mouette. Elle aussi est très bruyante. »",
+  "ja": "「新しいカモメに君の名前をつけたよ。そいつも、とてもうるさいんだ。」",
+  "pt_BR": "“Demos o seu nome à nova gaivota. Ela também é muito barulhenta.”",
+  "zh_CN": "“我们给新来的海鸥起了你的名字。它也特别吵。”"
+ },
+ "\"Wish you were here. There is room, everybody else is fishing.\"": {
+  "de": "„Schade, dass du nicht hier bist. Platz ist genug, alle anderen sind beim Angeln.“",
+  "es": "«Ojalá estuvieras aquí. Hay sitio: todos los demás están pescando».",
+  "fr": "« Dommage que tu ne sois pas là. Il y a de la place, tous les autres sont à la pêche. »",
+  "ja": "「君もいたらよかったのに。場所はあるよ、みんな釣りに行ってるから。」",
+  "pt_BR": "“Queria que você estivesse aqui. Tem lugar, todo mundo foi pescar.”",
+  "zh_CN": "“要是你也在就好了。地方很空，别人都去钓鱼了。”"
+ },
+ "\"Your left boot is here. Your right boot is anyone's guess.\"": {
+  "de": "„Dein linker Stiefel ist hier. Wo der rechte ist, weiß kein Mensch.“",
+  "es": "«Tu bota izquierda está aquí. La derecha, vete a saber».",
+  "fr": "« Ta botte gauche est ici. La droite, mystère. »",
+  "ja": "「左の長靴はここにある。右のは、誰にもわからない。」",
+  "pt_BR": "“Sua bota esquerda está aqui. A direita, só Deus sabe.”",
+  "zh_CN": "“你的左靴子在这儿。右靴子嘛，谁也不知道。”"
+ },
  "%s   answer OH-7": {
   "de": "%s   OH-7 antworten",
   "es": "%s   responder a OH-7",
@@ -14,6 +110,22 @@
   "ja": "%s   港の無線に応答する",
   "pt_BR": "%s   responder ao rádio do porto",
   "zh_CN": "%s   回应港口的无线电"
+ },
+ "%s   get the mail boat going": {
+  "de": "%s   das Postboot in Gang bringen",
+  "es": "%s   poner en marcha el barco correo",
+  "fr": "%s   remettre le bateau postal en marche",
+  "ja": "%s   郵便船を動かす",
+  "pt_BR": "%s   fazer o barco do correio funcionar",
+  "zh_CN": "%s   启动邮船"
+ },
+ "%s   haul the sack aboard": {
+  "de": "%s   den Sack an Bord ziehen",
+  "es": "%s   subir la saca a bordo",
+  "fr": "%s   hisser le sac à bord",
+  "ja": "%s   郵便袋を引き上げる",
+  "pt_BR": "%s   puxar o saco para bordo",
+  "zh_CN": "%s   把邮袋拉上船"
  },
  "%s   light every road": {
   "de": "%s   alle Straßen beleuchten",
@@ -47,6 +159,14 @@
   "pt_BR": "%s   abrir o portão",
   "zh_CN": "%s   打开大门"
  },
+ "%s   open the letter box": {
+  "de": "%s   den Briefkasten öffnen",
+  "es": "%s   abrir el buzón",
+  "fr": "%s   ouvrir la boîte aux lettres",
+  "ja": "%s   ポストを開ける",
+  "pt_BR": "%s   abrir a caixa de correio",
+  "zh_CN": "%s   打开信箱"
+ },
  "%s   plant it here": {
   "de": "%s   hier einpflanzen",
   "es": "%s   plantarla aquí",
@@ -54,6 +174,14 @@
   "ja": "%s   ここに植える",
   "pt_BR": "%s   plantar aqui",
   "zh_CN": "%s   种在这里"
+ },
+ "%s   post the letter": {
+  "de": "%s   den Brief einwerfen",
+  "es": "%s   echar la carta",
+  "fr": "%s   poster la lettre",
+  "ja": "%s   手紙を入れる",
+  "pt_BR": "%s   colocar a carta",
+  "zh_CN": "%s   投进信件"
  },
  "%s   put the crate back": {
   "de": "%s   die Kiste wieder aufladen",
@@ -63,6 +191,14 @@
   "pt_BR": "%s   pôr a caixa de volta",
   "zh_CN": "%s   把箱子放回车上"
  },
+ "%s   right the bell buoy": {
+  "de": "%s   die Glockenboje aufrichten",
+  "es": "%s   enderezar la boya de campana",
+  "fr": "%s   redresser la bouée à cloche",
+  "ja": "%s   鐘のブイを起こす",
+  "pt_BR": "%s   endireitar a boia do sino",
+  "zh_CN": "%s   扶正钟浮标"
+ },
  "%s   roll the stone aside": {
   "de": "%s   den Stein zur Seite rollen",
   "es": "%s   apartar la piedra",
@@ -70,6 +206,22 @@
   "ja": "%s   石を転がしてどかす",
   "pt_BR": "%s   rolar a pedra para o lado",
   "zh_CN": "%s   把石头滚到一边"
+ },
+ "%s   step off": {
+  "de": "%s   aussteigen",
+  "es": "%s   bajar del barco",
+  "fr": "%s   descendre du bateau",
+  "ja": "%s   船を降りる",
+  "pt_BR": "%s   descer do barco",
+  "zh_CN": "%s   下船"
+ },
+ "%s   take the wheel": {
+  "de": "%s   das Steuer übernehmen",
+  "es": "%s   tomar el timón",
+  "fr": "%s   prendre la barre",
+  "ja": "%s   舵をとる",
+  "pt_BR": "%s   assumir o leme",
+  "zh_CN": "%s   掌舵"
  },
  "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
   "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
@@ -343,6 +495,14 @@
   "pt_BR": "Há um disco de música debaixo do lixo no Entroncamento de Descarga.",
   "zh_CN": "卸料枢纽的垃圾下面有一张音乐光盘。"
  },
+ "A postcard: %s": {
+  "de": "Eine Postkarte: %s",
+  "es": "Una postal: %s",
+  "fr": "Une carte postale : %s",
+  "ja": "絵はがき：%s",
+  "pt_BR": "Um cartão-postal: %s",
+  "zh_CN": "一张明信片：%s"
+ },
  "A radio mast on the high ridge. Every mine memo passed through it.": {
   "de": "Ein Funkmast auf dem hohen Kamm. Jedes Memo der Mine lief über ihn.",
   "es": "Un mástil de radio en la loma alta. Todos los comunicados de la mina pasaban por él.",
@@ -414,6 +574,14 @@
   "ja": "8つの基地がすべて目を覚まし、WRENが呼びかけの場所を突き止めた。",
   "pt_BR": "As oito bases estão despertas, e o WREN localizou o chamado.",
   "zh_CN": "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
+ },
+ "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full.": {
+  "de": "Alle neun Inseln sind wach, aber nichts fährt zwischen ihnen. Vor dem Landeplatz liegt ein altes Postboot, Lumi. Seine Säcke sind noch voll.",
+  "es": "Las nueve islas están despiertas, pero nada va de una a otra. Hay un viejo barco correo frente a la plataforma, Lumi. Sus sacas siguen llenas.",
+  "fr": "Les neuf îles sont réveillées, mais rien ne circule entre elles. Il y a un vieux bateau postal près de ta base, Lumi. Ses sacs sont encore pleins.",
+  "ja": "9つの島はぜんぶ目を覚ましたのに、行き来するものがない。着陸パッドの沖に古い郵便船があるよ、Lumi。袋はまだいっぱいだ。",
+  "pt_BR": "As nove ilhas estão despertas, mas nada circula entre elas. Há um velho barco do correio perto da plataforma, Lumi. Os sacos ainda estão cheios.",
+  "zh_CN": "九座岛都醒了，可岛与岛之间什么也没有来往。着陆平台外停着一艘旧邮船，Lumi。船上的邮袋还是满的。"
  },
  "All of Edwin's things": {
   "de": "Alle Sachen von Edwin",
@@ -862,6 +1030,14 @@
   "ja": "OH-3を太陽ガラスの平原まで連れていこう",
   "pt_BR": "Leve o OH-3 até a Planície de Vidro Solar",
   "zh_CN": "带 OH-3 去日光玻璃平原"
+ },
+ "Bring the mail boat home": {
+  "de": "Bring das Postboot nach Hause",
+  "es": "Lleva el barco correo a casa",
+  "fr": "Ramène le bateau postal à la maison",
+  "ja": "郵便船を帰そう",
+  "pt_BR": "Leve o barco do correio para casa",
+  "zh_CN": "把邮船开回家"
  },
  "Bucket Bend is just down the canal.": {
   "de": "Die Schaufelkurve liegt ein Stück den Kanal hinunter.",
@@ -2063,6 +2239,46 @@
   "pt_BR": "A plataforma de Corran",
   "zh_CN": "Corran 的平台"
  },
+ "Dear Ines,\n\nyou asked if the reef will miss us. I think it will hardly notice. It was here before the first boat and it is in no hurry.\n\nLeave your diving mask on the hook. Someone will need it one day, and they will wonder who kept it so clean.\n\nYour neighbour across the water,\nBram": {
+  "de": "Liebe Ines,\n\ndu hast gefragt, ob das Riff uns vermissen wird. Ich glaube, es merkt es kaum. Es war schon vor dem ersten Boot da und hat keine Eile.\n\nLass deine Taucherbrille am Haken hängen. Eines Tages wird sie jemand brauchen und sich fragen, wer sie so sauber gehalten hat.\n\nDein Nachbar von der anderen Seite des Wassers,\nBram",
+  "es": "Querida Ines:\n\nPreguntaste si el arrecife nos echará de menos. Creo que apenas lo notará. Estaba aquí antes del primer barco y no tiene ninguna prisa.\n\nDeja tus gafas de buceo en el gancho. Algún día alguien las necesitará y se preguntará quién las cuidó tan bien.\n\nTu vecino del otro lado del agua,\nBram",
+  "fr": "Chère Ines,\n\ntu as demandé si le récif nous regretterait. Je crois qu'il s'en apercevra à peine. Il était là avant le premier bateau et il n'est pas pressé.\n\nLaisse ton masque de plongée au crochet. Quelqu'un en aura besoin un jour et se demandera qui l'a gardé si propre.\n\nTon voisin d'en face,\nBram",
+  "ja": "イネスへ\n\nサンゴ礁は私たちがいなくなったらさびしがるかな、と聞いたね。たぶん、ほとんど気づかないと思う。最初の船より前からここにいて、少しも急いでいないから。\n\n君の水中マスクは、フックにかけたままにしておいて。いつか誰かが使うとき、こんなにきれいにしていたのは誰だろうと思うはずだよ。\n\n海の向かいの隣人\nブラムより",
+  "pt_BR": "Querida Ines,\n\nvocê perguntou se o recife vai sentir nossa falta. Acho que ele mal vai notar. Já estava aqui antes do primeiro barco e não tem pressa nenhuma.\n\nDeixe sua máscara de mergulho no gancho. Um dia alguém vai precisar dela e vai se perguntar quem a manteve tão limpa.\n\nSeu vizinho do outro lado da água,\nBram",
+  "zh_CN": "亲爱的伊内丝：\n\n你问珊瑚礁会不会想念我们。我想它几乎不会察觉。第一艘船来之前它就在这里了，它一点也不着急。\n\n把你的潜水面镜留在挂钩上吧。总有一天会有人用到它，还会好奇是谁把它保养得这么干净。\n\n你隔海的邻居\n布拉姆"
+ },
+ "Dear Mr. Haddow,\n\nyour complaint about the noise has reached us. We have spoken to the seagulls. They have a complaint about you.\n\nWe suggest you share your lunch. It worked for the rest of us.\n\nThe harbour office": {
+  "de": "Sehr geehrter Herr Haddow,\n\nIhre Beschwerde über den Lärm ist bei uns eingegangen. Wir haben mit den Möwen gesprochen. Die haben eine Beschwerde über Sie.\n\nWir empfehlen Ihnen, Ihr Mittagessen zu teilen. Bei uns anderen hat es geholfen.\n\nDas Hafenamt",
+  "es": "Estimado señor Haddow:\n\nHemos recibido su queja por el ruido. Hemos hablado con las gaviotas. Ellas tienen una queja sobre usted.\n\nLe sugerimos que comparta su almuerzo. A los demás nos funcionó.\n\nLa oficina del puerto",
+  "fr": "Cher M. Haddow,\n\nvotre plainte au sujet du bruit nous est bien parvenue. Nous avons parlé aux mouettes. Elles ont une plainte à votre sujet.\n\nNous vous suggérons de partager votre déjeuner. Avec nous autres, ça a marché.\n\nLe bureau du port",
+  "ja": "ハドウ様\n\n騒音についての苦情、たしかに受け取りました。カモメたちと話をしました。カモメのほうからも、あなたに苦情があるそうです。\n\nお弁当を分けてあげることをおすすめします。ほかのみんなは、それでうまくいきました。\n\n港湾事務所",
+  "pt_BR": "Prezado Sr. Haddow,\n\nrecebemos sua reclamação sobre o barulho. Conversamos com as gaivotas. Elas têm uma reclamação sobre o senhor.\n\nSugerimos que divida o seu almoço. Com o resto de nós funcionou.\n\nA administração do porto",
+  "zh_CN": "尊敬的哈多先生：\n\n您关于噪音的投诉我们已经收到。我们和海鸥谈过了。它们也要投诉您。\n\n我们建议您把午饭分给它们一点。我们其他人都是这么解决的。\n\n港口办公室"
+ },
+ "Dear Pim,\n\nthe ferry is full, so Grandad's chair stays on the hill. I turned it to face the harbour. That way somebody is always watching for the boats.\n\nWhen you are big you can come back and sit in it. The view will have improved.\n\nLove,\nAunt Tilde": {
+  "de": "Lieber Pim,\n\ndie Fähre ist voll, deshalb bleibt Opas Stuhl auf dem Hügel. Ich habe ihn zum Hafen gedreht. So hält immer jemand nach den Booten Ausschau.\n\nWenn du groß bist, kannst du zurückkommen und dich hineinsetzen. Die Aussicht ist dann bestimmt schöner.\n\nAlles Liebe,\nTante Tilde",
+  "es": "Querido Pim:\n\nEl ferri va lleno, así que la silla del abuelo se queda en la colina. La he girado hacia el puerto. Así siempre habrá alguien esperando a los barcos.\n\nCuando crezcas podrás volver y sentarte en ella. Las vistas habrán mejorado.\n\nCon cariño,\ntía Tilde",
+  "fr": "Cher Pim,\n\nle ferry est plein, alors la chaise de Papi reste sur la colline. Je l'ai tournée vers le port. Comme ça, il y a toujours quelqu'un qui guette les bateaux.\n\nQuand tu seras grand, tu pourras revenir t'y asseoir. La vue sera plus belle.\n\nJe t'embrasse,\nTante Tilde",
+  "ja": "Pimへ\n\nフェリーがいっぱいだから、おじいちゃんの椅子は丘に残していくね。港のほうに向けておいたよ。これでいつも、誰かが船を待っていることになるから。\n\n大きくなったら、帰ってきて座ってごらん。景色はきっと、もっとよくなってるよ。\n\n愛をこめて\nティルデおばさんより",
+  "pt_BR": "Querido Pim,\n\na balsa está cheia, então a cadeira do vovô fica na colina. Eu a virei para o porto. Assim sempre tem alguém esperando os barcos.\n\nQuando você crescer, pode voltar e se sentar nela. A vista vai estar mais bonita.\n\nCom carinho,\nTia Tilde",
+  "zh_CN": "亲爱的 Pim：\n\n渡船坐满了，所以爷爷的椅子就留在山上了。我把它转过来，朝着港口。这样就总有人在等着船回来。\n\n等你长大了，可以回来坐一坐。到那时，风景一定更好了。\n\n爱你的\n蒂尔德阿姨"
+ },
+ "Dear all,\n\nthe last ferry leaves on Friday. We counted the seats and we counted the people, and then we took out the seats.\n\nNobody stays behind. That is the only rule on the timetable now.\n\nThe ferry crew": {
+  "de": "Ihr Lieben,\n\ndie letzte Fähre fährt am Freitag. Wir haben die Sitze gezählt und wir haben die Leute gezählt, und dann haben wir die Sitze ausgebaut.\n\nNiemand bleibt zurück. Das ist jetzt die einzige Regel auf dem Fahrplan.\n\nEure Fährmannschaft",
+  "es": "A todos:\n\nEl último ferri sale el viernes. Contamos los asientos y contamos a la gente, y luego quitamos los asientos.\n\nNadie se queda atrás. Es la única norma que queda en el horario.\n\nLa tripulación del ferri",
+  "fr": "À tous,\n\nle dernier ferry part vendredi. Nous avons compté les sièges, nous avons compté les gens, et puis nous avons enlevé les sièges.\n\nPersonne ne reste derrière. C'est la seule règle qui figure encore sur l'horaire.\n\nL'équipage du ferry",
+  "ja": "みなさんへ\n\n最後のフェリーは金曜日に出ます。座席の数を数え、人の数を数えて、それから座席を取り外しました。\n\n誰も置いていきません。時刻表に残っている決まりは、もうそれだけです。\n\nフェリー乗組員一同",
+  "pt_BR": "A todos,\n\na última balsa sai na sexta-feira. Contamos os assentos, contamos as pessoas e depois tiramos os assentos.\n\nNinguém fica para trás. Agora essa é a única regra no quadro de horários.\n\nA tripulação da balsa",
+  "zh_CN": "各位：\n\n最后一班渡船星期五开。我们数了座位，也数了人，然后把座位都拆掉了。\n\n一个人也不会留下。现在时刻表上只剩这一条规定。\n\n渡船全体船员"
+ },
+ "Dear captain,\n\nthis one is for you. I left it in the home box because every round ends here.\n\nShe pulls a little to the left. She likes to be talked to. The mail was never really about the paper. It was so that nobody on this sea could think they were forgotten.\n\nShe is yours now. Keep the bell polished.\n\nOlga": {
+  "de": "Lieber Kapitän,\n\ndieser hier ist für dich. Ich habe ihn im Briefkasten am Heimathafen gelassen, weil jede Runde hier endet.\n\nDas Boot zieht ein wenig nach links. Es mag, wenn man mit ihm redet. Bei der Post ging es nie wirklich um das Papier. Es ging darum, dass niemand auf diesem Meer denken sollte, er sei vergessen.\n\nJetzt gehört es dir. Halte die Glocke blank.\n\nOlga",
+  "es": "Querido capitán:\n\nEsta es para ti. La dejé en el buzón de casa porque todas las rondas terminan aquí.\n\nEl barco tira un poco a la izquierda. Le gusta que le hablen. El correo nunca fue cuestión de papel. Era para que nadie en este mar pudiera pensar que lo habían olvidado.\n\nAhora es tuyo. Mantén la campana reluciente.\n\nOlga",
+  "fr": "Cher capitaine,\n\ncelle-ci est pour toi. Je l'ai laissée dans la boîte du port d'attache, parce que chaque tournée finit ici.\n\nLe bateau tire un peu à gauche. Il aime qu'on lui parle. Le courrier, au fond, ça n'a jamais été une histoire de papier. C'était pour que personne sur cette mer ne puisse se croire oublié.\n\nIl est à toi maintenant. Fais briller la cloche.\n\nOlga",
+  "ja": "船長へ\n\nこれはあなたへの手紙です。配達はいつもここで終わるから、港のポストに入れておきました。\n\nこの船は少し左に曲がりたがります。話しかけられるのが好きです。郵便で大事だったのは、紙ではありません。この海の誰ひとり、忘れられたと思わずにすむように。そのための郵便でした。\n\nもう、あなたの船です。鐘はいつもぴかぴかにしておいて。\n\nオルガ",
+  "pt_BR": "Querido capitão,\n\nesta é para você. Deixei na caixa do porto de casa porque toda ronda termina aqui.\n\nO barco puxa um pouco para a esquerda. Ele gosta que conversem com ele. O correio nunca foi só papel. Era para que ninguém neste mar pudesse achar que foi esquecido.\n\nAgora ele é seu. Mantenha o sino brilhando.\n\nOlga",
+  "zh_CN": "亲爱的船长：\n\n这封信是给你的。我把它留在家门口的信箱里，因为每一趟都在这里结束。\n\n这艘船有点往左偏。它喜欢有人跟它说话。送信从来都不只是为了那几张纸，而是为了让这片海上的每个人都不会觉得自己被忘记了。\n\n现在它是你的了。记得把钟擦亮。\n\n奥尔加"
+ },
  "Depot to level 2": {
   "de": "Depot auf Stufe 2",
   "es": "Depósito al nivel 2",
@@ -2302,6 +2518,14 @@
   "ja": "リストの庭が、ぜんぶ見つかった。",
   "pt_BR": "Todos os jardins da lista foram encontrados.",
   "zh_CN": "清单上的花园全都找到了。"
+ },
+ "Every letter is home, and every bell on the sea is ringing.": {
+  "de": "Jeder Brief ist angekommen, und auf dem Meer läuten alle Glocken.",
+  "es": "Todas las cartas han llegado y todas las campanas del mar están sonando.",
+  "fr": "Chaque lettre est arrivée, et toutes les cloches de la mer sonnent.",
+  "ja": "手紙はぜんぶ届いて、海じゅうの鐘が鳴っている。",
+  "pt_BR": "Todas as cartas chegaram, e todos os sinos do mar estão tocando.",
+  "zh_CN": "每封信都到家了，海上的每一口钟都在响。"
  },
  "Every memo on this moon has the same stamp. Whose is it?": {
   "de": "Jedes Memo auf diesem Mond trägt denselben Stempel. Wem gehört er?",
@@ -2823,6 +3047,22 @@
   "pt_BR": "Siga os canos grandes e desperte a Casa de bombas.",
   "zh_CN": "沿着大管道走，然后唤醒水泵房。"
  },
+ "Follow the floats back to your first base. One letter is left.": {
+  "de": "Folge den Schwimmern zurück zu deiner ersten Basis. Ein Brief ist noch übrig.",
+  "es": "Sigue los flotadores hasta tu primera base. Queda una carta.",
+  "fr": "Suis les flotteurs jusqu'à ta première base. Il reste une lettre.",
+  "ja": "浮きをたどって最初の拠点へ戻ろう。手紙はあと1通。",
+  "pt_BR": "Siga as boias de volta à sua primeira base. Falta uma carta.",
+  "zh_CN": "跟着浮标回到你的第一座基地。还剩一封信。"
+ },
+ "Follow the floats, right the bells and pick up the lost sacks.": {
+  "de": "Folge den Schwimmern, richte die Glocken auf und sammle die verlorenen Säcke ein.",
+  "es": "Sigue los flotadores, endereza las campanas y recoge las sacas perdidas.",
+  "fr": "Suis les flotteurs, redresse les cloches et récupère les sacs perdus.",
+  "ja": "浮きをたどって、鐘を起こし、なくなった郵便袋を拾おう。",
+  "pt_BR": "Siga as boias, endireite os sinos e recolha os sacos perdidos.",
+  "zh_CN": "跟着浮标走，扶起钟，捡回丢失的邮袋。"
+ },
  "Follow the live wire, Lumi. It runs from base to base.": {
   "de": "Folge dem Kabel, Lumi. Es führt von Basis zu Basis.",
   "es": "Sigue el cable, Lumi. Va de base en base.",
@@ -2966,6 +3206,14 @@
   "ja": "湯小屋と板の遊歩道がある地熱の池。凍っていて、やがて湯気が立つ。",
   "pt_BR": "Piscinas geotérmicas com casa de banho e passarela de madeira; congeladas, depois fumegantes.",
   "zh_CN": "带澡堂和木栈道的地热池；先是结冰，后来冒起热气。"
+ },
+ "Get the old mail boat going": {
+  "de": "Bring das alte Postboot in Gang",
+  "es": "Pon en marcha el viejo barco correo",
+  "fr": "Remets le vieux bateau postal en marche",
+  "ja": "古い郵便船を動かそう",
+  "pt_BR": "Faça o velho barco do correio funcionar",
+  "zh_CN": "启动旧邮船"
  },
  "Give the gardens room. Every crew's hexes count.": {
   "de": "Gib den Gärten Platz. Die Hexfelder aller Teams zählen.",
@@ -3183,6 +3431,14 @@
   "pt_BR": "Torre de extração",
   "zh_CN": "提升井架"
  },
+ "Hear that? A bell, and another one answering. The next letter is a reply to a complaint.": {
+  "de": "Hörst du das? Eine Glocke, und eine andere antwortet. Der nächste Brief ist die Antwort auf eine Beschwerde.",
+  "es": "¿Oyes eso? Una campana, y otra que le contesta. La próxima carta es la respuesta a una queja.",
+  "fr": "Tu entends ? Une cloche, et une autre qui répond. La prochaine lettre répond à une plainte.",
+  "ja": "聞こえる？鐘が鳴って、別の鐘が答えてる。次の手紙は、苦情への返事だよ。",
+  "pt_BR": "Está ouvindo? Um sino, e outro respondendo. A próxima carta é a resposta a uma reclamação.",
+  "zh_CN": "听见了吗？一口钟响了，另一口在回应。下一封信是对一份投诉的答复。"
+ },
  "Heater level 2": {
   "de": "Heizung Stufe 2",
   "es": "Calefactor nivel 2",
@@ -3190,6 +3446,22 @@
   "ja": "ヒーター レベル2",
   "pt_BR": "Aquecedor nível 2",
   "zh_CN": "加热器 2 级"
+ },
+ "Hello,\n\nif this bell is ringing again, then somebody has stood it up. It weighs four tons, so you must be stronger than I was, or you have a very good boat.\n\nWe steered by it for sixty years. In fog you cannot see your own hands, but you can always hear home.\n\nOlga, mail boat": {
+  "de": "Hallo,\n\nwenn diese Glocke wieder läutet, dann hat sie jemand aufgerichtet. Sie wiegt vier Tonnen, also bist du stärker, als ich es war, oder du hast ein sehr gutes Boot.\n\nSechzig Jahre lang sind wir nach ihr gefahren. Im Nebel siehst du die eigenen Hände nicht, aber dein Zuhause kannst du immer hören.\n\nOlga, Postboot",
+  "es": "Hola:\n\nSi esta campana vuelve a sonar, es que alguien la ha levantado. Pesa cuatro toneladas, así que tienes más fuerza que yo o un barco muy bueno.\n\nNos guiamos por ella durante sesenta años. Con niebla no te ves ni las manos, pero siempre puedes oír tu casa.\n\nOlga, barco correo",
+  "fr": "Bonjour,\n\nsi cette cloche sonne à nouveau, c'est que quelqu'un l'a redressée. Elle pèse quatre tonnes, alors tu as plus de force que moi, ou bien un très bon bateau.\n\nPendant soixante ans, elle nous a guidés. Dans le brouillard, on ne voit pas ses propres mains, mais on entend toujours sa maison.\n\nOlga, bateau postal",
+  "ja": "こんにちは\n\nこの鐘がまた鳴っているなら、誰かが起こしてくれたのですね。重さは4トンあるから、あなたは私より力持ちか、とてもいい船を持っているのでしょう。\n\n私たちは60年間、この鐘を頼りに船を進めてきました。霧の中では自分の手も見えないけれど、帰る場所の音はいつでも聞こえます。\n\n郵便船 オルガ",
+  "pt_BR": "Olá,\n\nse este sino está tocando de novo, é porque alguém o levantou. Ele pesa quatro toneladas, então você tem mais força do que eu tinha, ou um barco muito bom.\n\nNavegamos por ele durante sessenta anos. Na neblina a gente não vê as próprias mãos, mas sempre consegue ouvir a nossa casa.\n\nOlga, barco do correio",
+  "zh_CN": "你好：\n\n如果这口钟又响了，那就是有人把它扶起来了。它有四吨重，所以你要么力气比我大，要么有一艘非常好的船。\n\n六十年来，我们一直靠它认路。大雾里连自己的手都看不见，但总能听见家的声音。\n\n邮船 奥尔加"
+ },
+ "Here comes the tide, Lumi. Nothing in it but water.": {
+  "de": "Da kommt die Flut, Lumi. Nichts drin als Wasser.",
+  "es": "Ahí llega la marea, Lumi. No trae nada más que agua.",
+  "fr": "Voilà la marée, Lumi. Il n'y a que de l'eau dedans.",
+  "ja": "潮が満ちてきたよ、Lumi。まざりもののない、ただの水だ。",
+  "pt_BR": "Lá vem a maré, Lumi. Só com água, mais nada.",
+  "zh_CN": "涨潮了，Lumi。里面除了水，什么都没有。"
  },
  "Here it comes.": {
   "de": "Jetzt geht es los.",
@@ -3263,6 +3535,14 @@
   "pt_BR": "Fontes termais",
   "zh_CN": "温泉"
  },
+ "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home.": {
+  "de": "Ich höre sie bis hier oben, Lumi. Alle Roboter auf dem Meer halten inne und lauschen. Ein Brief ist noch übrig, und der Briefkasten steht zu Hause.",
+  "es": "La oigo desde aquí arriba, Lumi. Todos los equipos del mar se han parado a escuchar. Queda una carta, y el buzón está en casa.",
+  "fr": "Je l'entends d'ici, Lumi. Toutes les équipes en mer se sont arrêtées pour écouter. Il reste une lettre, et la boîte est à la maison.",
+  "ja": "ここまで聞こえるよ、Lumi。海にいるロボットたちも、みんな手を止めて聞いてる。手紙はあと1通。ポストは拠点にあるよ。",
+  "pt_BR": "Dá para ouvir daqui de cima, Lumi. Todas as equipes no mar pararam para escutar. Falta uma carta, e a caixa de correio fica em casa.",
+  "zh_CN": "我在这上面都听见了，Lumi。海上的每支队伍都停下来听。还剩一封信，信箱就在家里。"
+ },
  "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work.": {
   "de": "Ich höre dich wieder, Lumi. In der Zentrale ist ein Fenster hell. Dort arbeitet noch jemand.",
   "es": "Vuelvo a oírte, Lumi. Hay una ventana encendida en la oficina central. Alguien sigue trabajando.",
@@ -3310,6 +3590,14 @@
   "ja": "この月はすっかり凍りついたと思ってた。Lumi、あの湯気を見て。",
   "pt_BR": "Achei que esta lua tivesse congelado por completo. Olhe aquele vapor, Lumi.",
   "zh_CN": "我还以为这颗卫星早就冻透了。Lumi，快看那股蒸汽！"
+ },
+ "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi.": {
+  "de": "Herrn Haddow hätte ich gemocht. Auf dem hier ist der Stempel der Fähre, Lumi.",
+  "es": "Me habría caído bien el señor Haddow. Esta lleva el sello del ferri, Lumi.",
+  "fr": "J'aurais bien aimé M. Haddow. Celle-ci porte le tampon du ferry, Lumi.",
+  "ja": "ハドウさんとは、気が合ったと思うな。これにはフェリーのスタンプが押してあるよ、Lumi。",
+  "pt_BR": "Eu teria gostado do Sr. Haddow. Esta tem o carimbo da balsa, Lumi.",
+  "zh_CN": "我应该会喜欢哈多先生。这封上面盖着渡船的邮戳，Lumi。"
  },
  "I'm through, Lumi. Most of the trash here is under the water.": {
   "de": "Ich bin durch, Lumi. Der meiste Müll liegt hier unter Wasser.",
@@ -3359,6 +3647,14 @@
   "pt_BR": "Os moradores das ilhas tinham música em cada cais. A Barcaça de Minério ainda tem um CD a bordo.",
   "zh_CN": "岛上的人在每个码头都放着音乐。矿石驳船上还留着一张 CD。"
  },
+ "It lies on the water off your first base. Follow the marker and press E.": {
+  "de": "Es liegt vor deiner ersten Basis auf dem Wasser. Folge der Markierung und drück E.",
+  "es": "Está en el agua, frente a tu primera base. Sigue el marcador y pulsa E.",
+  "fr": "Il est sur l'eau, au large de ta première base. Suis le repère et appuie sur E.",
+  "ja": "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。",
+  "pt_BR": "Ele está na água, em frente à sua primeira base. Siga o marcador e aperte E.",
+  "zh_CN": "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
+ },
  "It lies under the trash at Cinder Gate. Follow the marker.": {
   "de": "Es liegt unter dem Müll am Schlackentor. Folge der Markierung.",
   "es": "Está bajo la basura de la Puerta de Ceniza. Sigue el marcador.",
@@ -3374,6 +3670,14 @@
   "ja": "圧延工場のゴミの下にある。マーカーをたどろう。",
   "pt_BR": "Está debaixo do lixo na Laminadora. Siga o marcador.",
   "zh_CN": "它在轧钢厂的垃圾下面。跟着标记走。"
+ },
+ "It stands out at sea, halfway home. Follow the floats.": {
+  "de": "Sie steht draußen auf See, auf halbem Weg nach Hause. Folge den Schwimmern.",
+  "es": "Está mar adentro, a medio camino de casa. Sigue los flotadores.",
+  "fr": "Elle est au large, à mi-chemin du retour. Suis les flotteurs.",
+  "ja": "帰り道の途中、沖のほうにあるよ。浮きをたどろう。",
+  "pt_BR": "Fica em alto-mar, a meio caminho de casa. Siga as boias.",
+  "zh_CN": "它立在海上，就在回家的半路上。跟着浮标走。"
  },
  "It stands where the haul road leaves the depot.": {
   "de": "Sie steht dort, wo die Frachtstraße am Depot beginnt.",
@@ -3751,6 +4055,14 @@
   "pt_BR": "Ainda há vagões carregados na subida. Limpe a encosta e eles poderão descer.",
   "zh_CN": "满载的货车还停在坡上。清理好坡道，它们就能滑下去。"
  },
+ "Look at the reef. Every light down there is something alive.": {
+  "de": "Sieh dir das Riff an. Jedes Licht da unten ist etwas Lebendiges.",
+  "es": "Mira el arrecife. Cada luz de ahí abajo es algo vivo.",
+  "fr": "Regarde le récif. Chaque lumière, là en bas, est quelque chose de vivant.",
+  "ja": "サンゴ礁を見て。あの光はぜんぶ、生きものなんだ。",
+  "pt_BR": "Olhe o recife. Cada luz lá embaixo é algo vivo.",
+  "zh_CN": "看那片珊瑚礁。下面的每一点光，都是一个生命。"
+ },
  "Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed.": {
   "de": "Sieh dir die Terrassen an, Lumi. Das ist das erste Grün auf Ochre, seit die Mine geschlossen hat.",
   "es": "Mira las terrazas, Lumi. Es el primer verde que crece en Ochre desde que cerró la mina.",
@@ -3774,6 +4086,46 @@
   "ja": "Lumi、OH-7が灯りを見つけたよ。何年もたった今、あの古いトラックが資材置き場を呼んでる。",
   "pt_BR": "Lumi, o OH-7 viu as luzes. Depois de tantos anos, o velho caminhão está chamando o depósito.",
   "zh_CN": "Lumi，OH-7 看见灯光了。过了这么多年，这辆老卡车又在呼叫仓库了。"
+ },
+ "Mail to Coral Reach": {
+  "de": "Post zur Korallenbucht",
+  "es": "Correo a Canal de Coral",
+  "fr": "Courrier : Passe du Corail",
+  "ja": "サンゴの瀬へ郵便",
+  "pt_BR": "Correio: Canal dos Corais",
+  "zh_CN": "送信：珊瑚水道"
+ },
+ "Mail to North Quay": {
+  "de": "Post zum Nordkai",
+  "es": "Correo a Muelle Norte",
+  "fr": "Courrier : Quai Nord",
+  "ja": "北の岸壁へ郵便",
+  "pt_BR": "Correio: Cais Norte",
+  "zh_CN": "送信：北码头"
+ },
+ "Mail to Pim's Hill": {
+  "de": "Post zu Pims Hügel",
+  "es": "Correo a Colina de Pim",
+  "fr": "Courrier : Colline de Pim",
+  "ja": "Pimの丘へ郵便",
+  "pt_BR": "Correio: Colina de Pim",
+  "zh_CN": "送信：Pim 的小山"
+ },
+ "Mail to the Ore Barge": {
+  "de": "Post zum Erzkahn",
+  "es": "Correo a la Barcaza",
+  "fr": "Courrier : la Péniche",
+  "ja": "鉱石運搬船へ郵便",
+  "pt_BR": "Correio: a Barcaça",
+  "zh_CN": "送信：矿石驳船"
+ },
+ "Mail to the ferry dock": {
+  "de": "Post zum Fähranleger",
+  "es": "Correo al embarcadero",
+  "fr": "Courrier : embarcadère",
+  "ja": "渡し場へ郵便",
+  "pt_BR": "Correio: cais da balsa",
+  "zh_CN": "送信：旧渡口"
  },
  "Manifold Tree": {
   "de": "Verteilerbaum",
@@ -4391,6 +4743,14 @@
   "pt_BR": "Ou monte antes uma equipe em %s. O foguete vai até lá.",
   "zh_CN": "也可以先在%s组建队伍。火箭能到那里。"
  },
+ "Out to the big bell": {
+  "de": "Zur großen Glocke",
+  "es": "A la gran campana",
+  "fr": "Vers la grande cloche",
+  "ja": "大きな鐘へ",
+  "pt_BR": "Até o sino grande",
+  "zh_CN": "前往大钟"
+ },
  "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell.": {
   "de": "Über 75 % hinaus braucht Ochre die Gezeitenpumpe. Die gibt es auf Tidewell.",
   "es": "Para pasar del 75 %, Ochre necesita la Bomba de mareas. Está en Tidewell.",
@@ -4422,6 +4782,14 @@
   "ja": "丘から緑の海が見えたと、Pimは書いていた。今、また見えるよ。",
   "pt_BR": "Pim escreveu que da colina dava para ver um mar verde. Agora dá para ver de novo.",
   "zh_CN": "Pim 写过，从小山上能看到绿色的大海。现在又能看到了。"
+ },
+ "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that.": {
+  "de": "Pims Opa hat gesagt, das Meer kommt zurück, wenn ihm jemand einen Grund gibt. Er hatte recht.",
+  "es": "El abuelo de Pim decía que el mar volvería si alguien le daba un motivo. Tenía razón.",
+  "fr": "Le papi de Pim disait que la mer reviendrait si quelqu'un lui donnait une raison. Il avait bien raison.",
+  "ja": "Pimのおじいちゃんは、誰かが理由をあげれば海は帰ってくるって言ってた。そのとおりだったね。",
+  "pt_BR": "O avô do Pim dizia que o mar voltaria se alguém desse um motivo a ele. Ele tinha razão.",
+  "zh_CN": "Pim 的爷爷说过，只要有人给大海一个理由，它就会回来。他说对了。"
  },
  "Pim's letter, page %d of %d": {
   "de": "Pims Brief, Seite %d von %d",
@@ -5007,6 +5375,54 @@
   "pt_BR": "A Ruth chamava a plataforma de hora em hora. O fone dela está debaixo do lixo na Plataforma de Corran.",
   "zh_CN": "露丝每小时都呼叫平台。她的耳机在 Corran 平台，埋在垃圾下面。"
  },
+ "Sail out to the big bell": {
+  "de": "Fahr hinaus zur großen Glocke",
+  "es": "Navega hasta la gran campana",
+  "fr": "Navigue jusqu'à la grande cloche",
+  "ja": "大きな鐘まで船を出そう",
+  "pt_BR": "Navegue até o sino grande",
+  "zh_CN": "出海去找大钟"
+ },
+ "Sail the mail to Coral Reach": {
+  "de": "Bring die Post zur Korallenbucht",
+  "es": "Lleva el correo a Canal de Coral",
+  "fr": "Apporte le courrier à la Passe du Corail",
+  "ja": "サンゴの瀬に郵便を届けよう",
+  "pt_BR": "Leve a correspondência ao Canal dos Corais",
+  "zh_CN": "把邮件送到珊瑚水道"
+ },
+ "Sail the mail to North Quay": {
+  "de": "Bring die Post zum Nordkai",
+  "es": "Lleva el correo a Muelle Norte",
+  "fr": "Apporte le courrier au Quai Nord",
+  "ja": "北の岸壁に郵便を届けよう",
+  "pt_BR": "Leve a correspondência ao Cais Norte",
+  "zh_CN": "把邮件送到北码头"
+ },
+ "Sail the mail to Pim's Hill": {
+  "de": "Bring die Post zu Pims Hügel",
+  "es": "Lleva el correo a Colina de Pim",
+  "fr": "Apporte le courrier à la Colline de Pim",
+  "ja": "Pimの丘に郵便を届けよう",
+  "pt_BR": "Leve a correspondência à Colina de Pim",
+  "zh_CN": "把邮件送到 Pim 的小山"
+ },
+ "Sail the mail to the Old Ferry Dock": {
+  "de": "Bring die Post zum Alten Fähranleger",
+  "es": "Lleva el correo al Viejo Embarcadero",
+  "fr": "Apporte le courrier à l'Ancien Embarcadère",
+  "ja": "古い渡し場に郵便を届けよう",
+  "pt_BR": "Leve a correspondência ao Antigo Cais da Balsa",
+  "zh_CN": "把邮件送到旧渡口"
+ },
+ "Sail the mail to the Ore Barge": {
+  "de": "Bring die Post zum Erzkahn",
+  "es": "Lleva el correo a la Barcaza de Mineral",
+  "fr": "Apporte le courrier à la Péniche de Minerai",
+  "ja": "鉱石運搬船に郵便を届けよう",
+  "pt_BR": "Leve a correspondência à Barcaça de Minério",
+  "zh_CN": "把邮件送到矿石驳船"
+ },
  "Sam Okafor, B shift. He hung his tally by the wheel every morning.": {
   "de": "Sam Okafor, B-Schicht. Er hängte seine Marke jeden Morgen ans Rad.",
   "es": "Sam Okafor, turno B. Colgaba su chapa junto a la rueda cada mañana.",
@@ -5118,6 +5534,14 @@
   "ja": "斜面のポイントを切り替えよう：%d / %d",
   "pt_BR": "Ajuste os desvios da encosta: %d / %d",
   "zh_CN": "扳好坡道上的道岔：%d / %d"
+ },
+ "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again.": {
+  "de": "Sieben Briefe, die niemand gebracht hat. Der erste ist für die Korallenbucht. Auf dem alten Boot ist man nach den Glocken gefahren, also richten wir sie wieder auf.",
+  "es": "Siete cartas que nadie llevó. La primera es para Canal de Coral. Este barco se guiaba por las campanas, así que vamos a levantarlas.",
+  "fr": "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Ce bateau se guidait aux cloches, alors redressons-les.",
+  "ja": "誰も届けなかった手紙が7通。最初はサンゴの瀬あてだよ。昔の船長は鐘を頼りに進んでいた。だから、もう一度起こしてあげよう。",
+  "pt_BR": "Sete cartas que ninguém entregou. A primeira é para o Canal dos Corais. Este barco navegava pelos sinos, então vamos levantá-los de novo.",
+  "zh_CN": "七封没人送的信。第一封是给珊瑚水道的。以前的船长靠钟声认路，我们把那些钟重新扶起来吧。"
  },
  "Sheds cut into the ice, where the camp kept a winter of food.": {
   "de": "In das Eis geschnittene Schuppen. Hier lagerte das Lager Essen für einen ganzen Winter.",
@@ -5414,6 +5838,14 @@
   "ja": "Lumi、地平線に湯気が見える。雪解けの泉の下で、まだ何かが温かいんだ。",
   "pt_BR": "Vapor no horizonte, Lumi. Algo debaixo das Nascentes do Degelo ainda está quente.",
   "zh_CN": "Lumi，地平线上有蒸汽。融雪泉下面还有东西是暖的。"
+ },
+ "Steer along the cork floats. The bow clears the sea. Right the sunken bells you pass.": {
+  "de": "Steuere an den Korkschwimmern entlang. Der Bug räumt das Meer frei. Richte unterwegs die gesunkenen Glocken auf.",
+  "es": "Sigue los flotadores de corcho. La proa limpia el mar. Endereza las campanas hundidas que encuentres.",
+  "fr": "Suis les flotteurs de liège. La proue nettoie la mer. Redresse les cloches coulées sur ton passage.",
+  "ja": "コルクの浮きに沿って進もう。船首が海をきれいにしてくれるよ。途中の沈んだ鐘を起こそう。",
+  "pt_BR": "Siga as boias de cortiça. A proa limpa o mar. Endireite os sinos afundados do caminho.",
+  "zh_CN": "沿着软木浮标航行。船头会清理海面。把路上沉下去的钟扶起来。"
  },
  "Stop the rolling stands: %d / %d": {
   "de": "Halte die Walzgerüste an: %d / %d",
@@ -5967,6 +6399,14 @@
   "pt_BR": "O rádio do porto",
   "zh_CN": "港口电台"
  },
+ "The harbour radio can stop calling now. Someone came.": {
+  "de": "Der Hafenfunk muss jetzt nicht mehr rufen. Es ist jemand gekommen.",
+  "es": "La radio del puerto ya puede dejar de llamar. Alguien vino.",
+  "fr": "La radio du port peut arrêter d'appeler. Quelqu'un est venu.",
+  "ja": "港の無線は、もう呼びかけなくていいんだ。ちゃんと、来てくれたから。",
+  "pt_BR": "O rádio do porto já pode parar de chamar. Alguém veio.",
+  "zh_CN": "港口的无线电不用再呼叫了。已经有人来了。"
+ },
  "The harbour radio has its answer. Tidewell's story is complete.": {
   "de": "Der Hafenfunk hat seine Antwort. Tidewells Geschichte ist zu Ende erzählt.",
   "es": "La radio del puerto ya tiene respuesta. La historia de Tidewell está completa.",
@@ -5998,6 +6438,14 @@
   "ja": "氷の道は掘削装置から工場まで続いていた。途中に停留所があるよ。",
   "pt_BR": "A estrada de gelo ia das sondas até a usina. Há uma parada no meio do caminho.",
   "zh_CN": "冰路从钻机一直通到工厂。半路上有一处驿站。"
+ },
+ "The islands are awake. They only need somebody to sail between them.": {
+  "de": "Die Inseln sind wach. Jetzt muss nur noch jemand zwischen ihnen fahren.",
+  "es": "Las islas están despiertas. Solo falta alguien que navegue entre ellas.",
+  "fr": "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles.",
+  "ja": "島は目を覚ました。あとは、そのあいだを船で行き来する誰かがいればいい。",
+  "pt_BR": "As ilhas estão despertas. Só falta alguém que navegue entre elas.",
+  "zh_CN": "岛屿都醒了。现在只缺一个在它们之间航行的人。"
  },
  "The kelp lines are planted. The fish will find them.": {
   "de": "Die Tangreihen sind gepflanzt. Die Fische werden sie finden.",
@@ -6054,6 +6502,22 @@
   "ja": "最後の地面だ。片付けば泉があふれ出し、採掘場を流れていく。",
   "pt_BR": "O último pedaço de chão. Depois a nascente rompe e corre por toda a mina.",
   "zh_CN": "最后一片地面了。清完之后，泉水会冲出来，流过整个矿坑。"
+ },
+ "The last letter": {
+  "de": "Der letzte Brief",
+  "es": "La última carta",
+  "fr": "La dernière lettre",
+  "ja": "最後の手紙",
+  "pt_BR": "A última carta",
+  "zh_CN": "最后一封信"
+ },
+ "The last mail": {
+  "de": "Die letzte Post",
+  "es": "El último correo",
+  "fr": "Le dernier courrier",
+  "ja": "最後の郵便",
+  "pt_BR": "A última correspondência",
+  "zh_CN": "最后一趟邮件"
  },
  "The last of Edwin's things is at Furnace Row.": {
   "de": "Das letzte Stück von Edwin liegt in der Ofengasse.",
@@ -6191,6 +6655,14 @@
   "pt_BR": "A estrada mais longa de Ochre. Começa no depósito.",
   "zh_CN": "Ochre 上最长的路。从仓库开始。"
  },
+ "The longest stretch. Right the bells and pick up the lost sacks.": {
+  "de": "Die längste Strecke. Richte die Glocken auf und sammle die verlorenen Säcke ein.",
+  "es": "El tramo más largo. Endereza las campanas y recoge las sacas perdidas.",
+  "fr": "Le plus long trajet. Redresse les cloches et récupère les sacs perdus.",
+  "ja": "いちばん長い道のり。鐘を起こして、なくなった郵便袋を拾おう。",
+  "pt_BR": "O trecho mais longo. Endireite os sinos e recolha os sacos perdidos.",
+  "zh_CN": "最长的一段路。扶起钟，捡回丢失的邮袋。"
+ },
  "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.": {
   "de": "Der lose Müll ist weg. Was noch da ist, liegt tiefer, deshalb braucht jetzt jeder Roboter länger. Jeder neue Roboter hilft trotzdem.",
   "es": "La basura suelta ya no está. La que queda está más hondo, así que ahora todos los robots tardan más. Cada robot nuevo sigue ayudando.",
@@ -6198,6 +6670,22 @@
   "ja": "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。",
   "pt_BR": "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda.",
   "zh_CN": "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
+ },
+ "The mail boat": {
+  "de": "Das Postboot",
+  "es": "El barco correo",
+  "fr": "Le bateau postal",
+  "ja": "郵便船",
+  "pt_BR": "O barco do correio",
+  "zh_CN": "邮船"
+ },
+ "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi.": {
+  "de": "Die Post ist verteilt und die Glocken läuten. Der Hafenfunk fragt immer noch, ob jemand da ist. Geh und sag es ihm, Lumi.",
+  "es": "El correo está repartido y las campanas suenan. La radio del puerto sigue preguntando si hay alguien. Ve y díselo, Lumi.",
+  "fr": "Le courrier est distribué et les cloches sonnent. La radio du port demande encore s'il y a quelqu'un. Va le lui dire, Lumi.",
+  "ja": "郵便は届いたし、鐘も鳴ってる。港の無線は、まだ「誰かいますか」と聞いているよ。教えてあげて、Lumi。",
+  "pt_BR": "A correspondência foi entregue e os sinos estão tocando. O rádio do porto ainda pergunta se tem alguém aí. Vá contar a ele, Lumi.",
+  "zh_CN": "信都送到了，钟声也响起来了。港口的无线电还在问有没有人。去告诉它吧，Lumi。"
  },
  "The mangroves are alive, and North Quay is awake.": {
   "de": "Die Mangroven leben, und der Nordkai ist wach.",
@@ -6294,6 +6782,14 @@
   "ja": "次の土手は、鉱さいのかたまりだ。Scrap Cutterを増やして行こう、Lumi。",
   "pt_BR": "O próximo barranco é escória maciça. Traga mais Scrap Cutter, Lumi.",
   "zh_CN": "下一面坡全是实心矿渣。多带几台 Scrap Cutter 来，Lumi。"
+ },
+ "The next letter has Pim's name on it. The writing is very large and very neat.": {
+  "de": "Auf dem nächsten Brief steht Pims Name. Die Schrift ist sehr groß und sehr ordentlich.",
+  "es": "La próxima carta lleva el nombre de Pim. La letra es muy grande y muy cuidada.",
+  "fr": "La prochaine lettre porte le nom de Pim. L'écriture est très grande et très soignée.",
+  "ja": "次の手紙にはPimの名前が書いてある。とても大きくて、とてもていねいな字だよ。",
+  "pt_BR": "A próxima carta tem o nome do Pim. A letra é bem grande e bem caprichada.",
+  "zh_CN": "下一封信上写着 Pim 的名字。字写得很大，也很工整。"
  },
  "The ninth drill rig. Its sledges still hold ice for fuel.": {
   "de": "Die neunte Bohranlage. Auf den Schlitten liegt noch Eis für Treibstoff.",
@@ -6759,6 +7255,14 @@
   "pt_BR": "O coração quente",
   "zh_CN": "温暖的内核"
  },
+ "The water is clear down to the sand. I can see the old boat lanes from up here.": {
+  "de": "Das Wasser ist klar bis auf den Sand. Von hier oben sehe ich die alten Fahrrinnen.",
+  "es": "El agua está clara hasta la arena. Desde aquí arriba veo las antiguas rutas de los barcos.",
+  "fr": "L'eau est claire jusqu'au sable. D'ici, je vois les anciennes routes des bateaux.",
+  "ja": "水が砂の底まで透きとおってる。ここからは、昔の船の通り道が見えるよ。",
+  "pt_BR": "A água está clara até a areia. Daqui de cima dá para ver as antigas rotas dos barcos.",
+  "zh_CN": "海水清得能看见沙底。从我这上面，能看到以前的航道。"
+ },
  "The water is running again. Cinder Gate can grow.": {
   "de": "Das Wasser fließt wieder. Das Schlackentor kann wachsen.",
   "es": "El agua vuelve a correr. La Puerta de Ceniza puede crecer.",
@@ -6919,6 +7423,14 @@
   "pt_BR": "Serraram um canal no gelo do lago para uma balsa. Depois ele congelou de novo.",
   "zh_CN": "他们为渡船在湖冰上锯出一条水道。后来它又冻上了。"
  },
+ "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail.": {
+  "de": "Sie haben die Sitze ausgebaut. So sind also alle weggekommen. Weiter zum Kahn. Die Nachtschicht wartet noch auf Post.",
+  "es": "Quitaron los asientos. Así que así fue como se marcharon todos. Vamos a la barcaza. Al turno de noche le debemos una carta.",
+  "fr": "Ils ont enlevé les sièges. C'est donc comme ça que tout le monde a pu partir. En route pour la péniche. L'équipe de nuit attend son courrier.",
+  "ja": "座席を外したのか。それで、みんな乗れたんだね。次は運搬船だ。夜勤の人たちに、郵便を届けないと。",
+  "pt_BR": "Eles tiraram os assentos. Então foi assim que todos conseguiram ir. Vamos para a barcaça. O turno da noite tem correspondência a receber.",
+  "zh_CN": "他们把座位拆了。原来大家就是这样离开的。去驳船吧，夜班的人还等着信呢。"
+ },
  "Thin steel strip still hangs from the looping tower.": {
   "de": "Dünnes Stahlband hängt noch am Schlingenturm.",
   "es": "Aún cuelga fleje de acero fino de la torre de bucles.",
@@ -6966,6 +7478,14 @@
   "ja": "この工場はリボンのように薄い鋼を作っていた。ここのコイルはいいベールになる。",
   "pt_BR": "Esta laminadora fazia aço fino como fita. As bobinas dão bons fardos.",
   "zh_CN": "这座工厂把钢轧得像丝带一样薄。这里的钢卷能压出好捆包。"
+ },
+ "This one has no island on it. It says: to whoever hears the big bell. That is a long way out.": {
+  "de": "Auf dem hier steht keine Insel. Da steht: An alle, die die große Glocke hören. Das ist weit draußen.",
+  "es": "En esta no pone ninguna isla. Dice: para quien oiga la gran campana. Eso está muy lejos, mar adentro.",
+  "fr": "Celle-ci ne porte aucun nom d'île. Il est écrit : à qui entendra la grande cloche. C'est loin au large.",
+  "ja": "これには島の名前がない。「大きな鐘を聞いた人へ」って書いてある。ずいぶん沖のほうだよ。",
+  "pt_BR": "Esta não tem nome de ilha. Diz: para quem ouvir o sino grande. Fica bem longe, em alto-mar.",
+  "zh_CN": "这封没写岛名。上面写着：致听见大钟的人。那可是在很远的海上。"
  },
  "This radio only plays the harbour's old call. A tower would let WREN through.": {
   "de": "Dieses Radio spielt nur den alten Ruf des Hafens. Mit einem Funkturm käme WREN durch.",
@@ -7031,6 +7551,14 @@
   "pt_BR": "Três quartos. O que falta está mais fundo do que estas ferramentas alcançam.",
   "zh_CN": "四分之三了。剩下的埋得太深，现在的工具够不着。"
  },
+ "Tidewell is clean. The tide comes in clear and the reef is lit.": {
+  "de": "Tidewell ist sauber. Die Flut kommt klar herein und das Riff leuchtet.",
+  "es": "Tidewell está limpio. La marea entra clara y el arrecife brilla.",
+  "fr": "Tidewell est propre. La marée monte, limpide, et le récif s'illumine.",
+  "ja": "Tidewellはきれいになった。澄んだ潮が満ちて、サンゴ礁が光っている。",
+  "pt_BR": "Tidewell está limpo. A maré chega clara e o recife está iluminado.",
+  "zh_CN": "Tidewell 干净了。清澈的潮水涌来，珊瑚礁亮了起来。"
+ },
  "Tidewell to 100%": {
   "de": "Tidewell zu 100 %",
   "es": "Tidewell al 100%",
@@ -7071,6 +7599,14 @@
   "pt_BR": "Tidewell até 9%",
   "zh_CN": "Tidewell 到 9%"
  },
+ "To Coral Reach": {
+  "de": "An die Korallenbucht",
+  "es": "Para Canal de Coral",
+  "fr": "Pour la Passe du Corail",
+  "ja": "サンゴの瀬へ",
+  "pt_BR": "Para o Canal dos Corais",
+  "zh_CN": "致珊瑚水道"
+ },
  "To Mirror Field": {
   "de": "Zum Spiegelfeld",
   "es": "Al Campo de Espejos",
@@ -7078,6 +7614,22 @@
   "ja": "鏡の原へ",
   "pt_BR": "Para o Campo de Espelhos",
   "zh_CN": "前往镜场"
+ },
+ "To North Quay": {
+  "de": "An den Nordkai",
+  "es": "Para Muelle Norte",
+  "fr": "Pour le Quai Nord",
+  "ja": "北の岸壁へ",
+  "pt_BR": "Para o Cais Norte",
+  "zh_CN": "致北码头"
+ },
+ "To Pim's Hill": {
+  "de": "An Pims Hügel",
+  "es": "Para Colina de Pim",
+  "fr": "Pour la Colline de Pim",
+  "ja": "Pimの丘へ",
+  "pt_BR": "Para a Colina de Pim",
+  "zh_CN": "致 Pim 的小山"
  },
  "To Spring Terraces": {
   "de": "Zu den Quellterrassen",
@@ -7103,6 +7655,38 @@
   "pt_BR": "Para a Parada de Caminhões OH-7",
   "zh_CN": "前往卡车驿站 OH-7"
  },
+ "To the Old Ferry Dock": {
+  "de": "An den Alten Fähranleger",
+  "es": "Para el Viejo Embarcadero",
+  "fr": "Pour l'Ancien Embarcadère",
+  "ja": "古い渡し場へ",
+  "pt_BR": "Para o Antigo Cais da Balsa",
+  "zh_CN": "致旧渡口"
+ },
+ "To the Ore Barge": {
+  "de": "An den Erzkahn",
+  "es": "Para la Barcaza de Mineral",
+  "fr": "Pour la Péniche de Minerai",
+  "ja": "鉱石運搬船へ",
+  "pt_BR": "Para a Barcaça de Minério",
+  "zh_CN": "致矿石驳船"
+ },
+ "To the next captain": {
+  "de": "An den nächsten Kapitän",
+  "es": "Para el próximo capitán",
+  "fr": "Au prochain capitaine",
+  "ja": "次の船長へ",
+  "pt_BR": "Para o próximo capitão",
+  "zh_CN": "致下一任船长"
+ },
+ "To the night shift,\n\nyou still owe the post office eleven stamps and one teapot. I have decided to forget the stamps.\n\nThank you for the light you left on for me every foggy night. You said it was for the loading. It never was.\n\nOlga, mail boat": {
+  "de": "An die Nachtschicht,\n\nihr schuldet der Post noch elf Briefmarken und eine Teekanne. Ich habe beschlossen, die Briefmarken zu vergessen.\n\nDanke für das Licht, das ihr in jeder Nebelnacht für mich angelassen habt. Ihr habt gesagt, es sei fürs Verladen. Das war es nie.\n\nOlga, Postboot",
+  "es": "Al turno de noche:\n\nTodavía le debéis a la oficina de correos once sellos y una tetera. He decidido olvidarme de los sellos.\n\nGracias por la luz que me dejabais encendida cada noche de niebla. Decíais que era para la carga. Nunca lo fue.\n\nOlga, barco correo",
+  "fr": "À l'équipe de nuit,\n\nvous devez encore onze timbres et une théière à la poste. J'ai décidé d'oublier les timbres.\n\nMerci pour la lumière que vous laissiez allumée pour moi les nuits de brouillard. Vous disiez que c'était pour le chargement. Ça ne l'a jamais été.\n\nOlga, bateau postal",
+  "ja": "夜勤のみなさんへ\n\n郵便局はあなたたちに、切手11枚とティーポット1つの貸しがあります。切手のほうは忘れることにしました。\n\n霧の夜にはいつも、私のために灯りをつけておいてくれてありがとう。積み込みのためだと言っていましたね。本当は、一度もそうじゃなかった。\n\n郵便船 オルガ",
+  "pt_BR": "Ao turno da noite,\n\nvocês ainda devem ao correio onze selos e um bule de chá. Resolvi esquecer os selos.\n\nObrigada pela luz que deixavam acesa para mim em toda noite de neblina. Vocês diziam que era para o carregamento. Nunca foi.\n\nOlga, barco do correio",
+  "zh_CN": "致夜班的各位：\n\n你们还欠邮局十一张邮票和一把茶壶。邮票我决定就算了。\n\n谢谢你们在每个大雾的夜里为我留着灯。你们说是为了装货。其实从来都不是。\n\n邮船 奥尔加"
+ },
  "To whoever finds this,\n\nGrandad says the sea was green when he was small. I thought he made it up. But he never makes things up.": {
   "de": "An alle, die das hier finden:\n\nOpa sagt, das Meer war grün, als er klein war. Ich dachte, das hat er sich ausgedacht. Aber er denkt sich nie etwas aus.",
   "es": "Para quien encuentre esto:\n\nEl abuelo dice que el mar era verde cuando él era pequeño. Creí que se lo inventaba. Pero él nunca se inventa nada.",
@@ -7110,6 +7694,14 @@
   "ja": "これを見つけた人へ\n\nおじいちゃんが小さいころ、海は緑色だったんだって。作り話だと思った。でも、おじいちゃんは作り話なんてしない。",
   "pt_BR": "Para quem encontrar isto,\n\nO vovô diz que o mar era verde quando ele era pequeno. Achei que era invenção. Mas ele nunca inventa nada.",
   "zh_CN": "致捡到这封信的人：\n\n爷爷说他小时候海是绿色的。我还以为是他编的。可是爷爷从来不编故事。"
+ },
+ "To whoever hears the big bell": {
+  "de": "An alle, die die große Glocke hören",
+  "es": "Para quien oiga la gran campana",
+  "fr": "À qui entendra la grande cloche",
+  "ja": "大きな鐘を聞いた人へ",
+  "pt_BR": "Para quem ouvir o sino grande",
+  "zh_CN": "致听见大钟的人"
  },
  "Tower to Mk III": {
   "de": "Funkturm auf Mk III",

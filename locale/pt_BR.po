@@ -525,7 +525,7 @@ msgstr "E   Telescópio: observar o sistema"
 msgid "Requires base level %d."
 msgstr "Requer base nível %d."
 
-#: core/currencies.gd:340 robots/fabricator/bot_fabricator.gd:1142
+#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1142
 msgid "You still need %s."
 msgstr "Você ainda precisa de %s."
 
@@ -4264,27 +4264,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:677
+#: systems/remote_progress.gd:694
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:696
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:702 systems/remote_progress.gd:708
+#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:704
+#: systems/remote_progress.gd:721
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:727
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:712
+#: systems/remote_progress.gd:729
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
@@ -19889,6 +19889,30 @@ msgstr "Tidewell. Você guardou uma semente em segurança por 300 anos, Lumi. Ou
 #: data/story_arc.json:planets.tidewell.leave
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "O mangue tem folhas novas. Achei algo nos registros. Os mineradores venderam o calor de Rime."
+
+#: data/story_arc.json:planets.tidewell.letter
+msgid "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+msgstr "O avô do Pim dizia que o mar voltaria se alguém desse um motivo a ele. Ele tinha razão."
+
+#: data/story_arc.json:planets.tidewell.three_quarters
+msgid "The water is clear down to the sand. I can see the old boat lanes from up here."
+msgstr "A água está clara até a areia. Daqui de cima dá para ver as antigas rotas dos barcos."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgstr "Lá vem a maré, Lumi. Só com água, mais nada."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Look at the reef. Every light down there is something alive."
+msgstr "Olhe o recife. Cada luz lá embaixo é algo vivo."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "The harbour radio can stop calling now. Someone came."
+msgstr "O rádio do porto já pode parar de chamar. Alguém veio."
+
+#: data/story_arc.json:planets.tidewell.finish_toast
+msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
+msgstr "Tidewell está limpo. A maré chega clara e o recife está iluminado."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
 msgid "Wake the Quay Pump to push clean water through the mangroves."
