@@ -51,7 +51,7 @@ func _covered() -> bool:
 		return true
 	if not _bot.target or not _bot.is_visible_in_tree() or _bot.broken or _bot.wake < 1.0 or _director._moment:
 		return true
-	if (_director.panel and _director.panel.is_open) or (_director.scan and _director.scan.active()):
+	if (_director.panel and _director.panel.is_open) or (_director.scan and _director.scan.holds_guide()):
 		return true
 	var hud := _world.get("hud") as CanvasLayer
 	# The arrival title holds the objective longer than one whole gesture.

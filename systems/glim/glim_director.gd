@@ -429,6 +429,7 @@ func do_scan(manual: bool = true) -> int:
 		elif ob:
 			metal = ob.parts_metal()
 	var n: int = scan.pulse(patch.global_position, hexes, metal)
+	scan.asked = manual
 	bot.scanning = 1.0
 	_cooldown = Glim.value("scan", "cooldown", 8.0)
 	Audio.play("whoosh", 1.9, -14.0 if manual else -20.0)
@@ -445,7 +446,7 @@ func do_scan(manual: bool = true) -> int:
 
 
 func _guide_tick(delta: float) -> void:
-	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.active()):
+	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.holds_guide()):
 		return
 	var line := guide.tick(delta, world)
 	if line != "":
