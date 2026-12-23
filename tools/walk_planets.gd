@@ -386,7 +386,7 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 	_check(Homeward.drive() >= 5 and Homeward.stored_pct(0) >= Homeward.leave_pct(0), "the drive and Verdance's 15%% are kept")
 	var fl: Variant = w.get("fleet")
 	var n: int = (fl as Fleet).robot_total() if fl is Fleet else 0
-	_check(n >= crew_home, "the crew left on Verdance is still there (%d of %d)" % [n, crew_home])
+	_check(n == crew_home, "the crew left on Verdance is still there, none lost and none doubled (%d of %d)" % [n, crew_home])
 	_check(_save_on_disk(1), "Ochre's save is on disk")
 	for k: int in 20:
 		if _said("while we were away"):
@@ -404,7 +404,7 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 	_check(Homeward.current_planet() == 0 and Homeward.drive() >= 5 and Homeward.world_of(1) >= 0, "after Continue: Verdance, the drive, Ochre visited")
 	var n2: int = (so2.w.get("fleet") as Fleet).robot_total() if so2.w.get("fleet") is Fleet else 0
 	_check_return(so2)
-	_check(n2 >= crew_home, "after Continue the crew is there (%d)" % n2)
+	_check(n2 == crew_home, "after Continue the crew is the same (%d of %d)" % [n2, crew_home])
 
 
 # --- The whole system (--walk-planets-all) ----------------------------------------------------
