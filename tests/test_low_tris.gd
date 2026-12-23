@@ -1,7 +1,7 @@
 extends GutTest
 ## Fewer triangles on Low (docs/PERFORMANCE.md "Triangles on Low"): parked vehicles from a lighter
 ## model past 42 m, street furniture in
-## squares the camera can leave behind. Junk and trash heaps are left alone. Medium, High and Ultra keep what they had.
+## squares the camera can leave behind, far junk with fewer triangles. Medium, High and Ultra keep what they had.
 
 const Parked := preload("res://planet/street_vehicles.gd")
 
@@ -137,6 +137,35 @@ func test_street_furniture_squares_are_smaller_on_low_only() -> void:
 	assert_eq(street._builder(Vector2(10, 10)), street._builder(Vector2(40, 30)))
 
 
-func test_junk_and_piles_are_not_touched() -> void:
+func test_near_junk_is_not_touched() -> void:
 	assert_eq(JunkLod.FAR_TRIS, [80, 120, 180, 240] as Array[int])
 	assert_eq(JunkLod.NEAR_RADIUS, [26.0, 32.0, 32.0, 44.0] as Array[float])
+	assert_eq(JunkLod.FAR_OFF_M.slice(1), [0.0, 0.0, 0.0] as Array[float], "Medium, High and Ultra keep their far shapes")
+
+
+## Junk past 26 m was 680,000 of the 2.5 million triangles of a frame in the start yard on Low.
+func test_far_junk_is_lighter_on_low_and_keeps_its_size() -> void:
+	var looks: PackedStringArray = ["trashbag#2", "trashbag#3", "trashbag#4", "can_rusted#1", "dirty_football#0", "bleach_bottle#1"]
+	for look: String in looks:
+		Settings.quality = Settings.Quality.LOW
+		var low: Mesh = JunkLooks.look_mesh(look, 1)
+		var near: AABB = JunkLooks.look_mesh(look, 0).get_aabb()
+		assert_between(_tris(low), JunkLod.LEAST_TRIS, 44, look)
+		assert_not_null(low.surface_get_material(0), look)
+		assert_lt(low.get_aabb().size.distance_to(near.size), maxf(near.size.length() * 0.25, 0.05), "%s is as big as close up" % look)
+		Settings.quality = Settings.Quality.MEDIUM
+		assert_gt(_tris(JunkLooks.look_mesh(look, 1)), _tris(low), "%s keeps more on Medium" % look)
+	assert_same(JunkLod.far_for("trashbag", 1), JunkLod.far_mesh("trashbag", 120))
+
+
+func test_a_lighter_mesh_stays_within_what_was_asked() -> void:
+	var ball := SphereMesh.new()
+	var full := ArrayMesh.new()
+	full.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ball.get_mesh_arrays())
+	assert_same(JunkLod.lighter(full, 0.0), full, "nothing asked, nothing done")
+	var light: Mesh = JunkLod.lighter(full, 0.12)
+	assert_lt(_tris(light), _tris(full))
+	for v: Vector3 in light.get_faces():
+		assert_almost_eq(v.length(), 0.5, 0.01)
+		if v.length() < 0.49:
+			return
