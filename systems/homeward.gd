@@ -179,6 +179,18 @@ static func sanitize(d: Variant) -> Dictionary:
 		var source: int = planet_index(pid)
 		if source >= 0 and planet_open(source):
 			_grant_tools(pid, float(out["pct"][pid]), out["techs"], legacy)
+	# A planet's way onward can wait for its story as well (leave_story_told). A save from before
+	# that rule in which the planet was clean enough keeps its way open. "ways": the planets asked.
+	out["ways"] = []
+	for x: Variant in src.get("ways", []):
+		(out["ways"] as Array).append(str(x))
+	for k: int in range(1, planets().size()):
+		var id := str(planet_def(k).get("id", ""))
+		if str(leave_def(k).get("story", "")) == "" or id in (out["ways"] as Array):
+			continue
+		(out["ways"] as Array).append(id)
+		if float((out["pct"] as Dictionary).get(id, 0.0)) >= leave_pct(k) - SHARE_EPS and not leave_story_beat(k) in (out["beats"] as Array):
+			(out["beats"] as Array).append(leave_story_beat(k))
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))

@@ -67,6 +67,19 @@ func test_last_cell_counts_for_discovery_chart_and_departure_across_saves() -> v
 	assert_true(Homeward.discovered(1))
 
 
+func test_a_way_that_was_open_before_the_story_rule_stays_open() -> void:
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.15}, "drive": 5, "whole_cells": true}})
+	assert_true(Homeward.leave_ready(1), "charted under the old rule, not flown to yet")
+	assert_eq(SystemMap.launch_blocker(null, 2), "")
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.14}, "drive": 5, "whole_cells": true}})
+	Homeward.state()["pct"]["ochre"] = 0.2
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_false(Homeward.leave_ready(1), "the rule was there first: a reload does not go round it")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_true(Homeward.leave_ready(1), "and the story point is kept")
+
+
 func test_legacy_chart_without_visit_and_earned_tool_survive_once() -> void:
 	CradleMode.profile = CradleMode.from_dict({"homeward": {"drive": 5, "pct": {"verdance": 1313.0 / 8757.0, "ochre": 0.24995}}})
 	assert_eq(Homeward.world_of(1), -1)
