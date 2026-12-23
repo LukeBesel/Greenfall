@@ -14,7 +14,7 @@
  		_do_clean(p)
  	_watch_stuck(p, delta)
  
-@@ -552,18 +557,43 @@
+@@ -552,23 +557,58 @@
  ## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
  ## first, when the card asks or at a far base (the bot does not fly back for a CD).
  func _do_find(p: Patch) -> bool:
@@ -52,14 +52,30 @@
 +					return true
 +				# There: clear it before anything else. A trip to the bench 270 m off after every bale
 +				# never got it done. Bales stay where they are pressed.
-+				if key == asked and at_h.distance_to(p.global_position) <= 30.0 and float(_find_clean.get(h, 0.0)) < 420.0:
++				if key == asked and at_h.distance_to(p.global_position) <= 30.0 and float(_find_clean.get(h, 0.0)) < 900.0:
 +					_find_clean[h] = float(_find_clean.get(h, 0.0)) + _dt
 +					_find_hold = true
 +					return world.field.hex_pieces[h].is_empty()  # set down a moment ago: its trash is still loading
  			continue
  		if key != asked and p.global_position.distance_to(spot) > 40.0:
  			continue
-@@ -576,7 +606,30 @@
+-		_find_t[spot] = float(_find_t.get(spot, 0.0)) + _dt  # out of reach: a person would give up on it
+ 		_set_task("find")
++		if key == asked and p.global_position.distance_to(spot) > 12.0:
++			# [rime] It shows and the card waits for it: walk back for it, and past the yard's walls.
++			_find_walk[h] = float(_find_walk.get(h, 0.0)) + _dt
++			if float(_find_walk[h]) > 60.0 and p.has_method("place_on_sphere"):
++				_find_walk[h] = 0.0
++				print("[bot-find] %.1f min  could not walk back to %s, %.0f m off: set down beside it" % [_now() / 60.0, key, p.global_position.distance_to(spot)])
++				p.place_on_sphere((spot as Vector3) + (spot as Vector3).normalized() * 0.5, p.forward())
++				return true
++			_go(p, spot, 1.2)
++			return true
++		_find_t[spot] = float(_find_t.get(spot, 0.0)) + _dt  # out of reach: a person would give up on it
+ 		if _go(p, spot, 1.2) < 2.2 and _cooldown <= 0.0:
+ 			_interact = true
+ 			_cooldown = 1.0
+@@ -576,7 +616,30 @@
  	return false
  
  
@@ -90,7 +106,7 @@
  
  
  func _do_shard(p: Patch) -> bool:
-@@ -646,6 +699,19 @@
+@@ -646,6 +709,19 @@
  		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
  		return false
  	var full: bool = p.carried.size() >= p.carry_cap()
@@ -110,7 +126,7 @@
  	if _haulers() > 0:
  		# Haul Bugs take bales; set the stack down and get back to work.
  		_drop_all(p)
-@@ -746,6 +812,17 @@
+@@ -746,6 +822,17 @@
  const PACE_GARDEN_CHAIN: Array[String] = ["soil_survey", "hardy_weeds", "wild_mint", "pollinator_survey"]
  
  
@@ -128,7 +144,7 @@
  func _drop_all(p: Patch) -> void:
  	var guard: int = 0
  	while not p.carried.is_empty() and guard < 12:
-@@ -756,7 +833,7 @@
+@@ -756,7 +843,7 @@
  func _do_pickup(p: Patch) -> bool:
  	if _at_far():
  		return false  # [v6pace] at a far station: nothing to take home to
@@ -137,7 +153,7 @@
  		return false
  	var loose: JunkCube = _nearest_loose(p)
  	if loose == null:
-@@ -1617,6 +1694,19 @@
+@@ -1617,6 +1704,19 @@
  	var ob_m: Objectives = world.get("objectives") as Objectives
  	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
  		GameState.flags["map_seen"] = true
