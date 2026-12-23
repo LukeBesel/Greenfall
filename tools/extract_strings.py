@@ -47,7 +47,7 @@ JSON_RULES: dict[str, dict] = {
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
-                                "gave_text", "full", "why", "answer", "answer_toast"}, "maps": {"juno"}},  # maps: {id: line}
+                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
@@ -60,6 +60,7 @@ JSON_RULES: dict[str, dict] = {
     # names, descriptions, landmarks and recovery lines shown in the game.
     "fabricator.json": {"pools": {"name", "desc"}},
     "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages"}, "skip_fields": {"sites"}},
+    "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).

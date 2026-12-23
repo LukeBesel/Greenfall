@@ -111,8 +111,8 @@ func _run() -> void:
 	add_child(_cine)
 	_cine.begin()
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence
-		var cap := IntroCapture.new()
-		cap.intro = self
+		var cap: Node = DevHooks.tool("intro_capture").new()
+		cap.set("intro", self)
 		add_child(cap)
 	var first_fade: float = float(_cfg.get("lead_in", 0.6))
 	_cine.fade_to(1.0, first_fade)

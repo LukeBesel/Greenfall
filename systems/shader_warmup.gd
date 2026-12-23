@@ -98,7 +98,6 @@ func start(scene: Node) -> void:
 ## the loading screen goes on.
 func _wait_for_pipelines() -> void:
 	_waiting = true
-	PhysicsServer3D.set_active(false)  # its step uses the same workers: the frame would wait for them all
 	_ask = SubViewport.new()
 	_ask.size = Vector2i(64, 64)
 	_ask.world_3d = _held.find_world_3d()
@@ -128,8 +127,6 @@ func _wait_for_pipelines() -> void:
 
 
 func _release() -> void:
-	if _waiting:
-		PhysicsServer3D.set_active(not get_tree().paused)
 	if is_instance_valid(_ask):
 		_ask.queue_free()
 	_ask = null

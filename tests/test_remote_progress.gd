@@ -807,3 +807,46 @@ func test_unfinished_landing_retries_only_before_destination_checkpoint() -> voi
 	RemoteProgress.add_away(w, 180.0)
 	var next := RemoteProgress.landing_claim(w, 1)
 	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0, "upto": 180.0})  # [o169] the claim records how far it pays
+
+
+## A crew left at 15% must not clean on at full speed far past 30%, where it is slower with Lumi there.
+func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
+	var before := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	var fleet: Array = []
+	for i: int in 12:
+		fleet.append({"type": "scoopie", "tier": 2, "role": "clean"})
+	var snap := {"planet_id": "ochre", "globe": true, "pct_ok": 1500, "pct_n": 10000, "robots": fleet,
+		"hubs": [{"cell": 5, "robots": fleet, "land_units": 8500.0 * SphereWork.UNITS_PER_CELL, "water_units": 0.0,
+			"dirty": 8500, "dirty_units": 8500.0 * SphereWork.UNITS_PER_CELL, "steps": [], "runs": []}]}
+	Homeward.state()["pct"]["ochre"] = 0.15
+	assert_almost_eq(RemoteProgress.eased_seconds(snap, 200.0), 200.0, 0.01, "a short trip is as before")
+	var last := 0.0
+	for t: float in [600.0, 3600.0, 3601.0, 7200.0, 30000.0, RemoteProgress.CAP_S]:
+		var e := RemoteProgress.eased_seconds(snap, t)
+		assert_gt(e, last, "more time never gives less")
+		assert_lte(e, t)
+		assert_gte(e, t * SphereCrew.late_pace_at("ochre", 1.0) - 0.01)
+		last = e
+	assert_lt(last, RemoteProgress.CAP_S * 0.9)
+	Homeward.state()["pct"]["ochre"] = 0.6
+	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "the robots' own rate already holds the pace")
+	Homeward.state()["pct"]["verdance"] = 0.2
+	snap["planet_id"] = "verdance"
+	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "Verdance never slows")
+	CradleMode.profile = before
+
+
+## Three hours away paid 566 million Salt on Tidewell when Lumi owned 8.7 million.
+func test_a_long_trip_pays_for_the_next_bases_not_for_the_whole_planet() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var built := [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+		var next := float(Hub.far_cost(6, Homeward.planet_index(pid))["cubes"])
+		assert_almost_eq(RemoteProgress.away_pay(next, 0.0, pid, built), next, 1.0, pid + ": a trip pays in full towards the next base")
+		var long_trip := RemoteProgress.away_pay(next * 230.0, next * 3.5, pid, built)
+		assert_between(long_trip, next * 4.0, next * 20.0, pid)
+		var balance := next
+		for i: int in 50:
+			balance += RemoteProgress.away_pay(next * 0.4, balance, pid, built)
+		assert_almost_eq(balance / next, 1.0 + RemoteProgress.away_pay(next * 20.0, next, pid, built) / next, 0.01, pid + ": short trips add up")
+	assert_eq(RemoteProgress.away_pay(5e8, 1e7, "verdance", [1, 1, 1]), 5e8, "Verdance as before")

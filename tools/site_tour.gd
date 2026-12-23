@@ -7,6 +7,8 @@ extends SceneTree
 ##   --tour-sites=1,4     site indices (default all)
 ##   --tour-level=1       base level while photographed (1 broken, 2 repaired, 5 restored)
 ##   --tour-views=NAME:BACK:YAW:UP;...   camera BACK m from the landmark, turned YAW degrees from the pad's side, UP m high
+##                        A view that would stand in or behind a wall turns to the nearest free side. A NAME starting
+##                        with "eye" stands on the pad instead, BACK m off its middle, and looks out towards YAW
 ##   --tour-cars          instead: the street of the first site with the most parked cars, and what they cost to draw
 ##   --tour-settle=S      wall seconds before each frame (default 4)
 ## No game class names in this file: a -s script compiles before the autoloads exist.
@@ -79,6 +81,8 @@ func _run() -> void:
 		var t0: int = Time.get_ticks_msec()
 		while (sm.prefab(i) == null or not sm.prefab(i).is_built or hp.landmark(i).is_empty()) and Time.get_ticks_msec() - t0 < 60000:
 			await process_frame
+		if id == ids[0]:  # the first town after the start is still putting up its walls
+			await _wall(25.0)
 		sm.set_level(i, int(_arg("tour-level", "1")))
 		var lmd: Dictionary = hp.landmark(i)
 		var lp: Vector3 = lmd["pos"] if not lmd.is_empty() else pad
@@ -102,9 +106,21 @@ func _run() -> void:
 		for vw: String in _arg("tour-views", "near:18:20:3;wide:52:-30:26;side:20:110:5").split(";", false):
 			var v: PackedStringArray = vw.split(":")
 			var back: float = float(v[1]) + (tall * 0.7 if v[0] != "wide" else 0.0)
-			var from: Vector3 = so.globe.terrain.ground((lp + away.rotated(up, deg_to_rad(float(v[2]))) * back).normalized())
-			eye.global_position = from + from.normalized() * float(v[3])
-			eye.look_at(lp + up * (tall * 0.42 if v[0] != "wide" else 2.0), up)
+			if v[0].begins_with("eye"):
+				var out_way: Vector3 = (-away).rotated(up, deg_to_rad(float(v[2])))
+				var stood: Vector3 = so.globe.terrain.ground((pad + out_way * float(v[1])).normalized())
+				eye.global_position = stood + stood.normalized() * float(v[3])
+				eye.look_at(eye.global_position + out_way * 20.0 + up * 1.5, up)
+			else:
+				var aim: Vector3 = lp + up * (tall * 0.42 if v[0] != "wide" else 2.0)
+				for turn: float in [0.0, 20.0, -20.0, 40.0, -40.0, 65.0, -65.0, 90.0, -90.0, 130.0, -130.0, 180.0]:
+					var from: Vector3 = so.globe.terrain.ground((lp + away.rotated(up, deg_to_rad(float(v[2]) + turn)) * back).normalized())
+					eye.global_position = from + from.normalized() * float(v[3])
+					if _free(eye, aim):
+						if turn != 0.0:
+							print("[tour] %d %s: turned %.0f degrees, a wall was in the way" % [i, v[0], turn])
+						break
+				eye.look_at(aim, up)
 			eye.current = true
 			await _wall(float(_arg("tour-settle", "4")))
 			for l: Node in root.find_children("*", "CanvasLayer", true, false):
@@ -118,6 +134,21 @@ func _run() -> void:
 	quit(0)
 	await _wall(3.0)
 	OS.kill(OS.get_process_id())
+
+
+## Nothing around the camera, and nothing close in front of it towards what it looks at.
+func _free(eye: Camera3D, aim: Vector3) -> bool:
+	var space: PhysicsDirectSpaceState3D = eye.get_world_3d().direct_space_state
+	var ball := SphereShape3D.new()
+	ball.radius = 1.0
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.transform.origin = eye.global_position
+	if not space.intersect_shape(q, 1).is_empty():
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(eye.global_position, eye.global_position.lerp(aim, 0.6))
+	ray.hit_back_faces = true
+	return space.intersect_ray(ray).is_empty()
 
 
 ## Looks along the row with the most parked cars, and prints the frame's triangles and draw calls

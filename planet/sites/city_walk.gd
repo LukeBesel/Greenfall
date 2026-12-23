@@ -295,13 +295,13 @@ static func _scoop_proof(so: SliceOrbit, p: SitePrefab, r: Dictionary) -> bool:
 			await tree.physics_frame
 		var d: float = Vector2((e[1] as Vector2) - cell).length()
 		var taken: bool = false
-		WalkHome._send("scoop", true)
+		DevHooks.tool("walk_home")._send("scoop", true)
 		for t: int in 40:
 			await tree.create_timer(0.1).timeout
 			if field.piece_alive[pid] == 0:
 				taken = true
 				break
-		WalkHome._send("scoop", false)
+		DevHooks.tool("walk_home")._send("scoop", false)
 		for f2: int in 4:
 			await tree.physics_frame
 		print("[walk] scoop proof: piece %d, %.2f m from where Lumi stands (walked cell %s), scoop key held: %s" % [pid, d, str(cell), "taken" if taken else "NOT taken (chest %.1f / %.1f)" % [lumi.compartment.fill, lumi.capacity()]])

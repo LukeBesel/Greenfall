@@ -1220,3 +1220,29 @@ func test_crew_after_boarding_cannot_open_departure() -> void:
 	show._process(0.01)
 	sm.before_footprints.emit()
 	assert_eq(Homeward.stored_pct(0), 0.0)
+
+
+## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
+func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	var show := _returning_director()
+	var wren := show.world.wren as Wren
+	GameState.flags["signal_tower"] = 0
+	show._late_word(1, 0.25)
+	assert_does_not_have(show._queue, "late", "WREN is silent until the tower stands")
+	GameState.flags["signal_tower"] = 1
+	show._late_word(1, 0.15)
+	assert_does_not_have(show._queue, "late")
+	show._late_word(0, 0.5)
+	assert_does_not_have(show._queue, "late", "Verdance's crews never slow")
+	show._late_word(1, 0.95)
+	assert_does_not_have(show._queue, "late", "too late to matter")
+	show._late_word(1, 0.25)
+	show._late_word(1, 0.26)
+	assert_eq(show._queue.count("late"), 1)
+	show._pump()
+	assert_true(Homeward.beat_done("ochre_late"))
+	assert_eq(wren.queued(), 1)
+	show._late_word(1, 0.4)
+	assert_does_not_have(show._queue, "late", "once per planet")

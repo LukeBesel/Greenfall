@@ -7,6 +7,7 @@ extends RefCounted
 ## the ordinary bot restore each planet. Flags:
 ##   --home-ff[=S]   fast-forward: a planet counts as restored S game seconds after landing
 ##                   (default 20) and drive costs are granted when short
+##   --stay          never leave a later planet by itself (tools/ochre_pace.sh: one planet to 100%)
 ## A step returns "" to let the ordinary campaign go on, or what it did (the caller then waits).
 
 static var _landed_t: float = -1.0
@@ -62,6 +63,8 @@ static func step(world: Node) -> String:
 		if not planet_done(i):
 			target = i
 			break
+	if DevHooks.has("stay") and k != 0:
+		return ""  # a pace run of one planet: play on here to 100% instead of travelling
 	if target == 0 and k != 0:
 		if ff:
 			_ff_rocket()
