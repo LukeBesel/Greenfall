@@ -441,9 +441,11 @@ func _process(delta: float) -> void:
 		step(_tick)
 		_tick = 0.0
 		_track()
-	_make_room()
-	if not _todo.is_empty():
-		_drain()
+	# One budget for both. No plants while buildings are still to be looked at: the next one may
+	# stand by the same cell, and its plants would be worked out twice.
+	var t0: int = Time.get_ticks_usec()
+	if _make_room(t0) and not _todo.is_empty():
+		_drain(t0)
 
 
 func _track() -> void:
@@ -505,9 +507,8 @@ func _give_back(ki: int, slots: PackedInt32Array, from: int) -> void:
 		free.append(slots[i])
 
 
-func _drain() -> void:
+func _drain(t0: int) -> void:
 	var ht: int = Hitch.t()
-	var t0: int = Time.get_ticks_usec()
 	for c: int in _todo.keys():
 		if not _write_block(c, t0 + BUDGET_US):
 			break  # stays in _todo; its search goes on next frame
@@ -586,12 +587,12 @@ func _buildings() -> YardKeepOut:
 
 
 ## Buildings that came after the plants round them (the land between the bases decided after a load,
-## a town built as Lumi comes near, the Museum): the cells there choose their spots again.
-func _make_room() -> void:
+## a town built as Lumi comes near, a hall Lumi builds): the cells there choose their spots again.
+## False while some are left to look at (the budget counts from t0).
+func _make_room(t0: int) -> bool:
 	var ko: YardKeepOut = _buildings()
 	if ko == null or _lumi_cell < 0:
-		return
-	var t0: int = Time.get_ticks_usec()
+		return true
 	var lumi: Vector3 = grid.centers[_lumi_cell] * terrain.R
 	var reach: float = (_far + 2) * hex_r * 2.0
 	while _added_seen < ko.added.size() and Time.get_ticks_usec() - t0 < BUDGET_US:
@@ -603,6 +604,7 @@ func _make_room() -> void:
 		for c: int in grid.cells_within(at, a.w + CROWN_M + hex_r):
 			if _cache.erase(c):
 				_todo[c] = true
+	return _added_seen >= ko.added.size()
 
 
 ## Whether a building takes the spot at `d`. Past a town's own lots nothing else keeps plants out of

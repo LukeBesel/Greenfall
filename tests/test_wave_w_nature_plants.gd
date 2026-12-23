@@ -228,6 +228,35 @@ func test_plants_make_room_for_a_house_that_comes_later() -> void:
 	assert_true(is_same(_green._cache[far], untouched), "cells away from the houses are not worked out again")
 
 
+## A cell done again while the next house beside it was still to be read had to be done once more, and
+## reading and planting each took their own share of the same frame.
+func test_no_cell_is_planted_while_houses_are_still_to_be_read() -> void:
+	_grow()
+	var at: Array[Transform3D] = _houses()
+	_build(at)
+	var many: PackedVector4Array = _ko.added
+	for k: int in 4000:  # far more than one frame reads
+		many.append(many[k % at.size()])
+	_ko.added = many
+	var waiting: Dictionary = {}
+	var frames: int = 0
+	var early: int = 0
+	for k: int in 20000:
+		_green._process(0.0)
+		if _green._added_seen >= _ko.added.size():
+			break
+		frames += 1
+		waiting.merge(_green._todo)
+		for c: int in waiting:
+			early += int(_green._cache.has(c))
+	assert_gt(frames, 0, "the houses take more than one frame")
+	assert_gt(waiting.size(), 6)
+	assert_eq(early, 0, "no cell beside them has its plants yet")
+	_grow()
+	assert_eq(_green._added_seen, _ko.added.size())
+	assert_eq(_in_the_way(at), [0, 0] as Array[int], "[inside a house, crown in a wall]")
+
+
 func test_no_grass_comes_through_the_floor_of_a_hall_lumi_built() -> void:
 	_grow()
 	var fr: Transform3D = _frame(_home, 0.4)
