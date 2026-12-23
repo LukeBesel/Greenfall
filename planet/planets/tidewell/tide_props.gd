@@ -691,7 +691,8 @@ static func raft(env: Node) -> void:
 		solid_box(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
 	# [tw-sea] The corner between the main deck, the crane's deck and the rocket berth is decked over: the
 	# slot of water there narrowed to nothing, and Lumi was shut in at its end on the way to the Bot Bay.
-	for g: Array in [[Vector3(9.75, 0, -8.5), 2.5, 3.0], [Vector3(10.5, 0, -5.55), 1.0, 2.9]]:
+	# So is the slot south of the gangway, where he got caught on his way across the ground.
+	for g: Array in [[Vector3(9.75, 0, -8.5), 2.5, 3.0], [Vector3(10.5, 0, -5.55), 1.0, 2.9], [Vector3(10.5, 0, -0.95), 1.0, 1.9]]:
 		var fc: Vector3 = g[0]
 		var fz: float = -float(g[2]) * 0.5 + 0.25
 		while fz < float(g[2]) * 0.5:

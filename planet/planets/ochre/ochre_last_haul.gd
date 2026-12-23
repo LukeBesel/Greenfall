@@ -60,12 +60,22 @@ func setup(p_line: OchreLampLine) -> void:
 	_state = GameState.flags.get(STATE, {})
 	for k: String in ["load_glass", "load_green", "garden"]:
 		_state[k] = str(_state.get(k, "")).rpad(PIECES, "0")
-	_state["done"] = _state.get("done", [])
+	# A save gives whole numbers back as 3.0, and a list that holds 3.0 does not have(3).
+	_state["done"] = (_state.get("done", []) as Array).map(func(i: Variant) -> int: return int(i))
+	_recount()
 	_state["off"] = float(_state.get("off", -1.0))
 	_plan()
 	_state["at"] = float(_state.get("at", 0.0))
 	if _path.is_empty():
 		_skip_roads()
+
+
+## A piece counts when it lands on his bed. A game closed while it flew had it loaded but not counted,
+## and with nothing left to load the card stood still for good.
+func _recount() -> void:
+	for k: String in LOADS:
+		if str(_state[k]).contains("1"):
+			GameState.stats["ochre_" + k] = maxi(int(GameState.stats.get("ochre_" + k, 0)), str(_state[k]).count("1"))
 
 
 ## Whether the story has come this far. Before it nothing of this is seen.
@@ -569,10 +579,12 @@ func _farewell() -> void:
 		sky.spin = sky.phase_for(OchreLampSwitch.DUSK, (_things["garden:0"] as Node3D).global_position)
 		sky.frozen = true
 	var sites: OrbitSites = OrbitSites.of(world)
-	var rocket: Node3D = sites.rocket_spot if sites != null else null
-	var parked: bool = rocket != null and rocket.visible
-	if parked:
-		rocket.visible = false  # it stands right before the garden
+	var ship: Node3D = sites.hop.parked() if sites != null else null
+	var unseen: Dictionary = {}  # mesh -> its layers: the parked rocket stands right before the garden
+	if ship != null:  # its "visible" is set again every half second (OrbitSites._sync_rocket)
+		for g: Node in ship.find_children("*", "GeometryInstance3D", true, false):
+			unseen[g] = (g as GeometryInstance3D).layers
+			(g as GeometryInstance3D).layers = 0
 	_frame_garden(film.cam)
 	await film.hold(0.6)
 	film.fade_to(0.0, 1.2)
@@ -586,8 +598,9 @@ func _farewell() -> void:
 	GameState.stats["ochre_garden"] = PIECES
 	if sky != null:
 		sky.frozen = frozen
-	if parked and is_instance_valid(rocket):
-		rocket.visible = true
+	for g: Variant in unseen:
+		if is_instance_valid(g):
+			(g as GeometryInstance3D).layers = int(unseen[g])
 	EventBus.toast.emit(tr("Load 42: delivered."), "reward")
 	Audio.play("fanfare", 1.0, -8.0)
 	await film.end()

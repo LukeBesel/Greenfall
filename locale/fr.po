@@ -839,39 +839,39 @@ msgstr "%s   éclairer toutes les routes"
 msgid "Sam's lamp line is whole."
 msgstr "La ligne de lampes de Sam est complète."
 
-#: planet/planets/ochre/ochre_last_haul.gd:331
+#: planet/planets/ochre/ochre_last_haul.gd:341
 msgid "A crate fell off the truck."
 msgstr "Une caisse est tombée du camion."
 
-#: planet/planets/ochre/ochre_last_haul.gd:365
+#: planet/planets/ochre/ochre_last_haul.gd:375
 msgid "%s   answer OH-7"
 msgstr "%s   répondre à OH-7"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the crate"
 msgstr "%s   charger la caisse"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the plant"
 msgstr "%s   charger la plante"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   roll the stone aside"
 msgstr "%s   rouler la pierre sur le côté"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   open the gate"
 msgstr "%s   ouvrir le portail"
 
-#: planet/planets/ochre/ochre_last_haul.gd:459
+#: planet/planets/ochre/ochre_last_haul.gd:469
 msgid "%s   put the crate back"
 msgstr "%s   remettre la caisse en place"
 
-#: planet/planets/ochre/ochre_last_haul.gd:524
+#: planet/planets/ochre/ochre_last_haul.gd:534
 msgid "%s   plant it here"
 msgstr "%s   la planter ici"
 
-#: planet/planets/ochre/ochre_last_haul.gd:591
+#: planet/planets/ochre/ochre_last_haul.gd:604
 msgid "Load 42: delivered."
 msgstr "Chargement 42 : livré."
 
@@ -6304,7 +6304,7 @@ msgid "Exploring"
 msgstr "Exploration"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
+msgid "Distance traveled"
 msgstr "Distance parcourue"
 
 #: ui/codex_screen.gd:1094
@@ -9785,16 +9785,16 @@ msgid "Long Way Round"
 msgstr "Le long détour"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "Roule 1 km."
+msgid "Travel 1 km."
+msgstr "Parcours 1 km."
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "Chenilles de marathon"
+msgid "Marathon Robot"
+msgstr "Robot marathonien"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "Roule 10 km."
+msgid "Travel 10 km."
+msgstr "Parcours 10 km."
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12421,8 +12421,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "Les balles se vendent 10 % plus cher par niveau."
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "Chenilles agiles"
+msgid "Swift Jets"
+msgstr "Jets agiles"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14365,12 +14365,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "Niveau 20 de Lumi. Une petite pousse en émail. L'arche en offrait aux Colons qui veillaient sur ses graines."
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "Breloque de chenille"
+msgid "Brass Bell"
+msgstr "Clochette en laiton"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "Niveau 30 de Lumi. Une clochette en laiton pour les chenilles. Elle tinte à chaque bosse."
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "Niveau 30 de Lumi. Une clochette en laiton. Elle tinte à chaque bosse."
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -17209,6 +17209,10 @@ msgstr "D'ici, l'eau propre rejoint le récif. Les poissons suivent le courant."
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].text
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "Allume les lampes d'amarrage le long du rivage : %d / %d"
+
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "Nettoie l'hexagone indiqué pour atteindre la prochaine lampe."
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
@@ -21348,12 +21352,12 @@ msgid " m"
 msgstr " m"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "Vitesse des chenilles"
+msgid "Hover Speed"
+msgstr "Vitesse de vol"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "Lumi roule plus vite."
+msgid "Lumi moves faster."
+msgstr "Lumi se déplace plus vite."
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21476,8 +21480,8 @@ msgid "Hover Jets"
 msgstr "Jets de vol"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "Des jets sous les chenilles. Lumi flotte au-dessus des lacs."
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "Des jets plus puissants. Lumi flotte au-dessus des lacs."
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."
@@ -25142,6 +25146,36 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "Distance rolled"
+#~ msgstr "Distance parcourue"
+
+#~ msgid "Roll 1 km."
+#~ msgstr "Roule 1 km."
+
+#~ msgid "Marathon Treads"
+#~ msgstr "Chenilles de marathon"
+
+#~ msgid "Roll 10 km."
+#~ msgstr "Roule 10 km."
+
+#~ msgid "Swift Treads"
+#~ msgstr "Chenilles agiles"
+
+#~ msgid "Tread Charm"
+#~ msgstr "Breloque de chenille"
+
+#~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
+#~ msgstr "Niveau 30 de Lumi. Une clochette en laiton pour les chenilles. Elle tinte à chaque bosse."
+
+#~ msgid "Tread Speed"
+#~ msgstr "Vitesse des chenilles"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumi roule plus vite."
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "Des jets sous les chenilles. Lumi flotte au-dessus des lacs."
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "Contrat rempli. À récupérer à l'établi."

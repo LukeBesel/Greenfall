@@ -15,6 +15,7 @@ const Props := preload("res://planet/planets/tidewell/island_job_props.gd")
 const POLL_S: float = 0.4
 const USE_M: float = 2.6
 const DOCK_M: float = 6.0  # from the landmark toward the pad; a step's "dock" replaces it
+const DECK_UP_M: float = 1.6  # a deck higher than this is a roof
 const CARRY_UP_M: float = 1.2
 const ROOM_M: float = 3.5  # free of heaps round a lamp or the dock
 
@@ -161,7 +162,21 @@ static func _stand(at: Vector3, toward: Vector3) -> Transform3D:
 func _dock_point(foot: Vector3) -> Vector3:
 	var toward: Vector3 = (_purpose.sm.pad_xf(_site).origin - foot).slide(foot.normalized()).normalized()
 	var reach: TargetReach = TargetReach.for_world(get_parent(), true)
-	return reach.open_spot(foot + toward * float(_step.get("dock", DOCK_M)))
+	var at: Vector3 = foot + toward * float(_step.get("dock", DOCK_M))
+	var deck: Variant = _deck_over(at)
+	return deck if deck is Vector3 else reach.open_spot(at)
+
+
+## The point on the base's deck over this one, null on open ground. (The reach map knows the ground
+## only: it would move the point off the raft, into the water beside it.)
+func _deck_over(at: Vector3) -> Variant:
+	var up: Vector3 = at.normalized()
+	var ground: Vector3 = (get_parent().get("field") as SphereField).terrain.ground(up)
+	var ray := PhysicsRayQueryParameters3D.create(ground + up * DECK_UP_M, ground + up * 0.2, PhysLayers.WORLD)
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or not _purpose.sm.prefab(_site).is_ancestor_of(hit["collider"] as Node):
+		return null
+	return hit["position"]
 
 
 func _spot_at(k: int) -> Vector3:
