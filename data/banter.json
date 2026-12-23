@@ -2,7 +2,7 @@
   "_doc": "Lumi and Juno's small talk (story/banter.gd). Rare and only for fun: nothing here teaches or tells the story. beats: one bubble at a time, lumi = a thought bubble (he never speaks aloud), juno = he says it; Juno can tell what Lumi is thinking. when: every tag must hold ('!' = must not); tags are listed in Banter.tag(). first: may open a new game. react: about something that just happened, so it may come after react_gap_s instead of the long gap; each plays once a game. The others never repeat until all of them have been seen. Writing: dry and warm, short, about the thing in front of them. No jokes about real brands or people, no story secrets.",
   "first_s": 600,
   "gap_s": [480, 900],
-  "react_gap_s": 240,
+  "react_gap_s": 360,
   "quiet_s": 4.0,
   "retry_s": 90,
   "moments": [

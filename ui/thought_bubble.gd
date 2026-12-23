@@ -10,7 +10,7 @@ const FADE_S: float = 0.22
 const MARGIN: float = 24.0
 const LUMI_HEAD_M: float = 1.35
 const JUNO_HEAD_M: float = 0.16
-const LINKS: Dictionary = {"lumi": Vector2(-58, -30), "juno": Vector2(50, -26)}  # head to nearest corner, px
+const LINKS: Dictionary = {"lumi": Vector2(-58, -30), "juno": Vector2(36, -36)}  # head to nearest corner, px
 
 var who: String = "lumi"
 var _of: Node3D
@@ -94,9 +94,14 @@ func _restyle() -> void:
 	var box: Vector2 = face.get_multiline_string_size(_label.text, HORIZONTAL_ALIGNMENT_LEFT, most, px, -1, flags)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.custom_minimum_size = Vector2(ceilf(box.x) + 2.0, 0.0)
-	_label.size = Vector2(ceilf(box.x) + 2.0, ceilf(box.y))
 	_label.position = Glass.PAD
-	_glass.size = _label.size + Glass.PAD * 2.0
+	# Measured from the text: the label still reports the last line's height for a frame.
+	var single: float = face.get_multiline_string_size("A", HORIZONTAL_ALIGNMENT_LEFT, -1, px).y
+	var rows: int = maxi(1, roundi(box.y / single))
+	var row: float = maxf(face.get_height(px), _label.get_line_height())
+	var tall: float = ceilf(rows * row) + float((rows - 1) * _label.get_theme_constant("line_spacing"))
+	_label.size = Vector2(ceilf(box.x) + 2.0, tall)
+	_glass.size = Vector2(ceilf(box.x) + 2.0, tall) + Glass.PAD * 2.0
 
 
 func _process(_delta: float) -> void:
@@ -147,7 +152,8 @@ class Glass extends Control:
 			sb.set_border_width_all(1)
 			sb.set_corner_radius_all(18 if thought else 8)
 			draw_style_box(sb, Rect2(Vector2.ZERO, size))
-		var from := Vector2(clampf(tip.x, 24.0, size.x - 24.0), size.y if tip.y > size.y * 0.5 else 0.0)
+		var inset: float = 24.0 if thought else 16.0
+		var from := Vector2(clampf(tip.x, inset, size.x - inset), size.y if tip.y > size.y * 0.5 else 0.0)
 		var to := tip - from
 		if to.length() < 8.0:
 			return
@@ -157,8 +163,8 @@ class Glass extends Control:
 				draw_circle(at, d[1], Color(ink, maxf(ink.a, 0.6)))
 				draw_arc(at, d[1], 0.0, TAU, 20, light, 1.2, true)
 		else:
-			var end: Vector2 = from + to.limit_length(minf(to.length() * 0.6, 24.0))
+			var end: Vector2 = from + to.limit_length(minf(to.length() * 0.6, 36.0))
 			if ink.a > 0.0:
-				draw_colored_polygon(PackedVector2Array([from + Vector2(-7, 0), from + Vector2(7, 0), end]), ink)
-			draw_line(from + Vector2(-7, 0), end, light, 1.2, true)
-			draw_line(from + Vector2(7, 0), end, light, 1.2, true)
+				draw_colored_polygon(PackedVector2Array([from + Vector2(-6, 0), from + Vector2(6, 0), end]), ink)
+			draw_line(from + Vector2(-6, 0), end, light, 1.2, true)
+			draw_line(from + Vector2(6, 0), end, light, 1.2, true)

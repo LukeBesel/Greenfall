@@ -238,3 +238,29 @@ func test_the_bubble_keeps_off_its_speaker_and_on_the_screen() -> void:
 				var r := Rect2(ThoughtBubble.corner(head, box, view, who), box)
 				assert_true(Rect2(Vector2.ZERO, view).encloses(r), "%s %s" % [who, head])
 				assert_false(r.has_point(head), "%s %s" % [who, head])
+
+
+func test_a_bubble_fits_its_own_line_not_the_last_one() -> void:
+	var b := ThoughtBubble.new()
+	add_child_autofree(b)
+	var of := Node3D.new()
+	add_child_autofree(of)
+	b.show_line("Good.", "juno", of)
+	var one: float = b.rect().size.y
+	b.show_line("So the right ones got away.", "juno", of)
+	assert_almost_eq(b.rect().size.y, one, 1.0, "one row of text, one row of glass")
+	b.show_line("A much longer line that cannot fit in one narrow row of this small bubble.", "juno", of)
+	assert_gt(b.rect().size.y, one * 1.4, "more rows, more glass")
+	b.show_line("Good.", "lumi", of)
+	assert_almost_eq(b.rect().size.y, one, 1.0, "and back again")
+
+
+func test_every_row_of_a_long_line_is_inside_the_glass() -> void:
+	var b := ThoughtBubble.new()
+	add_child_autofree(b)
+	var of := Node3D.new()
+	add_child_autofree(of)
+	for n: int in range(1, 13):
+		b.show_line(" ".join(PackedStringArray(range(n * 3).map(func(_i: int) -> String: return "bottle"))), "juno", of)
+		await wait_process_frames(2)
+		assert_almost_eq(b.rect().size.y, b._label.get_minimum_size().y + ThoughtBubble.Glass.PAD.y * 2.0, 1.5, "%d words" % (n * 3))

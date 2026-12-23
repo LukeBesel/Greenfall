@@ -245,7 +245,7 @@ func _process(delta: float) -> void:
 		return
 	var due: bool = float(s["t"]) >= float(s["next"])
 	# Something that just happened does not have to wait out the whole gap.
-	var soon: bool = int(s["heard"]) > 0 and float(s["t"]) >= float(s.get("last", 0.0)) + float(cfg().get("react_gap_s", 240.0))
+	var soon: bool = int(s["heard"]) > 0 and float(s["t"]) >= float(s.get("last", 0.0)) + float(cfg().get("react_gap_s", 360.0))
 	if due or soon:
 		play(pick(due))
 
@@ -276,6 +276,7 @@ func play(m: Dictionary) -> void:
 	if m.is_empty():
 		return
 	playing = m
+	print("[banter] %s at %.0f s" % [m["id"], float(st()["t"])])
 	beat = -1
 	Subtitles.chat_up = true
 	_next_beat()
@@ -344,7 +345,7 @@ func stop() -> void:
 	else:
 		_cut_id = id
 		s["next"] = float(s["t"]) + float(cfg().get("retry_s", 90.0))
-		s["last"] = float(s["t"]) - float(cfg().get("react_gap_s", 240.0)) + float(cfg().get("retry_s", 90.0))
+		s["last"] = float(s["t"]) - float(cfg().get("react_gap_s", 360.0)) + float(cfg().get("retry_s", 90.0))
 
 
 func _lumi() -> Patch:
