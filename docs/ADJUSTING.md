@@ -37,6 +37,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 | Hexes to clean at a far hub before its landmark can be woken | `hub_defaults.clean_hexes`, or that hub's own `chain` |
 | First cleanup before building the crew | `hub_defaults.clean_before_crew`. Split the first cleanup at this many hexes, then finish the original total after the first robot. Omit to keep the full cleanup first. |
 | Outposts to repair first | `hub_defaults.outposts`, or `{"do": "outposts", "count": N}` in a hub's `chain` |
+| Work only one base has | `{"do": "job", "id": .., "count": N, "near": m, "far": m, ..}` in a hub's `chain`; Tidewell's are in `planet/planets/tidewell/island_jobs.gd` |
 | When a woken hub rises to level 3, 4, 5 (share of its region clean) | `hub_defaults.level_at` |
 | A hub's name, the picker's "why go" line, its arrival line | `hubs[].name`, `desc`, `hint` |
 | The order of the hubs | `hubs[].order` (1 = the start hub) |
