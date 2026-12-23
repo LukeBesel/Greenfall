@@ -252,7 +252,7 @@ func _ring(k: int, p: Vector3, louder_db: float) -> void:
 func _note(semitones: int, louder_db: float) -> void:
 	var ours: bool = Audio.has_sound("ri_ice_note")
 	var from: Array = Audio.streams_of("ri_ice_note" if ours else "tidewell_lamps")
-	if from.is_empty() or quiet():
+	if from.is_empty() or _taken():
 		return
 	if _voices.is_empty():
 		for i: int in 4:
@@ -268,6 +268,15 @@ func _note(semitones: int, louder_db: float) -> void:
 	p.volume_db = -11.0 + louder_db - maxf(semitones, 0) * 0.5
 	p.play()
 	_stops[_voice] = 0.0 if ours else 0.84 / pitch
+
+
+## A film, a flight or a screen has him. (quiet() also counts a story chapter's step on the card, which can
+## stand there for a whole walk: ice he walks on has to ring.)
+func _taken() -> bool:
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites != null and sites.hop != null and sites.hop.flying:
+		return true
+	return StoryScene.busy(world) or Loader.active or (world.has_method("any_modal_open") and bool(world.call("any_modal_open")))
 
 
 func _fade_rings(delta: float) -> void:
@@ -414,7 +423,7 @@ func _pass_below(delta: float) -> void:
 			continue
 		var across: float = absf(d.dot(xf.basis.x.normalized()))
 		var along: float = absf(d.dot(xf.basis.z.normalized()))
-		if across < HEAD_M and along < HEAD_M and d.dot(up_at(p)) < 0.0 and _flat_speed() > 0.4 and not quiet():
+		if across < HEAD_M and along < HEAD_M and d.dot(up_at(p)) < 0.0 and _flat_speed() > 0.4 and not _taken():
 			f["armed"] = false
 			f["t"] = 1.3
 			f["wait"] = 0.3

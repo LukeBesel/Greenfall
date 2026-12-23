@@ -212,11 +212,11 @@ static func mound() -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(0)
 	var at := func(ring: int, k: int) -> void:
-		var a: float = TAU * k / SIDES
+		var a: float = TAU * (k % SIDES) / SIDES  # the last column is the first one, or a seam shows
 		var l: Array = LINE[ring]
 		var lump: float = sin(a * 3.0 + 0.6) * 0.09 + sin(a * 5.0 + 2.1) * 0.06
 		var r: float = float(l[0]) * (1.0 + lump * (0.7 if ring < 4 else 1.3))
-		st.set_uv(Vector2(l[2], float(k) / SIDES))
+		st.set_uv(Vector2(l[2], 0.0))
 		st.add_vertex(Vector3(cos(a) * r, float(l[1]) * (1.0 + lump * 2.2) if ring > 1 else float(l[1]), sin(a) * r))
 	for ring: int in LINE.size() - 1:
 		for k: int in SIDES:
@@ -348,6 +348,15 @@ func _may_lift() -> bool:
 	return (sled == null or not sled.mounted) and is_equal_approx(p.sphere_motor.speed_mult, 1.0)
 
 
+## A film, a flight or a screen has him. (quiet() also counts a story chapter's step on the card, which can
+## stand there for a whole walk: a vent that steams has to work.)
+func _taken() -> bool:
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites != null and sites.hop != null and sites.hop.flying:
+		return true
+	return StoryScene.busy(world) or Loader.active or (world.has_method("any_modal_open") and bool(world.call("any_modal_open")))
+
+
 func _physics_process(delta: float) -> void:
 	if not ready_ or (_near.is_empty() and ride.is_empty()):
 		return
@@ -369,7 +378,7 @@ func _physics_process(delta: float) -> void:
 	if _busy >= 0 and (on != _busy or best > FREE_M):
 		_busy = -1
 	_stir(on, delta)
-	if on < 0 or on == _busy or best > STEP_M or not m.grounded or m.altitude > 0.9 or m.hv.length() > FAST or quiet():
+	if on < 0 or on == _busy or best > STEP_M or not m.grounded or m.altitude > 0.9 or m.hv.length() > FAST or _taken():
 		_hold = 0.0
 		return
 	_hold += delta
@@ -529,7 +538,7 @@ static func arc(t: float, high: float) -> Vector2:
 
 func _fly(delta: float) -> void:
 	var m: SphereMotor = _motor()
-	if m == null or not _may_lift() or quiet():
+	if m == null or not _may_lift() or _taken():
 		_end_ride()
 		return
 	var here: Vector3 = lumi().global_position

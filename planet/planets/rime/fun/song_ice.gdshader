@@ -70,8 +70,9 @@ void fragment() {
 	}
 	light = min(light, 1.0) * (0.75 + 0.5 * cloud);
 	ALBEDO = col;
-	ROUGHNESS = mix(0.2 + 0.12 * grit, 0.75, max(edge, dust));
-	SPECULAR = 0.5;
+	// Not a mirror: with a low sun ahead a smooth plate would turn into a white lamp.
+	ROUGHNESS = mix(0.42 + 0.14 * grit, 0.85, max(edge, dust));
+	SPECULAR = 0.16;
 	ALPHA = 1.0 - smoothstep(0.86, 1.03, out_r);
 	EMISSION = ring_col * light * 0.62 + clear_ice * 0.03 * (1.0 - edge);
 }
