@@ -43,7 +43,7 @@ func _lit(node: MeshInstance3D) -> bool:
 func _parts(c: Conveyor) -> Array:
 	var out: Array = []
 	for n: Node in c.find_children("*", "MeshInstance3D", true, false):
-		if n.has_meta("yard_lod"):
+		if n.has_meta("yard_lod") and str(n.get_meta("yard_lod")[0]) != MachineArt.SIGN_GLB:  # the sign's ring is its own file (test_machine_signs)
 			out.append([n.get_meta("yard_lod")[0], n.get_meta("yard_lod")[1]])
 	return out
 

@@ -190,33 +190,63 @@ func anchors() -> Dictionary:
 
 
 ## [orbD] The start yard's machines and Hub builds (orbB ports Camp onto these; owner rules: the
-## yard starts with only the pod, the broken bench and the bin; interactables at least 3 m apart;
-## the lane north out of the yard, |x| < 2.5 m, stays open). East: depot, bin, stations, radio,
-## signal tower, telescope. West: bench (shack over it), generator, composter, locker, camera
-## bot, nursery. The pod sits behind Lumi's spawn at (0, 6). Lamps on the yard's corners.
+## yard starts with only the pod, the broken bench and the bin; every machine on ground of its own
+## with room to walk round it; the lane north out of the yard, |x| < 2.5 m, stays open).
+## West, south to north: bench (shack over it), radio, depot, bin, the feeder's hopper ("stations",
+## its belt runs down to the depot), recycler, Bot Fabricator. East, south to north: Bot Bay, locker,
+## nursery, the sled's place, telescope, signal tower. The pod sits behind Lumi's spawn at (0, 6).
+## Lamps on the yard's corners. After moving one, run --yard-spots (tools/yard_spots.gd): it measures
+## what every machine stands on. tests/test_yard_spots.gd keeps the plan's rough sizes apart.
 const START_YARD_ANCHORS: Dictionary = {
 	"pod": [Vector3(0, 0, 9.8), 0.0],
 	# [v1yard] The trash bin (the depot and its bin's reach) on the west side, 5.5 m from the bench,
 	# in a marked, lit bay on the pad's edge: trash, bin and bench a few steps apart.
 	"depot": [Vector3(-8.0, 0, 2.0), PI * 0.5],
 	"bin": [Vector3(-8.0, 0, -1.3), PI * 0.5],
-	"stations": [Vector3(16.5, 0, 1.5), 0.0],  # out on the street east of the yard (flat: "keep the base yard free")
+	"bench": [Vector3(-8.0, 0, 7.5), PI * 0.5],
+	"stations": [Vector3(-6.4, 0, -4.4), PI * 0.5],  # the conveyor's hopper pad (Stations.seat)
+	"recycler": [Vector3(-10.7, 0, -6.6), PI * 0.5],
 	"radio": [Vector3(-9.5, 0, 4.75), 0.0],  # beside the workbench, its back to the deck's edge (Radio.FLOOR before the first upgrade)
 	"signal_tower": [Vector3(9.4, 0, -7.5), -PI * 0.5],  # [v9a] 1.4 m east: its E spot stood 2.1 m from the telescope's door
-	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
+	"telescope": [Vector3(5.4, 0, -9.0), 0.0],
 	"shack": [Vector3(-7.35, 0, 7.5), PI * 0.5],  # over the bench: the flat lean-to has it 0.65 m in from its centre
 	"fabricator": [Vector3(-6.0, 0, -9.6), 0.0],
 	"generator": [Vector3(-5.0, 0, 9.5), PI],
-	"composter": [Vector3(8.5, 0, 3.8), -PI * 0.5],  # [v1yard] east, where the depot was
-	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5],
+	"composter": [Vector3(5.5, 0, 4.0), -PI * 0.5],  # packed away unless planting is on
+	"locker": [Vector3(8.5, 0, 3.6), -PI * 0.5],
 	"bot_bay": [Vector3(8.0, 0, 7.6), -PI * 0.5],  # [v10pace] the Bot Bay: the south-east corner, across the yard from the bench
+	"camera_bot": [Vector3(-4.8, 0, -1.8), PI * 0.5],
+	"nursery": [Vector3(7.7, 0, -0.3), 0.0],
+	"lamps_0": [Vector3(-10.2, 0, -10.2), 0.0],
+	"lamps_1": [Vector3(10.2, 0, -10.2), 0.0],
+	"lamps_2": [Vector3(-10.2, 0, 10.2), 0.0],
+	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
+}
+
+## Rime's and Tidewell's own camp buildings stand on the ground this plan uses, so their start yards
+## keep the spots they had until those planets have a plan of their own (--yard-spots shows what is in
+## the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
+const CAMP_YARDS: Array[String] = ["rime", "tidewell"]
+const CAMP_YARD_ANCHORS: Dictionary = {
+	"stations": [Vector3(16.5, 0, 1.5), 0.0],
+	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
+	"composter": [Vector3(8.5, 0, 3.8), -PI * 0.5],
+	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5],
 	"camera_bot": [Vector3(-5.0, 0, -2.0), PI * 0.5],
 	"nursery": [Vector3(-7.5, 0, -5.5), PI * 0.5],
 	"lamps_0": [Vector3(-3.6, 0, -10.0), 0.0],
 	"lamps_1": [Vector3(3.6, 0, -10.0), 0.0],
-	"lamps_2": [Vector3(-10.2, 0, 10.2), 0.0],
-	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
 }
+
+
+## The start yard's plan on a planet: {name: [Vector3, yaw]}.
+static func start_yard_plan(planet: String) -> Dictionary:
+	if not planet in CAMP_YARDS:
+		return START_YARD_ANCHORS
+	var plan: Dictionary = START_YARD_ANCHORS.merged(CAMP_YARD_ANCHORS, true)
+	plan.erase("bench")  # the site's own default
+	plan.erase("recycler")
+	return plan
 
 
 ## Half-size of the built area (m).
@@ -912,7 +942,7 @@ func _build_lots(sliced: bool = false) -> void:
 				KitProps.barrel(b, t * KitMesh.xf(Vector3(-10.4, 0, 5.7)), "paint:barrel", st == "broken")
 				lot_junk.append([Vector2(c.x - 10.4, c.y + 5.7), "barrel"])
 			if st == "restored":
-				for x: float in [-4.5, 4.5]:
+				for x: float in ([-7.4, 8.4] if site_id == "start_yard" else [-4.5, 4.5]):  # behind the lean-to and the Bot Bay
 					KitProps.planter(b, t * KitMesh.xf(Vector3(x, 0, 10.2)), 2.4, st)
 			continue
 		# Lay the replacement behind the loader. No mesh generation, collision

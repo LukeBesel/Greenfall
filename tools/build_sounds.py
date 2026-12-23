@@ -310,6 +310,32 @@ def recipes():
     R["aurora_shimmer"] = (-25, True, [[
         L(fs(396293), 6.0, 10.0, lo=500, fin=3.5, fout=4.5), L(fs(616335), 0.3, 6.5, speed=2.0, db=-9, at=2.0, lo=600, fin=1.5, fout=2.5),
         L(fs(396293), 8.0, 9.0, speed=1.5, db=-7, at=3.0, lo=700, fin=3.0, fout=3.0), L(fs(521820), 36.0, 10.0, lo=2500, db=-13, fin=4.0, fout=4.0)]])
+    # Ochre, water comes back to the pit (story/finish/ochre_finish.gd, cues in
+    # data/planets/ochre/finish_shots.json). One sound per shot, each fading in and out on its own.
+    # Dry ground darkening and beading: a seep among stones, a few drips.
+    R["ochre_seep"] = (-29, True, [[
+        L(fs(454336), 24.0, 6.0, lo=300, hi=4500, fin=2.0, fout=1.5), L(fs(514967), 1.0, 4.3, lo=600, hi=4500, db=-6, at=1.5, fin=1.0, fout=1.5)]])
+    # The spring wells up and fills its pool.
+    R["ochre_well"] = (-24, True, [[
+        L(fs(438841), 12.5, 6.5, hi=3500, fin=1.5, fout=1.5), L(fs(394304), 5.5, 6.0, hi=3500, db=-8, at=0.5, fin=2.5, fout=1.5)]])
+    # Over the rim: a thin fall on rock.
+    R["ochre_fall"] = (-23, True, [[L(fs(727804), 39.0, 6.0, lo=150, hi=5000, fin=0.8, fout=1.5)]])
+    # A small stream down the stone benches.
+    R["ochre_stream"] = (-24, True, [[
+        L(fs(446019), 26.0, 5.5, hi=4000, fin=0.8, fout=1.5), L(fs(242184), 6.0, 5.5, hi=4000, db=-6, fin=0.8, fout=1.5)]])
+    # The pond fills: calm lapping.
+    R["ochre_pond"] = (-26, True, [[
+        L(fs(464801), 8.0, 6.0, hi=3500, fin=1.2, fout=2.0), L(fs(518467), 27.0, 6.0, db=-10, hi=3000, fin=1.5, fout=2.0)]])
+    # The wind pump starts to turn: a real windmill starting, on a soft wind.
+    R["ochre_pump"] = (-24, True, [[
+        L(fs(611148), 1.0, 6.0, hi=5000, fin=0.8, fout=2.0), L(fs(718973), 45.0, 6.5, db=-10, lo=150, fin=2.0, fout=2.5)]])
+    # One soft glint as the mirrors flash: a struck bowl and a singing glass, raised.
+    R["ochre_glint"] = (-27, True, [[
+        L(fs(616335), 0.3, 6.2, speed=2.5, lo=900, fin=0.15, fout=1.6), L(fs(396293), 6.0, 4.0, speed=2.0, db=-10, lo=900, fin=0.5, fout=0.8)]])
+    # From the air: one wide calm swell of wind over the green pit.
+    R["ochre_swell"] = (-24, True, [[
+        L(fs(718973), 20.0, 7.0, lo=180, hi=2500, fin=3.0, fout=3.0), L(fs(825860), 85.0, 7.0, db=-8, lo=400, fin=3.0, fout=3.0),
+        L(fs(616335), 0.3, 3.4, speed=0.5, lo=160, db=-12, at=0.3, fin=2.5, fout=3.0)]])
     return R
 
 

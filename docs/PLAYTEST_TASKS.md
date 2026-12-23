@@ -95,6 +95,12 @@ minutes, where you waited for money, what looked wrong, and what was fun. Nobody
 pace yet, so this is worth more than any scripted run.
 **Then fix what you find** on `team/playtest-fixes`, one commit for each bug, unless the table gives the file to somebody else.
 
+**Real minutes.** Play this one at a normal person's pace: read the messages, look around, no skips,
+no `--` test flags and no autoplay. Write the clock time in the report at each of these, counted from
+New Game: the first robot, each base when it is claimed, the crash landing, and 15% clean (Ochre
+opens). Leave out breaks. The targets are 2.5 to 3 hours to 15% and about 7 hours to 100%. We guess
+that a person takes twice as long as the test player, and these minutes are how we find out.
+
 ### 5. The new things, with a real keyboard and mouse
 
 - **On `team/lead` now (`3da44a1a8`):** double-tap W to boost, the boost running out and filling again, the Boost Cell

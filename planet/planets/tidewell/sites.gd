@@ -79,6 +79,8 @@ func _enter_tree() -> void:
 ## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
 func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) -> void:
 	site_id = p_site
+	if site_id == "hub_stilts":
+		_museum_ground = Museum.ground("tidewell")
 	radius = water_r
 	_rng.seed = seed_v
 	_bed_noise.seed = seed_v + 33
@@ -420,7 +422,7 @@ func _site_junk(r: float) -> void:
 			by[id] = []
 		(by[id] as Array).append(xf)
 	for id: String in by:
-		var arr: Array = by[id]
+		var arr: Array = Museum.off_ground(by[id], _museum_ground)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = AssetLib.model_mesh_lite(id, 400)

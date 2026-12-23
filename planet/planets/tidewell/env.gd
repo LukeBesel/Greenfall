@@ -797,6 +797,9 @@ func _dress_islands() -> void:
 	_scatter_models(["Barrel_01", "old_tyre", "wooden_crate_02", "lifebuoy", "plastic_jerrycan"], pts, _groups["ruin"], 260.0)
 
 
+var _museum_ground := Rect2()  # a home base's: no scattered piece stands where its Museum is built later
+
+
 func _scatter_models(ids: Array, xfs: Array[Transform3D], parent: Node3D, vis_end: float) -> void:
 	var by: Dictionary = {}
 	for i: int in xfs.size():
@@ -810,7 +813,7 @@ func _scatter_models(ids: Array, xfs: Array[Transform3D], parent: Node3D, vis_en
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = AssetLib.model_mesh_lite(id, 500)
-		var arr: Array = by[id]
+		var arr: Array = Museum.off_ground(by[id], _museum_ground)
 		mm.instance_count = arr.size()
 		var aabb: AABB = AssetLib.model_aabb(id)
 		for i: int in arr.size():

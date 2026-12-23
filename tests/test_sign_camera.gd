@@ -26,7 +26,7 @@ func _yard(level: int) -> StreetDressing:
 
 ## The board's face in the yard's frame (planet/street_dressing.gd: _build_name_sign, _build_holo_sign).
 func _board(d: StreetDressing, level: int) -> AABB:
-	var z: float = -(CityLayout.YARD_HALF + 0.45) + 0.1
+	var z: float = d._sign_z + 0.1
 	if level >= 3:
 		return AABB(Vector3(d._sign_x - 2.5, 3.7 - 0.675, z - 0.03), Vector3(5.0, 1.35, 0.06))
 	return AABB(Vector3(d._sign_x - 2.4, 2.85 - 0.65, z - 0.04), Vector3(4.8, 1.3, 0.08))

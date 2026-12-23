@@ -7,6 +7,7 @@ extends RefCounted
 ##   --base-shots-stages=0,5   which stages (default all)
 ##   --base-shots-start=S      wall seconds before the first frame (default 105)
 ##   --base-shots-views=wide,bench  only these views
+##   --base-shots-also=nursery     more yard builds at stage 2 (the view "nursery" looks at the plot)
 ## Frames: PREFIX_s<stage>_<view>_<time>.png. tools/base_shots.sh runs it inside the render lock.
 
 const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
@@ -21,9 +22,10 @@ const VIEWS: Dictionary = {
 	"west": [Vector3(-1.5, 0, 4.0), Vector3(-8.0, 0, 4.4), 6.5, -0.2],
 	"east": [Vector3(2.4, 0, 4.0), Vector3(8.4, 0, 4.2), 5.6, -0.18],
 	"botbay": [Vector3(4.6, 0, 6.4), Vector3(8.0, 0, 7.6), 3.2, -0.1],
-	"locker": [Vector3(5.6, 0, 1.4), Vector3(8.5, 0, 0.2), 2.8, -0.1],
+	"locker": [Vector3(5.6, 0, 4.8), Vector3(8.5, 0, 3.6), 2.8, -0.1],
 	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.4, 0, -7.5), 6.5, 0.02],
 	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
+	"nursery": [Vector3(-8.6, 0, -5.6), Vector3(-12.6, 0, -6.8), 5.0, -0.34],  # with --base-shots-also=nursery
 	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
 const STAGE_VIEWS: Array = [
@@ -63,7 +65,12 @@ static func run_dev(so: Node) -> void:
 		await DevHooks.wait_wall_for(4.0)  # YardSite polls the build state once a second
 		for tm: String in times:
 			_time(so, float(TIMES.get(tm, 0.5)))
-			for v: String in STAGE_VIEWS[st]:
+			var views: Array = (STAGE_VIEWS[st] as Array).duplicate()
+			if st == 2:  # --base-shots-also=nursery,radio: more yard builds at stage 2, each with its view if it has one
+				for id: String in DevHooks.get_s("base-shots-also", "").split(",", false):
+					if VIEWS.has(id):
+						views.append(id)
+			for v: String in views:
 				if not only.is_empty() and not only.has(v):
 					continue
 				var d: Array = VIEWS[v]
@@ -119,7 +126,7 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 			if camp:
 				camp.call("_apply_bench", true, false)
 		2:
-			for id: String in ["shack", "generator", "lamps"]:
+			for id: String in ["shack", "generator", "lamps"] + Array(DevHooks.get_s("base-shots-also", "").split(",", false)):
 				YardBuilds.mark_built(id)
 				YardBuilds.events.built.emit(id)
 		3:

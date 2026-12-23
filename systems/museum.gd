@@ -13,7 +13,7 @@ extends Node3D
 const PATH: String = "res://data/museum.json"
 const NEAR_M := 60.0         # finds are set out once Lumi is this close
 const FILL_MS := 3.0         # and take no more of a frame than this
-const DOOR_M := 3.0          # and the ground before the door stays free of trash
+const DOOR_M := 5.0          # and the ground before the door stays free of trash
 const FOCUS_M := 2.1         # how close E reads a plaque from
 const LABEL_M := 15.0
 const FieldRelics := preload("res://systems/field_relics.gd")
@@ -372,6 +372,15 @@ static func ground(planet_: String = here()) -> Rect2:
 	return Rect2(at.position.x, at.position.z, at.size.x, at.size.z)
 
 
+## The scattered pieces of a base (site-local) that keep off `clear`, the ground its Museum is built on
+## later. Batched props have no collider and never move, so they are left out while the base is laid.
+static func off_ground(xfs: Array, clear: Rect2, reach: float = 0.8) -> Array:
+	if not clear.has_area():
+		return xfs
+	return xfs.filter(func(xf: Transform3D) -> bool:
+		return not clear.grow(reach * maxf(1.0, xf.basis.get_scale().x)).has_point(Vector2(xf.origin.x, xf.origin.z)))
+
+
 func _pos() -> Vector3:
 	var p: Array = setting("pos", [-15.0, 4.0])
 	var v := Vector3(float(p[0]), 0.0, float(p[1]))
@@ -579,14 +588,18 @@ func _keep_floor_clear(w: float, d: float) -> void:
 	var clear := orbit.globe.outskirts_keep_out()
 	if not clear:
 		return
-	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M) * 0.5 + Vector2(1.0, 0.5))
+	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M) * 0.5 + Vector2(1.0, 0.5), true)
 	var f := orbit.globe.field
 	if not f:
 		return
+	f.bare = clear.bare_ground
 	# A heap keeps its core where it was laid: those on the floor and before the door go.
 	for at: Vector3 in [Vector3(-w * 0.25, 0, -d * 0.5), Vector3(w * 0.25, 0, -d * 0.5), Vector3(-w * 0.35, 0, 1.0), Vector3(0, 0, 1.0), Vector3(w * 0.35, 0, 1.0)]:
 		for c: int in f.clear_piles_near(to_global(at), d * 0.5 + 1.0 if at.z < 0.0 else 3.5):
 			orbit.globe.junk_view.piles_changed(c)
+	# Loose pieces under the floor could never be picked up: they go, a few cells a frame.
+	if orbit.sites:
+		orbit.sites.sweep_ground(to_global(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M).length() * 0.5 + 1.0)
 	if f.after_lay.is_valid():
 		for c: int in f.small_only:
 			if f.materialized[c] == 1 and not f.is_clean(c):

@@ -991,8 +991,8 @@ func _exit_tree() -> void:
 func apply_display() -> void:
 	if is_inside_tree():
 		get_tree().root.scaling_3d_scale = render_scale
-		# [deck] FSR 1 upscaling when rendering below native (Forward+ / Mobile only).
-		var fsr_ok: bool = RenderingServer.get_current_rendering_method() != "gl_compatibility"
+		# [deck] FSR 1 upscaling when rendering below native (Forward+ only).
+		var fsr_ok: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return
