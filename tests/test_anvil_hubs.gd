@@ -9,7 +9,10 @@ var _made: Dictionary = {}
 
 
 func _hubs() -> Array:
-	return AnvilEnv.planet_entry().get("hubs", [])
+	# By site number, which is the hub_index the game builds with (planet.json lists them in story order).
+	var list: Array = (AnvilEnv.planet_entry().get("hubs", []) as Array).duplicate()
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["site"]) < int(b["site"]))
+	return list
 
 
 ## Builds one base and keeps what the tests read from it (the site itself is freed at once).

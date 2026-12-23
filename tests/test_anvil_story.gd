@@ -36,7 +36,7 @@ func _hubs() -> Array:
 func _strings(v: Variant, out: Array, key: String = "") -> void:
 	if v is Dictionary:
 		for k: String in v:
-			if not k.begins_with("_") and k not in ["id", "type", "key", "starts_at", "text_source", "props_wanted", "from", "answers"]:
+			if not k.begins_with("_") and k not in ["id", "type", "key", "starts_at", "text_source", "from", "answers"]:
 				_strings(v[k], out, k)
 	elif v is Array:
 		for e: Variant in v:
@@ -106,17 +106,17 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		seen[id] = true
 	assert_eq(ids[0], "anvil_gate", "the first job (Objectives.restore_away_hexes)")
 	var last: int = -1
-	for id: String in ["anvil_gate", "anvil_tower", "hub_fly_2", "hub_fly_3", "hub_fly_4", "hub_fly_5", "hub_fly_6",
-			"hub_fly_7", "hub_fly_8", "hub_wake_8", "anvil_trail", "anvil_power", "anvil_restore"]:
+	for id: String in ["anvil_gate", "anvil_tower", "hub_fly_2", "hub_fly_5", "hub_fly_8", "anvil_trail", "hub_fly_12",
+			"hub_fly_16", "hub_wake_16", "anvil_count"]:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
-	assert_eq(ids.back(), "anvil_restore")
+	assert_eq(ids.back(), "anvil_count", "the story ends with a step of its own; the goals go on to 100%")
 	assert_lt(ids.find("anvil_tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
 
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:
 	var ids: Array = _ids()
-	for k: int in range(2, 9):
+	for k: int in range(2, 17):
 		assert_gt(ids.find("hub_fly_%d" % k), -1)
 		assert_eq(ids.find("hub_wake_%d" % k), ids.find("hub_fly_%d" % k) + 1, "base %d is woken right after the flight" % k)
 		var fly: Dictionary = _chain()[ids.find("hub_fly_%d" % k)]
@@ -142,7 +142,18 @@ func test_wren_is_silent_before_her_tower() -> void:
 		assert_true((_chain()[i].get("lines", []) as Array).is_empty(), "%s: nothing for WREN to say yet" % ids[i])
 
 
-func test_survey_marks_after_15_percent_are_ones_the_card_knows() -> void:
+func test_the_story_ends_at_the_last_furnace() -> void:
+	var plan: Array = HubPlan.entries("anvil")
+	assert_eq(HubPlan.main_total("anvil"), 16)
+	assert_eq(str(plan[15]["id"]), "the_pour", "the last furnace is the last base of the story")
+	# At most three bases in a row before the card asks for something else.
+	var run: int = 0
+	for d: Dictionary in _chain():
+		run = run + 1 if PlanetSteps.is_hub_step(d) else 0
+		assert_lte(run, 6, "%s: something else to do between bases" % d["id"])
+
+
+func test_survey_marks_are_ones_the_card_knows() -> void:
 	# tests/test_hub_plan.gd: a later planet_pct step must not interrupt a local repair.
 	var ids: Array = _ids()
 	var prior: float = 0.0
@@ -153,7 +164,8 @@ func test_survey_marks_after_15_percent_are_ones_the_card_knows() -> void:
 		assert_gt(float(d["target"]), prior, "%s moves the survey forward" % d["id"])
 		prior = float(d["target"])
 		assert_true(Objectives.yard_survey(d), "%s is a survey step the card knows" % d["id"])
-	assert_eq(prior, 1.0, "the card ends with Anvil clean")
+	assert_between(prior, 0.15, 0.2, "the story ends well before the planet is clean")
+	assert_eq(float(PlanetSteps.goals([], "anvil").back()["target"]), 1.0, "the last goal is the whole planet")
 
 
 func test_chapters_cover_the_chain() -> void:
@@ -184,7 +196,7 @@ func test_chapters_cover_the_chain() -> void:
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 7)
+	assert_eq(n, 9)
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
 	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
 	var prev: int = 0
@@ -204,6 +216,8 @@ func test_every_step_and_goal_is_in_a_chapter() -> void:
 func test_juno_has_a_line_for_every_step() -> void:
 	var juno: Dictionary = Economy.read_json(DIR + "story.json")["juno"]
 	for id: String in _ids():
+		if id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"):
+			continue  # he reads the live repair there (systems/glim/glim_guide.gd)
 		assert_ne(str(juno.get(id, "")), "", "Juno has a line for %s" % id)
 		assert_lt(str(juno.get(id, "")).length(), 70, "%s: Juno is brief" % id)
 	for id: String in juno:
@@ -212,10 +226,8 @@ func test_juno_has_a_line_for_every_step() -> void:
 
 func test_goals_are_sound() -> void:
 	var goals: Array = Economy.read_json(ROUTE)["goals"]
-	assert_gte(goals.size(), 40)
+	assert_gte(goals.size(), 38)
 	assert_eq(PlanetSteps.goals([], "anvil").size(), goals.size(), "the game reads these goals on Anvil")
-	var story: Dictionary = Economy.read_json(DIR + "story.json")
-	var reasons: Dictionary = story["goal_reasons"]
 	var seen: Dictionary = {}
 	var best: Dictionary = {}
 	for id: String in _ids():
@@ -235,11 +247,8 @@ func test_goals_are_sound() -> void:
 		var kind: String = "%s:%s" % [g["type"], g.get("key", "")]
 		assert_gt(float(g["target"]), float(best.get(kind, 0.0)), "%s asks for more than the %s goal before it" % [id, kind])
 		best[kind] = float(g["target"])
-	# Every goal has a why line of its own kind or id, and no line is left without its goal.
-	var ids_g: Array = goals.map(func(g: Dictionary) -> String: return str(g["id"]))
-	for id: String in reasons:
-		assert_true(ids_g.has(id), "%s is a goal on the card" % id)
-		assert_lt(str(reasons[id]).length(), 90, "%s: the why fits the card" % id)
+	for g: Dictionary in goals:
+		assert_lt(str(g.get("why", "")).length(), 90, "%s: the why fits the card" % g["id"])
 
 
 func test_generated_steps_have_their_own_why() -> void:

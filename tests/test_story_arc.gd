@@ -631,7 +631,7 @@ func test_campaign_cards_follow_the_local_route_and_inherited_rocket() -> void:
 				assert_eq(ob.value_of(d), 3.0, "the rocket comes with Lumi")
 			if d["type"] == "planet_pct":
 				assert_eq(ob.step_target(d)["to"], "hex", planet)
-				if float(d["target"]) == (0.5 if planet == "anvil" else 0.15):
+				if float(d["target"]) == (0.2 if planet == "anvil" else 0.15):
 					exit_share = true
 		assert_eq(wakes, HubPlan.main_total(planet) - 1, planet)
 		assert_true(exit_share, planet)

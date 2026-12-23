@@ -56,7 +56,7 @@ func _sum(rows: Array, col: int, from: int = 0, to: int = 999) -> float:
 func test_the_test_stands_on_anvil() -> void:
 	assert_eq(str(Homeward.planet_def(Homeward.current_planet()).get("id", "")), "anvil")
 	assert_eq(HubPlan.entries("anvil").size(), 20, "Anvil has 20 bases")
-	assert_eq(HubPlan.main_total("anvil"), 8, "8 of them are the main path")
+	assert_eq(HubPlan.main_total("anvil"), 16, "16 of them are the story's path")
 
 
 func test_a_wake_costs_its_place_in_the_order_not_the_base() -> void:
@@ -75,42 +75,41 @@ func test_a_wake_costs_its_place_in_the_order_not_the_base() -> void:
 	for i: int in a.size():
 		assert_eq(float(a[i][2]), float(b[i][2]), "wake number %d costs the same Parts whichever base it is" % (i + 1))
 	assert_almost_eq(_sum(a, 2), _sum(b, 2), 0.5, "all 19 wakes cost the same in any order")
-	assert_lte(_sum(a, 2, 0, 7), MAIN_PARTS_MAX, "the main path stays near 663 Parts")
+	assert_lte(_sum(a, 2, 0, 7), MAIN_PARTS_MAX, "the first seven wakes stay near 663 Parts")
 
 
 func test_optional_bases_open_only_after_the_main_path() -> void:
-	# The rocket's list is the only way to a far base: it must not offer base 9+ while 2..8 sleep,
-	# or the main path's last wakes would cost what the 19th does.
-	for done: int in range(0, 7):
+	# The rocket's list is the only way to a far base: it offers the story's bases one by one, and the
+	# optional ones once those are awake.
+	var plan: Array = HubPlan.entries("anvil").map(func(e: Dictionary) -> int: return int(e["site"]))
+	var main: int = HubPlan.main_total("anvil")
+	for done: int in range(0, main - 1):
 		GameState.orbit = {"schema": 1}
-		for s: int in range(1, done + 1):
-			HubPlan.state(s)["woken"] = true
-		for s: int in range(8, 20):
-			assert_false(HubPlan.listed("anvil", s), "base %d is not offered with %d of 7 main bases awake" % [s + 1, done])
-		assert_true(HubPlan.listed("anvil", done + 1), "the next main base %d is offered" % (done + 2))
-		for s: int in range(done + 2, 8):
-			assert_false(HubPlan.listed("anvil", s), "main base %d waits its turn" % (s + 1))
-	for s: int in range(1, 8):
-		HubPlan.state(s)["woken"] = true
-	for s: int in range(8, 20):
-		assert_true(HubPlan.listed("anvil", s), "base %d is offered once the main path is awake" % (s + 1))
+		for i: int in range(1, done + 1):
+			HubPlan.state(plan[i])["woken"] = true
+		assert_true(HubPlan.listed("anvil", plan[done + 1]), "story base %d is offered next" % (done + 2))
+		for i: int in range(done + 2, plan.size()):
+			assert_false(HubPlan.listed("anvil", plan[i]), "base %d waits its turn with %d awake" % [i + 1, done])
+	HubPlan.state(plan[main - 1])["woken"] = true
+	for i: int in range(main, plan.size()):
+		assert_true(HubPlan.listed("anvil", plan[i]), "optional base %d is offered once the story's are awake" % (i + 1))
 
 
-func test_the_card_walks_bases_2_to_8_in_order_once_each() -> void:
+func test_the_card_walks_the_story_bases_in_order_once_each() -> void:
 	var ids: Array[String] = []
 	for d: Dictionary in PlanetSteps.objectives([], "anvil"):
 		ids.append(str(d.get("id", "")))
+	var main: int = HubPlan.main_total("anvil")
 	var at: int = -1
-	for k: int in range(2, 9):
+	for k: int in range(2, main + 1):
 		var fly: int = ids.find("hub_fly_%d" % k)
-		var wake: int = ids.find("hub_wake_%d" % k)
 		assert_gt(fly, at, "hub_fly_%d comes after base %d's steps" % [k, k - 1])
-		assert_eq(wake, fly + 1, "hub_wake_%d follows its flight" % k)
+		at = ids.find("hub_wake_%d" % k)
+		assert_eq(at, fly + 1, "hub_wake_%d follows its flight" % k)
 		assert_eq(ids.count("hub_fly_%d" % k), 1)
 		assert_eq(ids.count("hub_wake_%d" % k), 1)
-		at = wake
-	assert_eq(ids.find("hub_fly_9"), -1, "the optional bases are not card steps")
-	assert_gt(ids.find("anvil_restore"), at, "the finish comes after the last wake")
+	assert_eq(ids.find("hub_fly_%d" % (main + 1)), -1, "the optional bases are not card steps")
+	assert_gt(ids.find("anvil_count"), at, "the story's end comes after the last wake")
 	# The rocket must be able to keep every base it is sent to.
 	var tier: int = 1
 	for id: String in ids:

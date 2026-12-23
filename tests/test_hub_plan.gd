@@ -536,8 +536,9 @@ func test_campaign_sites_have_a_plan_including_optional_stops() -> void:
 		assert_eq(HubPlan.entries(planet).size(), count, planet)
 		for site: int in count:
 			assert_false(HubPlan.entry(planet, site).is_empty(), "%s site %d" % [planet, site])
-	assert_eq(HubPlan.main_total("anvil"), 8)
-	for site: int in range(10, 20):
+	assert_eq(HubPlan.main_total("anvil"), 16)
+	for e: Dictionary in HubPlan.entries("anvil").slice(16):
+		var site: int = e["site"]
 		assert_false(HubPlan.is_main("anvil", site))
 		assert_ne(SiteBuilders.hub_prefab("anvil", site), "")
 
@@ -547,7 +548,7 @@ func test_missing_optional_site_is_reported() -> void:
 	var last: Variant = hubs.pop_back()
 	var issues := PlanetCfg.problems("anvil")
 	hubs.append(last)
-	assert_true(issues.has("anvil: site 19 has no planned hub in hubs[]"))
+	assert_true(issues.has("anvil: site %d has no planned hub in hubs[]" % int(last["site"])))
 
 
 class TravelWorld extends Node3D:
