@@ -25,6 +25,22 @@ func setup(p_model: Node3D, p_cam_fn: Callable) -> void:
 	rebuild()
 
 
+## Behind the loading screen, before setup(): the coarse meshes one at a time, so rebuild() finds
+## them made. All together they were one frame of 190 ms.
+static func prepare(p_model: Node3D) -> void:
+	if not BuildBudget.active():
+		return
+	for n: Node in p_model.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
+			continue
+		for s: int in MeshData.count(mi.mesh):
+			_coarse(mi.mesh, s)
+			await BuildBudget.check("lumi lod")
+			if not is_instance_valid(mi):
+				return
+
+
 ## Re-merge the rig's visible meshes into the proxy and set the visibility ranges.
 func rebuild() -> void:
 	if model == null or not is_instance_valid(model):

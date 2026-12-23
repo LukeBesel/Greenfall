@@ -54,10 +54,9 @@ static func _walk(so: SliceOrbit) -> bool:
 	print("%s staged Gantry Works, Bay, plans and funds. No workers." % TAG)
 	var bench := w.get("upgrades") as UpgradesScreen
 	bench.open_screen()
-	for i: int in UpgradesScreen.TABS.size():
-		if UpgradesScreen.TABS[i].id == "build" and not _press(bench._tab_buttons[i]):
-			return _fail("Build tab unavailable")
-	if bench._tab != "build" or not _buy(bench._panel as ListDetail, "bot_fabricator", BotFabricator.cost()):
+	if bench._tab != "patch" and not _press(bench._tab_buttons[0]):
+		return _fail("Upgrades tab unavailable")
+	if bench._tab != "patch" or not _buy(bench._panel as ListDetail, "bot_fabricator", BotFabricator.cost()):
 		return _fail("Workbench purchase failed")
 	bench.close_screen()
 	await so.get_tree().create_timer(1.0).timeout

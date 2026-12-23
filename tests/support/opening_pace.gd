@@ -350,7 +350,7 @@ func _build(id: String) -> bool:
 	if id == "generator":
 		assert_true(_fleet.can_build("scoopie"), _report("a Scoopie was affordable before buying the generator"))
 	if id == "bot_bay":
-		var rows: Array = BenchLists.builds(_world).filter(func(row: Dictionary) -> bool: return row["id"] == id)
+		var rows: Array = BenchLists.upgrades(_world).filter(func(row: Dictionary) -> bool: return row["id"] == id)
 		assert_eq(rows.size(), 1, "the starter Bay is offered once at the workbench")
 		if rows.size() == 1:
 			var details: Array = ListDetail.squeeze_table(rows[0]["table"])[3]
