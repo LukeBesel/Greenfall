@@ -1616,6 +1616,7 @@ func _pick_hand_side() -> void:
 	var motor := holder.get("sphere_motor") as SphereMotor
 	if motor and holder.get("sphere") != null:
 		motor.face(holder, _hand_fwd)  # Lumi faces his map, where he is: placing him anew put him on the ground under a raised floor
+		motor.hv = Vector3.ZERO  # coasting on, he turned back to the way he ran, off the map
 
 
 ## The camera's spot pulled in along its line from the globe so that it stands before the first

@@ -20,8 +20,9 @@ func _solid(size: Vector3, at: Vector3) -> void:
 
 
 ## Lumi on the round ground, with a raised floor over it and a wall close in front of him up there,
-## so that the map has to float on another side of him.
-func _lumi_before_a_wall() -> Patch:
+## so that the map has to float on another side of him. `size` and `middle` (m over the floor) make
+## it a beam he can run under.
+func _lumi_before_a_wall(size := Vector3(6, 5, 0.4), middle: float = 2.5) -> Patch:
 	var lumi := Patch.new()
 	var inp := FeelProbe.FeelInput.new()
 	inp.world_space = true
@@ -30,7 +31,7 @@ func _lumi_before_a_wall() -> Patch:
 	add_child_autofree(lumi)
 	lumi.place_on_sphere(Vector3.UP * R, Vector3.FORWARD)
 	_solid(Vector3(14, 1, 14), Vector3.UP * (R + DECK - 0.5))
-	_solid(Vector3(6, 5, 0.4), Vector3(0, R + DECK + 2.5, -1.25))
+	_solid(size, Vector3(0, R + DECK + middle, -1.25))
 	for k: int in 4:
 		await get_tree().physics_frame
 	lumi.place_on_sphere(Vector3.UP * (R + DECK), Vector3.FORWARD, true)
@@ -57,6 +58,18 @@ func test_opening_the_map_in_a_jump_does_not_put_lumi_on_the_ground() -> void:
 	lumi.global_position += Vector3.UP * 0.8
 	_pick_side(lumi)
 	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK + 0.8, 0.1, "the jump goes on")
+
+
+## A beam at the height of the map, so nothing but the map itself could stop his run.
+func test_opening_the_map_on_the_run_keeps_lumi_turned_to_it() -> void:
+	var lumi: Patch = await _lumi_before_a_wall(Vector3(6, 1.2, 0.4), 2.1)
+	lumi.sphere_motor.hv = lumi.forward() * 6.0
+	_pick_side(lumi)
+	var to_map := lumi.forward()
+	for k: int in 30:
+		await get_tree().physics_frame
+	assert_lt(lumi.forward().angle_to(to_map), 0.1, "he still faces the map, not the way he ran")
+	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK, 0.1, "on the raised floor")
 
 
 ## Only the bases of the main route have a row in the list. The others have their picture on the globe.
