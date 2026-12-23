@@ -19,3 +19,5 @@ Open each compressed NumPy archive with pickling off. The arrays are right-hande
 - [crt_80.npz](crt_80.npz) · CRT monitor at the cell edge, slot 34. Inspect the punctured glass, exposed circuit board and copper lead in both rotations.
 
 - [tower_80.npz](tower_80.npz) · Computer case at the cell edge, slot 35. Compare the tipped drive, empty side, exposed card and crease in the metal cover.
+
+- [hatch_80.npz](hatch_80.npz) · Hatchback at the cell edge, slot 36. Check the recessed blue glass, the surviving lens and the gap beneath the bent tailgate.

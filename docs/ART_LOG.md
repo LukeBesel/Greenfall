@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the hatch edge, recessed glass, crushed corner and surviving tail light of the yellow hatchback.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, inspect the existing shop display, entry and apartment modules together at the exact game wall dimensions on Low.
 
 ## Currency icons · for Claude
 
@@ -296,6 +296,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | APPROVED |
 
 ## Large junk
+
+**36 · Hatchback at the cell edge** — [Verdance](bakeoff/codex/production/hatch53_game.jpg) · [Glass and rear corners](bakeoff/codex/production/hatch53_detail.jpg) · [Pile and loose pieces](bakeoff/codex/production/hatch53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The hatch of [hatch.res](../assets/junk/hatch/hatch.res) has an 88 mm lip, a real undercut and recessed rear glass. One tail lamp survives on the less damaged corner. The rear bumper gives up some hidden curvature to keep the lid open at 80 triangles. The glass remains opaque at this distance. The wheels, hood, supports, 2K maps, collider, GLB and ten higher levels stay unchanged.
+
+I inspected front, side and rear views in Verdance on Low at 62° with the 7.25 m camera arm. The two columns show 316 triangles at left and 80 at right. All 32 checks at the approach and departure distances selected the expected meshes. Across 96 upright and tipped placements on road and terrain at three scales and four presets, the lowest point stayed fixed at the switch.
 
 **35 · Computer case at the cell edge** — [Verdance](bakeoff/codex/production/tower53_game.jpg) · [Drive and backplane](bakeoff/codex/production/tower53_detail.jpg) · [Pile and loose pieces](bakeoff/codex/production/tower53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
 
