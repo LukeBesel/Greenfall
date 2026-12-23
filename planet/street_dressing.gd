@@ -24,6 +24,9 @@ const FLOOR_H: float = 3.0
 const BAY: float = 3.0
 enum Canopy { SCALLOP, HOOD, MARQUEE }
 
+const GroundShade := preload("res://planet/ground_shade.gd")
+var _shade: MultiMeshInstance3D = null
+
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
 const AWNING: Array[Color] = [Color(0.27, 0.4, 0.36), Color(0.5, 0.25, 0.18), Color(0.58, 0.46, 0.2),
@@ -363,9 +366,30 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_property(node, "scale", Vector3(1, 0.02, 1), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tw.tween_callback(node.queue_free if level > r.y else node.hide)
 	_apply_surface(animate)
+	_shade_yard()
 	set_process(level >= 4)
 	if _built and old_level != level:
 		solids_changed.emit()
+
+
+## Low only: the contact shade under everything that stands in the yard at this level, in one draw.
+func _shade_yard() -> void:
+	if is_instance_valid(_shade):
+		_shade.queue_free()
+	_shade = null
+	if not GroundShade.wanted():
+		return
+	var bodies: Array[Node] = []
+	for nm: String in _layers:
+		var r: Vector2i = _layer_range(nm)
+		if level < r.x or level > r.y or not is_instance_valid(_layers[nm]):
+			continue
+		var body: Node = (_layers[nm] as Node).get_node_or_null(^"Props")
+		if body:
+			bodies.append(body)
+	_shade = GroundShade.under(bodies, 0.012)
+	if _shade:
+		add_child(_shade)
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own
@@ -3035,17 +3059,17 @@ func _build_planters() -> void:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)
 		_solid_cyl(sp, 0.46, 0.55)  # [world2]
 		# The tub is a closed cylinder: soil below its rim was hidden, and the plants stood on white.
-		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.16, 0.12, 0.09, PAINT), 16)
+		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.13, 0.095, 0.07, FABRIC), 16)  # not PAINT: its wood grain drew light streaks on the soil
 		_tubes.cyl(sp + Vector3(0, 0.12, 0), sp + Vector3(0, 0.16, 0), 0.4, 0.4, CYAN, 16, false, Vector2(18.0, 0.0))
 		var soil: Vector3 = sp + Vector3(0, 0.555, 0)
 		(beds["bush_a"] as Array).append([_tub_plant(soil, 0.44, 0.30), Color(1, 1, 1, _rng.randf() * 0.98)])
-		for k: int in 15:
-			var low: bool = k < 7
-			var a: float = TAU * k / (7.0 if low else 8.0) + _rng.randf_range(-0.3, 0.3)
+		for k: int in 19:
+			var low: bool = k < 9
+			var a: float = TAU * k / (9.0 if low else 10.0) + _rng.randf_range(-0.3, 0.3)
 			var fp: Vector3 = soil + Vector3(cos(a), 0, sin(a)) * (_rng.randf_range(0.24, 0.31) if low else _rng.randf_range(0.04, 0.23))
 			var tint: Color = petals[(tub * 2 + (0 if low else 1)) % petals.size()].lerp(Color.WHITE, _rng.randf_range(0.0, 0.14))
 			tint.a = _rng.randf() * 0.98
-			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.34, 0.44) if low else _rng.randf_range(0.22, 0.36), 0.0 if low else -0.22), tint])
+			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.27, 0.36) if low else _rng.randf_range(0.18, 0.29), 0.0 if low else -0.45), tint])
 		tub += 1
 	for id: String in beds:
 		_tub_bed(id, beds[id])
@@ -3079,7 +3103,7 @@ func _tub_bed(id: String, plants: Array) -> void:
 	bed.multimesh = mm
 	bed.material_override = FloraKit.material()
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	bed.visibility_range_end = 70.0
+	bed.visibility_range_end = 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
 	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
 	_cur.add_child(bed)
 
