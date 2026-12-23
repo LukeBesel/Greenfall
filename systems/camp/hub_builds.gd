@@ -200,11 +200,10 @@ static func listed(world: Node, id: String) -> bool:
 	return YardBuilds.listed(id, _hub_level(world))
 
 
-## False at a far base for what has a marked spot of its own there (the Locker, the Sled Post): bought
-## from this list it would go up in the start yard. The Bot Bay stays on the list: buying the start
-## yard's is also the workbench's second tier (BenchTiers), which no far base's Bay brings.
+## False for the Sled Post at a far base: from this list it would go up in the start yard, and the far
+## base has a marked spot for one of its own.
 static func sold_here(world: Node, id: String) -> bool:
-	return id == "bot_bay" or not FarYard.SPOTS.has(id) or not FarYard.at_far_base(world)
+	return id != SledPost.ID or not FarYard.at_far_base(world)
 
 
 static func entry(world: Node, id: String) -> Dictionary:

@@ -685,8 +685,8 @@ func test_a_player_who_rides_up_to_the_spot_buys_the_sled_post() -> void:
 
 
 ## A workbench lists the start yard's builds wherever it stands: a far base's sold the start yard's Sled
-## Post and Locker while the marked spots beside the player stayed empty.
-func test_a_far_workbench_does_not_sell_what_has_a_spot_there() -> void:
+## Post while the marked spot beside the player stayed empty.
+func test_a_far_workbench_leaves_the_sled_post_to_its_marked_spot() -> void:
 	var was: Dictionary = GameState.world
 	GameState.world = {"hub_level": 2}
 	GameState.flags["bench_tier"] = 1
@@ -698,20 +698,19 @@ func test_a_far_workbench_does_not_sell_what_has_a_spot_there() -> void:
 	var w: Node = yard.so.w
 	yard.so.hub_frame = autofree(HubFrame.new())
 	var rows := func() -> Array: return BenchLists._base(w).map(func(r: Dictionary) -> String: return str(r["id"]))
-	for id: String in [SLED_POST, "locker"]:
-		yard.so.hub_frame.hub = 0
-		assert_has(rows.call(), id, "the start yard's workbench has its own")
-		yard.so.hub_frame.hub = 9
-		assert_eq(yard.site(), 9)
-		assert_does_not_have(rows.call(), id, "base 9's leaves it to the marked spot there")
-		var cubes := GameState.get_currency("cubes").to_float()
-		assert_false(HubBuilds.build(w, id))
-		assert_false(YardBuilds.built(id), "nothing goes up in the start yard")
-		assert_eq(GameState.get_currency("cubes").to_float(), cubes, "no charge")
-		yard.so.hub_frame.hub = 0
-		assert_true(HubBuilds.build(w, id), "at home it is still for sale")
+	yard.so.hub_frame.hub = 0
+	assert_has(rows.call(), SLED_POST, "the start yard's workbench has its own")
 	yard.so.hub_frame.hub = 9
-	assert_true(HubBuilds.available(w).any(func(e: Dictionary) -> bool: return e["id"] == "bot_bay"), "the start yard's Bot Bay is the workbench's tier 2: it stays")
+	assert_eq(yard.site(), 9)
+	assert_does_not_have(rows.call(), SLED_POST, "base 9's leaves it to the marked spot there")
+	var cubes := GameState.get_currency("cubes").to_float()
+	assert_false(HubBuilds.build(w, SLED_POST))
+	assert_false(YardBuilds.built(SLED_POST), "nothing goes up in the start yard")
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes, "no charge")
+	for id: String in ["locker", "bot_bay"]:
+		assert_true(HubBuilds.available(w).any(func(e: Dictionary) -> bool: return e["id"] == id), "the start yard's %s stays on the list" % id)
+	yard.so.hub_frame.hub = 0
+	assert_true(HubBuilds.build(w, SLED_POST), "at home it is still for sale")
 	GameState.world = was
 
 

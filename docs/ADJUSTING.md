@@ -330,7 +330,7 @@ The home base has one list at the workbench, **Upgrades → Base**: what can be 
 | 5 Garden Yard | Signal Tower Mk IV | |
 | Story, no level | the rocket (Garden Row's pad), the Bot Fabricator (Gantry Works awake), the Museum (after Verdance's ending) | |
 
-A far base is level 1 on arrival (Workbench, Bot Bay, and a Sled Post of its own once a hover-sled is owned) and level 2 once its landmark is woken, which opens its Locker. The Locker and the Sled Post are bought at their marked spots there: its workbench, which lists the first base's builds, leaves them out.
+A far base is level 1 on arrival (Workbench, Bot Bay, and a Sled Post of its own once a hover-sled is owned) and level 2 once its landmark is woken, which opens its Locker. The Sled Post is bought at its marked spot there: the workbench, which lists the first base's builds, leaves it out.
 
 Nothing stands after a landing. The start yard has the crashed pod, a broken workbench (E repairs it, free) and a marked spot for the trash bin. Every far base has marked spots only: the trash bin first (it is the first step of every base's chain, `HubPlan.chain`), then the Workbench and the Bot Bay. The Locker is not handed out either: base level 2 opens it. The landing yard on Ochre, Tidewell, Rime and Anvil has marked spots for the trash bin and the workbench, and both are free (`Camp.bench_missing`, played by `--planet-start=ochre --walk-landing`). The trash bin and its scale are free everywhere, because nothing can be earned before they stand. A save from before keeps its workbench, its Locker, and the bin at its start yard and at every base already visited (`Camp.bin_ok`, `FarYard._keep_old_bins`).
 
