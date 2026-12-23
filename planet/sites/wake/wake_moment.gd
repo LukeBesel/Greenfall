@@ -11,8 +11,8 @@ extends Node3D
 ##            ({landmark} and {base} are filled in)
 ##   "sound"  {"name", "pitch", "db"}: the landmark's own voice, first; the score's stinger follows
 ##            "sting_s" seconds later (negative: none)
-##   "acts"   [{"do": "beam", "at": 1.2, ...}]: planet/sites/wake/act_<do>.gd (wake_act.gd says how to
-##            write one), "at" seconds into it; other keys are the act's own. A planet's own act
+##   "acts"   [{"do": "beam", "when": 1.2, ...}]: planet/sites/wake/act_<do>.gd (wake_act.gd says how to
+##            write one), "when" seconds into it; other keys are the act's own. A planet's own act
 ##            gives "script": "res://..." instead of "do"
 ##   "look"   false: the view stays with Lumi. Or {"back", "up", "side", "aim", "hold"}: metres from
 ##            the landmark's foot toward the pad, above it, sideways, the share of its height the
@@ -138,7 +138,7 @@ func begin(i: int) -> bool:
 	for a: Variant in plan.get("acts", []):
 		if a is Dictionary:
 			_due.append(a)
-	_due.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.get("at", 0.0)) < float(b.get("at", 0.0)))
+	_due.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.get("when", 0.0)) < float(b.get("when", 0.0)))
 	var voice: Variant = plan.get("sound", null)
 	if voice is Dictionary and Audio.has_sound(str((voice as Dictionary).get("name", ""))):
 		Audio.play_at(str(voice["name"]), where["top"], float(voice.get("pitch", 1.0)), float(voice.get("db", 0.0)))
@@ -166,7 +166,7 @@ func _process(delta: float) -> void:
 	if _sting_s >= 0.0 and t >= _sting_s:
 		_sting_s = -1.0
 		Audio.music_sting("wake")
-	while not _due.is_empty() and float(_due[0].get("at", 0.0)) <= t:
+	while not _due.is_empty() and float(_due[0].get("when", 0.0)) <= t:
 		var a: WakeAct = _make(_due.pop_front(), site)
 		if a:
 			_live.append(a)

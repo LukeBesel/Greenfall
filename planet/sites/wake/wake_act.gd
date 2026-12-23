@@ -5,7 +5,8 @@ extends Node3D
 ## rocket pad; everything it adds is its own child and goes with it.
 ##   begin()   once, when its time comes: build, first sound
 ##   step(dt)  each frame; `t` is the seconds since begin()
-##   done()    true when it has ended; unless it is overridden, after opts "seconds" (or SECONDS)
+##   done()    true when it has ended; unless it is overridden, after seconds()
+##             (opts "seconds"; override seconds() for another default, SECONDS can't be declared twice)
 ##   rest()    only with `const STAYS: bool = true`: stand as it does afterwards, no motion or sound.
 ##             Called instead of begin() when a woken base is loaded or flown back to
 ## No solid bodies, no light with shadows, nothing across a door or the pad. Calm: nothing flashes
@@ -78,7 +79,7 @@ func ground(p: Vector3) -> Vector3:
 		return p
 	var u: Vector3 = p.normalized()
 	var g: Vector3 = field.terrain.ground(u)
-	if field.cells != null and field.cells.planet.is_water(field.grid.cell_at(u)):
+	if field.is_water(field.grid.cell_at_exact(u)):
 		g -= u * SphereWater.BELOW_LAND
 	return g
 
