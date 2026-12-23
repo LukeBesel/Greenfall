@@ -103,6 +103,11 @@ func setup(c: Dictionary) -> void:
 		strength = 1.0
 	else:
 		left = float(saved.get("left", cfg.get("first_rest", 90.0)))
+	if cfg.has("extra"):  # a planet's own moment, with its own rules (a node script with `weather`)
+		var extra: Node = (load(str(cfg["extra"])) as GDScript).new()
+		extra.name = "Extra"
+		extra.set("weather", self)
+		add_child(extra)
 	if DevHooks.has("weather"):
 		hold(DevHooks.get_s("weather", ""))
 	if DevHooks.has("weather-clean"):
@@ -334,7 +339,10 @@ func color_air(env: Environment, sun: DirectionalLight3D, shader: ShaderMaterial
 		var c := SkyDirector._col(air.get("fog"), env.fog_light_color).lerp(SkyDirector._col(air.get("fog_clean", air.get("fog")), env.fog_light_color), clean)
 		c = c * lerpf(0.22, 1.0, sky.daylight) if air.has("fog") else env.fog_light_color
 		env.fog_light_color = env.fog_light_color.lerp(c, float(air.get("fog_mix", 0.4)) * k)
-		env.fog_density *= lerpf(1.0, clampf(_num(air, "fog_mult", 1.0), 0.3, FOG_MAX), k)
+		var thick: float = clampf(_num(air, "fog_mult", 1.0), 0.3, FOG_MAX)
+		if thick > 1.0:  # a dust storm already fills the distance: the spell adds little to it
+			thick = lerpf(thick, 1.0, clampf(maxf(sky.storm, sky.weather_storm) * 2.0, 0.0, 1.0))
+		env.fog_density *= lerpf(1.0, thick, k)
 		sun.light_energy *= lerpf(1.0, _num(air, "sun", 1.0), k)
 		env.ambient_light_energy *= lerpf(1.0, _num(air, "ambient", 1.0), k)
 	var sk: Dictionary = s.get("sky", {})
