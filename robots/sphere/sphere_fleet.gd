@@ -381,9 +381,12 @@ func apply_preset(clean_pct: float, plant_pct: float) -> void:
 func upgrade_tier(type_id: String) -> bool:
 	if not super(type_id):
 		return false
-	var t: int = tier_of(type_id)
+	var kind: int = tier_of(type_id)
 	for u: Dictionary in crew.robots():
 		if u["type"] == type_id:
+			# A robot can be above its kind: an old save's Seedling or Drip became a Scoopie of its
+			# own level (SaveManager.drop_planting). A bought level never takes one away.
+			var t: int = maxi(int(u["tier"]), kind)
 			u["tier"] = t
 			# The tier affects every base immediately, including robots that
 			# move as records and ones midway through a slow on-screen sweep.
