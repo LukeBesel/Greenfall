@@ -189,3 +189,34 @@ func test_the_credits_scroll_without_a_mouse() -> void:
 	await _pad(JOY_BUTTON_DPAD_UP)
 	assert_lt(sc.scroll_vertical, low, "up scrolls back")
 	assert_eq(get_viewport().gui_get_focus_owner(), page.get_meta("back"), "Back keeps the focus")
+
+
+## The field took the first Esc (it only stopped typing), so leaving the box needed two.
+func test_one_esc_leaves_the_profile_name_boxes() -> void:
+	var pk := ProfilePicker.new()
+	add_child_autofree(pk)
+	pk.visible = true
+	await _frames(4)
+	for box: String in ["_rename", "_ask_name"]:
+		pk.call(box, 1)
+		await _frames(4)
+		assert_true(get_viewport().gui_get_focus_owner() is LineEdit, box + ": ready to type")
+		await _key(KEY_ESCAPE)
+		assert_null(pk.get("_dialog"), box + ": one Esc closes it")
+		assert_true(pk.visible, box + ": and nothing more")
+
+
+## The wide Rocket page hid Close from the d-pad.
+func test_close_is_beside_the_lockers_tabs() -> void:
+	GameState.flags["rocket_tier"] = 2
+	var cl: CanvasLayer = LockerPanel.open_overlay(_world)
+	await _wait(0.5)
+	var lp := cl.find_children("*", "LockerPanel", true, false)[0] as LockerPanel
+	lp.set_editing("rocket")
+	await _frames(4)
+	assert_eq(lp.editing(), "rocket")
+	var to := lp._after.find_valid_focus_neighbor(SIDE_RIGHT) as Button
+	assert_not_null(to)
+	assert_true(to != null and not lp.is_ancestor_of(to) and to.pressed.is_connected(cl.get_meta("shut")), "right of the tab row: Close")
+	(cl.get_meta("shut") as Callable).call()
+	await _wait(0.5)

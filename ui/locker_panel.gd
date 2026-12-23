@@ -17,6 +17,7 @@ var world: Node
 var fleet: Fleet
 var _who: String = "target:lumi"  # "lumi" or a robot name
 var _rail: HBoxContainer
+var _after: Button  # the arrow at the right end of the tab row, beside Close
 var _list: HBoxContainer
 var _scroll: ScrollContainer
 var _who_btns: Array[Button] = []
@@ -121,6 +122,10 @@ static func open_overlay(w: Node) -> CanvasLayer:
 		fit.call()
 		HoloFrame.unfold(frame)
 		var f: Button = lp.first_button()
+		# Close is right of the tab row on every page (the wide Rocket page hid it from the d-pad).
+		if lp._after:
+			lp._after.focus_neighbor_right = lp._after.get_path_to(close)
+			close.focus_neighbor_left = close.get_path_to(lp._after)
 		(f if f else close).grab_focus()).call_deferred()
 	return cl
 
@@ -181,6 +186,8 @@ func _ready() -> void:
 		strip.add_child(arrow)
 		if dir < 0:
 			strip.add_child(sc)
+		else:
+			_after = arrow
 	_list = HBoxContainer.new()
 	_list.alignment = BoxContainer.ALIGNMENT_CENTER
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL

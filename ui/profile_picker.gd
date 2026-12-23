@@ -304,6 +304,7 @@ func _ask_name(n: int) -> void:
 	entry.focus_neighbor_bottom = entry.get_path_to(buttons[1])
 	for button: Button in buttons:
 		button.focus_neighbor_top = button.get_path_to(entry)
+	_esc_leaves(entry)
 	entry.call_deferred("grab_focus")
 
 
@@ -393,6 +394,7 @@ func _rename(n: int) -> void:
 	le.focus_neighbor_bottom = le.get_path_to(row[1])
 	row[0].focus_neighbor_top = row[0].get_path_to(le)
 	row[1].focus_neighbor_top = row[1].get_path_to(le)
+	_esc_leaves(le)
 	le.call_deferred("grab_focus")
 
 
@@ -457,6 +459,15 @@ func _dialog_buttons(box: VBoxContainer, no_text: String, yes_text: String, yes:
 	y.focus_neighbor_left = y.get_path_to(no)
 	_focus_after = back_to
 	return [no, y]
+
+
+## A text field keeps the first Esc to itself (it only stops typing): one press closes the box, as everywhere.
+func _esc_leaves(entry: LineEdit) -> void:
+	entry.gui_input.connect(func(e: InputEvent) -> void:
+		if e.is_action_pressed("ui_cancel") and _dialog:
+			entry.accept_event()
+			_close_dialog()
+			_focus(_focus_after))
 
 
 func _close_dialog() -> void:
