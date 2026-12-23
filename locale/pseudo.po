@@ -8231,8 +8231,8 @@ msgid "PHOTO MODE   Y"
 msgstr "[ÞĤÔŢÔ MÔÐÉ   Ý ~~]"
 
 #: ui/photo_panel.gd:334
-msgid "Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit"
-msgstr "[Ðŕàĝ ôŕbîţ/ļôôķ · Ŵĥééļ ðîšţàñçé · ŴÀŠÐ môvé · Ŕ/F ĥéîĝĥţ · Q/É ŕôļļ · Ž/X žôôm · Ç çàþţûŕé · Ţàb ĥîðé þàñéļ · Ĥ ĥîðé ÛÎ · Éšç éxîţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Drag orbit/look · Wheel distance · {move} move · {r}/{f} height · {q}/{e} roll · {z}/{x} zoom · {c} capture · Tab hide panel · {h} hide UI · Esc exit"
+msgstr "[Ðŕàĝ ôŕbîţ/ļôôķ · Ŵĥééļ ðîšţàñçé · {move} môvé · {r}/{f} ĥéîĝĥţ · {q}/{e} ŕôļļ · {z}/{x} žôôm · {c} çàþţûŕé · Ţàb ĥîðé þàñéļ · {h} ĥîðé ÛÎ · Éšç éxîţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/photo_panel.gd:335
 msgid "PHOTO MODE   Tab"

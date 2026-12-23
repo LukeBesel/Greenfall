@@ -8234,8 +8234,8 @@ msgid "PHOTO MODE   Y"
 msgstr "MODE PHOTO   Y"
 
 #: ui/photo_panel.gd:334
-msgid "Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit"
-msgstr "Glisser orbite/regard · Molette distance · WASD bouger · R/F hauteur · Q/E roulis · Z/X zoom · C capturer · Tab masquer panneau · H masquer ATH · Échap quitter"
+msgid "Drag orbit/look · Wheel distance · {move} move · {r}/{f} height · {q}/{e} roll · {z}/{x} zoom · {c} capture · Tab hide panel · {h} hide UI · Esc exit"
+msgstr "Glisser orbite/regard · Molette distance · {move} bouger · {r}/{f} hauteur · {q}/{e} roulis · {z}/{x} zoom · {c} capturer · Tab masquer panneau · {h} masquer ATH · Échap quitter"
 
 #: ui/photo_panel.gd:335
 msgid "PHOTO MODE   Tab"

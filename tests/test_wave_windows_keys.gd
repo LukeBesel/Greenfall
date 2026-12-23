@@ -1,7 +1,13 @@
 extends GutTest
 ## Keys as the player's own keyboard prints them. The first test holds what Windows answers for real keys
-## (engine source and MapVirtualKeyEx on a Windows laptop): headless has no keyboard to ask.
+## (engine source and MapVirtualKeyEx on a Windows laptop): headless has no keyboard to ask. The second
+## puts a made-up German and French keyboard under photo mode, whose hint named the American letters.
 
+const NAMES := "res://ui/key_names.gd"
+
+
+func after_each() -> void:
+	(load(NAMES) as GDScript).set("pretend", {})
 
 
 func test_windows_names_the_keypad_and_letters_outside_english() -> void:
@@ -24,3 +30,27 @@ func test_windows_names_the_keypad_and_letters_outside_english() -> void:
 		[KEY_W, KEY_W, 0x426, "W"],  # Russian: Ц and W are both on the key
 	]:
 		assert_eq(KeyNames.name_of(names.call("windows_key", k[0], k[1], k[2])), k[3])
+
+
+func test_photo_mode_names_the_keys_it_reads() -> void:
+	assert_string_contains(_hint({}), "WASD")
+	var german := _hint({KEY_Z: KEY_Y, KEY_Y: KEY_Z})
+	assert_string_contains(german, "Y/X")
+	assert_false(german.contains("Z/X"), "the key that zooms says Y there: %s" % german)
+	var french := _hint({KEY_W: KEY_Z, KEY_A: KEY_Q, KEY_Q: KEY_A, KEY_Z: KEY_W})
+	assert_string_contains(french, "ZQSD")
+	assert_string_contains(french, "A/E")
+	assert_string_contains(french, "W/X")
+	assert_false(french.contains("{"), french)
+
+
+## Photo mode's hint line with this keyboard: physical key -> the key printed there.
+func _hint(keyboard: Dictionary) -> String:
+	(load(NAMES) as GDScript).set("pretend", keyboard)
+	var pad := Settings.last_input_pad
+	Settings.last_input_pad = false
+	var panel := PhotoPanel.new()
+	add_child_autofree(panel)
+	panel._update_hints()
+	Settings.last_input_pad = pad
+	return panel._hint.text

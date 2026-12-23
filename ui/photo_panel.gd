@@ -331,5 +331,16 @@ func _update_hints() -> void:
 		_hint.text = tr("RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit")
 		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Y")
 	else:
-		_hint.text = tr("Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit")
+		_hint.text = tr("Drag orbit/look · Wheel distance · {move} move · {r}/{f} height · {q}/{e} roll · {z}/{x} zoom · {c} capture · Tab hide panel · {h} hide UI · Esc exit").format(_keys())
 		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Tab")
+
+
+## Photo mode reads these keys by their place on the keyboard: each is named as the player's own prints it
+## (the key at Z says Y on a German keyboard, WASD says ZQSD on a French one).
+static func _keys() -> Dictionary:
+	var out: Dictionary = {"move": ""}
+	for code: Key in [KEY_W, KEY_A, KEY_S, KEY_D]:
+		out["move"] += KeyNames.label(Settings._key(code))
+	for code: Key in [KEY_R, KEY_F, KEY_Q, KEY_E, KEY_Z, KEY_X, KEY_C, KEY_H]:
+		out[OS.get_keycode_string(code).to_lower()] = KeyNames.label(Settings._key(code))
+	return out
