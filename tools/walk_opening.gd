@@ -79,6 +79,7 @@ static var _quit_skipped: bool = false  # the last _quit_and_continue could not 
 static var _next_so: SliceOrbit  # set by run_dev when the world is rebuilt after a Continue
 static var _full: bool = false
 static var _pad: bool = false
+static var _mouse: Node = null  # tools/walk_mouse.gd: plays with the mouse alone (hold, tap, aim)
 static var _harvest_keys := false
 static var _reloads: bool = true
 static var _ts: float = 1.0
@@ -2258,6 +2259,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		var x: float = dir.dot(fr.x)
 		var z: float = dir.dot(fr.z)
 		var n: float = maxf(absf(x), absf(z))
+		if _mouse:
+			_mouse.set("aim", dir)
 		_hold_action("move_right", x > n * 0.4)
 		_hold_action("move_left", x < -n * 0.4)
 		_hold_action("move_back", z > n * 0.4)
@@ -2528,6 +2531,9 @@ static func _hold_action(action: String, down: bool) -> void:
 	if bool(_keys.get(action, false)) == down:
 		return
 	_keys[action] = down
+	if _mouse:
+		_mouse.call("hold", action, down)
+		return
 	if _pad and action.begins_with("move_"):  # one stick: both directions of an axis share it
 		var x: float = (1.0 if bool(_keys.get("move_right", false)) else 0.0) - (1.0 if bool(_keys.get("move_left", false)) else 0.0)
 		var y: float = (1.0 if bool(_keys.get("move_back", false)) else 0.0) - (1.0 if bool(_keys.get("move_forward", false)) else 0.0)
@@ -2550,6 +2556,9 @@ static func _release_all() -> void:
 static func _tap(action: String) -> void:
 	if action == "interact":
 		await _linger("use")
+	if _mouse:
+		await _mouse.call("tap", action)
+		return
 	await _tree.physics_frame
 	_send(action, true)
 	await _frames(6)

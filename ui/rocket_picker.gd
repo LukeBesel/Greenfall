@@ -99,6 +99,7 @@ func _ready() -> void:
 	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 13)
 	_hint.align_center = true
 	vb.add_child(_hint)
+	CloseButton.inline(vb, tr("Close"), close)
 	get_viewport().size_changed.connect(func() -> void:  # the window or the interface scale changed under the open list
 		if is_open:
 			_fit.call_deferred())

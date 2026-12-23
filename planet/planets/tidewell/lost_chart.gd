@@ -259,7 +259,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var click := event as InputEventMouseButton
 	var go: bool = event.is_action_pressed("interact") or (click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT)
-	var leave: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")
+	var leave: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or CloseButton.leaves(event)
 	if go or leave:
 		get_viewport().set_input_as_handled()
 		_pressed(go)

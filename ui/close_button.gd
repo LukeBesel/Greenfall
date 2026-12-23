@@ -24,6 +24,34 @@ static func add(to: Node, text: String, on_press: Callable, over_pause: bool = f
 	return c
 
 
+## A plain Close button among a screen's own controls, only there when the mouse plays alone: for a
+## screen whose key line is all it has (the map, the solar system, the rocket's list).
+static func inline(to: Node, text: String, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size = Vector2(120, 38)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Inst.secondary(b)
+	b.pressed.connect(on_press)
+	b.visible = Settings.mouse_only
+	var follow := func() -> void: b.visible = Settings.mouse_only
+	Settings.changed.connect(follow)
+	b.tree_exiting.connect(func() -> void:
+		if Settings.changed.is_connected(follow):
+			Settings.changed.disconnect(follow))
+	to.add_child(b)
+	return b
+
+
+## With the mouse alone a right click leaves a view that looks round with it (no pointer to click with).
+static func leaves(event: InputEvent) -> bool:
+	var mb := event as InputEventMouseButton
+	return Settings.mouse_only and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT
+
+
 ## The press of a key a screen listens for, without the key. After this frame's events: the button is
 ## pressed in the middle of one. The Input singleton never sees it, so nothing stays down.
 static func send(from: Node, action: String) -> void:

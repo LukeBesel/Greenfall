@@ -67,6 +67,7 @@ var _home_yaw: float = 0.0  # the view that looks at Lumi
 var _home_pitch: float = 0.3
 var _homing: bool = false
 var _find_btn: Button
+var _close_btn: Button  # with the mouse alone
 var _first_hint: PromptLabel
 var _hub_list: VBoxContainer
 var _pct: Label
@@ -375,6 +376,7 @@ func _ready() -> void:
 	_holo_button(_find_btn)
 	_find_btn.pressed.connect(find_lumi)
 	_controls.add_child(_find_btn)
+	_close_btn = CloseButton.inline(_controls, tr("Close"), func() -> void: CloseButton.send(self, "open_globe"))
 	_top_plate = top
 	_left_card = left
 	left.minimum_size_changed.connect(_fit_survey)

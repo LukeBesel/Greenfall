@@ -918,6 +918,7 @@ func _controls() -> HFlowContainer:
 	_sync_accept_hint()
 	row.add_child(_accept_hint)
 	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 13, ink))
+	CloseButton.inline(row, tr("Back"), func() -> void: CloseButton.send(self, "ui_cancel"))
 	return row
 
 

@@ -41,6 +41,8 @@ func _ready() -> void:
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("walk-mouse"):  # from the title with the mouse alone (tools/walk_mouse.gd)
+		(load("res://tools/walk_mouse.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach_title(get_tree())
 	SaidLately.lines.clear()

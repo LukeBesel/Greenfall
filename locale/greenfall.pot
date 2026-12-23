@@ -145,7 +145,7 @@ msgstr ""
 msgid "Goals"
 msgstr ""
 
-#: autoload/Settings.gd:24 ui/globe_view.gd:232 ui/juno_hub.gd:21
+#: autoload/Settings.gd:24 ui/globe_view.gd:233 ui/juno_hub.gd:21
 #: ui/mouse_bar.gd:13
 msgid "Map"
 msgstr ""
@@ -183,7 +183,7 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: autoload/Settings.gd:56
+#: autoload/Settings.gd:56 ui/key_hints.gd:24
 msgid "Menu"
 msgstr ""
 
@@ -231,75 +231,75 @@ msgstr ""
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:1343
+#: autoload/Settings.gd:1339
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:1344
+#: autoload/Settings.gd:1340
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:1345
+#: autoload/Settings.gd:1341
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:1346
+#: autoload/Settings.gd:1342
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:1347
+#: autoload/Settings.gd:1343
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:1348
+#: autoload/Settings.gd:1344
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:1350 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:1346 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:1355
+#: autoload/Settings.gd:1351
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:1355
+#: autoload/Settings.gd:1351
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:1356
+#: autoload/Settings.gd:1352
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:1356
+#: autoload/Settings.gd:1352
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:1357
+#: autoload/Settings.gd:1353
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:1357
+#: autoload/Settings.gd:1353
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:1358
+#: autoload/Settings.gd:1354
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:1358
+#: autoload/Settings.gd:1354
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:1391
+#: autoload/Settings.gd:1389
 msgid "Right-click"
 msgstr ""
 
-#: autoload/Settings.gd:1395 ui/mouse_bar.gd:12
+#: autoload/Settings.gd:1393 ui/mouse_bar.gd:12
 msgid "Bale"
 msgstr ""
 
-#: autoload/Settings.gd:1396
+#: autoload/Settings.gd:1394
 msgid "%s or %s"
 msgstr ""
 
@@ -565,7 +565,7 @@ msgstr ""
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr ""
 
-#: core/pace.gd:408 tools/walk_opening.gd:543
+#: core/pace.gd:408 tools/walk_opening.gd:544
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
@@ -1943,7 +1943,7 @@ msgstr ""
 msgid "Awake: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:545 ui/rocket_picker.gd:213
+#: planet/sites/hub_purpose.gd:545 ui/rocket_picker.gd:214
 msgid "New"
 msgstr ""
 
@@ -1952,7 +1952,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:569 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
-#: ui/globe_view.gd:895 ui/system_map.gd:942
+#: ui/globe_view.gd:897 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr ""
 
@@ -2016,7 +2016,7 @@ msgstr ""
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:496 ui/globe_view.gd:612 ui/rockets_panel.gd:116
+#: planet/sites/orbit_sites.gd:496 ui/globe_view.gd:614 ui/rockets_panel.gd:116
 msgid "%s site"
 msgstr ""
 
@@ -2357,7 +2357,7 @@ msgstr ""
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:405 ui/globe_view.gd:770
+#: ui/bench_bots.gd:405 ui/globe_view.gd:772
 msgid "Not enough %s"
 msgstr ""
 
@@ -2764,12 +2764,12 @@ msgstr ""
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:428 ui/globe_view.gd:867 ui/globe_view.gd:878
-#: ui/globe_view.gd:888 ui/system_map.gd:733
+#: robots/sphere/command_overlay.gd:428 ui/globe_view.gd:869 ui/globe_view.gd:880
+#: ui/globe_view.gd:890 ui/system_map.gd:733
 msgid "%s%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:429 ui/globe_view.gd:879
+#: robots/sphere/command_overlay.gd:429 ui/globe_view.gd:881
 msgid "%s of %s hexes"
 msgstr ""
 
@@ -2781,15 +2781,15 @@ msgstr ""
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:626 ui/globe_view.gd:894
+#: robots/sphere/command_overlay.gd:626 ui/globe_view.gd:896
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:292
+#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:293
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:282 ui/hud.gd:783
+#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:283 ui/hud.gd:783
 #: ui/settings_panel.gd:1301 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
@@ -3169,7 +3169,7 @@ msgstr ""
 msgid "Time played"
 msgstr ""
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:455
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:457
 msgid "Wishlist on Steam"
 msgstr ""
 
@@ -3181,11 +3181,11 @@ msgstr ""
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1254 ui/main_menu.gd:708
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1254 ui/main_menu.gd:710
 msgid "%dh %02dm"
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/fabricator_panel.gd:143 ui/globe_view.gd:1116
+#: steam/demo_end_screen.gd:124 ui/fabricator_panel.gd:143 ui/globe_view.gd:1118
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr ""
@@ -3729,13 +3729,13 @@ msgid "Fly to %s"
 msgstr ""
 
 #: story/objectives.gd:417 story/objectives.gd:736 story/objectives.gd:1647
-#: ui/bench_lists.gd:19 ui/globe_view.gd:335 ui/locker_editors.gd:333
+#: ui/bench_lists.gd:19 ui/globe_view.gd:336 ui/locker_editors.gd:333
 #: ui/locker_panel.gd:314 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr ""
 
 #: story/objectives.gd:417 story/objectives.gd:564 tools/walk_opening_drive.gd:1218
-#: ui/rocket_picker.gd:267
+#: ui/rocket_picker.gd:268
 msgid "Other planets"
 msgstr ""
 
@@ -3756,7 +3756,7 @@ msgstr ""
 msgid "Return to Landing Yard on Verdance"
 msgstr ""
 
-#: story/objectives.gd:602 ui/rocket_picker.gd:258 ui/system_map.gd:871
+#: story/objectives.gd:602 ui/rocket_picker.gd:259 ui/system_map.gd:871
 #: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr ""
@@ -3948,7 +3948,7 @@ msgid "Release %s"
 msgstr ""
 
 #: story/objectives.gd:1744 story/survey_route.gd:220 story/survey_route.gd:227
-#: systems/glim/glim_guide.gd:766 ui/system_map.gd:944
+#: systems/glim/glim_guide.gd:766 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
@@ -4013,7 +4013,7 @@ msgstr ""
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3778 story/objectives.gd:4303 tools/walk_opening.gd:1386
+#: story/objectives.gd:3778 story/objectives.gd:4303 tools/walk_opening.gd:1387
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
@@ -4110,7 +4110,7 @@ msgstr ""
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4710 ui/rocket_picker.gd:189
+#: story/objectives.gd:4710 ui/rocket_picker.gd:190
 msgid "%.1f km"
 msgstr ""
 
@@ -4147,10 +4147,10 @@ msgid "Signal %d%%. WREN is clearer now."
 msgstr ""
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:466
-#: ui/document_view.gd:54 ui/document_view.gd:95 ui/juno_hub.gd:536
-#: ui/juno_hub.gd:537 ui/locker_panel.gd:87 ui/mouse_bar.gd:14
-#: ui/photo_panel.gd:101 ui/profile_picker.gd:414 ui/telescope_view.gd:393
-#: ui/tunes_picker.gd:348
+#: ui/document_view.gd:54 ui/document_view.gd:95 ui/globe_view.gd:379
+#: ui/juno_hub.gd:536 ui/juno_hub.gd:537 ui/locker_panel.gd:87
+#: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:414
+#: ui/rocket_picker.gd:102 ui/telescope_view.gd:393 ui/tunes_picker.gd:348
 msgid "Close"
 msgstr ""
 
@@ -4226,7 +4226,7 @@ msgstr ""
 msgid "Build the trash bin  {interact}"
 msgstr ""
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:396 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:397 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr ""
 
@@ -5840,8 +5840,8 @@ msgid "Scan %d times with Juno"
 msgstr ""
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:531 ui/key_hints.gd:18 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:308 ui/mouse_bar.gd:13
+#: ui/juno_hub.gd:531 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/key_hints.gd:31 ui/locker_panel.gd:308 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
 msgstr ""
@@ -6206,7 +6206,7 @@ msgid "Base"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:459
+#: tools/walk_opening.gd:1193 tools/walk_pad.gd:580 ui/main_menu.gd:461
 #: ui/pause_menu.gd:155 ui/pause_menu.gd:300
 msgid "Quit"
 msgstr ""
@@ -6221,7 +6221,7 @@ msgid "Watch the opening again"
 msgstr ""
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:104 ui/main_menu.gd:438 ui/profile_picker.gd:160
+#: ui/ending_stats.gd:104 ui/main_menu.gd:440 ui/profile_picker.gd:160
 msgid "Continue"
 msgstr ""
 
@@ -6250,13 +6250,14 @@ msgstr ""
 msgid "Erase and start"
 msgstr ""
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:456
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:458
 #: ui/pause_menu.gd:151
 msgid "Settings"
 msgstr ""
 
 #: tools/title_walk.gd:254 ui/key_names.gd:14 ui/licenses_page.gd:49
-#: ui/profile_picker.gd:61 ui/settings_panel.gd:277 ui/world_picker.gd:55
+#: ui/profile_picker.gd:61 ui/settings_panel.gd:277 ui/system_map.gd:921
+#: ui/world_picker.gd:55
 msgid "Back"
 msgstr ""
 
@@ -6268,28 +6269,32 @@ msgstr ""
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr ""
 
-#: tools/ui_audit_run.gd:1419 ui/main_menu.gd:83 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1419 ui/main_menu.gd:85 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr ""
 
-#: tools/ui_audit_run.gd:1420 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1420 ui/main_menu.gd:86
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr ""
 
-#: tools/ui_audit_run.gd:1421 ui/main_menu.gd:85
+#: tools/ui_audit_run.gd:1421 ui/main_menu.gd:87
 msgid "Keep {preset}"
 msgstr ""
 
-#: tools/ui_audit_run.gd:1421 ui/main_menu.gd:85
+#: tools/ui_audit_run.gd:1421 ui/main_menu.gd:87
 msgid "Use {preset}"
 msgstr ""
 
-#: tools/walk_homecoming.gd:40 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1040
+#: tools/walk_homecoming.gd:40 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1041
 msgid "Build the drive"
 msgstr ""
 
 #: tools/walk_map.gd:81 ui/hud.gd:754
 msgid "%s  BASE"
+msgstr ""
+
+#: tools/walk_mouse.gd:352 ui/access_rows.gd:59
+msgid "Play with the mouse only"
 msgstr ""
 
 #: tools/walk_museum.gd:91 ui/codex_screen.gd:793 ui/codex_screen.gd:848
@@ -6298,28 +6303,28 @@ msgstr ""
 msgid "Not found yet"
 msgstr ""
 
-#: tools/walk_opening.gd:412 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:413 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
-#: tools/walk_opening.gd:567 ui/objective_card.gd:554
+#: tools/walk_opening.gd:568 ui/objective_card.gd:554
 msgid "Optional bench upgrades"
 msgstr ""
 
-#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:225
+#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:226
 msgid "Fly"
 msgstr ""
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:442
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:444
 #: ui/profile_picker.gd:351 ui/tunes_picker.gd:602
 msgid "Play"
 msgstr ""
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1078
+#: tools/walk_travel.gd:1484 ui/system_map.gd:1079
 msgid "Rocket not ready"
 msgstr ""
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:294 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:295 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr ""
 
@@ -6441,10 +6446,6 @@ msgstr ""
 
 #: ui/access_rows.gd:58
 msgid "No need to hold the button for the highest jump."
-msgstr ""
-
-#: ui/access_rows.gd:59
-msgid "Play with the mouse only"
 msgstr ""
 
 #: ui/access_rows.gd:60
@@ -6584,7 +6585,7 @@ msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr ""
 
 #: ui/ark_bridge.gd:180 ui/glim_panel.gd:81 ui/photo_panel.gd:145
-#: ui/rocket_picker.gd:99 ui/rocket_picker.gd:283
+#: ui/rocket_picker.gd:99 ui/rocket_picker.gd:284
 msgid "{ui_cancel}  close"
 msgstr ""
 
@@ -6592,7 +6593,7 @@ msgstr ""
 msgid "WORLD %d"
 msgstr ""
 
-#: ui/ark_bridge.gd:226 ui/rocket_picker.gd:214 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:226 ui/rocket_picker.gd:215 ui/world_picker.gd:115
 msgid "Not visited yet"
 msgstr ""
 
@@ -6604,7 +6605,7 @@ msgstr ""
 msgid "restored"
 msgstr ""
 
-#: ui/ark_bridge.gd:236 ui/frontier_rockets.gd:40 ui/system_map.gd:1066
+#: ui/ark_bridge.gd:236 ui/frontier_rockets.gd:40 ui/system_map.gd:1067
 msgid "You are here"
 msgstr ""
 
@@ -6624,7 +6625,7 @@ msgstr ""
 msgid "The Cradle has to come home first."
 msgstr ""
 
-#: ui/ark_bridge.gd:288 ui/frontier_rockets.gd:42 ui/globe_view.gd:625
+#: ui/ark_bridge.gd:288 ui/frontier_rockets.gd:42 ui/globe_view.gd:627
 #: ui/rockets_panel.gd:132 ui/system_map.gd:880
 msgid "Launch"
 msgstr ""
@@ -6811,7 +6812,7 @@ msgstr ""
 msgid "Build next"
 msgstr ""
 
-#: ui/bench_bots.gd:537 ui/globe_view.gd:232 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:537 ui/globe_view.gd:233 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr ""
@@ -6852,11 +6853,11 @@ msgstr ""
 msgid "You’ll need %s to refill the reserve."
 msgstr ""
 
-#: ui/bench_bots.gd:778 ui/globe_view.gd:884
+#: ui/bench_bots.gd:778 ui/globe_view.gd:886
 msgid "This base"
 msgstr ""
 
-#: ui/bench_lists.gd:19 ui/juno_hub.gd:531 ui/key_hints.gd:124
+#: ui/bench_lists.gd:19 ui/juno_hub.gd:531 ui/key_hints.gd:128
 #: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1301
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -7600,7 +7601,7 @@ msgstr ""
 msgid "Locked: %s"
 msgstr ""
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:389
+#: ui/credits_roll.gd:14 ui/main_menu.gd:391
 msgid "One small robot. One very big cleanup."
 msgstr ""
 
@@ -7826,7 +7827,7 @@ msgstr ""
 msgid "KEEPSAKES"
 msgstr ""
 
-#: ui/extras_panel.gd:285 ui/globe_view.gd:301
+#: ui/extras_panel.gd:285 ui/globe_view.gd:302
 msgid "Bases"
 msgstr ""
 
@@ -8141,130 +8142,130 @@ msgstr ""
 msgid "Match Lumi"
 msgstr ""
 
-#: ui/globe_view.gd:282 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:283 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr ""
 
-#: ui/globe_view.gd:282
+#: ui/globe_view.gd:283
 msgid "Green"
 msgstr ""
 
-#: ui/globe_view.gd:292
+#: ui/globe_view.gd:293
 msgid "In progress"
 msgstr ""
 
-#: ui/globe_view.gd:292 ui/globe_view.gd:300 ui/system_map.gd:826
+#: ui/globe_view.gd:293 ui/globe_view.gd:301 ui/system_map.gd:826
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr ""
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:299
 msgid "Not cleaned yet"
 msgstr ""
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:299
 msgid "Cleaned"
 msgstr ""
 
-#: ui/globe_view.gd:299
+#: ui/globe_view.gd:300
 msgid "Greening"
 msgstr ""
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:300 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr ""
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:300 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr ""
 
-#: ui/globe_view.gd:300
+#: ui/globe_view.gd:301
 msgid "Cities"
 msgstr ""
 
-#: ui/globe_view.gd:320 ui/late_menu.gd:21
+#: ui/globe_view.gd:321 ui/late_menu.gd:21
 msgid "Solar system"
 msgstr ""
 
-#: ui/globe_view.gd:335
+#: ui/globe_view.gd:336
 msgid "Travel between bases"
 msgstr ""
 
-#: ui/globe_view.gd:360
+#: ui/globe_view.gd:361
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:372 ui/globe_view.gd:1460
+#: ui/globe_view.gd:373 ui/globe_view.gd:1462
 msgid "Find Lumi"
 msgstr ""
 
-#: ui/globe_view.gd:622
+#: ui/globe_view.gd:624
 msgid "%d sectors away"
 msgstr ""
 
-#: ui/globe_view.gd:804
+#: ui/globe_view.gd:806
 msgid "%s HEXES CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:806
+#: ui/globe_view.gd:808
 msgid "Map made %s ago%s"
 msgstr ""
 
-#: ui/globe_view.gd:806
+#: ui/globe_view.gd:808
 msgid "   ·   OUTDATED"
 msgstr ""
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:809
 msgid "New map      %s"
 msgstr ""
 
-#: ui/globe_view.gd:829
+#: ui/globe_view.gd:831
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr ""
 
-#: ui/globe_view.gd:868 ui/globe_view.gd:1983
+#: ui/globe_view.gd:870 ui/globe_view.gd:1985
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/globe_view.gd:869 ui/globe_view.gd:889 ui/system_map.gd:950
+#: ui/globe_view.gd:871 ui/globe_view.gd:891 ui/system_map.gd:951
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
-#: ui/globe_view.gd:920
+#: ui/globe_view.gd:922
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:1058
+#: ui/globe_view.gd:1060
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/globe_view.gd:1096
+#: ui/globe_view.gd:1098
 msgid "of the ground around your bases is clean"
 msgstr ""
 
-#: ui/globe_view.gd:1098
+#: ui/globe_view.gd:1100
 msgid "of the planet is clean  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1447
+#: ui/globe_view.gd:1449
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr ""
 
-#: ui/globe_view.gd:1448
+#: ui/globe_view.gd:1450
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr ""
 
-#: ui/globe_view.gd:1453 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
+#: ui/globe_view.gd:1455 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
 #: ui/tunes_picker.gd:389
 msgid "%s  close"
 msgstr ""
 
-#: ui/globe_view.gd:1459
+#: ui/globe_view.gd:1461
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
@@ -8467,8 +8468,8 @@ msgstr ""
 msgid "Finish"
 msgstr ""
 
-#: ui/juno_hub.gd:107 ui/juno_hub.gd:535 ui/rocket_picker.gd:282
-#: ui/system_map.gd:927
+#: ui/juno_hub.gd:107 ui/juno_hub.gd:535 ui/rocket_picker.gd:283
+#: ui/system_map.gd:928
 msgid "{ui_accept}  confirm"
 msgstr ""
 
@@ -8492,35 +8493,35 @@ msgstr ""
 msgid "There, that one is done. On to the next."
 msgstr ""
 
-#: ui/key_hints.gd:20
+#: ui/key_hints.gd:21
 msgid "press bale"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "map"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "goals"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "scoop"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "use"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "move"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:31
 msgid "boost"
 msgstr ""
 
-#: ui/key_hints.gd:30
+#: ui/key_hints.gd:32
 msgid "jump"
 msgstr ""
 
@@ -9126,75 +9127,75 @@ msgctxt "saved look"
 msgid "Clear"
 msgstr ""
 
-#: ui/main_menu.gd:393
+#: ui/main_menu.gd:395
 msgid "DEMO  ·  the first district"
 msgstr ""
 
-#: ui/main_menu.gd:449
+#: ui/main_menu.gd:451
 msgid "Add new, rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:449
+#: ui/main_menu.gd:451
 msgid "Rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:450 ui/profile_picker.gd:44
+#: ui/main_menu.gd:452 ui/profile_picker.gd:44
 msgid "Profiles"
 msgstr ""
 
-#: ui/main_menu.gd:468
+#: ui/main_menu.gd:470
 msgid "Made with Godot"
 msgstr ""
 
-#: ui/main_menu.gd:708
+#: ui/main_menu.gd:710
 msgid "%dm"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Jan"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Feb"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Mar"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Apr"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "May"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Jun"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Jul"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Aug"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Sep"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Oct"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Nov"
 msgstr ""
 
-#: ui/main_menu.gd:719
+#: ui/main_menu.gd:721
 msgid "Dec"
 msgstr ""
 
@@ -9625,12 +9626,12 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: ui/prompt_glyph.gd:78
+#: ui/prompt_glyph.gd:80
 msgctxt "key"
 msgid "Arrows"
 msgstr ""
 
-#: ui/prompt_glyph.gd:91
+#: ui/prompt_glyph.gd:93
 msgctxt "key"
 msgid "double-tap %s"
 msgstr ""
@@ -9773,19 +9774,19 @@ msgstr ""
 msgid "ROCKET"
 msgstr ""
 
-#: ui/rocket_picker.gd:81 ui/rocket_picker.gd:154
+#: ui/rocket_picker.gd:81 ui/rocket_picker.gd:155
 msgid "Where to?"
 msgstr ""
 
-#: ui/rocket_picker.gd:169
+#: ui/rocket_picker.gd:170
 msgid "No other bases found yet."
 msgstr ""
 
-#: ui/rocket_picker.gd:302
+#: ui/rocket_picker.gd:303
 msgid "An idle robot you bring will work at the new base."
 msgstr ""
 
-#: ui/rocket_picker.gd:311
+#: ui/rocket_picker.gd:312
 msgid "Fly with %s"
 msgstr ""
 
@@ -10638,31 +10639,31 @@ msgstr ""
 msgid "{ui_left}{ui_right}  planet"
 msgstr ""
 
-#: ui/system_map.gd:927
+#: ui/system_map.gd:928
 msgid "{ui_accept}  zoom"
 msgstr ""
 
-#: ui/system_map.gd:939
+#: ui/system_map.gd:940
 msgid "%d%% clean"
 msgstr ""
 
-#: ui/system_map.gd:948
+#: ui/system_map.gd:949
 msgid "%s: %s%% clean"
 msgstr ""
 
-#: ui/system_map.gd:993
+#: ui/system_map.gd:994
 msgid "The trip home"
 msgstr ""
 
-#: ui/system_map.gd:996
+#: ui/system_map.gd:997
 msgid "Fuel"
 msgstr ""
 
-#: ui/system_map.gd:996
+#: ui/system_map.gd:997
 msgid "Power"
 msgstr ""
 
-#: ui/system_map.gd:1068
+#: ui/system_map.gd:1069
 msgid "Not discovered yet"
 msgstr ""
 

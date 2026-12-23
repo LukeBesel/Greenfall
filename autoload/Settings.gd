@@ -1363,6 +1363,8 @@ static func event_label(ev: InputEvent) -> String:
 func prompt_binding(action: String, pad: bool) -> InputEvent:
 	if mouse_only and not pad and action == "interact" and find_conflict("cube", _mouse(MOUSE_BUTTON_RIGHT)) == "":
 		return _mouse(MOUSE_BUTTON_RIGHT)
+	if mouse_only and not pad and action == "jump" and SphereInput.mouse_free(MOUSE_BUTTON_WHEEL_UP):
+		return _mouse(MOUSE_BUTTON_WHEEL_UP)
 	var ev := binding(action, pad)
 	return ev if ev != null else binding(action, not pad)
 

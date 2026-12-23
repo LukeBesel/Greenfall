@@ -13,6 +13,7 @@ const NAME_PX: int = 14
 const KEY_PX: int = 13
 
 const MOVE: String = "@move"  # the four move keys as one cap
+const BAR: String = "@bar"
 const BOOST: String = "@boost"  # double-tap W; its button on a controller
 # l10n:begin
 const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"]]
@@ -20,6 +21,7 @@ const FULL: Array = [
 	[MOVE, "move"], ["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["jump", "jump"], [BOOST, "boost"],
 	["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"],
 ]
+const SHORT_MOUSE: Array = [[BAR, "Menu"]]  # Settings.mouse_only: the wheel turned down opens the bar with the rest
 # l10n:end
 
 
@@ -106,14 +108,16 @@ func _items() -> Array:
 
 ## [onboard2] QA P2: "press bale" only once Lumi has the Baler.
 static func items_for(full: bool, baler: bool) -> Array:
+	var mouse: bool = Settings.mouse_only and not Settings.last_input_pad and SphereInput.mouse_free(MOUSE_BUTTON_WHEEL_DOWN)
 	if not full:
-		return SHORT
-	return FULL.filter(func(it: Array) -> bool: return baler or str(it[0]) != "cube")
+		return SHORT_MOUSE if mouse else SHORT
+	var all: Array = FULL.filter(func(it: Array) -> bool: return baler or str(it[0]) != "cube")
+	return all.slice(0, all.size() - 4) + SHORT_MOUSE if mouse else all
 
 
 func _signature() -> String:
 	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(Glim.is_found()) + TranslationServer.get_locale() + str(Settings.text_factor())
-	s += str(Settings.last_input_pad)
+	s += str(Settings.last_input_pad) + str(Settings.mouse_only)
 	for it: Array in _items():
 		s += str(it[0]) + ","
 	return s

@@ -411,6 +411,10 @@ func _screens_part() -> void:
 	WalkHome._set_money(100000.0, 1000.0)
 	await _wait(2.0)
 
+	if DevHooks.get_s("walk-controller-pick", "") == "music":  # dev: these two only
+		await _command()
+		await _from_pause("radio", "Music", "TunesPicker")
+		return
 	if DevHooks.has("walk-controller-pick"):  # dev: two screens only
 		await _from_pause("photo mode", "Photo mode", "PhotoMode")
 		await _from_pause("ark bridge", "Ark Bridge", "ArkBridge")
@@ -469,7 +473,7 @@ func _pause_screen() -> void:
 		for k: int in 6:
 			await _press(JOY_BUTTON_RIGHT_SHOULDER)
 			await _wait(0.3)
-			await _audit(sp, "tab %d " % k, false, sp.get("_tab") != 3)  # Controls lists the keys on purpose
+			await _audit(sp, "tab %d " % k, false, sp.get("_tab") not in [3, 5])  # Controls and "Play with the mouse only" name keys on purpose
 		await _close_with_b(func() -> bool: return sp.is_open)
 		_check(pm.is_open and _focus() == st, "after B the focus is not back on Settings (%s)" % _fname(_focus()))
 		_put_back(keep)
@@ -560,8 +564,12 @@ func _orders() -> void:
 			await _press(JOY_BUTTON_Y)
 	# The robot under the reticle: it walks, so the view goes after it.
 	var under: bool = false
-	for k: int in 40:
-		cmd.cam.command_focus = cmd.crew.unit_dir(multi)
+	for k: int in 60:
+		# The view leans: what the reticle is on lies a little off the point the camera follows.
+		var to: Vector3 = cmd.crew.unit_dir(multi)
+		var on: Vector3 = SphereCommand.pick_dir(cmd.cam.camera, cmd.cam.get_viewport().get_visible_rect().size * 0.5, cmd.surface)
+		if on != Vector3.ZERO:
+			cmd.cam.command_focus = (cmd.cam.command_focus + (to - on) * 0.5).normalized() if k > 0 else to
 		await _wait(0.1)
 		under = is_same(cmd.hover_unit, multi)
 		if under:
@@ -961,7 +969,13 @@ func _audit(root: Node, label: String = "", may_be_bare: bool = false, scan: boo
 	var missed: Array[String] = []
 	for w: Variant in want:
 		if is_instance_valid(w) and (w as Control).is_visible_in_tree() and not seen.has((w as Control).get_instance_id()):
-			missed.append(_fname(w))
+			# Standing on another item can switch it off (Play, for a CD that cannot play here): from the
+			# item the page opened with, straight to it.
+			if is_instance_valid(start) and start.is_visible_in_tree():
+				start.grab_focus()
+				await _wait(0.3)
+			if MenuNav._dead(w) or not await _go_to(w):
+				missed.append(_fname(w))
 	_check(missed.is_empty(), "%sthe D-pad cannot reach %d of %d: %s" % [label, missed.size(), want.size(), ", ".join(missed.slice(0, 8))])
 	if is_instance_valid(start) and start.is_visible_in_tree():
 		start.grab_focus()

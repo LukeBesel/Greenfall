@@ -173,7 +173,7 @@ func _job_save(site: int, step: Dictionary) -> Dictionary:
 
 
 func test_a_base_job_finished_for_the_player_is_saved_as_if_played() -> void:
-	assert_eq(_all_jobs().size(), 17, "Tidewell's five and Anvil's twelve")
+	assert_eq(_all_jobs().size(), 20, "Tidewell's eight and Anvil's twelve")
 	for found: Array in _all_jobs():
 		var site: int = found[1]
 		var step: Dictionary = found[2]
