@@ -73,7 +73,7 @@ static func run(tree: SceneTree) -> void:
 			continue
 		var pad: Transform3D = sm.sites[i]["transform"]
 		var up: Vector3 = pad.basis.y.normalized()
-		var core: Vector3 = pad.origin
+		var core: Vector3 = pad * sm.prefab(i).yard_frame.origin  # [anvil-old] the yard's middle: three bases keep it off the site's
 		var foot: Vector3 = lm["pos"]
 		var top: Vector3 = lm["top"]
 		var to_lm: Vector3 = (foot - core).slide(up).normalized()

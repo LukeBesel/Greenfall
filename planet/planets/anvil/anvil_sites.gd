@@ -50,9 +50,9 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 		"foundry_yard":
 			_foundry_yard(kit, root, stage, restoration)
 		"foundry_tower":
-			_foundry_tower(kit, root, stage, restoration)
+			_foundry_tower(kit, root, stage, restoration, opts.has("hub"))
 		"lava_forge":
-			_lava_forge(kit, root, stage, restoration)
+			_lava_forge(kit, root, stage, restoration, opts.has("hub"))
 		"ruined_smelter":
 			_ruined_smelter(kit, root, stage, restoration)
 		_:
@@ -700,7 +700,7 @@ static func _landing_pad(root: Node3D, b: KitMesh.Builder, site_id: String) -> v
 			b.box("hazard", Vector3(0.2, 0.012, 1.4), pad.translated_local(Vector3(x * 3.7, 0.006, z * 2.9)), 0)
 
 
-static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
+static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, base: bool = false) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
 	var b := _b(stage, 21, AnvilKit.FOUNDRY)
@@ -710,6 +710,8 @@ static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration:
 	root.set_meta("landmark", {"pos": Vector3(12.5, 0, 6.5), "top": Vector3(0, 122, 0)})
 	ground_patch(kit, root, 42.0, 202)
 	_kit_patch(root, Vector2(28, 28), stage, 9, Vector3.ZERO, 20.0)
+	if base:  # [anvil-old] the player's yard is paved like every other base's, up to the landing pad
+		_kit_patch(root, Vector2(15, 22), stage, 10, Vector3(29.0, 0, -2.0))
 	AnvilKit.stack(b, AnvilKit.x(Vector3.ZERO), 118.0, 7.0, 3)
 	# Buttresses: four lattice legs braced to the first gallery, on concrete feet.
 	for k: int in 4:
@@ -760,12 +762,12 @@ static func _forge_works(b: KitMesh.Builder, f: Vector3) -> void:
 	var st: String = b.state
 	var broken: bool = st == "broken"
 	var shell: String = "rusty" if broken else "paint:main"
-	var stoves: Array[Vector3] = [Vector3(-23, 0, -23), Vector3(-17.5, 0, -31.5), Vector3(-8, 0, -35)]
+	var stoves: Array[Vector3] = [Vector3(-24, 0, -23), Vector3(-18, 0, -32.5), Vector3(-7, 0, -37)]
 	var main_pts := PackedVector3Array()
 	for k: int in stoves.size():
 		var c: Vector3 = stoves[k]
-		var h: float = 19.0 + k * 1.5
-		var r: float = 3.1
+		var h: float = 21.0 + k * 2.5
+		var r: float = 3.6
 		var t: Transform3D = AnvilKit.x(c)
 		b.add("concrete", KitMesh.bevel_cylinder(r + 0.9, 1.2, 0.15, 12), t)
 		var p := PackedVector3Array([Vector3(r, 1.0, 1), Vector3(r, h, 0)])
@@ -843,7 +845,7 @@ static func _forge_works(b: KitMesh.Builder, f: Vector3) -> void:
 			b.add("trim:warm", KitMesh.bevel_box(Vector3(0.1, 0.1, run.length() - 1.0), 0.02), Transform3D(bs, foot + run * 0.5 + bs.x * sx3 * 1.74 + bs.y * 0.1))
 
 
-static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
+static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, base: bool = false) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
 	var b := _b(stage, 31, AnvilKit.FOUNDRY)
@@ -855,6 +857,8 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	var lava: ShaderMaterial = lava_material(heat)
 	var f := Vector3(-6, 0, -18)
 	_kit_patch(root, Vector2(24, 12), stage, 13, f + Vector3(0, 0, 14))
+	if base:  # [anvil-old] the player's yard is paved like every other base's (the finish moment keeps bare ground)
+		_kit_patch(root, Vector2(21, 15), stage, 14, Vector3(-7.0, 0, 19.2))
 	AnvilKit.furnace(b, AnvilKit.x(f))
 	# The pour: a channel winding out to a cooling pool, a ladle crane straddling it.
 	var pts := PackedVector3Array()

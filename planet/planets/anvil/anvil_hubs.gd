@@ -749,6 +749,17 @@ static func pot_car(b: KitMesh.Builder, t: Transform3D, tilt: float) -> void:
 ## A brick winch house with its big drum and rope out through the front.
 static func winch_house(b: KitMesh.Builder, t: Transform3D) -> void:
 	brick_block(b, t, Vector3(11.0, 7.0, 8.0), {"roof": "gable", "roof_key": "roofing", "rise": 3.2, "door": -3.6, "win_n": 3, "win_rows": [3.6], "win": Vector2(1.3, 2.4), "roof_hole": true})
+	# The gable toward the yard: a tall loading door under a hoist beam, a round window over it.
+	var gt: Transform3D = t * x(Vector3(-5.5, 0, 0), Vector3(0, -90, 0))
+	b.box("paint:accent" if b.state != "broken" else "rusty", Vector3(3.0, 4.0, 0.16), gt * x(Vector3(0, 2.5, 0.06)), 0.03)
+	b.box("dark_steel", Vector3(3.5, 0.3, 0.3), gt * x(Vector3(0, 4.65, 0.1)), 0.03)
+	b.box("dark_steel", Vector3(0.3, 0.35, 2.4), gt * x(Vector3(0, 6.1, 1.1)), 0.03)
+	var rw: Transform3D = gt * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 7.9, -0.02))
+	b.add("concrete", KitMesh.bevel_cylinder(1.15, 0.14, 0.03, 20), rw)
+	b.add("trim:warm" if b.state != "broken" else "dark_steel", KitMesh.bevel_cylinder(0.85, 0.2, 0.02, 20), rw)
+	if b.state == "restored":
+		for sx0: float in [-1.0, 1.0]:
+			_wall_garden(b, gt * x(Vector3(sx0 * 2.9, 0.5, 0.02)), 1.7, 4.6)
 	var drum: Transform3D = t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(1.4, 2.5, 6.4))
 	b.add("dark_steel", KitMesh.bevel_cylinder(1.7, 3.6, 0.1, 22), drum * x(Vector3(0, -1.8, 0)))
 	for e: float in [-2.0, 1.7]:
@@ -1078,10 +1089,10 @@ static func signal_tower(b: KitMesh.Builder, c: Vector3, h: float) -> void:
 			var piv := Vector3(sx2 * 1.25, ay, 1.35)
 			b.rod("dark_steel", c + Vector3(sx2 * 0.7, ay, 0.7), c + piv, 0.12, 6)
 			var arm: Transform3D = Transform3D(Basis(Vector3.BACK, deg_to_rad(ang) * sx2), c + piv)
-			b.box("paint:accent", Vector3(5.0, 1.15, 0.12), arm * x(Vector3(sx2 * 2.6, 0, 0)), 0.03)
-			b.box("paint:#efe6d2", Vector3(0.75, 1.17, 0.14), arm * x(Vector3(sx2 * 4.0, 0, 0)), 0.02)
-			b.add("dark_steel", KitMesh.bevel_cylinder(0.62, 0.3, 0.04, 14), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), c + piv + Vector3(0, 0, -0.1)))
-			b.add("dark_steel" if broken else ("trim:green" if st == "restored" else "trim:red"), KitMesh.bevel_cylinder(0.42, 0.12, 0.03, 14), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), c + piv + Vector3(0, 0, 0.22)))
+			b.box("paint:accent", Vector3(6.6, 1.5, 0.14), arm * x(Vector3(sx2 * 3.4, 0, 0)), 0.03)
+			b.box("paint:#efe6d2", Vector3(1.0, 1.52, 0.16), arm * x(Vector3(sx2 * 5.2, 0, 0)), 0.02)
+			b.add("dark_steel", KitMesh.bevel_cylinder(0.78, 0.3, 0.04, 14), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), c + piv + Vector3(0, 0, -0.1)))
+			b.add("dark_steel" if broken else ("trim:green" if st == "restored" else "trim:red"), KitMesh.bevel_cylinder(0.55, 0.12, 0.03, 14), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), c + piv + Vector3(0, 0, 0.22)))
 	if not broken:
 		b.lights.append({"pos": c + Vector3(0, h + 1.2, 0), "color": KitMat.GLOW["warm"], "range": 16.0, "energy": 1.8})
 	if st == "restored":
@@ -1249,7 +1260,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		for sx: float in [-0.62, 0.62]:
 			b.rod("steel", tc + dir * 8.4 + side * sx + Vector3(0, 0.2, 0), tc + dir * 12.0 + side * sx + Vector3(0, 0.2, 0), 0.06, 5)
 		if st == "restored":
-			_wall_garden(b, Transform3D(Basis(Vector3.UP, atan2(-tc.z, -tc.x) + PI * 0.5 + PI), tc + (-dir) * 27.7 + Vector3(0, 0, 0)), 6.0, 4.5)
+			_wall_garden(b, Transform3D(Basis(Vector3.UP, atan2(-dir.x, -dir.z)), tc - dir * 27.6), 6.0, 4.5)
 		node(b, root, "Roundhouse", pw))
 	steps.append(func() -> void:
 		AnvilKit.building(root, "module_medium", stage, 338, _pal(AnvilKit.HABITAT, v), Vector3(28, 0, 24), -150.0, 1.05)
@@ -1435,6 +1446,9 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 			var a: Vector3 = tc + dir * (rb + 2.4) + Vector3(0, 2.7, 0)
 			var e: Vector3 = pump + Vector3(-dir.x * 4.0, 3.2, -3.2 if tc.z < pump.z else 3.2)
 			var mid: Vector3 = Vector3(a.x, 3.2, e.z + (a.z - e.z) * 0.5)
+			if k == 2:  # the east tower feeds the standpipe's side, over the outflow, clear of the hand wheel
+				mid = Vector3(a.x - 2.4, 5.2, -16.4)
+				e = Vector3(8.4, 5.2, -16.4)
 			KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([tc + dir * (rb - 1.0) + Vector3(0, 2.7, 0), a, mid, e]), 0.8, "paint:accent")
 			b.box("concrete", Vector3(0.7, 2.0, 0.7), x(a * Vector3(1, 0, 1) + Vector3(0, 1.0, 0)), 0.05)
 		# Outflow pipe to the east on posts, going to ground past the yard.
