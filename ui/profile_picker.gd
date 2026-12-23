@@ -147,6 +147,8 @@ func _card(n: int) -> Control:
 	# planet is offered or tied. Nothing is restored without the dialog's confirmation.
 	if active and not _recoverable().is_empty():
 		btns.append(_btn(row, tr("Recover a planet"), _recover.bind(n)))
+	if not CloudVersions.kept(SaveManager.profile_dir(n)).is_empty():
+		btns.append(_btn(row, tr("Other version"), _versions.bind(n)))
 	_grid.append(btns)
 	return pc
 
@@ -325,6 +327,14 @@ func _delete(n: int) -> void:
 	_confirm(tr("DELETE %s?") % ProfileSlots.summary(n)["name"],
 		tr("This profile's progress will be erased. This can't be undone."),
 		tr("Delete"), del, Vector2i(n - 1, 0))
+
+
+## A version from another computer that was not chosen (ui/version_choice.gd) can still be opened.
+func _versions(n: int) -> void:
+	if await VersionChoice.ask(n, CloudVersions.kept(SaveManager.profile_dir(n)), false):
+		_changed = true
+		_rebuild()
+		_focus(Vector2i(n - 1, 0))
 
 
 ## [O122] Offered or tied orphans of the active profile (read-only scan).
