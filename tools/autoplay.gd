@@ -2346,6 +2346,10 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 	if world.doc_view and world.doc_view.is_open:
 		world.doc_view.close_doc()  # a page of a letter: read
 		return true
+	if p.has_meta("aboard") and hp.jobs != null:  # at a crane's lever he stands still; the hook does the going
+		_set_task("lever")
+		hp.jobs.call("use_focus")
+		return true
 	var spot: Dictionary = hp.job_focus()
 	if spot.is_empty():
 		return true
