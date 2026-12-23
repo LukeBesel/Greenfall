@@ -49,7 +49,7 @@ def _pad(k: Kit) -> None:
     k.box((0.075, 0.05, h * 2 - 0.06), (h - 0.045, 0.325, -0.04), frame, bevel=0.016, keep=1)
     k.box((0.11, 0.27, 0.11), (h - 0.045, 0.225, h - 0.045), "paint:" + ORANGE, bevel=0.02, keep=1)
     for x in (-0.55, 0.0, 0.55):  # stiffening ribs outside the long guide
-        k.box((0.035, 0.20, 0.02), (x, 0.205, h - 0.02), "steel:" + STEEL_D, bevel=0, faces="xXYZ", keep=False)
+        k.box((0.035, 0.20, 0.02), (x, 0.205, h - 0.02), "paint:" + shade(CREAM_D, 0.86), bevel=0, faces="xXYZ", keep=False)
     k.quad((0.26, 0.05), (-0.45, 0.21, h - 0.0635), "paint:ffffff@marks", (0, 180, 0))
     # Gantry over the +Z edge: columns on bolted shoes, knee braces, a beam with a lamp strip.
     for sx in (-1, 1):
