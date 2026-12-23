@@ -102,7 +102,7 @@ func test_far_base_build_spots_and_pad_take_no_decor() -> void:
 	for off: Vector3 in [Vector3(0, 0, 0), Vector3(1.6, 0, 2.3), Vector3(-2.0, 0, -2.4)]:
 		for t: String in SOLID:
 			assert_eq(_why(t, pad * off), _machines(), "%s on base %d's rocket pad at %s" % [t, FAR, str(off)])
-	var dep: Depot = fy.depot(FAR)
+	var dep: Depot = fy.depot_spot(FAR)  # still a marked spot: nothing stands before the player builds it
 	for t: String in SOLID:
 		assert_eq(_why(t, dep.global_position), _machines(), "%s on base %d's scale" % [t, FAR])
 	# Open ground well away from the yard still takes one (the rule is not "nowhere").
