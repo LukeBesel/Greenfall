@@ -5,11 +5,14 @@ extends GutTest
 ## fails after a deliberate change, measure again before changing the rule.
 
 const DIR: String = "res://data/planets/rime/"
-## Planet % the bot had when base 4 woke (run 2: 3.8%). A percent step before base 5 above this
+## Planet % the bot had when base 4 woke (long card, run 9: 1.6%). A percent step before base 5 above this
 ## plus a little is a wait with nothing on the card.
-const PCT_AT_BASE_4: float = 0.038
+const PCT_AT_BASE_4: float = 0.016
 ## Hexes the arrival crew had cleaned when base 3 woke (run 2: 322).
 const HEXES_AT_BASE_3: int = 322
+## Ice a minute the bot earned with n far bases awake: all it earned between two wakes over the minutes
+## between them (long card, run 9, crew_work 0.7).
+const INCOME: Array[float] = [770.0, 1840.0, 2980.0, 5300.0, 16500.0, 25900.0, 41400.0, 171000.0, 610000.0, 1440000.0]
 
 
 func _json(path: String) -> Dictionary:
@@ -65,32 +68,28 @@ func test_the_kit_is_listed_once_and_pays_for_the_first_steps() -> void:
 	assert_gte(float(kit.get("parts", 0.0)), float(_wake(0).get("parts", 0.0)), "the landing Parts cover the first base")
 
 
+## Every woken base multiplies what a bale sells for by sell_growth, so prices that grow by the same factor
+## cost the same minutes of work at every base (fewer as the crew grows): no wall, and no pocket change.
 func test_wake_prices_keep_step_with_sales() -> void:
 	var c: Dictionary = _far_cfg()
 	var sell: float = float(c.get("sell_growth", 1.0))
 	var ov: Dictionary = c.get("cost_override", {})
-	assert_false(ov.has("4"), "Verdance's single-step price (200K for the fifth far base) is not inherited")
-	var last: int = _main_path() - 2
-	for k: String in ov:
-		assert_eq(int(k), last, "only the last wake has its own price: the planet passes 15% about then, so it must not be a long save")
-	var prev: float = 0.0
-	for n: int in range(0, _main_path() - 1):
-		var price: float = float(_wake(n).get("cubes", 0.0))
-		assert_gt(price, prev, "wake %d costs more than the one before" % (n + 2))
-		if prev > 0.0 and not ov.has(str(n)):
-			# Sales grow x sell_growth a base and the crew grows too (income rose about x5 between bases 4 and 5
-			# on sales alone staying flat), so a price curve at or under sell_growth is paid from pocket change.
-			assert_gte(price / prev, sell, "wake %d: the price keeps up with what a bale sells for (x%.1f a base)" % [n + 2, sell])
-			assert_lte(price / prev, sell * 1.5, "wake %d: the price does not run away from sales" % (n + 2))
-		prev = price
+	assert_true(ov.is_empty(), "one curve for all the bases; Verdance's 200K for the fifth far base is not inherited")
+	for n: int in range(1, _main_path() - 1):
+		var a: Dictionary = _wake(n - 1)
+		var b: Dictionary = _wake(n)
+		var grow: float = float(b["cubes"]) / float(a["cubes"])
+		assert_gt(grow, sell * 0.8, "wake %d follows the sales" % (n + 2))
+		assert_lt(grow, sell * 1.0, "wake %d: a little under the sales, for a crew that has run out of dirty land at home" % (n + 2))
+		assert_gt(float(b["parts"]), float(a["parts"]), "wake %d asks for a few more Parts" % (n + 2))
 
 
-func test_every_wake_is_reachable() -> void:
-	# Measured Ice a minute by the autoplay bot with n far bases awake (run 2 and run 3, the low end).
-	var income: Array[float] = [1200.0, 2700.0, 5600.0, 15000.0, 70000.0, 360000.0]
+func test_every_wake_is_a_few_minutes_of_income() -> void:
 	for n: int in range(0, _main_path() - 1):
-		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income[mini(n, income.size() - 1)]
-		assert_lte(minutes, 20.0, "wake %d is at most 20 minutes of the lowest income seen at that stage (%.1f min)" % [n + 2, minutes])
+		var income: float = INCOME[mini(n, INCOME.size() - 1)]
+		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income
+		assert_lte(minutes, 5.0, "wake %d is a few minutes of the income measured at that stage (%.1f min)" % [n + 2, minutes])
+		assert_gte(minutes, 0.25, "wake %d is not pocket change (%.1f min)" % [n + 2, minutes])
 		assert_lte(float(_wake(n).get("parts", 0.0)), 200.0, "wake %d asks for Parts a base's ground gives" % (n + 2))
 
 
@@ -129,7 +128,7 @@ func test_percent_steps_fit_the_measured_climb() -> void:
 	assert_almost_eq(float(_step("rime_exit").get("target", 0.0)), leave, 0.0001, "the card's last step is the leave point")
 	var pipes: float = float(_step("rime_pipes").get("target", 0.0))
 	assert_lt(pipes, leave, "the middle percent step comes before the leave point")
-	assert_lte(pipes, PCT_AT_BASE_4 + 0.02, "the percent step before base 5 is near where the planet is by then (3.8% measured)")
+	assert_lte(pipes, PCT_AT_BASE_4 + 0.02, "the percent step before base 5 is near where the planet is by then (1.6% measured when base 4 woke)")
 	assert_true(str(_step("rime_pipes").get("text", "")).contains("%d%%" % roundi(pipes * 100.0)), "the card says the percent it asks for")
 
 
@@ -141,3 +140,15 @@ func test_no_hex_count_step_after_the_landing() -> void:
 		assert_ne(str(s.get("id", "")), "rime_hex25", "the retired id is not used again")
 		if str(s.get("key", "")) == "hexes_cleaned":
 			assert_lt(int(s.get("target", 0)), 10, "%s: only the landing step counts hexes (the crew has %d by base 3)" % [str(s.get("id", "")), HEXES_AT_BASE_3])
+
+## A woken base clears land by itself while Lumi is elsewhere (planet/sites/base_keepers.gd). At the shared
+## rate (2.5 hexes a minute and 0.3 more for each robot there) this did 1,230 of the 2,030 hexes to 15%,
+## whatever the crew's pace: eleven bases would clean the moon while the player reads the card.
+func test_woken_bases_help_but_do_not_do_the_climb() -> void:
+	var keep: Dictionary = _far_cfg().get("keep", {})
+	var bases: int = _main_path() - 1
+	var a_min: float = BaseKeepers.rate(2, 8, keep)
+	assert_gt(a_min, 0.0, "a woken base still cleans when Lumi flies on, as WREN says")
+	# All ten far bases awake for half of the 280 minutes.
+	assert_lt(a_min * bases * 140.0, 2030.0 * 0.4, "the bases do less than half of the way to Anvil")
+	assert_true(keep.has_all(["cells_per_min", "per_level", "per_robot", "home"]), "the block replaces the shared one whole")

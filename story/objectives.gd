@@ -2853,6 +2853,8 @@ func step_target(def: Dictionary) -> Dictionary:
 		"stat":
 			if key == "rocket_tier":  # [v9c] "Upgrade the rocket to Mk III": to the bench, on the rocket's row (no beam before)
 				out = {"to": "bench", "row": ["patch", "rocket_tier"]}
+			elif key == "air_filtered" and int(GameState.world.get("hub_scrubbers", 0)) == 0 and HubBuilds.listed(world, "air_scrubber"):
+				out = {"to": "bench", "row": ["build", "air_scrubber"]}  # nothing filters the air until one stands
 			elif key in NO_PLACE_STATS:  # [clarity]
 				out["to"] = ""
 			elif key == "junk_dumps":  # [v2guide] the chest goes into the bin's body, not onto the scale
@@ -2866,7 +2868,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				if stn and stn.recycler and stn.recycler.is_inside_tree():
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
-					out = {"to": "bench", "row": ["patch", "recycler"]}
+					# Its plans come from research, and only then is it on the Build list.
+					out = {"to": "bench", "row": ["patch", "recycler"] if Research.has("recycler") else ["research", "recycler"]}
 			elif key in ["research_done", "contracts_done"] and bench_short(def) and PlanetSteps.planet() != "verdance":  # the desk or the board first
 				out = {"to": "bench", "row": ["patch", "bench_tier"]}
 			elif key == "contracts_done" and PlanetSteps.planet() != "verdance":  # filled by cleaning, claimed on the board

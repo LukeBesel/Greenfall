@@ -279,6 +279,7 @@ var _displayed_step: String = ""
 
 
 func refresh(animate: bool) -> void:
+	_looked_at = []
 	if objectives == null or _busy:
 		return
 	var def: Dictionary = objectives.current()
@@ -460,6 +461,11 @@ func _bridge_preview() -> String:
 	return ""
 
 
+func _ink_why(color: Color) -> void:
+	if _why.get_theme_color("font_color") != color:  # setting it lays the text out and draws it again
+		_why.add_theme_color_override("font_color", color)
+
+
 func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	var brief := Hotbar.radio_active()
 	var raw: String = objectives.situation if objectives else ""
@@ -473,13 +479,13 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		set_title(substep)
 		_pic.set_kind(substep_pic if substep_pic != "" else picture_of(def))
 		_set_why(raw)
-		_why.add_theme_color_override("font_color", HINT)
+		_ink_why(HINT)
 		_why.visible = not brief and expanded() and raw != ""
 		_hint.visible = false
 		_hint_row.visible = false
 		_chips.visible = false
 		return
-	_why.add_theme_color_override("font_color", WHY)
+	_ink_why(WHY)
 	var t: Array[String] = Objectives.texts(def)
 	var big: bool = not brief and expanded()
 	# Use the same quote for the chips and the opening instruction. Earning
@@ -881,9 +887,30 @@ func _on_completed(_i: int) -> void:
 		refresh(true))
 
 
+## The card is worked out again ten times a second, and at once when its step, its hint or the space it
+## has changes or its bar is still filling. In every picture it was the HUD's largest cost on a slow
+## computer, for a card that stands still nearly all the time.
+const LOOK_S: float = 0.0999
+var _owed_s: float = 0.0
+var _looked_at: Array = []
+
+
 func _process(delta: float) -> void:
 	if not visible:
+		_looked_at = []
 		return
+	_owed_s += delta
+	var now: Array = [substep, substep_progress, Hotbar.radio_active(), expanded(), _busy, objectives,
+		objectives.step, objectives.situation, objectives.situation_kind, objectives.situation_price] if objectives else []
+	if _owed_s < LOOK_S and now == _looked_at and absf(_shown - maxf(_progress, 0.0)) < 0.001:
+		return
+	_looked_at = now
+	var owed: float = _owed_s
+	_owed_s = 0.0
+	_look(owed)
+
+
+func _look(delta: float) -> void:
 	_fit_title()
 	var brief := Hotbar.radio_active()
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
@@ -980,8 +1007,14 @@ func _process(delta: float) -> void:
 	_bar.visible = show_progress and _pip_n == 0 and _progress >= 0.0 and (_progress > 0.0 or label != "")
 	_count.text = label if show_progress else ""
 	_count.visible = _count.text != ""
-	_bar.queue_redraw()
-	_pips.queue_redraw()
+	var drawn: Array = [_shown, _flash, _bank_slots, _bank_done, _bank_work, _displayed_step, _pip_n, _pip_have]
+	if drawn != _bar_drawn:
+		_bar_drawn = drawn
+		_bar.queue_redraw()
+		_pips.queue_redraw()
+
+
+var _bar_drawn: Array = []
 
 
 ## Each small stretch lights one segment. The last stretch may be shorter.
@@ -1074,6 +1107,7 @@ class CostChip extends HBoxContainer:
 	var need: float = 0.0
 	var _l: Label
 	var _line: Control
+	var _set: Array = []  # what it shows now
 
 	func _init(cur: String) -> void:
 		currency = cur
@@ -1110,6 +1144,9 @@ class CostChip extends HBoxContainer:
 	func set_need(n: float) -> void:
 		need = n
 		var have: float = Currencies.shown(currency)  # [v10ui] the HUD's number, floored the same way
+		if _set == [have, need, TranslationServer.get_locale()]:
+			return
+		_set = [have, need, TranslationServer.get_locale()]
 		_l.text = amount_line(have, need)
 		_l.add_theme_color_override("font_color", UITheme.GREEN if have >= need else HINT)
 		_line.queue_redraw()
