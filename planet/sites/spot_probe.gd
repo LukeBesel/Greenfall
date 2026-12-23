@@ -178,7 +178,7 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 			var at: Vector3 = patch.global_position
 			var free: bool = false
 			for keys: Array in [["move_forward"], ["move_right"], ["move_back"], ["move_left"], ["move_forward", "move_right"],
-					["move_back", "move_right"], ["move_back", "move_left"], ["move_forward", "move_left"]]:
+					["move_back", "move_right"], ["move_back", "move_left"], ["move_forward", "move_left"], ["move_forward"], ["move_back"]]:
 				for a: String in keys:
 					Input.action_press(a)
 				for k: int in 60:
@@ -198,6 +198,20 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 					break
 			if not free:
 				shut += 1
-				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s" % [xi * 0.5, zi * 0.5, at])
+				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s" % [xi * 0.5, zi * 0.5, at, _held_by(patch)])
 	Engine.time_scale = scale_was
 	print("[spot] drop: %d places tried, %d can't be left  %s" % [tried, shut, "PASS" if shut == 0 else "FAIL"])
+
+
+## What keeps him where he is, for the report of a place he can't leave.
+static func _held_by(patch: CharacterBody3D) -> String:
+	if not patch.can_process():
+		return "switched off (a screen or a scene is open)"
+	var names: PackedStringArray = []
+	for i: int in patch.get_slide_collision_count():
+		var c: KinematicCollision3D = patch.get_slide_collision(i)
+		var n: Node = c.get_collider() as Node
+		if n != null:
+			var cs: Node3D = c.get_collider_shape() as Node3D
+			names.append("%s %s" % [str(n.get_path()).get_slice("/HubFrame/", 1), "" if cs == null else str(cs.position.snappedf(0.1))])
+	return "held by " + (", ".join(names) if not names.is_empty() else "nothing it touches")
