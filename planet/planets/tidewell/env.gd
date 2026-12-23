@@ -838,13 +838,59 @@ func _palm(b: PropBatch.Batch, p: Vector3, h: float, trunk_m: Material, leaf_m: 
 		cyl.height = 1.0
 		b.add(cyl, PropBatch._beam_xf(prev, q, 1.0), trunk_m)
 		prev = q
-	for k: int in 7:
-		var a: float = TAU * k / 7.0 + _rng.randf() * 0.3
-		var frond := BoxMesh.new()
-		frond.size = Vector3(0.5, 0.04, 3.2)
-		var dirv := Vector3(cos(a), 0, sin(a))
-		var xf := Transform3D(Basis.looking_at(dirv, Vector3.UP).rotated(dirv.cross(Vector3.UP).normalized(), -0.35), prev + dirv * 1.4 + Vector3(0, -0.35, 0))
-		b.add(frond, xf, leaf_m)
+	# The crown leans with the trunk. One mesh per variant, turned and sized per palm.
+	var up: Vector3 = (Vector3.UP * h + lean * 1.6).normalized()
+	var turn := Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, _rng.randf() * TAU)
+	b.add(_palm_crown(_rng.randi() % 3), Transform3D(turn.scaled(Vector3.ONE * clampf(h / 7.0, 0.8, 1.15)), prev - up * 0.1), leaf_m)
+
+
+static var _crowns: Dictionary = {}
+
+
+## A palm's crown: fronds that rise and arch over, each a rib with a comb of narrow leaflets on
+## both sides that hang more toward the tip, and a few old fronds hanging against the trunk.
+static func _palm_crown(variant: int) -> ArrayMesh:
+	if _crowns.has(variant):
+		return _crowns[variant]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7700 + variant
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var fronds: int = 15
+	for k: int in fronds:
+		var old: bool = k % 5 == 4
+		var a: float = TAU * k / fronds * 2.0 + rng.randf_range(-0.2, 0.2)
+		var out := Vector3(cos(a), 0, sin(a))
+		var side := Vector3(-out.z, 0, out.x)
+		var ln: float = rng.randf_range(2.7, 3.5) * (0.75 if old else 1.0)
+		var pitch: float = rng.randf_range(-0.9, -0.5) if old else lerpf(1.0, 0.25, float(k) / fronds) + rng.randf_range(-0.1, 0.1)
+		var bend: float = rng.randf_range(1.5, 1.9)
+		var pt := Vector3.ZERO
+		var steps: int = 11
+		for i: int in steps:
+			var t: float = float(i) / steps
+			var ang: float = pitch - bend * t * t
+			var fwd: Vector3 = out * cos(ang) + Vector3.UP * sin(ang)
+			var nrm: Vector3 = side.cross(fwd).normalized()
+			if nrm.y < 0.0:
+				nrm = -nrm
+			var next: Vector3 = pt + fwd * ln / steps
+			_tri(st, pt - side * 0.035 * (1.0 - t), pt + side * 0.035 * (1.0 - t), next, nrm)
+			if i > 0:
+				var leaf: float = 0.78 * sin(PI * clampf(t * 0.88 + 0.12, 0.0, 1.0)) + 0.12
+				for sd: float in [-1.0, 1.0]:
+					var tip: Vector3 = pt + side * sd * leaf * 0.8 + fwd * leaf * 0.55 - Vector3.UP * leaf * (0.25 + 0.4 * t) + nrm * rng.randf_range(-0.03, 0.05)
+					_tri(st, pt, pt + fwd * ln / steps * 0.75, tip, (nrm + side * sd * 0.35).normalized())
+			pt = next
+	_crowns[variant] = st.commit()
+	return _crowns[variant]
+
+
+static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> void:
+	for v: Vector3 in [a, b, c]:
+		st.set_normal(n)
+		st.set_uv(Vector2(v.x + v.z, v.y) * 0.5)
+		st.add_vertex(v)
 
 
 func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material, leaf_m: Material) -> void:

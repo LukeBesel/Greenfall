@@ -33,6 +33,7 @@ const BELL := "amb_buoy"  ## the bell buoy's toll (audio/ambience.gd, Tidewell's
 const SEA_NODE := "SiteSea"
 const SEA_REACH_M: float = 130.0  ## a sea patch counts as Lumi's base within this of its middle
 const SIDE_CLEAR_M: float = 0.2  ## a close camera stands over water or beach: ground no higher than this over the sea
+const SHORE_MAX_M: float = 34.0  # a shore farther off than this is not moved to in full
 const SIDE_HIGH_M: float = 3.0
 const BUSY_WAIT_S: float = 12.0  ## how long the film waits for another story picture to end
 
@@ -59,7 +60,8 @@ var _fb := Basis()          # x right, y up, -z out over the water
 var _sea: MeshInstance3D    # the base's sea patch (null: no water here, the shots still play)
 var _sea_inv := Transform3D()
 var _sea_r: float = 48.0
-var _reach: float = 40.0    # metres of water in front of Lumi
+var _reach: float = 40.0    # metres of water in front of the shore
+var _out: float = 0.0       # metres from Lumi to the shot's own ground: 0 on a deck over the water, more on a yard
 var _bed: Image             # the sea's own bed map (R = metres of ground, in the site's plane)
 var _bed_size: float = 1.0
 var _sea_y: float = 0.14
@@ -297,20 +299,43 @@ func _frame_of_film() -> void:
 		var f3: Vector3 = _sea_inv.basis * ahead
 		var pick: Array = pick_seaward(Vector2(at3.x, at3.z), _sea_r, Vector2(f3.x, f3.z).normalized(), _open_m)
 		var u: Vector2 = pick[0]
+		_out = shore_shift(_shore(u))
 		if DevHooks.has("tw-finish-log"):  # dev: the open water along each of the 16 headings
 			var runs: Array[int] = []
 			for k: int in 16:
 				runs.append(int(_open_m(Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)))))
 			print("[tw-finish] open water by heading %s, Lumi at %s facing %s, picked %s" % [runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
-		_reach = clampf(float(pick[1]), 14.0, 90.0)
+		_reach = clampf(float(pick[1]) - _out, 14.0, 90.0)
 		sea_dir = (_sea.global_basis * Vector3(u.x, 0.0, u.y)).slide(up).normalized()
 	_fb = Basis.looking_at(sea_dir, up)
-	print("[tw-finish] water %s, %d m of it in front of Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach)])
+	print("[tw-finish] water %s, %d m of it, the shore %d m from Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach), int(_out)])
+
+
+## Metres from Lumi along a heading in the sea's plane to where the water begins and stays (0
+## where he stands over it, on a deck).
+func _shore(u: Vector2) -> float:
+	var at3: Vector3 = _sea_inv * _c
+	var at := Vector2(at3.x, at3.z)
+	var wet_from: float = 0.0
+	var d: float = 0.0
+	while d <= SHORE_MAX_M:
+		if _ground(at + u * d) > -0.25:
+			wet_from = d + 1.0
+		elif d - wet_from >= 8.0:
+			break
+		d += 1.0
+	return wet_from
+
+
+## How far the shots over the water move out for a shore that far off: a few metres short of
+## it, so the beach still edges the picture.
+static func shore_shift(shore_m: float) -> float:
+	return clampf(shore_m - 4.0, 0.0, SHORE_MAX_M)
 
 
 ## Metres of open water from Lumi along a heading in the sea's plane: rays straight down every
 ## few metres (and a little to each side) find the decks, sheds and islets standing in it; the
-## first metres are Lumi's own footing and do not count against a heading.
+## first metres are Lumi's own footing (a whole yard, at some bases) and do not count against it.
 func _open_m(u: Vector2) -> float:
 	var w3: World3D = _lumi.get_world_3d()
 	if w3 == null or w3.direct_space_state == null:
@@ -320,8 +345,9 @@ func _open_m(u: Vector2) -> float:
 	var at: Vector3 = _sea_inv * _c
 	var side := Vector2(-u.y, u.x)
 	var open: float = 0.0
-	var d: float = 6.0
-	while d <= 60.0:
+	var first: float = maxf(6.0, _shore(u) + 2.0)
+	var d: float = first
+	while d <= first + 54.0:
 		var clear: int = 0
 		for off: float in [-5.0, 0.0, 5.0]:
 			var q2: Vector2 = Vector2(at.x, at.z) + u * d + side * off
@@ -334,7 +360,7 @@ func _open_m(u: Vector2) -> float:
 				clear += 1
 		if clear == 3:
 			open += 4.0
-		elif clear < 2 and d > 14.0:
+		elif clear < 2 and d > first + 8.0:
 			break
 		d += 4.0
 	return open
@@ -369,8 +395,8 @@ func _build_sheet() -> void:
 	_mat.shader = load(TIDE_SHADER) as Shader
 	var at3: Vector3 = _sea_inv * _c
 	var d3: Vector3 = _sea_inv.basis * (-_fb.z)
-	var origin := Vector2(at3.x, at3.z)
 	var dir := Vector2(d3.x, d3.z).normalized()
+	var origin := Vector2(at3.x, at3.z) + dir * _out
 	var reef: Dictionary = _d.get("reef", {})
 	_mat.set_shader_parameter("origin", origin)
 	_mat.set_shader_parameter("dir", dir)
@@ -668,12 +694,13 @@ func _frame(t: float) -> void:
 		e = 0.6
 	var yaw: float = _side_of(i)
 	var turn := Basis(Vector3.UP, yaw)
-	var pos: Vector3 = _c + _fb * (turn * _v3(s[2]).lerp(_v3(s[3]), e))
+	var shift: Array = (_d.get("shore", {}) as Dictionary).get(str(s[0]), [0.0, 0.0])
+	var pos: Vector3 = _c + _fb * (turn * _v3(s[2]).lerp(_v3(s[3]), e) + Vector3(0.0, 0.0, -_out * float(shift[0])))
 	if s.size() > 8 and int(s[8]) == 1:
 		pos = _clear(pos)
 	pos = _over_ground(pos)
 	# Swung round to Lumi's side the camera looks less far out, so he stays in the picture.
-	var look: Vector3 = _c + _fb * _v3(s[4]).lerp(_v3(s[5]), e).lerp(Vector3(0.0, 1.0, 0.0), minf(0.8, absf(yaw) / (PI * 0.5)))
+	var look: Vector3 = _c + _fb * Vector3(0.0, 0.0, -_out * float(shift[1])) + _fb * _v3(s[4]).lerp(_v3(s[5]), e).lerp(Vector3(0.0, 1.0, 0.0), minf(0.8, absf(yaw) / (PI * 0.5)))
 	if is_instance_valid(_cam):
 		_cam.global_position = pos
 		if not pos.is_equal_approx(look):

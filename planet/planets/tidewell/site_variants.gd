@@ -365,9 +365,9 @@ static func _salt_works(site: TideSite) -> void:
 			for pz: float in [-1.0, 1.0]:
 				a.rod(timber2, t * Vector3(px * sx * 0.5, -0.5, pz * sz * 0.5), t * Vector3(px * sx * 0.5, 0.42, pz * sz * 0.5), 0.09, 6)
 		ruin.box("paint:#8f887a", Vector3(sx - 0.1, 0.06, sz - 0.1), t * KitMesh.xf(Vector3(0, 0.03, 0)), 0.01)
-		grn.box("paint:#f4eee6" if k == 0 else "paint:#eed9d4", Vector3(sx - 0.1, 0.08, sz - 0.1), t * KitMesh.xf(Vector3(0, 0.04, 0)), 0.01)
+		grn.box("pad:#f4eee6" if k == 0 else "pad:#eed9d4", Vector3(sx - 0.1, 0.08, sz - 0.1), t * KitMesh.xf(Vector3(0, 0.04, 0)), 0.01)
 		for j: int in 5:  # rake lines in the crust
-			grn.box("paint:#ffffff", Vector3(sx - 0.8, 0.03, 0.2), t * KitMesh.xf(Vector3(0, 0.085, -2.4 + j * 1.2 + rng.randf_range(-0.1, 0.1))), 0.012)
+			grn.box("pad:#ffffff", Vector3(sx - 0.8, 0.03, 0.2), t * KitMesh.xf(Vector3(0, 0.085, -2.4 + j * 1.2 + rng.randf_range(-0.1, 0.1))), 0.012)
 		fut.box("trim:cool", Vector3(sx + 0.34, 0.03, 0.03), t * KitMesh.xf(Vector3(0, 0.27, sz * 0.5 + 0.09)), 0.005)
 		site._decks.append(Vector3(c.x, c.z, 4.6))
 	# Salt heaps on a board floor, a rake and shovel leaning on a rail.
@@ -376,7 +376,7 @@ static func _salt_works(site: TideSite) -> void:
 	for k: int in heaps.size():
 		var hp: Vector3 = heaps[k]
 		var s: float = [1.5, 1.15, 1.35, 1.0][k]
-		grn.add("paint:#f6f2ea", KitMesh.lathe(cone, 14), Transform3D(Basis(Vector3.UP, k * 1.3).scaled(Vector3(s, s * 0.95, s)), hp))
+		grn.add("pad:#f6f2ea", KitMesh.lathe(cone, 14), Transform3D(Basis(Vector3.UP, k * 1.3).scaled(Vector3(s, s * 0.95, s)), hp))
 		ruin.add("paint:#9a9282", KitMesh.lathe(cone, 10), Transform3D(Basis(Vector3.UP, k * 1.3).scaled(Vector3(s * 1.1, s * 0.45, s * 1.1)), hp))
 		a.box(timber2, Vector3(s * 2.5, 0.07, s * 2.5), Transform3D(Basis(Vector3.UP, k * 0.4), hp + Vector3(0, 0.02, 0)), 0.02)
 		TideProps.solid_cyl(site._groups["always"], hp, Basis(), Vector3.ZERO, Vector3(0, 1.0, 0), s * 0.8)
@@ -389,7 +389,7 @@ static func _salt_works(site: TideSite) -> void:
 	for sd: float in [-1.0, 1.0]:
 		a.rod(timber2, bt * Vector3(sd * 0.3, 0.5, 0.4), bt * Vector3(sd * 0.36, 0.62, 1.4), 0.03, 6)
 		a.rod("steel", bt * Vector3(sd * 0.3, 0.0, 0.35), bt * Vector3(sd * 0.3, 0.4, 0.3), 0.025, 6)
-	grn.add("paint:#f6f2ea", KitMesh.pebble(1), bt * Transform3D(Basis().scaled(Vector3(0.3, 0.16, 0.42)), Vector3(0, 0.68, 0)))
+	grn.add("pad:#f6f2ea", KitMesh.pebble(1), bt * Transform3D(Basis().scaled(Vector3(0.3, 0.16, 0.42)), Vector3(0, 0.68, 0)))
 	for k: int in 2:
 		var pt := Transform3D(Basis(Vector3.UP, 0.2 + k * 0.5), Vector3(21.6 + k * 0.5, bed(site, 21.8, 10.2 + k * 1.7).x, 10.2 + k * 1.7))
 		a.box(timber2, Vector3(1.3, 0.12, 1.1), pt * KitMesh.xf(Vector3(0, 0.08, 0)), 0.02)
