@@ -511,7 +511,7 @@ func _on_pick(i: int) -> void:
 	var en: Dictionary = entries[i]
 	if not bool(en["visited"]):
 		Audio.play("buzz", 1.2, -10.0)
-		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("%s: nobody of yours down there yet.") % tr(str(en["name"]))
+		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("%s: no robots of yours there yet.") % tr(str(en["name"]))
 		return
 	_zoom_to(i)
 

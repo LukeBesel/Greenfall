@@ -606,7 +606,7 @@ func _on_apply_preset() -> void:
 	if _sel == null:
 		return
 	var n: int = RobotBuilder.apply_preset(fleet, _sel.role())
-	EventBus.toast.emit(tr_n("Fitted %d part across the %s crew.", "Fitted %d parts across the %s crew.", n) % [n, crew_name(_sel.role())] if n > 0 else tr("Nothing to fit: the bin is short of those parts, or the crew already has them."), "hint")
+	EventBus.toast.emit(tr_n("Fitted %d part across the %s crew.", "Fitted %d parts across the %s crew.", n) % [n, crew_name(_sel.role())] if n > 0 else tr("Nothing to fit: the crew already has these parts, or you have too few."), "hint")
 	_pv_key = ""
 	_refresh_all()
 
@@ -621,7 +621,7 @@ func _on_retire() -> void:
 		return
 	if _retire_armed != _sel.robot_name:
 		_retire_armed = _sel.robot_name
-		_retire.text = tr("Retire? +%d parts") % Nursery.refund_for(_sel.tier)
+		_retire.text = tr("Retire? +%d Parts") % Nursery.refund_for(_sel.tier)
 		return
 	_retire_armed = ""
 	Nursery.retire(fleet, _sel)

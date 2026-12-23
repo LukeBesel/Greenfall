@@ -195,7 +195,10 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 			var relief := nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u)
 			if relief < 0.0:
 				relief = 0.16 * tanh(relief / 0.16)
-			var y := relief - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
+			# Everything is built at y = 0: where it stands the ground only breathes, so the soil does
+			# not come up through the floors and barrels do not hang over a dip.
+			relief *= lerpf(0.25, 1.0, smoothstep(0.75, 0.95, u))
+			var y := relief - 0.3 * smoothstep(0.9, 1.0, u) - 0.03
 			if yard.is_finite():
 				y = lerpf(-0.04, y, smoothstep(13.0, 16.0, yard.distance_to(Vector3(x, 0, z))))
 			surface.heights.append(y)

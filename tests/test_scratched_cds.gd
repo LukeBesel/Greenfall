@@ -74,7 +74,7 @@ func after_each() -> void:
 
 func test_first_cd_popup_only_claims_live_autoplay() -> void:
 	var id := Tunes.first_cd_id()
-	var headline := tr("New CD found – playing now!")
+	var headline := tr("New CD found, playing now!")
 	_deck.loading = true
 	assert_true(_deck.play_now(id))
 	assert_false(headline in Tunes.first_cd_text(id, _deck), "waiting for the world")

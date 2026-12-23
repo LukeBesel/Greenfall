@@ -179,6 +179,18 @@ static func sanitize(d: Variant) -> Dictionary:
 		var source: int = planet_index(pid)
 		if source >= 0 and planet_open(source):
 			_grant_tools(pid, float(out["pct"][pid]), out["techs"], legacy)
+	# A planet's way onward can wait for its story as well (leave_story_told). A save from before
+	# that rule in which the planet was clean enough keeps its way open. "ways": the planets asked.
+	out["ways"] = []
+	for x: Variant in src.get("ways", []):
+		(out["ways"] as Array).append(str(x))
+	for k: int in range(1, planets().size()):
+		var id := str(planet_def(k).get("id", ""))
+		if str(leave_def(k).get("story", "")) == "" or id in (out["ways"] as Array):
+			continue
+		(out["ways"] as Array).append(id)
+		if float((out["pct"] as Dictionary).get(id, 0.0)) >= leave_pct(k) - SHARE_EPS and not leave_story_beat(k) in (out["beats"] as Array):
+			(out["beats"] as Array).append(leave_story_beat(k))
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
@@ -242,7 +254,7 @@ static func progress_blocker(nd: Dictionary) -> String:
 		var pct_ok: bool = stored_pct(k) >= need - 0.0001 and (lh.x <= 0 or leave_pct_opens(k))
 		if not pct_ok and not base_ok:
 			if lh.x > 0:
-				return TranslationServer.translate("Wake %d old bases on %s to level %d (%d so far)") % [lh.x, planet_name(k), lh.y, hubs_at_level(lh.y) if current_planet() == k else 0]
+				return TranslationServer.translate("Get %d old bases on %s to level %d (%d so far)") % [lh.x, planet_name(k), lh.y, hubs_at_level(lh.y) if current_planet() == k else 0]
 			if ob > 0:
 				return TranslationServer.translate("Restore %s to %d%% (%d%%) or get a base to level %d") % [planet_name(k), int(round(need * 100.0)), int(floor(stored_pct(k) * 100.0)), ob]
 			return TranslationServer.translate("Restore %s to %d%% (%d%%)") % [planet_name(k), int(round(need * 100.0)), int(floor(stored_pct(k) * 100.0))]
@@ -307,7 +319,18 @@ static func leave_ready(k: int) -> bool:
 	var need: float = leave_pct(k)
 	if need <= 0.0:
 		return false
-	return clean_share(k) >= need - SHARE_EPS or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+	return (clean_share(k) >= need - SHARE_EPS and leave_story_told(k)) or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+
+
+## A later planet can name the card's step its way onward belongs to (planets[k].leave.story), as
+## Verdance waits for its bases and the rocket's repair: its clean share opens the way once the card
+## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet.
+static func leave_story_told(k: int) -> bool:
+	return str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k))
+
+
+static func leave_story_beat(k: int) -> String:
+	return "%s_way" % str(planet_def(k).get("id", ""))
 
 
 ## Fresh Verdance globes require the five workshop receipts. Older saves may
@@ -364,6 +387,8 @@ static func projected(k: int) -> bool:
 
 ## [planets] "Clean 15% of base areas (13% now)": the one line the gate shows while it is shut.
 static func leave_text(k: int) -> String:
+	if clean_share(k) >= leave_pct(k) - SHARE_EPS and not leave_story_told(k):
+		return planet_name(k) + " · " + TranslationServer.translate("Clean enough. Follow the card to find the way on.")
 	# Match leave_ready even when a saved share is just below the threshold.
 	var progress := floori((clean_share(k) + SHARE_EPS) * 100.0)
 	return planet_name(k) + " · " + TranslationServer.translate("Clean %d%% of base areas (%d%% now)") % [roundi(leave_pct(k) * 100.0), progress]
@@ -688,7 +713,7 @@ static func charted(k: int, pcts: Array) -> bool:
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
 		# A chart earned under an older, lower gate stays earned (leave_ready).
-		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
+		return (float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS and leave_story_told(k - 1)) or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
 	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true
@@ -848,7 +873,7 @@ static func drive_blocker(at_home_site: bool = false) -> String:
 		var need := Currencies.need_text(nd.cost, true)
 		if not need.is_empty():
 			return need
-		return TranslationServer.translate("Not enough %s or parts") % Currencies.local_unit()
+		return TranslationServer.translate("Not enough %s or Parts") % Currencies.local_unit()
 	return ""
 
 

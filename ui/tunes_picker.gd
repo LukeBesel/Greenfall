@@ -141,6 +141,7 @@ func _ready() -> void:
 	_count = _line(1059,12,105,38,15,ICE,"semibold",false,1)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _button(1175,11,45,40,"",close)
+	Settings.input_device_changed.connect(func(_pad: bool) -> void: _close_tip())
 	_hint.draw.connect(JunoHub.cross.bind(_hint))
 	_heading = _line(789,64,426,29,15,TEXT,"semibold",false,1)
 	_at(_sleeve,771,106,168,134)
@@ -343,7 +344,7 @@ func open() -> void:
 	_title.text = tr("Music").to_upper()
 	_hint.visible = JunoHub.inset <= 0.0  # Juno's bar has the cross for every page
 	_count.position.x = 1059 if _hint.visible else 1108
-	_hint.tooltip_text = tr("Close")
+	_close_tip()
 	_hint.accessibility_name = tr("Close")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
 	_volume.set_value_no_signal(roundf(Settings.songs_volume*100))
@@ -382,6 +383,10 @@ func open() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
 	set_process(true)
+
+
+func _close_tip() -> void:
+	_hint.tooltip_text = (tr("%s  close") if Settings.last_input_pad else tr("%s / Esc  close")) % Settings.glyph(JunoHub.ACTION)
 
 
 func close() -> void:
@@ -486,13 +491,13 @@ func _choose(broken: bool) -> void:
 		_focus_later.call_deferred(_remote.buttons[1] if _remote.visible else _case)
 		if not focus:
 			_empty.show()
-			_empty.text = tr("Find scratched CDs in the rubble. Each has one play left.")
+			_empty.text = tr("Find scratched CDs in the trash. Each has one play left.")
 	elif focus:
 		_preview(str(focus.get_meta("pick")))
 		_focus_later.call_deferred(focus)
 	else:
 		_empty.show()
-		_empty.text = tr("Find scratched CDs in the rubble. Each has one play left.") if broken else tr("Find a CD")
+		_empty.text = tr("Find scratched CDs in the trash. Each has one play left.") if broken else tr("Find a CD")
 		_where.text = tr("A scratched CD breaks after one play.") if broken else ""
 		_where.add_theme_color_override("font_color",AMBER)
 		_heading.text = tr("Scratched").to_upper() if broken else tr("Collection").to_upper()
@@ -690,7 +695,7 @@ func _play_armed() -> void:
 		close()
 		return
 	_disarm()
-	_where.text = tr("Turn up the volume to play this CD.") if Tunes.scratch_muted() else tr("Wait for the current disc to finish.")
+	_where.text = tr("Turn up the volume to play this CD.") if Tunes.scratch_muted() else tr("Wait for the current CD to finish.")
 
 
 func _pick(id: String) -> void:
@@ -699,7 +704,7 @@ func _pick(id: String) -> void:
 	if _broken and not _modes.has(id):
 		var deck := Tunes.director()
 		if deck and deck.scratch_busy():
-			_where.text = tr("Wait for the current disc to finish.")
+			_where.text = tr("Wait for the current CD to finish.")
 			return
 		if not Tunes.can_play_scratched(id):
 			return
@@ -881,7 +886,7 @@ func _locked_hint(slot: String,id: String) -> String:
 	if not Glim.can_style():
 		return tr("Build the Locker at the workbench.")
 	if slot == "hats":
-		return tr("Find hats in the rubble.")
+		return tr("Find hats in the trash.")
 	var hint := Glim.unlock_hint(slot,id)
 	return tr(str(hint[0])) % [hint[1]] if hint[0]!="" else tr("Locked")
 

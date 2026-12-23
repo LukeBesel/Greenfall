@@ -1,5 +1,24 @@
 # QA log (second Claude owns this file)
 
+## Seven testers side by side, 23 December 2026 (branch `team/p1-checks`)
+
+All on `706e8315` (team/lead with PRs 288 and 291). No run got stuck for good. The fixes are in the pull request of this branch, each with a test that fails without it.
+
+| Area | What ran | Result |
+|---|---|---|
+| Full runs | 4 players, 2 of them to 100% of the ground | nobody blocked; times in [PACING.md](PACING.md) |
+| Quit and continue | 121 quit points from a new game to free play, about 150 loads, 40 kills during a write (`tools/quit_check.sh`) | nothing earned lost or paid twice; 2 small bugs fixed |
+| Controller | `--walk-controller`, `--walk-controller-more`, `--walk-pad`, `--walk-pad-screens`, `--walk-pad-title` | 5 bugs fixed, 2 of them serious |
+| Odd order | 7 live runs with a temporary script that places Lumi and gives money | no dead end; one wrong arrow fixed |
+| Texts | every string read against code and data, no line seen live | about 20 fixed in six languages |
+| Story code | read for dead ends, flights and new game at 10 frames a second | 2 safety fixes |
+| Saves | 17 damage cases, full and read-only disk, 3 profiles, 14 older saves | 7 bugs fixed, 3 of them serious |
+
+**Open after this round:** the wait for the Haul Bug's Parts after unlucky finds; a gap at Gantry Works yard (32.9, -16.3) that Lumi only left
+with a hop; "DONE" instead of the reward on "Clean 5 hexes" (`--walk-opening-full` exits 1 for it); no arrow on "Boost the signal tower" with no
+money and clean ground around; Steam Cloud picks the newest save without telling the player; the credits say "Esc" on a controller.
+**UNTESTED:** a real person, a real controller, real Steam Cloud, Windows and Mac file locks, looks, sound, frame rate.
+
 ## Planet 1's hours against Lucas's targets, and a new player on batch thirteen, 23 December 2026
 
 Four new games, nothing handed over, seed 4471, game minutes, no graphics card. N1, N2 and the slow player ran on `06a5573b`, N3 on `418a4040f` (batch thirteen). Between those two only planets 2 to 5 changed.

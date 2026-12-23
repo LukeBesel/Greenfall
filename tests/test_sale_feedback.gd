@@ -194,7 +194,7 @@ func test_recycler_shows_the_same_gold_parts_gain_as_the_wallet() -> void:
 	recycler._start(cube)
 	recycler._finish()
 	var delta_label: Label = _hud.cluster._chip_map.parts.delta_label
-	assert_eq(label.text, delta_label.text + " parts")
+	assert_eq(label.text, delta_label.text + " Parts")
 	assert_eq(Color(label.modulate, 1.0), delta_label.get_theme_color("font_color"))
 	assert_gt(label.modulate.r, label.modulate.b)
 

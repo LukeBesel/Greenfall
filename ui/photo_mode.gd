@@ -117,13 +117,13 @@ func block_reason(from_menu: bool = false) -> String:
 	if world == null or world.get("patch") == null:
 		return "unavailable"
 	if bool(world.get("launching")):
-		return tr("Photo mode isn't available during a rocket flight.")
+		return tr("Photo mode opens again after you land.")
 	var intro: Variant = world.get("intro")
 	if intro is Node and (intro as Node).has_method("busy") and bool((intro as Node).call("busy")):
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	var hud: Variant = world.get("hud")
 	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	if not from_menu:
 		if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 			return "modal"
@@ -131,7 +131,7 @@ func block_reason(from_menu: bool = false) -> String:
 			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
 		if cam is Object and not bool((cam as Object).get("input_enabled")):
-			return tr("Photo mode isn't available during a cinematic.")
+			return tr("Photo mode opens again after this scene.")
 	return ""
 
 
@@ -763,6 +763,9 @@ func _input(event: InputEvent) -> void:
 		capture()
 	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "ui_cancel"):
 		close()
+	elif pad and event.is_pressed() and not _panel.collapsed and get_viewport().gui_get_focus_owner() == null \
+			and ["ui_up", "ui_down", "ui_left", "ui_right"].any(func(a: String) -> bool: return event.is_action(a)):
+		_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
 	elif not (pad and _polled(event)):
 		return
 	get_viewport().set_input_as_handled()
@@ -863,7 +866,7 @@ func capture() -> String:
 		_sv.size = base
 	if img == null or img.is_empty():  # e.g. headless (no renderer)
 		_capturing = false
-		toast(tr("Couldn't capture the photo."))
+		toast(tr("Photo failed. Try again."))
 		print("[photo] capture skipped (no image)")
 		return ""
 	var path: String = next_shot_path()

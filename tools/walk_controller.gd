@@ -30,7 +30,9 @@ var _shot_n: int = 0
 static func attach(tree: SceneTree) -> void:
 	if tree.root.has_node("WalkController"):
 		return
-	var r: Node = (load("res://tools/walk_controller.gd") as GDScript).new()
+	# --walk-controller-more: the parts this walk leaves out (tools/walk_controller_more.gd).
+	var file: String = "walk_controller_more" if DevHooks.has("walk-controller-more") else "walk_controller"
+	var r: Node = (load("res://tools/%s.gd" % file) as GDScript).new()
 	r.name = "WalkController"
 	tree.root.add_child.call_deferred(r)
 
@@ -989,7 +991,7 @@ func _scan(label: String = "") -> void:
 	var found: Array[String] = []
 	WalkPad._scan_node(get_tree().root, found)
 	# Place and item names that happen to hold a key's word.
-	found = found.filter(func(s: String) -> bool: return not ("Fold Space" in s or "Fallen Wheel" in s))
+	found = found.filter(func(s: String) -> bool: return not ("Fold Space" in s or "Fallen Wheel" in s or "Rusted Wheel Rim" in s))
 	_check(found.is_empty(), "%sa key or the mouse is named: %s" % [label, "; ".join(found.slice(0, 4))])
 
 

@@ -110,7 +110,7 @@ func _rebuild(gain: int = 0) -> void:
 	head.add_child(tb)
 	tb.add_theme_constant_override("separation", 8)
 	tb.add_child(Inst.header(tr("ARK BRIDGE")))
-	var intro := UITheme.label(tr("The vault holds seeds for every world in the system. Take what Lumi learned somewhere new; nothing here is ever undone."), 15, UITheme.MUTED)
+	var intro := UITheme.label(tr("Pick heirlooms that help Lumi on every world. The worlds you have cleaned stay clean."), 15, UITheme.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tb.add_child(intro)
 	var seeds := VBoxContainer.new()

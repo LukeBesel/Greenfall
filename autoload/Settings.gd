@@ -9,6 +9,8 @@ const ANY_PAD: int = -1
 signal changed
 ## Emitted when the last input switches between keyboard/mouse and a controller.
 signal input_device_changed(pad: bool)
+## The controller in use went away (its cable, its battery).
+signal pad_lost
 
 ## Gameplay actions the Controls tab can rebind: [action, display name]. All share one input
 ## context (gameplay), so a key used by two of them is a conflict. UI-only actions (ui_tab_*,
@@ -250,7 +252,7 @@ func _ready() -> void:
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
-	get_tree().root.window_input.connect(_feel_axis)  # before any screen can swallow the event
+	get_tree().root.window_input.connect(_on_window_input)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -347,6 +349,13 @@ func _notification(what: int) -> void:
 				Input.action_release(action)
 
 
+## Autoloads get _input() last, and a press that a screen takes there never came this far: LB / RB at
+## the workbench, a trigger in Juno's tabs or A in a film left the prompts on the keyboard.
+func _on_window_input(event: InputEvent) -> void:
+	if not event is InputEventMouse:  # the mouse moves are added up in _input(), once each
+		_input(event)
+
+
 func _input(event: InputEvent) -> void:
 	_feel_axis(event)
 	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
@@ -418,6 +427,7 @@ func _on_joy_connection(device: int, connected: bool) -> void:
 	if Input.get_connected_joypads().is_empty():
 		last_input_pad = false
 		input_device_changed.emit(false)
+	pad_lost.emit()
 
 
 func _key(code: Key) -> InputEventKey:
@@ -434,7 +444,7 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 
 func _joy(button: JoyButton) -> InputEventJoypadButton:
 	var e := InputEventJoypadButton.new()
-	e.device = ANY_PAD  # not only the first controller
+	e.device = ANY_PAD
 	e.button_index = button
 	return e
 
@@ -644,13 +654,26 @@ func save_settings() -> void:
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
 	Access.save(cfg, self)
-	cfg.save(settings_path)
+	write_cfg(cfg, settings_path)
 	changed.emit()
+
+
+## Writes a settings file beside the old one, reads it back, then puts it in its place. ConfigFile.save
+## empties the file before it writes: on a full disk, or when the game stopped there, every setting and
+## every key the player chose was gone at the next start. False keeps the file that was there.
+static func write_cfg(cfg: ConfigFile, path: String) -> bool:
+	var tmp := path + ".tmp"
+	if cfg.save(tmp) == OK and FileAccess.get_file_as_string(tmp) == cfg.encode_to_text() \
+			and DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+	DirAccess.remove_absolute(tmp)
+	return false
 
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(settings_path) != OK:
+	# A file cut off or damaged part way still gives what stands before the damage.
+	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
@@ -1076,6 +1099,8 @@ func _keep_a_pause() -> void:
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
 	InputMap.action_erase_events(action)
 	for ev: InputEvent in evs:
+		if is_pad_event(ev):
+			ev.device = ANY_PAD  # a button picked in Controls, or read from the file
 		InputMap.action_add_event(action, ev)
 	InputMap.action_set_deadzone(action, _deadzone_for(action))  # a stick or a trigger may have come or gone
 	var same: bool = evs.size() == (_defaults[action] as Array).size()

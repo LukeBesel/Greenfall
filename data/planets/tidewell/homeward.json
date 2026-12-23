@@ -2,5 +2,5 @@
   "arrival": {"research_tier": 3, "robots": ["scoopie", "scoopie", "haulbug", "scoopie", "haulbug"], "robot_tier": {"scoopie": 1}, "cubes": 5000, "parts": 500},
   "thriving": 140, "bases": 2, "relic": "tidewell_pearl",
   "leave": {"pct": 0.15, "toast": "The harbour can manage now. We have the chart for Rime."},
-  "twist": "An ocean the dredgers drained of minerals. Towns on islands, rain every hour, life desperate to come back.",
+  "twist": "Dredgers stripped this sea for its minerals. The towns stand on islands, and it rains every hour.",
   "color": [0.18, 0.4, 0.64], "orbit": 2.25}

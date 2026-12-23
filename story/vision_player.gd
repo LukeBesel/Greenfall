@@ -14,6 +14,7 @@ enum Phase { TUNE, PLAY, OUT, OFF }
 
 const SIZE := Vector2i(1280, 720)
 const COVER_S: float = 0.35        # static over the game
+const PLACE_DB: float = -8.0        # a recorded background (tv_bed_<scene>)
 const OFF_S: float = 0.3           # the picture folding away after a skip or at the end
 const STEP_BUDGET_US: int = 6000   # building, per frame
 const WARM_AT: Array[float] = [0.02, 0.35, 0.7, 0.98]  # moments drawn once under the static
@@ -113,7 +114,10 @@ func _ready() -> void:
 	StorySfx.ensure()
 	StorySfx.prewarm_vision(str(_def.get("scene", "")))
 	Audio.hush_music("vision")
-	Audio.play("click", 0.7, -8.0)
+	if Audio.has_sound("tv_on"):
+		Audio.play("tv_on")
+	else:
+		Audio.play("click", 0.7, -8.0)
 	_lock(true)
 	_last_us = Time.get_ticks_usec()
 
@@ -202,6 +206,7 @@ func _tune(ms: float) -> void:
 	_stage.tick(0.0 if _fixed < 0.0 else _fixed)
 	if _t >= float(VisionTvs.cfg().get("tune_in_s", 1.6)):
 		phase = Phase.PLAY
+		_slip()
 		_t = 0.0
 		_start_beds()
 		print("[visions] %s tuned in, longest frame %.1f ms" % [id, worst_ms])
@@ -276,7 +281,14 @@ func _play(delta: float) -> void:
 	if picture_t >= _length and _fixed < 0.0:
 		phase = Phase.OUT
 		_t = 0.0
+		_slip()
 		_mat.set_shader_parameter("snow", 1.0)
+
+
+## The channel slipping in and out, when it has been recorded.
+func _slip() -> void:
+	if Audio.has_sound("tv_slip"):
+		Audio.play("tv_slip")
 
 
 func _out() -> void:
@@ -294,6 +306,8 @@ func close() -> void:
 
 func _turn_off() -> void:
 	phase = Phase.OFF
+	if Audio.has_sound("tv_off"):
+		Audio.play("tv_off")
 	_t = 0.0
 	_off_from = _cover.modulate.a
 	_hint.visible = false
@@ -396,15 +410,19 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- Sound -----------------------------------------------------------------------------------------
 
 func _bed(kind: String, i: int) -> AudioStreamPlayer:
-	var b: Array = StorySfx.VISION_BEDS[kind][i]
-	var st: AudioStreamWAV = StorySfx.vision_bed(str(b[0])) if StorySfx.vision_ready(kind) else null
-	if st == null:
-		return null
+	var b: Array = StorySfx.vision_beds(kind)[i]
+	var st: AudioStream = StorySfx.vision_recording("tv_hiss") if kind == "static" else null
+	if st == null and StorySfx.vision_ready(kind):
+		st = StorySfx.vision_bed(str(b[0]))
+	return _bed_of(st, float(b[1])) if st else null
+
+
+func _bed_of(st: AudioStream, db: float) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = st
 	p.bus = "SFX"
 	p.volume_db = -60.0
-	p.set_meta("db", float(b[1]))
+	p.set_meta("db", db)
 	add_child(p)
 	p.play()
 	return p
@@ -412,7 +430,12 @@ func _bed(kind: String, i: int) -> AudioStreamPlayer:
 
 func _start_beds() -> void:
 	var kind: String = str(_def.get("scene", ""))
-	for i: int in (StorySfx.VISION_BEDS.get(kind, []) as Array).size():
+	var place: AudioStream = StorySfx.vision_recording("tv_bed_" + kind)
+	if place:
+		_beds.append(_bed_of(place, PLACE_DB))
+	for i: int in StorySfx.vision_beds(kind).size():
+		if place and bool(StorySfx.vision_beds(kind)[i][2]):
+			continue  # the recording is the background; what is timed to the picture still plays
 		var p: AudioStreamPlayer = _bed(kind, i)
 		if p:
 			_beds.append(p)
@@ -425,6 +448,11 @@ func _mix(delta: float) -> void:
 		_snow_bed = _bed("static", 0)
 	if _snow_bed:
 		_fade(_snow_bed, (0.1 + 0.9 * snow) * off, delta)
+	if phase == Phase.PLAY and _beds.is_empty():  # another vision's sounds were still being made
+		var kind: String = str(_def.get("scene", ""))
+		StorySfx.prewarm_vision(kind)
+		if StorySfx.vision_ready(kind):
+			_start_beds()
 	for p: AudioStreamPlayer in _beds:
 		_fade(p, (1.0 - snow) * off, delta)
 

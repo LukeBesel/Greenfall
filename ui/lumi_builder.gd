@@ -211,7 +211,7 @@ func _build() -> void:
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
-	foot.add_child(_foot_btn(tr("Randomize"), JOY_BUTTON_Y, _randomize))
+	foot.add_child(_foot_btn(tr("Randomise"), JOY_BUTTON_Y, _randomize))
 	foot.add_child(_foot_btn(tr("Reset to preset"), -1, _reset))
 	foot.add_child(_foot_btn(tr("Test laser"), JOY_BUTTON_X, func() -> void: _preview.demo_beam()))
 	_status = Inst.text("", 14, UITheme.MUTED)

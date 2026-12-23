@@ -11,7 +11,7 @@ static var playing: bool = false
 
 # l10n:begin
 const LINES: Array[Array] = [
-	["Lumi. Look up. That star isn't moving like a star.", 4.0],
+	["Lumi. That star. It isn't moving like a star.", 4.0],
 	["CRADLE: LM-1, we see your beacon. Verdance is green.", 5.5],
 	["CRADLE: Landing denied. Only one world shows life.", 6.0],
 	["The charter says all five must live before the Settlers wake.", 6.0],
@@ -150,5 +150,5 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 ## The beacon can light after Lumi has already flown to another planet.
 func _next_step() -> String:
 	if Homeward.drive() >= 5:
-		return tr("The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you.")
-	return tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.")
+		return tr("The Cradle is holding orbit. The system map ({open_globe}) shows which worlds still need you.")
+	return tr("The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe}).")

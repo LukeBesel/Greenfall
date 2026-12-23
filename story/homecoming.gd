@@ -15,7 +15,7 @@ static var playing: bool = false
 # l10n:begin
 const SPACE_LINES: Array[Array] = [
 	["Clear of the air. Look back, {name}. Look at it.", 4.5],
-	["Five worlds, green. They were left as rubbish. You left them as gardens.", 5.5],
+	["Five worlds, green. They were left as trash. You left them as gardens.", 5.5],
 	["CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE.", 4.5],
 	["CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE.", 5.0],
 	["I've opened the bay, Lumi. Follow the lights. Steady now.", 5.0],

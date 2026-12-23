@@ -167,7 +167,7 @@ class ReserveWatch:
 		if priority and not priority.paid:
 			priority.debits.clear()
 		var waiting := false
-		if fab.status == "Waiting for cubes and parts." and fab.protected_funds():
+		if fab.status == "Waiting for cubes and Parts." and fab.protected_funds():
 			var next := fab.upcoming(1)
 			if not next.is_empty():
 				var bill := BotFabricator.robot_cost(next[0], fab.planet_id)

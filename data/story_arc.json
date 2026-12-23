@@ -3,7 +3,7 @@
   "home": {
     "fuel": 10,
     "power": 10,
-    "why": "Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.",
+    "why": "Each world gives fuel and power for the trip home. Visit and clean all five.",
     "meter": "Home: fuel {fuel}/{fuel_need}, power {power}/{power_need}",
     "home_line": "To go home we need {fuel_need} fuel and {power_need} power. We have {fuel} fuel and {power} power.",
     "next": "{planet} is next. {reason}",

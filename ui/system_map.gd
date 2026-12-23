@@ -858,7 +858,7 @@ func _info_panel() -> PanelContainer:
 	var act := Button.new()
 	act.custom_minimum_size = Vector2(0, 34 if tight else 40)
 	if not travel and not _locked:  # [v2map] a map, not a launcher: travel is at the rocket
-		act.text = tr("Choose a base") if here else tr("Launch from the rocket pad")
+		act.text = tr("Choose a base") if here else tr("Fly from the launch pad")
 		act.disabled = not here or world == null or world.get("globe") == null
 		if here:
 			act.pressed.connect(_hand_to_globe)
@@ -1200,9 +1200,9 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open or _locked or _handing_over:
 		return
-	if Settings.just_pressed(event, "ui_left"):
+	if MenuNav.pressed(event, &"ui_left"):
 		_cycle(-1)
-	elif Settings.just_pressed(event, "ui_right"):
+	elif MenuNav.pressed(event, &"ui_right"):
 		_cycle(1)
 	elif Settings.just_pressed(event, "ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
 		_select(selected, true)

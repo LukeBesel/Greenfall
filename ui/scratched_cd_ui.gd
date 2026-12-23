@@ -211,7 +211,7 @@ func ask(id: String) -> void:
 	if Tunes.scratch_muted():
 		_ask_hint.text = tr("Turn up the volume to play this CD.")
 	elif busy:
-		_ask_hint.text = tr("Wait for the current disc to finish.")
+		_ask_hint.text = tr("Wait for the current CD to finish.")
 	_keep.text = tr("Keep for later") + "     %d / %d" % [Tunes.held().size(), Tunes.case_size()]
 	_keep.disabled = full
 	_keep.visible = not full

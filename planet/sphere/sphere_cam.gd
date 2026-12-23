@@ -190,6 +190,12 @@ var _sweep_ball: SphereShape3D
 ## Only the active follow view skips this layer. A post in the way
 ## still lights the yard, casts its shadow and stops a walking pilot.
 const POST_LAYER := 20
+## [h4] A post with any part this near the lens (m) stands as tall as the screen at its edge,
+## even when it hides neither Lumi nor his work. It steps out of view as well.
+const POST_NEAR_M := 3.3
+## Out at the side of the picture the same post is in the way from a little farther off.
+const POST_EDGE_M := 4.8
+const POST_EDGE := 0.7  # sideways per metre ahead; the picture ends near 1
 var _masked_posts: Dictionary = {}
 var _post_bodies: Array[RID] = []
 
@@ -468,8 +474,16 @@ func _restore_posts(posts: Array, delta: float = 0.0) -> void:
 			state.hold -= delta
 			if delta > 0.0 and state.hold > 0.0:
 				continue
-			post.layers = state.layers
+			_post_layers(post, state.layers)
 		_masked_posts.erase(post)
+
+
+## [h4] What hangs on a post (the scale's hand and lettering: meta "sight_parts") goes with it.
+static func _post_layers(post: MeshInstance3D, layers: int) -> void:
+	post.layers = layers
+	for part: Variant in post.get_meta("sight_parts", []):
+		if is_instance_valid(part):
+			(part as VisualInstance3D).layers = layers
 
 
 ## A thin prop shouldn't shorten or pitch the arm. Instead, let only
@@ -489,13 +503,17 @@ func _clear_sight(model: PatchModel, delta: float) -> void:
 		if foot.z >= -0.05 or foot.z <= pilot.z:
 			continue
 		var masked := _masked_posts.has(post)
-		if not _post_crosses(foot, post.get_aabb().end.y, pilot, pickup, masked):
+		var height := post.get_aabb().end.y
+		var nearest := Vector3(foot.x, clampf(0.0, foot.y, foot.y + height), foot.z)  # to the eye
+		var edge := absf(foot.x) > -foot.z * (POST_EDGE - (0.06 if masked else 0.0))
+		var close := nearest.length() < (POST_EDGE_M if edge else POST_NEAR_M) + (0.15 if masked else 0.0)
+		if not close and not _post_crosses(foot, height, pilot, pickup, masked):
 			continue
 		if masked:
 			left.erase(post)
 		else:
 			_masked_posts[post] = {"layers": post.layers, "hold": 0.0}
-			post.layers = 1 << (POST_LAYER - 1)
+			_post_layers(post, 1 << (POST_LAYER - 1))
 		# Keep that same post out across the small gap between pulls,
 		# even as each piece leaves the ground and enters the hopper.
 		if pulling:
