@@ -552,6 +552,34 @@
       ]
     },
     {
+      "id": "tw_song_breath",
+      "text": "Keep the water clear while the whale breathes",
+      "short": "Let it breathe",
+      "desc": "Push the drifting trash away from the whale with the bow.",
+      "type": "stat",
+      "key": "tw_song_breath",
+      "target": 9,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "It's worn out, Lumi. It has to lie still at the top and just breathe for a while. And look what the current is bringing, right at it. Can you keep the water clear?"
+      ]
+    },
+    {
+      "id": "tw_song_feed",
+      "text": "Herd the fish together for the whale",
+      "short": "A meal",
+      "desc": "Sail round and round the shoal, so that the fish bunch up.",
+      "type": "stat",
+      "key": "tw_song_feed",
+      "target": 2,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "Fish, Lumi. A whole shoal! I bet it hasn't had a proper meal since the nets. It's too tired to chase them. But if you sail round them in circles, they'll bunch up."
+      ]
+    },
+    {
       "id": "tw_song_bells",
       "text": "Lead the whale past the old bells",
       "short": "Lead the whale",
@@ -566,6 +594,20 @@
       ]
     },
     {
+      "id": "tw_song_horn",
+      "text": "Answer the song with the boat's horn",
+      "short": "Sing back",
+      "desc": "Turn the bow to where the answer comes from and sound the horn.",
+      "type": "stat",
+      "key": "tw_song_horn",
+      "target": 3,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "That was the last bell. I can hear waves, Lumi. Only waves. And... did you hear that? Something called back! Point the boat at it and sound the horn, so it knows where we are."
+      ]
+    },
+    {
       "id": "tw_song_deep",
       "text": "Bring the whale to deep water",
       "short": "Deep water",
@@ -576,7 +618,7 @@
       "trail": "mail",
       "part": "song",
       "lines": [
-        "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+        "It's coming, Lumi. It's really coming. Take our whale out to where it's deep."
       ]
     },
     {
@@ -590,7 +632,7 @@
       "trail": "mail",
       "part": "song",
       "lines": [
-        "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+        "All that time one was calling, and the other one was calling back. And look, Lumi. The small one wants to race you."
       ]
     },
     {

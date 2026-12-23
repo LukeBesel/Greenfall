@@ -14,6 +14,7 @@ var lane: RefCounted            # mail_lane.gd: what is open water
 var aboard: bool = false
 var running: bool = false: set = _set_running
 var plants: bool = false: set = _set_plants   # young mangroves aboard in place of the sacks (grove_run.gd)
+var nets: int = -1: set = _set_nets   # the mail is out: no sacks, so many cut nets on deck instead (song_run.gd)
 var _saved: Dictionary = {}
 var _model: Node3D
 var _good := Vector3.ZERO
@@ -37,7 +38,7 @@ func _set_running(on: bool) -> void:
 	running = on
 	if _model != null:
 		_model.queue_free()
-	_model = Props.boat(on, plants)
+	_model = Props.boat(on, plants, nets)
 	add_child(_model)
 	_model.rotation.y = PI
 
@@ -46,6 +47,17 @@ func _set_plants(on: bool) -> void:
 	if on == plants:
 		return
 	plants = on
+	_build_again()
+
+
+func _set_nets(n: int) -> void:
+	if n == nets:
+		return
+	nets = n
+	_build_again()
+
+
+func _build_again() -> void:
 	if _model != null:
 		_model.queue_free()
 		_model = null
