@@ -114,8 +114,8 @@ static func get_theme() -> Theme:
 	t.set_color("font_color", "ProgressBar", CREAM)
 	_silence_tooltips(t)  # [focus] TipPanel (ui/tooltip_panel.gd) draws every tooltip
 	t.set_stylebox("slider", "HSlider", box(Color(1, 1, 1, 0.1), Color(0, 0, 0, 0), 0, 1, 2))
-	t.set_stylebox("grabber_area", "HSlider", box(GOLD, Color(0, 0, 0, 0), 0, 1, 2))
-	t.set_stylebox("grabber_area_highlight", "HSlider", box(GOLD.lightened(0.2), Color(0, 0, 0, 0), 0, 1, 2))
+	t.set_stylebox("grabber_area", "HSlider", box(ICE, Color(0, 0, 0, 0), 0, 1, 2))
+	t.set_stylebox("grabber_area_highlight", "HSlider", box(ICE.lightened(0.2), Color(0, 0, 0, 0), 0, 1, 2))
 	t.set_color("font_color", "CheckButton", CREAM)
 	t.set_font_size("font_size", "CheckButton", 16)
 	# A text field: a dark well with a cyan edge while it is typed in.
