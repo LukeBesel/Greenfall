@@ -349,6 +349,15 @@ func test_the_land_hangs_on_the_bases_and_the_seed() -> void:
 	assert_gt(a.size(), 40)
 	assert_eq(a, b, "same bases and seed: the same land")
 	assert_ne(a, c, "another seed: other land")
+	# A save keeps the hexes that lie wholly under a piece as building ground (F_HUB): the same
+	# land must stand after the load.
+	var ctx: Dictionary = _ctx(77)
+	var cells: SphereCells = ctx["cells"]
+	var grid: SphereGrid = ctx["grid"]
+	for p: AnvilOutskirtsField.Piece in one.all_pieces():
+		cells.set_flag(grid.cell_at(p.xf.origin), SphereCells.F_HUB)
+	var loaded: Array = _field(ctx).all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
+	assert_eq(loaded, a, "after a save and load: the same land")
 
 
 func test_pieces_stand_on_fit_ground_clear_of_bases_water_and_each_other() -> void:

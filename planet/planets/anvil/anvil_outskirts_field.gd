@@ -265,7 +265,9 @@ func _stand(l: Link, e: Dictionary) -> Piece:
 			var q := Vector2(hx * float(ix) / float(nx), hz * float(iz) / float(nz))
 			var d: Vector3 = (xf0.origin + xf0.basis.x * q.x + xf0.basis.z * q.y).normalized()
 			c = grid.cell_at_from(d, c)
-			if cells.state[c] == 5 or (cells.flags[c] & (SphereCells.F_SITE | SphereCells.F_HUB)) != 0:
+			# (Not F_HUB: a hex wholly under a piece becomes building ground and is saved so; the
+			# piece must still stand there after a load.)
+			if cells.state[c] == 5 or (cells.flags[c] & SphereCells.F_SITE) != 0:
 				return null
 			var hgt: float = terrain.height(d)
 			hs.append(hgt)
