@@ -8,6 +8,9 @@ extends Node
 ## [walk-late] lines, exit 1 on a failure. Tools:
 ##   --late-works-shots=DIR   pictures from the play camera: each board, each stage by day, the last by night
 ##                            (rendered; with --late-works-shot-list=night_sun:4,... only those)
+##   --late-works-beauty=DIR  every work finished, from the air, by day and night (cams: data/late_works.json "beauty")
+##   --late-works-clip=DIR --late-works-clip-of=film:night_sun:4 | ride:long_slide [--fixed-fps 12]
+##                            every frame of a purchase film or a ride as a .jpg
 ##   --late-works-probe       free ground round the home base for every work in the data, and what stands on its spot
 
 const TAG := "[walk-late]"
@@ -28,6 +31,8 @@ func _ready() -> void:
 
 func _run() -> void:
 	_w = late.world
+	var pictures: bool = DevHooks.has("late-works-beauty") or DevHooks.has("late-works-clip")
+	_draw(not pictures)  # nothing is drawn while a picture run only waits: a frame takes seconds without a graphics card
 	while Loader.busy() or bool(_w.get("building")) or _w.get("objectives") == null or _w.get("fleet") == null:
 		await get_tree().process_frame
 	await _wait(2.0)
@@ -39,7 +44,17 @@ func _run() -> void:
 		await _shots(DevHooks.get_s("late-works-shots", "/tmp/late"))
 		get_tree().quit()
 		return
+	if DevHooks.has("late-works-beauty"):
+		await _beauty(DevHooks.get_s("late-works-beauty", "/tmp/late"))
+		get_tree().quit()
+		return
+	if DevHooks.has("late-works-clip"):
+		await _clip(DevHooks.get_s("late-works-clip", "/tmp/late"), DevHooks.get_s("late-works-clip-of", "ride:long_slide"))
+		get_tree().quit()
+		return
 	match DevHooks.get_s("walk-late-works", ""):
+		"ride":
+			await _rides()
 		"reload":
 			await _came_back("after a restart")
 		"cut":
@@ -487,6 +502,116 @@ func _shot(dir: String, id: String, p: Vector3, to: Vector3) -> void:
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000])
 
 
+## Every work of the planet with all its stages, none of the films.
+func _all_built() -> void:
+	_quiet_world()
+	GameState.flags[LateWorks.TOLD] = true
+	GameState.flags[LateWorks.OPEN] = true
+	for d: Dictionary in LateWorks.defs():
+		LateWorks.state()[str(d["id"])] = LateWorks.stages(str(d["id"])).size()
+		late._clear_ground(str(d["id"]), true)
+	late._look()
+
+
+func _beauty(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	_all_built()
+	var sky: SkyDirector = _w.get("sky_director")
+	sky.frozen = true
+	for l: Node in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		(l as CanvasLayer).visible = false
+	var cam := Camera3D.new()
+	cam.far = 5000.0
+	add_child(cam)
+	cam.current = true
+	var n := 0
+	for b: Dictionary in LateWorks.planet_cfg().get("beauty", []):
+		var xf: Transform3D = late.works[str(b["work"])]["frame"]
+		var f: Array = b["from"]
+		var a: Array = b["at"]
+		await _hour(sky, float(b.get("hour", 0.42)), xf.origin)
+		cam.fov = float(b.get("fov", 60.0))
+		cam.look_at_from_position(xf * Vector3(f[0], f[1], f[2]), xf * Vector3(a[0], a[1], a[2]), xf.basis.y)
+		await _wait(DevHooks.get_f("late-works-settle", 3.0))
+		cam.current = true
+		late._dim()
+		_draw(true)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s/%02d_%s.jpg" % [dir, n, b["work"]], 0.92)
+		_draw(false)
+		print("%s beauty %d %s" % [TAG, n, b["work"]])
+		n += 1
+
+
+func _clip(dir: String, what: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	var id: String = what.get_slice(":", 1)
+	var sky: SkyDirector = _w.get("sky_director")
+	_all_built()
+	var ride: bool = what.begins_with("ride")
+	if ride:
+		sky.frozen = true
+		sky.spin = sky.phase_for(DevHooks.get_f("late-works-hour", 0.42), (late.works[id]["frame"] as Transform3D).origin)
+		await _wait(1.0)
+		var r: Node3D = late.works[id]["ride"]
+		_lumi().place_on_sphere((r.get_node("RideFoot") as Node3D).global_position, _lumi().forward())
+		await _wait(1.0)
+		_check(r.start(), "%s starts" % id)
+		await _frames(dir, r.busy)
+	else:
+		LateWorks.state()[id] = int(what.get_slice(":", 2)) - 1
+		late._look()
+		_lumi().place_on_sphere(late.frame_at([0, 6]).origin, _lumi().forward())
+		_money(1.0e12)
+		await _wait(1.0)
+		_check(late.buy(id), "bought")
+		await _until(func() -> bool: return late.filming, 10.0)
+		await _frames(dir, func() -> bool: return late.filming)
+
+
+func _frames(dir: String, on: Callable) -> void:
+	var n := 0
+	_draw(true)
+	while on.call() and n < 1200:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s/f%04d.jpg" % [dir, n], 0.88)
+		n += 1
+		await get_tree().process_frame
+	print("%s %d frames" % [TAG, n])
+
+
+## Every ride of the planet, as a player takes it: E at the lift, up, down, and off at the end; then ended early.
+func _rides() -> void:
+	_all_built()
+	await _wait(1.0)
+	for id: String in late.works:
+		var r: Node3D = late.works[id]["ride"]
+		if r == null:
+			continue
+		for early: bool in [false, true]:
+			_lumi().place_on_sphere((r.get_node("RideFoot") as Node3D).global_position, _lumi().forward())
+			await _wait(1.0)
+			var use: Interactables = _w.get("interactables")
+			_check(use.try_use(_lumi().global_position) and r.busy(), "%s: E at the start begins the ride" % id)
+			await _wait(4.0)
+			_check(r.busy(), "%s: he is on his way" % id)
+			SaveManager.save_game()
+			if early:
+				r.finish()
+			_check(await _until(func() -> bool: return not r.busy(), 90.0), "%s: the ride ends%s" % [id, " when asked" if early else ""])
+			await _wait(1.0)
+			var l: Patch = _lumi()
+			var up: float = l.global_position.length() - (_w.get("orbit") as SliceOrbit).globe.terrain.ground(l.global_position.normalized()).length()
+			_check(absf(up) < 3.0, "%s: he stands %.1f m over the ground" % [id, up])
+			_check((l.input as PlayerInput).enabled if l.input is PlayerInput else true, "%s: the keys are his again" % id)
+			var from: Vector3 = l.global_position
+			Input.action_press("move_forward")
+			await _wait(1.5)
+			Input.action_release("move_forward")
+			_check(l.global_position.distance_to(from) > 1.5, "%s: he walks off, %.1f m" % [id, l.global_position.distance_to(from)])
+
+
 # --- Small things ---------------------------------------------------------------------------------
 
 func _sm() -> SiteManager:
@@ -518,6 +643,10 @@ func _until(ok: Callable, most_s: float) -> bool:
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	return bool(ok.call())
+
+
+func _draw(on: bool) -> void:
+	get_viewport().disable_3d = not on
 
 
 func _wait(s: float) -> void:

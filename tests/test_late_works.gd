@@ -143,4 +143,4 @@ func test_the_ground_it_takes_covers_the_footprint_and_the_slides_run() -> void:
 	var own: Array = LateWorks.plots(d)[0]
 	assert_eq((own[1] as Vector2).x * 2.0, float(d["size"][0]))
 	assert_eq((own[1] as Vector2).y * 2.0, float(d["size"][1]) + LateWorks.APRON_M)
-	assert_eq(LateWorks.plots(LateWorks.def("long_slide", PLANET)).size(), 2)
+	assert_eq(LateWorks.plots(LateWorks.def("long_slide", PLANET)).size(), 3, "its own ground and the two strips of the run")
