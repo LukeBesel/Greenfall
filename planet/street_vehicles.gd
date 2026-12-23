@@ -16,9 +16,23 @@ const TYRE := 3
 const STRIPPED := 4
 const SALOON_WRECK := 5
 const STRIPPED_DROP := 0.09
+## Low only: a vehicle farther than this is drawn from a lighter model, and casts no shadow (the
+## sun's shadows on Low end at 35 m). 1 cm of it is under a fifth of a pixel there.
+const FAR_M := 42.0
+const FAR_BACK_M := 5.0   # it comes back to the full model this much nearer
+const FAR_KIND := 10      # the lighter model of kind k is kind k + FAR_KIND
+const FAR_LEAST_M := 0.25 # a trim part shorter than this is left off the lighter model
+const FAR_THIN_M := 0.06  # or thinner than this
+const FAR_NAMES := ["SaloonsFar", "HatchesFar", "VansFar", "WheelsFar", "BrakesFar"]
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
+var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model (Low only)
+var _is_far := PackedByteArray()  # car -> 1 while it is drawn from the lighter model
+var _life: TownLife = null
+var _watch: Node = null
+var _eye := Vector3(INF, INF, INF)
+static var _lite: bool = false  # while a lighter model is being put together
 static var _models: Dictionary = {}
 # One sky update covers town streets, driveways and outlying fields.
 static var _mat: ShaderMaterial
@@ -52,15 +66,94 @@ func build(parent: Node3D, radius: float) -> void:
 		view.visibility_range_end_margin = 20.0
 		view.set_meta("no_collide", true)
 		parent.add_child(view)
+	if far_wanted():
+		_build_far(parent)
 	show_repairs(null)
 
 
+static func far_wanted() -> bool:
+	return Settings.quality == Settings.Quality.LOW
+
+
+## The same batches again from the lighter models, empty until a car is far enough off.
+func _build_far(parent: Node3D) -> void:
+	for i: int in _batches:
+		var near: MultiMeshInstance3D = parent.get_node(["Saloons", "Hatches", "Vans", "Wheels", "Brakes"][i])
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = _model(i + FAR_KIND)
+		mm.instance_count = (_batches[i] as MultiMesh).instance_count
+		mm.visible_instance_count = 0
+		_far[i] = mm
+		var view := MultiMeshInstance3D.new()
+		view.name = FAR_NAMES[i]
+		view.multimesh = mm
+		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		view.custom_aabb = near.custom_aabb
+		view.visibility_range_end = near.visibility_range_end
+		view.visibility_range_end_margin = near.visibility_range_end_margin
+		view.set_meta("no_collide", true)
+		parent.add_child(view)
+	_is_far.resize(cars.size())
+	_watch = FarWatch.new()
+	_watch.name = "VehicleDistance"
+	(_watch as FarWatch).parked = weakref(self)
+	parent.add_child(_watch)
+
+
+## Which cars are far from `eye` (in the town's own metres). True when one changed sides.
+func sort_far(eye: Vector3, on: bool = true) -> bool:
+	var changed: bool = false
+	for i: int in mini(cars.size(), _is_far.size()):
+		var d: float = eye.distance_to((cars[i].upright as Transform3D).origin)
+		var far: int = 1 if on and d > (FAR_M - FAR_BACK_M if _is_far[i] == 1 else FAR_M) else 0
+		if far != _is_far[i]:
+			_is_far[i] = far
+			changed = true
+	if changed:
+		show_repairs(_life)
+	return changed
+
+
+## The camera moved: Low sorts the cars again, another preset draws every car in full, as before.
+func watch(eye: Vector3) -> void:
+	var on: bool = far_wanted()
+	if on and eye.distance_squared_to(_eye) < 1.0:
+		return
+	_eye = eye if on else Vector3(INF, INF, INF)
+	sort_far(eye, on)
+
+
+## Tells the cars where the camera is, a few times a second.
+class FarWatch extends Node:
+	var parked: WeakRef
+	var _t: float = 0.0
+
+	func _process(delta: float) -> void:
+		_t -= delta
+		if _t > 0.0:
+			return
+		_t = 0.3
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		var p: Object = parked.get_ref()
+		var town := get_parent() as Node3D
+		if cam and p and town:
+			p.call("watch", town.global_transform.affine_inverse() * cam.global_position)
+
+
 func show_repairs(life: TownLife) -> void:
+	_life = life
 	if _batches.is_empty():
 		return
 	var counts := [0, 0, 0, 0, 0]
-	for car in cars:
+	var far_counts := [0, 0, 0, 0, 0]
+	for n: int in cars.size():
+		var car: Dictionary = cars[n]
 		var k: int = car.kind
+		if n < _is_far.size() and _is_far[n] == 1:
+			_show_far(car, life, far_counts)
+			continue
 		var body: MultiMesh = _batches[k]
 		var done := life != null and life.repair_mix(car.key) >= 0.5
 		var pose: Transform3D = car.upright if done else car.wreck
@@ -77,9 +170,29 @@ func show_repairs(life: TownLife) -> void:
 			batch.set_instance_transform(counts[part], pose * _wheel_pose(k, i))
 			batch.set_instance_custom_data(counts[part], tint)
 			counts[part] += 1
-	_batches[TYRE].visible_instance_count = counts[TYRE]
-	if _batches.has(STRIPPED):
-		_batches[STRIPPED].visible_instance_count = counts[STRIPPED]
+	for i: int in _batches:
+		(_batches[i] as MultiMesh).visible_instance_count = counts[i]
+	for i: int in _far:
+		(_far[i] as MultiMesh).visible_instance_count = far_counts[i]
+
+
+## One car in the lighter batches: the same pose, paint and wheels.
+func _show_far(car: Dictionary, life: TownLife, counts: Array) -> void:
+	var k: int = car.kind
+	var done := life != null and life.repair_mix(car.key) >= 0.5
+	var pose: Transform3D = car.upright if done else car.wreck
+	var tint := Color(car.paint, 1.0 if done else 0.0)
+	(_far[k] as MultiMesh).set_instance_transform(counts[k], pose)
+	(_far[k] as MultiMesh).set_instance_custom_data(counts[k], tint)
+	counts[k] += 1
+	var stripped: bool = not done and car.stripped
+	if stripped and pose.basis.y.y < 0.0:
+		return
+	var part := STRIPPED if stripped else TYRE
+	for i in 4:
+		(_far[part] as MultiMesh).set_instance_transform(counts[part], pose * _wheel_pose(k, i))
+		(_far[part] as MultiMesh).set_instance_custom_data(counts[part], tint)
+		counts[part] += 1
 
 
 static func _wheel_pose(k: int, i: int) -> Transform3D:
@@ -92,6 +205,13 @@ static func _wheel_pose(k: int, i: int) -> Transform3D:
 static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:
 	# Only the tread and outboard face are visible under a parked car.
 	var axis := pose * KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
+	if _lite:  # the tread, the wall and the hub, eight sides round
+		b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
+			Vector3(0.33, -0.11, 0), Vector3(0.33, 0.047, 0),
+			Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 8), axis)
+		b.add(STEEL, KitMesh.lathe(PackedVector3Array([
+			Vector3(0.209, 0.09, 0), Vector3(0.17, 0.103, 0), Vector3(0, 0.117, 0)]), 8), axis)
+		return
 	b.add(RUBBER, KitMesh.lathe(PackedVector3Array([
 		Vector3(0, -0.11, 0), Vector3(0.33, -0.11, 0), Vector3(0.33, 0.047, 0),
 		Vector3(0.295, 0.09, 0), Vector3(0.209, 0.09, 0)]), 16), axis)
@@ -116,13 +236,14 @@ static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:
 ## its raised centre stays inside the normal wheel's outboard face.
 static func _stripped(b: KitMesh.Builder) -> void:
 	var axis := KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
+	var sides: int = 6 if _lite else 12
 	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
 		Vector3(0, 0.012, 0), Vector3(0.167, 0.012, 0), Vector3(0.167, 0.081, 0),
-		Vector3(0.094, 0.081, 0)]), 12), axis)
+		Vector3(0.094, 0.081, 0)]), sides), axis)
 	b.add("paint:#594339", KitMesh.lathe(PackedVector3Array([
-		Vector3(0.094, 0.081, 0), Vector3(0.075, 0.097, 0), Vector3(0.042, 0.097, 0)]), 12), axis)
+		Vector3(0.094, 0.081, 0), Vector3(0.075, 0.097, 0), Vector3(0.042, 0.097, 0)]), sides), axis)
 	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
-		Vector3(0.042, 0.097, 0), Vector3(0, 0.115, 0)]), 12), axis)
+		Vector3(0.042, 0.097, 0), Vector3(0, 0.115, 0)]), sides), axis)
 	# Low hollow concrete block tucked under the sill beside the hub.
 	var foot := Vector3(-0.14, STRIPPED_DROP - 0.33, 0.36)
 	_trim(b, "paint:#958879", Vector3(0.29, 0.30 - STRIPPED_DROP, 0.34), foot)
@@ -133,6 +254,18 @@ static func _stripped(b: KitMesh.Builder) -> void:
 static func _model(kind: int) -> ArrayMesh:
 	if _models.has(kind):
 		return _models[kind]
+	if kind >= FAR_KIND:
+		_lite = true
+		var far := _build_model(kind - FAR_KIND)
+		_lite = false
+		_models[kind] = far
+		return far
+	var mesh := _build_model(kind)
+	_models[kind] = mesh
+	return mesh
+
+
+static func _build_model(kind: int) -> ArrayMesh:
 	var b := KitMesh.Builder.new(85 + kind, {}, "restored")
 	if kind == TYRE:
 		_tyre(b)
@@ -152,7 +285,6 @@ static func _model(kind: int) -> ArrayMesh:
 		_mat.shader = preload("res://art/shaders/parked_vehicles.gdshader")
 		_mat.set_shader_parameter("wear_map", AssetLib.tex("rusty_metal_02", "diff"))
 	mesh.surface_set_material(0, _mat)
-	_models[kind] = mesh
 	return mesh
 
 
@@ -172,6 +304,22 @@ static var _unit: Array = []
 
 
 static func _trim(b: KitMesh.Builder, key: String, size: Vector3, pos: Vector3, basis := Basis.IDENTITY) -> void:
+	if _lite and too_small(size):
+		b.rng.randf()  # the parts after it keep the wear they have on the full model
+		return
+	_plain(b, key, size, pos, basis)
+
+
+## A bumper or a mirror: rounded on the full model, a plain box on the lighter one (the rounding is
+## 3 to 4 cm).
+static func _block(b: KitMesh.Builder, key: String, size: Vector3, pos: Vector3, bevel: float) -> void:
+	if _lite:
+		_plain(b, key, size, pos)
+	else:
+		b.box_on(key, size, pos, Vector3.ZERO, bevel)
+
+
+static func _plain(b: KitMesh.Builder, key: String, size: Vector3, pos: Vector3, basis := Basis.IDENTITY) -> void:
 	if _unit.is_empty():
 		var box := BoxMesh.new()
 		box.size = Vector3.ONE
@@ -187,6 +335,13 @@ static func _trim(b: KitMesh.Builder, key: String, size: Vector3, pos: Vector3, 
 	b.add(key, _unit, Transform3D(basis * Basis.from_scale(size), pos + basis.y * (size.y * 0.5)))
 
 
+## A trim part the lighter model leaves off: under a pixel wide, or a few pixels long, from FAR_M.
+static func too_small(size: Vector3) -> bool:
+	var longest: float = maxf(size.x, maxf(size.y, size.z))
+	var middle: float = size.x + size.y + size.z - longest - minf(size.x, minf(size.y, size.z))
+	return longest < FAR_LEAST_M or middle < FAR_THIN_M
+
+
 static func _strip(b: KitMesh.Builder, key: String, a: Vector3, end: Vector3, width: float) -> void:
 	_trim(b, key, Vector3(width, a.distance_to(end), width), a, KitMesh.look_y(a, end - a).basis)
 
@@ -194,6 +349,11 @@ static func _strip(b: KitMesh.Builder, key: String, a: Vector3, end: Vector3, wi
 ## Stamped steel in place of the cargo windows. The shallow return catches
 ## light along the opening without drawing dark lines across the paint.
 static func _pressing(b: KitMesh.Builder, a: Vector3, c: Vector3, d: Vector3, e: Vector3) -> void:
+	if _lite:  # the flat panel: the 3 cm step of the pressing does not show from afar
+		_panel(b, BODY, a, c, d, e)
+		for i in 8:
+			b.rng.randf()
+		return
 	var across := (c - a).normalized()
 	var up := (d + e - a - c).normalized()
 	var inward := up.cross(across)
@@ -293,7 +453,7 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			_trim(b, STEEL, Vector3(0.045, 0.04, 0.19), Vector3(x, h-0.18, -axle+0.32))
 			_trim(b, RUBBER, Vector3(0.018, h-0.68, 0.018), Vector3(x, 0.68, -axle+0.15))
 			_strip(b, RUBBER, Vector3(x*0.77,h,back), Vector3(x*0.77,h,-l+0.125), 0.017)
-		b.box_on(RUBBER, Vector3(0.145, 0.095, 0.17), Vector3(x-0.03*sign_x, h, front-0.18), Vector3.ZERO, 0.032)
+		_block(b, RUBBER, Vector3(0.145, 0.095, 0.17), Vector3(x-0.03*sign_x, h, front-0.18), 0.032)
 		# Break the sill at the wheel wells. Even a stripped wreck keeps
 		# the two openings in the side panel when the tyres are gone.
 		var side := Basis(Vector3.BACK * sign_x, Vector3.RIGHT * sign_x, Vector3.UP)
@@ -321,7 +481,7 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			_trim(b, "paint:#e9e4c8" if z > 0 else "paint:#b83829", Vector3(0.345, 0.12, 0.08), lamp + Vector3.UP*0.022)
 			_trim(b, "paint:#ef9029", Vector3(0.08, 0.12, 0.085), lamp + Vector3(sign_x*0.126,0.022,0))
 	for z: float in [-l, l]:
-		b.box_on(RUBBER, Vector3(2*w-0.035, 0.14, 0.135), Vector3(0, 0.38, z), Vector3.ZERO, 0.044)
+		_block(b, RUBBER, Vector3(2*w-0.035, 0.14, 0.135), Vector3(0, 0.38, z), 0.044)
 		_trim(b, RUBBER, Vector3(0.46, 0.143, 0.152), Vector3(0, 0.404, z))
 		_trim(b, "paint:#d5c697", Vector3(0.42, 0.112, 0.16), Vector3(0, 0.42, z))
 	_trim(b, RUBBER, Vector3(w * 1.73, 0.016, 0.012), Vector3(0, h-0.14, l))
