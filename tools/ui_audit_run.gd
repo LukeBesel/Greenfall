@@ -471,11 +471,22 @@ func _screens_pass() -> void:
 		get_tree().paused = false
 	if _want("command"):
 		await _command_pass()
-	if _want("toasts") and hud:  # the longest things the corner says, two at once
-		for t: String in [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"], FreePlay.limit_line(0)]:
-			EventBus.toast.emit(t, "story")
-		await _wait_s(1.0)
-		await _each_size("toasts", func(cfg: String) -> void: _audit(cfg, "toasts", [hud], false))
+	if _want("toasts") and hud:  # the longest things the message bar says; one at a time, as in play
+		var lines: Array[String] = [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"],
+			TranslationServer.translate("%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.") % ["Verdance", 25, tr("Signal Tower"), "Ochre"]]
+		var bar := Subtitles.current
+		for i: int in lines.size():
+			await _each_size("toasts/%d" % i, func(cfg: String) -> void:
+				bar._starts = []  # the bar's pace (three messages in half a minute) held them back until after the picture
+				bar._queue.clear()
+				bar.show_now("")
+				EventBus.toast.emit(lines[i], "story")
+				await _wait_s(0.5)
+				if not bar.pill().is_visible_in_tree():
+					_report(cfg, "missing", "toast", "the message bar is empty")
+				_audit(cfg, "toasts", [hud, bar], false))
+	if _want("cards") and hud:  # what comes up now and then: an event's banner, a new planet's card, a thought, the base card
+		await _cards_pass(w, hud as HUD)
 	if _want("arrival"):
 		await _arrival_pass()
 	if _want("loading"):
@@ -576,7 +587,18 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return ep._tab_btns.values()})
 	var numbers: Array[Node] = [null]  # the page of numbers after the ending's film
 	out.append({"name": "numbers", "root": func() -> Node: return numbers[0],
-		"open": func() -> void: numbers[0] = EndingStats.open(w), "close": func() -> void: numbers[0].queue_free(), "is_open": func() -> bool: return true})
+		"open": func() -> void:
+			get_tree().paused = true  # as the ending does (story/verdance_ending.gd): the HUD and WREN step away
+			EventBus.ui_modal_changed.emit(true)
+			(w.get("hud") as CanvasLayer).visible = false  # and the compass with it
+			numbers[0] = EndingStats.open(w),
+		"close": func() -> void:
+			if is_instance_valid(numbers[0]):
+				numbers[0].queue_free()
+			get_tree().paused = false
+			(w.get("hud") as CanvasLayer).visible = true
+			EventBus.ui_modal_changed.emit(false),
+		"is_open": func() -> bool: return is_instance_valid(numbers[0]) and not bool(numbers[0].get("_done"))})
 	var sites: Node = so.get("sites")
 	var pk: RocketPicker = sites.get("picker") as RocketPicker if sites else null
 	if pk:
@@ -817,6 +839,43 @@ func _check_command(cfg: String, ov: CommandOverlay, hud: Node) -> void:
 				_report(cfg, "overlap", "command %s with HUD %s" % [nm, UIAudit.short_path(c)], "\"%s\" %s" % [UIAudit.text_of(c).left(32), _r(x2)])
 
 
+func _cards_pass(w: Node, hud: HUD) -> void:
+	var ev: WorldEvents = w.get("events") as WorldEvents
+	if ev:
+		if not ev.active.is_empty():
+			ev.active.clear()
+		ev.start("supply_drop", true)
+	var thought := ThoughtBubble.new()
+	add_child(thought)
+	thought.show_line(tr(LONG_LINE), "lumi", w.get("patch") as Node3D)
+	await _wait_s(1.0)
+	await _each_size("cards/thought", func(cfg: String) -> void: _audit(cfg, "cards", [thought], false))
+	thought.queue_free()
+	Subtitles.current._queue.clear()  # the banner waits for a free message bar
+	Subtitles.current.show_now("")
+	await _wait_s(0.6)
+	var roots: Array = [hud] + ([ev.hud] if ev and ev.hud else [])
+	await _each_size("cards/event", func(cfg: String) -> void: _audit(cfg, "cards", roots, false))
+	var hp: HubPurpose = so.get("sites").get("purpose") as HubPurpose if so.get("sites") else null
+	if hp:  # the base card, on its longest name
+		var card: Control = hp.get("_card")
+		hp.set_process(false)
+		(hp.get("_card_title") as Label).text = HubPlan.hub_name(hp.planet, 2).to_upper()
+		(hp.get("_card_body") as Label).text = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(hp.planet)
+		card.show()
+		await _each_size("cards/base", func(cfg: String) -> void: _audit(cfg, "cards", [card], false))
+		card.hide()
+		hp.set_process(true)
+	DevHooks.args["banner-hold"] = "600"
+	var b := WorldBanner.new()
+	w.add_child(b)
+	b._build(CradleMode.current_world())
+	await _wait_s(2.2)
+	await _each_size("cards/planet", func(cfg: String) -> void: _audit(cfg, "cards", [b], false))
+	b.queue_free()
+	DevHooks.args.erase("banner-hold")
+
+
 ## [v7look] A base's arrival title (hub_purpose.gd show_title), the hub with the longest words in this
 ## language, with a long WREN line up: it must fit the screen, wrap without cutting, and stay clear of
 ## the top-right cards (they step aside), the cube counter and the subtitle bar.
@@ -843,7 +902,7 @@ func _arrival_pass() -> void:
 	await _each_size("arrival", func(cfg: String) -> void:
 		subs.show_now(tr(LONG_LINE), "wren")
 		hp.show_title(best)
-		await _wait_s(0.45)
+		await _wait_s(0.9)  # faded in, and the HUD faded out
 		_check_arrival(cfg, hp, hud, subs))
 	var t: Control = hp.title_node()
 	if t:
