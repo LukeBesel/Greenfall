@@ -26,6 +26,8 @@ var shell: SphereShell
 var sphere_grid: SphereGrid
 var _shell_snap: Image
 var _survey_globe: SurveyGlobe
+var _painted: Dictionary[String, Image] = {}  # the glyphs only an open map shows, painted on a worker
+var _paint_task: int = -1
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
 
@@ -448,6 +450,16 @@ func _holo_button(b: Button) -> void:
 func _exit_tree() -> void:
 	if _survey_globe:
 		_survey_globe.finish()
+	_keep_painted()
+
+
+func _keep_painted() -> void:
+	if _paint_task < 0:
+		return
+	WorkerThreadPool.wait_for_task_completion(_paint_task)
+	_paint_task = -1
+	MapGlyphs.keep(_painted)
+	_painted.clear()
 
 
 func survey_cost() -> BigNum:
@@ -476,6 +488,7 @@ func open_view() -> void:
 	_homing = false
 	if planet == null:
 		return
+	_keep_painted()
 	if _snapshot.is_empty() or progress_mode():  # [v10ui] the progress view is always live and free
 		survey()
 	if progress_mode():
@@ -950,12 +963,16 @@ static func _glyph_rect(kind: String, px: float) -> TextureRect:
 	return pic
 
 
-## The state of the base with this name on the map ("" = not found yet, so locked).
-func _named_state(label: String) -> String:
+## Every base the survey counts. Counting goes over all their hexes, so ask once for all the glyphs.
+func _all_areas() -> Array:
+	var live: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
+	return (areas_fn.call() if areas_fn.is_valid() else []) + live.get("side_areas", []) + [live.get("local", {})]
+
+
+## The state of the base with this name among the map's areas ("" = not found yet, so locked).
+static func _named_state(label: String, areas: Array) -> String:
 	if label == "":
 		return "locked"
-	var survey: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
-	var areas: Array = (areas_fn.call() if areas_fn.is_valid() else []) + survey.get("side_areas", []) + [survey.get("local", {})]
 	for a: Dictionary in areas:
 		if str(a.get("name", "")) == label:
 			return area_state(a)
@@ -1130,6 +1147,8 @@ func _process(delta: float) -> void:
 		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
 			_survey_globe = SurveyGlobe.new(shell.coarse)
 			_survey_globe.prepare(SphereMapMesh.snapshot(shell))
+			var kinds: Array[String] = ["lumi", "locked", "plume", "spot"]
+			_paint_task = WorkerThreadPool.add_task(MapGlyphs.paint_all.bind(kinds, _painted), false, "map glyphs")
 		return
 	var free: bool = not _flight_locked and _fly_t < 0.0
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
@@ -1858,10 +1877,11 @@ func _place_glyphs() -> void:
 		_hub_dirs = hub_dirs.call()
 		_placed_names = hub_names.call() if hub_names.is_valid() else []
 		_placed_left = left_fn.call() if left_fn.is_valid() else []
+		var areas: Array = _all_areas() if areas_fn.is_valid() else []
 		for hi: int in _hub_dirs.size():
 			var d: Vector3 = _hub_dirs[hi]
 			var label := str(_placed_names[hi]) if hi < _placed_names.size() else ""
-			var g: Sprite3D = MapGlyphs.sprite(state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout", GLYPH_PX)
+			var g: Sprite3D = MapGlyphs.sprite(state_glyph(_named_state(label, areas)) if areas_fn.is_valid() else "sprout", GLYPH_PX)
 			g.position = d.normalized() * 1.006
 			_glyphs.add_child(g)
 			if hi < _placed_names.size() and str(_placed_names[hi]) != "":  # [v6hubs] the hub's name under its sprout

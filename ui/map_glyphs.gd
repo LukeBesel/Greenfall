@@ -17,8 +17,26 @@ static var _cache: Dictionary = {}
 
 
 static func texture(kind: String) -> ImageTexture:
-	if _cache.has(kind):
-		return _cache[kind]
+	if not _cache.has(kind):
+		_cache[kind] = ImageTexture.create_from_image(paint(kind))
+	return _cache[kind]
+
+
+## Paints glyphs ahead of their first use, on a worker: kind -> picture, for keep().
+static func paint_all(kinds: Array[String], into: Dictionary[String, Image]) -> void:
+	for kind: String in kinds:
+		into[kind] = paint(kind)
+
+
+## Main thread: pictures painted ahead become the textures of their kinds.
+static func keep(painted: Dictionary[String, Image]) -> void:
+	for kind: String in painted:
+		if not _cache.has(kind):
+			_cache[kind] = ImageTexture.create_from_image(painted[kind])
+
+
+## A glyph's picture, pixel by pixel in script (any thread).
+static func paint(kind: String) -> Image:
 	var shapes: Array = []
 	match kind:
 		"sprout":
@@ -77,9 +95,7 @@ static func texture(kind: String) -> ImageTexture:
 				out = Color(kc.r, kc.g, kc.b, ka)
 			img.set_pixel(x, y, out)
 	img.generate_mipmaps()
-	var t := ImageTexture.create_from_image(img)
-	_cache[kind] = t
-	return t
+	return img
 
 
 static func _ring(p: Vector2, c: Vector2, r: float, half_w: float) -> float:
