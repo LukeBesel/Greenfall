@@ -176,13 +176,19 @@ func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key and key.pressed and key.physical_keycode == KEY_BACKSPACE:
 		erase()
-	elif key and key.pressed and key.unicode > 32:
+	elif key and key.pressed and key.unicode >= 32:  # the space bar too: it pressed the letter in focus
 		type(String.chr(key.unicode))
 	elif Settings.just_pressed(event, "ui_cancel"):
 		close()
-	elif PASS.any(func(action: String) -> bool: return event.is_action(action)) or event is InputEventJoypadMotion:
+	elif PASS.any(func(action: String) -> bool: return event.is_action(action)) or _is_stick(event):
 		return
 	get_viewport().set_input_as_handled()
+
+
+## The menus have to see a stick come back. Not the triggers: they turned Juno's pages underneath.
+static func _is_stick(event: InputEvent) -> bool:
+	var m := event as InputEventJoypadMotion
+	return m != null and m.axis not in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]
 
 
 func _unhandled_input(_event: InputEvent) -> void:

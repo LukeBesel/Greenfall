@@ -314,9 +314,8 @@ func _build_tab() -> void:
 			first = CodexArtists.build(_body)  # [tunes]
 		"said":
 			first = SaidLately.build(_body)
-	if first:
-		_focus_first = first
-		_focus_tab.call_deferred()
+	_focus_first = first if first else _story_btn  # an empty page has nothing to stand on
+	_focus_tab.call_deferred()
 
 
 var _focus_first: Control
