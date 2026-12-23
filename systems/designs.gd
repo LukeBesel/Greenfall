@@ -208,7 +208,7 @@ static func mult(stat_id: String) -> float:
 	return 1.0
 
 
-# Pet IDs follow the original save order. Previewing never writes trail_cat.
+# Pet IDs follow the original save order. Previewing never writes trail_cat. l10n:begin
 const COMPANIONS := [
 	["Saves a warm seat for you on every toolbox.", "scoop_width"],
 	["Races the shadow of your antenna.", "move_speed"],
@@ -223,7 +223,7 @@ const COMPANIONS := [
 	["Scouts ahead, then doubles back for you.", "move_speed"],
 ]
 const PET_LABELS := {"move_speed":"+3% movement speed", "scoop_width":"+3% scoop width", "scoop_reach":"+3% scoop reach"}
-
+# l10n:end
 static func companion_text(id: int) -> String:
 	var pet: Array = COMPANIONS[id]
 	return TranslationServer.translate(pet[0]) + "   ·   " + TranslationServer.translate("Looks only" if looks_only() else PET_LABELS[pet[1]])

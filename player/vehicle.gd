@@ -52,8 +52,8 @@ static func register_upgrade() -> void:
 	if Economy.upgrade_defs.has(UPGRADE_ID):
 		return
 	var def: Dictionary = {
-		"id": UPGRADE_ID, "name": "Hover Sled", "tab": "patch", "icon": "tread",
-		"desc": "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride.",
+		"id": UPGRADE_ID, "name": "Hover Sled", "tab": "patch", "icon": "tread",  # l10n
+		"desc": "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride.",  # l10n
 		"stat": STAT, "mode": "add", "amount": 1.0, "unit": "", "first_cost": 10000, "base_cost": 2500, "growth": 6.0, "max_level": 3,
 	}
 	Economy.upgrade_defs[UPGRADE_ID] = def

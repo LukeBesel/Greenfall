@@ -605,6 +605,42 @@ msgstr "弹簧爪已就绪"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%s成为你的朋友了！去储物柜的“宠物”栏里选它吧。"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "棕虎斑"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "黑白"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "银虎斑"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "栗色"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "三花"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "浣熊"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "寻回犬幼犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "柯基幼犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "赤狐"
+
 #: planet/cd_finds.gd:434
 msgid "A scratched CD lay under the trash."
 msgstr "垃圾下面有一张刮花的 CD。"
@@ -1459,6 +1495,14 @@ msgstr "现在不行。"
 #: player/sled_call.gd:65
 msgid "The hover-sled is right here."
 msgstr "悬浮雪橇就在这里。"
+
+#: player/vehicle.gd:55
+msgid "Hover Sled"
+msgstr "悬浮雪橇"
+
+#: player/vehicle.gd:56
+msgid "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride."
+msgstr "悬浮雪橇，适合基地之间的长路。每升一级都更快、更稳。在雪橇旁按 E 乘坐。"
 
 #: player/vehicle.gd:187
 msgid "Ride the hover-sled"
@@ -3782,6 +3826,62 @@ msgstr "默认"
 msgid "Best robot tier %s"
 msgstr "机器人最高阶 %s"
 
+#: systems/designs.gd:213
+msgid "Saves a warm seat for you on every toolbox."
+msgstr "在每个工具箱上都给你留一个暖和的座位。"
+
+#: systems/designs.gd:214
+msgid "Races the shadow of your antenna."
+msgstr "爱和你天线的影子赛跑。"
+
+#: systems/designs.gd:215
+msgid "Taps the floor twice when something glints."
+msgstr "看到闪光的东西，就在地上拍两下。"
+
+#: systems/designs.gd:216
+msgid "Plants a paw beside every seed you sow."
+msgstr "你每播下一颗种子，它就在旁边按一个爪印。"
+
+#: systems/designs.gd:217
+msgid "Sleeps in the scoop. Wakes for shiny things."
+msgstr "睡在铲子里。见到亮晶晶的东西才醒。"
+
+#: systems/designs.gd:218
+msgid "Takes the long way home to chase leaves."
+msgstr "为了追树叶，回家总是绕远路。"
+
+#: systems/designs.gd:219
+msgid "Checks every pocket. Even his own."
+msgstr "每个口袋都要翻一翻，连自己的也不放过。"
+
+#: systems/designs.gd:220
+msgid "Brings back the stick and half the tree."
+msgstr "捡回了树枝，还带回了半棵树。"
+
+#: systems/designs.gd:221
+msgid "Short legs. First one across every bridge."
+msgstr "腿虽短，过桥总是第一名。"
+
+#: systems/designs.gd:222
+msgid "Can hear a bottle roll three streets away."
+msgstr "三条街外瓶子滚动的声音都听得见。"
+
+#: systems/designs.gd:223
+msgid "Scouts ahead, then doubles back for you."
+msgstr "先跑到前面探路，再折回来找你。"
+
+#: systems/designs.gd:225
+msgid "+3% movement speed"
+msgstr "移动速度 +3%"
+
+#: systems/designs.gd:225
+msgid "+3% scoop width"
+msgstr "铲子宽度 +3%"
+
+#: systems/designs.gd:225
+msgid "+3% scoop reach"
+msgstr "铲取范围 +3%"
+
 #: systems/designs.gd:233 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "仅改变外观"
@@ -4905,6 +5005,10 @@ msgstr "Juno"
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "在垃圾里找到那个小灯笼机器人"
+
+#: systems/glim/glim_director.gd:141
+msgid "Repair Juno at the workbench"
+msgstr "在工作台修好 Juno"
 
 #: systems/glim/glim_director.gd:301
 msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."

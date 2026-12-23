@@ -605,6 +605,42 @@ msgstr "Federpfote bereit"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "Du und %s seid jetzt Freunde! Öffne am Spind die Auswahl „Haustiere“."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Braun getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Schwarz-weiß"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Silbern getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Kastanienbraun"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Dreifarbig"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Waschbär"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Retriever-Welpe"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Corgi-Welpe"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Rotfuchs"
+
 #: planet/cd_finds.gd:434
 msgid "A scratched CD lay under the trash."
 msgstr "Unter dem Müll lag eine zerkratzte CD."
@@ -1461,6 +1497,14 @@ msgstr "Jetzt nicht."
 #: player/sled_call.gd:65
 msgid "The hover-sled is right here."
 msgstr "Der Schwebeschlitten steht gleich hier."
+
+#: player/vehicle.gd:55
+msgid "Hover Sled"
+msgstr "Schwebeschlitten"
+
+#: player/vehicle.gd:56
+msgid "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride."
+msgstr "Ein Schwebeschlitten für die langen Wege zwischen den Basen. Jede Stufe: schneller und stabiler. E am Schlitten zum Aufsteigen."
 
 #: player/vehicle.gd:187
 msgid "Ride the hover-sled"
@@ -3791,6 +3835,62 @@ msgstr "Standard"
 msgid "Best robot tier %s"
 msgstr "Höchster Roboter-Rang %s"
 
+#: systems/designs.gd:213
+msgid "Saves a warm seat for you on every toolbox."
+msgstr "Hält dir auf jedem Werkzeugkasten einen warmen Platz frei."
+
+#: systems/designs.gd:214
+msgid "Races the shadow of your antenna."
+msgstr "Rennt mit dem Schatten deiner Antenne um die Wette."
+
+#: systems/designs.gd:215
+msgid "Taps the floor twice when something glints."
+msgstr "Tippt zweimal auf den Boden, wenn etwas glitzert."
+
+#: systems/designs.gd:216
+msgid "Plants a paw beside every seed you sow."
+msgstr "Setzt neben jeden Samen, den du säst, eine Pfote."
+
+#: systems/designs.gd:217
+msgid "Sleeps in the scoop. Wakes for shiny things."
+msgstr "Schläft in der Schaufel. Wacht für Glänzendes auf."
+
+#: systems/designs.gd:218
+msgid "Takes the long way home to chase leaves."
+msgstr "Nimmt den langen Heimweg, um Blätter zu jagen."
+
+#: systems/designs.gd:219
+msgid "Checks every pocket. Even his own."
+msgstr "Durchsucht jede Tasche. Sogar die eigene."
+
+#: systems/designs.gd:220
+msgid "Brings back the stick and half the tree."
+msgstr "Bringt das Stöckchen zurück und den halben Baum dazu."
+
+#: systems/designs.gd:221
+msgid "Short legs. First one across every bridge."
+msgstr "Kurze Beine. Als Erster über jede Brücke."
+
+#: systems/designs.gd:222
+msgid "Can hear a bottle roll three streets away."
+msgstr "Hört eine Flasche noch drei Straßen weiter rollen."
+
+#: systems/designs.gd:223
+msgid "Scouts ahead, then doubles back for you."
+msgstr "Kundschaftet voraus und kommt dann zu dir zurück."
+
+#: systems/designs.gd:225
+msgid "+3% movement speed"
+msgstr "+3 % Lauftempo"
+
+#: systems/designs.gd:225
+msgid "+3% scoop width"
+msgstr "+3 % Schaufelbreite"
+
+#: systems/designs.gd:225
+msgid "+3% scoop reach"
+msgstr "+3 % Schaufelreichweite"
+
 #: systems/designs.gd:233 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "Nur Aussehen"
@@ -4928,6 +5028,10 @@ msgstr "Juno"
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "Finde den kleinen Laternenroboter im Müll"
+
+#: systems/glim/glim_director.gd:141
+msgid "Repair Juno at the workbench"
+msgstr "Juno an der Werkbank reparieren"
 
 #: systems/glim/glim_director.gd:301
 msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."

@@ -95,6 +95,30 @@
   "pt_BR": "%s: acorde esta base primeiro.",
   "zh_CN": "%s：先唤醒这座基地。"
  },
+ "+3% movement speed": {
+  "de": "+3 % Lauftempo",
+  "es": "+3% de velocidad de movimiento",
+  "fr": "+3 % de vitesse de déplacement",
+  "ja": "移動速度 +3%",
+  "pt_BR": "+3% de velocidade de movimento",
+  "zh_CN": "移动速度 +3%"
+ },
+ "+3% scoop reach": {
+  "de": "+3 % Schaufelreichweite",
+  "es": "+3% de alcance de pala",
+  "fr": "+3 % de portée de pelle",
+  "ja": "スコップの届く距離 +3%",
+  "pt_BR": "+3% de alcance da pá",
+  "zh_CN": "铲取范围 +3%"
+ },
+ "+3% scoop width": {
+  "de": "+3 % Schaufelbreite",
+  "es": "+3% de anchura de pala",
+  "fr": "+3 % de largeur de pelle",
+  "ja": "スコップの幅 +3%",
+  "pt_BR": "+3% de largura da pá",
+  "zh_CN": "铲子宽度 +3%"
+ },
  "14 robots": {
   "de": "14 Roboter",
   "es": "14 robots",
@@ -294,6 +318,14 @@
   "ja": "氷原を横切る雪上車の道にある停留所。燃料のドラム缶と待合小屋がある。",
   "pt_BR": "Uma parada na estrada dos tratores de neve sobre o gelo. Tambores de combustível e um abrigo de espera.",
   "zh_CN": "横穿冰原的雪地车道上的一处驿站。几只燃料桶，一间候车小屋。"
+ },
+ "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride.": {
+  "de": "Ein Schwebeschlitten für die langen Wege zwischen den Basen. Jede Stufe: schneller und stabiler. E am Schlitten zum Aufsteigen.",
+  "es": "Un trineo flotante para los largos caminos entre bases. Cada nivel: más rápido y más estable. E junto al trineo para subir.",
+  "fr": "Un traîneau volant pour les longues routes entre les bases. À chaque niveau : plus rapide et plus stable. E près du traîneau pour monter.",
+  "ja": "基地と基地をつなぐ長い道のためのホバーそり。レベルが上がるほど速く、安定する。そりのそばでEを押すと乗れる。",
+  "pt_BR": "Um trenó flutuante para as longas estradas entre as bases. A cada nível: mais rápido e mais estável. E perto do trenó para subir.",
+  "zh_CN": "悬浮雪橇，适合基地之间的长路。每升一级都更快、更稳。在雪橇旁按 E 乘坐。"
  },
  "A hundred and fifty hexes. The crews are well on their way.": {
   "de": "Hundertfünfzig Hexfelder. Die Teams sind schon gut dabei.",
@@ -911,6 +943,22 @@
   "pt_BR": "Leve o OH-3 até a Planície de Vidro Solar",
   "zh_CN": "带 OH-3 去日光玻璃平原"
  },
+ "Brings back the stick and half the tree.": {
+  "de": "Bringt das Stöckchen zurück und den halben Baum dazu.",
+  "es": "Trae de vuelta el palo y medio árbol.",
+  "fr": "Rapporte le bâton et la moitié de l'arbre.",
+  "ja": "棒といっしょに、木を半分持って帰ってくる。",
+  "pt_BR": "Traz de volta o graveto e metade da árvore.",
+  "zh_CN": "捡回了树枝，还带回了半棵树。"
+ },
+ "Brown tabby": {
+  "de": "Braun getigert",
+  "es": "Atigrado marrón",
+  "fr": "Tigré brun",
+  "ja": "茶トラ",
+  "pt_BR": "Rajado marrom",
+  "zh_CN": "棕虎斑"
+ },
  "Bucket Bend is just down the canal.": {
   "de": "Die Schaufelkurve liegt ein Stück den Kanal hinunter.",
   "es": "El Recodo del Cangilón está canal abajo.",
@@ -1159,6 +1207,14 @@
   "pt_BR": "Cabanas sobre esquis em volta de um pátio de chapas, uma cúpula de estufa, tanques de combustível, um mastro de rádio e um trator de neve.",
   "zh_CN": "滑橇上的小屋围着一片铺板的院子，还有温室圆顶、燃料罐、通讯桅杆和一辆雪地车。"
  },
+ "Calico": {
+  "de": "Dreifarbig",
+  "es": "Tricolor",
+  "fr": "Tricolore",
+  "ja": "三毛",
+  "pt_BR": "Tricolor",
+  "zh_CN": "三花"
+ },
  "Camp Mast": {
   "de": "Lagermast",
   "es": "Mástil del campamento",
@@ -1166,6 +1222,14 @@
   "ja": "キャンプのマスト",
   "pt_BR": "Mastro do acampamento",
   "zh_CN": "营地桅杆"
+ },
+ "Can hear a bottle roll three streets away.": {
+  "de": "Hört eine Flasche noch drei Straßen weiter rollen.",
+  "es": "Oye rodar una botella a tres calles de distancia.",
+  "fr": "Entend une bouteille rouler à trois rues de là.",
+  "ja": "通り3本先で転がるビンの音まで聞こえる。",
+  "pt_BR": "Ouve uma garrafa rolar a três ruas de distância.",
+  "zh_CN": "三条街外瓶子滚动的声音都听得见。"
  },
  "Carry bales to the scale by the bin. On Rime it pays in Ice.": {
   "de": "Trag Ballen zur Waage neben der Tonne. Auf Rime zahlt sie in Eis.",
@@ -1182,6 +1246,22 @@
   "ja": "9チャンネル、毎時ちょうどに。誰かが聞いているのか、彼女にはわからないままだった。わたしたちが聞いているよ。",
   "pt_BR": "Canal 9, toda hora em ponto. Ela nunca soube se alguém estava ouvindo. Nós estamos.",
   "zh_CN": "9频道，每个整点。她始终不知道有没有人在听。我们在听。"
+ },
+ "Checks every pocket. Even his own.": {
+  "de": "Durchsucht jede Tasche. Sogar die eigene.",
+  "es": "Registra todos los bolsillos. Hasta los suyos.",
+  "fr": "Fouille toutes les poches. Même les siennes.",
+  "ja": "ポケットは全部調べる。自分のもね。",
+  "pt_BR": "Revista todos os bolsos. Até os dele.",
+  "zh_CN": "每个口袋都要翻一翻，连自己的也不放过。"
+ },
+ "Chestnut": {
+  "de": "Kastanienbraun",
+  "es": "Castaño",
+  "fr": "Châtain",
+  "ja": "栗色",
+  "pt_BR": "Castanho",
+  "zh_CN": "栗色"
  },
  "Cinder Gate can power more robots if you build it up.": {
   "de": "Das Schlackentor kann mehr Roboter versorgen, wenn du es ausbaust.",
@@ -2062,6 +2142,14 @@
   "ja": "下は寒いよ、Lumi。まずはキャンプの近くから始めよう。",
   "pt_BR": "Está frio aí embaixo, Lumi. Comece perto do acampamento.",
   "zh_CN": "下面很冷，Lumi。先从营地附近开始吧。"
+ },
+ "Corgi pup": {
+  "de": "Corgi-Welpe",
+  "es": "Cachorro de corgi",
+  "fr": "Chiot corgi",
+  "ja": "コーギーの子犬",
+  "pt_BR": "Filhote de corgi",
+  "zh_CN": "柯基幼犬"
  },
  "Corran dredged this whole sea. Its rig is still out there.": {
   "de": "Corran hat dieses ganze Meer ausgebaggert. Die Plattform steht noch da draußen.",
@@ -3326,6 +3414,14 @@
   "ja": "温泉",
   "pt_BR": "Fontes termais",
   "zh_CN": "温泉"
+ },
+ "Hover Sled": {
+  "de": "Schwebeschlitten",
+  "es": "Trineo flotante",
+  "fr": "Traîneau volant",
+  "ja": "ホバーそり",
+  "pt_BR": "Trenó flutuante",
+  "zh_CN": "悬浮雪橇"
  },
  "Hover Speed": {
   "de": "Schwebetempo",
@@ -4599,6 +4695,14 @@
   "pt_BR": "Plante o jardim ao lado do OH-7",
   "zh_CN": "在 OH-7 旁边种下花园"
  },
+ "Plants a paw beside every seed you sow.": {
+  "de": "Setzt neben jeden Samen, den du säst, eine Pfote.",
+  "es": "Planta una patita junto a cada semilla que siembras.",
+  "fr": "Pose une patte à côté de chaque graine que tu sèmes.",
+  "ja": "きみがまいた種のとなりに、必ず前足をひとつ置く。",
+  "pt_BR": "Põe uma patinha ao lado de cada semente que você planta.",
+  "zh_CN": "你每播下一颗种子，它就在旁边按一个爪印。"
+ },
  "Press a bale": {
   "de": "Press einen Ballen",
   "es": "Prensa una paca",
@@ -4662,6 +4766,22 @@
   "ja": "古い資材置き場に屋根をつけよう、Lumi。仲間には日陰がいるからね。",
   "pt_BR": "Coloque um telhado no velho depósito, Lumi. A equipe vai precisar da sombra.",
   "zh_CN": "给老仓库盖个屋顶吧，Lumi。队伍会需要阴凉的。"
+ },
+ "Raccoon": {
+  "de": "Waschbär",
+  "es": "Mapache",
+  "fr": "Raton laveur",
+  "ja": "アライグマ",
+  "pt_BR": "Guaxinim",
+  "zh_CN": "浣熊"
+ },
+ "Races the shadow of your antenna.": {
+  "de": "Rennt mit dem Schatten deiner Antenne um die Wette.",
+  "es": "Echa carreras con la sombra de tu antena.",
+  "fr": "Fait la course avec l'ombre de ton antenne.",
+  "ja": "きみのアンテナの影とかけっこする。",
+  "pt_BR": "Aposta corrida com a sombra da sua antena.",
+  "zh_CN": "爱和你天线的影子赛跑。"
  },
  "Raincatch next. Look for the tall funnels.": {
   "de": "Als Nächstes der Regenfang. Halt nach den hohen Trichtern Ausschau.",
@@ -4783,6 +4903,14 @@
   "pt_BR": "Reconstrua o depósito até o nível 5",
   "zh_CN": "把仓库重建到 5 级"
  },
+ "Red fox": {
+  "de": "Rotfuchs",
+  "es": "Zorro rojo",
+  "fr": "Renard roux",
+  "ja": "アカギツネ",
+  "pt_BR": "Raposa-vermelha",
+  "zh_CN": "赤狐"
+ },
  "Relay Mast": {
   "de": "Funkmast",
   "es": "Mástil repetidor",
@@ -4815,6 +4943,14 @@
   "pt_BR": "Serra do Retransmissor. Acorde o Mastro retransmissor e poderemos ler quem assinou as ordens.",
   "zh_CN": "中继山脊。唤醒中继桅杆，我们就能看到是谁签署了那些命令。"
  },
+ "Repair Juno at the workbench": {
+  "de": "Juno an der Werkbank reparieren",
+  "es": "Repara a Juno en el banco de trabajo",
+  "fr": "Répare Juno à l'établi",
+  "ja": "作業台でJunoを直そう",
+  "pt_BR": "Conserte o Juno na bancada",
+  "zh_CN": "在工作台修好 Juno"
+ },
  "Request complete. Collect at the workbench.": {
   "de": "Auftrag erledigt. An der Werkbank abholen.",
   "es": "Encargo completado. Recógelo en el banco de trabajo.",
@@ -4830,6 +4966,14 @@
   "ja": "依頼完了。ボードが緑に光った。",
   "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
   "zh_CN": "委托达成。面板亮绿灯了。"
+ },
+ "Retriever pup": {
+  "de": "Retriever-Welpe",
+  "es": "Cachorro de retriever",
+  "fr": "Chiot retriever",
+  "ja": "レトリバーの子犬",
+  "pt_BR": "Filhote de retriever",
+  "zh_CN": "寻回犬幼犬"
  },
  "Ribbon Mill. The steel there is as thin as paper.": {
   "de": "Das Bandwalzwerk. Der Stahl dort ist dünn wie Papier.",
@@ -5175,6 +5319,22 @@
   "pt_BR": "A linha de lâmpadas do Sam está completa.",
   "zh_CN": "萨姆的灯线完整了。"
  },
+ "Saves a warm seat for you on every toolbox.": {
+  "de": "Hält dir auf jedem Werkzeugkasten einen warmen Platz frei.",
+  "es": "Te guarda un sitio calentito en cada caja de herramientas.",
+  "fr": "Te garde une place bien chaude sur chaque caisse à outils.",
+  "ja": "どの工具箱の上にも、あたたかい席をとっておいてくれる。",
+  "pt_BR": "Guarda um lugar quentinho para você em cada caixa de ferramentas.",
+  "zh_CN": "在每个工具箱上都给你留一个暖和的座位。"
+ },
+ "Scouts ahead, then doubles back for you.": {
+  "de": "Kundschaftet voraus und kommt dann zu dir zurück.",
+  "es": "Se adelanta a explorar y luego vuelve a por ti.",
+  "fr": "Part en éclaireur, puis revient te chercher.",
+  "ja": "先回りして様子を見て、きみのところへ戻ってくる。",
+  "pt_BR": "Vai na frente explorar e depois volta para buscar você.",
+  "zh_CN": "先跑到前面探路，再折回来找你。"
+ },
  "Scrap Cutter to Mk II": {
   "de": "Scrap Cutter auf Mk II",
   "es": "Scrap Cutter a Mk II",
@@ -5255,6 +5415,14 @@
   "pt_BR": "Galpões escavados no gelo, onde o acampamento guardava comida para um inverno inteiro.",
   "zh_CN": "凿进冰层的棚屋，营地在这里存放过一整个冬天的食物。"
  },
+ "Short legs. First one across every bridge.": {
+  "de": "Kurze Beine. Als Erster über jede Brücke.",
+  "es": "Patas cortas. Cruza el primero todos los puentes.",
+  "fr": "Petites pattes. Toujours en tête sur les ponts.",
+  "ja": "足は短い。でも、どの橋も一番に渡る。",
+  "pt_BR": "Pernas curtas. O primeiro a cruzar cada ponte.",
+  "zh_CN": "腿虽短，过桥总是第一名。"
+ },
  "Shut the slag gates: %d / %d": {
   "de": "Schließ die Schlackentore: %d / %d",
   "es": "Cierra las compuertas de escoria: %d / %d",
@@ -5286,6 +5454,14 @@
   "ja": "受け取りのサインは、トカゲ1匹。",
   "pt_BR": "Recebida e assinada por um lagarto.",
   "zh_CN": "签收人：一只蜥蜴。"
+ },
+ "Silver tabby": {
+  "de": "Silbern getigert",
+  "es": "Atigrado plateado",
+  "fr": "Tigré argenté",
+  "ja": "サバトラ",
+  "pt_BR": "Rajado prateado",
+  "zh_CN": "银虎斑"
  },
  "Six Scrap Cutters. Any Bot Bay can build them.": {
   "de": "Sechs Scrap Cutter. Jede Bot-Bucht kann sie bauen.",
@@ -5334,6 +5510,14 @@
   "ja": "次は鉱さいの採石場。鉱さいの上の植木鉢を探してみて。",
   "pt_BR": "Agora, a Pedreira de Escória. Procure vasos de flores na escória.",
   "zh_CN": "下一站是矿渣采石场。留意矿渣上的花盆。"
+ },
+ "Sleeps in the scoop. Wakes for shiny things.": {
+  "de": "Schläft in der Schaufel. Wacht für Glänzendes auf.",
+  "es": "Duerme en la pala. Se despierta por las cosas brillantes.",
+  "fr": "Dort dans la pelle. Se réveille pour ce qui brille.",
+  "ja": "スコップの中で眠る。光るものを見ると目を覚ます。",
+  "pt_BR": "Dorme na pá. Acorda para ver coisas brilhantes.",
+  "zh_CN": "睡在铲子里。见到亮晶晶的东西才醒。"
  },
  "Snowcat Depot": {
   "de": "Raupendepot",
@@ -5631,6 +5815,14 @@
   "pt_BR": "Leve o livro ao elevador do escritório: %d / %d",
   "zh_CN": "把账簿送到办公室的升降机：%d / %d"
  },
+ "Takes the long way home to chase leaves.": {
+  "de": "Nimmt den langen Heimweg, um Blätter zu jagen.",
+  "es": "Vuelve a casa por el camino largo para perseguir hojas.",
+  "fr": "Rentre par le chemin le plus long pour courir après les feuilles.",
+  "ja": "葉っぱを追いかけて、遠回りして帰る。",
+  "pt_BR": "Volta para casa pelo caminho mais longo para caçar folhas.",
+  "zh_CN": "为了追树叶，回家总是绕远路。"
+ },
  "Tall funnels that caught the rain for the whole works.": {
   "de": "Hohe Trichter, die den Regen für das ganze Werk auffingen.",
   "es": "Embudos altos que recogían la lluvia para toda la fábrica.",
@@ -5654,6 +5846,14 @@
   "ja": "大煙突。どこまで高いのか見てみたいな。",
   "pt_BR": "A Chaminé Alta. Quero ver até onde ela vai.",
   "zh_CN": "高烟塔。我想看看它到底有多高。"
+ },
+ "Taps the floor twice when something glints.": {
+  "de": "Tippt zweimal auf den Boden, wenn etwas glitzert.",
+  "es": "Da dos golpecitos en el suelo cuando algo brilla.",
+  "fr": "Tape deux fois le sol quand quelque chose brille.",
+  "ja": "何かがきらっと光ると、床を2回たたく。",
+  "pt_BR": "Bate duas vezes no chão quando algo brilha.",
+  "zh_CN": "看到闪光的东西，就在地上拍两下。"
  },
  "Ten hexes. The crew's hexes count too.": {
   "de": "Zehn Hexfelder. Die vom Team zählen auch.",
@@ -7310,6 +7510,14 @@
   "ja": "集光鏡をもう一度太陽に向けよう。残りのパワーをためてくれる。",
   "pt_BR": "Vire os Espelhos solares para os sóis. Eles dão o resto da nossa energia.",
   "zh_CN": "把聚光镜重新转向太阳。它们会补足剩下的能量。"
+ },
+ "Tuxedo": {
+  "de": "Schwarz-weiß",
+  "es": "Blanco y negro",
+  "fr": "Noir et blanc",
+  "ja": "白黒",
+  "pt_BR": "Preto e branco",
+  "zh_CN": "黑白"
  },
  "Twin Flues. Two chimneys and one broken bridge.": {
   "de": "Die Zwillingsschlote. Zwei Schornsteine und eine kaputte Brücke.",

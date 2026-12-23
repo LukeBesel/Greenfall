@@ -355,6 +355,25 @@ func test_paper_headers_are_translated() -> void:
 			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg])
 
 
+## Texts kept in a const table or a dictionary are only found with an "l10n" mark. These had none.
+func test_pets_the_sled_and_juno_in_the_locker_are_translated() -> void:
+	var had: bool = Economy.upgrade_defs.has(HoverSled.UPGRADE_ID)
+	HoverSled.register_upgrade()
+	var sled: Dictionary = Economy.upgrade_defs[HoverSled.UPGRADE_ID]
+	var msgs: Array = [str(sled["name"]), str(sled["desc"]), "Repair Juno at the workbench"]
+	msgs.append_array(preload("res://fauna/trail_cat.gd").COATS)
+	msgs.append_array(Designs.PET_LABELS.values())
+	for pet: Array in Designs.COMPANIONS:
+		msgs.append(pet[0])
+	for l: String in FULL:
+		var t: Translation = load("res://locale/%s.po" % l)
+		for msg: String in msgs:
+			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg.left(40)])
+	if not had:
+		Economy.upgrade_defs.erase(HoverSled.UPGRADE_ID)
+		Economy.upgrade_order.erase(HoverSled.UPGRADE_ID)
+
+
 func _game_scripts(dir: String, out: Array[String]) -> void:
 	for f: String in DirAccess.get_files_at(dir):
 		if f.ends_with(".gd"):
