@@ -121,7 +121,7 @@ static func route_hint() -> String:
 	if Homeward.done():
 		return TranslationServer.translate("Welcome home.")
 	if Homeward.drive() >= 7:
-		if GameState.flags.get("home_last_seed", false):
+		if Homeward.seed_planted():
 			return TranslationServer.translate("Launch from Landing Yard on Verdance.")
 		return TranslationServer.translate("Plant the last seed at Landing Yard on Verdance.")
 	if not full():
