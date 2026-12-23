@@ -142,11 +142,11 @@ func test_only_an_asked_scan_holds_the_tip_about_metal() -> void:
 	director.scan.field.piece_type.append(yard.objectives.metal)
 	assert_true(director.parts_scan_ready(yard.objectives))
 	assert_eq(director.do_scan(false), 1)
-	director._cooldown = 0.0
 	assert_true(director.scan.active())
 	assert_true(director.parts_scan_ready(yard.objectives), "his own ping leaves the tip ready")
 	assert_eq(director.do_scan(true), 1)
-	director._cooldown = 0.0
+	director._process(director._cooldown)  # the wait runs out while the marks still stand
+	assert_true(director.scan.active())
 	assert_false(director.parts_scan_ready(yard.objectives), "the player is looking at a scan already")
 
 
