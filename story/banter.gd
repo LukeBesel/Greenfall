@@ -9,7 +9,7 @@ extends Node
 ## play is free, holds small notices back for the few seconds it lasts (one line on screen at a time),
 ## and stops at once for WREN, a story line, a warning, a screen, a film, a flight or a world event.
 ## GameState.flags.banter {t, next, heard, seen} travels with Lumi from planet to planet.
-## Dev: --banter=ID plays that moment as soon as play is free, then again every few seconds.
+## Dev: --banter=ID skips the lesson and plays that moment as soon as nobody is speaking, then again and again.
 
 const FLAG: String = "banter"
 const TICK_S: float = 0.5
@@ -237,10 +237,11 @@ func _process(delta: float) -> void:
 		(world.get("tutorial") as Tutorial).skip()
 	var bar := Subtitles.current
 	_quiet = _quiet + dt if is_instance_valid(bar) and bar.story_toast_ready() and play_free() else 0.0
-	if _quiet < float(cfg().get("quiet_s", 4.0)):
-		return
 	if DevHooks.has("banter"):
-		play(_by_id(DevHooks.get_s("banter", "")))
+		if play_free() and is_instance_valid(bar) and not bar.needs_bar():
+			play(_by_id(DevHooks.get_s("banter", "")))
+		return
+	if _quiet < float(cfg().get("quiet_s", 4.0)):
 		return
 	var due: bool = float(s["t"]) >= float(s["next"])
 	# Something that just happened does not have to wait out the whole gap.
