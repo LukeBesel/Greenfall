@@ -1,10 +1,11 @@
 extends GutTest
-## Anvil's guided route and story text (data/anvil_route.json, data/planets/anvil/): every one of
+## Anvil's guided route and story text (data/planets/anvil/: route.json, chapters.json, story.json,
+## the hubs of planet.json), read the way the game reads them (core/planet_files.gd): every one of
 ## the 20 bases has a reason, a hint and a one-line desc; the card's ids are unique and keep the
 ## four ids the code names; the chapters cover the chain; Juno has a line for every step; the
 ## goals are sound. Text rules: money is Ingots, never cubes, and the word "dig" is not used.
 
-const ROUTE: String = "res://data/anvil_route.json"
+const ROUTE: String = "res://data/planets/anvil/route.json"
 const DIR: String = "res://data/planets/anvil/"
 
 var _planet: String
@@ -45,40 +46,55 @@ func _strings(v: Variant, out: Array, key: String = "") -> void:
 
 
 func test_every_base_has_a_reason_a_hint_and_a_desc() -> void:
-	var text: Dictionary = Economy.read_json(DIR + "hubs_text.json")["hubs"]
 	assert_eq(_hubs().size(), 20)
-	assert_eq(text.size(), 20, "one text block per base")
 	var reasons: Dictionary = {}
+	var marks: Dictionary = {}
 	for h: Dictionary in _hubs():
 		var id: String = str(h["id"])
-		assert_true(text.has(id), "%s has its text" % id)
-		var t: Dictionary = text.get(id, {})
 		for k: String in ["reason", "hint", "desc"]:
-			var s: String = str(t.get(k, ""))
+			var s: String = str(h.get(k, ""))
 			assert_ne(s, "", "%s has a %s" % [id, k])
 			assert_lt(s.length(), 90, "%s %s fits the card" % [id, k])
 			assert_false("\n" in s, "%s %s is one line" % [id, k])
-		assert_false(reasons.has(t.get("reason")), "%s has its own reason" % id)
-		reasons[t.get("reason")] = true
+		assert_false(reasons.has(h.get("reason")), "%s has its own reason" % id)
+		reasons[h.get("reason")] = true
+		assert_ne(str(h.get("reason")), str(h.get("desc")), "%s: the reason says more than the desc" % id)
+		var mark: String = str((h["landmark"] as Dictionary)["name"])
 		# A wake hint names the landmark the player must find there.
 		if not h.get("home", false):
-			assert_string_contains(str(t.get("hint", "")), str((h["landmark"] as Dictionary)["name"]))
+			assert_string_contains(str(h.get("hint", "")), mark)
+		# Bases 2 to 20 each have a landmark of their own (the home base shares its hall's name with nobody).
+		assert_false(marks.has(mark), "%s: no other base has a %s" % [id, mark])
+		marks[mark] = true
 
 
-func test_planets_json_reasons_are_never_missing_once_pasted() -> void:
-	# data/planets.json is shared: until the texts are pasted there, bases 9 to 20 have no reason.
-	# When any optional base has one, all of them must match this thread's file.
-	var text: Dictionary = Economy.read_json(DIR + "hubs_text.json")["hubs"]
-	var pasted: bool = false
+func test_the_game_reads_the_base_texts() -> void:
+	# planet.json is Anvil's block of data/planets.json: HubPlan hands its hubs to the rocket's list.
+	var file: Array = Economy.read_json(DIR + "planet.json")["hubs"]
+	assert_eq(file.size(), 20)
+	var plan: Array = HubPlan.entries("anvil")
+	assert_eq(plan.size(), 20)
+	for i: int in file.size():
+		var h: Dictionary = file[i]
+		var e: Dictionary = plan[i]
+		assert_eq(int(e["site"]), int(h["site"]), "the plan keeps the file's order")
+		for k: String in ["name", "reason", "hint", "desc"]:
+			assert_eq(str(e.get(k, "")), str(h[k]), "%s %s reaches the game" % [h["id"], k])
+		assert_eq(str(_hubs()[i].get("reason", "")), str(h["reason"]))
+
+
+func test_bases_11_to_20_are_named_for_what_stands_there() -> void:
+	# planet/planets/anvil/anvil_hubs.gd LOOKS: each of these bases has a design and a landmark of its own.
+	var seen: int = 0
 	for h: Dictionary in _hubs():
-		if int(h["order"]) > 8 and str(h.get("reason", "")) != "":
-			pasted = true
-	if not pasted:
-		pass_test("the base texts are not in data/planets.json yet")
-		return
-	for h: Dictionary in _hubs():
-		for k: String in ["reason", "hint", "desc"]:
-			assert_eq(str(h.get(k, "")), str(text[h["id"]][k]), "%s %s" % [h["id"], k])
+		var look: Variant = AnvilHubs.LOOKS.get(str(h["id"]))
+		if look == null:
+			continue
+		seen += 1
+		assert_eq(str((h["landmark"] as Dictionary)["name"]), str((look as Dictionary)["landmark"]), "%s's landmark" % h["id"])
+		assert_eq(str(h["prefab"]), str((look as Dictionary)["prefab"]), "%s stands on the ground its design was made for" % h["id"])
+	assert_eq(seen, AnvilHubs.LOOKS.size(), "every design has its base")
+	assert_eq(seen, 10)
 
 
 func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
@@ -90,8 +106,8 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		seen[id] = true
 	assert_eq(ids[0], "anvil_gate", "the first job (Objectives.restore_away_hexes)")
 	var last: int = -1
-	for id: String in ["anvil_gate", "anvil_tower", "hub_fly_2", "hub_fly_3", "hub_fly_4", "anvil_trail", "hub_fly_5", "hub_fly_6",
-			"hub_fly_7", "hub_fly_8", "hub_wake_8", "anvil_power", "anvil_restore"]:
+	for id: String in ["anvil_gate", "anvil_tower", "hub_fly_2", "hub_fly_3", "hub_fly_4", "hub_fly_5", "hub_fly_6",
+			"hub_fly_7", "hub_fly_8", "hub_wake_8", "anvil_trail", "anvil_power", "anvil_restore"]:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_restore")
@@ -141,9 +157,10 @@ func test_survey_marks_after_15_percent_are_ones_the_card_knows() -> void:
 
 
 func test_chapters_cover_the_chain() -> void:
-	var list: Array = Economy.read_json(DIR + "chapters.json")["anvil"]
+	var list: Array = Economy.read_json(DIR + "chapters.json")["chapters"]
 	var ids: Array = _ids()
 	assert_gte(list.size(), 5)
+	assert_eq(Chapters.list("anvil"), list, "the game reads Anvil's chapters from its own folder")
 	assert_eq(ids.find(str(list[0]["starts_at"])), 0, "the first chapter starts with the first step")
 	var last: int = -1
 	var names: Dictionary = {}
@@ -164,15 +181,24 @@ func test_chapters_cover_the_chain() -> void:
 		assert_lte(int(starts[i + 1]) - int(starts[i]), 9, "chapter %s is not too long" % list[i]["id"])
 
 
-func test_chapters_work_once_pasted_into_the_shared_file() -> void:
-	if Chapters.list("anvil").is_empty():
-		pass_test("data/chapters.json has no anvil list yet")
-		return
+func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
+	var n: int = Chapters.list("anvil").size()
+	assert_eq(n, 7)
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
-	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), Chapters.list("anvil").size() - 1)
+	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
+	var prev: int = 0
 	for i: int in ids.size():
-		assert_gte(Chapters.of_step(i, ids, "anvil"), 0, "%s is in a chapter" % ids[i])
+		var c: int = Chapters.of_step(i, ids, "anvil")
+		assert_true(c == prev or c == prev + 1, "%s: chapters come one after another" % ids[i])
+		prev = c
+	# Every chapter starts at a step of this card, and its label is the card's small heading.
+	for i: int in n:
+		assert_gt(Chapters.start_pos(Chapters.entry(i, "anvil"), ids), -1, "chapter %d starts on the card" % (i + 1))
+		assert_eq(Chapters.label(i, "anvil"), "Chapter %d · %s" % [i + 1, Chapters.entry(i, "anvil")["title"]])
+	# The goals come after the story: all of them belong to the last chapter.
+	for g: Dictionary in PlanetSteps.goals([], "anvil"):
+		assert_eq(Chapters.of_goal(str(g["id"]), ids, "anvil"), n - 1, "%s is in the last chapter" % g["id"])
 
 
 func test_juno_has_a_line_for_every_step() -> void:
@@ -188,7 +214,8 @@ func test_goals_are_sound() -> void:
 	var goals: Array = Economy.read_json(ROUTE)["goals"]
 	assert_gte(goals.size(), 40)
 	assert_eq(PlanetSteps.goals([], "anvil").size(), goals.size(), "the game reads these goals on Anvil")
-	var reasons: Dictionary = Economy.read_json(DIR + "story.json")["goal_reasons"]
+	var story: Dictionary = Economy.read_json(DIR + "story.json")
+	var reasons: Dictionary = story["goal_reasons"]
 	var seen: Dictionary = {}
 	var best: Dictionary = {}
 	for id: String in _ids():
@@ -204,19 +231,43 @@ func test_goals_are_sound() -> void:
 		for cur: String in g["reward"]:
 			assert_true(cur in ["cubes", "parts"], "%s pays in Ingots (id cubes) or Parts" % id)
 		# The same kind of goal only ever asks for more.
+		assert_false(PlanetSteps.is_hub_step(g), "%s is not a base step (tools/planet_smoke.sh counts those as the shared ones)" % id)
 		var kind: String = "%s:%s" % [g["type"], g.get("key", "")]
 		assert_gt(float(g["target"]), float(best.get(kind, 0.0)), "%s asks for more than the %s goal before it" % [id, kind])
 		best[kind] = float(g["target"])
-	for k: int in range(2, 9):
-		assert_ne(str(reasons.get("hub_wake_%d" % k, "")), "", "waking base %d says why" % k)
+	# Every goal has a why line of its own kind or id, and no line is left without its goal.
+	var ids_g: Array = goals.map(func(g: Dictionary) -> String: return str(g["id"]))
+	for id: String in reasons:
+		assert_true(ids_g.has(id), "%s is a goal on the card" % id)
+		assert_lt(str(reasons[id]).length(), 90, "%s: the why fits the card" % id)
+
+
+func test_generated_steps_have_their_own_why() -> void:
+	# story.json "steps": {"hub_wake_3": {"why": "..."}}, the shape the planets thread reads.
+	var steps: Dictionary = Economy.read_json(DIR + "story.json")["steps"]
+	var ids: Array = _ids()
+	for id: String in ids:
+		if id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"):
+			assert_true(steps.get(id) is Dictionary, "%s has an entry" % id)
+			var why: String = str((steps.get(id, {}) as Dictionary).get("why", ""))
+			assert_ne(why, "", "%s says why" % id)
+			assert_lt(why.length(), 80, "%s: the why fits the card" % id)
+	for id: String in steps:
+		assert_true(ids.has(id), "%s is a step on the card" % id)
+	# The wake line names the landmark of the base it wakes, or what it does.
+	assert_eq(ids.count("rocket_tier_2") + ids.count("rocket_tier_3"), 2, "two rocket upgrades on the main path")
 
 
 func test_text_rules() -> void:
 	var all: Array = []
 	_strings(Economy.read_json(ROUTE), all)
-	for f: String in ["hubs_text.json", "chapters.json", "story.json", "story_arc_anvil.json"]:
+	for f: String in ["chapters.json", "story.json"]:
 		_strings(Economy.read_json(DIR + f), all)
-	assert_gt(all.size(), 200)
+	for h: Dictionary in _hubs():
+		for k: String in ["name", "desc", "hint", "reason"]:
+			all.append(str(h[k]))
+		all.append(str((h["landmark"] as Dictionary)["name"]))
+	assert_gt(all.size(), 300)
 	var dig := RegEx.create_from_string("(?i)\\b(dig|digs|digging|dug)\\b")
 	for s: String in all:
 		assert_null(dig.search(s), "no digging: %s" % s)
@@ -225,11 +276,31 @@ func test_text_rules() -> void:
 
 
 func test_the_story_arc_block_keeps_what_anvil_gives() -> void:
-	var mine: Dictionary = Economy.read_json(DIR + "story_arc_anvil.json")["anvil"]
-	var live: Dictionary = Economy.read_json("res://data/story_arc.json")["planets"]["anvil"]
-	assert_eq(mine["gives"], live["gives"], "fuel and power must still add up to what home needs")
+	var mine: Dictionary = Economy.read_json(DIR + "story.json")
+	var arc: Dictionary = PlanetFiles.story()
+	var live: Dictionary = arc["planets"]["anvil"]
+	assert_eq(StoryArc.gives_of(live), Vector2i(1, 3), "Anvil gives 1 fuel and 3 power")
+	var total := Vector2i.ZERO
+	for id: String in arc["planets"]:
+		if not id.begins_with("_"):
+			total += StoryArc.gives_of(arc["planets"][id])
+	assert_eq(total, Vector2i(int(arc["home"]["fuel"]), int(arc["home"]["power"])), "the five planets give what home needs")
 	for k: String in ["reason", "arrive", "half", "leave", "question", "answers", "from"]:
 		assert_true(mine.has(k), "the block has %s" % k)
+		assert_eq(live[k], mine[k], "the game reads Anvil's %s from its own folder" % k)
+	for k: String in ["arrive", "half", "leave"]:
+		assert_eq((live[k] as Array).size(), 1, "one line at %s" % k)
+		assert_lt(str(live[k][0]).length(), 110)
+
+
+func test_the_wake_prices_are_anvils_own() -> void:
+	# data/planets/anvil/homeward.json far_hub.cost_override takes the place of the shared table
+	# (Hub.far_cfg merges one level deep), so it must carry every step it wants changed.
+	var ov: Dictionary = (Economy.read_json(DIR + "homeward.json")["far_hub"] as Dictionary)["cost_override"]
+	var k: int = Homeward.planet_index("anvil")
+	assert_eq((PlanetFiles.homeward()["planets"][k]["far_hub"] as Dictionary)["cost_override"], ov, "the game reads them")
+	for n: int in range(7, 19):
+		assert_true(ov.has(str(n)), "optional base %d has its own price" % (n + 2))
 
 
 ## The card, step by step, as the game words it (Objectives.texts). Printed so a run of this test
@@ -237,14 +308,12 @@ func test_the_story_arc_block_keeps_what_anvil_gives() -> void:
 func test_the_card_reads_in_order() -> void:
 	var chain: Array = _chain()
 	var ids: Array = _ids()
-	var chapters: Array = Economy.read_json(DIR + "chapters.json")["anvil"]
-	var starts: Dictionary = {}
-	for i: int in chapters.size():
-		starts[str(chapters[i]["starts_at"])] = "Chapter %d · %s" % [i + 1, chapters[i]["title"]]
+	var chapter: int = -1
 	for i: int in chain.size():
 		var t: Array[String] = Objectives.texts(chain[i])
-		if starts.has(ids[i]):
-			gut.p("-- %s" % starts[ids[i]])
+		if Chapters.of_step(i, ids, "anvil") != chapter:
+			chapter = Chapters.of_step(i, ids, "anvil")
+			gut.p("-- %s" % Chapters.label(chapter, "anvil"))
 		gut.p("%2d  %-16s %s | %s" % [i + 1, ids[i], t[0], t[1]])
 		assert_ne(t[0], "", "%s has a title" % ids[i])
 		assert_ne(t[1], "", "%s has a why line" % ids[i])
