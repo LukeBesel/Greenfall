@@ -12,6 +12,7 @@ extends "res://planet/planets/rime/site_preview.gd"
 const RimeFinish := preload("res://planet/planets/rime/rime_finish.gd")
 
 var patch: Node3D  # the moment reads world.patch like the game's
+var daylight: float = 0.0  # the moment reads it where the sky has no day amount of its own
 var _moment: Node
 var _count: int = 0
 var _at: float = 1.0
@@ -27,12 +28,38 @@ var _play_cam: Camera3D
 func _ready() -> void:
 	super()
 	patch = _lumi
+	_plain()
 	_at = DevHooks.get_f("finish-at", 1.0)
 	_skip_at = DevHooks.get_f("finish-skip", -1.0)
 	_free_at = DevHooks.get_f("finish-free", -1.0)
 	_still = DevHooks.get_f("finish-still", -1.0)
 	_again = DevHooks.has("finish-twice")
 	_play_cam = _cam
+
+
+## The level ice round the camp, as the globe has it outside the camp's own drifts.
+func _plain() -> void:
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(900.0, 900.0)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.78, 0.84, 0.92)
+	m.roughness = 0.85
+	pm.material = m
+	var mi := MeshInstance3D.new()
+	mi.name = "Plain"
+	mi.mesh = pm
+	mi.position = Vector3(0, -0.02, 0)
+	add_child(mi)
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.WORLD
+	body.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(900.0, 1.0, 900.0)
+	cs.shape = box
+	cs.position = Vector3(0, -0.52, 0)
+	body.add_child(cs)
+	add_child(body)
 
 
 func _start() -> void:

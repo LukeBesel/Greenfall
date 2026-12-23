@@ -5,7 +5,7 @@ extends Node3D
 ## lead of dark water that steams a little, warm light comes up from below it and from under the
 ## ice round the camp, and the aurora swells into slow green-violet curtains overhead.
 ## A letterboxed beat (story/cine.gd: Space pauses, Esc skips, HUD and controls always come back),
-## about 34 s. Numbers: data/planets/rime/finish.json.
+## 36 s. Numbers: data/planets/rime/finish.json.
 ##   RimeFinish.play(world, ctx) -> Node   ctx: planet, index, lumi, site (all optional)
 ##   ctx.site is the nearest base's index (systems/homeward_director.gd _play_finish) or, in the
 ##   preview, the site's node.
@@ -15,10 +15,20 @@ extends Node3D
 ## kept in the world's save (GameState.flags["rime_lead"], relative to that base), and
 ## RimeFinish.restore(world) lays it again on a later load (hooks.gd calls it when the globe is
 ## built). A low unseen rim (PhysLayers.PROP) keeps Lumi off the open water.
+## The water is one level stretch: the line is chosen where the ground under the whole lead is
+## level (at a base: the open ice just outside the camp's own drifts), the lead is shortened to the
+## longest level stretch where it must be, and lead_check() measures it. The moment never starts
+## while an arrival card, a title, a menu or a line of WREN's is up: it waits (wait_max_s at most).
+## By day the light goes gently toward dusk for the aurora and comes back exactly (_dusk_step).
+## Sounds: the recordings of draft PR 204 (ice_groan, ice_crack, lake_lap, steam_breath,
+## aurora_shimmer) when Audio has them, today's stand-ins when not; the lapping stays by the water.
 ## Preview: planet/planets/rime/finish_preview.tscn. In the game, the real path:
 ##   -- --fresh --orbit-planet=rime --planet-start=rime --no-intro --all-tech --planet-restore=S
 ##   --rime-finish-dress (dev: the base lit and WREN's tower up, as at a real 100%)
 ##   --rime-finish-skip=S / --rime-finish-pause=S (dev: Esc / Space S film seconds in)
+##   --rime-finish-probe[=quit] (dev, headless is fine: after the film prints PASS / FAIL lines:
+##   is the lead one stretch of water, and does the rim stop Lumi, driven with real key presses
+##   from both sides, and let her walk away; add --orbit-hop=K --hop-skip for base K)
 
 signal finished
 
@@ -76,6 +86,21 @@ var _near: float = 1.0  # after the film: how much of the aurora shows from wher
 var _near_acc: float = 0.0
 var _dev_keys: Dictionary = {}
 var _cam_pts: Array[Vector3] = []  # CAM_SPOTS in the crack's frame, on their ground
+var _s0: float = 0.0  # how far along the chosen line the lead begins (the wander keeps its phase)
+var _gy: PackedFloat32Array = PackedFloat32Array()  # the ground's own height under each path point
+var _apron: PackedFloat32Array = PackedFloat32Array()  # ground height at the ribbon's two outer edges, per point
+var _holding: bool = false  # play(): waiting for an arrival card or a WREN line to clear
+var _hold_t: float = 0.0
+var _calm_t: float = 0.0
+var _tip: CPUParticles3D  # a breath of snow dust at the crack's running tip
+var _chips: CPUParticles3D
+var _lap: AudioStreamPlayer  # the open water's quiet lapping (after the film too)
+var _lap_k: float = 0.0
+var _dusk: float = 0.0  # 0..1, by day: the light goes toward dusk for the aurora
+var _dusk_set: Array = []  # [object, property or "shader:param", base value, value we wrote]
+var _dusk_lights: Array[DirectionalLight3D] = []
+var _settled: bool = false  # the rest state is laid (under the closing fade)
+var _fade_t: float = 0.0
 
 
 static func play(p_world: Node, p_ctx: Dictionary = {}) -> Node:
@@ -125,6 +150,7 @@ func _f(key: String, fallback: float) -> float:
 
 
 func _ready() -> void:
+	process_priority = 900  # after the sky's own day code: the dusk is laid over what it wrote
 	_cfg = config()
 	_len = _f("length_m", 34.0)
 	if not saved.is_empty():
@@ -132,10 +158,45 @@ func _ready() -> void:
 		_t = _total()
 		_waiting = true
 		return
+	if _clear_to_start():
+		_begin()
+	else:
+		_holding = true
+		print("[rime-finish] waits for the screen to clear")
+
+
+## Nothing else has the screen: no arrival card or title, no line of WREN's on the bar or
+## waiting, no menu. (The caller, HomewardDirector._quiet, already waits for screens, films,
+## flights and saves; cards and lines are not on its list.)
+func _clear_to_start() -> bool:
+	if not is_instance_valid(world):
+		return true
+	for c: Node in world.get_children():
+		if c is WorldBanner and not c.is_queued_for_deletion():
+			return false
+	var os_: OrbitSites = OrbitSites.of(world)
+	if os_ and os_.purpose and os_.purpose.title_node() != null:
+		return false
+	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+		return false
+	var subs: Subtitles = Subtitles.current
+	if is_instance_valid(subs) and subs.is_inside_tree() and subs.is_busy():
+		return false
+	var wv: Variant = world.get("wren")
+	if wv is Wren and (wv as Wren).awake() and (wv as Wren).queued() > 0:
+		return false
+	return true
+
+
+## The film starts: the place is chosen now (Lumi may have moved while it waited).
+func _begin() -> void:
+	_holding = false
 	if DevHooks.has("rime-finish-dress"):
 		_dev_dress()
+	var t0: int = Time.get_ticks_usec()
 	_place()
 	_build_all()
+	_build_tip()
 	_apply(0.0)
 	_cine = Cine.new()
 	_cine.world = world
@@ -149,7 +210,8 @@ func _ready() -> void:
 		var cap := IntroCapture.new()
 		cap.intro = self
 		add_child(cap)
-	print("[rime-finish] begins (%.0f s)" % _total())
+	print("[rime-finish] begins (%.0f s, lead %.0f m, laid in %.1f ms%s)" % [_total(), _len, (Time.get_ticks_usec() - t0) / 1000.0,
+		", after %.1f s wait" % _hold_t if _hold_t > 0.0 else ""])
 
 
 func _total() -> float:
@@ -211,10 +273,14 @@ func _restore_step() -> void:
 		queue_free()
 		return
 	_len = float(_path.size() - 1)
+	_apron = PackedFloat32Array()
+	for v: Variant in (saved.get("apron", []) as Array):
+		_apron.append(float(v))
 	_side = -1.0 if float(saved.get("side", 1.0)) < 0.0 else 1.0
 	_build_all()
 	_build_rim()
 	_apply(_t)
+	_lap_start()
 	print("[rime-finish] restored at base %d" % i)
 
 
@@ -246,7 +312,10 @@ func _remember() -> void:
 	var pts: Array = []
 	for p: Vector3 in _path:
 		pts.append_array([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)])
-	GameState.flags[SAVE_KEY] = {"site": i, "side": _side, "xf": xf, "path": pts}
+	var apron: Array = []
+	for v: float in _apron:
+		apron.append(snappedf(v, 0.01))
+	GameState.flags[SAVE_KEY] = {"site": i, "side": _side, "xf": xf, "path": pts, "apron": apron}
 	# Kept at once, as the relic and the letter that follow are: a quit now must not lose the water.
 	if not SaveManager.in_flight():
 		SaveManager.save_game.call_deferred()
@@ -262,20 +331,21 @@ func _build_rim() -> void:
 	_rim.collision_layer = PhysLayers.PROP
 	_rim.collision_mask = 0
 	var h: float = _f("rim_h_m", 1.6)
-	var s: float = 1.0
+	var s: float = 0.5
 	while s < _len:
-		var hw: float = _half_width(s) * 1.25
-		if hw > 0.45:
-			var a: Vector3 = _path_at(s - 1.0)
-			var b: Vector3 = _path_at(s + 1.0)
+		if _half_width(s) > 0.2:
+			# As wide as the water can be here (its broken edge, its wobble) and a little more.
+			var hw: float = _half_width(s) * 1.45 + 0.35
+			var a: Vector3 = _path_at(s - 0.5)
+			var b: Vector3 = _path_at(s + 0.5)
 			var box := BoxShape3D.new()
-			box.size = Vector3(hw * 2.0, h, 2.3)
+			box.size = Vector3(hw * 2.0, h, 1.3)
 			var cs := CollisionShape3D.new()
 			cs.shape = box
 			var fwd: Vector3 = (b - a).normalized()
 			cs.transform = Transform3D(Basis(Vector3.UP.cross(fwd).normalized(), Vector3.UP, fwd), _path_at(s) + Vector3(0, h * 0.5 - 0.3, 0))
 			_rim.add_child(cs)
-		s += 2.0
+		s += 1.0
 	add_child(_rim)
 	_step_lumi_off()
 
@@ -289,7 +359,7 @@ func _step_lumi_off() -> void:
 	if l.z < -1.0 or l.z > _len + 1.0:
 		return
 	var c: Vector3 = _path_at(l.z)
-	var reach: float = _half_width(l.z) * 1.25 + 0.9
+	var reach: float = _half_width(l.z) * 1.45 + 0.35 + 0.8
 	if absf(l.x - c.x) >= reach or absf(l.y - c.y) > 3.0:
 		return
 	var sgn: float = _side if absf(l.x - c.x) < 0.2 else signf(l.x - c.x)
@@ -329,16 +399,84 @@ func _ground(p: Vector3, up: Vector3) -> Array:
 		return [p, false]
 	var q := PhysicsRayQueryParameters3D.create(p + up * 5.0, p - up * 7.0)
 	var lumi: Node3D = _lumi()
+	var skip: Array[RID] = []
 	if lumi is CollisionObject3D:
-		q.exclude = [(lumi as CollisionObject3D).get_rid()]
+		skip.append((lumi as CollisionObject3D).get_rid())
+	if _rim and is_instance_valid(_rim):
+		skip.append(_rim.get_rid())  # our own unseen rim is not ground
+	q.exclude = skip
 	var hit: Dictionary = w3d.direct_space_state.intersect_ray(q)
 	if hit.is_empty():
 		return [p, false]
 	return [hit["position"] as Vector3, true]
 
 
-## Picks the crack's line: starting a few steps from Lumi, along the direction with the evenest
-## ground (no cabin, tank or kerb in the way), and by choice leading away from the camp's middle.
+## Is the lead one unbroken stretch of water? Samples the ground under the open water and its ice
+## walls on its own grid (rays, and the globe's own height where there is one):
+##   over   how far the highest ground stands above the water's surface (m; 0 or less = none does)
+##   float  how far the water lies above the lowest ground under it (m)
+##   n      ground samples found, len the lead's length (m)
+func lead_check() -> Dictionary:
+	var over: float = -INF
+	var low: float = INF
+	var n: int = 0
+	var sm: SiteManager = _sm()
+	var s: float = 0.0
+	while s <= _len and _path.size() >= 2:
+		var c: Vector3 = _path_at(s)
+		var hw: float = _half_width(s) * 1.45 + 0.45
+		for j: int in 11:
+			var q: Vector3 = Vector3(c.x + hw * (j - 5) / 5.0, c.y, s)
+			var w: Vector3 = _o + _fb * q
+			var hg: Array = _ground(w, _fb.y)
+			var gy: float = -INF
+			var top: float = -INF  # what is seen: the camp's own ice lies over the globe's
+			if hg[1]:
+				gy = ((hg[0] as Vector3) - _o).dot(_fb.y)
+				top = gy
+			if sm and sm.terrain:
+				gy = maxf(gy, (sm.terrain.ground(w.normalized()) - _o).dot(_fb.y))
+			if gy > -INF:
+				n += 1
+				over = maxf(over, gy - (c.y + 0.06))  # the ribbon's own lift
+				low = minf(low, top if top > -INF else gy)
+		s += 0.37
+	return {"over": over if n > 0 else 0.0, "float": (_path[0].y - low) if n > 0 else 0.0, "n": n, "len": _len}
+
+
+## How far the lead's middle strays from its straight line, s metres along the chosen line.
+static func _wander(s: float) -> float:
+	return sin(s * 0.21) * 1.1 + sin(s * 0.47 + 1.3) * 0.35
+
+
+## Half the width that must be level s metres along: the open water (the shader's broken edge
+## can widen it by a half), the ice wall and room for the edge's own wobble.
+func _reach(s: float) -> float:
+	return _half_width(s) * 1.45 + 0.9
+
+
+## How many things stand close in front of a camera at `eye` looking at `look`: a fan of rays
+## cam_clear_m long. A block of ice or a drift a few metres from the lens spoils the shot even
+## when the water behind it can still be seen.
+func _near_blockers(eye: Vector3, look: Vector3, up: Vector3) -> int:
+	var fwd: Vector3 = (look - eye).normalized()
+	var n: int = 0
+	var reach: float = _f("cam_clear_m", 6.0)
+	for yaw: float in [-0.5, -0.25, 0.0, 0.25, 0.5]:
+		var d: Vector3 = fwd.rotated(up, yaw)
+		var rt: Vector3 = d.cross(up).normalized()
+		for pitch: float in [0.06, -0.08, -0.2]:
+			if _first_hit(eye, eye + d.rotated(rt, pitch) * reach) < INF:
+				n += 1
+	return n
+
+
+## Picks the lead's line. At a base: across open ice round the camp, on Lumi's side by choice,
+## so the camp stands behind the water. Away from one: starting a few steps from Lumi. Of all the
+## lines tried, the one whose ground is level for the longest stretch wins (water lies level: a
+## drift across it would cut it in two), then the one the camera sees best. Where no line is
+## level for the whole length the lead is the longest level stretch, never shorter than
+## level_min_m.
 func _place() -> void:
 	var lumi: Node3D = _lumi()
 	var cam: Camera3D = get_viewport().get_camera_3d()
@@ -356,109 +494,183 @@ func _place() -> void:
 	if want == Vector3.ZERO:
 		want = fb.z
 	var lead_in: float = _f("start_m", 5.0)
+	var full: float = _len
+	var n_rows: int = int(full)
+	var tol: float = _f("level_tol_m", 0.3)
+	var min_len: int = mini(int(_f("level_min_m", 18.0)), n_rows)
+	var half: float = _f("width_m", 2.5) * 1.45 + 0.9
 	# Candidate lines: [start, direction, cost of choosing it, outer side (+1 / -1 / 0 unknown)].
 	var cands: Array = []
-	var ring: float = _f("camp_ring_m", 29.0)
 	if centre is Vector3 and WorldUp.flat(world, at, at - (centre as Vector3)) != Vector3.ZERO \
 			and (at - (centre as Vector3)).length() < _f("camp_near_m", 75.0):
-		# At a base: across the open ice just outside the yard, on Lumi's side of the camp, so the
-		# camp and its lamps stand behind the water.
 		var c: Vector3 = centre
-		for i: int in 16:
-			var ang: float = TAU * i / 16.0
-			var out: Vector3 = want.rotated(up, ang)
-			var along: Vector3 = up.cross(out)
-			cands.append([c + out * ring - along * (_len * 0.5 + lead_in) , along, absf(wrapf(ang, -PI, PI)) * 0.25, -1.0])
+		var rings: Array = _cfg.get("camp_rings_m", [_f("camp_ring_m", 29.0)])
+		for ri: int in rings.size():
+			for i: int in 16:
+				var ang: float = TAU * i / 16.0
+				var out: Vector3 = want.rotated(up, ang)
+				var along: Vector3 = up.cross(out)
+				cands.append([c + out * float(rings[ri]) - along * (full * 0.5 + lead_in), along, absf(wrapf(ang, -PI, PI)) * 0.25 + ri * 0.15, -1.0])
 	else:
 		for i: int in 16:
 			var ang: float = TAU * i / 16.0
 			cands.append([_lumi_at, want.rotated(up, ang), absf(wrapf(ang, -PI, PI)) * 0.12, 0.0])
-	var best: Array = cands[0]
-	var best_score: float = INF
+	# First the ground: for every line, its longest level stretch.
 	for cand: Array in cands:
 		var from: Vector3 = cand[0]
 		var dir: Vector3 = cand[1]
 		var right: Vector3 = up.cross(dir)
+		var hi := PackedFloat32Array()
+		var lo := PackedFloat32Array()
+		var misses: int = 0
+		var last: float = _lumi_at.dot(up)
+		for k: int in n_rows + 1:
+			var mid_p: Vector3 = from + dir * (lead_in + k) + right * _wander(float(k))
+			var r_hi: float = -INF
+			var r_lo: float = INF
+			for j: float in [-1.0, 0.0, 1.0]:
+				var h: Array = _ground(mid_p + right * (j * half), up)
+				if h[1]:
+					last = (h[0] as Vector3).dot(up)
+				else:
+					misses += 1
+				r_hi = maxf(r_hi, last)
+				r_lo = minf(r_lo, last)
+			hi.append(r_hi)
+			lo.append(r_lo)
+		var best_a: int = 0
+		var best_b: int = 0
+		var best_range: float = INF
+		for a: int in n_rows - min_len + 1:
+			var w_hi: float = -INF
+			var w_lo: float = INF
+			for b: int in range(a, n_rows + 1):
+				w_hi = maxf(w_hi, hi[b])
+				w_lo = minf(w_lo, lo[b])
+				if w_hi - w_lo > tol:
+					break
+				if b - a >= min_len and (b - a > best_b - best_a or (b - a == best_b - best_a and w_hi - w_lo < best_range)):
+					best_a = a
+					best_b = b
+					best_range = w_hi - w_lo
+		var level_ok: bool = best_b > best_a
+		if not level_ok:  # nowhere level: the calmest stretch of the shortest length
+			for a: int in n_rows - min_len + 1:
+				var w_hi: float = -INF
+				var w_lo: float = INF
+				for b: int in range(a, a + min_len + 1):
+					w_hi = maxf(w_hi, hi[b])
+					w_lo = minf(w_lo, lo[b])
+				if w_hi - w_lo < best_range:
+					best_range = w_hi - w_lo
+					best_a = a
+					best_b = a + min_len
+		var ground_cost: float = (full - float(best_b - best_a)) * 0.2 + best_range * 2.0 + misses * 0.1
+		if not level_ok:
+			ground_cost += 20.0 + best_range * 6.0
+		cand.append_array([best_a, best_b, best_range, ground_cost + float(cand[2])])
+	# Then the picture, for the lines with the best ground.
+	cands.sort_custom(func(x: Array, y: Array) -> bool: return float(x[7]) < float(y[7]))
+	var best: Array = cands[0]
+	var best_score: float = INF
+	for ci: int in mini(cands.size(), 12):
+		var cand: Array = cands[ci]
+		var dir: Vector3 = cand[1]
+		var right: Vector3 = up.cross(dir)
+		var a0: float = float(cand[4])
+		var ln: float = float(int(cand[5]) - int(cand[4]))
+		var from: Vector3 = (cand[0] as Vector3) + dir * (lead_in + a0)
+		var o_c: Vector3 = _ground(from, up)[0]
 		var bumps: float = 0.0
-		var prev: Vector3 = _ground(from + dir * lead_in, up)[0]
-		var lo: float = INF
-		var hi: float = -INF
-		for k: int in 12:
-			var p: Vector3 = from + dir * (lead_in + _len * k / 11.0)
-			var h: Array = _ground(p, up)
-			var step: float = absf(((h[0] as Vector3) - prev).dot(up))
-			if not h[1]:
-				bumps += 0.5
-			elif step > 0.45:
-				bumps += 1.0 + step
-			prev = h[0]
-			lo = minf(lo, prev.dot(up))
-			hi = maxf(hi, prev.dot(up))
-			# Room either side: walls and tanks beside the water crowd the picture.
-			var chest: Vector3 = (h[0] as Vector3) + up * 1.2
+		# Room either side: walls and tanks beside the water crowd the picture.
+		for k: int in 6:
+			var s: float = ln * (k + 0.5) / 6.0
+			var chest: Vector3 = (_ground(from + dir * s + right * _wander(a0 + s), up)[0] as Vector3) + up * 1.2
 			for sgn: float in [-1.0, 1.0]:
 				if not _sees(chest, chest + right * sgn * 7.0):
 					bumps += 0.6
 		# The camera's places must be free too: a cabin beside the start hides the whole beat.
-		var o_c: Vector3 = _ground(from + dir * lead_in, up)[0]
-		var mid_c: Vector3 = _ground(from + dir * (lead_in + _len * 0.45), up)[0] + up * 1.4
+		var mid_c: Vector3 = _ground(from + dir * (ln * 0.45), up)[0] + up * 1.4
 		var worst: float = INF
 		for sgn: float in ([float(cand[3])] if float(cand[3]) != 0.0 else [1.0, -1.0]):
 			var blocked_n: float = 0.0
-			for cp: Vector3 in CAM_SPOTS:
+			for si: int in CAM_SPOTS.size():
+				var cp: Vector3 = CAM_SPOTS[si]
 				var eye: Vector3 = _ground(o_c + right * (cp.x * sgn) + dir * cp.z, up)[0] + up * cp.y
 				if not _sees(mid_c, eye):
 					blocked_n += 2.0
 				# The water itself must show: a drift between the camera and the lead hides it.
 				for f: float in [0.15, 0.3, 0.5, 0.7, 0.85]:
-					var wp: Vector3 = _ground(from + dir * (lead_in + _len * f), up)[0] + up * 0.25
+					var wp: Vector3 = _ground(from + dir * (ln * f) + right * _wander(a0 + ln * f), up)[0] + up * 0.25
 					if not _sees(wp, eye):
 						blocked_n += 0.7
 				# And the sky over the far shore, where the last shot looks.
 				if not _sees(eye, eye + (right * (-sgn * 60.0) + up * 14.0).normalized() * 45.0):
 					blocked_n += 1.0
+				# Nothing close in front of the lens, least of all in the opening shots.
+				var look: Vector3 = o_c + dir * (10.0 if si < 2 else ln * 0.5) + right * (-sgn * (2.0 if si < 2 else 10.0)) + up * 0.3
+				blocked_n += _near_blockers(eye, look, up) * (3.0 if si < 2 else 1.5)
 			worst = minf(worst, blocked_n)
 		# Not under Lumi: the water opens beside her, never where she stands.
 		if lumi and float(cand[3]) != 0.0:
-			var rel: Vector3 = lumi.global_position - (from + dir * lead_in)
-			var along_l: float = clampf(rel.dot(dir), 0.0, _len)
+			var rel: Vector3 = lumi.global_position - from
+			var along_l: float = clampf(rel.dot(dir), 0.0, ln)
 			if (rel - dir * along_l).length() < _f("width_m", 2.5) * 1.6 + 2.5:
 				bumps += 8.0
-		var score: float = bumps + float(cand[2]) + (hi - lo) * 3.0 + worst  # water lies level: no drift across it
+		# The ground once more, closely: everything under the water and its walls on this stretch.
+		var f_hi: float = -INF
+		var f_lo: float = INF
+		for k: int in int(ln) + 1:
+			var mid_p: Vector3 = from + dir * float(k) + right * _wander(a0 + k)
+			for j: int in 7:
+				var hg: Array = _ground(mid_p + right * (half * (j - 3) / 3.0), up)
+				if hg[1]:
+					f_hi = maxf(f_hi, (hg[0] as Vector3).dot(up))
+					f_lo = minf(f_lo, (hg[0] as Vector3).dot(up))
+		var fine: float = maxf(f_hi - f_lo, 0.0) if f_hi > -INF else 0.0
+		cand[6] = maxf(float(cand[6]), fine)
+		var score: float = float(cand[7]) + bumps + worst + fine * 2.0 + maxf(fine - tol, 0.0) * 10.0
 		if score < best_score:
 			best_score = score
 			best = cand
-	var best_dir: Vector3 = best[1]
-	var g0: Array = _ground((best[0] as Vector3) + best_dir * lead_in, up)
-	var start: Vector3 = g0[0]
+	var best_dir: Vector3 = (best[1] as Vector3).normalized()
+	_s0 = float(best[4])
+	_len = float(int(best[5]) - int(best[4]))
+	var start: Vector3 = _ground((best[0] as Vector3) + best_dir * (lead_in + _s0), up)[0]
 	if float(best[3]) != 0.0:
 		_lumi_at = start - best_dir * lead_in  # the camera's heights are measured from here
-	var z: Vector3 = best_dir.normalized()
-	var x: Vector3 = up.cross(z).normalized()
-	_fb = Basis(x, up, z)
+	var x: Vector3 = up.cross(best_dir).normalized()
+	_fb = Basis(x, up, best_dir)
 	_o = start
 	global_transform = Transform3D(_fb, _o)
-	# The path, a gentle wander, each point dropped onto the ground.
+	# The path, a gentle wander. Water lies level: one height for the whole lead, the highest
+	# ground anywhere under the water and its ice walls, so nothing stands up through it.
+	var level: float = -INF
 	var last_y: float = 0.0
 	for k: int in int(_len) + 1:
 		var s: float = float(k)
-		var lx: float = sin(s * 0.21) * 1.1 + sin(s * 0.47 + 1.3) * 0.35
+		var lx: float = _wander(_s0 + s)
 		var hgt: Array = _ground(_o + _fb * Vector3(lx, 0.0, s), up)
-		var ly: float = ((hgt[0] as Vector3) - _o).dot(up) if hgt[1] else last_y
-		if absf(ly - last_y) > 0.5:  # a prop in the way: pass under it at the old level
-			ly = last_y
-		last_y = ly
-		_path.append(Vector3(lx, ly, s))
-	# Water lies level: even the heights out along the line, so it does not ride over a drift.
-	for pass_n: int in 3:
-		var ys := PackedFloat32Array()
-		for i: int in _path.size():
-			var sum: float = 0.0
-			for d: int in range(-3, 4):
-				sum += _path[clampi(i + d, 0, _path.size() - 1)].y
-			ys.append(sum / 7.0)
-		for i: int in _path.size():
-			_path[i].y = ys[i]
+		if hgt[1]:
+			last_y = ((hgt[0] as Vector3) - _o).dot(up)
+		_gy.append(last_y)
+		_path.append(Vector3(lx, 0.0, s))
+	var s_chk: float = 0.0
+	while s_chk <= _len:
+		var mid_x: float = _wander(_s0 + s_chk)
+		var r: float = _reach(s_chk)
+		for j: int in 7:
+			var hgt: Array = _ground(_o + _fb * Vector3(mid_x + r * (j - 3) / 3.0, 0.0, s_chk), up)
+			if hgt[1]:
+				level = maxf(level, ((hgt[0] as Vector3) - _o).dot(up))
+		s_chk += 0.5
+	if level == -INF:
+		level = 0.0  # no ground at all (a bare test world)
+	level += 0.03
+	for i: int in _path.size():
+		_path[i].y = level
+		_gy[i] = minf(_gy[i], level)
+	print("[rime-finish] sited: lead %.0f of %.0f m, ground within %.2f m, score %.1f, of %d lines" % [_len, full, float(best[6]), best_score, cands.size()])
 	# The camera keeps to the side with the clearer view of the water and of the sky.
 	var mid: Vector3 = _o + _fb * (_path[int(_len * 0.45)] + Vector3(0, 1.0, 0))
 	var votes: float = 0.0
@@ -469,6 +681,7 @@ func _place() -> void:
 				votes += sgn
 			if _sees(from, from + _fb * Vector3(-4.0 * sgn, 30.0, 60.0).normalized() * 45.0):
 				votes += sgn
+			votes -= sgn * _near_blockers(from, _o + _fb * Vector3(-sgn * 2.0, 0.3, 10.0), up)
 	_side = -1.0 if votes < 0.0 else 1.0
 	if float(best[3]) != 0.0:
 		_side = float(best[3])  # x points at the camp, so the camera stands on the far side
@@ -477,7 +690,7 @@ func _place() -> void:
 		var flat := Vector3(cp.x * _side, 0.0, cp.z)
 		var hg: Array = _ground(_o + _fb * flat, up)
 		var gy: float = ((hg[0] as Vector3) - _o).dot(up) if hg[1] else 0.0
-		_cam_pts.append(Vector3(flat.x, maxf(gy, _path_at(clampf(cp.z, 0.0, _len)).y) + cp.y, cp.z))
+		_cam_pts.append(Vector3(flat.x, maxf(gy, level) + cp.y, cp.z))
 
 
 func _sees(from: Vector3, to: Vector3) -> bool:
@@ -529,7 +742,52 @@ func _ribbon(st: SurfaceTool, pts: PackedVector3Array, s0: float, widths: Packed
 				var right: Vector3 = Vector3.UP.cross(fwd).normalized()
 				var across: float = (float(j + int(c[0])) / COLS * 2.0 - 1.0) * (widths[ii] * 1.35 + cover)
 				var seg: float = p.distance_to(pts[0]) if s0 > 0.0 else p.z
-				quad.append([p + right * across + Vector3(0, lift, 0), Vector2(across, s0 + seg), Vector2(widths[ii], 0.0)])
+				quad.append([p + right * across + Vector3(0, lift, 0), Vector2(across, s0 + seg), Vector2(widths[ii], seg)])
+			for idx: int in [0, 1, 2, 0, 2, 3]:
+				st.set_normal(Vector3.UP)
+				st.set_uv(quad[idx][1])
+				st.set_uv2(quad[idx][2])
+				st.add_vertex(quad[idx][0])
+
+
+## The lead's own ribbon. Across: the level middle (water, ice wall) out to _reach(), then an
+## apron down to the ground at either edge, where the frosted lip fades out. Each vertex lies on
+## its own ground and carries in UV2.y how far it rises to the water's level: the hairline runs
+## along the ground, and the ice lifts that little as the water opens (rime_lead.gdshader).
+func _lead_ribbon(st: SurfaceTool, widths: PackedFloat32Array) -> void:
+	const APRON := 1.7
+	const LIFT := 0.06
+	var live: bool = saved.is_empty()
+	var rows: Array = []
+	var fresh_apron := PackedFloat32Array()
+	for i: int in _path.size():
+		var p: Vector3 = _path[i]
+		var fwd: Vector3 = _path[mini(i + 1, _path.size() - 1)] - _path[maxi(i - 1, 0)]
+		var right: Vector3 = Vector3.UP.cross(fwd).normalized()
+		var e1: float = _reach(float(i))
+		var row: Array = []
+		for across: float in [-e1 - APRON, -e1, -e1 * 0.5, 0.0, e1 * 0.5, e1, e1 + APRON]:
+			var q: Vector3 = p + right * across
+			var outer: bool = absf(across) > e1 + 0.01
+			var gy: float = p.y
+			if live:
+				var hg: Array = _ground(_o + _fb * q, _fb.y)
+				gy = ((hg[0] as Vector3) - _o).dot(_fb.y) if hg[1] else p.y
+				if outer:
+					fresh_apron.append(gy)
+			elif outer:
+				var ai: int = i * 2 + (0 if across < 0.0 else 1)
+				gy = _apron[ai] if ai < _apron.size() else p.y
+			var y: float = gy if (live or outer) else p.y
+			y = minf(y, p.y + (1.0 if outer else 0.0))  # an edge on a bank stays near the water's level
+			var rise: float = 0.0 if outer else maxf(p.y - y, 0.0)
+			row.append([Vector3(q.x, y + LIFT, q.z), Vector2(across, p.z), Vector2(widths[i], rise)])
+		rows.append(row)
+	if live:
+		_apron = fresh_apron
+	for i: int in rows.size() - 1:
+		for j: int in 6:
+			var quad: Array = [rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]]
 			for idx: int in [0, 1, 2, 0, 2, 3]:
 				st.set_normal(Vector3.UP)
 				st.set_uv(quad[idx][1])
@@ -543,7 +801,7 @@ func _build_lead() -> void:
 	var widths := PackedFloat32Array()
 	for i: int in _path.size():
 		widths.append(_half_width(float(i)))
-	_ribbon(st, _path, 0.0, widths, 1.3)
+	_lead_ribbon(st, widths)
 	# Side cracks: hairlines that leave the main one at a slant and die out.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7741
@@ -555,7 +813,8 @@ func _build_lead() -> void:
 		var dir0 := Vector3(sin(ang), 0, cos(ang))
 		# From the water's edge, not its middle (a hairline across open water).
 		var from: Vector3 = _path_at(s) + dir0 * ((_half_width(s) * 1.5 + 0.9) / maxf(absf(dir0.x), 0.3))
-		from.y = _path_at(s).y
+		var hg0: Array = _ground(_o + _fb * from, _fb.y)
+		from.y = minf(((hg0[0] as Vector3) - _o).dot(_fb.y), _path_at(s).y) if hg0[1] else _path_at(s).y
 		var pts := PackedVector3Array()
 		var w0 := PackedFloat32Array()
 		var ln: float = rng.randf_range(3.0, 7.5)
@@ -764,6 +1023,243 @@ func _build_aurora() -> void:
 		add_child(mi)
 		_aurora_mats.append(mat)
 
+# --- The crack's tip, the sounds, the dusk ----------------------------------------------------------
+
+func _gy_at(s: float) -> float:
+	if _gy.is_empty():
+		return _path_at(s).y
+	var k: float = clampf(s, 0.0, float(_gy.size() - 1))
+	var i: int = mini(int(k), _gy.size() - 2)
+	return lerpf(_gy[i], _gy[i + 1], k - float(i))
+
+
+## What travels with the crack's running tip: a low breath of snow dust and a few chips of ice
+## that hop and lie down again. Small and calm; they stay where they fell.
+func _build_tip() -> void:
+	var dust := CPUParticles3D.new()
+	dust.name = "TipDust"
+	dust.amount = 14
+	dust.lifetime = 2.2
+	dust.local_coords = false
+	dust.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	dust.emission_sphere_radius = 0.22
+	dust.direction = Vector3.UP
+	dust.spread = 70.0
+	dust.gravity = Vector3.ZERO
+	dust.initial_velocity_min = 0.15
+	dust.initial_velocity_max = 0.5
+	dust.damping_min = 0.25
+	dust.damping_max = 0.5
+	dust.scale_amount_min = 0.45
+	dust.scale_amount_max = 1.0
+	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE
+	# Lit like the snow it is (its normal is the ground's up), so it is never a dark or a
+	# glowing puff against the ice, by day or by night.
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specular_disabled;
+uniform vec3 up_world = vec3(0.0, 1.0, 0.0);
+void vertex() {
+	mat4 mv = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+	MODELVIEW_MATRIX = mv * mat4(vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0), vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0), vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0), vec4(0.0, 0.0, 0.0, 1.0));
+	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+}
+void fragment() {
+	float r = length(UV - 0.5) * 2.0;
+	ALBEDO = vec3(0.9, 0.93, 0.97);
+	ROUGHNESS = 1.0;
+	NORMAL = normalize((VIEW_MATRIX * vec4(up_world, 0.0)).xyz);
+	ALPHA = COLOR.a * pow(clamp(1.0 - r, 0.0, 1.0), 1.5) * 0.3;
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("up_world", _fb.y)
+	q.material = m
+	dust.mesh = q
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
+	dust.color_ramp = fade
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.4))
+	grow.add_point(Vector2(1, 1.0))
+	dust.scale_amount_curve = grow
+	dust.emitting = false
+	add_child(dust)
+	_tip = dust
+	var chips := CPUParticles3D.new()
+	chips.name = "TipChips"
+	chips.amount = 9
+	chips.lifetime = 0.9
+	chips.local_coords = false
+	chips.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	chips.emission_sphere_radius = 0.1
+	chips.direction = Vector3.UP
+	chips.spread = 55.0
+	chips.gravity = _fb.y * -5.5  # world space: down is the crack's own down on the globe
+	chips.initial_velocity_min = 0.9
+	chips.initial_velocity_max = 1.7
+	chips.angular_velocity_min = -220.0
+	chips.angular_velocity_max = 220.0
+	chips.scale_amount_min = 0.6
+	chips.scale_amount_max = 1.5
+	chips.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var box := BoxMesh.new()
+	box.size = Vector3(0.07, 0.025, 0.05)
+	var cm := StandardMaterial3D.new()
+	cm.albedo_color = Color(0.86, 0.93, 0.98)
+	cm.roughness = 0.35
+	cm.particles_anim_h_frames = 1
+	box.material = cm
+	chips.mesh = box
+	chips.particle_flag_rotate_y = true
+	chips.emitting = false
+	add_child(chips)
+	_chips = chips
+
+
+## A recorded sound of the moment (draft PR 204), or today's stand-in on a build without it.
+func _snd(rec: String, db: float, old: String, old_pitch: float, old_db: float, jitter: float = 0.04) -> void:
+	if Audio.has_sound(rec):
+		Audio.play(rec, 1.0, db, jitter, "film")  # a film's cue: heard under the film, ends with a skip
+	elif old != "":
+		Audio.play(old, old_pitch, old_db)
+
+
+## The open water's quiet lapping, on its own player: it comes in with the water and stays.
+func _lap_start() -> void:
+	if _lap != null or not Audio.has_sound("lake_lap"):
+		return
+	var takes: Array = Audio.streams_of("lake_lap")
+	if takes.is_empty() or not (takes[0] is AudioStream):
+		return
+	_lap = AudioStreamPlayer.new()
+	_lap.name = "Lap"
+	_lap.stream = takes[0]
+	_lap.bus = "Ambience"
+	_lap.volume_db = -70.0
+	add_child(_lap)
+	_lap.finished.connect(func() -> void:  # a take that does not loop by itself
+		if is_instance_valid(_lap) and _lap_k > 0.001 and is_inside_tree():
+			_lap.play())
+	_lap_k = 0.0
+
+
+## Heard by the water only: full within snd_lap_near_m of the lead, gone by snd_lap_far_m.
+func _lap_step(delta: float) -> void:
+	if _lap == null or not is_instance_valid(_lap) or _path.size() < 2:
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	var want: float = 1.0
+	if cam:
+		var d: float = INF
+		for f: float in [0.1, 0.3, 0.5, 0.7, 0.9]:
+			d = minf(d, cam.global_position.distance_to(_o + _fb * _path_at(_len * f)))
+		want = 1.0 - smoothstep(_f("snd_lap_near_m", 14.0), _f("snd_lap_far_m", 55.0), d)
+	_lap_k = move_toward(_lap_k, want, delta / maxf(_f("snd_lap_fade_s", 4.0), 0.1))
+	if _lap_k <= 0.001:
+		if _lap.playing:
+			_lap.stop()
+		return
+	if not _lap.playing:
+		_lap.play()
+	_lap.stream_paused = Engine.time_scale == 0.0
+	_lap.volume_db = _f("snd_lap_db", -16.0) + linear_to_db(_lap_k)
+
+
+func _dusk_env() -> Environment:
+	var w3d: World3D = get_world_3d()
+	var env: Environment = w3d.environment if w3d else null
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam and cam.environment:
+		env = cam.environment
+	return env
+
+
+static func _dusk_read(obj: Object, prop: String) -> float:
+	if prop.begins_with("shader:"):
+		var v: Variant = (obj as ShaderMaterial).get_shader_parameter(prop.substr(7))
+		return float(v) if (v is float or v is int) else 1.0
+	return float(obj.get(prop))
+
+
+static func _dusk_put(obj: Object, prop: String, v: float) -> void:
+	if prop.begins_with("shader:"):
+		(obj as ShaderMaterial).set_shader_parameter(prop.substr(7), v)
+	else:
+		obj.set(prop, v)
+
+
+## The value its owner last gave this property: what is there now, unless that is still what we
+## wrote ourselves a frame ago.
+func _dusk_base(obj: Object, prop: String) -> float:
+	var cur: float = _dusk_read(obj, prop)
+	for e: Array in _dusk_set:
+		if e[0] == obj and e[1] == prop:
+			if absf(cur - float(e[3])) <= 0.0002 * maxf(1.0, absf(cur)):
+				return float(e[2])
+			e[2] = cur
+			return cur
+	_dusk_set.append([obj, prop, cur, cur])
+	return cur
+
+
+func _dusk_write(obj: Object, prop: String, scale: float) -> void:
+	var base: float = _dusk_base(obj, prop)
+	var v: float = base * scale
+	_dusk_put(obj, prop, v)
+	for e: Array in _dusk_set:
+		if e[0] == obj and e[1] == prop:
+			e[3] = _dusk_read(obj, prop)
+
+
+## By day the curtains would be lost in a bright sky: for the aurora's part of the film the day
+## goes gently toward dusk (the sky's own day amount, the suns, the ambient light), and comes back
+## exactly. Laid each frame over what the sky's owner wrote; nothing is changed at night.
+func _dusk_step(amount: float) -> void:
+	var env: Environment = _dusk_env()
+	var sky: ShaderMaterial = null
+	if env and env.sky and env.sky.sky_material is ShaderMaterial:
+		sky = env.sky.sky_material
+		if sky.get_shader_parameter("day") == null:
+			sky = null
+	var day: float = clampf(_dusk_base(sky, "shader:day"), 0.0, 1.0) if sky else 0.0
+	if sky == null and is_instance_valid(world) and world.get("daylight") != null:
+		day = clampf(float(world.get("daylight")), 0.0, 1.0)
+	_dusk = clampf(amount, 0.0, 1.0) * day
+	if _dusk <= 0.0005 and _dusk_set.size() <= 1:
+		return
+	if _dusk_lights.is_empty() and is_instance_valid(world):
+		for n: Node in world.find_children("*", "DirectionalLight3D", true, false):
+			_dusk_lights.append(n as DirectionalLight3D)
+	if sky:
+		_dusk_write(sky, "shader:day", 1.0 - _f("dusk_sky", 0.8) * _dusk)
+	if env:
+		_dusk_write(env, "ambient_light_energy", 1.0 - _f("dusk_ambient", 0.4) * _dusk)
+	for l: DirectionalLight3D in _dusk_lights:
+		if is_instance_valid(l):
+			_dusk_write(l, "light_energy", 1.0 - _f("dusk_sun", 0.6) * _dusk)
+
+
+## Everything the dusk touched, back as its owner left it.
+func _dusk_restore() -> void:
+	for e: Array in _dusk_set:
+		if is_instance_valid(e[0]):
+			var cur: float = _dusk_read(e[0], str(e[1]))
+			if absf(cur - float(e[3])) <= 0.0002 * maxf(1.0, absf(cur)):
+				_dusk_put(e[0], str(e[1]), float(e[2]))
+	_dusk_set.clear()
+	_dusk = 0.0
+
+
+func _exit_tree() -> void:
+	_dusk_restore()
+	if _lap and is_instance_valid(_lap):
+		_lap.stop()
+
+
 
 # --- The beat -------------------------------------------------------------------------------------
 
@@ -797,6 +1293,14 @@ func _apply(t: float) -> void:
 		_lamp.light_energy = glow * _f("lamp_energy", 1.6)
 	if _steam:
 		_steam.emitting = open > 0.35
+	if _tip:
+		var running: bool = not done and t > crack_s and front > 0.5 and front < _len - 0.3
+		var tp: Vector3 = _path_at(front)
+		tp.y = _gy_at(front) + 0.1
+		_tip.position = tp
+		_chips.position = tp
+		_tip.emitting = running
+		_chips.emitting = running
 	if _lead_mat:
 		_lead_mat.set_shader_parameter("glow_gain", _f("glow_gain", 0.26))
 	for m: ShaderMaterial in _aurora_mats:
@@ -882,7 +1386,14 @@ func _process(delta: float) -> void:
 			_near_acc = 0.0
 			_restore_step()
 		return
+	if _holding:
+		_hold_t += delta
+		_calm_t = _calm_t + delta if _clear_to_start() else 0.0
+		if _calm_t >= _f("wait_calm_s", 0.8) or _hold_t >= _f("wait_max_s", 18.0):
+			_begin()
+		return
 	if done:
+		_lap_step(delta)
 		_near_acc += delta
 		if _near_acc >= 0.5:  # the sky's curtains belong to this base: they fade with distance
 			_near_acc = 0.0
@@ -893,19 +1404,37 @@ func _process(delta: float) -> void:
 		if visible:
 			_apply(_t)
 		return
+	_lap_step(delta)
 	if _ending:
 		_apply(_t)
+		if not _settled:
+			# The film's last line may still be on the bar: the picture holds, dusk and all,
+			# until the closing fade has gone to black. Then it becomes its rest state, so a
+			# skip leaves the same world.
+			_dusk_step(_ease(_t, _f("dusk_from_s", 9.0), _f("dusk_to_s", 18.0)))
+			if not is_instance_valid(_cine) or not _cine.running:
+				_fade_t += get_process_delta_time()
+				if _fade_t >= 0.38:
+					_settle()
 		return
 	_t += delta
 	_apply(_t)
 	_camera(_t)
-	_cue("groan", maxf(_f("crack_from_s", 0.0) - 0.4, 0.3), func() -> void:
-		Audio.play("groan", 0.5, -15.0)
+	_dusk_step(_ease(_t, _f("dusk_from_s", 9.0), _f("dusk_to_s", 18.0)))
+	var rec: bool = Audio.has_sound("ice_groan")
+	var crack_at: float = _f("crack_from_s", 2.0)
+	_cue("groan", _f("snd_groan_s", 1.6) if rec else maxf(crack_at - 0.4, 0.3), func() -> void:
+		_snd("ice_groan", _f("snd_groan_db", -15.0), "groan", 0.5, -15.0)
 		_soft_rumble())
-	_cue("creak", 5.0, func() -> void: Audio.play("groan", 0.62, -20.0))
-	_cue("steam", _f("open_from_s", 5.0) + 5.0, func() -> void: Audio.play("steam", 0.6, -20.0))
+	_cue("crack", crack_at, func() -> void: _snd("ice_crack", _f("snd_crack_db", -3.0), "", 1.0, 0.0, 0.0))
+	_cue("creak", _f("snd_groan_2_s", 6.0) if rec else 5.0, func() -> void:
+		_snd("ice_groan", _f("snd_groan_2_db", -20.0), "groan", 0.62, -20.0))
+	_cue("lap", _f("snd_lap_s", 12.0), _lap_start)
+	_cue("steam", _f("snd_steam_s", 12.5) if Audio.has_sound("steam_breath") else _f("open_from_s", 5.0) + 5.0, func() -> void:
+		_snd("steam_breath", _f("snd_steam_db", -20.0), "steam", 0.6, -20.0))
 	_cue("line0", _f("line_1_s", 14.0), _say.bind(0))
-	_cue("sparkle", _f("aurora_from_s", 16.0) + 4.0, func() -> void: Audio.play("sparkle", 0.7, -16.0))
+	_cue("shimmer", _f("aurora_from_s", 16.0) + _f("snd_shimmer_after_s", 4.0), func() -> void:
+		_snd("aurora_shimmer", _f("snd_shimmer_db", -16.0), "sparkle", 0.7, -16.0, 0.0))
 	_cue("line1", _f("line_2_s", 23.5), _say.bind(1))
 	_dev_key("rime-finish-skip", "ui_cancel")
 	_dev_key("rime-finish-pause", "ui_accept")
@@ -941,17 +1470,19 @@ func _wrap_up(skipped: bool) -> void:
 	print("[rime-finish] %s at %.1f s" % ["skipped" if skipped else "played", _t])
 	if is_instance_valid(_cine) and _cine.running:
 		_cine.ended.connect(_finish, CONNECT_ONE_SHOT)
-		# Under the fade the picture becomes its rest state, so a skip leaves the same world.
-		get_tree().create_timer(0.4).timeout.connect(_settle)
 		_cine.end()
 	else:
 		_finish()
 
 
 func _settle() -> void:
+	if _settled:
+		return
+	_settled = true
 	_t = _total()
 	_apply(_t)
 	_build_rim()
+	_dusk_restore()  # under the fade: the day is back when the picture is
 
 
 func _finish() -> void:
@@ -961,9 +1492,59 @@ func _finish() -> void:
 	_t = _total()
 	_apply(_t)
 	_build_rim()
+	_dusk_restore()
+	_lap_start()
 	_remember()
 	print("[rime-finish] finished")
 	finished.emit()
+	if DevHooks.has("rime-finish-probe"):
+		_probe()
+
+
+## Dev (--rime-finish-probe, with the real path; =quit ends the run): is the water one stretch,
+## and does the rim hold Lumi with real key presses from both sides and let her walk away?
+func _probe() -> void:
+	var lc: Dictionary = lead_check()
+	print("[rime-finish] probe lead: %s len=%.0f m, ground over water %.2f m, water over lowest ground %.2f m (%d samples)" % [
+		"PASS" if float(lc["over"]) <= 0.0 and float(lc["float"]) <= 0.6 else "FAIL", float(lc["len"]), float(lc["over"]), float(lc["float"]), int(lc["n"])])
+	var lumi: Node3D = _lumi()
+	if not (lumi is Patch):
+		print("[rime-finish] probe rim: no Lumi")
+		return
+	var p: Patch = lumi
+	await get_tree().create_timer(2.5).timeout
+	var s_mid: float = _len * 0.45
+	var c: Vector3 = _path_at(s_mid)
+	var hw: float = _half_width(s_mid)
+	for sgn: float in [1.0, -1.0]:
+		var from_l := Vector3(c.x + sgn * (hw * 1.25 + 6.0), c.y + 0.5, s_mid)
+		p.place_on_sphere(_o + _fb * from_l, _fb * Vector3(-sgn, 0, 0))
+		await get_tree().create_timer(0.6).timeout
+		var modal: bool = is_instance_valid(world) and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
+		var nearest: float = INF
+		var t: float = 0.0
+		while t < 6.0:
+			WalkJourney._keys(p, _fb * Vector3(-sgn, 0, 0))
+			await get_tree().create_timer(0.1).timeout
+			t += 0.1
+			var l: Vector3 = _fb.inverse() * (p.global_position - _o)
+			nearest = minf(nearest, absf(l.x - _path_at(l.z).x) - _half_width(l.z))
+		var l1: Vector3 = _fb.inverse() * (p.global_position - _o)
+		var d1: float = absf(l1.x - _path_at(l1.z).x)
+		var moved_in: float = (hw * 1.25 + 6.0) - d1
+		t = 0.0
+		while t < 3.0:
+			WalkJourney._keys(p, _fb * Vector3(sgn, 0, 0))
+			await get_tree().create_timer(0.1).timeout
+			t += 0.1
+		WalkJourney._release()
+		var l2: Vector3 = _fb.inverse() * (p.global_position - _o)
+		var d2: float = absf(l2.x - _path_at(l2.z).x)
+		var ok: bool = moved_in > 2.0 and nearest > 0.0 and d2 > d1 + 2.0
+		print("[rime-finish] probe rim side %+d: %s walked in %.1f m, stopped %.2f m from the water's edge (never nearer than %.2f m), walked away %.1f m%s" % [
+			int(sgn), "PASS" if ok else "FAIL", moved_in, d1 - _half_width(l1.z), nearest, d2 - d1, " (a screen was open)" if modal else ""])
+	if DevHooks.get_s("rime-finish-probe", "") == "quit":
+		get_tree().quit()
 
 
 ## True until the game has the screen back (tools/intro_capture.gd asks).

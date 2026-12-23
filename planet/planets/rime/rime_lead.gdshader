@@ -1,7 +1,8 @@
 shader_type spatial;
 // [rime-finish] The lead that opens in Rime's ice at 100% clean (planet/planets/rime/rime_finish.gd).
 // A ribbon laid on the ground along the crack. UV = (metres across, metres along), UV2.x = the
-// widest half width of open water at this point (0 on the side cracks, which stay hairlines).
+// widest half width of open water at this point (0 on the side cracks, which stay hairlines),
+// UV2.y = how far this vertex rises from its ground to the water's level once the water opens.
 // front: how far along the crack has run (m). open: 0 hairline .. 1 open water.
 // glow: the warm light from below. Layers from the middle out: dark water, a blue-green ice wall
 // (drawn as depth), a frosted broken lip that fades into the ground.
@@ -69,6 +70,14 @@ vec2 plates(vec2 p) {
 	return vec2(d2 - d1, id);
 }
 
+void vertex() {
+	// The ribbon lies on the ground while it is a hairline; where the water opens, the ice
+	// comes up to the water's one level (UV2.y, at most a hand or two).
+	float behind_v = 1.0 - smoothstep(front - 9.0, front - 1.0, UV.y);
+	float wv = UV2.x * open * mix(behind_v, 1.0, smoothstep(0.85, 1.0, open));
+	VERTEX.y += UV2.y * smoothstep(0.0, 0.5, wv);
+}
+
 void fragment() {
 	float s = UV.y;
 	float wig = (facet(s * 0.55 + 3.0) - 0.5) * 0.7 + (facet(s * 2.3 + 11.0) - 0.5) * 0.16
@@ -84,7 +93,9 @@ void fragment() {
 	float wallw = 0.05 + 0.34 * clamp(ww * 1.4, 0.0, 1.0);
 	float lip_n = vnoise(vec2(a * 1.3 + side, s * 0.8));
 	float lipw = 0.1 + (0.55 + 0.9 * lip_n) * clamp(ww * 2.0, 0.0, 1.0);
-	float hair = 0.022 + 0.02 * facet(s * 4.0);
+	// The hairline: a dark split a hand wide with a thin edge of fresh frost either side.
+	float hair = 0.05 + 0.03 * facet(s * 4.0);
+	float frost_w = 0.05 + 0.035 * facet(s * 7.0 + side);
 	float aa = fwidth(d) * 1.2 + 0.004;
 
 	float k_water = (1.0 - smoothstep(ww - aa, ww + aa, d)) * step(0.02, ww);
@@ -92,6 +103,7 @@ void fragment() {
 	// The frosted lip: rime and blown snow, thick at the break and thinning out unevenly.
 	float k_lip = pow(1.0 - smoothstep(ww + wallw * 0.6, ww + wallw + lipw, d), 1.6);
 	float k_hair = 1.0 - smoothstep(hair, hair + aa * 2.0, d);
+	float k_frost = (1.0 - smoothstep(hair + frost_w, hair + frost_w + aa * 2.0, d)) * (1.0 - k_hair);
 	k_wall *= step(0.02, ww);
 	k_lip *= mix(0.22, 0.7, clamp(ww * 3.0, 0.0, 1.0)) * (0.45 + 0.55 * vnoise(vec2(a * 4.0, s * 4.0))) * (0.7 + 0.3 * vnoise(vec2(a * 17.0, s * 17.0)));
 	// The wall's top edge is broken, not a ruled line.
@@ -114,7 +126,8 @@ void fragment() {
 	float k_plate = smoothstep(0.07, 0.13, pl.x) * step(mix(0.97, 0.6, at_edge), pl.y) * smoothstep(0.55, 0.95, open) * k_water * step(0.5, UV2.x);
 	float plate_edge = 1.0 - smoothstep(0.13, 0.3, pl.x);
 
-	vec3 col = mix(vec3(0.07, 0.15, 0.2), lip_col, 1.0 - k_hair * (1.0 - k_wall));
+	vec3 col = mix(vec3(0.025, 0.065, 0.095), lip_col, 1.0 - k_hair * (1.0 - k_wall));
+	col = mix(col, vec3(0.94, 0.97, 1.0), k_frost * (1.0 - k_wall));
 	col = mix(col, lip_col, k_lip * (1.0 - k_hair));
 	col = mix(col, wall, k_wall);
 	col = mix(col, water_col, k_water);
@@ -127,5 +140,14 @@ void fragment() {
 		+ wall * 0.02 * k_wall * (1.0 - k_water);
 	// The crack starts as nothing: no blunt end where the ribbon begins.
 	reach *= smoothstep(0.6, 2.6, s);
-	ALPHA = reach * max(max(k_water, k_wall), max(k_lip, k_hair * 0.9));
+	if (UV2.x < 0.001) {
+		// A side crack (UV2.y = metres along itself): it leaves the water's edge once the water
+		// beside its root is nearly open, and creeps out from there.
+		float s_root = s - UV2.y;
+		float opened = open * mix(1.0 - smoothstep(front - 9.0, front - 1.0, s_root), 1.0, smoothstep(0.85, 1.0, open));
+		float grown = smoothstep(0.7, 1.0, opened) * 9.0;
+		reach = 1.0 - smoothstep(grown - 0.8, grown, UV2.y);
+		reach *= step(0.001, grown);
+	}
+	ALPHA = reach * max(max(k_water, k_wall), max(k_lip, max(k_hair * 0.95, k_frost * 0.8 * (1.0 - k_wall))));
 }
