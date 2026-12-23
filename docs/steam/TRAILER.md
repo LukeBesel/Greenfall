@@ -15,7 +15,7 @@
 | 28 to 44 | The crews grow until the streets are full of robots. | |
 | 44 to 52 | Before and after, cut on the beat from the same camera: the street, the square, the city from above. | |
 | 52 to 60 | Five planets, a second and a half each: Verdance, Ochre, Tidewell, Rime, Anvil. | The planet's name, small |
-| 60 to 62 | Verdance from space again, the same picture as at 12 seconds. Now it is green. | |
+| 60 to 62 | The landing yard at sunset, everything around it clean. (A view of clean Verdance from space was tried: the far ground does not look green there yet.) | |
 | 62 to 66 | A spotless square. One can. Lumi looks at it. | |
 | 66 to 72 | Logo and slogan. | Greenfall. One small robot. One very big cleanup. |
 

@@ -29,7 +29,7 @@
   {"take": "planet_tidewell", "at": 55, "until": 56.5, "in": 0},
   {"take": "planet_rime", "at": 56.5, "until": 58, "in": 0},
   {"take": "planet_anvil", "at": 58, "until": 60, "in": 0},
-  {"take": "space_green", "at": 60, "until": 62, "in": 0},
+  {"take": "base_dusk", "at": 60, "until": 62, "in": 0},
   {"take": "last_can", "at": 62, "until": 66, "in": 0},
   {"take": "end_plate", "at": 66, "until": 72, "in": 0, "dim": 0.45, "fade_out": 1.0}
  ],
