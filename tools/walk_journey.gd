@@ -509,7 +509,7 @@ static var _held: Dictionary = {}
 static func _stick(direction: Vector2) -> void:
 	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
 		var motion := InputEventJoypadMotion.new()
-		motion.device = 0
+		motion.device = PadOnly.device
 		motion.axis = axis
 		motion.axis_value = direction.x if axis == JOY_AXIS_LEFT_X else direction.y
 		Input.parse_input_event(motion)

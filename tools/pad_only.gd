@@ -54,6 +54,9 @@ static func start(tree: SceneTree) -> void:
 	_tree = tree
 	device = maxi(0, int(DevHooks.get_f("pad-device", 0.0)))
 	WalkOpening._pad = true
+	DevHooks.args["walk-travel-pad"] = "1"  # the walk to Garden Row (tools/walk_journey.gd) by stick and L3
+	if DevHooks.has("hurry"):
+		DevHooks.args["walk-journey-boost"] = "1"
 	_re = RegEx.new()
 	# "Wheel" is also on finds and at the fairground: the mouse's own only with its verb or side.
 	_re.compile(WalkPad.KEY_WORDS.replace("|Wheel|wheel)", ")") + "|[Ww]heel (?:up|down)|[Ss]croll")
@@ -103,6 +106,7 @@ static func _read_text(t: String, where: String) -> void:
 		return
 	for nm: String in WalkPad._song_names():
 		t = t.replace(nm, "")
+	t = t.replace("Click and hold [", "Hold [")  # a stick's own button (systems/glim/glim_guide.gd)
 	var m: RegExMatch = _re.search(t)
 	if m == null:
 		m = _re_verb.search(t)

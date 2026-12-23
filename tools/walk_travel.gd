@@ -2198,7 +2198,9 @@ static func _event(action: String) -> InputEvent:
 	var pad: bool = DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
-			return ev.duplicate()
+			var e: InputEvent = ev.duplicate()
+			e.device = PadOnly.device
+			return e
 		if not pad and (ev is InputEventMouseButton or ev is InputEventKey):
 			return ev.duplicate()
 	return null
@@ -2218,6 +2220,8 @@ static func _send(action: String, down: bool) -> void:
 	elif ev is InputEventJoypadMotion:
 		var jm: InputEventJoypadMotion = ev
 		jm.axis_value = (1.0 if jm.axis_value >= 0.0 else -1.0) if down else 0.0
+	if PadOnly.on and down:
+		PadOnly.count(_event(action))
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
 
