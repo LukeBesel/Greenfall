@@ -2168,6 +2168,30 @@ msgstr ""
 "\n"
 "Tomas"
 
+#: planet/planets/rime/tales/tracks.gd:180
+msgid "look at the soles"
+msgstr "regarder les semelles"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "look again"
+msgstr "regarder encore"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "she left this way"
+msgstr "elle est partie par ici"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "read her note"
+msgstr "lire son mot"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "look inside"
+msgstr "regarder à l'intérieur"
+
+#: planet/planets/rime/tales/tracks.gd:556
+msgid "A NOTE IN THE FIDDLE CASE"
+msgstr "UN MOT DANS L'ÉTUI DU VIOLON"
+
 #: planet/planets/tidewell/crane_play.gd:213
 msgid "pick up the lens"
 msgstr "prendre la lentille"
@@ -23581,6 +23605,18 @@ msgstr "J'ai retrouvé l'ordre d'extraire la chaleur. Il venait du siège sur An
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
 msgstr "Écoute, Lumi. De l'eau qui bouge sous la glace. Pas encore un lac, mais ça vient."
 
+#: data/story_arc.json:planets.rime.tracks
+msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
+msgstr "Elle l'a mis au froid et au sec, pour que le bois se conserve. Il s'est conservé."
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "Look at the snow outside. Two lines go back to the pads. Nailed boots, right beside hers."
+msgstr "Regarde la neige dehors. Deux pistes retournent aux aires de lancement. Des bottes cloutées, juste à côté des siennes."
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "So Marit came to fetch her. Good. I have wondered about that for a very long time."
+msgstr "Marit est donc venue la chercher. Bien. Je me le demandais depuis très longtemps."
+
 #: data/story_arc.json:planets.rime.hall
 msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
 msgstr "Une fois par an, ils s'asseyaient ici et personne ne parlait du travail. Aucune note n'en parle."
@@ -28882,6 +28918,18 @@ msgstr "La fusée aura besoin de glace, Lumi. Beaucoup, et taillée sur mesure."
 msgid "Derrick Nine and Lantern Lake are awake."
 msgstr "Derrick Neuf et le Lac des Lanternes sont réveillés."
 
+#: data/planets/rime/chapters.json:chapters[rime_tracks].title
+msgid "The last tracks"
+msgstr "Les dernières traces"
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].line
+msgid "One of them walked the wrong way, Lumi. I want to know why."
+msgstr "Quelqu'un est parti dans le mauvais sens, Lumi. Je veux savoir pourquoi."
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].done
+msgid "Inger's fiddle is safe in the cold, and she did not go home alone."
+msgstr "Le violon d'Inger est à l'abri dans le froid, et elle n'est pas rentrée seule."
+
 #: data/planets/rime/chapters.json:chapters[rime_follow].title
 msgid "Follow the pipes"
 msgstr "Suis les conduites"
@@ -29381,6 +29429,166 @@ msgstr "À l'établi, ajoute le bureau de recherche dans l'onglet Améliorations
 #: data/planets/rime/route.json:objectives[rime_research3].lines
 msgid "The rig crew wrote down everything the cold broke. That's a long list, and a useful one."
 msgstr "L'équipe du derrick notait tout ce que le froid cassait. La liste est longue, et bien utile."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].text
+msgid "Look at the boots by the lake hut"
+msgstr "Regarde les bottes près du lac"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].short
+msgid "Look at the boots"
+msgstr "Regarde les bottes"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].desc
+msgid "Three pairs, soles up, with names in them. Press {interact} at each."
+msgstr "Trois paires, semelles en l'air, avec des noms. Appuie sur {interact} à chacune."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].hint
+msgid "The boots stand on a rack beside the hut at Lantern Lake. Find Inger's."
+msgstr "Les bottes sont sur un support près de la cabane du Lac des Lanternes. Trouve celles d'Inger."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].lines
+msgid "On the last day they all walked to the pads. One line of tracks goes the other way."
+msgstr "Le dernier jour, tous ont marché vers les aires de lancement. Une piste va dans l'autre sens."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].text
+msgid "Find where Inger's tracks go"
+msgstr "Trouve où est allée Inger"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].short
+msgid "Find Inger's tracks"
+msgstr "Trouve la piste d'Inger"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].desc
+msgid "Follow her line and press {interact} at the flag where it leaves."
+msgstr "Suis sa piste et appuie sur {interact} au drapeau par où elle sort."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].hint
+msgid "Square bars across the sole, like a ladder. The same as her boots."
+msgstr "Des barres droites en travers de la semelle, comme une échelle. Comme ses bottes."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].lines
+msgid "The snow they trod on turned to ice. The wind took the rest, so the tracks stand up."
+msgstr "La neige sous leurs pas est devenue glace. Le vent a pris le reste, alors les traces dépassent."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].text
+msgid "Follow her under the loose snow"
+msgstr "Suis-la sous la neige légère"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].short
+msgid "Under the loose snow"
+msgstr "Sous la neige légère"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].desc
+msgid "Go over the loose snow and it blows aside. Her line runs below."
+msgstr "Passe sur la neige légère, elle s'écarte. Sa piste est dessous."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].hint
+msgid "Start where her line comes in. Clear the snow along it, a little at a time."
+msgstr "Commence là où sa piste arrive. Dégage la neige peu à peu."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].lines
+msgid "It has snowed on this one. Go gently, Lumi. She has waited a long while already."
+msgstr "Il a neigé sur celle-ci. Doucement, Lumi. Elle attend depuis longtemps déjà."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].text
+msgid "Pick her out of the crowd"
+msgstr "Repère-la dans la foule"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].short
+msgid "Her line in a crowd"
+msgstr "Sa piste dans la foule"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].desc
+msgid "Three of them wore the same soles. Compare the size and the steps."
+msgstr "Trois d'entre eux avaient les mêmes semelles. Compare la taille et les pas."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].hint
+msgid "Look at her prints where the marker is, then find the same size and step."
+msgstr "Regarde ses empreintes près du repère, puis cherche la même taille et le même pas."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].lines
+msgid "Half the winder house had those boots. They did not all have her legs."
+msgstr "La moitié de la salle du treuil avait ces bottes. Ils n'avaient pas tous ses jambes."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].text
+msgid "Follow the line with the load"
+msgstr "Suis la piste chargée"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].short
+msgid "The line with the load"
+msgstr "La piste chargée"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].desc
+msgid "A load presses the snow hard. Those prints stand higher and closer."
+msgstr "Une charge tasse la neige. Ces empreintes sont plus hautes et plus serrées."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].hint
+msgid "She picked up a box in the middle. Look at the lines that go out from there."
+msgstr "Elle a pris une caisse au milieu. Regarde les pistes qui partent de là."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].lines
+msgid "There is the mark of a box here. With it in her arms, she began to drag one foot."
+msgstr "Il y a la marque d'une caisse ici. Avec elle dans les bras, elle s'est mise à traîner un pied."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].text
+msgid "Find where she left the sledge"
+msgstr "Trouve où elle a quitté la luge"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].short
+msgid "Off the sledge again"
+msgstr "Descente de luge"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].desc
+msgid "Her prints end between two runners. Find where they begin again."
+msgstr "Ses empreintes s'arrêtent entre deux patins. Trouve où elles reprennent."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].hint
+msgid "One foot pushed beside the runners. Where that ends, look for her prints."
+msgstr "Un pied poussait à côté des patins. Là où ça s'arrête, cherche ses empreintes."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].lines
+msgid "Now there are runners, and one foot pushing. I hope she enjoyed that part."
+msgstr "Maintenant, il y a des patins, et un pied qui pousse. J'espère que ce bout-là lui a plu."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].text
+msgid "Find her way out of the storm"
+msgstr "Trouve comment elle a quitté la tempête"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].short
+msgid "Out of the storm"
+msgstr "Hors de la tempête"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].desc
+msgid "Where two lines cross, the print on top is the newer one."
+msgstr "Là où deux pistes se croisent, l'empreinte du dessus est la plus récente."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].hint
+msgid "With the box she drags her left toe. The drag lies behind her foot, not before it."
+msgstr "Avec la caisse, elle traîne la pointe du pied gauche. La trace est derrière le pied, pas devant."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].lines
+msgid "The wind turned her round. She left this snow twice. Only the last time counts."
+msgstr "Le vent l'a fait tourner en rond. Elle a quitté cette neige deux fois. Seule la dernière compte."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].text
+msgid "Look into the snow shelter"
+msgstr "Regarde dans l'abri de neige"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].short
+msgid "The snow shelter"
+msgstr "L'abri de neige"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].desc
+msgid "It stands at the end of her line."
+msgstr "Il se trouve au bout de sa piste."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].hint
+msgid "Press {interact} at the door of the shelter."
+msgstr "Appuie sur {interact} à l'entrée de l'abri."
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].lines
+msgid "There is something ahead, low and round. Somebody built that with care."
+msgstr "Il y a quelque chose devant, bas et rond. Quelqu'un a construit ça avec soin."
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
 msgid "Recycle 12 bales"
@@ -31801,6 +32009,100 @@ msgstr ""
 "\n"
 "Et de la place pour quelqu'un d'autre :\n"
 "______________________"
+
+#: planet/planets/rime/tales/tracks.json:boots[0].line
+msgid "MARIT, it says inside. Nails all over the sole. She did not like to slip."
+msgstr "MARIT, c'est écrit dedans. Des clous sur toute la semelle. Elle n'aimait pas glisser."
+
+#: planet/planets/rime/tales/tracks.json:boots[1].line
+msgid "INGER, second pair. Square bars across the sole, like a ladder. Look for those."
+msgstr "INGER, deuxième paire. Des barres droites sur la semelle, comme une échelle. Cherche celles-là."
+
+#: planet/planets/rime/tales/tracks.json:boots[2].line
+msgid "OLE. Worn smooth, with a half moon at the heel. And he walked with a stick."
+msgstr "OLE. Usées, lisses, avec une demi-lune au talon. Et il marchait avec un bâton."
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[1].line
+msgid "Nails all over. That is Marit, on her way to the pads like everyone else."
+msgstr "Des clous partout. C'est Marit, en route vers les aires de lancement comme tout le monde."
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[2].line
+msgid "A half moon at the heel, and a stick beside it. That is Ole, not her."
+msgstr "Une demi-lune au talon, et un bâton à côté. C'est Ole, pas elle."
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[1].line
+msgid "Nailed soles. Somebody lost a mitten here and did not turn back for it."
+msgstr "Semelles cloutées. Quelqu'un a perdu une moufle ici et n'est pas revenu la chercher."
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[2].line
+msgid "Smooth soles and the lid of a thermos. Not her sole, so not her tea."
+msgstr "Semelles lisses et un couvercle de thermos. Pas sa semelle, donc pas son thé."
+
+#: planet/planets/rime/tales/tracks.json:fields[1].found.line
+msgid "She stood still here, both feet together. I think she looked back at the lake."
+msgstr "Elle s'est arrêtée ici, les deux pieds joints. Je crois qu'elle a regardé le lac derrière elle."
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[1].line
+msgid "Her boots, but look at the steps. Somebody with much longer legs wore these."
+msgstr "Ses bottes, mais regarde les pas. Quelqu'un aux jambes bien plus longues portait celles-ci."
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[2].line
+msgid "Small feet, small steps, and a wall of snow. I think they were winning."
+msgstr "Petits pieds, petits pas, et un mur de neige. Je crois qu'ils étaient en train de gagner."
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[3].line
+msgid "Nails and a stick, side by side. Marit walked Ole to the pads. That is like her."
+msgstr "Des clous et un bâton, côte à côte. Marit a accompagné Ole aux aires de lancement. C'est bien elle."
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[1].line
+msgid "Low prints, long steps, out and back. She only looked, with empty hands."
+msgstr "Empreintes basses, grands pas, aller et retour. Elle est juste allée voir, les mains vides."
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[2].line
+msgid "A load, yes. But those are nails. Marit carried something of her own."
+msgstr "Une charge, oui. Mais ce sont des clous. Marit portait quelque chose à elle."
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[1].line
+msgid "Nailed boots between the runners. Marit pulled the sledge home from here. Later on."
+msgstr "Des bottes cloutées entre les patins. Marit a ramené la luge d'ici. Plus tard."
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[2].line
+msgid "Paws between the runners. A dog pulled this one, and nobody pushed. Good dog."
+msgstr "Des pattes entre les patins. Un chien tirait celle-ci, et personne ne poussait. Bon chien."
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[1].line
+msgid "She went out here first. Where the lines cross, this one lies underneath."
+msgstr "Elle est d'abord sortie par ici. Là où les pistes se croisent, celle-ci est dessous."
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[2].line
+msgid "See the drag behind her left foot. It points out, so she was coming in here."
+msgstr "Regarde la trace derrière son pied gauche. Elle pointe vers l'extérieur, donc elle arrivait par ici."
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.title
+msgid "To whoever finds this"
+msgstr "À qui trouvera ceci"
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.body
+msgid ""
+"One bag each, they said. A fiddle is not a bag.\n"
+"\n"
+"It does not like warm ships. Here it is cold and dry, and it will keep. Three strings are enough.\n"
+"\n"
+"If you play, please play it. If you do not, close the lid.\n"
+"\n"
+"Marit is standing outside. She says the shuttle will not wait, and that she will. So I am going.\n"
+"\n"
+"Inger"
+msgstr ""
+"Un sac par personne, ont-ils dit. Un violon n'est pas un sac.\n"
+"\n"
+"Il n'aime pas les vaisseaux chauds. Ici, il fait froid et sec, il se conservera. Trois cordes suffisent.\n"
+"\n"
+"Si tu joues, joues-en, s'il te plaît. Sinon, referme le couvercle.\n"
+"\n"
+"Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
+"\n"
+"Inger"
 
 #~ msgid "One old work order done. Thank you."
 #~ msgstr "Un vieil ordre de travail de réglé. Merci."

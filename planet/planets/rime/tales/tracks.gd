@@ -173,7 +173,7 @@ func _dress(ice_: Ice, id: String) -> void:
 		_put(y, Props.hut(), HUT, PI)
 		var rack: Node3D = _put(y, Props.boot_rack(), RACK, PI)
 		for k: int in (Plan.data()["boots"] as Array).size():
-			var pair: Node3D = Props.boots(str(Plan.data()["walkers"][Plan.data()["boots"][k]["who"]]["sole"]))
+			var pair: Node3D = Props.boots(str(Plan.data()["walkers"][Plan.data()["boots"][k]["who"]]["sole"]), false)
 			rack.add_child(pair)
 			pair.transform = Props.rack_slots()[k]
 			Props.set_tag(rack, k, str(Plan.data()["boots"][k]["who"]).to_upper())

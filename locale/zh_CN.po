@@ -2168,6 +2168,30 @@ msgstr ""
 "\n"
 "托马斯"
 
+#: planet/planets/rime/tales/tracks.gd:180
+msgid "look at the soles"
+msgstr "看鞋底"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "look again"
+msgstr "再看一遍"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "she left this way"
+msgstr "她是从这里走的"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "read her note"
+msgstr "读她的便条"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "look inside"
+msgstr "看看里面"
+
+#: planet/planets/rime/tales/tracks.gd:556
+msgid "A NOTE IN THE FIDDLE CASE"
+msgstr "琴盒里的便条"
+
 #: planet/planets/tidewell/crane_play.gd:213
 msgid "pick up the lens"
 msgstr "捡起透镜"
@@ -23550,6 +23574,18 @@ msgstr "我找到了抽取热量的命令，来自 Anvil 的总部。"
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
 msgstr "听，Lumi。冰层下有水在流动。还算不上湖，但快了。"
 
+#: data/story_arc.json:planets.rime.tracks
+msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
+msgstr "她把琴放在又冷又干的地方，好让木头不坏。它真的没坏。"
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "Look at the snow outside. Two lines go back to the pads. Nailed boots, right beside hers."
+msgstr "看看外面的雪。有两行脚印回到了起落台。钉靴的脚印，就在她的旁边。"
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "So Marit came to fetch her. Good. I have wondered about that for a very long time."
+msgstr "原来是玛丽特来接她了。那就好。这件事我惦记了很久很久。"
+
 #: data/story_arc.json:planets.rime.hall
 msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
 msgstr "每年有一次，他们坐在这里，谁也不谈工作。这件事，没有任何通告提到过。"
@@ -28851,6 +28887,18 @@ msgstr "火箭会需要冰，Lumi。要很多，还得切成合适的大小。"
 msgid "Derrick Nine and Lantern Lake are awake."
 msgstr "九号钻塔和灯笼湖都醒来了。"
 
+#: data/planets/rime/chapters.json:chapters[rime_tracks].title
+msgid "The last tracks"
+msgstr "最后的脚印"
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].line
+msgid "One of them walked the wrong way, Lumi. I want to know why."
+msgstr "他们当中有个人走反了方向，Lumi。我想知道为什么。"
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].done
+msgid "Inger's fiddle is safe in the cold, and she did not go home alone."
+msgstr "英厄的小提琴在寒冷中安然无恙，她也不是一个人回家的。"
+
 #: data/planets/rime/chapters.json:chapters[rime_follow].title
 msgid "Follow the pipes"
 msgstr "沿着管道走"
@@ -29350,6 +29398,166 @@ msgstr "在工作台的“升级”页签里加装研究桌。"
 #: data/planets/rime/route.json:objectives[rime_research3].lines
 msgid "The rig crew wrote down everything the cold broke. That's a long list, and a useful one."
 msgstr "钻塔的工人记下了所有被冻坏的东西。单子很长，也很有用。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].text
+msgid "Look at the boots by the lake hut"
+msgstr "看看湖边小屋旁的靴子"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].short
+msgid "Look at the boots"
+msgstr "看看靴子"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].desc
+msgid "Three pairs, soles up, with names in them. Press {interact} at each."
+msgstr "三双靴子，鞋底朝上，里面写着名字。在每双旁按 {interact}。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].hint
+msgid "The boots stand on a rack beside the hut at Lantern Lake. Find Inger's."
+msgstr "靴子放在灯笼湖小屋旁的架子上。找出英厄的那双。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].lines
+msgid "On the last day they all walked to the pads. One line of tracks goes the other way."
+msgstr "最后那天，大家都朝起落台走去。只有一行脚印走向另一边。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].text
+msgid "Find where Inger's tracks go"
+msgstr "找出英厄的脚印通向哪里"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].short
+msgid "Find Inger's tracks"
+msgstr "找英厄的脚印"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].desc
+msgid "Follow her line and press {interact} at the flag where it leaves."
+msgstr "沿着她的脚印走，在脚印离开处的旗子旁按 {interact}。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].hint
+msgid "Square bars across the sole, like a ladder. The same as her boots."
+msgstr "鞋底有一道道方形横条，像梯子。和她的靴子一样。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].lines
+msgid "The snow they trod on turned to ice. The wind took the rest, so the tracks stand up."
+msgstr "他们踩过的雪结成了冰。其余的被风吹走了，所以脚印是凸起来的。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].text
+msgid "Follow her under the loose snow"
+msgstr "在松雪下追踪她"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].short
+msgid "Under the loose snow"
+msgstr "松雪之下"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].desc
+msgid "Go over the loose snow and it blows aside. Her line runs below."
+msgstr "从松雪上经过，雪就会被吹开。她的脚印就在下面。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].hint
+msgid "Start where her line comes in. Clear the snow along it, a little at a time."
+msgstr "从她的脚印进来的地方开始，沿着它一点一点把雪吹开。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].lines
+msgid "It has snowed on this one. Go gently, Lumi. She has waited a long while already."
+msgstr "这里落过雪了。轻一点，Lumi。她已经等了很久。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].text
+msgid "Pick her out of the crowd"
+msgstr "从人群中认出她"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].short
+msgid "Her line in a crowd"
+msgstr "人群中的脚印"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].desc
+msgid "Three of them wore the same soles. Compare the size and the steps."
+msgstr "有三个人的鞋底一样。比一比大小和步子。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].hint
+msgid "Look at her prints where the marker is, then find the same size and step."
+msgstr "先看标记处她的脚印，再找大小和步子都一样的。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].lines
+msgid "Half the winder house had those boots. They did not all have her legs."
+msgstr "绞车房有一半人穿这种靴子。可不是人人都有她那样的腿。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].text
+msgid "Follow the line with the load"
+msgstr "跟着负重的脚印走"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].short
+msgid "The line with the load"
+msgstr "负重的脚印"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].desc
+msgid "A load presses the snow hard. Those prints stand higher and closer."
+msgstr "负重会把雪压实。那样的脚印更高，也更密。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].hint
+msgid "She picked up a box in the middle. Look at the lines that go out from there."
+msgstr "她在中间抱起了一个箱子。看看从那里出去的脚印。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].lines
+msgid "There is the mark of a box here. With it in her arms, she began to drag one foot."
+msgstr "这里有箱子的印子。抱起它以后，她开始拖着一只脚走。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].text
+msgid "Find where she left the sledge"
+msgstr "找到她下雪橇的地方"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].short
+msgid "Off the sledge again"
+msgstr "下了雪橇"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].desc
+msgid "Her prints end between two runners. Find where they begin again."
+msgstr "她的脚印在两道滑板印之间断了。找到重新开始的地方。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].hint
+msgid "One foot pushed beside the runners. Where that ends, look for her prints."
+msgstr "滑板印旁有一只脚在蹬。蹬到哪里为止，就在哪里找她的脚印。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].lines
+msgid "Now there are runners, and one foot pushing. I hope she enjoyed that part."
+msgstr "现在有了滑板印，还有一只脚在蹬。希望这一段她玩得开心。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].text
+msgid "Find her way out of the storm"
+msgstr "找出她走出风暴的路"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].short
+msgid "Out of the storm"
+msgstr "走出风暴"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].desc
+msgid "Where two lines cross, the print on top is the newer one."
+msgstr "两行脚印交叉的地方，压在上面的更新。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].hint
+msgid "With the box she drags her left toe. The drag lies behind her foot, not before it."
+msgstr "抱着箱子时她会拖着左脚尖。拖痕在脚的后面，不在前面。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].lines
+msgid "The wind turned her round. She left this snow twice. Only the last time counts."
+msgstr "风让她兜了一圈。这片雪地她离开过两次。只有最后一次才算。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].text
+msgid "Look into the snow shelter"
+msgstr "看看雪屋里面"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].short
+msgid "The snow shelter"
+msgstr "雪屋"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].desc
+msgid "It stands at the end of her line."
+msgstr "它就在她脚印的尽头。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].hint
+msgid "Press {interact} at the door of the shelter."
+msgstr "在雪屋门口按 {interact}。"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].lines
+msgid "There is something ahead, low and round. Somebody built that with care."
+msgstr "前面有个东西，又矮又圆。是有人用心搭起来的。"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
 msgid "Recycle 12 bales"
@@ -31770,6 +31978,100 @@ msgstr ""
 "\n"
 "还能再写一位：\n"
 "______________________"
+
+#: planet/planets/rime/tales/tracks.json:boots[0].line
+msgid "MARIT, it says inside. Nails all over the sole. She did not like to slip."
+msgstr "里面写着“玛丽特”。鞋底满是钉子。她不喜欢滑倒。"
+
+#: planet/planets/rime/tales/tracks.json:boots[1].line
+msgid "INGER, second pair. Square bars across the sole, like a ladder. Look for those."
+msgstr "“英厄，第二双”。鞋底是方形横条，像梯子。就找这种。"
+
+#: planet/planets/rime/tales/tracks.json:boots[2].line
+msgid "OLE. Worn smooth, with a half moon at the heel. And he walked with a stick."
+msgstr "“奥勒”。磨得很光滑，鞋跟有个半月形。而且他拄着手杖走路。"
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[1].line
+msgid "Nails all over. That is Marit, on her way to the pads like everyone else."
+msgstr "满是钉子。这是玛丽特，和大家一样往起落台走。"
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[2].line
+msgid "A half moon at the heel, and a stick beside it. That is Ole, not her."
+msgstr "鞋跟有半月，旁边还有手杖印。这是奥勒，不是她。"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[1].line
+msgid "Nailed soles. Somebody lost a mitten here and did not turn back for it."
+msgstr "钉子鞋底。有人在这里掉了一只手套，没有回头来捡。"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[2].line
+msgid "Smooth soles and the lid of a thermos. Not her sole, so not her tea."
+msgstr "光滑的鞋底，还有一个保温瓶盖。不是她的鞋底，那也不是她的茶。"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].found.line
+msgid "She stood still here, both feet together. I think she looked back at the lake."
+msgstr "她在这里停下了，双脚并拢。我想她是回头看了看湖。"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[1].line
+msgid "Her boots, but look at the steps. Somebody with much longer legs wore these."
+msgstr "靴子一样，可是看看步子。穿这双的人腿要长得多。"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[2].line
+msgid "Small feet, small steps, and a wall of snow. I think they were winning."
+msgstr "小小的脚，小小的步子，还有一堵雪墙。我猜他们快赢了。"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[3].line
+msgid "Nails and a stick, side by side. Marit walked Ole to the pads. That is like her."
+msgstr "钉印和手杖印并排着。玛丽特陪奥勒走到了起落台。这很像她。"
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[1].line
+msgid "Low prints, long steps, out and back. She only looked, with empty hands."
+msgstr "脚印低，步子大，去了又回。她只是空着手去看了看。"
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[2].line
+msgid "A load, yes. But those are nails. Marit carried something of her own."
+msgstr "是负着重。可这是钉印。玛丽特搬的是她自己的东西。"
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[1].line
+msgid "Nailed boots between the runners. Marit pulled the sledge home from here. Later on."
+msgstr "滑板印之间是钉靴。玛丽特从这里把雪橇拉了回去。那是后来的事。"
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[2].line
+msgid "Paws between the runners. A dog pulled this one, and nobody pushed. Good dog."
+msgstr "滑板印之间是爪印。这架是狗拉的，没人推。好狗。"
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[1].line
+msgid "She went out here first. Where the lines cross, this one lies underneath."
+msgstr "她第一次是从这里出去的。在交叉的地方，这一行压在下面。"
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[2].line
+msgid "See the drag behind her left foot. It points out, so she was coming in here."
+msgstr "看她左脚后面的拖痕。它朝着外面，所以她是从这里进来的。"
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.title
+msgid "To whoever finds this"
+msgstr "致发现它的人"
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.body
+msgid ""
+"One bag each, they said. A fiddle is not a bag.\n"
+"\n"
+"It does not like warm ships. Here it is cold and dry, and it will keep. Three strings are enough.\n"
+"\n"
+"If you play, please play it. If you do not, close the lid.\n"
+"\n"
+"Marit is standing outside. She says the shuttle will not wait, and that she will. So I am going.\n"
+"\n"
+"Inger"
+msgstr ""
+"他们说，每人只能带一个包。小提琴不是包。\n"
+"\n"
+"它不喜欢暖和的飞船。这里又冷又干，它能保存下来。三根弦就够了。\n"
+"\n"
+"如果你会拉琴，请拉一拉它。如果不会，就把盖子合上。\n"
+"\n"
+"玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
+"\n"
+"英厄"
 
 #~ msgid "One old work order done. Thank you."
 #~ msgstr "一张旧工作单完成了。谢谢你。"
