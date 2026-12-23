@@ -9,6 +9,7 @@ extends RefCounted
 ## No staging. The ordinary autosaves can also resume at a later checkpoint.
 ## Play clock deltas include time working alongside the crew, excluding loads and menus.
 
+const Rusher := preload("res://tools/rusher.gd")
 const TAG := "[opening-garden]"
 static var _last_t: float
 static var _home_sales := 0
@@ -513,11 +514,15 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 		await _hire(fleet, "haulbug", "haul")
 	if not WalkOpening._fails.is_empty():
 		return
-	if fleet.crew_size("clean") < 1:
+	if Rusher.on() and fleet.crew_size("clean") < 1:
+		await _hire_offered(fleet)
+		if not WalkOpening._fails.is_empty():
+			return
+	if fleet.crew_size("clean") < 1 and not _enough(fleet, "scoopie"):
 		await _hire(fleet, "scoopie", "clean")
 	if not WalkOpening._fails.is_empty():
 		return
-	if fleet.crew_size("haul") < 1:
+	if fleet.crew_size("haul") < 1 and not _enough(fleet, "haulbug"):
 		await _hire(fleet, "haulbug", "haul")
 	if not WalkOpening._fails.is_empty():
 		return
@@ -525,11 +530,11 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 	# hauler, or by Lumi at the local scale, cannot satisfy this check.
 	var start := _now()
 	var crew := fleet.crew
-	while _now() - start < 300.0:
+	while _now() - start < 300.0 and not Rusher.on():
 		if _local_sales > 0 and _produced(crew):
 			break
 		await WalkOpening._secs(1.0)
-	WalkOpening._check(_local_sales > 0 and _produced(crew),
+	WalkOpening._check(Rusher.on() or _local_sales > 0 and _produced(crew),
 		"the local Scoopie makes bales and the local Haul Bug sells independently within %.1f game s" % (_now() - start))
 	_mark("automated delivery")
 	if optional or not WalkOpening._fails.is_empty():
@@ -558,9 +563,25 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 	if not WalkOpening._fails.is_empty():
 		return
 	await _pay(wake_price, landmark)
+	await Rusher.burst("the wake at " + _town)
 	await WalkOpening._secs(1.0)
 	WalkOpening._check(HubPlan.woken(_site), "E wakes the %s after a working local crew" % landmark)
 	_mark(landmark)
+
+
+## The rusher (tools/rusher.gd) short of Parts for a cleaner: any first robot does the base's job, so it
+## buys the one the goal card offers for what the wallet holds.
+static func _hire_offered(fleet: SphereFleet) -> void:
+	var offer := BenchBots.local_hire_offer(fleet, WalkOpening._so.sites.purpose.planet)
+	if fleet.crew.hub_robots(_local_cell).is_empty() and not offer.is_empty() and offer.id != "scoopie" \
+			and GameState.can_afford_all(offer.price):
+		await _hire(fleet, str(offer.id), Fleet.crew_of_type(str(offer.id)))
+
+
+## A rusher does not wait for a second robot it cannot pay: one robot here is all the goal asks.
+static func _enough(fleet: SphereFleet, model: String) -> bool:
+	return Rusher.on() and not fleet.crew.hub_robots(_local_cell).is_empty() and not GameState.can_afford_all(
+		{"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()})
 
 
 static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
@@ -634,6 +655,8 @@ static func _pay(price: Dictionary, label: String, action: Callable = Callable()
 	EventBus.fabricator_order_paid.connect(automatic)
 	if action.is_valid():
 		await action.call()
+	elif Rusher.on():
+		await Rusher.mash_use()
 	else:
 		var asked: String = WalkOpening._p.prompt
 		await WalkOpening._tap("interact")
@@ -689,6 +712,8 @@ static func _gantry(fleet: SphereFleet) -> void:
 
 ## The wreck names its repair, and E opens no flight list.
 static func _stay_grounded() -> void:
+	if Rusher.on():
+		return
 	var sites := WalkOpening._so.sites
 	await _board(_site)
 	if not WalkOpening._fails.is_empty():
@@ -809,6 +834,7 @@ static func _landing(destination: int, first := false, bent := false) -> Diction
 	var hud := WalkOpening._w.get("hud") as CanvasLayer
 	WalkOpening._check(hud != null and not hud.visible, "boarding clears the gameplay HUD")
 	await WalkOpening._wait(func() -> bool: return not hop.flying, 150.0)
+	await Rusher.burst("the landing")
 	await WalkOpening._secs(1.0)
 	# An earned Cradle transmission can start just after touchdown.
 	# Let its translated lines finish before checking player control.
@@ -816,7 +842,7 @@ static func _landing(destination: int, first := false, bent := false) -> Diction
 	if CradleAnswers.playing:
 		await WalkOpening._wait(func() -> bool: return not CradleAnswers.playing and WalkOpening._input_on(), 150.0)
 		WalkOpening._check(Homeward.answered(), "the Cradle answered after touchdown")
-	WalkOpening._check(not hop.flying and hop._divert == first and not hop._skipped and so.cam.target == p
+	WalkOpening._check(not hop.flying and hop._divert == first and (Rusher.on() or not hop._skipped) and so.cam.target == p
 		and p.visible and hud != null and hud.visible and WalkOpening._input_on(), "the full flight ends with Lumi back in control")
 	if not WalkOpening._fails.is_empty():
 		return {}

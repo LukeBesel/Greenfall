@@ -60,6 +60,20 @@ func test_controller_a_on_the_focused_fly_flies() -> void:
 	assert_eq(_picked, [9], "d-pad down, A: flies to the second row's base (list open after: %s)" % _p.is_open)
 
 
+## [rush] The A that opened the list and the taps right after it do not take off; a rested A does.
+func test_a_hammered_controller_a_does_not_fly() -> void:
+	Input.action_press("interact")
+	_p.open()
+	Input.action_release("interact")
+	for i: int in 4:
+		await _tap("ui_accept", true)
+	assert_eq(_picked, [] as Array[int], "hammering A at the rocket picks nothing")
+	assert_true(_p.is_open)
+	await get_tree().create_timer(TapGuard.REST_MS / 1000.0 + 0.1, true, false, true).timeout
+	await _tap("ui_accept", true)
+	assert_eq(_picked, [0], "a new press of A flies")
+
+
 func test_keyboard_enter_on_the_focused_fly_flies() -> void:
 	await _open()
 	await _tap("ui_accept", false)
