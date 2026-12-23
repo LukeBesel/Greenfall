@@ -245,8 +245,7 @@ func _quiet() -> bool:
 		return false
 	# The map (M) and the rocket's list don't pause: a beat's film under them lost the controls'
 	# hand-back both ways (tests/test_core_beat_overlay.gd).
-	var orb: Variant = world.get("orbit")
-	if orb is SliceOrbit and (orb as SliceOrbit).overlay_open():
+	if StoryScene.screen_up(world):
 		return false
 	if bool(world.get("launching")):
 		return false
