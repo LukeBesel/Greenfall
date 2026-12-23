@@ -70,13 +70,28 @@ func load_data() -> void:
 			d["id"] = uid
 			d["tab"] = "bots"
 			d["robot"] = r["id"]
-			d["name"] = "%s: %s" % [tr(str(r["name"])), tr(str(u["name"]))]
-			d["desc"] = tr("Every %s you have.") % tr(str(r["name"]))
+			_name_fleet_upgrade(d, r, u)
 			d["stat"] = "%s.%s" % [r["id"], u["stat"]]
 			d["icon"] = "speed"
 			upgrade_defs[uid] = d
 			upgrade_order.append(uid)
 	_index_upgrades()
+
+
+## "Haul Bug: Speed" is put together here, so no language file knows it: made again when the language changes.
+func _name_fleet_upgrade(d: Dictionary, robot: Dictionary, upgrade: Dictionary) -> void:
+	d["name"] = "%s: %s" % [tr(str(robot["name"])), tr(str(upgrade["name"]))]
+	d["desc"] = tr("Every %s you have.") % tr(str(robot["name"]))
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_TRANSLATION_CHANGED:
+		return
+	for r: Dictionary in robots.values():
+		for u: Dictionary in r.get("upgrades", []):
+			var uid: String = "bot_%s_%s" % [r["id"], u["stat"]]
+			if upgrade_defs.has(uid):
+				_name_fleet_upgrade(upgrade_defs[uid], r, u)
 
 
 ## [health] stat id -> upgrade ids in upgrade_order order, so stat() doesn't scan every upgrade
