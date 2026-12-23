@@ -282,6 +282,8 @@ to this file for their piece.
 
 ## Guided play
 
+The two side bases (Slag Dunes, Sun-Glass Flats) are not goals in route.json: the shared game makes their fly and wake steps (the planet smoke check fails on hub goals in a planet's own goal chain). Their reasons are in story.json under `steps.hub_fly_7` to `steps.hub_wake_8`.
+
 Ochre's card from the landing to 100%. The data is `data/planets/ochre/route.json` (the steps and goals),
 `data/planets/ochre/chapters.json`, `story.json` and `hubs_text.json` (chapters, reasons, base
 text; they reach the game through the shared files `data/chapters.json`,
@@ -371,15 +373,11 @@ Chapter 7 starts at a goal. That needs the three-line hook in `story/chapters.gd
 | 1 | `ochre_sam_1` | Find one of Sam's things | 1 of Sam Okafor's things found | Sam Okafor worked B shift here. His lunch tin is under the trash by the depot. | 20,000 Glass |
 | 2 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 60,000 Glass, 100 Parts |
 | 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 80,000 Glass, 150 Parts |
-| 4 | `hub_fly_7` | Fly to Slag Dunes | landed at base 7 | Slag Dunes, at the rocket. The old smelter there made every brick of Glass. | 20,000 Glass |
-| 5 | `hub_wake_7` | Wake base 7 of 8 | base 7 woken | Light the Smelter Stack. Its crew can clear the dunes of waste rock. | 100,000 Glass, 100 Parts |
 | 6 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 100,000 Glass, 150 Parts |
 | 7 | `ochre_sam_2` | Find two of Sam's things | 2 of Sam Okafor's things found | Sam's shift tally is under the trash at the Fallen Wheel. | 40,000 Glass |
 | 8 | `ochre_base4` | Rebuild the depot to level 4 | home depot at level 4 | Workbench, Upgrades tab. Sun panels for the depot's roof. | 60,000 Glass |
 | 9 | `ochre_sifters5` | Run 5 Sand Sifters | 5 Sand Sifters in the crew | Five drums turning. The dunes between the bases are theirs. | 40,000 Glass |
 | 10 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 120,000 Glass, 150 Parts |
-| 11 | `hub_fly_8` | Fly to Sun-Glass Flats | landed at base 8 | Sun-Glass Flats, at the rocket. The suns melted the sand there to glass. | 40,000 Glass |
-| 12 | `hub_wake_8` | Wake base 8 of 8 | base 8 woken | Raise the Survey Mast. From the flats it can see all eight bases. | 200,000 Glass, 150 Parts |
 | 13 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 150,000 Glass, 200 Parts |
 | 14 | `ochre_sam_3` | Find all three of Sam's things | 3 of Sam Okafor's things found | Sam's dust goggles are under the trash at Spring Terraces. | 80,000 Glass, 100 Parts |
 | 15 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |

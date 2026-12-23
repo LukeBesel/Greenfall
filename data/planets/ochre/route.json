@@ -201,30 +201,6 @@
    "why": "At 25% the miners' Deep Drill is ours. Verdance needs it."
   },
   {
-   "id": "hub_fly_7",
-   "text": "Fly to Slag Dunes",
-   "type": "stat",
-   "key": "hubs_seen",
-   "target": 6,
-   "reward": {
-    "cubes": 20000
-   },
-   "why": "Slag Dunes, at the rocket. The old smelter there made every brick of Glass."
-  },
-  {
-   "id": "hub_wake_7",
-   "text": "Wake base 7 of 8",
-   "short": "Light the Smelter Stack",
-   "type": "stat",
-   "key": "hubs_woken",
-   "target": 6,
-   "reward": {
-    "cubes": 100000,
-    "parts": 100
-   },
-   "why": "Light the Smelter Stack. Its crew can clear the dunes of waste rock."
-  },
-  {
    "id": "ochre_pct_30",
    "text": "Clean 30% of Ochre",
    "short": "Ochre to 30%",
@@ -282,30 +258,6 @@
     "parts": 150
    },
    "why": "Grass is holding on the pit's first step. It is the hardest one."
-  },
-  {
-   "id": "hub_fly_8",
-   "text": "Fly to Sun-Glass Flats",
-   "type": "stat",
-   "key": "hubs_seen",
-   "target": 7,
-   "reward": {
-    "cubes": 40000
-   },
-   "why": "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass."
-  },
-  {
-   "id": "hub_wake_8",
-   "text": "Wake base 8 of 8",
-   "short": "Raise the Survey Mast",
-   "type": "stat",
-   "key": "hubs_woken",
-   "target": 7,
-   "reward": {
-    "cubes": 200000,
-    "parts": 150
-   },
-   "why": "Raise the Survey Mast. From the flats it can see all eight bases."
   },
   {
    "id": "ochre_pct_40",

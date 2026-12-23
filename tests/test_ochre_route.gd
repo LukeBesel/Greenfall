@@ -162,7 +162,8 @@ func test_every_main_base_is_woken_in_order_before_the_exit() -> void:
 	var goal_ids: Array = _ids(_goals())
 	for e: Dictionary in HubPlan.entries("ochre"):
 		if not HubPlan.is_main("ochre", int(e["site"])):
-			assert_has(goal_ids, "hub_wake_%d" % int(e["order"]), "%s is a goal past 15%%" % str(e["name"]))
+			assert_does_not_have(goal_ids, "hub_wake_%d" % int(e["order"]), "%s: the shared game makes a side base's steps" % str(e["name"]))
+			assert_true((Economy.read_json(OWN + "story.json").get("steps", {}) as Dictionary).has("hub_wake_%d" % int(e["order"])), "%s has its reason in story.json" % str(e["name"]))
 			assert_ne(str(e.get("reason", e.get("desc", ""))), "", "%s says why to go" % str(e["name"]))
 
 
@@ -262,7 +263,7 @@ func test_every_goal_has_a_title_a_reward_and_its_own_reason() -> void:
 		assert_false(seen.has(why), "%s: no two goals share a reason" % id)
 		seen[why] = true
 	for id2: String in st:
-		assert_has(_ids(_goals()), id2, "the reason %s belongs to a goal" % id2)
+		assert_true(id2 in _ids(_goals()) or id2.begins_with("hub_"), "the reason %s belongs to a goal or a side base's step" % id2)
 
 
 func test_wake_and_rocket_steps_have_ochres_own_reason() -> void:

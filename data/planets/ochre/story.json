@@ -37,6 +37,18 @@
     },
     "hub_wake_6": {
       "why": "Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper."
+    },
+    "hub_fly_7": {
+      "why": "Slag Dunes, at the rocket. The old smelter there made every brick of Glass."
+    },
+    "hub_wake_7": {
+      "why": "Light the Smelter Stack. Its crew can clear the dunes of waste rock."
+    },
+    "hub_fly_8": {
+      "why": "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass."
+    },
+    "hub_wake_8": {
+      "why": "Raise the Survey Mast. From the flats it can see all eight bases."
     }
   }
 }
