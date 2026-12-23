@@ -324,9 +324,13 @@ static func leave_ready(k: int) -> bool:
 
 ## A later planet can name the card's step its way onward belongs to (planets[k].leave.story), as
 ## Verdance waits for its bases and the rocket's repair: its clean share opens the way once the card
-## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet.
+## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet. A planet
+## he left before that rule has no mark: its save says where its card stands.
 static func leave_story_told(k: int) -> bool:
-	return str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k)) or beat_done(way_kept_beat(k))
+	if str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k)) or beat_done(way_kept_beat(k)):
+		return true
+	var wi := world_of(k) if k != current_planet() else -1
+	return wi >= 0 and bool(RemoteProgress.snapshot(CradleMode.worlds()[wi]).get("way_told", false))
 
 
 ## Planet k's way onward was open before it asked for its story (sanitize): it stays open.

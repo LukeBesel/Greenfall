@@ -343,7 +343,8 @@ func test_the_land_hangs_on_the_bases_and_the_seed() -> void:
 	var one: AnvilOutskirtsField = _field(_ctx(77))
 	var two: AnvilOutskirtsField = _field(_ctx(77))
 	var other: AnvilOutskirtsField = _field(_ctx(78))
-	assert_eq(one.links.size(), 3, "three bases, each to its two nearest")
+	assert_eq(one.links.filter(func(l: AnvilOutskirtsField.Link) -> bool: return not l.around).size(), 3, "three bases, each to its two nearest")
+	assert_eq(one.links.filter(func(l: AnvilOutskirtsField.Link) -> bool: return l.around).size(), 3, "and the land round each of them")
 	var a: Array = one.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
 	var b: Array = two.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
 	var c: Array = other.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
@@ -359,6 +360,49 @@ func test_the_land_hangs_on_the_bases_and_the_seed() -> void:
 		cells.set_flag(grid.cell_at(p.xf.origin), SphereCells.F_HUB)
 	var loaded: Array = _field(ctx).all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
 	assert_eq(loaded, a, "after a save and load: the same land")
+
+
+func test_the_land_round_a_base_has_tall_things_every_way_you_look() -> void:
+	for seed_v: int in [3, 4, 77]:
+		var plan: Array[Dictionary] = O.round_plan(seed_v, 122.0)
+		assert_eq(str(plan), str(O.round_plan(seed_v, 122.0)), "same seed, same places")
+		var slots: Dictionary = {}
+		for e: Dictionary in plan:
+			var d: float = Vector2(float(e["along"]), float(e["side"])).length()
+			var half: float = O.footprint(str(e["piece"])).length() * 0.5
+			assert_between(d, 122.0 + half, O.ROUND_M - half + 0.01, "%s stays between the base and the rim" % e["piece"])
+			slots[e["slot"]] = e["piece"]
+		for t: String in AnvilLandmarks.TALL:
+			assert_eq(slots.values().count(t), 2, "two of %s" % t)
+			var looks: Dictionary = {}
+			for e: Dictionary in plan:
+				if e["piece"] == t:
+					looks[int(e["seed"]) % AnvilLandmarks.VARIANTS] = true
+			assert_eq(looks.size(), 2, "the two of %s differ" % t)
+	var field: AnvilOutskirtsField = _field(_ctx())
+	for l: AnvilOutskirtsField.Link in field.links:
+		if not l.around:
+			continue
+		var tall: Array = l.pieces.filter(func(p: AnvilOutskirtsField.Piece) -> bool: return p.piece in AnvilLandmarks.TALL)
+		assert_gte(tall.size(), 6, "tall things found room round base %d" % l.ia)
+		assert_gte(l.pieces.size(), 18, "and much else")
+		for i: int in l.pieces.size():
+			for j: int in i:
+				assert_gte(AnvilOutskirtsField.gap(l.pieces[i], l.pieces[j]), AnvilOutskirtsField.ROUND_GAP_M - 0.1, "%s and %s stand apart" % [l.pieces[i].piece, l.pieces[j].piece])
+
+
+func test_nothing_floats() -> void:
+	# Every piece reaches into the ground: its lowest part is well under the origin, at both ends if long.
+	for p: String in AnvilLandmarks.PIECES:
+		for r: float in LOOKS:
+			for v: int in AnvilLandmarks.VARIANTS:
+				for far: bool in [false, true]:
+					var box: AABB = O.built(p, v, r, far).mesh.get_aabb()
+					var low: float = -0.05 if p in ["boulders", "steam_shovel"] else -0.4
+					assert_lt(box.position.y, low, "%s r%.1f v%d stands in the ground" % [p, r, v])
+					var half: Vector2 = O.footprint(p) * 0.5
+					assert_lte(maxf(-box.position.x, box.end.x), half.x + 1.0, "%s r%.1f v%d keeps to its footprint (x)" % [p, r, v])
+					assert_lte(maxf(-box.position.z, box.end.z), half.y + 1.0, "%s r%.1f v%d keeps to its footprint (z)" % [p, r, v])
 
 
 func test_pieces_stand_on_fit_ground_clear_of_bases_water_and_each_other() -> void:

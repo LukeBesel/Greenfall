@@ -340,6 +340,7 @@ func _build_boat() -> void:
 	var e: Dictionary = use.register(boat, float(boat.cfg["board_m"]), _boat_prompt, _use_boat, func() -> bool: return not _hopping())
 	use.mark_build(e, true)
 	e["low"] = true  # a buoy or a letter box in reach comes first
+	e["over_sled"] = true  # ridden up to the boat, the sled leaves E to the wheel (HoverSled.takes_e)
 
 
 func _hopping() -> bool:

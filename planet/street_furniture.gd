@@ -249,7 +249,7 @@ func _sidewalks() -> void:
 					_post_box(q, o)
 				elif r < 0.6 and int(b["type"]) != CityLayout.Block.BUILDINGS:
 					for k: int in 3:
-						_bollard(c + o * 13.0 + along * (t2 - 1.2 + k * 1.2))
+						_bollard(c + o * 13.0 + along * (t2 + (k - 1) * BOLLARD_STEP), c + o * 13.0 + along * (t2 + (k - 1) * 1.2))
 
 
 func _bus_stop(p: Vector2, o: Vector2) -> void:
@@ -471,12 +471,20 @@ func _post_box(p: Vector2, o: Vector2) -> void:
 	_count("post_boxes")
 
 
-func _bollard(p: Vector2) -> void:
-	if not _ok(p):
+## 1.2 m left exactly Lumi's own width between two: he wedged there, by Gantry Works' yard.
+const BOLLARD_STEP: float = 1.6
+
+
+## `reserved`: the spot before that was widened. It decides whether the dice are thrown, so every
+## street drawn after this one stays as it was.
+func _bollard(p: Vector2, reserved: Vector2 = p) -> void:
+	if not _ok(reserved):
 		return
 	var b: KitMesh.Builder = _builder(p)
 	var lean: Vector3 = Vector3(_rng.randf_range(-12, 12), 0, _rng.randf_range(-12, 12)) if _rng.randf() < 0.3 else Vector3.ZERO
 	var xf: Transform3D = _at(p, 0.0) * KitMesh.xf(Vector3.ZERO, lean)
+	if not _ok(p):
+		return
 	b.cyl("paint:#2a2c30", 0.09, 0.85, xf, 0.02, 10)
 	b.cyl("paint:yellow", 0.095, 0.1, xf * KitMesh.xf(Vector3(0, 0.62, 0)), 0.01, 10)
 	_collide(_at(p, 0.0), Vector3(0.2, 0.85, 0.2))

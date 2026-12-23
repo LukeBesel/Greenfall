@@ -1,0 +1,42 @@
+{
+ "The crew turned something up.": {
+  "de": "Die Crew hat etwas gefunden.",
+  "es": "La cuadrilla ha encontrado algo.",
+  "fr": "L'équipe a trouvé quelque chose.",
+  "ja": "作業班が何か見つけた。",
+  "pt_BR": "A equipe achou alguma coisa.",
+  "zh_CN": "机器人们翻出了点东西。"
+ },
+ "Look for the orange flag, %s of you.": {
+  "de": "Such die orange Fahne, %s von dir.",
+  "es": "Busca la bandera naranja, %s de ti.",
+  "fr": "Cherche le drapeau orange, %s de toi.",
+  "ja": "オレンジの旗が目印。%sの方向。",
+  "pt_BR": "Procure a bandeira laranja, %s de você.",
+  "zh_CN": "去找橙色小旗，在你的%s。"
+ },
+ "%d m %s": {
+  "de": "%d m %s",
+  "es": "%d m %s",
+  "fr": "%d m %s",
+  "ja": "%d m、%s",
+  "pt_BR": "%d m %s",
+  "zh_CN": "%d 米，%s"
+ },
+ "Turned up by the crew": {
+  "de": "Von der Crew gefunden",
+  "es": "Encontrado por la cuadrilla",
+  "fr": "Trouvé par l'équipe",
+  "ja": "作業班が見つけたもの",
+  "pt_BR": "Achado pela equipe",
+  "zh_CN": "机器人们翻出来的"
+ },
+ "Left behind by others": {
+  "de": "Von anderen zurückgelassen",
+  "es": "Lo que dejaron otros",
+  "fr": "Laissé par d'autres",
+  "ja": "ほかの人たちの忘れもの",
+  "pt_BR": "Deixado por outros",
+  "zh_CN": "其他人留下的"
+ }
+}

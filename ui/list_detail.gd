@@ -127,6 +127,7 @@ func _ready() -> void:
 	dsc.follow_focus = true
 	(dp[1] as VBoxContainer).add_child(dsc)
 	_slim_bar(dsc)
+	PadScroll.on(dsc)
 	_detail = VBoxContainer.new()
 	_detail.add_theme_constant_override("separation", 8)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -451,6 +452,9 @@ func _rebuild_rows(rows: Array) -> void:
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(words)
 		words.add_child(nm)
+		var grow := _grow_row.bind(b, words)
+		words.minimum_size_changed.connect(grow)
+		words.resized.connect(grow)
 		var pips := BenchKit.Pips.new(3, false, TAG_OK)
 		pips.pip = 7.0
 		hb.add_child(pips)
@@ -666,22 +670,53 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		tag.tooltip_text = tip
 
 
-## A locked row's reason: a small line under the name, shown only if it fits the row whole (else the
-## detail pane has it).
+## A locked row's reason: small, under the name. A long one takes more lines and the row grows with it.
 func _set_sub(b: Button, text: String) -> void:
 	var sub: Label = b.get_meta("sub") as Label if b.has_meta("sub") else null
-	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - ICON_PX - TAG_W - 52.0
-	if text == "" or UITheme.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > room:
+	if text == "":
 		if sub:
 			sub.visible = false
 		return
 	if sub == null:
 		sub = Inst.text("", 13, Inst.MUTED)
 		sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sub.add_theme_constant_override("line_spacing", 0)
 		((b.get_meta("parts") as Array)[1] as Label).get_parent().add_child(sub)
 		b.set_meta("sub", sub)
 	sub.text = text
 	sub.visible = true
+
+
+## A name or a reason on several lines: a taller row. The chosen row stays in view while the rows
+## find their heights (the Bot Bay opened scrolled down to its last robot).
+func _grow_row(b: Button, words: Control) -> void:
+	if words.size.x < 40.0:
+		return  # not laid out yet: one letter to a line
+	var h: float = maxf(ROW_H, words.get_combined_minimum_size().y + 10.0)
+	if is_equal_approx(b.custom_minimum_size.y, h):
+		return
+	b.custom_minimum_size.y = h
+	if not _showing_row:
+		_showing_row = true
+		_show_row.call_deferred()
+
+
+var _showing_row: bool = false
+
+
+func _show_row() -> void:
+	if is_inside_tree():  # once the rows are laid out again; a closed screen drops the call
+		get_tree().process_frame.connect(_keep_row_in_view, CONNECT_ONE_SHOT)
+	else:
+		_showing_row = false
+
+
+func _keep_row_in_view() -> void:
+	_showing_row = false
+	var b: Button = _rows.get(_sel) as Button
+	if is_instance_valid(b) and b.is_visible_in_tree():
+		(_list.get_parent() as ScrollContainer).ensure_control_visible(b)
 
 
 ## A padlock where the price would be.
@@ -838,6 +873,12 @@ static func _fit_name(nm: Label) -> void:
 	var px: int = NAME_PX
 	while px > NAME_MIN_PX and font.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > nm.size.x:
 		px -= 1
+	# Still too long at the smallest size: two lines, never a cut name.
+	var wrap: bool = font.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > nm.size.x
+	if wrap != (nm.autowrap_mode != TextServer.AUTOWRAP_OFF):
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+		nm.clip_text = not wrap
+		nm.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap else TextServer.OVERRUN_TRIM_ELLIPSIS
 	if nm.get_theme_font_size("font_size") != px:
 		nm.add_theme_font_size_override("font_size", px)
 

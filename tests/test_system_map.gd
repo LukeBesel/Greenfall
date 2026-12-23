@@ -82,8 +82,9 @@ func test_planets_are_discovered_strictly_in_campaign_order() -> void:
 	# A later planet's predecessor alone is not enough: the chain must be unbroken.
 	assert_false(Homeward.discovered_of(3, [0.0, 0.0, 1.0, 0.0, 0.0], [], []), "Rime needs Ochre and Tidewell first")
 	assert_true(Homeward.discovered_of(3, [1.0, 1.0, 1.0, 0.0, 0.0], [], []))
-	assert_false(Homeward.discovered_of(4, [1.0, 1.0, 1.0, at - 0.01, 0.0], [], []))
-	assert_true(Homeward.discovered_of(4, [1.0, 1.0, 1.0, at, 0.0], [], []))
+	var rime: float = Homeward.leave_pct(3)
+	assert_false(Homeward.discovered_of(4, [1.0, 1.0, 1.0, rime - 0.01, 0.0], [], []))
+	assert_true(Homeward.discovered_of(4, [1.0, 1.0, 1.0, rime, 0.0], [], []))
 
 
 func test_discovered_is_not_unlocked_until_chart_and_drive() -> void:
