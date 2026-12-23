@@ -5,6 +5,8 @@ extends Node
 ## worlds like this one), halfway, a second memory note, restored. Beats follow the district's
 ## progress (WorldLook.progress: base level or share of the field cleaned) and are remembered in the
 ## world's own save (GameState.flags["world_story"]), so each world tells its thread once.
+## The five planets of the campaign tell their own story (story/story_arc.gd, HomewardDirector): this
+## thread stays out of it, its silos and "halfway" are not theirs.
 ## WREN speaks over the ark's relay here, so her lines arrive clear from the start.
 
 const BEATS: Array[String] = ["arrival", "memory_1", "halfway", "memory_2", "restored"]
@@ -24,16 +26,14 @@ var _gap: float = 0.0
 static func attach(slice: Node) -> WorldStory:
 	if CradleMode.profile.is_empty() or CradleMode.current_index() <= 0:
 		return null
+	if Homeward.current_planet() > 0:
+		return null
 	var s := WorldStory.new()
 	s.name = "WorldStory"
 	s.world = slice
 	var w: Dictionary = CradleMode.current_world()
 	s.type_id = str(w.get("type", ""))
 	s.keys = [str(w.get("look", "")), str(WorldLook.current().get("type", "")), s.type_id]  # planet id, its look, the world type
-	# Campaign landings already have a named introduction in HomewardDirector.
-	var planet := Homeward.current_planet()
-	if planet > 0 and not StoryArc.arrive_lines(planet).is_empty() and not "arrival" in seen():
-		seen().append("arrival")
 	s._gap = FIRST_DELAY_S
 	slice.add_child(s)
 	return s

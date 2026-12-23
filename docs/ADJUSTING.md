@@ -497,6 +497,10 @@ sign with one pictogram and no words, so a small child can tell what it does.
 Machines: `workbench`, `trash_bin`, `baler`, `belt`, `composter`, `signal_tower`, `fabricator`, `recycler`.
 Code: `systems/camp/machine_art.gd` (signs, baler, belt drive, pod cart), `systems/camp/yard_art.gd`
 (the other machines). A new pictogram is a new case in `MachineArt._icon`.
+The data colours the picture: the face, the ink, the accent and the thin `rim` line round the face.
+The ring, hood, post and stalk that hold it are a model (`assets/yard/signs.glb`, built by
+`tools/yard_build/machines/signs.py`; `MachineArt.dress` hangs it under every sign and scales it
+to `size`). Look: `res://tools/yard_lineup.tscn -- --shots=signs,signs_close,signs_other,signs_far`.
 
 **Hub landmarks: `data/landmarks.json`.** Which hub has which landmark stays in
 `data/planets.json` (`hubs[].landmark.kind`, see "Hubs" above). This file is how each kind looks.

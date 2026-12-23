@@ -30,6 +30,30 @@ class Yard extends Node3D:
 	var launching := false
 
 
+class Card extends RefCounted:
+	var step: Dictionary = {}
+
+	func current() -> Dictionary:
+		return step
+
+
+class CardYard extends Node:
+	var objectives: Card
+
+
+class CountedFleet extends SphereFleet:
+	var owned := 0
+
+	func crew_size(_role: String) -> int:
+		return 7
+
+	func crew_cap() -> int:
+		return 7
+
+	func count(_type: String) -> int:
+		return owned
+
+
 var grid: SphereGrid
 var crew: SphereCrew
 var _keep: Array
@@ -111,15 +135,19 @@ func test_the_three_robot_features_are_on_for_every_planet_and_can_be_switched_o
 
 func test_every_planet_has_the_numbers_the_line_reads(pid: String = use_parameters(OTHERS)) -> void:
 	var data := BotFabricator.settings(pid)
-	assert_almost_eq(float(data.build_s), 60.0, 0.001, "one robot a minute, never faster")
+	assert_almost_eq(float(data.build_s), 240.0, 0.001, "a slow start: Rime was 15% clean in 77 minutes at a robot a minute")
 	for key: String in ["cubes", "parts"]:
 		assert_gt(float(data.reserve[key]), 0.0)
 		assert_gt(float(BotFabricator.cost(pid)[key]), 0.0)
 	assert_gt(float(data.shuttle_s), 0.0)
 	assert_gte(int(data.shuttle_bases), 2)
 	var f := _fab(pid)
-	assert_eq(f.max_level(), 1, "no arm to buy: the line already runs at the fastest allowed pace")
-	assert_almost_eq(f.build_seconds(), 60.0, 0.001)
+	assert_almost_eq(f.build_seconds(), 240.0, 0.001)
+	assert_almost_eq(f.build_seconds(f.max_level()), 60.0, 0.001, "one robot a minute at the end, never faster")
+	var before: float = INF
+	for rank: int in range(1, f.max_level() + 1):
+		assert_lt(f.build_seconds(rank), before, "every arm is faster")
+		before = f.build_seconds(rank)
 	var verdance := BotFabricator.settings("verdance")
 	assert_eq(verdance.reserve, {"cubes": 12500.0, "parts": 300.0}, "Verdance keeps its own numbers")
 	assert_false(verdance.has("shuttle_bases"), "and its shuttle still waits for every town")
@@ -343,3 +371,34 @@ func test_the_line_keeps_the_drives_parts_before_its_money_is_saved() -> void:
 	_give(float(bot.cubes), float(bot.parts))
 	assert_true(GameState.can_afford_all(f._required("scoopie")), "an early yard is not held up")
 	assert_eq(BotFabricator.drive_hold("verdance"), {})
+
+
+## A Rime test play filled its cleaning crew with Mops before the card asked for a Frost Plow, and
+## then stood on that step for the rest of the run.
+func test_a_full_crew_still_takes_the_robot_the_card_asks_for() -> void:
+	var card := Card.new()
+	var yard := CardYard.new()
+	add_child_autofree(yard)
+	yard.objectives = card
+	var fleet := CountedFleet.new()
+	yard.add_child(fleet)
+	fleet.world = yard
+	assert_eq(fleet.join_crew("scoopie"), "", "the crew is full")
+	assert_eq(fleet.join_crew("frost_plow"), "", "and stays full while the card asks for nothing")
+	card.step = {"type": "robot", "key": "frost_plow", "target": 1}
+	assert_eq(fleet.join_crew("frost_plow"), Fleet.crew_of_type("frost_plow"))
+	assert_eq(fleet.join_crew("scoopie"), "", "only the robot on the card gets the extra place")
+	fleet.owned = 1
+	assert_eq(fleet.join_crew("frost_plow"), "", "one was asked for, one is here")
+	card.step = {"type": "robot", "key": "scoopie", "target": 9}
+	assert_eq(fleet.join_crew("scoopie"), "", "Verdance's robots keep the crew limit")
+
+
+func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> void:
+	for row: Array in [["tidewell", "dredger"], ["rime", "frost_plow"], ["anvil", "scrap_cutter"]]:
+		crew.planet_id = row[0]
+		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * 0.7, 0.0001, row[0])
+		assert_almost_eq(crew.work_rate(row[1], 1), CrewRate.unit_rate(row[1], 1), 0.0001, row[1])
+	for pid: String in ["verdance", "ochre"]:
+		crew.planet_id = pid
+		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)

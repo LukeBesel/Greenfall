@@ -15,7 +15,9 @@ const SIGNAL: String = "res://assets/yard/signal.glb"
 const LOCKER: String = "res://assets/yard/locker.glb"
 const PATHS: Array[String] = [BENCH, BAY, BIN, CHARGER, SIGNAL, LOCKER, "res://assets/yard/shelter.glb",
 	"res://assets/yard/baler.glb", "res://assets/yard/conveyor.glb", "res://assets/yard/conveyor_belt.glb", "res://assets/yard/recycler.glb", "res://assets/yard/fabricator.glb",
-	"res://assets/yard/generator.glb", "res://assets/yard/yard_lamp.glb", "res://assets/yard/depot_pad.glb"]
+	"res://assets/yard/generator.glb", "res://assets/yard/yard_lamp.glb", "res://assets/yard/depot_pad.glb",
+	"res://assets/yard/signs.glb", "res://assets/yard/radio_stand.glb", "res://assets/yard/nursery.glb",
+	"res://assets/yard/telescope.glb", "res://assets/yard/scrubber.glb", "res://assets/yard/museum.glb"]
 ## How far away (m) the near parts are drawn: about 70 pixels across on a 1080p screen. On Low
 ## LOW_K of that.
 const BENCH_NEAR_M: float = 30.0

@@ -127,6 +127,8 @@ func _process(_delta: float) -> void:
 ## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
 func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> void:
 	site_id = p_site
+	if site_id == "hub_camp":
+		_museum_ground = Museum.ground("rime")
 	radius = r
 	pad_r = float(SITES.get(p_site, {}).get("pad", 14.0))
 	_rng.seed = seed_v

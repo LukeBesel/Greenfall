@@ -149,3 +149,22 @@ Rime's moment at 100% (the ice opens, the northern lights wake) plays five recor
 | Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
 | Polar Wind | Fission9 | https://freesound.org/people/Fission9/sounds/521820/ |
 | Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+
+Ochre's finish film (water comes back to the pit) plays eight more from the same tool: ochre_seep, ochre_well, ochre_fall, ochre_stream, ochre_pond, ochre_pump, ochre_glint and ochre_swell. CC0, read on each page on 23 December 2026. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| water trickle small dripping among rocks.flac | kyles | https://freesound.org/people/kyles/sounds/454336/ |
+| Snow Dripping | LilMati | https://freesound.org/people/LilMati/sounds/514967/ |
+| G54-06-Bubbles and Splashes.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438841/ |
+| Bubble, murmur of small stream in Sweden, Spring (01) | dankri2 | https://freesound.org/people/dankri2/sounds/394304/ |
+| Small waterfall, creek running over rocks - Waiheke Island, Aotearoa / New Zealand | brentsimpson | https://freesound.org/people/brentsimpson/sounds/727804/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| small stream | thebrendanbrown | https://freesound.org/people/thebrendanbrown/sounds/242184/ |
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+| Small Waves Lapping on Lake Ontario Close Perspective | robotjay | https://freesound.org/people/robotjay/sounds/518467/ |
+| Windmill Start And Stop.wav | LiftPizzas | https://freesound.org/people/LiftPizzas/sounds/611148/ |
+| Chergui wind in Agadir | clement.bernardeau | https://freesound.org/people/clement.bernardeau/sounds/718973/ |
+| Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| Desert sand - Dune atmosphere | Vrymaa | https://freesound.org/people/Vrymaa/sounds/825860/ |
