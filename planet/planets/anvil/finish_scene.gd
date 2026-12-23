@@ -1253,6 +1253,8 @@ func view(pos: Vector3, look: Vector3, fov: float) -> void:
 ## the running game (finish_show.gd). The node it returns emits `finished` once, when the game has
 ## its screen and controls back.
 static func hook(world: Node, ctx: Dictionary) -> Node:
+	if not is_instance_valid(ctx.get("lumi")):
+		return null  # nobody is there to see it: the director goes straight to the toast and the letter
 	var show: Node = (load("res://planet/planets/anvil/finish_show.gd") as GDScript).new()
 	show.name = "AnvilFinishShow"
 	show.set("world", world)

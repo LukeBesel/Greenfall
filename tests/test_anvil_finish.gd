@@ -316,6 +316,20 @@ func _until_over(show: Node) -> void:
 		guard += 1
 
 
+## A stand-in for Lumi in the stub world.
+func _lumi(world: StubWorld) -> Node3D:
+	if world.patch == null:
+		world.patch = Node3D.new()
+		world.add_child(world.patch)
+	return world.patch
+
+
+func test_without_lumi_there_is_no_moment() -> void:
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	assert_null(AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": null}), "the director goes on to the letter")
+	assert_false(world.has_node("AnvilFinishShow"), "and nothing is left behind")
+
+
 func _press(show: Node, action: StringName) -> void:
 	var ev := InputEventAction.new()
 	ev.action = action
@@ -325,7 +339,7 @@ func _press(show: Node, action: StringName) -> void:
 
 func test_the_hook_plays_it_over_the_world_and_gives_the_screen_back() -> void:
 	var world: StubWorld = add_child_autofree(StubWorld.new())
-	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": null, "site": 3})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world), "site": 3})
 	assert_not_null(show, "the hook returns its node")
 	assert_true(show.has_signal("finished"), "with a signal finished")
 	assert_eq(show.get_parent(), world, "it lives in the world, so it goes with it")
@@ -369,7 +383,7 @@ func test_the_hook_plays_it_over_the_world_and_gives_the_screen_back() -> void:
 
 func test_esc_skips_the_hooks_film() -> void:
 	var world: StubWorld = add_child_autofree(StubWorld.new())
-	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world)})
 	var said: Array[int] = _count_finished(show)
 	await _until_playing(show)
 	for i: int in 5:
@@ -400,7 +414,7 @@ func test_each_cue_plays_its_sound_and_a_skip_ends_them() -> void:
 	var ear: Ear = autofree(Ear.new())
 	Audio.sound_log = ear
 	var world: StubWorld = add_child_autofree(StubWorld.new())
-	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world)})
 	await _until_playing(show)
 	for i: int in 3:
 		await get_tree().process_frame
@@ -430,7 +444,7 @@ func test_each_cue_plays_its_sound_and_a_skip_ends_them() -> void:
 	assert_eq(Audio._film_players.size(), 0, "all quiet after a skip")
 	# And the whole film gives each of them once.
 	ear.got.clear()
-	var again: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var again: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world)})
 	await _until_playing(again)
 	Engine.time_scale = 6.0
 	await _until_over(again)
@@ -447,7 +461,7 @@ func test_each_cue_plays_its_sound_and_a_skip_ends_them() -> void:
 func test_the_arrival_card_and_base_titles_stay_under_the_film() -> void:
 	var world: StubWorld = add_child_autofree(StubWorld.new())
 	var card: WorldBanner = WorldBanner.show_world(world, {"index": 4, "name": "Anvil", "type": "rust", "modifiers": []})
-	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world)})
 	await _until_playing(show)
 	var stage: CanvasLayer = show.get("_layer")
 	assert_gt(stage.layer, card.layer if card else 14, "the film covers the planet's arrival card")
@@ -461,7 +475,7 @@ func test_the_arrival_card_and_base_titles_stay_under_the_film() -> void:
 func test_leaving_the_world_in_the_middle_gives_the_screen_back_and_says_nothing() -> void:
 	var world := StubWorld.new()
 	add_child(world)
-	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": _lumi(world)})
 	var said: Array[int] = _count_finished(show)
 	await _until_playing(show)
 	assert_true(get_viewport().disable_3d)
@@ -487,6 +501,7 @@ func test_the_director_plays_it_at_100_and_only_then_gives_the_letter() -> void:
 	PlanetHooks.scripts = {}
 	var world: StubWorld = add_child_autofree(StubWorld.new())
 	var d := HomewardDirector.new()
+	_lumi(world)
 	d.world = world
 	d.set_process(false)
 	world.add_child(d)

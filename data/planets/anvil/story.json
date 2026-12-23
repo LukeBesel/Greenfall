@@ -30,7 +30,7 @@
   "juno": {
     "anvil_gate": "Three hexes, Lumi. Follow my light.",
     "anvil_ingots": "Press what you carry into bales. The scale pays in Ingots here.",
-    "anvil_tower": "WREN can't hear us down here. The signal tower is in the Build tab.",
+    "tower": "WREN can't hear us down here. The signal tower is in the Build tab.",
     "anvil_bay": "A Bot Bay next. Workbench, Build tab.",
     "anvil_hex10": "Ten hexes. The crew's hexes count too.",
     "hub_fly_2": "The live wire runs to Coilworks. Board the rocket and choose it.",

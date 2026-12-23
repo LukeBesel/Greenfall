@@ -106,12 +106,12 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		seen[id] = true
 	assert_eq(ids[0], "anvil_gate", "the first job (Objectives.restore_away_hexes)")
 	var last: int = -1
-	for id: String in ["anvil_gate", "anvil_tower", "hub_fly_2", "hub_fly_5", "hub_fly_8", "anvil_trail", "hub_fly_12",
+	for id: String in ["anvil_gate", "tower", "hub_fly_2", "hub_fly_5", "hub_fly_8", "anvil_trail", "hub_fly_12",
 			"hub_fly_16", "hub_wake_16", "anvil_count"]:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_count", "the story ends with a step of its own; the goals go on to 100%")
-	assert_lt(ids.find("anvil_tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
+	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
 
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:
@@ -136,7 +136,7 @@ func test_every_step_has_a_title_and_a_why() -> void:
 
 func test_wren_is_silent_before_her_tower() -> void:
 	var ids: Array = _ids()
-	var tower: int = ids.find("anvil_tower")
+	var tower: int = ids.find("tower")
 	for i: int in tower + 1:
 		assert_false(_chain()[i].get("radio", false), "%s: no radio line before the tower stands" % ids[i])
 		assert_true((_chain()[i].get("lines", []) as Array).is_empty(), "%s: nothing for WREN to say yet" % ids[i])
