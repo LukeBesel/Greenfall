@@ -20,7 +20,8 @@ func test_no_file_is_left_over() -> void:
 	for sound: String in _data["sounds"]:
 		used.append_array(_data["sounds"][sound])
 	for file: String in ResourceLoader.list_directory("res://audio/sfx"):
-		assert_has(used, file)
+		if not file.ends_with("/"):  # the folders are the areas' (test_area_sounds.gd)
+			assert_has(used, file)
 
 
 func test_the_scoop_keeps_its_own_sounds() -> void:

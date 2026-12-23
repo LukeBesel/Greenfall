@@ -374,6 +374,7 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var key: String = sound if tag == "" else tag + ":" + sound
+	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
 	if list.is_empty():
 		return
@@ -663,6 +664,8 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
+		if not _loops.has(sound) and AreaSounds.is_loop(sound):
+			_loops[sound] = streams_of(sound)[0]
 		if not _loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
@@ -671,7 +674,8 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 		p.stream = _loops[sound]
 		add_child(p)
 		_loop_players[sound] = p
-	AudioVol.set_db(p, linear_to_db(level) - 22.0)  # [qafix] crash fix: loops are re-levelled every frame
+	# A recorded loop has its own level in the file; the synthesized ones are full scale.
+	AudioVol.set_db(p, linear_to_db(level) - (0.0 if AreaSounds.is_loop(sound) else 22.0))  # [qafix] crash fix: loops are re-levelled every frame
 	# Each time a loop starts from silence it sits a little higher or lower (data/sound.json
 	# variety.pitch_spread, e.g. "beam_hum": 0.06). Late in a game the scoop's hum starts ten times
 	# a minute: the very same drone every time failed the repeat rule (one take, no pitch spread).
@@ -686,10 +690,12 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 
 ## [sound] The streams registered under `sound` (empty if none). Used by the ambience beds.
 func streams_of(sound: String) -> Array:
+	_fetch(sound)
 	return _sounds.get(sound, [])
 
 
 func override(sound: String, streams: Array) -> void:
+	_fetched[sound] = true
 	_sounds[sound] = streams
 
 
@@ -720,7 +726,20 @@ func _load_recorded() -> void:
 
 
 func has_sound(sound: String) -> bool:
-	return _sounds.has(sound)
+	return _sounds.has(sound) or AreaSounds.has(sound)
+
+
+## An area's recorded sound (audio/area_sounds.gd) is loaded the first time it is asked for.
+var _fetched: Dictionary = {}
+
+
+func _fetch(sound: String) -> void:
+	if _fetched.has(sound) or not AreaSounds.has(sound):
+		return
+	_fetched[sound] = true
+	var takes: Array = AreaSounds.streams(sound)
+	if not takes.is_empty():
+		_sounds[sound] = takes
 
 
 # --- Music --------------------------------------------------------------------
