@@ -4,10 +4,10 @@ extends "res://planet/planets/rime/tales/ice.gd"
 ## perhaps mirrored so that its right way out points at the next field.
 
 const Plan := preload("res://planet/planets/rime/tales/tracks_plan.gd")
+const Props := preload("res://planet/planets/rime/tales/tracks_props.gd")
 const NEAR_HUB_M: float = 105.0
 const FAR_HUB_M: float = 285.0    # tale.gd NEAR_BASE_M: further off, the card would send him back to the base
 const BEAM: int = 5
-static var _packed: StandardMaterial3D
 
 var yard: Node3D
 var mirror: bool = false
@@ -21,18 +21,7 @@ func lay(tale: Node3D, dir: Vector3, r_m: float) -> void:
 	yard.rotation.y = float(turn[0])
 	mirror = int(turn[1]) != 0
 	add_child(yard)
-	if _packed == null:
-		_packed = trodden()
-	sheet.material_override = _packed.duplicate()
-	(sheet.material_override as StandardMaterial3D).uv1_scale = Vector3(r_m * 2.0, 1.0, r_m * 2.0) * 0.22
-
-
-## Greyer than the banks: the prints on it are pale ice.
-static func trodden() -> StandardMaterial3D:
-	var m: StandardMaterial3D = snow().duplicate()
-	m.albedo_color = Color(0.66, 0.74, 0.85)
-	m.uv1_triplanar = true
-	return m
+	sheet.material_override = Props.snow()  # greyer than the bank: the prints on it are pale ice
 
 
 ## A place of the plan in the yard, and back from the world.
