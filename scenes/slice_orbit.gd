@@ -55,6 +55,7 @@ func build(p_world: Node3D) -> void:
 		loaded = true
 	elif not DevHooks.has("fresh"):
 		loaded = SaveManager.load_game()
+	SaveManager.build_begins(loaded)  # [ss-damage]
 	var fresh_landing := not loaded
 	var od: Dictionary = OrbitSave.migrate(GameState.orbit) if loaded else {}
 	AssetLib.tracing = DevHooks.has("load-report") or DevHooks.has("record-preload")  # [v5load] blocking model loads, to the end of the build
@@ -369,6 +370,7 @@ func build(p_world: Node3D) -> void:
 		AssetLib.tracing = false
 	if DevHooks.has("load-report"):  # [orbE] where the build time goes
 		print("[orbit-load] %s streamer=%s chunks=%d cells/chunk=%d" % [JSON.stringify(g.stats), JSON.stringify(g.streamer.stats), g.grid.chunk_count(), g.grid.cell_count() / maxi(g.grid.chunk_count(), 1)])
+	SaveManager.build_done()  # [ss-damage]
 	if not bool(w.get("building")):  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
