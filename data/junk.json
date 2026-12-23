@@ -64,7 +64,10 @@
     {"id": "metal_trash_can", "count": 4},
     {"id": "propane_tank", "count": 3},
     {"id": "plastic_monobloc_chair_01", "count": 4},
-    {"id": "dead_tree_trunk", "count": 4}
+    {"id": "dead_tree_trunk", "count": 4},
+    {"id": "tree_stump_01", "count": 2},
+    {"id": "utility_box_01", "count": 2},
+    {"id": "concrete_road_barrier_02", "count": 2}
   ],
   "biomes_doc": "Wilderness districts (hubs outside cities) take the set for their planet biome. swap: chance a piece trades its model for one from models[type] (same junk type, so cubes and saves stay the same); shore/shore_swap: the same for hexes next to water. landmarks replace the default list. ground_tint = [r, g, b, amount] (dirt and clean ground lean to this colour), grass_tint = [r, g, b] (restored grass), coat = [r, g, b, a] (a sand/frost/moss film over the big wrecks), hills = [r, g, b] tint for the horizon dunes/ridges, horizon = props scattered on them.",
   "biomes": {
@@ -84,7 +87,7 @@
         "plastic": [{"id": "plastic_jerrycan", "vol": 1.6, "w": 2.0, "lie": 0.6}, {"id": "plastic_bottle_gallon", "vol": 0.9, "w": 1.0, "lie": 0.8}],
         "rubber": [{"id": "old_tyre", "vol": 3.0, "w": 2.0, "lie": 0.95}]
       },
-      "landmarks": [{"id": "covered_car", "count": 8}, {"id": "concrete_road_barrier", "count": 4}, {"id": "barrel_03", "count": 5}, {"id": "propane_tank", "count": 3}, {"id": "dead_tree_trunk", "count": 4}],
+      "landmarks": [{"id": "covered_car", "count": 8}, {"id": "concrete_road_barrier", "count": 4}, {"id": "barrel_03", "count": 5}, {"id": "propane_tank", "count": 3}, {"id": "dead_tree_trunk", "count": 4}, {"id": "dead_quiver_trunk", "count": 4}],
       "ground_tint": [0.98, 0.8, 0.52, 0.62], "grass_tint": [1.05, 1.0, 0.72], "coat": [0.86, 0.7, 0.46, 0.45], "hills": [1.25, 1.02, 0.72],
       "horizon": ["covered_car", "old_tyre", "barrel_03", "concrete_road_barrier", "metal_jerrycan"]},
     "neon_coast": {"name": "Neon Coast", "swap": 0.3,

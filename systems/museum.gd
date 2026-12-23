@@ -860,6 +860,11 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 				item.position = Vector3(-0.36 + (i % 2) * 0.72, 0.18, -0.32 + int(i / 2.0) * 0.64)
 				n.add_child(item)
 		"relic":
+			var own := TreasureProps.build(str(x["ref"]))
+			if own.has_meta("made"):
+				n.free()
+				return own
+			own.free()
 			var col: Color = Color.html(str(x.get("color", "#a0e0ff")))
 			var cut := TreasureProps.mat(col.lerp(Color(0.5, 0.5, 0.5), 0.15), 0.12, 0.6)
 			match str(x.get("cut", "")):

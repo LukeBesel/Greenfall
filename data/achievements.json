@@ -324,7 +324,7 @@
    "icon": "swarm",
    "cond": {
     "type": "codex",
-    "target": 5,
+    "target": 11,
     "key": "robots"
    }
   },
@@ -539,7 +539,7 @@
    "icon": "map",
    "cond": {
     "type": "codex",
-    "target": 9,
+    "target": 21,
     "key": "landmarks"
    }
   },
