@@ -487,6 +487,7 @@ func _draw() -> void:
 			draw_arc(size * 0.5, maxf(0.1, radius - i * 6), 0, TAU, 96, Color(0.27, 0.94, 1.0, _opening * (0.65 - 0.2 * i)), 2.0 + i * 3, true)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
+	var shapes: bool = Settings.show_shapes()  # each job's own mark and hatch beside its colour
 	var view_planes := view_pyramid(cam, Rect2(Vector2(-80, -80), size + Vector2(160, 160)))
 	var order: Array = crew.zones.keys()
 	order.erase(cmd.role)
@@ -509,6 +510,8 @@ func _draw() -> void:
 				continue
 			drawn += 1
 			draw_colored_polygon(poly, Color(zc, 0.34 if sel else 0.16))
+			if shapes:
+				RoleMark.hatch_zone(self, poly, str(r), Color(zc, 0.7 if sel else 0.4))
 			poly.append(poly[0])
 			draw_polyline(poly, Color(zc, 0.9 if sel else 0.45), 2.0 if sel else 1.2, true)
 	var zcol: Color = ROLE_COL.get(cmd.role, Color.WHITE)
@@ -567,10 +570,15 @@ func _draw() -> void:
 		var worst: int = int(cl["worst"])
 		if int(cl["n"]) == 1:
 			draw_circle(pos, PIP_R + 2.5, Color(0, 0, 0, 0.7))
-			draw_circle(pos, PIP_R, BotBadge.GREY if worst == 1 else col)
+			if shapes and worst == 1:  # resting: the mark alone, no disc
+				RoleMark.draw(self, best, pos, PIP_R * 0.8, BotBadge.GREY)
+			elif shapes:
+				RoleMark.token(self, best, pos, PIP_R, col)
+			else:
+				draw_circle(pos, PIP_R, BotBadge.GREY if worst == 1 else col)
 			if worst == 0:
 				draw_arc(pos, PIP_R + 3.0 + pulse * 2.5, 0.0, TAU, 20, Color(col, 0.75 - pulse * 0.4), 1.6, true)
-			elif worst == 1:
+			elif worst == 1 and not shapes:
 				draw_circle(pos, PIP_R * 0.45, col)
 		else:
 			nclusters += 1
@@ -581,6 +589,10 @@ func _draw() -> void:
 			var fs: int = 13 if r < 14.0 else 15
 			var tw: Vector2 = _font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 			draw_string(_font, pos + Vector2(-tw.x * 0.5, fs * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.05, 0.06, 0.07))
+			if shapes:  # the commonest job, on the cluster's shoulder
+				var shoulder: Vector2 = pos + Vector2(0.8, -0.8) * r
+				draw_circle(shoulder, 7.5, Color(0, 0, 0, 0.8))
+				RoleMark.draw(self, best, shoulder, 5.0, col)
 		if worst == 2:
 			var rr: float = PIP_R + 4.0 if int(cl["n"]) == 1 else 24.0
 			draw_arc(pos, rr, 0.0, TAU, 24, BotBadge.AMBER, 2.2, true)
@@ -702,13 +714,19 @@ func _draw() -> void:
 				draw_polyline(PackedVector2Array([tip + Vector2(-5,-5), tip, tip + Vector2(-5,5)]), accent, 2.0, true)
 			if bool(l.get("sel", false)):
 				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 9.0, Color(1, 1, 1, 0.9))
-			draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
+			if shapes and l.has("job"):
+				RoleMark.token(self, str(l["job"]), Vector2(x + 6.0, y - fs2 * 0.33), 7.5, l["dot"])
+			else:
+				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
 			x += 22.0
 		draw_string(_font, Vector2(x, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 		y += 7.0
 	draw_style_box(_box, hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
-	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
+	if shapes:
+		RoleMark.token(self, cmd.role, Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 8.0, zcol)
+	else:
+		draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
 	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
 	draw_string(face, Vector2(mid_x - w1 * 0.5, 67 + top), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	if w2 > 0:

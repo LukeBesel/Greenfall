@@ -6,6 +6,8 @@ extends Node3D
 ## do and amber with a "!" when it needs the player (out of seeds, zone done, bales piling up).
 ## A new robot's lamp flashes white while it says hello. Drips spray water while they water.
 ## Hidden past FAR_M so hundreds of robots stay cheap.
+## With shapes beside colours (Settings.show_shapes) the lamp is the job's own mark on a dark plate
+## (RoleMark), which holds still.
 ## Rank: a robot's Mk tier shows as a row of gold diamonds under the lamp (facing the camera) (Mk II two, Mk III
 ## three, Mk IV four; Mk I none), on top of the tier's own model look, so growth reads from afar.
 
@@ -23,6 +25,7 @@ var role: String = "clean"
 var _lamp: MeshInstance3D
 var _mat: StandardMaterial3D
 var _glyph: Label3D
+var _mark: Sprite3D  # the job's mark in the lamp's place, only with shapes on
 var _spray: CPUParticles3D
 var _t: float = 0.0
 var tier: int = 0
@@ -31,6 +34,8 @@ static var _mesh: SphereMesh
 static var _pip_tex: ImageTexture
 const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
+const MARK_M: float = 0.32  ## the mark's plate across
+const MARK_UP: float = 0.1  ## and how far it stands over the lamp's place, clear of the pips
 
 
 static func role_color(p_role: String) -> Color:
@@ -111,6 +116,7 @@ func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
 	add_child(_glyph)
 	set_state(CrewTalk.IDLE)
 	set_tier(p_tier)
+	Settings.changed.connect(_sync_look)
 
 
 ## [v6crew] The rank pips for a Mk tier (rebuilt on an upgrade).
@@ -163,11 +169,35 @@ func set_state(p_state: int) -> void:
 		return
 	state = p_state
 	var lk: Array = look(state, role)
-	_mat.albedo_color = lk[0]
+	_sync_look()
 	_glyph.text = str(lk[1])
-	_glyph.modulate = lk[0]
 	_glyph.visible = str(lk[1]) != ""
 	_lamp.scale = Vector3.ONE
+
+
+## The lamp's colour for the player's eyes, or the job's mark in its place.
+func _sync_look() -> void:
+	var c: Color = FxPalette.shown(look(state, role)[0])
+	_mat.albedo_color = c
+	_glyph.modulate = c
+	var shapes: bool = Settings.show_shapes()
+	_lamp.visible = not shapes
+	if shapes and _mark == null:
+		_mark = Sprite3D.new()
+		_mark.name = "Mark"
+		_mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_mark.pixel_size = MARK_M / RoleMark.TEX_PX
+		_mark.shaded = false
+		_mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		_mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_mark.visibility_range_end = FAR_M
+		_mark.position = Vector3(0, MARK_UP, 0)
+		add_child(_mark)
+	if _mark != null:
+		_mark.visible = shapes
+	if shapes:
+		_mark.texture = RoleMark.texture(role)
+		_mark.modulate = c
 
 
 ## Another job for the same robot: the lamp takes its colour.
@@ -214,9 +244,11 @@ func _process(delta: float) -> void:
 		var k: float = 0.5 + 0.5 * sin(_t * TAU * hz)
 		_lamp.scale = Vector3.ONE * lerpf(0.75, 1.3, k)
 		if state == CrewTalk.HELLO:
-			_mat.albedo_color = Color(1, 1, 1).lerp(role_color(role), k)
+			_mat.albedo_color = Color(1, 1, 1).lerp(FxPalette.shown(role_color(role)), k)
 	if _glyph.visible:
 		_glyph.position.y = 0.3 + 0.04 * sin(_t * 2.0)
+		if _mark != null and _mark.visible:
+			_glyph.position.y += MARK_UP + 0.05
 	if _ranks != null:  # [v7look] the row faces the camera, turning about the robot's up
 		var cam: Camera3D = get_viewport().get_camera_3d()
 		if cam:
