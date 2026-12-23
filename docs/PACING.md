@@ -1,5 +1,24 @@
 # Pacing sheet · 13 December 2026
 
+## A shorter west bank gains nothing, 23 December 2026
+
+Tried because the west bank is the longest single chore of the first hour: `west_blocks` 35 instead of 50 in
+data/bellford.json. Same start save (minute 18), one run each, game minutes. **Not changed.** The chore ends
+6 minutes sooner, but Lumi leaves with less money and fewer Parts, and buys the same things later.
+
+| Milestone | 50 blocks | 35 blocks |
+|---|---:|---:|
+| West bank done | 42.9 | 36.8 |
+| Base 3 awake | 69.9 | 67.9 |
+| Base 5 awake | 89.3 | 87.1 |
+| Base 6 awake | 97.9 | 98.1 |
+| 15% clean | 122.5 | 125.6 |
+| Free play after the ending | 125.2 | 128.4 |
+
+Lucas's target for a person is 2.5 to 3 hours to the ending and about 7 hours to 100%. The slow test players need
+153 and 200 minutes to the ending ([QA_LOG.md](QA_LOG.md)), so prices and counts stay until the laptop has timed
+a real first game.
+
 ## The two slow spots, 23 December 2026
 
 Same start save each, one run each, game minutes. Details in [QA_LOG.md](QA_LOG.md).

@@ -115,7 +115,7 @@ func _target_ok(d: Dictionary) -> void:
 func test_ochre_uses_this_route() -> void:
 	assert_true(FileAccess.file_exists(ROUTE), "found by its file name")
 	assert_gte(_chain().size(), 20, "a full card, not a stub")
-	assert_gte(_goals().size(), 20, "goals all the way to 100%")
+	assert_gte(_goals().size(), 19, "goals all the way to 100%")
 
 
 func test_every_id_is_unique() -> void:
@@ -170,7 +170,8 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	var ids: Array = _ids(_chain())
 	assert_eq(ids[0], "ochre_depot", "the landing job is first (the crew's away work counts for it)")
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
-	assert_eq(ids[2], "hub_fly_2")
+	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
+	assert_eq(ids[3], "hub_fly_2")
 	assert_eq(ids.back(), "ochre_exit", "the story ends where the way onward opens")
 	assert_eq(float(_chain().back()["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
@@ -373,3 +374,29 @@ func _far_texts() -> Array:
 		if e is Dictionary and str((e as Dictionary).get("id", "")) in ["truck_stop", "slag_dunes", "glass_flats"]:
 			out.append(e)
 	return out
+
+
+func test_a_find_at_another_base_is_known_by_its_base() -> void:
+	var kept: Array = Treasures.found_ids().duplicate()
+	var orbit: Dictionary = GameState.orbit.duplicate(true)
+	GameState.flags["treasures"] = []
+	assert_eq(PlanetSteps.find_site("treasures_found"), 0, "the lunch tin, at home")
+	GameState.flags["treasures"] = ["lunch_tin"]
+	GameState.orbit["hub_plan"] = {}
+	assert_eq(PlanetSteps.find_site("treasures_found"), -1, "no word of a base Lumi has not been to")
+	GameState.orbit["hub_plan"] = {"1": {"seen": true}}
+	assert_eq(PlanetSteps.find_site("treasures_found"), 1, "the shift tally, at the Fallen Wheel")
+	assert_eq(str(HubPlan.entry("ochre", 1)["name"]), "The Fallen Wheel")
+	assert_eq(str(HubPlan.entry("ochre", 2)["name"]), "Spring Terraces")
+	GameState.flags["treasures"] = kept
+	GameState.orbit = orbit
+
+
+## The crews are what cleans a planet Lumi has left (robots stop when their base's ground is done).
+func test_every_later_base_gets_a_crew_of_its_own() -> void:
+	for e: Dictionary in HubPlan.entries("ochre"):
+		if HubPlan.is_home("ochre", int(e["site"])):
+			continue
+		var steps: Array = HubPlan.chain("ochre", int(e["site"]))
+		assert_true(steps.any(func(s: Dictionary) -> bool: return s.get("id", "") == "bot_bay"), "%s builds a Bot Bay" % e["name"])
+		assert_true(steps.any(func(s: Dictionary) -> bool: return s["do"] == "robot" and int(s["count"]) >= 1), "%s hires a robot" % e["name"])

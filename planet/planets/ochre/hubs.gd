@@ -973,8 +973,8 @@ const BENCH_TREAD: float = 4.0
 const BENCH_RISE: float = 4.0
 const BENCH_A0: float = PI * 1.05
 const BENCH_A1: float = PI * 1.95
-const BENCH_CUT_A: float = PI * 1.4   # where the haul road goes through
-const BENCH_CUT_HALF: float = 4.5     # half its flat floor, metres
+const BENCH_CUT_A: float = PI * 1.44  # where the haul road goes through: wide enough for a straight walk to the outpost behind
+const BENCH_CUT_HALF: float = 9.0     # half its flat floor, metres
 const BENCH_CUT_SIDE: float = 7.0     # the benches step up again over this many metres
 
 
@@ -1030,7 +1030,8 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 	st.set_smooth_group(-1)
 	for j: int in spokes:
 		for i: int in prof.size() - 1:
-			for q: Array in [[j, i], [j + 1, i], [j, i + 1], [j + 1, i], [j + 1, i + 1], [j, i + 1]]:
+			# Clockwise from outside: the wall's collision only stops Lumi on a face's front.
+			for q: Array in [[j, i], [j, i + 1], [j + 1, i], [j + 1, i], [j, i + 1], [j + 1, i + 1]]:
 				var v: Array = grid[q[0]][q[1]]
 				st.set_color(v[1])
 				st.set_uv(v[2])

@@ -143,6 +143,7 @@ var _lm_col := Color(0.35, 0.55, 0.62)
 var _drift: float = 0.0
 var _drift_col := Color(0.86, 0.74, 0.55)
 var _sign_x: float = -3.8
+var _sign_z: float = -(CityLayout.YARD_HALF + 0.45)
 var _garden_rail := Vector3.ZERO
 var _lm_kind: String = ""
 var lm_kind_override: String = ""  # [v6hubs] set before build(): the landmark kind for this hub
@@ -190,6 +191,9 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 			await BuildBudget.check("dress:street_lines")
 			_build_street_lines()
 	await BuildBudget.check("dress:yard_paint")
+	if start_base and kit_yard:  # over the street north of the pad: its posts stood in the Bot Fabricator and under the rocket
+		_sign_x = 0.0
+		_sign_z = -12.4
 	if not kit_yard:  # [orbD] globe sites lay a kit ground patch instead
 		_build_yard_paint()
 	if biome != "dust_dunes":
@@ -1365,7 +1369,8 @@ func _pole(base: Vector3, h: float) -> Vector3:
 
 
 func _pole_tops() -> Array[Vector3]:
-	var y: float = CityLayout.YARD_HALF + 0.35
+	# The first yard's Bot Bay and lean-to stand on the old corners.
+	var y: float = 9.5 if start_base and kit_yard else CityLayout.YARD_HALF + 0.35
 	var tops: Array[Vector3] = []
 	for c: Vector2 in [Vector2(-y, -y), Vector2(y, -y), Vector2(y, y), Vector2(-y, y)]:
 		tops.append(Vector3(c.x, 5.4, c.y))
@@ -2720,7 +2725,7 @@ func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
 ## The district's name board over the back fence. Broken: one post snapped, the board hanging
 ## off the other, letters peeled away.
 func _build_name_sign(broken: bool) -> void:
-	var z: float = -(CityLayout.YARD_HALF + 0.45)
+	var z: float = _sign_z
 	var x: float = _sign_x
 	var wild: bool = layout.wild
 	var post: Color = Color(0.4, 0.3, 0.21, PAINT) if wild else Color(0.3, 0.31, 0.33, STEEL)
@@ -2900,7 +2905,7 @@ func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
 
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
 func _build_holo_sign() -> void:
-	var z: float = -(CityLayout.YARD_HALF + 0.45)
+	var z: float = _sign_z
 	var x: float = _sign_x
 	for sx: float in [-2.5, 2.5]:
 		var bp := Vector3(x + sx, 0, z)
@@ -2978,6 +2983,8 @@ func _build_planters() -> void:
 	# The far yard's Workbench and Bot Bay both face the middle of the pad.
 	var front_x := 3.8 if kit_yard and not start_base else 5.2
 	var spots: Array[Vector3] = [Vector3(-front_x, 0, 7.8), Vector3(front_x, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
+	if start_base and kit_yard:  # on the first pad's rim, between its machines (VerdanceSite.START_YARD_ANCHORS)
+		spots = [Vector3(-9.9, 0, 9.3), Vector3(6.1, 0, 10.0), Vector3(-8.6, 0, -10.0), Vector3(8.3, 0, -9.9), Vector3(10.0, 0, 5.2)]
 	var flowers: Array[String] = ["flower_gazania", "flower_heliophila", "celandine_01", "dandelion_01"]
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)

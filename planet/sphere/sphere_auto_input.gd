@@ -12,11 +12,16 @@ var _t: float = 0.0
 var _jump: bool = false
 ## [orbD] Detour round obstacles (lap tests): with `body` set, when it stalls for STALL_S while
 ## pushing ahead, it sidesteps, passes, and steps back onto its line (alternating sides if the
-## first side is blocked too), so a junk mound or a prop never ends a lap test.
+## first side is blocked too), so a prop never ends a lap test. Trash he can stand on is hopped
+## onto first, up to HOPS times in a row (JunkSolids.ahead), as a player would.
 var body: CharacterBody3D
 const STALL_S: float = 0.6
 const SIDE_S: float = 1.4
 const PASS_S: float = 1.6
+const HOPS: int = 4
+const HOP_S: float = 0.6
+var _hops: int = 0
+var _hop_t: float = 0.0
 var _stall: float = 0.0
 var _phase: int = 0  # 0 ahead, 1 side, 2 pass, 3 back
 var _phase_t: float = 0.0
@@ -36,6 +41,10 @@ func update(delta: float) -> void:
 		if _t >= jump_every:
 			_t = 0.0
 			_jump = true
+	_hop_t -= delta
+	if _hop_now:
+		_hop_now = false
+		_jump = true
 
 
 func get_world_move(_cam_yaw: float) -> Vector3:
@@ -67,7 +76,15 @@ func _detour(delta: float) -> void:
 			_free_t += delta
 			if _free_t > 12.0:
 				_escal = 0
-			if _stall >= STALL_S:
+			if not _win_stalled and _hop_t < -1.0:
+				_hops = 0
+			if _win_stalled and _hops < HOPS and _hop_t <= 0.0 and JunkSolids.ahead(body, _way()):
+				_hops += 1
+				_hop_t = HOP_S
+				_hop_now = true
+				_stall = 0.0
+				_win_stalled = false
+			elif _stall >= STALL_S:
 				_go_side()
 		1:  # sideways: blocked this way too -> the other way, longer
 			_net += _side * delta
@@ -95,7 +112,17 @@ func _detour(delta: float) -> void:
 				_free_t = 0.0
 
 
+var _hop_now: bool = false
 var _escal: int = 0
+
+
+## Where the stick points in the world: it is read in the camera's frame (Patch._move).
+func _way() -> Vector3:
+	var cam: Variant = body.get("sphere_cam")
+	var f: Basis = cam.get("frame") if cam is Object and "frame" in cam else body.global_basis
+	return f.x * stick.x + f.z * stick.z
+
+
 const WINDOW_S: float = 0.5
 const WINDOW_MIN_M: float = 0.6
 var _win_t: float = 0.0
@@ -124,6 +151,11 @@ func boost_held() -> bool:
 
 func jump_pressed() -> bool:
 	return active and _jump
+
+
+## A hop is a full one: the button stays down.
+func jump_held() -> bool:
+	return active
 
 
 func scoop_held() -> bool:

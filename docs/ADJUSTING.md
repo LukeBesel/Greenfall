@@ -332,6 +332,12 @@ Nothing stands after a landing. The start yard has the crashed pod, a broken wor
 
 Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
+**Where each machine of the start yard stands: `VerdanceSite.START_YARD_ANCHORS`** (metres from the pad's middle, north is -z; used by the start yard of every planet unless its own builder says otherwise). Every machine has ground of its own with room to walk round it. The feeder pad and the recycler have anchors too (`stations`, `recycler`), and the belts are built to fit between them. After moving anything, run `tests/test_yard_spots.gd`, `tests/test_hub_sites.gd`, and the check that builds everything and measures the real models:
+
+`godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
+
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime and Tidewell keep their older spots (`CAMP_YARD_ANCHORS`), because their own camp buildings stand where this plan puts machines; they still need a plan of their own.
+
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
@@ -469,6 +475,7 @@ A pile is the hex's own pieces lying on each other: nothing is drawn that cannot
 - `piece_scale` (1.6) and `fill_room` (0.85): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
 - `slide` (0.8): when a pile is first drawn its pieces slide sideways wherever they could lie lower by more than this per metre, so no thin towers stand. Lower = flatter piles.
 - What is drawn decides how pieces lie (`planet/orbit/heap_settle.gd`): each comes down until its real mesh rests on the real meshes under it. `tests/test_heap_settle.gd` measures every piece and fails when one hangs over 10 cm.
+- `climb` (`rim_m` 0.5, `side_deg` 36): the solid body's edge stands at most this high and its side rises at most this steeply, so one hop gets Lumi up. Where the pieces stand steeper his feet go a little into them (0.1 m on average, 0.5 m at worst). Higher values: closer to the drawn pile, more hops. Check with `--pile-walk` (docs/TOOLS.md).
 - `skirt_pull` (2.2): how tightly the loose litter round a pile lies to its foot.
 - Pieces above settle when one under them goes, only near Lumi; far piles are settled when he comes near.
 - Big loose junk (a machine, a set, a full bag) is solid near Lumi too: `planet/orbit/junk_solids.gd`, `MIN_WIDE_M` and `MIN_BULK_M3` decide what counts as big, `BODIES` (12) how many at once.
