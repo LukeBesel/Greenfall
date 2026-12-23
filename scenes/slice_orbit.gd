@@ -239,6 +239,9 @@ func build(p_world: Node3D) -> void:
 	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
 	w.add_child(rain_bed)
 	rain_bed.setup(w)
+	var weather_sounds := WeatherSounds.new()  # quiet beds of the planet's weather (audio/weather_sounds.gd)
+	w.add_child(weather_sounds)
+	weather_sounds.setup(w)
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before hud")
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):

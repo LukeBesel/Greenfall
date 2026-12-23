@@ -2,7 +2,7 @@ class_name AreaSounds
 extends RefCounted
 ## Recorded sounds that belong to one part of the game (a chapter, a planet's weather, the landmarks):
 ## one file per area, data/sounds/<area>.json, so many hands can add sounds without editing one table.
-##   {"sounds": {"tw_lost_bell": ["tw_lost/tw_lost_bell_1.ogg", ...]}, "loops": ["tw_lost_under"]}
+##   {"sounds": {"tw_lost_bell": ["tw_lost/tw_lost_bell_1.ogg", ...]}, "loops": ["tw_lost_under"], "gain_db": -8.0}
 ## Paths are under audio/sfx/. Made by tools/build_area_sounds.py from tools/sounds/<area>.py; sources
 ## and licences: docs/sounds/<area>.md. A sound is loaded when it is first asked for, not at the start:
 ## most of them belong to a planet the player is not on.
@@ -24,12 +24,17 @@ static func table() -> Dictionary:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR.path_join(file)))
 		var loops: Array = data.get("loops", [])
 		for sound: String in data.get("sounds", {}):
-			_table[sound] = {"files": data["sounds"][sound], "loop": sound in loops}
+			_table[sound] = {"files": data["sounds"][sound], "loop": sound in loops, "gain_db": float(data.get("gain_db", 0.0))}
 	return _table
 
 
 static func has(sound: String) -> bool:
 	return table().has(sound)
+
+
+## dB on a one-shot in play: an area's files are mastered for a film, a small action wants less.
+static func gain_db(sound: String, tag: String) -> float:
+	return float(_table[sound]["gain_db"]) if tag != "film" and has(sound) else 0.0
 
 
 static func is_loop(sound: String) -> bool:

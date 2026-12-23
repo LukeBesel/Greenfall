@@ -2,6 +2,7 @@
 from build_sounds import L, fs
 
 TITLE = "Engine Nine (Anvil)"
+GAIN_DB = -8.0  # as loud as the game's older sounds of the same kind (docs/sounds/notes/AUDIT.md)
 
 LOCO, CAB = fs(438766), fs(480818)      # a steam locomotive idling, then leaving; inside a cab
 HISS, YARD = fs(686057), fs(675302)     # steam at idle; wagons meeting in a yard, then steam

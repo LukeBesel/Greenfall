@@ -95,5 +95,6 @@
  "loops": [
   "tw_lost_glass_turn",
   "tw_lost_under"
- ]
+ ],
+ "gain_db": -8.0
 }

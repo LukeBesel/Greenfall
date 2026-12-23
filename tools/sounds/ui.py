@@ -4,6 +4,7 @@ Played by ui/ui_sounds.gd or by a screen itself. The builder adds 0.05 s of fade
 from build_sounds import L, fs, note, KALIMBA, MARIMBA, A4, D4, D5
 
 TITLE = "the screens"
+GAIN_DB = -12.0  # as loud as the game's older sounds of the same kind (docs/sounds/notes/AUDIT.md)
 SOFT, SNAP, GLASS, TAP = fs(732816), fs(477706), fs(668383), fs(750593)
 FLICK, SMALL, LATCH = fs(718692), fs(557509), fs(213396)
 AIR, CLOTH = fs(521820), fs(493505)

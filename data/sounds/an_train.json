@@ -79,5 +79,6 @@
   "an_train_rails",
   "an_train_run_fast",
   "an_train_run_slow"
- ]
+ ],
+ "gain_db": -8.0
 }

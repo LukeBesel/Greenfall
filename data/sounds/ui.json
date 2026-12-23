@@ -69,5 +69,6 @@
    "ui/ui_place_2.ogg"
   ]
  },
- "loops": []
+ "loops": [],
+ "gain_db": -12.0
 }

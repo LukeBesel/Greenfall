@@ -3,6 +3,7 @@ Names are called by planet/planets/tidewell/lost_sounds.gd. Cuts were chosen by 
 from build_sounds import L, fs
 
 TITLE = 'Tidewell, "The lost ferry"'
+GAIN_DB = -8.0  # as loud as the game's older sounds of the same kind (docs/sounds/notes/AUDIT.md)
 
 FINE = {
     "tw_lost_log": "stiff pages: paper crackles in small sharp ticks as it bends",

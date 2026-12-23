@@ -13,6 +13,7 @@ and meta/<freesound id>.json {"title", "user", "lic"}. The recipes are in tools/
       return {"tw_lost_under": (-34, 14.0, 3.0, [L(fs(567347), 4.0, 17.5, hi=900)])}
   FINE = {"tw_lost_winch": "a pawl: clicks are what it is"}  # sounds that may fail the click rule, and why
 
+  GAIN_DB = -8.0  # optional: how much softer the area's one-shots play in the game (film cues and loops as mixed)
 It writes audio/sfx/<area>/, data/sounds/<area>.json and the source list docs/sounds/<area>.md, and
 measures every file as tools/check_audio.py does. It ends with an error if a sound fails or a source
 is not CC0.
@@ -111,7 +112,7 @@ def main():
             good = measure(name, write(ARGS.area, name, k, x, stereo), x, fine) and good
     sources(ARGS.area, getattr(mod, "TITLE", ARGS.area), used)
     data = {"_doc": "Made by tools/build_area_sounds.py from tools/sounds/%s.py. Sources: docs/sounds/%s.md." % (ARGS.area, ARGS.area),
-            "sounds": table, "loops": sorted(loops)}
+            "sounds": table, "loops": sorted(loops), "gain_db": getattr(mod, "GAIN_DB", 0.0)}
     with open(os.path.join(ROOT, "data/sounds", ARGS.area + ".json"), "w") as f:
         json.dump(data, f, indent=1)
         f.write("\n")

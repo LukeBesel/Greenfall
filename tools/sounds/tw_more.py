@@ -3,6 +3,7 @@ the water (tw_song_). Cuts were chosen by measurement, not by ear."""
 from build_sounds import L, fs
 
 TITLE = "Tidewell, the mail boat, the walking forest and the whale"
+GAIN_DB = -8.0  # as loud as the game's older sounds of the same kind (docs/sounds/notes/AUDIT.md)
 FINE = {
     "tw_song_net_off": "an old rope giving under strain: it creaks in many small ticks",
 }

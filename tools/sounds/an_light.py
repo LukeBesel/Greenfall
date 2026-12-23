@@ -2,6 +2,7 @@
 from build_sounds import L, fs
 
 TITLE = "The home light (Anvil)"
+GAIN_DB = -8.0  # as loud as the game's older sounds of the same kind (docs/sounds/notes/AUDIT.md)
 
 CRANE, CHAIN = fs(438133), fs(453383)     # a factory's overhead crane; a chain hoist
 BOILER, BURN = fs(50590), fs(390562)      # a boiler's doors and draught; a furnace burning

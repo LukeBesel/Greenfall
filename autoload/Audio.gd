@@ -432,7 +432,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.stream_paused = false
 	p.stream = list[pick_take(sound, list.size())]
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
-	p.volume_db = volume_db + trim
+	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
 	p.play()
 	if sound_log:
@@ -970,10 +970,15 @@ func get_music_intensity() -> float:
 	return float(_music.get("intensity")) if _music else 0.0
 
 
+## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
+func can_sting() -> bool:
+	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+
+
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
 ## "robot_built", "level_up". Routed to the Jingles bus ([v10snd]; was Music).
 func music_sting(sting_name: String) -> void:
-	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
+	if not can_sting():
 		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:

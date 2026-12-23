@@ -60,6 +60,8 @@ var _was_paused: bool = false
 var _was_3d_off: bool = false
 var _world_hidden: bool = false
 var _had_sound: bool = false
+var _said_title: bool = false
+var _said_close: bool = false
 
 
 ## Rolls in the scene now. Objectives.guide_off asks every frame, and reads the world's children only then.
@@ -209,6 +211,12 @@ func _process(delta: float) -> void:
 		_show_t = minf(_show_t, DevHooks.get_f("credits-hold", 0.0))
 	_veil.color.a = 1.0 - smoothstep(0.0, 1.8, _show_t)
 	_place_words()
+	Audio.loop("ending_drift", smoothstep(0.0, 3.0, _show_t) * (1.0 - smoothstep(END_S - 2.0, END_S, _show_t)))
+	if _show_t >= FALL_FROM and not _said_title:
+		_said_title = true
+		Audio.film_cue("ending_title", 1.0, 0.0)
+	if _show_t >= END_S - 1.0:
+		_say_close()
 	if _show_t >= END_S:
 		skip()
 
@@ -224,11 +232,21 @@ func _input(event: InputEvent) -> void:
 		skip()
 
 
+func _say_close() -> void:
+	if _said_close:
+		return
+	_said_close = true
+	Audio.play("ending_close", 1.0, 0.0, 0.0, "film")
+
+
 ## Fades to black, then gives the game back.
 func skip() -> void:
 	if _done:
 		return
 	_done = true
+	Audio.loop("ending_drift", 0.0)
+	if _show_t >= 0.0:
+		_say_close()
 	_veil.visible = true
 	if _globe == null:  # still on the way to black: straight back
 		_veil.color.a = 0.0

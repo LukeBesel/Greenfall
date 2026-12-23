@@ -495,7 +495,7 @@ func _ring_bell(frame: Node3D) -> void:
 	for k: int in 6:
 		var lean: float = 0.42 * pow(0.72, k) * (1.0 if k % 2 == 0 else -1.0)
 		if k < 4:
-			tw.tween_callback(Sounds.play.bind("bell", "tidewell_bell", 1.35, -4.0 - 2.5 * k))
+			tw.tween_callback(Sounds.play.bind("bell", "tidewell_bell", 1.35, -4.0, 2.5 * k))
 		tw.tween_property(bell, "rotation:x", lean, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(bell, "rotation:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
@@ -771,7 +771,7 @@ func _sound_here() -> void:
 		if v > 0.45 and not wet[0]:
 			wet[0] = true
 			if Audio.has_sound("tw_lost_line_splash"):
-				Audio.play("tw_lost_line_splash", 1.0, -9.0)
+				Audio.play("tw_lost_line_splash")
 			Vfx.burst("puff", lead.global_position, Color(0.9, 0.97, 1.0, 0.7), 0.7)
 		if _card != null:
 			_card.caption = tr("%d m") % roundi(depth * v), 0.0, 1.0, float(cfg["lower_s"])).set_trans(Tween.TRANS_SINE)

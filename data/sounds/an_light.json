@@ -88,5 +88,6 @@
   "an_light_furnace",
   "an_light_ladle_glow",
   "an_light_lamp"
- ]
+ ],
+ "gain_db": -8.0
 }

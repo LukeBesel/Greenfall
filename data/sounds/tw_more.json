@@ -158,5 +158,6 @@
  "loops": [
   "tw_grove_air",
   "tw_mail_engine"
- ]
+ ],
+ "gain_db": -8.0
 }
