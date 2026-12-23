@@ -17863,6 +17863,30 @@ msgstr "Räum den Kai frei, dann weck den Schiffsbelader."
 msgid "The canal ran dry when the pumps stopped. Stillwater can fill it again."
 msgstr "Der Kanal fiel trocken, als die Pumpen stehen blieben. Stillwasser kann ihn wieder füllen."
 
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].text
+msgid "Find the wheel's lost buckets: %d / %d"
+msgstr "Finde die verlorenen Schaufeln des Rads: %d / %d"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].clear_text
+msgid "Clear the marked hex. One of the wheel's buckets is under it."
+msgstr "Mach das markierte Hexfeld sauber. Darunter liegt eine Schaufel des Rads."
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].carry_text
+msgid "Take the bucket to the rack by the wheel: %d / %d"
+msgstr "Bring die Schaufel zum Gestell am Rad: %d / %d"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].prompt
+msgid "pick up the bucket"
+msgstr "die Schaufel aufheben"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].take_prompt
+msgid "hang the bucket on the rack"
+msgstr "die Schaufel ans Gestell hängen"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
+msgid "Five buckets, all back in a row. The wheel can dig again."
+msgstr "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann wieder graben."
+
 #: data/planets.json:anvil.hubs[bucket_bend].name
 msgid "Bucket Bend"
 msgstr "Schaufelkurve"
@@ -17878,6 +17902,18 @@ msgstr "Fang dort an, wo das Schaufelrad über das Wasser ragt."
 #: data/planets.json:anvil.hubs[bucket_bend].reason
 msgid "The barges are stuck nose to tail in the bend. Clear the canal for them."
 msgstr "Die Kähne stecken dicht an dicht in der Biegung fest. Räum den Kanal für sie frei."
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].text
+msgid "Set the small rain funnels upright: %d / %d"
+msgstr "Stell die kleinen Regentrichter auf: %d / %d"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].prompt
+msgid "set the funnel upright"
+msgstr "den Trichter aufstellen"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].done
+msgid "Seven funnels are up again. Now it only has to rain."
+msgstr "Sieben Trichter stehen wieder. Jetzt muss es nur noch regnen."
 
 #: data/planets.json:anvil.hubs[raincatch].name
 msgid "Raincatch"
@@ -17898,6 +17934,22 @@ msgstr "Folge den Rohren von den Becken aus und weck dann den Großen Trichter."
 #: data/planets.json:anvil.hubs[raincatch].reason
 msgid "These funnels caught rain for the whole works. The canal needs that water."
 msgstr "Diese Trichter haben Regen für das ganze Werk gesammelt. Der Kanal braucht das Wasser."
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].text
+msgid "Stack the potters' bricks: %d / %d"
+msgstr "Staple die Ziegel der Töpfer: %d / %d"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].clear_text
+msgid "Clear the marked hex. The potters left bricks under it."
+msgstr "Mach das markierte Hexfeld sauber. Darunter haben die Töpfer Ziegel liegen lassen."
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].prompt
+msgid "stack the bricks"
+msgstr "die Ziegel stapeln"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].done
+msgid "Seven neat stacks. The potters could start again tomorrow."
+msgstr "Sieben ordentliche Stapel. Die Töpfer könnten morgen wieder anfangen."
 
 #: data/planets.json:anvil.hubs[kiln_street].name
 msgid "Kiln Street"
@@ -17950,6 +18002,18 @@ msgstr "Räum den Fuß des Hangs frei und weck dann das Stellwerk."
 #: data/planets.json:anvil.hubs[switchback_yard].reason
 msgid "Loaded wagons still sit on the climb. Clear the bank and they can roll down."
 msgstr "Auf der Steigung stehen noch beladene Wagen. Räum den Hang frei, dann können sie hinunterrollen."
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].text
+msgid "Oil the engine wheels: %d / %d"
+msgstr "Öle die Räder der Loks: %d / %d"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].prompt
+msgid "oil the wheels"
+msgstr "die Räder ölen"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
+msgid "Not one squeak left. The engines can roll out now."
+msgstr "Kein Quietschen mehr. Die Loks können jetzt hinausrollen."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -18046,6 +18110,30 @@ msgstr "Fang beim Verteilerbaum an und arbeite dich die Reihen entlang."
 #: data/planets.json:anvil.hubs[pipe_orchard].reason
 msgid "Someone has planted a fruit tree between the pipes. Give it clean water."
 msgstr "Jemand hat zwischen den Rohren einen Obstbaum gepflanzt. Gib ihm sauberes Wasser."
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].text
+msgid "Find the bridge's steel beams: %d / %d"
+msgstr "Finde die Stahlträger der Brücke: %d / %d"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].clear_text
+msgid "Clear the marked hex. A beam from the bridge is under it."
+msgstr "Mach das markierte Hexfeld sauber. Darunter liegt ein Träger der Brücke."
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].carry_text
+msgid "Take the beam to the trestles by the stacks: %d / %d"
+msgstr "Bring den Träger zu den Böcken bei den Schloten: %d / %d"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].prompt
+msgid "pick up the beam"
+msgstr "den Träger aufheben"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].take_prompt
+msgid "lay the beam on the trestles"
+msgstr "den Träger auf die Böcke legen"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].done
+msgid "That's every beam. The bridge can be whole again."
+msgstr "Das sind alle Träger. Die Brücke kann wieder ganz werden."
 
 #: data/planets.json:anvil.hubs[twin_flues].name
 msgid "Twin Flues"
