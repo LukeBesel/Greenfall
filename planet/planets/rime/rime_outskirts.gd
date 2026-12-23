@@ -54,12 +54,12 @@ const ROUTE_STEPS: int = 20        # steps either side: a detour of up to 120 m
 enum {K_TRESTLE, K_PIPE, K_TRESTLE_FAR, K_PIPE_FAR, K_PIER, K_VALVE, K_RISER, K_POLE, K_LAMP, K_LENS_OFF, K_LENS_ON,
 	K_HUT_A, K_HUT_B, K_FIRE, K_SLEDGE_FUEL, K_SLEDGE_CARGO, K_SNOWCAT, K_DRUMS, K_PYLON,
 	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_DRIFT, K_POND,
-	K_CRAG_A, K_CRAG_B, K_CRAG_C, K_HORN_A, K_HORN_B, K_BERG_A, K_BERG_B, K_ARCH, K_ROCKS_A, K_ROCKS_B, K_SASTRUGI,
+	K_CRAG_A, K_CRAG_B, K_CRAG_C, K_HORN_A, K_HORN_B, K_BERG_A, K_BERG_B, K_ARCH, K_ROCKS_A, K_ROCKS_B,
 	K_DERRICK, K_TANKS, K_CUTTER, K_DOME, K_BOXES, K_SPARE, K_FENCE, K_COUNT}
 const NAMES: PackedStringArray = ["Trestle", "Pipe", "TrestleFar", "PipeFar", "Pier", "Valve", "Riser", "Pole", "Lamp", "LensOff", "LensOn",
 	"HutA", "HutB", "FireRing", "SledgeFuel", "SledgeCargo", "Snowcat", "Drums", "Pylon",
 	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC", "Drift", "Pond",
-	"CragA", "CragB", "CragC", "HornA", "HornB", "BergA", "BergB", "Arch", "RocksA", "RocksB", "Sastrugi",
+	"CragA", "CragB", "CragC", "HornA", "HornB", "BergA", "BergB", "Arch", "RocksA", "RocksB",
 	"Derrick", "Tanks", "Cutter", "Dome", "Boxes", "SparePipe", "Fence"]
 const HUT_SIZE := Vector3(4.4, 2.3, 3.0)
 
@@ -76,7 +76,7 @@ const LAND_TALL: Array[int] = [K_HORN_A, K_HORN_B, K_DERRICK]
 const LAND_NEAR: Array[int] = [K_CRAG_A, K_BERG_A, K_CRAG_B, K_ARCH, K_BERG_B, K_CRAG_C]
 const LAND_WORKS: Array[int] = [K_BOXES, K_CUTTER, K_TANKS, K_DOME, K_SPARE]
 const LAND_FAR_M: float = 120.0    # past this the heavy ones are drawn with a simpler version
-const SMALL_M: float = 240.0       # boulders and carved snow
+const SMALL_M: float = 240.0       # boulders
 
 signal keep_out_late(cells: PackedInt32Array)
 signal rebuilt
@@ -672,11 +672,11 @@ func _wind(d: Vector3) -> float:
 	return _angle.get_noise_3dv(d * R * 0.5) * PI
 
 
-## Small things on an otherwise empty hex: a few boulders or a patch of wind-carved snow.
+## A few boulders on an otherwise empty hex.
 func _small(c: int, out: Array) -> void:
 	if DevHooks.has("rimeout-plain"):
 		return
-	if _hash01(c, 21) < 0.74 or _line_cells.has(c):
+	if _hash01(c, 21) < 0.88 or _line_cells.has(c):
 		return
 	var d: Vector3 = grid.centers[c]
 	if _hub_m(d) < HUB_FREE_M + 12.0:
@@ -690,11 +690,7 @@ func _small(c: int, out: Array) -> void:
 	d = (d + (f.x * rng.randf_range(-3.0, 3.0) + f.z * rng.randf_range(-3.0, 3.0)) / R).normalized()
 	f = SphereGrid.frame(d)
 	var sc: float = rng.randf_range(0.7, 1.25)
-	var kind: int = K_SASTRUGI
-	var roll: float = rng.randf()
-	if roll < 0.36:
-		kind = K_ROCKS_A if rng.randf() < 0.5 else K_ROCKS_B
-	# (carved snow lies on the slope it was cut from: tipped with the ground)
+	var kind: int = K_ROCKS_A if rng.randf() < 0.5 else K_ROCKS_B
 	var up: Vector3 = d
 	var hx: float = terrain.height((d + f.x * (3.0 / R)).normalized()) - terrain.height((d - f.x * (3.0 / R)).normalized())
 	var hz: float = terrain.height((d + f.z * (3.0 / R)).normalized()) - terrain.height((d - f.z * (3.0 / R)).normalized())
@@ -1122,17 +1118,15 @@ func _m_land(k: int) -> void:
 			m = Land.boulders(89, 5, 1.15)
 		K_ROCKS_B:
 			m = Land.boulders(97, 4, 0.8)
-		K_SASTRUGI:
-			m = Land.sastrugi(101)
 	if m != null:
 		var ice: bool = k in [K_BERG_A, K_BERG_B, K_ARCH]
-		m.surface_set_material(0, Land.material("ice" if ice else ("carved" if k == K_SASTRUGI else "rock")))
-		_set_mesh(k, m, null, k != K_SASTRUGI, true)
+		m.surface_set_material(0, Land.material("ice" if ice else "rock"))
+		_set_mesh(k, m, null, true, true)
 		if k == K_ARCH:  # (walked through)
 			_col[k] = [[Vector3(-4.75, 1.4, 0), Vector3(3.6, 5.0, 4.4)], [Vector3(4.75, 1.4, 0), Vector3(3.2, 5.0, 4.0)]]
 		elif k == K_ROCKS_A or k == K_ROCKS_B:
 			_col[k] = Land.solids(m, 3, 0.35, 1.2)
-		elif k != K_SASTRUGI:
+		else:
 			_col[k] = Land.solids(m, 5, 1.0, 7.0)
 		return
 	var b := _b("ruin")

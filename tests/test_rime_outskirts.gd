@@ -286,9 +286,6 @@ func test_the_shapes_are_light_grounded_and_solid_where_they_look_it() -> void:
 			tris += AutoLod.triangles(m.surface_get_arrays(s))
 		var works: bool = k >= names.find("Derrick")
 		assert_lt(tris, 40000 if works else 4500, "%s: triangles" % names[k])  # (the works have a far version)
-		if names[k] == "Sastrugi":
-			assert_lt(box.end.y, 0.7, "carved snow is walked over")
-			continue
 		assert_true(col.has(k), "%s is solid" % names[k])
 		for c: Array in col.get(k, []):
 			var part := AABB((c[0] as Vector3) - (c[1] as Vector3) * 0.5, c[1])

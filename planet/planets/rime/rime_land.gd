@@ -1,8 +1,8 @@
 extends RefCounted
 ## [rime] What stands out of the snow between Rime's bases (planet/planets/rime/rime_outskirts.gd puts it
 ## there): shapes made in code, once each, for one MultiMesh a kind.
-##   land: rock crags, tall horns that show over the near horizon, glacier blocks, ice arches, boulders,
-##   wind-carved snow. Rock and ice share rime_land.gdshader.
+##   land: rock crags, tall horns that show over the near horizon, glacier blocks, ice arches and
+##   boulders. Rock and ice share rime_land.gdshader.
 ##   worn-out works: a broken drill tower, a fuel depot sunk in the snow, an ice cutter with its wheel,
 ##   a bare dome, cargo boxes under a drift, spare pipe, snow fences.
 ## Lumi's horizon on this small moon is only about 100 m away, so what should be seen from afar is tall.
@@ -15,7 +15,7 @@ const SMOOTH_COS: float = 0.8  # corners flatter than about 37 degrees are drawn
 static var _mats: Dictionary = {}
 
 
-## what: rock, ice, carved (snow that shows once the ground is clean) or heap (snow against the old works).
+## what: rock, ice or heap (snow against the old works).
 static func material(what: String) -> ShaderMaterial:
 	var key: String = what
 	var ice: bool = what == "ice"
@@ -23,7 +23,6 @@ static func material(what: String) -> ShaderMaterial:
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter("ice", 1.0 if ice else 0.0)
-		m.set_shader_parameter("carved", 1.0 if what == "carved" else 0.0)
 		m.set_shader_parameter("heap", 1.0 if what == "heap" else 0.0)
 		m.set_shader_parameter("bands", 0.9 if ice else 0.62)
 		m.set_shader_parameter("rock_alb", AssetLib.tex("quarry_wall", "diff"))
@@ -290,37 +289,6 @@ static func _stone(s: Soup, nz: FastNoiseLite, c: Vector3, size: Vector3, yaw: f
 			var c0 := Color(0, clampf(0.55 + rows[i][k].y / (size.y * 1.4), 0.5, 1.0), 0)
 			var c1 := Color(0, clampf(0.55 + rows[i + 1][k].y / (size.y * 1.4), 0.5, 1.0), 0)
 			s.quad(rows[i + 1][k], rows[i + 1][j], rows[i][j], rows[i][k], c1, c1, c0, c0)
-
-
-## Snow the wind has carved: a handful of low blades, steep to windward and long to leeward (+X).
-static func sastrugi(sd: int) -> ArrayMesh:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = sd
-	var s := Soup.new()
-	var c := Color(1, 1, 0)
-	for i: int in 7:
-		var o := Vector3(rng.randf_range(-4.5, 3.0), 0, (i - 3) * 1.15 + rng.randf_range(-0.3, 0.3))
-		var ln: float = rng.randf_range(2.6, 5.2)
-		var h: float = rng.randf_range(0.13, 0.27)
-		var wd: float = rng.randf_range(0.55, 0.95)
-		const N := 9
-		const M := 4
-		var rows: Array[PackedVector3Array] = []
-		var bend: float = rng.randf_range(-0.5, 0.5)
-		for a: int in N + 1:
-			var t: float = float(a) / N
-			var top: float = h * smoothstep(0.0, 0.16, t) * pow(1.0 - t, 0.8) * 1.25
-			var half: float = wd * (0.25 + 0.75 * smoothstep(0.0, 0.35, t)) * (1.0 - 0.6 * t)
-			var row := PackedVector3Array()
-			for m: int in M + 1:
-				var q: float = lerpf(-1.0, 1.0, float(m) / M)
-				var y: float = top * (1.0 - pow(absf(q), 1.5)) - 0.05 * absf(q) - 0.02
-				row.append(o + Vector3(t * ln - (1.0 - q * q) * 0.35 * (1.0 - t), y, q * half + bend * t * t + 0.08 * sin(t * 9.0 + i)))
-			rows.append(row)
-		for a: int in N:
-			for m: int in M:
-				s.quad(rows[a][m], rows[a + 1][m], rows[a + 1][m + 1], rows[a][m + 1], c, c, c, c)
-	return s.mesh()
 
 
 # --- What the mine left -----------------------------------------------------------------------
