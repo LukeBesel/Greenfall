@@ -88,7 +88,7 @@ tools/make_builds.sh GODOT OUT_FOLDER
   needs a Mac. It needs nothing but Git for Windows and the PowerShell that comes with Windows. The zip is
   unpacked into `OUT_FOLDER/unpacked`, compared with the export, and `Greenfall.exe` is started from there
   without a window. It uses its own user folder, so your saves and settings stay untouched. The unpacked
-  game stays there, ready to play. The start check alone takes 3 minutes.
+  game stays there, ready to play.
 
 A script error, a crash or a game that never gets ready stops the run with a line that starts with `FAIL`.
 The logs are in the output folder: `import.log`, `windows.log` and, on Windows, `start/start.log`.
