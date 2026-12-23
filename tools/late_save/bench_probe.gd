@@ -113,6 +113,10 @@ func _run() -> void:
 	if not v.is_empty():
 		say("frames %d: mean %.2f ms, median %.2f, worst 5%% %.2f, worst 1%% %.2f, longest %.2f, over 33 ms %d" % [v.size(), sum / 1000.0 / v.size(), v[v.size() / 2] / 1000.0,
 			v[int(v.size() * 0.95)] / 1000.0, v[int(v.size() * 0.99)] / 1000.0, v[-1] / 1000.0, over])
+	var g := so.w.get("garden") as Garden
+	var hl := so.w.get("hex_levels") as HexLevels
+	say("at the end: %d robots, %d hexes tracked, %d of them sampled, %d plant slots, %d hexes still growing" % [so.crews.crew.units.size(), hl.levels.size(),
+		hl.levels.size() - hl._rest.size(), g.slot_species.size(), g._growing_spans(true).size() / 2])
 	if DevHooks.has("ls-digest"):
 		_digest()
 	await _saves()
