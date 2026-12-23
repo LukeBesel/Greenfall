@@ -87,7 +87,9 @@ func free_thing(n: Variant) -> void:
 
 func own_thing(n: Node3D, r: float, prompt: Callable, on_use: Callable, enabled: Callable) -> void:
 	var use: Interactables = world.get("interactables") as Interactables
-	use.mark_build(use.register(n, r, prompt, on_use, enabled), true)
+	var e: Dictionary = use.register(n, r, prompt, on_use, enabled)
+	e["over_sled"] = true  # the hover-sled parked beside it: the nearer of the two has E
+	use.mark_build(e, true)
 
 
 func lumi() -> Vector3:
@@ -149,7 +151,10 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 		cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 17.0).set_trans(Tween.TRANS_SINE)
 	film.fade_to(0.0, 1.0)
 	await film.hold(1.4)
+	var wren := world.get("wren") as Wren
 	for l: Variant in def["last"]:
+		if wren != null:
+			wren._pass[tr(str(l))] = true  # heard here also before this planet has a signal tower
 		film.wren(tr(str(l)))
 		if await film.hold(4.6):
 			break
