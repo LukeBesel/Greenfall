@@ -640,7 +640,7 @@ func fly(from_hub: int, to_hub: int, duration: float) -> void:
 	_drag = false
 	_spin = Vector2.ZERO
 	_homing = false
-	Audio.play("whoosh", 0.5, -4.0)
+	Audio.play("whoosh", 0.5, -14.0)
 
 
 ## Open, and not in the middle of a flight.

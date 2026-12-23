@@ -37,6 +37,7 @@ const SITE_SHED: int = Land.SITE_SHED
 const SITE_KILN: int = Land.SITE_KILN
 const SITE_QUARRY: int = Land.SITE_QUARRY
 const POLL_S: float = 0.3
+const RUN_LEVEL: float = 0.5  # the engine's loops, under everything the player does
 const HORN: String = "nine_horn"
 const DUSK: float = 0.79          # the hour of the last scene (SkyDirector.time_of_day)
 const EYE_BACK_M: float = 22.0
@@ -133,6 +134,8 @@ var _chain: MeshInstance3D
 var _bells: Dictionary = {}       # "run1:0" -> {"m", "part", "node"}
 var _lanterns: Node3D
 var _joint_m: float = 0.0
+var _throttle: float = 0.0
+var _ran_ms: float = 0.0  # the fastest since it last stood
 var _puff_t: float = 0.0
 var _bot_t: float = 0.0
 var _bot_side: bool = false
@@ -163,7 +166,7 @@ func _process(delta: float) -> void:
 
 
 func _exit_tree() -> void:
-	Audio.loop("cradle_drive", 0.0)
+	_run_sound(0.0, false)
 
 
 # --- How far the story is ---------------------------------------------------------------------------
@@ -501,8 +504,7 @@ func _engine_words() -> String:
 func _use_engine() -> void:
 	match part():
 		"wake":
-			Audio.play("clank", 0.8, -4.0)
-			Audio.play("steam", 0.9, -8.0)
+			Audio.play("an_train_start")
 			_count("wake", 3)
 			_lamps(true)
 			_say("cab")
@@ -567,7 +569,7 @@ func _climb() -> void:
 	_side_down = true
 	if part() == "shunt":
 		_say("yard")
-	Audio.play("clunk", 1.1, -9.0)
+	Audio.play("an_train_sit")
 	_keep()
 
 
@@ -577,7 +579,7 @@ func _leave() -> void:
 
 
 func _off_duty() -> void:
-	Audio.loop("cradle_drive", 0.0)
+	_run_sound(0.0, false)
 	line.halt()
 	_mark.visible = false
 	_pin.visible = false
@@ -777,7 +779,7 @@ func _drive(delta: float) -> void:
 	_arrive()
 	_view_tick(delta)
 	_guide(_move())
-	Audio.loop("cradle_drive", 0.16 + 0.4 * clampf(absf(line.speed) / 11.0, 0.0, 1.0) + 0.1 * absf(axis.y), 0.62 + 0.4 * absf(line.speed) / 11.0)
+	_run_sound(axis.y, true)
 	if _busy:
 		return
 	var act: String = _act()
@@ -808,7 +810,7 @@ func _choose(x: float, move: Dictionary) -> void:
 	if next.is_empty() or float(next["m_away"]) > POINTS_NEAR_M:
 		return
 	if line.turn_points(dir, side * dir):
-		Audio.play("clunk", 0.9, -5.0)
+		Audio.play("an_train_points")
 		land.throw_points(str(next["id"]), int(line.points[str(next["id"])]))
 		_dirty = _dirty or absf(line.speed) < 0.05
 	else:
@@ -830,6 +832,28 @@ func _asked_cut(move: Dictionary) -> int:
 	return line.wagons().size() - 1
 
 
+## The engine as it is heard from the cab: idling, then slow and fast steam, and the rails under it.
+func _run_sound(throttle: float, manned: bool) -> void:
+	var ms: float = absf(line.speed) if manned else 0.0
+	var fast: float = smoothstep(4.0, 8.0, ms)
+	var slow: float = smoothstep(0.3, 2.0, ms) * (1.0 - fast)
+	Audio.loop("an_train_idle", RUN_LEVEL * (1.0 - smoothstep(0.3, 2.5, ms)) if manned else 0.0)
+	Audio.loop("an_train_run_slow", RUN_LEVEL * slow)
+	Audio.loop("an_train_run_fast", RUN_LEVEL * fast)
+	Audio.loop("an_train_rails", RUN_LEVEL * clampf(ms / 8.0, 0.0, 1.0))
+	if manned:
+		if throttle != 0.0 and _throttle == 0.0:
+			if ms > 1.5 and throttle * line.speed < 0.0:
+				Audio.play("an_train_brake")
+			else:
+				Audio.play("an_train_regulator")
+		if ms < 0.05 and _ran_ms > 1.0:
+			Audio.play("an_train_stop")
+			_ran_ms = 0.0
+	_ran_ms = maxf(_ran_ms, ms) if ms >= 0.05 else 0.0
+	_throttle = throttle
+
+
 func _on_event(ev: Dictionary) -> void:
 	match str(ev["kind"]):
 		"touch":
@@ -837,23 +861,22 @@ func _on_event(ev: Dictionary) -> void:
 			_cut = -1
 			var other: String = str(ev["b"])
 			if not bool(ev["coupled"]):
-				Audio.play("clank", 0.7, -3.0)
+				Audio.play("an_train_couple", 1.12)
 				EventBus.toast.emit(Words.toast("clank"), "info")
 				return
-			Audio.play("clunk", 0.75, -3.0)
-			Audio.play("clank", 0.9, -9.0)
+			Audio.play("an_train_couple")
 			if other != STRAY:
 				EventBus.toast.emit(Words.coupled(other), "info")
 			_count_made()
 			_keep()
 		"end":
 			_dirty = true
-			Audio.play("steam", 0.8, -12.0)
+			Audio.play("an_train_steam_off")
 			if str(ev["id"]) == "fence":
 				EventBus.toast.emit(Words.hint("fence"), "info")
 		"points":
 			land.throw_points(str(ev["id"]), int(ev["way"]))
-			Audio.play("clunk", 1.1, -9.0)
+			Audio.play("an_train_points")
 
 
 func _count_made() -> void:
@@ -881,7 +904,7 @@ func _on_the_way(delta: float) -> void:
 		Vfx.burst("puff", (engine.get_node("Smoke") as Node3D).global_position, Color(0.32, 0.3, 0.29, 0.4), 0.7)
 	if _joint_m > 12.0:
 		_joint_m = 0.0
-		Audio.play("clunk", 1.5, -24.0 + absf(line.speed) * 0.5)
+		Audio.play("an_train_joint", 1.0, -8.0 + absf(line.speed) * 0.5)
 	if not on_main:
 		return
 	var now: String = part()
@@ -923,7 +946,7 @@ func _signal(id: String, right: bool) -> void:
 		return
 	line.set_gate(id, true)
 	land.gate(id).open()
-	Audio.play("clank", 1.2, -5.0)
+	Audio.play("an_train_lever")
 	Audio.play("ding", 0.8, -8.0)
 	_tick_off(id)
 
@@ -948,8 +971,7 @@ func _arrive() -> void:
 
 func _arrived(site: int, words: String) -> void:
 	_settle_gates()
-	Audio.play("fanfare", 1.0, -10.0)
-	Audio.play("steam", 0.8, -8.0)
+	Audio.play("an_train_arrive_bell")
 	_bring_rocket(site)
 	_say(words)
 
@@ -1019,8 +1041,7 @@ func _do(act: String) -> void:
 
 
 func _uncoupled() -> void:
-	Audio.play("clank", 1.0, -4.0)
-	Audio.play("steam", 1.2, -10.0)
+	Audio.play("an_train_uncouple")
 	_cut = -1
 	_dirty = true
 	_keep()
@@ -1045,7 +1066,7 @@ func _load_pots(bay: int) -> void:
 	var loader: Node3D = land.thing("loader")
 	var arm: Node3D = loader.get_node_or_null("Arm") as Node3D
 	var load_: Node3D = loader.get_node_or_null("Arm/Hook/Pots") as Node3D
-	Audio.play("hydraulic", 0.8, -5.0)
+	Audio.play("an_light_crane_start")
 	if arm == null or load_ == null:
 		_set_pots(bay)
 	else:
@@ -1073,7 +1094,7 @@ func _set_pots(bay: int) -> void:
 	bits[bay] = "1"
 	state["pots"] = bits
 	_show_pots(bay, true)
-	Audio.play("thud", 1.2, -4.0)
+	Audio.play("an_light_ring_set")
 	_count("pots", bits.count("1"))
 	_settle_gates()
 	_keep()
@@ -1170,8 +1191,7 @@ func _hook_chain() -> void:
 	state["hook_m"] = float(line.vehicle(ENGINE)["m"])
 	_tick_off("hooked")
 	_pose_pipe(0.0)
-	Audio.play("clank", 1.1, -3.0)
-	Audio.play("clunk", 1.2, -6.0)
+	Audio.play("an_light_chain")
 
 
 ## The train backs, the chain goes tight and turns the pipe round its far end until it lies beside the rails.
@@ -1284,7 +1304,7 @@ func _bell_near() -> String:
 
 
 func _sound_horn() -> void:
-	Audio.play(HORN, 1.0, -7.0, 0.0)
+	Audio.play("an_train_whistle", 1.0, 0.0, 0.0)
 	var id: String = _bell_near()
 	if id == "":
 		return

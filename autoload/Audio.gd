@@ -375,6 +375,7 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var key: String = sound if tag == "" else tag + ":" + sound
+	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
 	if list.is_empty():
 		return
@@ -429,9 +430,9 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	_next_player = (_next_player + 1) % _players.size()
 	_claim_player(p, tag == "film" or film_plays)
 	p.stream_paused = false
-	p.stream = list[pick_take(sound, list.size())]
+	p.stream = list[pick_take(key, list.size())]  # by tag: Lumi's own crunch must not make a robot's repeat itself
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
-	p.volume_db = volume_db + trim
+	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
 	p.play()
 	if sound_log:
@@ -664,16 +665,18 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
+		if AreaSounds.is_loop(sound) and not _recorded_loops.has(sound):
+			_recorded_loops[sound] = streams_of(sound)[0]
 		if not _loops.has(sound) and not _recorded_loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
 		p.bus = SoundCfg.bus_of(sound)
 		p.name = "Loop_" + sound
-		p.stream = _loops.get(sound, _recorded_loops.get(sound))
+		p.stream = _recorded_loops.get(sound, _loops.get(sound))
 		add_child(p)
 		_loop_players[sound] = p
 	# A recorded loop is levelled in its file: level 1 plays it as it was mixed.
-	AudioVol.set_db(p, linear_to_db(level) - (22.0 if _loops.has(sound) else 0.0))  # [qafix] crash fix: loops are re-levelled every frame
+	AudioVol.set_db(p, linear_to_db(level) - (0.0 if _recorded_loops.has(sound) else 22.0))  # [qafix] crash fix: loops are re-levelled every frame
 	# Each time a loop starts from silence it sits a little higher or lower (data/sound.json
 	# variety.pitch_spread, e.g. "beam_hum": 0.06). Late in a game the scoop's hum starts ten times
 	# a minute: the very same drone every time failed the repeat rule (one take, no pitch spread).
@@ -688,10 +691,12 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 
 ## [sound] The streams registered under `sound` (empty if none). Used by the ambience beds.
 func streams_of(sound: String) -> Array:
+	_fetch(sound)
 	return _sounds.get(sound, [])
 
 
 func override(sound: String, streams: Array) -> void:
+	_fetched[sound] = true
 	_sounds[sound] = streams
 
 
@@ -727,7 +732,20 @@ func _load_recorded() -> void:
 
 
 func has_sound(sound: String) -> bool:
-	return _sounds.has(sound)
+	return _sounds.has(sound) or AreaSounds.has(sound)
+
+
+## An area's recorded sound (audio/area_sounds.gd) is loaded the first time it is asked for.
+var _fetched: Dictionary = {}
+
+
+func _fetch(sound: String) -> void:
+	if _fetched.has(sound) or not AreaSounds.has(sound):
+		return
+	_fetched[sound] = true
+	var takes: Array = AreaSounds.streams(sound)
+	if not takes.is_empty():
+		_sounds[sound] = takes
 
 
 # --- Music --------------------------------------------------------------------
@@ -952,10 +970,15 @@ func get_music_intensity() -> float:
 	return float(_music.get("intensity")) if _music else 0.0
 
 
+## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
+func can_sting() -> bool:
+	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+
+
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
 ## "robot_built", "level_up". Routed to the Jingles bus ([v10snd]; was Music).
 func music_sting(sting_name: String) -> void:
-	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
+	if not can_sting():
 		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:

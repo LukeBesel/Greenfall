@@ -246,6 +246,7 @@ func open(id: String = "") -> bool:
 		return false
 	_set_bar(true)
 	if go(id if id != "" else _first_page()):
+		Audio.play("ui_open")
 		return true
 	_set_bar(false)
 	return false
@@ -285,6 +286,7 @@ func close() -> void:
 	_asked = ""
 	_set_bar(false)
 	_close_page(last)
+	Audio.play("ui_close")
 
 
 func _set_bar(on: bool) -> void:
