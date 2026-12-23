@@ -4,7 +4,7 @@ extends SceneTree
 ## godot --headless --path . --resolution 1280x720 --fixed-fps 60 --script res://tools/audit_fabricator.gd -- --no-steam --fresh --save-dir=qa_bay_$$ --quality=0 --locale=en
 
 ## Append --quote to check the table price and reserve before building it.
-## Append --stations to check the Build tab’s bale routing and upgrade controls instead.
+## Append --stations to check the bale stations’ routing and upgrade controls instead.
 const LANGS := ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja"]
 const SCALES := [1.0, 1.25, 1.5]
 const TOL := 1.5
@@ -576,7 +576,7 @@ func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> voi
 		check(menu.select_id("fabricator_preview"), "missing plans in the Bot Bay")
 		await wait_frames(12)
 		check(menu._d_table.visible and menu._d_table.get_child_count() == 6, "table, worker and reserve")
-		check(menu._d_desc.text.contains(TranslationServer.translate("Machines")), "missing workbench direction")
+		check(menu._d_desc.text.contains(TranslationServer.translate("Base")), "missing workbench direction")
 		check(not menu._d_btn.visible and not menu._d_cost.visible, "plans have a purchase button")
 		check(not menu._d_req.text.is_empty(), "missing example shortfall")
 		layout("Bot Bay plans")
@@ -588,7 +588,7 @@ func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> voi
 	bay.fleet = world.fleet
 	world.add_child(bay)
 	bay.open_screen()
-	bay._set_tab("build")
+	bay._set_tab("patch")
 	menu = bay._panel
 	if quote:
 		check(menu.select_id("bot_fabricator"), "missing builder")

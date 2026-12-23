@@ -225,7 +225,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# at a usable bench, after the current directions have had their turn.
 	if not said.has("builder_plans") and target.get("to") in ["bench", "hex"] \
 			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
-		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look in Build → Machines.")}
+		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look under Base.")}
 	return task
 
 
@@ -240,9 +240,9 @@ func _builder_ready(world: Node, price: Dictionary) -> bool:
 	elif not PlanetSteps.guided(planet) or not BotFabricator.unlocked(world) or BotFabricator.built(world):
 		return false
 	if not world.has_method("near_bench") or not world.call("near_bench") or not Camp.bench_ok() \
-			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("build", world):
+			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("patch", world):
 		return false
-	# Budget for the same first order as Build → Machines. Savings can
+	# Budget for the same first order as the workbench row. Savings can
 	# cover the current objective, so don't count the Depot bill twice.
 	var config := BotFabricator.settings(planet)
 	var first := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
@@ -789,7 +789,8 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 			else:
 				line = tr("This outpost needs repairs. Follow me!")
 		"build":
-			line = tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
+			line = tr("Nothing is set up here. Let's build the trash bin first.") if str(job["id"]) == FarYard.BIN \
+				else tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
 		"wake":
 			var growth := float(Hub.far_cfg().get("sell_growth", 1.0)) if town == "garden_row" else 1.0
 			if repairing:

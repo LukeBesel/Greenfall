@@ -2,7 +2,7 @@ class_name BenchTiers
 extends RefCounted
 ## [v1guide] Workbench tiers (owner, 2026-11-08 #24, #28): the later workbench tabs (Bots, Research,
 ## Requests) open by upgrading the workbench itself, not on their own. Tier 1 is the repaired bench
-## (Upgrades + Build). Each later tier is bought in the Upgrades tab (Base, first row) and opens
+## (Upgrades). Each later tier is bought in the Upgrades tab (Base, first row) and opens
 ## its tabs for good. Tiers live in data/workbench.json "tiers"; the tier in
 ## GameState.flags["bench_tier"] (global: one bench design for every base).
 ##
@@ -61,6 +61,23 @@ static func tier_for_tab(tab: String) -> int:
 		if tab in def(i).get("tabs", []):
 			return i
 	return 0
+
+
+## The base level tier `t` waits for (1 when it waits for none).
+static func base_level(t: int) -> int:
+	for c: Variant in def(t).get("requires", []):
+		if c is Array and str((c as Array)[0]) == "hub_level":
+			return int((c as Array)[1])
+	return 1
+
+
+## Tier `t`'s name without the workbench's own: "Workbench Mk III: Research Desk" is "Research Desk".
+static func short_name(t: int) -> String:
+	var full: String = TranslationServer.translate(str(def(t).get("name", "")))
+	for sep: String in ["：", ":"]:
+		if full.contains(sep):
+			return full.get_slice(sep, full.get_slice_count(sep) - 1).strip_edges()
+	return full
 
 
 static func tab_open(tab: String) -> bool:
