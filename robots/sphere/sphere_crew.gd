@@ -194,6 +194,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 		bale_view.name = "Bales"
 		bale_view.crew = self
 		add_child(bale_view)
+		add_child(CrewScenes.new(self))
 	grid = p_grid
 	if cells != null and cells.cell_changed.is_connected(_work_changed):
 		cells.cell_changed.disconnect(_work_changed)
