@@ -1,5 +1,39 @@
 # QA log (second Claude owns this file)
 
+## Solid trash, real trips for the other tools, random keys, every screen at four sizes, 23 December 2026 (branch `team/tool-trips`)
+
+**Planet 1 has not become longer since trash is solid (PR 223).** New game to the ending with real keys, seed 4471, game minutes, no graphics card, build `c93c7528`. The first column is the range of four runs from before. C ended 1.6 minutes later than the slowest of those, A and D earlier than all of them: that is the spread between runs.
+
+| Milestone | Before | A (never hops) | C (hops) | D (PR 252 merged in) |
+|---|---:|---:|---:|---:|
+| Landing Yard base level 2 | 17.1 to 20.2 | 18.0 | 18.2 | 18.5 |
+| West bank done | 42.9 to 43.7 | 39.5 | 43.2 | 41.3 |
+| Base 2 awake | 58.8 to 61.2 | 60.1 | 62.3 | 57.9 |
+| Base 3 awake | 69.8 to 72.6 | 71.6 | 71.6 | 69.0 |
+| Base 4 awake | 77.5 to 82.6 | 78.1 | 82.3 | 76.8 |
+| Base 5 awake | 87.5 to 95.9 | 91.7 | 91.7 | 86.6 |
+| Base 6 awake | 97.1 to 104.2 | 100.5 | 101.2 | 95.3 |
+| 10% clean | 108.3 to 112.8 | 107.0 | 114.4 | 106.7 |
+| 15% clean | 123.4 to 126.2 | 121.9 | 128.3 | 122.2 |
+| Free play after the ending | 124.3 to 127.9 | 121.9 | 129.5 | 123.0 |
+
+**What did get slower:** the long walk to Garden Row. Before: 215 to 291 seconds, no snags. A: 355 seconds, 12 snags. C: 428 seconds, 27 snags. D: 274 seconds, no snags, with 24 hops; D had PR 252 and a walker that hops on this walk, so the two cannot be told apart. The total hides it, because robots earn in the meantime.
+
+**One player stood still for good** between two pieces of trash near the west bridge (four tries of 150 seconds). That was the script: it hopped over bales but never over trash. Checked with real keys by the trash piles thread: Lumi gets out in at least 7 of 8 directions. `walk_opening.gd` and `walk_journey.gd` hop onto trash now, as a person would.
+
+**The real trips for the tools, nothing handed over.** One save after the ending, each planet played by the pacing bot to 25%, flights by clicks on the real buttons, standing at the rocket set by the script.
+
+| Tool | Planet | Minutes there until the tool | Flight home | Verdance's limit |
+|---|---|---:|---|---|
+| Tide Pump | Tidewell | 121 | worked | 80 to 90% |
+@@TOOLS@@
+
+**Random keys, clicks, menus, pausing, saving and quitting at bad moments.** @@SOAK@@
+
+**Screens in French and German (the longest languages) at 1280x720, 1920x1080, 3440x1440 and 1500x1000.** The layout check covers both languages, at normal and 1.25 text size on one late save. The pictures are French at normal size, and I looked at them. Fixed: the rocket list did not refit after the window shrank; the tabs above the music list could not be reached with a controller; long corner messages lost their end; the robots page and its hints overlapped; "Mk V" broke over two lines; two sentences ran together in the settings; a comma as thousands mark. Left alone: at 1280 wide Juno's bar covers the tail of the money panel, and the map's list names six bases only.
+
+**UNTESTED:** a real person, frame rate, other languages by eye, a real controller.
+
 ## The last tenth, the way to towns 7 to 10, and the real trip to Ochre, 23 December 2026 (branch `team/last-tenth`)
 
 **From 90% of a planet on, finished crews go where trash is left.** Before, robots only worked round their own base, and a clean base's cleaners swept streets that do not count. Now its cleaners, and its haulers once no bale waits there, ride to the base with the most ground left per cleaner (`move_on` in `data/robots.json`, `CrewRide.move_on`). Water robots, planters, waterers, finders, robots Lumi can see and robots called to painted ground stay. Nothing changes before 90%, so the 15% ending cannot move.
