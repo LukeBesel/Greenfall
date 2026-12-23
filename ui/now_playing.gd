@@ -4,8 +4,8 @@ extends Control
 
 const Art := preload("res://ui/album_art.gd")
 const Controls := preload("res://ui/record_controls.gd")
-const ICE := Color("53f6ff")
-const HONEY := Color("ffc167")
+const ICE := UITheme.ICE
+const HONEY := UITheme.GOLD
 const GAP := 14.0
 ## Lucas, 22 Dec: the old 400 x 78 card took too much of the view. One slim row: sleeve, title, keys.
 const WIDE := 264.0
@@ -47,17 +47,14 @@ func _ready() -> void:
 	name = "NowPlaying"
 	mouse_filter = MOUSE_FILTER_PASS
 	visible = false
-	_glass = UITheme.box(Color(0.037,0.047,0.058,0.9),Color(0.9,0.96,1,0.45),1,13,0)
-	_glass.shadow_color = Color(0,0,0,0.42)
-	_glass.shadow_size = 7
-	_glass.shadow_offset = Vector2(0,3)
+	_glass = Inst.panel(0,false)
 	_sleeve.mouse_filter = MOUSE_FILTER_IGNORE
-	_sleeve.add_theme_stylebox_override("panel",UITheme.box(Color.WHITE,Color.TRANSPARENT,0,6,0))
+	_sleeve.add_theme_stylebox_override("panel",UITheme.box(Color.WHITE,Color.TRANSPARENT,0,3,0))
 	_sleeve.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	add_child(_sleeve)
 	_sleeve.add_child(_cover)
 	_cover.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	_name = Inst.text("",14,Color.WHITE,UITheme.face("semibold"))
+	_name = Inst.text("",14,UITheme.CREAM,UITheme.face("semibold"))
 	_name.clip_text = true
 	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -137,6 +134,6 @@ func _draw() -> void:
 		draw_circle(_sleeve.get_rect().get_center(),4,ink)
 	var w := _name.size.x - 4
 	var p := Vector2(_inset + 1, size.y - 10.0)
-	draw_line(p,p+Vector2(w,0),Color(1,1,1,0.28),2,true)
+	draw_line(p,p+Vector2(w,0),Color(ICE,0.22),2,true)
 	draw_line(p,p+Vector2(w*_fraction,0),ink,2,true)
 	draw_circle(p+Vector2(w*_fraction,0),2.6,Color.WHITE,true,-1,true)

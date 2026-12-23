@@ -32,7 +32,7 @@ extends Node
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts"]
+const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "lens", "cdask", "playing", "command", "tbc", "pad", "juno", "numbers", "toasts"]
 const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
@@ -468,7 +468,7 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return w,
+		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel")}.get(jh.page, w),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
@@ -498,6 +498,25 @@ func _extra_screens() -> Array[Dictionary]:
 	if gpl and Decor.unlocked():  # needs base level 5, the Cradle, or --garden
 		out.append({"name": "garden", "root": func() -> Node: return gpl,
 			"open": func() -> void: gpl.open(), "close": func() -> void: gpl.close(), "is_open": func() -> bool: return gpl.is_open})
+	var hud: HUD = w.get("hud") as HUD
+	if hud:  # the small music player on the HUD
+		out.append({"name": "playing", "root": func() -> Node: return hud,
+			"open": func() -> void:
+				Audio.music_enabled = true
+				Radio.play("sunbaked")
+				for i: int in 240:
+					if hud.now_playing.visible:
+						break
+					await _wait_s(0.1),
+			"close": func() -> void: Radio.play(Tunes.OFF), "is_open": func() -> bool: return hud.now_playing.visible})
+	var lens: Array[Node] = w.find_children("*", "LensOverlay", true, false)
+	if not lens.is_empty():
+		out.append({"name": "lens", "root": func() -> Node: return lens[0],
+			"open": func() -> void: so.cam.lens_view = true, "close": func() -> void: so.cam.lens_view = false, "is_open": func() -> bool: return so.cam.lens_view})
+	var cd := w.get_node_or_null("ScratchedCdUI") as ScratchedCdUI  # a scratched CD found: play it now or keep it
+	if cd:
+		out.append({"name": "cdask", "root": func() -> Node: return cd,
+			"open": func() -> void: cd.ask("dune_caravan"), "close": func() -> void: cd.call("_answer", "keep"), "is_open": func() -> bool: return cd._ask.visible})
 	var hd: HomewardDirector = HomewardDirector.of(w)  # [v7play] the "to be continued" card
 	if hd and hd.tbc:
 		var tc: ToBeContinued = hd.tbc
