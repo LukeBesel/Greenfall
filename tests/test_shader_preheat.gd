@@ -65,6 +65,17 @@ func test_the_title_has_its_own_part_of_the_list() -> void:
 			assert_true(ResourceLoader.exists(item), item)
 
 
+## The tests run on Forward+; the Mobile renderer's shaders are in a folder of their own.
+func test_the_cache_folder_is_the_running_renderers() -> void:
+	assert_eq(RenderingServer.get_current_rendering_method(), "forward_plus")
+	assert_eq(ShaderPreheat._folder(), "SceneForwardClusteredShaderRD")
+
+
+func test_an_empty_cache_is_quiet() -> void:
+	ShaderPreheat._cached()
+	assert_engine_error_count(0)
+
+
 ## [walkfreeze] Low and Medium draw lakes with another shader than High: the preset in use gets its own
 ## one ready in the opening, and neither is missing.
 func test_each_preset_has_its_lake_ready_first() -> void:
