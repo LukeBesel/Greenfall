@@ -1,0 +1,330 @@
+class_name PlanetWeather
+extends Node3D
+## Each planet's own weather (data/weather/<planet>.json), beside the showers and snow that follow
+## the clouds (planet/rainfall.gd). A planet has a few spells: sand on the wind, sea fog, diamond
+## dust, warm ash, seeds in the evening light. One at a time comes in slowly, stays a few minutes and
+## leaves; between them the air rests. As the planet is cleaned its spells turn: the rough ones get
+## rare and thin, the beautiful ones come in, so the player sees the work in the sky.
+##
+## Calm by rule (Lucas): nothing flashes, nothing shakes the camera, everything eases over many
+## seconds, and the way ahead always shows (FOG_MAX, and the sheets open round Lumi).
+## Cheap by rule: each layer is one draw that moves by itself in the shader (WeatherLayer).
+##
+## One call from OrbitLayers: PlanetWeather.attach(world, sky). Dev: --weather=SPELL[,AMOUNT] holds a
+## spell, --weather-clean=0..1 says how healed the planet is, --no-weather turns it off,
+## --weather-log prints every change.
+
+## The most a spell may thicken the distance fog.
+const FOG_MAX: float = 2.2
+const EASE_S: float = 24.0
+
+signal spell_began(id: String)
+signal spell_ended(id: String)
+
+var sky: SkyDirector
+var rainfall: Rainfall
+var cfg: Dictionary = {}
+var planet: String = ""
+var layers: Dictionary = {}  # id -> WeatherLayer
+## The spell in the air ("" while it rests), and how strong it is now, 0..1.
+var spell: String = ""
+var strength: float = 0.0
+var left: float = 0.0  # seconds until it leaves, or until the next one comes
+## How healed the weather is, 0..1: the planet's cleaned share, with a little of the land round Lumi.
+var clean: float = 0.0
+# What the layers share each frame.
+var walked := Vector3.ZERO   # how far the camera has moved in the layers' own axes
+var clock: float = 0.0
+var ground_y: float = -3.0
+var light := Color.WHITE
+var sun_dir := Vector3.UP
+var sun_tint := Color.WHITE
+var gust: float = 1.0
+
+var _axes := Basis.IDENTITY
+var _eye := Vector3.ZERO
+var _held: float = -1.0
+var _held_clean: float = -1.0
+var _rng := RandomNumberGenerator.new()
+var _save_t: float = 0.0
+var _spells: Dictionary = {}  # id -> its block
+
+
+static func load_cfg(id: String) -> Dictionary:
+	var path: String = "res://data/weather/%s.json" % id
+	if not FileAccess.file_exists(path):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+static func attach(world: Node, p_sky: SkyDirector) -> PlanetWeather:
+	if DevHooks.has("no-weather"):
+		return null
+	var id: String = SkyDirector.current_planet_id()
+	var c: Dictionary = load_cfg(id)
+	if c.is_empty():
+		return null
+	var w := PlanetWeather.new()
+	w.name = "PlanetWeather"
+	w.sky = p_sky
+	w.planet = id
+	w.rainfall = world.get_node_or_null("Rainfall") as Rainfall
+	w.setup(c)
+	world.add_child(w)
+	p_sky.air_fn = w.color_air
+	return w
+
+
+static func of(world: Node) -> PlanetWeather:
+	return world.get_node_or_null("PlanetWeather") as PlanetWeather if world else null
+
+
+func setup(c: Dictionary) -> void:
+	cfg = c
+	_rng.randomize()
+	for s: Dictionary in cfg.get("spells", []):
+		_spells[str(s["id"])] = s
+	for id: String in cfg.get("layers", {}):
+		var l := WeatherLayer.make(id, cfg["layers"][id])
+		layers[id] = l
+		add_child(l)
+	var saved: Dictionary = GameState.flags.get(_flag(), {}) if GameState.flags.get(_flag()) is Dictionary else {}
+	if _spells.has(str(saved.get("spell", ""))):  # a Continue finds the weather it left
+		spell = str(saved["spell"])
+		left = maxf(20.0, float(saved.get("left", 60.0)))
+		strength = 1.0
+	else:
+		left = float(saved.get("left", cfg.get("first_rest", 90.0)))
+	if DevHooks.has("weather"):
+		hold(DevHooks.get_s("weather", ""))
+	if DevHooks.has("weather-clean"):
+		_held_clean = clampf(DevHooks.get_f("weather-clean", 1.0), 0.0, 1.0)
+
+
+## Renders and tests: keep one spell ("SPELL" or "SPELL,AMOUNT"; "-" for none) and, if given, one health.
+func hold(what: String, p_clean: float = -1.0) -> void:
+	var a: PackedStringArray = what.split(",")
+	spell = a[0] if _spells.has(a[0]) else ""
+	_held = clampf(float(a[1]) if a.size() > 1 else 1.0, 0.0, 1.0)
+	strength = _held if spell != "" else 0.0
+	if p_clean >= 0.0:
+		_held_clean = p_clean
+	if spell == "" and a[0] != "-":
+		push_warning("--weather=%s: %s has %s" % [a[0], planet, ", ".join(_spells.keys())])
+
+
+func _flag() -> String:
+	return "weather_" + planet
+
+
+## Whether a spell may come now: the hour it asks for, and wet ground for the ones that follow rain.
+## "when": any, day, night, low_sun (dawn and dusk), after_rain.
+static func fits(when: String, daylight: float, time_of_day: float, wet: float, raining: float) -> bool:
+	match when:
+		"day": return daylight > 0.6
+		"night": return daylight < 0.25
+		"low_sun": return absf(time_of_day - 0.25) < 0.07 or absf(time_of_day - 0.75) < 0.07
+		"after_rain": return wet > 0.25 and raining < 0.2
+	return true
+
+
+## How likely a spell is on a planet this healed.
+static func weight_of(s: Dictionary, p_clean: float) -> float:
+	var w: float = float(s.get("weight", 1.0))
+	return maxf(0.0, lerpf(w, float(s.get("weight_clean", w)), p_clean))
+
+
+## How strong it gets on a planet this healed.
+static func full_of(s: Dictionary, p_clean: float) -> float:
+	var a: float = float(s.get("amount", 1.0))
+	return clampf(lerpf(a, float(s.get("amount_clean", a)), p_clean), 0.0, 1.0)
+
+
+func _pick() -> String:
+	var total: float = 0.0
+	var can: Array[Dictionary] = []
+	var wet: float = rainfall.wet if rainfall else 0.0
+	var raining: float = maxf(sky.rain, sky.snow)
+	for id: String in _spells:
+		var s: Dictionary = _spells[id]
+		var w: float = weight_of(s, clean)
+		if raining > 0.3 and not bool(s.get("with_rain", false)):
+			continue
+		if w > 0.0 and fits(str(s.get("when", "any")), sky.daylight, sky.time_of_day, wet, raining):
+			can.append(s)
+			total += w
+	var at: float = _rng.randf() * total
+	for s: Dictionary in can:
+		at -= weight_of(s, clean)
+		if at <= 0.0:
+			return str(s["id"])
+	return ""
+
+
+func _span(v: Variant, lo: float, hi: float) -> float:
+	return _rng.randf_range(float(v[0]), float(v[1])) if v is Array and (v as Array).size() == 2 else _rng.randf_range(lo, hi)
+
+
+## The spells' own clock.
+func turn(delta: float) -> void:
+	if _held >= 0.0:
+		strength = _held if spell != "" else 0.0
+		return
+	var fading: bool = left <= 0.0 and spell != ""
+	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
+		strength = move_toward(strength, 0.0, delta * 0.25)
+		return
+	if not fading:
+		left -= delta
+	if spell == "":
+		if left <= 0.0:
+			spell = _pick()
+			if spell == "":
+				left = 20.0  # nothing fits this hour
+			else:
+				left = _span(_spells[spell].get("lasts"), 120.0, 240.0)
+				_said("begins")
+				spell_began.emit(spell)
+	elif fading:
+		strength = move_toward(strength, 0.0, delta / EASE_S)
+		if strength <= 0.0:
+			var was := spell
+			spell = ""
+			left = _span(cfg.get("rests"), 80.0, 200.0)
+			_said("%s is over, rest" % was)
+			spell_ended.emit(was)
+	else:
+		strength = move_toward(strength, 1.0, delta / EASE_S)
+		# An evening's spell doesn't stay on into noon.
+		var hour: String = str(_spells[spell].get("when", "any"))
+		if hour in ["day", "night", "low_sun"] and strength >= 1.0 and not fits(hour, sky.daylight, sky.time_of_day, 0.0, 0.0):
+			left = minf(left, 5.0)
+		elif maxf(sky.rain, sky.snow) > 0.3 and not bool(_spells[spell].get("with_rain", false)):
+			left = minf(left, 0.0)  # a shower takes over
+	_save_t -= delta
+	if _save_t <= 0.0:
+		_save_t = 5.0
+		GameState.flags[_flag()] = {"spell": spell if left > 0.0 else "", "left": snappedf(maxf(left, 0.0), 1.0)}
+
+
+func _said(what: String) -> void:
+	if DevHooks.has("weather-log"):
+		print("[weather] %s: %s %s, %.0f s, clean %.2f, hour %.2f" % [planet, spell, what, left, clean, sky.time_of_day])
+
+
+## How strong the present spell shows, with the planet's health in it.
+func level() -> float:
+	if spell == "":
+		return 0.0
+	return smoothstep(0.0, 1.0, strength) * full_of(_spells[spell], clean)
+
+
+## A number of the present spell (its "wind", "lamps", ...), eased in from `rest` with the spell.
+func eased(key: String, rest: float) -> float:
+	if spell == "" or not _spells[spell].has(key):
+		return rest
+	return lerpf(rest, float(_spells[spell][key]), level())
+
+
+func _process(delta: float) -> void:
+	if sky == null or not sky.eye_fn.is_valid():
+		return
+	if not Loader.busy() and not sky.weather_frozen:
+		turn(delta)
+	elif _held >= 0.0:
+		strength = _held
+	clean = _held_clean if _held_clean >= 0.0 else clampf(sky.clarity * 0.8 + (1.0 - sky.haze) * 0.2, 0.0, 1.0)
+	_follow(delta)
+	var shown: float = level()
+	var hidden: bool = sky.fog_scale < 0.99 or (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
+	var uses: Dictionary = _spells[spell].get("layers", {}) if spell != "" else {}
+	for id: String in layers:
+		var a: float = 0.0 if hidden else shown * float(uses.get(id, 0.0))
+		(layers[id] as WeatherLayer).step(delta, clampf(a, 0.0, 1.0), gust, clean, self)
+
+
+## The layers' axes travel with the camera round the globe: up is always the local up, and the turn
+## from one place to the next is the smallest one, so the air never swings while Lumi walks.
+func _follow(delta: float) -> void:
+	var e: Vector3 = sky.eye_fn.call()
+	if e.length_squared() < 1.0:
+		return
+	var up := e.normalized()
+	if _eye == Vector3.ZERO or _eye.distance_squared_to(e) > 40000.0:  # the first frame, or a flight
+		_axes = SphereGrid.frame(e)
+	else:
+		_axes = (Basis(Quaternion(_axes.y, up)) * _axes).orthonormalized()
+		walked += _axes.inverse() * (e - _eye)
+	walked = Vector3(fposmod(walked.x, 7200.0), fposmod(walked.y, 7200.0), fposmod(walked.z, 7200.0))
+	_eye = e
+	global_transform = Transform3D(_axes, e)
+	if not Settings.reduced_motion:
+		clock = fposmod(clock + delta, 36000.0)
+	# Gusts: long slow waves, never a jolt.
+	gust = 1.0 if Settings.reduced_motion else 1.0 + 0.28 * sin(clock * 0.21) + 0.16 * sin(clock * 0.53 + 1.3)
+	var p: Vector3 = sky.player_fn.call() if sky.player_fn.is_valid() else e - up * 3.0
+	ground_y = lerpf(ground_y, clampf(p.length() - e.length(), -12.0, 0.5), clampf(delta * 6.0, 0.0, 1.0))
+	# The colour of the hour: pale by day, gold with a low sun, dim blue at night.
+	if sky.sun:
+		sun_dir = sky.sun.global_basis.z
+		sun_tint = sky.sun.light_color * clampf(sky.sun.light_energy * 0.4, 0.0, 1.0)
+		var by_day := Color(1, 1, 1).lerp(sky.sun.light_color, 0.55)
+		light = (Color(0.2, 0.25, 0.38)).lerp(by_day, sky.daylight)
+
+
+## Called by SkyDirector after it has set the hour's light and fog. A spell's "air":
+## fog_mult (how much thicker the distance gets), fog (colour) and fog_mix, sun (light left),
+## ambient (fill left); "sky": sky shader numbers it eases toward. "_clean" values are the healed
+## planet's.
+func color_air(env: Environment, sun: DirectionalLight3D, shader: ShaderMaterial) -> void:
+	var k: float = level()
+	if k <= 0.001:
+		_sky_back(shader)
+		return
+	var s: Dictionary = _spells[spell]
+	var air: Dictionary = s.get("air", {})
+	if not air.is_empty():
+		var c := SkyDirector._col(air.get("fog"), env.fog_light_color).lerp(SkyDirector._col(air.get("fog_clean", air.get("fog")), env.fog_light_color), clean)
+		c = c * lerpf(0.22, 1.0, sky.daylight) if air.has("fog") else env.fog_light_color
+		env.fog_light_color = env.fog_light_color.lerp(c, float(air.get("fog_mix", 0.4)) * k)
+		env.fog_density *= lerpf(1.0, clampf(_num(air, "fog_mult", 1.0), 0.3, FOG_MAX), k)
+		sun.light_energy *= lerpf(1.0, _num(air, "sun", 1.0), k)
+		env.ambient_light_energy *= lerpf(1.0, _num(air, "ambient", 1.0), k)
+	var sk: Dictionary = s.get("sky", {})
+	if sk.is_empty():
+		_sky_back(shader)
+	for key: String in sk:
+		var rest: float = _sky_rest(shader, key)
+		shader.set_shader_parameter(key, lerpf(rest, float(sk[key]), k))
+		_sky_set[key] = rest
+
+
+var _sky_set: Dictionary = {}
+
+
+## The value the sky has without this spell. Keys with a "_clean" twin are set afresh by the director
+## each frame; the others are remembered from before the spell.
+func _sky_rest(shader: ShaderMaterial, key: String) -> float:
+	if (sky.planet_sky.get("shader", {}) as Dictionary).has(key + "_clean"):
+		return float(shader.get_shader_parameter(key))
+	if _sky_set.has(key):
+		return float(_sky_set[key])
+	var v: Variant = shader.get_shader_parameter(key)
+	if v == null:
+		v = RenderingServer.shader_get_parameter_default(shader.shader.get_rid(), key)
+	return float(v) if v != null else 0.0
+
+
+func _sky_back(shader: ShaderMaterial) -> void:
+	if _sky_set.is_empty():
+		return
+	for key: String in _sky_set:
+		if not (sky.planet_sky.get("shader", {}) as Dictionary).has(key + "_clean"):
+			shader.set_shader_parameter(key, _sky_set[key])
+	_sky_set.clear()
+
+
+func _num(d: Dictionary, key: String, fallback: float) -> float:
+	var a: float = float(d.get(key, fallback))
+	return lerpf(a, float(d.get(key + "_clean", a)), clean)

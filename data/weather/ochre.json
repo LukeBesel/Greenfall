@@ -1,0 +1,153 @@
+{
+ "_doc": "Ochre's own weather (planet/weather/planet_weather.gd, docs/WEATHER.md).",
+ "first_rest": 60,
+ "rests": [
+  80,
+  200
+ ],
+ "layers": {
+  "sand": {
+   "kind": "drift",
+   "count": 600,
+   "box": [
+    14,
+    3.5,
+    14
+   ],
+   "size": 0.03,
+   "stretch": 0.045,
+   "sway": 0.15,
+   "drift": [
+    6.5,
+    -0.15,
+    1.2
+   ],
+   "alpha": 0.85,
+   "alpha_clean": 0.45,
+   "color": [
+    1.0,
+    0.82,
+    0.6
+   ],
+   "color_b": [
+    1,
+    0.92,
+    0.76
+   ],
+   "glint": 0.8
+  },
+  "ribbons": {
+   "kind": "veil",
+   "count": 60,
+   "box": [
+    42,
+    0.3,
+    42
+   ],
+   "card": [
+    16,
+    1.8
+   ],
+   "ribbon": 1.0,
+   "clear_m": 5,
+   "drift": [
+    5.5,
+    0,
+    1.0
+   ],
+   "alpha": 0.6,
+   "alpha_clean": 0.25,
+   "color": [
+    1.0,
+    0.84,
+    0.62
+   ],
+   "glint": 0.6
+  },
+  "gold": {
+   "kind": "drift",
+   "count": 260,
+   "box": [
+    12,
+    5,
+    12
+   ],
+   "size": 0.045,
+   "sway": 0.5,
+   "sway_speed": 0.5,
+   "drift": [
+    0.5,
+    0.03,
+    0.15
+   ],
+   "alpha": 0.9,
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ],
+   "color_b": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "glint": 2.2
+  }
+ },
+ "spells": [
+  {
+   "id": "sand_drift",
+   "when": "any",
+   "weight": 3,
+   "weight_clean": 0.6,
+   "amount": 1.0,
+   "amount_clean": 0.5,
+   "lasts": [
+    120,
+    240
+   ],
+   "layers": {
+    "sand": 1.0,
+    "ribbons": 1.0
+   },
+   "air": {
+    "fog": [
+     0.86,
+     0.62,
+     0.4
+    ],
+    "fog_mix": 0.5,
+    "fog_mult": 1.8,
+    "fog_mult_clean": 1.2,
+    "sun": 0.9
+   },
+   "wind": 1.3
+  },
+  {
+   "id": "gold_dust",
+   "when": "low_sun",
+   "weight": 1,
+   "weight_clean": 5,
+   "amount": 0.7,
+   "amount_clean": 1.0,
+   "lasts": [
+    150,
+    260
+   ],
+   "layers": {
+    "gold": 1.0,
+    "ribbons": 0.35
+   },
+   "air": {
+    "fog": [
+     1.0,
+     0.66,
+     0.42
+    ],
+    "fog_mix": 0.35,
+    "fog_mult": 1.2
+   },
+   "wind": 0.9
+  }
+ ]
+}
