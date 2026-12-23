@@ -13,6 +13,9 @@ const KIOSK := Vector3(3.3, 0.0, -0.6)
 ## The wrecked kiosk as one solid block, from the middle of its footing.
 const HUT := Vector3(2.4, 1.9, 2.3)
 const HUT_AT := Vector3(-0.1, 0.88, -0.05)
+## Its fallen roof sheet sticks out in front: a second block, as high, up to the sheet's edge.
+const EAVE := Vector3(1.75, 1.9, 0.7)
+const EAVE_AT := Vector3(0.225, 0.88, 1.3)
 const DRUM := Vector3(-3.0, 0.0, -0.8)
 const SIGN := Vector3(-3.0, 0.0, 2.5)
 const CHARGER := Vector3(3.4, 0.0, 2.7)
@@ -435,6 +438,7 @@ func _build_ruin() -> void:
 	# and could neither walk nor hop out again. The hut is one block with a flat top instead, and the
 	# tipped skip beside it stands straight, so nothing leans over the gap between them.
 	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
+	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), EAVE_AT), EAVE)
 	PropColliders.add_box(props, _ruin.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip.position), Vector3(sk.x, sk.z, sk.y) * 0.92)
 	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
 	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
