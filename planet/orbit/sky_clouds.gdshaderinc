@@ -34,7 +34,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 		return col;
 	}
 	if (harbour_sky > 0.5) {
-		return harbour_clouds(col, d, e, c1, cm, vism, lift);
+		return harbour_clouds(col, d, e, c1, cm, vism, lift, plain);
 	}
 	float s1e = dot(sun1_dir, up_dir);
 	// How dingy the air makes the clouds: the start town's dust, and the planet still mostly dirty.

@@ -156,3 +156,15 @@ func test_the_plain_clouds_keep_the_mean_of_what_they_leave_out() -> void:
 				assert_true(part.contains(": 0.5"), line.strip_edges())
 				spared += 1
 	assert_eq(spared, 7, "3 layers less in the sky, 4 more in its light map")
+
+
+## Verdance has clouds of its own (harbour_sky): Low has to spare something there too.
+func test_the_first_planets_clouds_are_plain_on_low_too() -> void:
+	var deck: String = (load("res://planet/orbit/sky_clouds.gdshaderinc") as ShaderInclude).code
+	assert_true(deck.contains("return harbour_clouds(col, d, e, c1, cm, vism, lift, plain);"), "Low's word reaches them")
+	var own: String = (load("res://planet/orbit/harbour_clouds.gdshaderinc") as ShaderInclude).code
+	assert_eq(own.count("(plain < 1 ? cloud_field("), 2, "the finest layer of the bank and of the fringe")
+	assert_eq(own.count(" : 0.5)"), 2, "each counts as its mean")
+	for name_: String in ["cloud_bank(", "cloud_fringe("]:
+		assert_eq(own.count(" = " + name_), 3, name_)
+	assert_eq(own.count(", plain);"), 6, "every look at the clouds")

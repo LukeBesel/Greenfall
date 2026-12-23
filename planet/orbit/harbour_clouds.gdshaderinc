@@ -12,17 +12,18 @@ float cloud_field(vec3 p) {
 	return mix(pair.r, pair.g, f.z);
 }
 
-float cloud_bank(vec3 p) {
+// `plain` over 0 (Low, see sky_clouds): the finest layer of both counts as its mean, 18 reads a pixel for 24.
+float cloud_bank(vec3 p, int plain) {
 	return 0.51 * cloud_field(p) + 0.30 * cloud_field(2.13 * p.zxy + 3.5)
-		+ 0.19 * cloud_field(4.05 * p.yzx + 15.7);
+		+ 0.19 * (plain < 1 ? cloud_field(4.05 * p.yzx + 15.7) : 0.5);
 }
 
-float cloud_fringe(vec3 p) {
+float cloud_fringe(vec3 p, int plain) {
 	return 0.48 * cloud_field(p) + 0.29 * cloud_field(2.07 * p.yzx + 1.83)
-		+ 0.15 * cloud_field(4.27 * p.zxy + 3.61) + 0.08 * cloud_field(8.1 * p + 5.71);
+		+ 0.15 * cloud_field(4.27 * p.zxy + 3.61) + 0.08 * (plain < 1 ? cloud_field(8.1 * p + 5.71) : 0.5);
 }
 
-vec3 harbour_clouds(vec3 col, vec3 d, float e, float c1, float cm, float vism, float lift) {
+vec3 harbour_clouds(vec3 col, vec3 d, float e, float c1, float cm, float vism, float lift, int plain) {
 	float altitude = length(eye_pos) - planet_r;
 	if (altitude >= 520.0 || e < -0.015) {
 		return col;
@@ -46,8 +47,8 @@ vec3 harbour_clouds(vec3 col, vec3 d, float e, float c1, float cm, float vism, f
 	vec3 wind = vec3(0.35, 0.12, 0.26) * cloud_t;
 	vec3 high = eye_pos + d * cloud_shell_t(d, planet_r + 520.0) + wind * 2.0;
 	vec3 vq = high * vec3(0.0035, 0.010, 0.009);
-	float veil = cloud_bank(vq * 0.75);
-	float streak = cloud_fringe(vq + up_dir * e * 32.0);
+	float veil = cloud_bank(vq * 0.75, plain);
+	float streak = cloud_fringe(vq + up_dir * e * 32.0, plain);
 	float gauze = smoothstep(0.31, 0.69, veil) * smoothstep(0.4, 0.70, streak);
 	vec3 cirrus = mix(vec3(0.95, 0.98, 1.0), vec3(1.0, 0.53, 0.37), dawn);
 	cirrus = mix(vec3(0.12, 0.14, 0.29), cirrus, daylight);
@@ -64,8 +65,8 @@ vec3 harbour_clouds(vec3 col, vec3 d, float e, float c1, float cm, float vism, f
 	vec3 fine = q * 5.6 + wind * 0.004;
 	q += vec3(0.225, 0.155, 0.24) * (cloud_field(q * 1.4 + 1.8) - 0.5)
 		+ 0.08 * (cloud_field(q * 5.1 + 5.0) - 0.5);
-	float broad = cloud_bank(q);
-	float ed = cloud_fringe(fine);
+	float broad = cloud_bank(q, plain);
+	float ed = cloud_fringe(fine, plain);
 	float n = broad + 0.382 * (ed - 0.5) + 0.11 * (cloud_field(q * 2.72 + vec3(2.7, 4.1, 1.9)) - 0.5);
 	float edge = mix(mix(0.844, 0.265, clouds), 0.17, wet);
 	float density = n - edge;
@@ -79,8 +80,8 @@ vec3 harbour_clouds(vec3 col, vec3 d, float e, float c1, float cm, float vism, f
 	// shadowed base. The low sun can pass through a thin edge.
 	vec3 u = normalize(hit);
 	vec3 light = sun1_dir - u * dot(sun1_dir, u);
-	float above = cloud_bank(q + 0.18 * light);
-	float fringe = cloud_fringe(fine + 0.32 * light);
+	float above = cloud_bank(q + 0.18 * light, plain);
+	float fringe = cloud_fringe(fine + 0.32 * light, plain);
 	float depth = max(0.0, density);
 	float sunward = smoothstep(-0.18, 0.23, 1.5 * (broad - above) + 0.72 * (ed - fringe) + 0.03);
 	float brighten = exp(-depth * 8.0) * (0.33 + 0.67 * sunward);
