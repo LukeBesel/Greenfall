@@ -328,7 +328,7 @@ func _passengers(hb: HBoxContainer, fly: Button, site: int, rides: Array) -> voi
 
 ## [v6hubs] The list takes the height it needs, up to what the screen leaves.
 func _fit() -> void:
-	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - (200.0 if not _note.visible else 200.0 + _note.get_combined_minimum_size().y) - _foot.get_combined_minimum_size().y)
+	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - (228.0 if _note.visible else 200.0) - _foot.get_combined_minimum_size().y)
 	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y, room)
 	_show_row.call_deferred()
 
