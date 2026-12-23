@@ -566,9 +566,10 @@ static func art_for(key: String) -> Texture2D:
 	return (load(ART_SCRIPT) as GDScript).call("picture", key) as Texture2D
 
 
-## A 4:3 picture as wide as the pane: in colour once found, a dark shape before. Null without a picture.
+## A 4:3 picture as wide as the pane, once found. Null before that (the pictures have a setting around
+## the thing, so even a dark one would tell what it is) and without a picture.
 static func art_view(key: String, got: bool, tex: Texture2D = art_for(key)) -> Control:
-	if tex == null:
+	if tex == null or not got:
 		return null
 	var box := AspectRatioContainer.new()
 	box.ratio = 4.0 / 3.0
@@ -579,7 +580,6 @@ static func art_view(key: String, got: bool, tex: Texture2D = art_for(key)) -> C
 	r.texture = tex
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	r.modulate = Color.WHITE if got else Color(0.05, 0.12, 0.16)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(r)
 	return box
