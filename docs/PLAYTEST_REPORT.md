@@ -48,7 +48,23 @@ One command made the zip, unpacked it elsewhere and started the game from there:
 - What is left is mostly in files with owners. The title waits for the scripts of the whole game. In New Game it is the shaders (4 s), the trash (8 to 10 s), and the warm-up with the film's rehearsal (4 to 5 s).
 - The question below about lines in others' files now covers **six files**: `planet/sphere/sphere_motor.gd` also names the whole game.
 
-**First starts that never finish: running now** on c93c7528, five on Light and five on Standard. The first Light start got through its shaders (43.7 s of waiting, "all ready") and then had to be stopped, because only 181 MB of memory was free. It does not count. The first Standard start was ready after 117 s, with one frame of 13.8 s and at least 459 MB free. For your question about earlier versions: none of the 20 starts counted in sessions 3 and 4 stood still for good. All were on Standard, and most were not very first starts, so they say little about this bug. In session 1 the film stayed black for 147 s and then went on.
+**First starts that never finish: 0 of 10 stood still, but only 5 of 10 could load to the end.** Exported c93c7528, 1280x720, `--no-intro --fresh --load-report` plus `--orbit`, Light and Standard by turns, 07:23 to 07:37. Every start had an empty user folder, so no `shader_cache` and no settings.
+
+| Start | Light (Mobile) | Standard (Forward+) |
+|---|---|---|
+| 1 | stopped by my script, 181 MB of memory free | ready after 117 s, longest frame 13.8 s |
+| 2 | stopped by my script, 327 MB free | stopped by my script, 178 MB free |
+| 3 | stopped by my script, 344 MB free | ready after 78 s, longest frame 0.7 s |
+| 4 | ready after 109 s, longest frame 0.9 s | stopped by my script, 337 MB free |
+| 5 | ready after 78 s, longest frame 0.8 s | ready after 77 s, longest frame 0.7 s |
+
+- "Ready after" counts from the start of the program. `[loader] ready` itself says, Light: 78.3 s and 47.3 s; Standard: 85.8 s, 47.7 s and 45.4 s.
+- **All ten got through the shader step** (`[preheat] waited`, "all ready: true"). It took 43.7 s in the very first Light start, then 12.5 to 14.0 s on Light and 10.6 to 12.2 s on Standard.
+- The five stopped starts were still writing to their logs. They say nothing about a freeze later in the load.
+- The graphics driver probably keeps shaders of its own, which I did not empty. Then only the first start of each kind was truly a first one (my guess, from the 43.7 s).
+- No errors in any log. The charger dropped out in some of the starts.
+- **This does not show that Light is safe on this laptop.** I will repeat it with more free memory, on a version with PR 263.
+- For your question about earlier versions: none of the 20 starts counted in sessions 3 and 4 stood still for good. All were on Standard, and most were not very first starts, so they say little about this bug. In session 1 the film stayed black for 147 s and then went on.
 
 **The sign in front of Lumi (job 4), corrected:** I wrote here that the problem is still there with the lead's changes. That was wrong. The lead's version keeps Lumi visible, but the camera jumps 2.85 m in one frame at each pass. The helper's fix leaves the camera where it is and takes the board out of the view instead. Its new test passes, 2 of 2; on the lead's code both fail, because of that jump. Pictures from the running game come next, then the push.
 
