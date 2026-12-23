@@ -214,7 +214,7 @@ static func _build_drive(so: SliceOrbit, to: int) -> bool:
 	for i: int in 8:
 		if map.selected == to:
 			break
-		await WalkPlanets._tap(tree, "ui_right" if map.selected < to else "ui_left")
+		await WalkPlanets._tap(tree, "ui_left")
 		await WalkPlanets._frames(tree, 4)
 	var cost: Dictionary = Homeward.next_drive().get("cost", {})
 	var cubes: float = _money()

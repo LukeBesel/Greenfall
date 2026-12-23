@@ -275,7 +275,7 @@ static func _choose_flight(so: SliceOrbit, to: int) -> bool:
 	for k: int in 6:
 		if sm_.selected == to:
 			break
-		await _tap(tree, "ui_left" if sm_.selected > to else "ui_right")
+		await _tap(tree, "ui_left")  # round by the planets' orbits (Ochre, Verdance, Tidewell), not their numbers
 		await _frames(tree, 4)
 	_check(sm_.selected == to, "the arrow keys pick %s (%s)" % [target, Homeward.planet_name(sm_.selected)])
 	var go: Button = _launch_button(sm_)
