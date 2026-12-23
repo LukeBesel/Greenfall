@@ -56,6 +56,7 @@ func after_each() -> void:
 
 func before_each() -> void:
 	_planet = PlanetCfg.current
+	PlanetCfg.use_planet("verdance")
 	HoverSled.register_upgrade()
 	_upgrades = GameState.upgrades.duplicate(true)
 	GameState.upgrades[HoverSled.UPGRADE_ID] = 1
@@ -130,22 +131,26 @@ func test_open_ground() -> void:
 func test_on_a_raised_deck_it_lands_on_the_boards() -> void:
 	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
 	await wait_physics_frames(2)
-	assert_true(_call._send(_fr.origin, _fr.basis.z))
-	assert_almost_eq((_fr.affine_inverse() * _call.landing().origin).y, DECK, 0.05, "a save made now keeps the deck")
-	_fly()
-	var at: Vector3 = _fr.affine_inverse() * _sled.global_position
-	assert_almost_eq(at.y, DECK, 0.05, "on the boards, not in them")
-	assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
+	for planet: String in ["verdance", "tidewell"]:  # a town, and a base with ground of its own
+		PlanetCfg.use_planet(planet)
+		assert_true(_call._send(_fr.origin, _fr.basis.z))
+		assert_almost_eq((_fr.affine_inverse() * _call.landing().origin).y, DECK, 0.05, planet + ": a save made now keeps the deck")
+		_fly()
+		var at: Vector3 = _fr.affine_inverse() * _sled.global_position
+		assert_almost_eq(at.y, DECK, 0.05, "on the boards, not in them")
+		assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
 
 
 func test_a_crate_on_the_deck_is_not_landed_on() -> void:
 	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
 	_block(Vector3(0, DECK + 0.4, 0), Vector3(1.6, 0.8, 1.6))
 	await wait_physics_frames(2)
-	assert_true(_call._send(_fr.origin, _fr.basis.z))
-	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
-	assert_almost_eq(at.y, DECK, 0.05, "on the boards beside it")
-	assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)
+	for planet: String in ["verdance", "tidewell"]:
+		PlanetCfg.use_planet(planet)
+		assert_true(_call._send(_fr.origin, _fr.basis.z))
+		var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+		assert_almost_eq(at.y, DECK, 0.05, planet + ": on the boards beside it")
+		assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)
 
 
 func test_it_flies_round_a_house_and_not_through_it() -> void:
@@ -182,10 +187,12 @@ func test_on_a_deck_over_a_lake_it_lands_beside_him() -> void:
 	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
 	await wait_physics_frames(2)
 	assert_true(_field.is_water(_grid.cell_at(_dir)), "(set-up) a lake cell")
-	assert_true(_call._send(_fr.origin, _fr.basis.z))
-	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
-	assert_almost_eq(at.y, DECK, 0.05, "on the boards")
-	assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
+	for planet: String in ["verdance", "tidewell"]:
+		PlanetCfg.use_planet(planet)
+		assert_true(_call._send(_fr.origin, _fr.basis.z))
+		var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+		assert_almost_eq(at.y, DECK, 0.05, planet + ": on the boards")
+		assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
 	_field.hex_water = water
 	TargetReach._out.clear()
 
@@ -321,3 +328,61 @@ func test_a_sled_an_older_save_left_in_the_air_comes_down() -> void:
 	_sled.global_transform = Transform3D(_fr.basis, _fr * Vector3(8, DECK, 0))
 	_sled._process(0.6)
 	assert_almost_eq((_fr.affine_inverse() * _sled.global_position).y, DECK, 0.05, "on a deck it stays")
+
+
+## A drift like those round Rime's bases: a surface with nothing under it, 2.5 m high in the middle.
+func _drift(x: float, z: float) -> float:
+	return 2.5 * (1.0 - smoothstep(3.0, 10.0, Vector2(x, z).length()))
+
+
+func _lay_drift() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for x: int in range(-11, 11):
+		for z: int in range(-11, 11):
+			for o: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+				st.add_vertex(Vector3(x + o.x, _drift(x + o.x, z + o.y) + 0.1, z + o.y))
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.WORLD
+	var cs := CollisionShape3D.new()
+	cs.shape = st.commit().create_trimesh_shape()
+	b.add_child(cs)
+	_world.add_child(b)
+	b.global_transform = _fr
+
+
+## Metres of a place over the drift's own surface.
+func _over_drift(p: Vector3) -> float:
+	var at: Vector3 = _fr.affine_inverse() * p
+	return at.y - _drift(at.x, at.z) - 0.1
+
+
+## Rime's bases lie on snow of their own, which the look from the globe's ground up never saw: the sled
+## came down inside the drift Lumi stood on, and one parked on a slope of it counted as buried.
+func test_on_a_snow_drift_it_lands_on_the_snow_and_stays() -> void:
+	PlanetCfg.use_planet("rime")
+	assert_false(PlanetCfg.uses_towns("rime"), "(set-up) a planet whose bases have their own ground")
+	_lay_drift()
+	await wait_physics_frames(2)
+	_on_foot(_terrain.height)
+	for at: Vector3 in [Vector3(0, 2.6, 0), Vector3(6.5, _drift(6.5, 0) + 0.1, 0)]:
+		_world.patch.global_position = _fr * at
+		assert_true(_call._send(_fr * at, _fr.basis.z))
+		assert_almost_eq(_over_drift(_call.landing().origin), 0.0, 0.15, "on the snow at %s" % at)
+		assert_almost_eq(_call.landing().origin.distance_to(_fr * at), 0.0, 0.2, "where it was wanted")
+		_fly()
+		var there: Vector3 = _sled.global_position
+		_sled._process(0.6)
+		assert_almost_eq(_sled.global_position.distance_to(there), 0.0, 0.05, "and there it stays")
+		_call._process(60.0)
+
+
+func test_a_crate_in_the_snow_is_not_landed_on() -> void:
+	PlanetCfg.use_planet("rime")
+	_lay_drift()
+	_block(Vector3(0, 2.6 + 0.4, 0), Vector3(1.4, 0.8, 1.4))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr * Vector3(0, 2.6, 0), _fr.basis.z))
+	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+	assert_almost_eq(_over_drift(_call.landing().origin), 0.0, 0.15, "on the snow beside it, not on it and not under the drift")
+	assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)

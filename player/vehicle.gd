@@ -174,7 +174,8 @@ func _unbury() -> void:
 	q.shape = box
 	q.collision_mask = PhysLayers.SOLID
 	var u: Vector3 = global_position.normalized()
-	q.transform = Transform3D(global_basis, global_position + u * 0.5)
+	# A site's own ground (Rime's drifts) is not in the group "ground": there the box clears a slope.
+	q.transform = Transform3D(global_basis, global_position + u * (0.9 if TargetReach.rolling() else 0.5))
 	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 4):
 		var co: Object = hit.get("collider")
 		if co is Node and (co as Node).is_in_group("ground"):

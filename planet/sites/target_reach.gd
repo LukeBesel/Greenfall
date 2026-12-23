@@ -33,6 +33,7 @@ var keep_out: YardKeepOut
 var space: PhysicsDirectSpaceState3D
 var ignore: Node
 var _q: PhysicsShapeQueryParameters3D
+var _own_top: float = 0.0  # set_down on a planet with ground of its own: how high over the globe's to look from
 
 
 ## The test for a globe field (null on the flat game). p_space: also probe colliders (only
@@ -65,6 +66,8 @@ func why(d: Vector3) -> String:
 	var g: String = why_ground(d)
 	if g != "":
 		return g
+	if space and _own_top > 0.0:
+		return _why_own(d)
 	if space:
 		var low: bool = _solid(d)
 		var h: float = _deck_h(d) if low or Bellford.deck_at(terrain.ground(d)) else 0.0
@@ -106,11 +109,48 @@ func on_deck(p: Vector3) -> Vector3:
 func set_down(p: Vector3) -> Vector3:
 	var d: Vector3 = p.normalized()
 	var g: Vector3 = terrain.ground(d)
-	if why_ground(d) == "water" and not (keep_out and keep_out.in_building(d)):
+	var over_lake: bool = why_ground(d) == "water" and not (keep_out and keep_out.in_building(d))
+	if space and rolling():
+		_own_top = maxf((p - g).dot(d), 0.0) + SURFACE_M
+		var at: Vector3 = g if over_lake and _own_h(d, _own_top) > 0.1 and _why_own(d) == "" else open_spot(p)
+		at += at.normalized() * _own_h(at.normalized(), _own_top)
+		_own_top = 0.0
+		return at
+	if over_lake:
 		var deck: Vector3 = on_deck(g)
 		if deck != g:
 			return deck
 	return on_deck(open_spot(p))
+
+
+## A prefab planet's base has ground of its own over the globe's (Rime's drifts, Ochre's dunes), up to
+## several metres high and hollow below: a look from the globe's ground up is a look from inside it.
+static func rolling() -> bool:
+	return not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
+
+
+const SKY_M: float = 60.0
+
+
+## Metres from the globe's ground up to a site's own at d, seen from `from_m` up. Junk is no ground.
+func _own_h(d: Vector3, from_m: float) -> float:
+	var g: Vector3 = terrain.ground(d)
+	var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(g + d * from_m, g, PhysLayers.WORLD))
+	return 0.0 if hit.is_empty() else ((hit["position"] as Vector3) - g).dot(d)
+
+
+## why() on such ground: under a roof or a drift, on a slope he can't walk, or on top of a crate.
+func _why_own(d: Vector3) -> String:
+	var h: float = _own_h(d, _own_top)
+	if _own_h(d, SKY_M) > h + 0.1:
+		return "solid"
+	var f: Basis = SphereGrid.frame(d)
+	for o: Vector3 in [f.x, f.z]:
+		var a: float = _own_h((d * terrain.R + o).normalized(), _own_top) - h
+		var b: float = _own_h((d * terrain.R - o).normalized(), _own_top) - h
+		if maxf(absf(a), absf(b)) > MAX_RISE or absf(a + b) > 0.5:
+			return "steep"
+	return "solid" if _solid(d, null, h + 0.2) else ""
 
 
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
@@ -310,8 +350,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var R: float = terrain.R
 	var lim: int = int(r_m / step)
 	var seen: Dictionary = {Vector2i.ZERO: true}
-	var rolling: bool = not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
-	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
+	var own: bool = rolling()
+	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if own else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
@@ -330,7 +370,7 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			var g: String = why_ground(qd)
 			if g != "" and not (g == "water" and hover):
 				continue
-			if rolling:
+			if own:
 				var h: float = _surface_h(qd, soft)
 				# A step down is a way out (he drops off a slab). His body then clears the edge he comes from.
 				if h - float(high[at]) > step * MAX_RISE or _solid(qd, soft, maxf(h, float(high[at]))):
