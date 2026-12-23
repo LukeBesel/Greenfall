@@ -561,6 +561,13 @@ func _do_find(p: Patch) -> bool:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
+			# A hex far off has no pieces yet: walk to it first, or the pick below calls it done and skips it.
+			if key == asked and world.field.materialized[h] == 0 and p.global_position.distance_to(spot) > 12.0:
+				_find_t[spot] = float(_find_t.get(spot, 0.0)) + _dt
+				_skip_hex.erase(h)
+				_set_task("find")
+				_go(p, spot, 3.0)
+				return true
 			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
 				_focus_hex = h
 				_far_cells[h] = true  # kept by _far_focus too

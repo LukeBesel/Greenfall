@@ -208,10 +208,11 @@
     "anvil": {
       "owner": "Edwin Marsh",
       "cd_sites": [
+        3,
         1,
-        2,
-        3
+        2
       ],
+      "cd_max_m": 90.0,
       "set": {
         "title": "To whoever cleans up",
         "body": "I worked in Accounts for thirty one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n\nI'm asking now. I'm sorry it's late.\n\nThe counting robot in the basement doesn't know the company closed. Please tell it it can stop.\n\nEdwin Marsh",
@@ -222,6 +223,7 @@
           "id": "approved_stamp",
           "site": 0,
           "kind": "approved_stamp",
+          "max_m": 60.0,
           "reveal": "clean",
           "name": "Approved Stamp",
           "note": "I must have used it ten thousand times. I never once read what was under it.",
@@ -231,6 +233,7 @@
           "id": "adding_roll",
           "site": 1,
           "kind": "adding_roll",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "Adding Machine Roll",
           "note": "Every world, added up. The total was always good.",
@@ -240,6 +243,7 @@
           "id": "name_plate",
           "site": 2,
           "kind": "name_plate",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "Desk Nameplate",
           "note": "E. Marsh, Accounts. Third floor, by the window that doesn't open.",

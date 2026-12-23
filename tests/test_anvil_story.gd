@@ -326,3 +326,25 @@ func test_the_card_reads_in_order() -> void:
 		gut.p("%2d  %-16s %s | %s" % [i + 1, ids[i], t[0], t[1]])
 		assert_ne(t[0], "", "%s has a title" % ids[i])
 		assert_ne(t[1], "", "%s has a why line" % ids[i])
+
+
+## The card waits for these finds: each must lie at a base Lumi has reached by then, near its pad.
+func test_every_find_the_story_asks_for_lies_near_a_base_reached_by_then() -> void:
+	var ids: Array = _ids()
+	var at: Dictionary = {}  # step id -> the base (site) it stands at
+	var site: int = 0
+	var main: Array = HubPlan.entries("anvil").filter(func(e: Dictionary) -> bool: return HubPlan.is_main("anvil", int(e["site"])))
+	for id: String in ids:
+		if id.begins_with("hub_wake_"):
+			site = int(main[int(id.trim_prefix("hub_wake_")) - 1]["site"])
+		at[id] = site
+	var finds: Array = Treasures.list("anvil")
+	for pair: Array in [["anvil_stamp", 0], ["anvil_roll", 1], ["anvil_edwin", 2]]:
+		var find: Dictionary = finds[int(pair[1])]
+		assert_eq(int(at[pair[0]]), int(find["site"]), "%s stands at the base that holds it" % pair[0])
+		assert_between(float(find.get("max_m", 0.0)), 30.0, 100.0, "%s: a short walk from the pad" % find["id"])
+	var discs: Array[Dictionary] = Treasures.cds("anvil")
+	assert_gt(discs.size(), 0, "a disc with a song file lies on Anvil")
+	if discs.size() > 0:
+		assert_eq(int(discs[0]["site"]), int(at["anvil_disc"]), "the first disc lies where the card asks for it")
+		assert_between(float(discs[0]["max_m"]), 30.0, 100.0, "a short walk from the pad")
