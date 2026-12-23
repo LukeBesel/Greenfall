@@ -1,695 +1,219 @@
 {
- "look": {
-  "ground": {
-   "dirt_tex": "red_laterite_soil_stones",
-   "clean_tex": "mud_cracked_dry_03",
-   "dirt": [
-    2.1,
-    0.95,
-    0.62
-   ],
-   "clean": [
-    1.7,
-    1.0,
-    0.75
-   ],
-   "grass": [
-    1.4,
-    1.25,
-    1.0
-   ],
-   "far_dark": [
-    0.06,
-    0.05,
-    0.045
-   ],
-   "far_mid": [
-    0.42,
-    0.17,
-    0.09
-   ],
-   "far_pale": [
-    0.56,
-    0.5,
-    0.45
-   ],
-   "drift": [
-    0.5,
-    0.45,
-    0.4,
-    0.7
-   ],
-   "stain": [
-    0.09,
-    0.07,
-    0.06,
-    0.55
-   ],
-   "moss": [
-    0.3,
-    0.36,
-    0.2
-   ],
-   "scrub": [
-    0.42,
-    0.11,
-    0.08,
-    0.4
-   ],
-   "wetness": 0.3,
-   "orbit": {
-    "land": [
-     0.5,
-     0.2,
-     0.1,
-     0.85
+  "look": {"ground": {"dirt_tex": "red_laterite_soil_stones", "clean_tex": "mud_cracked_dry_03", "dirt": [2.1, 0.95, 0.62], "clean": [1.7, 1.0, 0.75], "grass": [1.4, 1.25, 1.0], "far_dark": [0.06, 0.05, 0.045], "far_mid": [0.42, 0.17, 0.09], "far_pale": [0.56, 0.5, 0.45], "drift": [0.5, 0.45, 0.4, 0.7], "stain": [0.09, 0.07, 0.06, 0.55], "moss": [0.3, 0.36, 0.2], "scrub": [0.42, 0.11, 0.08, 0.4], "wetness": 0.3, "orbit": {"land": [0.5, 0.2, 0.1, 0.85], "dark": [0.07, 0.06, 0.055], "mid": [0.45, 0.18, 0.09], "pale": [0.6, 0.54, 0.48], "rust": [0.6, 0.22, 0.1], "soil": [0.42, 0.26, 0.18], "grass_lo": [0.42, 0.5, 0.28], "grass_hi": [0.2, 0.44, 0.18]}}},
+  "climate": {"module": "air_conditioner", "exposure_s": 34, "night_heat": 0.68},
+  "globe": {"radius": 2.0, "frequency": 256, "hub_count": 20},
+  "id": "anvil",
+  "name": "Anvil",
+  "world_type": "rust",
+  "env": "res://planet/planets/anvil/env.gd",
+  "district_name": "Anvil Foundry Flats",
+  "sky": {
+    "rayleigh": [
+      0.78,
+      0.56,
+      0.47
     ],
-    "dark": [
-     0.07,
-     0.06,
-     0.055
+    "rayleigh_coef": 1.4,
+    "mie": [
+      0.62,
+      0.74,
+      0.98
     ],
-    "mid": [
-     0.45,
-     0.18,
-     0.09
+    "mie_eccentricity": 0.9,
+    "sky_amt": 0.68,
+    "turbidity": 4.0,
+    "mie_coef": 0.004,
+    "ground": [
+      0.42,
+      0.2,
+      0.12
     ],
-    "pale": [
-     0.6,
-     0.54,
-     0.48
+    "sat": 0.89,
+    "exposure": 1.0,
+    "contrast": 1.06
+  },
+  "fog": {
+    "color": [
+      0.5,
+      0.33,
+      0.25
     ],
-    "rust": [
-     0.6,
-     0.22,
-     0.1
-    ],
-    "soil": [
-     0.42,
-     0.26,
-     0.18
-    ],
-    "grass_lo": [
-     0.42,
-     0.5,
-     0.28
-    ],
-    "grass_hi": [
-     0.2,
-     0.44,
-     0.18
+    "amt": 0.7,
+    "mult": 0.52,
+    "aerial": 0.27,
+    "fog_sky": 0.2,
+    "height_fog": [
+      2.0,
+      0.0
     ]
-   }
-  }
- },
- "climate": {
-  "module": "air_conditioner",
-  "exposure_s": 34,
-  "night_heat": 0.68
- },
- "globe": {
-  "radius": 2.0,
-  "frequency": 256,
-  "hub_count": 20
- },
- "id": "anvil",
- "name": "Anvil",
- "world_type": "rust",
- "env": "res://planet/planets/anvil/env.gd",
- "district_name": "Anvil Foundry Flats",
- "sky": {
-  "rayleigh": [
-   0.78,
-   0.56,
-   0.47
+  },
+  "sun": {
+    "elev_max_deg": 52,
+    "energy_mult": 0.82,
+    "tint": [
+      1.0,
+      0.93,
+      0.84
+    ],
+    "fallback_size": 0.72,
+    "fallback_b_energy": 0.2,
+    "fallback_sep_deg": 11.0
+  },
+  "ambient": {
+    "energy_mult": 0.95
+  },
+  "restored": {
+    "_doc": "sky/fog targets at full restore: the dust sky clears to a pale terraformed blue",
+    "rayleigh": [
+      0.26,
+      0.5,
+      1.0
+    ],
+    "rayleigh_coef": 2.6,
+    "mie": [
+      1.0,
+      0.88,
+      0.78
+    ],
+    "sky_amt": 0.9,
+    "turbidity": 3.0,
+    "sat": 1.12,
+    "fog": [
+      0.62,
+      0.74,
+      0.92
+    ],
+    "fog_mult": 0.5,
+    "height_fog": 0.002
+  },
+  "palette": {
+    "dust": [
+      0.56,
+      0.2,
+      0.1
+    ],
+    "rock": [
+      0.3,
+      0.11,
+      0.07
+    ],
+    "band": [
+      0.6,
+      0.24,
+      0.12
+    ],
+    "soot": [
+      0.06,
+      0.05,
+      0.045
+    ],
+    "ember": [
+      1.0,
+      0.36,
+      0.12
+    ],
+    "lichen": [
+      0.44,
+      0.54,
+      0.3
+    ],
+    "redleaf": [
+      0.62,
+      0.12,
+      0.1
+    ],
+    "green": [
+      0.3,
+      0.52,
+      0.2
+    ],
+    "line": [
+      1.0,
+      0.88,
+      0.7
+    ]
+  },
+  "junk_tint": [
+    0.5,
+    0.18,
+    0.08,
+    0.55
   ],
-  "rayleigh_coef": 1.4,
-  "mie": [
-   0.62,
-   0.74,
-   0.98
+  "music_mood": "anvil_foundry",
+  "night": {
+    "_doc": "night floor so the play area stays readable (ambient energy, warm ember-tinted fog light)",
+    "ambient_min": 0.85,
+    "fog": [
+      0.32,
+      0.14,
+      0.1
+    ]
+  },
+  "sites": [
+    {
+      "id": "foundry_yard",
+      "kind": "hub",
+      "name": "Foundry Yard",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 96,
+      "clear_core_m": 12,
+      "desc": "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
+    },
+    {
+      "id": "foundry_tower",
+      "kind": "landmark",
+      "name": "Foundry Tower",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 84,
+      "yard_frame": {"x": 24.8, "z": -2, "yaw_deg": 90},
+      "desc": "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
+    },
+    {
+      "id": "lava_forge",
+      "kind": "landmark",
+      "name": "Lava Forge",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 92,
+      "yard_frame": {"x": -6.5, "z": 14.8, "yaw_deg": 0},
+      "desc": "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
+    },
+    {
+      "id": "ruined_smelter",
+      "kind": "landmark",
+      "name": "Ruined Smelter",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 84,
+      "desc": "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
+    },
+    {"id": "rolling_mill", "kind": "hub", "name": "Rolling Mill", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: long saw-tooth mill shed, coil stacks on cradles, a portal gantry crane"},
+    {"id": "slag_quarry", "kind": "hub", "name": "Slag Quarry", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: terraced slag tips, a tipping rail with pot cars, a brick winch house"},
+    {"id": "rail_depot", "kind": "hub", "name": "Rail Depot", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: ore wagons on sidings, water and sand towers, signal gantry, turntable and roundhouse"},
+    {"id": "cooling_towers", "kind": "hub", "name": "Cooling Towers", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: squat cooling towers on raked legs, big pipes, a brick pump house"},
+    {"id": "furnace_row", "kind": "hub", "name": "Furnace Row", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: a workers' town street, brick terraces, the canteen, a little square"},
+    {"id": "ore_dock", "kind": "hub", "name": "Ore Dock", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: a canal with ore barges, a ship loader, hopper bins, a bucket-wheel reclaimer"}
   ],
-  "mie_eccentricity": 0.9,
-  "sky_amt": 0.68,
-  "turbidity": 4.0,
-  "mie_coef": 0.004,
-  "ground": [
-   0.42,
-   0.2,
-   0.12
-  ],
-  "sat": 0.89,
-  "exposure": 1.0,
-  "contrast": 1.06
- },
- "fog": {
-  "color": [
-   0.5,
-   0.33,
-   0.25
-  ],
-  "amt": 0.7,
-  "mult": 0.52,
-  "aerial": 0.27,
-  "fog_sky": 0.2,
-  "height_fog": [
-   2.0,
-   0.0
+  "sites_api": "AnvilSites.build(site_root: Node3D, site_id, stage 1..5, restoration 0..1, opts {} optional: seed, hub_index, hub) -> Node3D; local +Y up, locally flat patch at the root's origin",
+  "hub_defaults": {"main_path": 8, "clean_hexes": 6},
+  "hubs": [
+    {"site": 0, "order": 1, "id": "cinder_gate", "home": true, "name": "Cinder Gate", "prefab": "foundry_yard", "landmark": {"name": "Casting Hall"}, "desc": "Where you land: the old casting hall and its two stacks.", "reason": "Anvil made the metal for every ship that left. Start where it was poured.", "hint": "Start by the casting hall. The bin and the scale are beside the pad."},
+    {"site": 1, "order": 2, "id": "coilworks", "name": "Coilworks", "prefab": "rolling_mill", "landmark": {"name": "Gantry Crane"}, "desc": "A rolling mill under a gantry crane, coils still on the cradles.", "gift": {"cubes": 2500}, "hint": "Clear the coil yard, then wake the Gantry Crane.", "reason": "The live wire from Cinder Gate runs to this mill. Its crane still has power."},
+    {"site": 2, "order": 3, "id": "furnace_row", "name": "Furnace Row", "prefab": "furnace_row", "landmark": {"name": "Canteen Sign"}, "desc": "The workers' street: brick houses, the canteen, a little square.", "gift": {"cubes": 5000, "parts": 40}, "hint": "Clear the little square, then light the Canteen Sign.", "reason": "The furnace workers lived on this street. Someone still sweeps the canteen steps."},
+    {"site": 3, "order": 4, "id": "tipple_junction", "name": "Tipple Junction", "prefab": "rail_depot", "landmark": {"name": "Signal Gantry"}, "desc": "Ore wagons on the sidings, a water tower and a roundhouse.", "gift": {"cubes": 9000}, "hint": "Clear the sidings, then wake the Signal Gantry.", "reason": "Every rail line on Anvil met here. Wake the signals and we can follow them."},
+    {"site": 4, "order": 5, "id": "slagback", "name": "Slagback Quarry", "prefab": "slag_quarry", "landmark": {"name": "Winch House"}, "desc": "Terraced slag tips and a tipping rail over the pit.", "gift": {"cubes": 15000, "parts": 80}, "hint": "Clear the terraces, then wake the Winch House.", "reason": "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."},
+    {"site": 5, "order": 6, "id": "stillwater", "name": "Stillwater Towers", "prefab": "cooling_towers", "landmark": {"name": "Pump House"}, "desc": "Squat cooling towers over still basins, a brick pump house.", "gift": {"cubes": 24000}, "hint": "Follow the big pipes, then wake the Pump House.", "reason": "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."},
+    {"site": 6, "order": 7, "id": "barge_cut", "name": "Barge Cut", "prefab": "ore_dock", "landmark": {"name": "Ship Loader"}, "desc": "A dry canal, ore barges, hoppers and a bucket wheel.", "gift": {"cubes": 38000, "parts": 120}, "hint": "Clear the quay, then wake the Ship Loader.", "reason": "The canal ran dry when the pumps stopped. Stillwater can fill it again."},
+    {"site": 7, "order": 8, "id": "the_pour", "name": "The Pour", "prefab": "lava_forge", "landmark": {"name": "Lava Forge"}, "desc": "The last furnace still running, slag pouring to a pool.", "gift": {"cubes": 60000}, "hint": "Clear a way to the furnace, then wake the Lava Forge.", "reason": "One furnace never went out. Its heat can power our drive home."},
+    {"site": 8, "order": 9, "id": "old_smelt", "name": "Old Smelt", "prefab": "ruined_smelter", "landmark": {"name": "Smelter Frame"}, "desc": "A fallen smelter hall, with vines already on the frame.", "gift": {"cubes": 20000, "parts": 60}, "hint": "Clear the fallen hall, then wake the Smelter Frame.", "reason": "The roof fell in years ago. Its frame would hold up a garden."},
+    {"site": 9, "order": 10, "id": "tallstack", "name": "Tallstack", "prefab": "foundry_tower", "landmark": {"name": "Foundry Tower"}, "desc": "The tallest stack on Anvil, seen from every base.", "gift": {"cubes": 30000}, "hint": "Clear the pipes at its foot, then wake the Foundry Tower.", "reason": "You can see this stack from every base. Let's see Anvil from the top."},
+    {"site": 10, "order": 11, "id": "switchback_yard", "name": "Switchback Yard", "prefab": "rail_depot", "landmark": {"name": "Signal Box"}, "desc": "A zig-zag track climbs the brick bank, wagons still on it.", "gift": {"cubes": 20000, "parts": 60}, "hint": "Clear the foot of the bank, then wake the Signal Box.", "reason": "Loaded wagons still sit on the climb. Clear the bank and they can roll down."},
+    {"site": 11, "order": 12, "id": "raincatch", "name": "Raincatch", "prefab": "cooling_towers", "landmark": {"name": "Great Funnel"}, "desc": "Tall rain funnels on single stems, over a bank of basins.", "gift": {"cubes": 24000}, "hint": "Follow the pipes from the basins, then wake the Great Funnel.", "reason": "These funnels caught rain for the whole works. They can catch it again."},
+    {"site": 12, "order": 13, "id": "kiln_street", "name": "Kiln Street", "prefab": "furnace_row", "landmark": {"name": "Bottle Kilns"}, "desc": "Three brick kilns on a cobbled street.", "gift": {"cubes": 18000, "parts": 80}, "hint": "Clear the street, then warm the Bottle Kilns.", "reason": "The potters fired Anvil's bricks here. Their washing is still on the line."},
+    {"site": 13, "order": 14, "id": "bucket_bend", "name": "Bucket Bend", "prefab": "ore_dock", "landmark": {"name": "Bucket Wheel"}, "desc": "The canal bends round the yard, under the bucket wheel's long arm.", "gift": {"cubes": 26000}, "hint": "Start where the Bucket Wheel reaches over the water.", "reason": "The barges are stuck nose to tail in the bend. Clear the canal for them."},
+    {"site": 14, "order": 15, "id": "twin_flues", "name": "Twin Flues", "prefab": "foundry_yard", "landmark": {"name": "Flue Bridge"}, "desc": "Two matched stacks, joined by a bridge high up.", "gift": {"cubes": 22000, "parts": 60}, "hint": "Clear the yard by the boiler house, then wake the Flue Bridge.", "reason": "The bridge between the stacks has come apart. Mend it and they stand together."},
+    {"site": 15, "order": 16, "id": "ribbon_mill", "name": "Ribbon Mill", "prefab": "rolling_mill", "landmark": {"name": "Looping Tower"}, "desc": "Thin steel strip still hangs from the looping tower.", "gift": {"cubes": 28000}, "hint": "Clear the coil racks, then wake the Looping Tower.", "reason": "This mill rolled steel as thin as ribbon. Its coils make good bales."},
+    {"site": 16, "order": 17, "id": "blackglass_cut", "name": "Blackglass Cut", "prefab": "slag_quarry", "landmark": {"name": "Glass Face"}, "desc": "Slag cooled into black glass along the wall of the cut.", "gift": {"cubes": 24000, "parts": 80}, "hint": "Walk in between the banks to the Glass Face.", "reason": "The slag here cooled into black glass. Clean it and it shines."},
+    {"site": 17, "order": 18, "id": "roundhouse_end", "name": "Roundhouse End", "prefab": "rail_depot", "landmark": {"name": "Roundhouse"}, "desc": "Eight engine stalls round one turntable, where the ore line ends.", "gift": {"cubes": 30000}, "hint": "Clear a path to the turntable, then wake the Roundhouse.", "reason": "This is the last stop on the ore line. Nobody has come out this far in years."},
+    {"site": 18, "order": 19, "id": "pipe_orchard", "name": "Pipe Orchard", "prefab": "cooling_towers", "landmark": {"name": "Manifold Tree"}, "desc": "Rows of old standpipes that branch like trees.", "gift": {"cubes": 20000, "parts": 60}, "hint": "Start at the Manifold Tree and work out along the rows.", "reason": "Someone has planted a fruit tree between the pipes. Give it clean water."},
+    {"site": 19, "order": 20, "id": "lantern_court", "name": "Lantern Court", "prefab": "furnace_row", "landmark": {"name": "Great Lantern"}, "desc": "Brick homes round a quiet court, strung with lanterns.", "gift": {"cubes": 26000}, "hint": "Clear the court, then light the Great Lantern.", "reason": "Someone strung lanterns round this court and never lit them. Let's light them."}
   ]
- },
- "sun": {
-  "elev_max_deg": 52,
-  "energy_mult": 0.82,
-  "tint": [
-   1.0,
-   0.93,
-   0.84
-  ],
-  "fallback_size": 0.72,
-  "fallback_b_energy": 0.2,
-  "fallback_sep_deg": 11.0
- },
- "ambient": {
-  "energy_mult": 0.95
- },
- "restored": {
-  "_doc": "sky/fog targets at full restore: the dust sky clears to a pale terraformed blue",
-  "rayleigh": [
-   0.26,
-   0.5,
-   1.0
-  ],
-  "rayleigh_coef": 2.6,
-  "mie": [
-   1.0,
-   0.88,
-   0.78
-  ],
-  "sky_amt": 0.9,
-  "turbidity": 3.0,
-  "sat": 1.12,
-  "fog": [
-   0.62,
-   0.74,
-   0.92
-  ],
-  "fog_mult": 0.5,
-  "height_fog": 0.002
- },
- "palette": {
-  "dust": [
-   0.56,
-   0.2,
-   0.1
-  ],
-  "rock": [
-   0.3,
-   0.11,
-   0.07
-  ],
-  "band": [
-   0.6,
-   0.24,
-   0.12
-  ],
-  "soot": [
-   0.06,
-   0.05,
-   0.045
-  ],
-  "ember": [
-   1.0,
-   0.36,
-   0.12
-  ],
-  "lichen": [
-   0.44,
-   0.54,
-   0.3
-  ],
-  "redleaf": [
-   0.62,
-   0.12,
-   0.1
-  ],
-  "green": [
-   0.3,
-   0.52,
-   0.2
-  ],
-  "line": [
-   1.0,
-   0.88,
-   0.7
-  ]
- },
- "junk_tint": [
-  0.5,
-  0.18,
-  0.08,
-  0.55
- ],
- "music_mood": "anvil_foundry",
- "night": {
-  "_doc": "night floor so the play area stays readable (ambient energy, warm ember-tinted fog light)",
-  "ambient_min": 0.85,
-  "fog": [
-   0.32,
-   0.14,
-   0.1
-  ]
- },
- "sites": [
-  {
-   "id": "foundry_yard",
-   "kind": "hub",
-   "name": "Foundry Yard",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 96,
-   "clear_core_m": 12,
-   "desc": "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
-  },
-  {
-   "id": "foundry_tower",
-   "kind": "landmark",
-   "name": "Foundry Tower",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 84,
-   "yard_frame": {
-    "x": 24.8,
-    "z": -2,
-    "yaw_deg": 90
-   },
-   "desc": "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
-  },
-  {
-   "id": "lava_forge",
-   "kind": "landmark",
-   "name": "Lava Forge",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 92,
-   "yard_frame": {
-    "x": -6.5,
-    "z": 14.8,
-    "yaw_deg": 0
-   },
-   "desc": "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
-  },
-  {
-   "id": "ruined_smelter",
-   "kind": "landmark",
-   "name": "Ruined Smelter",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 84,
-   "desc": "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
-  },
-  {
-   "id": "rolling_mill",
-   "kind": "hub",
-   "name": "Rolling Mill",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: long saw-tooth mill shed, coil stacks on cradles, a portal gantry crane"
-  },
-  {
-   "id": "slag_quarry",
-   "kind": "hub",
-   "name": "Slag Quarry",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: terraced slag tips, a tipping rail with pot cars, a brick winch house"
-  },
-  {
-   "id": "rail_depot",
-   "kind": "hub",
-   "name": "Rail Depot",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: ore wagons on sidings, water and sand towers, signal gantry, turntable and roundhouse"
-  },
-  {
-   "id": "cooling_towers",
-   "kind": "hub",
-   "name": "Cooling Towers",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: squat cooling towers on raked legs, big pipes, a brick pump house"
-  },
-  {
-   "id": "furnace_row",
-   "kind": "hub",
-   "name": "Furnace Row",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: a workers' town street, brick terraces, the canteen, a little square"
-  },
-  {
-   "id": "ore_dock",
-   "kind": "hub",
-   "name": "Ore Dock",
-   "script": "res://planet/planets/anvil/anvil_sites.gd",
-   "size_m": 100,
-   "clear_core_m": 12,
-   "desc": "hub base: a canal with ore barges, a ship loader, hopper bins, a bucket-wheel reclaimer"
-  }
- ],
- "sites_api": "AnvilSites.build(site_root: Node3D, site_id, stage 1..5, restoration 0..1, opts {} optional: seed, hub_index, hub) -> Node3D; local +Y up, locally flat patch at the root's origin",
- "hub_defaults": {
-  "main_path": 8,
-  "clean_hexes": 6
- },
- "hubs": [
-  {
-   "site": 0,
-   "order": 1,
-   "id": "cinder_gate",
-   "home": true,
-   "name": "Cinder Gate",
-   "prefab": "foundry_yard",
-   "landmark": {
-    "name": "Casting Hall"
-   },
-   "desc": "Where you land: the old casting hall and its two stacks.",
-   "reason": "Anvil made the metal for every ship that left. Start where it was poured.",
-   "hint": "Start by the casting hall. The bin and the scale are beside the pad."
-  },
-  {
-   "site": 1,
-   "order": 2,
-   "id": "coilworks",
-   "name": "Coilworks",
-   "prefab": "rolling_mill",
-   "landmark": {
-    "name": "Gantry Crane"
-   },
-   "desc": "A rolling mill under a gantry crane, coils still on the cradles.",
-   "gift": {
-    "cubes": 2500
-   },
-   "hint": "Clear the coil yard, then wake the Gantry Crane.",
-   "reason": "The live wire from Cinder Gate runs to this mill. Its crane still has power."
-  },
-  {
-   "site": 2,
-   "order": 3,
-   "id": "furnace_row",
-   "name": "Furnace Row",
-   "prefab": "furnace_row",
-   "landmark": {
-    "name": "Canteen Sign"
-   },
-   "desc": "The workers' street: brick houses, the canteen, a little square.",
-   "gift": {
-    "cubes": 5000,
-    "parts": 40
-   },
-   "hint": "Clear the little square, then light the Canteen Sign.",
-   "reason": "The furnace workers lived on this street. Someone still sweeps the canteen steps."
-  },
-  {
-   "site": 3,
-   "order": 4,
-   "id": "tipple_junction",
-   "name": "Tipple Junction",
-   "prefab": "rail_depot",
-   "landmark": {
-    "name": "Signal Gantry"
-   },
-   "desc": "Ore wagons on the sidings, a water tower and a roundhouse.",
-   "gift": {
-    "cubes": 9000
-   },
-   "hint": "Clear the sidings, then wake the Signal Gantry.",
-   "reason": "Every rail line on Anvil met here. Wake the signals and we can follow them."
-  },
-  {
-   "site": 4,
-   "order": 5,
-   "id": "slagback",
-   "name": "Slagback Quarry",
-   "prefab": "slag_quarry",
-   "landmark": {
-    "name": "Winch House"
-   },
-   "desc": "Terraced slag tips and a tipping rail over the pit.",
-   "gift": {
-    "cubes": 15000,
-    "parts": 80
-   },
-   "hint": "Clear the terraces, then wake the Winch House.",
-   "reason": "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."
-  },
-  {
-   "site": 5,
-   "order": 6,
-   "id": "stillwater",
-   "name": "Stillwater Towers",
-   "prefab": "cooling_towers",
-   "landmark": {
-    "name": "Pump House"
-   },
-   "desc": "Squat cooling towers over still basins, a brick pump house.",
-   "gift": {
-    "cubes": 24000
-   },
-   "hint": "Follow the big pipes, then wake the Pump House.",
-   "reason": "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."
-  },
-  {
-   "site": 6,
-   "order": 7,
-   "id": "barge_cut",
-   "name": "Barge Cut",
-   "prefab": "ore_dock",
-   "landmark": {
-    "name": "Ship Loader"
-   },
-   "desc": "A dry canal, ore barges, hoppers and a bucket wheel.",
-   "gift": {
-    "cubes": 38000,
-    "parts": 120
-   },
-   "hint": "Clear the quay, then wake the Ship Loader.",
-   "reason": "The canal ran dry when the pumps stopped. Stillwater can fill it again."
-  },
-  {
-   "site": 7,
-   "order": 8,
-   "id": "the_pour",
-   "name": "The Pour",
-   "prefab": "lava_forge",
-   "landmark": {
-    "name": "Lava Forge"
-   },
-   "desc": "The last furnace still running, slag pouring to a pool.",
-   "gift": {
-    "cubes": 60000
-   },
-   "hint": "Clear a way to the furnace, then wake the Lava Forge.",
-   "reason": "One furnace never went out. Its heat can power our drive home."
-  },
-  {
-   "site": 8,
-   "order": 9,
-   "id": "old_smelt",
-   "name": "Old Smelt",
-   "prefab": "ruined_smelter",
-   "landmark": {
-    "name": "Smelter Frame"
-   },
-   "desc": "A fallen smelter hall, with vines already on the frame.",
-   "gift": {
-    "cubes": 20000,
-    "parts": 60
-   },
-   "hint": "Clear the fallen hall, then wake the Smelter Frame.",
-   "reason": "The roof fell in years ago. Its frame would hold up a garden."
-  },
-  {
-   "site": 9,
-   "order": 10,
-   "id": "tallstack",
-   "name": "Tallstack",
-   "prefab": "foundry_tower",
-   "landmark": {
-    "name": "Foundry Tower"
-   },
-   "desc": "The tallest stack on Anvil, seen from every base.",
-   "gift": {
-    "cubes": 30000
-   },
-   "hint": "Clear the pipes at its foot, then wake the Foundry Tower.",
-   "reason": "You can see this stack from every base. Let's see Anvil from the top."
-  },
-  {
-   "site": 10,
-   "order": 11,
-   "id": "switchback_yard",
-   "name": "Switchback Yard",
-   "prefab": "rail_depot",
-   "landmark": {
-    "name": "Signal Box"
-   },
-   "desc": "A zig-zag track climbs the brick bank, wagons still on it.",
-   "gift": {
-    "cubes": 20000,
-    "parts": 60
-   },
-   "hint": "Clear the foot of the bank and wake the signal box.",
-   "reason": "A hundred ore wagons, still loaded. Sell that scrap and the rails are free."
-  },
-  {
-   "site": 11,
-   "order": 12,
-   "id": "raincatch",
-   "name": "Raincatch",
-   "prefab": "cooling_towers",
-   "landmark": {
-    "name": "Great Funnel"
-   },
-   "desc": "Tall funnels that caught the rain for the whole works.",
-   "gift": {
-    "cubes": 24000
-   },
-   "hint": "Follow the pipes from the basins to the great funnel.",
-   "reason": "The basins here caught rain for the whole works. They can catch it again."
-  },
-  {
-   "site": 12,
-   "order": 13,
-   "id": "kiln_street",
-   "name": "Kiln Street",
-   "prefab": "furnace_row",
-   "landmark": {
-    "name": "Bottle Kilns"
-   },
-   "desc": "Three brick kilns on a cobbled street.",
-   "gift": {
-    "cubes": 18000,
-    "parts": 80
-   },
-   "hint": "Clear the street and warm the kilns again.",
-   "reason": "The last shift left its lunch tins on the steps. Let's tidy up for them."
-  },
-  {
-   "site": 13,
-   "order": 14,
-   "id": "bucket_bend",
-   "name": "Bucket Bend",
-   "prefab": "ore_dock",
-   "landmark": {
-    "name": "Bucket Wheel"
-   },
-   "desc": "The canal bends round the yard, barges nose to tail.",
-   "gift": {
-    "cubes": 26000
-   },
-   "hint": "Start where the bucket wheel reaches over the water.",
-   "reason": "The barges are stuck nose to tail in the bend. Clear the canal for them."
-  },
-  {
-   "site": 14,
-   "order": 15,
-   "id": "twin_flues",
-   "name": "Twin Flues",
-   "prefab": "foundry_yard",
-   "landmark": {
-    "name": "Flue Bridge"
-   },
-   "desc": "Two matched stacks, joined by a bridge high up.",
-   "gift": {
-    "cubes": 22000,
-    "parts": 60
-   },
-   "hint": "Clear the yard in front of the boiler house.",
-   "reason": "Two stacks and a casting floor, just like Cinder Gate. A crew could live here."
-  },
-  {
-   "site": 15,
-   "order": 16,
-   "id": "ribbon_mill",
-   "name": "Ribbon Mill",
-   "prefab": "rolling_mill",
-   "landmark": {
-    "name": "Looping Tower"
-   },
-   "desc": "Thin steel strip still hangs from the looping tower.",
-   "gift": {
-    "cubes": 28000
-   },
-   "hint": "Clear the coil racks and wake the looping tower.",
-   "reason": "This mill rolled steel as thin as ribbon. Its coils make good bales."
-  },
-  {
-   "site": 16,
-   "order": 17,
-   "id": "blackglass_cut",
-   "name": "Blackglass Cut",
-   "prefab": "slag_quarry",
-   "landmark": {
-    "name": "Glass Face"
-   },
-   "desc": "Slag cooled into black glass along the wall of the cut.",
-   "gift": {
-    "cubes": 24000,
-    "parts": 80
-   },
-   "hint": "Walk in between the banks to the glass face.",
-   "reason": "The slag here cooled into black glass. Clean it and it shines."
-  },
-  {
-   "site": 17,
-   "order": 18,
-   "id": "roundhouse_end",
-   "name": "Roundhouse End",
-   "prefab": "rail_depot",
-   "landmark": {
-    "name": "Roundhouse"
-   },
-   "desc": "The last stop on the ore line: eight stalls round one turntable.",
-   "gift": {
-    "cubes": 30000
-   },
-   "hint": "Clear a path to the turntable.",
-   "reason": "This is the last stop on the ore line. Nobody has been out this far in years."
-  },
-  {
-   "site": 18,
-   "order": 19,
-   "id": "pipe_orchard",
-   "name": "Pipe Orchard",
-   "prefab": "cooling_towers",
-   "landmark": {
-    "name": "Manifold Tree"
-   },
-   "desc": "Rows of old standpipes that branch like trees.",
-   "gift": {
-    "cubes": 20000,
-    "parts": 60
-   },
-   "hint": "Start at the big manifold and work out along the rows.",
-   "reason": "Someone has planted a fruit tree between the pipes. Give it clean water."
-  },
-  {
-   "site": 19,
-   "order": 20,
-   "id": "lantern_court",
-   "name": "Lantern Court",
-   "prefab": "furnace_row",
-   "landmark": {
-    "name": "Great Lantern"
-   },
-   "desc": "Brick homes round a quiet court, strung with lanterns.",
-   "gift": {
-    "cubes": 26000
-   },
-   "hint": "Clear the court and light the great lantern.",
-   "reason": "A lantern is lit in one window here. Someone left it on for us."
-  }
- ]
 }
