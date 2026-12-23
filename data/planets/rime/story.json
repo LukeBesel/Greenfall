@@ -15,6 +15,10 @@
     "hub_wake_5": {"why": "The works still has its tools, Lumi. Wake it and the Parts are ours."},
     "rocket_tier_3": {"why": "Five bases is all this rocket can supply. The Borehole needs a bigger one."},
     "hub_wake_6": {"why": "The miners never collected their last pay. It is still in the winder house."},
-    "hub_wake_7": {"why": "Someone meant to come back for these seedlings. We can keep them warm instead."}
+    "hub_wake_7": {"why": "Someone meant to come back for these seedlings. We can keep them warm instead."},
+    "hub_wake_8": {"why": "The log stops halfway down a page. Get the mast up and I can read the rest."},
+    "hub_wake_9": {"why": "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."},
+    "hub_wake_10": {"why": "All the heat went past this valve on its way to the ships. I want to see the meter."},
+    "hub_wake_11": {"why": "Forty years of memos went through this mast. The same name is on all of them."}
   }
 }
