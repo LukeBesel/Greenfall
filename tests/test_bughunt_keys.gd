@@ -465,11 +465,14 @@ func test_a_screen_put_on_a_trigger_opens_and_closes_once_a_pull() -> void:
 	Settings.last_input_pad = false
 
 
+## Four events that read as pressed, then let go. Sent outside the physics step, as the engine does it:
+## inside one, "just pressed" counts from the next step on.
 func _pull_slowly(axis: JoyAxis) -> void:
-	for v: float in [0.35, 0.6, 0.85, 1.0, 0.6, 0.1, 0.0]:
+	for v: float in [0.35, 0.6, 0.85, 1.0, 0.1, 0.0]:
 		var m := InputEventJoypadMotion.new()
 		m.axis = axis
 		m.axis_value = v
+		await get_tree().process_frame
 		Input.parse_input_event(m)
 		Input.flush_buffered_events()
 		await _ticks(2)

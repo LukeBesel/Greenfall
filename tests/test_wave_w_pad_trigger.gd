@@ -40,8 +40,9 @@ func _axis(axis: JoyAxis, v: float) -> void:
 	Input.flush_buffered_events()
 
 
-## A whole pull and the way back.
+## A whole pull and the way back (outside the physics step, where "just pressed" counts a step later).
 func _pull(axis: JoyAxis = JOY_AXIS_TRIGGER_LEFT) -> void:
+	await get_tree().process_frame
 	for v: float in WAY_DOWN:
 		_axis(axis, v)
 	await get_tree().process_frame
