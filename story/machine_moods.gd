@@ -450,7 +450,7 @@ func _burp(body: Node3D, mouth: Vector3) -> void:
 
 
 func _bless() -> void:
-	_bless_t = 5.0
+	_bless_t = 6.0
 
 
 ## One bottle comes back up, turns over in the air and goes in again.

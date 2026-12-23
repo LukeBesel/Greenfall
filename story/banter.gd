@@ -22,6 +22,7 @@ const FRESH: Dictionary = {"junk": 8.0, "cleaned": 20.0, "bale": 15.0, "egg": 90
 const FRESH_S: float = 60.0
 ## A moment counts as heard once its last line has been up this long.
 const HEARD_S: float = 0.8
+const ASIDE_S: float = 1.6
 
 var world: Node
 var bubble: ThoughtBubble
@@ -284,14 +285,14 @@ func play(m: Dictionary) -> void:
 
 
 ## One thought about what has just happened in front of Lumi, even during the restart lesson. It plays
-## once a game, only while the message bar has nothing at all, and ends the moment something comes: it
-## holds back no notice. It leaves the clock of the other moments alone.
+## once a game, only while nothing is on the message bar nor due within ASIDE_S, and ends the moment
+## something comes up there: it holds back no notice. It leaves the clock of the other moments alone.
 func at_once(id: String) -> bool:
 	var m := _by_id(id)
 	if m.is_empty() or not playing.is_empty() or id in (st()["seen"] as Array):
 		return false
 	_aside = true
-	if play_free() and _bar_empty():
+	if play_free() and _bar_free(ASIDE_S):
 		(st()["seen"] as Array).append(id)
 		play(m)
 	else:
@@ -299,9 +300,12 @@ func at_once(id: String) -> bool:
 	return _aside
 
 
-func _bar_empty() -> bool:
+## Nothing is up, and what waits in line stays there for `secs` more by the bar's own pace.
+func _bar_free(secs: float) -> bool:
 	var bar := Subtitles.current
-	return is_instance_valid(bar) and bar._cur.is_empty() and bar._queue.is_empty()
+	if not is_instance_valid(bar) or not bar._cur.is_empty():
+		return false
+	return bar._queue.is_empty() or Subtitles.pace_wait(bar._queue[0], bar._starts, bar._last_hint, bar._clock) >= secs
 
 
 func _next_beat() -> void:
@@ -331,7 +335,7 @@ static func read_s(text: String) -> float:
 func _play(delta: float) -> void:
 	st()["t"] = float(st()["t"]) + delta
 	var bar := Subtitles.current
-	if not play_free() or not is_instance_valid(bar) or bar.needs_bar() or (_aside and not _bar_empty()):
+	if not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
 		stop()
 		return
 	_shown += delta

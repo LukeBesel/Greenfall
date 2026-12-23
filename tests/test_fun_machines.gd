@@ -242,12 +242,14 @@ func test_the_aside_holds_nothing_back_and_leaves_the_clock_alone() -> void:
 	b._aside = true
 	Subtitles.chat_up = false
 	bar.queue_toast("Your robot cleaned a hex.", "info")
+	bar._process(0.1)
+	assert_eq(bar.current_text(), "Your robot cleaned a hex.", "it holds nothing back")
 	b._play(0.1)
-	assert_true(b.playing.is_empty(), "it gives way to the smallest notice")
+	assert_true(b.playing.is_empty(), "and gives way to the smallest notice")
 	assert_eq(float(Banter.st()["next"]), next)
 	assert_eq(int(Banter.st()["heard"]), 0)
 	b.at_once("bin_burp")
-	assert_true(b.playing.is_empty(), "something is waiting: not now")
+	assert_true(b.playing.is_empty(), "something is up: not now")
 
 
 func test_the_aside_is_never_drawn() -> void:
