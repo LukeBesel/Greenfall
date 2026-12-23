@@ -60,6 +60,9 @@ var far_every: float = 0.25
 var far_turns: int = 4
 ## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
 var far_per_turn: int = 240
+## A far cleaner on a tile with no real pieces is stepped when its tile or hopper is due to
+## finish, and at least this often (_far_work_wait). far_every or less: every far step, as before.
+var far_work_every: float = 2.0
 const FAR_TURNS_MAX := 16
 var units: Array[Dictionary] = []
 var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
@@ -2439,6 +2442,11 @@ func tick(delta: float) -> void:
 				continue
 		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
 			continue
+		# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
+		# clock keeps the time, so the next step hands it all of it.
+		if _t < float(u.get("work_due", 0.0)) and u["mode"] == "work" and int(u["job"]) == int(u["work_job"]) \
+				and not (_near_n < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M):
+			continue
 		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
 		u["far_t"] = _t
 		if far_dt <= 0.0:
@@ -2571,6 +2579,7 @@ func _demote(u: Dictionary) -> void:
 	u["rec"] = SphereCrewSim.demote(b)
 	(u["rec"] as Dictionary)["cell"] = keep_cell
 	u["bot"] = null
+	u.erase("work_due")
 	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
 	_near_n -= 1
 	if streamer:
@@ -3004,6 +3013,28 @@ func _work(u: Dictionary, dt: float) -> void:
 		_finish_job(u)
 	if float(u["hopper"]) >= _capacity(u):
 		_hopper_full(u)
+	_far_work_wait(u, c)
+
+
+## A record on a tile with no real pieces only changes anything when the tile is done or its
+## hopper is full, so that is when it is stepped next (at the latest after far_work_every, which
+## keeps the tile's level on the map moving). The work is linear in time and the step is handed
+## all the time since the last one, so the tile and the hopper end up where 0.25 s steps put them.
+## Each step writes the cell and wakes everything that listens to it (about 0.1 ms), which is
+## what a crew of thousands could not pay four times a second per robot.
+func _far_work_wait(u: Dictionary, c: int) -> void:
+	u.erase("work_due")
+	if far_work_every <= far_every or u["bot"] != null or u["mode"] != "work" or int(u["job"]) != c:
+		return
+	if field != null and field.materialized[c] == 1:
+		return  # real pieces lie here (Lumi is near): they go one by one, as before
+	var rate: float = CrewRate.unit_rate(str(u["type"]), int(u["tier"]))
+	if rate <= 0.0:
+		return
+	var wait: float = minf(far_work_every, minf(junk_left(c) * units_per(c), _capacity(u) - float(u["hopper"])) / rate)
+	if wait > far_every:
+		u["work_due"] = _t + wait
+		u["work_job"] = c
 
 
 ## A near robot on a hex with real pieces: it drives to the nearest piece, scoops it (the arm
