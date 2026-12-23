@@ -47,7 +47,7 @@ const MARGIN: float = 24.0
 var world: Node
 var is_open: bool = false
 ## [v2map] Owner (Nov 8, note 40): travel happens only at the rocket (E at its pad). Opened as a
-## map (M > Solar system, pause menu) the panel only describes planets; open_map(_, true) from the
+## map (Tab > Solar system, pause menu) the panel only describes planets; open_map(_, true) from the
 ## rocket's destination list (ui/rocket_picker.gd) shows the Launch buttons.
 var travel: bool = false
 ## [v2map] Travel mode, the planet Lumi is on: back to the rocket's hub list (set by the picker).
