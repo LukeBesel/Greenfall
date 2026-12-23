@@ -10,11 +10,12 @@ extends Node3D
 ## Names, Codex pages and photos: data/planets/tidewell/fauna.json ("where": "own"). Numbers:
 ## sea_life.json. Nothing here is saved, except what has been seen (the same lists as Fauna's).
 ## Everything is a plain point on the globe, drawn in one MultiMesh for each model; no colliders.
-## Dev: --tw-sea-now (hardly any waiting between two of a kind; the clean share is what the tour says).
+## Dev: --tw-sea-now (hardly any waiting between two of a kind), --fauna-planet=0.5 (so much of it is clean).
 
 const Whale := preload("res://planet/planets/tidewell/whale.gd")
 const Props := preload("res://planet/planets/tidewell/song_props.gd")
 const SHADER := preload("res://art/shaders/fauna.gdshader")
+const SEA_SHADER := preload("res://art/shaders/fauna_sea.gdshader")
 const PATH: String = "res://planet/planets/tidewell/sea_life.json"
 const TERNS_FROM: int = 8        # Kelp Shallows: its site
 const LOOK_S: float = 1.5        # seconds between two looks at the water round Lumi
@@ -230,9 +231,7 @@ func _look() -> void:
 	if sky:
 		var tod: float = float(sky.get("time_of_day"))
 		_night = maxf(1.0 - smoothstep(0.19, 0.27, tod), smoothstep(0.75, 0.83, tod))
-	_planet = Homeward.clean_share(Homeward.current_planet())
-	if DevHooks.has("tw-sea-now"):
-		_planet = maxf(_planet, FaunaRules.planet_clean)
+	_planet = maxf(Homeward.clean_share(Homeward.current_planet()), DevHooks.get_f("fauna-planet", 0.0))
 	_wet.clear()
 	_shallow.clear()
 	for c: int in _field.grid.cells_within(_lumi.normalized(), float(cfg["near_m"])):
@@ -837,10 +836,10 @@ func _draw() -> void:
 				var ph: float = f[3]
 				var p: Vector3 = _at(o) + b * Vector3(float(f[0]) + sin(_t * 0.9 + ph) * 0.2, -float(f[1]), float(f[2]) + cos(_t * 0.7 + ph * 1.3) * 0.18)
 				_put("reef_fish", Transform3D((b * Basis(Vector3.UP, sin(_t * 1.3 + ph) * 0.25)).scaled_local(Vector3.ONE * s * (0.8 + 0.06 * ph)), p),
-					Fauna.pack_custom(o.phase + ph, o.gait, 0.0, 0.0, int(ph) % 3, 0.0))
+					Fauna.pack_custom(o.phase + ph, o.gait, 0.0, 0.0, int(ph) % 3, 0.0), o.h - float(f[1]))
 			continue
 		b = b * Basis(Vector3.RIGHT, o.pitch) * Basis(Vector3.BACK, o.roll)
-		_put(_model(o), Transform3D(b.scaled_local(Vector3.ONE * s), _at(o)), Fauna.pack_custom(o.phase, o.gait, o.head_yaw, o.head, o.coat, o.tail))
+		_put(_model(o), Transform3D(b.scaled_local(Vector3.ONE * s), _at(o)), Fauna.pack_custom(o.phase, o.gait, o.head_yaw, o.head, o.coat, o.tail), 1.0 if o.id in FLYING else o.h)
 	if _sign != null and is_instance_valid(_sign) and _night < 0.7:
 		_sign_turn = lerpf(_sign_turn, sin(_t * 0.31) * 0.9 + sin(_t * 0.83) * 0.5, 0.03)
 		var there := Transform3D(Basis(Vector3.UP, 2.2), Vector3(0.1, 1.76, 0.07))
@@ -854,13 +853,15 @@ func _draw() -> void:
 			(_batches[model] as MultiMeshInstance3D).custom_aabb = AABB(_lumi - Vector3.ONE * 130.0, Vector3.ONE * 260.0)
 
 
-func _put(model: String, xf: Transform3D, custom: Color) -> void:
+func _put(model: String, xf: Transform3D, custom: Color, h: float = 1.0) -> void:
 	var k: int = int(_counts.get(model, 0))
 	var mm: MultiMesh = _batch(model).multimesh
 	if k >= mm.instance_count:
 		return
 	mm.set_instance_transform(k, xf)
 	mm.set_instance_custom_data(k, custom)
+	if h != 1.0:  # a swimmer: the shader wants to know how deep it lies
+		mm.set_instance_color(k, Color(1, 1, 1, h))
 	_counts[model] = k + 1
 
 
@@ -882,7 +883,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	mi.multimesh = mm
 	mi.layers = 1 | FaunaRig.LAYER
 	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
+	mat.shader = SHADER if id in FLYING else SEA_SHADER
 	var coats: Array = FaunaRules.def(id).get("coats", ["#ffffff"])
 	var pal := PackedVector3Array()
 	for k: int in 8:
@@ -890,8 +891,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 		pal.append(Vector3(c.r, c.g, c.b))
 	mat.set_shader_parameter("coats", pal)
 	if not (id in FLYING):
-		mat.set_shader_parameter("fur_rim", 0.12)
-		mat.set_shader_parameter("roughness_base", 0.38)
+		mat.render_priority = 1  # after the sea itself
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.material_override = mat
 	add_child(mi)

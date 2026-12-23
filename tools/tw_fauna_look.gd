@@ -5,11 +5,11 @@ extends Node
 ##       tod=0.5  local time      clean=8  rings of land cleaned round Lumi   lvl=3  their level
 ##       wait=8   seconds there   n=1      which shore, the nearest is 0      cam=8 pitch=-0.3  the camera
 ##       turn=0   degrees off     burst=0  more pictures, half a second apart
-##       out=60   metres from the shore (sea)      planet=0.5  the planet's clean share, as the rules see it
+##       out=60   metres from the shore (sea)      (--fauna-planet=0.5: the planet's clean share)
 ##       look=ID  Lumi and the camera turn to the nearest one, near=6 metres from it
 ##       flags=a+b  story flags or stats set to 1 first      woken=8  that base is awake
 ##       drive=9  Lumi glides ahead at so many metres a second while it waits and takes its pictures
-##       close=a+b  a camera of its own beside the nearest of each, PREFIX_<n>_<id>.png; m=3 metres off, off=0.6 its
+##       close=a+b  a camera of its own beside the nearest of each, PREFIX_<n>_<id>.png; m=6.6 metres off, off=0.6 its
 ##                angle from Lumi's side of it (radians), high=0.25 its height, fov=38
 ##       watch=ID   prints what the first of that kind out on the sea does, twice a second for the wait
 ## Prints the wet and dry hexes round each base (--tw-fauna-map) and who is there after each wait.
@@ -105,8 +105,6 @@ func _stop(stop: String, k: int) -> void:
 	cam.reset_frame(ahead)
 	cam.snap()
 	_sky(patch, float(o.get("tod", 0.5)))
-	if o.has("planet"):
-		FaunaRules.planet_clean = float(o["planet"])
 	if o.has("clean"):
 		LifeDev.clean_cells(_so, f.grid.cells_around(f.grid.cell_at(up), int(o["clean"])), int(o.get("lvl", 3)))
 	var left: float = 60.0
@@ -193,6 +191,10 @@ func _turn_to(fa: Fauna, sea: Node, id: String, near: float, patch: Patch, cam: 
 		await get_tree().process_frame
 
 
+## A lens for a picture of each from 6.6 metres (nearer than 6, Fauna shrinks a bird away).
+const FOV: Dictionary = {"flamingo": 15.0, "pelican": 11.0, "cormorant": 11.0, "hooded_gull": 6.0, "oystercatcher": 6.0, "quay_sparrow": 3.2,
+	"salt_lizard": 4.0, "shore_crab": 4.0, "gull": 8.0, "seal": 14.0, "heron": 11.0, "dolphin": 24.0, "sea_turtle": 17.0, "eagle_ray": 20.0, "reef_fish": 16.0, "tern": 10.0}
+
 var _drive: float = 0.0
 var _patch: Patch
 
@@ -215,7 +217,7 @@ func _find(id: String, fa: Fauna, sea: Node) -> Array:
 	var bd: float = INF
 	for a: Fauna.Animal in (fa.animals if fa else [] as Array[Fauna.Animal]):
 		var d: float = fa._w(a.pos).distance_to(_patch.global_position)
-		if a.sp == id and d < bd and a.fade > 0.9:
+		if a.sp == id and d < bd and a.fade > 0.9 and a.state != Fauna.St.FLY:
 			bd = d
 			best = [fa._w(a.pos), fa.global_basis * Vector3(-sin(a.yaw), 0, -cos(a.yaw)), a.size]
 	if best.is_empty() and sea:
@@ -235,7 +237,7 @@ func _close(id: String, o: Dictionary, fa: Fauna, sea: Node, k: int) -> void:
 		return
 	var cam := Camera3D.new()
 	add_child(cam)
-	cam.fov = float(o.get("fov", 38.0))
+	cam.fov = float(o.get("fov", FOV.get(id, 12.0)))
 	cam.near = 0.05
 	cam.far = 4000.0
 	cam.make_current()
@@ -248,7 +250,7 @@ func _close(id: String, o: Dictionary, fa: Fauna, sea: Node, k: int) -> void:
 			var up: Vector3 = at.normalized()
 			var fwd: Vector3 = (it[1] as Vector3).slide(up).normalized()
 			var way: Vector3 = fwd.rotated(up, float(o.get("off", 0.9)))
-			var m: float = float(o.get("m", 3.0))
+			var m: float = float(o.get("m", 6.6))
 			cam.look_at_from_position(at + way * m + up * m * float(o.get("high", 0.25)), at + up * float(o.get("mid", 0.12)), up)
 			await get_tree().process_frame
 		if DisplayServer.get_name() != "headless":
