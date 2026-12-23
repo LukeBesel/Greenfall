@@ -53,3 +53,66 @@ func test_a_flat_save_without_a_camp_record_keeps_its_bin() -> void:
 	GameState.world = {}
 	GameState.use_orbit_world(OrbitMigrate.hub_world())
 	assert_false(Camp.bin_ok(), "a yard nobody played starts empty")
+
+
+class Purpose extends HubPurpose:
+	var at := Vector3.ZERO
+
+	func _ready() -> void:
+		pass
+
+	func bench_point() -> Variant:
+		return at
+
+
+class Sites extends OrbitSites:
+	func _ready() -> void:
+		pass
+
+	func interact_prompt() -> String:
+		return ""
+
+
+class Menu extends UpgradesScreen:
+	func open_screen() -> void:
+		is_open = true
+
+
+class World extends Node3D:
+	var patch: Patch
+	var interactables: Interactables
+	var camp: Camp
+	var pause_menu := PauseMenu.new()
+	var upgrades := Menu.new()
+
+
+## On a later planet Lumi can fly on from an empty landing yard and build base 2's workbench first.
+## E at that bench then built the landing yard's instead, from across the planet.
+func test_a_far_bench_opens_while_the_landing_yard_has_none() -> void:
+	CradleMode.profile = CradleMode.default_profile()
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = CradleMode.worlds().size() - 1
+	Camp.set_bin_ok(false)
+	Camp.set_bench_ok(false)
+	assert_true(Camp.bench_missing())
+	var w := World.new()
+	add_child_autofree(w)
+	autofree(w.pause_menu)
+	autofree(w.upgrades)
+	var so: SliceOrbit = autofree(SliceOrbit.new())
+	so.w = w
+	so.cam = autofree(SphereCam.new())
+	so.globe = autofree(OrbitPlanet.new())
+	so.sites = autofree(Sites.new())
+	so.sites.purpose = autofree(Purpose.new())
+	w.camp = Camp.new()
+	w.camp.world = w
+	w.add_child(w.camp)
+	w.patch = Patch.new()
+	w.patch.set_physics_process(false)
+	w.add_child(w.patch)
+	assert_true(so.near_bench(), "Lumi stands at the far base's own bench")
+	assert_eq(so.interact_prompt(w.patch), tr("E   Open the workbench"))
+	so.try_interact(w.patch)
+	assert_false(w.camp.repairing, "the landing yard's bench is not built from here")
+	assert_true(w.upgrades.is_open, "its menu opens")
