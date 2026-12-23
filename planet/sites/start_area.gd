@@ -110,8 +110,13 @@ static func junk_props(g: OrbitPlanet, w: Node) -> Array:
 				continue
 			var la: AABB = mm.mesh.get_aabb()
 			var cnt: int = mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+			var pool := gi.get_parent() as InstancePool
+			var placed: Array[Transform3D] = []
+			if pool:
+				placed = pool.placed(mm)
+				cnt = placed.size()
 			for k: int in mini(cnt, 50000):
-				var t: Transform3D = gi.global_transform * mm.get_instance_transform(k)
+				var t: Transform3D = gi.global_transform * (placed[k] if pool else mm.get_instance_transform(k))
 				if t.basis.get_scale().length() < 0.01:
 					continue
 				var lp: Vector3 = inv * t.origin

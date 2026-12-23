@@ -192,3 +192,24 @@ func test_tidy_queues_only_start_hexes_and_releases_the_field_on_unload() -> voi
 	var observed: WeakRef = weakref(w.field)
 	w.free()
 	assert_null(observed.get_ref(), "the former field and its texture can be released")
+
+
+## The start area's big-prop check reads a pool's copies where they stand. A headless run gets the
+## identity back from a MultiMesh, so a barrel anywhere on the planet counted as one at the pad.
+func test_big_prop_check_knows_where_pooled_junk_stands() -> void:
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	var at := Vector3(0, 1800, 0)
+	globe.sites.assign([{"transform": Transform3D(Basis(), at)}])
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var pool := InstancePool.new()
+	world.add_child(pool)
+	var g: int = pool.group("barrel", func() -> Mesh: return BoxMesh.new())
+	var far: int = pool.add(g, Transform3D(Basis(), at + Vector3(StartArea.radius_m() + 30.0, 0, 0)))
+	assert_eq(StartArea.junk_props(globe, world), [], "a barrel outside the start area is no fault")
+	pool.add(g, Transform3D(Basis(), at + Vector3(7, 0, 3)))
+	pool.drop(far)
+	var found: Array = StartArea.junk_props(globe, world)
+	assert_eq(found.size(), 1, "a barrel by the pad is")
+	if found.size() == 1:
+		assert_almost_eq((found[0][1] as Vector3).distance_to(Vector3(7, 0, 3)), 0.0, 0.001)
