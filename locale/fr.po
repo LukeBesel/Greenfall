@@ -20898,6 +20898,42 @@ msgstr "Nettoie 30 % de Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell à 30 %"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "Pas encore de traîneau volant. Achètes-en un à l'établi."
+
+msgid "You are riding it."
+msgstr "Tu es déjà dessus."
+
+msgid "The hover-sled is on its way."
+msgstr "Le traîneau volant arrive."
+
+msgid "Not now."
+msgstr "Pas maintenant."
+
+msgid "The hover-sled is right here."
+msgstr "Le traîneau volant est juste ici."
+
+msgid "E   call the hover-sled"
+msgstr "E   appeler le traîneau volant"
+
+msgid "BOOST %d%%"
+msgstr "TURBO %d %%"
+
+msgid "Sled Post"
+msgstr "Borne du traîneau"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "Une borne d'appel près de l'aire de lancement. Appuie sur son bouton et le traîneau volant laissé quelque part revient dans la cour."
+
+msgid "Boost Cell"
+msgstr "Cellule de turbo"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "Une plus grande charge de turbo. Lumi tient le turbo plus longtemps avant qu'elle ne s'épuise."
+
+msgid " s"
+msgstr " s"
+
 #~ msgid "FUTURE MUSEUM"
 #~ msgstr "FUTUR MUSÉE"
 

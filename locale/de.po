@@ -20898,6 +20898,42 @@ msgstr "Säubere 30 % von Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30 %"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "Noch kein Schwebeschlitten. Kauf einen an der Werkbank."
+
+msgid "You are riding it."
+msgstr "Du fährst gerade damit."
+
+msgid "The hover-sled is on its way."
+msgstr "Der Schwebeschlitten ist unterwegs."
+
+msgid "Not now."
+msgstr "Jetzt nicht."
+
+msgid "The hover-sled is right here."
+msgstr "Der Schwebeschlitten steht gleich hier."
+
+msgid "E   call the hover-sled"
+msgstr "E   Schwebeschlitten rufen"
+
+msgid "BOOST %d%%"
+msgstr "SCHUB %d %%"
+
+msgid "Sled Post"
+msgstr "Schlittenposten"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "Ein Rufposten neben der Startrampe. Drück den Knopf, und ein irgendwo abgestellter Schwebeschlitten fliegt zurück auf den Hof."
+
+msgid "Boost Cell"
+msgstr "Schubzelle"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "Eine größere Schubladung. Lumi hält den Schub länger durch, bevor sie leer ist."
+
+msgid " s"
+msgstr " s"
+
 #~ msgid "FUTURE MUSEUM"
 #~ msgstr "KÜNFTIGES MUSEUM"
 

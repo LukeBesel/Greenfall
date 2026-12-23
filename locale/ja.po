@@ -20870,6 +20870,42 @@ msgstr "Tidewellの30%を片づける"
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
 
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "ホバーそりはまだありません。作業台で買えます。"
+
+msgid "You are riding it."
+msgstr "いま乗っています。"
+
+msgid "The hover-sled is on its way."
+msgstr "ホバーそりが向かっています。"
+
+msgid "Not now."
+msgstr "いまはできません。"
+
+msgid "The hover-sled is right here."
+msgstr "ホバーそりはすぐそこにあります。"
+
+msgid "E   call the hover-sled"
+msgstr "E   ホバーそりを呼ぶ"
+
+msgid "BOOST %d%%"
+msgstr "加速 %d%%"
+
+msgid "Sled Post"
+msgstr "そり呼び出しポスト"
+
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "ロケット発射台のそばの呼び出しポスト。ボタンを押すと、どこかに置いてきたホバーそりがヤードに戻ってきます。"
+
+msgid "Boost Cell"
+msgstr "加速セル"
+
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "加速チャージが大きくなります。Lumiはより長く加速できます。"
+
+msgid " s"
+msgstr " 秒"
+
 #~ msgid "FUTURE MUSEUM"
 #~ msgstr "博物館予定地"
 
