@@ -173,7 +173,7 @@ func _build() -> void:
 		add_child(low)
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
-		var tour := OrbitSkyTour.new()
+		var tour: Node = DevHooks.tool("orbit_sky_tour").new()
 		tour.sky = sky
 		add_child(tour)
 

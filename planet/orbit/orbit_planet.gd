@@ -83,7 +83,9 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
 	if BuildBudget.active():
 		await BuildBudget.join(BuildBudget.add_task(survey, "globe survey"))
+		BuildBudget.step("planet survey")
 		await OrbitPreload.files_in()
+		BuildBudget.step("the rest of the files")
 	else:
 		survey.call()
 	stats["planet_ms"] = Time.get_ticks_msec() - t0
@@ -147,6 +149,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 				field.small_only[c] = true
 	stats["field_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe field")
+	BuildBudget.step("hubs, cells, field")
 	await BuildBudget.check("globe field")  # [orbE]
 	surface = SphereSurface.new(grid.radius_m)
 	surface.height_fn = terrain.height
@@ -164,6 +167,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	await streamer.build_shell_async()  # [v5load] data on a worker thread behind the loader
 	stats["streamer_setup_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe shell")
+	BuildBudget.step("far shell")
 	await BuildBudget.check("globe shell")  # [orbE]
 	tq = Time.get_ticks_msec()
 	streamer.near_changed.connect(_on_near_changed)
