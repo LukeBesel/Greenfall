@@ -177,7 +177,7 @@ func test_tidewell_wider_goal_counts_both_regions_once_without_advancing_a_sale_
 		_cleared(c)
 	_cleared(41)
 	obj.restore_away_hexes(_sm)
-	assert_eq(obj.current().id, "tw_salt")
+	assert_eq(obj.current().id, "tower")
 	assert_eq(obj.value_of(obj.current()), 0.0)
 	var later: Dictionary = obj.chain.filter(func(d: Dictionary) -> bool: return d.id == "tw_hex25")[0]
 	assert_eq(obj.value_of(later), 24.0)
@@ -185,7 +185,7 @@ func test_tidewell_wider_goal_counts_both_regions_once_without_advancing_a_sale_
 	obj.restore_away_hexes(_sm)
 	assert_eq(obj.value_of(later), 25.0)
 	assert_eq(obj.value_of({"type": "stat", "key": "hexes_cleaned", "id": "hex10"}), 0.0)
-	assert_eq(obj.current().id, "tw_salt")
+	assert_eq(obj.current().id, "tower")
 
 
 class Landing extends Node:
@@ -299,6 +299,30 @@ func test_ten_robot_goal_follows_the_local_plot_order_and_release() -> void:
 	assert_eq(obj.current()._bay_site, "2")
 	assert_eq(obj.bench_row(), ["bots", "build_scoopie"])
 	assert_eq(obj.current().id, "tw_crew10")
+
+
+func test_an_older_tidewell_save_keeps_its_step() -> void:
+	for was: int in [0, 1, 2]:
+		GameState.flags = {"objectives_v2": true, "objective_step": was, "onboard_brief": true, "signal_tower": 1}
+		GameState.stats = {"hexes_cleaned": 0 if was == 0 else 3, "cubes_cashed": 3 if was == 2 else 0}
+		_sm.planet_id = "tidewell"
+		HubPlan.active_planet = "tidewell"
+		PlanetCfg.current = "tidewell"
+		var obj: Objectives = add_child_autofree(Objectives.new())
+		assert_eq(str(obj.current().id), ["tw_pad", "tw_salt", "tw_dredger"][was])
+
+
+## The arrival counted as an old save (its checklist is finished) and got the tower for nothing.
+func test_no_tower_stands_on_a_new_planet() -> void:
+	var was: Dictionary = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	for k: int in [1, 2, 3, 4]:
+		Homeward.make_planet_world(k)
+		CradleMode.profile["current"] = CradleMode.worlds().size() - 1
+		CradleMode.prepare_new_world_state({"signal_tower": 2})
+		SignalTower.migrate(null)
+		assert_eq(SignalTower.tier(), 0, Homeward.planet_name(k))
+	CradleMode.profile = was
 
 
 ## A save from before the signal tower was a step comes back to it when the mast is not up yet, and

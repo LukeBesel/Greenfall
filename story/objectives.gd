@@ -86,6 +86,10 @@ func _ready() -> void:
 	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
 		GameState.flags["local_route_v2"] = true
 		step = 0
+	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
+		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
+			step += 1
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step

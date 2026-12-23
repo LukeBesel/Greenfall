@@ -96,7 +96,8 @@ func _steep(d: Vector3) -> bool:
 	return false
 
 
-func _solid(d: Vector3, soft: Node = null) -> bool:
+## `up_m`: how high over the globe's ground the feet are (on a site's own ground).
+func _solid(d: Vector3, soft: Node = null, up_m: float = 0.0) -> bool:
 	if _q == null:
 		_q = PhysicsShapeQueryParameters3D.new()
 		var box := BoxShape3D.new()
@@ -104,7 +105,7 @@ func _solid(d: Vector3, soft: Node = null) -> bool:
 		_q.shape = box
 		_q.collision_mask = PhysLayers.SOLID
 	var g: Vector3 = terrain.ground(d)
-	_q.transform = Transform3D(SphereGrid.frame(d), g + d * PROBE_Y)
+	_q.transform = Transform3D(SphereGrid.frame(d), g + d * (PROBE_Y + up_m))
 	for hit: Dictionary in space.intersect_shape(_q, 8):
 		var co: Object = hit.get("collider")
 		if co is Node:
@@ -213,11 +214,31 @@ func pockets(p: Vector3, r_in: float = 6.0, r_box: float = 10.0, step: float = 0
 var last_shut: Array[Vector2i] = []  # the last pockets() call's shut-in points (grid steps in p's frame)
 
 
+## Metres from the globe's ground up to the lowest surface Lumi could stand on at d, 0 where nothing
+## lies on it. Looks no higher than SURFACE_M, so a roof or a crane overhead is not the floor.
+const SURFACE_M: float = 1.6
+
+
+func _surface_h(d: Vector3, soft: Node) -> float:
+	var g: Vector3 = terrain.ground(d)
+	var ray := PhysicsRayQueryParameters3D.create(g + d * SURFACE_M, g, PhysLayers.SOLID)
+	if ignore is CollisionObject3D:
+		ray.exclude = [(ignore as CollisionObject3D).get_rid()]
+	var hit: Dictionary = space.intersect_ray(ray)
+	if hit.is_empty() or (hit["collider"] as Node).is_in_group("ground"):
+		return 0.0
+	if soft != null and soft.is_ancestor_of(hit["collider"] as Node):
+		return 0.0
+	return ((hit["position"] as Vector3) - g).dot(d)
+
+
 ## [v11jump] Lumi hopped in here: is there a WALKING way out? A flood over free ground with the
 ## colliders counted (0.5 m steps) from d; true when it never gets `r_m` away (he is shut in by
 ## walls, props or water). Junk does not count: heaps and loose pieces (`soft`: the junk view) go as
 ## he cleans. `hover`: lakes are open (Hover Jets). The spot itself counts as free (he is on it, maybe
 ## pressed against a wall). Needs `space`. Used by Patch's pocket rescue (player/patch.gd).
+## A prefab planet's site has rolling ground of its own over the globe's (dunes, drifts). It is no
+## wall while it can be walked up: the rescue moved Lumi off a knee-high dune on Ochre, over and over.
 func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.0, step: float = 0.5) -> bool:
 	if space == null:
 		return false
@@ -226,6 +247,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var R: float = terrain.R
 	var lim: int = int(r_m / step)
 	var seen: Dictionary = {Vector2i.ZERO: true}
+	var rolling: bool = not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
+	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
@@ -244,7 +267,13 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			var g: String = why_ground(qd)
 			if g != "" and not (g == "water" and hover):
 				continue
-			if _solid(qd, soft):
+			if rolling:
+				var h: float = _surface_h(qd, soft)
+				if absf(h - float(high[at])) > step * MAX_RISE or _solid(qd, soft, h):
+					seen.erase(q)  # too steep from this side, maybe not from another
+					continue
+				high[q] = h
+			elif _solid(qd, soft):
 				continue
 			nxt.append(q)
 		nxt.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
