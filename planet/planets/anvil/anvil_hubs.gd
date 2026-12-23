@@ -3347,7 +3347,9 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 			var c: Vector3 = grid[(j + 1) * (ny + 1) + i]
 			var d: Vector3 = grid[(j + 1) * (ny + 1) + i + 1]
 			var e: Vector3 = grid[j * (ny + 1) + i + 1]
-			var tris: Array = [a, c, d, a, d, e] if (i + j) % 2 == 0 else [a, c, e, c, d, e]
+			# Clockwise from the cut, as Godot winds a front: a sheet is solid from its front only, and wound
+			# the other way Lumi walked in through the glass and hung between it and the bank behind.
+			var tris: Array = [a, d, c, a, e, d] if (i + j) % 2 == 0 else [a, e, c, c, e, d]
 			for p: Vector3 in tris:
 				st.add_vertex(p)
 	st.generate_normals()
