@@ -2,20 +2,22 @@ class_name JunoHub
 extends CanvasLayer
 ## Juno's one button (J, View on a controller): the only way into the robots' orders, the goals, the
 ## music, the Codex and Juno's upgrades. The map has a key of its own and a tab here as well. The button opens the page used last; a bar
-## of tabs along the top changes page (click, 1 to 8, or LT / RT) and the button closes them all.
+## of tabs along the top changes page (click, 1 to 9, or LT / RT) and the button closes them all.
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
 ## Photo mode and Garden Mode take the whole screen, so their tabs start them and the bar goes.
+## "Call vehicle" is the same kind of tab: it calls the hover-sled to Lumi and the bar goes.
 
 const ACTION: String = "open_juno"
 # l10n:begin
 const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
-	["upgrades", "Upgrades"], ["map", "Map"], ["photo", "Photo"], ["garden", "Garden"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"],
+	["photo", "Photo"], ["garden", "Garden"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["photo", "garden"]
+const MODES: Array[String] = ["vehicle", "photo", "garden"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
@@ -147,6 +149,8 @@ func _has(id: String) -> bool:
 			return _music() != null and _music().has_music()
 		"upgrades":
 			return Glim.is_found() and _upgrades() != null
+		"vehicle":  # only while a hover-sled is owned and was left behind (player/sled_call.gd)
+			return SledCall.usable(world)
 		"photo":
 			return CameraBot.available() and not StoryScene.busy(world)
 		"garden":
@@ -305,7 +309,10 @@ func _showing(id: String) -> bool:
 
 
 func _start_mode(id: String) -> void:
-	if id == "photo":
+	if id == "vehicle":
+		if SledCall.call_here(world):
+			EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
+	elif id == "photo":
 		(world.get("photo") as PhotoMode).try_open()
 	else:
 		LateDirector.of(world).open_garden()

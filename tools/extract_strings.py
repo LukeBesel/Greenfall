@@ -42,6 +42,7 @@ COMMON_KEYS = {"name", "desc", "hint", "text", "text_1", "title", "body", "lore"
 JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
+    "banter.json": {"keys": {"lumi", "juno"}},  # Lumi and Juno's small talk (story/banter.gd)
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
