@@ -3,10 +3,13 @@ extends RefCounted
 ## [a6] Dev: every animal from the play camera in one rendered run (a globe load costs minutes).
 ##   --fauna-tour=PREFIX
 ##   --fauna-tour-list="cat,cat:sit,cat:sleep,pigeon,deer:graze,..."   species[:pose] (poses as --fauna-pose)
+##       also asleep, drink, play, young, glide, tuck: waits for one that does it by itself (drink, glide: sends it)
 ##   --fauna-tour-times=0.5,0.735        local times of day (noon, dusk)
 ##   --fauna-tour-start=S                wall seconds before the first stop (world settles)
 ##   --fauna-tour-burst=N                frames saved after the still, the animal let go (run with
 ##                                       --fixed-fps 10: each frame is 0.1 s of game time)
+##   --fauna-tour-settle=S               wall seconds at each new time of day before its first stop (they go to
+##                                       sleep, wake, come out)
 ##   --fauna-tour-gap=M                  how far Lumi stands from the animal (default by kind)
 ## Per stop: Lumi is put GAP metres from the nearest animal of that species, facing it, the play
 ## camera behind him (PREFIX_<sp>_<pose>_<time>_play.png), then a close camera on the animal alone
@@ -45,12 +48,15 @@ static func run(fa: Fauna) -> void:
 			(sky as SkyDirector).time_of_day = tod
 			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(tod, patch.global_position)
 			(sky as SkyDirector).frozen = true
+		if ti > 0:
+			await DevHooks.wait_wall_for(DevHooks.get_f("fauna-tour-settle", 0.0))
 		for item: String in list:
 			var sid: String = item.get_slice(":", 0)
 			var pose: String = item.get_slice(":", 1) if ":" in item else ""
-			var a: Fauna.Animal = _nearest(fa, sid)
+			var doing: bool = pose in ["asleep", "drink", "play", "young", "glide", "tuck"]
+			var a: Fauna.Animal = await _doing(fa, tree, sid, pose) if doing else _nearest(fa, sid)
 			var tag: String = "%s_%s_%d" % [sid, pose if pose != "" else "free", ti]
-			if a == null:
+			if a == null and not doing:
 				a = _conjure(fa, sid)
 				if a:
 					print("[tour] %s: none had come; one put down for the frame" % tag)
@@ -58,7 +64,7 @@ static func run(fa: Fauna) -> void:
 				print("[tour] %s: none here (%s)" % [tag, str(fa.census())])
 				continue
 			a.hold = true
-			if pose != "walk" and a.kind in ["bird", "heron"] and a.state in [Fauna.St.FLY, Fauna.St.LEAVE] and a.alt <= 0.05:
+			if pose != "walk" and not doing and a.kind in ["bird", "heron"] and a.state in [Fauna.St.FLY, Fauna.St.LEAVE] and a.alt <= 0.05:
 				a.state = Fauna.St.IDLE  # frozen on the first frame of a take-off: show it standing
 			match pose:
 				"sit": a.state = Fauna.St.SIT
@@ -70,11 +76,17 @@ static func run(fa: Fauna) -> void:
 			# Lumi on dry, open ground GAP metres from the animal (16 bearings, the first that is land).
 			var lp: Vector3 = a.pos + Vector3(gap, 0, 0)
 			var f: HexField = world.field
+			var best_open: float = -1.0
 			for k: int in 16:
 				var cand: Vector3 = a.pos + Vector3(cos(TAU * k / 16.0 + a.yaw), 0, sin(TAU * k / 16.0 + a.yaw)) * gap
 				if not f.is_water(fa._hex_at(cand)) and not fa._props_blocked(cand, 0.6):
-					lp = cand
-					break
+					# ... with nothing between the play camera, six metres behind him, and the animal.
+					var out: Vector3 = (cand - a.pos).normalized()
+					cand.y = fa._ground_y(cand)
+					var open: float = fa._view_clear(fa._w(a.pos + Vector3(0, 0.8, 0)), fa._w(cand + out * 6.0 + Vector3(0, 2.6, 0)))
+					if open > best_open:
+						best_open = open
+						lp = cand
 			lp.y = fa._ground_y(lp)
 			var wp: Vector3 = fa._w(lp)
 			var fwd: Vector3 = (fa._w(a.pos) - wp)
@@ -110,6 +122,42 @@ static func run(fa: Fauna) -> void:
 				await _frames(tree, 2)
 				DevHooks.save_viewport("%s_%s_b%d.png" % [prefix, tag, b])
 	tree.quit()
+
+
+## An animal of the species that is doing it now, by itself; waits up to 25 s of game time.
+static func _doing(fa: Fauna, tree: SceneTree, sid: String, pose: String) -> Fauna.Animal:
+	var until: float = fa.age + 25.0
+	while fa.age < until:
+		for a: Fauna.Animal in fa.animals:
+			if a.sp != sid or a.state == Fauna.St.LEAVE or a.pos.distance_to(fa._lumi_pos) > 60.0:
+				continue
+			match pose:
+				"asleep":
+					if a.act == "sleep" and a.act_t < -4.0:
+						return a
+				"young":
+					if a.young and a.guide != null:
+						return a
+				"play":
+					if a.act in ["chase", "flee_play"]:
+						return a
+				"tuck":
+					a.state = Fauna.St.TUCK
+					return a
+				"glide":
+					if a.state == Fauna.St.FLY and a.alt > 0.5 and a.pos.distance_to(a.target) > 5.0:
+						return a
+					if a.state == Fauna.St.PERCH:
+						FaunaLife.glide(fa, a)
+				"drink":
+					if a.act == "drink" and a.act_t < 3.5:
+						return a
+					if a.act == "" and not a.young and not a.state in FaunaLife.BUSY:
+						var w: Vector3 = FaunaLife.water_spot(fa, a)
+						if w != Vector3.INF:
+							FaunaLife._go(a, "to_drink", w, 26.0)
+		await tree.process_frame
+	return null
 
 
 static func _find_cam(n: Node) -> SphereCam:

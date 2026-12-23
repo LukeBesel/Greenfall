@@ -205,7 +205,7 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 		return false
 	if bool(d.get("junk", false)):
 		return not bool(ctx.get("clean", false)) and float(ctx.get("removed", 0.0)) < 0.92
-	if bool(d.get("edge", false)) and not bool(ctx.get("edge", false)):
+	if bool(d.get("edge", false)) and not bool(ctx.get("edge", false)) and not d.has("inland"):
 		return false
 	return true
 
@@ -219,7 +219,8 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 	r.seed = hash([district_seed, int(ctx.get("hex", 0)), str(d["id"])])
 	if on_clean_night(d, ctx, regs, night):
 		return 1 if r.randf() < float(d["clean_nights"]["chance"]) else 0
-	if r.randf() >= float(d.get("chance", 1.0)):
+	# "inland": the chance away from the edge, once there is no edge left near (a wholly restored land).
+	if r.randf() >= float(d.get("chance" if bool(ctx.get("edge", false)) or not d.has("inland") else "inland", 1.0)):
 		return 0
 	var ph: Array = d.get("per_hex", [1, 1])
 	var n: int = r.randi_range(int(ph[0]), int(ph[1]))
@@ -228,6 +229,16 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 	if str(d.get("kind", "")) == "school":
 		n = int(round(float(n) * (0.7 + 0.3 * clampf(clarity, 0.0, 1.0)) + clampf(clarity, 0.0, 1.0) * 2.0))
 	return maxi(n, 0)
+
+
+## Young ones that come along with a group on this hex ("young" in its life data); the same every time.
+static func young_for(d: Dictionary, h: int, district_seed: int) -> int:
+	var y: Dictionary = (d.get("life", {}) as Dictionary).get("young", {})
+	if y.is_empty():
+		return 0
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([district_seed, h, str(d["id"]), "young"])
+	return r.randi_range(int(y["n"][0]), int(y["n"][1])) if r.randf() < float(y.get("chance", 0.5)) else 0
 
 
 ## Share of the land in these contexts that is clean (base yards left out; 1 when there is none).
@@ -290,9 +301,12 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 				if strays >= int(d["clean_nights"]["cap"]):
 					continue
 				strays += n
+			var young: int = young_for(d, int(ctx["hex"]), district_seed)
 			out.append({"sp": sid, "hex": int(ctx["hex"]), "n": n})
+			if young > 0:
+				out[-1]["young"] = young
 			used += 1 if group else n
-			total += 1 if group else n
+			total += 1 if group else n + young
 	# District cap: drop the farthest entries first (swarms, schools and driftbells count once).
 	if total > max_total:
 		out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -300,7 +314,7 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 		var kept: Array = []
 		var acc: int = 0
 		for e: Dictionary in out:
-			var w: int = 1 if is_group(str(def(str(e["sp"])).get("kind", ""))) else int(e["n"])
+			var w: int = 1 if is_group(str(def(str(e["sp"])).get("kind", ""))) else int(e["n"]) + int(e.get("young", 0))
 			if acc + w > max_total:
 				continue
 			acc += w
