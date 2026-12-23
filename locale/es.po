@@ -823,7 +823,7 @@ msgstr "Ahí está. ¿Lo oyes, Lumi? Así suena un lago."
 msgid "And look up. The sky came out to listen."
 msgstr "Y mira hacia arriba. El cielo ha salido a escuchar."
 
-#: planet/planets/tidewell/harbour_answer.gd:49
+#: planet/planets/tidewell/harbour_answer.gd:60
 msgid "%s   answer the harbour radio"
 msgstr "%s   responder a la radio del puerto"
 

@@ -823,7 +823,7 @@ msgstr "听到了吗，Lumi？这就是湖的声音。"
 msgid "And look up. The sky came out to listen."
 msgstr "再抬头看看。天空也出来听了。"
 
-#: planet/planets/tidewell/harbour_answer.gd:49
+#: planet/planets/tidewell/harbour_answer.gd:60
 msgid "%s   answer the harbour radio"
 msgstr "%s   回应港口的无线电"
 
