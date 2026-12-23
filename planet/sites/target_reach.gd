@@ -111,7 +111,7 @@ func set_down(p: Vector3) -> Vector3:
 	var g: Vector3 = terrain.ground(d)
 	var over_lake: bool = why_ground(d) == "water" and not (keep_out and keep_out.in_building(d))
 	if space and rolling():
-		_own_top = maxf((p - g).dot(d), 0.0) + SURFACE_M
+		_own_top = maxf((p - g).dot(d), 0.0) + 1.0  # no higher over him, or E does not reach it
 		var at: Vector3 = g if over_lake and _own_h(d, _own_top) > 0.1 and _why_own(d) == "" else open_spot(p)
 		at += at.normalized() * _own_h(at.normalized(), _own_top)
 		_own_top = 0.0

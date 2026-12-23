@@ -438,3 +438,13 @@ func test_on_a_pier_between_bases_it_waits_until_the_pier_is_there() -> void:
 	await wait_physics_frames(2)
 	_sled._process(0.6)
 	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.1, "no pier there: down to the ground")
+
+
+func test_on_a_low_roof_over_his_head_is_no_place() -> void:
+	PlanetCfg.use_planet("tidewell")
+	_block(Vector3(0, 0.65, 0), Vector3(3, 1.3, 3))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+	assert_almost_eq(at.y, 0.0, 0.1, "on the ground beside it")
+	assert_between(Vector2(at.x, at.z).length(), 1.5, 5.0)
