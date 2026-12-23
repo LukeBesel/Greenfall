@@ -940,7 +940,8 @@ Thriving hexes and 1 / 2 / 2 / 3 bases at level 5, so more districts to restore)
 | Anvil | 5 | 3 Scoopie, Haul Bug, 3 Seedling, 2 Drip, Multibot | Scoopie, Haul Bug III; Seedling, Drip IV | 15k / 1.5k / 150 |
 
 - The Bot Fabricator (data/fabricator.json, from Tidewell on): 8k cubes + 300 parts, robots at 0.35x
-  their price (a Scoopie 385 cubes + 25 parts) with no growth, 30 s each, fleet cap 0.6 per 1,000
+  their price (a Scoopie 385 cubes + 25 parts) with no growth, 60 s each (30 s until 23 Dec 2026, so the table
+  below was measured with the faster line), fleet cap 0.6 per 1,000
   hexes on a globe (Verdance 98, Ochre 71, Tidewell 165, Rime 252, Anvil 393), 3x the crew cap on a
   flat district. It was 30k + 900 and robots 0.6x: on Tidewell that landed at about 2-2.5 h, near
   the planet's end.
@@ -997,3 +998,21 @@ A robot tier multiplies both pick-up speed and bale value (Mk II 1.5 × 1.5, Mk 
 `sell_growth` stays at 3.5. In the pace model 3.2, 3.0 and 2.8 moved a typical drive from 230 to 241, 263 and 294 minutes, so slower players would pay for the fast player's surplus. The model does not simulate crew tiers above Mk II, so it cannot check this change. `cost_mult` also applies on later planets, which were not run.
 
 From the fourth far base on, a wake costs more than the Bot Fabricator's usual reserve. Once the wallet covers the wake, automatic orders keep that amount. Before that they go on, because each new robot earns.
+
+## How fast robots are made (23 Dec 2026)
+
+Lucas: about one robot a minute at most from a robot maker.
+
+| Maker | Time per robot | How it is held |
+|---|---|---|
+| Bot Bay, any planet | 60 s | One paid order per Bay, and Lumi has to come back to release it |
+| Bot Fabricator, Verdance | 120 s, 90 s or 60 s by level | One paid robot at a time; a long frame or a pause never pays out several |
+| Bot Fabricator, later planets | 60 s (was 30 s) | The same line |
+
+Filling a planet from the Fabricator alone, with the money always there, takes at least 98 min on
+Verdance at the top level, 2 h 45 min on Tidewell, 4 h 12 min on Rime and 6 h 33 min on Anvil. All
+five planets together hold up to 979 robots. The caps come from the planet's size (`cap_per_kcell`).
+
+`--autoplay` used to skip the Bay's minute and hire on each of its once-a-second shopping passes. It
+now orders, waits and releases like a player (`AutoplayBot.hire`). Autoplay timings from before this
+date had faster hiring than a player can get.

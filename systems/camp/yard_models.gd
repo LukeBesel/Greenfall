@@ -55,8 +55,9 @@ static func fetch(path: String) -> void:
 static func join_ahead() -> void:
 	for path: String in [BIN, CHARGER, SIGNAL]:
 		await fetch(path)
+	var low: bool = _on_low()
 	for l: int in range(TrashBin.level(), 6):
-		_bin_body(l)
+		_bin_body(low, l)
 		await BuildBudget.check("yard join")
 		_bin_far(l)
 		await BuildBudget.check("yard join")
@@ -113,11 +114,19 @@ static func _ranged(node: MeshInstance3D) -> void:
 		Settings.changed.connect(_on_settings, CONNECT_DEFERRED)  # after LowDetail has put its ranges back
 
 
+static func _on_low() -> bool:
+	return Settings.quality == Settings.Quality.LOW
+
+
 static func _set_range(node: GeometryInstance3D) -> void:
-	var low: bool = Settings.quality == Settings.Quality.LOW
+	var low: bool = _on_low()
 	var k: float = LOW_K if low else 1.0
 	if node.has_meta("yard_lod"):
 		_show_lod(node as MeshInstance3D, low)
+	elif node.has_meta("yard_bin"):
+		(node as MeshInstance3D).mesh = (node.get_meta("yard_bin") as Callable).call(low)
+	elif node.has_meta("yard_part"):
+		show_state(node as MeshInstance3D)
 	if node.has_meta("yard_on_low"):
 		node.visible = bool(node.get_meta("yard_on_low")) == low
 	if node.has_meta("yard_near_m"):
@@ -144,11 +153,14 @@ static func _part(parent: Node3D, nm: String, path: String, part: String, near_m
 	return node
 
 
+static func _lod_mesh(low: bool, path: String, part: String) -> Mesh:
+	var m: Mesh = mesh(path, part + "Low") if low else null
+	return m if m else mesh(path, part)
+
+
 static func _show_lod(node: MeshInstance3D, low: bool) -> void:
 	var of: Array = node.get_meta("yard_lod")
-	var m: Mesh = mesh(of[0], str(of[1]) + "Low") if low else null
-	if m == null:
-		m = mesh(of[0], of[1])
+	var m: Mesh = _lod_mesh(low, of[0], of[1])
 	node.mesh = m if m else mesh(of[0], str(of[1]) + "Low")  # the light sign has no other mesh
 	for s: int in node.mesh.get_surface_count():
 		node.set_surface_override_material(s, (of[2] as Dictionary).get(node.mesh.surface_get_material(s).resource_name) as Material)
@@ -230,7 +242,6 @@ static func bench_part(node: MeshInstance3D, part: String) -> void:
 	node.material_override = null
 	node.set_meta("yard_part", part)
 	_near(node, BENCH_NEAR_M)
-	show_state(node)
 
 
 static func bench_far(body: MeshInstance3D) -> void:
@@ -238,12 +249,13 @@ static func bench_far(body: MeshInstance3D) -> void:
 	_far_bench(false)  # made now, so the repair itself builds nothing
 
 
-## The mesh a part shows: `worn` (rusty, unlit) while the bench is broken, or while it has no power.
+## The mesh a part shows, its light one on Low: `worn` (rusty, unlit) while the bench is broken, or while it has no power.
 static func show_state(node: MeshInstance3D) -> void:
 	var part: String = str(node.get_meta("yard_part"))
 	var worn: bool = bool(node.get_meta("yard_worn", false)) or not bool(node.get_meta("yard_on", false))
-	var m: Mesh = mesh(BENCH, part + "Worn") if worn else null
-	node.mesh = m if m else mesh(BENCH, part)
+	if worn and mesh(BENCH, part + "Worn"):
+		part += "Worn"
+	node.mesh = _lod_mesh(_on_low(), BENCH, part)
 
 
 ## The whole bench as one far mesh, each part where it ends up in that state.
@@ -290,25 +302,26 @@ const RAM_REST := Vector3(0, 1.95, 0)
 ## Level `l` (1 to 5) under `root`: Body, Induction (`flux` lights it), Hearth (`fire`) and, from
 ## level 4, the Ram, which is returned.
 static func incinerator(root: Node3D, l: int, flux: Material, fire: Material) -> MeshInstance3D:
-	_bin_mesh(root, "Body", _bin_body(l), null)
-	_bin_mesh(root, "Induction", mesh(BIN, "bin_induction_l%d" % mini(l, 5) if l >= 2 else "bin_induction_core"), flux)
-	_bin_mesh(root, "Hearth", mesh(BIN, "bin_hearth_twin" if l >= 2 else "bin_hearth_core"), fire)
+	_bin_mesh(root, "Body", _bin_body.bind(l), null)
+	_bin_mesh(root, "Induction", _lod_mesh.bind(BIN, "bin_induction_l%d" % mini(l, 5) if l >= 2 else "bin_induction_core"), flux)
+	_bin_mesh(root, "Hearth", _lod_mesh.bind(BIN, "bin_hearth_twin" if l >= 2 else "bin_hearth_core"), fire)
 	_far(root, "BinFar", _bin_far(l), BIN_NEAR_M)
 	if l < 4:
 		return null
-	var ram := _bin_mesh(root, "Ram", mesh(BIN, "bin_ram"), null)
+	var ram := _bin_mesh(root, "Ram", _lod_mesh.bind(BIN, "bin_ram"), null)
 	ram.position = RAM_REST
 	return ram
 
 
-static func _bin_body(l: int) -> Mesh:
+static func _bin_body(low: bool, l: int) -> Mesh:
+	var end: String = "Low" if low else ""
 	if l < 2:
-		return mesh(BIN, "bin_body_core")
+		return mesh(BIN, "bin_body_core" + end)
 	var paint: String = "cream" if l >= 5 else "teal"
-	var rows: Array = [["bin_body_twin", Transform3D.IDENTITY], ["bin_shell_" + paint, Transform3D.IDENTITY]]
+	var rows: Array = [["bin_body_twin" + end, Transform3D.IDENTITY], ["bin_shell_" + paint + end, Transform3D.IDENTITY]]
 	if l >= 4:
-		rows.append(["bin_press_" + paint, Transform3D.IDENTITY])
-	return _join("bin %s %s" % [paint, l >= 4], BIN, rows)
+		rows.append(["bin_press_" + paint + end, Transform3D.IDENTITY])
+	return _join("bin %s %s %s" % [paint, l >= 4, end], BIN, rows)
 
 
 static func _bin_far(l: int) -> Mesh:
@@ -319,10 +332,11 @@ static func _bin_far(l: int) -> Mesh:
 		["bin_press_%s_far" % paint, Transform3D.IDENTITY], ["bin_ram_far", Transform3D(Basis.IDENTITY, RAM_REST)]])
 
 
-static func _bin_mesh(root: Node3D, nm: String, m: Mesh, glow: Material) -> MeshInstance3D:
+## `pick`: called with whether the game is on Low, returns the mesh to show.
+static func _bin_mesh(root: Node3D, nm: String, pick: Callable, glow: Material) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = nm
-	node.mesh = m
+	node.set_meta("yard_bin", pick)
 	if glow:
 		node.material_override = glow
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

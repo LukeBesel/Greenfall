@@ -1155,7 +1155,7 @@ The Upgrades tab offers equipment once the relevant destination is charted. Leve
 | Drive | Additional gate | Local money | Parts |
 |---|---|---:|---:|
 | Mk V Orbital | Verdance at 15%, six named bases awake and the rocket repaired | 1,200,000 | 300 |
-| Mk VI Interplanetary | Tidewell at 25% | 1,200,000 | 500 |
+| Mk VI Interplanetary | Tidewell at 15% | 1,200,000 | 500 |
 | Mk VII Homeward | Full meters, all five worlds restored, at Landing Yard on Verdance | 0 | 0 |
 
 Run `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_launch_affordability.gd -gexit` to test overspending before Mk V and Mk VI. The fixture starts 0.1 percentage points below the local departure threshold with an empty wallet and six established crews on a reduced globe. Each crew has two Mk II Scoopies and one Mk II Haul Bug. After earning the drive price, buy the optional fifth base level, check the refused launch purchase keeps both balances intact and let the crews earn the shortfall. Only active crew work advances the simulation. Measure the actual journey from landing to departure separately on a fresh profile.

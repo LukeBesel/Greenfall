@@ -173,6 +173,8 @@ static func apply_glow(visual: Node3D, gid: String) -> void:
 	if col.a == 0.0 or not visual is RobotVisual:
 		return
 	var v := visual as RobotVisual
+	if v.look == "salvage":
+		return  # garbage can't be painted (RobotVisual.scrap)
 	for m: StandardMaterial3D in v._glow_mats:
 		m.emission = col
 		m.albedo_color = col.darkened(0.3)
@@ -182,7 +184,10 @@ static func apply_glow(visual: Node3D, gid: String) -> void:
 
 
 ## The livery a robot wears: its type's choice if the design has one, else the fleet-wide one.
-static func livery_for(type_id: String) -> String:
+## `look`: a Mk I ("salvage") is garbage and wears none.
+static func livery_for(type_id: String, look: String = "") -> String:
+	if look == "salvage":
+		return ""
 	var d: Dictionary = of(type_id)
 	return str(d["livery"]) if d.has("livery") else Liveries.equipped()
 
@@ -200,7 +205,7 @@ static func register_hooks() -> void:
 
 
 static func dress_sphere(body: Node3D, visual: Node3D, type_id: String, _tier: int) -> void:
-	var want: String = livery_for(type_id)
+	var want: String = livery_for(type_id, (visual as RobotVisual).look if visual is RobotVisual else "")
 	var cur: Node = body.get_node_or_null(Liveries.NODE_NAME)
 	if cur and str(cur.get_meta("livery", "")) != want:
 		body.remove_child(cur)

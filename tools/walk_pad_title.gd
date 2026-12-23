@@ -166,7 +166,9 @@ func _run() -> void:
 	_check(_focus() == m.get("_continue"), "CONTINUE has the focus again (%s)" % _fname(_focus()))
 	await _press(JOY_BUTTON_A)
 	await _wait(0.5)
-	_check(bool(m.get("_leaving")), "A on CONTINUE starts the game")
+	# The title may already be gone by now: then the game's scene has to be the one that is up or loading.
+	var cs: Node = get_tree().current_scene
+	_check(bool(m.get("_leaving")) if is_instance_valid(m) else Loader.busy() or (cs != null and cs.scene_file_path != PauseMenu.TITLE_SCENE), "A on CONTINUE starts the game")
 	_finish()
 
 

@@ -487,9 +487,15 @@ func load_game() -> bool:
 	var path: String = slot_path()
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
 	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
-	var d: Dictionary = {}
+	var d: Dictionary = newer_tmp(path)
 	var damaged := false
-	for ext: String in ["", ".tmp", BACKUP_EXT]:
+	if not d.is_empty():
+		# The save under its temp name is the newest whole one (see newer_tmp): finish its two
+		# renames now, as write_dict would have. A file still held open keeps its name for this run.
+		DirAccess.remove_absolute(path + BACKUP_EXT)
+		if DirAccess.rename_absolute(path, path + BACKUP_EXT) == OK:
+			DirAccess.rename_absolute(path + ".tmp", path)
+	for ext: String in ["", ".tmp", BACKUP_EXT] if d.is_empty() else []:
 		if FileAccess.file_exists(path + ext):
 			d = read_dict(path + ext)
 			if not d.is_empty() and well_formed(d):
@@ -692,6 +698,11 @@ static func read_world(path: String) -> Dictionary:
 static func _read_copy(path: String, world: bool) -> Dictionary:
 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".tmp"):
 		return {}
+	var newer := newer_tmp(path)
+	if not newer.is_empty():
+		if world:
+			mend(newer)
+		return newer
 	for ext: String in ["", ".tmp", BACKUP_EXT]:
 		if not FileAccess.file_exists(path + ext):
 			continue
@@ -702,6 +713,23 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 			mend(d)
 		return d
 	return {}
+
+
+## A save whose last rename was refused (the slot file held open by a virus scanner or a sync
+## client, or the game killed just before the rename) stays whole and checked under its temp name
+## beside the older save. That temp file is the newest game: without this, Continue loaded the
+## older file and the next save wrote over the newer one. {} unless both files read as saves and
+## the temp file's stamp is the later one (a half-written temp file never reads: whole_file).
+static func newer_tmp(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path) or not FileAccess.file_exists(path + ".tmp"):
+		return {}
+	var t := read_dict(path + ".tmp")
+	if t.is_empty() or not well_formed(t) or not _number(t.get("saved_unix")):
+		return {}
+	var d := read_dict(path)
+	if d.is_empty() or not well_formed(d) or not _number(d.get("saved_unix")):
+		return {}  # the usual order handles a damaged file
+	return t if float(t["saved_unix"]) > float(d["saved_unix"]) else {}
 
 
 ## A compressed file ends with its magic word again. A half-written one does not, and reading it can

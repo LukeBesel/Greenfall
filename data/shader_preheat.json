@@ -501,6 +501,8 @@
 		"res://player/lumi_plume.gdshader",
 		"res://player/lumi_vent.gdshader",
 		"res://player/lumi_visor.gdshader",
+		"res://systems/camp/bin_cell.gdshader",
+		"res://systems/camp/bin_fire.gdshader",
 		"res://systems/glim/glim_display.gdshader",
 		"res://systems/glim/glim_enamel.gdshader",
 		"res://systems/glim/glim_lift.gdshader"

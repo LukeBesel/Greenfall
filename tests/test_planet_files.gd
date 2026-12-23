@@ -1,0 +1,58 @@
+extends GutTest
+## [planet-split] Each planet's own data folder (core/planet_files.gd, data/planets/<id>/).
+
+const NEW_PLANETS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
+
+
+func test_every_planet_file_reaches_the_game() -> void:
+	for id: String in NEW_PLANETS:
+		var own: Dictionary = PlanetFiles.read(id, "planet.json")
+		assert_false(own.is_empty(), "%s has its planet.json" % id)
+		_assert_holds(PlanetCfg.entry(id), own, "%s planet.json" % id)
+		var k: int = Homeward.planet_index(id)
+		assert_gt(k, 0, "%s keeps its place in the campaign" % id)
+		_assert_holds(Homeward.planet_def(k), PlanetFiles.read(id, "homeward.json"), "%s homeward.json" % id)
+		_assert_holds(StoryArc.block(k), PlanetFiles.read(id, "story.json"), "%s story.json" % id)
+		assert_false(PlanetSteps.own_chain(id).is_empty(), "%s has its own card route" % id)
+		if PlanetFiles.path_of(id, "chapters.json") != "":
+			assert_eq(Chapters.list(id), PlanetFiles.read(id, "chapters.json").get("chapters"), "%s chapters.json" % id)
+
+
+func test_campaign_order_is_the_shared_lists() -> void:
+	var order: Array = Homeward.planets().map(func(p: Dictionary) -> String: return str(p["id"]))
+	assert_eq(order, ["verdance", "ochre", "tidewell", "rime", "anvil"])
+
+
+func test_a_planet_without_a_folder_keeps_the_shared_block() -> void:
+	assert_eq(PlanetFiles.read("verdance", "planet.json"), {}, "no error for a missing file")
+	assert_true(PlanetCfg.uses_towns("verdance"))
+	assert_true(PlanetSteps.own_chain("verdance").is_empty(), "Verdance uses the shared card")
+	assert_gt(Chapters.list("verdance").size(), 0)
+
+
+func test_folders_hold_only_known_files_of_known_planets() -> void:
+	for id: String in DirAccess.get_directories_at(PlanetFiles.DIR):
+		assert_true(PlanetCfg.has(id), "data/planets/%s is a planet in data/planets.json" % id)
+		for f: String in DirAccess.get_files_at(PlanetFiles.DIR + id):
+			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json"], f, "%s/%s is read by the game" % [id, f])
+
+
+func test_every_export_ships_the_planet_folders() -> void:
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load("res://export_presets.cfg"), OK)
+	for s: String in cfg.get_sections():
+		if not cfg.has_section_key(s, "include_filter"):
+			continue
+		var hit: bool = false
+		for pat: String in str(cfg.get_value(s, "include_filter")).split(","):
+			hit = hit or "data/planets/ochre/planet.json".matchn(pat.strip_edges())
+		assert_true(hit, "%s ships data/planets/" % str(cfg.get_value(s, "name", s)))
+
+
+## Everything in `part` is in `whole`, dictionaries key by key.
+func _assert_holds(whole: Dictionary, part: Dictionary, what: String) -> void:
+	for k: Variant in part:
+		if part[k] is Dictionary and whole.get(k) is Dictionary:
+			_assert_holds(whole[k], part[k], "%s.%s" % [what, k])
+		else:
+			assert_eq(whole.get(k), part[k], "%s.%s" % [what, k])

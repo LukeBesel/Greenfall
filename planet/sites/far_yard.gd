@@ -522,11 +522,7 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		e.position = Vector3(0, 0, size.y * 0.5 + 0.9)
 		holder.add_child(e)
 		_e["%d:%s" % [i, id]] = e
-		ia.register(e, float(sp[4]),
-			func() -> String: return _prompt(i, id),
-			func() -> void: _use(i, id),
-			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
-			func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id))
+		_register_spot(ia, e, i, id)
 		_stand(i, id, holder)
 	_block(i)
 	if i == FarYard.rocket_base(planet):
@@ -589,11 +585,11 @@ func _rocket_spot(i: int, root: Node3D, ia: Interactables) -> void:
 	e.position = Vector3(0, 0, ROCKET_SIZE.y * 0.5 + 0.9)
 	holder.add_child(e)
 	_e["%d:%s" % [i, ROCKET]] = e
-	ia.register(e, ROCKET_REACH,
+	ia.mark_build(ia.register(e, ROCKET_REACH,
 		func() -> String: return tr("E   Build the rocket here  (%s)") % Currencies.cost_text(YardBuilds.def("shuttle").get("cost", {})),
 		func() -> void: build_rocket(i),
 		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and FarYard.rocket_wanted(planet, i),
-		func() -> Dictionary: return YardBuilds.def("shuttle").get("cost", {}))
+		func() -> Dictionary: return YardBuilds.def("shuttle").get("cost", {})))
 
 
 ## [journey] Pays for the first rocket and raises it on base i's pad (ShuttleBuild, through the
@@ -616,30 +612,39 @@ func build_rocket(i: int, free: bool = false) -> bool:
 	return true
 
 
+## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E in the
+## middle of the spot is the spot's, not a bale's (Interactables.at_build).
+func _register_spot(ia: Interactables, e: Node3D, i: int, id: String) -> void:
+	ia.mark_build(ia.register(e, float((SPOTS[id] as Array)[4]),
+		func() -> String: return _prompt(i, id),
+		func() -> void: _use(i, id),
+		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
+		func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id)))
+
+
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
 func _stand(i: int, id: String, holder: Node3D) -> void:
 	var m: Node3D
 	match id:
 		"bench":
-			# [art-bases] The Settlers' field bench (YardArt.field_bench) with its storm lantern, where
-			# hub_purpose's stand-in stood: the same solid box, layer and size.
+			# The same modelled workbench as the start yard's, whole from the day it is built.
 			m = Node3D.new()
 			m.name = "FieldBench"
-			var fb: MeshInstance3D = YardArt.field_bench().mi(0.12, "Body")
+			var fb := MeshInstance3D.new()
+			fb.name = "Body"
 			m.add_child(fb)
-			fb.add_child(YardArt.bench_lantern(Vector3(-0.62, 0.93, 0.16)).mi(0.12, "Lantern"))
-			YardArt.set_powered(fb, FarYard.is_built(i, "bench"))
+			_dress_bench(m)
 			var sb := StaticBody3D.new()
 			sb.collision_layer = 1
 			var cs := CollisionShape3D.new()
 			var bs := BoxShape3D.new()
-			bs.size = Vector3(1.7, 1.0, 0.9)
+			bs.size = Vector3(2.2, 1.0, 0.8)
 			cs.shape = bs
 			cs.position = Vector3(0, 0.5, 0)
 			sb.add_child(cs)
 			m.add_child(sb)
 			var sign_mi: MeshInstance3D = MachineArt.sign_post("workbench", 2.3).mi(0.15, "Sign")
-			sign_mi.position = Vector3(-1.2, 0, -0.3)
+			sign_mi.position = Vector3(-1.4, 0, -0.3)
 			m.add_child(sign_mi)
 		"locker":
 			m = Node3D.new()
@@ -657,6 +662,12 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 	holder.add_child(m)
 	_models["%d:%s" % [i, id]] = m
 	_show(m, FarYard.is_built(i, id))
+
+
+static func _dress_bench(bench: Node3D) -> void:
+	await YardArt.dress_bench(bench)
+	if is_instance_valid(bench):
+		YardArt.bench_state(bench, true, false)
 
 
 static func _show(n: Node3D, on: bool) -> void:
@@ -701,8 +712,8 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		if bay_post:
 			bay_post.set_meta("bay_on", true)
 			YardArt.flicker_on(self, bay_post, YardArt.FIX_DARK_S, true)
-		if m and m.get_node_or_null("Body"):
-			YardArt.flicker_on(self, m.get_node("Body"), YardArt.FIX_DARK_S, true)
+		if m:
+			YardArt.flicker_on(self, m.get_node_or_null("Body/Lantern"), YardArt.FIX_DARK_S, true)
 		var tw: Tween = create_tween()  # the pad's deck-edge lenses come on as the lamps hold
 		tw.tween_interval(YardArt.FIX_DARK_S + 0.65)
 		tw.tween_callback(func() -> void: _pad_lights(i, true))
@@ -760,9 +771,9 @@ func _dev_look(i: int) -> void:
 		DevHooks.save_viewport("%s_%s.png" % [pre, lk[0]])
 		print("[faryard] look %s: prompt '%s'" % [lk[0], str(p.prompt) if p else "-"])
 	build(i, "bench", true)  # [art-bases] the same two views once this base's bench is awake (lantern, bin bay lamp)
-	var fb0: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body")
+	var fb0: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body/Lantern")
 	for f: int in 600:  # the lamps' warm-up runs in game time: a software render takes many frames for 1.15 s
-		if fb0 == null or bool(fb0.get_meta("kit_powered", false)):
+		if fb0 == null or bool(fb0.get_meta("yard_on", false)):
 			break
 		await get_tree().process_frame
 	for lk: Array in looks:
@@ -770,10 +781,10 @@ func _dev_look(i: int) -> void:
 		await DevHooks.wait_wall_for(4.0)
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_%s_awake.png" % [pre, lk[0]])
-		var bm: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body")
+		var bm: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body/Lantern")
 		var bp: Node = (_bays.get(i) as Node).get_node_or_null("BayLamp")
 		var bl: Light3D = bp.get_node_or_null("BayLight") as Light3D if bp else null
-		print("[faryard] awake %s: bench powered %s, bay on %s, bay light visible %s energy %.2f, paused %s" % [lk[0], str(bm.get_meta("kit_powered", "?")) if bm else "-",
+		print("[faryard] awake %s: bench powered %s, bay on %s, bay light visible %s energy %.2f, paused %s" % [lk[0], str(bm.get_meta("yard_on", "?")) if bm else "-",
 			str(bp.get_meta("bay_on", "?")) if bp else "-", str(bl.visible) if bl else "-", bl.light_energy if bl else -1.0, str(get_tree().paused)])
 	for id: String in ORDER:
 		build(i, id, true)
