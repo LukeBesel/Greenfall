@@ -68,8 +68,8 @@ func _mottle(p: Vector3) -> float:
 ## Adds a mesh with a transform. tint: 0..1 coat mask; gloss: 0..1.
 func add(mesh: Mesh, xf: Transform3D, col: Color, tint: float = 0.0, gloss: float = 0.0) -> void:
 	var bn: Basis = xf.basis.inverse().transposed()
-	for s: int in mesh.get_surface_count():
-		var arr: Array = mesh.surface_get_arrays(s)
+	for s: int in MeshData.count(mesh):
+		var arr: Array = MeshData.arrays(mesh, s)
 		var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var pn: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var pi: Variant = arr[Mesh.ARRAY_INDEX]

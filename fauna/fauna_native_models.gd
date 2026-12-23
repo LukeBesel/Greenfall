@@ -127,9 +127,7 @@ static func _emit(b: FaunaMesh, v: PackedVector3Array, n: PackedVector3Array, c:
 	arr[Mesh.ARRAY_NORMAL] = n
 	arr[Mesh.ARRAY_COLOR] = c
 	arr[Mesh.ARRAY_INDEX] = idx
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	b.add(m, Transform3D.IDENTITY, Color.WHITE, 0.0, gloss)
+	b.add(MeshData.of(arr), Transform3D.IDENTITY, Color.WHITE, 0.0, gloss)
 
 
 ## A small dark eye: glossy, no painted catchlight (the specular gives the glint).

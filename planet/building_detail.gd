@@ -276,6 +276,11 @@ class Geo:
 	## Mesh with vertices relative to origin (so the instance can sit at the block centre and
 	## visibility ranges measure from there).
 	func mesh(origin: Vector3 = Vector3.ZERO) -> ArrayMesh:
+		var m := ArrayMesh.new()
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays(origin))
+		return m
+
+	func arrays(origin: Vector3 = Vector3.ZERO) -> Array:
 		var vv := PackedVector3Array()
 		vv.resize(v.size())
 		for i: int in v.size():
@@ -287,9 +292,7 @@ class Geo:
 		arr[Mesh.ARRAY_COLOR] = c
 		arr[Mesh.ARRAY_TEX_UV] = u
 		arr[Mesh.ARRAY_TEX_UV2] = u2
-		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		return m
+		return arr
 
 
 # --- Builders --------------------------------------------------------------------------------

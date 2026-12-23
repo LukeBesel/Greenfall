@@ -220,7 +220,7 @@ func _build_ground() -> void:
 ## A broken lump of earth: hard, uneven faces (smooth balls read as pebbles in a toy box).
 static func _clod(rng: RandomNumberGenerator) -> ArrayMesh:
 	var size: float = rng.randf_range(0.07, 0.26)
-	var arr: Array = ProcMesh.sphere(1.0, 9, 5).surface_get_arrays(0)
+	var arr: Array = MeshData.arrays(ProcMesh.sphere(1.0, 9, 5), 0)
 	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var pushed: Dictionary = {}
 	for i: int in vs.size():
