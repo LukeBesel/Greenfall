@@ -1,0 +1,57 @@
+extends GutTest
+## [qa-words] Sentences on Verdance that players read: they reach the translators, and they are true.
+
+const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
+const DIRS: Array[String] = ["automation", "fauna", "planet", "player", "robots", "scenes", "story", "systems", "ui"]
+
+var _known: Dictionary = {}
+
+
+func before_all() -> void:
+	var pot := FileAccess.get_file_as_string("res://locale/greenfall.pot")
+	var re := RegEx.create_from_string("(?m)^msgid \"(.*)\"$")
+	for m: RegExMatch in re.search_all(pot):
+		_known[m.get_string(1).c_unescape()] = true
+
+
+func _scripts(dir: String, out: Array[String]) -> void:
+	for f: String in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			out.append(dir + "/" + f)
+	for d: String in DirAccess.get_directories_at(dir):
+		_scripts(dir + "/" + d, out)
+
+
+## tr("A" if x else "B") is English in every language when the extractor does not see A and B.
+func test_both_halves_of_a_choice_are_extracted() -> void:
+	var files: Array[String] = []
+	for d: String in DIRS:
+		_scripts("res://" + d, files)
+	var lit := "\"((?:[^\"\\\\\\n]|\\\\.)*)\""
+	var re := RegEx.create_from_string("(?<![\\w.])(?:tr|_t|_tr|TranslationServer\\.translate)\\(\\s*" + lit
+		+ "\\s+if\\s[^#]*?\\selse\\s+(?:" + lit + ")?")
+	var seen := 0
+	for f: String in files:
+		for m: RegExMatch in re.search_all(FileAccess.get_file_as_string(f).replace("  # l10n", "")):
+			for i: int in [1, 2]:
+				var s: String = m.get_string(i).c_unescape()
+				if s != "":
+					seen += 1
+					assert_true(_known.has(s), "%s: \"%s\" is not in the word list" % [f, s])
+	assert_gt(seen, 6, "the search finds the choices")
+
+
+func test_sled_pets_telescope_and_juno_are_translated() -> void:
+	HoverSled.register_upgrade()
+	var words: Array[String] = [str(Economy.upgrade_defs[HoverSled.UPGRADE_ID]["name"]),
+		str(Economy.upgrade_defs[HoverSled.UPGRADE_ID]["desc"]),
+		str(Economy.read_json("res://data/telescope.json")["desc"]), "Repair Juno at the workbench"]
+	for pet: Array in Designs.COMPANIONS:
+		words.append(pet[0])
+	for label: String in Designs.PET_LABELS.values():
+		words.append(label)
+	for lang: String in LANGS:
+		var t: Translation = load("res://locale/%s.po" % lang)
+		for w: String in words:
+			assert_ne(str(t.get_message(w)), "", "%s: %s" % [lang, w])
+	assert_false("hub" in words[1], "the game calls them bases")

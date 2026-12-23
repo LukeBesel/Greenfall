@@ -1460,7 +1460,15 @@ msgstr "いまはできません。"
 msgid "The hover-sled is right here."
 msgstr "ホバーそりはすぐそこにあります。"
 
-#: player/vehicle.gd:187
+#: player/vehicle.gd:55
+msgid "Hover Sled"
+msgstr "ホバーそり"
+
+#: player/vehicle.gd:57
+msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
+msgstr "基地から基地への長い道のりを走るホバーそり。レベルが上がるごとに速く、安定する。"
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr "ホバーそりに乗る"
 
@@ -2681,6 +2689,22 @@ msgstr "{tool_plant}  で種を持って、温室の苗床の上で  {scoop}  �
 msgid "Or first start a crew at %s. The rocket goes there."
 msgstr "先に%sでクルーを始めてもいいよ。ロケットで行けるよ。"
 
+#: story/free_play.gd:33
+msgid "Or clean on. It counts once you have %s from %s."
+msgstr "掃除を続けてもいい。%s（%s）を手に入れると数に入る。"
+
+#: story/free_play.gd:34
+msgid "All clean here. Next, get %s on %s."
+msgstr "ここはすっかりきれいだ。次は%sを手に入れよう（%s）。"
+
+#: story/free_play.gd:36
+msgid "Or clean on. The map marks what is still dirty."
+msgstr "掃除を続けてもいい。まだ汚れている場所は地図に出ている。"
+
+#: story/free_play.gd:37
+msgid "Or clean on. Your crews go where trash is left."
+msgstr "掃除を続けてもいい。仲間たちはゴミの残る場所へ向かう。"
+
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%sのきれい度は、今のところ%d%%まで。残りには%s（%s）が必要。片づけたゴミは後でちゃんと数えられるよ。"
@@ -3750,15 +3774,79 @@ msgstr "デフォルト"
 msgid "Best robot tier %s"
 msgstr "ロボットの最高ランク %s"
 
-#: systems/designs.gd:233 ui/lumi_builder.gd:439
+#: systems/designs.gd:214
+msgid "Saves a warm seat for you on every toolbox."
+msgstr "どの工具箱の上にも、きみの温かい席を取っておいてくれる。"
+
+#: systems/designs.gd:215
+msgid "Races the shadow of your antenna."
+msgstr "きみのアンテナの影とかけっこする。"
+
+#: systems/designs.gd:216
+msgid "Taps the floor twice when something glints."
+msgstr "何かが光ると、床を2回たたく。"
+
+#: systems/designs.gd:217
+msgid "Plants a paw beside every seed you sow."
+msgstr "きみがまいた種のそばに、いつも足あとを残す。"
+
+#: systems/designs.gd:218
+msgid "Sleeps in the scoop. Wakes for shiny things."
+msgstr "スコップの中で眠る。光る物があると起きる。"
+
+#: systems/designs.gd:219
+msgid "Takes the long way home to chase leaves."
+msgstr "葉っぱを追いかけて、遠回りして帰る。"
+
+#: systems/designs.gd:220
+msgid "Checks every pocket. Even his own."
+msgstr "どのポケットも調べる。自分のポケットも。"
+
+#: systems/designs.gd:221
+msgid "Brings back the stick and half the tree."
+msgstr "棒と一緒に、木を半分持ってくる。"
+
+#: systems/designs.gd:222
+msgid "Short legs. First one across every bridge."
+msgstr "足は短い。でも橋はいつも一番に渡る。"
+
+#: systems/designs.gd:223
+msgid "Can hear a bottle roll three streets away."
+msgstr "通り3本先で転がるびんの音が聞こえる。"
+
+#: systems/designs.gd:224
+msgid "Scouts ahead, then doubles back for you."
+msgstr "先に見に行って、きみのところへ戻ってくる。"
+
+#: systems/designs.gd:226
+msgid "+3% movement speed"
+msgstr "移動速度 +3%"
+
+#: systems/designs.gd:226
+msgid "+3% scoop width"
+msgstr "スコップの幅 +3%"
+
+#: systems/designs.gd:226
+msgid "+3% scoop reach"
+msgstr "スコップの届く距離 +3%"
+
+#: systems/designs.gd:235 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "見た目のみ"
 
-#: systems/designs.gd:234
+#: systems/designs.gd:236
 msgid "+2% speed stat"
 msgstr "速度値 +2%"
 
-#: systems/designs.gd:262
+#: systems/designs.gd:261
+msgid "Robot design"
+msgstr "ロボットのデザイン"
+
+#: systems/designs.gd:261
+msgid "Pet"
+msgstr "ペット"
+
+#: systems/designs.gd:264
 msgid "Design: %s"
 msgstr "デザイン：%s"
 
@@ -4866,12 +4954,17 @@ msgstr "Junoで %d 回スキャンする"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:465 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:334
+#: data/glim.json:name
 msgid "Juno"
 msgstr "Juno"
 
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "ゴミの中の小さなランタンのロボットを見つける"
+
+#: systems/glim/glim_director.gd:141
+msgid "Repair Juno at the workbench"
+msgstr "作業台でJunoを修理しよう"
 
 #: systems/glim/glim_director.gd:301
 msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."
@@ -5794,7 +5887,7 @@ msgstr "ベールステーション"
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:420
+#: ui/bench_lists.gd:420 data/telescope.json:name
 msgid "Telescope"
 msgstr "望遠鏡"
 
@@ -20918,6 +21011,10 @@ msgstr "フェリーブルー"
 #: data/style_parts.json:swatches[rosegold].name
 msgid "Rose gold"
 msgstr "ローズゴールド"
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "遠くまで見えるレンズをそなえた小さな天文台。訪れたほかの星をながめて、そこで働く仲間のようすを見られる。"
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"

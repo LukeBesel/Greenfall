@@ -8390,5 +8390,165 @@
   "ja": "ポーズ > アークブリッジで、再生で解放した家宝を見られる。ガーデンモード（{open_juno}）も使える。",
   "pt_BR": "Pausa > Ponte da Arca mostra as relíquias que sua restauração liberou. O Modo jardim ({open_juno}) também está aberto.",
   "zh_CN": "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
+ },
+ "Hover Sled": {
+  "de": "Schwebeschlitten",
+  "es": "Trineo flotante",
+  "fr": "Traîneau volant",
+  "ja": "ホバーそり",
+  "pt_BR": "Trenó flutuante",
+  "zh_CN": "悬浮雪橇"
+ },
+ "A hover-sled for the long roads between bases. Each level is faster and steadier.": {
+  "de": "Ein Schwebeschlitten für die langen Wege zwischen den Basen. Mit jeder Stufe schneller und stabiler.",
+  "es": "Un trineo flotante para los largos caminos entre bases. Cada nivel es más rápido y estable.",
+  "fr": "Un traîneau volant pour les longues routes entre les bases. Chaque niveau est plus rapide et plus stable.",
+  "ja": "基地から基地への長い道のりを走るホバーそり。レベルが上がるごとに速く、安定する。",
+  "pt_BR": "Um trenó flutuante para as longas estradas entre as bases. Cada nível é mais rápido e estável.",
+  "zh_CN": "悬浮雪橇，适合基地之间的长路。每升一级都更快、更稳。"
+ },
+ "Saves a warm seat for you on every toolbox.": {
+  "de": "Hält dir auf jeder Werkzeugkiste einen warmen Platz frei.",
+  "es": "Te guarda un sitio calentito en cada caja de herramientas.",
+  "fr": "Te garde une place au chaud sur chaque boîte à outils.",
+  "ja": "どの工具箱の上にも、きみの温かい席を取っておいてくれる。",
+  "pt_BR": "Guarda um lugar quentinho para você em cada caixa de ferramentas.",
+  "zh_CN": "在每个工具箱上都给你留一个暖和的位子。"
+ },
+ "Races the shadow of your antenna.": {
+  "de": "Rennt mit dem Schatten deiner Antenne um die Wette.",
+  "es": "Echa carreras con la sombra de tu antena.",
+  "fr": "Fait la course avec l'ombre de ton antenne.",
+  "ja": "きみのアンテナの影とかけっこする。",
+  "pt_BR": "Aposta corrida com a sombra da sua antena.",
+  "zh_CN": "和你天线的影子赛跑。"
+ },
+ "Taps the floor twice when something glints.": {
+  "de": "Klopft zweimal auf den Boden, wenn etwas glitzert.",
+  "es": "Da dos golpecitos en el suelo cuando algo brilla.",
+  "fr": "Tape deux fois par terre quand quelque chose brille.",
+  "ja": "何かが光ると、床を2回たたく。",
+  "pt_BR": "Bate duas vezes no chão quando algo brilha.",
+  "zh_CN": "看到有东西闪光，就在地上拍两下。"
+ },
+ "Plants a paw beside every seed you sow.": {
+  "de": "Setzt neben jeden Samen, den du säst, eine Pfote.",
+  "es": "Pone una pata junto a cada semilla que siembras.",
+  "fr": "Pose une patte à côté de chaque graine que tu sèmes.",
+  "ja": "きみがまいた種のそばに、いつも足あとを残す。",
+  "pt_BR": "Põe uma pata ao lado de cada semente que você planta.",
+  "zh_CN": "你每播下一粒种子，它都在旁边按个爪印。"
+ },
+ "Sleeps in the scoop. Wakes for shiny things.": {
+  "de": "Schläft in der Schaufel. Wacht für Glänzendes auf.",
+  "es": "Duerme en la pala. Se despierta con las cosas brillantes.",
+  "fr": "Dort dans la pelle. Se réveille pour ce qui brille.",
+  "ja": "スコップの中で眠る。光る物があると起きる。",
+  "pt_BR": "Dorme na pá. Acorda para coisas brilhantes.",
+  "zh_CN": "睡在铲子里。有闪亮的东西就会醒。"
+ },
+ "Takes the long way home to chase leaves.": {
+  "de": "Nimmt den langen Heimweg, um Blätter zu jagen.",
+  "es": "Vuelve a casa por el camino largo para perseguir hojas.",
+  "fr": "Rentre par le chemin le plus long pour chasser les feuilles.",
+  "ja": "葉っぱを追いかけて、遠回りして帰る。",
+  "pt_BR": "Volta para casa pelo caminho mais longo para caçar folhas.",
+  "zh_CN": "为了追树叶，总是绕远路回家。"
+ },
+ "Checks every pocket. Even his own.": {
+  "de": "Schaut in jede Tasche. Sogar in die eigene.",
+  "es": "Revisa todos los bolsillos. Hasta los suyos.",
+  "fr": "Fouille toutes les poches. Même les siennes.",
+  "ja": "どのポケットも調べる。自分のポケットも。",
+  "pt_BR": "Confere todos os bolsos. Até os dele.",
+  "zh_CN": "每个口袋都要翻一翻。连自己的也翻。"
+ },
+ "Brings back the stick and half the tree.": {
+  "de": "Bringt den Stock zurück und den halben Baum dazu.",
+  "es": "Trae el palo y medio árbol.",
+  "fr": "Rapporte le bâton et la moitié de l'arbre.",
+  "ja": "棒と一緒に、木を半分持ってくる。",
+  "pt_BR": "Traz de volta o graveto e metade da árvore.",
+  "zh_CN": "捡回木棍，还带回半棵树。"
+ },
+ "Short legs. First one across every bridge.": {
+  "de": "Kurze Beine. Als Erster über jede Brücke.",
+  "es": "Patas cortas. El primero en cruzar cada puente.",
+  "fr": "Petites pattes. Premier à traverser chaque pont.",
+  "ja": "足は短い。でも橋はいつも一番に渡る。",
+  "pt_BR": "Pernas curtas. O primeiro a cruzar cada ponte.",
+  "zh_CN": "腿很短。过桥却总是第一个。"
+ },
+ "Can hear a bottle roll three streets away.": {
+  "de": "Hört eine Flasche noch drei Straßen weiter rollen.",
+  "es": "Oye rodar una botella a tres calles de distancia.",
+  "fr": "Entend rouler une bouteille à trois rues d'ici.",
+  "ja": "通り3本先で転がるびんの音が聞こえる。",
+  "pt_BR": "Ouve uma garrafa rolar a três ruas de distância.",
+  "zh_CN": "三条街外有瓶子滚动都听得见。"
+ },
+ "Scouts ahead, then doubles back for you.": {
+  "de": "Läuft voraus und kommt dann zu dir zurück.",
+  "es": "Se adelanta a explorar y luego vuelve a por ti.",
+  "fr": "Part en éclaireur, puis revient te chercher.",
+  "ja": "先に見に行って、きみのところへ戻ってくる。",
+  "pt_BR": "Vai na frente e depois volta para buscar você.",
+  "zh_CN": "先去前面探路，再回来找你。"
+ },
+ "+3% movement speed": {
+  "de": "+3 % Tempo",
+  "es": "+3% de velocidad",
+  "fr": "+3 % de vitesse",
+  "ja": "移動速度 +3%",
+  "pt_BR": "+3% de velocidade",
+  "zh_CN": "移动速度 +3%"
+ },
+ "+3% scoop width": {
+  "de": "+3 % Schaufelbreite",
+  "es": "+3% de anchura de pala",
+  "fr": "+3 % de largeur de pelle",
+  "ja": "スコップの幅 +3%",
+  "pt_BR": "+3% de largura da pá",
+  "zh_CN": "铲子宽度 +3%"
+ },
+ "+3% scoop reach": {
+  "de": "+3 % Schaufelreichweite",
+  "es": "+3% de alcance de pala",
+  "fr": "+3 % de portée de pelle",
+  "ja": "スコップの届く距離 +3%",
+  "pt_BR": "+3% de alcance da pá",
+  "zh_CN": "铲取范围 +3%"
+ },
+ "Robot design": {
+  "de": "Roboterdesign",
+  "es": "Diseño del robot",
+  "fr": "Style du robot",
+  "ja": "ロボットのデザイン",
+  "pt_BR": "Visual do robô",
+  "zh_CN": "机器人外观"
+ },
+ "Pet": {
+  "de": "Haustier",
+  "es": "Mascota",
+  "fr": "Animal",
+  "ja": "ペット",
+  "pt_BR": "Pet",
+  "zh_CN": "宠物"
+ },
+ "Repair Juno at the workbench": {
+  "de": "Repariere Juno an der Werkbank",
+  "es": "Repara a Juno en el banco de trabajo",
+  "fr": "Répare Juno à l'établi",
+  "ja": "作業台でJunoを修理しよう",
+  "pt_BR": "Conserte Juno na bancada",
+  "zh_CN": "在工作台修好 Juno"
+ },
+ "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work.": {
+  "de": "Eine kleine Sternwarte mit starken Linsen. Schau zu den anderen Welten, die du besucht hast, und sieh deinen Teams dort bei der Arbeit zu.",
+  "es": "Una pequeña cúpula de observatorio con lentes de largo alcance. Mira los otros mundos que has visitado y observa trabajar allí a tus equipos.",
+  "fr": "Un petit dôme d'observatoire aux lentilles puissantes. Regarde les autres mondes que tu as visités et tes équipes au travail là-bas.",
+  "ja": "遠くまで見えるレンズをそなえた小さな天文台。訪れたほかの星をながめて、そこで働く仲間のようすを見られる。",
+  "pt_BR": "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá.",
+  "zh_CN": "一座带远程镜片的小天文台。可以眺望你去过的其他星球，看你的队伍在那里工作。"
  }
 }

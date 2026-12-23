@@ -1462,7 +1462,15 @@ msgstr "Agora não."
 msgid "The hover-sled is right here."
 msgstr "O trenó flutuante está bem aqui."
 
-#: player/vehicle.gd:187
+#: player/vehicle.gd:55
+msgid "Hover Sled"
+msgstr "Trenó flutuante"
+
+#: player/vehicle.gd:57
+msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
+msgstr "Um trenó flutuante para as longas estradas entre as bases. Cada nível é mais rápido e estável."
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr "Suba no trenó flutuante"
 
@@ -2690,6 +2698,22 @@ msgstr "Aperte  {tool_plant}  para a semente. Depois segure  {scoop}  em um cant
 msgid "Or first start a crew at %s. The rocket goes there."
 msgstr "Ou comece antes uma equipe em %s. O foguete vai até lá."
 
+#: story/free_play.gd:33
+msgid "Or clean on. It counts once you have %s from %s."
+msgstr "Ou continue limpando. Vai contar quando você tiver %s de %s."
+
+#: story/free_play.gd:34
+msgid "All clean here. Next, get %s on %s."
+msgstr "Está tudo limpo aqui. Agora consiga %s em %s."
+
+#: story/free_play.gd:36
+msgid "Or clean on. The map marks what is still dirty."
+msgstr "Ou continue limpando. O mapa marca o que ainda está sujo."
+
+#: story/free_play.gd:37
+msgid "Or clean on. Your crews go where trash is left."
+msgstr "Ou continue limpando. Suas equipes vão para onde ainda há lixo."
+
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%s conta como %d%% limpo por enquanto. Para o resto, é preciso: %s de %s. O lixo que você limpar ainda conta depois."
@@ -3759,15 +3783,79 @@ msgstr "Padrão"
 msgid "Best robot tier %s"
 msgstr "Melhor categoria de robô %s"
 
-#: systems/designs.gd:233 ui/lumi_builder.gd:439
+#: systems/designs.gd:214
+msgid "Saves a warm seat for you on every toolbox."
+msgstr "Guarda um lugar quentinho para você em cada caixa de ferramentas."
+
+#: systems/designs.gd:215
+msgid "Races the shadow of your antenna."
+msgstr "Aposta corrida com a sombra da sua antena."
+
+#: systems/designs.gd:216
+msgid "Taps the floor twice when something glints."
+msgstr "Bate duas vezes no chão quando algo brilha."
+
+#: systems/designs.gd:217
+msgid "Plants a paw beside every seed you sow."
+msgstr "Põe uma pata ao lado de cada semente que você planta."
+
+#: systems/designs.gd:218
+msgid "Sleeps in the scoop. Wakes for shiny things."
+msgstr "Dorme na pá. Acorda para coisas brilhantes."
+
+#: systems/designs.gd:219
+msgid "Takes the long way home to chase leaves."
+msgstr "Volta para casa pelo caminho mais longo para caçar folhas."
+
+#: systems/designs.gd:220
+msgid "Checks every pocket. Even his own."
+msgstr "Confere todos os bolsos. Até os dele."
+
+#: systems/designs.gd:221
+msgid "Brings back the stick and half the tree."
+msgstr "Traz de volta o graveto e metade da árvore."
+
+#: systems/designs.gd:222
+msgid "Short legs. First one across every bridge."
+msgstr "Pernas curtas. O primeiro a cruzar cada ponte."
+
+#: systems/designs.gd:223
+msgid "Can hear a bottle roll three streets away."
+msgstr "Ouve uma garrafa rolar a três ruas de distância."
+
+#: systems/designs.gd:224
+msgid "Scouts ahead, then doubles back for you."
+msgstr "Vai na frente e depois volta para buscar você."
+
+#: systems/designs.gd:226
+msgid "+3% movement speed"
+msgstr "+3% de velocidade"
+
+#: systems/designs.gd:226
+msgid "+3% scoop width"
+msgstr "+3% de largura da pá"
+
+#: systems/designs.gd:226
+msgid "+3% scoop reach"
+msgstr "+3% de alcance da pá"
+
+#: systems/designs.gd:235 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "Apenas visual"
 
-#: systems/designs.gd:234
+#: systems/designs.gd:236
 msgid "+2% speed stat"
 msgstr "+2% de velocidade"
 
-#: systems/designs.gd:262
+#: systems/designs.gd:261
+msgid "Robot design"
+msgstr "Visual do robô"
+
+#: systems/designs.gd:261
+msgid "Pet"
+msgstr "Pet"
+
+#: systems/designs.gd:264
 msgid "Design: %s"
 msgstr "Visual: %s"
 
@@ -4889,12 +4977,17 @@ msgstr "Escaneie %d vezes com o Juno"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:465 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:334
+#: data/glim.json:name
 msgid "Juno"
 msgstr "Juno"
 
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "Encontre o pequeno robô lanterna no lixo"
+
+#: systems/glim/glim_director.gd:141
+msgid "Repair Juno at the workbench"
+msgstr "Conserte Juno na bancada"
 
 #: systems/glim/glim_director.gd:301
 msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."
@@ -5818,7 +5911,7 @@ msgstr "Estações de fardos"
 msgid "Controls"
 msgstr "Controles"
 
-#: ui/bench_lists.gd:420
+#: ui/bench_lists.gd:420 data/telescope.json:name
 msgid "Telescope"
 msgstr "Telescópio"
 
@@ -20947,6 +21040,10 @@ msgstr "Azul-balsa"
 #: data/style_parts.json:swatches[rosegold].name
 msgid "Rose gold"
 msgstr "Ouro rosé"
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá."
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"

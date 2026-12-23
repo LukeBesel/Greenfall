@@ -138,7 +138,7 @@ static func register_cosmetics() -> void:
 		"order": 20,
 		"editor": GlimDirector.make_looks_editor,
 		"unlocked": Glim.can_style,
-		"hint": "Repair Juno at the workbench",  # [v4calm]
+		"hint": "Repair Juno at the workbench",  # l10n [v4calm]
 	})
 
 
