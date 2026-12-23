@@ -1,0 +1,441 @@
+class_name JunoHub
+extends CanvasLayer
+## Juno's one button (J, View on a controller): the only way into the robots' orders, the goals, the
+## music, the Codex and Juno's upgrades. The map has a key of its own and a tab here as well. The button opens the page used last; a bar
+## of tabs along the top changes page (click, 1 to 8, or LT / RT) and the button closes them all.
+## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
+## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
+## Photo mode and Garden Mode take the whole screen, so their tabs start them and the bar goes.
+
+const ACTION: String = "open_juno"
+# l10n:begin
+const PAGES: Array[Array] = [
+	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["photo", "Photo"], ["garden", "Garden"],
+]
+# l10n:end
+## Tabs that hand the screen over; never the page the button comes back to.
+const MODES: Array[String] = ["photo", "garden"]
+const BAR_TOP: float = 12.0
+const BAR_H: float = 44.0
+const TRIGGER_ON: float = 0.5
+const TRIGGER_OFF: float = 0.3
+## A hint that names a page ("press J for my upgrades") leads there for this long.
+const ASK_MS: int = 90000
+
+## Room the bar takes from the top of the screen now (0 while it is away). The pages lay out below it.
+static var inset: float = 0.0
+static var _asked: String = ""
+static var _asked_ms: int = 0
+
+var world: Node
+var is_open: bool = false
+var page: String = ""
+var _bar: PanelContainer
+var _title: Label
+var _keys: Array[Label] = []  # LT, RT and the close key
+var _tabs: Dictionary[String, Button] = {}
+var _axis_down: Dictionary[int, bool] = {}
+var _shade: CanvasLayer
+
+
+## The next press of Juno's button opens this page. Returns the button's action name.
+static func ask(id: String) -> String:
+	_asked = id
+	_asked_ms = Time.get_ticks_msec()
+	return ACTION
+
+
+static func of(w: Node) -> JunoHub:
+	return w.get_node_or_null("JunoHub") as JunoHub if is_instance_valid(w) else null
+
+
+func _ready() -> void:
+	name = "JunoHub"
+	layer = 40
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	inset = 0.0
+	_bar = PanelContainer.new()
+	_bar.theme = UITheme.get_theme()
+	_bar.add_theme_stylebox_override("panel", HoloFrame.glass(0.86, 0.5, 5))
+	_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_bar.offset_top = BAR_TOP
+	_bar.visible = false
+	add_child(_bar)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	_bar.add_child(row)
+	_title = Inst.text("", 18, HoloFrame.EDGE, Inst.stencil())
+	row.add_child(_title)
+	row.add_child(_key_label())
+	for p: Array in PAGES:
+		var b := Button.new()
+		b.name = "Tab_" + str(p[0])
+		b.focus_mode = Control.FOCUS_NONE  # the pages keep the controller's focus
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.pressed.connect(go.bind(str(p[0])))
+		row.add_child(b)
+		_tabs[str(p[0])] = b
+	row.add_child(_key_label())
+	row.add_child(_key_label())
+	# The goals page is the goal card itself, unfolded: a light shade under the HUD sets it off.
+	_shade = CanvasLayer.new()
+	_shade.layer = 0
+	_shade.visible = false
+	_shade.add_child(HoloFrame.vignette())
+	add_child(_shade)
+	get_viewport().size_changed.connect(_refresh)
+	Settings.changed.connect(_refresh)
+	Settings.input_device_changed.connect(func(_pad: bool) -> void: _refresh())
+	if DevHooks.get_s("juno-page", "") != "":  # dev (shots): --juno-page=music opens it before --shot
+		_dev_open.call_deferred()
+
+
+func _dev_open() -> void:
+	await DevHooks.wait_wall(maxf(1.0, DevHooks.get_f("shot-delay", 6.0) - 6.0))
+	open(DevHooks.get_s("juno-page", ""))
+
+
+func _exit_tree() -> void:
+	inset = 0.0
+
+
+func _key_label() -> Label:
+	var l := Inst.text("", 13, UITheme.MUTED, Inst.strong())
+	_keys.append(l)
+	return l
+
+
+func _so() -> SliceOrbit:
+	return world.get("orbit") as SliceOrbit if is_instance_valid(world) else null
+
+
+func _goals() -> GoalsPanel:
+	var hud: Node = world.get("hud") if is_instance_valid(world) else null
+	return hud.get("goals") as GoalsPanel if hud else null
+
+
+func _music() -> TunesPicker:
+	return world.get_node_or_null("TunesPicker") as TunesPicker if is_instance_valid(world) else null
+
+
+func _upgrades() -> GlimPanel:
+	var guide := GlimDirector.of(world)
+	return guide.panel if guide else null
+
+
+# --- Which pages there are ----------------------------------------------------------------------
+
+## The tabs shown now. The goals, the Codex and the map are there from the start; the others come
+## with what they are for.
+func pages() -> Array[String]:
+	var out: Array[String] = []
+	for p: Array in PAGES:
+		if _has(str(p[0])):
+			out.append(str(p[0]))
+	return out
+
+
+func _has(id: String) -> bool:
+	match id:
+		"robots":
+			return Glim.is_found() or int(GameState.stats.get("robots_built", 0)) > 0 or id == page
+		"goals":
+			return _goals() != null
+		"music":
+			return _music() != null and _music().has_music()
+		"upgrades":
+			return Glim.is_found() and _upgrades() != null
+		"photo":
+			return CameraBot.available() and not StoryScene.busy(world)
+		"garden":
+			return Decor.unlocked()
+	return true
+
+
+## The page the button opens: the one a hint just named, else the last one used, else the
+## first.
+func _first_page() -> String:
+	var id := _asked if Time.get_ticks_msec() - _asked_ms < ASK_MS else ""
+	_asked = ""
+	if id == "":
+		id = str(GameState.flags.get("juno_page", ""))
+		if id not in pages():
+			id = pages()[0]
+	return id
+
+
+# --- Opening, swapping, closing -------------------------------------------------------------------
+
+## Nothing else has the screen, and Lumi is not in the air.
+func can_open() -> bool:
+	var so := _so()
+	if is_open or so == null or so.layers == null or so.any_screen_open() or bool(world.get("launching")):
+		return false
+	var late := LateDirector.of(world)
+	if late and late.placer and late.placer.is_open:
+		return false
+	return not (so.sites and so.sites.hop and so.sites.hop.flying)
+
+
+func open(id: String = "") -> bool:
+	if not can_open():
+		return false
+	_set_bar(true)
+	if go(id if id != "" else _first_page()):
+		return true
+	_set_bar(false)
+	return false
+
+
+## Shows another page, or starts a mode. False when that page can't open now (the one before is then back).
+func go(id: String) -> bool:
+	if not is_open or id == page:
+		return false
+	var before := page
+	_close_page(before)
+	if id in MODES:
+		_set_bar(false)
+		_start_mode(id)
+		return true
+	page = id
+	_open_page(id)
+	if not _showing(id):
+		page = before
+		if before == "":
+			return false
+		_open_page(before)
+		if not _showing(before):
+			_set_bar(false)
+		return false
+	if id != "map":  # it has its own key: Juno's button comes back to what only he has
+		GameState.flags["juno_page"] = id
+	_refresh()
+	return true
+
+
+func close() -> void:
+	if not is_open:
+		return
+	var last := page
+	_asked = ""
+	_set_bar(false)
+	_close_page(last)
+
+
+func _set_bar(on: bool) -> void:
+	is_open = on
+	page = ""
+	inset = BAR_TOP + BAR_H + 8.0 if on else 0.0
+	_axis_down.clear()
+	_bar.visible = on
+	if on:
+		_refresh()
+
+
+func _open_page(id: String) -> void:
+	var so := _so()
+	match id:
+		"map":
+			so.layers.open_survey()
+		"robots":
+			so.set_command_view(true)
+		"goals":
+			var story := world.get("objectives") as Objectives
+			if story:
+				story.show_now()
+			so.set_input(false)
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			_goals().set_expanded(true)
+			(world.get("hud") as HUD).lower_goals(inset)
+			_shade.visible = true
+		"music":
+			_music().open()
+		"codex":
+			so.open_codex()
+		"upgrades":
+			_upgrades().open_panel()
+
+
+func _close_page(id: String) -> void:
+	var so := _so()
+	if so == null or not _showing(id):
+		return
+	match id:
+		"map":
+			so.layers.survey.close_view()
+		"robots":
+			so.set_command_view(false)
+			so.cam.snap()  # at once: the next page may pause the game, with the yard from above behind it
+			var command := world.get_node_or_null("SphereCommand") as SphereCommand
+			if command and command.overlay:
+				command.overlay.hide()
+		"goals":
+			_goals().set_expanded(false)
+			(world.get("hud") as HUD).lower_goals(0.0)
+			_shade.visible = false
+			so.on_modal_closed()
+		"music":
+			_music().close()
+		"codex":
+			(world.get("codex") as CodexScreen).close_screen()
+		"upgrades":
+			_upgrades().close_panel()
+
+
+func _showing(id: String) -> bool:
+	var so := _so()
+	if so == null:
+		return false
+	match id:
+		"map":
+			return so.layers.survey.is_open
+		"robots":
+			return so.cam.view == "command"
+		"goals":
+			return _goals() != null and _goals().expanded
+		"music":
+			return _music() != null and _music().is_open
+		"codex":
+			return (world.get("codex") as CodexScreen).is_open
+		"upgrades":
+			return _upgrades() != null and _upgrades().is_open
+	return false
+
+
+func _start_mode(id: String) -> void:
+	if id == "photo":
+		(world.get("photo") as PhotoMode).try_open()
+	else:
+		LateDirector.of(world).open_garden()
+
+
+## The goals page has no screen of its own, so the world asks here whether it is up.
+func holds_play() -> bool:
+	return is_open and page == "goals"
+
+
+# --- Input ------------------------------------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		return
+	if event.is_action_pressed(ACTION) and not event.is_echo():
+		close()
+	elif page == "goals" and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		close()
+	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		_trigger(event as InputEventJoypadMotion)
+	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
+		var shown := pages()
+		var i := _digit(event as InputEventKey)
+		if i < shown.size():
+			go(shown[i])
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _digit(k: InputEventKey) -> int:
+	if k.ctrl_pressed or k.meta_pressed or k.alt_pressed:
+		return -1
+	var code := KeyNames.code_of(k)
+	return code - KEY_1 if code >= KEY_1 and code < KEY_1 + PAGES.size() else -1
+
+
+## One page per pull of a trigger.
+func _trigger(m: InputEventJoypadMotion) -> void:
+	var down: bool = _axis_down.get(m.axis, false)
+	if down and m.axis_value < TRIGGER_OFF:
+		_axis_down[m.axis] = false
+	elif not down and m.axis_value > TRIGGER_ON:
+		_axis_down[m.axis] = true
+		step(1 if m.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
+
+
+## The next or previous page. Photo mode and Garden Mode are only started by choosing them.
+func step(by: int) -> void:
+	var shown := pages().filter(func(id: String) -> bool: return id not in MODES)
+	go(shown[wrapi(shown.find(page) + by, 0, shown.size())])
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_open or not event.is_action_pressed(ACTION) or event.is_echo():
+		return
+	var so := _so()
+	if so and so.cam and so.cam.view == "command" and not so.any_screen_open():
+		so.set_command_view(false)
+	elif not open():
+		return
+	get_viewport().set_input_as_handled()
+
+
+## Esc, a page's own close button, or a film that starts from a page: the bar goes with the page.
+func _process(_delta: float) -> void:
+	if is_open and page == "robots" and _showing("map"):  # the map's own key, over the robots' map
+		_so().cam.view = "follow"
+		page = "map"
+		_refresh()
+	if is_open and not _showing(page):
+		var gone := page
+		_set_bar(false)
+		if gone == "goals":
+			_shade.visible = false
+			(world.get("hud") as HUD).lower_goals(0.0)
+
+
+# --- The bar ------------------------------------------------------------------------------------------
+
+func _refresh() -> void:
+	if not is_open or not is_inside_tree():
+		return
+	var pad := Settings.last_input_pad
+	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
+	_keys[0].text = PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)) + " " if pad else ""
+	_keys[1].text = " " + PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)) if pad else ""
+	_keys[2].text = "   %s  " % (tr("%s  close") % Settings.glyph(ACTION))
+	var shown := pages()
+	for i: int in PAGES.size():
+		var id := str(PAGES[i][0])
+		var b := _tabs[id]
+		b.visible = id in shown
+		b.text = tr(str(PAGES[i][1]))
+		b.tooltip_text = "" if pad else str(shown.find(id) + 1)
+		_style(b, id == page)
+	_fit()
+
+
+func _style(b: Button, on: bool) -> void:
+	var ink: Color = HoloFrame.EDGE
+	var normal := UITheme.box(Color(ink, 0.13) if on else Color.TRANSPARENT, ink, 0, 3, 8)
+	normal.border_width_bottom = 2 if on else 0
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", UITheme.box(Color(ink, 0.2), Color(ink, 0.5), 1, 3, 8))
+	b.add_theme_stylebox_override("pressed", UITheme.box(Color(ink, 0.28), ink, 1, 3, 8))
+	b.add_theme_color_override("font_color", ink if on else UITheme.CREAM)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_font_override("font", UITheme.face("semibold"))
+
+
+## Smaller type first, then without the name and the close key: the tabs always fit in one row.
+func _fit() -> void:
+	var room := _bar.get_viewport_rect().size.x - 24.0
+	for px: int in [16, 15, 14, 13, 12]:
+		for bare: bool in [false, true]:
+			_title.visible = not bare
+			_keys[2].visible = not bare
+			for b: Button in _tabs.values():
+				b.add_theme_font_size_override("font_size", px)
+				b.custom_minimum_size = Vector2(0, BAR_H - 10.0)
+			if _bar.get_combined_minimum_size().x <= room and (not bare or px <= 14):
+				_centre()
+				return
+	_centre()
+
+
+func _centre() -> void:
+	var half := _bar.get_combined_minimum_size().x * 0.5
+	_bar.offset_left = -half
+	_bar.offset_right = half
+	_bar.offset_bottom = BAR_TOP + BAR_H

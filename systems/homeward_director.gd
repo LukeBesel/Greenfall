@@ -550,7 +550,7 @@ func _exit_beat(k: int) -> void:
 func _codex_notice(doc: Dictionary) -> String:
 	if doc.is_empty():
 		return ""
-	var journal := tr("Codex") if Settings.last_input_pad else tr("Codex  [%s]") % Settings.glyph("open_codex")
+	var journal := tr("Codex  [%s]") % Settings.glyph("open_juno")
 	return "%s  ·  %s" % [journal, tr(str(doc["title"]))]
 
 

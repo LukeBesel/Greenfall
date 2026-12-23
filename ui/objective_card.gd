@@ -383,7 +383,7 @@ func chapter_text() -> String:
 	return _chapter.text if _chapter.visible else ""
 
 
-## The goals key unfolds the card (the why and the full title).
+## Juno's Goals page unfolds the card (the why and the full title).
 func expanded() -> bool:
 	var gp: Node = get_parent()
 	return gp != null and gp.get("expanded") == true

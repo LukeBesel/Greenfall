@@ -490,7 +490,7 @@ static func told(w: Node, id: String, first: bool) -> void:
 	if not first:
 		return
 	var d: Dictionary = vision(id)
-	EventBus.toast.emit(TranslationServer.translate("Vision kept: %s (%d of %d). Watch it again in the Codex ({open_codex}).") % [
+	EventBus.toast.emit(TranslationServer.translate("Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno}).") % [
 		TranslationServer.translate(str(d.get("name", id))), found_ids().size(), total()], "story")
 	print("[visions] kept %s (%d of %d)" % [id, found_ids().size(), total()])
 	var wren: Variant = w.get("wren") if is_instance_valid(w) else null

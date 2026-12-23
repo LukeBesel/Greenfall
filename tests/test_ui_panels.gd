@@ -3,8 +3,8 @@ extends GutTest
 
 
 func test_a_key_in_parentheses_reads_once() -> void:
-	assert_eq(HUD._bare_keys("See them in the Codex ({open_codex})."), "See them in the Codex {open_codex}.")
-	assert_eq(HUD._bare_keys("図鑑（{open_codex}）で見られます。"), "図鑑{open_codex}で見られます。")
+	assert_eq(HUD._bare_keys("See them in the Codex ({open_juno})."), "See them in the Codex {open_juno}.")
+	assert_eq(HUD._bare_keys("図鑑（{open_juno}）で見られます。"), "図鑑{open_juno}で見られます。")
 	assert_eq(HUD._bare_keys("Rest (a while)"), "Rest (a while)")
 
 

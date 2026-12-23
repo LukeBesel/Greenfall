@@ -9,7 +9,7 @@ extends RefCounted
 ##    MOUSE_WINDOW_S, and not in the first WEAK_GRACE_S after a switch to the pad (a bumped desk
 ##    or a jittery sensor is not "the player picked up the mouse");
 ##  - touch and the mouse events the engine emulates from touch, and actions sent by code
-##    (InputEventAction: ui/pad_hold.gd, the touch overlay), never count.
+##    (InputEventAction: the touch overlay), never count.
 ## Settings._input feeds every event through one of these (autoload/Settings.gd).
 
 enum { NO_CHANGE = -1, KEYBOARD = 0, PAD = 1 }

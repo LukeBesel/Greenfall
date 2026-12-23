@@ -181,7 +181,7 @@ static func of(world: Node) -> OrbitSites:
 	return (o as SliceOrbit).sites if o is SliceOrbit else null
 
 
-## [v2map] Owner note 40: the survey map (M) is only a map. Travel is at the rocket: it stands on
+## [v2map] Owner note 40: the survey map (Tab) is only a map. Travel is at the rocket: it stands on
 ## the pad of the hub Lumi last landed at (from the base level in data/hub.json "rocket_level", or once Lumi
 ## has flown), and E there opens the destination list (ui/rocket_picker.gd): the other hubs on
 ## this globe (a rocket hop), other planets once the system is open, and the Homeward launch.

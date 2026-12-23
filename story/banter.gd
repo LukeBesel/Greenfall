@@ -1,0 +1,357 @@
+class_name Banter
+extends Node
+## Lumi and Juno's small talk: now and then a thought bubble or a short, silly exchange, only for fun
+## (data/banter.json has every line and the timing). Lumi never speaks, so his half is always a
+## thought; Juno says his out loud. The first comes about ten minutes into a new game, the rest at
+## random and far apart.
+##
+## It has the lowest rank of everything that talks. It starts only while the message bar is idle and
+## play is free, holds small notices back for the few seconds it lasts (one line on screen at a time),
+## and stops at once for WREN, a story line, a warning, a screen, a film, a flight or a world event.
+## GameState.flags.banter {t, next, heard, seen} travels with Lumi from planet to planet.
+## Dev: --banter=ID skips the lesson and plays that moment as soon as nobody is speaking, then again and again.
+
+const FLAG: String = "banter"
+const TICK_S: float = 0.5
+const IDLE_FROM_S: float = 12.0
+const IDLE_TO_S: float = 40.0  # he dozes off at 45 s (LumiIdle)
+const NEAR_M: float = 25.0
+const HOPS: int = 5
+## Seconds a passing thing stays worth a remark. A curiosity has its own notices and WREN's line first.
+const FRESH: Dictionary = {"junk": 8.0, "cleaned": 20.0, "bale": 15.0, "egg": 90.0, "hops": 10.0}
+const FRESH_S: float = 60.0
+## A moment counts as heard once its last line has been up this long.
+const HEARD_S: float = 0.8
+
+var world: Node
+var bubble: ThoughtBubble
+## The moment on screen ({} = none) and its line.
+var playing: Dictionary = {}
+var beat: int = 0
+var rng := RandomNumberGenerator.new()
+
+static var _cfg: Dictionary = {}
+
+var _fresh: Dictionary = {}  # tag -> play clock it goes stale at
+var _wait: float = 0.0
+var _quiet: float = 0.0
+var _left: float = 0.0
+var _shown: float = 0.0
+var _cut_id: String = ""
+var _hop_n: int = 0
+var _in_air: bool = false
+var _flying: bool = false
+
+
+static func cfg() -> Dictionary:
+	if _cfg.is_empty():
+		_cfg = Economy.read_json("res://data/banter.json")
+	return _cfg
+
+
+static func moments() -> Array:
+	return cfg().get("moments", [])
+
+
+static func attach(p_world: Node) -> Banter:
+	var b := Banter.new()
+	b.name = "Banter"
+	b.world = p_world
+	p_world.add_child(b)
+	return b
+
+
+func _ready() -> void:
+	rng.randomize()
+	bubble = ThoughtBubble.new()
+	add_child(bubble)
+	EventBus.junk_scooped.connect(func(type_id: String, _p: Vector3) -> void: note(type_id, FRESH["junk"]))
+	EventBus.cube_made.connect(func(_i: Dictionary) -> void: note("bale", FRESH["bale"]))
+	EventBus.upgrade_bought.connect(func(_id: String, _l: int) -> void: note("upgrade"))
+	EventBus.robot_built.connect(func(_n: String) -> void: note("new_robot"))
+	EventBus.easter_egg_found.connect(func(id: String) -> void: note("egg_" + id, FRESH["egg"]))
+	EventBus.hex_cleaned.connect(_on_cleaned)
+	var events := world.get("events") as WorldEvents if world else null
+	if events:
+		events.event_ended.connect(_on_event_ended)
+
+
+func _exit_tree() -> void:
+	stop()
+
+
+# --- Memory -------------------------------------------------------------------------------------
+
+static func st() -> Dictionary:
+	var s: Variant = GameState.flags.get(FLAG)
+	if not s is Dictionary:
+		# A save from before this counts the play it already has, and gets a couple of minutes first.
+		var t: float = float(GameState.stats.get("time_played", 0.0))
+		s = {"t": t, "next": maxf(float(cfg().get("first_s", 600.0)), t + 120.0), "heard": 0, "seen": []}
+		GameState.flags[FLAG] = s
+	return s
+
+
+## Back on a planet whose own save is older: what was heard elsewhere stays heard.
+static func keep(from: Dictionary) -> void:
+	if from.get(FLAG) is Dictionary:
+		GameState.flags[FLAG] = (from[FLAG] as Dictionary).duplicate(true)
+
+
+## Something just happened that they could remark on for the next `secs` seconds.
+func note(tag_: String, secs: float = FRESH_S) -> void:
+	_fresh[tag_] = float(st()["t"]) + secs
+
+
+func _on_cleaned(_hex: int, at: Vector3, _bonus: BigNum) -> void:
+	var lumi := _lumi()
+	if lumi and lumi.global_position.distance_to(at) < NEAR_M:
+		note("cleaned", FRESH["cleaned"])
+
+
+func _on_event_ended(id: String, handled: bool) -> void:
+	if id == "rain_shower":
+		note("rained")
+	elif id == "robot_hiccup" and handled:
+		note("hiccup")
+
+
+# --- Choosing -----------------------------------------------------------------------------------
+
+## Whether a tag from data/banter.json holds now.
+func tag(id: String) -> bool:
+	var lumi := _lumi()
+	match id:
+		"juno":
+			return Glim.is_found() and _juno() != null
+		"idle":
+			return lumi != null and lumi._idle_time > IDLE_FROM_S and lumi._idle_time < IDLE_TO_S
+		"walking":
+			return lumi != null and lumi._moving
+		"full":
+			return lumi != null and lumi.compartment.fill >= lumi.capacity() * 0.85
+		"music":
+			return Tunes.now_playing() != ""
+		"night":
+			var sky := world.get("sky_director") as SkyDirector
+			return sky != null and Glim.is_night(sky.time_of_day)
+		"tower":
+			return SignalTower.tier() > 0
+		"robots":
+			return int(GameState.stats.get("robots_built", 0)) > 0
+		"hauler":
+			var fleet := world.get("fleet") as SphereFleet
+			return fleet != null and fleet.crew_size("haul") > 0
+		"verdance":
+			return PlanetCfg.current_or("verdance") == "verdance"
+		"greener":
+			return int(GameState.stats.get("hexes_cleaned", 0)) >= 25
+		"grounded":
+			return OrbitSites.grounded()
+	return float(_fresh.get(id, -1.0)) >= float(st()["t"])
+
+
+func fits(m: Dictionary) -> bool:
+	for t: Variant in m.get("when", []):
+		var s := str(t)
+		if tag(s.trim_prefix("!")) == s.begins_with("!"):
+			return false
+	return true
+
+
+## The next moment, or {}: one about something that just happened goes first. `due`: the long gap is
+## over, so anything may play.
+func pick(due: bool) -> Dictionary:
+	var seen: Array = st()["seen"]
+	var first: bool = int(st()["heard"]) == 0
+	var pool: Array = []
+	var react: Array = []
+	var left: int = 0
+	for m: Dictionary in moments():
+		var again: bool = not m.get("react", false)
+		if m["id"] in seen:
+			continue
+		left += 1 if again else 0
+		if first and not m.get("first", false):
+			continue
+		if fits(m):
+			(pool if again else react).append(m)
+	if left == 0:  # all heard: start over, but never with the one they just had
+		st()["seen"] = seen.filter(func(id: String) -> bool: return id == seen[-1] or bool(_by_id(id).get("react", false)))
+	if not react.is_empty():
+		return react[rng.randi() % react.size()]
+	return pool[rng.randi() % pool.size()] if due and not pool.is_empty() else {}
+
+
+static func _by_id(id: String) -> Dictionary:
+	for m: Dictionary in moments():
+		if m["id"] == id:
+			return m
+	return {}
+
+
+# --- When ---------------------------------------------------------------------------------------
+
+## Play is free: no screen, film, flight, event, story step or lesson has the player.
+func play_free() -> bool:
+	if world == null or Loader.active or not Settings.companion_chats or not Settings.subtitles_enabled:
+		return false
+	var lumi := _lumi()
+	if lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree() or lumi.thermal.needs_gauge():
+		return false
+	if (world.has_method("any_screen_open") and world.any_screen_open()) or world.get("launching") == true or world.get("building") == true:
+		return false
+	var sites := OrbitSites.of(world)
+	if sites and sites.hop and sites.hop.flying:
+		return false
+	var events := world.get("events") as WorldEvents
+	if events and (not events.active.is_empty() or events._quiet_step()):
+		return false
+	var tutorial := world.get("tutorial") as Tutorial
+	if tutorial and not tutorial.done():
+		return false
+	var wren := world.get("wren") as Wren
+	if wren and wren.queued() > 0:
+		return false
+	var juno := GlimDirector.of(world)
+	if juno and (juno._moment or (juno.panel and juno.panel.is_open)):
+		return false
+	return not Subtitles.scene_up()
+
+
+func _process(delta: float) -> void:
+	_watch()
+	if not playing.is_empty():
+		_play(delta)
+		return
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	var dt: float = TICK_S - _wait
+	_wait = TICK_S
+	if world == null or Loader.active:
+		return
+	var s := st()
+	s["t"] = float(s["t"]) + dt
+	if DevHooks.has("banter") and world.get("tutorial") is Tutorial and not (world.get("tutorial") as Tutorial).done():
+		(world.get("tutorial") as Tutorial).skip()
+	var bar := Subtitles.current
+	_quiet = _quiet + dt if is_instance_valid(bar) and bar.story_toast_ready() and play_free() else 0.0
+	if DevHooks.has("banter"):
+		if play_free() and is_instance_valid(bar) and not bar.needs_bar():
+			play(_by_id(DevHooks.get_s("banter", "")))
+		return
+	if _quiet < float(cfg().get("quiet_s", 4.0)):
+		return
+	var due: bool = float(s["t"]) >= float(s["next"])
+	# Something that just happened does not have to wait out the whole gap.
+	var soon: bool = int(s["heard"]) > 0 and float(s["t"]) >= float(s.get("last", 0.0)) + float(cfg().get("react_gap_s", 360.0))
+	if due or soon:
+		play(pick(due))
+
+
+## Things nobody signals: a run of hops, and stepping out of a flight.
+func _watch() -> void:
+	var lumi := _lumi()
+	if lumi == null or lumi.model == null:
+		return
+	if lumi.model.air and not _in_air:
+		_hop_n += 1
+		if _hop_n >= HOPS:
+			_hop_n = 0
+			note("hops", FRESH["hops"])
+	_in_air = lumi.model.air
+	if lumi._idle_time > 2.0 or lumi._scoop_busy > 0.0:
+		_hop_n = 0
+	var sites := OrbitSites.of(world)
+	var flying: bool = sites != null and sites.hop != null and sites.hop.flying
+	if _flying and not flying:
+		note("landed")
+	_flying = flying
+
+
+# --- On screen ----------------------------------------------------------------------------------
+
+func play(m: Dictionary) -> void:
+	if m.is_empty():
+		return
+	playing = m
+	print("[banter] %s at %.0f s" % [m["id"], float(st()["t"])])
+	beat = -1
+	Subtitles.chat_up = true
+	_next_beat()
+
+
+func _next_beat() -> void:
+	beat += 1
+	_shown = 0.0
+	var b: Dictionary = playing["beats"][beat]
+	var who: String = b.keys()[0]
+	var text: String = tr(str(b[who]))
+	var speaker: Node3D = _juno() if who == "juno" else _lumi()
+	if speaker == null:
+		stop()
+		return
+	_left = read_s(text)
+	bubble.show_line(text, who, speaker)
+	if who == "juno":
+		Audio.play("blip", 1.78 * rng.randf_range(0.95, 1.05), Subtitles.CHIRP_DB, 0.0)
+		if beat == (playing["beats"] as Array).size() - 1:
+			_juno().celebrate(1.5)
+
+
+## The bar's reading speed. "And?" may be quicker than the bar's shortest line: it is half the joke.
+static func read_s(text: String) -> float:
+	var s: float = Subtitles.duration_for(text)
+	return s if s > Subtitles.MIN_S else maxf(1.9, text.length() * (Subtitles.MS_PER_CHAR_CJK if text.unicode_at(0) >= 0x2E80 else Subtitles.MS_PER_CHAR) + Subtitles.BASE_S)
+
+
+func _play(delta: float) -> void:
+	st()["t"] = float(st()["t"]) + delta
+	var bar := Subtitles.current
+	if not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+		stop()
+		return
+	_shown += delta
+	_left -= delta
+	if _left > 0.0:
+		return
+	if beat + 1 < (playing["beats"] as Array).size():
+		_next_beat()
+	else:
+		stop()
+
+
+## Ends the chat. Cut off before the punchline it may come back later, once.
+func stop() -> void:
+	Subtitles.chat_up = false
+	if is_instance_valid(bubble):
+		bubble.hide_line()
+	if playing.is_empty():
+		return
+	var id: String = playing["id"]
+	var s := st()
+	var told: bool = beat == (playing["beats"] as Array).size() - 1 and _shown >= HEARD_S
+	playing = {}
+	_quiet = 0.0
+	if told or _cut_id == id:
+		if not id in (s["seen"] as Array):
+			(s["seen"] as Array).append(id)
+		s["heard"] = int(s["heard"]) + 1
+		s["last"] = s["t"]
+		var gap: Array = cfg().get("gap_s", [480.0, 900.0])
+		s["next"] = float(s["t"]) + rng.randf_range(float(gap[0]), float(gap[1]))
+		_cut_id = ""
+	else:
+		_cut_id = id
+		s["next"] = float(s["t"]) + float(cfg().get("retry_s", 90.0))
+		s["last"] = float(s["t"]) - float(cfg().get("react_gap_s", 360.0)) + float(cfg().get("retry_s", 90.0))
+
+
+func _lumi() -> Patch:
+	return world.get("patch") as Patch if world else null
+
+
+func _juno() -> GlimBot:
+	var d := GlimDirector.of(world)
+	return d.bot if d and is_instance_valid(d.bot) and not d.bot.broken else null
