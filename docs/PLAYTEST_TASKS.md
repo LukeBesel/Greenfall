@@ -33,15 +33,12 @@ cause, and the owner fixes it.
 
 | Work | Branch or owner | Files to leave alone |
 |---|---|---|
-| Next version: fewer keys, robot levels, 11 bug fixes | lead, already merged there, pushed soon | `project.godot` keys, `player/`, `robots/`, `ui/settings_panel.gd`, `planet/sky_director.gd` |
-| Building everything yourself, base upgrades | `team/base-upgrades` (PR 186) | `systems/camp/`, `data/builds.json`, `data/camp.json`, `planet/sites/far_yard.gd`, `automation/`, `ui/bench_*`, `ui/build_panel.gd`, `ui/hub_panel.gd`, `ui/locker_*` |
-| Machine models | `team/machine-looks-2` (PR 212) | `systems/camp/machines/`, `assets/yard/`, `tools/yard_build/` |
-| Trash piles made of single pieces | `team/trash-piles` | `planet/junk*`, `planet/orbit/sphere_junk_view.gd`, `planet/sites/sphere_litter.gd` |
-| Guidance, chapters, goals | PRs 206 and 209 | `story/`, `systems/glim/` |
-| Museums | PR 208 | `systems/museum*` |
 | Planets 2 to 5 | `team/ochre`, `tidewell`, `rime`, `anvil` | `data/planets/`, `planet/planets/` |
-| Graphics hang on Intel Macs | PRs 180 and 211, two MacBooks | renderer choice on macOS |
-| Speed on Low: triangles and how far things are drawn; first-use stops and shader warm-up; script time on Macs | the lead's helpers | `systems/shader_preheat.gd`, `systems/shader_warmup.gd`, `planet/sphere/`, `scenes/slice_orbit.gd` |
+| Looks of the bases | `team/looks-4` (PR 282) | `art/kit/` |
+| Graphics hang on Intel Macs | two MacBooks | renderer choice on macOS |
+| First start and shaders | PRs 269, 274 and 276 | `systems/shader_preheat.gd`, `systems/shader_warmup.gd` |
+
+Everything else is free. Bases, machines, trash piles, goals and museums are merged, so you may fix bugs there yourself.
 
 ## The jobs
 
@@ -59,6 +56,19 @@ page would replace the version Lucas's Mac installs. If the lead's own zip reach
   Low and 8 to 13 on High. Give the average, the 1% low and the longest frame.
 - Any new line with ERROR in the log.
 **Write** the numbers at the top of docs/PLAYTEST_REPORT.md beside the old ones, push, then go on with job 1.
+
+### 0b. A timed first game, played like a new person (added 23 December, about 3 hours, may be split)
+
+The hours we plan for Planet 1 rest on a guess: that a person needs 1.5 times as long as our test player. Only a real game can
+check it. **Aim:** Verdance to 15% in 2.5 to 3 hours.
+**Play:** build the newest `team/lead`, start a new game with an empty `--save-dir`, normal settings, no test flags apart from that, and
+**not** the test player (tools/autoplay.gd). Play with keyboard and mouse as someone who has never seen it: read every hint, look around, walk
+to things that look interesting, and use only what the game has told you. Do not use what you know from the code.
+**Write down**, in minutes of play since New Game: the first robot, each new base, each chapter, and 15%. Also every moment
+when you did not know what to do next, when nothing new had happened for five minutes, and when you wanted to stop.
+If you stop in between, use Continue and note the minutes. If frames are so slow that walking takes longer, say how slow.
+**Done when** the table is at the top of docs/PLAYTEST_REPORT.md with the commit. Half a game with honest numbers also helps.
+**Then build:** pick the worst of those moments that lies in a free file, fix it on a branch and open a draft pull request.
 
 ### 1. Build the Windows game yourself (30 minutes, then again for every new version)
 

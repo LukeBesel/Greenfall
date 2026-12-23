@@ -8870,5 +8870,85 @@
   "ja": "依頼完了。ボードが緑に光った。",
   "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
   "zh_CN": "委托达成。面板亮绿灯了。"
+ },
+ "Brass Bell": {
+  "de": "Messingglöckchen",
+  "es": "Campanita de latón",
+  "fr": "Clochette en laiton",
+  "ja": "真ちゅうの鈴",
+  "pt_BR": "Sininho de latão",
+  "zh_CN": "黄铜铃铛"
+ },
+ "Distance traveled": {
+  "de": "Zurückgelegte Strecke",
+  "es": "Distancia recorrida",
+  "fr": "Distance parcourue",
+  "ja": "移動した距離",
+  "pt_BR": "Distância percorrida",
+  "zh_CN": "行进距离"
+ },
+ "Hover Speed": {
+  "de": "Schwebetempo",
+  "es": "Velocidad de vuelo",
+  "fr": "Vitesse de vol",
+  "ja": "ホバーの速さ",
+  "pt_BR": "Velocidade de voo",
+  "zh_CN": "悬浮速度"
+ },
+ "Lumi Level 30. A little brass bell. It jingles on every bump.": {
+  "de": "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser.",
+  "es": "Nivel 30 de Lumi. Una campanita de latón. Tintinea en cada bache.",
+  "fr": "Niveau 30 de Lumi. Une clochette en laiton. Elle tinte à chaque bosse.",
+  "ja": "Lumiレベル30。小さな真ちゅうの鈴。でこぼこのたびにチリンと鳴る。",
+  "pt_BR": "Nível 30 de Lumi. Um sininho de latão. Tilinta a cada solavanco.",
+  "zh_CN": "Lumi 等级 30。小小的黄铜铃铛。每次颠簸都会叮当作响。"
+ },
+ "Lumi moves faster.": {
+  "de": "Lumi ist schneller unterwegs.",
+  "es": "Lumi se mueve más rápido.",
+  "fr": "Lumi se déplace plus vite.",
+  "ja": "Lumiが速く動く。",
+  "pt_BR": "Lumi se move mais rápido.",
+  "zh_CN": "Lumi 移动得更快。"
+ },
+ "Marathon Robot": {
+  "de": "Marathonroboter",
+  "es": "Robot maratonista",
+  "fr": "Robot marathonien",
+  "ja": "マラソンロボット",
+  "pt_BR": "Robô maratonista",
+  "zh_CN": "马拉松机器人"
+ },
+ "Stronger jets. Lumi floats across lakes.": {
+  "de": "Stärkere Düsen. Lumi schwebt über Seen.",
+  "es": "Jets más potentes. Lumi flota sobre los lagos.",
+  "fr": "Des jets plus puissants. Lumi flotte au-dessus des lacs.",
+  "ja": "より強いジェット。Lumiが湖の上を浮いて進める。",
+  "pt_BR": "Jatos mais fortes. Lumi flutua sobre os lagos.",
+  "zh_CN": "更强的喷口。Lumi 能飘过湖面。"
+ },
+ "Swift Jets": {
+  "de": "Flinke Düsen",
+  "es": "Jets veloces",
+  "fr": "Jets agiles",
+  "ja": "快速ジェット",
+  "pt_BR": "Jatos velozes",
+  "zh_CN": "疾行喷口"
+ },
+ "Travel 1 km.": {
+  "de": "Leg 1 km zurück.",
+  "es": "Recorre 1 km.",
+  "fr": "Parcours 1 km.",
+  "ja": "1 km移動する。",
+  "pt_BR": "Percorra 1 km.",
+  "zh_CN": "行进 1 公里。"
+ },
+ "Travel 10 km.": {
+  "de": "Leg 10 km zurück.",
+  "es": "Recorre 10 km.",
+  "fr": "Parcours 10 km.",
+  "ja": "10 km移動する。",
+  "pt_BR": "Percorra 10 km.",
+  "zh_CN": "行进 10 公里。"
  }
 }
