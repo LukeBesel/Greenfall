@@ -1,12 +1,12 @@
 extends "res://planet/planets/tidewell/outer_play.gd"
-## Tern Rocks: four broods of tern chicks have wandered off into the trash. Lumi calls a brood (E) and
+## Tern Rocks: six broods of tern chicks have wandered off into the trash. Lumi calls a brood (E) and
 ## it runs behind him in single file to the nest boxes under the Tern Light. Chicks don't walk over
 ## trash: the card marks the next hex to clear on the way. Too far ahead and they sit down and wait.
 ## A brood that is home sits in its box, and its parent comes down from circling over the light.
 
 const CHICKS: int = 3
 const CALL_M: float = 3.4
-const LOST_M: float = 15.0  # further than this from Lumi they sit down
+const LOST_M: float = 22.0  # further than this from Lumi they sit down
 const HOME_M: float = 5.0
 const GAP_M: float = 0.95  # between chicks, along their track
 const STEP_M: float = 0.4  # a crumb of Lumi's track
@@ -14,6 +14,7 @@ const RUN_MS: Vector2 = Vector2(2.4, 6.5)  # right behind him; when he gets ahea
 const DIRTY_COST: float = 3.0  # a hex to clear counts as this many clean ones
 const WET_COST: float = 1.5  # they paddle, but would rather walk
 const FLY_M: float = 11.0
+const ROW_EVEN_M: float = 0.4  # the ground under the nest boxes differs by no more than this
 
 var _nest: Node3D
 var _broods: Array[Node3D] = []
@@ -23,6 +24,7 @@ var _birds: Array[Node3D] = []
 var _track: Array[Vector3] = []  # Lumi's steps, oldest first; the first chick stands at _track[0]
 var _tail: Array[Vector3] = []  # where the first chick has been, newest first
 var _waits: bool = false
+var _safe: int = 0  # so many of the next steps are a way round that was looked for: not asked again
 var _way: Array[int] = []
 var _look: float = 0.0
 var _peep: float = 0.0
@@ -34,7 +36,7 @@ func lay_out() -> void:
 	_nest = Node3D.new()
 	_nest.name = "Nests"
 	add_child(_nest)
-	_nest.global_transform = jobs.call("_stand", jobs.call("_dock_point", foot), foot)
+	_nest.global_transform = _nest_place(foot)
 	jobs.call("_make_room", _nest.global_position)
 	for k: int in count():
 		var brood := Node3D.new()
@@ -49,6 +51,35 @@ func lay_out() -> void:
 		add_child(tern)
 		_terns.append(tern)
 	_dress_nest()
+
+
+## Where the row of boxes stands: even open ground by the landmark, wide enough for all of them, the
+## boxes open toward the pad (where he comes from). The dock's usual spot when there is none.
+func _nest_place(foot: Vector3) -> Transform3D:
+	var pad: Vector3 = (jobs.get("_purpose").sm.pad_xf(jobs.get("_site")) as Transform3D).origin
+	var dock: Vector3 = jobs.call("_dock_point", foot)
+	var reach: TargetReach = TargetReach.for_world(jobs.get_parent(), true)
+	var uneven: Callable = func(at: Vector3) -> bool: return not _row_fits(jobs.call("_stand", at, pad), reach)
+	var at: Vector3 = reach.open_spot(dock, uneven)
+	return jobs.call("_stand", dock if uneven.call(at) else at, pad)
+
+
+func _row_fits(place: Transform3D, reach: TargetReach) -> bool:
+	var half: float = count() * Props.BOX_M * 0.5
+	for x: float in [-half, -half * 0.5, 0.0, half * 0.5, half]:
+		for z: float in [-0.6, 2.4]:
+			var at: Vector3 = place * Vector3(x, 0.0, z)
+			var ground: Vector3 = reach.terrain.ground(at.normalized())
+			if not reach.is_free(at.normalized()) or _covered(ground) or absf(ground.length() - place.origin.length()) > ROW_EVEN_M:
+				return false
+	return true
+
+
+## Anything built over this ground (the deck, its ramp, a wall)?
+func _covered(ground: Vector3) -> bool:
+	var up: Vector3 = ground.normalized()
+	var ray := PhysicsRayQueryParameters3D.create(ground + up * 4.0, ground + up * 0.08, PhysLayers.WORLD)
+	return not get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _dress(k: int) -> void:
@@ -88,6 +119,7 @@ func _call(k: int) -> void:
 	_track.assign([_broods[k].global_position])
 	_tail.assign([_broods[k].global_position])
 	_waits = false
+	_safe = 0
 	_way.clear()
 	_look = 0.0
 	Audio.play("pop", 1.7, -6.0)
@@ -110,6 +142,7 @@ func _process(delta: float) -> void:
 		if away < LOST_M * 0.5:
 			_waits = false
 			_track.assign([head])
+			_safe = 0
 	elif away > LOST_M:
 		_waits = true
 	if not _waits:
@@ -136,10 +169,11 @@ func _run(delta: float, away: float) -> void:
 	var left: float = lerpf(RUN_MS.x, RUN_MS.y, clampf((away - 2.0) / 6.0, 0.0, 1.0)) * delta
 	var round: bool = false
 	while left > 0.0 and _track.size() > 1 and _track[0].distance_to(lumi.global_position) > 1.6:
-		if not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
+		if _safe <= 0 and not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
 			_peeps()
 			_track.assign(_round_it() if not round else [_track[0]] as Array[Vector3])
 			round = true
+			_safe = _track.size() - 1
 			if _track.size() < 2:
 				return
 			continue
@@ -149,6 +183,7 @@ func _run(delta: float, away: float) -> void:
 			break
 		left -= on
 		_track.pop_front()
+		_safe -= 1
 	if _tail[0].distance_to(_track[0]) > 0.15:
 		_tail.push_front(_track[0])
 		if _tail.size() > 40:

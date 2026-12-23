@@ -357,9 +357,6 @@
       ]
     },
     {
-      "hubs": "rest"
-    },
-    {
       "id": "tw_mail_boat",
       "text": "Get the old mail boat going",
       "short": "The mail boat",
@@ -696,6 +693,9 @@
     },
     {
       "hub": 12
+    },
+    {
+      "hubs": "rest"
     },
     {
       "id": "tw_answer",

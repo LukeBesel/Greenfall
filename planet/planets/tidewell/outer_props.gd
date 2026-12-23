@@ -15,6 +15,7 @@ const BOX_Y: float = 0.95
 ## The Far Light from the ground up: [height, radius at the foot, radius at the top].
 const PIECES: Array = [[1.5, 1.35, 1.2], [1.7, 1.17, 1.03], [1.7, 1.0, 0.87], [1.25, 0.8, 0.8], [0.95, 0.98, 0.1]]
 const FOOT_H: float = 0.45
+const GIRDER_H: float = 0.55
 
 static var _mats: Dictionary = {}
 
@@ -116,7 +117,7 @@ static func tern() -> Node3D:
 
 ## Where the parent of brood k sits: on the roof of its box.
 static func box_top(k: int, boxes: int) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, 0.3 * sin(k * 2.0)), Vector3((k - (boxes - 1) * 0.5) * BOX_M, BOX_Y + 1.13, 0.0))
+	return Transform3D(Basis(Vector3.UP, 0.3 * sin(k * 2.0)), Vector3((k - (boxes - 1) * 0.5) * BOX_M, BOX_Y + 1.03, 0.0))
 
 
 ## A row of open boxes on posts; the broods that are home sit in theirs.
@@ -124,8 +125,8 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5410, {}, "restored")
 	var half: float = boxes * BOX_M * 0.5
-	for x: float in [-half + 0.15, half - 0.15]:
-		b.rod(TIMBER_DARK, Vector3(x, -0.2, 0), Vector3(x, BOX_Y, 0), 0.09, 8)
+	for x: float in [-half + 0.15, 0.0, half - 0.15]:
+		b.rod(TIMBER_DARK, Vector3(x, -0.7, 0), Vector3(x, BOX_Y, 0), 0.09, 8)
 	b.box(TIMBER, Vector3(half * 2.0 + 0.2, 0.09, 1.05), KitMesh.xf(Vector3(0, BOX_Y, 0)), 0.02)
 	# A ramp for short legs.
 	b.box(TIMBER, Vector3(0.9, 0.05, 1.9), KitMesh.xf(Vector3(0, BOX_Y * 0.5, 1.28), Vector3(31, 0, 0)), 0.01)
@@ -134,7 +135,8 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 	for k: int in boxes:
 		var x: float = (k - (boxes - 1) * 0.5) * BOX_M
 		var paint: String = [CREAM, "paint:#7fb0b8", "paint:#e0a64f", "paint:#c97b63"][k % 4]
-		b.box(paint, Vector3(1.05, 0.7, 0.07), KitMesh.xf(Vector3(x, BOX_Y + 0.4, -0.44)), 0.01)
+		# Open at both ends: he comes from the pad and stands by the light, and sees the chicks from both.
+		b.box(paint, Vector3(1.05, 0.16, 0.06), KitMesh.xf(Vector3(x, BOX_Y + 0.12, -0.44)), 0.01)
 		for side: float in [-0.5, 0.5]:
 			b.box(paint, Vector3(0.06, 0.7, 0.9), KitMesh.xf(Vector3(x + side, BOX_Y + 0.4, 0)), 0.01)
 		b.box(paint, Vector3(1.05, 0.16, 0.06), KitMesh.xf(Vector3(x, BOX_Y + 0.12, 0.44)), 0.01)
@@ -180,9 +182,19 @@ static func valve(picture: String, closed: bool) -> Node3D:
 	b.rod("steel", Vector3(0, 0.75, 0.1), Vector3(0, 1.08, 0.42), 0.045, 8)
 	# The plate stands behind the wheel, over it.
 	b.rod(IRON, Vector3(0, 0.6, -0.25), Vector3(0, 1.65, -0.25), 0.04, 6)
-	b.box(CREAM, Vector3(1.05, 0.95, 0.05), KitMesh.xf(Vector3(0, 2.05, -0.22)), 0.02)
-	_picture(b, picture, KitMesh.xf(Vector3(0, 2.05, -0.19)))
 	_done(root, b)
+	# The plate is enamel: no rust, the picture must be plain from afar.
+	var plate := MeshInstance3D.new()
+	var flat := BoxMesh.new()
+	flat.size = Vector3(1.05, 0.95, 0.05)
+	plate.mesh = flat
+	plate.material_override = _soft(Color(0.93, 0.89, 0.78))
+	plate.position = Vector3(0, 2.05, -0.22)
+	plate.visibility_range_end = 260.0
+	root.add_child(plate)
+	var ink := KitMesh.Builder.new(5442, {}, "restored")
+	_picture(ink, picture, KitMesh.xf(Vector3(0, 2.05, -0.19)))
+	_done(root, ink)
 	var wheel := Node3D.new()
 	var tilt := Node3D.new()
 	tilt.transform = KitMesh.xf(Vector3(0, 1.1, 0.44), Vector3(-45, 0, 0))
@@ -380,6 +392,25 @@ static func hook() -> Node3D:
 	return _done(root, b, 400.0)
 
 
+## The dark round patch right under the hook: where a load comes down.
+static func hook_shade() -> MeshInstance3D:
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.75
+	disc.bottom_radius = 0.75
+	disc.height = 0.02
+	disc.radial_segments = 24
+	disc.rings = 1
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.0, 0.02, 0.04, 0.5)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var n := MeshInstance3D.new()
+	n.mesh = disc
+	n.material_override = mat
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n
+
+
 static func piece_h(k: int) -> float:
 	return float(PIECES[k][0])
 
@@ -450,6 +481,56 @@ static func light_piece(k: int, stands: bool) -> Node3D:
 		b.add(RED, KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(r0, 0, 0), Vector3(r0, 0.06, 0), Vector3(r0 * 0.62, h * 0.5, 0), Vector3(r1, h * 0.86, 0), Vector3(0, h * 0.9, 0)]), 24))
 		b.add(IRON, KitMesh.pebble(1), Transform3D(Basis.from_scale(Vector3.ONE * 0.13), Vector3(0, h * 0.95, 0)))
 	return _done(root, b, 500.0)
+
+
+## An old girder, rust and all, 4 m long.
+static func girder(index: int) -> Node3D:
+	var root := Node3D.new()
+	var b := KitMesh.Builder.new(5480 + index, {}, "broken")
+	var paint: String = ["paint:#8a5236", "paint:#6f6a55"][index % 2]
+	for y: float in [0.05, GIRDER_H - 0.05]:
+		b.box(paint, Vector3(0.5, 0.08, 4.2), KitMesh.xf(Vector3(0, y, 0)), 0.01)
+	b.box(paint, Vector3(0.1, GIRDER_H - 0.1, 4.2), KitMesh.xf(Vector3(0, GIRDER_H * 0.5, 0)), 0.01)
+	for z: float in [-1.6, -0.55, 0.55, 1.6]:
+		b.box(paint, Vector3(0.46, GIRDER_H - 0.12, 0.06), KitMesh.xf(Vector3(0, GIRDER_H * 0.5, z)), 0.005)
+	return _done(root, b, 400.0)
+
+
+## The lamp's lens: rings of glass in a brass frame. In the sand it leans on a stone.
+static func lens(in_sand: bool) -> Node3D:
+	var root := Node3D.new()
+	var look := Node3D.new()
+	root.add_child(look)
+	look.transform = KitMesh.xf(Vector3(0, 0.5 if in_sand else 0.45, 0), Vector3(-28 if in_sand else 0, 0, 0))
+	var b := KitMesh.Builder.new(5490, {}, "restored")
+	for ring: Array in [[0.55, 0.05, "paint:#b98a3a"], [0.42, 0.035, "paint:#9fd4cf"], [0.3, 0.035, "paint:#bfe6df"], [0.18, 0.035, "paint:#9fd4cf"]]:
+		var pts := PackedVector3Array()
+		for k: int in 29:
+			pts.append(Vector3(cos(TAU * k / 28.0), sin(TAU * k / 28.0), 0) * float(ring[0]))
+		b.tube(str(ring[2]), pts, float(ring[1]), 8)
+	b.cyl("paint:#d8f2ea", 0.12, 0.1, KitMesh.xf(Vector3(0, 0, -0.05), Vector3(90, 0, 0)), 0.04, 16)
+	for k: int in 4:
+		var a: float = TAU * k / 4.0 + PI * 0.25
+		b.rod("paint:#b98a3a", Vector3(cos(a), sin(a), 0) * 0.12, Vector3(cos(a), sin(a), 0) * 0.55, 0.018, 6)
+	_done(look, b)
+	var glass := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.52
+	disc.bottom_radius = 0.52
+	disc.height = 0.03
+	disc.radial_segments = 28
+	glass.mesh = disc
+	glass.rotation.x = PI * 0.5
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.72, 0.93, 0.9, 0.4)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.roughness = 0.08
+	mat.metallic_specular = 0.8
+	glass.material_override = mat
+	look.add_child(glass)
+	if in_sand:
+		_ball(root, Vector3(0.1, 0.12, -0.42), Vector3(0.7, 0.55, 0.5), Color(0.5, 0.48, 0.43))
+	return root
 
 
 static func light_beam() -> Node3D:

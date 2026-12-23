@@ -20,7 +20,7 @@ static func _jobs() -> Dictionary:
 	var out: Dictionary = {}
 	for e: Dictionary in HubPlan.entries("tidewell"):
 		for step: Dictionary in HubPlan.chain("tidewell", int(e["site"])):
-			if step["do"] == "job":
+			if step["do"] == "job" and not step.has("play"):  # those: test_tidewell_outer.gd
 				out[int(e["order"])] = [int(e["site"]), step]
 	return out
 
