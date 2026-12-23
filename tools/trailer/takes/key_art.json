@@ -1,0 +1,6 @@
+{"about": "The three master pictures for the store art (docs/steam/KEY_ART_BRIEF.md), on a fresh Verdance. One start of the game per size: key_wide 3840x2160, key_hero 3840x1240, key_tall 1800x2700. --trailer-stills=1.",
+"takes": [
+{"id": "key_wide", "secs": 0.1, "hour": 0.34, "clouds": 0.35, "no_crew": true, "clean": [[16, 44, 24]], "settle": 6, "lumi": {"at": [-3, 60], "face": 180, "happy": 0.6, "stay": true}, "cam": [{"t": 0, "pos": ["lumi", 0, 0.8, -6], "look": ["lumi", 1.07, 1.05, 0], "fov": 35}]},
+{"id": "key_hero", "secs": 0.1, "hour": 0.34, "clouds": 0.35, "no_crew": true, "clean": [[16, 44, 24]], "settle": 6, "lumi": {"at": [-3, 60], "face": 180, "happy": 0.6, "stay": true}, "cam": [{"t": 0, "pos": ["lumi", 0, 0.8, -6], "look": ["lumi", 0, 1.05, 0], "fov": 32.4}]},
+{"id": "key_tall", "secs": 0.1, "hour": 0.34, "clouds": 0.35, "no_crew": true, "clean": [[16, 44, 24]], "settle": 6, "lumi": {"at": [-3, 60], "face": 180, "happy": 0.6, "stay": true}, "cam": [{"t": 0, "pos": ["lumi", 0, 0.7, -4], "look": ["lumi", 0, 1.67, 0], "fov": 42}]}
+]}

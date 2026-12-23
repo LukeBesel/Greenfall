@@ -1,0 +1,10 @@
+{"about": "Verdance fully clean, from the save where all five planets are finished. Same cameras as verdance_start.json.",
+"takes": [
+{"id": "street_clean", "secs": 3.5, "hour": 0.4, "clouds": 0.3, "lumi": {"at": [-18, 26], "face": 0}, "cam": [{"t": 0, "pos": [-16.5, 2.2, 31], "look": [-18, 4.0, -40], "fov": 55}, {"t": 3.5, "pos": [-16.9, 2.05, 29.6], "look": [-18, 4.0, -40], "fov": 55}]},
+{"id": "park_clean", "secs": 2.8, "hour": 0.4, "clouds": 0.3, "lumi": {"at": [0, 10], "face": 0}, "cam": [{"t": 0, "pos": [-62, 42, 74], "look": [0, 5, -10], "fov": 48}, {"t": 2.8, "pos": [-60, 41, 72], "look": [0, 5, -10], "fov": 48}]},
+{"id": "planet_verdance", "secs": 2.0, "hour": 0.34, "lumi": {"at": [0, 60], "face": 0}, "cam": [{"t": 0, "pos": [3, 1.2, 66], "look": [-1, 2.5, 20], "fov": 50}, {"t": 2.0, "pos": [2.6, 1.2, 65], "look": [-1, 2.5, 20], "fov": 50}]},
+{"id": "last_can", "secs": 4.4, "hour": 0.36, "clouds": 0.3, "drop": [[-16.3, 37.3, "russian_food_cans_01", 0.5]], "lumi": {"at": [-18.6, 40.2], "face": 60, "path": [[-17.2, 38.6]], "go": 2.6, "speed": 0.5, "happy": 1.0}, "cam": [{"t": 0, "pos": [-15.6, 0.45, 36.4], "look": [-18.0, 0.75, 39.6], "fov": 46}, {"t": 4.4, "pos": [-15.75, 0.45, 36.6], "look": [-18.0, 0.7, 39.6], "fov": 44}]},
+{"id": "end_plate", "secs": 6.2, "hour": 0.36, "clouds": 0.3, "lumi": {"at": [-17.4, 38.8], "face": 180}, "cam": [{"t": 0, "pos": [-14, 7, 20], "look": [-18, 10, 70], "fov": 50}, {"t": 6.2, "pos": [-14, 9, 17], "look": [-18, 11, 70], "fov": 50}]},
+{"id": "launch", "secs": 3.6, "hour": 0.4, "clouds": 0.3, "settle": 1, "lumi": {"at": [3, 8], "face": 0, "stay": true}, "fly_to": 1, "cam": [{"t": 0, "pos": [13, 3.2, 27], "look": [-1, 4, -2], "fov": 54}, {"t": 1.9, "pos": [13, 3.2, 27], "look": [-1, 5, -2], "fov": 54}, {"t": 3.6, "pos": [13, 3.2, 27], "look": [-1, 26, -2], "fov": 58}]},
+{"id": "base_dusk", "secs": 2.4, "hour": 0.76, "clouds": 0.3, "settle": 5, "lumi": {"at": [3, 12], "face": 0}, "cam": [{"t": 0, "pos": [14, 4.5, 30], "look": [-2, 3.5, -4], "fov": 52}, {"t": 2.4, "pos": [12.4, 4.9, 28.6], "look": [-2, 3.6, -4], "fov": 52}]}
+]}

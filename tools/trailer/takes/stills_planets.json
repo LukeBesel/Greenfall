@@ -1,0 +1,6 @@
+{"about": "Store screenshots of the other planets, fully clean, from the save where all five are finished: --world=1 ochre, 2 tidewell, 3 rime, 4 anvil. 1920x1080, --trailer-stills=1.",
+"takes": [
+{"id": "09_ochre", "site": 2, "secs": 1, "hour": 0.4, "clouds": 0.3, "settle": 5, "lumi": {"at": ["mark", 1, 0, 24], "face": -150}, "cam": [{"t": 0, "pos": ["mark", 5, 2.2, 34], "look": ["mark", 0, 8, 0], "fov": 55}]},
+{"id": "10_tidewell", "site": 1, "secs": 1, "hour": 0.4, "clouds": 0.3, "settle": 5, "lumi": {"at": ["mark", 1, 0, 24], "face": -150}, "cam": [{"t": 0, "pos": ["mark", 5, 2.6, 34], "look": ["mark", 0, 8, 0], "fov": 55}]},
+{"id": "10_rime", "site": 3, "secs": 1, "hour": 0.4, "clouds": 0.3, "settle": 5, "lumi": {"at": ["mark", 2, 0, 24], "face": -150}, "cam": [{"t": 0, "pos": ["mark", 5, 2.4, 34], "look": ["mark", 0, 8, 0], "fov": 55}]}
+]}
