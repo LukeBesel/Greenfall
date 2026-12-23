@@ -244,6 +244,7 @@ static func on_world_ready(w: Node) -> void:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
 	EndingWatch.attach(w)
 	MuseumGuide.attach(w)
+	WorldParcels.attach(w)
 	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
 		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
 	if DevHooks.has("verdance-ending"):

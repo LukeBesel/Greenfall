@@ -14,6 +14,10 @@ extends RefCounted
 ##       and Continue.
 ##   --whole-game=visit --whole-game-to=0
 ##       flies to a planet Lumi has been to, by the map, and checks its crew and pay.
+##   --whole-game=parcel [--parcels] [--parcel-shots=/abs/dir]
+##       the first parcel between worlds (story/world_parcels.gd) from a save that has opened the way on
+##       from Ochre: the question, the flight to Verdance, three trees, the flight back, the windbreak at
+##       Bench Cut, with quit and Continue in the middle of both halves. Needs --parcels.
 ##   --whole-game=clean [--whole-game-share=0.5]
 ##       STAGED: every hex that counts on this planet is handed over except one. Lumi clears that one with
 ##       the scoop key, then the planet's finish moment, quit and Continue. With a share, only that much
@@ -58,6 +62,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _clean(so)
 		"home":
 			await _home(so)
+		"parcel":
+			await _parcel(so)
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
@@ -219,6 +225,164 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	so = await _again(so)
 	if so != null:
 		_say("end", so)
+
+
+static func _parcel(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	var d: Dictionary = WorldParcels.all()[0]
+	var to: int = Homeward.planet_index(str(d["to"]))
+	var from: int = Homeward.planet_index(str(d["from"]))
+	if WorldParcels.at(d) == "":  # else it goes on from where the save stands
+		if Homeward.current_planet() != to:
+			so = await _go_to(so, to)
+			if so == null:
+				return
+		for i: int in 180:
+			if WorldParcels.here._asking:
+				break
+			await WalkPlanets._wait(tree, 0.5)
+		WalkPlanets._check(WorldParcels.here._asking, "in a quiet moment Lumi is asked")
+		await _shot(tree, "1_ask")
+		var yes: Button = WalkPlanets._find_button(tree.root, WalkPlanets.tr_(str(d["yes"])))
+		WalkPlanets._check(yes != null, "with a button to go")
+		if yes == null:
+			return
+		await WalkPlanets._click(tree, yes)
+		await WalkPlanets._wait(tree, 1.5)
+		WalkPlanets._check(_card(so) == "parcel_fly", "the card sends him to %s: %s" % [Homeward.planet_name(from), _card(so)])
+		so = await _go_to(so, from)
+		if so == null:
+			return
+	if WorldParcels.at(d) == "go":
+		for k: int in range((WorldParcels.state(str(d["id"])).get("taken", []) as Array).size(), int(d["picks"])):
+			if k == 2:
+				so = await _again(so)
+				if so == null:
+					return
+				WalkPlanets._check((WorldParcels.state(str(d["id"])).get("taken", []) as Array).size() == 2, "two trees are still in their boxes after Continue")
+			await _until_target(tree)
+			if k == 0:
+				await _shot(tree, "2_packing")
+			await _press_there(so)
+			WalkPlanets._check(WorldParcels.here._held >= 0, "tree %d is in his arms" % (k + 1))
+			await _shot(tree, "3_carried_%d" % k)
+			if _stuck():
+				return
+			await WalkPlanets._wait(tree, 0.6)
+			await _press_there(so)
+			WalkPlanets._check((WorldParcels.state(str(d["id"])).get("taken", []) as Array).size() == k + 1, "tree %d is in its box" % (k + 1))
+			await _shot(tree, "4_boxes_%d" % k)
+			if _stuck():
+				return
+			await WalkPlanets._wait(tree, 0.6)
+		WalkPlanets._check(WorldParcels.at(d) == "back" and _card(so) == "parcel_fly", "the card sends him back: %s" % _card(so))
+		so = await _go_to(so, to)
+		if so == null:
+			return
+	await WalkPlanets._wait(tree, 1.5)
+	if so.sites.purpose.site != int(d["base"]):
+		var ob: Objectives = so.w.get("objectives")
+		WalkPlanets._check(ob.flight_destination(ob.current()) == HubPlan.hub_name(str(d["to"]), int(d["base"])), "the rocket's list opens on %s" % ob.flight_destination(ob.current()))
+		WalkPlanets._check(await so.sites.hop_to(int(d["base"])), "the flight to %s" % HubPlan.hub_name(str(d["to"]), int(d["base"])))
+	var n: int = WorldParcels.trees(d)
+	for k: int in range((WorldParcels.state(str(d["id"])).get("set", []) as Array).size(), n):
+		if k == n / 2:
+			so = await _again(so)
+			if so == null:
+				return
+			await _until_target(tree)
+			await WalkPlanets._wait(tree, 1.0)
+			WalkPlanets._check(WorldParcels.here._row.size() == k, "%d trees stand after Continue" % WorldParcels.here._row.size())
+		await _until_target(tree)
+		if k == 0:
+			await _shot(tree, "5_wind")
+		await _press_there(so)
+		WalkPlanets._check((WorldParcels.state(str(d["id"])).get("set", []) as Array).size() == k + 1, "tree %d stands, wind %.2f" % [k + 1, WorldParcels.wind(d)])
+		if _stuck():
+			return
+		await WalkPlanets._wait(tree, 0.4)
+	await WalkPlanets._wait(tree, 5.0)
+	await _shot(tree, "6_end")
+	for i: int in 120:
+		if not WorldParcels.here._busy:
+			break
+		await WalkPlanets._wait(tree, 0.5)
+	WalkPlanets._check(not WorldParcels.here._busy and WorldParcels.at(d) == "done" and not WorldParcels.offer, "it is done and the card goes on: %s" % _card(so))
+	so = await _again(so)
+	if so != null:
+		await WalkPlanets._wait(tree, 3.0)
+		WalkPlanets._check(WorldParcels.here._row.size() == n and WorldParcels.due().is_empty(), "the windbreak is there for good, and nobody asks again")
+		_say("end", so)
+
+
+static func _go_to(so: SliceOrbit, to: int) -> SliceOrbit:
+	var tree: SceneTree = so.w.get_tree()
+	if not await WalkPlanets._choose_flight(so, to):
+		return null
+	var there: SliceOrbit = await WalkPlanets._next_world(tree, Homeward.planet_name(to))
+	if there != null:
+		await WalkPlanets._close_docs(there)
+	return there
+
+
+static func _card(so: SliceOrbit) -> String:
+	return str((so.w.get("objectives") as Objectives).current().get("id", ""))
+
+
+static func _until_target(tree: SceneTree) -> void:
+	for i: int in 120:
+		if is_instance_valid(WorldParcels.here) and not WorldParcels.here.def.is_empty() and WorldParcels.here.target() is Vector3:
+			return
+		await WalkPlanets._wait(tree, 0.5)
+
+
+## Lumi stands before what the card's marker shows, and E is pressed.
+static func _press_there(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	var spot: Variant = WorldParcels.here.target()
+	WalkPlanets._check(spot is Vector3, "the marker shows where")
+	if not spot is Vector3:
+		return
+	var at: Vector3 = spot
+	var lumi: Patch = so.w.get("patch")
+	var side: Vector3 = (lumi.global_position - at).slide(at.normalized()).normalized()
+	if side.length() < 0.5:
+		side = SphereGrid.frame(at.normalized()).x
+	for i: int in 40:  # a letter that comes a while after the landing is closed first
+		WalkPlanets._stand(so, lumi, so.globe.terrain.ground((at + side * 1.6).normalized()), at)
+		await WalkPlanets._wait(tree, 1.0)
+		if lumi.input.enabled and WorldParcels.here._quiet():
+			break
+		if bool(so.w.call("any_modal_open")) or StoryScene.busy(so.w):  # or a film of Verdance's own story
+			await WalkPlanets._tap(tree, "ui_cancel")
+		if i in [4, 20]:
+			var open: Array = []
+			for n: Node in so.w.find_children("*", "", true, false) + tree.root.get_children():
+				if typeof(n.get("is_open")) == TYPE_BOOL and n.get("is_open"):
+					open.append(n.name)
+			print("%s held: modal %s screen %s juno %s view %s film %s open %s" % [TAG, so.any_modal_open(), so.any_screen_open(), JunoHub.of(so.w) != null and JunoHub.of(so.w).holds_play(), so.cam.view, str(tree.get_nodes_in_group(StoryScene.FILMS).map(func(n: Node) -> String: return str(n.get_parent().get_script().resource_path))), open])
+	if WorldParcels.here._ghost != null:  # the young tree stands where he looks: step round until it fits
+		for i: int in 8:
+			if WorldParcels.here._ghost.visible:
+				break
+			WalkPlanets._stand(so, lumi, so.globe.terrain.ground((at + side.rotated(at.normalized(), TAU * i / 8.0) * 1.6).normalized()), at)
+			await WalkPlanets._wait(tree, 0.6)
+	print("%s E here: '%s', input %s, %.1f m away" % [TAG, (so.w.get("interactables") as Interactables).prompt(lumi.global_position), str(lumi.input.enabled), lumi.global_position.distance_to(at)])
+	await WalkPlanets._tap(tree, "interact")
+	await WalkPlanets._wait(tree, 0.4)
+
+
+## What follows a failure here would only repeat it.
+static func _stuck() -> bool:
+	return not WalkPlanets._fails.is_empty()
+
+
+static func _shot(tree: SceneTree, what: String) -> void:
+	var dir: String = DevHooks.get_s("parcel-shots", "")
+	if dir == "":
+		return
+	await RenderingServer.frame_post_draw
+	tree.root.get_texture().get_image().save_png("%s/%s.png" % [dir, what])
 
 
 static func _build_drive(so: SliceOrbit, to: int) -> bool:
