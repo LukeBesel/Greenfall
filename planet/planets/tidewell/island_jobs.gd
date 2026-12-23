@@ -121,7 +121,7 @@ func _arrive() -> void:
 		if not _step.get("clear", false):
 			_make_room(spot.global_position)
 		_dress(k)
-		use.register(spot, USE_M, _prompt.bind(k), _use_spot.bind(k), _can_use.bind(k))
+		use.mark_build(use.register(spot, USE_M, _prompt.bind(k), _use_spot.bind(k), _can_use.bind(k)), true)  # E before a bale lying there
 		await get_tree().process_frame
 		if _purpose == null or _purpose.site != site:
 			_laying_out = false
@@ -133,7 +133,7 @@ func _arrive() -> void:
 		var foot: Vector3 = _purpose.landmark(site)["pos"]
 		_dock.global_transform = _stand(_dock_point(foot), foot)
 		_make_room(_dock.global_position)
-		use.register(_dock, USE_M + 0.8, _dock_prompt, _use_dock, _can_use_dock)
+		use.mark_build(use.register(_dock, USE_M + 0.8, _dock_prompt, _use_dock, _can_use_dock), true)
 		_dress_dock()
 		_dress_load()
 	_laying_out = false

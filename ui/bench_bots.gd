@@ -278,6 +278,11 @@ static func _local_skimming_work(fleet: Fleet) -> bool:
 static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
 	if not fleet:
 		return {}
+	var sites := OrbitSites.of(fleet.world) if fleet.world else null
+	if sites and sites.purpose and sites.purpose.planet == planet:
+		var kind := str(sites.purpose.current_step(sites.purpose.site).get("kind", ""))
+		if kind != "":  # the base's own step names the robot it needs
+			return {"id": kind, "price": {"cubes": fleet.build_cost(kind).to_float(), "parts": fleet.build_parts(kind).to_float()}}
 	var first := {}
 	var affordable := {}
 	for id: String in Economy.robot_order:

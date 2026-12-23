@@ -1402,7 +1402,7 @@ func _arc(p: Patch) -> bool:
 					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
 					if not order.is_empty() and float(order["left"]) > 0.0:
 						return _far_work(p, os_)  # paid: clean here while the Bay builds it
-					var rid: String = str(order.get("type", ""))
+					var rid: String = str(order.get("type", os_.purpose.current_step(_hop_to).get("kind", "")))
 					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
 							rid = r
@@ -1461,7 +1461,7 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
-	if d.get("at", "") == "tower" and os_.purpose.site == 0:  # a card step done with E at the home signal tower
+	if d.get("at", "") == "tower" and (os_.purpose.site == 0 or os_.purpose.site < 0 and OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M):  # a card step done with E at the home signal tower
 		var mast: Node3D = world.get_node_or_null("SignalTower") as Node3D
 		if mast != null and p_ok(p) and p.carried.is_empty():
 			_set_task("tower")
@@ -2012,6 +2012,7 @@ func _far_steps_line() -> String:
 ## follow the card's marker, clean the hex it waits for, press E at the end. When the card then asks
 ## for something at home, fly there: a job ends kilometres away.
 const JOB_HEX_S: float = 150.0
+const JOB_WALK_M: float = 450.0  # so near home it walks
 var _job_trip: bool = false
 var _job_fly_t: float = 0.0
 var _job_hex: int = -1
@@ -2025,6 +2026,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if os_.purpose.site == 0 or OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < 120.0:
 			_job_trip = false
 			return false
+		if OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M:
+			return false  # no flight to where he is already: the card's step walks there
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
 	if job == null or p._cubing > 0.0:
@@ -2057,6 +2060,11 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 	if not to is Vector3:
 		return true
 	_set_task("trail")
+	if job.has_method("trail_way"):  # aboard Tidewell's mail boat: along its lane, not across the islands
+		var way: Variant = job.call("trail_way", d)
+		if way is Vector3 and way != to:
+			_go_raw(p, way, 0.5)
+			return true
 	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0

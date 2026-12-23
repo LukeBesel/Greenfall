@@ -131,7 +131,7 @@ func _do_before(hp: HubPurpose, site: int, job: Dictionary) -> void:
 				var crew: SphereCrew = hp.so.crews.crew
 				var hub: int = int(hp.sm.sites[site]["cell"])
 				for k: int in int(step["count"]):
-					crew.spawn("scoopie", 0, crew.depot_of(hub), hub)
+					crew.spawn(str(step.get("kind", "scoopie")), 0, crew.depot_of(hub), hub)
 
 
 func _press() -> void:

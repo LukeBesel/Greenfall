@@ -190,7 +190,7 @@ func prompt() -> String:
 ## E belongs to the parked sled: the prompt and the key both ask here, so they can't disagree. Parked
 ## by the rocket, E rode the sled while the screen offered the rocket's list, and nobody could fly.
 func takes_e() -> bool:
-	if lumi == null or mounted or _calling or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
+	if lumi == null or mounted or _calling or lumi.has_meta("aboard") or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return false  # [v1yard] not there until it is bought
 	return not _bale_first() and not _rocket_first()  # [O081] Patch's "pick up" prompt has E
 

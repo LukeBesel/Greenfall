@@ -3219,7 +3219,7 @@ func away_rocket() -> Variant:
 func _tower_target() -> Dictionary:
 	var at: Variant = away_rocket()
 	var sites := OrbitSites.of(world)
-	if at == null and (sites == null or sites.purpose == null or sites.purpose.site == 0):
+	if at == null and (sites == null or sites.purpose == null or sites.purpose.site <= 0):  # -1: between bases, at Tidewell's landing for one
 		var tower: Node3D = world.get_node_or_null("SignalTower") as Node3D
 		at = tower.global_position if tower else null
 	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
