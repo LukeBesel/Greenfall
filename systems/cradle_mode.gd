@@ -402,6 +402,12 @@ static func unlocked() -> bool:
 	return bool(_p().get("unlocked", false)) or bool(GameState.flags.get("bloom_finale_seen", false))
 
 
+## Whether the Ark Bridge offers a new world (data/homeward.json later.new_worlds; dev: --new-worlds).
+## Worlds seeded before stay on its list.
+static func seeding_open() -> bool:
+	return bool(Homeward.later_cfg().get("new_worlds", true)) or DevHooks.has("new-worlds")
+
+
 static func starseeds() -> float:
 	return float(_p().get("starseeds", 0.0))
 

@@ -197,7 +197,7 @@ static func check_all(now_unix: float = -1.0) -> Array[String]:
 	var t: float = Time.get_unix_time_from_system() if now_unix < 0.0 else now_unix
 	# Two passes so the "unlock N achievements" meta achievement can trigger in the same check.
 	for _pass: int in 2:
-		for a: Dictionary in defs():
+		for a: Dictionary in shown_defs():  # nobody is told of one the Codex doesn't list
 			if _award(a, t):
 				out.append(a["id"])
 	return out

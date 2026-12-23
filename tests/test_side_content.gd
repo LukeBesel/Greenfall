@@ -107,3 +107,47 @@ func test_no_skimmer_is_asked_for_once_the_planet_is_clean() -> void:
 	assert_false(g.is_done(k))
 	(Homeward.state()["pct"] as Dictionary)["verdance"] = 1.0
 	assert_true(g.is_done(k), "no lake holds trash any more")
+
+
+func test_the_list_fits_steam_and_old_saves_keep_what_they_earned() -> void:
+	var shown: Array = Achievements.shown_defs()
+	assert_lte(shown.size(), 100, "Steam's limit for a new game")
+	var was: int = Achievements.unlocked_count()
+	GameState.flags["achievements"] = {"biome_1": 5.0, "hub_2": 6.0}
+	assert_true(Achievements.is_unlocked("biome_1"), "a retired one stays in the save")
+	assert_eq(Achievements.unlocked_count(), 2, "and still counts toward the total")
+	assert_eq(Achievements.shown_unlocked_count(), 0)
+	assert_gte(was, 0)
+	GameState.flags["achievements"] = {}
+	GameState.flags["biomes_visited"] = ["a"]
+	assert_does_not_have(Achievements.check_all(1.0), "biome_1", "nobody earns a retired one")
+
+
+func test_rats_come_out_at_night_in_a_clean_town() -> void:
+	var ctxs: Array = []
+	for h: int in 80:
+		ctxs.append({"hex": h, "level": 5, "hub": false, "water": false, "shore": false, "clean": true, "removed": 1.0, "edge": false, "area": 1.0, "near_level": 5})
+	var rats := func(night: bool, regs: Array) -> int:
+		var n: int = 0
+		for e: Dictionary in FaunaRules.plan(ctxs, regs, night, 4471):
+			n += int(e["n"]) if e["sp"] == "rat" else 0
+		return n
+	assert_eq(rats.call(false, ["city"]), 0, "not by day")
+	assert_between(rats.call(true, ["city"]), 1, 2, "a few after dark")
+	assert_eq(rats.call(true, ["wild"]), 0, "only in town")
+
+
+func test_anvil_has_its_own_animals() -> void:
+	var tags: Array = FaunaRules.planet_regions("anvil", 0)
+	var ids: Array = FaunaRules.defs().filter(func(d: Dictionary) -> bool: return FaunaRules.in_region(d, tags)).map(func(d: Dictionary) -> String: return str(d["id"]))
+	assert_eq(ids, ["pigeon", "lizard"])
+
+
+func test_the_ark_bridge_offers_no_new_world_yet() -> void:
+	assert_false(CradleMode.seeding_open())
+	var bridge := ArkBridge.new()
+	add_child_autofree(bridge)
+	bridge._rebuild()
+	var says: Array = bridge.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_does_not_have(says, tr("SEED A NEW WORLD"))
+	assert_has(says, tr("WORLDS"))

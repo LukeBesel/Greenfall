@@ -8382,5 +8382,13 @@
   "ja": "全ロボットの{stat} +{amount}%",
   "pt_BR": "+{amount}% de {stat} para todos os robôs",
   "zh_CN": "所有机器人的{stat} +{amount}%"
+ },
+ "Pause > Ark Bridge shows the Heirlooms your restoration has unlocked. Garden Mode ({open_juno}) is open too.": {
+  "de": "Pause > Archenbrücke zeigt die Erbstücke, die deine Wiederherstellung freigeschaltet hat. Der Gartenmodus ({open_juno}) ist auch offen.",
+  "es": "Pausa > Puente del Arca muestra las herencias que tu restauración ha desbloqueado. El modo jardín ({open_juno}) también está abierto.",
+  "fr": "Pause > Pont de l'Arche montre les héritages que ta restauration a débloqués. Le mode Jardin ({open_juno}) est ouvert aussi.",
+  "ja": "ポーズ > アークブリッジで、再生で解放した家宝を見られる。ガーデンモード（{open_juno}）も使える。",
+  "pt_BR": "Pausa > Ponte da Arca mostra as relíquias que sua restauração liberou. O Modo jardim ({open_juno}) também está aberto.",
+  "zh_CN": "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
  }
 }

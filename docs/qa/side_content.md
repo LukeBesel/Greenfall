@@ -29,17 +29,14 @@ Branch `team/side-content`, on `de6110de` (batch fifteen). Checked against the d
 - Requests: all eight kinds count on the round planet, also at 100%, since the wild ground between the bases still has trash.
 - After 100% on Verdance: the Museum, the goals still open, the photos and curiosities, then the next planet.
 
-## Needs a decision
+## Decided (branch `team/side-choices`)
 
-| Question | Suggestion |
-|---|---|
-| The Robot Nursery is built but can't be reached. | Leave it out for launch; bring it back later for the crews of the round planet. |
-| Rats live only on dirty ground: once all is clean their photo is lost for good. | A few rats at night in cleaned towns. |
-| The CD "Sunbaked" lies beside Verdance's rocket pad, but the player says "Found on Ochre", and Ochre's Museum shows it. | Name the place it lies. |
-| "Off-Road" now comes at the same moment as "Two Suns, New Ground". | Retire "Off-Road". |
-| Anvil has no land animals. | Decide if a few should come once ground is green. |
-| After the ending the Ark Bridge offers "Seed a new world". It starts without errors, but nobody has played on in it, and its goals are hidden. | Hide it for launch. |
-| Steam gives a new game at most 100 achievements until it has sold enough ([Kotaku on the rule](https://kotaku.com/valve-adds-limits-to-steam-achievements-to-fight-rise-o-1826873740)). The data has 115, and the game shows 102. | Leave the hidden ones off Steam and drop a few of the shown ones, "Off-Road" first. |
+- The Robot Nursery, its goal and two achievements are out for launch: hidden, the code stays.
+- One or two rats come out at night in clean towns, so their photo can't be missed for good. Seen in the real game.
+- The CD "Sunbaked" says "Found on Verdance", and Verdance's Museum shows it.
+- "Off-Road" (came together with "Two Suns, New Ground"), "Data Hoarder" (counted a currency that is gone) and "Home Improvements" (the story does it anyway) are retired. The game and the Steam list have 99; Steam gives a new game at most 100 ([Kotaku on the rule](https://kotaku.com/valve-adds-limits-to-steam-achievements-to-fight-rise-o-1826873740)). Whoever earned one keeps it in the save and it still counts for "Overachiever".
+- Anvil has lizards and pigeons, which suit warm iron and factory roofs. Seen in the real game: 10 and 18. No other land animal fits, and nothing on Anvil asks for one.
+- "Seed a new world" is hidden (`later.new_worlds` in `data/homeward.json`, dev flag `--new-worlds`). The Ark Bridge keeps the Heirlooms and any world seeded before.
 
 ## How it was checked
 
