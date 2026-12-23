@@ -169,7 +169,9 @@ func test_meter_follows_the_exit_beats() -> void:
 func test_leave_open_is_generic() -> void:
 	assert_false(StoryArc.leave_open(1), "Ochre at 0% is not done")
 	(Homeward.state()["pct"] as Dictionary)["ochre"] = float(Homeward.cfg().get("chart_at", 0.5))
-	assert_true(StoryArc.leave_open(1), "a planet without a leave gate opens at chart_at")
+	assert_false(StoryArc.leave_open(1), "clean enough, but its story has not come that far")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
+	assert_true(StoryArc.leave_open(1))
 	assert_false(StoryArc.leave_open(-1))
 
 
@@ -928,6 +930,7 @@ func test_old_verdance_survey_is_paid_once_when_crew_and_restoration_finished_wh
 func test_clean_verdance_points_to_each_reachable_tool_before_hunting_for_optional_shards() -> void:
 	Homeward.state().drive = 5
 	Homeward.make_planet_world(1)
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	# The 8,726-block earned return finished 42 goals, up to Chest Size 3.
 	GameState.flags["goals_done"] = ["home_land_1", "verdance_return_68", "perfect_1", "compartment_3"]
 	GameState.flags["verdance_return_job"] = {"id": "verdance_return_68", "target": 16}
@@ -1490,6 +1493,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	Homeward.state().pct.verdance = 0.68
 	assert_eq(map._rocket_destination(0), 1, "first return for the drill")
 	Homeward.state().pct.ochre = 0.25
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	Homeward.techs().append("deep_drill")
 	map.open_map(false, true)
 	assert_eq(map.selected, 2, "the crew has already reached the pump limit")
@@ -1769,6 +1773,7 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
 	Homeward.hud_override = 0.149
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Objectives._onward_flight().is_empty())
 	Homeward.hud_override = 0.15
 	var o: Objectives = autofree(Objectives.new())

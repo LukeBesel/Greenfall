@@ -144,6 +144,8 @@ func describe(hid: int) -> String:
 # --- Evaluation ------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	if Loader.active:  # no stipend or level pay behind a loading screen
+		return
 	step(delta)
 
 

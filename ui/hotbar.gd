@@ -283,7 +283,36 @@ func _process(delta: float) -> void:
 	var cc: Variant = world.get("core_charge") if world else null
 	if cc is Object and (cc as Object).get("shown") != null:
 		set_core_charge(float((cc as Object).get("shown")))
-	queue_redraw()
+	_drawn_s += delta
+	var now: Array = _draws()
+	if now != _drawn or _drawn_s >= REDRAW_S:
+		_drawn = now
+		_drawn_s = 0.0
+		queue_redraw()
+
+
+## The bar is drawn again when something on it changes, not in every picture: its soft-edged lines are
+## the most work of the whole HUD. REDRAW_S catches what _draws() does not list (settings, language).
+const REDRAW_S: float = 0.25
+var _drawn: Array = []
+var _drawn_s: float = 0.0
+
+
+## Everything the bar shows. A running clock in it (a flash, the press check) redraws every picture.
+func _draws() -> Array:
+	var out: Array = [size, radio_active(), _sel_anim.duplicate(), _hopper, _hopper_capacity, _hopper_flash, _core, _core_t,
+		_shown_level, snappedf(_shown_xp, 0.001), _xp_tick, _lvl_t, _tool_name_t > 0.0, ground_status, ground_clean, _using_prompt]
+	if patch:
+		var thermo = patch.thermal
+		var boost: BoostCharge = patch.boost_charge
+		out.append_array([patch.tool, patch.compartment.fill, patch.compartment.pending, patch.water,
+			thermo.needs_gauge(), thermo.load_fraction, thermo.reset_left > 0.0, boost.needs_gauge(), boost.charge, boost.dry])
+		if _in_band():
+			out.append(_t)
+	var hud := get_canvas_layer_node() as HUD
+	if hud and hud.now_playing.is_visible_in_tree():
+		out.append(hud.now_playing.get_rect())
+	return out
 
 
 ## Dev hooks for screenshots: --tool=plant|water, --hud-pad (pad glyphs), --hud-mode=full|minimal|hidden.

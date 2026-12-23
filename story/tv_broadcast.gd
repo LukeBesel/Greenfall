@@ -19,7 +19,7 @@ const STATIC_S: float = 0.35
 const FRAMES: Array[Dictionary] = [
 	{"kind": "green", "caption": "OLD TOWN IN BLOOM: SEED SWAP THIS SATURDAY"},
 	{"kind": "rigs", "caption": "MINING RIGS LAND ON EVERY WORLD"},
-	{"kind": "trash", "caption": "THE SYSTEM IS STRIP-MINED. THE WASTE STAYS HERE"},
+	{"kind": "trash", "caption": "ALL FIVE WORLDS MINED OUT. THE WASTE STAYS HERE"},
 	{"kind": "evac", "caption": "EVACUATION: ALL RESIDENTS TO THE CRADLE"},
 	{"kind": "empty", "caption": "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"},
 	{"kind": "static", "caption": "SIGNAL LOST"},

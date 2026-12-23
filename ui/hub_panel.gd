@@ -164,7 +164,7 @@ static func level_gains(h: Hub, lv: int) -> Array[String]:
 	var s_new: int = int(round(float(nd.get("bonus", {}).get("sell_mult", 0.0)) * 100.0))
 	var s_old: int = int(round(float(pd.get("bonus", {}).get("sell_mult", 0.0)) * 100.0))
 	if s_new > s_old:
-		out.append(TranslationServer.translate("Bales at the scale sell for +%d%% (now +%d%%)") % [s_new, s_old])
+		out.append(TranslationServer.translate("Bales at the scale make +%d%% (now +%d%%)") % [s_new, s_old])
 	var per: int = int(Economy.robot_cfg.get("crew_cap", {}).get("per_level", 2))
 	if per > 0:
 		out.append(TranslationServer.translate("+%d robot spots in every crew") % per)

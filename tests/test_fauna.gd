@@ -117,6 +117,29 @@ func test_frontier_biomes_have_their_own_animals() -> void:
 	assert_between(cranes, 4, 5)
 
 
+## The last Museum wants a photo of every animal, so each one has to live somewhere in the campaign.
+func test_every_animal_has_a_planet_to_live_on() -> void:
+	var tags: Array = ["coast"]  # added at any base by the sea
+	for k: int in Homeward.planets().size():
+		var pid: String = str(Homeward.planet_def(k)["id"])
+		tags.append_array(FaunaRules.regions(str(PlanetLook.junk(pid).get("biome", ""))))
+		for hub: int in SphereWork.hub_count(pid):
+			tags.append_array(FaunaRules.planet_regions(pid, hub))
+	for d: Dictionary in FaunaRules.defs():
+		assert_true(FaunaRules.in_region(d, tags), "%s lives on one of the planets" % d["id"])
+	assert_true("cradle_landing" in FaunaRules.planet_regions("verdance", 4), "the old landing field")
+	assert_eq(FaunaRules.planet_regions("verdance", 0), [] as Array[String])
+	var turtle: Dictionary = FaunaRules.def("turtle")
+	var sunk: Array = FaunaRules.planet_regions("tidewell", 0)
+	assert_true(FaunaRules.suits(turtle, _ctx(-1, {"water": true, "clean": false, "sea": true, "sea_clean": true}), sunk, false), "Tidewell has only the sea to swim in")
+	assert_false(FaunaRules.suits(turtle, _ctx(-1, {"water": true, "clean": true, "sea": true, "sea_far": true}), sunk, false), "close to land")
+	assert_false(FaunaRules.suits(FaunaRules.def("duck"), _ctx(-1, {"water": true, "clean": true, "sea": true, "near_level": 5}), ["city"], false))
+	var field: Array = FaunaRules.planet_regions("verdance", 4)
+	var is_crane := func(e: Dictionary) -> bool: return e["sp"] == "crane"
+	assert_false(FaunaRules.plan([_ctx(0), _ctx(0), _ctx(1)], field, false, 5).any(is_crane), "no cranes over the trash")
+	assert_true(FaunaRules.plan([_ctx(0), _ctx(1), _ctx(1)], field, false, 5).any(is_crane))
+
+
 func test_plan_respects_caps_and_is_stable() -> void:
 	var ctxs: Array = []
 	for h: int in 60:

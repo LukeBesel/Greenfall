@@ -192,21 +192,22 @@ func _screens_up() -> bool:
 ## memory is dropped. Called each physics tick by update() and each frame by InputGuard (the pause
 ## menu stops the ticks).
 func _sync() -> void:
+	var on: bool = enabled  # asks for every screen: once
 	if InputGuard.focus_epoch != _seen_epoch:
 		_seen_epoch = InputGuard.focus_epoch
 		_drop_latched()
-	if not enabled and _was_enabled:
+	if not on and _was_enabled:
 		_scoop_at_off = _scoop_on
 		_drop_latched()
 		InputGuard.release_orphans(OWN_ACTIONS)
-	elif enabled and not _was_enabled:
+	elif on and not _was_enabled:
 		var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
 		if not InputGuard.click_back and (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
 			_scoop_block = true  # pressed while the keys were away (the click that closed a screen)
 		_drop_latched()
 		InputGuard.release_orphans(OWN_ACTIONS)
 		swallow()  # the press that closed the last screen does nothing in play
-	_was_enabled = enabled
+	_was_enabled = on
 
 
 func _drop_latched() -> void:

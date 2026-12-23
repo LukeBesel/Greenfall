@@ -120,6 +120,13 @@ class CrashCard extends Objectives:
 	func _brief_after(_delay: float, heard := 0) -> void:
 		_play_brief(heard)
 
+	## What _ready does on a start without the film.
+	func super_ready() -> void:
+		if GameState.flags.get("onboard_brief", false):
+			_reveal()
+		else:
+			_brief_after(2.0)
+
 
 func test_crash_radio_resumes_only_the_unheard_lines_and_leaves_repair_to_the_checklist() -> void:
 	var old_world := GameState.world
@@ -162,6 +169,31 @@ func test_crash_radio_resumes_only_the_unheard_lines_and_leaves_repair_to_the_ch
 		assert_eq(w.wren.queued(), 0)
 	GameState.world = old_world
 	Subtitles.current = old_bar
+
+
+## The film skipped, the game closed before WREN's last line and continued: she says it all again.
+func test_a_game_closed_during_the_first_brief_hears_it_after_continue() -> void:
+	var old_world := GameState.world
+	GameState.world = {}
+	GameState.flags = {}
+	for start: String in ["new game", "after Continue"]:
+		var w := _world()
+		w.wren = Wren.new()
+		w.add_child(w.wren)
+		var card := CrashCard.new()
+		card.world = w
+		card.brief_lines = Intro.brief_lines()
+		w.add_child(card)
+		card.super_ready()
+		assert_eq(w.wren.queued(), 2, "%s: both lines wait for their turn" % start)
+		w.wren._process(0.1)
+		assert_false(GameState.flags.get("onboard_brief", false), "%s: the brief is not over yet" % start)
+		assert_false(card.revealed, "%s: the card waits for her last line" % start)
+		if start == "after Continue":
+			w.wren._process(8.0)
+			assert_true(GameState.flags.get("onboard_brief", false), "her last line ends the brief")
+			assert_true(card.revealed)
+	GameState.world = old_world
 
 
 # --- A1: the tower is one ordered sequence -----------------------------------------------------------
@@ -249,7 +281,7 @@ func test_baler_howto_is_said_once_by_the_card() -> void:
 	var w: World = _world()
 	var o: Objectives = _objectives(w, [
 		{"id": "baler", "text": "Save up for the Baler", "desc": "x", "type": "upgrade", "key": "baler", "target": 1},
-		{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+		{"id": "power", "text": "Burn 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	o._on_upgrade_bought(Pace.UP_BALER, 1)
 	assert_eq(toasts, [], "the next card's why line says how to press a bale: no toast says it again")
 	assert_true(GameState.flags.get("bale_howto", false))
@@ -264,7 +296,7 @@ func test_baler_howto_is_said_once_by_the_card() -> void:
 
 
 func test_task_completion_only_keeps_the_result_and_progress_flash() -> void:
-	var o: Objectives = _objectives(_world(), [{"id": "power", "text": "Sell 3 bales", "desc": "Reach the bin.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(_world(), [{"id": "power", "text": "Burn 3 bales", "desc": "Reach the bin.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	for bonus: int in [0, 40]:
 		var card := ObjectiveCard.new()
 		add_child_autofree(card)
@@ -390,7 +422,7 @@ func test_tenth_clean_card_keeps_the_actual_gain_even_for_a_distant_crew(quiet: 
 
 func test_why_line_waits_while_a_menu_is_open() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Burn 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.set_process(false)
@@ -506,6 +538,19 @@ func test_goals_with_no_place_get_no_beam_and_no_outline() -> void:
 	assert_eq(str(o.step_target({"id": "hex_5", "type": "stat", "key": "hexes_cleaned", "target": 5, "_goal": 0}).get("to", "")), "hex", "cleaning goals keep their hex")
 
 
+func test_goals_that_need_a_build_first_point_at_its_row() -> void:
+	var w: World = _world()
+	w.set("hub", autofree(Hub.new()))
+	var o: Objectives = _objectives(w, [])
+	GameState.world.erase("hub_scrubbers")
+	GameState.flags.erase("research")
+	assert_eq(o.step_target({"id": "air_1k", "type": "stat", "key": "air_filtered", "target": 1000, "_goal": 0}).get("row"), ["build", "air_scrubber"])
+	var recycle: Dictionary = {"id": "recycle_5", "type": "stat", "key": "bales_recycled", "target": 5, "_goal": 0}
+	assert_eq(o.step_target(recycle).get("row"), ["research", "recycler"], "the plans first: the Build list has no Recycler yet")
+	GameState.flags["research"] = {"done": ["recycler"]}
+	assert_eq(o.step_target(recycle).get("row"), ["patch", "recycler"])
+
+
 # --- C: the calm nudge -------------------------------------------------------------------------------
 
 func _tick(o: Objectives, seconds: float) -> void:
@@ -516,7 +561,7 @@ func _tick(o: Objectives, seconds: float) -> void:
 
 func test_nudge_after_a_still_minute_and_not_again_soon() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Burn 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	watch_signals(o)
 	_tick(o, Objectives.NUDGE_S - 2.0)
 	assert_eq(o.nudges, 0, "not before %d s" % int(Objectives.NUDGE_S))
@@ -531,7 +576,7 @@ func test_nudge_after_a_still_minute_and_not_again_soon() -> void:
 
 func test_nudge_resets_on_work_and_waits_in_menus() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "d", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Burn 3 bales", "desc": "d", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	_tick(o, Objectives.NUDGE_S - 5.0)
 	GameState.stats["junk_scooped"] = 3.0  # Lumi picked something up
 	_tick(o, Objectives.NUDGE_S - 5.0)
@@ -549,7 +594,7 @@ func test_nudge_resets_on_work_and_waits_in_menus() -> void:
 
 func test_nudge_keeps_the_why_and_swells_the_beam() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Burn 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	o.waypoint = Waypoint.new()
 	add_child_autofree(o.waypoint)
 	o.waypoint.set_process(false)
@@ -671,13 +716,13 @@ func test_new_stack_slot_is_optional_and_keeps_the_scale_marked() -> void:
 	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == "glim"))
 	GameState.currencies = {"parts": BigNum.from_float(50), "cubes": BigNum.zero()}
 	lumi.carried.append(autofree(JunkCube.new()))
-	var line := tr("Stack another bale or sell at the scale.")
+	var line := tr("Stack another bale or take this one to the scale.")
 	assert_eq(Objectives.texts(ob.current())[1], line)
 	assert_eq(ob.situation_hint(), line)
 	assert_eq(ob.waypoint_target(), w.depot.global_position)
 	lumi.carried.append(autofree(JunkCube.new()))
 	assert_ne(Objectives.texts(ob.current())[1], line)
-	assert_eq(ob.situation_hint(), tr("Sell bales at the scale for cubes."))
+	assert_eq(ob.situation_hint(), tr("Carry bales to the scale by the bin for cubes."))
 	assert_eq(ob.waypoint_target(), w.depot.global_position)
 	GameState.stats.cubes_cashed = 5
 	lumi.carried.pop_back()
@@ -715,7 +760,7 @@ func test_first_bay_and_hire_follow_a_stack_to_the_scale_after_an_optional_purch
 	GameState.currencies["cubes"] = BigNum.from_float(float(price.cubes) - 4.821)
 	var row := ob.bench_row()
 	assert_eq(ob.step_target(ob.current()).to, "hex")
-	assert_eq(Objectives.texts(ob.current())[1], tr("Sell bales at the scale for cubes."))
+	assert_eq(Objectives.texts(ob.current())[1], tr("Carry bales to the scale by the bin for cubes."))
 	lumi.carried.append(autofree(JunkCube.new()))
 	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
 	lumi.carried.append(autofree(JunkCube.new()))
@@ -1642,7 +1687,7 @@ func test_a_bale_can_go_to_the_nearby_paid_scale_but_loose_trash_cannot(site: in
 	var o := _objectives(w, [{"id": "hex10", "type": "stat", "key": "hexes_cleaned", "target": 10}])
 	lumi.carried.append(autofree(JunkCube.new()))
 	o.situation = o.situation_hint()
-	assert_eq(o.situation, tr("Walk onto the outpost scale to sell."))
+	assert_eq(o.situation, tr("Carry your bale onto the outpost scale."))
 	assert_eq(o.waypoint_target(), post.scale_depot.global_position)
 	assert_eq(o.guide_target(), post.scale_depot.global_position)
 	post.busy = true

@@ -540,7 +540,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
@@ -1299,7 +1299,7 @@ static func _short(v: Variant) -> String:
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
-	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed, 20.0)
+	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed or (_w.get("wren") as Wren).queued() > 0, 20.0)
 	if _ob.revealed:
 		print("%s note: the card came before a brief could be interrupted" % TAG)
 		return

@@ -48,6 +48,10 @@ void fragment() {
 	vec2 footprint = fwidth(site);
 	float close = 1.0 - smoothstep(0.035, 0.12, max(footprint.x, footprint.y));
 	float opacity = COLOR.a;
+	// Years of tyres and dust: old paint is grey and blotched, so a crossing does not glow white on
+	// the dark road. A repaired street gets clean paint back, lightly worn.
+	float dust = paint_wear(site * 0.11 + 3.7) * 0.65 + paint_wear(site * 0.53) * 0.35;
+	vec3 aged = mix(vec3(0.50, 0.475, 0.43), vec3(0.27, 0.25, 0.225), dust);
 	if (close > 0.0 && v_repair < 1.0) {
 		// A stripe is about five times as long as it is wide. Thin the
 		// outer few centimetres and leave scattered gaps in the pigment.
@@ -57,7 +61,7 @@ void fragment() {
 		float chips = smoothstep(0.67, 0.91, wear);
 		opacity *= 1.0 - close * max(0.84 * rim, 0.72 * chips);
 	}
-	ALBEDO = pigment * COLOR.rgb;
+	ALBEDO = pigment * COLOR.rgb * mix(aged, vec3(0.80 - 0.20 * dust), v_repair);
 	ROUGHNESS = mix(0.85, 0.59, v_repair);
-	ALPHA = mix(opacity, 0.93, v_repair);
+	ALPHA = mix(opacity * mix(0.95, 0.68, dust), 0.93, v_repair);
 }
