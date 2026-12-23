@@ -28504,7 +28504,7 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
+msgid "Clean 10% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
