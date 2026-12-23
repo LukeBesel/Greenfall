@@ -2362,8 +2362,8 @@ msgid "Thank you, {name}. We are home."
 msgstr "[Ţĥàñķ ýôû, {name}. Ŵé àŕé ĥômé. ~~~~~~~~]"
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
-msgstr "[Ţĥé Çŕàðļé îš ĥômé. Ţĥé Šééð Àŕķ îš ôþéñ: évéŕý bļôôm ôñ Véŕðàñçé çôûñţš ţôŵàŕð ţĥé ñéxţ ŵàvé. Þŕôĝŕéšš šĥôŵš ôñ ţĥé ĥôļôĝŕàm ({open_globe}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the map ({open_globe})."
+msgstr "[Ţĥé Çŕàðļé îš ĥômé. Ţĥé Šééð Àŕķ îš ôþéñ: évéŕý bļôôm ôñ Véŕðàñçé çôûñţš ţôŵàŕð ţĥé ñéxţ ŵàvé. Þŕôĝŕéšš šĥôŵš ôñ ţĥé màþ ({open_globe}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: story/chapters.gd:129
 msgid "Chapter %d · %s"
@@ -2470,8 +2470,8 @@ msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see wh
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Çĥéçķ ţĥé šôļàŕ màþ ({open_globe}) ţô šéé ŵĥîçĥ ŵôŕļðš šţîļļ ñééð ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: story/cradle_answers.gd:154
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Ŕéšţôŕé ţĥé ŵĥôļé šýšţém: ţĥé šôļàŕ màþ îš ôñ ţĥé ĥôļôĝŕàm ({open_globe}). Bûîļð ţĥé Mķ V Ôŕbîţàļ ðŕîvé ţô ŕéàçĥ Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the map screen ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Ŕéšţôŕé ţĥé ŵĥôļé šýšţém: ţĥé šôļàŕ màþ îš ôñ ţĥé màþ šçŕééñ ({open_globe}). Bûîļð ţĥé Mķ V Ôŕbîţàļ ðŕîvé ţô ŕéàçĥ Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -11191,20 +11191,20 @@ msgid "Green Shoots"
 msgstr "[Ĝŕééñ Šĥôôţš ~]"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "[Ŕéçļàîm 0.25% oƒ ţĥé þļàñéţ, àš ţĥé ĥôļôĝŕàm çôûñţš îţ. ~~~~~~~~~~~~~~~~]"
+msgid "Clean 0.25% of the whole planet."
+msgstr "[Çļéàñ 0.25% oƒ ţĥé ŵĥôļé þļàñéţ. ~~~~~~~~]"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "[Ŵîðé Bļôôm ~]"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "[Šîx bàšéš îñ bļôôm, ôŕ 3% oƒ ţĥé þļàñéţ çļéàñ. ~~~~~~~~~~~~~]"
+msgid "Six bases in bloom, or 3% of the whole planet clean."
+msgstr "[Šîx bàšéš îñ bļôôm, ôŕ 3% oƒ ţĥé ŵĥôļé þļàñéţ çļéàñ. ~~~~~~~~~~~~~~~]"
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "[Ţŵéļvé bàšéš îñ bļôôm, ôŕ 5% oƒ ţĥé þļàñéţ çļéàñ. ~~~~~~~~~~~~~~]"
+msgid "Clean 5% of the whole planet."
+msgstr "[Çļéàñ 5% oƒ ţĥé ŵĥôļé þļàñéţ. ~~~~~~~]"
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"

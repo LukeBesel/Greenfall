@@ -2360,7 +2360,7 @@ msgid "Thank you, {name}. We are home."
 msgstr ""
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the map ({open_globe})."
 msgstr ""
 
 #: story/chapters.gd:129
@@ -2468,7 +2468,7 @@ msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see wh
 msgstr ""
 
 #: story/cradle_answers.gd:154
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the map screen ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr ""
 
 #: story/egg_props.gd:187
@@ -11151,7 +11151,7 @@ msgid "Green Shoots"
 msgstr ""
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+msgid "Clean 0.25% of the whole planet."
 msgstr ""
 
 #: data/bloom.json:milestones[wide_bloom].name
@@ -11159,11 +11159,11 @@ msgid "Wide Bloom"
 msgstr ""
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
+msgid "Six bases in bloom, or 3% of the whole planet clean."
 msgstr ""
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
+msgid "Clean 5% of the whole planet."
 msgstr ""
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name

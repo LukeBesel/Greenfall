@@ -2356,8 +2356,8 @@ msgid "Thank you, {name}. We are home."
 msgstr "ありがとう、{name}。ここがわたしたちの家だよ。"
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
-msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_globe}）で見られる。"
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the map ({open_globe})."
+msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はマップ（{open_globe}）で見られる。"
 
 #: story/chapters.gd:129
 msgid "Chapter %d · %s"
@@ -2464,8 +2464,8 @@ msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see wh
 msgstr "Cradle号は軌道上で待機中。星系マップ（{open_globe}）で、まだ助けが必要な星を確認しよう。"
 
 #: story/cradle_answers.gd:154
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the map screen ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはマップ画面（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -11165,20 +11165,20 @@ msgid "Green Shoots"
 msgstr "緑の芽ばえ"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "ホログラムの集計で星の0.25%を取り戻す。"
+msgid "Clean 0.25% of the whole planet."
+msgstr "星全体の0.25%をきれいにする。"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "広がる花"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "6つの基地を花でいっぱいにするか、星の3%をきれいにする。"
+msgid "Six bases in bloom, or 3% of the whole planet clean."
+msgstr "6つの基地を花でいっぱいにするか、星全体の3%をきれいにする。"
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "12の基地を花でいっぱいにするか、星の5%をきれいにする。"
+msgid "Clean 5% of the whole planet."
+msgstr "星全体の5%をきれいにする。"
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -25222,6 +25222,21 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+#~ msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_globe}）で見られる。"
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
+
+#~ msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+#~ msgstr "ホログラムの集計で星の0.25%を取り戻す。"
+
+#~ msgid "Six bases in bloom, or 3% of the planet clean."
+#~ msgstr "6つの基地を花でいっぱいにするか、星の3%をきれいにする。"
+
+#~ msgid "Twelve bases in bloom, or 5% of the planet clean."
+#~ msgstr "12の基地を花でいっぱいにするか、星の5%をきれいにする。"
 
 #~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 #~ msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"

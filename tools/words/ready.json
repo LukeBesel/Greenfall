@@ -8574,5 +8574,45 @@
   "ja": "%sが泥にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。",
   "pt_BR": "%s ficou preso na lama! Aperte {open_juno}, escolha Robôs e vá até Ajuda.",
   "zh_CN": "%s陷进泥里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
+ },
+ "Clean 0.25% of the whole planet.": {
+  "de": "Säubere 0,25 % des ganzen Planeten.",
+  "es": "Limpia el 0,25% de todo el planeta.",
+  "fr": "Nettoie 0,25 % de toute la planète.",
+  "ja": "星全体の0.25%をきれいにする。",
+  "pt_BR": "Limpe 0,25% do planeta inteiro.",
+  "zh_CN": "清理整个星球的 0.25%。"
+ },
+ "Six bases in bloom, or 3% of the whole planet clean.": {
+  "de": "Sechs Basen in Blüte oder 3 % des ganzen Planeten sauber.",
+  "es": "Seis bases en flor, o el 3% de todo el planeta limpio.",
+  "fr": "Six bases en fleurs, ou 3 % de toute la planète propre.",
+  "ja": "6つの基地を花でいっぱいにするか、星全体の3%をきれいにする。",
+  "pt_BR": "Seis bases em flor, ou 3% do planeta inteiro limpo.",
+  "zh_CN": "六座基地繁花盛开，或整个星球的 3% 变干净。"
+ },
+ "Clean 5% of the whole planet.": {
+  "de": "Säubere 5 % des ganzen Planeten.",
+  "es": "Limpia el 5% de todo el planeta.",
+  "fr": "Nettoie 5 % de toute la planète.",
+  "ja": "星全体の5%をきれいにする。",
+  "pt_BR": "Limpe 5% do planeta inteiro.",
+  "zh_CN": "清理整个星球的 5%。"
+ },
+ "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the map ({open_globe}).": {
+  "de": "Die Cradle ist zu Hause. Die Saatarche ist offen: Jede Blüte auf Verdance zählt für die nächste Welle. Den Fortschritt zeigt die Karte ({open_globe}).",
+  "es": "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el mapa ({open_globe}).",
+  "fr": "Le Cradle est rentré. L'Arche à graines est ouverte : chaque fleur de Verdance compte pour la prochaine vague. Progression sur la carte ({open_globe}).",
+  "ja": "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はマップ（{open_globe}）で見られる。",
+  "pt_BR": "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. O progresso aparece no mapa ({open_globe}).",
+  "zh_CN": "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在地图上（{open_globe}）。"
+ },
+ "The Cradle is holding orbit. Restore the whole system: the solar map is on the map screen ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.": {
+  "de": "Die Cradle hält ihre Umlaufbahn. Stelle das ganze System wieder her: Die Sonnensystemkarte findest du auf der Karte ({open_globe}). Baue den Mk-V-Orbitalantrieb, um Ochre und Tidewell zu erreichen.",
+  "es": "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en la pantalla del mapa ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell.",
+  "fr": "Le Cradle reste en orbite. Restaure tout le système : la carte du système solaire est sur l'écran de la carte ({open_globe}). Construis la propulsion Mk V Orbitale pour atteindre Ochre et Tidewell.",
+  "ja": "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはマップ画面（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。",
+  "pt_BR": "A Cradle está mantendo a órbita. Restaure o sistema inteiro: o mapa do sistema solar fica na tela do mapa ({open_globe}). Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell.",
+  "zh_CN": "Cradle号正在轨道上等待。恢复整个星系：太阳系地图在地图界面（{open_globe}）里。建造 Mk V 轨道推进器，就能前往 Ochre 和 Tidewell。"
  }
 }

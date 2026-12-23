@@ -2365,8 +2365,8 @@ msgid "Thank you, {name}. We are home."
 msgstr "Gracias, {name}. Estamos en casa."
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
-msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el holograma ({open_globe})."
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the map ({open_globe})."
+msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el mapa ({open_globe})."
 
 #: story/chapters.gd:129
 msgid "Chapter %d · %s"
@@ -2473,8 +2473,8 @@ msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see wh
 msgstr "El Cradle mantiene la órbita. Consulta el mapa del sistema solar ({open_globe}) para ver qué mundos aún te necesitan."
 
 #: story/cradle_answers.gd:154
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en el holograma ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the map screen ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en la pantalla del mapa ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -11194,20 +11194,20 @@ msgid "Green Shoots"
 msgstr "Brotes verdes"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "Recupera el 0,25% del planeta, según el holograma."
+msgid "Clean 0.25% of the whole planet."
+msgstr "Limpia el 0,25% de todo el planeta."
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "Gran floración"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "Seis bases en flor, o el 3% del planeta limpio."
+msgid "Six bases in bloom, or 3% of the whole planet clean."
+msgstr "Seis bases en flor, o el 3% de todo el planeta limpio."
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "Doce bases en flor, o el 5% del planeta limpio."
+msgid "Clean 5% of the whole planet."
+msgstr "Limpia el 5% de todo el planeta."
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -25251,6 +25251,21 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+#~ msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el holograma ({open_globe})."
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "El Cradle mantiene la órbita. Restaura todo el sistema: el mapa del sistema solar está en el holograma ({open_globe}). Construye el motor Mk V Orbital para llegar a Ochre y Tidewell."
+
+#~ msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+#~ msgstr "Recupera el 0,25% del planeta, según el holograma."
+
+#~ msgid "Six bases in bloom, or 3% of the planet clean."
+#~ msgstr "Seis bases en flor, o el 3% del planeta limpio."
+
+#~ msgid "Twelve bases in bloom, or 5% of the planet clean."
+#~ msgstr "Doce bases en flor, o el 5% del planeta limpio."
 
 #~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 #~ msgstr "¡%s se atascó en la arena! Abre el mapa de Juno y ve a Ayuda."

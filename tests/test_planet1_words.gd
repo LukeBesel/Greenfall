@@ -60,3 +60,17 @@ func test_sled_pets_telescope_and_juno_are_translated() -> void:
 func test_the_robots_page_is_not_called_a_second_map() -> void:
 	for key: String in _known:
 		assert_false("my map" in key or "Juno’s map" in key or "Juno's map" in key, key)
+
+
+func test_planet_shares_in_the_bloom_texts() -> void:
+	var bases: int = (Economy.read_json("res://data/planets.json")["verdance"]["hubs"] as Array).size()
+	for ms: Dictionary in Bloom.milestones():
+		assert_false("hologram" in str(ms["desc"]), str(ms["id"]))
+		for cond: Dictionary in ms["any"]:
+			if str(cond["type"]) == "planet_pct" and not bool(ms.get("finale", false)):
+				# The HUD's share counts the ground round the bases, this one counts all land.
+				assert_string_contains(str(ms["desc"]), "%s%% of the whole planet" % String.num(float(cond["target"])).trim_suffix(".0"))
+			elif str(cond["type"]) == "thriving_districts" and float(cond["target"]) > bases:
+				assert_false("bases" in str(ms["desc"]), "%s: there are only %d bases" % [ms["id"], bases])
+	for key: String in _known:
+		assert_false("hologram ({open_globe})" in key, key)
