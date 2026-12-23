@@ -117,10 +117,33 @@ func _run() -> void:
 	var hl := so.w.get("hex_levels") as HexLevels
 	say("at the end: %d robots, %d hexes tracked, %d of them sampled, %d plant slots, %d hexes still growing" % [so.crews.crew.units.size(), hl.levels.size(),
 		hl.levels.size() - hl._rest.size(), g.slot_species.size(), g._growing_spans(true).size() / 2])
+	_parts(g, hl)
 	if DevHooks.has("ls-digest"):
 		_digest()
 	await _saves()
 	tree.quit()
+
+
+## What the steps that look at the whole planet or the whole crew take, one by one: the shortest of five.
+func _parts(g: Garden, hl: HexLevels) -> void:
+	var keepers := so.sites.get_node_or_null("BaseKeepers")
+	var sounds := so.w.find_child("CrewSounds", true, false)
+	var steps := {"hex levels, one sample": hl._sample_all, "garden, half a second of growth": func() -> void:
+			g._tick = 0.5
+			g._process(0.0),
+		"garden, one sowing pass": func() -> void: g._sow_batch(hl.levels.keys(), 0.0),
+		"base keepers": func() -> void: if keepers: keepers._process(2.0),
+		"towns' growth": func() -> void: so.sites.sm.grow(0.0),
+		"crew sounds": func() -> void: if sounds: sounds.poll(),
+		"bales": func() -> void: so.crews.crew.bale_view.sync(),
+		"crew, one frame": func() -> void: so.crews.crew.tick(0.0)}
+	for k: String in steps:
+		var best := INF
+		for i: int in 5:
+			var t := Time.get_ticks_usec()
+			(steps[k] as Callable).call()
+			best = minf(best, (Time.get_ticks_usec() - t) / 1000.0)
+		say("  %s: %.1f ms" % [k, best])
 
 
 func _digest() -> void:

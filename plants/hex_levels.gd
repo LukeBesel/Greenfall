@@ -207,6 +207,7 @@ func _sample_all() -> void:
 		_live_of = levels.size()
 		_live = levels.keys() if _rest.is_empty() else levels.keys().filter(func(id: int) -> bool: return not _rest.has(id))
 	_samples += 1
+	var went := false  # some go to rest
 	for id: int in _live:
 		var m: Vector3i
 		if settled and not g.touched.has(id) and _counts.has(id):
@@ -226,13 +227,15 @@ func _sample_all() -> void:
 		# promotion check can stop once a block reaches its final level.
 		if settled and _finished(id, m, g):
 			_rest[id] = _samples
-			_live_of = -1
+			went = true
 			continue
 		if int(levels[id]) >= MAX_LEVEL:
 			continue
 		var target: int = _target_level(id, m)
 		if target > int(levels[id]):
 			_level_up(id, int(levels[id]), target)
+	if went and _live_of >= 0:
+		_live = _live.filter(func(id: int) -> bool: return not _rest.has(id))
 
 
 ## Garden stipend: Sustained and Thriving hexes pay a small steady trickle of cubes (bonus key

@@ -304,6 +304,16 @@ func soil_count(hid: int) -> int:
 	if stable and _soil_counts.has(hid):
 		return int(_soil_counts[hid])
 	var prior: Variant = _soil_towns
+	var open: bool = false  # no town stands anywhere: all of it is soil until one does
+	if stable:
+		if _soil_towns == null:
+			_soil_towns = _towns()
+		open = (_soil_towns as Array).is_empty()
+		if not open:
+			_open_soil.clear()
+		elif _open_soil.has(hid):
+			_soil_towns = prior
+			return int(_open_soil[hid])
 	var n: int = 0
 	for sl: int in hex_slots.get(hid, PackedInt32Array()):
 		if slot_species[sl] >= 0:
@@ -318,6 +328,8 @@ func soil_count(hid: int) -> int:
 	_soil_towns = prior
 	if stable:
 		_soil_counts[hid] = n
+	elif open:
+		_open_soil[hid] = n
 	return n
 
 
@@ -444,6 +456,7 @@ func plant(slot: int) -> bool:
 	GameState.spend("seeds", BigNum.from_float(1.0))
 	slot_species[slot] = _pick_species(slot)
 	_soil_counts.erase(slot_hex[slot])
+	_open_soil.erase(slot_hex[slot])
 	slot_stage[slot] = 0
 	slot_progress[slot] = 0.0
 	slot_water[slot] = 0.0
@@ -947,6 +960,9 @@ const LOT_KERB_M: float = 0.8
 const PLATE_TOP: float = 0.12
 var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known)
 var _soil_towns: Variant = null
+## The same while no town is loaded (Lumi far from every base), forgotten as soon as one is. Each hex
+## that greens was counted slot by slot every second: 140 ms with 3,000 of them.
+var _open_soil: Dictionary = {}
 var _soil_counts: Dictionary = {}  # surveyed globe hex -> occupied and available slots
 
 
