@@ -53,6 +53,7 @@ var _crate: Node3D
 var _table: Node3D
 var _hand: Node3D                      # stands by Lumi while he can push: what E is registered on
 var _aim: Dictionary = {}
+var _hoist: Tween
 var _busy: bool = false                # a course is on its way to the hall, or the last scene plays
 var _since: float = 0.0                # seconds without a push that helps
 var _known: Dictionary = {}            # str(at) -> the shortest way from there
@@ -631,8 +632,22 @@ func _hint() -> void:
 func _glow(which: int) -> void:
 	for i: int in _blocks.size():
 		var g: Node3D = (_blocks[i]["node"] as Node3D).get_node_or_null("Glow")
-		if g != null and g.visible != (i == which):
-			g.visible = i == which
+		if g == null or g.visible == (i == which):
+			continue
+		g.visible = i == which
+		if i != which:
+			g.get_node("Lamp").queue_free()
+			continue
+		var lamp := OmniLight3D.new()  # the glow at its foot is hidden from where the block stands in the way
+		lamp.name = "Lamp"
+		lamp.light_color = Color(0.6, 0.9, 1.0)
+		lamp.omni_range = 4.2
+		lamp.light_energy = 0.0
+		lamp.position.y = 2.1
+		g.add_child(lamp)
+		var tw: Tween = lamp.create_tween().set_loops()
+		tw.tween_property(lamp, "light_energy", 1.8, 1.6).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(lamp, "light_energy", 0.7, 1.6).set_trans(Tween.TRANS_SINE)
 
 
 # --- The hall ------------------------------------------------------------------------------------------
@@ -744,7 +759,8 @@ func _finish() -> void:
 	_ice.add_child(course)
 	course.position = Vector3(HALL.x, 7.0, HALL.y)
 	course.visible = false
-	var tw: Tween = _ice.create_tween()  # not the course's own: it goes before the end
+	_hoist = _ice.create_tween()
+	var tw: Tween = _hoist  # not the course's own: it goes before the end
 	tw.tween_interval(0.7)
 	var up: Array[Node3D] = []
 	for bl: Dictionary in _blocks:
@@ -759,7 +775,7 @@ func _finish() -> void:
 			var t: float = smoothstep(0.0, 1.0, clampf(k * 1.5 - 0.5 * i / up.size(), 0.0, 1.0))
 			up[i].position = (from[i] as Vector3).lerp(over, smoothstep(0.25, 1.0, t))
 			up[i].position.y = lerpf(0.0, over.y, smoothstep(0.0, 0.6, t))
-			up[i].scale = Vector3.ONE * lerpf(1.0, 0.35, smoothstep(0.7, 1.0, t)), 0.0, 1.0, 2.6)
+			up[i].scale = Vector3.ONE * lerpf(1.0, 0.55, smoothstep(0.7, 1.0, t)), 0.0, 1.0, 2.6)
 	tw.tween_callback(func() -> void:
 		for b: Node3D in up:
 			b.visible = false
@@ -858,13 +874,15 @@ func _feast() -> void:
 				break
 		await film.hold(2.5)
 	count("rime_hall_feast", 1)
-	await film.end()
-	if sky != null:  # the hour goes on where it stood
+	film.fade_to(1.0, 0.6)
+	await get_tree().create_timer(0.7).timeout  # also after a skip: the hour changes back in the dark
+	if sky != null:
 		sky.time_of_day = was[1]
 		sky.spin = was[2]
 		sky.frozen = was[0]
 	for m: ShaderMaterial in curtains:
 		(m.get_meta("node") as Node).queue_free()
+	await film.end()
 	_busy = false
 	_guest_book()
 
@@ -1013,6 +1031,8 @@ func _stage_at(n: int, pushes: int = 0, lamps: String = "00000") -> void:
 	for k: int in boards.size():
 		GameState.stats[key_of(k)] = (boards[k]["marks"] as Array).size() if k < n else 0
 	state["lamps"] = lamps
+	if _hoist != null:
+		_hoist.kill()
 	_busy = false
 	_start(n)
 	if n < boards.size():
@@ -1030,7 +1050,7 @@ func stage_shots() -> Array:
 	out.append({"name": "play_view", "ice": ICE_ID, "set": _stage_at.bind(6, 3), "lumi": Vector2(1.0, 12.0), "eye": Vector3(4.0, 5.2, 21.0), "look": Vector3(-0.5, 0.6, 4.0)})
 	out.append({"name": "glow", "ice": ICE_ID, "set": func() -> void:
 		_stage_at(4)
-		_glow(0), "lumi": Vector2(3, 18), "eye": Vector3(5.0, 7.0, 22.0), "look": Vector3(0, 0.0, 9.0)})
+		_glow(2), "lumi": Vector2(3, 18), "eye": Vector3(5.0, 7.0, 22.0), "look": Vector3(0, 0.0, 9.0), "wait": 1.6})
 	out.append({"name": "hoist", "ice": ICE_ID, "set": func() -> void:
 		_stage_at(2, (boards[2]["way"] as Array).size()), "lumi": Vector2(3, 18), "eye": Vector3(9.0, 6.0, 20.0), "look": Vector3(0, 3.0, -8.0), "wait": 2.6})
 	out.append({"name": "overview", "ice": ICE_ID, "set": _stage_at.bind(7), "eye": Vector3(24, 17, 34), "look": Vector3(0, 0.5, -1.0)})
