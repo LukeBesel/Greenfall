@@ -249,11 +249,12 @@ func _process(delta: float) -> void:
 	if not _first and (not found.is_empty() or GameState.flags.get("codex_lesson_pending", false)):
 		var lesson := _codex_lesson(found)
 		if lesson != "":
+			JunoHub.ask("codex")
 			EventBus.toast.emit(lesson, "story")
 	if _first:
 		_first = false
 		if got.size() > 3:
-			EventBus.toast.emit(tr("%d achievements unlocked. See them in the Codex ({open_codex}).") % got.size(), "story")
+			EventBus.toast.emit(tr("%d achievements unlocked. See them in the Codex ({open_juno}).") % got.size(), "story")
 			Audio.play("chime", 1.0, -4.0)
 			got.clear()
 		if found.size() > 3:

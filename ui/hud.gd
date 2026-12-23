@@ -4,13 +4,12 @@ extends CanvasLayer
 ##   top-left      main currency (Cubes) with a count-up and rate; other currencies as brief chips
 ##                 (ui/currency_cluster.gd)
 ##   top-right     district line (fades when unchanged) and the compact goal tracker with the
-##                 restart checklist (ui/goals_panel.gd; G / L3 expands)
+##                 restart checklist (ui/goals_panel.gd; Juno's Goals page expands it)
 ##   bottom-centre hotbar with the Lumi Level bar above and the hopper gauge below (ui/hotbar.gd);
 ##                 above it the interact prompt and a contextual readout (hex %, part signal,
 ##                 carried bales) that only shows while relevant
 ##   bottom-left   one notification stack for toasts, achievements and story lines (ui/notify_stack.gd)
-##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes, Full mode, or
-##                 while Tab is held away from the workbench [onboard]
+##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes or Full mode [onboard]
 ## Settings.hud_mode: FULL (no auto-fade), MINIMAL (default: extras fade after a few seconds without
 ## change), HIDDEN (only prompts and notifications).
 ## [hudpro] Every corner keeps HudReadable.SAFE from the screen edge and, on screens wider than
@@ -199,6 +198,11 @@ func _build_top_left() -> void:
 	_top_left = _margin(Control.PRESET_TOP_LEFT)
 	_currency = CurrencyCluster.new()
 	_top_left.add_child(_currency)
+
+
+## The goal card moves down by `px`, under Juno's tabs.
+func lower_goals(px: float) -> void:
+	_top_right.add_theme_constant_override("margin_top", maxi(HudReadable.SAFE, int(px)))
 
 
 func _build_top_right() -> void:
@@ -390,6 +394,8 @@ func guide_panels() -> Array[Rect2]:
 	if not is_node_ready():
 		return []
 	var panels: Array[Rect2] = [top_left_rect(), corner_rect()]
+	if JunoHub.inset > 0.0:  # Juno's tabs have the top: the heading tape rests
+		panels.append(Rect2(0.0, 0.0, _root.size.x, JunoHub.inset))
 	var controls: Array[Control] = [hotbar, _hints, _context, now_playing]
 	# During radio the timed press draws its key and check without label text.
 	if _prompt.text != "" or _prompt.press_painter.is_valid():
@@ -415,11 +421,6 @@ func guide_panels() -> Array[Rect2]:
 		if home.has_area():
 			panels.append(home)
 	return panels
-
-
-## [onboard] Tab away from the workbench: the full key list for a few seconds (scenes/slice.gd).
-func peek_hints() -> void:
-	_hints.peek(3.0)
 
 
 func _apply_mode() -> void:
@@ -448,7 +449,7 @@ func show_toast(text: String, kind: String = "info") -> void:
 		_notify.push(text, kind)
 
 
-## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_codex})",
+## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_juno})",
 ## read "([K])". Drops the parentheses, in every language.
 static func _bare_keys(text: String) -> String:
 	return RegEx.create_from_string("[(（](\\{[a-z0-9_]+\\})[)）]").sub(text, "$1", true)

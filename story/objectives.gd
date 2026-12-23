@@ -310,6 +310,13 @@ func _play_brief(heard := 0) -> void:
 	get_tree().create_timer(30.0).timeout.connect(_reveal)
 
 
+## The player asks for the goals (Juno's Goals page) while WREN is still explaining: the card comes now.
+func show_now() -> void:
+	var tut := world.get("tutorial") as Tutorial if world else null
+	if tut == null or tut.done():
+		_reveal()
+
+
 func _reveal() -> void:
 	if revealed:
 		return

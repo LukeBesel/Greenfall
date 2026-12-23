@@ -58,7 +58,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var reach: TargetReach = TargetReach.for_world(WalkHome.w, true)
 	_check(reach != null and reach.escapes(spot.normalized()), "the CD stands on ground Lumi can reach")
 	await _no_song("before the CD")
-	await WalkHome._tap(TunesPicker.ACTION)
+	await WalkHome._tap(JunoHub.ask("music"))
 	_check(not _picker().is_open, "before the CD the radio key opens nothing")
 	await _landing_radio()
 
@@ -133,7 +133,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await _shot("cd_card")
 	_check(Tunes.now_playing() == song, "Sunbaked is the playing song at once (playing: '%s')" % Tunes.now_playing())
 	_check(Tunes.is_found(song) and song in Tunes.found(), "Sunbaked is in the collection")
-	var key: String = Settings.glyph(TunesPicker.ACTION)
+	var key: String = Settings.glyph(JunoHub.ACTION)
 	var cdf: Node = WalkHome.w.find_child("CdFinds", true, false)
 	var said: String = str(cdf.get("first_card_text"))
 	var card: Node = cdf.get_node_or_null("FirstCdCard")
@@ -313,7 +313,7 @@ static func _drive_to(to: Vector3, secs: float) -> void:
 ## The radio key, then a click on a row: "" (Random songs), Tunes.OFF (Stop) or a song id.
 static func _radio_pick(id: String) -> void:
 	var pk: TunesPicker = _picker()
-	await WalkHome._tap(TunesPicker.ACTION)
+	await WalkHome._tap(JunoHub.ask("music"))
 	await WalkHome._pframes(4)
 	_check(pk != null and pk.is_open, "the radio key opens the radio")
 	if pk == null or not pk.is_open:

@@ -275,8 +275,7 @@ static func opening_flight(id: String, destination: String, flags: Dictionary) -
 
 # The new world processes hotkeys before the loading curtain releases
 # mouse input. Keep its overlays shut until both input paths are usable.
-const COVERED_ACTIONS := [&"pause", &"open_command", &"open_globe", &"open_codex",
-	&"open_upgrades", &"toggle_goals", &"photo_mode", &"lens_view"]
+const COVERED_ACTIONS := [&"pause", &"open_juno", &"open_globe", &"lens_view"]
 
 
 func blocks_shortcut(event: InputEvent) -> bool:
