@@ -2188,7 +2188,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			return false  # no flight to where he is already: the card's step walks there
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
-	if job == null or p._cubing > 0.0:
+	if job == null or (p._cubing > 0.0 and p.can_process()):  # (in a seat the ram waits)
 		return job != null
 	_job_trip = true
 	var stop: int = PlanetSteps.trail_site(world, d)
@@ -2214,6 +2214,9 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
 			job.call("skip_hex", d)
+	if job.has_method("trail_play") and bool(job.call("trail_play", d, _dt)):  # at the controls of one of Anvil's machines
+		_set_task("trail")
+		return true
 	# A puzzle's next move is not on the player's marker, so a chapter may tell the test player apart:
 	# trail_bot(def) -> {"pos", "near" (m), "press"}, {} for "wait".
 	var hint: Dictionary = job.call("trail_bot", d) if job.has_method("trail_bot") else {"pos": PlanetSteps.trail_target(world, d)["pos"]}

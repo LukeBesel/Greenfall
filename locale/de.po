@@ -833,6 +833,407 @@ msgstr "Gebiet sauber! Markiere ein neues Ziel in der Roboterzentrale oder lass 
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "Der letzte Ofen ist aus. Der Himmel über Anvil klart auf."
 
+#: planet/planets/anvil/nine_words.gd:20
+msgid "slide the shed doors open"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:21
+msgid "put the fuse in"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:22
+msgid "let the brake off"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:23
+msgid "climb into Engine Nine"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:24 planet/planets/anvil/nine_words.gd:80
+msgid "climb down"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:25
+msgid "read the waybill"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:26
+msgid "read the potters' order"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:27
+msgid "read the driver's book"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:28
+msgid "let the last wagons go"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:29
+msgid "hook the chain onto the pipe"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:30
+msgid "sound the horn"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:31
+msgid "load the pots"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:32
+msgid "hold to fill the water wagon"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:33
+msgid "leave the wagon here"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:34
+msgid "leave the coal wagon here"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:41
+msgid "Hold forward to drive."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:42
+msgid "The line is clear. Drive on."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:43
+msgid "Set the points, then back up to the wagon."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:44
+msgid "Back up gently until it couples."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:45
+msgid "Back into the siding, to the white mark."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:46
+msgid "Set the points to the empty siding."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:47
+msgid "Pull forward, past the points."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:48
+msgid "Stop on the white mark."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:49
+msgid "A little too far. Back up to the white mark."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:50
+msgid "Good. Climb down and hook the chain onto the pipe."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:51
+msgid "Back up. The chain pulls the pipe off the rails."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:52
+msgid "The signal is red. Set the points straight on."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:53
+msgid "A coal wagon has rolled out onto the line. Push it along, gently."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:54
+msgid "Set the points to the side track for the coal wagon."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:55
+msgid "Push the coal wagon into the side track."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:56
+msgid "Back out, past the points."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:57
+msgid "Set the points straight on."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:58
+msgid "Bring an empty bay under the loader."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:59
+msgid "Bring the water wagon under the crane."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:60
+msgid "Pull forward, over the points."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:61
+msgid "Turn the table to the garden with the wagon's sign."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:62
+msgid "Set the points to the turntable."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:63
+msgid "Back the last wagon into its garden."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:64
+msgid "That is far enough. The work is behind you."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:70
+msgid "%s  %d m"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:76
+msgid "drive, forward and back"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:77
+msgid "points ahead: left or right"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:78
+msgid "turn the table"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:79
+msgid "choose the coupling"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:86
+msgid "A bit fast. No harm done."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:87
+msgid "The rails are clear."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:88
+msgid "A bell answers from the garden."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:89
+msgid "The water wagon is full."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:90
+msgid "All three bays are full."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:91
+msgid "The coal wagon is out of the way."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:92
+msgid "Engine Nine: every wagon delivered."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:98
+msgid "soil"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:99
+msgid "water"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:100
+msgid "saplings"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:101 data/currencies.json:local.ochre.unit
+msgid "glass"
+msgstr "Glas"
+
+#: planet/planets/anvil/nine_words.gd:102
+msgid "pots"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:107
+msgid "Delivered: %s."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:112
+msgid "Coupled: %s."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:119
+msgid "There it is. Swept floor, oiled wheels. Somebody looked after this engine."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:120
+msgid "It starts at the first try. I have not said that about many things on Anvil."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:121
+msgid "The sidings are a puzzle, Lumi. One of them is empty. I would use it."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:122
+msgid "That's the whole list. Off you go, garden train."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:123
+msgid "A pipe across the rails. There is a chain on the front of the engine."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:124
+msgid "Red again. There is a side track behind it. That will do for a coal wagon."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:125
+msgid "Red. He stopped here every night, for nobody at all. Rules are rules."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:126
+msgid "That coal wagon has gone for a walk. Take it with you to the next side track."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:127
+msgid "Look at that. Every light out there used to be a furnace. Now some of them are windows."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:128
+msgid "A gate, and nobody to open it. He must have had a way of asking."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:129
+msgid "Did you hear that? Somebody hung a bell in that garden, just to answer him."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:130
+msgid "Three hundred pots, all fired and never collected. They were waiting for a train."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:131
+msgid "I would like to see what grows in those."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:132
+msgid "The crane still has water. It has been running all this time, one drip a minute."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:133
+msgid "Full. That is a lot of watering cans."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:134
+msgid "The dust is thinner here. I can almost see your wheels from up here, Lumi."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:135
+msgid "Another bell. There must be one in every garden along this line."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:136
+msgid "A little downhill from here. Heavy trains take their time to stop, so give it some."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:137
+msgid "Five tracks, five gardens. He built himself a railway station for vegetables."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:138
+msgid "One home. The bed was already dug. It was only waiting for the soil."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:139
+msgid "That was the last one. It is very quiet down there now. Nice quiet."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:146
+msgid "Look up, Lumi. The terraces."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:147
+msgid "They must have waited for the train to come in. Now they are all putting their lights on."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:148
+msgid "One line a night, for years. He never wrote down why. I think he didn't know it was kindness."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:149
+msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:157
+msgid "W A Y B I L L"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:157
+msgid "Night train, Engine Nine"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:158
+msgid ""
+"Behind the engine, in this order:\n"
+"\n"
+"1. Soil\n"
+"2. Water\n"
+"3. Saplings\n"
+"4. Glass\n"
+"\n"
+"At Kiln Street, add: pots.\n"
+"\n"
+"Purpose of journey: none entered.\n"
+"Authorised by: none entered.\n"
+"Weight checked twice."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:159
+msgid "K I L N   S T R E E T   P O T T E R S"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:159
+msgid "Order, three hundred pots"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:160
+msgid ""
+"Three hundred flower pots, plain, with a hole in the bottom.\n"
+"\n"
+"Please press a number into each one, starting at 1.\n"
+"\n"
+"What for: the customer would not say.\n"
+"Paid: in full, in very small coins, all counted.\n"
+"\n"
+"Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:161
+msgid "E N G I N E   N I N E"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:161
+msgid "The driver's book"
+msgstr ""
+
+#: planet/planets/anvil/nine_words.gd:162
+msgid ""
+"Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
+"\n"
+"Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+"\n"
+"Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
+"\n"
+"Night 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n"
+"\n"
+"Night 900. Asked for the number of gardens. Said I was still counting. This is true.\n"
+"\n"
+"Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
+"\n"
+"Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+msgstr ""
+
 #: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Ladung 42"
@@ -14273,10 +14674,6 @@ msgstr "Glas"
 msgid "GLASS"
 msgstr "GLAS"
 
-#: data/currencies.json:local.ochre.unit
-msgid "glass"
-msgstr "Glas"
-
 #: data/currencies.json:local.ochre.desc
 msgid "Glass bricks, melted from slag and sand. The bin makes them when you burn trash and bales. Everything on Ochre is built from glass."
 msgstr "Glasziegel, aus Schlacke und Sand geschmolzen. Du bekommst sie, wenn du in der Tonne Müll und Ballen verbrennst. Auf Ochre wird alles aus Glas gebaut."
@@ -22283,6 +22680,38 @@ msgid "Roundhouse End is the end of the line."
 msgstr "Die Endstation Lokschuppen ist das Ende der Strecke."
 
 #: data/story_arc.json:planets.anvil.juno
+msgid "Doors, fuse, brake. Then climb into the cab."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The board by the points shows the order. Take your time."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Hold forward and let the plough do the work."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Slowly, Lumi. One bay at a time under the loader."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The water crane is halfway. Roll up to it gently."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "A heavy train takes a while to stop. Let go early."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Every wagon has a sign, and so has every garden."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "There's a book on the seat in the cab."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
 msgid "Six Scrap Cutters. Any Bot Bay can build them."
 msgstr "Sechs Scrap Cutter. Jede Bot-Bucht kann sie bauen."
 
@@ -24795,6 +25224,18 @@ msgstr "An dieser Strecke haben Anvils Leute gewohnt. Auch die Ziegel kamen von 
 msgid "The ore line is open from end to end."
 msgstr "Die Erzbahn ist von Anfang bis Ende frei."
 
+#: data/planets/anvil/chapters.json:chapters[engine_nine].title
+msgid "Engine Nine"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[engine_nine].line
+msgid "Eight engines in the book, and tracks from a ninth."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[engine_nine].done
+msgid "The garden train has made its last delivery."
+msgstr ""
+
 #: data/planets/anvil/chapters.json:chapters[gardens].title
 msgid "Unauthorised gardens"
 msgstr "Unerlaubte Gärten"
@@ -25066,6 +25507,114 @@ msgstr "Anvil ist viermal so groß wie Verdance. Bau Roboter in einer beliebigen
 #: data/planets/anvil/route.json:objectives[anvil_crew14].lines
 msgid "The crews are spread thin, Lumi. We need more hands."
 msgstr "Unsere Teams sind dünn gesät, Lumi. Wir brauchen mehr Hände."
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_wake].text
+msgid "Wake the ninth engine"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_wake].desc
+msgid "It stands in the shed past Roundhouse End. Follow the marker."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_wake].lines
+msgid "The rail office lists eight engines. Those fresh wheel tracks belong to a ninth."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_shunt].text
+msgid "Make up the garden train"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_shunt].desc
+msgid "Couple the wagons in the order on the board by the points."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_shunt].lines
+msgid "Soil, water, saplings, glass. That is not a coal train, Lumi."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run1].text
+msgid "Drive the train to Kiln Street"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run1].short
+msgid "Drive to Kiln Street"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run1].desc
+msgid "Hold forward to drive. The plough pushes the trash aside."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run1].lines
+msgid "His timetable says Kiln Street, just after midnight. Every night."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_pots].text
+msgid "Load the potters' pots"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_pots].desc
+msgid "Stop with an empty bay of the flat wagon under the loader."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_pots].lines
+msgid "Somebody ordered three hundred pots there and never said what for."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_water].text
+msgid "Fill the water wagon"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_water].desc
+msgid "Stop with the water wagon under the crane, halfway to the quarry."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_water].lines
+msgid "Dry gardens are no use to anyone. There is a water crane on the way."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run2].text
+msgid "Drive on to Slagback Quarry"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run2].short
+msgid "Drive to Slagback Quarry"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run2].desc
+msgid "A heavy train rolls on for a while. Let go early."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_run2].lines
+msgid "The quarry next. That is where you found the first numbered pots."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_deliver].text
+msgid "Bring each wagon to its garden"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_deliver].short
+msgid "Wagons to the gardens"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_deliver].desc
+msgid "Turn the turntable to the garden with the wagon's sign."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_deliver].lines
+msgid "Five wagons and five gardens. Someone planned this very carefully."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_book].text
+msgid "Read the driver's book"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_book].desc
+msgid "It lies in the cab of Engine Nine."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_nine_book].lines
+msgid "He must have kept a book. He counts everything else."
+msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].text
 msgid "Run 6 Scrap Cutters"
