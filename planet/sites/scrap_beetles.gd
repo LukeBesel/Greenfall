@@ -19,6 +19,8 @@ const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
 const STUCK_S := 2.0
 const RIDE_M := 0.57
+## Its body near and far: the same named parts on the same pivots. docs/ART_LOG.md, slot 38.
+const RIGS: Array[String] = ["res://assets/critters/beetle/beetle.glb", "res://assets/critters/beetle/beetle_far.glb"]
 
 enum Mood { REST, NOTICE, HUNT, BACK, HOME }
 
@@ -46,6 +48,8 @@ var _pace := 0.0       # how fast it walks right now (m/s)
 var _size := 0.0       # it unfolds when it turns up and folds away when it leaves
 var _leaving := false
 var _beetle: Node3D
+var _rig: Node3D       # what is seen, under _beetle: only this moves to keep the shoes on the ground
+var _under: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # ground under each shoe, over the plane it stands on
 var _legs: Array[Node3D] = []
 var _feelers: Array[Node3D] = []
 var _eyes: Array[StandardMaterial3D] = []
@@ -98,6 +102,9 @@ static func in_reach(offset: Vector3, forward: Vector3) -> bool:
 
 func _ready() -> void:
 	_wait = num("first_wait_s")
+	# Read in the background, so the first beetle does not stop the game. The far body wears the same
+	# pictures and is quick after it (both at once would wait on each other's).
+	ResourceLoader.load_threaded_request(RIGS[0])
 	_restore_spills()
 
 
@@ -315,6 +322,10 @@ func _stand_at(at: Vector3) -> void:
 	var tilt := globe.terrain.ground_normal(up)
 	_face = _face.slide(tilt).normalized() if _face.slide(tilt).length() > 0.01 else SphereGrid.frame(up).z
 	global_transform = Transform3D(Basis(tilt.cross(_face), tilt, _face), pt)
+	for i: int in _legs.size():
+		var foot := (_cfg()["shoes"] as Array)[i][0] as Array
+		var spot := global_transform * (_legs[i].position + Vector3(foot[0], 0.0, foot[2])).slide(Vector3.UP)
+		_under[i] = to_local(globe.terrain.ground(spot.normalized())).y
 
 
 ## Nothing solid (heaps, props, walls, bales, robots) stands in the space a beetle takes up.
@@ -354,9 +365,29 @@ func _pose(delta: float) -> void:
 			_legs[i].rotation = Vector3(0.0, -side * front * 0.5, side * (front * 0.7 + maxf(0.0, sin(_clock * 1.7 + i * 2.1) - 0.9)))
 	for i: int in _feelers.size():
 		_feelers[i].rotation = Vector3(-0.5 * rear + sin(_clock * 2.3 + i * 1.7) * 0.09, 0.0, 0.0)
-	var glow := 2.0 + rear * 3.0 + (1.0 if mood == Mood.HUNT else 0.0)
+	_foot()
+	var glow := 0.3 + rear * 0.6 + (0.15 if mood == Mood.HUNT else 0.0)
 	for mat: StandardMaterial3D in _eyes:
 		mat.emission_energy_multiplier = glow
+
+
+## A bump or a leap tips the body, which would push shoes into the ground: the seen body (not the
+## beetle's place, aim point or free space) rises or sinks until its lowest shoe just stands.
+func _foot() -> void:
+	_rig.position = Vector3.ZERO
+	var low := lowest_shoe()
+	_rig.position = _beetle.basis.inverse() * (Vector3.UP * -low)
+
+
+## Height of the lowest shoe corner over the ground under it, in metres (tests too).
+func lowest_shoe() -> float:
+	var low := INF
+	var seat := _beetle.transform * _rig.transform
+	for i: int in _legs.size():
+		var leg := seat * _legs[i].transform
+		for at: Array in (_cfg()["shoes"] as Array)[i]:
+			low = minf(low, (leg * Vector3(at[0], at[1], at[2])).y - _under[i])
+	return low
 
 
 # --- The toss ---------------------------------------------------------------------------------
@@ -652,30 +683,45 @@ func _restore_spills() -> void:
 func _model() -> void:
 	_beetle = Node3D.new()
 	add_child(_beetle)
-	var graphite := Color("#242538")
-	var shell := Color("#24768b")
-	_part(_beetle, Vector3.ZERO, Vector3(1.55, 0.98, 1.85), graphite)
-	_part(_beetle, Vector3(0, 0, 0.82), Vector3(1.25, 0.83, 0.88), graphite)
-	for side: int in [-1, 1]:
-		_part(_beetle, Vector3(side * 0.42, 0.23, -0.12), Vector3(0.78, 0.83, 1.69), shell).rotation.z = -side * 0.3
-		var eye := _part(_beetle, Vector3(side * 0.29, 0.07, 1.18), Vector3(0.28, 0.17, 0.14), ACCENT, true)
-		_eyes.append((eye.mesh as SphereMesh).material)
-		var root := Vector3(side * 0.2, 0.25, 0.86)
-		var feeler := Node3D.new()
-		feeler.position = root
-		_beetle.add_child(feeler)
-		_feelers.append(feeler)
-		_part(feeler, Vector3(side * 0.38, 0.58, 0.86) - root, Vector3(0.055, 0.79, 0.055), graphite).rotation.z = -side * 0.48
-		_part(feeler, Vector3(side * 0.56, 0.92, 0.86) - root, Vector3.ONE * 0.16, CYAN, true)
-		for z: int in [-1, 0, 1]:
-			var joint := Node3D.new()
-			_beetle.add_child(joint)
-			_legs.append(joint)
-			joint.position = Vector3(0.58 * side, 0, z * 0.52)
-			_part(joint, Vector3(side * 0.25, 0, 0), Vector3(0.65, 0.16, 0.16), graphite)
-			_part(joint, Vector3(side * 0.52, 0, 0), Vector3.ONE * 0.19, ACCENT)
-			_part(joint, Vector3(side * 0.64, -0.29, 0), Vector3(0.12, 0.7, 0.13), graphite).rotation.z = side * 0.41
-			_part(_beetle, Vector3(side * 0.66, 0.46, z * 0.38 - 0.1), Vector3(0.14, 0.13, 0.19), CYAN, true)
+	_rig = Node3D.new()
+	_beetle.add_child(_rig)
+	var parts := {}  # part name -> its pivot, shared by the near and the far mesh
+	var metal: StandardMaterial3D = null
+	var eyes: StandardMaterial3D = null
+	var tips: StandardMaterial3D = null
+	for level: int in RIGS.size():
+		var scene := (ResourceLoader.load_threaded_get(RIGS[level]) if ResourceLoader.load_threaded_get_status(RIGS[level]) == ResourceLoader.THREAD_LOAD_LOADED else load(RIGS[level])) as PackedScene
+		var from := scene.instantiate()
+		for n: Node in from.find_children("*", "MeshInstance3D", true, false):
+			var src: MeshInstance3D = n
+			var part := str(src.name)
+			if not parts.has(part):
+				var pivot := Node3D.new()
+				pivot.name = part
+				pivot.position = Vector3.ZERO if part == "Body" else src.position
+				_rig.add_child(pivot)
+				parts[part] = pivot
+			var seen := MeshInstance3D.new()
+			seen.mesh = src.mesh
+			if level == 0:
+				seen.visibility_range_end = num("far_from_m")
+			else:
+				seen.visibility_range_begin = num("far_from_m")
+			if part.begins_with("Feeler"):
+				seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if metal == null:  # one set for both bodies; the eyes are this beetle's alone, for its warning flash
+				metal = _metal(src.mesh.surface_get_material(0))
+				eyes = _lamp(metal, 0.3)
+				tips = _lamp(metal, 0.4)
+				_eyes.append(eyes)
+			seen.set_surface_override_material(0, metal)
+			if seen.mesh.get_surface_count() > 1:
+				seen.set_surface_override_material(1, eyes if part == "Body" else tips)
+			(parts[part] as Node3D).add_child(seen)
+		from.free()
+	for i: int in 6:
+		_legs.append(parts["Leg%d" % (i + 1)])
+	_feelers.assign([parts["FeelerL"], parts["FeelerR"]])
 	_tip = Label3D.new()
 	_tip.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_tip.fixed_size = true
@@ -702,7 +748,27 @@ func _model() -> void:
 		_part(_tin, Vector3.UP * 0.2 * side, Vector3(0.32, 0.04, 0.32), Color.SILVER)
 
 
-func _part(parent: Node3D, pos: Vector3, dims: Vector3, tint: Color, lit := false) -> MeshInstance3D:
+## The file's metal in the settings the junk already wears, so the beetle brings no new shader.
+func _metal(from: StandardMaterial3D) -> StandardMaterial3D:
+	var mat: StandardMaterial3D = from.duplicate()
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	return mat
+
+
+## A lamp lens: it glows in the colours painted on it. (Its shader is the one plain lamps have.)
+func _lamp(from: StandardMaterial3D, energy: float) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = from.albedo_texture
+	mat.roughness = 0.3
+	mat.emission_enabled = true
+	mat.emission_texture = from.albedo_texture
+	mat.emission = Color.BLACK
+	mat.emission_energy_multiplier = energy
+	return mat
+
+
+func _part(parent: Node3D, pos: Vector3, dims: Vector3, tint: Color) -> void:
 	var shell := SphereMesh.new()
 	shell.radial_segments = 14
 	shell.rings = 8
@@ -710,14 +776,9 @@ func _part(parent: Node3D, pos: Vector3, dims: Vector3, tint: Color, lit := fals
 	mat.albedo_color = tint
 	mat.metallic = 0.4
 	mat.roughness = 0.35
-	if lit:
-		mat.emission_enabled = true
-		mat.emission = tint
-		mat.emission_energy_multiplier = 2.0
 	shell.material = mat
 	var part := MeshInstance3D.new()
 	part.mesh = shell
 	part.position = pos
 	part.scale = dims
 	parent.add_child(part)
-	return part

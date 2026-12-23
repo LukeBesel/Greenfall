@@ -228,3 +228,18 @@ func test_every_eye_style_uses_one_visor_and_keeps_the_red_beacon() -> void:
 		assert_true(model._beacon.visible)
 		assert_gt(model._beacon_mat.emission_energy_multiplier, 0.5)
 		assert_gt(model._beacon_mat.emission.r, model._beacon_mat.emission.g)
+
+
+func test_found_visions_travel_with_the_codex() -> void:
+	GameState.flags = {"codex": ["a:b"], "visions_found": ["sea", "town"], "vision_spots": {"3": {"hex": 5}}}
+	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	CradleMode.profile = JSON.parse_string(JSON.stringify(CradleMode.profile))
+	GameState.flags = {}  # the next planet's own save
+	CradleMode.restore_locker()
+	assert_eq(VisionTvs.found_ids(), ["sea", "town"] as Array[String], "the Codex still has them there")
+	assert_false(GameState.flags.has("vision_spots"), "where this world's TVs stood stays here")
+	assert_true(VisionTvs.keep("birds"), "one more found there")
+	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	GameState.flags = {"visions_found": ["sea", "town"]}  # back home: the older save there
+	CradleMode.restore_locker()
+	assert_eq(VisionTvs.found_ids().size(), 3)

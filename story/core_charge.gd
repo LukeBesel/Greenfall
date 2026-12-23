@@ -257,13 +257,7 @@ func _quiet() -> bool:
 		return false
 	if os_ != null and os_.purpose != null and os_.purpose.title_node() != null:
 		return false  # nor over a base's arrival title: the film hid the HUD and the name was never seen
-	var intro: Variant = world.get("intro")
-	if intro is Intro and (intro as Intro).busy():
-		return false
-	var fs: Variant = world.get("first_seed")
-	if fs is FirstSeed and bool((fs as FirstSeed).get("_active")):
-		return false
-	return not BloomFinale.playing and not CradleAnswers.playing and not Homecoming.playing  # [home]
+	return not StoryScene.busy(world)
 
 
 func _play(beat: int) -> void:
@@ -335,7 +329,7 @@ func _beat_memory() -> bool:
 	var said: int = 0
 	while t < 10.5 and not c.skipped:
 		if get_tree().paused:  # [beat] the pause menu holds the scene
-			await get_tree().process_frame
+			await c.frame
 			continue
 		t += get_process_delta_time()
 		lumi.beam_at(g + Vector3(0.1 + sin(t * 0.8) * 0.3, 0.1, 0.3))
@@ -345,7 +339,7 @@ func _beat_memory() -> bool:
 		if t > 5.8 and said == 1:
 			said = 2
 			c.wren(tr("Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."), 2)
-		await get_tree().process_frame
+		await c.frame
 	lumi.beam_at(null)
 	await c.end()
 	return c.skipped
@@ -424,7 +418,7 @@ func _beat_ark_star() -> void:
 	var said: int = 0
 	while t < dur and not c.skipped:
 		if get_tree().paused:  # [beat] the pause menu holds the scene
-			await get_tree().process_frame
+			await c.frame
 			continue
 		t += get_process_delta_time()
 		var k: float = clampf((t - 1.5) / (dur - 2.0), 0.0, 1.0)
@@ -442,7 +436,7 @@ func _beat_ark_star() -> void:
 			said = 2
 			c.wren(tr("That's the Cradle. I can see your lamp from here. Can you see mine?"), 2)
 			Audio.film_cue("chime", 0.9, -10.0)
-		await get_tree().process_frame
+		await c.frame
 	await c.end()
 	star.queue_free()
 	if sd:

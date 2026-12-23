@@ -2109,7 +2109,9 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			var whole_lot := boarding or distant_block or (town_route and not scoop and plans > 1)
 			# A picks up a nearby bale instead of jumping over it. Plan
 			# around the same solid bales that stopped the controller walk.
-			avoid_bales = _full and shared_hop and _p.nearest_loose_cube() != null
+			# On foot too once one way round has failed: two bales side by side
+			# held the walker in the notch between them until the hex timed out.
+			avoid_bales = ((_full and shared_hop) or plans > 1) and _p.nearest_loose_cube() != null
 			path = _plan_path(tgt, whole_lot, avoid_bales, boarding)
 			corner = _p.global_position if whole_lot and path.is_empty() else Vector3.INF
 			print("%s note: %s: blocked at %s, a way round %d points long" % [TAG, what, _yard(_p.global_position).split(" =")[0], path.size()])

@@ -122,6 +122,21 @@ func detach() -> void:
 	status = "detached"
 
 
+## The last call before the process stops (autoload/FirstPicture.gd). SaveManager leaves the tree
+## after this node, so the last save may have queued stats again since.
+func close_down() -> void:
+	if not active:
+		return
+	if _store_pending:
+		store_now()
+	_store_pending = false
+	if api.has_method("run_callbacks"):
+		api.call("run_callbacks")
+	if api.has_method("steamShutdown"):
+		api.call("steamShutdown")
+	detach()
+
+
 func _init_steam() -> bool:
 	if api.has_method("isSteamRunning") and not bool(api.call("isSteamRunning")):
 		status = "Steam client is not running; running without Steam"

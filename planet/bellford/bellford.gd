@@ -215,11 +215,26 @@ func _measure() -> void:
 	_survey_revision = so.globe.cells.survey_revision
 	_measure_bank("west", west_cells)
 	_measure_bank("east", east_cells)
+	_halfway()
 	var goal: float = bank_goal()
 	if not bool(GameState.flags.get(FLAG_BANKS, false)) and (not inland() or bridge_fixed()) and float(shares["west"]) >= goal and float(shares["east"]) >= goal:
 		GameState.flags[FLAG_BANKS] = true
 		EventBus.toast.emit(tr("Rocket parts recovered from both banks."), "info")
 		print("[bellford] both banks clean (west %.0f%%, east %.0f%%)" % [float(shares["west"]) * 100.0, float(shares["east"]) * 100.0])
+
+
+## The west bank is the longest job on Verdance: a find halfway breaks it in two.
+func _halfway() -> void:
+	if not local_route() or bridge_fixed() or bool(GameState.flags.get("wend_halfway", false)) or totals.west.y <= 0:
+		return
+	if totals.west.x * 2 < _blocks_needed(totals.west.y, west_needed()):
+		return
+	GameState.flags["wend_halfway"] = true
+	var find: Dictionary = cfgv("starter", {}).get("west_half", {})
+	for key: String in find:
+		GameState.add_currency(key, BigNum.from_float(float(find[key])))
+	Audio.play("upgrade", 1.0, -5.0)
+	EventBus.toast.emit(tr("Halfway to the bridge! The crew found a Settler toolbox: %s.") % Outposts.cost_text(find), "info")
 
 
 func _process(delta: float) -> void:

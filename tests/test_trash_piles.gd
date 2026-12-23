@@ -141,6 +141,56 @@ func test_the_view_follows_a_heap_down_and_leaves_nothing() -> void:
 	assert_eq(view.fill_count(), 0)
 
 
+func test_tipped_drums_and_tyres_stay_out_of_the_ground() -> void:
+	var f := _field()
+	var view := TrashPileView.new()
+	add_child_autofree(view)
+	view.setup(f, 2)
+	var seen: Dictionary = {}
+	var deepest: float = 0.0
+	for p: TrashPiles.Pile in f.all_piles:
+		if p.kind not in ["tires", "scrap", "landfill"] or int(seen.get(p.kind, 0)) >= 3:
+			continue
+		seen[p.kind] = int(seen.get(p.kind, 0)) + 1
+		view.show_cell(p.cell, true)
+		for left: float in [1.0, 0.5, 0.2]:
+			p.left = left
+			view.refresh(p.cell)
+			for s: TrashPileView.Shown in view._cells[p.cell]:
+				if s.pile != p:
+					continue
+				var home: Transform3D = s.root.global_transform.affine_inverse()
+				for fill: TrashPileView.Fill in s.fill:
+					if fill.handle < 0 or fill.wreck:
+						continue
+					var xf: Transform3D = home * view._pool._xf[fill.handle]
+					var low: float = INF
+					for v: Vector3 in view._fill_mesh(fill.model, fill.look, true).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+						low = minf(low, (xf * v).y)
+					if low < -0.06:
+						gut.p("%s %.3f" % [fill.look, low])
+					deepest = minf(deepest, low)
+	assert_eq(seen.size(), 3, str(seen))
+	gut.p("deepest %.3f m" % deepest)
+	assert_gt(deepest, -0.06, "no piece reaches more than 6 cm under the ground")
+
+
+func test_a_barrel_landmark_wears_a_litter_drum() -> void:
+	var f := _field()
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(f)
+	var seen: Dictionary = {}
+	for cell: int in 40:
+		var root: Node3D = view._build_landmark({"model": "Barrel_01", "hex": cell, "basis": SphereGrid.frame(_grid.centers[cell]), "pos": _terrain.ground(_grid.centers[cell])})
+		var mesh: Mesh = (root.get_child(0) as MeshInstance3D).mesh
+		seen[mesh] = true
+		assert_true((root.get_child(0) as MeshInstance3D).material_override is ShaderMaterial)
+		assert_not_null(root.get_node_or_null("PropBody"), "still solid")
+	assert_eq(seen.size(), 3, "all three drums")
+
+
 func test_instance_pool_keeps_handles_when_copies_go() -> void:
 	var pool := InstancePool.new()
 	add_child_autofree(pool)
@@ -158,3 +208,200 @@ func test_instance_pool_keeps_handles_when_copies_go() -> void:
 	assert_eq(pool._cast[g].instance_count, pool._mm[g].instance_count)
 	for h: int in [hs[0], hs[40], hs[68]]:
 		assert_eq(pool._ids[g][pool._slot[h]], h, "slot and handle agree")
+
+
+## A car stands at the foot of a wide scrap heap: solid, on the ground the heap keeps free, where it
+## was until the heap is gone, and never in the way of the heap's own pieces.
+func test_a_wreck_stands_solid_at_the_foot_of_a_wide_heap() -> void:
+	var f := _field()
+	var view := TrashPileView.new()
+	add_child_autofree(view)
+	view.setup(f, 2)
+	var seen: Dictionary = {}
+	var reach: float = Economy.base_stat("scoop_reach") + Patch.SCOOP_AHEAD
+	for heap: TrashPiles.Pile in f.all_piles.duplicate():
+		if heap.shape.z < 3.3 or heap.total == 0:
+			continue
+		heap.kind = "scrap"
+		view.show_cell(heap.cell, true)
+		for s: TrashPileView.Shown in view._cells[heap.cell]:
+			var body: StaticBody3D = s.root.get_node_or_null("WreckBody")
+			if s.pile != heap or body == null:
+				continue
+			var car: TrashPileView.Fill = s.fill.back()
+			assert_true(car.wreck)
+			seen[car.look] = true
+			var box: AABB = JunkLooks.look_aabb(car.look, car.model)
+			for k: int in 4:
+				var foot: Vector3 = car.place * Vector3(box.position.x + box.size.x * (k % 2), box.position.y, box.position.z + box.size.z * float(k > 1))
+				assert_lt(f.grid.great_circle_m(foot.normalized(), s.root.global_position.normalized()), heap.shape.z * 1.1, "inside the heap's own ground")
+				assert_lt(absf(foot.length() - f.terrain.ground(foot.normalized()).length()), 0.3, "a corner on the ground")
+			for pid: int in f.pieces_in(heap.cell):
+				var at: Vector3 = car.place.affine_inverse() * f.piece_pos[pid]
+				if f.pile_of(pid) == heap and box.has_point(at):
+					var edge: float = minf(box.size.x * 0.5 - absf(at.x - box.get_center().x), box.size.z * 0.5 - absf(at.z - box.get_center().z))
+					assert_lt(edge + Patch.BODY_R, reach, "a piece inside the car is in reach from beside it")
+			var stood: Transform3D = car.place
+			heap.left = 0.3
+			view.refresh(heap.cell)
+			assert_true(view._pool._xf[car.handle].is_equal_approx(stood), "the car does not sink with the heap")
+			heap.left = 0.0
+			view.refresh(heap.cell)
+			await get_tree().process_frame
+			assert_false(is_instance_valid(body), "gone with its heap")
+		view.drop_cell(heap.cell)
+	assert_gt(seen.size(), 2, "different cars: " + str(seen.keys()))
+	assert_eq(view.fill_count(), 0)
+
+
+func test_car_landmarks_are_solid_grounded_and_differ_from_their_neighbours() -> void:
+	var was: int = Settings.quality
+	for q: int in 4:
+		Settings.quality = q
+		var f := SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)
+		f.landmark_defs = [{"id": "covered_car", "count": int(SphereField.FLAT_DISTRICT_HEXES) + 1}]
+		var view := SphereJunkView.new()
+		add_child_autofree(view)
+		view.set_process(false)
+		view.setup(f)
+		var looks: Dictionary = {}
+		for c: int in _cells().slice(0, 40):
+			f.materialize(c)
+			if looks.size() == 5 or not f._cell_landmark.has(c):
+				continue
+			var lm: Dictionary = f.landmarks[f._cell_landmark[c]]
+			var root: Node3D = view._build_landmark(lm)
+			view._cell_props[c] = root
+			assert_false(looks.has(lm["look"]), "the first five cars all differ")
+			looks[lm["look"]] = true
+			assert_not_null(root.get_node_or_null("PropBody"), "solid")
+			if lm["look"] == "":
+				continue
+			var mi: MeshInstance3D = root.get_child(0)
+			assert_lte(JunkLod._tris(mi.mesh), SphereJunkView.LANDMARK_TRIS[q])
+			var arrays: Array = mi.mesh.surface_get_arrays(0)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var used: Dictionary = {}
+			for i: int in arrays[Mesh.ARRAY_INDEX]:
+				used[i] = true
+			var heights: Array = used.keys().map(func(i: int) -> float: return (mi.transform * points[i]).y)
+			heights.sort()
+			if JunkLooks.spec(lm["look"]).has("quat"):  # on its flank: only the folded mirror goes into the ground
+				assert_lt((mi.transform.basis.y.normalized()).y, 0.0, "past a quarter turn, never up on an edge")
+				assert_between(heights[heights.size() / 20], -0.03, 0.06, "%s rests on its side" % lm["look"])
+			else:
+				assert_almost_eq(heights[0], 0.0, 0.012, "%s rests on its lowest point" % lm["look"])
+		assert_eq(looks.size(), 5, str(looks.keys()))
+	Settings.quality = was
+
+
+func test_a_wreck_moves_off_a_wall_or_is_left_out() -> void:
+	var f := _field()
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(f)
+	var moved: int = 0
+	for c: int in _cells().slice(0, 12):
+		var frame: Basis = SphereGrid.frame(_grid.centers[c])
+		var home: Vector3 = _terrain.ground(_grid.centers[c])
+		var wall := func(d: Vector3) -> bool: return (d * home.length() - home).dot(frame.x) < 0.5
+		f.keep_out = wall
+		var lm: Dictionary = {"model": "covered_car", "hex": c, "basis": frame, "pos": home, "look": "covered_car#0"}
+		var root: Node3D = view._build_landmark(lm)
+		var body: Node3D = root.get_node_or_null("PropBody")
+		if body != null:
+			moved += 1
+			var box: AABB = JunkLooks.landmark("covered_car#0", 3000)["box"]
+			for k: int in 4:
+				assert_false(wall.call((root.global_transform * box.get_endpoint([0, 1, 4, 5][k])).normalized()), "clear of the wall")
+		f.keep_out = func(_d: Vector3) -> bool: return true
+		lm.erase("room")
+		assert_eq(view._build_landmark(lm).get_child_count(), 0, "no room: no wreck")
+	assert_gt(moved, 3, "most find room")
+
+
+## A dumpster stands with its back to a side wall, off the front (the doors), lanes and other buildings.
+func test_a_dumpster_stands_at_a_side_wall_or_not_at_all() -> void:
+	var f := _field()
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(f)
+	var stood: int = 0
+	for c: int in _cells().slice(0, 12):
+		var ko := YardKeepOut.new()
+		ko.radius = _grid.radius_m
+		ko.xf_inv = Transform3D(Basis(), Vector3(0, -1e6, 0))
+		f.keep_out = ko.blocks
+		var ground: Vector3 = _terrain.ground(_grid.centers[c])
+		var home := Transform3D(SphereGrid.frame(_grid.centers[c]), ground)
+		var house := Rect2(-6.0, -5.0, 12.0, 10.0)
+		ko.add_world("house", [[home, house]])
+		var lm: Dictionary = {"model": "metal_trash_can", "hex": c, "basis": home.basis, "pos": ground, "look": "metal_trash_can#0"}
+		var root: Node3D = view._build_landmark(lm)
+		if lm["look"] == "":
+			continue
+		stood += 1
+		assert_not_null(root.get_node_or_null("PropBody"), "solid")
+		var at: Vector3 = home.affine_inverse() * root.global_position
+		assert_gt(absf(at.x), 6.0, "beside a side wall")
+		assert_lt(absf(at.x), 7.6, "against it")
+		assert_lt(absf(at.z), 5.0, "not round the corner, in front of the door")
+		assert_gt((home.basis.inverse() * root.global_basis.z).x * signf(at.x), 0.95, "its back to the wall")
+		var lane := Transform3D(home.basis, home * Vector3(at.x, 0.0, 0.0))
+		ko.add_world("lane", [[lane, Rect2(-1.0, -9.0, 2.0, 18.0)], [Transform3D(home.basis, home * Vector3(-at.x, 0.0, 0.0)), Rect2(-1.0, -9.0, 2.0, 18.0)]], true)
+		var other: Dictionary = {"model": "metal_trash_can", "hex": c, "basis": home.basis, "pos": ground, "look": "metal_trash_can#0"}
+		view._build_landmark(other)
+		assert_eq(other["look"], "", "lanes on both sides: no dumpster")
+	assert_gt(stood, 3, "most find a wall")
+
+
+func test_loose_large_junk_takes_free_ground_or_stays_small() -> void:
+	var f := _field()
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(f)
+	var large: int = 0
+	var small: int = 0
+	for c: int in _cells():
+		f.materialize(c)
+	view._grow_pid_arrays()
+	for c: int in _cells():
+		var k: int = -1
+		for pid: int in f.pieces_in(c):
+			k += 1
+			var model: String = f.piece_model[pid]
+			var key: int = c * 4096 + k
+			var look: String = view._loose_look(pid, key, 0.0)
+			view._grp[pid] = view._group_for(model, f.piece_vol[pid], look)
+			assert_false(JunkLooks.spec(look).has("landmark"))
+			if JunkLooks.spec(JunkLooks.pick(model, key)).has("room"):
+				large += 1
+				if not JunkLooks.spec(look).has("room"):
+					small += 1
+				elif f.pile_of(pid) == null:
+					assert_false(JunkLooks.spec(look).has("works"), "no works near")
+					assert_false(view._piece_within(f.piece_xf[pid] if f.piece_pose[pid] == 0 else f.piece_xf[pid] * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO), JunkLooks.look_aabb(look, model), c, pid), look + " lies clear")
+	gut.p("large %d, kept small %d" % [large, small])
+	assert_gt(large, small, "some have room")
+	assert_gt(small, 0)
+
+
+func test_no_two_yellow_hatchbacks_in_one_district() -> void:
+	var f := _field()
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(f)
+	var keys: Array = range(4000).filter(func(k: int) -> bool: return JunkLooks.is_rare(JunkLooks.pick("covered_car", k, 0.0, true)))
+	assert_gt(keys.size(), 100)
+	var at: Vector3 = _terrain.ground(_grid.centers[0])
+	var side: Vector3 = SphereGrid.frame(_grid.centers[0]).x
+	var looks: Array[bool] = []
+	for m: float in [0.0, 60.0, 240.0, 270.0]:
+		var lm: Dictionary = {"model": "covered_car", "hex": keys[looks.size()], "pos": at + side * m}
+		looks.append(JunkLooks.is_rare(view._landmark_look(lm)))
+		f.landmarks.append(lm)
+	assert_eq(looks, [true, false, false, true] as Array[bool])

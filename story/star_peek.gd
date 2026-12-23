@@ -113,12 +113,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _t > 0.6 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
+	else:
+		StoryScene.swallow(get_viewport(), event)
 
 
 func _process(delta: float) -> void:
 	if _done or cam == null:
 		return
 	_t += delta
+	_lock(true)  # a pause menu closed over it gave the controls back
 	if _t >= HOLD_S + (60.0 if DevHooks.has("shot") else 0.0):
 		_closing = true
 	_open = move_toward(_open, 0.0 if _closing else 1.0, delta / 0.6)
@@ -162,7 +165,4 @@ func _lock(on: bool) -> void:
 		return
 	if not on and world.get("hud") != null and world.hud:
 		world.hud.visible = true
-	if world.get("patch") != null and world.patch and world.patch.input is PlayerInput:
-		(world.patch.input as PlayerInput).enabled = not on
-	if world.get("cam") != null and world.cam:
-		world.cam.input_enabled = not on
+	StoryScene.set_input(world, not on)

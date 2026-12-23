@@ -6,26 +6,35 @@ Targets, presets, how to measure, and what the draw-call pass changed.
 
 M5, 1920x1080, High, Metal, `--fresh --orbit --no-intro --autoplay --perf --load-report`.
 
-**First launch.** Godot compiles shaders on worker threads, but the main thread stops in the first
-frame that needs one that is not ready. The GI and motion-vector variants made it worse: they are
-switched on by the first view that uses them, for every shader made so far, in that one frame.
-`systems/shader_preheat.gd` now runs before the build: it draws a tiny hidden view with the preset's
-effects, then puts the materials in `data/shader_preheat.json` on meshes out of sight there, six at a
-time, and keeps drawing frames until the workers are free. **After adding a shader or a new kind of
-material, run once with `--bench --record-shaders`, and once more with `--bench-late`** (rendered):
-the loaded scene and every step of the speed test add what they use to the list. A missing entry
-freezes the game for up to a few seconds the first time that thing comes into view (a kitten 15 m
-away cost 0.7 s, the late-game town 1.8 s and 3.4 s). Recorded on Verdance only so far; shaders
-written in code are not covered.
+**First launch.** Nearly all of it is Metal compiling shaders. macOS keeps the result per app, so
+only the first launch pays. Godot builds every variant of a shader group that is switched on, and
+two things switch on the "advanced" group, about three times the size of the base one:
+- motion vectors: TAA, FSR 2 or MetalFX's temporal kind on any view;
+- SDFGI on any environment (the title had it, and that alone held its first picture back by 67 s).
+Subsurface scattering, lightmaps, VoxelGI would too. FSR 1, MetalFX spatial, SMAA, FXAA, SSR, SSIL
+and SSAO do not. Once on, the group stays on for that run. No preset uses either now
+(`tests/test_no_motion_vectors.gd`, `tests/test_shader_preheat.gd`).
 
-macOS keeps its own copy of compiled Metal shaders, so deleting the game's `shader_cache` only gives
-a real first launch the first time on a machine. Judge the longest frame, not only the total.
+`systems/shader_preheat.gd` compiles what is left behind a moving loading picture: `title()` before
+the title builds, `run()` before the world does. It puts the materials in `data/shader_preheat.json`
+on meshes out of sight in a hidden view, four at a time. Not while the title shows: that gave it
+frames of 110 to 170 ms, or one of 19 s with several shaders waiting.
+**After adding a shader or a new kind of material, run (rendered) `--orbit --record-shaders`, then
+`--menu=title --record-shaders`.** A missing entry stops the game where it is first seen.
+`tools/pack_shader_cache.sh` puts Godot's half of the work (27 MB) into the Mac export.
+
+`GODOT_MTL_SHADER_LOAD_STRATEGY=lazy` is faster and must not be used: it drew single materials pure
+black, the same ones every time. The engine's shader baker crashed the exported app at start.
+
+**Measuring a first launch.** Deleting `shader_cache` is not enough, and `--orbit` skips the title.
+Export, give the app a new bundle id, start it with an empty save folder and
+`--menu=round-new`, and check pictures of the first half minute for black.
 
 **Frame rate.** The main thread needs under 2 ms on High here: the GPU sets the frame rate. The
 74 fps and 5M primitives in older notes are Medium; High draws about twice the triangles (four sun
-shadow splits, heavier junk) and adds SDFGI, SSIL and TAA.
-- `systems/quality_upscale.gd`: High and Ultra on Metal draw 3D at 67% / 77% and MetalFX rebuilds
-  the picture in place of TAA.
+shadow splits, heavier junk) and adds SSIL.
+- `systems/quality_upscale.gd`: High and Ultra on Metal draw 3D at 77% / 85%, MetalFX (spatial)
+  sharpens it to full size and SMAA smooths the edges (0.45 ms; FXAA 0.2 ms).
 - `JunkLod.NEAR_RADIUS`: full junk meshes, and with them their shadows, to 32 m on High (was 40).
 
 **`--perf-split`** (`systems/perf_split.gd`) shows where a frame goes: one effect off or one group of
@@ -88,13 +97,13 @@ Late game (a fully restored "future" district, base level 5) is the worst case; 
 
 | | Low | Medium | High | Ultra |
 |---|---|---|---|---|
-| SDFGI / SSIL | off | off | on | on |
+| SSIL (SDFGI is never used) | off | off | on | on |
 | SSR | off | off | off | on |
 | SSAO | off | on | on | on |
 | Volumetric fog | off (plain fog) | on | on | on |
 | Glow | off | on | on | on |
 | Far DOF (camera) | off | off | on | on |
-| AA | FXAA | MSAA 2x + FXAA | TAA | TAA |
+| AA | FXAA | FXAA | SMAA | SMAA |
 | Sun shadows | 1 cascade, 35 m, 2k atlas, soft very low | 2 splits, 55 m, 4k | 4 splits, 80 m, 4k | 4 splits, 120 m, 8k |
 | Mesh LOD threshold | 4.0 | 2.0 | 1.0 | 0.5 |
 | Particles (bursts, rain) | 50% | 75% | 100% | 100% |

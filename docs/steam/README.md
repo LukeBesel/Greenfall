@@ -234,8 +234,8 @@ By hand instead: install steamcmd, write an `app_build_<appid>.vdf` listing the 
   page background 1438x810. Files: `/home/user/Greenfall/screenshots/steam/`.
 - Screenshots: 1920x1080 `store_*.png` in the same folder (Steam asks for at least 5).
 - Trailer: shot list with exact commands in `docs/steam/TRAILER.md`.
-- Short description, tags (Casual, Incremental, Automation, Base Building, Cozy, Robots, Sci-fi, Relaxing),
-  the content survey, price, and a release date. Put the **Coming Soon** page live early so wishlists count;
+- Short and long description, features, tags, system requirements and the AI disclosure: draft in
+  [STORE_TEXT.md](STORE_TEXT.md). Still to decide: the rest of the content survey, price, and a release date. Put the **Coming Soon** page live early so wishlists count;
   it must be live at least two weeks before launch.
 - Valve reviews the store page and a build before release (allow 3 to 5 working days for each).
 

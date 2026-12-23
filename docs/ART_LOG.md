@@ -1,8 +1,50 @@
 # Art log
 
-**Next step** — Finish [slot 48, the chest incinerator](bakeoff/codex/checkpoint/incinerator/README.md) on the shared yard atlas. Check the five tier swaps at the landing Depot, the mouth, the intake glow, the press stroke and reduced motion. Then test the charger and signal tower.
+**Next step** — Fit the entrance beside the display on the existing shop grid in slot 52. Check the threshold and the opening in both states and the join at Low. Check for review changes before staging.
+
+## Quayside replacements · slots 51–57
+
+### 51 · Quay shop display · APPROVED 22 Dec
+
+[Model](../assets/buildings/shop_window.glb) · [Street comparison](bakeoff/codex/production/window51_game.jpg) · [Joinery and damage](bakeoff/codex/production/window51_trim.jpg) · [Full and Low](bakeoff/codex/production/window51_low.jpg) · [Distance](bakeoff/codex/production/window51_range.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
+
+One 3 m bay replaces the wall, the window insert and the ground plinth at the existing façade transform. The pivot is the right foot as seen from the street, +Y up, +Z out. Use one of `WindowRuined` or `WindowOvergrown`, with an optional `Low` or `Far` suffix. Full / Low / far triangles are **3,297 / 845 / 577** and **4,189 / 1,079 / 593**. The GLB stores 10,592 including the 12-triangle `Wall` proxy. Keep the existing gameplay collision when the wall is solid and omit the proxy.
+
+All seven planned modules share three 2,048² maps in [assets/buildings](../assets/buildings/). The GLB import binds `quay.tres` for the solid parts and `quay_glass.tres` for the single layer of glass. Keep both vertex tints, the window opacity and the supplied normals. Bypass the old material fade and automatic simplification for these meshes. I checked a fresh Godot import with the game's compression settings and verified the shared references. Khronos validation gave zero errors and warnings.
+
+I replaced those three draws in a private Verdance test at block (−1, 0), building seed 4041482507, bay 1. The first strip shows the original, broken glazing with crossed repairs, then the regrown ivy. The other comparisons show both states, full on the left and the cheaper mesh on the right. I inspected the 62° follow camera at 8.26 m and 18.07 m, with the existing sign, plants and market canopy in place. Low simplifies the individual arch joints. The far sash loses the fine glazing bars. These are art tests. The lead still owns the game swap.
 
 ## Landing yard · slots 46–50
+
+### 50 · Signal tower · APPROVED 22 Dec
+
+[Model](../assets/yard/signal.glb) · [Four upgrades](bakeoff/codex/production/signal50_game.jpg) · [Full and Low](bakeoff/codex/production/signal50_low.jpg) · [Cabinet and receivers](bakeoff/codex/production/signal50_detail.jpg) · [Sign comparison](bakeoff/codex/production/signal50_sign.jpg) · [Distance](bakeoff/codex/production/signal50_range.jpg) · [Beacon](bakeoff/codex/production/signal50_dusk.jpg) · [Five machines to scale](bakeoff/codex/production/yard50_scale.jpg) · [Editable sources and sockets](bakeoff/codex/checkpoint/signal/README.md)
+
+One tower replaces the existing `SignalTower` mast as WREN goes from 25% to 100% signal. Select one of `Signal1` to `Signal4`, with the optional suffix `Low` or `Far`. Original geometry and yard textures, metres and +Y up. Full **5,962 / 8,118 / 8,958 / 10,146** triangles. Low **1,442 / 1,966 / 2,196 / 2,488**. Far **352 / 532 / 530 / 570**. The five machines share 2,048² colour, normal and ORM maps. Keep the live pulsing tip, optional light and one 0.55 m radius cylinder. Omit the separate 44-triangle proxy in the game.
+
+The original two-sided sign is part of the old mast draw. Keep the live sign at close range. For the stock sign, `SignalMarkLow` (268 triangles) or `SignalMarkFar` (28) can replace that 1,888-triangle draw at the same pivot. Honour the data’s visibility flag. At close range the Low rim looks more angular and the far plate omits the graphic. Use one sign and one mast. The largest far combination is 598 triangles. The whole library stores 43,600 triangles. Khronos validation passed with zero errors or warnings.
+
+I checked a temporary mesh swap on the real Verdance landing pad, including the hidden zero stage and the four live heights. The first comparison shows full then Low for each level at 14.6 m. The second shows full then far at 23.9 m. Both use the standard 7.25 m camera arm and 62° field of view. I adjusted the concrete tint and improved the visibility of distant trusses after the first test. The beacon remains on the live socket at 3.565 / 4.765 / 5.965 / 7.365 m and pulses between 0.4 and 3.0. The beacon comparison shows sunset and night, then the pulse minimum and maximum on the same night socket. The five-machine view uses an orthographic Blender camera with a one-metre ruler.
+
+**Handoff after 50** — The lead approved slots 1–47, including all seven helpers, the workbench and the Bot Bay. Slots 48–50 cover the five incinerator upgrades, the recharge pad and this tower. The [source index](bakeoff/codex/checkpoint/README.md) tracks all five machines. Lumi and Juno stay as shipped. The shop and factory have geometry studies in both growth states. Their shared material, fit in the current city and in-game proofs are still open. The next performance pass covers Low meshes for the earlier assets, especially the helpers. The remaining art includes nature stages, other stations, ground surfaces, markings and icons from the models. The lead owns runtime integration.
+
+### 49 · Recharge pad · APPROVED 22 Dec
+
+[Model](../assets/yard/charger.glb) · [Follow camera](bakeoff/codex/production/charger49_game.jpg) · [Service views](bakeoff/codex/production/charger49_detail.jpg) · [Full and Low](bakeoff/codex/production/charger49_low.jpg) · [Low detail](bakeoff/codex/production/charger49_lowdetail.jpg) · [Terrain fit](bakeoff/codex/production/charger49_terrain.jpg) · [Distance comparison](bakeoff/codex/production/charger49_range.jpg) · [Mesh sources and sockets](bakeoff/codex/checkpoint/charger/README.md)
+
+The level 3 charger lives at `Outpost.CHARGER` in `automation/outpost.gd`. This checkout has no separate landing charger. Original geometry, **3,992 triangles near, 1,056 Low and 640 far** and one 44-triangle post proxy (5,732 stored). Uses the shared 2,048² yard colour, normal and ORM maps. Keep the local `ChargerDeck`, `ChargerPost` and `ChargerTip` pivots, or their `Low` or `Far` counterparts. Keep the original field, label, amber lens and charge light. Bind the deck and post `Flux` surfaces to the same pulsing material. Keep the live post collider only.
+
+I checked the 2 → 3 upgrade at Verdance outpost 0 using a temporary model swap. At all three detail levels the same single post cylinder kept the deck clear. The station retained all ten fitted shapes. The deck and post pulsed between 1.4 and 3.6. The light varied between 0.6 and 1.5. The first rim sank into the uphill approach. The revised skirt and tread meet all 6,105 sampled terrain points across the three stations at all three levels of detail. The terrain comparison shows the original trial on the left. The deck pivot remains at ground level. Some scattered rubbish can still mask the approach. The Low comparison uses the same follow camera, first full on the left and then Low on the right. The distance pair uses full and far at 18.2 m. Khronos validation passed with zero errors or warnings.
+
+### 48 · Chest incinerator · APPROVED 22 Dec
+
+[Model](../assets/yard/incinerator.glb) · [Five upgrades](bakeoff/codex/production/incinerator48_game.jpg) · [Intake and press](bakeoff/codex/production/incinerator48_intake.jpg) · [Coils and rear access](bakeoff/codex/production/incinerator48_service.jpg) · [Light test](bakeoff/codex/production/incinerator48_pulse.jpg) · [Distance comparison](bakeoff/codex/production/incinerator48_range.jpg) · [Part list, sockets and motion tests](bakeoff/codex/checkpoint/incinerator/README.md)
+
+One original metre-scale depot assembly. Use one tier at a time. Core, Twin, Plasma, Core Press and Fusion draw **5,660 / 6,424 / 6,504 / 7,932 / 7,956** triangles close and **424 / 496 / 496 / 684 / 684** far. File total 18,320 including three 12-triangle import hulls. The shared 2,048² yard colour, normal and ORM maps supply enamel, bronze, refractory steel and wear. No new texture imports. Keep `Body`, `Induction`, `Hearth` and `Ram` on the existing chamber. Keep the live box, mouth, light channels, sound and pickup events. Skip the proxy bodies in play. Both ram meshes mount at (0, 1.95, 0).
+
+Checked all five tiers on the Verdance Depot in a temporary game session. Standard camera, 62° vertical, 7.25 m arm. The last image in the upgrade grid shows a staged bale at the proposed drop point. At 20.5 m the distance pairs have the full mesh on the left. Each tier matched the mouth and collision box. Both press tiers reached 1.35 m and returned to 1.95 m. Reduced motion held the plasma at 1.4. Khronos validation passed with zero errors or warnings.
+
+**For the lead** — The live throw intersects the lip. The two-stage lift in the assembly notes cleared all 1,320 numerical trials. The light test compares the stock materials above with the proposed tint below at rest and at peak. The lower tint preserves more headroom on Low without changing the 0.42 s rise or 0.38 s return. No scripts or scenes changed.
 
 ### 47 · Bot Bay · APPROVED
 

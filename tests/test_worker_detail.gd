@@ -46,8 +46,9 @@ func test_distinct_tools_and_travel_poses() -> void:
 	assert_eq(hauler._wheels.size(), 6)
 	assert_eq(hauler._feelers.size(), 2)
 	for mesh: MeshInstance3D in [loader._bucket.get_child(0), hauler._arm.get_child(0)]:
-		assert_eq(mesh.mesh.get_surface_count(), 1)
+		assert_eq(mesh.mesh.get_surface_count(), 2, "the painted tool and its bare steel")
 		assert_eq((mesh.get_active_material(0) as ShaderMaterial).shader, RobotVisual.WORKER_TOOL)
+		assert_eq(mesh.get_active_material(1).resource_name, "Forge")
 	for i: int in 60:
 		loader.animate(1.6, false, DT)
 		hauler.animate(3.6, false, DT)
@@ -96,6 +97,111 @@ func test_real_pickup_lifts_one_strapped_bale_and_catches_its_weight() -> void:
 	assert_lt(low, -0.02, "the suspension compresses on landing")
 	assert_eq(bale.transform, rest, "back in the exact slot supplied by SphereBales")
 	assert_gt(v._clamps[1].rotation.z, 0.0)
+
+
+## The eighth bale lands while the Haul Bug drives off: the deck stays clear of the tyres.
+func test_the_deck_never_sinks_onto_the_tyres() -> void:
+	for look: String in ["salvage", "restored", "modern"]:
+		var bot := _bot("haulbug")
+		var v := bot.visual as RobotVisual
+		v.build("haulbug", look)
+		v._lod_t = 10.0
+		v._bump_t = 20.0
+		v._seed = 0.0
+		SphereBales.dress_cargo(bot, 7)
+		var deepest := 0.0
+		for tick: int in 260:
+			if tick == 88:
+				SphereBales.dress_cargo(bot, 8)
+			if tick > 170:
+				bot.rotate_y(0.03)
+			v.animate(2.55 if tick >= 94 else 0.0, false, DT)
+			for x: float in [-0.44, 0.44]:
+				for z: float in [-0.52, 0.52]:
+					deepest = maxf(deepest, -(v._body.transform * Vector3(x, 0.0, z)).y)
+		gut.p("%s: deepest at the wheels %.1f mm" % [look, deepest * 1000.0])
+		assert_gt(deepest, 0.04, "the weight still shows")
+		assert_lt(deepest, 0.0635)
+		var gap := INF  # the top of a tyre under the deck's bales, at the deepest drop
+		for w: Node3D in v._wheels:
+			gap = minf(gap, v._bed_at.y - 0.0635 - (w.position.y + float(w.get_meta("r"))))
+		assert_gt(gap, 0.0)
+
+
+## A bale is taken from any side and thrown onto the bed without passing through the head.
+func test_a_lifted_bale_goes_round_and_over_the_cab() -> void:
+	var worst := INF
+	var at := ""
+	var box: AABB = JunkCube.bale_mesh().get_aabb()
+	for look: String in ["restored", "hover"]:
+		for big: float in [0.46, 0.6]:
+			for gap: float in [1.55, 2.5]:
+				for turn: int in range(0, 360, 15):
+					var bot := _bot("haulbug")
+					var v := bot.visual as RobotVisual
+					v.build("haulbug", look)
+					v._lod_t = 10.0
+					v._seed = 0.0
+					v.animate(0.0, false, DT)
+					SphereBales.dress_cargo(bot, 1)
+					var src := MeshInstance3D.new()
+					add_child_autofree(src)
+					src.global_transform = bot.global_transform * Transform3D(Basis.from_scale(Vector3.ONE * big / box.size.x), Vector3(0, big * 0.5, 0) + Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(turn)) * gap)
+					var cargo: Node3D = bot.get_node("Cargo")
+					v.lift_bale(cargo, src)
+					var shell := _head_points(v)
+					for tick: int in 75:
+						v.animate(0.0, false, DT)
+						if v._lift_time < 0.0:
+							break
+						var bale: Node3D = cargo.get_child(0)
+						var into := bale.global_transform.affine_inverse() * v._head.global_transform
+						var size := bale.global_basis.get_scale().x
+						for p: Vector3 in shell:
+							var q := (into * p - box.get_center()).abs() - box.size * 0.5
+							var out := maxf(q.x, maxf(q.y, q.z)) * size
+							if out < worst:
+								worst = out
+								at = "%s, %.2f m bale %.2f m away at %d deg, tick %d" % [look, big, gap, turn, tick]
+					bot.free()
+	gut.p("nearest to the head: %.0f mm (%s)" % [worst * 1000.0, at])
+	assert_gt(worst, 0.0, "the bale stays outside the visor and its guard")
+
+
+func _head_points(v: RobotVisual) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for part: Node in v._head.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = part
+		if mi.get_parent() in v._feelers or not mi.visible:
+			continue
+		var at := v._head.global_transform.affine_inverse() * mi.global_transform
+		for i: int in mi.mesh.get_surface_count():
+			var points: PackedVector3Array = mi.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			for k: int in range(0, points.size(), 5):
+				out.append(at * points[k])
+	return out
+
+
+func test_the_far_mesh_shows_wheels_or_pods_and_an_empty_or_full_bed() -> void:
+	for look: String in ["restored", "hover"]:
+		var tail := "_hover" if look == "hover" else ""
+		var loader := RobotVisual.new()
+		add_child_autofree(loader)
+		loader.build("scoopie", look)
+		assert_same(loader._far.mesh, RobotVisual._wparts["sc_far" + tail])
+		var bot := _bot("haulbug")
+		var v := bot.visual as RobotVisual
+		v.build("haulbug", look)
+		var part := "hb_far_hover%s" if look == "hover" else "hb_far%s"
+		var empty := "" if look == "hover" else "_open"
+		v._slow_tick()
+		assert_same(v._far.mesh, RobotVisual._wparts[part % empty])
+		SphereBales.dress_cargo(bot, 2)
+		v._slow_tick()
+		assert_same(v._far.mesh, RobotVisual._wparts[part % "_carry"])
+		SphereBales.dress_cargo(bot, 0)
+		v._slow_tick()
+		assert_same(v._far.mesh, RobotVisual._wparts[part % empty])
 
 
 func test_restored_and_distant_bales_stay_on_the_deck() -> void:

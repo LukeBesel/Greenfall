@@ -394,11 +394,4 @@ func _busy_story() -> bool:
 	var hud := world.get("hud") as HUD
 	if SaveManager.in_flight() or (hud and hud.all_held()):
 		return true
-	var intro: Variant = world.get("intro")
-	if intro is Intro and (intro as Intro).busy():
-		return true
-	var fs: Variant = world.get("first_seed")
-	if fs is FirstSeed and bool((fs as FirstSeed).get("_active")):
-		return true
-	var cc: Variant = world.get("core_charge")
-	return cc is CoreCharge and bool((cc as CoreCharge).get("_busy"))
+	return StoryScene.busy(world)

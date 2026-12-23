@@ -518,9 +518,24 @@ static func system_locale_for(os_locale: String) -> String:
 	return "en"
 
 
+## The language files are 1 MB each. The project's own translation list read all of them before the
+## first picture, on every start; now only the one in use is read (autoload/FirstPicture.gd has it
+## ready). Tests and tools (headless) switch languages freely: they get every file.
+func _load_translation(locale: String) -> void:
+	var want: Array = [locale]
+	if DisplayServer.get_name() == "headless":
+		want = LANGUAGES.map(func(e: Array) -> String: return e[0])
+	var have := TranslationServer.get_loaded_locales()
+	for l: String in want:
+		var path := "res://locale/%s.po" % l
+		if l != "" and not have.has(l) and ResourceLoader.exists(path):
+			TranslationServer.add_translation(load(path) as Translation)
+
+
 ## [l10n] Applies the language to TranslationServer. Controls showing a plain msgid update at once;
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
+	_load_translation(resolved_locale())
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
@@ -958,14 +973,14 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var renderer := RenderingServer.get_current_rendering_method()
 	if renderer != "forward_plus":
 		q = Quality.LOW
-	env.sdfgi_enabled = (q >= Quality.HIGH) and not env.has_meta("no_sdfgi")  # the globe lights its shade itself (SkyDirector)
+	env.sdfgi_enabled = false  # it makes a first launch build a second, larger set of every shader (docs/PERFORMANCE.md)
 	env.ssil_enabled = q >= Quality.HIGH
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM
 	env.volumetric_fog_enabled = q >= Quality.MEDIUM
 	env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
 	# Without GI the scene loses bounce light: lift ambient so Low still looks bright.
-	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
+	env.ambient_light_energy = 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
 		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)

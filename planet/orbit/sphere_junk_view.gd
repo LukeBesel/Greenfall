@@ -235,7 +235,7 @@ func _street_offset(pid: int, g: int, xf: Transform3D) -> float:
 	var drawn: AABB = local * _g_mm[g * 2].mesh.get_aabb()
 	# Scanned LODs can drop a support point (35 mm on the TV's feet).
 	# Fitted kits hold their silhouette much closer across both bands.
-	var overlap := clampf(drawn.size.y * 0.1, 0.002, 0.018)
+	var overlap := JunkLooks.street_overlap(_g_look[g], drawn.size.y)
 	if _g_look[g] == "":
 		overlap = clampf(drawn.size.y * 0.15, 0.002, 0.046)
 	var sink := 0.012 if JunkLooks.enabled() else 0.0
@@ -536,6 +536,8 @@ func rebuild_async(near: PackedInt32Array) -> void:
 				if AssetLib.has_model(JunkLooks.host(look)):
 					JunkLooks.look_mesh(look, 0)
 					JunkLooks.look_mesh(look, 1)
+				if marks.has(JunkLooks.host(look)):
+					JunkLooks.landmark(look, lm_tris)
 				await BuildBudget.check("junk looks")
 		AssetLib.tracing = was_tracing
 	while not _queue.is_empty() or not _reseat.is_empty():
@@ -606,7 +608,7 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 				if sfield.piece_alive[pid] == 0:
 					continue
 				if _grp[pid] < 0:
-					_grp[pid] = _group_for(model, sfield.piece_vol[pid], JunkLooks.pick(model, key, offset))
+					_grp[pid] = _group_for(model, sfield.piece_vol[pid], _loose_look(pid, key, offset))
 				_street_lift[pid] = lift
 				_append(pid, _want(_grp[pid], band))
 				done += 1
@@ -835,6 +837,17 @@ func _drop_extras(c: int) -> void:
 
 ## [orbE] Landmark triangle budget per quality preset (Low, Medium, High, Ultra).
 const LANDMARK_TRIS: Array[int] = [3000, 6000, 12000, 24000]
+const LANDMARK_APART_M: float = 80.0
+const ROOM_TRIES: int = 36
+const ROOM_REACH_M: float = 8.0  # how far a wreck may move from where it was rolled
+const LOOSE_GAP_M: float = 0.22    # half of a small piece beside a trolley, a fridge, a dumpster
+const WALL_REACH_M: float = 16.0   # how far a dumpster may move from where it was rolled to a wall
+const WALL_GAP_M: float = 0.38     # behind it: a plinth stands 0.3 m out of a wall
+const WALL_END_M: float = 0.5      # from the building's corner
+const WALL_FRONT_M: float = 0.6    # with the metre a footprint is grown: Lumi gets by in front
+const WALL_MIN_M: float = 7.0      # smaller footprints are sheds, tanks, cars and fences
+const WALL_STEP_M: float = 0.35    # the most its corners may differ in height
+const ROOM_GAP_M: float = 0.4    # on top of the metre the keep-out leaves round walls: Lumi fits by
 
 
 func _build_landmark(lm: Dictionary) -> Node3D:
@@ -848,10 +861,26 @@ func _build_landmark(lm: Dictionary) -> Node3D:
 	var mi := MeshInstance3D.new()
 	# [orbE] perf: a landmark's mesh within a triangle budget per preset, using the model's own
 	# import LODs (AssetLib.lite): Anvil's concrete road barriers were 61k triangles each (8 in view).
-	mi.mesh = AssetLib.model_mesh_lite(model, LANDMARK_TRIS[clampi(Settings.quality, 0, 3)])
-	root.add_child(mi)
+	var tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
+	var art: Dictionary = JunkLooks.landmark(_landmark_look(lm), tris)
+	if JunkLooks.spec(lm["look"]).has("wall") and not _find_wall(lm, art["box"]):
+		lm["look"] = ""
+		art = {}
 	# Solid like the flat props (PhysLayers.PROP): one box from the model's bounds, in its own frame.
-	var bb: AABB = AssetLib.model_aabb(model)
+	var bb: AABB = art.get("box", AssetLib.model_aabb(model))
+	if not JunkLooks.large_choices(model).is_empty():
+		if not _find_room(lm, bb):
+			mi.free()
+			return root
+		root.global_transform = lm["stand"]
+	if art.is_empty():
+		mi.mesh = AssetLib.model_mesh_lite(model, tris)
+	else:
+		mi.mesh = art["mesh"]
+		mi.material_override = art["material"]
+		mi.transform = art["xf"]
+		root.global_transform = JunkLooks.on_slope(root.global_transform, art["box"], sfield.terrain.ground)
+	root.add_child(mi)
 	if bb.size.y >= 0.35:
 		var b := StaticBody3D.new()
 		b.name = "PropBody"
@@ -864,6 +893,201 @@ func _build_landmark(lm: Dictionary) -> Node3D:
 		cs.position = bb.get_center()
 		b.add_child(cs)
 	return root
+
+
+## Moves a wreck off buildings, doorways and the lanes Lumi and the robots use, within its hex. False
+## where there is no room (SphereField rolls wrecks before the buildings round them are decided).
+func _find_room(lm: Dictionary, box: AABB) -> bool:
+	if not lm.has("room"):
+		var c: int = lm["hex"]
+		var base: Vector3 = lm["pos"]
+		var b: Basis = lm["basis"]
+		lm["room"] = false
+		for k: int in ROOM_TRIES:
+			var off: Vector2 = Vector2.from_angle(k * 2.39996) * ROOM_REACH_M * sqrt(float(k) / ROOM_TRIES)
+			var at := Transform3D(b, sfield.terrain.ground((base + b.x * off.x + b.z * off.y).normalized()))
+			if _is_clear(at, box, k > 0, c):
+				lm["stand"] = at
+				lm["room"] = true
+				break
+	return lm["room"]
+
+
+func _is_clear(at: Transform3D, box: AABB, moved: bool, cell: int) -> bool:
+	if moved and sfield._clear_hit(at.origin.normalized(), Vector2(box.size.x, box.size.z).length() * 0.5):
+		return false
+	for k: int in 15 if sfield.keep_out.is_valid() else 0:
+		var share := Vector2(k % 3 * 0.5, floorf(k / 3.0) * 0.25) - Vector2.ONE * 0.5
+		var foot := box.get_center() + Vector3(share.x * (box.size.x + ROOM_GAP_M * 2.0), 0.0, share.y * (box.size.z + ROOM_GAP_M * 2.0))
+		if sfield.keep_out.call((at * foot).normalized()):
+			return false
+	return not moved or _off_heaps(at, box, cell)
+
+
+func _off_heaps(at: Transform3D, box: AABB, cell: int) -> bool:
+	for c: int in sfield.grid.cells_around(cell, 1):
+		for pile: Vector4 in sfield.hex_piles[c]:
+			if sfield.pile_transform(c, pile).origin.distance_to(at.origin) < pile.z + box.size.z * 0.5:
+				return false
+	return true
+
+
+## Stands a dumpster at the end of a building's side wall, its back to it: near the street corner,
+## clear of the front (where the doors are), of lanes, heaps and loose junk. False: no such wall near.
+func _find_wall(lm: Dictionary, box: AABB) -> bool:
+	if lm.has("wall"):
+		return lm["wall"]
+	lm["wall"] = false
+	var ko: YardKeepOut = _yard_keep_out()
+	if ko == null:
+		return false
+	var base: Vector3 = lm["pos"]
+	var near: Array = _footprints(ko, base)
+	var spots: Array[Array] = []
+	for e: Array in near:
+		var wall: Rect2 = (e[1] as Rect2).grow(-YardKeepOut.FOOT_GROW_M)
+		if e[3] or minf(wall.size.x, wall.size.y) < WALL_MIN_M:
+			continue
+		var home: Transform3D = (e[0] as Transform3D).affine_inverse()
+		var along: int = _front_axis(wall)
+		for k: int in 4 if along >= 0 else 0:
+			var out := Vector2.ZERO
+			out[along] = 1.0 if k < 2 else -1.0
+			var to_end := Vector2.ZERO
+			to_end[1 - along] = 1.0 if k % 2 == 0 else -1.0
+			var q: Vector2 = wall.get_center() + out * (wall.size * 0.5 + Vector2.ONE * (WALL_GAP_M + box.size.z * 0.5)) \
+				+ to_end * (wall.size * 0.5 - Vector2.ONE * (WALL_END_M + box.size.x * 0.5))
+			var at: Vector3 = sfield.terrain.ground((home * Vector3(q.x, 0.0, q.y)).normalized())
+			var up: Vector3 = at.normalized()
+			var front: Vector3 = home.basis * Vector3(out.x, 0.0, out.y)
+			front = (front - up * front.dot(up)).normalized()
+			spots.append([at.distance_to(base), Transform3D(Basis(up.cross(front), up, front), at), e])
+	spots.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for spot: Array in spots:
+		if spot[0] <= WALL_REACH_M and _wall_is_clear(spot[1], box, ko, near, spot[2]):
+			lm["stand"] = spot[1]
+			lm["room"] = true
+			lm["wall"] = true
+			break
+	return lm["wall"]
+
+
+## Every footprint round a point: YardKeepOut's [frame inverse, grown rect, radius, soft].
+static func _footprints(ko: YardKeepOut, at: Vector3) -> Array:
+	var out: Array = []
+	var mid: Vector3i = ko._wkey(at.normalized(), ko.radius)
+	for k: int in 27:
+		for e: Array in ko._world.get(mid + Vector3i(k % 3, int(k / 3.0) % 3, int(k / 9.0)) - Vector3i.ONE, []):
+			if not out.any(func(o: Array) -> bool: return o[0] == e[0] and o[1] == e[1]):
+				out.append(e)
+	return out
+
+
+## The axis (0 x, 1 z) a building's doorless side walls face. A hinterland building stands in the
+## middle of its own frame with its front on z; a town's front is a whole number of 3 m bays wide.
+static func _front_axis(wall: Rect2) -> int:
+	if wall.get_center().length() < 0.01:
+		return 0
+	var bays := (wall.size - Vector2.ONE * 0.6) / BuildingDetail.BAY
+	var whole := (bays - bays.round()).abs()
+	if (whole.x < 0.01) == (whole.y < 0.01):
+		return -1  # no telling: leave it alone
+	return 0 if whole.x < 0.01 else 1
+
+
+func _wall_is_clear(at: Transform3D, box: AABB, ko: YardKeepOut, near: Array, own: Array) -> bool:
+	var cell: int = sfield.grid.cell_at(at.origin.normalized())
+	if sfield.hex_water[cell] != 0 or sfield.small_only.has(cell) or sfield._clear_hit(at.origin.normalized(), box.size.x * 0.5):
+		return false
+	var low: float = INF
+	var high: float = -INF
+	for k: int in 15:
+		var foot := Vector3((k % 3 - 1) * (box.size.x * 0.5 + 0.1), 0.0, lerpf(-box.size.z * 0.5, box.size.z * 0.5 + WALL_FRONT_M, floorf(k / 3.0) * 0.25))
+		var d: Vector3 = (at * foot).normalized()
+		var h: float = sfield.terrain.ground(d).length()
+		low = minf(low, h)
+		high = maxf(high, h)
+		if ko.blocks_local(ko.local(d)):
+			return false
+		for e: Array in near:
+			var lp: Vector3 = (e[0] as Transform3D) * (d * float(e[2]))
+			if not is_same(e, own) and (e[1] as Rect2).has_point(Vector2(lp.x, lp.z)):
+				return false
+	return high - low < WALL_STEP_M and _off_heaps(at, box, cell) and not _piece_within(at, box, cell, -1)
+
+
+func _yard_keep_out() -> YardKeepOut:
+	return sfield.keep_out.get_object() as YardKeepOut if sfield.keep_out.is_valid() else null
+
+
+## Whether another loose piece, taken or not, lies where this box would stand.
+func _piece_within(at: Transform3D, box: AABB, cell: int, own: int) -> bool:
+	var inv: Transform3D = at.affine_inverse()
+	var mid: Vector3 = box.get_center()
+	var far: float = box.size.length() + 1.0
+	for c: int in sfield.grid.cells_around(cell, 1):
+		for pid: int in sfield.pieces_in(c):
+			if pid == own or sfield.piece_pos[pid].distance_squared_to(at.origin) > far * far:
+				continue
+			var gap := Vector2.ONE * LOOSE_GAP_M
+			var g: int = _grp[pid] if pid < _grp.size() else -1
+			if g >= 0 and JunkLooks.spec(_g_look[g]).has("room"):  # another large one
+				var other: Vector3 = JunkLooks.look_aabb(_g_look[g], _g_model[g]).size
+				gap = Vector2.ONE * maxf(other.x, other.z) * 0.5
+			var p: Vector3 = inv * sfield.piece_pos[pid]
+			if absf(p.x - mid.x) < box.size.x * 0.5 + gap.x and absf(p.z - mid.z) < box.size.z * 0.5 + gap.y:
+				return true
+	return false
+
+
+## The look of a piece of junk where it lies. A trolley, a washing machine, a fridge or tangled metal
+## wants a wide heap or free ground of its own size, some only near a works: else a small look.
+func _loose_look(pid: int, key: int, offset: float) -> String:
+	var model: String = sfield.piece_model[pid]
+	var look: String = JunkLooks.pick(model, key, offset)
+	var sp: Dictionary = JunkLooks.spec(look)
+	if not sp.has("room"):
+		return look
+	var heap: TrashPiles.Pile = sfield.pile_of(pid)
+	var fits: bool
+	if heap != null:
+		fits = heap.shape.z >= float(sp["room"])
+	else:
+		var at: Transform3D = sfield.piece_xf[pid]
+		if sfield.piece_pose[pid] != 0:
+			at.basis = at.basis * Basis(Vector3.RIGHT, -PI * 0.5)  # drawn flat on its base (_xf)
+		fits = sfield.hex_water[sfield.piece_hex[pid]] == 0 and _near_works(at.origin, sp) \
+			and not _piece_within(at, JunkLooks.look_aabb(look, model), sfield.piece_hex[pid], pid)
+	return look if fits else JunkLooks.pick_small(model, key, offset)
+
+
+## Whether a look that belongs round the works (its "works" metres) is near an industrial base.
+func _near_works(at: Vector3, sp: Dictionary) -> bool:
+	if not sp.has("works"):
+		return true
+	var ko: YardKeepOut = _yard_keep_out()
+	for hub: int in ko.pads if ko != null else {}:
+		if hub < VerdanceSite.KIND_BY_HUB.size() and VerdanceSite.KIND_BY_HUB[hub] == "industrial" \
+				and (ko.pads[hub] as Transform3D).affine_inverse().origin.distance_to(at) < float(sp["works"]):
+			return true
+	return false
+
+
+## The look of a landmark. Large ones (cars) differ from the others within LANDMARK_APART_M where
+## they can. Kept on the landmark, so it is the same when Lumi comes back.
+func _landmark_look(lm: Dictionary) -> String:
+	if not lm.has("look"):
+		var taken := PackedStringArray()
+		for c: int in _cell_props:
+			var other: Dictionary = sfield.landmarks[sfield._cell_landmark[c]] if sfield._cell_landmark.has(c) else {}
+			if other.get("model") == lm["model"] and other.has("look") and (other["pos"] as Vector3).distance_to(lm["pos"]) < LANDMARK_APART_M:
+				taken.append(other["look"])
+		var look: String = JunkLooks.pick_apart(str(lm["model"]), int(lm["hex"]), taken)
+		if JunkLooks.is_rare(look) and piles.rare_near(look, lm["pos"]):
+			taken.append(look)
+			look = JunkLooks.pick_apart(str(lm["model"]), int(lm["hex"]), taken)
+		lm["look"] = look if _near_works(lm["pos"], JunkLooks.spec(look)) else ""
+	return lm["look"]
 
 
 func mound_count() -> int:

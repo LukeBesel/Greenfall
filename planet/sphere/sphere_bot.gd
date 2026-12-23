@@ -104,10 +104,28 @@ func has_goal() -> bool:
 	return goal != Vector3.ZERO
 
 
+## A robot behind the camera moves every third frame, by the whole time since its last move.
+const UNSEEN_EVERY: int = 3
+const UNSEEN_MOST_S: float = 0.15  # never a longer move than this because of it
+const UNSEEN_FROM_M: float = 10.0
+var _owed: float = 0.0
+
+
 func _process(delta: float) -> void:
+	_owed += delta
+	if _owed + delta <= UNSEEN_MOST_S and (Engine.get_process_frames() + get_index()) % UNSEEN_EVERY != 0 and _unseen():
+		return
 	var ht: int = Hitch.t()
-	step(delta)
+	step(_owed)
+	_owed = 0.0
 	Hitch.mark("robot bodies", ht)
+
+
+func _unseen() -> bool:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or cam.global_position.distance_squared_to(global_position) < UNSEEN_FROM_M * UNSEEN_FROM_M:
+		return false
+	return not cam.is_position_in_frustum(global_position) and not cam.is_position_in_frustum(global_position + dir * 1.2)
 
 
 func step(delta: float) -> void:
@@ -149,7 +167,7 @@ func step(delta: float) -> void:
 		var near: Array = swarm.neighbors(self, 8.0)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)
 		# Other bots ahead are steered around like obstacles (both keep right on a head-on).
-		var obs: Array = swarm.obstacles_near(dir, 12.0) if avoid_static else []
+		var obs: Array = swarm.obstacles_round(self, SphereSwarm.NEARBY_M) if avoid_static else []
 		# [orbC] Bots driving the same way (a convoy) only keep their spacing; dodging them made
 		# both weave side to side. Oncoming and parked bots are still steered round.
 		var bots: Array = []
@@ -273,7 +291,7 @@ const KEEP_OUT_M: float = 0.02
 func _keep_out() -> void:
 	if swarm == null:
 		return
-	for o: Array in swarm.obstacles_near(dir, KEEP_OUT_M):
+	for o: Array in swarm.obstacles_round(self, KEEP_OUT_M):
 		var c: Vector3 = o[0]
 		var r: float = float(o[1]) + KEEP_OUT_M
 		var dm: float = dir.angle_to(c) * surface.radius

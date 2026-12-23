@@ -206,10 +206,7 @@ static func _depot_before_walk() -> void:
 	var price: Dictionary = hub.level_def(3).get("cost", {})
 	if hub.level != 2 or not GameState.can_afford_all(price):
 		return
-	var need: Dictionary = GlimDirector.GuideVoice._crossing_budget(_fleet())
-	for key: String in price:
-		need[key] = float(need.get(key, 0)) + float(price[key])
-	if not GameState.can_afford_all(need):
+	if not GameState.can_afford_all(GlimDirector.GuideVoice._depot_budget(hub)):
 		print("%s the Depot waits: Garden Row comes first" % TAG)
 		return
 	if Bellford.on_east(WalkOpening._p.global_position):

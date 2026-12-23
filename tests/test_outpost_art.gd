@@ -53,11 +53,11 @@ func test_bench_keeps_the_parts_camp_moves() -> void:
 	assert_lt(ab.end.z, 0.75, "nothing sticks far out of the front (the E spot is there)")
 	YardArt.bench_state(bench, false, false)
 	assert_true((body.get_node("Scraps") as Node3D).visible, "broken: scraps on the floor")
-	assert_eq(str(body.get_meta("kit_state")), "broken")
+	assert_true(bool(body.get_meta("yard_worn")))
 	YardArt.bench_state(bench, true, false)
 	assert_false((body.get_node("Scraps") as Node3D).visible)
-	assert_eq(str(body.get_meta("kit_state")), "repaired", "a fixed bench is a used bench, not a new one")
-	assert_true(bool(body.get_meta("kit_powered")))
+	assert_false(bool(body.get_meta("yard_worn")))
+	assert_true(bool(body.get_meta("yard_on")))
 
 
 func test_bin_levels_keep_their_sizes_and_mouths() -> void:
@@ -134,8 +134,9 @@ func test_remodelled_structures_stay_inside_their_footprints() -> void:
 	assert_gt(g.position.z, -0.45, "generator back (collider 0.85 deep; only its cable trails out in front)")
 	assert_lt(g.end.y, 1.6, "generator height")
 	assert_gt(g.position.x, -1.7, "only its cable runs off toward the lean-to")
-	var bay: MeshInstance3D = YardArt.bot_bay().mi(0.12)
-	add_child_autofree(bay)
+	var stand := Node3D.new()
+	add_child_autofree(stand)
+	var bay: MeshInstance3D = YardModels.bot_bay(stand)[0]
 	var b: AABB = bay.mesh.get_aabb()
 	assert_almost_eq(b.size.x, 3.25, 0.2, "Bot Bay width (BotBay.SIZE.x 3.2)")
 	assert_lt(b.end.z, 1.35, "nothing past the console at the bay's mouth")

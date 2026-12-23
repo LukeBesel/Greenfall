@@ -50,15 +50,17 @@ func test_a_look_sits_on_its_hosts_base_and_centre_or_pickup_pivot() -> void:
 		assert_almost_eq(box.position.y, host.position.y, 0.002, look + " stands on the host's base")
 		assert_almost_eq(box.get_center().x, center.x, 0.002, look + " centred in x")
 		assert_almost_eq(box.get_center().z, center.z, 0.002, look + " centred in z")
-		var litter: bool = JunkLooks.is_litter(str(JunkLooks.spec(look)["mesh"]))
+		var large: bool = JunkLooks.is_large(str(JunkLooks.spec(look)["mesh"]))
+		var litter: bool = large or JunkLooks.is_litter(str(JunkLooks.spec(look)["mesh"]))
 		if not litter:  # a litter piece is seated on its own side instead (test_litter_lies_on_the_ground)
 			assert_gte(JunkLooks.lie_drop(look), 0.0, look + " is never pushed up")
 		var limit: float = maxf(host.size.length() * 0.577, JunkLooks.MAX_SIZE)
-		assert_lte(box.size.length() * 0.577, limit + 0.001, look + " is drawn no bigger than its model (StartArea's 0.6 m rule, with the 1.1 scale jitter)")
+		if not large:  # true size (test_large_junk_stays_out_of_the_start_area)
+			assert_lte(box.size.length() * 0.577, limit + 0.001, look + " is drawn no bigger than its model (StartArea's 0.6 m rule, with the 1.1 scale jitter)")
 		var near: Mesh = JunkLooks.look_mesh(look, 0)
 		var far: Mesh = JunkLooks.look_mesh(look, 1)
 		assert_eq(near.get_surface_count(), 1, look + " is one draw")
-		var budget: int = JunkLooks.litter_tris(0) if litter else 359
+		var budget: int = JunkLooks.litter_tris(str(JunkLooks.spec(look)["mesh"]), 0) if litter else 359
 		assert_lte(JunkLod._tris(near), budget, look + " near mesh stays within its budget")
 		assert_lt(JunkLod._tris(far), JunkLod._tris(near), look + " far mesh is lighter")
 
@@ -69,8 +71,8 @@ func test_pick_is_stable_and_follows_the_shares() -> void:
 		var a: String = JunkLooks.pick("Television_01", k)
 		assert_eq(a, JunkLooks.pick("Television_01", k))
 		n[a] = int(n.get(a, 0)) + 1
-	var share: float = float(JunkLooks.variants("Television_01")[0]["share"])
-	assert_almost_eq(float(n.get("Television_01#0", 0)) / 4000.0, share, 0.04)
+	var share: float = float(JunkLooks.variants("Television_01")[3]["share"])
+	assert_almost_eq(float(n.get("Television_01#3", 0)) / 4000.0, share, 0.04)
 	assert_eq(JunkLooks.pick("cement_bag", 5), "", "a model without looks draws as itself")
 
 
@@ -135,7 +137,7 @@ func test_litter_kinds_match_the_atlas() -> void:
 		assert_between(s, 1, 3)
 
 
-## The ten litter pieces (assets/litter): all of them turn up, in the shared atlas and the piece
+## The litter pieces (assets/litter): all of them turn up, in the shared atlas and the piece
 ## shader, with their own hand-built reductions at every quality preset.
 func test_every_litter_piece_is_shown_in_one_atlas_at_every_quality() -> void:
 	var was: int = Settings.quality
@@ -150,7 +152,7 @@ func test_every_litter_piece_is_shown_in_one_atlas_at_every_quality() -> void:
 			for lod: int in 2:
 				var mesh: Mesh = JunkLooks.look_mesh(look, lod)
 				var tris: int = JunkLod._tris(mesh)
-				var budget: int = JunkLooks.litter_tris(lod)
+				var budget: int = JunkLooks.litter_tris(piece, lod)
 				assert_between(tris, int(budget * 0.8), budget, "%s lod %d at quality %d" % [look, lod, q])
 				var m: ShaderMaterial = mesh.surface_get_material(0)
 				assert_eq(m.shader.resource_path, JunkLooks.PIECE_SHADER)
@@ -158,6 +160,33 @@ func test_every_litter_piece_is_shown_in_one_atlas_at_every_quality() -> void:
 				assert_almost_eq(mesh.get_aabb().position.y, JunkLooks.look_aabb(look, "").position.y, 0.004, look + " keeps its foot in every reduction")
 	Settings.quality = was
 	assert_eq(used.size(), JunkLooks.LITTER.size(), str(used.keys()))
+	for piece: String in JunkLooks.LITTER:
+		assert_true(ResourceLoader.exists(JunkLooks.litter_path(piece)), piece)
+
+
+func test_thin_litter_is_not_swallowed_by_a_street() -> void:
+	for look: String in JunkLooks.all_looks():
+		var piece: String = str(JunkLooks.spec(look)["mesh"])
+		var height: float = JunkLooks.look_aabb(look, "").size.y
+		var overlap: float = JunkLooks.street_overlap(look, height)
+		if piece.get_slice("_", 0) in ["can", "bottle", "cardboard", "glass", "food", "scrap"] and JunkLooks.is_litter(piece):
+			assert_between(overlap, 0.002, 0.004, look)
+		else:
+			assert_almost_eq(overlap, clampf(height * 0.1, 0.002, 0.018), 0.0001, look)
+
+
+func test_feet_find_the_lowest_point_in_any_pose() -> void:
+	for look: String in ["Barrel_01#0", "Barrel_01#1", "old_tyre#2", "cardboard_box_01#3"]:
+		var points: PackedVector3Array = JunkLooks.look_mesh(look, 0).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for k: int in 12:
+			var b := Basis.from_euler(Vector3(k * 0.9, k * 1.7, k * 0.4))
+			var low: float = INF
+			for v: Vector3 in points:
+				low = minf(low, (b * v).y)
+			var found: float = INF
+			for v: Vector3 in JunkLooks.feet(JunkLooks.host(look), look):
+				found = minf(found, (b * v).y)
+			assert_between(found - low, -0.0001, 0.014, look)
 
 
 ## Lying or standing, a litter piece's lowest point is where its host's was: neither floating nor buried.
@@ -170,7 +199,8 @@ func test_litter_lies_on_the_ground() -> void:
 	view.setup(field)
 	var up: Vector3 = grid.centers[0]
 	for look: String in JunkLooks.all_looks():
-		if not JunkLooks.is_litter(str(JunkLooks.spec(look)["mesh"])):
+		var piece: String = str(JunkLooks.spec(look)["mesh"])
+		if not (JunkLooks.is_litter(piece) or JunkLooks.is_large(piece)):
 			continue
 		var model: String = JunkLooks.host(look)
 		for pose: int in 2:
@@ -185,3 +215,87 @@ func test_litter_lies_on_the_ground() -> void:
 			for v: Vector3 in JunkLooks.look_mesh(look, 0).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
 				low = minf(low, (xf * v - field.terrain.ground(up)).dot(up))
 			assert_almost_eq(low, 0.0, 0.004, "%s pose %d" % [look, pose])
+
+
+## Cars, trolleys and washing machines: true size, each in its own maps, on the ground at every
+## quality and distance, as a loose piece and as a landmark.
+func test_large_junk_is_whole_at_every_quality() -> void:
+	var was: int = Settings.quality
+	var used: Dictionary = {}
+	for look: String in JunkLooks.all_looks():
+		var piece: String = str(JunkLooks.spec(look)["mesh"])
+		if not JunkLooks.is_large(piece):
+			continue
+		used[piece] = true
+		for q: int in 4:
+			Settings.quality = q
+			for lod: int in 2:
+				var mesh: Mesh = JunkLooks.look_mesh(look, lod)
+				var budget: int = JunkLooks.litter_tris(piece, lod)
+				assert_between(JunkLod._tris(mesh), int(budget * 0.8), budget, "%s lod %d at quality %d" % [look, lod, q])
+				var m: ShaderMaterial = mesh.surface_get_material(0)
+				assert_eq((m.get_shader_parameter("albedo_tex") as Texture2D).resource_path, "res://assets/junk/%s/%s_color.png" % [piece, piece])
+			var tris: int = SphereJunkView.LANDMARK_TRIS[q]
+			var art: Dictionary = JunkLooks.landmark(look, tris)
+			assert_between(JunkLod._tris(art["mesh"]), mini(int(tris * 0.6), 10000), tris, look + " as a landmark")
+			assert_almost_eq((art["box"] as AABB).position.y, 0.0, 0.001)
+	Settings.quality = was
+	assert_eq(used.size(), JunkLooks.LARGE.size(), str(used.keys()))
+
+
+## Large junk is over the start area's 0.6 m: only models too heavy to be laid there wear it.
+func test_large_junk_stays_out_of_the_start_area() -> void:
+	for look: String in JunkLooks.all_looks():
+		if not JunkLooks.is_large(str(JunkLooks.spec(look)["mesh"])):
+			continue
+		var model: String = JunkLooks.host(look)
+		for t: Dictionary in Economy.junk_types.values() if Economy.junk_types is Dictionary else Economy.junk_types:
+			for m: Dictionary in t["models"]:
+				assert_true(str(m["id"]) != model or float(m["vol"]) >= Pace.MEDIUM_VOL, model + " is never laid in the start area")
+
+
+func test_neighbours_take_different_cars() -> void:
+	assert_eq(JunkLooks.large_choices("covered_car").size(), 6)
+	var rare: int = 0
+	for k: int in 2000:
+		rare += 1 if JunkLooks.is_rare(JunkLooks.pick_apart("covered_car", k, PackedStringArray(["covered_car#0", "covered_car#1"]))) else 0
+	assert_between(rare, 100, 220, "the hatchback stays rare where neighbours take other cars")
+	assert_eq(JunkLooks.large_choices("old_tyre").size(), 0, "nothing large")
+	var taken := PackedStringArray()
+	for k: int in 5:
+		var look: String = JunkLooks.pick_apart("covered_car", 77, taken)
+		assert_false(taken.has(look))
+		taken.append(look)
+	assert_eq(JunkLooks.pick_apart("covered_car", 77, taken), JunkLooks.pick("covered_car", 77), "none left: its own")
+
+
+func test_a_long_thing_follows_the_slope() -> void:
+	var up := Vector3(0.0, 500.0, 0.0)
+	var ground := func(d: Vector3) -> Vector3: return d * ((500.0 + d.x * 500.0 * 0.2) / d.y)
+	var box := AABB(Vector3(-1, 0, -2), Vector3(2, 1, 4))
+	var xf: Transform3D = JunkLooks.on_slope(Transform3D(Basis(Vector3.UP, 1.1), up), box, ground)
+	for k: int in 4:
+		var foot: Vector3 = xf * Vector3(-1.0 + 2.0 * (k % 2), 0.0, -2.0 + 4.0 * float(k > 1))
+		assert_almost_eq(foot.y, 500.0 + foot.x * 0.2, 0.02)
+
+
+## A dumpster is only ever a landmark, and a place too small for large junk gets a small look.
+func test_landmark_looks_and_small_looks() -> void:
+	var seen: Dictionary = {}
+	for k: int in 400:
+		assert_eq(JunkLooks.pick("metal_trash_can", k), "", "never a loose piece")
+		seen[JunkLooks.pick("metal_trash_can", k, 0.0, true)] = true
+		for model: String in ["vintage_microwave", "rusted_wheel_rim_01"]:
+			var small: String = JunkLooks.pick_small(model, k)
+			assert_false(JunkLooks.spec(small).has("room"), small)
+			if not JunkLooks.spec(JunkLooks.pick(model, k)).has("room"):
+				assert_eq(small, JunkLooks.pick(model, k), "what fits anyway stays")
+	assert_true(seen.has("metal_trash_can#0"))
+
+
+## Anything taller or wider than its model by far says how much room it wants.
+func test_large_loose_looks_ask_for_room() -> void:
+	for look: String in JunkLooks.all_looks():
+		var sp: Dictionary = JunkLooks.spec(look)
+		if JunkLooks.is_large(str(sp["mesh"])) and not sp.has("landmark") and JunkLooks.host(look) not in ["covered_car", "electric_stove"] and JunkLooks.look_aabb(look, "").size.length() > 1.2:
+			assert_gt(float(sp.get("room", 0.0)), 1.0, look)

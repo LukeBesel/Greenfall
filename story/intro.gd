@@ -568,7 +568,7 @@ func _game_site() -> Node3D:
 
 ## A rewatch can start now: nothing else owns the screen and Lumi is near the pod.
 func can_replay() -> bool:
-	if running or ending or _waiting or world == null or world.get("patch") == null:
+	if running or ending or _waiting or world == null or world.get("patch") == null or StoryScene.busy(world):
 		return false
 	var site: Node3D = _game_site()
 	return site != null and (world.patch as Node3D).global_position.distance_to(site.global_position) <= REWATCH_NEAR_M

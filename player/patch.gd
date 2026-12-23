@@ -374,8 +374,18 @@ func place_on_sphere(pos: Vector3, fwd: Vector3, keep_height: bool = false) -> v
 	_prev_vel = Vector3.ZERO
 
 
+## During his own physics tick each stat is worked out once: a tick asks for about 16.
+var _tick_stats: Dictionary = {}
+var _in_tick: bool = false
+
 func stat(id: String) -> float:
-	return Economy.stat(id)
+	if not _in_tick:
+		return Economy.stat(id)
+	var v: Variant = _tick_stats.get(id)
+	if v == null:
+		v = Economy.stat(id)
+		_tick_stats[id] = v
+	return v
 
 
 func capacity() -> float:
@@ -399,6 +409,18 @@ func carry_cap() -> int:
 
 func _physics_process(delta: float) -> void:
 	input.update(delta)
+	var keys := input as SphereInput
+	if keys:
+		keys.hold_screens(true)
+	_in_tick = true
+	_tick(delta)
+	_in_tick = false
+	_tick_stats.clear()
+	if keys:
+		keys.hold_screens(false)
+
+
+func _tick(delta: float) -> void:
 	# The input source may take Lumi out of play inside this tick (the autoplay bot boards the
 	# rocket: HubHop disables him, which takes his body out of the physics space at once). The
 	# rest of the tick then moved a body with no space: 'Parameter "space" is null' in
@@ -425,7 +447,7 @@ func _physics_process(delta: float) -> void:
 		_handle_scoop(delta)
 	_handle_interact()
 	_update_stack(delta)
-	_update_hints(delta)
+	_tick_hints(delta)
 
 
 # --- Movement -----------------------------------------------------------------
@@ -1866,6 +1888,21 @@ func _update_stack(delta: float) -> void:
 
 
 # --- Hints / idle ---------------------------------------------------------------
+
+var _hint_frame: int = -1
+var _hint_dt: float = 0.0
+
+
+## What only the picture shows (the prompt, the aim ring, where he looks). A slow computer runs
+## several physics ticks before each picture: only the first of them works this out.
+func _tick_hints(delta: float) -> void:
+	_hint_dt += delta
+	if _hint_frame == Engine.get_process_frames():
+		return
+	_hint_frame = Engine.get_process_frames()
+	_update_hints(_hint_dt)
+	_hint_dt = 0.0
+
 
 func _update_hints(delta: float) -> void:
 	prompt_bill.clear()
