@@ -104,3 +104,18 @@ func test_an_erased_game_is_not_put_back_from_a_backup() -> void:
 	f.close()
 	assert_eq(SaveManager.restore_missing(SaveManager.save_dir()).size(), 0)
 	assert_false(SaveManager.has_save())
+
+
+## Both copies of the profile gone: the worlds were found again, but the drive the player had paid
+## for was not, although every world's save names it.
+func test_a_lost_profile_keeps_the_drive_its_worlds_name() -> void:
+	CradleMode.persist = true
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.stats["drive_tier"] = 5
+	assert_true(SaveManager.save_game(false))
+	assert_true(FileAccess.file_exists(SaveManager.slot_path()))
+	for f: String in DirAccess.get_files_at(SaveManager.save_dir()):
+		if f.begins_with("profile."):
+			DirAccess.remove_absolute(SaveManager.save_dir().path_join(f))
+	CradleMode.load_profile()
+	assert_eq(Homeward.drive(), 5)
