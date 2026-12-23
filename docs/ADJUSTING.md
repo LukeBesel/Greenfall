@@ -332,6 +332,12 @@ Nothing stands after a landing. The start yard has the crashed pod, a broken wor
 
 Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
+**Where each machine of the start yard stands: `VerdanceSite.START_YARD_ANCHORS`** (metres from the pad's middle, north is -z; used by the start yard of every planet unless its own builder says otherwise). Every machine has ground of its own with room to walk round it. The feeder pad and the recycler have anchors too (`stations`, `recycler`), and the belts are built to fit between them. After moving anything, run `tests/test_yard_spots.gd`, `tests/test_hub_sites.gd`, and the check that builds everything and measures the real models:
+
+`godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
+
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime and Tidewell have yards built by their own planet's code and still need a plan of their own.
+
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
