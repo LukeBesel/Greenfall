@@ -34,10 +34,10 @@
     "hide_egg_where": ["new_world"]
   },
   "tech": [
-    {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Verdance needs Ochre's drill to recover beyond 68%."},
-    {"id": "tide_pump", "name": "Tide Pump", "planet": "tidewell", "at": 0.25, "desc": "Verdance needs Tidewell's pump to recover beyond 80%."},
-    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Verdance needs Rime's beacon to recover beyond 90%."},
-    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Verdance needs Anvil's forge heat for its final 3%."}
+    {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Ochre's drill lets Verdance recover beyond 68%."},
+    {"id": "tide_pump", "name": "Tide Pump", "planet": "tidewell", "at": 0.25, "desc": "Tidewell's pump lets Verdance recover beyond 80%."},
+    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Rime's beacon lets Verdance recover beyond 90%."},
+    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Anvil's forge heat lets Verdance recover its final 3%."}
   ],
   "relics": {
     "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the two suns. It holds a little of Ochre's light."},
