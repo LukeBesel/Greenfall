@@ -2198,15 +2198,15 @@ msgstr "Kein freier Roboter kommt dorthin. Wähle einen näheren Block."
 msgid "Robots heading there or working: %d"
 msgstr "Roboter unterwegs oder schon dort im Einsatz: %d"
 
-#: robots/sphere/sphere_crew.gd:2466
+#: robots/sphere/sphere_crew.gd:2482
 msgid "%s is free! Back to work."
 msgstr "%s ist frei! Weiter geht’s."
 
-#: robots/sphere/sphere_crew.gd:2488
+#: robots/sphere/sphere_crew.gd:2504
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s steckt im Sand fest! Öffne Junos Karte und geh zu „Hilfe“."
 
-#: robots/sphere/sphere_crew.gd:2488
+#: robots/sphere/sphere_crew.gd:2504
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s steckt im Schlamm fest! Öffne Junos Karte und geh zu „Hilfe“."
 
@@ -4312,27 +4312,27 @@ msgstr "nach einer Bildraten-Prüfung gesenkt"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Grafik auf %s gestellt, damit alles flüssig läuft. Du kannst das in den Einstellungen ändern."
 
-#: systems/remote_progress.gd:706
+#: systems/remote_progress.gd:708
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Deine Roboter haben auf %s weitergearbeitet, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:708
+#: systems/remote_progress.gd:710
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Deine Roboter haben %s %% von %s gereinigt, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
+#: systems/remote_progress.gd:733 systems/remote_progress.gd:739
 msgid "No world in view."
 msgstr "Keine Welt im Blick."
 
-#: systems/remote_progress.gd:733
+#: systems/remote_progress.gd:735
 msgid "A care package is already on its way."
 msgstr "Ein Hilfspaket ist schon unterwegs."
 
-#: systems/remote_progress.gd:739
+#: systems/remote_progress.gd:741
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Mit einem Hilfspaket räumt dieses Team auch nicht schneller auf."
 
-#: systems/remote_progress.gd:741
+#: systems/remote_progress.gd:743
 msgid "Needs %s."
 msgstr "Braucht %s."
 
@@ -23604,12 +23604,12 @@ msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
 msgstr "Sam hat hier oben im Schatten gegessen. Ich glaube, er hat seine Brille vergessen."
 
 #: data/planets/ochre/route.json:objectives[ochre_green].text
-msgid "Clean 2% of Ochre"
-msgstr "Säubere 2 % von Ochre"
+msgid "Clean 1% of Ochre"
+msgstr "Säubere 1 % von Ochre"
 
 #: data/planets/ochre/route.json:objectives[ochre_green].short
-msgid "Ochre to 2%"
-msgstr "Ochre zu 2 %"
+msgid "Ochre to 1%"
+msgstr "Ochre zu 1 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_green].desc
 msgid "Clean the marked hexes. Grass follows the water downhill."
@@ -23636,12 +23636,12 @@ msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Auf Ochre gibt es jetzt Wasser. Das Depot kann mitwachsen."
 
 #: data/planets/ochre/route.json:objectives[ochre_seed].text
-msgid "Clean 5% of Ochre"
-msgstr "Säubere 5 % von Ochre"
+msgid "Clean 2% of Ochre"
+msgstr "Säubere 2 % von Ochre"
 
 #: data/planets/ochre/route.json:objectives[ochre_seed].short
-msgid "Ochre to 5%"
-msgstr "Ochre zu 5 %"
+msgid "Ochre to 2%"
+msgstr "Ochre zu 2 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_seed].desc
 msgid "Clean marked hexes near any base. Your crews help too."
@@ -23668,12 +23668,12 @@ msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scrat
 msgstr "Die Spiegel stehen knietief im Sand. Sifter räumen ihn weg, ohne einen Kratzer zu machen."
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 8% of Ochre"
-msgstr "Säubere 8 % von Ochre"
+msgid "Clean 3% of Ochre"
+msgstr "Säubere 3 % von Ochre"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].short
-msgid "Ochre to 8%"
-msgstr "Ochre auf 8 %"
+msgid "Ochre to 3%"
+msgstr "Ochre zu 3 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].desc
 msgid "Fly to new bases. Each one you wake cleans while you’re away."
@@ -23700,12 +23700,12 @@ msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "Die Spiegel haben Licht übrig. Gib dem Depot ein Dach, das Strom macht."
 
 #: data/planets/ochre/route.json:objectives[ochre_charge].text
-msgid "Clean 11% of Ochre"
-msgstr "Säubere 11 % von Ochre"
+msgid "Clean 4% of Ochre"
+msgstr "Säubere 4 % von Ochre"
 
 #: data/planets/ochre/route.json:objectives[ochre_charge].short
-msgid "Ochre to 11%"
-msgstr "Ochre auf 11 %"
+msgid "Ochre to 4%"
+msgstr "Ochre zu 4 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_charge].desc
 msgid "Clean marked hexes near any base. Every crew counts."
@@ -23730,22 +23730,6 @@ msgstr "In der Bot-Bucht. Die Dünen zwischen den Basen sind ihr Revier."
 #: data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five drums could keep up."
 msgstr "Der Schlot brennt, und die Dünen ringsum sind locker. Fünf Trommeln könnten das schaffen."
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "Säubere 15 % von Ochre"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].short
-msgid "Ochre to 15%"
-msgstr "Ochre zu 15 %"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].desc
-msgid "Help the crews clear the dust while WREN traces the signal."
-msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].lines
-msgid "There's a voice under the static. Let's see if we can get a fix on it."
-msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
 
 #: data/planets/ochre/route.json:objectives[ochre_lamp_1].text
 msgid "Light the first lamp"
@@ -23966,6 +23950,22 @@ msgstr "Drück am Funkturm des Depots {interact}."
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
 msgstr "Das war die letzte Lampe. Der Schalter für die Strecke ist am Turm beim Depot. Gehen wir nach Hause."
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].text
+msgid "Clean 15% of Ochre"
+msgstr "Säubere 15 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].short
+msgid "Ochre to 15%"
+msgstr "Ochre zu 15 %"
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].desc
+msgid "Help the crews clear the dust while WREN traces the signal."
+msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].lines
+msgid "There's a voice under the static. Let's see if we can get a fix on it."
+msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].text
 msgid "Answer the call from OH-7"
@@ -25170,6 +25170,24 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Clean 5% of Ochre"
+#~ msgstr "Säubere 5 % von Ochre"
+
+#~ msgid "Ochre to 5%"
+#~ msgstr "Ochre zu 5 %"
+
+#~ msgid "Clean 8% of Ochre"
+#~ msgstr "Säubere 8 % von Ochre"
+
+#~ msgid "Ochre to 8%"
+#~ msgstr "Ochre auf 8 %"
+
+#~ msgid "Clean 11% of Ochre"
+#~ msgstr "Säubere 11 % von Ochre"
+
+#~ msgid "Ochre to 11%"
+#~ msgstr "Ochre auf 11 %"
 
 #~ msgid "Distance rolled"
 #~ msgstr "Strecke gerollt"
