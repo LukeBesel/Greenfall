@@ -194,8 +194,11 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 		return "no field"
 	var f: HexField = world.field
 	var yard: float = float(cfg().get("yard_radius", 9.0))
+	var lumi: Node3D = world.get("patch") as Node3D
 	for c: Vector2i in footprint(type_id, cell, rot):
 		var p := Vector3((c.x + 0.5) * grid(), 0.0, (c.y + 0.5) * grid())
+		if lumi != null and lumi.is_inside_tree() and _lumi_on(lumi, c):
+			return TranslationServer.translate("Something is already here")
 		if _globe:  # [orbB] the site's yard has its machines at anchors, and buildings with colliders
 			p.y = ground_y(p)
 			if _near_anchor(p):
@@ -218,6 +221,16 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 		if _occupied.has(c) and int(_occupied[c]) != ignore_item:
 			return TranslationServer.translate("Something is already here")
 	return ""
+
+
+## Lumi's body (a 0.5 m round column) reaches onto cell `c`: nothing is put down on him (the
+## solid check below leaves his physics layer out, and a statue stood round him).
+func _lumi_on(lumi: Node3D, c: Vector2i) -> bool:
+	var l: Vector3 = to_local(lumi.global_position) if is_inside_tree() else lumi.global_position
+	var g: float = grid()
+	var dx: float = maxf(maxf(c.x * g - l.x, l.x - (c.x + 1) * g), 0.0)
+	var dz: float = maxf(maxf(c.y * g - l.z, l.z - (c.y + 1) * g), 0.0)
+	return Vector2(dx, dz).length() < Patch.BODY_R
 
 
 func item_at(cell: Vector2i) -> int:
