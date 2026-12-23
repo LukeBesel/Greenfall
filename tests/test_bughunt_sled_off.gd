@@ -9,12 +9,22 @@ const R: float = 1840.0
 const DT: float = 1.0 / 60.0
 
 
+class Screen:
+	extends Node
+	var is_open: bool = false
+
+
 class Yard:
 	extends Node3D
 	var field: HexField = null
 	var sky_director: Node = null
 	var orbit: SliceOrbit
 	var bench: Vector3 = Vector3.INF
+	var upgrades := Screen.new()
+	var depot: Depot = null
+
+	func _ready() -> void:
+		add_child(upgrades)
 
 	func near_bench() -> bool:
 		return bench != Vector3.INF and _lumi().global_position.distance_to(bench) < 3.2
@@ -133,3 +143,47 @@ func test_over_a_deck_the_sled_is_left_on_the_deck() -> void:
 	_lumi._move(DT)
 	_sled.dismount()
 	assert_almost_eq(_high(), 0.75, 0.1, "on the boards, neither in the air nor under them")
+
+
+func test_at_the_workbench_e_opens_it_after_the_ride_and_then_rides_on() -> void:
+	_world.bench = _lumi.global_position + Vector3(0, 0, -2)
+	_sled.mount()
+	_run(0.5)
+	assert_eq(_world.interact_prompt(_lumi), "E   Open the workbench", "(set-up) on offer while he rides")
+	_sled.dismount()
+	assert_true(_world.near_bench())
+	assert_false(_sled.takes_e(), "he rode up to the workbench: it has E")
+	assert_eq(_world.interact_prompt(_lumi), "E   Open the workbench", "and the screen still offers it")
+	_world.upgrades.is_open = true
+	_sled._process(0.1)
+	_world.upgrades.is_open = false
+	assert_true(_sled.takes_e(), "it has been open: E rides on")
+	_sled.mount()
+	_sled.dismount()
+	assert_false(_sled.takes_e())
+	_lumi.global_position = _world.bench + Vector3(0, 0, -30)
+	_sled._process(0.1)
+	_lumi.global_position = _sled.global_position + Vector3(1, 0, 0)
+	assert_true(_sled.takes_e(), "walked off and back to the sled: he rides again")
+
+
+func test_the_screen_says_ride_when_e_rides_beside_a_bale() -> void:
+	var bale := JunkCube.create(BigNum.from_float(1.0), {})
+	_world.add_child(bale)
+	bale.freeze = true
+	bale.global_position = _lumi.global_position + Vector3(0, 0.45, -0.9)
+	_sled.global_position = _lumi.global_position + Vector3(20, 0, 0)
+	_lumi._update_hints(DT)
+	assert_eq(_lumi.prompt, "pick_up", "away from the sled the bale has E")
+	_sled.global_position = _lumi.global_position + Vector3(2, 0, 0)
+	_lumi._update_hints(DT)
+	assert_true(_sled.takes_e(), "(set-up) E rides the sled")
+	assert_eq(_lumi.prompt, "E   " + tr("Ride the hover-sled"), "a bale at his feet: the screen says what E does")
+	_world.depot = Depot.new()
+	_world.depot.bare = true
+	_world.add_child(_world.depot)
+	_world.depot.global_position = _lumi.global_position + Vector3(0, 0, 60)
+	_lumi.pick_up(bale)
+	_lumi._update_hints(DT)
+	assert_true(_sled.takes_e(), "(set-up) E rides the sled, bales and all")
+	assert_eq(_lumi.prompt, "E   " + tr("Ride the hover-sled"), "and with a bale in his hands")

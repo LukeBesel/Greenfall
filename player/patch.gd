@@ -1983,6 +1983,12 @@ func _update_hints(delta: float) -> void:
 			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if _look_pid >= 0:
 			look = world.field.piece_pos[_look_pid]
+	# The parked sled reads E before he does (HoverSled._unhandled_input), also over a bale or with one
+	# in his hands. The screen said "pick up" then, and E rode the sled.
+	var sites := OrbitSites.of(world)
+	var ride: String = sites.interact_prompt() if sites else ""
+	if ride != "":
+		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
 	if _cubing > 0.0 and near_cube == null and not _at_build_spot():

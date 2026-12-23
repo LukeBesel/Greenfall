@@ -28,7 +28,7 @@ const GLOW := Color(0.3, 0.88, 1.0)
 var lumi: Patch
 var tier: int = 1
 var mounted: bool = false
-var _got_off: bool = false  # until Lumi has walked out of REACH
+var _got_off: bool = false  # until Lumi has walked out of REACH, or has had the workbench open
 var _saved: Dictionary = {}
 var _model: Node3D
 var _mesh: MeshInstance3D
@@ -79,7 +79,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _got_off and lumi and is_inside_tree() and global_position.distance_to(lumi.global_position) > REACH:
+	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH or _bench_open()):
 		_got_off = false
 	_own_t -= delta
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
@@ -192,7 +192,7 @@ func prompt() -> String:
 func takes_e() -> bool:
 	if lumi == null or mounted or _calling or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return false  # [v1yard] not there until it is bought
-	return not _bale_first() and not _rocket_first()  # [O081] Patch's "pick up" prompt has E
+	return not _bale_first() and not _rocket_first() and not _bench_first()  # [O081] Patch's "pick up" prompt has E
 
 
 ## The rocket in reach (OrbitSites marks it "over_sled"). The nearer of the two has E, except right
@@ -203,6 +203,18 @@ func _rocket_first() -> bool:
 	if not e.get("over_sled", false):
 		return false
 	return _got_off or (e["node"] as Node3D).global_position.distance_to(lumi.global_position) < global_position.distance_to(lumi.global_position)
+
+
+## The workbench right after a ride: whoever rides up to it wants to open it. The screen offered it
+## while he rode, the first E got him off and every E after that put him back on the sled. Once it has
+## been open E is the sled's again, so he can ride on.
+func _bench_first() -> bool:
+	return _got_off and lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
+
+
+func _bench_open() -> bool:
+	var screen: Variant = lumi.world.get("upgrades") if lumi.world else null
+	return screen is Node and bool((screen as Node).get("is_open"))
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
