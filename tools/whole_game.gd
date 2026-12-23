@@ -14,6 +14,8 @@ extends RefCounted
 ##       and Continue.
 ##   --whole-game=visit --whole-game-to=0
 ##       flies to a planet Lumi has been to, by the map, and checks its crew and pay.
+##   --whole-game=crews
+##       only prints what the robots on the planets left behind have done and still have to do.
 ## Prints [whole-game] lines and exits 1 on a failure. It gives no money, robots, land or bases; it does
 ## set Lumi down beside the rocket instead of walking there.
 
@@ -43,6 +45,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _fly(so)
 		"museum":
 			await _museum(so)
+		"crews":
+			_crews()
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
@@ -245,6 +249,19 @@ static func _visited(k: int) -> void:
 		WalkPlanets._check(WalkPlanets._save_on_disk(j), "%s's save is on disk" % pn)
 		WalkPlanets._check(not (snap.get("robots", []) as Array).is_empty(), "%s's robots are still in its save (%d)" % [pn, (snap.get("robots", []) as Array).size()])
 		WalkPlanets._check(Museum.unlocked(str(Homeward.planet_def(j).get("id", ""))), "%s's Museum is unlocked" % pn)
+
+
+static func _crews() -> void:
+	for w: Dictionary in RemoteProgress.visited_worlds():
+		if RemoteProgress.is_current_world(w):
+			continue
+		var snap: Dictionary = RemoteProgress.snapshot(w)
+		var now: Dictionary = RemoteProgress.pending(snap, w)
+		print("%s %s: %.1f min away, %.2f%% clean when left, +%.2f%% since, %.0f to be paid" % [TAG, str(snap.get("name", "?")),
+			RemoteProgress.away_s(w) / 60.0, float(snap.get("share", 0.0)) * 100.0, float(now.get("gain", 0.0)) * 100.0, float(now.get("cubes", 0.0))])
+		for h: Dictionary in snap.get("hubs", []):
+			print("%s   base at cell %d: %d robots, %d dirty cells in reach, %.0f units on land, %.0f on water" % [TAG, int(h["cell"]),
+				(h["robots"] as Array).size(), int(h["dirty"]), float(h["land_units"]), float(h["water_units"])])
 
 
 static func _wait_away(tree: SceneTree) -> void:
