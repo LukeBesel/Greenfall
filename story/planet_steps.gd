@@ -35,8 +35,34 @@ static func finds_here(key: String) -> int:
 		"treasures_found":
 			return Treasures.found_on(p)
 		"cds_found":
+			if not Tunes.first_cd_found():
+				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
 			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
 	return -1
+
+
+## [tw-finds] Where the nearest keepsake or CD of this base still lies, for a card step that asks
+## for one: null when nothing is left here. The step waits for the find, so the beam shows it.
+static func find_spot(world: Node, key: String) -> Variant:
+	var sites: OrbitSites = OrbitSites.of(world)
+	var patch: Node3D = world.get("patch") as Node3D
+	if sites == null or patch == null or not is_instance_valid(sites.so.hub_frame):
+		return null
+	var finds: Treasures = sites.so.hub_frame.node("Treasures") as Treasures
+	if finds == null:
+		return null
+	var best: Variant = null
+	var best_d: float = INF
+	for e: Dictionary in finds.placed:
+		if (e["def"] as Dictionary).has("cd") != (key == "cds_found") or bool(e.get("taken", false)) \
+				or not is_instance_valid(e["node"]) or Treasures.is_kept(str(e["id"])):
+			continue
+		var at: Vector3 = (e["node"] as Node3D).global_position
+		var d: float = patch.global_position.distance_to(at)
+		if d < best_d:
+			best_d = d
+			best = at
+	return best
 
 
 ## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,

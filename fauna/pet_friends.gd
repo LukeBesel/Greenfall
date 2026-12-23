@@ -3,11 +3,18 @@ extends Node3D
 ## no wallet or robot collection. The Yard registry handles remapped interact.
 const Pets := preload("res://fauna/trail_cat.gd")
 const Rig := preload("res://fauna/locker_kitten.gd")
+## A cat is put down hidden a little before it can be seen. The first one brings 15 new pipelines:
+## made while it is hidden they wait for no picture; shown at once they stopped the game (up to 1.2 s).
+const PLACE_M: float = 64.0
+const SHOW_M: float = 48.0
+const READY_MS: int = 1500
 var orbit: SliceOrbit
 var registry: Interactables
 var spots: Dictionary = {}
 var nearby: Dictionary = {}
 var poll := 0.0
+var shown_from: Dictionary = {}  # id -> when it may show, ms
+var unposed: Dictionary = {}  # id -> seconds since its last pose
 
 static func attach(so: SliceOrbit) -> void:
 	if not so.w or so.has_node("PetFriends"):
@@ -40,21 +47,38 @@ func _process(delta: float) -> void:
 	if poll <= 0:
 		poll = 0.25
 		for id: int in spots:
-			if not nearby.has(id) and p.global_position.distance_to(spots[id]) < 44:
+			if not nearby.has(id) and p.global_position.distance_to(spots[id]) < PLACE_M:
 				_place(id, TargetReach.beacon_point(orbit.w, spots[id]))
+				(nearby[id] as Node3D).visible = false
+				shown_from[id] = Time.get_ticks_msec() + READY_MS
 	for id: int in nearby:
 		var pet: Node3D = nearby[id]
 		var d := p.global_position.distance_to(pet.global_position)
-		pet.visible = d < 48 and orbit.cam.view == "follow" and not p.cine_hold
+		var ready_ms: int = shown_from.get(id, 0)
+		pet.visible = d < SHOW_M and Time.get_ticks_msec() >= ready_ms and orbit.cam.view == "follow" and not p.cine_hold
 		if not pet.visible:
 			continue
 		var up := pet.global_position.normalized()
 		var look := (p.global_position-pet.global_position).slide(up)
 		if look.length_squared() > 0.04:
 			pet.global_basis = Basis.looking_at(look.normalized(), up)
-		var body := pet.get_child(0) as Rig
-		body.pose(0,delta,d > 3)
+		var owed: float = float(unposed.get(id, 0.0)) + delta
+		if owed >= pose_wait(d) and _on_screen(pet.global_position + up * 0.3):
+			(pet.get_child(0) as Rig).pose(0, minf(owed, 0.25), d > 3)
+			owed = 0.0
+		unposed[id] = owed
 		pet.get_child(1).visible = d < 28
+
+## Seconds between two poses at this distance. Every pose skins all of the cat's meshes again, and
+## from 28 m it is about eight pixels tall.
+static func pose_wait(d: float) -> float:
+	return 0.0 if d < 16.0 else (1.0 / 15.0 if d < 28.0 else 0.2)
+
+
+func _on_screen(p: Vector3) -> bool:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	return cam == null or cam.is_position_in_frustum(p)
+
 
 func toggle_route(id: int) -> void:
 	if not spots.has(id) or Pets.owned(id):

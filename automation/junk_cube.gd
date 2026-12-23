@@ -13,8 +13,14 @@ const SCRAP := ["metal", "plastic", "glass", "rubber", "electronics", "paper"]
 var value: BigNum = BigNum.zero()
 var info: Dictionary = {}
 var size: float = 0.55
-var carried: bool = false
-var claimed: bool = false  # being sucked into a depot
+var carried: bool = false:
+	set(v):
+		carried = v
+		_stir()
+var claimed: bool = false:  # being sucked into a depot
+	set(v):
+		claimed = v
+		_stir()
 ## [orbit] Radius of the round planet the cubes live on (0 = a flat district). Gravity there is
 ## radial (a point-gravity Area3D set up by the planet scene).
 static var planet_radius: float = 0.0
@@ -118,6 +124,9 @@ func _ready() -> void:
 	add_child(_shape)
 	_unstick_frames = 2
 	body_entered.connect(_on_body_entered)
+	sleeping_state_changed.connect(func() -> void:
+		if not sleeping:
+			_stir())
 	_spawn_time = Time.get_ticks_msec() / 1000.0
 
 
@@ -137,6 +146,8 @@ func _physics_process(delta: float) -> void:
 			seat()
 			_park(true)
 			GameState.inc_stat("cubes_fell")
+		if _park_n == 0 and _at_rest():
+			_rest()
 	elif global_position.y < -20.0 and not carried:
 		# Fell out of the world: put it back near the hub.
 		global_position = Vector3(randf_range(-1, 1), 2.0, randf_range(2, 4))
@@ -155,6 +166,74 @@ const PARK_EVERY: int = 12      # physics frames between checks (staggered per b
 
 var parked: bool = false
 var _park_n: int = PARK_EVERY  # the first tick checks at once (a loaded save: no ground yet)
+
+
+# --- [grow] At rest -----------------------------------------------------------------------------
+## An hour of play leaves a hundred and more bales lying about, and each ran its script on every
+## physics tick: a cost that grew all session, several times a frame on a slow computer (more ticks to
+## a frame). A bale asleep or frozen has nothing to do between park checks, so it switches its own tick
+## off and one RestWatch looks at each every REST_EVERY ticks. Anything that moves, takes or claims it
+## switches the tick on again at once (_stir).
+const REST_EVERY: int = 48  # under a second; a parked bale has BODY_NEAR_M (48 m) in hand
+static var _watch: RestWatch
+var _rest_i: int = -1  # its place in _watch.bales; -1: its own tick runs
+
+
+class RestWatch:
+	extends Node
+	var bales: Array[JunkCube] = []
+	var _n: int = 0
+
+	func _physics_process(_delta: float) -> void:
+		_n = (_n + 1) % REST_EVERY
+		var i: int = _n
+		while i < bales.size():
+			var b: JunkCube = bales[i]
+			b._rest_check()
+			if i < bales.size() and bales[i] == b:  # else it woke and the last bale took its place
+				i += REST_EVERY
+
+
+func _at_rest() -> bool:
+	# A frozen bale's _unstick_frames wait for it to wake (_park_tick sets them again then).
+	return (freeze or (sleeping and _unstick_frames <= 0)) and not carried and not claimed and _land_cooldown <= 0.0
+
+
+func _rest() -> void:
+	if _rest_i >= 0:
+		return
+	if not is_instance_valid(_watch):
+		_watch = RestWatch.new()
+		_watch.name = "BaleRestWatch"
+		get_tree().root.add_child(_watch)
+	_rest_i = _watch.bales.size()
+	_watch.bales.append(self)
+	set_physics_process(false)
+
+
+func _stir() -> void:
+	if _rest_i < 0:
+		return
+	if is_instance_valid(_watch):
+		var last: JunkCube = _watch.bales.pop_back()
+		if last != self:
+			_watch.bales[_rest_i] = last
+			last._rest_i = _rest_i
+	_rest_i = -1
+	_park_n = PARK_EVERY  # its next tick checks its ground
+	set_physics_process(true)
+
+
+func _rest_check() -> void:
+	if planet_radius > 0.0 and _at_rest():
+		_park_n = PARK_EVERY
+		_park_tick()
+	if planet_radius <= 0.0 or not _at_rest():
+		_stir()
+
+
+func _exit_tree() -> void:
+	_stir()
 
 
 func _park_tick() -> void:

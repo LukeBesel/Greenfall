@@ -2841,6 +2841,9 @@ func step_target(def: Dictionary) -> Dictionary:
 				var sh: Variant = world.get("shards")
 				var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem and p else null
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
+			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
+				var find: Variant = PlanetSteps.find_spot(world, key)
+				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
 				out["to"] = "hex"
@@ -3088,9 +3091,10 @@ func guide_off() -> bool:
 	var hd: HomewardDirector = HomewardDirector.of(world)
 	if hd and hd.tbc and hd.tbc.is_open:
 		return true
-	for n: Node in world.get_children():
-		if n is CreditsRoll:
-			return true
+	if CreditsRoll.playing > 0:
+		for n: Node in world.get_children():
+			if n is CreditsRoll:
+				return true
 	return false
 
 
@@ -3459,10 +3463,10 @@ var _bale_nag_t: float = 0.0
 ## Until the first bale is pressed: a full chest with the Baler gets the key over Lumi's head.
 func _bale_reminder(delta: float) -> void:
 	_bale_nag_t -= delta
-	if _bale_nag_t > 0.0 or not Pace.baler_unlocked() or int(GameState.stats.get("cubes_made", 0)) > 0:
+	if _bale_nag_t > 0.0 or int(GameState.stats.get("cubes_made", 0)) > 0:
 		return
 	var p: Patch = world.get("patch") as Patch
-	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95:
+	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95 or not Pace.baler_unlocked():
 		return
 	_bale_nag_t = 9.0
 	_float_full(p, tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt())

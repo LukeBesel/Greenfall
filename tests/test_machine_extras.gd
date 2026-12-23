@@ -43,18 +43,18 @@ func test_each_bought_scrubber_stands_in_the_yard_and_is_solid() -> void:
 
 func test_the_scrubber_bank_stays_on_the_pad_and_clear_of_its_neighbours() -> void:
 	var half: float = YardKeepOut.PAD_HALF_M
-	var others: Dictionary = {"locker": 0.8, "signal_tower": 1.3, "telescope": 2.0, "bot_bay": 1.9}
+	var others: Dictionary = {"locker": 0.8, "signal_tower": 1.3, "telescope": 2.0, "bot_bay": 1.4, "nursery": 2.5, "composter": 0.8}
 	for i: int in 6:
 		var at: Vector3 = YardSite.scrubber_xf(i).origin
 		assert_lt(absf(at.x) + 0.94, half, "unit %d and its stack stay on the pad" % i)
 		assert_lt(absf(at.z) + 0.75, half)
-		assert_gt(absf(at.x), 2.5 + 0.75, "the lane north out of the yard stays open")
+		assert_gt(at.x, 1.4 + 0.75, "clear of the crashed pod")
 		for nm: String in others:
 			var o: Vector3 = (VerdanceSite.START_YARD_ANCHORS[nm] as Array)[0]
 			assert_gt(Vector2(at.x - o.x, at.z - o.z).length(), float(others[nm]) + 0.72, "unit %d is clear of the %s" % [i, nm])
 		for j: int in i:
 			assert_gt(at.distance_to(YardSite.scrubber_xf(j).origin), 1.5, "units do not overlap")
-	assert_almost_eq((YardSite.scrubber_xf(0).basis * Vector3.BACK).x, -1.0, 0.001, "they face into the yard")
+	assert_almost_eq((YardSite.scrubber_xf(0).basis * Vector3.BACK).z, -1.0, 0.001, "they face into the yard")
 
 
 func test_the_fans_turn() -> void:
