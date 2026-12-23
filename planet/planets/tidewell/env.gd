@@ -108,7 +108,7 @@ static func prepare(kind_: Dictionary) -> void:
 
 
 static func entry() -> Dictionary:
-	var e: Variant = (Economy.read_json("res://data/planets.json") as Dictionary).get("tidewell", {})
+	var e: Variant = PlanetFiles.planets().get("tidewell", {})
 	return e if e is Dictionary else {}
 
 
