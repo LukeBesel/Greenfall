@@ -14,7 +14,7 @@ extends Node
 
 const FILM := "res://planet/planets/tidewell/finish_film.gd"
 const HOOKS := "res://planet/planets/tidewell/hooks.gd"
-const CLEAN_RINGS: int = 14
+const CLEAN_RINGS: int = 24  # about 370 m: past the land the film's highest shot shows
 
 var _signals: int = 0
 
@@ -126,10 +126,13 @@ func _dress(w: Node, patch: Node3D) -> void:
 	if globe != null:
 		var centre: int = globe.cell_at(patch.global_position)
 		var list: PackedInt32Array = globe.grid.cells_around(centre, CLEAN_RINGS)
-		var n: int = LifeDev.clean_cells(so, list, 3)
+		var n: int = LifeDev.clean_cells(so, list, 5)
 		for c: int in globe.grid.cells_within(globe.grid.centers[centre].normalized(), 900.0):  # the sea too, out to the skyline (LifeDev leaves it)
 			if globe.cells.state[c] == 5:
 				globe.cells.set_junk(c, 0.0)
+		var life: Variant = w.get_node_or_null("CellVerdure")
+		if life is CellVerdure:  # a planet at 100% has long grown green; just swept land is bare and full of puddles
+			(life as CellVerdure).step(1.0e6)
 		globe.cells.flush()
 		print("[tw-finish] preview: cleaned %d cells round Lumi" % n)
 	var sites: int = 0
