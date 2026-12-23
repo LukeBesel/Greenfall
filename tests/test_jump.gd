@@ -757,3 +757,43 @@ func test_a_test_player_hops_over_a_heap_in_its_way() -> void:
 			assert_lt(gone.dot(way), 4.0, "on foot the heap stops him")
 		lumi.input = inp
 		holder.free()
+
+
+## Two bollards 1.2 m apart by Gantry Works' yard left him his own width: he stood there for good, and
+## the lift took it for open ground (23 Dec 2026).
+func test_between_two_posts_a_body_apart_he_is_wedged() -> void:
+	for x: float in [-0.59, 0.59]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x, 0.42, 0.0))
+	await _ticks(20)
+	for way: Vector3 in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+		inp.stick = way
+		await _ticks(30)
+	inp.stick = Vector3.ZERO
+	gut.p("he stands %s from the middle" % str((lumi.global_position - _up * R).snappedf(0.01)))
+	assert_lt((lumi.global_position - _up * R).length(), 0.3, "no key moves him")
+	assert_true(lumi._is_wedged())
+
+
+func test_a_wall_a_corner_or_junk_is_no_wedge() -> void:
+	_box(Vector3(6, 1.3, 0.3), Vector3(0, 0.65, -0.66))
+	_box(Vector3(0.3, 1.3, 6), Vector3(-0.66, 0.65, 0))
+	await _ticks(20)
+	inp.stick = Vector3(-1, 0, -1)
+	await _ticks(40)
+	assert_false(lumi._is_wedged(), "in a corner he can step back")
+	_place(Vector3.UP)
+	for x: float in [-0.59, 0.59]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x, 0.42, 20.0), PhysLayers.MOUND)
+	lumi.global_position = Vector3(0, R, 20)
+	await _ticks(20)
+	assert_false(lumi._is_wedged(), "junk goes as he cleans")
+
+
+func test_he_walks_between_a_streets_bollards() -> void:
+	assert_gt(StreetFurniture.BOLLARD_STEP - 0.2, Patch.BODY_R * 2.0 + 0.25)
+	for x: float in [-0.5, 0.5]:
+		_box(Vector3(0.2, 0.85, 0.2), Vector3(x * StreetFurniture.BOLLARD_STEP, 0.42, -1.5))
+	await _ticks(20)
+	inp.stick = Vector3(0, 0, -1)
+	await _ticks(60)
+	assert_lt(lumi.global_position.z, -2.5, "straight through")

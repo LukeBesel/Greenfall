@@ -529,16 +529,16 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	GameState.add_currency("cubes", bonus)
 	if first:
 		GameState.inc_stat("hexes_cleaned")
-	# The ten-block task counts the crew too. Match its live counter even
+	# The step "Clean 5 hexes" (hex10) counts the crew too. Match its live counter even
 	# on an older save whose paid-cell history differs from that counter.
-	var tenth: bool = first and GameState.stats.hexes_cleaned == 10
+	var ob := w.get("objectives") as Objectives
+	var task: Dictionary = ob.current() if ob and first else {}
+	var goal_met: bool = task.get("id") == "hex10" and int(GameState.stats.hexes_cleaned) == int(ob.target_of(task))
 	# Freeze the displayed change before other rewards can alter the balance.
 	# Reports and listeners still receive the full fractional payment.
-	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet or tenth else null
-	if tenth:
-		var ob := w.get("objectives") as Objectives
-		if ob and ob.current().get("id") == "hex10":
-			ob.clear_receipt = gain
+	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet or goal_met else null
+	if goal_met:
+		ob.clear_receipt = gain
 	var parts := 0
 	if first and by_lumi:
 		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
@@ -579,7 +579,6 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	if n == 1 and first and not quiet:  # [orbC]
 		# The camera can already be following the next pile when the pay
 		# rises over this cell. Mirror the actual deposit on its green tick.
-		var ob := w.get("objectives") as Objectives
 		if ob and ob.current().get("id") == "hex":
 			ob.clear_receipt = gain
 		EventBus.hitstop_requested.emit(0.45, 0.25)

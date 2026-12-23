@@ -496,11 +496,11 @@ func _open_set_letter() -> void:
 	var key: String = "treasures_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await get_tree().create_timer(2.5, false).timeout
+	await StoryScene.wait(self, 2.5, false)
 	# Never over a flight, a story film or a screen that leaves the game running (the map, the
 	# rocket's list).
 	while not _letter_turn():
-		await get_tree().create_timer(0.5, false).timeout
+		await StoryScene.wait(self, 0.5, false)
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
 	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
