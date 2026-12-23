@@ -134,7 +134,7 @@ func test_collection_has_no_planet_relics() -> void:
 	var hidden := 4  # later planet relics and the personal effects found there
 	for pid: String in Treasures.planets():
 		if pid != "verdance":
-			hidden += Treasures.total_on(pid)
+			hidden += Treasures.total_on(pid) + mini(Treasures.others(pid).size(), 1)
 	assert_eq(xs.size(), (Museum.cfg()["exhibits"] as Array).size() - hidden)
 	for x: Dictionary in xs:
 		assert_ne(str(x.get("kind", "")), "relic", "%s" % x["id"])
@@ -252,7 +252,8 @@ func test_with_the_planets_open_everything_is_back() -> void:
 		Tunes.listed_artists().size(), Research.shown_ids().size(), Codex.curiosities().size(), Achievements.shown_defs().size()]
 	_open_planets()
 	assert_false(OnePlanet.on())
-	assert_eq(Codex.total(), Codex.entries().size())
+	var never: Array = (Codex.cfg()["categories"] as Array).filter(func(c: Dictionary) -> bool: return bool(c.get("hide", false))).map(func(c: Dictionary) -> String: return str(c["id"]))
+	assert_eq(Codex.total(), Codex.entries().filter(func(e: Dictionary) -> bool: return not e["cat"] in never).size())
 	assert_eq(Codex.shown().size(), Codex.entries().size())
 	assert_eq(Codex.categories().size(), (Codex.cfg()["categories"] as Array).size())
 	assert_gt(Codex.total("homeward"), 0)

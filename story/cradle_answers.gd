@@ -74,13 +74,13 @@ func play() -> void:
 	await _show_system(c)
 	Homeward.state()["answered"] = true
 	GameState.flags["cradle_answered"] = true
+	Codex.unlock("homeward:charter")
+	Codex.unlock("homeward:buried_worlds")
 	Homeward.mirror_stats()
 	Homeward.save()
 	await c.end()
 	playing = false
 	EventBus.toast.emit(_next_step(), "story")
-	Codex.unlock("homeward:charter")
-	Codex.unlock("homeward:buried_worlds")
 	queue_free()
 
 
