@@ -716,7 +716,7 @@ func test_command_dispatch_uses_the_reticle_without_painting(device: String = us
 	assert_string_contains(cmd.dispatch_hint, "Already assigned")
 	assert_eq(CommandOverlay.hint_lines(cmd)[2], lines[2])
 	cmd._dispatch(-1)
-	assert_string_contains(cmd.dispatch_hint, "Pick a block")
+	assert_string_contains(cmd.dispatch_hint, "Pick a hex")
 	cmd._process(2.1)
 	assert_eq(cmd.dispatch_hint, "")
 
@@ -780,7 +780,7 @@ func test_count_keys_explain_when_they_cannot_change_anything() -> void:
 	cmd.change_count(-1)
 	assert_eq(cmd.count_now(), [1, 3])
 	cmd.change_count(-1)
-	assert_string_contains(cmd.dispatch_hint, "At least one", "- below one says so")
+	assert_string_contains(cmd.dispatch_hint, "at least one", "- below one says so")
 	assert_eq(cmd.count_now(), [1, 3])
 
 

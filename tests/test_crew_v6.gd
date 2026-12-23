@@ -1185,6 +1185,53 @@ func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
 	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
 
 
+## Two Bays sold the same robot at the first one's price while both were being put together.
+func test_a_robot_on_order_at_one_bay_raises_the_price_at_the_next() -> void:
+	var old := [GameState.flags, GameState.currencies, GameState.stats, GameState.orbit, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {"bot_bays": {"1": true}}
+	GameState.flags = {"bench_tier": 2, "research": {"done": ["salvage_logic"]}}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(5000), "parts": BigNum.from_float(500)}
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = _world().crew
+	yard.add_child(fleet)
+	var home := BotBay.new()
+	var far := BotBay.new()
+	yard.add_child(home)
+	yard.add_child(far)
+	home.setup(yard)
+	far.setup(yard, "1")
+	home.global_position = fleet.crew.focus.global_position
+	var first := fleet.build_cost("scoopie").to_float()
+	var first_parts := fleet.build_parts("scoopie").to_float()
+	var second := fleet.build_cost("scoopie", 1).to_float()
+	var second_parts := fleet.build_parts("scoopie", 1).to_float()
+	var driver := fleet.build_cost("haulbug").to_float()
+	assert_gt(second, first)
+	assert_true(fleet.start_order(home, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first, 0.001)
+	assert_eq(fleet.build_cost("scoopie").to_float(), second, "as if the first had rolled out already")
+	assert_eq(fleet.build_cost("haulbug").to_float(), driver, "another kind keeps its price")
+	assert_true(fleet.start_order(far, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first - second, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 500.0 - first_parts - second_parts, 0.001)
+	var third := fleet.build_cost("scoopie").to_float()
+	fleet.advance_orders(60.0)
+	assert_true(fleet.release_order(home, "scoopie"))
+	assert_eq(fleet.build_cost("scoopie").to_float(), third, "the release does not change it")
+	GameState.flags = old[0]
+	GameState.currencies = old[1]
+	GameState.stats = old[2]
+	GameState.orbit = old[3]
+	PlanetCfg.current = old[4]
+	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
+
+
 func test_clean_ground_cannot_accept_an_invisible_cleanup_order() -> void:
 	var w := _world()
 	var cmd: SphereCommand = autofree(SphereCommand.new())

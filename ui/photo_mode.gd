@@ -117,13 +117,13 @@ func block_reason(from_menu: bool = false) -> String:
 	if world == null or world.get("patch") == null:
 		return "unavailable"
 	if bool(world.get("launching")):
-		return tr("Photo mode isn't available during a rocket flight.")
+		return tr("Photo mode opens again after you land.")
 	var intro: Variant = world.get("intro")
 	if intro is Node and (intro as Node).has_method("busy") and bool((intro as Node).call("busy")):
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	var hud: Variant = world.get("hud")
 	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	if not from_menu:
 		if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 			return "modal"
@@ -131,7 +131,7 @@ func block_reason(from_menu: bool = false) -> String:
 			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
 		if cam is Object and not bool((cam as Object).get("input_enabled")):
-			return tr("Photo mode isn't available during a cinematic.")
+			return tr("Photo mode opens again after this scene.")
 	return ""
 
 
@@ -608,6 +608,8 @@ func _patch_yaw(patch: Node3D) -> float:
 
 func _pad() -> int:
 	var pads: Array[int] = Input.get_connected_joypads()
+	if Settings.last_pad_device in pads:
+		return Settings.last_pad_device
 	return pads[0] if not pads.is_empty() else -1
 
 
@@ -795,6 +797,8 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
 				if _panel.collapsed or b == JOY_BUTTON_LEFT_SHOULDER or b == JOY_BUTTON_RIGHT_SHOULDER:
 					pass  # polled in _poll_input
+				elif get_viewport().gui_get_focus_owner() == null:
+					_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
 				else:
 					return
 			_:
@@ -885,7 +889,7 @@ func capture() -> String:
 		_sv.size = base
 	if img == null or img.is_empty():  # e.g. headless (no renderer)
 		_capturing = false
-		toast(tr("Couldn't capture the photo."))
+		toast(tr("Photo failed. Try again."))
 		print("[photo] capture skipped (no image)")
 		return ""
 	var path: String = next_shot_path()

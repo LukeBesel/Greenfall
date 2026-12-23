@@ -147,7 +147,7 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 			var said: String = credit_text(line)
 			if said != "":
 				intro.append(said)
-	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
+	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesised music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
 	out.append(["small", TranslationServer.translate("Built with the Godot Engine.")])
 	out.append(["gap", ""])

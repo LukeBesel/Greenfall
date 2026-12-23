@@ -35,7 +35,7 @@ func test_level_reward_names_parts_once() -> void:
 	var text: String = lv._grant(5)
 	var hits: int = 0
 	for w: String in text.split(" ", false):
-		if w.begins_with("part"):
+		if w.to_lower().begins_with("part"):
 			hits += 1
 	assert_eq(hits, 1, "one Parts amount in '%s'" % text)
 	assert_eq(lv.last_reward.parts, GameState.get_currency("parts").to_float())

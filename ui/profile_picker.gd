@@ -220,7 +220,7 @@ static func summary_text(s: Dictionary) -> Array[String]:
 	parts.append(TranslationServer.translate("Bloom %d%%") % int(s["bloom_pct"]))
 	# Only the game's two currencies: Cubes and Parts.
 	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
-	# "%s part" / "%s parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
+	# "%s Part" / "%s Parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
 	parts.append(L10nFmt.amount("parts", float(s.get("parts", 0.0))))
 	return [a, "  ·  ".join(parts)]
 
@@ -333,7 +333,7 @@ func _ask_name(n: int) -> void:
 	_limit_name(entry)
 	_field(entry, Vector2i(n - 1, 0))
 	box.add_child(entry)
-	var error := Inst.text(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
+	var error := Inst.text(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
 	error.hide()
 	box.add_child(error)
 	var prompt := _dialog
@@ -388,7 +388,7 @@ func _recoverable() -> Array:
 func _recover(n: int) -> void:
 	_close_dialog()
 	var box: VBoxContainer = _dialog_box(tr("Recover a planet"))
-	var intro := Inst.text(tr("These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."), 16)
+	var intro := Inst.text(tr("These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."), 16)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(intro)
 	for c: Dictionary in _recoverable():
@@ -401,7 +401,7 @@ func _recover(n: int) -> void:
 		var pick := c.duplicate()
 		_btn_in(box, text, func() -> void:
 			_confirm(tr("Recover %s?") % Homeward.planet_name(k),
-				tr("This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."),
+				tr("This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."),
 				tr("Recover"), func() -> void:
 					if CradleMode.restore_orphan(int(pick["slot"]), pick["status"] == "tie"):
 						_changed = true
@@ -429,7 +429,7 @@ func _rename(n: int) -> void:
 	_field(le, Vector2i(n - 1, 2))
 	le.select_all_on_focus = true
 	box.add_child(le)
-	var error := Inst.text(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
+	var error := Inst.text(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
 	error.hide()
 	box.add_child(error)
 	var ok: Callable = func() -> void:

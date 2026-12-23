@@ -174,9 +174,10 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
 	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
 	assert_eq(ids[3], "hub_fly_2")
-	assert_eq(ids.back(), "ochre_garden", "the story ends with load 42 delivered")
+	assert_eq(ids.back(), "ochre_exit", "the way onward opens once load 42 is delivered")
+	assert_eq(str(Homeward.leave_def(Homeward.planet_index("ochre"))["story"]), "ochre_exit", "and never before: its share alone is not enough")
 	assert_eq(ids.find(OchreLastHaul.FIRST_STEP), ids.find("ochre_switch") + 1, "OH-7 calls when the lamps are lit")
-	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("ochre_exit") + 1, "the lamps come after the way onward opens")
+	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("hub_wake_8") + 1, "the lamps come once every base is awake")
 	assert_eq(float(_chain()[ids.find("ochre_exit")]["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
 	# Something new to do between the marks: a cleaning share is never followed by another one.
@@ -193,7 +194,8 @@ func test_cleaning_milestones_only_go_up() -> void:
 	for d: Dictionary in _chain() + _goals():
 		if str(d.get("type", "")) == "planet_pct":
 			assert_gt(float(d["target"]), last, "%s is further than the one before" % str(d["id"]))
-			assert_lte(float(d["target"]) - last, 0.051, "%s: never more than 5%% to the next mark" % str(d["id"]))
+			if str(d["id"]) != "ochre_exit":  # two chapters lie before it, and the ground gets clean on the way
+				assert_lte(float(d["target"]) - last, 0.051, "%s: never more than 5%% to the next mark" % str(d["id"]))
 			last = float(d["target"])
 	assert_eq(last, 1.0, "the last mark is the whole planet")
 	var hexes: float = 0.0
@@ -339,7 +341,7 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
 	var steps: Array = _ids(_chain())
 	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
-		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6,
+		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 9,
 		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8, "ochre_haul_call": 9, "ochre_garden": 9}
 	for id: String in want:
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])

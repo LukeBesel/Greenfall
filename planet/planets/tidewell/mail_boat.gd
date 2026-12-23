@@ -13,6 +13,7 @@ var cfg: Dictionary = {}
 var lane: RefCounted            # mail_lane.gd: what is open water
 var aboard: bool = false
 var running: bool = false: set = _set_running
+var plants: bool = false: set = _set_plants   # young mangroves aboard in place of the sacks (grove_run.gd)
 var _saved: Dictionary = {}
 var _model: Node3D
 var _good := Vector3.ZERO
@@ -36,9 +37,19 @@ func _set_running(on: bool) -> void:
 	running = on
 	if _model != null:
 		_model.queue_free()
-	_model = Props.boat(on)
+	_model = Props.boat(on, plants)
 	add_child(_model)
 	_model.rotation.y = PI
+
+
+func _set_plants(on: bool) -> void:
+	if on == plants:
+		return
+	plants = on
+	if _model != null:
+		_model.queue_free()
+		_model = null
+		_set_running(running)
 
 
 ## Puts the boat on the sea at a direction, looking along `fwd`.

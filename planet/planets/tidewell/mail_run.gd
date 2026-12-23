@@ -29,6 +29,10 @@ const AHEAD_STEPS: int = 5       # so many steps before the boat the lanes are l
 const BACK_M: float = 700.0      # further than this from the boat, the card sends Lumi to a base by it
 
 var hubs: Array[Vector3] = []
+## Later chapters that use the boat: a route step's "part" -> the node that answers for it with
+## trail_site(), trail_target(), trail_hex(), trail_way() and boat_stop(), the landing (index into
+## "stops") where the boat waits for Lumi while the chapter is on, -1 for none (grove_run.gd).
+var parts: Dictionary = {}
 var field_out: Node              # outskirts_field.gd, for what stands in the sea
 var cfg: Dictionary = {}
 var lane: RefCounted
@@ -66,7 +70,7 @@ func _process(delta: float) -> void:
 	if _world.get("objectives") == null or _world.get("interactables") == null or OrbitSites.of(_world) == null:
 		return
 	if not open():
-		if _ahead.is_empty() and _steps_to_go() <= AHEAD_STEPS:
+		if _ahead.is_empty() and steps_to(BOAT_STEP) <= AHEAD_STEPS:
 			_think_ahead()
 		return
 	if not ready_:
@@ -91,14 +95,14 @@ static func key_of(leg: int) -> String:
 
 ## Whether the story has come to the mail boat. Before that nothing of it is seen.
 func open() -> bool:
-	return GameState.flags.has(STATE) or _steps_to_go() <= 0
+	return GameState.flags.has(STATE) or steps_to(BOAT_STEP) <= 0
 
 
-## Steps on the card before the one that asks for the boat.
-func _steps_to_go() -> int:
+## Steps on the card before the one with this id.
+func steps_to(id: String) -> int:
 	var steps: Objectives = _world.get("objectives") as Objectives
 	for i: int in steps.chain.size():
-		if steps.chain[i].get("id") == BOAT_STEP:
+		if steps.chain[i].get("id") == id:
 			return i - steps.step
 	return 1 << 20
 
@@ -399,6 +403,10 @@ func _stop_by(p: Vector3) -> int:
 func recall_stop() -> int:
 	var stops: Array = cfg["stops"]
 	var leg: int = leg_now()
+	for part: Node in parts.values() if leg >= legs() else []:
+		var at: int = part.call("boat_stop")
+		if at >= 0:
+			return at
 	if leg >= legs() or int(stops[leg]) < 0:  # from the big bell on: no base there, the lane's other end is home
 		return stops.size() - 1
 	return leg
@@ -419,7 +427,7 @@ func _put(id: String, leg: int, k: int) -> void:
 	n.add_child(Props.buoy(leg + k, done))
 	_lean(n, 0.0 if done else 1.0)
 	if not done:
-		_use(n, tr("%s   right the bell buoy") % "E", _right.bind(id, leg, k))
+		_use(n, tr("%s   raise the bell buoy") % "E", _right.bind(id, leg, k))
 
 
 func _put_landing(id: String, stop: int) -> void:
@@ -549,8 +557,19 @@ func _tend_floats(leg: int) -> void:
 
 # --- For the card and the test player ---------------------------------------------------------------
 
+func _part(def: Dictionary) -> Node:
+	return parts.get(str(def.get("part", "")))
+
+
+## The round is over: Lumi leaves the wheel by himself.
+func go_ashore() -> void:
+	_ashore = true
+
+
 ## The base to fly to when Lumi is far from the boat (-1: no flight).
-func trail_site(_def: Dictionary) -> int:
+func trail_site(def: Dictionary) -> int:
+	if _part(def) != null:
+		return _part(def).call("trail_site")
 	var sites: OrbitSites = OrbitSites.of(_world) if _world != null else null
 	if not ready_ or boat.aboard or sites == null or not sites.rocket_unlocked():
 		return -1
@@ -563,6 +582,8 @@ func trail_site(_def: Dictionary) -> int:
 
 ## What comes next: the boat, the first spot left on this leg, then its letter box.
 func trail_target(def: Dictionary) -> Variant:
+	if _part(def) != null:
+		return _part(def).call("trail_target")
 	if not ready_:
 		return null
 	if trail_site(def) >= 0:
@@ -584,8 +605,8 @@ func _next_spot(leg: int) -> int:
 	return -1
 
 
-func trail_hex(_def: Dictionary) -> int:
-	return -1
+func trail_hex(def: Dictionary) -> int:
+	return int(_part(def).call("trail_hex")) if _part(def) != null else -1
 
 
 func trail_press(_def: Dictionary) -> bool:
@@ -594,6 +615,8 @@ func trail_press(_def: Dictionary) -> bool:
 
 ## Aboard, the way to the marker follows the lane: the point to steer for now.
 func trail_way(def: Dictionary) -> Variant:
+	if _part(def) != null:
+		return _part(def).call("trail_way")
 	var to: Variant = trail_target(def)
 	if not ready_ or not boat.aboard or not to is Vector3:
 		return to

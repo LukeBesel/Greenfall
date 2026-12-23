@@ -65,11 +65,11 @@ func _gui_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
 	if absf(stick) > 0.2:
 		_pivot.rotation.y += stick * delta * 2.4
 		_still = 0.0
-	var triggers := Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta, 0.0, 1.0)
 		_fit()

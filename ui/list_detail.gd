@@ -410,8 +410,9 @@ func _rebuild_rows(rows: Array) -> void:
 				_style_row(b, row_it))
 		b.gui_input.connect(func(ev: InputEvent) -> void:
 			# Left / right on the list flips the category (the shoulders still change tabs).
-			if ev.is_action_pressed("ui_left") or ev.is_action_pressed("ui_right"):
-				if next_category(1 if ev.is_action_pressed("ui_right") else -1):
+			var right: bool = MenuNav.pressed(ev, &"ui_right")
+			if right or MenuNav.pressed(ev, &"ui_left"):
+				if next_category(1 if right else -1):
 					b.accept_event())
 		# [v1guide] Owner (2026-11-08 #25): a click on a row only shows its details; only the price
 		# tag (or the detail panel's buy button) buys. A on a pad / Enter still acts on the row.

@@ -87,7 +87,7 @@ func _build(w: Dictionary) -> void:
 	tw.tween_callback(queue_free)
 	Audio.play("chime", 0.8, -6.0)
 	if k <= 0:  # [planets] a campaign planet's arrival is told by WREN's arrival lines (data/story_arc.json)
-		EventBus.toast.emit(tr("Lumi's pod is down on %s. A new world, ruined and waiting. Grow something.") % str(w.get("name", "")), "story")
+		EventBus.toast.emit(tr("Lumi's pod is down on %s. It is buried in trash. Time to clean.") % str(w.get("name", "")), "story")
 
 
 ## Levels already installed, grouped by the robot that benefits. The Bot

@@ -302,7 +302,7 @@ func refresh(entry: Button = null) -> void:
 	elif st.get("cur", "") != "" or not fab.paused():
 		_help.text = ""  # it runs: the status and the pace say it all
 	else:
-		_help.text = tr("Each robot is paid for when work starts. Set its share to zero to skip it.")
+		_help.text = tr("You pay for each robot when work starts. Set a model to 0 to skip it.")
 	_help.visible = not _help.text.is_empty()
 	_pace.text = pace_text()
 	show_assembly(fab, st, _progress, _clock)
@@ -458,7 +458,7 @@ class Priority extends VBoxContainer:
 		elif allowed.is_empty():
 			_help.text = "" if status.get("waiting_for_work", false) else tr("Waiting for work.")
 		else:
-			_help.text = tr("Queue one ahead of the mix. Pay when assembly starts. Routes can change.")
+			_help.text = tr("Queue one ahead of the mix. Pay when work starts. Its yard may change.")
 		for id: String in _buttons.keys():
 			if not roster.has(id):
 				var old := _buttons[id].get_parent()
