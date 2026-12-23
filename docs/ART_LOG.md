@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Verify that the full room is visible through shop entrance 52 at distance. Compare both wall replacements before submitting. Then check apartment 53. Recheck the review count before adding another module.
+**Next step** — Inspect the two upper bays and the sign clearance on the current street for apartment 53. Assemble a common-scale sheet with the last three light rigs and these two modules. Check the review count before the next submission.
 
 ## Laptop meshes · slots 38–45
 
@@ -79,6 +79,20 @@ Scoopie is on the left of Lumi in the chase view. Compare Near on the left with 
 Inspected in Verdance with Godot 4.7.2, 62° and 7.25 m, with extra closer and distance views. The camera test assigned meshes privately. Lead still owns runtime selection and laptop timing. Keep the full and distant rigs, painter, tool overrides and collision. Use the shared 520 mm face, including both light rims. Swap the shape table on each eye so a blink or expression change stays at the selected level. All three libraries reuse the crew maps. Fresh import and glTF validation passed.
 
 ## Quayside replacements · slots 51–57
+
+### 52 · Quay shop entrance · READY FOR REVIEW
+
+[Model](../assets/buildings/shop_entry.glb) · [Before and after](bakeoff/codex/production/entry52_game.jpg) · [Hinges and threshold](bakeoff/codex/production/entry52_hinges.jpg) · [Full and Low](bakeoff/codex/production/entry52_low.jpg) · [Full, Low and far](bakeoff/codex/production/entry52_far.jpg) · [Blocked and clear sites](bakeoff/codex/production/entry52_sites.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
+
+The open leaf, fanlight, inset panel, brass sill, worn letter box and caged wall lamp are part of the bay. Ruined **3,652 / 932 / 580** and Overgrown **4,694 / 1,182 / 592** triangles at full / Low / far. Use EntryRuined or EntryOvergrown with optional Low or Far suffix. Each has the same two surfaces as display 51, using the existing 2048² quay colour, normal and ORM maps. Keep one level active.
+
+**Fit** — The right foot of the opening is the origin. The 3 m bay runs toward −X, street along +Z. Seat the display 3 m to its left. I checked the exported triangles in all six choices and the HingePost, LatchPost and Fanlight proxies against a 1.54 m wide passage at X −2.20 to −0.66 m, Y 0.023 to 2.135 m. All nine cleared it. The door swings inward to Z −1.0902 m. It is fixed open. Keep the runner below the leaf.
+
+**Street check** — The first row shows the two original Verdance frontages, then Ruined and Overgrown. I inspected the 62° chase views with a 7.25 m camera arm, the threshold and a 17.22 m forced comparison of all three levels. The distance check includes the back of the 6 m deep room. A diagonal shop sign in the left example hangs across the arch. Keep signs clear of the fanlight when selecting bays.
+
+**Site limits** — The extra pair tests the street after the loading change. The upper row at seed 648354613 shows why a shuttered bay and its pots must be skipped or cleared before placing an open entry. The lower row at seed 2255481169 has a clear view through to the back window.
+
+**Integration** — These are private replacement tests, including room and apartment studies. On seeds 4041482507 and 2228862490 the two ground bays replaced four existing wall and insert instances. Omit the old wall, inset and any plinth, clear the shell and false interior within the opening and keep the shared awning. Cut the game’s solid collision only when the full room is ready. The test checked visual access and the proposed shapes. Entry on foot and actual draw counts still need lead integration. Batch into the replacement street surfaces. Do not layer a second frontage over the first.
 
 ### 51 · Quay shop display · APPROVED 22 Dec
 
