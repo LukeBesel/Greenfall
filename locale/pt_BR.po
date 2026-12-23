@@ -20103,19 +20103,19 @@ msgstr "Alguém pretendia voltar para buscar essas mudas. Podemos mantê-las aqu
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_8.why
 msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
-msgstr ""
+msgstr "O diário para no meio de uma página. Levante o mastro e eu consigo ler o resto."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_9.why
 msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
-msgstr ""
+msgstr "Eu prometi a você o som de um lago, Lumi. Este é o gelo mais fino de Rime."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_10.why
 msgid "All the heat went past this valve on its way to the ships. I want to see the meter."
-msgstr ""
+msgstr "Todo o calor passou por esta válvula a caminho das naves. Quero ver o medidor."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
 msgid "Forty years of memos went through this mast. The same name is on all of them."
-msgstr ""
+msgstr "Quarenta anos de memorandos passaram por este mastro. Todos têm o mesmo nome."
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -24396,27 +24396,27 @@ msgstr "Sabemos o que os mineradores levaram, e as cúpulas estão quentes."
 
 #: data/planets/rime/chapters.json:chapters[rime_lakes].title
 msgid "The day the lakes froze"
-msgstr ""
+msgstr "O dia em que os lagos congelaram"
 
 #: data/planets/rime/chapters.json:chapters[rime_lakes].line
 msgid "The Weather Hut kept a log. Let's find the day it went wrong."
-msgstr ""
+msgstr "O Abrigo do Tempo mantinha um diário. Vamos achar o dia em que tudo deu errado."
 
 #: data/planets/rime/chapters.json:chapters[rime_lakes].done
 msgid "The Ferry Lantern is lit. There is water under that ice."
-msgstr ""
+msgstr "A Lanterna da balsa está acesa. Há água embaixo daquele gelo."
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].title
 msgid "Off the moon"
-msgstr ""
+msgstr "Para fora da lua"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].line
 msgid "The biggest pipe on Rime turns here. I think I know why."
-msgstr ""
+msgstr "O maior cano de Rime faz a curva aqui. Acho que sei por quê."
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].done
 msgid "The heat went up the pipe, onto the ships, and away."
-msgstr ""
+msgstr "O calor subiu pelo cano, entrou nas naves e foi embora."
 
 #: data/planets/rime/chapters.json:chapters[rime_office].title
 msgid "Signed by head office"
@@ -24444,11 +24444,11 @@ msgstr "Achei que esta lua tivesse congelado por completo. Olhe aquele vapor, Lu
 
 #: data/planets/rime/route.json:objectives[rime_ice].text
 msgid "Sell 40 bales for Ice"
-msgstr ""
+msgstr "Venda 40 fardos por Gelo"
 
 #: data/planets/rime/route.json:objectives[rime_ice].short
 msgid "Sell 40 bales"
-msgstr ""
+msgstr "Venda 40 fardos"
 
 #: data/planets/rime/route.json:objectives[rime_ice].desc
 msgid "Carry bales to the scale by the bin. On Rime it pays in Ice."
@@ -24472,19 +24472,19 @@ msgstr "Você vai ficar coberto de gelo lá fora, Lumi. Instale um Aquecedor ant
 
 #: data/planets/rime/route.json:objectives[rime_cd].text
 msgid "Find a CD on Rime"
-msgstr ""
+msgstr "Encontre um CD em Rime"
 
 #: data/planets/rime/route.json:objectives[rime_cd].desc
 msgid "There was music at the Thaw Springs baths. A CD is still under the trash."
-msgstr ""
+msgstr "Havia música nos banhos das Nascentes do Degelo. Ainda há um CD embaixo do lixo."
 
 #: data/planets/rime/route.json:objectives[rime_cd].hint
 msgid "Clean the hexes round Thaw Springs. The CD shows when its hex is clear."
-msgstr ""
+msgstr "Limpe os hexágonos em volta das Nascentes do Degelo. O CD aparece quando o hexágono dele fica limpo."
 
 #: data/planets/rime/route.json:objectives[rime_cd].lines
 msgid "Somebody danced in that bathhouse, Lumi. I'd like to know what to."
-msgstr ""
+msgstr "Alguém dançou naquela casa de banhos, Lumi. Eu queria saber ao som de quê."
 
 #: data/planets/rime/route.json:objectives[rime_heater2].text
 msgid "Upgrade the Heater to level 2"
@@ -24524,7 +24524,7 @@ msgstr "Um Frost Plow tem uma lâmina quente. Ele solta o lixo do gelo e deixa f
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].text
 msgid "Find a keepsake on Rime"
-msgstr ""
+msgstr "Encontre uma lembrança em Rime"
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].short data/planets/tidewell/route.json:objectives[tw_keepsake].short
 msgid "Find a keepsake"
@@ -24532,15 +24532,15 @@ msgstr "Encontre uma lembrança"
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].desc
 msgid "Someone called Drill Camp home. One of their things is under the trash."
-msgstr ""
+msgstr "O Acampamento de perfuração foi o lar de alguém. Uma de suas coisas está embaixo do lixo."
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].hint
 msgid "Clear the hexes round Drill Camp. Keepsakes lie under the trash."
-msgstr ""
+msgstr "Limpe os hexágonos em volta do Acampamento de perfuração. As lembranças ficam embaixo do lixo."
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].lines
 msgid "Someone scratched TOMAS by the camp door. See if he left anything, Lumi."
-msgstr ""
+msgstr "Alguém riscou TOMAS ao lado da porta do acampamento. Veja se ele deixou alguma coisa, Lumi."
 
 #: data/planets/rime/route.json:objectives[rime_research3].text data/planets/tidewell/route.json:objectives[tw_research3].text
 msgid "Finish three research projects"
@@ -24552,31 +24552,31 @@ msgstr "3 projetos de pesquisa"
 
 #: data/planets/rime/route.json:objectives[rime_research3].desc
 msgid "Workbench, Research tab. A project runs on while you clean."
-msgstr ""
+msgstr "Bancada, aba Pesquisa. O projeto continua enquanto você limpa."
 
 #: data/planets/rime/route.json:objectives[rime_research3].hint data/planets/rime/route.json:objectives[rime_research8].hint
 msgid "At the workbench, add the Research Desk in the Upgrades tab."
-msgstr ""
+msgstr "Na bancada, adicione a Mesa de pesquisa na aba Melhorias."
 
 #: data/planets/rime/route.json:objectives[rime_research3].lines
 msgid "The rig crew wrote down everything the cold broke. That's a long list, and a useful one."
-msgstr ""
+msgstr "A equipe da torre anotou tudo o que o frio quebrou. É uma lista longa, e bem útil."
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
 msgid "Recycle 12 bales"
-msgstr ""
+msgstr "Recicle 12 fardos"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].desc
 msgid "Build the Recycler at the workbench. It turns bales into Parts."
-msgstr ""
+msgstr "Construa o Reciclador na bancada. Ele transforma fardos em Peças."
 
 #: data/planets/rime/route.json:objectives[rime_recycle].lines
 msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it."
-msgstr ""
+msgstr "Brocas, cabo, meio fogão. O Reciclador faz Peças de tudo isso."
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
 msgid "Clean 3% of Rime"
-msgstr ""
+msgstr "Limpe 3% de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -24592,7 +24592,7 @@ msgstr "Três Frost Plows"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
 msgid "Build more at the Bot Bay. Plows keep working when you fly on."
-msgstr ""
+msgstr "Construa mais na Baia de robôs. Os Plows continuam trabalhando quando você voa para longe."
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
@@ -24600,43 +24600,43 @@ msgstr "A Usina de Degelo enchia um cargueiro-tanque por dia com este gelo. Só 
 
 #: data/planets/rime/route.json:objectives[rime_requests].text
 msgid "Fill three requests"
-msgstr ""
+msgstr "Atenda três pedidos"
 
 #: data/planets/rime/route.json:objectives[rime_requests].short
 msgid "Fill 3 requests"
-msgstr ""
+msgstr "Atenda 3 pedidos"
 
 #: data/planets/rime/route.json:objectives[rime_requests].desc
 msgid "Workbench, Requests tab. Do the job, then claim the pay there."
-msgstr ""
+msgstr "Bancada, aba Pedidos. Faça o trabalho e depois pegue o pagamento ali."
 
 #: data/planets/rime/route.json:objectives[rime_requests].hint
 msgid "At the workbench, add the Request Board in the Upgrades tab."
-msgstr ""
+msgstr "Na bancada, adicione o Quadro de pedidos na aba Melhorias."
 
 #: data/planets/rime/route.json:objectives[rime_requests].lines
 msgid "The mine's job board still works. Nobody told it that the miners left."
-msgstr ""
+msgstr "O quadro da mina ainda funciona. Ninguém avisou a ele que os mineiros foram embora."
 
 #: data/planets/rime/route.json:objectives[rime_keepsakes].text
 msgid "Find all three of Tomas's things"
-msgstr ""
+msgstr "Encontre as três coisas de Tomas"
 
 #: data/planets/rime/route.json:objectives[rime_keepsakes].short
 msgid "Tomas's three things"
-msgstr ""
+msgstr "As três coisas de Tomas"
 
 #: data/planets/rime/route.json:objectives[rime_keepsakes].desc
 msgid "One at Drill Camp, one at Thaw Springs, one at Derrick Nine."
-msgstr ""
+msgstr "Uma no Acampamento de perfuração, uma nas Nascentes do Degelo, uma na Torre Nove."
 
 #: data/planets/rime/route.json:objectives[rime_keepsakes].hint
 msgid "Fly back to those bases. What he left lies under the trash near each one."
-msgstr ""
+msgstr "Volte a essas bases. O que ele deixou está embaixo do lixo, perto de cada uma."
 
 #: data/planets/rime/route.json:objectives[rime_keepsakes].lines
 msgid "Tomas took readings here for years. I think he saw where the heat went."
-msgstr ""
+msgstr "Tomas fez medições aqui durante anos. Acho que ele viu para onde o calor ia."
 
 #: data/planets/rime/route.json:objectives[rime_base4].text
 msgid "Rebuild Drill Camp to level 4"
@@ -24660,43 +24660,43 @@ msgstr "8 projetos de pesquisa"
 
 #: data/planets/rime/route.json:objectives[rime_research8].desc
 msgid "Workbench, Research tab. Keep one running while you fly."
-msgstr ""
+msgstr "Bancada, aba Pesquisa. Deixe um em andamento enquanto você voa."
 
 #: data/planets/rime/route.json:objectives[rime_research8].lines
 msgid "The keeper left notes on growing beans at forty below. We can use those, Lumi."
-msgstr ""
+msgstr "Quem cuidava daqui deixou notas sobre plantar feijão a quarenta negativos. Vão nos ajudar, Lumi."
 
 #: data/planets/rime/route.json:objectives[rime_telescope].text data/planets/rime/route.json:objectives[rime_telescope].short
 msgid "Build the Telescope"
-msgstr ""
+msgstr "Construa o Telescópio"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].desc
 msgid "Workbench, under Base. See how your crews are doing on the other planets."
-msgstr ""
+msgstr "Bancada, em Base. Veja como suas equipes estão indo nos outros planetas."
 
 #: data/planets/rime/route.json:objectives[rime_telescope].hint
 msgid "At the workbench, choose the Telescope under Base."
-msgstr ""
+msgstr "Na bancada, escolha o Telescópio em Base."
 
 #: data/planets/rime/route.json:objectives[rime_telescope].lines
 msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
-msgstr ""
+msgstr "A equipe do tempo só olhava para baixo. Vamos olhar para cima. Sinto um pouco de falta de Verdance."
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
-msgstr ""
+msgstr "Ponha cinco Frost Plows para trabalhar"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].short
 msgid "Five Frost Plows"
-msgstr ""
+msgstr "Cinco Frost Plows"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].desc
 msgid "Two more from the Bot Bay. The lake ice is the hardest on Rime."
-msgstr ""
+msgstr "Mais dois na Baia de robôs. O gelo do lago é o mais duro de Rime."
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
 msgid "Five plows could have that channel open by summer. I should check if Rime has one."
-msgstr ""
+msgstr "Cinco Plows abririam aquele canal até o verão. Preciso conferir se Rime tem verão."
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
 msgid "Clean 10% of Rime"
@@ -24704,11 +24704,11 @@ msgstr "Limpe 10% de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
 msgid "Clean marked hexes near any base. Every base you woke is helping."
-msgstr ""
+msgstr "Limpe os hexágonos marcados perto de qualquer base. Toda base que você acordou está ajudando."
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
 msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-msgstr ""
+msgstr "Quase um décimo de uma lua, Lumi. Contei duas vezes. As noites são longas aqui."
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -24716,27 +24716,27 @@ msgstr "Reconstrua o acampamento até o nível 5"
 
 #: data/planets/rime/route.json:objectives[rime_base5].desc
 msgid "Workbench, Upgrades tab. Make it a camp that people could come back to."
-msgstr ""
+msgstr "Bancada, aba Melhorias. Faça dele um acampamento para onde se possa voltar."
 
 #: data/planets/rime/route.json:objectives[rime_base5].lines
 msgid "Drill Camp was built to be left behind. Build it to stay, Lumi."
-msgstr ""
+msgstr "O Acampamento de perfuração foi feito para ser abandonado. Construa para durar, Lumi."
 
 #: data/planets/rime/route.json:objectives[rime_tower4].text
 msgid "Boost the signal tower to Mk IV"
-msgstr ""
+msgstr "Reforce a torre de sinal até o Mk IV"
 
 #: data/planets/rime/route.json:objectives[rime_tower4].short
 msgid "Tower to Mk IV"
-msgstr ""
+msgstr "Torre para Mk IV"
 
 #: data/planets/rime/route.json:objectives[rime_tower4].desc
 msgid "Workbench, Upgrades tab. Relay Ridge is faint. A taller tower can hear it."
-msgstr ""
+msgstr "Bancada, aba Melhorias. A Serra do Retransmissor está fraca. Uma torre mais alta consegue ouvi-la."
 
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, very quietly. Give me a taller tower and I'll listen."
-msgstr ""
+msgstr "A Serra do Retransmissor ainda transmite, bem baixinho. Me dê uma torre mais alta e eu escuto."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 15% of Rime"
@@ -24752,11 +24752,11 @@ msgstr "O vidro está embaçando de novo, Lumi. E olhe a conta do aquecimento. A
 
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run eight Frost Plows"
-msgstr ""
+msgstr "Ponha oito Frost Plows para trabalhar"
 
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Eight Frost Plows"
-msgstr ""
+msgstr "Oito Frost Plows"
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"

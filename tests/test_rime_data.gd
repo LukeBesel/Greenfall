@@ -49,7 +49,7 @@ class FakeWorld extends Node:
 func before_each() -> void:
 	_saved = [GameState.flags, GameState.stats, GameState.orbit, GameState.upgrades, GameState.world,
 		HubPlan.active_planet, PlanetCfg.current]
-	GameState.flags = {"rocket_tier": 3}
+	GameState.flags = {"rocket_tier": 3, "songs": {"first_cd": true, "found": [], "scratched": []}}  # Verdance's CD is owned: the hidden ones show
 	GameState.stats = {"hexes_cleaned": 0}
 	GameState.orbit = {"hexes_paid": {}, "hub_plan": {"0": {"seen": true, "base": 0}}}
 	GameState.upgrades = {}
@@ -304,7 +304,7 @@ func _find(key: String, n: int) -> void:
 	if key == "treasures_found":
 		GameState.flags["treasures"] = Treasures.list(PLANET).slice(0, n).map(func(d: Dictionary) -> String: return str(d["id"]))
 	else:
-		GameState.flags["songs"] = {"first_cd": true, "found": Tunes.songs().filter(func(d: Dictionary) -> bool: return Tunes.found_on(str(d["id"])) == PLANET).slice(0, n).map(func(d: Dictionary) -> String: return str(d["id"])), "scratched": []}
+		GameState.flags["songs"] = {"first_cd": true, "found": Tunes.songs().filter(func(d: Dictionary) -> bool: return Tunes.found_on(str(d["id"])) == PLANET and Tunes.has_file(str(d["id"]))).slice(0, n).map(func(d: Dictionary) -> String: return str(d["id"])), "scratched": []}
 
 
 func test_the_card_walks_from_the_landing_to_the_gate_one_step_at_a_time() -> void:
@@ -406,7 +406,9 @@ func test_every_base_asks_for_its_own_work() -> void:
 	var seen: Dictionary = {}
 	for e: Dictionary in HubPlan.entries(PLANET).slice(1, PATH.size()):
 		var c: Array = HubPlan.chain(PLANET, int(e["site"]))
-		assert_eq(str(c[0]["do"]), "clean", "%s starts with its ground" % e["id"])
+		assert_eq([str(c[0]["do"]), str(c[0].get("id", ""))], ["build", FarYard.BIN], "%s starts with its trash bin" % e["id"])
+		c = c.slice(1)
+		assert_eq(str(c[0]["do"]), "clean", "%s goes on with its ground" % e["id"])
 		assert_eq(str(c[-1]["do"]), "wake", "%s ends with its landmark" % e["id"])
 		assert_eq(c.filter(func(s: Dictionary) -> bool: return s["do"] == "wake").size(), 1, "%s wakes once" % e["id"])
 		var bay: int = -1
