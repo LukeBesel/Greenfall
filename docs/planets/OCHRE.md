@@ -55,22 +55,23 @@ Two data facts found on the way (both in shared files, neither changes the pace)
   junk set. `planet/planets/ochre/junk_biome.json` (drill bits, ore sacks, crates, tailings) is not
   used on the globe today. The log line says so: `[planet-looks] ochre junk: set dust_dunes`.
 
-### Numbers recommended
+### With all eight bases in the story (23 December, later)
 
-None of the pacing numbers need to change. With the ship and carried tools the current data already
-lands in the target: first tiles inside the first minute, base 2 by about minute 16, 15% at about
-94 bot minutes. Income keeps up with prices: every card price was paid within a few minutes of
-appearing (600 at 16 min, 2,400 at 25, 9,600 at 86, 38,000 at 90).
+The table above is from the older map: five bases in the story, no finds, no jobs of their own. The numbers
+that count now, from a play with solid trash, the hopping test player, the ship and carried tools, and a Bot
+Bay and robot at every later base (crews 1.0, one run):
 
-Not changed, and why:
+| | Test-player minutes |
+|---|---:|
+| 15% clean (the next planet opens) | 82 to 85 |
+| The last base wakes, the story ends | 99 |
+| Longest time on one ask | 12.4 (saving for the rocket's Mk II, minute 36) |
 
-- `ochre.look.junk.density`: no effect on pace (measured). It is a looks and frame-time choice only.
-- `ochre.hub_defaults.clean_hexes` 6 (Verdance uses 4): with carried tools the six tiles cost 5 to 7
-  minutes per base. Lowering it to 4 would help a player who arrives with weak tools. UNTESTED.
+A person takes about 1.5 times as long (an estimate until a real playthrough is timed), so about 2.5 hours.
+The target is 200 minutes to the end of the story. It is not reached, and waiting is not the way to reach it.
 
-One thing to look at in the route (`data/planets/ochre/route.json`): after base 3 wakes at minute 25 the
-card reads "Clean 10% of Ochre" until minute 80. That is 55 minutes on one step with nothing new to
-fly to. The tiles keep coming (4 to 8 a minute), so it is a guidance question, not a speed one.
+Two traps when reading an older log: trash was not solid in plays before 23 December 11:00, and the test
+player stood still on the way to outposts (a trash pile in the way) for up to 25 minutes a time.
 
 ### Rerun
 
