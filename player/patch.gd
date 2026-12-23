@@ -1781,17 +1781,23 @@ func place_top_cube() -> void:
 ## him (the flat world had JunkCube.free_spot for this); walled in all round, ahead after all, on top
 ## of what stands there.
 func _put_down_spot(size: float) -> Vector3:
-	var front: Vector3 = global_position + forward() * 1.25
+	var front: Vector3 = _stand() + forward() * 1.25
 	var ahead: Vector3 = _on_top_of(front, size, 2.5)
 	if _from_above(front).get("collider") is JunkCube:
 		return ahead
 	# Steps of 0.4: twice as wide, none of them led along a gap between two houses he looked into askew.
 	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0, 2.4, -2.4, 2.8, -2.8, PI]:
 		for m: float in [1.25, 0.95]:
-			var dest: Vector3 = _on_top_of(global_position + forward().rotated(up(), turn) * m, size)
+			var dest: Vector3 = _on_top_of(_stand() + forward().rotated(up(), turn) * m, size)
 			if _bale_fits(dest, size):
 				return dest
 	return ahead
+
+
+## Where Lumi stands, or the sled under him: riding he is 0.55 m higher, and what he can reach over
+## must not grow with that.
+func _stand() -> Vector3:
+	return global_position - up() * sphere_motor.ride_height
 
 
 ## The bale or the heap at `front`, up to 2.5 m over Lumi's feet.
@@ -1824,9 +1830,9 @@ func _on_top_of(front: Vector3, size: float, top_m: float = 1.0) -> Vector3:
 func _bale_fits(dest: Vector3, size: float) -> bool:
 	var u: Vector3 = up()
 	var spot: Vector3 = dest + u * size * 0.25  # the upper half: a slope or a kerb under it is no wall
-	var h: float = (spot - global_position).dot(u)
+	var h: float = (spot - _stand()).dot(u)
 	var over: Vector3 = spot + u * maxf(0.0, 0.6 - h)
-	var from: Vector3 = global_position + u * maxf(0.6, h)
+	var from: Vector3 = _stand() + u * maxf(0.6, h)
 	var to: Vector3 = over + (over - from).normalized() * size * 0.475
 	var facing := Basis.looking_at(to - from, u)
 	return not _blocked(Vector3(size * 0.95, size * 0.5, from.distance_to(to)), Transform3D(facing, (from + to) * 0.5)) \

@@ -104,6 +104,19 @@ func test_a_fence_in_between_keeps_it_on_his_side() -> void:
 	assert_lt(at.x, 0.75, "not over the fence")
 
 
+## On the sled he rides 0.55 m higher: a barrier he can't reach over on foot stays one.
+func test_on_the_sled_it_does_not_go_over_a_barrier_either() -> void:
+	for ride: float in [0.0, HoverSled.RIDE_LIFT]:
+		lumi.sphere_motor.ride_height = ride
+		lumi.place_on_sphere(Vector3.UP * R, lumi.forward())
+		_box(Vector3(6, 0.8, 0.08), 0.75, 0.4, PhysLayers.PROP)
+		var at: Vector3 = await _put_down()
+		assert_almost_eq(lumi.global_position.length() - R, ride, 0.05, "he rides that high")
+		assert_lt(at.x + _size() * 0.5, 0.75, "on his side (%.2f m up)" % ride)
+		assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03, "on the ground")
+		_yard.get_child(1).free()
+
+
 func test_the_houses_and_fences_between_the_bases_are_walls_too() -> void:
 	for high: float in [4.0, 1.7]:
 		for deep: float in [3.0, 0.08]:
