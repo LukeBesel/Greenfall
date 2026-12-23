@@ -412,6 +412,14 @@ const STATS_S: float = 0.1
 var _stats_left: float = 0.0
 var _in_tick: bool = false
 
+## The boost: a breath as it catches, then a low rush for as long as it runs.
+func _boost_sound(on: bool, delta: float) -> void:
+	if on and _boost_k <= 0.0:
+		Audio.play("boost_on")
+	_boost_k = move_toward(_boost_k, 1.0 if on else 0.0, delta * 3.0)
+	Audio.loop("boost_loop", _boost_k)
+
+
 func stat(id: String) -> float:
 	if not _in_tick:
 		return Economy.stat(id)
@@ -444,6 +452,9 @@ func _show_chest(cap: float) -> void:
 
 func carry_cap() -> int:
 	return int(round(stat("carry_stack")))
+
+
+var _boost_k: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -792,6 +803,7 @@ func _move(delta: float) -> void:
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
+		_boost_sound(boost and wish.length_squared() > 0.01, delta)
 		_aim_scoop(delta, wish)
 		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold, raw)
 	else:
@@ -1619,7 +1631,8 @@ func _handle_interact() -> void:
 		if c:
 			pick_up(c)
 		elif not carried.is_empty() and _carry_prompt().is_empty():
-			place_top_cube()
+			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
+				place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
@@ -1691,8 +1704,15 @@ func _pickup_score(c: JunkCube) -> float:
 func nearest_loose_cube() -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = PICKUP_RANGE
+	# Asked several times a frame, with hundreds of bales about: the far ones are passed over first.
+	# The score is never under half the distance less 0.4.
+	var here := global_position
+	var far := (PICKUP_RANGE + 0.4) * 2.0 + 0.01
+	far *= far
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
+		if c.global_position.distance_squared_to(here) > far:
+			continue
 		var score := _pickup_score(c)
 		if score < best_d:
 			best_d = score
@@ -1998,7 +2018,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			var depot: Node3D = world.depot if world else null
 			if depot:
 				look = depot.global_position
-				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
+				prompt = "place" if not has_meta("aboard") and not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
 		_look_wait -= delta
 		if _look_wait <= 0.0 or not _still_lies(_look_pid):

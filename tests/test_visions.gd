@@ -305,6 +305,68 @@ func test_an_old_save_gets_its_tv() -> void:
 	assert_almost_eq(_tv().tv.position, at, Vector3.ONE * 0.01)
 
 
+## A street lamp or a bench is in no list of what stands in a town: two sets in forty stood in one.
+func test_a_set_keeps_out_of_solid_things() -> void:
+	await _start()
+	var hf: HubFrame = _so().hub_frame
+	var f: SphereField = _world.field
+	var slot: Dictionary = VisionTvs.slots()[0]
+	var none: Array[Vector3] = []
+	var p: Dictionary = VisionTvs.plan(hf, f, hf.region(), slot, none, 4471)
+	var lamp := StaticBody3D.new()
+	lamp.collision_layer = PhysLayers.PROP
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	cs.position.y = 0.5
+	lamp.add_child(cs)
+	hf.add_child(lamp)
+	for ahead: float in [0.0, 1.2]:
+		lamp.position = (p["pos"] as Vector3) + Basis(Vector3.UP, float(p["yaw"])) * Vector3(0, 0, ahead)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var q: Dictionary = VisionTvs.plan(hf, f, hf.region(), slot, none, 4471)
+		assert_gt((q["pos"] as Vector3).distance_to(lamp.position), 0.9, "%.1f m before the glass" % ahead)
+		assert_false(q == p, "another place, or turned away")
+	lamp.free()
+
+
+## Land Lumi has not been near has no heaps yet when the spot is chosen: they came later, onto the set.
+func test_no_heap_stands_on_a_set() -> void:
+	await _start()
+	var f: SphereField = _world.field
+	var hf: HubFrame = _so().hub_frame
+	var had: Dictionary = VisionTvs.saved_spot(0)
+	var ways: Array[bool] = [true, false]  # a heap that is there already; one its cell gets later
+	for laid: bool in ways:
+		var at := Vector3.INF
+		var cell: int = -1
+		for c: int in hf.region():
+			if (f.materialized[c] == 1) == laid and int(f.hex_hub[c]) == 0 and f.cells.is_dirty(c) and not f.is_water(c):
+				var heaps: Array = f.hex_piles[c] if laid else f._roll_piles(c).map(func(p: TrashPiles.Pile) -> Vector4: return p.shape)
+				if not heaps.is_empty():
+					at = f.pile_transform(c, heaps[0]).origin
+					cell = c
+					break
+		if cell < 0:
+			gut.p("no such heap (laid %s)" % laid)
+			continue
+		var here: Vector3 = hf.to_local(at)
+		GameState.flags["vision_spots"] = {"0": {"hex": cell, "pos": [here.x, here.y, here.z], "yaw": 0.0, "vision": "sea"}}
+		var old: Node = _tv()
+		hf.remove_child(old)
+		old.free()
+		hf._build(VisionTvs.HOST_KEY)
+		f.materialize(cell)
+		assert_almost_eq(f.ground_height(cell, at), 0.0, 0.01, "no heap over the set (laid %s)" % laid)
+		for pile: Vector4 in f.hex_piles[cell]:
+			assert_gt(f.grid.great_circle_m(f.pile_transform(cell, pile).origin.normalized(), at.normalized()), pile.z, "nor beside it")
+	GameState.flags["vision_spots"] = {"0": {"hex": int(had["hex"]), "pos": [had["pos"].x, had["pos"].y, had["pos"].z], "yaw": had["yaw"], "vision": had["vision"]}}
+	var last: Node = _tv()
+	hf.remove_child(last)
+	last.free()
+	hf._build(VisionTvs.HOST_KEY)
+
+
 func test_tuning_in_keeps_lumi_still_and_ends_at_once() -> void:
 	await _start()
 	var t: VisionTvs = _tv()

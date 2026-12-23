@@ -905,7 +905,7 @@ func _stop(u: Dictionary) -> void:
 ## Preflight before releasing the current job, its progress or its claim.
 ## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
 func order(u: Dictionary, cell: int, manual: bool = true) -> void:
-	if is_same(u, rescue):
+	if waits(u):
 		return
 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
 		return
@@ -1032,7 +1032,7 @@ static func task(u: Dictionary) -> String:
 func set_job(u: Dictionary, job: String) -> String:
 	if str(Economy.robots.get(str(u["type"]), {}).get("role", "")) != "any" or job not in SphereRobotKinds.JOBS:
 		return "only"
-	if is_same(u, rescue) or u["mode"] == "passenger" or not (u.get("carry", []) as Array).is_empty():
+	if waits(u) or u["mode"] == "passenger" or not (u.get("carry", []) as Array).is_empty():
 		return "busy"
 	if str(u["role"]) == job:
 		return ""
@@ -2314,7 +2314,7 @@ func zone_crew(role: String, hub: int) -> Dictionary:
 	var z: Dictionary = zone_for(role, hub)
 	var out: Dictionary = {"total": 0, "called": 0, "coming": 0, "working": 0}
 	for u: Dictionary in units:
-		if int(u["hub"]) != hub or str(u["role"]) != role or is_same(u, rescue):
+		if int(u["hub"]) != hub or str(u["role"]) != role or waits(u):
 			continue
 		out["total"] = int(out["total"]) + 1
 		if not is_called(u):
@@ -2360,7 +2360,7 @@ func _assign_zones() -> void:
 	for u: Dictionary in units:
 		was[u["name"]] = is_called(u)
 		u["called"] = false
-		if is_same(u, rescue):
+		if waits(u):
 			continue
 		var r: String = str(u["role"])
 		if r == "clean" and u.has("sweep_near"):
@@ -2485,6 +2485,30 @@ func _cleaners_at(hub: int) -> int:
 	return count
 
 
+## The robot with the hiccups (systems/events.gd): it stands still until Lumi comes or it passes.
+var hiccup: Dictionary = {}
+
+
+func start_hiccup(u: Dictionary) -> void:
+	_drop_job(u)
+	u["mode"] = "idle"
+	hiccup = u
+	_assign_dirty = true
+
+
+func end_hiccup() -> void:
+	if hiccup.is_empty():
+		return
+	hiccup["rescan"] = 0.0
+	hiccup = {}
+	_assign_dirty = true
+
+
+## Whether this robot stands still for Lumi (stuck in the mud, or the hiccups).
+func waits(u: Dictionary) -> bool:
+	return is_same(u, rescue) or is_same(u, hiccup)
+
+
 func _check_rescue() -> void:
 	if not rescue.is_empty():
 		var active: bool = units.any(func(u: Dictionary) -> bool: return is_same(u, rescue)) and rescue.hub == _rescue_hub and rescue.mode == "idle"
@@ -2594,17 +2618,19 @@ func _tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
-	# The robot waiting for Lumi's help does nothing but come into view and leave it.
-	if not rescue.is_empty():
-		var with_body: bool = rescue["bot"] != null
-		if not with_body and _focus_dist(unit_dir(rescue)) < PROMOTE_M and near_count() < max_near:
-			_promote(rescue)
-		elif with_body and _focus_dist(unit_dir(rescue)) > DEMOTE_M:
-			_demote(rescue)
+	# A robot waiting for Lumi's help does nothing but come into view and leave it.
+	for w: Dictionary in [rescue, hiccup]:
+		if w.is_empty():
+			continue
+		var with_body: bool = w["bot"] != null
+		if not with_body and _focus_dist(unit_dir(w)) < PROMOTE_M and near_count() < max_near:
+			_promote(w)
+		elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
+			_demote(w)
 	# Near robots, in roster order. A frame only touches them and the far group whose turn it
 	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
 	for u: Dictionary in _near_list.duplicate():
-		if is_same(u, rescue):
+		if waits(u):
 			continue
 		if _focus_dist(unit_dir(u)) > DEMOTE_M:
 			_demote(u)
@@ -2616,7 +2642,7 @@ func _tick(delta: float) -> void:
 		_group_far()
 	for turn: int in _far_due:
 		for u: Dictionary in _far_groups[(_far_first + turn) % _far_k]:
-			if u["bot"] != null or is_same(u, rescue):
+			if u["bot"] != null or waits(u):
 				continue
 			# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
 			# clock keeps the time, so the next step hands it all of it.

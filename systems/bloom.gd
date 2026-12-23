@@ -310,11 +310,17 @@ func _report_waves() -> void:
 	if waves == 0 and not _wave_notice:
 		return
 	var w: int = int(ark_state()["wave"])
-	EventBus.toast.emit(tr("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)], "story")
+	EventBus.toast.emit(_named_here(tr("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.")) % [w, ark_target(w)], "story")
 	Audio.play("fanfare", 1.1, -8.0)
 	if not _wave_notice and world and world.get("wren") != null:
 		world.wren.say("ark_wave", 1.0, true)
 	_wave_notice = false
+
+
+## The milestones and the Seed Ark run on every planet, and their texts name Verdance. The names of
+## the planets are the same word in every language, so Lumi reads the one he stands on.
+static func _named_here(text: String) -> String:
+	return text.replace(TranslationServer.translate("Verdance"), TranslationServer.translate(PlanetCfg.name_of(PlanetCfg.current_or())))
 
 
 func _celebrate(id: String) -> void:
@@ -323,7 +329,7 @@ func _celebrate(id: String) -> void:
 		if str(m["id"]) == id:
 			ms = m
 	var finale := bool(ms.get("finale", false))
-	var title := tr(str(ms.get("name", id)))
+	var title := _named_here(tr(str(ms.get("name", id))))
 	var reward := _reward_text(ms.get("reward", {}))
 	if finale:
 		# The answer tells us why the ship must stay in orbit. Give the
@@ -331,7 +337,7 @@ func _celebrate(id: String) -> void:
 		EventBus.toast.emit(title + "  ·  " + reward, "story")
 	else:
 		var planet := PlanetCfg.current_or()
-		var detail := tr(str(ms.get("desc", "")))
+		var detail := _named_here(tr(str(ms.get("desc", ""))))
 		var label := tr("Verdance Bloom: %s. %s") % [title, detail]
 		if planet != "verdance":
 			label = tr(PlanetCfg.name_of(planet)) + "  ·  " + title + "  ·  " + detail

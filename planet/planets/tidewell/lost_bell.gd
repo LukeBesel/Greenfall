@@ -17,6 +17,7 @@ var _cam: Camera3D
 var _hud: Array[CanvasLayer] = []
 var _t: float = 0.0
 var _home: bool = false
+var _done: bool = false          # camera, HUD and controls are given back
 var _way: float = 0.0            # 0 at Lumi, 1 at the bell
 
 
@@ -51,6 +52,9 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(_before) or not is_instance_valid(_frame):
 		_end()
 		return
+	if StoryScene.screen_over(_world):
+		return  # opened from the pause menu: the film waits
+	StoryScene.set_input(_world, false)  # the pause menu gave them back as it closed
 	_t += delta
 	if _t > GLIDE_S + STAY_S:
 		_home = true
@@ -61,6 +65,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if StoryScene.screen_over(_world):
+		return
 	if _t > 0.6 and StoryScene.is_press(event):
 		_home = true
 	StoryScene.swallow(get_viewport(), event)
@@ -73,15 +79,24 @@ func _place(f: float) -> void:
 	_cam.fov = lerpf(_before.fov, FOV, f)
 
 
+## Everything is given back before `closed`: the purser's list may open on it, and takes the HUD and
+## the controls for itself.
 func _end() -> void:
 	set_process(false)
+	_give_back()
 	closed.emit()
 	queue_free()
 
 
 func _exit_tree() -> void:
-	if _cam == null:
+	_give_back()
+
+
+func _give_back() -> void:
+	if _cam == null or _done:
 		return
+	_done = true
+	remove_from_group(StoryScene.FILMS)
 	if _cam.current and is_instance_valid(_before) and _before.is_inside_tree():
 		_before.current = true
 	HoloFrame.show_hud(_hud)

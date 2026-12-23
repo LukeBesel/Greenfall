@@ -357,3 +357,18 @@ func test_the_tail_never_floats_apart_from_the_body() -> void:
 	for i: int in 30:
 		whale._process(0.05)
 	assert_lt(whale._tail, 0.02, "in the air it is straight")
+
+
+func test_a_save_from_before_the_new_parts_is_not_asked_for_them_afterwards() -> void:
+	var run: Node3D = autofree(Run.new())
+	GameState.stats[Run.FREE_STEP] = 4
+	run._fill_in()
+	assert_eq(run._stat(Run.BREATH_STEP), 0, "they are still to come")
+	GameState.stats[Run.BELLS_STEP] = 2
+	run._fill_in()
+	assert_eq(run._stat(Run.BREATH_STEP), run.waves_to((run.cfg["waves"] as Array).size()))
+	assert_eq(run._stat(Run.FEED_STEP), (run.cfg["feed_m"] as Array).size())
+	assert_eq(run._stat(Run.HORN_STEP), 0)
+	GameState.stats[Run.LOG_STEP] = 1
+	run._fill_in()
+	assert_eq(run._stat(Run.HORN_STEP), (run.cfg["horn_m"] as Array).size())

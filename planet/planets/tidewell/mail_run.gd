@@ -160,10 +160,19 @@ func _skip() -> void:
 	set_process(false)
 
 
-## A chapter that is left out is passed at once: its cards don't come up one after the other.
+## A chapter that is left out is passed at once: its cards don't come up one after the other. When
+## the card is not there yet, it is passed as soon as the step before it is done.
 static func pass_by(world: Node) -> void:
 	var card: Objectives = world.get("objectives") as Objectives if world != null else null
-	if card != null and card.revealed and card.current().has("trail"):
+	if card == null:
+		return
+	_pass(card)
+	card.completed.connect(func(_i: int) -> void: _pass(card))
+
+
+static func _pass(card: Objectives) -> void:
+	var def: Dictionary = card.current() if card.revealed else {}
+	if def.has("trail") and card.value_of(def) >= card.target_of(def):
 		card._catch_up()
 
 
@@ -358,8 +367,7 @@ func _use_boat() -> void:
 	if not boat.running:
 		boat.running = true
 		GameState.stats[BOAT_STEP] = 1
-		Audio.play("clank", 0.8, -6.0)
-		Audio.play("tidewell_bell", 1.25, -9.0)
+		Audio.play("tw_mail_engine_start")
 	boat.board()
 	_keep()
 
@@ -487,11 +495,11 @@ func _right(id: String, leg: int, k: int) -> void:
 	n.get_child(0).free()
 	n.add_child(Props.buoy(leg + k, true))
 	_lean(n, 1.0)
-	Audio.play("clank", 0.7, -8.0)
+	Audio.play("tw_mail_buoy_up")
 	Vfx.burst("puff", n.global_position, Color(0.9, 0.97, 1.0, 0.8), 2.0)
 	var tw: Tween = n.create_tween()
 	tw.tween_method(func(v: float) -> void: _lean(n, v), 1.0, 0.0, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_callback(func() -> void: Audio.play("tidewell_bell", 0.9 + 0.05 * (k % 5), -5.0))
+	tw.tween_callback(func() -> void: Audio.play("tw_mail_buoy_bell"))
 	_count(leg)
 
 
@@ -501,14 +509,14 @@ func _haul(id: String, leg: int, k: int) -> void:
 	(_state["done"] as Array).append(id)
 	var n: Node3D = _things[id]
 	(_world.get("interactables") as Interactables).unregister(n)
-	Audio.play("sweep", 0.8, -6.0)
+	Audio.play("tw_mail_haul")
 	var from: Transform3D = n.global_transform
 	var tw: Tween = n.create_tween()
 	tw.tween_method(func(v: float) -> void:
 		var to: Vector3 = boat.lumi.global_position + boat.lumi.up() * 0.4
 		n.global_transform = Transform3D(from.basis.scaled(Vector3.ONE * lerpf(1.0, 0.45, v)), from.origin.lerp(to, v) + from.basis.y * sin(v * PI) * 2.2), 0.0, 1.0, 0.8)
 	tw.tween_callback(func() -> void:
-		Audio.play("thud", 1.2, -8.0)
+		Audio.play("tw_mail_haul_in")
 		for c: Node in n.get_children():
 			c.queue_free())
 	@warning_ignore("integer_division")
@@ -529,9 +537,9 @@ func _post(id: String, stop: int) -> void:
 	var n: Node3D = _things[id]
 	(_world.get("interactables") as Interactables).unregister(n)
 	_dress_landing(n, stop)
-	Audio.play("clank", 1.3, -10.0)
+	Audio.play("tw_mail_post")
 	if int((cfg["stops"] as Array)[stop]) < 0:
-		Audio.play("tidewell_bell", 0.6, -2.0)
+		Audio.play("tw_mail_north_bell")
 	_count(leg)
 	_ashore = leg_now() >= legs()
 	var viewer: DocumentView = _world.get("doc_view") as DocumentView

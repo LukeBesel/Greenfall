@@ -6,6 +6,7 @@ extends GutTest
 const Run := preload("res://planet/planets/tidewell/lost_run.gd")
 const Words := preload("res://planet/planets/tidewell/lost_words.gd")
 const Props := preload("res://planet/planets/tidewell/lost_props.gd")
+const Bell := preload("res://planet/planets/tidewell/lost_bell.gd")
 const Lane := preload("res://planet/planets/tidewell/mail_lane.gd")
 
 var _old: Array
@@ -22,6 +23,23 @@ class Mail extends Node3D:
 
 	func boat_sea(_dir: Vector3) -> float:
 		return lane.radius
+
+
+## Lumi's controls and a screen over the picture, as StoryScene asks for them.
+class World extends Node3D:
+	var patch: Node3D
+	var orbit: Orbit
+
+
+class Lumi extends Node3D:
+	var input := PlayerInput.new()
+
+
+class Orbit extends Node:
+	var screen: bool = false
+
+	func any_screen_open() -> bool:
+		return screen
 
 
 func before_each() -> void:
@@ -186,3 +204,53 @@ func test_the_state_survives_the_save_file() -> void:
 	assert_eq(int(back["casts"][0][3]), 24)
 	assert_true((back["up"] as Array).has("bell"))
 	assert_almost_eq(Run._dir(back["cross"]), run._cross(), Vector3.ONE * 0.0001)
+
+
+## The bell's film with a HUD layer beside it: [world, film, hud].
+func _bell_film() -> Array:
+	var world := World.new()
+	add_child_autofree(world)
+	world.patch = Lumi.new()
+	world.add_child(world.patch)
+	world.orbit = Orbit.new()
+	world.add_child(world.orbit)
+	var cam := Camera3D.new()
+	world.add_child(cam)
+	cam.current = true
+	var hud := CanvasLayer.new()
+	hud.layer = 5
+	world.add_child(hud)
+	var frame := Node3D.new()
+	world.add_child(frame)
+	return [world, Bell.open(world, frame), hud]
+
+
+func test_the_bell_film_keeps_the_controls_after_the_pause_menu() -> void:
+	var made: Array = _bell_film()
+	var world: World = made[0]
+	var film: Node = made[1]
+	StoryScene.set_input(world, true)  # what the closing menu does
+	film._process(0.1)
+	assert_false(world.patch.input.enabled, "Lumi doesn't walk off behind the film")
+	var t: float = film._t
+	world.orbit.screen = true
+	film._process(0.5)
+	assert_eq(film._t, t, "the film waits for a screen opened over it")
+
+
+func test_the_bell_film_gives_all_back_before_the_list_opens() -> void:
+	var made: Array = _bell_film()
+	var world: World = made[0]
+	var film: Node = made[1]
+	var hud: CanvasLayer = made[2]
+	assert_false(hud.visible)
+	var seen: Array = []
+	film.closed.connect(func() -> void:
+		seen.append_array([hud.visible, world.patch.input.enabled, StoryScene.busy(world)])
+		hud.visible = false  # the list's own hiding
+		StoryScene.set_input(world, false))
+	film._end()
+	assert_eq(seen, [true, true, false], "HUD, controls and screen are free when the list opens")
+	await wait_process_frames(3)
+	assert_false(hud.visible, "and the freed film doesn't bring the HUD back over the paper")
+	assert_false(world.patch.input.enabled)
