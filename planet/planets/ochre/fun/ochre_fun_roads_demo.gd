@@ -1,6 +1,6 @@
 extends RefCounted
 ## Dev: the test run of the lamp roads' surprises (--ochre-fun=roads[:kind0,kind1,..], see
-## tools/ochre_fun_preview.gd). Checks where all of them stand, then goes to each and uses it.
+## tools/ochre_fun_preview.gd; "look," first only takes a picture of each, by day). Checks where all of them stand, then goes to each and uses it.
 
 const Plan := preload("res://planet/planets/ochre/fun/ochre_fun_roads_plan.gd")
 const Thing := preload("res://planet/planets/ochre/fun/ochre_fun_roads_thing.gd")
@@ -8,6 +8,7 @@ const EYE_M: float = 1.7
 
 var part: OchreFunPart
 var p: Node
+var only_look: bool = false
 
 
 func run(p_part: OchreFunPart, p_p: Node, what: String) -> void:
@@ -21,6 +22,9 @@ func run(p_part: OchreFunPart, p_p: Node, what: String) -> void:
 	for s: Dictionary in spots:
 		_where(s)
 	var names: PackedStringArray = what.split(",", false)
+	only_look = names.has("look")
+	if only_look:
+		p.call("noon")
 	for s2: Dictionary in spots:
 		var key: String = "%s%d" % [s2["kind"], s2["i"]]
 		if names.is_empty() or names.has(key) or names.has(str(s2["kind"])):
@@ -57,6 +61,10 @@ func _visit(s: Dictionary, key: String) -> void:
 	var t: Thing = s["node"]
 	p.call("check", "%s is there" % key, t != null)
 	if t == null:
+		return
+	if only_look:
+		await p.call("wait", 1.2)
+		await _look(t, key)
 		return
 	await p.call("wait", 2.2)
 	await p.call("picture")  # as the player sees it, coming from the lamp

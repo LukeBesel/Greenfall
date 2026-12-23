@@ -178,7 +178,7 @@ class Rain extends Thing:
 		P.text(self, words.rain_text(i), P.X(Vector3(-0.45, 1.0, 0.106)), 0.15, P.CHALK, "semibold", 0.72)
 		if i == 4:  # the cook's own
 			_umbrella(Vector3(0.55, 0.62, -0.1), 4, 0.0)
-			_umbrella(Vector3(1.35, 0.35, 0.1), 0, -9.0)
+			_umbrella(Vector3(1.4, 0.0, 0.1), 0, -9.0)
 		elif i == 7:
 			_umbrella(Vector3(0.62, 0.1, 0.2), 7, -74.0)  # given up, lying down
 		elif not last:
@@ -189,7 +189,7 @@ class Rain extends Thing:
 			_set_open(0.0)
 			return
 		for k: int in 3:
-			_umbrella([Vector3(0.95, 0.35, 0.05), Vector3(0.6, 0.1, -1.0), Vector3(1.55, 0.12, 0.65)][k], [0, 2, 3][k], [0.0, 7.0, -8.0][k])
+			_umbrella([Vector3(0.55, 0.62, -0.1), Vector3(1.2, 0.0, -0.95), Vector3(1.5, 0.0, 0.7)][k], [0, 2, 3][k], [0.0, 7.0, -8.0][k])
 		var level := MeshInstance3D.new()
 		var c := CylinderMesh.new()
 		c.top_radius = 0.045
