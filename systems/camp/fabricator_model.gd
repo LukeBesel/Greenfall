@@ -1,12 +1,23 @@
 class_name FabricatorModel
 extends Node3D
-## A fixed builder watches the pad. Each upgrade adds a gripper at another side of the
-## chassis. Front +Z, original 4.4 x 3.2 m solid and out-conveyor to z 3.0.
+## A fixed overseer (a sensor head on a mast) watches the pad. Each upgrade adds a gripper arm at
+## another side of the chassis. Front +Z, original 4.4 x 3.2 m solid and out-conveyor to z 3.0.
+## The meshes are the parts of assets/yard/fabricator.glb (tools/yard_build/machines/fabricator.py),
+## mounted with YardModels.machine: "Shell", "Bay", "Head", "ArmBase", "Upper", "Fore" and the
+## workpiece's "Chassis", "Housing", "Visor".
+
+const GLB: String = "res://assets/yard/fabricator.glb"
+## How far away (m) the near meshes are drawn (the Bot Bay's distance: it is as big).
+const NEAR_M: float = 40.0
+## Where the overseer's head turns, and where the picture sign stands on the front gantry rail.
+const HEAD := Vector3(0.64, 2.13, -0.29)
+const SIGN_Y: float = 3.06
+const SIGN_Z: float = 0.6
 
 const MOUNTS := [Vector3(0.87, 0.26, 0.33), Vector3(-0.92, 0.26, 0.4), Vector3(0.85, 0.26, -1.1)]
 const PAD := Vector3(-0.3, 0.32, -0.4)
 const SEAMS := [Vector3(0.17, 0.66, 0.13), Vector3(-0.19, 0.66, 0.02), Vector3(0.12, 0.66, -0.17)]
-# Pivot and link lengths in YardArt.arm_part, including the gripper.
+# Pivot and link lengths of the arm parts in the file, including the gripper.
 const SHOULDER := Vector3(0, 0.42, 0)
 const UPPER := 0.9
 const FORE := 0.94
@@ -26,68 +37,37 @@ var _t: float = 0.0
 
 func _ready() -> void:
 	name = "FabricatorModel" if name == "" else name
-	var kit := YardArt.fabricator_shell()
-	# Batch the bolted pedestal, jacket and neck with the stationary bay.
-	kit.push(Transform3D(Basis(), Vector3(0.74, 0.26, -0.38)))
-	kit.cyl(0.32, 0.14, Vector3(0, 0.07, 0), YardArt.GUNMETAL)
-	kit.box(Vector3(0.58, 1.03, 0.47), Vector3(0, 0.64, 0), YardArt.ENAMEL, Vector3.ZERO, 0.09)
-	kit.box(Vector3(0.65, 0.31, 0.52), Vector3(0, 1.15, 0), YardArt.CREAM, Vector3.ZERO, 0.07)
-	kit.vent(0.32, 0.27, Vector3(0, 0.59, 0.24), YardArt.ENAMEL_D, Vector3.ZERO, 3)
-	kit.cyl(0.18, 0.32, Vector3(0, 1.44, 0), YardArt.GUNMETAL)
-	kit.cyl(0.2, 0.07, Vector3(0, 1.39, 0), YardArt.ORANGE)
-	kit.pop()
-	var shell := kit.mi(0.12, "Shell")
-	add_child(shell)
+	# Everything that stands still: lit as soon as it stands.
+	var shell := YardModels.machine(self, GLB, "Shell", NEAR_M)
+	# The picture sign (a robot's head) on its two stubs over the bay mouth: data/machine_art.json.
+	var k := YardArt.Kit.new()
+	var sg: float = float(MachineArt.sign_def("fabricator").get("size", 0.8))
+	MachineArt.put_sign(k, "fabricator", Vector3(0, SIGN_Y + sg * 0.5, SIGN_Z), Vector3.ZERO, true)
+	var sign_mi: MeshInstance3D = k.mi(0.12, "Sign")
+	sign_mi.visibility_range_end = NEAR_M
+	shell.add_child(sign_mi)
 	YardArt.set_powered(shell, true)
-	_head = _builder_head()
-	_head.position = Vector3(0.64, 2.13, -0.29)
-	add_child(_head)
+	# The overseer's sensor head pans and tilts on its mast; its work lamp is always lit.
+	_head = YardModels.machine(self, GLB, "Head", NEAR_M)
+	_head.name = "BuilderHead"
+	_head.position = HEAD
 	YardArt.set_powered(_head, true)
-	# The kit lights building windows amber. Only the eyes and antenna light up here.
-	var visor := (_head.mesh as ArrayMesh).surface_find_by_name("glass")
-	_head.set_surface_override_material(visor, KitMat.glass(false, "restored"))
-	_bay = YardArt.fabricator_bay().mi(0.12, "Bay")
-	add_child(_bay)
-	_chassis = _workpiece()
+	# The pad, its ring of lamps and the build light: lit only while a bot is being built.
+	_bay = YardModels.machine(self, GLB, "Bay", NEAR_M)
+	YardArt.kit_light(_bay, Vector3(-0.3, 1.6, -0.2), YardArt.CYAN, 0.9, 3.5)
+	_chassis = _workpiece(_bay)
 	_chassis.position = PAD
-	_bay.add_child(_chassis)
 	_sync_arms()
 	_set_power()
 	YardArt.solid(self, Vector3(4.4, 2.8, 3.2), Vector3(0, 1.4, -0.3), "FabricatorSolid")
 
 
-func _builder_head() -> MeshInstance3D:
-	var k := YardArt.Kit.new()
-	var eyes := Color(0.18, 0.91, 0.97)
-	k.box(Vector3(0.96, 0.69, 0.63), Vector3.ZERO, YardArt.CREAM, Vector3.ZERO, 0.15)
-	k.box(Vector3(0.85, 0.52, 0.22), Vector3(0, 0, 0.255), YardArt.DARK, Vector3.ZERO, 0.105, "glass")
-	for side: float in [-1.0, 1.0]:
-		k.cyl(0.16, 0.11, Vector3(side * 0.49, 0, -0.02), YardArt.ENAMEL_D, Vector3(0, 0, 90))
-		k.cyl(0.095, 0.04, Vector3(side * 0.55, 0, -0.02), YardArt.ORANGE, Vector3(0, 0, 90))
-		k.box(Vector3(0.115, 0.21, 0.08), Vector3(side * 0.165, 0.035, 0.352), eyes, Vector3.ZERO, 0.04, "glow")
-		k.glow_box(Vector3(0.085, 0.025, 0.02), Vector3(side * 0.038, -0.127, 0.37), eyes, Vector3(0, 0, side * 18))
-	k.pipe(Vector3(0.27, 0.32, -0.05), Vector3(0.32, 0.49, -0.05), 0.023, YardArt.DARK, false)
-	k.glow_cyl(0.057, 0.095, Vector3(0.32, 0.5, -0.05), YardArt.AMBER)
-	return k.mi(0.12, "BuilderHead")
-
-
-func _workpiece() -> MeshInstance3D:
-	var k := YardArt.Kit.new()
-	for side: float in [-1.0, 1.0]:
-		k.box(Vector3(0.18, 0.22, 0.61), Vector3(side * 0.24, 0.11, 0), YardArt.RUBBER)
-		k.box(Vector3(0.15, 0.085, 0.64), Vector3(side * 0.24, 0.19, 0), YardArt.ORANGE)
-	k.box(Vector3(0.56, 0.2, 0.48), Vector3(0, 0.245, 0), YardArt.DARK)
-	var base := k.mi(0.12, "Chassis")
-	k = YardArt.Kit.new()
-	k.box(Vector3(0.62, 0.36, 0.54), Vector3(0, 0.48, 0), YardArt.CREAM, Vector3.ZERO, 0.075)
-	_housing = k.mi(0.12, "Housing")
-	base.add_child(_housing)
-	k = YardArt.Kit.new()
-	k.box(Vector3(0.52, 0.22, 0.09), Vector3(0, 0.48, 0.258), YardArt.DARK)
-	for side: float in [-1.0, 1.0]:
-		k.glow_box(Vector3(0.09, 0.025, 0.02), Vector3(side * 0.11, 0.46, 0.31), YardArt.AMBER)
-	_visor = k.mi(0.12, "Visor")
-	base.add_child(_visor)
+## The workpiece's three stages, one inside the other: the tracked chassis, its housing, the
+## sensor bar.
+func _workpiece(parent: Node3D) -> MeshInstance3D:
+	var base := YardModels.machine(parent, GLB, "Chassis", NEAR_M)
+	_housing = YardModels.machine(base, GLB, "Housing", NEAR_M)
+	_visor = YardModels.machine(base, GLB, "Visor", NEAR_M)
 	return base
 
 
@@ -102,15 +82,13 @@ func set_level(level: int) -> void:
 
 func _sync_arms() -> void:
 	if _arms.is_empty():
-		var base := YardArt.arm_part("base").mi(0.12, "Arm1")
-		var upper := YardArt.arm_part("upper").mi(0.12, "Upper")
-		var fore := YardArt.arm_part("fore").mi(0.12, "Fore")
+		var base := YardModels.machine(_bay, GLB, "ArmBase", NEAR_M)
+		base.name = "Arm1"
+		var upper := YardModels.machine(base, GLB, "Upper", NEAR_M)
+		var fore := YardModels.machine(upper, GLB, "Fore", NEAR_M)
 		base.position = MOUNTS[0]
 		upper.position = SHOULDER
 		fore.position.y = UPPER
-		base.add_child(upper)
-		upper.add_child(fore)
-		_bay.add_child(base)
 		_arms.append(base)
 	# Upgrades share the first gripper's meshes and materials.
 	while _arms.size() < _level:

@@ -1963,7 +1963,8 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
-	assert_false(rows[2].has("gift"))
+	assert_false(rows[1].has("gift"), "the main path names its own reward")
+	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, 8).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)

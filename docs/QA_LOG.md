@@ -1,5 +1,36 @@
 # QA log (second Claude owns this file)
 
+## Launch run and the two slow spots, 23 December 2026 (branch `team/slow-spots`)
+
+**Planet 1 can be played from a new game to the ending, with nothing blocking it.** Five scripted players, real keys and clicks, no graphics card, no early film (`--no-intro`), planet seed 4471:
+
+| Player | Build | Ending reached |
+|---|---|---:|
+| Follows the goals, 5 Continues | `ffae1da6c` | 126.2 min |
+| No early tips, robots at most one a minute | `0ac4bfeb0` | 131.9 min |
+| Forced quit eight times, then Continue | `ffae1da6c`, then `0ac4bfeb0` | 130.2 min |
+| Launch run, follows the goals | `966cd5704` | 122.9 min |
+| Launch run, no early tips | `966cd5704` | 128.2 min |
+
+No script errors in any of them. Commands: `--fresh --orbit --no-intro --walk-opening --walk-opening-full --walk-opening-crew --full-run-log --clarity-log --time-scale=6`, then `--orbit --no-intro --full-run --ending-auto --full-run-reload=5,14 --clarity-log --time-scale=8` on the same save. Do not add another `--seed`: real players always get 4471.
+
+**What was slow, and what changed**
+1. **"Clean the west bank" without the early robot tips.** After two and a half minutes on a bank the card now offers the next robot the Bay can build without touching the bridge money, shows its clock, then leads back to the Bay. A player who hires only what the card asks for finished the bank at minute 42.5; without the change at 48.2. Same start save (minute 18), one run each.
+2. **From the last base to 15% was only cleaning.** From 8% the card points once to this town's unwatched old TV, from 11.5% to its hidden keepsake. Each gives up after two and a half minutes. In the replay the TV was watched at 9.9% and the harmonica hint came at about 12.4%. The unlock stays at 15%. It adds something to do, it does not make the stretch shorter.
+3. **"Fill the trash bin 3 times" counted a visit with one piece.** After the first unload only a load of three quarters of the chest counts. Small loads still pay.
+
+**Left as it is**
+- A full chest pays about 5 cubes while saving for the Baler. My player sees the same as the laptop tester, and it is what the data says. It needs 13 loads, about 75 seconds of perfect play; the tester at 8 to 13 frames a second needed over 5 minutes. A Baler at 60 cubes was tried: `test_verdance_departure` then failed, because the first two upgrades could both be bought at once and there was no choice left. The price stays 80.
+- Flight worries from the bug hunt, checked by reading the code only: the price is flat, and the flight list opens only beside the rocket, over a kilometre from any other base, so the listed and charged price agree. The wait for a town to be built could only hang if the town were freed while building, and Lumi is parked 260 m away while towns are freed past 650 m.
+
+**What still hurts, worst first**
+1. Frame rate and loading on weak laptops, and the graphics hang on the 2019 Intel MacBooks (other threads).
+2. The stretch from the last base to 15% is still over 20 minutes.
+3. Saving for the Baler is slow for a real person on a slow computer.
+4. After the ending the money levels off near 14 million after two idle hours, with little to spend it on.
+
+**UNTESTED:** a player who makes bad purchases, one who presses everything at random, screen sizes, frame rate, feel, sound, and the shores of the far bases.
+
 ## Flights and the wreck, 23 December 2026 (branch `team/flight-cost`)
 
 - **A rocket flight between bases now costs cubes (Lucas).** The price is `far_hub.flight` in `data/hub.json` (200) times the trade multiplier: 770 with two bases awake, 2,700 with three, 9,400 with four. The flight list shows it under each Fly button. A short wallet pays what it has and still flies. The first climb that ends in the crash is free. Trips to other planets are still free: the drive is what they cost. The fare is taken after the lift-off save, so a quit in the air loses nothing.

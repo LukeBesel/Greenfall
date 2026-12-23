@@ -218,8 +218,12 @@ func test_dispatch_rechecks_the_planet_bays_claims_and_passenger_state() -> void
 	var spare := crew.spawn("scoopie", 1, DONE, DONE)
 	crew.run_far(2.0, 0.25)
 	crew.planet_id = "ochre"
-	assert_true(Ride.redeploy(sites).is_empty())
+	assert_true(Ride.redeploy(sites).is_empty(), "a crew from another planet than the map's")
+	crew.planet_id = "test_planet"
+	sm.planet_id = "test_planet"
+	assert_true(Ride.redeploy(sites).is_empty(), "no planet data, no shuttle")
 	crew.planet_id = "verdance"
+	sm.planet_id = "verdance"
 	sm.built[0] = 0
 	assert_true(Ride.redeploy(sites).is_empty())
 	sm.built[0] = 1

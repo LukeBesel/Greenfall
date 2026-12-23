@@ -41,17 +41,16 @@ func _ready() -> void:
 func _build() -> void:
 	# A steel scrap skip on a platform weigh scale. Bales dropped on the scale plate are tipped
 	# into the skip and weighed; the dial swings and the payout is logged.
-	add_child(YardArt.depot_pad(PAD_RADIUS))  # [yard] tread plate, drain, hazard border, bumpers
+	DepotPadModel.plate(self, PAD_RADIUS)  # tread plate, drain, hazard border, bumpers, the green deposit border
 	_chute = Node3D.new()
 	_chute.position = Vector3(0, 0, -2.7)
 	add_child(_chute)
 	_build_body(TrashBin.level())  # [camp] the bin's body follows its level (automation/trash_bin.gd)
 	TrashBin.events.changed.connect(_on_bin_changed)
-	# Scale head: a teal post with a cream dial cabinet facing the plate ([yard] YardArt.depot_scale).
+	# Scale head: a teal post with a round cream dial cabinet facing the plate (DepotPadModel).
 	var post_at := Vector3(PAD_RADIUS * 1.05, 0.0, -PAD_RADIUS * 0.6)
-	_scale_post = YardArt.depot_scale()
+	_scale_post = DepotPadModel.scale_post(self)
 	_scale_post.position = post_at
-	add_child(_scale_post)
 	YardArt.set_powered(_scale_post, YardBuilds.built("generator"))  # [world3] [yard]
 	var pcs := CollisionShape3D.new()  # [world2] the dial post is solid (local frame, shared shape)
 	pcs.shape = PropColliders.cyl_shape(0.12, 1.4)
@@ -68,11 +67,8 @@ func _build() -> void:
 	face.shaded = true
 	face.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y - 0.08, 0.125)
 	add_child(face)
-	_needle = MeshInstance3D.new()
-	_needle.mesh = YardArt.bbox(Vector3(0.018, 0.16, 0.012), 0.004)
-	_needle.material_override = Mats.rubber(Color(0.75, 0.1, 0.05))  # [world3] painted, not lit
+	_needle = DepotPadModel.needle(self)  # painted, not lit; its origin is the pivot
 	_needle.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y, 0.13)
-	add_child(_needle)
 	# [world3] A dead bulb (nothing works when you land) until the generator is built (Hub tab).
 	YardBuilds.events.built.connect(func(id: String) -> void:
 		if id == "generator" and is_inside_tree():

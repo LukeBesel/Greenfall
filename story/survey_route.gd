@@ -145,6 +145,20 @@ static func finishes_planet(d: Dictionary) -> bool:
 	return d.get("type") == "planet_pct" and float(d.get("target", 0.0)) >= 1.0
 
 
+## Which percent steps get the planet-wide marker. Verdance's milestones have their own launch work.
+## [planet-guide] On another planet every one does: past the last block near a base, the marker leads
+## to the rocket and the next base with work.
+static func surveys(d: Dictionary, planet: String) -> bool:
+	if d.get("type") != "planet_pct":
+		return false
+	var id := str(d.get("id", ""))
+	if finishes_planet(d):
+		return true
+	if planet != "verdance":
+		return PlanetSteps.guided(planet)
+	return id == "home_restore" or Goals.is_return(id)
+
+
 func task(d: Dictionary, world: Node) -> Dictionary:
 	var id := str(d.get("id", ""))
 	var job: Dictionary = d.get("_launch_work", {})
@@ -155,12 +169,15 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 		route = Route.PARTS if job.get("cue") == "parts" else Route.SELL
 	elif id in ["pct_17", "pct_21", "pct_25"] and not job.is_empty():
 		route = Route.DEPART
-	elif d.get("type") != "planet_pct" or (id != "home_restore" and not id.begins_with("verdance_return_") and not finishes_planet(d)):
+	elif d.get("type") != "planet_pct":
 		return d
 	var sites := OrbitSites.of(world)
 	# O037: a step that finishes the planet (target 1.0, e.g. anvil_restore) gets the same
 	# planet-wide marker on every world: its last block can lie past the 14-ring beam search.
-	if not sites or not sites.purpose or not sites.sm or (sites.sm.planet_id != "verdance" and not finishes_planet(d)):
+	if not sites or not sites.purpose or not sites.sm:
+		return d
+	var fits := surveys(d, sites.sm.planet_id) if route == Route.RESTORE else sites.sm.planet_id == "verdance"
+	if not fits:
 		return d
 	var field := world.get("field") as SphereField
 	var p := world.get("patch") as Patch

@@ -96,7 +96,7 @@ func _fleet() -> int:
 ## saved order when the balance moves, so the books are right at that moment
 ## too and the order's signal only confirms them.
 func _on_money(_id: String, _amount: BigNum) -> void:
-	if fab.planet_id != "verdance":
+	if not BotFabricator.local_orders(fab.planet_id):
 		return
 	var st := BotFabricator.state(fab.planet_id)
 	var cur := str(st.get("cur", ""))
@@ -169,7 +169,7 @@ func _book_made(type_id: String) -> void:
 	robots += 1
 	open_type = ""
 	open_price = {}
-	if fab.planet_id == "verdance" and fab.cap > 0 and _fleet() > fab.cap:
+	if BotFabricator.local_orders(fab.planet_id) and fab.cap > 0 and _fleet() > fab.cap:
 		faults.append("R5 a delivery took the fleet to %d, past the cap of %d" % [_fleet(), fab.cap])
 
 
@@ -185,7 +185,7 @@ func check() -> Array[String]:
 		out.append("R1 the save counts %d built robots, %d were delivered" % [fab.built_count() - made_at_start, robots])
 	if cur != open_type:
 		out.append("R3 the save holds order '%s', the ledger '%s'" % [cur, open_type])
-	if fab.planet_id == "verdance":
+	if BotFabricator.local_orders(fab.planet_id):
 		if cur != "":
 			var receipt: Dictionary = st.get("paid", {})
 			for id: String in IDS:

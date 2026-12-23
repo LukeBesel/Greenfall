@@ -23,5 +23,10 @@
   "cap_per_kcell": 0.6,
   "flat_cap_crews": 3,
   "max_weight": 9,
-  "default_mix": {"scoopie": 3, "haulbug": 1}
+  "default_mix": {"scoopie": 3, "haulbug": 1},
+  "_doc_planets": "[planet-features] Ochre, Tidewell, Rime and Anvil run Verdance's line (PlanetCfg.has_feature robot_orders, crew_shuttle) with the numbers on this level. reserve: what a new table keeps back while its funds are protected (the next base's wake price is added once the wallet covers it). shuttle_s: how often the crew shuttle looks for a spare robot. shuttle_bases: the shuttle can be switched on once this many bases have an open Bot Bay (Verdance has none, so there it waits until every town is awake). unlock_bases: a planet before unlock_planet opens its own plans once this many of its far bases are awake.",
+  "reserve": {"cubes": 5000, "parts": 150},
+  "shuttle_s": 60.0,
+  "shuttle_bases": 2,
+  "unlock_bases": {"ochre": 2}
 }
