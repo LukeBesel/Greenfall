@@ -8,6 +8,8 @@
 
 - **The charger's contact is loose.** Windows' own log shows the power changing between charger and battery 16 to 60 times a minute all day (141 changes during the 8 minutes of the split below, 175 in the 14 minutes around the speed test).
 - **During the split below the screen was off,** and with each of those changes Windows went into standby and came back, 119 times in 8 minutes. That gave single frames of about one second. Pairs of readings hit by this are left out and marked "one pair".
+- **The speed test (F9) counts every frame,** such one-second frames too, in its average and in its slowest 1%. The test with the 24.6 has none of them: its longest frame is 196 ms.
+- A row from one pair is weak: the other pair fell into a standby. The tool now leaves such frames out, holds each state longer and says how many it dropped. The list is measured again with it.
 - The split's own check, where nothing is switched, came out at 2.3 and 5.2 ms. **So a single value under about 5 ms proves nothing yet.** It will be measured again with more pairs.
 
 ## A whole frame, as played
