@@ -536,7 +536,7 @@ class Priority extends VBoxContainer:
 	func _wire() -> Array[Button]:
 		var active: Array[Button] = []
 		for child in get_children():
-			if child is HBoxContainer:
+			if child is HFlowContainer:  # the model rows
 				var button := child.get_child(-1) as Button
 				if button and not button.disabled:
 					active.append(button)
