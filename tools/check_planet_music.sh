@@ -54,7 +54,7 @@ never "Verdance has no planet bed of its own" "^\[music\].*planet=verdance.* loo
 
 play ochre --orbit-planet=ochre --music-watch-quit=first --quit-after=1500
 want "the globe as Ochre plays Ochre's score" "^\[music\].*planet=ochre theme=ochre"
-want "and Ochre's bed: warm wind and heat buzz" "^\[music\].*bed=ochre loops=.*heat_buzz.*wind_warm"
+want "and Ochre's bed: its recorded desert wind" "^\[music\].*bed=ochre loops=.*audio/planets/ochre/wind.ogg"
 never "nothing of Verdance's score on Ochre" "^\[music\].*planet=ochre theme=verdance"
 
 play ending --homecoming=3 --time-scale=4 --music-watch-quit=ending --quit-after=1700

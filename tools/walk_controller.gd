@@ -415,7 +415,7 @@ func _screens_part() -> void:
 	await _pause_screen()
 	await _map()
 	await _command()
-	for row: Array in [["codex", "Codex", "CodexScreen"], ["keepsakes", "Keepsakes", "ExtrasPanel"], ["radio", "Radio|Juno", "TunesPicker"], ["photo mode", "Photo mode", "PhotoMode"], ["garden", "Garden Mode", "GardenPlacer"], ["ark bridge", "Ark Bridge", "ArkBridge"]]:
+	for row: Array in [["codex", "Codex", "CodexScreen"], ["keepsakes", "Keepsakes", "ExtrasPanel"], ["radio", "Music", "TunesPicker"], ["photo mode", "Photo mode", "PhotoMode"], ["garden", "Garden Mode", "GardenPlacer"], ["ark bridge", "Ark Bridge", "ArkBridge"]]:
 		await _from_pause(row[0], row[1], row[2])
 	await _bench()
 	await _bot_bay()
@@ -475,6 +475,7 @@ func _pause_screen() -> void:
 func _map() -> void:
 	_begin("map")
 	var sv: Object = _so.layers.get("survey") if _so.layers else null
+	JunoHub.ask("map")
 	await _press(JOY_BUTTON_BACK)
 	await _wait(1.2)
 	_check(sv != null and bool(sv.get("is_open")), "View does not open it")
@@ -495,9 +496,10 @@ func _map() -> void:
 func _command() -> void:
 	_begin("command view")
 	var cam: Node = WalkOpening._p.get("sphere_cam")
-	await _press(JOY_BUTTON_DPAD_DOWN)
+	JunoHub.ask("robots")
+	await _press(JOY_BUTTON_BACK)
 	await _wait(1.0)
-	_check(str(cam.get("view")) == "command", "D-pad down does not open it")
+	_check(str(cam.get("view")) == "command", "View does not open it")
 	await _scan()
 	await _shot("command")
 	await _press(JOY_BUTTON_B)
@@ -640,13 +642,12 @@ func _locker() -> void:
 
 func _glim() -> void:
 	_begin("glim panel")
-	await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-	await _wait(1.2)
-	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	JunoHub.ask("upgrades")
+	await _press(JOY_BUTTON_BACK)
 	await _wait(0.6)
 	var panel: Node = _of_class("GlimPanel")
 	if panel == null or not bool(panel.get("is_open")):
-		_check(false, "holding LT does not open it")
+		_check(false, "View does not open it")
 		_end()
 		return
 	await _audit(panel)
@@ -770,7 +771,7 @@ func _controls(root: Node) -> Array[Control]:
 			continue
 		if c is Button and (c as Button).text.ends_with("[%s]" % Settings.glyph("ui_cancel")):
 			continue  # "Close  [B]": the pad button it names does it
-		if c is Button and (c as Button).text.ends_with("[%s]" % Settings.glyph("open_upgrades")):
+		if c is Button and (c as Button).text.ends_with("[%s]" % Settings.glyph("open_globe")):
 			continue
 		out.append(c)
 	return out

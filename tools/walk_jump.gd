@@ -228,7 +228,7 @@ static func _menu() -> void:
 	await WalkGoals._tap(_tree, "open_globe")
 	await _secs(0.6)
 	var open: bool = bool((sv as Object).get("is_open"))
-	_check(open and not _input_on(), "M opens the map and takes the keys")
+	_check(open and not _input_on(), "Tab opens the map and takes the keys")
 	WalkGoals._send("jump", true)
 	await _secs(0.4)
 	WalkGoals._send("jump", false)

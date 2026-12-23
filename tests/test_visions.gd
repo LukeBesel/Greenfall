@@ -267,8 +267,8 @@ func test_tuning_in_keeps_lumi_still_and_ends_at_once() -> void:
 		await get_tree().physics_frame
 	_key("move_forward", false)
 	assert_lt(from.distance_to(lumi.global_position), 0.15, "Lumi stands still")
-	_key("open_codex", true)
-	_key("open_codex", false)
+	_key(JunoHub.ask("codex"), true)
+	_key(JunoHub.ACTION, false)
 	await get_tree().process_frame
 	assert_false((_world.get("codex") as CodexScreen).is_open, "no screen opens over it")
 	_key("ui_cancel", true)

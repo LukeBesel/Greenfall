@@ -80,6 +80,8 @@ func tick(delta: float, world: Node) -> String:
 		if EventBus.robot_built.is_connected(dismiss):
 			EventBus.robot_built.disconnect(dismiss)
 		EventBus.robot_built.connect(dismiss, CONNECT_ONE_SHOT)
+	if id in ["command_map", "scan"]:  # the line names Juno's button: it opens that page next
+		JunoHub.ask("robots" if id == "command_map" else "upgrades")
 	said[id] = true
 	if topic != id:
 		said[topic] = true
@@ -153,12 +155,11 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# Lumi can finish the first hex before repairing Juno. Offer the control
 	# hints on the next cleanup instead, unless the player has already scanned.
 	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
-		var tap := Settings.glyph("glim_scan")
-		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Hold %s for my upgrades.") % [tap, tap]}
+		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Press %s for my upgrades.") % [Settings.glyph("glim_scan"), Settings.glyph("open_juno")]}
 	# The robot works on its own. Introduce steering without blocking the mission.
 	if d.get("id") in ["hex3", "hex10", "wend_west"] and target.get("to") == "hex" \
 			and not said.has("command_map") and GameState.stats.get("robots_built", 0) > 0:
-		var key := Settings.glyph("open_command")
+		var key := Settings.glyph("open_juno")
 		if key != "—":
 			return {"id": "command_map", "text": tr("Press %s for my map. Pick a dirty hex to send Scoopie there first.") % key}
 	# WREN's plans can arrive several hexes before the hire objective. Once
