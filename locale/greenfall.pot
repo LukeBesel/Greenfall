@@ -18789,6 +18789,26 @@ msgstr ""
 msgid "This mill's crane still has power. A crew here can use it."
 msgstr ""
 
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
+msgid "Find the canteen's chairs: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].carry_text
+msgid "Take the chair to the long table by the canteen: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].prompt
+msgid "pick up the chair"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].take_prompt
+msgid "set the chair at the table"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].done
+msgid "Five chairs round one long table. It feels like someone lives here."
+msgstr ""
+
 #: data/planets.json:anvil.hubs[furnace_row].name
 msgid "Furnace Row"
 msgstr ""
@@ -18807,6 +18827,18 @@ msgstr ""
 
 #: data/planets.json:anvil.hubs[furnace_row].reason
 msgid "The furnace workers lived on this street. Someone still sweeps the canteen steps."
+msgstr ""
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].text
+msgid "Wind the rail clocks: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].prompt
+msgid "wind the clock"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].done
+msgid "Six clocks, all telling the same time. The rail crews would like that."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tipple_junction].name
@@ -18829,6 +18861,26 @@ msgstr ""
 msgid "Every rail line on Anvil met here. Wake the signals and we can follow them."
 msgstr ""
 
+#: data/planets.json:anvil.hubs[slagback].chain[turf].text
+msgid "Lay grass over the bare slag: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].fetch_text
+msgid "Fetch rolls of grass by the Winch House: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].prompt
+msgid "unroll the grass"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].take_prompt
+msgid "take three rolls of grass"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].done
+msgid "Six green patches on the slag. The flower pots have company now."
+msgstr ""
+
 #: data/planets.json:anvil.hubs[slagback].name
 msgid "Slagback Quarry"
 msgstr ""
@@ -18849,6 +18901,18 @@ msgstr ""
 msgid "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."
 msgstr ""
 
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].text
+msgid "Open the valves along the pipes: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].prompt
+msgid "open the valve"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].done
+msgid "Six valves open, and the first water is running. Now for the pumps."
+msgstr ""
+
 #: data/planets.json:anvil.hubs[stillwater].name
 msgid "Stillwater Towers"
 msgstr ""
@@ -18867,6 +18931,22 @@ msgstr ""
 
 #: data/planets.json:anvil.hubs[stillwater].reason
 msgid "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."
+msgstr ""
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].text
+msgid "Tie new ropes to the mooring posts: %d / %d"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].clear_text
+msgid "Clear the marked hex. There's a mooring post under it."
+msgstr ""
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].prompt
+msgid "tie a new rope"
+msgstr ""
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].done
+msgid "Five posts, five new ropes. The barges have somewhere to tie up again."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[barge_cut].name
@@ -18910,7 +18990,7 @@ msgid "hang the bucket on the rack"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
-msgid "Five buckets, all back in a row. The wheel can dig again."
+msgid "Five buckets, all back in a row. The wheel can clear the bend again."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[bucket_bend].name
@@ -19006,7 +19086,7 @@ msgid "throw the lever"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].done
-msgid "The points are set. The wagons can roll down now."
+msgid "The points are set. Now the wagons need a signal."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[switchback_yard].name
@@ -19038,7 +19118,7 @@ msgid "oil the wheels"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
-msgid "Not one squeak left. The engines can roll out now."
+msgid "Not one squeak left. Now they need their turntable."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
@@ -19114,7 +19194,7 @@ msgid "take three young trees"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].done
-msgid "Nine fruit trees in a row. It's a real orchard now."
+msgid "Nine fruit trees among the pipes. It's a real orchard now."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[pipe_orchard].name
@@ -19210,15 +19290,15 @@ msgid "Clear the coil racks, then wake the Looping Tower."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[ribbon_mill].reason
-msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+msgid "This mill still rolls steel for nobody. Stop it, and its coils make good bales."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
-msgid "Find Edwin's logbooks: %d / %d"
+msgid "Find the office logbooks: %d / %d"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
-msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+msgid "Clear the marked hex. One of the office logbooks is under it."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
@@ -19234,7 +19314,7 @@ msgid "put the logbook in the hoist"
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
-msgid "All six logbooks have gone up. He can stop counting from memory."
+msgid "All six logbooks have gone up. The counting robot has his numbers back."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].name
