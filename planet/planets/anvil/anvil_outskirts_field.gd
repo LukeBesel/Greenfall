@@ -196,8 +196,8 @@ static func far_seed(p: Piece) -> int:
 	return p.seed_v if p.piece in FAR_VARIANTS else 0
 
 
-## The plain lengths of rail, main and road repeat most: two full-detail variants of each, not four.
-const TWO_VARIANTS: Array[String] = ["ore_rail", "pipeline", "concrete_road"]
+## The lengths of rail, main and road and the pylons repeat most: two full-detail variants of each, not four.
+const TWO_VARIANTS: Array[String] = ["ore_rail", "pipeline", "concrete_road", "pylon_row", "leaking_joint"]
 ## Flat on the ground: their shadows would not show.
 const NO_SHADOW: Array[String] = ["ore_rail", "concrete_road"]
 

@@ -1406,7 +1406,7 @@ static func _p_chimney_stump(c: Ctx) -> void:
 	var h: float = 6.2 + c.variant * 0.5
 	var t: Transform3D = x(Vector3(sx, 0, 0), Vector3(0, 22.5, 0))
 	# (A brick plinth: a plain concrete drum read as a white tub once the land was restored.)
-	c.cyl("brick", 2.6, 1.9, t * x(Vector3(0, -1.0, 0)), 0.12, sides)
+	b.add("brick", KitMesh.lathe(PackedVector3Array([Vector3(2.6, -1.0, 0), Vector3(2.6, 0.7, 0), Vector3(2.12, 0.98, 0)]), sides), t)
 	var prof := PackedVector3Array([Vector3(0, 0.9, 0), Vector3(2.15, 0.9, 1), Vector3(2.05, 1.3, 0), Vector3(1.78, h, 0), Vector3(1.78, h + 0.01, 1), Vector3(1.3, h + 0.01, 1), Vector3(1.3, h - 2.4, 0), Vector3(0, h - 2.4, 0)])
 	b.add("brick", KitMesh.lathe(prof, sides), t)
 	# The broken top: courses standing to different heights round the rim.
