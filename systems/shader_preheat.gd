@@ -32,6 +32,7 @@ static var first_time: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
+static var _codes: Dictionary = {}  # the text of a shader made in code -> it
 static var _begun: bool = false
 static var _planet: String = ""
 static var _planets_done: Array[String] = []
@@ -42,6 +43,8 @@ static var _title_ready: bool = false
 static var _go: bool = false  # the opening is next
 static var _viewed: bool = false  # the hidden view stands
 static var _hold: bool = false  # files are being read: see release()
+static var _made: bool = false  # every shader of the opening, and what the film shows: BehindFilm has the rest
+static var _behind: bool = false  # the pipelines wait for the film: make_world()
 
 
 ## Before the title screen builds, on a first launch: what the title itself draws. The loading
@@ -58,7 +61,10 @@ static func title() -> void:
 ## MAX_MS at most. Not beside the build: its own worker tasks then wait in the same queue, and the
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
-static func run(p_planet: String = "") -> void:
+## film: the opening film comes first. Then a first launch waits only for the shaders and for what the film
+## shows; the world's pipelines are made while it plays (systems/behind_film.gd).
+static func run(p_planet: String = "", film: bool = false) -> void:
+	BehindFilm.choose(false)
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
@@ -66,6 +72,8 @@ static func run(p_planet: String = "") -> void:
 		await _next_planet()
 		return
 	_go = true
+	BehindFilm.choose(film and (first_time or not _begun and _is_first()))
+	_behind = BehindFilm.on
 	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
 	# the compiles into play: 20 frames over 100 ms in the first quarter minute instead of 11.
 	var beside: bool = not _begun and not _is_first() and RenderingServer.get_current_rendering_driver_name() == "metal"
@@ -74,7 +82,7 @@ static func run(p_planet: String = "") -> void:
 		_work()
 	# Beside the build only the view is made first: switching its effects on touches every shader there
 	# is, and no loader thread may be making one then. finish() waits for the rest.
-	await _wait(func() -> bool: return _viewed if beside else _ready)
+	await _wait(func() -> bool: return _made if _behind else (_viewed if beside else _ready))
 
 
 ## The build's files are in: no loader thread makes shaders now, so the ones here may start.
@@ -82,10 +90,17 @@ static func release() -> void:
 	_hold = false
 
 
+## The film plays: what is left for the opening, now. Resolves when it is made.
+static func make_world() -> void:
+	_behind = false
+	while not _ready:
+		await _tree().process_frame
+
+
 ## At the end of the build: what run() left going beside it.
 static func finish() -> void:
 	release()
-	if _go and not _ready and BuildBudget.active():
+	if _go and not _ready and not _behind and BuildBudget.active():
 		await _wait(func() -> bool: return _ready)
 
 
@@ -131,6 +146,19 @@ static func _work() -> void:
 	# pipelines both, and then what is hidden or still away at the start ("last" in the list).
 	var last: Array = _last_of(first)
 	first = first.filter(func(item: Variant) -> bool: return item not in last)
+	if _behind:
+		var film: Array = _listed("film_") + ([] if _title else _listed("title_"))
+		var shapes: Dictionary = _layouts("film_layouts")
+		if _title:  # their shaders are there; the film draws them on other kinds of meshes
+			film += _listed("title_").filter(func(item: Variant) -> bool: return shapes.has(_key(item)))
+		await _compile(vp, film, film_layouts())
+		await _make(first + last)
+		_share = 1.0
+		_made = true
+		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		while _behind:
+			await _tree().process_frame
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var split: float = float(first.size()) / maxi(1, first.size() + last.size())
 	await _compile(vp, first, _layouts(), 0.0, split)
 	await _compile(vp, last, _layouts(), split, 1.0)
@@ -138,7 +166,7 @@ static func _work() -> void:
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
 	await _tree().create_timer(LATER_S, true, false, true).timeout
 	for item: Variant in _listed("later_"):
-		while BuildBudget.active():  # a load comes first
+		while BuildBudget.active() or Intro.playing:  # a load comes first, and so does the film
 			await _tree().process_frame
 		await _compile(vp, [item])
 	var late: Dictionary = _layouts("later_layouts")
@@ -155,17 +183,9 @@ static func _work() -> void:
 ## pipelines, BATCH at a time.
 static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0) -> void:
 	var t0: int = Time.get_ticks_msec()
-	var made: Array[Resource] = []
-	var forms: Dictionary = {}  # what was made -> its vertex layouts
-	for i: int in range(0, items.size(), BATCH):
-		for item: Variant in items.slice(i, i + BATCH):
-			var r: Resource = _start(item)
-			if r:
-				made.append(r)
-				forms[r] = layouts.get(_key(item), [])
-		await _next_turn()
-		_share = lerpf(from, to, minf(0.2, 0.2 * (i + BATCH) / items.size()))
-	await _settled()
+	var mid: float = lerpf(from, to, 0.2)
+	var forms: Dictionary = await _make(items, layouts, from, mid)
+	var made: Array = forms.keys()
 	var t1: int = Time.get_ticks_msec()
 	for i: int in range(0, made.size(), BATCH):
 		for r: Resource in made.slice(i, i + BATCH):
@@ -175,10 +195,25 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
 		await _tree().process_frame
 		await _next_turn()
-		_share = lerpf(from, to, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
+		_share = lerpf(mid, to, minf(1.0, float(i + BATCH) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
+
+
+## The shaders alone: what was made -> its vertex layouts.
+static func _make(items: Array, layouts: Dictionary = {}, from: float = 0.0, to: float = 0.0) -> Dictionary:
+	var forms: Dictionary = {}
+	for i: int in range(0, items.size(), BATCH):
+		for item: Variant in items.slice(i, i + BATCH):
+			var r: Resource = _start(item)
+			if r:
+				forms[r] = layouts.get(_key(item), [])
+				_held.append(r)
+		await _next_turn()
+		_share = lerpf(from, to, minf(1.0, float(i + BATCH) / items.size()))
+	await _settled()
+	return forms
 
 
 ## The lake shader of a preset (planet/sites/sphere_water.gd).
@@ -193,7 +228,7 @@ static func _listed(part: String) -> Array:
 	var out: Array = (list.get(part + "codes", []) as Array) + (list.get(part + "shaders", []) as Array) + (list.get(part + "materials", []) as Array)
 	# Lakes have a shader for each half of the presets. The opening gets the one in use; the other waits
 	# with what comes later, for a preset changed in play.
-	if part != "title_":
+	if part in ["", "later_"]:
 		var idle: String = lake(Settings.Quality.LOW if Settings.quality >= Settings.Quality.HIGH else Settings.Quality.HIGH)
 		if part == "later_":
 			out.append(idle)
@@ -295,6 +330,15 @@ static func _layouts(part: String = "layouts") -> Dictionary:
 	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get(part, {})
 
 
+## Those of what the film shows: the general ones and its own.
+static func film_layouts() -> Dictionary:
+	var out: Dictionary = _layouts().duplicate(true)
+	var own: Dictionary = _layouts("film_layouts")
+	for key: String in own:
+		(out.get_or_add(key, []) as Array).append_array(own[key])
+	return out
+
+
 static func _key(item: Variant) -> String:
 	if item is String:
 		return item
@@ -346,9 +390,12 @@ static func _start(item: Variant) -> Resource:
 		return sh
 	var kind: Dictionary = item
 	if kind.has("code"):
-		var made := Shader.new()
-		made.code = kind["code"]
-		made.get_rid()  # starts it
+		var made: Shader = _codes.get(kind["code"])
+		if made == null:
+			made = Shader.new()
+			made.code = kind["code"]
+			made.get_rid()  # starts it
+			_codes[kind["code"]] = made
 		return made
 	var m: BaseMaterial3D = ORMMaterial3D.new() if bool(kind.get("orm", false)) else StandardMaterial3D.new()
 	for p: String in kind:
@@ -498,7 +545,7 @@ static func record(mats: Array[Material], later: bool = false) -> void:
 	for text: String in keys:
 		(out["later_materials" if kinds[text][1] else "materials"] as Array).append(kinds[text][0])
 	for key: String in list:
-		if key.begins_with("title_") or key.ends_with("layouts") or key == "last":
+		if key.begins_with("title_") or key.begins_with("film_") or key.ends_with("layouts") or key == "last":
 			out[key] = list[key]
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t") + "\n")

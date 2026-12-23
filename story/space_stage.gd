@@ -80,12 +80,10 @@ func _ready() -> void:
 	vp.world_3d = World3D.new()
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	# Godot makes pipelines ahead only for the project's own antialiasing (none). A stage with another kind
-	# makes each of its own in the frame that first draws it: the film does that behind the loading screen,
-	# but in play it stopped the game for 0.65 s. There FXAA alone smooths the edges, or on the high presets
-	# more pixels do.
-	if not in_pieces:
-		vp.msaa_3d = Viewport.MSAA_2X
-	elif Settings.quality >= Settings.Quality.HIGH:
+	# makes each of its own in the frame that first draws it: 0.65 s in play, and for the opening film all it
+	# shows a second time, behind the loading screen of a first start. FXAA alone smooths the edges, or on the
+	# high presets more pixels do.
+	if Settings.quality >= Settings.Quality.HIGH:
 		vp.scaling_3d_scale = PLAY_SCALE
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if RenderingServer.get_current_rendering_method() != "gl_compatibility" else Viewport.SCREEN_SPACE_AA_DISABLED  # [qafix] QA #35
 	vp.handle_input_locally = false

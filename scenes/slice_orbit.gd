@@ -74,7 +74,7 @@ func build(p_world: Node3D) -> void:
 	OrbitPreload.planet = pid
 	if BuildBudget.active():
 		BuildBudget.step("scene file")
-		await ShaderPreheat.run(pid)
+		await ShaderPreheat.run(pid, Intro.will_play())
 		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
 		BuildBudget.ahead(OrbitPreload.build_files())
