@@ -1,29 +1,73 @@
 --- a/tools/autoplay.gd
 +++ b/tools/autoplay.gd
-@@ -564,6 +564,14 @@
+@@ -333,7 +333,12 @@
+ 		_escape_t -= delta
+ 		_move = _escape_dir
+ 		return
+-	if not (_do_find(p) or _do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
++	_find_hold = false
++	if _do_find(p):
++		pass
++	elif _find_hold:
++		_do_clean(p)
++	elif not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
+ 		_do_clean(p)
+ 	_watch_stuck(p, delta)
+ 
+@@ -552,18 +557,41 @@
+ ## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
+ ## first, when the card asks or at a far base (the bot does not fly back for a CD).
+ func _do_find(p: Patch) -> bool:
++	var asked: String = _card_key()
+ 	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
+ 		return false
+-	var asked: String = _card_key()
+ 	for key: String in ["treasures_found", "cds_found"]:
+ 		var spot: Variant = PlanetSteps.find_spot(world, key)
+ 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
+ 			continue
+ 		var h: int = world.field.hex_at(spot)
+ 		if h >= 0 and not world.field.is_clean(h):
++			if key == asked:  # skipped once from afar, before its trash had loaded: the card still waits for it
++				_skip_hex.erase(h)
++				_far_given_up.erase(h)
  			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
  				_focus_hex = h
  				_far_cells[h] = true  # kept by _far_focus too
 +				# [rime] Its trash only loads near Lumi: walk over first. Left where it stood, the bot found
 +				# the cell empty, skipped it and took it up again every tick, and cleaned nothing else.
 +				var at_h: Vector3 = world.field.hex_center(h)
-+				if at_h.distance_to(p.global_position) > 12.0 and float(_find_walk.get(h, 0.0)) < 300.0:
++				if at_h.distance_to(p.global_position) > 30.0 and float(_find_walk.get(h, 0.0)) < 240.0:
 +					_find_walk[h] = float(_find_walk.get(h, 0.0)) + _dt
 +					_set_task("find")
++					if float(_find_walk[h]) > 60.0 and p.has_method("place_on_sphere"):
++						# Caught on the yard's walls (_go is a straight line): a person walks round them.
++						_find_walk[h] = 0.0
++						print("[bot-find] %.1f min  could not walk to %s, %.0f m off: set down beside it" % [_now() / 60.0, key, at_h.distance_to(p.global_position)])
++						p.place_on_sphere(at_h + at_h.normalized() * 0.5, p.forward())
++						return true
 +					_go(p, at_h, 3.0)
 +					return true
++				# There: clear it before anything else. A trip to the bench 270 m off after every bale
++				# never got it done. Bales stay where they are pressed.
++				if key == asked and at_h.distance_to(p.global_position) <= 30.0 and float(_find_clean.get(h, 0.0)) < 420.0:
++					_find_clean[h] = float(_find_clean.get(h, 0.0)) + _dt
++					_find_hold = true
++					return world.field.hex_pieces[h].is_empty()  # set down a moment ago: its trash is still loading
  			continue
  		if key != asked and p.global_position.distance_to(spot) > 40.0:
  			continue
-@@ -577,6 +585,7 @@
+@@ -577,6 +605,9 @@
  
  
  var _find_t: Dictionary = {}
 +var _find_walk: Dictionary = {}  # hex -> seconds spent walking to it
++var _find_clean: Dictionary = {}  # hex -> seconds spent clearing it
++var _find_hold: bool = false  # at the find's hex: clear it, no errands
  
  
  func _do_shard(p: Patch) -> bool:
-@@ -1617,6 +1626,19 @@
+@@ -1617,6 +1648,19 @@
  	var ob_m: Objectives = world.get("objectives") as Objectives
  	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
  		GameState.flags["map_seen"] = true
