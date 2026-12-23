@@ -1063,8 +1063,8 @@ func _fill_case(x: Dictionary) -> void:
 				_jobs.append(_small_egg.bind(id))
 			elif kind == THINGS and _in_case(kind, id) and not _small.has(id):
 				_jobs.append(_small_thing.bind(id))
-			elif kind == "trinkets" and MuseumSmall.is_photo(id) and _in_case(kind, id):
-				_jobs.append(MuseumSmall.photo.bind(id, true))
+			elif kind == "trinkets" and _in_case(kind, id):
+				_jobs.append(MuseumSmall.photo.bind(id, true) if MuseumSmall.is_photo(id) else MuseumSmall.trinket.bind(id))
 		_jobs.append(_fill_bay.bind(bay, kind))
 
 
@@ -1080,7 +1080,7 @@ func _fill_bay(bay: Dictionary, kind: String) -> void:
 			parts.append([MuseumSmall.photo(id, have), at])
 		elif have:
 			var m: MuseumHall.Baked = _small_egg(id) if kind == "eggs" else (_small_thing(id) if kind == THINGS else MuseumSmall.trinket(id))
-			parts.append([m, at * m.fitted(s["room"], 0.17 if kind == "trinkets" else 1.2 if kind == THINGS else 1.0)])
+			parts.append([m, at * m.fitted(s["room"], MuseumSmall.most(id) if kind == "trinkets" else 1.2 if kind == THINGS else 1.0)])
 		else:
 			parts.append([_empty_mark(), at])
 	(bay["node"] as MeshInstance3D).mesh = MuseumHall.joined(parts)
