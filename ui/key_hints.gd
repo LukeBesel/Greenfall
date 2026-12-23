@@ -29,7 +29,7 @@ const FULL: Array = [
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
 	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
-		tr("workbench"), tr("photo"), tr("jump")]
+		tr("workbench"), tr("photo"), tr("jump"), tr("progress")]
 
 var mode: int = Mode.HUD
 var world: Node
@@ -141,6 +141,9 @@ func _glyph_actions(action: String) -> Array[String]:
 
 func _name_of(it: Array) -> String:
 	var label := tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
+	# The one key opens the workbench beside it and the progress globe anywhere else.
+	if it[0] == "open_upgrades":
+		return tr("progress") if mode == Mode.HUD else "%s / %s" % [tr("progress"), label]
 	# Map and Goals share one button on a pad. Make the distinction
 	# legible before the player presses it, including in the pause menu.
 	if it[0] == PadHold.LONG_ACTION and Settings.last_input_pad:

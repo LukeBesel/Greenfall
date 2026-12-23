@@ -129,10 +129,9 @@ msgstr "Herramienta: plantar"
 msgid "Tool: water"
 msgstr "Herramienta: regar"
 
-#: autoload/Settings.gd:19 ui/objective_card.gd:485 ui/objective_card.gd:500
-#: ui/upgrades_screen.gd:13
-msgid "Upgrades"
-msgstr "Mejoras"
+#: autoload/Settings.gd:19
+msgid "Progress / workbench"
+msgstr "Progreso / banco de trabajo"
 
 #: autoload/Settings.gd:19
 msgid "Command view"
@@ -420,23 +419,23 @@ msgstr "Pacas +%d%%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   Mejorar puesto: %s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "Puesto avanzado %d: %s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "Mejora del puesto %d: %s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "Puesto avanzado %d: %s. Las pacas se venden un +%d%% aquí; los robots que cruzan la plataforma reciben un impulso de velocidad."
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "PUESTO %d  EN RUINAS · se repara al %d%% limpio"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "PUESTO %d  %s"
 
@@ -540,7 +539,7 @@ msgstr "OBSERVATORIO"
 msgid "E   Telescope: look across the system"
 msgstr "E   Telescopio: mirar el sistema"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "Aún necesitas %s."
 
@@ -869,11 +868,11 @@ msgstr "Para construirlo hacen falta %s."
 msgid "Built: %s. It belongs to this base."
 msgstr "Construido: %s. Es de esta base."
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  saltar"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Pierdes altura. Aterriza en el Astillero del Pórtico."
 
@@ -1019,7 +1018,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormida: %d de %d hexágonos limpios"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:793 ui/system_map.gd:917
+#: ui/globe_view.gd:791 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpias"
 
@@ -1027,7 +1026,7 @@ msgstr "%d de %d bases limpias"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:542 ui/hud.gd:496
+#: planet/sites/hub_purpose.gd:542 ui/hud.gd:514
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPIO"
 
@@ -1043,7 +1042,7 @@ msgstr "Las %d bases están en pie. Construye el motor en el cohete."
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:784
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:782
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Zonas de bases · %s%% limpio"
 
@@ -1241,7 +1240,7 @@ msgstr "RACHA"
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -1797,12 +1796,12 @@ msgstr "Pulsa %s para enviar el robot más cercano"
 msgid "%s · Next job"
 msgstr "%s · Siguiente tarea"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:776 ui/globe_view.gd:786
-#: ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:774 ui/globe_view.gd:784
+#: ui/progress_globe.gd:206 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "%s%% limpio"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:777
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:775
 msgid "%s of %s hexes"
 msgstr "%s de %s hexágonos"
 
@@ -1814,7 +1813,7 @@ msgstr "%s · Meta: %d%% limpio"
 msgid "Goal area"
 msgstr "Zona objetivo"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:792
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:790
 msgid "Base areas"
 msgstr "Zonas de bases"
 
@@ -1822,7 +1821,7 @@ msgstr "Zonas de bases"
 msgid "Dirty"
 msgstr "Sucio"
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:650
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:668
 #: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpio"
@@ -2152,19 +2151,15 @@ msgstr "Hito: ¡%d hexágonos limpios!"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:796
+#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:814
 msgid "E   Open the workbench"
 msgstr "E   Abrir el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1260
 msgid "Move closer to the workbench."
 msgstr "Acércate más al banco de trabajo."
 
-#: scenes/slice_orbit.gd:1261
-msgid "Upgrades need a workbench. Head back to the base."
-msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
-
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1360 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -2225,7 +2220,7 @@ msgstr "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:958 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:978 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d min"
 
@@ -3117,7 +3112,7 @@ msgstr "Despierta la base %d de %d"
 msgid "A memory shard lay under the trash."
 msgstr "Había un fragmento de memoria bajo la basura."
 
-#: story/signal_tower.gd:36 ui/hud.gd:543
+#: story/signal_tower.gd:36 ui/hud.gd:561
 msgid "WREN SIGNAL   %d%%"
 msgstr "SEÑAL DE WREN   %d%%"
 
@@ -3556,7 +3551,7 @@ msgid "Unlocks after %d requests"
 msgstr "Se desbloquea tras %d encargos"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:931 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "Bloqueado"
@@ -4103,20 +4098,20 @@ msgstr "Perfil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Bajo"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "Medio"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Alto"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4128,27 +4123,27 @@ msgstr "reducido tras comprobar la tasa de imágenes"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos en %s para que todo vaya fluido. Puedes cambiarlo en Ajustes."
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tus robots siguieron trabajando en %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tus robots limpiaron el %s%% de %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "Ningún mundo a la vista."
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "Ya hay un paquete de ayuda en camino."
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un paquete de ayuda no hará que este equipo limpie más rápido."
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "Necesita %s."
 
@@ -4524,7 +4519,7 @@ msgstr "Sigue el marcador de Juno y limpia la manzana."
 msgid "Your map pin stays put."
 msgstr "Tu marcador del mapa sigue en su sitio."
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:786
+#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
 msgid "E   open the Bot Bay"
 msgstr "E   abrir la bahía de robots"
 
@@ -5090,7 +5085,7 @@ msgstr "Cerrar"
 msgid "Build the drive"
 msgstr "Construye el motor"
 
-#: tools/walk_map.gd:80 ui/hud.gd:621
+#: tools/walk_map.gd:80 ui/hud.gd:639
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -5449,7 +5444,7 @@ msgstr "Tiempo restante para %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Tras la mejora, faltarán %s para cubrir la reserva."
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:782
+#: ui/bench_bots.gd:761 ui/globe_view.gd:780
 msgid "This base"
 msgstr "Esta base"
 
@@ -6659,7 +6654,7 @@ msgstr "robot farolillo"
 msgid "Music"
 msgstr "Música"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1276
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1296
 msgid "%s  close"
 msgstr "%s  cerrar"
 
@@ -6824,7 +6819,7 @@ msgstr "Viajar entre bases"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Arrastra para girar   ·   Desplaza para hacer zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de vuelos     [/p]{open_globe}  cerrar"
 
-#: ui/globe_view.gd:326 ui/globe_view.gd:1283
+#: ui/globe_view.gd:326 ui/globe_view.gd:1303
 msgid "Find Lumi"
 msgstr "Buscar a Lumi"
 
@@ -6852,31 +6847,31 @@ msgstr "Mapa nuevo      %s"
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Suelo limpio %d%%  ·  %s restaurado al %d%%"
 
-#: ui/globe_view.gd:767 ui/globe_view.gd:787 ui/system_map.gd:925
+#: ui/globe_view.gd:767 ui/globe_view.gd:785 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "%s de %s hexágonos alrededor de las bases"
 
-#: ui/globe_view.gd:813
+#: ui/globe_view.gd:811
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPIO"
 
-#: ui/globe_view.gd:940
+#: ui/globe_view.gd:960
 msgid "of the ground around your bases is clean"
 msgstr "del suelo alrededor de tus bases está limpio"
 
-#: ui/globe_view.gd:942
+#: ui/globe_view.gd:962
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "del planeta recuperado  ·  %s de %s hexágonos de tierra"
 
-#: ui/globe_view.gd:1272
+#: ui/globe_view.gd:1292
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  girar el planeta     {zoom_out}{zoom_in}  zoom"
 
-#: ui/globe_view.gd:1273
+#: ui/globe_view.gd:1293
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Arrastra para girar el planeta. Desplaza para acercar."
 
-#: ui/globe_view.gd:1282
+#: ui/globe_view.gd:1302
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arrastra para girar   ·   Desplaza para hacer zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  cerrar"
 
@@ -7000,56 +6995,56 @@ msgstr ""
 msgid "All built"
 msgstr "Todos construidos"
 
-#: ui/hud.gd:114
+#: ui/hud.gd:118
 msgid "Lumi reached level %d%s"
 msgstr "Lumi ha llegado al nivel %d%s"
 
-#: ui/hud.gd:223
+#: ui/hud.gd:229
 msgid "OLD TOWN   0%"
 msgstr "CASCO ANTIGUO   0%"
 
-#: ui/hud.gd:614
+#: ui/hud.gd:632
 msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% LIMPIO"
 
-#: ui/hud.gd:641
+#: ui/hud.gd:659
 msgid "CARRYING %d/%d"
 msgstr "CARGA %d/%d"
 
-#: ui/hud.gd:733
+#: ui/hud.gd:751
 msgid "HEX  CLEAN"
 msgstr "HEX  LIMPIO"
 
-#: ui/hud.gd:737
+#: ui/hud.gd:755
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:740
+#: ui/hud.gd:758
 msgid "  SUSTAIN %d%%"
 msgstr "  SOSTENIDO %d%%"
 
-#: ui/hud.gd:742
+#: ui/hud.gd:760
 msgid "  THIRSTY"
 msgstr "  SEDIENTO"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:830
+#: ui/hud.gd:848
 msgid "%s   pick up bale"
 msgstr "%s   recoger paca"
 
-#: ui/hud.gd:831
+#: ui/hud.gd:849
 msgid "%s   read memory shard"
 msgstr "%s   leer fragmento de memoria"
 
-#: ui/hud.gd:832
+#: ui/hud.gd:850
 msgid "%s   pick up the seed tin"
 msgstr "%s   recoger la lata de semillas"
 
-#: ui/hud.gd:833
+#: ui/hud.gd:851
 msgid "%s   set bale down"
 msgstr "%s   dejar paca"
 
-#: ui/hud.gd:834
+#: ui/hud.gd:852
 msgid "%s   workbench"
 msgstr "%s   banco de trabajo"
 
@@ -7093,11 +7088,15 @@ msgstr "foto"
 msgid "jump"
 msgstr "saltar"
 
+#: ui/key_hints.gd:32 ui/key_hints.gd:146
+msgid "progress"
+msgstr "progreso"
+
 #: ui/key_hints.gd:143
 msgid "tools"
 msgstr "herramientas"
 
-#: ui/key_hints.gd:147 ui/settings_panel.gd:535
+#: ui/key_hints.gd:150 ui/settings_panel.gd:535
 msgid "Hold"
 msgstr "Mantener"
 
@@ -7723,6 +7722,10 @@ msgstr "Después · Reparar el puente del Wend (%s)"
 #: ui/objective_card.gd:484 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "Compra la empacadora"
+
+#: ui/objective_card.gd:485 ui/objective_card.gd:500 ui/upgrades_screen.gd:13
+msgid "Upgrades"
+msgstr "Mejoras"
 
 #: ui/objective_card.gd:499 data/hub.json:levels[1].name
 msgid "Workshop"
@@ -20837,6 +20840,9 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Upgrades need a workbench. Head back to the base."
+#~ msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 
 #~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 #~ msgstr "WREN te habla a través de la torre de señal. Con cada nivel se le oye mejor."

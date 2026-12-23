@@ -139,6 +139,71 @@ func test_the_keys_still_work_in_play() -> void:
 	await _close_all()
 
 
+func test_tab_shows_the_progress_globe_and_play_goes_on() -> void:
+	await _close_all()
+	var so := _so()
+	var pilot: Patch = _world.get("patch")
+	var spot := pilot.global_position
+	var panel := (_world.get("hud") as HUD).progress
+	pilot.global_position = spot + (so.globe.grid.centers[0] - spot.normalized()).slide(spot.normalized()).normalized() * 12.0
+	assert_false(so.near_bench())
+	await _tap("open_upgrades")
+	assert_true(panel.is_open, "a tap opens it")
+	assert_false(so.any_screen_open(), "it is not a screen: nothing stops")
+	assert_true(pilot.input.enabled and not get_tree().paused)
+	assert_false(_world.upgrades.is_open)
+	var t0 := Time.get_ticks_msec()
+	while not panel.sheet.ready() and Time.get_ticks_msec() - t0 < 60000:
+		await get_tree().process_frame
+	assert_true(panel.sheet.ready(), "the globe's pictures arrive")
+	gut.p("full count on its thread: %.0f ms" % (panel.sheet.last_us / 1000.0))
+	# The same numbers as the map on M.
+	so.layers.survey._refresh_progress()
+	assert_string_contains(so.layers.survey._pct.text, str(so.layers.survey.reading().area.pct))
+	assert_eq((panel._rows[0].value as Label).text, so.layers.survey._pct.text)
+	assert_string_contains(so.layers.survey._areas_lbl.text, str(so.layers.survey.reading().planet.pct))
+	assert_string_contains((panel._rows[1].value as Label).text, str(so.layers.survey.reading().planet.pct))
+	# Cleaning a hex lights it.
+	var cells := so.globe.cells
+	var shell := so.layers.survey.shell
+	var cell := -1
+	for c: int in so.globe.site_manager.regions[0]:
+		if cells.is_dirty(c) and not (cells.flags[c] & SphereCells.F_HUB):
+			cell = c
+			break
+	var before := panel.sheet.share_of(shell.owner_of(cell))
+	assert_almost_eq(before.b, 1.0, 0.5, "the start area counts")
+	assert_gt(before.g, 0.0, "and is the area Lumi is in")
+	var junk := cells.junk[cell]
+	cells.junk[cell] = 0.0
+	cells.cell_changed.emit(cell)
+	panel.sheet.sync()
+	assert_gt(panel.sheet.share_of(shell.owner_of(cell)).r, before.r)
+	cells.junk[cell] = junk
+	cells.cell_changed.emit(cell)
+	panel.sheet.sync()
+	await _tap("open_upgrades")
+	assert_false(panel.is_open, "a second tap shuts it")
+	assert_false(cells.cell_changed.is_connected(panel.sheet._on_cell), "shut, it follows nothing")
+	await get_tree().physics_frame
+	_key("open_upgrades", true)
+	await get_tree().create_timer(0.7).timeout
+	assert_true(panel.is_open, "held, it stays")
+	_key("open_upgrades", false)
+	await get_tree().create_timer(0.2).timeout
+	assert_false(panel.is_open, "let go, it shuts")
+	await _tap("open_upgrades")
+	assert_true(panel.is_open)
+	await _tap("open_globe")
+	assert_false(panel.is_open, "a full screen takes over")
+	await _close_all()
+	await _tap("open_upgrades")
+	await _tap("open_command")
+	assert_false(panel.is_open, "so does the Command view")
+	await _close_all()
+	pilot.global_position = spot
+
+
 func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> void:
 	await _close_all()
 	var so := _so()

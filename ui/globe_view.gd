@@ -767,9 +767,7 @@ func _refresh_progress() -> void:
 	_areas_lbl.tooltip_text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
 	_areas_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
 	if not here.is_empty():
-		var bank := {}
-		if here.get("kind", "") == "home" and sphere_grid and patch_cell_provider.is_valid():
-			bank = Bellford.progress_at(sphere_grid, int(patch_cell_provider.call()))
+		var bank := _bank_of(here)
 		var local := here if bank.is_empty() else bank
 		var hn: int = int(local.get("n", 0))
 		var hok: int = int(local.get("ok", 0))
@@ -828,6 +826,28 @@ func _refresh_progress() -> void:
 		_area_rows.add_child(_area_row(a))
 	if _pin:  # the globe shows the same states
 		_place_glyphs()
+
+
+## The side of the river Lumi is on in the start city, which counts on its own there; else {}.
+func _bank_of(here: Dictionary) -> Dictionary:
+	if here.get("kind", "") == "home" and sphere_grid and patch_cell_provider.is_valid():
+		return Bellford.progress_at(sphere_grid, int(patch_cell_provider.call()))
+	return {}
+
+
+## The card's two numbers for other panels (ui/progress_globe.gd): {area: {name, pct, frac, site} or
+## {} between bases, planet: {name, pct, frac}}. `pct` is the text the map shows, without the sign.
+func reading() -> Dictionary:
+	var pr := survey_progress()
+	var here: Dictionary = pr["local"]
+	var out := {"area": {}, "planet": {"name": tr(str(Economy.planet.get("name", "Verdance"))),
+			"pct": HUD.fmt_small_pct(float(pr["frac"]) * 100.0), "frac": float(pr["frac"])}}
+	if not here.is_empty():
+		var bank := _bank_of(here)
+		var local := here if bank.is_empty() else bank
+		out["area"] = {"name": str(here.get("name", "")) if bank.is_empty() else "%s · %s" % [here.get("name", ""), bank.name],
+				"pct": _area_pct(local), "frac": float(local.get("ok", 0)) / maxf(1.0, float(local.get("n", 0))), "site": int(here.get("site", -1))}
+	return out
 
 
 ## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.

@@ -286,7 +286,7 @@ func _map_area(sm: SiteManager, i: int, plan: bool, here: bool, announced := fal
 		kind = "asleep"
 	var nm := HubPlan.hub_name(sm.planet_id, i) if plan else tr("Base %d") % (i + 1)
 	var counted := sm.all_regions_count() or (i < sm.built.size() and sm.built[i] != 0)
-	return {"name": "?" if kind == "locked" else nm, "ok": rc.x, "n": rc.y, "kind": kind, "here": here, "counted": counted}
+	return {"name": "?" if kind == "locked" else nm, "ok": rc.x, "n": rc.y, "kind": kind, "here": here, "counted": counted, "site": i}
 
 
 ## The map has room for the main route. Extra bases still contribute to

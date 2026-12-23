@@ -1245,20 +1245,19 @@ func _build_upgrades() -> void:
 	w.set("upgrades", up)
 
 
-## slice.gd's open_upgrades: only at the bench (Tab elsewhere peeks the key hints).
+## slice.gd's open_upgrades: only at the bench (Tab elsewhere shows the progress globe).
 func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if pm.is_open:
 		return
 	if not near_bench() and not DevHooks.has("open"):
-		var hud: Node = w.get("hud")
-		if hud and hud.has_method("peek_hints"):
-			hud.call("peek_hints")
-		if not GameState.flags.get("bench_hint_seen", false):
+		var hud := w.get("hud") as HUD
+		if hud:
+			hud.toggle_progress()
+		var pilot: Patch = w.get("patch")
+		if not GameState.flags.get("bench_hint_seen", false) and pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE:
 			GameState.flags["bench_hint_seen"] = true
-			var pilot: Patch = w.get("patch")
-			var close := pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE
-			EventBus.toast.emit(tr("Move closer to the workbench.") if close else tr("Upgrades need a workbench. Head back to the base."), "info")
+			EventBus.toast.emit(tr("Move closer to the workbench."), "info")
 		return
 	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
