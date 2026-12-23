@@ -239,7 +239,7 @@ func _ready() -> void:
 	changed.connect(apply_accessibility)  # [a11y] every settings change previews at once
 
 
-## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --colorblind=protan|deutan|
+## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --hud-size=1.5, --colorblind=protan|deutan|
 ## tritan (a bare --colorblind is deuteranopia, set by DevHooks), --reduced-motion,
 ## --subtitle-size=0..3, --subtitle-backing=0..2.
 func _a11y_arg(a: String) -> void:
@@ -248,6 +248,8 @@ func _a11y_arg(a: String) -> void:
 	match kv[0]:
 		"text-size":
 			text_scale = clampf(float(v), 1.0, TEXT_SCALES[-1])
+		"hud-size":
+			hud_scale = clampf(float(v), Access.HUD_SCALES[0], Access.HUD_SCALES[-1])
 		"colorblind":
 			colorblind_mode = maxi(0, ["", "protan", "deutan", "tritan"].find(v.left(6))) if v != "" else ColorblindPalette.Mode.DEUTERANOPIA
 		"reduced-motion":

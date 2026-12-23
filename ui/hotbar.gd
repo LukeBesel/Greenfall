@@ -10,6 +10,17 @@ const HOPPER_W: float = LEVEL_W - 104.0
 const READOUT_W := 100.0  # 7 px clearance to both the tool and the outer edge
 const BOTTOM_PAD: float = 18.0
 const BAND_HALF_W: float = LEVEL_W * 0.5 + 150.0  # includes streak and clearance
+
+
+## The two widths above as the dock is on screen (HUD size, Text size): what stands beside it asks these.
+static func level_w() -> float:
+	return LEVEL_W * ReadableUI.drawn()
+
+
+static func band_half_w() -> float:
+	return BAND_HALF_W * ReadableUI.drawn()
+
+
 const PANEL := Color(0.018, 0.058, 0.093, 0.90)
 const EDGE := Color(0.55, 0.88, 1.0, 0.42)
 const HOLD_ZOOM_S: float = 0.3
@@ -493,9 +504,11 @@ func _beside_music(plate: Rect2) -> Rect2:
 	if not hud or not hud.now_playing.is_visible_in_tree():
 		return plate
 	# The dock and the player are siblings inside the same safe area.
-	var deck := hud.now_playing.get_rect()
-	deck.position -= position
-	return beside_player(plate, deck, get_parent_control().size.x - position.x - HudReadable.SAFE)
+	# The dock may be drawn larger, so bring the player into the dock's own pixels.
+	var here := get_transform().affine_inverse()
+	var player := hud.now_playing
+	var deck := here * Rect2(player.position, player.size * player.scale)
+	return beside_player(plate, deck, (here * Vector2(get_parent_control().size.x - HudReadable.SAFE, 0.0)).x)
 
 
 ## Read what was paid before the next grant, even if Juno is still talking.

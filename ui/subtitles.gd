@@ -1181,21 +1181,22 @@ const RADIO_GAP := 36.0
 const RADIO_MAX := 450.0
 const RADIO_MIN := 338.0
 var _layout_width := -1.0
+var _layout_dock := -1.0  # the dock's width it was laid out beside
 var _cinema := false
 
 
 static func radio_width(canvas_w: float) -> float:
-	var lane := canvas_w * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - RADIO_GAP
+	var lane := canvas_w * 0.5 - Hotbar.level_w() * 0.5 - HudReadable.SAFE - RADIO_GAP
 	if lane >= RADIO_MIN:
 		return minf(RADIO_MAX, lane)
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
+	var gap := view.x * 0.5 - Hotbar.level_w() * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
 	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
-		y = minf(112.0, y)
+		y = minf(HudReadable.SAFE + 88.0 * ReadableUI.drawn(), y)  # under the counter
 	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 
 
@@ -1204,8 +1205,9 @@ func _place(_delta: float) -> void:
 	if view.size.y <= 0.0:
 		return
 	var cinema := _is_low()
-	if _layout_width != view.size.x or cinema != _cinema:
+	if _layout_width != view.size.x or cinema != _cinema or _layout_dock != Hotbar.level_w():
 		_layout_width = view.size.x
+		_layout_dock = Hotbar.level_w()
 		_cinema = cinema
 		_fit_width()
 	var sz: Vector2 = _mc.get_combined_minimum_size()
