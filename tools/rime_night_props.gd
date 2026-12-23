@@ -11,6 +11,7 @@ const RADIUS := 20.0
 
 var _set: Node3D
 var _cam: Camera3D
+var _moon: DirectionalLight3D
 
 
 func _ready() -> void:
@@ -33,12 +34,13 @@ func _go() -> void:
 		(q[1] as Node).free()
 	for shot: Array in [
 		["play", _play, Vector3(0, 6.2, 9.5), Vector3(0, 0.4, -1.5)],
+		["play_dark", _play, Vector3(3, 5.0, 8.0), Vector3(0.5, 0.4, -1.5)],  # the giant has set
 		["close_lens", _lenses, Vector3(-0.6, 1.9, 3.9), Vector3(0, 0.75, 0)],
 		["close_beds", _beds, Vector3(0.4, 2.3, 4.2), Vector3(0, 0.45, 0)],
 		["close_lantern", _lantern, Vector3(2.0, 1.7, 2.9), Vector3(0.3, 0.8, 0.2)],
 		["house", _houses, Vector3(1.0, 4.2, 11.5), Vector3(0, 1.2, 0)],
-		["edge", _edge, Vector3(9.5, 3.0, 0.0), Vector3(19.0, 0.4, 0.8)],
-		["edge2", _edge2, Vector3(9.5, 3.0, 0.0), Vector3(19.0, 0.4, 0.8)],
+		["edge", _edge, Vector3(14.6, 1.9, 0.6), Vector3(19.0, 0.5, 0.9)],
+		["edge2", _edge2, Vector3(14.6, 1.9, 0.6), Vector3(19.0, 0.6, 0.9)],
 	]:
 		if not only.is_empty() and str(shot[0]) not in only:
 			continue
@@ -46,10 +48,11 @@ func _go() -> void:
 			_set.free()
 		_set = Node3D.new()
 		add_child(_set)
+		_moon.visible = str(shot[0]) != "play_dark"
 		(shot[1] as Callable).call()
 		_cam.look_at_from_position(shot[2], shot[3])
 		_cam.make_current()
-		for k: int in 5:
+		for k: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, shot[0]])
@@ -210,12 +213,18 @@ func _light() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
-	var moon := DirectionalLight3D.new()
+	_moon = DirectionalLight3D.new()
+	var moon := _moon
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 120.0
 	add_child(moon)
 	Settings.apply_render_quality(env, get_viewport())
 	Settings.apply_sun_quality(moon)
+	env.ambient_light_energy = 1.0  # as the game has it at night, whatever the quality said
+	env.fog_density = 0.0006
+	env.fog_aerial_perspective = 0.5
+	env.fog_sky_affect = 0.15
+	env.volumetric_fog_density = 0.0006
 	moon.rotation_degrees = Vector3(-38.0, 140.0, 0.0)
 	moon.light_color = RimeEnv.GIANTSHINE_COLOR
 	moon.light_energy = 1.05

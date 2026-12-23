@@ -1,12 +1,13 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled, world_vertex_coords;
+render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled, world_vertex_coords;
 // [planet-rime] A beam of light through cold air (night_props.gd beam()). One band that turns about its
 // own axis to face the eye, and under it the light it lets fall on the ice (COLOR.r = 1). The mesh is
 // one metre long; the node's z scale is the beam's length. Ice crystals drift through it.
 
 uniform vec3 tint : source_color = vec3(1.0, 0.8, 0.52);
 uniform float power = 0.5;
-uniform float half_w = 0.3;
+uniform float half_w = 0.36;
+uniform float veil = 0.75;       // how much of what lies behind it the light hides: it must show on pale ice too
 uniform float pool_w = 1.0;
 uniform float pool = 0.16;
 uniform float beads = 0.0;
@@ -63,12 +64,14 @@ void fragment() {
 	if (is_pool > 0.5) {
 		float g = max(0.0, exp(-u * u * 4.5) - 0.012);
 		ALBEDO = tint * g * ends * pool * mix(1.0, bead, 0.6) * (0.75 + 0.5 * vn(vec2(u * 3.0, z * 1.4))) * fade;
+		ALPHA = clamp(g * ends * pool * 0.8 * fade, 0.0, 1.0);
 	} else {
 		float soft = max(0.0, exp(-u * u * 5.0) - 0.0068);
-		float core = exp(-u * u * 46.0);
+		float core = exp(-u * u * 24.0);
 		float haze = 0.62 + 0.55 * vn(vec2(u * 2.2 + TIME * 0.05, z * 0.9 - TIME * 0.16)) * (0.6 + 0.6 * vn(vec2(u * 5.0, z * 3.1 - TIME * 0.24)));
 		float dust = specks(vec2(u * 3.0 + z * 0.1, z * 8.0 - TIME * 0.35), 0.2, 1.0) + 0.7 * specks(vec2(u * 5.0 - TIME * 0.06, z * 13.0 - TIME * 0.7), 0.22, 9.0);
-		vec3 c = tint * (soft * 0.45 * haze + core * 0.5) + mix(tint, vec3(1.0), 0.5) * dust * soft * 1.3;
+		vec3 c = tint * (soft * 0.5 * haze + core * 0.42) + mix(tint, vec3(1.0), 0.5) * dust * soft * 1.3;
 		ALBEDO = c * bead * ends * power * fade;
+		ALPHA = clamp((soft * 0.45 * haze + core * 0.5) * bead * ends * veil * fade, 0.0, 0.85);
 	}
 }

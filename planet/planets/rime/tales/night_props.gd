@@ -17,6 +17,8 @@ const ICE := preload("res://planet/planets/rime/tales/night_ice.gdshader")
 const BEAM := preload("res://planet/planets/rime/tales/night_beam.gdshader")
 const GLOW := preload("res://planet/planets/rime/tales/night_glow.gdshader")
 const GLASS := preload("res://planet/planets/rime/tales/night_glass.gdshader")
+const BRASS := preload("res://planet/planets/rime/tales/night_brass.gdshader")
+const Ice := preload("res://planet/planets/rime/tales/ice.gd")
 const LEAF := preload("res://planet/planets/rime/tales/night_leaf.gdshader")
 
 const BEAM_Y: float = 1.0       # the height the light travels at
@@ -27,9 +29,9 @@ const TINT: Dictionary = {
 	"violet": Color(0.66, 0.42, 1.0),
 }
 const PALETTE: Dictionary = {"main": "#5f6a70", "crate": "#7a5a3c"}
-const IRON := "dark_steel"
-const OAK := "wood:#7b5b40"
-const PINE := "wood:#a08562"
+const IRON := "paint:#5a646b"
+const OAK := "wood:#a17a56"
+const PINE := "wood:#c4a67e"
 
 static var _meshes: Dictionary = {}
 static var _mats: Dictionary = {}
@@ -159,6 +161,42 @@ static func _chunk(size: Vector3, cut: float = 0.012, rough: float = 0.0, seed_v
 	return g.shade(0.75).prim()
 
 
+## Ice broken out of the lake: a block with uneven faces and blunt edges. `n`: how finely (faces along x, y, z).
+static func _hewn(size: Vector3, n: Vector3i, rough: float, seed_v: int) -> Array:
+	var g := Geo.new()
+	var nz := FastNoiseLite.new()
+	nz.seed = seed_v
+	nz.frequency = 1.0
+	var h: Vector3 = size * 0.5
+	var place := func(q: Vector3) -> Vector3:  # q in -1..1
+		var s: Vector3 = q.abs()
+		var near: float = s.x + s.y + s.z - maxf(s.x, maxf(s.y, s.z)) - minf(s.x, minf(s.y, s.z))  # 1 on an edge
+		var p: Vector3 = q * h
+		var at: Vector3 = p * 2.1
+		var off := Vector3(nz.get_noise_3dv(at), nz.get_noise_3dv(at + Vector3(9, 0, 0)), nz.get_noise_3dv(at + Vector3(0, 0, 17)))
+		p += off * rough * 2.0
+		return p - q * rough * (0.9 if near > 0.98 else 0.0) * (1.0 + off.x)
+	for ax: int in 3:
+		var b: int = (ax + 1) % 3
+		var d: int = (ax + 2) % 3
+		for sd: int in [-1, 1]:
+			var out := Vector3.ZERO
+			out[ax] = sd
+			for i: int in n[b]:
+				for j: int in n[d]:
+					var c: Array[Vector3] = []
+					var m := Vector4.ZERO
+					for k: int in 4:
+						var q := Vector3.ZERO
+						q[ax] = sd
+						q[b] = -1.0 + 2.0 * (i + (1 if k in [1, 2] else 0)) / n[b]
+						q[d] = -1.0 + 2.0 * (j + (1 if k in [2, 3] else 0)) / n[d]
+						m[k] = 0.85 if maxf(absf(q[b]), absf(q[d])) > 0.99 else 0.0
+						c.append(place.call(q))
+					g.quad(c[0], c[1], c[2], c[3], out, m)
+	return g.smooth(14.0).prim()
+
+
 ## A plain box (12 triangles): bars and slats too thin for more.
 static func _bar(size: Vector3) -> Array:
 	var g := Geo.new()
@@ -223,7 +261,7 @@ static func _heap(rx: float, h: float, rz: float, seed_v: int, sides: int = 11, 
 	var g := Geo.new()
 	var nz := FastNoiseLite.new()
 	nz.seed = seed_v
-	nz.frequency = 0.9
+	nz.frequency = 1.5
 	var rows: Array[PackedVector3Array] = []
 	for r: int in rings + 1:
 		var row := PackedVector3Array()
@@ -283,35 +321,35 @@ static func _mat(key: String) -> Material:
 	var arg: String = key.get_slice(":", 1) if ":" in key else ""
 	match head:
 		"brass":
-			var s: ShaderMaterial = KitMat._surface("night_brass", "metal_plate", "repaired")
-			s.set_shader_parameter("paint_amount", 0.0)
-			s.set_shader_parameter("base_tint", Color(1.75, 1.2, 0.6))
-			s.set_shader_parameter("base_metallic", 0.28)  # under 0.3 the plate keeps its own warm tint
-			s.set_shader_parameter("rust", 0.0)
-			s.set_shader_parameter("grime", 0.35)
-			s.set_shader_parameter("grime_height", 0.5)
-			s.set_shader_parameter("dust", 0.0)
-			s.set_shader_parameter("base_normal_strength", 0.35)
+			m = _shader(BRASS, {})
+		"paint":  # the kit's worn paint and timber, without the grime that climbs from the ground: this is ice
+			m = _clean(KitMat.for_key(key, "repaired", false), {"grime": 0.15, "grime_height": 0.2, "dust": 0.0, "rust": 0.35, "edge_wear": 0.42})
+		"steel":
+			m = _clean(KitMat.for_key(key, "repaired", false), {"grime": 0.0, "dust": 0.0, "rust": 0.12, "base_metallic": 0.35, "base_tint": Color(1.7, 1.75, 1.85)})
+		"snow":
+			var s: StandardMaterial3D = Ice.snow().duplicate()  # the bank's own snow, for shapes without a flat map
+			s.uv1_triplanar = true
+			s.uv1_scale = Vector3.ONE * 0.5
 			m = s
 		"ice":  # cut clear ice: lenses, prisms
-			m = _ice({"thick": 0.34, "grain": 4.2, "fracture": 0.8})
+			m = _ice({"thick": 0.34, "grain": 3.6, "fracture": 0.9, "gather": 1.0})
 		"block":
-			m = _ice({"thick": 1.1, "grain": 1.7, "fracture": 1.1, "snow_top": 0.8, "rough": 0.14})
+			m = _ice({"thick": 1.1, "grain": 1.5, "fracture": 1.0, "core_r": 0.8, "snow_top": 0.8, "rough": 0.14})
 		"crust":
-			m = _ice({"thick": 0.2, "grain": 5.0, "fracture": 0.6, "frosted": 0.62, "snow_top": 0.75, "rough": 0.24})
+			m = _ice({"thick": 0.2, "grain": 5.0, "fracture": 1.0, "frosted": 0.42, "snow_top": 0.75, "rough": 0.24})
 		"fire":  # the lantern's ribbed glass
-			m = _ice({"thick": 0.1, "grain": 9.0, "fracture": 0.4, "deep": Color(0.12, 0.07, 0.03), "body": Color(0.42, 0.27, 0.13), "pale": Color(1.0, 0.86, 0.62)})
+			m = _ice({"thick": 0.1, "grain": 9.0, "fracture": 0.3, "core": Vector3(0, 1.0, 0.36), "core_r": 0.16, "deep": Color(0.12, 0.07, 0.03), "body": Color(0.3, 0.2, 0.11), "pale": Color(0.62, 0.5, 0.36)})
 		"glass":
 			m = _shader(GLASS, {})
 			(m as ShaderMaterial).render_priority = -1  # behind the beams
 		"leaf":
 			m = _shader(LEAF, {})
 		"enamel":
-			m = _flat(Color(0.86, 0.84, 0.76), 0.35, 0.16)
+			m = _flat(Color(0.8, 0.78, 0.7), 0.4, 0.1)
 		"sign":
 			m = _flat(TINT[arg], 0.4, 0.85)
 		"lamp":
-			m = _flat(Color(1.0, 0.78, 0.46), 0.4, 2.2)
+			m = _flat(Color(1.0, 0.74, 0.4), 0.4, 3.0)
 		"cloth":
 			var s: StandardMaterial3D = _flat(Color(0.78, 0.26, 0.1), 0.9, 0.05)
 			s.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -327,7 +365,7 @@ static func _mat(key: String) -> Material:
 				p["power"] = 0.62
 			m = _shader(BEAM, p)
 		"pool":  # light lying on the ice
-			m = _shader(GLOW, {"tint": TINT[arg], "power": 0.3})
+			m = _shader(GLOW, {"tint": TINT[arg], "power": 0.26})
 		"foot":  # the soft light round a lens's foot: the hint
 			m = _shader(GLOW, {"tint": Color(0.55, 0.85, 1.0), "power": 0.5, "hole": 0.6, "breathe": 0.45})
 		"bloom":
@@ -344,6 +382,13 @@ static func _shader(s: Shader, params: Dictionary) -> ShaderMaterial:
 	for k: String in params:
 		m.set_shader_parameter(k, params[k])
 	return m
+
+
+static func _clean(m: Material, params: Dictionary) -> ShaderMaterial:
+	var own: ShaderMaterial = m.duplicate()
+	for k: String in params:
+		own.set_shader_parameter(k, params[k])
+	return own
 
 
 static func _ice(params: Dictionary) -> ShaderMaterial:
@@ -405,6 +450,7 @@ static func _omni(host: Node3D, p: Vector3, reach: float, energy: float, col: Co
 	l.name = "Light"
 	l.light_color = col
 	l.light_energy = energy
+	l.light_specular = 0.0  # no hard spot of it on the ice
 	l.omni_range = reach
 	l.omni_attenuation = 1.3
 	l.shadow_enabled = false
@@ -517,7 +563,7 @@ static func set_lit(node: Node3D, kind: String, much: float) -> void:
 
 ## The stand: an iron foot frozen into the ice, a brass dial with eight notches.
 static func _build_stand(b: KitMesh.Builder) -> void:
-	b.add("crust", _heap(0.86, 0.1, 0.84, 5, 14, 2, 0.16))
+	b.add("snow", _heap(0.7, 0.07, 0.69, 5, 20, 2, 0.2))
 	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.56, 0.0, 0.3), Vector3(0.56, 0.1, 1), Vector3(0.5, 0.13, 1), Vector3(0.34, 0.16, 0.4), Vector3(0.32, 0.24, 0.4), Vector3(0.5, 0.265, 0.6)]), 16))
 	for k: int in 4:
 		b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.035, 0, 1), Vector3(0.03, 0.025, 1), Vector3(0, 0.03, 0.5)]), 6), _at(Vector3(cos(TAU * (k + 0.5) / 4.0) * 0.46, 0.13, sin(TAU * (k + 0.5) / 4.0) * 0.46)))
@@ -527,16 +573,19 @@ static func _build_stand(b: KitMesh.Builder) -> void:
 		for q: Array in [[-0.085, 0.6], [-0.05, 0.52], [0.05, 0.52], [0.085, 0.6], [PI / NOTCHES, 0.6]]:
 			o.append(Vector2(cos(a + float(q[0])), sin(a + float(q[0]))) * float(q[1]))
 	b.add("brass", _plate(o, 0.05, 0.008), _at(Vector3(0, 0.262, 0)))
+	# the seat a lens stands in: a raised iron ring, dark in the middle
+	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.42, 0.31, 0.4), Vector3(0.42, 0.345, 1), Vector3(0.39, 0.352, 1), Vector3(0.24, 0.352, 0.8), Vector3(0.22, 0.33, 0.6)]), 16))
+	b.add("soil", KitMesh.lathe(PackedVector3Array([Vector3(0.225, 0.331, 0), Vector3(0.0, 0.325, 0)]), 12))
 
 
 ## What the two on their stands share: a round iron table that turns, with the way out in brass.
 static func _pointer(b: KitMesh.Builder, turn: float, bars: int, sign_mat: String) -> void:
 	var t := Transform3D(Basis(Vector3.UP, turn), Vector3(0, 0.318, 0))
-	var arrow := PackedVector2Array([Vector2(-0.06, 0.36), Vector2(-0.075, 0.72), Vector2(-0.19, 0.7), Vector2(0.0, 1.02), Vector2(0.19, 0.7), Vector2(0.075, 0.72), Vector2(0.06, 0.36)])
+	var arrow := PackedVector2Array([Vector2(-0.07, 0.36), Vector2(-0.085, 0.74), Vector2(-0.24, 0.71), Vector2(0.0, 1.12), Vector2(0.24, 0.71), Vector2(0.085, 0.74), Vector2(0.07, 0.36)])
 	b.add("brass", _plate(arrow, 0.032, 0.01), t)
 	# the inlay that can be read from afar
 	if bars == 0:
-		b.add(sign_mat, _plate(PackedVector2Array([Vector2(-0.032, 0.42), Vector2(-0.032, 0.77), Vector2(-0.1, 0.755), Vector2(0.0, 0.94), Vector2(0.1, 0.755), Vector2(0.032, 0.77), Vector2(0.032, 0.42)]), 0.01), t * _at(Vector3(0, 0.032, 0)))
+		b.add(sign_mat, _plate(PackedVector2Array([Vector2(-0.038, 0.42), Vector2(-0.038, 0.785), Vector2(-0.15, 0.765), Vector2(0.0, 1.03), Vector2(0.15, 0.765), Vector2(0.038, 0.785), Vector2(0.038, 0.42)]), 0.01), t * _at(Vector3(0, 0.032, 0)))
 	elif bars == 1:
 		b.add(sign_mat, _plate(_leaf(0.06, 0.36), 0.01), t * _at(Vector3(0, 0.032, 0.68)))
 	else:
@@ -555,11 +604,11 @@ static func _leaf(w: float, h: float) -> PackedVector2Array:
 
 
 static func _build_lens(b: KitMesh.Builder) -> void:
-	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.44, 0.314, 0.6), Vector3(0.44, 0.345, 1), Vector3(0.41, 0.355, 0.6), Vector3(0.0, 0.36, 0.1)]), 16))
+	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.2, 0.33, 0.5), Vector3(0.2, 0.375, 1), Vector3(0.17, 0.39, 1), Vector3(0.0, 0.39, 0.2)]), 12))
 	_pointer(b, 0.0, 0, "enamel")
 	# the fork that holds the ring, with its two pivots
 	for sd: float in [-1.0, 1.0]:
-		_strut(b, IRON, Vector3(sd * 0.3, 0.35, 0), Vector3(sd * 0.665, 0.52, 0), 0.06, 0.09)
+		_strut(b, IRON, Vector3(sd * 0.1, 0.375, 0), Vector3(sd * 0.67, 0.5, 0), 0.05, 0.09)
 		_strut(b, IRON, Vector3(sd * 0.665, 0.49, 0), Vector3(sd * 0.665, 1.08, 0), 0.035, 0.085)
 		b.add("brass", KitMesh.lathe(PackedVector3Array([Vector3(0.05, -0.05, 0), Vector3(0.05, 0.04, 1), Vector3(0.03, 0.07, 1), Vector3(0, 0.07, 0)]), 8), Transform3D(Basis(Vector3.BACK, -sd * PI * 0.5), Vector3(sd * 0.67, BEAM_Y, 0)))
 	var ahead := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, BEAM_Y, 0))
@@ -604,7 +653,7 @@ static func _disc() -> Array:
 
 ## The prism: a right angle points along +Z, so its two faces look out at 45 degrees left and right.
 static func _build_splitter(b: KitMesh.Builder) -> void:
-	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.44, 0.314, 0.6), Vector3(0.44, 0.345, 1), Vector3(0.41, 0.355, 0.6), Vector3(0.0, 0.36, 0.1)]), 16))
+	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.2, 0.33, 0.5), Vector3(0.2, 0.375, 1), Vector3(0.17, 0.39, 1), Vector3(0.0, 0.39, 0.2)]), 12))
 	_pointer(b, PI * 0.25, 1, "sign:green")
 	_pointer(b, -PI * 0.25, 2, "sign:violet")
 	var o: Array[Vector2] = [Vector2(-0.5, -0.24), Vector2(0.5, -0.24), Vector2(0.0, 0.26)]
@@ -691,12 +740,12 @@ static func set_melt(node: Node3D, much: float) -> void:
 
 
 static func _build_bed(b: KitMesh.Builder, want: String) -> void:
-	b.add("snow", _heap(1.12, 0.1, 0.86, 8, 14, 2, 0.14))
+	b.add("snow", _heap(0.98, 0.09, 0.74, 8, 20, 2, 0.17))
 	# two boards high all round, corner posts, iron angles
 	for y: float in [0.1, 0.255]:
 		for sd: float in [-1.0, 1.0]:
 			b.add(OAK, _chunk(Vector3(BED_X * 2.0, 0.145, 0.05), 0.01), _at(Vector3(0, y, sd * BED_Z)))
-			b.add(OAK, _chunk(Vector3(0.05, 0.145, BED_Z * 2.0 - 0.05), 0.01), _at(Vector3(sd * (BED_X - 0.025), y, 0)))
+			b.add(OAK, _bar(Vector3(0.05, 0.145, BED_Z * 2.0 - 0.05)), _at(Vector3(sd * (BED_X - 0.025), y, 0)))
 	for sx: float in [-1.0, 1.0]:
 		for sz: float in [-1.0, 1.0]:
 			b.add(IRON, _bar(Vector3(0.075, 0.34, 0.075)), _at(Vector3(sx * (BED_X - 0.015), 0.17, sz * (BED_Z + 0.005))))
@@ -774,14 +823,14 @@ static func _build_bed_frost(b: KitMesh.Builder) -> void:
 	for sz: float in [-1.0, 1.0]:
 		for k: int in 9:
 			var x: float = lerpf(-BED_X, BED_X, (k + rng.randf_range(0.15, 0.85)) / 9.0)
-			b.add("crust", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.12, 0.3), 1), Vector3(rng.randf_range(0.016, 0.03), 0.03, 0.2)]), 5), _at(Vector3(x, EAVE - 0.01, sz * (BED_Z + 0.05))))
+			b.add("crust", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.12, 0.3), 1), Vector3(rng.randf_range(0.02, 0.036), 0.03, 0.2)]), 4), _at(Vector3(x, EAVE - 0.01, sz * (BED_Z + 0.05))))
 
 
 ## A gabled crust `grow` outside a house, uneven.
 static func _shell(hx: float, hz: float, foot: float, eave: float, ridge: float, grow: float, cols: int, seed_v: int) -> Array:
 	var nz := FastNoiseLite.new()
 	nz.seed = seed_v
-	nz.frequency = 1.6
+	nz.frequency = 2.3
 	var line: Array[Vector2] = [Vector2(hz, foot), Vector2(hz, (foot + eave) * 0.5), Vector2(hz + 0.03, eave), Vector2(hz * 0.52, lerpf(eave, ridge, 0.5)), Vector2(0, ridge + 0.03)]
 	var full: Array[Vector2] = line.duplicate()
 	for k: int in range(line.size() - 2, -1, -1):
@@ -794,7 +843,7 @@ static func _shell(hx: float, hz: float, foot: float, eave: float, ridge: float,
 		var x: float = lerpf(-hx - grow, hx + grow, float(c) / cols)
 		for q: Vector2 in full:
 			var out: Vector2 = (q - mid).normalized()
-			var f: float = grow * (1.0 + 1.1 * nz.get_noise_3d(x, q.y * 1.3, q.x))
+			var f: float = grow * (1.0 + 1.9 * nz.get_noise_3d(x, q.y * 1.3, q.x))
 			row.append(Vector3(x, q.y + out.y * f, q.x + out.x * f))
 		rows.append(row)
 	for c: int in cols:
@@ -893,8 +942,8 @@ static func _build_seedlings(b: KitMesh.Builder, want: String) -> void:
 	var g := Geo.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 31 + want.length()
-	for k: int in 8:
-		var p := Vector3(lerpf(-0.6, 0.6, (k % 4) / 3.0), 0, -0.2 if k < 4 else 0.2) + Vector3(rng.randf_range(-0.06, 0.06), 0, rng.randf_range(-0.06, 0.06))
+	for k: int in 7:
+		var p := Vector3(lerpf(-0.6, 0.6, (k % 4 + (0.5 if k > 3 else 0.0)) / 3.0), 0, -0.2 if k < 4 else 0.2) + Vector3(rng.randf_range(-0.06, 0.06), 0, rng.randf_range(-0.06, 0.06))
 		_seedling(g, p, rng.randf_range(0.36, 0.56), want, rng)
 	_leafs(b, g)
 
@@ -921,10 +970,10 @@ static func wall() -> Node3D:
 
 
 static func _build_wall(b: KitMesh.Builder) -> void:
-	for q: Array in [[-0.86, 0.0, 0.92, 1.78, 0.9, 3.0, 1], [0.02, 0.05, 0.98, 2.04, 1.0, -2.0, 2], [0.88, -0.03, 0.86, 1.62, 0.86, -5.0, 3]]:
-		b.add("block", _chunk(Vector3(q[2], q[3], q[4]), 0.075, 0.05, q[6]), _at(Vector3(q[0], float(q[3]) * 0.5 - 0.04, q[1]), Vector3(0, q[5], float(q[5]) * 0.4)))
-	for q: Array in [[-1.05, 0.55, 0.42, 0.34, 0.4, 24.0, 4], [0.5, 0.6, 0.6, 0.42, 0.36, -14.0, 5], [0.7, -0.55, 0.5, 0.36, 0.42, 31.0, 6], [-0.35, -0.58, 0.36, 0.26, 0.34, 8.0, 7]]:
-		b.add("block", _chunk(Vector3(q[2], q[3], q[4]), 0.05, 0.05, q[6]), _at(Vector3(q[0], float(q[3]) * 0.5 - 0.04, q[1]), Vector3(6, q[5], 5)))
+	for q: Array in [[-0.84, 0.02, 0.96, 1.72, 0.9, 5.0, 1, -3.0], [0.06, 0.05, 1.02, 2.06, 1.0, -4.0, 2, 1.5], [0.9, -0.03, 0.88, 1.5, 0.84, -9.0, 3, 4.0]]:
+		b.add("block", _hewn(Vector3(q[2], q[3], q[4]), Vector3i(3, 5, 3), 0.06, q[6]), _at(Vector3(q[0], float(q[3]) * 0.5 - 0.06, q[1]), Vector3(0, q[5], q[7])))
+	for q: Array in [[-1.05, 0.58, 0.46, 0.36, 0.42, 24.0, 4], [0.52, 0.64, 0.62, 0.44, 0.38, -14.0, 5], [0.7, -0.58, 0.52, 0.38, 0.44, 31.0, 6], [-0.35, -0.6, 0.38, 0.28, 0.36, 8.0, 7]]:
+		b.add("block", _hewn(Vector3(q[2], q[3], q[4]), Vector3i(2, 2, 2), 0.04, q[6]), _at(Vector3(q[0], float(q[3]) * 0.5 - 0.04, q[1]), Vector3(8, q[5], 7)))
 
 
 static func _build_wall_foot(b: KitMesh.Builder) -> void:
@@ -1004,7 +1053,7 @@ static func glasshouse(lit: float) -> Node3D:
 	n.add_child(glow)
 	_light_quad(glow, "Pool", "pool:white", Vector2(10.5, 12.5), Vector3(0, 0.024, 0))
 	_put(glow, "Lamps", _mesh("gh_lamps", _build_gh_lamps), false)
-	_omni(glow, Vector3(0, 2.1, 0), 8.0, 2.4)
+	_omni(glow, Vector3(0, 2.1, 0), 8.0, 4.6)
 	_solid(n, [[Vector3(0, 1.6, 0), Vector3(GH_X * 2.0 + 0.3, 3.2, GH_Z * 2.0 + 0.3)]])
 	set_glasshouse(n, lit)
 	return n
@@ -1022,20 +1071,21 @@ static func set_glasshouse(node: Node3D, lit: float) -> void:
 	(node.get_node("Green") as Node3D).scale = Vector3(1.0, lerpf(0.12, 1.0, g), 1.0)
 	var glow: Node3D = node.get_node("Glow")
 	glow.visible = lit > 0.02
-	(glow.get_node("Light") as OmniLight3D).light_energy = 2.4 * lit
+	(glow.get_node("Light") as OmniLight3D).light_energy = 4.6 * lit
 	(glow.get_node("Pool") as MeshInstance3D).set_instance_shader_parameter("fade", lit * 0.8)
 
 
 static func _build_gh_frame(b: KitMesh.Builder) -> void:
 	const WHITE := "paint:#c9cfcb"
-	b.add("concrete", _chunk(Vector3(GH_X * 2.0 + 0.3, 0.16, GH_Z * 2.0 + 0.3), 0.03), _at(Vector3(0, 0.06, 0)))
+	b.add("paint:#8d969c", _chunk(Vector3(GH_X * 2.0 + 0.3, 0.16, GH_Z * 2.0 + 0.3), 0.03), _at(Vector3(0, 0.06, 0)))
 	# a low wall of cut stone, a doorway in front
 	for sx: float in [-1.0, 1.0]:
-		for k: int in 6:
-			b.add("concrete", _chunk(Vector3(0.24, 0.24, 0.985), 0.022), _at(Vector3(sx * GH_X, 0.26, -GH_Z + 0.5 + k)))
-			b.add("concrete", _chunk(Vector3(0.22, 0.24, 0.985 if k < 5 else 0.6), 0.022), _at(Vector3(sx * GH_X, 0.5, -GH_Z + (0.95 if k == 0 else 0.5) + k)) if k < 5 else _at(Vector3(sx * GH_X, 0.5, GH_Z - 0.3)))
-		b.add("concrete", _chunk(Vector3(1.5, 0.48, 0.22), 0.022), _at(Vector3(sx * 1.35, 0.38, GH_Z)))
-	b.add("concrete", _chunk(Vector3(GH_X * 2.0, 0.48, 0.22), 0.022), _at(Vector3(0, 0.38, -GH_Z)))
+		for k: int in 3:
+			b.add("paint:#8d969c", _chunk(Vector3(0.25, 0.24, 1.98), 0.025), _at(Vector3(sx * GH_X, 0.26, -GH_Z + 1.0 + k * 2.0)))
+		for k: int in 2:
+			b.add("paint:#8d969c", _chunk(Vector3(0.23, 0.24, 2.97), 0.025), _at(Vector3(sx * GH_X, 0.5, -GH_Z + 1.5 + k * 3.0)))
+		b.add("paint:#8d969c", _chunk(Vector3(1.5, 0.48, 0.22), 0.022), _at(Vector3(sx * 1.35, 0.38, GH_Z)))
+	b.add("paint:#8d969c", _chunk(Vector3(GH_X * 2.0, 0.48, 0.22), 0.022), _at(Vector3(0, 0.38, -GH_Z)))
 	const T := 0.05
 	for k: int in GH_BAYS + 1:
 		var z: float = lerpf(-GH_Z, GH_Z, float(k) / GH_BAYS)
@@ -1096,8 +1146,8 @@ static func _build_gh_snow(b: KitMesh.Builder) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
 	for sx: float in [-1.0, 1.0]:
-		for k: int in 15:
-			b.add("crust", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.14, 0.5), 1), Vector3(rng.randf_range(0.02, 0.045), 0.04, 0.2)]), 5), _at(Vector3(sx * (GH_X + 0.05), GH_EAVE - 0.03, lerpf(-GH_Z, GH_Z, (k + rng.randf_range(0.1, 0.9)) / 15.0))))
+		for k: int in 11:
+			b.add("crust", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.14, 0.5), 1), Vector3(rng.randf_range(0.02, 0.045), 0.04, 0.2)]), 5), _at(Vector3(sx * (GH_X + 0.05), GH_EAVE - 0.03, lerpf(-GH_Z, GH_Z, (k + rng.randf_range(0.1, 0.9)) / 11.0))))
 
 
 static func _build_gh_lamps(b: KitMesh.Builder) -> void:
@@ -1110,9 +1160,9 @@ static func _build_gh_green(b: KitMesh.Builder) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for sx: float in [-1.0, 1.0]:
-		for k: int in 9:
-			var p := Vector3(sx * rng.randf_range(0.95, 1.6), 0, lerpf(-2.45, 2.45, k / 8.0))
-			_seedling(g, p, rng.randf_range(0.7, 1.25), ["white", "green", "violet"][(k + int(sx > 0.0)) % 3], rng)
+		for k: int in 7:
+			var p := Vector3(sx * rng.randf_range(0.95, 1.6), 0, lerpf(-2.4, 2.4, k / 6.0))
+			_seedling(g, p, rng.randf_range(0.85, 1.35), ["white", "green", "violet"][(k + int(sx > 0.0)) % 3], rng)
 	_leafs(b, g)
 
 
@@ -1191,7 +1241,7 @@ static func _build_sledge(b: KitMesh.Builder) -> void:
 
 
 static func _crate(b: KitMesh.Builder, t: Transform3D, s: Vector3) -> void:
-	b.add("wood:#8d6f4e", _chunk(s - Vector3(0.03, 0.0, 0.03), 0.008), t * _at(Vector3(0, s.y * 0.5, 0)))
+	b.add("wood:#b8946a", _chunk(s - Vector3(0.03, 0.0, 0.03), 0.008), t * _at(Vector3(0, s.y * 0.5, 0)))
 	for y: float in [0.05, s.y - 0.05]:
 		for sz: float in [-1.0, 1.0]:
 			b.add(OAK, _bar(Vector3(s.x, 0.07, 0.02)), t * _at(Vector3(0, y, sz * (s.z * 0.5 - 0.006))))
