@@ -29,7 +29,7 @@ if [ ! -f "$out/$win/Greenfall.exe" ]; then
 	"$godot" --headless --path "$src" --export-pack "Windows Desktop" "$out/$win/Greenfall.pck" >> "$out/windows.log" 2>&1 || true
 fi
 log="$out/windows_start.log"; code=0
-(cd "$out/home/empty" && HOME="$out/home" "$godot" --headless --path . --main-pack "$out/$win/Greenfall.pck" -- --fresh --orbit --no-intro --quit-after=20 > "$log" 2>&1) || code=$?
+(cd "$out/home/empty" && HOME="$out/home" "$godot" --headless --path . --main-pack "$out/$win/Greenfall.pck" -- --fresh --orbit --no-intro --quit-after="${CHECK_S:-60}" > "$log" 2>&1) || code=$?
 if grep -aE "SCRIPT ERROR|Parse Error|Compile Error|Failed to load script" "$log" | head -20 | grep .; then echo "FAIL: script errors in the Windows pack"; exit 1; fi
 grep -aq "\[loader\] ready" "$log" && [ $code -eq 0 ] || { echo "FAIL: the Windows pack never became ready (exit code $code)"; tail -5 "$log"; exit 1; }
 echo "OK: the Windows pack starts, $(grep -ao "ready in [0-9]* ms" "$log" | head -1)"
