@@ -860,7 +860,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 ## The same for a profile's only world: that is the very first save of a new game, and Continue
 ## refused the profile for good. The player is told. Not beside other worlds (their file was
 ## whole when Lumi left), not in a profile whose index was lost (index_hold), and not beside an
-## older .broken: that one can hold a real game, and the next New Game erases them all unasked.
+## older .broken: that one can hold a real game, and the next New Game erases them all.
 static func set_aside_cut_landing(i: int) -> bool:
 	if i < 0 or i >= worlds().size() or (i == 0 and (worlds().size() > 1 or _p().has("index_hold"))):
 		return false
