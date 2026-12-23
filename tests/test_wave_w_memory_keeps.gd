@@ -1,6 +1,12 @@
 extends GutTest
 ## Memory: a planet reads and keeps what it shows itself, not what only another planet shows.
 
+class TownGarden extends Garden:
+	var town: VerdanceSite
+
+	func _towns() -> Array:
+		return [[town, Transform3D.IDENTITY]]
+
 
 ## The models SphereJunkView makes ready behind the loading screen for a globe with these wrecks.
 func _made_ready(wrecks: Array) -> Array[String]:
@@ -74,3 +80,18 @@ func test_a_flight_lets_go_of_the_last_planets_machines() -> void:
 	OrbitPreload.planet = planet
 	OrbitPreload._held = held
 	YardModels._files = files
+
+
+func test_slots_on_the_same_ground_share_one_answer() -> void:
+	var g: TownGarden = autofree(TownGarden.new())
+	g.sparse = true
+	g.town = autofree(VerdanceSite.new())
+	g.town._lots.append({"c": Vector2.ZERO})
+	for x: float in [0.0, 1.0, 8.5, -8.5, 20.0, 21.0, 5000.0]:
+		g.slot_pos.append(Vector3(x, 0.0, 0.0))
+	var want: Array = [[false, 0.12], [false, 0.12], [true, 0.0], [true, 0.0], [false, 0.0], [false, 0.0], [false, 0.0]]
+	for s: int in want.size():
+		assert_eq(g._ground_info(s), want[s], "slot %d" % s)
+		assert_eq(g._ground_info(s), want[s], "slot %d, known by now" % s)
+	for pair: Vector2i in [Vector2i(0, 1), Vector2i(2, 3), Vector2i(4, 5), Vector2i(5, 6)]:
+		assert_true(is_same(g._paving[pair.x], g._paving[pair.y]), "slots %d and %d" % [pair.x, pair.y])
