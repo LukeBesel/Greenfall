@@ -105,7 +105,7 @@
       ]
     },
     "rime": {
-      "_prices": "PROVISIONAL, 23 Dec 2026: the planets thread measured about 1M Ice a minute at Rime's last main base, and new chapters may change it. First stage about 8 minutes, the last ones up to about 50, all nine 239M. No Parts: late players lack them.",
+      "_prices": "23 Dec 2026, read from the planets thread's newest play (play_R.log, minutes 170 to 173): with all 11 main bases awake Rime earns 2.5 to 4M Ice a minute and 17M lie in the purse, so 4M a minute is counted. First stage 5 minutes, last ones 25 to 30, all nine 595M or about 2.5 hours. A short reading: look again after a longer play. No Parts: late players lack them.",
       "_places": "From --late-works-probe: free, nearly flat ground round the camp's plateau, clear of the Museum, the heat pipes and the camp's buildings. The bobsled run needs 92 x 70 m and lies on the open side; its landing faces the yard.",
       "opens": {"bases": "main"},
       "lines": ["We have more ice than Rime does, Lumi. That cannot be right.", "The old crew pinned three drawings to the pad. Not work. Things they wished for."],
@@ -127,10 +127,10 @@
           "pos": [58.5, -45.5], "size": [40.0, 28.0], "clear": [], "board": [7, 15],
           "sketch": [[0.86, 0.56, 0.81, 0.74, 0.68, 0.87, 0.5, 0.92, 0.32, 0.87, 0.19, 0.74, 0.14, 0.56, 0.19, 0.38, 0.32, 0.25, 0.5, 0.2, 0.68, 0.25, 0.81, 0.38, 0.86, 0.56], [0.8, 0.56, 0.76, 0.71, 0.65, 0.82, 0.5, 0.86, 0.35, 0.82, 0.24, 0.71, 0.2, 0.56, 0.24, 0.41, 0.35, 0.3, 0.5, 0.26, 0.65, 0.3, 0.76, 0.41, 0.8, 0.56], [0.5, 0.56, 0.5, 0.92], [0.5, 0.56, 0.86, 0.56], [0.5, 0.56, 0.14, 0.56], [0.5, 0.56, 0.76, 0.82], [0.5, 0.56, 0.24, 0.82], [0.5, 0.56, 0.3, 0.08], [0.5, 0.56, 0.7, 0.08], [0.5, 0.56, 0.42, 0.08], [0.5, 0.56, 0.58, 0.08], [0.12, 0.08, 0.88, 0.08]],
           "stages": [
-            {"name": "The Four Derricks", "desc": "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them.", "cost": {"cubes": 8000000}, "caption": "They spent years going down. Now they hold something up."},
-            {"name": "The Great Rim", "desc": "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still.", "cost": {"cubes": 18000000}, "caption": "It is very round, Lumi. I checked."},
-            {"name": "The Cabins", "desc": "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes.", "cost": {"cubes": 32000000}, "caption": "Four minutes to go round. Nobody here is late for anything."},
-            {"name": "The Snow Star", "desc": "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches.", "cost": {"cubes": 48000000}, "caption": "The biggest snowflake on Rime. It does not melt. I asked.", "hour": 0.92}
+            {"name": "The Four Derricks", "desc": "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them.", "cost": {"cubes": 20000000}, "caption": "They spent years going down. Now they hold something up."},
+            {"name": "The Great Rim", "desc": "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still.", "cost": {"cubes": 45000000}, "caption": "It is very round, Lumi. I checked."},
+            {"name": "The Cabins", "desc": "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes.", "cost": {"cubes": 80000000}, "caption": "Four minutes to go round. Nobody here is late for anything."},
+            {"name": "The Snow Star", "desc": "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches.", "cost": {"cubes": 120000000}, "caption": "The biggest snowflake on Rime. It does not melt. I asked.", "hour": 0.92}
           ]
         },
         {
@@ -139,9 +139,9 @@
           "pos": [82.0, 14.5], "size": [32.5, 44.5], "clear": [], "board": [17, -4],
           "sketch": [[0.08, 0.3, 0.22, 0.44, 0.5, 0.5, 0.78, 0.44, 0.92, 0.3], [0.16, 0.3, 0.16, 0.1], [0.84, 0.3, 0.84, 0.1], [0.26, 0.5, 0.36, 0.64, 0.5, 0.68, 0.64, 0.64, 0.74, 0.5], [0.34, 0.62, 0.34, 0.48], [0.66, 0.62, 0.66, 0.48], [0.4, 0.68, 0.5, 0.82, 0.6, 0.68], [0.44, 0.1, 0.44, 0.26, 0.56, 0.26, 0.56, 0.1], [0.24, 0.16, 0.36, 0.16, 0.36, 0.26, 0.24, 0.26, 0.24, 0.16], [0.64, 0.16, 0.76, 0.16, 0.76, 0.26, 0.64, 0.26, 0.64, 0.16], [0.04, 0.1, 0.96, 0.1], [0.78, 0.5, 0.78, 0.74], [0.8, 0.78, 0.76, 0.84, 0.82, 0.9]],
           "stages": [
-            {"name": "The Lower Hall", "desc": "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney.", "cost": {"cubes": 8000000}, "caption": "Wipe your feet, Lumi. It has a proper floor."},
-            {"name": "The Terraces", "desc": "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower.", "cost": {"cubes": 20000000}, "caption": "Outside, in the snow, in warm water. I see the point now."},
-            {"name": "The Upper House", "desc": "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps.", "cost": {"cubes": 40000000}, "caption": "The miners drilled for heat for years. It was just waiting to be asked.", "hour": 0.92}
+            {"name": "The Lower Hall", "desc": "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney.", "cost": {"cubes": 20000000}, "caption": "Wipe your feet, Lumi. It has a proper floor."},
+            {"name": "The Terraces", "desc": "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower.", "cost": {"cubes": 50000000}, "caption": "Outside, in the snow, in warm water. I see the point now."},
+            {"name": "The Upper House", "desc": "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps.", "cost": {"cubes": 100000000}, "caption": "The miners drilled for heat for years. It was just waiting to be asked.", "hour": 0.92}
           ]
         },
         {
@@ -150,8 +150,8 @@
           "pos": [-66.0, 59.5], "size": [92.0, 70.0], "clear": [], "board": [-7, 16],
           "sketch": [[0.12, 0.08, 0.16, 0.84], [0.28, 0.08, 0.24, 0.84], [0.14, 0.3, 0.26, 0.44], [0.15, 0.5, 0.25, 0.64], [0.1, 0.84, 0.3, 0.84, 0.2, 0.96, 0.1, 0.84], [0.28, 0.78, 0.6, 0.76, 0.84, 0.68, 0.88, 0.56, 0.74, 0.5, 0.48, 0.5, 0.36, 0.42, 0.42, 0.32, 0.62, 0.28, 0.86, 0.26, 0.92, 0.16, 0.78, 0.1, 0.4, 0.1], [0.5, 0.74, 0.5, 0.52], [0.7, 0.7, 0.7, 0.52], [0.6, 0.48, 0.6, 0.3], [0.04, 0.06, 0.96, 0.06]],
           "stages": [
-            {"name": "The Run", "desc": "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.", "cost": {"cubes": 25000000}, "caption": "They drilled down for years. You can go down in forty seconds."},
-            {"name": "The Night Dress", "desc": "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow.", "cost": {"cubes": 40000000}, "caption": "The crowd is cold, but they mean well.", "hour": 0.92}
+            {"name": "The Run", "desc": "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.", "cost": {"cubes": 62500000}, "caption": "They drilled down for years. You can go down in forty seconds."},
+            {"name": "The Night Dress", "desc": "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow.", "cost": {"cubes": 100000000}, "caption": "The crowd is cold, but they mean well.", "hour": 0.92}
           ]
         }
       ]
