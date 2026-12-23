@@ -12,7 +12,7 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: art/feel_fx.gd:320
+#: art/feel_fx.gd:292
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新しい仲間  ·  %s"
 
@@ -236,79 +236,79 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:801
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:802
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:803
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:804
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:805
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:806
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:808 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:813
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:813
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:814
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:814
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:815
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:815
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:816
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:816
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:853
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:857
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:858
 msgid "%s or %s"
 msgstr "%s または %s"
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:868 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -420,23 +420,23 @@ msgstr "ベール +%d%%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   前哨基地をアップグレード：%s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "前哨基地 %d：%s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "前哨基地 %d のアップグレード：%s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "前哨基地 %d：%s。ここではベールが +%d%% で売れる。パッドを通るロボットはスピードがチャージされる。"
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "前哨基地 %d  廃墟 · きれいさ %d%% で修理可能"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "前哨基地 %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "天文台"
 msgid "E   Telescope: look across the system"
 msgstr "E   望遠鏡：星系を見わたす"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "あと%sが必要だよ。"
 
@@ -584,7 +584,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:855
+#: fauna/fauna.gd:2953 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -728,7 +728,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:471 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:472 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -873,7 +873,7 @@ msgstr "完成：%s。この基地のものです。"
 msgid "{interact}  skip"
 msgstr "{interact}  スキップ"
 
-#: planet/sites/hub_hop.gd:1014
+#: planet/sites/hub_hop.gd:1019
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -1053,7 +1053,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:767
+#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
@@ -1065,23 +1065,23 @@ msgstr "今あるぶんだけで飛べる。"
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "ロケット：大破。%sを起こして直そう。"
 
-#: planet/sites/orbit_sites.gd:307
+#: planet/sites/orbit_sites.gd:308
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:395
+#: planet/sites/orbit_sites.gd:396
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:395 planet/sites/orbit_sites.gd:450 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:396 planet/sites/orbit_sites.gd:451 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:397 story/objectives.gd:1587
+#: planet/sites/orbit_sites.gd:398 story/objectives.gd:1587
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:470 ui/globe_view.gd:530 ui/rockets_panel.gd:89
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:530 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1175,75 +1175,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中にいくつか隠れている。"
 
-#: player/patch.gd:443
+#: player/patch.gd:436
 msgid "Lumi is back in the yard."
 msgstr "Lumiは庭に戻った。"
 
-#: player/patch.gd:666
+#: player/patch.gd:659
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:881
+#: player/patch.gd:874
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:882
+#: player/patch.gd:875
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:929 player/patch.gd:957
+#: player/patch.gd:922 player/patch.gd:950
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:936
+#: player/patch.gd:929
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:940
+#: player/patch.gd:933
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:959
+#: player/patch.gd:952
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:961
+#: player/patch.gd:954
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:962
+#: player/patch.gd:955
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や発着場はだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:963
+#: player/patch.gd:956
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や発着場はだめ。"
 
-#: player/patch.gd:1334
+#: player/patch.gd:1327
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1396 ui/objective_card.gd:798
+#: player/patch.gd:1389 ui/objective_card.gd:798
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1398
+#: player/patch.gd:1391
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1400
+#: player/patch.gd:1393
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1404 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1405 ui/lens_overlay.gd:64
+#: player/patch.gd:1398 ui/lens_overlay.gd:64
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1599
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -1561,9 +1561,9 @@ msgstr "給水タンクを設置。近くの水やりロボはここで補給す
 msgid "WATER"
 msgstr "水"
 
-#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:102
+#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:102 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
-msgstr "まだだめ。"
+msgstr "まだいい。"
 
 #: robots/fabricator/bot_fabricator.gd:464 robots/fabricator/bot_fabricator.gd:1075 robots/fabricator/bot_fabricator.gd:1077
 #: tools/audit_fabricator.gd:515 ui/bench_bots.gd:693
@@ -1635,7 +1635,7 @@ msgstr "積立中"
 #: robots/fabricator/bot_fabricator.gd:1094 tools/audit_fabricator.gd:349 ui/bench_bots.gd:489
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:718 ui/bench_lists.gd:81
 #: ui/bench_lists.gd:228 ui/holo_frame.gd:336 ui/list_detail.gd:991
-#: ui/rockets_panel.gd:136 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
+#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "次"
 
@@ -1823,7 +1823,7 @@ msgid "Dirty"
 msgstr "汚れあり"
 
 #: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:650
-#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:991 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
 
@@ -2127,7 +2127,7 @@ msgstr "こちらは%s！ 最初のScoopieがお掃除を始めるよ。"
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s ができた。そうじを始める。"
 
-#: scenes/slice.gd:137 ui/rockets_panel.gd:77
+#: scenes/slice.gd:137 ui/rockets_panel.gd:79
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を選ぼう。"
 
@@ -2151,19 +2151,19 @@ msgstr "E   作業台を直す"
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1263
 msgid "Move closer to the workbench."
 msgstr "作業台にもっと近づこう。"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1263
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1363 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:295
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:305
 msgid "Setting the scene"
 msgstr "舞台を準備中"
 
@@ -2623,35 +2623,35 @@ msgstr "聞いて。5つのクルーから通信だよ。前は一晩中、た�
 msgid "Homecoming"
 msgstr "帰郷"
 
-#: story/intro.gd:411
+#: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
 msgstr "Verdanceの上空を回って300年。Lumi、着陸できそうな緑の大地は見える？"
 
-#: story/intro.gd:412
+#: story/intro.gd:417
 msgid "Our people sleep aboard the Cradle. We can wake them when all five worlds grow green again."
 msgstr "みんなはCradle号で眠ってる。5つの星に緑が戻ったら起こせるよ。"
 
-#: story/intro.gd:413
+#: story/intro.gd:418
 msgid "You promised the children a garden. I hear you sing to the last plants every night."
 msgstr "子どもたちに庭を作るって約束したね。残った植物に歌ってあげる声が毎晩聞こえるよ。"
 
-#: story/intro.gd:414
+#: story/intro.gd:419
 msgid "Meteors! Lumi, get away from the glass!"
 msgstr "流星だ！Lumi、ガラスから離れて！"
 
-#: story/intro.gd:415
+#: story/intro.gd:420
 msgid "The dome is breaking! Take the tray. Get to the pod!"
 msgstr "ドームが割れる！苗を持ってポッドへ急いで！"
 
-#: story/intro.gd:416
+#: story/intro.gd:421
 msgid "I have to let you go. Keep that garden alive."
 msgstr "もう送り出すしかない。あの庭を守ってね。"
 
-#: story/intro.gd:417
+#: story/intro.gd:422
 msgid "They hit my engines. I can't come after you."
 msgstr "エンジンに直撃した。追いかけられないよ。"
 
-#: story/intro.gd:418
+#: story/intro.gd:423
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
@@ -3023,7 +3023,7 @@ msgstr "仲間がベールを売る間に、金属を集めてパーツを手に
 msgid "Stack another bale or sell at the scale."
 msgstr "もう1個積むか、はかりで売ろう。"
 
-#: story/objectives.gd:3740 ui/settings_panel.gd:964
+#: story/objectives.gd:3740 ui/settings_panel.gd:966
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
@@ -3368,7 +3368,7 @@ msgstr "Lumi、最初の草の芽を覚えてる？ 今のマップを見てみ�
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:263 ui/subtitles.gd:853
+#: systems/achievements.gd:263 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -4084,20 +4084,20 @@ msgstr "プロフィール %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
-#: ui/settings_panel.gd:752
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:754
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "最高"
 
@@ -4109,27 +4109,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -4577,7 +4577,7 @@ msgstr "繁栄"
 msgid "Base level 5"
 msgstr "基地レベル 5"
 
-#: systems/extras/album.gd:259
+#: systems/extras/album.gd:261
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "アルバム：%s の「アフター」写真（%s）。"
 
@@ -5087,11 +5087,11 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_travel.gd:1434 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1435 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "ロケットの準備ができていない"
 
-#: tools/walk_travel.gd:1497 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1511 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "無料"
 
@@ -5201,7 +5201,7 @@ msgid "The Cradle has to come home first."
 msgstr "まずはCradle号が帰ってこないと。"
 
 #: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
-#: ui/rockets_panel.gd:105 ui/system_map.gd:858
+#: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "発射"
 
@@ -5309,7 +5309,7 @@ msgstr "組み立て時間"
 msgid "%s is ready."
 msgstr "%sの準備ができたよ。"
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:307
 msgid "Ready"
 msgstr "準備完了"
 
@@ -5363,7 +5363,7 @@ msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "この惑星のロボット%d台を強化"
 
 #: ui/bench_bots.gd:446 ui/bench_bots.gd:742 ui/robot_card.gd:267
-#: ui/rockets_panel.gd:143 ui/yard_builds_panel.gd:126
+#: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "%s にアップグレード"
 
@@ -5401,14 +5401,14 @@ msgstr "%d秒ごとに空きロボットを探して無料で移動。支払い�
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:862
+#: ui/settings_panel.gd:864
 msgid "On"
 msgstr "オン"
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:862
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:864
 msgid "Off"
 msgstr "オフ"
 
@@ -5438,7 +5438,7 @@ msgid "This base"
 msgstr "この基地"
 
 #: ui/bench_lists.gd:15 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:989 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:991 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -7311,31 +7311,31 @@ msgstr "ゴミを拾ってもっと稼ごう。"
 msgid "You still need %s. %s"
 msgstr "あと%sが必要だよ。%s"
 
-#: ui/loading_screen.gd:290
+#: ui/loading_screen.gd:300
 msgid "Engines steady"
 msgstr "エンジン安定"
 
-#: ui/loading_screen.gd:291
+#: ui/loading_screen.gd:301
 msgid "In transit"
 msgstr "飛行中"
 
-#: ui/loading_screen.gd:292
+#: ui/loading_screen.gd:302
 msgid "Approaching the landing pad"
 msgstr "着陸地点に接近中"
 
-#: ui/loading_screen.gd:294
+#: ui/loading_screen.gd:304
 msgid "Loading"
 msgstr "読み込み中"
 
-#: ui/loading_screen.gd:296
+#: ui/loading_screen.gd:306
 msgid "Warming up"
 msgstr "ウォームアップ中"
 
-#: ui/loading_screen.gd:688
+#: ui/loading_screen.gd:698
 msgid "The first start takes longer. After that it is quick."
 msgstr "初回の起動は時間がかかります。次回からはすぐに始まります。"
 
-#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:727 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "初めての軌道飛行"
 
@@ -8253,7 +8253,7 @@ msgstr "この種類のロボットがみんな速く働きます。"
 msgid "Build one first."
 msgstr "まず1台作ろう。"
 
-#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:126
+#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:128
 msgid "ROCKET"
 msgstr "ロケット"
 
@@ -8289,19 +8289,19 @@ msgstr "まだ建てていない"
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
 msgstr "Verdanceの各地へのロケットは製品版で。体験版は最初の地区だけです。"
 
-#: ui/rockets_panel.gd:81
+#: ui/rockets_panel.gd:83
 msgid "NEARBY BASES"
 msgstr "近くの基地"
 
-#: ui/rockets_panel.gd:103
+#: ui/rockets_panel.gd:105
 msgid "%d sectors away  ·  %s"
 msgstr "%d セクター先  ·  %s"
 
-#: ui/rockets_panel.gd:128
+#: ui/rockets_panel.gd:130
 msgid "Supplies every base on this planet"
 msgstr "この惑星の全基地に補給可能"
 
-#: ui/rockets_panel.gd:128
+#: ui/rockets_panel.gd:130
 msgid "Supplies up to %d bases"
 msgstr "最大%dか所の基地に補給可能"
 
@@ -8602,128 +8602,136 @@ msgid "Show control hints"
 msgstr "操作ヒントを表示"
 
 #: ui/settings_panel.gd:726
+msgid "Lumi and Juno's chats"
+msgstr "LumiとJunoのおしゃべり"
+
+#: ui/settings_panel.gd:727
+msgid "Now and then they share a thought. Just for fun."
+msgstr "ときどき、ふと思ったことを話します。ただのお楽しみです。"
+
+#: ui/settings_panel.gd:728
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "すべて"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Minimal"
 msgstr "最小"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Hidden"
 msgstr "非表示"
 
-#: ui/settings_panel.gd:727
+#: ui/settings_panel.gd:729
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "「最小」は数秒後に補助表示を消します。「非表示」はプロンプトとメッセージだけを残します。"
 
-#: ui/settings_panel.gd:734
+#: ui/settings_panel.gd:736
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:739
+#: ui/settings_panel.gd:741
 msgid "Text size"
 msgstr "文字サイズ"
 
-#: ui/settings_panel.gd:740
+#: ui/settings_panel.gd:742
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
 
-#: ui/settings_panel.gd:746
+#: ui/settings_panel.gd:748
 msgid "Interface scale"
 msgstr "UIの大きさ"
 
-#: ui/settings_panel.gd:748
+#: ui/settings_panel.gd:750
 msgid "Size of menus, HUD and subtitles."
 msgstr "メニュー、HUD、字幕の大きさ。"
 
-#: ui/settings_panel.gd:749 ui/settings_panel.gd:750
+#: ui/settings_panel.gd:751 ui/settings_panel.gd:752
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:753
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Subtitle size"
 msgstr "字幕の大きさ"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Subtitle backing"
 msgstr "字幕の背景"
 
-#: ui/settings_panel.gd:754 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:756 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "なし"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Soft"
 msgstr "うすめ"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:755
+#: ui/settings_panel.gd:757
 msgid "The dark band behind subtitle text."
 msgstr "字幕の文字の後ろの暗い帯。"
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:759
 msgid "Colour"
 msgstr "色"
 
-#: ui/settings_panel.gd:758
+#: ui/settings_panel.gd:760
 msgid "Colour-blind mode"
 msgstr "色覚モード"
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:761
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
 
-#: ui/settings_panel.gd:761
+#: ui/settings_panel.gd:763
 msgid "Motion"
 msgstr "動き"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:764
 msgid "Reduced motion"
 msgstr "動きを減らす"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:765
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:766
 msgid "Camera shake"
 msgstr "カメラの揺れ"
 
-#: ui/settings_panel.gd:960
+#: ui/settings_panel.gd:962
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Next step"
 msgstr "次の手順"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Can't / danger"
 msgstr "不可／危険"
 
@@ -10125,6 +10133,730 @@ msgstr "Anvilをすみずみまできれいにする"
 #: data/anvil_route.json:objectives[anvil_restore].desc
 msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 msgstr "目印のヘックスを仕上げよう。帰るには5つの星すべてをきれいにしないと。"
+
+#: data/banter.json:moments[nine_lefts].beats[0].lumi
+msgid "Nine boots so far. All left."
+msgstr "長ぐつ、これで9つ目。ぜんぶ左。"
+
+#: data/banter.json:moments[nine_lefts].beats[1].juno
+msgid "So the right ones got away."
+msgstr "じゃあ、右は逃げきったんだね。"
+
+#: data/banter.json:moments[nine_lefts].beats[2].lumi
+msgid "Good for them."
+msgstr "よかった。"
+
+#: data/banter.json:moments[cleaner].beats[0].juno
+msgid "Someone threw away eleven bottles of cleaner."
+msgstr "だれかが洗剤を11本もすててるよ。"
+
+#: data/banter.json:moments[cleaner].beats[1].lumi
+msgid "Empty?"
+msgstr "空っぽ？"
+
+#: data/banter.json:moments[cleaner].beats[2].juno
+msgid "Full."
+msgstr "満タン。"
+
+#: data/banter.json:moments[cleaner].beats[3].lumi
+msgid "That explains a lot."
+msgstr "いろいろ納得した。"
+
+#: data/banter.json:moments[shoes].beats[0].lumi
+msgid "I don't have feet. Why do I keep finding shoes?"
+msgstr "ぼくには足がない。なのに、どうしてくつばかり見つかるんだろう。"
+
+#: data/banter.json:moments[sofas].beats[0].lumi
+msgid "I was built to water seedlings. Nobody mentioned sofas."
+msgstr "ぼくは苗に水をやるために作られた。ソファの話は聞いてない。"
+
+#: data/banter.json:moments[fridge].beats[0].lumi
+msgid "A fridge. Don't open it. Don't open it."
+msgstr "冷蔵庫だ。開けちゃだめ。開けちゃだめ。"
+
+#: data/banter.json:moments[fridge].beats[1].lumi
+msgid "I opened it."
+msgstr "開けちゃった。"
+
+#: data/banter.json:moments[eleven_metres].beats[0].juno
+msgid "I've mapped everything within ten metres."
+msgstr "10メートル以内は、ぜんぶ地図にしたよ。"
+
+#: data/banter.json:moments[eleven_metres].beats[1].lumi
+msgid "What's at eleven?"
+msgstr "11メートルには何がある？"
+
+#: data/banter.json:moments[eleven_metres].beats[2].juno
+msgid "Trash. But that's a guess."
+msgstr "ゴミ。たぶんだけど。"
+
+#: data/banter.json:moments[outside_pod].beats[0].juno
+msgid "You know you rode inside the pod?"
+msgstr "きみはポッドの中に乗ってきたよね？"
+
+#: data/banter.json:moments[outside_pod].beats[1].lumi
+msgid "Yes."
+msgstr "うん。"
+
+#: data/banter.json:moments[outside_pod].beats[2].juno
+msgid "I rode on the outside."
+msgstr "ぼくは外側だったんだ。"
+
+#: data/banter.json:moments[outside_pod].beats[3].lumi
+msgid "You never mentioned it."
+msgstr "そんな話、はじめて聞いた。"
+
+#: data/banter.json:moments[outside_pod].beats[4].juno
+msgid "I'm mentioning it."
+msgstr "今してるところ。"
+
+#: data/banter.json:moments[count].beats[0].juno
+msgid "I counted all the trash we have left."
+msgstr "残りのゴミ、ぜんぶ数えてみたよ。"
+
+#: data/banter.json:moments[count].beats[1].lumi
+msgid "And?"
+msgstr "それで？"
+
+#: data/banter.json:moments[count].beats[2].juno
+msgid "Let's talk about something else."
+msgstr "べつの話をしようか。"
+
+#: data/banter.json:moments[plan].beats[0].juno
+msgid "What's the plan for today?"
+msgstr "今日の予定は？"
+
+#: data/banter.json:moments[plan].beats[1].lumi
+msgid "Pick it up."
+msgstr "ひろう。"
+
+#: data/banter.json:moments[plan].beats[2].juno
+msgid "And tomorrow?"
+msgstr "明日は？"
+
+#: data/banter.json:moments[plan].beats[3].lumi
+msgid "Pick up the rest."
+msgstr "残りをひろう。"
+
+#: data/banter.json:moments[humming].beats[0].juno
+msgid "You're humming again."
+msgstr "また歌ってるね。"
+
+#: data/banter.json:moments[humming].beats[1].lumi
+msgid "I'm not."
+msgstr "歌ってない。"
+
+#: data/banter.json:moments[humming].beats[2].juno
+msgid "It's the chorus now."
+msgstr "今、サビだよ。"
+
+#: data/banter.json:moments[crumb].beats[0].lumi
+msgid "There's a crumb in my chest. I can feel it rolling."
+msgstr "胸の収納にかけらが1つ。ころがってるのがわかる。"
+
+#: data/banter.json:moments[bins].beats[0].juno
+msgid "Do you ever just think about bins?"
+msgstr "なんとなくゴミ箱のことを考えるとき、ない？"
+
+#: data/banter.json:moments[bins].beats[1].lumi
+msgid "Every day."
+msgstr "毎日ある。"
+
+#: data/banter.json:moments[bins].beats[2].juno
+msgid "Good. I thought it was only me."
+msgstr "よかった。ぼくだけかと思ってた。"
+
+#: data/banter.json:moments[sit_down].beats[0].juno
+msgid "What will you do when it's all clean?"
+msgstr "ぜんぶきれいになったら、何をするの？"
+
+#: data/banter.json:moments[sit_down].beats[1].lumi
+msgid "Sit down."
+msgstr "すわる。"
+
+#: data/banter.json:moments[sit_down].beats[2].juno
+msgid "You can't sit down."
+msgstr "きみ、すわれないよ。"
+
+#: data/banter.json:moments[sit_down].beats[3].lumi
+msgid "I'll have time to learn."
+msgstr "練習する時間ができる。"
+
+#: data/banter.json:moments[morale].beats[0].juno
+msgid "I carry things too, you know."
+msgstr "ぼくだって、ちゃんと支えてるんだよ。"
+
+#: data/banter.json:moments[morale].beats[1].lumi
+msgid "What do you carry?"
+msgstr "何を？"
+
+#: data/banter.json:moments[morale].beats[2].juno
+msgid "Morale."
+msgstr "みんなのやる気。"
+
+#: data/banter.json:moments[shortcut].beats[0].juno
+msgid "I know a short cut."
+msgstr "近道を知ってるよ。"
+
+#: data/banter.json:moments[shortcut].beats[1].lumi
+msgid "You said that last time."
+msgstr "前もそう言ってた。"
+
+#: data/banter.json:moments[shortcut].beats[2].juno
+msgid "It was short. It just went somewhere else."
+msgstr "近かったよ。べつの場所に着いただけ。"
+
+#: data/banter.json:moments[suspect_a_city].beats[0].lumi
+msgid "There was a street under here."
+msgstr "この下、道だったんだ。"
+
+#: data/banter.json:moments[suspect_a_city].beats[1].juno
+msgid "There's a street under all of it."
+msgstr "このへんの下は、ぜんぶ道だよ。"
+
+#: data/banter.json:moments[suspect_a_city].beats[2].juno
+msgid "I'm starting to suspect a city."
+msgstr "どうもこれは街じゃないかって気がしてきた。"
+
+#: data/banter.json:moments[pigeon].beats[0].juno
+msgid "A pigeon looked at our clean street and moved in."
+msgstr "ハトがね、きれいになった道を見て、ひっこしてきたよ。"
+
+#: data/banter.json:moments[pigeon].beats[1].lumi
+msgid "Did it say thank you?"
+msgstr "お礼は言ってた？"
+
+#: data/banter.json:moments[pigeon].beats[2].juno
+msgid "Yes. On your head."
+msgstr "うん。きみの頭の上に。"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[0].juno
+msgid "What does a full chest feel like?"
+msgstr "収納がいっぱいって、どんな感じ？"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[1].lumi
+msgid "Heavy. And a bit fizzy."
+msgstr "重い。あと、ちょっとシュワシュワする。"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[2].juno
+msgid "That's the batteries."
+msgstr "それ、電池だよ。"
+
+#: data/banter.json:moments[soup].beats[0].juno
+msgid "That microwave still has someone's soup in it."
+msgstr "あの電子レンジ、まだスープが入ってる。"
+
+#: data/banter.json:moments[soup].beats[1].lumi
+msgid "Is it still good?"
+msgstr "まだ飲める？"
+
+#: data/banter.json:moments[soup].beats[2].juno
+msgid "It waved at me."
+msgstr "手をふってきたよ。"
+
+#: data/banter.json:moments[updates].beats[0].juno
+msgid "This laptop wants to install some updates."
+msgstr "このノートパソコン、更新をインストールしたいって。"
+
+#: data/banter.json:moments[updates].beats[1].lumi
+msgid "How many?"
+msgstr "いくつ？"
+
+#: data/banter.json:moments[updates].beats[2].juno
+msgid "All of them."
+msgstr "ぜんぶ。"
+
+#: data/banter.json:moments[gerald].beats[0].lumi
+msgid "I have to stop giving the tyres names."
+msgstr "タイヤに名前をつけるの、もうやめないと。"
+
+#: data/banter.json:moments[gerald].beats[1].lumi
+msgid "Goodbye, Gerald."
+msgstr "さよなら、ジェラルド。"
+
+#: data/banter.json:moments[football].beats[0].lumi
+msgid "Someone kicked this and went home for dinner."
+msgstr "だれかがけって、そのまま夕ごはんに帰ったんだ。"
+
+#: data/banter.json:moments[football].beats[1].lumi
+msgid "It must be my turn by now."
+msgstr "そろそろぼくの番だと思う。"
+
+#: data/banter.json:moments[best_before].beats[0].juno
+msgid "This says 'best before', and then it's rubbed off."
+msgstr "「お早めに」って書いてある。その先は消えてるよ。"
+
+#: data/banter.json:moments[best_before].beats[1].lumi
+msgid "Before what?"
+msgstr "いつまでに？"
+
+#: data/banter.json:moments[best_before].beats[2].juno
+msgid "Before us, I think."
+msgstr "ぼくらが来るまでに、かな。"
+
+#: data/banter.json:moments[message].beats[0].juno
+msgid "All these bottles, and not one message."
+msgstr "こんなにびんがあるのに、手紙は1通もなし。"
+
+#: data/banter.json:moments[message].beats[1].lumi
+msgid "This one has a spider in it."
+msgstr "これ、クモが入ってる。"
+
+#: data/banter.json:moments[message].beats[2].juno
+msgid "Did it write anything?"
+msgstr "何か書いてた？"
+
+#: data/banter.json:moments[this_way_up].beats[0].juno
+msgid "The box says 'this way up'."
+msgstr "箱に「この面を上に」って書いてあるよ。"
+
+#: data/banter.json:moments[this_way_up].beats[1].lumi
+msgid "It's upside down."
+msgstr "さかさまだ。"
+
+#: data/banter.json:moments[this_way_up].beats[2].juno
+msgid "Or we are. The box sounds very sure."
+msgstr "ぼくらがさかさまなのかも。箱は自信満々だし。"
+
+#: data/banter.json:moments[gloves].beats[0].lumi
+msgid "Gardening gloves! Now I only need a garden. And hands."
+msgstr "園芸用の手ぶくろだ！ あとは庭があればいい。それと、手。"
+
+#: data/banter.json:moments[spoon].beats[0].lumi
+msgid "I found a nice spoon."
+msgstr "いいスプーンを見つけた。"
+
+#: data/banter.json:moments[spoon].beats[1].juno
+msgid "That's trash."
+msgstr "それ、ゴミだよ。"
+
+#: data/banter.json:moments[spoon].beats[2].lumi
+msgid "It's a nice spoon."
+msgstr "いいスプーンだ。"
+
+#: data/banter.json:moments[spoon].beats[3].juno
+msgid "Keep the spoon."
+msgstr "取っておきなよ。"
+
+#: data/banter.json:moments[lantern].beats[0].juno
+msgid "Don't be afraid of the dark. I'm a lantern."
+msgstr "暗くてもこわくないよ。ぼくはランタンだからね。"
+
+#: data/banter.json:moments[lantern].beats[1].lumi
+msgid "I'm not afraid."
+msgstr "こわくない。"
+
+#: data/banter.json:moments[lantern].beats[2].juno
+msgid "I'll stay close anyway. For you."
+msgstr "でも、そばにいるよ。きみのために。"
+
+#: data/banter.json:moments[bag].beats[0].lumi
+msgid "Something moved over there."
+msgstr "あっちで何か動いた。"
+
+#: data/banter.json:moments[bag].beats[1].juno
+msgid "It's a bag."
+msgstr "ふくろだよ。"
+
+#: data/banter.json:moments[bag].beats[2].lumi
+msgid "It looked at me."
+msgstr "こっちを見た。"
+
+#: data/banter.json:moments[bag].beats[3].juno
+msgid "Then say good evening."
+msgstr "じゃあ「こんばんは」って言わなきゃ。"
+
+#: data/banter.json:moments[something_on_your_face].beats[0].juno
+msgid "Do you think WREN can see us from up there?"
+msgstr "WRENって、上からぼくらが見えるのかな？"
+
+#: data/banter.json:moments[something_on_your_face].beats[1].lumi
+msgid "He sees everything."
+msgstr "何でも見えてる。"
+
+#: data/banter.json:moments[something_on_your_face].beats[2].juno
+msgid "Then you should know there's jam on your face."
+msgstr "じゃあ言うけど、顔にジャムがついてるよ。"
+
+#: data/banter.json:moments[resting_or_thinking].beats[0].juno
+msgid "Are we resting or thinking?"
+msgstr "今って休んでるの？ 考えてるの？"
+
+#: data/banter.json:moments[resting_or_thinking].beats[1].lumi
+msgid "Which one looks better?"
+msgstr "どっちがかっこいい？"
+
+#: data/banter.json:moments[resting_or_thinking].beats[2].juno
+msgid "Thinking."
+msgstr "考えてるほう。"
+
+#: data/banter.json:moments[resting_or_thinking].beats[3].lumi
+msgid "Then we're thinking."
+msgstr "じゃあ考えてる。"
+
+#: data/banter.json:moments[not_going_anywhere].beats[0].juno
+msgid "Take your time. The trash isn't going anywhere."
+msgstr "ゆっくりでいいよ。ゴミは逃げないから。"
+
+#: data/banter.json:moments[not_going_anywhere].beats[1].lumi
+msgid "That's the whole problem."
+msgstr "そこがこまるんだ。"
+
+#: data/banter.json:moments[grow_something].beats[0].lumi
+msgid "If I stand still long enough, something might grow on me."
+msgstr "ずっとじっとしてたら、ぼくにも何か生えてくるかも。"
+
+#: data/banter.json:moments[supervising].beats[0].lumi
+msgid "Don't mind me. I'm supervising."
+msgstr "おかまいなく。監督中です。"
+
+#: data/banter.json:moments[look_busy].beats[0].juno
+msgid "The crew works faster when you look busy."
+msgstr "きみがいそがしそうだと、クルーの仕事が早いんだ。"
+
+#: data/banter.json:moments[look_busy].beats[1].lumi
+msgid "I am busy."
+msgstr "いそがしいよ。"
+
+#: data/banter.json:moments[look_busy].beats[2].juno
+msgid "I said look."
+msgstr "「そう」が大事なんだよ。"
+
+#: data/banter.json:moments[sweep_song].beats[0].juno
+msgid "This song makes me want to sweep."
+msgstr "この曲、ほうきで掃きたくなるね。"
+
+#: data/banter.json:moments[sweep_song].beats[1].lumi
+msgid "You don't have a broom."
+msgstr "ほうき、持ってないよ。"
+
+#: data/banter.json:moments[sweep_song].beats[2].juno
+msgid "Don't ruin it."
+msgstr "いいところなのに。"
+
+#: data/banter.json:moments[dancing].beats[0].lumi
+msgid "My fin is moving by itself."
+msgstr "ひれが勝手に動いてる。"
+
+#: data/banter.json:moments[dancing].beats[1].juno
+msgid "That's called dancing."
+msgstr "それ、ダンスっていうんだよ。"
+
+#: data/banter.json:moments[dancing].beats[2].lumi
+msgid "Should I get it fixed?"
+msgstr "直したほうがいい？"
+
+#: data/banter.json:moments[dancing].beats[3].juno
+msgid "Never."
+msgstr "ぜったいだめ。"
+
+#: data/banter.json:moments[proud_scoopie].beats[0].juno
+msgid "Scoopie made a bale, then just stood there looking at it."
+msgstr "Scoopieがね、ベールを作ったあと、じっとながめてたよ。"
+
+#: data/banter.json:moments[proud_scoopie].beats[1].lumi
+msgid "I do that."
+msgstr "ぼくもやる。"
+
+#: data/banter.json:moments[reversing].beats[0].juno
+msgid "The Haul Bug beeps when it backs up."
+msgstr "Haul Bugって、バックするとピーピー鳴るよね。"
+
+#: data/banter.json:moments[reversing].beats[1].lumi
+msgid "That's for safety."
+msgstr "安全のためだ。"
+
+#: data/banter.json:moments[reversing].beats[2].juno
+msgid "It was going forwards."
+msgstr "前に進んでたよ。"
+
+#: data/banter.json:moments[evenings].beats[0].juno
+msgid "The new robot hasn't stopped since we switched it on."
+msgstr "新しいロボット、動きだしてから一度も止まってないよ。"
+
+#: data/banter.json:moments[evenings].beats[1].juno
+msgid "Should we tell it about evenings?"
+msgstr "「夜は休み」って教えてあげる？"
+
+#: data/banter.json:moments[float_higher].beats[0].juno
+msgid "This one's clean!"
+msgstr "ここ、きれいになったよ！"
+
+#: data/banter.json:moments[float_higher].beats[1].lumi
+msgid "Don't touch it."
+msgstr "さわらないで。"
+
+#: data/banter.json:moments[float_higher].beats[2].juno
+msgid "I'm floating."
+msgstr "ういてるよ。"
+
+#: data/banter.json:moments[float_higher].beats[3].lumi
+msgid "Float higher."
+msgstr "もっと高く。"
+
+#: data/banter.json:moments[corners].beats[0].lumi
+msgid "Look at those corners."
+msgstr "見て、この角。"
+
+#: data/banter.json:moments[corners].beats[1].juno
+msgid "A minute ago that was a toaster."
+msgstr "1分前はトースターだったのにね。"
+
+#: data/banter.json:moments[corners].beats[2].lumi
+msgid "Now it's a toaster with corners."
+msgstr "今は角のあるトースターだ。"
+
+#: data/banter.json:moments[taller].beats[0].juno
+msgid "New upgrade! Do you feel different?"
+msgstr "アップグレードだ！ 何か変わった？"
+
+#: data/banter.json:moments[taller].beats[1].lumi
+msgid "Taller."
+msgstr "背がのびた。"
+
+#: data/banter.json:moments[taller].beats[2].juno
+msgid "You're not taller."
+msgstr "のびてないよ。"
+
+#: data/banter.json:moments[taller].beats[3].lumi
+msgid "I feel taller."
+msgstr "のびた気がする。"
+
+#: data/banter.json:moments[practice].beats[0].juno
+msgid "What are you jumping for?"
+msgstr "なんでジャンプしてるの？"
+
+#: data/banter.json:moments[practice].beats[1].lumi
+msgid "Practice."
+msgstr "練習。"
+
+#: data/banter.json:moments[practice].beats[2].juno
+msgid "Practice for what?"
+msgstr "何の？"
+
+#: data/banter.json:moments[practice].beats[3].lumi
+msgid "Jumping."
+msgstr "ジャンプの。"
+
+#: data/banter.json:moments[checking_the_insides].beats[0].juno
+msgid "You had your eyes shut the whole flight."
+msgstr "飛んでるあいだ、ずっと目をつぶってたね。"
+
+#: data/banter.json:moments[checking_the_insides].beats[1].lumi
+msgid "I was checking the insides."
+msgstr "内側を点検してた。"
+
+#: data/banter.json:moments[only_said_up].beats[0].juno
+msgid "To be fair, the rocket did go up."
+msgstr "言っておくけど、ロケットはちゃんと上がったよ。"
+
+#: data/banter.json:moments[only_said_up].beats[1].lumi
+msgid "And then?"
+msgstr "そのあとは？"
+
+#: data/banter.json:moments[only_said_up].beats[2].juno
+msgid "I only said up."
+msgstr "「上がった」としか言ってないよ。"
+
+#: data/banter.json:moments[good_landing].beats[0].juno
+msgid "Good landing."
+msgstr "いい着陸だったね。"
+
+#: data/banter.json:moments[good_landing].beats[1].lumi
+msgid "We crashed."
+msgstr "墜落だよ。"
+
+#: data/banter.json:moments[good_landing].beats[2].juno
+msgid "And look how well we stopped."
+msgstr "でも、しっかり止まったでしょ。"
+
+#: data/banter.json:moments[all_clean].beats[0].lumi
+msgid "The rain washed me. I'm clean!"
+msgstr "雨で洗えた。ぴかぴかだ！"
+
+#: data/banter.json:moments[all_clean].beats[1].juno
+msgid "Give it a minute."
+msgstr "1分待ってみて。"
+
+#: data/banter.json:moments[wet_trash].beats[0].lumi
+msgid "Does wet trash count double?"
+msgstr "ぬれたゴミって、2倍になる？"
+
+#: data/banter.json:moments[wet_trash].beats[1].juno
+msgid "Only when you lift it."
+msgstr "持ちあげるときだけね。"
+
+#: data/banter.json:moments[hiccups].beats[0].juno
+msgid "Do robots get hiccups from eating too fast?"
+msgstr "ロボットも、早食いするとしゃっくりが出るの？"
+
+#: data/banter.json:moments[hiccups].beats[1].lumi
+msgid "Robots don't eat."
+msgstr "ロボットは食べない。"
+
+#: data/banter.json:moments[hiccups].beats[2].juno
+msgid "You eat all day."
+msgstr "きみ、一日中食べてるよ。"
+
+#: data/banter.json:moments[duck_report].beats[0].juno
+msgid "That duck has been on guard for three hundred years."
+msgstr "あのアヒル、300年も見はりをしてるんだって。"
+
+#: data/banter.json:moments[duck_report].beats[1].lumi
+msgid "Has it reported anything?"
+msgstr "何か報告はあった？"
+
+#: data/banter.json:moments[duck_report].beats[2].juno
+msgid "Only us."
+msgstr "ぼくらのことだけ。"
+
+#: data/banter.json:moments[outrank].beats[0].lumi
+msgid "They saluted. Do I outrank a gnome?"
+msgstr "敬礼された。ぼくはノームよりえらいの？"
+
+#: data/banter.json:moments[outrank].beats[1].juno
+msgid "You outrank four of them."
+msgstr "そのうち4人よりはね。"
+
+#: data/banter.json:moments[gus].beats[0].juno
+msgid "I'm racing Gus to the corner."
+msgstr "ガスとあの角まで競走してるんだ。"
+
+#: data/banter.json:moments[gus].beats[1].lumi
+msgid "Who's winning?"
+msgstr "どっちが勝ってる？"
+
+#: data/banter.json:moments[gus].beats[2].juno
+msgid "It's early."
+msgstr "まだ始まったばかりだよ。"
+
+#: data/banter.json:moments[dry_floor].beats[0].lumi
+msgid "'Wet floor.' It's been dry for three hundred years."
+msgstr "「床がぬれています」。300年かわいたままなのに。"
+
+#: data/banter.json:moments[dry_floor].beats[1].juno
+msgid "So the sign works."
+msgstr "じゃあ、効いてるんだね。"
+
+#: data/banter.json:moments[confetti].beats[0].juno
+msgid "The forecast says confetti."
+msgstr "予報は紙ふぶきだって。"
+
+#: data/banter.json:moments[confetti].beats[1].lumi
+msgid "Should I bring something?"
+msgstr "何か持っていく？"
+
+#: data/banter.json:moments[confetti].beats[2].juno
+msgid "A broom."
+msgstr "ほうき。"
+
+#: data/banter.json:moments[first_place].beats[0].lumi
+msgid "First place. It was the only one in the contest."
+msgstr "1等賞。出場したのはこれだけ。"
+
+#: data/banter.json:moments[first_place].beats[1].juno
+msgid "It still looked nervous."
+msgstr "それでも緊張してたみたいだよ。"
+
+#: data/banter.json:moments[one_sock].beats[0].juno
+msgid "One sock found."
+msgstr "くつした、片方発見。"
+
+#: data/banter.json:moments[one_sock].beats[1].lumi
+msgid "One to go."
+msgstr "あと片方。"
+
+#: data/banter.json:moments[one_sock].beats[2].juno
+msgid "It's a big planet, Lumi."
+msgstr "この星は広いよ、Lumi。"
+
+#: data/banter.json:moments[employee].beats[0].lumi
+msgid "Employee of the month. What does it do that I don't?"
+msgstr "今月の優秀社員。ぼくがしてない何をしてるんだろう。"
+
+#: data/banter.json:moments[employee].beats[1].juno
+msgid "Nothing. But it does it all day."
+msgstr "何もしてないよ。一日中ね。"
+
+#: data/banter.json:moments[on_hold].beats[0].juno
+msgid "Four hundred and twelve years on hold."
+msgstr "保留のまま412年だって。"
+
+#: data/banter.json:moments[on_hold].beats[1].lumi
+msgid "We could wait."
+msgstr "待ってみる？"
+
+#: data/banter.json:moments[on_hold].beats[2].juno
+msgid "We could not."
+msgstr "待たない。"
+
+#: data/banter.json:moments[popcorn].beats[0].lumi
+msgid "Three hundred year old popcorn."
+msgstr "300年前のポップコーン。"
+
+#: data/banter.json:moments[popcorn].beats[1].juno
+msgid "Don't."
+msgstr "だめ。"
+
+#: data/banter.json:moments[popcorn].beats[2].lumi
+msgid "I wasn't going to."
+msgstr "何もしてない。"
+
+#: data/banter.json:moments[popcorn].beats[3].juno
+msgid "Your chest is open."
+msgstr "収納、開いてるよ。"
+
+#: data/banter.json:moments[counting_us].beats[0].juno
+msgid "That camera is counting us."
+msgstr "あのカメラ、ぼくらを数えてるよ。"
+
+#: data/banter.json:moments[counting_us].beats[1].lumi
+msgid "How many are we?"
+msgstr "何人いるって？"
+
+#: data/banter.json:moments[counting_us].beats[2].juno
+msgid "Two. It checked twice."
+msgstr "2人。2回たしかめてた。"
+
+#: data/banter.json:moments[fizz].beats[0].juno
+msgid "The last can of FIZZ in the world. Don't shake it."
+msgstr "世界で最後のFIZZだよ。ふっちゃだめ。"
+
+#: data/banter.json:moments[fizz].beats[1].lumi
+msgid "I hover. Everything gets shaken."
+msgstr "ぼくはういてる。何でもゆれる。"
+
+#: data/banter.json:moments[who_would_play].beats[0].juno
+msgid "It's a game about a little robot who cleans up a city."
+msgstr "小さなロボットが街をそうじするゲームだって。"
+
+#: data/banter.json:moments[who_would_play].beats[1].lumi
+msgid "Who would play that?"
+msgstr "そんなの、だれが遊ぶの？"
+
+#: data/banter.json:moments[biscuit].beats[0].juno
+msgid "Biscuit likes you more than me."
+msgstr "ビスケット、ぼくよりきみが好きみたい。"
+
+#: data/banter.json:moments[biscuit].beats[1].lumi
+msgid "You shone a light in his face."
+msgstr "顔にライトを当てたからだよ。"
+
+#: data/banter.json:moments[biscuit].beats[2].juno
+msgid "I was saying hello."
+msgstr "あいさつしただけなのに。"
+
+#: data/banter.json:moments[breathing].beats[0].juno
+msgid "When you poked that tower, I stopped breathing."
+msgstr "きみがあの塔をつついたとき、息が止まったよ。"
+
+#: data/banter.json:moments[breathing].beats[1].lumi
+msgid "You don't breathe."
+msgstr "きみは息をしてない。"
+
+#: data/banter.json:moments[breathing].beats[2].juno
+msgid "Well, not now."
+msgstr "うん、今はね。"
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."

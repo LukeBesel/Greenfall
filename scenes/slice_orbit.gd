@@ -753,6 +753,7 @@ func _build_yard_systems() -> void:
 	BuildBudget.sub(0.4)
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
+	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]

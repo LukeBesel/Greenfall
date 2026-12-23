@@ -12,7 +12,7 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: art/feel_fx.gd:320
+#: art/feel_fx.gd:292
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NUEVO COMPAÑERO  ·  %s"
 
@@ -236,79 +236,79 @@ msgstr "Panel táctil"
 msgid "Paddle 1"
 msgstr "Paleta 1"
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:801
 msgid "LMB"
 msgstr "Clic izq."
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:802
 msgid "RMB"
 msgstr "Clic der."
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:803
 msgid "MMB"
 msgstr "Clic central"
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:804
 msgid "Wheel up"
 msgstr "Rueda arriba"
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:805
 msgid "Wheel down"
 msgstr "Rueda abajo"
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:806
 msgid "Mouse %d"
 msgstr "Ratón %d"
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:808 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botón %d"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:813
 msgid "LS left"
 msgstr "JI izquierda"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:813
 msgid "LS right"
 msgstr "JI derecha"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:814
 msgid "LS up"
 msgstr "JI arriba"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:814
 msgid "LS down"
 msgstr "JI abajo"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:815
 msgid "RS left"
 msgstr "JD izquierda"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:815
 msgid "RS right"
 msgstr "JD derecha"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:816
 msgid "RS up"
 msgstr "JD arriba"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:816
 msgid "RS down"
 msgstr "JD abajo"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:853
 msgid "Right-click"
 msgstr "Clic derecho"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:857
 msgid "Bale"
 msgstr "Prensar"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:858
 msgid "%s or %s"
 msgstr "%s o %s"
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:868 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr "mantén %s"
 
@@ -420,23 +420,23 @@ msgstr "Pacas +%d%%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   Mejorar puesto: %s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "Puesto avanzado %d: %s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "Mejora del puesto %d: %s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "Puesto avanzado %d: %s. Las pacas se venden un +%d%% aquí; los robots que cruzan la plataforma reciben un impulso de velocidad."
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "PUESTO %d  EN RUINAS · se repara al %d%% limpio"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "PUESTO %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "OBSERVATORIO"
 msgid "E   Telescope: look across the system"
 msgstr "E   Telescopio: mirar el sistema"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "Aún necesitas %s."
 
@@ -584,7 +584,7 @@ msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:855
+#: fauna/fauna.gd:2953 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
@@ -728,7 +728,7 @@ msgstr "JUNTOS FLORECEMOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:471 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:472 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -873,7 +873,7 @@ msgstr "Construido: %s. Es de esta base."
 msgid "{interact}  skip"
 msgstr "{interact}  saltar"
 
-#: planet/sites/hub_hop.gd:1014
+#: planet/sites/hub_hop.gd:1019
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Pierdes altura. Aterriza en el Astillero del Pórtico."
 
@@ -1055,7 +1055,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "El cohete está en vuelo."
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:767
+#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "Bases despiertas: %d de %d"
 
@@ -1067,23 +1067,23 @@ msgstr "Puedes volar con lo que tienes."
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "Cohete: averiado. Para repararlo, despierta: %s"
 
-#: planet/sites/orbit_sites.gd:307
+#: planet/sites/orbit_sites.gd:308
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Cohete: elige adónde volar"
 
-#: planet/sites/orbit_sites.gd:395
+#: planet/sites/orbit_sites.gd:396
 msgid "HOME"
 msgstr "CASA"
 
-#: planet/sites/orbit_sites.gd:395 planet/sites/orbit_sites.gd:450 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:396 planet/sites/orbit_sites.gd:451 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:397 story/objectives.gd:1587
+#: planet/sites/orbit_sites.gd:398 story/objectives.gd:1587
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
-#: planet/sites/orbit_sites.gd:470 ui/globe_view.gd:530 ui/rockets_panel.gd:89
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:530 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "Lugar: %s"
 
@@ -1177,75 +1177,75 @@ msgstr "+1 SEMILLA"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La basura esconde algunas."
 
-#: player/patch.gd:443
+#: player/patch.gd:436
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de vuelta en el patio."
 
-#: player/patch.gd:666
+#: player/patch.gd:659
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi no sabe nadar. Con los Jets flotantes del banco de trabajo flota sobre los lagos."
 
-#: player/patch.gd:881
+#: player/patch.gd:874
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Primero recoge la lata de semillas: sigue el rayo hasta el invernadero."
 
-#: player/patch.gd:882
+#: player/patch.gd:875
 msgid "No seeds yet. Keep cleaning."
 msgstr "Aún no hay semillas. Sigue limpiando."
 
-#: player/patch.gd:929 player/patch.gd:957
+#: player/patch.gd:922 player/patch.gd:950
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sin semillas. Las plantas en flor dan más."
 
-#: player/patch.gd:936
+#: player/patch.gd:929
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Primero planta: pulsa  {tool_plant}  para la semilla"
 
-#: player/patch.gd:940
+#: player/patch.gd:933
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regadera vacía. Rellénala en la base."
 
-#: player/patch.gd:959
+#: player/patch.gd:952
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpia primero este hexágono. Las semillas necesitan suelo limpio."
 
-#: player/patch.gd:961
+#: player/patch.gd:954
 msgid "Something is growing here already. Try a free spot."
 msgstr "Aquí ya está creciendo algo. Prueba en un sitio libre."
 
-#: player/patch.gd:962
+#: player/patch.gd:955
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los bancales del invernadero."
 
-#: player/patch.gd:963
+#: player/patch.gd:956
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1334
+#: player/patch.gd:1327
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1396 ui/objective_card.gd:798
+#: player/patch.gd:1389 ui/objective_card.gd:798
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1398
+#: player/patch.gd:1391
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1400
+#: player/patch.gd:1393
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1404 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1405 ui/lens_overlay.gd:64
+#: player/patch.gd:1398 ui/lens_overlay.gd:64
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1599
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -1564,7 +1564,7 @@ msgstr "Tanque de agua colocado. Los regadores cercanos recargarán aquí."
 msgid "WATER"
 msgstr "AGUA"
 
-#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:102
+#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:102 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr "Todavía no."
 
@@ -1638,7 +1638,7 @@ msgstr "AHORRO"
 #: robots/fabricator/bot_fabricator.gd:1094 tools/audit_fabricator.gd:349 ui/bench_bots.gd:489
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:718 ui/bench_lists.gd:81
 #: ui/bench_lists.gd:228 ui/holo_frame.gd:336 ui/list_detail.gd:991
-#: ui/rockets_panel.gd:136 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
+#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "Siguiente"
 
@@ -1827,7 +1827,7 @@ msgid "Dirty"
 msgstr "Sucio"
 
 #: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:650
-#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:991 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpio"
 
@@ -2136,7 +2136,7 @@ msgstr "¡Te presento a %s! Tu primer Scoopie ya está limpiando."
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s está construido. Empieza a limpiar."
 
-#: scenes/slice.gd:137 ui/rockets_panel.gd:77
+#: scenes/slice.gd:137 ui/rockets_panel.gd:79
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "Camina hasta el cohete en la plataforma de lanzamiento y pulsa [%s] para elegir adónde volar."
 
@@ -2160,19 +2160,19 @@ msgstr "E   Arreglar el banco de trabajo"
 msgid "E   Open the workbench"
 msgstr "E   Abrir el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1263
 msgid "Move closer to the workbench."
 msgstr "Acércate más al banco de trabajo."
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1263
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Las mejoras necesitan un banco de trabajo. Vuelve a la base."
 
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1363 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:295
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:305
 msgid "Setting the scene"
 msgstr "Preparando la escena"
 
@@ -2632,35 +2632,35 @@ msgstr "Escucha. Cinco equipos al habla. Antes esperaba toda la noche por un pit
 msgid "Homecoming"
 msgstr "Regreso a casa"
 
-#: story/intro.gd:411
+#: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
 msgstr "Llevamos 300 años sobre Verdance. ¿Ves algún lugar verde donde aterrizar, Lumi?"
 
-#: story/intro.gd:412
+#: story/intro.gd:417
 msgid "Our people sleep aboard the Cradle. We can wake them when all five worlds grow green again."
 msgstr "Nuestra gente duerme a bordo del Cradle. Cuando los cinco mundos vuelvan a estar verdes, podremos despertarla."
 
-#: story/intro.gd:413
+#: story/intro.gd:418
 msgid "You promised the children a garden. I hear you sing to the last plants every night."
 msgstr "Prometiste un jardín a los niños. Cada noche te oigo cantarles a las últimas plantas."
 
-#: story/intro.gd:414
+#: story/intro.gd:419
 msgid "Meteors! Lumi, get away from the glass!"
 msgstr "¡Meteoros! ¡Lumi, aléjate del cristal!"
 
-#: story/intro.gd:415
+#: story/intro.gd:420
 msgid "The dome is breaking! Take the tray. Get to the pod!"
 msgstr "¡La cúpula se rompe! ¡Toma el semillero y corre a la cápsula!"
 
-#: story/intro.gd:416
+#: story/intro.gd:421
 msgid "I have to let you go. Keep that garden alive."
 msgstr "Tengo que dejarte ir. Cuida ese jardín."
 
-#: story/intro.gd:417
+#: story/intro.gd:422
 msgid "They hit my engines. I can't come after you."
 msgstr "Han dañado mis motores. No puedo ir tras de ti."
 
-#: story/intro.gd:418
+#: story/intro.gd:423
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— te encontraré— te encon—"
 
@@ -3032,7 +3032,7 @@ msgstr "Recoge metal para conseguir piezas mientras tu equipo vende pacas."
 msgid "Stack another bale or sell at the scale."
 msgstr "Apila otra paca o vende en la báscula."
 
-#: story/objectives.gd:3740 ui/settings_panel.gd:964
+#: story/objectives.gd:3740 ui/settings_panel.gd:966
 msgid "Carry your bale to the scale by the bin."
 msgstr "Lleva tu paca a la báscula, junto al contenedor."
 
@@ -3377,7 +3377,7 @@ msgstr "¿Recuerdas aquella primera brizna de hierba, Lumi? Mira tu mapa ahora [
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_codex})."
 
-#: systems/achievements.gd:263 ui/subtitles.gd:853
+#: systems/achievements.gd:263 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
@@ -4107,20 +4107,20 @@ msgstr "Perfil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Bajo"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
-#: ui/settings_panel.gd:752
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:754
 msgid "Medium"
 msgstr "Medio"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Alto"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4132,27 +4132,27 @@ msgstr "reducido tras comprobar la tasa de imágenes"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos en %s para que todo vaya fluido. Puedes cambiarlo en Ajustes."
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tus robots siguieron trabajando en %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tus robots limpiaron el %s%% de %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "Ningún mundo a la vista."
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "Ya hay un paquete de ayuda en camino."
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un paquete de ayuda no hará que este equipo limpie más rápido."
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "Necesita %s."
 
@@ -4600,7 +4600,7 @@ msgstr "Próspero"
 msgid "Base level 5"
 msgstr "Base nivel 5"
 
-#: systems/extras/album.gd:259
+#: systems/extras/album.gd:261
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "Álbum: una foto de «después» de %s (%s)."
 
@@ -5110,11 +5110,11 @@ msgstr "Mejoras opcionales del banco"
 msgid "Fly"
 msgstr "Volar"
 
-#: tools/walk_travel.gd:1434 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1435 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "Cohete no listo"
 
-#: tools/walk_travel.gd:1497 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1511 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "Gratis"
 
@@ -5224,7 +5224,7 @@ msgid "The Cradle has to come home first."
 msgstr "Primero tiene que volver el Cradle."
 
 #: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
-#: ui/rockets_panel.gd:105 ui/system_map.gd:858
+#: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "Despegar"
 
@@ -5332,7 +5332,7 @@ msgstr "Tiempo de montaje"
 msgid "%s is ready."
 msgstr "%s está listo."
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:307
 msgid "Ready"
 msgstr "Listo"
 
@@ -5387,7 +5387,7 @@ msgstr[0] "Mejora %d robot en este planeta"
 msgstr[1] "Mejora %d robots en este planeta"
 
 #: ui/bench_bots.gd:446 ui/bench_bots.gd:742 ui/robot_card.gd:267
-#: ui/rockets_panel.gd:143 ui/yard_builds_panel.gd:126
+#: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "Mejorar a %s"
 
@@ -5425,14 +5425,14 @@ msgstr "Busca cada %d s un robot libre para trasladarlo gratis. El pedido pagado
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:862
+#: ui/settings_panel.gd:864
 msgid "On"
 msgstr "Sí"
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:862
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:864
 msgid "Off"
 msgstr "No"
 
@@ -5462,7 +5462,7 @@ msgid "This base"
 msgstr "Esta base"
 
 #: ui/bench_lists.gd:15 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:989 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:991 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -7338,31 +7338,31 @@ msgstr "Recoge basura para ganar más."
 msgid "You still need %s. %s"
 msgstr "Aún necesitas %s. %s"
 
-#: ui/loading_screen.gd:290
+#: ui/loading_screen.gd:300
 msgid "Engines steady"
 msgstr "Motores estables"
 
-#: ui/loading_screen.gd:291
+#: ui/loading_screen.gd:301
 msgid "In transit"
 msgstr "En tránsito"
 
-#: ui/loading_screen.gd:292
+#: ui/loading_screen.gd:302
 msgid "Approaching the landing pad"
 msgstr "Aproximación a la plataforma"
 
-#: ui/loading_screen.gd:294
+#: ui/loading_screen.gd:304
 msgid "Loading"
 msgstr "Cargando"
 
-#: ui/loading_screen.gd:296
+#: ui/loading_screen.gd:306
 msgid "Warming up"
 msgstr "Calentando motores"
 
-#: ui/loading_screen.gd:688
+#: ui/loading_screen.gd:698
 msgid "The first start takes longer. After that it is quick."
 msgstr "El primer inicio tarda más. Después es rápido."
 
-#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:727 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Primera órbita"
 
@@ -8281,7 +8281,7 @@ msgstr "Cada robot de este tipo trabaja más rápido."
 msgid "Build one first."
 msgstr "Primero construye uno."
 
-#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:126
+#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:128
 msgid "ROCKET"
 msgstr "COHETE"
 
@@ -8317,19 +8317,19 @@ msgstr "Aún no construido"
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
 msgstr "Los cohetes al resto de Verdance están en el juego completo. La demo se queda en el primer distrito."
 
-#: ui/rockets_panel.gd:81
+#: ui/rockets_panel.gd:83
 msgid "NEARBY BASES"
 msgstr "BASES CERCANAS"
 
-#: ui/rockets_panel.gd:103
+#: ui/rockets_panel.gd:105
 msgid "%d sectors away  ·  %s"
 msgstr "a %d sectores  ·  %s"
 
-#: ui/rockets_panel.gd:128
+#: ui/rockets_panel.gd:130
 msgid "Supplies every base on this planet"
 msgstr "Abastece todas las bases de este planeta"
 
-#: ui/rockets_panel.gd:128
+#: ui/rockets_panel.gd:130
 msgid "Supplies up to %d bases"
 msgstr "Abastece hasta %d bases"
 
@@ -8630,128 +8630,136 @@ msgid "Show control hints"
 msgstr "Mostrar pistas de control"
 
 #: ui/settings_panel.gd:726
+msgid "Lumi and Juno's chats"
+msgstr "Charlas de Lumi y Juno"
+
+#: ui/settings_panel.gd:727
+msgid "Now and then they share a thought. Just for fun."
+msgstr "De vez en cuando comparten una idea. Solo por diversión."
+
+#: ui/settings_panel.gd:728
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "Completo"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Minimal"
 msgstr "Mínimo"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Hidden"
 msgstr "Oculto"
 
-#: ui/settings_panel.gd:727
+#: ui/settings_panel.gd:729
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Mínimo atenúa los extras tras unos segundos. Oculto solo deja indicaciones y mensajes."
 
-#: ui/settings_panel.gd:734
+#: ui/settings_panel.gd:736
 msgid "Text"
 msgstr "Texto"
 
-#: ui/settings_panel.gd:739
+#: ui/settings_panel.gd:741
 msgid "Text size"
 msgstr "Tamaño del texto"
 
-#: ui/settings_panel.gd:740
+#: ui/settings_panel.gd:742
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "Texto más grande en todo: menús, HUD, tarjetas y subtítulos."
 
-#: ui/settings_panel.gd:746
+#: ui/settings_panel.gd:748
 msgid "Interface scale"
 msgstr "Escala de interfaz"
 
-#: ui/settings_panel.gd:748
+#: ui/settings_panel.gd:750
 msgid "Size of menus, HUD and subtitles."
 msgstr "Tamaño de menús, HUD y subtítulos."
 
-#: ui/settings_panel.gd:749 ui/settings_panel.gd:750
+#: ui/settings_panel.gd:751 ui/settings_panel.gd:752
 msgid "Subtitles"
 msgstr "Subtítulos"
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:753
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "Las frases de WREN y los textos de la historia, con el nombre de quien habla."
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Subtitle size"
 msgstr "Tamaño de subtítulos"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Small"
 msgstr "Pequeño"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Large"
 msgstr "Grande"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Extra large"
 msgstr "Muy grande"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Subtitle backing"
 msgstr "Fondo de subtítulos"
 
-#: ui/settings_panel.gd:754 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:756 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "Ninguno"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Soft"
 msgstr "Suave"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Solid"
 msgstr "Opaco"
 
-#: ui/settings_panel.gd:755
+#: ui/settings_panel.gd:757
 msgid "The dark band behind subtitle text."
 msgstr "La franja oscura detrás del texto de los subtítulos."
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:759
 msgid "Colour"
 msgstr "Color"
 
-#: ui/settings_panel.gd:758
+#: ui/settings_panel.gd:760
 msgid "Colour-blind mode"
 msgstr "Modo daltónico"
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:761
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "Cambia el rojo, el verde y el ámbar de la interfaz por colores que puedas distinguir."
 
-#: ui/settings_panel.gd:761
+#: ui/settings_panel.gd:763
 msgid "Motion"
 msgstr "Movimiento"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:764
 msgid "Reduced motion"
 msgstr "Movimiento reducido"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:765
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "Sin destellos, sacudidas ni parpadeos; una cámara más estable."
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:766
 msgid "Camera shake"
 msgstr "Vibración de cámara"
 
-#: ui/settings_panel.gd:960
+#: ui/settings_panel.gd:962
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Next step"
 msgstr "Siguiente paso"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Can't / danger"
 msgstr "No se puede / peligro"
 
@@ -10153,6 +10161,730 @@ msgstr "Termina de limpiar Anvil"
 #: data/anvil_route.json:objectives[anvil_restore].desc
 msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 msgstr "Termina los hexágonos marcados. Los cinco mundos deben estar limpios para volver a casa."
+
+#: data/banter.json:moments[nine_lefts].beats[0].lumi
+msgid "Nine boots so far. All left."
+msgstr "Van nueve botas. Todas izquierdas."
+
+#: data/banter.json:moments[nine_lefts].beats[1].juno
+msgid "So the right ones got away."
+msgstr "Entonces las derechas escaparon."
+
+#: data/banter.json:moments[nine_lefts].beats[2].lumi
+msgid "Good for them."
+msgstr "Bien por ellas."
+
+#: data/banter.json:moments[cleaner].beats[0].juno
+msgid "Someone threw away eleven bottles of cleaner."
+msgstr "Alguien tiró once botellas de limpiador."
+
+#: data/banter.json:moments[cleaner].beats[1].lumi
+msgid "Empty?"
+msgstr "¿Vacías?"
+
+#: data/banter.json:moments[cleaner].beats[2].juno
+msgid "Full."
+msgstr "Llenas."
+
+#: data/banter.json:moments[cleaner].beats[3].lumi
+msgid "That explains a lot."
+msgstr "Eso explica muchas cosas."
+
+#: data/banter.json:moments[shoes].beats[0].lumi
+msgid "I don't have feet. Why do I keep finding shoes?"
+msgstr "No tengo pies. ¿Por qué no paro de encontrar zapatos?"
+
+#: data/banter.json:moments[sofas].beats[0].lumi
+msgid "I was built to water seedlings. Nobody mentioned sofas."
+msgstr "Me construyeron para regar plantitas. Nadie habló de sofás."
+
+#: data/banter.json:moments[fridge].beats[0].lumi
+msgid "A fridge. Don't open it. Don't open it."
+msgstr "Una nevera. No la abras. No la abras."
+
+#: data/banter.json:moments[fridge].beats[1].lumi
+msgid "I opened it."
+msgstr "La abrí."
+
+#: data/banter.json:moments[eleven_metres].beats[0].juno
+msgid "I've mapped everything within ten metres."
+msgstr "Tengo en el mapa todo lo que hay a diez metros."
+
+#: data/banter.json:moments[eleven_metres].beats[1].lumi
+msgid "What's at eleven?"
+msgstr "¿Y a once?"
+
+#: data/banter.json:moments[eleven_metres].beats[2].juno
+msgid "Trash. But that's a guess."
+msgstr "Basura. Pero lo digo a ojo."
+
+#: data/banter.json:moments[outside_pod].beats[0].juno
+msgid "You know you rode inside the pod?"
+msgstr "¿Sabes que tú viajaste dentro de la cápsula?"
+
+#: data/banter.json:moments[outside_pod].beats[1].lumi
+msgid "Yes."
+msgstr "Sí."
+
+#: data/banter.json:moments[outside_pod].beats[2].juno
+msgid "I rode on the outside."
+msgstr "Yo viajé por fuera."
+
+#: data/banter.json:moments[outside_pod].beats[3].lumi
+msgid "You never mentioned it."
+msgstr "Nunca lo mencionaste."
+
+#: data/banter.json:moments[outside_pod].beats[4].juno
+msgid "I'm mentioning it."
+msgstr "Lo estoy mencionando."
+
+#: data/banter.json:moments[count].beats[0].juno
+msgid "I counted all the trash we have left."
+msgstr "Conté toda la basura que nos queda."
+
+#: data/banter.json:moments[count].beats[1].lumi
+msgid "And?"
+msgstr "¿Y?"
+
+#: data/banter.json:moments[count].beats[2].juno
+msgid "Let's talk about something else."
+msgstr "Hablemos de otra cosa."
+
+#: data/banter.json:moments[plan].beats[0].juno
+msgid "What's the plan for today?"
+msgstr "¿Qué toca hoy?"
+
+#: data/banter.json:moments[plan].beats[1].lumi
+msgid "Pick it up."
+msgstr "Recogerla."
+
+#: data/banter.json:moments[plan].beats[2].juno
+msgid "And tomorrow?"
+msgstr "¿Y mañana?"
+
+#: data/banter.json:moments[plan].beats[3].lumi
+msgid "Pick up the rest."
+msgstr "Recoger el resto."
+
+#: data/banter.json:moments[humming].beats[0].juno
+msgid "You're humming again."
+msgstr "Estás tarareando otra vez."
+
+#: data/banter.json:moments[humming].beats[1].lumi
+msgid "I'm not."
+msgstr "Qué va."
+
+#: data/banter.json:moments[humming].beats[2].juno
+msgid "It's the chorus now."
+msgstr "Ahora viene el estribillo."
+
+#: data/banter.json:moments[crumb].beats[0].lumi
+msgid "There's a crumb in my chest. I can feel it rolling."
+msgstr "Tengo una miga en el cofre. La noto rodar."
+
+#: data/banter.json:moments[bins].beats[0].juno
+msgid "Do you ever just think about bins?"
+msgstr "¿A veces piensas en contenedores, sin más?"
+
+#: data/banter.json:moments[bins].beats[1].lumi
+msgid "Every day."
+msgstr "Todos los días."
+
+#: data/banter.json:moments[bins].beats[2].juno
+msgid "Good. I thought it was only me."
+msgstr "Menos mal. Creía que era el único."
+
+#: data/banter.json:moments[sit_down].beats[0].juno
+msgid "What will you do when it's all clean?"
+msgstr "¿Qué harás cuando todo esté limpio?"
+
+#: data/banter.json:moments[sit_down].beats[1].lumi
+msgid "Sit down."
+msgstr "Sentarme."
+
+#: data/banter.json:moments[sit_down].beats[2].juno
+msgid "You can't sit down."
+msgstr "No puedes sentarte."
+
+#: data/banter.json:moments[sit_down].beats[3].lumi
+msgid "I'll have time to learn."
+msgstr "Tendré tiempo para aprender."
+
+#: data/banter.json:moments[morale].beats[0].juno
+msgid "I carry things too, you know."
+msgstr "Yo también llevo algo, ¿sabes?"
+
+#: data/banter.json:moments[morale].beats[1].lumi
+msgid "What do you carry?"
+msgstr "¿Qué llevas?"
+
+#: data/banter.json:moments[morale].beats[2].juno
+msgid "Morale."
+msgstr "La alegría."
+
+#: data/banter.json:moments[shortcut].beats[0].juno
+msgid "I know a short cut."
+msgstr "Conozco un atajo."
+
+#: data/banter.json:moments[shortcut].beats[1].lumi
+msgid "You said that last time."
+msgstr "Eso dijiste la última vez."
+
+#: data/banter.json:moments[shortcut].beats[2].juno
+msgid "It was short. It just went somewhere else."
+msgstr "Corto era. Solo que iba a otro sitio."
+
+#: data/banter.json:moments[suspect_a_city].beats[0].lumi
+msgid "There was a street under here."
+msgstr "Aquí debajo había una calle."
+
+#: data/banter.json:moments[suspect_a_city].beats[1].juno
+msgid "There's a street under all of it."
+msgstr "Hay una calle debajo de todo esto."
+
+#: data/banter.json:moments[suspect_a_city].beats[2].juno
+msgid "I'm starting to suspect a city."
+msgstr "Empiezo a sospechar que es una ciudad."
+
+#: data/banter.json:moments[pigeon].beats[0].juno
+msgid "A pigeon looked at our clean street and moved in."
+msgstr "Una paloma vio nuestra calle limpia y se mudó aquí."
+
+#: data/banter.json:moments[pigeon].beats[1].lumi
+msgid "Did it say thank you?"
+msgstr "¿Dio las gracias?"
+
+#: data/banter.json:moments[pigeon].beats[2].juno
+msgid "Yes. On your head."
+msgstr "Sí. En tu cabeza."
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[0].juno
+msgid "What does a full chest feel like?"
+msgstr "¿Qué se siente con el cofre lleno?"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[1].lumi
+msgid "Heavy. And a bit fizzy."
+msgstr "Pesa. Y burbujea un poco."
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[2].juno
+msgid "That's the batteries."
+msgstr "Son las pilas."
+
+#: data/banter.json:moments[soup].beats[0].juno
+msgid "That microwave still has someone's soup in it."
+msgstr "En ese microondas todavía hay sopa."
+
+#: data/banter.json:moments[soup].beats[1].lumi
+msgid "Is it still good?"
+msgstr "¿Sigue buena?"
+
+#: data/banter.json:moments[soup].beats[2].juno
+msgid "It waved at me."
+msgstr "Me saludó con la mano."
+
+#: data/banter.json:moments[updates].beats[0].juno
+msgid "This laptop wants to install some updates."
+msgstr "Este portátil quiere instalar actualizaciones."
+
+#: data/banter.json:moments[updates].beats[1].lumi
+msgid "How many?"
+msgstr "¿Cuántas?"
+
+#: data/banter.json:moments[updates].beats[2].juno
+msgid "All of them."
+msgstr "Todas."
+
+#: data/banter.json:moments[gerald].beats[0].lumi
+msgid "I have to stop giving the tyres names."
+msgstr "Tengo que dejar de ponerles nombre a los neumáticos."
+
+#: data/banter.json:moments[gerald].beats[1].lumi
+msgid "Goodbye, Gerald."
+msgstr "Adiós, Gerardo."
+
+#: data/banter.json:moments[football].beats[0].lumi
+msgid "Someone kicked this and went home for dinner."
+msgstr "Alguien chutó esto y se fue a cenar a casa."
+
+#: data/banter.json:moments[football].beats[1].lumi
+msgid "It must be my turn by now."
+msgstr "Ya me debe de tocar a mí."
+
+#: data/banter.json:moments[best_before].beats[0].juno
+msgid "This says 'best before', and then it's rubbed off."
+msgstr "Pone «consumir antes de», y el resto está borrado."
+
+#: data/banter.json:moments[best_before].beats[1].lumi
+msgid "Before what?"
+msgstr "¿Antes de qué?"
+
+#: data/banter.json:moments[best_before].beats[2].juno
+msgid "Before us, I think."
+msgstr "De nosotros, creo."
+
+#: data/banter.json:moments[message].beats[0].juno
+msgid "All these bottles, and not one message."
+msgstr "Tantas botellas y ni un mensaje."
+
+#: data/banter.json:moments[message].beats[1].lumi
+msgid "This one has a spider in it."
+msgstr "En esta hay una araña."
+
+#: data/banter.json:moments[message].beats[2].juno
+msgid "Did it write anything?"
+msgstr "¿Escribió algo?"
+
+#: data/banter.json:moments[this_way_up].beats[0].juno
+msgid "The box says 'this way up'."
+msgstr "La caja dice «este lado arriba»."
+
+#: data/banter.json:moments[this_way_up].beats[1].lumi
+msgid "It's upside down."
+msgstr "Está al revés."
+
+#: data/banter.json:moments[this_way_up].beats[2].juno
+msgid "Or we are. The box sounds very sure."
+msgstr "O lo estamos nosotros. La caja suena muy segura."
+
+#: data/banter.json:moments[gloves].beats[0].lumi
+msgid "Gardening gloves! Now I only need a garden. And hands."
+msgstr "¡Guantes de jardín! Ya solo me falta un jardín. Y manos."
+
+#: data/banter.json:moments[spoon].beats[0].lumi
+msgid "I found a nice spoon."
+msgstr "Encontré una cuchara bonita."
+
+#: data/banter.json:moments[spoon].beats[1].juno
+msgid "That's trash."
+msgstr "Eso es basura."
+
+#: data/banter.json:moments[spoon].beats[2].lumi
+msgid "It's a nice spoon."
+msgstr "Es una cuchara bonita."
+
+#: data/banter.json:moments[spoon].beats[3].juno
+msgid "Keep the spoon."
+msgstr "Quédate la cuchara."
+
+#: data/banter.json:moments[lantern].beats[0].juno
+msgid "Don't be afraid of the dark. I'm a lantern."
+msgstr "No tengas miedo de la oscuridad. Soy un farol."
+
+#: data/banter.json:moments[lantern].beats[1].lumi
+msgid "I'm not afraid."
+msgstr "No tengo miedo."
+
+#: data/banter.json:moments[lantern].beats[2].juno
+msgid "I'll stay close anyway. For you."
+msgstr "Me quedo cerca de todos modos. Por ti."
+
+#: data/banter.json:moments[bag].beats[0].lumi
+msgid "Something moved over there."
+msgstr "Algo se movió por ahí."
+
+#: data/banter.json:moments[bag].beats[1].juno
+msgid "It's a bag."
+msgstr "Es una bolsa."
+
+#: data/banter.json:moments[bag].beats[2].lumi
+msgid "It looked at me."
+msgstr "Me miró."
+
+#: data/banter.json:moments[bag].beats[3].juno
+msgid "Then say good evening."
+msgstr "Pues dale las buenas noches."
+
+#: data/banter.json:moments[something_on_your_face].beats[0].juno
+msgid "Do you think WREN can see us from up there?"
+msgstr "¿Crees que WREN nos ve desde ahí arriba?"
+
+#: data/banter.json:moments[something_on_your_face].beats[1].lumi
+msgid "He sees everything."
+msgstr "Lo ve todo."
+
+#: data/banter.json:moments[something_on_your_face].beats[2].juno
+msgid "Then you should know there's jam on your face."
+msgstr "Entonces te aviso: tienes mermelada en la cara."
+
+#: data/banter.json:moments[resting_or_thinking].beats[0].juno
+msgid "Are we resting or thinking?"
+msgstr "¿Estamos descansando o pensando?"
+
+#: data/banter.json:moments[resting_or_thinking].beats[1].lumi
+msgid "Which one looks better?"
+msgstr "¿Qué queda mejor?"
+
+#: data/banter.json:moments[resting_or_thinking].beats[2].juno
+msgid "Thinking."
+msgstr "Pensar."
+
+#: data/banter.json:moments[resting_or_thinking].beats[3].lumi
+msgid "Then we're thinking."
+msgstr "Entonces estamos pensando."
+
+#: data/banter.json:moments[not_going_anywhere].beats[0].juno
+msgid "Take your time. The trash isn't going anywhere."
+msgstr "Tómate tu tiempo. La basura no se va a ir."
+
+#: data/banter.json:moments[not_going_anywhere].beats[1].lumi
+msgid "That's the whole problem."
+msgstr "Ese es justo el problema."
+
+#: data/banter.json:moments[grow_something].beats[0].lumi
+msgid "If I stand still long enough, something might grow on me."
+msgstr "Si me quedo quieto mucho rato, a lo mejor me crece algo encima."
+
+#: data/banter.json:moments[supervising].beats[0].lumi
+msgid "Don't mind me. I'm supervising."
+msgstr "Sigan, sigan. Estoy supervisando."
+
+#: data/banter.json:moments[look_busy].beats[0].juno
+msgid "The crew works faster when you look busy."
+msgstr "El equipo va más rápido cuando pareces ocupado."
+
+#: data/banter.json:moments[look_busy].beats[1].lumi
+msgid "I am busy."
+msgstr "Estoy ocupado."
+
+#: data/banter.json:moments[look_busy].beats[2].juno
+msgid "I said look."
+msgstr "Dije «pareces»."
+
+#: data/banter.json:moments[sweep_song].beats[0].juno
+msgid "This song makes me want to sweep."
+msgstr "Esta canción me da ganas de barrer."
+
+#: data/banter.json:moments[sweep_song].beats[1].lumi
+msgid "You don't have a broom."
+msgstr "No tienes escoba."
+
+#: data/banter.json:moments[sweep_song].beats[2].juno
+msgid "Don't ruin it."
+msgstr "No lo estropees."
+
+#: data/banter.json:moments[dancing].beats[0].lumi
+msgid "My fin is moving by itself."
+msgstr "La aleta se me mueve sola."
+
+#: data/banter.json:moments[dancing].beats[1].juno
+msgid "That's called dancing."
+msgstr "Eso se llama bailar."
+
+#: data/banter.json:moments[dancing].beats[2].lumi
+msgid "Should I get it fixed?"
+msgstr "¿Hay que arreglarlo?"
+
+#: data/banter.json:moments[dancing].beats[3].juno
+msgid "Never."
+msgstr "Nunca."
+
+#: data/banter.json:moments[proud_scoopie].beats[0].juno
+msgid "Scoopie made a bale, then just stood there looking at it."
+msgstr "Scoopie hizo una paca y se quedó ahí mirándola."
+
+#: data/banter.json:moments[proud_scoopie].beats[1].lumi
+msgid "I do that."
+msgstr "Yo también hago eso."
+
+#: data/banter.json:moments[reversing].beats[0].juno
+msgid "The Haul Bug beeps when it backs up."
+msgstr "El Haul Bug pita cuando da marcha atrás."
+
+#: data/banter.json:moments[reversing].beats[1].lumi
+msgid "That's for safety."
+msgstr "Es por seguridad."
+
+#: data/banter.json:moments[reversing].beats[2].juno
+msgid "It was going forwards."
+msgstr "Iba hacia delante."
+
+#: data/banter.json:moments[evenings].beats[0].juno
+msgid "The new robot hasn't stopped since we switched it on."
+msgstr "El robot nuevo no ha parado desde que lo encendimos."
+
+#: data/banter.json:moments[evenings].beats[1].juno
+msgid "Should we tell it about evenings?"
+msgstr "¿Le contamos que existen las tardes libres?"
+
+#: data/banter.json:moments[float_higher].beats[0].juno
+msgid "This one's clean!"
+msgstr "¡Este ya está limpio!"
+
+#: data/banter.json:moments[float_higher].beats[1].lumi
+msgid "Don't touch it."
+msgstr "No lo toques."
+
+#: data/banter.json:moments[float_higher].beats[2].juno
+msgid "I'm floating."
+msgstr "Estoy flotando."
+
+#: data/banter.json:moments[float_higher].beats[3].lumi
+msgid "Float higher."
+msgstr "Flota más alto."
+
+#: data/banter.json:moments[corners].beats[0].lumi
+msgid "Look at those corners."
+msgstr "Mira qué esquinas."
+
+#: data/banter.json:moments[corners].beats[1].juno
+msgid "A minute ago that was a toaster."
+msgstr "Hace un minuto eso era una tostadora."
+
+#: data/banter.json:moments[corners].beats[2].lumi
+msgid "Now it's a toaster with corners."
+msgstr "Ahora es una tostadora con esquinas."
+
+#: data/banter.json:moments[taller].beats[0].juno
+msgid "New upgrade! Do you feel different?"
+msgstr "¡Una mejora nueva! ¿Te notas distinto?"
+
+#: data/banter.json:moments[taller].beats[1].lumi
+msgid "Taller."
+msgstr "Más alto."
+
+#: data/banter.json:moments[taller].beats[2].juno
+msgid "You're not taller."
+msgstr "No eres más alto."
+
+#: data/banter.json:moments[taller].beats[3].lumi
+msgid "I feel taller."
+msgstr "Me siento más alto."
+
+#: data/banter.json:moments[practice].beats[0].juno
+msgid "What are you jumping for?"
+msgstr "¿Para qué saltas?"
+
+#: data/banter.json:moments[practice].beats[1].lumi
+msgid "Practice."
+msgstr "Para practicar."
+
+#: data/banter.json:moments[practice].beats[2].juno
+msgid "Practice for what?"
+msgstr "¿Para practicar qué?"
+
+#: data/banter.json:moments[practice].beats[3].lumi
+msgid "Jumping."
+msgstr "Saltos."
+
+#: data/banter.json:moments[checking_the_insides].beats[0].juno
+msgid "You had your eyes shut the whole flight."
+msgstr "Llevaste los ojos cerrados todo el vuelo."
+
+#: data/banter.json:moments[checking_the_insides].beats[1].lumi
+msgid "I was checking the insides."
+msgstr "Me estaba revisando por dentro."
+
+#: data/banter.json:moments[only_said_up].beats[0].juno
+msgid "To be fair, the rocket did go up."
+msgstr "Seamos justos: el cohete subió."
+
+#: data/banter.json:moments[only_said_up].beats[1].lumi
+msgid "And then?"
+msgstr "¿Y luego?"
+
+#: data/banter.json:moments[only_said_up].beats[2].juno
+msgid "I only said up."
+msgstr "Yo solo dije que subió."
+
+#: data/banter.json:moments[good_landing].beats[0].juno
+msgid "Good landing."
+msgstr "Buen aterrizaje."
+
+#: data/banter.json:moments[good_landing].beats[1].lumi
+msgid "We crashed."
+msgstr "Nos estrellamos."
+
+#: data/banter.json:moments[good_landing].beats[2].juno
+msgid "And look how well we stopped."
+msgstr "Y mira qué bien frenamos."
+
+#: data/banter.json:moments[all_clean].beats[0].lumi
+msgid "The rain washed me. I'm clean!"
+msgstr "La lluvia me lavó. ¡Estoy limpio!"
+
+#: data/banter.json:moments[all_clean].beats[1].juno
+msgid "Give it a minute."
+msgstr "Espera un minuto."
+
+#: data/banter.json:moments[wet_trash].beats[0].lumi
+msgid "Does wet trash count double?"
+msgstr "¿La basura mojada cuenta doble?"
+
+#: data/banter.json:moments[wet_trash].beats[1].juno
+msgid "Only when you lift it."
+msgstr "Solo al levantarla."
+
+#: data/banter.json:moments[hiccups].beats[0].juno
+msgid "Do robots get hiccups from eating too fast?"
+msgstr "¿A los robots les da hipo por comer muy rápido?"
+
+#: data/banter.json:moments[hiccups].beats[1].lumi
+msgid "Robots don't eat."
+msgstr "Los robots no comen."
+
+#: data/banter.json:moments[hiccups].beats[2].juno
+msgid "You eat all day."
+msgstr "Tú comes todo el día."
+
+#: data/banter.json:moments[duck_report].beats[0].juno
+msgid "That duck has been on guard for three hundred years."
+msgstr "Ese pato lleva trescientos años de guardia."
+
+#: data/banter.json:moments[duck_report].beats[1].lumi
+msgid "Has it reported anything?"
+msgstr "¿Ha informado de algo?"
+
+#: data/banter.json:moments[duck_report].beats[2].juno
+msgid "Only us."
+msgstr "Solo de nosotros."
+
+#: data/banter.json:moments[outrank].beats[0].lumi
+msgid "They saluted. Do I outrank a gnome?"
+msgstr "Me saludaron. ¿Tengo más rango que un gnomo?"
+
+#: data/banter.json:moments[outrank].beats[1].juno
+msgid "You outrank four of them."
+msgstr "Que cuatro de ellos."
+
+#: data/banter.json:moments[gus].beats[0].juno
+msgid "I'm racing Gus to the corner."
+msgstr "Echo una carrera con Gus hasta la esquina."
+
+#: data/banter.json:moments[gus].beats[1].lumi
+msgid "Who's winning?"
+msgstr "¿Quién gana?"
+
+#: data/banter.json:moments[gus].beats[2].juno
+msgid "It's early."
+msgstr "Es pronto para saberlo."
+
+#: data/banter.json:moments[dry_floor].beats[0].lumi
+msgid "'Wet floor.' It's been dry for three hundred years."
+msgstr "«Suelo mojado». Lleva trescientos años seco."
+
+#: data/banter.json:moments[dry_floor].beats[1].juno
+msgid "So the sign works."
+msgstr "Pues el cartel funciona."
+
+#: data/banter.json:moments[confetti].beats[0].juno
+msgid "The forecast says confetti."
+msgstr "El pronóstico dice confeti."
+
+#: data/banter.json:moments[confetti].beats[1].lumi
+msgid "Should I bring something?"
+msgstr "¿Llevo algo?"
+
+#: data/banter.json:moments[confetti].beats[2].juno
+msgid "A broom."
+msgstr "Una escoba."
+
+#: data/banter.json:moments[first_place].beats[0].lumi
+msgid "First place. It was the only one in the contest."
+msgstr "Primer premio. Era la única del concurso."
+
+#: data/banter.json:moments[first_place].beats[1].juno
+msgid "It still looked nervous."
+msgstr "Igual se la veía nerviosa."
+
+#: data/banter.json:moments[one_sock].beats[0].juno
+msgid "One sock found."
+msgstr "Un calcetín encontrado."
+
+#: data/banter.json:moments[one_sock].beats[1].lumi
+msgid "One to go."
+msgstr "Falta uno."
+
+#: data/banter.json:moments[one_sock].beats[2].juno
+msgid "It's a big planet, Lumi."
+msgstr "El planeta es grande, Lumi."
+
+#: data/banter.json:moments[employee].beats[0].lumi
+msgid "Employee of the month. What does it do that I don't?"
+msgstr "Empleado del mes. ¿Qué hace que yo no haga?"
+
+#: data/banter.json:moments[employee].beats[1].juno
+msgid "Nothing. But it does it all day."
+msgstr "Nada. Pero todo el día."
+
+#: data/banter.json:moments[on_hold].beats[0].juno
+msgid "Four hundred and twelve years on hold."
+msgstr "Cuatrocientos doce años en espera."
+
+#: data/banter.json:moments[on_hold].beats[1].lumi
+msgid "We could wait."
+msgstr "Podríamos esperar."
+
+#: data/banter.json:moments[on_hold].beats[2].juno
+msgid "We could not."
+msgstr "No podríamos."
+
+#: data/banter.json:moments[popcorn].beats[0].lumi
+msgid "Three hundred year old popcorn."
+msgstr "Palomitas de hace trescientos años."
+
+#: data/banter.json:moments[popcorn].beats[1].juno
+msgid "Don't."
+msgstr "No."
+
+#: data/banter.json:moments[popcorn].beats[2].lumi
+msgid "I wasn't going to."
+msgstr "No iba a hacer nada."
+
+#: data/banter.json:moments[popcorn].beats[3].juno
+msgid "Your chest is open."
+msgstr "Tienes el cofre abierto."
+
+#: data/banter.json:moments[counting_us].beats[0].juno
+msgid "That camera is counting us."
+msgstr "Esa cámara nos está contando."
+
+#: data/banter.json:moments[counting_us].beats[1].lumi
+msgid "How many are we?"
+msgstr "¿Cuántos somos?"
+
+#: data/banter.json:moments[counting_us].beats[2].juno
+msgid "Two. It checked twice."
+msgstr "Dos. Lo comprobó dos veces."
+
+#: data/banter.json:moments[fizz].beats[0].juno
+msgid "The last can of FIZZ in the world. Don't shake it."
+msgstr "La última lata de FIZZ del mundo. No la agites."
+
+#: data/banter.json:moments[fizz].beats[1].lumi
+msgid "I hover. Everything gets shaken."
+msgstr "Voy flotando. Se agita todo."
+
+#: data/banter.json:moments[who_would_play].beats[0].juno
+msgid "It's a game about a little robot who cleans up a city."
+msgstr "Es un juego de un robotito que limpia una ciudad."
+
+#: data/banter.json:moments[who_would_play].beats[1].lumi
+msgid "Who would play that?"
+msgstr "¿Quién jugaría a eso?"
+
+#: data/banter.json:moments[biscuit].beats[0].juno
+msgid "Biscuit likes you more than me."
+msgstr "Galleta te quiere más a ti que a mí."
+
+#: data/banter.json:moments[biscuit].beats[1].lumi
+msgid "You shone a light in his face."
+msgstr "Le pusiste la luz en la cara."
+
+#: data/banter.json:moments[biscuit].beats[2].juno
+msgid "I was saying hello."
+msgstr "Le estaba diciendo hola."
+
+#: data/banter.json:moments[breathing].beats[0].juno
+msgid "When you poked that tower, I stopped breathing."
+msgstr "Cuando empujaste esa torre, dejé de respirar."
+
+#: data/banter.json:moments[breathing].beats[1].lumi
+msgid "You don't breathe."
+msgstr "Tú no respiras."
+
+#: data/banter.json:moments[breathing].beats[2].juno
+msgid "Well, not now."
+msgstr "Pues ahora ya no."
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."

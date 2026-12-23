@@ -802,6 +802,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 			_p()["current"] = origin
 			apply_current()
 			return false
+		Banter.keep(carry)
 		GameState.reload_in_memory = true  # the slice uses what we just loaded (even under --fresh)
 	else:
 		prepare_new_world_state(carry)
