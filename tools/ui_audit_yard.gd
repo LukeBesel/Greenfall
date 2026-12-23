@@ -25,7 +25,9 @@ static func screens(so: Node) -> Array[Dictionary]:
 	out.append({"name": "fabricator", "root": root, "is_open": is_open, "close": close,
 		"open": func() -> void: await _open_bay(w, up),
 		"tabs": func() -> Array: return ["start", "build", "short", "full", "next", "crew"],
-		"set_tab": func(t: Variant) -> void: _line_state(w, up[0], str(t))})
+		"set_tab": func(t: Variant) -> void:
+			_line_state(w, up[0], str(t))
+			await w.get_tree().create_timer(0.3, true, false, true).timeout})  # the list fits its picture every 0.25 s
 	out.append({"name": "stations", "root": root, "is_open": is_open, "close": close,
 		"open": func() -> void: await _open_bench(w, up, "patch", "stations_ctl", _stage_stations)})
 	out.append({"name": "requests", "root": root, "is_open": is_open, "close": close,

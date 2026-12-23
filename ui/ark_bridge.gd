@@ -120,6 +120,8 @@ func _rebuild(gain: int = 0) -> void:
 	seeds.add_child(_seeds_label)
 	_banked_label = UITheme.label(tr("+%d banked from %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
 	_banked_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_banked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banked_label.custom_minimum_size.x = 300
 	seeds.add_child(_banked_label)
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 24)
@@ -215,7 +217,7 @@ func _world_row(i: int) -> Control:
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
 	var title: String = "%s   %s" % [tr("WORLD %d") % (i + 1), str(w.get("name", "?"))]
-	vb.add_child(UITheme.label(title, 17, UITheme.CREAM))
+	vb.add_child(BenchKit.body(title, UITheme.CREAM, 17))
 	var wd := UITheme.label(WorldGen.describe(w), 14, UITheme.MUTED)
 	wd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(wd)
@@ -264,7 +266,7 @@ func _new_world_row() -> Control:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
-	vb.add_child(UITheme.label(tr("Seed a new world"), 18, UITheme.CREAM))
+	vb.add_child(BenchKit.body(tr("Seed a new world"), UITheme.CREAM, 18))
 	if not CradleMode.unlocked():
 		vb.add_child(UITheme.label(tr("The Cradle has to come home first."), 14, UITheme.MUTED))
 		return pc
