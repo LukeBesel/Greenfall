@@ -768,6 +768,15 @@
 		"res://systems/glim/glim_lift.gdshader"
 	],
 	"layouts": {
+		"{\"ao_enabled\":true,\"cull_mode\":2,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"ao_enabled\":true,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"emission_enabled\":true}": [
+			"1017"
+		],
 		"res://art/shaders/fauna_fur.gdshader": [
 			"1c0f"
 		],
@@ -781,6 +790,8 @@
 			"1001"
 		],
 		"res://art/shaders/junk_piece.gdshader": [
+			"1017",
+			"101f",
 			"1037",
 			"20001017"
 		],
