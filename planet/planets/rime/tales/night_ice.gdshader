@@ -3,7 +3,7 @@ shader_type spatial;
 // Opaque on purpose, so nothing sorts wrongly: the look into the depth is done here. The eye's ray is
 // bent into the ice and meets fracture sheets, air bubbles and the dark inside. All in the mesh's own
 // space, so nothing swims while the globe turns. Vertex COLOR.r = 1 on cut edges (they catch the light).
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform vec3 deep : source_color = vec3(0.035, 0.19, 0.33);
 uniform vec3 body : source_color = vec3(0.27, 0.58, 0.74);
@@ -16,11 +16,12 @@ uniform float snow_top = 0.0;
 uniform float rough = 0.09;
 uniform vec3 core = vec3(0.0, 1.0, 0.0);   // where light through it is strongest
 uniform float core_r = 0.3;
+uniform vec2 melt_span = vec2(0.0, 2.0);     // foot and top: it melts from above, so nothing is left hanging
 uniform float gather = 0.0;                // a lens gathers what light there is along its lower rim
 
 instance uniform float lit = 0.0;                                  // light goes through it
 instance uniform vec3 lit_col : source_color = vec3(1.0, 0.78, 0.5);
-instance uniform float melt = 0.0;                                 // 1 = gone (eaten away from the edges in)
+instance uniform float melt = 0.0;                                 // 1 = gone
 
 varying vec3 op;
 varying vec3 on;
@@ -68,16 +69,17 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = normalize(on);
+	vec3 n = normalize(on) * (FRONT_FACING ? 1.0 : -1.0);
 	float edge = COLOR.r;
 	float n1 = vn(op * 2.3 + 3.0);
 	float n2 = vn(op * 9.0 + 11.0);
 	if (melt > 0.001) {
-		float keep = 0.62 * n1 + 0.38 * n2 + 0.12 * (1.0 - edge);
-		if (keep < melt * 1.15) {
+		float high = clamp((op.y - melt_span.x) / (melt_span.y - melt_span.x), 0.0, 1.0);
+		float keep = 0.7 * (1.0 - high) + 0.24 * n1 + 0.06 * n2;
+		if (keep < melt * 1.02) {
 			discard;
 		}
-		edge = max(edge, 1.0 - smoothstep(0.0, 0.06, keep - melt * 1.15));
+		edge = max(edge, 1.0 - smoothstep(0.0, 0.06, keep - melt * 1.02));
 	}
 	vec3 d = normalize(op - eye);
 	float face = clamp(-dot(d, n), 0.0, 1.0);

@@ -38,6 +38,6 @@ void fragment() {
 	ALBEDO = mix(vec3(0.05, 0.12, 0.15), frost * (0.62 + 0.5 * fern), ice);
 	ROUGHNESS = mix(0.06, 0.75, ice);
 	SPECULAR = 0.6;
-	EMISSION = warm * lit * lit * (0.16 + 0.6 * ice);
+	EMISSION = warm * lit * lit * (0.08 + 0.5 * ice);
 	ALPHA = clamp(mix(0.14 + 0.5 * fres, 0.8 + 0.17 * fern, ice), 0.0, 0.97);
 }

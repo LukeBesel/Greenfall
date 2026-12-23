@@ -144,6 +144,7 @@ func _lantern() -> void:
 func _houses() -> void:
 	_put(P.glasshouse(0.0), Vector3(-3.6, 0, 0), 24)
 	_put(P.glasshouse(1.0), Vector3(3.6, 0, 0), -18)
+	_put(P.glasshouse(0.4), Vector3(0.5, 0, -9.5), 0)
 
 
 func _edge() -> void:

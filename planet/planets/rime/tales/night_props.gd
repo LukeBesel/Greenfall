@@ -334,9 +334,11 @@ static func _mat(key: String) -> Material:
 		"ice":  # cut clear ice: lenses, prisms
 			m = _ice({"thick": 0.34, "grain": 3.6, "fracture": 0.9, "gather": 1.0})
 		"block":
-			m = _ice({"thick": 1.1, "grain": 1.5, "fracture": 1.0, "core_r": 0.8, "snow_top": 0.8, "rough": 0.14})
+			m = _ice({"thick": 1.1, "grain": 1.5, "fracture": 1.0, "core_r": 0.8, "melt_span": Vector2(0.0, 2.05), "snow_top": 0.8, "rough": 0.14})
 		"crust":
-			m = _ice({"thick": 0.2, "grain": 5.0, "fracture": 1.0, "frosted": 0.42, "snow_top": 0.75, "rough": 0.24})
+			m = _ice({"thick": 0.2, "grain": 5.0, "fracture": 1.0, "frosted": 0.42, "melt_span": Vector2(0.28, 1.2), "snow_top": 0.75, "rough": 0.24})
+		"roof":  # the same on the glasshouse
+			m = _clean(_mat("crust"), {"melt_span": Vector2(1.4, 3.4)})
 		"fire":  # the lantern's ribbed glass
 			m = _ice({"thick": 0.1, "grain": 9.0, "fracture": 0.3, "core": Vector3(0, 1.0, 0.36), "core_r": 0.16, "deep": Color(0.12, 0.07, 0.03), "body": Color(0.3, 0.2, 0.11), "pale": Color(0.62, 0.5, 0.36)})
 		"glass":
@@ -1142,12 +1144,12 @@ static func _build_gh_snow(b: KitMesh.Builder) -> void:
 	for q: Array in [[1.0, 0.45, 1.7, 0.55, 1.2, 1], [1.0, 1.5, -1.0, 0.7, 1.5, 2], [-1.0, 0.6, -1.6, 0.6, 1.25, 3], [-1.0, 1.55, 1.1, 0.6, 1.6, 4]]:
 		var x: float = float(q[0]) * float(q[1])
 		var y: float = lerpf(GH_RIDGE, GH_EAVE, float(q[1]) / GH_X)
-		b.add("crust", _heap(q[3], 0.14, q[4], q[5], 12, 3), Transform3D(Basis(Vector3.BACK, -float(q[0]) * slope), Vector3(x, y + 0.02, q[2])))
+		b.add("roof", _heap(q[3], 0.14, q[4], q[5], 12, 3), Transform3D(Basis(Vector3.BACK, -float(q[0]) * slope), Vector3(x, y + 0.02, q[2])))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
 	for sx: float in [-1.0, 1.0]:
 		for k: int in 11:
-			b.add("crust", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.14, 0.5), 1), Vector3(rng.randf_range(0.02, 0.045), 0.04, 0.2)]), 5), _at(Vector3(sx * (GH_X + 0.05), GH_EAVE - 0.03, lerpf(-GH_Z, GH_Z, (k + rng.randf_range(0.1, 0.9)) / 11.0))))
+			b.add("roof", KitMesh.lathe(PackedVector3Array([Vector3(0, -rng.randf_range(0.14, 0.5), 1), Vector3(rng.randf_range(0.02, 0.045), 0.04, 0.2)]), 5), _at(Vector3(sx * (GH_X + 0.05), GH_EAVE - 0.03, lerpf(-GH_Z, GH_Z, (k + rng.randf_range(0.1, 0.9)) / 11.0))))
 
 
 static func _build_gh_lamps(b: KitMesh.Builder) -> void:
