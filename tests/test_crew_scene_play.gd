@@ -48,7 +48,7 @@ func before_each() -> void:
 	_stage.set_process(false)
 	_stage._kinds.clear()  # only the scene a test starts
 	_stage._wait.clear()
-	_stage.memory["play"] = {"last": -1, "turned": 0.0, "front": Vector3.ZERO, "at": Vector3.ZERO}
+	_stage.memory["play"] = {"last": -1, "done": {}, "turned": 0.0, "front": Vector3.ZERO, "at": Vector3.ZERO}
 
 
 func after_each() -> void:
@@ -77,6 +77,7 @@ func _unit(u_name: String, x: float, z: float, type_id: String = "scoopie") -> D
 func _start(act: int, kind: GDScript = Play) -> CrewScene:
 	var s: CrewScene = kind.new()
 	s.stage = _stage
+	_stage.memory["play"]["done"].clear()
 	_stage.memory["play"]["last"] = posmod(act - 1, 4)
 	s.who = s.cast(_crew.near_units(), _lumi.global_position)
 	if not s.who.is_empty():
@@ -130,7 +131,7 @@ func test_two_drive_round_each_other_and_stop_face_to_face() -> void:
 func test_no_round_without_room() -> void:
 	_unit("Pip", -2, -4)
 	_unit("Rollo", 2, -5, "haulbug")
-	_crew.swarm.obstacles = [[_crew.surface.up_at(Vector3(0, 1840, -6)), 1.0]]
+	_crew.swarm.obstacles = [[_crew.surface.up_at(Vector3(0, 1840, -5)), 3.0]]
 	assert_ne(_start(Play.ROUND).act, Play.ROUND)
 
 
@@ -233,6 +234,10 @@ func test_not_the_same_act_twice_and_not_every_minute() -> void:
 	b.stage = _stage
 	b.who = b.cast(_crew.near_units(), _lumi.global_position)
 	assert_ne(a.act, b.act)
+	for act: int in 4:
+		_stage.memory["play"]["done"][act] = 0.0
+	_stage.clock = 200.0
+	assert_eq(b.cast(_crew.near_units(), _lumi.global_position).size(), 0, "they have seen it all for now")
 	assert_gt(a.pause_s(), 60.0)
 
 

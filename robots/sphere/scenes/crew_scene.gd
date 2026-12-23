@@ -96,7 +96,7 @@ func open_ground(u: Dictionary, p: Vector3) -> bool:
 		var d: Vector3 = b.dir.slerp(to, k).normalized()
 		if crew.cells != null and crew.grid != null and crew.cells.state[crew.grid.cell_at_from(d, hint)] == 5:
 			return false
-		if b.swarm != null and not b.swarm.obstacles_near(d, b.body_radius + 0.4).is_empty():
+		if b.swarm != null and not b.swarm.obstacles_near(d, b.body_radius + 0.25).is_empty():
 			return false
 	return true
 

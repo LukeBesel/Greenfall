@@ -10,8 +10,11 @@ enum { ROUND, SWEEP, COPY, BEAT }
 
 const NEAR_M: float = 17.0      # seen from here
 const PAUSE_S: float = 80.0     # to PAUSE_S * 1.8
+const SAME_S: float = 300.0     # the same act again only after this
+const CLEAR_M: float = 1.7      # ROUND: free ground outside the ring
 
-const RING_M: float = 1.9       # ROUND: how far each keeps from the middle
+const ROOMS: int = 4            # ROUND: so many pairs are looked at for room to do it
+const RING_M: float = 1.6       # ROUND: how far each keeps from the middle
 const RING_MPS: float = 0.85
 const RING_TURN: float = TAU * 0.8
 const SPOT_M: float = 1.0       # SWEEP: the spot in front of it
@@ -47,7 +50,7 @@ var _nods: int = 0
 ## Did he just turn on the spot or hop: worth copying.
 static func watch(stage: CrewScenes) -> void:
 	var f: Node3D = stage.crew.focus
-	var m: Dictionary = stage.memory.get_or_add("play", {"last": -1, "front": Vector3.ZERO, "at": Vector3.ZERO, "turned": 0.0})
+	var m: Dictionary = stage.memory.get_or_add("play", {"last": -1, "done": {}, "front": Vector3.ZERO, "at": Vector3.ZERO, "turned": 0.0})
 	var front: Vector3 = -f.global_basis.z
 	var still: bool = f.global_position.distance_to(m["at"]) < 1.2
 	m["turned"] = (m["front"] as Vector3).signed_angle_to(front, f.global_basis.y) if still and m["front"] != Vector3.ZERO else 0.0
@@ -56,6 +59,9 @@ static func watch(stage: CrewScenes) -> void:
 
 
 func cast(near: Array[Dictionary], lumi: Vector3) -> Array[Dictionary]:
+	var back: float = float((stage.memory.get("welcome", {}) as Dictionary).get("back", -1.0))
+	if back >= 0.0 and stage.clock - back < 10.0:
+		return []  # he has just come home: they are about to greet him
 	var cam: Camera3D = stage.get_viewport().get_camera_3d()
 	var free: Array[Dictionary] = []
 	for u: Dictionary in near:
@@ -67,14 +73,16 @@ func cast(near: Array[Dictionary], lumi: Vector3) -> Array[Dictionary]:
 			free.append(u)
 	if free.is_empty():
 		return []
-	# Another one than last time, if there is another that suits these robots.
-	var m: Dictionary = stage.memory.get("play", {})
-	var last: int = int(m.get("last", -1))
+	var m: Dictionary = stage.memory["play"]
+	var done: Dictionary = m["done"]  # act -> when it was last seen
 	for k: int in 4:
-		act = (last + 1 + k) % 4
+		act = (int(m["last"]) + 1 + k) % 4
+		if stage.clock - float(done.get(act, -INF)) < SAME_S:
+			continue
 		var cast_: Array[Dictionary] = _cast_act(free, lumi, m)
 		if not cast_.is_empty():
 			m["last"] = act
+			done[act] = stage.clock
 			return cast_
 	return []
 
@@ -88,7 +96,7 @@ func _cast_act(free: Array[Dictionary], lumi: Vector3, m: Dictionary) -> Array[D
 			var tidy: Array[Dictionary] = free.filter(func(u: Dictionary) -> bool: return str(u["type"]) in ["scoopie", "multibot"])
 			return _best(tidy, "calm")
 		COPY:
-			if Settings.reduced_motion or absf(float(m.get("turned", 0.0))) < TURNED:
+			if Settings.reduced_motion or absf(float(m["turned"])) < TURNED:
 				return []
 			return _best(free.filter(func(u: Dictionary) -> bool: return _at(u).distance_to(lumi) < COPY_M), "curious")
 		BEAT:
@@ -115,35 +123,43 @@ static func _best(of: Array[Dictionary], what: String) -> Array[Dictionary]:
 
 
 ## The two that have most of `what` between them and stand close enough together. `drive`: with open
-## ground for both to drive round their middle.
+## ground for both to drive round a middle.
 func _best_pair(free: Array[Dictionary], apart_m: float, what: String, drive: bool) -> Array[Dictionary]:
-	var best: Array[Dictionary] = []
-	var most: float = -1.0
+	var pairs: Array = []
 	var n: int = mini(free.size(), 8)  # a big crew: the first few will do
 	for i: int in n:
 		for k: int in range(i + 1, n):
-			var a: Dictionary = free[i]
-			var b: Dictionary = free[k]
-			var both: float = temper(a, what) + temper(b, what)
-			var d: float = _at(a).distance_to(_at(b))
-			if both <= most or d > apart_m or d < 1.6 or (drive and not _room(a, b, free)):
-				continue
-			most = both
-			best = [a, b]
-	return best
+			var d: float = _at(free[i]).distance_to(_at(free[k]))
+			if d > 1.6 and d < apart_m:
+				pairs.append([temper(free[i], what) + temper(free[k], what), free[i], free[k]])
+	pairs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	for p: Array in pairs.slice(0, ROOMS):
+		if not drive or _find_room(p[1], p[2], free):
+			return [p[1], p[2]]
+	return []
+
+
+## Their middle, or a spot beside it: a yard is full of things.
+func _find_room(a: Dictionary, b: Dictionary, free: Array[Dictionary]) -> bool:
+	var mid: Vector3 = (_at(a) + _at(b)) * 0.5
+	var along: Vector3 = (_at(a) - _at(b)).normalized() * 1.5
+	var side: Vector3 = along.cross((a["bot"] as SphereBot).dir)
+	for off: Vector3 in [Vector3.ZERO, side, -side, along, -along]:
+		_middle = mid + off
+		if _room(a, b, free):
+			return true
+	return false
 
 
 func _room(a: Dictionary, b: Dictionary, free: Array[Dictionary]) -> bool:
-	var mid: Vector3 = (_at(a) + _at(b)) * 0.5
-	var out: Vector3 = (_at(a) - mid).normalized() * RING_M
-	var up: Vector3 = (a["bot"] as SphereBot).dir
-	if stage.crew.focus.global_position.distance_to(mid) < RING_M + 2.2:
+	var out: Vector3 = (_at(a) - _middle).normalized() * RING_M
+	if stage.crew.focus.global_position.distance_to(_middle) < RING_M + CLEAR_M:
 		return false
 	for u: Dictionary in free:
-		if not is_same(u, a) and not is_same(u, b) and _at(u).distance_to(mid) < RING_M + 2.2:
+		if not is_same(u, a) and not is_same(u, b) and _at(u).distance_to(_middle) < RING_M + CLEAR_M:
 			return false
 	for k: int in 6:
-		if not open_ground(a if k < 2 or k > 4 else b, mid + out.rotated(up, k * TAU / 6.0)):
+		if not open_ground(a if k < 2 or k > 4 else b, _middle + out.rotated((a["bot"] as SphereBot).dir, k * TAU / 6.0)):
 			return false
 	return true
 
@@ -160,8 +176,6 @@ func _count() -> int:
 
 func begin() -> void:
 	match act:
-		ROUND:
-			_middle = (body(0).global_position + body(1).global_position) * 0.5
 		SWEEP:
 			var b: SphereBot = body(0)
 			_spot = b.global_position - b.global_basis.z * SPOT_M
