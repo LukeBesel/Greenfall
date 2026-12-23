@@ -10,6 +10,7 @@ extends Node
 ##   --open=system            open the solar-system map
 ##   --planet-start=ochre     start fresh on a campaign planet by ID (CradleMode.boot)
 ##   --planet-restore[=S]     fast-forward: this planet restored S seconds in (default 3)
+##   --look-back[=S]          this planet's look back (story/finish/look_back.gd) S seconds in (default 3)
 ##   --system-done            every planet restored, all relics, Mk VI drive (the ending is next)
 ##   --drive=N                set the interplanetary drive tier (5, 6, 7)
 ##   --cradle-answered        skip "The Cradle Answers" (as if it had played)
@@ -174,6 +175,9 @@ func _dev_hooks() -> void:
 			if k >= 0:
 				(Homeward.state()["pct"] as Dictionary)[_pid()] = 0.999
 				_on_restored(Homeward.store_current(1.0)))
+	if DevHooks.has("look-back"):
+		get_tree().create_timer(DevHooks.get_f("look-back", 3.0), false).timeout.connect(func() -> void:
+			LookBack.play(world, Homeward.current_planet()))
 	if DevHooks.has("cradle-answers"):
 		get_tree().create_timer(DevHooks.get_f("cradle-answers", 3.0), false).timeout.connect(func() -> void:
 			var c := CradleAnswers.new()
