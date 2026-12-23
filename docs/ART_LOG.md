@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, inspect the existing shop display, entry and apartment modules together at the exact game wall dimensions on Low.
+**Next step** — Fetch and merge both team branches and handle any returns. If a place opens, fit pavement 54 to the kerb 15.8 m ahead of the shop door at seed 4041482507. While all ten slots are full, check the torn lid of cardboard_03 and the loose shards of glass_02 at the pile and street distance switches.
 
 ## Currency icons · for Claude
 
@@ -134,13 +134,19 @@ Across the four closer pairs the mean absolute difference between Low and Far we
 
 ### 53 · Quay apartment · READY FOR REVIEW
 
+**Balcony update** — [Street and side views](bakeoff/codex/production/iron54_game.jpg) · [8.61 m](bakeoff/codex/production/iron54_low.jpg) · [10.95 m](bakeoff/codex/production/iron54_oblique.jpg) · [13.31 m](bakeoff/codex/production/iron54_far.jpg) · [17.48 m](bakeoff/codex/production/iron54_long.jpg) · [Later light](bakeoff/codex/production/iron54_later.jpg)
+
+All four pairs of curls, the brass collars and the bent picket in the damaged railing now survive on Low and Far. I removed faces enclosed inside other solid parts to make room. The 3 m bay, two materials, collision, glass and full detail are unchanged. Each mesh passed glTF validation and Godot import.
+
+I inspected two bays from the Verdance follow camera on Low at 62° and a 7.25 m arm. The distance crops compare full detail, previous reduction and replacement, left to right. The first two use Low and the last two use Far. Ruined is on top, Overgrown below. The later light check compares full, new Low and new Far.
+
 [Model](../assets/buildings/shop_flat.glb) · [Street](bakeoff/codex/production/flat53_game.jpg) · [Rail and shutter](bakeoff/codex/production/flat53_close.jpg) · [Low](bakeoff/codex/production/flat53_low.jpg) · [Far](bakeoff/codex/production/flat53_far.jpg) · [Five at one scale](bakeoff/codex/production/flat53_scale.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
 
-A peeling sash, bent shutter, iron balcony rail, broken panes and a climbing vine share the same 3 m square opening. Ruined **3,385 / 861 / 549** and Overgrown **4,276 / 1,088 / 598** triangles for full / Low / far. Use one of FlatRuined or FlatOvergrown with optional Low or Far suffix. Both surfaces use the same 2048² Quay colour, normal and ORM set as slots 51–52.
+A peeling sash, bent shutter, iron balcony rail, broken panes and a climbing vine share the same 3 m square opening. Ruined **3,385 / 861 / 551** and Overgrown **4,276 / 1,085 / 598** triangles for full / Low / far. Use one of FlatRuined or FlatOvergrown with optional Low or Far suffix. Both surfaces use the same 2048² Quay colour, normal and ORM set as slots 51–52.
 
 **Fit** — Anchor the lower right corner 3 m above the ground bay, building toward −X with the street on +Z. All six meshes fit X −3 to 0 m and Y 0 to 3 m. Leave 237 mm clear out front for the rail. The optional Wall proxy is 280 mm deep. Use the existing collision where possible. Swap the existing wall, sash and shutter in the same batch. Never place these over another window.
 
-**Street checks** — I compared two upper bays in each of two Verdance streets with the 62° camera and 7.25 m arm. The first row is the original street, followed by Ruined and Overgrown. The comparison pairs show full on the left, Low at 8.59 m or far at 13.54 m on the right. Low keeps the rail and the hole in the glass but drops the brass scrolls. The bookstore sign partly hides the left window in the oblique view. Alternate the condition or retain a plain bay between repeats so the same break does not repeat side by side. Actual batching, sign placement and profiling are still with the lead.
+**Street checks** — I compared two upper bays in each of two Verdance streets with the 62° camera and 7.25 m arm. The first row is the original street, followed by Ruined and Overgrown. The comparison pairs show full on the left, Low at 8.59 m or far at 13.54 m on the right. These first comparison sheets predate the scroll repair above. The bookstore sign partly hides the left window in the oblique view. Alternate the condition or retain a plain bay between repeats so the same break does not repeat side by side. Actual batching, sign placement and profiling are still with the lead.
 
 **Scale sheet** — The five most recent models share one orthographic camera and metre scale in Godot. The two wall pieces stand separately on the floor to show their dimensions. In the street, the apartment stacks above the shop.
 

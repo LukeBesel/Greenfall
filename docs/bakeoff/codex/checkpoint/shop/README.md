@@ -41,7 +41,7 @@ The original `_1` figures above describe an archived draft. The shipped sets bel
 |---|---:|---:|
 | `shop_window` | 3,297 / 845 / 577 | 4,189 / 1,079 / 593 |
 | `shop_entry` | 3,652 / 932 / 580 | 4,694 / 1,182 / 592 |
-| `shop_flat` | 3,385 / 861 / 549 | 4,276 / 1,088 / 598 |
+| `shop_flat` | 3,385 / 861 / 551 | 4,276 / 1,085 / 598 |
 
 ## Entrance collision update
 
@@ -50,3 +50,7 @@ Use one set for every entrance state and distance. The named hulls are collision
 ## Keeping the shadows across the street
 
 In 51–53 the Far mesh carries contact shading in vertex RGB too. Reuse the Low colour at common points where the position, normal, atlas coordinates and paint agree. For unmatched vertices, sample the reduced geometry over 273 mm with 42 rays, excluding panes and leaf cards as occluders. Keep the foot darkening off the upstairs flat. Leave the glass tint, alpha and atlas untouched. The game files already contain these values.
+
+## Balcony rails in slot 53
+
+The four revised apartment Low and Far files preserve the full rail pattern. Retain the two-sided Quayside material. Thin curved strips, bands and pickets are single sheets. The feet and upper and lower rails carry their depth. Some caps inside masonry, posts and the shutter were omitted only where another convex solid enclosed the whole triangle by at least 1.5 mm. Preserve these openings on export. For smoothing, ignore edges with no matching opposite edge. The high-detail fittings, roughness, glass and the Wall proxy are unchanged.
