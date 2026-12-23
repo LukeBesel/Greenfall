@@ -14,7 +14,6 @@ var near_radius: float = 32.0   # full meshes inside this (metres to the cell ce
 var heavy_radius: float = 16.0  # heavy models (stalled importer LODs) switch closer
 var budget: int = 600           # [orbB] pieces shown/hidden per frame when the ring moves
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
-var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 var piles := TrashPileView.new()
 var solids := JunkSolids.new()  # big loose junk is solid near Lumi
 var _cell_props: Dictionary = {}   # [orbB] cell -> Node3D (its landmark)
@@ -710,7 +709,8 @@ func _want(g: int, band: int) -> int:
 	return 1 if band == 2 or (band == 1 and _g_heavy[g] == 0) else 2
 
 
-func _append(pid: int, where: int) -> void:
+## `at`: where it is drawn, when the caller knows (working it out is most of the work).
+func _append(pid: int, where: int, at: Variant = null) -> void:
 	var g: int = _grp[pid]
 	var b: int = g * 2 + where - 1
 	var mm: MultiMesh = _g_mm[b]
@@ -725,7 +725,7 @@ func _append(pid: int, where: int) -> void:
 	list.append(pid)
 	if _vol0[pid] == 0.0:
 		_vol0[pid] = sfield.piece_vol[pid]
-	_draw_at(b, i, _xf(pid))
+	_draw_at(b, i, _xf(pid) if at == null else at as Transform3D)
 	_draw_count(b, i + 1)
 	_g_pids[b] = list
 	_where[pid] = where
@@ -743,8 +743,7 @@ func _remove(pid: int) -> void:
 		var moved: int = list[last]
 		list[i] = moved
 		_slot[moved] = i
-		_draw_at(b, i, _xf(moved))
-	_draw_at(b, last, _hidden_xf)
+		_draw_at(b, i, _g_mm[b].get_instance_transform(last))  # it stands where it stood
 	list.resize(last)
 	_draw_count(b, last)
 	_g_pids[b] = list
@@ -1055,8 +1054,9 @@ func update_bands(cam: Vector3) -> void:
 			if _where[pid] != 0:
 				var w: int = _want(_grp[pid], now)
 				if w != _where[pid]:
+					var at: Transform3D = _g_mm[_grp[pid] * 2 + _where[pid] - 1].get_instance_transform(_slot[pid])
 					_remove(pid)
-					_append(pid, w)
+					_append(pid, w, at)
 	stats["flips"] = flips
 	_count()
 
