@@ -104,7 +104,6 @@ static func stack(p: Pile, on: PackedByteArray) -> PackedFloat32Array:
 	var rest := PackedFloat32Array()
 	rest.resize(p.pids.size())
 	_clear(p)
-	p.spread_at = 0  # a heap still spreading by its drawn shapes (HeapSettle) lost their map: from the first piece again
 	for i: int in p.pids.size():
 		if on[i] == 1:
 			rest[i] = maxf(0.0, _drop(p, i) - SINK_M)
