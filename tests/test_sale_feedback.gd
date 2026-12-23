@@ -439,7 +439,7 @@ func test_direct_sales_do_not_award_player_xp_or_spend_the_intro_offscreen() -> 
 	crew.cash(load_value, 4, bot)
 	assert_eq(_hud._receipt.text, "Haulers  +10 salt")
 	assert_true(Once.done(CoinFlight.FIRST_HAUL))
-	assert_eq(_hud._coins.size(), CoinFlight.coin_count(10.0))
+	assert_eq(_hud._coins.size(), CoinFlight.FEW_CUBES)
 	assert_almost_eq(_hud.cluster.in_flight, 10.0, 0.001)
 	crew.cash(load_value, 4, bot)
 	assert_almost_eq(_hud.cluster.in_flight, 10.0, 0.001, "the next load pays silently")

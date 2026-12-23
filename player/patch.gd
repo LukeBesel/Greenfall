@@ -1562,13 +1562,19 @@ func _handle_interact() -> void:
 		place_top_cube()
 
 
-## Only Lumi's own scrap shows a gear over the chest. Ordinary workers earn cubes.
+## Only Lumi's own scrap sends a gear to the counter. Ordinary workers earn cubes.
 func _salvage_materials(type_id: String, vol: float) -> void:
 	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	world.salvage_materials(type_id, vol)
 	var earned := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
 	if earned > 0.0:
-		FeelFx.parts_paid(self, earned)
+		_show_found_parts(earned)
+
+
+## The gear leaves from just over the hopper the junk went into.
+func _show_found_parts(paid: float) -> void:
+	if model and is_inside_tree():
+		CoinFlight.fly_parts(to_global(model.chest_point) + up() * 0.45, paid)
 
 
 ## Electronics (and rarely metal) junk sometimes yields a usable robot part.
@@ -1599,34 +1605,14 @@ func _maybe_salvage_part(type_id: String) -> void:
 func _pay_scoop_part(t: int, r: int) -> void:
 	GameState.inc_stat("parts_found")  # Count one find, regardless of its Parts value.
 	var paid := RobotParts.salvage(t, r)
-	FeelFx.parts_paid(self, paid)
+	_show_found_parts(paid)
 	var rd: Dictionary = Economy.rarity(r)
 	var gain := RobotParts.gain_text(r)
-	# The wallet merges simultaneous gains. Show the rare scoop's own value above the gear.
+	# The wallet merges simultaneous gains. Show the rare scoop's own value above him.
 	if paid > 0.0 and rd.get("id") == "legendary" and Currencies.planet_id() == Currencies.VERDANCE and is_inside_tree():
 		Vfx.float_text(global_position + up() * 1.8, gain, UITheme.rarity_color(r), 0.55, 0.0 if Settings.reduced_motion else 0.8)
 	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + gain, "reward")  # [v4calm] cut  [i18n2] [ui2]
 	Audio.play("ding", 1.3, -10.0)
-
-
-func _on_part_found(idx: int) -> void:
-	var f: HexField = world.field
-	var t: int = f.part_type[idx]
-	var r: int = f.part_rarity[idx]
-	GameState.inc_stat("parts_found")
-	var paid := RobotParts.salvage(t, r)
-	var rar: Dictionary = Economy.rarity(r)
-	var pt: Dictionary = Economy.part_type(t)
-	var col: Color = UITheme.rarity_color(r)
-	var pos: Vector3 = f.part_pos[idx]
-	FeelFx.parts_paid(self, paid, AssetLib.model_mesh(str(pt.get("model", "metal_toolbox"))), pos)
-	var pu: Vector3 = up()
-	Vfx.burst("sparkle", pos + pu * 0.6, col, 0.7)
-	Audio.play("ding", 1.0 if r < 3 else 0.8, -6.0)
-	if r >= 3:
-		Audio.play("fanfare", 1.0, -8.0)
-	Vfx.float_text(pos + pu * 1.4, L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "Part")))), col, 0.55, 0.8)  # [i18n2]
-	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [qafix] QA #20: name the Parts it paid
 
 
 func _pickup_score(c: JunkCube) -> float:
