@@ -246,9 +246,11 @@ func test_a_house_in_one_body_with_a_post_beside_the_spot_still_counts() -> void
 func test_under_a_wide_roof_it_does_not_come_through_it() -> void:
 	_block(Vector3(0, 5, 0), Vector3(60, 0.4, 60))
 	await wait_physics_frames(2)
-	assert_true(_call._send(_fr.origin, _fr.basis.z))
-	assert_eq(_fly(), 0)
-	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05)
+	for planet: String in ["verdance", "tidewell"]:
+		PlanetCfg.use_planet(planet)
+		assert_true(_call._send(_fr.origin, _fr.basis.z))
+		assert_eq(_fly(), 0)
+		assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, planet)
 
 
 ## The same rise everywhere round one spot: 37 degrees, across both of TargetReach's axes and under its
@@ -448,3 +450,15 @@ func test_on_a_low_roof_over_his_head_is_no_place() -> void:
 	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
 	assert_almost_eq(at.y, 0.0, 0.1, "on the ground beside it")
 	assert_between(Vector2(at.x, at.z).length(), 1.5, 5.0)
+
+
+## With a roof over it the inside of a drift looked like a room.
+func test_inside_a_drift_under_a_roof_is_no_place() -> void:
+	PlanetCfg.use_planet("rime")
+	_lay_drift()
+	_block(Vector3(0, 6, 0), Vector3(30, 0.4, 30))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))  # asked for 2.6 m under the snow
+	assert_almost_eq(_over_drift(_call.landing().origin), 0.0, 0.15, "on the snow")
+	assert_true(_call._send(_fr * Vector3(0, 2.6, 0), _fr.basis.z))
+	assert_almost_eq(_call.landing().origin.distance_to(_fr * Vector3(0, 2.6, 0)), 0.0, 0.2, "on top of it, under the roof, is one")

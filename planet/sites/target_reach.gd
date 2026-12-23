@@ -139,10 +139,23 @@ func _own_h(d: Vector3, from_m: float) -> float:
 	return 0.0 if hit.is_empty() else ((hit["position"] as Vector3) - g).dot(d)
 
 
-## why() on such ground: under a roof or a drift, on a slope he can't walk, or on top of a crate.
+## Whether what lies over a surface h up at d is a roof he can stand under. From below a roof shows its
+## front and a drift only its back; and nothing may lie between (a drift under a roof).
+func _roofed(d: Vector3, h: float) -> bool:
+	var g: Vector3 = terrain.ground(d)
+	var ray := PhysicsRayQueryParameters3D.create(g + d * (h + 0.3), g + d * SKY_M, PhysLayers.WORLD)
+	ray.hit_back_faces = false
+	var hit: Dictionary = space.intersect_ray(ray)
+	if hit.is_empty():
+		return false
+	var roof: float = ((hit["position"] as Vector3) - g).dot(d)
+	return roof > h + 1.9 and _own_h(d, roof - 0.05) <= h + 0.1
+
+
+## why() on such ground: inside a drift or a block, on a slope he can't walk, or on top of a crate.
 func _why_own(d: Vector3) -> String:
 	var h: float = _own_h(d, _own_top)
-	if _own_h(d, SKY_M) > h + 0.1:
+	if _own_h(d, SKY_M) > h + 0.1 and not _roofed(d, h):
 		return "solid"
 	var f: Basis = SphereGrid.frame(d)
 	for o: Vector3 in [f.x, f.z]:
