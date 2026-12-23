@@ -6,6 +6,8 @@ extends BaseLook
 ## hoarding. Grey concrete and a white crane among the brick: the quarter still being built.
 ## Broken: weathered and rusty, nothing on the hook. Repaired: scaffolding fresh, a load on the
 ## hook. Restored: the frames are glazed and topped out, the scaffolding is gone, lamps warm.
+## [V06] Woken in play, site B's frame gets its first finished section (crane_court_section.gd): a
+## hanging curtain-wall unit is jacked home and a storey of glass lights up bay by bay.
 
 const WORKS_LOT: int = 7  # a block type no town pass dresses (see gantry_works.gd)
 const FLOOR_H: float = 3.4
@@ -27,6 +29,9 @@ var _building: Array[Node3D] = []   # scaffolding, rebar, formwork: gone when re
 var _restored_only: Array[Node3D] = []
 var _hook_load: Array[Node3D] = []  # repaired / restored only
 var _lights: Array[OmniLight3D] = []
+## [V06] The installed section on site B's frame: plays once on a live wake.
+var section: CraneCourtSection
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -119,6 +124,7 @@ func build(c: BaseCharacter) -> void:
 		var fb_z: float = signf(to_b.y) if absf(to_b.y) > 0.1 else 1.0
 		var fb := bc + Vector2(0, -fb_z * 3.6)
 		_frame(c, fb, Vector2(11.4, 9.2), 4, fb_z, 2)
+		_make_section(c, fb, Vector2(11.4, 9.2), fb_z)
 		await BuildBudget.check("site:character")
 		# B's crane: the lower mast (B may be on the rocket's side), beside the frame's back half.
 		_mast_h = MAST_NORTH if bc.y < 0.0 else MAST_SOUTH
@@ -239,6 +245,24 @@ func _frame(c: BaseCharacter, p: Vector2, size: Vector2, floors: int, face_z: fl
 	_restored_only.append(mg)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(size.x + 0.8, top + 1.0, size.y + 0.8))
 	c.solid(Vector3(p.x, 0, p.y + face_z * (hz + 1.0)), Vector3(size.x + 0.6, top + 1.0, 1.6))
+
+
+## [V06] The installed section: the frame's two right-hand bays (seen from the street), floor 1
+## (above the container, in the play camera's view), on the scaffolded face's curtain-wall line
+## (where the restored skin stands, so the skin takes over seamlessly at level 4).
+func _make_section(c: BaseCharacter, p: Vector2, size: Vector2, face_z: float) -> void:
+	var hz: float = size.y * 0.5
+	var col: float = size.x / 3.0  # four columns, three bays
+	var yaw: float = 0.0 if face_z > 0.0 else PI
+	section = CraneCourtSection.new()
+	section.name = "InstalledSection"
+	section.bay_w = col
+	section.y0 = FLOOR_H
+	# local +x along the face to the viewer's right; the bay between the last two columns
+	section.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, 0, p.y)) * Transform3D(Basis(), Vector3(size.x * 0.5 - col, 0, hz + 0.25))
+	c.add_child(section)
+	section.setup(PAL, c.hub_index * 19 + 70)
+	section.show_broken()
 
 
 # --- Tower crane ---------------------------------------------------------------------------------
@@ -457,3 +481,17 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	for l: OmniLight3D in _lights:
 		if is_instance_valid(l):
 			l.visible = state == "restored"
+	# [V06] The section: played once on a live broken -> powered change; a load, a base streamed back
+	# in or a repeated update shows it settled at once. Restored: the full skin replaces it.
+	if is_instance_valid(section):
+		var on: bool = state != "broken"
+		var live: bool = _last_state == "broken" and on and section.is_inside_tree()
+		section.set_look(state, PAL)
+		if not on:
+			section.show_broken()
+		elif live:
+			section.play()
+		elif not section.playing:
+			section.show_settled()
+		section.visible = state != "restored"
+	_last_state = state
