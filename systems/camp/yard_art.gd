@@ -364,6 +364,7 @@ class Kit:
 			if low and float(l[2]) < YardArt.LOW_KEEP_E:
 				continue
 			YardArt._omni(m, l[0], l[1], float(l[2]), l[3])
+		MachineArt.dress(self, m)  # the picture signs' rings, posts and stalks (assets/yard/signs.glb)
 
 
 # --- Night light ------------------------------------------------------------------------------------

@@ -24,6 +24,21 @@ static func planet() -> String:
 	return PlanetCfg.current_or("verdance")
 
 
+## Keepsakes and CDs found on this planet, for a step or goal of its own that counts them ("Find
+## Sam's lunch tin", "Find a CD on Ochre"). The stats count the whole collection, which travels with
+## Lumi (LockerItems), so those steps were met on landing. -1: read the stat (Verdance, other keys).
+static func finds_here(key: String) -> int:
+	var p := planet()
+	if p == "verdance" or not PlanetCfg.has(p):
+		return -1
+	match key:
+		"treasures_found":
+			return Treasures.found_on(p)
+		"cds_found":
+			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
+	return -1
+
+
 ## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,
 ## funded actions, pay shown on the card). On for every planet unless its planet.json says
 ## "features": {"guidance": false}. What only belongs to Verdance's own story asks for its id.

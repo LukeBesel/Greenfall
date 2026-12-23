@@ -98,6 +98,11 @@ static func open_overlay(w: Node) -> CanvasLayer:
 		tree.paused = was_paused
 		HoloFrame.show_hud(hidden)
 		EventBus.ui_modal_changed.emit(false)
+		# The pointer goes back to the camera, as after every other screen: it stayed on the
+		# picture until a click (for good on a controller).
+		var so: Variant = w.get("orbit") if is_instance_valid(w) else null
+		if so is SliceOrbit and not tree.paused and not (so as SliceOrbit).any_screen_open():
+			(so as SliceOrbit).on_modal_closed()
 		cl.set_meta("closing", true)
 		HoloFrame.fold(frame, func() -> void:
 			if is_instance_valid(cl):

@@ -89,6 +89,23 @@ func first_here() -> bool:
 	return not HubPlan.woken(site) and not bay_orders().has(str(site))
 
 
+## The goal card asks for this planet's own robot (a Frost Plow, three Sand Sifters) and there are
+## not enough of them yet. A crew that happens to be full of older robots must not stop that hire:
+## the card would stand still until the base was upgraded, and it does not say so.
+func card_wants(type_id: String) -> bool:
+	if PlanetRobots.planet_of(type_id) == "" or world == null:
+		return false
+	var ob: Object = world.get("objectives")
+	var step: Dictionary = ob.current() if ob and ob.has_method("current") else {}
+	return str(step.get("type", "")) == "robot" and str(step.get("key", "")) == type_id \
+		and count(type_id) < int(step.get("target", 1))
+
+
+func join_crew(type_id: String) -> String:
+	var job := super.join_crew(type_id)
+	return crew_of_type(type_id) if job == "" and card_wants(type_id) else job
+
+
 func build_block_reason(type_id: String) -> String:
 	# The one Parts Finder is not a crew robot and stays exempt. So is a far base's first robot.
 	var cap := planet_cap()
@@ -157,6 +174,8 @@ func release_role(bay: BotBay, rid: String) -> String:
 	var paid: Variant = order.get("paid")
 	if not paid is Dictionary or (float(paid.get("parts", 0)) <= 0 and float(paid.get("cubes", 0)) <= 0):
 		return ""
+	if card_wants(rid):
+		return crew_of_type(rid)
 	for role: String in counts:
 		if counts[role] > limit:
 			return ""
@@ -381,9 +400,12 @@ func apply_preset(clean_pct: float, plant_pct: float) -> void:
 func upgrade_tier(type_id: String) -> bool:
 	if not super(type_id):
 		return false
-	var t: int = tier_of(type_id)
+	var kind: int = tier_of(type_id)
 	for u: Dictionary in crew.robots():
 		if u["type"] == type_id:
+			# A robot can be above its kind: an old save's Seedling or Drip became a Scoopie of its
+			# own level (SaveManager.drop_planting). A bought level never takes one away.
+			var t: int = maxi(int(u["tier"]), kind)
 			u["tier"] = t
 			# The tier affects every base immediately, including robots that
 			# move as records and ones midway through a slow on-screen sweep.

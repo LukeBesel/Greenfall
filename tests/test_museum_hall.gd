@@ -290,3 +290,15 @@ func test_every_museum_has_a_place_at_its_base() -> void:
 		for r: Array in (Museum.cfg()["planets"][id] as Dictionary).get("rows", []):
 			for x: String in r:
 				assert_true(Museum.shown(id).any(func(e: Dictionary) -> bool: return str(e["id"]) == x), "%s: %s is one of its exhibits" % [id, x])
+
+
+## Anvil's bases take their heading from the map's seed. The home base must not: its machines, pad and
+## Museum are placed for one heading, and a new map once turned the Foundry into the hall.
+func test_anvils_home_base_faces_the_same_way_on_every_map() -> void:
+	for seed_v: int in [4471, 88019, 7]:
+		var home: Node3D = autofree(Node3D.new())
+		AnvilSites._vary(home, "foundry_yard", {"seed": seed_v, "hub_index": 0})
+		assert_eq(home.rotation.y, AnvilSites.HOME_YAW, "seed %d" % seed_v)
+	var other: Node3D = autofree(Node3D.new())
+	AnvilSites._vary(other, "foundry_yard", {"seed": 88019, "hub_index": 3})
+	assert_ne(other.rotation.y, AnvilSites.HOME_YAW, "the other bases keep their own")

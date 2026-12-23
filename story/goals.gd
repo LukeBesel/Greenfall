@@ -182,7 +182,8 @@ func value_of(i: int) -> float:
 			# recording a sale the player never made.
 			if g.get("id", "") == "dump_1" and not Pace.dump_allowed():
 				return target_of(i)
-			var v: Variant = GameState.stats.get(key, 0.0)
+			var here := PlanetSteps.finds_here(key)
+			var v: Variant = here if here >= 0 else GameState.stats.get(key, 0.0)
 			return float(v) if (v is float or v is int) else 0.0
 		"earned":
 			return BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
