@@ -125,7 +125,8 @@ func build(p_world: Node3D) -> void:
 	if migrate:
 		hub_states = report.get("hubs", {})
 		GameState.orbit = {"migrated": "flat_v%d" % GameState.SAVE_VERSION, "hubs": hub_states}
-		print("[orbit] migrated a flat save: %s" % JSON.stringify(report))
+		var crew_n: int = ((report.get("crew", {}) as Dictionary).get("robots", []) as Array).size()
+		print("[orbit] migrated a flat save: %s, %d robots" % [JSON.stringify({"ok": report.get("ok"), "changed6": report.get("changed6"), "cells": report.get("cells"), "cleaned": report.get("cleaned"), "hubs": hub_states}), crew_n])
 	if od.has("field"):
 		globe.field.apply_dict(od["field"])
 	w.set("planet", globe.planet)
@@ -288,6 +289,7 @@ func build(p_world: Node3D) -> void:
 		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
+		crews.restore_crew(self, {"robots": report.get("crew", {})})  # [oldsaves]
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
 	tq = Time.get_ticks_msec()
 	if BuildBudget.active():

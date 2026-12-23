@@ -4515,6 +4515,8 @@ func from_dict(d: Dictionary) -> void:
 		var rtype: String = stype if Economy.robots.has(stype) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
 		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)),
 			str(r.get("name", "")), SphereRobotKinds.saved_role(r))
+		if not bool(r.get("placed", true)):  # [oldsaves] from a flat district (OrbitMigrate.crew)
+			dir = _free_spot(dir)
 		var hv: Array = r.get("heading", [0, 0, 0])
 		if rtype != stype:
 			u["later_type"] = stype
