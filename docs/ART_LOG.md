@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, compare the washer drum, fridge liner and open panels in the 320 and 80 triangle meshes at the Verdance crossing.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the dumpster skids, lid and fork sockets against its 318-triangle mesh in the crossing tests.
 
 ## Currency icons · for Claude
 
@@ -296,6 +296,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | APPROVED |
 
 ## Large junk
+
+**31 · Fridge at the cell edge** — [Verdance](bakeoff/codex/production/fridge53_game.jpg) · [Liner and handles](bakeoff/codex/production/fridge53_detail.jpg) · [Pile and street](bakeoff/codex/production/fridge53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The distant mesh in [fridge.res](../assets/junk/fridge/fridge.res) uses 80 triangles, up from 76. The two missing shelves now have a wire rack and a stained plastic tray. Both reach the same heights as the shelves in the 316-triangle version. Tapered door handles keep the chrome faces, and the compressor and condenser use their existing rear charts. The small door baskets, loose seal and drawer still drop out at distance. The GLB, maps, collider, bounds and ten higher levels stay unchanged.
+
+I inspected the four upright and tipped looks in Verdance on Low at 62° with a 7.25 m camera arm. The comparisons put 316 triangles at left and 80 at right. The game selector changed levels at the expected cell distances in all 128 checks. Across 384 placements on roads and terrain, at three scales and all four presets, the support height stayed fixed through each switch.
 
 **28 · Estate car at the cell edge** — [Verdance](bakeoff/codex/production/car53_game.jpg) · [Hood and glass](bakeoff/codex/production/car53_glass.jpg) · [Loose pieces](bakeoff/codex/production/car53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
 

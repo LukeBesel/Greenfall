@@ -7,3 +7,5 @@ Open each compressed NumPy archive with pickling off. The arrays are right-hande
 - [cart_80.npz](cart_80.npz) · Trolley, slot 29. Check the four casters, diagonal braces, upper corners and the middle rail from both sides.
 
 - [car_80.npz](car_80.npz) · Estate car, slot 28. Check the open cabin, motor, glass notch and rear wheel hubs with the body upright and tipped.
+
+- [fridge_80.npz](fridge_80.npz) · Fridge at the cell edge, slot 31. Both shelf heights, forked door pulls and the back of the condenser stay aligned in the four looks.
