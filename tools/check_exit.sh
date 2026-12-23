@@ -136,6 +136,12 @@ job_walk_opening() {
 	run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit_open_$$
 }
 
+job_walk_controller() {
+	# The whole game from the title with a controller only (tools/walk_controller.gd): any key or mouse
+	# event fails it, and so does a screen it could not get to.
+	CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_controller_$$
+}
+
 job_bale_spots() {
 	# A nearby bale remains reachable beside the bench and the Bay.
 	run bale_spots -- --fresh --orbit --no-intro --hop-skip --bale-spots=3 --save-dir=check_exit_bales_$$
@@ -450,7 +456,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="shore walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
+FIRST="shore walk_controller walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }
