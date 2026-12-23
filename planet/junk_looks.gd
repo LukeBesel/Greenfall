@@ -269,22 +269,34 @@ static func kit_mesh(name: String, lod: int) -> Mesh:
 	return _kit.get("%s_lod%d" % [name, lod])
 
 
+## All that fetch() opens.
+static func files() -> PackedStringArray:
+	var out := PackedStringArray()
+	if not enabled():
+		return out
+	for kit: String in KITS:
+		out.append(KIT_DIR + kit + ".glb")
+		for t: String in ["albedo", "orm", "normal"]:
+			out.append("%s%s_%s.png" % [KIT_DIR, kit, t])
+	for t: String in ["color", "orm", "normal"]:
+		out.append("%slitter_%s.png" % [LITTER_DIR, t])
+	for piece: String in LARGE:
+		for t: String in ["color", "orm", "normal"]:
+			out.append("%s_%s.png" % [LARGE_DIR + piece + "/" + piece, t])
+	for piece: String in LITTER + LARGE:
+		out.append(litter_path(piece))
+	return out
+
+
 ## Behind the loading screen: the kit and its maps on a loader thread.
 static func fetch() -> void:
 	if not enabled():
 		return
 	var keep: Array = []
-	for kit: String in KITS:
-		keep.append(await BuildBudget.fetch(KIT_DIR + kit + ".glb"))
-		for t: String in ["albedo", "orm", "normal"]:
-			keep.append(await BuildBudget.fetch("%s%s_%s.png" % [KIT_DIR, kit, t]))
-	for t: String in ["color", "orm", "normal"]:
-		keep.append(await BuildBudget.fetch("%slitter_%s.png" % [LITTER_DIR, t]))
-	for piece: String in LARGE:
-		for t: String in ["color", "orm", "normal"]:
-			keep.append(await BuildBudget.fetch("%s_%s.png" % [LARGE_DIR + piece + "/" + piece, t]))
+	BuildBudget.ahead(files())
+	for path: String in files():
+		keep.append(await BuildBudget.fetch(path))
 	for piece: String in LITTER + LARGE:
-		keep.append(await BuildBudget.fetch(litter_path(piece)))
 		_litter_full(piece)
 	kit_mesh("", 0)
 	for kit: String in KITS:

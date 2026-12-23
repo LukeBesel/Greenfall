@@ -57,9 +57,12 @@ func _ready() -> void:
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
 	await ShaderPreheat.title()
-	process_mode = Node.PROCESS_MODE_INHERIT
-	_build_stage()
+	await TitleModels.fetch()
+	await _build_stage()
+	await BuildBudget.pause("title stage")
 	_build_ui()
+	await TitleModels.show_in_turn(self)
+	process_mode = Node.PROCESS_MODE_INHERIT
 	building = false
 	_offer_quality()
 
@@ -186,7 +189,9 @@ func _build_stage() -> void:
 		mi.rotation_degrees = spec[2]
 		add_child(mi)
 
+	await BuildBudget.pause("title props")
 	_scatter_junk()
+	await BuildBudget.pause("title litter")
 	if DevHooks.has("title-skyline"):  # [v7look] the plain box skyline read as big untextured blocks in the haze;
 		_build_skyline()                 # the horizon is the low sun's haze now
 
@@ -200,16 +205,18 @@ func _build_stage() -> void:
 		_model.set_variant(skin)
 	_model.set_happy(0.7)  # [v10ui] the round eyes Lumi has in play (0.9 rested between two shapes: doubled eyes)
 
+	await BuildBudget.pause("title Lumi")
 	_cam = Camera3D.new()
 	_cam.fov = 42.0
 	_cam.h_offset = -0.75  # shifts the robot to the right third, away from the menu
 	add_child(_cam)
+	TitleModels.hide_all(self)  # nothing is drawn without a camera, and then everything at once
 	_cam.current = true
 	_place_camera()
 	# [pod2] The slow title cinematic: high over the district, the crash site, down to Lumi cleaning.
 	_cine = TitleCinematic.new()
 	add_child(_cine)
-	_cine.setup(self, _cam, _pivot, _model)
+	await _cine.setup(self, _cam, _pivot, _model)
 
 
 ## A carpet of litter and a few heaped piles: the world Aurora has come to clean.
