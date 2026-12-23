@@ -349,8 +349,9 @@ func _hold_on_screen(l: Label3D, pos: Vector3, size: float) -> bool:
 	if not steady:
 		return false
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	l.scale = Vector3.ONE * LINE_EM * 2.0 * tan(deg_to_rad(cam.fov) * 0.5) / (l.font_size * l.pixel_size)
-	var half: float = minf(wide, LINE_WRAP_PX) * 0.5 * LINE_EM * view.y / l.font_size + 24.0
+	var em: float = LINE_EM * Settings.text_factor()  # [a11y] Text size
+	l.scale = Vector3.ONE * em * 2.0 * tan(deg_to_rad(cam.fov) * 0.5) / (l.font_size * l.pixel_size)
+	var half: float = minf(wide, LINE_WRAP_PX) * 0.5 * em * view.y / l.font_size + 24.0
 	var at: Vector2 = cam.unproject_position(pos)
 	at.x = clampf(at.x, minf(half, view.x * 0.5), maxf(view.x - half, view.x * 0.5))
 	# The gold marker often floats just there: the words go under it.

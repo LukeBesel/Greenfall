@@ -22,6 +22,7 @@ const FADE_AFTER_S: float = 6.0
 # The row's own minimum height is unreliable before its first layout.
 const TASK_H_WITH_LOCATION := 124.0
 const CONTEXT_HOLD_S: float = 3.0
+const NOTIFY_LIFT: int = 250
 ## Over the safe margin: the prompt above the dock (168 px from the bottom), and key hints without room beside it.
 const PROMPT_OVER_DOCK: float = 144.0
 const HINTS_OVER_DOCK: float = 150.0

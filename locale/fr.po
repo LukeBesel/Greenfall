@@ -5752,7 +5752,7 @@ msgstr "Clic milieu pour marcher, clic droit pour utiliser, molette haut pour sa
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
-msgstr "Si vous êtes bloqué"
+msgstr "En cas de blocage"
 
 #: ui/access_rows.gd:65
 msgid "Guide"
