@@ -1710,7 +1710,17 @@ func _release_ready() -> void:
 		hire(world.fleet, BotBay.of(world), str(order["type"]))
 
 
+## The last planet's Museum: once it costs ten minutes' income or less, a person who wants it buys nothing else.
+func _saving_for_museum() -> bool:
+	if not DevHooks.has("whole-game") or Homeward.current_planet() != Homeward.planets().size() - 1 or not Museum.unlocked() or Museum.built():
+		return false
+	var short: float = float(Museum.cost().get("cubes", 0.0)) - GameState.get_currency("cubes").to_float()
+	return short <= GameState.income_rate() * 600.0
+
+
 func _shop(want: Dictionary) -> void:
+	if _saving_for_museum():
+		return
 	var fleet: Fleet = world.fleet
 	# 0) [onboard] The Signal Tower: the first tier right away (WREN), later tiers with the base level.
 	var tower: SignalTower = world.get_node_or_null("SignalTower") as SignalTower
