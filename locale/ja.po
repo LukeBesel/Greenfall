@@ -446,7 +446,7 @@ msgstr "Space / Esc  スキップ"
 #: automation/rocket.gd:883 planet/sites/hub_hop.gd:134 story/story_pause.gd:41
 #: story/vision_player.gd:112
 msgid "Skip"
-msgstr ""
+msgstr "スキップ"
 
 #: automation/rocket_tiers.gd:60 ui/robot_card.gd:260
 msgid "Top tier"
@@ -900,7 +900,7 @@ msgstr "%s   港の無線に応答する"
 
 #: planet/planets/tidewell/island_jobs.gd:484
 msgid "The pages, in order"
-msgstr ""
+msgstr "順番どおりのページ"
 
 #: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   step off"
@@ -2199,7 +2199,7 @@ msgstr "クリックで仕事を変える。"
 msgid "%s to change its job."
 msgstr "%s：仕事を変える。"
 
-#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:64
+#: robots/sphere/command_overlay.gd:792
 msgid "Help"
 msgstr "救助"
 
@@ -3384,11 +3384,11 @@ msgstr "目標達成  ·  %s"
 
 #: story/objectives.gd:2206
 msgid "Follow the amber marker."
-msgstr ""
+msgstr "オレンジ色のマーカーをたどろう。"
 
 #: story/objectives.gd:2213
 msgid "Press %s and choose Show me the way."
-msgstr ""
+msgstr "%sを押して「道を教えて」を選ぼう。"
 
 #: story/objectives.gd:2784 story/objectives.gd:4289 story/objectives.gd:4333
 msgid "Too heavy. Buy Lift Strength at the workbench."
@@ -5606,7 +5606,7 @@ msgstr "ブリキのロケット"
 
 #: ui/access_rows.gd:32
 msgid "Voices"
-msgstr ""
+msgstr "声"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:13 ui/bench_bots.gd:455
 #: ui/bench_bots.gd:729 ui/codex_screen.gd:1089 ui/juno_hub.gd:18
@@ -5616,51 +5616,51 @@ msgstr "ロボット"
 
 #: ui/access_rows.gd:34
 msgid "CD songs"
-msgstr ""
+msgstr "CDの曲"
 
 #: ui/access_rows.gd:35
 msgid "Listening"
-msgstr ""
+msgstr "聞こえ方"
 
 #: ui/access_rows.gd:36
 msgid "Mono sound"
-msgstr ""
+msgstr "モノラル音声"
 
 #: ui/access_rows.gd:38
 msgid "The same sound in both ears."
-msgstr ""
+msgstr "左右の耳に同じ音が聞こえます。"
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
-msgstr ""
+msgstr "バックグラウンドで消音"
 
 #: ui/access_rows.gd:39
 msgid "Silent while another window is in front."
-msgstr ""
+msgstr "ほかのウィンドウが前にある間は音が出ません。"
 
 #: ui/access_rows.gd:43
 msgid "Swap sticks"
-msgstr ""
+msgstr "スティックを入れ替え"
 
 #: ui/access_rows.gd:45
 msgid "Walk with the right stick, look with the left."
-msgstr ""
+msgstr "右スティックで歩き、左スティックで見まわします。"
 
 #: ui/access_rows.gd:46
 msgid "Invert look X"
-msgstr ""
+msgstr "視点の左右を反転"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
-msgstr ""
+msgstr "上下の視点速度"
 
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
-msgstr ""
+msgstr "視点スティックの遊び"
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
-msgstr ""
+msgstr "カメラがLumiに合わせて回る"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
@@ -5672,28 +5672,28 @@ msgstr "オフ"
 
 #: ui/access_rows.gd:49
 msgid "Gently"
-msgstr ""
+msgstr "ゆるやか"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/access_rows.gd:67 ui/access_rows.gd:77
 msgid "Normal"
-msgstr ""
+msgstr "標準"
 
 #: ui/access_rows.gd:50
 msgid "Off: the view only turns when you turn it."
-msgstr ""
+msgstr "オフ：自分で動かしたときだけ視点が回ります。"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
-msgstr ""
+msgstr "加速でカメラが下がる"
 
 #: ui/access_rows.gd:51
 msgid "A little"
-msgstr ""
+msgstr "少し"
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
-msgstr ""
+msgstr "長押しか軽く押すか"
 
 #: ui/access_rows.gd:56
 msgid "Scoop button"
@@ -5709,99 +5709,103 @@ msgstr "切り替え"
 
 #: ui/access_rows.gd:57
 msgid "Boost button"
-msgstr ""
+msgstr "加速ボタン"
 
 #: ui/access_rows.gd:58
 msgid "Full jump with a tap"
-msgstr ""
+msgstr "軽く押して最大ジャンプ"
 
 #: ui/access_rows.gd:58
 msgid "No need to hold the button for the highest jump."
-msgstr ""
+msgstr "ボタンを長押ししなくても、いちばん高く跳べます。"
 
 #: ui/access_rows.gd:59
 msgid "Play with the mouse only"
-msgstr ""
+msgstr "マウスだけで遊ぶ"
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr ""
+msgstr "中クリックで歩く、右クリックで使う、ホイール上でジャンプ、ホイール下でほかの操作のバーを開きます。"
+
+#: ui/access_rows.gd:64
+msgid "When you are stuck"
+msgstr "困ったとき"
 
 #: ui/access_rows.gd:65
 msgid "Guide"
-msgstr ""
+msgstr "ガイド"
 
 #: ui/access_rows.gd:65
 msgid "Strong"
-msgstr ""
+msgstr "強め"
 
 #: ui/access_rows.gd:66
 msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr ""
+msgstr "「強め」は次の目標への道をいつも表示し、迷ったときに早めに声をかけます。"
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
-msgstr ""
+msgstr "パズル"
 
 #: ui/access_rows.gd:67
 msgid "Easier"
-msgstr ""
+msgstr "やさしい"
 
 #: ui/access_rows.gd:67
 msgid "Easier, can be skipped"
-msgstr ""
+msgstr "やさしい、スキップ可"
 
 #: ui/access_rows.gd:68
 msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr ""
+msgstr "スキップはJunoのタブにあります。報酬はすべてもらえます。"
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
-msgstr ""
+msgstr "HUDの大きさ"
 
 #: ui/access_rows.gd:73
 msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr ""
+msgstr "プレイ中のカウンター、目標、操作表示、矢印。メニューは変わりません。"
 
 #: ui/access_rows.gd:77
 msgid "Subtitles stay"
-msgstr ""
+msgstr "字幕の表示時間"
 
 #: ui/access_rows.gd:77
 msgid "Longer"
-msgstr ""
+msgstr "長め"
 
 #: ui/access_rows.gd:77
 msgid "Twice as long"
-msgstr ""
+msgstr "2倍"
 
 #: ui/access_rows.gd:78
 msgid "Names on speech bubbles"
-msgstr ""
+msgstr "ふきだしに名前を表示"
 
 #: ui/access_rows.gd:79
 msgid "Sound captions"
-msgstr ""
+msgstr "音の字幕"
 
 #: ui/access_rows.gd:79
 msgid "Important sounds as words, with the side they come from."
-msgstr ""
+msgstr "大切な音を、聞こえてくる方向と一緒に文字で表示します。"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
-msgstr ""
+msgstr "色に加えて形でも表示"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr ""
+msgstr "ロボット、スキャン、マップの意味を形でも表示します。色覚モードでは常にオンです。"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
-msgstr ""
+msgstr "点滅を減らす"
 
 #: ui/access_rows.gd:88
 msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr ""
+msgstr "光やビームが点滅しなくなります。「動きを減らす」をオンにしても同じです。"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -6540,7 +6544,7 @@ msgstr "アーティスト"
 
 #: ui/codex_screen.gd:25
 msgid "Said lately"
-msgstr ""
+msgstr "最近の会話"
 
 #: ui/codex_screen.gd:90
 msgid "CODEX"
@@ -6891,7 +6895,7 @@ msgstr "ロック中：%s"
 
 #: ui/credits_roll.gd:62
 msgid "%s  Skip"
-msgstr ""
+msgstr "%s  スキップ"
 
 #: ui/credits_roll.gd:62
 msgid "Esc  Skip"
@@ -7298,7 +7302,7 @@ msgstr "前へ"
 
 #: ui/garden_placer.gd:118
 msgid "Rotate"
-msgstr ""
+msgstr "回す"
 
 #: ui/garden_placer.gd:118 ui/letter_grid.gd:97 ui/lumi_builder.gd:212
 msgid "Done"
@@ -7322,7 +7326,7 @@ msgstr "ガーデンモード   ·   魅力 %.1f   ·   ここの植物の成長
 
 #: ui/garden_placer.gd:406
 msgid "Left click: place or pick up   Wheel: item   Middle click: rotate   Right click: done"
-msgstr ""
+msgstr "左クリック：置く・持ち上げる   ホイール：アイテム   中クリック：回す   右クリック：完了"
 
 #: ui/garden_placer.gd:408
 msgid "[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done"
@@ -7759,19 +7763,19 @@ msgstr "ガーデン"
 
 #: ui/juno_hub.gd:21
 msgid "Show me the way"
-msgstr ""
+msgstr "道を教えて"
 
 #: ui/juno_hub.gd:21 ui/juno_hub.gd:352
 msgid "Finish this for me"
-msgstr ""
+msgstr "代わりに終わらせて"
 
 #: ui/juno_hub.gd:24
 msgid "The way"
-msgstr ""
+msgstr "道"
 
 #: ui/juno_hub.gd:24
 msgid "Finish"
-msgstr ""
+msgstr "終わらせる"
 
 #: ui/juno_hub.gd:332
 msgid "Juno called the hover-sled."
@@ -7779,19 +7783,19 @@ msgstr "Junoがホバーそりを呼びました。"
 
 #: ui/juno_hub.gd:352
 msgid "It counts as done, and you keep every reward."
-msgstr ""
+msgstr "完了したことになり、報酬はすべてもらえます。"
 
 #: ui/juno_hub.gd:353
 msgid "Not now"
-msgstr ""
+msgstr "今はしない"
 
 #: ui/juno_hub.gd:353
 msgid "Finish it"
-msgstr ""
+msgstr "終わらせる"
 
 #: ui/juno_hub.gd:367
 msgid "There, that one is done. On to the next."
-msgstr ""
+msgstr "よし、これは終わったよ。次へ行こう。"
 
 #: ui/key_hints.gd:20
 msgid "press bale"
@@ -7847,99 +7851,99 @@ msgstr "下を見る"
 
 #: ui/key_names.gd:17
 msgid "Juno: next tab"
-msgstr ""
+msgstr "Juno: 次のタブ"
 
 #: ui/key_names.gd:17
 msgid "Juno: previous tab"
-msgstr ""
+msgstr "Juno: 前のタブ"
 
 #: ui/key_names.gd:18
 msgid "Mark ground"
-msgstr ""
+msgstr "地面に印を付ける"
 
 #: ui/key_names.gd:18
 msgid "Unmark ground"
-msgstr ""
+msgstr "地面の印を消す"
 
 #: ui/key_names.gd:18
 msgid "Send nearest robot"
-msgstr ""
+msgstr "最寄りのロボットを送る"
 
 #: ui/key_names.gd:18
 msgid "Next job"
-msgstr ""
+msgstr "次の仕事"
 
 #: ui/key_names.gd:19
 msgid "Fewer robots"
-msgstr ""
+msgstr "ロボットを減らす"
 
 #: ui/key_names.gd:19
 msgid "More robots"
-msgstr ""
+msgstr "ロボットを増やす"
 
 #: ui/key_names.gd:19
 msgid "Set waypoint"
-msgstr ""
+msgstr "目印を置く"
 
 #: ui/key_names.gd:19
 msgid "Change this robot's job"
-msgstr ""
+msgstr "このロボットの仕事を変える"
 
 #: ui/key_names.gd:20
 msgid "Take a photo"
-msgstr ""
+msgstr "写真を撮る"
 
 #: ui/key_names.gd:20
 msgid "Hide or show the panel"
-msgstr ""
+msgstr "パネルを隠す・表示"
 
 #: ui/key_names.gd:20
 msgid "Hide everything"
-msgstr ""
+msgstr "すべて隠す"
 
 #: ui/key_names.gd:20
 msgid "Free camera"
-msgstr ""
+msgstr "フリーカメラ"
 
 #: ui/key_names.gd:21
 msgid "Camera back to Lumi"
-msgstr ""
+msgstr "カメラをLumiに戻す"
 
 #: ui/key_names.gd:21
 msgid "Closer"
-msgstr ""
+msgstr "近づける"
 
 #: ui/key_names.gd:21
 msgid "Farther away"
-msgstr ""
+msgstr "遠ざける"
 
 #: ui/key_names.gd:21
 msgid "Camera up"
-msgstr ""
+msgstr "カメラを上へ"
 
 #: ui/key_names.gd:21
 msgid "Camera down"
-msgstr ""
+msgstr "カメラを下へ"
 
 #: ui/key_names.gd:22
 msgid "Tilt left"
-msgstr ""
+msgstr "左に傾ける"
 
 #: ui/key_names.gd:22
 msgid "Tilt right"
-msgstr ""
+msgstr "右に傾ける"
 
 #: ui/key_names.gd:22
 msgid "Narrower view"
-msgstr ""
+msgstr "視野をせまく"
 
 #: ui/key_names.gd:22
 msgid "Wider view"
-msgstr ""
+msgstr "視野をひろく"
 
 #: ui/key_names.gd:22
 msgid "Move faster"
-msgstr ""
+msgstr "速く動かす"
 
 #: ui/key_names.gd:54 ui/key_names.gd:57
 msgctxt "key"
@@ -8108,11 +8112,11 @@ msgstr "区画の修復 · 残り%dヘックス"
 
 #: ui/letter_grid.gd:93
 msgid "Aa"
-msgstr ""
+msgstr "Aa"
 
 #: ui/letter_grid.gd:95
 msgid "Erase"
-msgstr ""
+msgstr "消す"
 
 #: ui/list_detail.gd:106
 msgid "Nothing here yet. Keep playing."
@@ -8314,11 +8318,11 @@ msgstr "右スティックで回転  ·  トリガーでズーム"
 
 #: ui/lumi_builder.gd:168
 msgid "Left stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "左スティックで回転  ·  %sと%sでズーム"
 
 #: ui/lumi_builder.gd:168
 msgid "Right stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "右スティックで回転  ·  %sと%sでズーム"
 
 #: ui/lumi_builder.gd:205
 msgid "Randomize"
@@ -8542,19 +8546,19 @@ msgstr "%s [color=#%s]作者：%s[/color]"
 
 #: ui/mouse_bar.gd:12
 msgid "Walk"
-msgstr ""
+msgstr "歩く"
 
 #: ui/mouse_bar.gd:12
 msgid "Use"
-msgstr ""
+msgstr "使う"
 
 #: ui/mouse_bar.gd:12
 msgid "Boost"
-msgstr ""
+msgstr "加速"
 
 #: ui/mouse_bar.gd:14
 msgid "Next tool"
-msgstr ""
+msgstr "次のツール"
 
 #: ui/objective_card.gd:266
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
@@ -8851,55 +8855,55 @@ msgstr "フォトモード   Tab"
 
 #: ui/photo_panel.gd:344
 msgid "Left stick"
-msgstr ""
+msgstr "左スティック"
 
 #: ui/photo_panel.gd:344
 msgid "Right stick"
-msgstr ""
+msgstr "右スティック"
 
 #: ui/photo_panel.gd:344
 msgid "orbit"
-msgstr ""
+msgstr "回転"
 
 #: ui/photo_panel.gd:346
 msgid "Drag orbit/look"
-msgstr ""
+msgstr "ドラッグ 回転/視点"
 
 #: ui/photo_panel.gd:347
 msgid "distance"
-msgstr ""
+msgstr "距離"
 
 #: ui/photo_panel.gd:347
 msgid "zoom"
-msgstr ""
+msgstr "ズーム"
 
 #: ui/photo_panel.gd:348
 msgid "height"
-msgstr ""
+msgstr "高さ"
 
 #: ui/photo_panel.gd:348
 msgid "roll"
-msgstr ""
+msgstr "ロール"
 
 #: ui/photo_panel.gd:349
 msgid "capture"
-msgstr ""
+msgstr "撮影"
 
 #: ui/photo_panel.gd:349
 msgid "hide panel"
-msgstr ""
+msgstr "パネルを隠す"
 
 #: ui/photo_panel.gd:349
 msgid "hide UI"
-msgstr ""
+msgstr "UIを隠す"
 
 #: ui/photo_panel.gd:350
 msgid "orbit/free"
-msgstr ""
+msgstr "回転/フリー"
 
 #: ui/photo_panel.gd:350
 msgid "exit"
-msgstr ""
+msgstr "終了"
 
 #: ui/pinned_goal.gd:156
 msgid "Ready to buy"
@@ -9207,7 +9211,7 @@ msgstr "最大%dか所の基地に補給可能"
 
 #: ui/said_lately.gd:47
 msgid "Nobody has said anything yet."
-msgstr ""
+msgstr "まだ誰も何も話していません。"
 
 #: ui/scratched_cd_ui.gd:95
 msgid "SCRATCHED CD"
@@ -9479,40 +9483,40 @@ msgstr "マウスの視点移動を数フレームかけてなめらかにしま
 
 #: ui/settings_panel.gd:558
 msgid "More controls"
-msgstr ""
+msgstr "その他の操作"
 
 #: ui/settings_panel.gd:558
 msgid "Old keys, menus, robot orders and photo mode."
-msgstr ""
+msgstr "以前のキー、メニュー、ロボットへの指示、フォトモード。"
 
 #: ui/settings_panel.gd:569
 msgid "Hide"
-msgstr ""
+msgstr "隠す"
 
 #: ui/settings_panel.gd:569
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 #: ui/settings_panel.gd:576
 msgid "In play"
-msgstr ""
+msgstr "プレイ中"
 
 #: ui/settings_panel.gd:576
 msgid "In menus"
-msgstr ""
+msgstr "メニュー中"
 
 #: ui/settings_panel.gd:577
 msgid "Robot orders"
-msgstr ""
+msgstr "ロボットへの指示"
 
 #: ui/settings_panel.gd:615
 msgctxt "remove a key"
 msgid "Clear"
-msgstr ""
+msgstr "消す"
 
 #: ui/settings_panel.gd:616
 msgid "Leaves it without a key and a button."
-msgstr ""
+msgstr "キーもボタンも割り当てなしにします。"
 
 #: ui/settings_panel.gd:640
 msgid "press a button…"
@@ -9528,7 +9532,7 @@ msgstr "ほかに：%s"
 
 #: ui/settings_panel.gd:661
 msgid "Hold %s to cancel."
-msgstr ""
+msgstr "%s長押しでキャンセル。"
 
 #: ui/settings_panel.gd:676
 msgid "Conflict: %s is used by both %s and %s."
@@ -9536,19 +9540,19 @@ msgstr "重複：%s が %s と %s の両方に使われています。"
 
 #: ui/settings_panel.gd:823
 msgid "%s is already %s there. Choose another one."
-msgstr ""
+msgstr "%sはそこですでに「%s」に使われています。別のものを選んでください。"
 
 #: ui/settings_panel.gd:824
 msgid "%s would be left without a button. Give it another one first."
-msgstr ""
+msgstr "「%s」のボタンがなくなります。先に別のボタンを割り当ててください。"
 
 #: ui/settings_panel.gd:829
 msgid "%s was used by %s, which is on %s now."
-msgstr ""
+msgstr "%sは「%s」に使われていました。そちらは今、%sです。"
 
 #: ui/settings_panel.gd:830
 msgid "%s is not used by %s any more."
-msgstr ""
+msgstr "%sは「%s」に使われなくなりました。"
 
 #: ui/settings_panel.gd:858
 msgid "Show control hints"
@@ -9690,152 +9694,152 @@ msgstr "不可／危険"
 
 #: ui/sound_captions.gd:22
 msgid "locator ping"
-msgstr ""
+msgstr "探知音"
 
 #: ui/sound_captions.gd:23 ui/sound_captions.gd:24
 msgid "can't do that"
-msgstr ""
+msgstr "それはできない"
 
 #: ui/sound_captions.gd:25
 msgid "chest full"
-msgstr ""
+msgstr "収納がいっぱい"
 
 #: ui/sound_captions.gd:27
 msgid "workbench hums awake"
-msgstr ""
+msgstr "作業台が動き出す"
 
 #: ui/sound_captions.gd:28
 msgid "robot starts up"
-msgstr ""
+msgstr "ロボットが起動"
 
 #: ui/sound_captions.gd:29
 msgid "power building up"
-msgstr ""
+msgstr "パワーがたまる"
 
 #: ui/sound_captions.gd:31
 msgid "ground comes clean"
-msgstr ""
+msgstr "地面がきれいになる"
 
 #: ui/sound_captions.gd:32
 msgid "beetle squeaks"
-msgstr ""
+msgstr "虫がキュッと鳴く"
 
 #: ui/sound_captions.gd:34
 msgid "toy duck squeaks"
-msgstr ""
+msgstr "おもちゃのアヒルが鳴る"
 
 #: ui/sound_captions.gd:35
 msgid "phone ringing"
-msgstr ""
+msgstr "電話が鳴る"
 
 #: ui/sound_captions.gd:36
 msgid "TV static"
-msgstr ""
+msgstr "テレビの雑音"
 
 #: ui/sound_captions.gd:37
 msgid "bell rings"
-msgstr ""
+msgstr "鐘が鳴る"
 
 #: ui/sound_captions.gd:38
 msgid "electric crackle"
-msgstr ""
+msgstr "電気がはじける"
 
 #: ui/sound_captions.gd:39
 msgid "engines roar"
-msgstr ""
+msgstr "エンジンがとどろく"
 
 #: ui/sound_captions.gd:41
 msgid "ship's alarm"
-msgstr ""
+msgstr "船の警報"
 
 #: ui/sound_captions.gd:42
 msgid "rocket lifts off"
-msgstr ""
+msgstr "ロケットが上昇"
 
 #: ui/sound_captions.gd:43
 msgid "engine fails"
-msgstr ""
+msgstr "エンジンが止まる"
 
 #: ui/sound_captions.gd:44
 msgid "engine coughs"
-msgstr ""
+msgstr "エンジンがせきこむ"
 
 #: ui/sound_captions.gd:45
 msgid "hull scrapes"
-msgstr ""
+msgstr "船体がこすれる"
 
 #: ui/sound_captions.gd:46
 msgid "hull creaks"
-msgstr ""
+msgstr "船体がきしむ"
 
 #: ui/sound_captions.gd:47
 msgid "docking clamps"
-msgstr ""
+msgstr "ドッキング金具の音"
 
 #: ui/sound_captions.gd:48
 msgid "huge engines overhead"
-msgstr ""
+msgstr "頭上に巨大なエンジン音"
 
 #: ui/sound_captions.gd:49
 msgid "meteor rushes past"
-msgstr ""
+msgstr "流星が通りすぎる"
 
 #: ui/sound_captions.gd:50
 msgid "engine explodes"
-msgstr ""
+msgstr "エンジンが爆発"
 
 #: ui/sound_captions.gd:51
 msgid "glass dome breaks"
-msgstr ""
+msgstr "ガラスのドームが割れる"
 
 #: ui/sound_captions.gd:52
 msgid "pod door shuts"
-msgstr ""
+msgstr "ポッドの扉が閉まる"
 
 #: ui/sound_captions.gd:53
 msgid "pod crashes"
-msgstr ""
+msgstr "ポッドが墜落"
 
 #: ui/sound_captions.gd:54
 msgid "ice cracks"
-msgstr ""
+msgstr "氷が割れる"
 
 #: ui/sound_captions.gd:55
 msgid "ice groans"
-msgstr ""
+msgstr "氷がうなる"
 
 #: ui/sound_captions.gd:56
 msgid "hot metal pours"
-msgstr ""
+msgstr "熱い金属が流れる"
 
 #: ui/sound_captions.gd:57
 msgid "metal groans"
-msgstr ""
+msgstr "金属がきしむ"
 
 #: ui/sound_captions.gd:58 ui/sound_captions.gd:59 ui/sound_captions.gd:60
 msgid "birds singing"
-msgstr ""
+msgstr "鳥が歌う"
 
 #: ui/sound_captions.gd:61
 msgid "duck quacks"
-msgstr ""
+msgstr "アヒルが鳴く"
 
 #: ui/sound_captions.gd:62
 msgid "cat mews"
-msgstr ""
+msgstr "ネコが鳴く"
 
 #: ui/sound_captions.gd:63
 msgid "frog croaks"
-msgstr ""
+msgstr "カエルが鳴く"
 
 #: ui/sound_captions.gd:64 ui/sound_captions.gd:65 ui/sound_captions.gd:66
 #: ui/sound_captions.gd:67 ui/sound_captions.gd:68 ui/sound_captions.gd:69
 msgid "machine working"
-msgstr ""
+msgstr "機械が動く"
 
 #: ui/sound_captions.gd:72
 msgid "robot at work"
-msgstr ""
+msgstr "ロボットが作業中"
 
 #: ui/stations_panel.gd:16
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -10044,19 +10048,19 @@ msgstr "星系に戻る"
 
 #: ui/telescope_view.gd:639
 msgid "Drag to turn, wheel to zoom."
-msgstr ""
+msgstr "ドラッグで回転、ホイールでズーム。"
 
 #: ui/telescope_view.gd:641
 msgid "Left stick: turn and zoom."
-msgstr ""
+msgstr "左スティック：回転とズーム。"
 
 #: ui/telescope_view.gd:641
 msgid "Right stick: turn and zoom."
-msgstr ""
+msgstr "右スティック：回転とズーム。"
 
 #: ui/telescope_view.gd:642
 msgid "Hold something in the reticle to log it."
-msgstr ""
+msgstr "照準の中にとらえ続けると記録します。"
 
 #: ui/telescope_view.gd:705
 msgid ""

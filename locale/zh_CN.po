@@ -446,7 +446,7 @@ msgstr "空格 / Esc  跳过"
 #: automation/rocket.gd:883 planet/sites/hub_hop.gd:134 story/story_pause.gd:41
 #: story/vision_player.gd:112
 msgid "Skip"
-msgstr ""
+msgstr "跳过"
 
 #: automation/rocket_tiers.gd:60 ui/robot_card.gd:260
 msgid "Top tier"
@@ -900,7 +900,7 @@ msgstr "%s   回应港口的无线电"
 
 #: planet/planets/tidewell/island_jobs.gd:484
 msgid "The pages, in order"
-msgstr ""
+msgstr "按顺序排好的书页"
 
 #: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   step off"
@@ -2199,7 +2199,7 @@ msgstr "点击更换工作。"
 msgid "%s to change its job."
 msgstr "%s：更换工作。"
 
-#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:64
+#: robots/sphere/command_overlay.gd:792
 msgid "Help"
 msgstr "救援"
 
@@ -3384,11 +3384,11 @@ msgstr "目标完成  ·  %s"
 
 #: story/objectives.gd:2206
 msgid "Follow the amber marker."
-msgstr ""
+msgstr "跟着琥珀色标记走。"
 
 #: story/objectives.gd:2213
 msgid "Press %s and choose Show me the way."
-msgstr ""
+msgstr "按 %s，选择“带我去”。"
 
 #: story/objectives.gd:2784 story/objectives.gd:4289 story/objectives.gd:4333
 msgid "Too heavy. Buy Lift Strength at the workbench."
@@ -5606,7 +5606,7 @@ msgstr "铁皮火箭"
 
 #: ui/access_rows.gd:32
 msgid "Voices"
-msgstr ""
+msgstr "语音"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:13 ui/bench_bots.gd:455
 #: ui/bench_bots.gd:729 ui/codex_screen.gd:1089 ui/juno_hub.gd:18
@@ -5616,51 +5616,51 @@ msgstr "机器人"
 
 #: ui/access_rows.gd:34
 msgid "CD songs"
-msgstr ""
+msgstr "CD 歌曲"
 
 #: ui/access_rows.gd:35
 msgid "Listening"
-msgstr ""
+msgstr "听觉"
 
 #: ui/access_rows.gd:36
 msgid "Mono sound"
-msgstr ""
+msgstr "单声道"
 
 #: ui/access_rows.gd:38
 msgid "The same sound in both ears."
-msgstr ""
+msgstr "两只耳朵听到相同的声音。"
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
-msgstr ""
+msgstr "后台静音"
 
 #: ui/access_rows.gd:39
 msgid "Silent while another window is in front."
-msgstr ""
+msgstr "其他窗口在前面时不发出声音。"
 
 #: ui/access_rows.gd:43
 msgid "Swap sticks"
-msgstr ""
+msgstr "交换摇杆"
 
 #: ui/access_rows.gd:45
 msgid "Walk with the right stick, look with the left."
-msgstr ""
+msgstr "用右摇杆行走，用左摇杆转动视角。"
 
 #: ui/access_rows.gd:46
 msgid "Invert look X"
-msgstr ""
+msgstr "反转 X 轴视角"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
-msgstr ""
+msgstr "上下视角速度"
 
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
-msgstr ""
+msgstr "视角摇杆死区"
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
-msgstr ""
+msgstr "镜头随 Lumi 转动"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
@@ -5672,28 +5672,28 @@ msgstr "关"
 
 #: ui/access_rows.gd:49
 msgid "Gently"
-msgstr ""
+msgstr "轻柔"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/access_rows.gd:67 ui/access_rows.gd:77
 msgid "Normal"
-msgstr ""
+msgstr "标准"
 
 #: ui/access_rows.gd:50
 msgid "Off: the view only turns when you turn it."
-msgstr ""
+msgstr "关：只有你转动时，视角才会转动。"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
-msgstr ""
+msgstr "加速时镜头拉远"
 
 #: ui/access_rows.gd:51
 msgid "A little"
-msgstr ""
+msgstr "少许"
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
-msgstr ""
+msgstr "按住或轻按"
 
 #: ui/access_rows.gd:56
 msgid "Scoop button"
@@ -5709,99 +5709,103 @@ msgstr "切换"
 
 #: ui/access_rows.gd:57
 msgid "Boost button"
-msgstr ""
+msgstr "加速按键"
 
 #: ui/access_rows.gd:58
 msgid "Full jump with a tap"
-msgstr ""
+msgstr "轻按跳到最高"
 
 #: ui/access_rows.gd:58
 msgid "No need to hold the button for the highest jump."
-msgstr ""
+msgstr "不用按住按键也能跳到最高。"
 
 #: ui/access_rows.gd:59
 msgid "Play with the mouse only"
-msgstr ""
+msgstr "只用鼠标游玩"
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr ""
+msgstr "中键行走，右键使用，滚轮向上跳跃，滚轮向下打开包含其他操作的操作栏。"
+
+#: ui/access_rows.gd:64
+msgid "When you are stuck"
+msgstr "遇到困难时"
 
 #: ui/access_rows.gd:65
 msgid "Guide"
-msgstr ""
+msgstr "引导"
 
 #: ui/access_rows.gd:65
 msgid "Strong"
-msgstr ""
+msgstr "强"
 
 #: ui/access_rows.gd:66
 msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr ""
+msgstr "“强”会一直显示去下一个目标的路，并在你迷路时更早提醒。"
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
-msgstr ""
+msgstr "谜题"
 
 #: ui/access_rows.gd:67
 msgid "Easier"
-msgstr ""
+msgstr "更简单"
 
 #: ui/access_rows.gd:67
 msgid "Easier, can be skipped"
-msgstr ""
+msgstr "更简单，可跳过"
 
 #: ui/access_rows.gd:68
 msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr ""
+msgstr "在 Juno 的页签里可以跳过。所有奖励都会保留。"
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
-msgstr ""
+msgstr "HUD 大小"
 
 #: ui/access_rows.gd:73
 msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr ""
+msgstr "游玩时的计数、目标、提示和箭头。菜单保持不变。"
 
 #: ui/access_rows.gd:77
 msgid "Subtitles stay"
-msgstr ""
+msgstr "字幕停留时间"
 
 #: ui/access_rows.gd:77
 msgid "Longer"
-msgstr ""
+msgstr "更长"
 
 #: ui/access_rows.gd:77
 msgid "Twice as long"
-msgstr ""
+msgstr "两倍"
 
 #: ui/access_rows.gd:78
 msgid "Names on speech bubbles"
-msgstr ""
+msgstr "对话气泡显示名字"
 
 #: ui/access_rows.gd:79
 msgid "Sound captions"
-msgstr ""
+msgstr "声音字幕"
 
 #: ui/access_rows.gd:79
 msgid "Important sounds as words, with the side they come from."
-msgstr ""
+msgstr "用文字显示重要的声音，以及声音来自哪一边。"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
-msgstr ""
+msgstr "颜色之外也用形状"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr ""
+msgstr "机器人、扫描和地图也会用形状表示含义。开启色盲模式时始终启用。"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
-msgstr ""
+msgstr "减少闪烁"
 
 #: ui/access_rows.gd:88
 msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr ""
+msgstr "灯光和光束保持稳定。“减少动态效果”已包含此项。"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -6540,7 +6544,7 @@ msgstr "音乐人"
 
 #: ui/codex_screen.gd:25
 msgid "Said lately"
-msgstr ""
+msgstr "最近的对话"
 
 #: ui/codex_screen.gd:90
 msgid "CODEX"
@@ -6891,7 +6895,7 @@ msgstr "未解锁：%s"
 
 #: ui/credits_roll.gd:62
 msgid "%s  Skip"
-msgstr ""
+msgstr "%s  跳过"
 
 #: ui/credits_roll.gd:62
 msgid "Esc  Skip"
@@ -7298,7 +7302,7 @@ msgstr "上一个"
 
 #: ui/garden_placer.gd:118
 msgid "Rotate"
-msgstr ""
+msgstr "旋转"
 
 #: ui/garden_placer.gd:118 ui/letter_grid.gd:97 ui/lumi_builder.gd:212
 msgid "Done"
@@ -7322,7 +7326,7 @@ msgstr "花园模式   ·   魅力 %.1f   ·   此处植物生长 +%.1f%%"
 
 #: ui/garden_placer.gd:406
 msgid "Left click: place or pick up   Wheel: item   Middle click: rotate   Right click: done"
-msgstr ""
+msgstr "左键：放置或拿起   滚轮：物品   中键：旋转   右键：完成"
 
 #: ui/garden_placer.gd:408
 msgid "[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done"
@@ -7759,19 +7763,19 @@ msgstr "花园"
 
 #: ui/juno_hub.gd:21
 msgid "Show me the way"
-msgstr ""
+msgstr "带我去"
 
 #: ui/juno_hub.gd:21 ui/juno_hub.gd:352
 msgid "Finish this for me"
-msgstr ""
+msgstr "帮我完成"
 
 #: ui/juno_hub.gd:24
 msgid "The way"
-msgstr ""
+msgstr "带路"
 
 #: ui/juno_hub.gd:24
 msgid "Finish"
-msgstr ""
+msgstr "完成"
 
 #: ui/juno_hub.gd:332
 msgid "Juno called the hover-sled."
@@ -7779,19 +7783,19 @@ msgstr "Juno 呼叫了悬浮雪橇。"
 
 #: ui/juno_hub.gd:352
 msgid "It counts as done, and you keep every reward."
-msgstr ""
+msgstr "这会算作完成，所有奖励都会保留。"
 
 #: ui/juno_hub.gd:353
 msgid "Not now"
-msgstr ""
+msgstr "现在不要"
 
 #: ui/juno_hub.gd:353
 msgid "Finish it"
-msgstr ""
+msgstr "完成它"
 
 #: ui/juno_hub.gd:367
 msgid "There, that one is done. On to the next."
-msgstr ""
+msgstr "好了，这个完成了。去下一个吧。"
 
 #: ui/key_hints.gd:20
 msgid "press bale"
@@ -7847,99 +7851,99 @@ msgstr "看下面"
 
 #: ui/key_names.gd:17
 msgid "Juno: next tab"
-msgstr ""
+msgstr "Juno：下一个页签"
 
 #: ui/key_names.gd:17
 msgid "Juno: previous tab"
-msgstr ""
+msgstr "Juno：上一个页签"
 
 #: ui/key_names.gd:18
 msgid "Mark ground"
-msgstr ""
+msgstr "标记地面"
 
 #: ui/key_names.gd:18
 msgid "Unmark ground"
-msgstr ""
+msgstr "取消地面标记"
 
 #: ui/key_names.gd:18
 msgid "Send nearest robot"
-msgstr ""
+msgstr "派出最近的机器人"
 
 #: ui/key_names.gd:18
 msgid "Next job"
-msgstr ""
+msgstr "下一项任务"
 
 #: ui/key_names.gd:19
 msgid "Fewer robots"
-msgstr ""
+msgstr "减少机器人"
 
 #: ui/key_names.gd:19
 msgid "More robots"
-msgstr ""
+msgstr "增加机器人"
 
 #: ui/key_names.gd:19
 msgid "Set waypoint"
-msgstr ""
+msgstr "设置路标"
 
 #: ui/key_names.gd:19
 msgid "Change this robot's job"
-msgstr ""
+msgstr "更换这台机器人的工作"
 
 #: ui/key_names.gd:20
 msgid "Take a photo"
-msgstr ""
+msgstr "拍照"
 
 #: ui/key_names.gd:20
 msgid "Hide or show the panel"
-msgstr ""
+msgstr "隐藏或显示面板"
 
 #: ui/key_names.gd:20
 msgid "Hide everything"
-msgstr ""
+msgstr "全部隐藏"
 
 #: ui/key_names.gd:20
 msgid "Free camera"
-msgstr ""
+msgstr "自由镜头"
 
 #: ui/key_names.gd:21
 msgid "Camera back to Lumi"
-msgstr ""
+msgstr "镜头回到 Lumi"
 
 #: ui/key_names.gd:21
 msgid "Closer"
-msgstr ""
+msgstr "拉近"
 
 #: ui/key_names.gd:21
 msgid "Farther away"
-msgstr ""
+msgstr "拉远"
 
 #: ui/key_names.gd:21
 msgid "Camera up"
-msgstr ""
+msgstr "镜头上移"
 
 #: ui/key_names.gd:21
 msgid "Camera down"
-msgstr ""
+msgstr "镜头下移"
 
 #: ui/key_names.gd:22
 msgid "Tilt left"
-msgstr ""
+msgstr "向左倾斜"
 
 #: ui/key_names.gd:22
 msgid "Tilt right"
-msgstr ""
+msgstr "向右倾斜"
 
 #: ui/key_names.gd:22
 msgid "Narrower view"
-msgstr ""
+msgstr "缩小视野"
 
 #: ui/key_names.gd:22
 msgid "Wider view"
-msgstr ""
+msgstr "扩大视野"
 
 #: ui/key_names.gd:22
 msgid "Move faster"
-msgstr ""
+msgstr "加快移动"
 
 #: ui/key_names.gd:54 ui/key_names.gd:57
 msgctxt "key"
@@ -8108,11 +8112,11 @@ msgstr "街区修复 · 还剩 %d 个六角格"
 
 #: ui/letter_grid.gd:93
 msgid "Aa"
-msgstr ""
+msgstr "Aa"
 
 #: ui/letter_grid.gd:95
 msgid "Erase"
-msgstr ""
+msgstr "删除"
 
 #: ui/list_detail.gd:106
 msgid "Nothing here yet. Keep playing."
@@ -8314,11 +8318,11 @@ msgstr "右摇杆旋转  ·  扳机键缩放"
 
 #: ui/lumi_builder.gd:168
 msgid "Left stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "左摇杆旋转  ·  %s 和 %s 缩放"
 
 #: ui/lumi_builder.gd:168
 msgid "Right stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "右摇杆旋转  ·  %s 和 %s 缩放"
 
 #: ui/lumi_builder.gd:205
 msgid "Randomize"
@@ -8542,19 +8546,19 @@ msgstr "%s [color=#%s]作者：%s[/color]"
 
 #: ui/mouse_bar.gd:12
 msgid "Walk"
-msgstr ""
+msgstr "行走"
 
 #: ui/mouse_bar.gd:12
 msgid "Use"
-msgstr ""
+msgstr "使用"
 
 #: ui/mouse_bar.gd:12
 msgid "Boost"
-msgstr ""
+msgstr "加速"
 
 #: ui/mouse_bar.gd:14
 msgid "Next tool"
-msgstr ""
+msgstr "下一个工具"
 
 #: ui/objective_card.gd:266
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
@@ -8851,55 +8855,55 @@ msgstr "拍照模式   Tab"
 
 #: ui/photo_panel.gd:344
 msgid "Left stick"
-msgstr ""
+msgstr "左摇杆"
 
 #: ui/photo_panel.gd:344
 msgid "Right stick"
-msgstr ""
+msgstr "右摇杆"
 
 #: ui/photo_panel.gd:344
 msgid "orbit"
-msgstr ""
+msgstr "环绕"
 
 #: ui/photo_panel.gd:346
 msgid "Drag orbit/look"
-msgstr ""
+msgstr "拖动 环绕/观察"
 
 #: ui/photo_panel.gd:347
 msgid "distance"
-msgstr ""
+msgstr "距离"
 
 #: ui/photo_panel.gd:347
 msgid "zoom"
-msgstr ""
+msgstr "缩放"
 
 #: ui/photo_panel.gd:348
 msgid "height"
-msgstr ""
+msgstr "高度"
 
 #: ui/photo_panel.gd:348
 msgid "roll"
-msgstr ""
+msgstr "倾斜"
 
 #: ui/photo_panel.gd:349
 msgid "capture"
-msgstr ""
+msgstr "拍摄"
 
 #: ui/photo_panel.gd:349
 msgid "hide panel"
-msgstr ""
+msgstr "隐藏面板"
 
 #: ui/photo_panel.gd:349
 msgid "hide UI"
-msgstr ""
+msgstr "隐藏界面"
 
 #: ui/photo_panel.gd:350
 msgid "orbit/free"
-msgstr ""
+msgstr "环绕/自由"
 
 #: ui/photo_panel.gd:350
 msgid "exit"
-msgstr ""
+msgstr "退出"
 
 #: ui/pinned_goal.gd:156
 msgid "Ready to buy"
@@ -9207,7 +9211,7 @@ msgstr "最多可为 %d 座基地补给"
 
 #: ui/said_lately.gd:47
 msgid "Nobody has said anything yet."
-msgstr ""
+msgstr "还没有人说过话。"
 
 #: ui/scratched_cd_ui.gd:95
 msgid "SCRATCHED CD"
@@ -9479,40 +9483,40 @@ msgstr "在几帧内平滑鼠标视角。"
 
 #: ui/settings_panel.gd:558
 msgid "More controls"
-msgstr ""
+msgstr "更多操作"
 
 #: ui/settings_panel.gd:558
 msgid "Old keys, menus, robot orders and photo mode."
-msgstr ""
+msgstr "旧按键、菜单、机器人指令和拍照模式。"
 
 #: ui/settings_panel.gd:569
 msgid "Hide"
-msgstr ""
+msgstr "收起"
 
 #: ui/settings_panel.gd:569
 msgid "Show"
-msgstr ""
+msgstr "展开"
 
 #: ui/settings_panel.gd:576
 msgid "In play"
-msgstr ""
+msgstr "游玩中"
 
 #: ui/settings_panel.gd:576
 msgid "In menus"
-msgstr ""
+msgstr "菜单中"
 
 #: ui/settings_panel.gd:577
 msgid "Robot orders"
-msgstr ""
+msgstr "机器人指令"
 
 #: ui/settings_panel.gd:615
 msgctxt "remove a key"
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: ui/settings_panel.gd:616
 msgid "Leaves it without a key and a button."
-msgstr ""
+msgstr "清除后，它将没有按键和按钮。"
 
 #: ui/settings_panel.gd:640
 msgid "press a button…"
@@ -9528,7 +9532,7 @@ msgstr "另外：%s"
 
 #: ui/settings_panel.gd:661
 msgid "Hold %s to cancel."
-msgstr ""
+msgstr "按住 %s 取消。"
 
 #: ui/settings_panel.gd:676
 msgid "Conflict: %s is used by both %s and %s."
@@ -9536,19 +9540,19 @@ msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
 #: ui/settings_panel.gd:823
 msgid "%s is already %s there. Choose another one."
-msgstr ""
+msgstr "%s 在那里已用于“%s”。请另选一个。"
 
 #: ui/settings_panel.gd:824
 msgid "%s would be left without a button. Give it another one first."
-msgstr ""
+msgstr "“%s”会没有按键可用。请先给它设置另一个。"
 
 #: ui/settings_panel.gd:829
 msgid "%s was used by %s, which is on %s now."
-msgstr ""
+msgstr "%s 原来用于“%s”，后者现在改为 %s。"
 
 #: ui/settings_panel.gd:830
 msgid "%s is not used by %s any more."
-msgstr ""
+msgstr "%s 不再用于“%s”。"
 
 #: ui/settings_panel.gd:858
 msgid "Show control hints"
@@ -9690,152 +9694,152 @@ msgstr "不可 / 危险"
 
 #: ui/sound_captions.gd:22
 msgid "locator ping"
-msgstr ""
+msgstr "定位提示音"
 
 #: ui/sound_captions.gd:23 ui/sound_captions.gd:24
 msgid "can't do that"
-msgstr ""
+msgstr "无法这样做"
 
 #: ui/sound_captions.gd:25
 msgid "chest full"
-msgstr ""
+msgstr "胸舱已满"
 
 #: ui/sound_captions.gd:27
 msgid "workbench hums awake"
-msgstr ""
+msgstr "工作台嗡嗡启动"
 
 #: ui/sound_captions.gd:28
 msgid "robot starts up"
-msgstr ""
+msgstr "机器人启动"
 
 #: ui/sound_captions.gd:29
 msgid "power building up"
-msgstr ""
+msgstr "能量积聚"
 
 #: ui/sound_captions.gd:31
 msgid "ground comes clean"
-msgstr ""
+msgstr "地面变干净"
 
 #: ui/sound_captions.gd:32
 msgid "beetle squeaks"
-msgstr ""
+msgstr "甲虫吱吱叫"
 
 #: ui/sound_captions.gd:34
 msgid "toy duck squeaks"
-msgstr ""
+msgstr "玩具鸭吱吱响"
 
 #: ui/sound_captions.gd:35
 msgid "phone ringing"
-msgstr ""
+msgstr "电话铃响"
 
 #: ui/sound_captions.gd:36
 msgid "TV static"
-msgstr ""
+msgstr "电视杂音"
 
 #: ui/sound_captions.gd:37
 msgid "bell rings"
-msgstr ""
+msgstr "钟声响起"
 
 #: ui/sound_captions.gd:38
 msgid "electric crackle"
-msgstr ""
+msgstr "电流啪啪响"
 
 #: ui/sound_captions.gd:39
 msgid "engines roar"
-msgstr ""
+msgstr "引擎轰鸣"
 
 #: ui/sound_captions.gd:41
 msgid "ship's alarm"
-msgstr ""
+msgstr "飞船警报"
 
 #: ui/sound_captions.gd:42
 msgid "rocket lifts off"
-msgstr ""
+msgstr "火箭升空"
 
 #: ui/sound_captions.gd:43
 msgid "engine fails"
-msgstr ""
+msgstr "引擎失灵"
 
 #: ui/sound_captions.gd:44
 msgid "engine coughs"
-msgstr ""
+msgstr "引擎断续作响"
 
 #: ui/sound_captions.gd:45
 msgid "hull scrapes"
-msgstr ""
+msgstr "船体刮擦"
 
 #: ui/sound_captions.gd:46
 msgid "hull creaks"
-msgstr ""
+msgstr "船体吱嘎响"
 
 #: ui/sound_captions.gd:47
 msgid "docking clamps"
-msgstr ""
+msgstr "对接夹作响"
 
 #: ui/sound_captions.gd:48
 msgid "huge engines overhead"
-msgstr ""
+msgstr "头顶巨大的引擎声"
 
 #: ui/sound_captions.gd:49
 msgid "meteor rushes past"
-msgstr ""
+msgstr "流星飞过"
 
 #: ui/sound_captions.gd:50
 msgid "engine explodes"
-msgstr ""
+msgstr "引擎爆裂"
 
 #: ui/sound_captions.gd:51
 msgid "glass dome breaks"
-msgstr ""
+msgstr "玻璃穹顶破碎"
 
 #: ui/sound_captions.gd:52
 msgid "pod door shuts"
-msgstr ""
+msgstr "舱门关闭"
 
 #: ui/sound_captions.gd:53
 msgid "pod crashes"
-msgstr ""
+msgstr "逃生舱坠落"
 
 #: ui/sound_captions.gd:54
 msgid "ice cracks"
-msgstr ""
+msgstr "冰面开裂"
 
 #: ui/sound_captions.gd:55
 msgid "ice groans"
-msgstr ""
+msgstr "冰层低响"
 
 #: ui/sound_captions.gd:56
 msgid "hot metal pours"
-msgstr ""
+msgstr "铁水倾倒"
 
 #: ui/sound_captions.gd:57
 msgid "metal groans"
-msgstr ""
+msgstr "金属吱嘎响"
 
 #: ui/sound_captions.gd:58 ui/sound_captions.gd:59 ui/sound_captions.gd:60
 msgid "birds singing"
-msgstr ""
+msgstr "鸟儿歌唱"
 
 #: ui/sound_captions.gd:61
 msgid "duck quacks"
-msgstr ""
+msgstr "鸭子嘎嘎叫"
 
 #: ui/sound_captions.gd:62
 msgid "cat mews"
-msgstr ""
+msgstr "猫在叫"
 
 #: ui/sound_captions.gd:63
 msgid "frog croaks"
-msgstr ""
+msgstr "青蛙在叫"
 
 #: ui/sound_captions.gd:64 ui/sound_captions.gd:65 ui/sound_captions.gd:66
 #: ui/sound_captions.gd:67 ui/sound_captions.gd:68 ui/sound_captions.gd:69
 msgid "machine working"
-msgstr ""
+msgstr "机器运转"
 
 #: ui/sound_captions.gd:72
 msgid "robot at work"
-msgstr ""
+msgstr "机器人在工作"
 
 #: ui/stations_panel.gd:16
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -10044,19 +10048,19 @@ msgstr "返回星系"
 
 #: ui/telescope_view.gd:639
 msgid "Drag to turn, wheel to zoom."
-msgstr ""
+msgstr "拖动旋转，滚轮缩放。"
 
 #: ui/telescope_view.gd:641
 msgid "Left stick: turn and zoom."
-msgstr ""
+msgstr "左摇杆：旋转和缩放。"
 
 #: ui/telescope_view.gd:641
 msgid "Right stick: turn and zoom."
-msgstr ""
+msgstr "右摇杆：旋转和缩放。"
 
 #: ui/telescope_view.gd:642
 msgid "Hold something in the reticle to log it."
-msgstr ""
+msgstr "把目标保持在准星内即可记录。"
 
 #: ui/telescope_view.gd:705
 msgid ""

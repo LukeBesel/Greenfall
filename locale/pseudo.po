@@ -2200,7 +2200,7 @@ msgstr "[Çļîçķ ţô çĥàñĝé îţš ĵôb. ~~~~~]"
 msgid "%s to change its job."
 msgstr "[%s ţô çĥàñĝé îţš ĵôb. ~~~~]"
 
-#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:64
+#: robots/sphere/command_overlay.gd:792
 msgid "Help"
 msgstr "[Ĥéļþ ~]"
 
@@ -5746,6 +5746,10 @@ msgstr "[Þļàý ŵîţĥ ţĥé môûšé ôñļý ~~~~~]"
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
 msgstr "[Mîððļé çļîçķ ŵàļķš, ŕîĝĥţ çļîçķ ûšéš, ŵĥééļ ûþ ĵûmþš, ŵĥééļ ðôŵñ ôþéñš à bàŕ ŵîţĥ évéŕýţĥîñĝ éļšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/access_rows.gd:64
+msgid "When you are stuck"
+msgstr "[Ŵĥéñ ýôû àŕé šţûçķ ~~~]"
 
 #: ui/access_rows.gd:65
 msgid "Guide"

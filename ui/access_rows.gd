@@ -61,7 +61,7 @@ static func holding(panel: SettingsPanel, p: VBoxContainer) -> void:
 
 
 static func help(panel: SettingsPanel, p: VBoxContainer) -> void:
-	panel._section(p, _t("Help"))
+	panel._section(p, _t("When you are stuck"))
 	_pick(panel, p, _t("Guide"), [_t("Off"), _t("Normal"), _t("Strong")], [Access.Guide.OFF, Access.Guide.NORMAL, Access.Guide.STRONG], "guide_level",
 		_t("Strong keeps the way to the next goal in view and speaks up sooner when you are lost."))
 	_pick(panel, p, _t("Puzzles"), [_t("Normal"), _t("Easier"), _t("Easier, can be skipped")], [Access.Puzzles.NORMAL, Access.Puzzles.EASIER, Access.Puzzles.SKIP], "puzzle_help",

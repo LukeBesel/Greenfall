@@ -446,7 +446,7 @@ msgstr "Leertaste / Esc  überspringen"
 #: automation/rocket.gd:883 planet/sites/hub_hop.gd:134 story/story_pause.gd:41
 #: story/vision_player.gd:112
 msgid "Skip"
-msgstr ""
+msgstr "Überspringen"
 
 #: automation/rocket_tiers.gd:60 ui/robot_card.gd:260
 msgid "Top tier"
@@ -900,7 +900,7 @@ msgstr "%s   dem Hafenfunk antworten"
 
 #: planet/planets/tidewell/island_jobs.gd:484
 msgid "The pages, in order"
-msgstr ""
+msgstr "Die Seiten, der Reihe nach"
 
 #: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   step off"
@@ -2203,7 +2203,7 @@ msgstr "Klicken, um die Aufgabe zu wechseln."
 msgid "%s to change its job."
 msgstr "%s: Aufgabe wechseln."
 
-#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:64
+#: robots/sphere/command_overlay.gd:792
 msgid "Help"
 msgstr "Hilfe"
 
@@ -3393,11 +3393,11 @@ msgstr "Ziel erreicht  ·  %s"
 
 #: story/objectives.gd:2206
 msgid "Follow the amber marker."
-msgstr ""
+msgstr "Folge der gelben Markierung."
 
 #: story/objectives.gd:2213
 msgid "Press %s and choose Show me the way."
-msgstr ""
+msgstr "Drücke %s und wähle „Zeig mir den Weg“."
 
 #: story/objectives.gd:2784 story/objectives.gd:4289 story/objectives.gd:4333
 msgid "Too heavy. Buy Lift Strength at the workbench."
@@ -5629,7 +5629,7 @@ msgstr "Blechrakete"
 
 #: ui/access_rows.gd:32
 msgid "Voices"
-msgstr ""
+msgstr "Stimmen"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:13 ui/bench_bots.gd:455
 #: ui/bench_bots.gd:729 ui/codex_screen.gd:1089 ui/juno_hub.gd:18
@@ -5639,51 +5639,51 @@ msgstr "Roboter"
 
 #: ui/access_rows.gd:34
 msgid "CD songs"
-msgstr ""
+msgstr "CD-Lieder"
 
 #: ui/access_rows.gd:35
 msgid "Listening"
-msgstr ""
+msgstr "Hören"
 
 #: ui/access_rows.gd:36
 msgid "Mono sound"
-msgstr ""
+msgstr "Mono-Ton"
 
 #: ui/access_rows.gd:38
 msgid "The same sound in both ears."
-msgstr ""
+msgstr "Derselbe Ton auf beiden Ohren."
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
-msgstr ""
+msgstr "Im Hintergrund stumm"
 
 #: ui/access_rows.gd:39
 msgid "Silent while another window is in front."
-msgstr ""
+msgstr "Kein Ton, solange ein anderes Fenster vorne ist."
 
 #: ui/access_rows.gd:43
 msgid "Swap sticks"
-msgstr ""
+msgstr "Sticks tauschen"
 
 #: ui/access_rows.gd:45
 msgid "Walk with the right stick, look with the left."
-msgstr ""
+msgstr "Mit dem rechten Stick gehen, mit dem linken umsehen."
 
 #: ui/access_rows.gd:46
 msgid "Invert look X"
-msgstr ""
+msgstr "Blick X umkehren"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
-msgstr ""
+msgstr "Tempo hoch/runter"
 
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
-msgstr ""
+msgstr "Totzone des Blick-Sticks"
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
-msgstr ""
+msgstr "Kamera dreht sich mit Lumi"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
@@ -5695,28 +5695,28 @@ msgstr "Aus"
 
 #: ui/access_rows.gd:49
 msgid "Gently"
-msgstr ""
+msgstr "Sanft"
 
 #: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
 #: ui/access_rows.gd:67 ui/access_rows.gd:77
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: ui/access_rows.gd:50
 msgid "Off: the view only turns when you turn it."
-msgstr ""
+msgstr "Aus: Die Ansicht dreht sich nur, wenn du sie drehst."
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
-msgstr ""
+msgstr "Kamera-Abstand bei Schub"
 
 #: ui/access_rows.gd:51
 msgid "A little"
-msgstr ""
+msgstr "Ein wenig"
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
-msgstr ""
+msgstr "Halten oder tippen"
 
 #: ui/access_rows.gd:56
 msgid "Scoop button"
@@ -5732,99 +5732,103 @@ msgstr "Umschalten"
 
 #: ui/access_rows.gd:57
 msgid "Boost button"
-msgstr ""
+msgstr "Schubtaste"
 
 #: ui/access_rows.gd:58
 msgid "Full jump with a tap"
-msgstr ""
+msgstr "Voller Sprung per Antippen"
 
 #: ui/access_rows.gd:58
 msgid "No need to hold the button for the highest jump."
-msgstr ""
+msgstr "Für den höchsten Sprung musst du die Taste nicht halten."
 
 #: ui/access_rows.gd:59
 msgid "Play with the mouse only"
-msgstr ""
+msgstr "Nur mit der Maus spielen"
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr ""
+msgstr "Mittelklick geht, Rechtsklick benutzt, Rad hoch springt, Rad runter öffnet eine Leiste mit allem anderen."
+
+#: ui/access_rows.gd:64
+msgid "When you are stuck"
+msgstr "Wenn du nicht weiterkommst"
 
 #: ui/access_rows.gd:65
 msgid "Guide"
-msgstr ""
+msgstr "Führung"
 
 #: ui/access_rows.gd:65
 msgid "Strong"
-msgstr ""
+msgstr "Stark"
 
 #: ui/access_rows.gd:66
 msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr ""
+msgstr "Stark zeigt den Weg zum nächsten Ziel immer an und meldet sich früher, wenn du nicht weiterweißt."
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
-msgstr ""
+msgstr "Rätsel"
 
 #: ui/access_rows.gd:67
 msgid "Easier"
-msgstr ""
+msgstr "Leichter"
 
 #: ui/access_rows.gd:67
 msgid "Easier, can be skipped"
-msgstr ""
+msgstr "Leichter, überspringbar"
 
 #: ui/access_rows.gd:68
 msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr ""
+msgstr "Überspringen kannst du in Junos Tabs. Du behältst jede Belohnung."
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
-msgstr ""
+msgstr "HUD-Größe"
 
 #: ui/access_rows.gd:73
 msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr ""
+msgstr "Zähler, Ziele, Hinweise und Pfeile im Spiel. Menüs bleiben, wie sie sind."
 
 #: ui/access_rows.gd:77
 msgid "Subtitles stay"
-msgstr ""
+msgstr "Untertitel bleiben"
 
 #: ui/access_rows.gd:77
 msgid "Longer"
-msgstr ""
+msgstr "Länger"
 
 #: ui/access_rows.gd:77
 msgid "Twice as long"
-msgstr ""
+msgstr "Doppelt so lang"
 
 #: ui/access_rows.gd:78
 msgid "Names on speech bubbles"
-msgstr ""
+msgstr "Namen an Sprechblasen"
 
 #: ui/access_rows.gd:79
 msgid "Sound captions"
-msgstr ""
+msgstr "Geräusch-Untertitel"
 
 #: ui/access_rows.gd:79
 msgid "Important sounds as words, with the side they come from."
-msgstr ""
+msgstr "Wichtige Geräusche als Text, mit der Seite, von der sie kommen."
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
-msgstr ""
+msgstr "Formen zusätzlich zu Farben"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr ""
+msgstr "Roboter, Scans und die Karte zeigen ihre Bedeutung auch durch Formen. Mit einem Farbenblind-Modus immer an."
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
-msgstr ""
+msgstr "Weniger Aufblitzen"
 
 #: ui/access_rows.gd:88
 msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr ""
+msgstr "Lichter und Strahlen bleiben ruhig. In „Weniger Bewegung“ enthalten."
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -6565,7 +6569,7 @@ msgstr "Künstler"
 
 #: ui/codex_screen.gd:25
 msgid "Said lately"
-msgstr ""
+msgstr "Zuletzt gesagt"
 
 #: ui/codex_screen.gd:90
 msgid "CODEX"
@@ -6918,7 +6922,7 @@ msgstr "Gesperrt: %s"
 
 #: ui/credits_roll.gd:62
 msgid "%s  Skip"
-msgstr ""
+msgstr "%s  Überspringen"
 
 #: ui/credits_roll.gd:62
 msgid "Esc  Skip"
@@ -7325,7 +7329,7 @@ msgstr "Zurück"
 
 #: ui/garden_placer.gd:118
 msgid "Rotate"
-msgstr ""
+msgstr "Drehen"
 
 #: ui/garden_placer.gd:118 ui/letter_grid.gd:97 ui/lumi_builder.gd:212
 msgid "Done"
@@ -7349,7 +7353,7 @@ msgstr "GARTENMODUS   ·   Charme %.1f   ·   +%.1f %% Pflanzenwachstum hier"
 
 #: ui/garden_placer.gd:406
 msgid "Left click: place or pick up   Wheel: item   Middle click: rotate   Right click: done"
-msgstr ""
+msgstr "Linksklick: platzieren oder aufheben   Rad: Objekt   Mittelklick: drehen   Rechtsklick: fertig"
 
 #: ui/garden_placer.gd:408
 msgid "[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done"
@@ -7787,19 +7791,19 @@ msgstr "Garten"
 
 #: ui/juno_hub.gd:21
 msgid "Show me the way"
-msgstr ""
+msgstr "Zeig mir den Weg"
 
 #: ui/juno_hub.gd:21 ui/juno_hub.gd:352
 msgid "Finish this for me"
-msgstr ""
+msgstr "Erledige das für mich"
 
 #: ui/juno_hub.gd:24
 msgid "The way"
-msgstr ""
+msgstr "Der Weg"
 
 #: ui/juno_hub.gd:24
 msgid "Finish"
-msgstr ""
+msgstr "Erledigen"
 
 #: ui/juno_hub.gd:332
 msgid "Juno called the hover-sled."
@@ -7807,19 +7811,19 @@ msgstr "Juno hat den Schwebeschlitten gerufen."
 
 #: ui/juno_hub.gd:352
 msgid "It counts as done, and you keep every reward."
-msgstr ""
+msgstr "Es zählt als erledigt, und du behältst jede Belohnung."
 
 #: ui/juno_hub.gd:353
 msgid "Not now"
-msgstr ""
+msgstr "Nicht jetzt"
 
 #: ui/juno_hub.gd:353
 msgid "Finish it"
-msgstr ""
+msgstr "Erledigen"
 
 #: ui/juno_hub.gd:367
 msgid "There, that one is done. On to the next."
-msgstr ""
+msgstr "So, das ist erledigt. Weiter zum Nächsten."
 
 #: ui/key_hints.gd:20
 msgid "press bale"
@@ -7875,99 +7879,99 @@ msgstr "Nach unten"
 
 #: ui/key_names.gd:17
 msgid "Juno: next tab"
-msgstr ""
+msgstr "Juno: nächster Tab"
 
 #: ui/key_names.gd:17
 msgid "Juno: previous tab"
-msgstr ""
+msgstr "Juno: vorheriger Tab"
 
 #: ui/key_names.gd:18
 msgid "Mark ground"
-msgstr ""
+msgstr "Boden markieren"
 
 #: ui/key_names.gd:18
 msgid "Unmark ground"
-msgstr ""
+msgstr "Markierung löschen"
 
 #: ui/key_names.gd:18
 msgid "Send nearest robot"
-msgstr ""
+msgstr "Nächsten Roboter schicken"
 
 #: ui/key_names.gd:18
 msgid "Next job"
-msgstr ""
+msgstr "Nächste Aufgabe"
 
 #: ui/key_names.gd:19
 msgid "Fewer robots"
-msgstr ""
+msgstr "Weniger Roboter"
 
 #: ui/key_names.gd:19
 msgid "More robots"
-msgstr ""
+msgstr "Mehr Roboter"
 
 #: ui/key_names.gd:19
 msgid "Set waypoint"
-msgstr ""
+msgstr "Wegpunkt setzen"
 
 #: ui/key_names.gd:19
 msgid "Change this robot's job"
-msgstr ""
+msgstr "Aufgabe des Roboters ändern"
 
 #: ui/key_names.gd:20
 msgid "Take a photo"
-msgstr ""
+msgstr "Foto aufnehmen"
 
 #: ui/key_names.gd:20
 msgid "Hide or show the panel"
-msgstr ""
+msgstr "Panel aus- oder einblenden"
 
 #: ui/key_names.gd:20
 msgid "Hide everything"
-msgstr ""
+msgstr "Alles ausblenden"
 
 #: ui/key_names.gd:20
 msgid "Free camera"
-msgstr ""
+msgstr "Freie Kamera"
 
 #: ui/key_names.gd:21
 msgid "Camera back to Lumi"
-msgstr ""
+msgstr "Kamera zurück zu Lumi"
 
 #: ui/key_names.gd:21
 msgid "Closer"
-msgstr ""
+msgstr "Näher heran"
 
 #: ui/key_names.gd:21
 msgid "Farther away"
-msgstr ""
+msgstr "Weiter weg"
 
 #: ui/key_names.gd:21
 msgid "Camera up"
-msgstr ""
+msgstr "Kamera hoch"
 
 #: ui/key_names.gd:21
 msgid "Camera down"
-msgstr ""
+msgstr "Kamera runter"
 
 #: ui/key_names.gd:22
 msgid "Tilt left"
-msgstr ""
+msgstr "Nach links neigen"
 
 #: ui/key_names.gd:22
 msgid "Tilt right"
-msgstr ""
+msgstr "Nach rechts neigen"
 
 #: ui/key_names.gd:22
 msgid "Narrower view"
-msgstr ""
+msgstr "Engeres Sichtfeld"
 
 #: ui/key_names.gd:22
 msgid "Wider view"
-msgstr ""
+msgstr "Weiteres Sichtfeld"
 
 #: ui/key_names.gd:22
 msgid "Move faster"
-msgstr ""
+msgstr "Schneller bewegen"
 
 #: ui/key_names.gd:54 ui/key_names.gd:57
 msgctxt "key"
@@ -8136,11 +8140,11 @@ msgstr "Blockreparatur · noch %d Hexfelder"
 
 #: ui/letter_grid.gd:93
 msgid "Aa"
-msgstr ""
+msgstr "Aa"
 
 #: ui/letter_grid.gd:95
 msgid "Erase"
-msgstr ""
+msgstr "Löschen"
 
 #: ui/list_detail.gd:106
 msgid "Nothing here yet. Keep playing."
@@ -8342,11 +8346,11 @@ msgstr "Rechter Stick: drehen  ·  Trigger: zoomen"
 
 #: ui/lumi_builder.gd:168
 msgid "Left stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "Linker Stick: drehen  ·  %s und %s: zoomen"
 
 #: ui/lumi_builder.gd:168
 msgid "Right stick to turn  ·  %s and %s to zoom"
-msgstr ""
+msgstr "Rechter Stick: drehen  ·  %s und %s: zoomen"
 
 #: ui/lumi_builder.gd:205
 msgid "Randomize"
@@ -8570,19 +8574,19 @@ msgstr "%s [color=#%s]von %s[/color]"
 
 #: ui/mouse_bar.gd:12
 msgid "Walk"
-msgstr ""
+msgstr "Gehen"
 
 #: ui/mouse_bar.gd:12
 msgid "Use"
-msgstr ""
+msgstr "Benutzen"
 
 #: ui/mouse_bar.gd:12
 msgid "Boost"
-msgstr ""
+msgstr "Schub"
 
 #: ui/mouse_bar.gd:14
 msgid "Next tool"
-msgstr ""
+msgstr "Nächstes Werkzeug"
 
 #: ui/objective_card.gd:266
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
@@ -8879,55 +8883,55 @@ msgstr "FOTOMODUS   Tab"
 
 #: ui/photo_panel.gd:344
 msgid "Left stick"
-msgstr ""
+msgstr "Linker Stick"
 
 #: ui/photo_panel.gd:344
 msgid "Right stick"
-msgstr ""
+msgstr "Rechter Stick"
 
 #: ui/photo_panel.gd:344
 msgid "orbit"
-msgstr ""
+msgstr "kreisen"
 
 #: ui/photo_panel.gd:346
 msgid "Drag orbit/look"
-msgstr ""
+msgstr "Ziehen kreisen/schauen"
 
 #: ui/photo_panel.gd:347
 msgid "distance"
-msgstr ""
+msgstr "Abstand"
 
 #: ui/photo_panel.gd:347
 msgid "zoom"
-msgstr ""
+msgstr "Zoom"
 
 #: ui/photo_panel.gd:348
 msgid "height"
-msgstr ""
+msgstr "Höhe"
 
 #: ui/photo_panel.gd:348
 msgid "roll"
-msgstr ""
+msgstr "Neigung"
 
 #: ui/photo_panel.gd:349
 msgid "capture"
-msgstr ""
+msgstr "auslösen"
 
 #: ui/photo_panel.gd:349
 msgid "hide panel"
-msgstr ""
+msgstr "Panel aus"
 
 #: ui/photo_panel.gd:349
 msgid "hide UI"
-msgstr ""
+msgstr "UI aus"
 
 #: ui/photo_panel.gd:350
 msgid "orbit/free"
-msgstr ""
+msgstr "kreisen/frei"
 
 #: ui/photo_panel.gd:350
 msgid "exit"
-msgstr ""
+msgstr "beenden"
 
 #: ui/pinned_goal.gd:156
 msgid "Ready to buy"
@@ -9236,7 +9240,7 @@ msgstr "Versorgt bis zu %d Basen"
 
 #: ui/said_lately.gd:47
 msgid "Nobody has said anything yet."
-msgstr ""
+msgstr "Noch hat niemand etwas gesagt."
 
 #: ui/scratched_cd_ui.gd:95
 msgid "SCRATCHED CD"
@@ -9508,40 +9512,40 @@ msgstr "Glättet die Mausbewegung über einige Frames."
 
 #: ui/settings_panel.gd:558
 msgid "More controls"
-msgstr ""
+msgstr "Mehr Steuerung"
 
 #: ui/settings_panel.gd:558
 msgid "Old keys, menus, robot orders and photo mode."
-msgstr ""
+msgstr "Alte Tasten, Menüs, Roboterbefehle und Fotomodus."
 
 #: ui/settings_panel.gd:569
 msgid "Hide"
-msgstr ""
+msgstr "Ausblenden"
 
 #: ui/settings_panel.gd:569
 msgid "Show"
-msgstr ""
+msgstr "Anzeigen"
 
 #: ui/settings_panel.gd:576
 msgid "In play"
-msgstr ""
+msgstr "Im Spiel"
 
 #: ui/settings_panel.gd:576
 msgid "In menus"
-msgstr ""
+msgstr "In Menüs"
 
 #: ui/settings_panel.gd:577
 msgid "Robot orders"
-msgstr ""
+msgstr "Roboterbefehle"
 
 #: ui/settings_panel.gd:615
 msgctxt "remove a key"
 msgid "Clear"
-msgstr ""
+msgstr "Leeren"
 
 #: ui/settings_panel.gd:616
 msgid "Leaves it without a key and a button."
-msgstr ""
+msgstr "Danach ist weder eine Taste noch ein Knopf belegt."
 
 #: ui/settings_panel.gd:640
 msgid "press a button…"
@@ -9557,7 +9561,7 @@ msgstr "Auch: %s"
 
 #: ui/settings_panel.gd:661
 msgid "Hold %s to cancel."
-msgstr ""
+msgstr "Halte %s gedrückt, um abzubrechen."
 
 #: ui/settings_panel.gd:676
 msgid "Conflict: %s is used by both %s and %s."
@@ -9565,19 +9569,19 @@ msgstr "Konflikt: %s ist sowohl für %s als auch für %s belegt."
 
 #: ui/settings_panel.gd:823
 msgid "%s is already %s there. Choose another one."
-msgstr ""
+msgstr "%s ist dort schon mit „%s“ belegt. Wähle etwas anderes."
 
 #: ui/settings_panel.gd:824
 msgid "%s would be left without a button. Give it another one first."
-msgstr ""
+msgstr "„%s“ hätte dann keine Taste mehr. Gib der Aktion zuerst eine andere."
 
 #: ui/settings_panel.gd:829
 msgid "%s was used by %s, which is on %s now."
-msgstr ""
+msgstr "%s war mit „%s“ belegt. Dafür gilt jetzt %s."
 
 #: ui/settings_panel.gd:830
 msgid "%s is not used by %s any more."
-msgstr ""
+msgstr "%s ist nicht mehr mit „%s“ belegt."
 
 #: ui/settings_panel.gd:858
 msgid "Show control hints"
@@ -9719,152 +9723,152 @@ msgstr "Geht nicht / Gefahr"
 
 #: ui/sound_captions.gd:22
 msgid "locator ping"
-msgstr ""
+msgstr "Ortungssignal"
 
 #: ui/sound_captions.gd:23 ui/sound_captions.gd:24
 msgid "can't do that"
-msgstr ""
+msgstr "geht nicht"
 
 #: ui/sound_captions.gd:25
 msgid "chest full"
-msgstr ""
+msgstr "Brustfach voll"
 
 #: ui/sound_captions.gd:27
 msgid "workbench hums awake"
-msgstr ""
+msgstr "Werkbank brummt los"
 
 #: ui/sound_captions.gd:28
 msgid "robot starts up"
-msgstr ""
+msgstr "Roboter startet"
 
 #: ui/sound_captions.gd:29
 msgid "power building up"
-msgstr ""
+msgstr "Energie baut sich auf"
 
 #: ui/sound_captions.gd:31
 msgid "ground comes clean"
-msgstr ""
+msgstr "Boden wird sauber"
 
 #: ui/sound_captions.gd:32
 msgid "beetle squeaks"
-msgstr ""
+msgstr "Käfer quietscht"
 
 #: ui/sound_captions.gd:34
 msgid "toy duck squeaks"
-msgstr ""
+msgstr "Quietscheente quietscht"
 
 #: ui/sound_captions.gd:35
 msgid "phone ringing"
-msgstr ""
+msgstr "Telefon klingelt"
 
 #: ui/sound_captions.gd:36
 msgid "TV static"
-msgstr ""
+msgstr "Fernseher rauscht"
 
 #: ui/sound_captions.gd:37
 msgid "bell rings"
-msgstr ""
+msgstr "Glocke läutet"
 
 #: ui/sound_captions.gd:38
 msgid "electric crackle"
-msgstr ""
+msgstr "Strom knistert"
 
 #: ui/sound_captions.gd:39
 msgid "engines roar"
-msgstr ""
+msgstr "Triebwerke dröhnen"
 
 #: ui/sound_captions.gd:41
 msgid "ship's alarm"
-msgstr ""
+msgstr "Schiffsalarm"
 
 #: ui/sound_captions.gd:42
 msgid "rocket lifts off"
-msgstr ""
+msgstr "Rakete hebt ab"
 
 #: ui/sound_captions.gd:43
 msgid "engine fails"
-msgstr ""
+msgstr "Triebwerk fällt aus"
 
 #: ui/sound_captions.gd:44
 msgid "engine coughs"
-msgstr ""
+msgstr "Triebwerk stottert"
 
 #: ui/sound_captions.gd:45
 msgid "hull scrapes"
-msgstr ""
+msgstr "Rumpf schrammt"
 
 #: ui/sound_captions.gd:46
 msgid "hull creaks"
-msgstr ""
+msgstr "Rumpf knarrt"
 
 #: ui/sound_captions.gd:47
 msgid "docking clamps"
-msgstr ""
+msgstr "Andockklammern"
 
 #: ui/sound_captions.gd:48
 msgid "huge engines overhead"
-msgstr ""
+msgstr "riesige Triebwerke am Himmel"
 
 #: ui/sound_captions.gd:49
 msgid "meteor rushes past"
-msgstr ""
+msgstr "Meteor rast vorbei"
 
 #: ui/sound_captions.gd:50
 msgid "engine explodes"
-msgstr ""
+msgstr "Triebwerk explodiert"
 
 #: ui/sound_captions.gd:51
 msgid "glass dome breaks"
-msgstr ""
+msgstr "Glaskuppel zerbricht"
 
 #: ui/sound_captions.gd:52
 msgid "pod door shuts"
-msgstr ""
+msgstr "Kapseltür schließt sich"
 
 #: ui/sound_captions.gd:53
 msgid "pod crashes"
-msgstr ""
+msgstr "Kapsel schlägt auf"
 
 #: ui/sound_captions.gd:54
 msgid "ice cracks"
-msgstr ""
+msgstr "Eis knackt"
 
 #: ui/sound_captions.gd:55
 msgid "ice groans"
-msgstr ""
+msgstr "Eis ächzt"
 
 #: ui/sound_captions.gd:56
 msgid "hot metal pours"
-msgstr ""
+msgstr "heißes Metall fließt"
 
 #: ui/sound_captions.gd:57
 msgid "metal groans"
-msgstr ""
+msgstr "Metall ächzt"
 
 #: ui/sound_captions.gd:58 ui/sound_captions.gd:59 ui/sound_captions.gd:60
 msgid "birds singing"
-msgstr ""
+msgstr "Vögel singen"
 
 #: ui/sound_captions.gd:61
 msgid "duck quacks"
-msgstr ""
+msgstr "Ente quakt"
 
 #: ui/sound_captions.gd:62
 msgid "cat mews"
-msgstr ""
+msgstr "Katze miaut"
 
 #: ui/sound_captions.gd:63
 msgid "frog croaks"
-msgstr ""
+msgstr "Frosch quakt"
 
 #: ui/sound_captions.gd:64 ui/sound_captions.gd:65 ui/sound_captions.gd:66
 #: ui/sound_captions.gd:67 ui/sound_captions.gd:68 ui/sound_captions.gd:69
 msgid "machine working"
-msgstr ""
+msgstr "Maschine arbeitet"
 
 #: ui/sound_captions.gd:72
 msgid "robot at work"
-msgstr ""
+msgstr "Roboter arbeitet"
 
 #: ui/stations_panel.gd:16
 msgid "BALE AUTOMATION  &  RECYCLING"
@@ -10073,19 +10077,19 @@ msgstr "Zurück zum System"
 
 #: ui/telescope_view.gd:639
 msgid "Drag to turn, wheel to zoom."
-msgstr ""
+msgstr "Ziehen zum Drehen, Mausrad zum Zoomen."
 
 #: ui/telescope_view.gd:641
 msgid "Left stick: turn and zoom."
-msgstr ""
+msgstr "Linker Stick: drehen und zoomen."
 
 #: ui/telescope_view.gd:641
 msgid "Right stick: turn and zoom."
-msgstr ""
+msgstr "Rechter Stick: drehen und zoomen."
 
 #: ui/telescope_view.gd:642
 msgid "Hold something in the reticle to log it."
-msgstr ""
+msgstr "Halte etwas im Fadenkreuz, um es zu erfassen."
 
 #: ui/telescope_view.gd:705
 msgid ""
