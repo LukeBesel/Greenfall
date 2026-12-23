@@ -171,3 +171,21 @@ func test_kelp_shallows_has_no_coral_and_coral_reach_keeps_it() -> void:
 	var coral: TideSite = _place(_hubs()[4])
 	assert_true((kelp.get_node("Always/KelpFarm") as Node).has_meta("no_collide"), "lines and floats never wall the pilot in")
 	assert_gt(coral.find_children("Kit_*", "MeshInstance3D", true, false).size(), kelp.find_children("Kit_*", "MeshInstance3D", true, false).size())
+
+
+func test_the_museums_ground_at_home_is_free_and_low() -> void:
+	var s: TideSite = _place(_hubs()[0])
+	var hall: Rect2 = Museum.ground("tidewell")
+	var raise: float = float(Museum.setting("raise", 0.0, "tidewell"))
+	var top: float = -INF
+	for ix: int in 21:
+		for iz: int in 21:
+			var x: float = lerpf(hall.position.x, hall.end.x, ix / 20.0)
+			var z: float = lerpf(hall.position.y, hall.end.y, iz / 20.0)
+			top = maxf(top, TideSiteLooks.bed(s, x, z).x)
+	gut.p("museum ground %s, highest sand %.2f m, floor %.2f m" % [hall, top, raise])
+	assert_lt(top, raise, "the bund stays under the hall's floor")
+	var rng := RandomNumberGenerator.new()
+	for k: int in 200:
+		var p: Vector3 = TideSiteLooks.shore_spot(s, rng, 2.0, 13.0, -0.9, 1.6)
+		assert_false(p != Vector3.INF and hall.has_point(Vector2(p.x, p.z)), "no shore prop in the hall: %s" % p)

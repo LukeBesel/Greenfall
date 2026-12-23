@@ -22,7 +22,9 @@
     "warm": [1.0, 0.78, 0.46], "house": [0.86, 0.94, 1.0],
     "base_at_s": 23.0, "base_up_s": 2.4, "base_energy": 0.9, "base_range_m": 34.0, "base_height_m": 5.5
   },
-  "sound": {"tide_at_s": 7.4, "tide": ["whoosh", 0.55, -13.0], "reef_at_s": 15.0, "reef_sting": "first_sprout"},
+  "sound": {"_doc": "cues: [second, sound] of the film's own recordings (data/sound_files.json). Where none of them is in the game, the older tide sound and the bell of the planet's ambience play instead.",
+    "cues": [[0.0, "tidewell_still"], [6.6, "tidewell_tide"], [14.6, "tidewell_reef"], [16.2, "tidewell_fish"], [22.9, "tidewell_bell"], [23.3, "tidewell_lamps"], [26.9, "tidewell_watch"]],
+    "tide_at_s": 7.4, "tide": ["whoosh", 0.55, -13.0], "reef_at_s": 15.0, "reef_sting": "first_sprout"},
   "fade": {"out_s": 0.9, "in_s": 0.7},
   "lumi": {"look_at_s": 2.4, "happy_from": 0.5, "happy_to": 1.0, "happy_s": [14.0, 22.0]}
 }

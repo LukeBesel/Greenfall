@@ -624,7 +624,14 @@ func _process(delta: float) -> void:
 	var lights: Dictionary = _d.get("lights", {})
 	if _crossed(before, float(tide.get("from_s", 6.6))):
 		print("[tw-finish] %5.1f s  the tide line comes in" % _t)
-	if _crossed(before, float(snd.get("tide_at_s", 7.4))):
+	var own: bool = false  # the film's own recordings are in the game
+	for c: Array in snd.get("cues", []):
+		if not Audio.has_sound(str(c[1])):
+			continue
+		own = true
+		if _crossed(before, float(c[0])) or (before == 0.0 and float(c[0]) == 0.0):
+			Audio.film_cue(str(c[1]), 1.0, 0.0)
+	if not own and _crossed(before, float(snd.get("tide_at_s", 7.4))):
 		var cue: Array = snd.get("tide", ["whoosh", 0.55, -13.0])
 		Audio.film_cue(str(cue[0]), float(cue[1]), float(cue[2]))
 	if _crossed(before, float(reef.get("at_s", 14.6))):
@@ -634,8 +641,8 @@ func _process(delta: float) -> void:
 	if _crossed(before, float(fish.get("at_s", 16.2))):
 		print("[tw-finish] %5.1f s  fish return (%d schools)" % [_t, _schools.size()])
 	if _crossed(before, float(bell.get("at_s", 22.9))):
-		print("[tw-finish] %5.1f s  the bell buoy rings%s" % [_t, "" if _bell and _bell.stream else " (no bell sound here)"])
-		if _bell and _bell.stream:
+		print("[tw-finish] %5.1f s  the bell buoy rings%s" % [_t, "" if own or (_bell and _bell.stream) else " (no bell sound here)"])
+		if not own and _bell and _bell.stream:
 			_bell.volume_db = float(bell.get("db", -7.0))
 			_bell.pitch_scale = float(bell.get("pitch", 0.94))
 			_bell.play()

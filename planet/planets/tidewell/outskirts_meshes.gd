@@ -115,15 +115,15 @@ static func X(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
 
 # --- Routes --------------------------------------------------------------------------------
 
-## One strip of the causeway track along +Z, a unit long (scaled to its length per instance): pale
-## worn paving between two timber kerbs, skirts down the sides so it bridges a dip.
+## One strip of the causeway track along +Z, a unit long (scaled to its length per instance): a
+## boardwalk of weathered boards between two timber kerbs (outskirts_track.gdshader), skirts down the sides so it bridges a dip.
 static func _track(restored: bool) -> ArrayMesh:
 	var hw: float = 1.3
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var shell: Color = Color(0.8, 0.79, 0.74) if restored else Color(0.6, 0.59, 0.56)
-	var kerb: Color = Color(0.42, 0.36, 0.29) if restored else Color(0.36, 0.33, 0.3)
-	var parts: Array = [[-hw + 0.14, hw - 0.14, 0.0, shell], [-hw, -hw + 0.14, 0.05, kerb], [hw - 0.14, hw, 0.05, kerb]]
+	var deck := Color(1, 1, 1, 1)  # alpha: outskirts_track.gdshader's boards / kerbs
+	var kerb := Color(1, 1, 1, 0)
+	var parts: Array = [[-hw + 0.14, hw - 0.14, 0.0, deck], [-hw, -hw + 0.14, 0.05, kerb], [hw - 0.14, hw, 0.05, kerb]]
 	for pt: Array in parts:
 		var x0: float = pt[0]
 		var x1: float = pt[1]
@@ -142,17 +142,10 @@ static func _track(restored: bool) -> ArrayMesh:
 				for v2: Vector3 in q:
 					st.add_vertex(v2)
 	var m: ArrayMesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.albedo_texture = AssetLib.tex("concrete_pavement", "diff")
-	mat.uv1_triplanar = true
-	mat.uv1_world_triplanar = true
-	mat.uv1_scale = Vector3(0.35, 0.35, 0.35)
-	mat.albedo_color = Color(1.25, 1.24, 1.2)
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.15
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://planet/planets/tidewell/outskirts_track.gdshader")
+	mat.set_shader_parameter("tint", Color(0.62, 0.55, 0.46) if restored else Color(0.44, 0.4, 0.36))
+	mat.set_shader_parameter("missing", 0.0 if restored else 0.09)
 	m.surface_set_material(0, mat)
 	return m
 

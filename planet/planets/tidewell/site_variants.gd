@@ -238,10 +238,13 @@ static func sea_mesh(site: TideSite, r_out: float) -> ArrayMesh:
 static func shore_spot(site: TideSite, rng: RandomNumberGenerator, d0: float, d1: float, y0: float, y1: float) -> Vector3:
 	var c: Vector2 = site.land["c"]
 	var half: Vector2 = site.land["half"]
+	# The Museum stands on the west shore of the home yard once it is built: nothing goes there,
+	# and no palm so near that its crown hangs over the roof.
+	var hall := Museum.ground("tidewell").grow(4.5) if site.variant == "home" else Rect2()
 	for k: int in 40:
 		var p := Vector3(c.x + rng.randf_range(-1.0, 1.0) * (half.x + d1), 0, c.y + rng.randf_range(-1.0, 1.0) * (half.y + d1))
 		var d: float = pan_d(site.land, p.x, p.z)
-		if d < d0 or d > d1 or site._on_deck(p) or absf(p.x) < 13.0 and p.z < -10.0:
+		if d < d0 or d > d1 or site._on_deck(p) or absf(p.x) < 13.0 and p.z < -10.0 or hall.has_point(Vector2(p.x, p.z)):
 			continue
 		p.y = bed(site, p.x, p.z).x
 		if p.y >= y0 and p.y <= y1:
