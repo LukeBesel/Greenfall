@@ -253,6 +253,7 @@ static func _intro() -> void:
 	if DevHooks.has("rusher"):  # tools/rusher.gd hammers Esc from the first frame
 		(load("res://tools/rusher.gd") as GDScript).call("attach", _tree)
 		await _wait(func() -> bool: return not intro.busy(), 60.0)
+		await _wait(_input_on, 10.0)  # one Esc too many opens the pause menu, the rusher's next one shuts it
 		_check(not intro.busy() and _input_on(), "intro: a hammered Esc skips it and gives the controls")
 		return
 	await _secs(4.0)

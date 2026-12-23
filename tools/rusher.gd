@@ -218,7 +218,8 @@ static func through_the_ending() -> void:
 		i += 1
 	print("%s hammered through the ending in %.1f real s, %d keys, first seen at %s, step '%s'" % [TAG, (Time.get_ticks_msec() - t0) / 1000.0, i, str(saw), VerdanceEnding.step()])
 	WalkOpening._check(VerdanceEnding.onward_done(), "the hammered ending is over")
-	for what: String in ["numbers", "credits", "card"]:
+	# No "next planet" card for a player who has already been to Ochre.
+	for what: String in ["numbers", "credits", "card"] if Homeward.world_of(1) < 0 else ["numbers", "credits"]:
 		WalkOpening._check(saw.has(what), "the hammered ending still showed the %s" % what)
 	await _settle("the hammered ending")
 
@@ -229,12 +230,21 @@ static func leave_now() -> void:
 	var w := WalkOpening._w
 	print("%s %.1f min  leaving at %.2f%%: owed '%s', drive %d, drive blocker '%s', %s" % [TAG, FullRunLog.now_min(),
 		WalkOpening._so.sites.planet_fraction() * 100.0, EndingWatch.owed(), Homeward.drive(), Homeward.drive_blocker(), FullRunLog.status(WalkOpening._so)])
+	# The robots' next load often brings the last cubes for the drive.
+	await WalkOpening._wait(func() -> bool: return Homeward.drive_blocker() == "" or VerdanceEnding.playing, 200.0)
+	print("%s %.1f min  the drive can be paid: %s, called %s, owed '%s'" % [TAG, FullRunLog.now_min(), str(Homeward.drive_blocker() == ""),
+		str(GameState.flags.get(EndingWatch.CALLED, false)), EndingWatch.owed()])
 	var trips := load("res://tools/walk_opening_drive.gd") as GDScript
 	for to: int in [1, 0]:
-		await trips.call("_fly", to, false, {})
-		for f: String in WalkOpening._fails:
-			print("%s on the flight to planet %d: %s" % [TAG, to, f])
-		WalkOpening._fails.clear()
+		for i: int in 3:  # its "full approach" check fails here: the rusher skips the flight
+			if Homeward.current_planet() == to:
+				break
+			await _settle("before the flight to planet %d" % to)
+			await WalkOpening._secs(3.0)
+			await trips.call("_fly", to, false, {})
+			for f: String in WalkOpening._fails:
+				print("%s on the flight to planet %d, try %d: %s" % [TAG, to, i + 1, f])
+			WalkOpening._fails.clear()
 		print("%s %.1f min  on planet %d, ending step '%s', called %s, owed '%s'" % [TAG, FullRunLog.now_min(), Homeward.current_planet(),
 			VerdanceEnding.step(), str(GameState.flags.get(EndingWatch.CALLED, false)), EndingWatch.owed()])
 		if Homeward.current_planet() != to:
