@@ -647,19 +647,18 @@ static func _open_rocket(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var p: Patch = so.w.get("patch") as Patch
 	var xf: Transform3D = os_.sm.pad_xf(os_.rocket_site())
-	var ia: Interactables = so.w.get("interactables") as Interactables
 	for off: Vector3 in [Vector3(4.5, 0, 3.0), Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0)]:
-		if ia and ia.prompt(p.global_position) == os_.rocket_prompt():
+		if p.prompt == os_.rocket_prompt():
 			break
 		_stand(so, p, xf * off, xf.origin)
-		await _frames(so.w.get_tree(), 6)
-		if ia == null or ia.prompt(p.global_position) == os_.rocket_prompt():
+		await so.w.get_tree().create_timer(0.3, true, false, true).timeout
+		if p.prompt == os_.rocket_prompt():  # what the screen says: a bale or a parked sled on this side has E
 			break
 	await _tap(so.w.get_tree(), "interact")
 	await _frames(so.w.get_tree(), 6)
 	if not os_.picker.is_open:
-		print("%s   at the rocket: prompt '%s', wanted '%s', %.1f m from the pad, input %s, paused %s, a screen open %s" % [TAG, ia.prompt(p.global_position) if ia else "", os_.rocket_prompt(),
-			p.global_position.distance_to(xf.origin), (p.input as PlayerInput).enabled, so.w.get_tree().paused, so.w.call("any_modal_open")])
+		print("%s   at the rocket the screen offered '%s', %.1f m from the pad, input %s, a screen open %s" % [TAG, p.prompt,
+			p.global_position.distance_to(xf.origin), (p.input as PlayerInput).enabled, so.w.call("any_modal_open")])
 	_check(os_.picker.is_open, "E at the rocket opens its list")
 
 
