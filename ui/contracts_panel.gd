@@ -18,26 +18,25 @@ var _row_refs: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", 12)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 14)
 	add_child(head)
-	var t: Label = BenchKit.title(tr("Requests"))
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
+	# The tab above already says "Requests": say how they work instead.
+	head.add_child(BenchKit.body(tr("Requests start on their own. Do the work, then claim the reward here."), UITheme.MUTED, 16))
 	_done = UITheme.label("", BenchKit.BODY_SIZE, UITheme.MUTED)
 	_done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_done)
-	var lc: Array = BenchKit.card(Color(UITheme.GOLD, 0.7))
+	var lc: Array = BenchKit.card(Color(BenchKit.HOLO, 0.4))
 	_live_card = lc[0]
 	add_child(_live_card)
-	_live = BenchKit.body("", UITheme.GOLD, 19)
+	_live = BenchKit.body("", UITheme.CREAM, 17)
 	(lc[1] as VBoxContainer).add_child(_live)
 	_rows = VBoxContainer.new()
-	_rows.add_theme_constant_override("separation", 10)
+	_rows.add_theme_constant_override("separation", 8)
 	add_child(_rows)
-	_sort_hint = BenchKit.body("", BenchKit.HOLO, 19)
+	_sort_hint = BenchKit.body("", BenchKit.HOLO, 17)
 	add_child(_sort_hint)
 	_next = BenchKit.body("", UITheme.CREAM)
 	add_child(_next)
@@ -145,34 +144,38 @@ func _rebuild() -> void:
 		var st: String = str(s.get("state", "wait"))
 		var done: bool = st == "done"
 		var pc := PanelContainer.new()
-		pc.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if done else Color(BenchKit.HOLO, 0.22), BenchKit.CARD_BG, 0.9 if done else 0.3, 10, 12))
+		pc.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.4 if done else 0.14), 1, 12))
 		_rows.add_child(pc)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)
 		pc.add_child(row)
 		var refs: Dictionary = {"i": i}
 		var text: String = tr("A new request is on its way") if st == "wait" else Contracts.text_of(s)
-		var tl: Label = UITheme.label(text, 21, UITheme.CREAM if st != "wait" else UITheme.MUTED)
+		var job := VBoxContainer.new()
+		job.add_theme_constant_override("separation", 8)
+		job.alignment = BoxContainer.ALIGNMENT_CENTER
+		job.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(job)
+		var tl: Label = BenchKit.body(text, UITheme.CREAM if st != "wait" else UITheme.MUTED, 18)
 		tl.add_theme_constant_override("outline_size", 0)
-		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tl.clip_text = true
-		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(tl)
-		var cnt: Label = UITheme.label("", 20, UITheme.MUTED)
+		job.add_child(tl)
+		if st == "active":
+			refs["bar"] = FabricatorPanel.assembly_bar()
+			job.add_child(refs["bar"])
+		var cnt: Label = UITheme.label("", 17, UITheme.MUTED)
 		cnt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		cnt.custom_minimum_size = Vector2(90, 0)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(cnt)
 		refs["count"] = cnt
 		if st != "wait":
-			var pay := BenchKit.CostRow.new(22, 20)
+			var pay := BenchKit.CostRow.new(20, 17)
 			pay.custom_minimum_size = Vector2(110, 0)
 			pay.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			var pid: String = "parts" if str(s.get("pay", "cubes")) == "parts" else "cubes"
-			pay.add_child(UITheme.label("+", 20, UITheme.GREEN))
-			pay.add_child(CurrencyIcon.new(pid, 22.0))
-			var al: Label = UITheme.label("", 20, UITheme.GREEN)
+			pay.add_child(UITheme.label("+", 17, UITheme.CREAM))
+			pay.add_child(CurrencyIcon.new(pid, 20.0))
+			var al: Label = UITheme.label("", 17, UITheme.CREAM)
 			al.add_theme_constant_override("outline_size", 0)
 			pay.add_child(al)
 			refs["reward"] = al
@@ -185,7 +188,7 @@ func _rebuild() -> void:
 			b.focus_mode = Control.FOCUS_NONE
 		elif i >= focused and target == null:
 			target = b
-		b.visible = st != "wait"
+		b.visible = done  # an open request shows its progress bar instead of a dead button
 		b.pressed.connect(func() -> void:
 			var c: Contracts = _contracts()
 			if c and c.claim(i) > 0.0:
@@ -229,3 +232,5 @@ func _tick() -> void:
 				var have: float = Contracts.count_of(s, c.live_value(s)) if c else 0.0
 				cnt.text = "%d / %d" % [int(have), int(s.get("n", 1))]
 				cnt.add_theme_color_override("font_color", UITheme.CREAM)
+				if refs.has("bar"):
+					(refs["bar"] as ProgressBar).value = clampf(have / maxf(float(s.get("n", 1)), 1.0), 0.0, 1.0)
