@@ -524,7 +524,7 @@ func _card() -> String:
 		if _shy_t > 0.0:
 			return tr("It is afraid of the boat. Wait until it comes up again, then go slowly.")
 		if _drag_left > 0.0:
-			return tr("It drags the nets on. Stay beside it.")
+			return tr("It is dragging the nets. Stay beside it.")
 		return tr("Bring the boat slowly alongside and cut the net.")
 	if now == 4:
 		var k: int = _next_bell()
@@ -536,7 +536,7 @@ func _card() -> String:
 			return tr("The bell frightens it. Tie the clapper.")
 		return tr("Sail slowly ahead. It follows the boat.")
 	if now == 5:
-		return tr("The last bit, out to deep water. It is right behind you.") if _deep_t < 0.0 else tr("Listen.")
+		return tr("The last stretch, out to deep water. It is right behind you.") if _deep_t < 0.0 else tr("Listen.")
 	return ""
 
 
@@ -746,7 +746,7 @@ func _quiet(k: int) -> void:
 	Audio.play("sweep", 1.1, -4.0)
 	whale.blow()
 	if part_now() == 5:
-		EventBus.toast.emit(tr("The last bell is quiet. Listen how still it is now."), "story")
+		EventBus.toast.emit(tr("The last bell is quiet. Listen to how still it is now."), "story")
 
 
 var _clang_t: float = 3.0

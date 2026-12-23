@@ -563,7 +563,7 @@ func _take() -> void:
 		_to(Phase.SETTLE)
 		return
 	tries += 1
-	_miss.text = tr("The hair line isn't on what the note describes yet.")
+	_miss.text = tr("The thin line isn't where the note says yet.")
 	_miss_t = MISS_S
 	Sounds.play("glass_miss", "clunk", 1.5, -16.0)
 
