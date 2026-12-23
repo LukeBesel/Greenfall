@@ -2631,6 +2631,14 @@
   "pt_BR": "A torre está de pé e o WREN consegue ouvir o porto.",
   "zh_CN": "信号塔立起来了，WREN 能听到港口的声音。"
  },
+ "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.": {
+  "de": "Der Müll auf diesem Planeten ist zäher, deshalb räumt er nur mit %d %% Tempo auf. Der %s ist dafür gebaut und arbeitet mit vollem Tempo.",
+  "es": "La basura de este planeta es más difícil de quitar, así que limpia al %d%% de velocidad. El %s está hecho para ella y trabaja a toda velocidad.",
+  "fr": "Les déchets de cette planète sont plus durs à enlever, alors il nettoie à %d %% de sa vitesse. Le %s est fait pour ça et travaille à pleine vitesse.",
+  "ja": "この惑星のゴミは片づけにくいので、%d%%の速さで掃除する。%sはそのために作られているので、全速で働く。",
+  "pt_BR": "O lixo deste planeta é mais difícil de tirar, então ele limpa a %d%% da velocidade. O %s foi feito para isso e trabalha em velocidade máxima.",
+  "zh_CN": "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
+ },
  "The truck's tank is still full. That fuel is for our last flight home.": {
   "de": "Der Tank des Lasters ist noch voll. Der Treibstoff ist für unseren letzten Heimflug.",
   "es": "El depósito del camión sigue lleno. Ese combustible es para nuestro último vuelo a casa.",

@@ -288,18 +288,15 @@ func restore_queued(cube: JunkCube, record: Dictionary) -> void:
 # --- Construction -------------------------------------------------------------------
 
 func _build() -> void:
-	# [v6yard] The model is MachineArt's kit recycler (systems/camp/machine_art.gd): one body mesh,
-	# two drums sharing a mesh. Colours and the sign: data/machine_art.json.
-	var body: MeshInstance3D = MachineArt.recycler_body(THROAT, PAD_LOCAL, PAD_HALF).mi(0.15, "Body")
-	add_child(body)
-	YardArt.set_powered(body, true)
-	var drum: MeshInstance3D = MachineArt.recycler_drum().mi(0.15, "Drum")
+	# The model is the yard kit's recycler (systems/camp/machines/recycler_model.gd, built by
+	# tools/yard_build/machines/recycler.py): one body mesh, two drums sharing a mesh. The sign:
+	# data/machine_art.json.
+	RecyclerModel.body(self)
 	for zz: float in [THROAT.z - 0.2, THROAT.z + 0.2]:
 		var piv := Node3D.new()
 		piv.position = Vector3(0, 1.03, zz)
 		add_child(piv)
-		var dm: MeshInstance3D = drum if _drums.is_empty() else drum.duplicate() as MeshInstance3D
-		piv.add_child(dm)
+		RecyclerModel.drum(piv, not _drums.is_empty())
 		_drums.append(piv)
 	# The smelter's peephole and its light (they glow with the work), the ingots, the beacon.
 	_glow_mat = Mats.lamp(Color(1.0, 0.45, 0.1), 2.0)

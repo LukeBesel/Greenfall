@@ -29,6 +29,9 @@ const SHOTS: Dictionary = {
 	"baler": [Vector3(70.4, 3.4, 6.2), Vector3(66.2, 1.9, -0.8)],
 	"baler_back": [Vector3(62.0, 3.6, -7.0), Vector3(66.0, 1.8, -1.0)],
 	"belt": [Vector3(61.0, 3.6, 5.6), Vector3(56.2, 0.9, -0.6)],
+	"belt_back": [Vector3(50.5, 2.6, -7.2), Vector3(55.6, 0.7, -1.2)],
+	"belt_close": [Vector3(59.6, 1.7, 2.6), Vector3(56.6, 0.5, -0.9)],
+	"belt_far": [Vector3(78.0, 9.0, 24.0), Vector3(55.0, 0.5, -1.0)],
 	"signs": [Vector3(130.0, 2.6, 7.5), Vector3(130.0, 1.6, 0.0)],
 	"pod": [Vector3(152.5, 2.4, 5.5), Vector3(150.0, 1.3, 0.0)],
 	"lm_water_tower": [Vector3(16.0, 9.0, 232.0), Vector3(0.0, 9.0, 200.0)],
@@ -42,6 +45,8 @@ const SHOTS: Dictionary = {
 	"lm_old_bus": [Vector3(427.0, 4.5, 213.0), Vector3(420.0, 1.6, 200.5)],
 	"lm_lighthouse": [Vector3(492.0, 7.0, 226.0), Vector3(480.0, 9.5, 200.0)],
 	"recycler": [Vector3(75.5, 3.6, 6.5), Vector3(71.3, 1.2, 0.0)],
+	"recycler_back": [Vector3(66.6, 3.0, -4.6), Vector3(71.2, 1.1, -0.2)],
+	"recycler_top": [Vector3(72.6, 3.4, 2.6), Vector3(72.0, 1.0, 0.2)],
 	# [v7pod] the crashed pod at each repair stage, in its crash pose (CrashSite), door toward +Z:
 	# pod_in<N> looks straight into the open hatch, pod_q<N> from a three-quarter angle.
 	"pod_in0": [Vector3(200.0, 1.25, 3.3), Vector3(200.0, 0.85, 0.0)],
@@ -205,11 +210,11 @@ var dressing: Node3D  # holds the stand-in YardSlab (StreetDressing's)
 func _build_yard() -> void:
 	_board(BOARD_POS + Vector3(-1.3, 0, 0), true, true)
 	_board(Vector3(20.0, 0, 0.0), false, false)
-	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "Locker")  # systems/camp/locker_cabinet.gd
+	var lk := Node3D.new()  # systems/camp/locker_cabinet.gd
 	lk.position = Vector3(-6.4, 0, 4.6)
 	lk.rotation.y = deg_to_rad(90.0)
 	add_child(lk)
-	YardArt.set_powered(lk, true)
+	YardModels.locker(lk)
 
 
 ## Batch 2: compost press, CD player stand, robot nursery (models only, no gameplay nodes).
@@ -244,6 +249,10 @@ func _build_stations() -> void:
 	cv.position = Vector3(50.0, 0, 0)  # [v6yard] clear of the baler
 	add_child(cv)
 	cv.process_mode = Node.PROCESS_MODE_DISABLED
+	if DevHooks.has("belt-incline"):  # the recycler's steep run and its short head, as Stations lays them
+		var hp: Vector3 = cv.hopper_pos()
+		var up: Array[Vector3] = [hp + Vector3(0, 0.16, -0.95), hp + Vector3(0, 1.45, -2.65), hp + Vector3(0, 1.45, -3.38)]
+		cv.call("_add_line", up, "recycler")
 	var ab := AutoBaler.new()
 	ab.position = Vector3(66.0, 0, -1.0)
 	add_child(ab)
@@ -344,7 +353,7 @@ func _build_bases() -> void:
 	bay.position = Vector3(140, 0, -12)
 	add_child(bay)
 	YardArt.set_powered(YardModels.bot_bay(bay)[1], DevHooks.has("bay-busy"))
-	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
+	var lk := Node3D.new()
 	lk.position = Vector3(146, 0, -12)
 	add_child(lk)
-	YardArt.set_powered(lk, true)
+	YardModels.locker(lk)

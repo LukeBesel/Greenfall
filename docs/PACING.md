@@ -1,5 +1,14 @@
 # Pacing sheet · 13 December 2026
 
+## The two slow spots, 23 December 2026
+
+Same start save each, one run each, game minutes. Details in [QA_LOG.md](QA_LOG.md).
+
+| Stretch | Before | After |
+|---|---:|---:|
+| West bank done, player hires only what the card asks for | 48.2 | 42.5 |
+| 15% clean, from the last base at 97.8 | 120.2 | 120.3 |
+
 ## Two full runs to the ending, 22 December 2026 (build 5bf57d3b)
 
 One headless run each, real keys and clicks, seed 4471, game minutes. The opening ran at 6x and

@@ -77,7 +77,7 @@ func update(crew: SphereCrew) -> void:
 		return
 	if not crew.swarm or crew.swarm.obstacles.is_empty():
 		return
-	for unit: Dictionary in crew.units:
+	for unit: Dictionary in crew.near_units():
 		var bot: SphereBot = unit.bot
 		if not bot:
 			continue

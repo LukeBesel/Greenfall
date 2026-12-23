@@ -202,9 +202,10 @@ job_walk_goals() {
 }
 
 job_walk_museum() {
-	# From the end of Verdance's ending to a plaque in the built Museum (tools/walk_museum.gd).
-	run walk_museum -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=check_exit_museum_$$
-	run walk_museum_reload -- --orbit --no-intro --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
+	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_reload -- --orbit --no-intro --open-planets --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_last -- --fresh --orbit --no-intro --open-planets --orbit-planet=anvil --walk-museum --museum-guide --save-dir=check_exit_museum_last_$$
 }
 
 job_walk_home() {

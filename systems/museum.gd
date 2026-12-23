@@ -3,13 +3,17 @@ extends Node3D
 ## [eggs2] Lumi's collection and the Museum (data/museum.json). Every collectible in the game is an
 ## exhibit: picked-up gnomes, Biscuit's shell, the time capsule, the last broadcast, the memory
 ## shards, trinkets, curiosities, planet relics and personal keepsakes. The Codex lists the
-## collection anywhere. One hall at Landing Yard holds a plinth for each entry. Filling every
-## plinth is the 100% goal: flags.museum_complete, the "museum_complete" achievement and a small
-## moment (the gnomes salute). Other planets plug in by adding exhibits (kind relic / flag / egg).
+## collection anywhere. Every planet has a Museum of its own at its home base, for what was found on
+## that planet: it can be built once Lumi has reached a planet after it. The last planet's Museum is
+## the whole one, with a place for every find of every planet, so an empty place is a find still out
+## there. Filling it is the 100% goal: flags.museum_complete, the "museum_complete" achievement and a
+## small moment (the gnomes salute). A planet needs only data: its entry under "planets" in
+## data/museum.json, or its own data/planets/<id>/museum.json (docs/ADJUSTING.md, "The Museum").
 
 const PATH: String = "res://data/museum.json"
 const NEAR_M := 60.0         # finds are set out once Lumi is this close
 const FILL_MS := 3.0         # and take no more of a frame than this
+const DOOR_M := 3.0          # and the ground before the door stays free of trash
 const FOCUS_M := 2.1         # how close E reads a plaque from
 const LABEL_M := 15.0
 const FieldRelics := preload("res://systems/field_relics.gd")
@@ -22,6 +26,9 @@ static var _shard_total: int = -1
 static var _small: Dictionary = {}  # curiosity id -> its model, baked for a shelf
 
 var world: Node
+var planet := ""             # whose Museum this is
+var _list: Array = []        # the exhibits it shows
+var _w := 0.0
 var plinths: Dictionary = {}  # exhibit id -> Node3D (the plinth)
 var gnome_bed: EggDisplay
 var _refresh_in := 0.0
@@ -48,7 +55,34 @@ static func cfg() -> Dictionary:
 				_cfg["exhibits"].append({"id": str(d["id"]), "kind": "treasure",
 					"planet": planet, "name": d["name"], "hint": d["hint"], "note": d["note"],
 					"site": int(d["site"]), "prop": d["kind"], "shape": "box", "color": "#ffb342"})
+		for k: int in Homeward.planets().size():
+			var id: String = str(Homeward.planet_def(k)["id"])
+			var own: Dictionary = PlanetFiles.read(id, "museum.json").duplicate(true)
+			for x: Dictionary in own.get("exhibits", []):
+				x["planet"] = id
+				_cfg["exhibits"].append(x)
+			own.erase("exhibits")
+			if not _cfg["planets"].has(id):
+				_cfg["planets"][id] = {}
+			PlanetCfg.deep_merge(_cfg["planets"][id], own)
 	return _cfg
+
+
+## The planet Lumi is on. Dev (--museum-planet=ID): another planet's hall, for pictures.
+static func here() -> String:
+	var dev: String = DevHooks.get_s("museum-planet", "")
+	return dev if dev != "" else PlanetCfg.current_or("verdance")
+
+
+## A setting of a planet's Museum, or the one all of them share.
+static func setting(key: String, fallback: Variant = null, planet_: String = here()) -> Variant:
+	var own: Dictionary = (cfg()["planets"] as Dictionary).get(planet_, {})
+	return own.get(key, cfg().get(key, fallback))
+
+
+## The last planet's Museum holds the finds of all of them.
+static func whole(planet_: String = here()) -> bool:
+	return Homeward.planet_index(planet_) == Homeward.planets().size() - 1
 
 
 ## The exhibits the collection lists and the Museum shows. [one planet] Without the ones found
@@ -60,6 +94,55 @@ static func exhibits() -> Array:
 	return all.filter(func(x: Dictionary) -> bool: return not OnePlanet.planet_closed(str(x.get("planet", ""))))
 
 
+## What one planet's Museum shows: its own finds, or everything on the last planet. The CDs come from
+## the planet they lie on. A curiosity that turns up on every planet counts as the first planet's,
+## where Lumi can find it first; one that lies on a single planet has a plinth there.
+static func shown(planet_: String = here()) -> Array:
+	if whole(planet_):
+		return exhibits()
+	var out: Array = exhibits().filter(func(x: Dictionary) -> bool: return str(x.get("planet", "")) == planet_)
+	for x: Dictionary in exhibits():
+		if str(x.get("planet", "")) != "all" or str(x["kind"]) == "trinkets":
+			continue
+		var own: Dictionary = x.duplicate()
+		own["scope"] = planet_
+		if str(x["kind"]) == "cds" and not cd_ids(planet_).is_empty():
+			out.append(own)
+		elif str(x["kind"]) == "eggs":
+			if Homeward.planet_index(planet_) == 0:
+				out.append(own)
+			else:
+				for e: Dictionary in Codex.egg_defs():
+					if str(e["id"]) in egg_ids(planet_):
+						out.append({"id": "egg_" + str(e["id"]), "kind": "egg", "ref": e["id"], "name": e["name"],
+							"hint": e.get("hint", ""), "planet": planet_, "prop": e.get("kind", e["id"]), "shape": "star"})
+	return out
+
+
+## The curiosities that belong to a planet ("" for all of them).
+static func egg_ids(planet_: String = "") -> Array[String]:
+	var out: Array[String] = []
+	for e: Dictionary in Codex.egg_defs():
+		if Codex.egg_hidden(e):
+			continue
+		var home: String = str(Homeward.planet_def(0)["id"])
+		match str(e.get("where", "")):
+			"frontier":
+				home = str((EggPropsLate.frontier_sites().get(str(e.get("biome", "")), {}) as Dictionary).get("planet", ""))
+			"new_world":
+				home = ""
+		if planet_ == "" or home == planet_:
+			out.append(str(e["id"]))
+	return out
+
+
+## The CDs that lie on a planet ("" for all of them).
+static func cd_ids(planet_: String = "") -> Array[String]:
+	if planet_ == "":
+		return Tunes.listed()
+	return Tunes.listed().filter(func(id: String) -> bool: return Tunes.where_found(id) == planet_)
+
+
 static func exhibit(id: String) -> Dictionary:
 	for x: Dictionary in cfg().get("exhibits", []):
 		if str(x["id"]) == id:
@@ -68,7 +151,7 @@ static func exhibit(id: String) -> Dictionary:
 
 
 static func cost() -> Dictionary:
-	return cfg().get("cost", {})
+	return setting("cost", {})
 
 
 ## [have, total] for one exhibit.
@@ -86,6 +169,9 @@ static func progress(x: Dictionary) -> Vector2i:
 					total = int(e.get("parts", 1))
 			return Vector2i(mini(Codex.kept_parts(ref).size(), total), total)
 		"eggs":
+			if x.has("scope"):
+				var ids: Array[String] = egg_ids(str(x["scope"]))
+				return Vector2i(ids.filter(Codex.kept_curiosity).size(), maxi(ids.size(), 1))
 			return Vector2i(Codex.curiosities_found(), Codex.curiosities_total())
 		"shards":
 			if _shard_total < 0:
@@ -96,7 +182,7 @@ static func progress(x: Dictionary) -> Vector2i:
 		"relic":
 			return Vector2i(1 if ref in Homeward.relics() else 0, 1)
 		"cds":
-			var cds: Array[String] = Tunes.listed()
+			var cds: Array[String] = cd_ids(str(x.get("scope", "")))
 			return Vector2i(cds.filter(func(id: String) -> bool: return Tunes.is_found(id)).size(), maxi(cds.size(), 1))
 		"visions":
 			return Vector2i(VisionTvs.found_ids().size(), maxi(VisionTvs.total(), 1))
@@ -121,9 +207,9 @@ static func is_full(x: Dictionary) -> bool:
 	return p.x >= p.y
 
 
-## Exhibits that are full / all exhibits.
-static func filled() -> int:
-	return exhibits().filter(func(x: Dictionary) -> bool: return is_full(x)).size()
+## How many exhibits are full, of the whole collection or of `list`.
+static func filled(list: Array = exhibits()) -> int:
+	return list.filter(func(x: Dictionary) -> bool: return is_full(x)).size()
 
 
 static func complete() -> bool:
@@ -144,84 +230,97 @@ static func built() -> bool:
 	return bool(GameState.flags.get("museum_built", false))
 
 
-## The hall is optional. Offer it once Verdance's ending has played, or when the six towns can keep
-## working without Lumi. Saves from the original campaign retain their unlock on return.
-static func unlocked() -> bool:
-	if built() or Homeward.answered() or DevHooks.has("museum") or DevHooks.has("museum-built"):
+## The hall is optional, and for later: a planet's Museum opens once Lumi has been to a planet after
+## it, the last planet's when Lumi gets there. One that stands already stays.
+static func unlocked(planet_: String = here()) -> bool:
+	if built() or DevHooks.has("museum") or DevHooks.has("museum-built"):
 		return true
-	if after_ending():
-		return true
-	return Homeward.current_planet() == 0 and Homeward.leave_ready(0) \
-		and HubPlan.restored_main("verdance") >= HubPlan.main_total("verdance")
+	if whole(planet_):
+		return not OnePlanet.on()
+	for k: int in range(Homeward.planet_index(planet_) + 1, Homeward.planets().size()):
+		if Homeward.world_of(k) >= 0:
+			return true
+	return false
 
 
-## Verdance's ending is behind Lumi: seen, or flown past in an older save.
-static func after_ending() -> bool:
-	return Homeward.current_planet() == 0 and (VerdanceEnding.onward_done() or VerdanceEnding.seen() or Homeward.world_of(1) >= 0)
-
-
+## Lumi is at the planet's home base, where its Museum stands.
 static func site_here(w: Node) -> bool:
 	if DevHooks.has("museum-here"):
 		return true
+	var sites: OrbitSites = OrbitSites.of(w) if w else null
+	if sites:
+		return sites.sm != null and sites.sm.nearest == 0
 	return Homeward.at_home_site(w)
 
 
 static func blocker() -> String:
 	if not unlocked():
-		return TranslationServer.translate("Wake all six bases and reach Verdance's departure goal.")
+		return TranslationServer.translate("Reach the next planet first.")
 	if not GameState.can_afford_all(cost()):
 		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
 	return ""
 
 
-## Marks the Museum complete once every plinth is full (true the first time).
+## Marks the collection complete once every place in the last planet's Museum is full (true the first time).
 static func check_complete() -> bool:
-	if bool(GameState.flags.get("museum_complete", false)) or not built() or not complete():
+	if bool(GameState.flags.get("museum_complete", false)) or not built() or not whole() or not complete():
 		return false
 	GameState.flags["museum_complete"] = true
 	return true
 
 
-## True the first time every find of Verdance itself has its place: the big finish on the way to the rest.
-static func check_verdance() -> bool:
-	if bool(GameState.flags.get("museum_verdance", false)) or not built():
+## True the first time every find of this planet has its place: a finish on the way to the whole.
+static func check_planet(planet_: String = here()) -> bool:
+	var flag: String = "museum_" + planet_
+	if whole(planet_) or bool(GameState.flags.get(flag, false)) or not built():
 		return false
-	for x: Dictionary in exhibits():
-		if str(x.get("planet", "")) == "verdance" and not is_full(x):
-			return false
-	GameState.flags["museum_verdance"] = true
+	if not shown(planet_).all(is_full):
+		return false
+	GameState.flags[flag] = true
 	return true
 
 
 ## [full, all] exhibits of one planet ("all": the ones found everywhere).
-static func tally(planet: String) -> Vector2i:
+static func tally(planet_: String) -> Vector2i:
 	var out := Vector2i.ZERO
 	for x: Dictionary in exhibits():
-		if str(x.get("planet", "all")) == planet:
+		if str(x.get("planet", "all")) == planet_:
 			out += Vector2i(1 if is_full(x) else 0, 1)
 	return out
 
 
-## The exhibits that stand on plinths, row by row from the door (data/museum.json "rows"). An exhibit
-## no row names joins the last one that has room.
-static func rows() -> Array:
+## The exhibits that stand on plinths, row by row from the door ("rows" in the data). One that no row
+## names joins the last row with room: eight to a row in a planet that lists its rows, else four.
+static func rows(planet_: String = here()) -> Array:
 	var left: Dictionary = {}
-	for x: Dictionary in exhibits():
+	for x: Dictionary in shown(planet_):
 		if not str(x["kind"]) in CASES:
 			left[str(x["id"])] = true
 	var out: Array = []
-	for r: Array in cfg().get("rows", []):
+	var longest := 4
+	for r: Array in setting("rows", [], planet_):
 		var row: Array[String] = []
 		for id: Variant in r:
 			if left.erase(str(id)):
 				row.append(str(id))
 		if not row.is_empty():
 			out.append(row)
+		if r.size() > 4:
+			longest = 8
 	for id: String in left:
-		if out.is_empty() or (out[-1] as Array).size() >= 8:
+		if out.is_empty() or (out[-1] as Array).size() >= longest:
 			out.append([] as Array[String])
 		(out[-1] as Array).append(id)
 	return out
+
+
+## The hall's width and depth, from its rows.
+static func size(planet_: String = here()) -> Vector2:
+	var placed: Array = rows(planet_)
+	var longest := 0
+	for r: Array in placed:
+		longest = maxi(longest, r.size())
+	return Vector2(MuseumHall.width(longest), MuseumHall.depth(maxi(placed.size(), 2)))
 
 
 ## Dev (--museum-sample): a partly filled collection, for screenshots.
@@ -241,7 +340,9 @@ static func dev_sample() -> void:
 			(Tunes.st()["found"] as Array).append(id)
 	for d: Dictionary in FieldRelics.catalog().slice(0, 3):
 		Codex.unlock("relics:" + str(d["id"]))
-	GameState.flags["treasures"] = ids_of.call(Treasures.list("verdance").slice(0, 5))
+	GameState.flags["treasures"] = []
+	for planet_: String in Treasures.planets():
+		GameState.flags["treasures"].append_array(ids_of.call(Treasures.list(planet_).slice(0, -1)))
 
 
 # --- In the world -----------------------------------------------------------------------
@@ -251,7 +352,7 @@ static func attach(w: Node) -> Museum:
 		return null
 	if w.has_node("Museum"):
 		return w.get_node("Museum") as Museum
-	if not site_here(w) and not (built() and Homeward.current_planet() == 0):
+	if not site_here(w) and not built():
 		return null
 	var m := Museum.new()
 	m.name = "Museum"
@@ -262,19 +363,21 @@ static func attach(w: Node) -> Museum:
 
 
 ## The hall's ground in the yard's own metres: the town leaves its street furniture off it.
-static func ground() -> Rect2:
-	var p: Array = cfg().get("pos", [-15.0, 4.0])
-	var d: float = MuseumHall.depth(maxi(rows().size(), 2))
-	var room := AABB(Vector3(-MuseumHall.WIDTH * 0.5, 0, -d), Vector3(MuseumHall.WIDTH, 1, d + 1.2))
-	var at: AABB = Transform3D(Basis(Vector3.UP, deg_to_rad(float(cfg().get("yaw_deg", 0.0)))), Vector3(float(p[0]), 0, float(p[1]))) * room
+static func ground(planet_: String = here()) -> Rect2:
+	var p: Array = setting("pos", [-15.0, 4.0], planet_)
+	var hall: Vector2 = size(planet_)
+	var front: float = MuseumHall.TERRACE_M + MuseumHall.RAMP_M if float(setting("raise", 0.0, planet_)) > 0.0 else 1.2
+	var room := AABB(Vector3(-hall.x * 0.5, 0, -hall.y), Vector3(hall.x, 1, hall.y + front))
+	var at: AABB = Transform3D(Basis(Vector3.UP, deg_to_rad(float(setting("yaw_deg", 0.0, planet_)))), Vector3(float(p[0]), 0, float(p[1]))) * room
 	return Rect2(at.position.x, at.position.z, at.size.x, at.size.z)
 
 
 func _pos() -> Vector3:
-	var p: Array = cfg().get("pos", [-15.0, 4.0])
+	var p: Array = setting("pos", [-15.0, 4.0])
 	var v := Vector3(float(p[0]), 0.0, float(p[1]))
 	if world and world.get("field") != null and not world.field is SphereField and world.field.layout:
 		v.y = clampf(world.field.layout.height_at(v.x, v.z), 0.0, 0.3)
+	v.y += float(setting("raise", 0.0))
 	return v
 
 
@@ -287,7 +390,7 @@ func _setup() -> void:
 		global_transform = (slot[0] as Node3D).global_transform * (slot[1] as Transform3D)
 	else:
 		global_position = _pos()
-	rotate_object_local(Vector3.UP, deg_to_rad(float(cfg().get("yaw_deg", 0.0))))
+	rotate_object_local(Vector3.UP, deg_to_rad(float(setting("yaw_deg", 0.0))))
 	if DevHooks.has("museum-sample"):
 		dev_sample()
 	if DevHooks.has("museum-built"):
@@ -312,29 +415,34 @@ func build_from_hub() -> bool:
 
 
 func _build_hall(animate: bool) -> void:
-	var placed: Array = rows()
+	planet = here()
+	_list = shown(planet)
+	var placed: Array = rows(planet)
 	var points: Array = []
 	var glass: Array[Vector3] = []
 	for i: int in placed.size():
 		var pts: Array[Vector3] = MuseumHall.row_points(i, (placed[i] as Array).size())
 		points.append(pts)
 		for k: int in pts.size():
-			if str(exhibit(placed[i][k])["kind"]) in ["treasure", "relic"]:
+			if str(_x(placed[i][k])["kind"]) in ["treasure", "relic"]:
 				glass.append(pts[k])
-	var w: float = MuseumHall.WIDTH
-	var d: float = MuseumHall.depth(maxi(placed.size(), 2))
+	var w: float = size(planet).x
+	var d: float = size(planet).y
+	_w = w
 	_depth = d
 	_keep_floor_clear(w, d)
 	_interior = AABB(Vector3(-w * 0.5 - 0.8, -2, -d - 0.8), Vector3(w + 1.6, 8, d + 3.3))
-	var hall: Node3D = MuseumHall.build(d, points, glass, Settings.quality == 0)
+	var hall: Node3D = MuseumHall.build(w, d, float(setting("raise", 0.0)), points, glass, _case_sides(), Settings.quality == 0)
 	add_child(hall)
 	_roof = hall.get_node("Roof")
-	_roof.add_child(_label(tr("THE MUSEUM OF COMING BACK"), 84, MuseumHall.CREAM, Vector3(0, MuseumHall.WALL_H - 0.22, 0.07), 0.0, 90.0))
-	_roof.add_child(_label(tr("everything Lumi found, kept for whoever comes next"), 34, Color(MuseumHall.CREAM, 0.8), Vector3(0, MuseumHall.WALL_H - 0.46, 0.07), 0.0, 40.0))
+	var all_: bool = whole(planet)
+	var sign_: String = tr("THE MUSEUM OF COMING BACK") if all_ else tr("THE MUSEUM OF %s") % Homeward.planet_name(Homeward.planet_index(planet)).to_upper()
+	_roof.add_child(_label(sign_, 84, MuseumHall.CREAM, Vector3(0, MuseumHall.WALL_H - 0.22, 0.07), 0.0, 90.0))
+	_roof.add_child(_label(tr("everything Lumi found, kept for whoever comes next") if all_ else tr("what Lumi found here, kept for whoever comes next"), 34, Color(MuseumHall.CREAM, 0.8), Vector3(0, MuseumHall.WALL_H - 0.46, 0.07), 0.0, 40.0))
 	_board(hall)
 	for i: int in placed.size():
 		for k: int in (placed[i] as Array).size():
-			var x: Dictionary = exhibit(placed[i][k])
+			var x: Dictionary = _x(placed[i][k])
 			var p := Node3D.new()
 			p.name = "Plinth_" + str(x["id"])
 			p.position = points[i][k]
@@ -347,7 +455,7 @@ func _build_hall(animate: bool) -> void:
 			top.position = Vector3(0, MuseumHall.PLINTH.y, 0)
 			p.add_child(top)
 			_set_out(x)
-	for x: Dictionary in exhibits():
+	for x: Dictionary in _list:
 		if str(x["kind"]) in CASES:
 			_build_case(hall, x)
 	if animate:
@@ -358,15 +466,36 @@ func _build_hall(animate: bool) -> void:
 	_register_focus()
 
 
+## An exhibit as this hall shows it.
+func _x(id: String) -> Dictionary:
+	for x: Dictionary in _list:
+		if str(x["id"]) == id:
+			return x
+	return {}
+
+
+func _has_kind(kind: String) -> bool:
+	return _list.any(func(x: Dictionary) -> bool: return str(x["kind"]) == kind)
+
+
+## The side walls with a case: curiosities on the left, trinkets on the right. Without trinkets the
+## curiosities take both, and a hall with neither keeps its walls free.
+func _case_sides() -> Array[float]:
+	var out: Array[float] = []
+	if _has_kind("eggs") or _has_kind("trinkets"):
+		out.assign([-1.0, 1.0])
+	return out
+
+
 static func _label(text: String, size: int, col: Color, pos: Vector3, yaw: float, far: float) -> Label3D:
 	var l: Label3D = EggProps.label(text, size, col, pos, Vector3(0, yaw, 0))
 	l.visibility_range_end = far
 	return l
 
 
-## The board inside the door: the whole count, then each world's.
+## The board inside the door: the whole count, then each world's, or the sets of a hall for one world.
 func _board(hall: Node3D) -> void:
-	var at := Vector3(-6.4, 2.24, -0.49)
+	var at := Vector3(MuseumHall.board_x(_w), 2.24, -0.49)
 	_count = _label("", 40, MuseumHall.CREAM, at, 0.0, 30.0)
 	hall.add_child(_count)
 	for k: int in 2:
@@ -380,16 +509,32 @@ func _board(hall: Node3D) -> void:
 
 
 func _write_board() -> void:
-	_count.text = tr("%d / %d complete") % [filled(), exhibits().size()]
+	_count.text = tr("%d / %d complete") % [filled(_list), _list.size()]
 	var names := PackedStringArray()
 	var counts := PackedStringArray()
+	if not whole(planet):
+		var found := 0
+		var single := 0
+		for x: Dictionary in _list:
+			var p: Vector2i = progress(x)
+			if p.y == 1:
+				found += p.x
+				single += 1
+			elif str(x["kind"]) in CASES or p.x > 0:
+				names.append(tr(str(x["name"])))
+				counts.append("%d / %d" % [p.x, p.y])
+		names.insert(0, tr("Keepsakes"))
+		counts.insert(0, "%d / %d" % [found, single])
+		_tally[0].text = "\n".join(names)
+		_tally[1].text = "\n".join(counts)
+		return
 	for k: int in Homeward.planets().size():
 		var t: Vector2i = tally(str(Homeward.planet_def(k)["id"]))
 		if t.y == 0:
 			continue
 		var known: bool = k == 0 or Homeward.discovered(k) or t.x > 0
 		names.append(Homeward.planet_name(k) if known else "?  ?  ?")
-		counts.append("%d / %d" % [t.x, t.y] if known else "")
+		counts.append("%d / %d" % [t.x, t.y] if known else "?")
 	var every: Vector2i = tally("all")
 	names.append(tr("EVERY PLANET").capitalize())
 	counts.append("%d / %d" % [every.x, every.y])
@@ -400,9 +545,10 @@ func _write_board() -> void:
 ## A plate's name and count. An exhibit with nothing in it yet keeps its name to itself.
 func _name_plate(p: Node3D, x: Dictionary, at: Vector3, yaw: float) -> void:
 	var out := Basis(Vector3.UP, deg_to_rad(yaw))
+	var more: String = "2" if p.has_node("Name") else ""  # a set in two cases has a plate on each
 	for k: String in ["Name", "Tally"]:
 		var l: Label3D = _label("", 22 if k == "Name" else 20, MuseumHall.INK, at + out * Vector3(0, 0.035 if k == "Name" else -0.045, 0), yaw, LABEL_M)
-		l.name = k
+		l.name = k + more
 		p.add_child(l)
 	_write_plate(p, x)
 
@@ -418,6 +564,10 @@ func _write_plate(p: Node3D, x: Dictionary) -> void:
 	var wide: float = name_.font.get_string_size(name_.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x * name_.pixel_size if name_.font else name_.text.length() * 0.045
 	name_.font_size = clampi(int(22.0 * room / maxf(wide, 0.01)), 12, 22)
 	count.text = "%d / %d" % [prog.x, prog.y] if prog.y > 1 else ""
+	if p.has_node("Name2"):
+		(p.get_node("Name2") as Label3D).text = name_.text
+		(p.get_node("Name2") as Label3D).font_size = name_.font_size
+		(p.get_node("Tally2") as Label3D).text = count.text
 
 
 ## Reserve the floor only once the hall exists. The yard's normal cleanup
@@ -426,10 +576,10 @@ func _keep_floor_clear(w: float, d: float) -> void:
 	var orbit := world.get("orbit") as SliceOrbit if world else null
 	if not orbit or not orbit.globe:
 		return
-	var clear := orbit.globe.yard_keep_out()
+	var clear := orbit.globe.outskirts_keep_out()
 	if not clear:
 		return
-	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, -d * 0.5)), Vector2(w, d) * 0.5 + Vector2.ONE)
+	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M) * 0.5 + Vector2(1.0, 0.5))
 	var f := orbit.globe.field
 	if not f:
 		return
@@ -491,9 +641,12 @@ func _reach(id: String, p: Vector3) -> float:
 ## The spot of an exhibit nearest to a hall-local point: a plinth's middle, or along a case's front.
 func _stand(id: String, p: Vector3) -> Vector3:
 	var at: Vector3 = (plinths[id] as Node3D).position
-	match str(exhibit(id)["kind"]):
+	match str(_x(id)["kind"]):
 		"eggs", "trinkets":
-			var c: Vector3 = MuseumHall.case_span(_depth, signf(at.x))
+			var side: float = signf(at.x)
+			if not _has_kind("trinkets"):
+				side = -1.0 if p.x < 0.0 else 1.0
+			var c: Vector3 = MuseumHall.case_span(_w, _depth, side)
 			return Vector3(c.x, at.y, clampf(p.z, c.z, c.y))
 		"cds":
 			return Vector3(clampf(p.x, -5.0, 5.0), at.y, at.z)
@@ -543,7 +696,7 @@ func fill_all() -> void:
 ## The close-up and progress use the same data.
 func _refresh_exhibits() -> void:
 	var changed := false
-	for x: Dictionary in exhibits():
+	for x: Dictionary in _list:
 		var p := plinths.get(str(x["id"])) as Node3D
 		if p == null or p.get_meta("progress") == progress(x):
 			continue
@@ -561,8 +714,8 @@ func _refresh_exhibits() -> void:
 func _celebrate() -> void:
 	if check_complete():
 		_complete_moment.call_deferred()
-	elif check_verdance():
-		EventBus.toast.emit(tr("Everything Lumi found on Verdance has its place in the Museum."), "story")
+	elif check_planet(planet):
+		EventBus.toast.emit(tr("Every find of %s has its place in the Museum.") % Homeward.planet_name(Homeward.planet_index(planet)), "story")
 		Audio.play("chime", 1.0, -6.0)
 
 
@@ -688,10 +841,13 @@ func _build_case(hall: Node3D, x: Dictionary) -> void:
 		_name_plate(p, x, Vector3(0, 1.08, 0.02), 0.0)
 	else:
 		var side: float = -1.0 if kind == "eggs" else 1.0
-		var c: Vector3 = MuseumHall.case_span(_depth, side)
+		var c: Vector3 = MuseumHall.case_span(_w, _depth, side)
 		p.position = Vector3(c.x + side * MuseumHall.CASE_D * 0.5, 0, (c.y + c.z) * 0.5)
 		_name_plate(p, x, Vector3(-side * (MuseumHall.CASE_D * 0.5 + 0.016), 0.4, 0), -side * 90.0)
-	var slots: Array = case_slots(kind, _depth)
+		if kind == "eggs" and not _has_kind("trinkets"):
+			var q: Vector3 = MuseumHall.case_span(_w, _depth, 1.0)
+			_name_plate(p, x, Vector3(q.x - 0.016 - p.position.x, 0.4, 0), -90.0)
+	var slots: Array = case_slots(kind, _w, _depth, str(x.get("scope", "")))
 	var bays: Array = []
 	for i: int in range(0, slots.size(), BAY):
 		var mi := MeshInstance3D.new()
@@ -704,15 +860,20 @@ func _build_case(hall: Node3D, x: Dictionary) -> void:
 
 
 ## Every place in a case, hall-local: [{id, at (Transform3D), room (Vector3)}].
-static func case_slots(kind: String, d: float) -> Array:
+static func case_slots(kind: String, w: float, d: float, scope: String = "") -> Array:
 	var out: Array = []
 	match kind:
 		"eggs":
-			var ids: Array = Codex.egg_defs().filter(func(e: Dictionary) -> bool: return not Codex.egg_hidden(e)).map(func(e: Dictionary) -> String: return str(e["id"]))
-			_shelve(out, ids, d, -1.0, MuseumHall.CASE_SHELVES.size())
+			var ids: Array[String] = egg_ids(scope)
+			if scope == "":
+				_shelve(out, ids, w, d, -1.0)
+			else:  # one world's hall has no trinkets: the curiosities take both cases
+				var half: int = ceili(ids.size() * 0.5)
+				_shelve(out, ids.slice(0, half), w, d, -1.0)
+				_shelve(out, ids.slice(half), w, d, 1.0)
 		"trinkets":
 			var ids: Array = Collection.defs().map(func(t: Dictionary) -> String: return str(t["id"]))
-			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), d, 1.0, MuseumHall.CASE_SHELVES.size())
+			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), w, d, 1.0)
 			# The photos hang on the back wall, either side of the records.
 			var photos: Array = ids.filter(MuseumSmall.is_photo)
 			for i: int in photos.size():
@@ -721,20 +882,21 @@ static func case_slots(kind: String, d: float) -> Array:
 				var at := Vector3(side * (5.05 + (k % 4) * 0.58), 1.32 + int(k / 4.0) * 0.46, -d + MuseumHall.WALL_T + 0.02)
 				out.append({"id": photos[i], "at": Transform3D(Basis(), at), "room": Vector3.ZERO})
 		"cds":
-			var ids: Array[String] = Tunes.listed()
-			var lines: int = clampi(ceili(ids.size() / 16.0), 2, 4)
+			var ids: Array[String] = cd_ids(scope)
+			var lines: int = clampi(ceili(ids.size() / 16.0), 1 if ids.size() <= 6 else 2, 4)
 			var cols: int = maxi(1, ceili(ids.size() / float(lines)))
-			var pitch: float = minf(9.0 / cols, 1.45 / lines)
+			var pitch: float = minf(minf(9.0 / cols, 1.45 / lines), 0.72)
 			for i: int in ids.size():
 				var row: int = int(i / float(cols))
 				var wide: int = mini(cols, ids.size() - row * cols)  # a short last row hangs in the middle
-				var at := Vector3((i % cols - (wide - 1) * 0.5) * pitch, 2.86 - (row + 0.5) * pitch, -d + MuseumHall.WALL_T + 0.03)
+				var at := Vector3((i % cols - (wide - 1) * 0.5) * pitch, 2.86 - (1.45 - lines * pitch) * 0.5 - (row + 0.5) * pitch, -d + MuseumHall.WALL_T + 0.03)
 				out.append({"id": ids[i], "at": Transform3D(Basis.from_scale(Vector3(pitch, pitch, 0.35) / 0.35), at), "room": Vector3.ZERO})
 	return out
 
 
-static func _shelve(out: Array, ids: Array, d: float, side: float, shelves: int) -> void:
-	var c: Vector3 = MuseumHall.case_span(d, side)
+static func _shelve(out: Array, ids: Array, w: float, d: float, side: float) -> void:
+	var shelves: int = MuseumHall.CASE_SHELVES.size()
+	var c: Vector3 = MuseumHall.case_span(w, d, side)
 	var per: int = ceili(ids.size() / float(shelves))
 	var pitch: float = (c.y - c.z - 0.3) / maxf(per, 1.0)
 	var turn := Basis(Vector3.UP, -side * PI * 0.5)
@@ -839,4 +1001,4 @@ func _dev_spawn() -> void:
 		world.patch.rotation.y = atan2(fwd.x, fwd.z)
 		world.cam.yaw = world.patch.rotation.y + DevHooks.get_f("museum-yaw", 0.0)
 		world.cam.snap()
-	print("[museum] Lumi at the Museum (%s), %d / %d exhibits full" % [str(global_position), filled(), exhibits().size()])
+	print("[museum] Lumi at the Museum (%s), %d / %d exhibits full" % [str(global_position), filled(_list), _list.size()])

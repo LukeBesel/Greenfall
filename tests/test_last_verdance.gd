@@ -816,6 +816,65 @@ func test_a_robot_finishing_far_away_cannot_send_lumi_after_a_keepsake() -> void
 	assert_null(_ob.guide_target())
 
 
+func _survey_with_tv(clean: int) -> VisionTvs:
+	_departure_survey(clean, ["pct_17", "pct_21", "pct_25"])
+	var frame := HubFrame.new()
+	frame.hub = 0
+	_world.add_child(frame)
+	_world.orbit.hub_frame = frame
+	var host := VisionTvs.new()
+	host.name = VisionTvs.HOST_KEY
+	host.hub_index = 0
+	host.vision_id = "sea"
+	host.tv = Node3D.new()
+	host.add_child(host.tv)
+	frame.add_child(host)
+	host.tv.global_position = _field.hex_center(_grid.neighbors(HOME)[0])
+	return host
+
+
+func test_the_long_survey_leads_once_to_an_unwatched_tv_and_then_back_to_cleaning() -> void:
+	var host := _survey_with_tv(8)
+	var stop := _ob.current()
+	assert_eq(stop.id, "pct_17")
+	assert_eq(stop._launch_work.cue, "vision")
+	assert_string_contains(stop.desc, "Tune in the old TV")
+	assert_eq(_ob.step_target(stop).pos, host.tv.global_position)
+	assert_eq(_ob.progress()[1], "8.00% / 10%", "the survey keeps its own meter")
+	assert_true(VisionTvs.keep("sea"))
+	assert_ne(_ob.current()._launch_work.cue, "vision", "watched: back to the survey")
+	assert_false(_ob.current().has("_survey_point"))
+
+
+func test_the_tv_waits_for_eight_percent() -> void:
+	_survey_with_tv(7)
+	assert_ne(_ob.current()._launch_work.cue, "vision")
+
+
+func test_the_tv_stop_gives_up_if_lumi_would_rather_clean() -> void:
+	_survey_with_tv(9)
+	var stop := _ob.current()
+	assert_eq(stop._launch_work.cue, "vision")
+	_ob._tip_tick(Objectives.BREAK_S + 1.0, stop)
+	assert_ne(_ob.current()._launch_work.cue, "vision", "an optional stop never nags")
+	assert_false(_ob.current().has("_survey_point"))
+
+
+func test_a_buried_keepsake_breaks_up_the_survey_from_ten_to_thirteen_percent() -> void:
+	var finds := _last_survey()
+	_world.goals.load_chain()
+	_world.goals.chain = _world.goals.chain.filter(func(row: Dictionary) -> bool: return row.id in ["pct_21", "pct_25"])
+	Homeward.hud_override = 0.12
+	_field.cells.set_junk(_grid.cells_around(HOME, 18)[90], 1.0)
+	_world.patch._scoop_busy = 0.2
+	_world.patch._focus_hex = _grid.neighbors(HOME)[0]
+	var clue := _ob.current()
+	assert_eq(clue._launch_work.get("cue"), "keepsake", "a busy scoop does not hide it")
+	assert_eq(int(clue._survey_cell), int(finds.placed[0].hex))
+	_ob._tip_tick(Objectives.BREAK_S + 1.0, clue)
+	assert_ne(_ob.current()._launch_work.get("cue"), "keepsake")
+
+
 ## [planet-guide] Another planet's own percent step gets the same planet-wide marker.
 func test_a_percent_step_on_another_planet_leads_to_the_next_base_with_work() -> void:
 	var edge := _grid.cells_around(HOME, 12)[-1]

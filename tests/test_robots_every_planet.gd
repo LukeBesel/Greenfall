@@ -392,3 +392,13 @@ func test_a_full_crew_still_takes_the_robot_the_card_asks_for() -> void:
 	assert_eq(fleet.join_crew("frost_plow"), "", "one was asked for, one is here")
 	card.step = {"type": "robot", "key": "scoopie", "target": 9}
 	assert_eq(fleet.join_crew("scoopie"), "", "Verdance's robots keep the crew limit")
+
+
+func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> void:
+	for row: Array in [["tidewell", "dredger"], ["rime", "frost_plow"], ["anvil", "scrap_cutter"]]:
+		crew.planet_id = row[0]
+		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * 0.7, 0.0001, row[0])
+		assert_almost_eq(crew.work_rate(row[1], 1), CrewRate.unit_rate(row[1], 1), 0.0001, row[1])
+	for pid: String in ["verdance", "ochre"]:
+		crew.planet_id = pid
+		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
