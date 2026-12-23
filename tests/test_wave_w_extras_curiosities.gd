@@ -76,3 +76,20 @@ func test_finding_one_again_elsewhere_does_not_finish_it_twice() -> void:
 	Engine.time_scale = 8.0
 	await wait_seconds(6.5)
 	assert_eq(_toasts.count(tr(DONE)), 0)
+
+
+func _achievement(id: String) -> Dictionary:
+	for a: Dictionary in Achievements.defs():
+		if str(a["id"]) == id:
+			return a
+	return {}
+
+
+## "Find all N": N is the number there is, not the number there was when the text was written.
+func test_the_find_them_all_achievements_ask_for_all_of_them() -> void:
+	var home: int = Museum.egg_ids("verdance").size()
+	var every := _achievement("curio_all")
+	assert_eq(int(every["cond"]["target"]), home)
+	assert_true(str(every["desc"]).contains(" %d " % home), str(every["desc"]))
+	var wild: int = Codex.egg_defs().filter(func(e: Dictionary) -> bool: return str(e.get("where", "")) == "wild").size()
+	assert_eq(int(_achievement("wild_curio_all")["cond"]["target"]), wild)

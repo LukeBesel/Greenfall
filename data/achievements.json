@@ -589,11 +589,11 @@
   {
    "id": "curio_all",
    "name": "Every Last Secret",
-   "desc": "Find all 29 curiosities on Verdance.",
+   "desc": "Find all 36 curiosities on Verdance.",
    "icon": "trophy",
    "cond": {
     "type": "stat",
-    "target": 29,
+    "target": 36,
     "key": "eggs_found"
    }
   },
@@ -611,11 +611,11 @@
   {
    "id": "wild_curio_all",
    "name": "Wild at Heart",
-   "desc": "Find all six wilderness curiosities.",
+   "desc": "Find all seven wilderness curiosities.",
    "icon": "map",
    "cond": {
     "type": "list",
-    "target": 6,
+    "target": 7,
     "key": "eggs_wild"
    }
   },

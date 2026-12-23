@@ -9860,8 +9860,8 @@ msgid "Every Last Secret"
 msgstr "最後の秘密まで"
 
 #: data/achievements.json:achievements[curio_all].desc
-msgid "Find all 29 curiosities on Verdance."
-msgstr "Verdanceの珍品29個をすべて見つける。"
+msgid "Find all 36 curiosities on Verdance."
+msgstr "Verdanceの珍品36個をすべて見つける。"
 
 #: data/achievements.json:achievements[wild_curio].name
 msgid "Off the Beaten Path"
@@ -9876,8 +9876,8 @@ msgid "Wild at Heart"
 msgstr "野生の心"
 
 #: data/achievements.json:achievements[wild_curio_all].desc
-msgid "Find all six wilderness curiosities."
-msgstr "荒野の珍品6つをすべて見つける。"
+msgid "Find all seven wilderness curiosities."
+msgstr "荒野の珍品7つをすべて見つける。"
 
 #: data/achievements.json:achievements[biome_1].name
 msgid "Off-Road"

@@ -9846,7 +9846,7 @@ msgid "Every Last Secret"
 msgstr ""
 
 #: data/achievements.json:achievements[curio_all].desc
-msgid "Find all 29 curiosities on Verdance."
+msgid "Find all 36 curiosities on Verdance."
 msgstr ""
 
 #: data/achievements.json:achievements[wild_curio].name
@@ -9862,7 +9862,7 @@ msgid "Wild at Heart"
 msgstr ""
 
 #: data/achievements.json:achievements[wild_curio_all].desc
-msgid "Find all six wilderness curiosities."
+msgid "Find all seven wilderness curiosities."
 msgstr ""
 
 #: data/achievements.json:achievements[biome_1].name

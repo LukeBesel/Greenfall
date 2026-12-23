@@ -53,9 +53,9 @@ ACH_25,Overachiever,Unlock 25 achievements.,no,Client,,,,ach_25,trophy
 CURIO_5,Nosy Parker,Find 5 curiosities.,no,Client,EGGS_FOUND,0,5,curio_5,star
 CURIO_15,Cabinet of Curiosities,Find 15 curiosities.,no,Client,EGGS_FOUND,0,15,curio_15,star
 MUSEUM_COMPLETE,For Whoever Comes Next,Fill every plinth in the Museum.,no,Client,,,,museum_complete,star
-CURIO_ALL,Every Last Secret,Find all 29 curiosities on Verdance.,no,Client,EGGS_FOUND,0,29,curio_all,trophy
+CURIO_ALL,Every Last Secret,Find all 36 curiosities on Verdance.,no,Client,EGGS_FOUND,0,36,curio_all,trophy
 WILD_CURIO,Off the Beaten Path,Find a curiosity that only lives in the wilderness.,no,Client,,,,wild_curio,map
-WILD_CURIO_ALL,Wild at Heart,Find all six wilderness curiosities.,no,Client,,,,wild_curio_all,map
+WILD_CURIO_ALL,Wild at Heart,Find all seven wilderness curiosities.,no,Client,,,,wild_curio_all,map
 BIOME_1,Off-Road,Land at a wilderness base.,no,Client,,,,biome_1,rocket
 BIOME_3,Postcards From Verdance,Visit wilderness bases in three different biomes.,no,Client,,,,biome_3,rocket
 CAMPFIRE,Sit a While,Rekindle the last campfire.,yes,Client,,,,campfire,flower

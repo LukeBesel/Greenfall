@@ -9889,8 +9889,8 @@ msgid "Every Last Secret"
 msgstr "Jusqu'au dernier secret"
 
 #: data/achievements.json:achievements[curio_all].desc
-msgid "Find all 29 curiosities on Verdance."
-msgstr "Trouve les 29 curiosités de Verdance."
+msgid "Find all 36 curiosities on Verdance."
+msgstr "Trouve les 36 curiosités de Verdance."
 
 #: data/achievements.json:achievements[wild_curio].name
 msgid "Off the Beaten Path"
@@ -9905,8 +9905,8 @@ msgid "Wild at Heart"
 msgstr "L'appel du sauvage"
 
 #: data/achievements.json:achievements[wild_curio_all].desc
-msgid "Find all six wilderness curiosities."
-msgstr "Trouve les six curiosités sauvages."
+msgid "Find all seven wilderness curiosities."
+msgstr "Trouve les sept curiosités sauvages."
 
 #: data/achievements.json:achievements[biome_1].name
 msgid "Off-Road"
