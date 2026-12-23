@@ -13,7 +13,8 @@ signal picked_with_robot(site: int, passenger: Dictionary)
 var is_open: bool = false
 ## Rows to offer: [{"site": int, "name": String, "km": float}], in the order shown. [v6hubs]
 ## Optional per row: "town", "offer", "state", "robots", "tag" (HOME / NEXT STOP), "locked" (why it
-## can't be flown to yet; its Fly button is off), "preferred" (initial Fly focus).
+## can't be flown to yet; its Fly button is off), "preferred" (initial Fly focus), "fare" (cubes
+## for the flight, shown under Fly; 0 reads Free).
 var entries_fn: Callable = func() -> Array: return []
 ## "" when the rocket can fly now, else why not (shown instead of the buttons).
 var blocker_fn: Callable = func() -> String: return ""
@@ -216,7 +217,13 @@ func _rebuild(prefer_planets: bool = false) -> Button:
 			if is_open:
 				close()
 				picked.emit(site))
-		hb.add_child(b)
+		var fly := VBoxContainer.new()
+		fly.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fly.add_theme_constant_override("separation", 3)
+		fly.add_child(b)
+		if e.has("fare") and str(e.get("locked", "")) == "":
+			fly.add_child(_fare(float(e["fare"])))
+		hb.add_child(fly)
 		_list.add_child(row)
 		if b.disabled:
 			continue
@@ -262,6 +269,18 @@ func _rebuild(prefer_planets: bool = false) -> Button:
 	_fit.call_deferred()
 	# Keep the footer shortcut on the first row even when opening elsewhere.
 	return preferred if preferred else _first
+
+
+func _fare(cubes: float) -> Control:
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 5)
+	if cubes <= 0.0:
+		line.add_child(Inst.text(tr("Free"), 13, ICE, UITheme.face("semibold")))
+		return line
+	line.add_child(CurrencyIcon.new("cubes", 17.0))
+	line.add_child(Inst.text(Settings.fmt(BigNum.from_float(Currencies.display_price(cubes))), 13, CREAM, UITheme.face("semibold")))
+	return line
 
 
 func _passengers(hb: HBoxContainer, fly: Button, site: int, rides: Array) -> void:

@@ -1,5 +1,13 @@
 # QA log (second Claude owns this file)
 
+## Flights and the wreck, 23 December 2026 (branch `team/flight-cost`)
+
+- **A rocket flight between bases now costs cubes (Lucas).** The price is `far_hub.flight` in `data/hub.json` (200) times the trade multiplier: 770 with two bases awake, 2,700 with three, 9,400 with four. The flight list shows it under each Fly button. A short wallet pays what it has and still flies. The first climb that ends in the crash is free. Trips to other planets are still free: the drive is what they cost. The fare is taken after the lift-off save, so a quit in the air loses nothing.
+- **Pacing:** two replays from saves, one each. Minute 85 on: 15% clean at 126.7 (126.0 before). Minute 15 on: the fifth base woke at 93.3 (95.9 before). One run each, so differences of a few minutes are noise.
+- **QA-009, the wreck could fly (Lucas).** Reproduced on `team/lead` c40a59145: Continue at Gantry Works after the crash, and the wreck flew to Garden Row and back. It was built that way, for supply trips. Now nothing flies it or opens the flight list until the Gantry Crane wakes: not E, the planet map, another planet or a saved game. The rocket's line says what repairs it.
+- **The repair needs no flight:** from the crash save with 0 cubes and 0 Parts, a scripted player woke the crane after 6.2 game minutes at Gantry Works, with a Seedling as its robot. A first try stalled only because the script insisted on a dearer Scoopie.
+- An older save with the wreck already parked at another base can still fly, so it can get back to the crane.
+
 ## Update, 23 December 2026 (cloud, `team/qa` 127b7a467, with `team/lead` 3115194cf merged)
 
 - **Requests 8 and 11, the empty stretch: much better.** One new run from minute 15 on `127b7a467`: the west bank was done at 43.6, Juno offered the Depot at 50.3 and it was bought at 51.3. The gap is 8.1 minutes (43.2 to 51.3), down from 14.3. The next one, the walk to Garden Row, is 5.7 minutes.
