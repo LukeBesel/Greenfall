@@ -145,7 +145,10 @@ func _process(delta: float) -> void:
 		GameState.flags["late_bridge_hint"] = true
 		CradleMode.bank()
 		get_tree().create_timer(8.0, false).timeout.connect(func() -> void:
-			EventBus.toast.emit(tr("Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({open_juno}) is open too."), "story")
+			if not CradleMode.seeding_open():
+				EventBus.toast.emit(tr("Pause > Ark Bridge shows the Heirlooms your restoration has unlocked. Garden Mode ({open_juno}) is open too."), "story")
+				return
+			EventBus.toast.emit(tr("Cradle Mode is open. Pause > Ark Bridge to seed a new world or see the Heirlooms you have unlocked. Garden Mode ({open_juno}) is open too."), "story")
 			if world.get("wren") != null:
 				world.wren.say("cradle_mode", 1.0, true))
 

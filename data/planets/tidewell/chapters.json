@@ -12,7 +12,7 @@
       "id": "tw_under",
       "title": "Under the water",
       "starts_at": "tw_dredger",
-      "line": "I'm through, Lumi. Most of the trash here is under the water.",
+      "line": "Most of the trash here is under the water, Lumi.",
       "done": "A Dredger is lifting the seabed clean."
     },
     {
@@ -33,8 +33,8 @@
       "id": "tw_reef",
       "title": "The reef",
       "starts_at": "hub_fly_5",
-      "line": "Clean water is reaching the reef. Let's see what is left of it.",
-      "done": "There are fish under the pier at Coral Reach."
+      "line": "Clean water is reaching the reef. The nets are still on it, Lumi.",
+      "done": "The reef is free of nets, and its beacon is lit."
     },
     {
       "id": "tw_bell",
@@ -48,13 +48,62 @@
       "title": "The outer islands",
       "starts_at": "hub_fly_7",
       "line": "Three more islands, Lumi. A child wrote to us from the first one.",
-      "done": "The outer islands are awake, and Rime is on the chart."
+      "done": "The outer islands are awake."
+    },
+    {
+      "id": "tw_mail",
+      "title": "The last mail",
+      "starts_at": "tw_mail_boat",
+      "line": "The islands are awake. They only need somebody to sail between them.",
+      "done": "Every letter is home, and every bell on the sea is ringing."
+    },
+    {
+      "id": "tw_terns",
+      "title": "The terns' light",
+      "starts_at": "hub_fly_10",
+      "line": "There are birds over Tern Rocks, Lumi. They circle and never land.",
+      "done": "The terns have landed. Every nest under the light is full."
+    },
+    {
+      "id": "tw_cannery",
+      "title": "The foreman's rhyme",
+      "starts_at": "hub_fly_11",
+      "line": "The old cannery is still running. Somebody has to turn it off.",
+      "done": "The cannery is quiet, and the bay is clearing."
+    },
+    {
+      "id": "tw_song",
+      "title": "The song under the water",
+      "starts_at": "tw_song_boat",
+      "line": "Listen to the radio, Lumi. Something is singing, and it isn't us.",
+      "done": "Two whales are out in deep water, and they are not quiet about it."
+    },
+    {
+      "id": "tw_grove",
+      "title": "The walking forest",
+      "starts_at": "tw_grove_load",
+      "line": "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit.",
+      "done": "Five islets are green, and their roots keep the sea clean."
+    },
+    {
+      "id": "tw_lost",
+      "title": "The lost ferry",
+      "starts_at": "tw_lost_log",
+      "line": "The last ferry sailed into the fog. Let's find out where it went.",
+      "done": "The Marigold's bell hangs at the dock. Everyone got home."
+      },
+      {
+      "id": "tw_far",
+      "title": "The edge of the charts",
+      "starts_at": "hub_fly_12",
+      "line": "One island left. The charts stop there, and so did the last light.",
+      "done": "The Far Light is shining. Now the whole sea can find its way home."
     },
     {
       "id": "tw_tide",
       "title": "The tide comes in",
       "starts_at": "tw_drive_6",
-      "line": "The crews have the harbour. The rest of the sea is ours to finish.",
+      "line": "The crews have the harbour. There is still a lot of sea, Lumi.",
       "done": "The tide came in clean, and the reef lit up."
     }
   ]

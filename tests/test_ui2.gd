@@ -90,7 +90,7 @@ func test_robot_build_costs_parts_and_cubes() -> void:
 	var parts: float = f.build_parts("scoopie").to_float()
 	assert_almost_eq(parts, float(Economy.robots["scoopie"]["parts"]), 0.001)
 	GameState.currencies["cubes"] = BigNum.from_float(f.build_cost("scoopie").to_float())
-	assert_eq(f.build_block_reason("scoopie"), "Not enough parts")
+	assert_eq(f.build_block_reason("scoopie"), "Not enough Parts")
 	GameState.currencies["parts"] = BigNum.from_float(parts)
 	assert_eq(f.build_block_reason("scoopie"), "")
 	var r: Robot = f.build("scoopie", Vector3.ZERO)
@@ -195,7 +195,7 @@ func test_hub_gains_list_the_next_level() -> void:
 	add_child_autofree(h)
 	var g: Array[String] = HubPanel.level_gains(h, LockerPanel.HUB_LEVEL)
 	assert_true(g.any(func(s: String) -> bool: return "Locker" in s), "the Locker level says so")
-	assert_true(g.any(func(s: String) -> bool: return "sell" in s))
+	assert_true(g.any(func(s: String) -> bool: return "Bales at the scale" in s))
 
 
 func test_tabs_appear_once_open_and_stay() -> void:

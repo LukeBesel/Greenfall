@@ -19,7 +19,7 @@ uniform float tex_scale = 0.22;
 uniform vec3 tint : source_color = vec3(0.3, 0.3, 0.31);
 uniform float paving = 0.0;      // 1: pavement slabs (joints, kerb stones) instead of asphalt
 uniform float wetness = 0.8;
-uniform vec3 film : source_color = vec3(0.155, 0.15, 0.148);  // the dust and grime over an uncleaned stretch
+uniform vec3 film : source_color = vec3(0.36, 0.342, 0.318);  // the dust and grime over an uncleaned stretch: paler than the swept asphalt, never black
 uniform vec3 pos_seed = vec3(0.0);  // per town: the same street pattern does not repeat from town to town
 uniform vec2 street_grid = vec2(0.0);  // block pitch, half street width. Zero on single strips.
 uniform vec4 walk_ring = vec4(0.0, 0.0, 0.0, 1.3);  // block pitch, kerb, wall foot, slab width
@@ -148,8 +148,8 @@ void fragment() {
 	// A fresh top course leaves a trace of aggregate and the slab colours.
 	// Worn sealant and old repairs disappear, the expansion joints stay put.
 	float age = 1.0 - v_repair;
-	float fresh = OUTPUT_IS_SRGB ? mix(0.82, 0.98, paving) : mix(0.35, 0.46, paving);
-	c = mix(c, tint * (fresh + 0.055 * (big - 0.5)), 0.79 * v_repair);
+	float fresh = OUTPUT_IS_SRGB ? mix(0.92, 1.0, paving) : mix(0.66, 0.60, paving);
+	c = mix(c, tint * (fresh + 0.055 * (big - 0.5)), 0.60 * v_repair);
 	// Broken aggregate at the waterline, measured in metres and filtered
 	// before it gets smaller than a pixel. The water itself stays level.
 	float chips = vnoise(p * 3.5 + 22.0) - 0.5;

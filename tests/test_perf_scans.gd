@@ -90,7 +90,7 @@ func test_story_hud_only_reads_the_visible_goal_in_both_layouts() -> void:
 			assert_false(row.wrap.visible)
 		assert_true(panel.objective._bar.is_visible_in_tree())
 		assert_eq(panel.objective._count.text, "5.00%  ·  437 / 873" if detail else "5.00% / 10%")
-		assert_eq(o.reads, 12, "one current step per rendered frame")
+		assert_between(o.reads, 1, 3, "the step is worked out ten times a second, not in every picture")
 		assert_eq(sm.walks, 0, "no extra survey while the display sample is fresh")
 	sm.cells.set_junk(437, 0.0)
 	o._survey_at = -100000

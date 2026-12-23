@@ -163,7 +163,7 @@ func _read() -> void:
 		var place := orbit.sites.site_name(site)
 		var text := tr("USB clue! Find “%s” at %s.") % [Tunes.title(song), place]
 		if GameState.flags.get(PIN, {}).get("id") == song:
-			text += " " + tr("Follow Juno’s pin and clean the block.")
+			text += " " + tr("Follow Juno’s pin and clean the hex.")
 		else:
 			text += " " + tr("Your map pin stays put.")
 		EventBus.toast.emit(text, "reward")

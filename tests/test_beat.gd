@@ -1,7 +1,7 @@
 extends GutTest
 ## [beat] Whole-game reachability and the end-to-end fixes: every goal can be met by something
 ## the game actually does, frontier unlocks name real research, the Cradle is the true ending,
-## BigNum rounding, currencies never negative, the credits roll reads docs/CREDITS.md.
+## BigNum rounding, currencies never negative, the licenses page reads docs/CREDITS.md.
 
 var _flags: Dictionary
 var _cur: Dictionary
@@ -143,12 +143,79 @@ func test_garden_ramp_stats_and_research() -> void:
 	assert_gt(Research.cost("seedling_blueprint").to_float(), 100.0, "it waits for the mid game")
 
 
-func test_credits_roll_reads_credits_md() -> void:
-	var e: Array = CreditsRoll.entries()
-	assert_eq(str(e[0][1]), "GREENFALL")
+func test_licenses_page_reads_credits_md() -> void:
+	var e: Array = LicensesPage.entries()
 	var names: Array = e.filter(func(r: Array) -> bool: return r[0] == "name").map(func(r: Array) -> String: return str(r[1]))
 	assert_true("Rahul Chaudhary" in names, "authors from docs/CREDITS.md")
-	assert_true(str(e[e.size() - 2][1]).contains("Seed Ark") or str(e[e.size() - 3][1]).contains("Thank you"))
+	var page: String = LicensesPage.page_text()
+	for need: String in ["Barlow Project Authors", "Mark Simonson", "Noto", "Juan Linietsky", "FreeType"]:
+		assert_string_contains(page, need)
+
+
+func test_licenses_page_scrolls_with_a_controller_and_closes() -> void:
+	var panel := SettingsPanel.new()
+	add_child_autofree(panel)
+	panel.open_panel()
+	panel.open_licenses()
+	var page: LicensesPage = panel._licenses
+	var bar: VScrollBar = page._text.get_v_scroll_bar()
+	var from: int = Time.get_ticks_msec()
+	while (not page._text.is_finished() or bar.max_value < 2000.0) and Time.get_ticks_msec() - from < 15000:  # laid out on a thread
+		await get_tree().process_frame
+	Input.action_press("ui_down")
+	await get_tree().create_timer(0.2, true, false, true).timeout  # headless frames are far shorter than a pixel's worth
+	Input.action_release("ui_down")
+	assert_gt(bar.value, 0.0, "down scrolls")
+	var esc := InputEventAction.new()
+	esc.action = "ui_cancel"
+	esc.pressed = true
+	panel._unhandled_input(esc)
+	assert_null(panel._licenses, "Esc closes the page")
+	assert_true(panel.is_open, "and leaves Settings open")
+	panel.close_panel()
+
+
+func _words_in(n: Node) -> Array[String]:
+	var out: Array[String] = []
+	for l: Node in n.find_children("*", "Label", true, false):
+		out.append((l as Label).text)
+	return out
+
+
+func test_the_ending_shows_the_title_and_slogan_and_no_names() -> void:
+	var roll: CreditsRoll = CreditsRoll.play(self)
+	assert_true(get_tree().paused, "the game waits under it")
+	assert_eq(_words_in(roll), ["GREENFALL", tr(CreditsRoll.SLOGAN), tr("Esc  Skip")] as Array[String])
+	var from: int = Time.get_ticks_msec()
+	while roll._show_t < 0.0 and Time.get_ticks_msec() - from < 20000:
+		await get_tree().process_frame
+	assert_gte(roll._show_t, 0.0, "the planet comes into view")
+	assert_true(get_viewport().disable_3d, "the world behind it is not drawn")
+	Audio._sync_world_pause()
+	assert_false(Audio.is_world_paused(), "the music plays on")
+	var high: float = roll._words.position.y
+	roll._show_t = CreditsRoll.FALL_FROM + CreditsRoll.FALL_S
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var vh: float = roll.get_viewport().get_visible_rect().size.y
+	assert_gt(roll._words.position.y, high, "the words sink")
+	assert_gt(roll._words.position.y, vh * (CreditsRoll.PLANET_Y + CreditsRoll.PLANET_SHARE), "and rest under the planet")
+	assert_lt(roll._words.position.y + roll._words.get_combined_minimum_size().y, vh, "on the screen")
+	roll._show_t = CreditsRoll.END_S
+	await roll.finished
+	assert_false(get_tree().paused, "it ends by itself and gives the game back")
+	assert_false(get_viewport().disable_3d)
+	assert_false(Audio.film_plays)
+
+
+func test_after_a_film_the_title_starts_black_with_no_world_drawn() -> void:
+	var roll: CreditsRoll = CreditsRoll.play(self, true)
+	assert_eq(roll._bg.color.a, 1.0)
+	assert_true(get_viewport().disable_3d)
+	roll.skip()
+	await roll.finished
+	assert_false(get_viewport().disable_3d)
+	assert_false(get_tree().paused)
 
 
 func test_save_falls_back_to_tmp_when_rename_was_interrupted() -> void:
@@ -189,7 +256,7 @@ func test_garden_robots_wait_for_base_level_3() -> void:
 	GameState.flags["research"] = saved_r
 
 
-func test_credits_roll_has_no_markdown_table_rows() -> void:
-	for r: Array in CreditsRoll.entries():
+func test_licenses_page_has_no_markdown_table_rows() -> void:
+	for r: Array in LicensesPage.entries():
 		assert_false(str(r[1]).begins_with("|"), "no raw table rows: %s" % r[1])
 		assert_false(str(r[1]).contains("https://"), "no raw links")

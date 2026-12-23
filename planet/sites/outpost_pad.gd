@@ -72,7 +72,9 @@ static func lens_material(on: bool) -> StandardMaterial3D:
 	return _lens[on]
 
 
-static func build(variant: String = "start") -> Node3D:
+## `lot`: which base it is (0 = as painted): the far bases share the mesh and the maps, so every
+## second one is laid mirrored and each has its own wet and dry slabs.
+static func build(variant: String = "start", lot: int = 0) -> Node3D:
 	var root := Node3D.new()
 	root.name = "YardPad"
 	var mi := MeshInstance3D.new()
@@ -83,6 +85,10 @@ static func build(variant: String = "start") -> Node3D:
 	mi.set_meta("pad_powered", false)
 	mi.set_meta("pad_variant", variant)
 	mi.add_to_group(GROUP)
+	if lot > 0:
+		mi.set_instance_shader_parameter("lot", float(lot))
+		if lot % 2 == 0:
+			mi.scale.x = -1.0
 	root.add_child(mi)
 	_apply(mi, false)
 	return root

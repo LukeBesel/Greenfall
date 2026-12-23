@@ -10,7 +10,7 @@ minutes at `--time-scale=8`. One run per row unless it says otherwise. Rerun wit
 
 A 45 minute `--autoplay` run on Ochre was reported at 27 tiles and 17,300 Glass, against 901 on
 Rime and 1,951 on Anvil, and the cause was thought to be junk density. Ochre needs about 830 tiles
-for the 15% that opens the next planet (829 counted in the run that got there).
+for the 15% that opened the next planet then (829 counted in the run that got there).
 
 ### What the runs showed
 
@@ -364,7 +364,7 @@ to this file for their piece.
 
 ## Guided play
 
-All eight bases are on the way to 15% (`main_path` 8 in planet.json), with a build or a cleaning mark between
+All eight bases, the lamp line and The last order are on the way to 25% (`main_path` 8 in planet.json), with a build or a cleaning mark between
 them. A base's fly and wake steps are never goals in route.json: the shared game makes them (the planet smoke
 check fails on hub goals in a planet's own goal chain). Their reasons are in story.json under `steps`.
 
@@ -377,13 +377,13 @@ To change a line, edit it in those files; ids are save keys and must not be rena
 The story in one breath: the miners dug Ochre first and left everything where it fell. Lumi
 clears their depot, wakes the fallen Bucket Wheel to grind the slag, opens the spring under the
 dome (the first green), takes power for the trip home from the wind pump and the sun mirrors and
-fuel from the parked haul truck OH-7 (a lizard, "Load 42", lives under it). At 15% WREN gets a fix
+fuel from the parked haul truck OH-7 (a lizard, "Load 42", lives under it). At 25% WREN gets a fix
 on the call for help: it comes from the next world. From there the goals run to 100%, where the
 spring breaks through and runs across the pit (the finish film is another piece).
 
 ### How the card works here
 
-- **Story steps** (`objectives`) run one at a time, landing to 15%. Each has a title, a one-line
+- **Story steps** (`objectives`) run one at a time, landing to 25%. Each has a title, a one-line
   why on the card (`desc`) and a line WREN says as it starts (`lines`). WREN is silent until the
   signal tower stands, so step 1's line is never heard; the card and Juno carry it.
 - `{"hub": k}` in the file stands for base k's generated steps: a rocket upgrade when the rocket
@@ -395,13 +395,15 @@ spring breaks through and runs across the pit (the finish film is another piece)
   after Lumi has left Ochre. Later bases add to that (`chain` on the base): Bench Cut 1 outpost repair,
   Mirror Field a second robot, Truck Stop OH-7 2 outposts, Slag Dunes a second robot and 1 outpost,
   Sun-Glass Flats 2 outposts.
-- At 15% the engine puts the flight onward on the card. Back on Ochre, the **goals** take over,
+- The flight onward goes on the card once Ochre is 25% clean **and** the card has come to its last step
+  (`leave` in `homeward.json`: `pct` and `story`). Back on Ochre, the **goals** take over,
   one at a time in file order, each with its own reason and a reward in Glass and Parts.
   A goal that already holds when its turn comes is paid quietly.
 - Past 75% Ochre needs the Tide Pump and past 90% the Heat Core (`data/homeward.json`
   `needs_tech`); the 80% and 95% goals say so on the card.
-- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2; `ochre_garden` last.
-- Between `ochre_exit` and the goals comes the second act, Sam's lamp line (below).
+- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2; `ochre_exit` last.
+- The second act, Sam's lamp line (below), and The last order come before `ochre_exit`: Lucas's five hours count
+  until the next planet opens.
 
 ### The story steps
 
@@ -420,49 +422,49 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 11 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
 | 12 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
 | 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
-| 14 | 4. Water under glass | `ochre_green` | Clean 2% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
+| 14 | 4. Water under glass | `ochre_green` | Clean 1% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
 | 15 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
 | 16 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
 | 17 | 5. Wind and mirrors | `hub_fly_4` | Fly to the next base (Bench Cut) | the rocket | The wind never stops in the pit. Wake the wind pump and it makes power for home. | (the why) |
 | 18 | 5. Wind and mirrors | `hub_wake_4` | Wake base 4 of 8 | the base's own jobs, then its Wind Pump | Wake the Wind Pump on the top bench. It is the first of our power for home. | (the why) |
-| 19 | 5. Wind and mirrors | `ochre_seed` | Clean 5% of Ochre | the outlined hex | Clean marked hexes near any base. Your crews help too. | The wind used to carry dust across the whole pit. Today it carried a seed. |
+| 19 | 5. Wind and mirrors | `ochre_seed` | Clean 2% of Ochre | the outlined hex | Clean marked hexes near any base. Your crews help too. | The wind used to carry dust across the whole pit. Today it carried a seed. |
 | 20 | 5. Wind and mirrors | `hub_fly_5` | Fly to the next base (Mirror Field) | the rocket | Two suns and a field of mirrors. Clean them and they fill the rest of our power. | (the why) |
 | 21 | 5. Wind and mirrors | `hub_wake_5` | Wake base 5 of 8 | the base's own jobs, then its Sun Mirrors | Turn the Sun Mirrors back to the suns. They fill the rest of our power. | (the why) |
 | 22 | 5. Wind and mirrors | `ochre_sifters3` | Run 3 Sand Sifters | the Bot Bay | At the Bot Bay. Sifters clear the sand round the mirrors. | The mirrors stand knee deep in sand. Sifters can clear it without a scratch. |
-| 23 | 5. Wind and mirrors | `ochre_power` | Clean 8% of Ochre | the outlined hex | Fly to new bases. Each one you wake cleans while you’re away. | Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank. |
+| 23 | 5. Wind and mirrors | `ochre_power` | Clean 3% of Ochre | the outlined hex | Fly to new bases. Each one you wake cleans while you’re away. | Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank. |
 | 24 | 6. Load 42 | `rocket_tier_3` | Upgrade the rocket to Mk III | workbench, rocket row | Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out. | (the why) |
 | 25 | 6. Load 42 | `hub_fly_6` | Fly to the next base (Truck Stop OH-7) | the rocket | The truck's tank is still full. That fuel is for our last flight home. | (the why) |
 | 26 | 6. Load 42 | `hub_wake_6` | Wake base 6 of 8 | the base's own jobs, then its Haul Truck OH-7 | Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper. | (the why) |
 | 27 | 6. Load 42 | `ochre_base4` | Rebuild the depot to level 4 | workbench, Upgrades tab | Workbench, Upgrades tab. Sun panels for the depot's roof. | The mirrors have light to spare. Give the depot a roof that makes power. |
-| 28 | 6. Load 42 | `ochre_charge` | Clean 11% of Ochre | the outlined hex | Clean marked hexes near any base. Every crew counts. | OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi. |
+| 28 | 6. Load 42 | `ochre_charge` | Clean 4% of Ochre | the outlined hex | Clean marked hexes near any base. Every crew counts. | OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi. |
 | 29 | 7. Slag and glass | `hub_fly_7` | Fly to the next base (Slag Dunes) | the rocket | Slag Dunes, at the rocket. The old smelter there made every brick of Glass. | (the why) |
 | 30 | 7. Slag and glass | `hub_wake_7` | Wake base 7 of 8 | the base's own jobs, then its Smelter Stack | Light the Smelter Stack. Its crew can clear the dunes of waste rock. | (the why) |
 | 31 | 7. Slag and glass | `ochre_sifters5` | Run 5 Sand Sifters | the Bot Bay | At the Bot Bay. The dunes between the bases are theirs. | The stack is lit, and the dunes round it are loose. Five drums could keep up. |
 | 32 | 7. Slag and glass | `hub_fly_8` | Fly to the next base (Sun-Glass Flats) | the rocket | Sun-Glass Flats, at the rocket. The suns melted the sand there to glass. | (the why) |
 | 33 | 7. Slag and glass | `hub_wake_8` | Wake base 8 of 8 | the base's own jobs, then its Survey Mast | Raise the Survey Mast. From the flats it can see all eight bases. | (the why) |
-| 34 | 7. Slag and glass | `ochre_exit` | Clean 15% of Ochre | the outlined hex | Help the crews clear the dust while WREN traces the signal. | There's a voice under the static. Let's see if we can get a fix on it. |
-| 35 | 8. The lamp line | `ochre_lamp_1` | Light the first lamp | the lamp | It stands where the haul road leaves the depot. | I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust. |
-| 36 | 8. The lamp line | `ochre_road_glass` | Light the road to Sun-Glass Flats | the next dark lamp, or the rocket | Lamps wake as you pass. A buried one needs its hex clean. | It still works! Walk the road and the rest will wake. The rocket will meet you at the far end. |
-| 37 | 8. The lamp line | `ochre_road_spring` | Light the road to Spring Terraces | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Follow the marker. | Sam wrote inside the last lid. The Flats. Goggles on, even at night. |
-| 38 | 8. The lamp line | `ochre_sifters8` | Run 8 Sand Sifters | the Bot Bay | At the Bot Bay. The next road runs through the dunes. | The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead. |
-| 39 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | The Sifters are out on the dune road. Let's follow them. |
-| 40 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
-| 41 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
-| 42 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
-| 43 | 9. The road home | `ochre_road_truck_half` | Light half the road to OH-7 | the next dark lamp, or the rocket | The longest road on Ochre. It starts at the depot. | The longest road of all, Lumi. Sam says to bring a song for this one. |
-| 44 | 9. The road home | `ochre_road_truck` | Light the road to Truck Stop OH-7 | the next dark lamp, or the rocket | On from the halfway lamp. Follow the marker. | Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote. |
-| 45 | 9. The road home | `ochre_road_far_half` | Light half the road to Mirror Field | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Take the rocket there. | The truck stop. Say good night to the lizard, he wrote. So it was here all along. |
-| 46 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | The second half runs down to the mirrors. Follow the marker. | He wrote about rain in this one. It rained here once. He drew a star next to it. |
-| 47 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
-| 48 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
-| 49 | 10. The last order | `ochre_haul_call` | Answer the call from OH-7 | OH-7's cab, or the rocket | At Truck Stop OH-7, press E in front of the old truck. | Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot. |
-| 50 | 10. The last order | `ochre_load_glass` | Load six crates of Glass | the nearest crate or pot | At Slag Dunes, press E at each crate beside the little truck. | One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can. |
-| 51 | 10. The last order | `ochre_haul_spring` | Bring OH-3 to Spring Terraces | the next stone or gate on his road | Go ahead and clear his road. He waits if you fall far behind. | Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop. |
-| 52 | 10. The last order | `ochre_load_green` | Load six young plants | the nearest crate or pot | At Spring Terraces, press E at each pot beside the truck. | So that is load 42. A garden! The truck stop's cook ordered it, for the shade. |
-| 53 | 10. The last order | `ochre_haul_flats` | Bring OH-3 to Sun-Glass Flats | the next stone or gate on his road | Roll the stones aside and open the gates. | Gently now, OH-3. The palms have never been on a truck before. |
-| 54 | 10. The last order | `ochre_haul_mirror` | Bring OH-3 to Mirror Field | the next stone or gate on his road | The long way round. Go ahead and clear his road. | OH-7 keeps asking where his load is. I told him: under the lights, and on its way. |
-| 55 | 10. The last order | `ochre_haul_home` | Bring OH-3 to OH-7 | the next stone or gate on his road | The last stretch. The truck stop is at the end of the lights. | Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works. |
-| 56 | 10. The last order | `ochre_garden` | Plant the garden at OH-7 | the nearest empty bed | Press E at each round bed in front of the old truck. | Right here, by his bumper. Leave the middle free. Somebody lives there. |
+| 34 | 8. The lamp line | `ochre_lamp_1` | Light the first lamp | the lamp | It stands where the haul road leaves the depot. | I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust. |
+| 35 | 8. The lamp line | `ochre_road_glass` | Light the road to Sun-Glass Flats | the next dark lamp, or the rocket | Lamps wake as you pass. A buried one needs its hex clean. | It still works! Walk the road and the rest will wake. The rocket will meet you at the far end. |
+| 36 | 8. The lamp line | `ochre_road_spring` | Light the road to Spring Terraces | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Follow the marker. | Sam wrote inside the last lid. The Flats. Goggles on, even at night. |
+| 37 | 8. The lamp line | `ochre_sifters8` | Run 8 Sand Sifters | the Bot Bay | At the Bot Bay. The next road runs through the dunes. | The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead. |
+| 38 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | The Sifters are out on the dune road. Let's follow them. |
+| 39 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
+| 40 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
+| 41 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
+| 42 | 9. The road home | `ochre_road_truck_half` | Light half the road to OH-7 | the next dark lamp, or the rocket | The longest road on Ochre. It starts at the depot. | The longest road of all, Lumi. Sam says to bring a song for this one. |
+| 43 | 9. The road home | `ochre_road_truck` | Light the road to Truck Stop OH-7 | the next dark lamp, or the rocket | On from the halfway lamp. Follow the marker. | Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote. |
+| 44 | 9. The road home | `ochre_road_far_half` | Light half the road to Mirror Field | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Take the rocket there. | The truck stop. Say good night to the lizard, he wrote. So it was here all along. |
+| 45 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | The second half runs down to the mirrors. Follow the marker. | He wrote about rain in this one. It rained here once. He drew a star next to it. |
+| 46 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
+| 47 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
+| 48 | 10. The last order | `ochre_haul_call` | Answer the call from OH-7 | OH-7's cab, or the rocket | At Truck Stop OH-7, press E in front of the old truck. | Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot. |
+| 49 | 10. The last order | `ochre_load_glass` | Load six crates of Glass | the nearest crate or pot | At Slag Dunes, press E at each crate beside the little truck. | One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can. |
+| 50 | 10. The last order | `ochre_haul_spring` | Bring OH-3 to Spring Terraces | the next stone or gate on his road | Go ahead and clear his road. He waits if you fall far behind. | Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop. |
+| 51 | 10. The last order | `ochre_load_green` | Load six young plants | the nearest crate or pot | At Spring Terraces, press E at each pot beside the truck. | So that is load 42. A garden! The truck stop's cook ordered it, for the shade. |
+| 52 | 10. The last order | `ochre_haul_flats` | Bring OH-3 to Sun-Glass Flats | the next stone or gate on his road | Roll the stones aside and open the gates. | Gently now, OH-3. The palms have never been on a truck before. |
+| 53 | 10. The last order | `ochre_haul_mirror` | Bring OH-3 to Mirror Field | the next stone or gate on his road | The long way round. Go ahead and clear his road. | OH-7 keeps asking where his load is. I told him: under the lights, and on its way. |
+| 54 | 10. The last order | `ochre_haul_home` | Bring OH-3 to OH-7 | the next stone or gate on his road | The last stretch. The truck stop is at the end of the lights. | Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works. |
+| 55 | 10. The last order | `ochre_garden` | Plant the garden at OH-7 | the nearest empty bed | Press E at each round bed in front of the old truck. | Right here, by his bumper. Leave the middle free. Somebody lives there. |
+| 56 | 10. The last order | `ochre_exit` | Clean 25% of Ochre | the outlined hex | Help the crews clear the dust while WREN traces the signal. | There's a voice under the static. Let's see if we can get a fix on it. |
 
 Planet-% steps show the engine's own title on the card ("Clean 5% of base areas").
 
@@ -524,7 +526,7 @@ becomes a garden before OH-7's bumper. The last scene shows it in the evening; W
 
 Chapter 11 starts at a goal.
 
-### Goals, 15% to 100%
+### Goals, 25% to 100% (20% and 25% already hold and are paid quietly)
 
 | # | Goal id | On the card | Done when | Why (card) | Reward |
 |---|---|---|---|---|---|

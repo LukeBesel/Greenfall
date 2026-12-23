@@ -94,8 +94,8 @@ static func build(v: RobotVisual) -> void:
 			v._mi(b, belt_mesh, rubber, c)
 			# Tread on the straight runs: the top run slides forward, the bottom run back.
 			var top_y: float = TRACK_R
-			treads.append([v._mi(b, run_lugs, rubber, c + Vector3(0, top_y, 0)), -1.0])
-			treads.append([v._mi(b, run_lugs, rubber, c - Vector3(0, top_y, 0), Vector3(180, 0, 0)), 1.0])
+			treads.append([v._mi(b, run_lugs, rubber, c + Vector3(0, top_y, 0)), -1.0, 0.0])
+			treads.append([v._mi(b, run_lugs, rubber, c - Vector3(0, top_y, 0), Vector3(180, 0, 0)), 1.0, 0.0])
 			v._mi(b, road_mesh, mech, c)
 			for zi: float in [-1.0, 1.0]:
 				var w := v._node(b, c + Vector3(0, 0, zi * TRACK_L * 0.5))
@@ -513,11 +513,11 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 			f.rotate_object_local(Vector3(0.3, 1, 0.2).normalized(), delta * (0.9 + 5.0 * maxf(qs, spray)))
 	if v.has_meta("fp_treads"):
 		var d: float = _lug_pitch()
-		var o: float = fposmod(float(v.get_meta("fp_tread_o", 0.0)) + speed * delta, d)
-		v.set_meta("fp_tread_o", o)
 		for tr: Array in v.get_meta("fp_treads"):
 			var mi: MeshInstance3D = tr[0]
-			mi.position.z = float(tr[1]) * o
+			# Each side at its own pace: in a turn the outer track covers more ground.
+			tr[2] = fposmod(float(tr[2]) + (speed + v.turn_rate * mi.position.x) * delta, d)
+			mi.position.z = float(tr[1]) * float(tr[2])
 	if v.hover:
 		# Settle the generic hover bob to a slow, heavy float.
 		b.position.y = HOVER_LIFT + sin(t * 1.1 + v._seed) * 0.012
