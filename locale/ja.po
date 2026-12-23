@@ -4619,15 +4619,15 @@ msgstr "Cradle号は軌道上で待機中。五つの星すべてを緑にしよ
 
 #: story/crew_finds.gd:141
 msgid "The crew turned something up."
-msgstr ""
+msgstr "作業班が何か見つけた。"
 
 #: story/crew_finds.gd:142
 msgid "Look for the orange flag, %s of you."
-msgstr ""
+msgstr "オレンジの旗が目印。%sの方向。"
 
 #: story/crew_finds.gd:319
 msgid "%d m %s"
-msgstr ""
+msgstr "%d m、%s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -11623,11 +11623,11 @@ msgstr "%d / %d 見つけた"
 
 #: ui/treasure_shelf.gd:111
 msgid "Left behind by others"
-msgstr ""
+msgstr "ほかの人たちの忘れもの"
 
 #: ui/treasure_shelf.gd:120
 msgid "Turned up by the crew"
-msgstr ""
+msgstr "作業班が見つけたもの"
 
 #: ui/treasure_shelf.gd:137
 msgid "Nothing to show yet."

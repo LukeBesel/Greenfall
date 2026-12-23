@@ -4628,15 +4628,15 @@ msgstr "Le Cradle reste en orbite. Les cinq mondes doivent être verts. Construi
 
 #: story/crew_finds.gd:141
 msgid "The crew turned something up."
-msgstr ""
+msgstr "L'équipe a trouvé quelque chose."
 
 #: story/crew_finds.gd:142
 msgid "Look for the orange flag, %s of you."
-msgstr ""
+msgstr "Cherche le drapeau orange, %s de toi."
 
 #: story/crew_finds.gd:319
 msgid "%d m %s"
-msgstr ""
+msgstr "%d m %s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -11653,11 +11653,11 @@ msgstr "%d sur %d trouvés"
 
 #: ui/treasure_shelf.gd:111
 msgid "Left behind by others"
-msgstr ""
+msgstr "Laissé par d'autres"
 
 #: ui/treasure_shelf.gd:120
 msgid "Turned up by the crew"
-msgstr ""
+msgstr "Trouvé par l'équipe"
 
 #: ui/treasure_shelf.gd:137
 msgid "Nothing to show yet."
