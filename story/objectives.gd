@@ -812,7 +812,41 @@ func current() -> Dictionary:
 	var route := _survey_route.task(d, world)
 	if d.id == "pct_25" and route.get("_launch_work", {}).get("cue") == "funded" and int(route.get("_survey_cell", -1)) >= 0:
 		_survey_keepsake(route)
+	elif d.id in ["pct_17", "pct_21"]:
+		_survey_break(route)
 	return route
+
+
+## [slowspots] From the last base to 15% there was half an hour of cleaning with nothing to find.
+## Past 8% the card leads to this town's old TV if Lumi has not watched it yet, past 11.5% to a
+## keepsake still buried here. Both are optional: after BREAK_S the card goes back to the survey.
+const BREAK_TV_PCT: float = 0.08
+const BREAK_FIND_PCT: float = 0.115
+const BREAK_S: float = 150.0
+var _break_t: Dictionary = {}  # seconds each has been on the card, by cue
+
+func _survey_break(route: Dictionary) -> void:
+	# A robot waiting in its Bay, an offer or a trip to another base comes first.
+	if _hold > 0.0 or route.has("_survey_stop") or route.has("_survey_point") \
+			or route.get("_launch_work", {}).get("cue", "") not in ["full_bales", "parts", "fund_drive", "funded", "assembling"]:
+		return
+	var sites := OrbitSites.of(world)
+	var p := _patch()
+	if not sites or not sites.so or not sites.so.hub_frame or not p or not p.carried.is_empty():
+		return
+	var share := sites.planet_fraction()
+	if share >= BREAK_TV_PCT and float(_break_t.get("vision", 0.0)) < BREAK_S:
+		var host := sites.so.hub_frame.node(VisionTvs.HOST_KEY) as VisionTvs
+		if host and host.hub_index == sites.purpose.site and is_instance_valid(host.tv) and host.tv.is_inside_tree() \
+				and not VisionTvs.is_found(host.vision_id):
+			var line := tr("E   Tune in the old TV").trim_prefix("E ").strip_edges()
+			route["_survey_point"] = host.tv.global_position
+			route.erase("_survey_cell")
+			route["desc"] = line
+			route["_launch_work"] = {"cue": "vision", "why": line}
+			return
+	if share >= BREAK_FIND_PCT and float(_break_t.get("keepsake", 0.0)) < BREAK_S:
+		_survey_keepsake(route, true)
 
 
 ## One of the remaining survey blocks may hold a keepsake. The live yard
@@ -821,7 +855,7 @@ var _keepsake_hex := -1
 var _keepsake_passed := false
 
 
-func _survey_keepsake(route: Dictionary) -> void:
+func _survey_keepsake(route: Dictionary, patient: bool = false) -> void:
 	var sites := OrbitSites.of(world)
 	var frame := sites.so.hub_frame
 	if _keepsake_passed or _hold > 0.0 or not frame or frame.hub < 0 or frame.hub >= sites.sm.regions.size() \
@@ -844,7 +878,7 @@ func _survey_keepsake(route: Dictionary) -> void:
 				or f.locked.has(h) or f.is_water(h) or f.hex_hub[h] != 0:
 			continue
 		var distance := p.global_position.distance_to(prop.global_position)
-		if p._scoop_busy > 0.0 and p.focus_hex() != h and distance > 2.0 * f.hex_size:
+		if not patient and p._scoop_busy > 0.0 and p.focus_hex() != h and distance > 2.0 * f.hex_size:
 			if _keepsake_hex == h:
 				_keepsake_passed = true
 			return
@@ -856,7 +890,7 @@ func _survey_keepsake(route: Dictionary) -> void:
 				return
 			var prompt := finds._prompt(entry)
 			if p.prompt == prompt:
-				_keepsake_passed = true
+				_keepsake_passed = not patient
 				return
 			route["_survey_point"] = prop.global_position
 			line = prompt.trim_prefix("E ").strip_edges()
@@ -1844,6 +1878,7 @@ func _refresh() -> void:
 			if _river_id == "wend_west":
 				Subtitles.current.dismiss_guide("wend_west/haul")
 		_river_id = river_id
+		_bank_t = 0.0
 		_set_hex(-1)
 		changed.emit(step)
 	if def.has("_ending") != _ending_was:  # [end] the last step came up, or the end card closed: the card follows
@@ -1856,6 +1891,7 @@ func _refresh() -> void:
 		waypoint.set_target(null)
 		return
 	_nudge_tick(REFRESH_S, def)
+	_tip_tick(REFRESH_S, def)
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
@@ -2552,7 +2588,14 @@ func step_target(def: Dictionary) -> Dictionary:
 	if def.get("type", "") == "river" and Bellford.active() and world != null:
 		var pilot := world.get("patch") as Patch
 		if pilot:
+			var crew_job: Dictionary = def.get("_launch_work", {})
+			if crew_job.get("cue") == "release" and not Bellford.on_east(pilot.global_position):
+				var bay := BotBay.of(world, "0")
+				return {"to": "place", "row": ["bots", crew_job.bay], "pos": bay.stand_point() if bay else null}
 			var crossing := Bellford.inst.crossing_target(def, pilot.global_position)
+			if crew_job.has("bay"):  # across the river the card tells of the robot, the beam stays on the block
+				crossing["row"] = ["bots", crew_job.bay]
+				return crossing
 			if def.get("id") == "wend_approach" and crossing.get("to") == "hex":
 				var tool := _river_tool()
 				if not tool.is_empty():
@@ -4088,7 +4131,7 @@ func _travel_step(def: Dictionary) -> Dictionary:
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ == null or not os_.rocket_unlocked():
 		if Bellford.crossing_due() and not Hub.rocket_built():
-			return Bellford.inst.crossing_task()
+			return _bank_crew(Bellford.inst.crossing_task())
 		return def
 	var flight := def.duplicate()
 	flight["text"] = GARDEN_FLIGHT
@@ -4096,6 +4139,51 @@ func _travel_step(def: Dictionary) -> Dictionary:
 	flight["lines"] = [GARDEN_RADIO]
 	flight.erase("walk_to")
 	return flight
+
+
+## [slowspots] "Clean the west bank" took 20 minutes for a player who had passed over the early crew
+## tips, and its card never brought them back. After BANK_TIP_S on one bank the card offers the next
+## robot the Bay can build (or says Parts are what is missing). A robot already ordered shows its
+## clock, then the way to the Bay. The beam stays on the cleaning except for a finished robot.
+const BANK_TIP_S: float = 150.0
+const BANK_ORDER_S: float = 20.0  # the bank's own first line comes before the robot's clock
+var _bank_t: float = 0.0
+
+func _bank_crew(task: Dictionary) -> Dictionary:
+	var fleet := world.get("fleet") as SphereFleet if world else null
+	if task.get("bank", "") not in ["west", "east"] or fleet == null or _bank_t < BANK_ORDER_S or not BotBay.built():
+		return task
+	var order: Dictionary = fleet.bay_orders().get("0", {})
+	if not order.is_empty() and Economy.robots.has(order.get("type")):
+		var status := _order_card({}, order, "0")
+		if status.has("_assembly"):
+			task["_launch_work"] = {"cue": "assembling", "why": status.text + "  ·  " + tr("Keep cleaning.")}
+		else:
+			task["_launch_work"] = {"cue": "release", "why": status.desc, "bay": "build_" + str(order.type), "site": "0"}
+	elif _bank_t >= BANK_TIP_S:
+		var model := "haulbug" if fleet.crew_size("haul") == 0 and fleet.crew_size("clean") > 0 else "scoopie"
+		var price := {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}
+		var kept: Dictionary = {} if Bellford.bridge_fixed() else Bellford.inst.cost()
+		if fleet.can_build(model) and LaunchJobs.spare(kept, price):
+			task["_launch_work"] = {"bay": "build_" + model, "upgrade_cost": price,
+				"why": tr("A Haul Bug from the Bot Bay can sell your bales too.") if model == "haulbug" \
+					else tr("Add a Scoopie at the %s Bot Bay.") % HubPlan.hub_name("verdance", 0)}
+		elif task.bank == "west" and parts_only_short(price):
+			task["_launch_work"] = {"cue": "parts", "why": tr("Find Parts in trash on the west bank.")}
+	if task.has("_launch_work"):
+		task["desc"] = task["_launch_work"]["why"]
+	return task
+
+
+## How long the bank or the optional stop has been on the card (play time only).
+func _tip_tick(dt: float, def: Dictionary) -> void:
+	if def.get("type", "") != "river":
+		_bank_t = 0.0
+	elif not _nudge_paused():
+		_bank_t += dt
+	var cue: String = def.get("_launch_work", {}).get("cue", "")
+	if cue in ["vision", "keepsake"] and not _nudge_paused():
+		_break_t[cue] = float(_break_t.get(cue, 0.0)) + dt
 
 
 ## Whether step `def` is a walk now: it has walk_to, is not done, and no rocket stands (a save from

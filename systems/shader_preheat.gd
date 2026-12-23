@@ -144,18 +144,24 @@ static func _work() -> void:
 static func _compile(vp: SubViewport, items: Array) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
+	var forms: Dictionary = {}  # what was made -> its vertex layouts
+	var layouts: Dictionary = _layouts()
 	for i: int in range(0, items.size(), BATCH):
 		for item: Variant in items.slice(i, i + BATCH):
 			var r: Resource = _start(item)
 			if r:
 				made.append(r)
+				forms[r] = layouts.get(_key(item), [])
 		await _next_turn()
 		_share = minf(0.2, 0.2 * (i + BATCH) / items.size())
 	await _settled()
 	var t1: int = Time.get_ticks_msec()
 	for i: int in range(0, made.size(), BATCH):
 		for r: Resource in made.slice(i, i + BATCH):
-			_place(vp, _material_of(r), OUT_OF_SIGHT)
+			var m: Material = _material_of(r)
+			_place(vp, m, OUT_OF_SIGHT)
+			for layout: String in forms[r]:
+				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
 		await _tree().process_frame
 		await _next_turn()
 		_share = minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size())
@@ -164,11 +170,25 @@ static func _compile(vp: SubViewport, items: Array) -> void:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
 
 
+## The lake shader of a preset (planet/sites/sphere_water.gd).
+static func lake(preset: int) -> String:
+	return "res://planet/sites/mirror_water.gdshader" if preset >= Settings.Quality.HIGH else "res://planet/sites/sphere_water.gdshader"
+
+
 ## The entries of data/shader_preheat.json for the title ("title_"), the opening ("") or for later
 ## in the game ("later_").
 static func _listed(part: String) -> Array:
 	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIST))
-	return (list.get(part + "codes", []) as Array) + (list.get(part + "shaders", []) as Array) + (list.get(part + "materials", []) as Array)
+	var out: Array = (list.get(part + "codes", []) as Array) + (list.get(part + "shaders", []) as Array) + (list.get(part + "materials", []) as Array)
+	# Lakes have a shader for each half of the presets. The opening gets the one in use; the other waits
+	# with what comes later, for a preset changed in play.
+	if part != "title_":
+		var idle: String = lake(Settings.Quality.LOW if Settings.quality >= Settings.Quality.HIGH else Settings.Quality.HIGH)
+		if part == "later_":
+			out.append(idle)
+		else:
+			out.erase(idle)
+	return out
 
 
 ## What only planet `id` draws: "shaders" and "materials" of data/planets/<id>/preload.json, without
@@ -243,9 +263,49 @@ static func _hidden_view(host: Node) -> SubViewport:
 	return vp
 
 
-static func _place(vp: SubViewport, m: Material, at: Vector3) -> void:
+## A pipeline is made for a shader and for the kind of vertices it is given (skin weights, colours, packed
+## models): one that a box alone does not get ready froze the first frame an animal or a wreck was seen.
+## "layouts" in the list: shader file or material settings -> the mesh formats the game draws it with,
+## in hex, as `--hitch` prints them behind "first seen" without the leading 8.
+static func _layouts() -> Dictionary:
+	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get("layouts", {})
+
+
+static func _key(item: Variant) -> String:
+	if item is String:
+		return item
+	var kind: Dictionary = (item as Dictionary).duplicate()
+	for n: String in kind:
+		if kind[n] is float:
+			kind[n] = int(kind[n])  # JSON has no ints
+	return JSON.stringify(kind, "", true)
+
+
+## A box with exactly these vertex arrays (Mesh.ArrayFormat).
+static func box_of(format: int) -> ArrayMesh:
+	var a: Array = BoxMesh.new().get_mesh_arrays()
+	var n: int = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var colors := PackedColorArray()
+	colors.resize(n)
+	a[Mesh.ARRAY_COLOR] = colors
+	a[Mesh.ARRAY_TEX_UV2] = a[Mesh.ARRAY_TEX_UV]
+	var bones := PackedInt32Array()
+	bones.resize(n * 4)
+	a[Mesh.ARRAY_BONES] = bones
+	var weights := PackedFloat32Array()
+	weights.resize(n * 4)
+	a[Mesh.ARRAY_WEIGHTS] = weights
+	for i: int in Mesh.ARRAY_MAX:
+		if not format & (1 << i):
+			a[i] = null
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return mesh
+
+
+static func _place(vp: SubViewport, m: Material, at: Vector3, mesh: Mesh = null) -> void:
 	var mi := MeshInstance3D.new()
-	mi.mesh = BoxMesh.new()
+	mi.mesh = mesh if mesh else BoxMesh.new()
 	mi.material_override = m
 	mi.position = at
 	vp.add_child(mi)
@@ -409,7 +469,7 @@ static func record(mats: Array[Material], later: bool = false) -> void:
 	for text: String in keys:
 		(out["later_materials" if kinds[text][1] else "materials"] as Array).append(kinds[text][0])
 	for key: String in list:
-		if key.begins_with("title_"):
+		if key.begins_with("title_") or key == "layouts":
 			out[key] = list[key]
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t") + "\n")

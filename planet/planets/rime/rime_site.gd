@@ -1190,6 +1190,8 @@ func set_anchor(nm: String, p: Vector3, yaw: float, keep_r: float) -> void:
 
 ## The drill camp's yard spots (between its cabins, dome and tanks).
 func _camp_anchors() -> void:
+	var hall: Rect2 = Museum.ground("rime")  # level ground, and no ridge or floe, where the Museum is built later
+	_flat.append(Vector3(hall.get_center().x, hall.get_center().y, hall.size.length() * 0.5 + 0.5))
 	set_anchor("rocket_pad", Vector3(-1.5, 0, -0.5), 0.0, 4.5)
 	set_anchor("bench", Vector3(-4.5, 0, 4.5), PI * 0.5, 1.6)
 	set_anchor("locker", Vector3(-1.0, 0, 6.0), 0.0, 1.3)
