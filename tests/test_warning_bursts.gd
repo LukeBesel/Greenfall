@@ -35,7 +35,7 @@ const INFO: Array[String] = [
 	"Request complete: Press 3 Perfect bales. Claim it at the workbench.",
 	"Something metal lay under the trash.",
 	"Wend Bridge open. Your crew can cross now.",
-	"Scrap beetle cleared! +12 parts",
+	"Scrap beetle cleared!",
 ]
 const HINTS: Array[String] = ["An old CD lay under the trash.", "A Settler Fragment was tucked inside it: +15 parts."]
 const REWARDS: Array[String] = ["Milestone: 50 hexes clean!", "Hex Lv 2  Meadow.   +25 cubes"]
