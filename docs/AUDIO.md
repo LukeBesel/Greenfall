@@ -181,8 +181,8 @@ doubling; then a choir pad, a soft heartbeat kick and shaker; finally the melody
 
 ## Mix
 - Settings offers Master, Music, Sound effects, Wind and animals, Interface and Reward sounds.
-  Zero mutes the matching bus. Music controls both the procedural Music bus and recorded Songs
-  bus. The jukebox fades both music buses. Master has a small-speaker high-pass and a -0.5 dB
+  Zero mutes the matching bus. Voices (`speech`), Robots (tag `robot`) and CD songs (Songs) have buses and sliders of their own;
+  Mono sound is an effect on Master, Mute in the background mutes Master. The jukebox (own bus, Music slider) fades both music buses. Master has a small-speaker high-pass and a -0.5 dB
   limiter. Music has a mood-driven low-pass, reverb and a -1 dB limiter. SFX uses light reverb.
 - Music RMS (offline, before the bus): generative explore ~-26 dBFS; tracks -23.5 to -28 dBFS (calm
   Rime the quietest, Anvil's sub-heavy grooves the loudest). Ambience loops are levelled to -20 dBFS
