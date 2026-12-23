@@ -597,9 +597,10 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.solid_box(s._groups["always"], fi, bs, Vector3(0, 1.1, 0), Vector3(8.4, 2.2, 1.6))
 	R.foot(s, fi, 6.6)
 	# The road train: a snowcat and three loaded sledges, tow bars between them.
-	var cat: Vector3 = R.L(s, 9.5, rz - 0.2)
-	s._snowcat(a, g, cat, PI * 0.5, "#c9772e")
-	R.foot(s, cat, 3.0)
+	# (Its snowcat is the one up on the plinth: the train stands as she left it, tow bar down.)
+	var tbar: Vector3 = R.G(s, 5.3, rz - 0.2)
+	a.rod(M("steel"), tbar + Vector3(0, 0.45, 0), tbar + Vector3(1.9, 0.1, 0.5), 0.05, 5)
+	_ring(a, M("steel"), tbar + Vector3(2.0, 0.1, 0.52), Vector3.UP, 0.14, 0.03, 8)
 	var loads: Array = ["fuel", "", "pipe"]
 	for k: int in 3:
 		var sx: float = 2.6 - k * 6.3
@@ -608,14 +609,59 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var t1: Vector3 = R.G(s, sx + 3.9, rz - 0.2) + Vector3(0, 0.55, 0)
 		a.rod(M("steel"), t0, t1, 0.05, 5)
 		_snow(s, r, R.G(s, sx - 0.5, rz + 1.2) + Vector3(0, 0.1, 0), Vector3(2.2, 0.55, 0.8), k)
-	# The road beacon: a banded lattice pylon with the halt's round sign and a lamp.
-	var bp: Vector3 = R.G(s, 15.5, -17.8)
-	var bh: float = 13.0
-	TideProps.box(a, bp, bs, Vector3(0, 0.2, 0), Vector3(2.4, 0.8, 2.4), M("concrete"), Vector3.ZERO, 0.08)
-	for k: int in 4:
-		var ya: float = 0.6 + k * (bh - 0.6) / 4.0
-		var yb: float = 0.6 + (k + 1) * (bh - 0.6) / 4.0
-		TideProps.tower(a, bp, bs, Vector3.ZERO, ya, yb, lerpf(0.9, 0.4, k / 4.0), lerpf(0.9, 0.4, (k + 1) / 4.0), 3, M("#c9772e" if k % 2 == 0 else "cream"), 0.09, 1.55)
+	# The Road Snowcat: the last cat that ran the ice road, lifted onto a steel plinth as the
+	# halt's sign, the road beacon's banded mast standing over her with the round sign and lamp.
+	var cp: Vector3 = R.G(s, 15.0, -16.4)
+	var ph: float = 2.5  # the plinth's deck
+	var pl: float = 6.0
+	var pw: float = 3.9
+	TideProps.box(a, cp, bs, Vector3(0, 0.1, 0), Vector3(pl + 1.0, 0.6, pw + 1.0), M("concrete"), Vector3.ZERO, 0.08)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			var leg := Vector3(sx * (pl * 0.5 - 0.5), 0, sz * (pw * 0.5 - 0.45))
+			TideProps.box(a, cp, bs, leg + Vector3(0, ph * 0.5 + 0.1, 0), Vector3(0.3, ph - 0.2, 0.3), M("#3d5a73"), Vector3.ZERO, 0.03)
+			TideProps.box(a, cp, bs, leg + Vector3(0, 0.46, 0), Vector3(0.6, 0.08, 0.6), M("steel"), Vector3.ZERO, 0.01)
+		# Cross-bracing on the two long sides and the ends.
+		a.rod(M("#3d5a73"), cp + Vector3(-pl * 0.5 + 0.5, 0.5, sx * (pw * 0.5 - 0.45)), cp + Vector3(pl * 0.5 - 0.5, ph - 0.3, sx * (pw * 0.5 - 0.45)), 0.06, 5)
+		a.rod(M("#3d5a73"), cp + Vector3(pl * 0.5 - 0.5, 0.5, sx * (pw * 0.5 - 0.45)), cp + Vector3(-pl * 0.5 + 0.5, ph - 0.3, sx * (pw * 0.5 - 0.45)), 0.06, 5)
+		a.rod(M("#3d5a73"), cp + Vector3(sx * (pl * 0.5 - 0.5), 0.5, -pw * 0.5 + 0.45), cp + Vector3(sx * (pl * 0.5 - 0.5), ph - 0.3, pw * 0.5 - 0.45), 0.05, 5)
+	TideProps.box(a, cp, bs, Vector3(0, ph - 0.14, 0), Vector3(pl, 0.28, pw), M("#3d5a73"), Vector3.ZERO, 0.04)
+	TideProps.box(a, cp, bs, Vector3(0, ph + 0.03, 0), Vector3(pl - 0.2, 0.06, pw - 0.2), M("steel"), Vector3.ZERO, 0.01)
+	for sz: float in [-1.0, 1.0]:
+		TideProps.box(a, cp, bs, Vector3(0, ph - 0.14, sz * (pw * 0.5 + 0.01)), Vector3(pl, 0.12, 0.03), "hazard", Vector3.ZERO, 0.0)
+		# Wheel chocks, welded down.
+		for sx: float in [-1.0, 1.0]:
+			TideProps.box(a, cp, bs, Vector3(sx * 2.25, ph + 0.16, sz * 1.15), Vector3(0.22, 0.26, 0.8), M("red"), Vector3.ZERO, 0.04)
+	# The name plate on the yard side and a ladder up the east end.
+	TideProps.box(a, cp, bs, Vector3(0, ph - 0.75, pw * 0.5 - 0.3), Vector3(2.6, 0.7, 0.08), M("cream"), Vector3.ZERO, 0.02)
+	TideProps.box(a, cp, bs, Vector3(0, ph - 0.75, pw * 0.5 - 0.25), Vector3(2.3, 0.14, 0.02), M("#3d5a73"), Vector3.ZERO, 0.0)
+	TideProps.decal(a, cp, bs, Vector3(-0.95, ph - 0.75, pw * 0.5 - 0.25), Vector3.BACK, 0.42, 0.42, "logo")
+	TideProps.ladder(a, cp, bs, Vector3(pl * 0.5 + 0.05, 0.4, 0.9), Vector3(pl * 0.5 + 0.05, ph + 0.1, 0.9), 0.5, Vector3(1, 0, 0), M("steel"))
+	s._snowcat(a, g, Vector3(cp.x, ph + 0.06, cp.z), PI * 0.5, "#c9772e")
+	# Her lamps and cab burn again when the halt is up; a calm strip under the deck's edge.
+	for sz: float in [-1.0, 1.0]:
+		TideProps.box(g, cp, bs, Vector3(0.6, ph + 2.11, sz * 1.03), Vector3(0.7, 0.6, 0.03), M("glass_lit"), Vector3.ZERO, 0.0)
+		TideProps.box(g, cp, bs, Vector3(0, ph - 0.32, sz * (pw * 0.5 - 0.05)), Vector3(pl - 0.8, 0.05, 0.05), M("lamp_warm"), Vector3.ZERO, 0.0)
+	TideProps.box(f, cp, bs, Vector3(0, ph - 0.3, 0), Vector3(pl + 0.06, 0.05, pw + 0.06), M("lamp_cool"), Vector3.ZERO, 0.0)
+	R._light(g, cp + Vector3(0, ph + 3.4, 2.2), 11.0, 1.8)
+	# Ruin: she sits under a drift, icicles off the deck, rime up the windward legs.
+	_snow(s, r, cp + Vector3(0.5, ph + 2.75, 0), Vector3(1.2, 0.35, 1.1), 2)
+	_snow(s, r, cp + Vector3(-1.5, ph + 1.6, 0), Vector3(0.9, 0.3, 1.2), 1)
+	_snow(s, r, cp + Vector3(-2.2, ph + 0.2, -1.2), Vector3(0.9, 0.4, 0.8), 3)
+	for sz: float in [-1.0, 1.0]:
+		_icicles(s, "ruin", cp + Vector3(-pl * 0.5 + 0.2, ph - 0.28, sz * pw * 0.5), cp + Vector3(pl * 0.5 - 0.2, ph - 0.28, sz * pw * 0.5), 11, 0.4, 1.5)
+	_frost(s, "ruin", cp + Vector3(-pl * 0.5 + 0.4, 1.3, -pw * 0.5 + 0.4), Vector3(0.4, 1.1, 0.4), 2)
+	_frost(s, "ruin", cp + Vector3(-pl * 0.5 + 0.4, 1.1, pw * 0.5 - 0.4), Vector3(0.36, 0.9, 0.4), 4)
+	TideProps.solid_box(s._groups["always"], cp, bs, Vector3(0, ph * 0.5 + 0.1, 0), Vector3(pl, ph + 0.2, pw))
+	R.foot(s, cp, 4.4)
+	# The beacon mast behind her, by the road: banded lattice, the round sign, the lamp.
+	var bp: Vector3 = R.G(s, 15.0, -19.3)
+	var bh: float = 14.5
+	TideProps.box(a, bp, bs, Vector3(0, 0.2, 0), Vector3(2.0, 0.8, 2.0), M("concrete"), Vector3.ZERO, 0.08)
+	for k: int in 6:
+		var ya: float = 0.6 + k * (bh - 0.6) / 6.0
+		var yb: float = 0.6 + (k + 1) * (bh - 0.6) / 6.0
+		TideProps.tower(a, bp, bs, Vector3.ZERO, ya, yb, lerpf(0.8, 0.38, k / 6.0), lerpf(0.8, 0.38, (k + 1) / 6.0), 3, M("#c9772e" if k % 2 == 0 else "#eef1f1"), 0.1, 1.2)
 	var sgb := Basis(Vector3.UP, 0.75)  # the signs face up and down the road, turned a little to the yard
 	for sd: float in [-1.0, 1.0]:
 		TideProps.pipe(a, bp, sgb, Vector3(sd * 0.5, bh - 2.2, 0), Vector3(sd * 0.62, bh - 2.2, 0), 1.5, M("cream"), 24)
@@ -623,20 +669,24 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		TideProps.box(a, bp, sgb, Vector3(sd * 0.64, bh - 2.2, 0), Vector3(0.03, 0.5, 2.0), M("#3d5a73"), Vector3.ZERO, 0.0)
 		TideProps.box(a, bp, sgb, Vector3(sd * 0.56, bh - 4.6, 0), Vector3(0.08, 0.7, 2.6), M("#3d5a73"), Vector3.ZERO, 0.02)
 		TideProps.box(a, bp, sgb, Vector3(sd * 0.61, bh - 4.6, 0), Vector3(0.02, 0.12, 2.2), M("cream"), Vector3.ZERO, 0.0)
+		TideProps.box(g, bp, sgb, Vector3(sd * 0.66, bh - 4.6, 0), Vector3(0.02, 0.07, 2.0), M("lamp_warm"), Vector3.ZERO, 0.0)
 	TideProps.pipe(a, bp, bs, Vector3(0, bh, 0), Vector3(0, bh + 0.5, 0), 0.3, M("dark"), 10)
 	TideProps.pipe(a, bp, bs, Vector3(0, bh + 0.5, 0), Vector3(0, bh + 1.0, 0), 0.26, M("glass"), 10)
-	TideProps.pipe(g, bp, bs, Vector3(0, bh + 0.52, 0), Vector3(0, bh + 0.98, 0), 0.2, M("lamp_warm"), 10)
+	TideProps.pipe(g, bp, bs, Vector3(0, bh + 0.53, 0), Vector3(0, bh + 0.97, 0), 0.275, M("lamp_warm"), 10)
+	TideProps.pipe(f, bp, bs, Vector3(0, bh + 0.46, 0), Vector3(0, bh + 0.5, 0), 0.4, M("lamp_cool"), 12)
 	TideProps.pipe(a, bp, bs, Vector3(0, bh + 1.0, 0), Vector3(0, bh + 1.12, 0), 0.36, M("red"), 10)
 	R._light(g, bp + Vector3(0, bh + 0.8, 0), 14.0, 2.0)
-	TideProps.ladder(a, bp, bs, Vector3(0, 0.6, 0.85), Vector3(0, bh - 4.0, 0.5), 0.5, Vector3(0, 0, 1), M("steel"))
+	# Two stays tie the mast to the plinth's deck.
+	for sx: float in [-1.0, 1.0]:
+		a.rod(M("steel"), bp + Vector3(0, 6.2, 0.3), cp + Vector3(sx * (pl * 0.5 - 0.5), ph, -pw * 0.5 + 0.2), 0.045, 5)
 	_frost(s, "ruin", bp + sgb * Vector3(0.7, bh - 1.8, 0.4), Vector3(0.5, 0.6, 0.5), 1)
 	_frost(s, "ruin", bp + sgb * Vector3(-0.7, bh - 2.7, -0.3), Vector3(0.5, 0.55, 0.55), 3)
 	_snow(s, r, bp + Vector3(0, bh + 1.15, 0), Vector3(0.36, 0.2, 0.36), 0)
 	_icicles(s, "ruin", bp + sgb * Vector3(0.6, bh - 4.95, -1.3), bp + sgb * Vector3(0.6, bh - 4.95, 1.3), 7, 0.5, 2.0)
 	_icicles(s, "ruin", bp + sgb * Vector3(-0.6, bh - 3.7, -1.0), bp + sgb * Vector3(-0.6, bh - 3.7, 1.0), 5, 0.5, 1.6)
-	TideProps.solid_cyl(s._groups["always"], bp, Basis(), Vector3.ZERO, Vector3(0, bh, 0), 1.1)
-	R.foot(s, bp, 2.2)
-	s.mark_landmark("old_bus", bp, bh + 1.1, 3.2)
+	TideProps.solid_cyl(s._groups["always"], bp, Basis(), Vector3.ZERO, Vector3(0, bh, 0), 1.0)
+	R.foot(s, bp, 2.0)
+	s.mark_landmark("old_bus", bp, bh + 1.1, 6.6)
 	# East: the waiting room with its bench and a timetable board.
 	R._cab(s, a, g, f, 18.0, 5.5, -PI * 0.5, Vector3(7.0, 2.8, 3.6), "red")
 	var tb: Vector3 = R.G(s, 13.6, 10.8)
@@ -879,7 +929,7 @@ static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	var x0: float = 15.4
 	var x1: float = 37.4
 	var cw: float = 7.4
-	var fx: float = 29.2  # the ferry's middle
+	var fx: float = 24.2  # the ferry's middle: her bow ramp reaches the foot of the slip
 	var mid := Vector3((x0 + x1) * 0.5, y, lc.z)
 	var water := MeshInstance3D.new()
 	var wb := BoxMesh.new()
@@ -920,6 +970,23 @@ static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 			if k % 4 == 1:
 				_block(s, "always", Transform3D(bx * Basis(Vector3.UP, 0.2), q + Vector3(0.1, 0.9, 0)), Vector3(1.0, 0.58, 0.6), "clear")
 		TideProps.solid_box(s._groups["always"], Vector3(mid.x, y, lc.z + sd * (cw * 0.5 + 0.7)), bs, Vector3(0, 0.5, 0), Vector3(x1 - x0, 1.0, 0.8))
+	# Nobody walks on the open cut: the whole channel is closed (the block walls along it, the
+	# ferry in it, a chain across the foot of the slip and a stop of blocks at the far end).
+	TideProps.solid_box(s._groups["always"], Vector3(mid.x + 0.6, y, lc.z), bs, Vector3(0, 0.7, 0), Vector3(x1 - x0 - 0.6, 1.4, cw + 0.8))
+	for sd: float in [-1.0, 1.0]:
+		var cp := Vector3(x0 + 0.35, y, lc.z + sd * (cw * 0.5 - 0.1))
+		TideProps.pipe(a, cp, bs, Vector3(0, -0.3, 0), Vector3(0, 1.15, 0), 0.11, M("#c9772e"), 8)
+		TideProps.pipe(a, cp, bs, Vector3(0, 1.15, 0), Vector3(0, 1.25, 0), 0.14, M("cream"), 8)
+		# The chain runs from each post to the ramp's side, sagging.
+		var prev: Vector3 = cp + Vector3(0, 1.0, 0)
+		for k: int in range(1, 5):
+			var t: float = k / 4.0
+			var q: Vector3 = cp + Vector3(0, 1.0 - sin(t * PI) * 0.28, -sd * t * (cw * 0.5 - 1.75))
+			a.rod(M("dark"), prev, q, 0.03, 4)
+			prev = q
+		TideProps.box(a, cp, bs, Vector3(0, 0.7, -sd * (cw * 0.25 - 0.9)), Vector3(0.03, 0.26, 0.4), M("red"), Vector3.ZERO, 0.0)
+	for k: int in 5:
+		_block(s, "always", Transform3D(Basis(Vector3.UP, 0.1 * (k % 3) - 0.1), Vector3(x1 + 0.25, y + 0.3, lc.z - 3.0 + k * 1.5)), Vector3(0.62, 0.6, 1.05), "clear" if k % 2 else "ice")
 	# The ferry, bow to the slip, heeled a little in the ice.
 	var fp := Vector3(fx, y - 0.85, lc.z + 0.5)
 	var fb := Basis(Vector3.UP, -PI * 0.5) * Basis(Vector3.BACK, deg_to_rad(3.5))
@@ -1009,7 +1076,8 @@ static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	TideProps.rail(a, tw, bs, gp, 0.85, M("steel"))
 	TideProps.pipe(a, tw, bs, Vector3(0, th + 0.16, 0), Vector3(0, th + 0.5, 0), 0.7, M("dark"), 14)
 	TideProps.pipe(a, tw, bs, Vector3(0, th + 0.5, 0), Vector3(0, th + 1.6, 0), 0.62, M("glass"), 14)
-	TideProps.pipe(g, tw, bs, Vector3(0, th + 0.55, 0), Vector3(0, th + 1.55, 0), 0.42, M("lamp_warm"), 12)
+	TideProps.pipe(g, tw, bs, Vector3(0, th + 0.58, 0), Vector3(0, th + 1.52, 0), 0.635, M("lamp_warm"), 14)
+	TideProps.box(g, tw, bs, Vector3(0, 1.9, 0.76), Vector3(0.3, 0.3, 0.03), M("glass_lit"), Vector3.ZERO, 0.0)
 	for k: int in 6:
 		var ang: float = TAU * k / 6.0
 		TideProps.pipe(a, tw, bs, Vector3(cos(ang), 0, sin(ang)) * 0.64 + Vector3(0, th + 0.5, 0), Vector3(cos(ang), 0, sin(ang)) * 0.64 + Vector3(0, th + 1.6, 0), 0.03, M("dark"), 4)
@@ -1095,7 +1163,15 @@ static func _weather(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	TideProps.box(a, rd, bs, Vector3(0, 1.15, 2.62), Vector3(1.0, 2.0, 0.2), M("#3d5a73"), Vector3.ZERO, 0.03)
 	TideProps.lamp(a, g, rd, bs, Vector3(0, 2.55, 2.7), Vector3.BACK, M("steel"), M("lamp_warm"))
 	TideProps.ladder(a, rd, bs, Vector3(2.2, 0.0, 1.9), Vector3(2.2, 3.3, 1.9), 0.5, Vector3(0.7, 0, 0.7), M("steel"))
-	_ring(g, M("lamp_cool"), rd + Vector3(0, 3.44, 0), Vector3.UP, 2.55, 0.04, 20)
+	_ring(f, M("lamp_cool"), rd + Vector3(0, 3.44, 0), Vector3.UP, 3.1, 0.04, 20)
+	for k: int in 8:
+		var ang: float = TAU * k / 8.0 + 0.2
+		if absf(angle_difference(ang, PI * 0.5)) < 0.5:
+			continue  # the door
+		var pd := Vector3(cos(ang), 0, sin(ang))
+		TideProps.pipe(a, rd, bs, pd * 2.6 + Vector3(0, 2.2, 0), pd * 2.66 + Vector3(0, 2.2, 0), 0.3, M("steel"), 10)
+		TideProps.pipe(a, rd, bs, pd * 2.66 + Vector3(0, 2.2, 0), pd * 2.675 + Vector3(0, 2.2, 0), 0.23, M("glass"), 10)
+		TideProps.pipe(g, rd, bs, pd * 2.675 + Vector3(0, 2.2, 0), pd * 2.69 + Vector3(0, 2.2, 0), 0.2, M("glass_lit"), 10)
 	# Ruin: a frost cap, a panel gone dark, icicles round the gallery.
 	_frost(s, "ruin", rd + Vector3(-0.3, 8.3, 0.2), Vector3(2.3, 0.7, 2.2), 2)
 	_frost(s, "ruin", rd + Vector3(-2.4, 5.4, 1.4), Vector3(0.9, 1.6, 1.3), 4)
@@ -1108,10 +1184,13 @@ static func _weather(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	var mp: Vector3 = R.G(s, -14.0, -17.5)
 	var mh: float = 19.0
 	TideProps.box(a, mp, bs, Vector3(0, 0.1, 0), Vector3(1.8, 0.7, 1.8), M("concrete"), Vector3.ZERO, 0.06)
-	for k: int in 5:
-		var ya: float = 0.45 + k * (mh - 0.45) / 5.0
-		var yb: float = 0.45 + (k + 1) * (mh - 0.45) / 5.0
-		TideProps.tower(a, mp, bs, Vector3.ZERO, ya, yb, lerpf(0.6, 0.24, k / 5.0), lerpf(0.6, 0.24, (k + 1) / 5.0), 3, M("red" if k % 2 == 0 else "cream"), 0.07, 1.25)
+	# Seven even bands, signal red and clean white (the white members a touch heavier: thin
+	# white lattice vanishes against the snow and the mast read as all red).
+	for k: int in 7:
+		var ya: float = 0.45 + k * (mh - 0.45) / 7.0
+		var yb: float = 0.45 + (k + 1) * (mh - 0.45) / 7.0
+		var wht: bool = k % 2 == 1
+		TideProps.tower(a, mp, bs, Vector3.ZERO, ya, yb, lerpf(0.62, 0.26, k / 7.0), lerpf(0.62, 0.26, (k + 1) / 7.0), 3, white if wht else M("#c23a2b"), 0.115 if wht else 0.085, 0.9 if wht else 1.3)
 	var arms: Array = [[6.5, 0.0], [11.5, PI * 0.5], [16.0, 0.0]]
 	for i: int in arms.size():
 		var ay: float = float(arms[i][0])
@@ -1135,7 +1214,16 @@ static func _weather(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 		a.rod(M("dark"), mp + Vector3(0, mh * 0.45, 0), mp + gd, 0.014, 3)
 		TideProps.box(a, mp, bs, gd + Vector3(0, 0.15, 0), Vector3(0.5, 0.35, 0.5), M("concrete"), Vector3.ZERO, 0.03)
 	TideProps.pipe(a, mp, bs, Vector3(0, mh, 0), Vector3(0, mh + 1.2, 0), 0.03, M("steel"), 5)
-	TideProps.pipe(g, mp, bs, Vector3(0, mh, 0), Vector3(0, mh + 0.25, 0), 0.13, M("lamp_red"), 8)
+	TideProps.pipe(g, mp, bs, Vector3(0, mh, 0), Vector3(0, mh + 0.3, 0), 0.16, M("lamp_red"), 8)
+	# Marker lamps at each cross-arm and a lit instrument box at the foot; a cool line in the future.
+	for ay: float in [6.5, 11.5, 16.0]:
+		for k: int in 3:
+			var ang: float = TAU * k / 3.0 + 0.5
+			var rr: float = lerpf(0.62, 0.26, ay / mh) + 0.06
+			TideProps.pipe(g, mp, bs, Vector3(cos(ang) * rr, ay + 0.2, sin(ang) * rr), Vector3(cos(ang) * rr, ay + 0.36, sin(ang) * rr), 0.07, M("lamp_red"), 6)
+		_ring(f, M("lamp_cool"), mp + Vector3(0, ay - 0.12, 0), Vector3.UP, lerpf(0.62, 0.26, ay / mh) + 0.1, 0.025, 10)
+	TideProps.box(a, mp, bs, Vector3(0.0, 1.25, 0.75), Vector3(0.7, 0.9, 0.35), M("#3d5a73"), Vector3.ZERO, 0.03)
+	TideProps.box(g, mp, bs, Vector3(0.0, 1.4, 0.935), Vector3(0.4, 0.22, 0.02), M("glass_lit"), Vector3.ZERO, 0.0)
 	# Rime feathers on the windward side (ruin).
 	for k: int in 6:
 		_frost(s, "ruin", mp + Vector3(-0.3 + k * 0.03, 3.0 + k * 2.8, 0.05), Vector3(0.3 - k * 0.02, 0.75, 0.14), k)
@@ -1310,23 +1398,43 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	var rad: float = 0.8
 	var lag: String = M("#b7c1c7")
 	var flg: String = M("#8c3b2e")
-	var c: Vector3 = R.G(s, -2.0, -27.0)
+	var c: Vector3 = R.G(s, 1.0, -30.0)
 	var py: float = R.G(s, -8.0, -27.0).y + 3.1
-	var cr: float = 6.0
+	var cr: float = 9.0
+	const EN := 12  # the elbow's mitred segments
+	var hero: String = M("#c9772e")  # the elbow's own jacket: the bend is what the place is named for
 	# The run's centre line: north leg (with a rise-and-fall loop), the elbow, the east leg with
 	# its loop out toward the yard, both ends diving under the snow.
 	var pts: Array[Vector3] = [Vector3(-8.0, -1.0, -43.5), Vector3(-8.0, py, -40.0), Vector3(-8.0, py, -36.6), Vector3(-8.0, py + 2.6, -36.6), Vector3(-8.0, py + 2.6, -32.6), Vector3(-8.0, py, -32.6)]
-	for k: int in 7:
-		var ang: float = PI - k * (PI * 0.5) / 6.0
+	for k: int in EN + 1:
+		var ang: float = PI - k * (PI * 0.5) / EN
 		pts.append(Vector3(c.x + cos(ang) * cr, py, c.z + sin(ang) * cr))
 	var elbow0: int = 5
 	pts.append_array([Vector3(11.0, py, -21.0), Vector3(11.0, py, -17.2), Vector3(19.0, py, -17.2), Vector3(19.0, py, -21.0), Vector3(36.5, py, -21.0), Vector3(40.5, -1.0, -21.0)])
 	for i: int in pts.size() - 1:
 		var p0: Vector3 = pts[i]
 		var p1: Vector3 = pts[i + 1]
-		TideProps.pipe(a, Vector3.ZERO, bs, p0, p1, rad, lag, 16)
 		var ln: float = p0.distance_to(p1)
 		var dir: Vector3 = (p1 - p0) / ln
+		if i > elbow0 and i <= elbow0 + EN:
+			# The elbow: a fatter orange jacket with a white band through the middle of the turn,
+			# a steel strap on every mitre, and a heavy bolted flange at each end.
+			var e: int = i - elbow0 - 1
+			var band: bool = e == EN / 2 - 1 or e == EN / 2
+			TideProps.pipe(a, Vector3.ZERO, bs, p0 - dir * 0.06, p1 + dir * 0.06, rad + 0.16, M("#eef1f1") if band else hero, 18)
+			TideProps.pipe(a, Vector3.ZERO, bs, p1 - dir * 0.05, p1 + dir * 0.05, rad + 0.2, M("steel"), 18)
+			if e == 0 or e == EN - 1:
+				var fp: Vector3 = p0 if e == 0 else p1
+				var fd: Vector3 = Vector3(0, 0, 1) if e == 0 else Vector3(1, 0, 0)
+				TideProps.pipe(a, Vector3.ZERO, bs, fp - fd * 0.2, fp + fd * 0.2, rad + 0.42, flg, 20)
+				TideProps.pipe(a, Vector3.ZERO, bs, fp - fd * 0.03, fp + fd * 0.03, rad + 0.46, M("dark"), 20)
+				var side: Vector3 = fd.cross(Vector3.UP)
+				for bk: int in 12:
+					var ba: float = TAU * bk / 12.0
+					var bo: Vector3 = (side * cos(ba) + Vector3.UP * sin(ba)) * (rad + 0.3)
+					TideProps.pipe(a, Vector3.ZERO, bs, fp + bo - fd * 0.27, fp + bo + fd * 0.27, 0.055, M("steel"), 6)
+			continue
+		TideProps.pipe(a, Vector3.ZERO, bs, p0, p1, rad, lag, 16)
 		# A flange pair at every joint, cladding straps along the long runs.
 		TideProps.pipe(a, Vector3.ZERO, bs, p1 - dir * 0.14, p1 + dir * 0.02, rad + 0.14, flg, 16)
 		if i > 0:
@@ -1339,7 +1447,7 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		if absf(dir.y) < 0.1 and ln > 3.0:
 			_snow(s, a, p0.lerp(p1, 0.5) + Vector3(0, rad - 0.02, 0), Vector3(ln * 0.42 if absf(dir.x) > 0.5 else 0.5, 0.16, 0.5 if absf(dir.x) > 0.5 else ln * 0.42), i)
 	# Trestles under the runs (none in the lanes), posts under the loop's corners.
-	for tp: Vector3 in [Vector3(-8.0, py, -38.6), Vector3(-8.0, py, -30.2), Vector3(4.4, py, -21.0), Vector3(9.4, py, -21.0), Vector3(20.6, py, -21.0), Vector3(26.5, py, -21.0)]:
+	for tp: Vector3 in [Vector3(-8.0, py, -38.6), Vector3(-8.0, py, -31.4), Vector3(4.4, py, -21.0), Vector3(9.4, py, -21.0), Vector3(20.6, py, -21.0), Vector3(26.5, py, -21.0)]:
 		_trestle(s, a, tp, Vector3(0, 0, 1) if absf(tp.x + 8.0) < 0.1 else Vector3(1, 0, 0), rad)
 	_trestle(s, a, Vector3(15.0, py, -17.2), Vector3(1, 0, 0), rad)
 	for q: Vector3 in [Vector3(-8.0, py + 2.6, -34.6)]:
@@ -1352,7 +1460,15 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.box(a, em, eb, Vector3(0, 0.1, 0), Vector3(4.4, 0.8, 3.4), M("concrete"), Vector3.ZERO, 0.08)
 	TideProps.box(a, em, eb, Vector3(0, 0.52, 1.72), Vector3(4.4, 0.05, 0.2), "hazard", Vector3.ZERO, 0.0)
 	for sd: float in [-1.0, 1.0]:
-		_ring(a, M("steel"), Vector3(em.x, py, em.z) + eb * Vector3(sd * 0.9, 0, 0), eb * Vector3.RIGHT, rad + 0.06, 0.05, 14)
+		_ring(a, M("dark"), Vector3(em.x, py, em.z) + eb * Vector3(sd * 0.9, 0, 0), eb * Vector3.RIGHT, rad + 0.22, 0.07, 16)
+		# The saddle's cheeks up to the pipe, and the strap's two hold-down bolts.
+		TideProps.box(a, em, eb, Vector3(sd * 0.9, 2.2 + (py - em.y - 2.2 - rad) * 0.5, 0), Vector3(0.25, maxf(py - em.y - 2.2 - rad + 0.5, 0.3), 2.2), M("concrete"), Vector3.ZERO, 0.03)
+	# The elbow shows warm seams when the main runs again; a thin cool line in the future.
+	for k: int in [1, EN / 2, EN - 1]:
+		var jp: Vector3 = pts[elbow0 + 1 + k]
+		var jd: Vector3 = (pts[elbow0 + 2 + k] - pts[elbow0 + k]).normalized()
+		TideProps.pipe(g, Vector3.ZERO, bs, jp - jd * 0.03, jp + jd * 0.03, rad + 0.215, M("lamp_warm"), 18)
+		TideProps.pipe(f, Vector3.ZERO, bs, jp - jd * 0.035, jp + jd * 0.035, rad + 0.22, M("lamp_cool"), 18)
 	TideProps.solid_box(s._groups["always"], em, eb, Vector3(0, 1.1, 0), Vector3(3.6, 2.2, 2.8))
 	R.foot(s, em, 3.4)
 	# The Pipe Derrick: a three-legged gin pole over the elbow, a head block, a chain hoist with
@@ -1376,7 +1492,10 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.box(a, apex, bs, Vector3(0, 0.1, 0), Vector3(1.3, 1.1, 1.3), M("#3d5a73"), Vector3.ZERO, 0.1)
 	TideProps.pipe(a, apex, bs, Vector3(-0.2, -0.6, 0), Vector3(0.2, -0.6, 0), 0.5, M("dark"), 16)
 	TideProps.pipe(a, apex, bs, Vector3(0, 0.65, 0), Vector3(0, 1.5, 0), 0.05, M("steel"), 5)
-	TideProps.pipe(g, apex, bs, Vector3(0, 1.5, 0), Vector3(0, 1.75, 0), 0.13, M("lamp_red"), 8)
+	TideProps.pipe(g, apex, bs, Vector3(0, 1.5, 0), Vector3(0, 1.8, 0), 0.16, M("lamp_red"), 8)
+	for k: int in 4:
+		var hb := Basis(Vector3.UP, k * PI * 0.5)
+		TideProps.box(g, apex, hb, Vector3(0, 0.2, 0.66), Vector3(0.7, 0.4, 0.02), M("glass_lit"), Vector3.ZERO, 0.0)
 	# Rungs up one leg and a little crow's nest.
 	for k: int in 16:
 		var q: Vector3 = legs[0].lerp(apex, 0.08 + k * 0.05)
@@ -1425,15 +1544,15 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.solid_cyl(s._groups["always"], gs, bs, Vector3.ZERO, Vector3(0, 1.8, 0), 0.3)
 	R.foot(s, gs, 0.9)
 	# Restored: steam off the joints. Ruin: icicles under the runs, a torn jacket, a frozen leak.
-	s._steam_at(Vector3(pts[elbow0 + 2].x, py + rad + 0.2, pts[elbow0 + 2].z), 0.3)
-	s._steam_at(Vector3(pts[elbow0 + 5].x, py + rad + 0.2, pts[elbow0 + 5].z), 0.3)
+	s._steam_at(Vector3(pts[elbow0 + 4].x, py + rad + 0.3, pts[elbow0 + 4].z), 0.3)
+	s._steam_at(Vector3(pts[elbow0 + 10].x, py + rad + 0.3, pts[elbow0 + 10].z), 0.3)
 	s._steam_at(vp + Vector3(0, 2.2, 0), 0.25)
 	s._steam_at(Vector3(19.0, py + rad + 0.2, -17.2), 0.3)
 	s._steam_at(Vector3(-8.0, py + 2.6 + rad + 0.2, -36.6), 0.3)
-	_icicles(s, "ruin", Vector3(-1.0, py - rad + 0.08, -21.0), Vector3(10.6, py - rad + 0.08, -21.0), 13, 0.5, 2.2)
+	_icicles(s, "ruin", Vector3(1.6, py - rad + 0.08, -21.0), Vector3(10.6, py - rad + 0.08, -21.0), 11, 0.5, 2.2)
 	_icicles(s, "ruin", Vector3(19.4, py - rad + 0.08, -21.0), Vector3(35.0, py - rad + 0.08, -21.0), 15, 0.5, 2.0)
 	_icicles(s, "ruin", Vector3(11.4, py - rad + 0.08, -17.2), Vector3(18.6, py - rad + 0.08, -17.2), 9, 0.5, 2.4)
-	_icicles(s, "ruin", Vector3(-8.0, py - rad + 0.08, -40.0), Vector3(-8.0, py - rad + 0.08, -27.4), 12, 0.5, 2.0)
+	_icicles(s, "ruin", Vector3(-8.0, py - rad + 0.08, -40.0), Vector3(-8.0, py - rad + 0.08, -30.6), 10, 0.5, 2.0)
 	_icicles(s, "ruin", Vector3(-8.0, py + 2.6 - rad + 0.08, -36.4), Vector3(-8.0, py + 2.6 - rad + 0.08, -32.8), 5, 0.6, 2.2)
 	TideProps.pipe(r, Vector3.ZERO, bs, Vector3(22.6, py, -21.0), Vector3(24.6, py, -21.0), rad + 0.02, M("#2a2f33"), 16)
 	TideProps.box(r, Vector3(23.4, py - 1.1, -20.1), bs, Vector3.ZERO, Vector3(1.8, 1.5, 0.04), lag, Vector3(14.0, 6.0, 8.0), 0.0)

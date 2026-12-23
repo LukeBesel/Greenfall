@@ -38,18 +38,18 @@ const TURN: float = 32.0  # variant 1: the feature ring turns this many degrees 
 
 ## Flattened discs under each base's structures, in layout space ([x, z, r], before the variant).
 const FLATS: Dictionary = {
-	"hub_springs": [[-17.0, 6.0, 7.0], [-10.0, 17.0, 5.0], [15.0, -9.0, 6.5], [-15.0, -12.0, 4.0], [14.0, 13.0, 4.5]],
+	"hub_springs": [[-17.0, 6.0, 7.0], [-10.0, 17.0, 5.0], [15.0, -9.0, 6.5], [-15.0, -12.0, 4.0], [14.0, 13.0, 4.5], [-19.5, -6.0, 5.0]],
 	"hub_derrick": [[-15.0, -16.0, 9.0], [16.0, -6.0, 5.0], [15.0, 9.0, 5.0], [-16.0, 9.0, 6.0]],
 	"hub_lake": [[22.0, 3.0, 16.0], [-15.0, -10.0, 5.0], [-14.0, 11.0, 4.5]],
 	"hub_melt": [[0.0, -21.0, 11.0], [17.0, -6.0, 6.0], [-17.0, 2.0, 5.0], [-13.0, 15.0, 5.0], [15.0, 12.0, 4.0]],
 	"hub_borehole": [[2.0, -23.0, 10.5], [-17.0, -6.0, 5.5], [15.0, 8.0, 5.0], [16.0, -9.0, 4.0]],
-	"hub_glasshouse": [[-16.0, -9.0, 8.0], [3.0, -20.0, 6.0], [17.0, -5.0, 5.0], [-15.0, 12.0, 6.5], [14.0, 12.0, 4.5]],
+	"hub_glasshouse": [[-16.0, -9.0, 8.0], [3.0, -20.0, 6.0], [17.0, -5.0, 5.0], [-15.0, 12.0, 6.5], [14.0, 12.0, 4.5], [20.5, -9.5, 5.5]],
 	"hub_depot": [[0.0, -21.0, 12.0], [17.0, 6.0, 5.0], [-16.0, 6.0, 5.5], [-12.0, 16.0, 4.0]],
 	"hub_relay": [[-16.0, -15.0, 8.0], [16.0, -11.0, 5.0], [16.0, 8.0, 5.0], [-15.0, 10.0, 5.0]],
 	# The seven newer bases: plain site space (x east, z south), the yard mirrored (variant 1).
 	"hub_coldstore": [[-7.0, -22.0, 10.0], [7.0, -22.0, 10.0], [16.0, -17.5, 4.5], [17.0, 6.5, 6.5], [-17.0, 6.5, 6.5]],
 	"hub_mess": [[-4.0, -21.5, 9.5], [4.0, -21.5, 9.5], [14.0, -15.5, 3.5], [17.5, 6.5, 6.5], [-17.0, 6.5, 6.5]],
-	"hub_halt": [[-22.0, -23.0, 8.0], [-8.0, -22.0, 9.0], [8.0, -22.0, 9.0], [22.0, -23.0, 8.0], [17.0, 6.5, 6.0], [-17.0, 6.5, 6.0]],
+	"hub_halt": [[-22.0, -23.0, 8.0], [-8.0, -22.0, 9.0], [8.0, -22.0, 9.0], [22.0, -23.0, 8.0], [15.0, -17.6, 5.5], [17.0, 6.5, 6.0], [-17.0, 6.5, 6.0]],
 	"hub_shaft": [[0.0, -23.0, 7.0], [-12.5, -21.5, 6.0], [12.0, -21.0, 7.0], [17.0, 6.5, 6.5], [-17.0, 6.5, 6.0]],
 	"hub_ferry": [[24.0, 3.0, 17.0], [-3.0, -19.5, 6.0], [9.0, -18.0, 4.0], [-17.0, 6.5, 6.0]],
 	"hub_weather": [[-5.0, -19.5, 6.5], [8.5, -21.0, 5.0], [-14.0, -17.5, 3.0], [17.5, 6.5, 7.5], [-17.0, 6.5, 6.0]],
@@ -193,7 +193,11 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	for k: int in 4:
 		var ang: float = TAU * k / 4.0 + PI * 0.25
 		TideProps.pipe(a, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.12, 0), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.2, 0), 0.12, M("steel"), 8)
-	TideProps.pipe(f, rp, Basis(), Vector3(0, 0.12, 0), Vector3(0, 0.14, 0), 4.35, M("lamp_cool"), 32)
+	# Future: a thin cool line round the plate's rim (it was a full disc that hid the plate under a
+	# white glare).
+	for k: int in 40:
+		var ang: float = TAU * k / 40.0
+		TideProps.box(f, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 4.36 + Vector3(0, 0.09, 0), Vector3(0.09, 0.09, 0.7), M("lamp_cool"), Vector3(0, -rad_to_deg(ang), 0), 0.0)
 	# Lamp posts on the yard's corners and the lantern strings between them.
 	var posts: Array[Vector3] = []
 	for k: int in 4:
@@ -529,17 +533,95 @@ static func _lantern_post(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder
 ## A geothermal bathhouse: a long pitched-roof bathhouse, three pools in sinter rims (frozen
 ## over, then steaming turquoise), a boardwalk with lanterns, the spring tank on legs feeding the
 ## pools through a lagged pipe, a changing hut, towel racks.
-## A water tank on four legs with a ladder: the springs' and the glasshouse's landmark.
-static func _water_tank(s: RimeHubSite, a: KitMesh.Builder, x: float, z: float, paint: String) -> Vector3:
+## The springs' and the glasshouse's landmark: a lagged water tank up on a braced steel tower, a
+## railed gallery round it, the riser and its valve between the legs, a level gauge facing the
+## yard. Tall with a pointed roof at the springs (the Spring Tank steams when the water runs);
+## squat and wide with a flat railed top on the ridge (the Ridge Tank, the glasshouses' header).
+## Ruin: icicles off the gallery, rime on the roof and the windward legs. Restored: lamps under
+## the gallery, the gauge lit, a red lamp on top.
+static func _water_tank(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder, x: float, z: float, paint: String, squat: bool) -> Vector3:
 	var tk: Vector3 = G(s, x, z)
-	KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(paint), a.state)
+	var bs := Basis()
+	var mb: GDScript = load(MORE_PATH)
+	var leg_h: float = 5.0 if squat else 7.4  # the drum's underside
+	var rad: float = 2.7 if squat else 2.05
+	var dh: float = 2.7 if squat else 4.0
+	var frame: String = M("#4d5a63")
+	var band: String = M("#3d5a73" if paint == "cream" else "cream")
+	var fb := Basis(Vector3.UP, atan2(-tk.x, -tk.z))  # its front faces the yard
+	TideProps.box(a, tk, bs, Vector3(0, 0.0, 0), Vector3(rad * 2.0 + 2.0, 0.6, rad * 2.0 + 2.0), M("concrete"), Vector3.ZERO, 0.07)
+	TideProps.tower(a, tk, bs, Vector3.ZERO, 0.3, leg_h, rad + 0.75, rad * 0.86, 4, frame, 0.14, 2.0, PI * 0.25)
+	TideProps.pipe(a, tk, bs, Vector3(0, leg_h - 0.05, 0), Vector3(0, leg_h + 0.22, 0), rad + 0.2, frame, 20)
+	# The gallery and its rail.
+	var gy: float = leg_h + 0.22
+	TideProps.pipe(a, tk, bs, Vector3(0, gy, 0), Vector3(0, gy + 0.1, 0), rad + 1.05, M("steel"), 20)
+	var gp: Array[Vector3] = []
+	for k: int in 17:
+		gp.append(Vector3(cos(TAU * k / 16.0), 0, sin(TAU * k / 16.0)) * (rad + 0.98) + Vector3(0, gy + 0.1, 0))
+	TideProps.rail(a, tk, bs, gp, 0.95, M("steel"))
+	for k: int in 8:
+		var ang: float = TAU * (k + 0.5) / 8.0
+		a.rod(frame, tk + Vector3(cos(ang), 0, sin(ang)) * (rad + 0.95) + Vector3(0, gy, 0), tk + Vector3(cos(ang), 0, sin(ang)) * (rad * 0.9) + Vector3(0, gy - 1.0, 0), 0.05, 4)
+	# The drum: lagging in the base's paint, a contrast band, straps.
+	var y0: float = gy + 0.1
+	TideProps.pipe(a, tk, bs, Vector3(0, y0, 0), Vector3(0, y0 + dh, 0), rad, M(paint), 24)
+	TideProps.pipe(a, tk, bs, Vector3(0, y0 + dh * 0.56, 0), Vector3(0, y0 + dh * 0.56 + 0.62, 0), rad + 0.025, band, 24)
+	for hy: float in [0.12, 0.5, 0.9]:
+		TideProps.pipe(a, tk, bs, Vector3(0, y0 + dh * hy, 0), Vector3(0, y0 + dh * hy + 0.07, 0), rad + 0.05, M("steel"), 24)
+	var top: float = y0 + dh
+	if squat:
+		# A flat top with a low kerb, a railed hatch platform and a float-valve housing.
+		TideProps.pipe(a, tk, bs, Vector3(0, top, 0), Vector3(0, top + 0.16, 0), rad + 0.12, frame, 24)
+		TideProps.pipe(a, tk, bs, Vector3(0, top + 0.16, 0), Vector3(0, top + 0.5, 0), rad * 0.42, M("steel"), 16)
+		TideProps.pipe(a, tk, bs, Vector3(0, top + 0.5, 0), Vector3(0, top + 0.62, 0), rad * 0.5, frame, 16)
+		var tp: Array[Vector3] = []
+		for k: int in 13:
+			tp.append(Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0)) * (rad - 0.05) + Vector3(0, top + 0.16, 0))
+		TideProps.rail(a, tk, bs, tp, 0.8, M("steel"))
+		top += 0.62
+	else:
+		TideProps.pipe(a, tk, bs, Vector3(0, top, 0), Vector3(0, top + 0.14, 0), rad + 0.22, frame, 24)
+		TideProps.add_mesh(a, frame, mb.call("_unit", s, "cone"), Transform3D(Basis.from_scale(Vector3(rad + 0.2, 1.7, rad + 0.2)), tk + Vector3(0, top + 0.14 + 0.85, 0)))
+		top += 1.84
+	TideProps.pipe(a, tk, bs, Vector3(0, top - 0.1, 0), Vector3(0, top + 0.7, 0), 0.09, M("steel"), 6)
+	TideProps.pipe(a, tk, bs, Vector3(0, top + 0.7, 0), Vector3(0, top + 0.78, 0), 0.2, M("steel"), 8)
+	TideProps.pipe(g, tk, bs, Vector3(0, top + 0.78, 0), Vector3(0, top + 1.02, 0), 0.14, M("lamp_red"), 8)
+	top += 1.0
+	# The riser between the legs: lagged, flanged, a handwheel valve at working height.
+	TideProps.pipe(a, tk, bs, Vector3(0, -0.2, 0), Vector3(0, leg_h, 0), 0.3, M("#b7c1c7"), 12)
+	for fy: float in [0.5, 2.3, leg_h - 0.5]:
+		TideProps.pipe(a, tk, bs, Vector3(0, fy, 0), Vector3(0, fy + 0.12, 0), 0.42, M("#8c3b2e"), 12)
+	TideProps.box(a, tk, fb, Vector3(0, 1.4, 0), Vector3(0.8, 0.7, 0.8), M("#8c3b2e"), Vector3.ZERO, 0.1)
+	TideProps.pipe(a, tk, fb, Vector3(0, 1.4, 0.4), Vector3(0, 1.4, 0.8), 0.05, M("steel"), 6)
+	mb.call("_ring", a, M("red"), tk + fb * Vector3(0, 1.4, 0.8), fb * Vector3.BACK, 0.42, 0.04, 12, 4)
+	# The level gauge on the front: a white board, the float's red mark (low when frozen).
+	TideProps.box(a, tk, fb, Vector3(0, y0 + dh * 0.5, rad + 0.03), Vector3(0.5, dh * 0.8, 0.06), M("#eef1f1"), Vector3.ZERO, 0.01)
+	for k: int in 7:
+		TideProps.box(a, tk, fb, Vector3(-0.12, y0 + dh * (0.16 + k * 0.113), rad + 0.065), Vector3(0.2, 0.03, 0.01), M("dark"), Vector3.ZERO, 0.0)
+	TideProps.box(r, tk, fb, Vector3(0.1, y0 + dh * 0.2, rad + 0.07), Vector3(0.2, 0.16, 0.03), M("red"), Vector3.ZERO, 0.0)
+	TideProps.box(g, tk, fb, Vector3(0.1, y0 + dh * 0.78, rad + 0.07), Vector3(0.2, 0.16, 0.03), M("red"), Vector3.ZERO, 0.0)
+	TideProps.lamp(a, g, tk, fb, Vector3(0, y0 + dh * 0.95, rad + 0.05), Vector3.BACK, M("steel"), M("lamp_warm"))
+	TideProps.ladder(a, tk, fb, Vector3(1.2, 0.3, rad + 1.02), Vector3(1.2, gy + 0.1, rad + 1.02), 0.5, Vector3(0, 0, 1), M("steel"))
+	TideProps.ladder(a, tk, fb, Vector3(-1.1, y0, rad + 0.06), Vector3(-1.1, y0 + dh + 0.2, rad + 0.06), 0.5, Vector3(0, 0, 1), M("steel"))
+	# Restored: four lamps under the gallery. Future: a cool line round its rim.
 	for k: int in 4:
 		var ang: float = TAU * (k + 0.5) / 4.0
-		TideProps.pipe(a, tk, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.3 + Vector3(0, -0.2, 0), Vector3(cos(ang), 0, sin(ang)) * 1.0 + Vector3(0, 1.9, 0), 0.1, M("steel"), 6)
-	TideProps.ladder(a, tk, Basis(), Vector3(0, 0.0, 1.6), Vector3(0, 5.0, 1.6), 0.5, Vector3(0, 0, 1), M("steel"))
-	TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, 5.2, 0), 1.6)
-	foot(s, tk, 2.2)
-	s.mark_landmark("water_tower", tk, 5.2, 3.2)
+		TideProps.pipe(g, tk, bs, Vector3(cos(ang), 0, sin(ang)) * (rad + 0.6) + Vector3(0, gy - 0.12, 0), Vector3(cos(ang), 0, sin(ang)) * (rad + 0.6) + Vector3(0, gy - 0.02, 0), 0.13, M("lamp_warm"), 8)
+	mb.call("_ring", f, M("lamp_cool"), tk + Vector3(0, gy + 0.05, 0), Vector3.UP, rad + 1.08, 0.035, 24)
+	_light(g, tk + fb * Vector3(0, 3.0, rad + 2.0), 9.0, 1.4)
+	# Ruin: icicles round the gallery, a rime cap, rime up two legs.
+	for k: int in 4:
+		var a0: float = TAU * k / 4.0 + 0.3
+		var a1: float = a0 + 1.1
+		mb.call("_icicles", s, "ruin", tk + Vector3(cos(a0), 0, sin(a0)) * (rad + 1.0) + Vector3(0, gy, 0), tk + Vector3(cos(a1), 0, sin(a1)) * (rad + 1.0) + Vector3(0, gy, 0), 6, 0.5, 2.1)
+	mb.call("_frost", s, "ruin", tk + Vector3(-0.3, top - (1.4 if not squat else 0.9), 0.2), Vector3(rad * 0.7, 0.5, rad * 0.65), 2)
+	mb.call("_frost", s, "ruin", tk + Vector3(-rad - 0.3, 2.6, -rad * 0.3), Vector3(0.45, 1.5, 0.5), 3)
+	mb.call("_frost", s, "ruin", tk + Vector3(-rad * 0.6, y0 + dh * 0.5, -rad * 0.75), Vector3(0.9, dh * 0.4, 0.5), 1)
+	TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, top, 0), rad + 0.8)
+	foot(s, tk, rad + 1.9)
+	s.mark_landmark("water_tower", tk, top, rad + 3.0)
+	if not squat:
+		s._steam_at(tk + Vector3(0, top, 0), 0.4)
 	return tk
 
 
@@ -586,9 +668,8 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 		var q: Vector3 = L(s, [-9.0, -13.4, -13.6, 9.0, 9.5][k], [5.8, 8.0, 11.5, -6.6, 10.4][k])
 		_lantern_post(s, a, g, q, 2.0)
 	# Spring tank on legs by the changing hut, lagged pipe to the big pool.
-	var tk: Vector3 = _water_tank(s, a, -19.5, -6.0, P(s, "cream", "orange"))
-	_trestle_run(s, a, [[-19.5, -4.0], [-20.0, 1.5], [-18.5, 4.0]], 0.7, 0.18, P(s, "red", "ledger"))
-	s._steam_at(tk + Vector3(0, 5.2, 0), 0.4)
+	_water_tank(s, a, r, g, f, -19.5, -6.0, P(s, "cream", "orange"), false)
+	_trestle_run(s, a, [[-19.5, -5.6], [-20.0, 1.5], [-18.5, 4.0]], 0.7, 0.18, P(s, "red", "ledger"))
 	# Towel racks and a bench by the pools (restored), frozen-in junk at the rims (ruin).
 	for k: int in 3:
 		var q: Vector3 = G(s, -11.0 + k * 1.4, 1.8 + k * 0.3)
@@ -1091,7 +1172,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	TideProps.solid_box(s._groups["always"], wh, Basis(), Vector3(0, 1.3, 0), Vector3(2.2, 2.6, 2.2))
 	foot(s, wh, 1.8)
 	s._steam_at(wh + Vector3(0, 3.0, 0), 0.4)
-	_water_tank(s, a, 20.5, -9.5, P(s, "teal", "cream"))
+	_water_tank(s, a, r, g, f, 20.5, -9.5, P(s, "teal", "cream"), true)
 	_trestle_run(s, a, [[16.0, -6.5], [13.0, -14.0], [10.5, -18.0]], 1.2, 0.2, "cream")
 	_trestle_run(s, a, [[-3.5, -21.0], [-9.5, -15.5], [-11.0, -12.0]], 1.2, 0.2, "cream")
 	_shed(s, a, g, f, 16.5, 4.0, -1.6, Vector3(4.0, 2.6, 3.2), P(s, "olive", "plum"), "cream")  # potting shed
