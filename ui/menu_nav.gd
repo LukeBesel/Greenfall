@@ -42,6 +42,19 @@ var _restore_frame: int = -1
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Input.joy_connection_changed.connect(_on_joy_connection)
+
+
+## A controller lost (its cable, its battery) with the stick or the d-pad held: nobody lets go of it
+## any more, and the focus would run on by itself.
+func _on_joy_connection(device: int, connected: bool) -> void:
+	if connected:
+		return
+	_stick.erase(device)
+	if device == _stick_dev:
+		_stick_dev = -1
+		_stick_dir = ""
+	_pad_dir = ""
 
 
 func _focus_owner() -> Control:
