@@ -130,3 +130,23 @@ func test_a_line_to_read_leaves_e_to_the_workbench_in_its_reach() -> void:
 	orbit.try_interact(p)
 	assert_eq(told[0], 2)
 	assert_eq(orbit.opened, 1)
+
+
+func test_the_trash_bin_with_no_upgrade_to_buy_takes_no_key() -> void:
+	var yard := _yard()
+	var bin: Array[String] = [""]
+	var used: Array[String] = []
+	yard.interactables.register(_anchor(0.5), 1.6, func() -> String: return bin[0], func() -> void: used.append("bin"))
+	assert_false(yard.interactables.try_use(Vector3.ZERO), "nothing on the screen: the key does nothing")
+	assert_eq(used, [] as Array[String])
+	# What stands beside it, and says so, has the key.
+	var cat: Dictionary = yard.interactables.register(_anchor(1.0), 1.9, "E   pet the cat", func() -> void: used.append("cat"))
+	cat["low"] = true
+	assert_eq(yard.interactables.prompt(Vector3.ZERO), "E   pet the cat")
+	assert_true(yard.interactables.try_use(Vector3.ZERO))
+	assert_eq(used, ["cat"] as Array[String])
+	# With an upgrade to buy the bin offers it, and E buys it.
+	bin[0] = "E   Trash bin (Lv 1): upgrade"
+	assert_eq(yard.interactables.prompt(Vector3.ZERO), bin[0])
+	assert_true(yard.interactables.try_use(Vector3.ZERO))
+	assert_eq(used, ["cat", "bin"] as Array[String])
