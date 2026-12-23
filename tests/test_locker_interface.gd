@@ -124,7 +124,7 @@ func test_new_job_can_be_dressed_before_its_first_hire() -> void:
 	assert_eq(RobotDesign.theme_for("haulbug"), "", "browsing does not equip")
 	detail._d_btn.pressed.emit()
 	assert_eq(RobotDesign.theme_for("haulbug"), "sprout")
-	var hire := fleet.spawn("haulbug", 0, Vector3.ZERO, 0.0, "Nix")
+	var hire := fleet.spawn("haulbug", 1, Vector3.ZERO, 0.0, "Nix")
 	assert_eq(hire.visual.theme_id, "sprout")
 	editor.set_type("scoopie")
 	assert_eq(detail._sel, "theme_")

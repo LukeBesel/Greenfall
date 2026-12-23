@@ -73,6 +73,8 @@ extends Node
 ##   [late] --post-finale (Verdance won), --world=N, --heirlooms=id:lv+.., --starseeds=N, --open=ark|garden,
 ##          --decor-sample, --new-world[=S], --no-banner; full list in systems/late_director.gd
 ##   [perf] --bench[=1] [--bench-scale=F]  the speed test (F9) once the game is up, then quit; --bench-shot=PNG shows its card and saves it
+##   [perf] --tri-split[=DIR]  rendered: triangles and draw calls a group, picture and shadows apart, from the
+##          play camera and a street (tools/tri_split.gd; --tri-views=yard,street --tri-scale=0.67); headless lists the batches
 ##   [kit] --kit-lineup  art kit lineup (docs/ART_KIT.md); with --out=PREFIX it renders every piece and quits
 
 var args: Dictionary = {}
@@ -277,6 +279,7 @@ func save_viewport(path: String) -> void:
 
 ## [v7play] Dev: --nan-probe=S prints every Node3D whose global transform is not finite (the
 ## engine's "!v.is_finite()" at instance_set_transform), every 10 s from S s on.
+## Then tools/nan_scan.gd's report on every MultiMesh buffer (rendered runs; NANSCAN_ROWS=1 lists each).
 func _nan_probe(root: Node) -> void:
 	var n: int = 0
 	var stack: Array[Node] = [root]
@@ -293,3 +296,4 @@ func _nan_probe(root: Node) -> void:
 		for c: Node in nd.get_children():
 			stack.append(c)
 	print("[nan] %d non-finite Node3D at %.0f s" % [n, _elapsed])
+	NanScan.print_report(root)  # instance buffers too: not finite, absurdly far, or hidden with no size under a shader that divides by it

@@ -501,12 +501,18 @@ func _input_poll(_delta: float) -> void:
 		if _hold == -1.0:
 			_hold = 0.0
 	else:
-		if _hold >= 0.0 and _cooldown <= 0.0:
-			do_scan(true)
-		elif _hold >= 0.0 and _cooldown > 0.0:
-			Audio.play("buzz", 1.6, -16.0)
-			Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
+		if _hold >= 0.0:
+			ask_scan()
 		_hold = -1.0
+
+
+## A scan the player asked for (Juno's Scan tab, or the old key).
+func ask_scan() -> void:
+	if _cooldown <= 0.0:
+		do_scan(true)
+	else:
+		Audio.play("buzz", 1.6, -16.0)
+		Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
 
 
 ## [v4calm] Before the repair: the Build entry opens once the signal tower stands (the objective
