@@ -481,6 +481,12 @@ func _kept_cd(song_id: String) -> void:
 	EventBus.toast.emit(Tunes.discovery_text(song_id), "story")
 
 
+func _screen_taken() -> bool:
+	var so := world.get("orbit") as SliceOrbit
+	return StoryScene.busy(world) or world.get("launching") == true or (so != null and (so.any_screen_open() \
+		or (so.sites != null and so.sites.hop != null and so.sites.hop.flying)))
+
+
 ## One sound, or the older one where this build does not have it yet.
 static func _sfx(sound: String, pitch: float, db: float, old: String, old_pitch: float, old_db: float) -> void:
 	if Audio.has_sound(sound):
@@ -495,7 +501,11 @@ func _open_set_letter() -> void:
 	if bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
-	await get_tree().create_timer(2.5, false).timeout
+	var tree: SceneTree = get_tree()
+	await tree.create_timer(2.5, false).timeout
+	# Not over the map, the workbench or a film, and not in the air: it waits until the screen is free.
+	while is_instance_valid(world) and world.is_inside_tree() and _screen_taken():
+		await tree.create_timer(0.5, false).timeout
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
 	if doc.is_empty() or dv == null:

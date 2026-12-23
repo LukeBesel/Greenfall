@@ -480,8 +480,9 @@ func _process(delta: float) -> void:
 	var d: Node = Tunes.director()
 	if d and d.get("listener") == null:
 		d.set("listener", patch)
-	if film or (world.has_method("any_modal_open") and world.any_modal_open()):
-		return  # A scratched-disc decision must not open over Juno's settings.
+	if film or (world.has_method("any_modal_open") and world.any_modal_open()) \
+			or (world.has_method("any_screen_open") and world.any_screen_open()):
+		return  # A scratched-disc decision must not open over Juno's settings, the map or the rocket's list.
 	if _waiting_card:
 		_reveal_card()
 	for id: String in _discs.keys():
