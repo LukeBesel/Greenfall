@@ -314,7 +314,7 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	return {
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
 		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
-		"ended": bool((d.get("flags", {}) as Dictionary).get(VerdanceEnding.FLAG, false)),
+		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
 		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,

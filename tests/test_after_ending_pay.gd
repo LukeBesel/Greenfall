@@ -45,7 +45,7 @@ func test_nothing_changes_before_the_ending() -> void:
 
 
 func test_a_full_wallet_after_the_ending_earns_less_and_spending_brings_full_pay_back() -> void:
-	GameState.flags[VerdanceEnding.FLAG] = true
+	GameState.flags[VerdanceEnding.STEP] = "film"  # all the ending that flies on leaves
 	GameState.currencies.cubes = BigNum.from_float(_full() - 100000.0)
 	assert_almost_eq(_sell(50000.0), 50000.0, 0.01, "full pay while something could still cost more")
 	GameState.currencies.cubes = BigNum.from_float(_full() * 2.0)
@@ -80,7 +80,7 @@ func test_the_away_estimate_is_eased_but_cleans_as_much() -> void:
 			"site_state": {"built": [1, 1, 1, 1, 1, 1]},
 			"crew_regions": {"pct": [1500, 8700], "hubs": {"500": [80000.0, 0.0, 3000, 76000.0]}}}}
 	var before := RemoteProgress.estimate(RemoteProgress.snapshot_from_save(save), {"away_s": 3600.0})
-	save.flags[VerdanceEnding.FLAG] = true
+	save.flags[VerdanceEnding.STEP] = "film"
 	var after := RemoteProgress.estimate(RemoteProgress.snapshot_from_save(save), {"away_s": 3600.0})
 	var due: float = float(before["cubes"]) + float(before["waiting_value"])
 	assert_gt(due, 0.0)

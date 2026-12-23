@@ -24,7 +24,8 @@ mistake, not a trap.
 
 Longest goals on the card for the goal follower: Clean the west bank 25.3, Clean to 10% 8.5,
 Clean to 13% 8.2, Fly to the next base 7.9, Clean the east bank 5.7, Walk to Garden Row 5.3.
-Nothing was bought or opened from 42.6 to 56.6.
+Nothing was bought or opened from 42.6 to 56.6. With the cheaper, earlier Depot (`7139f6ab1`, one
+run from minute 15) that gap is 43.3 to 51.3.
 
 ## Keyboard and trackpad controls through six bases
 
