@@ -89,6 +89,8 @@ func _opens_by_itself(w: World, s: float) -> bool:
 func test_a_letter_read_on_the_shelf_first_does_not_come_again_by_itself() -> void:
 	var t := _start()
 	_find_the_last(t)
+	await wait_process_frames(2)  # its wait has begun
+	assert_false((t.world as World).doc_view.is_open, "not at once")
 	_read_on_the_shelf(t.world)
 	assert_true(bool(GameState.flags.get(KEY, false)), "no longer owed")
 	assert_false(await _opens_by_itself(t.world, 4.0), "not in the same game")
