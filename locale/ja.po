@@ -1075,59 +1075,59 @@ msgstr "これで一曲ぜんぶだよ。サムは名前をつけなかったん
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:136
 msgid "The silo, full to the top."
-msgstr ""
+msgstr "てっぺんまでいっぱいのサイロ。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:137
 msgid "The big wheel. We heard it all night."
-msgstr ""
+msgstr "大きな車輪。一晩中、音が聞こえた。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:138
 msgid "First green under the glass."
-msgstr ""
+msgstr "ガラスの下の、最初の緑。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:139
 msgid "The wind pump. It gave us tea."
-msgstr ""
+msgstr "風力ポンプ。おかげでお茶が飲めた。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:140
 msgid "The stack, on a clear morning."
-msgstr ""
+msgstr "晴れた朝の煙突。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:141
 msgid "The mast. I climbed it once."
-msgstr ""
+msgstr "マスト。一度だけ登ったことがある。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:208
 msgid "SAM'S PHOTOGRAPHS"
-msgstr ""
+msgstr "サムの写真"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:228
 msgid "%s   open the tin box"
-msgstr ""
+msgstr "%s   ブリキの箱を開ける"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:229
 msgid "%s   look at the next photograph"
-msgstr ""
+msgstr "%s   次の写真を見る"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:243
 msgid "Sam took these. His cameras may still be standing where he left them."
-msgstr ""
+msgstr "サムが撮った写真だ。カメラは、置いた場所にまだ立っているかもしれない。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:346
 msgid "%s   look through Sam's camera"
-msgstr ""
+msgstr "%s   サムのカメラをのぞく"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:371
 msgid "Sam's photographs hang at the truck stop."
-msgstr ""
+msgstr "サムの写真がトラック休憩所に飾られている。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:375
 msgid "Half of the board is full. Sam had a good eye."
-msgstr ""
+msgstr "ボードが半分埋まった。サムはいい目をしていたね。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
-msgstr ""
+msgstr "昔と今が並んでいる。ぼくは今が好きだな。"
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -8457,7 +8457,7 @@ msgstr "%s   清掃率 %d%%"
 #: ui/globe_view.gd:1050
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
-msgstr[0] ""
+msgstr[0] "未発見の基地：あと%dか所"
 
 #: ui/globe_view.gd:1088
 msgid "of the ground around your bases is clean"

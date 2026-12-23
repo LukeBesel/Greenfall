@@ -1075,59 +1075,59 @@ msgstr "Voilà toute la chanson. Sam ne lui a jamais donné de nom. Le vent la c
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:136
 msgid "The silo, full to the top."
-msgstr ""
+msgstr "Le silo, plein à ras bord."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:137
 msgid "The big wheel. We heard it all night."
-msgstr ""
+msgstr "La grande roue. On l'entendait toute la nuit."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:138
 msgid "First green under the glass."
-msgstr ""
+msgstr "Le premier vert sous le verre."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:139
 msgid "The wind pump. It gave us tea."
-msgstr ""
+msgstr "L'éolienne. Grâce à elle, on avait du thé."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:140
 msgid "The stack, on a clear morning."
-msgstr ""
+msgstr "La cheminée, par un matin clair."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:141
 msgid "The mast. I climbed it once."
-msgstr ""
+msgstr "Le mât. J'y ai grimpé une fois."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:208
 msgid "SAM'S PHOTOGRAPHS"
-msgstr ""
+msgstr "LES PHOTOS DE SAM"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:228
 msgid "%s   open the tin box"
-msgstr ""
+msgstr "%s   ouvrir la boîte en fer"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:229
 msgid "%s   look at the next photograph"
-msgstr ""
+msgstr "%s   regarder la photo suivante"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:243
 msgid "Sam took these. His cameras may still be standing where he left them."
-msgstr ""
+msgstr "C'est Sam qui les a prises. Ses appareils sont peut-être encore là où il les a laissés."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:346
 msgid "%s   look through Sam's camera"
-msgstr ""
+msgstr "%s   regarder dans l'appareil de Sam"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:371
 msgid "Sam's photographs hang at the truck stop."
-msgstr ""
+msgstr "Les photos de Sam sont accrochées au relais routier."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:375
 msgid "Half of the board is full. Sam had a good eye."
-msgstr ""
+msgstr "La moitié du panneau est remplie. Sam avait l'œil."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
-msgstr ""
+msgstr "Avant et maintenant, côte à côte. Moi, j'aime maintenant."
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -8485,8 +8485,8 @@ msgstr "%s   %d %% PROPRE"
 #: ui/globe_view.gd:1050
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Encore %d base à trouver"
+msgstr[1] "Encore %d bases à trouver"
 
 #: ui/globe_view.gd:1088
 msgid "of the ground around your bases is clean"

@@ -1075,59 +1075,59 @@ msgstr "这就是整首歌。萨姆从没给它起过名字。现在风记住它
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:136
 msgid "The silo, full to the top."
-msgstr ""
+msgstr "装得满满的筒仓。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:137
 msgid "The big wheel. We heard it all night."
-msgstr ""
+msgstr "大轮子。我们整夜都听得见它。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:138
 msgid "First green under the glass."
-msgstr ""
+msgstr "玻璃下的第一抹绿。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:139
 msgid "The wind pump. It gave us tea."
-msgstr ""
+msgstr "风力水泵。多亏它，我们才有茶喝。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:140
 msgid "The stack, on a clear morning."
-msgstr ""
+msgstr "晴朗早晨的烟囱。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:141
 msgid "The mast. I climbed it once."
-msgstr ""
+msgstr "桅杆。我爬上去过一次。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:208
 msgid "SAM'S PHOTOGRAPHS"
-msgstr ""
+msgstr "萨姆的照片"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:228
 msgid "%s   open the tin box"
-msgstr ""
+msgstr "%s   打开铁皮盒"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:229
 msgid "%s   look at the next photograph"
-msgstr ""
+msgstr "%s   看下一张照片"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:243
 msgid "Sam took these. His cameras may still be standing where he left them."
-msgstr ""
+msgstr "这些是萨姆拍的。他的相机也许还立在原来的地方。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:346
 msgid "%s   look through Sam's camera"
-msgstr ""
+msgstr "%s   透过萨姆的相机看"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:371
 msgid "Sam's photographs hang at the truck stop."
-msgstr ""
+msgstr "萨姆的照片挂在卡车驿站里。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:375
 msgid "Half of the board is full. Sam had a good eye."
-msgstr ""
+msgstr "板子贴满一半了。萨姆很有眼光。"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
-msgstr ""
+msgstr "过去和现在，并排在一起。我喜欢现在。"
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -8457,7 +8457,7 @@ msgstr "%s   已清理 %d%%"
 #: ui/globe_view.gd:1050
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
-msgstr[0] ""
+msgstr[0] "还有%d个基地待发现"
 
 #: ui/globe_view.gd:1088
 msgid "of the ground around your bases is clean"
