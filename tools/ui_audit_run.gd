@@ -504,7 +504,11 @@ func _extra_screens() -> Array[Dictionary]:
 	var cx: CodexScreen = w.get("codex") as CodexScreen
 	if cx:
 		out.append({"name": "codex", "root": func() -> Node: return cx,
-			"open": func() -> void: cx.open_screen("codex"), "close": func() -> void: cx.close_screen(),
+			"open": func() -> void:
+				if DevHooks.has("museum-sample"):
+					Museum.dev_sample()
+				cx.open_screen("codex"),
+			"close": func() -> void: cx.close_screen(),
 			"is_open": func() -> bool: return cx.is_open,
 			"tabs": func() -> Array: return CodexScreen.TABS.map(func(t: Dictionary) -> String: return str(t["id"])),
 			"set_tab": func(t: Variant) -> void: cx.open_screen(str(t)),
@@ -516,6 +520,18 @@ func _extra_screens() -> Array[Dictionary]:
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
 			"other": func() -> Array: return _buttons_named(get_tree().root, "Tab")})
+	var ep := w.get_node_or_null("ExtrasPanel") as ExtrasPanel
+	if ep:
+		out.append({"name": "keepsakes", "root": func() -> Node: return ep,
+			"open": func() -> void:
+				_fill_keepsakes()
+				if DevHooks.has("treasure-pictures"):
+					await preload("res://tools/treasure_pictures.gd").bake(ep, DevHooks.get_s("treasure-pictures", ""))
+				ep.open_panel("treasures"),
+			"close": func() -> void: ep.close_panel(), "is_open": func() -> bool: return ep.is_open,
+			"tabs": func() -> Array: return ExtrasPanel.open_tabs(),
+			"set_tab": func(t: Variant) -> void: ep.open_panel(str(t)),
+			"other": func() -> Array: return ep._tab_btns.values()})
 	var numbers: Array[Node] = [null]  # the page of numbers after the ending's film
 	out.append({"name": "numbers", "root": func() -> Node: return numbers[0],
 		"open": func() -> void: numbers[0] = EndingStats.open(w), "close": func() -> void: numbers[0].queue_free(), "is_open": func() -> bool: return true})
@@ -560,6 +576,25 @@ func _extra_screens() -> Array[Dictionary]:
 				"is_open": func() -> bool: return bool(dv.get("is_open"))})
 	out.append_array(YardScreens.screens(so))
 	return out
+
+
+## The Keepsakes panel has a tab for each thing the player has: a first treasure, the CD player, the
+## nursery and an album with pictures (the still behind the screens stands in for them).
+func _fill_keepsakes() -> void:
+	if Treasures.found_ids().is_empty():
+		GameState.flags["treasures"] = [str(Treasures.list(Treasures.planets()[0])[0]["id"])]
+	YardBuilds.mark_built("radio")
+	YardBuilds.mark_built("nursery")
+	var still: String = DevHooks.get_s("ui-audit-still", "")
+	if (PhotoAlbum.st()["photos"] as Array).is_empty() and FileAccess.file_exists(still):
+		for hub: int in 2:
+			var e: Dictionary = PhotoAlbum.entry(hub)
+			e["name"] = HubPlan.hub_name("verdance", hub)
+			e["before"] = still
+			if hub == 0:
+				e["m50"] = still
+		for i: int in 3:
+			(PhotoAlbum.st()["photos"] as Array).append({"src": still, "thumb": still, "unix": 1766000000.0 + i * 90000.0})
 
 
 ## Buttons a screen reaches by bumpers rather than the d-pad (its tab strip): every Button whose
