@@ -26,6 +26,7 @@ extends Node3D
 ## is_track_cell(cell), ensure_decided(cell).
 
 const SELF_PATH := "res://planet/planets/rime/rime_outskirts.gd"
+const Land := preload("res://planet/planets/rime/rime_land.gd")
 const ICE_SHADER := preload("res://planet/planets/rime/rime_outskirts_ice.gdshader")
 
 const VIEW_M: float = 520.0        # props and the open ice
@@ -52,11 +53,29 @@ const ROUTE_STEPS: int = 20        # steps either side: a detour of up to 120 m
 
 enum {K_TRESTLE, K_PIPE, K_TRESTLE_FAR, K_PIPE_FAR, K_PIER, K_VALVE, K_RISER, K_POLE, K_LAMP, K_LENS_OFF, K_LENS_ON,
 	K_HUT_A, K_HUT_B, K_FIRE, K_SLEDGE_FUEL, K_SLEDGE_CARGO, K_SNOWCAT, K_DRUMS, K_PYLON,
-	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_DRIFT, K_POND, K_COUNT}
+	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_DRIFT, K_POND,
+	K_CRAG_A, K_CRAG_B, K_CRAG_C, K_HORN_A, K_HORN_B, K_BERG_A, K_BERG_B, K_ARCH, K_ROCKS_A, K_ROCKS_B, K_SASTRUGI,
+	K_DERRICK, K_TANKS, K_CUTTER, K_DOME, K_BOXES, K_SPARE, K_FENCE, K_COUNT}
 const NAMES: PackedStringArray = ["Trestle", "Pipe", "TrestleFar", "PipeFar", "Pier", "Valve", "Riser", "Pole", "Lamp", "LensOff", "LensOn",
 	"HutA", "HutB", "FireRing", "SledgeFuel", "SledgeCargo", "Snowcat", "Drums", "Pylon",
-	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC", "Drift", "Pond"]
+	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC", "Drift", "Pond",
+	"CragA", "CragB", "CragC", "HornA", "HornB", "BergA", "BergB", "Arch", "RocksA", "RocksB", "Sastrugi",
+	"Derrick", "Tanks", "Cutter", "Dome", "Boxes", "SparePipe", "Fence"]
 const HUT_SIZE := Vector3(4.4, 2.3, 3.0)
+
+## What stands alone between the bases (rime_land.gd): kind -> [metres from its middle to its edge, how
+## uneven the ground under it may be, how far off it is drawn, how far to the next of its kind].
+const LAND: Dictionary = {
+	K_CRAG_A: [9.0, 4.0, 520.0, 240.0], K_CRAG_B: [8.0, 4.0, 520.0, 240.0], K_CRAG_C: [9.0, 4.0, 520.0, 240.0],
+	K_HORN_A: [8.0, 5.0, 900.0, 260.0], K_HORN_B: [8.0, 5.0, 900.0, 260.0],
+	K_BERG_A: [8.0, 4.0, 520.0, 220.0], K_BERG_B: [8.5, 4.0, 520.0, 220.0], K_ARCH: [8.0, 2.4, 520.0, 420.0],
+	K_DERRICK: [6.5, 1.8, 900.0, 700.0], K_TANKS: [7.5, 2.0, 520.0, 600.0], K_CUTTER: [12.0, 2.0, 520.0, 800.0],
+	K_DOME: [8.5, 1.8, 520.0, 800.0], K_BOXES: [6.5, 1.8, 420.0, 420.0], K_SPARE: [6.0, 1.6, 360.0, 420.0],
+}
+const LAND_TALL: Array[int] = [K_HORN_A, K_HORN_B, K_DERRICK]
+const LAND_NEAR: Array[int] = [K_CRAG_A, K_BERG_A, K_BOXES, K_CRAG_B, K_ARCH, K_SPARE, K_BERG_B, K_TANKS, K_CRAG_C, K_DOME, K_CUTTER]
+const LAND_FAR_M: float = 120.0    # past this the heavy ones are drawn with a simpler version
+const SMALL_M: float = 240.0       # boulders and carved snow
 
 signal keep_out_late(cells: PackedInt32Array)
 signal rebuilt
@@ -100,6 +119,12 @@ var _valves_near: Array = []       # [Transform3D, cell] within reach of the ste
 var _steam: Array[CPUParticles3D] = []
 var _zone := FastNoiseLite.new()
 var _angle := FastNoiseLite.new()
+var _land_at: int = 0              # bases and runs whose surroundings are planned
+var _land: Array = []              # [direction, kind, radius] of what stands alone
+var _far: Dictionary = {}          # kind -> MultiMeshInstance3D: its simpler far version
+var _drawn_cells: Dictionary = {}  # rock and ice kinds: the hex of each drawn one, in drawing order
+var _land_dirty: bool = false
+var _land_wait: float = 0.0
 var _site: RimeHubSite             # a scratch site: lends the bases' own builders, never in the tree
 var _scratch: Node3D
 
@@ -521,8 +546,158 @@ func _plan_all() -> void:
 	while _edge_at < _edges.size():
 		_plan_edge(_edges[_edge_at])
 		_edge_at += 1
+	while _land_at < hub_dirs.size() + _edges.size():
+		_plan_land(_land_at)
+		_land_at += 1
 	_planned = true
 	stats["plan_ms"] += float(Time.get_ticks_usec() - t0) / 1000.0
+
+
+# --- What stands alone ------------------------------------------------------------------------
+
+## The land round base i, or beside run i - bases. Round a base: a near belt of ten, all different, that
+## closes the view from its yard, and tall ones behind that show over the near horizon. Beside a run:
+## something every 120 to 170 m on alternate sides, a tall one now and then further out.
+func _plan_land(i: int) -> void:
+	if DevHooks.has("rimeout-plain"):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, i, 501])
+	if i < hub_dirs.size():
+		var h: Vector3 = hub_dirs[i]
+		var f: Basis = SphereGrid.frame(h)
+		var turn: float = rng.randf() * TAU
+		var next: int = rng.randi() % LAND_NEAR.size()
+		for k: int in 15:
+			var tall: bool = k % 3 == 2
+			for attempt: int in 6:
+				var a: float = turn + TAU * (k + rng.randf_range(-0.35, 0.35)) / 15.0
+				var m: float = rng.randf_range(290.0, 420.0) if tall else (rng.randf_range(152.0, 205.0) if k % 3 == 0 else rng.randf_range(215.0, 290.0))
+				var d: Vector3 = (h * cos(m / R) + (f.x * cos(a) + f.z * sin(a)) * sin(m / R)).normalized()
+				var took: int = _stand_one(d, LAND_TALL if tall else LAND_NEAR, next, rng)
+				if took >= 0:
+					next = took + 1
+					break
+		return
+	var e: Dictionary = _edges[i - hub_dirs.size()]
+	var ln: float = e["len"]
+	var s: float = HUB_FREE_M + rng.randf_range(60.0, 120.0)
+	var side: float = 1.0 if rng.randf() < 0.5 else -1.0
+	var at: int = rng.randi() % LAND_NEAR.size()
+	var n: int = 0
+	while s < ln - HUB_FREE_M - 50.0:
+		for attempt: int in 4:
+			var lat: float = side * rng.randf_range(44.0, 85.0) + (TRACK_OFF if side > 0.0 else 0.0)
+			var took: int = _stand_one(_dir(e, s + rng.randf_range(-18.0, 18.0), lat), LAND_NEAR, at, rng)
+			if took >= 0:
+				at = took + 1
+				break
+		if n % 2 == 0:
+			for attempt: int in 4:
+				if _stand_one(_dir(e, s + rng.randf_range(-50.0, 50.0), -side * rng.randf_range(120.0, 210.0)), LAND_TALL, rng.randi() % 3, rng) >= 0:
+					break
+		# Snow fences on the pipe's other side, two or three panels end to end.
+		if n % 2 == 1:
+			var fs: float = s + 40.0
+			for k: int in rng.randi_range(2, 3):
+				if fs + k * 10.1 < ln - HUB_FREE_M - 20.0:
+					_put(e, K_FENCE, fs + k * 10.1, -13.0, -PI * 0.5)
+		side = -side
+		n += 1
+		s += rng.randf_range(120.0, 170.0)
+
+
+## Stands the first of `deck` (from place `from` on) that suits the ground at d. Returns its place in the
+## deck, or -1 when nothing may stand here.
+func _stand_one(d: Vector3, deck: Array[int], from: int, rng: RandomNumberGenerator) -> int:
+	var c: int = grid.cell_at(d)
+	# Its middle goes to the corner of three hexes, so no hex is lost under it.
+	var nb: PackedInt32Array = grid.neighbors(c)
+	var one: int = nb[0]
+	var two: int = -1
+	for o: int in nb:
+		if grid.centers[o].dot(d) > grid.centers[one].dot(d):
+			one = o
+	for o: int in grid.neighbors(one):
+		if nb.has(o) and (two < 0 or grid.centers[o].dot(d) > grid.centers[two].dot(d)):
+			two = o
+	if two < 0:
+		return -1
+	d = (grid.centers[c] + grid.centers[one] + grid.centers[two]).normalized()
+	var hub_m: float = _hub_m(d)
+	for o: int in grid.cells_around(c, 2):
+		if cells.state[o] == WATER or cells.has_flag(o, SphereCells.F_SITE) or cells.has_flag(o, SphereCells.F_HUB) or _line_cells.has(o):
+			return -1
+	var f: Basis = SphereGrid.frame(d)
+	var lo: float = INF
+	var hi: float = -INF
+	for k: int in 8:
+		var a: float = TAU * k / 8.0
+		var y: float = terrain.height((d + (f.x * cos(a) + f.z * sin(a)) * (6.0 / R)).normalized())
+		lo = minf(lo, y)
+		hi = maxf(hi, y)
+	for step: int in deck.size():
+		var at: int = (from + step) % deck.size()
+		var kind: int = deck[at]
+		var info: Array = LAND[kind]
+		if hi - lo > float(info[1]) or hub_m < HUB_FREE_M + 12.0 + float(info[0]):
+			continue
+		var clear: bool = true
+		for o: Array in _land:
+			var m: float = (o[0] as Vector3).angle_to(d) * R
+			if m < float(o[2]) + float(info[0]) + 8.0 or (int(o[1]) == kind and m < float(info[3])):
+				clear = false
+				break
+		if not clear:
+			continue
+		var works: bool = kind >= K_DERRICK
+		var sc: float = rng.randf_range(0.95, 1.05) if works else rng.randf_range(0.85, 1.18)
+		# Rock and ice lie along the wind, their drifts to leeward; the works stand as they were left.
+		var yaw: float = rng.randf() * TAU if works else _wind(d) + rng.randf_range(-0.3, 0.3)
+		var b: Basis = f.rotated(d, yaw) * Basis.from_scale(Vector3(sc, sc * (1.0 if works else rng.randf_range(0.9, 1.15)), sc))
+		_add(_line, kind, Transform3D(b, d * (R + lerpf(lo, terrain.height(d), 0.5))), grid.cell_at(d))
+		_land.append([d, kind, info[0]])
+		for o: int in grid.cells_around(c, 1):
+			_line_cells[o] = true
+		stats["land"] = int(stats.get("land", 0)) + 1
+		return at
+	return -1
+
+
+## Which way the wind blows over the snow at d: the turn about up that lays +X along it.
+func _wind(d: Vector3) -> float:
+	return _angle.get_noise_3dv(d * R * 0.5) * PI
+
+
+## Small things on an otherwise empty hex: a few boulders or a patch of wind-carved snow.
+func _small(c: int, out: Array) -> void:
+	if DevHooks.has("rimeout-plain"):
+		return
+	if _hash01(c, 21) < 0.74 or _line_cells.has(c):
+		return
+	var d: Vector3 = grid.centers[c]
+	if _hub_m(d) < HUB_FREE_M + 12.0:
+		return
+	for o: int in grid.neighbors(c):
+		if _hash01(o, 1) >= 0.9 or cells.state[o] == WATER or _line_cells.has(o):
+			return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, c, 22])
+	var f: Basis = SphereGrid.frame(d)
+	d = (d + (f.x * rng.randf_range(-3.0, 3.0) + f.z * rng.randf_range(-3.0, 3.0)) / R).normalized()
+	f = SphereGrid.frame(d)
+	var sc: float = rng.randf_range(0.7, 1.25)
+	var kind: int = K_SASTRUGI
+	var roll: float = rng.randf()
+	if roll < 0.36:
+		kind = K_ROCKS_A if rng.randf() < 0.5 else K_ROCKS_B
+	# (carved snow lies on the slope it was cut from: tipped with the ground)
+	var up: Vector3 = d
+	var hx: float = terrain.height((d + f.x * (3.0 / R)).normalized()) - terrain.height((d - f.x * (3.0 / R)).normalized())
+	var hz: float = terrain.height((d + f.z * (3.0 / R)).normalized()) - terrain.height((d - f.z * (3.0 / R)).normalized())
+	up = (d - f.x * (hx / 6.0) - f.z * (hz / 6.0)).normalized()
+	var yaw: float = _wind(d) + rng.randf_range(-0.2, 0.2)
+	out.append([kind, Transform3D(_frame(up, f.z, yaw) * Basis.from_scale(Vector3(sc, sc, sc)), _ground(d, 0.02)), c])
 
 
 # --- Meshes ---------------------------------------------------------------------------------
@@ -532,6 +707,8 @@ func _queue_meshes() -> void:
 		_mm.append(null)
 	_mesh_jobs = [_m_pipeline, _m_far, _m_valve, _m_riser, _m_small, _m_hut.bind(K_HUT_A, "orange"), _m_hut.bind(K_HUT_B, "teal"),
 		_m_fire, _m_sledges, _m_snowcat, _m_pylon, _m_ice]
+	for k: int in range(K_CRAG_A, K_COUNT):
+		_mesh_jobs.append(_m_land.bind(k))
 
 
 func _ensure_site() -> RimeHubSite:
@@ -564,9 +741,11 @@ func _bake(k: int, b: KitMesh.Builder, shadow: bool, state: String = "broken", p
 		ch.free()
 
 
-func _set_mesh(k: int, mesh: Mesh, mat: Material, shadow: bool) -> void:
+func _set_mesh(k: int, mesh: Mesh, mat: Material, shadow: bool, land: bool = false) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = land  # (custom data without colours draws black)
+	mm.use_custom_data = land
 	mm.mesh = mesh
 	var mi := MultiMeshInstance3D.new()
 	mi.name = NAMES[k]
@@ -915,6 +1094,97 @@ func _m_ice() -> void:
 		_col[K_SLAB_A + v] = [[Vector3(0, -0.05, 0), Vector3(0.86, 0.8, 0.86)]]
 
 
+## One of the things that stand alone (rime_land.gd), its solid slices and its far version.
+func _m_land(k: int) -> void:
+	var m: ArrayMesh = null
+	match k:
+		K_CRAG_A:
+			m = Land.crag(11, Vector2(7.0, 3.6), 7.5, 5, 0.3, 0.12)
+		K_CRAG_B:
+			m = Land.crags([[23, Vector2(4.2, 3.2), 9.5, -2.0, 0.0, 0.4], [29, Vector2(3.4, 2.6), 5.2, 3.0, 1.0, -0.3]], 5, 0.25, 0.45)
+		K_CRAG_C:
+			m = Land.crags([[37, Vector2(3.6, 2.8), 4.6, -4.2, -0.6, 0.2], [41, Vector2(4.4, 3.4), 6.6, 0.6, 0.2, -0.2], [43, Vector2(2.6, 2.2), 3.2, 5.0, 0.8, 0.5]], 4, 0.45, 0.2, 28)
+		K_HORN_A:
+			m = Land.crags([[53, Vector2(6.4, 4.8), 26.0, 0.0, 0.0, 0.0], [59, Vector2(3.9, 3.2), 11.0, 4.6, 1.2, 0.5]], 7, 0.12, 0.8, 36)
+		K_HORN_B:
+			m = Land.crags([[61, Vector2(5.8, 4.8), 23.0, -1.4, 0.0, 0.3], [67, Vector2(4.4, 3.8), 14.0, 3.4, -0.6, -0.2]], 6, 0.2, 0.62, 36)
+		K_BERG_A:
+			m = Land.crags([[71, Vector2(5.0, 3.6), 9.0, -1.4, 0.0, 0.0], [72, Vector2(3.2, 2.8), 5.4, 3.6, 0.8, 0.4]], 2, 0.34, 0.2, 40)
+		K_BERG_B:
+			m = Land.crags([[73, Vector2(3.8, 3.4), 11.0, -2.4, 0.2, 0.3], [79, Vector2(3.8, 3.0), 7.2, 2.6, -0.4, -0.2]], 3, 0.3, 0.42)
+		K_ARCH:
+			m = Land.arch(83, 9.5, 7.0)
+		K_ROCKS_A:
+			m = Land.boulders(89, 5, 1.15)
+		K_ROCKS_B:
+			m = Land.boulders(97, 4, 0.8)
+		K_SASTRUGI:
+			m = Land.sastrugi(101)
+	if m != null:
+		var ice: bool = k in [K_BERG_A, K_BERG_B, K_ARCH]
+		m.surface_set_material(0, Land.material(ice))
+		_set_mesh(k, m, null, k != K_SASTRUGI, true)
+		if k == K_ARCH:  # (walked through)
+			_col[k] = [[Vector3(-4.75, 1.4, 0), Vector3(3.6, 5.0, 4.4)], [Vector3(4.75, 1.4, 0), Vector3(3.2, 5.0, 4.0)]]
+		elif k == K_ROCKS_A or k == K_ROCKS_B:
+			_col[k] = Land.solids(m, 3, 0.35, 1.2)
+		elif k != K_SASTRUGI:
+			_col[k] = Land.solids(m, 5, 1.0, 7.0)
+		return
+	var b := _b("ruin")
+	var s: RimeHubSite = _ensure_site()
+	match k:
+		K_DERRICK:
+			Land.derrick(b, s)
+		K_TANKS:
+			Land.tanks(b, s)
+		K_CUTTER:
+			Land.cutter(b, s)
+		K_DOME:
+			Land.dome(b, s)
+		K_BOXES:
+			Land.boxes(b, s)
+		K_SPARE:
+			Land.spare_pipe(b, s)
+		K_FENCE:
+			Land.fence(b, s)
+	_bake(k, b, true)
+	_col[k] = Land.solids(_mm[k].multimesh.mesh, 1 if k == K_FENCE else 5, 0.7, 2.0 if k == K_FENCE else 5.0)
+	_far_version(k)
+
+
+## Kind k's simpler version, drawn past LAND_FAR_M (a batch is drawn at one level of detail throughout).
+func _far_version(k: int) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var full: Mesh = _mm[k].multimesh.mesh
+	var m := ArrayMesh.new()
+	for s: int in full.get_surface_count():
+		var a: Array = full.surface_get_arrays(s)
+		var tris: int = AutoLod.triangles(a)
+		if tris > 60:
+			var levels: Dictionary = AutoLod.lods(a)
+			var edges: Array = levels.keys()
+			edges.sort()
+			for e: float in edges:
+				a[Mesh.ARRAY_INDEX] = levels[e]
+				if AutoLod.triangles(a) * 6 < tris:
+					break
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, full.surface_get_format(s) & (0x1FF << Mesh.ARRAY_FORMAT_CUSTOM_BASE))
+		m.surface_set_material(s, full.surface_get_material(s))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = m
+	var mi := MultiMeshInstance3D.new()
+	mi.name = NAMES[k] + "Far"
+	mi.multimesh = mm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.set_meta("no_collide", true)
+	mi.visible = false
+	add_child(mi)
+	_far[k] = mi
+
+
 ## A pond's sheet, radius about 1: an uneven outline, flat on top, a skirt down into the snow.
 static func _pond_mesh() -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
@@ -995,6 +1265,8 @@ func _decide_chunk(ch: int) -> void:
 	var out: Array = []
 	for c: int in grid.cells_in_chunk(ch):
 		_decide_cell(c, out)
+		if _hash01(c, 1) < 0.9 and cells.state[c] != WATER and not cells.has_flag(c, SphereCells.F_SITE) and not cells.has_flag(c, SphereCells.F_HUB):
+			_small(c, out)
 	if not out.is_empty():
 		_scat[ch] = out
 		stats["scatter"] += out.size()
@@ -1210,7 +1482,10 @@ func _process(delta: float) -> void:
 		while _edge_at < _edges.size() and Time.get_ticks_usec() - t0 < BUDGET_US:
 			_plan_edge(_edges[_edge_at])
 			_edge_at += 1
-		_planned = _edge_at >= _edges.size()
+		while _edge_at >= _edges.size() and _land_at < hub_dirs.size() + _edges.size() and Time.get_ticks_usec() - t0 < BUDGET_US:
+			_plan_land(_land_at)
+			_land_at += 1
+		_planned = _edge_at >= _edges.size() and _land_at >= hub_dirs.size() + _edges.size()
 		stats["plan_ms"] += float(Time.get_ticks_usec() - t0) / 1000.0
 		return
 	if not _meshes_done:
@@ -1246,6 +1521,10 @@ func _process(delta: float) -> void:
 		return
 	if _body_pos == Vector3.INF or pos.distance_to(_body_pos) > 10.0:
 		_colliders(pos)
+	if _land_dirty:
+		_land_wait -= delta
+		if _land_wait <= 0.0:
+			_tell_clean()
 	if _warm_dirty:
 		_warm_wait -= delta
 		if _warm_wait <= 0.0:
@@ -1254,6 +1533,9 @@ func _process(delta: float) -> void:
 
 
 func _on_cell_changed(c: int) -> void:
+	if not _land_dirty:
+		_land_dirty = true
+		_land_wait = 1.0
 	if _warm_cells.has(c) and not _warm_dirty:
 		_warm_dirty = true
 		_warm_wait = 1.5
@@ -1282,7 +1564,8 @@ func _rebuild(pos: Vector3) -> void:
 	var pole2: float = POLE_M * POLE_M
 	var prop2: float = PROP_M * PROP_M
 	_valves_near.clear()
-	var lens := Transform3D.IDENTITY
+	_drawn_cells.clear()
+	var small2: float = SMALL_M * SMALL_M
 	for ch: int in grid.chunks_within(pos.normalized(), VIEW_LINE_M):
 		for e: Array in _line.get(ch, []):
 			var xf: Transform3D = e[1]
@@ -1298,6 +1581,11 @@ func _rebuild(pos: Vector3) -> void:
 			elif k == K_POLE:
 				if d2 < pole2:
 					(lists[k] as Array).append(xf)
+			elif LAND.has(k):
+				var see: float = LAND[k][2]
+				if d2 < see * see:
+					(lists[k] as Array).append(xf)
+					_note_cell(k, e[2])
 			elif d2 < prop2 or (d2 < view2 and (k == K_VALVE or k == K_RISER or k == K_PYLON)):
 				(lists[k] as Array).append(xf)
 				if k == K_LAMP:
@@ -1307,8 +1595,9 @@ func _rebuild(pos: Vector3) -> void:
 		if _done.has(ch):
 			for e2: Array in _scat.get(ch, []):
 				var k3: int = e2[0]
-				if (e2[1] as Transform3D).origin.distance_squared_to(pos) < (view2 if k3 >= K_PYLON else prop2):
+				if (e2[1] as Transform3D).origin.distance_squared_to(pos) < (small2 if k3 >= K_CRAG_A else (view2 if k3 >= K_PYLON else prop2)):
 					(lists[k3] as Array).append(e2[1])
+					_note_cell(k3, e2[2])
 	var drawn: int = 0
 	var surfaces: int = 0
 	var per_kind: Dictionary = {}
@@ -1319,6 +1608,18 @@ func _rebuild(pos: Vector3) -> void:
 		if mi == null:
 			continue
 		var xfs: Array = lists[k2]
+		if _far.has(k2):
+			var close: Array = []
+			var off: Array = []
+			for xf3: Transform3D in xfs:
+				(close if xf3.origin.distance_squared_to(pos) < LAND_FAR_M * LAND_FAR_M else off).append(xf3)
+			var fi: MultiMeshInstance3D = _far[k2]
+			fi.multimesh.instance_count = off.size()
+			for i: int in off.size():
+				fi.multimesh.set_instance_transform(i, off[i])
+			fi.visible = not off.is_empty()
+			drawn += off.size()
+			xfs = close
 		var mm: MultiMesh = mi.multimesh
 		mm.instance_count = xfs.size()
 		for i: int in xfs.size():
@@ -1339,6 +1640,7 @@ func _rebuild(pos: Vector3) -> void:
 				si.multimesh.set_instance_transform(i, near[i])
 			si.visible = not near.is_empty()
 			shadows += 1 if not near.is_empty() else 0
+	_tell_clean()
 	_place_steam()
 	stats["drawn"] = drawn
 	stats["surfaces"] = surfaces
@@ -1348,6 +1650,32 @@ func _rebuild(pos: Vector3) -> void:
 	stats["last_ms"] = Time.get_ticks_msec() - t0
 	_colliders(pos)
 	rebuilt.emit()
+
+
+func _note_cell(k: int, c: int) -> void:
+	if k >= K_CRAG_A and k <= K_SASTRUGI:
+		if not _drawn_cells.has(k):
+			_drawn_cells[k] = PackedInt32Array()
+		var l: PackedInt32Array = _drawn_cells[k]
+		l.append(c)
+		_drawn_cells[k] = l
+
+
+## Tells each drawn rock and block of ice how much of the ground round it is clean.
+func _tell_clean() -> void:
+	_land_dirty = false
+	for k: int in _drawn_cells:
+		var l: PackedInt32Array = _drawn_cells[k]
+		var mm: MultiMesh = _mm[k].multimesh
+		if mm.instance_count != l.size():
+			continue
+		for i: int in l.size():
+			var clean: float = 0.0 if cells.is_dirty(l[i]) else 1.0
+			var nb: PackedInt32Array = grid.neighbors(l[i])
+			for o: int in nb:
+				clean += 0.0 if cells.is_dirty(o) else 1.0
+			mm.set_instance_color(i, Color.WHITE)
+			mm.set_instance_custom_data(i, Color(1.0 if _dev_warm else clean / (nb.size() + 1.0), 0, 0, 0))
 
 
 ## A breath of steam at the vent of up to two warm valve stations near Lumi.

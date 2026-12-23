@@ -218,3 +218,80 @@ func test_lumi_can_walk_round_everything_solid_and_under_the_pipe() -> void:
 	assert_false(col.has(names.find("Pipe")), "the pipe itself is overhead, not a wall")
 	var pier: Array = col[names.find("Pier")]
 	assert_gt(absf((pier[0][0] as Vector3).x - (pier[1][0] as Vector3).x) - (pier[0][1] as Vector3).x, 1.5, "room between a pier's caissons")
+
+
+# --- What stands alone (rime_land.gd) ----------------------------------------------------------
+
+func test_every_base_has_something_to_look_at_all_round() -> void:
+	var n: Node3D = _make()
+	var land: Array = n.get("_land")
+	var tall: Array = n.get("LAND_TALL")
+	var first: int = (n.get("NAMES") as PackedStringArray).find("CragA")
+	assert_gt(land.size(), 30)
+	for h: Vector3 in hubs:
+		var near: int = 0
+		var high: int = 0
+		var kinds: Dictionary = {}
+		for l: Array in land:
+			var m: float = h.angle_to(l[0]) * terrain.R
+			if m < 440.0:
+				assert_gte(int(l[1]), first)
+				near += 1
+				high += 1 if tall.has(l[1]) else 0
+				kinds[l[1]] = true
+		assert_gt(near, 7, "things within 440 m of a base")
+		assert_gt(high, 1, "tall ones that show over the horizon")
+		assert_gt(kinds.size(), 5, "and they differ")
+
+
+func test_what_stands_alone_keeps_clear_of_bases_pipe_trail_and_each_other() -> void:
+	var n: Node3D = _make()
+	for ch: int in grid.chunk_count():
+		n.call("_decide_chunk", ch)
+	var names: PackedStringArray = n.get("NAMES")
+	var info: Dictionary = n.get("LAND")
+	var land: Array = n.get("_land")
+	var line := PackedVector3Array()
+	for e: Array in _all(n):
+		if names[int(e[0])] in ["Trestle", "Pole", "HutA", "HutB", "Lamp", "Valve"]:
+			line.append((e[1] as Transform3D).origin)
+	for i: int in land.size():
+		var at: Vector3 = land[i][0]
+		var r: float = land[i][2]
+		for h: Vector3 in hubs:
+			assert_gt(h.angle_to(at) * terrain.R - r, float(n.get("HUB_FREE_M")))
+		var gap: float = INF
+		for p: Vector3 in line:
+			gap = minf(gap, p.angle_to(at) * terrain.R - r)
+		assert_gt(gap, 3.0, "%s and the pipe or trail" % names[int(land[i][1])])
+		for j: int in i:
+			var m: float = (land[j][0] as Vector3).angle_to(at) * terrain.R
+			assert_gt(m, r + float(land[j][2]) + 2.2, "room to walk between two")
+			if land[j][1] == land[i][1]:
+				assert_gt(m, float(info[land[i][1]][3]) - 1.0, "not the same thing twice in one view")
+
+
+func test_the_shapes_are_light_grounded_and_solid_where_they_look_it() -> void:
+	var n: Node3D = _make()
+	for job: Callable in n.get("_mesh_jobs"):
+		job.call()
+	var names: PackedStringArray = n.get("NAMES")
+	var col: Dictionary = n.get("_col")
+	for k: int in range(names.find("CragA"), names.size()):
+		var m: Mesh = ((n.get("_mm") as Array)[k] as MultiMeshInstance3D).multimesh.mesh
+		var box: AABB = m.get_aabb()
+		assert_lt(box.position.y, 0.0, "%s reaches under the ground" % names[k])
+		var tris: int = 0
+		for s: int in m.get_surface_count():
+			tris += AutoLod.triangles(m.surface_get_arrays(s))
+		var works: bool = k >= names.find("Derrick")
+		assert_lt(tris, 40000 if works else 4500, "%s: triangles" % names[k])  # (the works have a far version)
+		if names[k] == "Sastrugi":
+			assert_lt(box.end.y, 0.7, "carved snow is walked over")
+			continue
+		assert_true(col.has(k), "%s is solid" % names[k])
+		for c: Array in col.get(k, []):
+			var part := AABB((c[0] as Vector3) - (c[1] as Vector3) * 0.5, c[1])
+			assert_true(box.grow(0.3).intersects(part))
+			assert_gt(part.position.x, box.position.x - 0.3, "%s: no unseen wall" % names[k])
+			assert_lt(part.end.x, box.end.x + 0.3)
