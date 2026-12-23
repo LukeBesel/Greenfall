@@ -38,7 +38,7 @@ uniform float glass_amt = 0.0;
 uniform float crop_amt = 1.0;
 // Local frame for strata and slopes (a site placed on a globe passes its own up and origin).
 uniform vec3 local_up = vec3(0.0, 1.0, 0.0);
-uniform vec3 local_origin = vec3(0.0);  // salt pans on open ground (sites turn them down)
+uniform vec3 local_origin = vec3(0.0);
 
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -109,10 +109,17 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = wpos.xz;
-	vec3 n = normalize(wnrm);
-	vec3 up = normalize(local_up);
-	float lh = dot(wpos - local_origin, up);
+	// Everything below is laid out on the site's own level ground (y up). On the globe that ground
+	// is tilted in the world, and textures laid along the world's axes smear into long streaks.
+	vec3 site_up = normalize(local_up);
+	vec3 site_x = normalize(cross(site_up, abs(site_up.z) < 0.99 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0)));
+	mat3 site = mat3(site_x, site_up, cross(site_x, site_up));
+	vec3 lpos = (wpos - local_origin) * site;
+	lpos.xz += local_origin.xz;  // each base its own part of the pattern
+	vec2 p = lpos.xz;
+	vec3 n = normalize(wnrm * site);
+	vec3 up = vec3(0.0, 1.0, 0.0);
+	float lh = lpos.y;
 	float slope = 1.0 - clamp(dot(n, up), 0.0, 1.0);
 	float lvl = COLOR.r;
 	float flat_b = COLOR.g;
@@ -125,9 +132,9 @@ void fragment() {
 	// Rock: quarry wall, projected from the side it faces.
 	vec3 tw = pow(abs(n), vec3(4.0));
 	tw /= (tw.x + tw.y + tw.z);
-	vec3 rock = two_scale(tex_wall, wpos.zy, 0.07) * tw.x + two_scale(tex_wall, wpos.xy, 0.07) * tw.z + two_scale(tex_wall, p, 0.07) * tw.y;
+	vec3 rock = two_scale(tex_wall, lpos.zy, 0.07) * tw.x + two_scale(tex_wall, lpos.xy, 0.07) * tw.z + two_scale(tex_wall, p, 0.07) * tw.y;
 	float rl = dot(rock, vec3(0.33));
-	vec3 st = strata(wpos, lh);
+	vec3 st = strata(lpos, lh);
 	vec3 wall_c = st * (0.55 + rl * 0.55);
 	// Benches: red gravel and haul dust, ochre sand drifting against the toe.
 	vec3 grav = two_scale(tex_bench, p, 0.22);
@@ -216,7 +223,7 @@ void fragment() {
 			// Vines hanging from the crest down the wall.
 			float len = 0.25 + 0.6 * fbm(vec2(UV.x * 0.35, 3.0));
 			float vine = smoothstep(1.0 - len, 1.0 - len + 0.15, across) * smoothstep(0.35, 0.6, fbm(vec2(UV.x * 0.9, lh * 0.3)));
-			vec3 leaf = two_scale(tex_leaf, wpos.xy + wpos.zy, 0.35) * vec3(0.8, 1.0, 0.6);
+			vec3 leaf = two_scale(tex_leaf, lpos.xy + lpos.zy, 0.35) * vec3(0.8, 1.0, 0.6);
 			alb = mix(alb, leaf, vine * g * 0.9);
 		}
 	}
@@ -233,13 +240,13 @@ void fragment() {
 	alb *= mix(0.78, 1.08, n1);
 	// Normal detail: rock on walls, gravel on benches (faded with distance).
 	float nk = 0.55 * (1.0 - smoothstep(50.0, 240.0, dist));
-	vec3 tn = (texture(nrm_wall, (tw.x > tw.z ? wpos.zy : wpos.xy) * 0.07).rgb * 2.0 - 1.0) * wallness
+	vec3 tn = (texture(nrm_wall, (tw.x > tw.z ? lpos.zy : lpos.xy) * 0.07).rgb * 2.0 - 1.0) * wallness
 		+ (texture(nrm_bench, p * 0.22).rgb * 2.0 - 1.0) * (1.0 - wallness);
 	vec3 t1 = normalize(cross(n, vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
 	vec3 b1 = normalize(cross(t1, n));
 	vec3 wn = normalize(n + (t1 * tn.x + b1 * tn.y) * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
 	ALBEDO = alb;
-	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
+	NORMAL = normalize((VIEW_MATRIX * vec4(site * wn, 0.0)).xyz);
 	ROUGHNESS = rough;
 	SPECULAR = mix(0.35, 0.6, max(wet, glassy));
 	EMISSION = em;

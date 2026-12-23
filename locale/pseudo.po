@@ -20209,6 +20209,30 @@ msgstr "[Ţîðéŵéļļ. Ýôû ķéþţ à šééð šàƒé ƒôŕ 300 ýé�
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "[Ţĥé màñĝŕôvéš ĥàvé ñéŵ ļéàvéš. Î ƒôûñð šôméţĥîñĝ îñ ţĥé ļôĝš. Ţĥé mîñéŕš šôļð Ŕîmé’š ĥéàţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.tidewell.letter
+msgid "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+msgstr "[Þîm'š ĝŕàñðàð šàîð ţĥé šéà ŵôûļð çômé bàçķ îƒ šôméôñé ĝàvé îţ à ŕéàšôñ. Ĥé ŵàš ŕîĝĥţ àbôûţ ţĥàţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.three_quarters
+msgid "The water is clear down to the sand. I can see the old boat lanes from up here."
+msgstr "[Ţĥé ŵàţéŕ îš çļéàŕ ðôŵñ ţô ţĥé šàñð. Î çàñ šéé ţĥé ôļð bôàţ ļàñéš ƒŕôm ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgstr "[Ĥéŕé çôméš ţĥé ţîðé, Ļûmî. Ñôţĥîñĝ îñ îţ bûţ ŵàţéŕ. ~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Look at the reef. Every light down there is something alive."
+msgstr "[Ļôôķ àţ ţĥé ŕééƒ. Évéŕý ļîĝĥţ ðôŵñ ţĥéŕé îš šôméţĥîñĝ àļîvé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "The harbour radio can stop calling now. Someone came."
+msgstr "[Ţĥé ĥàŕbôûŕ ŕàðîô çàñ šţôþ çàļļîñĝ ñôŵ. Šôméôñé çàmé. ~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.finish_toast
+msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
+msgstr "[Ţîðéŵéļļ îš çļéàñ. Ţĥé ţîðé çôméš îñ çļéàŕ àñð ţĥé ŕééƒ îš ļîţ. ~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
 msgid "Wake the Quay Pump to push clean water through the mangroves."
 msgstr "[Ŵàķé ţĥé Qûàý Þûmþ ţô þûšĥ çļéàñ ŵàţéŕ ţĥŕôûĝĥ ţĥé màñĝŕôvéš. ~~~~~~~~~~~~~~~~~~]"

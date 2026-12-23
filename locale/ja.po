@@ -20130,6 +20130,30 @@ msgstr "Tidewellだよ。Lumi、きみは300年も種を守ってきた。無線
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "マングローブに新しい葉が出たよ。記録に気になるものがあった。採掘者たちはRimeの熱を売ったんだ。"
 
+#: data/story_arc.json:planets.tidewell.letter
+msgid "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+msgstr "Pimのおじいちゃんは、誰かが理由をあげれば海は帰ってくるって言ってた。そのとおりだったね。"
+
+#: data/story_arc.json:planets.tidewell.three_quarters
+msgid "The water is clear down to the sand. I can see the old boat lanes from up here."
+msgstr "水が砂の底まで透きとおってる。ここからは、昔の船の通り道が見えるよ。"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgstr "潮が満ちてきたよ、Lumi。まざりもののない、ただの水だ。"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Look at the reef. Every light down there is something alive."
+msgstr "サンゴ礁を見て。あの光はぜんぶ、生きものなんだ。"
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "The harbour radio can stop calling now. Someone came."
+msgstr "港の無線は、もう呼びかけなくていいんだ。ちゃんと、来てくれたから。"
+
+#: data/story_arc.json:planets.tidewell.finish_toast
+msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
+msgstr "Tidewellはきれいになった。澄んだ潮が満ちて、サンゴ礁が光っている。"
+
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
 msgid "Wake the Quay Pump to push clean water through the mangroves."
 msgstr "岸壁のポンプを起こして、マングローブにきれいな水を送ろう。"
