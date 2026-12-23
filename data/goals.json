@@ -97,7 +97,7 @@
     {"id": "home_last_seed", "text": "Plant the last seed", "type": "stat", "key": "last_seed", "target": 1, "reward": {"cubes": 1000}},
     {"id": "home_launch", "text": "Launch home", "type": "stat", "key": "homecoming", "target": 1, "reward": {"cubes": 250000}},
     {"id": "late_bridge", "text": "Open the Ark Bridge", "type": "stat", "key": "ark_bridge_opened", "target": 1, "reward": {"cubes": 20000}},
-    {"id": "late_garden_1", "text": "Place a decoration ({garden_mode})", "type": "stat", "key": "decor_placed", "target": 1, "reward": {"cubes": 20000}},
+    {"id": "late_garden_1", "text": "Place a decoration ({open_juno})", "type": "stat", "key": "decor_placed", "target": 1, "reward": {"cubes": 20000}},
     {"id": "late_heirloom_1", "text": "Unlock an Heirloom", "type": "stat", "key": "heirloom_levels", "target": 1, "reward": {"cubes": 40000}},
     {"id": "late_garden_10", "text": "Place 10 decorations", "type": "stat", "key": "decor_placed", "target": 10, "reward": {"cubes": 60000}},
     {"id": "late_garden_kinds", "text": "Place 5 kinds of decoration", "type": "stat", "key": "decor_kinds", "target": 5, "reward": {"cubes": 80000}},

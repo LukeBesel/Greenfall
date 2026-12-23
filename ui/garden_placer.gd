@@ -1,7 +1,7 @@
 class_name GardenPlacer
 extends CanvasLayer
 ## [late] Garden Mode: place, move and remove decorations (systems/decor.gd) on a 1 m grid.
-## Opens with the "garden_mode" action (H) or Pause > Garden Mode. While open Lumi stands still,
+## Opens from Juno's tabs or Pause > Garden Mode. While open Lumi stands still,
 ## the camera follows a cursor that the move stick / WASD slides over the ground, and a ghost of
 ## the selected decoration shows where it would go (green = fits, red = it doesn't, with why).
 ##   Place: interact (E / A)      Rotate: cube (C / X)      Previous / next: 2 / 3, D-pad left / right
@@ -305,11 +305,6 @@ func pick_up() -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
-		if event.is_action_pressed("garden_mode") and world and not bool(world.get("launching")) \
-				and not (world.has_method("any_modal_open") and world.any_modal_open()) \
-				and not (world.has_method("any_screen_open") and world.any_screen_open()):
-			if open():
-				get_viewport().set_input_as_handled()
 		return
 	var used: bool = true
 	if event.is_action_pressed("interact"):
@@ -328,10 +323,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh()
 	elif event.is_action_pressed("scoop"):
 		pick_up()
-	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("garden_mode") or event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
 		close()
-	elif event.is_action_pressed("open_upgrades") or event.is_action_pressed("open_command") or event.is_action_pressed("open_globe") \
-			or event.is_action_pressed("open_codex") or event.is_action_pressed("photo_mode") or event.is_action_pressed("tool_scoop"):
+	elif event.is_action_pressed("open_upgrades") or event.is_action_pressed("tool_scoop"):
 		pass  # swallowed while placing
 	else:
 		used = false

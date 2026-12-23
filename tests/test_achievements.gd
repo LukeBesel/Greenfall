@@ -179,7 +179,7 @@ func test_codex_opens_the_announced_find_once_even_after_a_save() -> void:
 	var lesson := Codex.introduce(found)
 	var title := tr(str(Codex.entry("junk:glass")["name"]))
 	assert_string_contains(lesson, title)
-	assert_string_contains(lesson, Settings.glyph("open_codex"))
+	assert_string_contains(lesson, Settings.glyph("open_juno"))
 	assert_false(Subtitles.cut(lesson, "story"))
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
 	var screen := CodexScreen.new()
@@ -201,7 +201,7 @@ func test_codex_opens_the_announced_find_once_even_after_a_save() -> void:
 	screen.close_screen()
 	GameState.flags.erase("codex_lesson")
 	Settings.last_input_pad = true
-	assert_string_contains(Codex.introduce(found), "Pause > Codex")
+	assert_string_contains(Codex.introduce(found), Settings.glyph("open_juno"))
 	Settings.last_input_pad = prior
 
 

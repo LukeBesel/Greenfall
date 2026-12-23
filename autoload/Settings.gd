@@ -16,13 +16,10 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_upgrades", "Upgrades"], ["open_command", "Command view"], ["open_globe", "Map"],
-	["lens_view", "Lens view"], ["open_codex", "Codex"], ["pause", "Pause"],
-	["toggle_goals", "Show more goals"],  # [hud]
+	["open_upgrades", "Upgrades"], ["open_juno", "Open Juno"], ["open_globe", "Map"],
+	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
-	["photo_mode", "Photo mode"],  # [photo]
-	["glim_scan", "Juno: scan (hold: upgrades)"],  # [buddy]
-	["open_radio", "Juno: music player"],  # the radio, from the first CD on
+	["glim_scan", "Juno: scan"],  # [buddy]
 	["boost", "Hover boost"],  # [orbD] hold on the walkable globe (SphereInput)
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
@@ -184,7 +181,7 @@ func _ready() -> void:
 		for key: String in fields:
 			_initial[key] = get(key)
 	load_settings()
-	PadHold.install(get_tree())  # [orbD] hold the pad's map button (View) for the goal tracker
+	Input.joy_connection_changed.connect(_on_joy_connection)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -258,6 +255,16 @@ func _input(event: InputEvent) -> void:
 		last_input_pad = now == InputDevice.PAD
 		input_device_changed.emit(last_input_pad)
 
+
+## [prompts] The controller in use went away and no other is connected: back to keyboard prompts.
+func _on_joy_connection(device: int, connected: bool) -> void:
+	if connected or not last_input_pad or device != last_pad_device:
+		return
+	if Input.get_connected_joypads().is_empty():
+		last_input_pad = false
+		input_device_changed.emit(false)
+
+
 func _key(code: Key) -> InputEventKey:
 	var e := InputEventKey.new()
 	e.physical_keycode = code
@@ -302,20 +309,16 @@ func _register_default_actions() -> void:
 		"zoom_in": [_mouse(MOUSE_BUTTON_WHEEL_UP), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"zoom_out": [_mouse(MOUSE_BUTTON_WHEEL_DOWN), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
-		"open_globe": [_key(KEY_M), _joy(JOY_BUTTON_BACK)],
-		"open_command": [_key(KEY_B), _joy(JOY_BUTTON_DPAD_DOWN)],
+		"open_globe": [_key(KEY_M)],  # (a controller has it on Juno's Map tab)
+		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
 		"tool_water": [_key(KEY_3), _joy(JOY_BUTTON_DPAD_RIGHT)],
 		"ui_tab_next": [_key(KEY_E), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"ui_tab_prev": [_key(KEY_Q), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"buy_max": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],
-		"open_codex": [_key(KEY_K), _joy(JOY_BUTTON_MISC1)],
-		"toggle_goals": [_key(KEY_G), _joy(JOY_BUTTON_TOUCHPAD), _joy(JOY_BUTTON_PADDLE1)],  # [hud] expand the goal tracker; [orbD] pad: hold View (ui/pad_hold.gd), or touchpad / paddle 1
-		"photo_mode": [_key(KEY_P)],  # [photo] pad: via the pause menu
-		"open_radio": [_key(KEY_J)],  # [v10snd] the radio, from the first CD on (ui/tunes_picker.gd); pad: via the pause menu
-		"garden_mode": [_key(KEY_H)],  # [late] Garden Mode (ui/garden_placer.gd); pad: via the pause menu
-		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan, hold: Glim panel
+		"pin_goal": [_key(KEY_G)],  # at the workbench: keep this price on screen (ui/bench_amount.gd); pad: X
+		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan
 		"boost": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],  # [orbD] hover-boost on the globe (x4), also the sled's boost
 		"jump": [_key(KEY_SPACE), _joy(JOY_BUTTON_A)],  # [v11jump] Lumi's hop; A is shared with "interact" (SHARED_OK)
 	}
@@ -451,7 +454,7 @@ func load_settings() -> void:
 			if not evs.is_empty():
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
-	_yield_juno_key()
+	_move_keys_to_juno(cfg)
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -562,7 +565,7 @@ static func is_pad_event(ev: InputEvent) -> bool:
 
 
 ## [prompts] Player-facing name of an action. Never the raw id: actions outside REBINDABLE have
-## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_radio" -> "Open radio").
+## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_map" -> "Open map").
 func display_name(action: String) -> String:
 	for e: Array in REBINDABLE:
 		if e[0] == action:
@@ -647,32 +650,42 @@ func _drop_space_from_old_scoop() -> void:
 	save_settings()
 
 
-## Juno's music player moved from N to J. A player who already gave J to something else keeps it
-## there: Juno's then stays on N, or on the first free key, so that one key never does two things.
-func _yield_juno_key() -> void:
-	if _overrides.has("open_radio") or find_conflict("open_radio", _key(KEY_J)) == "":
+## Settings saved before Juno had the one button. A key or controller button the player chose for
+## the music player becomes Juno's. A default another action already uses is skipped, so one
+## key never does two things. The other saved screen keys are dropped, and so are free again.
+func _move_keys_to_juno(cfg: ConfigFile) -> void:
+	if _overrides.has("open_juno"):
 		return
-	for key: Key in [KEY_N, KEY_I, KEY_O, KEY_L, KEY_Y]:
-		if find_conflict("open_radio", _key(key)) == "":
-			_set_events("open_radio", [_key(key)] as Array[InputEvent])
-			return
+	var keys: Array[InputEvent] = []
+	var pads: Array[InputEvent] = []
+	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
+	for d: Variant in (stored as Array) if stored is Array else []:
+		var ev: InputEvent = event_from_dict(d) if d is Dictionary else null
+		if ev and is_pad_event(ev):
+			pads.append(ev)
+		elif ev and not same_event(ev, _key(KEY_N)):
+			keys.append(ev)
+	for key: Key in [KEY_J, KEY_N, KEY_K, KEY_I, KEY_O, KEY_L, KEY_Y]:
+		keys.append(_key(key))
+	for button: JoyButton in [JOY_BUTTON_BACK, JOY_BUTTON_MISC1, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_TOUCHPAD]:
+		pads.append(_joy(button))
+	var free := func(ev: InputEvent) -> bool: return find_conflict("open_juno", ev) == ""
+	var evs: Array[InputEvent] = []
+	for list: Array[InputEvent] in [keys, pads]:
+		var left := list.filter(free)
+		evs.append(left[0] if not left.is_empty() else list[0])
+	_set_events("open_juno", evs)
 
 
 func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## [g4] Play actions with a key of their own that is not in the rebind list (Garden
-## Mode's H): a key given to another action must not silently double with them (found by qa/bugs:
-## "Jump" rebound to N also opened the radio, with no conflict shown).
-const FIXED_KEYS: Array[String] = ["garden_mode"]
-
-## Another play action (rebindable, or one of FIXED_KEYS) that already uses an equivalent event, or "".
+## Another play action that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:
 	var others: Array[String] = []
 	for e: Array in REBINDABLE:
 		others.append(str(e[0]))
-	others.append_array(FIXED_KEYS)
 	for other: String in others:
 		if other == action or not InputMap.has_action(other):
 			continue
@@ -871,10 +884,6 @@ func bale_prompt(touch: bool = DisplayServer.is_touchscreen_available() or OS.ha
 ## [prompts] An action with no binding at all reads "—" (never "?" or an id); one bound only on
 ## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
 func glyph(action: String) -> String:
-	if action == PadHold.LONG_ACTION and last_input_pad:  # [orbD] on a pad the goals are "hold View"
-		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
-		if mb and is_pad_event(mb):
-			return tr("hold %s") % PadGlyphs.event_name(mb)
 	var ev := prompt_binding(action, last_input_pad)
 	if ev and is_pad_event(ev):
 		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck / Switch names
