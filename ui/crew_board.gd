@@ -129,12 +129,12 @@ static func job_name(role: String) -> String:
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 6)
+	add_theme_constant_override("separation", 12)
 	_chips = HBoxContainer.new()
-	_chips.add_theme_constant_override("separation", 6)
+	_chips.add_theme_constant_override("separation", 8)
 	add_child(_chips)
 	_list = VBoxContainer.new()
-	_list.add_theme_constant_override("separation", 4)
+	_list.add_theme_constant_override("separation", 8)
 	add_child(_list)
 	_refresh()
 
@@ -181,7 +181,8 @@ func _rebuild(others: Array, team: Array[Dictionary]) -> void:
 		_target = int(others[0].cell) if not others.is_empty() else -1
 	_chips.visible = not others.is_empty()
 	if _chips.visible:
-		var to := UITheme.label(tr("Send to"), 14, UITheme.MUTED)
+		var to := UITheme.label(tr("Send to"), 15, UITheme.MUTED)
+		to.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_chips.add_child(to)
 		var flow := HFlowContainer.new()
 		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -202,7 +203,7 @@ func _rebuild(others: Array, team: Array[Dictionary]) -> void:
 
 func _add_line(u: Dictionary) -> void:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", Inst.box(Color(0.215, 0.225, 0.24, 0.55), Color(0, 0, 0, 0), 0, 6))
+	card.add_theme_stylebox_override("panel", UITheme.row_box())
 	_list.add_child(card)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -213,11 +214,11 @@ func _add_line(u: Dictionary) -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(words)
 	var kind := tr(str(Economy.robots.get(u.type, {}).get("name", u.type)))
-	var who := UITheme.label("%s  ·  %s" % [u.name, kind], 15, Color.WHITE)
+	var who := UITheme.label("%s  ·  %s" % [u.name, kind], 16, UITheme.CREAM)
 	who.clip_text = true
 	who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(who)
-	var doing := BenchKit.body("", UITheme.MUTED, 14)
+	var doing := BenchKit.body("", UITheme.MUTED, 15)
 	words.add_child(doing)
 	var line := {"unit": u, "doing": doing, "job": null, "send": null}
 	if other_job(u) != "":
@@ -229,7 +230,7 @@ func _add_line(u: Dictionary) -> void:
 		row.add_child(job)
 		line.job = job
 	else:
-		var fixed := UITheme.label(job_name(str(u.role)), 14, UITheme.CREAM)
+		var fixed := UITheme.label(job_name(str(u.role)), 15, UITheme.CREAM)
 		fixed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(fixed)
 	if _target >= 0:
@@ -243,9 +244,9 @@ func _add_line(u: Dictionary) -> void:
 func _button(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(64, 34)
+	b.custom_minimum_size = Vector2(72, 40)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 15)
 	BenchKit.style_action(b, BenchKit.HOLO)
 	b.gui_input.connect(_back)
 	return b
