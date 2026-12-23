@@ -1,5 +1,38 @@
 # QA log (second Claude owns this file)
 
+## Planet 1's hours against Lucas's targets, and a new player on batch thirteen, 23 December 2026
+
+Four new games, nothing handed over, seed 4471, game minutes, no graphics card. N1, N2 and the slow player ran on `06a5573b`, N3 on `418a4040f` (batch thirteen). Between those two only planets 2 to 5 changed.
+
+| Measured | N1 | N2 | N3 (batch thirteen) | Slow player |
+|---|---:|---:|---:|---:|
+| Base level 2 | 17.8 | 17.3 | 19.5 | 25.7 |
+| Town 2 awake | 58.7 | 54.7 | 59.7 | 73.1 |
+| Town 6 awake | 95.0 | 91.0 | 94.6 | 121.6 |
+| 15% clean | 124.9 | 118.5 | 126.0 | 151.0 |
+| Free play after the ending | 126.6 | 121.6 | 126.8 | 153.7 |
+| 50% | 174.7 | 170.1 | not played | 209.0 |
+| 75% | 205.5 | 204.0 | not played | 252.1 |
+| 90% | 244.5 | 235.7 | not played | 295.6 |
+| 100% of the ground | 275.1 | 268.9 | not played | 340.2 |
+
+**For a person (estimate, not measured):**
+
+| | Normal player times 1.5 | Slow player as it is | Lucas's target |
+|---|---:|---:|---:|
+| 15% | 3.0 to 3.2 hours | 2.5 hours | 2.5 to 3 hours |
+| 100% | 6.7 to 6.9 hours | 5.7 hours | about 7 hours |
+
+The factor 1.5 stays a guess until somebody new has been timed. The slow player already has pauses and wrong turns built in, so it is not multiplied. **No change suggested:** both are on target. If the first timed person needs clearly more than 3 hours to 15%, shorten the 23 minutes of "Clean the west bank" first: it is the longest single step.
+
+The way to 100% is cleaning time on Verdance alone. The recorded number stops at 68% until Ochre's tool comes home, so the trips to the other planets come on top. The three runs to 100% end with exit 1 for that reason: the finish moment needs the four tools. It passed with them, see the Anvil trip below.
+
+**A new player on `418a4040f`:** new game to free play with five quits and loads (at 7.8, 7.9, 10.1, 14.2% and in free play), each with everything kept. No script errors, no stretch with an empty card. I read every card and message in order: each card names one next step. One thing was puzzling and is fixed (PR 277): WREN said "contract" and "Tokens are waiting", but the board is called Requests and tokens no longer exist. On cleaning steps the light beam is off while the outlined block is near, up to 3 minutes at Garden Row and Gantry Works. That is on purpose.
+
+Script slips, not the game: a Bot Bay visit during WREN's memory film, one claim skipped after a failed walk (75 others worked), three walks to the bridge from a far town. **Not looked at:** pictures, frame rate, a real person.
+
+Commands: as in the launch run below, the slow player with `--slow-player`, then `--full-run --full-clean` on the same save.
+
 ## Solid trash, real trips for the other tools, random keys, every screen at four sizes, 23 December 2026 (branch `team/tool-trips`)
 
 
