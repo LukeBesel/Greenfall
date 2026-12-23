@@ -317,10 +317,10 @@ func _oh7() -> Transform3D:
 func act_oh7_lamps(_m_: Dictionary) -> void:
 	var t: Transform3D = _oh7()
 	var mats: Array[ShaderMaterial] = []
-	for z: float in [-1.75, 1.75]:
+	for z: float in [-2.08, -1.68, 1.68, 2.08]:
 		var mi := MeshInstance3D.new()
 		var q := QuadMesh.new()
-		q.size = Vector2(1.7, 1.7)
+		q.size = Vector2(2.6, 2.6)
 		mi.mesh = q
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://planet/planets/ochre/fun/ochre_fun_machines_lamp.gdshader")
@@ -328,7 +328,7 @@ func act_oh7_lamps(_m_: Dictionary) -> void:
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_stage.add_child(mi)
-		mi.global_position = t * Vector3(5.95, 1.62, z)
+		mi.global_position = t * Vector3(5.8, 2.12, z)
 		mats.append(mat)
 	_snd(t * Vector3(5.5, 1.5, 0), "oh7_wake", "engine_cough", 0.6, -10.0)
 	var glow := func(k: float) -> void:
