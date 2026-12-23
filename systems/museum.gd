@@ -257,7 +257,7 @@ static func blocker() -> String:
 	if not unlocked():
 		return TranslationServer.translate("Reach the next planet first.")
 	if not GameState.can_afford_all(cost()):
-		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
+		return TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit()
 	return ""
 
 

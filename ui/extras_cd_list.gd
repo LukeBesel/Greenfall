@@ -1,6 +1,6 @@
 class_name ExtrasCdList
 extends RefCounted
-## [tunes] The Keepsakes "CD Player" tab (ui/extras_panel.gd): your CDs with the artist, locked
+## [tunes] The Keepsakes "CD player" tab (ui/extras_panel.gd): your CDs with the artist, locked
 ## ones with a lock and where they are found, a Shuffle row on top, and what is playing now.
 
 const CD_COLOR := Color(0.62, 0.86, 1.0)

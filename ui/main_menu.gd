@@ -859,7 +859,7 @@ func _build_credits() -> void:
 func _credits_bbcode() -> String:
 	var gold: String = UITheme.GOLD.to_html(false)
 	var muted: String = UITheme.MUTED.to_html(false)
-	var out: String = tr("[b][color=#%s]GREENFALL[/color][/b]\nCode, procedural meshes, synthesized audio and writing are original to Greenfall.\n\n") % gold
+	var out: String = tr("[b][color=#%s]GREENFALL[/color][/b]\nCode, procedural meshes, synthesised audio and writing are original to Greenfall.\n\n") % gold
 	out += tr("Music by Lucas") + "\n\n"  # [tunes]
 	var f := FileAccess.open("res://docs/CREDITS.md", FileAccess.READ)
 	if f == null:

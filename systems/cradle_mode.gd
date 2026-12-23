@@ -539,7 +539,7 @@ static func buy_block_reason(id: String) -> String:
 	var nxt: Dictionary = HeirloomTrack.next_step(float(_p().get("starseeds_total", 0.0)), heirloom_defs())
 	if nxt.is_empty():
 		return TranslationServer.translate("Fully grown")
-	return TranslationServer.translate("Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)") % [TranslationServer.translate(str(heirloom_def(str(nxt["id"])).get("name", ""))), int(nxt["at"])]
+	return TranslationServer.translate("Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration") % [TranslationServer.translate(str(heirloom_def(str(nxt["id"])).get("name", ""))), int(nxt["at"])]
 
 
 static func buy(id: String) -> bool:

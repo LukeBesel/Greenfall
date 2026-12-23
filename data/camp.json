@@ -39,7 +39,7 @@
       "requires_flag": "first_sprout"
     },
     "radio": {
-      "name": "CD Player",
+      "name": "CD player",
       "desc": "An old CD player on a crate by the fence. It plays the discs you find.",
       "cost": {
         "cubes": 1200

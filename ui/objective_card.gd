@@ -263,7 +263,7 @@ func _ready() -> void:
 func show_scale_hint(eligible: bool) -> void:
 	scale_hint.visible = eligible and not _busy and substep.is_empty()
 	if scale_hint.visible:
-		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count.")
+		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count.")
 
 
 func bind(o: Objectives) -> void:
@@ -455,7 +455,7 @@ func _bridge_preview() -> String:
 	var crossing := town.crossing_task()
 	match crossing.get("id"):
 		"wend_approach":
-			return tr("Next · Wend Bridge (%d / %d west bank blocks)") % [crossing.have, crossing.need]
+			return tr("Next · Wend Bridge (%d / %d west bank hexes)") % [crossing.have, crossing.need]
 		"wend_repair":
 			return tr("Next · Wend Bridge repair (%s)") % Outposts.cost_text(town.cost())
 	return ""

@@ -9,10 +9,10 @@ const SEEDS := 12
 const TRACE_S := 600.0
 
 ## The game's own warnings: text and kind as sent, how long each stays true, and its sender.
-const STUCK := "%s is stuck in sand! Open Juno’s map and walk to Help."
-const MUD := "%s is stuck in mud! Open Juno’s map and walk to Help."
-const HOT := "Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench."
-const FROST := "Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench."
+const STUCK := "%s is stuck in sand! Follow Help on Juno’s map."
+const MUD := "%s is stuck in mud! Follow Help on Juno’s map."
+const HOT := "Too hot. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench."
+const FROST := "Too cold. Boost to warm up or cross clean ground. Fit a Heater at the workbench."
 const HICCUP := "%s has the hiccups. Walk over and press {interact}."
 const WARNINGS: Array[Dictionary] = [
 	{"id": "stuck", "text": STUCK, "kind": "info", "true_s": 240.0, "from": "res://robots/sphere/sphere_crew.gd"},

@@ -42,7 +42,7 @@ func test_map_view_has_no_launch() -> void:
 	m._select(1)
 	m._rebuild_cards()
 	assert_true(m.travel)
-	assert_false(_texts(m._cards).has("Launch from the rocket pad"), "travel mode offers the real launch")
+	assert_false(_texts(m._cards).has("Fly from the launch pad"), "travel mode offers the real launch")
 	m.close_map()
 
 

@@ -40,9 +40,9 @@ func test_shopping_and_guidance_count_one_cube_or_part_from_the_displayed_balanc
 	GameState.currencies["cubes"] = BigNum.from_float(49.6)
 	GameState.currencies["parts"] = BigNum.from_float(3)
 	assert_eq(ListDetail.need_text({"cubes": 50}), "You still need 1 cube.")
-	assert_eq(ListDetail.need_text({"parts": 4}), "You still need 1 part.")
+	assert_eq(ListDetail.need_text({"parts": 4}), "You still need 1 Part.")
 	assert_string_contains(ListDetail.short_text({"cubes": 55}), "6 cubes.")
-	assert_string_contains(ListDetail.short_text({"cubes": 50, "parts": 4}), "1 cube, 1 part.")
+	assert_string_contains(ListDetail.short_text({"cubes": 50, "parts": 4}), "1 cube, 1 Part.")
 	assert_eq(ListDetail.need_text({"cubes": 40}), "")
 	PlanetCfg.current = planet
 	GameState.currencies = old

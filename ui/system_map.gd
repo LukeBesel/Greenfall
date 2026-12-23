@@ -836,7 +836,7 @@ func _info_panel() -> PanelContainer:
 	act.custom_minimum_size = Vector2(0, 38)
 	_button(act)
 	if not travel and not _locked:  # [v2map] a map, not a launcher: travel is at the rocket
-		act.text = tr("Choose a base") if here else tr("Launch from the rocket pad")
+		act.text = tr("Choose a base") if here else tr("Fly from the launch pad")
 		act.disabled = not here or world == null or world.get("globe") == null
 		if here:
 			act.pressed.connect(_hand_to_globe)

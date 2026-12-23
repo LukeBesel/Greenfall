@@ -530,7 +530,7 @@ func _on_part_found(_t: int, r: int) -> void:
 	var ch: Array = cfg().get("salvage", {}).get("dig_fragment_chance", [0.02])
 	if rng.randf() < float(ch[clampi(r, 0, ch.size() - 1)]):
 		add_fragments(1)
-		EventBus.toast.emit(tr("A Settler Fragment was tucked inside it: +%d parts.") % int(FRAGMENT_PARTS), "hint")  # [money]
+		EventBus.toast.emit(tr("A Settler Fragment was tucked inside it: +%d Parts.") % int(FRAGMENT_PARTS), "hint")  # [money]
 
 
 func _process(delta: float) -> void:
@@ -563,7 +563,7 @@ func _salvage_find(r: Robot, sc: Dictionary) -> void:
 	if LockerCabinet.owned() and rng.randi() % maxi(int(sc.get("clover_one_in", 40)), 1) == 0:  # [v10pace] a look only drops once it can be worn
 		GameState.inc_stat("builder_salvage_finds")
 		add_part("lucky_clover")
-		EventBus.toast.emit(tr("%s spotted something green and lucky: a Lucky Clover!") % r.robot_name, "story")
+		EventBus.toast.emit(tr("%s spotted something green in the trash: a Lucky Clover!") % r.robot_name, "story")
 		Audio.play("detector", 1.4, -10.0)
 
 
