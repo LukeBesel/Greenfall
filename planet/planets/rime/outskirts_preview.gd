@@ -8,6 +8,8 @@ extends Node3D
 ##     --out-cam=dist,pitch_deg,yaw_deg[,fov[,target_y]]
 ##     --out-clean      all ground clean: lamps lit, valves steam
 ##     --out-near=KIND  stand at the nearest thing whose name has KIND (Valve, Snowcat, Spire, Slab, Pylon...)
+##     --out-lake=HALF_ALONG[,HALF_ACROSS]  open water across the first run's middle (metres): a small
+##                      one is gone round, a wide one is crossed on piers
 ##     --out-report     print the node's stats after it settles
 ##     --time=0..1 --shot=... --shot-delay=S --quit-after=S
 
@@ -19,6 +21,8 @@ var terrain: SphereTerrain
 var _cam: Camera3D
 var _placed: bool = false
 var _reported: bool = false
+var _lake_cells: SphereCells
+var _lake_grid: SphereGrid
 
 
 func _ready() -> void:
@@ -83,6 +87,18 @@ func _ready() -> void:
 	var half: float = 560.0 / terrain.R
 	var hubs: Array[Vector3] = [Vector3.UP.rotated(Vector3.RIGHT, -half), Vector3.UP.rotated(Vector3.RIGHT, half),
 		Vector3.UP.rotated(Vector3.RIGHT, half).rotated(Vector3.FORWARD, 0.35)]
+	if DevHooks.has("out-lake"):
+		var lk: PackedStringArray = DevHooks.get_s("out-lake", "40").split(",")
+		var la: float = float(lk[0])
+		var lb: float = float(lk[1]) if lk.size() > 1 else la
+		for c: int in grid.cells_within(Vector3.UP, maxf(la, lb) * 1.5):
+			var p: Vector3 = grid.centers[c] * terrain.R
+			# (the run goes along z here, x is across it; an oval with a ragged shore)
+			var q: float = Vector2(p.z / la, p.x / lb).length() + 0.12 * sin(p.x * 0.11) * cos(p.z * 0.09)
+			if q < 1.0:
+				cells.state[c] = 5
+		_lake_cells = cells
+		_lake_grid = grid
 	focus = Node3D.new()
 	focus.name = "Focus"
 	add_child(focus)
@@ -129,7 +145,9 @@ func _ground(d: Vector3) -> void:
 			pts.append(terrain.ground((d + (f.x * (i - N * 0.5) + f.z * (j - N * 0.5)) * (STEP / terrain.R)).normalized()))
 	for p: Vector3 in pts:
 		st.set_normal(p.normalized())
-		st.add_vertex(p)
+		var wet: bool = _lake_cells != null and _lake_cells.state[_lake_grid.cell_at(p)] == 5
+		st.set_color(Color(0.42, 0.62, 0.78) if wet else Color.WHITE)
+		st.add_vertex(p - p.normalized() * 0.45 if wet else p)
 	for j: int in N:
 		for i: int in N:
 			var q: int = j * (N + 1) + i
@@ -141,6 +159,7 @@ func _ground(d: Vector3) -> void:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.5, 0.56, 0.66)
 	m.roughness = 0.85
+	m.vertex_color_use_as_albedo = true
 	mi.material_override = m
 	add_child(mi)
 

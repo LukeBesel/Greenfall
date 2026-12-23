@@ -19,13 +19,14 @@ func before_all() -> void:
 	hubs = [Vector3.UP, Vector3.UP.rotated(Vector3.RIGHT, a), Vector3.UP.rotated(Vector3.FORWARD, a * 1.3), Vector3.UP.rotated(Vector3.RIGHT, -a * 1.6)]
 
 
-func _make() -> Node3D:
+func _make(with_cells: SphereCells = null) -> Node3D:
+	var use: SphereCells = with_cells if with_cells != null else cells
 	var host := Node3D.new()
 	add_child_autofree(host)
 	var focus := Node3D.new()
 	host.add_child(focus)
 	focus.global_position = Vector3.UP * terrain.R
-	var n: Node3D = Outskirts.build(host, {"planet": "rime", "grid": grid, "terrain": terrain, "cells": cells, "hubs": hubs, "seed": 77, "keep_out": null, "focus": focus})
+	var n: Node3D = Outskirts.build(host, {"planet": "rime", "grid": grid, "terrain": terrain, "cells": use, "hubs": hubs, "seed": 77, "keep_out": null, "focus": focus})
 	n.call("_plan_all")
 	return n
 
@@ -69,7 +70,7 @@ func test_nothing_stands_on_a_base() -> void:
 		var near: float = INF
 		for h: Vector3 in hubs:
 			near = minf(near, h.angle_to(p.normalized()) * terrain.R)
-		var limit: float = end_m - 3.0 if nm in ["Riser", "Pipe", "Trestle", "Valve"] else (end_m + 6.0 if nm in ["Pole", "Lamp"] else free_m)
+		var limit: float = end_m - 3.0 if nm in ["Riser", "Pipe", "Trestle", "Valve", "Pier"] else (end_m + 6.0 if nm in ["Pole", "Lamp"] else free_m)
 		if near < limit:
 			bad.append("%s at %.0f m" % [nm, near])
 		assert_almost_eq(p.length() - terrain.R - terrain.height(p.normalized()), 0.0, 6.0, "%s sits on the terrain" % nm)
@@ -88,3 +89,49 @@ func test_the_same_seed_gives_the_same_land() -> void:
 			same = false
 			break
 	assert_true(same, "kinds and places match")
+
+
+## Open water as an oval on the middle of the run between bases 0 and 1 (half-sizes in metres).
+func _lake(half_along: float, half_across: float) -> SphereCells:
+	var wet := SphereCells.new(grid.cell_count())
+	var mid: Vector3 = (hubs[0] + hubs[1]).normalized()
+	var along: Vector3 = (hubs[1] - hubs[0]).normalized()
+	var across: Vector3 = mid.cross(along).normalized()
+	for c: int in grid.cells_within(mid, maxf(half_along, half_across) + 30.0):
+		var p: Vector3 = (grid.centers[c] - mid) * terrain.R
+		if Vector2(p.dot(along) / half_along, p.dot(across) / half_across).length() < 1.0:
+			wet.state[c] = 5
+	return wet
+
+
+func _on_water(n: Node3D, wet: SphereCells) -> Dictionary:
+	var names: PackedStringArray = n.get("NAMES")
+	var out: Dictionary = {}
+	for e: Array in _all(n):
+		if wet.state[grid.cell_at((e[1] as Transform3D).origin)] == 5:
+			var nm: String = names[int(e[0])]
+			out[nm] = int(out.get(nm, 0)) + 1
+	return out
+
+
+func test_the_pipeline_goes_round_a_pond() -> void:
+	var wet: SphereCells = _lake(45.0, 45.0)
+	var n: Node3D = _make(wet)
+	var st: Dictionary = n.get("stats")
+	assert_gt(int(st["wet_straight"]), 0, "the pond lies on the plain line")
+	assert_eq(int(st["piers"]), 0, "a pond is gone round, not bridged")
+	assert_eq(_on_water(n, wet), {}, "nothing of the line stands in the pond")
+	assert_eq(int(st["line_near_hub"]), 0)
+
+
+func test_a_wide_water_is_crossed_on_piers() -> void:
+	var wet: SphereCells = _lake(60.0, 400.0)
+	var n: Node3D = _make(wet)
+	for ch: int in grid.chunk_count():
+		n.call("_decide_chunk", ch)
+	var st: Dictionary = n.get("stats")
+	assert_gt(int(st["piers"]), 3, "the crossing has piers")
+	var on: Dictionary = _on_water(n, wet)
+	assert_gt(int(on.get("Pier", 0)), 3)
+	for nm: String in on:
+		assert_true(nm in ["Pier", "Pipe"], "only piers and pipe over water, not %s" % nm)

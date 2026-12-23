@@ -46,10 +46,14 @@ const VALVE_EVERY: int = 28
 const BUDGET_US: int = 3000
 const WATER: int = 5
 
-enum {K_TRESTLE, K_PIPE, K_TRESTLE_FAR, K_PIPE_FAR, K_VALVE, K_RISER, K_POLE, K_LAMP, K_LENS_OFF, K_LENS_ON,
+const ROUTE_M: float = 18.0        # the router's station spacing along a run
+const ROUTE_STEP_M: float = 6.0    # one sideways step of the router
+const ROUTE_STEPS: int = 20        # steps either side: a detour of up to 120 m
+
+enum {K_TRESTLE, K_PIPE, K_TRESTLE_FAR, K_PIPE_FAR, K_PIER, K_VALVE, K_RISER, K_POLE, K_LAMP, K_LENS_OFF, K_LENS_ON,
 	K_HUT_A, K_HUT_B, K_FIRE, K_SLEDGE_FUEL, K_SLEDGE_CARGO, K_SNOWCAT, K_DRUMS, K_PYLON,
 	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_COUNT}
-const NAMES: PackedStringArray = ["Trestle", "Pipe", "TrestleFar", "PipeFar", "Valve", "Riser", "Pole", "Lamp", "LensOff", "LensOn",
+const NAMES: PackedStringArray = ["Trestle", "Pipe", "TrestleFar", "PipeFar", "Pier", "Valve", "Riser", "Pole", "Lamp", "LensOff", "LensOn",
 	"HutA", "HutB", "FireRing", "SledgeFuel", "SledgeCargo", "Snowcat", "Drums", "Pylon",
 	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC"]
 const HUT_SIZE := Vector3(4.4, 2.3, 3.0)
@@ -65,7 +69,7 @@ var hub_dirs: Array[Vector3] = []
 var seed_value: int = 4471
 var focus: Node3D
 var R: float = 1.0
-var stats: Dictionary = {"edges": 0, "pipe_m": 0, "trestles": 0, "camps": 0, "roadside": 0, "chunks": 0, "scatter": 0, "plan_ms": 0.0, "mesh_ms": 0.0, "decide_ms": 0.0, "rebuilds": 0, "last_ms": 0, "drawn": 0, "line_near_hub": 0, "on_water": 0}
+var stats: Dictionary = {"edges": 0, "pipe_m": 0, "trestles": 0, "camps": 0, "roadside": 0, "chunks": 0, "scatter": 0, "plan_ms": 0.0, "mesh_ms": 0.0, "decide_ms": 0.0, "rebuilds": 0, "last_ms": 0, "drawn": 0, "line_near_hub": 0, "piers": 0, "wet_straight": 0, "detours": 0, "camps_moved": 0, "camps_dropped": 0}
 
 var _edges: Array[Dictionary] = []
 var _edge_at: int = 0
@@ -105,6 +109,7 @@ static func build(host: Node3D, ctx: Dictionary) -> Node3D:
 	n.name = "RimeOutskirts"
 	host.add_child(n)
 	n.call("setup", ctx)
+	print("[rimeout] built: %d runs between %d bases" % [(n.get("_edges") as Array).size(), (n.get("hub_dirs") as Array).size()])
 	return n
 
 
@@ -131,6 +136,14 @@ func setup(ctx: Dictionary) -> void:
 	_queue_meshes()
 	if not cells.cell_changed.is_connected(_on_cell_changed):
 		cells.cell_changed.connect(_on_cell_changed)
+	if DevHooks.has("rimeout-report"):  # dev: --rimeout-report prints the stats and where things are, each time the land is redrawn
+		rebuilt.connect(_dev_report)
+
+
+func _dev_report() -> void:
+	print("[rimeout] ", stats)
+	if focus != null and is_instance_valid(focus) and not hub_dirs.is_empty():
+		print("[rimeout] nearest (as --orbit-spawn=x,z): ", debug_nearest(hub_dirs[0], focus.global_position))
 
 
 func _exit_tree() -> void:
@@ -182,7 +195,120 @@ func _plan_tree() -> void:
 func _wander(e: Dictionary, s: float) -> float:
 	var ln: float = e["len"]
 	var taper: float = smoothstep(HUB_END_M, HUB_END_M + 160.0, s) * smoothstep(HUB_END_M, HUB_END_M + 160.0, ln - s)
-	return (15.0 * sin(s / 150.0 + float(e["ph"])) + 6.0 * sin(s / 61.0 + float(e["ph"]) * 2.3)) * taper
+	return (15.0 * sin(s / 150.0 + float(e["ph"])) + 6.0 * sin(s / 61.0 + float(e["ph"]) * 2.3)) * taper + _detour(e, s)
+
+
+## The run's detour round open water (m, to the right) at s metres along: see _route.
+func _detour(e: Dictionary, s: float) -> float:
+	var off: PackedFloat32Array = e.get("off", PackedFloat32Array())
+	if off.is_empty():
+		return 0.0
+	var t: float = clampf((s - HUB_END_M) / float(e["off_m"]), 0.0, float(off.size() - 1))
+	var k: int = mini(int(t), off.size() - 2)
+	return lerpf(off[k], off[k + 1], smoothstep(0.0, 1.0, t - float(k)))
+
+
+func _wet(d: Vector3, hint: int = -1) -> bool:
+	return cells.state[grid.cell_at_from(d, hint) if hint >= 0 else grid.cell_at(d)] == WATER
+
+
+## Routes run e round open water. The run is cut into stations ROUTE_M apart; each may stand up
+## to ROUTE_STEPS sideways steps off the plain line, one step more or less than its neighbour
+## (so the line bends gently). The cheapest chain wins: a station on water costs a great deal,
+## one beside water or on another base's ground a fair bit, a sideways step a little. So the
+## line goes round a pond or along a shore where a short detour exists, and where water has to
+## be crossed it crosses at the narrowest place within reach (those spans get piers). It reads
+## the ground it is given: nothing is tied to a place on the globe.
+func _route(e: Dictionary) -> void:
+	e["off"] = PackedFloat32Array()
+	var ln: float = e["len"]
+	var m: int = maxi(2, int(ceil((ln - HUB_END_M * 2.0) / ROUTE_M)))
+	var sm: float = (ln - HUB_END_M * 2.0) / float(m)
+	var hint: int = grid.cell_at(_dir(e, HUB_END_M))
+	var hint0: int = hint
+	var any: bool = false
+	for k: int in m + 1:
+		hint = grid.cell_at_from(_dir(e, HUB_END_M + sm * k), hint)
+		if cells.state[hint] == WATER:
+			stats["wet_straight"] += 1
+			any = true
+		else:
+			for o: int in grid.neighbors(hint):
+				if cells.state[o] == WATER:
+					any = true
+	if not any:
+		return
+	hint = hint0
+	var w: int = ROUTE_STEPS * 2 + 1
+	var cost := PackedFloat32Array()
+	cost.resize(w)
+	cost.fill(INF)
+	cost[ROUTE_STEPS] = 0.0
+	var back: Array[PackedByteArray] = []
+	var wet := PackedByteArray()
+	wet.resize(w)
+	var own_a: Vector3 = hub_dirs[int(e["a"])]
+	var own_b: Vector3 = hub_dirs[int(e["b"])]
+	for k: int in range(1, m + 1):
+		var s: float = HUB_END_M + sm * k
+		var reach: int = mini(mini(k, m - k), ROUTE_STEPS)  # (both ends stand on the plain line)
+		hint = grid.cell_at_from(_dir(e, s), hint)
+		for sgn: int in [1, -1]:
+			var h2: int = hint
+			for a: int in range(0 if sgn == 1 else 1, reach + 3):
+				var j: int = a * sgn
+				if absi(j) > ROUTE_STEPS:
+					break
+				var d: Vector3 = _dir(e, s, j * ROUTE_STEP_M)
+				h2 = grid.cell_at_from(d, h2)
+				var v: int = 1 if cells.state[h2] == WATER else 0
+				if v == 0 and (cells.has_flag(h2, SphereCells.F_SITE) or cells.has_flag(h2, SphereCells.F_HUB)) \
+						and own_a.angle_to(d) * R > HUB_FREE_M and own_b.angle_to(d) * R > HUB_FREE_M:
+					v = 2  # another base's ground
+				wet[j + ROUTE_STEPS] = v
+		var nxt := PackedFloat32Array()
+		nxt.resize(w)
+		nxt.fill(INF)
+		var bk := PackedByteArray()
+		bk.resize(w)
+		for j: int in range(-reach, reach + 1):
+			var ji: int = j + ROUTE_STEPS
+			var node: float = 0.03 * absf(j)
+			if wet[ji] == 1:
+				node += 1000.0
+			elif wet[ji] == 2:
+				node += 400.0
+			else:
+				for dj: int in [-2, -1, 1, 2]:
+					if ji + dj >= 0 and ji + dj < w and wet[ji + dj] == 1:
+						node += 60.0 / absf(dj)
+			for dj: int in [0, -1, 1]:
+				var pi: int = ji + dj
+				if pi < 0 or pi >= w or cost[pi] == INF:
+					continue
+				var cst: float = cost[pi] + node + (0.0 if dj == 0 else 0.8)
+				if cst < nxt[ji]:
+					nxt[ji] = cst
+					bk[ji] = pi
+		cost = nxt
+		back.append(bk)
+	var path := PackedFloat32Array()
+	path.resize(m + 1)
+	var at: int = ROUTE_STEPS
+	var moved: bool = false
+	for k: int in range(m, 0, -1):
+		path[k] = float(at - ROUTE_STEPS) * ROUTE_STEP_M
+		moved = moved or at != ROUTE_STEPS
+		at = back[k - 1][at]
+	if not moved:
+		return
+	var off := PackedFloat32Array()
+	off.resize(m + 1)
+	for k: int in range(1, m):  # (ease the steps into a curve)
+		off[k] = (path[k - 1] + path[k] * 2.0 + path[k + 1]) * 0.25
+	e["off_m"] = sm
+	e["off"] = off
+	stats["detours"] += 1
 
 
 ## Unit direction s metres along run e, `lat` metres to the right of the pipe.
@@ -238,6 +364,7 @@ func _lamp(e: Dictionary, s: float, lat: float) -> void:
 
 func _plan_edge(e: Dictionary) -> void:
 	var ln: float = e["len"]
+	_route(e)
 	var n: int = maxi(4, int(round((ln - HUB_END_M * 2.0) / SPAN_M)))
 	var span: float = (ln - HUB_END_M * 2.0) / float(n)
 	var rng := RandomNumberGenerator.new()
@@ -255,14 +382,18 @@ func _plan_edge(e: Dictionary) -> void:
 	var valve_at: int = rng.randi_range(6, VALVE_EVERY - 1)
 	var hint: int = grid.cell_at(dirs[0])
 	var prev_track := Vector3.ZERO
+	var want_valve: bool = false
 	for i: int in n + 1:
 		var s: float = HUB_END_M + span * i
 		var d: Vector3 = dirs[i]
 		hint = grid.cell_at_from(d, hint)
 		var c: int = hint
 		_line_cells[c] = true
-		if cells.state[c] == WATER:
-			stats["on_water"] += 1
+		var wet: bool = cells.state[c] == WATER
+		if not wet:  # a leg is 1.5 m out: a frame at the water's edge is a pier too
+			wet = _wet(_dir(e, s, 2.5), c) or _wet(_dir(e, s, -2.5), c)
+		if i % VALVE_EVERY == valve_at:
+			want_valve = true
 		for third: Vector3 in hub_dirs:
 			if third.angle_to(d) * R < HUB_END_M - 2.0:
 				stats["line_near_hub"] += 1
@@ -270,7 +401,11 @@ func _plan_edge(e: Dictionary) -> void:
 		var fb: Basis = _frame(d, along)
 		if i == 0 or i == n:
 			_add(_line, K_RISER, Transform3D(fb if i == 0 else fb.rotated(d, PI), tops[i]), c)
-		elif i % VALVE_EVERY == valve_at:
+		elif wet:
+			_add(_line, K_PIER, Transform3D(fb, tops[i]), c)
+			stats["piers"] += 1
+		elif want_valve and i < n - 2:
+			want_valve = false
 			_add(_line, K_VALVE, Transform3D(fb, tops[i]), c)
 			_warm_cells[c] = true
 			for o: int in grid.neighbors(c):
@@ -307,8 +442,21 @@ func _plan_edge(e: Dictionary) -> void:
 	var busy: Array[float] = []
 	for f: float in camps:
 		var cs: float = snappedf(ln * f + rng.randf_range(-40.0, 40.0), 1.0)
-		busy.append(cs)
-		_camp(e, cs, rng)
+		# A camp stands on firm ground: the nearest stretch of the trail that has it.
+		var found: bool = false
+		for shift: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 130.0, -130.0]:
+			var s3: float = cs + shift
+			if s3 < HUB_FREE_M + 40.0 or s3 > ln - HUB_FREE_M - 40.0:
+				continue
+			if _camp_dry(e, s3):
+				if shift != 0.0:
+					stats["camps_moved"] += 1
+				busy.append(s3)
+				_camp(e, s3, rng)
+				found = true
+				break
+		if not found:
+			stats["camps_dropped"] += 1
 	# What the crews left along the trail, every 170 to 300 m, clear of the camps.
 	var s2: float = HUB_FREE_M + rng.randf_range(40.0, 160.0)
 	while s2 < ln - HUB_FREE_M - 30.0:
@@ -319,6 +467,13 @@ func _plan_edge(e: Dictionary) -> void:
 		if clear:
 			_roadside(e, s2, rng)
 		s2 += rng.randf_range(170.0, 300.0)
+
+
+func _camp_dry(e: Dictionary, s: float) -> bool:
+	for p: Vector2 in [Vector2(0, 15), Vector2(11.5, 16.5), Vector2(4.5, 7), Vector2(-9.5, 11), Vector2(-3, 19.5), Vector2(1, 4.2), Vector2(0, 0), Vector2(0, 24), Vector2(-16, 6)]:
+		if _wet(_dir(e, s + p.x, TRACK_OFF + p.y)):
+			return false
+	return true
 
 
 ## An ice camp beyond the trail: a hut or two with their doors to the trail, a drum fire ring,
@@ -471,6 +626,23 @@ func _m_pipeline() -> void:
 	p.add(M("orange"), KitMesh.bevel_cylinder(PIPE_R, 1.0, 0.001, 12), Transform3D(Z_UP, Vector3.ZERO))
 	p.add(M("white"), _top_strip(PIPE_R + 0.035, 52.0, 0.0, 1.0))
 	_bake(K_PIPE, p, true)
+	# The pier, where a span stands in water: each leg on a round concrete caisson sunk through
+	# the ice to the bed, a collar of ice frozen round it, the frame cross-braced.
+	var w := _b()
+	for sd: float in [-1.0, 1.0]:
+		TideProps.box(w, o, bs, Vector3(sd * 1.5, -PIPE_H * 0.5 + 0.25, 0), Vector3(0.22, PIPE_H - 1.5, 0.22), M("steel"), Vector3.ZERO, 0.03)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -PIPE_H - 1.6, 0), Vector3(sd * 1.5, -PIPE_H + 1.15, 0), 0.62, M("#8d8f8c"), 12)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -PIPE_H + 1.15, 0), Vector3(sd * 1.5, -PIPE_H + 1.27, 0), 0.5, M("steel"), 12)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -PIPE_H - 0.5, 0), Vector3(sd * 1.5, -PIPE_H - 0.12, 0), 1.0, M("white"), 9)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -PIPE_H - 0.12, 0), Vector3(sd * 1.5, -PIPE_H + 0.02, 0), 0.78, M("white"), 9)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -PIPE_H + 1.3, 0), Vector3(-sd * 1.5, -0.75, 0), 0.04, M("steel"), 6)
+		TideProps.pipe(w, o, bs, Vector3(sd * 1.5, -2.0, 0), Vector3(sd * 0.55, -0.62, 0), 0.05, M("steel"), 6)
+		TideProps.box(w, o, bs, Vector3(sd * 1.05, -0.43, 0), Vector3(0.9, 0.07, 0.22), M("white"), Vector3.ZERO, 0.03)
+	TideProps.box(w, o, bs, Vector3(0, -0.56, 0), Vector3(3.5, 0.2, 0.26), M("steel"), Vector3.ZERO, 0.03)
+	TideProps.box(w, o, bs, Vector3(0, -0.43, 0), Vector3(0.95, 0.1, 0.5), M("slate"), Vector3.ZERO, 0.02)
+	w.add(M("slate"), KitMesh.bevel_cylinder(PIPE_R + 0.045, 0.2, 0.015, 14), Transform3D(Z_UP, Vector3(0, 0, -0.1)))
+	_bake(K_PIER, w, true)
+	_col[K_PIER] = [[Vector3(-1.5, -PIPE_H * 0.5 - 0.5, 0), Vector3(1.3, PIPE_H + 1.0, 1.3)], [Vector3(1.5, -PIPE_H * 0.5 - 0.5, 0), Vector3(1.3, PIPE_H + 1.0, 1.3)]]
 
 
 ## Stand-ins past NEAR_M: bare legs and beam, a six-sided pipe.
@@ -828,7 +1000,7 @@ func _register(ch: int) -> void:
 	var fpos: Vector3 = focus.global_position if focus != null and is_instance_valid(focus) and focus.is_inside_tree() else Vector3.INF
 	for store: Dictionary in [_line, _scat]:
 		for e: Array in store.get(ch, []):
-			if int(e[0]) == K_TRESTLE or int(e[0]) == K_LAMP:
+			if int(e[0]) == K_TRESTLE or int(e[0]) == K_LAMP or int(e[0]) == K_PIER:
 				continue  # legs and posts: junk may lie round them
 			for bx: Array in _boxes(e):
 				var sz: Vector3 = bx[1]
@@ -989,10 +1161,13 @@ func _rebuild(pos: Vector3) -> void:
 			var xf: Transform3D = e[1]
 			var d2: float = xf.origin.distance_squared_to(pos)
 			var k: int = e[0]
-			if k == K_PIPE or k == K_TRESTLE:
+			if k == K_PIPE or k == K_TRESTLE or k == K_PIER:
 				if d2 > line2:
 					continue
-				(lists[k if d2 < near2 else k + 2] as Array).append(xf)
+				if d2 < near2:
+					(lists[k] as Array).append(xf)
+				else:
+					(lists[K_PIPE_FAR if k == K_PIPE else K_TRESTLE_FAR] as Array).append(xf)
 			elif k == K_POLE:
 				if d2 < pole2:
 					(lists[k] as Array).append(xf)
