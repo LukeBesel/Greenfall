@@ -44,16 +44,11 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 			WalkPlanets._check(_work(d)._case.visible, "after Continue the box stands by the rocket again")
 			await Play.press_there(so)
 		await Play.press_there(so)
-		await WalkPlanets._wait(tree, 2.5)
-		await Play.shot(tree, "6_up_a")
-		await WalkPlanets._wait(tree, 2.0)
-		await Play.shot(tree, "6_up_b")
-		await WalkPlanets._wait(tree, 3.5)
-		await Play.shot(tree, "6_up_c")
-		for i: int in 80:
-			if not _work(d).busy:
-				break
-			await WalkPlanets._wait(tree, 0.5)
+		for i: int in 8:
+			if _work(d).busy and DevHooks.get_s("parcel-shots", "") != "":
+				await tree.create_timer(1.1).timeout  # the film's own clock: it is slow in a drawn run
+				await Play.shot(tree, "6_up_%d" % i)
+		await _until(tree, func() -> bool: return not _work(d).busy)
 		WalkPlanets._check(Lens.fitted(d) and not _work(d).busy and is_instance_valid(_work(d)._lens), "the lens is in its ring")
 		if Play.stuck():
 			return null
@@ -65,14 +60,15 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 			so = await _again(so, d)
 			if so == null:
 				return null
-			await WalkPlanets._wait(tree, 1.0)
+			await _until(tree, func() -> bool: return _work(d)._glow[0] > 0.9)
 			WalkPlanets._check(Lens.lit(d) == 1 and _work(d)._glow[0] > 0.9 and _work(d)._glow[1] < 0.1, "one mark is lit after Continue")
 		light = _work(d).pan_light().global_transform
 		var m: Transform3D = _work(d)._marks[k].global_transform
 		await Play.picture(so, "7_mark_%d" % k, m * Vector3(5.0, 3.0, 6.5), m * Vector3(0, 1.4, 0))
 		if not _work(d)._at_crank():
 			await Play.walk_there(so)
-		await WalkPlanets._wait(tree, 7.5)  # dusk
+		await _until(tree, func() -> bool: return (so.w.get("sky_director") as SkyDirector).daylight < 0.3)
+		WalkPlanets._check((so.w.get("sky_director") as SkyDirector).daylight < 0.3, "it is evening")
 		WalkPlanets._check(_work(d)._at_crank(), "he is at the crank")
 		if k == 0:
 			await _walk_round(so, d, k)
@@ -82,13 +78,14 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 		if Play.stuck():
 			return null
 		if k < 2:
-			await WalkPlanets._wait(tree, 1.8)
+			await _until(tree, func() -> bool: return _work(d)._glow[k] > 0.9)
 			await Play.shot(tree, "8_answer_%d" % k)
+			await _night(so, "8_crank_%d" % k, light * Vector3(-3.0 if k == 0 else 3.0, 4.0, -5.5), m.origin + light.basis.y * 3.5)
 			await _night(so, "8_wide_%d" % k, light * Vector3(-13.0 if k == 0 else 13.0, 9.0, 16.0), light * Vector3(5.0 if k == 0 else -5.0, 4.0, -14.0))
-	await WalkPlanets._wait(tree, 5.0)
-	await Play.shot(tree, "9_end_a")
-	await WalkPlanets._wait(tree, 5.0)
-	await Play.shot(tree, "9_end_b")
+	if DevHooks.get_s("parcel-shots", "") != "":
+		for i: int in 5:
+			await tree.create_timer(3.0).timeout
+			await Play.shot(tree, "9_end_%d" % i)
 	await Play.until_done(tree, d)
 	so = await _again(so, d)
 	if so == null:
@@ -96,12 +93,20 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 	var w: Lens = _work(d)
 	WalkPlanets._check(w._marks.size() == 3 and w._glow.min() > 0.9 and is_instance_valid(w._lens), "the lens and the three lamps are there for good")
 	var before: float = w._light._angle
-	await WalkPlanets._wait(tree, 2.0)
+	await tree.create_timer(2.0).timeout
 	WalkPlanets._check(absf(angle_difference(before, w._light._angle)) > 0.2, "and the light goes round by itself")
 	await _night(so, "9_stays_a", light * Vector3(22.0, 6.0, 30.0), light * Vector3(-2.0, 8.0, -10.0))
 	await _night(so, "9_stays_b", light * Vector3(-30.0, 3.0, -26.0), light * Vector3(4.0, 9.0, 4.0))
 	await Play.picture(so, "9_stays_day", light * Vector3(-14.0, 6.0, -24.0), light * Vector3(0, 6.0, 0))
 	return so
+
+
+## For what takes its time in the game: a drawn run is much slower than the clock.
+static func _until(tree: SceneTree, what: Callable) -> void:
+	for i: int in 240:
+		if what.call():
+			return
+		await WalkPlanets._wait(tree, 0.5)
 
 
 static func _work(d: Dictionary) -> Lens:
@@ -148,7 +153,7 @@ static func _walk_round(so: SliceOrbit, d: Dictionary, k: int) -> void:
 static func _hold_e(so: SliceOrbit, d: Dictionary, k: int) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	WalkTravel._send("interact", true)
-	for i: int in 100:
+	for i: int in 200:
 		if Lens.lit(d) > k:
 			break
 		await WalkPlanets._wait(tree, 0.3)

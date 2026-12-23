@@ -18,7 +18,7 @@ const TOP_M := Vector3(0, 1.62, 0.1)    # a piece held up, from Lumi's feet
 const RING: float = PI - 0.5            # the lens ring's place on the turning part (the whole one when broken)
 const RING_AT := Vector3(0, 1.3, 1.35)
 const CRANK := Vector3(0, 0, -10.0)     # behind the lighthouse, over the water
-const MARKS: Dictionary = {"buoy": [105.0, 28.0], "rock": [242.0, 25.0], "boat": [172.0, 44.0]}  # degrees round the light, metres
+const MARKS: Dictionary = {"buoy": [105.0, 28.0], "rock": [242.0, 25.0], "boat": [186.0, 42.0]}  # degrees round the light, metres
 const WATER_Y: float = HexField.WATER_Y - 0.75
 const DUSK: float = 0.79
 const DUSK_S: float = 6.0
@@ -52,7 +52,7 @@ var _az: float = 0.0
 var _rest: float = 0.0
 var _round: float = NAN                 # Lumi's bearing from the crank a frame ago
 var _pulling: float = 0.0
-var _dusk: bool = false
+var _dusk: Tween
 var _t: float = 0.0
 
 
@@ -356,10 +356,9 @@ func fit() -> void:
 	var up: Vector3 = x.basis.y
 	film.cam.fov = 52.0
 	film.cam.create_tween().tween_method(func(k: float) -> void:
-		film.cam.look_at_from_position(x * Vector3(8.0, 4.0, 15.0).lerp(Vector3(9.5, 10.0, 15.0), k), x * Vector3(0, 6.0, 0).lerp(Vector3(-1.0, 12.5, 0), k), up), 0.0, 1.0, 6.0).set_trans(Tween.TRANS_SINE)
+		film.cam.look_at_from_position(x * Vector3(6.0, 3.5, 12.0).lerp(Vector3(-5.5, 14.0, 10.5), k), x * Vector3(0, 4.0, 1.0).lerp(Vector3(0.6, 15.0, 0), k), up), 0.0, 1.0, 5.2).set_trans(Tween.TRANS_SINE)
 	_az = 0.55
 	_seize()
-	_dusk = false
 	_evening()
 	_shine = 0.0
 	stand()
@@ -403,12 +402,12 @@ func fit() -> void:
 ## The day goes over into dusk, unless it is dark already.
 func _evening() -> void:
 	var sky: SkyDirector = world.get("sky_director") as SkyDirector
-	if sky == null or _dusk or sky.daylight < 0.3:
+	if sky == null or sky.daylight < 0.3 or _dusk != null and _dusk.is_running():
 		return
-	_dusk = true
 	var from: float = sky.spin
 	var way: float = fposmod(sky.phase_for(DUSK, _light.global_position) - from, TAU)
-	create_tween().tween_method(func(k: float) -> void:
+	_dusk = create_tween()
+	_dusk.tween_method(func(k: float) -> void:
 		sky.spin = fposmod(from + way * k, TAU)
 		GameState.flags["orbit_spin"] = sky.spin, 0.0, 1.0, DUSK_S).set_trans(Tween.TRANS_SINE)
 
@@ -541,9 +540,8 @@ func _turn(delta: float) -> void:
 		_seize()
 		return
 	var pushed: float = _walked_round() if _at_crank() and not busy else 0.0
-	_pulling = maxf(0.0, _pulling - delta)
-	if _pulling > 0.0 and Input.is_action_pressed("interact"):
-		_pulling = maxf(_pulling, 0.1)
+	if _pulling > 0.0:  # for as long as the key is down, and a moment for a short press
+		_pulling = maxf(_pulling, 0.1) if Input.is_action_pressed("interact") else maxf(0.0, _pulling - delta)
 	if not _at_crank() or busy:
 		_pulling = 0.0
 	if all:
@@ -557,7 +555,7 @@ func _turn(delta: float) -> void:
 		else:
 			_push(pushed * GEAR if _pulling <= 0.0 else PULL * delta)
 	else:
-		if _at_crank() and not _dusk:
+		if _at_crank():
 			_evening()
 		var off: float = off_mark(lit(def))
 		if _pulling > 0.0:
@@ -605,7 +603,7 @@ func _settle(delta: float, off: float, walking: bool) -> void:
 	Audio.play("chime", 0.75 + 0.12 * n, -6.0)
 	if n + 1 >= _marks.size():
 		var x: Transform3D = _light.global_transform
-		finish(x * Vector3(15.0, 5.0, 25.0), x * Vector3(19.0, 8.0, 29.0), x * Vector3(-1.0, 8.0, -14.0))
+		finish(x * Vector3(15.0, 5.0, 25.0), x * Vector3(19.0, 8.0, 29.0), x * Vector3(-1.0, 9.6, -14.0))
 
 
 # --- The light itself -----------------------------------------------------------------------------------------
@@ -616,7 +614,7 @@ func _glimmer(delta: float) -> void:
 		var lamp: MeshInstance3D = _marks[i].get_node("Lamp")
 		var k: float = smoothstep(0.0, 1.0, _glow[i]) * lerpf(1.0, 0.35, _day()) * (0.92 + 0.08 * sin(_t * 0.8 + i * 2.0))
 		(lamp.material_override as StandardMaterial3D).emission_energy_multiplier = 5.0 * k
-		((lamp.get_node("Glow") as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("energy", 0.9 * k)
+		((lamp.get_node("Glow") as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("energy", 1.5 * k)
 		if str(def["marks"][i]) == "buoy":
 			var rest: Transform3D = _marks[i].get_meta("rest")
 			_marks[i].global_transform = rest * Transform3D(Basis(Vector3.RIGHT, 0.05 * sin(_t * 0.9)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.7 + 1.0)), Vector3(0, 0.05 * sin(_t * 1.1), 0))
@@ -635,7 +633,7 @@ func _glimmer(delta: float) -> void:
 	_beam.rotation.x = _tilt
 	_beam.visible = on > 0.01
 	var b: ShaderMaterial = _beam.material_override
-	b.set_shader_parameter("energy", on * lerpf(0.3, 0.22, soft))
+	b.set_shader_parameter("energy", on * lerpf(0.52, 0.4, soft))
 	b.set_shader_parameter("reach", reach)
 	b.set_shader_parameter("r1", wide)
 	b.set_shader_parameter("far_fade", 1.0 - low)
@@ -644,13 +642,13 @@ func _glimmer(delta: float) -> void:
 	for m: StandardMaterial3D in _lens_mats:
 		m.emission_energy_multiplier = 1.6 * on
 	_spot.visible = on * low > 0.02
-	_spot.light_energy = 9.0 * on * low
+	_spot.light_energy = 16.0 * on * low
 	_spot.spot_angle = rad_to_deg(atan(wide / reach)) * 1.15
 	_pool.visible = _spot.visible
 	if _pool.visible:
 		var flat: Vector3 = Basis(Vector3.UP, _az) * Vector3(0, 0, far + RING_AT.z)
 		_pool.global_transform = _light.global_transform * Transform3D(Basis(Vector3.UP, _az) * Basis().scaled(Vector3(wide * 2.4, 1.0, wide * 2.4 / sin(_tilt))), flat + Vector3(0, WATER_Y + 0.12, 0))
-		(_pool.material_override as ShaderMaterial).set_shader_parameter("energy", 0.42 * on * low)
+		(_pool.material_override as ShaderMaterial).set_shader_parameter("energy", 0.75 * on * low)
 
 
 func _day() -> float:
