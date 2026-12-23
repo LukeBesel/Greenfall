@@ -4,6 +4,8 @@ extends RefCounted
 ## puts Lumi at that world point and reports what is around it: TargetReach's verdict there
 ## (with colliders), a flood over free ground (colliders counted) out to 20 m, and every solid
 ## collider within 7 m with its node path. For checking a spot the autoplay bot logged as a trap.
+## --spot-probe-drop=R: then drops Lumi on every half metre within R m and tries to walk and hop away
+## with the player's own keys; prints each place he can't leave.
 ## --spot-probe-wait=S: seconds before the probe (default 4 + 40 a hop). Prints [spot] lines and quits.
 
 const R_M: float = 7.0
@@ -147,5 +149,69 @@ static func run_dev(so: Node) -> void:
 	for m: Node in op:
 		for o: Node in m.get("items"):
 			print("[spot]   outpost %s at %.1f m" % [o.name, (o as Node3D).global_position.distance_to(p)])
+	if DevHooks.has("spot-probe-drop") and patch is CharacterBody3D:
+		await _drop_test(patch, p, DevHooks.get_f("spot-probe-drop", 4.0))
 	print("[spot] done")
 	tree.quit()
+
+
+## Real movement: every half metre within `r` m of `p`, from 3 m up. A place counts as left when he
+## gets 2.5 m away along the ground, in any of eight directions, hopping as a player would.
+static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
+	var tree: SceneTree = patch.get_tree()
+	var scale_was: float = Engine.time_scale
+	Engine.time_scale = 8.0
+	var f: Basis = SphereGrid.frame(p.normalized())
+	var tried: int = 0
+	var shut: int = 0
+	var n: int = int(r / 0.5)
+	for zi: int in range(-n, n + 1):
+		for xi: int in range(-n, n + 1):
+			if Vector2(xi, zi).length() > n:
+				continue
+			tried += 1
+			var q: Vector3 = p + (f.x * xi + f.z * zi) * 0.5
+			patch.global_position = q + q.normalized() * 3.0
+			patch.velocity = Vector3.ZERO
+			for k: int in 70:
+				await tree.physics_frame
+			var at: Vector3 = patch.global_position
+			var free: bool = false
+			for keys: Array in [["move_forward"], ["move_right"], ["move_back"], ["move_left"], ["move_forward", "move_right"],
+					["move_back", "move_right"], ["move_back", "move_left"], ["move_forward", "move_left"], ["move_forward"], ["move_back"]]:
+				for a: String in keys:
+					Input.action_press(a)
+				for k: int in 60:
+					if k == 8 or k == 38:
+						Input.action_press("jump")
+					elif k == 20 or k == 50:
+						Input.action_release("jump")
+					await tree.physics_frame
+					var off: Vector3 = patch.global_position - at
+					if (off - at.normalized() * off.dot(at.normalized())).length() > 2.5:
+						free = true
+						break
+				for a: String in keys:
+					Input.action_release(a)
+				Input.action_release("jump")
+				if free:
+					break
+			if not free:
+				shut += 1
+				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s" % [xi * 0.5, zi * 0.5, at, _held_by(patch)])
+	Engine.time_scale = scale_was
+	print("[spot] drop: %d places tried, %d can't be left  %s" % [tried, shut, "PASS" if shut == 0 else "FAIL"])
+
+
+## What keeps him where he is, for the report of a place he can't leave.
+static func _held_by(patch: CharacterBody3D) -> String:
+	if not patch.can_process():
+		return "switched off (a screen or a scene is open)"
+	var names: PackedStringArray = []
+	for i: int in patch.get_slide_collision_count():
+		var c: KinematicCollision3D = patch.get_slide_collision(i)
+		var n: Node = c.get_collider() as Node
+		if n != null:
+			var cs: Node3D = c.get_collider_shape() as Node3D
+			names.append("%s %s" % [str(n.get_path()).get_slice("/HubFrame/", 1), "" if cs == null else str(cs.position.snappedf(0.1))])
+	return "held by " + (", ".join(names) if not names.is_empty() else "nothing it touches")

@@ -12,7 +12,9 @@ void vertex() {
 
 void fragment() {
 	vec3 off = mix(glow * 0.22, vec3(0.11), 0.55);
-	ALBEDO = mix(off, mix(glow, vec3(1.0), 0.4), powered);
+	ALBEDO = mix(off, mix(glow, vec3(1.0), 0.4) * 0.6, powered);
 	ROUGHNESS = mix(0.5, 0.3, powered);
-	EMISSION = glow * energy * powered;
+	// Brightest where it faces you, its own colour at the rim: lit evenly, a bulb is a flat white disc.
+	float face = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	EMISSION = glow * energy * powered * mix(0.35, 1.0, face * face);
 }
