@@ -95,6 +95,8 @@ func _play(trail: String, card: Objectives) -> void:
 		if _busy():
 			_steer(Vector3.ZERO)
 			still = _clock
+			if not get_tree().get_nodes_in_group(StoryScene.FILMS).is_empty():
+				await _picture("film")
 			if _clock - no_mark > 6.0 and _viewer_open():
 				await _picture("page")
 				(_world.get("doc_view") as DocumentView).close_doc()
