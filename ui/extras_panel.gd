@@ -264,7 +264,7 @@ func _build_album() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	left.add_child(grid)
-	for i: int in range(photos.size() - 1, maxi(-1, photos.size() - 13), -1):
+	for i: int in range(photos.size() - 1, -1, -1):  # the newest first; PhotoAlbum.MAX_PHOTOS keeps the list short
 		var p: Dictionary = photos[i]
 		var tb := Button.new()
 		tb.custom_minimum_size = Vector2(108, 61)
