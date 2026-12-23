@@ -94,4 +94,4 @@ Run `tools/check_planet_one.sh` after importing. Use the station and homecoming 
 
 ## Graphics chip probe
 
-`tools/gpu_lamp_probe.gd` counts wrong answers from the graphics chip in the steps of Godot's Forward+ lamp code that can hang AMD RDNA1 chips. It needs no game; how to run it is at its top. `--selftest` must end in WRONG. CLEAN only means that none was seen in that time.
+`tools/gpu_lamp_probe.gd` counts wrong answers from the graphics chip in the steps of Godot's Forward+ lamp code that can hang AMD RDNA1 chips. It needs no game; how to run it is at its top. `--selftest` must end in WRONG. CLEAN only means that none was seen in that time. INVALID means that nothing was drawn, so nothing was tested.

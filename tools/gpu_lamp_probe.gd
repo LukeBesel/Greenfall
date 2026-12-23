@@ -10,7 +10,7 @@ extends SceneTree
 ## Last line: PROBE RESULT ... WRONG (the chip gives wrong answers), CLEAN (none seen in this time) or
 ## INVALID (nothing was measured). The verdict comes from the drawn picture: a pixel with a wrong
 ## answer turns white in one of four pictures. The counters are only extra: on a Radeon Pro 5300M
-## the first version counted nothing, behind a gl_HelperInvocation check that Apple gets wrong.
+## the first version counted nothing at all (perhaps its gl_HelperInvocation check; not proven).
 ## --selftest puts one wrong value in on purpose and has to end WRONG.
 
 const SIZE: int = 1024
