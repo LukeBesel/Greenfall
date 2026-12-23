@@ -126,6 +126,7 @@ func _play(trail: String, card: Objectives) -> void:
 		if DevHooks.has("autoplay") and _clock - had_t <= DULL_S:
 			continue
 		if _clock - still > LOST_S or _clock - had_t > DULL_S:
+			print("[rime-tale] round him: %s" % [_round_him()])
 			_say("%s: stuck for %.0f s, %.1f m from %s; Lumi at %s; state %s" % [def.get("id"), LOST_S, _lumi.global_position.distance_to(goal), goal, _lumi.global_position, str(_tale.state).left(600)], false)
 			return
 		var next: Dictionary = _tales.trail_bot(def)
@@ -149,7 +150,7 @@ func _play(trail: String, card: Objectives) -> void:
 		if way.length() > float(next.get("near", 2.0)):
 			if _pictures() or way.length() > 60.0:  # a long walk over the trash is not what is tested here
 				_steer(Vector3.ZERO)
-				var short: Vector3 = to if _pictures() else to - way.normalized() * 6.0
+				var short: Vector3 = to if _pictures() else to - way.normalized() * 16.0  # outside the bank: put down on the ground, he walks up it as a player does
 				_lumi.place_on_sphere(short + short.normalized() * 0.3, way.normalized())
 				((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame(way.normalized())
 				await _seconds(0.5)
@@ -250,3 +251,16 @@ func _say(what: String, ok: bool) -> void:
 func _end() -> void:
 	print("[rime-tale] %s" % ("PASS" if _fails == 0 else "%d FAILED" % _fails))
 	get_tree().quit(mini(_fails, 1))
+
+
+## What he may be caught on: every solid thing within 2 m of him, for the stuck line.
+func _round_him() -> Array[String]:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = 2.0
+	q.shape = ball
+	q.transform.origin = _lumi.global_position
+	var out: Array[String] = []
+	for hit: Dictionary in _lumi.get_world_3d().direct_space_state.intersect_shape(q, 24):
+		out.append("%s #%d" % [(hit["collider"] as Node).get_path(), int(hit["shape"])])
+	return out
