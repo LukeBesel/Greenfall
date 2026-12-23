@@ -359,7 +359,7 @@ msgstr ""
 msgid "Repair it first."
 msgstr ""
 
-#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:719
+#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:721
 #: ui/bench_tiers.gd:100
 msgid "Fully upgraded."
 msgstr ""
@@ -842,7 +842,7 @@ msgstr ""
 msgid "Trash bin"
 msgstr ""
 
-#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:526 ui/bench_bots.gd:528
+#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:528 ui/bench_bots.gd:530
 #: ui/objective_card.gd:519 ui/objective_card.gd:524 ui/objective_card.gd:539
 #: ui/objective_card.gd:556 data/workbench.json:tiers[0].name
 msgid "Workbench"
@@ -1046,7 +1046,7 @@ msgstr ""
 msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:696
+#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr ""
@@ -1427,8 +1427,8 @@ msgstr ""
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:114 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
-#: ui/bench_bots.gd:670 ui/bench_bots.gd:721 ui/fabricator_panel.gd:251
+#: robots/sphere/sphere_fleet.gd:116 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: ui/bench_bots.gd:672 ui/bench_bots.gd:723 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
 msgstr ""
@@ -1617,7 +1617,7 @@ msgid "Not yet."
 msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:500 robots/fabricator/bot_fabricator.gd:1111 robots/fabricator/bot_fabricator.gd:1113
-#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:700
+#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:702
 msgid "Crew shuttle"
 msgstr ""
 
@@ -1627,16 +1627,16 @@ msgid "On my way to work."
 msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1020 robots/fabricator/bot_fabricator.gd:1097 tools/audit_fabricator.gd:522
-#: ui/bench_bots.gd:670 ui/bench_bots.gd:698
+#: ui/bench_bots.gd:672 ui/bench_bots.gd:700
 msgid "Paused."
 msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1037 robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1121
-#: ui/bench_bots.gd:690 ui/fabricator_panel.gd:431
+#: ui/bench_bots.gd:692 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:688
+#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:690
 msgid "Set a mix to start."
 msgstr ""
 
@@ -1662,7 +1662,7 @@ msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:322
-#: ui/bench_bots.gd:429 ui/bench_bots.gd:723 ui/bench_bots.gd:757
+#: ui/bench_bots.gd:431 ui/bench_bots.gd:725 ui/bench_bots.gd:759
 msgid "Full"
 msgstr ""
 
@@ -1683,20 +1683,20 @@ msgstr ""
 msgid "SAVING"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:496
-#: ui/bench_bots.gd:684 ui/bench_bots.gd:725 ui/bench_lists.gd:74
+#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:498
+#: ui/bench_bots.gd:686 ui/bench_bots.gd:727 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:236 ui/holo_frame.gd:336 ui/list_detail.gd:991
 #: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:202
 msgid "Next"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:18 ui/bench_bots.gd:404 ui/bench_bots.gd:768
+#: robots/sphere/command_overlay.gd:18 ui/bench_bots.gd:404 ui/bench_bots.gd:770
 #: ui/crew_board.gd:11
 msgid "Cleaners"
 msgstr ""
 
 #: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:304 robots/sphere/crew_talk.gd:73
-#: ui/bench_bots.gd:404 ui/bench_bots.gd:770 ui/coin_flight.gd:171
+#: ui/bench_bots.gd:404 ui/bench_bots.gd:772 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr ""
@@ -1757,7 +1757,7 @@ msgid_plural "%d robots"
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/command_overlay.gd:163 ui/bench_bots.gd:782
+#: robots/sphere/command_overlay.gd:163 ui/bench_bots.gd:784
 msgid "About %d hexes an hour"
 msgstr ""
 
@@ -1773,8 +1773,8 @@ msgstr ""
 msgid "1 stuck · Outside signal"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:223 ui/bench_bots.gd:497 ui/bench_bots.gd:528
-#: ui/bench_bots.gd:721 data/fabricator.json:name
+#: robots/sphere/command_overlay.gd:223 ui/bench_bots.gd:499 ui/bench_bots.gd:530
+#: ui/bench_bots.gd:723 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr ""
 
@@ -2145,43 +2145,43 @@ msgstr ""
 msgid "Robots heading there or working: %d"
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2414
+#: robots/sphere/sphere_crew.gd:2440
 msgid "%s is free! Back to work."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2436
+#: robots/sphere/sphere_crew.gd:2462
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2436
+#: robots/sphere/sphere_crew.gd:2462
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:117
+#: robots/sphere/sphere_fleet.gd:119
 msgid "Your Parts Finder is already on duty."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:120
+#: robots/sphere/sphere_fleet.gd:122
 msgid "A Parts Finder is already on order."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:139
+#: robots/sphere/sphere_fleet.gd:141
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1680
+#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1680
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:282 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:285
+#: robots/sphere/sphere_fleet.gd:287
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:287
+#: robots/sphere/sphere_fleet.gd:289
 msgid "%s %s is built. It starts cleaning."
 msgstr ""
 
@@ -2251,7 +2251,7 @@ msgid "Bales made"
 msgstr ""
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:491 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:493 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
 msgid "Robots built"
 msgstr ""
 
@@ -2749,7 +2749,7 @@ msgstr ""
 msgid "Research Bigger Chest for fewer presses."
 msgstr ""
 
-#: story/launch_jobs.gd:139 ui/bench_bots.gd:446 data/robots.json:types[seedling].upgrades[1].name
+#: story/launch_jobs.gd:139 ui/bench_bots.gd:448 data/robots.json:types[seedling].upgrades[1].name
 #: data/robots.json:types[drip].upgrades[1].name
 msgid "Work speed"
 msgstr ""
@@ -2784,7 +2784,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:351
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:707
+#: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:709
 #: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
 msgid "%ds"
 msgstr ""
@@ -3951,43 +3951,47 @@ msgstr ""
 msgid "Rocket drive built: %s."
 msgstr ""
 
-#: systems/homeward_director.gd:557
+#: systems/homeward_director.gd:544
+msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
+msgstr ""
+
+#: systems/homeward_director.gd:573
 msgid "Codex  [%s]"
 msgstr ""
 
-#: systems/homeward_director.gd:594
+#: systems/homeward_director.gd:610
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:650
+#: systems/homeward_director.gd:666
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:733
+#: systems/homeward_director.gd:749
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:734
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:818
+#: systems/homeward_director.gd:834
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:821
+#: systems/homeward_director.gd:837
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1091
+#: systems/homeward_director.gd:1107
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1091
+#: systems/homeward_director.gd:1107
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1112
+#: systems/homeward_director.gd:1128
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
@@ -4246,27 +4250,27 @@ msgstr ""
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr ""
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:677
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:679
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:677 systems/remote_progress.gd:683
+#: systems/remote_progress.gd:702 systems/remote_progress.gd:708
 msgid "No world in view."
 msgstr ""
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:704
 msgid "A care package is already on its way."
 msgstr ""
 
-#: systems/remote_progress.gd:685
+#: systems/remote_progress.gd:710
 msgid "A care package won’t help this crew clean any faster."
 msgstr ""
 
-#: systems/remote_progress.gd:687
+#: systems/remote_progress.gd:712
 msgid "Needs %s."
 msgstr ""
 
@@ -5099,7 +5103,7 @@ msgstr ""
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr ""
 
-#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:603
+#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:605
 msgid "Recent deliveries"
 msgstr ""
 
@@ -5124,7 +5128,7 @@ msgstr ""
 msgid "Unpaid. Cancel before assembly starts."
 msgstr ""
 
-#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:662
+#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:664
 msgid "Use shuttle"
 msgstr ""
 
@@ -5150,24 +5154,24 @@ msgid "Crew shuttle moves spare robots for free."
 msgstr ""
 
 #: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:782
-#: ui/bench_bots.gd:669 ui/bench_bots.gd:687
+#: ui/bench_bots.gd:671 ui/bench_bots.gd:689
 msgid "Stop shuttle"
 msgstr ""
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:683 ui/bench_lists.gd:374
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:685 ui/bench_lists.gd:374
 #: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr ""
 
-#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:665
+#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:667
 msgid "Resume hiring"
 msgstr ""
 
-#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:666
+#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:668
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr ""
 
-#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:526 ui/bench_lists.gd:15
+#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:528 ui/bench_lists.gd:15
 #: ui/upgrades_panel.gd:39
 msgid "Base"
 msgstr ""
@@ -5437,7 +5441,7 @@ msgstr ""
 msgid "pin"
 msgstr ""
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:524 ui/bench_lists.gd:392
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:526 ui/bench_lists.gd:392
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr ""
@@ -5446,7 +5450,7 @@ msgstr ""
 msgid "Models"
 msgstr ""
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:448 ui/bench_bots.gd:722
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:450 ui/bench_bots.gd:724
 #: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
@@ -5504,11 +5508,11 @@ msgstr ""
 msgid "You have"
 msgstr ""
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:440 ui/robot_card.gd:92
+#: ui/bench_bots.gd:406 ui/bench_bots.gd:442 ui/robot_card.gd:92
 msgid "Model"
 msgstr ""
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:449 ui/bench_lists.gd:74
+#: ui/bench_bots.gd:406 ui/bench_bots.gd:451 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:273 ui/bench_lists.gd:294
 #: ui/bench_lists.gd:312 ui/bench_lists.gd:386 ui/bench_lists.gd:454
 #: ui/list_detail.gd:992 ui/objective_card.gd:540 ui/objective_card.gd:570
@@ -5524,101 +5528,105 @@ msgstr ""
 msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
 msgstr ""
 
-#: ui/bench_bots.gd:425
+#: ui/bench_bots.gd:416
+msgid "The trash that is left lies deeper. Every robot here needs longer for it now."
+msgstr ""
+
+#: ui/bench_bots.gd:427
 msgid "Build a %s"
 msgstr ""
 
-#: ui/bench_bots.gd:425
+#: ui/bench_bots.gd:427
 msgid "Build your first %s"
 msgstr ""
 
-#: ui/bench_bots.gd:439
+#: ui/bench_bots.gd:441
 msgid "Every %s gets the new look and works faster."
 msgstr ""
 
-#: ui/bench_bots.gd:443 ui/bench_bots.gd:473
+#: ui/bench_bots.gd:445 ui/bench_bots.gd:475
 msgid "Upgrades %d robot on this planet"
 msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/bench_bots.gd:453 ui/bench_bots.gd:749 ui/robot_card.gd:267
+#: ui/bench_bots.gd:455 ui/bench_bots.gd:751 ui/robot_card.gd:267
 #: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr ""
 
-#: ui/bench_bots.gd:457
+#: ui/bench_bots.gd:459
 msgid "Multibot jobs"
 msgstr ""
 
-#: ui/bench_bots.gd:480 ui/world_banner.gd:102
+#: ui/bench_bots.gd:482 ui/world_banner.gd:102
 msgid "Levels from earlier crews"
 msgstr ""
 
-#: ui/bench_bots.gd:499 ui/bench_lists.gd:73 ui/bench_lists.gd:234
+#: ui/bench_bots.gd:501 ui/bench_lists.gd:73 ui/bench_lists.gd:234
 #: ui/bench_lists.gd:273 ui/bench_lists.gd:294 ui/bench_lists.gd:312
 #: ui/bench_lists.gd:388 ui/hotbar.gd:379 ui/list_detail.gd:989
 msgid "Level"
 msgstr ""
 
-#: ui/bench_bots.gd:513
+#: ui/bench_bots.gd:515
 msgid "Build next"
 msgstr ""
 
-#: ui/bench_bots.gd:526 ui/juno_hub.gd:17 ui/objective_card.gd:524
+#: ui/bench_bots.gd:528 ui/juno_hub.gd:17 ui/objective_card.gd:524
 #: ui/objective_card.gd:539 ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr ""
 
-#: ui/bench_bots.gd:527 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:529 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr ""
 
-#: ui/bench_bots.gd:529
+#: ui/bench_bots.gd:531
 msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr ""
 
-#: ui/bench_bots.gd:663
+#: ui/bench_bots.gd:665
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr ""
 
-#: ui/bench_bots.gd:700 ui/bench_lists.gd:90 ui/bench_lists.gd:91
+#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:873
 msgid "On"
 msgstr ""
 
-#: ui/bench_bots.gd:700 ui/bench_lists.gd:90 ui/bench_lists.gd:102
+#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
 #: ui/photo_panel.gd:283 ui/settings_panel.gd:873
 msgid "Off"
 msgstr ""
 
-#: ui/bench_bots.gd:714 ui/bench_lists.gd:73 ui/bench_lists.gd:235
+#: ui/bench_bots.gd:716 ui/bench_lists.gd:73 ui/bench_lists.gd:235
 #: ui/crew_board.gd:63 ui/list_detail.gd:990
 msgid "Now"
 msgstr ""
 
-#: ui/bench_bots.gd:716
+#: ui/bench_bots.gd:718
 msgid "Build speed"
 msgstr ""
 
-#: ui/bench_bots.gd:726
+#: ui/bench_bots.gd:728
 msgid "An extra arm shortens the time to build each robot."
 msgstr ""
 
-#: ui/bench_bots.gd:735
+#: ui/bench_bots.gd:737
 msgid "Time left on %s"
 msgstr ""
 
-#: ui/bench_bots.gd:746
+#: ui/bench_bots.gd:748
 msgid "You’ll need %s to refill the reserve."
 msgstr ""
 
-#: ui/bench_bots.gd:768 ui/globe_view.gd:817
+#: ui/bench_bots.gd:770 ui/globe_view.gd:817
 msgid "This base"
 msgstr ""
 
@@ -20149,7 +20157,7 @@ msgstr ""
 msgid "Clean ground turns green by itself."
 msgstr ""
 
-#: data/story_reasons.json:goal_reasons
+#: data/story_reasons.json:goal_reasons data/planets/anvil/route.json:goals[anvil_g_perfect].why
 msgid "A perfect bale has no gaps, so nothing is lost."
 msgstr ""
 
@@ -22771,6 +22779,10 @@ msgstr ""
 msgid "Pick up 50 pieces of trash"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_scoop].why
+msgid "Every piece you pick up is one less on Anvil."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_bale1].text
 msgid "Press a bale on Anvil"
 msgstr ""
@@ -22779,16 +22791,32 @@ msgstr ""
 msgid "Press a bale"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_bale1].why
+msgid "Pressed trash melts down into more Ingots than loose trash."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_perfect].text
 msgid "Press a perfect bale"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell10].why data/planets/anvil/route.json:goals[anvil_g_sell50].why data/planets/anvil/route.json:goals[anvil_g_sell200].why
+msgid "The scale weighs your bale and melts it into Ingots."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn10k].text
 msgid "Earn 10,000 Ingots"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_earn10k].why data/planets/anvil/route.json:goals[anvil_g_earn50k].why
+msgid "Everything on Anvil is built from Ingots."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_cool].text
 msgid "Fit an Air Conditioner"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_sell50].text
@@ -22819,6 +22847,10 @@ msgstr ""
 msgid "Scrap Cutter to Mk II"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Scrap Cutter."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_built6].text
 msgid "Build 6 robots on Anvil"
 msgstr ""
@@ -22827,8 +22859,16 @@ msgstr ""
 msgid "Build 6 robots"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_built6].why
+msgid "Every base needs hands of its own."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_earn250k].text
 msgid "Earn 250,000 Ingots"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn250k].why data/planets/anvil/route.json:goals[anvil_g_earn1m].why
+msgid "Big machines are built from a great many Ingots."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_upgrades15].text
@@ -22859,6 +22899,10 @@ msgstr ""
 msgid "Clean Anvil to 25%"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct25].why
+msgid "At 25%, Anvil's forge heat can help Verdance grow again."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
 msgid "Robots press 500 bales"
 msgstr ""
@@ -22873,6 +22917,10 @@ msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct35].why
+msgid "The red dust is settling. You can see blue sky over the works."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
@@ -22891,8 +22939,16 @@ msgstr ""
 msgid "Clean Anvil to 50%"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct50].why
+msgid "Half of Anvil. The counting robot is keeping the tally for us."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct65].text
 msgid "Clean Anvil to 65%"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct65].why
+msgid "More than half of Anvil is clean. The gardens are joining up."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
@@ -22903,12 +22959,24 @@ msgstr ""
 msgid "Clean Anvil to 80%"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct80].why
+msgid "The rust is nearly gone. Grass grows between the rails."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct90].text
 msgid "Clean Anvil to 90%"
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct90].why
+msgid "Nearly there. Every clean hex is one more for the count."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct100].text
 msgid "Finish cleaning Anvil"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct100].why
+msgid "When the last hex is clean, the last furnace can go out."
 msgstr ""
 
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
@@ -23259,12 +23327,20 @@ msgstr ""
 msgid "Ochre to 20%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_20].why
+msgid "One fifth of the pit. The crews keep cleaning while you are away."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].short
 msgid "Ochre to 25%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].why
+msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
@@ -23275,12 +23351,20 @@ msgstr ""
 msgid "Ochre to 30%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_30].why
+msgid "The dust is thinner now. You can see the far rim of the pit."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_35].short
 msgid "Ochre to 35%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].why
+msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
@@ -23291,6 +23375,10 @@ msgstr ""
 msgid "Ochre to 40%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_40].why
+msgid "Eight crews at work. Ochre has not been this busy since the mine."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr ""
@@ -23299,8 +23387,16 @@ msgstr ""
 msgid "Ochre to 45%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_45].why
+msgid "The spring has reached the second terrace. Keep the hexes round it clean."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].why
+msgid "The miners left their music too. CDs hide under trash near the bases."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].text
@@ -23311,12 +23407,20 @@ msgstr ""
 msgid "Ochre to 50%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_50].why
+msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_base5].text
 msgid "Rebuild the depot to level 5"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_base5].short
 msgid "Depot to level 5"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_base5].why
+msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
@@ -23327,12 +23431,20 @@ msgstr ""
 msgid "Ochre to 55%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].why
+msgid "More green than dust now. The lizards are out on the warm stones."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_60].short
 msgid "Ochre to 60%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].why
+msgid "The mirrors run clean all day. The rocket's cells are nearly full."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
@@ -23343,12 +23455,20 @@ msgstr ""
 msgid "Ochre to 65%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_65].why
+msgid "The ramps are clear, top to bottom. You can walk the whole pit."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].short
 msgid "Ochre to 70%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].why
+msgid "The wind carries seed now, not dust. Follow the marker."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
@@ -23359,12 +23479,20 @@ msgstr ""
 msgid "Ochre to 75%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_75].why
+msgid "Three quarters. The last of it lies deeper than these tools reach."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_80].text
 msgid "Clean 80% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_80].short
 msgid "Ochre to 80%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].why
+msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
@@ -23375,12 +23503,20 @@ msgstr ""
 msgid "Ochre to 85%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_85].why
+msgid "The pump lifts the spring to the dry benches. Clean where it runs."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_90].text
 msgid "Clean 90% of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_90].short
 msgid "Ochre to 90%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].why
+msgid "Nine tenths. Only the baked ground round the smelter is left."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
@@ -23391,12 +23527,20 @@ msgstr ""
 msgid "Ochre to 95%"
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_95].why
+msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_100].short
 msgid "Ochre to 100%"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].why
+msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr ""
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title

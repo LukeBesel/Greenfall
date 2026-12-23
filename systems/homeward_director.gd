@@ -42,6 +42,8 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+## WREN explains the slower crews of a later planet once they are down to this share of their speed.
+const LATE_TOLD: float = 0.85
 var _opening_letter := false
 var _welcoming := ""
 var _arrival_notice := ""
@@ -333,8 +335,18 @@ func record_survey(share: float) -> void:
 		else:
 			_queue.append("exit")
 	_owed_exits(k)
+	_late_word(k, now)
 	_on_restored(got)
 	_pump()
+
+
+## Past the first 15% the crews of planets 2 to 5 slow down (SphereCrew.late_pace). WREN says why,
+## once per planet and after the way onward, so nobody takes it for a fault.
+func _late_word(k: int, clean: float) -> void:
+	if k <= 0 or clean > 0.9 or "late" in _queue or Homeward.beat_done("%s_late" % _pid(k)):
+		return
+	if SphereCrew.late_pace_at(_pid(k), clean) < LATE_TOLD and SignalTower.tier() > 0:
+		_queue.append("late")
 
 
 ## [O063] A later planet's way onward can open while Lumi is elsewhere: its crews' away work
@@ -527,6 +539,10 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b == "late":
+		Homeward.mark_beat("%s_late" % _pid())
+		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
+		StoryArc.speak(world, why)
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet

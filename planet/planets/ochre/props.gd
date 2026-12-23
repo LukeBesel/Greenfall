@@ -177,6 +177,8 @@ static func junk_meshes() -> Dictionary:
 static func _tailings(seed_v: int) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
+	var chips := RandomNumberGenerator.new()  # its own dice: the clump keeps its size and lie
+	chips.seed = seed_v + 1
 	var st := _new_st()
 	# Keep the whole clump under the field's 320-triangle lite budget.
 	# Strip the sphere UV seam before deforming it. Random offsets on the
@@ -205,9 +207,10 @@ static func _tailings(seed_v: int) -> ArrayMesh:
 		var angle := k * TAU / 6.0 + rng.randf_range(-0.2, 0.2)
 		var center := Vector3(cos(angle), 0, sin(angle)) * rng.randf_range(0.18, 0.29) if k > 0 else Vector3.ZERO
 		var col := cols[(k + seed_v) % cols.size()]
-		st.set_smooth_group(k)
+		st.set_smooth_group(-1)
+		var faces: PackedVector3Array = _split_faces(chips, 8)
 		for i: int in idx:
-			var d := v[i]
+			var d := _split(v[i], faces)
 			var fracture := sin(d.x * 4.1 + k) * cos(d.z * 3.3 + seed_v)
 			var q := d * (1.0 + fracture * 0.19)
 			q.y = clampf(q.y * 0.81 + 0.34, -0.17, 0.93 + 0.14 * d.x)
@@ -363,10 +366,11 @@ static func boulder(seed_v: int) -> ArrayMesh:
 	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 	var sq := Vector3(rng.randf_range(0.8, 1.3), rng.randf_range(0.45, 0.8), rng.randf_range(0.7, 1.1))
+	var cuts: PackedVector3Array = _split_faces(rng, 9)
 	for i: int in idx:
 		var d: Vector3 = v[i].normalized()
 		var h: float = 1.0 + nz.get_noise_3d(d.x, d.y, d.z) * 0.35
-		var p: Vector3 = d * h * sq
+		var p: Vector3 = _split(d * h, cuts) * sq
 		p.y = maxf(p.y, -0.15)
 		var c := Color(1, 1, 1).darkened(clampf(-d.y, 0.0, 1.0) * 0.35)
 		st.set_color(c)
@@ -374,6 +378,120 @@ static func boulder(seed_v: int) -> ArrayMesh:
 	var m: ArrayMesh = _commit(st, _cached_mat("boulder", func() -> Material:
 		var bm: StandardMaterial3D = _mat_vc("quarry_wall", 0.92, 0.0, 0.35)
 		return bm))
+	_cache[key] = m
+	return m
+
+
+## Rock breaks along flat faces: `n` of them round a unit stone, each as its normal times how far
+## out it lies.
+static func _split_faces(rng: RandomNumberGenerator, n: int) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for i: int in n:
+		var a: float = TAU * (i + rng.randf_range(-0.35, 0.35)) / n * 2.0
+		var y: float = rng.randf_range(-0.15, 0.95)
+		out.append(Vector3(cos(a) * sqrt(1.0 - y * y), y, sin(a) * sqrt(1.0 - y * y)) * rng.randf_range(0.6, 0.86))
+	return out
+
+
+## `p` brought back to every split face it sticks out of.
+static func _split(p: Vector3, faces: PackedVector3Array) -> Vector3:
+	for f: Vector3 in faces:
+		var n: Vector3 = f.normalized()
+		p -= n * maxf(p.dot(n) - f.length(), 0.0)
+	return p
+
+
+## A heap of broken rock about 0.9 m across at scale 1 (OchreSites scales it 4 to 9 times): slabs and
+## blocks of different sizes, the big ones low, half sunk in their own gravel.
+static func rubble() -> ArrayMesh:
+	if _cache.has("rubble"):
+		return _cache["rubble"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 47
+	var st := _new_st()
+	st.set_smooth_group(-1)
+	var sph := SphereMesh.new()
+	sph.radial_segments = 8
+	sph.rings = 4
+	var arr: Array = sph.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var cols: Array[Color] = [Color(0.8, 0.56, 0.38), Color(0.66, 0.43, 0.31), Color(0.86, 0.68, 0.5), Color(0.58, 0.42, 0.35)]
+	for k: int in 11:
+		var big: float = lerpf(0.26, 0.08, sqrt(k / 10.0))
+		var turn := Basis.from_euler(Vector3(rng.randf_range(-0.35, 0.35), rng.randf() * TAU, rng.randf_range(-0.35, 0.35)))
+		var size := Vector3(rng.randf_range(0.9, 1.4), rng.randf_range(0.55, 0.95), rng.randf_range(0.7, 1.0)) * big
+		# Never wider than the clump of tailings it stands in for (0.46 m).
+		var at := Vector3.ZERO if k == 0 else Vector3(cos(k * 2.4), 0, sin(k * 2.4)) * rng.randf_range(0.14, 0.46 - size.x)
+		var faces: PackedVector3Array = _split_faces(rng, 8)
+		for i: int in range(0, idx.size(), 3):
+			var tri: Array[Vector3] = []
+			for q: int in 3:
+				tri.append(turn * (_split(v[idx[i + q]].normalized(), faces) * size) + at + Vector3(0, size.y * 0.35, 0))
+			if (tri[1] - tri[0]).cross(tri[2] - tri[0]).length() < 0.000001 or maxf(tri[0].y, maxf(tri[1].y, tri[2].y)) < 0.0:
+				continue  # a pole's empty triangle, or all under the sand
+			for p: Vector3 in tri:
+				st.set_color(cols[k % 4].darkened(0.38 * (1.0 - smoothstep(0.0, size.y * 0.9, p.y))))
+				st.add_vertex(p)
+	var m: ArrayMesh = _commit(st, boulder(1).surface_get_material(0))
+	_cache["rubble"] = m
+	return m
+
+
+## A block of cut stone, 1 x 1 x 1 standing on the ground: worn edges, each corner its own chip.
+static func cut_stone(kind: int) -> ArrayMesh:
+	var key: String = "cut_stone_%d" % kind
+	if _cache.has(key):
+		return _cache[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 900 + kind
+	var st := _new_st()
+	st.set_smooth_group(-1)
+	# Each corner has a point on each of its three faces; the edges and corners between are the wear.
+	var pt := func(c: Vector3i, axis: int, wear: PackedFloat32Array) -> Vector3:
+		var w: float = wear[c.x + c.y * 2 + c.z * 4]
+		var q := Vector3(c) - Vector3(0.5, 0.0, 0.5)
+		for a: int in 3:
+			if a != axis:
+				q[a] += w * (1.0 if c[a] == 0 else -1.0)
+		return q
+	var wear := PackedFloat32Array()
+	for i: int in 8:
+		wear.append(rng.randf_range(0.03, 0.055) if rng.randf() < 0.7 else rng.randf_range(0.08, 0.13))
+	var face := func(ps: Array, shade: float) -> void:
+		var mid := Vector3(0, 0.5, 0)
+		for i: int in range(1, ps.size() - 1):
+			var tri: Array = [ps[0], ps[i], ps[i + 1]]
+			var n: Vector3 = (tri[1] - tri[0]).cross(tri[2] - tri[0])
+			if n.dot((tri[0] + tri[1] + tri[2]) / 3.0 - mid) > 0.0:  # clockwise is the front in Godot
+				tri = [ps[0], ps[i + 1], ps[i]]
+			for p: Vector3 in tri:
+				st.set_color(Color.WHITE.darkened(shade + 0.18 * (1.0 - p.y)))
+				st.add_vertex(p)
+	for axis: int in 3:
+		var u: int = (axis + 1) % 3
+		var w2: int = (axis + 2) % 3
+		for side: int in 2:
+			var ring: Array = []
+			for uv: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+				var c := Vector3i.ZERO
+				c[axis] = side
+				c[u] = uv.x
+				c[w2] = uv.y
+				ring.append(pt.call(c, axis, wear))
+			face.call(ring, 0.0)
+			# The edge along `axis` between faces u and w2, at this side of u.
+			for other: int in 2:
+				var lo := Vector3i.ZERO
+				lo[u] = side
+				lo[w2] = other
+				var hi: Vector3i = lo
+				hi[axis] = 1
+				face.call([pt.call(lo, u, wear), pt.call(hi, u, wear), pt.call(hi, w2, wear), pt.call(lo, w2, wear)], 0.0)
+	for i: int in 8:
+		var c := Vector3i(i & 1, (i >> 1) & 1, (i >> 2) & 1)
+		face.call([pt.call(c, 0, wear), pt.call(c, 1, wear), pt.call(c, 2, wear)], 0.0)
+	var m: ArrayMesh = _commit(st, boulder(1).surface_get_material(0))
 	_cache[key] = m
 	return m
 
