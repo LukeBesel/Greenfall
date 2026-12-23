@@ -635,7 +635,9 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
-	var left_as: Dictionary = globe_snapshot({}, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	# With the money in it: a fuller wallet is paid less, on the map as here.
+	var loaded: Dictionary = {"flags": GameState.flags, "currencies": {"cubes": GameState.get_currency("cubes").serialize()}}
+	var left_as: Dictionary = globe_snapshot(loaded, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
 	var est: Dictionary = estimate(left_as, w) if not left_as.is_empty() else {}
 	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s") or w.has("landing_claim")
 	w.erase("landing_claim")
