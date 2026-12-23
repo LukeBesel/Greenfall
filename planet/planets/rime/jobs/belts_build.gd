@@ -22,7 +22,7 @@ const LEAVES: Array = [
 const HOPPERS: Dictionary = {"clear": Vector2(6.1, -4.3), "blue": Vector2(6.1, 0.0), "grey": Vector2(6.1, 4.3)}
 const GATE_X: float = -0.1
 const PAINT: Dictionary = {"clear": "#9fc3cf", "blue": "#1d4f93", "grey": "#54524e"}
-const MARK: Dictionary = {"clear": "#16324a", "blue": "#dfe6e6", "grey": "#dcd6c4"}
+const MARK: Dictionary = {"clear": "#16324a", "blue": "#ffffff", "grey": "#fbf3dc"}
 const FLUID: Dictionary = {"clear": Color(0.55, 0.9, 1.0), "blue": Color(0.12, 0.42, 0.95), "grey": Color(0.42, 0.4, 0.36)}
 const TANK := Vector2(9.8, 0.0)
 const SLOPE: float = 0.3  # the chute's, in radians
@@ -32,8 +32,8 @@ const GATE_HANDLES: Array[Vector2] = [Vector2(-0.35, -1.85), Vector2(-0.35, 1.85
 const FEED_HANDLE := Vector2(-1.25, 0.0)
 const FLOOR: Array[Vector2] = [Vector2(-3.8, 0), Vector2(-2.15, -2.35), Vector2(1.95, -2.35), Vector2(3.4, -0.7),
 	Vector2(3.4, 0.7), Vector2(1.95, 2.35), Vector2(-2.15, 2.35)]
-const ROLLER: String = "paint:#a7b2b8"  # rubbed bright by the ice
-const PLATE: String = "paint:#73818a"
+const ROLLER: String = "paint:#8f9ca3"  # rubbed bright by the ice
+const PLATE: String = "paint:#4f5d67"
 const STEPS_X: float = 0.95
 const STEPS_W: float = 1.25
 const RISE: float = 0.2  # Lumi meets two steps at once and gets up 0.45 m: no higher
@@ -156,14 +156,14 @@ static func _track(b: KitMesh.Builder, pts: Array, ground: Callable) -> void:
 		for sd: float in [-1.0, 1.0]:
 			# A channel beam each side with a foot rail under it, bolted at the roller ends.
 			b.box("paint:#5f6f78", Vector3(to - from, 0.15, 0.05), t * KitMesh.xf(Vector3(0, DECK - 0.09, sd * (HALF + 0.03))), 0.012)
-			b.box(ROLLER, Vector3(to - from, 0.03, 0.1), t * KitMesh.xf(Vector3(0, DECK - 0.005, sd * (HALF + 0.05))), 0.008)
+			b.box("paint:#4b5a64", Vector3(to - from, 0.03, 0.1), t * KitMesh.xf(Vector3(0, DECK - 0.005, sd * (HALF + 0.05))), 0.008)
 			b.box("dark_steel", Vector3(to - from, 0.1, 0.05), t * KitMesh.xf(Vector3(0, LOW - 0.05, sd * (HALF + 0.03))), 0.01)
 		b.box("rubber", Vector3(ln, 0.03, HALF * 1.8), _along(_at(p + d * ln * 0.5, LOW - 0.02), d), 0.0)
 		var rollers: int = maxi(1, int((to - from) / 0.2))
 		for k: int in rollers:
 			var at: Vector2 = p + d * (from + (k + 0.5) * (to - from) / rollers)
 			var across: Vector2 = d.orthogonal() * HALF
-			b.rod(ROLLER, _at(at - across, DECK - 0.055), _at(at + across, DECK - 0.055), 0.055, 8)
+			_roller(b, _at(at - across, DECK - 0.055), _at(at + across, DECK - 0.055))
 			if k % 2 == 0:
 				for sd: float in [-1.0, 1.0]:
 					b.add("dark_steel", KitMesh.bolt(0.03, 0.025), _along(_at(at + across * sd * 1.13, DECK - 0.07), d) * Transform3D(Basis(Vector3.RIGHT, sd * PI * 0.5), Vector3.ZERO))
@@ -180,6 +180,13 @@ static func _track(b: KitMesh.Builder, pts: Array, ground: Callable) -> void:
 		b.add(PLATE, KitMesh.bevel_cylinder(0.5, 0.06, 0.012, 20), KitMesh.xf(_at(pts[i], DECK - 0.065)))
 		b.add("rubber", KitMesh.bevel_cylinder(0.5, 0.03, 0.01, 16), KitMesh.xf(_at(pts[i], LOW - 0.035)))
 		_post(b, pts[i], DECK - 0.06, ground, 0.07)
+
+
+## One roller: no worn edges, or the paint shader rusts it from end to end.
+static func _roller(b: KitMesh.Builder, from: Vector3, to: Vector3) -> void:
+	var ln: float = from.distance_to(to)
+	const R: float = 0.055
+	b.add(ROLLER, KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(R, 0, 0), Vector3(R, ln, 0), Vector3(0, ln, 0)]), 8), KitMesh.look_y(from, to - from))
 
 
 static func _post(b: KitMesh.Builder, p: Vector2, top: float, ground: Callable, r: float) -> void:
@@ -246,7 +253,7 @@ static func _chute(b: KitMesh.Builder, ground: Callable) -> void:
 			b.add("steel", KitMesh.bolt(0.032, 0.03), t * Transform3D(Basis(Vector3.RIGHT, sd * PI * 0.5), Vector3(-LONG * 0.45 + k * LONG * 0.18, 0.03, sd * (HALF + 0.075))))
 	for k: int in 17:
 		var c: Vector3 = t * Vector3(-LONG * 0.5 + (k + 0.5) * LONG / 17.0, -0.055, 0)
-		b.rod(ROLLER, c - Vector3(0, 0, HALF), c + Vector3(0, 0, HALF), 0.055, 8)
+		_roller(b, c - Vector3(0, 0, HALF), c + Vector3(0, 0, HALF))
 	for x: float in [-8.6, -10.0, -11.6]:
 		for sd: float in [-1.0, 1.0]:
 			var low: float = float(ground.call(x, sd * 0.6))
@@ -278,9 +285,9 @@ static func _arrow_stand(b: KitMesh.Builder, p: Vector2, ground: Callable) -> vo
 	var x: float = p.x - 0.42
 	for sd: float in [-1.0, 1.0]:
 		var foot := Vector2(x, p.y + sd * 0.68)
-		_post(b, foot, 1.72, ground, 0.05)
-		b.rod("steel", _at(foot, 1.42), Vector3(x, 1.72, p.y + sd * 0.3), 0.03, 6)
-	b.box("steel", Vector3(0.1, 0.1, 1.5), KitMesh.xf(Vector3(x, 1.72, p.y)), 0.015)
+		_post(b, foot, 1.6, ground, 0.05)
+		b.rod("steel", _at(foot, 1.3), Vector3(x, 1.6, p.y + sd * 0.3), 0.03, 6)
+	b.box("steel", Vector3(0.1, 0.1, 1.5), KitMesh.xf(Vector3(x, 1.6, p.y)), 0.015)
 	b.add(PLATE, KitMesh.bevel_cylinder(0.62, 0.06, 0.012, 24), KitMesh.xf(_at(p, DECK - 0.065)))
 	b.add("rubber", KitMesh.bevel_cylinder(0.55, 0.03, 0.01, 16), KitMesh.xf(_at(p, LOW - 0.035)))
 	for k: int in 10:
@@ -294,7 +301,7 @@ static func _arrow_stand(b: KitMesh.Builder, p: Vector2, ground: Callable) -> vo
 
 ## The arrow boards lean back toward the feed: y out of the board, x along the line.
 static func board_xf(p: Vector2) -> Transform3D:
-	return Transform3D(Basis(Vector3.BACK, 0.75), Vector3(p.x - 0.42, 2.12, p.y))
+	return Transform3D(Basis(Vector3.BACK, 0.75).scaled(Vector3.ONE * 0.84), Vector3(p.x - 0.42, 1.95, p.y))
 
 
 static func _quadrant(b: KitMesh.Builder, p: Vector2) -> void:
@@ -346,7 +353,7 @@ static func _hopper(b: KitMesh.Builder, kind: String, ground: Callable) -> void:
 		b.add("steel", KitMesh.bolt(0.04, 0.03), t * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(q.x * 0.66, q.y * 0.66, 0.045)))
 	for sd: float in [-1.0, 1.0]:
 		var foot: Vector3 = t * Vector3(sd * 0.55, 0, -0.08)
-		_post(b, Vector2(foot.x, foot.z), 2.7, ground, 0.055)
+		_post(b, Vector2(foot.x, foot.z), 3.25, ground, 0.055)
 	# A shaded lamp over it, and the frame of its sight glass.
 	b.rod("steel", t * Vector3(0, 0.8, -0.03), t * Vector3(0, 0.98, 0.32), 0.03, 6)
 	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.05, 0.1, 0), Vector3(0.17, 0, 1), Vector3(0.15, 0, 0), Vector3(0.0, 0.03, 0)]), 12), t * KitMesh.xf(Vector3(0, 0.93, 0.34)))
@@ -359,8 +366,8 @@ static func _hopper(b: KitMesh.Builder, kind: String, ground: Callable) -> void:
 
 static func sign_xf(kind: String) -> Transform3D:
 	var p: Vector2 = HOPPERS[kind]
-	var o := Vector3(p.x + 1.12, 1.95, p.y)
-	var face: Vector3 = (Vector3(-3.0, 1.95, 0) - o).normalized()
+	var o := Vector3(p.x + 1.12, 2.5, p.y)
+	var face: Vector3 = (Vector3(-3.0, 2.5, 0) - o).normalized()
 	return Transform3D(Basis(Vector3.UP.cross(face).normalized(), Vector3.UP, face), o)
 
 
@@ -543,7 +550,7 @@ static func solids(root: Node3D, ground: Callable) -> void:
 	for kind: String in HOPPERS:
 		TideProps.solid_box(root, Vector3.ZERO, Basis(), _at(HOPPERS[kind], 0.05), Vector3(2.1, 1.7, 2.1))
 		var t: Transform3D = sign_xf(kind)
-		TideProps.solid_box(root, t.origin, t.basis, Vector3(0, -0.6, 0), Vector3(1.7, 3.0, 0.2))
+		TideProps.solid_box(root, t.origin, t.basis, Vector3(0, -0.9, 0), Vector3(1.7, 3.6, 0.2))
 	TideProps.solid_cyl(root, Vector3.ZERO, Basis(), _at(TANK, -0.8), _at(TANK, 3.8), 1.15)
 	TideProps.solid_box(root, Vector3.ZERO, Basis(), Vector3(-9.8, 1.0, 0), Vector3(4.4, 3.8, 1.3))
 	TideProps.solid_box(root, Vector3.ZERO, Basis(), Vector3(-8.35, 0.2, 1.05), Vector3(1.1, 1.8, 0.9))

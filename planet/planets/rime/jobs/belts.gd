@@ -20,7 +20,7 @@ const GAP: float = 0.95  # between two blocks on one line
 const STOP_X: float = Build.GATE_X - 0.5  # where the first block stands at a shut gate
 const STAND_M: float = 0.95  # a block waits this far from Lumi's middle when he is on the rollers
 const REACH: float = 1.75
-const TURN_S: float = 0.5
+const ROD_LOOSE := Vector2(-2.5, -0.6)
 enum {QUEUED, MAIN, LINE, LEAF, OVER, SINK, STUCK, DOWN, RETURN, LIFT}
 
 
@@ -59,6 +59,10 @@ var _main_len: float
 var _line_len: float
 var _bend: float  # metres from the first point to a line's bend
 var _low: Callable
+var _ways: Array = [  # which way a point's arrow turns for 0 and for 1
+	[_way_of(Build.LINES[0]), _way_of(Build.LINES[1])],
+	[_way_of(Build.LEAVES[0][0]), _way_of(Build.LEAVES[0][1])],
+	[_way_of(Build.LEAVES[1][0]), _way_of(Build.LEAVES[1][1])]]
 
 
 func plan() -> Array:
@@ -144,7 +148,7 @@ func _dress() -> void:
 	_snow()
 
 
-## Snow on what lies still, and blown against the legs.
+## Snow on what lies still.
 func _snow() -> void:
 	var s: RimeHubSite = base()
 	if s == null:
@@ -158,8 +162,6 @@ func _snow() -> void:
 		caps.append([Vector3(Build.GATE_X, 2.06, side * 3.3), Vector3(0.12, 0.07, 0.25)])
 	for k: int in caps.size():
 		TideProps.add_mesh(b, "snow", s._lumpy(k % 5, 0.3, 1.5), Transform3D((caps[k][2] as Basis if (caps[k] as Array).size() > 2 else Basis()) * Basis.from_scale(caps[k][1]), caps[k][0]))
-	for d: Array in [[-10.8, -0.9, 1.5], [-8.9, 0.8, 0.8], [6.2, -5.6, 1.2], [6.9, 5.5, 1.1], [10.6, 0.8, 1.2], [3.6, -5.0, 0.8], [3.5, 5.0, 0.7], [-3.6, -2.5, 0.8], [-3.9, 2.3, 0.7], [5.0, -2.4, 0.7]]:
-		TideProps.add_mesh(b, "snow", s._lumpy(int(absf(d[0])) % 5, 0.3, 1.5), Transform3D(Basis(Vector3.UP, d[0]) * Basis.from_scale(Vector3(d[2] * 1.5, 0.17, d[2])), Vector3(d[0], float(_low.call(d[0], d[1])) - 0.06, d[1])))
 	var mi: MeshInstance3D = KitMesh.instance(b)
 	mi.name = "Snow"
 	_root.add_child(mi)
@@ -597,14 +599,10 @@ func _in(kind: String) -> float:
 ## Arrows, bars, handles, gates, plates and glasses move toward what is so now.
 func _pose(delta: float) -> void:
 	var quick: float = minf(1.0, delta * 9.0)
-	var ends: Array = [
-		[_way_of(Build.LINES[0]), _way_of(Build.LINES[1])],
-		[_way_of(Build.LEAVES[0][0]), _way_of(Build.LEAVES[0][1])],
-		[_way_of(Build.LEAVES[1][0]), _way_of(Build.LEAVES[1][1])]]
 	for k: int in 3:
 		var on: int = int(_turn[k])
-		(_arrows[k] as Node3D).rotation.y = lerp_angle((_arrows[k] as Node3D).rotation.y, float(ends[k][on]), quick)
-		(_blades[k] as Node3D).rotation.y = lerp_angle((_blades[k] as Node3D).rotation.y, float(ends[k][1 - on]), quick)
+		(_arrows[k] as Node3D).rotation.y = lerp_angle((_arrows[k] as Node3D).rotation.y, float(_ways[k][on]), quick)
+		(_blades[k] as Node3D).rotation.y = lerp_angle((_blades[k] as Node3D).rotation.y, float(_ways[k][1 - on]), quick)
 		var h: Node3D = _handles[k]
 		h.rotation.x = lerpf(h.rotation.x, 0.42 if on == 1 else -0.42, quick)
 	var gated: bool = Rules.gated(_round()) and not all_done()
@@ -652,14 +650,16 @@ func _pose_plates() -> void:
 		(_plates[id] as Node3D).position.y = y
 
 
-## Loose, the rod lies a little to the side; joined, it goes to and fro as the points turn.
+## Loose, the rod lies along the middle of the deck; joined, it goes to and fro as the points turn.
 func _pose_rod() -> void:
 	var a: Vector2 = Build.HANDLES[0] + Vector2(0.32, 0.22)
 	var c: Vector2 = Build.HANDLES[2] + Vector2(-0.36, 0.0)
 	var d: Vector2 = (c - a).normalized()
 	var to: float = (0.09 if int(_turn[0]) == 1 else -0.09) * _rod_in
-	var off: Vector2 = Vector2(0.35, -0.75) * (1.0 - _rod_in)
-	_rod.position = _rod.position.lerp(Build._at(a + d * to + off, Build.DECK), 0.2 if _rod_in >= 1.0 else 1.0)
+	var there: float = smoothstep(0.0, 1.0, _rod_in)
+	var at: Vector3 = Build._at(ROD_LOOSE.lerp(a + d * to, there), Build.DECK + 0.25 * sin(there * PI))
+	_rod.position = _rod.position.lerp(at, 0.2 if _rod_in >= 1.0 else 1.0)
+	_rod.rotation.y = -d.angle() * there
 
 
 # --- The card ---------------------------------------------------------------------------------------------------
@@ -737,7 +737,7 @@ func stage_shots() -> Array:
 		{"name": "night", "set": on_deck, "eye": g.call(-8.8, 5.6, 2.6), "look": g.call(1.5, 0.9, -0.3), "night": true},
 		{"name": "pair", "set": _shot_at.bind(3), "eye": g.call(-3.6, 3.0, 5.0), "look": g.call(-7.6, 1.2, 0)},
 		{"name": "round3", "set": _shot_at.bind(5), "eye": g.call(-9.6, 4.6, 0.6), "look": g.call(-1.9, 1.9, 0.5)},
-		{"name": "end", "set": _shot_at.bind(9), "eye": g.call(0.2, 3.4, 3.4), "look": g.call(8.0, 1.9, -0.6), "wait": 6.0},
+		{"name": "end", "set": _shot_at.bind(9), "eye": g.call(0.2, 3.4, 3.4), "look": g.call(8.0, 2.2, -0.6), "wait": 2.5},
 		{"name": "end_far", "eye": g.call(-7.0, 5.2, 12.5), "look": g.call(2.4, 1.2, 0.0)},
 	]
 
@@ -757,23 +757,23 @@ func _shot_at(n: int) -> void:
 	_root.free()
 	await lay_out()
 	_stand_lumi(Vector3(-1.9, Build.DECK, 0.55), 1.2)
-	await get_tree().create_timer(1.5).timeout
 
 
+## The next block put straight where the picture wants it: a rendered second takes a minute on a server.
 func _shot_wrong() -> void:
-	while not _still():
-		await get_tree().process_frame
-	_turn[1] = 0 if (_feed[0][1][0] as Block).kind == "blue" else 1
-	_turn[0] = 0
-	_pull_lever()
-	while not _on.any(func(b: Block) -> bool: return b.mode == DOWN and b.at > 0.45):
-		await get_tree().process_frame
+	var b: Block = _shot_block(DOWN, 0.3)
+	b.way = 1 if b.kind == "clear" else 0
+	b.from = _leaf_end(0, b.way) + Vector3(0, 0.02, 0)
 
 
 func _shot_roll() -> void:
 	_stand_lumi(Vector3(-1.9, Build.DECK, 0.55), 1.2)
-	for k: int in 12:
-		if _on.is_empty():
-			use_focus()
-			await get_tree().create_timer(0.5).timeout
-	await get_tree().create_timer(1.7).timeout
+	_shot_block(LINE, 4.6)
+
+
+func _shot_block(mode: int, at: float) -> Block:
+	var b: Block = _feed.pop_front()[1][0]
+	_on.append(b)
+	b.mode = mode
+	b.at = at
+	return b
