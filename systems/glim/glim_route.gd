@@ -7,6 +7,11 @@ const COUNT := 3
 const TURNS := [0.0, 0.5, -0.5, 0.97, -0.97, 1.4, -1.4]
 const FIRST_TURNS := TURNS + [1.95, -1.95]
 
+## Arrows in the trail. A long one goes on round the next corner (_go_on).
+var count: int = COUNT:
+	set(n):
+		count = n
+		(_nearby.shape as SphereShape3D).radius = STEP_M * n + 2.5
 var field: SphereField
 var terrain: SphereTerrain
 var space: PhysicsDirectSpaceState3D
@@ -243,14 +248,14 @@ func _around_site(at: Vector3, dest: Vector3) -> Vector3:
 		if absf(side) >= radius:
 			# Hold the clear lane past the rim even if an adjacent hex would
 			# send the next gesture back toward the machine.
-			if absf(side) < radius + COUNT * STEP_M:
+			if absf(side) < radius + count * STEP_M:
 				return dest
 			continue
 		var angle := asin(minf(radius / center.length(), 1.0))
 		if center.length() < radius:
 			angle += 0.25  # step out if Lumi already walked up to the rim
 		var tangent := center.normalized().rotated(up, -angle if side > 0.0 else angle)
-		return at + tangent * (COUNT + 1) * STEP_M
+		return at + tangent * (count + 1) * STEP_M
 	return Vector3.ZERO
 
 
@@ -319,14 +324,30 @@ func guide(at: Vector3, dest: Vector3, offset := Vector3.ZERO, bend := Vector3.Z
 	var bales := bales_near(at)
 	var probe: Callable = _step_around_bales if bales else _step
 	if bend != Vector3.ZERO:
-		return steps(at, bend, probe, true, bales)
+		return steps(at, bend, probe, true, bales, count)
 	# With loose cargo in reach, check the first step from Lumi's feet.
 	# Else the side trail keeps the marks visible past his shoulder.
 	if not bales and offset != Vector3.ZERO:
-		var side := steps(at + offset, _turn(at + offset, dest), probe)
+		var side := steps(at + offset, _turn(at + offset, dest), probe, false, false, count)
 		if not side.is_empty():
-			return side
-	return steps(at, _turn(at, dest), probe, false, bales)
+			return _go_on(side, dest, probe)
+	return _go_on(steps(at, _turn(at, dest), probe, false, bales, count), dest, probe)
+
+
+## The street search answers one corner at a time. A long trail asks again from its last arrow, and
+## stops where the way would double back.
+func _go_on(marks: Array[Transform3D], dest: Vector3, probe: Callable) -> Array[Transform3D]:
+	if count <= COUNT:
+		return marks
+	for corner: int in 3:
+		if marks.is_empty() or marks.size() >= count:
+			break
+		var end: Transform3D = marks.back()
+		var more := steps(end.origin, _turn(end.origin, dest), probe, false, false, count - marks.size())
+		if more.is_empty() or (more[0].origin - end.origin).dot(-end.basis.z) < -0.1:
+			break
+		marks.append_array(more)
+	return marks
 
 
 func _step_around_bales(start: Vector3, stride: Vector3) -> Variant:
@@ -349,18 +370,18 @@ func bale_lane_reopened() -> bool:
 
 ## Each arrow lies in the local tangent plane. Stop at a dead end instead
 ## of leading a player through a wall or across an unrepaired span.
-static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = false, beside_bales := false) -> Array[Transform3D]:
+static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = false, beside_bales := false, most: int = COUNT) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
 	var last := Vector3.ZERO
-	for i: int in COUNT:
+	for i: int in most:
 		var up := at.normalized()
 		var ahead := (goal - at).slide(up)
 		if ahead.length() < (1.05 if gate else STEP_M):
 			break
 		var stride := STEP_M
-		if gate and ahead.length() < (COUNT - i) * STEP_M * 1.3:
+		if gate and ahead.length() < (most - i) * STEP_M * 1.3:
 			# Draw the final arrow on the bend, even on a short approach.
-			stride = ahead.length() / clampi(roundi(ahead.length() / STEP_M), 1, COUNT - i)
+			stride = ahead.length() / clampi(roundi(ahead.length() / STEP_M), 1, most - i)
 		var start := at
 		# A post or bale against the scoop can require one step back and sideways.
 		for angle: float in (FIRST_TURNS if (gate or beside_bales) and i == 0 else TURNS):
