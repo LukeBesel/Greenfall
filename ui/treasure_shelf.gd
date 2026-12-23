@@ -116,6 +116,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 			var dv: Variant = w.get("doc_view") if w else null
 			if dv:
 				panel.call("close_panel")
+				GameState.flags["treasures_set_%s" % pid] = true  # read: it does not open by itself any more (story/treasures.gd)
 				(dv as DocumentView).show_doc(Treasures.set_doc(pid)))
 		rv.add_child(rb)
 
