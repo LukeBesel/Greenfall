@@ -68,6 +68,8 @@ const TEXT_SCALES: Array[float] = [1.0, 1.1, 1.2, 1.3]
 ## Text size x interface scale never goes past this (the layout audit's largest interface scale).
 const TEXT_TOTAL_MAX: float = 1.5
 var subtitles_enabled: bool = true
+## Lumi and Juno's small talk now and then (story/banter.gd).
+var companion_chats: bool = true
 var subtitle_size: int = SubtitleSize.MEDIUM
 ## [a11y] SubtitleBacking. Soft by default: a dark band that keeps 4.5:1 on a white sky.
 var subtitle_backing: int = SubtitleBacking.SOFT
@@ -164,7 +166,7 @@ const TAB_FIELDS := {
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
 	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "fov", "mouse_smoothing", "hold_to_scoop"],
-	"Gameplay": ["language", "hud_mode", "show_control_hints"],
+	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats"],
 	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "shake_intensity"],
 }
 var _initial: Dictionary = {}
@@ -403,6 +405,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "mix", MIX_VERSION)
 	cfg.set_value("ui", "best_value_tags", best_value_tags)
 	cfg.set_value("ui", "show_control_hints", show_control_hints)
+	cfg.set_value("ui", "companion_chats", companion_chats)
 	cfg.set_value("ui", "hud_mode", hud_mode)  # [hud]
 	cfg.set_value("display", "quality", quality)
 	cfg.set_value("display", "fullscreen", fullscreen)
@@ -478,6 +481,7 @@ func load_settings() -> void:
 		ambience_volume = minf(ambience_volume, SoundCfg.volume_default("ambience", ambience_volume))
 	best_value_tags = _flag(cfg, "ui", "best_value_tags", best_value_tags)
 	show_control_hints = _flag(cfg, "ui", "show_control_hints", true)
+	companion_chats = _flag(cfg, "ui", "companion_chats", true)
 	hud_mode = clampi(int(_num(cfg, "ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
 	quality = clampi(int(_num(cfg, "display", "quality", quality)), 0, Quality.size() - 1)
 	fullscreen = _flag(cfg, "display", "fullscreen", fullscreen)

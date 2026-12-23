@@ -328,6 +328,10 @@ func build(p_world: Node3D) -> void:
 	w.add_child(dev)
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
+	if DevHooks.has("tri-split"):  # dev: triangles a group, picture and shadows apart (tools/tri_split.gd)
+		var ts := TriSplit.new()
+		ts.so = self
+		w.add_child(ts)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
@@ -776,6 +780,7 @@ func _build_yard_systems() -> void:
 	BuildBudget.sub(0.4)
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
+	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]

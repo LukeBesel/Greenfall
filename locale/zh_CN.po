@@ -221,75 +221,75 @@ msgstr "触摸板"
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:857
+#: autoload/Settings.gd:861
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:858
+#: autoload/Settings.gd:862
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:859
+#: autoload/Settings.gd:863
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:860
+#: autoload/Settings.gd:864
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:861
+#: autoload/Settings.gd:865
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:862
+#: autoload/Settings.gd:866
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:864 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:868 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:869
+#: autoload/Settings.gd:873
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:869
+#: autoload/Settings.gd:873
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:870
+#: autoload/Settings.gd:874
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:870
+#: autoload/Settings.gd:874
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:871
+#: autoload/Settings.gd:875
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:871
+#: autoload/Settings.gd:875
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:872
+#: autoload/Settings.gd:876
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:872
+#: autoload/Settings.gd:876
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:909
+#: autoload/Settings.gd:913
 msgid "Right-click"
 msgstr "右键"
 
-#: autoload/Settings.gd:913
+#: autoload/Settings.gd:917
 msgid "Bale"
 msgstr "打包"
 
-#: autoload/Settings.gd:914
+#: autoload/Settings.gd:918
 msgid "%s or %s"
 msgstr "%s 或 %s"
 
@@ -565,7 +565,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:855
+#: fauna/fauna.gd:2953 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -1562,7 +1562,7 @@ msgstr "水箱已放置。附近的浇水机器人会来这里补水。"
 msgid "WATER"
 msgstr "水"
 
-#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:104
+#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr "还不行。"
 
@@ -1824,7 +1824,7 @@ msgid "Dirty"
 msgstr "未清理"
 
 #: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:262 ui/hud.gd:664
-#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:991 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
@@ -2136,27 +2136,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:546
+#: scenes/slice_orbit.gd:550
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:568 ui/objective_card.gd:840
+#: scenes/slice_orbit.gd:572 ui/objective_card.gd:840
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:213 ui/hud.gd:810
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:213 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1249
+#: scenes/slice_orbit.gd:1254
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1383 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1388 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -3020,7 +3020,7 @@ msgstr "趁队伍卖捆包时，收集金属获取零件。"
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:3756 ui/settings_panel.gd:964
+#: story/objectives.gd:3756 ui/settings_panel.gd:966
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
@@ -3365,7 +3365,7 @@ msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_juno}）里查看。"
 
-#: systems/achievements.gd:264 ui/subtitles.gd:853
+#: systems/achievements.gd:264 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -4097,7 +4097,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Medium"
 msgstr "中"
 
@@ -5426,14 +5426,14 @@ msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成�
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:862
+#: ui/settings_panel.gd:864
 msgid "On"
 msgstr "开"
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:862
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:864
 msgid "Off"
 msgstr "关"
 
@@ -5463,7 +5463,7 @@ msgid "This base"
 msgstr "这个基地"
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:989
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:991
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
@@ -8642,128 +8642,136 @@ msgid "Show control hints"
 msgstr "显示操作提示"
 
 #: ui/settings_panel.gd:726
+msgid "Lumi and Juno's chats"
+msgstr "Lumi 和 Juno 的闲聊"
+
+#: ui/settings_panel.gd:727
+msgid "Now and then they share a thought. Just for fun."
+msgstr "他们偶尔会冒出点想法。只为好玩。"
+
+#: ui/settings_panel.gd:728
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "完整"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:727
+#: ui/settings_panel.gd:729
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:734
+#: ui/settings_panel.gd:736
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:739
+#: ui/settings_panel.gd:741
 msgid "Text size"
 msgstr "文字大小"
 
-#: ui/settings_panel.gd:740
+#: ui/settings_panel.gd:742
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
 
-#: ui/settings_panel.gd:746
+#: ui/settings_panel.gd:748
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:748
+#: ui/settings_panel.gd:750
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:749 ui/settings_panel.gd:750
+#: ui/settings_panel.gd:751 ui/settings_panel.gd:752
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:753
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:754 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:756 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "无"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Soft"
 msgstr "半透明"
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:755
+#: ui/settings_panel.gd:757
 msgid "The dark band behind subtitle text."
 msgstr "字幕文字后面的深色底条。"
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:759
 msgid "Colour"
 msgstr "颜色"
 
-#: ui/settings_panel.gd:758
+#: ui/settings_panel.gd:760
 msgid "Colour-blind mode"
 msgstr "色盲模式"
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:761
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
 
-#: ui/settings_panel.gd:761
+#: ui/settings_panel.gd:763
 msgid "Motion"
 msgstr "动态效果"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:764
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:765
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "无闪屏、震动和闪烁；镜头更平稳。"
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:766
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:960
+#: ui/settings_panel.gd:962
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Next step"
 msgstr "下一步"
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Can't / danger"
 msgstr "不可 / 危险"
 
@@ -10125,6 +10133,730 @@ msgstr "四爪远行"
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
 msgstr "和宠物一起走 1 公里。"
+
+#: data/banter.json:moments[nine_lefts].beats[0].lumi
+msgid "Nine boots so far. All left."
+msgstr "到现在九只靴子了，全是左脚的。"
+
+#: data/banter.json:moments[nine_lefts].beats[1].juno
+msgid "So the right ones got away."
+msgstr "看来右脚的都逃掉了。"
+
+#: data/banter.json:moments[nine_lefts].beats[2].lumi
+msgid "Good for them."
+msgstr "替它们高兴。"
+
+#: data/banter.json:moments[cleaner].beats[0].juno
+msgid "Someone threw away eleven bottles of cleaner."
+msgstr "有人扔了十一瓶清洁剂。"
+
+#: data/banter.json:moments[cleaner].beats[1].lumi
+msgid "Empty?"
+msgstr "空的？"
+
+#: data/banter.json:moments[cleaner].beats[2].juno
+msgid "Full."
+msgstr "满的。"
+
+#: data/banter.json:moments[cleaner].beats[3].lumi
+msgid "That explains a lot."
+msgstr "难怪。"
+
+#: data/banter.json:moments[shoes].beats[0].lumi
+msgid "I don't have feet. Why do I keep finding shoes?"
+msgstr "我又没有脚。怎么老是捡到鞋？"
+
+#: data/banter.json:moments[sofas].beats[0].lumi
+msgid "I was built to water seedlings. Nobody mentioned sofas."
+msgstr "造我出来是浇小苗的。没人提过沙发。"
+
+#: data/banter.json:moments[fridge].beats[0].lumi
+msgid "A fridge. Don't open it. Don't open it."
+msgstr "一台冰箱。别打开。别打开。"
+
+#: data/banter.json:moments[fridge].beats[1].lumi
+msgid "I opened it."
+msgstr "我打开了。"
+
+#: data/banter.json:moments[eleven_metres].beats[0].juno
+msgid "I've mapped everything within ten metres."
+msgstr "十米以内，我全画进地图了。"
+
+#: data/banter.json:moments[eleven_metres].beats[1].lumi
+msgid "What's at eleven?"
+msgstr "十一米那儿呢？"
+
+#: data/banter.json:moments[eleven_metres].beats[2].juno
+msgid "Trash. But that's a guess."
+msgstr "垃圾。不过是猜的。"
+
+#: data/banter.json:moments[outside_pod].beats[0].juno
+msgid "You know you rode inside the pod?"
+msgstr "你知道你是坐在逃生舱里面下来的吧？"
+
+#: data/banter.json:moments[outside_pod].beats[1].lumi
+msgid "Yes."
+msgstr "知道。"
+
+#: data/banter.json:moments[outside_pod].beats[2].juno
+msgid "I rode on the outside."
+msgstr "我是挂在外面下来的。"
+
+#: data/banter.json:moments[outside_pod].beats[3].lumi
+msgid "You never mentioned it."
+msgstr "你从来没提过。"
+
+#: data/banter.json:moments[outside_pod].beats[4].juno
+msgid "I'm mentioning it."
+msgstr "我现在提了。"
+
+#: data/banter.json:moments[count].beats[0].juno
+msgid "I counted all the trash we have left."
+msgstr "剩下的垃圾我全数了一遍。"
+
+#: data/banter.json:moments[count].beats[1].lumi
+msgid "And?"
+msgstr "然后呢？"
+
+#: data/banter.json:moments[count].beats[2].juno
+msgid "Let's talk about something else."
+msgstr "我们聊点别的吧。"
+
+#: data/banter.json:moments[plan].beats[0].juno
+msgid "What's the plan for today?"
+msgstr "今天有什么计划？"
+
+#: data/banter.json:moments[plan].beats[1].lumi
+msgid "Pick it up."
+msgstr "捡垃圾。"
+
+#: data/banter.json:moments[plan].beats[2].juno
+msgid "And tomorrow?"
+msgstr "明天呢？"
+
+#: data/banter.json:moments[plan].beats[3].lumi
+msgid "Pick up the rest."
+msgstr "捡剩下的。"
+
+#: data/banter.json:moments[humming].beats[0].juno
+msgid "You're humming again."
+msgstr "你又在哼歌了。"
+
+#: data/banter.json:moments[humming].beats[1].lumi
+msgid "I'm not."
+msgstr "我没有。"
+
+#: data/banter.json:moments[humming].beats[2].juno
+msgid "It's the chorus now."
+msgstr "现在到副歌了。"
+
+#: data/banter.json:moments[crumb].beats[0].lumi
+msgid "There's a crumb in my chest. I can feel it rolling."
+msgstr "胸舱里有颗碎渣。我能感觉到它在滚。"
+
+#: data/banter.json:moments[bins].beats[0].juno
+msgid "Do you ever just think about bins?"
+msgstr "你会不会没事就想想垃圾桶？"
+
+#: data/banter.json:moments[bins].beats[1].lumi
+msgid "Every day."
+msgstr "每天都想。"
+
+#: data/banter.json:moments[bins].beats[2].juno
+msgid "Good. I thought it was only me."
+msgstr "那就好。我还以为只有我这样。"
+
+#: data/banter.json:moments[sit_down].beats[0].juno
+msgid "What will you do when it's all clean?"
+msgstr "等全都干净了，你要做什么？"
+
+#: data/banter.json:moments[sit_down].beats[1].lumi
+msgid "Sit down."
+msgstr "坐下来。"
+
+#: data/banter.json:moments[sit_down].beats[2].juno
+msgid "You can't sit down."
+msgstr "你坐不下来。"
+
+#: data/banter.json:moments[sit_down].beats[3].lumi
+msgid "I'll have time to learn."
+msgstr "到时候就有空学了。"
+
+#: data/banter.json:moments[morale].beats[0].juno
+msgid "I carry things too, you know."
+msgstr "其实我也扛着东西呢。"
+
+#: data/banter.json:moments[morale].beats[1].lumi
+msgid "What do you carry?"
+msgstr "你扛着什么？"
+
+#: data/banter.json:moments[morale].beats[2].juno
+msgid "Morale."
+msgstr "士气。"
+
+#: data/banter.json:moments[shortcut].beats[0].juno
+msgid "I know a short cut."
+msgstr "我知道一条近路。"
+
+#: data/banter.json:moments[shortcut].beats[1].lumi
+msgid "You said that last time."
+msgstr "你上次也这么说。"
+
+#: data/banter.json:moments[shortcut].beats[2].juno
+msgid "It was short. It just went somewhere else."
+msgstr "是挺近的。只是通到了别的地方。"
+
+#: data/banter.json:moments[suspect_a_city].beats[0].lumi
+msgid "There was a street under here."
+msgstr "这下面原来有条街。"
+
+#: data/banter.json:moments[suspect_a_city].beats[1].juno
+msgid "There's a street under all of it."
+msgstr "这一片下面全是街。"
+
+#: data/banter.json:moments[suspect_a_city].beats[2].juno
+msgid "I'm starting to suspect a city."
+msgstr "我开始怀疑这是座城市了。"
+
+#: data/banter.json:moments[pigeon].beats[0].juno
+msgid "A pigeon looked at our clean street and moved in."
+msgstr "有只鸽子看了看我们扫干净的街，就搬进来了。"
+
+#: data/banter.json:moments[pigeon].beats[1].lumi
+msgid "Did it say thank you?"
+msgstr "它说谢谢了吗？"
+
+#: data/banter.json:moments[pigeon].beats[2].juno
+msgid "Yes. On your head."
+msgstr "说了。说在你头上了。"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[0].juno
+msgid "What does a full chest feel like?"
+msgstr "胸舱装满是什么感觉？"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[1].lumi
+msgid "Heavy. And a bit fizzy."
+msgstr "很沉。还有点冒泡。"
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[2].juno
+msgid "That's the batteries."
+msgstr "那是电池。"
+
+#: data/banter.json:moments[soup].beats[0].juno
+msgid "That microwave still has someone's soup in it."
+msgstr "那台微波炉里还有一碗汤。"
+
+#: data/banter.json:moments[soup].beats[1].lumi
+msgid "Is it still good?"
+msgstr "还能喝吗？"
+
+#: data/banter.json:moments[soup].beats[2].juno
+msgid "It waved at me."
+msgstr "它冲我挥手了。"
+
+#: data/banter.json:moments[updates].beats[0].juno
+msgid "This laptop wants to install some updates."
+msgstr "这台笔记本想安装更新。"
+
+#: data/banter.json:moments[updates].beats[1].lumi
+msgid "How many?"
+msgstr "多少个？"
+
+#: data/banter.json:moments[updates].beats[2].juno
+msgid "All of them."
+msgstr "所有的。"
+
+#: data/banter.json:moments[gerald].beats[0].lumi
+msgid "I have to stop giving the tyres names."
+msgstr "我不能再给轮胎起名字了。"
+
+#: data/banter.json:moments[gerald].beats[1].lumi
+msgid "Goodbye, Gerald."
+msgstr "再见，杰拉德。"
+
+#: data/banter.json:moments[football].beats[0].lumi
+msgid "Someone kicked this and went home for dinner."
+msgstr "有人踢了一脚，就回家吃饭去了。"
+
+#: data/banter.json:moments[football].beats[1].lumi
+msgid "It must be my turn by now."
+msgstr "现在该轮到我踢了吧。"
+
+#: data/banter.json:moments[best_before].beats[0].juno
+msgid "This says 'best before', and then it's rubbed off."
+msgstr "上面写着“请在此之前食用”，后面磨掉了。"
+
+#: data/banter.json:moments[best_before].beats[1].lumi
+msgid "Before what?"
+msgstr "在什么之前？"
+
+#: data/banter.json:moments[best_before].beats[2].juno
+msgid "Before us, I think."
+msgstr "大概是在我们之前。"
+
+#: data/banter.json:moments[message].beats[0].juno
+msgid "All these bottles, and not one message."
+msgstr "这么多瓶子，一封漂流信都没有。"
+
+#: data/banter.json:moments[message].beats[1].lumi
+msgid "This one has a spider in it."
+msgstr "这个里面有只蜘蛛。"
+
+#: data/banter.json:moments[message].beats[2].juno
+msgid "Did it write anything?"
+msgstr "它写了什么吗？"
+
+#: data/banter.json:moments[this_way_up].beats[0].juno
+msgid "The box says 'this way up'."
+msgstr "箱子上写着“此面朝上”。"
+
+#: data/banter.json:moments[this_way_up].beats[1].lumi
+msgid "It's upside down."
+msgstr "它是倒着的。"
+
+#: data/banter.json:moments[this_way_up].beats[2].juno
+msgid "Or we are. The box sounds very sure."
+msgstr "也可能倒的是我们。箱子说得很肯定。"
+
+#: data/banter.json:moments[gloves].beats[0].lumi
+msgid "Gardening gloves! Now I only need a garden. And hands."
+msgstr "园艺手套！现在就差一座花园了。还有手。"
+
+#: data/banter.json:moments[spoon].beats[0].lumi
+msgid "I found a nice spoon."
+msgstr "我捡到一把好看的勺子。"
+
+#: data/banter.json:moments[spoon].beats[1].juno
+msgid "That's trash."
+msgstr "那是垃圾。"
+
+#: data/banter.json:moments[spoon].beats[2].lumi
+msgid "It's a nice spoon."
+msgstr "是一把好看的勺子。"
+
+#: data/banter.json:moments[spoon].beats[3].juno
+msgid "Keep the spoon."
+msgstr "留着吧。"
+
+#: data/banter.json:moments[lantern].beats[0].juno
+msgid "Don't be afraid of the dark. I'm a lantern."
+msgstr "别怕黑。我可是一盏灯。"
+
+#: data/banter.json:moments[lantern].beats[1].lumi
+msgid "I'm not afraid."
+msgstr "我不怕。"
+
+#: data/banter.json:moments[lantern].beats[2].juno
+msgid "I'll stay close anyway. For you."
+msgstr "那我也待在旁边。为了你。"
+
+#: data/banter.json:moments[bag].beats[0].lumi
+msgid "Something moved over there."
+msgstr "那边有东西动了一下。"
+
+#: data/banter.json:moments[bag].beats[1].juno
+msgid "It's a bag."
+msgstr "是个袋子。"
+
+#: data/banter.json:moments[bag].beats[2].lumi
+msgid "It looked at me."
+msgstr "它看了我一眼。"
+
+#: data/banter.json:moments[bag].beats[3].juno
+msgid "Then say good evening."
+msgstr "那就跟它说声晚上好。"
+
+#: data/banter.json:moments[something_on_your_face].beats[0].juno
+msgid "Do you think WREN can see us from up there?"
+msgstr "你说 WREN 在上面看得见我们吗？"
+
+#: data/banter.json:moments[something_on_your_face].beats[1].lumi
+msgid "He sees everything."
+msgstr "他什么都看得见。"
+
+#: data/banter.json:moments[something_on_your_face].beats[2].juno
+msgid "Then you should know there's jam on your face."
+msgstr "那得告诉你，你脸上有果酱。"
+
+#: data/banter.json:moments[resting_or_thinking].beats[0].juno
+msgid "Are we resting or thinking?"
+msgstr "我们是在休息，还是在思考？"
+
+#: data/banter.json:moments[resting_or_thinking].beats[1].lumi
+msgid "Which one looks better?"
+msgstr "哪个看起来更体面？"
+
+#: data/banter.json:moments[resting_or_thinking].beats[2].juno
+msgid "Thinking."
+msgstr "思考。"
+
+#: data/banter.json:moments[resting_or_thinking].beats[3].lumi
+msgid "Then we're thinking."
+msgstr "那我们在思考。"
+
+#: data/banter.json:moments[not_going_anywhere].beats[0].juno
+msgid "Take your time. The trash isn't going anywhere."
+msgstr "慢慢来。垃圾又不会跑。"
+
+#: data/banter.json:moments[not_going_anywhere].beats[1].lumi
+msgid "That's the whole problem."
+msgstr "问题就在这儿。"
+
+#: data/banter.json:moments[grow_something].beats[0].lumi
+msgid "If I stand still long enough, something might grow on me."
+msgstr "要是我站得够久，身上说不定会长出点什么。"
+
+#: data/banter.json:moments[supervising].beats[0].lumi
+msgid "Don't mind me. I'm supervising."
+msgstr "别管我。我在监工。"
+
+#: data/banter.json:moments[look_busy].beats[0].juno
+msgid "The crew works faster when you look busy."
+msgstr "你看起来忙的时候，队伍干得更快。"
+
+#: data/banter.json:moments[look_busy].beats[1].lumi
+msgid "I am busy."
+msgstr "我是很忙。"
+
+#: data/banter.json:moments[look_busy].beats[2].juno
+msgid "I said look."
+msgstr "我说的是“看起来”。"
+
+#: data/banter.json:moments[sweep_song].beats[0].juno
+msgid "This song makes me want to sweep."
+msgstr "这首歌听得我想扫地。"
+
+#: data/banter.json:moments[sweep_song].beats[1].lumi
+msgid "You don't have a broom."
+msgstr "你又没有扫帚。"
+
+#: data/banter.json:moments[sweep_song].beats[2].juno
+msgid "Don't ruin it."
+msgstr "别扫兴。"
+
+#: data/banter.json:moments[dancing].beats[0].lumi
+msgid "My fin is moving by itself."
+msgstr "我的鳍自己动起来了。"
+
+#: data/banter.json:moments[dancing].beats[1].juno
+msgid "That's called dancing."
+msgstr "这叫跳舞。"
+
+#: data/banter.json:moments[dancing].beats[2].lumi
+msgid "Should I get it fixed?"
+msgstr "要不要修一下？"
+
+#: data/banter.json:moments[dancing].beats[3].juno
+msgid "Never."
+msgstr "千万别。"
+
+#: data/banter.json:moments[proud_scoopie].beats[0].juno
+msgid "Scoopie made a bale, then just stood there looking at it."
+msgstr "Scoopie 压好一个捆包，然后就站在那儿看着它。"
+
+#: data/banter.json:moments[proud_scoopie].beats[1].lumi
+msgid "I do that."
+msgstr "我也会这样。"
+
+#: data/banter.json:moments[reversing].beats[0].juno
+msgid "The Haul Bug beeps when it backs up."
+msgstr "Haul Bug 倒车的时候会发出提示音。"
+
+#: data/banter.json:moments[reversing].beats[1].lumi
+msgid "That's for safety."
+msgstr "那是为了安全。"
+
+#: data/banter.json:moments[reversing].beats[2].juno
+msgid "It was going forwards."
+msgstr "它当时在往前开。"
+
+#: data/banter.json:moments[evenings].beats[0].juno
+msgid "The new robot hasn't stopped since we switched it on."
+msgstr "新来的机器人从开机起就没停过。"
+
+#: data/banter.json:moments[evenings].beats[1].juno
+msgid "Should we tell it about evenings?"
+msgstr "要不要告诉它有下班这回事？"
+
+#: data/banter.json:moments[float_higher].beats[0].juno
+msgid "This one's clean!"
+msgstr "这块干净了！"
+
+#: data/banter.json:moments[float_higher].beats[1].lumi
+msgid "Don't touch it."
+msgstr "别碰它。"
+
+#: data/banter.json:moments[float_higher].beats[2].juno
+msgid "I'm floating."
+msgstr "我飘着呢。"
+
+#: data/banter.json:moments[float_higher].beats[3].lumi
+msgid "Float higher."
+msgstr "飘高点。"
+
+#: data/banter.json:moments[corners].beats[0].lumi
+msgid "Look at those corners."
+msgstr "看看这棱角。"
+
+#: data/banter.json:moments[corners].beats[1].juno
+msgid "A minute ago that was a toaster."
+msgstr "一分钟前它还是台烤面包机。"
+
+#: data/banter.json:moments[corners].beats[2].lumi
+msgid "Now it's a toaster with corners."
+msgstr "现在是台有棱角的烤面包机。"
+
+#: data/banter.json:moments[taller].beats[0].juno
+msgid "New upgrade! Do you feel different?"
+msgstr "新升级！有什么不一样的感觉吗？"
+
+#: data/banter.json:moments[taller].beats[1].lumi
+msgid "Taller."
+msgstr "变高了。"
+
+#: data/banter.json:moments[taller].beats[2].juno
+msgid "You're not taller."
+msgstr "你没变高。"
+
+#: data/banter.json:moments[taller].beats[3].lumi
+msgid "I feel taller."
+msgstr "我感觉变高了。"
+
+#: data/banter.json:moments[practice].beats[0].juno
+msgid "What are you jumping for?"
+msgstr "你跳来跳去干什么？"
+
+#: data/banter.json:moments[practice].beats[1].lumi
+msgid "Practice."
+msgstr "练习。"
+
+#: data/banter.json:moments[practice].beats[2].juno
+msgid "Practice for what?"
+msgstr "练习什么？"
+
+#: data/banter.json:moments[practice].beats[3].lumi
+msgid "Jumping."
+msgstr "跳。"
+
+#: data/banter.json:moments[checking_the_insides].beats[0].juno
+msgid "You had your eyes shut the whole flight."
+msgstr "你整趟飞行都闭着眼睛。"
+
+#: data/banter.json:moments[checking_the_insides].beats[1].lumi
+msgid "I was checking the insides."
+msgstr "我在检查里面。"
+
+#: data/banter.json:moments[only_said_up].beats[0].juno
+msgid "To be fair, the rocket did go up."
+msgstr "说句公道话，火箭确实上去了。"
+
+#: data/banter.json:moments[only_said_up].beats[1].lumi
+msgid "And then?"
+msgstr "然后呢？"
+
+#: data/banter.json:moments[only_said_up].beats[2].juno
+msgid "I only said up."
+msgstr "我只说了“上去”。"
+
+#: data/banter.json:moments[good_landing].beats[0].juno
+msgid "Good landing."
+msgstr "降落得不错。"
+
+#: data/banter.json:moments[good_landing].beats[1].lumi
+msgid "We crashed."
+msgstr "我们坠毁了。"
+
+#: data/banter.json:moments[good_landing].beats[2].juno
+msgid "And look how well we stopped."
+msgstr "你看，停得多稳。"
+
+#: data/banter.json:moments[all_clean].beats[0].lumi
+msgid "The rain washed me. I'm clean!"
+msgstr "雨把我洗了一遍。我干净了！"
+
+#: data/banter.json:moments[all_clean].beats[1].juno
+msgid "Give it a minute."
+msgstr "再等一分钟。"
+
+#: data/banter.json:moments[wet_trash].beats[0].lumi
+msgid "Does wet trash count double?"
+msgstr "湿垃圾算双份吗？"
+
+#: data/banter.json:moments[wet_trash].beats[1].juno
+msgid "Only when you lift it."
+msgstr "搬的时候算。"
+
+#: data/banter.json:moments[hiccups].beats[0].juno
+msgid "Do robots get hiccups from eating too fast?"
+msgstr "机器人吃太快会打嗝吗？"
+
+#: data/banter.json:moments[hiccups].beats[1].lumi
+msgid "Robots don't eat."
+msgstr "机器人不吃东西。"
+
+#: data/banter.json:moments[hiccups].beats[2].juno
+msgid "You eat all day."
+msgstr "你一整天都在吃。"
+
+#: data/banter.json:moments[duck_report].beats[0].juno
+msgid "That duck has been on guard for three hundred years."
+msgstr "那只鸭子站岗站了三百年。"
+
+#: data/banter.json:moments[duck_report].beats[1].lumi
+msgid "Has it reported anything?"
+msgstr "它报告过什么吗？"
+
+#: data/banter.json:moments[duck_report].beats[2].juno
+msgid "Only us."
+msgstr "只报告了我们。"
+
+#: data/banter.json:moments[outrank].beats[0].lumi
+msgid "They saluted. Do I outrank a gnome?"
+msgstr "它们敬礼了。我的军衔比地精高吗？"
+
+#: data/banter.json:moments[outrank].beats[1].juno
+msgid "You outrank four of them."
+msgstr "比其中四个高。"
+
+#: data/banter.json:moments[gus].beats[0].juno
+msgid "I'm racing Gus to the corner."
+msgstr "我在跟 Gus 赛跑，看谁先到拐角。"
+
+#: data/banter.json:moments[gus].beats[1].lumi
+msgid "Who's winning?"
+msgstr "谁领先？"
+
+#: data/banter.json:moments[gus].beats[2].juno
+msgid "It's early."
+msgstr "现在说还早。"
+
+#: data/banter.json:moments[dry_floor].beats[0].lumi
+msgid "'Wet floor.' It's been dry for three hundred years."
+msgstr "“小心地滑”。这里都干了三百年了。"
+
+#: data/banter.json:moments[dry_floor].beats[1].juno
+msgid "So the sign works."
+msgstr "说明牌子有用。"
+
+#: data/banter.json:moments[confetti].beats[0].juno
+msgid "The forecast says confetti."
+msgstr "天气预报说有彩纸屑。"
+
+#: data/banter.json:moments[confetti].beats[1].lumi
+msgid "Should I bring something?"
+msgstr "我要带点什么吗？"
+
+#: data/banter.json:moments[confetti].beats[2].juno
+msgid "A broom."
+msgstr "扫帚。"
+
+#: data/banter.json:moments[first_place].beats[0].lumi
+msgid "First place. It was the only one in the contest."
+msgstr "第一名。参赛的只有它一个。"
+
+#: data/banter.json:moments[first_place].beats[1].juno
+msgid "It still looked nervous."
+msgstr "它看上去还是很紧张。"
+
+#: data/banter.json:moments[one_sock].beats[0].juno
+msgid "One sock found."
+msgstr "找到一只袜子。"
+
+#: data/banter.json:moments[one_sock].beats[1].lumi
+msgid "One to go."
+msgstr "还差一只。"
+
+#: data/banter.json:moments[one_sock].beats[2].juno
+msgid "It's a big planet, Lumi."
+msgstr "这颗星球很大的，Lumi。"
+
+#: data/banter.json:moments[employee].beats[0].lumi
+msgid "Employee of the month. What does it do that I don't?"
+msgstr "本月最佳员工。它做了什么我没做的？"
+
+#: data/banter.json:moments[employee].beats[1].juno
+msgid "Nothing. But it does it all day."
+msgstr "什么都没做。但做了一整天。"
+
+#: data/banter.json:moments[on_hold].beats[0].juno
+msgid "Four hundred and twelve years on hold."
+msgstr "已经等待接通四百一十二年了。"
+
+#: data/banter.json:moments[on_hold].beats[1].lumi
+msgid "We could wait."
+msgstr "我们可以等等看。"
+
+#: data/banter.json:moments[on_hold].beats[2].juno
+msgid "We could not."
+msgstr "不可以。"
+
+#: data/banter.json:moments[popcorn].beats[0].lumi
+msgid "Three hundred year old popcorn."
+msgstr "三百年前的爆米花。"
+
+#: data/banter.json:moments[popcorn].beats[1].juno
+msgid "Don't."
+msgstr "别。"
+
+#: data/banter.json:moments[popcorn].beats[2].lumi
+msgid "I wasn't going to."
+msgstr "我没打算吃。"
+
+#: data/banter.json:moments[popcorn].beats[3].juno
+msgid "Your chest is open."
+msgstr "你的胸舱开着呢。"
+
+#: data/banter.json:moments[counting_us].beats[0].juno
+msgid "That camera is counting us."
+msgstr "那个摄像头在数我们。"
+
+#: data/banter.json:moments[counting_us].beats[1].lumi
+msgid "How many are we?"
+msgstr "我们有几个？"
+
+#: data/banter.json:moments[counting_us].beats[2].juno
+msgid "Two. It checked twice."
+msgstr "两个。它核对了两遍。"
+
+#: data/banter.json:moments[fizz].beats[0].juno
+msgid "The last can of FIZZ in the world. Don't shake it."
+msgstr "全世界最后一罐 FIZZ。别摇它。"
+
+#: data/banter.json:moments[fizz].beats[1].lumi
+msgid "I hover. Everything gets shaken."
+msgstr "我是飘着走的。什么都会摇。"
+
+#: data/banter.json:moments[who_would_play].beats[0].juno
+msgid "It's a game about a little robot who cleans up a city."
+msgstr "这游戏讲的是一个小机器人打扫一座城市。"
+
+#: data/banter.json:moments[who_would_play].beats[1].lumi
+msgid "Who would play that?"
+msgstr "谁会玩这个啊？"
+
+#: data/banter.json:moments[biscuit].beats[0].juno
+msgid "Biscuit likes you more than me."
+msgstr "比起我，饼干 更喜欢你。"
+
+#: data/banter.json:moments[biscuit].beats[1].lumi
+msgid "You shone a light in his face."
+msgstr "你拿灯照它的脸。"
+
+#: data/banter.json:moments[biscuit].beats[2].juno
+msgid "I was saying hello."
+msgstr "我是在打招呼。"
+
+#: data/banter.json:moments[breathing].beats[0].juno
+msgid "When you poked that tower, I stopped breathing."
+msgstr "你戳那座塔的时候，我都停止呼吸了。"
+
+#: data/banter.json:moments[breathing].beats[1].lumi
+msgid "You don't breathe."
+msgstr "你不呼吸。"
+
+#: data/banter.json:moments[breathing].beats[2].juno
+msgid "Well, not now."
+msgstr "好吧，现在是不了。"
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
@@ -20922,555 +21654,6 @@ msgstr "Tidewell 达到 30%"
 
 #~ msgid "tools"
 #~ msgstr "工具"
-
-#~ msgid "Lumi and Juno's chats"
-#~ msgstr "Lumi 和 Juno 的闲聊"
-
-#~ msgid "Now and then they share a thought. Just for fun."
-#~ msgstr "他们偶尔会冒出点想法。只为好玩。"
-
-#~ msgid "Nine boots so far. All left."
-#~ msgstr "到现在九只靴子了，全是左脚的。"
-
-#~ msgid "So the right ones got away."
-#~ msgstr "看来右脚的都逃掉了。"
-
-#~ msgid "Good for them."
-#~ msgstr "替它们高兴。"
-
-#~ msgid "Someone threw away eleven bottles of cleaner."
-#~ msgstr "有人扔了十一瓶清洁剂。"
-
-#~ msgid "Empty?"
-#~ msgstr "空的？"
-
-#~ msgid "Full."
-#~ msgstr "满的。"
-
-#~ msgid "That explains a lot."
-#~ msgstr "难怪。"
-
-#~ msgid "I don't have feet. Why do I keep finding shoes?"
-#~ msgstr "我又没有脚。怎么老是捡到鞋？"
-
-#~ msgid "I was built to water seedlings. Nobody mentioned sofas."
-#~ msgstr "造我出来是浇小苗的。没人提过沙发。"
-
-#~ msgid "A fridge. Don't open it. Don't open it."
-#~ msgstr "一台冰箱。别打开。别打开。"
-
-#~ msgid "I opened it."
-#~ msgstr "我打开了。"
-
-#~ msgid "I've mapped everything within ten metres."
-#~ msgstr "十米以内，我全画进地图了。"
-
-#~ msgid "What's at eleven?"
-#~ msgstr "十一米那儿呢？"
-
-#~ msgid "Trash. But that's a guess."
-#~ msgstr "垃圾。不过是猜的。"
-
-#~ msgid "You know you rode inside the pod?"
-#~ msgstr "你知道你是坐在逃生舱里面下来的吧？"
-
-#~ msgid "Yes."
-#~ msgstr "知道。"
-
-#~ msgid "I rode on the outside."
-#~ msgstr "我是挂在外面下来的。"
-
-#~ msgid "You never mentioned it."
-#~ msgstr "你从来没提过。"
-
-#~ msgid "I'm mentioning it."
-#~ msgstr "我现在提了。"
-
-#~ msgid "I counted all the trash we have left."
-#~ msgstr "剩下的垃圾我全数了一遍。"
-
-#~ msgid "And?"
-#~ msgstr "然后呢？"
-
-#~ msgid "Let's talk about something else."
-#~ msgstr "我们聊点别的吧。"
-
-#~ msgid "What's the plan for today?"
-#~ msgstr "今天有什么计划？"
-
-#~ msgid "Pick it up."
-#~ msgstr "捡垃圾。"
-
-#~ msgid "And tomorrow?"
-#~ msgstr "明天呢？"
-
-#~ msgid "Pick up the rest."
-#~ msgstr "捡剩下的。"
-
-#~ msgid "You're humming again."
-#~ msgstr "你又在哼歌了。"
-
-#~ msgid "I'm not."
-#~ msgstr "我没有。"
-
-#~ msgid "It's the chorus now."
-#~ msgstr "现在到副歌了。"
-
-#~ msgid "There's a crumb in my chest. I can feel it rolling."
-#~ msgstr "胸舱里有颗碎渣。我能感觉到它在滚。"
-
-#~ msgid "Do you ever just think about bins?"
-#~ msgstr "你会不会没事就想想垃圾桶？"
-
-#~ msgid "Every day."
-#~ msgstr "每天都想。"
-
-#~ msgid "Good. I thought it was only me."
-#~ msgstr "那就好。我还以为只有我这样。"
-
-#~ msgid "What will you do when it's all clean?"
-#~ msgstr "等全都干净了，你要做什么？"
-
-#~ msgid "Sit down."
-#~ msgstr "坐下来。"
-
-#~ msgid "You can't sit down."
-#~ msgstr "你坐不下来。"
-
-#~ msgid "I'll have time to learn."
-#~ msgstr "到时候就有空学了。"
-
-#~ msgid "I carry things too, you know."
-#~ msgstr "其实我也扛着东西呢。"
-
-#~ msgid "What do you carry?"
-#~ msgstr "你扛着什么？"
-
-#~ msgid "Morale."
-#~ msgstr "士气。"
-
-#~ msgid "I know a short cut."
-#~ msgstr "我知道一条近路。"
-
-#~ msgid "You said that last time."
-#~ msgstr "你上次也这么说。"
-
-#~ msgid "It was short. It just went somewhere else."
-#~ msgstr "是挺近的。只是通到了别的地方。"
-
-#~ msgid "There was a street under here."
-#~ msgstr "这下面原来有条街。"
-
-#~ msgid "There's a street under all of it."
-#~ msgstr "这一片下面全是街。"
-
-#~ msgid "I'm starting to suspect a city."
-#~ msgstr "我开始怀疑这是座城市了。"
-
-#~ msgid "A pigeon looked at our clean street and moved in."
-#~ msgstr "有只鸽子看了看我们扫干净的街，就搬进来了。"
-
-#~ msgid "Did it say thank you?"
-#~ msgstr "它说谢谢了吗？"
-
-#~ msgid "Yes. On your head."
-#~ msgstr "说了。说在你头上了。"
-
-#~ msgid "What does a full chest feel like?"
-#~ msgstr "胸舱装满是什么感觉？"
-
-#~ msgid "Heavy. And a bit fizzy."
-#~ msgstr "很沉。还有点冒泡。"
-
-#~ msgid "That's the batteries."
-#~ msgstr "那是电池。"
-
-#~ msgid "That microwave still has someone's soup in it."
-#~ msgstr "那台微波炉里还有一碗汤。"
-
-#~ msgid "Is it still good?"
-#~ msgstr "还能喝吗？"
-
-#~ msgid "It waved at me."
-#~ msgstr "它冲我挥手了。"
-
-#~ msgid "This laptop wants to install some updates."
-#~ msgstr "这台笔记本想安装更新。"
-
-#~ msgid "How many?"
-#~ msgstr "多少个？"
-
-#~ msgid "All of them."
-#~ msgstr "所有的。"
-
-#~ msgid "I have to stop giving the tyres names."
-#~ msgstr "我不能再给轮胎起名字了。"
-
-#~ msgid "Goodbye, Gerald."
-#~ msgstr "再见，杰拉德。"
-
-#~ msgid "Someone kicked this and went home for dinner."
-#~ msgstr "有人踢了一脚，就回家吃饭去了。"
-
-#~ msgid "It must be my turn by now."
-#~ msgstr "现在该轮到我踢了吧。"
-
-#~ msgid "This says 'best before', and then it's rubbed off."
-#~ msgstr "上面写着“请在此之前食用”，后面磨掉了。"
-
-#~ msgid "Before what?"
-#~ msgstr "在什么之前？"
-
-#~ msgid "Before us, I think."
-#~ msgstr "大概是在我们之前。"
-
-#~ msgid "All these bottles, and not one message."
-#~ msgstr "这么多瓶子，一封漂流信都没有。"
-
-#~ msgid "This one has a spider in it."
-#~ msgstr "这个里面有只蜘蛛。"
-
-#~ msgid "Did it write anything?"
-#~ msgstr "它写了什么吗？"
-
-#~ msgid "The box says 'this way up'."
-#~ msgstr "箱子上写着“此面朝上”。"
-
-#~ msgid "It's upside down."
-#~ msgstr "它是倒着的。"
-
-#~ msgid "Or we are. The box sounds very sure."
-#~ msgstr "也可能倒的是我们。箱子说得很肯定。"
-
-#~ msgid "Gardening gloves! Now I only need a garden. And hands."
-#~ msgstr "园艺手套！现在就差一座花园了。还有手。"
-
-#~ msgid "I found a nice spoon."
-#~ msgstr "我捡到一把好看的勺子。"
-
-#~ msgid "That's trash."
-#~ msgstr "那是垃圾。"
-
-#~ msgid "It's a nice spoon."
-#~ msgstr "是一把好看的勺子。"
-
-#~ msgid "Keep the spoon."
-#~ msgstr "留着吧。"
-
-#~ msgid "Don't be afraid of the dark. I'm a lantern."
-#~ msgstr "别怕黑。我可是一盏灯。"
-
-#~ msgid "I'm not afraid."
-#~ msgstr "我不怕。"
-
-#~ msgid "I'll stay close anyway. For you."
-#~ msgstr "那我也待在旁边。为了你。"
-
-#~ msgid "Something moved over there."
-#~ msgstr "那边有东西动了一下。"
-
-#~ msgid "It's a bag."
-#~ msgstr "是个袋子。"
-
-#~ msgid "It looked at me."
-#~ msgstr "它看了我一眼。"
-
-#~ msgid "Then say good evening."
-#~ msgstr "那就跟它说声晚上好。"
-
-#~ msgid "Do you think WREN can see us from up there?"
-#~ msgstr "你说 WREN 在上面看得见我们吗？"
-
-#~ msgid "He sees everything."
-#~ msgstr "他什么都看得见。"
-
-#~ msgid "Then you should know there's jam on your face."
-#~ msgstr "那得告诉你，你脸上有果酱。"
-
-#~ msgid "Are we resting or thinking?"
-#~ msgstr "我们是在休息，还是在思考？"
-
-#~ msgid "Which one looks better?"
-#~ msgstr "哪个看起来更体面？"
-
-#~ msgid "Thinking."
-#~ msgstr "思考。"
-
-#~ msgid "Then we're thinking."
-#~ msgstr "那我们在思考。"
-
-#~ msgid "Take your time. The trash isn't going anywhere."
-#~ msgstr "慢慢来。垃圾又不会跑。"
-
-#~ msgid "That's the whole problem."
-#~ msgstr "问题就在这儿。"
-
-#~ msgid "If I stand still long enough, something might grow on me."
-#~ msgstr "要是我站得够久，身上说不定会长出点什么。"
-
-#~ msgid "Don't mind me. I'm supervising."
-#~ msgstr "别管我。我在监工。"
-
-#~ msgid "The crew works faster when you look busy."
-#~ msgstr "你看起来忙的时候，队伍干得更快。"
-
-#~ msgid "I am busy."
-#~ msgstr "我是很忙。"
-
-#~ msgid "I said look."
-#~ msgstr "我说的是“看起来”。"
-
-#~ msgid "This song makes me want to sweep."
-#~ msgstr "这首歌听得我想扫地。"
-
-#~ msgid "You don't have a broom."
-#~ msgstr "你又没有扫帚。"
-
-#~ msgid "Don't ruin it."
-#~ msgstr "别扫兴。"
-
-#~ msgid "My fin is moving by itself."
-#~ msgstr "我的鳍自己动起来了。"
-
-#~ msgid "That's called dancing."
-#~ msgstr "这叫跳舞。"
-
-#~ msgid "Should I get it fixed?"
-#~ msgstr "要不要修一下？"
-
-#~ msgid "Never."
-#~ msgstr "千万别。"
-
-#~ msgid "Scoopie made a bale, then just stood there looking at it."
-#~ msgstr "Scoopie 压好一个捆包，然后就站在那儿看着它。"
-
-#~ msgid "I do that."
-#~ msgstr "我也会这样。"
-
-#~ msgid "The Haul Bug beeps when it backs up."
-#~ msgstr "Haul Bug 倒车的时候会发出提示音。"
-
-#~ msgid "That's for safety."
-#~ msgstr "那是为了安全。"
-
-#~ msgid "It was going forwards."
-#~ msgstr "它当时在往前开。"
-
-#~ msgid "The new robot hasn't stopped since we switched it on."
-#~ msgstr "新来的机器人从开机起就没停过。"
-
-#~ msgid "Should we tell it about evenings?"
-#~ msgstr "要不要告诉它有下班这回事？"
-
-#~ msgid "This one's clean!"
-#~ msgstr "这块干净了！"
-
-#~ msgid "Don't touch it."
-#~ msgstr "别碰它。"
-
-#~ msgid "I'm floating."
-#~ msgstr "我飘着呢。"
-
-#~ msgid "Float higher."
-#~ msgstr "飘高点。"
-
-#~ msgid "Look at those corners."
-#~ msgstr "看看这棱角。"
-
-#~ msgid "A minute ago that was a toaster."
-#~ msgstr "一分钟前它还是台烤面包机。"
-
-#~ msgid "Now it's a toaster with corners."
-#~ msgstr "现在是台有棱角的烤面包机。"
-
-#~ msgid "New upgrade! Do you feel different?"
-#~ msgstr "新升级！有什么不一样的感觉吗？"
-
-#~ msgid "Taller."
-#~ msgstr "变高了。"
-
-#~ msgid "You're not taller."
-#~ msgstr "你没变高。"
-
-#~ msgid "I feel taller."
-#~ msgstr "我感觉变高了。"
-
-#~ msgid "What are you jumping for?"
-#~ msgstr "你跳来跳去干什么？"
-
-#~ msgid "Practice."
-#~ msgstr "练习。"
-
-#~ msgid "Practice for what?"
-#~ msgstr "练习什么？"
-
-#~ msgid "Jumping."
-#~ msgstr "跳。"
-
-#~ msgid "You had your eyes shut the whole flight."
-#~ msgstr "你整趟飞行都闭着眼睛。"
-
-#~ msgid "I was checking the insides."
-#~ msgstr "我在检查里面。"
-
-#~ msgid "To be fair, the rocket did go up."
-#~ msgstr "说句公道话，火箭确实上去了。"
-
-#~ msgid "And then?"
-#~ msgstr "然后呢？"
-
-#~ msgid "I only said up."
-#~ msgstr "我只说了“上去”。"
-
-#~ msgid "Good landing."
-#~ msgstr "降落得不错。"
-
-#~ msgid "We crashed."
-#~ msgstr "我们坠毁了。"
-
-#~ msgid "And look how well we stopped."
-#~ msgstr "你看，停得多稳。"
-
-#~ msgid "The rain washed me. I'm clean!"
-#~ msgstr "雨把我洗了一遍。我干净了！"
-
-#~ msgid "Give it a minute."
-#~ msgstr "再等一分钟。"
-
-#~ msgid "Does wet trash count double?"
-#~ msgstr "湿垃圾算双份吗？"
-
-#~ msgid "Only when you lift it."
-#~ msgstr "搬的时候算。"
-
-#~ msgid "Do robots get hiccups from eating too fast?"
-#~ msgstr "机器人吃太快会打嗝吗？"
-
-#~ msgid "Robots don't eat."
-#~ msgstr "机器人不吃东西。"
-
-#~ msgid "You eat all day."
-#~ msgstr "你一整天都在吃。"
-
-#~ msgid "That duck has been on guard for three hundred years."
-#~ msgstr "那只鸭子站岗站了三百年。"
-
-#~ msgid "Has it reported anything?"
-#~ msgstr "它报告过什么吗？"
-
-#~ msgid "Only us."
-#~ msgstr "只报告了我们。"
-
-#~ msgid "They saluted. Do I outrank a gnome?"
-#~ msgstr "它们敬礼了。我的军衔比地精高吗？"
-
-#~ msgid "You outrank four of them."
-#~ msgstr "比其中四个高。"
-
-#~ msgid "I'm racing Gus to the corner."
-#~ msgstr "我在跟 Gus 赛跑，看谁先到拐角。"
-
-#~ msgid "Who's winning?"
-#~ msgstr "谁领先？"
-
-#~ msgid "It's early."
-#~ msgstr "现在说还早。"
-
-#~ msgid "'Wet floor.' It's been dry for three hundred years."
-#~ msgstr "“小心地滑”。这里都干了三百年了。"
-
-#~ msgid "So the sign works."
-#~ msgstr "说明牌子有用。"
-
-#~ msgid "The forecast says confetti."
-#~ msgstr "天气预报说有彩纸屑。"
-
-#~ msgid "Should I bring something?"
-#~ msgstr "我要带点什么吗？"
-
-#~ msgid "A broom."
-#~ msgstr "扫帚。"
-
-#~ msgid "First place. It was the only one in the contest."
-#~ msgstr "第一名。参赛的只有它一个。"
-
-#~ msgid "It still looked nervous."
-#~ msgstr "它看上去还是很紧张。"
-
-#~ msgid "One sock found."
-#~ msgstr "找到一只袜子。"
-
-#~ msgid "One to go."
-#~ msgstr "还差一只。"
-
-#~ msgid "It's a big planet, Lumi."
-#~ msgstr "这颗星球很大的，Lumi。"
-
-#~ msgid "Employee of the month. What does it do that I don't?"
-#~ msgstr "本月最佳员工。它做了什么我没做的？"
-
-#~ msgid "Nothing. But it does it all day."
-#~ msgstr "什么都没做。但做了一整天。"
-
-#~ msgid "Four hundred and twelve years on hold."
-#~ msgstr "已经等待接通四百一十二年了。"
-
-#~ msgid "We could wait."
-#~ msgstr "我们可以等等看。"
-
-#~ msgid "We could not."
-#~ msgstr "不可以。"
-
-#~ msgid "Three hundred year old popcorn."
-#~ msgstr "三百年前的爆米花。"
-
-#~ msgid "Don't."
-#~ msgstr "别。"
-
-#~ msgid "I wasn't going to."
-#~ msgstr "我没打算吃。"
-
-#~ msgid "Your chest is open."
-#~ msgstr "你的胸舱开着呢。"
-
-#~ msgid "That camera is counting us."
-#~ msgstr "那个摄像头在数我们。"
-
-#~ msgid "How many are we?"
-#~ msgstr "我们有几个？"
-
-#~ msgid "Two. It checked twice."
-#~ msgstr "两个。它核对了两遍。"
-
-#~ msgid "The last can of FIZZ in the world. Don't shake it."
-#~ msgstr "全世界最后一罐 FIZZ。别摇它。"
-
-#~ msgid "I hover. Everything gets shaken."
-#~ msgstr "我是飘着走的。什么都会摇。"
-
-#~ msgid "It's a game about a little robot who cleans up a city."
-#~ msgstr "这游戏讲的是一个小机器人打扫一座城市。"
-
-#~ msgid "Who would play that?"
-#~ msgstr "谁会玩这个啊？"
-
-#~ msgid "Biscuit likes you more than me."
-#~ msgstr "比起我，饼干 更喜欢你。"
-
-#~ msgid "You shone a light in his face."
-#~ msgstr "你拿灯照它的脸。"
-
-#~ msgid "I was saying hello."
-#~ msgstr "我是在打招呼。"
-
-#~ msgid "When you poked that tower, I stopped breathing."
-#~ msgstr "你戳那座塔的时候，我都停止呼吸了。"
-
-#~ msgid "You don't breathe."
-#~ msgstr "你不呼吸。"
-
-#~ msgid "Well, not now."
-#~ msgstr "好吧，现在是不了。"
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "再靠近工作台一些。"
