@@ -507,6 +507,7 @@ static func _power() -> void:
 	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
 	var fl0: int = _float_idx()
 	_toasts.clear()
+	Pace._hint_t = -5000  # the line waits 5 real seconds between showings: at 6x an earlier pass by the bin hid it
 	var f0: float = _p.compartment.fill
 	await _to_bin()
 	await _secs(1.5)
