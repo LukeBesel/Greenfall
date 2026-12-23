@@ -2254,7 +2254,9 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			_go_raw(p, way, 0.5)
 			return true
 	# A side moment has its things close together: right up to the mark, or E means the one beside it.
-	if _trail_go(p, os_, to, 0.4 if str(d["trail"]) == "moment" else 1.2) < float(hint.get("near", 2.2)) and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
+	# And never stop farther off than the chapter asks for (Rime's blocks of ice: 0.3 m).
+	var near: float = float(hint.get("near", 2.2))
+	if _trail_go(p, os_, to, 0.4 if str(d["trail"]) == "moment" else minf(1.2, near * 0.8)) < near and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
 	return true

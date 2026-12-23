@@ -35,14 +35,23 @@ func _dock_point(foot: Vector3) -> Vector3:
 
 
 ## A step's "in_front" keeps its spots on the pad's side of the base's quarry wall or canal: only hexes
-## with more than this many metres on the site's own Z, so that no spot asks for the long way round.
+## with more than this many metres on the turned base's own Z, so that no spot asks for the long way round.
 func _candidates(field: SphereField, pad: Vector3, taken: Dictionary, shore: bool) -> Array[int]:
 	var open: Array[int] = super(field, pad, taken, shore)
 	if not _step.has("in_front"):
 		return open
-	var site: Transform3D = _purpose.sm.pad_xf(_site).affine_inverse()
+	var site: Transform3D = heading_xf(_purpose.sm.prefab(_site)).affine_inverse()
 	var line: float = float(_step["in_front"])
 	return open.filter(func(c: int) -> bool: return (site * field.hex_center(c)).z > line)
+
+
+## The base as its walls stand: each base is turned about its middle (AnvilSites._vary), its pad and
+## other anchors are not.
+static func heading_xf(base: SitePrefab) -> Transform3D:
+	for made: Node in base.content.get_children():
+		if made.has_meta("variation"):
+			return (made as Node3D).global_transform
+	return base.global_transform
 
 
 func _done_with(k: int) -> void:

@@ -70,7 +70,7 @@ func test_the_globe_uses_its_own_terrain_and_keeps_tidewell_water_travel() -> vo
 func test_each_planet_but_the_last_has_a_departure_threshold() -> void:
 	var n: int = Homeward.planets().size()
 	for k: int in range(0, n - 1):
-		assert_almost_eq(Homeward.leave_pct(k), [0.15, 0.25, 0.25, 0.08][k], 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
+		assert_almost_eq(Homeward.leave_pct(k), [0.15, 0.25, 0.25, 0.10][k], 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
 		var lv: Dictionary = Homeward.planet_def(k).get("leave", {})
 		assert_ne(str(lv.get("toast", "")), "", "%s has WREN's line for the moment" % Homeward.planet_name(k))
 	assert_eq(Homeward.leave_pct(n - 1), 0.0, "the last planet opens nothing")
