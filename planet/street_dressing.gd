@@ -26,6 +26,7 @@ enum Canopy { SCALLOP, HOOD, MARQUEE }
 
 const GroundShade := preload("res://planet/ground_shade.gd")
 var _shade: MultiMeshInstance3D = null
+var _tub_beds: Array = []
 
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
@@ -265,6 +266,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		(g["node"] as Node).set_meta("street_power", true)
 	set_level(level, false)
 	_built = true
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 
 
 # --- Levels: ruined -> patched -> futuristic -------------------------------------------------
@@ -390,6 +393,18 @@ func _shade_yard() -> void:
 	_shade = GroundShade.under(bodies, 0.012)
 	if _shade:
 		add_child(_shade)
+
+
+## The preset was changed in play: the shade comes or goes, and the tub flowers' range with it.
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _shade_yard)
+	for bed: MultiMeshInstance3D in _tub_beds:
+		if is_instance_valid(bed):
+			bed.visibility_range_end = _tub_range()
+
+
+static func _tub_range() -> float:
+	return 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own
@@ -3103,7 +3118,8 @@ func _tub_bed(id: String, plants: Array) -> void:
 	bed.multimesh = mm
 	bed.material_override = FloraKit.material()
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	bed.visibility_range_end = 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
+	bed.visibility_range_end = _tub_range()
+	_tub_beds.append(bed)
 	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
 	_cur.add_child(bed)
 

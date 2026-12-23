@@ -525,16 +525,26 @@ func _on_site_built(_i: int, prefab: SitePrefab) -> void:
 		return
 	_own_ground = _own_ground.filter(func(n: Variant) -> bool: return is_instance_valid(n))
 	for n: Node in prefab.content.get_children():
+		if n is VerdanceSite:
+			_choose_again((n as Node3D).global_position, (n as VerdanceSite).town_r + 2.0, true)
+			continue
 		if not n.has_method("grows_at"):
 			continue
 		_own_ground.append(n)
-		var at: Vector3 = (n as Node3D).global_position.normalized()
-		var reach: float = (float(n.get("radius")) + hex_r) / terrain.R
-		for c: int in _cache.keys():
-			if grid.centers[c].normalized().distance_to(at) < reach:
-				_cache.erase(c)
-				_release(c)
-				_todo[c] = true
+		_choose_again((n as Node3D).global_position, float(n.get("radius")), false)
+
+
+## The cells within `r` metres of a base that has just come up pick their plants' spots again: chosen
+## before its slabs and streets were known, leaf tips stuck up through the paving.
+func _choose_again(at: Vector3, r: float, site_cells: bool) -> void:
+	var reach: float = (r + hex_r) / terrain.R
+	for c: int in _cache.keys():
+		if site_cells and not cells.has_flag(c, SphereCells.F_SITE):
+			continue
+		if grid.centers[c].normalized().distance_to(at.normalized()) < reach:
+			_cache.erase(c)
+			_release(c)
+			_todo[c] = true
 
 
 ## Where plants may stand in a cell: off a town's paving and lot plates, off the garden's mounds.
