@@ -154,6 +154,7 @@ static func _hub(so: SliceOrbit, hub: int) -> Array:
 		for f: int in 6:
 			await tree.physics_frame
 		var prompt: String = str(p.prompt)
+		var builds: bool = p._at_build_spot()  # the middle of a build he can pay for: E builds, and the bale is next
 		await _tap(tree, "interact")
 		for f: int in 20:
 			await tree.physics_frame
@@ -161,6 +162,8 @@ static func _hub(so: SliceOrbit, hub: int) -> Array:
 		var modal: bool = w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 		if took:
 			print("%s ok   %s: prompt '%s', E picked the bale up" % [TAG, where, prompt])
+		elif builds and en.is_valid() and not bool(en.call()):
+			print("%s ok   %s: prompt '%s', E built it; the next E is the bale's" % [TAG, where, prompt])
 		else:
 			var did: String = "a screen opened" if modal else ("input went off (%s)" % _input_why(w, p)) if not _input_on(w, p) else ("the bale is gone" if not is_instance_valid(c) or c.is_queued_for_deletion() else "nothing was picked up")
 			flagged.append("%s: a bale %.1f m from Lumi, prompt '%s', E: %s" % [where, c.global_position.distance_to(p.global_position) if is_instance_valid(c) else -1.0, prompt, did])
