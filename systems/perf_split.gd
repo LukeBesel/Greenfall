@@ -134,6 +134,13 @@ func _setup(w: Node) -> void:
 		PhysicsServer3D.set_active(false)
 		return func() -> void: PhysicsServer3D.set_active(true)])
 	_cases.append(["30 physics ticks", _with(Engine, &"physics_ticks_per_second", 30)])
+	if env and env.sky:  # a sky whose values change is drawn again into its light map: whole each frame, or a layer at a time
+		_cases.append(["sky light a layer at a time", _with(env.sky, &"process_mode", Sky.PROCESS_MODE_INCREMENTAL)])
+		_cases.append(["baseline", nothing])
+		for d: Node in w.find_children("*", "Node", true, false):
+			if d is SkyDirector:
+				_cases.append(["sky stands still", _with(d, &"process_mode", Node.PROCESS_MODE_DISABLED)])
+				_cases.append(["baseline", nothing])
 	if sun:
 		_cases.append(["sun: shadows to 55 m", _with(sun, &"directional_shadow_max_distance", 55.0)])
 		_cases.append(["no sun shadow", _with(sun, &"shadow_enabled", false)])
