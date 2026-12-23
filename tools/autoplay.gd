@@ -2071,6 +2071,7 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 		if to != _trail_to:
 			_walk_path.clear()
 			_trail_snags = 0
+			_trail_shut.clear()
 		_trail_to = to
 		_walk_best = left
 		_walk_still_t = _now()
@@ -2078,14 +2079,15 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 		_walk_still_t = _now()
 		_trail_snags += 1
 		_trail_mark_t = _now()
-		# Still no nearer after two looks: a wall longer than the look, so look four times as wide.
-		_walk_path = WalkJourney._plan_path(os_.so, p, to, 41 if _trail_snags <= 2 else 90)
+		# Still no nearer after two looks: a wall longer than the look, so look further round, twice.
+		_walk_path = WalkJourney._plan_over(os_.so, p, to, 41 if _trail_snags <= 2 else (90 if _trail_snags <= 4 else 170), _trail_shut)
 	while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
 		_walk_path.pop_front()
 		_trail_mark_t = _now()
 	if _walk_path.is_empty():
 		_go(p, to, 1.2)
-	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here
+	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here, not that way
+		_trail_shut.append(_walk_path[0])
 		_walk_path.clear()
 	else:
 		_walk_still_t = maxf(_walk_still_t, _now() - 1.5)  # on the way round: it may lead away first
@@ -2095,6 +2097,7 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 
 var _trail_to := Vector3.ZERO
 var _trail_snags: int = 0
+var _trail_shut: Array[Vector3] = []  # places on the way to this mark where it was caught
 var _trail_mark_t: float = 0.0  # when the last mark of the way round was reached
 
 
