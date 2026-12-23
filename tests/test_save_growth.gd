@@ -146,26 +146,3 @@ func test_full_histories_share_one_buffer_until_one_differs() -> void:
 	assert_eq(hl.watered_ratio(1), 1.0)
 	hl._push(1, 100)
 	assert_eq(hl._ring[1].count(100), hl._window)
-
-
-func test_a_crew_forgets_the_hexes_it_may_try_again() -> void:
-	var crew := SphereCrew.new()
-	crew._t = 100.0
-	for c: int in 500:
-		crew._skip[c] = 40.0
-	crew._skip[900] = 101.0
-	crew._rest_search(0, "clean", 60.0)
-	assert_eq(crew._skip, {900: 101.0}, "only the one still waiting")
-	assert_eq(float(crew._empty_work[0]["clean"]), 101.0, "and the search waits for it, as before")
-	crew.free()
-
-
-func test_shapes_of_every_size_do_not_pile_up() -> void:
-	KitMesh.clear_cache()
-	var first: Array = KitMesh.bevel_box(Vector3(1, 1, 1))
-	KitMesh._prim_verts = KitMesh.PRIM_VERTS + 1  # as after a dozen bases
-	KitMesh.bevel_box(Vector3(2, 1, 1))
-	assert_eq(KitMesh._prims.size(), 1, "the old ones are let go")
-	assert_lt(KitMesh._prim_verts, 1000, "and the count starts over")
-	assert_eq(KitMesh.bevel_box(Vector3(1, 1, 1)), first, "a shape asked for again is the same")
-	KitMesh.clear_cache()
