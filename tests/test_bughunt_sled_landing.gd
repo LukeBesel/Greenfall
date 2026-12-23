@@ -11,7 +11,16 @@ class Yard:
 	extends Node3D
 	var field: SphereField
 	var patch: Patch
+	var orbit: SliceOrbit
 	var launching: bool = false
+
+
+class Pieces:
+	extends Node3D
+	var settled: bool = false
+
+	func is_settled() -> bool:
+		return settled
 
 
 var _grid: SphereGrid
@@ -399,3 +408,33 @@ func test_a_sled_whose_nose_touches_a_fence_stays_where_he_left_it() -> void:
 		for i: int in 3:
 			_sled._process(0.6)
 		assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, planet)
+
+
+## Between the bases the pier he left it on gets its collider many frames after Continue.
+func test_on_a_pier_between_bases_it_waits_until_the_pier_is_there() -> void:
+	_on_foot(_terrain.height)
+	var sites: OrbitSites = _call.sites
+	_world.orbit = sites.so
+	sites.so.sites = sites
+	sites.so.globe = autofree(OrbitPlanet.new())
+	sites.so.globe.grid = _grid
+	sites.sm = autofree(SiteManager.new())
+	var between: Pieces = autofree(Pieces.new())
+	sites.outskirts = between
+	var on_pier := Transform3D(_fr.basis, _fr * Vector3(0, 3, 0))
+	_sled.global_transform = on_pier
+	_sled._process(0.6)
+	assert_almost_eq(_sled.global_position.distance_to(on_pier.origin), 0.0, 0.05, "nothing is built yet: it waits")
+	between.settled = true
+	_world.patch.global_position = _fr * Vector3(50, 0, 0)
+	_sled._process(0.6)
+	assert_almost_eq(_sled.global_position.distance_to(on_pier.origin), 0.0, 0.05, "colliders stand near Lumi only")
+	_world.patch.global_position = _fr.origin
+	_block(Vector3(0, 2, 0), Vector3(6, 2, 6))
+	await wait_physics_frames(2)
+	_sled._process(0.6)
+	assert_almost_eq(_sled.global_position.distance_to(on_pier.origin), 0.0, 0.05, "on the pier")
+	_world.get_child(-1).free()
+	await wait_physics_frames(2)
+	_sled._process(0.6)
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.1, "no pier there: down to the ground")

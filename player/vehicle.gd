@@ -191,17 +191,21 @@ func _unbury() -> void:
 	# Left in mid-air in an older save, or the trash under it is gone: down to what is under it.
 	if lumi.sphere != null:
 		var low: Vector3 = _under(global_position + u * 0.3)
-		if (global_position - low).dot(u) > 0.3 and _base_stands():
+		if (global_position - low).dot(u) > 0.3 and global_position.distance_to(lumi.global_position) < 40.0 and _base_stands():
 			global_position = low
 
 
-## Whether the base the sled is parked at has been built. After Continue its deck may still be missing.
+## Whether what the sled is parked on has been built: the base, or the pieces between the bases (Tidewell's
+## causeways and piers), which have colliders near Lumi only. After Continue its deck may still be missing.
 func _base_stands() -> bool:
 	var os_: OrbitSites = OrbitSites.of(lumi.world)
 	if os_ == null or os_.sm == null or os_.so == null or os_.so.globe == null:
 		return true
 	var i: int = os_.so.globe.site_at(global_position)
-	return i < 0 or os_.sm.prefab(i) != null and os_.sm.prefab(i).is_built
+	if i >= 0:
+		return os_.sm.prefab(i) != null and os_.sm.prefab(i).is_built
+	var between: Node3D = os_.outskirts if is_instance_valid(os_.outskirts) else os_.hinterland
+	return not is_instance_valid(between) or not between.has_method("is_settled") or bool(between.call("is_settled"))
 
 
 ## The nearest open ground, looked for from Lumi's side while he is in reach: the first free spot round
