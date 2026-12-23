@@ -351,7 +351,7 @@ msgstr "先清理它周围的垃圾（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:260 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:275 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%s或零件不足。"
@@ -2532,7 +2532,7 @@ msgstr "你的基地已经成长到试玩版的极限。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "在完整版中，Lumi 会把基地建到 5 级，种满一片片区域直到繁茂，让它们成长为明亮的未来城市，还会乘火箭飞往星球上的数十座基地。你的试玩进度会被保留。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1071
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1090
 msgid "Hexes cleaned"
 msgstr "已清理六角格"
 
@@ -2541,11 +2541,11 @@ msgid "Bales made"
 msgstr "已制作捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:39
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:39
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:34
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:34
 msgid "Time played"
 msgstr "游戏时长"
 
@@ -2561,7 +2561,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -3079,7 +3079,7 @@ msgstr "去机器人舱试试“%s”吧。所有 Scoopie 都会提速。"
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:714
-#: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
+#: ui/bench_lists.gd:360 ui/codex_screen.gd:1193
 msgid "%ds"
 msgstr "%d秒"
 
@@ -3187,7 +3187,7 @@ msgstr "奖励：%s"
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:858 story/vision_tvs.gd:396
+#: story/objectives.gd:858 story/vision_tvs.gd:439 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   调好这台老电视"
 
@@ -3694,11 +3694,11 @@ msgstr "歇一会儿吧，Lumi。下一座花园可以等等。"
 msgid "Verdance is growing again"
 msgstr "Verdance 再次生长"
 
-#: story/vision_tvs.gd:396
+#: story/vision_tvs.gd:439 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   再看一遍"
 
-#: story/vision_tvs.gd:495
+#: story/vision_tvs.gd:539
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重看。"
 
@@ -3786,11 +3786,11 @@ msgstr "在它所属的星球上找到。"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "你发现了%s！图鉴会记下你的发现。用%s打开图鉴。"
 
-#: systems/codex.gd:249 ui/codex_screen.gd:621
+#: systems/codex.gd:249 ui/codex_screen.gd:640
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:621
+#: systems/codex.gd:253 ui/codex_screen.gd:640
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
@@ -3799,7 +3799,7 @@ msgid " · often %s"
 msgstr " · 常见于%s"
 
 #: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
-#: ui/codex_screen.gd:621 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:640 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
@@ -3807,11 +3807,11 @@ msgstr "边境"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:265 ui/codex_screen.gd:621
+#: systems/codex.gd:265 ui/codex_screen.gd:640
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:266 ui/codex_screen.gd:621
+#: systems/codex.gd:266 ui/codex_screen.gd:640
 msgid "Anywhere"
 msgstr "任何地方"
 
@@ -4413,55 +4413,59 @@ msgstr "成就：%s"
 msgid "Buy for %s"
 msgstr "花费%s购买"
 
-#: systems/museum.gd:258
+#: systems/museum.gd:273
 msgid "Reach the next planet first."
 msgstr "先到达下一颗星球。"
 
-#: systems/museum.gd:422
+#: systems/museum.gd:437
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物馆建好了。Lumi 找到的一切都有了归处，留给后来的人。"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "归来博物馆"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF %s"
 msgstr "%s 博物馆"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumi 在这里找到的东西，为后来的人保存"
 
-#: systems/museum.gd:521 ui/codex_screen.gd:291 ui/codex_screen.gd:734
+#: systems/museum.gd:536 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: systems/museum.gd:535 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:550 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: systems/museum.gd:548 ui/codex_screen.gd:898
+#: systems/museum.gd:563 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: systems/museum.gd:620
+#: systems/museum.gd:637
 msgid "E   salute the Gnome Patrol"
 msgstr "E   向地精巡逻队敬礼"
 
-#: systems/museum.gd:620 tools/walk_museum.gd:85
+#: systems/museum.gd:638
+msgid "E   Watch a vision"
+msgstr ""
+
+#: systems/museum.gd:638 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   阅读铭牌"
 
-#: systems/museum.gd:732
+#: systems/museum.gd:772
 msgid "Every find of %s has its place in the Museum."
 msgstr "在 %s 找到的一切，都在博物馆里有了位置。"
 
-#: systems/museum.gd:991
+#: systems/museum.gd:1043
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
@@ -5532,8 +5536,8 @@ msgstr "建造推进器"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_museum.gd:89 ui/codex_screen.gd:577 ui/codex_screen.gd:703
-#: ui/codex_screen.gd:899 ui/codex_screen.gd:922 ui/treasure_shelf.gd:90
+#: tools/walk_museum.gd:91 ui/codex_screen.gd:596 ui/codex_screen.gd:722
+#: ui/codex_screen.gd:918 ui/codex_screen.gd:941 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "尚未发现"
 
@@ -5739,7 +5743,7 @@ msgid "Models"
 msgstr "型号"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:455 ui/bench_bots.gd:729
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
+#: ui/codex_screen.gd:1105 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -6294,7 +6298,7 @@ msgstr "你的 CD（%d / %d）：%s"
 msgid "Codex"
 msgstr "图鉴"
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:1104
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:1123
 msgid "Achievements"
 msgstr "成就"
 
@@ -6306,7 +6310,7 @@ msgstr "统计"
 msgid "Curiosities"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:409
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:752 ui/tunes_picker.gd:409
 #: ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
 msgid "Collection"
 msgstr "收藏"
@@ -6347,11 +6351,11 @@ msgstr "再看一遍"
 msgid "Somewhere in the junk, an old TV still flickers."
 msgstr "垃圾里的某个地方，还有一台老电视在闪烁。"
 
-#: ui/codex_screen.gd:466 ui/codex_screen.gd:572
+#: ui/codex_screen.gd:482 ui/codex_screen.gd:591
 msgid "Visions on old TVs"
 msgstr "老电视里的影像"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:600
 msgid ""
 "\n"
 "\n"
@@ -6361,221 +6365,221 @@ msgstr ""
 "\n"
 "已清理：%s"
 
-#: ui/codex_screen.gd:588 ui/codex_screen.gd:709 ui/codex_screen.gd:903
+#: ui/codex_screen.gd:607 ui/codex_screen.gd:728 ui/codex_screen.gd:922
 msgid "Hint: %s"
 msgstr "提示：%s"
 
-#: ui/codex_screen.gd:610
+#: ui/codex_screen.gd:629
 msgid "CURIOSITIES"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:611 ui/codex_screen.gd:831
+#: ui/codex_screen.gd:630 ui/codex_screen.gd:850
 msgid "%d / %d found"
 msgstr "已找到 %d / %d"
 
-#: ui/codex_screen.gd:707
+#: ui/codex_screen.gd:726
 msgid "Found  ·  %s"
 msgstr "已找到  ·  %s"
 
-#: ui/codex_screen.gd:710
+#: ui/codex_screen.gd:729
 msgid "Parts found: %d / %d"
 msgstr "已找到零件：%d / %d"
 
-#: ui/codex_screen.gd:711
+#: ui/codex_screen.gd:730
 msgid "Reward: a small surprise"
 msgstr "奖励：一个小惊喜"
 
-#: ui/codex_screen.gd:828 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:847 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "宝物"
 
-#: ui/codex_screen.gd:840
+#: ui/codex_screen.gd:859
 msgid "LUMI'S COLLECTION"
 msgstr "Lumi 的收藏"
 
-#: ui/codex_screen.gd:884
+#: ui/codex_screen.gd:903
 msgid "TRINKETS AND CURIOS"
 msgstr "小玩意与珍奇"
 
-#: ui/codex_screen.gd:901
+#: ui/codex_screen.gd:920
 msgid "In Lumi's collection."
 msgstr "在 Lumi 的收藏里。"
 
-#: ui/codex_screen.gd:906
+#: ui/codex_screen.gd:925
 msgid "Keep exploring."
 msgstr "继续探索。"
 
-#: ui/codex_screen.gd:911
+#: ui/codex_screen.gd:930
 msgid "The Museum: built"
 msgstr "博物馆：已建成"
 
-#: ui/codex_screen.gd:913
+#: ui/codex_screen.gd:932
 msgid "There is room for a Museum at this planet's home base."
 msgstr "这颗星球的主基地有地方建一座博物馆。"
 
-#: ui/codex_screen.gd:925
+#: ui/codex_screen.gd:944
 msgid "In your collection"
 msgstr "已收藏"
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:949
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "提示：一位害羞的访客会来到茂盛和繁茂的六角格。带上相机。"
 
-#: ui/codex_screen.gd:931
+#: ui/codex_screen.gd:950
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "提示：大地恢复后，动物就会回来。用拍照模式（{open_juno}）给它们拍照吧。"
 
-#: ui/codex_screen.gd:932
+#: ui/codex_screen.gd:951
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "提示：完成 %d 个委托（工作台的“委托”页签）。"
 
-#: ui/codex_screen.gd:933
+#: ui/codex_screen.gd:952
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "提示：奇物胶囊在工作台委托的奖励进度里。"
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:953
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "提示：不停地铲，直到连击条满。"
 
-#: ui/codex_screen.gd:935
+#: ui/codex_screen.gd:954
 msgid "Hint: turns up during %s."
 msgstr "提示：在%s期间出现。"
 
-#: ui/codex_screen.gd:1017
+#: ui/codex_screen.gd:1036
 msgid "Unlocked  ·  %s"
 msgstr "已解锁  ·  %s"
 
-#: ui/codex_screen.gd:1017 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "已解锁"
 
-#: ui/codex_screen.gd:1068
+#: ui/codex_screen.gd:1087
 msgid "Total"
 msgstr "总计"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "Trash removed"
 msgstr "清除的垃圾"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "by type"
 msgstr "按种类"
 
-#: ui/codex_screen.gd:1070 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1089 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:36
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:36
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
-#: ui/codex_screen.gd:1073
+#: ui/codex_screen.gd:1092
 msgid "Bales pressed"
 msgstr "压制的捆包"
 
-#: ui/codex_screen.gd:1074
+#: ui/codex_screen.gd:1093
 msgid "Pure bales"
 msgstr "纯净捆包"
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1094
 msgid "Perfect bales"
 msgstr "完美捆包"
 
-#: ui/codex_screen.gd:1076
+#: ui/codex_screen.gd:1095
 msgid "Lumpy bales"
 msgstr "不平整捆包"
 
-#: ui/codex_screen.gd:1077
+#: ui/codex_screen.gd:1096
 msgid "Bales cashed in"
 msgstr "兑现的捆包"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1079
+#: ui/codex_screen.gd:1098
 msgid "{money} earned"
 msgstr "赚到的{money}"
 
-#: ui/codex_screen.gd:1081
+#: ui/codex_screen.gd:1100
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:40
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:40
 msgid "Plants grown"
 msgstr "长出的植物"
 
-#: ui/codex_screen.gd:1082
+#: ui/codex_screen.gd:1101
 msgid "Seeds planted"
 msgstr "播下的种子"
 
-#: ui/codex_screen.gd:1083
+#: ui/codex_screen.gd:1102
 msgid "Plants bloomed"
 msgstr "开花的植物"
 
-#: ui/codex_screen.gd:1084
+#: ui/codex_screen.gd:1103
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:1088
+#: ui/codex_screen.gd:1107
 msgid "Bales by robots"
 msgstr "机器人压的捆包"
 
-#: ui/codex_screen.gd:1089
+#: ui/codex_screen.gd:1108
 msgid "Parts found"
 msgstr "找到的零件"
 
-#: ui/codex_screen.gd:1092
+#: ui/codex_screen.gd:1111
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:1093
+#: ui/codex_screen.gd:1112
 msgid "Distance traveled"
 msgstr "行进距离"
 
-#: ui/codex_screen.gd:1094
+#: ui/codex_screen.gd:1113
 msgid "Memory shards read"
 msgstr "读过的记忆碎片"
 
-#: ui/codex_screen.gd:1095
+#: ui/codex_screen.gd:1114
 msgid "Codex entries"
 msgstr "图鉴条目"
 
-#: ui/codex_screen.gd:1099
+#: ui/codex_screen.gd:1118
 msgid "Progress"
 msgstr "进度"
 
-#: ui/codex_screen.gd:1100
+#: ui/codex_screen.gd:1119
 msgid "Upgrades bought"
 msgstr "购买的升级"
 
-#: ui/codex_screen.gd:1101
+#: ui/codex_screen.gd:1120
 msgid "Field notes logged"
 msgstr "已记录的野外笔记"
 
-#: ui/codex_screen.gd:1102
+#: ui/codex_screen.gd:1121
 msgid "Projects known"
 msgstr "已掌握的项目"
 
-#: ui/codex_screen.gd:1103
+#: ui/codex_screen.gd:1122
 msgid "Paid projects finished"
 msgstr "自费完成的研究"
 
-#: ui/codex_screen.gd:1105
+#: ui/codex_screen.gd:1124
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:1158
+#: ui/codex_screen.gd:1177
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1178
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:1163
+#: ui/codex_screen.gd:1182
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1192
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -16094,8 +16098,8 @@ msgid "Old TV Visions"
 msgstr "旧电视的画面"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
+msgid "Some old TVs still flicker in the junk. Tune them in."
+msgstr ""
 
 #: data/museum.json:exhibits[ferry].name
 msgid "Night Ferry Kit"
@@ -23672,6 +23676,42 @@ msgstr "把 Anvil 全部清理干净"
 msgid "When the last hex is clean, the last furnace can go out."
 msgstr "等最后一个六角格清理干净，最后一座熔炉就能熄灭了。"
 
+#: data/planets/anvil/visions.json:visions[anvil_meadow].name
+msgid "The red meadows"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].desc
+msgid "Anvil was red before anyone built a furnace on it. It was the leaves."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].wren
+msgid "All that red, and not one flake of it was rust."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].name
+msgid "The night of lanterns"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].desc
+msgid "Once a year the furnaces were banked, so that people could see the stars. Everyone let a lantern go."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
+msgid "One night a year they let the sky in. You are giving it back, {name}."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].name
+msgid "The last light on"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].desc
+msgid "The office emptied one window at a time. Somebody forgot to tell the night shift."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].wren
+msgid "One light left on. He was still counting, all this time."
+msgstr ""
+
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
 msgstr "两个太阳"
@@ -24608,6 +24648,42 @@ msgstr "Ochre 到 100%"
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "最后一片地面了。清完之后，泉水会冲出来，流过整个矿坑。"
 
+#: data/planets/ochre/visions.json:visions[ochre_river].name
+msgid "The river"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_river].desc
+msgid "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_river].wren
+msgid "There was a whole river. That spring is the last of it, {name}."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].name
+msgid "First shift"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].desc
+msgid "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].wren
+msgid "They sang on the way down. The records never mentioned that."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].name
+msgid "The last convoy"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].desc
+msgid "The trucks left Ochre at dusk, one behind the other. One of them had not been told."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].wren
+msgid "He kept his lights on for them. Of course he did."
+msgstr ""
+
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
 msgstr "冰封的营地"
@@ -24668,7 +24744,7 @@ msgstr "这里的每条管道都朝同一个方向。我们去看看通向哪里
 msgid "Melt Works can turn ice into fuel again."
 msgstr "融冰厂又能把冰变成燃料了。"
 
-#: data/planets/rime/chapters.json:chapters[rime_heart].title
+#: data/planets/rime/chapters.json:chapters[rime_heart].title data/planets/rime/visions.json:visions[rime_heart].name
 msgid "The warm heart"
 msgstr "温暖的内核"
 
@@ -25059,6 +25135,38 @@ msgstr "把 Rime 清理到 50%"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "Rime 达到 50%"
+
+#: data/planets/rime/visions.json:visions[rime_heart].desc
+msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_heart].wren
+msgid "They drilled for the heat. I do not think they ever looked."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].name
+msgid "The lake that never froze"
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].desc
+msgid "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].wren
+msgid "So that is what a lake sounds like. I had always wondered."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].name
+msgid "The first snow"
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].desc
+msgid "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].wren
+msgid "They thought it was a gift. It was the heat, leaving."
+msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].title
 msgid "The harbour radio"
@@ -25803,6 +25911,45 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].name
+msgid "The reef awake"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].desc
+msgid "On a warm night the whole reef lit itself. Everything that lived there came out to see."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].wren
+msgid "It made its own light. We only have to give it clean water."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
+msgid "The evening ferry"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].desc
+msgid "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].wren
+msgid "They counted the boats in every night. I like these people."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].name
+msgid "The gardeners"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].desc
+msgid "It rained on the day they planted the mangroves. The last boat waited until they were done."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
+msgid "They knew they would never see them grown. You have, {name}."
+msgstr ""
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
 
 #~ msgid "The Cradle is home."
 #~ msgstr "Cradle号到家了。"

@@ -27,6 +27,16 @@ Pictures without loading a planet: `tools/museum_preview.tscn` with `--museum-pl
 command). The whole way to a built hall: `--fresh --orbit --no-intro --open-planets --walk-museum --museum-guide
 --save-dir=walk_museum --orbit-planet=<id>`; it also checks that nothing of the base stands in the hall.
 
+## Old TVs and their visions
+
+| To change | Where |
+|---|---|
+| Which bases have a TV, how far from the pad, which vision it shows | `slots` in `data/planets/<id>/visions.json` (Verdance: `data/visions.json`, which also explains every key) |
+| A vision's name, text and WREN's line | `visions` in the same file |
+| What is seen and heard | `story/visions/<scene>.gd`, one file each: `make()`, `files()`, `BEDS`, `bed()`. Verdance's are in `story/vision_scenes.gd` |
+| A new vision | An entry in `visions`, a slot for it, and its scene file. The Codex, the Museums and the counts follow |
+| How it is watched | `story/vision_player.gd` |
+
 ## Hubs: what each town is for (v6hubs)
 
 Everything about a planet's hubs is in `data/planets.json`, under the planet's id.
