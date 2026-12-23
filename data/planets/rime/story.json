@@ -1,0 +1,11 @@
+{
+  "_doc": "[rime-story] Rime's block of data/story_arc.json (planets.rime): only the keys that change. The lists replace the shared ones, so each keeps its first line as it was and adds one. arrive: said on the first landing. half is left as it is: the diary gets exactly one reply (tests/test_story_arc.gd). leave: the first line plays in the last stretch before 15%, the rest at the exit beat, before 'Anvil is next'. The second leave line answers the arrival line (what a lake sounds like).",
+  "arrive": [
+    "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.",
+    "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."
+  ],
+  "leave": [
+    "I found the order to drain the heat. It came from the head office on Anvil.",
+    "Listen, Lumi. Water, moving under the ice. That is what a lake sounds like."
+  ]
+}

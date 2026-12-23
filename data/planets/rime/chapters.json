@@ -1,0 +1,26 @@
+{
+  "_doc": "[rime-story] Rime's chapters (story/chapters.gd; the same entries as data/chapters.json \"rime\"). starts_at is a step id of Rime's card (data/planets/rime/route.json), or hub_fly_N / hub_wake_N of its generated base steps. Lines: WREN's voice, short and plain, under 70 characters.",
+  "chapters": [
+    {"id": "rime_frozen_camp", "title": "The frozen camp", "starts_at": "rime_camp",
+     "line": "Cold down there, Lumi. Start close to the camp.",
+     "done": "Drill Camp has a voice, a Heater and a little Ice."},
+    {"id": "rime_steam", "title": "Steam on the horizon", "starts_at": "hub_fly_2",
+     "line": "See that steam? Something at Thaw Springs is still warm.",
+     "done": "Thaw Springs is awake, and the camp has heat."},
+    {"id": "rime_crew", "title": "A crew for the cold", "starts_at": "rime_base3",
+     "line": "This frost holds on to its trash. We need a plow.",
+     "done": "A Frost Plow is working the ice at Drill Camp."},
+    {"id": "rime_fuel", "title": "Ice for the rocket", "starts_at": "hub_fly_3",
+     "line": "This ice is frozen fuel, Lumi. Derrick Nine used to cut it.",
+     "done": "Derrick Nine and Lantern Lake are awake."},
+    {"id": "rime_follow", "title": "Follow the pipes", "starts_at": "rime_pipes",
+     "line": "Every pipe here runs the same way. Let's see where.",
+     "done": "Melt Works can turn ice into fuel again."},
+    {"id": "rime_heart", "title": "The warm heart", "starts_at": "hub_fly_6",
+     "line": "The Borehole goes all the way down. I want to see why.",
+     "done": "We know what the miners took, and the domes are warm."},
+    {"id": "rime_office", "title": "Signed by head office", "starts_at": "rime_exit",
+     "line": "Every memo on this moon has the same stamp. Whose is it?",
+     "done": "Rime is warming, and the way to Anvil is open."}
+  ]
+}
