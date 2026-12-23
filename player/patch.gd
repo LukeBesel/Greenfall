@@ -272,7 +272,7 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
 	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
-		if _is_shut():
+		if _is_shut() or is_indoors():
 			_rescue()
 			return
 		# [bughunt] Not a pocket, but an islet with the sled left out over the lake: it comes to him.
@@ -312,6 +312,20 @@ func _is_shut() -> bool:
 	return t.shut_in(global_position, _junk_node(), can_hover_water())
 
 
+## [bughunt] He is shut in a building: a base went up a level round him, and its new office stood where
+## he did. It is roomier than a pocket, so _is_shut said no, and its walls held him for good.
+func is_indoors() -> bool:
+	var t: TargetReach = TargetReach.for_world(world, true, self)
+	return t != null and t.indoors(global_position, _junk_node(), can_hover_water())
+
+
+## [bughunt] SiteManager calls this when a base has been rebuilt: out of the building that now stands
+## round him, to the nearest open ground.
+func step_out_of_buildings() -> void:
+	if sphere_motor != null and is_inside_tree() and can_process() and is_indoors():
+		_rescue()
+
+
 func _junk_node() -> Node:
 	var g: Variant = world.get("orbit").get("globe") if world.get("orbit") != null else null
 	return g.get("junk_view") as Node if g is Object else null
@@ -328,7 +342,8 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.shut_in(p, soft, hover))
+	var room: Dictionary = t.last_room if t.indoors(from, soft, hover) else {}
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.in_room(room, p) or t.shut_in(p, soft, hover))
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)

@@ -270,6 +270,9 @@ func _surface_h(d: Vector3, soft: Node) -> float:
 	return ((hit["position"] as Vector3) - g).dot(d)
 
 
+var last_room: Dictionary = {}  # where the last shut_in() that said yes could walk: see in_room()
+
+
 ## [v11jump] Lumi hopped in here: is there a WALKING way out? A flood over free ground with the
 ## colliders counted (0.5 m steps) from d; true when it never gets `r_m` away (he is shut in by
 ## walls, props or water). Junk does not count: heaps and loose pieces (`soft`: the junk view) go as
@@ -289,10 +292,13 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0
+	var gone: Dictionary = {}
+	last_room = {}
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 	while not stack.is_empty() and n < 2500:
 		var at: Vector2i = stack.pop_back()
 		n += 1
+		gone[at] = true
 		if at.x * at.x + at.y * at.y >= lim * lim:
 			return false
 		var nxt: Array[Vector2i] = []
@@ -317,7 +323,40 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			nxt.append(q)
 		nxt.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
 		stack.append_array(nxt)
+	if n < 2500:
+		last_room = {"frame": f, "step": step, "at": gone}
 	return n < 2500  # a big walled area is a lot of ground, not a pocket
+
+
+## Indoors with no way out: something overhead, and the flood of shut_in never gets out of the room,
+## however roomy (the site office on Ochre is 25 m long: from its middle no wall is within shut_in's 9 m).
+const ROOF_M: float = 40.0
+const ROOM_M: float = 18.0
+const ROOM_STEP_M: float = 0.8  # under PROBE's 0.9: no wall between two steps is missed
+
+
+func indoors(p: Vector3, soft: Node = null, hover: bool = false) -> bool:
+	if space == null:
+		return false
+	var u: Vector3 = p.normalized()
+	var q := PhysicsRayQueryParameters3D.create(p + u * ROOF_M, p + u, PhysLayers.WORLD)  # from above: a roof's top always stops it
+	if ignore is CollisionObject3D:
+		q.exclude = [(ignore as CollisionObject3D).get_rid()]
+	return not space.intersect_ray(q).is_empty() and shut_in(u, soft, hover, ROOM_M, ROOM_STEP_M)
+
+
+## Whether p lies on the ground the last shut_in() that said yes went over (`room`: its last_room), or
+## a step off it: against the wall there is floor its grid did not land on.
+func in_room(room: Dictionary, p: Vector3) -> bool:
+	if room.is_empty():
+		return false
+	var f: Basis = room["frame"]
+	var at := Vector2i(roundi(p.dot(f.x) / float(room["step"])), roundi(p.dot(f.z) / float(room["step"])))
+	for x: int in [-1, 0, 1]:
+		for y: int in [-1, 0, 1]:
+			if (room["at"] as Dictionary).has(at + Vector2i(x, y)):
+				return true
+	return false
 
 
 ## The nearest ground point to p that is free and leads out (p's own ground point when it does),
