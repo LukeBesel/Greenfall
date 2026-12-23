@@ -126,7 +126,7 @@ func test_tower_comes_before_wrens_first_line() -> void:
 func test_optional_bases_each_have_a_step() -> void:
 	var by_site: Dictionary = {}
 	for g: Dictionary in _steps(_route()["objectives"]) + _steps(_route()["goals"]):
-		if g["type"] == "flag":
+		if g["type"] == "flag" and g.has("site"):
 			assert_eq(str(g["key"]), "hub_woken_%d" % int(g["site"]), g["id"])
 			by_site[int(g["site"])] = g
 	for h: Dictionary in _hubs():
@@ -216,3 +216,52 @@ func test_no_line_is_said_twice() -> void:
 	for d: Dictionary in Economy.read_json("res://data/objectives.json").get("objectives", []):
 		for ln: String in d.get("lines", []):
 			assert_false(seen.has(ln), "Verdance says it too: " + ln)
+
+
+# --- The end of the story (planet/planets/tidewell/harbour_answer.gd) --------------------------------
+
+func test_the_story_ends_with_the_reply_after_the_last_island() -> void:
+	var card: Array = PlanetSteps.objectives([], "tidewell")
+	var ids: Array = card.map(func(d: Dictionary) -> String: return str(d["id"]))
+	assert_eq(ids.back(), "tw_answer", "the story's last step")
+	assert_gt(ids.find("hub_wake_%d" % HubPlan.main_total("tidewell")), ids.find("tw_pct25"),
+		"the last island comes after the mark that opens Rime")
+	var said: Dictionary = _read(DIR + "story.json")
+	assert_gt((said["answer"] as Array).size(), 1)
+	assert_ne(str(said["answer_toast"]), "")
+
+
+func test_the_tower_takes_the_reply_only_while_the_card_asks() -> void:
+	var old: Dictionary = GameState.flags.duplicate(true)
+	GameState.flags.erase("tw_harbour_answered")
+	var src := GDScript.new()
+	src.source_code = "extends Node\nvar interactables\nvar objectives\nvar wren\n"
+	src.reload()
+	var world: Node = src.new()
+	add_child_autofree(world)
+	var use := Interactables.new()
+	world.add_child(use)
+	world.set("interactables", use)
+	var tower := SignalTower.new()
+	tower.name = "SignalTower"
+	world.add_child(tower)
+	var steps := Objectives.new()
+	autofree(steps)
+	steps.revealed = true
+	steps.chain = PlanetSteps.objectives([], "tidewell")
+	world.set("objectives", steps)
+	var reply: Node = (load("res://planet/planets/tidewell/harbour_answer.gd") as GDScript).new()
+	world.add_child(reply)
+	reply.call("_process", 0.1)
+	assert_eq(use.count(), 1, "the tower has the reply to give")
+	steps.step = steps.chain.size() - 2
+	assert_false(reply.call("open"), "not before the last step")
+	steps.step = steps.chain.size() - 1
+	assert_true(reply.call("open"))
+	assert_eq(steps.value_of(steps.current()), 0.0)
+	reply.call("answer")
+	assert_true(GameState.flags.get("tw_harbour_answered", false))
+	assert_eq(steps.value_of(steps.current()), 1.0, "the step is done")
+	assert_false(reply.call("open"), "asked once")
+	await wait_seconds(3.2)
+	GameState.flags = old

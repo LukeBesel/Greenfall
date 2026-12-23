@@ -233,7 +233,7 @@ func test_a_route_step_shows_its_own_hint_once_the_player_is_stuck() -> void:
 # --- Percent steps, side bases and markers -------------------------------------------------------------
 
 func test_the_route_itself_says_where_a_flight_or_a_visit_is_offered() -> void:
-	var offers := {"ochre": ["ochre_power"], "tidewell": ["tw_pct10", "tw_pct15"], "rime": ["rime_pipes"], "anvil": ["anvil_trail"]}
+	var offers := {"ochre": ["ochre_power"], "tidewell": ["tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"], "rime": ["rime_pipes"], "anvil": ["anvil_trail"]}
 	for planet: String in OTHERS:
 		var chain := PlanetSteps.objectives([], planet)
 		assert_eq(chain.filter(Objectives.offers_survey_flight).map(func(d: Dictionary) -> String: return d.id), offers[planet])
