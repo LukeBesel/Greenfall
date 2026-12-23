@@ -249,7 +249,7 @@ func play(id: String, still: bool = false) -> bool:
 	_whole = not still and not Settings.reduced_motion and Vector2(rv.position.x, rv.position.z).length_squared() < 0.0001 \
 		and not (str(unit["mode"]) == "work" and str(unit["role"]) in CrewTending.ROLES)
 	if act["follow"]:
-		if not _whole or is_instance_valid(_walking) or crew == null or str(unit["type"]) in SphereRobotKinds.AFLOAT:
+		if not _whole or stage(bot) != PARKED or is_instance_valid(_walking) or crew == null or str(unit["type"]) in SphereRobotKinds.AFLOAT:
 			return false
 		_walking = self
 	_act = act
@@ -359,8 +359,11 @@ func answer(to: BotCharacter) -> void:
 func _leave_behind(bot: SphereBot, rv: RobotVisual, id: String) -> void:
 	if crew == null or crew.surface == null or not _whole or str(unit["type"]) in SphereRobotKinds.AFLOAT:
 		return
-	var behind: float = float(((BotCharacterBook.of(planet)["props"] as Dictionary)[id] as Dictionary)["behind"])
-	var d: Vector3 = crew.surface.up_at(rv.to_global(Vector3(0, 0, behind)))
+	var prop: Dictionary = (BotCharacterBook.of(planet)["props"] as Dictionary)[id]
+	var aside: float = float(prop.get("aside", 0.0))  # to Lumi's side, or the robot would hide it
+	if is_instance_valid(crew.focus) and rv.to_local(crew.focus.global_position).x < 0.0:
+		aside = -aside
+	var d: Vector3 = crew.surface.up_at(rv.to_global(Vector3(aside, 0, float(prop["behind"]))))
 	var up: Vector3 = crew.surface.ground_normal(d)
 	var at: Vector3 = crew.surface.ground(d) + d * rv._floor_up
 	# Its front (-z) to the robot that made it.

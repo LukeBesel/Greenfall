@@ -3,7 +3,7 @@ extends Node3D
 ##   REPO=... xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
 ##     --fixed-fps 12 res://tools/robot_character_preview.tscn -- --no-intro --robot-character=sand_sifter:heap --out=/abs/prefix
 ## --robot-character=MODEL          the model's own habits one after another, Lumi beside it
-## --robot-character=MODEL:ACT      one act (any of data/robot_character.json "acts")
+## --robot-character=MODEL:ACT      one act, or several as ACT+ACT (any of data/robot_character.json "acts")
 ## --robot-character=MODEL:things   every found thing on that model, in a row
 ## --robot-character=all:things     one of each model, each with another found thing
 ## --rc-planet=ochre (default: the model's planet)  --rc-look=salvage|restored|modern|hover  --rc-work (drives slowly at work)
@@ -22,6 +22,7 @@ var _lumi: Node3D
 var _cam: Camera3D
 var _bot: SphereBot
 var _char: BotCharacter
+var _mate: BotCharacter  # for "meet"
 var _acts: PackedStringArray = []
 var _frame: int = 0
 var _shot: int = 0
@@ -50,16 +51,18 @@ func _ready() -> void:
 		return
 	_bot = _robot(model, "Preview", Vector3.ZERO)
 	_char = _bot.get_node("Character")
-	_lumi_from = Vector3(1.7, 0, -1.5)
+	_lumi_from = Vector3(2.3, 0, 0.5)
 	if what != "":
-		_acts = [what]
+		_acts = what.split("+")
 	else:
 		for h: Dictionary in ((BotCharacterBook.of(_planet)["models"] as Dictionary)[model] as Dictionary)["habits"]:
 			if not _acts.has(str(h["act"])):
 				_acts.append(str(h["act"]))
-	if _acts[0] in ["meet"]:
-		_robot(model, "Mate", Vector3(-1.9, 0, -0.6))
-	_view(Vector3(-2.3, 2.1, -4.3), Vector3(0.1, 0.45, 0))
+	if _acts.has("meet"):
+		_mate = _robot(model, "Mate", Vector3(-1.9, 0, -0.6)).get_node("Character")
+	# From Lumi's side, as in play; for a walk from the other side, or he would roll into the camera.
+	var walk: bool = _acts.has("follow") or _acts.has("drum_twirl")
+	_view(Vector3(-2.3, 2.1, -4.3) if walk else Vector3(3.3, 2.3, -3.9), Vector3(0.1, 0.45, 0) if walk else Vector3(0.35, 0.4, 0.2))
 
 
 func _robot(model: String, robot_name: String, at: Vector3) -> SphereBot:
@@ -106,7 +109,7 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 		return
 	# Lumi rolls up beside it, and for "follow" goes for a walk.
-	var act_n: String = _acts[mini(_shot_act(), _acts.size() - 1)]
+	var act_n: String = _acts[0]
 	var at: Vector3 = _lumi_from
 	if act_n == "follow" or act_n == "drum_twirl":
 		at += Vector3(-0.35, 0, -1.0) * clampf(_act_t - 0.4, 0.0, 4.2) * 0.95
@@ -128,16 +131,12 @@ func _process(delta: float) -> void:
 	if _act_t == 0.0:
 		BotCharacter._next_ms = 0
 		if _acts[0] == "meet":
-			_char._mate = _crew.get_child(1).get_node("Character")
+			_char._mate = _mate
 		print("[character] %s %s: %s" % [_bot.visual.get("type_id"), _acts[0], _char.play(_acts[0])])
 	_act_t += delta
 	if _frame % int(DevHooks.get_f("rc-every", 3.0)) == 0:
-		_save("_%03d" % _shot)
+		_save("_%03d_%s" % [_shot, _acts[0]])
 		_shot += 1
-
-
-func _shot_act() -> int:
-	return 0
 
 
 func _save(tail: String) -> void:
@@ -152,8 +151,9 @@ func _stage() -> void:
 	env.environment.background_color = (GROUND[_planet] as Color).lightened(0.35)
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.environment.ambient_light_color = Color(1.0, 0.92, 0.8)
-	env.environment.ambient_light_energy = 0.45
+	env.environment.ambient_light_energy = 0.25 if _planet == "rime" else 0.45  # snow burns out
 	env.environment.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.environment.tonemap_exposure = 0.72
 	add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-46, 152, 0)

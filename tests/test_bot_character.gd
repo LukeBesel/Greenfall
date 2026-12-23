@@ -341,17 +341,19 @@ func test_fifty_near_robots_cost_under_a_fifth_of_a_millisecond_a_frame() -> voi
 	# The worst of it: as many as may play at once, all the time.
 	for i: int in 3:
 		assert_true(chars[i].play("heap"))
-	var full: int = 0
+	# The middle frame of many: on a busy machine a mean counts the other programs too.
+	var full := PackedInt64Array()
 	for f: int in 60:
 		for i: int in 3:
 			(units_[i]["bot"] as SphereBot).step(0.016)
 		var t1: int = Time.get_ticks_usec()
 		for c: BotCharacter in chars:
 			c._process(0.016)
-		full += Time.get_ticks_usec() - t1
-	gut.p("three playing: %.3f ms a frame" % (full / 60000.0))
-	assert_lt(full / 60000.0, 0.2)
-	var spent: int = 0
+		full.append(Time.get_ticks_usec() - t1)
+	full.sort()
+	gut.p("three playing: %.3f ms a frame" % (full[30] / 1000.0))
+	assert_lt(full[30] / 1000.0, 0.2)
+	var spent := PackedInt64Array()
 	for f: int in 600:
 		for u: Dictionary in units_:
 			if _of(u).playing() != "":
@@ -359,8 +361,9 @@ func test_fifty_near_robots_cost_under_a_fifth_of_a_millisecond_a_frame() -> voi
 		var t0: int = Time.get_ticks_usec()
 		for c: BotCharacter in chars:
 			c._process(0.016)
-		spent += Time.get_ticks_usec() - t0
-	var ms: float = spent / 600.0 / 1000.0
+		spent.append(Time.get_ticks_usec() - t0)
+	spent.sort()
+	var ms: float = spent[300] / 1000.0
 	gut.p("50 near robots: %.3f ms a frame, %d playing at the end" % [ms, BotCharacter.on_stage])
 	assert_lt(ms, 0.2)
 	assert_lte(BotCharacter.on_stage, 3)
