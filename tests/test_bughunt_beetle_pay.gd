@@ -89,3 +89,22 @@ func test_a_kill_is_not_production_income() -> void:
 	assert_eq(GameState.income_rate(), 0.0, "no income came in: the rate stays")
 	assert_eq(GameState.production_earnings(), 500.0, "nothing was produced")
 	assert_eq(WorldEvents.progress_cubes(90.0), request, "the next Request pays what it paid before the kill")
+
+
+## Parts are shared by all planets of a campaign, cubes are the world's own. A kill pays cubes now,
+## so an older world file (a .bak, a cloud copy, an older checkpoint) has neither the flag nor the
+## cubes and its beetle must still be there to pay. The Parts receipt a kill used to write told
+## that older world "already paid", and the cubes were gone with the beetle.
+func test_an_older_world_file_keeps_its_unpaid_beetle() -> void:
+	SaveManager.slot = 0
+	CradleMode.profile = {"worlds": [{"slot": 0, "index": 0}, {"slot": 1, "index": 1, "planet": "ochre"}], "current": 0,
+		"campaign_parts": {"rev": 3, "amount": [5.0, 0], "slots": [0, 1]}}
+	assert_true(CradleMode.CampaignParts._active(), "the shared Parts wallet is in use")
+	assert_true(Beetles.claim(GameState.flags, 173))
+	# Later a Part is found: the profile's wallet moves on.
+	CradleMode.profile["campaign_parts"]["rev"] = 4
+	# The world file of before the kill is loaded: no flag, no cubes, an older wallet receipt.
+	GameState.flags = {}
+	Settlement.reconcile({"campaign_parts": {"rev": 3, "amount": [5.0, 0], "slots": [0, 1]}})
+	assert_false(GameState.flags.has("scrap_beetle_173"), "its beetle was never paid in this world")
+	assert_true(Beetles.claim(GameState.flags, 173), "so it can still pay")
