@@ -990,6 +990,56 @@ func test_full_planet_still_lets_a_new_base_hire_its_first_robot() -> void:
 		GameState.orbit["hub_plan"] = plan
 
 
+## Many bases of Ochre, Tidewell and Anvil ask for two robots before they can be woken, one of them for
+## a Dredger. On a full planet only the first robot had a place, so the base stayed asleep for good.
+func test_full_planet_still_hires_every_robot_a_new_base_asks_for() -> void:
+	var fleet := SphereFleet.new()
+	fleet.crew = _crew()
+	add_child_autofree(fleet)
+	Research.grant("salvage_logic")
+	Research.grant(Research.robot_requirement("dredger"))
+	_give(1e7, 1e6)
+	var plan: Variant = GameState.orbit.get("hub_plan")
+	var old := PlanetCfg.current
+	GameState.orbit.erase("hub_plan")
+	fleet.crew.hubs = PackedInt32Array(range(100, 4100, 200))
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	fleet.crew.focus = lumi
+	var full := tr("No room for more robots.")
+	var several := 0
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		PlanetCfg.current = pid
+		fleet.crew.from_dict({})
+		while fleet.robot_total() < fleet.planet_cap():
+			fleet.crew.spawn("haulbug", 0, 100, 100)
+		for entry: Dictionary in HubPlan.entries(pid):
+			var site: int = int(entry["site"])
+			for step: Dictionary in HubPlan.chain(pid, site):
+				if step["do"] != "robot":
+					continue
+				var hub: int = fleet.crew.hubs[site]
+				var where := "%s, base %d" % [pid, site]
+				lumi.global_position = fleet.crew.surface.center_fn.call(hub) * _g5.radius_m
+				var own := str(step.get("kind", "scoopie"))
+				if own != "scoopie":  # another robot came first: the one it asks for still has a place
+					fleet.crew.spawn("scoopie", 0, hub, hub)
+					assert_eq(fleet.build_block_reason("scoopie"), full, where + ": not what it asks for")
+				for k: int in int(step["count"]):
+					assert_eq(fleet.build_block_reason(own), "", "%s: robot %d of %d" % [where, k + 1, int(step["count"])])
+					if k == int(step["count"]) - 1:
+						GameState.flags["bay_orders_" + pid] = {str(site): {"type": own, "left": 60.0}}
+						assert_eq(fleet.build_block_reason(own), full, where + ": the last one is on order")
+						GameState.flags.erase("bay_orders_" + pid)
+					fleet.crew.spawn(own, 0, hub, hub)
+				assert_eq(fleet.build_block_reason(own), full, where + ": it has what it asks for")
+				several += int(int(step["count"]) > 1)
+	assert_gt(several, 0, "some bases ask for two")
+	PlanetCfg.current = old
+	if plan != null:
+		GameState.orbit["hub_plan"] = plan
+
+
 ## The Fabricator can fill a planet before its card asks for the planet's own robot ("Run 8 Sand
 ## Sifters"): with no room for the last of them the card stood on that step for good.
 func test_full_planet_still_builds_the_robot_the_card_asks_for() -> void:
