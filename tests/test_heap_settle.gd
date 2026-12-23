@@ -242,3 +242,22 @@ func test_what_lies_on_a_bitten_piece_comes_down_with_it() -> void:
 		pass_test("no piece of this heap takes two bites")
 		return
 	assert_eq(_hanging(view, p), "")
+
+
+## A heap spreads over a few frames. When a robot takes a piece of it in between, the field stacks it
+## by discs on a coarser map; the spreading then went on past that map's end, every frame.
+func test_a_heap_stacked_again_while_it_spreads_starts_over() -> void:
+	var view := _view()
+	var p: TrashPiles.Pile = _heaps(view.sfield, 1)[0]
+	var on := PackedByteArray()
+	on.resize(p.pids.size())
+	on.fill(1)
+	p.spread = false
+	p.spread_at = 0
+	HeapSettle.spread(p, on, 0.5, p.ex_half - 0.3, 1)
+	assert_between(p.spread_at, 1, p.pids.size() - 1, "partly spread")
+	TrashPiles.stack(p, on)
+	assert_ne(p.n, p.ex_n, "the discs' map has other cells")
+	HeapSettle.spread(p, on, 0.5, p.ex_half - 0.3)
+	assert_eq(p.spread_at, p.pids.size(), "it spreads to its last piece")
+	assert_eq(p.heights.size(), p.ex_n * p.ex_n, "on the map its shapes are laid on")

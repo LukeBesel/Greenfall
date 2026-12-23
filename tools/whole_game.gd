@@ -12,6 +12,8 @@ extends RefCounted
 ##   --whole-game=museum
 ##       builds this planet's Museum from the workbench's list with the money that is there, then quit
 ##       and Continue.
+##   --whole-game=visit --whole-game-to=0
+##       flies to a planet Lumi has been to, by the map, and checks its crew and pay.
 ## Prints [whole-game] lines and exits 1 on a failure. It gives no money, robots, land or bases; it does
 ## set Lumi down beside the rocket instead of walking there.
 
@@ -41,6 +43,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _fly(so)
 		"museum":
 			await _museum(so)
+		"visit":
+			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
 			WalkPlanets._check(false, "a stage called '%s'" % stage)
 	WalkPlanets._fails.append_array(WalkTravel._fails)
@@ -166,6 +170,30 @@ static func _fly(so: SliceOrbit) -> void:
 	WalkPlanets._check(Homeward.current_planet() == to, "on %s again" % tn)
 	_same(WalkBases._staff(so), fresh, "%s's crew, not given twice" % tn)
 	WalkPlanets._check(_money() >= purse - 1.0 and _money() < purse + 1.0e5, "%s's money is as it was left (%.0f, was %.0f)" % [tn, _money(), purse])
+	so = await _again(so)
+	if so != null:
+		_say("end", so)
+
+
+## To a planet Lumi has been to: the robots recorded in its save are there, and paid for the time away.
+static func _visit(so: SliceOrbit, to: int) -> void:
+	var tn: String = Homeward.planet_name(to)
+	WalkPlanets._check(Homeward.world_of(to) >= 0 and to != Homeward.current_planet(), "%s is a planet Lumi has been to" % tn)
+	if Homeward.world_of(to) < 0:
+		return
+	var world: Dictionary = CradleMode.worlds()[Homeward.world_of(to)]
+	var crew: int = (RemoteProgress.snapshot(world).get("robots", []) as Array).size()
+	var clean: float = Homeward.clean_share(to)
+	print("%s %s before: %d robots, %.2f%% clean, %.0f s away" % [TAG, tn, crew, clean * 100.0, RemoteProgress.away_s(world)])
+	if not await WalkPlanets._choose_flight(so, to):
+		return
+	so = await WalkPlanets._next_world(so.w.get_tree(), tn)
+	if so == null:
+		return
+	WalkPlanets._check(Homeward.current_planet() == to and Currencies.local_name() == WalkPlanets.tr_(WalkPlanets.MONEY[to]), "on %s with its own money" % tn)
+	WalkPlanets._check(WalkBases._staff(so).size() == crew, "%s: %d robots, %d in its save" % [tn, WalkBases._staff(so).size(), crew])
+	WalkPlanets._check(Homeward.clean_share(to) >= clean - 0.0001, "%s: %.3f%% clean, %.3f%% on the map before" % [tn, Homeward.clean_share(to) * 100.0, clean * 100.0])
+	WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
 	so = await _again(so)
 	if so != null:
 		_say("end", so)
