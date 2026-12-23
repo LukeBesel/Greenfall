@@ -233,7 +233,8 @@ func _stand(s: Shown, again: bool = false) -> void:
 		MoundColliders.update(s.body, Vector3.ONE, false)
 		s.stain.modulate.a = clampf(0.35 + p.left, 0.0, 1.0)
 		return
-	var hull: PackedVector3Array = p.outline if not p.outline.is_empty() else TrashPiles.hull(p)
+	# A copy: it is turned below, and the outline may be asked for again.
+	var hull: PackedVector3Array = p.outline.duplicate() if not p.outline.is_empty() else TrashPiles.hull(p)
 	# The heap's map lies in its cell's frame; the body in the heap's own (the two differ by a turn).
 	var turn: Basis = s.root.global_basis.inverse() * SphereGrid.frame(field.grid.centers[p.cell])
 	for k: int in hull.size():
