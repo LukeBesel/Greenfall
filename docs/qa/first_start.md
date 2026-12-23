@@ -45,7 +45,7 @@ Reading the last files beside the graphics preparation was tried too: 2.5 s less
 | --- | --- |
 | **The first world's files are read while the scripts compile.** Compiling uses one core, and the others were idle. About 150 of the 226 files are in by the time the scripts are | `autoload/FirstPicture.gd`, `data/first_files.json` |
 | **Files are read on threads of their own.** Godot's `load_threaded_request` lets about a third of the workers load, which is one file at a time on a small computer | `systems/file_line.gd` |
-| **A wait serves the renderer.** A model's file makes its pipelines on its thread and waits for the main thread, which used to answer once a frame | `BuildBudget.wait_while` |
+| **A wait serves the renderer.** A model's file makes its pipelines on its thread and waits for the main thread, which used to answer once a frame. While the scripts compile it now answers at least as long as the last picture took: at 1920 x 1080 in the cloud a picture took longer than the 12 ms set aside, and the scripts and files weren't in after 60 s, instead of 11 s | `BuildBudget.wait_while`, `autoload/FirstPicture.gd` |
 | **The made-up sounds ship ready-made** (9 MB). They were computed at every start | `audio/made_sounds.gd`, `audio/made/` |
 | **Developer tools stay out of the start.** The game named them by class, so Godot compiled 55 scripts, a tenth of the code, that a player never uses | `DevHooks.tool()` |
 
