@@ -579,6 +579,8 @@ static func run(rt: Node, check: Callable) -> void:
 	var scope: Telescope = Telescope.of(s1)
 	check.call("orbit_telescope_at_anchor", true, scope != null and scope.door_point().distance_to(so1.yard_point("telescope")) < 3.0)
 	var ex: ExtrasDirector = ExtrasDirector.of(s1)
+	if ex and ex.radio:
+		(s1.get("orbit") as SliceOrbit)._seat_radio(ex.radio)  # off the deck, as the base upgrade does it
 	check.call("orbit_radio_on_anchor", true, ex != null and ex.radio != null and ex.radio.global_position.distance_to(so1.yard_point("radio")) < 0.1)
 	if ex and ex.radio:
 		ex.radio.set_built(true, false)
