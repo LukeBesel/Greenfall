@@ -150,3 +150,29 @@ func test_the_trash_bin_with_no_upgrade_to_buy_takes_no_key() -> void:
 	assert_eq(yard.interactables.prompt(Vector3.ZERO), bin[0])
 	assert_true(yard.interactables.try_use(Vector3.ZERO))
 	assert_eq(used, ["cat", "bin"] as Array[String])
+
+
+## A on a controller is use and hop. Real presses are read by both in the same tick.
+class PadInput extends FeelProbe.FeelInput:
+	func interact_pressed() -> bool:
+		return interact
+
+
+func test_a_line_to_read_does_not_hold_lumi_on_the_ground() -> void:
+	var yard := _yard()
+	var p := _pilot(yard)
+	p.input = PadInput.new()
+	(p.input as PadInput).interact = true
+	p.prompt = "~ Bolt: cleaning"
+	assert_false(p.has_use_target(), "what a robot is doing is nothing to use")
+	assert_false(p._use_takes_press(), "so A is the hop")
+	p.prompt = "E   open the Bot Bay"
+	assert_true(p._use_takes_press(), "a prompt with a key still has A")
+	# The press that hopped uses nothing (the landmark's answer came with every hop beside it).
+	p.prompt = LINE
+	p._hop_frame = Engine.get_physics_frames()
+	p._handle_interact()
+	assert_eq(yard.uses, 0)
+	p._hop_frame = -1
+	p._handle_interact()
+	assert_eq(yard.uses, 1, "E alone still answers")
