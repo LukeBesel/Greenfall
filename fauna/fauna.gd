@@ -3017,11 +3017,13 @@ func _rat_fix() -> Basis:
 
 
 func _put_glow(p: Vector3, a: float) -> void:
+	if a > 0.02 and is_instance_valid(_cam):  # close to the lens one would fill the view: it dims away there
+		a *= smoothstep(0.9, 3.2, _l(_cam.global_position).distance_to(p))
 	if a <= 0.02:
 		return
 	if _glow == null:
 		var q := QuadMesh.new()
-		q.size = Vector2(0.14, 0.14)
+		q.size = Vector2(0.1, 0.1)
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
@@ -3032,7 +3034,8 @@ func _put_glow(p: Vector3, a: float) -> void:
 		var g := Gradient.new()
 		g.set_color(0, Color(1, 1, 0.8, 1))
 		g.set_color(1, Color(0.6, 1.0, 0.3, 0))
-		g.add_point(0.25, Color(0.85, 1.0, 0.45, 0.8))
+		g.add_point(0.12, Color(0.9, 1.0, 0.55, 0.9))  # a small bright point in a faint halo, not a ball
+		g.add_point(0.26, Color(0.75, 1.0, 0.4, 0.2))
 		var gt := GradientTexture2D.new()
 		gt.gradient = g
 		gt.fill = GradientTexture2D.FILL_RADIAL
