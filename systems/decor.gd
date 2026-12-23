@@ -331,18 +331,61 @@ func up_basis(p: Vector3) -> Basis:
 	return Basis(Quaternion(Vector3.UP, up))
 
 
-const YARD_ANCHORS: Array[String] = ["bench", "depot", "bin", "pod", "signal_tower", "telescope", "radio", "locker", "nursery", "rocket_pad", "stations"]
+const YARD_ANCHORS: Array[String] = ["bench", "depot", "bin", "pod", "signal_tower", "telescope", "radio", "locker", "nursery", "rocket_pad", "stations", "bot_bay"]
+## Room kept round a machine's anchor, past a build spot's or the rocket's outline, and round the
+## point Lumi stands at to use one (m, to a cell's centre).
+const ANCHOR_M: float = 2.2
+const SPOT_EDGE_M: float = 0.6
+const E_POINT_M: float = 1.0
 
 
+## A base's machines, the marked spots they are built on, their E points and the rocket's pad take
+## no decoration, at every base: a fountain stood on a far base's Bot Bay spot or under the
+## rocket. Placed ones are not checked again: a decoration an old save has there stays where it is
+## and can be picked up.
 func _near_anchor(p: Vector3) -> bool:
 	var so: Node = world.get("orbit")
-	if so == null or hub_index != 0:
+	if so == null:
 		return false
-	for nm: String in YARD_ANCHORS:
-		var a: Vector3 = to_local(so.call("yard_point", nm))
-		if Vector2(a.x - p.x, a.z - p.z).length() < 2.2:
+	var orbit := so as SliceOrbit
+	var sm: SiteManager = orbit.globe.site_manager if orbit and orbit.globe else null
+	if sm and hub_index >= 0 and hub_index < sm.sites.size():  # where the rocket stands and lands
+		if _in_spot(sm.pad_xf(hub_index), FarYard.ROCKET_SIZE, p):
+			return true
+	if hub_index == 0:
+		for nm: String in YARD_ANCHORS:
+			var a: Vector3 = to_local(so.call("yard_point", nm))
+			if Vector2(a.x - p.x, a.z - p.z).length() < ANCHOR_M:
+				return true
+		return false
+	var fy: FarYard = FarYard.of(world)
+	if fy == null:
+		return false
+	for id: String in FarYard.ORDER:  # the spots as this base's yard has them (a prefab planet's are its own)
+		var spot: Node3D = fy.spot_node(hub_index, id)
+		if spot and spot.is_inside_tree() and _in_spot((spot.get_parent() as Node3D).global_transform, (FarYard.SPOTS[id] as Array)[2], p):
+			return true
+		var e: Variant = fy.spot_point(hub_index, id)
+		if e is Vector3 and _flat_m(to_local(e), p) < E_POINT_M:
+			return true
+	var dep: Depot = fy.depot(hub_index)
+	if dep and dep.is_inside_tree():
+		if _flat_m(to_local(dep.global_position), p) < ANCHOR_M or _flat_m(to_local(dep.bin_world()), p) < ANCHOR_M:
 			return true
 	return false
+
+
+## p (frame-local) lies on a marked spot (its world transform, x across and z deep), its edge
+## strip or where Lumi stands at its front (+Z) to use it.
+func _in_spot(xf: Transform3D, size: Vector2, p: Vector3) -> bool:
+	var l: Vector3 = xf.affine_inverse() * to_global(p)
+	if absf(l.x) < size.x * 0.5 + SPOT_EDGE_M and absf(l.z) < size.y * 0.5 + SPOT_EDGE_M:
+		return true
+	return Vector2(l.x, l.z - (size.y * 0.5 + 0.9)).length() < E_POINT_M
+
+
+static func _flat_m(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
 func _solid_at(p: Vector3) -> bool:
