@@ -707,9 +707,9 @@ static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Ve
 		x += w
 		i += 1
 	box(a, o, bs, c + Vector3(0, y - 0.3, 0), Vector3(sx - 0.4, 0.3, sz - 0.4), m(env, "dark"), Vector3.ZERO, 0.05)
-	# The Mk V nose gear stands directly over the centre float. Sink
-	# its 85 cm steel collars below the boards on the three landing pads.
-	var float_y := y - 0.9 if landing else TidewellEnv.SEA_Y + 0.15
+	# The floats' 85 cm steel collars stay under the boards: riding at sea level they came up
+	# through every deck, and the Mk V's nose gear stands right over the middle one.
+	var float_y: float = minf(TidewellEnv.SEA_Y + 0.15, y - 0.9)
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, c + Vector3(0, y - 0.45, sd * (sz * 0.5 - 0.05)), Vector3(0, 0, sd), sx, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		side_wall(a, o, bs, c + Vector3(sd * (sx * 0.5 - 0.05), y - 0.45, 0), Vector3(sd, 0, 0), sz, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
@@ -786,7 +786,7 @@ static func raft(env: Node) -> void:
 	for sd: float in [-1.0, 1.0]:
 		box(a, o, bs, bw_c + Vector3(sd * 1.0, y - 0.22, 0), Vector3(0.18, 0.2, bw_len), m(env, "timber2"))
 		rail(a, o, bs, [bw_a + Vector3(sd * 1.25, y, -0.2), bw_a + Vector3(sd * 1.25, y, bw_len - 0.2)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
-	pipe(a, o, bs, bw_c + Vector3(-1.3, TidewellEnv.SEA_Y + 0.15, 0), bw_c + Vector3(1.3, TidewellEnv.SEA_Y + 0.15, 0), 0.6, m(env, "orange"), 14)
+	pipe(a, o, bs, bw_c + Vector3(-1.3, y - 0.75, 0), bw_c + Vector3(1.3, y - 0.75, 0), 0.6, m(env, "orange"), 14)
 	solid_box(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
 	# Slipway off the small module into the sea (Lumi and bots can get up here).
 	var sp := Vector3(-14.0, 0, 7.5)
