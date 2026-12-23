@@ -31,7 +31,7 @@
       "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
     },
     "hub_wake_3": {
-      "why": "Open the Spring Dome. The first green on Ochre starts at the water."
+      "why": "Open the Spring Dome. Let the water down onto the terraces."
     },
     "rocket_tier_2": {
       "why": "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim."
@@ -40,7 +40,7 @@
       "why": "Wake the Wind Pump on the top bench. It is the first of our power for home."
     },
     "hub_wake_5": {
-      "why": "Turn the Sun Mirrors back to the suns. They fill the rest of our power."
+      "why": "Turn the Sun Mirrors back to the suns. They make the rest of our power."
     },
     "rocket_tier_3": {
       "why": "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
@@ -49,13 +49,13 @@
       "why": "Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper."
     },
     "hub_fly_7": {
-      "why": "Slag Dunes, at the rocket. The old smelter there made every brick of Glass."
+      "why": "At the rocket, pick Slag Dunes. Its old smelter melted slag into Glass."
     },
     "hub_wake_7": {
       "why": "Light the Smelter Stack. Its crew can clear the dunes of waste rock."
     },
     "hub_fly_8": {
-      "why": "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass."
+      "why": "At the rocket, pick Sun-Glass Flats. The suns melted its sand to glass."
     },
     "hub_wake_8": {
       "why": "Raise the Survey Mast. From the flats it can see all eight bases."

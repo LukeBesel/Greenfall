@@ -207,3 +207,14 @@ func test_district_celebration_names_the_current_planet() -> void:
 			assert_false(str(notices).contains("Verdance Bloom"))
 	EventBus.toast.disconnect(collect)
 	PlanetCfg.current = previous
+
+
+## A player at 32% on the map read "3% of the planet clean" (planet_pct is a share of all land), and
+## "Twelve bases" on a planet with ten. The toast says neither.
+func test_milestone_toasts_give_no_number_the_map_contradicts() -> void:
+	for ms: Dictionary in Bloom.milestones():
+		var by_planet: bool = (ms["any"] as Array).any(func(c: Dictionary) -> bool: return c["type"] == "planet_pct")
+		var desc: String = str(ms["desc"])
+		if by_planet:
+			assert_false(desc.contains("%"), "%s: the map counts base areas, not all land" % ms["id"])
+			assert_false(desc.contains("Twelve") or desc.contains("hologram"), str(ms["id"]))

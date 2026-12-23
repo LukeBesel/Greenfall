@@ -77,7 +77,9 @@ func _run() -> void:
 	await _shot("wall", 1.0)
 	_place(m, orbit, Vector3(0, 0, -0.6))
 	await _shot("inside", 2.0)
-	var first: String = Museum.rows()[0][-1]
+	var row: Array = Museum.rows()[0].duplicate()
+	row.erase("visions")  # E plays a vision there (tests/test_vision_rewatch.gd)
+	var first: String = row[-1]
 	_place(m, orbit, (m.plinths[first] as Node3D).position + Vector3(0, 0, 1.1))
 	_check(await _until(func() -> bool: return m._focus_id == first, 5.0), "the plaque in front of Lumi: %s" % m._focus_id)
 	await _shot("plinth", 2.0)
@@ -104,6 +106,11 @@ func _reloaded(ob: Objectives) -> void:
 	var m: Museum = _w.get_node_or_null("Museum")
 	_check(m != null and Museum.built(), "after a restart the hall stands")
 	if m != null:
+		# The first launch ended on the last find of a set: its letter opens now and holds the game.
+		var letter := _w.get("doc_view") as DocumentView
+		_check(await _until(func() -> bool: return letter.is_open, 20.0), "the letter of the finished set is still to be read")
+		if letter.is_open:
+			letter.close_doc()
 		_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "its finds are set out again")
 		await _wait(2.0)
 		var there: String = _intruders(m)

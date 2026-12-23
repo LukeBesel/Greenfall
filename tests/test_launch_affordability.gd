@@ -4,6 +4,8 @@ extends GutTest
 ## threshold and broke. Only active crew work earns funds. The clock measures crew
 ## simulation, excluding player actions and the earlier campaign.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 class CampaignWorld extends Node3D:
 	var orbit: SliceOrbit
 	var patch: Patch
@@ -76,7 +78,8 @@ func _make_yards(k: int) -> void:
 	var yards: Array[Dictionary] = []
 	var hubs := PackedInt32Array()
 	var spots: Array[Vector3] = [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK,
-		Vector3(1, 1, 1), Vector3(-1, 1, -1), Vector3(1, -1, -1), Vector3(-1, -1, 1)]
+		Vector3(1, 1, 1), Vector3(-1, 1, -1), Vector3(1, -1, -1), Vector3(-1, -1, 1),
+		Vector3(1, 1, -1), Vector3(-1, 1, 1), Vector3(1, -1, 1), Vector3(-1, -1, -1)]
 	for direction: Vector3 in spots.slice(0, HubPlan.main_total(id)):
 		var hub := grid.cell_at(direction.normalized())
 		hubs.append(hub)
@@ -144,6 +147,7 @@ func _earn(cost: Dictionary, stage: String) -> bool:
 
 
 func _exercise(k: int, tier: int, money: String) -> void:
+	Ways.told()
 	_make_yards(k)
 	# Exercise the active planet's runtime config. BaseKeepers reads this
 	# route on its two-second tick, separately from the crew simulation.

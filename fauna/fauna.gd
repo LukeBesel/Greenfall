@@ -101,6 +101,7 @@ var world: Node
 var animals: Array[Animal] = []
 var regs: Array[String] = []
 var district_seed: int = 0
+var base_index: int = 0  # the globe's base this one belongs to (world.hub_index stays 0 there); set it before setup()
 var dense: bool = false
 var _cfg: Dictionary
 var _batches: Dictionary = {}  # model id -> MultiMeshInstance3D
@@ -146,6 +147,8 @@ func setup(p_world: Node) -> void:
 	_globe = f is SphereField  # [orbB]
 	district_seed = f.seed_value
 	regs = FaunaRules.regions(f.biome)
+	if _globe:
+		regs.append_array(FaunaRules.planet_regions(PlanetCfg.current_or(), base_index))
 	var ts0: int = Time.get_ticks_usec()
 	if _globe and FaunaSea.field_has_sea(f as SphereField, frame_cells):  # [wildlife] a hub on the sea: the coast's own animals
 		regs.append("coast")
@@ -763,7 +766,7 @@ func find_spot(sid: String, h: int, near: Vector3 = Vector3.INF, spread: float =
 			continue
 		if where == "water":
 			# Open water only: kerbs and lots in a city lake hex sit above the water line.
-			if f.is_water(ph) and f.is_clean(ph) and _hex_at(p + Vector3(0.6, 0, 0)) == ph and _hex_at(p - Vector3(0.6, 0, 0)) == ph \
+			if f.is_water(ph) and (f.is_clean(ph) or bool(d.get("sea_ok", false))) and _hex_at(p + Vector3(0.6, 0, 0)) == ph and _hex_at(p - Vector3(0.6, 0, 0)) == ph \
 					and open_water(p) and open_water(p + Vector3(0.8, 0, 0)) and open_water(p - Vector3(0.8, 0, 0)) \
 					and open_water(p + Vector3(0, 0, 0.8)) and open_water(p - Vector3(0, 0, 0.8)) \
 					and FaunaSpace.spaced_ok(p, FaunaSpace.radius_of(sid, str(d.get("kind", ""))), _others(null)):

@@ -377,7 +377,7 @@ func repair_block(i: int) -> String:
 	if clean_fraction(i) < clean_needed():
 		return tr("Clear the trash around it first (%d%% of %d%%).") % [int(clean_fraction(i) * 100.0), int(clean_needed() * 100.0)]
 	if not Hub.can_pay(repair_cost(i)):
-		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
+		return tr("Not enough %s or Parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
 	return ""
 
 
@@ -392,7 +392,7 @@ func upgrade_block(i: int) -> String:
 	if items.size() > i and items[i].busy:
 		return "Building..."
 	if not Hub.can_pay(upgrade_cost(i)):
-		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
+		return tr("Not enough %s or Parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
 	return ""
 
 
@@ -533,7 +533,7 @@ func use(i: int) -> void:
 			EventBus.toast.emit(tr("Outpost %d upgrade: %s") % [i + 1, why2], "info")
 			Audio.play("error", 1.0, -8.0)
 	else:
-		EventBus.toast.emit(tr("Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
+		EventBus.toast.emit(tr("Outpost %d: %s. Bales are worth +%d%% here. Robots crossing the pad run faster.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
 
 
 # --- Queries for robots, water, HUD and Command view -----------------------------------

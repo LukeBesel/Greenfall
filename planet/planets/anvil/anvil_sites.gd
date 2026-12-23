@@ -91,6 +91,8 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	for step: Callable in steps:
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
+		if not is_instance_valid(root):
+			return null  # flown on before it stood
 	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
@@ -193,7 +195,10 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 			var relief := nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u)
 			if relief < 0.0:
 				relief = 0.16 * tanh(relief / 0.16)
-			var y := relief - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
+			# Everything is built at y = 0: where it stands the ground only breathes, so the soil does
+			# not come up through the floors and barrels do not hang over a dip.
+			relief *= lerpf(0.25, 1.0, smoothstep(0.75, 0.95, u))
+			var y := relief - 0.3 * smoothstep(0.9, 1.0, u) - 0.03
 			if yard.is_finite():
 				y = lerpf(-0.04, y, smoothstep(13.0, 16.0, yard.distance_to(Vector3(x, 0, z))))
 			surface.heights.append(y)
@@ -236,7 +241,7 @@ static func edge_ring(kit: AnvilEnv, root: Node3D, radius: float, restoration: f
 			b.add(AnvilProps.slag_mesh(seed_v + k), Transform3D(bs, at), kit.mat("ridge"))
 		if rng.randf() < 0.35:
 			var r2: float = r + rng.randf_range(4.0, 9.0)
-			b.add(AnvilProps.slag_mesh(seed_v + 400 + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(1.2, 3.0) * Vector3(1.0, 0.45, 1.0)), Vector3(cos(a + 0.05) * r2, -0.3, sin(a + 0.05) * r2)), kit.mat("rust") if k % 2 else kit.mat("ridge"))
+			b.add(AnvilProps.slag_mesh(seed_v + 400 + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(1.2, 3.0) * Vector3(1.0, 0.45, 1.0)), Vector3(cos(a + 0.05) * r2, -0.3, sin(a + 0.05) * r2)), kit.mat("rust_heap") if k % 2 else kit.mat("ridge"))
 	b.flush(root)
 	trash(kit, root, radius * 1.35, radius * 0.86, 260, restoration * 0.6, seed_v + 77, -0.2, "EdgeTrash_")
 
@@ -467,7 +472,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		var w: float = rng.randf_range(2.0, 5.0)
 		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r))
 		if (not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w) and not _in_clear(clear, xf.origin, w):
-			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust") if k % 2 == 0 else kit.mat("ore"))
+			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust_heap") if k % 2 == 0 else kit.mat("ore"))
 	b.flush(root)
 
 

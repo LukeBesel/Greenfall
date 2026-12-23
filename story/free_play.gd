@@ -30,11 +30,11 @@ static func meanwhile(world: Node) -> String:
 	if counts.y == 0:
 		return ""
 	if not tool.is_empty():
-		return (TranslationServer.translate("Or clean on. It counts once you have %s from %s.") if counts.x < counts.y
-			else TranslationServer.translate("All clean here. Next, get %s on %s.")) % tool
+		return TranslationServer.translate("Or clean on. It counts once you have %s from %s." if counts.x < counts.y  # l10n
+			else "All clean here. Next, get %s on %s.") % tool  # l10n
 	if counts.x < counts.y:
-		return (TranslationServer.translate("Or clean on. The map marks what is still dirty.") if counts.x >= MARK_FROM * counts.y
-			else TranslationServer.translate("Or clean on. Your crews go where trash is left."))
+		return TranslationServer.translate("Or clean on. The map marks what is still dirty." if counts.x >= MARK_FROM * counts.y  # l10n
+			else "Or clean on. Your crews go where trash is left.")  # l10n
 	return ""
 
 

@@ -48,7 +48,7 @@ static func buy_count(id: String) -> int:
 ## bite the same large piece before the scoop moves on.
 static func upgrade_description(id: String, shown_value: float) -> String:
 	if id == "compartment_size" and not Pace.dump_allowed():
-		return _tr("Hold more scrap and stop less often to press bales.")
+		return _tr("Hold more trash and stop less often to press bales.")
 	if id == Pace.UP_SCOOP_SIZE:
 		return _tr("Up to %d grabs per scoop, even on one big piece.") % roundi(shown_value)
 	return _tr(str(Economy.upgrade_defs[id].get("desc", "")))
@@ -370,7 +370,7 @@ static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool,
 			if not gaps.is_empty():
 				warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
 			else:
-				ready_note = _tr("Enough for the table, %s and reserve.") % model
+				ready_note = _tr("Enough for this, %s and your reserve.") % model
 	var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive(pid) else _tr("Keep in reserve")
 	table.append([caption, Currencies.cost_text(reserve, 1.0, true), reserve, "cost"])
 	return {"rows": table, "warning": warning, "ready": ready_note}

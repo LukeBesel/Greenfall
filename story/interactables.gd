@@ -19,10 +19,14 @@ func register(anchor: Node3D, radius: float, prompt_: Variant, on_use: Callable,
 
 ## Marks an entry as a build paid for with E at its own spot (a far base's marked build spots).
 ## While it can be paid, its spot keeps E whatever Lumi carries or has at his feet (at_build); it
-## needs a `price`, or `free` (the trash bin).
-func mark_build(e: Dictionary, free: bool = false) -> void:
+## needs a `price`, or `free` (the trash bin). `keep_m`: how near it keeps E when that is less than its
+## reach (a landmark's prompt shows from 11 m). `ready`: only while this holds (its base's work is done).
+func mark_build(e: Dictionary, free: bool = false, keep_m: float = INF, ready: Callable = Callable()) -> void:
 	e["build"] = true
 	e["free"] = free
+	e["keep"] = minf(keep_m, float(e["r"]))
+	if ready.is_valid():
+		e["ready"] = ready
 	_builds.append(e)
 
 
@@ -35,12 +39,14 @@ func at_build(pos: Vector3, up: Vector3) -> bool:
 		var nv: Variant = _builds[i]["node"]
 		if not is_instance_valid(nv):
 			_builds.remove_at(i)
-		elif (nv as Node3D).is_inside_tree() and ((nv as Node3D).global_position - pos).slide(up).length() < float(_builds[i]["r"]):
+		elif (nv as Node3D).is_inside_tree() and ((nv as Node3D).global_position - pos).slide(up).length() < float(_builds[i]["keep"]):
 			close = true
 	if not close:
 		return false
 	var e: Dictionary = nearest(pos)
-	if not bool(e.get("build", false)):
+	if not bool(e.get("build", false)) or ((e["node"] as Node3D).global_position - pos).slide(up).length() >= float(e["keep"]):
+		return false
+	if e.has("ready") and not bool((e["ready"] as Callable).call()):
 		return false
 	if bool(e.get("free", false)):
 		return true
