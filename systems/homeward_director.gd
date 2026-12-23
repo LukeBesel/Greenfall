@@ -210,19 +210,10 @@ func _dress_planet() -> void:
 			print("[home] planet env %s applied" % path)
 
 
-## data/planets.json entry for a planet id ({} without the file): a dict keyed by id, or a list of {id: ...}.
+## A planet's own block of the planet data ({} for an unknown id).
 static func registry_entry(id: String) -> Dictionary:
-	if not FileAccess.file_exists("res://data/planets.json"):
-		return {}
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/planets.json"))
-	var ps: Variant = (d as Dictionary).get("planets", d) if d is Dictionary else d
-	if ps is Dictionary and (ps as Dictionary).get(id) is Dictionary:
-		return (ps as Dictionary)[id]
-	if ps is Array:
-		for e: Variant in ps:
-			if e is Dictionary and str((e as Dictionary).get("id", "")) == id:
-				return e
-	return {}
+	var e: Variant = PlanetFiles.planets().get(id, {})
+	return e if e is Dictionary else {}
 
 
 # --- Restoration -----------------------------------------------------------------------------
