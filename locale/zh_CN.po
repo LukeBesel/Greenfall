@@ -8532,6 +8532,10 @@ msgstr "更改会自动保存。"
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "总音量"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "画质预设"

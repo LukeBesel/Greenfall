@@ -2303,6 +2303,14 @@
   "pt_BR": "Árvore de canos",
   "zh_CN": "管道树"
  },
+ "Master": {
+  "de": "Gesamtlautstärke",
+  "es": "Volumen general",
+  "fr": "Volume général",
+  "ja": "全体の音量",
+  "pt_BR": "Volume geral",
+  "zh_CN": "总音量"
+ },
  "Melt Stack": {
   "de": "Schmelzschlot",
   "es": "Chimenea de deshielo",
