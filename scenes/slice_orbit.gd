@@ -1496,6 +1496,10 @@ func unhandled_input(event: InputEvent) -> void:
 		w.get_viewport().set_input_as_handled()
 	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		var lumi := w.get("patch") as Patch
+		var keys: SphereInput = lumi.input as SphereInput if lumi else null
+		if keys:
+			keys.skip_click()
 
 
 # --- Persistence: GameState.orbit -------------------------------------------------------

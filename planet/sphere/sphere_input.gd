@@ -456,6 +456,12 @@ func clear_toggles() -> void:
 		_press_turned_on = false
 
 
+## The click that only took hold of the pointer: with the mouse alone it would switch the scoop on.
+func skip_click() -> void:
+	if Settings.mouse_only:
+		_scoop_block = true
+
+
 func _scoop_holds() -> bool:
 	return Settings.hold_to_scoop and not Settings.mouse_only
 

@@ -455,9 +455,26 @@ func _renew_defaults() -> void:
 	_overrides.clear()
 	_register_default_actions()
 	for action: String in own:
-		_set_events(action, own[action])
+		# A moved key keeps its action's whole list, the stick too: that one changes sides as well.
+		var evs: Array[InputEvent] = []
+		for ev: InputEvent in own[action]:
+			evs.append(_other_stick(ev))
+		_set_events(action, evs)
 	_quiet_keys_yield()
 	_keep_a_pause()
+
+
+## The same push on the other stick; anything else as it is.
+func _other_stick(ev: InputEvent) -> InputEvent:
+	var m := ev as InputEventJoypadMotion
+	if m == null:
+		return ev
+	match m.axis:
+		JOY_AXIS_LEFT_X: return _axis(JOY_AXIS_RIGHT_X, m.axis_value)
+		JOY_AXIS_LEFT_Y: return _axis(JOY_AXIS_RIGHT_Y, m.axis_value)
+		JOY_AXIS_RIGHT_X: return _axis(JOY_AXIS_LEFT_X, m.axis_value)
+		JOY_AXIS_RIGHT_Y: return _axis(JOY_AXIS_LEFT_Y, m.axis_value)
+	return ev
 
 
 func _apply_deadzones() -> void:
@@ -655,6 +672,8 @@ func load_settings() -> void:
 		subtitle_backing = clampi(int(_num(cfg, "subtitles", "backing", SubtitleBacking.SOFT)), 0, SubtitleBacking.SOLID)
 	else:
 		subtitle_background = _flag(cfg, "subtitles", "background", false)
+	# Before the bindings: the file has them with the sticks already on their sides.
+	swap_sticks = _flag(cfg, "controls", "swap_sticks", false)
 	if cfg.has_section("bindings"):
 		for action: String in cfg.get_section_keys("bindings"):
 			if not _defaults.has(action):
@@ -673,7 +692,7 @@ func load_settings() -> void:
 		var parts := str(mark).split(":")
 		if parts.size() == 2 and _defaults.has(parts[0]) and can_be_empty(parts[0]):
 			_empty(parts[0], parts[1] == "pad")
-	_drop_space_from_old_scoop()
+	var write_back: bool = _drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
 	# Before the unnamed keys give way: the player's own G stays where they put it, shown or not (as
@@ -682,6 +701,7 @@ func load_settings() -> void:
 		_set_events("open_goals", [] as Array[InputEvent])
 	_quiet_keys_yield()
 	_keep_a_pause()
+	_photo_gives_way()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -714,6 +734,8 @@ func load_settings() -> void:
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
 	if not LANGUAGES.any(func(e: Array) -> bool: return e[0] == language):
 		language = ""  # a language this build does not have: the system's
+	if write_back:  # only now: written halfway through, the file lost every setting not read yet
+		save_settings()
 	auto_detect_display(cfg)
 
 
@@ -1017,6 +1039,18 @@ func _views_give_way(action: String, old: InputEvent, ev: InputEvent) -> void:
 			_swap_event(order, ev, old if fits else _spare(order, is_pad_event(ev), ev))
 
 
+## Move and back keys from a file older than photo mode's own actions (E to walk also rolled the
+## camera): the photo control takes a free one.
+func _photo_gives_way() -> void:
+	for order: String in PHOTO:
+		for ev: InputEvent in InputMap.action_get_events(order):
+			if not (ALSO_IN["photo"] as Array).any(func(held: String) -> bool: return _bound(held, ev)):
+				continue
+			var give := _spare(order, is_pad_event(ev), ev)
+			if give != null or order not in NEVER_EMPTY:
+				_swap_event(order, ev, give)
+
+
 static func _is_start(ev: InputEvent) -> bool:
 	return ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == JOY_BUTTON_START
 
@@ -1060,13 +1094,14 @@ func _set_events(action: String, evs: Array[InputEvent]) -> void:
 ## list of a rebound action, so a player who rebound the scoop before that still had Space in it,
 ## and Space then scooped and hopped at once. Once on load: Space leaves a saved scoop binding (X,
 ## the new second key, takes its place when free) and the file is written back.
-func _drop_space_from_old_scoop() -> void:
+## True when it did.
+func _drop_space_from_old_scoop() -> bool:
 	if not _overrides.has("scoop") or not InputMap.has_action("jump"):
-		return
+		return false
 	var space := InputEventKey.new()
 	space.physical_keycode = KEY_SPACE
 	if not InputMap.action_has_event("jump", space):
-		return  # the player moved the hop off Space: Space may scoop again
+		return false  # the player moved the hop off Space: Space may scoop again
 	var evs: Array[InputEvent] = []
 	var had: bool = false
 	for ev: InputEvent in _overrides["scoop"]:
@@ -1075,14 +1110,14 @@ func _drop_space_from_old_scoop() -> void:
 		else:
 			evs.append(ev)
 	if not had:
-		return
+		return false
 	var x := InputEventKey.new()
 	x.physical_keycode = KEY_X
 	if find_conflict("scoop", x) == "" and not evs.any(func(e: InputEvent) -> bool: return same_event(e, x)):
 		evs.append(x)
 	_set_events("scoop", evs)
 	print("[settings] Space left the saved scoop binding (it is the hop now)")
-	save_settings()
+	return true
 
 
 ## The map moved from M to Tab, and to Y on a controller. A player who gave either to something else
@@ -1298,8 +1333,11 @@ static func event_label(ev: InputEvent) -> String:
 
 
 ## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
-## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad. With the mouse alone "use" is
+## a right click (SphereInput.mouse_event), unless the player gave that button to something else.
 func prompt_binding(action: String, pad: bool) -> InputEvent:
+	if mouse_only and not pad and action == "interact" and find_conflict("cube", _mouse(MOUSE_BUTTON_RIGHT)) == "":
+		return _mouse(MOUSE_BUTTON_RIGHT)
 	var ev := binding(action, pad)
 	return ev if ev != null else binding(action, not pad)
 
