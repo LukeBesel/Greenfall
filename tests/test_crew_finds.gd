@@ -81,6 +81,9 @@ func test_uncovered_kept_and_the_same_after_a_reload() -> void:
 		f.force_clean(c)
 	var cells: PackedInt32Array = finds._near_cells(finds.frame_cells)
 	assert_gt(cells.size(), 0, "clean ground near Lumi")
+	assert_lt(CrewFinds.REACH_M, HubFrame.WAKE_M, "a find wakes with its base before Lumi is there")
+	for c: int in cells:
+		assert_lt(finds.to_local(f.hex_center(c)).length(), CrewFinds.REACH_M)
 	assert_true(finds.uncover(DATA[0], cells), "a place is found")
 	assert_eq(finds.placed.size(), 1)
 	var at: Vector3 = (finds.placed[0]["node"] as Node3D).global_position
