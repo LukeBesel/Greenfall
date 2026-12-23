@@ -690,6 +690,10 @@ func _input(event: InputEvent) -> void:
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
+		elif event is InputEventJoypadButton and event.is_pressed():
+			# A controller has no key to give: its button calls the wait off, as a key does on a controller
+			# slot. (The rows start on the keyboard's column, and A there left the controller dead for 8 s.)
+			_end_capture()
 	if got == null:
 		if Settings.is_pad_event(event) != _capture_pad or event is InputEventKey:
 			get_viewport().set_input_as_handled()
