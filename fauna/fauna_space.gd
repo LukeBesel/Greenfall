@@ -15,7 +15,7 @@ const PROP_MAX_SIDE: float = 4.5
 const PROP_MIN_H: float = 0.18
 const PROP_MAX_BOTTOM: float = 0.8
 const TRUNK_R: float = 0.2
-const TREETOP_DIP: float = 0.12  # a bird sits in the topmost leaves, not on the tip of one
+const BARK_UV := Rect2(0.5, 0.25, 0.245, 0.245)  # the bark's tile in the trees' atlas (art/models/flora)
 ## Node names (prefixes) that are never obstacles: ground cover, decals, effects, animals.
 const SKIP_PREFIX: Array[String] = ["Weeds", "Puddles", "Flags", "Fauna", "Grass", "Decal", "Cracks", "Garden", "Junk", "Piece",
 	"Litter", "Skyline", "Future_line", "Future_orb", "Future_sign", "Future_beam", "Future_pane", "FutureMover"]
@@ -184,7 +184,7 @@ func scan_step(budget_us: int) -> bool:
 						continue
 					var bb: AABB = ixf * aabb
 					if node.get_parent() is CellVerdure:
-						_add_plant(nm, bb, ixf, mm.mesh, mmi)
+						_add_plant(nm, bb, ixf, mm.mesh)
 						continue
 					var gy: float = _ground_under(bb)
 					if perch_sized(bb, gy):
@@ -250,14 +250,14 @@ func _ground_under(bb: AABB) -> float:
 
 ## The plants of clean ground: a grown tree is a perch, its trunk (not its crown) is in the way,
 ## and so is the heart of a bush. Grass, ferns and flowers are walked through.
-func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh, who: Node) -> void:
+func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh) -> void:
 	var tree: bool = nm.begins_with("tree_")
 	if not tree and not nm.begins_with("bush"):
 		return
 	if xf.basis.get_scale().y < 0.05:
 		return  # a slot not in use
 	if tree and bb.size.y >= 2.5:
-		perches.append(xf * (top_point(m, who) - Vector3(0, TREETOP_DIP, 0)))
+		perches.append(xf * twig_point(FloraKit.mesh(nm.trim_suffix("_lod")) if nm.ends_with("_lod") else m))
 	add_rect(Rect2(xf.origin.x, xf.origin.z, 0.0, 0.0).grow(TRUNK_R))
 	_n += 1
 
@@ -299,6 +299,28 @@ static func top_point(m: Mesh, who: Node = null) -> Vector3:
 				(" (node %s, aabb %s)" % [str(who.get_path()) if who.is_inside_tree() else str(who.name), str(m.get_aabb())]) if who != null else ""])  # [v14qa] which mesh
 		return out  # not cached: read again once the renderer holds it
 	out.y = top
+	_tops[k] = out
+	return out
+
+
+## The end of a tree's highest twig (local space): wood to sit on, among the leaves. (The highest
+## vertex of all is the clear corner of a leaf card: an owl sat in the air.)
+static func twig_point(m: Mesh) -> Vector3:
+	var k: int = m.get_rid().get_id()
+	if _tops.has(k):
+		return _tops[k]
+	var out := Vector3.ZERO
+	for si: int in m.get_surface_count():
+		var arr: Array = m.surface_get_arrays(si)
+		if arr.size() <= Mesh.ARRAY_TEX_UV or not (arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array):
+			continue
+		var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+		for i: int in pv.size():
+			if pv[i].y > out.y and BARK_UV.has_point(uv[i]):
+				out = pv[i]
+	if out == Vector3.ZERO:
+		return m.get_aabb().get_center() + Vector3(0, m.get_aabb().size.y * 0.4, 0)
 	_tops[k] = out
 	return out
 

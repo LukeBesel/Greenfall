@@ -144,11 +144,18 @@ func test_props_and_trees_far_from_the_hub() -> void:
 	var s := FaunaSpace.new()
 	var m := BoxMesh.new()
 	m.size = Vector3(5, 7, 5)
-	s._add_plant("tree_oak_2", AABB(Vector3(97, -8, -3), Vector3(5, 7, 5)), Transform3D(Basis(), Vector3(100, -8, 0)), m, null)
+	s._add_plant("tree_oak_2", AABB(Vector3(97, -8, -3), Vector3(5, 7, 5)), Transform3D(Basis(), Vector3(100, -8, 0)), m)
 	assert_eq(s.perches.size(), 1, "a tree is a perch")
 	assert_true(s.blocked(Vector3(100, -8, 0), 0.2), "its trunk is in the way")
 	assert_false(s.blocked(Vector3(102, -8, 0), 0.2), "under its crown there is room")
-	s._add_plant("fern", AABB(Vector3(0, 0, 0), Vector3(1, 0.6, 1)), Transform3D(), m, null)
+	for age: int in [1, 2]:
+		for sp: int in FloraKit.TREES.size():
+			var tm: Mesh = FloraKit.mesh(FloraKit.tree(sp, age, false))
+			var twig: Vector3 = FaunaSpace.twig_point(tm)
+			var h: float = tm.get_aabb().end.y
+			assert_between(twig.y, h * 0.8, h - 0.05, "%s: a twig near the top" % FloraKit.tree(sp, age, false))
+			assert_true(FaunaSpace._tops.has(tm.get_rid().get_id()), "its bark was found")
+	s._add_plant("fern", AABB(Vector3(0, 0, 0), Vector3(1, 0.6, 1)), Transform3D(), m)
 	assert_false(s.blocked(Vector3(0, 0, 0), 0.2), "ferns are walked through")
 
 

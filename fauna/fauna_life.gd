@@ -172,7 +172,7 @@ static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 		"to_sleep":
 			a.act = "sleep"
 		"to_drink":
-			if _wet_way(fa, a.pos) == Vector3.ZERO:
+			if FaunaShore.toward(fa, a.pos) == Vector3.ZERO:
 				end(a)
 				return
 			a.act = "drink"
@@ -391,51 +391,29 @@ static func _paddle(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 
 ## A free place on dry clean ground at the water's edge within WATER_M, or Vector3.INF.
 static func water_spot(fa: Fauna, a: Fauna.Animal) -> Vector3:
-	var f: HexField = fa.world.field
 	var turn: float = fa._rng.randf() * TAU
 	for k: int in 12:
 		var way := Vector3(cos(turn + TAU * k / 12.0), 0, sin(turn + TAU * k / 12.0))
-		var d: float = 2.0
-		while d <= WATER_M:
-			var h: int = fa._hex_at(a.pos + way * d)
-			if h < 0:
-				break
-			if f.is_water(h):
-				# Back to the last dry metre before it.
-				var p: Vector3 = a.pos + way * d
-				for i: int in 12:
-					p -= way * 0.25
-					if not f.is_water(fa._hex_at(p)):
-						break
-				p -= way * (0.15 + FaunaSpace.radius_of(a.sp, a.kind) * a.size)
-				p.y = fa._ground_y(p)
-				if _path_ok(fa, a, p):
-					return p
-				break
-			d += 1.0
+		var p: Vector3 = FaunaShore.edge(fa, a.pos, way, WATER_M)
+		if p == Vector3.INF:
+			continue
+		p -= way * FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
+		p.y = fa._ground_y(p) + FaunaShore.bank(FaunaShore.wet(fa, p))
+		if _path_ok(fa, a, p):
+			return p
 	return Vector3.INF
 
 
 static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	var f: HexField = fa.world.field
-	if not FaunaRules.spot_ok(f, fa._w(to), 0.3) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
+	if (not FaunaRules.spot_ok(f, fa._w(to), 0.3) and not FaunaShore.beach(fa, to)) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
 		return false
 	var n: int = maxi(1, int(a.pos.distance_to(to) / 1.2))
 	for i: int in range(1, n):
 		var p: Vector3 = a.pos.lerp(to, float(i) / n)
-		if f.is_water(fa._hex_at(p)) or not FaunaRules.spot_ok(f, fa._w(p), 0.25) or fa.space.blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
+		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa.space.blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
 			return false
 	return true
-
-
-## The direction of the nearest water within a stride, or ZERO.
-static func _wet_way(fa: Fauna, p: Vector3) -> Vector3:
-	for d: float in [0.8, 1.5]:
-		for k: int in 12:
-			var way := Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0))
-			if fa.world.field.is_water(fa._hex_at(p + way * d)):
-				return way
-	return Vector3.ZERO
 
 
 static func _drink(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
@@ -444,7 +422,7 @@ static func _drink(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		return false
 	a.state = Fauna.St.GRAZE
 	if a.wet == Vector3.ZERO:
-		a.wet = _wet_way(fa, a.pos)
+		a.wet = FaunaShore.toward(fa, a.pos)
 	fa._face(a, a.wet, dt, 3.0)
 	a.gait = lerpf(a.gait, 0.0, minf(dt * 5.0, 1.0))
 	# Head down for most of it, up now and then to look round.

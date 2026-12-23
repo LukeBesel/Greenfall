@@ -56,6 +56,21 @@ static func run(fa: Fauna) -> void:
 		for item: String in list:
 			var sid: String = item.get_slice(":", 0)
 			var pose: String = item.get_slice(":", 1) if ":" in item else ""
+			if sid == "view":  # what a player sees here, all round: view:3 is the third bearing of six
+				tree.root.disable_3d = false
+				patch.place_on_sphere(home, patch.global_basis.z)
+				var vup: Vector3 = home.normalized()
+				var vf: Vector3 = (patch.global_basis.z - vup * patch.global_basis.z.dot(vup)).normalized().rotated(vup, TAU * float(pose) / 6.0)
+				patch.place_on_sphere(home, vf)
+				cam.distance = 6.2
+				cam.pitch = -0.26
+				cam.reset_frame(vf)
+				cam.snap()
+				(cam.get("camera") as Camera3D).current = true
+				await _frames(tree, 6)
+				DevHooks.save_viewport("%s_view_%s_%d.png" % [prefix, pose, ti])
+				print("[tour] view %s_%d: %s" % [pose, ti, str(fa.census())])
+				continue
 			var doing: bool = pose in ["asleep", "drink", "play", "young", "glide", "tuck"]
 			tree.root.disable_3d = true
 			if patch.global_position.distance_to(home) > 20.0:  # the last stop led away from the spot
@@ -135,12 +150,10 @@ static func run(fa: Fauna) -> void:
 ## An animal of the species that is doing it now, by itself; waits up to 40 s of game time.
 static func _doing(fa: Fauna, tree: SceneTree, sid: String, pose: String) -> Fauna.Animal:
 	var until: float = fa.age + 40.0
-	if _nearest(fa, sid) == null:
-		var c: Fauna.Animal = _conjure(fa, sid)
-		if c == null:
+	while _nearest(fa, sid) == null:
+		if fa.age > until - 20.0:
 			return null
-		c.hold = false
-		print("[tour] %s: none had come; one put down" % sid)
+		await tree.process_frame
 	while fa.age < until:
 		for a: Fauna.Animal in fa.animals:
 			if a.sp != sid or a.state == Fauna.St.LEAVE or a.pos.distance_to(fa._lumi_pos) > 60.0:

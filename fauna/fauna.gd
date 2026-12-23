@@ -497,7 +497,7 @@ func _hex_c(h: int) -> Vector3:
 
 ## The lake surface (flat: HexField.WATER_Y).
 func _water_y(p: Vector3) -> float:
-	return _ground_y(p) + (HexField.WATER_Y - 0.06) if _globe else HexField.WATER_Y
+	return _ground_y(p) - SphereWater.BELOW_LAND if _globe else HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
 func _w(p: Vector3) -> Vector3:
@@ -851,9 +851,12 @@ func spot_free(p: Vector3, sid: String, kind: String, me: Animal = null, size: f
 	var r: float = FaunaSpace.radius_of(sid, kind) * size
 	if world.field.layout and not FaunaSpace.layout_ok(world.field.layout, p, 0.6, kind == "cat"):
 		return false
-	if _props_blocked(p, r):
+	if _props_blocked(p, r) or (kind in SHORE_SHY and FaunaShore.flooded(self, p)):
 		return false
 	return FaunaSpace.spaced_ok(p, r, _others(me))
+
+
+const SHORE_SHY: Array[String] = ["quad", "deer", "hopper", "cat", "rat", "bird"]  # they keep out of the water
 
 
 ## Props only (grid + colliders), for animals already standing somewhere.
@@ -933,7 +936,15 @@ func _phys_clear(p: Vector3, r: float) -> bool:
 	if _globe:  # [orbB] frame-local -> world, upright in the hub frame
 		q.transform = Transform3D(global_basis.orthonormalized(), to_global(Vector3(p.x, p.y + 0.8, p.z)))
 	q.collision_mask = 1 | (PhysLayers.PROP if _globe else 0)  # [orbB] the site prefabs build with prop colliders
-	return w3.direct_space_state.intersect_shape(q, 1).is_empty()
+	if not w3.direct_space_state.intersect_shape(q, 1).is_empty():
+		return false
+	# Nor under a low deck (a bridge's ramp over the bank): out of sight in there.
+	var ray := PhysicsRayQueryParameters3D.create(_w(p + Vector3(0, DECK_M, 0)), _w(p + Vector3(0, 0.4, 0)), q.collision_mask)
+	ray.hit_from_inside = true
+	return w3.direct_space_state.intersect_ray(ray).is_empty()
+
+
+const DECK_M: float = 2.0
 
 
 ## Grounded animals as Vector4(x, z, radius, 0): where they stand and where they're heading.
@@ -1508,7 +1519,14 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 			if space.blocked(np, r) and not space.blocked(a.pos, r):
 				a.target = a.pos
 				return true
-		np.y = _ground_y(np)
+		var w: float = FaunaShore.wet(self, np) if _globe else 0.0
+		if w > 0.5:
+			if a.kind in SHORE_SHY and w > FaunaShore.DRY + 0.04 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
+				a.target = a.pos
+				return true
+			np.y = _ground_y(np) + FaunaShore.bank(w)
+		else:
+			np.y = _ground_y(np)
 	a.pos = np
 	_face(a, to, dt)
 	return false
@@ -1580,7 +1598,9 @@ func _update(a: Animal, dt: float) -> void:
 				if not _family_ground(a, a.pos) or _props_blocked(a.pos, 0.3 * a.size):
 					_leave(a)
 					return
-			elif not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+			elif (not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) and not FaunaShore.beach(self, a.pos)) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+				if a.act == "sleep":
+					FaunaLife.end(a)  # not a place to lie
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
