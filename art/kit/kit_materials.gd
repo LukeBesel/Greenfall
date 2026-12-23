@@ -55,6 +55,11 @@ const WEAR: Dictionary = {
 	"restored": {"edge_wear": 0.24, "patch_wear": 0.0, "rust": 0.06, "fade": 0.0, "grime": 0.25, "dust": 0.06, "streaks": 0.08},
 }
 
+## CUSTOM0 alpha that marks a "wood:#rrggbb" part among the paint (0 = paint, 1 = hazard stripes).
+const WOOD_FLAG := 0.3
+## The same for a "coral:#rrggbb" part: living stone, no chips, no rust, a skin of polyps.
+const CORAL_FLAG := 0.1
+
 const SHADER: Shader = preload("res://art/kit/kit_surface.gdshader")
 
 static var _cache: Dictionary = {}
@@ -442,6 +447,8 @@ static func for_key(key: String, state: String = "repaired", powered: bool = tru
 			if state == "broken" and palette.has("broken_" + arg):
 				c = str(palette["broken_" + arg])
 			return paint(c, state)
+		"wood", "coral":  # one plain colour; KitMesh.Builder gives timber its grain
+			return paint(arg, "restored")
 		"steel":
 			return steel(state, false)
 		"dark_steel":
