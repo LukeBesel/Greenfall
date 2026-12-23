@@ -34,6 +34,13 @@ class Yard extends Node:
 	func set_life(_id: int, _life: float) -> void:
 		pass
 
+class CountedSites extends SiteManager:
+	var walks := 0
+
+	func _count_region(i: int) -> Vector2i:
+		walks += 1
+		return super(i)
+
 const HEXES := 120
 var _saved: Array
 
@@ -142,3 +149,44 @@ func test_the_codex_finds_every_kind_of_plant_once() -> void:
 	var want: Array[String] = ["plants:" + str(w.garden.species[5]["id"]), "plants:" + str(w.garden.species[2]["id"])]
 	assert_eq(Codex.scan(w), want, "in the order they came up")
 	assert_eq(Codex.scan(w), [] as Array[String])
+
+
+func test_a_bases_share_is_counted_once_until_the_land_changes() -> void:
+	var sm: CountedSites = autofree(CountedSites.new())
+	sm.cells = SphereCells.new(400)
+	sm.regions = [PackedInt32Array(range(0, 200)), PackedInt32Array(range(200, 400))]
+	assert_eq(sm.region_counts(0), Vector2i(0, 200))
+	for i: int in 50:
+		sm.cells.set_junk(i, 0.0)
+	for tick: int in 20:
+		assert_eq(sm.region_counts(0), Vector2i(50, 200))
+		assert_eq(sm.region_counts(1), Vector2i(0, 200))
+	assert_eq(sm.walks, 3)
+	sm.cells.set_flag(3, SphereCells.F_HUB)
+	assert_eq(sm.region_counts(0), Vector2i(49, 199))
+	var other := SphereCells.new(400)
+	other.survey_revision = sm.cells.survey_revision
+	sm.cells = other
+	assert_eq(sm.region_counts(0), Vector2i(0, 200), "another globe, the same revision")
+
+
+func test_a_hex_among_clean_ones_keeps_its_greening_speed() -> void:
+	var w := _yard(QuietGarden.new(), HexLevels.new())
+	var ids: Array = range(4, 4 + HEXES)
+	for id: int in range(4, 14):
+		for n: int in w.field.grid.neighbors(id):
+			w.field.cells.set_junk(n, 0.0)
+			w.field.hex_clean[n] = 1
+	AutoGrow.sow_step(w.garden, ids, 2.0, func() -> float: return 1.0)
+	var some := 0
+	for id: int in ids:
+		assert_eq(w.garden.auto_rate[id], AutoGrow.rate(w.field, id))
+		some += int(w.garden.ringed.has(id))
+	assert_between(some, 1, HEXES - 1, "only those with nothing left to clean around them are remembered")
+	for id: int in ids:
+		for n: int in w.field.grid.neighbors(id):
+			w.field.cells.set_junk(n, 0.0)
+			w.field.hex_clean[n] = 1
+	AutoGrow.sow_step(w.garden, ids, 2.0, func() -> float: return 1.0)
+	for id: int in ids:
+		assert_eq(w.garden.auto_rate[id], AutoGrow.rate(w.field, id), "and the rest speeds up as its neighbours are cleaned")

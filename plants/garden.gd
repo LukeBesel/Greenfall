@@ -50,6 +50,7 @@ var _saved_cells: Dictionary = {}  # cell -> [species bytes, stage bytes, water 
 var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water, progress, strings]
 ## [v13goals] Automatic greening (plants/auto_grow.gd): hex id -> its greening speed (neighbourhood).
 var auto_rate: Dictionary = {}
+var ringed: Dictionary = {}  # hexes with only clean neighbours (AutoGrow.sow_step), for as long as this globe stands
 ## [v13goals] A rain shower (systems/events.gd) speeds the greening up while it lasts.
 var rain_mult: float = 1.0
 var _auto_t: float = 0.0

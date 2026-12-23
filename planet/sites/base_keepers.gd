@@ -106,6 +106,9 @@ func _clear(i: int, n: int) -> int:
 	var field: SphereField = so.globe.field if so.globe else null
 	if crews == null or field == null:
 		return 0
+	var land: Vector2i = sm.region_counts(i)
+	if land.x >= land.y:
+		return 0  # all clean: no walk over its thousand hexes to find that out
 	var reg: PackedInt32Array = sm.regions[i]
 	var k: int = int(_cursor.get(i, 0))
 	var done: int = 0

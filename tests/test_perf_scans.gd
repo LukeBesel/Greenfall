@@ -183,6 +183,7 @@ func test_planet_fraction_and_region_counts_match_the_plain_scan() -> void:
 			g.cells.state[c] = 5 if roll < 0.08 else (1 if roll < 0.3 else 0)
 			g.cells.junk[c] = [0.0, SphereCells.CLEAN_LEFT, SphereCells.CLEAN_LEFT + 0.001, 0.5, 1.0][rng.randi() % 5]
 			g.cells.flags[c] = SphereCells.F_HUB if rng.randf() < 0.1 else 0
+		g.cells.survey_revision += 1  # written past the setters, which count this up
 		for i: int in sites.size():
 			sm.set_built(i, i == 0 or rng.randf() < 0.5)
 		for over: String in ["built_regions", "all_regions"]:
