@@ -111,8 +111,8 @@ static func default_material(p_cells: SphereCells) -> ShaderMaterial:
 
 
 ## [planet-world] What a planet looks like from the air: look.ground.far, colours for its far trash
-## ("dark" bags, the "mid" stuff, "pale" paper, "rust") and swept soil ("clean"), and frost_cover (how
-## white the frost biome lies). Left out: Verdance's browns, the shaders' defaults. The ground shader
+## ("dark" bags, the "mid" stuff, "pale" paper, "rust") and swept soil ("clean"), frost_cover (how
+## white the frost biome lies) and ice (1: lakes are sheets of ice). Left out: Verdance's browns, the shaders' defaults. The ground shader
 ## and the orbit shell share them; each uses the ones it has.
 static func far_look(m: ShaderMaterial, planet_id: String) -> void:
 	var lg: Dictionary = PlanetCfg.look(planet_id).get("ground", {})
@@ -120,8 +120,9 @@ static func far_look(m: ShaderMaterial, planet_id: String) -> void:
 	for k: String in far:
 		var c: Color = PlanetLook.to_color(far[k])
 		m.set_shader_parameter("far_" + k, Vector3(c.r, c.g, c.b))
-	if lg.has("frost_cover"):
-		m.set_shader_parameter("frost_cover", float(lg["frost_cover"]))
+	for k: String in ["frost_cover", "ice"]:
+		if lg.has(k):
+			m.set_shader_parameter(k, float(lg[k]))
 
 
 ## ring_m: radius of this centre's near ring (-1 = near_m, 0 = none).

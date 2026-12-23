@@ -22,6 +22,7 @@ uniform vec3 far_dark = vec3(0.07, 0.07, 0.08);
 uniform vec3 far_mid = vec3(0.4, 0.31, 0.22);
 uniform vec3 far_pale = vec3(0.6, 0.56, 0.48);
 uniform float frost_cover = 0.55;
+uniform float ice = 0.0;  // 1: open water is a sheet of pale ice (Rime)
 uniform sampler2D tex_paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool town_paving = false;
 // Garden Row's old service road. Great-circle normal and globe radius (zero
@@ -359,6 +360,13 @@ void fragment() {
 		if (moon_vis > 0.001) {
 			float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);
 			wem += vec3(0.62, 0.72, 1.0) * (pow(nm, mix(90.0, 260.0, c)) * mix(0.35, 1.3, c) + pow(nm, 24.0) * 0.05) * moon_vis * matte;
+		}
+		if (ice > 0.0) {  // [planet-world] a frozen lake: still, pale, snow blown over it, dark where it is deep
+			float drifted = smoothstep(0.42, 0.7, vnoise3(wpos * 0.045) * 0.7 + vnoise3(wpos * 0.21) * 0.3);
+			vec3 sheet = mix(vec3(0.42, 0.62, 0.78), vec3(0.16, 0.36, 0.56), deep * mix(0.5, 1.0, c));
+			wcol = mix(wcol, mix(sheet, vec3(0.8, 0.87, 0.94), drifted * 0.8), ice);
+			foam *= 1.0 - ice;
+			wem *= 1.0 - 0.75 * ice;
 		}
 		col = mix(col, mix(wcol, foam_c, foam * mix(0.3, 0.45, c)), ow);
 	}
