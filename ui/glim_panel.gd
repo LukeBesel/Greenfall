@@ -298,7 +298,7 @@ class GlimLooksEditor extends HBoxContainer:
 		left.add_child(head)
 		var back := HoloFrame.step_button(-1,tr("Previous design"),_page_design)
 		head.add_child(back)
-		_title = BenchKit.title("")
+		_title = Inst.text("", 22, Color.WHITE, Inst.strong())
 		_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -331,7 +331,9 @@ class GlimLooksEditor extends HBoxContainer:
 		left.add_child(_detail)
 		_equip = BenchKit.big_button()
 		_equip.name = "EquipDesign"
-		HoloFrame.compact(_equip)
+		_equip.custom_minimum_size = Vector2(180, 42)
+		_equip.add_theme_font_size_override("font_size", 16)
+		_equip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_equip.pressed.connect(_wear_design)
 		left.add_child(_equip)
 		var right := VBoxContainer.new()
@@ -470,7 +472,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_hat_wear.name = "WearHat"
 		_hat_wear.text = tr("Wear hat")
 		_hat_wear.custom_minimum_size = Vector2(102, 38)
-		HoloFrame.compact(_hat_wear)
+		Inst.primary(_hat_wear)
 		_hat_wear.pressed.connect(_change_hat.bind(false))
 		bar.add_child(_hat_wear)
 		_hat_remove = Button.new()
@@ -532,8 +534,8 @@ class GlimLooksEditor extends HBoxContainer:
 			b.toggle_mode = true
 			b.pressed.connect(_face_cap.bind(not _direction_buttons.is_empty()))
 			Inst.secondary(b)
-			b.add_theme_stylebox_override("pressed", UITheme.box(Color("#493e30"), UITheme.GOLD, 2, 5, 4))
-			b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
+			b.add_theme_stylebox_override("pressed", UITheme.box(UITheme.CHOSEN, UITheme.ICE, 1, 5, 4))
+			b.add_theme_color_override("font_pressed_color", UITheme.CHOSEN_INK)
 			_direction_row.add_child(b)
 			_direction_buttons.append(b)
 		_hint = UITheme.label(tr("Find hats in the rubble."), 14, UITheme.MUTED)
@@ -602,12 +604,7 @@ class GlimLooksEditor extends HBoxContainer:
 				continue
 			found += 1
 			var chosen := _hat_choice in variants
-			var base := Color("#493e30") if chosen else Color("#30383f")
-			var trim := UITheme.GOLD if chosen else Color("#4d555f")
-			b.add_theme_stylebox_override("normal", UITheme.box(base, trim, 2 if chosen else 1, 5, 4))
-			b.add_theme_stylebox_override("hover", UITheme.box(base.lightened(0.12), UITheme.GOLD, 1, 5, 4))
-			b.add_theme_stylebox_override("focus", UITheme.box(Color.TRANSPARENT, UITheme.CREAM, 2, 5, 0))
-			b.add_theme_color_override("font_color", UITheme.GOLD if chosen else UITheme.CREAM)
+			Inst.tab(b, chosen)
 			if worn in variants:
 				b.text = "• " + b.text
 				b.tooltip_text += "   " + tr("Equipped")
@@ -721,12 +718,12 @@ class GlimLooksEditor extends HBoxContainer:
 		if slot == "tops" and Glim.equipped_hat() != "":
 			b.disabled = true
 			b.tooltip_text = tr("Remove hat")
-		var col: Color = Color.html(str(l.get("color", "#2a3036"))) if open and l.has("color") else Color(0.16, 0.18, 0.2)
+		var col: Color = Color.html(str(l.get("color", "#2a3036"))) if open and l.has("color") else Color(0.035, 0.095, 0.13)
 		if open and slot == "glows":
 			col = Glim.light_for(Glim.worn("shells"), id)
-		var border: Color = UITheme.GOLD if worn else Color(1, 1, 1, 0.12)
+		var border: Color = UITheme.ICE if worn else Color(1, 1, 1, 0.12)
 		b.add_theme_stylebox_override("normal", UITheme.box(col, border, 2 if worn else 1, 6, 10))
-		b.add_theme_stylebox_override("hover", UITheme.box(col.lightened(0.08), UITheme.GOLD, 1, 6, 10))
+		b.add_theme_stylebox_override("hover", UITheme.box(col.lightened(0.08), UITheme.ICE, 1, 6, 10))
 		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 6, 10))
 		var ink := Inst.INK if col.srgb_to_linear().get_luminance() > 0.22 else Color.WHITE
 		for state: String in ["font_color", "font_focus_color", "font_hover_color"]:

@@ -28,7 +28,7 @@
     {
       "id": "wear",
       "kind": "amount",
-      "name": "Wear",
+      "name": "Weathering",
       "group": "Colours"
     },
     {

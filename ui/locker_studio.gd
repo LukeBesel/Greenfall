@@ -25,7 +25,7 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	for node: Node in _vp.get_children():
 		if node is MeshInstance3D and node.mesh is TorusMesh:
 			node.scale = Vector3.ONE * radius
-			node.material_override = Mats.lamp(Inst.ORANGE, 0.65)
+			node.material_override = Mats.lamp(Inst.ICE, 0.65)
 		elif node is WorldEnvironment:
 			node.environment.background_color = Color("#1b1e22")
 			node.environment.ambient_light_energy = 0.8

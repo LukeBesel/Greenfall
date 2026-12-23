@@ -12,7 +12,8 @@ extends Node
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
-##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
+##   --ui-audit-locker-all[=paint,bots]    the Locker: every list of Lumi's builder and every other tab (or only these)
+##   --ui-audit-locker-full                with it: robots, three pets and a hat are there to dress
 ##   --ui-audit-cards-all                  the objective card on every step of the planet, not five of them
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-flat                       with it: the world is drawn only behind the HUD (software rendering is slow)
@@ -679,12 +680,25 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 ## other tabs on the rail.
 func _locker_pass(cl: CanvasLayer) -> void:
 	var lp := cl.find_children("*", "LockerPanel", true, false)[0] as LockerPanel
+	if DevHooks.has("ui-audit-locker-full"):  # a save further on: robots to dress, a few pets and hats
+		for id: String in ["salvage_logic", "haul_rig"]:
+			Research.unlock_story(id)
+		GameState.flags["pet_friends"] = ["Biscuit", "Domino", "Mochi"]
+		GameState.flags["trail_cat"] = 1
+		Glim.st()["owned"] = [Glim.key_of("hats", "cap_red")]
+		LumiStyle.save_look(0, LumiStyle.preset("aurora"), "Aurora")
+		(lp._editor as LumiBuilder)._set_value("paint", Color("#48dcff"))
+		(lp._editor as LumiBuilder)._set_value("head", "none")
+		await _wait_s(1.3)
+	var only := DevHooks.get_s("ui-audit-locker-all").split(",") if DevHooks.get_s("ui-audit-locker-all") != "1" else PackedStringArray()
 	for slot: String in (lp._editor as LumiBuilder)._order:
+		if not only.is_empty() and slot not in only:
+			continue
 		(lp._editor as LumiBuilder)._select(slot)
 		await _each_size("locker/" + slot, func(cfg: String) -> void: _audit(cfg, "locker", [cl]))
 	for b: Button in lp._who_btns.duplicate():
 		var who := str(b.get_meta("who"))
-		if b.disabled or who == lp.editing():
+		if b.disabled or who == lp.editing() or (not only.is_empty() and who.trim_prefix("target:") not in only):
 			continue
 		lp.set_editing(who)
 		await _wait_s(0.3)
