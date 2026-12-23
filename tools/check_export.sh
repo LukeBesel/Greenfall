@@ -16,7 +16,8 @@ MINGW*|MSYS*|CYGWIN*)
 	fi
 	[ -f "$game/Greenfall.exe" ] && [ -f "$game/Greenfall.pck" ] || { echo "FAIL: no Greenfall.exe with its Greenfall.pck in $game"; [ ! -f "$out/export.log" ] || grep -a ERROR "$out/export.log" | head -5; exit 1; }
 	# On Windows the user folder follows APPDATA, not HOME: the player's saves, settings and logs stay untouched.
-	APPDATA="$(cygpath -w "$out/home")" "$game/Greenfall.exe" --headless --log-file "$log" -- --fresh --orbit --no-intro --quit-after=20 > "$out/out.log" 2>&1 &
+	# --quit-after counts real seconds from the start: a 16 GB laptop needed 66 s to get ready, so 20 is too few.
+	APPDATA="$(cygpath -w "$out/home")" "$game/Greenfall.exe" --headless --log-file "$log" -- --fresh --orbit --no-intro --quit-after=180 > "$out/out.log" 2>&1 &
 	;;
 *)
 	limit=180
