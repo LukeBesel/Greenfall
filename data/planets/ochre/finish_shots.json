@@ -56,7 +56,7 @@
     {"id": "rim", "dur": 4.4, "look": "day", "cam": {"anchor": "crest", "from": [-10, -8.5, -32], "to": [-8.5, -8.8, -31], "look_from": [0, -5, -13], "look_to": [0, -6.5, -14], "fov": [50, 48]}},
     {"id": "benches", "dur": 5.0, "look": "day", "stream_wide": 1.1, "cam": {"anchor": "falls", "from": [34, 16, -58], "to": [30, 2, -62], "look_from": [0, 2, -6], "look_to": [0, -14, -26], "fov": [48, 46], "ease": "linear"}},
     {"id": "pond", "dur": 4.8, "look": "day", "cam": {"anchor": "pond", "from": [13, 2.6, -9], "to": [9.5, 3.8, -7], "look_from": [-7, 4.5, 24], "look_to": [-7, 5.5, 24], "fov": [52, 50]}},
-    {"id": "green", "dur": 7.0, "look": "day", "lumi": {"at": "pump", "off": [6.0, 0, 15.0], "watching": "mirrors"}, "flock": {"anchor": "pump", "from": [60, 34, -60], "to": [-50, 46, -95], "size": 1.3}, "cam": {"anchor": "pump", "from": [10, 3.2, 26], "to": [8, 3.8, 22], "look_from": [-8, 6.5, -14], "look_to": [-10, 6.5, -14], "fov": [48, 46]}},
+    {"id": "green", "dur": 7.0, "look": "day", "lumi": {"at": "pump", "off": [0.6, 0, 10.8], "watching": "mirrors"}, "flock": {"anchor": "pump", "from": [60, 34, -60], "to": [-50, 46, -95], "size": 1.3}, "cam": {"anchor": "pump", "from": [10, 3.2, 26], "to": [8, 3.8, 22], "look_from": [-8, 6.5, -14], "look_to": [-10, 6.5, -14], "fov": [48, 46]}},
     {"id": "sundown", "dur": 13.0, "fade_out": 1.5, "look": ["gold", "dusk"], "look_ease": "inout", "stream_wide": 2.0, "lumi": {"at": "lookout", "off": [-2.2, 0, 1.2], "watching": "spring"}, "flock": {"anchor": "lookout", "from": [-150, 22, 150], "to": [170, 75, 420], "size": 1.6}, "cam": {"anchor": "lookout", "from": [0.4, 3.1, -8.5], "to": [0, 150, -163], "look_from": [-4, -7, 60], "look_to": [-20, -90, 637], "fov": [50, 50], "ease": "smoother"}}
   ],
   "tracks": {
@@ -104,7 +104,7 @@
     "palms_at": [],
     "rocks": 1500,
     "grow_m": 26,
-    "keep_clear": [[35, 86, 30], [-62, 137, 48], [12.5, 186.5, 2.6], [10.5, 184, 2.2], [15.2, 190, 1.8], [17.6, 188, 1.6]]
+    "keep_clear": [[35, 86, 30], [-62, 137, 48], [12.5, 186.5, 2.6], [9.8, 186.3, 1.7], [9.4, 188.6, 1.5], [10.5, 184, 2.2], [15.2, 190, 1.8], [17.6, 188, 1.6]]
   },
   "machines": {
     "_doc": "digger [x, z, yaw]; trucks_found (dead) and trucks (running) [x, z, yaw]; dust: sheets of blowing sand [x, y, z, width, height, speed]. All metres from the pit's middle.",
