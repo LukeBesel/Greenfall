@@ -416,9 +416,9 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and not own_kinds.is_empty():
 				var pace := (fleet as SphereFleet).crew.ground_pace(rid)
 				if pace < 1.0:  # why a planet's own robot is worth its Parts
-					desc += "\n" + _tr("The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
+					desc += "\n" + _tr("The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
 			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and (fleet as SphereFleet).crew.late_pace_of({"bot": true}) < 1.0:  # in sight
-				desc += "\n" + _tr("The trash that is left lies deeper. Every robot here needs longer for it now.")
+				desc += "\n" + _tr("The trash left here lies deeper, so every robot works slower now.")
 			if rid == "haulbug" and why == "" and fleet is SphereFleet:
 				var sf := fleet as SphereFleet
 				var here := sf.here_hub()
