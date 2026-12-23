@@ -164,7 +164,7 @@ vec3 rime_curtains(float az, float e) {
 		float broad = rime_ring_noise(turn * 17.0 + bend * 0.3 + w / TAU * 17.0 * 9.0, 17.0, fi + 3.0);
 		float r1 = rime_ring_noise(turn * n1 + bend - w / TAU * n1 * 7.0, n1, fi + 11.0);
 		float r2 = rime_ring_noise(turn * n2 + bend * 2.0 + w / TAU * n2 * 5.0, n2, fi + 23.0);
-		float ray = 0.24 + 1.0 * r1 * r1 + 0.7 * r2 * r1;
+		float ray = 0.16 + 1.1 * r1 * r1 + 0.9 * r2 * r1;
 		ray = mix(ray, 0.8, smoothstep(0.75, 0.97, e));  // overhead they melt into one glow
 		float tall = (i == 0 ? 2.6 : 1.3) * (0.55 + 0.9 * r1) * (0.7 + 0.6 * broad);
 		float body = smoothstep(-0.16, 0.12, alt) * exp(-max(alt, 0.0) / tall);
@@ -173,7 +173,7 @@ vec3 rime_curtains(float az, float e) {
 		// A quiet night keeps to the pole; a strong one goes all the way round.
 		float reach = mix(smoothstep(-0.45, 0.6, cos(az)), 1.0, wide * 0.75);
 		vec3 c = mix(rime_aurora_lo, rime_aurora_hi, smoothstep(0.2, 1.5, alt / (0.6 + 0.5 * tall)));
-		sum += c * body * ray * fold * part * reach * on * (i == 2 ? 0.55 : 0.8);
+		sum += c * body * ray * fold * part * reach * on * (i == 2 ? 0.45 : 0.8);
 	}
 	// The glow they leave in the thin air.
 	float glow = exp(-abs(up - 0.22) * 3.2) * smoothstep(-0.7, 0.9, cos(az));
