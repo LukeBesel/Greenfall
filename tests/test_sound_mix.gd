@@ -7,6 +7,10 @@ var _vol: Array = []
 
 
 func before_each() -> void:
+	# A world closed mid-line by an earlier test: the music takes about a second to come back up.
+	Audio._duck_until_us = 0
+	Audio._duck = 0.0
+	Audio.apply_volumes()
 	_vol = [Settings.master_volume, Settings.music_volume, Settings.ambience_volume, Settings.sfx_volume, Settings.ui_volume, Settings.jingle_volume]
 
 

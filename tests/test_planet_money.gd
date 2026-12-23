@@ -69,13 +69,14 @@ func test_salt_reads_different_from_cubes_on_the_hud() -> void:
 	var cube := Currencies.local_color("verdance")
 	var salt := Currencies.local_color("tidewell")
 	var parts := CurrencyIcon.tint("parts")
-	assert_eq(parts, Color.html("#ffbd3b"))
-	assert_gt(parts.r - parts.b, 0.5, "warm gold, including in a price")
+	assert_eq(parts, Color.html("#ff9478"))
+	assert_gt(parts.r - parts.b, 0.5, "the gear's ember, including in a price")
+	assert_gt(parts.g, 0.5, "far lighter than the red that means no")
 	assert_gt(cube.b - cube.r, 0.6, "the blue core is more saturated than ice or salt")
 	assert_gt(salt.r - cube.r, 0.5)
 	assert_ne(CurrencyIcon.CUBE, CurrencyIcon.PARTS)
-	assert_eq(CurrencyIcon.CUBE.get_size(), Vector2(128, 128))
-	assert_eq(CurrencyIcon.PARTS.get_size(), Vector2(128, 128))
+	assert_eq(CurrencyIcon.CUBE.resource_path, "res://assets/currency/cube.png")
+	assert_eq(CurrencyIcon.PARTS.resource_path, "res://assets/currency/parts.png")
 	assert_ne(Currencies.local_icon("tidewell"), Currencies.local_icon("verdance"))
 
 

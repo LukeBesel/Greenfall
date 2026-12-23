@@ -63,6 +63,7 @@ class SignalMark extends Control:
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the currency art
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	func show_mark(symbol: String, light: Color) -> void:

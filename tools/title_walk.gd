@@ -3,12 +3,13 @@ extends Node
 ## [v10ui] Owner, 2026-11-20: "Remove new game button if we have profiles thing." The title screen
 ## played with real mouse clicks, in its own save folder, through every state:
 ##   1. first launch: one big PLAY, no Profiles, no New Game;
-##   2. one profile played: CONTINUE, NEW PROFILE, PROFILES;
-##   3. three played: CONTINUE and one button per other profile, no NEW PROFILE (no slot free);
+##   2. one profile played: CONTINUE, PROFILES (a new profile is added on the Profiles page);
+##   3. three played: still only CONTINUE (with its profile's name) and PROFILES;
 ##   4. the Profiles page: Delete asks first (Cancel keeps the save, Delete erases only that
 ##      profile); Start over asks first (Cancel keeps it; "Erase and start" erases only that
 ##      profile and starts the game there);
-##   5. another profile's button switches to it and continues; NEW PROFILE starts in the free slot;
+##   5. with the active profile empty CONTINUE plays the one played last; the Profiles page switches; New profile on the Profiles page starts in
+##      that free slot;
 ##   6. PLAY on a first launch loads the game.
 ## `godot --headless --path . -- --menu --title-walk --save-dir=NAME`: [title-walk] lines, exit 1 on
 ## a failure. --title-walk-shots=/abs/dir (rendered) saves a frame of each state. In tools/check_exit.sh.
@@ -50,7 +51,7 @@ func _run() -> void:
 	# 2. One profile played.
 	_write_save(1, 3000.0)
 	m = await _title()
-	_check(_names(m).slice(0, 3) == ["Continue", "NewProfile", "Profiles"], "one profile played: CONTINUE, NEW PROFILE, PROFILES (%s)" % str(_names(m)))
+	_check(_names(m).slice(0, 3) == ["Continue", "Profiles", "Settings"], "one profile played: CONTINUE, PROFILES, no new profile button (%s)" % str(_names(m)))
 	_check(_focused(m) == m.get("_continue"), "CONTINUE has the focus")
 	_check(not _has_text(m, "New Game"), "no New Game button")
 	await _shot("one_profile")
@@ -59,13 +60,13 @@ func _run() -> void:
 	_write_save(2, 5400.0)
 	_write_save(3, 600.0)
 	m = await _title()
-	_check(_names(m).slice(0, 4) == ["Continue", "Profile2", "Profile3", "Profiles"], "three played: CONTINUE, a button for each other profile, PROFILES (%s)" % str(_names(m)))
+	_check(_names(m).slice(0, 3) == ["Continue", "Profiles", "Settings"], "three played: only CONTINUE and PROFILES (%s)" % str(_names(m)))
 	_check(_fits(m), "all the buttons are on the screen")
+	_check(_continue_sub(m).begins_with(str(ProfileSlots.summary(1)["name"])), "CONTINUE says whose game it is (%s)" % _continue_sub(m))
 	await _shot("three_profiles")
 
 	# 3b. [g7] The same at the largest interface scale on a 720p screen: the list was taller than
-	# the screen (SETTINGS cut, QUIT off the bottom). The extra profile buttons step back; what
-	# stays is on the screen and reachable.
+	# the screen (SETTINGS cut, QUIT off the bottom). All of it must stay on the screen.
 	var root_w: Window = get_tree().root
 	var size0: Vector2i = root_w.size
 	var scale0: float = Settings.ui_scale
@@ -81,7 +82,7 @@ func _run() -> void:
 	Settings.apply_ui_scale()
 	root_w.size = size0
 	await _frames(6)
-	_check(_names(m).slice(0, 4) == ["Continue", "Profile2", "Profile3", "Profiles"], "back at the normal scale the profile buttons are back (%s)" % str(_names(m)))
+	_check(_names(m).slice(0, 3) == ["Continue", "Profiles", "Settings"], "back at the normal scale the same buttons (%s)" % str(_names(m)))
 
 	# 4. The Profiles page.
 	await _click(m.get("_profiles_btn") as Button)
@@ -97,7 +98,7 @@ func _run() -> void:
 	await _click(_row_btn(pk, 3, tr("Delete")))
 	await _click(_dialog_btn(pk, tr("Delete")))
 	_check(not _has_save(3) and _has_save(1) and _has_save(2), "Delete erases that profile and no other")
-	_check(_row_texts(pk, 3) == [tr("Play"), tr("Rename")], "an empty profile: Play, Rename (%s)" % str(_row_texts(pk, 3)))
+	_check(_row_texts(pk, 3) == [tr("New profile"), tr("Rename")], "an empty profile: New profile, Rename (%s)" % str(_row_texts(pk, 3)))
 	await _click(_row_btn(pk, 2, tr("Start over")))
 	_check(pk.get("_dialog") != null, "Start over asks first")
 	await _shot("start_over_confirm")
@@ -109,16 +110,30 @@ func _run() -> void:
 	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 2 and not _has_save(2) and _has_save(1), "Erase and start: that profile starts over, the other keeps its save")
 	_check(float(GameState.stats.get("time_played", 0.0)) == 0.0, "the game about to start is a new one")
 
-	# 5. Another profile's button, and NEW PROFILE.
+	# 5. CONTINUE with the active profile empty, a switch and a new profile on the Profiles page.
 	m = await _title()  # (back before the game loads: profile 2 is the active one, and empty)
-	_check(_names(m).slice(0, 3) == ["Profile1", "NewProfile", "Profiles"], "the active profile empty, another played: its button, NEW PROFILE, PROFILES (%s)" % str(_names(m)))
-	await _click((m.get("_profile_btns") as Dictionary).get(1) as Button, true)
-	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 1 and _has_save(1), "the other profile's button switches to it and continues")
+	_check(_names(m).slice(0, 2) == ["Continue", "Profiles"] and _continue_sub(m).begins_with(str(ProfileSlots.summary(1)["name"])), "the active profile empty, another played: CONTINUE names that one (%s)" % str(_names(m)))
+	await _click(m.get("_continue") as Button, true)
+	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 1 and _has_save(1), "CONTINUE switches to the profile played last and continues")
+	_write_save(3, 600.0)
 	m = await _title()
-	_check(_names(m).slice(0, 3) == ["Continue", "NewProfile", "Profiles"], "back at the title: CONTINUE is that profile (%s)" % str(_names(m)))
-	await _click(m.get("_new_profile") as Button)
+	await _click(m.get("_profiles_btn") as Button)
+	await _click(_row_btn(m.get("_picker"), 3, tr("Continue")), true)
+	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 3 and _has_save(1), "another profile is played from the Profiles page")
+	SaveManager.delete_profile(3)
+	SaveManager.set_profile(1)
+	CradleMode.reload_for_profile()
+	m = await _title()
+	_check(_names(m).slice(0, 2) == ["Continue", "Profiles"], "back at the title: CONTINUE is that profile (%s)" % str(_names(m)))
+	await _click(m.get("_profiles_btn") as Button)
+	pk = m.get("_picker")
+	await _shot("profiles_page_free_slots")
+	await _click(_row_btn(pk, 2, tr("New profile")))
+	await _click(_dialog_btn(pk, tr("Cancel")))
+	_check(pk.get("_dialog") == null and SaveManager.profile_slot == 1 and not bool(m.get("_leaving")), "Cancel on the name adds nothing")
+	await _click(_row_btn(pk, 2, tr("New profile")))
 	await _name_and_start(m)
-	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 2 and _has_save(1) and float(GameState.stats.get("time_played", 0.0)) == 0.0, "NEW PROFILE starts a new game in the free slot (profile %d), the played one untouched" % SaveManager.profile_slot)
+	_check(bool(m.get("_leaving")) and SaveManager.profile_slot == 2 and _has_save(1) and float(GameState.stats.get("time_played", 0.0)) == 0.0, "New profile starts a new game in the free slot (profile %d), the played one untouched" % SaveManager.profile_slot)
 
 	# 6. First launch again: PLAY loads the game.
 	for n: int in range(1, SaveManager.PROFILES + 1):
@@ -175,6 +190,11 @@ func _names(m: Node) -> Array:
 		if c is Button and (c as Button).visible:
 			out.append(str(c.name) if not str(c.name).begins_with("@") else {tr("Settings").to_upper(): "Settings", tr("Quit").to_upper(): "Quit"}.get((c as Button).text, (c as Button).text))
 	return out
+
+
+func _continue_sub(m: Node) -> String:
+	var b: Button = m.get("_continue") as Button
+	return (b.get_meta("sub_label") as Label).text if b != null and b.has_meta("sub_label") else ""
 
 
 func _has_text(m: Node, t: String) -> bool:
