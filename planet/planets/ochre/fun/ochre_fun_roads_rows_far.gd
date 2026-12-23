@@ -113,7 +113,10 @@ class Strip extends Thing:
 		var r: Vector3 = part.all.land.mesh_ground((xf.origin + xf.basis.x * 2.2).normalized())
 		var l: Vector3 = part.all.land.mesh_ground((xf.origin - xf.basis.x * 2.2).normalized())
 		var x: Vector3 = (r - l).normalized()
-		return Transform3D(Basis(x, xf.basis.z.cross(x).normalized(), xf.basis.z).orthonormalized(), (r + l) * 0.5 + xf.basis.y * 0.05)
+		var mid: Vector3 = part.all.land.mesh_ground(place[0])
+		# As high as OchreHinter._strip lays the road over a ridge, or the sand would swallow the bar.
+		var lift: float = 0.08 + maxf(0.0, ((l + r) * 0.5 - mid).dot(xf.basis.y))
+		return Transform3D(Basis(x, xf.basis.z.cross(x).normalized(), xf.basis.z).orthonormalized(), mid + xf.basis.y * lift)
 
 	func near(_dt: float, at: Vector3) -> void:
 		var on: bool = at.length() < 30.0
