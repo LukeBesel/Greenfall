@@ -152,6 +152,12 @@ static func seen() -> bool:
 	return bool(GameState.flags.get(FLAG, false))
 
 
+## The film has played, whichever ending this save got: the one that flies on to Ochre only leaves
+## STEP behind, the closing one FLAG too. `flags` = a save's, else the running game's.
+static func over(flags: Dictionary = GameState.flags) -> bool:
+	return bool(flags.get(FLAG, false)) or str(flags.get(STEP, "")) != ""
+
+
 ## Plays the ending in `w` (the round world's scene). Returns the node, or null if one is playing.
 static func play(w: Node) -> VerdanceEnding:
 	if playing or w == null or other_story_busy(w):

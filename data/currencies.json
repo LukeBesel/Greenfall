@@ -11,6 +11,12 @@
     "rime": {"money": "ice", "name": "Ice", "short": "ICE", "unit": "ice", "icon": "ice", "color": "#a9d4ee", "desc": "Clear ice bricks, frozen from meltwater. The bin's recycler makes them from trash and bales, and everything on Rime is built from ice."},
     "anvil": {"money": "ingots", "name": "Ingots", "short": "INGOTS", "unit": "ingots", "icon": "ingot", "color": "#b9a89a", "desc": "Iron bars, melted down from scrap. The bin's recycler makes them from trash and bales, and everything on Anvil is built from ingots."}
   },
+  "after_ending": {
+    "_doc": "Verdance's crews go on cleaning after its ending, with little left to buy. Once the ending was seen, their sales and away pay count in full up to a balance of full_until (above every single price on Verdance) and pay less and less above it (Currencies.eased_pay: a balance of full_until + 3 x ease pays a quarter). Spending brings full pay back. Lumi's own sales, rewards and the cleaning itself are never slowed.",
+    "planet": "verdance",
+    "full_until": 3000000,
+    "ease": 1000000
+  },
   "legacy": {
     "bolts": {"to": "parts", "rate": 5.0},
     "sheet_metal": {"to": "parts", "rate": 1.0},
