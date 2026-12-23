@@ -367,7 +367,7 @@ static func _planter_line(b: KitMesh.Builder, t: Transform3D, length: float) -> 
 ## A vertical garden panel on a wall: a planted mat with a sill (restored).
 static func _wall_garden(b: KitMesh.Builder, t: Transform3D, w: float, h: float) -> void:
 	b.box("dark_steel", Vector3(w + 0.1, 0.12, 0.3), t * x(Vector3(0, 0.06, 0.12)), 0.02)
-	b.box("leaves", Vector3(w, h, 0.22), t * x(Vector3(0, h * 0.5 + 0.1, 0.11)), 0.08)
+	AnvilKit.planting(b, Vector3(w, h, 0.22), t * x(Vector3(0, h * 0.5 + 0.1, 0.11)))
 	for k: int in int(w / 0.8):
 		KitProps.bush(b, t * x(Vector3(-w * 0.5 + 0.4 + k * 0.8, h * b.rng.randf_range(0.2, 0.9), 0.22)), b.rng.randf_range(0.2, 0.34))
 
@@ -518,7 +518,7 @@ static func saw_shed(b: KitMesh.Builder, t: Transform3D, length: float, width: f
 		if restored:
 			var mid := Vector3(x0 + bay * 0.5, y0 + rise * 0.5, 0)
 			var n := Vector3(-sin(ang), cos(ang), 0)
-			b.box("leaves", Vector3(slope_len * 0.86, 0.22, width - 1.0), t * Transform3D(Basis(Vector3.BACK, ang), mid + n * 0.12), 0.1)
+			AnvilKit.planting(b, Vector3(slope_len * 0.86, 0.22, width - 1.0), t * Transform3D(Basis(Vector3.BACK, ang), mid + n * 0.12))
 	# Eaves gutters, downpipes.
 	for side2: float in [-1.0, 1.0]:
 		b.box("dark_steel", Vector3(length + 0.4, 0.22, 0.3), t * x(Vector3(0, y0 - 0.05, side2 * (hw + 0.3))), 0.03)
@@ -588,7 +588,7 @@ static func gantry(b: KitMesh.Builder, c: Vector3, span: float, h: float, yaw: f
 	if st == "restored":
 		for gz2: float in [-1.0, 1.0]:
 			b.add("trim:warm", KitMesh.bevel_box(Vector3(span + 4.6, 0.09, 0.09), 0.02), t * x(Vector3(0, h - 0.06, gz2 * 1.2)))
-			b.box("leaves", Vector3(span * 0.8, 0.5, 0.45), t * x(Vector3(0, h + 1.5, gz2 * 1.55)), 0.15)
+			AnvilKit.planting(b, Vector3(span * 0.8, 0.5, 0.45), t * x(Vector3(0, h + 1.5, gz2 * 1.55)))
 	if not broken:
 		b.lights.append({"pos": t * Vector3(tx, h - 1.0, 0), "color": KitMat.GLOW["warm"], "range": 18.0, "energy": 1.6})
 
@@ -829,7 +829,7 @@ static func headframe(b: KitMesh.Builder, c: Vector3, h: float) -> void:
 		for f2: int in 4:
 			b.add("trim:warm", KitMesh.bevel_box(Vector3(6.2, 0.1, 0.1), 0.02), Transform3D(Basis(Vector3.UP, f2 * PI * 0.5), c + Vector3(0, h - 0.2, 0)) * x(Vector3(0, 0, 3.22)))
 		for sx4: float in [-1.0, 1.0]:
-			b.box("leaves", Vector3(0.7, h * 0.4, 0.7), x(c + Vector3(sx4 * 2.9, h * 0.24, 2.9)), 0.2)
+			AnvilKit.planting(b, Vector3(0.7, h * 0.4, 0.7), x(c + Vector3(sx4 * 2.9, h * 0.24, 2.9)))
 
 
 static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
@@ -1097,7 +1097,7 @@ static func signal_tower(b: KitMesh.Builder, c: Vector3, h: float) -> void:
 	if not broken:
 		b.lights.append({"pos": c + Vector3(0, h + 1.2, 0), "color": KitMat.GLOW["warm"], "range": 16.0, "energy": 1.8})
 	if st == "restored":
-		b.box("leaves", Vector3(1.9, h * 0.3, 1.9), x(c + Vector3(0, h * 0.17 + 0.7, 0)), 0.3)
+		AnvilKit.planting(b, Vector3(1.9, h * 0.3, 1.9), x(c + Vector3(0, h * 0.17 + 0.7, 0)))
 
 
 ## The turntable pit with its girder bridge, and a brick roundhouse of `stalls` bays on its far
@@ -1168,7 +1168,7 @@ static func turntable_roundhouse(b: KitMesh.Builder, c: Vector3, face: float, st
 		b.add("glass", ring(m0 - 0.04, m0, my + 0.45, my + 1.9, 24, marc), xf)
 		b.add("roofing", ring(m0 - 0.6, m1 + 0.6, my + 2.2, my + 2.42, 24, marc), xf)
 		if st == "restored":
-			b.add("leaves", ring(m1 + 0.9, r_out + 0.6, wall_h + 0.2, wall_h + 0.42, 24, arc_deg), xf)
+			b.add("planting", ring(m1 + 0.9, r_out + 0.6, wall_h + 0.2, wall_h + 0.42, 24, arc_deg), xf)
 			b.add("trim:warm", ring(r_in - 0.66, r_in - 0.6, wall_h + 0.72, wall_h + 0.78, 24, arc_deg), xf)
 
 
@@ -1361,7 +1361,7 @@ static func cooling_tower(b: KitMesh.Builder, c: Vector3, h: float, rb: float, b
 	KitProps.ladder(b, Transform3D(Basis(Vector3.UP, 0.0), c + Vector3(0, 0.0, rb + 0.35)), leg_h)
 	if restored:
 		for yb: float in [h * 0.32, h * 0.52]:
-			b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(yb) + 0.02, yb, 1), Vector3(rad.call(yb) + 0.3, yb + 0.3, 0), Vector3(rad.call(yb + 2.6) + 0.3, yb + 2.3, 0), Vector3(rad.call(yb + 2.6) + 0.02, yb + 2.6, 1)]), 36), t)
+			b.add("planting", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(yb) + 0.02, yb, 1), Vector3(rad.call(yb) + 0.3, yb + 0.3, 0), Vector3(rad.call(yb + 2.6) + 0.3, yb + 2.3, 0), Vector3(rad.call(yb + 2.6) + 0.02, yb + 2.6, 1)]), 36), t)
 		b.add("trim:warm", ring(rad.call(h - 0.6) - 0.08, rt + 0.1, h - 0.6, h - 0.52, 40), t)
 
 
@@ -1413,7 +1413,7 @@ static func standpipe_tower(b: KitMesh.Builder, c: Vector3, h: float) -> void:
 		b.add("trim:warm", KitMesh.bevel_cylinder(r1 - 0.7, 2.2, 0.05, 8), t * x(Vector3(0, h + 0.3, 0)))
 		b.lights.append({"pos": c + Vector3(0, h + 1.4, 0), "color": KitMat.GLOW["warm"], "range": 20.0, "energy": 2.2})
 	if st == "restored":
-		b.box("leaves", Vector3(2.0, h * 0.55, 0.4), x(c + Vector3(-r0 * 0.86, h * 0.32, r0 * 0.42), Vector3(0, -45, 0)), 0.15)
+		AnvilKit.planting(b, Vector3(2.0, h * 0.55, 0.4), x(c + Vector3(-r0 * 0.86, h * 0.32, r0 * 0.42), Vector3(0, -45, 0)))
 
 
 static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
@@ -1543,7 +1543,7 @@ static func terrace_row(b: KitMesh.Builder, t: Transform3D, n: int, w: float, rn
 				for f: int in 3:
 					KitProps.bush(b, bt * x(Vector3(-0.35 + f * 0.35, 0.12, 0)), 0.17)
 			if k % 3 == 1:
-				b.box("leaves", Vector3(1.6, 4.4, 0.25), ht * x(Vector3(w * 0.5 - 0.9, 2.6, d * 0.5 + 0.12)), 0.1)
+				AnvilKit.planting(b, Vector3(1.6, 4.4, 0.25), ht * x(Vector3(w * 0.5 - 0.9, 2.6, d * 0.5 + 0.12)))
 			b.add("trim:warm", KitMesh.bevel_box(Vector3(w - 0.3, 0.04, 0.04), 0.01), ht * x(Vector3(0, h - 0.3, d * 0.5 + 0.12)))
 
 
@@ -1833,7 +1833,7 @@ static func ship_loader(b: KitMesh.Builder, t: Transform3D, reach: float) -> voi
 	if st == "restored":
 		for sx5: float in [-1.0, 1.0]:
 			b.add("trim:warm", KitMesh.bevel_box(Vector3(0.09, 0.09, reach - 0.6), 0.02), t * Transform3D(Basis(Vector3.RIGHT, tilt), a.lerp(e, 0.5) + Vector3(sx5 * 1.2, -0.1, 0)))
-			b.box("leaves", Vector3(0.8, ph * 0.42, 0.8), t * x(Vector3(sx5 * 2.45, ph * 0.26, 3.05)), 0.2)
+			AnvilKit.planting(b, Vector3(0.8, ph * 0.42, 0.8), t * x(Vector3(sx5 * 2.45, ph * 0.26, 3.05)))
 
 
 static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
@@ -2444,7 +2444,7 @@ static func _pipe_orchard(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 					if st == "restored" and (k + ri) % 2 == 0:
 						var mid: Vector3 = (a + c) * 0.5
 						var dirv: Vector3 = (c - a).normalized()
-						b.box("leaves", Vector3(a.distance_to(c) * 0.7, 0.55, 0.4), Transform3D(Basis(Vector3.UP, atan2(-dirv.z, dirv.x)), mid - Vector3(0, 0.32, 0)), 0.12)
+						AnvilKit.planting(b, Vector3(a.distance_to(c) * 0.7, 0.55, 0.4), Transform3D(Basis(Vector3.UP, atan2(-dirv.z, dirv.x)), mid - Vector3(0, 0.32, 0)))
 						b.add("trim:warm", KitMesh.bevel_box(Vector3(a.distance_to(c) * 0.6, 0.035, 0.035), 0.01), Transform3D(Basis(Vector3.UP, atan2(-dirv.z, dirv.x)), mid - Vector3(0, 0.64, 0)))
 			node(b, root, "Orchard%d" % half, pw))
 	steps.append(func() -> void:
@@ -2535,7 +2535,7 @@ static func bottle_kiln(b: KitMesh.Builder, c: Vector3, h: float, rb: float, fal
 			b.add("brick", KitMesh.pebble(q % 4), t * Transform3D(Basis(Vector3.UP, q * 1.3) * Basis.from_scale(Vector3(2.2, 1.0, 1.7) * b.rng.randf_range(0.6, 1.1)), Vector3(cos(q * 1.1 - 0.6) * (rb + 1.5), 0.0, sin(q * 1.1 - 0.6) * (rb + 1.5))))
 	elif st == "restored":
 		var y0: float = h * 0.3
-		b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(y0) + 0.03, y0, 1), Vector3(rad.call(y0) + 0.24, y0 + 0.2, 0), Vector3(rad.call(y0 + 1.0) + 0.24, y0 + 0.9, 0), Vector3(rad.call(y0 + 1.0) + 0.03, y0 + 1.0, 1)]), 24, 150.0), t * Transform3D(Basis(Vector3.UP, 0.6), Vector3.ZERO))
+		b.add("planting", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(y0) + 0.03, y0, 1), Vector3(rad.call(y0) + 0.24, y0 + 0.2, 0), Vector3(rad.call(y0 + 1.0) + 0.24, y0 + 0.9, 0), Vector3(rad.call(y0 + 1.0) + 0.03, y0 + 1.0, 1)]), 24, 150.0), t * Transform3D(Basis(Vector3.UP, 0.6), Vector3.ZERO))
 		b.add("trim:warm", ring(rn + 0.22, rn + 0.29, h - 0.7, h - 0.63, 16), t)
 
 
@@ -3069,7 +3069,7 @@ static func vault_shed(b: KitMesh.Builder, t: Transform3D, length: float, rad: f
 		if not gone:
 			b.add("roofing", KitMesh.lathe(shell, 14, 180.0), t * Transform3D(up, Vector3(x0, wall_h, 0)))
 			if st == "restored" and k % 2 == 1:
-				b.add("leaves", ring(rad + 0.02, rad + 0.24, 0.6, bay - 0.6, 6, 50.0), t * Transform3D(up * Basis(Vector3.UP, -deg_to_rad(65.0)), Vector3(x0, wall_h, 0)))
+				b.add("planting", ring(rad + 0.02, rad + 0.24, 0.6, bay - 0.6, 6, 50.0), t * Transform3D(up * Basis(Vector3.UP, -deg_to_rad(65.0)), Vector3(x0, wall_h, 0)))
 	for k2: int in bays + 1:
 		b.add("dark_steel", ring(rad - 0.16, rad + 0.14, -0.15, 0.15, 14, 180.0), t * Transform3D(up, Vector3(-hl + k2 * bay, wall_h, 0)))
 	# Brick ends: a wall up to the springing, a half-round gable with a round window.
@@ -3131,7 +3131,7 @@ static func looping_tower(b: KitMesh.Builder, c: Vector3, h: float) -> void:
 			b.box("rusty", Vector3(1.5, 0.035, b.rng.randf_range(3.0, 6.0)), Transform3D(Basis(Vector3.UP, q * 1.1) * Basis(Vector3.RIGHT, b.rng.randf_range(-0.35, 0.35)), c + Vector3(b.rng.randf_range(-1.5, 1.5), 0.35 + q * 0.16, b.rng.randf_range(3.4, 6.5))), 0.0)
 	if st == "restored":
 		for sx2: float in [-1.0, 1.0]:
-			b.box("leaves", Vector3(0.5, h * 0.42, 0.5), x(c + Vector3(sx2 * hw, h * 0.23, hw)), 0.15)
+			AnvilKit.planting(b, Vector3(0.5, h * 0.42, 0.5), x(c + Vector3(sx2 * hw, h * 0.23, hw)))
 		b.add("trim:warm", KitMesh.bevel_box(Vector3(hw * 2.0 + 1.6, 0.05, 0.05), 0.01), x(c + Vector3(0, h - 0.1, hw + 0.9)))
 		b.lights.append({"pos": c + Vector3(0, 3.0, hw + 1.5), "color": KitMat.GLOW["warm"], "range": 12.0, "energy": 1.5})
 
@@ -3308,6 +3308,7 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)  # glass breaks in flat faces: without this Godot rounds every edge
 	for j: int in nx:
 		for i: int in ny:
 			var a: Vector3 = grid[j * (ny + 1) + i]
@@ -3339,6 +3340,7 @@ static func shard_mesh(variant: int) -> ArrayMesh:
 	var tip := Vector3(rng.randf_range(-0.12, 0.16), 1.0, rng.randf_range(-0.1, 0.1))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)  # glass breaks in flat faces: without this Godot rounds every edge
 	for k: int in 5:
 		var k1: int = (k + 1) % 5
 		for p: Vector3 in [base[k], mid[k], base[k1], base[k1], mid[k], mid[k1], mid[k], tip, mid[k1]]:
