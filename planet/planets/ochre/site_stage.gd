@@ -8,7 +8,8 @@ extends Node3D
 ##   ... site_stage.tscn -- --ochre-board=/abs/dir [--ochre-hubs=0,3,6] [--ochre-stages=1,5]
 ##       [--ochre-cams=air:72,16,35;play:26,7,200] [--ochre-settle=S seconds per still, default 5]
 ##   writes <dir>/h<hub>_s<stage>_<cam>.png and one "[ochre-board] ..." line per base, then quits.
-##   A cam is name:dist,pitch,yaw[,tx,ty,tz]; with no target it looks at the base's landmark.
+##   A cam is name:dist,pitch,yaw[,tx,ty,tz]; with no target it looks at the base's landmark, and
+##   a cam named play... counts its yaw from the line landmark -> yard centre (the player's side).
 
 const SEP: float = 56.0
 
@@ -81,6 +82,8 @@ func _board() -> void:
 					target = Vector3((lm["top"] as Vector3).x, minf((lm["top"] as Vector3).y * 0.45, 9.0), (lm["top"] as Vector3).z)
 				var pitch: float = deg_to_rad(v[1])
 				var yaw: float = deg_to_rad(v[2])
+				if nm.begins_with("play") and lm.has("top"):  # from the yard, looking at the landmark
+					yaw += atan2(-target.x, -target.z)
 				cam.look_at_from_position(target + Vector3(sin(yaw), 0, cos(yaw)) * cos(pitch) * v[0] + Vector3(0, sin(pitch) * v[0], 0), target)
 				var until: int = Time.get_ticks_msec() + int(settle * 1000.0)
 				var frames: int = 0

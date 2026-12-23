@@ -16,7 +16,7 @@ extends RefCounted
 
 const MIRROR_ROWS: int = 4
 const SAND := Color(1.0, 0.78, 0.55)
-const SLAG := Color(0.5, 0.4, 0.38)
+const SLAG := Color(0.34, 0.3, 0.31)
 const STRATA: Array[Color] = [Color(0.95, 0.6, 0.38), Color(0.82, 0.46, 0.3), Color(0.7, 0.4, 0.34)]
 
 
@@ -40,73 +40,118 @@ static func kit_landmark(site: Node3D, kind: String, pos: Vector3, stage: int, s
 
 # --- Mirror Field ------------------------------------------------------------------------------------
 
-## Heliostats in arcs north-east of the yard, all aimed at a receiver on a lattice tower. Ruined:
-## dusty brown panes, a third of them tipped or fallen, the receiver dark. Woken: bright steel panes
-## turned to the tower, its receiver glowing warm.
+## Heliostats in arcs round a 25 m receiver tower: about fifty panes, each 4.6 x 3.2 m on a 3 m
+## pedestal, so the field reads as a field from the far side of the plain. Ruined: dull, sanded
+## panes, a third of them drooped or face down, some off their posts, the receiver dark. Woken:
+## bright glass that turns with the brighter sun (OchreMotion.tracker) to throw it on the receiver,
+## which glows warm.
 static func mirror_field(site: Node3D, b: KitMesh.Builder, stage: int) -> Dictionary:
 	var broken: bool = stage <= 1
-	var tower := Vector3(20.0, 0, -16.0)
+	var st: String = OchreSites.kit_state(stage)
+	var tower := Vector3(21.0, 0, -17.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7311
-	# The receiver tower: four legs, cross braces, a deck, the receiver box and its glowing face.
-	var h: float = 17.0
-	for sx: float in [-1.0, 1.0]:
-		for sz: float in [-1.0, 1.0]:
-			b.rod("dark_steel", tower + Vector3(sx * 2.2, 0, sz * 2.2), tower + Vector3(sx * 1.0, h, sz * 1.0), 0.16)
-	for k: int in 5:
-		var y0: float = k * h / 5.0
-		var y1: float = (k + 1) * h / 5.0
-		var w0: float = lerpf(2.2, 1.0, y0 / h)
-		var w1: float = lerpf(2.2, 1.0, y1 / h)
-		for s: float in [-1.0, 1.0]:
-			b.rod("paint:accent", tower + Vector3(-w0, y0, s * w0), tower + Vector3(w1, y1, s * w1), 0.06)
-			b.rod("paint:accent", tower + Vector3(s * w0, y0, -w0), tower + Vector3(s * w1, y1, w1), 0.06)
-	b.add("concrete", KitMesh.bevel_cylinder(3.2, 0.6, 0.1, 12), KitMesh.xf(tower))
-	b.box("paint:main", Vector3(3.4, 0.3, 3.4), KitMesh.xf(tower + Vector3(0, h, 0)))
-	b.box("paint:main" if not broken else "rusty", Vector3(2.6, 3.2, 2.6), KitMesh.xf(tower + Vector3(0, h + 1.75, 0), Vector3(0, 0, -6.0 if broken else 0.0)))
-	for k: int in 4:
-		var a: float = PI * 0.5 * k
-		var face: Transform3D = KitMesh.xf(tower + Vector3(sin(a) * 1.32, h + 1.9, cos(a) * 1.32), Vector3(0, rad_to_deg(a), 0))
-		b.box("trim:warm" if not broken else "dark_steel", Vector3(2.0, 2.2, 0.06), face)
-	b.box("hazard", Vector3(3.5, 0.25, 3.5), KitMesh.xf(tower + Vector3(0, h + 0.28, 0)))
-	KitProps.ladder(b, KitMesh.xf(tower + Vector3(0, 0.3, 2.2)), h - 0.2)
-	_avoid_add(Vector2(tower.x, tower.z), 5.0)
-	# The heliostats: arcs round the tower on its yard side and behind it.
-	var placed: int = 0
+	# The receiver tower: a lattice with two decks, the receiver drum and its glowing band.
+	var h: float = 23.0
+	var tt: Transform3D = KitMesh.xf(tower, Vector3(0, -40.0, 0))
+	b.add("concrete", KitMesh.bevel_cylinder(4.2, 0.6, 0.1, 12), tt)
+	OchreLandmarks.lattice(b, tt * KitMesh.xf(Vector3(0, 0.6, 0)), h - 0.6, 2.6, 1.15, 6, "paint:pole", "paint:accent", 0.18)
+	for dy: float in [h * 0.5, h]:
+		var wd: float = lerpf(2.6, 1.15, dy / h) + 1.0
+		b.box("dark_steel", Vector3(wd * 2.0, 0.14, wd * 2.0), tt * KitMesh.xf(Vector3(0, dy, 0)), 0.03)
+		for k: int in 4:
+			var a: float = PI * 0.5 * k + PI * 0.25
+			var a2: float = a + PI * 0.5
+			KitProps.railing(b, tt, Vector3(cos(a), 0, sin(a)) * wd * 1.38 + Vector3(0, dy + 0.08, 0), Vector3(cos(a2), 0, sin(a2)) * wd * 1.38 + Vector3(0, dy + 0.08, 0), 1.0, "paint:rail", st)
+	KitProps.ladder(b, tt * KitMesh.xf(Vector3(0, 0.6, 2.7), Vector3(-3.6, 0, 0)), h - 0.8)
+	var ry: float = h + 0.15
+	var tilt := Vector3(0, 0, -7.0) if broken else Vector3.ZERO
+	var rt: Transform3D = tt * KitMesh.xf(Vector3(0, ry, 0), tilt)
+	b.add("paint:main" if not broken else "rusty", KitMesh.bevel_cylinder(1.7, 4.4, 0.18, 20), rt)
+	b.add("trim:warm" if not broken else "dark_steel", KitMesh.bevel_cylinder(1.76, 2.2, 0.05, 20), rt * KitMesh.xf(Vector3(0, 1.1, 0)))
+	b.add("hazard", KitMesh.bevel_cylinder(1.78, 0.3, 0.04, 20), rt * KitMesh.xf(Vector3(0, 0.15, 0)))
+	b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(1.9, 0, 1), Vector3(1.9, 0.25, 1), Vector3(0.5, 0.9, 1), Vector3(0, 0.9, 0)]), 20), rt * KitMesh.xf(Vector3(0, 4.4, 0)))
+	b.rod("paint:pole", rt * Vector3(0, 5.2, 0), rt * Vector3(0, 7.4, 0), 0.05, 6)
+	if not broken:
+		b.lights.append({"pos": tower + Vector3(0, ry + 2.2, 0), "color": KitMat.GLOW["warm"], "range": 22.0, "energy": 2.4})
+	_avoid_add(Vector2(tower.x, tower.z), 6.5)
+	# The heliostats: arcs round the tower on its yard side and behind it. Posts and yokes are in
+	# the depot's mesh; the panes are one MultiMesh so they can turn together.
+	var aim: Vector3 = tower + Vector3(0, ry + 2.2, 0)
+	var post: float = 3.0
+	var pivots := PackedVector3Array()
+	var xfs: Array[Transform3D] = []
+	var fallen: Array[Transform3D] = []
+	var start_sun := Vector3(0.35, 0.8, 0.3).normalized()
 	for row: int in MIRROR_ROWS:
-		var rad: float = 9.0 + row * 5.5
-		var n: int = 7 + row * 3
+		var rad: float = 10.5 + row * 6.3
+		var n: int = int(TAU * rad * 0.82 / 6.1)
 		for i: int in n:
-			var a: float = lerpf(-0.35, PI * 1.25, (i + 0.5) / float(n)) + (0.08 if row % 2 == 1 else 0.0)
+			var a: float = lerpf(-0.55, PI * 1.4, (i + 0.5) / float(n)) + (0.12 if row % 2 == 1 else 0.0)
 			var p := tower + Vector3(cos(a) * rad, 0, sin(a) * rad)
-			if p.length() < 14.0 or p.length() > 43.0:  # keep the yard's middle and the site edge clear
+			if p.length() < 15.5 or p.length() > 44.5 or absf(p.x) < 3.5 and p.z < 0.0 and p.z > -22.0:
+				continue  # keep the yard's middle, the lane north and the site's edge clear
+			b.box("concrete", Vector3(0.9, 0.3, 0.9), KitMesh.xf(p + Vector3(0, 0.1, 0)), 0.05)
+			var piv := p + Vector3(0, post, 0)
+			if broken and rng.randf() < 0.14:
+				# Off its post: the stump stands, the pane lies in the sand beside it.
+				b.cyl("rusty", 0.13, post * rng.randf_range(0.35, 0.8), KitMesh.xf(p), 0.02, 8)
+				fallen.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)), p + Vector3(rng.randf_range(-1.5, 1.5), 0.22, rng.randf_range(1.2, 2.4))))
 				continue
-			_heliostat(b, p, tower + Vector3(0, h + 1.8, 0), broken and rng.randf() < 0.35, broken, rng)
-			placed += 1
-	if stage >= 4:
+			b.cyl("dark_steel", 0.13, post, KitMesh.xf(p), 0.02, 8)
+			b.box("dark_steel", Vector3(0.5, 0.32, 0.4), KitMesh.xf(p + Vector3(0, post - 0.2, 0)), 0.05)
+			if broken:
+				var droop: bool = rng.randf() < 0.4
+				var yaw: float = rng.randf() * TAU if droop else atan2(tower.x - p.x, tower.z - p.z) + rng.randf_range(-0.9, 0.9)
+				var pitch: float = rng.randf_range(0.95, 1.35) if droop else rng.randf_range(-0.25, 0.45)
+				xfs.append(Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch) * Basis(Vector3.BACK, rng.randf_range(-0.12, 0.12)), piv))
+			else:
+				pivots.append(piv)
+				xfs.append(OchreMotion.head_xf(piv, aim, start_sun))
+	xfs.append_array(fallen)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _pane_mesh(broken)
+	mm.instance_count = xfs.size()
+	for i: int in xfs.size():
+		mm.set_instance_transform(i, xfs[i])
+	var holder: Node3D = OchreMotion.tracker(mm, pivots, aim) if not broken else Node3D.new()
+	holder.name = "Mirrors"
+	site.add_child(holder)
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.visibility_range_end = 900.0
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	mmi.custom_aabb = AABB(Vector3(-50, -1, -50), Vector3(100, 12, 100))
+	holder.add_child(mmi)
+	if broken:
+		OchreLandmarks.drifts(site, tower, 5.0, 5, 731, 2.4)
+	elif stage >= 4:
 		for k: int in 3:
-			KitProps.planter(b, KitMesh.xf(tower + Vector3(-5.0 + k * 2.6, 0, 5.5)), 2.2, OchreSites.kit_state(stage))
-	return {"pos": tower + Vector3(-3.0, 0, 6.0), "top": tower + Vector3(0, h + 4.0, 0)}
+			KitProps.planter(b, tt * KitMesh.xf(Vector3(-2.6 + k * 2.6, 0, 6.2)), 2.2, st)
+	return {"pos": tt * Vector3(0, 0, 8.6), "top": tower + Vector3(0, h + 6.0, 0)}
 
 
-## One sun mirror on its post, turned to `aim` (half way between the suns' sky and the receiver).
-static func _heliostat(b: KitMesh.Builder, p: Vector3, aim: Vector3, fallen: bool, dusty: bool, rng: RandomNumberGenerator) -> void:
-	var post: float = 1.9
-	b.cyl("dark_steel", 0.09, post, KitMesh.xf(p), 0.02, 8)
-	b.box("dark_steel", Vector3(0.5, 0.2, 0.5), KitMesh.xf(p + Vector3(0, 0.1, 0)))
-	var to: Vector3 = (aim - (p + Vector3(0, post, 0))).normalized()
-	var yaw: float = rad_to_deg(atan2(to.x, to.z))
-	# The pane faces half way between straight up and the receiver (a mirror bounces the sun).
-	var n: Vector3 = (to + Vector3.UP).normalized()
-	var tilt: float = rad_to_deg(acos(clampf(n.y, -1.0, 1.0)))
-	if fallen:
-		tilt = rng.randf_range(62.0, 85.0)
-		yaw += rng.randf_range(-40.0, 40.0)
-	var head: Transform3D = KitMesh.xf(p + Vector3(0, post + 0.1, 0), Vector3(0, yaw, 0)) * KitMesh.xf(Vector3.ZERO, Vector3(tilt, 0, 0))
-	b.box("paint:accent" if not dusty else "rusty", Vector3(2.5, 0.1, 1.7), head)
-	b.box("steel" if not dusty else "dark_steel", Vector3(2.36, 0.05, 1.56), head * KitMesh.xf(Vector3(0, 0.07, 0)))
-	if not dusty:
-		b.box("trim:cool", Vector3(2.3, 0.01, 0.05), head * KitMesh.xf(Vector3(0, 0.1, -0.6)))
+## One sun mirror's head (origin at its pivot, face +Y): a steel frame with back ribs and the
+## glass. Two surfaces, shared by every pane of a field.
+static func _pane_mesh(dusty: bool) -> ArrayMesh:
+	var key: String = "ochre_pane_%s" % dusty
+	if OchreProps._cache.has(key):
+		return OchreProps._cache[key]
+	var b := KitMesh.Builder.new(733, OchreSites.KIT_PALETTE, "broken" if dusty else "restored")
+	b.box("paint:main", Vector3(4.7, 0.12, 3.3), KitMesh.xf(Vector3(0, 0.16, 0)), 0.03)
+	for x: float in [-1.5, 0.0, 1.5]:
+		b.box("dark_steel", Vector3(0.12, 0.2, 3.0), KitMesh.xf(Vector3(x, 0.04, 0)), 0.02)
+	b.box("dark_steel", Vector3(4.4, 0.16, 0.16), KitMesh.xf(Vector3(0, -0.08, 0)), 0.03)
+	for x: float in [-1.12, 1.12]:
+		for z: float in [-0.78, 0.78]:
+			b.box("mirror", Vector3(2.2, 0.04, 1.52), KitMesh.xf(Vector3(x, 0.235, z)), 0.008)
+	var m: ArrayMesh = b.commit()
+	for s: int in m.get_surface_count():
+		var nm: String = m.surface_get_name(s)
+		m.surface_set_material(s, OchreSites.mat("mirror_dusty" if dusty else "mirror") if nm == "mirror" else KitMat.for_key(nm, b.state, true, OchreSites.KIT_PALETTE))
+	OchreProps._cache[key] = m
+	return m
 
 
 # --- Truck Stop OH-7 ------------------------------------------------------------------------------------
@@ -119,7 +164,14 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	var st: String = OchreSites.kit_state(stage)
 	var truck_xf := Transform3D(Basis(Vector3.UP, -0.55) * Basis.from_scale(Vector3.ONE * 2.1), Vector3(-6.0, 0.0, -4.0))
 	var tb := OchreProps.Batch.new()
-	OchreSites.truck(tb, truck_xf, OchreSites._paint(stage), ruined)
+	# OH-7 keeps its rig yellow when it is cleaned up (the depot's trucks go white at the last stage).
+	OchreSites.truck(tb, truck_xf, OchreSites.mat("paint_ruin" if ruined else "paint_mid"), ruined)
+	# Its number, stencilled on a plate bolted to each side of the bed.
+	var bed: Transform3D = truck_xf * ProcMesh.xf(Vector3(-1.2, 3.0, 0), Vector3(0, 0, -6.0 if not ruined else -16.0))
+	for side: float in [-1.0, 1.0]:
+		var plate: Transform3D = bed * Transform3D(Basis(Vector3.UP, 0.0 if side > 0.0 else PI), Vector3(0.6, 1.25, side * 2.78))
+		tb.add(OchreProps.kbox(Vector3(3.3, 1.5, 0.08)), plate, OchreSites.mat("cream"))
+		OchreLandmarks.marking(site, "OH-7", plate * Transform3D(Basis(), Vector3(0, -0.04, 0.05)), 1.15, Color(0.3, 0.1, 0.07) if not ruined else Color(0.36, 0.25, 0.2))
 	# Drifted sand against the wheels while ruined.
 	if ruined:
 		for k: int in 7:
@@ -178,90 +230,174 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	if stage >= 4:
 		for k: int in 4:
 			KitProps.planter(b, KitMesh.xf(Vector3(-4.0 + k * 3.0, 0, 18.0)), 2.2, st)
+	var sign_at := Vector3(21.0, 0, 18.0)
+	OchreLandmarks.sign_pylon(site, b, sign_at, atan2(-sign_at.x, -sign_at.z) + 0.5, stage)
 	OchreSites._kit_commit(site, b, stage, "TruckStop")
 	var front: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(4.6, 0, 0)
-	return {"pos": front, "top": tk + Vector3(0, 6.0, 0)}
+	return {"pos": front, "top": truck_xf * Vector3(1.0, 6.4, 0.0)}
 
 
 # --- Bench Cut, Slag Dunes, Sun-Glass Flats --------------------------------------------------------------
 
-## The first pit's wall behind the yard: three stepped benches rising in an arc from north-west to
-## north-east, 36-46 m out, sand banked at each foot, tailings on the steps.
-static func bench_wall(site: Node3D, _b: KitMesh.Builder, stage: int, rng: RandomNumberGenerator) -> void:
-	# Repair brings back the truck's front wheel and opens the survey
-	# beyond the pit. Until then keep the normal path to the bench.
+## Bench Cut: the first pit's wall behind the yard. Three quarried benches, 4 m each, sweep in
+## an arc from north-west to north-east (33-47 m out) in Ochre's banded rock, sand banked at each
+## foot, the ends running down to the plain. The wind pump stands on the top bench; its riser
+## comes down the steps to a stock tank in the yard. Restored: crops along the benches (the
+## terrain shader's farms), a rail along the top.
+const BENCH_R0: float = 33.5
+const BENCH_TREAD: float = 4.0
+const BENCH_RISE: float = 4.0
+const BENCH_A0: float = PI * 1.05
+const BENCH_A1: float = PI * 1.95
+
+
+static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> Dictionary:
+	# Repair opens the survey beyond the pit (glim_route: a half-circle outside the lip).
 	if stage >= 2:
-		site.set_meta("quarry_rim", 49.0)
+		site.set_meta("quarry_rim", 54.0)
+	var nz := FastNoiseLite.new()
+	nz.seed = 3391
+	nz.frequency = 0.9
+	# Profile rings: [radius past BENCH_R0, height, flat, across, level, in the pit].
+	var prof: Array = [[-5.5, -0.1, 1.0, 0.5, 0.0, 0.0], [-2.0, 0.25, 1.0, 0.8, 0.0, 0.0], [-0.3, 0.9, 1.0, 1.0, 0.0, 0.0]]
+	for k: int in 3:
+		var r: float = k * BENCH_TREAD
+		var y: float = k * BENCH_RISE
+		var lvl: float = (k + 1) / 4.0
+		prof.append([r, y + (0.7 if k == 0 else 0.3), 0.0, 0.0, lvl, 1.0])
+		prof.append([r + 0.3, y + 2.0, 0.0, 0.5, lvl, 1.0])
+		prof.append([r + 0.75, y + BENCH_RISE, 0.0, 1.0, lvl, 1.0])
+		prof.append([r + 0.95, y + BENCH_RISE, 1.0, 0.02, lvl, 1.0])
+		if k < 2:
+			prof.append([r + BENCH_TREAD * 0.6, y + BENCH_RISE, 1.0, 0.5, lvl, 1.0])
+			prof.append([r + BENCH_TREAD - 0.15, y + BENCH_RISE + 0.3, 1.0, 0.97, lvl, 1.0])
+		else:
+			prof.append([r + 3.4, y + BENCH_RISE, 1.0, 0.5, lvl, 1.0])
+			prof.append([r + 5.6, y + BENCH_RISE - 0.2, 1.0, 0.1, lvl, 1.0])
+	prof.append([15.6, 8.0, 0.0, 0.6, 0.75, 1.0])
+	prof.append([17.6, 3.0, 0.0, 0.3, 0.75, 1.0])
+	prof.append([19.5, -0.8, 0.0, 0.0, 0.75, 0.0])
+	var spokes: int = 60
+	var grid: Array = []
+	for j: int in spokes + 1:
+		var f: float = float(j) / spokes
+		var a: float = lerpf(BENCH_A0, BENCH_A1, f)
+		var e: float = smoothstep(0.0, 0.14, f) * smoothstep(1.0, 0.86, f)
+		var wob: float = nz.get_noise_1d(a * 9.0) * 0.55
+		var row: Array = []
+		for i: int in prof.size():
+			var p: Array = prof[i]
+			var rr: float = BENCH_R0 + float(p[0]) + wob * (1.0 if float(p[5]) > 0.5 else 0.3) + nz.get_noise_2d(a * 14.0, i * 3.7) * 0.25 * (1.0 - float(p[2]))
+			var y: float = float(p[1])
+			y = y * e if y > 0.0 else y
+			row.append([Vector3(cos(a) * rr, y, sin(a) * rr), Color(float(p[4]), float(p[2]), float(p[3]), float(p[5]) * (1.0 if e > 0.5 else 0.0)), Vector2(a * rr, rr * 2.4)])
+		grid.append(row)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for j: int in spokes:
+		for i: int in prof.size() - 1:
+			for q: Array in [[j, i], [j + 1, i], [j, i + 1], [j + 1, i], [j + 1, i + 1], [j, i + 1]]:
+				var v: Array = grid[q[0]][q[1]]
+				st.set_color(v[1])
+				st.set_uv(v[2])
+				st.add_vertex(v[0])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "BenchWall"
+	mi.mesh = st.commit()
+	mi.material_override = OchreSites._tmat
+	mi.visibility_range_end = 1400.0
+	site.add_child(mi)
+	# Fallen blocks at the foot of each face and on the treads.
 	var rock: Material = rock_mat()
 	var bt := OchreProps.Batch.new()
 	for tier: int in 3:
-		var r: float = 36.0 + tier * 3.4
-		var h: float = 4.0 + tier * 4.0
-		var segs: int = 22
-		for i: int in segs:
-			var a: float = lerpf(PI * 1.05, PI * 1.95, (i + 0.5) / segs)
-			var p := Vector3(cos(a) * r, h * 0.5 - 0.3, sin(a) * r)
-			var w: float = TAU * r / 44.0 + 0.6
-			bt.box(p, Vector3(w, h, 3.6), rock, Basis(Vector3.UP, -a + PI * 0.5) * Basis(Vector3.RIGHT, rng.randf_range(-0.04, 0.04)), STRATA[tier])
-			if i % 3 == tier % 3:
-				var s: float = rng.randf_range(1.0, 2.2)
-				bt.add(OchreProps.boulder(4 + (i + tier) % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.4, s * 0.5, s)), Vector3(cos(a) * (r - 2.2), 0.0, sin(a) * (r - 2.2))), rock, SAND)
-	bt.flush(site, true, 1200.0)
+		for i: int in 9:
+			var a: float = lerpf(BENCH_A0 + 0.2, BENCH_A1 - 0.2, (i + rng.randf()) / 9.0)
+			var s: float = rng.randf_range(0.6, 1.5) * (1.25 if tier == 0 else 0.8)
+			var r: float = BENCH_R0 + tier * BENCH_TREAD - rng.randf_range(0.6, 2.0)
+			bt.add(OchreProps.boulder(4 + (i + tier) % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.3, s * 0.8, s)), Vector3(cos(a) * r, tier * BENCH_RISE + (0.25 if tier > 0 else 0.4), sin(a) * r)), rock, STRATA[tier])
+	bt.flush(site, true, 900.0)
+	# The pump on the top bench and its riser down the steps.
+	var pa: float = PI * 1.6
+	var dir := Vector3(cos(pa), 0, sin(pa))
+	var top_y: float = 3.0 * BENCH_RISE
+	var foot: Vector3 = dir * (BENCH_R0 + 2.0 * BENCH_TREAD + 3.4) + Vector3(0, top_y, 0)
+	var pipe := PackedVector3Array([foot + dir * -0.6 + Vector3(0, 0.7, 0)])
+	for k: int in [2, 1, 0]:
+		var face_r: float = BENCH_R0 + k * BENCH_TREAD - 0.75
+		var y_hi: float = (k + 1) * BENCH_RISE + 0.45
+		var y_lo: float = k * BENCH_RISE + (0.45 if k > 0 else 2.9)
+		pipe.append(dir * face_r + Vector3(0, y_hi, 0))
+		pipe.append(dir * face_r + Vector3(0, y_lo, 0))
+	pipe.append(dir * (BENCH_R0 - 3.0) + Vector3(0, 2.9, 0))
+	var lm: Dictionary = OchreLandmarks.wind_pump(site, foot, atan2(-dir.x, -dir.z), pipe, stage)
 	if stage >= 2:
 		var kb := KitMesh.Builder.new(5900 + stage, OchreSites.KIT_PALETTE, OchreSites.kit_state(stage))
-		for k: int in 8:
-			var a0: float = lerpf(PI * 1.1, PI * 1.9, k / 8.0)
-			var a1: float = a0 + 0.09
-			KitProps.railing(kb, Transform3D.IDENTITY, Vector3(cos(a0) * 42.8, 12.0, sin(a0) * 42.8), Vector3(cos(a1) * 42.8, 12.0, sin(a1) * 42.8), 1.0, "paint:rail", OchreSites.kit_state(stage))
-		OchreSites._kit_commit(site, kb, stage, "BenchRail")
+		var rr: float = BENCH_R0 + 2.0 * BENCH_TREAD + 1.9
+		for k: int in 12:
+			var a0: float = lerpf(BENCH_A0 + 0.2, BENCH_A1 - 0.2, k / 12.0)
+			var a1: float = a0 + (BENCH_A1 - BENCH_A0 - 0.4) / 12.0 * 0.86
+			if absf(a0 - pa) < 0.14 or absf(a1 - pa) < 0.05:
+				continue
+			KitProps.railing(kb, Transform3D.IDENTITY, Vector3(cos(a0) * rr, top_y + 0.05, sin(a0) * rr), Vector3(cos(a1) * rr, top_y + 0.05, sin(a1) * rr), 1.0, "paint:rail", OchreSites.kit_state(stage))
+		OchreLandmarks.commit(site, kb, stage, "BenchRail", {}, false)
+	return lm
 
 
-## Build the long slopes in yard metres so the quarry texture keeps a constant scale.
-## The grooves run downhill, with a dust apron and iron-rich seams in the exposed cuts.
-static func _slag_slope(st: SurfaceTool, origin: Vector3, yaw: float, size: float, height: float, seed_v: int) -> void:
-	const SIDES := 36
-	const RINGS := 12
+## One slag tip: a long flat-topped bank with sides at the angle loose rock rests at, darker
+## bands where each load was tipped, a paler dust skirt at the foot.
+static func _slag_tip(st: SurfaceTool, origin: Vector3, yaw: float, half_l: float, half_w: float, height: float, seed_v: int) -> void:
+	const SIDES := 30
+	const RINGS := 7
 	var noise := FastNoiseLite.new()
 	noise.seed = seed_v
-	noise.frequency = 0.67
-	noise.fractal_octaves = 3
-	var points := PackedVector3Array([origin + Vector3.UP * height])
-	var colors := PackedColorArray([SLAG])
-	for ring: int in range(1, RINGS + 1):
-		var t := float(ring) / RINGS
-		for i: int in SIDES:
-			var angle := TAU * i / SIDES
-			var d := Vector3(cos(angle), 0, sin(angle))
-			var cut := noise.get_noise_2d(d.x * 4.0, d.z * 4.0)
-			var p := d * Vector3(1.55, 0, 1) * size * t * (1.0 + 0.23 * cut)
-			var ridge := noise.get_noise_2d(p.x, p.z)
-			var fold := sin(t * PI)
-			p.y = height * (1.0 - t + fold * (0.09 + 0.32 * cut + 0.19 * ridge)) - 0.52 * t
-			var seam := sin(p.y * 8.0 + p.x * 0.35 + ridge)
-			var tint := SLAG.lerp(STRATA[1], smoothstep(0.5, 1.0, seam) * 0.48)
-			tint = tint.darkened(clampf(0.14 - ridge * 0.43 - cut * 0.36, 0.0, 0.6))
-			points.append(origin + p.rotated(Vector3.UP, yaw))
-			colors.append(tint.lerp(SAND, smoothstep(0.0, 0.88, 0.72 - p.y)))
+	noise.frequency = 0.11
+	var prof: Array = [[0.0, 1.0], [0.3, 1.0], [0.42, 0.93], [0.58, 0.62], [0.76, 0.3], [0.9, 0.1], [1.0, -0.05], [1.12, -0.12]]
+	var pts: Array = []
+	for i: int in SIDES:
+		var a: float = TAU * i / SIDES
+		var ca: float = cos(a)
+		var sa: float = sin(a)
+		# A rounded-rectangle footprint (superellipse), wobbling a little.
+		var k: float = pow(pow(absf(ca), 3.0) + pow(absf(sa), 3.0), -1.0 / 3.0)
+		var rim := Vector3(ca * half_l * k, 0, sa * half_w * k) * (1.0 + noise.get_noise_2d(ca * 20.0, sa * 20.0) * 0.16)
+		var col_n: float = noise.get_noise_2d(ca * 55.0 + 9.0, sa * 55.0)
+		var ring: Array = []
+		for r: int in RINGS + 1:
+			var t: float = float(prof[r][0])
+			var p: Vector3 = rim * t
+			p.y = height * float(prof[r][1]) * (1.0 + noise.get_noise_2d(p.x * 3.0, p.z * 3.0) * 0.07)
+			var c: Color = SLAG.darkened(0.25 + 0.2 * col_n).lerp(STRATA[2].darkened(0.3), smoothstep(0.2, 0.6, noise.get_noise_2d(p.y * 9.0, a * 3.0)) * 0.5)
+			c = c.lerp(SAND.darkened(0.3), smoothstep(0.82, 1.1, t) * 0.75)
+			ring.append([origin + p.rotated(Vector3.UP, yaw), c])
+		pts.append(ring)
 	st.set_smooth_group(seed_v)
-	for ring: int in RINGS:
-		for i: int in SIDES:
-			var a := 1 + ring * SIDES + i
-			var b := 1 + ring * SIDES + (i + 1) % SIDES
-			for j: int in ([0, a, b] if ring == 0 else [a - SIDES, a, b, a - SIDES, b, b - SIDES]):
-				st.set_color(colors[j])
-				st.add_vertex(points[j])
+	for i: int in SIDES:
+		var j: int = (i + 1) % SIDES
+		for r: int in RINGS:
+			var quad: Array = [pts[i][r], pts[i][r + 1], pts[j][r + 1], pts[i][r], pts[j][r + 1], pts[j][r]]
+			if r == 0:
+				quad = [pts[i][0], pts[i][1], pts[j][1]]
+			for v: Array in quad:
+				st.set_color(v[1])
+				st.add_vertex(v[0])
 	st.set_smooth_group(-1)
 
 
-## Dark heaps of slag south and west of the yard (Slag Dunes).
+## Slag Dunes: tips of dark waste rock south and west of the yard, the tallest 7 m. They are
+## graded lower once the base is restored.
 static func slag_heaps(site: Node3D, stage: int, rng: RandomNumberGenerator) -> void:
 	var bt := OchreProps.Batch.new()
 	var dark: Material = rock_mat()
-	for k: int in 9:
-		var a: float = lerpf(PI * 0.15, PI * 1.05, k / 8.0) + rng.randf_range(-0.08, 0.08)
-		var r: float = rng.randf_range(33.0, 41.0)
-		var s: float = rng.randf_range(4.0, 7.0)
-		_slag_slope(bt.st_for(dark), Vector3(cos(a) * r, 0, sin(a) * r), rng.randf() * TAU, s, s * (0.52 if stage <= 3 else 0.36), 323 + k)
+	var n: int = 6
+	for k: int in n:
+		var a: float = lerpf(PI * 0.16, PI * 1.04, k / float(n - 1)) + rng.randf_range(-0.05, 0.05)
+		var r: float = rng.randf_range(36.5, 39.5)
+		var hl: float = rng.randf_range(8.0, 11.0)
+		var hh: float = rng.randf_range(4.2, 7.0) * (1.0 if stage <= 3 else 0.72)
+		_slag_tip(bt.st_for(dark), Vector3(cos(a) * r, 0, sin(a) * r), -a + PI * 0.5 + rng.randf_range(-0.25, 0.25), hl, rng.randf_range(5.0, 6.2), hh, 323 + k)
 	bt.st_for(dark).index()
 	bt.flush(site, true, 1200.0)
 	OchreSites._avoid.append([Vector2(0, 30.0), 6.0])
