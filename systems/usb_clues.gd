@@ -166,7 +166,7 @@ func _read() -> void:
 			text += " " + tr("Follow Juno’s pin and clean the block.")
 		else:
 			text += " " + tr("Your map pin stays put.")
-		EventBus.toast.emit(text, "reward")
+		EventBus.toast.emit(text, "story")  # "reward" is never shown (Subtitles.CUT_KINDS)
 	_drop()
 
 
