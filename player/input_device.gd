@@ -29,6 +29,13 @@ var _mouse_t0: float = -1000.0
 var _switched_at: float = -1000.0
 
 
+## True for the event that presses `action`, once per press. A stick or trigger on its way in sends
+## many events, and each of them reads as pressed: one push of the stick ran through a whole list of
+## choices. Keys, buttons and actions sent by code read as they always did (no echo).
+static func press(ev: InputEvent, action: StringName) -> bool:
+	return ev.is_action_pressed(action) and (not ev is InputEventJoypadMotion or Input.is_action_just_pressed_by_event(action, ev))
+
+
 ## Feeds one event at time `now` (seconds) while the prompts show `on_pad`. Returns KEYBOARD or
 ## PAD when the device in use changes, else NO_CHANGE.
 func feed(ev: InputEvent, now: float, on_pad: bool) -> int:

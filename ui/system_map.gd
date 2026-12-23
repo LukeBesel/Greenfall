@@ -1162,9 +1162,11 @@ func _input(event: InputEvent) -> void:
 	if not is_open or _locked or _handing_over:
 		return
 	if event.is_action_pressed("ui_left"):
-		_cycle(-1)
+		if InputDevice.press(event, "ui_left"):
+			_cycle(-1)
 	elif event.is_action_pressed("ui_right"):
-		_cycle(1)
+		if InputDevice.press(event, "ui_right"):
+			_cycle(1)
 	elif event.is_action_pressed("ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
 		_select(selected, true)
 	else:

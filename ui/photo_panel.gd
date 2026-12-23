@@ -220,10 +220,12 @@ func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void
 	b.pressed.connect(func() -> void: step.call(1))
 	b.gui_input.connect(func(e: InputEvent) -> void:
 		if e.is_action_pressed("ui_left"):
-			step.call(-1)
+			if InputDevice.press(e, "ui_left"):
+				step.call(-1)
 			b.accept_event()
 		elif e.is_action_pressed("ui_right"):
-			step.call(1)
+			if InputDevice.press(e, "ui_right"):
+				step.call(1)
 			b.accept_event()
 		elif e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 			step.call(-1)
