@@ -1,6 +1,14 @@
 # Art log
 
-**Next step** — Inspect the two upper bays and the sign clearance on the current street for apartment 53. Assemble a common-scale sheet with the last three light rigs and these two modules. Check the review count before the next submission.
+**Next step** — Refresh both branches and read the review queue. At ten pending, check the older litter and large junk texture imports against a clean Godot import. When a place opens, test pavement 54 at the kerb, 15.8 m in front of the doorway on seed 4041482507.
+
+## Art handoff · after slot 53
+
+**Done** — The lead approved 1–51, including 27 litter pieces, the large junk and TV, beetle, seven helpers, the workbench, Bot Bay, five incinerator tiers, charger, signal tower and display window. The existing Lumi and Juno stay in the game. The seven lighter helpers, lighter beetle, shop doorway and upper apartment are pushed for review. Ten pending, none returned.
+
+**In progress** — The [shop](bakeoff/codex/checkpoint/shop/README.md) pavement and room and the [mill](bakeoff/codex/checkpoint/factory/README.md) window and door have editable studies in both conditions. The room appears in the doorway tests. Those four modules still need their own placement checks, level comparisons and submissions. Keep the shutter, pots and hanging signs out of the entrance. The lead owns runtime integration.
+
+**Remaining** — After 54–57, work through young and grown vegetation, the remaining stations, ground materials and decals, then icons from the approved models. Check each against the game camera before submitting. The [source index](bakeoff/codex/checkpoint/README.md) links to the working files.
 
 ## Laptop meshes · slots 38–45
 
@@ -79,6 +87,18 @@ Scoopie is on the left of Lumi in the chase view. Compare Near on the left with 
 Inspected in Verdance with Godot 4.7.2, 62° and 7.25 m, with extra closer and distance views. The camera test assigned meshes privately. Lead still owns runtime selection and laptop timing. Keep the full and distant rigs, painter, tool overrides and collision. Use the shared 520 mm face, including both light rims. Swap the shape table on each eye so a blink or expression change stays at the selected level. All three libraries reuse the crew maps. Fresh import and glTF validation passed.
 
 ## Quayside replacements · slots 51–57
+
+### 53 · Quay apartment · READY FOR REVIEW
+
+[Model](../assets/buildings/shop_flat.glb) · [Street](bakeoff/codex/production/flat53_game.jpg) · [Rail and shutter](bakeoff/codex/production/flat53_close.jpg) · [Low](bakeoff/codex/production/flat53_low.jpg) · [Far](bakeoff/codex/production/flat53_far.jpg) · [Five at one scale](bakeoff/codex/production/flat53_scale.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
+
+A peeling sash, bent shutter, iron balcony rail, broken panes and a climbing vine share the same 3 m square opening. Ruined **3,385 / 861 / 549** and Overgrown **4,276 / 1,088 / 598** triangles for full / Low / far. Use one of FlatRuined or FlatOvergrown with optional Low or Far suffix. Both surfaces use the same 2048² Quay colour, normal and ORM set as slots 51–52.
+
+**Fit** — Anchor the lower right corner 3 m above the ground bay, building toward −X with the street on +Z. All six meshes fit X −3 to 0 m and Y 0 to 3 m. Leave 237 mm clear out front for the rail. The optional Wall proxy is 280 mm deep. Use the existing collision where possible. Swap the existing wall, sash and shutter in the same batch. Never place these over another window.
+
+**Street checks** — I compared two upper bays in each of two Verdance streets with the 62° camera and 7.25 m arm. The first row is the original street, followed by Ruined and Overgrown. The comparison pairs show full on the left, Low at 8.59 m or far at 13.54 m on the right. Low keeps the rail and the hole in the glass but drops the brass scrolls. The bookstore sign partly hides the left window in the oblique view. Alternate the condition or retain a plain bay between repeats so the same break does not repeat side by side. Actual batching, sign placement and profiling are still with the lead.
+
+**Scale sheet** — The five most recent models share one orthographic camera and metre scale in Godot. The two wall pieces stand separately on the floor to show their dimensions. In the street, the apartment stacks above the shop.
 
 ### 52 · Quay shop entrance · READY FOR REVIEW
 

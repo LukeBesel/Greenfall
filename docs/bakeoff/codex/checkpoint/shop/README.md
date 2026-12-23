@@ -41,3 +41,4 @@ The original `_1` figures above describe an archived draft. The shipped sets bel
 |---|---:|---:|
 | `shop_window` | 3,297 / 845 / 577 | 4,189 / 1,079 / 593 |
 | `shop_entry` | 3,652 / 932 / 580 | 4,694 / 1,182 / 592 |
+| `shop_flat` | 3,385 / 861 / 549 | 4,276 / 1,088 / 598 |

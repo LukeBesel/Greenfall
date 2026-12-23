@@ -14,7 +14,7 @@ Recheck the lead’s current assets and mount points before export. The last che
 | [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Submitted in slot 48. Retain the live mouth, ram and intake events. See the tested lift path and light comparison. |
 | [charger](charger/README.md) | Deck, coil post and signal cap at three levels of detail | Submitted in slot 49. Retain the point light, charge field and label. Keep only the post solid. |
 | [signal](signal/README.md) | Four mast levels, four Low, four far and two optional signs | Submitted in slot 50. Leave the pulse, data-controlled sign and interaction volume with the game. |
-| [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Display 51 and entrance 52 share the 2K quay sheet. Check the apartment and room clearances on the same sockets. Paving belongs at the kerb. |
+| [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Display 51, entrance 52 and apartment 53 share the 2K Quay sheet. Check paving 54 at the kerb, then room 55 at an entrance without a shutter or pots. |
 | [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
 
 All five yard machines share the same textures. The building studies need a separate shared trim sheet and must replace existing surfaces. Preserve the original openings and the current building count. Keep each far mesh below 600 triangles.
