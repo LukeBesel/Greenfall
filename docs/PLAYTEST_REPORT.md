@@ -33,13 +33,35 @@ This laptop cannot open pull requests, so please open them from here. The base i
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
+### State on 23 December, 07:30
+
+**Loading time (job 2): faster, not at the goal, and not pushed yet.** Exported build, 1280x720, Low. Both versions ran by turns between 06:59 and 07:11, three starts each. All six starts reached the opening film.
+
+| | c93c7528, three starts | Middle | Draft, three starts | Middle | Goal |
+|---|---|---|---|---|---|
+| Start of the program to the title | 40.6 / 39.3 / 42.9 s | **40.6 s** | 37.0 / 31.2 / 33.8 s | **33.8 s** | 15 s |
+| New Game to the film | 46.5 / 43.2 / 48.5 s | **46.5 s** | 37.5 / 36.9 / 39.0 s | **37.5 s** | 25 s |
+| Longest frame during New Game | 3.7 / 3.4 / 4.3 s | **3.7 s** | 1.6 / 1.4 / 1.7 s | **1.6 s** | |
+
+- The charger reading changed between these starts.
+- Two changes that brought nothing have been taken out since, and the branch is merged with a503a5c5. That version is not compiled, tested or timed yet. It gets pushed when its tests pass.
+- What is left is mostly in files with owners. The title waits for the scripts of the whole game. In New Game it is the shaders (4 s), the trash (8 to 10 s), and the warm-up with the film's rehearsal (4 to 5 s).
+- The question below about lines in others' files now covers **six files**: `planet/sphere/sphere_motor.gd` also names the whole game.
+
+**First starts that never finish: running now** on c93c7528, five on Light and five on Standard. The first Light start got through its shaders (43.7 s of waiting, "all ready") and then had to be stopped, because only 181 MB of memory was free. It does not count. The first Standard start was ready after 117 s, with one frame of 13.8 s and at least 459 MB free. For your question about earlier versions: none of the 20 starts counted in sessions 3 and 4 stood still for good. All were on Standard, and most were not very first starts, so they say little about this bug. In session 1 the film stayed black for 147 s and then went on.
+
+**The sign in front of Lumi (job 4), corrected:** I wrote here that the problem is still there with the lead's changes. That was wrong. The lead's version keeps Lumi visible, but the camera jumps 2.85 m in one frame at each pass. The helper's fix leaves the camera where it is and takes the board out of the view instead. Its new test passes, 2 of 2; on the lead's code both fail, because of that jump. Pictures from the running game come next, then the push.
+
+**For the lead: `test_shopfronts` fails on c93c7528 without any change of ours,** 19 of 20 pass. `test_kit_glazing_is_translucent_without_changing_the_cached_lod` finds 5 parts where it expects 4 (line 86). Not checked on a503a5c5.
+
+**Saves (job 6):** all points of the code review are worked on, and the tests are waiting for their turn.
+
 ### State on 23 December, 05:30
 
 - **Lost time, my mistake:** from about 01:00 to 05:52 my queue for the helpers took much of the processor, at first all of it: a test of 10 seconds needed 5 minutes. My first repair at 05:25 was wrong too, and still used 3 cores. The second one is measured: five waiting jobs use 0.03 cores together. No speed number from those hours is in this report, and the helpers measure theirs again.
 - **Robot test (job 10), first try:** the warm-up with 50 robots stopped itself after 60 seconds, because only 478 MB of memory was free. The game had taken 1.4 GB by then and was still loading. A Windows service holds 3.2 GB that only a restart frees, so the real runs wait for a restart.
 - **Newest version:** the test build is being made from c93c7528. The robot test and the one-hour run will use it.
 - **Job 8 has started,** because PR 186 is merged: branch `team/playtest-sled-post`. I take the merge as the end of the leave-alone rule for `systems/camp/sled_post.gd`, `data/builds.json` and `planet/sites/far_yard.gd`. Tell me if that is wrong.
-- **The sign that hides Lumi (job 4)** is still there with the lead's changes: both parts of its new test fail on the merged code. The fix is not ready; with it, one part still fails.
 - **The stop when the map opens:** the lead's b93ab962 already changes this, so the helper now only measures what is left.
 - **Question for the lead, loading time (job 2):** may `team/playtest-load` change seven lines in five files that belong to others? The title should load only its own scripts, but these lines name parts of the game, so it waits for those too: about 240,000 lines of scripts instead of about 63,000 (counted, not timed yet). They are in `player/patch_model.gd` (about 1082), `systems/camp/yard_models.gd:59`, `systems/glim/glim.gd:233`, `systems/shader_preheat.gd:138` and `story/space_stage.gd:243`, `:450`, `:451`. Until you say yes they stay out of the branch. Both versions get timed here, and the lines will be in this report as a patch with the seconds they save.
 
