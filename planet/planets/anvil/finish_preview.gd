@@ -11,6 +11,8 @@ extends Node3D
 ##   --finish-from=S            start S seconds in (frames run); --finish-loop: play again at the end
 ##   --finish-no-cast / --finish-no-caption        without Lumi and Juno / without the line
 ##   --finish-settle=N          frames to draw before each still (default 6)
+##   --finish-cam="x,y,z,lx,ly,lz,fov;..."  look-dev: the stills are taken from these cameras
+##                              (site metres, one per listed second) instead of the film's own
 ## With no flags it plays once and holds the last frame. Esc / B skips to the end, Space plays again.
 
 var _scene: AnvilFinish
@@ -43,11 +45,18 @@ func _stills() -> void:
 	var prefix: String = DevHooks.get_s("finish-shots", "screenshots/anvil_finish")
 	var settle: int = int(DevHooks.get_f("finish-settle", 6.0))
 	_scene.camera.current = true
+	var cams: PackedStringArray = DevHooks.get_s("finish-cam", "").split(";", false)
+	var n: int = 0
 	for s: String in DevHooks.get_s("finish-at", "2,7,12,17,23,29").split(","):
 		var at: float = float(s)
 		_scene.seek(at)
 		for i: int in settle:
 			await get_tree().process_frame
+			if n < cams.size():
+				var c: PackedFloat64Array = cams[n].split_floats(",")
+				if c.size() >= 7:
+					_scene.view(Vector3(c[0], c[1], c[2]), Vector3(c[3], c[4], c[5]), c[6])
+		n += 1
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_%04.1f.png" % [prefix, at])
 	print("[anvil-finish] stills done")

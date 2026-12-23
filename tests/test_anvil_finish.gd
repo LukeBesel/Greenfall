@@ -1,15 +1,46 @@
 extends GutTest
 ## [anvil-finish] Anvil's finish moment (planet/planets/anvil/finish_scene.gd): the last furnace
 ## goes out and the sky clears. Rules its table keeps, and that the set builds, plays to its end,
-## skips and frees without an error.
+## skips and frees without an error; and that the game's hook (AnvilFinish.hook, finish_show.gd)
+## shows it over a world, gives the screen back and says `finished` once, never in the hook's own
+## call, also when it is skipped, and through the real director (systems/homeward_director.gd).
 
 var _stage: Node3D
 var _scene: AnvilFinish
 var _old_scale: float = 1.0
+var _planet_was: String = ""
+var _hour_was: Variant
+
+
+## A world as the story films need it (story/cine.gd): a HUD to hide, music to turn down.
+class StubWorld extends Node3D:
+	var launching := false
+	var patch: Node3D
+	var orbit: SliceOrbit
+	var interactables: Node
+	var hud: CanvasLayer
+	var music: StubMusic
+
+	func _init() -> void:
+		hud = CanvasLayer.new()
+		add_child(hud)
+		music = StubMusic.new()
+		add_child(music)
+
+
+class StubMusic extends Node:
+	var cinematic: bool = false
+	var calls: int = 0
+
+	func set_cinematic(on: bool) -> void:
+		cinematic = on
+		calls += 1
 
 
 func before_all() -> void:
 	_old_scale = Engine.time_scale
+	_planet_was = PlanetCfg.current
+	_hour_was = GameState.flags.get("time_of_day")
 	_stage = Node3D.new()
 	add_child(_stage)
 	_scene = AnvilFinish.build(_stage, {})
@@ -58,35 +89,63 @@ func test_the_set_is_built_from_the_pour() -> void:
 	var site: Node3D = _scene.get_node_or_null("Site/AnvilSite_lava_forge") as Node3D
 	assert_not_null(site, "the restored Lava Forge set")
 	assert_eq(int(site.get_meta("stage")), 5)
-	for nm: String in ["LavaChannel", "LavaPool", "TapHole", "LastSmoke", "RustHaze", "LastIngot/Ring/SeedStamp", "Lumi", "Juno"]:
+	for nm: String in ["LavaChannel", "LavaPool", "TapHole", "TapCollar", "TapStream", "PourGlow", "LastSmoke", "RustHaze", "LastIngot/Ring", "LastIngot/SandBed", "LumiStand/Lumi", "Juno", "Growth_lichen", "Growth_redleaf", "Growth_green"]:
 		assert_not_null(site.get_node_or_null(nm), "the set has %s" % nm)
-	assert_gt(_scene._grass.size() + _scene._plants.size(), 0, "there is green to grow")
+	assert_gt(_scene._grass.size() + _scene._plants.size(), 3, "there is green to grow")
+	for nm: String in ["Growth_lichen", "Growth_redleaf", "Growth_green"]:
+		assert_gt((site.get_node(nm) as MultiMeshInstance3D).multimesh.instance_count, 100, "%s is planted" % nm)
+	var stamp: Vector2 = _scene._ring_mat.get_shader_parameter("stamp_at")
+	assert_between(stamp.length(), 0.25, 0.5, "the seed stamp sits on the ring's flat top")
+	var to_cam: Vector3 = (AnvilFinish.STAMP_FACES - AnvilFinish.MOULD_AT).rotated(Vector3.UP, -AnvilFinish.MOULD_YAW)
+	assert_gt(Vector2(to_cam.x, to_cam.z).normalized().dot(stamp.normalized()), 0.95, "on the side the close shot ends on")
+
+
+func test_the_set_has_the_games_own_sky_and_leaves_the_games_clock_alone() -> void:
+	assert_not_null(_scene.sky_director, "its own sky director")
+	assert_true(_scene.sky_director.sphere, "the round planet's sky, as in play")
+	assert_eq((_scene._env.sky.sky_material as ShaderMaterial).shader.resource_path, "res://planet/orbit/orbit_sky.gdshader")
+	assert_false(_scene.sky_director.planet_sky.is_empty(), "with data/globe_skies/anvil.json")
+	assert_false(_scene.sky_director.is_processing(), "the film sets it, it does not run the game's weather")
+	_scene.seek(12.0)
+	assert_eq(PlanetCfg.current, _planet_was, "the game's planet is not touched")
+	assert_eq(GameState.flags.get("time_of_day"), _hour_was, "nor the game's hour")
+	var up: Vector3 = _scene._site_root.global_basis.y
+	var sun_up: float = _scene._sun.global_basis.z.dot(up)
+	assert_between(sun_up, 0.08, 0.4, "a low evening sun")
 
 
 func test_the_fire_goes_out_and_the_sky_clears() -> void:
 	_scene.seek(2.0)
-	var tap_hot: float = _scene._tap.emission_energy_multiplier
+	var tap_hot: float = float(_scene._tap.get_shader_parameter("heat"))
 	var ring_seen: bool = _scene._ring.visible
-	var sky_from: Color = (_scene._env.sky.sky_material as PhysicalSkyMaterial).rayleigh_color
+	var clear_from: float = float(_scene._sky_mat.get_shader_parameter("clarity"))
+	var haze_from: float = float(_scene._sky_mat.get_shader_parameter("haze"))
 	var cover_from: float = float(_scene._kit.terrain_mat.get_shader_parameter("restore"))
+	assert_true(_scene._stream.visible, "the stream falls from the tap")
+	assert_true(_scene._head_halo.visible and _scene._head_light.visible, "the pour's head glows")
 	_scene.seek(AnvilFinish.DURATION)
 	assert_gt(tap_hot, 0.8, "the tap burns at the start")
-	assert_lt(_scene._tap.emission_energy_multiplier, 0.2, "and is out at the end")
+	assert_lt(float(_scene._tap.get_shader_parameter("heat")), 0.2, "and is out at the end")
 	assert_false(_scene._tap_light.visible, "the furnace's glow is gone")
-	assert_lt(float(_scene._pool.get_shader_parameter("heat")), 0.15, "the pool has cooled")
+	assert_false(_scene._stream.visible, "the stream has stopped")
+	for h: MeshInstance3D in [_scene._tap_halo, _scene._head_halo, _scene._pool_halo]:
+		assert_false(h.visible, "no glow is left in the air (%s)" % h.name)
+	assert_lt(float(_scene._pool.get_shader_parameter("pool_heat")), 0.15, "the pool has cooled")
 	assert_gt(float(_scene._pour.get_shader_parameter("tail")), _scene._pour_len, "the whole channel has cooled")
 	assert_false(ring_seen, "no ingot before the pour reaches the mould")
 	assert_true(_scene._ring.visible, "the last ingot lies in its mould")
-	assert_lt(_scene._ring_mat.emission_energy_multiplier, 0.05, "and has cooled")
-	var sky_to: Color = (_scene._env.sky.sky_material as PhysicalSkyMaterial).rayleigh_color
-	assert_gt(sky_from.r, sky_from.b, "a rust sky at the start")
-	assert_gt(sky_to.b, sky_to.r + 0.3, "a blue sky at the end")
+	assert_lt(float(_scene._ring_mat.get_shader_parameter("heat")), 0.05, "and has cooled")
+	assert_eq([clear_from, haze_from], [0.0, 1.0], "the smog lid at the start")
+	assert_eq(float(_scene._sky_mat.get_shader_parameter("clarity")), 1.0, "the planet's clean sky at the end")
+	assert_eq(float(_scene._sky_mat.get_shader_parameter("haze")), 0.0)
+	var zenith: Vector3 = _scene._sky_mat.get_shader_parameter("zenith_clear")
+	assert_gt(zenith.z, zenith.x + 0.3, "which is blue (data/globe_skies/anvil.json zenith_clear_clean)")
+	assert_between(float(_scene._sky_mat.get_shader_parameter("clouds")), 0.15, 0.5, "with some cloud in it")
 	assert_gt(float(_scene._kit.terrain_mat.get_shader_parameter("restore")), cover_from + 0.3, "the ground has greened")
 	assert_false(_scene._smoke.visible, "the smoke is gone")
 	assert_false(_scene._haze.visible, "the haze is gone")
-	var restored: Dictionary = AnvilEnv.planet_entry().get("restored", {})
-	var want: Color = AnvilEnv.col(restored.get("rayleigh"), Color.BLACK)
-	assert_almost_eq(sky_to.b, want.b, 0.15, "the pale blue of data/planets.json anvil.restored")
+	for gm: ShaderMaterial in _scene._grass:
+		assert_gt(float(gm.get_shader_parameter("reach")), 100.0, "the green has reached the whole set")
 
 
 func test_the_camera_never_jumps_inside_a_shot() -> void:
@@ -96,10 +155,10 @@ func test_the_camera_never_jumps_inside_a_shot() -> void:
 	for i: int in steps + 1:
 		var at: float = i * 0.1
 		_scene.seek(at)
-		var p: Vector3 = _scene.camera.position
+		var p: Vector3 = _scene._site_root.transform.affine_inverse() * _scene.camera.position  # site metres
 		var shot: int = AnvilFinish.shot_at(at)
 		if shot == prev_shot:
-			assert_lt(p.distance_to(prev), 0.25, "a slow, steady camera (%.1f s)" % at)
+			assert_lt(p.distance_to(prev), 0.12, "a slow, steady camera (%.1f s)" % at)
 		assert_gt(p.y, 0.5, "never under the ground")
 		prev = p
 		prev_shot = shot
@@ -107,6 +166,17 @@ func test_the_camera_never_jumps_inside_a_shot() -> void:
 	var hold: Vector3 = _scene.camera.position
 	_scene.seek(AnvilFinish.DURATION)
 	assert_eq(_scene.camera.position, hold, "the last second is held still")
+	# Every move starts and ends gently: the first and last tenth of a shot move less than its middle.
+	for i: int in AnvilFinish.SHOTS.size() - 1:
+		var a: float = float(AnvilFinish.SHOTS[i][1])
+		var b: float = float(AnvilFinish.SHOTS[i + 1][1])
+		var step := func(at: float) -> float:
+			_scene.seek(at)
+			var p0: Vector3 = _scene.camera.position
+			_scene.seek(at + 0.1)
+			return p0.distance_to(_scene.camera.position)
+		assert_lt(float(step.call(a)), float(step.call((a + b) * 0.5)), "shot %s eases in" % str(AnvilFinish.SHOTS[i][0]))
+		assert_lt(float(step.call(b - 0.11)), float(step.call((a + b) * 0.5)), "and eases out")
 
 
 func test_it_plays_to_the_end() -> void:
@@ -155,7 +225,7 @@ func test_it_works_without_its_own_sky_cast_or_caption_and_frees_cleanly() -> vo
 	var bare: AnvilFinish = AnvilFinish.build(holder, {"stage": false, "cast": false, "caption": false})
 	await get_tree().process_frame
 	assert_null(bare.sky_director, "no sky of its own")
-	assert_null(bare.get_node_or_null("Site/AnvilSite_lava_forge/Lumi"))
+	assert_null(bare.get_node_or_null("Site/AnvilSite_lava_forge/LumiStand"))
 	bare.play()
 	await get_tree().process_frame
 	bare.skip()
@@ -186,3 +256,176 @@ func test_it_plays_in_a_viewport_of_its_own() -> void:
 	assert_true(film.done)
 	vp.free()
 	assert_false(is_instance_valid(film))
+
+
+func test_it_builds_lighter_on_low() -> void:
+	var was: int = Settings.quality
+	Settings.quality = 0
+	var holder := Node3D.new()
+	add_child(holder)
+	var low: AnvilFinish = AnvilFinish.build(holder, {})
+	Settings.quality = was
+	await get_tree().process_frame
+	var site_full: Node3D = _scene.get_node("Site/AnvilSite_lava_forge")
+	var site_low: Node3D = low.get_node("Site/AnvilSite_lava_forge")
+	for nm: String in ["Growth_lichen", "Growth_redleaf", "Growth_green"]:
+		assert_lt((site_low.get_node(nm) as MultiMeshInstance3D).multimesh.instance_count, (site_full.get_node(nm) as MultiMeshInstance3D).multimesh.instance_count, "fewer of %s on Low" % nm)
+	assert_lt(low._smoke.amount, _scene._smoke.amount, "less smoke on Low")
+	for at: float in [0.0, 4.0, 11.0, 17.0, 23.0, 30.0]:
+		low.seek(at)
+	assert_eq(low.t, AnvilFinish.DURATION, "and the whole film can be shown")
+	holder.free()
+
+
+# --- The game's hook ---------------------------------------------------------------------------
+
+## How often `finished` came (the show frees itself after it, so the count is kept here).
+func _count_finished(show: Node) -> Array[int]:
+	var n: Array[int] = [0]
+	show.connect("finished", func() -> void: n[0] += 1)
+	return n
+
+
+func _film_of(show: Node) -> AnvilFinish:
+	return show.get("film") as AnvilFinish
+
+
+## Frames until the film is on screen (the set is built under the black).
+func _until_playing(show: Node) -> void:
+	var guard: int = 0
+	while is_instance_valid(show) and (_film_of(show) == null or not _film_of(show).playing) and guard < 2000:
+		await get_tree().process_frame
+		guard += 1
+
+
+func _until_over(show: Node) -> void:
+	var guard: int = 0
+	while is_instance_valid(show) and not bool(show.get("over")) and guard < 6000:
+		await get_tree().process_frame
+		guard += 1
+
+
+func _press(show: Node, action: StringName) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	(show.get("_cine") as Cine)._unhandled_input(ev)
+
+
+func test_the_hook_plays_it_over_the_world_and_gives_the_screen_back() -> void:
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4, "lumi": null, "site": 3})
+	assert_not_null(show, "the hook returns its node")
+	assert_true(show.has_signal("finished"), "with a signal finished")
+	assert_eq(show.get_parent(), world, "it lives in the world, so it goes with it")
+	var said: Array[int] = _count_finished(show)
+	assert_eq(said[0], 0, "nothing is said inside the hook's own call")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(said[0], 0)
+	assert_true(bool(show.get("playing")))
+	assert_true(StoryScene.busy(world), "no other story picture starts over it")
+	assert_false(get_tree().paused, "the tree keeps running")
+	Engine.time_scale = 12.0
+	await _until_playing(show)
+	var film: AnvilFinish = _film_of(show)
+	assert_not_null(film, "the film is up")
+	if film == null:
+		Engine.time_scale = _old_scale
+		return
+	assert_false(world.hud.visible, "the HUD is hidden")
+	assert_true(world.music.cinematic, "the music is down")
+	assert_true(get_viewport().disable_3d, "the world behind is not drawn")
+	assert_true(Subtitles.film_holds_toasts, "toasts wait")
+	var vp: SubViewport = film.get_viewport() as SubViewport
+	assert_not_null(vp, "in a viewport of its own")
+	assert_ne(vp.find_world_3d(), get_viewport().find_world_3d(), "with a world of its own")
+	assert_true(vp.gui_disable_input, "that takes no input")
+	assert_null(film._label, "the line goes to the game's subtitles, not a label of its own")
+	await _until_over(show)
+	Engine.time_scale = _old_scale
+	assert_eq(said[0], 1, "finished once, at the end")
+	assert_false(get_viewport().disable_3d, "the world is drawn again")
+	assert_true(world.hud.visible, "the HUD is back")
+	assert_false(world.music.cinematic, "the music is back")
+	assert_false(Subtitles.film_holds_toasts, "toasts come again")
+	assert_false(get_tree().paused)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(is_instance_valid(show), "and it is gone")
+	assert_null(world.get_node_or_null("AnvilFinishShow"))
+
+
+func test_esc_skips_the_hooks_film() -> void:
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var said: Array[int] = _count_finished(show)
+	await _until_playing(show)
+	for i: int in 5:
+		await get_tree().process_frame
+	assert_lt(_film_of(show).t, 5.0, "still near its start")
+	_press(show, &"ui_cancel")
+	Engine.time_scale = 12.0
+	await _until_over(show)
+	Engine.time_scale = _old_scale
+	assert_eq(said[0], 1, "a skipped film still says finished, once")
+	assert_false(get_viewport().disable_3d)
+	assert_true(world.hud.visible)
+
+
+func test_leaving_the_world_in_the_middle_gives_the_screen_back_and_says_nothing() -> void:
+	var world := StubWorld.new()
+	add_child(world)
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	var said: Array[int] = _count_finished(show)
+	await _until_playing(show)
+	assert_true(get_viewport().disable_3d)
+	world.free()  # a quit to the title
+	assert_eq(said[0], 0, "nothing is given for half a film")
+	assert_false(get_viewport().disable_3d, "the next scene is drawn")
+	assert_false(Subtitles.film_holds_toasts)
+	assert_eq(Engine.time_scale, _old_scale, "and time runs")
+	assert_false(is_instance_valid(show))
+
+
+## Through the real director and Anvil's real hooks file: the film first, then the toast, relic and
+## letter (the beat "anvil_restored"); until then the moment stays owed ("anvil_restored_due").
+func test_the_director_plays_it_at_100_and_only_then_gives_the_letter() -> void:
+	var profile: Dictionary = CradleMode.profile.duplicate(true)
+	var persist: bool = CradleMode.persist
+	var flags: Dictionary = GameState.flags.duplicate(true)
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.flags.clear()
+	Homeward.make_planet_world(4)
+	CradleMode.profile["current"] = 1
+	PlanetHooks.scripts = {}
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	var d := HomewardDirector.new()
+	d.world = world
+	d.set_process(false)
+	world.add_child(d)
+	d._queue.clear()
+	d.record_survey(1.0)
+	while not d._busy and not d._queue.is_empty():
+		d._pump()
+	var show: Node = world.get_node_or_null("AnvilFinishShow")
+	assert_not_null(show, "Anvil's own moment started (planet/planets/anvil/hooks.gd)")
+	if show != null:
+		assert_true(d._busy, "the director waits for it")
+		assert_false(Homeward.beat_done("anvil_restored"), "the letter waits for the moment")
+		assert_true(Homeward.beat_done("anvil_restored_due"), "a quit now plays it again")
+		await _until_playing(show)
+		_press(show, &"ui_cancel")
+		Engine.time_scale = 12.0
+		await _until_over(show)
+		Engine.time_scale = _old_scale
+		assert_true(Homeward.beat_done("anvil_restored"), "then the toast, relic and letter")
+		assert_false(Homeward.beat_done("anvil_restored_due"), "and nothing is owed")
+		assert_false(d._busy)
+		assert_eq((Homeward.state()["beats"] as Array).count("anvil_restored"), 1)
+	PlanetHooks.scripts = {}
+	CradleMode.profile = profile
+	CradleMode.persist = persist
+	GameState.flags.clear()
+	GameState.flags.merge(flags)
