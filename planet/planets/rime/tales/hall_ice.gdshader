@@ -181,11 +181,16 @@ void fragment() {
 		lit *= 1.0 + 0.9 * smoothstep(5.7, 6.1, abs(op.z)) * (1.0 - room);  // the end walls stand furthest from the lamps
 		lit += direct * (0.06 + 0.7 * rime + 0.4 * milky * cloud + 0.8 * top) * mix(0.9, 0.5, room);
 		lit += glint * (1.0 - 0.8 * top) * (0.6 + 0.8 * grit);
-		lit *= OUTPUT_IS_SRGB ? 1.0 : 0.5;  // Forward+ keeps the brightness that Compatibility clips
 		float lum = dot(lit, vec3(0.33));
 		// Where the flame shines through, the night's blue is lost in it.
 		float drown = clamp(lum * mix(1.25, 0.9, room), 0.0, 0.85);
-		skin *= 1.0 - drown * 0.8;
+		if (!OUTPUT_IS_SRGB) {
+			// Forward+ keeps the brightness that Compatibility clips: less of it, deeper in colour,
+			// and more of the blue drowned, or the two mix to pink.
+			drown = min(drown * 1.5, 0.94);
+			lit = pow(lit, vec3(1.0, 1.12, 1.3)) * mix(0.6, 0.5, room);
+		}
+		skin *= 1.0 - drown * (OUTPUT_IS_SRGB ? 0.8 : 1.0);
 		lit = mix(lit, vec3(2.6, 2.1, 1.5) * clamp(lum, 0.0, 1.0), cut);  // the star lets more through
 		lit *= 1.0 - 0.5 * float(kind.z > 1.5 && kind.z < 2.5) * (1.0 - cut);
 		e = e * (1.0 - drown) + lit / (1.0 + lum * 0.45) * COLOR.g;
