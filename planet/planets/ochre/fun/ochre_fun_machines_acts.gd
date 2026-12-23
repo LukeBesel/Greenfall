@@ -127,7 +127,7 @@ func act_bin_hungry(m: Dictionary) -> void:
 func act_bench_spanner(_m_: Dictionary) -> void:
 	var hook: Node3D = Node3D.new()
 	_stage.add_child(hook)
-	hook.position = Vector3(0.72, 0.98, 0.52)
+	hook.position = Vector3(0.02, 0.98, 0.56)
 	var tool_: Node3D = Props.call("make", "spanner")
 	hook.add_child(tool_)
 	tool_.scale = Vector3(1, 0.05, 1)
@@ -146,7 +146,7 @@ func act_bench_flag(m: Dictionary) -> void:
 	var n: int = int(state()["visits"].get(str(m["site"]), 0))
 	var flag: Node3D = Props.call("make", "flag")
 	_stage.add_child(flag)
-	flag.position = Vector3(0.62, 0.98, 0.12)
+	flag.position = Vector3(-0.35, 1.7, -0.28)  # on top of its back board
 	OchreLandmarks.marking(flag, str(n), KitMesh.xf(Vector3(0, 0.57, 0.018)), 0.2, Color(0.2, 0.1, 0.07), 60.0)
 	flag.scale = Vector3(1, 0.02, 1)
 	_later(0.5, func() -> void: _snd(flag.global_position, "flag_pop", "ding", 1.5, -10.0))

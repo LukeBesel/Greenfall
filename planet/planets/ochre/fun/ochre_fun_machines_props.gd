@@ -64,10 +64,10 @@ static func _spanner(b: KitMesh.Builder) -> void:
 	b.tube("dark_steel", pts, 0.006, 5)
 	var t := Vector3(0, -0.57, 0)
 	b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.028, -0.012, 1), Vector3(0.05, -0.012, 1), Vector3(0.05, 0.012, 1), Vector3(0.028, 0.012, 1), Vector3(0.028, -0.012, 1)]), 14), KitMesh.xf(t + Vector3(0, -0.03, 0), Vector3(90, 0, 0)))
-	b.box("steel", Vector3(0.038, 0.3, 0.018), KitMesh.xf(t + Vector3(0, -0.22, 0)), 0.005)
-	b.cyl("steel", 0.055, 0.022, KitMesh.xf(t + Vector3(0, -0.4, -0.011), Vector3(90, 0, 0)), 0.004, 14)
+	b.box("paint:#d8632a", Vector3(0.038, 0.3, 0.018), KitMesh.xf(t + Vector3(0, -0.22, 0)), 0.005)
+	b.cyl("paint:#d8632a", 0.055, 0.022, KitMesh.xf(t + Vector3(0, -0.4, -0.011), Vector3(90, 0, 0)), 0.004, 14)
 	for sx: float in [-0.036, 0.036]:
-		b.box("steel", Vector3(0.028, 0.085, 0.022), KitMesh.xf(t + Vector3(sx, -0.455, 0), Vector3(0, 0, sx * -300.0)), 0.004)
+		b.box("paint:#d8632a", Vector3(0.028, 0.085, 0.022), KitMesh.xf(t + Vector3(sx, -0.455, 0), Vector3(0, 0, sx * -300.0)), 0.004)
 
 
 static func _flag(b: KitMesh.Builder) -> void:

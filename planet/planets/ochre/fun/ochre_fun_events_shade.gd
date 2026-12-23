@@ -4,7 +4,7 @@ extends "res://planet/planets/ochre/fun/ochre_fun_events_base.gd"
 
 const SHADE: Shader = preload("res://planet/planets/ochre/fun/ochre_fun_events_shade.gdshader")
 const GROW_S: float = 3.0
-const DARK: float = 0.5
+const DARK: float = 0.64
 const ROBOTS: int = 4
 
 enum Do { FOLLOW, LATE, WAVE, WANDER, BACK, GO }
