@@ -1772,6 +1772,11 @@ static func _open_bench() -> void:
 	for i: int in _p.carried.size():
 		await _tap("drop")
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench")
+	for again: int in 3:  # a fast arrival slides past into the CD player's reach: look at the prompt once he stands still
+		await _secs(0.5)
+		if _bench_action():
+			break
+		await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "back to the bench")
 	if not Camp.bench_ok():  # only on a dev jump (--objective): the checklist fixes it in a real game
 		await _tap("interact")
 		var camp: Node = _w.get("camp")
