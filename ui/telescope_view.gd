@@ -258,6 +258,8 @@ func _build() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	col.add_child(_hint)
+	if not Settings.input_device_changed.is_connected(_say_how):
+		Settings.input_device_changed.connect(_say_how)
 	# At 720p with a large interface the five worlds and Close need
 	# two rows. Keep the readings above them within the lens margins.
 	_bar = HFlowContainer.new()
@@ -617,7 +619,7 @@ func _show_remote(i: int) -> void:
 	_first = _button(tr("Look ▶"), func() -> void: _cycle_look(1), 120.0)
 	_care_btn = _button("", _on_care, 300.0)
 	_button(tr("Back to system"), _show_system, 170.0)
-	_hint.text = tr("Right stick or drag: turn and zoom.  Hold something in the reticle to log it.")
+	_say_how()
 	_refresh_remote()
 	if DevHooks.has("scope-debug"):  # [away] what the remote view was built from
 		print("[scope] remote %s: globe=%s robots=%d share=%.4f pending=%s | %s" % [str(en["name"]), str(snap.get("globe", false)),
@@ -628,6 +630,16 @@ func _show_remote(i: int) -> void:
 		_look_i = int(DevHooks.get_f("scope-look", 1.0)) - 1
 		_cycle_look(1)
 		_focus = _focus_goal
+
+
+## How to turn the view, for the device in the player's hands.
+func _say_how(_pad: bool = false) -> void:
+	if not is_open or mode != "remote":
+		return
+	var how: String = tr("Drag to turn, wheel to zoom.")
+	if Settings.last_input_pad:
+		how = tr("Left stick: turn and zoom.") if Settings.swap_sticks else tr("Right stick: turn and zoom.")
+	_hint.text = how + "  " + tr("Hold something in the reticle to log it.")
 
 
 func _front_point() -> Vector3:
@@ -753,8 +765,8 @@ func _process(delta: float) -> void:
 	if not is_open or _cam == null:
 		return
 	_t += delta
-	var rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
-	var ry: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	var rx: float = Input.get_axis("look_left", "look_right")
+	var ry: float = Input.get_axis("look_up", "look_down")
 	if absf(rx) > 0.2:
 		_yaw -= rx * delta * 1.2
 	if absf(ry) > 0.2:
@@ -859,7 +871,7 @@ func _on_view_input(ev: InputEvent) -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if not is_open:
 		return
-	if ev.is_action_pressed("ui_cancel") or ev.is_action_pressed("pause"):
+	if Settings.just_pressed(ev, "ui_cancel") or Settings.just_pressed(ev, "pause"):
 		get_viewport().set_input_as_handled()
 		if mode == "remote":
 			_show_system()

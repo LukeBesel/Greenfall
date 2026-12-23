@@ -57,7 +57,9 @@ func _ready() -> void:
 	_w = minf(vp.x - 32.0, 760.0)
 	for e: Array in entries():
 		_col.add_child(_line(str(e[0]), str(e[1])))
-	_hint = UITheme.label(tr("Esc  Skip"), 13, UITheme.MUTED)
+	_hint = UITheme.label("", 13, UITheme.MUTED)
+	Settings.bind_text(_hint, func() -> String:
+		return tr("%s  Skip") % Settings.glyph("ui_cancel") if Settings.last_input_pad else tr("Esc  Skip"))
 	_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_hint.offset_left = -140
 	_hint.offset_top = -40
