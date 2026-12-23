@@ -1,6 +1,7 @@
 extends GutTest
 ## A controller goes on sending while another window is in front. Lumi's keys rest then
 ## (SphereInput.keys_withheld); the camera, the Command view and the map went on turning with the stick.
+## They rest only where the window surely is behind another one. On Linux they go on as before.
 
 var _away: bool
 var _pad: bool
@@ -12,14 +13,21 @@ func before_each() -> void:
 	_pad = Settings.last_input_pad
 	_flags = GameState.flags
 	GameState.flags = _flags.duplicate()
+	_window(InputGuard.Front.NO)
 
 
 func after_each() -> void:
 	Input.action_release("look_right")
 	Input.action_release("move_right")
+	InputGuard.front_fn = Callable()
 	InputGuard.away = _away
 	Settings.last_input_pad = _pad
 	GameState.flags = _flags
+
+
+## What the system says about the game's window (a headless run has none).
+func _window(front: int) -> void:
+	InputGuard.front_fn = func() -> int: return front
 
 
 func test_the_stick_turns_the_camera_only_with_the_window_in_front() -> void:
@@ -37,7 +45,13 @@ func test_the_stick_turns_the_camera_only_with_the_window_in_front() -> void:
 	for i: int in 10:
 		cam.update_camera(0.05)
 	assert_almost_eq(cam.look_yaw, yaw, 0.0001, "another window is in front")
+	_window(InputGuard.Front.UNKNOWN)
+	for i: int in 10:
+		cam.update_camera(0.05)
+	assert_gt(absf(cam.look_yaw - yaw), 0.3, "Linux: it turns as before")
+	_window(InputGuard.Front.NO)
 	InputGuard.away = false
+	yaw = cam.look_yaw
 	for i: int in 10:
 		cam.update_camera(0.05)
 	assert_gt(absf(cam.look_yaw - yaw), 0.3, "back in the game: it turns again")
@@ -58,9 +72,14 @@ func test_the_command_view_stays_behind_another_window() -> void:
 	InputGuard.away = true
 	command._process(0.1)
 	assert_eq(cam.command_focus, Vector3.ZERO, "another window is in front")
-	InputGuard.away = false
+	_window(InputGuard.Front.UNKNOWN)
 	command._process(0.1)
-	assert_ne(cam.command_focus, Vector3.ZERO, "back in the game: it moves")
+	assert_ne(cam.command_focus, Vector3.ZERO, "Linux: it moves as before")
+	_window(InputGuard.Front.NO)
+	InputGuard.away = false
+	var focus: Vector3 = cam.command_focus
+	command._process(0.1)
+	assert_ne(cam.command_focus, focus, "back in the game: it moves")
 
 
 func test_the_map_stays_behind_another_window() -> void:
@@ -79,7 +98,14 @@ func test_the_map_stays_behind_another_window() -> void:
 	map._process(0.1)
 	assert_eq(map._yaw, yaw, "another window is in front: the stick")
 	assert_eq(map._zoom_to, zoom, "and the shoulder button")
+	_window(InputGuard.Front.UNKNOWN)
+	map._process(0.1)
+	assert_gt(map._yaw, yaw + 0.1, "Linux: it turns as before")
+	assert_lt(map._zoom_to, zoom, "and zooms")
+	_window(InputGuard.Front.NO)
 	InputGuard.away = false
+	yaw = map._yaw
+	zoom = map._zoom_to
 	map._process(0.1)
 	assert_gt(map._yaw, yaw + 0.1, "back in the game: it turns")
 	assert_lt(map._zoom_to, zoom, "and zooms")

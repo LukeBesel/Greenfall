@@ -1138,7 +1138,7 @@ func _process(delta: float) -> void:
 	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var here: bool = not InputGuard.away  # a controller goes on sending behind another window
+	var here: bool = not InputGuard.behind()  # a controller goes on sending behind another window
 	if look != Vector2.ZERO and free and here:
 		_yaw += look.x * delta * 2.2
 		_pitch = clampf(_pitch + look.y * delta * 1.6, -PITCH_MAX, PITCH_MAX)
