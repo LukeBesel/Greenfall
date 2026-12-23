@@ -80,15 +80,6 @@ func _ready() -> void:
 	var aid: String = str(ev.active["animal_id"])
 	ev._photo()
 	_check("wildlife_photo", Collection.has("photo_" + aid) and ev.active.is_empty(), aid)
-	# --- Rare part signal: digging the part pays a bonus rare part.
-	var parts0: float = GameState.get_currency("parts").to_float()  # [qafix] robot parts pay Parts now (ui2)
-	if ev.start("rare_part_signal", true):
-		s.field.part_found[int(ev.active["part"])] = 1
-		await _frames(2)
-		var parts1: float = GameState.get_currency("parts").to_float()
-		_check("signal_paid", ev.active.is_empty() and parts1 >= parts0 + RobotParts.value(3), "parts %.0f -> %.0f" % [parts0, parts1])
-	else:
-		print("[events-check] SKIP signal (no buried parts left)")
 	# --- Scheduler: with the gate met, a random event starts by itself.
 	GameState.stats["hexes_cleaned"] = 10
 	for e: Dictionary in WorldEvents.defs():  # [qafix] [pace] events wait for unlocks (has_baler, ...): open them all

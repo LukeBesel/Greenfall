@@ -177,6 +177,22 @@ static func dock_pose(start: Vector3, contact: Vector3, progress: float) -> Tran
 		start.bezier_interpolate(bend, align, finish, k))
 
 
+## The camera on the way home, [eye, look-at], `u` 0..1 through the shot. It starts under the climbing
+## rocket and pulls back until the whole ark, its bay and green Verdance below are in one picture.
+## It still moves a little when the rocket has docked, up to the fade.
+static func space_view(u: float, rocket: Vector3) -> Array[Vector3]:
+	var e := smoothstep(0.1, 0.8, u)
+	var eye := Vector3(24, -30, 40).lerp(Vector3(30, 20, 56), e) + Vector3(-5, 1, 3) * smoothstep(0.6, 1.3, u)
+	return [eye, rocket.lerp(Vector3(3, 2.5, 0), e * e)]
+
+
+const ARK_FILL_DIR := Vector3(-0.3, 0.42, -0.85)
+## The ark's lights come on over this share of the shot, once the ark is in the picture. They reach
+## the bay as WREN says to follow them.
+const WAKE_FROM := 0.49
+const WAKE_SHARE := 0.28
+
+
 func _space() -> void:
 	var st: SpaceStage = _c.open_stage()
 	st.show_set("space")
@@ -203,6 +219,12 @@ func _space() -> void:
 	# illuminated collar projects 0.62 m below the skin (CradleShip).
 	var dock := ark.dock_world() + ark.global_basis.y * 0.58
 	var start: Vector3 = rocket.position
+	# Verdance lights the ark: its green and blue come up from below, on the side the camera sees.
+	st.set_fill(ARK_FILL_DIR)
+	st.fill.light_color = Color(0.62, 0.88, 0.78)
+	st.fill.light_energy = 2.0
+	st.env.ambient_light_color = Color(0.36, 0.5, 0.52)
+	st.env.ambient_light_energy = 0.45  # the deck facing away from both lights; show_set puts it back
 	if Settings.reduced_motion:
 		# Keep both ends of the approach inside the fixed letterbox.
 		st.aim(Vector3(40, -22, 109), start.lerp(dock, 0.5), 46.0)
@@ -214,12 +236,11 @@ func _space() -> void:
 		var k: float = clampf(t / (total - 3.0), 0.0, 1.0)
 		rocket.transform = dock_pose(start, dock, k)
 		if not Settings.reduced_motion:
-			var e := smoothstep(0.0, 1.0, k)
-			var eye := Vector3(24, -30, 40).lerp(dock + Vector3(12, -8, 19), e)
-			st.aim(eye, rocket.position.lerp(dock, 0.08), lerpf(46.0, 40.0, e))
+			var view := space_view(t / total, rocket.position)
+			st.aim(view[0], view[1], lerpf(46.0, 42.0, smoothstep(0.1, 0.8, t / total)))
 		if rocket.plume:
 			rocket.plume.power = 1.0 - smoothstep(0.36, 0.98, k)
-		SystemProps.wake_ark(ark, clampf((t - 9.0) / 8.0, 0.0, 1.0))
+		SystemProps.wake_ark(ark, clampf((t / total - WAKE_FROM) / WAKE_SHARE, 0.0, 1.0), 0.0 if Settings.reduced_motion else t)
 		if t > 4.0:
 			_c.caption("")
 		if k >= 1.0 and not rocket.has_meta("docked"):
@@ -280,7 +301,7 @@ func _vault() -> void:
 			lumi.holding = false
 			lumi.flash()
 			Audio.film_cue("chime", 1.0, -6.0)
-			st.blast(v + Vector3(0, 1.2, 0), 0.25, Color(0.6, 1.0, 0.7))
+			st.soft_glow(table + Vector3.UP * 0.18, 0.75, Color(0.45, 0.95, 0.5), 0 if Settings.reduced_motion else 9)
 		if t >= TRAY_DOWN_S + 1.0 and t - dt < TRAY_DOWN_S + 1.0:
 			lumi.sing_to_seeds()
 		var lit := smoothstep(TRAY_DOWN_S, TRAY_DOWN_S + 2.5, t)

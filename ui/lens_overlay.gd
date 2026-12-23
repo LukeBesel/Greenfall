@@ -9,7 +9,6 @@ var hud: HUD
 var block_reading_fn: Callable
 var _root: Control
 var _readout: Label
-var _signal: Label
 var _t: float = 0.0
 
 
@@ -32,9 +31,6 @@ func _ready() -> void:
 	_readout.theme = HudReadable.theme()
 	_readout.position = Vector2(60, 50)
 	_root.add_child(_readout)
-	_signal = UITheme.label("", 14, CurrencyCluster.gain_color(Currencies.PARTS))
-	_signal.theme = HudReadable.theme()
-	_root.add_child(_signal)
 	_root.visible = false
 
 
@@ -66,33 +62,11 @@ func _process(delta: float) -> void:
 		tr("REC") if fmod(_t, 1.2) < 0.7 else "   ",
 		lerpf(8.0, 2.0, patch.model._iris_now if "_iris_now" in patch.model else 0.5), int(fill),
 		tr("BALE READY") if fill >= 90.0 and Pace.baler_unlocked() else _block_line()]
-	_signal.text = ""
-	if patch.detector and patch.detector.target >= 0:
-		_signal.text = tr("◢ BURIED PART %d%%") % int(patch.detector.strength * 100.0)
-	_signal.reset_size()
 	var panels: Array[Rect2] = hud.guide_panels() if is_instance_valid(hud) else []
 	var origin := readout_origin(_root.size, _readout.get_combined_minimum_size(), panels)
 	_readout.visible = origin.is_finite()
 	if _readout.visible:
 		_readout.position = origin
-	_signal.visible = not _signal.text.is_empty()
-	if _signal.visible:
-		if _readout.visible:
-			panels.append(Rect2(origin, _readout.get_combined_minimum_size()))
-		var signal_at := signal_origin(_root.size, _signal.size, panels)
-		_signal.visible = signal_at.is_finite()
-		if _signal.visible:
-			_signal.position = signal_at
-
-
-## The carry count can occupy the lower slot at 150% scale.
-static func signal_origin(view: Vector2, extent: Vector2, panels: Array[Rect2]) -> Vector2:
-	var center := view * 0.5
-	for y: float in [center.y + 44.0, center.y - 44.0 - extent.y]:
-		var at := Vector2(center.x - extent.x * 0.5, y).round()
-		if _clear(Rect2(at, extent), panels):
-			return at
-	return Vector2.INF
 
 
 static func _clear(area: Rect2, panels: Array[Rect2]) -> bool:

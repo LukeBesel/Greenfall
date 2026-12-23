@@ -24,7 +24,7 @@ func _ready() -> void:
 		cp.add_child((parts[k] as YardArt.Kit).mi(0.2))
 	rows.append(["composter", cp])
 	for t: int in [1, 4]:
-		var m: MeshInstance3D = (YardArt.signal_tower(t)["kit"] as YardArt.Kit).mi(0.15)
+		var m: Node3D = YardModels.signal_tower(t)[0]
 		root3.add_child(m)
 		rows.append(["signal_tower_T%d" % t, m])
 	var bench := Node3D.new()

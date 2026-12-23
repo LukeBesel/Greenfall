@@ -283,7 +283,7 @@ func test_return_from_juno_repair_clears_the_post_while_moving(side: float = use
 	assert_eq(cam._tilt, 0.0, "walking across the front keeps the ordinary framing")
 
 
-func test_lens_shows_the_block_under_lumi_independently_of_the_detector() -> void:
+func test_lens_shows_the_block_under_lumi() -> void:
 	var layers: OrbitLayers = autofree(OrbitLayers.new())
 	layers.so = autofree(SliceOrbit.new())
 	layers.so.globe = autofree(OrbitPlanet.new())
@@ -327,21 +327,16 @@ func test_lens_shows_the_block_under_lumi_independently_of_the_detector() -> voi
 	toggle.action = "lens_view"
 	toggle.pressed = true
 	layers.so.cam._unhandled_input(toggle)
-	patch.detector.target = 17
-	patch.detector.strength = 0.75
 	lens._process(0.01)
 	assert_true(lens._readout.is_visible_in_tree())
 	assert_gt(hud.top_left_rect().end.y, 0.0)
 	assert_gt(lens._readout.position.y, hud.top_left_rect().end.y)
 	assert_true(lens._readout.text.ends_with(tr("Block repair · %d hexes left") % 2))
-	assert_eq(lens._signal.text, tr("◢ BURIED PART %d%%") % 75)
 	patch.global_position = site.to_global(Vector3.RIGHT * CityLayout.PITCH)
-	patch.detector.target = -1
 	lens._process(0.01)
-	assert_eq(lens._signal.text, "")
 	assert_true(lens._readout.text.ends_with(tr("Block repair · 1 hex left")))
 	# Put the final dirty street on a neighbouring cell of this curved
-	# surface. Only the camera turns. The wallet and detector stay put.
+	# surface. Only the camera turns. The wallet stays put.
 	var camera := Camera3D.new()
 	add_child_autofree(camera)
 	layers.so.cam.camera = camera
@@ -375,10 +370,8 @@ func test_lens_shows_the_block_under_lumi_independently_of_the_detector() -> voi
 	GameState.upgrades = upgrades
 	life._progress[Vector2i.RIGHT] = Vector2i(6, 6)
 	patch.compartment.pending = 0.0
-	patch.detector.target = 42
 	lens._process(0.01)
 	assert_true(lens._readout.text.ends_with(tr("Block repaired")))
-	assert_false(lens._signal.text.is_empty())
 	prefab.hide()
 	lens._process(0.01)
 	assert_true(lens._readout.text.ends_with("\n"))
@@ -414,18 +407,3 @@ func test_lens_readout_yields_to_the_raised_radio_and_event_banner() -> void:
 	assert_false(LensOverlay.readout_origin(view, text, panels).is_finite())
 	panels.erase(radio)
 	assert_eq(LensOverlay.readout_origin(view, text, panels), Vector2(60, 100))
-
-
-func test_carrying_a_bale_moves_the_lens_signal_above_the_reticle() -> void:
-	var view := Vector2(853, 480)
-	var extent := Vector2(180, 24)
-	var carry := Rect2(247, 284, 360, 28)
-	var panels: Array[Rect2] = [carry]
-	var at := LensOverlay.signal_origin(view, extent, panels)
-	assert_true(at.is_finite())
-	assert_lte(at.y + extent.y, 196.0)
-	assert_false(Rect2(at, extent).intersects(carry))
-	panels.append(Rect2(at, extent))
-	assert_false(LensOverlay.signal_origin(view, extent, panels).is_finite())
-	panels.erase(carry)
-	assert_eq(LensOverlay.signal_origin(view, extent, panels).y, 284.0)

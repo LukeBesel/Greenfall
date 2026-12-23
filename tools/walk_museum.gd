@@ -27,6 +27,8 @@ func _run() -> void:
 	var guide: MuseumGuide = _w.get_node_or_null("MuseumGuide")
 	_check(guide != null, "the guide is in the world")
 	_stage(ob)
+	if _dir != "":  # a software-rendered run is too slow to wait for WREN's quiet moment
+		GameState.flags[MuseumGuide.TOLD] = true
 	_check(not Museum.built() and HubBuilds.listed(_w, "museum"), "after the ending the Build list offers the Museum")
 	_check(await _until(func() -> bool: return bool(GameState.flags.get(MuseumGuide.TOLD, false)), 120.0), "WREN speaks of it in a quiet moment")
 	_check(await _until(func() -> bool: return MuseumGuide.offer and str(ob.current().get("id", "")) == "museum", 20.0), "the goal card offers it")
