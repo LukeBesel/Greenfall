@@ -101,3 +101,17 @@ of the heron). Seen: the roe deer and fox read as animals close and at play dist
 - Fox: nothing.
 - Rabbit: nothing; optionally one soft thump when it bolts.
 - Birds, ducks, frogs: as now (the rare-call rules of items 86 and 90 stay).
+
+## Verdance's animals (23 Dec)
+- Night: pigeons, sparrows and robins sleep on lamp posts, roof edges and twigs (`life.roost`), silent; tawny owls
+  (`life.perch: only`) glide from tree to tree; hedgehogs forage and roll up. Models: `build_verdance.py`.
+- Families: `life.young` in data/fauna.json (chance, n, size, and a model of its own if it has one) gives any
+  species young that keep to a grown one: fawns, cubs, leverets, a hen's string of ducklings.
+- Deer and foxes lie down (`Rest`, `Sleep` in build_quad.py); a rabbit's loaf is flatter; fish slimmer; bees brown.
+- `FaunaShore`: the waterline, not the cell border, is where animals stop, drink and float. Swimmers hung 0.33 m
+  over the globe's water before (that was the fish "drawn at the surface"); fish are now a flank under it.
+- `FaunaSpace` measures heights from the ground there, so lamps, trees and props count out of town too, and a
+  perch inside a lantern is dropped. A tree's perch is the end of its highest twig.
+- The tour takes `species:asleep|drink|play|young|glide|tuck` and `view:0..5`; it waits without drawing.
+- Open: at night the play camera shows little of any animal further than about 8 m; a bird's first take-off
+  frames are still flat at the ground.
