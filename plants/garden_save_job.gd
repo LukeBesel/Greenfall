@@ -81,15 +81,12 @@ func build() -> Dictionary:
 		raw.resize(sp.size())
 		for k: int in sp.size():
 			raw[k] = sp[k] + 1
-		out[str(_keys[i])] = [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(_st.slice(start, stop)),
-			Marshalls.raw_to_base64(_wa.slice(start, stop).to_byte_array()),
-			Marshalls.raw_to_base64(_pr.slice(start, stop).to_byte_array())]
+		out[str(_keys[i])] = Garden.encode_cell(raw, _st.slice(start, stop), _wa.slice(start, stop).to_byte_array(),
+			_pr.slice(start, stop).to_byte_array())
 	for i: int in _saved_keys.size():  # planted cells this run never came near: keep them
 		var e: Array = _saved_vals[i]
-		var row: Array = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
-		if e.size() > 3:
-			row.append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
-		out[str(_saved_keys[i])] = row
+		out[str(_saved_keys[i])] = Garden.encode_cell(e[0], e[1], (e[2] as PackedFloat32Array).to_byte_array(),
+			(e[3] as PackedFloat32Array).to_byte_array() if e.size() > 3 else PackedByteArray())
 	var r: Dictionary = {"cells": out}
 	if _sowing != null:
 		r["sowing"] = _sowing

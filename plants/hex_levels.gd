@@ -278,10 +278,33 @@ func _push(hid: int, v: int) -> void:
 		_ring_n[hid] = int(_ring_n[hid]) + 1
 	# A steady supply still advances time without copying the buffer.
 	if ring[i] != v:
+		if is_same(ring, _wet):
+			ring = ring.duplicate()  # its own again
 		ring[i] = v
 		_ring[hid] = ring
 	_ring_sum[hid] = int(_ring_sum[hid]) + v
 	_ring_i[hid] = (i + 1) % _window
+	if _ring_i[hid] == 0 and _always_wet(hid):
+		_ring[hid] = _wet_ring()  # one buffer for all of them: a full history is the same for every hex
+
+
+## A whole window without a dry moment.
+func _always_wet(hid: int) -> bool:
+	return int(_ring_n.get(hid, 0)) >= _window and int(_ring_sum[hid]) == 100 * _window
+
+
+var _wet := PackedByteArray()
+func _wet_ring() -> PackedByteArray:
+	if _wet.size() != _window:
+		_wet.resize(_window)
+		_wet.fill(100)
+	return _wet
+
+
+## A Thriving hex of the globe that never gets thirsty: its history says nothing, so no save holds it (it
+## was a fifth of a big save, 570 characters for each finished hex) and a load gives it back whole.
+func _history_done(hid: int) -> bool:
+	return sparse and AutoGrow.on() and int(levels.get(hid, 0)) >= MAX_LEVEL
 
 
 ## A waterer robot finished this hex: it comes to Blooming now if its plants are there, and `share`
@@ -395,6 +418,8 @@ func persist() -> Dictionary:
 	# once for this save, keeping every cell's cursor and sample count independent.
 	var encoded: Dictionary = {}
 	for id: int in _ring:
+		if _history_done(id) and _always_wet(id):
+			continue
 		var samples: PackedByteArray = _ring[id]
 		if not encoded.has(samples):
 			encoded[samples] = Marshalls.raw_to_base64(samples)
@@ -431,6 +456,12 @@ func _load() -> void:
 	if int(d.get("window", 0)) != _window:
 		return
 	var rings: Dictionary = d.get("rings", {})
+	for id: int in levels:
+		if _history_done(id) and not rings.has(str(id)) and _measure(id).x > 0:
+			_ring[id] = _wet_ring()
+			_ring_i[id] = 0
+			_ring_n[id] = _window
+			_ring_sum[id] = 100 * _window
 	for k: Variant in rings:
 		var id: int = int(str(k))
 		var e: Array = rings[k]
@@ -440,6 +471,10 @@ func _load() -> void:
 		_ring[id] = b
 		_ring_i[id] = int(e[1]) % _window
 		_ring_n[id] = clampi(int(e[2]), 0, _window)
+		if b == _wet_ring():
+			_ring[id] = _wet
+			_ring_sum[id] = 100 * _window
+			continue
 		var sum: int = 0
 		for v: int in b:
 			sum += v
