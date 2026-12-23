@@ -1246,3 +1246,27 @@ What follows:
 - Parts with many draw calls and few triangles: Lumi (94), the landing pod (99), the hub frame (43),
   street power (26 for 240 triangles), town green (42 for 7k), cell plants (52 for 10k).
 
+## What the triangles of a Low frame are (23 Dec 2026)
+
+`--tri-split --tri-census` (tools/tri_split.gd) lists everything in view by group and distance, in
+the simpler version the engine picks for it, picture and shadow apart. Count at 1920x1080: a smaller
+window makes the engine pick simpler versions than a player gets.
+
+About 40% of the start yard's 2.57 million triangles is trash, most of it 40 to 80 m away. Of the rest
+the dearest part was detail nobody can see: every mesh the game builds in code (street furniture,
+lots, ruins, the landmark, merged batches) was drawn in full at any distance, because only imported
+files got simpler versions. `AutoLod.later(mesh, arrays)` (art/auto_lod.gd) now makes them on worker
+threads and puts them into the same mesh. Call it after building any mesh over 600 triangles that is
+not changed again and does not meet a neighbour edge to edge. `--no-auto-lod` leaves it out.
+
+With it: shadow twins on Low may stray 3.5 cm (LowDetail.SHADOW_STRAY_M), weeds are merged in squares
+of 24 m instead of one mesh a town, and pebbles on lots stop 35 m past the lot's edge.
+
+| Low, 1920x1080, 3D at 67%, all passes | Before | After | Draw calls |
+|---|---|---|---|
+| Start yard | 2,567,000 | 2,209,000 (-14%) | 981, now 992 |
+| Street with parked cars | 2,184,000 | 1,831,000 (-16%) | 770, now 769 |
+| Open street in Bellford | 2,748,000 | 2,203,000 (-20%) | 996, now 1,005 |
+
+By the fit above (0.08 ms a 100k triangles on an M5) this is 0.3 to 0.4 ms a frame there. It has not
+been timed on the Intel laptops.

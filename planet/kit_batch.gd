@@ -45,10 +45,13 @@ static func merge(root: Node3D) -> Dictionary:
 	if order.is_empty():
 		return {"buildings": 0, "surfaces_in": 0, "surfaces_out": 0}
 	var am := ArrayMesh.new()
+	var made: Array = []
 	for key: Array in order:
 		var g: Dictionary = groups[key]
 		(g["st"] as SurfaceTool).commit(am)
 		am.surface_set_material(am.get_surface_count() - 1, g["mat"])
+		made.append((g["st"] as SurfaceTool).commit_to_arrays())
+	AutoLod.later(am, made)
 	var out := MeshInstance3D.new()
 	out.name = NODE_NAME
 	out.mesh = am
