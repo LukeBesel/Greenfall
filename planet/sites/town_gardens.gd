@@ -8,6 +8,7 @@ const Green := preload("res://planet/sites/character/green_kit.gd")
 const Town := preload("res://planet/sites/character/town_look.gd")
 
 const VIEW_M := 105.0
+const VIEW_LOW_M := 62.0
 const ROOF_FLOORS := 5  # taller roofs are not seen from the street
 const ROOF_RING := 2
 const PARASOLS: Array[String] = ["paint:awn_red", "paint:awn_teal"]
@@ -78,7 +79,7 @@ static func build(vs: VerdanceSite, key: Vector2i, beds: Array[Rect2], top: floa
 			mi.set_surface_override_material(i, FloraKit.material())
 		elif (mi.mesh as ArrayMesh).surface_get_name(i) == "glass":  # still water, not a lit window
 			mi.set_surface_override_material(i, KitMat.glass(false, "restored"))
-	mi.visibility_range_end = VIEW_M
+	mi.visibility_range_end = VIEW_LOW_M if _low() else VIEW_M
 	mi.visibility_range_end_margin = 6.0
 	mi.set_meta("no_collide", true)
 	root.add_child(mi)
@@ -133,15 +134,27 @@ static func set_night(tree: SceneTree, night: float) -> void:
 
 # --- The empty lots -------------------------------------------------------------------------------
 
+static func _low() -> bool:
+	return Settings.quality == Settings.Quality.LOW
+
+
+## An upright round part standing on t: bevelled, on Low a plain one without its underside.
+static func _cyl(b: KitMesh.Builder, key: String, r: float, h: float, t: Transform3D, bevel: float, sides: int) -> void:
+	if _low():
+		b.add(key, KitMesh.lathe(PackedVector3Array([Vector3(r, 0, 1), Vector3(r, h, 1), Vector3(0, h, 0)]), ceili(sides * 0.7)), t)
+	else:
+		b.cyl(key, r, h, t, bevel, sides)
+
+
 static func _at(p: Vector2, y: float, yaw: float = 0.0) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, y, p.y))
 
 
 ## A low iron lantern for the gardens after dark.
 static func _lantern(b: KitMesh.Builder, body: StaticBody3D, t: Transform3D) -> void:
-	b.cyl("paint:iron", 0.11, 0.16, t, 0.02, 8)
+	_cyl(b, "paint:iron", 0.11, 0.16, t, 0.02, 8)
 	b.rod("paint:iron", t * Vector3.ZERO, t * Vector3(0, 2.15, 0), 0.035, 6)
-	b.cyl("trim:warm", 0.085, 0.24, t * Transform3D(Basis(), Vector3(0, 2.17, 0)), 0.02, 8)
+	_cyl(b, "trim:warm", 0.085, 0.24, t * Transform3D(Basis(), Vector3(0, 2.17, 0)), 0.02, 8)
 	b.add("paint:iron", KitMesh.lathe(PackedVector3Array([Vector3(0.17, 2.4, 0), Vector3(0.15, 2.44, 0.3), Vector3(0, 2.58, 1)]), 8), t)
 	PropColliders.add_cyl(body, t.origin, 0.09, 2.3)
 
@@ -194,6 +207,7 @@ static func _flower_heads(kind: String, list: Array) -> MultiMeshInstance3D:
 	mm.instance_count = list.size()
 	for i: int in list.size():
 		mm.set_instance_transform(i, list[i][0])
+		mm.set_instance_color(i, Color.WHITE)
 		mm.set_instance_custom_data(i, list[i][1])
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "Heads_" + kind
@@ -223,8 +237,8 @@ static func _kitchen(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, top: fl
 				b.add("hedge_leaf", Town._crown(i % 4), t * Transform3D(Basis(Vector3.UP, b.rng.randf() * TAU).scaled(Vector3(0.36, tall, 0.36)), at), -1.0, 0.8)
 		PropColliders.add_box(body, t * Transform3D(Basis(), Vector3(0, 0.15, 0)), Vector3(w, 0.3, 1.3))
 	var q := Vector2(c.x + w * 0.5 + 0.7, c.y)
-	b.cyl("wood:#5d4632", 0.33, 0.85, _at(q, top), 0.03, 10)
-	b.cyl("glass", 0.29, 0.02, _at(q, top + 0.84), 0.0, 10)
+	_cyl(b, "wood:#5d4632", 0.33, 0.85, _at(q, top), 0.03, 10)
+	b.add("glass", KitMesh.lathe(PackedVector3Array([Vector3(0.29, 0.862, 0), Vector3(0, 0.862, 1)]), 10), _at(q, top), -1.0, 0.0)
 	PropColliders.add_cyl(body, Vector3(q.x, top, q.y), 0.33, 0.85)
 
 
@@ -265,7 +279,7 @@ static func _flowers(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, centre:
 		var d: float = 1.3 * sqrt((i + 0.4) / n)
 		var p := Vector3(c.x + cos(a) * d, top + 0.12, c.y + sin(a) * d)
 		b.add("hedge_leaf", Town._crown(i % 4), Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.4, 0.34, 0.4)), p), -1.0, 0.8)
-		_blooms(b, p, 0.28, 2 if Settings.quality == Settings.Quality.LOW else 4, 0.62, 2 if d < 0.6 else (3 if d < 1.0 else 4), "flower_poppy" if i % 2 == 0 else "flower_aster")
+		_blooms(b, p, 0.28, 2 if _low() else 4, 0.62, 2 if d < 0.6 else (3 if d < 1.0 else 4), "flower_poppy" if i % 2 == 0 else "flower_aster")
 	var back: Vector2 = (c - centre).normalized()
 	var seat: Vector2 = c + back * 2.35
 	if bed.grow(-0.9).has_point(seat):
@@ -401,10 +415,11 @@ static func seat_free(vs: VerdanceSite, p: Vector2, beds: Array[Rect2], ctx: Dic
 
 ## A round table, two chairs across it, a jar with a light, and a parasol when it stands in the open.
 static func _table(b: KitMesh.Builder, body: StaticBody3D, t: Transform3D, parasol: String) -> void:
-	b.cyl("wood:#8a6845", 0.38, 0.035, t * Transform3D(Basis(), Vector3(0, 0.71, 0)), 0.008, 12)
+	_cyl(b, "wood:#8a6845", 0.38, 0.035, t * Transform3D(Basis(), Vector3(0, 0.71, 0)), 0.008, 12)
 	b.rod("paint:iron", t * Vector3.ZERO, t * Vector3(0, 0.71, 0), 0.028, 5)
-	b.cyl("paint:iron", 0.22, 0.03, t, 0.008, 10)
-	b.cyl("trim:warm", 0.045, 0.1, t * Transform3D(Basis(), Vector3(0.12, 0.745, 0.05)), 0.01, 6)
+	_cyl(b, "paint:iron", 0.22, 0.03, t, 0.008, 10)
+	if not _low():
+		_cyl(b, "trim:warm", 0.045, 0.1, t * Transform3D(Basis(), Vector3(0.12, 0.745, 0.05)), 0.01, 6)
 	PropColliders.add_cyl(body, t.origin, 0.4, 0.75)
 	for sd: float in [-1.0, 1.0]:
 		var ct: Transform3D = t * Transform3D(Basis(Vector3.UP, sd * PI * 0.5 + b.rng.randf_range(-0.3, 0.3)), Vector3(sd * 0.74, 0, b.rng.randf_range(-0.08, 0.08)))
@@ -428,7 +443,7 @@ static func _petals(at: Vector2, top: float) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.name = "Petals"
 	p.position = Vector3(at.x, top + 2.4, at.y)
-	p.amount = 8 if Settings.quality == Settings.Quality.LOW else 18
+	p.amount = 8 if _low() else 18
 	p.lifetime = 9.0
 	p.preprocess = 6.0
 	p.fixed_fps = 20
