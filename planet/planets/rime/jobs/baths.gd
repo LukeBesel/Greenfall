@@ -31,7 +31,7 @@ class Bath:
 	var columns: Array[MeshInstance3D] = []
 	var markers: Array[MeshInstance3D] = []
 	var lenses: Array[MeshInstance3D] = []
-	var steam: CPUParticles3D
+	var steam: MeshInstance3D
 	var reach: Vector2  # the disc's half axes
 	var foot: float  # the ground's height under it, along the base's up
 	var heat: float = 0.0  # what the gauges show now; they follow the sums
@@ -111,6 +111,9 @@ func lay_out() -> void:
 	_lay_pipe()
 	_lay_duck()
 	_hide_base_pools(true)
+	for k: int in _baths.size():
+		if done(k):
+			_junk_out(1.0, k)
 	_eye = Node3D.new()
 	add_child(_eye)
 	for k: int in _baths.size():
@@ -178,38 +181,11 @@ func _build(k: int, water: ShaderMaterial, falls: Array[ShaderMaterial]) -> Bath
 		bath.stand.add_child(lens)
 		lens.transform = board * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(slot, 2.17, 0.09))
 		bath.lenses.append(lens)
-	bath.steam = _make_steam(bath)
+	bath.steam = Props.steam(18 + 5 * k, bath.reach)
+	add_child(bath.steam)
+	bath.steam.global_transform = Transform3D(pool.global_basis.orthonormalized(), pool.global_position)
 	usable(bath.hold, 2.3, _words.bind(k), _use.bind(k), _can.bind(k))
 	return bath
-
-
-## The same soft steam as the base's own, thicker the warmer the bath.
-func _make_steam(bath: Bath) -> CPUParticles3D:
-	var st := CPUParticles3D.new()
-	st.amount = 14
-	st.lifetime = 5.0
-	st.preprocess = 2.0
-	st.local_coords = true
-	st.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	st.emission_box_extents = Vector3(bath.reach.x * 0.6, 0.05, bath.reach.y * 0.6)
-	st.direction = Vector3.UP
-	st.spread = 12.0
-	st.gravity = Vector3(0, 0.25, 0)
-	st.initial_velocity_min = 0.3
-	st.initial_velocity_max = 0.7
-	st.scale_amount_min = 1.4
-	st.scale_amount_max = 3.0
-	st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	if not _b._steam.is_empty():
-		st.mesh = _b._steam[0].mesh
-		st.color_ramp = _b._steam[0].color_ramp
-		st.scale_amount_curve = _b._steam[0].scale_amount_curve
-	st.emitting = false
-	st.visibility_range_end = 140.0
-	add_child(st)
-	st.global_transform = Transform3D(_b.global_basis.orthonormalized(), bath.disc.global_position)
-	st.position += bath.disc.global_position.normalized() * 0.4
-	return st
 
 
 ## From the bath it draws on, over a robot's head, to the last stand's hot tap.
@@ -252,6 +228,21 @@ func _hide_base_pools(on: bool) -> void:
 			mi.visible = not on
 		for k: int in mini(_b._pools_mi.size(), _b._steam.size()):  # its steam is made pool by pool, in the same order
 			_b._steam[k].emitting = _b.stage >= 1 and not on
+
+
+## The tyres and cans that were frozen into bath k shrink away (at 1 they are gone): nobody bathes with those.
+func _junk_out(gone: float, k: int) -> void:
+	if not is_instance_valid(_b):
+		return
+	var mid: Vector3 = _pool(k).position
+	for n: Node in (_b._groups["ruin"] as Node3D).get_children():
+		var many: MultiMesh = (n as MultiMeshInstance3D).multimesh if n is MultiMeshInstance3D else null
+		if many == null:
+			continue
+		for i: int in many.instance_count:
+			var at: Transform3D = many.get_instance_transform(i)
+			if ((at.origin - mid) * Vector3(1, 0, 1)).length() < minf(_baths[k].reach.x, _baths[k].reach.y) * 0.85:
+				many.set_instance_transform(i, Transform3D(at.basis.orthonormalized() * maxf(1.0 - gone, 0.001), at.origin))
 
 
 func _exit_tree() -> void:
@@ -429,8 +420,6 @@ func _tidy() -> void:
 	if now != null and now != _b:
 		_b = now
 	_hide_base_pools(true)
-	for bath: Bath in _baths:
-		bath.steam.emitting = bath.warm > 0.4
 
 
 func _hold(delta: float) -> void:
@@ -463,6 +452,7 @@ func _right(k: int) -> void:
 	rules.write_state(state())
 	_off = 2.2
 	var bath: Bath = _baths[k]
+	create_tween().tween_method(_junk_out.bind(k), 0.0, 1.0, 1.4)
 	sound("ri_baths_right", "ding", 0.8 + 0.08 * done_count(), -5.0)
 	sound("ri_baths_steam", "steam", 0.8, -10.0)
 	if not on_stage():
@@ -506,8 +496,9 @@ func _show(k: int) -> void:
 	bath.disc.set_instance_shader_parameter("warm", bath.warm)
 	var mid: Vector3 = bath.disc.to_local(bath.stand.global_transform * Vector3(0, 0, Props.SPOUT.z))
 	bath.disc.set_instance_shader_parameter("inlet", Vector2(mid.x, mid.z))
-	bath.steam.color = Color(1, 1, 1, clampf((bath.warm - 0.35) / 0.65, 0.0, 1.0) * 1.5 + maxf(0.0, bath.warm - 1.0) * 0.8)
-	bath.steam.emitting = bath.warm > 0.4
+	var steams: float = smoothstep(0.3, 1.0, bath.warm) + maxf(0.0, bath.warm - 1.0) * 0.6
+	bath.steam.visible = steams > 0.01
+	bath.steam.set_instance_shader_parameter("amount", steams)
 	var top: float = bath.stand.to_local(bath.disc.global_position).y + 0.04
 	for i: int in 2:
 		var side: float = 1.0 if i == 0 else -1.0

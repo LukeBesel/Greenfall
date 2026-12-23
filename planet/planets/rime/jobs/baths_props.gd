@@ -166,7 +166,7 @@ static func stem(hot: bool, most: int) -> MeshInstance3D:
 	var ln: float = STEM_UP * most
 	TideKit.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -ln, 0), Vector3(0, 0, 0), 0.05, HOT if hot else COLD, 12)
 	for i: int in most:
-		TideKit.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -STEM_UP * i - 0.022, 0), Vector3(0, -STEM_UP * i, 0), 0.058, "paint:#eef1f1", 12)
+		TideKit.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -STEM_UP * i - 0.022, 0), Vector3(0, -STEM_UP * i + 0.006, 0), 0.058, "paint:#eef1f1", 12)
 	return _done(b, 90.0)
 
 
@@ -260,6 +260,28 @@ static func draw_pipe(root: Node3D, from: Vector3, over: Array[Vector3], to: Arr
 		var along: Vector3 = (over[1] - over[0]).normalized()
 		b.rod("steel", at - along * 0.05, at + along * 0.05, 0.125, 12)
 	root.add_child(_done(b, 140.0))
+
+
+## The steam over a bath: `n` quads in one mesh; baths_steam.gdshader moves them.
+static func steam(n: int, reach: Vector2) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in n:
+		st.set_color(Color((i + 0.5) / n, 0, 0))
+		for uv: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+			st.set_uv(uv)
+			st.add_vertex(Vector3(uv.x, 0, uv.y))
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://planet/planets/rime/jobs/baths_steam.gdshader")
+	mi.material_override = m
+	mi.custom_aabb = AABB(Vector3(-reach.x - 2.0, -0.5, -reach.y - 2.0), Vector3(reach.x * 2.0 + 4.0, 5.5, reach.y * 2.0 + 4.0))
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 140.0
+	mi.set_instance_shader_parameter("reach", reach)
+	mi.visible = false
+	return mi
 
 
 ## The duck, `size` metres long, on its own middle; its nose along +z or so.

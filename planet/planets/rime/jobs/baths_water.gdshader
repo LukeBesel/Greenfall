@@ -7,8 +7,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 instance uniform float warm = 0.0;
 instance uniform vec2 inlet = vec2(0.0, 0.4); // the taps, in the disc's own space
 instance uniform vec3 wader = vec3(0.0, 0.0, 0.0); // Lumi in the water: x, z in metres, how much
-uniform vec3 deep : source_color = vec3(0.03, 0.29, 0.36);
-uniform vec3 shallow : source_color = vec3(0.24, 0.6, 0.59);
+uniform vec3 deep : source_color = vec3(0.03, 0.25, 0.31);
+uniform vec3 shallow : source_color = vec3(0.19, 0.46, 0.46);
 uniform vec3 dull_deep : source_color = vec3(0.10, 0.15, 0.18);
 uniform vec3 dull_shallow : source_color = vec3(0.27, 0.33, 0.35);
 
@@ -75,5 +75,5 @@ void fragment() {
 	NORMAL_MAP = vec3(0.5 + mix(slope, vec2(grit - 0.5, big - 0.5) * 0.05, ice), 1.0);
 	ROUGHNESS = mix(0.12, 0.42, ice);
 	SPECULAR = mix(0.5, 0.25, ice);
-	EMISSION = water * 0.05 * tint * (1.0 - ice);
+	EMISSION = water * 0.02 * tint * (1.0 - ice);
 }
