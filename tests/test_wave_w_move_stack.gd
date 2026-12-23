@@ -72,14 +72,24 @@ func test_the_same_when_a_machine_takes_it() -> void:
 	assert_lt(_height(s[1]), was - 0.4)
 
 
-func test_a_bale_farther_off_sleeps_on() -> void:
+## In a big heap of bales one that is taken must not wake them all.
+func test_the_bales_beside_it_and_farther_off_sleep_on() -> void:
 	var s := await _stack(1)
-	var other := JunkCube.create(BigNum.from_float(10.0), {"fill": 1.0, "colors": [Color(0.5, 0.45, 0.4)]})
-	root.add_child(other)
-	other.global_position = Vector3(3.0, R + 0.33, 0)
+	var others: Array[JunkCube] = []
+	for x: float in [s[0].size * 1.06, -s[0].size * 1.06, 3.0]:
+		var c := JunkCube.create(BigNum.from_float(10.0), {"fill": 1.0, "colors": [Color(0.5, 0.45, 0.4)]})
+		root.add_child(c)
+		c.global_position = Vector3(x, R + c.size * 0.55, 0)
+		others.append(c)
 	for k: int in 1200:
-		if not other.is_physics_processing():
+		if others.all(func(c: JunkCube) -> bool: return not c.is_physics_processing()):
 			break
 		await wait_physics_frames(1)
+	for c: JunkCube in others:
+		assert_true(c.sleeping, "at rest")
 	s[0].set_carried(true)
-	assert_false(other.is_physics_processing())
+	for c: JunkCube in others:
+		assert_false(c.is_physics_processing(), "not woken")
+	await wait_physics_frames(10)
+	for c: JunkCube in others:
+		assert_true(c.sleeping, "and still asleep")
