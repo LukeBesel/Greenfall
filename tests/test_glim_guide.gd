@@ -84,8 +84,6 @@ var _spoken: Array[String] = []
 
 
 func before_each() -> void:
-	# Digging is off in the game; these older tests still cover the dormant code.
-	PartDetector.DIGGING = true
 	_saved = GameState.to_dict()
 	GameState.new_game()
 	_planet = PlanetCfg.current
@@ -119,7 +117,6 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	PartDetector.DIGGING = false
 	GameState.from_dict(_saved)
 	PlanetCfg.current = _planet
 	Settings.subtitles_enabled = _subtitles
@@ -2584,3 +2581,34 @@ func test_first_crew_steering_lesson_uses_the_current_device_and_retires() -> vo
 	GameState.flags.glim_guide.command_map = true
 	assert_ne(director.guide.next_cue(card).get("id"), "command_map")
 	Settings.last_input_pad = old_pad
+
+
+func test_the_depot_is_offered_once_before_the_walk_and_never_from_garden_rows_budget() -> void:
+	Glim.set_found()
+	var walk: CoastWalk = autofree(CoastWalk.new())
+	walk.world = world
+	walk.revealed = true
+	walk.chain = [{"id": "hub_fly_2", "type": "stat", "key": "hubs_seen", "target": 1, "walk_to": 2}]
+	world.objectives = walk
+	_yard_crew()
+	world.hub = autofree(Hub.new())
+	world.hub.data = Economy.read_json("res://data/hub.json")
+	world.hub.level = 2
+	var guide := director.guide
+	GameState.flags["walk_from_m"] = 1700.0
+	var need: Dictionary = GlimDirector.GuideVoice._depot_budget(world.hub)
+	assert_gt(float(need["cubes"]), float(world.hub.level_def(3)["cost"]["cubes"]) + float(HubPlan.wake_cost("verdance")["cubes"]))
+	for key: String in ["cubes", "parts"]:
+		GameState.currencies[key] = BigNum.from_float(float(need[key]))
+	assert_eq(guide.next_cue(walk).id, "hub_fly_2/depot")
+	world.hub.level = 3
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "already built")
+	world.hub.level = 2
+	walk.left = 1500.0
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "too far along to turn back")
+	walk.left = 1700.0
+	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]) - 1.0)
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "Garden Row stays paid for")
+	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]))
+	GameState.flags["glim_guide"] = {"hub_fly_2/depot": true}
+	assert_eq(guide.next_cue(walk).id, "hub_fly_2", "said once, then the directions")

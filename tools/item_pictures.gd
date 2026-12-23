@@ -20,7 +20,7 @@ func _ready() -> void:
 func _make(id: String) -> Node3D:
 	match id:
 		"signal_tower":
-			var m: MeshInstance3D = ((YardArt.signal_tower(1) as Dictionary)["kit"] as YardArt.Kit).mi(0.15)
+			var m: Node3D = YardModels.signal_tower(1)[0]
 			YardArt.set_powered(m, true)
 			return m
 		"locker":
@@ -29,10 +29,7 @@ func _make(id: String) -> Node3D:
 			return lk
 		"bot_bay":
 			var root := Node3D.new()
-			root.add_child(YardArt.bot_bay_pad().mi(0.15))
-			var bb: MeshInstance3D = YardArt.bot_bay().mi(0.15)
-			root.add_child(bb)
-			YardArt.set_powered(bb, true)
+			YardModels.bot_bay(root)
 			return root
 		"composter":
 			var cp: Dictionary = YardArt.composter()

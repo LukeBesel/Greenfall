@@ -148,7 +148,7 @@ func raise() -> void:
 
 # --- Look -----------------------------------------------------------------------------------
 
-## [yard] A kit lattice mast that grows per tier (systems/camp/yard_art.gd YardArt.signal_tower):
+## [yard] A lattice mast that grows per tier (systems/camp/yard_models.gd YardModels.signal_tower):
 ## dish, platform and second dish, halo ring and whips, beacon dome and solar panels. The tip lamp
 ## pulses (red while broken, cyan once it carries a signal).
 func _build() -> void:
@@ -157,15 +157,14 @@ func _build() -> void:
 	_model = Node3D.new()
 	add_child(_model)
 	var t: int = tier()
-	var d: Dictionary = YardArt.signal_tower(t)
-	var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12 if t > 0 else 0.7, "Mast")  # [art-bases] 0.12: a mast Lumi built is clean (YardArt.state_for); at 0.15 its dishes drew as rusty balls
-	_model.add_child(mi)
-	YardArt.set_powered(mi, t > 0)
+	var mast: Array = YardModels.signal_tower(t)
+	_model.add_child(mast[0])
+	YardArt.set_powered(mast[0], t > 0)
 	_lamp_mat = Mats.lamp(Color(1.0, 0.25, 0.2) if t == 0 else GLOW, 2.5)
 	var tip := MeshInstance3D.new()
 	tip.mesh = YardArt.bbox(Vector3.ONE * (0.14 if t < 4 else 0.2), 0.06 if t < 4 else 0.09)
 	tip.material_override = _lamp_mat
-	tip.position = d["tip"]
+	tip.position = mast[1]
 	_model.add_child(tip)
 
 

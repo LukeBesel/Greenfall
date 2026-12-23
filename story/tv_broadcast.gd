@@ -147,12 +147,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _t > 0.5 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
+	else:
+		StoryScene.swallow(get_viewport(), event)
 
 
 func _process(delta: float) -> void:
 	if _done:
 		return
 	_t += delta
+	_lock(true)  # a pause menu closed over it gave the controls back
 	var now: int = Time.get_ticks_msec()
 	_static_t = maxf(0.0, _static_t - ((now - _last_ms) / 1000.0 if _last_ms > 0 else delta))
 	_last_ms = now
@@ -177,10 +180,7 @@ func _process(delta: float) -> void:
 func _lock(on: bool) -> void:
 	if world == null:
 		return
-	if world.get("patch") != null and world.patch and world.patch.input is PlayerInput:
-		(world.patch.input as PlayerInput).enabled = not on
-	if world.get("cam") != null and world.cam:
-		world.cam.input_enabled = not on
+	StoryScene.set_input(world, not on)
 
 
 ## The picture: stylised shapes, scanlines, a little snow; a burst of static between frames.

@@ -299,3 +299,53 @@ func test_a_newer_save_is_kept_aside() -> void:
 	var left := Array(DirAccess.get_files_at(SaveManager.save_dir())).filter(func(n: String) -> bool: return not n.begins_with(SaveManager.ERASED_FILE))
 	assert_eq(left.size(), 0, "erasing the game erases the copies: %s" % str(left))
 	assert_gt(SaveManager.erased_at(SaveManager.save_dir(), SaveManager.slot_path().get_file()), 0.0, "and records the deletion")
+
+
+## A full disk, or a file another program holds: the save fails, the save before it stays, and the
+## player is told (it used to fail without a word, so hours of play could be lost).
+func test_a_failed_save_tells_the_player_and_keeps_the_last_one() -> void:
+	_play(4321.0)
+	assert_true(SaveManager.save_game(false))
+	var block := SaveManager.slot_path() + ".tmp"
+	DirAccess.make_dir_absolute(block)  # nothing can be written there
+	SaveManager._fail_quiet_until = 0
+	watch_signals(EventBus)
+	GameState.currencies["cubes"] = BigNum.from_float(9999.0)
+	assert_false(SaveManager.save_game(false))
+	assert_signal_emit_count(EventBus, "toast", 1)
+	assert_eq(get_signal_parameters(EventBus, "toast"), [tr("The game could not be saved. Check for free disk space."), "warn"])
+	SaveManager.save_game(false)
+	assert_signal_emit_count(EventBus, "toast", 1, "not again at every try")
+	SaveManager._fail_quiet_until = 0
+	assert_true(SaveManager.save_game(false, true), "the autosave starts on its thread")
+	SaveManager.finish_write()
+	assert_signal_emit_count(EventBus, "toast", 2, "the autosave says so too")
+	_engine_errors_expected()
+	DirAccess.remove_absolute(block)
+	assert_true(SaveManager.load_game())
+	assert_eq(_cubes(), 4321.0, "the last good save is still there")
+	assert_true(SaveManager.save_game(false), "and saving works again")
+
+
+## Quit from the pause menu used to leave for the title although nothing was saved.
+func test_quit_stays_when_the_save_fails() -> void:
+	_play(10.0)
+	assert_true(SaveManager.save_game(false))
+	var block := SaveManager.slot_path() + ".tmp"
+	DirAccess.make_dir_absolute(block)
+	var menu := PauseMenu.new()
+	add_child_autofree(menu)
+	menu.open_menu()
+	menu._quit_to_title()
+	_engine_errors_expected()
+	assert_true(menu.is_open, "still here")
+	assert_false(Loader.active, "and not on the way to the title")
+	assert_eq(menu._title.text, tr("The game could not be saved. Check for free disk space."))
+	assert_eq(menu._quit_btn.text, tr("Quit without saving"))
+	DirAccess.remove_absolute(block)
+	menu.close_menu()
+	menu.open_menu()
+	assert_eq(menu._quit_btn.text, tr("Quit"), "opened again, it tries again")
+	menu.close_menu()
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager.write_failed)

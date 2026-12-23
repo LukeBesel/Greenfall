@@ -297,6 +297,7 @@ func test_the_paid_robot_dismisses_junos_bay_direction(job: String = use_paramet
 
 
 func test_waiting_until_ten_hexes_replaces_the_early_haul_instruction() -> void:
+	GameState.stats["hexes_cleaned"] = 4  # the plans need four, the card asks for five
 	assert_has(Research.check_story(yard), "haul_rig")
 	var plan: Array = Economy.read_json(Objectives.PATH)["objectives"]
 	yard.objectives.chain = plan.filter(func(d: Dictionary) -> bool: return d.id in ["hex10", "haul"])
@@ -431,6 +432,7 @@ func test_the_last_cube_reveals_where_to_earn_the_drivers_final_part() -> void:
 
 
 func test_early_driver_parts_quote_leaves_the_ten_block_job_in_charge() -> void:
+	GameState.stats["hexes_cleaned"] = 4  # the plans need four, the card asks for five
 	var ob: Objectives = autofree(Objectives.new())
 	ob.world = yard
 	ob.revealed = true
@@ -447,8 +449,8 @@ func test_early_driver_parts_quote_leaves_the_ten_block_job_in_charge() -> void:
 	assert_string_contains(Objectives.texts(saving)[1], tr("Clean new hexes for Parts."))
 	assert_string_contains(Objectives.texts(saving)[1], tr("Haul Bug"))
 	assert_string_contains(Objectives.texts(saving)[1], L10nFmt.amount("parts", 1))
-	assert_eq(ob.value_of(saving), 5.0)
-	assert_eq(ob.target_of(saving), 10.0)
+	assert_eq(ob.value_of(saving), 4.0)
+	assert_eq(ob.target_of(saving), float(plan.filter(func(d: Dictionary) -> bool: return d.id == "hex10")[0]["target"]))
 	assert_eq(ob.step_target(saving).to, "hex")
 	assert_true(ob.step_price(saving).is_empty())
 	assert_false(ob.chain.front().has("_haul_price"))

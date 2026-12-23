@@ -300,6 +300,16 @@ func set_collapsed(c: bool) -> void:
 func focus_first() -> void:
 	if _first and _panel.visible and is_inside_tree():
 		_first.call_deferred("grab_focus")
+		_show_top()
+
+
+## The first row is the top of the list. Focus taken before the column is laid out scrolled it just
+## out of view, so photo mode opened with no focus mark for a pad player.
+func _show_top() -> void:
+	for i: int in 2:
+		await get_tree().process_frame
+	if is_inside_tree():
+		_scroll.scroll_vertical = 0
 
 
 ## True when the mouse is over the panel (camera drags start only outside it).

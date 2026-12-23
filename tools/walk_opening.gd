@@ -27,7 +27,7 @@ extends RefCounted
 ## --intro stays only while a windowed start would replay it. --walk-opening-no-reload skips this.
 ## Optional variants (not in check_exit):
 ## --walk-opening-full: no top-ups and no reloads: every price is earned by scooping, baling,
-##   selling and digging; prints the game minutes each step took.
+##   and selling; prints the game minutes each step took.
 ## --walk-opening-keys: scoop with X and bale with C. Use pointer clicks
 ##   only for menus. The default mouse and controller routes stay separate.
 ## --walk-opening-pad: the same walk on a controller (joypad events through the input map, buys by
@@ -583,7 +583,6 @@ static func _glim() -> void:
 	if not await _on_step("glim"):
 		return
 	var cost: Dictionary = YardBuilds.def("glim").get("cost", {})
-	await _dig_part()
 	if not GameState.can_afford_all(cost):
 		_check(_ob.situation != "" and (_ob.situation_price or _ob.situation_kind == "part"),
 			"glim: short of the price, the card says what is missing (%s)" % _ob.situation)
@@ -1048,17 +1047,7 @@ static func _spot_test() -> void:
 					print("%s spot shackwall %s: W held 3 s from %s toward %s, ends shack-local (%.2f, %.2f)%s" % [TAG, tr[0], str(tr[1]), str(tr[2]), lf.x, lf.z, " THROUGH THE WALL" if inside else ""])
 					_check(not inside, "shackwall: Lumi cannot walk through the lean-to's %s wall" % tr[0])
 				continue
-			if goal == "digbale":  # [v9a] a bale pressed on a buried part: E does what the prompt says (pick it up)
-				var f2: HexField = _w.get("field") as HexField
-				var det2: PartDetector = _p.get("detector") as PartDetector
-				var pi: int = f2.nearest_part(at, 80.0)
-				# (15 Dec) No digging (Lucas, PartDetector.DIGGING): no part lies buried. The spot still
-				# plays the press and the pick-up, and nothing may be dug by it.
-				if pi < 0 and PartDetector.DIGGING:
-					_check(false, "digbale %s: a buried part within 80 m" % sp)
-					continue
-				var part_at: Vector3 = f2.part_pos[pi] if pi >= 0 else at
-				var off: Vector3 = _flat(at - part_at).normalized() * 0.5 if at.distance_to(part_at) > 0.6 else Vector3.ZERO
+			if goal == "bale":  # a bale pressed here: E does what the prompt says (pick it up)
 				# [v15qa] Empty hands first. The step before this one (64 key directions on the shore) may
 				# or may not carry the bale of the last spot over the scale: with it still in hand (he carries
 				# one) the new bale cannot be picked up, the prompt rightly says "place" and E places it, and
@@ -1072,17 +1061,13 @@ static func _spot_test() -> void:
 					if is_instance_valid(put) and not put.carried:
 						put.queue_free()
 				for n0: Node in _tree.get_nodes_in_group("junk_cube"):  # and no loose bale of an earlier spot in reach
-					if n0 is JunkCube and not (n0 as JunkCube).carried and _flat((n0 as Node3D).global_position - part_at).length() < 6.0:
+					if n0 is JunkCube and not (n0 as JunkCube).carried and _flat((n0 as Node3D).global_position - at).length() < 6.0:
 						n0.queue_free()
 				await _frames(3)
 				if held0 > 0:
-					print("%s spot %s digbale: Lumi came with %d bale(s) in hand: put down first" % [TAG, sp, held0])
-				_stand(part_at + off, part_at if off != Vector3.ZERO else Objectives.bin_point(_w))
-				if PartDetector.DIGGING:
-					await _wait(func() -> bool: return det2.can_dig(), 6.0)
-				else:
-					await _secs(1.0)
-					_check(not det2.can_dig(), "digbale %s: nothing to dig" % sp)
+					print("%s spot %s bale: Lumi came with %d bale(s) in hand: put down first" % [TAG, sp, held0])
+				_stand(at, Objectives.bin_point(_w))
+				await _secs(1.0)
 				GameState.upgrades["baler"] = maxi(1, GameState.level_of("baler"))
 				_p.compartment.fill = 0.0
 				_p.compartment.contents.clear()
@@ -1093,13 +1078,12 @@ static func _spot_test() -> void:
 				var parts1: float = GameState.get_currency("parts").to_float()
 				var held1: int = _p.carried.size()
 				var pr: String = str(_p.prompt)
-				print("%s spot %s digbale: on a buried part (can dig %s) with a bale %s: the prompt says '%s'" % [TAG, sp, str(det2.can_dig()), "in reach" if _p.nearest_loose_cube() != null else "out of reach", pr])
+				print("%s spot %s bale: %s, the prompt says '%s'" % [TAG, sp, "in reach" if _p.nearest_loose_cube() != null else "out of reach", pr])
 				await _tap("interact")
 				await _secs(2.0)
-				_check(det2.can_dig() or GameState.get_currency("parts").to_float() > parts1 or pr != "pick_up" or not _p.carried.is_empty(), "digbale %s: (set-up) there was a part to dig and a bale to pick up" % sp)
-				_check(held1 == 0, "digbale %s: (set-up) Lumi's hands were empty (%d in hand)" % [sp, held1])
+				_check(held1 == 0, "bale %s: (set-up) Lumi's hands were empty (%d in hand)" % [sp, held1])
 				_check(pr == "pick_up" and not _p.carried.is_empty() and GameState.get_currency("parts").to_float() == parts1,
-					"digbale %s: the prompt said '%s' and E did that (carrying %d, parts %+.0f)" % [sp, pr, _p.carried.size(), GameState.get_currency("parts").to_float() - parts1])
+					"bale %s: the prompt said '%s' and E did that (carrying %d, parts %+.0f)" % [sp, pr, _p.carried.size(), GameState.get_currency("parts").to_float() - parts1])
 				continue
 			if goal == "refuse":  # [v9a] the walk's freeze: loose junk refused at the bin after the Baler, then off to more junk
 				GameState.upgrades["baler"] = maxi(1, GameState.level_of("baler"))
@@ -1513,10 +1497,9 @@ static func _earn(cubes: float, _bales: bool) -> void:
 static func _earn_parts(cost: Dictionary) -> void:
 	var need: float = float(Currencies.fold(cost).get("parts", 0.0)) - GameState.get_currency("parts").to_float()
 	var tries: int = 0
-	while _full and need > 0.0 and tries < 40:  # dig what the detector finds, else bales (Lumi levels pay Parts too)
+	while _full and need > 0.0 and tries < 40:  # bales (Lumi levels pay Parts too)
 		tries += 1
-		if not await _dig_part(150.0):
-			await _make_and_sell_bale()
+		await _make_and_sell_bale()
 		if not _fails.is_empty():
 			return
 		need = float(Currencies.fold(cost).get("parts", 0.0)) - GameState.get_currency("parts").to_float()
@@ -1525,58 +1508,13 @@ static func _earn_parts(cost: Dictionary) -> void:
 		_tree.quit(1)
 		return
 	if need > 0.0:
-		print("%s note: top-up %.0f parts (salvage and digging)" % [TAG, need])
+		print("%s note: top-up %.0f parts (salvage)" % [TAG, need])
 		GameState.add_currency("parts", BigNum.from_float(ceilf(need)))
 	await _earn(float(Currencies.fold(cost).get("cubes", 0.0)), true)
 
 
-## The nearest buried part the detector finds: walk onto it, E digs it up.
-static func _dig_part(range_m: float = 60.0) -> bool:
-	var f: HexField = _w.get("field") as HexField
-	var det: PartDetector = _p.get("detector") as PartDetector
-	if f == null or det == null:
-		return false
-	var i: int = f.nearest_part(_p.global_position, range_m)
-	if i < 0 or f.part_found[i] != 0:
-		print("%s note: no buried part within %.0f m to dig" % [TAG, range_m])
-		return false
-	var at: Vector3 = f.part_pos[i]
-	var from := _p.global_position
-	for attempt: int in 5:
-		await _walk_to(func() -> Vector3: return at, func() -> bool: return det.can_dig(), "a buried part", 0.8)
-		await _secs(0.3)
-		if not det.can_dig():
-			continue
-		if _p.carried.is_empty() and (_p.nearest_loose_cube() == null or _p._bench_first()):
-			break
-		# E on a bale above a detector signal picks up the bale. Move it
-		# aside with the normal controls or repeated E just puts it back.
-		if _p.carried.is_empty():
-			await _tap("interact")
-		if not _p.carried.is_empty():
-			var back := _flat(from - at).normalized()
-			if back.is_zero_approx():
-				back = _p.forward()
-			var aside := at + back * 5.5
-			await _walk_to(func() -> Vector3: return aside, func() -> bool: return _flat(_p.global_position - at).length() > 4.5, "clear the detector signal", 0.6)
-			await _tap("drop")
-			print("%s moved a loose bale off the detector signal" % TAG)
-	if not det.can_dig() or not _p.carried.is_empty():
-		_check(false, "parts: no dig prompt at the detector signal (%s)" % _p.prompt)
-		return true
-	var found := int(GameState.stats.get("parts_found", 0))
-	var parts0: float = GameState.get_currency("parts").to_float()
-	await _tap("interact")
-	# The crew may earn a Part during the dig. Wait for the find itself
-	# so the next E cannot run while this part is still underground.
-	await _wait(func() -> bool: return int(GameState.stats.get("parts_found", 0)) > found, 10.0)
-	var gain := GameState.get_currency("parts").to_float() - parts0
-	_check(int(GameState.stats.get("parts_found", 0)) == found + 1 and gain > 0.0, "parts: interacting on the detector's spot digs a part up (+%.0f)" % gain)
-	return true
-
-
-static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false) -> void:
-	await _make_and_lift_bale(reload_label, on_part)
+static func _make_and_sell_bale(reload_label: String = "", first_sale: bool = false) -> void:
+	await _make_and_lift_bale(reload_label, first_sale)
 	if _p.carried.is_empty():
 		return  # Pressed on the scale.
 	# Actually use Carry Stack I on the way to Juno. The third sale
@@ -1595,22 +1533,10 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 		"Carry Stack sold both bales once at the scale" if pair else "bale: stepping on the scale sells it")
 
 
-static func _make_and_lift_bale(reload_label: String, on_part: bool) -> void:
+static func _make_and_lift_bale(reload_label: String, first_sale: bool) -> void:
 	await _scoop_load(0.95, 60.0)
 	if not _answered:
 		await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)  # the last pieces fly in
-	# [v10base] A bale pressed while standing on a buried part: the prompt says "pick up", and E dug
-	# the part instead (seen as "bale: E picks it up" failing in one run of three, wherever the
-	# chest happened to fill within the detector's dig range).
-	var det: PartDetector = _p.get("detector") as PartDetector
-	if on_part and det != null:
-		var f: HexField = _w.get("field") as HexField
-		var pi: int = f.nearest_part(_p.global_position, 60.0) if f else -1
-		if pi >= 0 and f.part_found[pi] == 0:
-			var at: Vector3 = f.part_pos[pi]
-			await _walk_to(func() -> Vector3: return at, func() -> bool: return det.can_dig(), "a buried part (to press a bale on it)", 0.8)
-		else:
-			print("%s note: no buried part within 60 m to press a bale on" % TAG)
 	var made0: int = int(GameState.stats.get("cubes_made", 0))
 	var before: Array[Node] = _tree.get_nodes_in_group("junk_cube")
 	await _tap("cube")
@@ -1644,27 +1570,18 @@ static func _make_and_lift_bale(reload_label: String, on_part: bool) -> void:
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		await _secs(0.6)
 		_check(_card_costs().contains(" / "), "%s: saving up with a bale on the ground, the card still shows what is missing (%s)" % [str(_ob.current().get("id", "")), _card_costs()])
-	var dig_too: bool = det != null and det.can_dig() and bale != null and _p.nearest_loose_cube() == bale
 	var parts_b: float = GameState.get_currency("parts").to_float()
-	if on_part:
-		# (15 Dec) No digging (Lucas): nothing is there to dig, so E by a bale can only mean the bale.
-		_check(dig_too == PartDetector.DIGGING, "bale: nothing to dig by it (can dig %s)" % dig_too)
+	if first_sale:
 		var tip := _card(true)
 		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.bale_prompt()),
 			"first sale: the card teaches pickup after a press (%s)" % tip)
-	if dig_too:
-		_check(str(_p.prompt) == "pick_up", "bale on a buried part: the prompt is the bale's (%s)" % str(_p.prompt))
 	await _tap("interact")
-	if dig_too:
-		await _secs(2.0)  # a dig takes 1.3 s to pay
-		_check(not _p.carried.is_empty() and GameState.get_currency("parts").to_float() <= parts_b,
-			"bale on a buried part: using the displayed action picks the bale up (carrying %d, parts %+.0f)" % [_p.carried.size(), GameState.get_currency("parts").to_float() - parts_b])
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		await _secs(0.6)
 		_check(_card_costs().contains(" / "), "%s: carrying a bale while saving up, the card keeps the price (%s)" % [str(_ob.current().get("id", "")), _card_costs()])
 	if _p.carried.is_empty():  # what held the pick-up
-		print("%s debug bale E: prompt '%s' dig %s digging %s cubing %s input %s fresh %s near_bench %s nearest %s bale carried %s claimed %s parked %s freeze %s parts %+.0f" % [TAG, str(_p.prompt),
-			str(det.can_dig()) if det else "-", str(det.digging) if det else "-", str(_p.get("_cubing")), str(_input_on()), str((_p.input as PlayerInput)._fresh()) if _p.input is PlayerInput else "-",
+		print("%s debug bale E: prompt '%s' cubing %s input %s fresh %s near_bench %s nearest %s bale carried %s claimed %s parked %s freeze %s parts %+.0f" % [TAG, str(_p.prompt),
+			str(_p.get("_cubing")), str(_input_on()), str((_p.input as PlayerInput)._fresh()) if _p.input is PlayerInput else "-",
 			str(_w.call("near_bench")), str(_p.nearest_loose_cube() == bale), str(bale.carried) if bale else "-", str(bale.claimed) if bale else "-", str(bale.parked) if bale else "-", str(bale.freeze) if bale else "-",
 			GameState.get_currency("parts").to_float() - parts_b])
 	_check(not _p.carried.is_empty(), "bale: the use button picks it up (bale %s m away)" % ("%.1f" % _flat(bale.global_position - _p.global_position).length() if bale else "none"))
@@ -1846,12 +1763,12 @@ static func _to_bin() -> void:
 # --- The workbench ----------------------------------------------------------------------------
 
 ## A loose bale can still take priority within bench range. Walk until
-## Lumi's own prompt offers the bench, or dig up a part in the way first.
+## Lumi's own prompt offers the bench.
 static func _bench_action() -> bool:
 	if not bool(_w.call("near_bench")) or _p.prompt.is_empty():
 		return false
 	var camp := _w.get("camp") as Camp
-	return _p.prompt == "dig" or _p.prompt == (camp.bench_prompt() if camp else _w.call("interact_prompt", _p))
+	return _p.prompt == (camp.bench_prompt() if camp else _w.call("interact_prompt", _p))
 
 
 static func _open_bench() -> void:
@@ -1866,14 +1783,6 @@ static func _open_bench() -> void:
 		var camp: Node = _w.get("camp")
 		await _wait(func() -> bool: return Camp.bench_ok() and _input_on() and not (camp != null and bool(camp.get("repairing"))) and "Open" in str(_w.call("interact_prompt", _p)), 30.0)
 		await _secs(1.5)
-	var det: PartDetector = _p.get("detector") as PartDetector
-	if det.can_dig() and _p.carried.is_empty():  # a part buried by the bench: E digs it (the prompt says so)
-		_check(str(_p.prompt) == "dig", "bench: standing on a buried part, the prompt says dig (%s)" % str(_p.prompt))
-		var parts0: float = GameState.get_currency("parts").to_float()
-		await _tap("interact")
-		await _wait(func() -> bool: return GameState.get_currency("parts").to_float() > parts0, 6.0)
-		_check(GameState.get_currency("parts").to_float() > parts0, "bench: using the detector dug the part up")
-		await _secs(0.5)
 	_toasts.clear()
 	var fl0: int = _float_idx()
 	var before_use := _p.prompt
@@ -1884,8 +1793,8 @@ static func _open_bench() -> void:
 		var ne: Dictionary = ia.nearest(_p.global_position) if ia else {}
 		print("%s debug E: player prompt '%s' -> '%s'" % [TAG, before_use, _p.prompt])
 		print("%s debug E: toasts %s floats %s ia %s at %s bench %s" % [TAG, str(_toasts), str(_floats_since(fl0)), str((ne.get("node") as Node).name) if not ne.is_empty() else "-", _yard(_p.global_position), _yard(_w.call("bench_pos"))])
-		print("%s debug bench prompt '%s' near %s modal %s input %s fresh %s cubing %s carried %d dig %s pm %s" % [TAG, str(_w.call("interact_prompt", _p)), str(_w.call("near_bench")), str(_w.call("any_modal_open")),
-			str(_input_on()), str((_p.input as PlayerInput)._fresh()), str(_p.get("_cubing")), _p.carried.size(), str((_p.get("detector") as PartDetector).can_dig()), str(bool((_w.get("pause_menu") as Object).get("is_open")))])
+		print("%s debug bench prompt '%s' near %s modal %s input %s fresh %s cubing %s carried %d pm %s" % [TAG, str(_w.call("interact_prompt", _p)), str(_w.call("near_bench")), str(_w.call("any_modal_open")),
+			str(_input_on()), str((_p.input as PlayerInput)._fresh()), str(_p.get("_cubing")), _p.carried.size(), str(bool((_w.get("pause_menu") as Object).get("is_open")))])
 		await _secs(1.0)
 		await _tap("interact")
 		await _secs(0.8)
@@ -2200,7 +2109,9 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			var whole_lot := boarding or distant_block or (town_route and not scoop and plans > 1)
 			# A picks up a nearby bale instead of jumping over it. Plan
 			# around the same solid bales that stopped the controller walk.
-			avoid_bales = _full and shared_hop and _p.nearest_loose_cube() != null
+			# On foot too once one way round has failed: two bales side by side
+			# held the walker in the notch between them until the hex timed out.
+			avoid_bales = ((_full and shared_hop) or plans > 1) and _p.nearest_loose_cube() != null
 			path = _plan_path(tgt, whole_lot, avoid_bales, boarding)
 			corner = _p.global_position if whole_lot and path.is_empty() else Vector3.INF
 			print("%s note: %s: blocked at %s, a way round %d points long" % [TAG, what, _yard(_p.global_position).split(" =")[0], path.size()])

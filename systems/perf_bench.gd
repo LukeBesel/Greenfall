@@ -40,15 +40,22 @@ static var _inst: PerfBench = null
 static var last_report: Dictionary = {}
 
 const REPORT_PATH: String = "user://perf_report.json"
-## Steps: [id, seconds, site-local start (x, z) or null to carry on from where Lumi is, heading (x, z)].
+## Steps: [id, seconds, site-local start (x, z), heading (x, z)]; null: at the biggest trash pile near the yard.
 const ROUTE: Array = [
 	["stand", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 	["walk_yard", 14.0, Vector2(6.0, 9.0), Vector2(-1.0, 0.0)],
 	["boost_street", 14.0, Vector2(0.0, -14.0), Vector2(0.0, -1.0)],
 	["look_lake", 8.0, Vector2(0.0, 13.0), Vector2(0.0, 1.0)],
 	["scoop", 10.0, Vector2(13.0, 3.0), Vector2(1.0, 0.0)],
+	["trash_pile", 14.0, null, null],
 	["map", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 ]
+const PILE_WITHIN_M: float = 90.0  # of the yard, so the town round it is loaded
+## Where the main thread's time goes, summed over a step (ms): the scripts' frame, the physics ticks,
+## what runs between them (deferred calls, tweens, timers), the draw (which waits for the graphics
+## chip when that is slower) and the physics engine's own step. Then the count of ticks, and what Godot measured for the picture itself: the processor's
+## work to draw it, and the graphics chip's.
+const PARTS: Array[String] = ["process", "physics", "between", "draw", "engine", "ticks", "render_cpu", "gpu"]
 const HELD: Array[String] = ["move_forward", "boost", "scoop"]
 ## The late-game case: rings of hexes round the pad grown to level 5, and this crew at work.
 const LATE_RINGS: int = 6
@@ -63,10 +70,16 @@ var _stop: bool = false
 var _sampling: bool = false
 var _step: String = ""
 var _frames: Dictionary = {}      # step -> PackedFloat32Array of frame times (ms)
-var _draws: PackedInt32Array = PackedInt32Array()
-var _prims: PackedInt32Array = PackedInt32Array()
+var _draws: Dictionary = {}       # step -> PackedInt32Array, one a frame
+var _prims: Dictionary = {}
 var _last_us: int = 0
 var _yaw_rate: float = 0.0
+var _parts: Dictionary = {}       # step -> PackedFloat64Array, see PARTS
+var _mark_us: int = 0             # when the part now running began
+var _after_tick: bool = false
+var _part_probes: Array[Node] = []
+var _slow: float = DevHooks.get_f("bench-slow", 1.0)
+var _load_ms: float = DevHooks.get_f("bench-load", 0.0)
 var _banner: Label
 var _card: PanelContainer
 var _card_open: bool = false
@@ -153,13 +166,109 @@ func _process(delta: float) -> void:
 		var ms: PackedFloat32Array = _frames.get(_step, PackedFloat32Array())  # (a copy: packed arrays are values)
 		ms.append((now - _last_us) / 1000.0)
 		_frames[_step] = ms
-		_draws.append(int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)))
-		_prims.append(int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)))
+		var vp: RID = get_viewport().get_viewport_rid()
+		_spent_on(6, RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu())
+		_spent_on(7, RenderingServer.viewport_get_measured_render_time_gpu(vp))
+		_count(_draws, RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		_count(_prims, RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 	_last_us = now
 	if _yaw_rate != 0.0:
 		var so: SliceOrbit = _orbit()
 		if so and so.cam:
 			so.cam.add_yaw(_yaw_rate * delta / maxf(Engine.time_scale, 0.0001))
+
+
+func _count(into: Dictionary, what: RenderingServer.RenderingInfo) -> void:
+	var n: PackedInt32Array = into.get(_step, PackedInt32Array())
+	n.append(int(RenderingServer.get_rendering_info(what)))
+	into[_step] = n
+
+
+static func _mean(n: PackedInt32Array) -> int:
+	var sum: int = 0
+	for v: int in n:
+		sum += v
+	return sum / maxi(n.size(), 1)
+
+
+## First or last node of a frame or a physics tick: tells the test when it runs.
+class Probe extends Node:
+	var on_process := Callable()
+	var on_physics := Callable()
+
+	func _process(_delta: float) -> void:
+		on_process.call()
+
+	func _physics_process(_delta: float) -> void:
+		on_physics.call()
+
+
+func _watch_parts(on: bool) -> void:
+	for p: Node in _part_probes:
+		p.queue_free()
+	_part_probes.clear()
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), on)
+	if RenderingServer.frame_pre_draw.is_connected(_on_draw):
+		RenderingServer.frame_pre_draw.disconnect(_on_draw)
+		RenderingServer.frame_post_draw.disconnect(_on_drawn)
+	if not on:
+		return
+	for last: bool in [false, true]:
+		var p := Probe.new()
+		p.process_mode = Node.PROCESS_MODE_ALWAYS
+		p.process_priority = 1 << 30 if last else -(1 << 30)
+		p.process_physics_priority = p.process_priority
+		p.on_process = _spent.bind(0 if last else 2)
+		p.on_physics = _spent.bind(1 if last else 2)
+		add_child(p)
+		_part_probes.append(p)
+	RenderingServer.frame_pre_draw.connect(_on_draw)
+	RenderingServer.frame_post_draw.connect(_on_drawn)
+	_mark_us = Time.get_ticks_usec()
+
+
+func _on_draw() -> void:
+	_spent(2)
+
+
+func _on_drawn() -> void:
+	_spent(3)
+
+
+## The time since the last mark goes to this part.
+func _spent(part: int) -> void:
+	_act_slow(part)
+	var now: int = Time.get_ticks_usec()
+	_spent_on(4 if part == 2 and _after_tick else part, (now - _mark_us) / 1000.0)
+	if part == 1:
+		_spent_on(5, 1.0)
+	_after_tick = part == 1
+	_mark_us = now
+
+
+## A fast computer stands in for a slow one. --bench-slow=4: all the processor's work takes four times
+## as long, the physics ticks included. --bench-load=50: 50 ms more in every frame.
+func _act_slow(part: int) -> void:
+	var wait_us: float = 0.0
+	if _slow > 1.0:
+		var took: float = Time.get_ticks_usec() - _mark_us
+		if part == 3:  # the draw also waits for the graphics chip: only the processor's share is slower
+			took = minf(took, 1000.0 * (RenderingServer.viewport_get_measured_render_time_cpu(get_viewport().get_viewport_rid()) + RenderingServer.get_frame_setup_time_cpu()))
+		wait_us = took * (_slow - 1.0)
+	if part == 3:
+		wait_us += _load_ms * 1000.0
+	var until: float = Time.get_ticks_usec() + wait_us
+	while wait_us > 0.0 and Time.get_ticks_usec() < until:
+		pass
+
+
+func _spent_on(part: int, amount: float) -> void:
+	if _step == "":
+		return
+	var sums: PackedFloat64Array = _parts.get(_step, PackedFloat64Array())
+	sums.resize(PARTS.size())
+	sums[part] += amount
+	_parts[_step] = sums
 
 
 func _orbit() -> SliceOrbit:
@@ -204,6 +313,28 @@ func _place(so: SliceOrbit, at: Vector2, heading: Vector2) -> void:
 	if so.cam:
 		so.cam.reset_frame(patch.forward())
 		so.cam.snap()
+
+
+static func _biggest_pile(so: SliceOrbit) -> TrashPiles.Pile:
+	var f: SphereField = so.globe.field
+	var yard: Vector3 = so.globe.site_point(0, Vector3.ZERO)
+	var best: TrashPiles.Pile = null
+	for p: TrashPiles.Pile in f.all_piles:
+		if p.left > 0.9 and f.hex_center(p.cell).distance_to(yard) < PILE_WITHIN_M and (best == null or p.shape.w > best.shape.w):
+			best = p
+	return best
+
+
+## On the yard's side of the heap, looking at it.
+func _place_at_pile(so: SliceOrbit, pile: TrashPiles.Pile) -> void:
+	var f: SphereField = so.globe.field
+	var at: Vector3 = f.pile_transform(pile.cell, pile.shape).origin
+	var way: Vector3 = (so.globe.site_point(0, Vector3.ZERO) - at).slide(at.normalized()).normalized()
+	var d: Vector3 = (at + way * (pile.shape.z + 2.6)).normalized()
+	(so.w.get("patch") as Patch).place_on_sphere(d * (f.terrain.R + f.terrain.height(d) + 0.6), -way)
+	so.cam.reset_frame(-way)
+	so.cam.snap()
+	print("[bench] biggest pile: %s, %.1f m high, %.1f m across, %d pieces" % [pile.kind, pile.shape.w, pile.shape.z * 2.0, pile.total])
 
 
 ## The state a test must leave as it found it, as text: the whole save (without its time stamp)
@@ -255,7 +386,8 @@ static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
 
 
 ## Save keys that are clocks (they tick between a load and the look at it).
-const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"]]
+const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"],
+	["flags", "sky_turns_verdance"], ["orbit", "keep_t"]]  # the night sky's turns and the keepers' tick run on the same way
 
 
 ## The heavy case, in memory only (the state was taken before): the start area clean and fully
@@ -265,6 +397,9 @@ func _prepare_late(so: SliceOrbit) -> void:
 	for n: Node in so.w.get_children():
 		if n is CellVerdure:
 			(n as CellVerdure).instant = true  # the green is there at once, not growing in during the route
+	var core: Node = so.w.find_child("CoreCharge", true, false)
+	if core:  # so much green at once owes its films: they took the picture and the controls mid-route
+		core.process_mode = Node.PROCESS_MODE_DISABLED
 	var grown: int = LifeDev.clean_cells(so, g.grid.cells_around(g.start_cell(), LATE_RINGS), 5)
 	var crew: SphereCrew = so.crews.crew if so.crews else null
 	var around: PackedInt32Array = g.grid.cells_around(g.start_cell(), 2)
@@ -377,6 +512,7 @@ func _run() -> void:
 	var junk0: float = _junk_taken()
 	var moved: float = 0.0
 	var map_seen: bool = false
+	_watch_parts(true)
 	_sampling = true
 	for st: Array in ROUTE:
 		if _stop:
@@ -386,10 +522,19 @@ func _run() -> void:
 		so = _orbit()
 		if so == null:
 			break
-		_place(so, st[2], st[3])
-		await _wall(0.6)  # the camera settles; not counted
+		var pile: TrashPiles.Pile = null
+		if st[2] != null:
+			_place(so, st[2], st[3])
+			await _wall(0.6)  # the camera settles; not counted
+		else:
+			pile = _biggest_pile(so)
+			if pile == null:
+				continue
+			_place_at_pile(so, pile)
+			await _wall(2.0)  # the junk round it comes in too
 		var from: Vector3 = (so.w.get("patch") as Node3D).global_position
 		_step = str(st[0])
+		print("[bench-step] ", _step)
 		var secs: float = float(st[1]) * _scale
 		_banner.text = "Speed test: %s   (F9 or Esc stops it)" % _step.replace("_", " ")
 		match _step:
@@ -412,6 +557,18 @@ func _run() -> void:
 				_action("scoop", true)
 				_action("move_forward", true)
 				await _wall(secs)
+			"trash_pile":  # stand looking at it, then clear it away piece by piece
+				await _wall(secs * 0.4)
+				var f: SphereField = so.globe.field
+				var rest: Array = f.pieces_in(pile.cell).duplicate()
+				var until: int = Time.get_ticks_msec() + int(secs * 600.0)
+				while Time.get_ticks_msec() < until and not _stop and is_instance_valid(so.w):
+					while not rest.is_empty():
+						var pid: int = rest.pop_back()
+						if f.piece_alive[pid] == 1 and f.pile_of(pid) == pile:
+							so.collect_piece(pid)
+							break
+					await _wall(0.1)
 			"map":
 				await _wall(secs * 0.15)
 				_action("open_globe", true)
@@ -430,6 +587,8 @@ func _run() -> void:
 				print("[bench]   %s: moved %.1f m, input on %s, screen open %s" % [str(st[0]), d, str((so.w.get("patch") as Node).get("input").get("enabled")), str(so.any_screen_open())])
 	_step = ""
 	_sampling = false
+	_watch_parts(false)
+	print("[bench] ended at %d physics ticks a second" % Engine.physics_ticks_per_second)
 	print("[bench] route played: Lumi moved %.0f m, %d pieces of junk scooped, map opened %s" % [moved, int(_junk_taken() - junk0), str(map_seen)])
 	_release_all()
 	var ran_s: float = (Time.get_ticks_msec() - t0) / 1000.0
@@ -477,6 +636,8 @@ func _run() -> void:
 	if not headless:
 		DisplayServer.clipboard_set(line)
 	print("[bench] %s" % line)
+	for id: String in (last_report["steps"] as Dictionary):
+		print("[bench]   %s: %s" % [id, JSON.stringify(last_report["steps"][id])])
 	print("[bench] saved to %s" % ProjectSettings.globalize_path(REPORT_PATH))
 	_banner.text = ""
 	_show_card(rep, line)
@@ -536,15 +697,26 @@ func _report(ran_s: float, vmem: int, tmem: int, load_info: Dictionary, vsync: i
 		all.append_array(ms)
 		var r: Array = PerfBench.rates(ms)
 		steps[id] = {"frames": ms.size(), "fps": snappedf(r[0], 0.1), "low1_fps": snappedf(r[1], 0.1), "longest_ms": snappedf(r[2], 0.1)}
+		if _parts.has(id) and not ms.is_empty():
+			var sums: PackedFloat64Array = _parts[id]
+			for i: int in [0, 1, 4, 2, 3, 6, 7]:
+				steps[id][PARTS[i] + "_ms"] = snappedf(sums[i] / ms.size(), 0.01)
+			steps[id]["tick_ms"] = snappedf((sums[1] + sums[4]) / maxf(sums[5], 1.0), 0.01)
+			steps[id]["draws"] = _mean(_draws.get(id, PackedInt32Array()))
+			steps[id]["prims_k"] = _mean(_prims.get(id, PackedInt32Array())) / 1000
 	var r_all: Array = PerfBench.rates(all)
 	var d_sum: int = 0
 	var d_max: int = 0
-	for v: int in _draws:
-		d_sum += v
-		d_max = maxi(d_max, v)
+	var d_n: int = 0
+	for n: PackedInt32Array in _draws.values():
+		d_n += n.size()
+		for v: int in n:
+			d_sum += v
+			d_max = maxi(d_max, v)
 	var p_max: int = 0
-	for v: int in _prims:
-		p_max = maxi(p_max, v)
+	for n: PackedInt32Array in _prims.values():
+		for v: int in n:
+			p_max = maxi(p_max, v)
 	var win: Vector2i = DisplayServer.window_get_size()
 	var software: bool = headless or RenderingServer.get_video_adapter_name().to_lower().contains("llvmpipe")
 	return {
@@ -556,7 +728,7 @@ func _report(ran_s: float, vmem: int, tmem: int, load_info: Dictionary, vsync: i
 		"low1_fps": snappedf(r_all[1], 0.1),
 		"longest_ms": snappedf(r_all[2], 0.1),
 		"steps": steps,
-		"draw_calls_avg": int(d_sum / maxi(_draws.size(), 1)),
+		"draw_calls_avg": int(d_sum / maxi(d_n, 1)),
 		"draw_calls_max": d_max,
 		"primitives_max": p_max,
 		"video_mem_mb": int(vmem / 1048576.0),

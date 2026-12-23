@@ -73,6 +73,9 @@ static func run(order: int = 2, onward: Callable = Callable(), after_wake: bool 
 		WalkOpening._check(SaveManager.save_game(), "saved the damaged ship at Garden Row" if detour else "saved the paid crew and the wake at " + _town)
 
 
+static var before_walk := Callable()  # tools/full_run.gd: what the player buys at home before the long walk
+
+
 static func _play(fleet: SphereFleet) -> void:
 	var hub := WalkOpening._w.get("hub") as Hub
 	var compare := DevHooks.has("walk-opening-garden-tools")
@@ -107,6 +110,10 @@ static func _play(fleet: SphereFleet) -> void:
 		if not await WalkOpening._on_step("hub_fly_2"):
 			WalkOpening._check(false, "the route leads out of Bellford")
 			return
+		if before_walk.is_valid():
+			await before_walk.call()
+			if not WalkOpening._fails.is_empty():
+				return
 		var trip := await WalkJourney.walk_there(WalkOpening._so, false)
 		_mark("walk to Garden Row")
 		WalkOpening._check(bool(trip.get("arrived", false)) and WalkJourney._fails.is_empty(),
@@ -466,6 +473,13 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 		_mark(id)
 	if not WalkOpening._fails.is_empty():
 		return
+	# The card offers whichever local robot the wallet covers. Take the driver first when only it does.
+	if fleet.crew_size("clean") < 1 and fleet.crew_size("haul") < 1 \
+			and WalkOpening._wallet("parts") < fleet.build_parts("scoopie").to_float() \
+			and GameState.can_afford_all({"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}):
+		await _hire(fleet, "haulbug", "haul")
+	if not WalkOpening._fails.is_empty():
+		return
 	if fleet.crew_size("clean") < 1:
 		await _hire(fleet, "scoopie", "clean")
 	if not WalkOpening._fails.is_empty():
@@ -561,8 +575,6 @@ static func _save_for(price: Dictionary, label: String) -> void:
 			for i: int in 40:
 				if GameState.can_afford_all(price) or not WalkOpening._fails.is_empty():
 					break
-				if WalkOpening._wallet("parts") < int(price.get("parts", 0)) and await WalkOpening._dig_part(100.0):
-					continue
 				await WalkOpening._secs(10.0)
 			_mark("saving for " + label)
 	WalkOpening._check(GameState.can_afford_all(price), "earned the price of %s" % label)

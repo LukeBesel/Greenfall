@@ -85,6 +85,7 @@ static func end() -> void:
 			parts.append("%s %d frames %d ms" % [r[2], r[1], int(r[0] / 1000.0)])
 		print("[budget] frames handed back, by yield (label: frames, time in those frames): " + "; ".join(parts))
 		_by_label.clear()
+	MeshData.clear()
 	current = null
 
 

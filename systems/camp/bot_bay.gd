@@ -31,11 +31,25 @@ var world: Node
 var key: String = HOME
 var screen: UpgradesScreen
 var _anchor: Node3D
-var _shell: MeshInstance3D
 var _pad: MeshInstance3D
 var _order_sign: Label3D
 var _busy_t: float = 0.0
 var _check_t: float = 0.0
+var _riding: Dictionary = {}  # SphereBot -> true: robots standing on the deck
+
+## The deck robots roll out over: its running surface and front edge (local metres), and a wheel.
+const DECK_Y: float = 0.097
+const DECK_EDGE := Vector2(1.55, 1.18)  # +-x, +z
+const DECK_BACK_Z: float = -1.3
+const WHEEL_R: float = 0.14
+## Half the wheel track, the front axle and the back axle of a robot (robot space, forward -Z).
+const WHEELS := Vector3(0.36, -0.26, 0.27)
+const WHEELS_HAUL := Vector3(0.4, -0.36, 0.5)
+const RIDE_M: float = 3.0
+## The round badge on the roof (local metres).
+const BADGE := Vector3(0, 3.0, 0.5)
+const BADGE_R: float = 0.25
+const RIDE_SEEN_M: float = 45.0
 
 
 class BayEvents:
@@ -76,15 +90,11 @@ func setup(p_world: Node, p_key: String = HOME) -> void:
 	key = p_key
 	name = "BotBay" if key == HOME else "BotBay_%s" % key
 	add_to_group("bot_bay")
-	_shell = YardArt.bot_bay().mi(0.12, "BayShell")
-	add_child(_shell)
-	YardArt.set_powered(_shell, true)
-	_pad = YardArt.bot_bay_pad().mi(0.12, "BayPad")
-	add_child(_pad)
-	YardArt.set_powered(_pad, false)
+	_pad = YardModels.bot_bay(self)[1]
 	YardArt.solid(self, Vector3(SIZE.x - 0.2, 2.6, 0.5), Vector3(0, 1.3, -0.95), "BayBack")
 	for s: float in [-1.0, 1.0]:
 		YardArt.solid(self, Vector3(0.4, 2.6, 1.9), Vector3(s * 1.3, 1.3, -0.2), "BaySide")
+	process_priority = 1  # after the robots have moved (_ride)
 	position = POS
 	_anchor = Node3D.new()
 	_anchor.name = "BotBayReach"
@@ -240,7 +250,11 @@ func _refresh_order_sign() -> void:
 		_order_sign.outline_size = 12
 		_order_sign.outline_modulate = Color("#092130")
 		_order_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		_order_sign.position.y = 2.97
+		# Beside the roof badge, from whichever side it is read: across it neither could be read, and
+		# over it the compass covers the text for a player standing at the bay.
+		_order_sign.position = BADGE
+		_order_sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_order_sign.offset.x = (BADGE_R + 0.08) / _order_sign.pixel_size
 		_order_sign.visibility_range_end = 45.0
 		add_child(_order_sign)
 	var model := tr(str(Economy.robots[order.type].name))
@@ -261,3 +275,58 @@ func _process(delta: float) -> void:
 		_busy_t -= delta
 		if _busy_t <= 0.0:
 			YardArt.set_powered(_pad, false)
+	_ride()
+
+
+# --- Robots on the deck ------------------------------------------------------------------------------
+
+## The crew drives on the planet's ground, and the bay's deck stands about 10 cm above it: a robot on
+## the deck is drawn on top of it, each wheel coming down over the front edge as it gets there.
+func _ride() -> void:
+	var fleet := world.get("fleet") as SphereFleet if visible and world else null
+	var cam: Camera3D = get_viewport().get_camera_3d() if fleet and fleet.crew and fleet.crew.swarm else null
+	var on: Dictionary = {}
+	if cam and cam.global_position.distance_squared_to(global_position) < RIDE_SEEN_M * RIDE_SEEN_M:
+		for bot: SphereBot in fleet.crew.swarm.bots:
+			if bot.visual and bot.global_position.distance_squared_to(global_position) < RIDE_M * RIDE_M:
+				var pose := deck_pose(bot.global_transform, WHEELS_HAUL if bot.visual.get("type_id") == "haulbug" else WHEELS)
+				bot.visual.transform = pose
+				if pose != Transform3D.IDENTITY:
+					on[bot] = true
+					# Its glow and contact shade lie on the deck too (its own ray finds the paving under it).
+					var glow := bot.visual.get("_ground") as Node3D
+					if glow:
+						glow.position.y = 0.02
+	for bot: Variant in _riding:
+		if not on.has(bot) and is_instance_valid(bot) and (bot as SphereBot).visual:
+			(bot as SphereBot).visual.transform = Transform3D.IDENTITY
+	_riding = on
+
+
+## How a robot whose body stands at `at` (world, on the ground) sits on the deck, in its own space.
+func deck_pose(at: Transform3D, wheels: Vector3) -> Transform3D:
+	var to_bay: Transform3D = global_transform.affine_inverse() * at
+	var fl: float = _rise(to_bay * Vector3(-wheels.x, 0, wheels.y))
+	var fr: float = _rise(to_bay * Vector3(wheels.x, 0, wheels.y))
+	var bl: float = _rise(to_bay * Vector3(-wheels.x, 0, wheels.z))
+	var br: float = _rise(to_bay * Vector3(wheels.x, 0, wheels.z))
+	if fl + fr + bl + br <= 0.0:
+		return Transform3D.IDENTITY
+	var front: float = (fl + fr) * 0.5
+	var back: float = (bl + br) * 0.5
+	var pitch: float = atan2(front - back, wheels.z - wheels.y)
+	var roll: float = atan2((fr + br - fl - bl) * 0.5, wheels.x * 2.0)
+	var mid: float = lerpf(front, back, -wheels.y / (wheels.z - wheels.y))  # under the body's origin
+	return Transform3D(Basis.from_euler(Vector3(pitch, 0, roll)), Vector3(0, mid, 0))
+
+
+## How far the deck lifts a wheel whose foot is at `p` (bay space): a wheel over the edge still leans
+## on it until it is a little way out.
+func _rise(p: Vector3) -> float:
+	var out: float = maxf(maxf(absf(p.x) - DECK_EDGE.x, p.z - DECK_EDGE.y), DECK_BACK_Z - p.z)
+	var top: float = DECK_Y
+	if out > 0.0:
+		if out >= WHEEL_R:
+			return 0.0
+		top += sqrt(WHEEL_R * WHEEL_R - out * out) - WHEEL_R
+	return maxf(top - p.y, 0.0) if top > 0.0 else 0.0

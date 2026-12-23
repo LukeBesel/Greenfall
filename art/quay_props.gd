@@ -70,7 +70,7 @@ static func _card(arrays: Array, xf: Transform3D, tint: Color) -> void:
 
 static func _block(arrays: Array, xf: Transform3D, size: Vector3, tint: Color) -> void:
 	var mesh := ProcMesh.box(size)
-	var part := mesh.surface_get_arrays(0)
+	var part := MeshData.arrays(mesh, 0)
 	_append(arrays, xf * (part[Mesh.ARRAY_VERTEX] as PackedVector3Array),
 		Transform3D(xf.basis, Vector3.ZERO) * (part[Mesh.ARRAY_NORMAL] as PackedVector3Array),
 		part[Mesh.ARRAY_INDEX], Color(tint, 0.56))

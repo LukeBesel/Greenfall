@@ -131,13 +131,7 @@ func open_garden() -> bool:
 
 ## A cinematic or story beat owns the screen (don't leave the world now).
 func story_busy() -> bool:
-	if BloomFinale.playing:
-		return true
-	var cc: Variant = world.get("core_charge")
-	if cc is CoreCharge and bool((cc as CoreCharge).get("_busy")):
-		return true
-	var intro: Variant = world.get("intro")
-	return intro is Intro and (intro as Intro).busy()
+	return StoryScene.busy(world)
 
 
 func _process(delta: float) -> void:

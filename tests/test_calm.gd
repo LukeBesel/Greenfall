@@ -91,14 +91,6 @@ func test_beep_talk_is_one_soft_chirp_for_wren_only() -> void:
 	assert_lte(Subtitles.CHIRP_DB, -18.0)
 
 
-func test_detector_is_silent_unless_very_close() -> void:
-	assert_false(PartDetector.beep_allowed(5.0, 0.0), "5 m: silent")
-	assert_true(PartDetector.beep_allowed(2.5, 0.0), "2.5 m: one beep")
-	assert_false(PartDetector.beep_allowed(2.5, 0.5), "not before the gap runs out")
-	assert_gte(PartDetector.SOUND_GAP_S, 2.0)
-	assert_lte(PartDetector.SOUND_NEAR_M, 3.0)
-
-
 func test_beep_gate_shares_one_slot() -> void:
 	assert_true(BeepGate.take("bot", 8.0))
 	assert_false(BeepGate.take("bot", 8.0), "a second bot right after: silent")

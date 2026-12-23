@@ -1,6 +1,63 @@
 # QA log (second Claude owns this file)
 
-**Next step:** section 1 of the QA brief, then docs/QA_REQUESTS.md.
+## Summary, 22 December 2026, second pass (cloud run, no graphics card)
+
+Planet 1 can be finished. Two scripted players used real keys and clicks from a new save to the ending and on into free play, with nobody stuck for good, on `5bf57d3b`.
+
+| Player | Ending | Longest time with nothing bought or opened | Result |
+|---|---|---|---|
+| Follows every goal | 2 h 08 min | 13.9 min (42.6 to 56.6) | PASS |
+| Ignores the Haul Bug for the first 38 minutes or so | 2 h 14 min | 13.1 min (50.8 to 63.9) | PASS |
+
+- **Open blockers:** none found.
+- **Cannot be judged here:** frame rate, feel, looks in motion, sound, controller feel. See "For the Mac" below.
+
+**Top problems, worst first**
+1. Minutes 43 to 57 are empty. Both players bought nothing between the west bank and Garden Row while holding up to 18,000 cubes and 1,500 Parts. `379fec1e` has Juno offer the Depot before the walk, but in a new run (minutes 15 to 69, `2b6534dc`) the offer held back: 8,512 cubes and 750 Parts at minute 51.7 against 7,500 and 70 for the Depot plus everything Garden Row will cost. The gap was 14.3 minutes (43.7 to 58.0). The reserve is too careful: home robots earned about 6,000 cubes during the walk, and Lumi arrived with 14,578. Counting that income, or reserving only the first Garden Row purchases, would let the offer show.
+2. "Clean the west bank" stays on the card for 25 minutes, three times longer than any other goal. There is plenty to buy in it (about 10 upgrades every 5 minutes), but the goal itself does not change. A halfway beat at 25 blocks would help.
+3. After base 6 cubes stop mattering. The goal follower reached 790,000 cubes with 184 Parts before shopping again, and free play starts with 1.8 million cubes and 63 Parts. Parts are the only real price by then.
+4. From base 6 to the ending is 23 minutes of percent goals (10, 13, 15), about 8 minutes each, with no new place or machine.
+5. After the ending the game plays itself. Left alone for 64 minutes with 31 robots, the finished save went from 1,445 to 4,324 of 8,725 blocks (17% to 50%) and from 2 to 42 million cubes with no key pressed. The Mk V drive (1.2 million cubes, 300 Parts) became affordable on its own. Good for an idle player, but it leaves little for Lumi to do.
+6. Real speed on a weak laptop: see `docs/PLAYTEST_REPORT.md` on `team/playtest`.
+
+**Improved since the first pass:** the west bank takes 25 minutes instead of stalling past 46, failed saves warn the player, a full planet no longer blocks a new base, quitting to the title is clean.
+
+**Next step:** replay minutes 43 to 58 once the Depot offer is loosened, then a player who makes bad purchases and one who presses everything at random. Neither has been run.
+
+## What was run
+
+| Check | Build | Result |
+|---|---|---|
+| Unit tests of the changed areas after merging the lead's speed work, 6 files | `9caf2b6a` | 167 passed, 0 failed. The full suite was not run again on this build |
+| All unit tests, 351 files, three parts at once (`addons/gut/gut_cmdln.gd -gtest=...`) | `2b6534dc` | 3,783 tests: 3,781 passed, 0 failed, 2 retired |
+| Full run, follows goals: `--walk-opening --walk-opening-full --walk-opening-crew --walk-opening-assist --walk-opening-early-haul --intro --time-scale=6`, then `--full-run --ending-auto --full-run-reload=5,10,14 --time-scale=8` | `5bf57d3b` | 1 run. The opening part exits 1 on a check that expected the old ten blocks. The rest passes, with quit and Continue at 5, 10, 14% and in free play |
+| Full run, ignores the Haul Bug, same second command | `5bf57d3b` | 1 run, passes. Four of its five slips are the script looking for a Haul Bug upgrade before it owned one |
+| `tools/check_exit.sh`, start-to-finish walks | `5bf57d3b` | 35 walks: 27 passed, 8 failed. Five failed on QA-005 (`walk_home`, `beam_audit`, `walk_radio`, `walk_treasures`, `walk_planets`); `walk_home` also expected the old ten hexes and 100 blocks. Three were the checks themselves on a busy machine: `old_planting` quit before its save was written, `walk_travel_all` waited in real time, `walk_pad` is under request 9 below |
+| The eight that failed, again after the fixes | `2b6534dc`, `9caf2b6a` | All pass: `walk_home`, `beam_audit`, `walk_radio`, `walk_treasures` and `old_planting` on `2b6534dc`; `walk_pad`, `walk_planets` and `walk_travel_all` on `9caf2b6a` |
+| One hour of game time left idle from the finished save, 8x | `2b6534dc` | No script errors, robots keep working. Memory 1,893 MB after 8 minutes, 1,975 MB after 63: a slow climb of about 1.5 MB a minute, not yet known if it stops. One run |
+
+Seed 4471 (the one every player gets), headless, 4 processor cores. Times are game minutes. The script knows where to go, so a new player will be slower.
+
+## Bugs
 
 | ID | Severity | Steps | Expected | Actual | Evidence | Status |
 |---|---|---|---|---|---|---|
+| QA-001 | Blocker, late in Planet 1, only with a very large crew | Fill Verdance to 98 robots (the Bot Fabricator does it alone), then land at a base that is still asleep and reach the step "Build a robot at the Bot Bay" | The base gets its first robot and can be woken | The Bay says "No room for more robots." A base needs one local robot before it wakes, the Crew page can only send robots to a base that is awake, and robots cannot be removed, so the base stays asleep for good | `test_bot_fabricator.gd` `test_full_planet_still_lets_a_new_base_hire_its_first_robot` fails before the fix, passes after. Found by reading the code, then reproduced in the test, not in a played save | Fixed on `team/qa` |
+| QA-002 | Major | Play with a full disk, or with the save file held by another program | The player hears about it | Every save fails without a word. The last good save stays, everything after it is lost on quit | `test_save_damage.gd` `test_a_failed_save_tells_the_player_and_keeps_the_last_one` | Fixed on `team/qa`: a warning at once, then every five minutes, in all languages |
+| QA-003 | Major (pacing) | New game, follow the goals | Something new to do or buy every few minutes | "Clean the west bank" needs 100 blocks before the bridge can be repaired. The scripted player got the card at minute 17.6 and had 57 of 100 at minute 46, with 5,900 cubes and 1,180 Parts and nothing asking for them. `tools/verdance_pace.py` assumes 16 blocks, so its "no wait over six minutes" was not about the real game | autoplay, 8x, seed 4471, `c57056c3`, one run, stopped at minute 46 | Fixed by the lead in `c36cf5cc`: 50 blocks. West bank done at 43.5 and 51.3 minutes in two full runs |
+| QA-004 | Minor | Pause, Quit to title while saving fails | A warning before the game leaves | `ui/pause_menu.gd` `_quit_to_title` ignores a failed save and leaves. The QA-002 warning goes away with the scene | Read in the code, UNTESTED in play | Fixed by the lead in `5bf57d3b`: the game stays open and offers to leave without saving. UNTESTED in play |
+| QA-005 | Minor | Play, then Quit to title | No errors | For the frames between leaving the world and freeing it, the input lock asked a world outside the tree about open screens: 42 script errors in the home walk. The player sees nothing | `walk_home`, `beam_audit`, `walk_radio`, `walk_treasures` on `5bf57d3b`; `test_screen_input.gd` `test_a_world_on_its_way_out_answers_without_an_error` fails before the fix, passes after | Fixed on `team/qa` |
+| QA-006 | Minor | Stand at the Bot Bay with a bale lying next to it | "Open the Bot Bay" | Once in two full runs the prompt was "pick up bale" instead, so E took the bale. | Full run, minute 47.1, one SLIP | Open, low priority |
+
+## Answers to docs/QA_REQUESTS.md
+
+- **1, test suite:** see the table above. Run in the cloud, not on the Mac.
+- **3, planting and watering robots:** both players built and used them and the ending counted about 64,000 plants. A tended hex pays only 8 cubes (read in the code), so they are bought for looks, not income. Whether the land visibly changes: UNTESTED.
+- **4, first helper bot:** minute 8.7 and 9.2 in the two runs. Second one at 12.4, Haul Bug at 14.8. A person will be slower.
+- **8, new pacing:** yes, minutes 43 to 57 feel empty on paper. See problem 1.
+- **9, the flaky opening walk:** `walk_opening` passed once here on `5bf57d3b`. On `c57056c3` the outlined hex did move after Continue (99759 at 12% to 25024 at 22%), so a player can see that. The first hex did stick at 94% once, in `walk_pad`: the script kept pushing into the notch between two bales. The way back was open, so a player steps out. The script planned its way round as if bales were not there; it now goes round them. `walk_pad` passed after the change, one run.
+- **2, 5, 6, 7, 10:** UNTESTED.
+
+## For the Mac
+
+Frame rate in the start yard, beside a big pile and with 30 robots. Loading on the second start. Whether the walk to Garden Row (5 minutes) is pleasant. Whether planting and watering visibly change the land. Whether the cleaning sounds tire after ten minutes. Controller only, title to second base.

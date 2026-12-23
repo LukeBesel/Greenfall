@@ -7,9 +7,18 @@ extends RefCounted
 
 ## --walk-opening-assist makes Lumi work on the highlighted hexes during
 ## both waits. With early haul, follow Juno's visible offer, pay the normal
-## price and finish the ten blocks together. Without early haul, wait for ten.
+## price and finish the cleanup together. Without early haul, wait for its end.
 ## Add --walk-opening-early-partner to follow both optional invitations.
 const TAG := "[opening-crew]"
+static var CLEANUP: int = _cleanup()  # blocks the "hex10" step asks for (data/objectives.json)
+
+
+static func _cleanup() -> int:
+	for d: Dictionary in Economy.read_json(Objectives.PATH)["objectives"]:
+		if d.get("id") == "hex10":
+			return int(d["target"])
+	return 0
+
 
 
 static func from_bay() -> void:
@@ -113,8 +122,8 @@ static func _buy_at_bay(fleet: SphereFleet, model: String, offer: Dictionary = {
 	return WalkOpening._fails.is_empty()
 
 
-## Dig for any missing Parts while the crew works. The Bay, plans, price
-## and cue must agree without the normal ten-hex objective bypass.
+## Earn any missing Parts while the crew works. The Bay, plans, price
+## and cue must agree without the normal cleanup objective bypass.
 static func _early_ready(fleet: SphereFleet) -> bool:
 	if not await WalkOpening._on_step("hex10"):
 		return false
@@ -127,19 +136,19 @@ static func _early_ready(fleet: SphereFleet) -> bool:
 			return GameState.flags.get("glim_guide", {}).has("hex10/haul"), 45.0, "Juno offers the early hire"):
 		return false
 	WalkOpening._check(WalkOpening._ob.current().get("id") == "hex10" and not GameState.flags.get("haul_requested", false),
-		"the plans arrived before the ten-hex objective finished")
+		"the plans arrived before the cleanup objective finished")
 	return WalkOpening._fails.is_empty()
 
 
-static func _before_ten() -> bool:
+static func _before_cleanup_ends() -> bool:
 	return WalkOpening._ob.current().get("id") == "hex10" and not GameState.flags.get("haul_requested", false) \
-		and int(GameState.stats.get("hexes_cleaned", 0)) < 10
+		and int(GameState.stats.get("hexes_cleaned", 0)) < WalkOpening._ob.target_of(WalkOpening._ob.current())
 
 
 static func _offer_open(model: String) -> bool:
 	if model == "scoopie":
 		return WalkOpening._ob.current().get("id") == "hex3" and int(GameState.stats.get("hexes_cleaned", 0)) < 3
-	return _before_ten()
+	return _before_cleanup_ends()
 
 
 ## A scoop or timed press can outlast a caption. Observe the visible line each
@@ -230,7 +239,7 @@ static func _haul_tools() -> void:
 		else:
 			await WalkOpening._click(screen._tab_buttons[0])
 		await WalkOpening._frames(6)
-	WalkOpening._check(screen._tab == "patch" and _before_ten(), "back at Upgrades before ten blocks")
+	WalkOpening._check(screen._tab == "patch" and _before_cleanup_ends(), "back at Upgrades before the cleanup ends")
 	if WalkOpening._fails.is_empty():
 		await load("res://tools/walk_opening_garden.gd")._compare_tools(1, 2)
 	await WalkOpening._close_bench()
@@ -280,9 +289,9 @@ static func after_first() -> void:
 	elif assist:
 		if not await _assist_until("haul", "working with both Scoopies"):
 			return
-		WalkOpening._check(Research.robot_unlocked("haulbug"), "the Haul Bug plans are ready after ten hexes")
+		WalkOpening._check(Research.robot_unlocked("haulbug"), "the Haul Bug plans are ready after the cleanup")
 	elif not await _wait_for(func() -> bool: return WalkOpening._ob.current().get("id") == "haul" and Research.robot_unlocked("haulbug"),
-			1000.0, "two cleaners finish ten hexes with the Haul Bug plans ready"):
+			1000.0, "two cleaners finish the cleanup with the Haul Bug plans ready"):
 		return
 	WalkOpening._check(crew.bales_waiting(home) > 0 and crew.cashed == 0.0, "bales wait on the ground until a hauler is hired")
 	WalkOpening._check(GameState.crew_sale_rate() == 0.0, "no automatic rate before the first delivery")
@@ -306,7 +315,7 @@ static func after_first() -> void:
 		WalkOpening._check(fleet.crew_size("clean") == 2 and fleet.crew_size("haul") == 1, "both cleaners and the hauler work at home")
 		await _wait_for(func() -> bool: return not sales.is_empty() and sales[0] > 0.0, 200.0, "the Haul Bug sells a real load independently")
 		if early and assist and WalkOpening._fails.is_empty():
-			WalkOpening._check(_before_ten(), "the first sale came while still clearing ten hexes")
+			WalkOpening._check(_before_cleanup_ends(), "the first sale came while still cleaning")
 			if DevHooks.has("walk-opening-haul-tools") and WalkOpening._fails.is_empty():
 				await _haul_tools()
 			WalkOpening._check(Once.done(CoinFlight.FIRST_HAUL), "the HUD identified the driver's first payment")
@@ -320,15 +329,15 @@ static func after_first() -> void:
 				WalkOpening._check(expected != "" and card._busy and card._count.visible and card._count.text == expected,
 					"the tenth block confirms its deposit on the card (%s)" % card._count.text)
 			WalkOpening._ob.completed.connect(record)
-			var finished := func() -> bool: return WalkOpening._ob.step > WalkOpening._index("haul") and int(GameState.stats.get("hexes_cleaned", 0)) >= 10
-			await load("res://tools/walk_opening_garden.gd")._clean_until(finished, "finishing ten blocks with the Haul Bug")
+			var finished := func() -> bool: return WalkOpening._ob.step > WalkOpening._index("haul") and int(GameState.stats.get("hexes_cleaned", 0)) >= CLEANUP
+			await load("res://tools/walk_opening_garden.gd")._clean_until(finished, "finishing the cleanup with the Haul Bug")
 			WalkOpening._ob.completed.disconnect(record)
 			WalkOpening._check(handoff == ["base2"], "the tenth block led straight to the Workshop, without a second Bot Bay marker: %s" % [handoff])
 			WalkOpening._check(finished.call() and fleet.count("haulbug") == 1 and WalkOpening._ob.current().get("id") == "base2",
-				"ten real clears and one paid Haul Bug led to the Workshop without a second hire")
+				"the real clears and one paid Haul Bug led to the Workshop without a second hire")
 		elif early and not assist:
-			WalkOpening._check(WalkOpening._ob.current().get("id") == "hex10", "the first sale came while still clearing ten hexes")
-			await _wait_for(func() -> bool: return WalkOpening._ob.step > WalkOpening._index("haul") and GameState.stats.get("hexes_cleaned", 0) >= 10,
+			WalkOpening._check(WalkOpening._ob.current().get("id") == "hex10", "the first sale came while still cleaning")
+			await _wait_for(func() -> bool: return WalkOpening._ob.step > WalkOpening._index("haul") and GameState.stats.get("hexes_cleaned", 0) >= CLEANUP,
 				1000.0, "the crew finishes ten hexes and the owned Haul Bug satisfies its objective")
 		WalkOpening._check(WalkOpening._ob.step > WalkOpening._index("haul") and WalkOpening._input_on(), "the next mission is playable")
 	crew.hub_bale_cashed.disconnect(report)

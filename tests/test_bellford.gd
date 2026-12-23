@@ -291,18 +291,28 @@ func test_new_west_route_and_legacy_repair_thresholds() -> void:
 	town.bridge = autofree(BellfordBridge.new())
 	town.west_cells = PackedInt32Array(range(1599))
 	town.east_cells = PackedInt32Array([1599])
-	for count in [10, 24, 25, 50, 75, 99, 100]:
+	var starter := (Economy.read_json("res://data/bellford.json")["starter"] as Dictionary)
+	var goal := int(starter["west_blocks"])
+	for count in [10, 24, 25, goal - 1, goal, 100]:
 		town.totals.west = Vector2i(count, 1599)
 		town.shares.west = float(count) / 1599
 		var task := town.crossing_task()
-		if count < 100:
+		if count < goal:
 			assert_eq(task.id, "wend_approach")
-			assert_eq(task.need, 100)
-			assert_eq(task.stage, 10)
+			assert_eq(task.need, goal)
+			assert_eq(task.stage, int(starter["west_stage"]))
 			assert_false(town._can_repair())
-			assert_string_contains(town.prompt(true), "/ 100")
+			assert_string_contains(town.prompt(true), "/ %d" % goal)
 		else:
-			assert_eq(task.id, "wend_repair")
+			assert_eq(task.id, "wend_repair", "a save made when 100 blocks were asked can cross too")
+	town.totals.west = Vector2i(ceili(goal / 2.0) - 1, 1599)
+	var cubes := GameState.get_currency("cubes").to_float()
+	town._halfway()
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes, "not yet halfway")
+	town.totals.west.x += 1
+	town._halfway()
+	town._halfway()
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes + float(starter["west_half"]["cubes"]), "the find comes once")
 	town.totals.west = Vector2i(10, 50)
 	assert_eq(town.west_needed(), 0.2)
 	GameState.flags = {}

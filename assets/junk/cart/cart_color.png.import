@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

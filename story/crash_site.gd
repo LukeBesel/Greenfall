@@ -31,6 +31,14 @@ var _t: float = 0.0
 
 ## Puts a pod (new or the intro's) into its crash pose at ground point `at`, yaw `yaw`.
 static func attach(parent: Node, the_pod: Node3D, at: Vector3, yaw: float) -> CrashSite:
+	var site: CrashSite = place(parent, the_pod, at)
+	site.setup(yaw)
+	return site
+
+
+## The same without the setup: behind the loading screen the caller awaits setup(yaw, true), which
+## hands frames back between its parts.
+static func place(parent: Node, the_pod: Node3D, at: Vector3) -> CrashSite:
 	var site := CrashSite.new()
 	site.name = "CrashSite"
 	site.add_to_group("crash_site")  # [v9intro] the opening film hides a stand-in pod until its own pod lands
@@ -41,24 +49,39 @@ static func attach(parent: Node, the_pod: Node3D, at: Vector3, yaw: float) -> Cr
 	else:
 		site.add_child(the_pod)
 	site.pod = the_pod
-	site.setup(yaw)
 	return site
 
 
-func setup(yaw: float) -> void:
+func setup(yaw: float, sliced: bool = false) -> void:
 	pod.position = Vector3(0, -SINK, 0)
 	pod.rotation_order = EULER_ORDER_YXZ
 	pod.rotation = Vector3(LEAN.x, yaw, LEAN.z)
 	var scorch: Node3D = pod.get_node_or_null("Scorch")
 	if scorch:
 		scorch.visible = false
+	var held: Array[Resource] = []  # the earth's textures, opened on a loader thread
+	if sliced:
+		for map: String in ["diff", "nor_gl", "arm"]:
+			held.append(await BuildBudget.fetch(AssetLib.TEX_DIR % ["dirt", "dirt", map]))
 	_build_ground()
+	if sliced:
+		await BuildBudget.check("yard:pod ground")
 	_build_damage()
+	if sliced:
+		await BuildBudget.check("yard:pod damage")
 	set_stage(stage_for_upgrades())
+	if sliced:
+		await BuildBudget.check("yard:pod stage")
 	PropBatch.merge(self)  # [orbE] perf: the furrow's clods and shards (static) as one mesh per material
 	_build_plume()  # [v2feel] after the merge: the plume's shader works in its own frame
 	_build_tray()  # [v11film]
-	PodBatch.merge(pod)  # [orbE] perf: the pod's static shell and each repair-stage group, merged per material
+	if sliced:
+		await BuildBudget.check("yard:pod furrow")
+	# [orbE] perf: the pod's static shell and each repair-stage group, merged per material
+	if sliced:
+		await PodBatch.merge_sliced(pod)
+	else:
+		PodBatch.merge(pod)
 	_build_service()  # [v6yard]
 	if not EventBus.upgrade_bought.is_connected(_on_upgrade):
 		EventBus.upgrade_bought.connect(_on_upgrade)
@@ -197,7 +220,7 @@ func _build_ground() -> void:
 ## A broken lump of earth: hard, uneven faces (smooth balls read as pebbles in a toy box).
 static func _clod(rng: RandomNumberGenerator) -> ArrayMesh:
 	var size: float = rng.randf_range(0.07, 0.26)
-	var arr: Array = ProcMesh.sphere(1.0, 9, 5).surface_get_arrays(0)
+	var arr: Array = MeshData.arrays(ProcMesh.sphere(1.0, 9, 5), 0)
 	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var pushed: Dictionary = {}
 	for i: int in vs.size():

@@ -53,11 +53,11 @@ func test_bench_keeps_the_parts_camp_moves() -> void:
 	assert_lt(ab.end.z, 0.75, "nothing sticks far out of the front (the E spot is there)")
 	YardArt.bench_state(bench, false, false)
 	assert_true((body.get_node("Scraps") as Node3D).visible, "broken: scraps on the floor")
-	assert_eq(str(body.get_meta("kit_state")), "broken")
+	assert_true(bool(body.get_meta("yard_worn")))
 	YardArt.bench_state(bench, true, false)
 	assert_false((body.get_node("Scraps") as Node3D).visible)
-	assert_eq(str(body.get_meta("kit_state")), "repaired", "a fixed bench is a used bench, not a new one")
-	assert_true(bool(body.get_meta("kit_powered")))
+	assert_false(bool(body.get_meta("yard_worn")))
+	assert_true(bool(body.get_meta("yard_on")))
 
 
 func test_bin_levels_keep_their_sizes_and_mouths() -> void:
@@ -134,8 +134,9 @@ func test_remodelled_structures_stay_inside_their_footprints() -> void:
 	assert_gt(g.position.z, -0.45, "generator back (collider 0.85 deep; only its cable trails out in front)")
 	assert_lt(g.end.y, 1.6, "generator height")
 	assert_gt(g.position.x, -1.7, "only its cable runs off toward the lean-to")
-	var bay: MeshInstance3D = YardArt.bot_bay().mi(0.12)
-	add_child_autofree(bay)
+	var stand := Node3D.new()
+	add_child_autofree(stand)
+	var bay: MeshInstance3D = YardModels.bot_bay(stand)[0]
 	var b: AABB = bay.mesh.get_aabb()
 	assert_almost_eq(b.size.x, 3.25, 0.2, "Bot Bay width (BotBay.SIZE.x 3.2)")
 	assert_lt(b.end.z, 1.35, "nothing past the console at the bay's mouth")
@@ -157,17 +158,17 @@ func test_remodelled_structures_stay_inside_their_footprints() -> void:
 func test_signal_tower_tiers_grow_and_keep_their_tip() -> void:
 	var last: float = 0.0
 	for t: int in [1, 2, 3, 4]:
-		var d: Dictionary = YardArt.signal_tower(t)
-		var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15)
-		add_child_autofree(mi)
-		var tip: Vector3 = d["tip"]
+		var d: Array = YardModels.signal_tower(t)
+		add_child_autofree(d[0])
+		var mi := (d[0] as Node3D).get_node("Tower") as MeshInstance3D
+		var tip: Vector3 = d[1]
 		assert_gt(tip.y, last - 0.001, "tier %d is no shorter than the one before" % t)
 		last = tip.y
 		assert_almost_eq(tip.x, 0.0, 0.001)
 		var ab: AABB = mi.mesh.get_aabb()
 		assert_lt(absf(ab.position.x), 1.5, "tier %d stays on its plinth (dishes aside)" % t)
-		assert_lt(_tris(mi.mesh), 34000, "tier %d triangles" % t)
-	assert_almost_eq((YardArt.signal_tower(1)["tip"] as Vector3).y, 0.265 + 3.0 + 0.3, 0.01)
+		assert_lt(_tris(mi.mesh), 11000, "tier %d triangles" % t)
+	assert_almost_eq(YardModels.TIP_Y[0], 0.265 + 3.0 + 0.3, 0.01)
 
 
 func test_far_base_quay_shares_the_mesh_and_stays_dark() -> void:

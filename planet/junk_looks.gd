@@ -24,9 +24,24 @@ const KITS: Array[String] = ["junk_kit", "junk_kit_b"]
 const KIT_DIR: String = "res://art/models/junk/"
 ## The litter set (docs/ART_LOG.md "Production art"): one mesh file each, one shared atlas. The .glb
 ## files beside them have worse automatic reductions: never load those.
-const LITTER: Array[String] = ["can_01", "can_02", "can_03", "bottle_01", "bottle_02", "bottle_03", "bag_01", "bag_02", "bag_03", "tyre_01"]
+const LITTER: Array[String] = ["can_01", "can_02", "can_03", "bottle_01", "bottle_02", "bottle_03", "bag_01", "bag_02", "bag_03", "tyre_01",
+	"tyre_02", "tyre_03", "drum_01", "drum_02", "drum_03", "cardboard_01", "cardboard_02", "cardboard_03", "glass_01", "glass_02", "glass_03",
+	"food_01", "food_02", "food_03", "scrap_01", "scrap_02", "scrap_03"]
+## Litter named differently here from its file: the vendor catalogue has its own barrel_03 and Barrel_01.
+const LITTER_FILES: Dictionary = {"drum_01": "barrel_01", "drum_02": "barrel_02", "drum_03": "barrel_03"}
+## Thin litter keeps only this much of itself under a street's surface, or its folds and shards vanish.
+const THIN: Array[String] = ["can_", "bottle_", "cardboard_", "glass_", "food_", "scrap_"]
+const THIN_OVERLAP_M: float = 0.003
+## Hand-sized litter, and the plain boxes of monitors and computers: little to see where the far band
+## starts, so they take the next preset's far mesh.
+const SMALL: Array[String] = ["can_", "bottle_", "glass_", "food_", "crt", "tower"]
 const LITTER_DIR: String = "res://assets/litter/"
 const LITTER_NEAR_TRIS: Array[int] = [320, 500, 500, 500]  # by quality preset; far uses JunkLod.FAR_TRIS
+## Large junk (docs/ART_LOG.md "Large junk"): a folder each, with its own maps. True size, and its
+## mesh also holds the reductions for landmarks (SphereJunkView.LANDMARK_TRIS).
+const LARGE: Array[String] = ["car", "cart", "washer", "fridge", "dumpster", "tangle", "crt", "tower", "hatch"]
+const LARGE_DIR: String = "res://assets/junk/"
+const LARGE_NEAR_TRIS: Array[int] = [320, 500, 500, 700]
 const PIECE_SHADER: String = "res://art/shaders/junk_piece.gdshader"
 const FAR_SHADER: String = "res://art/shaders/junk_far.gdshader"
 const QuayProps := preload("res://art/quay_props.gd")
@@ -53,6 +68,9 @@ static var _litter: Dictionary = {}    # litter piece -> its full Mesh (kept: As
 static var _kit_of: Dictionary = {}    # piece name -> the kit it comes from
 static var _fit: Dictionary = {}       # "look id|lod" -> Mesh fitted into its host's box
 static var _fit_box: Dictionary = {}   # look id -> AABB of the fitted lod0
+static var _large: Dictionary = {}     # "piece@triangles" -> Mesh
+static var _landmarks: Dictionary = {}  # "look|triangles|quality" -> landmark()
+static var _feet: Dictionary = {}      # "model|look" -> PackedVector3Array: its outermost points
 static var _mats: Dictionary = {}      # key -> ShaderMaterial
 static var _near: Dictionary = {}      # "model@tris" -> Mesh (scan with the piece material)
 static var _piece_shader: Shader
@@ -72,14 +90,15 @@ static func enabled() -> bool:
 	return not data().is_empty()
 
 
-## The kit variants of a model: Array of {mesh, share, rot?, scale?, flat?, pivot?}.
+## The kit variants of a model: Array of {mesh, share, rot? | quat?, yaw?, scale? | size?, flat?, pivot?,
+## split?, room?, works?, landmark?, wall?, rare?, land?, land_low?} (what each means: data/junk_looks.json "_doc").
 static func variants(model: String) -> Array:
 	return (data().get("looks", {}) as Dictionary).get(model, [])
 
 
 ## The look of one piece: `key` is any number that stays the same for the piece from run to run
-## (the view uses cell * 4096 + its index in the cell).
-static func pick(model: String, key: int, offset: float = 0.0) -> String:
+## (the view uses cell * 4096 + its index in the cell). landmark: also the looks only landmarks wear.
+static func pick(model: String, key: int, offset: float = 0.0, landmark: bool = false) -> String:
 	var vs: Array = variants(model)
 	if vs.is_empty():
 		return ""
@@ -87,7 +106,16 @@ static func pick(model: String, key: int, offset: float = 0.0) -> String:
 	for k: int in vs.size():
 		r -= float((vs[k] as Dictionary).get("share", 0.0))
 		if r < 0.0:
-			return "%s#%d" % [model, k]
+			return "%s#%d" % [model, k] if landmark or not (vs[k] as Dictionary).has("landmark") else ""
+	return ""
+
+
+## The same draw for a place with no room for a trolley or a fridge: the next look that needs none.
+static func pick_small(model: String, key: int, offset: float = 0.0) -> String:
+	for k: int in 24:
+		var look: String = pick(model, key, offset + k * 0.381966)
+		if not spec(look).has("room"):
+			return look
 	return ""
 
 
@@ -122,23 +150,110 @@ static func is_litter(piece: String) -> bool:
 	return LITTER.has(piece)
 
 
-## Triangle budget of a litter piece for this quality preset: lod 0 near, 1 far.
-static func litter_tris(lod: int) -> int:
+## A look seen so seldom that two in one district would read as a copy.
+static func is_rare(look: String) -> bool:
+	return bool(spec(look).get("rare", false))
+
+
+static func is_large(piece: String) -> bool:
+	return LARGE.has(piece)
+
+
+## The looks a landmark of this model can take, "" for the model itself, when one of them is large
+## junk (else none): neighbours then take different ones.
+static func large_choices(model: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var large: bool = false
+	var left: float = 1.0
+	for k: int in variants(model).size():
+		var sp: Dictionary = variants(model)[k]
+		large = large or is_large(str(sp["mesh"]))
+		left -= float(sp.get("share", 0.0))
+		if float(sp.get("share", 0.0)) > 0.0:
+			out.append("%s#%d" % [model, k])
+	if left > 0.001:
+		out.append("")
+	return out if large else PackedStringArray()
+
+
+## The look of one large thing: its own pick, or the next one that no neighbour in `taken` wears.
+## A rare look only ever comes from its own pick.
+static func pick_apart(model: String, key: int, taken: PackedStringArray) -> String:
+	var own: String = pick(model, key, 0.0, true)
+	var all: PackedStringArray = large_choices(model)
+	for k: int in all.size():
+		var look: String = all[(maxi(all.find(own), 0) + k) % all.size()]
+		if not taken.has(look) and (look == own or not is_rare(look)):
+			return look
+	return own
+
+
+## Triangle budget of a litter or large piece for this quality preset: lod 0 near, 1 far.
+static func litter_tris(piece: String, lod: int) -> int:
 	var q: int = clampi(Settings.quality, 0, 3)
-	return LITTER_NEAR_TRIS[q] if lod == 0 else JunkLod.FAR_TRIS[q]
+	if lod == 1:
+		return JunkLod.FAR_TRIS[maxi(q - 1, 0) if SMALL.any(func(kind: String) -> bool: return piece.begins_with(kind)) else q]
+	return LARGE_NEAR_TRIS[q] if is_large(piece) else LITTER_NEAR_TRIS[q]
+
+
+static func litter_path(piece: String) -> String:
+	if is_large(piece):
+		return "%s%s/%s.res" % [LARGE_DIR, piece, piece]
+	return LITTER_DIR + str(LITTER_FILES.get(piece, piece)) + ".res"
 
 
 static func _litter_full(piece: String) -> Mesh:
 	if not _litter.has(piece):
-		_litter[piece] = load(LITTER_DIR + piece + ".res")
+		_litter[piece] = load(litter_path(piece))
 	return _litter[piece]
+
+
+## A large piece at a field budget with only the points that reduction draws: its file shares 30,000
+## between eleven of them, and points of the others would spoil every measure taken here.
+static func _large_mesh(name: String, tris: int) -> Mesh:
+	var key: String = "%s@%d" % [name, tris]
+	if _large.has(key):
+		return _large[key]
+	var arr: Array = MeshData.arrays(AssetLib.lite(_litter_full(name), tris), 0)
+	var index: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var place: Dictionary = {}  # old point -> new point
+	var keep := PackedInt32Array()
+	for i: int in index.size():
+		if not place.has(index[i]):
+			place[index[i]] = keep.size()
+			keep.append(index[i])
+		index[i] = place[index[i]]
+	var out: Array = []
+	out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_INDEX] = index
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tangents := PackedFloat32Array()
+	var uvs := PackedVector2Array()
+	for old: int in keep:
+		points.append(arr[Mesh.ARRAY_VERTEX][old])
+		normals.append(arr[Mesh.ARRAY_NORMAL][old])
+		uvs.append(arr[Mesh.ARRAY_TEX_UV][old])
+		for k: int in 4:
+			tangents.append(arr[Mesh.ARRAY_TANGENT][old * 4 + k])
+	out[Mesh.ARRAY_VERTEX] = points
+	out[Mesh.ARRAY_NORMAL] = normals
+	out[Mesh.ARRAY_TANGENT] = tangents
+	out[Mesh.ARRAY_TEX_UV] = uvs
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
+	MeshData.note(mesh, [out])
+	_large[key] = mesh
+	return mesh
 
 
 static func kit_mesh(name: String, lod: int) -> Mesh:
 	if Salvage.has_item(name):
 		return Salvage.new().mesh(name, 1 - lod)
 	if is_litter(name):
-		return AssetLib.lite(_litter_full(name), litter_tris(lod))
+		return AssetLib.lite(_litter_full(name), litter_tris(name, lod))
+	if is_large(name):
+		return _large_mesh(name, litter_tris(name, lod))
 	if _kit.is_empty():
 		for kit: String in KITS:
 			var path: String = KIT_DIR + kit + ".glb"
@@ -165,8 +280,11 @@ static func fetch() -> void:
 			keep.append(await BuildBudget.fetch("%s%s_%s.png" % [KIT_DIR, kit, t]))
 	for t: String in ["color", "orm", "normal"]:
 		keep.append(await BuildBudget.fetch("%slitter_%s.png" % [LITTER_DIR, t]))
-	for piece: String in LITTER:
-		keep.append(await BuildBudget.fetch(LITTER_DIR + piece + ".res"))
+	for piece: String in LARGE:
+		for t: String in ["color", "orm", "normal"]:
+			keep.append(await BuildBudget.fetch("%s_%s.png" % [LARGE_DIR + piece + "/" + piece, t]))
+	for piece: String in LITTER + LARGE:
+		keep.append(await BuildBudget.fetch(litter_path(piece)))
 		_litter_full(piece)
 	kit_mesh("", 0)
 	for kit: String in KITS:
@@ -180,8 +298,9 @@ static func fetch() -> void:
 static func look_mesh(look: String, lod: int) -> Mesh:
 	var sp: Dictionary = spec(look)
 	var key: String = "%s|%d" % [look, lod]
-	if is_litter(str(sp.get("mesh", ""))):
-		key += "|%d" % litter_tris(lod)  # its reductions follow the quality preset
+	var large: bool = is_large(str(sp.get("mesh", "")))
+	if large or is_litter(str(sp.get("mesh", ""))):
+		key += "|%d" % litter_tris(str(sp["mesh"]), lod)  # its reductions follow the quality preset
 	if _fit.has(key):
 		return _fit[key]
 	var src0: Mesh = kit_mesh(str(sp.get("mesh", "")), 0)
@@ -190,24 +309,26 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		_fit[key] = null
 		return null
 	var hb: AABB = AssetLib.model_aabb(host(look))
-	var rot: Array = sp.get("rot", [0, 0, 0])
-	var b := Basis.from_euler(Vector3(deg_to_rad(float(rot[0])), deg_to_rad(float(rot[1])), deg_to_rad(float(rot[2]))))
-	var vb: AABB = Transform3D(b, Vector3.ZERO) * src0.get_aabb()
+	var b: Basis = _turn(sp, "quat")
+	var vb: AABB = _turned_box(src0, b, sp.has("quat"))
 	var s: float = minf(hb.size.x / maxf(vb.size.x, 0.001), minf(hb.size.y / maxf(vb.size.y, 0.001), hb.size.z / maxf(vb.size.z, 0.001)))
-	s *= float(sp.get("scale", 1.0))
+	s = float(sp["size"]) if sp.has("size") else s * float(sp.get("scale", 1.0))
 	# Never drawn bigger than the model it stands in for (or half a metre): the start area's rule
 	# that nothing junk-looking there is over 0.6 m (StartArea.junk_props) reads the drawn mesh.
 	var cap: float = maxf(hb.size.length(), MAX_SIZE / 0.577) / maxf((vb.size * s).length(), 0.001)
-	s *= minf(1.0, cap)
+	if not large:  # its hosts never lie in the start area (test_large_junk_stays_out_of_the_start_area)
+		s *= minf(1.0, cap)
 	var xf := Transform3D(b.scaled(Vector3.ONE * s), Vector3.ZERO)
-	var fb: AABB = xf * src0.get_aabb()
+	var fb := AABB(vb.position * s, vb.size * s)
 	# The wine scan's origin is the first bottle, 302 mm off centre. A
 	# compact replacement there would sit entirely outside its aim cue.
 	var hc: Vector3 = Vector3.ZERO if sp.get("pivot", false) else hb.get_center()
 	var fc: Vector3 = fb.get_center()
 	xf.origin = Vector3(hc.x - fc.x, hb.position.y - fb.position.y, hc.z - fc.z)
-	_fit_box[look] = xf * src0.get_aabb()
-	var arr: Array = src.surface_get_arrays(0)
+	_fit_box[look] = AABB(fb.position + xf.origin, fb.size)
+	if large and lod == 1:  # a tipped car's reductions rest on other corners: seat each on its own
+		xf.origin.y = hb.position.y - _turned_box(src, b, true).position.y * s
+	var arr: Array = MeshData.arrays(src, 0)
 	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	for i: int in v.size():
 		v[i] = xf * v[i]
@@ -227,12 +348,110 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		arr[Mesh.ARRAY_TANGENT] = tg
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	MeshData.note(out, [arr])
 	var piece: String = sp["mesh"]
 	if Salvage.has_item(piece):
 		out.surface_set_material(0, src.surface_get_material(0))
 	else:
 		out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(piece)))
 	_fit[key] = out
+	return out
+
+
+## How a look's piece is turned: "rot" in degrees or the quaternion named by `pose`, then "yaw".
+static func _turn(sp: Dictionary, pose: String) -> Basis:
+	var rot: Array = sp.get("rot", [0, 0, 0])
+	var b := Basis.from_euler(Vector3(deg_to_rad(float(rot[0])), deg_to_rad(float(rot[1])), deg_to_rad(float(rot[2]))))
+	if sp.has(pose):
+		var q: Array = sp[pose]
+		b = Basis(Quaternion(float(q[0]), float(q[1]), float(q[2]), float(q[3])).normalized())
+	return Basis(Vector3.UP, deg_to_rad(float(sp.get("yaw", 0.0)))) * b
+
+
+## A litter or large look as a landmark: {mesh, xf, box, material}. The mesh keeps the art's own
+## points (a car has 30,000) and is turned by xf; box is what it fills, for its collider. {} for
+## every other look.
+static func landmark(look: String, max_tris: int) -> Dictionary:
+	var key: String = "%s|%d|%d" % [look, max_tris, Settings.quality]
+	if not _landmarks.has(key):
+		_landmarks[key] = _landmark(look, max_tris)
+	return _landmarks[key]
+
+
+static func _landmark(look: String, max_tris: int) -> Dictionary:
+	var sp: Dictionary = spec(look)
+	var piece: String = str(sp.get("mesh", ""))
+	if not (is_litter(piece) or is_large(piece)) or not sp.has("size"):
+		return {}
+	var pose: String = "land_low" if Settings.quality == 0 and sp.has("land_low") else "land"
+	var b: Basis = _turn(sp, pose)
+	var s: float = float(sp["size"])
+	var box: AABB = _turned_box(kit_mesh(piece, 0), b, true)
+	var lift: float = float(sp[pose][4]) if sp.has(pose) else -box.position.y
+	var mid: Vector3 = box.get_center()
+	var mesh: Mesh = AssetLib.lite(_litter_full(piece), max_tris)
+	return {"mesh": mesh, "xf": Transform3D(b.scaled(Vector3.ONE * s), Vector3(-mid.x, lift, -mid.z) * s),
+		"box": AABB(Vector3(-box.size.x * 0.5, 0.0, -box.size.z * 0.5) * s, box.size * s),
+		"material": _kit_material(look, mesh.get_aabb(), false, kit_of(piece), "land")}
+
+
+## A long thing set down on uneven ground: turned to the slope under its four corners and put on
+## their mean height. ground: Callable(direction) -> the surface point there.
+static func on_slope(xf: Transform3D, box: AABB, ground: Callable) -> Transform3D:
+	var foot := Vector3(box.get_center().x, box.position.y, box.get_center().z)
+	var at: Array[Vector3] = []
+	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		at.append(ground.call((xf * (foot + Vector3(c.x * box.size.x, 0.0, c.y * box.size.z) * 0.4)).normalized()))
+	var up: Vector3 = xf.basis.y.normalized()
+	var normal: Vector3 = (at[2] - at[0]).cross(at[3] - at[1]).normalized()
+	if normal.dot(up) < 0.0:
+		normal = -normal
+	var b: Basis = Basis(Quaternion(up, normal)) * xf.basis
+	return Transform3D(b, (at[0] + at[1] + at[2] + at[3]) * 0.25 - b * foot)
+
+
+## The box of a mesh turned by b. A slanted pose is measured on its points: the box of a turned box
+## is too big, and the piece would float.
+static func _turned_box(mesh: Mesh, b: Basis, slanted: bool) -> AABB:
+	if not slanted:
+		return Transform3D(b, Vector3.ZERO) * mesh.get_aabb()
+	var points: PackedVector3Array = MeshData.arrays(mesh, 0)[Mesh.ARRAY_VERTEX]
+	var out := AABB(b * points[0], Vector3.ZERO)
+	for v: Vector3 in points:
+		out = out.expand(b * v)
+	return out
+
+
+## How deep a piece of this look, `height` metres tall as drawn, may sit in a street's surface.
+static func street_overlap(look: String, height: float) -> float:
+	var piece: String = str(spec(look).get("mesh", ""))
+	if is_litter(piece) and THIN.any(func(kind: String) -> bool: return piece.begins_with(kind)):
+		return THIN_OVERLAP_M
+	return clampf(height * 0.1, 0.002, 0.018)
+
+
+## The outermost points of a drawn piece (at most 64), to find its lowest point in any pose without
+## reading the whole mesh again.
+static func feet(model: String, look: String) -> PackedVector3Array:
+	var key: String = model + "|" + look
+	if _feet.has(key):
+		return _feet[key]
+	var mesh: Mesh = look_mesh(look, 0) if look != "" else AssetLib.model_mesh_lite(model, 320)
+	var points := PackedVector3Array()
+	for s: int in mesh.get_surface_count() if mesh else 0:
+		points.append_array(MeshData.arrays(mesh, s)[Mesh.ARRAY_VERTEX])
+	var out := PackedVector3Array()
+	for k: int in 64 if not points.is_empty() else 0:
+		var y: float = 1.0 - (k + 0.5) / 32.0
+		var side: Vector2 = Vector2.from_angle(k * 2.39996) * sqrt(1.0 - y * y)
+		var way := Vector3(side.x, y, side.y)
+		var best: Vector3 = points[0]
+		for v: Vector3 in points:
+			if v.dot(way) > best.dot(way):
+				best = v
+		if not out.has(best):
+			out.append(best)
+	_feet[key] = out
 	return out
 
 
@@ -257,7 +476,8 @@ static func lie_drop(look: String) -> float:
 	var drop: float = (hb.size.z - look_aabb(look, "").size.z) * 0.5
 	# A litter bottle is rounder than the flask it stands in for: seat its own side on the ground
 	# (a negative drop), or half of it would lie under the soil.
-	return drop if is_litter(str(spec(look).get("mesh", ""))) else maxf(0.0, drop)
+	var piece: String = str(spec(look).get("mesh", ""))
+	return drop if is_litter(piece) or is_large(piece) else maxf(0.0, drop)
 
 
 ## A loose sack slumps, a tightly packed one stands tall and narrow. Its
@@ -311,18 +531,22 @@ static func _apply_tone(m: ShaderMaterial, model: String, box: AABB) -> void:
 static func kit_of(piece: String) -> String:
 	if is_litter(piece):
 		return "litter"
+	if is_large(piece):
+		return piece
 	kit_mesh("", 0)
 	return _kit_of.get(piece, KITS[0])
 
 
 ## The tone entry of a kit in junk_looks.json: "kit" for the first, "kit_b" for junk_kit_b,
-## "litter" for the litter set.
+## "litter" for the litter set, "large" for large junk.
 static func _kit_tone(kit: String) -> String:
+	if is_large(kit):
+		return "large"
 	return "kit" if kit == KITS[0] else kit.trim_prefix("junk_")
 
 
-static func _kit_material(look: String, box: AABB, far: bool = false, kit: String = "junk_kit") -> ShaderMaterial:
-	var key: String = "kit:%s:%s:%s" % [look, far, kit]
+static func _kit_material(look: String, box: AABB, far: bool = false, kit: String = "junk_kit", use: String = "") -> ShaderMaterial:
+	var key: String = "kit:%s:%s:%s:%s" % [look, far, kit, use]
 	if _mats.has(key):
 		return _mats[key]
 	var m := ShaderMaterial.new()
@@ -332,8 +556,9 @@ static func _kit_material(look: String, box: AABB, far: bool = false, kit: Strin
 		m.set_shader_parameter("profile", QuayProps.PROFILES[item])
 	else:
 		m.shader = _shader(false)
-	var maps: String = (LITTER_DIR if kit == "litter" else KIT_DIR) + kit
-	m.set_shader_parameter("albedo_tex", load(maps + ("_color.png" if kit == "litter" else "_albedo.png")))
+	var own: bool = kit == "litter" or is_large(kit)  # the art partner's maps
+	var maps: String = (LARGE_DIR + kit + "/" if is_large(kit) else (LITTER_DIR if own else KIT_DIR)) + kit
+	m.set_shader_parameter("albedo_tex", load(maps + ("_color.png" if own else "_albedo.png")))
 	m.set_shader_parameter("orm_tex", load(maps + "_orm.png"))
 	m.set_shader_parameter("normal_tex", load(maps + "_normal.png"))
 	m.set_shader_parameter("ao_mix", 1.0)
@@ -452,7 +677,7 @@ static func kit_item(name: String, lod: int) -> Mesh:
 	var out: Mesh = src
 	if src != null:
 		out = ArrayMesh.new()
-		var arrays := src.surface_get_arrays(0)
+		var arrays := MeshData.arrays(src, 0)
 		if lod == 0 and QuayProps.PROFILES.has(name):
 			QuayProps.dress(name, arrays)
 		(out as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

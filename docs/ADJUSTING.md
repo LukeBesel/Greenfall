@@ -126,7 +126,7 @@ street lights (`lights:`) got gaps too; they only show up later in a run.
 
 | To change | Edit (`data/sound.json`) |
 |---|---|
-| A sound's fast repeats come softer (scooping is a patter, not a hammer) | `variety.soften`: `"scoop:clink": [window s, dB per repeat, max dB]` |
+| A sound's fast repeats come softer (scooping is a patter, not a hammer) | `variety.soften`: `"scoop:pop": [window s, dB per repeat, max dB]` (`scoop:clink` has a row too, but `sound_db` mutes it at -80) |
 | At most N of one sound at once | `variety.max_voices` (chime 2, sparkle 3, fanfare 1, ding 2; `_default` for every other sound, none now) |
 | The least random pitch spread of a sound | `variety.pitch_spread` (0.05 = +-5%) |
 | Roots the scoop's rising combo ladder starts on (one per combo) | `variety.ladder_roots` (semitones) |
@@ -248,7 +248,7 @@ current targets, shorter GUT checks and timing a fresh player run.
 | What | File and key | Now | Effect |
 |---|---|---|---|
 | When the rocket appears | `data/camp.json` `builds.shuttle.cost` and `data/planets.json` Garden Row `gift` | 2,000 cubes, 100 Parts | Waking Garden Row pays for the first rocket at its marked pad. Keep the gift large enough for the launch. |
-| What comes before the first flight | `data/objectives.json` steps through `shuttle` | Two Scoopies, 10 clean hexes, a Haul Bug, home base level 2 and Garden Row awake | Lumi walks to Garden Row and builds a rocket there. Home crews should be selling bales during the walk. |
+| What comes before the first flight | `data/objectives.json` steps through `shuttle` | Two Scoopies, 5 clean hexes, a Haul Bug, home base level 2 and Garden Row awake | Lumi walks to Garden Row and builds a rocket there. Home crews should be selling bales during the walk. |
 | When the Haul Bug's plans arrive | `data/research.json` `story_unlocks[haul_rig].when` | 7 min after the first robot, 4 clean hexes | It must come before the Shuttle step so cubes come in by themselves at base 1. |
 | Single far-hub prices | `data/hub.json` `far_hub.cost_override` (step number as the key, e.g. `"2": {"cubes": 8000}`) | hub 6 (`"4"`): 200K cubes, 60 Parts | Replaces one step of the curve without moving the others. |
 | The whole planet's speed | `data/hub.json` `far_hub.pace` | 3.2 | Every sale pays 1/pace before regional bonuses. Test buying a second upgrade and saving for a robot after a change. |
@@ -270,7 +270,7 @@ current targets, shorter GUT checks and timing a fresh player run.
 | First choice after baling | `data/upgrades.json` `first_cost` | Carry Stack I 8 cubes, Bale Pressure I 10 | A first-level price leaves later prices on the original curve. Each level rounds up, including bulk purchases. In `data/goals.json` keep `bale_1` ahead of `baler_1` so the first sales matter before their rewards arrive. |
 | Allowance for a final scoop | `data/patch.json` `cube.overfill_grace`, `cube.overfill_grace_max` | 9% of capacity up to 1.53 units | Protects one final bite at Chest Size I. Only a 90–100% fill earns the perfect bonus. Keep the first allowance at least as large as the last bite from `SphereField.bite`. |
 | The first robot's price | `data/robots.json` `scoopie.cost`, `.parts`, `cost_growth`, `parts_growth` | 150 cubes, 30 Parts | Each additional Scoopie costs 1.35× as many cubes and 1.2× as many Parts. Round both prices up after scaling. |
-| The Bot Bay and its robot kit | `data/workbench.json` `tiers[1].cost`, `.grants` | 180 cubes, 35 Parts after Signal Tower I and one clean hex | The first Bot Bay grants 150 cubes and 40 Parts once. Keep the kit large enough for the first Scoopie even if building the Bay empties the wallet. |
+| The Bot Bay and its robot kit | `data/workbench.json` `tiers[1].cost`, `.grants` | 180 cubes, 35 Parts after Signal Tower I and one clean hex | The first Bot Bay grants 150 cubes and 55 Parts once. Keep the kit large enough for the first Scoopie even if building the Bay empties the wallet. |
 | Early Parts prices | `data/camp.json` `builds.glim/generator/lamps.cost.parts`, `data/workbench.json` `tiers[1].cost.parts` | Juno 25, generator 15, lamps 25, Bot Bay 35 | Run `tests/test_opening_pace.gd` to compare the direct route with buying the generator before the first Scoopie. |
 | What a buried find pays | `data/parts.json` `rarities[].parts` | 5 / 12 / 30 / 75 / 200 (was 10 / 25 / 60 / 150 / 450) | The main early source of Parts (the detector's digs). Raise them and Parts stop mattering again. |
 | How fast robot bales are sold | `data/robots.json` `haulbug.stats.carry`, `.speed` | 6 bales a trip, 3.6 m/s | One Haul Bug should keep up with about three Scoopies: they clean 150-250 m out, so a trip is long. `--bale-watch` prints `base 1: N waiting` every 30 s. |

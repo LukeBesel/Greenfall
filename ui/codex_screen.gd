@@ -38,6 +38,7 @@ var _body: Control
 var _tab: String = "codex"
 var _last_entry := ""
 var _tab_buttons: Dictionary = {}
+var _close_btn: Button
 var _summary: Label
 var _tween: Tween
 # Curiosities tab detail pane.
@@ -53,6 +54,7 @@ var _d_mark: OrbitEmblem
 var _d_cat: Label
 var _d_name: Label
 var _d_desc: Label
+var _d_watch: Button
 
 
 func _ready() -> void:
@@ -100,7 +102,7 @@ func _ready() -> void:
 	story.text = tr("Watch the opening again")  # [v11film] the same words as the pause menu's entry
 	story.custom_minimum_size = Vector2(120, 44)  # [v6screens] was 170; wraps in long languages
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	story.focus_mode = Control.FOCUS_NONE
+	story.focus_mode = Control.FOCUS_ALL
 	story.pressed.connect(func() -> void:
 		close_screen()
 		var w: Node = get_tree().current_scene
@@ -113,7 +115,8 @@ func _ready() -> void:
 	header.add_child(story)
 	_story_btn = story
 	var close := Button.new()
-	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
+	_close_btn = close
+	Settings.bind_text(close, _close_text)  # [deck]
 	close.custom_minimum_size = Vector2(140, 44)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_screen)
@@ -173,6 +176,16 @@ func _fit_header() -> void:
 		var fits: bool = want <= _panel.size.x - 40.0 - 640.0  # the icon, CODEX, the count on one line, Close
 		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
 		_story_btn.custom_minimum_size.x = want if fits else 120.0
+
+
+## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
+		_close_btn.text = _close_text()
+
+
+func _close_text() -> String:
+	return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel")
 
 
 func open_screen(tab: String = "") -> void:
@@ -375,6 +388,10 @@ func _build_codex() -> Control:
 				first = b
 				chosen = e
 		_fit_tiles(flow, 150.0)
+	var seen := _build_visions(list, wanted)
+	if not seen.is_empty():
+		first = seen["button"] if first == null or bool(seen["wanted"]) else first
+		chosen = seen["entry"] if chosen.is_empty() or bool(seen["wanted"]) else chosen
 	# Detail pane.
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", _glass(14, 20))
@@ -399,11 +416,85 @@ func _build_codex() -> Control:
 	_d_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_d_desc.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_d_desc)
+	_d_watch = Button.new()
+	_d_watch.text = tr("Watch it again")
+	_d_watch.custom_minimum_size = Vector2(200, 44)
+	_d_watch.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_d_watch.visible = false
+	_d_watch.pressed.connect(func() -> void: _watch_vision(str(_d_watch.get_meta("vision", ""))))
+	dv.add_child(_d_watch)
 	if not chosen.is_empty():
 		_show_entry(chosen)
 		if pending != "":
 			GameState.flags["codex_lesson"] = ""
 	return first
+
+
+# --- Visions: what the old TVs showed (story/vision_tvs.gd) ------------------------------------
+# Their own list under the entries, numbered by age, not counted with them: five rare finds that
+# nothing asks for. A found one plays again from here.
+
+const VISION_COLOR := Color(0.66, 0.84, 0.95)
+# l10n:begin
+const VISION_HINT: String = "Somewhere in the junk, an old TV still flickers."
+# l10n:end
+
+
+## The button and entry to show first ({} on a save that has found none and lists none).
+func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
+	var pick: Dictionary = {}
+	var all: Array = VisionTvs.visions()
+	if all.is_empty():
+		return pick
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	list.add_child(head)
+	head.add_child(ResearchIcons.IconView.new("star", 26, VISION_COLOR))
+	head.add_child(UITheme.label(tr("Visions on old TVs").to_upper(), 15, VISION_COLOR))
+	head.add_child(UITheme.label("%d / %d" % [VisionTvs.found_ids().size(), VisionTvs.total()], 13, UITheme.MUTED))
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	list.add_child(flow)
+	for v: Dictionary in all:
+		var e: Dictionary = {"key": "vision:" + str(v["id"]), "cat": "visions", "id": str(v["id"]), "name": str(v["name"]), "desc": str(v["desc"]),
+			"age": int(v["age"]), "hint": VISION_HINT}
+		var got: bool = VisionTvs.is_found(str(v["id"]))
+		var b := _entry_button(e, VISION_COLOR)
+		b.pressed.connect(func() -> void:
+			if VisionTvs.is_found(str(e["id"])) and Settings.last_input_pad:
+				_watch_vision(str(e["id"])))
+		flow.add_child(b)
+		if pick.is_empty() or (e["key"] == wanted and got):
+			pick = {"button": b, "entry": e, "wanted": e["key"] == wanted and got}
+	_fit_tiles(flow, 150.0)
+	return pick
+
+
+static func _is_got(e: Dictionary) -> bool:
+	return VisionTvs.is_found(str(e["id"])) if e["cat"] == "visions" else Codex.is_unlocked(str(e["key"]))
+
+
+## Closes the Codex, plays the vision again, and comes back to the same page.
+func _watch_vision(id: String) -> void:
+	var w: Node = get_tree().current_scene
+	if w == null or w.get("codex") != self:
+		w = get_parent()
+	if not VisionTvs.is_found(id) or w == null or VisionPlayer.playing():
+		return
+	close_screen()
+	get_tree().create_timer(0.2).timeout.connect(func() -> void:
+		if is_open or not is_instance_valid(w):
+			return
+		var p: VisionPlayer = VisionPlayer.open(w, id)
+		if p:
+			p.finished.connect(_back_to_codex.bind(w), CONNECT_DEFERRED))
+
+
+func _back_to_codex(w: Node) -> void:
+	var so: Variant = w.get("orbit") if is_instance_valid(w) else null
+	if not is_open and is_instance_valid(so) and (so as Object).has_method("open_codex"):
+		(so as Object).call("open_codex")
 
 
 ## Pages nothing in the game unlocks (data/codex.json "hide") are left out, unless a save holds one.
@@ -420,10 +511,12 @@ static func _entry_counts() -> Vector2i:
 
 
 func _entry_button(e: Dictionary, col: Color) -> Button:
-	var got: bool = Codex.is_unlocked(str(e["key"]))
+	var got: bool = _is_got(e)
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(150, 40)
 	b.text = tr(str(e["name"])) if got else "? ? ?"
+	if e.has("age"):
+		b.text = "%d.  %s" % [int(e["age"]), b.text]  # visions are numbered by age, found in any order
 	b.clip_text = true
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", 14)
@@ -442,9 +535,10 @@ func _entry_button(e: Dictionary, col: Color) -> Button:
 
 func _show_entry(e: Dictionary) -> void:
 	_last_entry = str(e["key"])
-	var got: bool = Codex.is_unlocked(str(e["key"]))
-	var col: Color = CAT_COLORS.get(str(e["cat"]), UITheme.GOLD)
-	var icon: String = "book"
+	var got: bool = _is_got(e)
+	var vision: bool = e["cat"] == "visions"
+	var col: Color = VISION_COLOR if vision else CAT_COLORS.get(str(e["cat"]), UITheme.GOLD)
+	var icon: String = "star" if vision else "book"
 	for cat: Dictionary in Codex.categories():
 		if cat["id"] == e["cat"]:
 			icon = str(cat.get("icon", "book"))
@@ -461,6 +555,10 @@ func _show_entry(e: Dictionary) -> void:
 	for cat: Dictionary in Codex.categories():
 		if cat["id"] == e["cat"]:
 			cat_name = tr(str(cat["name"])).to_upper()
+	if vision:
+		cat_name = tr("Visions on old TVs").to_upper()
+	_d_watch.visible = vision and got
+	_d_watch.set_meta("vision", str(e["id"]) if vision else "")
 	_d_cat.text = cat_name
 	_d_cat.add_theme_color_override("font_color", col)
 	_d_name.text = tr(str(e["name"])) if got else tr("Not found yet")
@@ -474,7 +572,7 @@ func _show_entry(e: Dictionary) -> void:
 				extra = "\n\n" + WorldBanner.planet_notes(k)
 		_d_desc.text = tr(str(e["desc"])) + extra
 	else:
-		_d_desc.text = "Hint: " + tr(str(e["hint"]))
+		_d_desc.text = ("" if vision else "Hint: ") + tr(str(e["hint"]))
 	_d_desc.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
 
 

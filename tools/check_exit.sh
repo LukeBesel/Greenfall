@@ -144,11 +144,11 @@ job_bale_spots() {
 job_walk_opening_spots() {
 	# [v9a] Two spots where the opening walk stopped, played alone with real keys: pressed against the
 	# lake's edge by the bin in every key direction Lumi moves or the way is all lake (he froze there),
-	# and with a bale pressed over a buried part E picks the bale up, as the prompt says (it dug);
+	# and with a bale pressed E picks it up, as the prompt says;
 	# and from behind the Shack's back wall (a CI run paced there) the walker gets to the Bot Bay.
 	# [v14qa] the lean-to built: W into its side and back walls never takes Lumi through (before it is built no wall stops him);
 	# bales left 150-600 m from Lumi stay where they lie (they fell into the planet and dropped onto Lumi).
-	run walk_opening_spots -- --fresh --orbit --no-intro --detector-on --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,digbale --save-dir=check_exit_spots_$$
+	run walk_opening_spots -- --fresh --orbit --no-intro --walk-opening --walk-opening-spot="-7.4,-6.7;-7.0,-3.0;-10.5,7.7@pt:6.0:7.6;-7.4,-6.7@shackwall+farbale" --walk-opening-spot-goals=shore,bale --save-dir=check_exit_spots_$$
 }
 
 job_walk_travel() {

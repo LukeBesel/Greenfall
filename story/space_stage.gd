@@ -1008,7 +1008,7 @@ func set_alarm(a: float) -> void:
 # --- Effects ----------------------------------------------------------------------------
 # [v9intro] Every effect here is soft: it is born small and faint, and dies by fading, never by
 # being cut off, and none of them shows a hard disc or a stick (the old blast was a solid white
-# ball, the puffs flat circles, the meteors a ball on an orange rod).
+# ball, the puffs flat circles, the meteors a ball on a rod).
 
 static func glow_mat(col: Color, power: float = 2.2, strength: float = 1.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
@@ -1040,40 +1040,113 @@ static func trail_mat(hot: Color, cool: Color, strength: float = 1.0, head_at_to
 	return m
 
 
-## A meteor streaking from a to b over dur seconds.
-## [g9film] A thin bright streak: a small white-hot head and a long, thin tail that cools to a warm
-## orange and fades out (it was an orange ball on an orange stick: a dark rock in a big glow and a
-## tail as thick as the glow).
+## A meteor from a to b over dur seconds: a tumbling, cracked rock that burns on its leading side,
+## wrapped in fire that tears off it, with a long thin trail and a few broken pieces alongside.
+## (A tester saw the last version as "white balls with flat, straight streaks".)
 func meteor(a: Vector3, b: Vector3, dur: float, size_: float = 1.0) -> void:
 	var n := Node3D.new()
 	(_sets[_set] if _sets.has(_set) else _sets["space"]).add_child(n)  # [v11film] also past the vault's glass
-	var head := MeshInstance3D.new()
-	head.mesh = ProcMesh.sphere(1.0, 12, 8)
-	head.material_override = glow_mat(Color(1.0, 0.94, 0.84), 3.0, 2.2)
-	head.scale = Vector3.ONE * 0.26 * size_
-	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	n.add_child(head)
-	var tail := MeshInstance3D.new()
-	var tm := CylinderMesh.new()
-	tm.top_radius = 0.012 * size_
-	tm.bottom_radius = 0.15 * size_
-	tm.height = 40.0 * size_
-	tm.radial_segments = 8
-	tm.rings = 8
-	tm.cap_top = false
-	tm.cap_bottom = false
-	tail.mesh = tm
-	var trm: ShaderMaterial = trail_mat(Color(1.0, 0.93, 0.8), Color(1.0, 0.5, 0.22), 1.7, false, 2.0)
-	trm.set_shader_parameter("streaks", 2.0)
-	tail.material_override = trm
-	tail.rotation.x = PI * 0.5  # the thin end trails behind (+Z), the wide end sits on the head
-	tail.position = Vector3(0, 0, 20.0 * size_)
-	tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	n.add_child(tail)
 	n.look_at_from_position(a, b, Vector3.UP if absf((b - a).normalized().y) < 0.95 else Vector3.RIGHT)
 	var tw := n.create_tween()
 	tw.tween_property(n, "global_position", b, dur)
 	tw.tween_callback(n.queue_free)
+	_burning_rock(n, Vector3.ZERO, size_, dur, true)
+	for k: int in 2:  # pieces that broke off, a little behind
+		var side := Vector2.from_angle(randf() * TAU) * randf_range(0.9, 1.7) * size_
+		_burning_rock(n, Vector3(side.x, side.y, randf_range(1.5, 5.0) * size_), size_ * randf_range(0.16, 0.3), dur, false)
+
+
+## One rock at `at` under `n` (which flies along -Z).
+func _burning_rock(n: Node3D, at: Vector3, r: float, dur: float, main: bool) -> void:
+	var rock := MeshInstance3D.new()
+	rock.mesh = _meteor_rock()
+	rock.material_override = _meteor_mat
+	rock.scale = Vector3(0.44, 0.38, 0.5) * r
+	rock.position = at
+	rock.rotation.z = randf() * TAU
+	rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(rock)
+	# It turns about its own path, so the burning side stays in front.
+	n.create_tween().tween_property(rock, "rotation:z", rock.rotation.z + randf_range(2.5, 5.0) * dur, dur)
+	if main:
+		var glow := MeshInstance3D.new()
+		glow.mesh = ProcMesh.sphere(1.0, 16, 10)
+		glow.material_override = glow_mat(Color(1.0, 0.6, 0.28), 2.6, 0.75)
+		glow.scale = Vector3(0.95, 0.95, 1.15) * r
+		glow.position = at + Vector3(0, 0, -0.12 * r)
+		glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(glow)
+	# Fire close behind the rock, wide and ragged, then the trail it leaves.
+	_meteor_tail(n, at, 0.5 * r, 0.1 * r, (7.0 if main else 10.0) * r, Color(1.0, 0.82, 0.55), Color(1.0, 0.34, 0.08), 2.0, 9.0, 4.0)
+	if main:
+		_meteor_tail(n, at, 0.2 * r, 0.02 * r, 30.0 * r, Color(1.0, 0.62, 0.34), Color(0.75, 0.2, 0.08), 0.85, 5.0, 1.6)
+
+
+func _meteor_tail(n: Node3D, at: Vector3, wide: float, thin: float, length: float, hot: Color, cool: Color, strength: float, streaks: float, speed: float) -> void:
+	var tail := MeshInstance3D.new()
+	var tm := CylinderMesh.new()
+	tm.top_radius = thin
+	tm.bottom_radius = wide
+	tm.height = length
+	tm.radial_segments = 12
+	tm.rings = 6
+	tm.cap_top = false
+	tm.cap_bottom = false
+	tail.mesh = tm
+	var m: ShaderMaterial = trail_mat(hot, cool, strength, false, speed)
+	m.set_shader_parameter("streaks", streaks)
+	tail.material_override = m
+	tail.rotation.x = PI * 0.5  # the thin end trails behind (+Z), the wide end sits on the rock
+	tail.position = at + Vector3(0, 0, length * 0.5 - wide * 0.5)
+	tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(tail)
+
+
+static var _rock_mesh: ArrayMesh
+static var _meteor_mat: StandardMaterial3D
+
+
+## A lumpy unit rock. Its colours are the heat: white-yellow in front (-Z), glowing cracks along the
+## sides, dark stone behind. Unshaded, so it needs no light of its own out in space.
+static func _meteor_rock() -> Mesh:
+	if _rock_mesh:
+		return _rock_mesh
+	var lumps := FastNoiseLite.new()
+	lumps.seed = 7
+	lumps.frequency = 0.9
+	lumps.fractal_octaves = 3
+	var cracks := FastNoiseLite.new()
+	cracks.seed = 11
+	cracks.noise_type = FastNoiseLite.TYPE_CELLULAR
+	cracks.cellular_return_type = FastNoiseLite.RETURN_DISTANCE2_SUB
+	cracks.frequency = 1.4
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	ball.radial_segments = 36
+	ball.rings = 20
+	var arr: Array = ball.get_mesh_arrays()
+	var pts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var cols := PackedColorArray()
+	for i: int in pts.size():
+		var p: Vector3 = pts[i]
+		var front: float = smoothstep(-0.15, 0.95, -p.z)
+		var crack: float = 1.0 - smoothstep(0.02, 0.2, absf(cracks.get_noise_3dv(p) + 1.0))
+		var heat: float = clampf(front + crack * 0.55 * smoothstep(-0.9, 0.3, -p.z), 0.0, 1.0)
+		var stone: Color = Color(0.05, 0.043, 0.04) * (0.7 + 0.6 * maxf(p.y, 0.0))
+		var c: Color = stone.lerp(Color(0.62, 0.12, 0.02), smoothstep(0.05, 0.4, heat))
+		cols.append(c.lerp(Color(1.0, 0.72, 0.4), smoothstep(0.4, 1.0, heat)))
+		pts[i] = p * (1.0 + 0.55 * lumps.get_noise_3dv(p))
+	arr[Mesh.ARRAY_VERTEX] = pts
+	arr[Mesh.ARRAY_COLOR] = cols
+	_rock_mesh = ArrayMesh.new()
+	_rock_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	_meteor_mat = StandardMaterial3D.new()
+	_meteor_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_meteor_mat.vertex_color_use_as_albedo = true
+	_meteor_mat.albedo_color = Color(2.4, 2.4, 2.4)  # over white, so the front blooms
+	_meteor_mat.disable_fog = true
+	return _rock_mesh
 
 
 ## A hit: a short, hard flash and a light pulse, with sparks (and, with `chunks`, a few dark bits of
@@ -1107,18 +1180,56 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	tw.tween_property(light, "light_energy", 0.0, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.chain().tween_interval(0.3)
 	tw.chain().tween_callback(n.queue_free)
-	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k)
+	# Small hits throw short, thin sparks. From full size up they stay one metre streaks.
+	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k, Vector3.ZERO, minf(scale_k, 1.0))
 	if chunks:
 		debris(pos, 5, 5.0 * scale_k, 0.5 * scale_k)
 	shake = maxf(shake, 0.4 * scale_k)
 
 
+## Something gentle happens here (the seedlings are home): a soft glow that swells and fades over
+## `dur` seconds with its light on what stands around it, and a few small leaves lifting out of it.
+func soft_glow(pos: Vector3, radius: float, col: Color, leaves: int = 0, dur: float = 2.6) -> void:
+	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
+	var n := Node3D.new()
+	n.name = "SoftGlow"
+	holder.add_child(n)
+	n.global_position = pos
+	var ball := MeshInstance3D.new()
+	ball.mesh = ProcMesh.sphere(1.0, 24, 14)
+	var m: ShaderMaterial = glow_mat(col, 2.6, 0.0)
+	ball.material_override = m
+	ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ball.scale = Vector3.ONE * radius * 0.7
+	n.add_child(ball)
+	var light := OmniLight3D.new()
+	light.light_color = col
+	light.light_energy = 0.0
+	light.omni_range = radius * 5.0
+	light.light_specular = 0.0  # no green dot in Lumi's visor
+	light.shadow_enabled = false
+	n.add_child(light)
+	var rise := dur * 0.3
+	var tw := n.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(ball, "scale", Vector3.ONE * radius, dur).set_ease(Tween.EASE_OUT)
+	tw.tween_property(m, "shader_parameter/strength", 0.4, rise).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(light, "light_energy", 1.1, rise).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(m, "shader_parameter/strength", 0.0, dur - rise).set_ease(Tween.EASE_IN_OUT).set_delay(rise)
+	tw.tween_property(light, "light_energy", 0.0, dur - rise).set_ease(Tween.EASE_IN_OUT).set_delay(rise)
+	tw.chain().tween_callback(n.queue_free)
+	for i: int in leaves:
+		var a := TAU * (i + randf() * 0.6) / leaves
+		var out := Vector3(cos(a), 0.0, sin(a))
+		leaf(pos + out * radius * randf_range(0.15, 0.4), out * randf_range(0.02, 0.07) + Vector3.UP * randf_range(0.16, 0.34), 0.28, 0.25)
+
+
 ## [g9film] Sparks: short white-hot streaks flying straight out and dying in under a second.
+## `size_` scales their length and thickness (1 = about a metre long, for a hit on the ark).
 var _spark_mat: StandardMaterial3D
 var _spark_mesh: BoxMesh
 
 
-func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void:
+func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO, size_: float = 1.0) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _spark_mat == null:
 		_spark_mat = Mats.lamp(Color(1.0, 0.72, 0.4), 5.0)
@@ -1133,7 +1244,7 @@ func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void
 		holder.add_child(d)
 		var v: Vector3 = (Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized() + dir).normalized() * speed * randf_range(0.4, 1.1)
 		var up: Vector3 = Vector3.UP if absf(v.normalized().y) < 0.95 else Vector3.RIGHT
-		d.global_transform = Transform3D(Basis.looking_at(v, up).scaled(Vector3(1, 1, randf_range(0.6, 1.6))), pos)
+		d.global_transform = Transform3D(Basis.looking_at(v, up).scaled_local(Vector3(1, 1, randf_range(0.6, 1.6)) * size_), pos)
 		var life: float = randf_range(0.45, 1.0)
 		_fx.append({"node": d, "vel": v, "spin": Vector3.ZERO, "life": life, "life0": life})
 
@@ -1234,8 +1345,9 @@ func glass_burst(pos: Vector3, dir: Vector3, count: int, speed: float, size_: fl
 		_fx.append({"node": d, "vel": v, "spin": Vector3(randf_range(-5, 5), randf_range(-5, 5), randf_range(-5, 5)), "life": life, "life0": life})
 
 
-## [v11film] A torn leaf tumbling away (the garden pouring out of the broken dome).
-func leaf(pos: Vector3, vel: Vector3) -> void:
+## [v11film] A torn leaf tumbling away (the garden pouring out of the broken dome). A leaf lifting
+## in still air is smaller (`size_`) and turns slowly (`tumble`).
+func leaf(pos: Vector3, vel: Vector3, size_: float = 1.0, tumble: float = 1.0) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _leaf_mat == null:
 		_leaf_mat = Mats.lamp(Color(0.35, 0.8, 0.4), 0.08)  # [g8film] was 1.3: the leaves glowed like lamps
@@ -1245,13 +1357,13 @@ func leaf(pos: Vector3, vel: Vector3) -> void:
 	if _leaf_mesh == null:
 		_leaf_mesh = torn_leaf_mesh(1.0)
 	d.mesh = _leaf_mesh
-	d.scale = Vector3.ONE * randf_range(0.14, 0.26)
+	d.scale = Vector3.ONE * randf_range(0.14, 0.26) * size_
 	d.material_override = _leaf_mat
 	d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holder.add_child(d)
 	d.global_position = pos
 	var life: float = randf_range(2.2, 3.6)
-	_fx.append({"node": d, "vel": vel, "spin": Vector3(randf_range(-7, 7), randf_range(-7, 7), randf_range(-7, 7)), "life": life, "life0": life})
+	_fx.append({"node": d, "vel": vel, "spin": Vector3(randf_range(-7, 7), randf_range(-7, 7), randf_range(-7, 7)) * tumble, "life": life, "life0": life})
 
 
 ## Soft puffs (venting air, smoke, heat) drifting along vel. They swell from small, and fade.
@@ -1392,5 +1504,9 @@ func _process(delta: float) -> void:
 			col.a *= clampf(age / 0.18, 0.0, 1.0) * clampf(life / (float(f["life0"]) * 0.7), 0.0, 1.0)
 			fm.set_shader_parameter("tint", col)
 		elif life < 0.4:
-			n.scale = Vector3.ONE * (life / 0.4)
+			# Shrink from its own size: this set every scale to 1 first, so a small spark, leaf or
+			# shard jumped to a metre long just before it went.
+			if not f.has("scale0"):
+				f["scale0"] = n.scale
+			n.scale = (f["scale0"] as Vector3) * (life / 0.4)
 		i -= 1

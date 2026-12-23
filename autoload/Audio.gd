@@ -85,11 +85,46 @@ var _pile_run: int = 0
 var _scoop_step: int = 0  # the combo step of the scoop's last ladder call
 
 
+## What make_early() built, until _ready() takes it.
+static var _early: Dictionary = {}
+
+
+## The synthesised sounds (over a second of maths, ten on a slow laptop), made on a worker by
+## autoload/FirstPicture.gd while the window shows its first picture. No autoload exists then:
+## nothing here may ask one. Without this call _ready() makes the same sounds itself.
+static func make_early() -> void:
+	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
+	var rng: RandomNumberGenerator = a.get("_rng")
+	rng.seed = 1234
+	a.call("_generate_all")
+	# The recorded effects too: held here, _load_recorded() finds them in memory.
+	var files: Array = []
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
+	for takes: Array in (data["sounds"] as Dictionary).values():
+		for file: String in takes:
+			if ResourceLoader.exists("res://audio/sfx/" + file):
+				files.append(load("res://audio/sfx/" + file))
+	_early = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set(), "files": files}
+	a.free()
+
+
+static func _music_set() -> Dictionary:
+	var out: Dictionary = MusicSynth.build_all()
+	out.merge(PlanetSynth.build("groove", out))  # [sound] Verdance's upbeat tracks
+	return out
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_rng.seed = 1234
 	_setup_buses()
-	_generate_all()
+	if _early.is_empty():
+		_rng.seed = 1234
+		_generate_all()
+	else:
+		_sounds = _early["sounds"]
+		_loops = _early["loops"]
+		_rng.state = _early["rng"]
+	_load_recorded()
 	for i: int in 24:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
@@ -102,8 +137,10 @@ func _ready() -> void:
 		add_child(p)
 		_pile_players.append(p)
 	EventBus.junk_scooped.connect(_on_junk_scooped)
-	var music_samples: Dictionary = MusicSynth.build_all()
-	music_samples.merge(PlanetSynth.build("groove", music_samples))  # [sound] Verdance's upbeat tracks
+	var music_samples: Dictionary = _early.get("music", {})
+	if music_samples.is_empty():
+		music_samples = _music_set()
+	_early = {}
 	_music_samples = music_samples
 	_music_voices = MusicVoices.new()
 	_music_voices.name = "MusicVoices"
@@ -295,13 +332,43 @@ func film_cue(sound: String, pitch: float, volume_db: float) -> void:
 	play(sound, pitch, volume_db, 0.04, "film")
 
 
+## One-shot players sounding for a film -> the Tween fading them out (null while they just play).
+var _film_players: Dictionary = {}
+const FILM_CUT_S: float = 0.25
+
+
+## The film was skipped: its sounds end with it. A short fade, as a cut tail clicks. The tween is
+## this autoload's own, so it runs on while the game is paused behind the numbers or a menu.
+func stop_film_cues() -> void:
+	for p: AudioStreamPlayer in _film_players.keys():
+		if not p.playing:
+			_film_players.erase(p)
+		elif _film_players[p] == null:
+			var tw := create_tween().set_ignore_time_scale()
+			tw.tween_property(p, "volume_db", -60.0, FILM_CUT_S)
+			tw.tween_callback(func() -> void:
+				p.stop()
+				_film_players.erase(p))
+			_film_players[p] = tw
+
+
+## The player takes a new sound: it is not the old film's any more.
+func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
+	var tw: Tween = _film_players.get(p)
+	if tw:
+		tw.kill()
+	_film_players.erase(p)
+	if film:
+		_film_players[p] = null
+
+
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
-	var list: Array = _sounds.get(sound, [])
+	var key: String = sound if tag == "" else tag + ":" + sound
+	var list: Array = _sounds.get(key, _sounds.get(sound, []))
 	if list.is_empty():
 		return
-	var key: String = sound if tag == "" else tag + ":" + sound
 	if tag != "film" and film_quiet_now() and film_holds(sound):
 		if sound_log:
 			sound_log.call("dropped", key)
@@ -351,6 +418,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	jitter = maxf(jitter, SoundCfg.pitch_spread(sound, tag))
 	var p: AudioStreamPlayer = _players[_free_player()]
 	_next_player = (_next_player + 1) % _players.size()
+	_claim_player(p, tag == "film" or film_plays)
 	p.stream_paused = false
 	p.stream = list[pick_take(sound, list.size())]
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
@@ -615,6 +683,32 @@ func streams_of(sound: String) -> Array:
 
 func override(sound: String, streams: Array) -> void:
 	_sounds[sound] = streams
+
+
+## Puts the recorded effects (data/sound_files.json, audio/sfx/) in place of the synthesized ones
+## of the same name. A tag in keep_for keeps the synthesized sound, stored as "tag:sound".
+func _load_recorded() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
+	var keep: Dictionary = data.get("keep_for", {})
+	for tag: String in keep:
+		for sound: String in keep[tag]:
+			_sounds["%s:%s" % [tag, sound]] = _sounds[sound]
+	var files: Dictionary = data["sounds"]
+	for sound: String in files:
+		var takes: Array = []
+		for file: String in files[sound]:
+			var stream: AudioStream = load("res://audio/sfx/" + file)
+			if stream == null:
+				push_error("[audio] %s is missing: %s keeps its synthesized sound" % [file, sound])
+			else:
+				takes.append(stream)
+		if not takes.is_empty():
+			_sounds[sound] = takes
+	for sound: String in data.get("loops", []):
+		for wav: AudioStreamWAV in _sounds[sound]:
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
 
 
 func has_sound(sound: String) -> bool:

@@ -280,5 +280,5 @@ const MK2: float = 8000.0
 const PACE: float = 3.2
 const MK3: float = 100000.0
 const DRIVE: float = 1200000.0  # [planets] about 10-12 min of income at 25% (pacing runs, 8 Dec)
-const BASE3: float = 7500.0
+const BASE3: float = 6000.0
 const BASE5: float = 150000.0

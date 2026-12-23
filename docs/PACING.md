@@ -1,5 +1,31 @@
 # Pacing sheet · 13 December 2026
 
+## Two full runs to the ending, 22 December 2026 (build 5bf57d3b)
+
+One headless run each, real keys and clicks, seed 4471, game minutes. The opening ran at 6x and
+the rest at 8x. The script never gets lost, so read these as the fast end. Commands are in
+[QA_LOG.md](QA_LOG.md).
+
+| Milestone | Follows goals | Ignores the Haul Bug |
+|---|---:|---:|
+| First robot | 8.7 | 9.2 |
+| Haul Bug | 14.8 | about 38 to 40 |
+| West bank clean (50 blocks) | 43.5 | 51.3 |
+| Base 2 awake | 61.2 | 68.6 |
+| Base 3 awake | 72.6 | 80.6 |
+| Base 4 awake | 82.7 | 88.0 |
+| Base 5 awake | 95.9 | 101.6 |
+| Base 6 awake | 104.2 | 110.2 |
+| 10% clean | 113.0 | 118.9 |
+| Free play after the ending | 127.9 | 133.8 |
+
+Hiring the Haul Bug 25 minutes late costs about 6 minutes by the end. Skipping it is a mild
+mistake, not a trap.
+
+Longest goals on the card for the goal follower: Clean the west bank 25.3, Clean to 10% 8.5,
+Clean to 13% 8.2, Fly to the next base 7.9, Clean the east bank 5.7, Walk to Garden Row 5.3.
+Nothing was bought or opened from 42.6 to 56.6.
+
 ## Keyboard and trackpad controls through six bases
 
 An earned keyboard route used X for the beam, C for timed presses,
@@ -1036,6 +1062,26 @@ The older routes only buy a fixed list, so they show waits a player would fill w
 Prices changed: base level 2 Parts 80 → 40, level 3 9,000 cubes and 350 Parts → 7,500 and 70, level 4 60,000 and 140 → 40,000 and 80, level 5 Parts 60 → 90, Research Desk 2,500 and 60 → 1,000 and 25, Lift Strength II 500 → 350. Base level Parts now climb 40, 70, 80, 90. Keep levels 4 and 5 at two digits: 200 and 280 made the Spanish goal card hide its price row. With 40 Parts left over, the Wend Bridge (25 Parts) can be repaired while saving cubes for the Workshop.
 
 Still long: a player who never browses waits 14.5 minutes between Mk II cleaners and the 13% goal, with only the cleanup and the drive left. That one wait grew from 11.2, because the bases before it now come sooner. The tables further down were made before these prices.
+
+## Whole planet with the scripted player · 22 December 2026
+
+`tools/full_run.gd` plays the real game at 8× from a fresh save to free play. Game minutes, one run each way, no person playing:
+
+| Moment | Before | After |
+|---|---:|---:|
+| First robot | 7.7 | 7.7 |
+| Second robot | 15.8 | 13.3 |
+| Haul Bug | 28.2 | 17.3 |
+| Base level 2 | 30.8 | 19.5 |
+| West bank done | 67.0 | 41.3 |
+| Bases 2, 3, 4, 5, 6 awake | 81, 91, 98, 104, 111 | 60, 70, 77, 83, 93 |
+| 5% / 10% / 15% clean | 107 / 126 / 139 | 89 / 108 / 121 |
+| Free play after the ending | 141 | 123 |
+| Cubes held at free play | 3.9M | 1.8M |
+
+What changed: 15 more Parts from the Bot Bay and 35 from three early goals, the Haul Bug guided after 5 clean hexes, 50 blocks on the west bank in steps of 5, and dearer crew upgrades (see BALANCE.md). The after column has two legs before 10% and one from that save. Luck matters: with few Parts finds the Haul Bug came at 20.5 in a trial with a goal of 6 hexes.
+
+Still long: 41 to 54 has no purchase. It holds the bridge repair, the east bank and the walk to Garden Row. The pace model now uses the live block count. It used 1% of the bank (16 blocks) before, so the older tables in this file have the bridge too early.
 
 ## Estimated active minutes to leave Verdance
 

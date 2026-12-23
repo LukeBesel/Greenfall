@@ -44,7 +44,7 @@ func rebuild() -> void:
 		if mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
 			continue
 		var xf: Transform3D = _relative(mi)
-		for s: int in mi.mesh.get_surface_count():
+		for s: int in MeshData.count(mi.mesh):
 			var mat: Material = mi.get_active_material(s)
 			var key: Array = [mat.get_instance_id() if mat else 0, PropBatch._format(mi.mesh, s)]
 			var g: Dictionary = groups.get(key, {})
@@ -52,7 +52,7 @@ func rebuild() -> void:
 				g = {"st": SurfaceTool.new(), "mat": mat}
 				groups[key] = g
 				order.append(key)
-			(g["st"] as SurfaceTool).append_from(_coarse(mi.mesh, s), 0, xf)
+			(g["st"] as SurfaceTool).append_from(MeshData.source(_coarse(mi.mesh, s)), 0, xf)
 			n_in += 1
 		mi.visibility_range_end = SWITCH_M
 		mi.visibility_range_end_margin = MARGIN_M
@@ -95,7 +95,7 @@ static func _coarse(mesh: Mesh, s: int) -> Mesh:
 	var key: String = "%d:%d" % [mesh.get_rid().get_id(), s]
 	if _coarse_cache.has(key):
 		return _coarse_cache[key]
-	var arrays: Array = mesh.surface_get_arrays(s)
+	var arrays: Array = MeshData.arrays(mesh, s)
 	var lods: Array = RenderingServer.mesh_get_surface(mesh.get_rid(), s).get("lods", [])
 	if not lods.is_empty() and arrays[Mesh.ARRAY_VERTEX] != null:
 		var data: PackedByteArray = (lods[lods.size() - 1] as Dictionary).get("index_data", PackedByteArray())
@@ -112,6 +112,7 @@ static func _coarse(mesh: Mesh, s: int) -> Mesh:
 	arrays[Mesh.ARRAY_WEIGHTS] = null
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	MeshData.note(out, [arrays])
 	for k: Variant in _coarse_src.keys():
 		if (_coarse_src[k] as WeakRef).get_ref() == null:
 			_coarse_src.erase(k)
@@ -147,7 +148,7 @@ func _look() -> int:
 		if mi == proxy or mi.mesh == null or not mi.is_visible_in_tree() or mi.skin != null:
 			continue
 		h = hash([h, mi.get_instance_id(), mi.mesh.get_rid().get_id()])
-		for s: int in mi.mesh.get_surface_count():
+		for s: int in MeshData.count(mi.mesh):
 			var mat: Material = mi.get_active_material(s)
 			h = hash([h, mat.get_instance_id() if mat else 0])
 	return h

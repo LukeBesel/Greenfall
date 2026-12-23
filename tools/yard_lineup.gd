@@ -260,8 +260,7 @@ func _build_stations() -> void:
 ## Signal tower tiers 1-4, an air scrubber.
 func _build_towers() -> void:
 	for t: int in range(1, 5):
-		var d: Dictionary = YardArt.signal_tower(t)
-		var m: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12)
+		var m: Node3D = YardModels.signal_tower(t)[0]
 		m.position = Vector3(84.0 + (t - 1) * 2.6, 0, 0)
 		add_child(m)
 		YardArt.set_powered(m, true)
@@ -334,17 +333,12 @@ func _process(_delta: float) -> void:
 
 
 ## [art-bases] The Bot Bay and the Locker on their own (the game builds them in systems/camp/bot_bay.gd
-## and locker_cabinet.gd from the same YardArt calls), lit as built.
+## and locker_cabinet.gd from the same calls), lit as built.
 func _build_bases() -> void:
 	var bay := Node3D.new()
 	bay.position = Vector3(140, 0, -12)
 	add_child(bay)
-	var shell: MeshInstance3D = YardArt.bot_bay().mi(0.12, "BayShell")
-	bay.add_child(shell)
-	YardArt.set_powered(shell, true)
-	var pad: MeshInstance3D = YardArt.bot_bay_pad().mi(0.12, "BayPad")
-	bay.add_child(pad)
-	YardArt.set_powered(pad, DevHooks.has("bay-busy"))
+	YardArt.set_powered(YardModels.bot_bay(bay)[1], DevHooks.has("bay-busy"))
 	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
 	lk.position = Vector3(146, 0, -12)
 	add_child(lk)

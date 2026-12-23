@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/fridge_color.png-55eac8e9aec71c6036b322d7e267
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

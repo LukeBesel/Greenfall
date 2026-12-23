@@ -5,16 +5,22 @@ extends RefCounted
 ## first frame that needs one that is not ready. On a first launch (empty shader cache) that added up
 ## to a loading screen frozen for most of a minute. Here a few materials at a time are put on meshes
 ## out of sight in a tiny hidden view, which starts their compiles without waiting on them, and
-## frames keep drawing until the workers are done. data/shader_preheat.json lists the shader files
-## and the material settings (Godot writes one shader per combination) that the opening uses.
+## frames keep drawing until the workers are done. data/shader_preheat.json lists the shader files,
+## the shaders made in code and the material settings (Godot writes one shader per combination).
 ## `--record-shaders` adds what the loaded scene uses to that list; run it after new materials land.
 
 const LIST: String = "res://data/shader_preheat.json"
 const CACHE: String = "user://shader_cache/SceneForwardClusteredShaderRD"
-const BATCH: int = 6
-const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled", &"sdfgi_enabled"]
+## The same folder out of a first launch of this build, packed with it (tools/pack_shader_cache.sh):
+## it saves the first half of the work. Without it, or on a graphics chip it does not fit, Godot
+## compiles as usual.
+const PACKED: String = "res://shader_cache/SceneForwardClusteredShaderRD"
+const BATCH: int = 4
+const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled"]
 const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
-const BATCH_MAX_MS: int = 8000  # a worker held this long gives up waiting for the others
+const MAX_MS: int = 45000  # then the game goes on loading, and what is missing stops it where it is used
+const SETTLE_MS: int = 20000
+const LATER_S: float = 8.0
 const COLD_SHARE: float = 0.6  # of the build's progress bar on a first launch
 ## Settings that never change the shader Godot writes for a material.
 const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scene", "stencil_reference",
@@ -26,35 +32,120 @@ static var first_time: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
+static var _begun: bool = false
+static var _ready: bool = false  # all the opening needs
+static var _share: float = 0.0  # of that, done
+static var _title: bool = false  # this start began on the title
+static var _title_ready: bool = false
+static var _go: bool = false  # the opening is next
 
 
-static func run(host: Node) -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active():
+## Before the title screen builds, on a first launch: what the title itself draws. The loading
+## picture keeps moving meanwhile; the title's first frame would stand still for it (15-20 s).
+static func title() -> void:
+	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
 		return
-	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIST))
-	var todo: Array = (list.get("shaders", []) as Array) + (list.get("materials", []) as Array)
-	first_time = _cached() < todo.size()
+	_title = true
+	_work()
+	await _wait(func() -> bool: return _title_ready)
+
+
+## Behind the loading screen, before the build: waits until everything the opening needs is ready,
+## MAX_MS at most. Not beside the build: its own worker tasks then wait in the same queue, and the
+## main thread with them (frames of 3-4 s).
+static func run() -> void:
+	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _ready:
+		return
+	_go = true
+	if not _begun:
+		_work()
+	await _wait(func() -> bool: return _ready)
+
+
+static func _wait(done: Callable) -> void:
+	var t0: int = Time.get_ticks_msec()
 	if first_time:
 		BuildBudget.current.reserve(COLD_SHARE)
+	while not done.call() and BuildBudget.active() and Time.get_ticks_msec() - t0 < MAX_MS:
+		await BuildBudget.pause("shaders")
+		if BuildBudget.active():  # quit or gave up meanwhile
+			BuildBudget.current.reserved(_share)
+	if DevHooks.has("load-report"):
+		print("[preheat] waited %d ms, all ready: %s, first time: %s" % [Time.get_ticks_msec() - t0, done.call(), first_time])
+
+
+## The title's, then the opening's, then what only appears later in the game.
+static func _work() -> void:
+	_begun = true
+	first_time = _is_first()
+	if first_time:
+		await _unpack()
+	var vp: SubViewport = await _hidden_view(_tree().root)
+	var known: Dictionary = {}  # done with the title
+	if _title:
+		await _compile(vp, _listed("title_"))
+		for item: Variant in _listed("title_"):
+			known[JSON.stringify(item, "", true)] = true
+		_share = 0.0
+	_title_ready = true
+	# Not while the title shows: one shader at a time still cost it frames of 110-170 ms, and more at
+	# once a frame of 19 s (Metal compiles in the order asked, so the title's own next one waits).
+	if not _go:
+		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	while not _go:
+		await _tree().process_frame
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var first: Array = _listed("").filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
+	await _compile(vp, first)
+	_ready = true
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
+	await _tree().create_timer(LATER_S, true, false, true).timeout
+	for item: Variant in _listed("later_"):
+		while BuildBudget.active():  # a load comes first
+			await _tree().process_frame
+		await _compile(vp, [item])
+	vp.queue_free()
+	first_time = false
+
+
+## First the shaders (the main thread waits on one as soon as something is made with it), then their
+## pipelines, BATCH at a time.
+static func _compile(vp: SubViewport, items: Array) -> void:
 	var t0: int = Time.get_ticks_msec()
-	var vp: SubViewport = await _hidden_view(host)
-	for i: int in range(0, todo.size(), BATCH):
-		var batch: Array[Resource] = []
-		for item: Variant in todo.slice(i, i + BATCH):
+	var made: Array[Resource] = []
+	for i: int in range(0, items.size(), BATCH):
+		for item: Variant in items.slice(i, i + BATCH):
 			var r: Resource = _start(item)
 			if r:
-				batch.append(r)
-		await _workers_free()  # the shaders
-		for r: Resource in batch:
+				made.append(r)
+		await _next_turn()
+		_share = minf(0.2, 0.2 * (i + BATCH) / items.size())
+	await _settled()
+	var t1: int = Time.get_ticks_msec()
+	for i: int in range(0, made.size(), BATCH):
+		for r: Resource in made.slice(i, i + BATCH):
 			_place(vp, _material_of(r), OUT_OF_SIGHT)
-		await BuildBudget.pause("shader pipelines")
-		await _workers_free()  # their pipelines
-		if BuildBudget.active():  # quit or gave up meanwhile
-			BuildBudget.current.reserved(float(i + BATCH) / todo.size())
-	vp.queue_free()
-	if DevHooks.has("load-report"):
-		print("[preheat] %d shaders in %d ms, first time: %s" % [todo.size(), Time.get_ticks_msec() - t0, first_time])
-	first_time = false
+		await _tree().process_frame
+		await _next_turn()
+		_share = minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size())
+	await _settled()
+	if DevHooks.has("load-report") and items.size() > 1:
+		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
+
+
+## The entries of data/shader_preheat.json for the title ("title_"), the opening ("") or for later
+## in the game ("later_").
+static func _listed(part: String) -> Array:
+	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIST))
+	return (list.get(part + "codes", []) as Array) + (list.get(part + "shaders", []) as Array) + (list.get(part + "materials", []) as Array)
+
+
+static func _is_first() -> bool:
+	return _cached() < _listed("").size() + _listed("later_").size()
+
+
+static func _tree() -> SceneTree:
+	return Engine.get_main_loop()
 
 
 ## A 64 px view with the preset's effects, each switched on in a frame of its own. Godot adds the GI
@@ -68,9 +159,8 @@ static func _hidden_view(host: Node) -> SubViewport:
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
+	env.set_meta("no_sdfgi", true)  # as on the planets (SkyDirector)
 	Settings.apply_render_quality(env, vp)
-	var taa: bool = vp.use_taa
-	vp.use_taa = false
 	var waiting: Array[StringName] = []
 	for p: StringName in EFFECTS:
 		if bool(env.get(p)):
@@ -86,14 +176,15 @@ static func _hidden_view(host: Node) -> SubViewport:
 	vp.add_child(cam)
 	host.add_child(vp)
 	cam.current = true
-	_place(vp, StandardMaterial3D.new(), Vector3(0.0, 0.0, -3.0))
-	await BuildBudget.pause("shader view")
+	_place(vp, StandardMaterial3D.new(), OUT_OF_SIGHT)  # drawn, it would stop the frame for its pipelines
+	await _tree().process_frame
 	for p: StringName in waiting:
 		env.set(p, true)
-		await BuildBudget.pause("shader view")
-	vp.use_taa = taa
-	await BuildBudget.pause("shader view")
-	await BuildBudget.pause("shader view")
+		await _tree().process_frame
+	if QualityUpscale.wanted(Settings.quality, QualityUpscale.supported()):
+		QualityUpscale.put(vp)
+		await _tree().process_frame
+	await _tree().process_frame
 	return vp
 
 
@@ -115,6 +206,11 @@ static func _start(item: Variant) -> Resource:
 		sh.get_rid()
 		return sh
 	var kind: Dictionary = item
+	if kind.has("code"):
+		var made := Shader.new()
+		made.code = kind["code"]
+		made.get_rid()  # starts it
+		return made
 	var m: BaseMaterial3D = ORMMaterial3D.new() if bool(kind.get("orm", false)) else StandardMaterial3D.new()
 	for p: String in kind:
 		if p != "orm":
@@ -132,6 +228,16 @@ static func _material_of(r: Resource) -> Material:
 	return m
 
 
+static func _unpack() -> void:
+	for d: String in DirAccess.get_directories_at(PACKED):
+		DirAccess.make_dir_recursive_absolute(CACHE.path_join(d))
+		for f: String in DirAccess.get_files_at(PACKED.path_join(d)):
+			var to: String = CACHE.path_join(d).path_join(f)
+			if not FileAccess.file_exists(to):
+				DirAccess.copy_absolute(PACKED.path_join(d).path_join(f), to)
+			await BuildBudget.check("shader cache")
+
+
 ## How many scene shaders the cache on disk holds (each has up to two files).
 static func _cached() -> int:
 	var n: int = DirAccess.get_files_at(CACHE).size()
@@ -140,64 +246,141 @@ static func _cached() -> int:
 	return n
 
 
-## Resolves once every worker thread has been free at the same moment, so nothing started before
-## this call is still compiling.
-static func _workers_free() -> void:
+## Resolves when the workers have taken up everything queued before: time to queue a little more, so
+## they never run dry.
+static func _next_turn() -> void:
+	var id: int = BuildBudget.add_task(func() -> void: pass, "shader preheat")
+	var t0: int = Time.get_ticks_msec()
+	while BuildBudget._tasks.has(id) and not WorkerThreadPool.is_task_completed(id) and Time.get_ticks_msec() - t0 < SETTLE_MS:
+		await _tree().process_frame
+
+
+## Resolves when nothing queued before this call is still compiling, after SETTLE_MS at most: the
+## pool starts its tasks in order, so a worker that has run one of these short ones is done with what
+## it had before. No worker waits for another, so one that something else keeps busy only costs time.
+static func _settled() -> void:
 	var n: int = OS.get_processor_count()
 	var lock := Mutex.new()
-	var here: Array[int] = [0]
-	await BuildBudget.join_group(BuildBudget.add_group_task(func(_i: int) -> void:
-		lock.lock()
-		here[0] += 1
-		lock.unlock()
-		var t0: int = Time.get_ticks_msec()
-		while here[0] < n and Time.get_ticks_msec() - t0 < BATCH_MAX_MS:
-			OS.delay_msec(1), n, "shader preheat", n))
+	var seen: Dictionary = {}
+	var t0: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < SETTLE_MS:
+		var id: int = BuildBudget.add_group_task(func(_i: int) -> void:
+			OS.delay_msec(2)  # asleep, so the other free workers take the rest
+			lock.lock()
+			seen[OS.get_thread_caller_id()] = true
+			lock.unlock(), n, "shader preheat", n)
+		while BuildBudget._groups.has(id) and not WorkerThreadPool.is_group_task_completed(id):
+			if Time.get_ticks_msec() - t0 >= SETTLE_MS:
+				return  # BuildBudget tidies the task away later
+			await _tree().process_frame
+		await BuildBudget.join_group(id)
+		if seen.size() >= n:
+			return
 
 
 ## `--record-shaders`: the same for everything in the tree now (the speed test calls it after each
 ## step, for what only appears as Lumi gets near, or late in the game).
-static func record_tree(root: Node) -> void:
+static func record_tree(root: Node, later: bool = true) -> void:
 	var mats: Array[Material] = []
 	for n: Node in root.find_children("*", "GeometryInstance3D", true, false):
 		for m: Material in ShaderWarmup._materials_of(n as GeometryInstance3D):
 			if ShaderWarmup._spatial(m):
 				mats.append(m)
-	record(mats)
+	record(mats, later)
 
 
-## `--record-shaders`: adds these materials' shaders to the list.
-static func record(mats: Array[Material]) -> void:
+## The materials inside the model files the build loads: each starts its shader as it loads, also
+## where the game then puts its own material on the mesh.
+static func model_materials() -> Array[Material]:
+	var out: Array[Material] = []
+	var ids: Dictionary = {}
+	for e: Variant in OrbitPreload.listed() + Array(OrbitPreload.model_ids()):
+		ids[str(e).trim_prefix("lite:").trim_prefix("part:").get_slice("@", 0).get_slice("::", 0)] = true
+	for id: String in ids:
+		if not AssetLib.has_model(id):
+			continue
+		var n: Node = (load(AssetLib.MODEL_DIR % [id, id]) as PackedScene).instantiate()
+		for mi: Node in n.find_children("*", "MeshInstance3D", true, false):
+			for i: int in (mi as MeshInstance3D).mesh.get_surface_count():
+				for m: Material in [(mi as MeshInstance3D).mesh.surface_get_material(i), (mi as MeshInstance3D).get_surface_override_material(i)]:
+					if m:
+						out.append(m)
+		n.free()
+	return out
+
+
+## `--record-shaders`: adds these materials' shaders to the list, or to the part of it that waits
+## until the game has started.
+static func record(mats: Array[Material], later: bool = false) -> void:
 	var list: Dictionary = {}
 	if FileAccess.file_exists(LIST):
 		list = JSON.parse_string(FileAccess.get_file_as_string(LIST))
-	var files: Dictionary = {}
-	for f: String in list.get("shaders", []):
-		files[f] = true
-	var kinds: Dictionary = {}
-	for k: Dictionary in list.get("materials", []):
-		for n: String in k:
-			if k[n] is float:
-				k[n] = int(k[n])  # JSON has no ints
-		kinds[JSON.stringify(k, "", true)] = k
-	var inline: int = 0
+	var files: Dictionary = {}  # path -> later
+	var kinds: Dictionary = {}  # text -> [settings, later]
+	for late: bool in [true, false]:
+		var pre: String = "later_" if late else ""
+		for f: String in list.get(pre + "shaders", []):
+			files[f] = late
+		for k: Dictionary in list.get(pre + "materials", []):
+			for n: String in k:
+				if k[n] is float:
+					k[n] = int(k[n])  # JSON has no ints
+			kinds[JSON.stringify(k, "", true)] = [k, late]
+	var codes: Dictionary = {}  # shaders made in code: text -> true
+	for c: Dictionary in list.get("codes", []):
+		codes[c["code"]] = true
 	for m: Material in mats:
 		if m is ShaderMaterial:
 			var path: String = (m as ShaderMaterial).shader.resource_path
 			if path.begins_with("res://") and not path.contains("::"):
-				files[path] = true
-			else:
-				inline += 1
+				files[path] = later and bool(files.get(path, true))
+			elif not later:
+				codes[(m as ShaderMaterial).shader.code] = true
 		elif m is BaseMaterial3D:
 			var k: Dictionary = settings_of(m)
-			kinds[JSON.stringify(k, "", true)] = k
-	var keys: Array = kinds.keys()
-	keys.sort()
+			var text: String = JSON.stringify(k, "", true)
+			kinds[text] = [k, later and bool((kinds.get(text, [k, true]) as Array)[1])]
+	var texts: Array = codes.keys()
+	texts.sort()
+	var out: Dictionary = {"codes": texts.map(func(t: String) -> Dictionary: return {"code": t}), "shaders": [], "materials": [], "later_shaders": [], "later_materials": []}
 	var paths: Array = files.keys()
 	paths.sort()
+	for path: String in paths:
+		(out["later_shaders" if files[path] else "shaders"] as Array).append(path)
+	var keys: Array = kinds.keys()
+	keys.sort()
+	for text: String in keys:
+		(out["later_materials" if kinds[text][1] else "materials"] as Array).append(kinds[text][0])
+	for key: String in list:
+		if key.begins_with("title_"):
+			out[key] = list[key]
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
-	f.store_string(JSON.stringify({"shaders": paths, "materials": keys.map(func(k: String) -> Dictionary: return kinds[k])}, "\t") + "\n")
-	print("[preheat] recorded %d shader files, %d material kinds (%d materials with a shader made in code left out)" % [paths.size(), keys.size(), inline])
+	f.store_string(JSON.stringify(out, "\t") + "\n")
+	print("[preheat] recorded %d shader files, %d material kinds, %d shaders made in code" % [paths.size(), keys.size(), texts.size()])
+
+
+## `--record-shaders` on the title screen: its own part of the list, made new each time.
+static func record_title(mats: Array[Material]) -> void:
+	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIST))
+	var codes: Dictionary = {}
+	var files: Dictionary = {}
+	var kinds: Dictionary = {}
+	for m: Material in mats:
+		var sm := m as ShaderMaterial
+		if sm and sm.shader.resource_path.begins_with("res://") and not sm.shader.resource_path.contains("::"):
+			files[sm.shader.resource_path] = true
+		elif sm:
+			codes[sm.shader.code] = true
+		elif m is BaseMaterial3D:
+			kinds[JSON.stringify(settings_of(m), "", true)] = settings_of(m)
+	for d: Dictionary in [codes, files, kinds]:
+		d.sort()
+	list["title_codes"] = codes.keys().map(func(t: String) -> Dictionary: return {"code": t})
+	list["title_shaders"] = files.keys()
+	list["title_materials"] = kinds.values()
+	var f := FileAccess.open(LIST, FileAccess.WRITE)
+	f.store_string(JSON.stringify(list, "\t") + "\n")
+	print("[preheat] recorded for the title: %d codes, %d shader files, %d material kinds" % [codes.size(), files.size(), kinds.size()])
 
 
 ## The switches and modes of a material that differ from a new one's.

@@ -231,7 +231,7 @@ func _process(delta: float) -> void:
 	if patch:
 		if patch.compartment.pending > 0.0:
 			set_hopper(patch.compartment.reserved_fill(), patch.capacity())
-		# A station or dig prompt can own the whole interaction line
+		# A station prompt can own the whole interaction line
 		# during speech. Only spend the key's second while it was visible.
 		if not _in_band() or patch._cubing > 0.0:
 			_perfect_age = 0.0

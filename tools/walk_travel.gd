@@ -555,6 +555,12 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 	EventBus.currency_changed.disconnect(watch)
 	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built"),
 		"E with the price builds it there and takes the price (%.0f cubes; %s)" % [float(paid[0]), _quote("Built")])
+	# The marking looks twice a game second (BuildSpot.CHECK_S). _wait above counts real seconds, in
+	# which a slow machine may run only a few frames, so give it up to 3 game seconds more.
+	for k: int in 12:
+		if not is_instance_valid(mark) or not mark.is_inside_tree():
+			break
+		await _frames(tree, Engine.physics_ticks_per_second / 4)
 	_check(not is_instance_valid(mark) or not mark.is_inside_tree(), "the spot's marking is gone once it is built")
 	await _shot(tree, "built_%s_%d" % [id, site])
 	if id == "bench":
@@ -1914,8 +1920,8 @@ static func _outpost_repair(so: SliceOrbit, site: int) -> void:
 	print("%s   by the outpost: '%s'" % [TAG, so.interact_prompt(w.get("patch"))])
 	# [v9a] What E meets (a travel run: the prompt named the repair and E left it at level 0).
 	var pt: Patch = w.get("patch") as Patch
-	var before: String = "block '%s', Lumi's prompt '%s', cine_hold %s, cubing %.2f, can dig %s, carrying %d, levels %s" % [ops.repair_block(k), str(pt.prompt), str(pt.cine_hold),
-		float(pt.get("_cubing")), str((pt.get("detector") as PartDetector).can_dig()), pt.carried.size(), str(ops.levels())]
+	var before: String = "block '%s', Lumi's prompt '%s', cine_hold %s, cubing %.2f, carrying %d, levels %s" % [ops.repair_block(k), str(pt.prompt), str(pt.cine_hold),
+		float(pt.get("_cubing")), pt.carried.size(), str(ops.levels())]
 	_check(str(pt.prompt).contains("Repair outpost"), "by the cleared outpost Lumi's own prompt names the repair (%s)" % str(pt.prompt))
 	_toasts.clear()
 	await _tap(w.get_tree(), "interact")

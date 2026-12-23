@@ -11,6 +11,9 @@ const FILL_BY_QUALITY: Array[float] = [0.5, 0.75, 1.0, 1.2]
 const CORE_K: float = 0.8            # the core's size inside the heap
 const SOLID_K := Vector2(0.66, 0.72) # the collider's share of radius and height: Lumi wades into the foot
 const SLUMP_AT: Array[float] = [0.7, 0.4]  # a big heap visibly settles as it passes these shares
+const DIG_M: float = 0.036           # how far a tipped drum or tyre may reach under the ground (the shader sinks it 12 mm more)
+const WRECK_REACH: float = 1.05      # a car's far corners, as a share of the heap's radius
+const RARE_APART_M: float = 250.0    # between two of a rare look (the yellow hatchback)
 const SOLID_MIN_M: float = 0.65      # lower heaps have no collider
 
 
@@ -34,6 +37,11 @@ class Fill:
 	var gone_at: float  # hidden once less than this share is left
 	var turn: Basis
 	var lift: float
+	var feet: PackedVector3Array  # its outermost points (JunkLooks.feet)
+	var tilt: Basis               # the pose `low` was measured in
+	var place: Transform3D        # where a wreck stands (world): it does not sink with the heap
+	var wreck: bool = false
+	var low: float = INF          # its lowest point in that pose, from the pivot
 
 
 var field: SphereField
@@ -41,6 +49,7 @@ var quality: int = 2
 var _pool := InstancePool.new()
 var _cells: Dictionary = {}  # cell -> Array[Shown]
 var _flies: Array[CPUParticles3D] = []
+var _wrecks: Dictionary = {}  # TrashPiles.Pile -> the look of its car
 var _look_t: float = 0.0
 static var _stain_albedo: Texture2D
 static var _stain_orm: Texture2D
@@ -144,22 +153,33 @@ func _build(p: TrashPiles.Pile, near: bool) -> Shown:
 		if not AssetLib.has_mesh(f.model):
 			continue
 		f.look = JunkLooks.pick(f.model, hash([p.cell, p.id, k]))
+		var room: float = float(JunkLooks.spec(f.look).get("room", 0.0))
+		if p.shape.z < room:  # a washing machine or a trolley would hide a small heap
+			f.look = JunkLooks.pick_small(f.model, hash([p.cell, p.id, k]))
+			room = 0.0
 		var out: float = sqrt((k + 0.5) / n)
 		f.at = Vector2.from_angle(k * 2.39996 + rng.randf_range(-0.35, 0.35)) * out * 0.95
 		f.deep = rng.randf_range(0.62, 0.98)
 		f.gone_at = clampf(lerpf(0.5, 0.05, out) + rng.randf_range(-0.1, 0.4), 0.02, 0.92)
 		var size: float = float(e[2]) * rng.randf_range(0.88, 1.12) * (minf(1.0, 1.0 / float(e[2])) if small else 1.0)
-		var lie: bool = rng.randf() < 0.45 and f.model != "trashbag"
-		f.turn = Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, (PI * 0.5 if lie else 0.0) + rng.randf_range(-0.35, 0.35)) * Basis(Vector3.BACK, rng.randf_range(-0.35, 0.35))
+		if room > 0.0:
+			size = clampf(size, 0.95, 1.05)  # large junk stays its true size
+		var lie: bool = rng.randf() < 0.45 and f.model != "trashbag" and not JunkLooks.is_flat(f.look)
+		var yaw: float = rng.randf() * TAU
+		if lie and bool(JunkLooks.spec(f.look).get("split", false)):
+			yaw = PI * 0.5 - f.at.angle() + (yaw / TAU - 0.5) * 1.2  # the split faces out of the heap
+		f.turn = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, (PI * 0.5 if lie else 0.0) + rng.randf_range(-0.35, 0.35)) * Basis(Vector3.BACK, rng.randf_range(-0.35, 0.35))
 		f.turn = f.turn.scaled(Vector3.ONE * size)
 		f.lift = -AssetLib.model_aabb(f.model).position.y * size * (0.0 if lie else 1.0)
+		f.feet = JunkLooks.feet(f.model, f.look)
 		s.fill.append(f)
 	if p.shape.w >= SOLID_MIN_M:
 		s.body = MoundColliders.make(s.root, Vector4(0, 0, p.shape.z, p.shape.w))
+	_add_wreck(s)
 	s.stain = _stain(p, rng)
 	s.stain.visible = not DevHooks.has("no-stain")
 	s.root.add_child(s.stain)
-	s.core = _pool.add(_pool.group("core", _core_mesh, false), Transform3D())
+	s.core = _pool.add(_pool.group("core", _core_mesh), Transform3D())
 	_stand(s)
 	return s
 
@@ -186,6 +206,77 @@ func _erase(s: Shown) -> void:
 	s.root.queue_free()
 
 
+## A car lengthwise at the foot of a wide heap, solid, inside the ground the heap keeps free. It
+## stays put until the heap is gone.
+func _add_wreck(s: Shown) -> void:
+	var p: TrashPiles.Pile = s.pile
+	var w: Dictionary = p.spec().get("wreck", {})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([field.seed_value, p.cell, p.shape, 78])
+	if w.is_empty() or p.shape.z < float(w["room"]) or field.small_only.has(p.cell) or rng.randf() >= float(w["share"]):
+		return
+	var f := Fill.new()
+	f.model = w["model"]
+	if not AssetLib.has_mesh(f.model):
+		return
+	f.look = _wreck_look(p, f.model)
+	var box: AABB = JunkLooks.look_aabb(f.look, f.model)
+	var half: Vector3 = box.size * 0.5
+	var away: float = sqrt(maxf(0.0, pow(p.shape.z * WRECK_REACH, 2.0) - half.z * half.z)) - half.x
+	var angle: float = rng.randf() * TAU
+	var turn := Basis(Vector3.UP, -angle + (PI if rng.randf() < 0.5 else 0.0))
+	var mid: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * away
+	var local := Transform3D(turn, mid - turn * Vector3(box.get_center().x, 0.0, box.get_center().z))
+	f.wreck = true
+	f.place = JunkLooks.on_slope(s.root.global_transform * local, box, field.terrain.ground)
+	s.fill.append(f)
+	var body: StaticBody3D = PropColliders.body(s.root, "WreckBody")
+	body.global_transform = f.place
+	PropColliders.add_box(body, Transform3D(Basis.IDENTITY, box.get_center()), box.size * 0.92)
+
+
+## Two heaps in one view wear different cars where they can; a heap keeps its car.
+func _wreck_look(p: TrashPiles.Pile, model: String) -> String:
+	if not _wrecks.has(p):
+		var taken := PackedStringArray([""])
+		for cell: int in _cells:
+			for other: Shown in _cells[cell]:
+				if _wrecks.has(other.pile):
+					taken.append(_wrecks[other.pile])
+		var look: String = JunkLooks.pick_apart(model, hash([p.cell, p.id]), taken)
+		if JunkLooks.is_rare(look) and rare_near(look, field.pile_transform(p.cell, p.shape).origin):
+			taken.append(look)
+			look = JunkLooks.pick_apart(model, hash([p.cell, p.id]), taken)
+		_wrecks[p] = look if look != "" else model + "#0"
+	return _wrecks[p]
+
+
+## Whether a rare look already stands within RARE_APART_M, by itself or at a heap.
+func rare_near(look: String, at: Vector3) -> bool:
+	for p: TrashPiles.Pile in _wrecks:
+		if _wrecks[p] == look and field.pile_transform(p.cell, p.shape).origin.distance_to(at) < RARE_APART_M:
+			return true
+	return field.landmarks.any(func(lm: Dictionary) -> bool: return lm.get("look", "") == look and (lm["pos"] as Vector3).distance_to(at) < RARE_APART_M)
+
+
+## A tipped drum or an upright tyre at the foot of a heap: up until it digs in no deeper than DIG_M.
+static func _out_of_ground(f: Fill, base: Transform3D, xf: Transform3D) -> Transform3D:
+	var here: Transform3D = base.affine_inverse() * xf
+	xf.origin += base.basis.y * maxf(0.0, -DIG_M - _low(f, here.basis) - here.origin.y)
+	return xf
+
+
+## The lowest point of a piece in this pose, measured from its pivot. Kept until the pose changes.
+static func _low(f: Fill, tilt: Basis) -> float:
+	if f.low == INF or not f.tilt.is_equal_approx(tilt):
+		f.tilt = tilt
+		f.low = 0.0 if f.feet.is_empty() else INF
+		var down := Vector3(tilt.x.y, tilt.y.y, tilt.z.y)  # the row of the basis that gives the height
+		for v: Vector3 in f.feet:
+			f.low = minf(f.low, down.dot(v))
+	return f.low
+
+
 func _stand(s: Shown) -> void:
 	var p: TrashPiles.Pile = s.pile
 	if is_equal_approx(s.drawn_left, p.left):
@@ -196,6 +287,10 @@ func _stand(s: Shown) -> void:
 	var h: float = p.shape.w * TrashPiles.height_k(p.left)
 	var slope: float = float(p.spec()["slope"])
 	for f: Fill in s.fill:
+		if f.wreck:
+			if f.handle < 0:
+				f.handle = _pool.add(_fill_group(f, s.near), f.place)
+			continue
 		if p.left < f.gone_at:
 			if f.handle >= 0:
 				_pool.drop(f.handle)
@@ -206,6 +301,7 @@ func _stand(s: Shown) -> void:
 		# lean with the heap's side
 		var lean := Basis(Vector3(f.at.y, 0.0, -f.at.x).normalized() if out > 0.01 else Vector3.RIGHT, -atan2(h, r) * minf(1.0, out * 1.4) * 0.7)
 		var xf := base * Transform3D(lean * f.turn, Vector3(f.at.x * r, y + f.lift - 0.05, f.at.y * r))
+		xf = _out_of_ground(f, base, xf)
 		if f.handle < 0:
 			f.handle = _pool.add(_fill_group(f, s.near), xf)
 		else:
@@ -218,7 +314,8 @@ func _stand(s: Shown) -> void:
 
 func _fill_group(f: Fill, near: bool) -> int:
 	var key: String = "%s|%s|%d" % [f.model, f.look, 0 if near else 1]
-	return _pool.group(key, func() -> Mesh: return _fill_mesh(f.model, f.look, near), near)
+	return _pool.group(key, func() -> Mesh: return _fill_mesh(f.model, f.look, near),
+		(func() -> Mesh: return _fill_mesh(f.model, f.look, false)) if near else Callable())
 
 
 ## The same meshes the loose junk is drawn with (SphereJunkView), so a heap adds no new art to load.

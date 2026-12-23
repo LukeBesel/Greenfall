@@ -486,8 +486,7 @@ func _command_pass() -> void:
 	# (with --robots=scoopie:3 the crew has robots to count).
 	var ev: WorldEvents = w.get("events") as WorldEvents
 	if ev != null and ev.active.is_empty():
-		if not ev.start("rare_part_signal", true):
-			ev.start_random()
+		ev.start_random()
 	var crew_: SphereCrew = SphereCrew.active
 	if crew_ != null and crew_.hub_cell >= 0:
 		var around: PackedInt32Array = crew_.grid.cells_around(crew_.hub_cell, 2)

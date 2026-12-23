@@ -30,3 +30,6 @@ godot-dl/
 
 # Translation draft scratch files (tools/l10n_merge_draft.py input; merged into locale/*.po)
 .l10n_work/
+
+# Packed by tools/pack_shader_cache.sh for a Mac release
+/shader_cache/

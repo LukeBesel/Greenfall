@@ -23,7 +23,7 @@ static func merge(root: Node3D) -> Dictionary:
 		if mi == null or not _eligible(mi):
 			continue
 		var mesh: Mesh = mi.mesh
-		for s: int in mesh.get_surface_count():
+		for s: int in MeshData.count(mesh):
 			var mat: Material = mi.get_active_material(s)
 			var key: Array = [mat.get_instance_id() if mat else 0, _format(mesh, s), mi.cast_shadow]
 			var g: Dictionary = groups.get(key, {})
@@ -31,7 +31,7 @@ static func merge(root: Node3D) -> Dictionary:
 				g = {"st": SurfaceTool.new(), "mat": mat, "shadow": mi.cast_shadow}
 				groups[key] = g
 				order.append(key)
-			(g["st"] as SurfaceTool).append_from(mesh, s, mi.transform)
+			(g["st"] as SurfaceTool).append_from(MeshData.source(mesh), s, mi.transform)
 		hidden.append(mi)
 	if hidden.size() < 2:
 		return {"meshes": 0, "surfaces_out": 0}
@@ -76,7 +76,7 @@ static func unmerge(root: Node3D) -> void:
 static func _format(mesh: Mesh, s: int) -> int:
 	if mesh is ArrayMesh:
 		return (mesh as ArrayMesh).surface_get_format(s)
-	var a: Array = mesh.surface_get_arrays(s)
+	var a: Array = MeshData.arrays(mesh, s)
 	var f: int = 0
 	for i: int in a.size():
 		if a[i] != null:
@@ -104,8 +104,8 @@ class Batch:
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			sts[key] = [st, mat]
-		for s: int in mesh.get_surface_count():
-			(sts[key][0] as SurfaceTool).append_from(mesh, s, xf)
+		for s: int in MeshData.count(mesh):
+			(sts[key][0] as SurfaceTool).append_from(MeshData.source(mesh), s, xf)
 
 	func flush(parent: Node3D, shadows: bool = true) -> void:
 		for key: int in sts:

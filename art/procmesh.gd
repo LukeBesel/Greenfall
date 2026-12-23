@@ -48,6 +48,12 @@ static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color
 ## Merges parts into one ArrayMesh. parts: Array of {mesh: Mesh, xform: Transform3D, color: Color}.
 ## Colors overwrite per part so the result has consistent vertex colors.
 static func merge(parts: Array) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, merged_arrays(parts))
+	return out
+
+
+static func merged_arrays(parts: Array) -> Array:
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
@@ -57,8 +63,8 @@ static func merge(parts: Array) -> ArrayMesh:
 		var xf_: Transform3D = part_.get("xform", Transform3D.IDENTITY)
 		var col: Color = part_.get("color", Color.WHITE)
 		var basis_n: Basis = xf_.basis.inverse().transposed()
-		for s: int in mesh.get_surface_count():
-			var arr: Array = mesh.surface_get_arrays(s)
+		for s: int in MeshData.count(mesh):
+			var arr: Array = MeshData.arrays(mesh, s)
 			if arr.is_empty() or arr[Mesh.ARRAY_VERTEX] == null or arr[Mesh.ARRAY_NORMAL] == null:
 				continue  # [main] empty surface (a zero-size piece): nothing to merge
 			var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
@@ -83,9 +89,7 @@ static func merge(parts: Array) -> ArrayMesh:
 	arrays[Mesh.ARRAY_NORMAL] = norms
 	arrays[Mesh.ARRAY_COLOR] = cols
 	arrays[Mesh.ARRAY_INDEX] = idxs
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return out
+	return arrays
 
 
 static func part(mesh: Mesh, xform: Transform3D = Transform3D.IDENTITY, color: Color = Color.WHITE) -> Dictionary:

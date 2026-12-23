@@ -8,6 +8,7 @@ config_version=5
 config/name="Greenfall"
 config/description="A bright, cozy incremental game about a rusty cleanup robot healing a planet."
 config/version="0.1.0"
+run/flush_stdout_on_print=true
 run/main_scene="res://scenes/boot.tscn"
 boot_splash/bg_color=Color(0.018, 0.022, 0.032, 1)
 boot_splash/show_image=false
@@ -16,6 +17,7 @@ config/project_settings_override="user://renderer_override.cfg"
 
 [autoload]
 
+FirstPicture="*res://autoload/FirstPicture.gd"
 EventBus="*res://autoload/EventBus.gd"
 Settings="*res://autoload/Settings.gd"
 GameState="*res://autoload/GameState.gd"
@@ -62,7 +64,6 @@ pointing/emulate_touch_from_mouse=false
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://locale/de.po", "res://locale/es.po", "res://locale/fr.po", "res://locale/ja.po", "res://locale/pt_BR.po", "res://locale/pseudo.po", "res://locale/zh_CN.po")
 locale/fallback="en"
 
 [physics]

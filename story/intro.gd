@@ -568,7 +568,7 @@ func _game_site() -> Node3D:
 
 ## A rewatch can start now: nothing else owns the screen and Lumi is near the pod.
 func can_replay() -> bool:
-	if running or ending or _waiting or world == null or world.get("patch") == null:
+	if running or ending or _waiting or world == null or world.get("patch") == null or StoryScene.busy(world):
 		return false
 	var site: Node3D = _game_site()
 	return site != null and (world.patch as Node3D).global_position.distance_to(site.global_position) <= REWATCH_NEAR_M
@@ -1004,7 +1004,7 @@ func _fire_cues(lt: float) -> void:
 
 
 func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "thud") -> void:
-	Audio.play(name_ if Audio.has_sound(name_) else fallback, pitch, db)
+	Audio.film_cue(name_ if Audio.has_sound(name_) else fallback, pitch, db)  # ends with the film on a skip
 
 
 ## True once every `every` seconds of the current shot (a steady, repeatable rhythm for puffs).
@@ -1532,8 +1532,8 @@ func _in_omen() -> void:
 func _cue_first_streak() -> void:
 	var v: Vector3 = SpaceStage.VAULT_AT
 	_stage.meteor(v + Vector3(-70, 62, -60), v + Vector3(95, 8, -44), 1.5, 2.6)
-	_snd("whoosh", 0.38, -7.0)
-	_snd("groan", 0.7, -12.0)
+	_snd("meteor_pass", 0.85, -8.0)
+	_snd("hull_flex", 0.8, -18.0)
 	_acc["sweep"] = _lt
 	var lumi: PatchModel = _stage.lumi
 	lumi.rotation.z = 0.0
@@ -1545,7 +1545,7 @@ func _cue_more_streaks() -> void:
 	var v: Vector3 = SpaceStage.VAULT_AT
 	for i: int in 3:
 		_stage.meteor(v + Vector3(-80 + i * 22, 70 - i * 6, -75 + i * 9), v + Vector3(70 + i * 20, 14 + i * 5, -50 - i * 6), 1.3 + 0.25 * i, 1.6 + 0.5 * i)
-	_snd("whoosh", 0.5, -10.0)
+	_snd("meteor_pass", 1.1, -9.0)
 
 
 func _run_omen(lt: float, _u: float, _delta: float) -> void:
@@ -1623,7 +1623,7 @@ func _storm_meteor(n: int) -> void:
 	var b := a + Vector3(125, -104, rng.randf_range(-6, 26))
 	_stage.meteor(a, b, rng.randf_range(1.3, 1.9), rng.randf_range(0.9, 1.6) * (1.8 if near else 1.0))
 	if near:
-		_snd("whoosh", rng.randf_range(0.7, 0.95), -9.0)
+		_snd("meteor_pass", rng.randf_range(0.95, 1.25), -8.0)
 		_trauma = maxf(_trauma, 0.35)
 
 
@@ -1713,7 +1713,7 @@ func _cue_dome_hit() -> void:
 	_ark_state(1)
 	_trauma = 1.0
 	_snd("dome_break", 1.0, -2.0, "impact")
-	_snd("roar", 1.3, -8.0)  # the air going out
+	_snd("air_out", 1.0, -5.0)
 
 
 func _in_breach() -> void:
@@ -1730,7 +1730,7 @@ func _cue_vault_shake() -> void:
 	_stage.lumi.shudder(0.5)
 	_stage.debris(SpaceStage.vault_hole() + Vector3(-0.4, -0.3, 0.4), 14, 3.0, 0.3, (v + Vector3(0, 1.0, 0) - SpaceStage.vault_hole()).normalized() * 0.4)
 	_stage.shake = 0.0
-	_snd("crunch", 1.4, -3.0)
+	_snd("impact", 0.8, -8.0)  # the hit, heard from inside
 	_snd("clink", 0.6, -6.0)
 
 
@@ -1788,7 +1788,7 @@ func _alarm_sound(delta: float) -> void:
 	if _tick("strain", 2.85, delta):
 		_snd("hull_flex", 1.12, -13.0)
 	if _tick("wind", 2.3, delta):
-		_snd("roar", 1.4, -12.0)
+		_snd("air_out", 1.1, -11.0)
 
 
 ## Where Lumi rides in the pod (the vault set), facing the door.
@@ -1842,14 +1842,13 @@ func _cue_seal_pod() -> void:
 		st.tray.visible = false)
 	tw.tween_interval(shut * 0.28)
 	tw.tween_callback(func() -> void:
-		_snd("clunk", 0.8, -2.0, "thud")
+		_snd("pod_door", 1.0, -3.0)
 		_trauma = maxf(_trauma, 0.35))
 
 
 func _cue_drop_pod() -> void:
 	_acc["drop"] = _lt
-	_snd("clunk", 0.6, 0.0, "thud")
-	_snd("steam", 0.8, -6.0)
+	_snd("bay_release", 0.85, -4.0)
 	_trauma = maxf(_trauma, 0.3)
 
 
@@ -2212,7 +2211,7 @@ func _cue_glim_flare() -> void:
 	var g: Node3D = _glim()
 	if g and g.has_method("flare"):
 		g.call("flare", 1.5)
-		_snd("buzz", 1.9, -16.0)
+		_snd("radio", 1.1, -20.0)
 
 
 func _in_hatch() -> void:
@@ -2514,7 +2513,7 @@ func _in_voice() -> void:
 ## A voice out of the static: Lumi's head comes up to the sky it fell from.
 func _cue_hear() -> void:
 	var model: PatchModel = _model()
-	_snd("buzz", 1.5, -14.0)  # static, then her voice
+	_snd("radio", 1.0, -13.0)  # static, then her voice
 	if model:
 		model.look_toward(_w(_pod_pt(Vector3(-2.0, 30.0, -8.0))))
 		model.set_happy(0.75)
@@ -2585,7 +2584,7 @@ func _run_alone(lt: float, _u: float, _delta: float) -> void:
 ## The signal dies in the middle of her sentence.
 func _cue_relay_drop() -> void:
 	_acc["gone"] = _lt
-	_snd("buzz", 0.7, -10.0)
+	_snd("radio", 0.8, -10.0)
 
 
 ## Where Lumi stops outside the door after drifting out.
@@ -2927,6 +2926,7 @@ func skip() -> void:
 	if _pauser:
 		_pauser.set_paused(false)
 	_skipped = true
+	Audio.stop_film_cues()
 	_finish()
 
 

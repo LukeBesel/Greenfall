@@ -102,9 +102,12 @@ static func pick(info: Dictionary) -> Dictionary:
 		else:
 			# Intel Macs: Intel Iris/UHD integrated graphics or older Radeon Pro parts.
 			q = MEDIUM if (type == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU or "radeon" in name) else LOW
+			weak = q == LOW
 			why = "Intel Mac (%s)" % _short(str(info.get("adapter", "")))
 	elif type == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		# Played on an Intel Core 7 150U (22 Dec 2026): High gave 8 to 13 FPS and took 8 GB.
 		q = LOW
+		weak = true
 		why = "integrated GPU (%s)" % _short(str(info.get("adapter", "")))
 	elif type == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU or _has_any(name, HIGH_HINTS + MID_HINTS):
 		if _has_any(name, HIGH_HINTS):
@@ -129,10 +132,17 @@ static func pick(info: Dictionary) -> Dictionary:
 
 
 ## [v10ui] The preset a new install starts on (owner, 2026-11-15: "Default quality preset to
-## high."): High, except on hardware that cannot run it at all (a software or virtual GPU, the
-## Compatibility / Mobile renderer, a Steam Deck), which keeps pick()'s Low.
+## high."): High, except on hardware that cannot run it at all (a PC's built-in graphics, a software
+## or virtual GPU, the Compatibility / Mobile renderer, a Steam Deck), which keeps pick()'s Low.
 static func first_run_quality(picked: Dictionary) -> int:
 	return int(picked.get("quality", LOW)) if bool(picked.get("weak", false)) else HIGH
+
+
+## The lower preset to offer an install made before weak hardware started on Low; -1 = nothing to ask.
+## `asked`: the preset is the player's own answer already.
+static func offer(picked: Dictionary, quality: int, asked: bool) -> int:
+	var low: int = first_run_quality(picked)
+	return low if bool(picked.get("weak", false)) and not asked and quality > low else -1
 
 
 static func preset_name(q: int) -> String:

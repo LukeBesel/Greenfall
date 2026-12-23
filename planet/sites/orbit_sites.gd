@@ -57,6 +57,7 @@ func _setup() -> void:
 	_build_hinterland()  # [v3city]
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
+	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		BaseTour.run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
@@ -79,6 +80,10 @@ func _setup() -> void:
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_at", so)
 	if DevHooks.has("walk-opening"):  # [v9a] dev: New Game to the first robot with real input (tools/walk_opening.gd)
 		WalkOpening.run_dev(so)
+	if DevHooks.has("full-run") or DevHooks.has("full-run-log"):  # dev: a timeline of a long run (tools/full_run_log.gd)
+		FullRunLog.attach(so)
+	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
+		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
 		(load("res://tools/save_storm.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)

@@ -90,8 +90,6 @@ func _ready() -> void:
 		GameState.flags["objective_step"] = step
 		GameState.flags["onboard_brief"] = true
 		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()  # [v1guide] past the checklist: the waypoint shows
-	if DevHooks.has("near-part"):  # dev: start a few metres from a buried part (signal shots)
-		_dev_near_part.call_deferred()
 	outline = ObjectiveHex.new()
 	outline.world = world
 	add_child(outline)
@@ -866,7 +864,7 @@ func _sale_lesson(def: Dictionary) -> Dictionary:
 		return def
 	var card := def.duplicate()
 	var perfect := g.value_of(offer) >= g.target_of(offer)
-	# The fresh bale can lie on a buried Part. Follow the live prompt.
+	# Follow the live prompt.
 	if guide_bale and pilot.prompt == "pick_up":
 		card["desc"] = tr("Perfect! {interact} to pick up. Finish selling for +%d cubes.") % bonus if perfect \
 			else tr("Pick up with {interact}. Carry the bale to the scale.")
@@ -1726,7 +1724,7 @@ func hex_fraction() -> float:
 # --- Frame ------------------------------------------------------------------------------------
 
 ## The Recycler or crew can cover the last Part between guide updates.
-## Retire the dig hint before the HUD draws and refresh the beam this frame.
+## Retire the Parts hint before the HUD draws and refresh the beam this frame.
 func _on_parts_changed(id: String, balance: BigNum) -> void:
 	if id != "parts" or situation_kind != "part":
 		return
@@ -2663,7 +2661,7 @@ func step_target(def: Dictionary) -> Dictionary:
 				var sh: Variant = world.get("shards")
 				var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem and p else null
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
-			# [v2guide] #37: no beam on parts (the detector's signal finds them)
+			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
 				out["to"] = "hex"
 		_:
@@ -3290,25 +3288,6 @@ func _dev_clean(frac: float) -> void:
 			world.call("collect_piece", pids[k])
 
 
-func _dev_near_part() -> void:
-	var f: HexField = world.field
-	var p: Patch = world.patch
-	var best: int = -1
-	var bd: float = INF
-	for i: int in f.part_pos.size():
-		if f.part_found[i] == 0:
-			var d: float = f.part_pos[i].distance_to(p.global_position)
-			if d < bd:
-				bd = d
-				best = i
-	if best >= 0:
-		var to: Vector3 = f.part_pos[best]
-		var dir: Vector3 = (p.global_position - to) * Vector3(1, 0, 1)
-		dir = dir.normalized() if dir.length() > 0.1 else Vector3.BACK
-		p.global_position = Vector3(to.x, p.global_position.y, to.z) + dir * 6.0
-		p.look_at(Vector3(to.x, p.global_position.y, to.z), Vector3.UP)
-
-
 # --- [v3clear] One clear next thing (owner item 41) -------------------------------------------------
 # A short line for the card's "why" slot when the player's situation says what to do better than
 # the step does: a full chest, a piece too heavy, not enough cubes for the step, nothing to pick up
@@ -3644,7 +3623,7 @@ static func parts_only_short(price: Dictionary) -> bool:
 ## While the home crew earns the Workshop and Garden Row costs, show one
 ## action Lumi can take now. The trail stays on the cleanup, never a loose part.
 func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
-	if f == null or not p.carried.is_empty() or p.prompt == "dig":
+	if f == null or not p.carried.is_empty():
 		return ""
 	var fleet := world.get("fleet") as SphereFleet
 	if fleet and fleet.crew:

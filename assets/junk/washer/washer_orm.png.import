@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/washer_orm.png-e44caa690eaf198b20c152287074ea
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

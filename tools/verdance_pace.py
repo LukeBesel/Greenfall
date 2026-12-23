@@ -42,6 +42,7 @@ GOALS = data("goals")["goals"]
 PERFECT = by_id(GOALS)["perfect_1"]
 JUNO = data("camp")["builds"]["glim"]["cost"]
 POWER_SALES = by_id(data("objectives")["objectives"])["power"]["target"]
+CREW_HEXES = by_id(data("objectives")["objectives"])["hex10"]["target"]  # crew clears before the Haul Bug card
 PLANS = by_id(data("research")["story_unlocks"])["haul_rig"]["when"]
 GATE = HOME["leave"]["pct"]
 DRIVE = next(d for d in data("homeward")["drive"] if d["tier"] == 5)
@@ -98,15 +99,15 @@ class Opening:
 # to its own work, personal sales, wallet and cumulative earnings.
 # Loads, dumps, sold, sold at Juno, Perfect at power, work seconds, clean, cubes, Parts, earned.
 OPENINGS = {
-    "standard": Opening(35, 8, 27, 8, 3, 218, 1, 111.4, 10, 686.4),
-    "detour": Opening(49, 8, 41, 8, 3, 309, 2, 35.3, 23, 910.3),
-    "compactor_pressure": Opening(35, 8, 27, 9, 3, 218, 1, 117.6, 10, 702.6),
-    "carry_stack": Opening(35, 8, 27, 9, 3, 218, 1, 103.4, 10, 686.4),
-    "scoop_speed_sold_held": Opening(38, 19, 19, 6, 0, 170, 1, 0.6, 16, 620.6),
-    "chest_first": Opening(35, 8, 11, 9, 3, 218, 1, 23.2, 10, 598.2),
-    "scoop_speed_first": Opening(39, 20, 6, 5, 3, 166, 1, 0.1, 14, 620.1),
-    "chest_held": Opening(40, 8, 20, 14, 0, 267, 1, 3.8, 27, 578.8),
-    "scoop_speed_held": Opening(47, 20, 18, 10, 0, 218, 2, 148.0, 36, 768.0),
+    "standard": Opening(37, 8, 29, 9, 3, 228, 1, 122.7, 26, 697.7),
+    "detour": Opening(49, 8, 41, 9, 3, 308, 2, 34.7, 31, 909.7),
+    "compactor_pressure": Opening(37, 8, 29, 10, 3, 228, 1, 130.6, 26, 715.6),
+    "carry_stack": Opening(37, 8, 29, 10, 3, 228, 1, 114.7, 26, 697.7),
+    "scoop_speed_sold_held": Opening(38, 20, 18, 5, 0, 166, 1, 2.6, 27, 622.6),
+    "chest_first": Opening(37, 8, 13, 9, 3, 227, 1, 31.4, 26, 606.4),
+    "scoop_speed_first": Opening(39, 20, 7, 5, 3, 165, 1, 6.2, 26, 626.2),
+    "chest_held": Opening(40, 8, 20, 14, 0, 263, 1, 2.9, 35, 577.9),
+    "scoop_speed_held": Opening(47, 20, 19, 11, 0, 217, 2, 149.4, 44, 769.4),
 }
 
 
@@ -176,7 +177,8 @@ class Route:
     first_travel: float | None = None  # override only the trips before the first hire
     explore: float = 7  # minutes learning controls, reading, repairing and shopping up to first hire
     parts: float = 1  # manual salvage multiplier after the opening
-    bridge: int = ceil(WEST * RIVER["starter"]["west_share"])
+    # Bellford.west_needed for a new save: the home bank first, then one trip over the bridge.
+    bridge: int = max(ceil(WEST * RIVER["starter"]["banks_goal"]), min(floor(WEST * 0.2), RIVER["starter"]["west_blocks"]))
     west: int = ceil(WEST * RIVER["starter"]["banks_goal"])
     east: int = ceil(EAST * RIVER["starter"]["banks_goal"])
     east_overlap: float = EAST_SHARE
@@ -785,7 +787,7 @@ class Run:
         while sum(self.clean) < target or self.time < self.times["Scoopie"] + until:
             self.advance()
         self.robot("haulbug")
-        while sum(self.clean) < 10:
+        while sum(self.clean) < CREW_HEXES:
             self.advance()
         self.fold()
         self.fold()

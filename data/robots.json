@@ -35,7 +35,7 @@
           "mode": "mul_pct",
           "amount": 0.12,
           "base_cost": 90,
-          "growth": 1.6,
+          "growth": 1.75,
           "max_level": 15,
           "unit": " m/s"
         },
@@ -45,7 +45,7 @@
           "mode": "mul_pct",
           "amount": 0.15,
           "base_cost": 110,
-          "growth": 1.6,
+          "growth": 1.75,
           "max_level": 15,
           "unit": "/s"
         },
@@ -65,7 +65,7 @@
           "mode": "mul_pct",
           "amount": 0.1,
           "base_cost": 160,
-          "growth": 1.7,
+          "growth": 1.9,
           "max_level": 20,
           "unit": "x"
         }
@@ -547,14 +547,14 @@
       "name": "Mk III",
       "look": "modern",
       "mult": 2.4,
-      "cost_mult": 30,
+      "cost_mult": 300,
       "requires_core_rarity": 3
     },
     {
       "name": "Mk IV",
       "look": "hover",
       "mult": 4.0,
-      "cost_mult": 150,
+      "cost_mult": 3000,
       "requires_core_rarity": 4
     }
   ],

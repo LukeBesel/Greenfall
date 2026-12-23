@@ -10,12 +10,19 @@ Thank you for the clean delivery: valid GLBs, named parts and studio views. Use 
 
 ## 2. The work list, in this order
 Budgets are the ones in Codex's own brief. Sizes are real-world metres.
-0. **Lead's review, 22 Dec (third):** slots 1 to 35 are all APPROVED and merged. The dumpster and the open computer case are superb. No changes asked. Keep going without waiting for a review, in this order:
-   a. The mustard hatchback (slot 36), as you planned.
-   b. **Vision TV:** a 1970s style living room set with an INTACT screen, wooden case with peeling veneer, two dials and a bent antenna, about 0.7 m wide. The screen is a separate surface with its own material slot, UVs 0 to 1 across the picture at 4:3, nearly flat, so the game can play a picture on it. Rare ones will show visions of the planet's past, so it must stand out from the broken CRTs by its shape.
-   c. **Scrap beetle:** a small robot pest that lives in the junk, about 1.6 m long. planet/sites/scrap_beetles.gd draws a smooth placeholder now. Realistic worn metal, not a toy: shell halves cut from a car bonnet, a body of old motor parts, six jointed legs, two thin feelers with small lights, two amber eyes. Separate named nodes with pivots at the joints: Body, ShellL, ShellR, Leg1 to Leg6 (the left three first, back to front), FeelerL, FeelerR; eyes and feeler lights on their own material. At most 6,000 triangles near and 1,200 far. It should look grumpy and a little sad, never scary. No resemblance to any known character.
-   d. Then the Scoopie handoff.
-   Slots 11 to 30 are being placed in the streets and piles; 31 to 35 follow.
+**Import setting (22 Dec):** use compress/high_quality=false in every texture's .import file. The slow setting made a fresh copy take 10 minutes to open instead of one, with no visible difference. tests/test_import_time.gd checks it.
+
+0. **Lead's review, 22 Dec (sixth):** slots 48 to 51 are all APPROVED and merged: the five incinerators, the recharge pad, the signal tower and the shop window. The tower's four steps and the brick arch on the plaster wall look right beside what is there. No changes asked. The beetle, Scoopie, Haul Bug and slots 21 to 36 are in the game now. Next, without waiting for a review:
+   a. **First the light meshes** (this decides whether the game runs on an ordinary laptop): a middle mesh of about 2,500 triangles for each of the seven helpers and for the scrap beetle, same atlas, same pivots, silhouette first. `robots/near_crew.gd` shows how the game switches: today only 2 full models at once on Low, everything else is the old light body.
+   b. Then slot 52, the shop entrance, and the rest of the shop and factory modules (53 to 57), always as replacements for wall pieces the game already draws. No extra draws.
+   Each module needs Low and Far meshes as in slot 51.
+
+   Fifth review (done): slots 41 to 47 are all APPROVED and merged: Seedling, Drip, Parts Finder, Multibot, Skimmer, the settlers' workbench and the Bot Bay. The broken and repaired workbench and the Bot Bay are the best pieces yet. No changes asked. We are putting them in the game now with your clearance notes. Next, without waiting for a review:
+   a. The chest incinerator's five tiers (48), the charger (49) and the signal tower (50), all on the shared yard atlas.
+   b. Then the shop and factory studies, as **replacements** for buildings the game already draws, never as extra ones. One shared trim sheet for all buildings, one opaque material, at most one glass material. Far mesh under 600 triangles.
+   c. **New target machine:** an ordinary Windows laptop with built-in graphics now has to run this game (docs/PLAYTEST_REPORT.md). Every asset needs a light mesh for the Low preset: about a quarter of the near triangles, same atlas, silhouette first. For the helpers a middle mesh of about 2,500 triangles would help most, since 26 of them can be on screen.
+   Lumi and Juno stay exactly as they are in the game.
+
 1. **Litter set**, 3 variations each: crushed can, plastic bottle, torn bin bag, cracked tyre, rusted barrel, wet cardboard, broken glass, food containers, scrap metal. Match the junk in docs/reference/world_target.jpg. Put them on one shared 2K atlas; the lead draws them with MultiMesh, so one mesh and one material per piece.
 2. **Large junk** (these fill the biggest trash piles, so they matter most after tyres 02 and 03): wrecked car, shopping cart, washing machine, fridge, dumpster, tangled metal, CRT monitors and computer cases.
 3. **Helper bots:** follow the existing crew in art/models/robots (Scoopie the cleaner, Haul Bug the driver) and docs/progress/scoopie_family.png.

@@ -499,7 +499,7 @@ func _quiet() -> bool:
 		return false
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
-	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing or VerdanceEnding.playing:
+	if bool(world.get("launching")) or StoryScene.busy(world):
 		return false
 	if map and map.is_open:
 		return false
@@ -511,8 +511,7 @@ func _quiet() -> bool:
 			return false
 		if orbit.sites and orbit.sites.hop and orbit.sites.hop.flying:
 			return false
-	var ld: LateDirector = LateDirector.of(world)
-	return not (ld and ld.story_busy())
+	return true
 
 
 func _pump() -> void:

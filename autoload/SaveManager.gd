@@ -270,7 +270,24 @@ static func _save_files(dir: String) -> Array[String]:
 	return out
 
 
+## What load_game has to tell the player about a damaged file. The HUD does not exist yet while a
+## save is read, so the line waits until the loading screen is gone.
+var damage_notice: String = ""
+var _notice_wait: float = 0.0
+const NOTICE_DELAY: float = 2.0
+
+
+func _tell_damage(delta: float) -> void:
+	if damage_notice == "" or loading():
+		return
+	_notice_wait -= delta
+	if _notice_wait <= 0.0:
+		EventBus.toast.emit(damage_notice, "story")
+		damage_notice = ""
+
+
 func _process(delta: float) -> void:
+	_tell_damage(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
@@ -313,9 +330,30 @@ func finish_write() -> void:
 	_write_jobs = []
 	if bool(_write_box[0]):
 		_saved(_write_path, parts)
+	else:
+		_failed()
+
+
+## Play time (ms) until which a failed save is not announced again.
+const FAIL_REPEAT_MS: int = 300000
+var _fail_quiet_until: int = 0
+## The last write to disk failed, so what happened since the save before it is not kept.
+var write_failed: bool = false
+
+
+## The last save is still whole, but nothing since then is kept: the player has to know, or hours
+## of play go with the window. Said at once, then every few minutes while it goes on.
+func _failed() -> void:
+	write_failed = true
+	if Time.get_ticks_msec() < _fail_quiet_until:
+		return
+	_fail_quiet_until = Time.get_ticks_msec() + FAIL_REPEAT_MS
+	EventBus.toast.emit(tr("The game could not be saved. Check for free disk space."), "warn")
 
 
 func _saved(path: String, parts: Dictionary) -> void:
+	_fail_quiet_until = 0
+	write_failed = false
 	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
@@ -332,9 +370,31 @@ func _exit_tree() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, \
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			save_game()
+			# The engine quits right after this notification, unless it is told not to.
+			get_tree().auto_accept_quit = not _hold_quit()
+		NOTIFICATION_APPLICATION_PAUSED, \
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			save_game()
+
+
+var _quit_box: ChoiceBox
+
+
+## The window's close button and Cmd+Q, with a game that could not be written: say so once and stay,
+## as Quit in the pause menu does (ui/pause_menu.gd). A second close request always leaves.
+func _hold_quit() -> bool:
+	if not write_failed or loading() or not (enabled or dev_dir != ""):  # the title has nothing to save
+		return false
+	if is_instance_valid(_quit_box) and not _quit_box.is_queued_for_deletion():
+		return false
+	_quit_box = ChoiceBox.ask("", tr("The game could not be saved. Check for free disk space."),
+		[tr("Keep playing"), tr("Quit without saving")], true)
+	_quit_box.chosen.connect(func(i: int) -> void:
+		if i == 1:
+			FirstPicture.quit_game())
+	return true
 
 
 ## True while a rocket hop between hubs is in the air (planet/sites/hub_hop.gd). Lumi is 45 m up
@@ -408,13 +468,15 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
 			box[0] = SaveManager.write_dict(path, d)
-			d.clear(), false, "autosave")
+			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
 	var ok: bool = write_dict(path, d)
 	Hitch.mark("save", h)
 	if ok:
 		_saved(path, parts)
+	else:
+		_failed()
 	return ok
 
 
@@ -426,6 +488,7 @@ func load_game() -> bool:
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
 	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
 	var d: Dictionary = {}
+	var damaged := false
 	for ext: String in ["", ".tmp", BACKUP_EXT]:
 		if FileAccess.file_exists(path + ext):
 			d = read_dict(path + ext)
@@ -434,10 +497,16 @@ func load_game() -> bool:
 					DirAccess.rename_absolute(path + ext, path)
 				break
 			d = {}
-			if ext == "":
-				# Out of the way, so the next save never rotates the unreadable file over the good backup.
-				var kept := set_aside(path, path)  # [O126] never over an older .broken
-				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, kept.get_file()])
+			damaged = true
+			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
+			# backup that may be partly recoverable. A half-written .tmp is left where it is.
+			if ext != ".tmp":
+				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
+				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
+	if damaged:
+		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
+			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
+		_notice_wait = NOTICE_DELAY
 	if d.is_empty():
 		return false
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
@@ -635,7 +704,19 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 	return {}
 
 
+## A compressed file ends with its magic word again. A half-written one does not, and reading it can
+## hand back stale memory that still parses, so it is refused before it is opened.
+static func whole_file(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 8:
+		return false
+	f.seek(f.get_length() - 4)
+	return f.get_buffer(4).get_string_from_ascii() == "GCPF"
+
+
 static func read_dict(path: String) -> Dictionary:
+	if not whole_file(path):
+		return {}
 	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		return {}

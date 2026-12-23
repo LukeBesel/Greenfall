@@ -1,5 +1,13 @@
 # Playtest report: real Windows laptop
 
+## For the next test on this laptop (lead, 22 December 2026)
+
+Test `6c2371a52` or later. Same steps as below, plus:
+
+1. **Set Low and High by hand** in Settings before each frame rate test. This copy already has saved settings, so the new automatic Low start for built-in graphics does not apply to it.
+2. **Second start after a normal play:** play about five minutes, quit from the menu, start again, and time title and New Game or Continue to playable. The game now closes faster, and we need to know whether that makes the next start slower.
+3. Write down: seconds of blank window, whether the first picture moves, any black or flashing picture in the first half minute, whether the last save is there after quitting, and how long quitting takes.
+
 Worst problems first. "Played" means real keyboard and mouse on the real screen. Anything found by reading code or by a scripted run is marked.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.

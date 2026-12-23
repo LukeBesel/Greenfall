@@ -306,7 +306,6 @@ func update(delta: float) -> void:
 		_report["probed"] = true
 		for h: int in _hexes():
 			print("[probe] hex %d hub=%d water=%d pieces=%d vol=%.0f slots=%d dist=%.0f" % [h, world.field.hex_hub[h], int(world.field.is_water(h)), world.field.hex_pieces[h].size(), world.field.hex_total[h], (world.garden.hex_slots.get(h, PackedInt32Array()) as PackedInt32Array).size(), world.field.hex_center(h).length()])
-		print("[probe] parts buried=%d" % world.field.part_pos.size())
 	_cooldown -= delta
 	_detour_t -= delta
 	_progress_t += delta
@@ -328,7 +327,7 @@ func update(delta: float) -> void:
 		return  # [v6pace] rocket in flight / the planet's exit
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
-	if p._cubing > 0.0 or p.detector.digging > 0.0:
+	if p._cubing > 0.0:
 		return
 	if _escape_t > 0.0:
 		_escape_t -= delta
@@ -2365,7 +2364,7 @@ func _snapshot() -> void:
 	var ngoals: int = world.goals.done_count() if world.get("goals") else 0
 	_log.append({"t": _now(), "pos": [snappedf(world.patch.global_position.x, 0.1), snappedf(world.patch.global_position.z, 0.1)], "escapes": _escapes, "remote_shops": _remote_shops, "cubes": snappedf(GameState.get_currency("cubes").to_float(), 1.0),
 		"rate": snappedf(GameState.income_rate(), 0.01), "earned": snappedf(BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float(), 1.0), "parts_cur": snappedf(GameState.get_currency("parts").to_float(), 0.1),  # [money]
-		"seeds": snappedf(GameState.get_currency("seeds").to_float(), 0.1), "parts": snappedf(GameState.get_currency("parts").to_float(), 1.0),
+		"parts": snappedf(GameState.get_currency("parts").to_float(), 1.0),
 		"hexes": world.field.cleaned_count, "hex_levels": lv, "robots": types, "hub": int(world.hub.level),
 		"task": _task, "research": Research.active_id(), "upgrades": int(GameState.stats.get("upgrades_bought", 0)),
 		"bots": _robot_health(), "goals": ngoals, "stats": _stat_pick(["research_done", "plants_bloomed", "garden_stipend", "air_filtered", "robots_built", "robot_bales", "bales_recycled", "plants_planted"]),
@@ -2385,9 +2384,9 @@ func _snapshot() -> void:
 			write_report()
 			SaveManager.save_game()
 			world.get_tree().quit()
-	print("[Autoplay] %5.1f min cubes=%d rate=%.2f/s partscur=%.0f seeds=%.0f parts=%d hexes=%d lv=%s robots=%s hub=%d task=%s goals=%d research=%s pos=%s esc=%d" % [_now() / 60.0,  # [money]
+	print("[Autoplay] %5.1f min cubes=%d rate=%.2f/s partscur=%.0f parts=%d hexes=%d lv=%s robots=%s hub=%d task=%s goals=%d research=%s pos=%s esc=%d" % [_now() / 60.0,  # [money]
 		int(GameState.get_currency("cubes").to_float()), GameState.income_rate(), GameState.get_currency("parts").to_float(),
-		GameState.get_currency("seeds").to_float(), GameState.parts.size(),
+		GameState.parts.size(),
 		world.field.cleaned_count, str(lv), str(types), int(world.hub.level), _task, ngoals, Research.active_id(), str(world.patch.global_position.snappedf(0.1)), _escapes])
 
 

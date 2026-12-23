@@ -126,6 +126,9 @@ var quality_auto: bool = false
 var quality_note: String = ""
 ## The first-play frame-time probe (systems/quality_probe.gd) ran (it only steps down once).
 var quality_probe_done: bool = false
+## The preset is the player's own answer: picked in Settings, or given to the title's question
+## (quality_offer). Saves from before this key cannot tell a choice from the old High default.
+var quality_asked: bool = false
 ## Pad button art: 0 automatic (from the controller's name), 1 Xbox, 2 PlayStation, 3 Steam Deck.
 var glyph_style: int = 0
 ## Right-stick camera speed multiplier (0.5..2).
@@ -401,6 +404,7 @@ func save_settings() -> void:
 	cfg.set_value("display", "quality_auto", quality_auto)  # [deck]
 	cfg.set_value("display", "quality_note", quality_note)
 	cfg.set_value("display", "quality_probe_done", quality_probe_done)
+	cfg.set_value("display", "quality_asked", quality_asked)
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
@@ -470,6 +474,7 @@ func load_settings() -> void:
 	quality_auto = _flag(cfg, "display", "quality_auto", false)  # [deck]
 	quality_note = str(cfg.get_value("display", "quality_note", ""))
 	quality_probe_done = _flag(cfg, "display", "quality_probe_done", false)
+	quality_asked = _flag(cfg, "display", "quality_asked", false)
 	glyph_style = clampi(int(_num(cfg, "controls", "glyph_style", 0)), 0, 3)
 	stick_sensitivity = clampf(_num(cfg, "controls", "stick_sensitivity", 1.0), 0.5, 2.0)
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
@@ -518,9 +523,24 @@ static func system_locale_for(os_locale: String) -> String:
 	return "en"
 
 
+## The language files are 1 MB each. The project's own translation list read all of them before the
+## first picture, on every start; now only the one in use is read (autoload/FirstPicture.gd has it
+## ready). Tests and tools (headless) switch languages freely: they get every file.
+func _load_translation(locale: String) -> void:
+	var want: Array = [locale]
+	if DisplayServer.get_name() == "headless":
+		want = LANGUAGES.map(func(e: Array) -> String: return e[0])
+	var have := TranslationServer.get_loaded_locales()
+	for l: String in want:
+		var path := "res://locale/%s.po" % l
+		if l != "" and not have.has(l) and ResourceLoader.exists(path):
+			TranslationServer.add_translation(load(path) as Translation)
+
+
 ## [l10n] Applies the language to TranslationServer. Controls showing a plain msgid update at once;
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
+	_load_translation(resolved_locale())
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
@@ -958,22 +978,22 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var renderer := RenderingServer.get_current_rendering_method()
 	if renderer != "forward_plus":
 		q = Quality.LOW
-	env.sdfgi_enabled = (q >= Quality.HIGH) and not env.has_meta("no_sdfgi")  # the globe lights its shade itself (SkyDirector)
+	env.sdfgi_enabled = false  # it makes a first launch build a second, larger set of every shader (docs/PERFORMANCE.md)
 	env.ssil_enabled = q >= Quality.HIGH
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM
 	env.volumetric_fog_enabled = q >= Quality.MEDIUM
 	env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
 	# Without GI the scene loses bounce light: lift ambient so Low still looks bright.
-	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
+	env.ambient_light_energy = 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
-		vp.use_taa = q >= Quality.HIGH
+		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)
 		# Compatibility lacks FXAA and TAA. Keep hardware coverage AA on its
 		# 3D pass instead. The UI still renders at native canvas resolution.
 		var compat := renderer == "gl_compatibility"
 		vp.msaa_3d = Viewport.MSAA_2X if compat else Viewport.MSAA_DISABLED
-		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM and not compat else Viewport.SCREEN_SPACE_AA_DISABLED
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if compat else (Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM else Viewport.SCREEN_SPACE_AA_SMAA)
 		vp.mesh_lod_threshold = [2.0, 1.5, 1.0, 0.5][q]
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096, 8192][q], true)
 	# [deck] Shadow filtering: fewer PCF taps on Low (still soft-edged).
@@ -1013,7 +1033,7 @@ func auto_detect_display(cfg: ConfigFile) -> void:
 	var d: Dictionary = QualityDetect.pick(QualityDetect.probe_info())
 	if not has_q:
 		# [v10ui] A new install starts on High (owner: "Default quality preset to high."). Only
-		# hardware that cannot run it (software GPU, Compatibility / Mobile renderer, Steam Deck)
+		# hardware that cannot run it (built-in PC graphics, software GPU, Compatibility / Mobile, Steam Deck)
 		# gets the detected Low and the frame-rate probe; High is not stepped down behind the
 		# player's back.
 		_detected_quality(d, not cfg.has_section_key("display", "render_scale"))
@@ -1061,6 +1081,23 @@ func set_quality_manual(q: int) -> void:
 	quality = clampi(q, 0, 3)
 	quality_auto = false
 	quality_probe_done = true
+	quality_asked = true
+
+
+## The lower preset to offer this install once, -1 for none: High was the start preset on every
+## computer until built-in PC graphics moved to Low, and it runs there at 8 to 13 FPS.
+func quality_offer() -> int:
+	if DisplayServer.get_name() == "headless" or no_write or settings_path != SETTINGS_PATH:
+		return -1
+	return QualityDetect.offer(QualityDetect.pick(QualityDetect.probe_info()), quality, quality_asked)
+
+
+## The player's answer to that offer. A render scale of their own stays.
+func answer_quality_offer(picked: Dictionary, lower: bool) -> void:
+	if lower:
+		_detected_quality(picked, is_equal_approx(render_scale, 1.0))
+	quality_asked = true
+	save_settings()
 
 
 ## Particle count multiplier for the current preset (Low halves bursts and rain).

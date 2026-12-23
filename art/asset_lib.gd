@@ -164,6 +164,8 @@ static func lite(full: Mesh, max_tris: int) -> Mesh:
 		arrays[Mesh.ARRAY_INDEX] = best
 		arrays[Mesh.ARRAY_BONES] = null
 		arrays[Mesh.ARRAY_WEIGHTS] = null
+		if best.size() < idx_full.size():
+			arrays = used_points(arrays)
 		@warning_ignore("integer_division")
 		total_lite += best.size() / 3
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -178,6 +180,112 @@ static func lite(full: Mesh, max_tris: int) -> Mesh:
 	_lite_by_rid[key] = out
 	_lite_src[key] = weakref(full)
 	return out
+
+
+## The same triangles without the points none of them uses. A light mesh used to keep every point of
+## the full one: 3.8 MB for 1,400 triangles, over a hundred such meshes. The outermost points stay
+## even if unused, so the mesh's box (which seats things on the ground) does not change.
+static func used_points(arrays: Array) -> Array:
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	if verts.is_empty() or idx.is_empty():
+		return arrays
+	var place := PackedInt32Array()
+	place.resize(verts.size())
+	place.fill(-1)
+	var keep := PackedInt32Array()
+	var index := PackedInt32Array()
+	index.resize(idx.size())
+	for i: int in idx.size():
+		var old: int = idx[i]
+		if place[old] < 0:
+			place[old] = keep.size()
+			keep.append(old)
+		index[i] = place[old]
+	# The first point on each side of the box.
+	var v0: Vector3 = verts[0]
+	var lx: float = v0.x
+	var ly: float = v0.y
+	var lz: float = v0.z
+	var hx: float = lx
+	var hy: float = ly
+	var hz: float = lz
+	var ends := PackedInt32Array([0, 0, 0, 0, 0, 0])
+	for i: int in verts.size():
+		var v: Vector3 = verts[i]
+		if v.x < lx:
+			lx = v.x
+			ends[0] = i
+		elif v.x > hx:
+			hx = v.x
+			ends[1] = i
+		if v.y < ly:
+			ly = v.y
+			ends[2] = i
+		elif v.y > hy:
+			hy = v.y
+			ends[3] = i
+		if v.z < lz:
+			lz = v.z
+			ends[4] = i
+		elif v.z > hz:
+			hz = v.z
+			ends[5] = i
+	for old: int in ends:
+		if place[old] < 0:
+			place[old] = keep.size()
+			keep.append(old)
+	if keep.size() >= verts.size():
+		return arrays
+	var out: Array = arrays.duplicate()
+	out[Mesh.ARRAY_INDEX] = index
+	for slot: int in Mesh.ARRAY_INDEX:
+		var src: Variant = arrays[slot]
+		if src is PackedVector3Array:
+			out[slot] = _pick3(src, keep)
+		elif src is PackedVector2Array:
+			out[slot] = _pick2(src, keep)
+		elif src is PackedColorArray:
+			out[slot] = _pick_color(src, keep)
+		elif src is PackedFloat32Array:  # tangents and custom data: several numbers a point
+			@warning_ignore("integer_division")
+			out[slot] = _pick_floats(src, keep, (src as PackedFloat32Array).size() / verts.size())
+		elif src != null:
+			return arrays  # a kind no model here has: leave the mesh as it was
+	return out
+
+
+static func _pick3(src: PackedVector3Array, keep: PackedInt32Array) -> PackedVector3Array:
+	var got := PackedVector3Array()
+	got.resize(keep.size())
+	for i: int in keep.size():
+		got[i] = src[keep[i]]
+	return got
+
+
+static func _pick2(src: PackedVector2Array, keep: PackedInt32Array) -> PackedVector2Array:
+	var got := PackedVector2Array()
+	got.resize(keep.size())
+	for i: int in keep.size():
+		got[i] = src[keep[i]]
+	return got
+
+
+static func _pick_color(src: PackedColorArray, keep: PackedInt32Array) -> PackedColorArray:
+	var got := PackedColorArray()
+	got.resize(keep.size())
+	for i: int in keep.size():
+		got[i] = src[keep[i]]
+	return got
+
+
+static func _pick_floats(src: PackedFloat32Array, keep: PackedInt32Array, per: int) -> PackedFloat32Array:
+	var got := PackedFloat32Array()
+	got.resize(keep.size() * per)
+	for i: int in keep.size():
+		for k: int in per:
+			got[i * per + k] = src[keep[i] * per + k]
+	return got
 
 
 static func model_aabb(id: String) -> AABB:

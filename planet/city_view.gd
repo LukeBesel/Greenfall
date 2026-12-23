@@ -408,7 +408,7 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 		if pass_i == 0:
 			# [deck] Bodies merge per 72 m cell (world-space shader: exact); detail meshes stay per
 			# block so their 240 m visibility range still measures from the block.
-			_static.merge(g.mesh(c), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
+			_static.merge(MeshData.of(g.arrays(c)), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
 			continue
 		var mi := MeshInstance3D.new()
 		mi.name = "Buildings%s_%d_%d" % ["" if pass_i == 0 else "Detail", key.x, key.y]
@@ -454,7 +454,7 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 		slabs = _dry_pieces(slabs)
 	for s: Rect2 in slabs:
 		if cell_fn.is_valid():  # [a2]
-			_static.merge(_walk_mesh(s, h), Transform3D.IDENTITY, ground_material, false, Vector3(s.get_center().x, h, s.get_center().y))
+			_static.merge(MeshData.of(_walk_surface(s, h).commit_to_arrays()), Transform3D.IDENTITY, ground_material, false, Vector3(s.get_center().x, h, s.get_center().y))
 		else:
 			var pm := PlaneMesh.new()
 			pm.size = s.size
@@ -516,11 +516,15 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 		var horiz: bool = absf(a.y - bb.y) < 0.01
 		curb_parts.append(ProcMesh.part(ProcMesh.box(Vector3(len_, curb_height, CURB_WIDTH) if horiz else Vector3(CURB_WIDTH, curb_height, len_)),
 			ProcMesh.xf(Vector3(mid.x, curb_y, mid.y))))
-	_static.merge(ProcMesh.merge(curb_parts), Transform3D.IDENTITY, _curb_mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
+	_static.merge(MeshData.of(ProcMesh.merged_arrays(curb_parts)), Transform3D.IDENTITY, _curb_mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
 
 
 ## [a2] A pavement slab as a grid of quads about 2.6 m a side, each corner with its owner cell.
 func _walk_mesh(s: Rect2, h: float) -> ArrayMesh:
+	return _walk_surface(s, h).commit()
+
+
+func _walk_surface(s: Rect2, h: float) -> SurfaceTool:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var nx: int = maxi(1, int(round(s.size.x / 2.6)))
@@ -536,7 +540,7 @@ func _walk_mesh(s: Rect2, h: float) -> ArrayMesh:
 				cell.append(int(cell_fn.call(x, z)))
 			TownRoad.quad(st, pts[0], pts[1], pts[2], pts[3], [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0], cell)
 	st.generate_tangents()
-	return st.commit()
+	return st
 
 
 ## [v3city] Slabs cut into pieces of at most 3 m, keeping only the dry ones.
@@ -759,7 +763,7 @@ func _build_fence(r: Rect2, partial: bool) -> void:
 				parts.append(ProcMesh.part(ProcMesh.cyl(0.006, 0.006, d4.length(), 3), Transform3D(_align_y(d4), c3)))
 			PropColliders.add_run(_prop_body, Vector3(p0.x, 0, p0.y), Vector3(p1.x, 0, p1.y), 1.8, 0.16)
 			k += run + _rng.randi_range(2, 3)  # the gap: two or three panels down
-	_static.merge(ProcMesh.merge(parts), Transform3D.IDENTITY, mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
+	_static.merge(MeshData.of(ProcMesh.merged_arrays(parts)), Transform3D.IDENTITY, mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
 
 
 ## Basis whose Y axis points along d (for rods between two points).

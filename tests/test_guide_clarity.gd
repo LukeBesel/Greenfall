@@ -10,8 +10,6 @@ var _cur: Dictionary
 
 
 func before_each() -> void:
-	# Digging is off in the game; these older tests still cover the dormant code.
-	PartDetector.DIGGING = true
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
@@ -20,7 +18,6 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	PartDetector.DIGGING = false
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.currencies = _cur
@@ -880,7 +877,6 @@ func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() ->
 	lumi.world = w
 	w.patch = lumi
 	lumi.position = bay.stand_point()
-	lumi.detector = autofree(PartDetector.new())
 	var controls := FeelProbe.FeelInput.new()
 	lumi.input = controls
 	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
@@ -1075,7 +1071,7 @@ func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: Stri
 		w.fleet.crew = autofree(SphereCrew.new())
 		w.fleet.crew.hub_cell = 17
 		if job == "hex10":
-			GameState.stats["hexes_cleaned"] = 5
+			GameState.stats["hexes_cleaned"] = 4
 			for i: int in 2:
 				w.fleet.crew.units.append({"hub": 17, "type": "scoopie", "role": "clean"})
 		assert_eq(o.parts_metal(), -1, "WREN has yet to send plans")
@@ -1229,7 +1225,7 @@ func test_each_base_name_appears_once_even_when_the_minimal_hud_fades() -> void:
 	assert_eq(hud._ground_line(), tr("HEX  %d%% CLEAN") % 0, "keep the working hex readout")
 
 
-func test_cleaning_and_regrowth_share_the_dock_and_yield_to_a_part_signal() -> void:
+func test_cleaning_and_regrowth_share_the_dock() -> void:
 	var was := AutoGrow.force
 	AutoGrow.force = 1
 	var w := _world()
@@ -1259,15 +1255,10 @@ func test_cleaning_and_regrowth_share_the_dock_and_yield_to_a_part_signal() -> v
 	assert_eq(hud.hotbar.ground_status, tr("Blooming"))
 	assert_true(hud.hotbar.ground_clean)
 	assert_eq(hud._short_level(0), tr("HEX  %s") % tr("Blooming").to_upper())
-	hud._signal_text = "Part"
-	hud._signal_strength = 1.0
-	hud._update_context(1.0, false)
-	assert_eq(hud._context.text, "Part")
-	assert_eq(hud.hotbar.ground_status, "")
 	AutoGrow.force = was
 
 
-func test_a_passive_part_yields_to_salvage_but_a_needed_or_identified_part_stays() -> void:
+func test_the_base_name_gives_way_while_scooping_and_running_to_the_bin() -> void:
 	var upgrades := GameState.upgrades
 	var was := AutoGrow.force
 	AutoGrow.force = 1
@@ -1280,29 +1271,11 @@ func test_a_passive_part_yields_to_salvage_but_a_needed_or_identified_part_stays
 	var lumi := Lumi.new()
 	w.add_child(lumi)
 	lumi._focus_hex = 0
-	var det := PartDetector.new()
-	det.process_mode = Node.PROCESS_MODE_DISABLED
-	det.patch = lumi
-	det.field = w.field
-	lumi.add_child(det)
-	lumi.detector = det
-	w.field.part_pos.append(Vector3.RIGHT * (0.385 * det.range_m()))
-	w.field.part_found.append(0)
-	w.field.part_rarity.append(0)
 	var hud := HUD.new()
 	hud.process_mode = Node.PROCESS_MODE_DISABLED
 	hud.patch = lumi
 	w.add_child(hud)
 	hud.world = w
-	var card := hud.goals.objective
-	card.objectives = _objectives(w, [])
-	card._price = {"cubes": 80.0}
-	det.readout_changed.connect(hud._on_signal)
-	det._process(0.25)
-	var lead := tr("BURIED PART  ·  SIGNAL %d%%") % 61
-	hud._update_context(0.5, true)
-	assert_eq(hud._context.text, lead)
-	assert_eq(hud._context.get_theme_color("font_color"), Hotbar.CYAN)
 	lumi.compartment.reserve(3.0)
 	hud._update_context(0.5, true)
 	assert_eq(hud.hotbar.ground_status, tr("HEX  %d%% CLEAN") % 25, "keep cleaning progress while scooping")
@@ -1311,49 +1284,14 @@ func test_a_passive_part_yields_to_salvage_but_a_needed_or_identified_part_stays
 	w.district_name = "Landing Yard"
 	hud._district_card.visible = false
 	hud._update_context(0.5, true)
-	assert_eq(hud._context.text, "", "keep the bin run clear of both the signal and the base name")
-	assert_true(PartDetector.strong_signal(lumi), "the lamp and detector keep working")
+	assert_eq(hud._context.text, "", "keep the bin run clear of the base name")
 	hud._update_context(0.5, false)
-	assert_eq(hud._context.text, lead, "the full HUD keeps the reading")
-	card._price = {"cubes": 80.0, "parts": 2.0}
-	hud._update_context(0.5, true)
-	assert_eq(hud._context.text, lead)
-	assert_eq(hud._context.get_theme_color("font_color"), UITheme.GOLD)
-	GameState.currencies["parts"] = BigNum.from_float(2.0)
-	hud._update_context(0.5, true)
-	assert_eq(hud._context.text, "", "only cubes are missing now")
-	GameState.upgrades = {"baler": 1}
-	hud._update_context(0.5, true)
-	assert_eq(hud._context.text, lead, "a partial load after the Baler needn't hide finds")
-	lumi._scoop_busy = 0.3
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.text, "")
-	lumi._scoop_busy = 0.0
-	lumi._cubing = 0.2
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.text, "", "keep the press clear")
-	lumi._cubing = 0.0
-	lumi.prompt = "pick_up"
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.text, "", "the next button press picks up a bale")
-	lumi.prompt = ""
-	lumi._scoop_busy = 0.3
-	w.field.part_pos[0] = Vector3.RIGHT * 3.5
-	det._process(0.1)
-	hud._update_context(0.1, true)
-	assert_string_contains(hud._context.text, "3.5 m")
-	assert_true(hud._finder.visible)
-	assert_eq(hud._find_ink, UITheme.rarity_color(0))
-	assert_gt(hud._context.get_theme_color("font_color").get_luminance(), UITheme.rarity_color(0).get_luminance())
-	assert_almost_eq(hud._find_fill, det.strength, 0.005)
-	hud._on_signal("", Color.WHITE, 0.0)
-	hud._update_context(0.25, true)
-	assert_false(hud._finder.visible, "ground names never inherit the detector")
+	assert_eq(hud._context.text, tr("%s  BASE") % "LANDING YARD", "the full HUD keeps it")
 	GameState.upgrades = upgrades
 	AutoGrow.force = was
 
 
-func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent_signal() -> void:
+func test_720p_press_key_shares_space_with_radio_and_gives_way_to_a_prompt() -> void:
 	var view := SubViewport.new()
 	view.size = Vector2i(1280, 720)
 	add_child_autofree(view)
@@ -1362,15 +1300,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	camera.make_current()
 	var lumi := Lumi.new()
 	view.add_child(lumi)
-	var det := PartDetector.new()
-	det.patch = lumi
-	det.field = HexField.new()
-	det.field.part_pos.append(Vector3.RIGHT * 4.0)
-	det.field.part_found.append(0)
-	det.field.part_rarity.append(0)
-	det.process_mode = Node.PROCESS_MODE_DISABLED
-	lumi.add_child(det)
-	lumi.detector = det
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var hud := HUD.new()
 	hud.process_mode = Node.PROCESS_MODE_DISABLED
@@ -1382,9 +1311,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	speech.process_mode = Node.PROCESS_MODE_DISABLED
 	view.add_child(speech)
 	await get_tree().process_frame
-	det.readout_changed.connect(hud._on_signal)
-	det._process(0.25)
-	assert_true(PartDetector.strong_signal(lumi))
 	# The occupied regions in the 720p play view, with both WREN and music.
 	speech._phase = 2
 	speech._cur = {"text": "Watch your red lamp."}
@@ -1398,11 +1324,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	hud.now_playing.size = deck.size
 	hud.now_playing.global_position = deck.position
 	bubble.global_position = Subtitles.message_with_music(canvas, Subtitles.radio_origin(canvas, bubble.size), bubble.size, deck)
-	hud._update_context(4.5, true)
-	assert_false(hud._context.get_global_rect().intersects(bubble.get_global_rect()))
-	assert_gt(hud._context.modulate.a, 0.9, "the explanation and the actual signal can be seen together")
-	# The same signal was competing with the time-sensitive Perfect cue
-	# in the first sale. The lamp stays real and the bearing clock waits.
 	var upgrades := GameState.upgrades
 	GameState.upgrades = {"baler": 1}
 	lumi.input = PlayerInput.new()
@@ -1412,9 +1333,6 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	hud._refresh_prompt()
 	hud.hotbar._process(0.016)
 	assert_true(hud.hotbar.press_on_screen())
-	hud._update_context(0.55, true)
-	assert_eq(hud._context.modulate.a, 0.0)
-	assert_true(PartDetector.strong_signal(lumi))
 	# The key and check borrow the interaction line while the radio hides the dock.
 	hud._refresh_prompt()
 	hud.hotbar._process(0.016)
@@ -1434,7 +1352,7 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	hud.now_playing.global_position = deck.position
 	hud.hotbar._process(0.016)
 	assert_true(hud.hotbar.press_on_screen())
-	for kind: String in [tr("E   Open the workbench"), "dig"]:
+	for kind: String in [tr("E   Open the workbench"), "shard"]:
 		lumi.prompt = kind
 		hud._refresh_prompt()
 		hud.hotbar._process(0.016)
@@ -1453,24 +1371,7 @@ func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent
 	hud.hotbar.set_hopper(0, lumi.capacity())
 	hud.hotbar._process(0.016)
 	assert_false(hud.guide_panels().has(prompt.get_global_rect()), "a free prompt line releases its space")
-	hud._update_context(0.6, true)
-	assert_gt(hud._context.modulate.a, 0.9)
 	GameState.upgrades = upgrades
-	det.field.part_pos[0] = Vector3.RIGHT
-	hud._update_context(0.2, true)
-	hud._prompt.text = "Dig"
-	hud._update_context(0.2, true)
-	assert_eq(hud._context.modulate.a, 0.0, "just one action cue during dialogue")
-	hud._prompt.text = ""
-	det.field.part_pos[0] = Vector3.RIGHT * 4.0
-	hud._update_context(6.0, true)
-	bubble.global_position = hud._context.global_position
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.modulate.a, 0.0, "no signal over wider subtitles")
-	bubble.visible = false
-	hud.now_playing.global_position = hud._context.global_position
-	hud._update_context(0.1, true)
-	assert_eq(hud._context.modulate.a, 0.0, "no signal over a raised music control")
 
 
 func test_local_and_field_salvage_each_count_once_towards_streak() -> void:
@@ -1831,8 +1732,8 @@ func test_leaving_for_the_first_glowing_hex_defers_only_the_incidental_bench_lab
 	label._process(0.2)
 	assert_eq(label._alpha, 0.0, "gone within six frames at 30 fps")
 	assert_eq(lumi.prompt, tr("E   Open the workbench"), "interaction stays live")
-	hud.prompt_override = "dig"
-	assert_eq(hud._prompt.text, hud._prompt_text("dig"))
+	hud.prompt_override = "shard"
+	assert_eq(hud._prompt.text, hud._prompt_text("shard"))
 	hud.prompt_override = ""
 	for speed: Vector3 in [Vector3.ZERO, -outward, Vector3.UP]:
 		lumi.sphere_motor.hv = speed
@@ -2214,46 +2115,6 @@ func test_shore_tutorial_chooses_dry_salvage_over_closer_floating_junk() -> void
 	assert_eq(tutorial._pickup_target(field, Vector3.ZERO).get("pos"), field.piece_pos[1])
 	field.hex_water[1] = 1
 	assert_true(tutorial._pickup_target(field, Vector3.ZERO).is_empty())
-
-
-func test_dig_gauge_tracks_the_find_and_clears_after_one_payment() -> void:
-	var w := _world()
-	w.field = _field([1])
-	var lumi := Lumi.new()
-	w.add_child(lumi)
-	var det := PartDetector.new()
-	det.process_mode = Node.PROCESS_MODE_DISABLED
-	det.patch = lumi
-	det.field = w.field
-	lumi.add_child(det)
-	lumi.detector = det
-	w.field.part_pos.append(Vector3.RIGHT * 0.7)
-	w.field.part_found.append(0)
-	w.field.part_rarity.append(0)
-	det.target = 0
-	det.identified = true
-	det.strength = 0.95
-	var claims := []
-	var collect := func(id: int) -> void: claims.append(id)
-	watch_signals(det)
-	det.dig(collect)
-	var total := det.digging
-	var anim := det._dig_tween
-	anim.pause()
-	anim.custom_step(total * 0.5)
-	assert_almost_eq(det.dig_progress(), 0.5, 0.01)
-	assert_eq(claims, [])
-	assert_eq(w.field.part_found[0], 0)
-	det.dig(collect)
-	assert_same(det._dig_tween, anim)
-	anim.custom_step(total)
-	assert_eq(claims, [0])
-	assert_eq(w.field.part_found[0], 1)
-	assert_eq(det.dig_progress(), 0.0)
-	assert_eq(det.target, -1)
-	assert_false(det.identified)
-	assert_eq(det.strength, 0.0)
-	assert_signal_emitted_with_parameters(det, "readout_changed", ["", Color.WHITE, 0.0])
 
 
 func test_yard_beam_recovers_when_a_robot_clears_the_last_nearby_target() -> void:

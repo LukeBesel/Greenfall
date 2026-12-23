@@ -31,6 +31,7 @@ var _save: Dictionary = {}
 ## Intro fade start (wall clock: the first frames can be very slow while shaders compile, and
 ## engine delta is clamped then, so a tween could still be dark seconds later).
 var _intro_ms: int = -1
+var building: bool = false  # a first launch compiles the title's shaders first; the loader waits (ui/loading_screen.gd)
 
 
 func _ready() -> void:
@@ -41,6 +42,8 @@ func _ready() -> void:
 		TitleWalk.attach(get_tree())
 	if DevHooks.has("walk-pad-title"):  # [g4pad] the title played with a controller alone (tools/walk_pad_title.gd)
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
+		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		UIAuditRun.attach_title(get_tree())
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
@@ -53,8 +56,36 @@ func _ready() -> void:
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
+	building = true
+	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
+	await ShaderPreheat.title()
+	process_mode = Node.PROCESS_MODE_INHERIT
 	_build_stage()
 	_build_ui()
+	building = false
+	_offer_quality()
+
+
+## An install from before built-in graphics started on Low still runs on High. Its settings file does
+## not say whether the player chose that, so the title asks, once.
+func _offer_quality() -> void:
+	var low: int = Settings.quality_offer() if DevHooks.args.is_empty() else -1
+	if low < 0:
+		return
+	while Loader.active:  # not under the loading screen
+		await get_tree().process_frame
+	if not is_inside_tree() or _leaving:
+		return
+	var now_name: String = QualityDetect.preset_name(Settings.quality)
+	var low_name: String = QualityDetect.preset_name(low)
+	var box := ChoiceBox.ask(tr("Graphics"),
+		tr("Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings.").format({"now": now_name, "low": low_name}),
+		[tr("Keep {preset}").format({"preset": now_name}), tr("Use {preset}").format({"preset": low_name})], false)
+	box.chosen.connect(func(i: int) -> void:
+		Settings.answer_quality_offer(QualityDetect.pick(QualityDetect.probe_info()), i == 1)
+		if i == 1:
+			Settings.apply_display()
+			Settings.apply_quality_to_tree(self))
 
 
 # --- 3D stage -------------------------------------------------------------------------
@@ -100,6 +131,7 @@ func _build_stage() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	env.set_meta("no_sdfgi", true)  # SDFGI made the first launch build a second, larger set of every shader: 67 s more
 	Settings.apply_render_quality(env, get_viewport())
 	env.fog_density = 1.0
 	env.ambient_light_energy *= 0.8
@@ -424,7 +456,7 @@ func _build_ui() -> void:
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
-	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
+	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
 	_all_buttons = buttons
 	_chain_focus(buttons)
 	var spacer2 := Control.new()

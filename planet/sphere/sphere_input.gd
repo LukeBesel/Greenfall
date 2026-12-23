@@ -36,6 +36,7 @@ var _scoop_on: bool = false       # the scoop's button counts as down for play t
 var _scoop_at_off: bool = false   # it was down when a screen took the keys
 var _scoop_block: bool = false    # a press that began while the keys were away: not until let go
 var _scoop_press_t: float = 0.0
+var _back_t: float = 0.0          # how long the click that brought the window back is held
 var _press_turned_on: bool = false
 var _interact_now: bool = false
 var _interact_left: float = 0.0
@@ -106,6 +107,34 @@ func update(delta: float) -> void:
 	_sample_move()
 
 
+## A full screen is still up, or the window is in the background, where a controller goes on
+## sending. The old TV and the telescope's eyepiece are not in the world's own list of screens.
+func keys_withheld() -> bool:
+	return _screens_up() if _held < 0 else _held == 1
+
+
+## Lumi's physics tick asks about 29 times whether a screen is up. For the length of that tick the
+## answer from its start stands.
+var _held: int = -1
+
+func hold_screens(on: bool) -> void:
+	_held = int(_screens_up()) if on else -1
+
+
+func _screens_up() -> bool:
+	if InputGuard.away:
+		return true
+	if not is_instance_valid(body) and _find_body() == null:
+		return false
+	var w: Variant = body.get("world")
+	if not is_instance_valid(w):
+		return false
+	if (w as Object).has_method("any_screen_open") and bool((w as Object).call("any_screen_open")):
+		return true
+	var eggs: Variant = (w as Object).get("eggs")
+	return is_instance_valid(eggs) and (is_instance_valid(eggs.get("_tv")) or is_instance_valid(eggs.get("_peek")))
+
+
 ## A screen or a film took the keys or gave them back, or the window lost focus: what was held in
 ## memory is dropped. Called each physics tick by update() and each frame by InputGuard (the pause
 ## menu stops the ticks).
@@ -119,10 +148,11 @@ func _sync() -> void:
 		InputGuard.release_orphans(OWN_ACTIONS)
 	elif enabled and not _was_enabled:
 		var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
-		if (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
+		if not InputGuard.click_back and (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
 			_scoop_block = true  # pressed while the keys were away (the click that closed a screen)
 		_drop_latched()
 		InputGuard.release_orphans(OWN_ACTIONS)
+		swallow()  # the press that closed the last screen does nothing in play
 	_was_enabled = enabled
 
 
@@ -138,16 +168,22 @@ func _drop_latched() -> void:
 func _update_scoop(delta: float) -> void:
 	var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
 	var down: bool = _scoop_trig.feed(raw, InputFeel.num("trigger_press"), InputFeel.num("trigger_release"))
+	# The click that brought the window back: a tap does nothing, held on it scoops.
+	var back: bool = InputGuard.click_back
+	_back_t = _back_t + delta if back and down else 0.0
 	if not down:
 		_scoop_block = false
+		InputGuard.click_back = false
+		# A tap that began and ended between two ticks (a slow computer) still counts as one tick held.
+		down = not back and not _scoop_on and raw <= 0.0 and enabled and _fresh() and InputMap.has_action("scoop") and Input.is_action_just_pressed("scoop")
 	var was: bool = _scoop_on
-	_scoop_on = down and enabled and not _scoop_block
+	_scoop_on = down and enabled and not _scoop_block and (not back or _back_t >= InputFeel.num("scoop_tap_s"))
 	if _scoop_on:
 		_scoop_press_t += delta
 	if Settings.hold_to_scoop:
 		return
 	if _scoop_on and not was:
-		_scoop_press_t = 0.0
+		_scoop_press_t = _back_t
 		_press_turned_on = not _scoop_toggled
 		_scoop_toggled = not _scoop_toggled
 	elif was and not _scoop_on:

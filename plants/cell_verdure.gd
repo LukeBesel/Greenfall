@@ -384,13 +384,18 @@ func _build_meshes() -> void:
 func triangles() -> int:
 	var n: int = 0
 	for k: Dictionary in _kinds:
-		var mm: MultiMesh = k["mm"]
-		var per: int = 0
-		for si: int in mm.mesh.get_surface_count():
-			var a: Array = mm.mesh.surface_get_arrays(si)
-			@warning_ignore("integer_division")
-			per += (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 if a[Mesh.ARRAY_INDEX] != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
-		n += per * (int(k["top"]) - (k["free"] as Array).size())
+		n += int(k["tris"]) * (int(k["top"]) - (k["free"] as Array).size())
+	return n
+
+
+## Counted once per kind. Reading the meshes back from the graphics card on every frame that wrote
+## plants held each of those frames for about 30 ms, and for over a second in a grown town.
+static func _tris_of(mesh: Mesh) -> int:
+	var n: int = 0
+	for si: int in mesh.get_surface_count():
+		var a: Array = mesh.surface_get_arrays(si)
+		@warning_ignore("integer_division")
+		n += (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 if a[Mesh.ARRAY_INDEX] != null else (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
 	return n
 
 
@@ -413,7 +418,7 @@ func _kind(nm: String, count: int, mat: Material, shadow: bool) -> void:
 	add_child(mi)
 	var free: Array[int] = []
 	_kind_of[nm] = _kinds.size()
-	_kinds.append({"name": nm, "mm": mm, "free": free, "top": 0, "cap": count})
+	_kinds.append({"name": nm, "mm": mm, "free": free, "top": 0, "cap": count, "tris": _tris_of(mm.mesh)})
 
 
 func _process(delta: float) -> void:
