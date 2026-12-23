@@ -5,6 +5,8 @@ extends ParcelWork
 
 const ROW_M: float = 30.0           # the windbreak's middle, from the pad
 const ROW_LONG: float = 17.0        # half its length
+const LOOK_A := Vector3(ROW_LONG + 7.0, 2.0, 5.0)   # the last look goes from here, seen from the row's middle,
+const LOOK_B := Vector3(ROW_LONG + 9.0, 4.6, 13.0)  # to here
 const ROW_WIDE: float = 7.0
 const TREE_GAP: float = 3.2
 const GROW_S: float = 10800.0       # from a young tree to a grown one
@@ -188,9 +190,29 @@ func _plant() -> void:
 	tree.scale = full * 0.05
 	tree.create_tween().tween_property(tree, "scale", full, 1.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if row.size() >= trees(def):
-		await finish(_air * Vector3(ROW_LONG + 7.0, 2.0, 5.0), _air * Vector3(ROW_LONG + 9.0, 4.6, 13.0), _air * Vector3(0.0, 1.6, 2.0))
+		var side: Vector3 = _open_side()
+		await finish(_air * (LOOK_A * side), _air * (LOOK_B * side), _air * (Vector3(0.0, 1.6, 2.0) * side))
 		free_thing(_ghost)
 		_ghost = null
+
+
+## The corner of the row the last look is taken from: the one with the fewest walls and wrecks in the way.
+func _open_side() -> Vector3:
+	var space := get_viewport().world_3d.direct_space_state
+	var best := Vector3.ONE
+	var least: int = 1 << 20
+	for side: Vector3 in [Vector3(1, 1, 1), Vector3(-1, 1, 1), Vector3(1, 1, -1), Vector3(-1, 1, -1)]:
+		var shut: int = 0
+		for eye: Vector3 in [LOOK_A, LOOK_A.lerp(LOOK_B, 0.5), LOOK_B]:
+			for k: int in range(-2, 3):
+				# From the row to the eye: a ray that starts inside a solid does not see it.
+				var rq := PhysicsRayQueryParameters3D.create(_air * Vector3(k * ROW_LONG / 3.0, 2.4, 0.0), _air * (eye * side), PhysLayers.SOLID | PhysLayers.WORLD | PhysLayers.MOUND)
+				if not space.intersect_ray(rq).is_empty():
+					shut += 1
+		if shut < least:
+			least = shut
+			best = side
+	return best
 
 
 ## The windbreak, grown as far as its time.
