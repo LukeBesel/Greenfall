@@ -751,6 +751,25 @@ func _audit(root: Node, label: String = "", may_be_bare: bool = false, scan: boo
 			if not seen.has(g.get_instance_id()):
 				seen[g.get_instance_id()] = true
 				queue.append(g)
+	# What a button leads to can depend on where the player comes from: the radio's Play is dead while
+	# a CD that can't be played is picked. For one still missing, go straight on from every control.
+	var lost := func() -> bool: return want.any(func(w: Variant) -> bool:
+		return is_instance_valid(w) and (w as Control).is_visible_in_tree() and not seen.has((w as Control).get_instance_id()))
+	for w: Variant in want:
+		for dir: JoyButton in DPAD:
+			if not lost.call() or not is_instance_valid(w) or not (w as Control).is_visible_in_tree() or not seen.has((w as Control).get_instance_id()):
+				break
+			(w as Control).grab_focus()
+			await get_tree().process_frame
+			for step: int in 4:
+				var at: Control = _focus()
+				if at == null or at is LineEdit or (at is Range and dir in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]):
+					break
+				await _press(dir, 1)
+				var to: Control = _focus()
+				if to == null or to == at or not (to == root or root.is_ancestor_of(to)):
+					break
+				seen[to.get_instance_id()] = true
 	var missed: Array[String] = []
 	for w: Variant in want:
 		if is_instance_valid(w) and (w as Control).is_visible_in_tree() and not seen.has((w as Control).get_instance_id()):

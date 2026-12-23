@@ -593,7 +593,11 @@ func _extra_screens() -> Array[Dictionary]:
 			get_tree().paused = true  # as the ending does (story/verdance_ending.gd): the HUD and WREN step away
 			EventBus.ui_modal_changed.emit(true)
 			(w.get("hud") as CanvasLayer).visible = false  # and the compass with it
-			numbers[0] = EndingStats.open(w),
+			numbers[0] = EndingStats.open(w)
+			(numbers[0] as EndingStats).closed.connect(func() -> void:  # and gives it all back
+				get_tree().paused = false
+				(w.get("hud") as CanvasLayer).visible = true
+				EventBus.ui_modal_changed.emit(false)),
 		"close": func() -> void:
 			if is_instance_valid(numbers[0]):
 				numbers[0].queue_free()
@@ -658,23 +662,28 @@ func _extra_screens() -> Array[Dictionary]:
 			w.add_child(cl)
 			cl.add_child(wp)
 			worlds[0] = wp
+			wp.closed.connect(func() -> void:
+				cl.queue_free()
+				ProfileSlots.dev_summaries.clear()
+				_later(false))
 			wp.open_picker(),
 		"close": func() -> void:
 			(worlds[0] as Node).get_parent().queue_free()
 			ProfileSlots.dev_summaries.clear()
 			_later(false),
-		"is_open": func() -> bool: return worlds[0] != null})
+		"is_open": func() -> bool: return is_instance_valid(worlds[0]) and (worlds[0] as WorldPicker).visible})
 	var tv: Array = [null]
 	out.append({"name": "telescope", "root": func() -> Node: return tv[0],
 		"open": func() -> void:
 			var v := TelescopeView.new()
 			w.add_child(v)
 			tv[0] = v
+			v.closed.connect(v.queue_free)
 			v.open_view(),
 		"close": func() -> void:
 			(tv[0] as TelescopeView).close_view()
 			(tv[0] as Node).queue_free(),
-		"is_open": func() -> bool: return tv[0] != null})
+		"is_open": func() -> bool: return is_instance_valid(tv[0]) and (tv[0] as TelescopeView).is_open})
 	var ph: PhotoMode = w.get("photo") as PhotoMode
 	if ph:
 		out.append({"name": "photo", "root": func() -> Node: return ph,
@@ -697,7 +706,6 @@ func _extra_screens() -> Array[Dictionary]:
 				row.song = "sunbaked"
 				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
 				row._name.text = tr(Tunes.title(row.song))
-				row._fraction = 0.4
 				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
 					b.focus_mode = Control.FOCUS_NONE
 				var refit := func() -> void: row._fit((row.get_parent() as Control).size)
