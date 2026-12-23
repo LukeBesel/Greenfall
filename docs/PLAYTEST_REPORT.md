@@ -43,6 +43,20 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 
 Found by reading code, not reproduced yet. Nothing stops a second copy of the game, and saving never checks what is on disk (`autoload/SaveManager.gd`). So an older window can write over a newer save, and over its backup. I had two copies open by accident today. A fix is being made on `team/playtest-saves`.
 
+### For job 5: likely bugs in the sled and the boost
+
+Found by reading 77efd212. **None of them has been tried in the game yet**; that comes next. Surest first.
+
+1. **E gets on the sled although the screen offers something else.** The sled takes E whenever it is within 3 m (`player/vehicle.gd:140`), but the prompt puts the workbench, machines and rocket first (`scenes/slice_orbit.gd:633`). Try: ride to the workbench, get off, press E at "Open the workbench".
+2. **A save during a call leaves the sled in the air.** Its height in flight is saved and put back (`planet/sites/orbit_sites.gd:1014`, `:1030`), and nothing lowers it. Try: Juno, Call vehicle, Esc within a second, quit to the title, Continue.
+3. **Getting off at speed throws Lumi far.** He keeps the sled's speed (`player/vehicle.gd:237`): about 23 m at level 1 boost and 55 m at level 3, by calculation. This may be on purpose.
+4. **The double tap survives the pause menu.** `planet/sphere/sphere_input.gd:212` does not clear it. Try: double-tap and hold W, Esc, let go, hold W again, Esc. Lumi should walk, but boosts.
+5. **Getting off in mid-air parks the sled there** (`player/vehicle.gd:249`).
+6. **A called sled flies in a straight line, through buildings** (`player/sled_call.gd:97`).
+7. **On planets with heat or cold, holding boost while the thermostat refuses it still uses up the charge** (`player/patch.gd:738`).
+
+The job list says beetles take cubes' worth of junk. In the code a bump shakes at most 0.9 units out of the chest, and they can be scooped back.
+
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
 **Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
