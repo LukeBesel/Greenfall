@@ -42,6 +42,7 @@ const YARD_FAR: float = 44.0
 const YARD_CLEAR: float = 22.0        # and this far from the rocket
 const KELP_IN: float = 0.54         # how far from the shore into the hex the kelp stands
 const BED_M: float = 0.6            # SphereTerrain.water_drop: how deep it stands
+const LANES: Array[float] = [-6.8, -3.4, 0.0, 3.4, 6.8]  # as wide as the robots walk (ParcelWork)
 const SHORE_REACH: float = 6.0
 
 var _x: Transform3D                 # the garden's place
@@ -182,6 +183,28 @@ func set_out() -> void:
 			var down: float = _bed(_offers[i].global_position, str(def["offers"][i]) != "moss")
 			for part: Node3D in _offers[i].get_children():
 				part.position.y += down
+
+
+## Free for every lane the robots walk, not only the middle one, and by the sea only as far as the land goes.
+func _free_m(mid: Vector3, dir: Vector3, far: float) -> float:
+	var free: float = super(mid, dir, far)
+	var across: Vector3 = mid.normalized().cross(dir).normalized()
+	var up: Vector3 = mid.normalized() * 0.9
+	for lane: float in LANES:  # the base's stations are props, not walls
+		var from: Vector3 = mid + dir * 5.0 + across * lane + up
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + dir * (far - 5.0), PhysLayers.SOLID))
+		if not hit.is_empty():
+			free = minf(free, 5.0 + from.distance_to(hit["position"]))
+	var yard: TideSite = _yard()
+	if yard == null:
+		return free
+	var into: Transform3D = yard.global_transform.affine_inverse()
+	for out: int in range(5, int(free) + 1):
+		for lane: float in LANES:
+			var l: Vector3 = into * (mid + dir * out + across * lane)
+			if not yard._on_deck(Vector3(l.x, 0, l.z)) and yard.bed_at(l.x, l.z).x < TideSite.SEA_Y:
+				return out
+	return free
 
 
 func _far_and_dirty(c: int, mid: Vector3) -> float:
