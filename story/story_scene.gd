@@ -33,6 +33,19 @@ static func busy(w: Node) -> bool:
 	return is_instance_valid(eggs) and (is_instance_valid(eggs.get("_tv")) or is_instance_valid(eggs.get("_peek")))
 
 
+## A screen is up that leaves the game running: the map, the rocket's list, or one of Juno's pages (the
+## goals, the robots from above). No picture starts over it: it kept its keys and tabs in the middle
+## of the film, and closing it gave Lumi's controls back there.
+static func screen_up(w: Node) -> bool:
+	if not is_instance_valid(w):
+		return false
+	var orbit: Variant = w.get("orbit")
+	if orbit is SliceOrbit and (orbit as SliceOrbit).overlay_open():
+		return true
+	var juno := JunoHub.of(w)
+	return juno != null and juno.is_open
+
+
 ## Lumi's controls and the camera, together. On the round world the camera is the orbit's: scenes
 ## that only looked for `world.cam` (the flat game's, null here) left it turning behind the picture.
 static func set_input(w: Node, on: bool) -> void:

@@ -532,10 +532,10 @@ func _quiet() -> bool:
 		return false
 	# Local shuttle hops leave the world running. The final block can
 	# be cleared in those seconds, or behind the rocket and map overlays.
+	if StoryScene.screen_up(world):
+		return false
 	var orbit := world.get("orbit") as SliceOrbit
 	if orbit:
-		if orbit.overlay_open():
-			return false
 		if orbit.sites and orbit.sites.hop and orbit.sites.hop.flying:
 			return false
 	return true
