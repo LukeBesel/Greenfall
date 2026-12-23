@@ -2,7 +2,7 @@
 
 Requested by Lucas (job 5 of docs/PLAYTEST_TASKS.md)
 
-**State:** team/lead 4d873be9 is merged in. Nothing has run since that merge: the last test turns are in progress. The numbers below are from before it, and from before the six fixes of the second review (bugs 11 to 16), which have not run at all yet.
+**State:** team/lead 4d873be9 is merged in. Nothing has run since that merge: the last test turns are in progress. The numbers below are from before it, and from before the fixes of the second and third review (bugs 11 to 17), which have not run at all yet.
 
 ## What was wrong
 
@@ -19,11 +19,12 @@ Requested by Lucas (job 5 of docs/PLAYTEST_TASKS.md)
 | 9 | A called sled flew through houses | game: 149 of 384 straight lines in four towns run through something solid | 50e54fc8, and 939780c1 for bases (all houses are one body) and roofs |
 | 10 | On a slope the ground itself counted as an obstacle, so Lumi got off on top of the sled. A parked sled could be moved away | test: 0.03 m from the sled on a slope of 31 degrees. The moved sled: by reading | 30287a5c |
 | 11 | Brought to Lumi on an islet, the sled was sunk 0.55 m into the ground. This branch brought it out: until 30287a5c the look for a buried sled moved it out again | by reading | 4950073b |
-| 12 | Off on a low heap, the sled came out of it on any side, up to about 5 m from Lumi. A side effect of bug 4's fix | by reading | 837c53ce |
+| 12 | Off on a low heap, the sled came out of it on any side, up to about 5 m from Lumi. A side effect of bug 4's fix | by reading | 837c53ce, and 1c03b8c8: with only its nose against a fence it stays where it is |
 | 13 | A junk wreck (stove, barrel, tank) still passed for a floor, so the sled hung there once it was gone | by reading | 394ff8da |
-| 14 | A sled that an older save had left in mid-air stayed there | by reading | 854cb2ee |
-| 15 | Beside the radio, which takes E before the workbench does, E neither opened the workbench nor rode the sled. A side effect of bug 5's fix | by reading | 0fd01b1b |
-| 16 | At Rime's bases (and a little at Ochre's) a called sled landed inside the snow drift, and one parked on a slope of it counted as buried. Bug 7's fix did not hold there | by reading | 00e9fe37 |
+| 14 | A sled that an older save had left in mid-air stayed there | by reading | 854cb2ee, and 025b33b9: between bases it waits until the piers and causeways are there |
+| 15 | Beside the radio, which takes E before the workbench does, E neither opened the workbench nor rode the sled. A side effect of bug 5's fix | by reading | 0fd01b1b, and 78d9b8f0: the rocket's own list does not count |
+| 16 | At Rime's bases (and a little at Ochre's) a called sled landed inside the snow drift, and one parked on a slope of it counted as buried. Bug 7's fix did not hold there | by reading | 00e9fe37, and 5e58be0e (no roof or tank more than 1 m over Lumi), f742e4b8 (under a roof is a place too) |
+| 17 | On those planets the rescue from a pocket could put Lumi under the high deck Lumi stood on, or under a drift | by reading | 6e9f51d2 |
 
 Each commit has its own test. 12eb3999 is the probe for the real game. The commits build on each other in the order of the branch, so a branch for one bug may need small merges in `player/vehicle.gd`, `player/sled_call.gd` and the two test files.
 
@@ -35,8 +36,8 @@ Three other likely bugs from the report were fixed on team/lead already: a save 
 - Right after a ride the workbench has E, as the rocket does, until it has been open. Beside either of them Lumi steps off towards it.
 - Beside a parked sled the screen says what E does.
 - A called sled lands on the deck. When a house is in its way it takes the next side round, else it comes from right above, or from just under a roof.
-- A sled that comes out of a heap is looked for a place on Lumi's side. One with nothing under it comes down, but at a base that has not been built yet after Continue it waits for that.
-- On planets whose bases have ground of their own (Rime, Ochre, Anvil, Tidewell) a called sled goes by the surface at the asked place's own height, and only under open sky. Called from under a roof there, it lands on the nearest open ground outside.
+- A sled that comes out of a heap is looked for a place on Lumi's side. One with nothing under it comes down, but after Continue it waits until the base or the pier it stands on has been built, and it does so within 40 m of Lumi only.
+- On planets whose bases have ground of their own (Rime, Ochre, Anvil, Tidewell) a called sled goes by the surface at the asked place's own height, up to 1 m over Lumi. A roof Lumi can stand under is fine, the inside of a drift is not.
 - The collider of the planet's ground is in the group "ground" now, which every look for obstacles already skips. So near Lumi, objective targets, eggs and the rescue from pockets also take a slope Lumi can walk up for open ground.
 - The same goes for the last trash of a hex (`HexLeftovers.why`): on a slope Lumi can climb it no longer counts as out of reach, so those hexes no longer turn clean early.
 
@@ -55,9 +56,9 @@ Godot 4.7.2 on the Windows laptop, headless, on 407bd98b: before the merge, and 
 - Tidewell, real game, all 12 bases, two calls each: the sled landed 2.6 m from Lumi every time, at Lumi's height, in nothing solid. In ten of the 24 that was on a deck 0.75 m up.
 - No script errors in the two game runs. Both end with messages about leaked resources at exit. I have not compared those with team/lead.
 
-In progress, after the merge and the second review: the import, the 29 new tests (with the fixes, on team/lead's sources, and on this branch as it was before the review), a start of the game in a window, the touched files' tests again, the rides, workbench and calls in the start town with the time one look for a way in takes, and the calls at Tidewell's bases, which go by the new way of bug 16 now.
+In progress, after the merge and the reviews: the import, the 36 new tests (with the fixes, on team/lead's sources, and on this branch as it was before the second and before the third review), the touched files' tests again, a call from the snow at two of Rime's bases, the rides, workbench and calls in the start town with the time one look for a way in takes, and a start of the game in a window.
 
-Not started: ten more test files that use the same search for open ground.
+Not started: the calls at Tidewell's bases, which go by the new way of bug 16 now, and ten more test files that use the same search for open ground.
 
 ## Left as it was
 
@@ -70,8 +71,8 @@ With Interact on a trigger, one pull sends many motion events, and each reads as
 
 ## UNTESTED
 
-- Everything after the merge of team/lead, until the turns above have run. That includes bugs 11 to 16 with their tests.
-- Rime and Ochre in the real game. The test for bug 16 lays a drift of its own.
+- Everything after the merge of team/lead, until the turns above have run. That includes bugs 11 to 17 with their tests.
+- Rime in the real game until its run is through, and Ochre and Anvil. The tests for bug 16 lay a drift of their own. That a drift shows only its back from below is read from the order of the corners in Rime's mesh.
 - A sled that an older save left under a drift: it is not brought up. Calling it brings it.
 - How long a call takes: up to twelve sweeps against a base that is one big mesh. Nobody has timed it.
 - 177f88c5, the corrected lake test, and the slope test at its new 37 degrees.
