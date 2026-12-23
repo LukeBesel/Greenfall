@@ -805,7 +805,7 @@ msgstr "Ponte do Wend aberta. Sua equipe já pode atravessar."
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:415
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
-msgstr "%s está limpa, então seus robôs vão para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo."
+msgstr "%s está limpo, então os robôs de lá vão para %s. De agora em diante, equipes que terminarem vão para onde ainda há lixo."
 
 #: planet/orbit/orbit_crews.gd:267
 msgid "Since your last visit to %s"
@@ -1120,7 +1120,7 @@ msgstr "Profundidade em metros"
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "N"
-msgstr "N"
+msgstr ""
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1274,17 +1274,17 @@ msgstr "um dedo"
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "E"
-msgstr "L"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "S"
-msgstr "S"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "W"
-msgstr "O"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
@@ -3658,11 +3658,11 @@ msgstr "Aperte  {tool_plant}  para a semente. Depois segure  {scoop}  em um cant
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "Ou monte antes uma equipe em %s. O foguete vai até lá."
+msgstr "Ou comece antes uma equipe em %s. O foguete vai até lá."
 
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "Por enquanto, %s conta como %d%% limpo. O resto precisa de %s de %s. O lixo que você limpar ainda vai contar depois."
+msgstr "%s conta como %d%% limpo por enquanto. Para o resto, é preciso: %s de %s. O lixo que você limpar ainda conta depois."
 
 #: story/goals.gd:113 story/objectives.gd:526
 msgid "Clean Verdance to %d%%"
@@ -27205,63 +27205,6 @@ msgstr "Chovia no dia em que plantaram os mangues. O último barco esperou até 
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "Limpe 15% de Ochre"
-
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre até 15%"
-
-#~ msgid "All eight bases are awake, and WREN has a fix on the call."
-#~ msgstr "As oito bases estão despertas, e o WREN localizou o chamado."
-
-#~ msgid "Clean 5% of Ochre"
-#~ msgstr "Limpe 5% de Ochre"
-
-#~ msgid "Ochre to 5%"
-#~ msgstr "Ochre até 5%"
-
-#~ msgid "Clean 8% of Ochre"
-#~ msgstr "Limpe 8% de Ochre"
-
-#~ msgid "Ochre to 8%"
-#~ msgstr "Ochre a 8%"
-
-#~ msgid "Clean 11% of Ochre"
-#~ msgstr "Limpe 11% de Ochre"
-
-#~ msgid "Ochre to 11%"
-#~ msgstr "Ochre a 11%"
-
-#~ msgid "Wake Tern Rocks"
-#~ msgstr "Desperte os Rochedos das Andorinhas-do-mar"
-
-#~ msgid "Fly to Tern Rocks and light the Tern Light."
-#~ msgstr "Voe até os Rochedos das Andorinhas-do-mar e acenda a Luz das andorinhas-do-mar."
-
-#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-#~ msgstr "Uma luzinha na rocha nua. Aves marinhas cruzam um oceano inteiro por um lugar seguro para pousar."
-
-#~ msgid "Wake the Sunk Pier"
-#~ msgstr "Desperte o Píer Submerso"
-
-#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
-#~ msgstr "Voe até o Píer Submerso e limpe a Chaminé do píer."
-
-#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-#~ msgstr "A fábrica de conservas fechou quando os peixes se calaram. O píer caiu no mar logo depois."
-
-#~ msgid "Wake Far Rig"
-#~ msgstr "Desperte a Plataforma Distante"
-
-#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-#~ msgstr "Voe até a Plataforma Distante e desperte o Guindaste distante. É a última base de Tidewell."
-
-#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-#~ msgstr "A última plataforma de Corran. Deixaram tudo ligado e ninguém voltou para desligar."
-
-#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-#~ msgstr "Algumas TVs antigas ainda piscam nas cidades de Verdance. Sintonize-as."
-
 #~ msgid "The Cradle is home."
 #~ msgstr "A Cradle está em casa."
 
@@ -27295,8 +27238,92 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "%s [color=#%s]by %s[/color]"
 #~ msgstr "%s [color=#%s]por %s[/color]"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "Encontre todas as 29 curiosidades de Verdance."
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "Encontre todas as seis curiosidades selvagens."
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "Visite bases selvagens em três biomas diferentes."
+
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "Onde: onde o lixo ainda está empilhado."
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "Seu primeiro contrato assinado. A caneta tem uma folhinha na ponta."
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "Dez contratos feitos. Cada caixa marcada, cada caixa verde."
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "Vinte e cinco contratos. A coroa é uma lata torta. Você usa mesmo assim."
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Algumas TVs antigas ainda piscam nas cidades de Verdance. Sintonize-as."
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "Um trevo de quatro folhas que flutua. Raro: um robô precisa avistar um."
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "Achado raro (robôs com boa Varredura)"
+
+#~ msgid "All eight bases are awake, and WREN has a fix on the call."
+#~ msgstr "As oito bases estão despertas, e o WREN localizou o chamado."
+
+#~ msgid "Clean 5% of Ochre"
+#~ msgstr "Limpe 5% de Ochre"
+
+#~ msgid "Ochre to 5%"
+#~ msgstr "Ochre até 5%"
+
+#~ msgid "Clean 8% of Ochre"
+#~ msgstr "Limpe 8% de Ochre"
+
+#~ msgid "Ochre to 8%"
+#~ msgstr "Ochre a 8%"
+
+#~ msgid "Clean 11% of Ochre"
+#~ msgstr "Limpe 11% de Ochre"
+
+#~ msgid "Ochre to 11%"
+#~ msgstr "Ochre a 11%"
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Limpe 15% de Ochre"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre até 15%"
+
+#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
+#~ msgstr "Nove ilhas estão despertas, Lumi. O rádio do porto ainda pergunta se tem alguém aí. Volte para casa e conte a ele."
+
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "Desperte os Rochedos das Andorinhas-do-mar"
+
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "Voe até os Rochedos das Andorinhas-do-mar e acenda a Luz das andorinhas-do-mar."
+
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "Uma luzinha na rocha nua. Aves marinhas cruzam um oceano inteiro por um lugar seguro para pousar."
+
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "Desperte o Píer Submerso"
+
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "Voe até o Píer Submerso e limpe a Chaminé do píer."
+
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "A fábrica de conservas fechou quando os peixes se calaram. O píer caiu no mar logo depois."
+
+#~ msgid "Wake Far Rig"
+#~ msgstr "Desperte a Plataforma Distante"
+
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "Voe até a Plataforma Distante e desperte o Guindaste distante. É a última base de Tidewell."
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "A última plataforma de Corran. Deixaram tudo ligado e ninguém voltou para desligar."
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "Venda três fardos por Gelo"
@@ -27312,30 +27339,6 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 
 #~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
 #~ msgstr "Construa outro na baia de robôs. Eles continuam trabalhando quando você segue viagem."
-
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "Encontre todas as 29 curiosidades de Verdance."
-
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "Encontre todas as seis curiosidades selvagens."
-
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "Visite bases selvagens em três biomas diferentes."
-
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "Seu primeiro contrato assinado. A caneta tem uma folhinha na ponta."
-
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "Dez contratos feitos. Cada caixa marcada, cada caixa verde."
-
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "Vinte e cinco contratos. A coroa é uma lata torta. Você usa mesmo assim."
-
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "Um trevo de quatro folhas que flutua. Raro: um robô precisa avistar um."
-
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "Achado raro (robôs com boa Varredura)"
 
 #~ msgid "Distance rolled"
 #~ msgstr "Distância percorrida"
@@ -27367,9 +27370,6 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "Jets under the treads. Lumi floats across lakes."
 #~ msgstr "Jatos sob as esteiras. Lumi flutua sobre os lagos."
 
-#~ msgid "It lies on the water off your first base. Follow the marker and press E."
-#~ msgstr "Ele está na água, em frente à sua primeira base. Siga o marcador e aperte E."
-
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "Contrato concluído. Resgate na bancada."
 
@@ -27394,14 +27394,8 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "Press E at each round bed in front of the old truck."
 #~ msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
 
-#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-#~ msgstr "Nove ilhas estão despertas, Lumi. O rádio do porto ainda pergunta se tem alguém aí. Volte para casa e conte a ele."
-
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "Bancada, aba Melhorias. Um pátio com jardim, aqui onde nada crescia."
-
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "Segure %s para jogar lixo  ·  %d/2"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "O guindaste da laminadora ainda funciona. Limpe o pátio de bobinas e ative o guindaste."
@@ -27538,6 +27532,39 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "Termine os hexágonos marcados. Precisamos dos cinco mundos limpos para voltar para casa."
 
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "Toque o sino da boia e o mar inteiro vai ouvir. Última parada antes de partir."
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "A última plataforma de Corran, na borda das cartas náuticas."
+
+#~ msgid "Clean 10% of Tidewell"
+#~ msgstr "Limpe 10% de Tidewell"
+
+#~ msgid "Tidewell to 10%"
+#~ msgstr "Tidewell a 10%"
+
+#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
+#~ msgstr "Um décimo das ilhas. Da barcaça, dá pra ver o verde voltando nas águas rasas."
+
+#~ msgid "Clean 14% of Tidewell"
+#~ msgstr "Limpe 14% de Tidewell"
+
+#~ msgid "Tidewell to 14%"
+#~ msgstr "Tidewell a 14%"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "Limpe os últimos hexágonos marcados para abrir o caminho até Rime."
+
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "Verdance precisa deste farol de Rime para os 3% finais."
+
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "Verdance precisa do calor da forja de Anvil para passar de 90% de restauração."
+
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "Segure %s para jogar lixo  ·  %d/2"
+
 #~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
 #~ msgstr "O caminhão tem combustível para nosso último voo. Acorde-o para subir o preço dos fardos em todo o planeta."
 
@@ -27547,17 +27574,8 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "A nascente voltou a correr, Lumi. Aquela bomba de vento pode dar energia para o voo de volta."
 
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "Verdance precisa deste farol de Rime para os 3% finais."
-
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "Verdance precisa do calor da forja de Anvil para passar de 90% de restauração."
-
-#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-#~ msgstr "Há CDs escondidos no Cais Norte, na Plataforma de Corran e na Barcaça de Minério."
-
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "Limpe os últimos hexágonos marcados para abrir o caminho até Rime."
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "Na bancada, escolha Baia de robôs na aba Construir."
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "Uma estação antiga fora da rota. Ative-a para ganhar Peças."
@@ -27595,74 +27613,8 @@ msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "Aba Construir. Ele ilumina o escuro e acha o lixo esquecido."
 
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "Na bancada, escolha Baia de robôs na aba Construir."
-
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "Estrutura consertada. O fabricador de robôs está na bancada, em Construir → Máquinas."
-
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "Toque o sino da boia e o mar inteiro vai ouvir. Última parada antes de partir."
-
-#~ msgid "One more base. The boats here steered home by a bell."
-#~ msgstr "Mais uma base. Aqui os barcos voltavam para casa pelo som de um sino."
-
-#~ msgid "The bell is ringing, and Rime is on the chart."
-#~ msgstr "O sino está tocando, e Rime está na carta."
-
-#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
-#~ msgstr "Bancada, aba Construir. Sem ela o WREN não alcança Tidewell."
-
-#~ msgid "The tower is in the workbench's Build tab."
-#~ msgstr "A torre está na aba Construir da bancada."
-
-#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
-#~ msgstr "Os moradores das ilhas tinham música em cada cais. Procure em volta das bases que você já visitou."
-
-#~ msgid "Wake Pim's Hill"
-#~ msgstr "Desperte a Colina de Pim"
-
-#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
-#~ msgstr "Voe até a Colina de Pim e desperte a Bomba da colina. Lá de cima dá para ver o porto inteiro."
-
-#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
-#~ msgstr "Daquela colina veio uma carta em uma garrafa. Pim tinha nove anos. Vamos ver o que Pim via."
-
-#~ msgid "Wake the Old Ferry Dock"
-#~ msgstr "Desperte o Antigo Cais da Balsa"
-
-#~ msgid "Wake the Ferry Dock"
-#~ msgstr "Desperte o cais da balsa"
-
-#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
-#~ msgstr "Voe até o Antigo Cais da Balsa e desperte o Guindaste da balsa."
-
-#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
-#~ msgstr "A balsa passava por todas as ilhas deste mar. O horário ainda está na parede."
-
-#~ msgid "Wake Kelp Shallows"
-#~ msgstr "Desperte as Águas Rasas das Algas"
-
-#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
-#~ msgstr "Voe até as Águas Rasas das Algas e desperte o Mastro das algas."
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "A última plataforma de Corran, na borda das cartas náuticas."
-
-#~ msgid "Clean 10% of Tidewell"
-#~ msgstr "Limpe 10% de Tidewell"
-
-#~ msgid "Tidewell to 10%"
-#~ msgstr "Tidewell a 10%"
-
-#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "Um décimo das ilhas. Da barcaça, dá pra ver o verde voltando nas águas rasas."
-
-#~ msgid "Clean 14% of Tidewell"
-#~ msgstr "Limpe 14% de Tidewell"
-
-#~ msgid "Tidewell to 14%"
-#~ msgstr "Tidewell a 14%"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "Desperte as seis bases e alcance a meta para sair de Verdance."

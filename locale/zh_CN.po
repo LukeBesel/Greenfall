@@ -805,7 +805,7 @@ msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:415
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
-msgstr "%s已经干净，那里的机器人会前往%s。从现在起，完工的队伍会去还有垃圾的地方。"
+msgstr "%s已经干净了，那里的机器人会前往%s。从现在起，完成工作的队伍会去还有垃圾的地方。"
 
 #: planet/orbit/orbit_crews.gd:267
 msgid "Since your last visit to %s"
@@ -1120,7 +1120,7 @@ msgstr "水深（米）"
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "N"
-msgstr "北"
+msgstr ""
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1274,17 +1274,17 @@ msgstr "一指宽"
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "E"
-msgstr "东"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "S"
-msgstr "南"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "W"
-msgstr "西"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
@@ -3649,11 +3649,11 @@ msgstr "按  {tool_plant}  拿出种子。然后在温室苗床上按住  {scoop
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "也可以先在%s组建队伍。火箭能到那里。"
+msgstr "也可以先在%s组建一支队伍。火箭可以飞到那里。"
 
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "%s目前最多算作 %d%% 干净。剩下的需要%s（%s）。你清掉的垃圾以后仍会计入。"
+msgstr "%s目前最多算%d%%干净。剩下的部分需要%s（来自%s）。你清理的垃圾以后仍会计入。"
 
 #: story/goals.gd:113 story/objectives.gd:526
 msgid "Clean Verdance to %d%%"
@@ -27176,63 +27176,6 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
 
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "把 Ochre 清理到 15%"
-
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre 到 15%"
-
-#~ msgid "All eight bases are awake, and WREN has a fix on the call."
-#~ msgstr "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
-
-#~ msgid "Clean 5% of Ochre"
-#~ msgstr "把 Ochre 清理到 5%"
-
-#~ msgid "Ochre to 5%"
-#~ msgstr "Ochre 到 5%"
-
-#~ msgid "Clean 8% of Ochre"
-#~ msgstr "把 Ochre 清理到 8%"
-
-#~ msgid "Ochre to 8%"
-#~ msgstr "Ochre 达到 8%"
-
-#~ msgid "Clean 11% of Ochre"
-#~ msgstr "把 Ochre 清理到 11%"
-
-#~ msgid "Ochre to 11%"
-#~ msgstr "Ochre 达到 11%"
-
-#~ msgid "Wake Tern Rocks"
-#~ msgstr "唤醒燕鸥礁"
-
-#~ msgid "Fly to Tern Rocks and light the Tern Light."
-#~ msgstr "飞到燕鸥礁，点亮燕鸥灯。"
-
-#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-#~ msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
-
-#~ msgid "Wake the Sunk Pier"
-#~ msgstr "唤醒沉没的栈桥"
-
-#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
-#~ msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
-
-#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-#~ msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
-
-#~ msgid "Wake Far Rig"
-#~ msgstr "唤醒远海平台"
-
-#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-#~ msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
-
-#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-#~ msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
-
-#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
-
 #~ msgid "The Cradle is home."
 #~ msgstr "Cradle号到家了。"
 
@@ -27266,8 +27209,92 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "%s [color=#%s]by %s[/color]"
 #~ msgstr "%s [color=#%s]作者：%s[/color]"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "找到 Verdance 上全部 29 件奇物。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "找到全部六件荒野奇物。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "造访三种不同生物群系中的荒野基地。"
+
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "出没：垃圾还堆着的地方。"
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
+
+#~ msgid "All eight bases are awake, and WREN has a fix on the call."
+#~ msgstr "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
+
+#~ msgid "Clean 5% of Ochre"
+#~ msgstr "把 Ochre 清理到 5%"
+
+#~ msgid "Ochre to 5%"
+#~ msgstr "Ochre 到 5%"
+
+#~ msgid "Clean 8% of Ochre"
+#~ msgstr "把 Ochre 清理到 8%"
+
+#~ msgid "Ochre to 8%"
+#~ msgstr "Ochre 达到 8%"
+
+#~ msgid "Clean 11% of Ochre"
+#~ msgstr "把 Ochre 清理到 11%"
+
+#~ msgid "Ochre to 11%"
+#~ msgstr "Ochre 达到 11%"
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "把 Ochre 清理到 15%"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre 到 15%"
+
+#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
+#~ msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "唤醒燕鸥礁"
+
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "飞到燕鸥礁，点亮燕鸥灯。"
+
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
+
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "唤醒沉没的栈桥"
+
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
+
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
+
+#~ msgid "Wake Far Rig"
+#~ msgstr "唤醒远海平台"
+
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "卖掉三个捆包换冰"
@@ -27283,30 +27310,6 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 
 #~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
 #~ msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
-
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "找到 Verdance 上全部 29 件奇物。"
-
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "找到全部六件荒野奇物。"
-
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "造访三种不同生物群系中的荒野基地。"
-
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
-
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
-
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
-
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
-
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
 
 #~ msgid "Distance rolled"
 #~ msgstr "行驶距离"
@@ -27338,9 +27341,6 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Jets under the treads. Lumi floats across lakes."
 #~ msgstr "履带下面的喷口。Lumi 能飘过湖面。"
 
-#~ msgid "It lies on the water off your first base. Follow the marker and press E."
-#~ msgstr "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
-
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "委托完成。去工作台领取。"
 
@@ -27365,14 +27365,8 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Press E at each round bed in front of the old truck."
 #~ msgstr "到老卡车前面的每个圆形花坛旁按 E。"
 
-#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-#~ msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
-
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "工作台，“升级”页签。在这片寸草不生的地方，建起一座花园院子。"
-
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "轧钢厂的吊车还能用。清理钢卷堆场，启动吊车。"
@@ -27509,6 +27503,39 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
 
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "海图边缘，Corran 的最后一座平台。"
+
+#~ msgid "Clean 10% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 10%"
+
+#~ msgid "Tidewell to 10%"
+#~ msgstr "Tidewell 达到 10%"
+
+#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
+#~ msgstr "岛屿已经清理了十分之一。从驳船上能看见浅滩渐渐变绿。"
+
+#~ msgid "Clean 14% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 14%"
+
+#~ msgid "Tidewell to 14%"
+#~ msgstr "Tidewell 达到 14%"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
+
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
+
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
+
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
+
 #~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
 #~ msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
 
@@ -27518,17 +27545,8 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
 
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
-
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
-
-#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-#~ msgstr "CD 藏在北码头、Corran 平台和矿石驳船。"
-
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "在工作台的“建造”页签选择机器人舱。"
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
@@ -27566,74 +27584,8 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
 
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "在工作台的“建造”页签选择机器人舱。"
-
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "机架修复完毕。在工作台的“建造 → 机器”中可以找到机器人制造机。"
-
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
-
-#~ msgid "One more base. The boats here steered home by a bell."
-#~ msgstr "还差一座基地。这里的船以前是跟着钟声回家的。"
-
-#~ msgid "The bell is ringing, and Rime is on the chart."
-#~ msgstr "钟声响起来了，Rime 也标在了海图上。"
-
-#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
-#~ msgstr "工作台，“建造”页签。没有它，WREN 联系不到 Tidewell。"
-
-#~ msgid "The tower is in the workbench's Build tab."
-#~ msgstr "信号塔在工作台的“建造”页签里。"
-
-#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
-#~ msgstr "岛上的人在每个码头都放着音乐。在你去过的基地周围找找看。"
-
-#~ msgid "Wake Pim's Hill"
-#~ msgstr "唤醒 Pim 的小山"
-
-#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
-#~ msgstr "飞到 Pim 的小山，唤醒山顶水泵。从山顶能看到整座港口。"
-
-#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
-#~ msgstr "那座小山漂来过一封瓶中信。写信的 Pim 才九岁。我们去看看 Pim 当时能看到什么。"
-
-#~ msgid "Wake the Old Ferry Dock"
-#~ msgstr "唤醒旧渡口"
-
-#~ msgid "Wake the Ferry Dock"
-#~ msgstr "唤醒渡口"
-
-#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
-#~ msgstr "飞到旧渡口，唤醒渡口起重机。"
-
-#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
-#~ msgstr "渡船以前开往这片海上的每座岛。时刻表还贴在墙上。"
-
-#~ msgid "Wake Kelp Shallows"
-#~ msgstr "唤醒海带浅滩"
-
-#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
-#~ msgstr "飞到海带浅滩，唤醒海带桅杆。"
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "海图边缘，Corran 的最后一座平台。"
-
-#~ msgid "Clean 10% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 10%"
-
-#~ msgid "Tidewell to 10%"
-#~ msgstr "Tidewell 达到 10%"
-
-#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "岛屿已经清理了十分之一。从驳船上能看见浅滩渐渐变绿。"
-
-#~ msgid "Clean 14% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 14%"
-
-#~ msgid "Tidewell to 14%"
-#~ msgstr "Tidewell 达到 14%"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "唤醒全部六座基地，达成离开 Verdance 的目标。"
