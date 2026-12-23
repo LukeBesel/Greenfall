@@ -10,7 +10,7 @@ Sources:
     on it extracted: use that for const tables that are translated where they are shown.
     A `# TRANSLATORS: ...` comment on the line(s) just above a call becomes a translator note.
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
-  * data/*.json and data/chains/*.json: player-facing fields listed in JSON_RULES below.
+  * data/*.json and data/planets/<id>/*.json: player-facing fields listed in JSON_RULES below.
 
 Usage:  python3 tools/extract_strings.py [--check]
   --check  exit 1 if the POT on disk is out of date (for CI), write nothing.
@@ -70,6 +70,8 @@ JSON_RULES: dict[str, dict] = {
     "machine_art.json": {"skip": True},  # [v6yard] colours and sizes only ("body" is a paint colour there)
     "landmarks.json": {"skip": True},  # [v6yard] landmark model sizes and colours only
 }
+# A planet's own file (data/planets/<id>/) follows the rules of the shared file it goes on top of.
+PLANET_FILES = {"planet.json": "planets.json", "story.json": "story_arc.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
 SPEAKERS = {"wren", "lumi", "patch", "narrator", "sys"}
@@ -230,6 +232,8 @@ def scan_tscn(cat: Catalog, path: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
+    if os.path.basename(os.path.dirname(os.path.dirname(path))) == "planets":
+        name = PLANET_FILES.get(name, name)
     rule = JSON_RULES.get(name, JSON_RULES["*"])
     if rule.get("skip"):
         return
@@ -455,7 +459,9 @@ def build() -> Catalog:
     for p in walk_files(".tscn"):
         scan_tscn(cat, p)
     data_dir = os.path.join(ROOT, "data")
-    for folder in (data_dir, os.path.join(data_dir, "chains")):
+    planets_dir = os.path.join(data_dir, "planets")
+    planet_dirs = [os.path.join(planets_dir, d) for d in sorted(os.listdir(planets_dir))]
+    for folder in (data_dir, *planet_dirs):
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json"):
                 scan_json(cat, os.path.join(folder, f))

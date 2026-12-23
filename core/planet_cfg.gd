@@ -1,7 +1,8 @@
 class_name PlanetCfg
 extends RefCounted
 ## [v7planet] One place for "which planet is this, and what does its data say" (owner items 62
-## and 71: more planets built the way Verdance was, everything adjustable). data/planets.json is
+## and 71: more planets built the way Verdance was, everything adjustable). data/planets.json (with
+## each planet's own data/planets/<id>/planet.json on top, core/planet_files.gd) is
 ## keyed by planet id; its "_default" block holds what a planet gets when its own block leaves a
 ## key out, the same pattern as data/life.json. A planet block repeats only what it changes.
 ## See docs/NEW_PLANET.md (the recipe) and docs/ADJUSTING.md.

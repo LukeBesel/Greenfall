@@ -1,7 +1,7 @@
 class_name PlanetEnvs
 extends RefCounted
-## [planet-rime] Registry of the campaign planets' environment scripts (data/planets.json, a dict
-## keyed by planet id). Each entry names an `env` script with static entry points:
+## [planet-rime] Registry of the campaign planets' environment scripts (data/planets.json
+## and data/planets/<id>/planet.json, read through PlanetFiles). Each entry names an `env` script with static entry points:
 ##   dev_hub(planet: PlanetData) -> int          which hub the --planet-env dev hook loads
 ##   prepare_field(field: HexField) -> void       before HexField.generate (biome junk set)
 ##   dress_view(view: FieldView) -> void          before FieldView.setup (ground layers, fx)
@@ -9,17 +9,11 @@ extends RefCounted
 ##   globe_junk() -> void                         [planet-looks] on the globe, before its junk: the planet's procedural junk models
 ## Missing entry points are skipped, so an env only needs apply().
 
-const PATH := "res://data/planets.json"
-
-static var _cache: Dictionary = {}
+const PATH := PlanetFiles.PLANETS
 
 
 static func all() -> Dictionary:
-	if _cache.is_empty() and FileAccess.file_exists(PATH):
-		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-		if d is Dictionary:
-			_cache = d
-	return _cache
+	return PlanetFiles.planets()
 
 
 ## The planet's entry (with "id" filled in), or {} if unknown.

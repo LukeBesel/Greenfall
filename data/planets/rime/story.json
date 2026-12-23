@@ -1,0 +1,10 @@
+{
+  "gives": {"fuel": 3, "power": 1},
+  "from": "Fuel from the ice: frozen water makes good rocket fuel. Power from the warm springs under the lakes.",
+  "reason": "Its ice is frozen fuel, and there is lots of it.",
+  "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
+  "question": "Every mine memo is signed by a head office. Where is it?",
+  "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
+  "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."],
+  "leave": ["I found the order to drain the heat. It came from the head office on Anvil."]
+}
