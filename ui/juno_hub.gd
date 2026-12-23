@@ -41,6 +41,8 @@ var _keys: Array[Label] = []  # LT, RT and the close key
 var _tabs: Dictionary[String, Button] = {}
 var _axis_down: Dictionary[int, bool] = {}
 var _shade: CanvasLayer
+## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
+var _pick: String = ""
 
 
 ## The next press of Juno's button opens this page. Returns the button's action name.
@@ -203,6 +205,7 @@ func open(id: String = "") -> bool:
 func go(id: String) -> bool:
 	if not is_open or id == page:
 		return false
+	_pick = ""
 	var before := page
 	_close_page(before)
 	if id in MODES:
@@ -237,6 +240,7 @@ func close() -> void:
 func _set_bar(on: bool) -> void:
 	is_open = on
 	page = ""
+	_pick = ""
 	inset = BAR_TOP + BAR_H + 8.0 if on else 0.0
 	_axis_down.clear()
 	_bar.visible = on
@@ -353,6 +357,9 @@ func _input(event: InputEvent) -> void:
 			go("goals")
 	elif page == "goals" and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		close()
+	elif _pick != "" and event is InputEventJoypadButton and event.is_action("ui_accept"):
+		if event.is_pressed():
+			go(_pick)
 	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 		_trigger(event as InputEventJoypadMotion)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
@@ -401,10 +408,20 @@ func _trigger(m: InputEventJoypadMotion) -> void:
 		step(1 if m.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
 
 
-## The next or previous page. What needs the whole screen only starts when chosen.
+## The next or previous tab. What needs the whole screen only starts when chosen: a trigger marks
+## such a tab over the page that is up, and A starts it. (They had no way in on a controller: the
+## hint says "press View and choose Scan", and Call vehicle is nowhere else.)
 func step(by: int) -> void:
-	var shown := pages().filter(func(id: String) -> bool: return id not in MODES)
-	go(shown[wrapi(shown.find(page) + by, 0, shown.size())])
+	var shown := pages()
+	var id := shown[wrapi(shown.find(_pick if _pick != "" else page) + by, 0, shown.size())]
+	if id in MODES:
+		_pick = id
+		_refresh()
+	elif id == page:
+		_pick = ""
+		_refresh()
+	else:
+		go(id)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -448,6 +465,8 @@ func _refresh() -> void:
 	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
 	_keys[0].text = PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)) + " " if pad else ""
 	_keys[1].text = " " + PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)) if pad else ""
+	if _pick != "":
+		_keys[1].text += "   " + tr("{ui_accept}  confirm").replace("{ui_accept}", PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)))
 	_keys[2].text = "   %s  " % (tr("%s  close") % Settings.glyph(ACTION))
 	var shown := pages()
 	for i: int in PAGES.size():
@@ -456,7 +475,7 @@ func _refresh() -> void:
 		b.visible = id in shown
 		b.text = tr(str(PAGES[i][1]))
 		b.tooltip_text = "" if pad else str(shown.find(id) + 1)
-		_style(b, id == page)
+		_style(b, id == (_pick if _pick != "" else page))
 	_fit()
 
 
@@ -486,7 +505,7 @@ func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
 				_centre()
 				return
 	for id: String in _tabs:
-		_style(_tabs[id], id == page, 3)
+		_style(_tabs[id], id == (_pick if _pick != "" else page), 3)
 	_centre()
 
 

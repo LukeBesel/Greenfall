@@ -369,6 +369,66 @@ func test_a_controller_opens_juno_turns_the_pages_and_closes() -> void:
 	Settings.last_input_pad = false
 
 
+## The hint says "Press View and choose Scan", and Call vehicle has no other way in away from the yard.
+func test_a_controller_can_choose_scan_lens_and_call_vehicle() -> void:
+	await _close_all()
+	_everything()
+	var hub := _hub()
+	var juno := GlimDirector.of(_world)
+	var upgrades := GameState.upgrades.duplicate(true)
+	GameState.upgrades[HoverSled.UPGRADE_ID] = 1
+	await get_tree().create_timer(1.8).timeout
+	var wants: Array[String] = ["scan", "lens"]
+	var sled: HoverSled = _so().sites.sled
+	var parked := sled.global_position
+	sled.global_position = _lumi().global_position + _lumi().global_basis.z * 60.0  # left behind
+	if SledCall.usable(_world):
+		wants.append("vehicle")
+	else:
+		gut.p("the sled cannot be called here: %s" % SledCall.of(_world).reason())
+	for want: String in wants:
+		juno._cooldown = 0.0
+		var scans := int(GameState.stats.get("glim_scans", 0))
+		await _pad(JOY_BUTTON_BACK)
+		assert_true(hub.is_open, "View opens Juno")
+		var page := hub.page
+		for k: int in JunoHub.PAGES.size():
+			if hub._pick == want:
+				break
+			await _pull(JOY_AXIS_TRIGGER_LEFT)
+		assert_eq(hub._pick, want, "a trigger reaches the %s tab" % want)
+		assert_true(hub.is_open and hub._showing(hub.page), "%s: marked only, a page is still up (%s)" % [want, page])
+		assert_eq(int(GameState.stats.get("glim_scans", 0)), scans, "%s: nothing starts before A" % want)
+		assert_false(_so().cam.lens_view, want)
+		await _pad(JOY_BUTTON_A)
+		match want:
+			"scan":
+				assert_eq(int(GameState.stats.get("glim_scans", 0)), scans + 1, "A starts one scan")
+			"lens":
+				assert_true(_so().cam.lens_view, "A starts the lens")
+				await _pad(JOY_BUTTON_BACK)
+				assert_false(_so().cam.lens_view, "View ends it")
+			"vehicle":
+				assert_true(SledCall.of(_world).flying or not SledCall.usable(_world), "A calls the sled")
+		_nothing_up("pad " + want)
+	# A marked tab is dropped by going on to a page, and A is then the page's own again.
+	await _pad(JOY_BUTTON_BACK)
+	for k: int in JunoHub.PAGES.size():
+		if hub._pick != "":
+			break
+		await _pull(JOY_AXIS_TRIGGER_LEFT)
+	for k: int in JunoHub.PAGES.size():
+		if hub._pick == "":
+			break
+		await _pull(JOY_AXIS_TRIGGER_LEFT)
+	assert_true(hub.is_open and hub._pick == "" and hub._showing(hub.page), "on to a page: %s" % hub.page)
+	await _pad(JOY_BUTTON_BACK)
+	_nothing_up("pad, after a marked tab")
+	GameState.upgrades = upgrades
+	sled.global_position = parked
+	Settings.last_input_pad = false
+
+
 # --- What the button remembers --------------------------------------------------------------------------
 
 func test_a_remembered_page_that_is_gone_falls_back() -> void:
