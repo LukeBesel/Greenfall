@@ -217,13 +217,27 @@ func set_banks(shore_version: int, town: Bellford) -> void:
 
 # --- Spawning, queries ----------------------------------------------------------------------
 
+var _smart_for: String = "?"
+var _smart: bool = false
+
+
+## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
+## repeat, a driver checking its bale is still there, Scoopies brushing their lane, deliveries
+## that look at each yard's open work). On every planet unless its planet.json says
+## "features": {"crew_smarts": false}. Bellford's crossing and islands stay Verdance's own.
+func smart() -> bool:
+	if _smart_for != planet_id:
+		_smart_for = planet_id
+		_smart = PlanetCfg.has_feature(planet_id, "crew_smarts")
+	return _smart
+
 ## The Bay rolls a name and the Fabricator counts workers. A collision
 ## advances only the suffix, leaving the next roll and roster slot alone.
 ## Explicit names (including repeats in old saves) bypass this check.
 func generated_name(stem: String, serial: int, padded := false) -> String:
 	var pattern := "%s-%02d" if padded else "%s-%d"
 	var candidate := pattern % [stem, serial]
-	if planet_id != "verdance":
+	if not smart():
 		return candidate
 	var used := {}
 	for u: Dictionary in units:
@@ -987,7 +1001,7 @@ func bales_waiting(hub: int, enough: int = 0) -> int:
 ## count these for advice. Orders and dispatch use the crew ledger.
 func first_driver_waiting(hub: int, enough: int = 0) -> int:
 	var waiting := bales_waiting(hub, enough)
-	if (enough > 0 and waiting >= enough) or planet_id != "verdance" or not bale_view:
+	if (enough > 0 and waiting >= enough) or not smart() or not bale_view:
 		return waiting
 	var staffed := hub == hub_cell
 	for u: Dictionary in units:
@@ -2835,7 +2849,7 @@ func _arrive(u: Dictionary) -> void:
 				var source: JunkCube = bale_view.cube_of(id) if bale_view else null
 				# In a crowded yard a bale can roll beyond the forks after
 				# dispatch, even between two updates of its street record.
-				if planet_id == "verdance" and bale_view and bale_view.still_owned(id):
+				if smart() and bale_view and bale_view.still_owned(id):
 					var at: Vector3 = surface.up_at(source.global_position) if source else bales[bi].get("dir", Vector3.ZERO)
 					if at != Vector3.ZERO and unit_dir(u).angle_to(at) * surface.radius > ARRIVE_M:
 						bales[bi]["dir"] = at
@@ -3089,7 +3103,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	u["pid"] = -1
 	u["hopper"] = float(u["hopper"]) + units
 	_show_hopper(u, pickup)
-	if planet_id == "verdance" and u["type"] == "scoopie":
+	if smart() and u["type"] == "scoopie":
 		_brush_lane(u, c, at, pickup, near)
 	u["log"]["junk"] = float(u["log"]["junk"]) + units
 	if not (cells.is_dirty(c) or water_dirty(c)):
