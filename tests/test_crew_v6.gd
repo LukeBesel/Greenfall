@@ -1040,8 +1040,8 @@ func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
 	cmd._keyboard_aim = true
 	cmd._paint_key = KEY_X
 	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
-	Settings.set_binding("cube", Settings._key(KEY_J))
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_J)), back])
+	Settings.set_binding("cube", Settings._key(KEY_I))
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_I)), back])
 	Settings._set_events("cube", [Settings._mouse(MOUSE_BUTTON_RIGHT)])
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, tr("RMB"), back])
 	Settings._set_events("cube", original)
