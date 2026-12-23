@@ -156,13 +156,30 @@ static func _pane_mesh(dusty: bool) -> ArrayMesh:
 
 # --- Truck Stop OH-7 ------------------------------------------------------------------------------------
 
-## The giant haul truck OH-7, parked for years: twice the depot trucks' size, its wheels in drifted
-## sand while ruined, the fuel tank beside it (the landmark), a little lizard under the bumper, a
-## cordon and salvage crates round it. Woken: dug out, lamps on, fuel hose to the tank.
+## The forecourt's frame: its long axis (+X) runs south-east along the lane the road trucks used,
+## +Z looks back at the yard. The yard's own spots (pad, bin, build spots) are inside 15 m of the
+## centre; everything of the stop stands outside that.
+const STOP_AT := Vector3(17.0, 0, -17.0)
+const STOP_YAW: float = -PI * 0.25
+const TYRE_R: float = 3.0
+const TYRE_W: float = 1.9
+
+
+## Truck Stop OH-7: a fuel stop on the haul road that one truck never left. North-west the giant
+## haul truck OH-7 (twice the depot trucks' size) where it stopped, its ruts still in the sand
+## behind it; north the fuel tank (the landmark); north-east the fuel island under its canopy on
+## an oil-stained apron, the road trucks' lane running through; beyond it the tin diner; west a
+## stack of haul tyres; the sign pylon where the lane comes in. Under the truck's bumper a worn
+## hollow and a flat warm rock: something small lives there (the lizard the story calls Load 42;
+## only its place is shown, never the animal). Ruined: dust, the far canopy bay down, a pump
+## over, tyres flat and half buried, the diner's awning hanging. Woken: canopy straight and lit,
+## hoses on the pumps, the tyres stacked, a lamp over the diner's door.
 static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNumberGenerator) -> Dictionary:
 	var ruined: bool = stage <= 1
 	var st: String = OchreSites.kit_state(stage)
-	var truck_xf := Transform3D(Basis(Vector3.UP, -0.55) * Basis.from_scale(Vector3.ONE * 2.1), Vector3(-19.0, 0.0, -18.0))
+	# Ruined, OH-7 sits low on flat tyres and leans a little to its bad side.
+	var settle: Basis = Basis(Vector3.RIGHT, deg_to_rad(2.2)) if ruined else Basis()
+	var truck_xf := Transform3D(Basis(Vector3.UP, -0.55) * settle * Basis.from_scale(Vector3.ONE * 2.1), Vector3(-19.0, -0.55 if ruined else 0.0, -18.0))
 	var tb := OchreProps.Batch.new()
 	# OH-7 keeps its rig yellow when it is cleaned up (the depot's trucks go white at the last stage).
 	OchreSites.truck(tb, truck_xf, OchreSites.mat("paint_ruin" if ruined else "paint_mid"), ruined)
@@ -171,32 +188,20 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	for side: float in [-1.0, 1.0]:
 		var plate: Transform3D = bed * Transform3D(Basis(Vector3.UP, 0.0 if side > 0.0 else PI), Vector3(0.6, 1.25, side * 2.78))
 		tb.add(OchreProps.kbox(Vector3(3.3, 1.5, 0.08)), plate, OchreSites.mat("cream"))
-		OchreLandmarks.marking(site, "OH-7", plate * Transform3D(Basis(), Vector3(0, -0.04, 0.05)), 1.15, Color(0.3, 0.1, 0.07) if not ruined else Color(0.36, 0.25, 0.2))
+		OchreLandmarks.marking(site, "OH-7", plate.orthonormalized() * Transform3D(Basis(), Vector3(0, -0.08, 0.12)), 2.4, Color(0.3, 0.1, 0.07) if not ruined else Color(0.36, 0.25, 0.2))
 	# Drifted sand against the wheels while ruined.
 	if ruined:
 		for k: int in 7:
 			var off := Vector3(rng.randf_range(-7.0, 7.0), -0.4, rng.randf_range(-4.0, 4.0))
 			var s: float = rng.randf_range(2.2, 3.6)
-			tb.add(OchreProps.boulder(8 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.6, s * 0.45, s)), truck_xf * (off / 2.1)), rock_mat(), SAND)
-	tb.flush(site, true, 900.0)
+			tb.add(OchreProps.boulder(8 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.6, s * 0.45, s)), Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)) * off), rock_mat(), SAND)
 	OchreSites._avoid.append([Vector2(-19.0, -18.0), 15.0])
-	# The lizard ("Load 42"): a small sand-coloured body, tail and head, in the bumper's shade.
-	var lz := OchreProps.Batch.new()
-	var lp: Vector3 = truck_xf * Vector3(0.0, 0.0, 3.4)
-	var lmat: Material = OchreSites.mat("cream")
-	var dir := Basis(Vector3.UP, -0.55 + 2.2)
-	lz.box(lp + Vector3(0, 0.08, 0), Vector3(0.16, 0.08, 0.34), lmat, dir)
-	lz.box(lp + dir * Vector3(0, 0.08, 0.24), Vector3(0.11, 0.07, 0.14), lmat, dir)
-	lz.box(lp + dir * Vector3(0, 0.05, -0.36), Vector3(0.05, 0.04, 0.4), lmat, dir * Basis(Vector3.UP, 0.4))
-	for sx: float in [-1.0, 1.0]:
-		for sz: float in [-0.1, 0.12]:
-			lz.box(lp + dir * Vector3(sx * 0.12, 0.03, sz), Vector3(0.1, 0.03, 0.04), lmat, dir)
-	for mi: MeshInstance3D in lz.flush(site, false, 60.0):
-		mi.set_meta("no_collide", true)
-	# The fuel tank (the landmark): a big horizontal tank on saddles, ladder, hose to the truck.
 	var b := KitMesh.Builder.new(8800 + stage, OchreSites.KIT_PALETTE, st)
+	var marks: SurfaceTool = OchreSites.marks_begin()
+	var f := Transform3D(Basis(Vector3.UP, STOP_YAW), STOP_AT)
+	_load_42(site, b, tb, marks, Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)), stage)
+	# The fuel tank (the landmark): a big horizontal tank on saddles, ladder, hose to the truck.
 	var tk := Vector3(2.0, 0, -27.0)
-	var tx: Transform3D = KitMesh.xf(tk, Vector3(0, 0, 90)) * KitMesh.xf(Vector3(-2.6, 0, 0))
 	b.add("paint:main" if not ruined else "rusty", KitMesh.bevel_cylinder(2.3, 9.0, 0.2, 24), KitMesh.xf(tk + Vector3(0, 2.6, 0), Vector3(90, 30, 0)) * KitMesh.xf(Vector3(0, -4.5, 0)))
 	for k: int in 3:
 		var sp: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(0, 0, -3.5 + k * 3.5)
@@ -211,32 +216,301 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	var hose_b: Vector3 = truck_xf * Vector3(1.6, 0.6, -1.0)
 	if not ruined:
 		b.tube("rubber", PackedVector3Array([hose_a, (hose_a + hose_b) * 0.5 + Vector3(0, -0.6, 0), hose_b]), 0.14, 8, 0.5)
-		for p: Vector3 in [Vector3(22.0, 0, 4.0), Vector3(-20.0, 0, 14.0), Vector3(4.0, 0, 22.0), Vector3(20.0, 0, -16.0)]:
+		for p: Vector3 in [Vector3(22.0, 0, 4.0), Vector3(-20.0, 0, 14.0), Vector3(4.0, 0, 22.0)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
+		# The buried feed from the tank to the island surfaces at a manifold by the pumps.
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([tk + Vector3(3.2, 0.5, 2.6), tk + Vector3(5.4, 0.5, 4.0), tk + Vector3(5.4, 0.12, 4.0)]), 0.13, "paint:pipe")
 	else:
 		KitProps.debris(b, KitMesh.xf(Vector3(6.0, 0, 6.0)), 10.0, 30)
 	OchreSites._avoid.append([Vector2(tk.x, tk.z), 7.0])
-	# The cordon round the dig and the salvage crates.
-	for k: int in 16:
-		var a: float = TAU * k / 16.0
-		var p := Vector3(cos(a) * 32.0, 0, sin(a) * 28.0)
-		var tilt: float = (rng.randf_range(-35.0, 35.0) if ruined and k % 3 == 0 else 0.0)
-		if p.distance_to(Vector3(-19.0, 0, -18.0)) < 17.0 or p.distance_to(tk) < 8.0:
-			continue  # the cordon opens where the truck and its tank stand
-		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
-	KitProps.crate_stack(b, KitMesh.xf(Vector3(18.0, 0, 10.0), Vector3(0, 25, 0)), 5, st)
+	_fuel_island(site, b, tb, marks, f, stage)
+	_diner(site, b, f * Vector3(14.0, 0, -10.2), STOP_YAW, stage)
+	_tyre_stack(b, tb, Vector3(-28.5, 0, 4.5), stage)
+	_stop_tracks(marks, f, Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)), stage)
+	tb.flush(site, true, 900.0)
+	OchreSites.marks_commit(site, marks)
+	# Salvage crates and drums by the diner's back wall, bollards where the lane meets the yard.
+	KitProps.crate_stack(b, KitMesh.xf(f * Vector3(21.5, 0, -11.5), Vector3(0, 25, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(Vector3(12.0 + k * 0.8, 0, -20.0)), "paint:barrel", ruined and k % 2 == 0)
-	if stage >= 2:
-		OchreSites._kb(site, "module_small", Vector3(-24.0, 0, 14.0), 60.0, stage, 91)
+		KitProps.barrel(b, KitMesh.xf(f * Vector3(7.0 + k * 0.85, 0, -8.6)), "paint:barrel", ruined and k % 2 == 0)
+	for k: int in 5:
+		var bp2: Vector3 = f * Vector3(-12.0 + k * 6.0, 0, 9.3)
+		b.cyl("hazard", 0.17, 0.95, KitMesh.xf(bp2 + Vector3(0, 0, 0), Vector3(7.0 if ruined and k % 2 == 1 else 0.0, 0, -9.0 if ruined and k == 3 else 0.0)), 0.03, 8)
 	if stage >= 4:
 		for k: int in 4:
 			KitProps.planter(b, KitMesh.xf(Vector3(-4.0 + k * 3.0, 0, 18.0)), 2.2, st)
-	var sign_at := Vector3(21.0, 0, 18.0)
+	var sign_at := Vector3(30.0, 0, 8.0)
 	OchreLandmarks.sign_pylon(site, b, sign_at, atan2(-sign_at.x, -sign_at.z) + 0.5, stage)
 	OchreSites._kit_commit(site, b, stage, "TruckStop")
 	var front: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(4.6, 0, 0)
-	return {"pos": front, "top": truck_xf * Vector3(1.0, 6.4, 0.0)}
+	return {"pos": front, "top": Vector3(-19.0, 0, -18.0) + Basis(Vector3.UP, -0.55) * Vector3(2.1, 13.4, 0.0)}
+
+
+## Where Load 42 lives, and nothing of the animal: under OH-7's front bumper a shallow hollow
+## worn smooth in the sand with a low rim, a flat rock out in the sun in front of it, and a thin
+## wavy line in the dust between the two. A driver's tin tag on a stake names the tenant.
+static func _load_42(site: Node3D, b: KitMesh.Builder, _tb: OchreProps.Batch, marks: SurfaceTool, tf: Transform3D, stage: int) -> void:
+	var den: Vector3 = tf * Vector3(10.4, 0, 2.6)
+	var rock: Vector3 = tf * Vector3(14.1, 0, 3.6)
+	# The hollow: a low ring of pushed-up sand round a smooth darker dish.
+	var rim := PackedVector3Array([Vector3(0.3, -0.02, 0), Vector3(0.44, 0.1, 0), Vector3(0.6, 0.08, 0), Vector3(0.85, -0.03, 0)])
+	var ring: ArrayMesh = OchreProps._prim_mesh(KitMesh.lathe(rim, 14), Vector3.ZERO)
+	var small := OchreProps.Batch.new()  # too low to matter underfoot: no collider
+	small.add(ring, Transform3D(Basis.from_scale(Vector3(1.25, 1.0, 0.9)).rotated(Vector3.UP, -0.2), den + Vector3(0, OchreSites.ground_y(den.x, den.z), 0)), rock_mat(), SAND.darkened(0.06))
+	OchreSites.mark_blot(marks, Vector2(den.x, den.z), 0.62, Color(0.3, 0.16, 0.1, 0.7), 42, 0.03)
+	# The sun-rock: flat, pale, big enough to lie along.
+	small.add(OchreProps.boulder(5), Transform3D(Basis(Vector3.UP, 0.7) * Basis.from_scale(Vector3(0.75, 0.16, 0.5)), rock + Vector3(0, OchreSites.ground_y(rock.x, rock.z) + 0.02, 0)), rock_mat(), Color(0.86, 0.72, 0.58))
+	small.add(OchreProps.boulder(6), Transform3D(Basis(Vector3.UP, 2.1) * Basis.from_scale(Vector3(0.3, 0.12, 0.24)), rock + Vector3(0.75, OchreSites.ground_y(rock.x, rock.z), 0.35)), rock_mat(), Color(0.8, 0.62, 0.48))
+	for mi: MeshInstance3D in small.flush(site, false, 90.0):
+		mi.set_meta("no_collide", true)
+	# The trail between them: one thin line that wanders, as a tail leaves it.
+	var path := PackedVector2Array()
+	for k: int in 13:
+		var u: float = k / 12.0
+		var p: Vector3 = den.lerp(rock, lerpf(0.14, 0.86, u))
+		var side: Vector3 = (rock - den).normalized().cross(Vector3.UP)
+		p += side * sin(u * TAU * 2.5) * 0.09
+		path.append(Vector2(p.x, p.z))
+	OchreSites.mark_ribbon(marks, path, 0.022, Color(0.4, 0.24, 0.16, 0.55), 0.5, 0.03)
+	# The tag: a strip of tin on a stake, the kind the drivers used for parking bays.
+	var tag: Vector3 = tf * Vector3(11.3, 0, 4.4)
+	var ty: float = OchreSites.ground_y(tag.x, tag.z)
+	var face: float = -0.55 + PI * 0.5 + 0.35
+	var tt := Transform3D(Basis(Vector3.UP, face) * Basis(Vector3.BACK, deg_to_rad(-6.0 if stage <= 1 else -2.0)), tag + Vector3(0, ty, 0))
+	b.rod("dark_steel", tt * Vector3(0, -0.1, 0), tt * Vector3(0, 0.62, 0), 0.025, 6)
+	b.box("paint:main", Vector3(0.62, 0.24, 0.03), tt * KitMesh.xf(Vector3(0, 0.66, 0.02)), 0.008)
+	OchreLandmarks.marking(site, TranslationServer.translate("Load 42"), tt * Transform3D(Basis(), Vector3(0, 0.655, 0.04)), 0.15, Color(0.28, 0.12, 0.08), 40.0)
+
+
+## The fuel island: a kerbed island with three pumps under a two-bay canopy on three columns, on
+## a concrete apron. Ruined: the south-east bay has come down on its own column, a pump lies over,
+## sand has blown in under the fallen roof, slabs are missing from the apron.
+static func _fuel_island(site: Node3D, b: KitMesh.Builder, tb: OchreProps.Batch, marks: SurfaceTool, f: Transform3D, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var top: float = 5.9
+	var X := func(p: Vector3, r: Vector3 = Vector3.ZERO) -> Transform3D: return f * KitMesh.xf(p, r)
+	# The apron: 30 x 17 m of concrete slabs lying on the sand, a few gone while ruined.
+	OchreSites.apron(site, f, Vector2(15.0, 8.5), 2.5, OchreSites.mat("apron"), func(ix: int, iz: int, nx: int, nz: int) -> bool:
+		var edge: bool = ix == 0 or iz == 0 or ix == nx - 1 or iz == nz - 1
+		var h: int = (ix * 7 + iz * 13 + ix * iz * 3) % 11
+		return not ((edge and h < (5 if ruined else 2)) or (ruined and h == 7)))
+	for k: int in 7:  # joints
+		var jx: float = -15.0 + k * 5.0
+		OchreSites.mark_ribbon(marks, PackedVector2Array([_xz(f * Vector3(jx, 0, -8.3)), _xz(f * Vector3(jx, 0, 8.3))]), 0.05, Color(0.2, 0.15, 0.12, 0.55), 0.0, 0.05)
+	for k: int in 3:
+		var jz: float = -5.0 + k * 5.0
+		OchreSites.mark_ribbon(marks, PackedVector2Array([_xz(f * Vector3(-14.8, 0, jz)), _xz(f * Vector3(14.8, 0, jz))]), 0.05, Color(0.2, 0.15, 0.12, 0.55), 0.0, 0.05)
+	# Oil: where engines idled in the two lanes, and a long old spill running off the island.
+	var oil := Color(0.07, 0.055, 0.05, 0.78)
+	var n_oil: int = 0
+	for spot: Array in [[-6.5, 3.0, 1.5], [-2.0, 3.4, 1.0], [3.5, 2.7, 1.8], [8.5, 3.2, 1.1], [-5.0, -3.1, 1.3], [0.5, -2.8, 1.9], [6.0, -3.3, 1.2], [11.5, -2.6, 0.9], [-9.5, 0.9, 1.1]]:
+		n_oil += 1
+		OchreSites.mark_blot(marks, _xz(f * Vector3(spot[0], 0, spot[1])), float(spot[2]), oil, 500 + n_oil, 0.06)
+	OchreSites.mark_ribbon(marks, PackedVector2Array([_xz(f * Vector3(2.0, 0, 1.0)), _xz(f * Vector3(3.6, 0, 4.2)), _xz(f * Vector3(6.2, 0, 7.6)), _xz(f * Vector3(7.0, 0, 10.5))]), 0.3, Color(0.11, 0.08, 0.06, 0.5), 2.5, 0.06)
+	# The island and its bollards.
+	b.box("concrete", Vector3(17.6, 0.3, 1.8), X.call(Vector3(0, 0.15, 0)), 0.08)
+	for sx: float in [-9.3, 9.3]:
+		for sz: float in [-0.55, 0.55]:
+			b.cyl("hazard", 0.16, 1.1, X.call(Vector3(sx, 0, sz), Vector3(0, 0, 14.0 if ruined and sx > 0.0 and sz > 0.0 else 0.0)), 0.03, 8)
+	# Columns: three I-posts on base blocks, a cross-head under the roof.
+	for cx: float in [-6.5, 0.0, 6.5]:
+		b.box("concrete", Vector3(1.0, 0.5, 1.0), X.call(Vector3(cx, 0.5, 0)), 0.06)
+		if ruined and cx > 1.0:
+			b.box("rusty", Vector3(0.5, 1.3, 0.5), X.call(Vector3(cx, 1.2, 0), Vector3(0, 0, -11.0)), 0.03)
+			b.box("rusty", Vector3(0.5, 4.3, 0.5), X.call(Vector3(9.4, 0.42, -2.9), Vector3(86.0, 62.0, 0)), 0.03)
+			continue
+		b.box("paint:pole", Vector3(0.5, top - 0.7, 0.5), X.call(Vector3(cx, 0.7 + (top - 0.7) * 0.5, 0)), 0.04)
+		b.box("dark_steel", Vector3(0.7, 0.3, 3.4), X.call(Vector3(cx, top - 0.16, 0)), 0.04)
+		for sz: float in [-1.0, 1.0]:
+			b.rod("dark_steel", f * Vector3(cx, top - 1.5, sz * 0.2), f * Vector3(cx, top - 0.3, sz * 1.6), 0.07, 6)
+	# The roof, a bay each side of the middle column: deck, a coloured fascia, ribs, light strips.
+	for bay: int in 2:
+		var sx: float = -1.0 if bay == 0 else 1.0
+		var down: bool = ruined and bay == 1
+		var hinge: Transform3D = f * KitMesh.xf(Vector3(0, top, 0), Vector3(1.5 if down else 0.0, 0, -33.5 if down else (1.2 if ruined else 0.0)))
+		b.box("paint:main", Vector3(10.0, 0.5, 9.2), hinge * KitMesh.xf(Vector3(sx * 5.0, 0.25, 0)), 0.06)
+		b.box("paint:accent" if not ruined else "rusty", Vector3(10.06, 0.2, 9.26), hinge * KitMesh.xf(Vector3(sx * 5.0, 0.3, 0)), 0.03)
+		for k: int in 3:
+			b.box("dark_steel", Vector3(0.22, 0.26, 8.8), hinge * KitMesh.xf(Vector3(sx * (1.6 + k * 3.4), -0.12, 0)), 0.03)
+		for sz: float in [-1.0, 1.0]:
+			b.box("dark_steel", Vector3(9.6, 0.2, 0.2), hinge * KitMesh.xf(Vector3(sx * 5.0, -0.1, sz * 4.3)), 0.03)
+			for k: int in 2:
+				b.box("dark_steel", Vector3(1.9, 0.1, 0.5), hinge * KitMesh.xf(Vector3(sx * (3.0 + k * 4.2), -0.05, sz * 2.7)), 0.02)
+				b.box("trim:warm", Vector3(1.7, 0.04, 0.34), hinge * KitMesh.xf(Vector3(sx * (3.0 + k * 4.2), -0.11, sz * 2.7)), 0.01)
+	if ruined:
+		# Sand blown in under the fallen bay, banked against its edge.
+		for d: Array in [[7.6, 0.6, 3.6, 1.15, 3.0], [9.6, 3.0, 3.0, 0.8, 2.4], [9.2, -2.8, 3.2, 0.9, 2.6], [5.4, -1.2, 2.6, 0.7, 2.2], [11.0, 0.2, 2.8, 0.6, 3.4]]:
+			var dp: Vector3 = f * Vector3(d[0], -0.35, d[1])
+			tb.add(OchreProps.boulder(8 + int(d[0]) % 3), Transform3D(Basis(Vector3.UP, float(d[0])) * Basis.from_scale(Vector3(d[2], d[3], d[4])), dp), rock_mat(), SAND)
+	else:
+		b.lights.append({"pos": f * Vector3(-4.6, top - 0.9, 0), "color": KitMat.GLOW["warm"], "range": 13.0, "energy": 1.7})
+		b.lights.append({"pos": f * Vector3(4.6, top - 0.9, 0), "color": KitMat.GLOW["warm"], "range": 13.0, "energy": 1.7})
+	# The pumps: tall truck pumps, a meter window each side, a hose when the stop is awake.
+	for k: int in 3:
+		var px: float = [-4.4, -1.9, 2.7][k]
+		var over: bool = ruined and k == 2
+		var pt: Transform3D = X.call(Vector3(px, 0.3, 0), Vector3(0, 0, 0)) if not over else X.call(Vector3(px + 0.5, 0.75, 1.5), Vector3(84.0, 20.0, 0))
+		b.box("dark_steel", Vector3(1.3, 0.24, 0.95), pt * KitMesh.xf(Vector3(0, 0.12, 0)), 0.04)
+		b.box("paint:accent", Vector3(1.1, 1.5, 0.74), pt * KitMesh.xf(Vector3(0, 0.99, 0)), 0.06)
+		b.box("paint:main", Vector3(1.18, 0.72, 0.8), pt * KitMesh.xf(Vector3(0, 2.1, 0)), 0.07)
+		b.box("dark_steel", Vector3(1.24, 0.1, 0.86), pt * KitMesh.xf(Vector3(0, 2.5, 0)), 0.03)
+		for sz: float in [-1.0, 1.0]:
+			b.box("glass", Vector3(0.74, 0.36, 0.05), pt * KitMesh.xf(Vector3(0, 2.12, sz * 0.4)), 0.01)
+			b.box("dark_steel", Vector3(0.16, 0.5, 0.14), pt * KitMesh.xf(Vector3(0.36, 1.2, sz * 0.4)), 0.03)
+			if not ruined:
+				b.tube("rubber", PackedVector3Array([pt * Vector3(-0.3, 1.74, sz * 0.4), pt * Vector3(-0.2, 0.7, sz * 0.72), pt * Vector3(0.36, 1.1, sz * 0.5)]), 0.045, 6, 0.3)
+	OchreSites._avoid.append([Vector2(STOP_AT.x, STOP_AT.z), 12.0])
+	for k: int in 5:
+		var lane: Vector3 = f * Vector3(14.0 + k * 6.0, 0, 0)
+		OchreSites._avoid.append([Vector2(lane.x, lane.z), 6.5])
+	for q: Vector3 in [Vector3(-13.0, 0, -3.0), Vector3(-19.0, 0, -11.0), Vector3(-21.0, 0, -19.0)]:
+		var w: Vector3 = f * q
+		OchreSites._avoid.append([Vector2(w.x, w.z), 6.5])
+
+
+## The diner and office: a tin shack on a concrete footing, a door and two windows to the lane,
+## a red tin roof, an awning on two posts, the stop's number on a board above the eaves.
+static func _diner(site: Node3D, b: KitMesh.Builder, at: Vector3, yaw: float, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var base: float = 0.0
+	for c: Vector2 in [Vector2(-4.8, -2.8), Vector2(4.8, -2.8), Vector2(4.8, 3.6), Vector2(-4.8, 3.6), Vector2.ZERO]:
+		var w: Vector3 = Transform3D(Basis(Vector3.UP, yaw), at) * Vector3(c.x, 0, c.y)
+		base = maxf(base, OchreSites.ground_y(w.x, w.z))
+	base += 0.28
+	var t := Transform3D(Basis(Vector3.UP, yaw), Vector3(at.x, base, at.z))
+	var X := func(p: Vector3, r: Vector3 = Vector3.ZERO) -> Transform3D: return t * KitMesh.xf(p, r)
+	var w_: float = 8.6
+	var d_: float = 4.6
+	var h_: float = 3.0
+	b.box("concrete", Vector3(w_ + 0.8, 1.6, d_ + 0.8), X.call(Vector3(0, -0.8, 0)), 0.08)
+	b.box("concrete", Vector3(2.4, 1.4, 1.3), X.call(Vector3(0.6, -0.86, d_ * 0.5 + 0.9)), 0.06)
+	b.box("dark_steel", Vector3(w_ - 0.3, h_ - 0.1, d_ - 0.3), X.call(Vector3(0, h_ * 0.5, 0)), 0.05)
+	var wall: Dictionary = {"panel": Vector2(1.08, 1.5), "key": "paint:main", "depth": 0.14, "bolts": false,
+		"missing": 0.1 if ruined else 0.0, "tilt": 1.0 if ruined else 0.0, "patch": 0.14 if stage == 2 or stage == 3 else 0.0}
+	KitMesh.panel_wall(b, w_, h_, X.call(Vector3(-w_ * 0.5, 0, d_ * 0.5)), wall)
+	KitMesh.panel_wall(b, w_, h_, X.call(Vector3(w_ * 0.5, 0, -d_ * 0.5), Vector3(0, 180, 0)), wall)
+	KitMesh.panel_wall(b, d_, h_, X.call(Vector3(w_ * 0.5, 0, d_ * 0.5), Vector3(0, 90, 0)), wall)
+	KitMesh.panel_wall(b, d_, h_, X.call(Vector3(-w_ * 0.5, 0, -d_ * 0.5), Vector3(0, -90, 0)), wall)
+	# Door and windows on the lane side.
+	var zf: float = d_ * 0.5 + 0.1
+	b.box("dark_steel", Vector3(1.26, 2.3, 0.1), X.call(Vector3(0.6, 1.15, zf)), 0.02)
+	b.box("paint:accent", Vector3(1.06, 2.14, 0.12), X.call(Vector3(0.6 + (0.25 if ruined else 0.0), 1.09, zf + (0.2 if ruined else 0.03)), Vector3(0, -28.0 if ruined else 0.0, 0)), 0.03)
+	for wx: float in [-2.6, 3.0]:
+		b.box("dark_steel", Vector3(2.0, 1.2, 0.1), X.call(Vector3(wx, 1.85, zf)), 0.02)
+		b.box("glass", Vector3(1.8, 1.0, 0.06), X.call(Vector3(wx, 1.85, zf + 0.05)), 0.01)
+		b.box("dark_steel", Vector3(0.06, 1.0, 0.08), X.call(Vector3(wx, 1.85, zf + 0.06)), 0.01)
+		b.box("paint:main", Vector3(2.1, 0.08, 0.3), X.call(Vector3(wx, 1.2, zf + 0.12)), 0.02)
+	# Roof: one slope of tin, back to front, proud of the walls all round.
+	var roof: Transform3D = X.call(Vector3(0, h_ + 0.42, 0), Vector3(6.5, 0, 0))
+	b.box("paint:accent" if not ruined else "rusty", Vector3(w_ + 1.0, 0.1, d_ + 1.3), roof, 0.03)
+	for k: int in 9:
+		b.box("paint:accent" if not ruined else "rusty", Vector3(0.09, 0.07, d_ + 1.3), roof * KitMesh.xf(Vector3(-w_ * 0.5 - 0.3 + k * (w_ + 0.6) / 8.0, 0.08, 0)), 0.02)
+	b.box("dark_steel", Vector3(w_ + 0.2, 0.5, 0.16), X.call(Vector3(0, h_ + 0.2, -d_ * 0.5 + 0.1)), 0.03)
+	# The awning over the door and its two posts (hanging by one edge while ruined).
+	var aw: Transform3D = X.call(Vector3(0.6, h_ - 0.25, zf + 0.05), Vector3(11.0, 0, 0)) if not ruined else X.call(Vector3(0.6, h_ - 0.3, zf + 0.05), Vector3(68.0, 0, 3.0))
+	b.box("paint:accent" if not ruined else "rusty", Vector3(4.4, 0.07, 2.2), aw * KitMesh.xf(Vector3(0, 0, 1.1)), 0.02)
+	for sx: float in [-2.0, 2.0]:
+		if ruined and sx > 0.0:
+			b.rod("dark_steel", t * Vector3(0.6 + sx, -0.7, zf + 2.3), t * Vector3(0.6 + sx + 1.6, -0.55, zf + 3.4), 0.05, 6)
+		else:
+			b.rod("dark_steel", t * Vector3(0.6 + sx, -1.2, zf + 2.05), t * Vector3(0.6 + sx, h_ - 0.7, zf + 2.05), 0.05, 6)
+	# The board above the eaves.
+	var bd: Transform3D = X.call(Vector3(-1.4, h_ + 1.25, d_ * 0.5 - 0.5), Vector3(0, 0, -7.0 if ruined else 0.0))
+	b.box("paint:main", Vector3(3.6, 1.1, 0.12), bd, 0.03)
+	b.box("paint:accent", Vector3(3.7, 0.12, 0.14), bd * KitMesh.xf(Vector3(0, -0.55, 0)), 0.02)
+	for sx: float in [-1.4, 1.4]:
+		b.rod("dark_steel", bd * Vector3(sx, -0.5, -0.05), bd * Vector3(sx, -1.25, -0.25), 0.04, 6)
+	OchreLandmarks.marking(site, "OH-7", bd * Transform3D(Basis(), Vector3(0, -0.02, 0.07)), 0.8, Color(0.33, 0.1, 0.07) if not ruined else Color(0.3, 0.2, 0.16), 160.0)
+	# A bench by the door, a gas bottle, the cooler on the end wall.
+	b.box("dark_steel", Vector3(1.9, 0.08, 0.45), X.call(Vector3(-2.6, 0.45, zf + 0.5), Vector3(0, 0, 9.0 if ruined else 0.0)), 0.02)
+	for sx: float in [-0.8, 0.8]:
+		b.box("dark_steel", Vector3(0.08, 0.45, 0.4), X.call(Vector3(-2.6 + sx, 0.22, zf + 0.5)), 0.02)
+	b.cyl("paint:pipe", 0.2, 1.1, X.call(Vector3(3.9, 0.0, zf + 0.3)), 0.05, 10)
+	b.box("paint:main", Vector3(0.7, 0.9, 1.2), X.call(Vector3(w_ * 0.5 + 0.42, 1.9, -0.6)), 0.06)
+	b.box("dark_steel", Vector3(0.06, 0.7, 1.0), X.call(Vector3(w_ * 0.5 + 0.79, 1.9, -0.6)), 0.01)
+	if not ruined:
+		b.box("trim:warm", Vector3(0.5, 0.06, 0.2), X.call(Vector3(0.6, h_ - 0.42, zf + 0.5)), 0.01)
+		b.lights.append({"pos": t * Vector3(0.6, h_ - 0.7, zf + 1.4), "color": KitMat.GLOW["warm"], "range": 9.0, "energy": 1.4})
+	OchreSites._avoid.append([Vector2(at.x, at.z), 8.5])
+
+
+## A haul tyre lying on its side at `t` (origin at the middle of its lower face).
+static func _tyre(tb: OchreProps.Batch, t: Transform3D, r: float = TYRE_R, w: float = TYRE_W) -> void:
+	var key: String = "ochre_tyre_%.2f_%.2f" % [r, w]
+	if not OchreProps._cache.has(key):
+		var r0: float = r * 0.52
+		var prof := PackedVector3Array([Vector3(r0, w * 0.14, 0), Vector3(r0 + r * 0.07, 0.0, 0), Vector3(r * 0.9, 0.0, 0), Vector3(r, w * 0.12, 0),
+			Vector3(r, w * 0.88, 0), Vector3(r * 0.9, w, 0), Vector3(r0 + r * 0.07, w, 0), Vector3(r0, w * 0.86, 0), Vector3(r0, w * 0.14, 0)])
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		OchreProps.put(st, OchreProps._prim_mesh(KitMesh.lathe(prof, 22), Vector3.ZERO), Transform3D.IDENTITY, Color.WHITE)
+		for g: int in 16:  # tread lugs
+			var a: float = TAU * g / 16.0
+			OchreProps.put(st, OchreProps.kbox(Vector3(0.22, w * 0.8, 0.5)), Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a) * (r + 0.04), w * 0.5, sin(a) * (r + 0.04))), Color.WHITE)
+		st.generate_normals()
+		OchreProps._cache[key] = st.commit()
+	tb.add(OchreProps._cache[key], t, OchreSites.mat("rubber"))
+
+
+## Spare haul tyres, each taller than a doorway across: three stacked and one leaning on the
+## stack once the stop is awake; ruined, thrown about, sunk in the sand and gone flat.
+static func _tyre_stack(b: KitMesh.Builder, tb: OchreProps.Batch, at: Vector3, stage: int) -> void:
+	var y: float = OchreSites.ground_y(at.x, at.z)
+	if stage <= 1:
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 0.4) * Basis(Vector3.RIGHT, deg_to_rad(5.0)) * Basis.from_scale(Vector3(1.0, 0.8, 1.0)), at + Vector3(0, y - 0.75, 0)))
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 1.9) * Basis(Vector3.RIGHT, deg_to_rad(24.0)) * Basis.from_scale(Vector3(1.0, 0.85, 1.0)), at + Vector3(2.6, y + 0.3, 1.9)))
+		var far: Vector3 = at + Vector3(-1.5, 0, 9.0)
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 0.9) * Basis(Vector3.RIGHT, deg_to_rad(-7.0)), far + Vector3(0, OchreSites.ground_y(far.x, far.z) - 1.05, 0)))
+		# One still on edge, sunk to the rim and sagging.
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 2.5) * Basis(Vector3.RIGHT, deg_to_rad(83.0)) * Basis.from_scale(Vector3(1.0, 1.0, 0.86)), at + Vector3(-4.6, y + TYRE_R * 0.68, -3.4)))
+		tb.add(OchreProps.boulder(9), Transform3D(Basis.from_scale(Vector3(4.6, 0.9, 3.6)), at + Vector3(1.2, y - 0.3, 0.8)), rock_mat(), SAND)
+		tb.add(OchreProps.boulder(8), Transform3D(Basis.from_scale(Vector3(3.2, 0.8, 2.6)), at + Vector3(-4.8, y - 0.3, -3.0)), rock_mat(), SAND)
+	else:
+		for k: int in 3:
+			_tyre(tb, Transform3D(Basis(Vector3.UP, 0.5 + k * 0.7), at + Vector3(0.16 * k, y - 0.12 + k * TYRE_W, -0.12 * k)))
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 2.3) * Basis(Vector3.RIGHT, deg_to_rad(78.0)), at + Vector3(-3.5, y + TYRE_R * 0.96, -3.3)))
+		_tyre(tb, Transform3D(Basis(Vector3.UP, 1.1), at + Vector3(2.0, OchreSites.ground_y(at.x + 2.0, at.z + 7.4) - 0.12, 7.4)))
+		# Chocks under the leaning one, a rack of tyre irons.
+		for sx: float in [-1.0, 1.0]:
+			b.box("hazard", Vector3(0.9, 0.5, 0.5), KitMesh.xf(at + Vector3(-3.5 + sx * 2.2, y + 0.2, -3.6 - sx * 1.9), Vector3(0, -40, 0)), 0.05)
+	OchreSites._avoid.append([Vector2(at.x, at.z + 2.0), 10.0])
+
+
+## Ruts: OH-7's own, twice as wide as a road, running back from its rear wheels to the edge of
+## the stop (it drove in and never drove out), and the road trucks' lane each side of the island,
+## in from the south-east and away north past the tank.
+static func _stop_tracks(marks: SurfaceTool, f: Transform3D, tf: Transform3D, stage: int) -> void:
+	var rut := Color(0.36, 0.2, 0.13, 0.62 if stage <= 1 else 0.55)
+	for side: float in [-1.0, 1.0]:
+		var pts := PackedVector2Array()
+		for k: int in 9:
+			var back: float = 4.0 + k * 3.4
+			pts.append(_xz(tf * Vector3(-back, 0, side * 5.05 + sin(back * 0.09) * 1.3)))
+		OchreSites.mark_ribbon(marks, _smooth(pts), 1.05, rut, 5.0)
+		OchreSites.mark_ribbon(marks, _smooth(pts), 0.16, Color(0.3, 0.17, 0.11, 0.5), 5.0, 0.06)
+	for lane: float in [-2.95, 2.95]:
+		for side: float in [-0.92, 0.92]:
+			var z: float = lane + side
+			var pts := PackedVector2Array([_xz(f * Vector3(39.0, 0, z + 1.5)), _xz(f * Vector3(30.0, 0, z + 0.4)), _xz(f * Vector3(16.0, 0, z)), _xz(f * Vector3(-7.0, 0, z)),
+				_xz(f * Vector3(-12.0, 0, z - 2.2)), _xz(f * Vector3(-16.5, 0, z - 7.0)), _xz(f * Vector3(-19.5, 0, z - 13.5)), _xz(f * Vector3(-21.0, 0, z - 20.0))])
+			OchreSites.mark_ribbon(marks, _smooth(pts), 0.3, Color(0.33, 0.2, 0.14, 0.46), 6.0)
+
+
+static func _xz(p: Vector3) -> Vector2:
+	return Vector2(p.x, p.z)
+
+
+## Two passes of corner cutting: a polyline's corners become curves.
+static func _smooth(pts: PackedVector2Array, passes: int = 2) -> PackedVector2Array:
+	var out: PackedVector2Array = pts
+	for _p: int in passes:
+		var nxt := PackedVector2Array([out[0]])
+		for k: int in out.size() - 1:
+			nxt.append(out[k].lerp(out[k + 1], 0.25))
+			nxt.append(out[k].lerp(out[k + 1], 0.75))
+		nxt.append(out[out.size() - 1])
+		out = nxt
+	return out
 
 
 # --- Bench Cut, Slag Dunes, Sun-Glass Flats --------------------------------------------------------------

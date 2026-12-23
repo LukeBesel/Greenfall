@@ -30,6 +30,14 @@ static var _avoid: Array = []
 static var _tmat: ShaderMaterial
 ## How much of the usual planting the site being built gets (the glass flats and the slag stay sparse).
 static var _green: float = 1.0
+## Palms in the usual planting (the glass flats keep to low desert plants).
+static var _palms: bool = true
+## The ground patch of the site being built (its vertices, ring by ring along each spoke), so
+## tracks, slabs and rails can lie on the drifts instead of cutting through them: ground_y().
+static var _gv := PackedVector3Array()
+static var _g_rings: int = 0
+static var _g_spokes: int = 0
+static var _g_radius: float = 1.0
 
 
 static func build(id: String, root: Node3D, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
@@ -52,7 +60,9 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	tmat.set_shader_parameter("local_origin", frame.origin)
 	_avoid.clear()
 	_tmat = tmat
-	_green = {"glass": 0.3, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
+	_green = {"glass": 0.5, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
+	_palms = variant != "glass"
+	_gv = PackedVector3Array()
 	ground_look(tmat, id, variant, st, r)
 	var lm: Dictionary = {}
 	match id:
@@ -77,6 +87,8 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 			_scatter(site, 38.0, 17.0, st, r, rng, 800)
 		_:
 			push_warning("OchreSites: unknown site %s" % id)
+	if st == 2 or st == 3:
+		_clean_repaired(site)
 	if not lm.is_empty():
 		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
 	return site
@@ -202,6 +214,10 @@ static func mat(key: String) -> Material:
 			m = sail_mat(_pal("cream", Color(0.9, 0.8, 0.62)).lightened(0.25), 0.0, 0.0, 0.0)
 		"rubber":
 			m = Mats.rubber()
+		"apron":  # poured concrete laid on the sand: the truck stop's forecourt, the depot's loading strip
+			var ap: StandardMaterial3D = AssetLib.pbr_material("dirty_concrete", 0.16, Color(0.66, 0.6, 0.54), true)
+			ap.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = ap
 		"stack_brick":
 			var sb: StandardMaterial3D = (AssetLib.pbr_material("red_brick", 0.45, Color(0.5, 0.33, 0.28), true) as StandardMaterial3D).duplicate()
 			m = sb
@@ -288,6 +304,10 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: int = 26
 	var spokes: int = 72
+	_gv = PackedVector3Array()
+	_g_rings = rings
+	_g_spokes = spokes
+	_g_radius = radius
 	for j: int in spokes + 1:
 		var a: float = TAU * float(j % spokes) / spokes
 		var bank := smoothstep(0.10, 0.24, _path_angle(a)) if in_mine > 0.5 else 1.0
@@ -301,6 +321,7 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
 			st.add_vertex(p)
+			_gv.append(p)
 	for j: int in spokes:
 		for i: int in rings:
 			var a0: int = j * (rings + 1) + i
@@ -313,6 +334,204 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	mi.mesh = st.commit()
 	mi.material_override = tmat
 	site.add_child(mi)
+
+
+## The height of the site's ground patch at a site-local (x, z): the same triangles the patch
+## draws, so anything laid at this height lies on the sand. 0 where there is no patch.
+static func ground_y(x: float, z: float) -> float:
+	if _gv.is_empty():
+		return 0.0
+	var a: float = fposmod(atan2(z, x), TAU)
+	var j: int = mini(int(a / TAU * _g_spokes), _g_spokes - 1)
+	var w: int = _g_rings + 1
+	var i0: int = int(Vector2(x, z).length() / _g_radius * _g_rings)
+	var from := Vector3(x, 60.0, z)
+	for i: int in range(maxi(i0 - 4, 0), mini(i0 + 5, _g_rings)):
+		var a0: Vector3 = _gv[j * w + i]
+		var a1: Vector3 = _gv[j * w + i + 1]
+		var b0: Vector3 = _gv[(j + 1) * w + i]
+		var b1: Vector3 = _gv[(j + 1) * w + i + 1]
+		var hit: Variant = Geometry3D.ray_intersects_triangle(from, Vector3.DOWN, a0, a1, b0)
+		if hit == null:
+			hit = Geometry3D.ray_intersects_triangle(from, Vector3.DOWN, b0, a1, b1)
+		if hit != null:
+			return (hit as Vector3).y
+	return _gv[j * w + clampi(i0, 0, _g_rings)].y
+
+
+## Marks on the ground (tyre ruts, oil, slab joints): thin, see-through, tinted by vertex colour,
+## one draw call a site. They follow the ground and never collide.
+static func marks_mat() -> StandardMaterial3D:
+	if _mats.has("marks"):
+		return _mats["marks"]
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.9
+	m.metallic_specular = 0.2
+	m.render_priority = 1
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_mats["marks"] = m
+	return m
+
+
+static func marks_begin() -> SurfaceTool:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return st
+
+
+## A ribbon on the ground along `pts` (site-local x, z), `half` wide each side, fading in and out
+## over `fade` metres at its ends. `lift` keeps it clear of the sand.
+static func mark_ribbon(st: SurfaceTool, pts: PackedVector2Array, half: float, col: Color, fade: float = 3.0, lift: float = 0.05) -> void:
+	var fine := PackedVector2Array()
+	for k: int in pts.size() - 1:
+		var n: int = maxi(1, int(ceil(pts[k].distance_to(pts[k + 1]) / 0.8)))
+		for s: int in n:
+			fine.append(pts[k].lerp(pts[k + 1], float(s) / n))
+	fine.append(pts[pts.size() - 1])
+	var total: float = 0.0
+	for k: int in fine.size() - 1:
+		total += fine[k].distance_to(fine[k + 1])
+	var run: float = 0.0
+	var prev: Array = []
+	for k: int in fine.size():
+		var dir: Vector2 = (fine[mini(k + 1, fine.size() - 1)] - fine[maxi(k - 1, 0)]).normalized()
+		var side := Vector2(-dir.y, dir.x) * half
+		if k > 0:
+			run += fine[k].distance_to(fine[k - 1])
+		var al: float = col.a * clampf(minf(run, total - run) / maxf(fade, 0.01), 0.0, 1.0) if fade > 0.0 else col.a
+		var l2: Vector2 = fine[k] + side
+		var r2: Vector2 = fine[k] - side
+		var cur: Array = [Vector3(l2.x, ground_y(l2.x, l2.y) + lift, l2.y), Vector3(r2.x, ground_y(r2.x, r2.y) + lift, r2.y), Color(col.r, col.g, col.b, al)]
+		if k > 0:
+			_mark_quad(st, prev[0], prev[1], cur[1], cur[0], prev[2], cur[2])
+		prev = cur
+
+
+## A blot on the ground (an oil stain, a scorch): a ragged disc, darkest in the middle.
+static func mark_blot(st: SurfaceTool, at: Vector2, radius: float, col: Color, seed_v: int, lift: float = 0.045) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var c := Vector3(at.x, ground_y(at.x, at.y) + lift, at.y)
+	var n: int = 11
+	var rim: Array[Vector3] = []
+	for k: int in n:
+		var a: float = TAU * k / n
+		var r: float = radius * rng.randf_range(0.68, 1.15)
+		var q := at + Vector2(cos(a), sin(a)) * r
+		rim.append(Vector3(q.x, ground_y(q.x, q.y) + lift, q.y))
+	var edge := Color(col.r, col.g, col.b, 0.0)
+	for k: int in n:
+		var p0: Vector3 = rim[k]
+		var p1: Vector3 = rim[(k + 1) % n]
+		var m0: Vector3 = c.lerp(p0, 0.55)
+		var m1: Vector3 = c.lerp(p1, 0.55)
+		_tri_up(st, c, m1, m0, col, col, col)
+		_tri_up(st, m0, m1, p1, col, col, edge)
+		_tri_up(st, m0, p1, p0, col, edge, edge)
+
+
+static func _mark_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, col0: Color, col1: Color) -> void:
+	# a, b on the earlier edge (left, right), c, d on the later one (right, left).
+	_tri_up(st, a, d, c, col0, col1, col1)
+	_tri_up(st, a, c, b, col0, col1, col0)
+
+
+## One triangle facing up whatever order its corners come in (front faces wind clockwise from above).
+static func _tri_up(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Color, cc: Color) -> void:
+	var flip: bool = (b - a).cross(c - a).y > 0.0
+	for v: Array in ([[a, ca], [c, cc], [b, cb]] if flip else [[a, ca], [b, cb], [c, cc]]):
+		st.set_color(v[1])
+		st.set_normal(Vector3.UP)
+		st.add_vertex(v[0])
+
+
+static func marks_commit(site: Node3D, st: SurfaceTool, name_: String = "GroundMarks") -> void:
+	var mesh: ArrayMesh = st.commit()
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = name_
+	mi.mesh = mesh
+	mi.material_override = marks_mat()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 320.0
+	mi.set_meta("no_collide", true)
+	site.add_child(mi)
+
+
+## A paved apron on the ground: a grid of cells `cell` metres wide over the rectangle `half` in the
+## frame `t`, each lying on the sand (so it never floats over a drift) and skipped where `keep`
+## says no. Drawn with `m`; too thin to collide.
+static func apron(site: Node3D, t: Transform3D, half: Vector2, cell: float, m: Material, keep: Callable = Callable(), lift: float = 0.035) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx: int = int(ceil(half.x * 2.0 / cell))
+	var nz: int = int(ceil(half.y * 2.0 / cell))
+	var at := func(ix: int, iz: int) -> Vector3:
+		var p: Vector3 = t * Vector3(-half.x + half.x * 2.0 * ix / nx, 0, -half.y + half.y * 2.0 * iz / nz)
+		return Vector3(p.x, ground_y(p.x, p.z) + lift, p.z)
+	for ix: int in nx:
+		for iz: int in nz:
+			if keep.is_valid() and not bool(keep.call(ix, iz, nx, nz)):
+				continue
+			var a: Vector3 = at.call(ix, iz)
+			var b: Vector3 = at.call(ix + 1, iz)
+			var c: Vector3 = at.call(ix + 1, iz + 1)
+			var d: Vector3 = at.call(ix, iz + 1)
+			_tri_up(st, a, b, c, Color.WHITE, Color.WHITE, Color.WHITE)
+			_tri_up(st, a, c, d, Color.WHITE, Color.WHITE, Color.WHITE)
+	var mesh: ArrayMesh = st.commit()
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = "Apron"
+	mi.mesh = mesh
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 700.0
+	mi.set_meta("no_collide", true)
+	site.add_child(mi)
+
+
+## Stage 2-3 ("repaired") reads cleaner than ruined: the art kit's repaired wear is half rust,
+## which on Ochre's pale paint looked as bad as the ruin. Every kit surface of a repaired site
+## gets a twin of its material with the rust, grime and streaks turned well down (patched and
+## dusty, not corroded). Twins are shared, so surfaces still batch.
+static func _clean_repaired(site: Node3D) -> void:
+	for n: Node in site.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null:
+			continue
+		for s: int in mi.mesh.get_surface_count():
+			var m: Material = mi.get_surface_override_material(s)
+			if m == null and mi.material_override == null:
+				m = mi.mesh.surface_get_material(s)
+			var twin: Material = _clean_twin(m)
+			if twin:
+				mi.set_surface_override_material(s, twin)
+
+
+static func _clean_twin(m: Material) -> Material:
+	var sm: ShaderMaterial = m as ShaderMaterial
+	if sm == null or sm.shader != KitMat.SHADER or sm.resource_name.begins_with("rusty"):
+		return null
+	var key: String = "clean:%d" % sm.get_instance_id()
+	if _mats.has(key):
+		return _mats[key]
+	var rust: Variant = sm.get_shader_parameter("rust")
+	if rust == null or float(rust) < 0.25 or float(rust) > 0.6:
+		_mats[key] = null
+		return null
+	var c: ShaderMaterial = sm.duplicate()
+	for pair: Array in [["rust", 0.26], ["grime", 0.55], ["streaks", 0.36], ["patch_wear", 0.3], ["edge_wear", 0.7], ["dust", 0.7], ["fade", 0.6]]:
+		var v: Variant = sm.get_shader_parameter(pair[0])
+		if v != null:
+			c.set_shader_parameter(pair[0], float(v) * float(pair[1]))
+	_mats[key] = c
+	return c
+
 
 
 ## Junk, scrap and boulders over the whole patch (fully trashed at restoration 0, clearing as it
@@ -347,6 +566,8 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 		var yaw := rng.randf() * TAU
 		if site.has_meta("terrace_gates") and _path_angle(a) * d < 2.0 + s:
 			continue
+		if _avoided(Vector2(cos(a) * d, sin(a) * d)):
+			continue  # no boulder in a building, on a lane or on the rails
 		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -s * 0.15, sin(a) * d)))
 	for k: int in 3:
 		_mm(site, OchreProps.boulder(k + 1), rocks[k], 500.0, true, _pal(["ochre", "terracotta", "cream"][k], Color(0.8, 0.5, 0.3)).lerp(Color(0.8, 0.6, 0.42), 0.25))
