@@ -6,6 +6,7 @@ extends GutTest
 ## Name of the saving -> the shaders that look at it.
 const SHADERS: Dictionary = {
 	"ground": ["planet/sphere/sphere_ground.gdshader"],
+	"sky": ["planet/orbit/orbit_sky.gdshader"],
 }
 
 var _was: int = 0
@@ -141,3 +142,15 @@ func test_the_ring_of_full_junk_is_smaller_on_low_only() -> void:
 		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 0), 0 if q == Settings.Quality.LOW else 1, "23 m off, preset %d" % q)
 		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 1), 1, "it was near: it stays so")
 		assert_ne(view._band_for(cell, at + at.normalized() * 18.0, 0), 0, "18 m off")
+
+
+## A cloud layer Low leaves out counts as its mean, so there are as many clouds as before.
+func test_the_plain_clouds_keep_the_mean_of_what_they_leave_out() -> void:
+	var code: String = (load("res://planet/orbit/sky_clouds.gdshaderinc") as ShaderInclude).code
+	var spared: int = 0
+	for line: String in code.split("\n"):
+		if line.contains("plain < "):
+			for part: String in line.split("plain < ").slice(1):
+				assert_true(part.contains(": 0.5"), line.strip_edges())
+				spared += 1
+	assert_eq(spared, 7, "3 layers less in the sky, 4 more in its light map")

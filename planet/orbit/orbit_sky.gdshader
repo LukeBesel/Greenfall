@@ -39,6 +39,8 @@ uniform float night_lift = 1.0;   // brighter early nights (SkyDirector.night_li
 uniform float night_dark = 0.0;   // Long Nights
 uniform vec3 fog_col : source_color = vec3(0.9, 0.82, 0.7);  // [v5look] the depth fog's colour (SkyDirector)
 uniform float film_sun_soft = 0.0;  // [opening-sky] opening film only (SkyDirector): the suns through its dust are soft glows, no discs. 0 in play
+// Bit 2: Low leaves the finest wisps out of the clouds (systems/low_saves.gd, "sky").
+global uniform int low_saves;
 uniform vec3 zenith_day : source_color = vec3(0.17, 0.37, 0.76);
 uniform vec3 zenith_clear : source_color = vec3(0.12, 0.38, 0.9);
 uniform vec3 horizon_day : source_color = vec3(0.88, 0.79, 0.66);
@@ -291,7 +293,7 @@ void sky() {
 			*(1.0-smoothstep(0.0,0.26,day))*(1.0-occl)*(1.0-md)*(1.0-storm)
 			*(1.0-rain)*(0.48+0.52*night_seeing());
 	}
-	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift);
+	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift, (low_saves & 2) == 0 ? 0 : (AT_CUBEMAP_PASS ? 2 : 1));
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	// The harbour palette and cloud rims are painted for the display.
 	// Restore contrast under linear lighting. Preserve the fog seam,

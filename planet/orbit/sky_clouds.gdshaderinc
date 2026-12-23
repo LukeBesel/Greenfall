@@ -8,6 +8,8 @@
 // - Dust and clarity: over a dusty planet the clouds are tan-grey and soft; as the whole planet is
 //   cleaned (clarity) they turn crisp bright white with clean edges and the cirrus shows.
 // Cost per pixel: about three fbm (deck 4 + detail 2 + light 2, cirrus 4 value-noise taps).
+// `plain`: 1 leaves out the finest layer of each (cirrus 3, deck 3 + detail 1), 2 is for the sky's light
+// map, a few soft pixels a cloud (cirrus 2, deck 2). A layer left out counts as its mean.
 
 // Where a view ray from the eye leaves a shell of radius r round the planet's centre (-1: misses).
 float cloud_shell_t(vec3 d, float r) {
@@ -27,7 +29,7 @@ float cloud_coarse(vec3 q) {
 	return 0.5 * vnoise(q) + 0.25 * vnoise(q * 2.03 + vec3(1.7, 9.2, 3.1));
 }
 
-vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float vis1, float lift) {
+vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float vis1, float lift, int plain) {
 	if (space > 0.5 || e < -0.02) {
 		return col;
 	}
@@ -58,8 +60,9 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 		if (tc > 0.0) {
 			vec3 hc = eye_pos + d * tc + wind * 2.2;
 			vec3 q = hc * vec3(1.0 / 2600.0, 1.0 / 420.0, 1.0 / 420.0);  // combed along the wind (world x)
-			float n = vnoise(q) * 0.6 + vnoise(q * vec3(2.2, 3.4, 3.4) + vec3(4.1, 1.3, 7.7)) * 0.3
-				+ vnoise(q * vec3(4.0, 11.0, 11.0) + vec3(2.9, 6.1, 0.4)) * 0.1;
+			float n = vnoise(q) * 0.6;
+			n += (plain < 2 ? vnoise(q * vec3(2.2, 3.4, 3.4) + vec3(4.1, 1.3, 7.7)) : 0.5) * 0.3;
+			n += (plain < 1 ? vnoise(q * vec3(4.0, 11.0, 11.0) + vec3(2.9, 6.1, 0.4)) : 0.5) * 0.1;
 			float veil = vnoise(hc / 3100.0 + vec3(8.3, 2.2, 5.5));
 			float a_c = smoothstep(0.5, 0.82, n) * smoothstep(0.42, 0.72, veil) * cir_amt * 0.42;
 			a_c *= smoothstep(0.0, 0.16, e) * (1.0 - 0.8 * smoothstep(3500.0, 11000.0, tc));
@@ -86,12 +89,13 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	vec3 q2 = q1 * 2.03 + vec3(1.7, 9.2, 3.1);
 	vec3 q3 = q2 * 2.03 + vec3(1.7, 9.2, 3.1);
 	float coarse = 0.5 * vnoise(q0) + 0.25 * vnoise(q1);
-	float n = coarse + 0.125 * vnoise(q2) + 0.0625 * vnoise(q3);
+	float n = coarse + 0.125 * (plain < 2 ? vnoise(q2) : 0.5) + 0.0625 * (plain < 1 ? vnoise(q3) : 0.5);
 	// Broken edges and small cloudlets: crisp over a clean planet, smudged in dusty air.
 	float crisp = mix(1.3, 0.55, dingy);
 	vec3 qd = (hit + wind * 1.3) * (cloud_scale / 130.0);
-	float puff = vnoise(qd);
-	n += ((puff - 0.5) * 0.16 + (vnoise((hit + wind * 1.6) / 47.0) - 0.5) * 0.07) * crisp;
+	float puff = plain < 2 ? vnoise(qd) : 0.5;
+	float wisp = plain < 1 ? vnoise((hit + wind * 1.6) / 47.0) : 0.5;
+	n += ((puff - 0.5) * 0.16 + (wisp - 0.5) * 0.07) * crisp;
 	float cover = mix(0.72, 0.38, clouds);
 	cover = mix(cover, 0.2, rain);
 	float soft = mix(0.045, 0.15, dingy);
@@ -107,7 +111,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	vec3 ldir = s1e > -0.14 ? sun1_dir : moon_dir;
 	vec3 lt = ldir - up_h * dot(ldir, up_h);  // shrinks as the light climbs (lit from above: bases shade)
 	float c_l = cloud_coarse(q0 + lt * (260.0 / 520.0));
-	float puff_l = vnoise(qd + lt * (50.0 / 130.0));  // each lobe's own lit side
+	float puff_l = plain < 2 ? vnoise(qd + lt * (50.0 / 130.0)) : 0.5;  // each lobe's own lit side
 	float facing = clamp(0.6 + (coarse - c_l) * 6.5 + (puff - puff_l) * 1.1 * crisp, 0.0, 1.0);
 	float light = facing * mix(1.0, 0.32, thick) + (1.0 - thick) * 0.3;
 	// Looking up, the flat underside shows (grey); toward the horizon the sunlit sides and tops do.
