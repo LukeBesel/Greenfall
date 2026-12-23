@@ -401,47 +401,18 @@ func _build() -> void:
 	if starter:
 		_build_left()
 		return
-	# [camp] The CD player (owner): a chunky retro boombox. Front faces +X (the yard): two big
-	# speakers, a CD tray in the middle with a disc behind smoked plastic, a lit display strip,
-	# a row of chunky keys on top and a chrome carry handle.
-	var shell: StandardMaterial3D = DecorProps.paint(Color(0.16, 0.17, 0.19), 0.45, 0.1)
-	var face: StandardMaterial3D = DecorProps.paint(Color(0.68, 0.7, 0.72), 0.35, 0.6)
-	var trim: StandardMaterial3D = DecorProps.paint(Color(0.86, 0.8, 0.66), 0.4, 0.2)
-	var dark: StandardMaterial3D = DecorProps.paint(Color(0.05, 0.05, 0.06), 0.8)
-	var chrome: StandardMaterial3D = Mats.metal("chrome")
-	var w: float = 0.78
-	var h: float = 0.38
-	var d: float = 0.26
-	_set.add_child(EggProps.mesh(ProcMesh.rounded_box(Vector3(d, h, w), 0.05, 3), shell, Vector3(0, h * 0.5, 0)))
-	_set.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.012, h * 0.84, w * 0.94)), face, Vector3(d * 0.5 + 0.004, h * 0.5, 0)))
-	# Speakers: dark cones in chrome rings, one each side; the left one pulses with the music.
+	# [yard] The CD player: the modelled boombox (systems/camp/machines/boombox_model.gd). Front
+	# faces +X (the yard). Its two drivers are their own nodes and swell with the music; the
+	# display strip under the CD well glows while a song plays.
+	BoomboxModel.body(_set)
 	_cone = Node3D.new()
-	_cone.position = Vector3(d * 0.5 + 0.012, h * 0.47, -w * 0.31)
+	_cone.position = BoomboxModel.CONE_AT * Vector3(1, 1, -1)
 	_set.add_child(_cone)
 	_cone2 = Node3D.new()
-	_cone2.position = Vector3(d * 0.5 + 0.012, h * 0.47, w * 0.31)
+	_cone2.position = BoomboxModel.CONE_AT
 	_set.add_child(_cone2)
 	for c: Node3D in [_cone, _cone2]:
-		c.add_child(EggProps.mesh(ProcMesh.torus(0.118, 0.13, 24, 6), chrome, Vector3.ZERO, Vector3(0, 0, 90)))
-		c.add_child(EggProps.mesh(ProcMesh.cyl(0.118, 0.118, 0.008, 24), dark, Vector3.ZERO, Vector3(0, 0, 90)))
-		c.add_child(EggProps.mesh(ProcMesh.cyl(0.035, 0.035, 0.012, 14), trim, Vector3(0.004, 0, 0), Vector3(0, 0, 90)))
-	# CD tray in the middle: a smoked window with a disc behind it, and an eject key.
-	var smoke := StandardMaterial3D.new()
-	smoke.albedo_color = Color(0.1, 0.12, 0.14, 0.55)
-	smoke.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	smoke.roughness = 0.1
-	smoke.metallic = 0.3
-	var disc: StandardMaterial3D = Mats.metal("chrome")
-	_set.add_child(EggProps.mesh(ProcMesh.cyl(0.07, 0.07, 0.004, 28), disc, Vector3(d * 0.5 + 0.006, h * 0.55, 0), Vector3(0, 0, 90)))
-	_set.add_child(EggProps.mesh(ProcMesh.cyl(0.012, 0.012, 0.006, 12), dark, Vector3(d * 0.5 + 0.008, h * 0.55, 0), Vector3(0, 0, 90)))
-	_set.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.01, 0.17, 0.17)), smoke, Vector3(d * 0.5 + 0.014, h * 0.55, 0)))
-	# Display strip under the tray (glows while a song plays) and the tape-deck-style keys on top.
-	_dial_mat = Mats.lamp(Color(0.45, 0.95, 1.0), 0.8)
-	_dial = EggProps.mesh(ProcMesh.box(Vector3(0.006, 0.035, 0.16)), _dial_mat, Vector3(d * 0.5 + 0.012, h * 0.2, 0))
+		BoomboxModel.cone(c)
+	_dial_mat = Mats.lamp(BoomboxModel.DIAL_COLOR, 0.8)
+	_dial = EggProps.mesh(ProcMesh.box(BoomboxModel.DIAL_SIZE), _dial_mat, BoomboxModel.DIAL_AT)
 	_set.add_child(_dial)
-	for k: int in 5:
-		_set.add_child(EggProps.mesh(ProcMesh.rounded_box(Vector3(0.06, 0.03, 0.06), 0.008, 2), trim if k != 2 else DecorProps.paint(Color(0.85, 0.25, 0.2), 0.4), Vector3(0.02, h + 0.012, -0.16 + k * 0.08)))
-	# Carry handle: chrome bar on two posts.
-	for z: float in [-w * 0.42, w * 0.42]:
-		_set.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.04, 0.1, 0.04)), shell, Vector3(-0.04, h + 0.05, z)))
-	_set.add_child(EggProps.strut(Vector3(-0.04, h + 0.1, -w * 0.42), Vector3(-0.04, h + 0.1, w * 0.42), 0.014, chrome))

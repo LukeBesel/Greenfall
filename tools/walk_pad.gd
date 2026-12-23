@@ -223,8 +223,11 @@ static func _strip() -> void:
 		_check(gp.expanded != ex, "key strip: View opens the goal list on Juno's Goals page")
 		var sv0: Variant = WalkOpening._so.layers.get("survey") if WalkOpening._so.layers else null
 		_check(not (sv0 is Object) or not bool((sv0 as Object).get("is_open")), "key strip: View did not also open the map")
-		await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-		await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+		for k: int in JunoHub.PAGES.size():  # Scan, Lens and Call vehicle are only marked on the way
+			if JunoHub.of(WalkOpening._w).page != "goals":
+				break
+			await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+			await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
 		_check(JunoHub.of(WalkOpening._w).page != "goals" and gp.expanded == ex, "key strip: the left trigger turns to the page before (%s)" % JunoHub.of(WalkOpening._w).page)
 		await WalkOpening._tap(JunoHub.ACTION)
 		_check(not JunoHub.of(WalkOpening._w).is_open and WalkOpening._input_on(), "key strip: View again closes Juno")

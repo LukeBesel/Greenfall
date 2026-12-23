@@ -11,7 +11,6 @@ extends Node3D
 ## Saved in GameState.flags: scrap_beetle_<cell> (paid), beetle_fight (a fight under way, so
 ## Continue brings it back), beetle_spill (loose junk lying about) and beetle_met (Juno's line was said).
 
-const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const ACCENT := Color("#ffbd48")
 const CYAN := Color("#50ffdf")
 const FIGHT := "beetle_fight"
@@ -90,9 +89,9 @@ static func claim(flags: Dictionary, id: int) -> bool:
 	var key := "scrap_beetle_%d" % id
 	if id < 0 or flags.has(key):
 		return false
+	# No settlement receipt: it pays cubes, which are this world's own like the flag. (When it paid
+	# Parts it wrote one, and an older world file then found its beetle marked paid, cubes unpaid.)
 	flags[key] = true
-	if is_same(flags, GameState.flags):
-		Settlement.note_once(key)  # [x007] the Parts go to the shared wallet, the flag stays in the world
 	return true
 
 
@@ -149,10 +148,12 @@ func _physics_process(delta: float) -> void:
 	_live(delta)
 
 
-## False during films, titles, menus and screens, and while Lumi drives or flies.
+## False during films, titles, menus and screens, while Lumi drives or flies, and whenever his keys are taken.
 func _awake() -> bool:
 	var so := sites.so
 	if not so.cam or so.cam.view != "follow" or lumi.cine_hold or lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false
+	if lumi.input and lumi.input.get("enabled") == false:  # Garden Mode, the telescope, a repair: his keys are taken
 		return false
 	var hud := so.w.get("hud") as HUD
 	if hud and (not hud.visible or hud.all_held()):
@@ -460,7 +461,7 @@ func _impact(at: Vector3) -> void:
 	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
 		var pay := reward()
-		GameState.add_currency(Currencies.CUBES, BigNum.from_float(pay))
+		GameState.award_scaled_cubes(pay)  # a find's reward, not production: it must not raise the next Request's pay
 		Audio.play("coin", 1.15, -5.0, 0.0)
 		CoinFlight.receipt(at, pay)
 		CoinFlight.fly(at, pay)

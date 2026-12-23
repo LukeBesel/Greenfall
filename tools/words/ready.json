@@ -359,6 +359,14 @@
   "pt_BR": "Compre 15 melhorias",
   "zh_CN": "购买 15 项升级"
  },
+ "CDs are hidden at North Quay, Corran Rig and the Ore Barge.": {
+  "de": "CDs sind am Nordkai, auf Corrans Plattform und beim Erzkahn versteckt.",
+  "es": "Hay CD escondidos en el Muelle Norte, la Plataforma de Corran y la Barcaza de Mineral.",
+  "fr": "Des CD sont cachés au Quai Nord, à la Plateforme de Corran et à la Péniche de Minerai.",
+  "ja": "CDは北の岸壁、Corranのリグ、鉱石運搬船に隠されている。",
+  "pt_BR": "Há CDs escondidos no Cais Norte, na Plataforma de Corran e na Barcaça de Minério.",
+  "zh_CN": "CD 藏在北码头、Corran 平台和矿石驳船。"
+ },
  "Cinder Gate can power more robots if you build it up.": {
   "de": "Das Schlackentor kann mehr Roboter versorgen, wenn du es ausbaust.",
   "es": "La Puerta de Ceniza podrá mantener más robots si la amplías.",
@@ -847,6 +855,14 @@
   "pt_BR": "Limpe o pé do barranco e desperte a cabine de sinalização.",
   "zh_CN": "清理砖坡脚下，唤醒信号楼。"
  },
+ "Clear the hexes round your base. Keepsakes lie under the trash.": {
+  "de": "Säubere die Hexfelder rund um deine Basis. Andenken liegen unter dem Müll.",
+  "es": "Limpia los hexágonos alrededor de tu base. Los recuerdos están bajo la basura.",
+  "fr": "Nettoie les hexagones autour de ta base. Les souvenirs sont sous les déchets.",
+  "ja": "基地のまわりのヘックスを片づけよう。思い出の品はゴミの下にある。",
+  "pt_BR": "Limpe os hexágonos em volta da sua base. As lembranças ficam debaixo do lixo.",
+  "zh_CN": "清理基地周围的六角格。纪念品就在垃圾下面。"
+ },
  "Clear the little square, then light the Canteen Sign.": {
   "de": "Räum den kleinen Platz auf, dann schalte das Kantinenschild ein.",
   "es": "Limpia la placita y enciende el Letrero del comedor.",
@@ -1118,6 +1134,30 @@
   "ja": "OchreでCDを見つける",
   "pt_BR": "Encontre um CD em Ochre",
   "zh_CN": "在 Ochre 上找到一张 CD"
+ },
+ "Find a CD on Tidewell": {
+  "de": "Finde eine CD auf Tidewell",
+  "es": "Encuentra un CD en Tidewell",
+  "fr": "Trouve un CD sur Tidewell",
+  "ja": "TidewellでCDを見つける",
+  "pt_BR": "Encontre um CD em Tidewell",
+  "zh_CN": "在 Tidewell 上找到一张 CD"
+ },
+ "Find a keepsake": {
+  "de": "Finde ein Andenken",
+  "es": "Encuentra un recuerdo",
+  "fr": "Trouve un souvenir",
+  "ja": "思い出の品を見つける",
+  "pt_BR": "Encontre uma lembrança",
+  "zh_CN": "找到一件纪念品"
+ },
+ "Find a keepsake on Tidewell": {
+  "de": "Finde ein Andenken auf Tidewell",
+  "es": "Encuentra un recuerdo en Tidewell",
+  "fr": "Trouve un souvenir sur Tidewell",
+  "ja": "Tidewellで思い出の品を見つける",
+  "pt_BR": "Encontre uma lembrança em Tidewell",
+  "zh_CN": "在 Tidewell 上找到一件纪念品"
  },
  "Find a music disc": {
   "de": "Finde eine Musik-CD",
@@ -1494,6 +1534,22 @@
   "ja": "つながったよ、Lumi。ここのゴミはほとんど水の中だ。",
   "pt_BR": "Estou te ouvindo, Lumi. Aqui quase todo o lixo está debaixo d'água.",
   "zh_CN": "接通了，Lumi。这里的垃圾大多在水下。"
+ },
+ "Islanders kept music at every quay. Look round the bases you have visited.": {
+  "de": "Die Inselleute hatten an jedem Kai Musik. Sieh dich an den Basen um, die du schon besucht hast.",
+  "es": "Los isleños tenían música en cada muelle. Busca en las bases que ya has visitado.",
+  "fr": "Les gens des îles avaient de la musique sur chaque quai. Cherche autour des bases que tu as visitées.",
+  "ja": "島の人たちは、どの岸壁にも音楽を置いていた。行ったことのある基地のまわりを探そう。",
+  "pt_BR": "Os moradores das ilhas tinham música em cada cais. Procure em volta das bases que você já visitou.",
+  "zh_CN": "岛上的人在每个码头都放着音乐。在你去过的基地周围找找看。"
+ },
+ "It was a long shift out on the rigs. They must have had something to listen to.": {
+  "de": "Die Schichten auf den Plattformen waren lang. Irgendetwas müssen sie gehört haben.",
+  "es": "Los turnos en las plataformas eran largos. Algo tenían que escuchar.",
+  "fr": "Les journées étaient longues sur les plateformes. Ils devaient bien écouter quelque chose.",
+  "ja": "リグでの仕事は長かった。きっと何か聴くものがあったはずだよ。",
+  "pt_BR": "Os turnos nas plataformas eram longos. Eles deviam ter alguma coisa para ouvir.",
+  "zh_CN": "平台上的一班很漫长。他们肯定得有点什么可以听。"
  },
  "Let's give Cinder Gate a crew. Then we find who kept that light on.": {
   "de": "Geben wir dem Schlackentor ein Team. Dann finden wir heraus, wer das Licht angelassen hat.",
@@ -2174,6 +2230,22 @@
   "ja": "管の間に誰かが果物の木を植えた。きれいな水をあげよう。",
   "pt_BR": "Alguém plantou uma árvore frutífera entre os canos. Dê água limpa a ela.",
   "zh_CN": "有人在管道之间种了一棵果树。给它一些干净的水吧。"
+ },
+ "Someone kept that radio going, Lumi. I'd like to know who they were.": {
+  "de": "Jemand hat dieses Radio am Laufen gehalten, Lumi. Ich wüsste gern, wer das war.",
+  "es": "Alguien mantuvo esa radio encendida, Lumi. Me gustaría saber quién fue.",
+  "fr": "Quelqu'un a gardé cette radio en marche, Lumi. J'aimerais savoir qui c'était.",
+  "ja": "誰かがあの無線を守り続けていたんだ、Lumi。どんな人だったのか、知りたいな。",
+  "pt_BR": "Alguém manteve aquele rádio ligado, Lumi. Eu queria saber quem era.",
+  "zh_CN": "有人一直让那台收音机开着，Lumi。我想知道那是谁。"
+ },
+ "Someone left their things behind here. The first is under the trash near Saltpan Landing.": {
+  "de": "Jemand hat hier seine Sachen zurückgelassen. Das erste Stück liegt unter dem Müll beim Salinenlandeplatz.",
+  "es": "Alguien dejó aquí sus cosas. La primera está bajo la basura, cerca de Aterrizaje de las Salinas.",
+  "fr": "Quelqu'un a laissé ses affaires ici. La première est sous les déchets, près de l'Aire des Salines.",
+  "ja": "ここに誰かの持ち物が残されている。ひとつ目は、塩田の着陸場の近くのゴミの下だ。",
+  "pt_BR": "Alguém deixou suas coisas para trás aqui. A primeira está debaixo do lixo, perto do Pouso das Salinas.",
+  "zh_CN": "有人把东西留在了这里。第一件就在 Saltpan Landing 附近的垃圾下面。"
  },
  "Someone stayed behind to keep this radio on. Let's clean up their harbour.": {
   "de": "Jemand ist geblieben, damit dieses Radio weiterläuft. Räumen wir den Hafen für ihn auf.",

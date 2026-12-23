@@ -5,6 +5,7 @@ shader_type spatial;
 // Wet patches are baked into roughness. Filter the aggregate before lighting so the
 // low sun reflects as a continuous band across a slab at normal player distance.
 render_mode diffuse_burley, specular_schlick_ggx;
+#define WET_ASPHALT  // muted, as in the streets: the bare blue of the sky read as spilled paint
 #include "res://art/shaders/street_sky.gdshaderinc"
 
 uniform sampler2D alb_tex : source_color, filter_linear_mipmap_anisotropic;
