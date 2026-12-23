@@ -63,3 +63,14 @@ func test_the_title_has_its_own_part_of_the_list() -> void:
 	for item: Variant in title:
 		if item is String:
 			assert_true(ResourceLoader.exists(item), item)
+
+
+## The tests run on Forward+; the Mobile renderer's shaders are in a folder of their own.
+func test_the_cache_folder_is_the_running_renderers() -> void:
+	assert_eq(RenderingServer.get_current_rendering_method(), "forward_plus")
+	assert_eq(ShaderPreheat._folder(), "SceneForwardClusteredShaderRD")
+
+
+func test_an_empty_cache_is_quiet() -> void:
+	ShaderPreheat._cached()
+	assert_engine_error_count(0)

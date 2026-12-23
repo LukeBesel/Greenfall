@@ -10,11 +10,11 @@ extends RefCounted
 ## `--record-shaders` adds what the loaded scene uses to that list; run it after new materials land.
 
 const LIST: String = "res://data/shader_preheat.json"
-const CACHE: String = "user://shader_cache/SceneForwardClusteredShaderRD"
-## The same folder out of a first launch of this build, packed with it (tools/pack_shader_cache.sh):
+const CACHE: String = "user://shader_cache"
+## The same folders out of a first launch of this build, packed with it (tools/pack_shader_cache.sh):
 ## it saves the first half of the work. Without it, or on a graphics chip it does not fit, Godot
 ## compiles as usual.
-const PACKED: String = "res://shader_cache/SceneForwardClusteredShaderRD"
+const PACKED: String = "res://shader_cache"
 const BATCH: int = 4
 const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled"]
 const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
@@ -167,6 +167,11 @@ static func _is_first() -> bool:
 	return _cached() < _listed("").size() + _listed("later_").size()
 
 
+## The scene shaders' folder in the cache: the Mobile renderer has its own shaders.
+static func _folder() -> String:
+	return "SceneForwardMobileShaderRD" if RenderingServer.get_current_rendering_method() == "mobile" else "SceneForwardClusteredShaderRD"
+
+
 static func _tree() -> SceneTree:
 	return Engine.get_main_loop()
 
@@ -252,22 +257,27 @@ static func _material_of(r: Resource) -> Material:
 
 
 static func _unpack() -> void:
-	if DirAccess.open(PACKED) == null:  # a source copy has none; open() says so without an error
+	var from: String = PACKED.path_join(_folder())
+	var cache: String = CACHE.path_join(_folder())
+	if DirAccess.open(from) == null:  # a source copy has none; open() says so without an error
 		return
-	for d: String in DirAccess.get_directories_at(PACKED):
-		DirAccess.make_dir_recursive_absolute(CACHE.path_join(d))
-		for f: String in DirAccess.get_files_at(PACKED.path_join(d)):
-			var to: String = CACHE.path_join(d).path_join(f)
+	for d: String in DirAccess.get_directories_at(from):
+		DirAccess.make_dir_recursive_absolute(cache.path_join(d))
+		for f: String in DirAccess.get_files_at(from.path_join(d)):
+			var to: String = cache.path_join(d).path_join(f)
 			if not FileAccess.file_exists(to):
-				DirAccess.copy_absolute(PACKED.path_join(d).path_join(f), to)
+				DirAccess.copy_absolute(from.path_join(d).path_join(f), to)
 			await BuildBudget.check("shader cache")
 
 
 ## How many scene shaders the cache on disk holds (each has up to two files).
 static func _cached() -> int:
-	var n: int = DirAccess.get_files_at(CACHE).size()
-	for d: String in DirAccess.get_directories_at(CACHE):
-		n += DirAccess.get_files_at(CACHE.path_join(d)).size()
+	var cache: String = CACHE.path_join(_folder())
+	if not DirAccess.dir_exists_absolute(cache):
+		return 0
+	var n: int = DirAccess.get_files_at(cache).size()
+	for d: String in DirAccess.get_directories_at(cache):
+		n += DirAccess.get_files_at(cache.path_join(d)).size()
 	return n
 
 

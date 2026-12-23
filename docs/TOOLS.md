@@ -96,3 +96,5 @@ Every command-line check, screenshot tool and walk in the repo. Moved out of AGE
 
 ## December integration checks
 Run `tools/check_planet_one.sh` after importing. Use the station and homecoming walks in docs/TASKS.md for actual inputs. Capture only one rendered process at a time. The first run on software GL can take over two minutes.
+
+`tools/pipe_watch.gd` says for every frame over 1 s whether it built graphics pipelines (first-time shader work). How to add it to a test copy is at its top.
