@@ -12,6 +12,12 @@ extends SceneTree
 ## fast it ran. Without one the last line is STRESS RESULT finished. --phase=NAME stays in one phase.
 ## The load follows the frame rate (about 25 a second), so a frame is never slow enough to hit the
 ## system's time limit by itself.
+##
+## --general draws everything with Godot's general shaders ("ubershaders"), for as long as it runs. The
+## game uses them only until the special version of a shader is built, so the first time a place is seen.
+## They leave out back faces with "discard" instead of the chip's own culling, so on every surface some
+## pixels are dead while the lamp and decal loops still run. --two-sided takes that discard away again:
+## a hang with --general that is gone with --general --two-sided points at it.
 
 const PHASES: Array[String] = ["puddles", "streaks_lit", "streaks_unlit", "boxes", "all"]
 const PHASE_S: float = 20.0
@@ -26,6 +32,11 @@ const MAX_BLOCKS: int = 40000  # more boxes, half of them see-through
 
 var _seconds: float = 600.0
 var _only: String = ""
+var _general: bool = false
+var _two_sided: bool = false
+var _blockers: PackedInt64Array = []
+var _probe: int = -1
+var _let_go: bool = false
 var _t: float = 0.0
 var _said: float = 0.0
 var _frames: int = 0
@@ -50,6 +61,10 @@ func _initialize() -> void:
 			_seconds = a.get_slice("=", 1).to_float()
 		elif a.begins_with("--phase="):
 			_only = a.get_slice("=", 1)
+		elif a == "--general":
+			_general = true
+		elif a == "--two-sided":
+			_two_sided = true
 	if RenderingServer.get_current_rendering_method() != "forward_plus" or (_only != "" and _only not in PHASES):
 		print("STRESS RESULT invalid: needs --rendering-method forward_plus, and a phase of %s" % [PHASES])
 		quit(1)
@@ -57,8 +72,33 @@ func _initialize() -> void:
 	_rng.seed = 7
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	root.scaling_3d_scale = 0.67  # as the game on Low
+	if _general:
+		_hold_special_shaders()
 	_build()
-	print("[stress] %s, %s, %d lamps, %d decals, %d s" % [Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name(), LAMPS, DECALS, int(_seconds)])
+	print("[stress] %s, %s, %s shaders%s, %d lamps, %d decals, %d s" % [Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name(), "general" if _general else "usual", ", two-sided" if _two_sided else "", LAMPS, DECALS, int(_seconds)])
+
+
+## The special versions are built by the engine's low-priority tasks. With every place for those taken,
+## none is ever built. The general ones have high priority and go on.
+func _hold_special_shaders() -> void:
+	for i: int in OS.get_processor_count() * 2:
+		_blockers.append(WorkerThreadPool.add_task(_block, false))
+	_probe = WorkerThreadPool.add_task(func() -> void: pass, false)
+
+
+func _block() -> void:
+	while not _let_go:
+		OS.delay_msec(20)
+
+
+## Before the scene is freed: Godot waits for the builds it has asked for.
+func _end() -> bool:
+	_let_go = true
+	for id: int in _blockers:
+		WorkerThreadPool.wait_for_task_completion(id)
+	if _probe >= 0:
+		WorkerThreadPool.wait_for_task_completion(_probe)
+	return true
 
 
 func _spot() -> Vector3:
@@ -153,6 +193,8 @@ func _material(clear: bool, lit: bool, rough: float, board: bool = false) -> Sta
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	if not lit:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if _two_sided:
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if board:
 		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	return m
@@ -216,7 +258,10 @@ func _process(delta: float) -> bool:
 		_said = _t
 		_frames = 0
 		_slowest = 0.0
+	if _probe >= 0 and WorkerThreadPool.is_task_completed(_probe):
+		print("STRESS RESULT invalid: the special shaders are no longer held back")
+		return _end()
 	if _t >= _seconds:
 		print("STRESS RESULT finished: %d s without a hang" % int(_t))
-		return true
+		return _end()
 	return false
