@@ -206,6 +206,16 @@ static func run(h: Node3D, terrain: SphereTerrain, field: SphereField, centre: V
 		if area >= POCKET_M2 and not bool(res[2]):
 			pockets.append([area, res[1]])
 	pockets.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
+	# The same ground with every solid thing taken away: a side that stays out of reach even then lies
+	# across a lake or behind a slope, which is the land's doing and not a prop in the way.
+	var bare := state.duplicate()
+	for i6: int in n * n:
+		if bare[i6] == 2:
+			bare[i6] = 1
+	var bare_seen := PackedByteArray()
+	bare_seen.resize(n * n)
+	if s0 >= 0:
+		_flood(bare, bare_seen, n, s0, Vector2.ZERO)
 	var has_rim: Array[bool] = []
 	var got_rim: Array[bool] = []
 	has_rim.resize(8)
@@ -218,7 +228,8 @@ static func run(h: Node3D, terrain: SphereTerrain, field: SphereField, centre: V
 		if Vector2(lx2, lz2).length() < half_m - 8.0:
 			continue
 		var sec: int = posmod(roundi(atan2(lz2, lx2) / (TAU / 8.0)), 8)
-		has_rim[sec] = true
+		if bare_seen[i5] == 1:
+			has_rim[sec] = true
 		if seen[i5] == 1:
 			got_rim[sec] = true
 	var shut: PackedStringArray = []
