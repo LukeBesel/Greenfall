@@ -8,8 +8,8 @@ extends RefCounted
 ## does not exist:
 ##   for each main-path hub k = 2..main_path (hub_defaults.main_path, in hubs[] order):
 ##     rocket_tier_T   when the rocket in use cannot keep k hubs (data/rockets.json tiers[].hubs)
-##     hub_fly_k       hubs_seen >= k-1   why: the hub's `reason`, else story_reasons
-##                     goal_reasons.by_planet.<planet>.hub_fly_k, else the hub's `desc`
+##     hub_fly_k       hubs_seen >= k-1   why: the hub's `reason`, else its line in the
+##                     planet's story.json, else the hub's `desc`
 ##     hub_wake_k      hubs_woken >= k-1  "Wake station k of N"
 ## They take the place of the shared hub steps in the objective chain (where the first one stood),
 ## and the shared hub goals are left out of the goal chain. "shared" (Verdance) changes nothing.
@@ -101,13 +101,11 @@ static func goals(chain: Array, p: String = "") -> Array:
 	return chain.filter(func(d: Variant) -> bool: return not (d is Dictionary and is_hub_step(d)))
 
 
-## data/story_reasons.json goal_reasons.by_planet.<planet>.<step id> ("" when none: the shared
-## by-prefix line is used).
+## The planet's own line for a generated step: "steps": {"hub_wake_3": {"why": "..."}} in
+## data/planets/<id>/story.json ("" when none: the shared by-prefix line is used).
 static func _by_planet(p: String, id: String) -> String:
-	var gr: Variant = (Economy.read_json("res://data/story_reasons.json") as Dictionary).get("goal_reasons", {})
-	var bp: Variant = (gr as Dictionary).get("by_planet", {}) if gr is Dictionary else {}
-	var pd: Variant = (bp as Dictionary).get(p, {}) if bp is Dictionary else {}
-	return str((pd as Dictionary).get(id, "")) if pd is Dictionary else ""
+	var steps: Dictionary = PlanetFiles.read(p, "story.json").get("steps", {})
+	return str((steps.get(id, {}) as Dictionary).get("why", ""))
 
 
 static func _fly_why(p: String, e: Dictionary, k: int) -> String:

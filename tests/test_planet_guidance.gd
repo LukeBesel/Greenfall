@@ -422,3 +422,13 @@ func test_the_next_hire_is_quoted_in_local_money() -> void:
 func test_every_planet_has_the_guidance_by_default() -> void:
 	for planet: String in OTHERS + ["verdance"]:
 		assert_true(PlanetSteps.guided(planet), planet)
+
+
+func test_a_planets_story_file_can_word_the_generated_steps() -> void:
+	for pid: String in OTHERS:
+		var steps: Dictionary = PlanetFiles.read(pid, "story.json").get("steps", {})
+		var ids: Array = PlanetSteps.steps_for(pid).map(func(d: Dictionary) -> String: return str(d.id))
+		for id: String in steps:
+			assert_true(id in ids, "%s: %s is a base step" % [pid, id])
+			assert_eq(PlanetSteps._by_planet(pid, id), str(steps[id].why))
+		assert_eq(PlanetSteps._by_planet(pid, "no_such_step"), "")

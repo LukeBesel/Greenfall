@@ -238,6 +238,8 @@ goes back to the first step it has neither met nor done. Never rename an id or r
 In `data/planets/<id>/route.json`:
 - a step may have a `"hint"`: shown after the player has stood still on it for 50 s, or while it waits
   (`wait_flag`, `needs_bench`);
+- the generated base steps take their line from `story.json`: `"steps": {"hub_wake_3": {"why": "..."}}`
+  (also `hub_fly_N`, `rocket_tier_N`);
 - a goal may have its own `"why"`, shown above its reward;
 - a `planet_pct` step with bases still to come after it also offers the flight to the next one.
 
