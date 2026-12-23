@@ -96,6 +96,14 @@ static func capture() -> void:
 	Input.mouse_mode = mode_for(DisplayServer.get_name() == "headless" or DisplayServer.window_is_focused())
 
 
+## A box or screen that remembered the mouse when it opened gives it back as it was.
+static func give_back(was: Input.MouseMode) -> void:
+	if was == Input.MOUSE_MODE_CAPTURED:
+		capture()
+	else:
+		Input.mouse_mode = was
+
+
 static func mode_for(in_front: bool) -> Input.MouseMode:
 	return Input.MOUSE_MODE_CAPTURED if in_front else Input.MOUSE_MODE_HIDDEN
 
