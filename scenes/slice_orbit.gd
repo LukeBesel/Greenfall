@@ -239,6 +239,9 @@ func build(p_world: Node3D) -> void:
 	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
 	w.add_child(rain_bed)
 	rain_bed.setup(w)
+	var weather_sounds := WeatherSounds.new()  # quiet beds of the planet's weather (audio/weather_sounds.gd)
+	w.add_child(weather_sounds)
+	weather_sounds.setup(w)
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before hud")
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
@@ -570,6 +573,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 			if paint != "":
 				var tint := LumiStyle.swatch(paint)
 				EventBus.toast.emit(tr("Found %s paint! Try it at the Locker by the workbench.") % tr(str(tint.name)), "reward")
+				Audio.play("find", 1.15, -8.0)
 				if not Settings.reduced_motion:
 					Vfx.burst("sparkle", center, LumiStyle.swatch_color(tint), 1.0)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
@@ -677,7 +681,9 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
+	if crews:
+		crews.speak(p)  # [v6crew] standing by a robot: it says what it is doing, or why it can't work
+	return ""
 
 
 func any_modal_open() -> bool:

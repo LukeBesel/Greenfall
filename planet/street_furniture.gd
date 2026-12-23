@@ -49,6 +49,7 @@ var _boats: Dictionary = {}   # Moored and sunken boats keep their weathering as
 var _paint := SurfaceTool.new()
 var _paint_n: int = 0
 var _body: StaticBody3D
+var _shade: MultiMeshInstance3D
 var _meshes: Array[MeshInstance3D] = []
 
 
@@ -1013,6 +1014,21 @@ func _ship(shore: Array) -> void:
 
 # --- Flush ------------------------------------------------------------------------------------
 
+## Low only: the contact shade under benches, bins, posts and parked cars.
+func _lay_shade() -> void:
+	if is_instance_valid(_shade):
+		_shade.queue_free()
+	_shade = null
+	if GroundShade.wanted():
+		_shade = GroundShade.under([_body], 0.042)  # over the flush paving and its kerb
+		if _shade:
+			add_child(_shade)
+
+
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _lay_shade)
+
+
 func _flush() -> void:
 	_parking.build(self, town_r)
 	_build_litter()
@@ -1046,9 +1062,8 @@ func _flush() -> void:
 		pm.visibility_range_end_margin = StreetDressing.VIS_MARGIN  # [v8bld]
 		pm.set_meta("no_collide", true)
 		add_child(pm)
-	if GroundShade.wanted():
-		var shade: MultiMeshInstance3D = GroundShade.under([_body], 0.042)  # over the flush paving and its kerb
-		if shade:
-			add_child(shade)
+	_lay_shade()
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 	_b.clear()
 	_boats.clear()

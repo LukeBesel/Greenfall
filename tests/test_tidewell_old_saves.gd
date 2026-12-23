@@ -120,6 +120,39 @@ func test_a_step_that_is_gone_from_the_route_leaves_a_card() -> void:
 	assert_eq(_again().current()["id"], "tw_mail_boat")
 
 
+## Old ground whose sea has no way for the boat: the boat's chapters are left out.
+class World extends Node:
+	var objectives: Objectives
+
+
+func _leave_out(card: Objectives, chapters: Array) -> void:
+	var world: World = add_child_autofree(World.new())
+	world.objectives = card
+	for file: String in chapters:
+		var run: Node = (load("res://planet/planets/tidewell/%s.gd" % file) as GDScript).new()
+		run.set_process(false)
+		world.add_child(run)
+		run.call("_skip")
+
+
+func test_a_ferry_that_is_left_out_is_passed_at_once() -> void:
+	_awake(range(1, 11))
+	var card: Objectives = _load(true, "tw_answer")
+	card.step = _at(card, "tw_lost_log")
+	_leave_out(card, ["lost_run"])
+	assert_eq(card.current()["id"], "hub_fly_12")
+
+
+func test_chapters_left_out_before_their_turn_are_passed_when_it_comes() -> void:
+	_awake(range(1, 11))
+	var card: Objectives = _load(true, "tw_answer")
+	card.step = _at(card, "hub_wake_11")
+	_leave_out(card, ["song_run", "grove_run", "lost_run"])
+	assert_eq(card.current()["id"], "hub_wake_11", "not before the island is done")
+	card.complete()
+	assert_eq(card.current()["id"], "hub_fly_12", "none of their cards comes up")
+
+
 func _at(card: Objectives, id: String) -> int:
 	return card.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find(id)
 

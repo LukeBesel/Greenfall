@@ -106,6 +106,8 @@ var _top: float = HOOK_UP - MAGNET_M  # what hangs on the hook, over the ground 
 var _parked: float = 0.0
 var _eye: Node3D
 var _spot: Node3D
+var _motor_at := Vector3.ZERO
+var _motor_k: float = 0.0
 var _sling: Array[MeshInstance3D] = []
 var _props: GDScript
 
@@ -365,6 +367,8 @@ func tick(delta: float) -> void:
 func _process(delta: float) -> void:
 	_idle += 1
 	_rest_s += delta
+	if _idle == 12:
+		_motor(delta, false)
 	if _idle <= 12 or _model == null or _rest_s > REST_S:
 		return
 	# Its work is done: it rolls home, out of the way of the next machine's picture.
@@ -383,6 +387,24 @@ func _run(delta: float, go: Vector2, down: bool) -> void:
 		left -= h
 		_sim(h, go, down)
 	_show()
+	if _idle <= 12:
+		_motor(delta, true)
+
+
+## The motor runs while the player moves the bridge or the hook, and coasts down after.
+func _motor(delta: float, manned: bool) -> void:
+	var at := Vector3(pos.x, drop, pos.y)
+	var ms: float = at.distance_to(_motor_at) / maxf(delta, 0.001) if manned else 0.0
+	_motor_at = at
+	if manned:
+		_motor_k = move_toward(_motor_k, clampf(ms * 1.5, 0.0, 1.0), delta * 3.0)
+	else:
+		_motor_k = 0.0
+	Audio.loop("an_light_crane", 0.6 * _motor_k)
+
+
+func _exit_tree() -> void:
+	Audio.loop("an_light_crane", 0.0)
 
 
 ## The walking keys, read in the view the player sees, as a direction over the yard (x, z).
@@ -509,7 +531,7 @@ func _touch() -> void:
 		if _flat(_lift_from.origin).distance_to(at) < GRAB_R:
 			lift_state = "held"
 			_hold(_lift_from, _top - drop - _sling_m() - _lift_h)
-			_sound("clunk", 0.8)
+			_sound("an_light_hook", 1.0)
 			took.emit("lift")
 		return
 	var i: int = _under(at, GRAB_R)
@@ -518,7 +540,7 @@ func _touch() -> void:
 	held = i
 	crates[i]["state"] = "held"
 	_hold(Transform3D((crates[i]["node"] as Node3D).basis, crates[i]["home"]), _top - drop - float(crates[i]["h"]))
-	_sound("clunk", 0.9)
+	_sound("an_light_hook", 1.0)
 	took.emit(str(crates[i]["id"]))
 
 
@@ -539,7 +561,7 @@ func _let_go() -> void:
 	c["from"] = (c["node"] as Node3D).position
 	c["t"] = 0.0
 	c["state"] = "sink"
-	_sound("thud", 0.8)
+	_sound("an_light_ring_set", 1.0)
 	delivered.emit(str(c["id"]))
 	_check()
 
@@ -560,14 +582,14 @@ func _sim_crates(h: float) -> void:
 		c["from"] = (c["node"] as Node3D).position
 		_word = tr("~ We have enough of that one. It goes back.") if bool(c["good"]) else tr("~ Not for this ring. It goes back to its place.")
 		_told = 4.0
-		_sound("servo", 0.8)
+		_sound("an_light_chain", 1.0)
 		went_back.emit(str(c["id"]))
 	for c: Dictionary in crates:
 		if str(c["state"]) == "back":
 			c["t"] = float(c["t"]) + h / HOME_S
 			if float(c["t"]) >= 1.0:
 				c["state"] = "home"
-				_sound("thud", 1.1)
+				_sound("an_light_ring_set", 1.1)
 		elif str(c["state"]) == "sink":
 			c["t"] = float(c["t"]) + h / SINK_S
 			if float(c["t"]) >= 1.0:
@@ -583,7 +605,7 @@ func _start_wind() -> void:
 	_wind = 0.0
 	_wind_v = 0.0
 	_hitch = 0.0
-	_sound("clunk", 0.7)
+	_sound("an_light_hook", 0.9)
 	delivered.emit("lift")
 
 
@@ -634,7 +656,7 @@ func _sim_wind(h: float, down: bool) -> void:
 		if pos.x <= _clear_x():
 			_hitch = minf(1.0, _hitch + h / HITCH_S)
 			if _hitch >= 1.0:
-				_sound("clunk", 1.0)
+				_sound("an_light_chain", 1.0)
 		return
 	var left: float = _way_m() - _wind
 	# It slows down where the way bends and onto its seat, and needs no hand for the last metre.
@@ -647,7 +669,7 @@ func _sim_wind(h: float, down: bool) -> void:
 		_wind = _way_m()
 		_wind_v = 0.0
 		lift_state = "done"
-		_sound("anvil_ring", 1.0)
+		_sound("an_light_ring_set", 0.9)
 		_check()
 
 
