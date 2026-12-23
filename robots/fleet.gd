@@ -229,7 +229,7 @@ func spawn(type_id: String, tier: int, at: Vector3, bonus: float, rname: String)
 	RobotDesign.apply(r)  # [ui7] every robot wears its type's design (the Locker), new ones too
 	# Boot-up: a little flash of sparks and a servo whine.
 	Vfx.burst("sparkle", at + Vector3(0, 0.6, 0), Color(1.0, 0.8, 0.4), 0.6)
-	Audio.play("servo", 0.7, -8.0)
+	Audio.play("servo", 0.7, -8.0, 0.04, "robot")
 	return r
 
 

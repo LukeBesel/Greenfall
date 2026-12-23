@@ -173,9 +173,9 @@ func _beep(dist: float, n: int) -> void:
 	var snd: String = str(_def.get("beep", "blip"))
 	var pitch: float = float(_def.get("pitch", 1.0)) * randf_range(0.92, 1.1)
 	var vol: float = -22.0 - dist * 1.3  # [v4calm] softer (was -16)
-	Audio.play(snd, pitch, vol)
+	Audio.play(snd, pitch, vol, 0.04, "robot")
 	if n > 1:
-		get_tree().create_timer(0.14).timeout.connect(func() -> void: Audio.play(snd, pitch * 1.18, vol - 1.0))
+		get_tree().create_timer(0.14).timeout.connect(func() -> void: Audio.play(snd, pitch * 1.18, vol - 1.0, 0.04, "robot"))
 
 
 func _show_emote(text: String, col: Color) -> void:

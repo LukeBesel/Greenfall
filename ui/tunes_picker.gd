@@ -236,7 +236,7 @@ func _build_volume() -> void:
 		dot.gradient.offsets = PackedFloat32Array([0,0.59,0.72,1])
 		dot.gradient.colors = PackedColorArray([Color.WHITE,Color.WHITE,ICE,Color(ICE,0)])
 	_volume.value_changed.connect(func(level: float) -> void:
-		Settings.music_volume = level/100.0
+		Settings.songs_volume = level/100.0
 		Audio.apply_volumes()
 		_level.text = "%d%%" % int(level)
 		_save_volume = true)
@@ -335,8 +335,8 @@ func open() -> void:
 	_hint.tooltip_text = tr("%s / Esc  close") % Settings.glyph(JunoHub.ACTION)
 	_hint.accessibility_name = tr("Close")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
-	_volume.set_value_no_signal(roundf(Settings.music_volume*100))
-	_level.text = "%d%%" % roundi(Settings.music_volume*100)
+	_volume.set_value_no_signal(roundf(Settings.songs_volume*100))
+	_level.text = "%d%%" % roundi(Settings.songs_volume*100)
 	var modes := [tr("Random songs"), tr("Shuffle"), tr("Stop the music")]
 	for i in modes.size():
 		var command: Button = _modes.values()[i]
