@@ -58,10 +58,11 @@ const LINE_FADE_S: float = 1.2
 ## The shots: [id, start second, camera from, camera to, look from, look to, fov from, fov to],
 ## in the site's own metres (furnace at -6, -18; the channel runs to the pool at 18, 30). Every
 ## move is slow and eased (_camera): it starts and comes to rest gently inside its shot.
+## The sky shot stands inside the ladle crane, so none of its legs is between it and the chimney.
 const SHOTS: Array[Array] = [
 	["pour", 0.0, Vector3(3.2, 1.25, 3.4), Vector3(4.0, 1.7, 5.0), Vector3(-4.6, 2.3, -9.0), Vector3(-4.2, 2.2, -8.4), 52.0, 50.0],
 	["cool", 8.0, Vector3(27.0, 8.6, 39.0), Vector3(25.4, 9.6, 40.6), Vector3(11.0, 0.8, 12.0), Vector3(10.0, 1.0, 10.0), 46.0, 46.0],
-	["sky", 14.5, Vector3(21.0, 1.4, 2.0), Vector3(20.0, 1.4, 0.6), Vector3(-6.0, 15.0, -18.0), Vector3(-6.0, 19.5, -18.0), 68.0, 66.0],
+	["sky", 14.5, Vector3(19.5, 1.4, -3.6), Vector3(18.6, 1.4, -4.8), Vector3(-6.0, 15.0, -18.0), Vector3(-6.0, 18.2, -18.0), 68.0, 66.0],
 	["ingot", 20.5, Vector3(8.55, 1.5, 24.3), Vector3(8.8, 1.75, 23.3), Vector3(9.6, 0.75, 20.5), Vector3(9.45, 0.55, 20.8), 36.0, 32.0],
 	["wide", 25.0, Vector3(32.2, 12.8, 54.2), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 8.6, -4.0), Vector3(1.0, 9.2, -4.0), 50.0, 50.0],
 ]
@@ -529,6 +530,9 @@ func _build_melt() -> void:
 	_head_halo = _halo("HeadHalo", 8.0)
 	_pool_halo = _halo("PoolHalo", 22.0)
 	_pool_halo.position = _pool_at + Vector3(0.0, 0.5, 0.0)
+	# It stands in the pool facing the camera: tested against the depth, the melt cut it in half and
+	# the far half of the pool was lighter than the near one, with a straight edge across the middle.
+	(_pool_halo.material_override as StandardMaterial3D).no_depth_test = true
 	_tap_light = _ember_light("TapGlow", 15.0)
 	_tap_light.position = _tap_at + Vector3(0.0, 0.2, 2.2)
 	_head_light = _ember_light("HeadGlow", 13.0)

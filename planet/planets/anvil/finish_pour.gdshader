@@ -65,14 +65,18 @@ void fragment() {
 		fresh = arrived * kept * (1.0 - smoothstep(2.0, 20.0, head - along));
 	}
 	float core = smoothstep(0.0, 0.85, across);
+	if (pool > 0.5) {
+		core = mix(0.3, 0.72, core);  // one heat for the pool: no bare hot patch in its middle
+	}
 	vec2 p = m - vec2(clock * flow * mix(0.2, 1.0, heat) * (1.0 - pool), 0.0);
 	vec2 w = p + (vec2(fbm(p * 0.32 + 4.0), fbm(p * 0.32 + 21.0)) - 0.5) * 2.6;
 	w += (pool > 0.5 ? 1.0 : 0.0) * vec2(sin(clock * 0.11), cos(clock * 0.09)) * 0.6;
-	float field = fbm(w * vec2(0.42, 0.75));
+	float field = fbm(w * (pool > 0.5 ? vec2(0.95, 1.1) : vec2(0.42, 0.75)));  // the pool's crust breaks into many plates
 	float fine = fbm(w * 1.9 + 9.0);
 	// Crust: a little on a running pour, all of it once the melt is cold; first along the banks.
 	float amt = mix(1.12, 0.3, heat) + (1.0 - core) * 0.34 - fresh * 0.3;
-	float crust = smoothstep(1.0 - amt - 0.11, 1.0 - amt + 0.11, field * 0.8 + fine * 0.2);
+	float soft = pool > 0.5 ? 0.17 : 0.11;
+	float crust = smoothstep(1.0 - amt - soft, 1.0 - amt + soft, field * 0.8 + fine * 0.2);
 	float crack = 1.0 - smoothstep(0.0, 0.045, abs(fbm(w * 0.85 + 31.0) - 0.5));
 	float pulse = 0.95 + 0.05 * sin(clock * 0.8 + along * 0.35);
 	float t_melt = heat * (0.52 + 0.56 * core) * (0.86 + 0.28 * fine) * pulse + fresh * 0.16 * core;
