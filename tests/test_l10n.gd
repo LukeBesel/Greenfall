@@ -320,3 +320,13 @@ func test_close_buttons_with_a_key_follow_a_language_change() -> void:
 		var close: Button = screen.get("_close_btn")
 		assert_string_contains(close.text, "Schließen  [")
 	TranslationServer.set_locale(was)
+
+
+## Texts the collector used to miss: a field of a data file itself, and the second of two texts in
+## one tr() call.
+func test_telescope_and_design_bonus_are_translated() -> void:
+	var scope: Dictionary = Economy.read_json("res://data/telescope.json")
+	for l: String in FULL:
+		var t: Translation = load("res://locale/%s.po" % l)
+		for msg: String in [str(scope["name"]), str(scope["desc"]), "Robot design", "Pet"]:
+			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg.left(30)])

@@ -86,3 +86,26 @@ func test_settings_basics_focus_starts_on_a_row() -> void:
 	assert_not_null(f, "something has the focus")
 	assert_true(f != null and f.is_visible_in_tree(), "and it is shown (the tab row is hidden on Basics)")
 	sp.close_panel()
+
+
+## English in another language, and a letter the font cannot draw.
+func test_finds_english_and_missing_letters() -> void:
+	var was := TranslationServer.get_locale()
+	TranslationServer.set_locale("de")
+	var texts: Array[String] = ["Settings", "Einstellungen", "Two\uE123"]
+	for i: int in texts.size():
+		var l := Label.new()
+		l.text = texts[i]
+		l.position.y = 40.0 * i
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_root.add_child(l)
+	var found: Array[Dictionary] = UIAudit.words([_root])
+	assert_eq(_kinds(found).count("english"), 1, "Settings has a German word, Einstellungen is one")
+	assert_eq(_kinds(found).count("glyph"), 1, "the font has no picture for U+E123")
+	(_root.get_child(0) as Label).auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
+	assert_eq(_kinds(UIAudit.words([_root])).count("english"), 0, "the engine translates a plain msgid as it draws it")
+	TranslationServer.set_locale("pseudo")
+	var plain := L10nAudit.new()
+	assert_eq(_kinds(UIAudit.words([_root], plain)).count("english"), 2, "no brackets: never went through tr()")
+	plain.free()
+	TranslationServer.set_locale(was)

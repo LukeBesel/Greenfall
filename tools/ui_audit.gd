@@ -13,6 +13,8 @@ extends RefCounted
 ##   clipped     text is cut (ellipsis, or more lines than fit), or runs past a clipping parent
 ##   overlap     two texts / buttons cover each other and neither contains the other
 ##   overflow    a child is larger than the container that should hold it
+##   glyph       a letter the font has no picture for (shown as an empty box)
+##   english     English on screen in another language, although it could be translated
 ##   nofocus     a modal screen is open and nothing has the focus
 ##   focus_out   the focus sits on a control outside the open screen, or on a hidden one
 ##   unreachable a focusable control no chain of d-pad presses reaches from the focused one
@@ -191,6 +193,45 @@ static func button_clipped(b: Button) -> String:
 	if want > b.size.x + TOL:
 		return "wants %d px, has %d" % [roundi(want), roundi(b.size.x)]
 	return ""
+
+
+## What stands on the screen: a plain msgid in a Label or Button is translated as it is drawn.
+static func shown_text(c: Control) -> String:
+	var t: String = text_of(c)
+	if (c is Label or c is Button) and c.can_auto_translate():
+		t = str(c.atr(t))
+	return t
+
+
+## Letters without a picture in the font, and English in another language. In a real language a
+## piece of text is English when it is itself an entry of the language file with another
+## translation; in the pseudo language it is anything `plain` (L10nAudit) finds, which also shows
+## text that has no entry at all.
+static func words(roots: Array, plain: L10nAudit = null) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var loc: String = TranslationServer.get_locale()
+	for c: Control in content_of(roots):
+		var t: String = shown_text(c)
+		if t.strip_edges() == "":
+			continue
+		var font: Font = c.get_theme_font("normal_font" if c is RichTextLabel else "font")
+		var missing: String = ""
+		for ch: String in t:
+			var u: int = ch.unicode_at(0)
+			if u > 32 and u != 0xA0 and u != 0x200B and not font.has_char(u) and not missing.contains(ch):
+				missing += ch
+		if missing != "":
+			out.append(_issue("glyph", c, rect_of(c), "no picture for %s" % missing))
+		if loc == "pseudo":
+			if plain != null and plain.is_untranslated(t):
+				out.append(_issue("english", c, rect_of(c), "not passed through tr()"))
+		elif not loc.begins_with("en"):
+			for line: String in t.split("\n"):
+				for piece: String in line.split("  ·  "):
+					var p: String = piece.strip_edges()
+					if p.length() >= 3 and str(TranslationServer.translate(p)) != p:
+						out.append(_issue("english", c, rect_of(c), "\"%s\" has the translation \"%s\"" % [p.left(40), str(TranslationServer.translate(p)).left(40)]))
+	return out
 
 
 static func _is_anc(a: Node, b: Node) -> bool:

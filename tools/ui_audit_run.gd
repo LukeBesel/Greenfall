@@ -13,7 +13,12 @@ extends Node
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
 ##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
-##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
+##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale,
+##                                         one folder per language when more than one is asked for.
+##                                         Sizes above the desktop work: the window has no frame and
+##                                         stands outside the desktop. A picture of another size than
+##                                         asked is reported.
+##   --ui-audit-table                      one line for each screen, language and size with what was found
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -27,7 +32,7 @@ extends Node
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad"]
+const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "botbay", "juno", "endcard", "pad"]
 const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
@@ -37,6 +42,8 @@ var title: bool = false
 var issues: int = 0
 var _seen: Dictionary = {}  # key -> {line, configs: Array[String]}
 var _order: Array[String] = []
+var _rows: Array[String] = []  # --ui-audit-table
+var _plain := L10nAudit.new()  # its test for text that never went through tr()
 
 
 static func attach(p_so: Node) -> UIAuditRun:
@@ -112,7 +119,10 @@ func _each_size(name_: String, check: Callable) -> void:
 			Settings.ui_scale = sc
 			Settings.apply_ui_scale()
 			await _frames(3)
+			var before: int = issues
 			await check.call("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc])
+			if DevHooks.has("ui-audit-table"):
+				_rows.append("[ui-audit] table | %s | %s | %dx%d | %.2f | %d |" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc, issues - before])
 			await _shot(name_, sz, sc)
 
 
@@ -124,9 +134,13 @@ func _shot(name_: String, sz: Vector2i, sc: float) -> void:
 		return
 	await _frames(2)
 	await RenderingServer.frame_post_draw
+	if _list("ui-audit-locales", LOCALES).size() > 1:
+		dir += "/" + TranslationServer.get_locale()
 	var sub: String = "%s/%dx%d@%.2f" % [dir, sz.x, sz.y, sc]
 	DirAccess.make_dir_recursive_absolute(sub)
 	var img: Image = get_viewport().get_texture().get_image()
+	if img.get_size() != sz:
+		_report("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc], "size", "picture", "is %dx%d" % [img.get_width(), img.get_height()])
 	img.save_png("%s/%s.png" % [sub, name_.replace("/", "_")])
 
 
@@ -136,6 +150,10 @@ func _run() -> void:
 	var size0: Vector2i = root.size
 	var scale0: float = Settings.ui_scale
 	var loc0: String = Settings.locale_override
+	if DevHooks.get_s("ui-audit-shots", "") != "":  # the desktop cuts a framed window down to its own size
+		root.mode = Window.MODE_WINDOWED
+		root.borderless = true
+		root.position = Vector2i(-6000, 0)
 	if title:
 		await _run_title()
 	else:
@@ -154,6 +172,9 @@ func _run() -> void:
 	Settings.apply_ui_scale()
 	_set_locale(loc0)
 	_flush()
+	for line: String in _rows:
+		print(line)
+	_plain.free()
 	print("[ui-audit] done: %d issues (%d places)" % [issues, _order.size()])
 	if not DevHooks.has("ui-audit-stay"):
 		get_tree().quit(1 if issues > 0 else 0)
@@ -203,6 +224,8 @@ func _audit(cfg: String, screen: String, roots: Array, gamepad: bool = true, oth
 		print("[ui-audit] screen %s: %d texts/buttons, %d focusable" % [sname, UIAudit.content_of(roots).size(), UIAudit.focusables(roots).size()])
 	for d: Dictionary in UIAudit.layout(roots, view, _ok_overlap):
 		_add(cfg, "%s %s %s %s" % [d["kind"], screen, d["node"], _note_kind(str(d["note"]))], UIAudit.line(screen, cfg, d))
+	for d: Dictionary in UIAudit.words(roots, _plain):
+		_add(cfg, "%s %s %s" % [d["kind"], screen, d["text"]], UIAudit.line(screen, cfg, d))
 	if gamepad:
 		for d: Dictionary in UIAudit.focus(roots, get_viewport(), other_ways):
 			_add(cfg, "%s %s %s" % [d["kind"], screen, d["node"]], UIAudit.line(screen, cfg, d))
@@ -356,8 +379,8 @@ func _screens_pass() -> void:
 		await _frames(2)
 	if _want("workbench"):
 		await _bench_pass(w, "")
-		if DevHooks.has("ui-audit-rows"):
-			await _bench_pass(w, "bots")
+	if _want("botbay") or (_want("workbench") and DevHooks.has("ui-audit-rows")):
+		await _bench_pass(w, "bots")
 	if _want("locker"):
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
 		await _wait_s(0.6)
@@ -399,6 +422,10 @@ func _screens_pass() -> void:
 		await (e["close"] as Callable).call()
 		await _wait_s(0.4)
 		get_tree().paused = false
+	if _want("juno"):
+		await _juno_pass(w)
+	if _want("endcard"):
+		await _end_card_pass(w)
 	if _want("command"):
 		await _command_pass()
 	if _want("arrival"):
@@ -411,6 +438,47 @@ func _screens_pass() -> void:
 				(ld.get("_status") as Label).text = ld.call("_status_text", stage)
 				await _each_size("loading/%d" % stage, func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
 			ld.visible = false
+
+
+## Juno's button: every page with the bar of tabs over it, so words of a page under the bar are found.
+## Pages Lumi has not got yet are named (`--glim --glim-music` gives him all of them).
+func _juno_pass(w: Node) -> void:
+	var hub: JunoHub = JunoHub.of(w)
+	if hub == null:
+		_report("juno", "missing", "Juno's tabs", "")
+		return
+	for id: String in ["goals", "robots", "music", "codex", "upgrades", "map"]:
+		if not hub.open(id) or hub.page != id:
+			_report("juno/" + id, "missing", "Juno's page " + id, "tabs now: %s" % ", ".join(hub.pages()))
+			hub.close()
+			continue
+		await _wait_s(2.0 if id == "robots" else 0.6)
+		var page_root: Node = w.get("hud")
+		match id:
+			"music": page_root = w.get_node_or_null("TunesPicker")
+			"codex": page_root = w.get("codex")
+			"upgrades": page_root = w.get_node_or_null("GlimPanel")
+			"map": page_root = (so.get("layers") as Node).get("survey")
+		if page_root == null:
+			_report("juno/" + id, "missing", "the screen of Juno's page " + id, "")
+		await _each_size("juno/" + id, func(cfg: String) -> void: _audit(cfg, "juno", [hub, page_root], false))
+		hub.close()
+		await _wait_s(0.5)
+	so.call("set_input", true)
+	get_tree().paused = false
+
+
+## The numbers after the ending film, with the long values of a long save.
+func _end_card_pass(w: Node) -> void:
+	var stats: Dictionary = GameState.stats.duplicate(true)
+	GameState.stats.merge({"time_played": 359999.0, "hexes_cleaned": 1284300, "robots_built": 1284, "plants_sprouted": 1284300}, true)
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(9.9999e14).serialize()
+	var card: EndingStats = EndingStats.open(w)
+	await _wait_s(maxf(EndingStats.COUNT_S, 0.6) + 0.4)
+	await _each_size("endcard", func(cfg: String) -> void: _audit(cfg, "endcard", [card]))
+	card.close()
+	await _wait_s(0.6)
+	GameState.stats = stats
 
 
 ## Screens opened from the pause menu, the rocket and the map, and a found document:
