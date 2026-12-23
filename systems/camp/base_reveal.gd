@@ -138,7 +138,7 @@ func _start(p: SitePrefab) -> void:
 			continue
 		if not wide or tall > TALL_M:
 			spots.append(near)
-		if tall <= TALL_M and not calm:
+		if tall <= TALL_M and not wide and not calm:  # a yard-wide mesh (Ochre builds its ground anew at every level) stays up
 			_rising.append([g, g.scale, d / WAVE_M_S])
 	for n: Node in p.content.find_children("*", "StaticBody3D", true, false):  # each prop of the merged ones
 		var b := n as StaticBody3D
