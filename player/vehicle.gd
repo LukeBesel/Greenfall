@@ -160,9 +160,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## [O224] A town that streams in (or grows) where the sled was parked can bury it in a building, out
-## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground.
+## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground, and
+## one with nothing under it comes down.
 func _unbury() -> void:
 	if lumi == null or lumi.world == null or not is_inside_tree() or global_position.distance_to(lumi.global_position) > 60.0:
+		return
+	var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
+	if t == null:
 		return
 	var q := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
@@ -175,12 +179,23 @@ func _unbury() -> void:
 		var co: Object = hit.get("collider")
 		if co is Node and (co as Node).is_in_group("ground"):
 			continue
-		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
-		if t == null:
-			return
 		var to: Vector3 = _dug_out(t, u)
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
 		return
+	# Left in mid-air in an older save, or the trash under it is gone: down to what is under it.
+	if lumi.sphere != null:
+		var low: Vector3 = _under(global_position + u * 0.3)
+		if (global_position - low).dot(u) > 0.3 and _base_stands():
+			global_position = low
+
+
+## Whether the base the sled is parked at has been built. After Continue its deck may still be missing.
+func _base_stands() -> bool:
+	var os_: OrbitSites = OrbitSites.of(lumi.world)
+	if os_ == null or os_.sm == null or os_.so == null or os_.so.globe == null:
+		return true
+	var i: int = os_.so.globe.site_at(global_position)
+	return i < 0 or os_.sm.prefab(i) != null and os_.sm.prefab(i).is_built
 
 
 ## The nearest open ground, looked for from Lumi's side while he is in reach: the first free spot round

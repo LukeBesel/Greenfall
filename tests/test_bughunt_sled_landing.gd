@@ -309,3 +309,15 @@ func test_off_on_a_low_heap_the_sled_comes_out_on_his_side() -> void:
 		var at: Vector3 = _fr.affine_inverse() * _sled.global_position
 		assert_gt(maxf(absf(at.x), absf(at.z)), 2.0, "(set-up) out of the heap")
 		assert_true(_sled.takes_e(), "facing %d: E reaches it (%.1f m)" % [k * 90, _sled.global_position.distance_to(lumi.global_position)])
+
+
+func test_a_sled_an_older_save_left_in_the_air_comes_down() -> void:
+	_on_foot(_terrain.height)
+	_block(Vector3(8, DECK - 0.6, 0), Vector3(6, 1.2, 6))
+	await wait_physics_frames(2)
+	_sled.global_transform = Transform3D(_fr.basis, _fr * Vector3(0, 4, 0))
+	_sled._process(0.6)
+	assert_almost_eq((_fr.affine_inverse() * _sled.global_position).y, 0.0, 0.1, "on the ground under it")
+	_sled.global_transform = Transform3D(_fr.basis, _fr * Vector3(8, DECK, 0))
+	_sled._process(0.6)
+	assert_almost_eq((_fr.affine_inverse() * _sled.global_position).y, DECK, 0.05, "on a deck it stays")
