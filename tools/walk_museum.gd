@@ -106,6 +106,11 @@ func _reloaded(ob: Objectives) -> void:
 	var m: Museum = _w.get_node_or_null("Museum")
 	_check(m != null and Museum.built(), "after a restart the hall stands")
 	if m != null:
+		# The first launch ended on the last find of a set: its letter opens now and holds the game.
+		var letter := _w.get("doc_view") as DocumentView
+		_check(await _until(func() -> bool: return letter.is_open, 20.0), "the letter of the finished set is still to be read")
+		if letter.is_open:
+			letter.close_doc()
 		_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "its finds are set out again")
 		await _wait(2.0)
 		var there: String = _intruders(m)

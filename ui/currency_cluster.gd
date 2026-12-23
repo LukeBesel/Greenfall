@@ -11,6 +11,7 @@ const CUBE_PX := 40.0
 const PARTS_PX := 30.0
 ## Smaller digits beside the artwork (Lucas, 22 Dec).
 const COUNT_PX := 22
+const PARTS_COUNT_PX := 17
 ## [money] Chips only for these (cubes are the big readout).
 const CHIP_IDS: Array[String] = ["parts"]  # [v13goals] no seeds
 
@@ -89,8 +90,7 @@ func _ready() -> void:
 	_parts_frame.add_child(parts)
 	_parts_icon = CurrencyIcon.new(Currencies.PARTS, PARTS_PX)
 	parts.add_child(_parts_icon)
-	_parts_count = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
-	ObjectiveCard.lettering(_parts_count)
+	_parts_count = UITheme.label("", PARTS_COUNT_PX, UITheme.CREAM)
 	parts.add_child(_parts_count)
 	_refresh_parts()
 	_chips = VBoxContainer.new()
@@ -130,8 +130,8 @@ func _parts_shown() -> float:
 
 
 func _refresh_parts() -> void:
-	var amount := Currencies.have_text(_parts_shown())
-	_parts_count.text = "%s  %s" % [Currencies.short_name(Currencies.PARTS), amount]
+	_parts_count.text = Currencies.have_text(_parts_shown())  # the gear says what it counts, as the cube does
+	_parts_frame.accessibility_name = "%s  %s" % [Currencies.short_name(Currencies.PARTS), _parts_count.text]
 
 
 func _on_currency(id: String, amount: BigNum) -> void:
@@ -163,8 +163,7 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ic := CurrencyIcon.new(id, PARTS_PX)
 		hb.add_child(ic)
-		var l := UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
-		ObjectiveCard.lettering(l)
+		var l := UITheme.label("", PARTS_COUNT_PX, UITheme.CREAM)
 		hb.add_child(l)
 		var dl := UITheme.label("", HudReadable.PX_BODY, Color(UITheme.CREAM, 0.7))
 		ObjectiveCard.lettering(dl)
@@ -191,7 +190,8 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 func _write_chip(id: String, c: Dictionary, amount_text: String, note: String = "") -> void:
 	var dv: float = c["delta"]
 	c.amount_text = amount_text
-	(c["label"] as Label).text = "%s  %s" % [Currencies.short_name(id), amount_text]
+	(c["label"] as Label).text = amount_text
+	(c["node"] as Control).accessibility_name = "%s  %s" % [Currencies.short_name(id), amount_text]
 	var dl2: Label = c["delta_label"]
 	dl2.text = ("%s%s" % ["+" if dv > 0.0 else "-", Currencies.have_text(absf(dv))]) if dv != 0.0 else ""
 	if note != "":
@@ -208,7 +208,7 @@ func _notification(what: int) -> void:
 	for id: String in _chip_map:
 		var chip: Dictionary = _chip_map[id]
 		if is_instance_valid(chip.label):
-			chip.label.text = "%s  %s" % [Currencies.short_name(id), chip.amount_text]
+			chip.node.accessibility_name = "%s  %s" % [Currencies.short_name(id), chip.amount_text]
 
 
 func _finish_order(chip: Dictionary) -> void:

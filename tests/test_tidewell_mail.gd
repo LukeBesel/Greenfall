@@ -166,3 +166,24 @@ func test_each_story_line_comes_at_its_moment() -> void:
 	Homeward.mark_beat(Lines.SAID + "letter")
 	assert_eq(Lines.due(true, 0.2, false), [] as Array[String], "only once")
 	beats.assign(had)
+
+
+class Boat extends Node3D:
+	var aboard: bool = false
+
+
+func test_he_is_only_put_ashore_when_he_is_at_the_wheel() -> void:
+	var run: Node3D = autofree(Run.new())
+	run.boat = autofree(Boat.new())
+	run.go_ashore()
+	assert_false(run._ashore, "the hat hung up on foot: the next ride is his own")
+	run.boat.aboard = true
+	run.go_ashore()
+	assert_true(run._ashore)
+
+
+func test_he_does_not_hop_with_the_boat_under_him() -> void:
+	var lumi: Patch = autofree(Patch.new())
+	lumi.sphere_motor = SphereMotor.new()
+	lumi.set_meta("aboard", true)
+	assert_false(lumi.can_hop())

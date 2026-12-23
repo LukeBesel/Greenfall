@@ -38,6 +38,7 @@ var cfg: Dictionary = {}
 var lane: RefCounted
 var boat: Node3D
 var ready_: bool = false
+var left_out: bool = false       # there is no round on this sea: the later chapters are out too
 
 var _world: Node
 var _grid: SphereGrid
@@ -151,10 +152,19 @@ func _keep() -> void:
 ## An older save that has answered the radio already, or a sea without a way: the mail is out.
 func _skip() -> void:
 	_laying = false
+	left_out = true
 	GameState.stats[BOAT_STEP] = 1
 	for leg: int in legs():
 		GameState.stats[key_of(leg)] = spots_of(leg) + 1
+	pass_by(get_parent())
 	set_process(false)
+
+
+## A chapter that is left out is passed at once: its cards don't come up one after the other.
+static func pass_by(world: Node) -> void:
+	var card: Objectives = world.get("objectives") as Objectives if world != null else null
+	if card != null and card.revealed and card.current().has("trail"):
+		card._catch_up()
 
 
 # --- The round ------------------------------------------------------------------------------------
@@ -561,9 +571,9 @@ func _part(def: Dictionary) -> Node:
 	return parts.get(str(def.get("part", "")))
 
 
-## The round is over: Lumi leaves the wheel by himself.
+## The round is over: Lumi leaves the wheel by himself, if he is at it.
 func go_ashore() -> void:
-	_ashore = true
+	_ashore = boat.aboard
 
 
 ## The base to fly to when Lumi is far from the boat (-1: no flight).

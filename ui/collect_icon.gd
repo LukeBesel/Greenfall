@@ -19,8 +19,8 @@ func _init(shape_: String = "dot", found_: bool = false, tint_: Color = Color(0.
 func _draw() -> void:
 	var s: float = minf(size.x, size.y)
 	var o: Vector2 = (size - Vector2(s, s)) * 0.5
-	var c: Color = tint if found else Color(0.2, 0.22, 0.25, 0.95)
-	var c2: Color = c.lightened(0.25) if found else Color(0.28, 0.3, 0.33, 0.95)
+	var c: Color = tint if found else Color(0.27, 0.36, 0.42, 0.95)
+	var c2: Color = c.lightened(0.25) if found else Color(0.34, 0.44, 0.5, 0.95)
 	var u := func(x: float, y: float) -> Vector2: return o + Vector2(x, y) * s
 	match shape:
 		"gnome":
@@ -71,5 +71,18 @@ func _draw() -> void:
 		"gem":
 			draw_colored_polygon(PackedVector2Array([u.call(0.25, 0.3), u.call(0.75, 0.3), u.call(0.9, 0.45), u.call(0.5, 0.92), u.call(0.1, 0.45)]), c)
 			draw_colored_polygon(PackedVector2Array([u.call(0.25, 0.3), u.call(0.75, 0.3), u.call(0.62, 0.45), u.call(0.38, 0.45)]), c2)
+		"photo":
+			draw_rect(Rect2(u.call(0.08, 0.16), Vector2(0.84, 0.68) * s), c)
+			draw_rect(Rect2(u.call(0.16, 0.24), Vector2(0.68, 0.52) * s), c.darkened(0.55))
+			draw_circle(u.call(0.7, 0.36), s * 0.06, c2)
+			draw_colored_polygon(PackedVector2Array([u.call(0.16, 0.76), u.call(0.4, 0.42), u.call(0.56, 0.62), u.call(0.66, 0.52), u.call(0.84, 0.76)]), c2)
+		"clipboard":
+			draw_rect(Rect2(u.call(0.2, 0.14), Vector2(0.6, 0.78) * s), c)
+			draw_rect(Rect2(u.call(0.36, 0.06), Vector2(0.28, 0.16) * s), c2)
+			for k: int in 3:
+				draw_rect(Rect2(u.call(0.3, 0.36 + k * 0.17), Vector2(0.4, 0.06) * s), c.darkened(0.55))
+		"drop":
+			draw_colored_polygon(PackedVector2Array([u.call(0.5, 0.06), u.call(0.74, 0.52), u.call(0.26, 0.52)]), c)
+			draw_circle(u.call(0.5, 0.63), s * 0.27, c)
 		_:
 			draw_circle(u.call(0.5, 0.5), s * 0.35, c)

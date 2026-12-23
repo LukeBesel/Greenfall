@@ -11,6 +11,7 @@ extends Node3D
 ## tw_grove_load, tw_grove_1 to 5 and tw_grove_quay.
 
 const Props := preload("res://planet/planets/tidewell/grove_props.gd")
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const MailProps := preload("res://planet/planets/tidewell/mail_props.gd")
 const Words := preload("res://planet/planets/tidewell/grove_words.gd")
 const SeaWay := preload("res://planet/planets/tidewell/sea_way.gd")
@@ -54,8 +55,8 @@ func _process(delta: float) -> void:
 	if GameState.flags.get(ANSWERED, false) and not GameState.flags.has(STATE):
 		_skip()  # an older save whose story is over: the mail round is not laid out either
 		return
-	if mail != null and not mail.ready_ and not mail.is_processing():
-		_skip()  # no way over this sea, so no boat either
+	if mail != null and mail.left_out:
+		_skip()
 		return
 	if mail == null or not mail.ready_:
 		return
@@ -97,9 +98,10 @@ func over() -> bool:
 	return int(GameState.stats.get(QUAY_STEP, 0)) > 0
 
 
-## Whether the boat belongs to this round now (the mail round then lets it wait at the quay).
+## Whether the boat belongs to this round now (the mail round then lets it wait at the quay). A save
+## from before the song may have this round half done while the card is back at an earlier chapter.
 func active() -> bool:
-	return ready_ and not over()
+	return ready_ and not over() and mail.steps_to(LOAD_STEP) <= 0
 
 
 ## See mail_run.gd, parts.
@@ -125,6 +127,7 @@ func _skip() -> void:
 	for i: int in count():
 		GameState.stats[key_of(i)] = spots_of(i)
 	GameState.stats[QUAY_STEP] = 1
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 
@@ -463,7 +466,8 @@ func _use_quay() -> void:
 		Audio.play("gull", 1.0, -6.0)
 		EventBus.toast.emit(tr("Mr. Haddow's hat hangs on the quay. A gull is already looking at it."), "story")
 		_dress_boat()
-		mail.go_ashore()
+		if mail.boat.aboard:  # on foot already: it would throw him off the next time he takes the wheel
+			mail.go_ashore()
 	_dress_quay()
 
 
@@ -497,8 +501,8 @@ func _wash(c: int) -> void:
 # --- The way over the sea ---------------------------------------------------------------------------
 
 func _tend_way() -> void:
-	if not mail.boat.aboard or not loaded() or over():
-		if _floats != null and not mail.boat.aboard:
+	if not mail.boat.aboard or not loaded() or not active():
+		if _floats != null:
 			_floats.visible = false
 		return
 	var to: int = islet_now()

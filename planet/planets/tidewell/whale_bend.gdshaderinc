@@ -4,6 +4,7 @@
 uniform float size_m = 16.0;
 uniform float phase = 0.0;
 uniform float beat = 0.3;   // how hard the tail beats, 0 to 1
+uniform float tail = 0.0;   // how far the tail hangs down (whale.gd _tail), in lengths
 uniform float bend = 0.0;   // the body's curve in a turn, radians over its length
 
 void whale_bend(inout vec3 v, inout vec3 n, vec4 part) {
@@ -24,7 +25,8 @@ void whale_bend(inout vec3 v, inout vec3 n, vec4 part) {
 		v.y -= sin(wave - 0.9) * beat * 0.05 * size_m * part.x * part.x;
 		slope += pitch;
 	}
-	v.y += y0;
+	v.y += y0 - tail * size_m * t * t * t;
+	slope += tail * 3.0 * t * t / 0.72;
 	n = normalize(n + vec3(0.0, 0.0, -slope * n.y));
 	float turn = bend * z;
 	v.x += sin(turn) * z * size_m * 0.5;

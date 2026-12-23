@@ -28,7 +28,7 @@
 
 **State on 23 December, 20:00 UTC: this account may stop until 29 December, 19:00 UTC (weekly limit).** The Dell uses another account and goes on.
 - `team/lead` holds everything up to batch twenty-three: flashback TVs, more Tidewell chapters, better texts in all languages, looks rounds one and two, the short ending.
-- Lucas's Mac app is e2ab43ff1 (batches 17 to 19) unless docs/BUILDS.md or the lead says that batch twenty-three went in after its first start.
+- Lucas's Mac app and the Windows zip are d2e6d8aca (batch twenty-three). Two true first starts on a busy Mac: 69 and 65 s, longest stop 1.2 s, no errors. The Windows zip was never started.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"). `team/screens` changes its bar and words: take `ui/loading_screen.gd` from team/lead when that branch is merged.
 - Ready to test: `team/looks-three` (Verdance: soft shade under street furniture on Low, fuller tubs, no pot on a road that is still being built).
 - Work of this Mac's helpers, saved when the account ran out. What is proven and what is not stands in each commit's text. Nearly finished, best first:

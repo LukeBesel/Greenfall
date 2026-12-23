@@ -102,7 +102,7 @@ func test_telescope_sighting_keeps_the_only_flight_until_the_next_chart() -> voi
 		assert_eq(m._first.text, tr("Launch"))
 		assert_false(m._first.disabled)
 		m.close_map()
-	Homeward.state().pct.ochre = 824.0 / 5499.0
+	Homeward.state().pct.ochre = 1374.0 / 5499.0
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(m._rocket_destination(1), 0)
 	m.open_map(false, true)
@@ -116,7 +116,7 @@ func test_telescope_sighting_keeps_the_only_flight_until_the_next_chart() -> voi
 	assert_true(m._first.disabled)
 	assert_true(m._accept_hint.visible, "a blocked world can still be inspected")
 	m.close_map()
-	Homeward.state().pct.ochre = 825.0 / 5499.0
+	Homeward.state().pct.ochre = 1375.0 / 5499.0
 	var fresh := SystemMap.new()
 	add_child_autofree(fresh)
 	fresh.open_map(false, true)
