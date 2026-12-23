@@ -17,6 +17,7 @@ var world: Node
 var _t: float = 0.0
 var _wave_notice := false
 var _finale_pending: bool = false
+var _in_bloom: Dictionary = {}  # base index -> true (the globe: _bases_in_bloom)
 
 
 static func cfg() -> Dictionary:
@@ -265,6 +266,22 @@ func _store_summary() -> void:
 	GameState.world["bloom_summary"] = {"thriving": hl.count_at_least(HexLevels.MAX_LEVEL), "land": hl.levels.size()}
 
 
+## Bases with enough of their own land Thriving. The globe's HexLevels only know the hexes that
+## were cleaned, wherever they lie: a share of those was "60% of the land round one base" after the
+## first dozen hexes. Each base is measured over its region, as its clean % is (trash included).
+func _bases_in_bloom(sm: SiteManager, hl: HexLevels) -> int:
+	for i: int in sm.regions.size():
+		if _in_bloom.has(i):
+			continue  # levels never drop
+		var thriving: int = 0
+		for c: int in sm.regions[i]:
+			if int(hl.levels.get(c, 0)) >= HexLevels.MAX_LEVEL:
+				thriving += 1
+		if thriving > 0 and is_thriving_district(Vector2i(thriving, sm.region_counts(i).y)):
+			_in_bloom[i] = true
+	return _in_bloom.size()
+
+
 ## Live measurement over every district (this one live, the others from their saves).
 func measure_now() -> Dictionary:
 	_store_summary()
@@ -280,6 +297,9 @@ func measure_now() -> Dictionary:
 		sums.append(district_summary(GameState.world))
 	var frac: float = world.planet.restored_fraction() if world and world.get("planet") != null else 0.0
 	var m: Dictionary = measure(sums, frac)
+	var orbit := OrbitSites.of(world)
+	if orbit and orbit.sm and world.get("hex_levels") is HexLevels:
+		m["thriving_districts"] = _bases_in_bloom(orbit.sm, world.hex_levels)
 	# [beat] The true ending runs through the Cradle Returns frontier (data/bloom.json).
 	m["cradle_returned"] = 1.0 if GameState.flags.get("cradle_returned", false) else 0.0
 	if world and world.get("planet") != null:
