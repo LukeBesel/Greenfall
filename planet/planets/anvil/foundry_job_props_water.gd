@@ -11,21 +11,24 @@ const YELLOW := "paint:#e0a52e"
 const TIMBER := "paint:#7d5b3f"
 const SOIL := "paint:#3d2b20"
 const CREAM := "paint:#efe6cf"
-const TEAL := "paint:#2f8f86"
-const PIPE_OLD := "paint:#5d6a64"
-const WATER := "paint:#2f8fb8"
-const ROPE := "paint:#d9b36a"
+const TEAL := "paint:#1f6f68"
+const PIPE_OLD := "rusty"
+const WATER := "paint:#1b6a92"
+const ROPE := "paint:#b98c4a"
 const ROPE_OLD := "paint:#6e6656"
-const SLAG: Array[String] = ["paint:#3b3634", "paint:#4a403b", "paint:#2f2b2a"]
-const GRASS: Array[String] = ["paint:#5f9a3c", "paint:#6da643", "paint:#548f3a"]
+const SLAG: Array[String] = ["rubber", "rubber", "rusty"]  # matt: paint shines white in Anvil's low sun
+const GRASS := "leaves"
 const PETAL: Array[String] = ["paint:#f2c14e", "paint:#efe6cf", "paint:#d96a8a"]
+static var _blade_mat: StandardMaterial3D
 
 
-## Adds the spot's look to b. Kinds that are not of this file add nothing.
-static func spot(b: KitMesh.Builder, kind: String, index: int, done: bool) -> void:
+## Adds the spot's look to b, and to root what is not part of its one mesh.
+static func spot(root: Node3D, b: KitMesh.Builder, kind: String, index: int, done: bool) -> void:
 	match kind:
 		"turf":
 			_turf(b, index, done)
+			if done:
+				root.add_child(_blades(index))
 		"valves":
 			_valve(b, done)
 		"moorings":
@@ -52,18 +55,33 @@ static func _turf(b: KitMesh.Builder, index: int, laid: bool) -> void:
 	for k: int in 3:
 		var x: float = (k - 1) * 0.98
 		b.box(SOIL, Vector3(0.96, 0.5, 2.3), KitMesh.xf(Vector3(x, -0.19, 0)), 0.03)
-		b.box(GRASS[(k + index) % 3], Vector3(0.95, 0.09, 2.28), KitMesh.xf(Vector3(x, 0.09, 0)), 0.04)
-	for k: int in 84:
-		var at := Vector3(-1.36 + 2.72 * fposmod(k * 0.6180, 1.0), 0.11, -1.06 + 2.12 * fposmod(k * 0.7549 + index * 0.31, 1.0))
-		var lean := Vector3(sin(k * 2.3), 0, cos(k * 1.3)) * 0.07
-		b.rod(GRASS[k % 3], at, at + lean + Vector3(0, 0.15 + 0.07 * (k % 3), 0), 0.018, 4)
-		if k % 9 == index % 9:
-			b.add(PETAL[(k / 9 + index) % 3], KitMesh.pebble(k % 4), Transform3D(Basis().scaled(Vector3(0.08, 0.05, 0.08)), at + lean + Vector3(0, 0.3, 0)))
+		b.box(GRASS, Vector3(0.95, 0.09, 2.28), KitMesh.xf(Vector3(x, 0.09, 0)), 0.04)
+	for k: int in 9:
+		var at := Vector3(-1.3 + 2.6 * fposmod(k * 0.6180 + index * 0.17, 1.0), 0.13, -1.0 + 2.0 * fposmod(k * 0.7549 + index * 0.31, 1.0))
+		b.rod("rubber", at, at + Vector3(0.03, 0.27, 0), 0.012, 4)
+		b.add(PETAL[(k + index) % 3], KitMesh.pebble(k % 4), Transform3D(Basis().scaled(Vector3(0.09, 0.06, 0.09)), at + Vector3(0.03, 0.27, 0)))
+
+
+## The standing blades of a laid patch.
+static func _blades(index: int) -> MultiMeshInstance3D:
+	var at: Array[Transform3D] = []
+	for k: int in 90:
+		var p := Vector3(-1.4 + 2.8 * fposmod(k * 0.6180, 1.0), 0.12, -1.08 + 2.16 * fposmod(k * 0.7549 + index * 0.31, 1.0))
+		at.append(Transform3D(Basis(Vector3.UP, k * 2.4).scaled(Vector3.ONE * (0.7 + 0.12 * (k % 5))), p))
+	var out := MultiMeshInstance3D.new()
+	out.multimesh = KitMesh._multimesh(KitMesh.grass_tuft(), at)
+	if _blade_mat == null:  # the kit's grass, greener: its tips go pale in Anvil's low sun
+		_blade_mat = KitMat.foliage().duplicate()
+		_blade_mat.albedo_color = Color(0.55, 0.85, 0.42)
+	out.material_override = _blade_mat
+	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	out.visibility_range_end = 90.0
+	return out
 
 
 ## A length of grass rolled up along X, the soil inside showing at its ends.
 static func _roll(b: KitMesh.Builder, at: Vector3, k: int) -> void:
-	for ring: Array in [[GRASS[k % 3], 0.25, 1.0], [SOIL, 0.215, 1.02], [GRASS[(k + 1) % 3], 0.14, 1.04], [SOIL, 0.1, 1.06]]:
+	for ring: Array in [[GRASS, 0.25, 1.0], [SOIL, 0.215, 1.02], [GRASS, 0.14, 1.04], [SOIL, 0.1, 1.06]]:
 		var long: float = ring[2]
 		b.cyl(ring[0], ring[1], long, KitMesh.xf(at + Vector3(long * 0.5, 0, 0), Vector3(0, 0, 90)), 0.02, 16)
 	for x: float in [-0.28, 0.28]:
@@ -108,7 +126,7 @@ static func _wheel(b: KitMesh.Builder, paint: String, c: Vector3, r: float, turn
 ## trough under its tap: rusty and dry, then bright and running.
 static func _valve(b: KitMesh.Builder, open: bool) -> void:
 	var pipe: String = TEAL if open else PIPE_OLD
-	var band: String = "steel" if open else "rusty"
+	var band: String = "steel" if open else IRON_DARK
 	b.tube(pipe, PackedVector3Array([Vector3(-1.9, -0.4, 0), Vector3(-1.9, 1.0, 0), Vector3(1.9, 1.0, 0), Vector3(1.9, -0.4, 0)]), 0.36, 18, 0.5)
 	for x: float in [-1.9, 1.9]:
 		b.cyl("concrete", 0.6, 0.5, KitMesh.xf(Vector3(x, -0.34, 0)), 0.04, 18)
@@ -148,7 +166,7 @@ static func _valve(b: KitMesh.Builder, open: bool) -> void:
 # --- Barge Cut: the mooring posts --------------------------------------------------------------
 
 ## Two iron posts on one foot. Before: rust, and a rotten end of rope. After: painted, with a new rope
-## round both in a figure of eight and the rest of it coiled beside them.
+## round both in a figure of eight and the rest of it laid in a flat coil beside them.
 static func _mooring(b: KitMesh.Builder, index: int, tied: bool) -> void:
 	b.box("concrete", Vector3(2.4, 0.6, 1.1), KitMesh.xf(Vector3(0, -0.14, 0)), 0.05)
 	b.box(IRON_DARK if tied else "rusty", Vector3(2.0, 0.1, 0.8), KitMesh.xf(Vector3(0, 0.2, 0)), 0.02)
@@ -162,16 +180,17 @@ static func _mooring(b: KitMesh.Builder, index: int, tied: bool) -> void:
 		for k: int in 4:
 			b.rod(ROPE_OLD, Vector3(0.7, 0.05, 1.05), Vector3(0.95, 0.04 + 0.05 * (k % 2), 0.95 + k * 0.1), 0.018, 5)
 		return
-	for turn: int in 4:
+	for turn: int in 3:
 		var eight := PackedVector3Array()
 		for k: int in 33:
 			var a: float = TAU * k / 32.0
 			var x: float = cos(a)
-			eight.append(Vector3(x * 0.95, 0.5 + turn * 0.125 + 0.03 * sin(a), sin(2.0 * a) * 0.36))
-		b.tube(ROPE, eight, 0.065, 7)
+			eight.append(Vector3(x * 0.95, 0.5 + turn * 0.13 + 0.05 * sin(a), sin(2.0 * a) * 0.36))
+		b.tube(ROPE, eight, 0.055, 7)
 	var coil := PackedVector3Array()
 	for k: int in 97:
 		var a: float = TAU * k / 24.0 + index
-		coil.append(Vector3(1.75 + cos(a) * (0.46 - 0.012 * (k / 24)), 0.07 + 0.105 * k / 24.0, 0.5 + sin(a) * (0.46 - 0.012 * (k / 24))))
-	b.tube(ROPE, coil, 0.06, 7)
-	b.tube(ROPE, PackedVector3Array([Vector3(0.95, 0.52, 0.05), Vector3(1.15, 0.3, 0.2), Vector3(1.3, 0.1, 0.35)]), 0.06, 7)
+		var r: float = 0.6 - 0.115 * k / 24.0
+		coil.append(Vector3(1.75 + cos(a) * r, 0.05, 0.5 + sin(a) * r))
+	b.tube(ROPE, coil, 0.055, 7)
+	b.tube(ROPE, PackedVector3Array([Vector3(0.95, 0.52, 0.05), Vector3(1.15, 0.3, 0.2), Vector3(1.3, 0.06, 0.35)]), 0.055, 7)

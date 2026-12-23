@@ -55,7 +55,7 @@ static func spot(kind: String, index: int, done: bool) -> Node3D:
 		"beams":
 			_beam_spot(b, index, done)
 		"turf", "valves", "moorings":
-			Water.spot(b, kind, index, done)
+			Water.spot(root, b, kind, index, done)
 	_commit(root, b)
 	return root
 
