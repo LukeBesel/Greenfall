@@ -1381,7 +1381,7 @@ func wound(pos: Vector3, k: float) -> void:
 		_wound_glow.material_override = glow_mat(Color(1.0, 0.56, 0.24), 2.4, 1.0)
 		_wound_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_wound_light.add_child(_wound_glow)
-	var fl: float = 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
+	var fl: float = 1.0 if Settings.calm_light() else 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
 	_wound_light.visible = true
 	_wound_light.global_position = pos + Vector3(0, 0.6, 0)
 	_wound_light.light_energy = k * 2.2 * fl
