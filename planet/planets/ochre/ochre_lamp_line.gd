@@ -8,7 +8,7 @@ extends Node3D
 ## tower (_switch): the whole line comes up, road by road, and every base gets a light of its own.
 ##
 ## The card's steps are in route.json with "trail": "road" (key = the road's stat, `road_key`),
-## "trail": "lamp" (any first lamp) or "trail": "switch". This node counts the lamps in
+## "trail": "lamp" (any first lamp) or "trail": "switch"; "haul" steps go to OchreLastHaul (_haul). This node counts the lamps in
 ## GameState.stats and tells the card where to go (PlanetSteps.trail).
 ## Saved: GameState.flags[LIT] = {road key: "0110..."}, one digit a lamp.
 ## Dev: --ochre-lamps=all|<n roads> lights that many roads at the start.
@@ -49,6 +49,7 @@ var _at := Vector3.INF
 var _t: float = 0.0
 var _built: int = 0
 var _switch: OchreLampSwitch
+var _haul: OchreLastHaul           # the chapter after the switch
 
 
 func _init() -> void:
@@ -117,6 +118,9 @@ func _build(n: int) -> void:
 	_switch.line = self
 	add_child(_switch)
 	_load()
+	_haul = OchreLastHaul.new()
+	add_child(_haul)
+	_haul.setup(self)
 	ready_ = true
 
 
@@ -293,6 +297,16 @@ func _bring_rocket(r: int) -> void:
 		GameState.orbit["rocket_site"] = near
 
 
+## The rocket waits at base `site` from now on, unless Lumi could see it leave or come.
+func rocket_to(site: int) -> void:
+	var sites: OrbitSites = OrbitSites.of(get_parent())
+	if sites == null or not sites.rocket_unlocked() or sites.hop.flying or sites.rocket_site() == site:
+		return
+	var pos: Vector3 = land.focus.global_position
+	if _to_base(pos, site) > 250.0 and _to_base(pos, sites.rocket_site()) > 400.0:
+		GameState.orbit["rocket_site"] = site
+
+
 func _to_base(pos: Vector3, site: int) -> float:
 	return land.hub_dirs[site].angle_to(pos.normalized()) * land.terrain.R
 
@@ -380,6 +394,8 @@ func next_lamp(def: Dictionary) -> int:
 func trail_site(def: Dictionary) -> int:
 	if not ready_:
 		return -1
+	if str(def.get("trail")) == "haul":
+		return _haul.trail_site(def)
 	var site: int = int(def.get("from", 0))
 	var pos: Vector3 = land.focus.global_position
 	var sites: OrbitSites = OrbitSites.of(get_parent())
@@ -416,6 +432,8 @@ func trail_target(def: Dictionary) -> Variant:
 		var sites: OrbitSites = OrbitSites.of(get_parent())
 		if sites.rocket_spot.visible:
 			return sites.rocket_spot.global_position
+	if str(def.get("trail")) == "haul":
+		return _haul.trail_target(def)
 	if str(def.get("trail")) == "switch":
 		return _switch.spot()
 	var k: int = next_lamp(def)
@@ -424,6 +442,8 @@ func trail_target(def: Dictionary) -> Variant:
 
 ## The hex to clean when the next lamp is under the trash and Lumi stands by it (-1: none).
 func trail_hex(def: Dictionary) -> int:
+	if str(def.get("trail")) == "haul":
+		return -1
 	var k: int = next_lamp(def)
 	return _hex[k] if k >= 0 and buried(k) and _xf[k].origin.distance_to(land.focus.global_position) < 20.0 else -1
 
@@ -433,3 +453,8 @@ func skip_hex(def: Dictionary) -> void:
 	var k: int = next_lamp(def)
 	if k >= 0:
 		_wake(k)
+
+
+## For the test player: whether E is wanted at the marker (tools/autoplay.gd).
+func trail_press(def: Dictionary) -> bool:
+	return str(def.get("trail")) == "switch" or (str(def.get("trail")) == "haul" and _haul.trail_press(def))

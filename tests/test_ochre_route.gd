@@ -12,6 +12,7 @@ const STEP_TYPES: Array[String] = ["stat", "robot", "hub_level", "flag", "tower"
 ## Stats a step or goal here may count that tools/goal_audit.gd does not list (written on every planet).
 const OWN_STATS: Dictionary = {"treasures_found": "story/treasures.gd collect"}
 const LAMPS: String = "planet/planets/ochre/ochre_lamp_line.gd _count"
+const HAUL: String = "planet/planets/ochre/ochre_last_haul.gd"
 const TEXT_MAX: int = 40
 const SHORT_MAX: int = 24
 const WHY_MAX: int = 80
@@ -66,7 +67,7 @@ func _plain(t: String, what: String) -> void:
 
 
 func _stat_ok(key: String, id: String) -> void:
-	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, LAMPS if key.begins_with("ochre_road_") or key == OchreLampLine.TOTAL else "")))
+	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, LAMPS if key.begins_with("ochre_road_") or key == OchreLampLine.TOTAL else (HAUL if key.begins_with("ochre_haul_") or key.begins_with("ochre_load_") or key == "ochre_garden" else ""))))
 	assert_ne(src, "", "%s: the stat %s has a writer" % [id, key])
 	assert_false(src.begins_with("closed"), "%s: the stat %s is still written (%s)" % [id, key, src])
 
@@ -173,7 +174,8 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
 	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
 	assert_eq(ids[3], "hub_fly_2")
-	assert_eq(ids.back(), "ochre_switch", "the story ends with Sam's lamp line whole")
+	assert_eq(ids.back(), "ochre_garden", "the story ends with load 42 delivered")
+	assert_eq(ids.find(OchreLastHaul.FIRST_STEP), ids.find("ochre_switch") + 1, "OH-7 calls when the lamps are lit")
 	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("ochre_exit") + 1, "the lamps come after the way onward opens")
 	assert_eq(float(_chain()[ids.find("ochre_exit")]["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
@@ -310,7 +312,7 @@ func test_the_two_far_bases_have_a_reason() -> void:
 
 func test_chapters_start_at_real_steps_in_order() -> void:
 	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
-	assert_true(chapters.size() >= 5 and chapters.size() <= 10, "five to ten chapters")
+	assert_true(chapters.size() >= 5 and chapters.size() <= 11, "five to eleven chapters")
 	var steps: Array = _ids(_chain())
 	var goals: Array = _ids(_goals())
 	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")
@@ -338,7 +340,7 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	var steps: Array = _ids(_chain())
 	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
 		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6,
-		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8}
+		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8, "ochre_haul_call": 9, "ochre_garden": 9}
 	for id: String in want:
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	assert_eq(Chapters.label(1, "ochre"), "Chapter 2 · The Fallen Wheel")
@@ -422,3 +424,19 @@ func test_every_lamp_road_is_asked_for() -> void:
 		assert_has(ends, int(d["from"]), "%s starts at one of its own bases" % key)
 	assert_eq(lamps.size(), 8)
 	assert_eq(int(lamps.values().reduce(func(sum: float, n: float) -> float: return sum + n, 0.0)), 332, "every lamp on Ochre")
+
+
+## The last order (planet/planets/ochre/ochre_last_haul.gd): each drive once, in the order of the stops.
+func test_the_last_order_counts_what_its_node_counts() -> void:
+	var drives: Array = []
+	for d: Dictionary in _own_steps():
+		if d.get("trail") != "haul":
+			continue
+		assert_has(["call", "load", "drive", "garden"], d["part"], str(d["id"]))
+		if d["part"] == "drive":
+			assert_eq(int(d["from"]), OchreLastHaul.STOPS[drives.size()], "%s starts where the last one ended" % d["id"])
+			assert_eq(int(d["target"]), OchreLastHaul.TENTHS)
+			drives.append(d["key"])
+		elif d["part"] != "call":
+			assert_eq(int(d["target"]), OchreLastHaul.PIECES)
+	assert_eq(drives, Array(OchreLastHaul.DRIVES))

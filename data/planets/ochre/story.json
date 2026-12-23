@@ -21,6 +21,11 @@
     "Every road on Ochre, Sam. You can stop counting now.",
     "Whoever is out there in the dust, there is a light to walk to."
   ],
+  "load_42": [
+    "New page in his log. Load 42: delivered.",
+    "Signed for by one lizard.",
+    "No more orders, OH-7. You can rest now. We'll leave the lights on."
+  ],
   "steps": {
     "hub_wake_2": {
       "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."

@@ -2,6 +2,7 @@ extends Node
 ## Dev: Ochre's lamp line without playing the story first (planet/planets/ochre/ochre_lamp_line.gd).
 ##   --ochre-lamp-walk[=roads]  from the act's first step: Lumi walks the card's marker and lights the
 ##                              roads (default 2), then stops; --autoplay does the walking.
+##   --ochre-haul=60 (minutes)  every road lit and the switch thrown: the last order (ochre_last_haul.gd).
 ##   --ochre-lamp-shots=DIR     every road lit, at dusk: Lumi stands on four of them, a picture of each.
 ##   --ochre-switch[=DIR]       every road lit: Lumi stands at the tower and throws the switch; DIR
 ##                              (absolute) gets a picture a second.
@@ -39,6 +40,8 @@ func _run() -> void:
 		_say("%s: %d lamps, the card asks for %s" % [r["key"], r["n"], step.get("target")], int(step.get("target", 0)) == int(r["n"]))
 	if DevHooks.has("ochre-lamp-walk"):
 		await _walk(w, steps)
+	elif DevHooks.has("ochre-haul"):
+		await _haul(w, steps)
 	elif DevHooks.has("ochre-lamp-shots"):
 		await _stand(w)
 	else:
@@ -74,6 +77,26 @@ func _walk(w: Node, steps: Objectives) -> void:
 			var p: Node3D = w.get("patch") as Node3D
 			print("[ochre-lamps] %.0f s  card %s  lamps %s  rocket at %d  %s" % [t, at, GameState.stats.get(OchreLampLine.TOTAL, 0), OrbitSites.of(w).rocket_site(), str(line.land.site_m(p.global_position.normalized()))])
 	_say("%d roads lit on foot in %.1f minutes" % [done, t / 60.0], done >= want)
+
+
+## The last order from its first step; --autoplay does the walking.
+func _haul(_w: Node, steps: Objectives) -> void:
+	_light_all()
+	GameState.flags[OchreLampLine.DONE] = true
+	_to_step(steps, OchreLastHaul.FIRST_STEP)
+	var haul: OchreLastHaul = line._haul
+	print("[ochre-lamps] haul: %.0f m, stops %s, leaves %s, %d snags" % [haul._along[-1], haul._stop_m, haul._leave_m, haul._snags.size()])
+	var last: String = ""
+	var t: float = 0.0
+	var minutes: float = maxf(DevHooks.get_f("ochre-haul", 40.0), 5.0)
+	while t < minutes * 60.0 and str(steps.current().get("trail")) == "haul":
+		await get_tree().create_timer(1.0).timeout
+		t += 1.0
+		var at: String = str(steps.current().get("id"))
+		if at != last or int(t) % 60 == 0:
+			last = at
+			print("[ochre-lamps] %.0f s  card %s  truck %.0f m, %.0f m from Lumi, speed %.1f, snag %d, fallen %.0f" % [t, at, haul._state["at"], haul.truck.global_position.distance_to(line.land.focus.global_position) if haul.truck != null else -1.0, haul._speed, haul._next_snag(), haul._state["off"]])
+	_say("load 42 is delivered in %.1f minutes" % (t / 60.0), GameState.flags.get(OchreLastHaul.DONE, false))
 
 
 func _stand(w: Node) -> void:

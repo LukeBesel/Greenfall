@@ -1991,7 +1991,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 	if not to is Vector3:
 		return true
 	_set_task("trail")
-	if _trail_go(p, os_, to) < 2.2 and str(d["trail"]) == "switch" and _cooldown <= 0.0:
+	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
 	return true
