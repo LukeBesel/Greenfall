@@ -368,3 +368,28 @@ func test_the_first_lantern_is_lit_by_hand_and_a_page_is_read_once() -> void:
 	assert_eq(tale._lamp_wants(1), "page")
 	tale._use_lamp(1)
 	assert_eq(tale._lamp_wants(1), "")
+
+
+func test_after_a_while_the_next_lens_glows_until_it_is_right() -> void:
+	GameState.stats[Night.LAMP] = 1
+	for k: int in 2:
+		GameState.stats[Night.key_of(k)] = _boards()[k]["beds"].size()
+	var tale: Night = _chapter(Night.key_of(2))
+	var it := Night.Ice.new()
+	it.radius = 22.0
+	tale.add_child(it)
+	tale._lay_board(it, 2)
+	var view: View = tale._views[2]
+	var glows: Callable = func() -> Array: return view.lenses.filter(func(n: Node3D) -> bool: return (n.get_node("Glow") as Node3D).visible)
+	tale._think_of_hint(2, view, Night.HINT_S - 1.0)
+	assert_eq(glows.call(), [])
+	tale._think_of_hint(2, view, 2.0)
+	var next: int = Rules.next_move(tale.boards[2], tale.board_state(2))["lens"]
+	assert_eq(glows.call(), [view.lenses[next]])
+	tale._turn(2, next)
+	assert_eq(glows.call(), [view.lenses[next]], "not right yet")
+	tale._turn(2, next)
+	assert_eq(glows.call(), [], "it came right")
+	assert_eq(tale._idle, 0.0)
+	assert_eq(view.lit, [], "no bed yet")
+	assert_eq((tale.world.get("interactables") as Interactables).count(), 5, "four lenses and the lantern")

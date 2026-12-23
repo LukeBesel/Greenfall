@@ -93,6 +93,7 @@ func settle() -> void:
 		_bed_k[i] = 1.0 if lit.has(i) else 0.0
 		Props.set_bed(beds[i], _bed_k[i])
 	for i: int in lenses.size():
+		seat(i)
 		_yaw[i] = yaw_of(s["dirs"][i])
 		(lenses[i].get_node("Turn") as Node3D).rotation.y = _yaw[i]
 	for key: Array in _beams.keys():

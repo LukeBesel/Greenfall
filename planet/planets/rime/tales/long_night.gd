@@ -23,6 +23,9 @@ const SET_FROM_M: float = 1.7     # the test player stands so far from a stand
 const HINT_S: float = 75.0
 const LOST_M: float = 140.0       # so far from its ice, a lens in the hand goes back to its stand
 const CARRY_Y: float = 2.1
+const LATE: float = 0.94          # the hours between which it is dark enough (SkyDirector.time_of_day)
+const EARLY: float = 0.1
+const FILM_HOUR: float = 0.9
 const HOUSE := Vector2(0.0, -14.4)  # the glasshouse on the last ice, its door towards the board
 const DOOR := Vector2(-3.3, -10.8)   # the lamp beside it
 
@@ -38,6 +41,7 @@ var _best: int = -1
 var _hint: bool = false
 var _wisp_to: int = -1             # the lantern a light is on its way to
 var _night: bool = false           # the sky is held at night by this chapter
+var _dark: float = -1.0            # how dark this planet's nights are otherwise; -1: not changed
 var _busy: bool = false            # the last scene
 var _was_near: bool = false        # Lumi was on the ice with the lens in his hand
 var _posing: bool = false          # on the picture stage all three stand
@@ -154,6 +158,10 @@ static func flat(c: Variant) -> Vector2:
 
 func _dress(it: Ice, id: String) -> void:
 	var sheet: Dictionary = sheets[id]
+	var mat: ShaderMaterial = it.sheet.material_override  # deep, dull ice: light shows on it, and the moon does not
+	mat.set_shader_parameter("ice", Color(0.46, 0.62, 0.78))
+	mat.set_shader_parameter("frozen_rough", 0.38)
+	mat.set_shader_parameter("frozen_spec", 0.22)
 	it.add_child(Props.dress(it.radius, int(sheet["seed"])))
 	View.solid(it.get_child(-1))
 	for wall: Array in sheet["stops"]:
@@ -444,7 +452,8 @@ func _carry(k: int, view: View, delta: float) -> void:
 	if at.length() < view.get_parent().radius:
 		_was_near = true
 	var dir: int = board_state(k)["dirs"][i]
-	var goal: Vector3 = at + Vector3(0, CARRY_Y, 0)
+	var bales: Variant = lumi().get("carried")  # he may have those over his head as well
+	var goal: Vector3 = at + Vector3(0, CARRY_Y + (1.1 * bales.size() if bales is Array else 0.0), 0)
 	var use: Dictionary = (world.get("interactables") as Interactables).nearest(lumi().global_position)
 	for n: int in view.stands.size():
 		if use.get("node") == view.stands[n]:
@@ -474,8 +483,10 @@ func _think_of_hint(k: int, view: View, delta: float) -> void:
 ## waits. Afterwards time goes on from there.
 func _keep_night(delta: float) -> void:
 	var sky: SkyDirector = world.get("sky_director") as SkyDirector
-	if sky == null or not sky.sphere or _busy:
+	if sky == null or not sky.sphere or _busy or (step().is_empty() and not _night and _dark < 0.0):
 		return
+	if _dark < 0.0:
+		_dark = sky.night_dark
 	var want: bool = false
 	if not step().is_empty():
 		var k: int = mini(now(), boards.size() - 1)
@@ -484,15 +495,19 @@ func _keep_night(delta: float) -> void:
 	if want != _night:
 		_night = want
 		sky.frozen = want
+	sky.night_dark = move_toward(sky.night_dark, 1.0 if _night else _dark, delta * 0.4)
+	if step().is_empty() and is_equal_approx(sky.night_dark, _dark):
+		_dark = -1.0
 	if _night:
-		var left: float = fposmod(1.0 - SkyDirector.local_time_at(sky.spin, sky.sky_frame.transposed() * lumi().global_position), 1.0)
-		if left > 0.002 and left < 0.998:
-			sky.spin = fposmod(sky.spin + TAU * minf(left, delta * 0.09), TAU)
+		var hour: float = SkyDirector.local_time_at(sky.spin, sky.sky_frame.transposed() * lumi().global_position)
+		if hour > EARLY and hour < LATE:  # only ever on into the evening, never through a night into the next
+			sky.spin = fposmod(sky.spin + TAU * minf(LATE + 0.005 - hour, delta * 0.09), TAU)
 
 
 func _exit_tree() -> void:
 	if _night and world != null and is_instance_valid(world) and world.get("sky_director") != null:
 		(world.get("sky_director") as SkyDirector).frozen = false
+		(world.get("sky_director") as SkyDirector).night_dark = maxf(_dark, 0.0)
 
 
 # --- The last lamp -------------------------------------------------------------------------------------
@@ -525,13 +540,17 @@ func _farewell() -> void:
 		sky.frozen = true
 		sky.weather_frozen = true
 		sky.clouds = 0.05
-		sky.spin = sky.phase_for(0.0, it.global_position)
+		if _dark < 0.0:
+			_dark = sky.night_dark
+		sky.night_dark = 0.45  # the aurora is to be seen, and the garden under it
+		sky.spin = sky.phase_for(FILM_HOUR, it.global_position)
 		sky._sky_turns = 0.0  # its brightest night (SkyDirector.night_activity)
 	if _house != null:
 		_house_k = 1.0
 		Props.set_glasshouse(_house, 1.0)
-	look_up(film.cam, it, 0.0)
-	film.cam.create_tween().tween_method(func(t: float) -> void: look_up(film.cam, it, t), 0.0, 1.0, 19.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var cam: Camera3D = film.cam  # the film forgets it a frame before it is freed
+	look_up(cam, it, 0.0)
+	cam.create_tween().tween_method(func(t: float) -> void: look_up(cam, it, t), 0.0, 1.0, 19.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await film.hold(0.5)
 	film.fade_to(0.0, 1.4)
 	await film.hold(2.2)
@@ -555,8 +574,8 @@ func _farewell() -> void:
 
 ## The last shot: low over the beds to the glasshouse, then slowly back and up into the sky.
 static func look_up(cam: Camera3D, it: Ice, t: float) -> void:
-	var eye: Vector3 = Vector3(-7.5, 2.2, 9.0).lerp(Vector3(-4.0, 4.4, 24.0), t)
-	var at: Vector3 = Vector3(1.0, 1.0, -9.0).lerp(Vector3(0.0, 13.0, -12.0), smoothstep(0.25, 1.0, t))
+	var eye: Vector3 = Vector3(3.0, 3.4, 13.5).lerp(Vector3(1.0, 5.6, 25.0), t)
+	var at: Vector3 = Vector3(-0.5, 0.4, -6.0).lerp(Vector3(0.0, 13.0, -14.0), smoothstep(0.2, 1.0, t))
 	cam.fov = lerpf(50.0, 62.0, t)
 	cam.look_at_from_position(it.global_transform * eye, it.global_transform * at, it.global_basis.y)
 
@@ -688,8 +707,8 @@ func stage_shots() -> Array:
 		{"name": "8_dawn", "ice": "c", "set": func() -> void:
 			_pose(6, 99)
 			state["dawn"] = 1
-			_set_air(), "lumi": Vector2(4.4, -8.4), "eye": Vector3(-7.5, 2.2, 9.0), "look": Vector3(1, 1, -9), "wait": 5.0},
-		{"name": "9_sky", "ice": "c", "lumi": Vector2(4.4, -8.4), "eye": Vector3(-4, 4.4, 24), "look": Vector3(0, 8.0, -12), "wait": 1.0},
+			_set_air(), "lumi": Vector2(4.4, -8.4), "eye": Vector3(3, 3.4, 13.5), "look": Vector3(-0.5, 0.4, -6), "wait": 5.0},
+		{"name": "9_sky", "ice": "c", "lumi": Vector2(4.4, -8.4), "eye": Vector3(1, 5.6, 25), "look": Vector3(0, 13.0, -14), "wait": 1.0},
 	]
 
 
