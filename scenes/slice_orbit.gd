@@ -673,7 +673,10 @@ func any_modal_open() -> bool:
 	for b: Node in w.get_tree().get_nodes_in_group("bot_bay"):  # [v10pace] a Bot Bay's own screen
 		if b is BotBay and (b as BotBay).is_open():
 			return true
-	return false
+	# Garden Mode has Lumi's keys and the camera without pausing: the map opened over it, and a
+	# story film's end gave the keys and the HUD back under it.
+	var late := LateDirector.of(w)
+	return late != null and late.placer != null and late.placer.is_open
 
 
 ## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
