@@ -911,7 +911,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0), -100.0, stage, 52)
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0), 70.0, stage, 54)
 			_:
-				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0, stage, 51, 1.55)  # the hero: site office
+				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
 				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(-8.0, 0, -28.5), 0.0, stage, 53)
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)

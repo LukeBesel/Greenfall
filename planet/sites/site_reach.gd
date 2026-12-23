@@ -28,7 +28,7 @@ const SPACING_M: float = 2.6
 ## Walking lane kept between moved machines' footprints.
 const LANE_M: float = 1.2
 ## Footprint radius (m) of the model standing on each anchor (the start yard's machines).
-const FOOT: Dictionary = {"nursery": 3.0, "stations": 4.2, "shack": 2.2, "telescope": 2.0, "fabricator": 2.5,
+const FOOT: Dictionary = {"nursery": 3.0, "stations": 1.4, "recycler": 2.2, "shack": 2.2, "telescope": 2.0, "fabricator": 2.5,
 	"pod": 2.2, "depot": 2.2, "bench": 2.2, "signal_tower": 1.3, "composter": 1.3, "generator": 1.0, "radio": 0.9,
 	"locker": 0.8, "bin": 0.8, "camera_bot": 0.5, "door": 0.5, "bot_bay": 1.9}
 
@@ -534,6 +534,22 @@ static func fix_anchors(p: SitePrefab, terrain: SphereTerrain, walk: LandingWalk
 	return PackedStringArray()
 
 
+## The rocket's half-width at the pad, and how much of a machine's circle its plan spot has to clear.
+const PAD_FOOT: float = 3.3
+const PLAN_FOOT: float = 0.8
+
+
+static func _on_plan(p: SitePrefab, nm: String) -> bool:
+	return not p.planet_id in VerdanceSite.CAMP_YARDS and VerdanceSite.START_YARD_ANCHORS.has(nm) and p.anchor(nm).position.distance_to(VerdanceSite.START_YARD_ANCHORS[nm][0]) < 0.05
+
+
+static func _clear_of(at: Vector3, rad: float, others: Array) -> bool:
+	for o: Array in others:
+		if Vector2(at.x - (o[0] as Vector3).x, at.z - (o[0] as Vector3).z).length() < rad + float(o[1]):
+			return false
+	return true
+
+
 static func _fix_build(p: SitePrefab, terrain: SphereTerrain, content: Node3D, walk: LandingWalk) -> PackedStringArray:
 	# Keep all proposals local until the same build has passed both searches.
 	var changes: Array[Dictionary] = []
@@ -581,11 +597,25 @@ static func _fix_build(p: SitePrefab, terrain: SphereTerrain, content: Node3D, w
 			if Vector2(qp.x - l.x, qp.z - l.z).length() < rad + float(q[1]) + LANE_M:
 				return false
 		return true
+	# The start yard's machines stand to one plan (VerdanceSite.START_YARD_ANCHORS): each on ground of
+	# its own, closer than these circles allow. Where this site leaves a machine of the plan its spot,
+	# it stays; only what the site's own spots or its ground push out looks for another place.
+	var planned: Array[String] = []
+	if p.start_yard:
+		var own: Array = []
+		for nm: String in p.anchor_names():
+			if not _on_plan(p, nm) and nm != "door":  # the way in: the pod stands behind it
+				own.append([(pad_xf.origin if nm == "rocket_pad" else p.anchor(nm).position), PAD_FOOT if nm == "rocket_pad" else foot(nm)])
+		if has_pad:
+			own.append([land, 1.2])
+		for nm: String in p.anchor_names():
+			if _on_plan(p, nm) and nm != "shack" and reach_at.call(p.anchor(nm).position) and _clear_of(p.anchor(nm).position, PLAN_FOOT * foot(nm), own):
+				planned.append(nm)
 	var todo: Array[String] = []
 	for nm: String in p.anchor_names():  # pass 1: designed anchors, and reachable depot/bench/door, stay
 		if nm == "rocket_pad" or nm == "shack":
 			continue  # the lean-to stands over the bench (YardSite): the bench's footprint covers it
-		var keep: bool = nm in p.designed or (nm in ["depot", "bench", "door"] and reach_at.call(p.anchor(nm).position))
+		var keep: bool = nm in p.designed or nm in planned or (nm in ["depot", "bench", "door"] and reach_at.call(p.anchor(nm).position))
 		if keep:
 			placed.append([p.anchor(nm).position, foot(nm)])
 		else:
