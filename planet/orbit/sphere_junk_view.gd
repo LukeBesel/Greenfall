@@ -1320,7 +1320,7 @@ func _wall_is_clear(at: Transform3D, box: AABB, ko: YardKeepOut, near: Array, ow
 		var h: float = sfield.terrain.ground(d).length()
 		low = minf(low, h)
 		high = maxf(high, h)
-		if ko.blocks_local(ko.local(d)):
+		if ko.blocks_local(ko.local(d)) or ko.in_clear_box(d):
 			return false
 		for e: Array in near:
 			var lp: Vector3 = (e[0] as Transform3D) * (d * float(e[2]))
