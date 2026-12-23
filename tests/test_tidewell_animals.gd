@@ -93,3 +93,37 @@ func test_poses_are_models_that_exist() -> void:
 	assert_eq(Life.model(a), "", "asleep with its wings folded")
 	a.sp = "flamingo"
 	assert_eq(Life.model(a), "flamingo_rest")
+
+
+## An animal on a beach stands on the ground that is drawn: FaunaBank against a near chunk's triangles.
+func test_the_bank_is_the_drawn_shore() -> void:
+	var grid := SphereGrid.for_freq(32, GlobeSpec.HEX_M)
+	var terrain := SphereTerrain.new(grid, 7)
+	var cells := SphereCells.new(grid.cell_count())
+	for c: int in grid.cells_around(500, 4):
+		cells.state[c] = FaunaBank.WATER
+	var field := SphereField.new(grid, terrain, cells)
+	var job := SphereChunkJob.new()
+	job.chunk = grid.cell_chunk[grid.cells_around(500, 5)[-1]]
+	job.lod = 0
+	job.grid = grid
+	job.terrain = terrain
+	job.state = cells.state.duplicate()
+	for k: int in 3:
+		var nz := FastNoiseLite.new()
+		nz.seed = terrain.seed_value + 300 + k
+		nz.frequency = 1.0 / 26.0
+		job.warp.append(nz)
+	job.run()
+	var bank := FaunaBank.of(field)
+	var sloped: int = 0
+	var worst: float = 0.0
+	for i: int in range(0, job.indices.size(), 3):
+		var p: Vector3 = (job.verts[job.indices[i]] + job.verts[job.indices[i + 1]] * 2.0 + job.verts[job.indices[i + 2]]) / 4.0
+		var dip: float = bank.dip(p.normalized())
+		if dip <= 0.0 or dip >= SphereWater.BELOW_LAND:
+			continue
+		sloped += 1
+		worst = maxf(worst, absf(terrain.ground(p).length() - dip - p.length()))
+	assert_gt(sloped, 10, "part of the chunk is a shore")
+	assert_lt(worst, 0.06, "metres off the drawn ground")

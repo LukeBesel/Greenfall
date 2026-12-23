@@ -470,7 +470,8 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 
 func _ground_y(p: Vector3) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
-		return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+		var up: Vector3 = to_global(p).normalized()
+		return to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y  # [wildlife] on the beach's slope, not over it
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
@@ -491,7 +492,9 @@ func _hex_c(h: int) -> Vector3:
 
 ## The lake surface (flat: HexField.WATER_Y).
 func _water_y(p: Vector3) -> float:
-	return _ground_y(p) - SphereWater.BELOW_LAND if _globe else HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
+	if _globe:
+		return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y - SphereWater.BELOW_LAND
+	return HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
 func _w(p: Vector3) -> Vector3:

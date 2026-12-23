@@ -62,6 +62,7 @@ class One:
 var cfg: Dictionary = {}
 var world: Node
 var grove: Node3D
+var props: Array[Node] = []      # what Tidewell's jobs stand on the ground (hooks.gd)
 var ones: Array[One] = []
 
 var _globe: Node
@@ -89,6 +90,7 @@ var _sign: Node3D
 var _sign_turn: float = 0.0
 var _t: float = 0.0
 var _photo: Node
+var _props_key: int = 0
 
 
 func _init() -> void:
@@ -244,6 +246,7 @@ func _look() -> void:
 		if not o.gone and (_gone_m(o) > float(cfg["keep_m"]) or (_night > 0.6 and o.id in DAY_ONLY)):
 			o.gone = true
 	_tend_sign()
+	_tell_props()
 	if _photo == null and world.get("photo") != null and (world.get("photo") as Node).has_signal("captured"):
 		_photo = world.get("photo")
 		_photo.connect("captured", _on_photo)
@@ -900,6 +903,22 @@ func _batch(model: String) -> MultiMeshInstance3D:
 
 
 # --- Seen, and photographed --------------------------------------------------------------------------
+
+## Fauna's search for props leaves the globe out, and Tidewell's jobs stand on the globe: their corals
+## under nets, letters, seedlings and buoys go in by hand, or a lizard walks about inside a net.
+func _tell_props() -> void:
+	var fa: Fauna = _fauna()
+	if fa == null or not fa._space_done:
+		return
+	var key: int = hash(fa.space.get_instance_id())
+	for r: Node in props:
+		key = hash([key, r.get_child_count()])
+	if key == _props_key:
+		return
+	_props_key = key
+	for r: Node in props:
+		fa.space.scan(r)
+
 
 func _fauna() -> Fauna:
 	return world.get("fauna") as Fauna

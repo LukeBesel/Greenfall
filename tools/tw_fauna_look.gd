@@ -6,6 +6,7 @@ extends Node
 ##       wait=8   seconds there   n=1      which shore, the nearest is 0      cam=8 pitch=-0.3  the camera
 ##       turn=0   degrees off     burst=0  more pictures, half a second apart
 ##       out=60   metres from the shore (sea)      (--fauna-planet=0.5: the planet's clean share)
+##       look=best  Lumi stands where the most animals are in the picture
 ##       look=ID  Lumi and the camera turn to the nearest one, near=6 metres from it
 ##       flags=a+b  story flags or stats set to 1 first      woken=8  that base is awake
 ##       drive=9  Lumi glides ahead at so many metres a second while it waits and takes its pictures
@@ -129,6 +130,33 @@ func _stop(stop: String, k: int) -> void:
 			var what: String = "water" if c["water"] else ("yard" if c["hub"] else ("dirty" if not c["clean"] else "clean l%d area %.1f %s" % [c["level"], c["area"], "near" if fa._rp_fd[c["hex"]] < 55.0 else "far"]))
 			sum[what] = int(sum.get(what, 0)) + 1
 		print("[tw-fauna] stop %d ground: regions %s, spawned %d, waiting %d; %s" % [k, fa.regs, fa.animals.size(), fa._cooldown.size(), sum])
+	if DevHooks.has("tw-fauna-why") and fa:
+		var jobs: Node = globe.find_child("IslandJobs", true, false)
+		for n: Node in (jobs.get_children() if jobs else [] as Array[Node]):
+			if n is Node3D:
+				var there: Vector3 = fa._l((n as Node3D).global_position)
+				print("[tw-fauna] job thing %s %.0f m off: kept clear %s" % [n.name, there.distance_to(fa._lumi_pos), fa._props_blocked(there, 0.1)])
+		print("[tw-fauna] jobs %s: %d things, props told %s" % [jobs, jobs.get_child_count() if jobs else -1, fa.space.by_node.keys().filter(func(q: String) -> bool: return "Net" in q or "Spot" in q)])
+		var ray := PhysicsRayQueryParameters3D.new()
+		ray.collision_mask = 1
+		for a: Fauna.Animal in fa.animals:  # the drawn ground (the near chunks' collision) under each
+			var here0: Vector3 = fa._w(a.pos)
+			ray.from = here0 + here0.normalized() * 1.0
+			ray.to = here0 - here0.normalized() * 2.0
+			var hit: Dictionary = fa.get_world_3d().direct_space_state.intersect_ray(ray)
+			if not hit.is_empty() and fa._grounded(a) and absf((here0 - (hit["position"] as Vector3)).dot(here0.normalized())) > 0.04:
+				print("[tw-fauna] %s %s stands %.2f m over the drawn ground, bank %.2f" % [a.sp, a.state, (here0 - (hit["position"] as Vector3)).dot(here0.normalized()), FaunaBank.of(f).dip(here0.normalized())])
+		var bank := FaunaBank.of(f)
+		var t2: int = Time.get_ticks_usec()
+		for a: Fauna.Animal in fa.animals:
+			fa._ground_y(a.pos)
+		var us: int = Time.get_ticks_usec() - t2
+		var low: Array = []
+		for a: Fauna.Animal in fa.animals:
+			var dip: float = bank.dip(fa._w(a.pos).normalized())
+			if dip > 0.02:
+				low.append("%s %.2f (off by %.2f)" % [a.sp, dip, a.pos.y - fa._ground_y(a.pos)])
+		print("[tw-fauna] %d animals' ground: %d us; on the bank: %s" % [fa.animals.size(), us, low])
 	var sea: Node = get_tree().get_first_node_in_group("sea_life")
 	if sea:
 		print("[tw-fauna] stop %d sea: %s" % [k, str(sea.call("census"))])
@@ -147,7 +175,14 @@ func _stop(stop: String, k: int) -> void:
 				for i: int in 400:
 					n += 1 if sea.call("_open", sea.call("_in_cell", wet[randi() % wet.size()]), r) else 0
 				print("[tw-fauna]   open within %.1f m: %d%% of %d cells" % [r, n / 4, wet.size()])
-	if o.has("look") and (fa or sea):
+	if str(o.get("look", "")) == "whale" and sea:
+		for i: int in 200:
+			if sea.call("nearest", "whale") != Vector3.INF:
+				break
+			await DevHooks.wait_wall_for(0.5)
+	if str(o.get("look", "")) == "best" and fa:
+		await _best_view(fa, sea, patch, cam, f)
+	elif o.has("look") and (fa or sea):
 		await _turn_to(fa, sea, str(o["look"]), float(o.get("near", 6.0)), patch, cam, f)
 	if o.has("close"):
 		for id: String in str(o["close"]).split("+", false):
@@ -165,6 +200,45 @@ func _sky(patch: Patch, tod: float) -> void:
 		sky.time_of_day = tod
 		sky.spin = sky.phase_for(tod, patch.global_position)
 		sky.frozen = true
+
+
+## The place and heading, of a few hundred near Lumi, with the most animals 5 to 26 metres in front.
+func _best_view(fa: Fauna, sea: Node, patch: Patch, cam: SphereCam, f: SphereField) -> void:
+	var them: Array[Vector3] = []
+	for a: Fauna.Animal in fa.animals:
+		if a.kind != "swarm" and a.kind != "school" and a.fade > 0.9:
+			them.append(fa._w(a.pos))
+	for one: RefCounted in (sea.get("ones") if sea else []):
+		them.append(sea.call("_at", one))
+	var at0: Vector3 = patch.global_position
+	var up0: Vector3 = at0.normalized()
+	var fr: Basis = SphereGrid.frame(up0)
+	var best: float = -1.0
+	var pose: Array = []
+	for i: int in 160:
+		var ang: float = i * 2.4
+		var p: Vector3 = f.terrain.ground((at0 + (fr.x * cos(ang) + fr.z * sin(ang)) * sqrt(i / 160.0) * 34.0).normalized())
+		if f.is_water(f.grid.cell_at(p)) or f.hex_hub[f.grid.cell_at(p)] != 0 or fa._props_blocked(fa._l(p), 0.8):
+			continue
+		for h: int in 16:
+			var way: Vector3 = fr.x.slide(p.normalized()).normalized().rotated(p.normalized(), h * TAU / 16.0)
+			var score: float = 0.0
+			for q: Vector3 in them:
+				var to: Vector3 = q - p
+				var m: float = to.length()
+				if m > 5.0 and m < 26.0 and to.normalized().dot(way) > 0.8:
+					score += 1.0 + 5.0 / m
+			if score > best:
+				best = score
+				pose = [p, way]
+	if pose.is_empty():
+		return
+	print("[tw-fauna] best view: %.1f" % best)
+	patch.place_on_sphere(pose[0], pose[1])
+	cam.reset_frame(pose[1])
+	cam.snap()
+	for i: int in 3:
+		await get_tree().process_frame
 
 
 func _turn_to(fa: Fauna, sea: Node, id: String, near: float, patch: Patch, cam: SphereCam, f: SphereField) -> void:
