@@ -13,6 +13,11 @@ extends RefCounted
 ##            beached boat. Inland: hamlets (shacks, racks, sheds) and salt works (pans) where
 ##            low-frequency noise puts them, denser past a base's edge and beside a route.
 ##
+##   big      sea stacks in twos and threes, an arch, a beacon, a silt line and skerries out on the
+##            water, clear of the channels and the story's boat lanes; one mark (mill, daymark, net
+##            loft, hull house, tower, lookout) or a ship's ribs per stretch of land.
+##   small    boulders, driftwood, sand fence, crab pots, marram beside the rest.
+##
 ## Land or water is read per hex from SphereCells (state 5 = water), never assumed, so the same
 ## rules hold for a lake world and for a sea with islands. Nothing is decided on a hub site, in
 ## the junk keep-out, or within hub_clear_m of a base (home_clear_m of the home base).
@@ -22,19 +27,27 @@ extends RefCounted
 const PATH: String = "res://planet/planets/tidewell/outskirts.json"
 const WATER: int = 5
 
-enum {K_TRACK, K_POST, K_BUOY, K_DOLPHIN, K_SHACK, K_SHED, K_RACK, K_SALTPAN, K_MANGROVE, K_BOAT, K_WORKBOAT, K_PIER, K_CAUSEWAY, K_RIG, K_WRECK, K_FLOATS, K_COUNT}
-const NAMES: PackedStringArray = ["track", "post", "buoy", "dolphin", "shack", "shed", "rack", "saltpan", "mangrove", "boat", "workboat", "pier", "causeway", "rig", "wreck", "floats"]
+enum {K_TRACK, K_POST, K_BUOY, K_DOLPHIN, K_SHACK, K_SHED, K_RACK, K_SALTPAN, K_MANGROVE, K_BOAT, K_WORKBOAT, K_PIER, K_CAUSEWAY, K_RIG, K_WRECK, K_FLOATS,
+	K_STACK, K_SKERRY, K_SEAMARK, K_PONTOON, K_MARK, K_ROCKS, K_RIBS, K_DRIFT, K_FENCE, K_POTS, K_MARRAM, K_COUNT}
+const NAMES: PackedStringArray = ["track", "post", "buoy", "dolphin", "shack", "shed", "rack", "saltpan", "mangrove", "boat", "workboat", "pier", "causeway", "rig", "wreck", "floats",
+	"stack", "skerry", "seamark", "pontoon", "mark", "rocks", "ribs", "drift", "fence", "pots", "marram"]
 ## Footprint x, collider height, footprint z per kind (a 0 height is walk-through).
 const SIZE: Array[Vector3] = [
 	Vector3(2.6, 0.0, 6.0), Vector3(0.5, 2.6, 0.5), Vector3(1.6, 0.0, 1.6), Vector3(1.3, 3.2, 1.3),
 	Vector3(4.6, 4.4, 4.0), Vector3(5.6, 3.8, 7.6), Vector3(4.2, 2.1, 1.1), Vector3(9.0, 0.0, 7.0),
 	Vector3(3.0, 3.0, 3.0), Vector3(2.0, 1.1, 5.2), Vector3(3.4, 3.0, 9.2), Vector3(2.4, 0.9, 11.0),
 	Vector3(3.0, 0.9, 16.0), Vector3(8.0, 9.0, 8.0), Vector3(5.0, 3.6, 16.0), Vector3(1.0, 0.0, 12.0),
+	Vector3(9.4, 14.0, 9.4), Vector3(7.2, 1.6, 7.2), Vector3(6.0, 12.0, 6.0), Vector3(2.6, 1.1, 15.0),
+	Vector3(7.4, 6.0, 6.8), Vector3(4.4, 1.6, 4.4), Vector3(4.2, 1.6, 11.4), Vector3(1.6, 0.0, 4.4), Vector3(0.8, 0.0, 8.0), Vector3(4.4, 0.9, 1.6), Vector3(4.0, 0.0, 4.0),
 ]
 ## Where a kind may stand: 0 land only, 1 water only, 2 either.
-const WHERE: PackedInt32Array = [0, 0, 1, 1, 0, 0, 0, 0, 2, 2, 1, 1, 1, 1, 1, 1]
+const WHERE: PackedInt32Array = [0, 0, 1, 1, 0, 0, 0, 0, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
 ## Looks per kind (the field builds one mesh per look and state).
-const VARIANTS: PackedInt32Array = [1, 1, 1, 2, 3, 1, 2, 1, 2, 3, 2, 1, 1, 1, 1, 1]
+const VARIANTS: PackedInt32Array = [1, 1, 1, 2, 5, 1, 2, 1, 2, 3, 2, 1, 1, 1, 1, 1, 6, 3, 2, 1, 6, 4, 2, 3, 2, 2, 3]
+## Stack 3 is an arch: a leg on either side of its hex's middle, this far out along its X, and free
+## water between them (outskirts_rocks.gd _arch).
+const ARCH: int = 3
+const ARCH_LEG_M: float = 9.0
 const F_WRECKED: int = 1  # stays a ruin whatever is cleaned round it (sunk boats, the wreck)
 const F_ROUTE: int = 2    # a route marker: wins every gap contest
 
@@ -47,6 +60,10 @@ var seed_value: int = 4471
 var cfg: Dictionary = {}
 ## [a, b, normal of the arc's plane, tangent at a toward b, middle, cos of half the span, length m]
 var routes: Array = []
+
+## The straight way between one base of the story and the next, [normal, middle, cos of half the
+## span]: boats sail there, so no rock stands on it.
+var lanes: Array = []
 
 var _zone := FastNoiseLite.new()
 var _salt := FastNoiseLite.new()
@@ -89,6 +106,11 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	_angle.seed = seed_value + 3303
 	_angle.frequency = 1.0 / 500.0
 	_build_routes()
+	lanes.clear()
+	for i: int in mini(int(_rc("sea", "lane_bases", 9.0)), hubs.size()) - 1:
+		var n: Vector3 = hubs[i].cross(hubs[i + 1])
+		if n.length_squared() > 1e-10:
+			lanes.append([n.normalized(), (hubs[i] + hubs[i + 1]).normalized(), cos(hubs[i].angle_to(hubs[i + 1]) * 0.5)])
 
 
 # --- Small helpers -------------------------------------------------------------------------
@@ -235,6 +257,15 @@ func route_m(dir: Vector3) -> float:
 	return best
 
 
+## Metres from a direction to the nearest of the story's boat lanes or buoyed channels.
+func lane_m(dir: Vector3) -> float:
+	var best: float = route_m(dir)
+	for l: Array in lanes:
+		if dir.dot(l[1]) >= float(l[2]):
+			best = minf(best, absf(dir.dot(l[0])) * _R)
+	return best
+
+
 func _nearest_route(dir: Vector3) -> Array:
 	var best: float = INF
 	var out: Array = []
@@ -341,6 +372,10 @@ func _decide_alone(c: int) -> Array:
 	if rm < _rc("routes", "clear_m", 13.0):
 		return out  # a route hex: the channel or the track, nothing else
 	var water: bool = is_water(c)
+	if water and _rocks_at_sea(c, dir, out):
+		return out
+	if not water and _mark_on_land(c, dir, out):
+		return out
 	var n_other: int = 0
 	var other := Vector3.ZERO
 	var nb: PackedInt32Array = grid.neighbors(c)
@@ -359,6 +394,7 @@ func _decide_alone(c: int) -> Array:
 		_decide_water(c, dir, nb, n_other, other, roll, dens, out)
 	else:
 		_decide_land(c, dir, n_other, other, roll, dens, near_route, out)
+		_extras(c, dir, n_other, other, out)
 	return out
 
 
@@ -503,6 +539,176 @@ func _decide_land(c: int, dir: Vector3, n_water: int, water_sum: Vector3, roll: 
 			out.append(_item(K_BOAT, _place(at, _yawed(at, h01(c, 2) * TAU), terrain.height(at) - 0.02, lean), int(h01(c, 9) * 3.0) % 3, F_WRECKED if h01(c, 25) < 0.5 else 0))
 
 
+# --- Big things: few, never two together ---------------------------------------------------
+
+## A scaled piece: the drawn size, the footprint and the collider all grow with it.
+func _grown(it: Array, k: float, tall: float = 1.0) -> Array:
+	it[1] = Transform3D((it[1] as Transform3D).basis.scaled_local(Vector3(k, k * tall, k)), (it[1] as Transform3D).origin)
+	it[2] = (it[2] as Vector2) * k
+	it[4] = float(it[4]) * k * tall
+	return it
+
+
+## Water on every side of hex c, `rings` deep, with nothing reserved on it.
+func _open_water(c: int, rings: int) -> bool:
+	for o: int in grid.cells_around(c, rings):
+		if not is_water(o) or blocked(o):
+			return false
+	return true
+
+
+## Sea stacks in twos and threes, a beacon on its rock, a length of Corran's silt line, lone
+## skerries. Rock stands on the corners between hexes: the middle of each hex, where its trash
+## floats, stays free to clean. True when hex c is taken.
+func _rocks_at_sea(c: int, dir: Vector3, out: Array) -> bool:
+	var sea: Dictionary = cfg.get("sea", {})
+	var r: float = h01(c, 60)
+	var many: float = float(sea.get("stacks", 0.012))
+	var marks: float = float(sea.get("seamarks", 0.008))
+	var lines: float = float(sea.get("pontoons", 0.006))
+	var low: float = float(sea.get("skerries", 0.03))
+	if r >= many + marks + lines + low:
+		return false
+	var free_m: float = float(sea.get("lane_free_m", 32.0))
+	var lane: float = lane_m(dir)
+	if lane < free_m + 14.0:
+		return false
+	if r < many:
+		if not _open_water(c, 2) or not _first(c, int(sea.get("stack_rings", 5)), 60, many):
+			return false
+		var cs: PackedVector3Array = grid.corners(c)
+		var turn: int = int(h01(c, 61) * 6.0)
+		if h01(c, 62) < float(sea.get("arch", 0.3)):
+			var a: Vector3 = cs[turn % cs.size()].normalized()
+			var it: Array = _item(K_STACK, _place(dir, dir.cross(_tangent(dir, a - dir)), sea_h(dir)), ARCH)
+			it[2] = Vector2(27.0, 10.0)
+			out.append(_grown(it, 1.0, lerpf(0.9, 1.25, h01(c, 63))))
+			return true
+		var n: int = 2 if h01(c, 64) < 0.45 else 3
+		for k: int in mini(n, cs.size() / 2):
+			var d: Vector3 = cs[(turn + k * 2) % cs.size()].normalized()
+			var v: int = [0, 1, 2, 4, 0][int(h01(c, 65) * 5.0) % 5] if k == 0 else [5, 2, 5, 1, 4][int(h01(c, 65 + k) * 5.0) % 5]
+			var big: float = lerpf(0.9, 1.12, h01(c, 68)) if k == 0 else lerpf(0.55, 0.82, h01(c, 68 + k))
+			out.append(_grown(_item(K_STACK, _place(d, _yawed(d, h01(c, 72 + k) * TAU), sea_h(d)), v), big, lerpf(0.85, 1.2, h01(c, 76 + k))))
+		return true
+	var corner: Vector3 = grid.corners(c)[0].normalized()
+	if r < many + marks:
+		if _open_water(c, 1) and _first(c, 6, 60, many + marks, many):
+			out.append(_item(K_SEAMARK, _place(corner, _yawed(corner, h01(c, 61) * TAU), sea_h(corner)), int(h01(c, 62) * 2.0) % 2))
+			return true
+		return false
+	if r < many + marks + lines:
+		if _open_water(c, 1) and _first(c, 5, 60, many + marks + lines, many + marks):
+			# Its lengths lie on the lines between hexes, end to end.
+			var cs2: PackedVector3Array = grid.corners(c)
+			var e: Vector3 = (cs2[0] + cs2[1]).normalized()
+			out.append(_item(K_PONTOON, _place(e, cs2[1] - cs2[0], sea_h(e))))
+			return true
+		return false
+	if not _open_water(c, 1):
+		return false
+	out.append(_grown(_item(K_SKERRY, _place(corner, _yawed(corner, h01(c, 61) * TAU), sea_h(corner)), int(h01(c, 62) * 3.0) % 3), lerpf(0.65, 1.1, h01(c, 63)), lerpf(0.8, 1.5, h01(c, 64))))
+	return true
+
+
+## Whether hex c rolls lowest of the rolls between `from` and `below` within `rings`.
+func _first(c: int, rings: int, salt: int, below: float, from: float = 0.0) -> bool:
+	var v: float = h01(c, salt)
+	for o: int in grid.cells_around(c, rings):
+		var w: float = h01(o, salt)
+		if o != c and w < below and w >= from and (w < v or (w == v and o < c)):
+			return false
+	return true
+
+
+## The one big thing of its stretch of land: a salt mill, a daymark, a net loft, an upturned
+## hull somebody lived in, a water tower, a lookout; on a shore sometimes a wreck's ribs.
+func _mark_on_land(c: int, dir: Vector3, out: Array) -> bool:
+	var land: Dictionary = cfg.get("marks", {})
+	var share: float = float(land.get("share", 0.02))
+	if h01(c, 80) >= share or not _first(c, int(land.get("rings", 4)), 80, share):
+		return false
+	var water := Vector3.ZERO
+	var n: int = 0
+	for o: int in grid.cells_around(c, 1):
+		if is_water(o):
+			water += grid.centers[o]
+			n += 1
+		elif blocked(o):
+			return false
+	var kind: int = K_MARK
+	var v: int = [0, 1, 2, 4, 2, 3][int(h01(c, 81) * 6.0) % 6]
+	if n > 0:
+		v = [3, 5, 1, 5][int(h01(c, 81) * 4.0) % 4]
+		if h01(c, 82) < 0.35:
+			kind = K_RIBS
+			v = int(h01(c, 81) * 2.0) % 2
+	var fwd: Vector3 = _tangent(dir, water / n - dir).rotated(dir, (h01(c, 83) - 0.5) * 0.7) if n > 0 else _yawed(dir, h01(c, 83) * TAU)
+	if kind == K_RIBS:
+		fwd = fwd.rotated(dir, PI * 0.5 + (h01(c, 84) - 0.5))
+	var size := Vector2(SIZE[kind].x, SIZE[kind].z)
+	var sp: Vector2 = _span(dir, fwd, size)
+	if sp.y - sp.x > float(land.get("max_slope_m", 1.3)):
+		return false
+	out.append(_item(kind, _place(dir, fwd, lerpf(sp.x, sp.y, 0.7) if kind == K_MARK else sp.x + 0.05), v, F_WRECKED if kind == K_RIBS and h01(c, 85) < 0.5 else 0))
+	return true
+
+
+## Small things beside a hex's own piece, or on an empty one: boulders, driftwood on the tide
+## line, a run of sand fence, crab pots by a shack, marram.
+func _extras(c: int, dir: Vector3, n_water: int, water_sum: Vector3, out: Array) -> void:
+	var ex: Dictionary = cfg.get("extras", {})
+	var shore: bool = n_water > 0
+	var own: Array = out[0] if not out.is_empty() else []
+	var own_r: float = (own[2] as Vector2).length() * 0.5 if not own.is_empty() else 0.0
+	var own_at: Vector3 = (own[1] as Transform3D).origin.normalized() if not own.is_empty() else dir
+	var first: Vector3 = _yawed(dir, h01(c, 30) * TAU)
+	var seaward: Vector3 = _tangent(dir, water_sum / n_water - dir) if shore else first
+	var gap: float = float(cfg.get("min_gap_m", 2.4))
+	var solid: bool = not own.is_empty() and float(own[4]) > 0.0
+	# One solid thing at most, on the far side of the hex's own.
+	var roll: float = h01(c, 31)
+	var rocks: float = float(ex.get("rocks_shore" if shore else "rocks", 0.08))
+	if roll < rocks:
+		var k: float = lerpf(0.55, 1.15, h01(c, 32))
+		var it: Array = _item(K_ROCKS, _place(dir, first, 0.0), int(h01(c, 33) * 4.0) % 4)
+		it = _grown(it, k)
+		var r: float = (it[2] as Vector2).length() * 0.5
+		var at: Vector3 = _shift(dir, first, 4.0)
+		if solid:
+			var need: float = own_r + r + gap
+			at = _shift(own_at, first, need)
+		if grid.cell_at_from(at, c) == c:
+			it[1] = Transform3D((it[1] as Transform3D).basis, at * (_R + _span(at, first, it[2]).x))
+			out.append(it)
+	elif not own.is_empty() and int(own[0]) in [K_SHACK, K_SHED] and h01(c, 34) < float(ex.get("pots", 0.4)):
+		var side: Vector3 = (own[1] as Transform3D).basis.x * (1.0 if h01(c, 35) < 0.5 else -1.0)
+		var at2: Vector3 = _shift(own_at, side, own_r + SIZE[K_POTS].x * 0.55 + gap)
+		if grid.cell_at_from(at2, c) == c:
+			out.append(_item(K_POTS, _place(at2, side.cross(at2), terrain.height(at2)), int(h01(c, 36) * 2.0) % 2))
+	var clear := func(at: Vector3, r: float) -> bool:
+		if grid.cell_at_from(at, c) != c:
+			return false
+		for e: Array in out:
+			if at.angle_to((e[1] as Transform3D).origin) * _R < (e[2] as Vector2).length() * 0.5 + r:
+				return false
+		return true
+	if shore and h01(c, 37) < float(ex.get("drift", 0.3)):
+		var at3: Vector3 = _shift(_shift(dir, seaward, 5.6), seaward.cross(dir), (h01(c, 38) - 0.5) * 5.0)
+		if clear.call(at3, 1.6):
+			out.append(_item(K_DRIFT, _place(at3, seaward.cross(dir).rotated(dir, (h01(c, 39) - 0.5) * 0.9), terrain.height(at3) - 0.03), int(h01(c, 41) * 3.0) % 3))
+	if h01(c, 42) < float(ex.get("fence_shore" if shore else "fence", 0.03)):
+		var at4: Vector3 = _shift(dir, seaward, 1.5 if shore else -4.5)
+		var along: Vector3 = seaward.cross(dir)
+		if clear.call(at4, 4.0) and _span(at4, along, Vector2(0.8, 8.0)).y - _span(at4, along, Vector2(0.8, 8.0)).x < 0.5:
+			out.append(_item(K_FENCE, _place(at4, along, terrain.height(at4) - 0.02), int(h01(c, 43) * 2.0) % 2))
+	for k: int in 2:
+		if h01(c, 44 + k) < float(ex.get("marram_shore" if shore else "marram", 0.2)):
+			var at5: Vector3 = _shift(dir, _yawed(dir, h01(c, 46 + k) * TAU), 2.0 + 5.0 * h01(c, 48 + k))
+			if clear.call(at5, 1.4):
+				out.append(_item(K_MARRAM, _place(at5, _yawed(at5, h01(c, 50 + k) * TAU), terrain.height(at5) - 0.02), int(h01(c, 52 + k) * 3.0) % 3))
+
+
 # --- The final list: gaps kept -------------------------------------------------------------
 
 static func _prio(e: Array) -> float:
@@ -519,17 +725,21 @@ func decide(c: int) -> Array:
 	var mine: Array = _candidate(c)
 	var out: Array = mine
 	var any_solid: bool = false
+	var gives: bool = false  # a walk-through piece of ours that must not lie inside a neighbour's solid one
 	for e: Array in mine:
 		if float(e[4]) > 0.0 and int(e[0]) != K_TRACK:
 			any_solid = true
 			break
-	if any_solid:
+		elif not int(e[5]) & F_ROUTE:
+			gives = true
+	if any_solid or gives:
 		var gap: float = float(cfg.get("min_gap_m", 2.4))
 		out = []
 		var around: PackedInt32Array = grid.cells_around(c, 2)
 		for e: Array in mine:
 			var keep: bool = true
-			if float(e[4]) > 0.0:
+			var soft: bool = float(e[4]) <= 0.0
+			if not soft or not int(e[5]) & F_ROUTE:
 				var r1: float = (e[2] as Vector2).length() * 0.5
 				var p1: Vector3 = (e[1] as Transform3D).origin
 				for o: int in around:
@@ -539,9 +749,9 @@ func decide(c: int) -> Array:
 						if float(t[4]) <= 0.0:
 							continue
 						var pr: float = _prio(t) - _prio(e)
-						if pr < 0.0 or (pr == 0.0 and o > c):
+						if not soft and (pr < 0.0 or (pr == 0.0 and o > c)):
 							continue  # that one yields
-						if p1.distance_to((t[1] as Transform3D).origin) < r1 + (t[2] as Vector2).length() * 0.5 + gap:
+						if p1.distance_to((t[1] as Transform3D).origin) < r1 + (t[2] as Vector2).length() * 0.5 + (-0.4 if soft else gap):
 							keep = false
 							break
 					if not keep:
