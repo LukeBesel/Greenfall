@@ -6,6 +6,9 @@ extends VBoxContainer
 const FIRST_BALE_BONUS := "first_crew_notes"
 const CHIP_LIFE: float = 3.5
 const ORDER_HOLD := 1.5
+## Large enough to tell the cube's plates and the gear's teeth apart.
+const CUBE_PX := 34.0
+const PARTS_PX := 26.0
 ## [money] Chips only for these (cubes are the big readout).
 const CHIP_IDS: Array[String] = ["parts"]  # [v13goals] no seeds
 
@@ -51,7 +54,7 @@ func _ready() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_icon = Control.new()
 	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_icon.custom_minimum_size = Vector2(26, 26)
+	_icon.custom_minimum_size = Vector2(CUBE_PX, CUBE_PX)
 	var bezel := _wallet_frame(_icon.custom_minimum_size.x)
 	add_child(bezel)
 	bezel.add_child(row)
@@ -72,13 +75,13 @@ func _ready() -> void:
 	rate_box.add_theme_constant_override("margin_bottom", maxi(0, int(round(hf.get_descent(HudReadable.PX_DISPLAY) - hf.get_descent(HudReadable.PX_TITLE)))))
 	rate_box.add_child(_rate)
 	row.add_child(rate_box)
-	_parts_frame = _wallet_frame(20.0)
+	_parts_frame = _wallet_frame(PARTS_PX)
 	add_child(_parts_frame)
 	var parts := HBoxContainer.new()
 	parts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parts.add_theme_constant_override("separation", 6)
 	_parts_frame.add_child(parts)
-	parts.add_child(CurrencyIcon.new(Currencies.PARTS, 20.0))
+	parts.add_child(CurrencyIcon.new(Currencies.PARTS, PARTS_PX))
 	_parts_count = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	ObjectiveCard.lettering(_parts_count)
 	parts.add_child(_parts_count)
@@ -108,10 +111,10 @@ static func gain_color(id: String = Currencies.CUBES) -> Color:
 
 
 func _draw_icon() -> void:
-	var radius := 12.0 if Settings.reduced_motion else 12.0 + 2.0 * _bump * _bump
+	var radius := CUBE_PX * 0.47 + (0.0 if Settings.reduced_motion else 2.0 * _bump * _bump)
 	var tint := Currencies.local_color().lerp(gain_color(), _bump)
 	CurrencyIcon.draw_token(_icon, Currencies.CUBES, _icon.size * 0.5, radius, tint)
-	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, 12.0, _bump, Color("#77efff"))
+	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, CUBE_PX * 0.47, _bump, Color("#77efff"))
 
 
 func _refresh_parts() -> void:
@@ -141,7 +144,7 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 6)
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ic := CurrencyIcon.new(id, 20.0)
+		var ic := CurrencyIcon.new(id, PARTS_PX)
 		hb.add_child(ic)
 		var l := UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 		ObjectiveCard.lettering(l)

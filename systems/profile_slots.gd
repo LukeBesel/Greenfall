@@ -109,6 +109,26 @@ static func summary(n: int) -> Dictionary:
 	return card
 
 
+## Whether somebody has played in profile n: it has a world's save (or one a crash left half-renamed).
+static func played(n: int) -> bool:
+	if dev_summaries.has(n):
+		return not bool(dev_summaries[n]["empty"])
+	var dir: String = SaveManager.profile_dir(n)
+	if not DirAccess.dir_exists_absolute(dir):  # never played: no folder yet (listing it logs an error)
+		return false
+	for nm: String in DirAccess.get_files_at(dir):
+		if nm.begins_with("slot_") and (nm.ends_with(".save") or nm.ends_with(".save.tmp")):
+			return true
+	return false
+
+
+## Whether a new profile can go in slot n without asking: nothing there, or only a name (renamed, or
+## started over and never played). A profile that lists several planets is never free, even when their
+## saves are missing.
+static func is_free(n: int) -> bool:
+	return not played(n) and (read_profile(n).get("worlds", []) as Array).size() <= 1
+
+
 ## Renames profile n (written to its profile.save; it syncs to the cloud like any save).
 static func rename(n: int, new_name: String) -> bool:
 	var nm: String = clean_name(new_name)

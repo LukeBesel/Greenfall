@@ -41,6 +41,7 @@ func _ready() -> void:
 	add_child(body)
 	_badge = Control.new()
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the currency art
 	_badge.custom_minimum_size = Vector2(40, 40)
 	_badge.draw.connect(_draw_badge)
 	body.add_child(_badge)

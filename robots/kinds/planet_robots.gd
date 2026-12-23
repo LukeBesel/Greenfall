@@ -251,6 +251,22 @@ static func express(v: RobotVisual, ex: String, hold: float = 0.0) -> bool:
 	return true
 
 
+## The eyes' shapes at another detail: `mids` holds the middle meshes ({}: back to the full ones). The
+## expression, blink and gaze stay as they are.
+static func eye_detail(v: RobotVisual, mids: Dictionary) -> void:
+	var w: String = "%04d" % roundi(float(v.get_meta("face_w", 0.0)) * 1000.0)
+	for e: MeshInstance3D in _face_eyes(v):
+		if not e.has_meta("shapes_full"):
+			e.set_meta("shapes_full", e.get_meta("shapes"))
+		var shapes: Dictionary = e.get_meta("shapes_full")
+		if not mids.is_empty():
+			shapes = {}
+			for ex: String in EXPRESSIONS:
+				shapes[ex] = mids["eye_%s_%s" % [w, ex] + ("" if ex == "open" else ("_l" if e.position.x < 0.0 else "_r"))]
+		e.set_meta("shapes", shapes)
+		e.mesh = shapes[expression(v)]
+
+
 ## The expression v's face shows now ("" without the family face).
 static func expression(v: RobotVisual) -> String:
 	return str(v.get_meta("face_expr", "open")) if not _face_eyes(v).is_empty() else ""
