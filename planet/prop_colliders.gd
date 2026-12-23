@@ -132,7 +132,7 @@ static func fit(b: StaticBody3D, root: Node3D, min_h: float = 0.35, max_w: float
 	var base_y: float = root.global_position.y
 	for c: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
-		if mi.mesh == null:
+		if mi.mesh == null or mi.has_meta("yard_far_m"):  # YardModels: the far copy of parts fitted here
 			continue
 		var ab: AABB = mi.mesh.get_aabb()
 		var xf: Transform3D = mi.global_transform
