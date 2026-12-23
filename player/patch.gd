@@ -253,7 +253,7 @@ func _pocket_watch(delta: float, trying: bool) -> void:
 			return
 		# [bughunt] Not a pocket, but an islet with the sled left out over the lake: it comes to him.
 		var os_: OrbitSites = OrbitSites.of(world)
-		if os_ != null and os_.unstrand():
+		if os_ != null and (os_.unstrand() or os_.fetch_wet_sled()):
 			return
 	if _shut_check > 0.0:
 		_shut_check -= delta

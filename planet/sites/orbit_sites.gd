@@ -1057,6 +1057,22 @@ func unstrand() -> bool:
 	return true
 
 
+## [bughunt] A sled he got off over a lake stays out there, and from any shore the lake rule keeps
+## him off the water: it was gone until the next load (which parks it back at the start pad). When
+## he pushes on with no way ahead (Patch._pocket_watch), a sled parked over water comes to him.
+func fetch_wet_sled() -> bool:
+	var patch: Patch = so.w.get("patch") as Patch
+	if patch == null or sled == null or sled.mounted or HoverSled.owned_tier() <= 0 or so.globe.field == null:
+		return false
+	if patch.can_hover_water() or patch._water_at(patch.global_position) or not patch._water_at(sled.global_position):
+		return false
+	if sled.global_position.distance_to(patch.global_position) < HoverSled.REACH:
+		return false
+	sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)
+	print("[unstrand] the sled was parked over water out of Lumi's reach: it is beside him now")
+	return true
+
+
 ## [X001] Cells of the dry land under `at` when it is cut off: closed inside water within
 ## STRAND_MAX_CELLS cells and no site within STRAND_SITE_M. 0 when he is in water, the land is
 ## bigger than the bound (taken as connected) or reaches a site (the fill stops there).
