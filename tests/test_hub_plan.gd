@@ -1962,12 +1962,13 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_ne(town, "")
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
-	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": 8, "name": "Other"}, {"site": site, "name": town}]
+	var side: int = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))[0].site
+	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
 	assert_false(rows[1].has("gift"), "the main path names its own reward")
-	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, 8).get("gift", {}), "a side base shows what it pays")
+	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)
@@ -2001,6 +2002,9 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	yard.site = 1
 	yard.landmark_pos = Vector3(23, 4, 40)
 	HubPlan.state(1).merge({"seen": true, "base": 0})
+	for id: String in ["bench", "bot_bay"]:
+		FarYard.mark_built(1, id)
+	yard.robots = 1
 	var local := FairgroundScale.new()
 	local.current_site = 1
 	local.name = "FarYard"
@@ -2025,7 +2029,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	w.objectives = o
 	yard.so = w.orbit
 	HubPlan.state(1)["woken"] = true
-	for next_id: String in ["tw_hex25", "tw_base3"]:
+	for next_id: String in ["tw_keepsake2", "tw_haulbug", "tw_hex25", "tw_base3"]:
 		o.step += 1
 		assert_eq(o.current().id, next_id)
 		assert_true(yard._card_says_it(), "do not suggest Corran Rig during " + next_id)

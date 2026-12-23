@@ -323,8 +323,9 @@ func update(delta: float) -> void:
 		_mgmt_t = 0.0
 		_manage(p)
 		Hitch.mark("autoplay manage", ht)
-	if _arc(p):
-		return  # [v6pace] rocket in flight / the planet's exit
+	if _arc(p):  # [v6pace] rocket in flight / the planet's exit / a walk at a far base
+		_free_walk(p, delta)
+		return
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
 	if p._cubing > 0.0:
@@ -339,6 +340,18 @@ func update(delta: float) -> void:
 
 
 ## Wedged against something for a long time while trying to move: back off in a random direction.
+## A walk to a job at a far base frees itself like any other: without this the bot pushed at a heap
+## between it and an outpost until the base's time was up.
+func _free_walk(p: Patch, delta: float) -> void:
+	if not _task in ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]:
+		return
+	if _escape_t > 0.0:
+		_escape_t -= delta
+		_move = _escape_dir
+		return
+	_watch_stuck(p, delta)
+
+
 func _watch_stuck(p: Patch, delta: float) -> void:
 	# [pace2] Last resort: boxed in for 90 s (heaps or props all round): hop back to the yard, as a
 	# player would call for help, and log the spot so the world can be checked for traps.
@@ -549,28 +562,36 @@ func _do_bench(p: Patch) -> bool:
 
 
 ## [tw-finds] A later planet's keepsakes and CDs: its card can ask for one, and waits for it. One that
-## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
-## first, when the card asks or at a far base (the bot does not fly back for a CD).
+## shows is fetched when it is near or when the card asks; when the card asks and it lies under the
+## trash, its hex is cleaned first. One that lies at another base is a trip the bot does not fly: it
+## goes on cleaning for FIND_TRIP_S and then keeps it (logged, so a pace run stays honest).
+const FIND_TRIP_S: float = 480.0
+
+
 func _do_find(p: Patch) -> bool:
 	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
 		return false
 	var asked: String = _card_key()
 	for key: String in ["treasures_found", "cds_found"]:
 		var spot: Variant = PlanetSteps.find_spot(world, key)
+		if key == asked and (not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0) and not _at_far():
+			_find_trip += _dt
+			if _find_trip > FIND_TRIP_S:
+				_find_trip = 0.0
+				_keep_elsewhere(key)
 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
 			# A hex far off has no pieces yet: walk to it first, or the pick below calls it done and skips it.
-			if key == asked and world.field.materialized[h] == 0 and p.global_position.distance_to(spot) > 12.0:
+			if key == asked and not _at_far() and world.field.materialized[h] == 0 and p.global_position.distance_to(spot) > 12.0:
 				_find_t[spot] = float(_find_t.get(spot, 0.0)) + _dt
 				_skip_hex.erase(h)
 				_set_task("find")
 				_go(p, spot, 3.0)
 				return true
-			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+			if key == asked and not _at_far() and not _skip_hex.has(h):
 				_focus_hex = h
-				_far_cells[h] = true  # kept by _far_focus too
 			continue
 		if key != asked and p.global_position.distance_to(spot) > 40.0:
 			continue
@@ -584,6 +605,21 @@ func _do_find(p: Patch) -> bool:
 
 
 var _find_t: Dictionary = {}
+var _find_trip: float = 0.0
+
+
+## The stand-in for flying back to a base for its keepsake or CD.
+func _keep_elsewhere(key: String) -> void:
+	var here: String = PlanetSteps.planet()
+	for d: Dictionary in Treasures.list(here) if key == "treasures_found" else Treasures.cds(here):
+		if Treasures.is_kept(str(d["id"])):
+			continue
+		print("[bot] %.1f min  kept %s without the trip to its base" % [_now() / 60.0, d["id"]])
+		if d.has("cd"):
+			Tunes.grant(str(d["cd"]))
+		else:
+			Treasures.keep(str(d["id"]))
+		return
 
 
 func _do_shard(p: Patch) -> bool:
@@ -1228,12 +1264,12 @@ func _arc(p: Patch) -> bool:
 		2:
 			# [v6pace] The station's own chain (v6hubs: clean N hexes here, repair an outpost, wake the
 			# landmark), done the way a player does it, so the time per station is measured. Capped at
-			# --far-chain-max game seconds (default 1500; a stuck chain is logged and woken anyway).
+			# --far-chain-max game seconds (default 2700; a stuck chain is logged and woken anyway).
 			# --far-dwell=S keeps the old stand-in: wait S seconds and wake.
 			if DevHooks.has("far-dwell"):
 				if _now() - _hop_t < DevHooks.get_f("far-dwell", 240.0):
 					return true
-			elif os_.purpose != null and _now() - _hop_t < DevHooks.get_f("far-chain-max", 1500.0):
+			elif os_.purpose != null and _now() - _hop_t < DevHooks.get_f("far-chain-max", 2700.0):
 				var stp: String = str(os_.purpose.current_step(_hop_to).get("do", ""))
 				if stp == "clean":
 					_set_far_step("clean")
@@ -1261,6 +1297,9 @@ func _arc(p: Patch) -> bool:
 				if stp == "outposts":
 					_set_far_step("outposts")
 					return _do_far_outpost(p)
+				if stp == "job":
+					_set_far_step("job")
+					return _do_far_job(p, os_.purpose)
 				if stp == "build":  # [v10base] the base's marked build spot: walk there, pay, build
 					_set_far_step("build")
 					var fy: FarYard = FarYard.of(world)
@@ -1275,14 +1314,14 @@ func _arc(p: Patch) -> bool:
 							return true
 						fy.build(_hop_to, bid)
 						return true
-					return false  # earn its price here
+					return _far_work(p, os_)  # earn its price here
 				if stp == "robot":  # the base's first robot: walk to its Bot Bay, pay, build
 					_set_far_step("robot")
 					var bay: BotBay = BotBay.of(world, str(_hop_to))
 					var fl: Fleet = world.get("fleet") as Fleet
 					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
 					if not order.is_empty() and float(order["left"]) > 0.0:
-						return false  # paid: clean here while the Bay builds it
+						return _far_work(p, os_)  # paid: clean here while the Bay builds it
 					var rid: String = str(order.get("type", ""))
 					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
@@ -1294,14 +1333,14 @@ func _arc(p: Patch) -> bool:
 							_go(p, bay.stand_point(), 1.0)
 							return true
 						return hire(fl, bay, rid)
-					return false  # earn its price here
+					return _far_work(p, os_)  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
 					# [playtest] Earn the wake's price here first, as for a build: a wake it couldn't pay
 					# failed and the bot went on as if woken (at Garden Row: on to the rocket step, which
 					# only comes after the wake, so it cleaned there for the rest of the run).
 					if not HubPlan.at_limit(os_.purpose.planet) and not GameState.can_afford_all(HubPlan.wake_cost(os_.purpose.planet)):
-						return false
+						return _far_work(p, os_)
 					var lm: Dictionary = os_.purpose.landmark(_hop_to)
 					if not lm.is_empty() and p.global_position.distance_to(lm["pos"]) > 9.0 and _task_t < 60.0:
 						_set_task("landmark")
@@ -1342,6 +1381,14 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
+	if d.get("at", "") == "tower" and os_.purpose.site == 0:  # a card step done with E at the home signal tower
+		var mast: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		if mast != null and p_ok(p) and p.carried.is_empty():
+			_set_task("tower")
+			if _go(p, mast.global_position, 1.4) < 2.1 and _cooldown <= 0.0:
+				_interact = true
+				_cooldown = 1.0
+			return true
 	if d.has("_ending") and Homeward.ending_open() and p_ok(p):
 		# [playtest] "Go home": walk to the card's beam (the home base's signal tower) and wait there, as a
 		# player does; the finale starts once Lumi is within HomewardDirector.HOME_R of it. The bench
@@ -1851,10 +1898,21 @@ func _set_far_step(step: String) -> void:
 
 func _far_steps_line() -> String:
 	var parts: Array[String] = ["landed %.1f" % (_hop_t / 60.0)]
-	for k: String in ["clean", "build", "robot", "outposts", "wake"]:
+	for k: String in ["clean", "build", "robot", "outposts", "job", "wake"]:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)
+
+
+## Work at the far base Lumi is at while its next step waits for money or a robot. The normal rounds
+## only know the home base's ground: they walked the bot off to the far side of the planet.
+func _far_work(p: Patch, os_: OrbitSites) -> bool:
+	_far_focus(p, os_)
+	if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+		_set_task("far_walk")
+		_go(p, world.field.hex_center(_focus_hex), 3.0)
+		return true
+	return false
 
 
 ## [v6pace] Aim the cleaning at the nearest dirty cell the station counts (its region, not water,
@@ -1902,6 +1960,41 @@ func _outpost_at(ops: Outposts, k: int) -> Vector3:
 	if k < ops.items.size() and is_instance_valid(ops.items[k]):
 		return ops.items[k].pad_world()
 	return ops.to_global(ops.spots[k]["pos"])
+
+
+## The base's own job: clear the hex when one is in the way, walk to the spot, use it.
+func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
+	if world.doc_view and world.doc_view.is_open:
+		world.doc_view.close_doc()  # a page of a letter: read
+		return true
+	var spot: Dictionary = hp.job_focus()
+	if spot.is_empty():
+		return true
+	var at: Vector3 = spot["pos"]
+	if at != _job_at:
+		_job_at = at
+		_job_t = _now()
+	var away: float = p.global_position.distance_to(at)
+	if away > 12.0:
+		_set_task("far_job")
+		_go(p, at, 1.5)
+		return true
+	if spot.has("hex"):
+		_focus_hex = int(spot["hex"])
+		_skip_hex.erase(_focus_hex)
+		return false
+	if away > 2.2 and _now() - _job_t < 240.0:
+		_set_task("far_job")
+		_go(p, at, 1.0)
+		return true
+	if away > 2.2:
+		print("[arc] %.1f min  job spot not reached, %.1f m away: used anyway" % [_now() / 60.0, away])
+	hp.jobs.call("use_focus")
+	return true
+
+
+var _job_at := Vector3.ZERO
+var _job_t: float = 0.0
 
 
 ## [v6pace] The station's "repair an outpost" step: clear the outpost's hex, walk up, repair (E).
