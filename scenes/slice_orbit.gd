@@ -513,6 +513,9 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	var parts := 0
 	if first and by_lumi:
 		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
+		if not quiet:
+			var spot := field.hex_center(hid)
+			CoinFlight.fly_parts(spot + spot.normalized() * 1.2, parts)
 	if not report.is_empty():
 		# Record the actual payment separately from sales. Never pay on return.
 		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
