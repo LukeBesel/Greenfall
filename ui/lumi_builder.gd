@@ -43,7 +43,12 @@ var _root: Control
 var _preset_at := 0
 var _preset_title: Label
 var _peek: String = ""  # the locked design on show as a silhouette
+var _quiet: bool = false  # the focus moves by itself: nothing is tried on
 var _bonus_l: Label
+var _words: VBoxContainer
+var _turn_hint: Label
+var _fitting: bool = false
+var _hinting: bool = false  # the line under the picture says why something can't be worn
 var _frame: MarginContainer
 var _preview: LumiPreview
 var _side: VBoxContainer
@@ -178,9 +183,11 @@ func _build() -> void:
 	wv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	wv.add_theme_constant_override("separation", 3)
 	words.add_child(wv)
-	var hint := _caption(13, UITheme.MUTED, wv)
-	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
-		return tr("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else tr("Drag to turn  ·  Wheel to zoom"))
+	_turn_hint = ModelPreview.turn_hint()
+	wv.add_child(_turn_hint)
+	wv.minimum_size_changed.connect(_fit_words)
+	words.resized.connect(_fit_words)
+	_words = wv
 	_bonus_l = _caption(15, UITheme.CREAM, wv)
 	_info = _caption(14, UITheme.MUTED, wv)
 
@@ -214,6 +221,7 @@ func _build() -> void:
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_status.resized.connect(_fit_status)
 	foot.add_child(_status)
 	_cancel_btn = _foot_btn(tr("Cancel"), -1, _cancel)
 	foot.add_child(_cancel_btn)
@@ -392,7 +400,9 @@ func _select(slot: String, focus_editor: bool = true) -> void:
 func _focus_editor(id: int) -> void:
 	var target := instance_from_id(id) as Control
 	if target != null and target == _first_editor and target.is_visible_in_tree():
+		_quiet = true  # arriving on a page is not trying something on
 		target.grab_focus()
+		_quiet = false
 
 
 ## A locked design is "???" until it is earned; only the way to unlock it shows.
@@ -420,7 +430,9 @@ func _rebuild_editor() -> void:
 	if n >= 0:
 		var now := _choices()
 		_first_editor = now[mini(n, now.size() - 1)]
+		_quiet = true
 		_first_editor.grab_focus()
+		_quiet = false
 	scroll.set_deferred("scroll_vertical", at)
 
 
@@ -558,6 +570,31 @@ func _page_preset(step: int) -> void:
 		_rebuild_editor()
 
 
+## On a small screen with long words the least needed lines give way whole: how to turn him, then
+## the design's story. What a look does and what earns it always show.
+func _fit_words() -> void:
+	if _fitting or _info == null:
+		return
+	_fitting = true
+	var room := (_words.get_parent() as Control).size.y
+	_turn_hint.visible = true
+	_info.visible = true
+	_turn_hint.visible = _words.get_combined_minimum_size().y <= room
+	_info.visible = _peek != "" or _hinting or _words.get_combined_minimum_size().y <= room
+	_fitting = false
+
+
+## Said beside the button only where it fits whole: the amber button says the same.
+func _fit_status() -> void:
+	var font := _status.get_theme_font("font")
+	var say := tr("Unsaved changes") if _changed() else ""
+	_status.text = say if font.get_string_size(say, HORIZONTAL_ALIGNMENT_LEFT, -1, _status.get_theme_font_size("font_size")).x < _status.size.x else ""
+
+
+func _changed() -> bool:
+	return not LumiStyle.same(edit, _orig) or _looks_only != Designs.looks_only()
+
+
 ## Trying on (hover or a controller's focus) changes only the turntable. A press edits the draft.
 ## Wearing it remains a separate action.
 func _try_preset(id: String) -> void:
@@ -596,6 +633,7 @@ func _preset_of(style: Dictionary) -> String:
 
 ## The words round the picture always speak of the look on show: its name, what it does, its story.
 func _refresh_caption() -> void:
+	_hinting = false
 	var look: Dictionary = edit if _trial.is_empty() else _trial
 	var id := _preset_of(look) if _peek == "" else _peek
 	_preset_at = maxi(0, LumiStyle.preset_ids().find(id))  # the arrows go on from the look on show
@@ -613,7 +651,9 @@ func _refresh_caption() -> void:
 ## Hovering (mouse) or stepping onto (controller) a choice tries it on; leaving ends it.
 func _on_try(b: Button, enter: Callable) -> void:
 	b.mouse_entered.connect(enter)
-	b.focus_entered.connect(enter)
+	b.focus_entered.connect(func() -> void:
+		if not _quiet:
+			enter.call())
 	b.mouse_exited.connect(_end_trial)
 	b.focus_exited.connect(_end_trial)
 
@@ -884,6 +924,8 @@ func _locked_feedback(how: String, p: float) -> void:
 
 ## Why something can't be worn yet, in amber under the picture.
 func _hint(text: String) -> void:
+	_hinting = true
+	_info.visible = true
 	_info.text = text
 	_info.add_theme_color_override("font_color", UITheme.GOLD)
 
@@ -924,8 +966,8 @@ func _reset() -> void:
 
 
 func _update_status() -> void:
-	var changed: bool = not LumiStyle.same(edit, _orig) or _looks_only != Designs.looks_only()
-	_status.text = tr("Unsaved changes") if changed else ""
+	var changed := _changed()
+	_fit_status()
 	if not standalone:  # amber only when there is something new to put on him
 		_done_btn.disabled = not changed
 		_cancel_btn.disabled = not changed

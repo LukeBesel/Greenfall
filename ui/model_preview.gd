@@ -13,6 +13,16 @@ var _key: DirectionalLight3D
 var spin: float = 0.5
 
 
+## The quiet line under a picture you can turn, in the words of the device in use.
+static func turn_hint() -> Label:
+	var l := Inst.text("", 13, UITheme.MUTED)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Settings.bind_text(l, func() -> String:
+		return TranslationServer.translate("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else TranslationServer.translate("Drag to turn  ·  Wheel to zoom"))
+	return l
+
+
 func _init(px: Vector2i = Vector2i(320, 190)) -> void:
 	custom_minimum_size = Vector2(px)
 	stretch = true

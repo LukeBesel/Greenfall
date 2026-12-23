@@ -320,6 +320,7 @@ class GlimLooksEditor extends HBoxContainer:
 		well.add_child(_unknown)
 		_preview = GlimBot.new()
 		_studio.present(_preview)
+		left.add_child(ModelPreview.turn_hint())
 		var info := HBoxContainer.new()
 		left.add_child(info)
 		_counter = BenchKit.caps("")

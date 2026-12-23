@@ -6,6 +6,7 @@ var _goal_card: PanelContainer
 var _hint: Label
 var _amount: Label
 var _bar: ProgressBar
+var _turn: Label
 
 
 func _ready() -> void:
@@ -31,6 +32,8 @@ func _ready() -> void:
 	_d_name.add_theme_color_override("font_color",Color.WHITE)
 	nav.add_child(_d_name)
 	nav.add_child(HoloFrame.step_button(1,tr("Next design"),page))
+	_turn = ModelPreview.turn_hint()
+	_detail.add_child(_turn)
 	_counter.add_theme_font_size_override("font_size", 15)
 	_counter.add_theme_color_override("font_color", Inst.CREAM)
 
@@ -112,6 +115,9 @@ func _show_detail(it: Dictionary) -> void:
 	if _goal_card == null:
 		_build_goal_card()
 	_goal_card.visible = it.has("progress_label")
+	if _turn:  # the last line, under the picture; a silhouette has nothing to look at closer
+		_turn.visible = not _goal_card.visible
+		_detail.move_child(_turn, -1)
 	if _goal_card.visible:
 		_d_req.visible = false
 		_hint.text = it["requires"]

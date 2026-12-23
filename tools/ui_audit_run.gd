@@ -690,7 +690,8 @@ func _locker_pass(cl: CanvasLayer) -> void:
 		(lp._editor as LumiBuilder)._set_value("paint", Color("#48dcff"))
 		(lp._editor as LumiBuilder)._set_value("head", "none")
 		await _wait_s(1.3)
-	var only := DevHooks.get_s("ui-audit-locker-all").split(",") if DevHooks.get_s("ui-audit-locker-all") != "1" else PackedStringArray()
+	var pages := DevHooks.get_s("ui-audit-locker-all", "1")
+	var only: PackedStringArray = [] if pages == "1" else pages.split(",")
 	for slot: String in (lp._editor as LumiBuilder)._order:
 		if not only.is_empty() and slot not in only:
 			continue

@@ -44,6 +44,9 @@ func _ready() -> void:
 	header.add_child(HoloFrame.step_button(1,tr("Next pet"),page))
 	left.add_child(stage)
 	stage.add_child(view)
+	view.mouse_filter = Control.MOUSE_FILTER_STOP
+	view.mouse_default_cursor_shape = Control.CURSOR_DRAG
+	view.gui_input.connect(_on_view)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.custom_minimum_size.x = 324
@@ -101,6 +104,12 @@ func _ready() -> void:
 	hat_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hat_bar.add_child(hat_label)
 	hat_bar.add_child(HoloFrame.step_button(1,tr("Next hat"),page_hat))
+	var back := hat_bar.get_child(0) as Button
+	var on := hat_bar.get_child(2) as Button
+	back.focus_neighbor_right = back.get_path_to(on)
+	on.focus_neighbor_left = on.get_path_to(back)
+	back.focus_neighbor_top = back.get_path_to(action)
+	action.focus_neighbor_bottom = action.get_path_to(back)
 	var orbit := world.get("orbit") as SliceOrbit if world else null
 	if orbit:
 		encounters = orbit.get_node_or_null("PetFriends") as Encounters
@@ -178,6 +187,24 @@ func _refresh_colors() -> void:
 			b.add_theme_stylebox_override("hover",Inst.box(tint.lightened(0.12),HoloFrame.EDGE,2,4))
 		b.pressed.connect(func() -> void: hats.item_selected.emit(i))
 		shades.add_child(b)
+
+
+## Drag (or the right stick) turns the pet, as every other picture in the Locker.
+func _on_view(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_spin(event.relative.x*0.014)
+
+
+func _process(delta: float) -> void:
+	var stick := Input.get_joy_axis(0,JOY_AXIS_RIGHT_X)
+	if absf(stick) > 0.2:
+		_spin(stick*delta*2.4)
+
+
+func _spin(by: float) -> void:
+	if turn and turn.is_valid():
+		turn.kill()
+	sample.rotation.y += by
 
 
 var turn: Tween
