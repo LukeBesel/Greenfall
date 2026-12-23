@@ -484,7 +484,7 @@ func crew_line(i: int) -> String:
 	if i > 0 and sm != null and i != site and i != sm.nearest and i < sm.built.size() and sm.built[i] != 0 \
 			and HubPlan.woken(i) and str(s.get("delivery", "")) == "":
 		var counts := sm.region_counts(i)
-		var per_min := BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 1, n)
+		var per_min := BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 1, n) * BaseKeepers.late_pace(sm.planet_id)
 		if counts.x < counts.y and per_min > 0.0:
 			if n == 0:
 				return tr("Cleans by itself · %.1f hexes/min") % per_min
