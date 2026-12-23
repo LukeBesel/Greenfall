@@ -67,7 +67,7 @@ JSON_RULES: dict[str, dict] = {
     # sites is the prefab registry for SiteBuilders. Only hubs have the
     # names, descriptions, landmarks and recovery lines shown in the game.
     "fabricator.json": {"pools": {"name", "desc"}},
-    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages",
+    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "thick_text", "done", "page_title", "pages",
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
     "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
