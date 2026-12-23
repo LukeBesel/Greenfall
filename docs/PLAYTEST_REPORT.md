@@ -12,6 +12,31 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### For the lead: how our fixes fit your next batch (23 December, 16:35, in progress)
+
+`team/batch-twenty-six` (at 12588ab9) already holds 318 commits on top of `team/lead` 4d873be9. I merged each of our sets of bug fixes onto it alone, on paper only (`git merge-tree`, nothing was run). Job 24's branch (`wip-hitches`) is in your batch already; ours adds the tests to the same code.
+
+| Fits without a clash | Clashes, in these files |
+|---|---|
+| hitches (job 24), map, movement and camera, controller, sound, story, windows and screens, house yards | **bench lists:** `ui/bench_lists.gd` |
+| | **extras:** `data/codex.json`, `tests/test_one_planet.gd`, `ui/extras_panel.gd` |
+| | **goals:** `ui/codex_screen.gd` |
+| | **graphics chip:** `planet/sphere/sphere_ground.gdshader` |
+| | **hints:** `player/patch.gd`, `scenes/slice_orbit.gd`, `story/interactables.gd`, `systems/usb_clues.gd` |
+| | **on-screen display:** `ui/event_hud.gd` |
+| | **Juno:** `ui/glim_panel.gd`, `ui/lens_overlay.gd` |
+| | **landing:** `systems/bloom.gd` |
+| | **language change:** `autoload/Economy.gd` |
+| | **memory:** `plants/garden.gd` |
+| | **gardens and trees:** `planet/sites/yard_keep_out.gd` |
+| | **robots:** `robots/sphere/sphere_crew.gd` |
+| | **settings:** `ui/globe_view.gd`, `ui/photo_mode.gd` |
+| | **mouse and photo mode:** six language files, `ui/codex_screen.gd`, `ui/extras_panel.gd`, `ui/photo_panel.gd` |
+
+Three helpers are reading every bug against your batch now: already mended there, still needed, or needed with a small change. That list comes here next. Our branches stay on 4d873be9, as the task list says.
+
+**None of these sets is pushed yet, and none has been tested.** They are tested together first, and each bug gets a small branch of its own only when its test has failed on the old code and passed on the new.
+
 ### Read this before any number from this laptop (23 December, 16:00)
 
 **The charger's contact is loose, and that spoils measurements.** Windows' own log shows the power changing 16 to 60 times a minute, all day. While the screen is off, Windows also goes into standby and back each time: 585 times between 15:00 and 15:50.
@@ -97,24 +122,26 @@ No gain to be seen from sun shadow, FXAA, fog, decals, lamps, particles and near
 
 ### Where to pick up
 
-Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first. State on 23 December, 16:05, with the job numbers of 4d873be9:
+Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first. State on 23 December, 16:35, with the job numbers of 4d873be9:
 
 | Job | State |
 |---|---|
-| 0 newest version | 418a4040f measured by hand (below). 4d873be9 is being built; its times and the first ten minutes by hand need an unlocked screen |
+| 0 newest version | 418a4040f measured by hand (below). 4d873be9 is built: import 7 min 33 s, export until 13 min 3 s, zip until 16 min 35 s, unpacked without a difference after 18 min 8 s, no script error. **Its start check failed:** the game gets 60 seconds and was still loading, on a fully loaded laptop with 68 standbys in those five minutes. The check runs again with 240 seconds. The first ten minutes by hand need an unlocked screen |
 | 1 timed first game | Not begun, needs an unlocked screen. The helpers keep story details in separate files, so that it is still played like a new person |
-| 2 saves | Pushed. One more test turn has run and one is in line. Two real windows need an unlocked screen |
-| 3 loading | In progress on the laptop, 10 of 336 tests failed at the last run, 3 of them unexplained. The branch gets pushed today, marked "in progress" |
+| 2 saves | Pushed, now with 4d873be9 merged in (ded14347). 118 of 118 tests in six files passed before that merge. `test_old_saves` fails on 845c0f41 of team/lead too, with the same engine message, and has no result on our branch yet. The merged state is not tested yet. Two real windows need an unlocked screen |
+| 3 loading | Pushed, marked "in progress" (db95a623). 10 of 336 tests failed at the last run, 3 of them unexplained. The next turn checks that the game before and after the change really reaches the title and play; times are taken when the charger holds |
 | 4 frame rate | List of costs pushed. Fixes for the graphics chip are written, their measurement is next in line |
-| 5 sled and boost | Pushed, 15 faults fixed. The tests after merging 4d873be9 are in line |
+| 5 sled and boost | Pushed (bfad5aa5) with 4d873be9 merged in and the points of the code review mended. The six newest repairs have not run yet, their tests are in line |
 | 6 Sled Post | Pushed, tests in line |
-| 8 windows, screens; 15 forced closes; 18 languages; 24 hitches branch | Being worked on by helpers |
+| 8 windows, screens; 24 hitches branch | Written and looked over by a second helper, not pushed, tests in line |
+| 18 languages | Menus branch pushed (cb599eb9), marked "in progress", its last tests in line. The language change in play is a set of its own, not pushed, tests in line |
+| 15 forced closes | A script that ends the game at eleven moments and cuts a save off 20 times is ready and in line |
 | 16 robots, 17 first starts | Half done, see below. To be repeated once the charger holds |
 | 23 whole test suite | In line behind everything else, runs overnight in pieces |
 | 7, 9 to 13, 19 to 22 | By hand, need an unlocked screen |
 | 14 one hour, 25 smooth for hours | Need a charger that holds |
 
-Besides these jobs, smaller bugs in other parts of the game were found by reading and fixed, each with a test: about 100 small commits in 18 sets. They are being reviewed by a second helper and get tested together on 4d873be9. Only what passes gets pushed, one small branch per bug.
+Besides these jobs, smaller bugs in other parts of the game were found by reading and fixed, each with a test: about 120 small commits in 24 sets. They are being reviewed by a second helper and get tested together on 4d873be9. Only what passes gets pushed, one small branch per bug.
 
 **For the lead: the laptop cannot open pull requests**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text into `docs/playtest`. Please open them from the branches.
 
@@ -124,7 +151,7 @@ This laptop cannot open pull requests, so please open them from here. The base i
 
 | Job | Branch | Commit | Text | Still open |
 |---|---|---|---|---|
-| 2, saves with two windows | `team/playtest-saves` | 1a8f5f46 | [pr_saves.md](playtest/pr_saves.md) | Both points of the code review are fixed. 48 more test files are running now, then two real windows. **Please wait for those two results** |
+| 2, saves with two windows | `team/playtest-saves` | ded14347 | [pr_saves.md](playtest/pr_saves.md) | Both points of the code review are fixed. 48 more test files are running now, then two real windows. **Please wait for those two results** |
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
