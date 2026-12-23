@@ -20,7 +20,7 @@ func _ready() -> void:
 	# [v10ui] Critic 19: the bare text lay on the junk of the title view and could not be read.
 	# It sits on a soft dark plate now, and stays readable after the first bright seconds.
 	var plate := PanelContainer.new()
-	var sb: StyleBoxFlat = UITheme.box(Color(0.03, 0.04, 0.05, 0.66), Color(1.0, 0.96, 0.88, 0.1), 1, 10, 0)
+	var sb: StyleBoxFlat = Inst.chip(0, 0.72)
 	sb.content_margin_left = 12
 	sb.content_margin_right = 14
 	sb.content_margin_top = 5
@@ -31,7 +31,7 @@ func _ready() -> void:
 	plate.anchor_top = 1.0
 	plate.anchor_bottom = 1.0
 	plate.offset_right = -36
-	plate.offset_bottom = -36
+	plate.offset_bottom = -32
 	plate.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	plate.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -43,7 +43,7 @@ func _ready() -> void:
 	plate.add_child(hb)
 	_note = NoteIcon.new()
 	hb.add_child(_note)
-	_label = UITheme.label("", 15, Color(1.0, 0.96, 0.88))
+	_label = UITheme.label("", 15, UITheme.CREAM)
 	_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5))
 	_label.add_theme_constant_override("shadow_offset_y", 1)
 	# [qafix] QA #21: a clipped Label in a box has no minimum width, so it collapsed to 1 px. It
@@ -51,6 +51,11 @@ func _ready() -> void:
 	_label.clip_text = false
 	hb.add_child(_label)
 	modulate.a = 0.0
+
+
+## How far the plate stays from the bottom of the screen: level with the version line (main_menu.gd).
+func set_edge(px: float) -> void:
+	(get_child(0) as Control).offset_bottom = -px
 
 
 func _process(delta: float) -> void:
@@ -80,7 +85,7 @@ class NoteIcon extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		var c := Color(1.0, 0.86, 0.55)
+		var c := UITheme.ICE
 		draw_circle(Vector2(5.5, 17.0), 4.0, c)
 		draw_line(Vector2(9.2, 17.0), Vector2(9.2, 3.0), c, 1.8, true)
 		draw_line(Vector2(9.2, 3.0), Vector2(14.5, 6.5), c, 2.2, true)

@@ -118,6 +118,13 @@ static func get_theme() -> Theme:
 	t.set_stylebox("grabber_area_highlight", "HSlider", box(GOLD.lightened(0.2), Color(0, 0, 0, 0), 0, 1, 2))
 	t.set_color("font_color", "CheckButton", CREAM)
 	t.set_font_size("font_size", "CheckButton", 16)
+	# A text field: a dark well with a cyan edge while it is typed in.
+	t.set_stylebox("normal", "LineEdit", box(Color(0.012, 0.04, 0.06, 0.95), Color(ICE, 0.35), 1, 3, 10))
+	t.set_stylebox("read_only", "LineEdit", box(BTN_DISABLED, Color(ICE, 0.08), 1, 3, 10))
+	t.set_color("font_color", "LineEdit", CREAM)
+	t.set_color("font_placeholder_color", "LineEdit", Color(MUTED, 0.75))
+	t.set_color("caret_color", "LineEdit", ICE)
+	t.set_color("selection_color", "LineEdit", Color(ICE, 0.3))
 	t.set_stylebox("panel", "ScrollContainer", StyleBoxEmpty.new())
 	_theme = t
 	return t
