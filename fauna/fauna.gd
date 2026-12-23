@@ -133,7 +133,6 @@ var space := FaunaSpace.new()  # [fauna2] prop occupancy grid (rebuilt now and t
 var _space_t: float = 0.0
 var _cyl := CylinderShape3D.new()
 var ambience: FaunaAmbience
-var _frame_dt: float = 0.016
 var _town: TownLife
 var _just_repaired := Vector2i.MAX
 
@@ -1347,7 +1346,6 @@ func _process(delta: float) -> void:
 	if world == null or world.get("patch") == null:
 		return
 	_frame += 1
-	_frame_dt = delta
 	age += delta
 	var patch: Node3D = world.patch
 	var pv: Vector3 = patch.get("velocity") if patch.get("velocity") != null else Vector3.ZERO
