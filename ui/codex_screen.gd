@@ -1090,7 +1090,7 @@ func _build_stats() -> Control:
 	])
 	var entries := _entry_counts()
 	_stat_card(grid, tr("Exploring"), "", [
-		[UITheme.CREAM, tr("Distance rolled"), _dist(float(st.get("distance_m", 0.0)))],
+		[UITheme.CREAM, tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
 		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
 		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],
@@ -1142,9 +1142,11 @@ static func _int(v: Variant) -> String:
 
 static func _group(n: int) -> String:
 	var s: String = str(absi(n))
+	# A comma is a decimal point in most of the other languages.
+	var sep: String = "," if TranslationServer.get_locale().begins_with("en") else "\u00a0"
 	var out: String = ""
 	while s.length() > 3:
-		out = "," + s.substr(s.length() - 3) + out
+		out = sep + s.substr(s.length() - 3) + out
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + out
 

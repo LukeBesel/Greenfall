@@ -313,6 +313,8 @@ static func _fill_chain(hp: HubPurpose, i: int) -> void:
 				need = maxi(need, int(s.get("hexes", 8)))
 			"outposts":
 				HubPlan.state(i)["outposts"] = int(s.get("count", 1))
+			"job":
+				HubPlan.finish_job(i, s)
 			"build":
 				if yard:
 					yard.build(i, str(s.get("id", "bench")), true)

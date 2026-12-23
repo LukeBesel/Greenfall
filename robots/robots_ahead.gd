@@ -163,7 +163,8 @@ static func copy_of(gi: GeometryInstance3D) -> GeometryInstance3D:
 		var from := gi as MeshInstance3D
 		var mi := MeshInstance3D.new()
 		mi.mesh = from.mesh
-		for i: int in from.get_surface_override_material_count():
+		# A mesh emptied to be built again keeps its old count for a moment.
+		for i: int in mini(from.get_surface_override_material_count(), mi.get_surface_override_material_count()):
 			mi.set_surface_override_material(i, from.get_surface_override_material(i))
 		out = mi
 	elif gi is MultiMeshInstance3D:

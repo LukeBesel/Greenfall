@@ -348,6 +348,59 @@ func test_pieces_taken_while_a_heap_is_set_down() -> void:
 					assert_almost_eq(f.piece_rest[p.pids[i]], was[i], 0.006)
 
 
+## The shapes of heaps out of sight are let go (they were kept for every heap Lumi had ever been
+## near). One he comes back to lies as it did, and still comes down when a piece is taken.
+func test_a_heap_out_of_sight_lets_its_shapes_go_and_lies_the_same_after() -> void:
+	var cells: PackedInt32Array = _cells().slice(0, 12)
+	var stays: SphereJunkView = _plain_view()
+	var left: SphereJunkView = _plain_view()
+	for v: SphereJunkView in [stays, left]:
+		for c: int in cells:
+			v.sfield.materialize(c)
+		v.rebuild(cells)
+		v.flush()
+	left.rebuild(PackedInt32Array())
+	left.flush()
+	var kept: int = 0
+	for c: int in cells:
+		for p: TrashPiles.Pile in left.sfield.piles_of(c):
+			kept += p.shapes.size()
+	assert_eq(kept, 0, "shapes kept out of sight")
+	left.rebuild(cells)
+	left._pump(1 << 30)
+	var frames: int = 0
+	while not (left._settle_todo.is_empty() and left._settle_jobs.is_empty() and left._read_todo.is_empty()) and frames < 5000:
+		left.settle_shown()  # as _process does
+		left._read_shapes()
+		frames += 1
+	assert_between(frames, cells.size(), 4999, "read again over many frames")
+	for c: int in cells:
+		for p: TrashPiles.Pile in left.sfield.piles_of(c):
+			assert_eq(p.shapes.size(), p.pids.size(), "before anything is taken")
+	var seen: int = 0
+	var off: int = 0
+	for turn: int in 2:
+		for c: int in cells:
+			for k: int in stays.sfield.piles_of(c).size():
+				var p: TrashPiles.Pile = stays.sfield.piles_of(c)[k]
+				for pid: int in p.pids:
+					if stays.sfield.piece_alive[pid] == 0:
+						continue
+					seen += 1
+					var apart: float = stays.sfield.piece_xf[pid].origin.distance_to(left.sfield.piece_xf[pid].origin)
+					if apart > (0.002 if turn == 0 else 0.02):  # read again from where it lies: up to a map cell's edge other
+						off += 1
+			if turn == 0:
+				for v: SphereJunkView in [stays, left]:
+					for p: TrashPiles.Pile in v.sfield.piles_of(c):
+						for i: int in range(0, p.pids.size(), 3):
+							v.sfield.remove_piece(p.pids[i])
+					for pid: int in v.sfield.resettle(c):
+						v._set_xf(pid)
+	assert_gt(seen, 200)
+	assert_eq(off, 0, "pieces that lie elsewhere")
+
+
 ## into_cell() leaves the grid out for a spot well inside: the answer must be the grid's.
 func test_a_spot_well_inside_a_cell_is_its_own() -> void:
 	var f := SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)

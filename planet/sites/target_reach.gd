@@ -66,8 +66,28 @@ func why(d: Vector3) -> String:
 	if g != "":
 		return g
 	if space and _solid(d):
-		return "solid"
+		var h: float = _deck_h(d)
+		if h <= 0.0 or _solid(d, null, h):
+			return "solid"
 	return ""
+
+
+## How high a deck Lumi walks on lies over the ground here (Tidewell's bases stand on stilts), 0
+## where there is none. A deck is level this far to three sides or
+## more (Lumi may stand by its edge); the top of a bench or a crate is not.
+const DECK_M: float = 1.5
+
+
+func _deck_h(d: Vector3) -> float:
+	var h: float = _surface_h(d, null)
+	if h <= 0.0:
+		return 0.0
+	var f: Basis = SphereGrid.frame(d)
+	var level: int = 0
+	for o: Vector3 in [f.x, f.z, -f.x, -f.z]:
+		if absf(_surface_h((d * terrain.R + o * DECK_M).normalized(), null) - h) < 0.15:
+			level += 1
+	return h if level >= 3 else 0.0
 
 
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.

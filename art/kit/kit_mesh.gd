@@ -239,6 +239,7 @@ class Builder:
 			im.generate_lods(25.0, 60.0, [])
 			return im.get_mesh()
 		var m: ArrayMesh = into if into else ArrayMesh.new()
+		var made: Array = []
 		for k: String in order:
 			var s: Array = surf[k]
 			if (s[4] as PackedInt32Array).is_empty():
@@ -247,6 +248,9 @@ class Builder:
 			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
 				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 			m.surface_set_name(m.get_surface_count() - 1, k)
+			made.append(arrays)
+		if into == null:
+			AutoLod.later(m, made)
 		return m
 
 
@@ -732,6 +736,9 @@ static func ground_patch(size: Vector2, state: String = "repaired", seed_: int =
 	var gi := MultiMeshInstance3D.new()
 	gi.name = "Grit"
 	gi.multimesh = data.grit
+	# Pebbles under 10 cm: gone where they are a pixel or two (the range counts from the middle).
+	gi.visibility_range_end = size.length() * 0.5 + (35.0 if Settings.quality == Settings.Quality.LOW else 70.0)
+	gi.visibility_range_end_margin = 4.0
 	gi.material_override = KitMat.concrete(state, Color(0.4, 0.37, 0.345))  # [a2] dark damp slabs beside the streets (was 0.62: pale lots in a dark town)
 	gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(gi)

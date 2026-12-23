@@ -32,6 +32,7 @@ const KINDS: Dictionary = {
 	"pylon_down": [3.6, 15.0, 1.6, 760.0, 0.0, 0.2],
 	"marker": [0.3, 0.3, 0.0, 150.0, 16.0, 0.05],
 	"sign": [1.3, 0.3, 2.3, 220.0, 10.0, 0.05],
+	"lamp": [0.4, 0.4, 0.0, 420.0, 0.0, 0.0],
 	"culvert": [9.6, 2.4, 0.0, 240.0, 0.0, 0.0],
 	"cairn": [1.6, 1.6, 1.1, 260.0, 0.0, 0.0],
 	"stake": [0.3, 0.3, 0.0, 120.0, 14.0, 0.0],
@@ -130,6 +131,7 @@ static func _build(kind: String, b: KitMesh.Builder, r: bool) -> void:
 		"pylon_down": _pylon_down(b, r)
 		"marker": _marker(b, r)
 		"sign": _sign(b, r)
+		"lamp": _lamp(b, r)
 		"culvert": _culvert(b, r)
 		"cairn": _cairn(b, r)
 		"stake": _stake(b, r)
@@ -842,6 +844,26 @@ static func _sign(b: KitMesh.Builder, r: bool) -> void:
 	b.box("hazard", Vector3(1.3, 0.22, 0.04), X(Vector3(0, 1.18, 0.04)), 0.01)
 	if r:
 		_drift(b, Vector3(0, 0, -0.2), Vector3(1.8, 0.3, 1.2), 0, 9)
+
+
+## A lamp of Sam's line (OchreLampLine): a rig-yellow post, an arm over the road's edge (+Z) and a
+## caged lamp. The light itself is OchreLampLine's glow at LAMP_AT.
+const LAMP_AT := Vector3(0, 3.05, 0.82)
+
+
+static func _lamp(b: KitMesh.Builder, _r: bool) -> void:
+	b.box("dark_steel", Vector3(0.42, 0.24, 0.42), X(Vector3(0, 0.06, 0)), 0.03)
+	b.rod(RIG, Vector3(0, -0.3, 0), Vector3(0, 3.1, 0), 0.06, 8)
+	b.rod(RIG, Vector3(0, 3.1, 0), Vector3(0, 3.45, 0.42), 0.05, 8)
+	b.rod(RIG, Vector3(0, 3.45, 0.42), Vector3(0, 3.4, 0.82), 0.045, 8)
+	b.cyl("dark_steel", 0.27, 0.07, X(Vector3(0, 3.36, 0.82)), 0.01, 12)
+	b.cyl("dark_steel", 0.13, 0.12, X(Vector3(0, 3.3, 0.82)), 0.01, 10)
+	b.box("paint:#d8d2c4", Vector3(0.26, 0.34, 0.03), X(Vector3(0, 1.75, 0.07)), 0.005)  # the number plate
+	for k: int in 4:
+		var a: float = TAU * k / 4.0 + 0.4
+		var at := Vector3(cos(a) * 0.17, 0, sin(a) * 0.17 + 0.82)
+		b.rod("dark_steel", at + Vector3(0, 3.3, 0), at + Vector3(0, 2.82, 0), 0.012, 4)
+	b.cyl("dark_steel", 0.18, 0.025, X(Vector3(0, 2.81, 0.82)), 0.005, 10)
 
 
 ## A culvert under the road (the road runs along Z): a pipe end and a stone headwall at each

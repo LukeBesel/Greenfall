@@ -1,9 +1,10 @@
 extends RefCounted
-## Dev: the real trip for the first tool. From a save in free play after Verdance's ending, with its count
-## at the 68% limit: build the Mk V drive and fly to Ochre by clicking through the rocket's list and the
-## map, clean Ochre with the pacing bot (tools/autoplay.gd) until it finds the Deep Drill at 25%, fly back
-## the same way, and see Verdance's limit rise to 80%. Nothing is handed over.
-##   --orbit --no-intro --save-dir=NAME --walk-planets --walk-planets-tool [--tool-trip-speed=8]
+## Dev: the real trips for the four tools. From a save in free play after Verdance's ending: build the drive
+## the next planet needs, fly there by clicking through the rocket's list and the map, clean it with the
+## pacing bot (tools/autoplay.gd) until its tool is found at 25%, fly back the same way, and see Verdance's
+## limit rise. Then the next planet, until --tool-trip-last=K (1 Ochre, the default, to 4 Anvil). Nothing is
+## handed over. A save from another planet goes on from there (add --autoplay --no-travel --past-exit for its bot).
+##   --orbit --no-intro --save-dir=NAME --walk-planets --walk-planets-tool [--tool-trip-last=4] [--tool-trip-speed=8]
 ## The flights are clicks on the real buttons; standing beside the rocket is set by the walk.
 
 const TAG := "[tool-trip]"
@@ -12,70 +13,148 @@ const STALL_MIN := 45.0
 
 
 static func run(so: SliceOrbit) -> void:
-	var tree := so.get_tree()
 	EventBus.toast.connect(func(t: String, k: String) -> void:
 		if k == "story":
 			print("%s %.1f min  said: %s" % [TAG, _min(), t]))
-	if Homeward.current_planet() == 1 and Homeward.has_tech("deep_drill"):  # a save from Ochre, drill on board: just the way home
-		await _home(so, Homeward.planet_clean(0), -1)
-		return
-	Walk._check(VerdanceEnding.over(), "the save is in free play after the ending")
+	var last := int(DevHooks.get_f("tool-trip-last", 1.0))
+	if Homeward.current_planet() == 0:
+		Walk._check(VerdanceEnding.over(), "the save is in free play after the ending")
 	_state(so, "start")
-	var cap := Homeward.cap_for(0)
-	var physical := so.sites.sm.planet_fraction()
-	var crew: int = (so.w.get("fleet") as Fleet).robot_total()
-	Walk._check(Homeward.blocking_tech(0) == "deep_drill" and is_equal_approx(cap, 0.68), "Verdance waits for the Deep Drill at 68%")
-	if Homeward.drive() < 5 and not await _buy(so):
+	while so != null and (Homeward.current_planet() > 0 or _next() in range(1, last + 1)):
+		so = await _trip(so)
+	if so != null:
+		Walk._check(_next() == -1 or _next() > last, "every tool up to %s is on board: %s" % [Homeward.planet_name(last), str(Homeward.techs())])
+
+
+## The first planet, in flying order, whose tool is still missing (-1: none).
+static func _next() -> int:
+	for k: int in range(1, Homeward.planets().size()):
+		if not Homeward.has_tech(_tool(k)):
+			return k
+	return -1
+
+
+static func _tool(k: int) -> String:
+	for t: Dictionary in Homeward.tech_defs():
+		if str(t["planet"]) == str(Homeward.planet_def(k)["id"]):
+			return str(t["id"])
+	return ""
+
+
+## There and back for one tool. Returns the world of Verdance afterwards, or null when something stopped it.
+static func _trip(so: SliceOrbit) -> SliceOrbit:
+	var tree := so.get_tree()
+	var physical := Homeward.stored_pct(0)
+	var crew := -1
+	var k := Homeward.current_planet()
+	if k == 0:
+		k = _next()
+		physical = so.sites.sm.planet_fraction()
+		crew = (so.w.get("fleet") as Fleet).robot_total()
+		if Homeward.drive() < int(Homeward.planet_def(k).get("nav", 0)) and not await _buy(so):
+			return null
+		_bot(true)  # the pacing bot takes over on the ground there
+		if not await Walk._choose_flight(so, k):
+			return null
+		so = await Walk._next_world(tree, Homeward.planet_name(k))
+		if so == null:
+			return null
+		Walk._check(Homeward.current_planet() == k and not Homeward.has_tech(_tool(k)), "on %s, without its tool" % Homeward.planet_name(k))
+		await Walk._close_docs(so)
+	if not Homeward.has_tech(_tool(k)):
+		var landed := _min()
+		_state(so, "landed")
+		if not await _clean_until(so, _tool(k)):
+			return null
+		print("%s %s after %.1f min on %s" % [TAG, Homeward.tech_name(_tool(k)), _min() - landed, Homeward.planet_name(k)])
+		# A player again: the bot lets go before the flight home.
+		Engine.time_scale = 1.0
+		(so.w.get("patch") as Patch).input = SphereInput.new()
+		so.w.set("bot", null)
+	_bot(false)
+	return await _home(so, k, physical, crew)
+
+
+## The bot only knows the ground round the start pad and stood there for hours once it was clean. It flies
+## to the base in the flight list with the most ground left and works there.
+static func _fly_on(so: SliceOrbit, bot: RefCounted) -> void:
+	var sm: SiteManager = so.sites.sm
+	var here: int = so.sites.rocket_site()  # Lumi may have strayed outside every base
+	if here > 0 and not HubPlan.woken(here):  # the rocket is at a base that is not woken: build it up first
+		if int(bot.get("_hop_state")) == 0:
+			print("%s %.1f min  builds up and wakes the base its rocket is at (site %d)" % [TAG, _min(), here])
+			bot.set("_hop_to", here)
+			bot.set("_hop_t", bot.call("_now"))
+			bot.set("_hop_state", 2)
 		return
-	DevHooks.args["autoplay"] = "1"  # the pacing bot takes over on Ochre's ground
-	DevHooks.args["no-travel"] = "1"
-	DevHooks.args["past-exit"] = "1"
-	if Homeward.current_planet() == 0 and not await Walk._choose_flight(so, 1):
+	var to := -1
+	var most := 3
+	for e: Dictionary in so.sites.destinations():
+		var i := int(e["site"])
+		if i == here or e.has("locked"):
+			continue
+		var count: Vector2i = sm.region_counts(i)
+		if i > 0 and not HubPlan.woken(i):  # waking it opens the next one, however clean its ground is
+			to = i
+			most = count.y - count.x
+			break
+		if count.y - count.x > most:
+			most = count.y - count.x
+			to = i
+	if to < 0:
 		return
-	var ochre: SliceOrbit = await Walk._next_world(tree, "Ochre")
-	if ochre == null:
+	print("%s %.1f min  nothing left in reach: flies on to site %d (%d hexes left)" % [TAG, _min(), to, most])
+	if not HubPlan.woken(to):  # the bot's own way to a new base: build it up, wake it, fly back
+		bot.set("_hop_state", 1)
+		bot.set("_hop_t", bot.call("_now"))
+		bot.set("_hop_to", to)
+	if not await so.sites.hop_to(to):
+		bot.set("_hop_state", 0)
 		return
-	Walk._check(Homeward.current_planet() == 1 and not Homeward.has_tech("deep_drill"), "on Ochre, without the drill")
-	await Walk._close_docs(ochre)
-	var landed := _min()
-	_state(ochre, "landed")
-	if not await _clean_until_drill(ochre):
+	if not HubPlan.woken(to):
 		return
-	print("%s the Deep Drill after %.1f min on Ochre" % [TAG, _min() - landed])
-	# A player again: the bot lets go before the flight home.
-	DevHooks.args.erase("autoplay")
-	Engine.time_scale = 1.0
-	(ochre.w.get("patch") as Patch).input = SphereInput.new()
-	ochre.w.set("bot", null)
-	await _home(ochre, physical, crew)
+	bot.set("_play_area", so.globe.grid.cells_around(so.globe.grid.cell_at(sm.pad_xf(to).origin), SiteManager.REGION_RINGS))
+	(bot.get("_skip_hex") as Dictionary).clear()
+	bot.set("_focus_hex", -1)
+	bot.set("_target_piece", -1)
+
+
+static func _bot(on: bool) -> void:
+	for a: String in ["autoplay", "no-travel", "past-exit"]:
+		if on:
+			DevHooks.args[a] = "1"
+		else:
+			DevHooks.args.erase(a)
 
 
 ## `physical`: Verdance's clean share on leaving. `crew`: its robots then (-1: not known).
-static func _home(ochre: SliceOrbit, physical: float, crew: int) -> void:
-	var tree := ochre.get_tree()
-	await Walk._close_docs(ochre)
-	var p := ochre.w.get("patch") as Patch
-	print("%s to the rocket: site %d, Lumi near site %d, carrying %d, chest %.1f, prompt \"%s\", input %s" % [TAG, ochre.sites.rocket_site(), ochre.sites.purpose.site,
-		p.carried.size(), p.compartment.fill, ochre.interact_prompt(p), str((p.input as PlayerInput).enabled)])
+static func _home(there: SliceOrbit, k: int, physical: float, crew: int) -> SliceOrbit:
+	var tree := there.get_tree()
+	await Walk._close_docs(there)
+	var p := there.w.get("patch") as Patch
+	print("%s to the rocket: site %d, Lumi near site %d, carrying %d, chest %.1f, prompt \"%s\", input %s" % [TAG, there.sites.rocket_site(), there.sites.purpose.site,
+		p.carried.size(), p.compartment.fill, there.interact_prompt(p), str((p.input as PlayerInput).enabled)])
 	for i: int in 3:  # a load in hand takes the E first, as it does for a player
 		if p.carried.is_empty():
 			break
 		await Walk._tap(tree, "interact")
 		await tree.create_timer(1.0).timeout
-	if not await Walk._choose_flight(ochre, 0):
-		print("%s at the rocket the prompt says \"%s\", modal %s" % [TAG, ochre.interact_prompt(p), str(ochre.w.call("any_modal_open"))])
-		return
+	if not await Walk._choose_flight(there, 0):
+		print("%s at the rocket the prompt says \"%s\", modal %s" % [TAG, there.interact_prompt(p), str(there.w.call("any_modal_open"))])
+		return null
 	var home: SliceOrbit = await Walk._next_world(tree, "Verdance")
 	if home == null:
-		return
-	Walk._check(Homeward.has_tech("deep_drill") and is_equal_approx(Homeward.cap_for(0), 0.8), "the drill came home: Verdance counts up to 80%")
+		return null
+	Walk._check(Homeward.has_tech(_tool(k)), "%s came home: Verdance counts up to %.0f%%, next %s" % [Homeward.tech_name(_tool(k)), Homeward.cap_for(0) * 100.0, str(Homeward.blocking_tech(0))])
 	Walk._check(home.sites.sm.planet_fraction() >= physical - 0.0001, "no clean ground was lost (%.4f, %.4f on leaving)" % [home.sites.sm.planet_fraction(), physical])
 	if crew >= 0:
 		Walk._check((home.w.get("fleet") as Fleet).robot_total() == crew, "the crew of %d is still here" % crew)
 	await tree.create_timer(12.0).timeout
-	var want := minf(home.sites.sm.planet_fraction(), 0.8)
+	var want := minf(home.sites.sm.planet_fraction(), Homeward.cap_for(0))
 	Walk._check(Homeward.stored_pct(0) >= want - 0.002, "the trash cleared before counts at once: %.2f%%" % (Homeward.stored_pct(0) * 100.0))
 	_state(home, "back home")
+	await Walk._close_docs(home)
+	return home
 
 
 static func _min() -> float:
@@ -92,6 +171,8 @@ static func _state(so: SliceOrbit, what: String) -> void:
 
 static func _buy(so: SliceOrbit) -> bool:
 	var tree := so.get_tree()
+	var had := Homeward.drive()
+	var want := Homeward.next_drive()
 	await Walk._open_rocket(so)
 	var other := Walk._find_button(so.sites.picker, Walk.tr_("Other planets"))
 	Walk._check(other != null, "the rocket's list offers Other planets")
@@ -106,22 +187,30 @@ static func _buy(so: SliceOrbit) -> bool:
 		return false
 	await Walk._click(tree, build)
 	await Walk._wait(tree, 1.0)
-	Walk._check(Homeward.drive() >= 5, "the Mk V drive is built")
+	Walk._check(Homeward.drive() > had, "the %s drive is built" % str(want.get("name", "")))
 	_state(so, "drive built")
 	await Walk._tap(tree, "ui_cancel")
 	await Walk._frames(tree, 6)
 	await Walk._close_docs(so)
-	return Homeward.drive() >= 5
+	return Homeward.drive() > had
 
 
-static func _clean_until_drill(so: SliceOrbit) -> bool:
+static func _clean_until(so: SliceOrbit, tool: String) -> bool:
 	var tree := so.get_tree()
 	Engine.time_scale = DevHooks.get_f("tool-trip-speed", 8.0)
 	var best := -1.0
 	var best_at := _min()
 	var next_log := _min()
-	while not Homeward.has_tech("deep_drill"):
+	var idle := 0
+	while not Homeward.has_tech(tool):
 		await tree.create_timer(5.0).timeout
+		var bot: RefCounted = so.w.get("bot")
+		idle = idle + 1 if bot != null and bot.get("_task") == "idle" and int(bot.get("_hop_state")) == 0 else 0
+		if bot != null and so.sites.rocket_site() > 0 and not HubPlan.woken(so.sites.rocket_site()) and int(bot.get("_hop_state")) == 0 and not so.sites.hop.flying:
+			await _fly_on(so, bot)  # nothing further opens until this base is woken
+		if idle > 20 and not so.sites.hop.flying:  # over 100 s with nothing in reach: a player flies on
+			idle = 0
+			await _fly_on(so, bot)
 		var share := so.sites.sm.planet_fraction()
 		if share > best + 0.0005:
 			best = share
@@ -130,8 +219,8 @@ static func _clean_until_drill(so: SliceOrbit) -> bool:
 			next_log = _min() + 10.0
 			_state(so, "cleaning")
 		if _min() - best_at > STALL_MIN:
-			Walk._check(false, "Ochre got no cleaner for %.0f min at %.2f%%" % [STALL_MIN, share * 100.0])
+			Walk._check(false, "%s got no cleaner for %.0f min at %.2f%%" % [Homeward.planet_name(Homeward.current_planet()), STALL_MIN, share * 100.0])
 			_state(so, "stalled")
 			return false
-	_state(so, "Deep Drill found")
+	_state(so, "%s found" % Homeward.tech_name(tool))
 	return true

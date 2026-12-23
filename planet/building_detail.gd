@@ -289,7 +289,9 @@ class Geo:
 	## visibility ranges measure from there).
 	func mesh(origin: Vector3 = Vector3.ZERO) -> ArrayMesh:
 		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays(origin))
+		var arr: Array = arrays(origin)
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		AutoLod.later(m, [arr])
 		return m
 
 	func arrays(origin: Vector3 = Vector3.ZERO) -> Array:

@@ -14,6 +14,7 @@ extends RefCounted
 const TAG: String = "[yard-spots]"
 const CELL: float = 0.1
 const HALF: float = 16.0
+const YARD_EDGE: float = 10.5  # the frame drawn on the plan
 ## Signs, canopies and lamp heads above this are over Lumi's head: they take no ground.
 const HEAD_M: float = 1.9
 ## Paint, plates, kerbs and the feeder pad's bale guides below this are hovered over.
@@ -52,7 +53,12 @@ static func _run(so: SliceOrbit) -> void:
 	var marks: Dictionary = ground_of(w, p)
 	var pad: Transform3D = p.anchor_local("rocket_pad")
 	var bad: PackedStringArray = shared(marks)
-	var walked: Dictionary = walk(marks, pad * Vector3(4.5, 0, 3.0))
+	var start: Vector3 = pad * Vector3(4.5, 0, 3.0)
+	if maxf(absf(start.x), absf(start.z)) >= HALF:
+		# A landing deck off the plan (Tidewell's berth, 20 m north): he starts where its ramp meets the
+		# yard. The sand bund between them is over FLOOR_M; --site-reach walks him across it.
+		start = pad.origin * (YARD_EDGE / maxf(absf(pad.origin.x), absf(pad.origin.z)))
+	var walked: Dictionary = walk(marks, start)
 	bad.append_array(cut_off(marks, walked))
 	bad.append_array(spots_cut(w, p, marks, walked))
 	if loaded:

@@ -75,8 +75,10 @@ func _make_yards(k: int) -> void:
 	globe.cells = SphereCells.new(grid.cell_count())
 	var yards: Array[Dictionary] = []
 	var hubs := PackedInt32Array()
-	for direction: Vector3 in [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
-		var hub := grid.cell_at(direction)
+	var spots: Array[Vector3] = [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK,
+		Vector3(1, 1, 1), Vector3(-1, 1, -1), Vector3(1, -1, -1), Vector3(-1, -1, 1)]
+	for direction: Vector3 in spots.slice(0, HubPlan.main_total(id)):
+		var hub := grid.cell_at(direction.normalized())
 		hubs.append(hub)
 		yards.append({"cell": hub})
 	assert_eq(yards.size(), HubPlan.main_total(id), "one crew at every main yard on " + id)

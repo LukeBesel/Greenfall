@@ -207,3 +207,22 @@ func test_returning_growth_keeps_the_wend_ramps_clear_without_moving_other_plant
 	assert_false(v._on_span(span.to_global(Vector3(beyond, 0, 0)), CellVerdure.C_GRASS, 1.0, 0.5))
 	span.fixed = true
 	assert_eq(v._make_cache(3, true)["xf"], after["xf"], "repair never regrows a tree through the road")
+
+
+## The base's site is freed when Lumi flies on: its plant rule went with an error for every spot, and no
+## plants grew anywhere after the first flight.
+func test_a_base_that_was_left_no_longer_decides_where_plants_stand() -> void:
+	var v: CellVerdure = _verdure(_cells())
+	var island := NoPlants.new()
+	add_child(island)
+	v._own_ground = [island]
+	assert_false(v._spot_ok(3, Vector3(1, 0, 0), [], PackedInt32Array(), null), "the island's own ground")
+	assert_true(v._spot_ok(3, Vector3(60, 0, 0), [], PackedInt32Array(), null), "past its shore")
+	island.free()
+	assert_true(v._spot_ok(3, Vector3(1, 0, 0), [], PackedInt32Array(), null), "the island was left")
+
+
+class NoPlants:
+	extends Node3D
+	func grows_at(p: Vector3) -> bool:
+		return p.length() > 50.0
