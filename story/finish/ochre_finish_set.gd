@@ -26,6 +26,7 @@ const SKY := preload("res://planet/planets/ochre/ochre_sky.gdshader")
 const STREAM := preload("res://story/finish/ochre_finish_stream.gdshader")
 const WET := preload("res://story/finish/ochre_finish_wet.gdshader")
 const GLINT := preload("res://story/finish/ochre_finish_glint.gdshader")
+const BASIN: float = 0.6  # how deep the benches' pools are dug, metres
 const SPRAY := preload("res://story/finish/ochre_finish_spray.gdshader")
 ## The gap in the terrace walls the water leaves by (OchreSites.TERRACE_PATHS, fortieths of a turn).
 const GATE_LANE: int = 12
@@ -247,10 +248,10 @@ func _layout() -> void:
 	anchors["spring"] = Transform3D(_frame_b, site_at)
 	anchors["crest"] = Transform3D(_frame_b, Vector3(_crest.x, _pad_y, _crest.y))
 	anchors["pit"] = Transform3D(_frame_b, Vector3(OchrePit.CENTER.x, 0.0, OchrePit.CENTER.y))
-	var back := Vector2(cos(_th0 + PI), sin(_th0 + PI))  # across the pit from the spring, on the rim
+	# Across the pit from the spring, on the rim.
 	var lo_rho: float = OchrePit.RIM_RHO + _p("lookout_out", 5.0)
 	var lo_at: Vector2 = pit.world_at(_th0 + PI, lo_rho)
-	anchors["lookout"] = Transform3D(_frame_b, Vector3(lo_at.x, float(pit.sample(_th0 + PI, lo_rho)[0]), lo_at.y) + Vector3(back.x, 0.0, back.y) * 0.0)
+	anchors["lookout"] = Transform3D(_frame_b, Vector3(lo_at.x, float(pit.sample(_th0 + PI, lo_rho)[0]), lo_at.y))
 	anchors["pond"] = Transform3D(_frame_b, Vector3(OchrePit.CENTER.x, OchrePit.FLOOR_Y, OchrePit.CENTER.y))
 	for k: String in (cfg.get("anchors", {}) as Dictionary).keys():
 		if not k.begins_with("_"):
@@ -348,14 +349,14 @@ func _worked(y: float, th: float, rho: float, s: Array) -> float:
 		var m: float = (1.0 - smoothstep(1.3, 2.0, absf(y - top)))
 		y = lerpf(y, minf(y, top + 0.02), m * (1.0 - smoothstep(0.3, 0.5, a)))  # no berm: the pools stand level with the crest
 		m *= smoothstep(0.07, 0.16, a) * (1.0 - smoothstep(0.76, 0.86, a))
-		return lerpf(y, top - 0.36, m)
-	var arc: float = th * rho * OchrePit.squash(th)
-	var lift: float = y + _nz.get_noise_2d(arc * 0.35, 40.0) * 1.6
+		return lerpf(y, top - BASIN, m)
+	var w: Vector2 = pit.world_at(th, rho)  # by place, not by angle: there is no seam where the circle closes
+	var lift: float = y + _nz.get_noise_2d(w.x * 0.35, w.y * 0.35) * 1.6
 	var bed: float = 2.3
 	var f: float = fposmod(lift / bed, 1.0)
 	var ledge: float = (smoothstep(0.25, 0.85, f) - f) * bed
 	var e: float = float(s[3])
-	return y + ledge * 0.75 * smoothstep(0.0, 0.15, e) * smoothstep(1.0, 0.85, e) + _nz.get_noise_2d(arc * 2.2, y * 1.5) * 0.5
+	return y + ledge * 0.75 * smoothstep(0.0, 0.15, e) * smoothstep(1.0, 0.85, e) + _nz.get_noise_3d(w.x * 2.2, y * 1.5, w.y * 2.2) * 0.5
 
 
 ## Height at a point given in an anchor's own metres (x right of the stream, z up the slope).
@@ -543,7 +544,7 @@ func _sample_pools() -> Array:
 			var sq: float = OchrePit.squash(th)
 			var fit: float = 1.0
 			for e: float in [0.25, 0.7]:
-				fit = minf(fit, 1.0 - smoothstep(0.35, 0.8, absf(float(ground(th, r0 + width * e)[0]) - OchrePit.STEP_H * (k + 1) + 0.36)))
+				fit = minf(fit, 1.0 - smoothstep(0.35, 0.8, absf(float(ground(th, r0 + width * e)[0]) - OchrePit.STEP_H * (k + 1) + BASIN)))
 			for e: float in cross:
 				var w: Vector2 = pit.world_at(th, r0 + width * e)
 				st.set_color(Color(fit, 0, 0))
@@ -577,7 +578,7 @@ func _sample_rills() -> Array:
 			var th: float = _th0 + off
 			var foot: float = OchrePit.FIELD_OUT + OchrePit.STEP_P * k
 			var sq: float = OchrePit.squash(th)
-			if absf(float(ground(th, foot + OchrePit.WALL_W + 5.0)[0]) - OchrePit.STEP_H * (k + 1) + 0.36) > 0.5:
+			if absf(float(ground(th, foot + OchrePit.WALL_W + 5.0)[0]) - OchrePit.STEP_H * (k + 1) + BASIN) > 0.5:
 				continue
 			var hw: float = rng.randf_range(0.8, 1.4)
 			var from_m: float = absf(off) * (foot + 11.0) * sq + 2.5 * k + 14.0
@@ -700,7 +701,9 @@ func set_look(from: String, to: String, k: float) -> void:
 	_env.fog_light_color = _col(look["fog_color"], Color.WHITE)
 	_env.adjustment_saturation = float(look["saturation"])
 	_env.adjustment_contrast = float(look["contrast"])
-	_sun.look_at_from_position(Vector3.ZERO, -a, Vector3.UP)
+	# The light comes in a little higher than the disc stands, or the pit's own walls would shade all of it.
+	var lit: float = deg_to_rad(float(look["light_elev_deg"]))
+	_sun.look_at_from_position(Vector3.ZERO, -(_frame_b * Vector3(sin(azim) * cos(lit), sin(lit), cos(azim) * cos(lit))), Vector3.UP)
 	_sun.light_color = _col(look["sun_color"], Color.WHITE)
 	_sun.light_energy = float(look["sun_energy"])
 	_sun.visible = _sun.light_energy > 0.01
@@ -715,6 +718,8 @@ func set_look(from: String, to: String, k: float) -> void:
 		m.set_shader_parameter("sky_low", _v3(m_low))
 		m.set_shader_parameter("sky_high", _v3(m_high))
 		m.set_shader_parameter("wall_col", _v3(_col(look["mirror_wall"], Color.BLACK)))
+		m.set_shader_parameter("turn", float(look["mirror_turn"]))
+		m.set_shader_parameter("gloss", float(look["mirror_gloss"]))
 		m.set_shader_parameter("sun_a", a)
 		m.set_shader_parameter("sun_b", b)
 		m.set_shader_parameter("sun_a_col", _v3(_sun.light_color) * minf(_sun.light_energy, 1.0) * float(look["glitter"]))
@@ -723,6 +728,9 @@ func set_look(from: String, to: String, k: float) -> void:
 		if m:
 			m.set_shader_parameter("light", float(look["daylight"]))
 			m.set_shader_parameter("sky_shine", m_low * float(look["stream_shine"]))
+	if _pools_mat:
+		_pools_mat.set_shader_parameter("wall_up", float(look["bench_wall_up"]))
+		_pools_mat.set_shader_parameter("mirror", float(look["bench_mirror"]))
 	if _spray_mat:
 		_spray_mat.set_shader_parameter("tint", Color(0.93, 0.96, 1.0).lerp(m_low, 1.0 - float(look["daylight"])))
 	if life:
@@ -770,10 +778,12 @@ func _build_water() -> void:
 	_stream_mat.shader = STREAM
 	_stream_mat.render_priority = 2
 	_add(_mesh(_made["water"]), _stream_mat, "Stream")
+	_stream_mat.set_shader_parameter("end_m", float(marks["pond"]) - 3.0)
 	_rill_mat = _stream_mat.duplicate()
+	_rill_mat.set_shader_parameter("end_m", 1.0e6)
+	_rill_mat.set_shader_parameter("body_amount", _p("rill_amount", 0.5))
 	_add(_mesh(_made["rills"]), _rill_mat, "Rills")
 	_pools_mat = _water_mat(2)
-	_pools_mat.set_shader_parameter("wall_up", _p("pool_wall_up", 0.09))
 	_pools_mat.render_priority = 1
 	_add(_mesh(_made["pools"]), _pools_mat, "Pools")
 	_build_spray(_made["feet"])

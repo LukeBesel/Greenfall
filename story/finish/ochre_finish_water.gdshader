@@ -24,6 +24,8 @@ uniform vec3 sun_b = vec3(0.0, 1.0, 0.0);
 uniform vec3 sun_a_col = vec3(1.0, 0.9, 0.7);
 uniform vec3 sun_b_col = vec3(1.0, 0.55, 0.3);
 uniform float mirror = 0.8;
+uniform float turn = 0.75;        // how steep (sine) the mirror turns from the low sky to the high
+uniform float gloss = 0.12;       // how much sky it shows even seen from above (more at sundown)
 varying vec3 wpos;
 varying vec3 lpos;
 
@@ -64,7 +66,7 @@ void fragment() {
 	vec3 v = (INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz;
 	vec3 r = reflect(-v, nrm);
 	float up = clamp(max(r.y, 0.0) + 0.02, 0.0, 1.0);
-	vec3 sky = mix(sky_low, sky_high, smoothstep(0.0, 0.75, up));
+	vec3 sky = mix(sky_low, sky_high, smoothstep(0.0, turn, up));
 	float sa = max(dot(r, normalize(sun_a)), 0.0);
 	float sb = max(dot(r, normalize(sun_b)), 0.0);
 	sky += sun_a_col * (pow(sa, 14.0) * 0.35 + pow(sa, 420.0) * 5.0) + sun_b_col * (pow(sb, 14.0) * 0.18 + pow(sb, 420.0) * 2.6);
@@ -74,7 +76,7 @@ void fragment() {
 	vec3 body = mix(shallow, deep, shore);
 	body = mix(mud, body, smoothstep(0.0, 1.0, clean));
 	ALBEDO = body;
-	EMISSION = sky * mix(fres, 0.9, 0.12) * mirror * mix(0.35, 1.0, clean) * alpha;
+	EMISSION = sky * mix(fres, 0.9, gloss) * mirror * mix(0.35, 1.0, clean) * alpha;
 	ROUGHNESS = 0.3;
 	SPECULAR = 0.05;
 	NORMAL = normalize((VIEW_MATRIX * vec4(nrm, 0.0)).xyz);

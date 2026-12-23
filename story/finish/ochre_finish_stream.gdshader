@@ -15,6 +15,8 @@ float vn(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 
 	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 
 uniform float fall_stand = 0.3;  // how far a fall's sheet stands off its wall, metres
+uniform float end_m = 1.0e6;  // where the stream has become the pond
+uniform float body_amount = 1.0;  // the small falls are thinner water
 uniform float light = 1.0;  // how much day there is: white water does not shine at dusk
 uniform vec3 sky_shine : source_color = vec3(0.0);  // the sky's colour on the level runs
 uniform vec3 sun_glint : source_color = vec3(1.0, 0.93, 0.74);
@@ -48,7 +50,7 @@ void fragment() {
 	float strands = vn(vec2(UV.x * 9.0, s * 0.16 - time_s * 1.9)) * 0.6 + vn(vec2(UV.x * 21.0 + 3.0, s * 0.3 - time_s * 2.8)) * 0.4;
 	float rim_w = 1.0 - smoothstep(0.0, 0.45, mid);
 	float sheet = steep * (0.2 + 0.55 * strands * strands + 0.25 * rim_w) * mix(0.75, 1.15, full);
-	float white = clamp(sheet + steep * 0.3 * streak * streak + head * 0.45 + glints * 0.55, 0.0, 0.9);
+	float white = body_amount * clamp(sheet + steep * 0.3 * streak * streak + head * 0.45 + glints * 0.55, 0.0, 0.9);
 	vec3 body = mix(deep, bright, 0.2 + 0.5 * streak) * mix(1.0, 0.72, smoothstep(0.35, 1.0, mid) * (1.0 - steep));
 	ALBEDO = mix(body, vec3(0.9, 0.96, 1.0), white);
 	// The two suns on the moving water: small sparks, white-gold and amber, on the level runs.
@@ -58,5 +60,5 @@ void fragment() {
 	EMISSION = ALBEDO * (0.08 + (wide - 1.0) * 0.3) * light + sky_shine * there * mix(0.75, 0.4, steep) + (sun_glint * spark_a * 1.5 + sun_b_glint * spark_b * 1.0) * level * there * light;
 	ROUGHNESS = mix(0.05, 0.3, white);
 	SPECULAR = 0.75;
-	ALPHA = there * edge * mix(0.82, 0.96, white);
+	ALPHA = there * edge * mix(0.82, 0.96, white) * body_amount * (1.0 - smoothstep(end_m - 3.0, end_m + 4.0, s));
 }

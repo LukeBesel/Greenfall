@@ -82,15 +82,15 @@ void fragment() {
 	float under = 1.0 - smoothstep(0.0, 0.16, f);
 	float jx = arc / (2.4 + 3.2 * h21(vec2(id, 5.0))) + h21(vec2(id, 8.0)) * 9.0 + (vn(vec2(arc * 0.6, y * 0.9)) - 0.5) * 0.35;
 	float jd = abs(fract(jx) - 0.5) * 2.0;
-	float joint = smoothstep(0.95, 1.0, jd) * vn(vec2(arc * 0.3, y * 1.4)) * step(0.62, h21(vec2(floor(jx + 0.5), id)));
+	float joint = smoothstep(0.95, 1.0, jd) * vn(vec2(arc * 0.3, y * 1.4)) * step(0.76, h21(vec2(floor(jx + 0.5), id)));
 	float block = h21(vec2(floor(jx), id + 0.3));
 	float worn = 0.35 + 0.65 * smoothstep(0.3, 0.65, vn(vec2(arc * 0.11, id * 3.3)));  // in places the beds have weathered into one face
-	c *= (1.0 - 0.36 * under * worn) * (1.0 + 0.16 * lip) * (1.0 - 0.45 * joint) * (0.9 + 0.2 * block);
+	c *= (1.0 - 0.28 * under * worn) * (1.0 + 0.16 * lip) * (1.0 - 0.3 * joint) * (0.9 + 0.2 * block);
 	// Where the walls were blasted, the drill holes still show as fine upright grooves.
 	float drill_at = smoothstep(0.55, 0.66, vn(vec2(arc * 0.03, bench * 3.0 + 1.0)));
 	float dr = abs(fract(arc / 1.25) - 0.5) * 2.0;
 	float drill = smoothstep(0.78, 0.96, dr) * drill_at * smoothstep(0.1, 0.3, across);
-	c *= 1.0 - 0.3 * drill * near;
+	c *= 1.0 - 0.17 * drill * near;
 	// Rain and rust have run down from every crest.
 	float run = fbm(vec2(arc * 0.42, y * 0.035 + bench));
 	c = mix(c, c * vec3(0.46, 0.38, 0.38), smoothstep(0.52, 0.72, run) * 0.62 * smoothstep(0.0, 0.6, across));
@@ -172,6 +172,10 @@ void fragment() {
 	float field = up_bench * h21(vec2(floor(arc / 31.0 + bench * 0.37 + 0.5), bench + 2.0));
 	vec3 leaf = gt * mix(grass_a, grass_b, clamp(n1 * 0.7 + field * 0.4 - 0.1, 0.0, 1.0)) * (0.7 + 0.6 * n4 * near + 0.3 * (1.0 - near));
 	leaf *= mix(1.0, 0.62, wallness) * (0.8 + 0.4 * n3);
+	// The desert blooms: drifts of flowers over the wide bench, told apart only close by.
+	float drift = smoothstep(0.5, 0.72, fbm(p * 0.05 + 70.0)) * big * smoothstep(0.5, 1.0, grown);
+	float dots = mix(0.28, smoothstep(0.62, 0.78, vn(p * 3.1 + 60.0)), 1.0 - smoothstep(30.0, 140.0, dist));
+	leaf = mix(leaf, mix(vec3(0.85, 0.33, 0.1), vec3(0.86, 0.42, 0.44), smoothstep(0.4, 0.6, vn(p * 0.017 + 9.0))) * (0.6 + 0.6 * n4), drift * dots);
 	alb = mix(alb, leaf, clamp(g, 0.0, 1.0) * 0.95);
 	rough = mix(rough, 0.92, g);
 
@@ -189,7 +193,7 @@ void fragment() {
 	float ledge = (smoothstep(0.7, 1.0, f) - 1.3 * (1.0 - smoothstep(0.0, 0.2, f))) * wallness * (1.0 - foot);
 	wn.y += ledge * 0.55 * mix(0.45, 1.0, near);
 	vec3 along = normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(0.0001));
-	float cut = (smoothstep(0.86, 0.99, jd) * sign(fract(jx) - 0.5) * 0.45 + smoothstep(0.7, 1.0, dr) * sign(fract(arc / 1.25) - 0.5) * drill_at * 0.35 + (block - 0.5) * 0.4) * wallness * (1.0 - foot) * near;
+	float cut = (smoothstep(0.86, 0.99, jd) * sign(fract(jx) - 0.5) * 0.18 + smoothstep(0.7, 1.0, dr) * sign(fract(arc / 1.25) - 0.5) * drill_at * 0.16 + (block - 0.5) * 0.4) * wallness * (1.0 - foot) * near;
 	wn += along * cut;
 	wn += (vec3(peb - 0.5, 0.0, peb2 - 0.5)) * 0.9 * foot * near;
 	ALBEDO = clamp(alb, vec3(0.0), vec3(1.0));

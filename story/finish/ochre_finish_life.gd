@@ -59,6 +59,7 @@ func plan() -> void:
 	_plan_benches(few)
 	_plan_pond(few)
 	_plan_groves()
+	_plan_lookout(few)
 	_plan_rocks()
 	_plan_lamps()
 
@@ -224,6 +225,20 @@ func _plan_groves() -> void:
 		_put("palm_%d" % (2 + _rng.randi() % 3), Vector3(q.x, set_.ground_at(Vector2(q.x, q.z)) - 0.1, q.z), float(p[2]), float(set_.marks["bench"]) + absf(float(p[0])))
 
 
+## Grass and flowers round Sam's first lamp, where the last shot begins. They wait for the last of
+## the green: the shot of the pit as it was found starts at the same place.
+func _plan_lookout(few: float) -> void:
+	for i: int in int(_n("lookout_green", 900.0) * few):
+		var q: Vector3 = set_.world_point("lookout", Vector3(_rng.randf_range(-19.0, 19.0), 0.0, _rng.randf_range(-7.0, 9.0)))
+		var at := Vector3(q.x, set_.ground_at(Vector2(q.x, q.z)) - 0.05, q.z)
+		if set_._nz.get_noise_2d(q.x * 5.0, q.z * 5.0) < -0.2:
+			continue
+		if _rng.randf() < 0.8:
+			_put("grass_a" if _rng.randf() < 0.5 else "grass_b", at, _rng.randf_range(0.35, 0.8), 1000.0)
+		else:
+			_put(FLOWERS[_rng.randi() % 5], at, _rng.randf_range(0.28, 0.5), 1000.0)
+
+
 ## Broken rock at every wall's foot, thickest near the stream where the cameras are.
 func _plan_rocks() -> void:
 	for i: int in int(_n("rocks", 1500.0)):
@@ -239,7 +254,7 @@ func _plan_rocks() -> void:
 		var kind: int = _rng.randi_range(3, 7)
 		if not _rocks.has(kind):
 			_rocks[kind] = []
-		var b := Basis.from_euler(Vector3(_rng.randf() * TAU, _rng.randf() * TAU, _rng.randf() * TAU)) * Basis.from_scale(Vector3(s * _rng.randf_range(0.8, 1.3), s * _rng.randf_range(0.6, 1.0), s))
+		var b := Basis.from_euler(Vector3(_rng.randf_range(-0.35, 0.35), _rng.randf() * TAU, _rng.randf_range(-0.35, 0.35))) * Basis.from_scale(Vector3(s * _rng.randf_range(0.8, 1.3), s * _rng.randf_range(0.6, 1.0), s))
 		(_rocks[kind] as Array).append(Transform3D(b, (g[0] as Vector3) + Vector3(0, s * 0.18, 0)))
 
 
@@ -345,12 +360,14 @@ func _many(mesh: Mesh, mat: Material, xfs: Array, cols: PackedColorArray, name_:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = not cols.is_empty()
+	mm.use_colors = mm.use_custom_data  # without them the Compatibility renderer reads every plant's COLOR as black
 	mm.mesh = mesh
 	mm.instance_count = xfs.size()
 	for i: int in xfs.size():
 		mm.set_instance_transform(i, xfs[i])
 		if i < cols.size():
 			mm.set_instance_custom_data(i, cols[i])
+			mm.set_instance_color(i, Color.WHITE)
 	var mi := MultiMeshInstance3D.new()
 	mi.name = name_
 	mi.multimesh = mm
@@ -487,6 +504,8 @@ func _make_lamps() -> void:
 		mi.material_override = m
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.position = (b[0] as Vector3) + Vector3(0, BEAM_M * 0.5 - 4.0, 0)
+		var stout: float = 1.0 + (b[0] as Vector3).distance_to(spring.origin) / 900.0  # the far ones still show
+		mi.scale = Vector3(stout, 1.0, stout)
 		add_child(mi)
 		_beams.append([m, float(b[1])])
 

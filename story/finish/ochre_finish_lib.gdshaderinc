@@ -9,6 +9,7 @@ float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { 
 // A bench's pools: arc = metres along the middle of the bench, across = 0 at its crest .. 1 at the
 // wall behind it. Above 0 inside a pool, about in metres from its bank; low earth banks part them.
 float pool_in(float arc, float across, float bench) {
+	bench = floor(bench + 0.5);  // it comes interpolated: a hair off makes another random number
 	float w = (vn(vec2(arc * 0.05, bench * 7.3)) - 0.5) * 2.6 + (vn(vec2(arc * 0.21, bench * 3.1 + 5.0)) - 0.5) * 1.0;
 	float m = across * 10.0;
 	float side = min(m - 1.1 - w * 0.22, 7.9 + w * 0.55 - m);
