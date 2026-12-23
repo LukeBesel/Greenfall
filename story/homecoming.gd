@@ -401,6 +401,8 @@ func _climb() -> bool:
 ## Past the five worlds. True if skipped.
 func _worlds() -> bool:
 	var st: SpaceStage = _c.stage
+	if only_part != "":
+		_c.fade_to(0.0, 0.3)
 	_rocket.reparent(_way, false)
 	_way.ship = _rocket
 	if _rocket.plume:
@@ -611,7 +613,10 @@ func _shelf() -> bool:
 	st.show_set("vault")
 	st.vault_power = 1.0
 	st.env.ambient_light_energy = 0.75
+	if only_part != "":
+		_c.fade_to(0.0, 0.3)
 	var lumi: PatchModel = st.lumi
+	_calm_glass()
 	var last: Node3D = _shelf_set.last["node"]
 	var home: Vector3 = _shelf_set.last["pos"]
 	var deg: float = _shelf_set.last["at"]
@@ -627,21 +632,34 @@ func _shelf() -> bool:
 	lumi.transform = Transform3D(facing, stand)
 	return await _run([[shelf_line(), SHELF_S]], func(t: float, total: float, dt: float) -> void:
 		var q: float = 0.6 if Settings.reduced_motion else smoothstep(0.0, 1.0, clampf(t / (total - 0.8), 0.0, 1.0))
-		var from: float = clampf(first_deg - 7.0, -27.0, deg - 29.0)
-		var a: float = lerpf(from, deg - 24.0, q)
+		var from: float = clampf(first_deg - 7.0, -27.0, deg - 32.0)
+		var a: float = lerpf(from, deg - 27.0, q)
 		# Close along the things first; it draws back as he comes into the picture.
 		var e: float = smoothstep(0.35, 1.0, q)
-		st.aim(v + HomecomingShelf.spot(a, lerpf(3.72, 3.1, e), 1.5), v + HomecomingShelf.spot(a + lerpf(17.0, 30.8, e), lerpf(4.8, 4.19, e), lerpf(1.17, 1.2, e)), 44.0)
-		lumi.transform = Transform3D(facing, stand + Vector3(0, 0.012 * sin(t * 1.3), 0))
+		st.aim(v + HomecomingShelf.spot(a, lerpf(3.72, 3.1, e), 1.5), v + HomecomingShelf.spot(a + lerpf(17.0, 29.5, e), lerpf(4.8, 4.19, e), lerpf(1.17, 1.2, e)), 44.0)
+		# He leans in to set it down, then stands back to see the whole row.
+		var lean: float = 0.42 * (smoothstep(LAST_DOWN_S - 2.8, LAST_DOWN_S - 1.0, t) - smoothstep(LAST_DOWN_S + 0.3, LAST_DOWN_S + 1.9, t))
+		var at: Vector3 = stand.lerp(Vector3(home.x, stand.y, home.z), lean)
+		lumi.transform = Transform3D(facing, at + Vector3(0, 0.012 * sin(t * 1.3), 0))
 		var hand: Vector3 = lumi.claw_point() - v
-		var u: float = smoothstep(LAST_DOWN_S - 1.5, LAST_DOWN_S, t)
-		last.position = hand.lerp(home, u) + Vector3.UP * 0.1 * sin(PI * u)
+		var u: float = smoothstep(LAST_DOWN_S - 0.9, LAST_DOWN_S, t)
+		last.position = hand.lerp(home, u) + Vector3.UP * 0.05 * sin(PI * u)
 		if t >= LAST_DOWN_S and t - dt < LAST_DOWN_S:
 			lumi.holding = false
 			Audio.film_cue("chime", 1.25, -12.0)
-		var share: bool = _juno != null and t > LAST_DOWN_S + 0.7  # it stands: they look at each other
-		lumi.look_toward(_juno.global_position if share else v + home)
-		_juno_at(beside, lumi.global_position + Vector3(0, 0.9, 0) if share else v + home))
+		lumi.look_toward(v + home if t < LAST_DOWN_S + 0.7 else v + HomecomingShelf.spot(deg - 22.0, 3.6, 1.1))
+		_juno_at(beside, v + home if t < LAST_DOWN_S + 0.7 else lumi.global_position + Vector3(0, 0.9, 0)))
+
+
+## The lamps no longer shine on the glass: one mirrored in it hung among the worlds like a smudge.
+func _calm_glass() -> void:
+	var root: Node3D = _c.stage.root_of("vault")
+	(root.get_node("Glass") as VisualInstance3D).layers = GLASS_LAYER
+	for l: Node in root.find_children("*", "OmniLight3D", true, false):
+		(l as OmniLight3D).light_cull_mask &= ~GLASS_LAYER
+
+
+const GLASS_LAYER := 1 << 6
 
 
 ## Where the opening began: at the glass, with one small robot looking for something green. True if skipped.
@@ -659,8 +677,7 @@ func _window() -> bool:
 	lumi.set_happy(1.0)
 	lumi.transform = Transform3D(Basis(), WINDOW_SPOT)
 	lumi.look_toward(v + Vector3(-6, 1, -30))
-	for l: Node in st.root_of("vault").find_children("*", "OmniLight3D", true, false):
-		(l as OmniLight3D).light_specular = 0.0  # a lamp mirrored in the glass hung among the worlds like a smudge
+	_calm_glass()
 	var reply: float = line_times(WINDOW_LINES)[1] + 0.9
 	var sung: Array[bool] = [false]
 	var skipped: bool = await _run(WINDOW_LINES, func(t: float, total: float, dt: float) -> void:
