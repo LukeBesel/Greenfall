@@ -823,7 +823,7 @@ msgstr "Voilà. Tu entends, Lumi ? C'est le bruit que fait un lac."
 msgid "And look up. The sky came out to listen."
 msgstr "Et lève les yeux. Le ciel est sorti pour écouter."
 
-#: planet/planets/tidewell/harbour_answer.gd:60
+#: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "%s   répondre à la radio du port"
 
@@ -22587,8 +22587,8 @@ msgid "Islanders kept music at every quay. The Ore Barge still has one on board.
 msgstr "Les gens des îles avaient de la musique sur chaque quai. Il reste un CD à bord de la Péniche de Minerai."
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
-msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-msgstr "Des CD sont cachés au Quai Nord, à la Plateforme de Corran et à la Péniche de Minerai."
+msgid "CDs are hidden at North Quay and the Ore Barge."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
@@ -22917,6 +22917,9 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
+#~ msgstr "Des CD sont cachés au Quai Nord, à la Plateforme de Corran et à la Péniche de Minerai."
 
 #~ msgid "Clear the last few marked hexes to open the way to Rime."
 #~ msgstr "Dégage les derniers hexagones marqués pour ouvrir la route de Rime."

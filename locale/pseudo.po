@@ -820,7 +820,7 @@ msgstr "[Ţĥéŕé. Ĥéàŕ ţĥàţ, Ļûmî? Ţĥàţ îš ŵĥàţ à ļà�
 msgid "And look up. The sky came out to listen."
 msgstr "[Àñð ļôôķ ûþ. Ţĥé šķý çàmé ôûţ ţô ļîšţéñ. ~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/harbour_answer.gd:60
+#: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "[%s   àñšŵéŕ ţĥé ĥàŕbôûŕ ŕàðîô ~~~~~~~]"
 
@@ -22584,8 +22584,8 @@ msgid "Islanders kept music at every quay. The Ore Barge still has one on board.
 msgstr "[Îšļàñðéŕš ķéþţ mûšîç àţ évéŕý qûàý. Ţĥé Ôŕé Bàŕĝé šţîļļ ĥàš ôñé ôñ bôàŕð. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
-msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-msgstr "[ÇÐš àŕé ĥîððéñ àţ Ñôŕţĥ Qûàý, Çôŕŕàñ Ŕîĝ àñð ţĥé Ôŕé Bàŕĝé. ~~~~~~~~~~~~~~~~~~]"
+msgid "CDs are hidden at North Quay and the Ore Barge."
+msgstr "[ÇÐš àŕé ĥîððéñ àţ Ñôŕţĥ Qûàý àñð ţĥé Ôŕé Bàŕĝé. ~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."

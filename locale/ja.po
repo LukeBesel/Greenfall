@@ -823,7 +823,7 @@ msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
 msgid "And look up. The sky came out to listen."
 msgstr "上も見て。空が聞きに来てくれたよ。"
 
-#: planet/planets/tidewell/harbour_answer.gd:60
+#: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "%s   港の無線に応答する"
 
@@ -22558,8 +22558,8 @@ msgid "Islanders kept music at every quay. The Ore Barge still has one on board.
 msgstr "島の人たちは、どの岸壁にも音楽を置いていた。鉱石運搬船には、まだCDが1枚残っている。"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
-msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-msgstr "CDは北の岸壁、Corranのリグ、鉱石運搬船に隠されている。"
+msgid "CDs are hidden at North Quay and the Ore Barge."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
@@ -22888,6 +22888,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
+#~ msgstr "CDは北の岸壁、Corranのリグ、鉱石運搬船に隠されている。"
 
 #~ msgid "Clear the last few marked hexes to open the way to Rime."
 #~ msgstr "残りの目印のヘックスを片づけて、Rimeへの道を開こう。"
