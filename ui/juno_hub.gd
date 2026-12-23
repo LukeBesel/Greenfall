@@ -16,13 +16,15 @@ const GOALS: String = "open_goals"
 # l10n:begin
 const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
-	["upgrades", "Upgrades"], ["map", "Map"], ["way", "Show me the way"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
-	["finish", "Finish this for me"],
+	["way", "Show me the way"], ["finish", "Finish this for me"],  # last: the others keep their number keys
 ]
+## What the two long ones are called when the row has no room for all of it.
+const SHORT: Dictionary = {"way": "The way", "finish": "Finish"}  # l10n
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["way", "vehicle", "scan", "lens", "photo", "garden", "finish"]
+const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden", "way", "finish"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 ## A hint that names a page ("press J for my upgrades") leads there for this long.
@@ -350,6 +352,9 @@ func _ask_finish() -> void:
 	var box := ChoiceBox.ask(tr("Finish this for me"), "%s\n\n%s" % [at["text"], tr("It counts as done, and you keep every reward.")],
 		[tr("Not now"), tr("Finish it")], true)
 	box.chosen.connect(func(i: int) -> void:
+		var lumi := world.get("patch") as Patch
+		if lumi and lumi.input is PlayerInput:
+			(lumi.input as PlayerInput).swallow()  # the B that says no is also Drop
 		if i == 1 and PuzzleHelp.skip_current(world):
 			_say_finished())
 
@@ -496,7 +501,7 @@ func _refresh() -> void:
 		var b := _tabs[id]
 		b.visible = id in shown
 		b.text = tr(str(PAGES[i][1]))
-		b.tooltip_text = "" if pad else str(shown.find(id) + 1)
+		b.tooltip_text = "" if pad or shown.find(id) >= 9 else str(shown.find(id) + 1)  # there is no key for a tenth
 		_style(b, id == (_pick if _pick != "" else page))
 	_fit()
 
@@ -513,10 +518,14 @@ func _style(b: Button, on: bool, pad_x: int = 8) -> void:
 	b.add_theme_font_override("font", UITheme.face("semibold"))
 
 
-## Smaller type first, then without the name and the close key, then closer together: the tabs
-## always fit in one row.
+## Smaller type first, then without the name and the close key, then the long names short, then
+## closer together: the tabs always fit in one row.
 func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
-	for px: int in [16, 15, 14, 13, 12]:
+	for step_: Array in [[16, false], [15, false], [14, false], [16, true], [15, true], [14, true], [13, true], [12, true]]:
+		var px: int = step_[0]
+		for p: Array in PAGES:
+			if SHORT.has(p[0]):
+				_tabs[str(p[0])].text = tr(str(SHORT[p[0]] if step_[1] else p[1]))
 		for bare: bool in [false, true]:
 			_title.visible = not bare
 			_keys[2].visible = not bare
@@ -528,6 +537,8 @@ func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
 				return
 	for id: String in _tabs:
 		_style(_tabs[id], id == (_pick if _pick != "" else page), 3)
+	if _pick != "" and _bar.get_combined_minimum_size().x > room:  # the button alone, without the word
+		_keys[1].text = " %s   %s" % [PadGlyphs.event_name(Settings.binding("juno_tab_next", true)), PadGlyphs.event_name(Settings.binding("ui_accept", true))]
 	_centre()
 
 
