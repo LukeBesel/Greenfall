@@ -254,6 +254,10 @@ func _thriving_share() -> float:
 				if wat[h] == 0 and hub[h] == 0:
 					_land_n += 1
 		land = _land_n
+		# Every hex ever cleaned stays in `levels`: counting 68,000 of them was a 145 ms frame each 3 s, all
+		# the way to a share that so few cannot reach, and on after the picture was taken.
+		if float(hl.levels.size()) < THRIVING_SHARE * float(land) or has_shot(GameState.current_hub, "thriving"):
+			return 0.0
 		for h: Variant in hl.levels:
 			var hi: int = int(h)
 			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
