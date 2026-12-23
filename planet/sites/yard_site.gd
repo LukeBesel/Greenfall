@@ -199,8 +199,9 @@ func _build(bench: Node3D) -> void:
 	YardArt.solid(_radio, Vector3(1.2, 1.3, 0.8), Vector3(0, 0.65, 0), "RadioBody")
 	await BuildBudget.check("yard radio")  # [v5load]
 	_nursery = _slot("nursery")
-	_nursery.add_child(YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15, "Garden"))
-	_nursery.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
+	await YardModels.fetch(NurseryModel.GLB)
+	NurseryModel.garden(_nursery, Vector2(5.0, 3.4))
+	_nursery.add_child(NurseryModel.grass(Vector2(5.0, 3.4)))
 	# The telescope's own model (automation/telescope.gd), without its view or remote progress.
 	await BuildBudget.check("yard nursery")  # [v5load]
 	_telescope = _slot("telescope")
