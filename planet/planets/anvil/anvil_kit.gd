@@ -316,3 +316,39 @@ static func i_beam(b: KitMesh.Builder, a: Vector3, c: Vector3, w: float, key: St
 	b.box(key, Vector3(w * 0.18, l, w), tb * x(Vector3(0, l * 0.5, 0)), 0.03)
 	for sx: float in [-1.0, 1.0]:
 		b.box(key, Vector3(w, l, w * 0.14), tb * x(Vector3(0, l * 0.5, sx * w * 0.5)), 0.03)
+
+
+## A column's foot: base plate on the footing, stiffeners against the web, four anchor bolts.
+## `basis` as i_beam() turns the column.
+static func column_foot(b: KitMesh.Builder, at: Vector3, basis: Basis, w: float) -> void:
+	var t := Transform3D(basis, at)
+	b.box("dark_steel", Vector3(w * 1.7, 0.05, w * 1.9), t * x(Vector3(0, 0.025, 0)), 0.01)
+	for sx: float in [-1.0, 1.0]:
+		b.box("dark_steel", Vector3(w * 0.6, 0.34, 0.03), t * x(Vector3(sx * w * 0.36, 0.2, 0)), 0.006)
+		for sz: float in [-1.0, 1.0]:
+			b.rod("steel", t * Vector3(sx * w * 0.68, 0.0, sz * w * 0.78), t * Vector3(sx * w * 0.68, 0.17, sz * w * 0.78), 0.022, 6)
+			b.add("steel", KitMesh.bolt(0.045, 0.045), t * x(Vector3(sx * w * 0.68, 0.05, sz * w * 0.78)))
+
+
+## Two beams meet at `at`: a plate on each side of the joint with two rows of bolts. `along` is the way
+## the first beam runs on, `side` the direction the plates face.
+static func splice(b: KitMesh.Builder, at: Vector3, along: Vector3, side: Vector3, size: Vector2, off: float) -> void:
+	var y: Vector3 = along.normalized()
+	var z: Vector3 = (side - y * side.dot(y)).normalized()
+	var bs := Basis(y.cross(z), y, z)
+	for s: float in [-1.0, 1.0]:
+		var t := Transform3D(bs * Basis(Vector3.UP, 0.0 if s > 0.0 else PI), at + z * s * off)
+		b.box("dark_steel", Vector3(size.x, size.y, 0.035), t, 0.008)
+		for i: int in 3:
+			for sx: float in [-1.0, 1.0]:
+				b.add("steel", KitMesh.bolt(0.04, 0.035), t * x(Vector3(sx * size.x * 0.32, (i - 1) * size.y * 0.33, 0.017), Vector3(90, 0, 0)))
+
+
+## A beam torn off at its end: the flanges curl apart and the web is ragged.
+static func torn_end(b: KitMesh.Builder, at: Vector3, along: Vector3, w: float, key: String, rng: RandomNumberGenerator) -> void:
+	var bs: Basis = KitMesh.look_y(at, along).basis
+	for sz: float in [-1.0, 1.0]:
+		var bend: float = rng.randf_range(0.25, 0.9) * sz
+		b.box(key, Vector3(w * rng.randf_range(0.5, 0.95), rng.randf_range(0.35, 0.8), w * 0.12), Transform3D(bs, at) * Transform3D(Basis(Vector3.RIGHT, bend), Vector3(rng.randf_range(-0.1, 0.1) * w, 0.12, sz * w * 0.55)), 0.01)
+	for i: int in 3:
+		b.box(key, Vector3(w * 0.14, rng.randf_range(0.2, 0.6), w * 0.24), Transform3D(bs, at) * x(Vector3(0, 0.05, (i - 1) * w * 0.28), Vector3(rng.randf_range(-14, 14), 0, rng.randf_range(-10, 10))), 0.01)

@@ -798,6 +798,54 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	ground_cover(kit, root, 44.0, 10.0, r, 605)
 
 
+## What ties the smelter's frames together: bolted knees with a brace, a plate at the ridge, eaves
+## beams, purlins and cross rods. In the ruin about half of it is left, some hanging by one end.
+static func _smelter_steel(b: KitMesh.Builder, basis: Basis, tops: Dictionary, rafters: Dictionary, broken: bool, key: String, rng: RandomNumberGenerator) -> void:
+	var along: Vector3 = basis * Vector3.RIGHT
+	for at: Vector2i in rafters:
+		var top: Vector3 = tops[at]
+		var run: Vector3 = ((rafters[at] as Vector3) - top).normalized()
+		AnvilKit.splice(b, top + run * 0.25, run, along, Vector2(0.62, 0.95), 0.33)
+		AnvilKit.i_beam(b, top - Vector3(0, 1.9, 0), top + run * 1.9, 0.24, key)
+		var other := Vector2i(at.x, -at.y)
+		if not rafters.has(other):
+			AnvilKit.torn_end(b, rafters[at], run, 0.45, key, rng)
+		elif at.y > 0:
+			AnvilKit.splice(b, ((rafters[at] as Vector3) + (rafters[other] as Vector3)) * 0.5, run, along, Vector2(0.5, 1.1), 0.27)
+	for side: int in [-1, 1]:
+		for k: int in 7:
+			var a := Vector2i(k, side)
+			var c := Vector2i(k + 1, side)
+			if tops.has(a) and tops.has(c):
+				_tie(b, tops[a] - Vector3(0, 0.45, 0), tops[c] - Vector3(0, 0.45, 0), 0.26, key, broken, rng)
+				if k % 3 == 0:  # cross rods, with a ring where they meet
+					var low := Vector3(0, 9.6, 0)
+					for pair: Array in [[a, c], [c, a]]:
+						if not broken or rng.randf() < 0.6:
+							b.rod("dark_steel", (tops[pair[0]] as Vector3) - low, (tops[pair[1]] as Vector3) - Vector3(0, 0.9, 0), 0.025, 5)
+		for k: int in [0, 2, 4]:
+			var a := Vector2i(k, side)
+			var c := Vector2i(k + 2, side)
+			if rafters.has(a) and rafters.has(c):
+				for f: float in [0.22, 0.52, 0.82]:
+					var up := Vector3(0, 0.32, 0)
+					_tie(b, (tops[a] as Vector3).lerp(rafters[a], f) + up, (tops[c] as Vector3).lerp(rafters[c], f) + up, 0.18, key, broken, rng)
+
+
+## A beam from a to c with a bolted cleat at each end. In a ruin it may be gone, or hang from one end.
+static func _tie(b: KitMesh.Builder, a: Vector3, c: Vector3, w: float, key: String, broken: bool, rng: RandomNumberGenerator) -> void:
+	var fate: float = rng.randf() if broken else 1.0
+	var drop: float = rng.randf_range(2.0, 4.5)
+	if fate > 0.45:
+		AnvilKit.i_beam(b, a, c, w, key)
+	elif fate > 0.25:  # one end has let go
+		var reach: float = a.distance_to(c) * 0.94
+		var end: Vector3 = a + ((c - Vector3(0, drop, 0)) - a).normalized() * reach
+		AnvilKit.i_beam(b, a, end, w, key)
+	for at: Vector3 in [a, c]:
+		AnvilKit.splice(b, at, Vector3.UP, (c - a).cross(Vector3.UP), Vector2(w * 1.5, w * 1.7), w * 0.62)
+
+
 static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
@@ -809,7 +857,11 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 	var basis := Basis(Vector3.UP, -0.1)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 404
+	var bits := RandomNumberGenerator.new()  # the small steel has its own draws: the frame stands as it did
+	bits.seed = 405
 	# The hall's frame: I-beam columns standing, leaning or snapped; roof girders, some fallen.
+	var tops: Dictionary = {}     # Vector2i(row, side) -> top of a column that still stands
+	var rafters: Dictionary = {}  # Vector2i(row, side) -> its end at the ridge
 	for k: int in 8:
 		for side: float in [-1.0, 1.0]:
 			var base: Vector3 = basis * Vector3(-17.5 + k * 5.0, 0, side * 10.0) + Vector3(0, 0, -4)
@@ -817,12 +869,19 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 			var lean := Vector3(rng.randf_range(-1.2, 1.2), 0, rng.randf_range(-1.2, 1.2)) if (broken and rng.randf() < 0.4) else Vector3.ZERO
 			AnvilKit.i_beam(b, base, base + lean + Vector3(0, hgt, 0), 0.55, key)
 			b.box("concrete", Vector3(1.2, 0.5, 1.2), AnvilKit.x(base + Vector3(0, 0.25, 0)), 0.1)
+			AnvilKit.column_foot(b, base + Vector3(0, 0.5, 0), KitMesh.look_y(base, lean + Vector3(0, hgt, 0)).basis, 0.55)
+			if hgt > 10.0:
+				tops[Vector2i(k, int(side))] = base + lean + Vector3(0, hgt, 0)
+			else:
+				AnvilKit.torn_end(b, base + lean + Vector3(0, hgt, 0), lean + Vector3(0, hgt, 0), 0.55, key, bits)
 			if hgt > 10.0 and k % 2 == 0 and (not broken or rng.randf() < 0.6):
 				var top: Vector3 = base + lean + Vector3(0, hgt, 0)
 				AnvilKit.i_beam(b, top, top + basis * Vector3(0, 1.4, -side * 10.0), 0.45, key)
+				rafters[Vector2i(k, int(side))] = top + basis * Vector3(0, 1.4, -side * 10.0)
 			if stage >= 4:
 				KitProps.planter(b, AnvilKit.x(base + Vector3(0.9, 0, 0), Vector3(0, 90, 0)), 1.4, "restored")
 				b.add("trim:warm", KitMesh.bevel_box(Vector3(0.05, 0.05, 1.6), 0.02), AnvilKit.x(base + Vector3(0, 3.0, 0.32)))
+	_smelter_steel(b, basis, tops, rafters, broken, key, bits)
 	if broken:
 		for k: int in 4:
 			var p: Vector3 = basis * Vector3(rng.randf_range(-15, 15), 0, rng.randf_range(-7, 7)) + Vector3(0, 0, -4)

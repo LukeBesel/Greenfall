@@ -60,7 +60,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 	# lawn under the whole block (dry khaki while broken, green from repaired)
 	K.bx(bs["g"], K.LAWN, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	K.bx(bs["d"], K.STRAW, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
-	_hedge_ring(s, bs["g"], h)
+	_hedge_ring(s, bs["g"], h, 3.4, c.state == "broken")
 	match role:
 		"store":
 			_store(c, tb, bs, h)
