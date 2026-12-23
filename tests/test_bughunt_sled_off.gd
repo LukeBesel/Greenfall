@@ -22,6 +22,7 @@ class Yard:
 	var bench: Vector3 = Vector3.INF
 	var upgrades := Screen.new()
 	var depot: Depot = null
+	var interactables: Interactables = null
 
 	func _ready() -> void:
 		add_child(upgrades)
@@ -187,3 +188,31 @@ func test_the_screen_says_ride_when_e_rides_beside_a_bale() -> void:
 	_lumi._update_hints(DT)
 	assert_true(_sled.takes_e(), "(set-up) E rides the sled, bales and all")
 	assert_eq(_lumi.prompt, "E   " + tr("Ride the hover-sled"), "and with a bale in his hands")
+
+
+## A step to the right, as everywhere else, took him out of the bench's reach from most places round it.
+func test_he_steps_off_within_reach_of_the_workbench() -> void:
+	for at: Vector3 in [Vector3(0, 0, -3.0), Vector3(-2.5, 0, 0), Vector3(0, 0, 2.8), Vector3(1.5, 0, 0)]:
+		_lumi.place_on_sphere(Vector3.UP * R, Vector3.FORWARD)
+		_world.bench = Vector3.UP * R + at
+		_sled.mount()
+		_run(0.5)
+		_sled.dismount()
+		_run(1.0)
+		assert_true(_world.near_bench(), "the bench at %s: still in reach (%.1f m)" % [at, _lumi.global_position.distance_to(_world.bench)])
+		assert_false(_sled.takes_e(), "and it has E")
+
+
+func test_he_steps_off_within_reach_of_the_rocket() -> void:
+	_world.interactables = Interactables.new()
+	_world.add_child(_world.interactables)
+	var rocket := Node3D.new()
+	_world.add_child(rocket)
+	rocket.global_position = Vector3.UP * R + Vector3(-5.8, 0, 0)
+	_world.interactables.register(rocket, 6.5, "E   Rocket", func() -> void: pass)["over_sled"] = true
+	_sled.mount()
+	_run(0.5)
+	_sled.dismount()
+	_run(1.0)
+	assert_false(_sled.takes_e(), "he rode up to the rocket: it has E")
+	assert_eq(_world.interactables.nearest(_lumi.global_position).get("node"), rocket)

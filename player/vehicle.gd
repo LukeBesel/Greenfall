@@ -195,12 +195,18 @@ func takes_e() -> bool:
 	return not _bale_first() and not _rocket_first() and not _bench_first()  # [O081] Patch's "pick up" prompt has E
 
 
-## The rocket in reach (OrbitSites marks it "over_sled"). The nearer of the two has E, except right
-## after getting off: whoever rides up to the rocket wants to fly. A few steps away the sled is back.
-func _rocket_first() -> bool:
+## The rocket's entry when it is what E would use here (OrbitSites marks it "over_sled"), else {}.
+func _rocket() -> Dictionary:
 	var ia := lumi.world.get("interactables") as Interactables if lumi.world else null
 	var e := ia.nearest(lumi.global_position) if ia else {}
-	if not e.get("over_sled", false):
+	return e if e.get("over_sled", false) else {}
+
+
+## The rocket in reach. The nearer of the two has E, except right after getting off: whoever rides up
+## to the rocket wants to fly. A few steps away the sled is back.
+func _rocket_first() -> bool:
+	var e := _rocket()
+	if e.is_empty():
 		return false
 	return _got_off or (e["node"] as Node3D).global_position.distance_to(lumi.global_position) < global_position.distance_to(lumi.global_position)
 
@@ -209,7 +215,11 @@ func _rocket_first() -> bool:
 ## while he rode, the first E got him off and every E after that put him back on the sled. Once it has
 ## been open E is the sled's again, so he can ride on.
 func _bench_first() -> bool:
-	return _got_off and lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
+	return _got_off and _at_bench()
+
+
+func _at_bench() -> bool:
+	return lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
 
 
 func _bench_open() -> bool:
@@ -322,12 +332,29 @@ func _clear_step() -> Vector3:
 	var deck: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
 	var wet: bool = lumi._water_at(lumi.global_position)
 	var hover: bool = lumi.stat("hover_water") >= 1.0 or (lumi.world != null and lumi.world.has_meta("hover_water"))
+	for d: Vector3 in _steps(b, u):
+		if _step_fits(space, u, deck, d, wet or hover):
+			return d
+	return Vector3.ZERO
+
+
+## The spots to try, in order. Beside the rocket or the workbench: the nearest to it first, and none
+## out of its reach. A step away from it (always to the right first) gave E back to the sled, so he got
+## on and off and never opened what he rode up to.
+func _steps(b: Basis, u: Vector3) -> Array:
+	var all: Array = []
 	for r: float in STEP_RANGES:
 		for o: Vector2 in STEP_OFFSETS:
-			var d: Vector3 = (b.x * o.x + b.z * o.y) * r
-			if _step_fits(space, u, deck, d, wet or hover):
-				return d
-	return Vector3.ZERO
+			all.append((b.x * o.x + b.z * o.y) * r)
+	var e := _rocket()
+	if e.is_empty() and not _at_bench():
+		return all
+	var goal: Vector3 = lumi.world.call("bench_pos") if e.is_empty() else (e["node"] as Node3D).global_position
+	var far: float = SliceOrbit.BENCH_RANGE if e.is_empty() else float(e["r"])
+	var to: Vector3 = (goal - lumi.global_position).slide(u)
+	all = all.filter(func(d: Vector3) -> bool: return d.distance_to(to) < far - 0.2)
+	all.sort_custom(func(p: Vector3, q: Vector3) -> bool: return p.distance_squared_to(to) < q.distance_squared_to(to))
+	return all
 
 
 func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: Vector3, wet_ok: bool) -> bool:
