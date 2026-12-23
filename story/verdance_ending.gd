@@ -237,6 +237,7 @@ static func on_world_ready(w: Node) -> void:
 	if seen() and at is Array and (at as Array).size() == 3 and w.get_node_or_null("CradleParked") == null:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
 	EndingWatch.attach(w)
+	MuseumGuide.attach(w)
 	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
 		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
 	if DevHooks.has("verdance-ending"):

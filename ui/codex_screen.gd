@@ -176,6 +176,10 @@ func _fit_header() -> void:
 		_story_btn.custom_minimum_size.x = want if fits else 120.0
 
 
+## The exhibit the Collection opens at next: the plaque Lumi reads in the Museum (systems/museum.gd).
+static var wanted_exhibit: String = ""
+
+
 func open_screen(tab: String = "") -> void:
 	if tab != "":
 		_tab = tab
@@ -853,8 +857,9 @@ func _build_museum_list(list: VBoxContainer) -> Control:
 			_show_exhibit(x)
 			Audio.play("click", 1.3, -10.0))
 		flow.add_child(b)
-		if first == null:
+		if first == null or str(x["id"]) == wanted_exhibit:
 			first = b
+	wanted_exhibit = ""
 	list.add_child(UITheme.label(tr("TRINKETS AND CURIOS") + "   %d / %d" % [Collection.count(), Collection.total()], 13, UITheme.MUTED))
 	return first
 
