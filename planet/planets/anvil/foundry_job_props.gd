@@ -17,6 +17,7 @@ const COVERS: Array[String] = ["paint:#2f5d4a", "paint:#7a2f2a", "paint:#2f466b"
 const LAMP_GLOW := Color(1.0, 0.76, 0.42)
 const SEE_M: float = 170.0
 const GLOW: Shader = preload("res://planet/planets/anvil/job_glow.gdshader")
+const Water := preload("res://planet/planets/anvil/foundry_job_props_water.gd")
 static var _glow_mat: ShaderMaterial
 
 
@@ -53,6 +54,8 @@ static func spot(kind: String, index: int, done: bool) -> Node3D:
 			_wheels(b, done)
 		"beams":
 			_beam_spot(b, index, done)
+		"turf", "valves", "moorings":
+			Water.spot(b, kind, index, done)
 	_commit(root, b)
 	return root
 
@@ -68,6 +71,8 @@ static func dock(kind: String, brought: int) -> Node3D:
 			_bucket_rack(b, brought)
 		"beams":
 			_trestles(b, brought)
+		"turf":
+			Water.pallet(b)
 		_:
 			_barrow(b)
 	_commit(root, b)
@@ -85,6 +90,8 @@ static func load_of(kind: String, count: int) -> Node3D:
 			_bucket(b, Transform3D(Basis(), Vector3(0, 0.05, 0)))
 		"beams":
 			_beam(b, Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, 0.1, 0)))
+		"turf":
+			Water.rolls(b, count)
 		_:
 			for k: int in count:
 				_sapling(b, Vector3((k - (count - 1) * 0.5) * 0.42, 0.0, 0.0), k)

@@ -1,5 +1,6 @@
 extends "res://planet/planets/tidewell/island_jobs.gd"
-## The work only one of Anvil's bases has: the digger's lost buckets at Bucket Bend, Raincatch's small
+## The work only one of Anvil's bases has: grass over Slagback's slag, Stillwater's valves, Barge
+## Cut's mooring posts, the digger's lost buckets at Bucket Bend, Raincatch's small
 ## funnels, the potters' bricks in Kiln Street, engine wheels at Roundhouse End, the bridge's beams at
 ## Twin Flues, the points down Switchback Yard's bank, the numbered pots
 ## in Blackglass Cut, Pipe Orchard's fruit trees, Ribbon Mill's rolling stands, Edwin's logbooks at
@@ -57,3 +58,10 @@ func _done_with(k: int) -> void:
 			Audio.play("thud", 1.3, -5.0)
 		"wheels":
 			Audio.play("sweep", 0.9, -4.0)
+		"turf":
+			Audio.play("sweep", 1.0, -3.0)
+		"valves":
+			Audio.play("ding", 0.6 + 0.05 * n, -6.0)
+			Audio.play("sweep", 0.7, -4.0)
+		"moorings":
+			Audio.play("thud", 1.2, -5.0)
