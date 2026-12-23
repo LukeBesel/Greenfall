@@ -55,6 +55,7 @@ func _setup() -> void:
 	_build_stations()
 	_build_litter()
 	_build_hinterland()  # [v3city]
+	_build_outskirts()  # [planet-hooks]
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
@@ -745,9 +746,7 @@ var hinterland: Hinterland
 func _build_hinterland() -> void:
 	if sm == null or not PlanetCfg.has_hinterland(sm.planet_id) or DevHooks.has("no-hinterland"):  # [v7planet] towns planets (data/planets.json hinterland)
 		return
-	var hubs: Array[Vector3] = []
-	for s: Dictionary in sm.sites:
-		hubs.append((s["dir"] as Vector3).normalized())
+	var hubs: Array[Vector3] = _hub_dirs()
 	hinterland = Hinterland.new()
 	hinterland.name = "Hinterland"
 	so.w.add_child(hinterland)
@@ -777,6 +776,40 @@ func _build_hinterland() -> void:
 	if DevHooks.has("keepout-junk"):  # [v6qa] dev: live junk lying in the keep-out (roads, footprints) round Lumi
 		get_tree().create_timer(DevHooks.get_f("keepout-junk", 20.0)).timeout.connect(func() -> void:
 			print("[keepout] %d live pieces in the keep-out within 120 m, %d moved off late" % [keep_out_junk(120.0), moved_off_roads]))
+
+
+func _hub_dirs() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for s: Dictionary in sm.sites:
+		out.append((s["dir"] as Vector3).normalized())
+	return out
+
+
+## [planet-hooks] The land between the bases on a planet that brings its own (core/planet_hooks.gd).
+var outskirts: Node3D
+
+
+func _build_outskirts() -> void:
+	if sm == null or hinterland != null or not PlanetHooks.has(sm.planet_id, "outskirts") or DevHooks.has("no-hinterland"):
+		return
+	var globe: OrbitPlanet = so.globe
+	outskirts = PlanetHooks.run(sm.planet_id, "outskirts", so.w, {"planet": sm.planet_id, "grid": sm.grid, "terrain": sm.terrain,
+		"cells": sm.cells, "hubs": _hub_dirs(), "seed": globe.seed_value, "keep_out": globe.outskirts_keep_out(), "focus": so.w.get("patch")}) as Node3D
+	if outskirts == null:
+		return
+	if outskirts.has_signal("keep_out_late"):
+		outskirts.connect("keep_out_late", _sweep_late_keep_out)
+	if outskirts.has_method("is_track_cell"):
+		globe.field.pile_block = Callable(outskirts, "is_track_cell")
+	if outskirts.has_method("ensure_decided"):
+		globe.field.before_lay = Callable(outskirts, "ensure_decided")
+
+
+## A road or track of the land between the bases runs over this cell.
+func is_track_cell(c: int) -> bool:
+	if hinterland:
+		return hinterland.is_track_cell(c)
+	return is_instance_valid(outskirts) and outskirts.has_method("is_track_cell") and bool(outskirts.call("is_track_cell", c))
 
 
 ## [v6qa] Live pieces of made cells within r_m of Lumi whose spot is in the junk keep-out.
