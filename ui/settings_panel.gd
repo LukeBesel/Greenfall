@@ -39,6 +39,7 @@ var _bind_warning: Label
 var _capture_action: String = ""
 var _capture_pad: bool = false
 var _capture_t: float = 0.0
+var _bound_axis := Vector2i(-1, -1)  # controller and axis of a trigger or stick just bound, until it is let go
 ## [ui2] The full tabs (everything but Basics) show once "More settings" is pressed.
 var _more: bool = false
 var _tabs_hint: Control
@@ -276,11 +277,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if _licenses != null:  # it is on top: only its own keys
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if event.is_action_pressed("ui_cancel") or MenuNav.pressed(event, "pause"):
 			_licenses.close()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if event.is_action_pressed("ui_cancel") or MenuNav.pressed(event, "pause"):
 		_back_pressed()
 		get_viewport().set_input_as_handled()
 	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
@@ -643,6 +644,13 @@ func _process(delta: float) -> void:
 ## Rebind capture: grabs the next key / mouse button (keyboard slot) or pad button / stick /
 ## trigger (controller slot) before the GUI sees it. Esc cancels.
 func _input(event: InputEvent) -> void:
+	var jm := event as InputEventJoypadMotion
+	if jm != null and _bound_axis == Vector2i(jm.device, jm.axis):
+		if absf(jm.axis_value) >= Settings.TRIGGER_DEADZONE:
+			# The rest of the pull that was bound a moment ago: with Pause on it, it shut Settings.
+			get_viewport().set_input_as_handled()
+			return
+		_bound_axis = Vector2i(-1, -1)  # let go: this event goes on, so that nothing takes it for held
 	if _capture_action == "" or not is_open:
 		return
 	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
@@ -663,6 +671,7 @@ func _input(event: InputEvent) -> void:
 			m.axis = (event as InputEventJoypadMotion).axis
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
+			_bound_axis = Vector2i(event.device, m.axis)
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
 			# row, tab or Back also does what it says (it was swallowed: the first click after a

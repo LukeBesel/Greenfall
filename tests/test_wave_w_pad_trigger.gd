@@ -136,3 +136,54 @@ func test_the_map_takes_one_close_a_pull() -> void:
 	await _pull()
 	map.is_open = false
 	assert_eq(map.closes, 1)
+
+
+func _settings_panel() -> SettingsPanel:
+	var sp := SettingsPanel.new()
+	add_child_autofree(sp)
+	await get_tree().process_frame
+	sp.open_panel()
+	await get_tree().process_frame
+	return sp
+
+
+func test_pause_on_a_trigger_goes_back_one_step_a_pull_in_settings() -> void:
+	var sp: SettingsPanel = await _settings_panel()
+	_bind("pause")
+	sp._reset_pressed()
+	assert_true(sp._confirm_reset, "Settings asks before it resets")
+	await _pull()
+	assert_false(sp._confirm_reset, "one pull: the question is gone")
+	assert_true(sp.is_open, "and only the question")
+	sp.open_licenses()
+	await get_tree().process_frame
+	await _pull()
+	assert_null(sp._licenses, "one pull: the licences are shut")
+	assert_true(sp.is_open, "and only the licences")
+	await _pull()
+	assert_false(sp.is_open, "the next pull leaves Settings")
+
+
+func test_the_pull_that_binds_pause_leaves_settings_open() -> void:
+	Settings.reset_bindings()
+	var sp: SettingsPanel = await _settings_panel()
+	sp.select_tab(SettingsPanel.TABS.find("Controls"))
+	await get_tree().process_frame
+	sp._begin_capture("pause", true)
+	sp._capture_t = 1.0  # the player took a moment
+	await _pull()
+	assert_eq(sp._capture_action, "", "the slot took the trigger")
+	assert_true(Settings.same_event(Settings.binding("pause", true), _lt), "Pause is on LT")
+	assert_true(sp.is_open, "the rest of the pull leaves Settings alone")
+	await _pull()
+	assert_false(sp.is_open, "the next pull is Pause: back")
+	Settings.reset_bindings()
+
+
+func test_a_trigger_chosen_in_controls_gets_the_triggers_dead_zone() -> void:
+	Settings.reset_bindings()
+	Settings.set_binding("open_goals", Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0))
+	assert_almost_eq(InputMap.action_get_deadzone("open_goals"), Settings.TRIGGER_DEADZONE, 0.001, "a finger resting on it does nothing")
+	Settings.set_binding("open_goals", Settings._axis(JOY_AXIS_RIGHT_X, 1.0))
+	assert_almost_eq(InputMap.action_get_deadzone("open_goals"), Settings.STICK_DEADZONE, 0.001, "a stick keeps its own")
+	Settings.reset_bindings()
