@@ -1029,6 +1029,14 @@ func _build_hub_frame() -> void:
 		return finds)
 	await BuildBudget.check("hub frame:treasures")
 	w.set("fauna", hub_frame.node("Fauna") as Fauna)
+	if globe.site_manager and globe.site_manager.planet_id == "verdance":
+		hub_frame.host("TownEvenings", func(f: HubFrame, hub: int) -> Node:  # a finished town's party (story/town_evenings.gd)
+			var te := TownEvenings.new()
+			te.world = w
+			te.hub_index = hub
+			f.add_child(te)
+			te.setup()
+			return te)
 	hub_frame.host("Decor", func(f: HubFrame, hub: int) -> Node:  # Garden Mode's decorations at this hub
 		var dc := Decor.new()
 		dc.hub_index = hub

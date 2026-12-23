@@ -3409,70 +3409,74 @@ msgstr "Zum Wecken (%s) brauchst du %s."
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterziehst."
 
-#: planet/sites/hub_purpose.gd:459
+#: planet/sites/hub_purpose.gd:461
 msgid "%s grows: level %d."
 msgstr "%s wächst: Stufe %d."
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:526
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Putzt von selbst · %.1f Hexfelder/min"
 
-#: planet/sites/hub_purpose.gd:525
+#: planet/sites/hub_purpose.gd:529
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · insgesamt ca. %.1f Hexfelder/min"
 
-#: planet/sites/hub_purpose.gd:530
+#: planet/sites/hub_purpose.gd:534
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d Roboter arbeitet"
 msgstr[1] "%d Roboter arbeiten"
 
-#: planet/sites/hub_purpose.gd:552
+#: planet/sites/hub_purpose.gd:556
+msgid "All clean. The crew is waiting for you."
+msgstr "Alles sauber. Die Roboter warten auf dich."
+
+#: planet/sites/hub_purpose.gd:558
 msgid "Home: %s%% clean"
 msgstr "Zuhause: %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:554
+#: planet/sites/hub_purpose.gd:560
 msgid "Awake: %s%% clean"
 msgstr "Wach: %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:556 ui/rocket_picker.gd:221
+#: planet/sites/hub_purpose.gd:562 ui/rocket_picker.gd:221
 msgid "New"
 msgstr "Neu"
 
-#: planet/sites/hub_purpose.gd:559
+#: planet/sites/hub_purpose.gd:565
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
-#: planet/sites/hub_purpose.gd:580 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
+#: planet/sites/hub_purpose.gd:586 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
 #: ui/globe_view.gd:887 ui/goals_page.gd:485 ui/system_map.gd:942
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
 
-#: planet/sites/hub_purpose.gd:583
+#: planet/sites/hub_purpose.gd:589
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASEN %d/%d"
 
-#: planet/sites/hub_purpose.gd:585 ui/hud.gd:550
+#: planet/sites/hub_purpose.gd:591 ui/hud.gd:550
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s %% SAUBER"
 
-#: planet/sites/hub_purpose.gd:719
+#: planet/sites/hub_purpose.gd:725
 msgid "This base is awake. Next: fly to %s."
 msgstr "Diese Basis ist wach. Nächstes Flugziel: %s."
 
-#: planet/sites/hub_purpose.gd:726 tools/ui_audit_run.gd:907
+#: planet/sites/hub_purpose.gd:732 tools/ui_audit_run.gd:907
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "Alle %d Basen sind wach. Bau den Antrieb an der Rakete."
 
-#: planet/sites/hub_purpose.gd:1072
+#: planet/sites/hub_purpose.gd:1078
 msgid "100% restored"
 msgstr "100 % wiederhergestellt"
 
-#: planet/sites/hub_purpose.gd:1079
+#: planet/sites/hub_purpose.gd:1085
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Basisgebiete · %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:1089
+#: planet/sites/hub_purpose.gd:1095
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -4620,11 +4624,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1299
+#: scenes/slice_orbit.gd:1307
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1448 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1456 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -5686,6 +5690,19 @@ msgstr "Leertaste  Pause   ·   Esc  überspringen"
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
 msgstr "Flieg nach %s. Da liegt mehr Müll zum Verbrennen."
+
+#. a hand-painted banner, hung upside down by robots. Short.
+#: story/town_evening_props.gd:285
+msgid "WELCOME HOME"
+msgstr "WILLKOMMEN DAHEIM"
+
+#: story/town_evenings.gd:173
+msgid "%s is finished. The crew is waiting by the %s."
+msgstr "%s ist fertig. Die Roboter warten hier: %s."
+
+#: story/town_evenings.gd:174
+msgid "%s is finished. The crew is waiting near the pad."
+msgstr "%s ist fertig. Die Roboter warten beim Landeplatz."
 
 #: story/treasures.gd:351 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
@@ -24810,6 +24827,144 @@ msgstr "Roségold"
 #: data/telescope.json:desc
 msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr "Eine kleine Sternwarte mit starken Linsen. Schau zu den anderen Welten, die du besucht hast, und sieh deinen Teams dort bei der Arbeit zu."
+
+#: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
+#: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt
+#: data/town_evenings.json:towns.lake_light.prompt
+msgid "E   Join the party"
+msgstr "E   Mitfeiern"
+
+#: data/town_evenings.json:towns.landing_yard.juno
+msgid "They hung the welcome sign themselves. Nobody tell them."
+msgstr "Das Schild haben sie selbst aufgehängt. Sag ihnen bloß nichts."
+
+#: data/town_evenings.json:towns.landing_yard.half
+msgid "Half of Landing Yard is clean, and somebody did the washing. It's one sock."
+msgstr "Der halbe Landehof ist sauber, und jemand hat Wäsche gemacht. Eine Socke."
+
+#: data/town_evenings.json:towns.landing_yard.caption
+msgid "Landing Yard. The sign is fine."
+msgstr "Landehof. Das Schild hängt gut."
+
+#: data/town_evenings.json:towns.garden_row.juno
+msgid "The turnip won first prize. It was the only one that entered."
+msgstr "Die Rübe hat den ersten Preis gewonnen. Sie war die einzige Teilnehmerin."
+
+#: data/town_evenings.json:towns.garden_row.half
+msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
+msgstr "Die halbe Gartenzeile ist sauber. Die Gartenhandschuhe hängen zum Trocknen."
+
+#: data/town_evenings.json:towns.garden_row.caption
+msgid "Garden Row. First prize, turnip."
+msgstr "Gartenzeile. Erster Preis: Rübe."
+
+#: data/town_evenings.json:towns.gantry_works.juno
+msgid "One cupcake, one crane, six safety checks."
+msgstr "Ein Törtchen, ein Kran, sechs Sicherheitsprüfungen."
+
+#: data/town_evenings.json:towns.gantry_works.half
+msgid "Overalls on the line at Gantry Works. Nobody here has legs."
+msgstr "Im Kranwerk hängt eine Latzhose auf der Leine. Hier hat niemand Beine."
+
+#: data/town_evenings.json:towns.gantry_works.caption
+msgid "Gantry Works. The cupcake landed safely."
+msgstr "Kranwerk. Das Törtchen ist sicher gelandet."
+
+#: data/town_evenings.json:towns.signal_heights.prompt
+msgid "E   Listen in"
+msgstr "E   Mithören"
+
+#: data/town_evenings.json:towns.signal_heights.juno
+msgid "One radio for everybody. They like the bit between the songs."
+msgstr "Ein Radio für alle. Am liebsten mögen sie das Rauschen zwischen den Liedern."
+
+#: data/town_evenings.json:towns.signal_heights.half
+msgid "That scarf is a signal. It says half done. Or it says soup."
+msgstr "Der Schal ist ein Signal. Er heißt: halb fertig. Oder: Suppe."
+
+#: data/town_evenings.json:towns.signal_heights.caption
+msgid "Signal Heights. Shh."
+msgstr "Signalhöhe. Psst."
+
+#: data/town_evenings.json:towns.fairground.juno
+msgid "Everybody won a duck. The ducks won too."
+msgstr "Alle haben eine Ente gewonnen. Die Enten auch."
+
+#: data/town_evenings.json:towns.fairground.half
+msgid "Half the Fairground is clean. The striped towel is half of a tent."
+msgstr "Der halbe Rummelplatz ist sauber. Das gestreifte Handtuch ist ein halbes Zelt."
+
+#: data/town_evenings.json:towns.fairground.caption
+msgid "Fairground. Everyone's a winner."
+msgstr "Rummelplatz. Alle haben gewonnen."
+
+#: data/town_evenings.json:towns.stack_works.juno
+msgid "The cake is a bale with a candle. They saved you the corner."
+msgstr "Der Kuchen ist ein Ballen mit Kerze. Das Eckstück ist für dich."
+
+#: data/town_evenings.json:towns.stack_works.half
+msgid "White washing at Stack Works, and it stayed white. That's new."
+msgstr "Weiße Wäsche im Schlotwerk, und sie ist weiß geblieben. Das ist neu."
+
+#: data/town_evenings.json:towns.stack_works.caption
+msgid "Stack Works. Nobody finished their slice."
+msgstr "Schlotwerk. Niemand hat aufgegessen."
+
+#: data/town_evenings.json:towns.bus_depot.prompt
+msgid "E   Join the queue"
+msgstr "E   Hinten anstellen"
+
+#: data/town_evenings.json:towns.bus_depot.juno
+msgid "There is no bus. Please don't tell them, they're having a lovely time."
+msgstr "Es kommt kein Bus. Sag es ihnen bitte nicht, sie haben es gerade so schön."
+
+#: data/town_evenings.json:towns.bus_depot.half
+msgid "Half the depot is clean. They washed the timetable. It's still wrong."
+msgstr "Das halbe Depot ist sauber. Sie haben den Fahrplan gewaschen. Er stimmt immer noch nicht."
+
+#: data/town_evenings.json:towns.bus_depot.caption
+msgid "Bus Depot. Next one's ours."
+msgstr "Busdepot. Der nächste ist unserer."
+
+#: data/town_evenings.json:towns.crane_court.juno
+msgid "They kept adding floors to the cake. Stand on this side of it."
+msgstr "Sie haben immer noch ein Stockwerk auf den Kuchen gesetzt. Bleib lieber auf dieser Seite."
+
+#: data/town_evenings.json:towns.crane_court.half
+msgid "Crane Court is half clean. The other sock is still up the crane."
+msgstr "Der Kranhof ist halb sauber. Die andere Socke hängt noch oben am Kran."
+
+#: data/town_evenings.json:towns.crane_court.caption
+msgid "Crane Court. Cake, nine floors."
+msgstr "Kranhof. Kuchen, neun Stockwerke."
+
+#: data/town_evenings.json:towns.tank_hill.prompt
+msgid "E   Taste the water"
+msgstr "E   Wasser probieren"
+
+#: data/town_evenings.json:towns.tank_hill.juno
+msgid "It's a tasting. All five are water. The third one is their favourite."
+msgstr "Eine Verkostung. Alle fünf sind Wasser. Das dritte mögen sie am liebsten."
+
+#: data/town_evenings.json:towns.tank_hill.half
+msgid "Tank Hill is half clean and very well rinsed."
+msgstr "Der Tankhügel ist halb sauber und sehr gut gespült."
+
+#: data/town_evenings.json:towns.tank_hill.caption
+msgid "Tank Hill. A good year for water."
+msgstr "Tankhügel. Ein guter Jahrgang Wasser."
+
+#: data/town_evenings.json:towns.lake_light.juno
+msgid "Nobody here can swim, so everybody came prepared."
+msgstr "Hier kann keiner schwimmen, also sind alle gut vorbereitet."
+
+#: data/town_evenings.json:towns.lake_light.half
+msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
+msgstr "In Seelicht hängt eine Badehose auf der Leine. Ich habe nicht gefragt, wem sie gehört."
+
+#: data/town_evenings.json:towns.lake_light.caption
+msgid "Lake Light. No one got wet."
+msgstr "Seelicht. Niemand wurde nass."
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
