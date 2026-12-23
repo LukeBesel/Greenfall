@@ -7,6 +7,7 @@ extends SceneTree
 ##   --tour-sites=1,4     site indices (default all)
 ##   --tour-level=1       base level while photographed (1 broken, 2 repaired, 5 restored)
 ##   --tour-views=NAME:BACK:YAW:UP;...   camera BACK m from the landmark, turned YAW degrees from the pad's side, UP m high
+##   --tour-cars          instead: the street of the first site with the most parked cars, and what they cost to draw
 ##   --tour-settle=S      wall seconds before each frame (default 4)
 ## No game class names in this file: a -s script compiles before the autoloads exist.
 
@@ -61,6 +62,10 @@ func _run() -> void:
 	var reach: Script = load("res://planet/sites/target_reach.gd")
 	var out: String = _arg("tour-out", "screenshots/tour/a")
 	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
+	if _hooks.call("has", "tour-cars"):
+		await _cars(so, sm, patch, eye, out)
+		quit(0)
+		return
 	var ids: PackedStringArray = _arg("tour-sites", "").split(",", false)
 	if ids.is_empty():
 		for i: int in sm.sites.size():
@@ -112,4 +117,66 @@ func _run() -> void:
 	print("[tour] done")
 	quit(0)
 	await _wall(3.0)
+	OS.kill(OS.get_process_id())
+
+
+## Looks along the row with the most parked cars, and prints the frame's triangles and draw calls
+## with the cars and without them.
+func _cars(so: Node, sm: Object, patch: Node3D, eye: Camera3D, out: String) -> void:
+	var site: int = int(_arg("tour-sites", "0"))
+	if sm.prefab(site) == null:
+		sm.build_hub(site)
+	var street: Node3D = null
+	while street == null or (street.get("_parking").cars as Array).is_empty() or street.get_node_or_null("Wheels") == null:
+		await process_frame
+		street = null
+		for n: Node in root.find_children("*", "Node3D", true, false):
+			if n.get_script() != null and str((n.get_script() as Script).resource_path).ends_with("/street_furniture.gd"):
+				if street == null or sm.pad_xf(site).origin.distance_to((n as Node3D).global_position) < sm.pad_xf(site).origin.distance_to(street.global_position):
+					street = n
+	var cars: Array = street.get("_parking").cars
+	var best: int = -1
+	var from := Vector3.ZERO
+	var dir := Vector3.ZERO
+	for c: Dictionary in cars:
+		var at: Vector3 = (c.upright as Transform3D).origin
+		for d: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+			var n: int = 0
+			for o: Dictionary in cars:
+				var to: Vector3 = (o.upright as Transform3D).origin - at
+				if to.length() < 90.0 and to.normalized().dot(d) > 0.85:
+					n += 1
+			if n > best:
+				best = n
+				from = at - d * 7.0 + Vector3.UP * 3.6
+				dir = d
+	var spot: Transform3D = street.global_transform
+	patch.call("place_on_sphere", so.globe.terrain.ground((spot * from).normalized()), spot.basis * dir)
+	eye.global_position = spot * from
+	eye.look_at(spot * (from + dir * 20.0 - Vector3.UP * 3.0), spot.basis.y)
+	eye.current = true
+	await _wall(float(_arg("tour-settle", "4")) + 6.0)
+	for l: Node in root.find_children("*", "CanvasLayer", true, false):
+		(l as CanvasLayer).visible = false
+	var views: Array[Node] = []
+	for nm: String in ["Saloons", "Hatches", "Vans", "Wheels", "Brakes", "SaloonsFar", "HatchesFar", "VansFar", "WheelsFar", "BrakesFar"]:
+		var v: Node = street.get_node_or_null(nm)
+		if v:
+			views.append(v)
+			var mm: MultiMesh = (v as MultiMeshInstance3D).multimesh
+			var t: int = (mm.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+			print("[cars] %s: %d drawn, %d triangles each" % [nm, mm.visible_instance_count, t])
+	print("[cars] site %d: %d cars, %d in view within 90 m" % [site, cars.size(), best])
+	# On, off, on again: the rest of the town keeps moving, so the two "on" frames show the noise.
+	for on: bool in [true, false, true]:
+		for v: Node in views:
+			(v as Node3D).visible = on
+		for k: int in 4:
+			await RenderingServer.frame_post_draw
+		print("[cars] frame %s cars: %d triangles, %d draw calls" % ["with" if on else "without",
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+	_hooks.call("save_viewport", "%s_cars.png" % out)
+	await _wall(1.0)
+	print("[tour] done")
 	OS.kill(OS.get_process_id())
