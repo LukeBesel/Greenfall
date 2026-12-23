@@ -71,7 +71,7 @@ func _take(f: SphereField, p: TrashPiles.Pile, n: int) -> void:
 			_so.collect_piece(pid)
 			if n % 4 == 0:
 				await get_tree().process_frame
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(1.0).timeout  # what lay on them has come down
 
 
 func _stand(d: Vector3, heading: Vector3) -> void:

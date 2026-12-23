@@ -60,7 +60,8 @@ var _worn := PackedFloat32Array()  # pid -> share of it taken, as drawn (0 = who
 var _jolts: Dictionary = {}        # pid -> seconds of the dip left
 var _sinks: Dictionary = {}        # pid -> seconds since swept (negative: waiting its turn)
 ## Pieces rolling down a heap after one under them was taken: pid -> [where it lay, seconds, how long].
-const ROLL_S: float = 0.62
+const ROLL_S: float = 0.36
+const ROLL_AGAIN_S: float = 0.16
 var _rolls: Dictionary = {}
 
 ## [planet-looks] The planet's junk coat (PlanetLook.junk_coat: dust, frost, salt, rust): rgb and
@@ -450,7 +451,12 @@ func _loosen(pid: int) -> void:
 	var n: int = 0
 	for p: int in sfield.loosen(pid, cam.global_position):
 		if old.has(p):
-			_rolls[p] = [old[p], -0.09 * n, ROLL_S]
+			# Down at once, a hair after each other. It used to wait 0.09 s a piece, and every pickup
+			# started all of them again: while Lumi scooped, what had lost its hold stayed in the air.
+			if _rolls.has(p):
+				_rolls[p] = [old[p], 0.0, ROLL_AGAIN_S]  # on its way already: on from where it is
+			else:
+				_rolls[p] = [old[p], -minf(0.015 * n, 0.12), ROLL_S]
 			n += 1
 	if n > 0:
 		Audio.pile(str(heap.spec()["sound"]), clampf(heap.top / 2.0, 0.1, 1.0), at)

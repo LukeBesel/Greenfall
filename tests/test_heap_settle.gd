@@ -194,6 +194,38 @@ func test_a_heap_spreads_and_stands_no_thin_tower() -> void:
 	assert_eq(moved, 0, "every piece is where the heap says it lies")
 
 
+## Lumi scooping without a pause: what lost its hold must be coming down all the while, not wait
+## for him to stop (each pickup used to start the fall of all of them again).
+func test_pieces_come_down_while_he_keeps_scooping() -> void:
+	var was: bool = Settings.reduced_motion
+	Settings.reduced_motion = false
+	var view := _view()
+	var f: SphereField = view.sfield
+	var p: TrashPiles.Pile = _heaps(f, 1)[0]
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.global_position = f.hex_center(p.cell) * 1.001
+	cam.make_current()
+	var worst: float = 0.0
+	var fell: int = 0
+	var ids: PackedInt32Array = p.pids.duplicate()
+	for k: int in mini(40, ids.size() - 5):  # from the bottom, eight a second, for five seconds
+		f.remove_piece(ids[k])
+		view.hide_piece(ids[k])
+		view.refresh_hex(p.cell)
+		fell = maxi(fell, view._rolls.size())
+		for t: int in 8:
+			view._animate_pieces(1.0 / 64.0)
+		for pid: int in view._rolls:
+			worst = maxf(worst, view._xf(pid).origin.length() - view._xf(pid, true).origin.length())
+	assert_gt(fell, 3, "pieces came loose")
+	assert_lt(worst, 0.6, "none is left behind in the air (%.2f m)" % worst)
+	for t: int in 40:
+		view._animate_pieces(1.0 / 64.0)
+	assert_eq(view._rolls.size(), 0, "all down within 0.6 s")
+	Settings.reduced_motion = was
+
+
 func test_what_lies_on_a_bitten_piece_comes_down_with_it() -> void:
 	var view := _view()
 	var f: SphereField = view.sfield
