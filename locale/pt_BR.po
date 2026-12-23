@@ -19966,6 +19966,30 @@ msgstr "Tidewell. Você guardou uma semente em segurança por 300 anos, Lumi. Ou
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "O mangue tem folhas novas. Achei algo nos registros. Os mineradores venderam o calor de Rime."
 
+#: data/story_arc.json:planets.tidewell.letter
+msgid "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+msgstr "O avô do Pim dizia que o mar voltaria se alguém desse um motivo a ele. Ele tinha razão."
+
+#: data/story_arc.json:planets.tidewell.three_quarters
+msgid "The water is clear down to the sand. I can see the old boat lanes from up here."
+msgstr "A água está clara até a areia. Daqui de cima dá para ver as antigas rotas dos barcos."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgstr "Lá vem a maré, Lumi. Só com água, mais nada."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Look at the reef. Every light down there is something alive."
+msgstr "Olhe o recife. Cada luz lá embaixo é algo vivo."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "The harbour radio can stop calling now. Someone came."
+msgstr "O rádio do porto já pode parar de chamar. Alguém veio."
+
+#: data/story_arc.json:planets.tidewell.finish_toast
+msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
+msgstr "Tidewell está limpo. A maré chega clara e o recife está iluminado."
+
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
 msgid "Wake the Quay Pump to push clean water through the mangroves."
 msgstr "Desperte a Bomba do cais para levar água limpa aos manguezais."
