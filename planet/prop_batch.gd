@@ -36,7 +36,7 @@ static func merge(root: Node3D) -> Dictionary:
 	if hidden.size() < 2:
 		return {"meshes": 0, "surfaces_out": 0}
 	var by_shadow: Dictionary = {}  # cast_shadow mode -> ArrayMesh
-	var made: Dictionary = {}  # ArrayMesh -> the arrays of its surfaces
+	var built: Dictionary = {}  # ArrayMesh -> the arrays of its surfaces
 	for key: Array in order:
 		var g: Dictionary = groups[key]
 		var am: ArrayMesh = by_shadow.get(g["shadow"])
@@ -44,12 +44,12 @@ static func merge(root: Node3D) -> Dictionary:
 			am = ArrayMesh.new()
 			by_shadow[g["shadow"]] = am
 		(g["st"] as SurfaceTool).commit(am)
-		(made.get_or_add(am, []) as Array).append((g["st"] as SurfaceTool).commit_to_arrays())
+		(built.get_or_add(am, []) as Array).append((g["st"] as SurfaceTool).commit_to_arrays())
 		am.surface_set_material(am.get_surface_count() - 1, g["mat"])
 	var n_out: int = 0
 	var made: Array[MeshInstance3D] = []
 	for mode: Variant in by_shadow:
-		AutoLod.later(by_shadow[mode], made[by_shadow[mode]])
+		AutoLod.later(by_shadow[mode], built[by_shadow[mode]])
 		var out := MeshInstance3D.new()
 		out.name = "%s%d" % [NODE_NAME, int(mode)]  # one per shadow mode: siblings must not share a name (Godot renames the second)
 		out.mesh = by_shadow[mode]
