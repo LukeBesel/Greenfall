@@ -200,7 +200,8 @@ static func progress(x: Dictionary) -> Vector2i:
 			return Vector2i(cds.filter(func(id: String) -> bool: return Tunes.is_found(id)).size(), maxi(cds.size(), 1))
 		"visions":
 			var seen: Array[String] = vision_ids(str(x.get("scope", "")))
-			return Vector2i(seen.filter(VisionTvs.is_found).size(), maxi(seen.size(), 1))
+			var found: Array[String] = VisionTvs.found_ids()
+			return Vector2i(seen.filter(func(id: String) -> bool: return id in found).size(), maxi(seen.size(), 1))
 		"ferry":
 			return Vector2i(ferry_found().size(), FieldRelics.catalog().size())
 		"flag":
@@ -648,7 +649,8 @@ func _next_vision() -> String:
 	var x: Dictionary = _x(_focus_id) if _focus_id != "" else {}
 	if str(x.get("kind", "")) != "visions":
 		return ""
-	var have: Array[String] = vision_ids(str(x.get("scope", ""))).filter(VisionTvs.is_found)
+	var found: Array[String] = VisionTvs.found_ids()
+	var have: Array[String] = vision_ids(str(x.get("scope", ""))).filter(func(id: String) -> bool: return id in found)
 	for id: String in have:
 		if not id in _watched:
 			return id

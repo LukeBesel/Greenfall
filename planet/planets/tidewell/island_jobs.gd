@@ -198,6 +198,9 @@ func _plan_spots() -> Array:
 	if posts != null and posts.hub_index == _site:
 		for s: Dictionary in posts.spots:
 			taken[int(s["hex"])] = true
+	var tv: Dictionary = VisionTvs.saved_spot(_site)
+	if not tv.is_empty():
+		taken[int(tv["hex"])] = true  # an old TV stands there
 	var open: Array[int] = _candidates(field, pad, taken, _step.get("shore", false))
 	var want: int = int(_step["count"])
 	var gap: float = float(_step.get("gap", 14.0))
