@@ -163,6 +163,10 @@ func open(_from_menu: bool = false) -> void:
 		add_child(_poser)
 		_poser.attach(model)
 		_snap["model_yaw"] = model.rotation.y
+		# The follow camera hides him when a wall presses it up against him, and so does the lens
+		# view. The game then stops, and he was missing from every photo.
+		_snap["model_shown"] = model.visible
+		model.visible = true
 	_build_view()
 	_build_ui()
 	_c_yaw = _t_yaw
@@ -193,6 +197,8 @@ func close() -> void:
 	var tree: SceneTree = get_tree()
 	tree.root.disable_3d = _snap.get("disable_3d", false)
 	if _poser:
+		if is_instance_valid(_poser.model):
+			_poser.model.visible = _snap.get("model_shown", true)  # the camera shows him again itself
 		_poser.restore()
 		_poser.queue_free()
 		_poser = null
