@@ -1627,6 +1627,9 @@ static func _town_route() -> bool:
 
 
 static func _scoop_piece(f: HexField, pid: int) -> void:
+	await _linger("piece")
+	if f.piece_alive[pid] != 1:  # a robot took it while he looked
+		return
 	var at: Vector3 = f.piece_pos[pid]
 	# A marked block can be behind a row of shops. Give the route around
 	# them time to finish before backing out and trying another piece.
@@ -1801,6 +1804,7 @@ static func _open_bench() -> void:
 		await _secs(0.8)
 		print("%s debug second E: open %s" % [TAG, str(scr.is_open)])
 	_check(scr.is_open, "bench: interacting at the bench opens the workbench")
+	await _linger("menu")
 
 
 ## [g4pad] The prompt line as the HUD shows it: the world's prompts are written "E   ..." and
@@ -1841,6 +1845,7 @@ static func _open_bay(site: int = -1) -> void:
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
+	await _linger("menu")
 
 
 ## Let the actual fleet clock finish the paid order. Closing the screen
@@ -1994,6 +1999,11 @@ static func _click(c: Control) -> void:
 	if hov == null or not (hov == c or c.is_ancestor_of(hov)):
 		_check(false, "click: pointer aimed at %s at %s in window %s hit %s" % [c.name, pos, vp.get_window().position, str(hov)])
 		return
+	if _slow() > 0.0:
+		await _linger("click")
+		if not is_instance_valid(c) or not c.is_visible_in_tree():
+			_check(false, "click: the control went away while the player read")
+			return
 	for down: bool in [true, false]:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
@@ -2014,9 +2024,63 @@ static func _click(c: Control) -> void:
 
 # --- Walking with the keys --------------------------------------------------------------------
 
+## --slow-player[=1.0]: a person rather than a script. They read each new card, look around now and then,
+## read a menu before a click, press a moment late, stop on the way and set off the wrong way one time in
+## four. The number stretches every pause (2 = twice as slow). Times are guesses at a first-time player.
+static var _rng := RandomNumberGenerator.new()
+static var _read_card: String = ""
+static var _lingered: float = 0.0  ## game seconds spent on all of it
+
+
+static func _slow() -> float:
+	return DevHooks.get_f("slow-player", 1.0) if DevHooks.has("slow-player") else 0.0
+
+
+static func _linger(why: String) -> void:
+	var k: float = _slow()
+	if k <= 0.0 or not is_instance_valid(_ob):
+		return
+	var s: float = 0.0
+	match why:
+		"piece":  # find the next piece and aim
+			s = _rng.randf_range(0.3, 1.0)
+			if _rng.randf() < 0.04:
+				s += _rng.randf_range(4.0, 10.0)
+		"use":
+			s = _rng.randf_range(0.4, 1.2)
+		"click":
+			s = _rng.randf_range(1.0, 2.5)
+		"menu":
+			s = _rng.randf_range(3.0, 7.0)
+		"walk":
+			s = _rng.randf_range(0.5, 2.0)
+	var card: String = str(_ob.current().get("id", ""))
+	if card != _read_card:
+		_read_card = card
+		s += _rng.randf_range(4.0, 7.0)
+	_lingered += s * k
+	_release_all()
+	await _secs(s * k)
+
+
+## The wrong way for a few seconds, then the marker again.
+static func _wrong_turn() -> void:
+	var s: float = _rng.randf_range(3.0, 7.0) * _slow()
+	var way: String = ["move_left", "move_right", "move_back"][_rng.randi() % 3]
+	_lingered += s
+	_hold_action(way, true)
+	await _secs(s)
+	_hold_action(way, false)
+
+
 ## Walks Lumi with W/A/S/D (camera frame) toward `to` until `arrived`. Sidesteps when blocked;
 ## after `max_s` he is put there (a FAIL: the walker could not get there).
 static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: float = 0.0, max_s: float = 40.0, scoop: bool = false) -> void:
+	if _slow() > 0.0 and not scoop and what != BACK_OUT and _flat(to.call() - _p.global_position).length() > 15.0:
+		await _linger("walk")
+		if _rng.randf() < 0.25 and not _across_water(to.call()):
+			await _wrong_turn()
+	var stop_in: float = _rng.randf_range(5.0, 12.0)  # --slow-player: seconds of walking until the next short stop
 	var t0: float = _gt()
 	var last: Vector3 = _p.global_position
 	var still: float = 0.0
@@ -2063,7 +2127,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			await _wait(_input_on, 150.0 if CradleAnswers.playing else 45.0)
 			if not _input_on():
 				_check(false, "walk: controls never returned on the way to %s" % what)
-				_tree.quit(1)
+				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
+					_tree.quit(1)
 				return
 			t0 += _gt() - held
 			print("%s controls returned after %.1f game s" % [TAG, _gt() - held])
@@ -2086,12 +2151,20 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			_stuck_report(what, at)
 			if _full:
 				_check(false, "walk: stuck trying to reach %s in %.0f s with the keys (%.1f m left)" % [what, max_s, _flat(at - _p.global_position).length()])
-				_tree.quit(1)
+				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
+					_tree.quit(1)
 				return
 			_check(false, "walk: could not get to %s in %.0f s with the keys (%.1f m left, stuck at %s, target %s; put there)" % [what, max_s, _flat(at - _p.global_position).length(), _yard(_p.global_position), _yard(at)])
 			_stand(at - _flat(at - _p.global_position).normalized() * maxf(stop_m, 1.0), at)
 			await _frames(4)
 			return
+		if _slow() > 0.0 and not scoop:
+			stop_in -= dt
+			if stop_in <= 0.0:
+				stop_in = _rng.randf_range(5.0, 12.0)
+				var stood: float = _gt()
+				await _linger("walk")
+				t0 += _gt() - stood
 		var tgt: Vector3 = to.call()
 		# The first search on a long trip ends before the yard loads.
 		# Plan again on open ground once the whole landing site fits.
@@ -2442,6 +2515,8 @@ static func _release_all() -> void:
 
 
 static func _tap(action: String) -> void:
+	if action == "interact":
+		await _linger("use")
 	await _tree.physics_frame
 	_send(action, true)
 	await _frames(6)
