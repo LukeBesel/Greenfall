@@ -50,7 +50,8 @@ uniform vec4 tint : source_color = vec4(0.35, 0.7, 1.0, 1.0);
 void vertex() {
 	// billboard round the instance origin, bobbing
 	float bob = sin(TIME * 3.0 + dot(MODEL_MATRIX[3].xyz, vec3(1.7, 2.3, 0.9))) * 0.08;
-	vec3 up_w = normalize(MODEL_MATRIX[1].xyz);
+	vec3 up_w = MODEL_MATRIX[1].xyz;
+	up_w *= inversesqrt(max(dot(up_w, up_w), 1e-12));  // no NaN for a mark with no size
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3] + vec4(up_w * bob, 0.0));
 	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 }
