@@ -963,6 +963,8 @@ func _seat_stations(dep: Node3D) -> void:
 	if p and p.anchor("stations") and p.anchor("recycler"):
 		var inv: Transform3D = (p.anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)).affine_inverse()
 		stations.seat(inv * p.anchor_local("stations").origin, inv * p.anchor_local("recycler").origin)
+	else:
+		stations.seat(Stations.CAMP_HOPPER_POS, Stations.CAMP_RECYCLER_POS)
 
 
 func interact_prompt() -> String:

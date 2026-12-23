@@ -540,7 +540,7 @@ const PLAN_FOOT: float = 0.8
 
 
 static func _on_plan(p: SitePrefab, nm: String) -> bool:
-	return VerdanceSite.START_YARD_ANCHORS.has(nm) and p.anchor(nm).position.distance_to(VerdanceSite.START_YARD_ANCHORS[nm][0]) < 0.05
+	return not p.planet_id in VerdanceSite.CAMP_YARDS and VerdanceSite.START_YARD_ANCHORS.has(nm) and p.anchor(nm).position.distance_to(VerdanceSite.START_YARD_ANCHORS[nm][0]) < 0.05
 
 
 static func _clear_of(at: Vector3, rad: float, others: Array) -> bool:

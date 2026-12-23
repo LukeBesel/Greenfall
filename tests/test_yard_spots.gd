@@ -103,6 +103,15 @@ func test_a_start_yard_with_a_scale_of_its_own_takes_the_feeder_along() -> void:
 	assert_almost_eq(p.anchor_local("recycler").origin, frame * Stations.RECYCLER_POS, Vector3.ONE * 0.01)
 
 
+func test_the_camp_yards_keep_the_spots_they_had() -> void:
+	for planet: String in VerdanceSite.CAMP_YARDS:
+		var plan: Dictionary = VerdanceSite.start_yard_plan(planet)
+		assert_eq(plan["nursery"][0], Vector3(-7.5, 0, -5.5))
+		assert_false(plan.has("recycler"), "it hangs off the scale")
+		assert_eq(plan["depot"], VerdanceSite.START_YARD_ANCHORS["depot"])
+	assert_eq(VerdanceSite.start_yard_plan("ochre"), VerdanceSite.START_YARD_ANCHORS)
+
+
 class OwnScale:
 	extends Node3D
 	func anchors() -> Dictionary:

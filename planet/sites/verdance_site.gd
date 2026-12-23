@@ -223,6 +223,31 @@ const START_YARD_ANCHORS: Dictionary = {
 	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
 }
 
+## Rime's and Tidewell's own camp buildings stand on the ground this plan uses, so their start yards
+## keep the spots they had until those planets have a plan of their own (--yard-spots shows what is in
+## the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
+const CAMP_YARDS: Array[String] = ["rime", "tidewell"]
+const CAMP_YARD_ANCHORS: Dictionary = {
+	"stations": [Vector3(16.5, 0, 1.5), 0.0],
+	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
+	"composter": [Vector3(8.5, 0, 3.8), -PI * 0.5],
+	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5],
+	"camera_bot": [Vector3(-5.0, 0, -2.0), PI * 0.5],
+	"nursery": [Vector3(-7.5, 0, -5.5), PI * 0.5],
+	"lamps_0": [Vector3(-3.6, 0, -10.0), 0.0],
+	"lamps_1": [Vector3(3.6, 0, -10.0), 0.0],
+}
+
+
+## The start yard's plan on a planet: {name: [Vector3, yaw]}.
+static func start_yard_plan(planet: String) -> Dictionary:
+	if not planet in CAMP_YARDS:
+		return START_YARD_ANCHORS
+	var plan: Dictionary = START_YARD_ANCHORS.merged(CAMP_YARD_ANCHORS, true)
+	plan.erase("bench")  # the site's own default
+	plan.erase("recycler")
+	return plan
+
 
 ## Half-size of the built area (m).
 func extent() -> float:

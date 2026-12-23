@@ -13,6 +13,9 @@ extends Node3D
 ## (0, 0, -1.8)). A base with "stations" and "recycler" anchors says so itself (seat).
 const HOPPER_POS := Vector3(6.4, 0.0, -0.2)
 const RECYCLER_POS := Vector3(8.6, 0.0, -4.5)
+## Without those anchors (VerdanceSite.CAMP_YARDS).
+const CAMP_HOPPER_POS := Vector3(7.0, 0.0, -0.8)
+const CAMP_RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
 const SCALE_POS := Vector3(0.0, 0.0, -1.8)
 const DEMO_BALER_POS := Vector3(-5.8, 0.0, -2.2)
 const FRONTIER_REFRESH_MS := 3000
@@ -63,7 +66,7 @@ func _ready() -> void:
 
 
 ## Stands the hopper and the recycler on these spots (this node's frame), the belts between them.
-## Bales riding the belts go back on the pad.
+## Bales riding the belts keep their place on them.
 func seat(hopper: Vector3, recycler_spot: Vector3) -> void:
 	hopper.y = 0.0
 	recycler_spot.y = 0.0
