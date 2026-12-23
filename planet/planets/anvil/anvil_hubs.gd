@@ -2689,11 +2689,15 @@ static func _kiln_street(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 
 # --- lantern_court -----------------------------------------------------------------------------
 
+## Deep amber: the kit's warm trim washes out to white on panes this big in daylight.
+const LANTERN_GLOW: String = "trim:#9a3e0a"
+
+
 ## A hanging lantern at p (its top): cap, a warm pane box, a base plate. Dark when ruined.
 static func lantern(b: KitMesh.Builder, p: Vector3, s: float) -> void:
 	var broken: bool = b.state == "broken"
 	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.27, 0, 1), Vector3(0.05, 0.17, 0), Vector3(0, 0.17, 0)]), 4), Transform3D(Basis.from_scale(Vector3.ONE * s), p - Vector3(0, 0.17 * s, 0)))
-	b.box("rusty" if broken else "trim:warm", Vector3(0.24, 0.3, 0.24) * s, x(p - Vector3(0, 0.34 * s, 0)), 0.02 * s)
+	b.box("rusty" if broken else LANTERN_GLOW, Vector3(0.24, 0.3, 0.24) * s, x(p - Vector3(0, 0.34 * s, 0)), 0.02 * s)
 	b.box("dark_steel", Vector3(0.3, 0.04, 0.3) * s, x(p - Vector3(0, 0.51 * s, 0)), 0.01)
 
 
@@ -2730,7 +2734,7 @@ static func great_lantern(b: KitMesh.Builder, c: Vector3, sc: float = 1.0) -> vo
 		b.add("dark_steel", KitMesh.bevel_cylinder(0.35, 2.4, 0.05, 6), t * x(Vector3(0, hy + 0.3, 0)))
 		b.add("rusty", KitMesh.lathe(PackedVector3Array([Vector3(r0, 0, 1), Vector3(r1, hh, 1), Vector3(r1 - 0.06, hh, 1), Vector3(r0 - 0.06, 0, 1)]), 4, 240.0), t * x(Vector3(0, hy + 0.2, 0)))
 	else:
-		b.add("trim:warm", KitMesh.lathe(glow, 6), t * x(Vector3(0, hy + 0.2, 0)))
+		b.add(LANTERN_GLOW, KitMesh.lathe(glow, 6), t * x(Vector3(0, hy + 0.2, 0)))
 	for k2: int in 6:
 		var a2: float = TAU * k2 / 6.0
 		var d2 := Vector3(cos(a2), 0, sin(a2))
