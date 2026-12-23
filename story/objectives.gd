@@ -79,17 +79,7 @@ func _ready() -> void:
 	_drop_planting_steps()  # [v13goals]
 	_journey_steps()  # [journey]
 	_uncount_grant()  # [v9b]
-	# The three new routes replace the shared Verdance tutorial. An old
-	# numeric index has no meaning here. _catch_up restores the first unmet
-	# step from saved hub counts, clean shares and rocket tier, without rewards.
-	# v2: the signal tower became the second step, so the index moved again.
-	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
-		GameState.flags["local_route_v2"] = true
-		step = 0
-	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
-		GameState.flags["local_route_v2"] = true
-		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
-			step += 1
+	_follow_route()  # [planet-guide]
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step
@@ -119,6 +109,31 @@ func _ready() -> void:
 			(intro as Intro).finished.connect(_after_intro.bind(intro))
 		else:
 			_brief_after(2.0)
+
+
+## [planet-guide] A planet with its own route (data/planets/<id>/route.json) saves the route's step
+## ids beside the step number, so its steps can be added, moved or dropped freely. When the route has
+## changed since the save, the card goes back to the first step that is neither met nor done before
+## (_catch_up, without rewards). A save from before the ids knows only what it has met.
+func _follow_route() -> void:
+	if not PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array:
+		return
+	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
+	var old: Array = GameState.flags.get("route_ids", [])
+	if old == ids:
+		return
+	var passed: Array = GameState.flags.get("route_done", [])
+	for id: Variant in old.slice(0, step):
+		if id not in passed:
+			passed.append(id)
+	GameState.flags["route_done"] = passed
+	GameState.flags["route_ids"] = ids
+	step = 0
+
+
+## A step the player finished before the route changed. It is not asked for twice.
+func _done_before(def: Dictionary) -> bool:
+	return str(def.get("id", "")) in (GameState.flags.get("route_done", []) as Array)
 
 
 ## [v8bot] Owner: a Scoopie just goes and cleans on its own, so the story no longer asks the
@@ -253,7 +268,7 @@ func _veteran() -> bool:
 ## Completes, silently, every objective that already holds (loading a save).
 ## [chapters] The chapters passed on the way count as seen: a load never plays a chapter's moment.
 func _catch_up() -> void:
-	while step < chain.size() and value_of(chain[step]) >= target_of(chain[step]):
+	while step < chain.size() and (_done_before(chain[step]) or value_of(chain[step]) >= target_of(chain[step])):
 		# The scale banks the third sale before the card's next refresh. If
 		# saved in that interval, finish the active lesson in play so complete()
 		# can pay its Perfect once. Leave older backlogs silent.
@@ -267,7 +282,7 @@ func _catch_up() -> void:
 	_see_chapters(_chapter_here())
 	# On Continue the HUD binds before our first process tick. Restore
 	# the return route before an unfinished starter sale takes its place.
-	if step >= chain.size() and Homeward.drive() >= 5 and Homeward.current_planet() == 0:
+	if step >= chain.size() and Homeward.drive() >= 5 and (Homeward.current_planet() == 0 or Goals.can_revisit(Homeward.current_planet())):
 		_refresh_route()
 
 
@@ -405,27 +420,30 @@ static func _onward_flight() -> Dictionary:
 func _refresh_route() -> void:
 	var settled := step >= chain.size()
 	var gi := _goal_index() if settled else -1
-	var back: bool = settled and Homeward.drive() >= 5 and Homeward.current_planet() == 0 \
-		and "home_land_1" in GameState.flags.get("goals_done", [])
+	var k := Homeward.current_planet()
+	var back: bool = settled and (Goals.can_revisit(k) if k > 0 else Homeward.drive() >= 5 and k == 0 \
+		and "home_land_1" in GameState.flags.get("goals_done", []))
 	var pending: Dictionary = goals().chain[gi] if back and gi >= 0 else {}
-	var survey := str(pending.get("id", "")).begins_with("verdance_return_")
-	var local_done: bool = settled and (gi < 0 or (back and not survey))
+	var survey := Goals.is_return(str(pending.get("id", "")))
+	# Only Verdance's list has optional challenges to leave behind.
+	var local_done: bool = settled and (gi < 0 or (k == 0 and back and not survey))
 	var route := _onward_flight() if settled else {}
 	if route.is_empty():
 		route = home_route(Homeward.drive() >= 6 and Homeward.at_home_site(world), local_done)
 	var visit := -1
-	if back and pending.get("key") != "drive_tier" and StoryArc.can_revisit_verdance() \
+	if back and pending.get("key") != "drive_tier" and Goals.can_revisit(k) \
 			and (route.is_empty() or route.get("type") == "planet_pct"):
 		var sites := OrbitSites.of(world)
 		var here := sites.purpose.site if sites and sites.purpose else -1
-		if here > 0 and not HubPlan.is_main("verdance", here) and not HubPlan.woken(here) \
-				and HubPlan.listed("verdance", here) and not sites.purpose.current_step(here).is_empty():
+		var planet := PlanetSteps.planet()
+		if here > 0 and not HubPlan.is_main(planet, here) and not HubPlan.woken(here) \
+				and HubPlan.listed(planet, here) and not sites.purpose.current_step(here).is_empty():
 			visit = here
 			route = {}
 			if not sites.purpose.woke.is_connected(_on_yard_woken):
 				sites.purpose.woke.connect(_on_yard_woken)
 		elif not survey and route.is_empty():
-			route = _return_trip()
+			route = _return_trip() if k == 0 else {}
 			if route.is_empty():
 				route = _return_yard(gi)
 	elif not settled and yard_survey(chain[step]):
@@ -464,9 +482,15 @@ func _on_yard_woken(site: int) -> void:
 ## Keep that starter goal payable, but use Juno's real flight choices for
 ## the card after a paid survey. Continue rebuilds the offer from the pad.
 func _return_yard(gi: int) -> Dictionary:
+	var k := Homeward.current_planet()
+	if k > 0:  # another planet's own goals come first, then a base to wake, then its land
+		if gi >= 0:
+			return {}
+		var trip := _return_flight(gi)
+		return trip if not trip.is_empty() else _land_work(k)
 	var job: Dictionary = GameState.flags.get("verdance_return_job", {})
 	var paid := str(job.get("id", ""))
-	if not paid.begins_with("verdance_return_") or paid not in GameState.flags.get("goals_done", []):
+	if not Goals.is_return(paid) or paid not in GameState.flags.get("goals_done", []):
 		return {}
 	var all_awake := HubPlan.next_site("verdance") < 0
 	# Only a starter goal can yield to a flight. Once every pad is
@@ -496,6 +520,11 @@ func _return_yard(gi: int) -> Dictionary:
 				and fleet.crew_size("clean") > 0:
 			survey["_drill_option"] = StoryArc.tool_goal("deep_drill")
 		return survey
+	return _return_flight(gi)
+
+
+## The side base Juno would fly to next, as the card's step ({} when there is none).
+func _return_flight(gi: int) -> Dictionary:
 	var juno := GlimDirector.of(world)
 	var stop := juno.guide.return_stop(world, true) if juno else {}
 	if stop.is_empty():
@@ -547,28 +576,7 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
 					return {"id": "home_restore", "type": "ending", "_ending": true, "_home_route": true,
 						"text": TranslationServer.translate("Fly to %s") % Homeward.planet_name(owed),
 						"desc": StoryArc.gives_text(owed)}
-				# The local story can end at 15%. A return visit still
-				# needs a land target until the planet is finished.
-				var work := {"id": "home_restore", "_home_route": true}
-				var cap := Homeward.cap_for(here)
-				var share := Homeward.clean_share(here)
-				if share < cap - Homeward.SHARE_EPS:
-					work["type"] = "planet_pct"
-					# Give the compact card a reachable milestone even when the
-					# remaining survey spans most of the planet.
-					var mark := mini(roundi(cap * 100.0), (floori(share * 20.0 + 0.000001) + 1) * 5)
-					work["target"] = mark / 100.0
-					work["text"] = TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [mark, Homeward.planet_name(here), floori(share * 100.0 + 1e-8)]
-					work["desc"] = TranslationServer.translate("Restore %s to %d%% (%d%%)") % [Homeward.planet_name(here), roundi(cap * 100.0), floori(share * 100.0 + 1e-8)]
-				else:
-					work["type"] = "ending"
-					work["_ending"] = true
-					var needs_tool := cap < 1.0 and not Homeward.restored(here)
-					var tool := Homeward.blocking_tech(here) if needs_tool else ""
-					var next := Homeward.planet_index(str(Homeward.tech_def(tool).planet)) if needs_tool else StoryArc.next_unfinished()
-					work["text"] = TranslationServer.translate("Fly to %s") % Homeward.planet_name(next)
-					work["desc"] = Homeward.tech_hint(tool) if needs_tool else StoryArc.route_hint()
-				return work
+				return _land_work(here)
 	var id := "home_drive_7"
 	var title := "Build the Homeward rocket"  # l10n
 	if not at_yard:
@@ -583,6 +591,33 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
 			title = "Plant the last seed"  # l10n
 	return {"id": id, "type": "ending", "_ending": true, "_home_route": true,
 		"text": title, "desc": StoryArc.route_hint()}
+
+
+## The land goal of a planet whose own steps are done: the next five percent, or the trip for the
+## tool that lifts its limit.
+static func _land_work(here: int) -> Dictionary:
+	# The local story can end at 15%. A return visit still
+	# needs a land target until the planet is finished.
+	var work := {"id": "home_restore", "_home_route": true}
+	var cap := Homeward.cap_for(here)
+	var share := Homeward.clean_share(here)
+	if share < cap - Homeward.SHARE_EPS:
+		work["type"] = "planet_pct"
+		# Give the compact card a reachable milestone even when the
+		# remaining survey spans most of the planet.
+		var mark := mini(roundi(cap * 100.0), (floori(share * 20.0 + 0.000001) + 1) * 5)
+		work["target"] = mark / 100.0
+		work["text"] = TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [mark, Homeward.planet_name(here), floori(share * 100.0 + 1e-8)]
+		work["desc"] = TranslationServer.translate("Restore %s to %d%% (%d%%)") % [Homeward.planet_name(here), roundi(cap * 100.0), floori(share * 100.0 + 1e-8)]
+	else:
+		work["type"] = "ending"
+		work["_ending"] = true
+		var needs_tool := cap < 1.0 and not Homeward.restored(here)
+		var tool := Homeward.blocking_tech(here) if needs_tool else ""
+		var next := Homeward.planet_index(str(Homeward.tech_def(tool).planet)) if needs_tool else StoryArc.next_unfinished()
+		work["text"] = TranslationServer.translate("Fly to %s") % Homeward.planet_name(next)
+		work["desc"] = Homeward.tech_hint(tool) if needs_tool else StoryArc.route_hint()
+	return work
 
 
 func _ending_now() -> bool:
@@ -662,7 +697,7 @@ func current() -> Dictionary:
 			var order: Dictionary = (world.fleet as SphereFleet).bay_orders().get(site_key, {})
 			if not order.is_empty() and chain[step].get("key") in ["any", order.type]:
 				return _order_card(chain[step], order, site_key)
-			if chain[step].get("id") == "tw_crew10":
+			if chain[step].has("_planet") and chain[step].get("key") == "any":
 				var hiring: Dictionary = chain[step].duplicate()
 				if here < 0:
 					hiring["_await_yard"] = true
@@ -670,12 +705,12 @@ func current() -> Dictionary:
 					return hiring
 				if here > 0 and not BotBay.built(site_key):
 					hiring["_bay_plot"] = here
-					hiring["_yard_price"] = FarYard.cost("tidewell", "bot_bay")
+					hiring["_yard_price"] = FarYard.cost(PlanetSteps.planet(), "bot_bay")
 					hiring["desc"] = tr("Build the Bot Bay on the marked spot.")
 					if parts_only_short(hiring._yard_price):
 						hiring["desc"] = tr("Find Parts in junk to build the Bot Bay.")
 					elif not GameState.can_afford_all(hiring._yard_price):
-						hiring["desc"] = tr("Sell bales at the scale for %s.") % Currencies.local_unit("tidewell")
+						hiring["desc"] = tr("Sell bales at the scale for %s.") % Currencies.local_unit(PlanetSteps.planet())
 				else:
 					hiring["desc"] = tr("Build a robot at the Bot Bay. Come back to release it.")
 				return hiring
@@ -694,8 +729,8 @@ func current() -> Dictionary:
 			var trip: Dictionary = chain[step].duplicate()
 			trip["desc"] = tr("Fly to %s. Open Upgrades at the workbench.") % HubPlan.hub_name(home.purpose.planet, 0)
 			return trip
-		# Keep the Dredger as the saved step while its workshop is missing.
-		if chain[step].get("id") == "tw_dredger" and not BotBay.built():
+		# Keep a named robot (Tidewell's Dredger) as the saved step while its workshop is missing.
+		if chain[step].has("_planet") and chain[step].get("type") == "robot" and not BotBay.built():
 			var sites: OrbitSites = OrbitSites.of(world)
 			if not sites or not sites.purpose or sites.purpose.site <= 0:
 				var bay: Dictionary = chain[step].duplicate()
@@ -720,7 +755,7 @@ func current() -> Dictionary:
 			return _bay_card(chain[step])
 		if chain[step].get("id") == "robot" and chain[step].get("key") == "any":
 			return _bay_card(chain[step])
-		if chain[step].get("id") in ["hex3", "hex10"]:
+		if crew_lesson(chain[step]):
 			return _first_crew_card(chain[step])
 		if chain[step].get("id") == "robot2" and chain[step].get("key") == "any":
 			if not _driver_as_partner():
@@ -740,8 +775,8 @@ func current() -> Dictionary:
 		var fd: Dictionary = _far_step(chain[step])
 		if not fd.is_empty():  # [v13goals] at the far base: the card says what to do there now
 			return _far_card((chain[step] as Dictionary).duplicate(), fd)
-		if _survey_route.finishes_planet(chain[step]):  # O037: the last cells can lie past the 14-ring beam
-			var whole := _survey_route.task((chain[step] as Dictionary).duplicate(), world)
+		if _survey_route.surveys(chain[step], PlanetSteps.planet()):  # O037: the last cells can lie past the 14-ring beam
+			var whole := _survey_route.task(_travel_step(chain[step]).duplicate(), world)
 			if int(whole.get("_survey_cell", -1)) >= 0 or whole.has("_survey_stop"):
 				return whole
 		return _travel_step(chain[step])
@@ -760,7 +795,7 @@ func current() -> Dictionary:
 	d["desc"] = (tr("Reward: %s") % rw) if rw != "" else ""
 	if d.get("type") == "tier" and world.get("fleet") is Fleet:
 		d["_tier_offer"] = BenchBots.tier_offer(world.get("fleet"), d)
-	var why: String = goal_reason(d)  # [v6story] the in-world reason first, then the reward
+	var why: String = str(d["why"]) if d.has("why") else goal_reason(d)  # [v6story] the in-world reason first, then the reward
 	if d.get("key") == "shards_found" and _shard_rocket() is Vector3:
 		var home := HubPlan.hub_name(PlanetSteps.planet(), 0)
 		why = tr("Back to %s") % home if home != "" else tr("The rocket waits on the pad. Home is first on its list.")
@@ -909,6 +944,23 @@ func _hire_gap(def: Dictionary, model: String, price: Dictionary, tip: String = 
 	return card
 
 
+## A "clean N hexes" step that can also suggest the next hire: Verdance's two, and another planet's own.
+static func crew_lesson(def: Dictionary) -> bool:
+	return def.get("id") in ["hex3", "hex10"] or (def.has("_planet") and def.get("key") == "hexes_cleaned" and PlanetSteps.guided(def["_planet"]))
+
+
+## Another planet's own base level or rocket upgrade: the bills Verdance's last two bases save for.
+static func base_bill(d: Dictionary) -> bool:
+	return d.has("_planet") and PlanetSteps.guided(d["_planet"]) and (d.get("type") == "hub_level" or d.get("key") == "rocket_tier")
+
+
+## "Sell bales at the scale for cubes." in this planet's own money.
+static func sell_tip() -> String:
+	if Currencies.local_is_cubes():
+		return TranslationServer.translate("Sell bales at the scale for cubes.")
+	return TranslationServer.translate("Sell bales at the scale for %s.") % Currencies.local_unit()
+
+
 ## Offer the next useful hire without changing the cleanup counter,
 ## route or price. The player can finish the blocks first.
 func _first_crew_card(def: Dictionary) -> Dictionary:
@@ -919,7 +971,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 	var why := ""
 	if fleet.crew_size("haul") > 0:
 		why = tr("Your crew can clean and sell bales without you.")
-	elif def.get("id") == "hex10":
+	elif def.get("id") != "hex3":
 		# Keep the cleanup target. The Bay is an option, even if Juno's
 		# one-time line has passed or subtitles were disabled on a reload.
 		if not Research.robot_unlocked("haulbug"):
@@ -935,13 +987,14 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		var parts := fleet.build_parts("haulbug")
 		var funded := GameState.can_afford("cubes", cubes)
 		var short_parts := not GameState.can_afford("parts", parts)
-		if (not funded or short_parts) and PlanetSteps.planet() == "verdance" and fleet.crew_size("clean") > 0 \
+		if (not funded or short_parts) and fleet.crew_size("clean") > 0 \
 				and fleet.join_crew("haulbug") != "" and value_of(def) < target_of(def):
 			var bill := {"cubes": cubes.to_float(), "parts": parts.to_float()}
 			if not funded:
 				var tip := tr("Sell bales at the scale while your crew cleans.")
 				if short_parts and HexSalvage.per_hex() > 0:
-					tip = tr("Clean new hexes for Parts. Sell bales for cubes.")
+					tip = tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+						else tr("Clean new hexes for Parts.") + " " + sell_tip()
 				return _hire_gap(def, tr("Haul Bug"), bill, tip)
 			# The optional scanner detour is useful only once the sales are done.
 			var parts_tip := tr("Clean new hexes for Parts.") if HexSalvage.per_hex() > 0 else ""
@@ -1180,9 +1233,9 @@ func restore_away_hexes(sm: SiteManager) -> void:
 	for i: int in range(step, chain.size()):
 		var d: Dictionary = chain[i]
 		var id := str(d.get("id", ""))
-		if id not in ["ochre_depot", "tw_pad", "tw_hex25", "rime_camp", "anvil_gate"] or d.get("_planet") != sm.planet_id:
+		if d.get("key") != "hexes_cleaned" or d.get("_planet") != sm.planet_id:
 			continue
-		var home := id != "tw_hex25"
+		var home := not chain.slice(0, i).any(PlanetSteps.is_hub_step)  # before the first flight: the landing yard's
 		var counts := sm.region_counts(0) if home else sm.planet_counts()
 		if counts.x == 0:
 			continue
@@ -1218,7 +1271,7 @@ func restore_away_hexes(sm: SiteManager) -> void:
 	# A save between a clean and the card refresh can reach a hire in
 	# _ready(), before the paid crew exists. Recheck it before showing the Bay.
 	if revealed and step < chain.size() and (_away_hexes.has(chain[step]["id"]) \
-			or (sm.planet_id == "verdance" and chain[step]["id"] in ["robot", "robot2", "haul"])):
+			or chain[step].get("type") == "robot"):
 		var prior := step
 		_catch_up()
 		if step != prior:
@@ -1388,13 +1441,12 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 static func yard_survey(def: Dictionary) -> bool:
 	# A visit can straddle a milestone. Keep guiding the local repair even
 	# when the final stretch no longer advertises optional flights.
-	return offers_survey_flight(def) or def.get("id") in [
-		"ochre_exit", "tw_pct20", "tw_pct25", "rime_exit", "anvil_power", "anvil_restore"
-	]
+	return def.get("type") == "planet_pct" and def.has("_planet")
 
 
+## A percent step with more bases after it on the planet's own route (PlanetSteps.expand_own).
 static func offers_survey_flight(def: Dictionary) -> bool:
-	return def.get("id") in ["ochre_power", "tw_pct10", "tw_pct15", "rime_pipes", "anvil_trail"]
+	return def.get("_flights", false)
 
 
 ## Keep Juno's optional invitation and the rocket's default button together.
@@ -1521,7 +1573,7 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 			return [1.0, "%.2f%% / %d%%" % [tgt * 100.0, roundi(tgt * 100.0)]]
 		return survey_progress(_survey_counts, tgt, expanded)
 	var v: float = minf(value_of(def), tgt)
-	if v < tgt and def.get("id") in ["hex3", "hex10"] and def.get("key") == "hexes_cleaned":
+	if v < tgt and crew_lesson(def) and def.get("key") == "hexes_cleaned":
 		return [(v + _block_work()) / tgt, "%d / %d" % [int(v), int(tgt)]]
 	if v < tgt and str(def.get("type", "")) in ["stat", "robot", "hub_level", "upgrade", "tower", "flag", "build"]:
 		# [v6pace] Saving up for the step's price: cubes toward it, a number that goes up (owner: a
@@ -1620,7 +1672,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 		return {}
 	if key == "hubs_seen":
 		# Optional stops can fill a tier earlier than the normal story order.
-		if hp.planet == "verdance" and sid.begins_with("hub_fly_") and Hub.rocket_built():
+		if (hp.planet == "verdance" or def.get("_planet") == hp.planet) and sid.begins_with("hub_fly_") and Hub.rocket_built():
 			var target := plan_site(int(sid.get_slice("_", 2)))
 			if target > 0 and not HubPlan.seen(target) and not HubPlan.woken(target) and hp.needs_supply_upgrade(target):
 				return {"text": hp.limit_text(), "upgrade": true}
@@ -1661,17 +1713,17 @@ func _far_step(def: Dictionary) -> Dictionary:
 		if ruin.has("price"):
 			var repair := {"text": tr("Repair a ruined outpost.") if need == 1 else txt, "outpost": ruin,
 				"have": int(st["have"]), "need": need, "price": ruin["price"], "saving": tr("Save up to repair the outpost.")}
-			if hp.planet == "verdance" and need == 1:
+			if PlanetSteps.guided(hp.planet) and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
 	if st["do"] == "build":
 		var machine := str(st["id"])
 		var build := {"text": txt, "price": FarYard.cost(hp.planet, machine),
 			"saving": tr("Save up for %s.") % FarYard.title(machine)}
-		if hp.planet == "verdance":
+		if PlanetSteps.guided(hp.planet):
 			build["offer"] = tr("Build %s") % FarYard.title(machine)
 		return build
-	if st["do"] == "wake" and hp.planet == "verdance" and not hp.needs_supply_upgrade(hp.site):
+	if st["do"] == "wake" and PlanetSteps.guided(hp.planet) and not hp.needs_supply_upgrade(hp.site):
 		return {"text": txt, "offer": tr("Wake %s") % HubPlan.landmark_name(hp.planet, hp.site)}
 	if st["do"] == "robot" and world.get("fleet") is Fleet:
 		if world.fleet is SphereFleet:
@@ -1681,7 +1733,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 		var hire := BenchBots.local_hire_offer(world.get("fleet"), hp.planet)
 		if not hire.is_empty():
 			var order := {"text": txt, "saving": tr("Save up for a local robot."), "price": hire.price}
-			if hp.planet == "verdance":
+			if PlanetSteps.guided(hp.planet):
 				order["offer"] = tr("Bot Bay") + "  ·  " + tr(str(Economy.robots[hire.id].name))
 			return order
 	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
@@ -1808,6 +1860,8 @@ func _refresh() -> void:
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
+	if situation == "" and _stuck_on != "" and _stuck_on == str(def.get("id", "")):
+		situation = glyphs(tr(str(def.get("hint", ""))))
 	_walk_beats(def)  # [journey]
 	if def.is_empty() or (_hold > 0.0 and not _keep_survey_hex(def)):
 		_set_hex(-1)
@@ -1858,6 +1912,8 @@ func complete() -> void:
 	# Don't point back to the Bay or play a second completion on the next tick.
 	if step < chain.size() and chain[i].get("id") in ["hex3", "hex10"] \
 			and chain[step].get("id") in ["robot2", "haul"] and value_of(chain[step]) >= target_of(chain[step]):
+		step += 1
+	while step < chain.size() and _done_before(chain[step]):
 		step += 1
 	if offers_survey_flight(chain[i]):
 		# Early flights and repairs already had their moment and their gift.
@@ -1923,13 +1979,13 @@ func _complete_goal() -> void:
 		g.quiet = true
 	g.complete(gi)
 	g.quiet = was_quiet
-	if _goal_seen == gi and str(g.chain[gi].id).begins_with("verdance_return_"):
+	if _goal_seen == gi and Goals.is_return(str(g.chain[gi].id)):
 		# Offer the next stop only after an earned survey, never on Continue.
 		return_invite_until_ms = Time.get_ticks_msec() + RETURN_INVITE_MS
 	if g.chain[gi].get("id") == "pct_21" and Homeward.first_repair_route():
 		# This is the 13% goal. A load that folds an old goal skips the cue.
 		StoryArc.preview_leave(0, _wren())
-	var pay_on_card: bool = _goal_seen == gi and g.chain[gi].get("type") == "planet_pct" and rw != "" and PlanetSteps.planet() == "verdance"
+	var pay_on_card: bool = _goal_seen == gi and g.chain[gi].get("type") == "planet_pct" and rw != "" and PlanetSteps.guided()
 	var next_survey := ""
 	if _goal_seen == gi and target_hex >= 0:
 		next_survey = {"pct_17": "pct_21", "pct_21": "pct_25"}.get(g.chain[gi].id, "")
@@ -2006,6 +2062,7 @@ var chimes: int = 0  ## finished steps that played their chime (tests)
 var _nudge_t: float = 0.0
 var _nudge_gap: float = 0.0
 var _nudge_sig: String = ""
+var _stuck_on: String = ""  ## the route step whose own "hint" is on the card since a nudge
 
 
 ## What counts as doing something for the step: its place on the timeline, its count, and Lumi's
@@ -2051,6 +2108,8 @@ func _nudge_tick(dt: float, def: Dictionary) -> void:
 		_nudge_t = 0.0
 		_nudge_gap = NUDGE_GAP_S
 		nudges += 1
+		if def.has("_planet") and def.has("hint") and PlanetSteps.guided():
+			_stuck_on = str(def.get("id", ""))
 		if waypoint:
 			waypoint.pulse()
 		nudged.emit()
@@ -2614,12 +2673,14 @@ func step_target(def: Dictionary) -> Dictionary:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
 		"robot":
-			if def.get("id") == "tw_dredger" and bench_short(def):
+			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
+			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
+			if own != "" and bench_short(def):
 				# A new planet has no tower yet: the Bay's first blocker is bought at the bench too.
 				var no_tower := SignalTower.tier() < 1
 				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "signal_tower" if no_tower else "bot_bay"]}
 			else:
-				out = {"to": "bench", "row": ["bots", "build_dredger" if def.get("id") == "tw_dredger" else ""]}
+				out = {"to": "bench", "row": ["bots", "build_" + own if own != "" else ""]}
 		"tier":
 			var offer: Dictionary = def.get("_tier_offer", {})
 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
@@ -3165,8 +3226,8 @@ func chapter() -> int:
 
 ## "Chapter 3 · The first crew", or "" on a planet without chapters.
 func chapter_label() -> String:
-	# Ochre has no chapter headings. Keep the underlying survey visible
-	# in expanded Goals while the card tracks this town's local work.
+	# On an early visit keep the underlying survey visible in expanded
+	# Goals, in the chapter's place, while the card tracks this town's local work.
 	if _visiting_yard > 0 and step < chain.size() and yard_survey(chain[step]):
 		return task_title(chain[step])
 	return Chapters.label(chapter()) if _home_route.is_empty() else ""
@@ -3207,15 +3268,17 @@ func _say_chapter(w: Wren) -> void:
 	if _chapter_due < 0:
 		return
 	var c: int = _chapter_due
-	var handoff: bool = Chapters.entry(c).get("id") == "quarter"
+	# These three moments are Verdance's story. Other planets may reuse the ids.
+	var moment: String = str(Chapters.entry(c).get("id", "")) if PlanetSteps.planet() == "verdance" else ""
+	var handoff: bool = moment == "quarter"
 	# Speech outranks a toast. Wait for the last part of the thruster
 	# repair before WREN explains where the crews need help.
 	if handoff and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy("toast:story"):
 		return
 	_chapter_due = -1
-	if Chapters.entry(c).get("id") == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
+	if moment == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
 		return  # A player who already scouted Gantry won't make the first orbit attempt.
-	if Chapters.entry(c).get("id") == "off_ground" and HomewardDirector.of(world):
+	if moment == "off_ground" and HomewardDirector.of(world):
 		return  # The departure scene already names Ochre and its mirrors.
 	var l: String = Chapters.line(c)
 	if l != "":
@@ -3225,7 +3288,7 @@ func _say_chapter(w: Wren) -> void:
 			if Homeward.leave_pct(0) <= 0.0 or Homeward.leave_ready(0):
 				return
 			line = line.format({"pct": "%d%%" % roundi(Homeward.leave_pct(0) * 100.0)})
-		var climb: bool = Chapters.entry(c).get("id") == "by_air"
+		var climb: bool = moment == "by_air"
 		w.speak(line, w.stage(), false, func() -> bool:
 			if climb:
 				var sites := OrbitSites.of(world)
@@ -3699,12 +3762,13 @@ func _salvage_metal() -> int:
 
 ## Keep Juno's one-time lesson and the manual scan on the same jobs.
 static func parts_scan_job(task: Dictionary) -> bool:
-	return task.has("_haul_price") or task.get("id") in ["bench2", "haul", "base2", "wend_repair"]
+	return task.has("_haul_price") or task.get("id") in ["bench2", "haul", "base2", "wend_repair"] \
+		or (task.has("_planet") and task.get("type") in ["tower", "robot", "hub_level"])
 
 
 ## Only the Workshop can use both salvage and sales at the same time.
 func parts_metal() -> int:
-	if PlanetSteps.planet() != "verdance":
+	if not PlanetSteps.guided():
 		return -1
 	var task := current()
 	var job := str(task.get("id", ""))
@@ -3873,6 +3937,11 @@ func situation_hint(dt: float = 0.0) -> String:
 			if only_parts or job in ["base2", "hub_wake_2"]:
 				situation_kind = "part"
 				return _crew_parts_hint(p, f, only_parts)
+		if only_parts and f and PlanetSteps.guided():
+			var near := _crew_parts_hint(p, f, true)
+			if near != "":
+				situation_kind = "part"
+				return near
 		if only_parts:
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.

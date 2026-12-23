@@ -1445,7 +1445,7 @@ func test_mirror_sales_help_fund_the_truck_without_spending_the_repair_parts() -
 	depot.bare = true
 	yard.add_child(depot)
 	yard._depots[4] = depot
-	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey"}]
+	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey", "_flights": true}]
 	card.target = {"to": "hex"}
 	card.target_hex = 13
 	GameState.currencies["cubes"] = BigNum.from_float(4261)
@@ -1510,7 +1510,7 @@ func test_wind_pump_prices_help_fund_the_next_repair_without_replacing_the_marke
 	world.fleet = autofree(LocalFleet.new())
 	world.fleet.crew = autofree(SphereCrew.new())
 	world.fleet.crew.units.append({"type": "haulbug", "hub": 8, "role": "haul"})
-	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey"}]
+	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey", "_flights": true}]
 	card.target = {"to": "hex"}
 	card.target_hex = 17
 	var guide := GlimDirector.GuideVoice.new()
