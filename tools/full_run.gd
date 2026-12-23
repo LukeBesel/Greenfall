@@ -211,6 +211,7 @@ static func _depot_before_walk() -> void:
 		return
 	if Bellford.on_east(WalkOpening._p.global_position):
 		await Towns._cross("west")
+		_ok("back over the bridge for the Depot")  # a slip here must not keep the shop from paying
 	await _shop({"kind": "bench", "tab": "patch", "id": "hub_level", "price": price})
 	_ok("the Depot before the walk")
 
