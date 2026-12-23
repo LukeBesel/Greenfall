@@ -492,7 +492,7 @@ Check a change with `godot --headless --path . -- --fresh --orbit --no-intro --h
 
 Seven small one-time moments while Bellford's west bank is cleaned, in `data/street_wakes.json`: `at` = due from this many
 clean west blocks on (the half, 25, has its own find). A due moment waits for a block cleaned within `near_m` of Lumi, then
-has `open_s` seconds to find a fitting spot in his view, `reach_m` away from him; `gap_s` is the least time between two.
+has `open_s` seconds to find a fitting spot in his view, `reach_m` away from him (`far_m`: a nearer limit for the small ones); `gap_s` is the least time between two.
 `line_s`: when in the scene its one line may come. None is needed for anything; a save already past the bank gets none.
 Scenes: `planet/bellford/street_scene.gd`; choosing, saving (`flags.street_wakes`) and the closed shops: `street_wakes.gd`.
 

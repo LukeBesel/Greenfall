@@ -20659,17 +20659,17 @@ msgstr "[Ñôbôðý ļîvéš ţĥéŕé. Šô ŵĥô çļôšéð ţĥé çû�
 msgid "Nobody lives there. Do they?"
 msgstr "[Ñôbôðý ļîvéš ţĥéŕé. Ðô ţĥéý? ~~~~~~~]"
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
-msgstr "[Ôñé ôðð šôçķ. Î màý ĥàvé ţĥé bôôţ ƒôŕ îţ. ~~~~~~~~~~~]"
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "[Ñô ñééð ţô bé šôŕŕý. ~~~~]"
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr "[Ţĥàţ šþôţ îš ţàķéñ, ţĥéñ. ~~~~~~]"
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
-msgstr "[Ñô ñééð ţô bé šôŕŕý. ~~~~]"
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "[Ôñé ôðð šôçķ. Î màý ĥàvé ţĥé bôôţ ƒôŕ îţ. ~~~~~~~~~~~]"
 
 #: data/street_wakes.json:sign.label
 msgid "SORRY"

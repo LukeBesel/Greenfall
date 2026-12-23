@@ -103,6 +103,8 @@ var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
 var _shops: Array = []      # {pos, out, along, width, bd}
+var canopies: Array = []    # over the shops: {at: Vector3, along: Vector3, width} (planet/bellford/street_wakes.gd)
+var neon_at: Array[Vector3] = []
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
 
@@ -757,6 +759,7 @@ func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color,
 		return
 	width = minf(width, exposed)
 	stripes = maxi(4, int(width / 0.32))
+	canopies.append({"at": base, "along": al, "width": width})
 	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
 	if style == Canopy.MARQUEE:
 		_marquee(left, al, out, width, depth * 0.85, col)
@@ -880,6 +883,7 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 ## [world3] Each sign is its own node (tubes + backing) on the district's power: dead when you
 ## land, and `hang` ones dangle off one bracket until the power comes back (StreetPower).
 func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Color, state: float, frame: bool, hang: bool = false) -> void:
+	neon_at.append(center)
 	var up := Vector3.UP
 	var right: Vector3 = up.cross(out).normalized()  # reads left-to-right for someone facing the sign
 	var s: float = h / 6.0

@@ -20633,17 +20633,17 @@ msgstr "あそこ、誰も住んでないよ。じゃあ、カーテンを閉め
 msgid "Nobody lives there. Do they?"
 msgstr "あそこ、誰も住んでない。……よね？"
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
-msgstr "片方だけのくつ下。合う長ぐつ、持ってるかも。"
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "あやまらなくていいのに。"
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr "あの場所は、もう先客がいるね。"
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
-msgstr "あやまらなくていいのに。"
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "片方だけのくつ下。合う長ぐつ、持ってるかも。"
 
 #: data/street_wakes.json:sign.label
 msgid "SORRY"

@@ -10,7 +10,7 @@ extends Node3D
 ## Nothing runs while Lumi is far (`near`, set by the director).
 
 const BIRDS: int = 5
-const BIRD_K: float = 1.35  # a little larger than the wild ones: they sit high up
+const BIRD_K: float = 1.8  # a little larger than the wild ones: they sit high up
 const ARM_M: float = 4.2
 const FLY_S: float = 2.6
 const FLY_GAP_S: float = 0.35
@@ -89,7 +89,7 @@ static func focus(p_id: String) -> Vector3:
 		"light": return Vector3(0, 3.4, -ARM_M * 0.8)
 		"hydrant": return Vector3(0, 0.6, 0.6)
 		"tune": return Vector3(0, 1.4, 0.4)
-		"washing": return Vector3(0, 2.9, 1.0)
+		"washing": return Vector3(0, 4.3, 1.0)
 		"cat": return Vector3(0, 0.5, 0.8)
 	return Vector3(0, 1.4, 0.4)
 
@@ -410,13 +410,13 @@ func _cough(size: float, pitch: float, wet: bool) -> void:
 
 func _build_light() -> void:
 	var inv: Transform3D = (spot["xf"] as Transform3D).affine_inverse()
-	var cols: Array[Color] = [Color(1.0, 0.16, 0.1), Color(1.0, 0.62, 0.12), Color(0.2, 0.95, 0.4)]
-	var mats: Array = cols.map(func(c: Color) -> StandardMaterial3D: return Mats.lamp(c, 3.4))
-	var disc := ProcMesh.cyl(0.098, 0.098, 0.02, 14)
+	var cols: Array[Color] = [Color(1.0, 0.05, 0.03), Color(1.0, 0.5, 0.04), Color(0.06, 0.95, 0.3)]
+	var mats: Array = cols.map(func(c: Color) -> StandardMaterial3D: return Mats.lamp(c, 1.3))
+	var dome := ProcMesh.sphere(0.115, 12, 6)  # stands out of the dead lens (its face is at -0.19), to show from the side too
 	for h: Transform3D in spot["heads"]:
 		for k: int in 3:
-			var m := EggProps.mesh(disc, mats[k])
-			m.transform = inv * h * ProcMesh.xf(Vector3(0, 0.3 - k * 0.3, -0.172), Vector3(-90, 0, 0))
+			var m := EggProps.mesh(dome, mats[k])
+			m.transform = inv * h * ProcMesh.xf(Vector3(0, 0.3 - k * 0.3, -0.185), Vector3.ZERO, Vector3(1, 1, 0.6))
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(m)
 			_lens.append(m)
@@ -575,7 +575,7 @@ func _play_tune() -> void:
 
 # --- 5 The washing line -------------------------------------------------------------------------
 
-const LINE_Y: float = 3.35
+const LINE_Y: float = 4.75  # over the shops' awnings
 const LINE_Z: float = 0.95
 const LINE_M: float = 2.7
 
@@ -680,7 +680,7 @@ func _play_washing() -> void:
 # --- 6 The cat on the doorstep ------------------------------------------------------------------
 
 const CAT_COAT := Color(0.88, 0.54, 0.24)
-const CAT_K: float = 1.3
+const CAT_K: float = 1.5
 
 ## Where he settles: on a mat at the door, or on a bench.
 var _seat := Vector3(0, 0.045, 0.52)

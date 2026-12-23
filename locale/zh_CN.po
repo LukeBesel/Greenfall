@@ -20633,17 +20633,17 @@ msgstr "那里没人住。那窗帘是谁拉上的？"
 msgid "Nobody lives there. Do they?"
 msgstr "那里没人住。是吧？"
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
-msgstr "一只落单的袜子。配它的靴子，我可能有。"
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "不用抱歉。"
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr "看来那个位置有主了。"
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
-msgstr "不用抱歉。"
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "一只落单的袜子。配它的靴子，我可能有。"
 
 #: data/street_wakes.json:sign.label
 msgid "SORRY"

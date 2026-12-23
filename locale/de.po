@@ -20662,17 +20662,17 @@ msgstr "Da wohnt niemand. Wer hat dann den Vorhang zugezogen?"
 msgid "Nobody lives there. Do they?"
 msgstr "Da wohnt niemand. Oder?"
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
-msgstr "Eine einzelne Socke. Den Stiefel dazu habe ich vielleicht."
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "Wieso leider?"
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr "Der Platz ist dann wohl besetzt."
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
-msgstr "Wieso leider?"
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "Eine einzelne Socke. Den Stiefel dazu habe ich vielleicht."
 
 #: data/street_wakes.json:sign.label
 msgid "SORRY"

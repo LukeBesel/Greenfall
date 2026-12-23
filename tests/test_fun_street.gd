@@ -2,7 +2,7 @@ extends GutTest
 ## "The street wakes up" (planet/bellford/street_wakes.gd, street_scene.gd, data/street_wakes.json):
 ## the moments while the west bank is cleaned: well formed, one at a time, once only, kept by a save.
 
-const IDS: Array[String] = ["pigeons", "hydrant", "light", "tune", "washing", "cat", "shutter"]
+const IDS: Array[String] = ["pigeons", "hydrant", "light", "tune", "shutter", "cat", "washing"]
 
 var _saved: Dictionary
 
@@ -138,6 +138,23 @@ func test_two_things_do_not_share_a_house_front() -> void:
 	a._place("tune", _spot("tune"))
 	assert_true(a._taken("washing", Vector3(22, 0, 5)))
 	assert_false(a._taken("washing", Vector3(40, 0, 5)))
+
+
+func test_the_light_is_picked_from_the_side_it_shines_to() -> void:
+	var s: Dictionary = {"heads": [Transform3D(Basis.IDENTITY, Vector3(0, 3.4, 0))]}
+	assert_true(StreetWakes._shines_at(s, Vector3(2, 4, -12)))
+	assert_false(StreetWakes._shines_at(s, Vector3(2, 4, 12)), "its back")
+	assert_false(StreetWakes._shines_at(s, Vector3(12, 4, -1)), "edge on")
+	assert_lt(StreetWakes.reach_of("cat").y, StreetWakes.reach_of("tune").y)
+
+
+func test_a_tree_hides_only_what_is_behind_its_crown() -> void:
+	var from := Vector3(0, 4, 0)
+	var to := Vector3(20, 4.4, 0)
+	assert_true(StreetWakes._crown_between(from, to, Vector2(10, 1), 1.7, 1.6, 6.5))
+	assert_false(StreetWakes._crown_between(from, to, Vector2(10, 3), 1.7, 1.6, 6.5), "beside the view")
+	assert_false(StreetWakes._crown_between(from, to, Vector2(26, 0), 1.7, 1.6, 6.5), "behind the spot")
+	assert_false(StreetWakes._crown_between(from, Vector3(20, 0.5, 0), Vector2(18, 0), 1.7, 1.6, 6.5), "under the crown")
 
 
 func test_the_waiting_robot_is_let_go() -> void:

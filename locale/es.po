@@ -20662,17 +20662,17 @@ msgstr "Ahí no vive nadie. Entonces, ¿quién ha corrido la cortina?"
 msgid "Nobody lives there. Do they?"
 msgstr "Ahí no vive nadie. ¿O sí?"
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
-msgstr "Un calcetín suelto. Puede que yo tenga la bota."
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "No hay nada que sentir."
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr "Pues ese sitio ya está ocupado."
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
-msgstr "No hay nada que sentir."
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "Un calcetín suelto. Puede que yo tenga la bota."
 
 #: data/street_wakes.json:sign.label
 msgid "SORRY"

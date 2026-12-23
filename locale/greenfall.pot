@@ -20401,16 +20401,16 @@ msgstr ""
 msgid "Nobody lives there. Do they?"
 msgstr ""
 
-#: data/street_wakes.json:moments[washing].lumi
-msgid "One odd sock. I may have the boot for it."
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
 msgstr ""
 
 #: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
 msgid "That spot is taken, then."
 msgstr ""
 
-#: data/street_wakes.json:moments[shutter].lumi
-msgid "No need to be sorry."
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
 msgstr ""
 
 #: data/street_wakes.json:sign.label
