@@ -25,6 +25,7 @@ const STREAM := preload("res://story/finish/ochre_finish_stream.gdshader")
 const VERGE := preload("res://story/finish/ochre_finish_verge.gdshader")
 const WET := preload("res://story/finish/ochre_finish_wet.gdshader")
 const GLINT := preload("res://story/finish/ochre_finish_glint.gdshader")
+const SPRAY := preload("res://story/finish/ochre_finish_spray.gdshader")
 ## The gap in the terrace walls the water leaves by (OchreSites.TERRACE_PATHS, fortieths of a turn).
 const GATE_LANE: int = 12
 const DR: float = 0.4  ## step of the stream's table, in the pit's own radius units
@@ -40,7 +41,7 @@ var anchors: Dictionary = {}
 var marks: Dictionary = {}
 var length: float = 0.0
 ## What the director sets each frame (0..1 unless noted).
-var amounts: Dictionary = {"damp": 0.0, "pool": 0.0, "front": 0.0, "green_front": 0.0, "terraces": 0.0, "green": 0.0, "pond": 0.0, "pump": 0.0, "glint": 0.0, "wide": 1.0}
+var amounts: Dictionary = {"damp": 0.0, "pool": 0.0, "front": 0.0, "green_front": 0.0, "terraces": 0.0, "green": 0.0, "pond": 0.0, "pond_clear": -1.0, "pump": 0.0, "glint": 0.0, "wide": 1.0}
 
 var _th0: float = 1.9
 var _sq0: float = 1.0
@@ -73,6 +74,9 @@ var _stream_mat: ShaderMaterial
 var _verge_mat: ShaderMaterial
 var _wet_mat: ShaderMaterial
 var _glint_mat: ShaderMaterial
+var _spray_mat: ShaderMaterial
+var _mirrors: Node3D
+var _mirrors_seen_m: float = 420.0  # from the air the field's lamp and panes burn out as one white patch: drawn only this near
 var _site_ground: ShaderMaterial
 var _pool: MeshInstance3D
 var _pool_mat: ShaderMaterial
@@ -369,6 +373,9 @@ func _sample_ground() -> void:
 	var n: int = _p_pos.size()
 	var wide: float = _p("stream_half", 1.45)
 	var thin: float = _p("fall_half", 0.95)
+	var feet: Array = []  # where each fall lands: [point, metres along the stream, height of the fall]
+	var falling: bool = false
+	var fall_top: float = 0.0
 	for i: int in n:
 		var a: Vector3 = _p_pos[maxi(i - 2, 0)]
 		var b: Vector3 = _p_pos[mini(i + 2, n - 1)]
@@ -376,6 +383,13 @@ func _sample_ground() -> void:
 		var flat := Vector3(along.x, 0.0, along.z)
 		var steep: float = clampf(absf(along.y) / maxf(flat.length(), 0.001), 0.0, 1.5) / 1.5
 		var side: Vector3 = flat.normalized().cross(Vector3.UP)
+		if steep > 0.3 and not falling:
+			falling = true
+			fall_top = _p_pos[i].y
+		elif steep < 0.12 and falling:
+			falling = false
+			if fall_top - _p_pos[i].y > 3.0:
+				feet.append([_p_pos[i], _p_s[i], fall_top - _p_pos[i].y])
 		var hw: float = lerpf(wide, thin, smoothstep(0.1, 0.5, steep))
 		hw *= lerpf(1.0, 2.6, smoothstep(float(marks["pond"]) - 6.0, float(marks["end"]), _p_s[i]))  # it fans out into the pond
 		hw *= lerpf(0.75, 1.0, smoothstep(0.0, 14.0, _p_s[i]))
@@ -410,7 +424,7 @@ func _sample_ground() -> void:
 		var kind: int = 3 if (f > 0.5 and rng.randf() < 0.22) else rng.randi_range(0, 2)
 		var sc: float = rng.randf_range(0.8, 1.35) * (0.85 if kind == 3 else 1.0)
 		plants.append([kind, Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * sc), Vector3(xz.x, float(g[0]) - 0.04, xz.y)), m + absf(off) * 1.5])
-	_made = {"terrain": st.commit_to_arrays(), "verge": vs.commit_to_arrays() if v_n > 0 else [], "water": ws.commit_to_arrays(), "plants": plants,
+	_made = {"terrain": st.commit_to_arrays(), "verge": vs.commit_to_arrays() if v_n > 0 else [], "water": ws.commit_to_arrays(), "plants": plants, "feet": feet,
 		"ms": Time.get_ticks_msec() - t0, "verts": ns * nr}
 
 
@@ -522,6 +536,7 @@ func _dress() -> void:
 	_stream_mat.shader = STREAM
 	_stream_mat.render_priority = 2  # over the banks' damp and green
 	_add(_mesh(_made["water"]), _stream_mat, "Stream")
+	_build_spray(_made["feet"])
 	_build_pond()
 	_build_site(stage)
 	_build_bench(stage)
@@ -541,10 +556,38 @@ func _dress() -> void:
 		pole.material_override = red
 		pole.position = point_at(DevHooks.get_f("ochre-finish-mark", 110.0)) + Vector3(0, 15, 0)
 		vp.add_child(pole)
-	for k: String in ["dome", "lumi", "pump", "mirrors"]:
+	for k: String in ["dome", "lumi", "pump", "mirrors", "crest", "pit", "pond", "falls", "bench"]:
 		if anchors.has(k):
 			print("[ochre-finish] %s is at %s from the spring" % [k, str(((anchors["spring"] as Transform3D).affine_inverse() * (anchors[k] as Transform3D).origin).snappedf(0.1))])
 	_apply()
+
+
+## A little spray where each fall lands: one soft card per foot, shown once the water is there.
+func _build_spray(feet: Array) -> void:
+	_spray_mat = ShaderMaterial.new()
+	_spray_mat.shader = SPRAY
+	_spray_mat.render_priority = 3
+	if feet.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	var q := QuadMesh.new()
+	q.size = Vector2(_p("spray_wide", 5.5), _p("spray_high", 3.2))
+	mm.mesh = q
+	mm.instance_count = feet.size()
+	for i: int in feet.size():
+		var at: Vector3 = feet[i][0]
+		mm.set_instance_transform(i, Transform3D(Basis(), at + Vector3(0, _p("spray_high", 3.2) * 0.36, 0)))
+		mm.set_instance_custom_data(i, Color(float(feet[i][1]), float(i) * 0.37, 0, 0))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "Spray"
+	mmi.multimesh = mm
+	mmi.material_override = _spray_mat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.extra_cull_margin = 4000.0
+	vp.add_child(mmi)
+	print("[ochre-finish] %d falls: %s" % [feet.size(), ", ".join(feet.map(func(f: Array) -> String: return "%.0f" % float(f[1])))])
 
 
 ## The pond on the pit floor: sludge and low at first; the film fills and clears it.
@@ -642,15 +685,17 @@ func _build_bench(stage: int) -> void:
 	# One soft glint per mirror, in the order the light runs along the rows (OchreHubs.mirror_field).
 	var tower: Vector3 = (lm.get("pos", Vector3(17, 0, -10)) as Vector3) - Vector3(-3.0, 0, 6.0)
 	var spots: Array = []
-	for row: int in OchreHubs.MIRROR_ROWS:
-		var rad: float = 9.0 + row * 5.5
-		var n: int = 7 + row * 3
+	for row: int in OchreHubs.MIRROR_ROWS:  # the same places as OchreHubs.mirror_field
+		var rad: float = 10.5 + row * 6.3
+		var n: int = int(TAU * rad * 0.82 / 6.1)
 		for i: int in n:
-			var a: float = lerpf(-0.35, PI * 1.25, (i + 0.5) / float(n)) + (0.08 if row % 2 == 1 else 0.0)
+			var a: float = lerpf(-0.55, PI * 1.4, (i + 0.5) / float(n)) + (0.12 if row % 2 == 1 else 0.0)
 			var p := tower + Vector3(cos(a) * rad, 0, sin(a) * rad)
-			if p.length() < 14.0 or p.length() > 43.0:
+			if p.length() < 15.5 or p.length() > 44.5 or absf(p.x) < 3.5 and p.z < 0.0 and p.z > -22.0:
 				continue
-			spots.append([p + Vector3(0, 2.15, 0), (i + 0.5) / float(n)])
+			spots.append([p + Vector3(0, 3.2, 0), (i + 0.5) / float(n)])
+	_mirrors = holder
+	_mirrors_seen_m = float(mc.get("seen_m", 420.0))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
@@ -716,6 +761,8 @@ func _apply() -> void:
 	_stream_mat.set_shader_parameter("front", front)
 	_stream_mat.set_shader_parameter("time_s", _t)
 	_stream_mat.set_shader_parameter("wide", float(amounts["wide"]))
+	_spray_mat.set_shader_parameter("front", front)
+	_spray_mat.set_shader_parameter("time_s", _t)
 	_verge_mat.set_shader_parameter("front", front)
 	_verge_mat.set_shader_parameter("green_front", green_front)
 	_verge_mat.set_shader_parameter("time_s", _t)
@@ -734,9 +781,12 @@ func _apply() -> void:
 		_pool_mat.set_shader_parameter("time_s", _t)
 	var pond: float = float(amounts["pond"])
 	_pond.position.y = _pond_y - _p("pond_low", 1.5) * (1.0 - pond)
-	_pond_mat.set_shader_parameter("clean", pond)
+	var clear: float = float(amounts["pond_clear"])
+	_pond_mat.set_shader_parameter("clean", clear if clear >= 0.0 else pond)
 	_pond_mat.set_shader_parameter("time_s", _t)
 	_glint_mat.set_shader_parameter("sweep", float(amounts["glint"]))
+	if _mirrors:
+		_mirrors.visible = cam.global_position.distance_to(_mirrors.global_position) < _mirrors_seen_m
 	for e: Array in _plants:
 		var mm: MultiMesh = e[0]
 		var list: Array = e[1]
