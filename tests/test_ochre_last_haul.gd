@@ -148,3 +148,4 @@ func test_the_middle_of_the_garden_stays_free_for_the_lizard() -> void:
 		var off: Vector3 = OchreLastHaul.bed_at(i) - OchreLastHaul.OH7
 		assert_gt(absf(off.cross(front).y), 3.0, "bed %d" % i)
 		assert_gt(off.dot(front), 13.5, "clear of his bumper")
+		assert_gt(OchreLastHaul.bed_at(i).distance_to(SitePrefab.default_pad(12.0)), 6.5, "clear of the rocket")

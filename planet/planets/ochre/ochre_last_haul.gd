@@ -29,7 +29,7 @@ const SNAG_EVERY: float = 210.0
 const SNAG_KINDS: Array[String] = ["stone", "gate", "stone", "crate"]
 const STOP_SHORT: float = 11.0                  # his nose is 6 m before his middle
 const USE_M: float = 3.4
-const CAB := Vector3(-5.5, 0.0, -9.8)           # before OH-7's cab, in the truck stop's own frame (hubs.gd truck_stop)
+const CAB := Vector3(-6.4, 0.0, -10.3)           # before OH-7's cab, in the truck stop's own frame (hubs.gd truck_stop)
 const OH7 := Vector3(-19.0, 0.0, -18.0)
 const OH7_YAW: float = -0.55
 
@@ -189,7 +189,7 @@ func _on_stop(local: Vector3) -> Variant:
 ## The six beds stand in a bow before OH-7's bumper; the middle stays free for the lizard.
 static func bed_at(i: int) -> Vector3:
 	var side: float = [-9.5, -6.5, -3.5, 3.5, 6.5, 9.5][i]
-	return OH7 + Basis(Vector3.UP, OH7_YAW) * Vector3(16.5 - absf(side) * 0.25, 0.0, side)
+	return OH7 + Basis(Vector3.UP, OH7_YAW) * Vector3(15.0 - absf(side) * 0.12, 0.0, side)  # clear of the rocket on its pad
 
 
 # --- What the card counts ------------------------------------------------------------------------
@@ -568,6 +568,11 @@ func _farewell() -> void:
 		sky.time_of_day = OchreLampSwitch.DUSK
 		sky.spin = sky.phase_for(OchreLampSwitch.DUSK, (_things["garden:0"] as Node3D).global_position)
 		sky.frozen = true
+	var sites: OrbitSites = OrbitSites.of(world)
+	var rocket: Node3D = sites.rocket_spot if sites != null else null
+	var parked: bool = rocket != null and rocket.visible
+	if parked:
+		rocket.visible = false  # it stands right before the garden
 	_frame_garden(film.cam)
 	await film.hold(0.6)
 	film.fade_to(0.0, 1.2)
@@ -581,6 +586,8 @@ func _farewell() -> void:
 	GameState.stats["ochre_garden"] = PIECES
 	if sky != null:
 		sky.frozen = frozen
+	if parked and is_instance_valid(rocket):
+		rocket.visible = true
 	EventBus.toast.emit(tr("Load 42: delivered."), "reward")
 	Audio.play("fanfare", 1.0, -8.0)
 	await film.end()
@@ -652,7 +659,7 @@ func _green(i: int, s: float) -> Node3D:
 		0, 5: mesh = OchreProps.palm(1 + i)
 		1: mesh = OchreProps.agave(1)
 		2: mesh = OchreProps.aloe(1)
-		3: mesh = OchreProps.barrel_cactus()
+		3: mesh = OchreProps.aloe(2)
 		_: mesh = OchreProps.agave(2)
 	var mi: MeshInstance3D = _mesh_node(mesh)
 	mi.scale = Vector3.ONE * s * (0.35 if i in [0, 5] else 1.5)
