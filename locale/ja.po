@@ -4615,11 +4615,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1308
+#: scenes/slice_orbit.gd:1309
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1458 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -4832,6 +4832,18 @@ msgstr "オレンジの旗が目印。%sの方向。"
 #: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr "%d m、%s"
+
+#: story/duck_convoy.gd:284
+msgid "E   wake the duck"
+msgstr "E   アヒルを起こす"
+
+#: story/duck_convoy.gd:284
+msgid "E   squeeze a duck"
+msgstr "E   アヒルをにぎってみる"
+
+#: story/duck_convoy.gd:733
+msgid "E   greet the ducks"
+msgstr "E   アヒルたちにあいさつ"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -15542,6 +15554,54 @@ msgstr "前哨基地"
 msgid "Mk"
 msgstr "Mk"
 
+#: data/ducks.json:sights[queue].toast
+msgid "Five ducks at a bus stop. They think it is running late."
+msgstr "バス停にアヒルが5羽。バスは少し遅れているだけだと思っている。"
+
+#: data/ducks.json:sights[foreman].toast
+msgid "One duck has the hard hat. The others do what it says."
+msgstr "1羽だけヘルメットをかぶっている。ほかのアヒルは言うとおりにする。"
+
+#: data/ducks.json:sights[gnomes].toast
+msgid "Four gnomes and one duck in a hat. The gnomes have not noticed."
+msgstr "ノームが4体と、帽子のアヒルが1羽。ノームたちはまだ気づいていない。"
+
+#: data/ducks.json:sights[wall].toast
+msgid "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."
+msgstr "塀の上のアヒル、大きい順。だれかがひまな午後をすごしたらしい。"
+
+#: data/ducks.json:sights[meeting].toast
+msgid "A meeting. Every duck was for it. Nobody wrote down what it was."
+msgstr "会議中。アヒルは全員賛成。何に賛成したのかは、だれも書いていない。"
+
+#: data/ducks.json:sights[boot].toast
+msgid "The smallest duck, asleep in a boot. Something is coming to fetch it."
+msgstr "いちばん小さなアヒルが、長ぐつの中でねている。何かが迎えに来る。"
+
+#: data/ducks.json:chats.heard[0].juno
+msgid "Did you hear that?"
+msgstr "いまの、聞こえた？"
+
+#: data/ducks.json:chats.heard[1].lumi
+msgid "It squeaked. It wasn't me."
+msgstr "キュッて鳴った。ぼくじゃない。"
+
+#: data/ducks.json:chats.count[0].juno
+msgid "One, two, six, four... hold still."
+msgstr "1、2、6、4……動かないで。"
+
+#: data/ducks.json:chats.count[1].juno
+msgid "Eleven. Definitely eleven."
+msgstr "11羽。まちがいなく11羽。"
+
+#: data/ducks.json:chats.count[2].lumi
+msgid "Forty-eight. And one late."
+msgstr "48羽。と、遅刻が1羽。"
+
+#: data/ducks.json:chats.home[0].juno
+msgid "They live here now. Eleven. I told you."
+msgstr "ここに住むみたい。11羽。ほら、言ったとおり。"
+
 #: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
 msgstr "勤務中のアヒル"
@@ -25785,6 +25845,10 @@ msgstr "消火栓の上のゴムのアヒル。誰かが、みんなを笑顔に
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. It has sat through every storm I logged."
 msgstr "アヒルはまだ消火栓の上にいる。わたしが記録した嵐を、ぜんぶあそこでやりすごしたんだ。"
+
+#: data/wren_lines.json:duck_convoy
+msgid "A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."
+msgstr "昔、港でコンテナがひとつ失われたんだ、Lumi。ずっと行方不明と記録していた。やっと「発見」と書ける。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."

@@ -4615,11 +4615,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1308
+#: scenes/slice_orbit.gd:1309
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1458 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -4832,6 +4832,18 @@ msgstr "去找橙色小旗，在你的%s。"
 #: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr "%d 米，%s"
+
+#: story/duck_convoy.gd:284
+msgid "E   wake the duck"
+msgstr "E   叫醒鸭子"
+
+#: story/duck_convoy.gd:284
+msgid "E   squeeze a duck"
+msgstr "E   捏一只鸭子"
+
+#: story/duck_convoy.gd:733
+msgid "E   greet the ducks"
+msgstr "E   跟鸭子们打招呼"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -15542,6 +15554,54 @@ msgstr "座前哨站"
 msgid "Mk"
 msgstr "Mk"
 
+#: data/ducks.json:sights[queue].toast
+msgid "Five ducks at a bus stop. They think it is running late."
+msgstr "五只鸭子在等公交车。它们觉得车只是晚点了。"
+
+#: data/ducks.json:sights[foreman].toast
+msgid "One duck has the hard hat. The others do what it says."
+msgstr "一只鸭子戴着安全帽。其他鸭子都听它的。"
+
+#: data/ducks.json:sights[gnomes].toast
+msgid "Four gnomes and one duck in a hat. The gnomes have not noticed."
+msgstr "四个地精，和一只戴帽子的鸭子。地精们还没发现。"
+
+#: data/ducks.json:sights[wall].toast
+msgid "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."
+msgstr "墙上的鸭子，按大小排好了。有人度过了一个清闲的下午。"
+
+#: data/ducks.json:sights[meeting].toast
+msgid "A meeting. Every duck was for it. Nobody wrote down what it was."
+msgstr "一场会议。鸭子们全票赞成。没人记下赞成的是什么。"
+
+#: data/ducks.json:sights[boot].toast
+msgid "The smallest duck, asleep in a boot. Something is coming to fetch it."
+msgstr "最小的鸭子，睡在一只靴子里。有什么来接它了。"
+
+#: data/ducks.json:chats.heard[0].juno
+msgid "Did you hear that?"
+msgstr "你听到了吗？"
+
+#: data/ducks.json:chats.heard[1].lumi
+msgid "It squeaked. It wasn't me."
+msgstr "有东西吱了一声。不是我。"
+
+#: data/ducks.json:chats.count[0].juno
+msgid "One, two, six, four... hold still."
+msgstr "一、二、六、四……别动。"
+
+#: data/ducks.json:chats.count[1].juno
+msgid "Eleven. Definitely eleven."
+msgstr "十一只。肯定是十一只。"
+
+#: data/ducks.json:chats.count[2].lumi
+msgid "Forty-eight. And one late."
+msgstr "四十八只。还有一只迟到的。"
+
+#: data/ducks.json:chats.home[0].juno
+msgid "They live here now. Eleven. I told you."
+msgstr "它们现在住这儿了。十一只。我说过吧。"
+
 #: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
 msgstr "值班的鸭子"
@@ -25785,6 +25845,10 @@ msgstr "消防栓上的橡皮鸭。有人把它放在那里，想让大家笑一
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. It has sat through every storm I logged."
 msgstr "鸭子还在消防栓上。我记录过的每一场风暴，它都坐着挺过来了。"
+
+#: data/wren_lines.json:duck_convoy
+msgid "A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."
+msgstr "旧港口丢过一个集装箱，Lumi。我一直把它记为失踪。现在可以记为找到了。"
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."

@@ -4624,11 +4624,11 @@ msgstr "E   Abrir el banco de trabajo"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1308
+#: scenes/slice_orbit.gd:1309
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1458 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -4841,6 +4841,18 @@ msgstr "Busca la bandera naranja, %s de ti."
 #: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr "%d m %s"
+
+#: story/duck_convoy.gd:284
+msgid "E   wake the duck"
+msgstr "E   despertar al pato"
+
+#: story/duck_convoy.gd:284
+msgid "E   squeeze a duck"
+msgstr "E   apretar un pato"
+
+#: story/duck_convoy.gd:733
+msgid "E   greet the ducks"
+msgstr "E   saludar a los patos"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -15573,6 +15585,54 @@ msgstr "puestos avanzados"
 msgid "Mk"
 msgstr "Mk"
 
+#: data/ducks.json:sights[queue].toast
+msgid "Five ducks at a bus stop. They think it is running late."
+msgstr "Cinco patos en una parada de autobús. Creen que viene con retraso."
+
+#: data/ducks.json:sights[foreman].toast
+msgid "One duck has the hard hat. The others do what it says."
+msgstr "Un pato lleva el casco de obra. Los demás hacen lo que dice."
+
+#: data/ducks.json:sights[gnomes].toast
+msgid "Four gnomes and one duck in a hat. The gnomes have not noticed."
+msgstr "Cuatro gnomos y un pato con gorro. Los gnomos no se han dado cuenta."
+
+#: data/ducks.json:sights[wall].toast
+msgid "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."
+msgstr "Patos en un muro, ordenados por tamaño. Alguien tuvo una tarde tranquila."
+
+#: data/ducks.json:sights[meeting].toast
+msgid "A meeting. Every duck was for it. Nobody wrote down what it was."
+msgstr "Una reunión. Todos los patos votaron a favor. Nadie apuntó de qué."
+
+#: data/ducks.json:sights[boot].toast
+msgid "The smallest duck, asleep in a boot. Something is coming to fetch it."
+msgstr "El pato más pequeño, dormido en una bota. Algo viene a buscarlo."
+
+#: data/ducks.json:chats.heard[0].juno
+msgid "Did you hear that?"
+msgstr "¿Has oído eso?"
+
+#: data/ducks.json:chats.heard[1].lumi
+msgid "It squeaked. It wasn't me."
+msgstr "Ha chirriado. No he sido yo."
+
+#: data/ducks.json:chats.count[0].juno
+msgid "One, two, six, four... hold still."
+msgstr "Uno, dos, seis, cuatro... quietos."
+
+#: data/ducks.json:chats.count[1].juno
+msgid "Eleven. Definitely eleven."
+msgstr "Once. Once, segurísimo."
+
+#: data/ducks.json:chats.count[2].lumi
+msgid "Forty-eight. And one late."
+msgstr "Cuarenta y ocho. Y uno que llega tarde."
+
+#: data/ducks.json:chats.home[0].juno
+msgid "They live here now. Eleven. I told you."
+msgstr "Ahora viven aquí. Once. Te lo dije."
+
 #: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
 msgstr "Pato de guardia"
@@ -25816,6 +25876,10 @@ msgstr "Un patito de goma en una boca de incendios. Alguien lo puso ahí para ha
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. It has sat through every storm I logged."
 msgstr "El pato sigue en su boca de incendios. Ha aguantado ahí todas las tormentas que he registrado."
+
+#: data/wren_lines.json:duck_convoy
+msgid "A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."
+msgstr "En el viejo puerto se perdió un contenedor, Lumi. Lo tenía como desaparecido. Ya puedo anotarlo como encontrado."
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."
