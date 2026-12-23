@@ -883,19 +883,19 @@ msgstr "听到了吗，Lumi？这就是湖的声音。"
 msgid "And look up. The sky came out to listen."
 msgstr "再抬头看看。天空也出来听了。"
 
-#: planet/planets/tidewell/grove_run.gd:325
+#: planet/planets/tidewell/grove_run.gd:330
 msgid "%s   plant the mangrove"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:444
+#: planet/planets/tidewell/grove_run.gd:449
 msgid "%s   load the young mangroves"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:445
+#: planet/planets/tidewell/grove_run.gd:450
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:456
+#: planet/planets/tidewell/grove_run.gd:461
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr ""
 
@@ -1016,35 +1016,35 @@ msgstr ""
 msgid "%s   answer the harbour radio"
 msgstr "%s   回应港口的无线电"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:338
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:336
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:336
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:420
+#: planet/planets/tidewell/mail_run.gd:425
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:425
+#: planet/planets/tidewell/mail_run.gd:430
 msgid "%s   right the bell buoy"
 msgstr "%s   扶正钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:436
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:436
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:505
+#: planet/planets/tidewell/mail_run.gd:510
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 

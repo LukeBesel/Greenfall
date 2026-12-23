@@ -99,6 +99,11 @@ func active() -> bool:
 	return ready_ and not over()
 
 
+## See mail_run.gd, parts.
+func boat_stop() -> int:
+	return int(cfg["quay"]) if active() else -1
+
+
 func _done(i: int, k: int) -> bool:
 	return (_state["done"] as Array).has("%d:%d" % [i, k])
 

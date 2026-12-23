@@ -18,10 +18,11 @@ func _go() -> void:
 	_world = get_parent()
 	while Loader.busy() or OrbitSites.of(_world) == null or OrbitSites.of(_world).purpose == null:
 		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = not _pictures()
 	await _seconds(3.0)
 	_lumi = _world.get("patch") as Patch
 	_run_ = PlanetSteps.trail(_world)
-	_grove = _run_.grove
+	_grove = _run_.parts["grove"]
 	var card: Objectives = _world.get("objectives") as Objectives
 	var sites: OrbitSites = OrbitSites.of(_world)
 	if not DevHooks.has("tw-grove-resume"):
@@ -130,7 +131,8 @@ func _step_on() -> bool:
 		var hex: int = _run_.trail_hex(DEF)
 		if hex >= 0 and _lumi.global_position.distance_to(_run_.lane.grid.centers[hex] * _lumi.global_position.length()) < 13.0:
 			_steer(Vector3.ZERO)
-			await _picture("hex_before")
+			if _worth_a_picture():
+				await _picture("hex_before")
 			var world_orbit: Node = _world.get("orbit")
 			world_orbit.get("crews").call("work_cell", hex, 0.0)
 			world_orbit.call("on_hex_clean", hex, true)
@@ -167,7 +169,9 @@ func _step_on() -> bool:
 		if left < (4.0 if aboard else 2.4):
 			_steer(Vector3.ZERO)
 			await _seconds(0.5 if not aboard else 1.5)
-			await _picture("before")
+			var shown: bool = _worth_a_picture()
+			if shown:
+				await _picture("before")
 			await _press()
 			await _seconds(0.7)
 			var viewer: DocumentView = _world.get("doc_view") as DocumentView
@@ -175,7 +179,8 @@ func _step_on() -> bool:
 				await _picture("note")
 				viewer.close_doc()
 			await _seconds(1.0)
-			await _picture("after")
+			if shown:
+				await _picture("after")
 			return true
 		await get_tree().physics_frame
 	return true
@@ -199,21 +204,19 @@ func _pictures() -> bool:
 	return DevHooks.get_s("tw-grove", "1") != "1" and DisplayServer.get_name() != "headless"
 
 
+## Only the pictured frames are drawn: at software speed the way between them would take an hour.
 func _picture(name_: String) -> void:
 	if not _pictures():
 		return
 	_shots += 1
-	await _seconds(0.6)
-	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = true
+	for k: int in 8:  # the camera and the light settle
+		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%02d_%s.png" % [DevHooks.get_s("tw-grove", "1"), _shots, name_])
+	RenderingServer.render_loop_enabled = false
 
 
-func _say(what: String, ok: bool) -> void:
-	print("[tw-grove] %s %s" % ["ok  " if ok else "FAIL", what])
-	if not ok:
-		_fails += 1
-
-
-func _end() -> void:
-	print("[tw-grove] %s" % ("PASS" if _fails == 0 else "%d FAILED" % _fails))
-	get_tree().quit(mini(_fails, 1))
+## Pictured on an islet: the first mangrove and what lies there, not every one between.
+func _worth_a_picture() -> bool:
+	var i: int = _grove.islet_now()
+	return not _grove.loaded() or i >= _grove.count() or _grove.next_spot(i) == 0 or _grove.next_spot(i) == _grove._spots(i).size() - 1
