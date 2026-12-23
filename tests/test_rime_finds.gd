@@ -56,13 +56,14 @@ func test_ids_and_kinds_are_new_in_the_whole_game() -> void:
 		kinds[d["kind"]] = true
 
 
+## The first two come during "Clean 3%", the longest quiet stretch; the rest reach almost to the end.
 func test_shares_rise() -> void:
-	var last: float = 0.15
+	var last: float = 0.01
 	for d: Dictionary in _finds:
 		var at: float = float(d["at"])
-		assert_between(at - last, 0.025, 0.055, "%s comes a little after the one before" % d["id"])
+		assert_between(at - last, 0.004, 0.065, "%s comes a little after the one before" % d["id"])
 		last = at
-	assert_almost_eq(float(_finds[0]["at"]), 0.2, 0.001)
+	assert_lt(float(_finds[1]["at"]), 0.03)
 	assert_almost_eq(last, 0.97, 0.001)
 	assert_lt(last, 0.98)
 

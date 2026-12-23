@@ -2875,15 +2875,15 @@ msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Çĥéçķ ţĥé š
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Ŕéšţôŕé ţĥé ŵĥôļé šýšţém: ţĥé šôļàŕ màþ îš ôñ ţĥé ĥôļôĝŕàm ({open_globe}). Bûîļð ţĥé Mķ V Ôŕbîţàļ ðŕîvé ţô ŕéàçĥ Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/crew_finds.gd:139
+#: story/crew_finds.gd:141
 msgid "The crew turned something up."
 msgstr "[Ţĥé çŕéŵ ţûŕñéð šôméţĥîñĝ ûþ. ~~~~~~~]"
 
-#: story/crew_finds.gd:140
+#: story/crew_finds.gd:142
 msgid "Look for the orange flag, %s of you."
 msgstr "[Ļôôķ ƒôŕ ţĥé ôŕàñĝé ƒļàĝ, %s ôƒ ýôû. ~~~~~~~~~~]"
 
-#: story/crew_finds.gd:315
+#: story/crew_finds.gd:319
 msgid "%d m %s"
 msgstr "[%d m %s ~]"
 
@@ -16892,6 +16892,18 @@ msgstr "[Ĥàŕbôûŕ Ýàŕð ~]"
 msgid "Thaw Yard"
 msgstr "[Ţĥàŵ Ýàŕð ~]"
 
+#: data/planet_words.json:rime
+msgid "The ice is clear here, Lumi. I can see all the way down."
+msgstr "[Ţĥé îçé îš çļéàŕ ĥéŕé, Ļûmî. Î çàñ šéé àļļ ţĥé ŵàý ðôŵñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planet_words.json:rime
+msgid "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr "[Ţĥé ļàķéš ĥàvé ôþéñ ŵàţéŕ ţôô, Ļûmî. Î ƒôûñð þļàñš ƒôŕ à Šķîmméŕ. Îţ ñéţš ŵĥàţ ƒļôàţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planet_words.json:rime
+msgid "First Thawed Ground"
+msgstr "[Fîŕšţ Ţĥàŵéð Ĝŕôûñð ~~~~]"
+
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
 msgstr "[Fôŕĝé Ýàŕð ~]"
@@ -25312,6 +25324,186 @@ msgstr "[Ţĥé ţŕûçķš ļéƒţ Ôçĥŕé àţ ðûšķ, ôñé béĥîñ
 #: data/planets/ochre/visions.json:visions[ochre_convoy].wren
 msgid "He kept his lights on for them. Of course he did."
 msgstr "[Ĥé ķéþţ ĥîš ļîĝĥţš ôñ ƒôŕ ţĥém. Ôƒ çôûŕšé ĥé ðîð. ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:1.bin
+msgid "Everything's wet here. The trash bin first, before we slip."
+msgstr "[Évéŕýţĥîñĝ'š ŵéţ ĥéŕé. Ţĥé ţŕàšĥ bîñ ƒîŕšţ, béƒôŕé ŵé šļîþ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:1.clear
+msgid "Clear the hexes round the Spring Tank. Mind the puddles."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šþŕîñĝ Ţàñķ. Mîñð ţĥé þûððļéš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:1.wake
+msgid "The Spring Tank gurgles already. Come and wake it!"
+msgstr "[Ţĥé Šþŕîñĝ Ţàñķ ĝûŕĝļéš àļŕéàðý. Çômé àñð ŵàķé îţ! ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:2.bin
+msgid "The sledges are still loaded. We'll need a trash bin."
+msgstr "[Ţĥé šļéðĝéš àŕé šţîļļ ļôàðéð. Ŵé'ļļ ñééð à ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:2.clear
+msgid "Clear the hexes round the Drill Derrick. It wants room to swing."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ðŕîļļ Ðéŕŕîçķ. Îţ ŵàñţš ŕôôm ţô šŵîñĝ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:2.wake
+msgid "The Drill Derrick can lift again. Do you want to wake it?"
+msgstr "[Ţĥé Ðŕîļļ Ðéŕŕîçķ çàñ ļîƒţ àĝàîñ. Ðô ýôû ŵàñţ ţô ŵàķé îţ? ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:3.bin
+msgid "Fishing huts! Let's put the trash bin down, off the ice."
+msgstr "[Fîšĥîñĝ ĥûţš! Ļéţ'š þûţ ţĥé ţŕàšĥ bîñ ðôŵñ, ôƒƒ ţĥé îçé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:3.clear
+msgid "Clear the hexes round the Lantern Tower. It wants to be seen."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ļàñţéŕñ Ţôŵéŕ. Îţ ŵàñţš ţô bé šééñ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:3.wake
+msgid "Let's light the Lantern Tower. Somebody always did."
+msgstr "[Ļéţ'š ļîĝĥţ ţĥé Ļàñţéŕñ Ţôŵéŕ. Šômébôðý àļŵàýš ðîð. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:4.bin
+msgid "All the pipes end here. So does our trash. Bin first!"
+msgstr "[Àļļ ţĥé þîþéš éñð ĥéŕé. Šô ðôéš ôûŕ ţŕàšĥ. Bîñ ƒîŕšţ! ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:4.clear
+msgid "Clear the hexes round the Melt Stack. It's going to get warm."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Méļţ Šţàçķ. Îţ'š ĝôîñĝ ţô ĝéţ ŵàŕm. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:4.wake
+msgid "The Melt Stack is ready. I'm not cold, I just like warm."
+msgstr "[Ţĥé Méļţ Šţàçķ îš ŕéàðý. Î'm ñôţ çôļð, Î ĵûšţ ļîķé ŵàŕm. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:5.bin
+msgid "It's a very deep hole. Let's build the trash bin away from it."
+msgstr "[Îţ'š à véŕý ðééþ ĥôļé. Ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ àŵàý ƒŕôm îţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:5.clear
+msgid "Clear the hexes round the Headframe. Nothing goes down the hole, please."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĥéàðƒŕàmé. Ñôţĥîñĝ ĝôéš ðôŵñ ţĥé ĥôļé, þļéàšé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:5.wake
+msgid "The Headframe is ready to wake. I'll stay up here."
+msgstr "[Ţĥé Ĥéàðƒŕàmé îš ŕéàðý ţô ŵàķé. Î'ļļ šţàý ûþ ĥéŕé. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:6.bin
+msgid "Glass everywhere, and most of it whole! The trash bin first."
+msgstr "[Ĝļàšš évéŕýŵĥéŕé, àñð môšţ ôƒ îţ ŵĥôļé! Ţĥé ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:6.clear
+msgid "Clear the hexes round the Ridge Tank. The domes want their water."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŕîðĝé Ţàñķ. Ţĥé ðôméš ŵàñţ ţĥéîŕ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:6.wake
+msgid "The Ridge Tank can fill the domes again. Shall we?"
+msgstr "[Ţĥé Ŕîðĝé Ţàñķ çàñ ƒîļļ ţĥé ðôméš àĝàîñ. Šĥàļļ ŵé? ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:7.bin
+msgid "So many snowcats, and no bin. Let's fix that."
+msgstr "[Šô màñý šñôŵçàţš, àñð ñô bîñ. Ļéţ'š ƒîx ţĥàţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:7.clear
+msgid "Clear the hexes round the Last Snowcat. It would like to see out."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ļàšţ Šñôŵçàţ. Îţ ŵôûļð ļîķé ţô šéé ôûţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:7.wake
+msgid "The Last Snowcat has waited long enough. Wake it!"
+msgstr "[Ţĥé Ļàšţ Šñôŵçàţ ĥàš ŵàîţéð ļôñĝ éñôûĝĥ. Ŵàķé îţ! ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:8.bin
+msgid "I can hear every other base from up here. Bin first, then we listen."
+msgstr "[Î çàñ ĥéàŕ évéŕý ôţĥéŕ bàšé ƒŕôm ûþ ĥéŕé. Bîñ ƒîŕšţ, ţĥéñ ŵé ļîšţéñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:8.clear
+msgid "Clear the hexes round the Relay Mast. I want to hear more."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŕéļàý Màšţ. Î ŵàñţ ţô ĥéàŕ môŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:8.wake
+msgid "The Relay Mast is ready. Say something nice when it wakes."
+msgstr "[Ţĥé Ŕéļàý Màšţ îš ŕéàðý. Šàý šôméţĥîñĝ ñîçé ŵĥéñ îţ ŵàķéš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:9.bin
+msgid "It's colder inside the Cold Store than out here. Trash bin first."
+msgstr "[Îţ'š çôļðéŕ îñšîðé ţĥé Çôļð Šţôŕé ţĥàñ ôûţ ĥéŕé. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:9.clear
+msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šţôŕé Šţàçķ. Šômébôðý ļàbéļļéð évéŕýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:9.wake
+msgid "The Store Stack is ready. It keeps things cold. On this moon."
+msgstr "[Ţĥé Šţôŕé Šţàçķ îš ŕéàðý. Îţ ķééþš ţĥîñĝš çôļð. Ôñ ţĥîš môôñ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:10.bin
+msgid "The menu says soup. Let's start with the trash bin."
+msgstr "[Ţĥé méñû šàýš šôûþ. Ļéţ'š šţàŕţ ŵîţĥ ţĥé ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:10.clear
+msgid "Clear the hexes round the Hall Tank. People ate here, so it's a mess."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĥàļļ Ţàñķ. Þéôþļé àţé ĥéŕé, šô îţ'š à méšš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:10.wake
+msgid "Hot water for the kitchen! Let's wake the Hall Tank."
+msgstr "[Ĥôţ ŵàţéŕ ƒôŕ ţĥé ķîţçĥéñ! Ļéţ'š ŵàķé ţĥé Ĥàļļ Ţàñķ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:11.bin
+msgid "Halfway to somewhere. Good place for a trash bin."
+msgstr "[Ĥàļƒŵàý ţô šôméŵĥéŕé. Ĝôôð þļàçé ƒôŕ à ţŕàšĥ bîñ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:11.clear
+msgid "Clear the hexes round the Road Snowcat. It's parked very neatly."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŕôàð Šñôŵçàţ. Îţ'š þàŕķéð véŕý ñéàţļý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:11.wake
+msgid "The Road Snowcat is ready. It knows the way better than I do."
+msgstr "[Ţĥé Ŕôàð Šñôŵçàţ îš ŕéàðý. Îţ ķñôŵš ţĥé ŵàý béţţéŕ ţĥàñ Î ðô. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:12.bin
+msgid "Another shaft. They really liked holes. Trash bin first."
+msgstr "[Àñôţĥéŕ šĥàƒţ. Ţĥéý ŕéàļļý ļîķéð ĥôļéš. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:12.clear
+msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ñôŕţĥ Ĥéàðƒŕàmé. Ţĥé ŵàļļ ĥàš çĥàļķ ôñ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:12.wake
+msgid "The North Headframe is ready. That's the last of the holes, I hope."
+msgstr "[Ţĥé Ñôŕţĥ Ĥéàðƒŕàmé îš ŕéàðý. Ţĥàţ'š ţĥé ļàšţ ôƒ ţĥé ĥôļéš, Î ĥôþé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:13.bin
+msgid "A ferry, stuck in the ice. We'll do the trash bin, then the rest."
+msgstr "[À ƒéŕŕý, šţûçķ îñ ţĥé îçé. Ŵé'ļļ ðô ţĥé ţŕàšĥ bîñ, ţĥéñ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:13.clear
+msgid "Clear the hexes round the Ferry Lantern. The ferry will want to see it."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Féŕŕý Ļàñţéŕñ. Ţĥé ƒéŕŕý ŵîļļ ŵàñţ ţô šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:13.wake
+msgid "Let's light the Ferry Lantern. The ferry's only a little late."
+msgstr "[Ļéţ'š ļîĝĥţ ţĥé Féŕŕý Ļàñţéŕñ. Ţĥé ƒéŕŕý'š ôñļý à ļîţţļé ļàţé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:14.bin
+msgid "I can tell you today's weather: cold. Trash bin first."
+msgstr "[Î çàñ ţéļļ ýôû ţôðàý'š ŵéàţĥéŕ: çôļð. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:14.clear
+msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŵéàţĥéŕ Màšţ. Ţĥé ŵîñð ĥéļþš à bîţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:14.wake
+msgid "The Weather Mast is ready. I think it will say cold."
+msgstr "[Ţĥé Ŵéàţĥéŕ Màšţ îš ŕéàðý. Î ţĥîñķ îţ ŵîļļ šàý çôļð. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:15.bin
+msgid "The pipe turns left here. We don't. Trash bin first."
+msgstr "[Ţĥé þîþé ţûŕñš ļéƒţ ĥéŕé. Ŵé ðôñ'ţ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:15.clear
+msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Þîþé Ðéŕŕîçķ. Ðôñ'ţ ţŕîþ ôñ ţĥé béñð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/base_lines.json:15.wake
+msgid "The Pipe Derrick is ready to wake. Straight ahead, then stop."
+msgstr "[Ţĥé Þîþé Ðéŕŕîçķ îš ŕéàðý ţô ŵàķé. Šţŕàîĝĥţ àĥéàð, ţĥéñ šţôþ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"

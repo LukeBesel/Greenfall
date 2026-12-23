@@ -13,7 +13,7 @@
       "note": "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon.",
       "hint": "Something shiny in a lump of ice. The crew wants a second opinion.",
       "reveal": "crew",
-      "at": 0.2
+      "at": 0.015
     },
     {
       "id": "ri_nailed_boot",
@@ -22,7 +22,7 @@
       "note": "The day shift's answer. The label points left, in case the night shift wasn't sure which one it was.",
       "hint": "One boot. It isn't going anywhere, the crew says.",
       "reveal": "crew",
-      "at": 0.24
+      "at": 0.025
     },
     {
       "id": "ri_complaint_form",
@@ -31,7 +31,7 @@
       "note": "The night shift reports one boot, nailed down. Turned down by the day shift. Reason given: good nails.",
       "hint": "Paperwork. Somebody was very upset, and very neat about it.",
       "reveal": "crew",
-      "at": 0.27
+      "at": 0.05
     },
     {
       "id": "ri_locked_kettle",
@@ -40,7 +40,7 @@
       "note": "The night shift locked up the kettle at six in the morning. The key was in the tea. Nobody could make tea.",
       "hint": "A kettle, with more chain on it than it needs.",
       "reveal": "crew",
-      "at": 0.31
+      "at": 0.09
     },
     {
       "id": "ri_short_chair",
@@ -49,7 +49,7 @@
       "note": "It wobbled, so every shift sawed a bit off one leg. It used to be a tall chair. It still wobbles.",
       "hint": "It's furniture. The crew can't agree on how much of it.",
       "reveal": "crew",
-      "at": 0.35
+      "at": 0.13
     },
     {
       "id": "ri_muffled_bell",
@@ -58,7 +58,7 @@
       "note": "The wake-up bell, with a sock in it. The day shift slept until noon and called it a very good morning.",
       "hint": "The crew rang it. Nothing happened. They're still puzzled.",
       "reveal": "crew",
-      "at": 0.38
+      "at": 0.18
     },
     {
       "id": "ri_line_tape",
@@ -67,7 +67,7 @@
       "note": "The day shift taped a line down the middle of the hut. The stove turned out to be on the other side.",
       "hint": "Something round and stripy. One end of it got away.",
       "reveal": "crew",
-      "at": 0.42
+      "at": 0.24
     },
     {
       "id": "ri_warm_trophy",
@@ -76,7 +76,7 @@
       "note": "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week.",
       "hint": "A prize of some kind. The crew is standing up straight beside it.",
       "reveal": "crew",
-      "at": 0.47
+      "at": 0.3
     },
     {
       "id": "ri_soup_tin",
@@ -85,7 +85,7 @@
       "note": "The day shift found out how the night shift got such warm hands. They kept the tin. They also kept the cup.",
       "hint": "A tin with a tag on it. The crew thinks it's evidence.",
       "reveal": "crew",
-      "at": 0.5
+      "at": 0.36
     },
     {
       "id": "ri_slate_game",
@@ -94,7 +94,7 @@
       "note": "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again.",
       "hint": "A game, left out. It looks like nobody is winning.",
       "reveal": "crew",
-      "at": 0.54
+      "at": 0.42
     },
     {
       "id": "ri_hat_cactus",
@@ -103,7 +103,7 @@
       "note": "Each shift watered it in secret, sure that the other one forgot. The hat was there one cold morning.",
       "hint": "It's green, and it's dressed for the weather.",
       "reveal": "crew",
-      "at": 0.58
+      "at": 0.48
     },
     {
       "id": "ri_snow_globe",
@@ -112,7 +112,7 @@
       "note": "Both shifts paid half. It came all the way by ship to show them what snow looks like.",
       "hint": "Glass, and not broken. The crew carried it with four hands.",
       "reveal": "crew",
-      "at": 0.61
+      "at": 0.54
     },
     {
       "id": "ri_shared_mug",
@@ -121,7 +121,7 @@
       "note": "There was one good mug. The night shift gave it a second handle, so now each shift has its own.",
       "hint": "A mug. The crew counted the handles twice.",
       "reveal": "crew",
-      "at": 0.66
+      "at": 0.6
     },
     {
       "id": "ri_hot_bottle",
@@ -130,7 +130,7 @@
       "note": "At every change of shift it was in the bunk, already warm. Both shifts said they knew nothing about it.",
       "hint": "Something soft in a knitted jacket. They laid it on its pillow.",
       "reveal": "crew",
-      "at": 0.7
+      "at": 0.66
     },
     {
       "id": "ri_ukulele",
@@ -139,7 +139,7 @@
       "note": "The day shift wrote the first verse, the night shift the second. Nobody ever heard both in one go.",
       "hint": "It has three strings and a nice voice. The crew was careful.",
       "reveal": "crew",
-      "at": 0.74
+      "at": 0.72
     },
     {
       "id": "ri_ringed_calendar",
@@ -148,7 +148,7 @@
       "note": "The hut turns ten. The day shift put a ring round the date. So did the night shift, a bit bigger.",
       "hint": "A calendar. One day on it mattered to somebody. Maybe to two.",
       "reveal": "crew",
-      "at": 0.79
+      "at": 0.78
     },
     {
       "id": "ri_party_hats",
@@ -157,7 +157,7 @@
       "note": "Seven for each shift. It was the first time anyone had asked how many of the others there were.",
       "hint": "Paper hats, still in their stacks. The crew tried one on.",
       "reveal": "crew",
-      "at": 0.83
+      "at": 0.84
     },
     {
       "id": "ri_sawn_cake",
@@ -166,7 +166,7 @@
       "note": "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair.",
       "hint": "It's a cake. It's very hard. There's a tool in it.",
       "reveal": "crew",
-      "at": 0.88
+      "at": 0.89
     },
     {
       "id": "ri_brass_sun",

@@ -49,7 +49,10 @@
     "Garden Yard": "Harbour Yard"
   },
   "rime": {
-    "Garden Yard": "Thaw Yard"
+    "Garden Yard": "Thaw Yard",
+    "The water... I can see the bottom. Lumi, there's something moving down there.": "The ice is clear here, Lumi. I can see all the way down.",
+    "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats.": "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats.",
+    "First Meadow": "First Thawed Ground"
   },
   "anvil": {
     "Garden Yard": "Forge Yard"

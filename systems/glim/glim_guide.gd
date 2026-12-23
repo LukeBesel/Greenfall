@@ -769,7 +769,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 								var cost := _haul_cost(ob.world, hp, hp.site)
 								if not cost.is_empty():
 									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)}
-						line = tr("Clear the hexes around the %s.") % HubPlan.landmark_name(hp.planet, hp.site)
+						line = BaseLines.said(hp.planet, hp.site, "clear", tr("Clear the hexes around the %s.") % HubPlan.landmark_name(hp.planet, hp.site))
 					_:
 						line = tr("The crew can help us clear the rest of this patch.")
 						if town == "garden_row" and _can_improve_chest(hp):
@@ -789,7 +789,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 			else:
 				line = tr("This outpost needs repairs. Follow me!")
 		"build":
-			line = tr("Nothing is set up here. Let's build the trash bin first.") if str(job["id"]) == FarYard.BIN \
+			line = BaseLines.said(hp.planet, hp.site, "bin", tr("Nothing is set up here. Let's build the trash bin first.")) if str(job["id"]) == FarYard.BIN \
 				else tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
 		"wake":
 			var growth := float(Hub.far_cfg().get("sell_growth", 1.0)) if town == "garden_row" else 1.0
@@ -801,7 +801,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 				var factor := String.num(growth, 2)
 				line = tr("Wake the Windpump and every bale sells for %s× as much!") % factor
 			else:
-				line = tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site)
+				line = BaseLines.said(hp.planet, hp.site, "wake", tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site))
 	return {"id": cue_id, "text": line}
 
 
