@@ -764,6 +764,18 @@ func _do_deliver(p: Patch) -> bool:
 		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
 		return false
 	var full: bool = p.carried.size() >= p.carry_cap()
+	var feed: Variant = _feed_recycler()
+	if feed is Vector3:
+		if not full and _nearest_loose(p) != null and _task_t < 60.0:
+			return false
+		_set_task("recycle")
+		if _task_t > 60.0:  # _go is a straight line; a person walks round the yard's machines
+			print("[bot-trap] t=%.1f task=recycle: could not walk to the Recycler, set down on its plate" % (_now() / 60.0))
+			p.place_on_sphere((feed as Vector3) + (feed as Vector3).normalized() * 0.5, p.forward())
+			_task_t = 0.0
+			return true
+		_go(p, feed, 0.4)
+		return true
 	if _haulers() > 0:
 		# Haul Bugs take bales; set the stack down and get back to work.
 		_drop_all(p)
@@ -876,7 +888,7 @@ func _drop_all(p: Patch) -> void:
 func _do_pickup(p: Patch) -> bool:
 	if _at_far():
 		return false  # [v6pace] at a far station: nothing to take home to
-	if _haulers() > 0 or p.carried.size() >= p.carry_cap():
+	if (_haulers() > 0 and not _feed_recycler() is Vector3) or p.carried.size() >= p.carry_cap():
 		return false
 	var loose: JunkCube = _nearest_loose(p)
 	if loose == null:
@@ -1507,7 +1519,7 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
 			return true
-	if not want_hub and os_.sm.planet_id != "verdance" and _hop_state == 0 and not ShuttleBuild.building and os_.rocket_unlocked() and _at_base(p):
+	if not want_hub and os_.sm.planet_id != "verdance" and _hop_state == 0 and not ShuttleBuild.building and os_.rocket_unlocked() and _at_base(p) and not _card_at_home():
 		var idle: int = _base_without_crew(os_)
 		if idle > 0:
 			_crew_trip = true
@@ -1674,7 +1686,7 @@ func _shopping_list() -> Dictionary:
 			out["reserve"] = maxf(float(out["reserve"]), hc)
 			if Hub.can_pay(c):
 				out["trip"] = true
-	if _research_pick() != "":
+	if _research_pick() != "" or _request_ready() >= 0 or _card_trip():
 		out["trip"] = true
 	var st: Stations = Stations.of(world)
 	if st:
@@ -1702,6 +1714,51 @@ static func hire(fleet: Fleet, bay: BotBay, type_id: String, at: Vector3 = Vecto
 	if order.is_empty():
 		return sf.start_order(bay, type_id)
 	return float(order["left"]) <= 0.0 and sf.release_order(bay, str(order["type"]))
+
+
+## [rime] A finished request on the board (its slot) while the card asks for filled requests; -1: none.
+func _request_ready() -> int:
+	if _card_key() != "contracts_done" or not BenchTiers.tab_open("contracts") or not world.get("contracts") is Contracts:
+		return -1
+	for i: int in Contracts.slots().size():
+		if str(Contracts.slots()[i].get("state", "")) == "done":
+			return i
+	return -1
+
+
+## [rime] The card's machine can be built, or its flight paid: a person walks in for it at once (the bot
+## only flew when some other errand had brought it to its bench).
+func _card_trip() -> bool:
+	if _card_type() == "build":
+		return HubBuilds.listed(world, _card_key()) and str(HubBuilds.entry(world, _card_key())["reason"]) == ""
+	if not _card_key() in HUB_KEYS or _hop_state != 0:
+		return false
+	var os_: OrbitSites = OrbitSites.of(world)
+	return os_ != null and os_.sm != null and os_.rocket_unlocked() and Hub.can_pay(_card_cost())
+
+
+## [rime] The card's step is being done at the home base right now (a robot in its Bay, or one, a build or a
+## tower tier that is paid for): no trip to crew another base first. Each took five minutes, a plow a visit.
+func _card_at_home() -> bool:
+	match _card_type():
+		"robot":
+			return not _home_order().is_empty() or (world.fleet != null and world.fleet.build_block_reason(_card_key()) == "")
+		"build":
+			return _card_trip()
+		"tower":
+			return Hub.can_pay(_card_cost())
+	return false
+
+
+## [rime] The Recycler's feed plate while the card asks for recycled bales: the stack goes there and not to
+## the scale, Haul Bugs or not. null: no such step, or no Recycler yet.
+func _feed_recycler() -> Variant:
+	if _card_key() != "bales_recycled" or _at_far():
+		return null
+	var st: Stations = Stations.of(world)
+	if st == null or st.recycler == null or not st.recycler.is_inside_tree():
+		return null
+	return st.recycler.to_global(Recycler.PAD_LOCAL)
 
 
 func _home_order() -> Dictionary:
@@ -1779,6 +1836,20 @@ func _shop(want: Dictionary) -> void:
 	var ob_m: Objectives = world.get("objectives") as Objectives
 	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
 		GameState.flags["map_seen"] = true
+	# 2b4) [rime] The machine a "build" step names (Rime's Telescope), and the finished requests a "Fill N
+	# requests" step waits for: a person claims them on the board. Without it the card stood there for good.
+	if _card_type() == "build":
+		var card_build: String = _card_key()
+		if HubBuilds.listed(world, card_build) and str(HubBuilds.entry(world, card_build)["reason"]) == "" and HubBuilds.build(world, card_build):
+			_event("build", {"id": card_build})
+			_progress()
+	var claim: int = _request_ready()
+	while claim >= 0:
+		var what: String = str(Contracts.slots()[claim].get("tpl", ""))
+		(world.get("contracts") as Contracts).claim(claim)
+		_event("request", {"tpl": what, "done": int(GameState.stats.get("contracts_done", 0))})
+		_progress()
+		claim = _request_ready()
 	# 2c) [buddy] Glim's Lantern and Hex Scanner when affordable (1.5x margin: never starves the core loop).
 	for gid: String in ["light", "scan"]:
 		if Glim.block_reason(gid) == "" and GameState.can_afford_all(Glim.next_cost(gid), 1.5) and _card_spare(float(Glim.next_cost(gid).get("cubes", 0.0)), float(Glim.next_cost(gid).get("parts", 0.0))) and Glim.buy(gid):
@@ -1854,7 +1925,7 @@ func _shop(want: Dictionary) -> void:
 				_event("station", {"id": id})
 		# Recycle every 2nd bale while the next base level is short of materials, else none.
 		if st.recycler:
-			var want_n: int = 2 if _hub_mats_short() else 4
+			var want_n: int = 2 if _hub_mats_short() or _card_key() == "bales_recycled" else 4
 			var g2: int = 0
 			while st.route_n != want_n and g2 < 8:
 				st.cycle_route()
