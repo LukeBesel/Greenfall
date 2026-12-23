@@ -292,6 +292,19 @@ func skip() -> void:
 	_advance()
 
 
+## For PuzzleHelp. Building the bridge or a base costs money and is no puzzle: only this list is offered.
+func can_skip_step(_def: Dictionary) -> bool:
+	return not done()
+
+
+func skip_step(_def: Dictionary) -> void:
+	skip()
+
+
+func skip_text(_def: Dictionary) -> String:
+	return tr("Skip tutorial")
+
+
 func _chest_full() -> bool:
 	var p := world.get("patch") as Patch if world else null
 	return p != null and p.compartment.fill >= p.capacity()

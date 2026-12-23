@@ -493,6 +493,12 @@ func _haul(id: String, leg: int, k: int) -> void:
 		Audio.play("thud", 1.2, -8.0)
 		for c: Node in n.get_children():
 			c.queue_free())
+	_postcard(leg, k)
+	_count(leg)
+
+
+## What is in the sack.
+func _postcard(leg: int, k: int) -> void:
 	@warning_ignore("integer_division")
 	var nth: int = k / int(cfg["sack_every"])
 	for l: int in leg:
@@ -500,7 +506,6 @@ func _haul(id: String, leg: int, k: int) -> void:
 		nth += spots_of(l) / int(cfg["sack_every"])
 	var cards: PackedStringArray = Words.postcards()
 	EventBus.toast.emit(tr("A postcard: %s") % cards[nth % cards.size()], "info")
-	_count(leg)
 
 
 func _post(id: String, stop: int) -> void:
@@ -516,12 +521,62 @@ func _post(id: String, stop: int) -> void:
 		Audio.play("tidewell_bell", 0.6, -2.0)
 	_count(leg)
 	_ashore = leg_now() >= legs()
+	_show_letter(leg)
+
+
+func _show_letter(leg: int) -> void:
 	var viewer: DocumentView = _world.get("doc_view") as DocumentView
 	if viewer == null:
 		return
 	_world.get("orbit").call("set_input", false)
 	var letter: Dictionary = Words.letters()[leg]
 	viewer.show_doc({"kind": "letter", "header": "A   L E T T E R", "title": letter["title"], "body": letter["body"]})
+
+
+# --- Finished for the player (PuzzleHelp) -----------------------------------------------------------
+
+## A leg of the round, from anywhere on the planet. Getting the boat going is one press at the boat.
+func can_skip_step(def: Dictionary) -> bool:
+	return ready_ and boat != null and not _laying and str(def.get("part")) == "leg" \
+		and int(def.get("leg", -1)) == leg_now() and not _hopping()
+
+
+func skip_step(def: Dictionary) -> void:
+	if can_skip_step(def):
+		skip_leg(leg_now())
+
+
+## Every bell rings, every sack is aboard, the letter is posted and read, and the boat lies at the leg's
+## end, with Lumi at the wheel if he was. If he was ashore it comes to the landing the rocket flies to.
+func skip_leg(leg: int) -> void:
+	for k: int in spots_of(leg):
+		var id: String = "%d:%d" % [leg, k]
+		if _done(id):
+			continue
+		(_state["done"] as Array).append(id)
+		if is_sack(k):
+			_postcard(leg, k)
+		if _things.has(id):
+			_drop(id)  # _tend puts it back as it looks when done
+	if not _read(leg):
+		(_state["read"] as Array).append(leg)
+	var landing: String = "stop:%d" % (leg + 1)
+	if _things.has(landing):
+		_drop(landing)
+	_count(leg)
+	_bring_boat(leg + 1 if boat.aboard else recall_stop())
+	_keep()
+	_ashore = boat.aboard and leg_now() >= legs()
+	Audio.play("tidewell_bell", 0.9, -5.0)
+	_show_letter(leg)
+
+
+func _bring_boat(stop: int) -> void:
+	if boat.aboard:
+		var at: Transform3D = dock_xf(stop)
+		boat.carry(at.origin, -at.basis.z)
+	else:
+		_moor_at(stop)
 
 
 ## Cork floats show the lane of the leg the round is on.

@@ -21,6 +21,7 @@ const SCAN_S := 0.75
 const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
 const STUCK_S := 2.0
+const TOSS_COS := 0.72  # how squarely the view must face it for a toss (wider with easier puzzles)
 const RIDE_M := 0.57
 ## Its body near, further off and far: the same named parts on the same pivots. docs/ART_LOG.md, slot 38.
 const RIGS: Array[String] = ["res://assets/critters/beetle/beetle.glb", "res://assets/critters/beetle/beetle_mid.glb", "res://assets/critters/beetle/beetle_far.glb"]
@@ -110,7 +111,12 @@ static func arc(a: Vector3, b: Vector3, up: Vector3, t: float) -> Vector3:
 
 
 static func in_reach(offset: Vector3, forward: Vector3) -> bool:
-	return offset.length() <= num("toss_range_m") and forward.dot(offset.normalized()) > 0.72
+	return offset.length() <= num("toss_range_m") and forward.dot(offset.normalized()) > (cos(PuzzleHelp.wider(acos(TOSS_COS))) if PuzzleHelp.easier() else TOSS_COS)
+
+
+## How long it sits up before it comes: the time to turn to it or walk away.
+static func notice_s() -> float:
+	return PuzzleHelp.wider(num("notice_s"))
 
 
 func _ready() -> void:
@@ -212,7 +218,7 @@ func _think(delta: float) -> void:
 				_notice()
 		Mood.NOTICE:
 			_turn(to_lumi, 7.0, delta)
-			if _mood_t >= num("notice_s"):
+			if _mood_t >= notice_s():
 				_set_mood(Mood.HUNT)
 		Mood.HUNT:
 			if not _may_hunt() or to_lumi.length() > num("lose_m") or _stuck > STUCK_S:
@@ -380,7 +386,7 @@ func _pose(delta: float) -> void:
 	_gait += _pace * delta * 4.2
 	var rear := 0.0
 	if mood == Mood.NOTICE:  # the tell: it sits up, feelers high, eyes bright
-		rear = sin(clampf(_mood_t / num("notice_s"), 0.0, 1.0) * PI)
+		rear = sin(clampf(_mood_t / notice_s(), 0.0, 1.0) * PI)
 	var lunge := maxf(0.0, 1.0 - _mood_t / 0.25) if mood == Mood.BACK else 0.0
 	_beetle.scale = Vector3.ONE * maxf(_size, 0.01)
 	_beetle.position = Vector3(0.0, (RIDE_M + rear * 0.22 + _recover * 0.6) * _size + (absf(sin(_gait)) * 0.06 if walking else sin(_clock * 3.0) * 0.03), lunge * 0.35)

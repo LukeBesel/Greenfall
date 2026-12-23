@@ -59,6 +59,13 @@ static func def(id: String) -> Dictionary:
 	return {}
 
 
+## How long an event runs. Easier puzzles leave more time for the ones that want something done; a
+## shower is only weather.
+static func time_of(d: Dictionary) -> float:
+	var s: float = float(d.get("duration_s", 120))
+	return s if str(d.get("id", "")) == "rain_shower" else PuzzleHelp.wider(s)
+
+
 static func sched() -> Dictionary:
 	return cfg().get("schedule", {})
 
@@ -341,7 +348,7 @@ func start(id: String, force: bool = false) -> bool:
 	if d.is_empty():
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
-		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
+		"left": time_of(d), "dur": time_of(d), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
 		"progress": "", "pos": null}
 	var ok: bool = false
 	var arg: String = ""
@@ -468,7 +475,7 @@ func resume_saved() -> bool:
 	# enabled:false: supply_drop) or removed (rare_part_signal). It is dropped like one that cannot come back.
 	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
-			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
+			"left": left, "dur": maxf(time_of(d), left), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
 			"progress": "", "pos": null}
 		_resume = saved
 		match id:
