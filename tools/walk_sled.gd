@@ -110,8 +110,8 @@ static func run_dev(so: SliceOrbit) -> void:
 		post._show(true)
 		var park: Vector3 = post.park_point()
 		sled.global_transform = Transform3D(post.global_basis, so.globe.terrain.ground(park.normalized()))
-		var stand: Vector3 = post.global_transform * Vector3(-2.2, 0.0, 4.2)
-		_p.place_on_sphere(so.globe.terrain.ground(stand.normalized()), -post.global_basis.z)
+		var stand: Vector3 = so.globe.terrain.ground((post.global_transform * Vector3(-2.6, 0.0, 3.4)).normalized())
+		_p.place_on_sphere(stand, post.global_position - stand)
 		so.cam.reset_frame(_p.forward())
 		so.cam.snap()
 		_p.boost_charge.charge = 0.55
