@@ -97,3 +97,39 @@ func test_a_full_queue_is_named_while_the_money_is_short() -> void:
 	assert_eq(rows[0].state, "short")
 	assert_eq(rows[0].requires, tr("Queue is full"))
 	assert_false(rows[0].act.call())
+
+
+func _rocket_row() -> Dictionary:
+	for row: Dictionary in BenchLists._rocket(null):
+		if row.id == "rocket_tier":
+			return row
+	fail_test("the rocket has no row on the workbench")
+	return {}
+
+
+func test_the_last_rocket_names_its_research_before_the_price_is_saved_up() -> void:
+	GameState.orbit = {"rocket_owned": true}
+	_know([])
+	for tier: int in [1, 2]:
+		GameState.flags["rocket_tier"] = tier
+		var early := _rocket_row()
+		assert_eq(early.get("state"), "short")
+		assert_eq(early.get("requires"), "", "Mk %d only costs money" % (tier + 1))
+	GameState.flags["rocket_tier"] = 3
+	var need: String = tr("Needs the Rocket Cargo research")
+	var row := _rocket_row()
+	assert_eq(row.get("state"), "short")
+	assert_eq(row.get("requires"), need)
+	assert_eq(ListDetail.block_reason(row), need)
+	for id: String in row.price:
+		GameState.currencies[id] = BigNum.from_float(float(row.price[id]))
+	assert_eq(_rocket_row().get("state"), "locked")
+	assert_eq(_rocket_row().get("requires"), need)
+	assert_false(RocketTiers.upgrade())
+	_know(["rocket_cargo"])
+	assert_eq(_rocket_row().get("state"), "ready")
+	assert_eq(RocketTiers.blocker(), "")
+	GameState.currencies = {}
+	assert_eq(_rocket_row().get("state"), "short")
+	assert_eq(_rocket_row().get("requires"), "", "only the price is left")
+	assert_ne(RocketTiers.blocker(), "")
