@@ -93,17 +93,16 @@ static func build(v: RobotVisual) -> void:
 	var strip_col := Color(0, 0, 0, 0)
 	match lk:
 		"salvage":
-			var g1: Color = GREEN.lerp(Color(0.42, 0.45, 0.38), 0.3)
-			green = v._worn(g1, 0.66, 0.6, 0.55, 0.4)
-			hull = _stained(v, g1, 0.62, 0.65, 0.95, 0.4, 0.1, 0.24)
-			pale = v._worn(PALE.darkened(0.08), 0.7, 0.6, 0.6, 0.3)
+			green = v._worn(GREEN, 0.51, 1.0, 0.8, 0.15)
+			hull = _stained(v, GREEN, 0.52, 1.0, 0.95, 0.15, 0.1, 0.24)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.15), 0.55, 0.85, 0.95, 0.2)
 			deck_mat = v._worn(Color(0.19, 0.24, 0.22), 0.62, 0.7, 0.7, 0.3)
 		"restored":
-			green = v._worn(GREEN, 0.95, 0.2, 0.3, 0.0)
-			hull = _stained(v, GREEN, 0.93, 0.3, 0.6, 0.02, 0.1, 0.2)
-			pale = v._worn(PALE, 0.95, 0.25, 0.3, 0.03)
+			green = v._worn(GREEN, 0.62, 0.55, 0.45, 0.05)
+			hull = _stained(v, GREEN, 0.67, 0.5, 0.7, 0.05, 0.1, 0.2)
+			pale = v._worn(PALE, 0.63, 0.55, 0.45, 0.05)
 			dark = v._worn(Color(0.15, 0.155, 0.165), 0.92, 0.3, 0.4, 0.0)
 			bottom = v._worn(Color(0.12, 0.13, 0.12), 0.9, 0.4, 0.8, 0.0)
 			deck_mat = v._worn(Color(0.13, 0.22, 0.2), 0.93, 0.3, 0.5, 0.0)

@@ -323,7 +323,7 @@ func test_six_worker_looks_keep_the_eyes_and_tool_and_share_the_ear_surface() ->
 		assert_eq(fitting.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		var palette: Dictionary = PatchModel.VARIANTS[id]
 		assert_eq(v._eye_mat.emission, palette["glow"])
-		assert_eq(v._far_mat.get_shader_parameter("paint"), palette["paint"])
+		assert_eq(v._far_mat.get_shader_parameter("paint"), (palette["paint"] as Color).lerp(RobotVisual.IRON_TOOL, RobotVisual.FAR_RUST["salvage"]))
 		# The Mk III Haul Bug has the most triangles in the stock fleet.
 		v.build("haulbug", "modern", id)
 		var triangles := 0

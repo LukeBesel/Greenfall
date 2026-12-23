@@ -99,18 +99,17 @@ static func build(v: RobotVisual) -> void:
 	var strip: bool = lk == "modern"
 	match lk:
 		"salvage":
-			var c1: Color = CORAL.lerp(Color(0.62, 0.48, 0.42), 0.35)
-			body = v._worn(c1, 0.64, 0.6, 0.55, 0.4)
-			hull = _stained(v, c1, 0.58, 0.7, 0.95, 0.4, -0.07, 0.14)
-			pale = v._worn(CREAM.darkened(0.1), 0.7, 0.55, 0.6, 0.3)
+			body = v._worn(CORAL, 0.51, 1.0, 0.8, 0.15)
+			hull = _stained(v, CORAL, 0.52, 1.0, 0.95, 0.15, -0.07, 0.14)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.16), 0.55, 0.85, 0.95, 0.2)
 			hoop_mat = v._worn(Color(0.42, 0.4, 0.37), 0.3, 0.9, 0.5, 0.2)
 			pole = hoop_mat
 		"restored":
-			body = v._worn(CORAL, 0.95, 0.2, 0.3, 0.0)
-			hull = _stained(v, CORAL, 0.93, 0.3, 0.6, 0.02, -0.07, 0.12)
-			pale = v._worn(CREAM, 0.95, 0.25, 0.3, 0.03)
+			body = v._worn(CORAL, 0.62, 0.55, 0.45, 0.05)
+			hull = _stained(v, CORAL, 0.67, 0.5, 0.7, 0.05, -0.07, 0.12)
+			pale = v._worn(CREAM, 0.63, 0.55, 0.45, 0.05)
 			dark = v._worn(Color(0.15, 0.155, 0.165), 0.92, 0.3, 0.4, 0.0)
 			bottom = v._worn(Color(0.13, 0.14, 0.13), 0.9, 0.4, 0.8, 0.0)
 			hoop_mat = pale

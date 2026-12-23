@@ -57,19 +57,19 @@ static func build(v: RobotVisual) -> void:
 	var trim: Material
 	match lk:
 		"salvage":
-			body = v._worn(Color(0.56, 0.23, 0.17), 0.66, 0.6, 0.6, 0.35)
-			pale = v._worn(Color(0.76, 0.72, 0.63), 0.75, 0.55, 0.6, 0.3)
+			body = v._worn(ACCENT, 0.51, 1.0, 0.8, 0.15)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			trim = v._worn(Color(0.17, 0.17, 0.18), 0.8, 0.5, 0.6, 0.1)
 		"restored":
-			body = v._worn(ACCENT, 0.95, 0.2, 0.35, 0.05)
-			pale = v._worn(PALE, 0.94, 0.2, 0.35, 0.0)
+			body = v._worn(ACCENT, 0.62, 0.55, 0.45, 0.05)
+			pale = v._worn(PALE, 0.63, 0.55, 0.45, 0.05)
 			trim = v._worn(Color(0.15, 0.155, 0.17), 0.95, 0.2, 0.3, 0.0)
 		"modern":
-			body = v._gloss(Color(0.6, 0.19, 0.14), 0.3, 0.0, 0.6)
+			body = v._gloss(ACCENT, 0.3, 0.0, 0.6)
 			pale = v._gloss(PALE, 0.35, 0.0, 0.5)
 			trim = v._gloss(Color(0.08, 0.085, 0.095), 0.35, 0.4, 0.3)
 		_:
-			body = v._gloss(Color(0.63, 0.2, 0.15), 0.2, 0.1, 0.9)
+			body = v._gloss(ACCENT, 0.2, 0.1, 0.9)
 			pale = v._gloss(Color(0.84, 0.82, 0.77), 0.22, 0.05, 0.8)
 			trim = v._gloss(Color(0.06, 0.065, 0.075), 0.15, 0.3, 1.0)
 	v.theme_paint(body, pale)
