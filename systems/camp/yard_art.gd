@@ -548,29 +548,8 @@ static func solid(parent: Node3D, size: Vector3, pos: Vector3, nm: String = "Sol
 ## transforms and colliders (camp.gd and the slice's ruin pass keep driving them).
 ## Behind the loading screen it hands frames back between parts (await it); otherwise it is done at once.
 static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
-	var frame: MeshInstance3D = bits.get("frame") as MeshInstance3D
-	if frame:
-		shack_frame().into(frame, 0.2)
-		await BuildBudget.check("yard board")
-		_shack_clutter(frame)
-	await BuildBudget.check("yard board")
-	var roof: MeshInstance3D = bits.get("roof") as MeshInstance3D
-	if roof:
-		shack_roof().into(roof, 0.2)
-	await BuildBudget.check("yard board")
-	var back: MeshInstance3D = bits.get("back") as MeshInstance3D
-	if back:
-		shack_back().into(back, 0.18)
-		set_powered(back, true)  # only shows once the lean-to is built
-	await BuildBudget.check("yard board")
-	var side: MeshInstance3D = bits.get("side") as MeshInstance3D
-	if side:
-		shack_side().into(side, 0.2)
-	await BuildBudget.check("yard board")
-	var bulb: MeshInstance3D = bits.get("bulb") as MeshInstance3D
-	if bulb:
-		shack_bulb().into(bulb, 0.15)
-		set_powered(bulb, true)  # shown only while the lean-to's lamp is on
+	# The lean-to: the modelled shelter (systems/camp/machines/shelter_model.gd) on the same nodes.
+	await ShelterModel.mount(bits)
 	await BuildBudget.check("yard board")
 	var bench: Node3D = bits.get("bench") as Node3D
 	if bench and bench.get_child_count() > 0 and bench.get_child(0) is MeshInstance3D:
@@ -611,6 +590,8 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 
 
 # Lean-to (shack-local: opens toward +Z, back wall at z -1.15, posts at x +-1.6).
+# The yard now draws the modelled shelter (systems/camp/machines/shelter_model.gd); these older
+# Kit builders stay for tests/test_outpost_art.gd.
 static func shack_frame() -> Kit:
 	# [art4b] An old quayside lean-to: riveted H-section posts on bolted base plates, I-beam ring
 	# beams with gusset plates, angle-iron braces, a life ring and a coil of rope on the posts; and
