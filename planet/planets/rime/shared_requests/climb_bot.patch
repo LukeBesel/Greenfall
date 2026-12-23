@@ -126,7 +126,7 @@
  	if _haulers() > 0:
  		# Haul Bugs take bales; set the stack down and get back to work.
  		_drop_all(p)
-@@ -746,6 +822,17 @@
+@@ -748,6 +824,17 @@
  const PACE_GARDEN_CHAIN: Array[String] = ["soil_survey", "hardy_weeds", "wild_mint", "pollinator_survey"]
  
  
@@ -144,7 +144,7 @@
  func _drop_all(p: Patch) -> void:
  	var guard: int = 0
  	while not p.carried.is_empty() and guard < 12:
-@@ -756,7 +843,7 @@
+@@ -758,7 +845,7 @@
  func _do_pickup(p: Patch) -> bool:
  	if _at_far():
  		return false  # [v6pace] at a far station: nothing to take home to
@@ -153,7 +153,16 @@
  		return false
  	var loose: JunkCube = _nearest_loose(p)
  	if loose == null:
-@@ -1617,6 +1704,19 @@
+@@ -1259,7 +1346,7 @@
+ 					var fy: FarYard = FarYard.of(world)
+ 					var bid: String = str(os_.purpose.current_step(_hop_to).get("id", "bench"))
+ 					var bt: Variant = fy.spot_point(_hop_to, bid) if fy else null
+-					if fy and bid == FarYard.BIN and not bt is Vector3:
++					if fy and not bt is Vector3:
+ 						return true  # the yard is still being laid out
+ 					if bt is Vector3 and GameState.can_afford_all(FarYard.cost(os_.purpose.planet, bid)):
+ 						if p.global_position.distance_to(bt) > 2.0 and _task_t < 60.0:
+@@ -1621,6 +1708,19 @@
  	var ob_m: Objectives = world.get("objectives") as Objectives
  	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
  		GameState.flags["map_seen"] = true

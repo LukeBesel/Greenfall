@@ -1,6 +1,6 @@
 # The autoplay bot on Rime's long card (tools/autoplay.gd)
 
-`climb_bot.patch`, written on team/tidewell's bot; it also applies to team/lead (c93c7528). Test player
+`climb_bot.patch`, written against team/lead (c93c7528). Test player
 only: nothing in the shipped game changes.
 
 1. **A find under the trash is walked to, cleared and only then left.** `_do_find` made the find's hex
@@ -21,3 +21,9 @@ Apply: `git apply planet/planets/rime/shared_requests/climb_bot.patch`
    20 bales" (12 now) stood for 55 minutes. After 8 s of walking against a wall it is set on the plate.
 5. **Keepsakes at other bases** ("Find all three of Tomas's things"): the bot has no trip back to an awake
    base, so it waits four minutes for each and takes it (logged as a stand-in). A person flies there.
+6. **It waits for a base's yard to stand** before it looks for the marked build spot. In the last pacing
+   run the spot was not there yet, the bot took that for "earn the price", and walked off towards home for
+   25 minutes. This one line was added after the last run: UNTESTED.
+
+Still slow in the bot, not patched: it only flies when it happens to stand within 7.5 m of its bench, so
+"Fly to the next base" can take 5 to 20 minutes with the price in hand. A person walks to the rocket.

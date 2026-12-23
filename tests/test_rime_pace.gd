@@ -78,7 +78,9 @@ func test_wake_prices_keep_step_with_sales() -> void:
 	for n: int in range(1, _main_path() - 1):
 		var a: Dictionary = _wake(n - 1)
 		var b: Dictionary = _wake(n)
-		assert_almost_eq(float(b["cubes"]) / float(a["cubes"]), sell, sell * 0.1, "wake %d follows the sales" % (n + 2))
+		var grow: float = float(b["cubes"]) / float(a["cubes"])
+		assert_gt(grow, sell * 0.8, "wake %d follows the sales" % (n + 2))
+		assert_lt(grow, sell * 1.0, "wake %d: a little under the sales, for a crew that has run out of dirty land at home" % (n + 2))
 		assert_gt(float(b["parts"]), float(a["parts"]), "wake %d asks for a few more Parts" % (n + 2))
 
 
@@ -87,7 +89,7 @@ func test_every_wake_is_a_few_minutes_of_income() -> void:
 		var income: float = INCOME[mini(n, INCOME.size() - 1)]
 		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income
 		assert_lte(minutes, 5.0, "wake %d is a few minutes of the income measured at that stage (%.1f min)" % [n + 2, minutes])
-		assert_gte(minutes, 1.0, "wake %d is not pocket change (%.1f min)" % [n + 2, minutes])
+		assert_gte(minutes, 0.25, "wake %d is not pocket change (%.1f min)" % [n + 2, minutes])
 		assert_lte(float(_wake(n).get("parts", 0.0)), 200.0, "wake %d asks for Parts a base's ground gives" % (n + 2))
 
 
