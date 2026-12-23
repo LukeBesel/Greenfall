@@ -363,8 +363,15 @@ func update(delta: float) -> void:
 		_mgmt_t = 0.0
 		_manage(p)
 		Hitch.mark("autoplay manage", ht)
-	if _arc(p):
-		return  # [v6pace] rocket in flight / the planet's exit
+	if _arc(p):  # [v6pace] rocket in flight / the planet's exit
+		# The walks to a far base's marks and outposts are made in there: past trash like any other walk.
+		if _escape_t > 0.0 and _move.length() >= 0.2:
+			_escape_t -= delta
+			_move = _escape_dir
+		else:
+			_leap_trash(p, delta)
+			_watch_stuck(p, delta)
+		return
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
 	if p._cubing > 0.0:

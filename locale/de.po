@@ -545,7 +545,7 @@ msgstr "Hier passt nichts mehr rein. Drück [%s] für einen Ballen."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 
-#: core/pace.gd:408 tools/walk_opening.gd:541
+#: core/pace.gd:408 tools/walk_opening.gd:542
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Jetzt kein loser Müll. Drück [%s] für einen Ballen und stell ihn auf die Waage."
 
@@ -713,7 +713,7 @@ msgstr "ZUSAMMEN BLÜHEN WIR AUF"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:493 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -819,7 +819,7 @@ msgstr "Dein Roboter hat ein Hexfeld geräumt."
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Gebiet sauber! Markiere ein neues Ziel in der Roboterzentrale oder lass dein Team weitermachen."
 
-#: planet/planets/ochre/hubs.gd:283 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Ladung 42"
 
@@ -1072,39 +1072,39 @@ msgstr "%s · Basisgebiete · %s%% sauber"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:232
+#: planet/sites/orbit_sites.gd:234
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:264 tools/walk_opening_garden.gd:778
+#: planet/sites/orbit_sites.gd:266 tools/walk_opening_garden.gd:778
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
-#: planet/sites/orbit_sites.gd:267
+#: planet/sites/orbit_sites.gd:269
 msgid "You can fly with what you have."
 msgstr "Du kannst mit dem fliegen, was du hast."
 
-#: planet/sites/orbit_sites.gd:323
+#: planet/sites/orbit_sites.gd:325
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "Rakete: kaputt. Zum Reparieren wecken: %s"
 
-#: planet/sites/orbit_sites.gd:328
+#: planet/sites/orbit_sites.gd:330
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Rakete: Flugziel wählen"
 
-#: planet/sites/orbit_sites.gd:416
+#: planet/sites/orbit_sites.gd:418
 msgid "HOME"
 msgstr "ZUHAUSE"
 
-#: planet/sites/orbit_sites.gd:416 planet/sites/orbit_sites.gd:472 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:418 planet/sites/orbit_sites.gd:474 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "NÄCHSTER HALT"
 
-#: planet/sites/orbit_sites.gd:418 story/objectives.gd:1705
+#: planet/sites/orbit_sites.gd:420 story/objectives.gd:1705
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
-#: planet/sites/orbit_sites.gd:492 ui/globe_view.gd:552 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:494 ui/globe_view.gd:552 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -3076,7 +3076,7 @@ msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeit
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3501 story/objectives.gd:4022 tools/walk_opening.gd:1384
+#: story/objectives.gd:3501 story/objectives.gd:4022 tools/walk_opening.gd:1385
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -3285,7 +3285,7 @@ msgstr "Zum Sammeln oder Stoppen antippen  {scoop}"
 msgid "Build the trash bin  {interact}"
 msgstr "Mülltonne bauen  {interact}"
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:394 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:395 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "Kauf ein größeres Brustfach"
 
@@ -4734,7 +4734,7 @@ msgstr "Nur Mk-I- und Mk-II-Roboter gehen früh in Rente. %s kann in %d Min. in 
 msgid "%s retires to the nursery garden. +%d parts, and the flowers get a caretaker."
 msgstr "%s geht in der Gärtnerei in Rente. +%d Teile, und die Blumen bekommen einen Gärtner."
 
-#: systems/extras/nursery.gd:198 tools/yard_lineup.gd:284
+#: systems/extras/nursery.gd:198 tools/yard_lineup.gd:286
 msgid "NURSERY"
 msgstr "GÄRTNEREI"
 
@@ -5167,7 +5167,7 @@ msgid "Base"
 msgstr "Basis"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:691 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1190 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1191 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Beenden"
@@ -5239,11 +5239,11 @@ msgstr "%s  BASIS"
 msgid "Not found yet"
 msgstr "Noch nicht gefunden"
 
-#: tools/walk_opening.gd:410 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:411 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "Mit jeder Ladung kommst du der Ballenpresse näher."
 
-#: tools/walk_opening.gd:565 ui/objective_card.gd:520
+#: tools/walk_opening.gd:566 ui/objective_card.gd:520
 msgid "Optional bench upgrades"
 msgstr "Werkbank · Extra-Upgrades"
 

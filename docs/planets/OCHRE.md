@@ -364,9 +364,11 @@ spring breaks through and runs across the pit (the finish film is another piece)
   cannot keep k bases, "Fly to the next base" (the why is the base's `reason` in
   `data/planets.json`), "Wake base k of 8" (the why is `goal_reasons.by_planet.ochre` in
   `data/story_reasons.json`). At the base the card follows its local jobs: clean 6 hexes, build its
-  workbench, wake the landmark. The later bases have a job of their own on top (`chain` on the base in
-  `planet.json`): Bench Cut 1 outpost repair, Mirror Field a Bot Bay and a first robot, Truck Stop OH-7
-  2 outposts, Slag Dunes a Bot Bay, a robot and 1 outpost, Sun-Glass Flats 2 outposts.
+  workbench, wake the landmark. Every base also builds a
+  Bot Bay and a first robot before its wake (`hub_defaults` in `planet.json`), so its crew keeps cleaning
+  after Lumi has left Ochre. Later bases add to that (`chain` on the base): Bench Cut 1 outpost repair,
+  Mirror Field a second robot, Truck Stop OH-7 2 outposts, Slag Dunes a second robot and 1 outpost,
+  Sun-Glass Flats 2 outposts.
 - At 15% the engine puts the flight onward on the card. Back on Ochre, the **goals** take over,
   one at a time in file order, each with its own reason and a reward in Glass and Parts.
   A goal that already holds when its turn comes is paid quietly.

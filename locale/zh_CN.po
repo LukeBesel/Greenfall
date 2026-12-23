@@ -545,7 +545,7 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:408 tools/walk_opening.gd:541
+#: core/pace.gd:408 tools/walk_opening.gd:542
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在没有散落的垃圾了。按 [%s] 压一个捆包，再把它放到磅秤上。"
 
@@ -713,7 +713,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:493 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -819,7 +819,7 @@ msgstr "你的机器人清理了一格。"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "区域已清理！在机器人指挥界面标记新地点，或让队伍继续工作。"
 
-#: planet/planets/ochre/hubs.gd:283 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "第 42 车"
 
@@ -1070,39 +1070,39 @@ msgstr "%s · 基地周边 · 已清理%s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:232
+#: planet/sites/orbit_sites.gd:234
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:264 tools/walk_opening_garden.gd:778
+#: planet/sites/orbit_sites.gd:266 tools/walk_opening_garden.gd:778
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:267
+#: planet/sites/orbit_sites.gd:269
 msgid "You can fly with what you have."
 msgstr "用现有的就能飞。"
 
-#: planet/sites/orbit_sites.gd:323
+#: planet/sites/orbit_sites.gd:325
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:328
+#: planet/sites/orbit_sites.gd:330
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:416
+#: planet/sites/orbit_sites.gd:418
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:416 planet/sites/orbit_sites.gd:472 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:418 planet/sites/orbit_sites.gd:474 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:418 story/objectives.gd:1705
+#: planet/sites/orbit_sites.gd:420 story/objectives.gd:1705
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:492 ui/globe_view.gd:552 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:494 ui/globe_view.gd:552 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%s地点"
 
@@ -3067,7 +3067,7 @@ msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3501 story/objectives.gd:4022 tools/walk_opening.gd:1384
+#: story/objectives.gd:3501 story/objectives.gd:4022 tools/walk_opening.gd:1385
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
@@ -3276,7 +3276,7 @@ msgstr "轻按开始或停止收集垃圾  {scoop}"
 msgid "Build the trash bin  {interact}"
 msgstr "建造垃圾桶  {interact}"
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:394 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:395 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "买一个更大的胸舱"
 
@@ -4711,7 +4711,7 @@ msgstr "只有 Mk I-II 机器人可以提前退休。%s 还要 %d 分钟才能�
 msgid "%s retires to the nursery garden. +%d parts, and the flowers get a caretaker."
 msgstr "%s 退休去了苗圃花园。+%d 零件，花儿也有了园丁。"
 
-#: systems/extras/nursery.gd:198 tools/yard_lineup.gd:284
+#: systems/extras/nursery.gd:198 tools/yard_lineup.gd:286
 msgid "NURSERY"
 msgstr "苗圃"
 
@@ -5144,7 +5144,7 @@ msgid "Base"
 msgstr "基础"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:691 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1190 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1191 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "退出"
@@ -5216,11 +5216,11 @@ msgstr "%s  基地"
 msgid "Not found yet"
 msgstr "尚未发现"
 
-#: tools/walk_opening.gd:410 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:411 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 
-#: tools/walk_opening.gd:565 ui/objective_card.gd:520
+#: tools/walk_opening.gd:566 ui/objective_card.gd:520
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 

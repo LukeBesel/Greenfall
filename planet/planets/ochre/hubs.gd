@@ -1030,7 +1030,8 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 	st.set_smooth_group(-1)
 	for j: int in spokes:
 		for i: int in prof.size() - 1:
-			for q: Array in [[j, i], [j + 1, i], [j, i + 1], [j + 1, i], [j + 1, i + 1], [j, i + 1]]:
+			# Clockwise from outside: the wall's collision only stops Lumi on a face's front.
+			for q: Array in [[j, i], [j, i + 1], [j + 1, i], [j + 1, i], [j, i + 1], [j + 1, i + 1]]:
 				var v: Array = grid[q[0]][q[1]]
 				st.set_color(v[1])
 				st.set_uv(v[2])

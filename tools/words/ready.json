@@ -1,4 +1,12 @@
 {
+ "%s   answer the harbour radio": {
+  "de": "%s   dem Hafenfunk antworten",
+  "es": "%s   responder a la radio del puerto",
+  "fr": "%s   répondre à la radio du port",
+  "ja": "%s   港の無線に応答する",
+  "pt_BR": "%s   responder ao rádio do porto",
+  "zh_CN": "%s   回应港口的无线电"
+ },
  "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
   "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
   "es": "Por ahora, %s cuenta como limpio al %d%%. Para el resto hace falta %s de %s. La basura que quites contará más adelante.",
@@ -326,6 +334,22 @@
   "ja": "上も見て。空が聞きに来てくれたよ。",
   "pt_BR": "E olhe para cima. O céu saiu para ouvir.",
   "zh_CN": "再抬头看看。天空也出来听了。"
+ },
+ "Answer the harbour radio": {
+  "de": "Antworte dem Hafenfunk",
+  "es": "Responde a la radio del puerto",
+  "fr": "Réponds à la radio du port",
+  "ja": "港の無線に応答する",
+  "pt_BR": "Responda ao rádio do porto",
+  "zh_CN": "回应港口的无线电"
+ },
+ "Answer the harbour radio from the signal tower": {
+  "de": "Antworte dem Hafenfunk vom Funkturm aus",
+  "es": "Responde a la radio del puerto desde la torre de señal",
+  "fr": "Réponds à la radio du port depuis la tour radio",
+  "ja": "信号塔から港の無線に応答する",
+  "pt_BR": "Responda ao rádio do porto pela torre de sinal",
+  "zh_CN": "从信号塔回应港口的无线电"
  },
  "Anvil has given its power to the drive home.": {
   "de": "Anvil hat seine Energie dem Antrieb für den Heimflug gegeben.",
@@ -1326,6 +1350,14 @@
   "ja": "基地のまわりのヘックスを片づけよう。思い出の品はゴミの下にある。",
   "pt_BR": "Limpe os hexágonos em volta da sua base. As lembranças ficam debaixo do lixo.",
   "zh_CN": "清理基地周围的六角格。纪念品就在垃圾下面。"
+ },
+ "Clear the last few marked hexes. Rime opens, and the islands here still need you.": {
+  "de": "Säubere die letzten markierten Hexfelder. Dann öffnet sich Rime, und die Inseln hier brauchen dich weiterhin.",
+  "es": "Limpia los últimos hexágonos marcados. Se abre Rime, y estas islas aún te necesitan.",
+  "fr": "Nettoie les derniers hexagones marqués. Rime s'ouvre, et ces îles ont encore besoin de toi.",
+  "ja": "印のついた最後のヘックスを片づけよう。Rimeへの道が開くけれど、この島々にはまだきみが必要だ。",
+  "pt_BR": "Limpe os últimos hexágonos marcados. Rime se abre, e estas ilhas ainda precisam de você.",
+  "zh_CN": "清理最后几个标记的六角格。Rime 会开放，但这里的岛屿仍然需要你。"
  },
  "Clear the little square, then light the Canteen Sign.": {
   "de": "Räum den kleinen Platz auf, dann schalte das Kantinenschild ein.",
@@ -2631,6 +2663,14 @@
   "pt_BR": "Falta pouco. Quero ver como fica este mar sem nada dentro dele.",
   "zh_CN": "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
  },
+ "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it.": {
+  "de": "Neun Inseln sind wach, Lumi. Der Hafenfunk fragt immer noch, ob jemand da ist. Komm nach Hause und sag es ihm.",
+  "es": "Nueve islas despiertas, Lumi. La radio del puerto sigue preguntando si hay alguien. Vuelve a casa y díselo.",
+  "fr": "Neuf îles sont réveillées, Lumi. La radio du port demande encore s'il y a quelqu'un. Rentre et dis-le-lui.",
+  "ja": "9つの島が目を覚ましたよ、Lumi。港の無線は、まだ「誰かいますか」と聞いている。帰って、教えてあげよう。",
+  "pt_BR": "Nove ilhas estão despertas, Lumi. O rádio do porto ainda pergunta se tem alguém aí. Volte para casa e conte a ele.",
+  "zh_CN": "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+ },
  "North Headframe": {
   "de": "Nordfördergerüst",
   "es": "Castillete norte",
@@ -3495,6 +3535,14 @@
   "pt_BR": "Venda três fardos por Gelo",
   "zh_CN": "卖掉三个捆包换冰"
  },
+ "Sent. Listen, the masts are passing it on, island to island: someone is here.": {
+  "de": "Gesendet. Hör mal, die Masten geben es weiter, von Insel zu Insel: Hier ist jemand.",
+  "es": "Enviado. Escucha, los mástiles lo van pasando de isla en isla: aquí hay alguien.",
+  "fr": "Envoyé. Écoute, les mâts se le transmettent d'île en île : il y a quelqu'un ici.",
+  "ja": "送ったよ。聞いて、マストが島から島へ伝えている。「ここに誰かいるよ」って。",
+  "pt_BR": "Enviado. Escute, os mastros vão passando adiante, de ilha em ilha: tem alguém aqui.",
+  "zh_CN": "发出去了。你听，桅杆正把消息从一座岛传到另一座岛：这里有人。"
+ },
  "Sheds cut into the ice, where the camp kept a winter of food.": {
   "de": "In das Eis geschnittene Schuppen. Hier lagerte das Lager Essen für einen ganzen Winter.",
   "es": "Cobertizos excavados en el hielo, donde el campamento guardaba comida para todo un invierno.",
@@ -4087,6 +4135,14 @@
   "pt_BR": "A garagem dos tratores de neve do acampamento. Um deles nunca saiu da sua vaga.",
   "zh_CN": "营地雪地车的车库。有一辆始终没有离开车位。"
  },
+ "The gardeners asked for one thing, Lumi. Somebody to look after the mangroves. Now they have you.": {
+  "de": "Die Gärtner hatten nur eine Bitte, Lumi. Jemand soll sich um die Mangroven kümmern. Jetzt haben sie dich.",
+  "es": "Los jardineros pidieron una sola cosa, Lumi: alguien que cuidara los mangles. Ahora te tienen a ti.",
+  "fr": "Les jardiniers ne demandaient qu'une chose, Lumi : quelqu'un pour veiller sur les palétuviers. Maintenant, ils t'ont, toi.",
+  "ja": "庭師たちの願いはひとつだけだったよ、Lumi。マングローブの世話をしてくれる誰か。今はきみがいる。",
+  "pt_BR": "Os jardineiros pediram uma coisa só, Lumi: alguém para cuidar dos mangues. Agora eles têm você.",
+  "zh_CN": "园丁们只有一个请求，Lumi：有人来照顾这些红树。现在他们有你了。"
+ },
  "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city.": {
   "de": "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft.",
   "es": "El cristal se empaña otra vez, Lumi. Y mira la factura de la calefacción. Anvil compró calor para una ciudad entera.",
@@ -4110,6 +4166,14 @@
   "ja": "港の無線",
   "pt_BR": "O rádio do porto",
   "zh_CN": "港口电台"
+ },
+ "The harbour radio has its answer. Tidewell's story is complete.": {
+  "de": "Der Hafenfunk hat seine Antwort. Tidewells Geschichte ist zu Ende erzählt.",
+  "es": "La radio del puerto ya tiene respuesta. La historia de Tidewell está completa.",
+  "fr": "La radio du port a sa réponse. L'histoire de Tidewell est complète.",
+  "ja": "港の無線に返事が届いた。Tidewellの物語はこれで完結だ。",
+  "pt_BR": "O rádio do porto teve sua resposta. A história de Tidewell está completa.",
+  "zh_CN": "港口的无线电等到了回音。Tidewell 的故事圆满了。"
  },
  "The heat pipe turns at Pipe Bend. Away from the camps, toward the launch pads.": {
   "de": "Am Rohrbogen biegt das Wärmerohr ab. Weg von den Lagern, hin zu den Startrampen.",
@@ -4351,6 +4415,14 @@
   "pt_BR": "O rádio pergunta pelos manguezais do cais norte.",
   "zh_CN": "电台里有人在问北码头的红树林怎么样了。"
  },
+ "The radio has been calling all this time. Go to the signal tower at your first base and reply.": {
+  "de": "Das Funkgerät ruft schon die ganze Zeit. Geh zum Funkturm deiner ersten Basis und antworte.",
+  "es": "La radio lleva todo este tiempo llamando. Ve a la torre de señal de tu primera base y responde.",
+  "fr": "La radio appelle depuis tout ce temps. Va à la tour radio de ta première base et réponds.",
+  "ja": "無線はずっと呼びかけていた。最初の基地の信号塔へ行って、返事をしよう。",
+  "pt_BR": "O rádio está chamando esse tempo todo. Vá até a torre de sinal da sua primeira base e responda.",
+  "zh_CN": "无线电一直在呼叫。去你第一个基地的信号塔，给它回音吧。"
+ },
  "The reef": {
   "de": "Das Riff",
   "es": "El arrecife",
@@ -4358,6 +4430,14 @@
   "ja": "サンゴ礁",
   "pt_BR": "O recife",
   "zh_CN": "礁石"
+ },
+ "The rest of the sea can take its time. So can we.": {
+  "de": "Der Rest des Meeres hat Zeit. Und wir auch.",
+  "es": "El resto del mar puede tomarse su tiempo. Nosotros también.",
+  "fr": "Le reste de la mer peut prendre son temps. Nous aussi.",
+  "ja": "残りの海は、ゆっくりでいい。わたしたちもね。",
+  "pt_BR": "O resto do mar pode ir com calma. Nós também.",
+  "zh_CN": "剩下的海可以慢慢来。我们也一样。"
  },
  "The rig crew wrote down every trick they had for heavy trash. Let's use them for something better.": {
   "de": "Die Leute von der Plattform haben jeden Kniff für schweren Müll aufgeschrieben. Nutzen wir sie für etwas Besseres.",
