@@ -166,6 +166,15 @@ func _why_own(d: Vector3) -> String:
 	return "solid" if _solid(d, null, h + 0.2) else ""
 
 
+## Whether the globe's ground at p lies under a drift, or under the deck he stands on (`feet` metres over
+## it): no place to put him. A roof over his head does not count.
+func buried(p: Vector3, feet: float) -> bool:
+	if space == null or not rolling():
+		return false
+	var d: Vector3 = p.normalized()
+	return _own_h(d, feet + 0.5) > SURFACE_M or _own_h(d, SKY_M) > SURFACE_M and not _roofed(d, _own_h(d, SURFACE_M))
+
+
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
 func why_ground(d: Vector3) -> String:
 	var c: int = field.grid.cell_at(d)

@@ -462,3 +462,28 @@ func test_inside_a_drift_under_a_roof_is_no_place() -> void:
 	assert_almost_eq(_over_drift(_call.landing().origin), 0.0, 0.15, "on the snow")
 	assert_true(_call._send(_fr * Vector3(0, 2.6, 0), _fr.basis.z))
 	assert_almost_eq(_call.landing().origin.distance_to(_fr * Vector3(0, 2.6, 0)), 0.0, 0.2, "on top of it, under the roof, is one")
+
+
+## The rescue from a pocket asked for open ground on the globe, and that is under a high deck too.
+func test_the_rescue_does_not_put_him_under_the_deck_he_was_on() -> void:
+	PlanetCfg.use_planet("tidewell")
+	_on_foot(_terrain.height)
+	_block(Vector3(0, 2.35, 0), Vector3(14, 0.3, 14))
+	await wait_physics_frames(2)
+	_world.patch.global_transform = Transform3D(_fr.basis, _fr * Vector3(0, 2.5, 0))
+	_world.patch._rescue()
+	var at: Vector3 = _fr.affine_inverse() * _world.patch.global_position
+	assert_gt(maxf(absf(at.x), absf(at.z)), 6.9, "in the open, not under the boards")
+
+
+func test_the_rescue_under_a_roof_stays_near() -> void:
+	PlanetCfg.use_planet("tidewell")
+	_on_foot(_terrain.height)
+	_block(Vector3(0, 5, 0), Vector3(40, 0.4, 40))
+	for x: float in [-1.0, 1.0]:
+		_block(Vector3(1.4 * x, 1, 0), Vector3(0.3, 2, 3.1))
+		_block(Vector3(0, 1, 1.4 * x), Vector3(3.1, 2, 0.3))
+	await wait_physics_frames(2)
+	_world.patch._rescue()
+	var at: Vector3 = _fr.affine_inverse() * _world.patch.global_position
+	assert_between(Vector2(at.x, at.z).length(), 1.5, 6.0, "out of the pen, still in the hall")

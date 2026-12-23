@@ -328,7 +328,8 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.shut_in(p, soft, hover))
+	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.buried(p, feet) or t.shut_in(p, soft, hover))
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
