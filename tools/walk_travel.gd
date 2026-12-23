@@ -652,6 +652,9 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		var bpr: String = ia.prompt(p.global_position) if ia else ""
 		await _tap(tree, "interact")
 		await _wait(tree, 1.0)
+		if not bay.is_open() and bool((w.get("core_charge") as CoreCharge).get("_busy")):
+			await _tap(tree, "interact")  # a Bloom Core film began in the same moment and took the key: E again after it
+			await _wait(tree, 1.0)
 		_check(bpr.contains("Bot Bay") and bay.is_open() and str(bay.screen.get("_tab")) == "bots", "E at this base's Bot Bay opens its own screen (prompt '%s')" % bpr)
 		if not bay.is_open():
 			return
