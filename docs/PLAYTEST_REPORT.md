@@ -29,7 +29,7 @@ This laptop cannot open pull requests, so please open them from here. The base i
 | Job | Branch | Commit | Text | Still open |
 |---|---|---|---|---|
 | 1, Windows build script | `team/playtest-windows-build` | ec70c754 | [pr_windows_build.md](playtest/pr_windows_build.md) | Played by hand: not yet. Run on a real Mac: no |
-| 6, saves with two windows | `team/playtest-saves` | f812d713 | [pr_saves.md](playtest/pr_saves.md) | **Draft.** Two real windows with the fix: not tried yet. 48 more test files and a code review are under way |
+| 6, saves with two windows | `team/playtest-saves` | f812d713 | [pr_saves.md](playtest/pr_saves.md) | **Do not merge yet.** A code review found two things to fix first: with a full disk, "Keep this game" can leave no save file, and one single window can be asked about "another window" after a crash at the wrong moment. Then come 48 more test files and two real windows |
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 

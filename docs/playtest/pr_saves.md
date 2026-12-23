@@ -1,5 +1,7 @@
 # Pull request text: team/playtest-saves into team/lead (draft)
 
+**Not ready: a code review found two things that must be fixed first (see docs/PLAYTEST_REPORT.md).**
+
 Title: Two games on one save no longer write over each other; a lone backup is the save again
 
 Requested by Lucas (docs/PLAYTEST_TASKS.md, job 6).
