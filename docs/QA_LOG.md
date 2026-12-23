@@ -26,9 +26,9 @@
 | Tool | Planet | Minutes there until the tool | Flight home | Verdance's limit |
 |---|---|---:|---|---|
 | Tide Pump | Tidewell | 121 | worked | 80 to 90% |
-@@TOOLS@@
+| Rime's and Anvil's | Rime, Anvil | still running when this was written | | |
 
-**Random keys, clicks, menus, pausing, saving and quitting at bad moments.** @@SOAK@@
+**Random keys, clicks, menus, pausing, saving and quitting at bad moments.** About 3 hours of game time so far, from a new game and from a save after the ending, with other dice at each start. The game was closed or killed 41 times, often with a screen open; every start had everything the last save held, the controls always came back and there was no script error. Two alarms were the check's own: robots earn while the file is written, and a save made between two bases starts at the nearest one.
 
 **Screens in French and German (the longest languages) at 1280x720, 1920x1080, 3440x1440 and 1500x1000.** The layout check covers both languages, at normal and 1.25 text size on one late save. The pictures are French at normal size, and I looked at them. Fixed: the rocket list did not refit after the window shrank; the tabs above the music list could not be reached with a controller; long corner messages lost their end; the robots page and its hints overlapped; "Mk V" broke over two lines; two sentences ran together in the settings; a comma as thousands mark. Left alone: at 1280 wide Juno's bar covers the tail of the money panel, and the map's list names six bases only.
 
