@@ -18,6 +18,8 @@ static func ensure(bufs: Dictionary = {}) -> void:
 		return
 	_done = true
 	if bufs.is_empty():
+		bufs.merge(MadeSounds.group("native"))
+	if bufs.is_empty():
 		synth_all(bufs)
 	for nm: String in NAMES:
 		Audio.override(nm, bufs[nm])

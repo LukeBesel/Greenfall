@@ -1270,6 +1270,8 @@ func _arc(p: Patch) -> bool:
 		return true
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
+	if _hop_state == 0 and _do_job(p, os_, d):
+		return true
 	match _hop_state:
 		4:  # [journey] the walk to the second base (the card's beam), as a player follows it
 			if os_.purpose != null and os_.purpose.site == _hop_to:
@@ -1614,6 +1616,9 @@ func _campaign(_p: Patch) -> void:
 		_mark("finale_done_s")
 	if int(GameState.stats.get("ark_waves", 0)) > 0:
 		_mark("ark_wave_1_s")
+	var ob: Objectives = world.get("objectives") as Objectives
+	if ob != null and PlanetSteps.planet() != "verdance" and ob.step < ob.chain.size():
+		return  # a later planet's story first: no trip to another planet in the middle of it
 	var home: String = AutoplayHome.step(world)  # [home] the system campaign: planets, Homeward rocket, the ending
 	if home != "":
 		if home != "wait" and home != "ending":
@@ -2001,6 +2006,106 @@ func _far_steps_line() -> String:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)
+
+
+## Work of the planet's own (a step with "trail": Ochre's lamp roads): fly to the base it starts from,
+## follow the card's marker, clean the hex it waits for, press E at the end. When the card then asks
+## for something at home, fly there: a job ends kilometres away.
+const JOB_HEX_S: float = 150.0
+var _job_trip: bool = false
+var _job_fly_t: float = 0.0
+var _job_hex: int = -1
+var _job_hex_t: float = 0.0
+
+
+func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
+	if not d.has("trail"):
+		if not _job_trip or os_.purpose == null:
+			return false
+		if os_.purpose.site == 0 or OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < 120.0:
+			_job_trip = false
+			return false
+		return _job_fly(os_, 0)
+	var job: Node = PlanetSteps.trail(world)
+	if job == null or p._cubing > 0.0:
+		return job != null
+	_job_trip = true
+	var stop: int = PlanetSteps.trail_site(world, d)
+	if stop >= 0:
+		return _job_fly(os_, stop)
+	_drop_all(p)
+	var hex: int = int(job.call("trail_hex", d))
+	if hex >= 0:
+		if hex != _job_hex:
+			_job_hex = hex
+			_job_hex_t = 0.0
+		_job_hex_t += _dt
+		if _job_hex_t < JOB_HEX_S:
+			_skip_hex.erase(hex)
+			_focus_hex = hex
+			var centre: Vector3 = world.field.hex_center(hex)
+			if _target_piece < 0 and centre.distance_to(p.global_position) > 9.0:  # its pieces only load near Lumi
+				_set_task("job")
+				_go(p, centre, 3.0)
+			else:
+				_do_clean(p)
+			return true
+		if _job_hex_t - _dt < JOB_HEX_S:
+			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
+			job.call("skip_hex", d)
+	var to: Variant = PlanetSteps.trail_target(world, d)["pos"]
+	if not to is Vector3:
+		return true
+	_set_task("trail")
+	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
+		_interact = true
+		_cooldown = 1.0
+	return true
+
+
+## Straight to the mark; after three seconds without getting nearer (a building of the base in the
+## way), look round for the way, as on the walk to the second base.
+func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
+	var left: float = OrbitUp.ground_dist(p.global_position, to)
+	if to != _trail_to or left < _walk_best - 0.3:
+		if to != _trail_to:
+			_walk_path.clear()
+			_trail_snags = 0
+		_trail_to = to
+		_walk_best = left
+		_walk_still_t = _now()
+	elif _now() - _walk_still_t > 3.0:
+		_walk_still_t = _now()
+		_trail_snags += 1
+		_trail_mark_t = _now()
+		# Still no nearer after two looks: a wall longer than the look, so look four times as wide.
+		_walk_path = WalkJourney._plan_path(os_.so, p, to, 41 if _trail_snags <= 2 else 90)
+	while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
+		_walk_path.pop_front()
+		_trail_mark_t = _now()
+	if _walk_path.is_empty():
+		_go(p, to, 1.2)
+	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here
+		_walk_path.clear()
+	else:
+		_walk_still_t = maxf(_walk_still_t, _now() - 1.5)  # on the way round: it may lead away first
+		_go_raw(p, _walk_path[0], 0.3)
+	return left
+
+
+var _trail_to := Vector3.ZERO
+var _trail_snags: int = 0
+var _trail_mark_t: float = 0.0  # when the last mark of the way round was reached
+
+
+func _job_fly(os_: OrbitSites, to: int) -> bool:
+	if _now() > _job_fly_t:
+		_job_fly_t = _now() + 15.0
+		_focus_hex = -1
+		_target_piece = -1
+		print("[arc] %.1f min  flying to site %d for the job (card %s)" % [_now() / 60.0, to, _card_key()])
+		os_.hop_to(to)
+	return true
 
 
 ## Work at the far base Lumi is at while its next step waits for money or a robot. The normal rounds

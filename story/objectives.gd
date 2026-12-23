@@ -1522,6 +1522,9 @@ func flight_destination(def: Dictionary) -> String:
 	if offers_survey_flight(def):
 		var stop := survey_stop()
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
+	if def.has("trail"):
+		var stop := PlanetSteps.trail_site(world, def)
+		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop >= 0 else ""
 	var sid := str(def.get("id", ""))
 	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
 	var planet := PlanetSteps.planet()
@@ -2716,6 +2719,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var key: String = str(def.get("key", ""))
 	var typ: String = str(def.get("type", "stat"))
+	if def.has("trail"):  # the planet's own node knows where (Ochre's lamp roads)
+		return PlanetSteps.trail_target(world, def)
 	if def.get("_supply_upgrade", false):
 		return _resolve(_earn_first(def, {"to": "bench", "row": ["patch", "rocket_tier"]}))
 	# An optional stop preselects one affordable row. Keep the ground

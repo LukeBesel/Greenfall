@@ -842,3 +842,18 @@ func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
 	snap["planet_id"] = "verdance"
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "Verdance never slows")
 	CradleMode.profile = before
+
+
+## Three hours away paid 566 million Salt on Tidewell when Lumi owned 8.7 million.
+func test_a_long_trip_pays_for_the_next_bases_not_for_the_whole_planet() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var built := [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+		var next := float(Hub.far_cost(6, Homeward.planet_index(pid))["cubes"])
+		assert_almost_eq(RemoteProgress.away_pay(next, 0.0, pid, built), next, 1.0, pid + ": a trip pays in full towards the next base")
+		var long_trip := RemoteProgress.away_pay(next * 230.0, next * 3.5, pid, built)
+		assert_between(long_trip, next * 4.0, next * 20.0, pid)
+		var balance := next
+		for i: int in 50:
+			balance += RemoteProgress.away_pay(next * 0.4, balance, pid, built)
+		assert_almost_eq(balance / next, 1.0 + RemoteProgress.away_pay(next * 20.0, next, pid, built) / next, 0.01, pid + ": short trips add up")
+	assert_eq(RemoteProgress.away_pay(5e8, 1e7, "verdance", [1, 1, 1]), 5e8, "Verdance as before")

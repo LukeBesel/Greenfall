@@ -319,7 +319,7 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	var h0: Dictionary = hw.get("0", {}) if hw.get("0") is Dictionary else {}
 	return {
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
-		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
+		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built), "built": built,
 		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
 		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
@@ -489,9 +489,11 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
 	r["cubes"] = float(r["cubes"]) * m
 	r["waiting_value"] = float(r["waiting_value"]) * m
+	var due: float = float(r["cubes"]) + float(r["waiting_value"])
 	if bool(snap.get("ended", false)):
-		var due: float = float(r["cubes"]) + float(r["waiting_value"])
 		_scale_pay(r, Currencies.eased_pay(due, float(snap["balance"]), str(snap["planet_id"])), due)
+	elif snap.has("balance"):
+		_scale_pay(r, away_pay(due, float(snap["balance"]), str(snap["planet_id"]), snap.get("built", [])), due)
 	r["elapsed"] = t
 	var n: int = int(snap.get("pct_n", 0))
 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
@@ -526,6 +528,19 @@ static func eased_seconds(snap: Dictionary, t: float) -> float:
 	c["paces"] = paces
 	k = mini(k, sums.size() - 1)
 	return sums[k] + (t - k * EASE_STEP_S) * paces[k] / pace
+
+
+## What a trip away pays of `due` on planets 2 to 5: all of it up to a balance of a few times the
+## planet's next base (data/telescope.json away_pay), then less and less. Every sale there grows with
+## each base, so one three-hour trip paid 65 times what Lumi owned. Short trips still add up to a
+## long one, and spending brings full pay back. The cleaning itself is not touched.
+static func away_pay(due: float, balance: float, pid: String, built: Array) -> float:
+	var k := Homeward.planet_index(pid)
+	if k <= 0 or due <= 0.0:
+		return due
+	var c: Dictionary = cfg()["away_pay"]
+	var next_base := float(Hub.far_cost(built.slice(1).filter(func(b: Variant) -> bool: return int(b) != 0).size(), k).get("cubes", 0.0))
+	return Currencies.ease_over(due, balance, next_base * float(c["full_bases"]), maxf(1.0, next_base * float(c["ease_bases"])))
 
 
 static func _scale_pay(r: Dictionary, pay: float, due: float) -> void:
@@ -665,6 +680,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	res["trade_mult"] = mult
 	var due: float = float(res["cubes"]) + float(res["waiting_value"])
 	var pay: float = Currencies.crew_pay(due, sm.planet_id if sm != null else "")
+	if sm != null:
+		pay = minf(pay, away_pay(due, GameState.get_currency("cubes").to_float(), sm.planet_id, Array(sm.built)))
 	_scale_pay(res, pay, due)
 	if pay > 0.0:
 		GameState.add_away_cubes(pay)
