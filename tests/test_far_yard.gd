@@ -5,12 +5,18 @@ extends GutTest
 var _orbit: Dictionary
 var _flags: Dictionary
 var _active: String
+var _upgrades: Dictionary
+var _purse: Dictionary
+var _stats: Dictionary
 
 
 func before_each() -> void:
 	_orbit = GameState.orbit
 	_flags = GameState.flags.duplicate(true)
 	_active = HubPlan.active_planet
+	_upgrades = GameState.upgrades.duplicate(true)
+	_purse = GameState.currencies.duplicate()
+	_stats = GameState.stats.duplicate(true)
 	GameState.orbit = {"schema": 1}
 	HubPlan.active_planet = "verdance"
 
@@ -19,6 +25,9 @@ func after_each() -> void:
 	GameState.orbit = _orbit
 	GameState.flags = _flags
 	HubPlan.active_planet = _active
+	GameState.upgrades = _upgrades
+	GameState.currencies = _purse
+	GameState.stats = _stats
 	HubPlan.reload()
 
 
@@ -565,6 +574,161 @@ func test_the_ship_flies_nose_first() -> void:
 		assert_almost_eq(b.determinant(), 1.0, 0.001, "not mirrored")
 
 
+# --- The Sled Post of a far base -------------------------------------------------------------------
+
+const SLED_POST: String = "sled_post"
+
+
+func _own_sled(level: int) -> void:
+	HoverSled.register_upgrade()
+	GameState.upgrades[HoverSled.UPGRADE_ID] = level
+
+
+## The far yards of `bases` on Verdance, laid out as on landing there.
+func _yards(bases: Array[int]) -> FarYard:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.w = world
+	var sites := OrbitSites.new()
+	world.add_child(sites)
+	sites.set_process(false)
+	world.orbit.sites = sites
+	sites.so = world.orbit
+	sites.hop = HubHop.new()
+	world.add_child(sites.hop)
+	sites.sm = SiteManager.new()
+	world.add_child(sites.sm)
+	sites.sm.prefabs.resize(11)
+	sites.sm.sites.resize(11)
+	for i: int in bases:
+		var p := SitePrefab.new()
+		world.add_child(p)
+		p.is_built = true
+		p.position = Vector3(i * 100.0, 1800.0, 0)
+		sites.sm.prefabs[i] = p
+		sites.sm.sites[i] = {"transform": p.transform}
+	var yard := FarYard.attach(sites)
+	yard.set_process(false)
+	for i: int in bases:
+		yard.prepare_landing(i)
+	return yard
+
+
+func test_a_far_sled_post_needs_a_sled_and_is_paid_for_once() -> void:
+	assert_true(FarYard.ORDER.has(SLED_POST), "every far base has a spot for one")
+	var price := FarYard.cost("verdance", SLED_POST)
+	assert_eq(price, YardBuilds.def(SLED_POST).get("cost"), "it costs what the home yard's does")
+	var yard: FarYard = autofree(FarYard.new())
+	yard.planet = "verdance"
+	yard.so = autofree(SliceOrbit.new())
+	var cubes := float(price.get("cubes", 0)) + 7.0
+	var parts := float(price.get("parts", 0)) + 3.0
+	GameState.currencies = {"cubes": BigNum.from_float(cubes), "parts": BigNum.from_float(parts)}
+	_own_sled(0)
+	assert_false(yard.build(9, SLED_POST), "nothing to call yet")
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes, "no charge")
+	assert_false(FarYard.is_built(9, SLED_POST))
+	_own_sled(1)
+	assert_true(yard.build(9, SLED_POST), "level 1 bases have it: no wake needed")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 7.0, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 3.0, 0.001)
+	assert_false(yard.build(9, SLED_POST), "once")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 7.0, 0.001)
+	assert_false(yard.build(7, SLED_POST), "another base's is paid for too")
+	assert_false(FarYard.is_built(7, SLED_POST))
+	assert_false(YardBuilds.built(SLED_POST), "nor does the home yard get one")
+
+
+func test_a_far_sled_post_is_saved_and_an_older_save_has_none() -> void:
+	_own_sled(1)
+	GameState.orbit = {"schema": 1, "hub_plan": {"9": {"seen": true, "woken": true, "yard": {"bench": true, "bin": true}}, "7": {"woken": true}}}
+	var yard := _yards([7, 9])
+	for i: int in [7, 9]:
+		assert_false(FarYard.is_built(i, SLED_POST), "a save from before it: nothing for free at base %d" % i)
+		assert_not_null(yard.spot_node(i, SLED_POST), "but its spot is marked")
+	assert_true(yard.build(9, SLED_POST, true))
+	GameState.orbit = {"schema": 1}.merged(JSON.parse_string(JSON.stringify(SliceOrbit.kept_keys(GameState.orbit))))
+	var again := _yards([7, 9])
+	assert_true(FarYard.is_built(9, SLED_POST))
+	var posts: Array = [7, 9].map(func(i: int) -> Node3D: return again._models.get("%d:%s" % [i, SLED_POST]) as Node3D)
+	if posts.has(null):
+		fail_test("no Sled Post was made")
+		return
+	assert_true(posts[1].visible, "Continue puts it back up")
+	assert_false(posts[0].visible, "only where it was built")
+
+
+## The home yard's build event names only the build: every far post would have shown with it.
+func test_a_far_sled_post_stands_only_once_its_own_base_has_bought_it() -> void:
+	_own_sled(0)
+	var yard := _yards([7, 9])
+	var post := yard._models.get("9:" + SLED_POST) as Node3D
+	var other := yard._models.get("7:" + SLED_POST) as Node3D
+	var mark := yard.spot_node(9, SLED_POST) as BuildSpot
+	if post == null or other == null or mark == null:
+		fail_test("base 9 has no spot for a Sled Post")
+		return
+	var solid := post.find_children("*", "CollisionShape3D", true, false)[0] as CollisionShape3D
+	var ia := yard.so.w.get("interactables") as Interactables
+	var at: Vector3 = yard.spot_point(9, SLED_POST)
+	assert_false(post.visible, "nothing stands after a landing")
+	assert_true(solid.disabled)
+	assert_false(mark.visible, "no sled: no marked spot either")
+	assert_true(ia.nearest(at).is_empty(), "and no E there")
+	_own_sled(1)
+	mark._refresh()
+	assert_true(mark.visible, "a sled bought: the spot is marked")
+	assert_string_contains(ia.prompt(at), FarYard.title(SLED_POST))
+	YardBuilds.events.built.emit(SLED_POST)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(post.visible or other.visible, "the home yard's Sled Post puts none up out here")
+	assert_true(solid.disabled)
+	assert_true(yard.build(9, SLED_POST, true))
+	await get_tree().process_frame
+	assert_true(post.visible)
+	assert_false(solid.disabled, "and it is solid")
+	assert_false(other.visible, "base 7 has its own to buy")
+	assert_same(ia.nearest(post.global_position).get("node"), post, "E at the post is the post's")
+	assert_same(ia.nearest(at).get("node"), post, "and no longer the spot's")
+
+
+func test_a_far_sled_post_stands_as_at_home_clear_of_the_other_machines() -> void:
+	var sp: Array = FarYard.SPOTS.get(SLED_POST, [])
+	if sp.is_empty():
+		fail_test("no spot for a Sled Post")
+		return
+	var pad := Vector3(0, 0, -6.5)  # VerdanceSite.anchors() "rocket_pad"
+	assert_almost_eq(sp[0] as Vector3, pad + SledPost.POST, Vector3.ONE * 0.01, "the same place by the rocket as the home yard's")
+	var ground := func(at: Vector3, size: Vector2) -> Rect2: return Rect2(Vector2(at.x, at.z) - size * 0.5, size)
+	var post: Rect2 = ground.call(sp[0], sp[2])
+	var sled: Rect2 = ground.call(pad + SledPost.PARK, Vector2(1.8, 1.8))
+	assert_true(Rect2(-10.5, -10.5, 21.0, 21.0).encloses(post), "on the pad")
+	var taken: Dictionary = {"rocket": ground.call(pad, FarYard.ROCKET_SIZE), "scale": ground.call(FarYard.DEPOT_AT, Vector2(3.4, 3.4)), "bin": ground.call(FarYard.BIN_AT, Vector2(1.7, 1.7))}
+	for id: String in FarYard.ORDER:
+		if id != SLED_POST:
+			var o: Array = FarYard.SPOTS[id]
+			var size: Vector2 = o[2]
+			taken[id] = ground.call(o[0], Vector2(size.y, size.x) if absf(sin(float(o[1]))) > 0.5 else size)
+	for nm: String in taken:
+		assert_false(post.grow(SiteReach.LANE_M).intersects(taken[nm]), "room to walk between it and the %s" % nm)
+		assert_false(sled.intersects(taken[nm]), "the called sled does not land in the %s" % nm)
+
+
+func test_a_prefab_yard_without_room_has_no_sled_post() -> void:
+	var a: Array = _anchors()
+	var open: Array = _grid([])
+	var lay: Dictionary = await FarYard.pick_spots(a[0], a[1], a[2], [], open[0], open[1], 12.0)
+	assert_true(lay.has(SLED_POST))
+	var shut: Array = _grid([[-61.0, -61.0, 61.0, 61.0]])
+	lay = await FarYard.pick_spots(a[0], a[1], a[2], [], shut[0], shut[1], 12.0)
+	assert_false(lay.has(SLED_POST), "none rather than one inside a wall")
+	assert_true((lay["far"] as PackedStringArray).has(SLED_POST + "(no room)"), "and the log says so")
+	assert_true(lay.has("bot_bay"), "the machines a base needs stay on their anchors")
+
+
 # --- Prefab planets (Ochre, Tidewell, Rime, Anvil): the yard from the prefab's anchors ----------
 
 ## SiteReach.audit's walk grid, all reached (3) but the boxes given ([x0, z0, x1, z1], site-local m).
@@ -600,7 +764,10 @@ func _free_under(st: PackedByteArray, n: int, c: Vector3, rad: float) -> bool:
 
 
 func _check_layout(lay: Dictionary, st: PackedByteArray, n: int, core: float, pad: Vector3) -> void:
-	var ids: Array[String] = ["depot", "bin", "bench", "locker", "bot_bay"]
+	var ids: Array[String] = ["depot", "bin", "bench", "locker", "bot_bay", SLED_POST]
+	assert_true(lay.has(SLED_POST), "room for a Sled Post")
+	if not lay.has(SLED_POST):
+		return
 	for a: int in ids.size():
 		var pa: Vector3 = (lay[ids[a]] as Transform3D).origin
 		assert_lte(Vector2(pa.x, pa.z).length(), core + 0.01, "%s inside the clear core" % ids[a])
@@ -643,7 +810,10 @@ func test_a_prefab_yard_with_no_room_in_the_core_says_so() -> void:
 	var a: Array = _anchors()
 	var lay: Dictionary = await FarYard.pick_spots(a[0], a[1], a[2], [], g[0], g[1], 12.0)
 	assert_gt((lay["far"] as PackedStringArray).size(), 0, "a cramped core is reported, not hidden")
-	for id: String in ["depot", "bench", "locker", "bot_bay"]:
+	for id: String in ["depot", "bench", "locker", "bot_bay", SLED_POST]:
+		if not lay.has(id):
+			fail_test("%s has no place" % id)
+			continue
 		var o: Vector3 = (lay[id] as Transform3D).origin
 		if not (lay["far"] as PackedStringArray).has(id + "(no room)"):
 			assert_true(_free_under(g[0], g[1], o, FarYard.spot_r(id)), "%s past the core still on open ground" % id)

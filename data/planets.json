@@ -18,7 +18,7 @@
       "outposts": 0,
       "level_at": [0.2, 0.45, 0.75],
       "build": [],
-      "yard": {"bench": {"cubes": 150}, "locker": {"cubes": 600, "parts": 120}, "bot_bay": {"cubes": 450, "parts": 20}},
+      "yard": {"bench": {"cubes": 150}, "locker": {"cubes": 600, "parts": 120}, "bot_bay": {"cubes": 450, "parts": 20}, "sled_post": {"cubes": 800, "parts": 40}},
       "hop": {"spool_s": 2.0, "leg_s": 2.8, "land_s": 0.8, "leg_m": 260.0, "cruise_alt_m": 45.0, "fade_s": 0.6, "skip_after_s": 0.35, "approach_pitch": -0.16, "approach_dist_m": 20.0, "title_in_s": 0.5, "title_hold_s": 4.0, "title_out_s": 0.9, "arrive_sting": "motif"}
     }
   },

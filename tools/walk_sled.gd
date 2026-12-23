@@ -11,18 +11,23 @@ extends RefCounted
 ##   - calling: no call without a sled or with the sled beside him; called from far away it lands
 ##     on open ground beside him and E rides it; the Sled Post is offered once a sled is owned,
 ##     shows when built and E there brings the sled to its parking place;
-##   - a parked sled is where it was left after a save and a load.
+##   - a parked sled is where it was left after a save and a load;
+##   - a far base (FAR) has a Sled Post of its own: none stands after the landing, E at its marked spot
+##     builds it, E at the post brings the sled from home, and after Quit and Continue with the sled
+##     far away again it still stands and calls. No sign or machine hides Lumi at the base's E spots.
 ## --walk-sled[=S] (after S s, default 8): prints [walk-sled] lines, exit 1 on a failure.
 ## --walk-sled-view (rendered, with --shot): stands Lumi by the built post with the sled parked.
 ## Headless: `-- --fresh --orbit --no-intro --walk-sled --save-dir=NAME`. In tools/check_exit.sh.
 
 const TAG: String = "[walk-sled]"
+const FAR: int = 9  # Garden Row
 
 static var _fails: Array[String] = []
 static var _tree: SceneTree
 static var _so: SliceOrbit
 static var _p: Patch
 static var _auto: SphereAutoInput
+static var _live: bool = false
 
 
 static func _check(ok: bool, what: String) -> void:
@@ -77,6 +82,10 @@ static func _drain(limit_s: float) -> Array:
 
 
 static func run_dev(so: SliceOrbit) -> void:
+	if _live:  # a Continue built a new world: the walk already running picks it up (WalkTravel._reload)
+		WalkTravel._reborn = so
+		return
+	_live = true
 	_so = so
 	_tree = so.w.get_tree()
 	await _tree.create_timer(DevHooks.get_f("walk-sled", 8.0)).timeout
@@ -247,9 +256,104 @@ static func run_dev(so: SliceOrbit) -> void:
 	_check(quiet == "", "the sled home, the post says nothing")
 
 	_p.input = real_input
+	await _far_post()
+	_fails.append_array(WalkTravel._fails)  # Quit and Continue are checked there
 	if _fails.is_empty():
 		print("%s OK: all checks passed" % TAG)
 		_tree.quit(0)
 	else:
 		print("%s FAILED: %d check(s): %s" % [TAG, _fails.size(), " | ".join(_fails)])
 		_tree.quit(1)
+
+
+# --- A far base's own Sled Post ------------------------------------------------------------------------
+
+static func _far_post() -> void:
+	var w: Node = _so.w
+	var nm: String = HubPlan.hub_name("verdance", FAR)
+	WalkBellford.stage_route()
+	var ok: bool = await _so.sites.hop_to(FAR)
+	var post: SledPost = await _far_yard()
+	_check(ok and post != null, "%s: Lumi lands and its yard has a place for a Sled Post" % nm)
+	if post == null:
+		return
+	var fy: FarYard = FarYard.of(w)
+	var mark: Node3D = fy.spot_node(FAR, SledPost.ID)
+	_check(SledPost.is_built() and not post.visible and not FarYard.is_built(FAR, SledPost.ID) and mark != null and mark.visible,
+		"%s: home has its post, here only a marked spot" % nm)
+	var price: Dictionary = FarYard.cost(fy.planet, SledPost.ID)
+	WalkStations._set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
+	var spot: Vector3 = fy.spot_point(FAR, SledPost.ID)
+	var hit: Dictionary = await _stand_at(spot, post.global_position)
+	var says: String = _says(hit)
+	if says.begins_with("E"):
+		(hit["use"] as Callable).call()
+	_check(FarYard.is_built(FAR, SledPost.ID) and post.visible and GameState.get_currency("cubes").to_float() < 0.6 and GameState.get_currency("parts").to_float() < 0.6,
+		"%s: E at the spot builds it for its price (\"%s\")" % [nm, says])
+	fy.build(FAR, FarYard.BIN)
+	await _secs(1.0)
+	var hidden: PackedStringArray = await WalkBases.sightlines(_so, FAR)
+	for id: String in FarYard.ORDER:
+		fy.build(FAR, id, true)
+	await _secs(1.0)
+	hidden.append_array(await WalkBases.sightlines(_so, FAR))
+	_check(fy.depot(FAR) != null and hidden.is_empty(), "%s: Lumi is in sight at every E spot, before and after the other machines stand%s" % [nm, "" if hidden.is_empty() else " (BLOCKED " + "; ".join(hidden) + ")"])
+	var home: Transform3D = _so.sites.sled.global_transform
+	await _call_from(post, "%s, the sled still at home" % nm)
+	_so.sites.sled.global_transform = home  # left far away again
+	var so2: SliceOrbit = await WalkTravel._reload(_so, "at the far Sled Post")
+	if so2 == null:
+		_check(false, "%s: Continue came back" % nm)
+		return
+	_so = so2
+	_p = so2.w.get("patch") as Patch
+	post = await _far_yard()
+	_check(post != null and post.visible and FarYard.is_built(FAR, SledPost.ID), "%s after Continue: the Sled Post still stands" % nm)
+	if post == null:
+		return
+	var off: float = _so.sites.sled.global_position.distance_to(home.origin)
+	_check(off < 1.0, "the sled is where it was left (%.2f m off)" % off)
+	await _call_from(post, "%s after Continue" % nm)
+
+
+## Waits for FAR's yard round Lumi. Its Sled Post (standing or not), null when there is none.
+static func _far_yard() -> SledPost:
+	var fy: FarYard = FarYard.of(_so.w)
+	for k: int in 120:
+		if fy != null and fy.site() == FAR and not _so.sites.hop.flying:
+			break
+		await _tree.create_timer(0.5).timeout
+	return fy._models.get("%d:%s" % [FAR, SledPost.ID]) as SledPost if fy != null and fy.site() == FAR else null
+
+
+## Lumi stands at `at` facing `look`: what E would use there.
+static func _stand_at(at: Vector3, look: Vector3) -> Dictionary:
+	WalkTravel._stand(_so, _p, at, look)
+	await _secs(0.6)
+	var ia: Interactables = _so.w.get("interactables") as Interactables
+	return ia.nearest(_p.global_position) if ia else {}
+
+
+static func _says(hit: Dictionary) -> String:
+	var v: Variant = hit.get("prompt", "")
+	return str((v as Callable).call()) if v is Callable else str(v)
+
+
+## E at the post with the sled far away: it lands on its parking place there, on the ground.
+static func _call_from(post: SledPost, tag: String) -> void:
+	var sled: HoverSled = _so.sites.sled
+	var caller: SledCall = SledCall.of(_so.w)
+	for k: int in 40:  # a landing or a loading screen still ending
+		if caller.reason(post.park_point()) == "":
+			break
+		await _tree.create_timer(0.5).timeout
+	var far: float = sled.global_position.distance_to(post.park_point())
+	var hit: Dictionary = await _stand_at(post.global_transform * Vector3(0, 0, 1.3), post.global_position)
+	var says: String = _says(hit) if hit.get("node") == post else ""
+	_check(far > 100.0 and says.begins_with("E"), "%s: at the post, the sled %.0f m away: \"%s\"" % [tag, far, says])
+	if says.begins_with("E"):
+		(hit["use"] as Callable).call()
+	await _secs(float(SledCall.cfg().get("arrive_s", 2.4)) + 0.6)
+	var off: float = sled.global_position.distance_to(post.park_point())
+	var alt: float = _p.sphere.altitude(sled.global_position)
+	_check(not caller.flying and off < 6.0 and absf(alt) < 0.6, "%s: the sled lands at the post's parking place (%.1f m off, %.2f m over the ground)" % [tag, off, alt])
