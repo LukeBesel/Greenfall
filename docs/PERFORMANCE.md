@@ -118,6 +118,10 @@ Renderer: Forward+ everywhere (Metal on macOS, MoltenVK fallback, OpenGL 3 if no
 works). Graphics > Renderer > "Light (Mobile)" writes `user://renderer_override.cfg` (wired
 through `application/config/project_settings_override`) and uses Godot's Mobile renderer after
 a restart; it always uses the Low look.
+An exported game picks it by itself on AMD's RDNA1 chips (Radeon Pro 5300M to RX 5700 XT), where
+Forward+ can hang the graphics chip: `autoload/FirstPicture.gd` `_light_instead()` writes the file and
+starts the game again, once. Standard chosen in Settings is kept. To try it on any computer:
+`godot --path . -- "--pretend-gpu=AMD Radeon Pro 5300M"` (delete `user://renderer_override.cfg` after).
 
 ## Auto-detection (systems/quality_detect.gd, systems/quality_probe.gd)
 

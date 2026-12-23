@@ -1057,6 +1057,8 @@ func _detected_quality(d: Dictionary, reset_scale: bool) -> void:
 ## [deck] Renderer override (project setting application/config/project_settings_override
 ## points here). "" = the project's Forward+ (Metal on macOS, Vulkan / D3D12 elsewhere, OpenGL if
 ## neither works); "mobile" = Godot's Mobile renderer for weak GPUs. Applies after a restart.
+## "forward_plus" is written too: with no file, autoload/FirstPicture.gd picks "mobile" by itself on
+## the graphics chips the standard renderer can hang.
 const RENDERER_OVERRIDE: String = "user://renderer_override.cfg"
 
 
@@ -1068,7 +1070,7 @@ func renderer_override() -> String:
 
 
 func set_renderer_override(method: String) -> void:
-	if method == "" or method == "forward_plus":
+	if method == "":
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RENDERER_OVERRIDE))
 		return
 	var cfg := ConfigFile.new()
