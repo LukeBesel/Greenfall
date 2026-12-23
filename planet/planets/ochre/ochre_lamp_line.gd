@@ -477,10 +477,13 @@ func skip_step(def: Dictionary) -> void:
 	if str(def.get("trail")) == "haul":
 		_haul.skip_drive(def)
 		return
-	for k: int in _dark_ones(def):
-		_wake(k)
-		if _is_met(def):
-			return
+	# One wake at the end counts, saves and shows them all: each one reads route.json and redraws the glow.
+	var dark: Array[int] = _dark_ones(def)
+	var need: int = clampi(int(def.get("target", 1)) - int(GameState.stats.get(def.get("key"), 0)), 1, dark.size())
+	for i: int in need - 1:
+		_lit[dark[i]] = 1
+	_wake(dark[need - 1])
+	_bring_rocket(_road[dark[need - 1]])
 
 
 func _is_met(def: Dictionary) -> bool:
