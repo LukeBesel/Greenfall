@@ -12,15 +12,16 @@ extends RefCounted
 ##     on open ground beside him and E rides it; the Sled Post is offered once a sled is owned,
 ##     shows when built and E there brings the sled to its parking place;
 ##   - a parked sled is where it was left after a save and a load;
-##   - a far base (FAR) has a Sled Post of its own: none stands after the landing, E at its marked spot
+##   - a far base (Garden Row) has a Sled Post of its own: none stands after the landing, E at its marked spot
 ##     builds it, E at the post brings the sled from home, and after Quit and Continue with the sled
 ##     far away again it still stands and calls. No sign or machine hides Lumi at the base's E spots.
 ## --walk-sled[=S] (after S s, default 8): prints [walk-sled] lines, exit 1 on a failure.
+## --walk-sled-far=N: only the far base's part, at base N of the planet loaded. Tidewell's raised decks:
+##   `-- --fresh --orbit --no-intro --planet-start=tidewell --orbit-planet=tidewell --walk-sled --walk-sled-far=1 --save-dir=NAME`
 ## --walk-sled-view (rendered, with --shot): stands Lumi by the built post with the sled parked.
 ## Headless: `-- --fresh --orbit --no-intro --walk-sled --save-dir=NAME`. In tools/check_exit.sh.
 
 const TAG: String = "[walk-sled]"
-const FAR: int = 9  # Garden Row
 
 static var _fails: Array[String] = []
 static var _tree: SceneTree
@@ -28,6 +29,7 @@ static var _so: SliceOrbit
 static var _p: Patch
 static var _auto: SphereAutoInput
 static var _live: bool = false
+static var _far: int = 9  # Garden Row
 
 
 static func _check(ok: bool, what: String) -> void:
@@ -112,6 +114,14 @@ static func run_dev(so: SliceOrbit) -> void:
 	_check(caller != null and post != null, "the caller and the Sled Post exist")
 	if caller == null or post == null:
 		_tree.quit(1)
+		return
+	if DevHooks.has("walk-sled-far"):
+		_far = int(DevHooks.get_f("walk-sled-far", 9.0))
+		DevHooks.args.erase("planet-start")  # Continue must load the save, not start fresh again
+		GameState.upgrades[HoverSled.UPGRADE_ID] = 1
+		YardBuilds.mark_built(SledPost.ID)
+		await _far_post()
+		_end()
 		return
 	if DevHooks.has("walk-sled-view"):  # a still for a rendered run: the built post, the sled parked, the bar half used
 		GameState.upgrades[HoverSled.UPGRADE_ID] = 1
@@ -263,6 +273,10 @@ static func run_dev(so: SliceOrbit) -> void:
 
 	_p.input = real_input
 	await _far_post()
+	_end()
+
+
+static func _end() -> void:
 	_fails.append_array(WalkTravel._fails)  # Quit and Continue are checked there
 	if _fails.is_empty():
 		print("%s OK: all checks passed" % TAG)
@@ -276,16 +290,18 @@ static func run_dev(so: SliceOrbit) -> void:
 
 static func _far_post() -> void:
 	var w: Node = _so.w
-	var nm: String = HubPlan.hub_name("verdance", FAR)
-	WalkBellford.stage_route()
-	var ok: bool = await _so.sites.hop_to(FAR)
+	var planet: String = _so.sites.sm.planet_id
+	var nm: String = HubPlan.hub_name(planet, _far)
+	if planet == "verdance":
+		WalkBellford.stage_route()
+	var ok: bool = await _so.sites.hop_to(_far)
 	var post: SledPost = await _far_yard()
 	_check(ok and post != null, "%s: Lumi lands and its yard has a place for a Sled Post" % nm)
 	if post == null:
 		return
 	var fy: FarYard = FarYard.of(w)
-	var mark: Node3D = fy.spot_node(FAR, SledPost.ID)
-	_check(SledPost.is_built() and not post.visible and not FarYard.is_built(FAR, SledPost.ID) and mark != null and mark.visible,
+	var mark: Node3D = fy.spot_node(_far, SledPost.ID)
+	_check(SledPost.is_built() and not post.visible and not FarYard.is_built(_far, SledPost.ID) and mark != null and mark.visible,
 		"%s: home has its post, here only a marked spot" % nm)
 	var home_built: Dictionary = YardBuilds.state()["built"]
 	home_built.erase(SledPost.ID)  # as for a player who bought none at home
@@ -293,21 +309,24 @@ static func _far_post() -> void:
 	home_built[SledPost.ID] = true
 	var price: Dictionary = FarYard.cost(fy.planet, SledPost.ID)
 	WalkStations._set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
-	var spot: Vector3 = fy.spot_point(FAR, SledPost.ID)
+	var spot: Vector3 = fy.spot_point(_far, SledPost.ID)
 	var hit: Dictionary = await _stand_at(spot, post.global_position)
 	var says: String = _says(hit)
 	if says.begins_with("E"):
 		(hit["use"] as Callable).call()
-	_check(FarYard.is_built(FAR, SledPost.ID) and post.visible and GameState.get_currency("cubes").to_float() < 0.6 and GameState.get_currency("parts").to_float() < 0.6,
+	_check(FarYard.is_built(_far, SledPost.ID) and post.visible and GameState.get_currency("cubes").to_float() < 0.6 and GameState.get_currency("parts").to_float() < 0.6,
 		"%s: E at the spot builds it for its price (\"%s\")" % [nm, says])
-	fy.build(FAR, FarYard.BIN)
+	fy.build(_far, FarYard.BIN)
 	await _secs(1.0)
-	var hidden: PackedStringArray = await WalkBases.sightlines(_so, FAR)
+	var hidden: PackedStringArray = []
+	if planet == "verdance":
+		hidden = await WalkBases.sightlines(_so, _far)
 	for id: String in FarYard.ORDER:
-		fy.build(FAR, id, true)
+		fy.build(_far, id, true)
 	await _secs(1.0)
-	hidden.append_array(await WalkBases.sightlines(_so, FAR))
-	_check(fy.depot(FAR) != null and hidden.is_empty(), "%s: Lumi is in sight at every E spot, before and after the other machines stand%s" % [nm, "" if hidden.is_empty() else " (BLOCKED " + "; ".join(hidden) + ")"])
+	if planet == "verdance":  # the other planets' yards stand between buildings of their own
+		hidden.append_array(await WalkBases.sightlines(_so, _far))
+		_check(fy.depot(_far) != null and hidden.is_empty(), "%s: Lumi is in sight at every E spot, before and after the other machines stand%s" % [nm, "" if hidden.is_empty() else " (BLOCKED " + "; ".join(hidden) + ")"])
 	var home: Transform3D = _so.sites.sled.global_transform
 	await _call_from(post, "%s, the sled still at home" % nm)
 	_so.sites.sled.global_transform = home  # left far away again
@@ -318,7 +337,7 @@ static func _far_post() -> void:
 	_so = so2
 	_p = so2.w.get("patch") as Patch
 	post = await _far_yard()
-	_check(post != null and post.visible and FarYard.is_built(FAR, SledPost.ID), "%s after Continue: the Sled Post still stands" % nm)
+	_check(post != null and post.visible and FarYard.is_built(_far, SledPost.ID), "%s after Continue: the Sled Post still stands" % nm)
 	if post == null:
 		return
 	var off: float = _so.sites.sled.global_position.distance_to(home.origin)
@@ -326,14 +345,14 @@ static func _far_post() -> void:
 	await _call_from(post, "%s after Continue" % nm)
 
 
-## Waits for FAR's yard round Lumi. Its Sled Post (standing or not), null when there is none.
+## Waits for _far's yard round Lumi. Its Sled Post (standing or not), null when there is none.
 static func _far_yard() -> SledPost:
 	var fy: FarYard = FarYard.of(_so.w)
 	for k: int in 120:
-		if fy != null and fy.site() == FAR and not _so.sites.hop.flying:
+		if fy != null and fy.site() == _far and fy.spot_point(_far, "bench") != null and not _so.sites.hop.flying:  # laid out: a search on the other planets
 			break
 		await _tree.create_timer(0.5).timeout
-	return fy._models.get("%d:%s" % [FAR, SledPost.ID]) as SledPost if fy != null and fy.site() == FAR else null
+	return fy._models.get("%d:%s" % [_far, SledPost.ID]) as SledPost if fy != null and fy.site() == _far else null
 
 
 ## Lumi stands at `at` facing `look`: what E would use there.
@@ -349,7 +368,14 @@ static func _says(hit: Dictionary) -> String:
 	return str((v as Callable).call()) if v is Callable else str(v)
 
 
-## E at the post with the sled far away: it lands on its parking place there, on the ground.
+## How high over the globe's ground the floor at `at` lies (a deck Lumi walks on, 0 on open ground).
+static func _floor_alt(at: Vector3) -> float:
+	var up: Vector3 = at.normalized()
+	var hit: Dictionary = _p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + up * 2.0, at - up * 1.0, PhysLayers.SOLID, [_p.get_rid()]))
+	return _p.sphere.altitude(hit["position"]) if not hit.is_empty() else 0.0
+
+
+## E at the post with the sled far away: it lands on its parking place there, on the ground or the deck.
 static func _call_from(post: SledPost, tag: String) -> void:
 	var sled: HoverSled = _so.sites.sled
 	var caller: SledCall = SledCall.of(_so.w)
@@ -366,4 +392,5 @@ static func _call_from(post: SledPost, tag: String) -> void:
 	await _secs(float(SledCall.cfg().get("arrive_s", 2.4)) + 0.6)
 	var off: float = sled.global_position.distance_to(post.park_point())
 	var alt: float = _p.sphere.altitude(sled.global_position)
-	_check(not caller.flying and off < 6.0 and absf(alt) < 0.6, "%s: the sled lands at the post's parking place (%.1f m off, %.2f m over the ground)" % [tag, off, alt])
+	var floor_alt: float = _floor_alt(sled.global_position)
+	_check(not caller.flying and off < 6.0 and absf(alt - floor_alt) < 0.2, "%s: the sled lands at the post's parking place (%.1f m off, %.2f m over the ground, the floor there %.2f)" % [tag, off, alt, floor_alt])

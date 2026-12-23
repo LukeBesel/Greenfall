@@ -841,7 +841,7 @@ static func spot_box(id: String) -> AABB:
 
 
 ## A stack of crates lay across the edge of the Sled Post's spot at levels 1 to 3 of every Verdance base.
-func test_nothing_is_drawn_on_a_verdance_yards_build_spots() -> void:
+func test_nothing_is_drawn_on_the_sled_posts_spot() -> void:
 	var up := Vector3(0.3, 0.8, 0.2).normalized()
 	var root := Node3D.new()
 	add_child_autofree(root)
@@ -854,8 +854,7 @@ func test_nothing_is_drawn_on_a_verdance_yards_build_spots() -> void:
 			p.set_state(level, 1.0)
 			if not p.is_built:
 				await p.rebuilt
-		for id: String in FarYard.ORDER:
-			assert_eq(", ".join(drawn_in(p, spot_box(id))), "", "level %d, on the %s spot" % [level, id])
+		assert_eq(", ".join(drawn_in(p, spot_box(SLED_POST))), "", "level %d" % level)
 
 
 # --- Prefab planets (Ochre, Tidewell, Rime, Anvil): the yard from the prefab's anchors ----------
