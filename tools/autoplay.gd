@@ -2214,7 +2214,10 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
 			job.call("skip_hex", d)
-	var to: Variant = PlanetSteps.trail_target(world, d)["pos"]
+	# A puzzle's next move is not on the player's marker, so a chapter may tell the test player apart:
+	# trail_bot(def) -> {"pos", "near" (m), "press"}, {} for "wait".
+	var hint: Dictionary = job.call("trail_bot", d) if job.has_method("trail_bot") else {"pos": PlanetSteps.trail_target(world, d)["pos"]}
+	var to: Variant = hint.get("pos")
 	if not to is Vector3:
 		return true
 	_set_task("trail")
@@ -2223,7 +2226,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if way is Vector3 and way != to:
 			_go_raw(p, way, 0.5)
 			return true
-	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
+	if _trail_go(p, os_, to) < float(hint.get("near", 2.2)) and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
 	return true
