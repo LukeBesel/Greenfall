@@ -29,14 +29,14 @@ const GROW_S: float = 6.0
 const LIFT: float = 0.95            # how far a gate is raised
 const USE_M: float = 2.7
 const KINDS: int = 6                # palm, palm, agave, aloe, reeds, flowers
-const DRY := Color(1.7, 1.0, 0.55)
+const DRY := Color(1.4, 1.12, 0.78)
 
 var _uses: Array[Node3D] = []
 var _gate_xf: Array[Transform3D] = []
 var _slid := PackedFloat32Array()   # 0 shut .. 1 raised
 var _plates: MultiMesh
 var _wheels: MultiMesh
-var _runs: Array[Dictionary] = []   # the water in each channel, then each garden's overflow: {"mat", "len", "front", "level"}
+var _runs: Array[Dictionary] = []   # the water in each channel, then each garden's overflow (_add_run)
 var _pools: Array[Node3D] = []
 var _fill := PackedFloat32Array()
 var _grown := PackedFloat32Array()
@@ -261,7 +261,7 @@ func _run_on(run: Dictionary, to: float, delta: float) -> bool:
 	run["front"] = front
 	var m: ShaderMaterial = run["mat"]
 	m.set_shader_parameter("level", level)
-	m.set_shader_parameter("front", front if front < float(run["len"]) else 1000.0)
+	m.set_shader_parameter("front", front if front < float(run["len"]) or bool(run["soaks"]) else 1000.0)
 	(run["node"] as Node3D).visible = level > 0.0
 	return true
 
@@ -407,14 +407,17 @@ func _stones() -> void:
 				block.call(xf, Vector3(0.46 + rng.randf_range(0.0, 0.05), top - foot, TAU * R[i] / n - 0.01))
 	for g: int in range(3, Rules.GATES):
 		var way: PackedVector2Array = _way(g)
-		var skip: float = R[Rules.FROM[g]] - _pool_r(Rules.FROM[g]) + 0.35  # inside the wall it comes from
+		var skip: float = R[Rules.FROM[g]] - _pool_r(Rules.FROM[g]) + 0.1  # inside the wall it comes from
 		for k: int in way.size() - 1:
 			var d: Vector2 = (way[k + 1] - way[k]).normalized()
 			var len_m: float = way[k].distance_to(way[k + 1])
 			for side: float in [-1.0, 1.0]:
-				var at: float = skip if k == 0 else -0.1
-				while at < len_m - 0.25:
-					var l: float = minf(rng.randf_range(0.9, 1.5), len_m + 0.1 - at)
+				# In a bend the inner side is shorter and the outer one longer.
+				var at: float = skip if k == 0 else _corner(way, k) * side * (DITCH_HALF + 0.17)
+				var to: float = len_m - (_corner(way, k + 1) * side * (DITCH_HALF + 0.17) if k < way.size() - 2 else 0.0)
+				while at < to - 0.05:
+					var l: float = rng.randf_range(0.9, 1.5)
+					l = to - at if to - at - l < 0.5 else l
 					var p: Vector2 = way[k] + d * (at + l * 0.5) + d.rotated(PI * 0.5) * side * (DITCH_HALF + 0.17)
 					block.call(_here(p, d, -0.3) * Transform3D(Basis(Vector3.UP, rng.randf_range(-0.03, 0.03)), Vector3.ZERO), Vector3(rng.randf_range(0.3, 0.37), LOW + 0.3 - rng.randf_range(0.0, 0.05), l - 0.02))
 					at += l
@@ -441,7 +444,7 @@ func _earth() -> void:
 		var d: Vector2 = (way[1] - way[0]).normalized()
 		_strip(st, way[0], way[0] + d * out, _pool_y(from) - 0.06, _pool_y(from) - 0.08, DITCH_HALF, silt)
 		for k: int in way.size() - 1:
-			_strip(st, way[k] + (d * out if k == 0 else Vector2.ZERO), way[k + 1], DITCH_Y - 0.13, DITCH_Y - 0.13, DITCH_HALF + 0.05, silt)
+			_strip(st, way[k] + (d * out if k == 0 else Vector2.ZERO), way[k + 1], DITCH_Y - 0.13, DITCH_Y - 0.13, DITCH_HALF + 0.05, silt, 0.0, _corner(way, k), _corner(way, k + 1))
 	st.generate_normals()
 	var m: StandardMaterial3D = (AssetLib.pbr_material("mud_cracked_dry_03", 0.4, Color(1.0, 1.0, 1.0), true) as StandardMaterial3D).duplicate()
 	m.vertex_color_use_as_albedo = true
@@ -458,11 +461,22 @@ static func _ring(st: SurfaceTool, at: Vector2, a: Array, b: Array) -> void:
 			[Vector2(float(a[0]) / float(b[0]), 0), Vector2(float(a[0]) / float(b[0]), 0), Vector2(1, 0), Vector2(1, 0)], [a[2], a[2], b[2], b[2]])
 
 
+## The tangent of half the turn at a bend of a channel (0 at its ends).
+static func _corner(way: PackedVector2Array, k: int) -> float:
+	if k < 1 or k > way.size() - 2:
+		return 0.0
+	return tan((way[k] - way[k - 1]).angle_to(way[k + 1] - way[k]) * 0.5)
+
+
 ## A flat band from a to b, `half` to each side. UV.x across it, UV.y the metres from v0 on.
-static func _strip(st: SurfaceTool, a: Vector2, b: Vector2, ya: float, yb: float, half: float, col: Color, v0: float = 0.0) -> float:
-	var s: Vector2 = (b - a).normalized().rotated(PI * 0.5) * half
+## `ca`, `cb`: its ends are cut for a bend there (_corner).
+static func _strip(st: SurfaceTool, a: Vector2, b: Vector2, ya: float, yb: float, half: float, col: Color, v0: float = 0.0, ca: float = 0.0, cb: float = 0.0) -> float:
+	var d: Vector2 = (b - a).normalized() * half
+	var s: Vector2 = d.rotated(PI * 0.5)
+	var sa: Vector2 = s + d * ca
+	var sb: Vector2 = s - d * cb
 	var v1: float = v0 + _v3(a, ya).distance_to(_v3(b, yb))
-	_quad(st, [_v3(a - s, ya), _v3(a + s, ya), _v3(b + s, yb), _v3(b - s, yb)], [Vector2(0, v0), Vector2(1, v0), Vector2(1, v1), Vector2(0, v1)], [col, col, col, col])
+	_quad(st, [_v3(a - sa, ya), _v3(a + sa, ya), _v3(b + sb, yb), _v3(b - sb, yb)], [Vector2(0, v0), Vector2(1, v0), Vector2(1, v1), Vector2(0, v1)], [col, col, col, col])
 	return v1
 
 
@@ -584,7 +598,7 @@ static func _flume(b: KitMesh.Builder, from: Vector2, to: Vector2, ya: float, yb
 static func _gate_frame(b: KitMesh.Builder, f: Transform3D, in_wall: bool) -> void:
 	for s: float in [-1.0, 1.0]:
 		var foot: float = -f.origin.y - 0.2 if in_wall else -0.35
-		b.box("dark_steel", Vector3(0.12, 1.64 - foot, 0.16), f * KitMesh.xf(Vector3(s * 0.5, (1.64 + foot) * 0.5, 0)), 0.015)
+		b.box("paint:#a58f6b", Vector3(0.12, 1.64 - foot, 0.16), f * KitMesh.xf(Vector3(s * 0.5, (1.64 + foot) * 0.5, 0)), 0.015)
 		if not in_wall:
 			b.rod("dark_steel", f * Vector3(s * 0.5, -0.1, 0), f * Vector3(s * 0.85, -f.origin.y - 0.15, 0), 0.05, 8)
 	b.box("paint:accent", Vector3(1.16, 0.14, 0.2), f * KitMesh.xf(Vector3(0, 1.62, 0)), 0.02)
@@ -612,7 +626,7 @@ func _waters() -> void:
 			v = _strip(st, way[0], lip, _pool_y(from), _pool_y(from) - 0.02, DITCH_HALF - 0.02, Color.BLACK)
 			v = _strip(st, lip, lip + d * 0.3, _pool_y(from) - 0.02, DITCH_Y, DITCH_HALF - 0.04, Color.RED, v)
 			for k: int in way.size() - 1:
-				v = _strip(st, way[k] if k > 0 else lip + d * 0.3, way[k + 1], DITCH_Y, DITCH_Y, DITCH_HALF, Color.BLACK, v)
+				v = _strip(st, way[k] if k > 0 else lip + d * 0.3, way[k + 1], DITCH_Y, DITCH_Y, DITCH_HALF, Color.BLACK, v, _corner(way, k), _corner(way, k + 1))
 			v = _strip(st, last, last + into * 0.16, DITCH_Y, end, DITCH_HALF - 0.04, Color.RED, v)
 		_add_run(st, v)
 	for i: int in Rules.GARDENS:
@@ -623,7 +637,7 @@ func _waters() -> void:
 		var v: float = _strip(st, a, lip, _pool_y(i) + 0.07, _pool_y(i) + 0.05, 0.3, Color.BLACK)
 		v = _strip(st, lip, lip + d * 0.2, _pool_y(i) + 0.05, 0.07, 0.28, Color.RED, v)
 		v = _strip(st, lip + d * 0.2, lip + d * 2.0, 0.07, 0.05, 0.42, Color.BLACK, v)
-		_add_run(st, v)
+		_add_run(st, v, true)
 	var head: SurfaceTool = _water_begin()  # the spring's own flume and the tank: they always run
 	var end_: Vector2 = TANK + (DOME - TANK).normalized() * (TANK_R - 0.3)
 	var v_: float = _strip(head, DOME, end_, 2.29, 2.11, FLUME_HALF, Color.BLACK)
@@ -649,19 +663,20 @@ static func _water_mat() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = WATER
 	var oa: Color = OchreSites._pal("oasis", Color(0.1, 0.55, 0.54))
-	m.set_shader_parameter("deep", Vector3(oa.r, oa.g, oa.b) * 0.6)
-	m.set_shader_parameter("shallow", Vector3(oa.r, oa.g, oa.b) * 1.25 + Vector3(0.12, 0.12, 0.12))
+	m.set_shader_parameter("deep", Vector3(oa.r, oa.g, oa.b) * 0.38)
+	m.set_shader_parameter("shallow", Vector3(oa.r, oa.g, oa.b) * 0.95 + Vector3(0.06, 0.07, 0.07))
 	return m
 
 
-func _add_run(st: SurfaceTool, len_m: float) -> void:
+## `soaks`: it ends in the sand.
+func _add_run(st: SurfaceTool, len_m: float, soaks: bool = false) -> void:
 	var m: ShaderMaterial = _water_mat()
 	m.set_shader_parameter("level", 0.0)
 	m.set_shader_parameter("front", 0.0)
 	var mi: MeshInstance3D = _mesh(st.commit(), m)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.visible = false
-	_runs.append({"mat": m, "node": mi, "len": len_m, "front": 0.0, "level": 0.0})
+	_runs.append({"mat": m, "node": mi, "len": len_m, "front": 0.0, "level": 0.0, "soaks": soaks})
 
 
 ## The basin narrows a little towards its bottom.
@@ -688,9 +703,9 @@ func _gardens() -> void:
 			_spot(4, i, Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(pool - 0.12, pool + 0.3), lift - 0.04, rng.randf_range(0.75, 1.25), 0.5, rng)
 		for k: int in int(R[i] * 3.2):  # and on the soil inside the wall
 			_spot([2, 3, 3, 5, 5][k % 5], i, Vector2.from_angle(TAU * k / int(R[i] * 3.2) + rng.randf_range(-0.2, 0.2)) * rng.randf_range(pool + 0.42, R[i] - 0.62), lift, rng.randf_range(0.6, 0.85), 0.6, rng)
-		for k: int in int(R[i] * 7.0):  # then the ground outside
+		for k: int in int(R[i] * 16.0):  # then the ground outside
 			var d := Vector2.from_angle(rng.randf() * TAU)
-			_spot([5, 4, 5, 3, 5, 2, 4][k % 7], i, d * (R[i] + 0.35 + 2.3 * rng.randf() * rng.randf()), -0.03, rng.randf_range(0.7, 1.15), 0.75, rng)
+			_spot([5, 4, 5, 3, 5, 2, 5][k % 7], i, d * (R[i] + 0.35 + 2.6 * rng.randf() * rng.randf()), -0.03, rng.randf_range(0.7, 1.15), 0.75, rng)
 		var palms: int = 0
 		for turn: int in 24:
 			var d := Vector2.from_angle(over + 0.75 + turn * TAU * 0.382)
@@ -748,13 +763,13 @@ static func _blot(st: SurfaceTool, r: float, seed_v: int) -> void:
 	var far := PackedFloat32Array()
 	for k: int in n:
 		far.append(r + 2.0 + rng.randf_range(-0.5, 0.9))
-	var green := Color(0.62, 0.78, 0.4, 0.95)
+	var green := Color(0.5, 0.68, 0.3, 1.0)
 	for k: int in n:
 		var d0 := Vector2.from_angle(TAU * k / n)
 		var d1 := Vector2.from_angle(TAU * (k + 1) / n)
 		var f0: float = far[k]
 		var f1: float = far[(k + 1) % n]
-		for band: Array in [[0.0, 0.45, 0.95, 0.8], [0.45, 1.0, 0.8, 0.0]]:
+		for band: Array in [[0.0, 0.55, 1.0, 0.9], [0.55, 1.0, 0.9, 0.0]]:
 			var p: Array = []
 			var c: Array = []
 			var uv: Array = []

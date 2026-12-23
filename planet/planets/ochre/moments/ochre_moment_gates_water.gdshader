@@ -31,12 +31,13 @@ void fragment() {
 	float rip = mix(r1 * 0.6 + r2 * 0.4, p1 * 0.6 + p2 * 0.4, still);
 	float side = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
 	float edge = mix(side, 1.0 - 0.5 * smoothstep(0.86, 1.0, UV.x), still);
-	vec3 c = mix(deep, shallow, mix(0.35 + 0.5 * rip, 0.15 + 0.3 * rip + 0.4 * UV.x * UV.x, still));
+	vec3 c = mix(deep, shallow, mix(0.1 + 0.9 * smoothstep(0.25, 0.8, rip), 0.05 + 0.4 * rip + 0.4 * UV.x * UV.x, still));
 	c = mix(c, vec3(0.92, 0.97, 0.96), fall * (0.25 + 0.5 * smoothstep(0.45, 0.8, rip)) + (1.0 - edge) * 0.25);
 	// The tongue's own end: ragged, shallow and brown with the sand it carries.
 	float gone = front - UV.y + (vn(vec2(UV.x * 4.0, UV.y * 1.3)) - 0.5) * 1.1;
 	float tongue = mix(smoothstep(0.0, 0.5, gone), 1.0, still);
 	c = mix(vec3(0.36, 0.25, 0.15), c, mix(smoothstep(0.2, 2.4, gone), 1.0, still));
+	c += vec3(0.55, 0.6, 0.58) * smoothstep(0.66, 0.8, rip) * (1.0 - still) * (1.0 - fall) * 0.6;  // glints that drift with it
 	ALBEDO = c;
 	ROUGHNESS = mix(0.08, 0.35, fall);
 	SPECULAR = 0.6;
