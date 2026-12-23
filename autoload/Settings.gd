@@ -462,9 +462,11 @@ func load_settings() -> void:
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
-	_quiet_keys_yield()
+	# Before the unnamed keys give way: the player's own G stays where they put it, shown or not (as
+	# their own J and Tab do), and the goals are in Juno's tabs.
 	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
-		_set_events("open_goals", [] as Array[InputEvent])  # the player's own G stays; the goals are in Juno's tabs
+		_set_events("open_goals", [] as Array[InputEvent])
+	_quiet_keys_yield()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -617,15 +619,21 @@ func set_binding(action: String, ev: InputEvent) -> void:
 	_quiet_keys_yield()
 
 
-## A key the player gave to something shown leaves the unnamed action that had it.
+## A key the player gave to something shown leaves the unnamed action that had it, and comes back
+## to it when it is free again (no row in Settings could give it back, only Reset).
 func _quiet_keys_yield() -> void:
 	for quiet: String in QUIET:
-		var evs: Array[InputEvent] = []
 		var had := InputMap.action_get_events(quiet)
+		var own: bool = false  # the player's own binding from an older file: left as it is
 		for ev: InputEvent in had:
+			if not (_defaults[quiet] as Array).any(func(d: InputEvent) -> bool: return same_event(d, ev)):
+				own = true
+		var from: Array = had if own else _defaults[quiet]
+		var evs: Array[InputEvent] = []
+		for ev: InputEvent in from:
 			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
 				evs.append(ev)
-		if evs.size() < had.size():
+		if evs.size() != had.size():
 			_set_events(quiet, evs)
 
 
