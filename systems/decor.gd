@@ -222,7 +222,7 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 		if _occupied.has(c) and int(_occupied[c]) != ignore_item:
 			return TranslationServer.translate("Something is already here")
 	if _globe and _robots_block(type_id, cell, rot):
-		return TranslationServer.translate("Something is already here")
+		return TranslationServer.translate("Robots need a way through here")
 	return ""
 
 
