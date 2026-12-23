@@ -80,3 +80,15 @@ static func pill(alpha: float = 0.66) -> StyleBoxFlat:
 	sb.content_margin_top = 7
 	sb.content_margin_bottom = 7
 	return sb
+
+
+## A theme override set again every frame: Godot tells the control and all below it that the theme changed,
+## and lays them out and draws them again, also when the value is the one it had. These do it once.
+static func put_color(c: Control, what: StringName, value: Color) -> void:
+	if not c.has_theme_color_override(what) or c.get_theme_color(what) != value:
+		c.add_theme_color_override(what, value)
+
+
+static func put_constant(c: Control, what: StringName, value: int) -> void:
+	if not c.has_theme_constant_override(what) or c.get_theme_constant(what) != value:
+		c.add_theme_constant_override(what, value)

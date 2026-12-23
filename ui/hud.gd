@@ -727,7 +727,7 @@ func _update_context(delta: float, minimal: bool) -> void:
 		if _prompt.self_modulate.a <= 0.01:
 			_prompt_lift = want_lift
 			_home_fade = false
-	_prompt_mc.add_theme_constant_override("margin_bottom", 168 + int(round(_prompt_lift)))
+	HudReadable.put_constant(_prompt_mc, &"margin_bottom", 168 + int(round(_prompt_lift)))
 	if not _home_fade:
 		_prompt.self_modulate.a = move_toward(_prompt.self_modulate.a, 1.0, delta * 8.0)
 
