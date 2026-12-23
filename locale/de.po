@@ -7732,7 +7732,7 @@ msgstr "Blockreparatur · noch %d Hexfelder"
 
 #: ui/licenses_page.gd:36 ui/settings_panel.gd:750
 msgid "Licenses"
-msgstr ""
+msgstr "Lizenzen"
 
 #: ui/licenses_page.gd:150
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -9092,15 +9092,15 @@ msgstr "Minimal blendet Extras nach ein paar Sekunden aus. Aus zeigt nur Hinweis
 
 #: ui/settings_panel.gd:745
 msgid "About"
-msgstr ""
+msgstr "Über das Spiel"
 
 #: ui/settings_panel.gd:747
 msgid "Read"
-msgstr ""
+msgstr "Lesen"
 
 #: ui/settings_panel.gd:750
 msgid "Notices for the engine, fonts, models and textures."
-msgstr ""
+msgstr "Hinweise zu Engine, Schriften, Modellen und Texturen."
 
 #: ui/settings_panel.gd:773
 msgid "Text"

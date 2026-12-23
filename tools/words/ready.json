@@ -655,6 +655,14 @@
   "pt_BR": "A. Haddow. É o homem que reclamou das gaivotas. A próxima ilhota tem a letra dele, em tamanho bem grande.",
   "zh_CN": "A. 哈多。就是投诉海鸥的那个人。下一座小岛上有他的笔迹，字写得非常大。"
  },
+ "About": {
+  "de": "Über das Spiel",
+  "es": "Acerca del juego",
+  "fr": "À propos",
+  "ja": "このゲームについて",
+  "pt_BR": "Sobre o jogo",
+  "zh_CN": "关于"
+ },
  "Above the smoke": {
   "de": "Über dem Rauch",
   "es": "Por encima del humo",
@@ -4447,6 +4455,14 @@
   "pt_BR": "Nível 5. O Portão das Cinzas não fica maior que isso.",
   "zh_CN": "5 级。煤渣门最大就到这里了。"
  },
+ "Licenses": {
+  "de": "Lizenzen",
+  "es": "Licencias",
+  "fr": "Licences",
+  "ja": "ライセンス",
+  "pt_BR": "Licenças",
+  "zh_CN": "许可证"
+ },
  "Lift the ghost nets off the coral: %d / %d": {
   "de": "Heb die Geisternetze von den Korallen: %d / %d",
   "es": "Retira las redes fantasma del coral: %d / %d",
@@ -5006,6 +5022,14 @@
   "ja": "告知\n\nカモメに見つかりました。月曜に2羽、火曜に19羽。昼食を分けた覚えはありません。取られたのです。\n\n次の小島へ移ります。この看板は、カモメに注意するため残しておきます。\n\nA・ハドウ",
   "pt_BR": "Aviso.\n\nAs gaivotas me encontraram. Contei duas na segunda-feira e dezenove na terça. Não lhes dei o meu almoço. Elas o tomaram.\n\nVou me mudar para a próxima ilhota. Esta placa fica aqui para repreendê-las.\n\nA. Haddow",
   "zh_CN": "告示\n\n海鸥找到我了。星期一我数到两只，星期二十九只。我没有把午饭给它们。是它们抢走的。\n\n我将搬往下一座小岛。此牌留在这里训斥它们。\n\nA. 哈多"
+ },
+ "Notices for the engine, fonts, models and textures.": {
+  "de": "Hinweise zu Engine, Schriften, Modellen und Texturen.",
+  "es": "Avisos sobre el motor, las fuentes, los modelos y las texturas.",
+  "fr": "Mentions pour le moteur, les polices, les modèles et les textures.",
+  "ja": "エンジン、フォント、モデル、テクスチャの表示です。",
+  "pt_BR": "Avisos sobre o motor, as fontes, os modelos e as texturas.",
+  "zh_CN": "引擎、字体、模型和贴图的声明。"
  },
  "Now the power, Lumi. Wind from the pit and light from two suns.": {
   "de": "Jetzt die Energie, Lumi. Wind aus der Grube und Licht von zwei Sonnen.",
@@ -5758,6 +5782,14 @@
   "ja": "測量マストを立て直そう。平原からは八つの基地がすべて見える。",
   "pt_BR": "Levante o Mastro de topografia. Da planície ele vê as oito bases.",
   "zh_CN": "竖起测绘桅杆。从平原上能看到全部八座基地。"
+ },
+ "Read": {
+  "de": "Lesen",
+  "es": "Leer",
+  "fr": "Lire",
+  "ja": "読む",
+  "pt_BR": "Ler",
+  "zh_CN": "阅读"
  },
  "Rebuild Cinder Gate to level 2": {
   "de": "Bau das Schlackentor auf Stufe 2 aus",

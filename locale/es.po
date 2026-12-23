@@ -7732,7 +7732,7 @@ msgstr "Reparar la manzana · faltan %d hexágonos"
 
 #: ui/licenses_page.gd:36 ui/settings_panel.gd:750
 msgid "Licenses"
-msgstr ""
+msgstr "Licencias"
 
 #: ui/licenses_page.gd:150
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -9092,15 +9092,15 @@ msgstr "Mínimo atenúa los extras tras unos segundos. Oculto solo deja indicaci
 
 #: ui/settings_panel.gd:745
 msgid "About"
-msgstr ""
+msgstr "Acerca del juego"
 
 #: ui/settings_panel.gd:747
 msgid "Read"
-msgstr ""
+msgstr "Leer"
 
 #: ui/settings_panel.gd:750
 msgid "Notices for the engine, fonts, models and textures."
-msgstr ""
+msgstr "Avisos sobre el motor, las fuentes, los modelos y las texturas."
 
 #: ui/settings_panel.gd:773
 msgid "Text"

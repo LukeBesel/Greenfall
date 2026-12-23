@@ -7732,7 +7732,7 @@ msgstr "Réparation de l'îlot · encore %d hexagones"
 
 #: ui/licenses_page.gd:36 ui/settings_panel.gd:750
 msgid "Licenses"
-msgstr ""
+msgstr "Licences"
 
 #: ui/licenses_page.gd:150
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
@@ -9092,15 +9092,15 @@ msgstr "Minimal estompe les extras après quelques secondes. Masqué ne garde qu
 
 #: ui/settings_panel.gd:745
 msgid "About"
-msgstr ""
+msgstr "À propos"
 
 #: ui/settings_panel.gd:747
 msgid "Read"
-msgstr ""
+msgstr "Lire"
 
 #: ui/settings_panel.gd:750
 msgid "Notices for the engine, fonts, models and textures."
-msgstr ""
+msgstr "Mentions pour le moteur, les polices, les modèles et les textures."
 
 #: ui/settings_panel.gd:773
 msgid "Text"
