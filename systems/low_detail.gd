@@ -11,15 +11,17 @@ const SHADOW_FROM_M: float = 0.9  # smaller things cast no shadow
 const PER_FRAME: int = 60
 const LOOK_S: float = 1.0
 const PIXEL_M: float = 400.0      # a part of an animal or robot 1 m across is a pixel or so this far off
+const PART_M: float = 12.0        # the least such a part is drawn
+const NEAR_PART_M: float = 30.0   # at the crash site, where the game starts
 const WAS: StringName = &"low_detail_was"
 const DONE: StringName = &"low_detail"
 const TWIN: String = "LowShadow"
 ## Things that stand alone, each measured whole: a rocket's fins do not vanish before the rocket.
-const WHOLE: Array[String] = ["HubFrame/EasterEggs", "HubFrame/Treasures", "HubFrame/Outposts", "SphereCrew", "HubFrame/Fauna"]
+const WHOLE: Array[String] = ["HubFrame/EasterEggs", "HubFrame/Treasures", "HubFrame/Outposts", "SphereCrew", "HubFrame/Fauna", "CrashSite"]
 
 var sites: SiteManager = null  # the globe's site manager
 var world: Node3D = null
-var _todo: Array[Array] = []  # [node, size of the whole thing or 0]
+var _todo: Array[Array] = []  # [node, size of the whole thing or 0, the least distance for a part]
 var _look: float = 0.0
 var _turn: int = 0
 
@@ -38,7 +40,7 @@ func _process(delta: float) -> void:
 	for i: int in mini(PER_FRAME, _todo.size()):
 		var row: Array = _todo.pop_back()
 		if is_instance_valid(row[0]):
-			trim(row[0] as GeometryInstance3D, row[1])
+			trim(row[0] as GeometryInstance3D, row[1], row[2])
 	_look -= delta
 	if _look > 0.0 or not _todo.is_empty():
 		return
@@ -62,7 +64,7 @@ func _find() -> void:
 		return
 	for n: Node in group.get_children():
 		if n is Node3D and int(n.get_meta(DONE, -1)) != _pieces(n):  # an animal gets its body later
-			_take(n, true)
+			_take(n, true, NEAR_PART_M if WHOLE[_turn] == "CrashSite" else PART_M)
 			if _todo.size() > PER_FRAME:
 				return
 
@@ -71,7 +73,7 @@ static func _pieces(n: Node) -> int:
 	return n.find_children("*", "GeometryInstance3D", true, false).size()
 
 
-func _take(root: Node, whole: bool) -> void:
+func _take(root: Node, whole: bool, least: float = PART_M) -> void:
 	var all: Array[Node] = root.find_children("*", "GeometryInstance3D", true, false)
 	root.set_meta(DONE, all.size())
 	var size: float = 0.0
@@ -81,7 +83,7 @@ func _take(root: Node, whole: bool) -> void:
 				var g := n as MeshInstance3D
 				size = maxf(size, g.global_position.distance_to((root as Node3D).global_position) + _size(g))
 	for n: Node in all:
-		_todo.append([n, size])
+		_todo.append([n, size, least])
 
 
 ## How far a thing this big is worth drawing, from its own edge.
@@ -89,7 +91,7 @@ static func reach(size_m: float) -> float:
 	return maxf(LEAST_M, size_m * SEEN_M)
 
 
-static func trim(g: GeometryInstance3D, whole_m: float = 0.0) -> void:
+static func trim(g: GeometryInstance3D, whole_m: float = 0.0, least: float = PART_M) -> void:
 	var one: float = _size(g)
 	if one <= 0.0 or g.has_meta(WAS) or g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 		return
@@ -97,7 +99,7 @@ static func trim(g: GeometryInstance3D, whole_m: float = 0.0) -> void:
 	# The distance counts from the middle of the batch, so half its width comes on top.
 	var far: float = reach(maxf(one, whole_m))
 	if whole_m > 0.0:
-		far = minf(far, maxf(one * PIXEL_M, 12.0))
+		far = minf(far, maxf(one * PIXEL_M, least))
 	far += g.get_aabb().size.length() * 0.5
 	# A batch that keeps no list of its places may hold them grown (a lamp's pool of light is 9 m).
 	var sure: bool = not g is MultiMeshInstance3D or g.has_meta("inst_xf")

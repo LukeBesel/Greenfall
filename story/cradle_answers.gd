@@ -52,6 +52,7 @@ func play() -> void:
 	add_child(c)
 	c.begin()
 	c.fade_to(1.0, 0.5)
+	c.prepare_stage("", true)
 	await get_tree().create_timer(0.55).timeout
 	await _show_system(c)
 	Homeward.state()["answered"] = true
@@ -70,14 +71,20 @@ func _show_system(c: Cine) -> void:
 	# Skip during the opening fade still earns the records without building a hidden shot.
 	if c.skipped:
 		return
+	if c.stage == null:
+		c.prepare_stage("", true)
+	if await c.stage_built("space"):
+		return
 	var st: SpaceStage = c.open_stage(true)
 	st.set_planet_green(0.75)
 	var ark: CradleShip = st.ark
 	ark.rotation = Vector3(0, -PI * 0.5, 0)
 	ark.position = Vector3(-60, 6, -10)
 	ark.thrust = 1.4
-	ark.create_tween().tween_property(ark, "position", Vector3(0, 2, 0), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var pl: Array[MeshInstance3D] = SystemProps.add_planets(st, Vector3.ZERO, Homeward.state()["pct"])
+	st.aim(Vector3(34, 10, 58), Vector3(-10, -6, 0), 44.0)
+	await c.settle()
+	ark.create_tween().tween_property(ark, "position", Vector3(0, 2, 0), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	st.shot(Vector3(34, 10, 58), Vector3(-10, -6, 0), Vector3(20, 6, 44), Vector3(0, -2, 0), 14.0, 44.0, 40.0)
 	c.fade_to(0.0, 1.5)
 	var panned: bool = false
