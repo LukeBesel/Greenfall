@@ -237,14 +237,20 @@ const SOLID_ABOVE_M: float = 1.0
 func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if cells == null or not SiteReach._alive(p) or prefab(i) != p:
 		return 0
-	# Behind the loading screen the world is disabled, which takes every body out of physics: after
-	# Continue a far base was searched without its buildings, and its yard was set out elsewhere.
-	var held: Array[CollisionObject3D] = _hold_bodies(p) if i > 0 else ([] as Array[CollisionObject3D])
-	for k: int in 2 if not held.is_empty() else 1:  # the signal comes before the step that takes them in
+	# Behind the loading screen the world is disabled, which takes every body out of physics: a far base
+	# was searched without its buildings after Continue and its yard was set out elsewhere, and the
+	# home bases of planets 2 to 5 kept trash under their buildings and snow. Not the home of a town
+	# planet: its footprints are cut piece by piece already (_clear_footprints).
+	var held: Array[CollisionObject3D] = []
+	if i > 0 or not PlanetCfg.uses_towns(planet_id):
+		held = _hold_bodies(p)
+	for k: int in 1 if held.is_empty() else 2:  # the signal comes before the step that takes them in
 		await get_tree().physics_frame
 	if not SiteReach._alive(p) or prefab(i) != p:
 		return 0
 	var n: int = probe_cells(i, p)
+	if i == 0:  # the home yard keeps the layout it has always had: its search below runs as before
+		_let_bodies_go(held)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
 	# moment instead of freezing the game (the loading screen uses its own budget).
 	SiteReach.play_budget(get_tree(), 0 if probe_at_once else PLAY_BUDGET_US)
@@ -258,9 +264,7 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain, walk)  # [orbE] yields
 	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
 		return n  # the site (or the world) went away while the audit was spread over frames
-	for b: Variant in held:
-		if is_instance_valid(b):
-			(b as CollisionObject3D).disable_mode = CollisionObject3D.DISABLE_MODE_REMOVE
+	_let_bodies_go(held)
 	if DevHooks.has("load-report"):
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
@@ -288,6 +292,14 @@ static func _hold_bodies(p: SitePrefab) -> Array[CollisionObject3D]:
 			co.disable_mode = CollisionObject3D.DISABLE_MODE_KEEP_ACTIVE
 			out.append(co)
 	return out
+
+
+## Gives the bodies _hold_bodies kept their usual mode back.
+static func _let_bodies_go(held: Array[CollisionObject3D]) -> void:
+	for b: Variant in held:
+		if is_instance_valid(b):
+			(b as CollisionObject3D).disable_mode = CollisionObject3D.DISABLE_MODE_REMOVE
+	held.clear()
 
 
 func take_startup_walk(i: int) -> SiteReach.LandingWalk:
@@ -361,6 +373,8 @@ func _clear_cell(c: int) -> void:
 					f.cleaned_count -= 1
 			f.hex_hub[c] = 1
 		f.hex_clean[c] = 1
+		if f.materialized[c] == 1:  # a restyle in play: the trash it already showed goes too
+			f.sweep_cell(c)
 
 
 ## [v1yard] The start yard's per-piece keep-out (OrbitPlanet.yard_keep_out), for hub 0 only.
