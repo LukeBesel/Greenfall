@@ -4234,7 +4234,7 @@ msgstr "SPART"
 
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1099
+#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1101
 #: ui/rockets_panel.gd:157 ui/stations_panel.gd:139 ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "Nächste"
@@ -5726,7 +5726,7 @@ msgstr "Brustfach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4280 ui/list_detail.gd:1180 ui/objective_card.gd:554
+#: story/objectives.gd:4280 ui/list_detail.gd:1182 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Sammle Elektronik und Metall, um Teile zu finden."
@@ -6222,7 +6222,7 @@ msgid "Unlocks after %d requests"
 msgstr "Frei nach %d Aufträgen"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:510 ui/glim_panel.gd:802
-#: ui/holo_frame.gd:145 ui/list_detail.gd:973 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:975 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "Gesperrt"
@@ -7671,7 +7671,7 @@ msgstr "Hier geht’s nach %s. Halte [%s] für Schub gedrückt."
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Mehr Orte brauchen Vorräte. Verbessern wir die Rakete an der Werkbank."
 
-#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1022
+#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1024
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Mit Schaufelgröße II sammelst du bis zu drei Teile auf einmal ein."
 
@@ -7863,7 +7863,7 @@ msgstr "Stufe"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1100 ui/objective_card.gd:564
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1102 ui/objective_card.gd:564
 #: ui/objective_card.gd:594 ui/objective_card.gd:600
 msgid "Cost"
 msgstr "Kosten"
@@ -8205,7 +8205,7 @@ msgid "Take  (%d picks)"
 msgstr "Nehmen  (noch %d)"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1087 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1089 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "Kaufen"
 
@@ -8346,8 +8346,8 @@ msgstr "Übernommene Stufen"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:966
-#: ui/list_detail.gd:1097
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:968
+#: ui/list_detail.gd:1099
 msgid "Level"
 msgstr "Stufe"
 
@@ -8378,7 +8378,7 @@ msgid "Off"
 msgstr "Aus"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1098 ui/list_detail.gd:1123
+#: ui/crew_board.gd:63 ui/list_detail.gd:1100 ui/list_detail.gd:1125
 msgid "Now"
 msgstr "Jetzt"
 
@@ -10256,31 +10256,31 @@ msgstr "Hier ist noch nichts. Spiel weiter."
 msgid "FREE"
 msgstr "GRATIS"
 
-#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
+#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
 msgid "To unlock: %s"
 msgstr "Zum Freischalten: %s"
 
-#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
+#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
 msgid "Locked. Keep playing to unlock it."
 msgstr "Gesperrt. Spiel weiter, um es freizuschalten."
 
-#: ui/list_detail.gd:1025
+#: ui/list_detail.gd:1027
 msgid "REQUIRES   %s"
 msgstr "BENÖTIGT   %s"
 
-#: ui/list_detail.gd:1036 ui/list_detail.gd:1039
+#: ui/list_detail.gd:1038 ui/list_detail.gd:1041
 msgid "You can buy this now."
 msgstr "Das kannst du jetzt kaufen."
 
-#: ui/list_detail.gd:1139
+#: ui/list_detail.gd:1141
 msgid "After buying"
 msgstr "Nach dem Kauf"
 
-#: ui/list_detail.gd:1180
+#: ui/list_detail.gd:1182
 msgid "Pick up trash to earn more."
 msgstr "Sammle Müll, um mehr zu verdienen."
 
-#: ui/list_detail.gd:1183
+#: ui/list_detail.gd:1185
 msgid "You still need %s. %s"
 msgstr "Du brauchst noch %s. %s"
 
