@@ -794,11 +794,12 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		_string(s, a, g, poles[pr[0]] + Vector3(0, 4.0, 0), poles[pr[1]] + Vector3(0, 4.0, 0), 14, 0.9)
 	# The lantern tower: four timber legs, cross braces, a platform with a lantern room.
 	var tw: Vector3 = G(s, 9.5, -13.0)
-	var th: float = 9.0
+	var th: float = 11.6
 	for c: int in 4:
 		var ang: float = TAU * c / 4.0 + PI * 0.25
-		TideProps.pipe(a, tw, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.6 + Vector3(0, -0.3, 0), Vector3(cos(ang), 0, sin(ang)) * 0.9 + Vector3(0, th, 0), 0.12, M("timber2"), 6)
-	for k: int in 3:
+		TideProps.pipe(a, tw, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.6 + Vector3(0, -0.3, 0), Vector3(cos(ang), 0, sin(ang)) * 0.9 + Vector3(0, th, 0), 0.14, M("timber2"), 6)
+		TideProps.box(a, tw, Basis(Vector3.UP, -ang), Vector3(cos(ang), 0, sin(ang)) * 1.62 + Vector3(0, 0.1, 0), Vector3(0.7, 0.5, 0.7), M("concrete"), Vector3.ZERO, 0.05)
+	for k: int in 4:
 		var y0: float = 1.0 + k * 2.6
 		var y1: float = y0 + 2.6
 		for c: int in 4:
@@ -809,14 +810,27 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 			TideProps.pipe(a, tw, Basis(), Vector3(cos(a0) * r0, y0, sin(a0) * r0), Vector3(cos(a1) * r1, y1, sin(a1) * r1), 0.05, M("timber"), 4)
 	TideProps.box(a, tw, Basis(), Vector3(0, th, 0), Vector3(2.6, 0.2, 2.6), M("timber"), Vector3.ZERO, 0.04)
 	TideProps.rail(a, tw, Basis(), [Vector3(-1.3, th + 0.1, -1.3), Vector3(1.3, th + 0.1, -1.3), Vector3(1.3, th + 0.1, 1.3), Vector3(-1.3, th + 0.1, 1.3), Vector3(-1.3, th + 0.1, -1.3)] as Array[Vector3], 0.8, M("timber2"))
-	TideProps.box(a, tw, Basis(), Vector3(0, th + 0.9, 0), Vector3(1.1, 1.4, 1.1), M("dark"), Vector3(0, 45, 0), 0.05)
-	TideProps.box(a, tw, Basis(), Vector3(0, th + 0.9, 0), Vector3(1.15, 1.0, 1.15), M("glass"), Vector3(0, 45, 0), 0.02)
-	TideProps.box(g, tw, Basis(), Vector3(0, th + 0.9, 0), Vector3(1.0, 0.9, 1.0), M("lamp_warm"), Vector3(0, 45, 0), 0.02)
-	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 1.6, 0), Vector3(0, th + 2.1, 0), 0.75, M(P(s, "red", "teal")), 4)
+	# The lantern room: an eight-sided glazed room with a big lamp, glazing bars, a pointed cap in
+	# the base's colour and a finial. The lamp shows through the glass when the lake is lit again.
+	var mbl: GDScript = load(MORE_PATH)
+	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 0.1, 0), Vector3(0, th + 0.55, 0), 1.0, M("timber2"), 8)
+	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 0.55, 0), Vector3(0, th + 2.05, 0), 0.92, M("glass"), 8)
+	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 0.55, 0), Vector3(0, th + 1.5, 0), 0.3, M("dark"), 8)
+	TideProps.pipe(g, tw, Basis(), Vector3(0, th + 0.62, 0), Vector3(0, th + 1.98, 0), 0.935, M("lamp_warm"), 8)
+	for k: int in 8:
+		var ang: float = TAU * k / 8.0
+		TideProps.pipe(a, tw, Basis(), Vector3(cos(ang), 0, sin(ang)) * 0.95 + Vector3(0, th + 0.55, 0), Vector3(cos(ang), 0, sin(ang)) * 0.95 + Vector3(0, th + 2.05, 0), 0.04, M("dark"), 4)
+	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 2.05, 0), Vector3(0, th + 2.2, 0), 1.15, M("dark"), 8)
+	TideProps.add_mesh(a, M(P(s, "red", "teal")), mbl.call("_unit", s, "cone"), Transform3D(Basis.from_scale(Vector3(1.2, 1.1, 1.2)), tw + Vector3(0, th + 2.2 + 0.55, 0)))
+	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 3.2, 0), Vector3(0, th + 3.8, 0), 0.05, M("steel"), 5)
+	mbl.call("_ring", f, M("lamp_cool"), tw + Vector3(0, th + 2.14, 0), Vector3.UP, 1.2, 0.03, 16)
+	mbl.call("_frost", s, "ruin", tw + Vector3(-0.3, th + 2.9, 0.1), Vector3(0.8, 0.5, 0.75), 2)
+	mbl.call("_icicles", s, "ruin", tw + Vector3(-1.3, th - 0.1, 1.3), tw + Vector3(1.3, th - 0.1, 1.3), 7, 0.5, 2.0)
+	mbl.call("_icicles", s, "ruin", tw + Vector3(-1.3, th - 0.1, -1.3), tw + Vector3(-1.3, th - 0.1, 1.3), 6, 0.5, 1.8)
 	_light(g, tw + Vector3(0, th + 0.9, 0), 14.0, 2.0)
 	TideProps.ladder(a, tw, Basis(), Vector3(0, 0, 1.4), Vector3(0, th, 1.0), 0.5, Vector3(0, 0, 1), M("timber2"))
 	TideProps.solid_cyl(s._groups["always"], tw, Basis(), Vector3.ZERO, Vector3(0, th + 2.0, 0), 1.5)
-	s.mark_landmark("lighthouse", tw, th + 2.1, 3.2)
+	s.mark_landmark("lighthouse", tw, th + 3.3, 3.2)
 	foot(s, tw, 2.2)
 	# Shore camp: a gear cabin, an auger sled, a fish-drying rack.
 	_cab(s, a, g, f, -15.0, -10.0, 0.5, Vector3(6.0, 2.6, 3.4), P(s, "teal", "red"))
