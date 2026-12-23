@@ -471,12 +471,21 @@ func _spit(dep: Depot, body: Node3D, mouth: Vector3) -> void:
 	tw.tween_callback(b.queue_free)
 
 
-## A tongue of the fire comes over the front rim and wipes it from one end to the other.
+## A tongue of the fire comes over the rim on Lumi's side and wipes it from one end to the other.
 func _lick(dep: Depot, body: Node3D) -> void:
 	var inside: Array = BinFire._inside(dep._body_level)
 	var half: Vector2 = inside[0]
+	var lumi := _lumi()
+	var to: Vector3 = body.to_local(lumi.global_position) if lumi else Vector3.BACK
+	var side := Node3D.new()  # its +Z looks over the rim nearest him
+	if absf(to.x) / half.x > absf(to.z) / half.y:
+		side.rotation.y = PI * 0.5 * signf(to.x)
+		half = Vector2(half.y, half.x)
+	elif to.z < 0.0 and dep._ram == null:  # the press stands over the back rim
+		side.rotation.y = PI
+	body.add_child(side)
 	var tongue := _prop("tongue")
-	body.add_child(tongue)
+	side.add_child(tongue)
 	var at := Vector3(-half.x * 0.75, float(inside[2]) + 0.05, half.y + 0.07)
 	tongue.position = at
 	tongue.scale = Vector3.ONE * 0.05
@@ -490,7 +499,7 @@ func _lick(dep: Depot, body: Node3D) -> void:
 	tw.tween_callback(func() -> void:
 		_sound("ding", dep, 1.5, -5.0)
 		_remark("bin_lick"))
-	tw.tween_callback(tongue.queue_free)
+	tw.tween_callback(side.queue_free)
 
 
 # The scale. Its head (the post, the dial and its hand) leans about the post's foot.
