@@ -18,9 +18,11 @@ const TYRE := 3
 const STRIPPED := 4
 const SALOON_WRECK := 5
 const STRIPPED_DROP := 0.09
-## Low only: a vehicle farther than this is drawn from a lighter model, and casts no shadow (the
+## On Low a vehicle farther than this is drawn from a lighter model, and casts no shadow (the
 ## sun's shadows on Low end at 35 m). 1 cm of it is under a fifth of a pixel there.
 const FAR_M := 42.0
+## The same on Medium and High, where it keeps its shadow. Ultra draws every car in full.
+const FAR_HIGH_M := 80.0
 const FAR_BACK_M := 5.0   # it comes back to the full model this much nearer
 const FAR_KIND := 10      # the lighter model of kind k is kind k + FAR_KIND
 const FAR_LEAST_M := 0.25 # a trim part shorter than this is left off the lighter model
@@ -29,7 +31,8 @@ const FAR_NAMES := ["SaloonsFar", "HatchesFar", "VansFar", "WheelsFar", "BrakesF
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
-var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model (Low only)
+var _far: Dictionary = {}       # kind -> MultiMesh of the lighter model
+var _far_views: Array[MultiMeshInstance3D] = []  # the lighter bodies: their shadows follow the preset
 var _is_far := PackedByteArray()  # car -> 1 while it is drawn from the lighter model
 var _life: TownLife = null
 var _watch: Node = null
@@ -74,7 +77,15 @@ func build(parent: Node3D, radius: float) -> void:
 
 
 static func far_wanted() -> bool:
-	return Settings.quality == Settings.Quality.LOW
+	return Settings.quality != Settings.Quality.ULTRA
+
+
+static func far_m() -> float:
+	return FAR_M if Settings.quality == Settings.Quality.LOW else FAR_HIGH_M
+
+
+static func _far_shadow() -> GeometryInstance3D.ShadowCastingSetting:
+	return GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if Settings.quality == Settings.Quality.LOW else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 ## The same batches again from the lighter models, empty until a car is far enough off.
@@ -91,7 +102,9 @@ func _build_far(parent: Node3D) -> void:
 		var view := MultiMeshInstance3D.new()
 		view.name = FAR_NAMES[i]
 		view.multimesh = mm
-		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		view.cast_shadow = _far_shadow() if i < TYRE else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if i < TYRE:
+			_far_views.append(view)
 		view.custom_aabb = near.custom_aabb
 		view.visibility_range_end = near.visibility_range_end
 		view.visibility_range_end_margin = near.visibility_range_end_margin
@@ -107,9 +120,10 @@ func _build_far(parent: Node3D) -> void:
 ## Which cars are far from `eye` (in the town's own metres). True when one changed sides.
 func sort_far(eye: Vector3, on: bool = true) -> bool:
 	var changed: bool = false
+	var edge: float = far_m()
 	for i: int in mini(cars.size(), _is_far.size()):
 		var d: float = eye.distance_to((cars[i].upright as Transform3D).origin)
-		var far: int = 1 if on and d > (FAR_M - FAR_BACK_M if _is_far[i] == 1 else FAR_M) else 0
+		var far: int = 1 if on and d > (edge - FAR_BACK_M if _is_far[i] == 1 else edge) else 0
 		if far != _is_far[i]:
 			_is_far[i] = far
 			changed = true
@@ -118,11 +132,14 @@ func sort_far(eye: Vector3, on: bool = true) -> bool:
 	return changed
 
 
-## The camera moved: Low sorts the cars again, another preset draws every car in full, as before.
+## The camera moved: sort the cars again (Ultra draws every car in full).
 func watch(eye: Vector3) -> void:
 	var on: bool = far_wanted()
 	if on and eye.distance_squared_to(_eye) < 1.0:
 		return
+	for view: MultiMeshInstance3D in _far_views:
+		if is_instance_valid(view):
+			view.cast_shadow = _far_shadow()
 	_eye = eye if on else Vector3(INF, INF, INF)
 	sort_far(eye, on)
 
