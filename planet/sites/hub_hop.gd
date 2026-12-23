@@ -939,6 +939,8 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		# Reveal the broken fan first. Start the arc from its side
 		# under the veil so the shot never has to reverse direction.
 		opening = -0.35
+	if _focus:
+		_focus.boards = outbound
 	var handing_back := not outbound and cam != null and _saved_cam.x > 0.0
 	var ground_view := 0.0
 	var walk_out := Vector3.ZERO
@@ -1517,6 +1519,8 @@ func _spool(pad: Transform3D, cam: SphereCam, lumi: Patch = null) -> void:
 	if s <= 0.0:
 		ship.set_preflight(1.0)
 		return
+	if _focus:
+		_focus.boards = true  # [h4] the yard's name sign stood between the camera and the ship for the whole run-up
 	var up: Vector3 = pad.origin.normalized()
 	var pitch0: float = cam.pitch
 	var dist0: float = cam.distance

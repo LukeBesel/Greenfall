@@ -103,6 +103,34 @@ func test_a_yard_built_anew_shows_only_what_differs() -> void:
 	assert_eq(fresh.scale.y, 1.0, "cut short: left standing")
 
 
+## Ochre and Anvil build their yard anew at every level: bought at once, the second one finds no yard.
+func test_two_levels_at_once_show_the_last_name_and_all_that_is_new() -> void:
+	_piece(Vector3(5, 1, 0), Vector3(1, 2, 1))
+	var first := BaseReveal.begin(w)
+	yard.free()
+	site.content = null
+	site.is_built = false
+	first.show_change("Workshop")
+	var second := BaseReveal.begin(w)
+	assert_not_null(second, "the second level has its show too")
+	if second == null:
+		return
+	second.show_change("Depot")
+	assert_true(first.is_queued_for_deletion(), "one show for both")
+	assert_false(first.is_processing(), "and not one more frame with the first name")
+	yard = Node3D.new()
+	site.add_child(yard)
+	site.content = yard
+	var same := _piece(Vector3(5, 1, 0), Vector3(1, 2, 1))
+	var fresh := _piece(Vector3(-6, 1, 0), Vector3(1, 2, 1))
+	site.is_built = true
+	w.modal = false
+	second._process(0.1)
+	assert_eq((w.get_node_or_null("MachineReveal") as MachineReveal).label_text, "Depot")
+	assert_eq(same.scale.y, 1.0, "what stood before the first level is not new")
+	assert_lt(fresh.scale.y, 0.1)
+
+
 func test_a_level_without_new_pieces_still_has_its_moment() -> void:
 	w.modal = false
 	var show := BaseReveal.begin(w)
