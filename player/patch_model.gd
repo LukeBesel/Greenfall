@@ -70,6 +70,9 @@ var _beam_target: Variant = null
 var _beam_amt: float = 0.0
 var _spark_t: float = 0.0
 var _fill_bar: MeshInstance3D
+## With shapes beside colours: two ticks where the Perfect band starts, and a tall bar when overfull.
+var _band_ticks: Array[MeshInstance3D] = []
+var _over_tick: MeshInstance3D
 var _icon: Label3D
 var _icon_color := Color.WHITE
 ## Pickup feedback: hopper pop (fill bar + chest icon) and a quick eye flash.
@@ -189,6 +192,7 @@ func _ready() -> void:
 		variant = "aurora"
 	_build()
 	EventBus.ui_modal_changed.connect(_refresh_press_mode)
+	Settings.changed.connect(_on_look_settings)
 	if DevHooks.has("beam-demo"):
 		beam_at(Vector3(0.45, 0.25, -0.9))
 
@@ -1836,18 +1840,50 @@ func _refresh_press_mode(open: bool) -> void:
 		_sync_fill()
 
 
+func _on_look_settings() -> void:
+	if _fill_bar != null:
+		_sync_fill()
+
+
+## The marks on the chest's fill bar (the bar grows from its middle, so the band has a start on
+## either side). Made the first time they are wanted: a new look builds a new chest.
+func _sync_fill_marks(on: bool, over: bool) -> void:
+	if on and (not is_instance_valid(_over_tick) or _over_tick.get_parent() != _fill_bar.get_parent()):
+		var chest := _fill_bar.get_parent() as Node3D
+		var cream := Mats.lamp(Color(0.98, 0.93, 0.8), 1.4)
+		_band_ticks.clear()
+		for i: int in 2:
+			_band_ticks.append(_mi(chest, ProcMesh.box(Vector3(0.003, 0.018, 0.005)), cream, _fill_bar.position))
+		_over_tick = _mi(chest, ProcMesh.box(Vector3(0.01, 0.026, 0.006)), cream, _fill_bar.position)
+		for tick: MeshInstance3D in _band_ticks + ([_over_tick] as Array[MeshInstance3D]):
+			tick.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not is_instance_valid(_over_tick):
+		return
+	for i: int in _band_ticks.size():
+		_band_ticks[i].visible = on
+		_band_ticks[i].position.x = _fill_bar.position.x + 0.07 * _fill_band.x * (1.0 if i == 0 else -1.0)
+	_over_tick.visible = on and over
+
+
 ## Both sides of the hopper show the same reading. Rebuilding a Locker look keeps the contents.
 func _sync_fill() -> void:
 	_fill_bar.scale.x = clampf(_fill_ratio, 0.01, 1.1)
 	var m: StandardMaterial3D = _fill_bar.material_override
 	var ink := LumiStyle.glow_of_model(self)
+	var over: bool = false
 	if _fill_ratio > _fill_band.y + 0.0001:
 		var cap := Economy.stat("capacity")
 		if _fill_ratio * cap > Economy.overfill_limit(cap, _fill_band.y):
-			ink = Color(1.0, 0.3, 0.25)
+			ink = FxPalette.shown(Color(1.0, 0.3, 0.25))
+			over = true
 	elif _fill_ratio >= _fill_band.x and not Pace.automatic_press():
-		ink = Color(1.0, 0.8, 0.3)
+		ink = FxPalette.shown(Color(1.0, 0.8, 0.3))
 	m.emission = ink
+	var shapes: bool = Settings.show_shapes()
+	_sync_fill_marks(shapes, over)
+	for gauge: ShaderMaterial in [_hatch_screen, _vent]:
+		gauge.set_shader_parameter("band_mark", _fill_band.x if shapes else 0.0)
+		gauge.set_shader_parameter("over_mark", 1.0 if shapes and over else 0.0)
 	_hatch_screen.set_shader_parameter("gauge_color", m.emission)
 	_hatch_screen.set_shader_parameter("fill", clampf(_fill_ratio, 0.0, 1.0))
 	_vent.set_shader_parameter("gauge_color", m.emission)

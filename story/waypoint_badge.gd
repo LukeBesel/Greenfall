@@ -408,6 +408,8 @@ class Navigator extends Control:
 	func _draw_contacts(font: Font, occupied: Array[Rect2]) -> void:
 		var drawn := 0
 		var dots := Dots.new()
+		var shapes: bool = Settings.show_shapes()  # each job's own mark instead of a coloured dot
+		var marks: Array[Dictionary] = []
 		for group: Dictionary in groups():
 			var tint := BotBadge.role_color(group.role)
 			for shift: float in [0.0, 17.0, -17.0, 34.0, -34.0]:
@@ -430,8 +432,11 @@ class Navigator extends Control:
 				if not clear:
 					continue
 				var dot := Vector2(x, 7 if group.n > 1 else 10)
-				dots.add(dot, 6, DARK)
-				dots.add(dot, 4, Color(tint, 1.0 - group.distance * 0.45))
+				dots.add(dot, 7.0 if shapes else 6.0, DARK)
+				if shapes:
+					marks.append({"role": group.role, "at": dot, "tint": Color(tint, 1.0 - group.distance * 0.45)})
+				else:
+					dots.add(dot, 4, Color(tint, 1.0 - group.distance * 0.45))
 				if group.n > 1:
 					_text(font, str(group.n), x, 23, 12, tint)
 				occupied.append(bounds)
@@ -440,6 +445,8 @@ class Navigator extends Control:
 			if drawn == 10:
 				break
 		dots.draw(self)
+		for mark: Dictionary in marks:
+			RoleMark.draw(self, mark.role, mark.at, 5.0, mark.tint)
 
 	## Soft-edged dots in one draw call, in the order they were added.
 	class Dots:
