@@ -16,6 +16,7 @@ const POLL_S: float = 0.4
 const USE_M: float = 2.6
 const DOCK_M: float = 6.0
 const CARRY_UP_M: float = 1.75
+const ROOM_M: float = 3.5  # free of heaps round a lamp or the dock
 
 var _purpose: HubPurpose
 var _site: int = -1
@@ -114,6 +115,8 @@ func _arrive() -> void:
 		add_child(spot)
 		spot.global_transform = _stand(_spot_at(k), _purpose.sm.pad_xf(site).origin)
 		_nodes.append(spot)
+		if not _step.get("clear", false):
+			_make_room(spot.global_position)
 		_dress(k)
 		use.register(spot, USE_M, _prompt.bind(k), _use_spot.bind(k), _can_use.bind(k))
 		await get_tree().process_frame
@@ -126,10 +129,20 @@ func _arrive() -> void:
 		add_child(_dock)
 		var foot: Vector3 = _purpose.landmark(site)["pos"]
 		_dock.global_transform = _stand(_dock_point(foot), foot)
+		_make_room(_dock.global_position)
 		use.register(_dock, USE_M + 0.8, _dock_prompt, _use_dock, _can_use_dock)
 		_dress_dock()
 		_dress_load()
 	_laying_out = false
+
+
+## No heap over a spot whose hex nobody is asked to clear: Lumi must be able to walk up to it.
+func _make_room(at: Vector3) -> void:
+	var changed: PackedInt32Array = (get_parent().get("field") as SphereField).clear_piles_near(at, ROOM_M)
+	var view: Object = get_parent().get("view")
+	if view != null and view.has_method("piles_changed"):
+		for c: int in changed:
+			view.call("piles_changed", c)
 
 
 ## Upright at the point, facing toward.
