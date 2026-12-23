@@ -8568,19 +8568,19 @@ msgctxt "key"
 msgid "double-tap %s"
 msgstr "[ðôûbļé-ţàþ %s ~~]"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Previous track"
 msgstr "[Þŕévîôûš ţŕàçķ ~~]"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Resume music"
 msgstr "[Ŕéšûmé mûšîç ~]"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Pause music"
 msgstr "[Þàûšé mûšîç ~]"
 
-#: ui/record_controls.gd:38
+#: ui/record_controls.gd:39
 msgid "Next track"
 msgstr "[Ñéxţ ţŕàçķ ~]"
 
