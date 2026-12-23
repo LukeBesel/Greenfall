@@ -1,6 +1,6 @@
 # QA log (second Claude owns this file)
 
-## One save from a new game through the planets, 23 December 2026 (branch `team/whole-game`)
+## One save from a new game to the last planet, 23 December 2026 (branch `team/whole-game`)
 
 One save, nothing handed over: Verdance by `--full-run` with real keys and clicks, the later planets by the pacing bot, every flight with real keys and clicks. The script sets Lumi down beside the rocket instead of walking there. Built on `c290a70f` with PR 242. No graphics card, one run.
 
@@ -9,17 +9,29 @@ One save, nothing handed over: Verdance by `--full-run` with real keys and click
 | Verdance | 136.9 | 26 |
 | Ochre | 86.6 | 53 |
 | Tidewell | 83.8 (Mk VI drive paid at 85.1) | 58 |
-| Rime, Anvil | UNTESTED so far | |
+| Rime | 123.7 | 75 |
+| Anvil | its Museum paid (750,000 Ingots, 300 Parts) at 54.9, planet at 5.1% | 49 |
 
-Ochre and Tidewell are far under the 200 and 240 minutes aimed for. A save that starts on Ochre with `--planet-start` was at 3.2% after 95 minutes, so measure the length of a planet on an earned save.
+Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A save that starts on Ochre with `--planet-start` was at 3.2% after 95 minutes, so measure the length of a planet on an earned save. Anvil's own story to 15% was not played here: UNTESTED on this save.
 
-**Passed at Ochre, Tidewell and Rime:** launch from the map, the drive bought by a click, the planet's own money, the arrival crew given once, the save of every planet behind, a flight back with its pay, the Museum offered on the planet left, quit and Continue before and after each flight with the same crew, money, drive and share. Verdance's Museum was built for 500,000 cubes on a copy of the save and stood after Continue.
+**Passed on all four flights:** launch from the map, the drive bought by a click, the planet's own money, the arrival crew given once, the save of every planet behind, a flight back with its pay, the Museum offered on the planet left, quit and Continue before and after each flight with the same crew, money, drive and share. All five Museums were built with earned money and stood after Continue (the first four on copies of the save).
 
 **Fixed here:** a trash pile stacked again while it was still spreading threw a script error every frame (115 on Ochre).
 
-**Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82.
+**Fixed elsewhere:** on Rime a hover-sled parked by the rocket took E while the screen offered the flight list (PR 247, needed to pass the way on to Anvil). "The Cradle Answers" played after Lumi had been to every planet and introduced them (PR 265).
 
-**Run it:** the two Verdance commands below, then on the same `--save-dir`, copying the save folder after each: `--orbit --no-intro --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8`, `--orbit --no-intro --whole-game=fly`, and so on. `--whole-game=museum`, `=visit --whole-game-to=0` and `=crews` are for a look aside (tools/whole_game.gd).
+**Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82. For the same reason Rime stood still at 13.4%: home ground clean, 67 robots idle. The card named the next base, but the bot did not go; it now hires four robots at another base then.
+
+**The real ending, same save (STAGED ground, on `c93c7528` with PR 247's sled fix).** All counted hexes were handed over except one per planet, which Lumi cleaned with the scoop key, the very last one on Anvil:
+
+- Rime, Tidewell, Verdance and Anvil went to 100% on that hex (98, 161, 173 and 291 pieces), each with its finish moment and relic, and stayed at 100% after Continue.
+- Ochre was fully clean before the other planets' tools were on board. It counted 75%, and finished by itself when Lumi came back with the Tide Pump and the Heat Core. The tools never block each other: Heat Core, Cryo Beacon, Tide Pump, Deep Drill is an order that works.
+- Home on Verdance: the last drive by a click, the last seed, the launch, the ending (once skipped, once watched to its end), the credits, free play, quit and Continue. The ending stays done.
+- A fully clean Rime takes less time per frame than a dirty one (11.6 and 26 ms, 78 and 76 robots, no graphics card). `process_ms` in the `[orbit-perf]` lines says the opposite; do not compare planets with it.
+
+UNTESTED: how the ending looks and sounds, and cleaning whole planets by play.
+
+**Run it:** the two Verdance commands below, then on the same `--save-dir`, copying the save folder after each: `--orbit --no-intro --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8`, `--orbit --no-intro --whole-game=fly`, and so on. For the ending: `--whole-game=clean` on each planet, `=visit --whole-game-to=K` between them, Anvil last, then home and `--whole-game=home` (with `--watch-homecoming` for the whole film). `--whole-game=museum` and `=crews` are for a look aside (tools/whole_game.gd).
 
 ## Can anyone get stuck, how long for a person, and 15% to 100%, 23 December 2026 (branch `team/stuck-players`)
 
