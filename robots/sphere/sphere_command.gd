@@ -519,6 +519,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno"):
 		cancel_stroke()
 		return  # The world handles closing Command or opening Pause.
+	if InputGuard.away and (event is InputEventJoypadButton or event is InputEventJoypadMotion) and event.is_pressed():
+		# A controller goes on sending behind another window. Its releases still count, or a stroke
+		# begun before stays held. Nothing under the Command view gets the press either.
+		if is_inside_tree():
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey:
 		if not event.pressed:
 			if _paint_key != KEY_NONE and KeyNames.code_of(event) == _paint_key:

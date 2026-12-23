@@ -621,7 +621,7 @@ func _key(k: Key) -> float:
 
 
 func _poll_input(delta: float) -> void:
-	var pad: int = _pad()
+	var pad: int = -1 if InputGuard.away else _pad()  # a controller goes on sending behind another window
 	var free: bool = int(values["cam_mode"]) == 1
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden
 	var fast: float = 2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
