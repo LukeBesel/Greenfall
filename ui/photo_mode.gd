@@ -904,14 +904,20 @@ func capture() -> String:
 		img.save_png(dst.path_join(abs_path.get_file()))
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
-	if _flash:
-		_flash.color.a = 0.35
-		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
+	_blink()
 	if _panel:
 		_panel.flash_capture()
 	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
 	captured.emit(abs_path)
 	return abs_path
+
+
+## The shutter's white blink over the whole screen. Reduced motion promises no screen flashes.
+func _blink() -> void:
+	if not _flash or Settings.reduced_motion:
+		return
+	_flash.color.a = 0.35
+	create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 
 
 func _frame() -> void:
