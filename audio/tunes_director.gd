@@ -288,6 +288,8 @@ func intro_start() -> void:
 	_listen(false)
 	context = "intro"
 	paused = false
+	moment = ""  # watched again over a first CD: the film's song is not the end of that one
+	_moment_id = ""
 	var pool: Array[String] = Tunes.moment_songs("intro", _planet())
 	if not pool.is_empty():
 		if _start_blocked():
