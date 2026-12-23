@@ -133,7 +133,7 @@ msgstr "工具：浇水"
 msgid "Open Juno"
 msgstr "打开 Juno"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:14
+#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:15
 msgid "Map"
 msgstr "地图"
 
@@ -705,7 +705,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:473 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:484 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -1026,39 +1026,39 @@ msgstr "%s · 基地周边 · 已清理%s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:213
+#: planet/sites/orbit_sites.gd:224
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:245 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:256 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:259
 msgid "You can fly with what you have."
 msgstr "用现有的就能飞。"
 
-#: planet/sites/orbit_sites.gd:304
+#: planet/sites/orbit_sites.gd:315
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:309
+#: planet/sites/orbit_sites.gd:320
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:408
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:397 planet/sites/orbit_sites.gd:452 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:408 planet/sites/orbit_sites.gd:463 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:399 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:410 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:483 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1152,75 +1152,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着几颗这样的种子。"
 
-#: player/patch.gd:436
+#: player/patch.gd:438
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:659
+#: player/patch.gd:661
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:874
+#: player/patch.gd:882
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:875
+#: player/patch.gd:883
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:922 player/patch.gd:950
+#: player/patch.gd:930 player/patch.gd:958
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:929
+#: player/patch.gd:937
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:933
+#: player/patch.gd:941
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:952
+#: player/patch.gd:960
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:954
+#: player/patch.gd:962
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:955
+#: player/patch.gd:963
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:956
+#: player/patch.gd:964
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1327
+#: player/patch.gd:1335
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1389 ui/objective_card.gd:835
+#: player/patch.gd:1397 ui/objective_card.gd:835
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1391
+#: player/patch.gd:1399
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1393
+#: player/patch.gd:1401
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1405 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1398 ui/lens_overlay.gd:64
+#: player/patch.gd:1406 ui/lens_overlay.gd:64
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1605
+#: player/patch.gd:1613
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -1336,7 +1336,27 @@ msgstr "看右边"
 msgid "Look up"
 msgstr "看上面"
 
-#: player/vehicle.gd:176
+#: player/sled_call.gd:56
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "还没有悬浮雪橇。到工作台买一台。"
+
+#: player/sled_call.gd:58
+msgid "You are riding it."
+msgstr "你正骑着它。"
+
+#: player/sled_call.gd:60
+msgid "The hover-sled is on its way."
+msgstr "悬浮雪橇正在赶来。"
+
+#: player/sled_call.gd:62
+msgid "Not now."
+msgstr "现在不行。"
+
+#: player/sled_call.gd:65
+msgid "The hover-sled is right here."
+msgstr "悬浮雪橇就在这里。"
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr "乘上悬浮雪橇"
 
@@ -2112,27 +2132,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:546
+#: scenes/slice_orbit.gd:550
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:568 ui/objective_card.gd:840
+#: scenes/slice_orbit.gd:572 ui/objective_card.gd:840
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:213 ui/hud.gd:810
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:213 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1250
+#: scenes/slice_orbit.gd:1254
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1384 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1388 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -4527,6 +4547,10 @@ msgstr "一座大厅，为 Lumi 找到的每件东西都设了展台，留给后
 msgid "LOCKER"
 msgstr "储物柜"
 
+#: systems/camp/sled_post.gd:81
+msgid "E   call the hover-sled"
+msgstr "E   呼叫悬浮雪橇"
+
 #: systems/camp/yard_builds.gd:98
 msgid "Repair the workbench first."
 msgstr "先修好工作台。"
@@ -4640,7 +4664,7 @@ msgid "Scan %d times with Juno"
 msgstr "用 Juno 扫描 %d 次"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:394 ui/key_hints.gd:16 ui/key_hints.gd:20
+#: ui/juno_hub.gd:401 ui/key_hints.gd:16 ui/key_hints.gd:20
 #: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -5265,7 +5289,7 @@ msgid "Models"
 msgstr "型号"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:13 ui/locker_panel.gd:273
+#: ui/codex_screen.gd:1086 ui/juno_hub.gd:14 ui/locker_panel.gd:273
 #: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -5430,7 +5454,7 @@ msgstr "升级后储备金还差 %s。"
 msgid "This base"
 msgstr "这个基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:394 ui/photo_mode.gd:389
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:401 ui/photo_mode.gd:389
 #: ui/photo_mode.gd:416 ui/settings_panel.gd:991 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -5818,7 +5842,7 @@ msgstr "在%s的垃圾下面找到他们的一张 CD。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "你的 CD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:18 ui/juno_hub.gd:13 ui/pause_menu.gd:94
+#: ui/codex_screen.gd:18 ui/juno_hub.gd:14 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "图鉴"
 
@@ -6478,7 +6502,7 @@ msgstr "只有之前"
 msgid "PHOTOS  ·  %d"
 msgstr "照片  ·  %d"
 
-#: ui/extras_panel.gd:273 ui/juno_hub.gd:14
+#: ui/extras_panel.gd:273 ui/juno_hub.gd:16
 msgid "Photo"
 msgstr "照片"
 
@@ -6630,12 +6654,12 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "灯笼机器人"
 
-#: ui/glim_panel.gd:67 ui/juno_hub.gd:13 ui/pause_menu.gd:125
+#: ui/glim_panel.gd:67 ui/juno_hub.gd:14 ui/pause_menu.gd:125
 #: data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1300 ui/juno_hub.gd:397
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1300 ui/juno_hub.gd:404
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -6889,7 +6913,11 @@ msgstr "种植"
 msgid "+%d XP"
 msgstr "+%d 经验"
 
-#: ui/hotbar.gd:396
+#: ui/hotbar.gd:399
+msgid "BOOST %d%%"
+msgstr "加速 %d%%"
+
+#: ui/hotbar.gd:402
 msgid "CORE %d%%"
 msgstr "核心 %d%%"
 
@@ -7034,18 +7062,26 @@ msgstr "%s   放下捆包"
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
-#: ui/juno_hub.gd:13
+#: ui/juno_hub.gd:14
 msgid "Goals"
 msgstr "目标"
 
-#: ui/juno_hub.gd:14 ui/objective_card.gd:522 ui/objective_card.gd:537
+#: ui/juno_hub.gd:15 ui/objective_card.gd:522 ui/objective_card.gd:537
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "升级"
 
-#: ui/juno_hub.gd:14
+#: ui/juno_hub.gd:15
+msgid "Call vehicle"
+msgstr "呼叫载具"
+
+#: ui/juno_hub.gd:16
 msgid "Garden"
 msgstr "花园"
+
+#: ui/juno_hub.gd:314
+msgid "Juno called the hover-sled."
+msgstr "Juno 呼叫了悬浮雪橇。"
 
 #: ui/key_hints.gd:18
 msgid "press bale"
@@ -10953,6 +10989,14 @@ msgstr "机器人苗圃"
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
 msgstr "一片围着矮墙、种着花坛的草坪，退休的机器人在这里照料花园，还会给你的队伍搭把手。"
+
+#: data/camp.json:builds.sled_post.name
+msgid "Sled Post"
+msgstr "雪橇呼叫桩"
+
+#: data/camp.json:builds.sled_post.desc
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "火箭发射台旁的呼叫桩。按下按钮，留在别处的悬浮雪橇就会飞回院子。"
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -20062,6 +20106,18 @@ msgstr "履带速度"
 msgid "Lumi rolls faster."
 msgstr "Lumi 跑得更快。"
 
+#: data/upgrades.json:upgrades[boost_cell].name
+msgid "Boost Cell"
+msgstr "加速电池"
+
+#: data/upgrades.json:upgrades[boost_cell].desc
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "更大的加速电量。Lumi 能加速更久才会耗尽。"
+
+#: data/upgrades.json:upgrades[boost_cell].unit
+msgid " s"
+msgstr " 秒"
+
 #: data/upgrades.json:upgrades[carry_stack].name
 msgid "Carry Stack"
 msgstr "背负堆叠"
@@ -21577,47 +21633,6 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
-
-msgid "No hover-sled yet. Buy one at the workbench."
-msgstr "还没有悬浮雪橇。到工作台买一台。"
-
-msgid "You are riding it."
-msgstr "你正骑着它。"
-
-msgid "The hover-sled is on its way."
-msgstr "悬浮雪橇正在赶来。"
-
-msgid "Not now."
-msgstr "现在不行。"
-
-msgid "The hover-sled is right here."
-msgstr "悬浮雪橇就在这里。"
-
-msgid "E   call the hover-sled"
-msgstr "E   呼叫悬浮雪橇"
-
-msgid "BOOST %d%%"
-msgstr "加速 %d%%"
-
-msgid "Sled Post"
-msgstr "雪橇呼叫桩"
-
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
-msgstr "火箭发射台旁的呼叫桩。按下按钮，留在别处的悬浮雪橇就会飞回院子。"
-
-msgid "Boost Cell"
-msgstr "加速电池"
-
-msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
-msgstr "更大的加速电量。Lumi 能加速更久才会耗尽。"
-
-msgid " s"
-msgstr " 秒"
-msgid "Call vehicle"
-msgstr "呼叫载具"
-
-msgid "Juno called the hover-sled."
-msgstr "Juno 呼叫了悬浮雪橇。"
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "再靠近工作台一些。"
