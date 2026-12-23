@@ -14,7 +14,6 @@ var _wheel: Node3D
 var _seats: Array[Node3D] = []
 var _ride: Node3D
 var _on: int = -1
-var _top_said: bool = false
 var _use: Node3D
 
 
@@ -91,7 +90,6 @@ func _sit() -> void:
 	for k: int in N:
 		if (_seats[k].global_position - _seats[_on].global_position).dot(up) < 0.0:
 			_on = k
-	_top_said = false
 	var ride: Node3D = Ride.start(self, func(_d: float) -> Transform3D: return _seats[_on].global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -HANG, 0)), _foot)
 	_ride = ride
 
@@ -109,9 +107,8 @@ func _place() -> void:
 		var a: float = TAU * k / N
 		var pin: Vector3 = _wheel.global_transform * Vector3(cos(a) * RING, sin(a) * RING, 0.0) + z * OUT
 		_seats[k].global_transform = Transform3D(upright.scaled(_seats[k].scale), pin)
-	if is_instance_valid(_ride) and not _top_said and (_seats[_on].global_position - _wheel.global_position).dot(up) > RING * 0.96:
-		_top_said = true
-		if not state().has("top") and chat([
+	if is_instance_valid(_ride) and not state().has("top") and (_seats[_on].global_position - _wheel.global_position).dot(up) > RING * 0.8:
+		if chat([  # somebody else may be talking: then a little later, or the next time round
 				{"lumi": tr("You can see everything from up here.")},
 				{"juno": tr("So could Ana. Every day at noon. She never said a word.")}]):
 			state()["top"] = true

@@ -47,7 +47,7 @@ func _board() -> void:
 	add_to_group(&"persist")  # after the world has written the save, his place in it is put right
 	_home = lumi.global_transform
 	_from = _home
-	_was = {"mode": lumi.process_mode, "model": lumi.model.process_mode, "cine": lumi.cine_hold}
+	_was = {"mode": lumi.process_mode, "model": lumi.model.process_mode}
 	lumi.sphere_motor.hv = Vector3.ZERO
 	lumi.sphere_motor.vv = 0.0
 	lumi.sphere_motor.clear_jump()
@@ -55,7 +55,7 @@ func _board() -> void:
 	lumi.model.set_scooping(false)
 	lumi.model.beam_at(null)
 	Audio.loop("beam_hum", 0.0)
-	lumi.cine_hold = true
+	# (No cine_hold: he and Juno may talk up there, and a stopped Lumi takes no keys anyway.)
 	lumi.process_mode = Node.PROCESS_MODE_DISABLED
 	lumi.model.process_mode = Node.PROCESS_MODE_PAUSABLE  # he still blinks
 	Audio.play_at("whoosh", _home.origin, 1.3, -16.0)
@@ -101,7 +101,6 @@ func _release(to: Transform3D, place: bool) -> void:
 	if is_instance_valid(lumi):
 		if place:
 			lumi.process_mode = _was["mode"]
-			lumi.cine_hold = _was["cine"]
 		if is_instance_valid(lumi.model):
 			lumi.model.process_mode = _was["model"]
 		lumi.prompt = ""
