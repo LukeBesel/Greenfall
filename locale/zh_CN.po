@@ -360,7 +360,7 @@ msgstr "%s或零件不足。"
 msgid "Repair it first."
 msgstr "请先修复。"
 
-#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:719
+#: automation/outposts.gd:391 automation/trash_bin.gd:84 ui/bench_bots.gd:721
 #: ui/bench_tiers.gd:100
 msgid "Fully upgraded."
 msgstr "已满级。"
@@ -847,7 +847,7 @@ msgstr "再抬头看看。天空也出来听了。"
 msgid "Trash bin"
 msgstr "垃圾桶"
 
-#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:526 ui/bench_bots.gd:528
+#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:528 ui/bench_bots.gd:530
 #: ui/objective_card.gd:518 ui/objective_card.gd:523 ui/objective_card.gd:538
 #: ui/objective_card.gd:555 data/workbench.json:tiers[0].name
 msgid "Workbench"
@@ -1049,7 +1049,7 @@ msgstr "新基地"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
-#: planet/sites/hub_purpose.gd:539 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:696
+#: planet/sites/hub_purpose.gd:539 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
@@ -1435,7 +1435,7 @@ msgstr "未解锁 · 研究 %s"
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
 #: robots/sphere/sphere_fleet.gd:115 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
-#: ui/bench_bots.gd:670 ui/bench_bots.gd:721 ui/fabricator_panel.gd:251
+#: ui/bench_bots.gd:672 ui/bench_bots.gd:723 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
 msgstr "没有地方再放机器人了。"
@@ -1623,7 +1623,7 @@ msgid "Not yet."
 msgstr "还不行。"
 
 #: robots/fabricator/bot_fabricator.gd:500 robots/fabricator/bot_fabricator.gd:1111 robots/fabricator/bot_fabricator.gd:1113
-#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:700
+#: tools/audit_fabricator.gd:515 ui/bench_bots.gd:702
 msgid "Crew shuttle"
 msgstr "班车"
 
@@ -1633,16 +1633,16 @@ msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
 #: robots/fabricator/bot_fabricator.gd:1020 robots/fabricator/bot_fabricator.gd:1097 tools/audit_fabricator.gd:522
-#: ui/bench_bots.gd:670 ui/bench_bots.gd:698
+#: ui/bench_bots.gd:672 ui/bench_bots.gd:700
 msgid "Paused."
 msgstr "已暂停。"
 
 #: robots/fabricator/bot_fabricator.gd:1037 robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1121
-#: ui/bench_bots.gd:690 ui/fabricator_panel.gd:431
+#: ui/bench_bots.gd:692 ui/fabricator_panel.gd:431
 msgid "Waiting for work."
 msgstr "等待工作。"
 
-#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:688
+#: robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1120 ui/bench_bots.gd:690
 msgid "Set a mix to start."
 msgstr "先设定配比再开始。"
 
@@ -1668,7 +1668,7 @@ msgstr "已暂停"
 
 #: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:322
-#: ui/bench_bots.gd:429 ui/bench_bots.gd:723 ui/bench_bots.gd:757
+#: ui/bench_bots.gd:431 ui/bench_bots.gd:725 ui/bench_bots.gd:759
 msgid "Full"
 msgstr "已满"
 
@@ -1689,20 +1689,20 @@ msgstr "%s 后再次检查"
 msgid "SAVING"
 msgstr "储备中"
 
-#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:496
-#: ui/bench_bots.gd:684 ui/bench_bots.gd:725 ui/bench_lists.gd:74
+#: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:498
+#: ui/bench_bots.gd:686 ui/bench_bots.gd:727 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:236 ui/holo_frame.gd:336 ui/list_detail.gd:991
 #: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:195
 msgid "Next"
 msgstr "下一个"
 
-#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:404 ui/bench_bots.gd:768
+#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:404 ui/bench_bots.gd:770
 #: ui/crew_board.gd:11
 msgid "Cleaners"
 msgstr "清洁队"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
-#: ui/bench_bots.gd:404 ui/bench_bots.gd:770 ui/coin_flight.gd:171
+#: ui/bench_bots.gd:404 ui/bench_bots.gd:772 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr "运输队"
@@ -1762,7 +1762,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:162 ui/bench_bots.gd:782
+#: robots/sphere/command_overlay.gd:162 ui/bench_bots.gd:784
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
@@ -1778,8 +1778,8 @@ msgstr "1台被困 · 前往救援"
 msgid "1 stuck · Outside signal"
 msgstr "1台被困 · 信号范围外"
 
-#: robots/sphere/command_overlay.gd:222 ui/bench_bots.gd:497 ui/bench_bots.gd:528
-#: ui/bench_bots.gd:721 data/fabricator.json:name
+#: robots/sphere/command_overlay.gd:222 ui/bench_bots.gd:499 ui/bench_bots.gd:530
+#: ui/bench_bots.gd:723 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
@@ -2145,15 +2145,15 @@ msgstr "没有空闲机器人能到那里。试试近一点的街区。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d台"
 
-#: robots/sphere/sphere_crew.gd:2414
+#: robots/sphere/sphere_crew.gd:2440
 msgid "%s is free! Back to work."
 msgstr "%s脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2436
+#: robots/sphere/sphere_crew.gd:2462
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2436
+#: robots/sphere/sphere_crew.gd:2462
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开 Juno 的地图，走到“救援”标记处。"
 
@@ -2250,7 +2250,7 @@ msgid "Bales made"
 msgstr "已制作捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:491 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:493 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
 msgid "Robots built"
 msgstr "已建造机器人"
 
@@ -2749,7 +2749,7 @@ msgstr "在工作台研究%s，为自动捆包做准备。"
 msgid "Research Bigger Chest for fewer presses."
 msgstr "研究更大的胸舱，减少压捆次数。"
 
-#: story/launch_jobs.gd:139 ui/bench_bots.gd:446 data/robots.json:types[seedling].upgrades[1].name
+#: story/launch_jobs.gd:139 ui/bench_bots.gd:448 data/robots.json:types[seedling].upgrades[1].name
 #: data/robots.json:types[drip].upgrades[1].name
 msgid "Work speed"
 msgstr "工作速度"
@@ -2784,7 +2784,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有 Scoopie 都会提速。"
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:351
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:707
+#: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:709
 #: ui/bench_lists.gd:360 ui/codex_screen.gd:1172
 msgid "%ds"
 msgstr "%d秒"
@@ -5082,7 +5082,7 @@ msgstr "该唤醒%s了。走这边！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "给 Juno 找到了“%s”。去储物柜试戴吧。"
 
-#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:603
+#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:605
 msgid "Recent deliveries"
 msgstr "最近交付"
 
@@ -5107,7 +5107,7 @@ msgstr "取消"
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "尚未付款。组装开始前可取消。"
 
-#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:662
+#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:664
 msgid "Use shuttle"
 msgstr "启用班车"
 
@@ -5133,24 +5133,24 @@ msgid "Crew shuttle moves spare robots for free."
 msgstr "班车可免费调动空闲的机器人。"
 
 #: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:782
-#: ui/bench_bots.gd:669 ui/bench_bots.gd:687
+#: ui/bench_bots.gd:671 ui/bench_bots.gd:689
 msgid "Stop shuttle"
 msgstr "停用班车"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:683 ui/bench_lists.gd:374
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:685 ui/bench_lists.gd:374
 #: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "预留资源"
 
-#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:665
+#: tools/audit_fabricator.gd:532 ui/bench_bots.gd:667
 msgid "Resume hiring"
 msgstr "恢复雇用"
 
-#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:666
+#: tools/audit_fabricator.gd:533 ui/bench_bots.gd:668
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "制造机在开始组装每个新机器人时扣款。"
 
-#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:526 ui/bench_lists.gd:15
+#: tools/audit_fabricator.gd:579 ui/bench_bots.gd:528 ui/bench_lists.gd:15
 #: ui/upgrades_panel.gd:39
 msgid "Base"
 msgstr "基础"
@@ -5420,7 +5420,7 @@ msgstr "取消固定"
 msgid "pin"
 msgstr "固定"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:524 ui/bench_lists.gd:392
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:526 ui/bench_lists.gd:392
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "建造"
@@ -5429,7 +5429,7 @@ msgstr "建造"
 msgid "Models"
 msgstr "型号"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:448 ui/bench_bots.gd:722
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:450 ui/bench_bots.gd:724
 #: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
@@ -5487,11 +5487,11 @@ msgstr "在此工作"
 msgid "You have"
 msgstr "已有"
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:440 ui/robot_card.gd:92
+#: ui/bench_bots.gd:406 ui/bench_bots.gd:442 ui/robot_card.gd:92
 msgid "Model"
 msgstr "型号"
 
-#: ui/bench_bots.gd:406 ui/bench_bots.gd:449 ui/bench_lists.gd:74
+#: ui/bench_bots.gd:406 ui/bench_bots.gd:451 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:273 ui/bench_lists.gd:294
 #: ui/bench_lists.gd:312 ui/bench_lists.gd:386 ui/bench_lists.gd:454
 #: ui/list_detail.gd:992 ui/objective_card.gd:539 ui/objective_card.gd:569
@@ -5507,100 +5507,104 @@ msgstr "水箱"
 msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
 msgstr "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
 
-#: ui/bench_bots.gd:425
+#: ui/bench_bots.gd:416
+msgid "The trash that is left lies deeper. Every robot here needs longer for it now."
+msgstr "剩下的垃圾埋得更深。这里的每台机器人现在都要花更长时间。"
+
+#: ui/bench_bots.gd:427
 msgid "Build a %s"
 msgstr "建造%s"
 
-#: ui/bench_bots.gd:425
+#: ui/bench_bots.gd:427
 msgid "Build your first %s"
 msgstr "建造第一台%s"
 
-#: ui/bench_bots.gd:439
+#: ui/bench_bots.gd:441
 msgid "Every %s gets the new look and works faster."
 msgstr "每台%s都会换上新外观，干活更快。"
 
-#: ui/bench_bots.gd:443 ui/bench_bots.gd:473
+#: ui/bench_bots.gd:445 ui/bench_bots.gd:475
 msgid "Upgrades %d robot on this planet"
 msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "升级本星球上的 %d 台机器人"
 
-#: ui/bench_bots.gd:453 ui/bench_bots.gd:749 ui/robot_card.gd:267
+#: ui/bench_bots.gd:455 ui/bench_bots.gd:751 ui/robot_card.gd:267
 #: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
 
-#: ui/bench_bots.gd:457
+#: ui/bench_bots.gd:459
 msgid "Multibot jobs"
 msgstr "Multibot 任务"
 
-#: ui/bench_bots.gd:480 ui/world_banner.gd:102
+#: ui/bench_bots.gd:482 ui/world_banner.gd:102
 msgid "Levels from earlier crews"
 msgstr "继承等级"
 
-#: ui/bench_bots.gd:499 ui/bench_lists.gd:73 ui/bench_lists.gd:234
+#: ui/bench_bots.gd:501 ui/bench_lists.gd:73 ui/bench_lists.gd:234
 #: ui/bench_lists.gd:273 ui/bench_lists.gd:294 ui/bench_lists.gd:312
 #: ui/bench_lists.gd:388 ui/hotbar.gd:379 ui/list_detail.gd:989
 msgid "Level"
 msgstr "等级"
 
-#: ui/bench_bots.gd:513
+#: ui/bench_bots.gd:515
 msgid "Build next"
 msgstr "优先制造"
 
-#: ui/bench_bots.gd:526 ui/juno_hub.gd:17 ui/objective_card.gd:523
+#: ui/bench_bots.gd:528 ui/juno_hub.gd:17 ui/objective_card.gd:523
 #: ui/objective_card.gd:538 ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "升级"
 
-#: ui/bench_bots.gd:527 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:529 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
 
-#: ui/bench_bots.gd:529
+#: ui/bench_bots.gd:531
 msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "在 Verdance 的任意机器人舱启动自动生产。"
 
-#: ui/bench_bots.gd:663
+#: ui/bench_bots.gd:665
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
 
-#: ui/bench_bots.gd:700 ui/bench_lists.gd:90 ui/bench_lists.gd:91
+#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:872
 msgid "On"
 msgstr "开"
 
-#: ui/bench_bots.gd:700 ui/bench_lists.gd:90 ui/bench_lists.gd:102
+#: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
 #: ui/photo_panel.gd:283 ui/settings_panel.gd:872
 msgid "Off"
 msgstr "关"
 
-#: ui/bench_bots.gd:714 ui/bench_lists.gd:73 ui/bench_lists.gd:235
+#: ui/bench_bots.gd:716 ui/bench_lists.gd:73 ui/bench_lists.gd:235
 #: ui/crew_board.gd:63 ui/list_detail.gd:990
 msgid "Now"
 msgstr "当前"
 
-#: ui/bench_bots.gd:716
+#: ui/bench_bots.gd:718
 msgid "Build speed"
 msgstr "组装速度"
 
-#: ui/bench_bots.gd:726
+#: ui/bench_bots.gd:728
 msgid "An extra arm shortens the time to build each robot."
 msgstr "增加一条机械臂，缩短每台机器人的组装时间。"
 
-#: ui/bench_bots.gd:735
+#: ui/bench_bots.gd:737
 msgid "Time left on %s"
 msgstr "%s 剩余时间"
 
-#: ui/bench_bots.gd:746
+#: ui/bench_bots.gd:748
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:768 ui/globe_view.gd:817
+#: ui/bench_bots.gd:770 ui/globe_view.gd:817
 msgid "This base"
 msgstr "这个基地"
 
@@ -22549,6 +22553,10 @@ msgstr "把 Ochre 清理到 20%"
 msgid "Ochre to 20%"
 msgstr "Ochre 到 20%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_20].why
+msgid "One fifth of the pit. The crews keep cleaning while you are away."
+msgstr "矿坑的五分之一。你不在的时候，队伍也会继续清理。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr "把 Ochre 清理到 25%"
@@ -22556,6 +22564,10 @@ msgstr "把 Ochre 清理到 25%"
 #: data/planets/ochre/route.json:goals[ochre_pct_25].short
 msgid "Ochre to 25%"
 msgstr "Ochre 到 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].why
+msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
+msgstr "达到 25% 时，矿工们的深层钻机就归我们了。Verdance 需要它。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -22565,6 +22577,10 @@ msgstr "把 Ochre 清理到 30%"
 msgid "Ochre to 30%"
 msgstr "Ochre 到 30%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_30].why
+msgid "The dust is thinner now. You can see the far rim of the pit."
+msgstr "尘土变薄了。能看见矿坑对面的边缘了。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "把 Ochre 清理到 35%"
@@ -22572,6 +22588,10 @@ msgstr "把 Ochre 清理到 35%"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].short
 msgid "Ochre to 35%"
 msgstr "Ochre 到 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].why
+msgid "Grass is holding on the pit's first step. It is the hardest one."
+msgstr "矿坑的第一级台阶上，青草站稳了。这一级最难。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -22581,6 +22601,10 @@ msgstr "把 Ochre 清理到 40%"
 msgid "Ochre to 40%"
 msgstr "Ochre 到 40%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_40].why
+msgid "Eight crews at work. Ochre has not been this busy since the mine."
+msgstr "八支队伍在工作。自从矿场关闭后，Ochre 还没这么热闹过。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "把 Ochre 清理到 45%"
@@ -22589,9 +22613,17 @@ msgstr "把 Ochre 清理到 45%"
 msgid "Ochre to 45%"
 msgstr "Ochre 到 45%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_45].why
+msgid "The spring has reached the second terrace. Keep the hexes round it clean."
+msgstr "泉水已经流到第二级梯田。保持周围的六角格干净吧。"
+
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
 msgstr "在 Ochre 上找到一张 CD"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].why
+msgid "The miners left their music too. CDs hide under trash near the bases."
+msgstr "矿工们也留下了他们的音乐。基地附近的垃圾下面藏着 CD。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].text
 msgid "Clean 50% of Ochre"
@@ -22601,6 +22633,10 @@ msgstr "把 Ochre 清理到 50%"
 msgid "Ochre to 50%"
 msgstr "Ochre 到 50%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_50].why
+msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
+msgstr "矿坑的一半。WREN 留着一本卡车日志，要在半程时读给你听。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"
 msgstr "把 Ochre 清理到 55%"
@@ -22608,6 +22644,10 @@ msgstr "把 Ochre 清理到 55%"
 #: data/planets/ochre/route.json:goals[ochre_pct_55].short
 msgid "Ochre to 55%"
 msgstr "Ochre 到 55%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_55].why
+msgid "More green than dust now. The lizards are out on the warm stones."
+msgstr "现在绿色比尘土还多。蜥蜴们都趴到温热的石头上了。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
@@ -22617,6 +22657,10 @@ msgstr "把 Ochre 清理到 60%"
 msgid "Ochre to 60%"
 msgstr "Ochre 到 60%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_60].why
+msgid "The mirrors run clean all day. The rocket's cells are nearly full."
+msgstr "镜子整天都干干净净地运转。火箭的电池快充满了。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
 msgstr "把 Ochre 清理到 65%"
@@ -22624,6 +22668,10 @@ msgstr "把 Ochre 清理到 65%"
 #: data/planets/ochre/route.json:goals[ochre_pct_65].short
 msgid "Ochre to 65%"
 msgstr "Ochre 到 65%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_65].why
+msgid "The ramps are clear, top to bottom. You can walk the whole pit."
+msgstr "坡道从上到下都清干净了。你可以走遍整个矿坑。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
@@ -22633,6 +22681,10 @@ msgstr "把 Ochre 清理到 70%"
 msgid "Ochre to 70%"
 msgstr "Ochre 到 70%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_70].why
+msgid "The wind carries seed now, not dust. Follow the marker."
+msgstr "风里带的不再是尘土，而是种子。跟着标记走。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
 msgstr "把 Ochre 清理到 75%"
@@ -22640,6 +22692,10 @@ msgstr "把 Ochre 清理到 75%"
 #: data/planets/ochre/route.json:goals[ochre_pct_75].short
 msgid "Ochre to 75%"
 msgstr "Ochre 到 75%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_75].why
+msgid "Three quarters. The last of it lies deeper than these tools reach."
+msgstr "四分之三了。剩下的埋得太深，现在的工具够不着。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_80].text
 msgid "Clean 80% of Ochre"
@@ -22649,6 +22705,10 @@ msgstr "把 Ochre 清理到 80%"
 msgid "Ochre to 80%"
 msgstr "Ochre 到 80%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_80].why
+msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
+msgstr "超过 75% 之后，Ochre 需要潮汐泵。它在 Tidewell 上。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
 msgstr "把 Ochre 清理到 85%"
@@ -22656,6 +22716,10 @@ msgstr "把 Ochre 清理到 85%"
 #: data/planets/ochre/route.json:goals[ochre_pct_85].short
 msgid "Ochre to 85%"
 msgstr "Ochre 到 85%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_85].why
+msgid "The pump lifts the spring to the dry benches. Clean where it runs."
+msgstr "水泵把泉水送上干涸的台阶。清理水流经过的地方。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_90].text
 msgid "Clean 90% of Ochre"
@@ -22665,6 +22729,10 @@ msgstr "把 Ochre 清理到 90%"
 msgid "Ochre to 90%"
 msgstr "Ochre 到 90%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_90].why
+msgid "Nine tenths. Only the baked ground round the smelter is left."
+msgstr "十分之九了。只剩冶炼厂周围那片烤硬的地面。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "把 Ochre 清理到 95%"
@@ -22673,6 +22741,10 @@ msgstr "把 Ochre 清理到 95%"
 msgid "Ochre to 95%"
 msgstr "Ochre 到 95%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_95].why
+msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
+msgstr "超过 90% 之后，Ochre 需要热能核心。它在 Anvil 上。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
 msgstr "把 Ochre 全部清理干净"
@@ -22680,6 +22752,10 @@ msgstr "把 Ochre 全部清理干净"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].short
 msgid "Ochre to 100%"
 msgstr "Ochre 到 100%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].why
+msgid "The last ground. Then the spring breaks through and runs across the pit."
+msgstr "最后一片地面了。清完之后，泉水会冲出来，流过整个矿坑。"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
@@ -23076,6 +23152,9 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
+#~ msgstr "工作台，“升级”页签。在这片寸草不生的地方，建起一座花园院子。"
 
 #~ msgid "Verdance needs this beacon from Rime for its final 3%."
 #~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
