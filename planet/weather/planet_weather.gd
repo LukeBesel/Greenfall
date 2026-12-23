@@ -101,6 +101,7 @@ func setup(c: Dictionary) -> void:
 		spell = str(saved["spell"])
 		left = maxf(20.0, float(saved.get("left", 60.0)))
 		strength = 1.0
+		_said.call_deferred("goes on")
 	else:
 		left = float(saved.get("left", cfg.get("first_rest", 90.0)))
 	if cfg.has("extra"):  # a planet's own moment, with its own rules (a node script with `weather`)
