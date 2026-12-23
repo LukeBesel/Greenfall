@@ -195,3 +195,23 @@ func test_an_ending_cut_short_by_leaving_does_not_take_the_pointer() -> void:
 	assert_eq(_so().crews.view_syncs, before, "leaving: the pointer stays as it is")
 	assert_false(get_tree().paused, "but the game is not left paused")
 	e.free()
+
+
+## The same slip beside the ending: the Locker (ui/locker_panel.gd open_overlay) shows the pointer
+## and pauses the game, and closing it (Esc / B or Close) only unpaused it.
+func test_closing_the_locker_gives_the_pointer_back() -> void:
+	var before: int = _so().crews.view_syncs
+	var cl: CanvasLayer = LockerPanel.open_overlay(_world)
+	for k: int in 3:
+		await get_tree().process_frame
+	assert_true(get_tree().paused, "the Locker stops the game")
+	if _real():
+		assert_eq(Input.mouse_mode, Input.MOUSE_MODE_VISIBLE, "the pointer is free over the Locker")
+	assert_eq(_so().crews.view_syncs, before, "nothing takes the pointer while it is open")
+	(cl.get_meta("shut") as Callable).call()  # what Close and Esc / B call
+	assert_false(get_tree().paused, "the game runs again")
+	assert_gt(_so().crews.view_syncs, before, "the pointer was given back to the camera (OrbitCrews.on_view ran)")
+	if _real():
+		assert_eq(Input.mouse_mode, Input.MOUSE_MODE_CAPTURED, "the mouse is the camera's again")
+	var id: int = cl.get_instance_id()  # (a lambda must not hold the layer: it is freed under it)
+	await _wait(func() -> bool: return not is_instance_id_valid(id), 5.0)
