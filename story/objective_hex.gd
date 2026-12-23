@@ -148,6 +148,7 @@ func _process(delta: float) -> void:
 	else:
 		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 if Settings.reduced_motion else 0.6 + 0.4 * beat))
 		_mat.set_shader_parameter("tint", FxPalette.PAY)
+	_label.pixel_size = 0.0008 * Settings.text_factor()
 	_label.text = "%d%%" % int(floor(frac * 100.0))
 	_label.visible = show_label
 	_label.modulate.a = _alpha
