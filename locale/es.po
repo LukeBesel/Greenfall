@@ -17552,11 +17552,11 @@ msgstr "Recodo del Cangilón"
 
 #: data/planets.json:anvil.hubs[bucket_bend].desc
 msgid "The canal bends round the yard, under the bucket wheel's long arm."
-msgstr ""
+msgstr "El canal rodea el patio bajo el largo brazo de la rueda de cangilones."
 
 #: data/planets.json:anvil.hubs[bucket_bend].hint
 msgid "Start where the Bucket Wheel reaches over the water."
-msgstr ""
+msgstr "Empieza donde la Rueda de cangilones se asoma sobre el agua."
 
 #: data/planets.json:anvil.hubs[bucket_bend].reason
 msgid "The barges are stuck nose to tail in the bend. Clear the canal for them."
@@ -17572,15 +17572,15 @@ msgstr "Gran Embudo"
 
 #: data/planets.json:anvil.hubs[raincatch].desc
 msgid "Tall rain funnels on single stems, over a bank of basins."
-msgstr ""
+msgstr "Altos embudos de lluvia sobre un solo pie, encima de una hilera de estanques."
 
 #: data/planets.json:anvil.hubs[raincatch].hint
 msgid "Follow the pipes from the basins, then wake the Great Funnel."
-msgstr ""
+msgstr "Sigue las tuberías desde los estanques y activa el Gran Embudo."
 
 #: data/planets.json:anvil.hubs[raincatch].reason
 msgid "These funnels caught rain for the whole works. The canal needs that water."
-msgstr ""
+msgstr "Estos embudos recogían lluvia para toda la fábrica. El canal necesita esa agua."
 
 #: data/planets.json:anvil.hubs[kiln_street].name
 msgid "Kiln Street"
@@ -17596,23 +17596,23 @@ msgstr "Tres hornos de ladrillo en una calle empedrada."
 
 #: data/planets.json:anvil.hubs[kiln_street].hint
 msgid "Clear the street, then warm the Bottle Kilns."
-msgstr ""
+msgstr "Despeja la calle y calienta los Hornos de botella."
 
 #: data/planets.json:anvil.hubs[kiln_street].reason
 msgid "The potters fired Anvil's bricks here. Those numbered flower pots are theirs too."
-msgstr ""
+msgstr "Aquí los alfareros cocían los ladrillos de Anvil. Las macetas numeradas también son suyas."
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].text
 msgid "Set the points down the bank: %d / %d"
-msgstr ""
+msgstr "Coloca las agujas de la ladera: %d / %d"
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].prompt
 msgid "throw the lever"
-msgstr ""
+msgstr "accionar la palanca"
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].done
 msgid "The points are set. The wagons can roll down now."
-msgstr ""
+msgstr "Las agujas están listas. Ahora los vagones pueden bajar."
 
 #: data/planets.json:anvil.hubs[switchback_yard].name
 msgid "Switchback Yard"
@@ -17628,11 +17628,11 @@ msgstr "Una vía en zigzag sube por el talud de ladrillo, aún con vagones encim
 
 #: data/planets.json:anvil.hubs[switchback_yard].hint
 msgid "Clear the foot of the bank, then wake the Signal Box."
-msgstr ""
+msgstr "Despeja el pie de la ladera y activa la Caseta de señales."
 
 #: data/planets.json:anvil.hubs[switchback_yard].reason
 msgid "Loaded wagons still sit on the climb. Clear the bank and they can roll down."
-msgstr ""
+msgstr "Aún hay vagones cargados en la subida. Despeja la ladera y podrán bajar."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -17644,31 +17644,31 @@ msgstr "Depósito circular"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].desc
 msgid "Eight engine stalls round one turntable, where the ore line ends."
-msgstr ""
+msgstr "Ocho plazas de locomotora alrededor de una plataforma giratoria, donde acaba la línea minera."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].hint
 msgid "Clear a path to the turntable, then wake the Roundhouse."
-msgstr ""
+msgstr "Abre paso hasta la plataforma giratoria y activa el Depósito circular."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].reason
 msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
-msgstr ""
+msgstr "La última parada de la línea minera. Hay huellas de ruedas recientes hasta la misma puerta."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
 msgid "Water the numbered pots: %d / %d"
-msgstr ""
+msgstr "Riega las macetas numeradas: %d / %d"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].clear_text
 msgid "Clear the marked hex. There's a flower pot under it."
-msgstr ""
+msgstr "Limpia el hexágono marcado. Debajo hay una maceta."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].prompt
 msgid "water the pot"
-msgstr ""
+msgstr "regar la maceta"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].done
 msgid "Eight pots, all growing. Someone up there has written that down."
-msgstr ""
+msgstr "Ocho macetas, y todas crecen. Alguien ahí arriba lo ha anotado."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].name
 msgid "Blackglass Cut"
@@ -17684,31 +17684,31 @@ msgstr "Escoria enfriada en vidrio negro a lo largo de la pared del corte."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].hint
 msgid "Walk in between the banks to the Glass Face."
-msgstr ""
+msgstr "Pasa entre los taludes hasta la Pared de vidrio."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].reason
 msgid "The slag here cooled into black glass. There are pots on this bank as well."
-msgstr ""
+msgstr "Aquí la escoria se enfrió hasta volverse vidrio negro. En este talud también hay macetas."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
 msgid "Plant the fruit trees: %d / %d"
-msgstr ""
+msgstr "Planta los frutales: %d / %d"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].fetch_text
 msgid "Fetch young trees by the Manifold Tree: %d / %d"
-msgstr ""
+msgstr "Recoge árboles jóvenes junto al Árbol de tuberías: %d / %d"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].prompt
 msgid "plant the tree"
-msgstr ""
+msgstr "plantar el árbol"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].take_prompt
 msgid "take three young trees"
-msgstr ""
+msgstr "coger tres árboles jóvenes"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].done
 msgid "Nine fruit trees in a row. It's a real orchard now."
-msgstr ""
+msgstr "Nueve frutales en fila. Ahora sí es un huerto de verdad."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].name
 msgid "Pipe Orchard"
@@ -17724,7 +17724,7 @@ msgstr "Filas de viejas tomas de agua que se ramifican como árboles."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].hint
 msgid "Start at the Manifold Tree and work out along the rows."
-msgstr ""
+msgstr "Empieza en el Árbol de tuberías y avanza por las hileras."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].reason
 msgid "Someone has planted a fruit tree between the pipes. Give it clean water."
@@ -17744,23 +17744,23 @@ msgstr "Dos chimeneas iguales, unidas por un puente en lo alto."
 
 #: data/planets.json:anvil.hubs[twin_flues].hint
 msgid "Clear the yard by the boiler house, then wake the Flue Bridge."
-msgstr ""
+msgstr "Despeja el patio junto a la sala de calderas y activa el Puente de las chimeneas."
 
 #: data/planets.json:anvil.hubs[twin_flues].reason
 msgid "The bridge between the stacks has come apart. Mend it and they stand together."
-msgstr ""
+msgstr "El puente entre las chimeneas se ha partido. Repáralo y volverán a sostenerse juntas."
 
 #: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].text
 msgid "Stop the rolling stands: %d / %d"
-msgstr ""
+msgstr "Detén los trenes de laminación: %d / %d"
 
 #: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].prompt
 msgid "stop the rolling stand"
-msgstr ""
+msgstr "detener el tren de laminación"
 
 #: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].done
 msgid "Every stand has stopped. Listen to how quiet it is."
-msgstr ""
+msgstr "Todos se han detenido. Escucha qué silencio."
 
 #: data/planets.json:anvil.hubs[ribbon_mill].name
 msgid "Ribbon Mill"
@@ -17776,7 +17776,7 @@ msgstr "Aún cuelga fleje de acero fino de la torre de bucles."
 
 #: data/planets.json:anvil.hubs[ribbon_mill].hint
 msgid "Clear the coil racks, then wake the Looping Tower."
-msgstr ""
+msgstr "Despeja los soportes de bobinas y activa la Torre de bucles."
 
 #: data/planets.json:anvil.hubs[ribbon_mill].reason
 msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
@@ -17784,27 +17784,27 @@ msgstr "Este laminador hacía acero fino como una cinta. Con sus bobinas salen b
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
 msgid "Find Edwin's logbooks: %d / %d"
-msgstr ""
+msgstr "Encuentra los libros de registro de Edwin: %d / %d"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
 msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-msgstr ""
+msgstr "Limpia el hexágono marcado. Debajo hay uno de los libros de Edwin."
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
 msgid "Take the logbook to the office hoist: %d / %d"
-msgstr ""
+msgstr "Lleva el libro al montacargas de la oficina: %d / %d"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].prompt
 msgid "pick up the logbook"
-msgstr ""
+msgstr "recoger el libro"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].take_prompt
 msgid "put the logbook in the hoist"
-msgstr ""
+msgstr "poner el libro en el montacargas"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
 msgid "All six logbooks have gone up. He can stop counting from memory."
-msgstr ""
+msgstr "Los seis libros ya están arriba. Ya no tiene que contar de memoria."
 
 #: data/planets.json:anvil.hubs[tallstack].name
 msgid "Tallstack"
@@ -17828,15 +17828,15 @@ msgstr "Esta chimenea se ve desde todas las bases. Vamos a ver Anvil desde arrib
 
 #: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].text
 msgid "Light the lanterns round the court: %d / %d"
-msgstr ""
+msgstr "Enciende los faroles de la plaza: %d / %d"
 
 #: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].prompt
 msgid "light the lantern"
-msgstr ""
+msgstr "encender el farol"
 
 #: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].done
 msgid "The whole court is lit. Now for the big one."
-msgstr ""
+msgstr "Toda la plaza está iluminada. Ahora, el grande."
 
 #: data/planets.json:anvil.hubs[lantern_court].name
 msgid "Lantern Court"
@@ -17852,27 +17852,27 @@ msgstr "Casas de ladrillo alrededor de un patio tranquilo, adornado con faroles.
 
 #: data/planets.json:anvil.hubs[lantern_court].hint
 msgid "Clear the court, then light the Great Lantern."
-msgstr ""
+msgstr "Despeja la plaza y enciende el Gran Farol."
 
 #: data/planets.json:anvil.hubs[lantern_court].reason
 msgid "Someone strung lanterns round this court and never lit them. Let's light them."
-msgstr ""
+msgstr "Alguien colgó faroles alrededor de esta plaza y nunca los encendió. Encendámoslos."
 
 #: data/planets.json:anvil.hubs[the_pour].chain[gates].text
 msgid "Shut the slag gates: %d / %d"
-msgstr ""
+msgstr "Cierra las compuertas de escoria: %d / %d"
 
 #: data/planets.json:anvil.hubs[the_pour].chain[gates].clear_text
 msgid "Clear the marked hex to reach the next slag gate."
-msgstr ""
+msgstr "Limpia el hexágono marcado para llegar a la siguiente compuerta."
 
 #: data/planets.json:anvil.hubs[the_pour].chain[gates].prompt
 msgid "shut the slag gate"
-msgstr ""
+msgstr "cerrar la compuerta de escoria"
 
 #: data/planets.json:anvil.hubs[the_pour].chain[gates].done
 msgid "The slag has stopped. Only the furnace itself is left."
-msgstr ""
+msgstr "La escoria se ha detenido. Solo queda el horno."
 
 #: data/planets.json:anvil.hubs[the_pour].name
 msgid "The Pour"
@@ -20044,51 +20044,51 @@ msgstr "Despierta el Cargador de barcos para que el canal lleve chatarra a las f
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_8.why
 msgid "Wake the Bucket Wheel to clear the mud out of the canal."
-msgstr ""
+msgstr "Activa la Rueda de cangilones para sacar el barro del canal."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_9.why
 msgid "Wake the Great Funnel and let it catch the next rain."
-msgstr ""
+msgstr "Activa el Gran Embudo para que recoja la próxima lluvia."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_10.why
 msgid "Wake the Bottle Kilns. Anvil will need new bricks."
-msgstr ""
+msgstr "Activa los Hornos de botella. Anvil necesitará ladrillos nuevos."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_11.why
 msgid "Wake the Signal Box so the wagons can come down safely."
-msgstr ""
+msgstr "Activa la Caseta de señales para que los vagones bajen sin peligro."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_12.why
 msgid "Wake the Roundhouse to give the engines a home again."
-msgstr ""
+msgstr "Activa el Depósito circular para que las locomotoras vuelvan a tener un hogar."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_13.why
 msgid "Wake the Glass Face and let the light through."
-msgstr ""
+msgstr "Activa la Pared de vidrio y deja pasar la luz."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_14.why
 msgid "Wake the Manifold Tree to water every garden on the pipes."
-msgstr ""
+msgstr "Activa el Árbol de tuberías para regar todos los jardines de la red."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_15.why
 msgid "Wake the Flue Bridge so the two stacks stand together again."
-msgstr ""
+msgstr "Activa el Puente de las chimeneas para que las dos vuelvan a sostenerse juntas."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
 msgid "Wake the Looping Tower and roll one last clean strip of steel."
-msgstr ""
+msgstr "Activa la Torre de bucles y lamina una última tira de acero limpio."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
 msgid "Wake the Foundry Tower. From its top you can see the head office."
-msgstr ""
+msgstr "Activa la Torre de la fundición. Desde arriba se ve la oficina central."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_18.why
 msgid "Wake the Great Lantern so he can see it from the office."
-msgstr ""
+msgstr "Enciende el Gran Farol para que él lo vea desde la oficina."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_19.why
 msgid "Wake the Lava Forge to turn the last furnace down and store its power."
-msgstr ""
+msgstr "Activa la Forja de lava para bajar el último horno y guardar su energía."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Three hexes, Lumi. Follow my light."
@@ -20100,11 +20100,11 @@ msgstr "Prensa en pacas lo que llevas. Aquí la báscula paga en Lingotes."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
-msgstr ""
+msgstr "WREN aún no nos oye. La torre está en el banco de trabajo, en Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A Bot Bay next. Workbench, under Base."
-msgstr ""
+msgstr "Ahora, una Bahía de robots. Banco de trabajo, en Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Ten hexes. The crew's hexes count too."
@@ -20156,99 +20156,99 @@ msgstr "Catorce robots. Construye algunos en cada Bahía de robots."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Something small is under the trash here. Clean the marked hexes."
-msgstr ""
+msgstr "Hay algo pequeño bajo la basura. Limpia los hexágonos marcados."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Another of Edwin's things is under the trash at Coilworks."
-msgstr ""
+msgstr "Otra de las cosas de Edwin está bajo la basura del Laminador."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The last of Edwin's things is at Furnace Row."
-msgstr ""
+msgstr "La última de las cosas de Edwin está en la Calle de los Hornos."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Thirty hexes. The rails are a good place to start."
-msgstr ""
+msgstr "Treinta hexágonos. Las vías son un buen sitio para empezar."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The signal tower has another level. Workbench, under Base."
-msgstr ""
+msgstr "La torre de señal tiene otro nivel. Banco de trabajo, en Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Barge Cut is next. The canal starts there."
-msgstr ""
+msgstr "Ahora toca el Canal de las Barcazas. El canal empieza allí."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."
-msgstr ""
+msgstr "El Recodo del Cangilón está canal abajo."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Raincatch next. Look for the tall funnels."
-msgstr ""
+msgstr "Ahora, Recogelluvias. Busca los embudos altos."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Clear the marked hexes, or fly on. Both help."
-msgstr ""
+msgstr "Limpia los hexágonos marcados o sigue volando. Las dos cosas ayudan."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Level 4 for Cinder Gate. Upgrades tab."
-msgstr ""
+msgstr "Nivel 4 para la Puerta de Ceniza. Pestaña Mejoras."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Kiln Street. Look for three round kilns."
-msgstr ""
+msgstr "La Calle del Tejar. Busca tres hornos redondos."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A music disc is under the trash at Tipple Junction."
-msgstr ""
+msgstr "Hay un disco de música bajo la basura del Cruce de Descarga."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Switchback Yard. The track zigzags up the bank."
-msgstr ""
+msgstr "El Patio de Maniobras. La vía sube la ladera en zigzag."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Roundhouse End is the end of the line."
-msgstr ""
+msgstr "En Fin de Vía termina la línea."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Six Scrap Cutters. Any Bot Bay can build them."
-msgstr ""
+msgstr "Seis Scrap Cutter. Cualquier Bahía de robots puede construirlos."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Blackglass Cut. It shines from a long way off."
-msgstr ""
+msgstr "El Tajo de Vidrio Negro. Brilla desde muy lejos."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Pipe Orchard. I want to see that fruit tree."
-msgstr ""
+msgstr "El Huerto de Tuberías. Quiero ver ese frutal."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A hundred and fifty hexes. The crews are well on their way."
-msgstr ""
+msgstr "Ciento cincuenta hexágonos. Los equipos van por buen camino."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Twin Flues. Two chimneys and one broken bridge."
-msgstr ""
+msgstr "Chimeneas Gemelas. Dos chimeneas y un puente roto."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Ribbon Mill. The steel there is as thin as paper."
-msgstr ""
+msgstr "El Laminador de Flejes. Allí el acero es fino como el papel."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Tallstack. I want to see how far up it goes."
-msgstr ""
+msgstr "La Gran Chimenea. Quiero ver hasta dónde llega."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "One more level for the signal tower. Workbench, under Base."
-msgstr ""
+msgstr "Un nivel más para la torre de señal. Banco de trabajo, en Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Lantern Court. Let's light it up."
-msgstr ""
+msgstr "La Plaza de los Faroles. Vamos a iluminarla."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Level 5. That's as big as Cinder Gate gets."
-msgstr ""
+msgstr "Nivel 5. La Puerta de Ceniza no puede crecer más."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The Pour. One furnace never went out."
@@ -20256,7 +20256,7 @@ msgstr "La Colada. Un horno nunca se apagó."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A little more green, Lumi. He's watching from the window."
-msgstr ""
+msgstr "Un poco más de verde, Lumi. Él mira desde la ventana."
 
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
@@ -20410,7 +20410,7 @@ msgstr "La basura grande guarda más cubos. Hacen falta brazos fuertes."
 msgid "Clean ground turns green by itself."
 msgstr "El suelo limpio reverdece solo."
 
-#: data/story_reasons.json:goal_reasons
+#: data/story_reasons.json:goal_reasons data/planets/anvil/route.json:goals[anvil_g_perfect].why
 msgid "A perfect bale has no gaps, so nothing is lost."
 msgstr "Una paca perfecta no tiene huecos, así que no se pierde nada."
 
@@ -22669,7 +22669,7 @@ msgstr "Sigue el cable, Lumi. Va de base en base."
 
 #: data/planets/anvil/chapters.json:chapters[live_wire].done
 msgid "Edwin's letter is read. Someone has to tell the counting robot."
-msgstr ""
+msgstr "La carta de Edwin está leída. Alguien tiene que decírselo al robot contador."
 
 #: data/planets/anvil/chapters.json:chapters[rails_meet].title
 msgid "Where the rails meet"
@@ -22681,7 +22681,7 @@ msgstr "Hay chatarra grande en las vías. Un Scrap Cutter puede despejarlas."
 
 #: data/planets/anvil/chapters.json:chapters[rails_meet].done
 msgid "Four bases are awake, and the rails are clear."
-msgstr ""
+msgstr "Cuatro bases están activas y las vías están despejadas."
 
 #: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
 msgid "Borrowed heat"
@@ -22697,27 +22697,27 @@ msgstr "Las torres de refrigeración vuelven a tener agua limpia."
 
 #: data/planets/anvil/chapters.json:chapters[canal].title
 msgid "Down the canal"
-msgstr ""
+msgstr "Canal abajo"
 
 #: data/planets/anvil/chapters.json:chapters[canal].line
 msgid "Water first, then barges. Follow the canal, Lumi."
-msgstr ""
+msgstr "Primero el agua, luego las barcazas. Sigue el canal, Lumi."
 
 #: data/planets/anvil/chapters.json:chapters[canal].done
 msgid "The canal is full, and the barges can move."
-msgstr ""
+msgstr "El canal está lleno y las barcazas pueden moverse."
 
 #: data/planets/anvil/chapters.json:chapters[brick_and_rail].title
 msgid "Brick and rail"
-msgstr ""
+msgstr "Ladrillo y vías"
 
 #: data/planets/anvil/chapters.json:chapters[brick_and_rail].line
 msgid "The people of Anvil lived along this line. Let's see their streets."
-msgstr ""
+msgstr "La gente de Anvil vivía a lo largo de esta línea. Veamos sus calles."
 
 #: data/planets/anvil/chapters.json:chapters[brick_and_rail].done
 msgid "The ore line is open from end to end."
-msgstr ""
+msgstr "La línea minera está abierta de punta a punta."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].title
 msgid "Unauthorised gardens"
@@ -22725,23 +22725,23 @@ msgstr "Jardines no autorizados"
 
 #: data/planets/anvil/chapters.json:chapters[gardens].line
 msgid "Every pot has a number. Let's find out where they lead."
-msgstr ""
+msgstr "Cada maceta tiene un número. Averigüemos adónde llevan."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].done
 msgid "Every garden on the list has been found."
-msgstr ""
+msgstr "Se han encontrado todos los jardines de la lista."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].title
 msgid "Above the smoke"
-msgstr ""
+msgstr "Por encima del humo"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].line
 msgid "Someone is still counting, Lumi. Let's get a view of that office."
-msgstr ""
+msgstr "Alguien sigue contando, Lumi. Busquemos un sitio desde donde ver esa oficina."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
 msgid "WREN can hear the head office."
-msgstr ""
+msgstr "WREN puede oír la oficina central."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
 msgid "The last furnace"
@@ -22749,11 +22749,11 @@ msgstr "El último horno"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
 msgid "One furnace is still burning. We're nearly there."
-msgstr ""
+msgstr "Aún arde un horno. Ya casi estamos."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
-msgstr ""
+msgstr "El último horno arde bajo. El robot contador puede descansar."
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -22765,7 +22765,7 @@ msgstr "Sigue el marcador. Retira toda la basura de cada hexágono."
 
 #: data/planets/anvil/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
-msgstr ""
+msgstr "Banco de trabajo, en Base. WREN no puede contactar con Anvil hasta que esté en pie."
 
 #: data/planets/anvil/route.json:objectives[anvil_ingots].text
 msgid "Sell 3 bales for Ingots"
@@ -22777,7 +22777,7 @@ msgstr "Prensa la basura en pacas. La báscula junto al contenedor paga en Lingo
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].desc
 msgid "Workbench, under Base. Cinder Gate needs a crew of its own."
-msgstr ""
+msgstr "Banco de trabajo, en Base. La Puerta de Ceniza necesita su propio equipo."
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].lines
 msgid "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work."
@@ -22801,27 +22801,27 @@ msgstr "Encuentra las cosas de Edwin"
 
 #: data/planets/anvil/route.json:objectives[anvil_stamp].desc
 msgid "It lies under the trash at Cinder Gate. Follow the marker."
-msgstr ""
+msgstr "Está bajo la basura de la Puerta de Ceniza. Sigue el marcador."
 
 #: data/planets/anvil/route.json:objectives[anvil_stamp].lines
 msgid "Edwin Marsh kept the books in the head office. He left some things behind."
-msgstr ""
+msgstr "Edwin Marsh llevaba las cuentas en la oficina central. Dejó algunas cosas aquí."
 
 #: data/planets/anvil/route.json:objectives[anvil_roll].text
 msgid "Find Edwin's second thing"
-msgstr ""
+msgstr "Encuentra la segunda cosa de Edwin"
 
 #: data/planets/anvil/route.json:objectives[anvil_roll].short
 msgid "Edwin's second thing"
-msgstr ""
+msgstr "La segunda cosa de Edwin"
 
 #: data/planets/anvil/route.json:objectives[anvil_roll].desc
 msgid "It lies under the trash at Coilworks. Follow the marker."
-msgstr ""
+msgstr "Está bajo la basura del Laminador. Sigue el marcador."
 
 #: data/planets/anvil/route.json:objectives[anvil_roll].lines
 msgid "There's more of Edwin's at Coilworks. He carried his work from base to base."
-msgstr ""
+msgstr "En el Laminador hay más cosas de Edwin. Se llevaba el trabajo de base en base."
 
 #: data/planets/anvil/route.json:objectives[anvil_base2].text
 msgid "Rebuild Cinder Gate to level 2"
@@ -22845,11 +22845,11 @@ msgstr "Todas las cosas de Edwin"
 
 #: data/planets/anvil/route.json:objectives[anvil_edwin].desc
 msgid "The last one lies under the trash at Furnace Row. Follow the marker."
-msgstr ""
+msgstr "La última está bajo la basura de la Calle de los Hornos. Sigue el marcador."
 
 #: data/planets/anvil/route.json:objectives[anvil_edwin].lines
 msgid "Edwin wrote a letter to whoever cleans up. Find the rest of his things and we can read it."
-msgstr ""
+msgstr "Edwin escribió una carta para quien limpiara esto. Encuentra el resto de sus cosas y podremos leerla."
 
 #: data/planets/anvil/route.json:objectives[anvil_base3].text
 msgid "Rebuild Cinder Gate to level 3"
@@ -22873,7 +22873,7 @@ msgstr "Bahía de robots. Corta la chatarra grande en trozos que caben en una pa
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].hint
 msgid "At the workbench, choose Bot Bay, under Base."
-msgstr ""
+msgstr "En el banco de trabajo, elige Bahía de robots, en Base."
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].lines
 msgid "The scrap here is as big as a house. A Scrap Cutter can cut it down for you."
@@ -22889,27 +22889,27 @@ msgstr "Encuentra un disco de música"
 
 #: data/planets/anvil/route.json:objectives[anvil_disc].desc
 msgid "One lies under the trash at Tipple Junction. Follow the marker."
-msgstr ""
+msgstr "Hay uno bajo la basura del Cruce de Descarga. Sigue el marcador."
 
 #: data/planets/anvil/route.json:objectives[anvil_disc].lines
 msgid "Kiln Street had a dance hall once. The rail crews carried its music up and down the line."
-msgstr ""
+msgstr "La Calle del Tejar tuvo una vez un salón de baile. Los ferroviarios llevaban su música por toda la línea."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].text
 msgid "Clean 30 hexes on Anvil"
-msgstr ""
+msgstr "Limpia 30 hexágonos en Anvil"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].short
 msgid "Clean 30 hexes"
-msgstr ""
+msgstr "Limpia 30 hexágonos"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].desc
 msgid "Clear the ground along the rails. Every crew's hexes count."
-msgstr ""
+msgstr "Despeja el terreno junto a las vías. Cuentan los hexágonos de todos los equipos."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].lines
 msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
-msgstr ""
+msgstr "Las señales están en verde, Lumi. Despejemos el terreno junto a las vías."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex60].text
 msgid "Clean 60 hexes on Anvil"
@@ -22945,15 +22945,15 @@ msgstr "Los estanques se están llenando. Dos Scrap Cutter más despejarían las
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].desc
 msgid "Workbench, under Base. WREN can hear further with a taller mast."
-msgstr ""
+msgstr "Banco de trabajo, en Base. Con un mástil más alto, WREN oye más lejos."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].lines
 msgid "There's a second signal down here, Lumi. Very faint. It sounds like counting."
-msgstr ""
+msgstr "Hay una segunda señal aquí abajo, Lumi. Muy débil. Suena como si alguien contara."
 
 #: data/planets/anvil/route.json:objectives[anvil_trail].text
 msgid "Clean 5% of Anvil"
-msgstr ""
+msgstr "Limpia el 5 % de Anvil"
 
 #: data/planets/anvil/route.json:objectives[anvil_trail].desc data/planets/rime/route.json:objectives[rime_pipes].desc
 msgid "Clean marked hexes near any base. Your robots help too."
@@ -22961,7 +22961,7 @@ msgstr "Limpia los hexágonos marcados cerca de cualquier base. Tus robots tambi
 
 #: data/planets/anvil/route.json:objectives[anvil_trail].lines
 msgid "Nine bases awake, Lumi. The red dust is starting to settle."
-msgstr ""
+msgstr "Nueve bases activas, Lumi. El polvo rojo empieza a posarse."
 
 #: data/planets/anvil/route.json:objectives[anvil_base4].text
 msgid "Rebuild Cinder Gate to level 4"
@@ -22969,11 +22969,11 @@ msgstr "Reconstruye la Puerta de Ceniza al nivel 4"
 
 #: data/planets/anvil/route.json:objectives[anvil_base4].desc
 msgid "Workbench, Upgrades tab. The canal can feed a bigger base now."
-msgstr ""
+msgstr "Banco de trabajo, pestaña Mejoras. Ahora el canal puede abastecer una base mayor."
 
 #: data/planets/anvil/route.json:objectives[anvil_base4].lines
 msgid "The water is running again. Cinder Gate can grow."
-msgstr ""
+msgstr "El agua vuelve a correr. La Puerta de Ceniza puede crecer."
 
 #: data/planets/anvil/route.json:objectives[anvil_crew14].text
 msgid "Grow the crew to 14 robots"
@@ -23001,39 +23001,39 @@ msgstr "6 Scrap Cutter"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].desc
 msgid "Build them at any Bot Bay. Slag glass takes a lot of sawing."
-msgstr ""
+msgstr "Constrúyelos en cualquier Bahía de robots. El vidrio de escoria da mucho que serrar."
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].lines
 msgid "The next bank is solid slag. Bring more Scrap Cutters, Lumi."
-msgstr ""
+msgstr "El siguiente talud es escoria maciza. Trae más Scrap Cutter, Lumi."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex150].text
 msgid "Clean 150 hexes on Anvil"
-msgstr ""
+msgstr "Limpia 150 hexágonos en Anvil"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex150].short
 msgid "Clean 150 hexes"
-msgstr ""
+msgstr "Limpia 150 hexágonos"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex150].desc
 msgid "Give the gardens room. Every crew's hexes count."
-msgstr ""
+msgstr "Dales espacio a los jardines. Cuentan los hexágonos de todos los equipos."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex150].lines
 msgid "The fruit tree has company, Lumi. There are gardens all along these pipes."
-msgstr ""
+msgstr "El frutal tiene compañía, Lumi. Hay jardines a lo largo de todas estas tuberías."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].text
 msgid "Boost the signal tower again"
-msgstr ""
+msgstr "Potencia otra vez la torre de señal"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].desc
 msgid "Workbench, under Base. With Tallstack awake, WREN can reach the head office."
-msgstr ""
+msgstr "Banco de trabajo, en Base. Con la Gran Chimenea activa, WREN puede llegar a la oficina central."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].lines
 msgid "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting."
-msgstr ""
+msgstr "Tu señal ya pasa por encima de todas las chimeneas de Anvil. Oigo la oficina, y a alguien contando."
 
 #: data/planets/anvil/route.json:objectives[anvil_base5].text
 msgid "Rebuild Cinder Gate to level 5"
@@ -23041,27 +23041,31 @@ msgstr "Reconstruye la Puerta de Ceniza al nivel 5"
 
 #: data/planets/anvil/route.json:objectives[anvil_base5].desc
 msgid "Workbench, Upgrades tab. The last furnace needs a strong base behind it."
-msgstr ""
+msgstr "Banco de trabajo, pestaña Mejoras. El último horno necesita una base fuerte detrás."
 
 #: data/planets/anvil/route.json:objectives[anvil_base5].lines
 msgid "He has seen the lanterns. The counting stopped for a whole minute."
-msgstr ""
+msgstr "Ha visto los faroles. Dejó de contar durante un minuto entero."
 
 #: data/planets/anvil/route.json:objectives[anvil_count].text
 msgid "Clean 20% of Anvil"
-msgstr ""
+msgstr "Limpia el 20 % de Anvil"
 
 #: data/planets/anvil/route.json:objectives[anvil_count].desc
 msgid "Clean marked hexes near any base. Then the counting robot can rest."
-msgstr ""
+msgstr "Limpia los hexágonos marcados cerca de cualquier base. Así el robot contador podrá descansar."
 
 #: data/planets/anvil/route.json:objectives[anvil_count].lines
 msgid "The furnace is turned down low, and its power is ours. Give him a little more green to look at."
-msgstr ""
+msgstr "El horno está al mínimo y su energía es nuestra. Dale un poco más de verde que mirar."
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].text
 msgid "Pick up 50 pieces of trash"
 msgstr "Recoge 50 trozos de basura"
+
+#: data/planets/anvil/route.json:goals[anvil_g_scoop].why
+msgid "Every piece you pick up is one less on Anvil."
+msgstr "Cada pieza que recoges es una menos en Anvil."
 
 #: data/planets/anvil/route.json:goals[anvil_g_bale1].text
 msgid "Press a bale on Anvil"
@@ -23071,17 +23075,33 @@ msgstr "Prensa una paca en Anvil"
 msgid "Press a bale"
 msgstr "Prensa una paca"
 
+#: data/planets/anvil/route.json:goals[anvil_g_bale1].why
+msgid "Pressed trash melts down into more Ingots than loose trash."
+msgstr "La basura prensada da más Lingotes que la suelta."
+
 #: data/planets/anvil/route.json:goals[anvil_g_perfect].text
 msgid "Press a perfect bale"
 msgstr "Prensa una paca perfecta"
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell10].why data/planets/anvil/route.json:goals[anvil_g_sell50].why data/planets/anvil/route.json:goals[anvil_g_sell200].why
+msgid "The scale weighs your bale and melts it into Ingots."
+msgstr "La báscula pesa tu paca y la funde en Lingotes."
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn10k].text
 msgid "Earn 10,000 Ingots"
 msgstr "Gana 10.000 Lingotes"
 
+#: data/planets/anvil/route.json:goals[anvil_g_earn10k].why data/planets/anvil/route.json:goals[anvil_g_earn50k].why
+msgid "Everything on Anvil is built from Ingots."
+msgstr "En Anvil todo se construye con Lingotes."
+
 #: data/planets/anvil/route.json:goals[anvil_g_cool].text
 msgid "Fit an Air Conditioner"
 msgstr "Instala un Aire acondicionado"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
+msgstr "El suelo de Anvil quema. Un aire acondicionado mantiene fresca tu carcasa."
 
 #: data/planets/anvil/route.json:goals[anvil_g_sell50].text
 msgid "Sell 50 bales"
@@ -23111,17 +23131,29 @@ msgstr "Mejora el Scrap Cutter a Mk II"
 msgid "Scrap Cutter to Mk II"
 msgstr "Scrap Cutter a Mk II"
 
+#: data/planets/anvil/route.json:goals[anvil_g_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Scrap Cutter."
+msgstr "Bahía de robots, Modelos. Una mejora ayuda a todos los Scrap Cutter."
+
 #: data/planets/anvil/route.json:goals[anvil_g_built6].text
 msgid "Build 6 robots on Anvil"
-msgstr ""
+msgstr "Construye 6 robots en Anvil"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built6].short
 msgid "Build 6 robots"
-msgstr ""
+msgstr "Construye 6 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built6].why
+msgid "Every base needs hands of its own."
+msgstr "Cada base necesita sus propias manos."
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn250k].text
 msgid "Earn 250,000 Ingots"
 msgstr "Gana 250.000 Lingotes"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn250k].why data/planets/anvil/route.json:goals[anvil_g_earn1m].why
+msgid "Big machines are built from a great many Ingots."
+msgstr "Las máquinas grandes se construyen con muchísimos Lingotes."
 
 #: data/planets/anvil/route.json:goals[anvil_g_upgrades15].text
 msgid "Buy 15 upgrades"
@@ -23151,6 +23183,10 @@ msgstr "Construye 10 robots"
 msgid "Clean Anvil to 25%"
 msgstr "Limpia Anvil hasta el 25%"
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct25].why
+msgid "At 25%, Anvil's forge heat can help Verdance grow again."
+msgstr "Al 25 %, el calor de la forja de Anvil puede ayudar a que Verdance vuelva a crecer."
+
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
 msgid "Robots press 500 bales"
 msgstr "Los robots prensan 500 pacas"
@@ -23167,6 +23203,10 @@ msgstr "Gana 1.000.000 Lingotes"
 msgid "Clean Anvil to 35%"
 msgstr "Limpia Anvil hasta el 35%"
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct35].why
+msgid "The red dust is settling. You can see blue sky over the works."
+msgstr "El polvo rojo se posa. Ya se ve cielo azul sobre la fábrica."
+
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
 msgid "Grow the crew to 20 robots"
 msgstr "Amplía el equipo a 20 robots"
@@ -23181,11 +23221,19 @@ msgstr "Limpia 300 hexágonos"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
 msgid "Clean Anvil to 50%"
-msgstr ""
+msgstr "Limpia Anvil hasta el 50%"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct50].why
+msgid "Half of Anvil. The counting robot is keeping the tally for us."
+msgstr "La mitad de Anvil. El robot contador lleva la cuenta por nosotros."
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct65].text
 msgid "Clean Anvil to 65%"
 msgstr "Limpia Anvil hasta el 65%"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct65].why
+msgid "More than half of Anvil is clean. The gardens are joining up."
+msgstr "Más de la mitad de Anvil está limpia. Los jardines se van uniendo."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
 msgid "Clean 400 hexes"
@@ -23195,13 +23243,25 @@ msgstr "Limpia 400 hexágonos"
 msgid "Clean Anvil to 80%"
 msgstr "Limpia Anvil hasta el 80%"
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct80].why
+msgid "The rust is nearly gone. Grass grows between the rails."
+msgstr "Casi no queda óxido. Crece hierba entre las vías."
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct90].text
 msgid "Clean Anvil to 90%"
 msgstr "Limpia Anvil hasta el 90%"
 
+#: data/planets/anvil/route.json:goals[anvil_g_pct90].why
+msgid "Nearly there. Every clean hex is one more for the count."
+msgstr "Ya casi. Cada hexágono limpio suma uno más a la cuenta."
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct100].text
 msgid "Finish cleaning Anvil"
 msgstr "Termina de limpiar Anvil"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct100].why
+msgid "When the last hex is clean, the last furnace can go out."
+msgstr "Cuando el último hexágono esté limpio, el último horno podrá apagarse."
 
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
@@ -23551,6 +23611,10 @@ msgstr "Limpia el 20% de Ochre"
 msgid "Ochre to 20%"
 msgstr "Ochre al 20%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_20].why
+msgid "One fifth of the pit. The crews keep cleaning while you are away."
+msgstr "Una quinta parte de la mina. Los equipos siguen limpiando mientras no estás."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr "Limpia el 25 % de Ochre"
@@ -23558,6 +23622,10 @@ msgstr "Limpia el 25 % de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_25].short
 msgid "Ochre to 25%"
 msgstr "Ochre al 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].why
+msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
+msgstr "Al 25 %, el Taladro profundo de los mineros será nuestro. Verdance lo necesita."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -23567,6 +23635,10 @@ msgstr "Limpia el 30% de Ochre"
 msgid "Ochre to 30%"
 msgstr "Ochre al 30%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_30].why
+msgid "The dust is thinner now. You can see the far rim of the pit."
+msgstr "Ahora hay menos polvo. Se ve el borde opuesto de la mina."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "Limpia el 35% de Ochre"
@@ -23574,6 +23646,10 @@ msgstr "Limpia el 35% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].short
 msgid "Ochre to 35%"
 msgstr "Ochre al 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].why
+msgid "Grass is holding on the pit's first step. It is the hardest one."
+msgstr "La hierba resiste en el primer escalón de la mina. Es el más difícil."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -23583,6 +23659,10 @@ msgstr "Limpia el 40% de Ochre"
 msgid "Ochre to 40%"
 msgstr "Ochre al 40%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_40].why
+msgid "Eight crews at work. Ochre has not been this busy since the mine."
+msgstr "Ocho equipos trabajando. Ochre no tenía tanto movimiento desde los tiempos de la mina."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Limpia el 45% de Ochre"
@@ -23591,9 +23671,17 @@ msgstr "Limpia el 45% de Ochre"
 msgid "Ochre to 45%"
 msgstr "Ochre al 45%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_45].why
+msgid "The spring has reached the second terrace. Keep the hexes round it clean."
+msgstr "El manantial ha llegado a la segunda terraza. Mantén limpios los hexágonos de alrededor."
+
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
 msgstr "Encuentra un CD en Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].why
+msgid "The miners left their music too. CDs hide under trash near the bases."
+msgstr "Los mineros también dejaron su música. Hay CD bajo la basura cerca de las bases."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].text
 msgid "Clean 50% of Ochre"
@@ -23603,6 +23691,10 @@ msgstr "Limpia el 50% de Ochre"
 msgid "Ochre to 50%"
 msgstr "Ochre al 50%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_50].why
+msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
+msgstr "La mitad de la mina. WREN guardó un diario de camión para leértelo a mitad de camino."
+
 #: data/planets/ochre/route.json:goals[ochre_base5].text
 msgid "Rebuild the depot to level 5"
 msgstr "Reconstruye el depósito al nivel 5"
@@ -23610,6 +23702,10 @@ msgstr "Reconstruye el depósito al nivel 5"
 #: data/planets/ochre/route.json:goals[ochre_base5].short
 msgid "Depot to level 5"
 msgstr "Depósito al nivel 5"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].why
+msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
+msgstr "Banco de trabajo, pestaña Mejoras. Un patio con jardín, aquí donde no crecía nada."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"
@@ -23619,6 +23715,10 @@ msgstr "Limpia el 55% de Ochre"
 msgid "Ochre to 55%"
 msgstr "Ochre al 55%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].why
+msgid "More green than dust now. The lizards are out on the warm stones."
+msgstr "Ya hay más verde que polvo. Las lagartijas han salido a las piedras calientes."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
 msgstr "Limpia el 60% de Ochre"
@@ -23626,6 +23726,10 @@ msgstr "Limpia el 60% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_60].short
 msgid "Ochre to 60%"
 msgstr "Ochre al 60%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].why
+msgid "The mirrors run clean all day. The rocket's cells are nearly full."
+msgstr "Los espejos funcionan limpios todo el día. Las celdas del cohete están casi llenas."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
@@ -23635,6 +23739,10 @@ msgstr "Limpia el 65% de Ochre"
 msgid "Ochre to 65%"
 msgstr "Ochre al 65%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_65].why
+msgid "The ramps are clear, top to bottom. You can walk the whole pit."
+msgstr "Las rampas están despejadas de arriba abajo. Se puede recorrer toda la mina a pie."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
 msgstr "Limpia el 70% de Ochre"
@@ -23642,6 +23750,10 @@ msgstr "Limpia el 70% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_70].short
 msgid "Ochre to 70%"
 msgstr "Ochre al 70%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].why
+msgid "The wind carries seed now, not dust. Follow the marker."
+msgstr "Ahora el viento lleva semillas, no polvo. Sigue el marcador."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
@@ -23651,6 +23763,10 @@ msgstr "Limpia el 75% de Ochre"
 msgid "Ochre to 75%"
 msgstr "Ochre al 75%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_75].why
+msgid "Three quarters. The last of it lies deeper than these tools reach."
+msgstr "Tres cuartas partes. Lo que falta está más hondo de lo que alcanzan estas herramientas."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_80].text
 msgid "Clean 80% of Ochre"
 msgstr "Limpia el 80% de Ochre"
@@ -23658,6 +23774,10 @@ msgstr "Limpia el 80% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].short
 msgid "Ochre to 80%"
 msgstr "Ochre al 80%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].why
+msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
+msgstr "Para pasar del 75 %, Ochre necesita la Bomba de mareas. Está en Tidewell."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
@@ -23667,6 +23787,10 @@ msgstr "Limpia el 85% de Ochre"
 msgid "Ochre to 85%"
 msgstr "Ochre al 85%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_85].why
+msgid "The pump lifts the spring to the dry benches. Clean where it runs."
+msgstr "La bomba sube el agua del manantial a las terrazas secas. Limpia por donde corre."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_90].text
 msgid "Clean 90% of Ochre"
 msgstr "Limpia el 90% de Ochre"
@@ -23674,6 +23798,10 @@ msgstr "Limpia el 90% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_90].short
 msgid "Ochre to 90%"
 msgstr "Ochre al 90%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].why
+msgid "Nine tenths. Only the baked ground round the smelter is left."
+msgstr "Nueve décimas partes. Solo queda la tierra cocida alrededor de la fundición."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
@@ -23683,6 +23811,10 @@ msgstr "Limpia el 95% de Ochre"
 msgid "Ochre to 95%"
 msgstr "Ochre al 95%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_95].why
+msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
+msgstr "Para pasar del 90 %, Ochre necesita el Núcleo térmico. Está en Anvil."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
 msgstr "Limpia todo Ochre"
@@ -23690,6 +23822,10 @@ msgstr "Limpia todo Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].short
 msgid "Ochre to 100%"
 msgstr "Ochre al 100%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].why
+msgid "The last ground. Then the spring breaks through and runs across the pit."
+msgstr "El último terreno. Luego el manantial se abrirá paso y correrá por toda la mina."
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
