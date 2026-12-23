@@ -152,6 +152,27 @@ func test_the_trash_bin_with_no_upgrade_to_buy_takes_no_key() -> void:
 	assert_eq(used, ["cat", "bin"] as Array[String])
 
 
+## However near its anchor: first what the job needs, then an animal, then a line to read.
+func test_a_line_to_read_leaves_e_to_everything_else_in_reach() -> void:
+	var yard := _yard()
+	var ia := yard.interactables
+	var used: Array[String] = []
+	var line: Dictionary = ia.register(_anchor(0.5), 11.0, LINE, func() -> void: used.append("line"))
+	ia.register(_anchor(0.2), 11.0, "~ nearer", func() -> void: used.append("nearer"))
+	assert_eq(ia.prompt(Vector3.ZERO), "~ nearer", "of two lines the nearer")
+	var cat: Dictionary = ia.register(_anchor(1.5), 1.9, "E   pet the cat", func() -> void: used.append("cat"))
+	cat["low"] = true
+	assert_eq(ia.prompt(Vector3.ZERO), "E   pet the cat")
+	ia.try_use(Vector3.ZERO)
+	assert_eq(used, ["cat"] as Array[String], "the cat can be petted beside a sleeping landmark")
+	ia.register(_anchor(2.5), 3.0, "E   Rocket", func() -> void: used.append("rocket"))
+	ia.try_use(Vector3.ZERO)
+	assert_eq(used, ["cat", "rocket"] as Array[String])
+	# Ready to wake, the landmark is a thing of the job again and the nearest one.
+	line["prompt"] = "E   Wake the water tower"
+	assert_eq(ia.prompt(Vector3.ZERO), "E   Wake the water tower")
+
+
 ## A on a controller is use and hop. Real presses are read by both in the same tick.
 class PadInput extends FeelProbe.FeelInput:
 	func interact_pressed() -> bool:
