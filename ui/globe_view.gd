@@ -25,6 +25,7 @@ var cells: SphereCells
 var shell: SphereShell
 var sphere_grid: SphereGrid
 var _shell_snap: Image
+var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
 
@@ -442,6 +443,11 @@ func _holo_button(b: Button) -> void:
 	b.add_theme_color_override("font_color", CREAM)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_disabled_color", Color(HOLO, 0.35))
+
+
+func _exit_tree() -> void:
+	if _survey_globe:
+		_survey_globe.finish()
 
 
 func survey_cost() -> BigNum:
@@ -1022,9 +1028,9 @@ func _fmt_age(s: float) -> String:
 
 func _build_mesh() -> void:
 	if shell and _shell_snap:  # [orbE] the big hexes of the far shell, coloured from the snapshot
-		var snap: Image = _shell_snap
-		# [v2map] no gaps between the big hexes: at hand-held size they were sub-pixel and stippled
-		_globe.mesh = SphereMapMesh.build(shell.coarse, func(c: int) -> Color: return SphereMapMesh.survey_color(SphereMapMesh.shares(snap, c)).srgb_to_linear(), 1.004, 1.0)
+		if _survey_globe == null:
+			_survey_globe = SurveyGlobe.new(shell.coarse)
+		_globe.mesh = _survey_globe.mesh(_shell_snap)
 		if _holo_mat == null:
 			_holo_mat = _hologram_material()
 		_globe.mesh.surface_set_material(0, _holo_mat)
@@ -1119,6 +1125,9 @@ func _lat_long_mesh() -> ArrayMesh:
 
 func _process(delta: float) -> void:
 	if not is_open:
+		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
+			_survey_globe = SurveyGlobe.new(shell.coarse)
+			_survey_globe.prepare(SphereMapMesh.snapshot(shell))
 		return
 	var free: bool = not _flight_locked and _fly_t < 0.0
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
