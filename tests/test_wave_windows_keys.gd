@@ -1,7 +1,8 @@
 extends GutTest
 ## Keys as the player's own keyboard prints them. The first test holds what Windows answers for real keys
 ## (engine source and MapVirtualKeyEx on a Windows laptop): headless has no keyboard to ask. The second
-## puts a made-up German and French keyboard under photo mode, whose hint named the American letters.
+## puts a made-up German and French keyboard under photo mode, whose hint named the
+## American letters, and under the record player, whose keys [ \ ] are only there with AltGr.
 
 const NAMES := "res://ui/key_names.gd"
 
@@ -54,3 +55,32 @@ func _hint(keyboard: Dictionary) -> String:
 	panel._update_hints()
 	Settings.last_input_pad = pad
 	return panel._hint.text
+
+
+func test_the_record_keys_can_be_pressed_on_every_keyboard() -> void:
+	var german := _remote({KEY_BRACKETLEFT: 0xDC, KEY_BACKSLASH: KEY_NUMBERSIGN, KEY_BRACKETRIGHT: KEY_PLUS})
+	assert_eq(german.get("keys"), ["Ü", "#", "+"], "what the tooltips name")
+	assert_eq(_step(german, KEY_BRACKETLEFT, KEY_SEMICOLON), -1)
+	assert_eq(_step(german, KEY_BACKSLASH, KEY_SLASH), 0)
+	assert_eq(_step(german, KEY_BRACKETRIGHT, KEY_EQUAL), 1)
+	assert_eq(_step(german, KEY_NONE, KEY_MEDIANEXT), 1)
+	# Has the three signs, but in other places: the signs stay.
+	var japanese := _remote({KEY_BRACKETLEFT: KEY_AT, KEY_BRACKETRIGHT: KEY_BRACKETLEFT, KEY_BACKSLASH: KEY_BRACKETRIGHT})
+	assert_eq(japanese.get("keys"), ["[", "\\", "]"])
+	assert_eq(_step(japanese, KEY_BRACKETRIGHT, KEY_BRACKETLEFT), -1)
+	assert_eq(_step(japanese, KEY_BACKSLASH, KEY_BRACKETRIGHT), 1)
+
+
+func _remote(keyboard: Dictionary) -> Control:
+	(load(NAMES) as GDScript).set("pretend", keyboard)
+	var remote: Control = (load("res://ui/record_controls.gd") as GDScript).new()
+	add_child_autofree(remote)
+	return remote
+
+
+func _step(remote: Control, physical: Key, code: Key) -> int:
+	var k := InputEventKey.new()
+	k.physical_keycode = physical
+	k.keycode = code
+	k.pressed = true
+	return remote.call("key_step", k)
