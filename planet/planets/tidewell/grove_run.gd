@@ -465,7 +465,8 @@ func _use_quay() -> void:
 		Audio.play("gull", 1.0, -6.0)
 		EventBus.toast.emit(tr("Mr. Haddow's hat hangs on the quay. A gull is already looking at it."), "story")
 		_dress_boat()
-		mail.go_ashore()
+		if mail.boat.aboard:  # on foot already: it would throw him off the next time he takes the wheel
+			mail.go_ashore()
 	_dress_quay()
 
 
