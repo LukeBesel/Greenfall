@@ -8,6 +8,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform float ice = 0.0;           // 0 rock, 1 glacier ice
+uniform float heap = 0.0;          // 1: nothing but snow (the drifts against the old works)
 uniform float carved = 0.0;        // 1: wind-carved snow, which only shows where the ground is clean
 uniform float bands = 0.75;        // layers a metre (old snowfalls in the ice, beds in the rock)
 uniform vec3 rock_tint : source_color = vec3(0.62, 0.66, 0.74);
@@ -122,6 +123,7 @@ void fragment() {
 	vec4 st = tri(snow_alb, q * 0.45, w);
 	float hold = n.y + (mid - 0.5) * 0.34 + (nn.y - n.y) * 0.4 - 0.2 * warm * (1.0 - COLOR.r);
 	float snow = max(smoothstep(0.42, 0.58, hold), smoothstep(0.35, 0.65, COLOR.r + (mid - 0.5) * 0.5));
+	snow = max(snow, heap);
 	// A dusting blown into the rough of steeper faces.
 	snow = max(snow, 0.6 * smoothstep(0.52, 0.8, mid * 0.6 + broad * 0.5) * smoothstep(0.02, 0.4, n.y) * (1.0 - 0.7 * warm));
 	// Where nobody has cleaned, the foot of the drift is as grey with soot and grit as the ground round it.
@@ -129,7 +131,7 @@ void fragment() {
 	vec3 white = st.rgb * snow_tint * mix(1.0, 0.82, 1.0 - warm);
 	col = mix(col, mix(white, dot(st.rgb, vec3(0.33)) * soot_tint, soot * 0.88), snow);
 	nn = normalize(mix(nn, tri_n(snow_nrm, q * 0.45, w, n, 0.5), snow));
-	float shade = mix(1.0, COLOR.g, 0.8);
+	float shade = mix(1.0, COLOR.g, 0.8 * (1.0 - 0.6 * heap));
 	ALBEDO = col * shade;
 	NORMAL = normalize(to_view * nn);
 	ROUGHNESS = mix(rough, 0.88, snow);

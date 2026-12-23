@@ -15,13 +15,16 @@ const SMOOTH_COS: float = 0.8  # corners flatter than about 37 degrees are drawn
 static var _mats: Dictionary = {}
 
 
-static func material(ice: bool, carved: bool = false) -> ShaderMaterial:
-	var key: String = "ice" if ice else ("carved" if carved else "rock")
+## what: rock, ice, carved (snow that shows once the ground is clean) or heap (snow against the old works).
+static func material(what: String) -> ShaderMaterial:
+	var key: String = what
+	var ice: bool = what == "ice"
 	if not _mats.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter("ice", 1.0 if ice else 0.0)
-		m.set_shader_parameter("carved", 1.0 if carved else 0.0)
+		m.set_shader_parameter("carved", 1.0 if what == "carved" else 0.0)
+		m.set_shader_parameter("heap", 1.0 if what == "heap" else 0.0)
 		m.set_shader_parameter("bands", 0.9 if ice else 0.62)
 		m.set_shader_parameter("rock_alb", AssetLib.tex("quarry_wall", "diff"))
 		m.set_shader_parameter("rock_nrm", AssetLib.tex("quarry_wall", "nor_gl"))
@@ -165,7 +168,7 @@ static func _crag(s: Soup, sd: int, half: Vector2, h: float, beds: int, tip: flo
 		mid += p / float(sides)
 	mid += at.basis.y * h * (0.03 + 0.06 * sharp)
 	for k: int in sides:
-		s.tri(last[k], last[(k + 1) % sides], mid, Color(0, 1, 0), Color(0, 1, 0), Color(0, 1, 0))
+		s.tri(last[k], last[(k + 1) % sides], mid, Color(0, 1, 0), Color(0, 1, 0), Color(0.9, 1, 0))
 
 
 static func _girth(t: float, sharp: float) -> float:
@@ -388,7 +391,7 @@ static func tanks(b: KitMesh.Builder, site: RimeHubSite) -> void:
 
 static func _tank(b: KitMesh.Builder, at: Vector3, bs: Basis, r: float, h: float, paint: String, band: String) -> void:
 	var t := Transform3D(bs, at)
-	var prof := PackedVector3Array([Vector3(r, 0, 1), Vector3(r, h, 1), Vector3(r + 0.07, h + 0.05, 1), Vector3(r + 0.07, h + 0.17, 1), Vector3(r * 0.5, h + r * 0.17, 0), Vector3(0.001, h + r * 0.24, 0)])
+	var prof := PackedVector3Array([Vector3(r, 0, 0.4), Vector3(r, h, 0.4), Vector3(r + 0.07, h + 0.05, 1), Vector3(r + 0.07, h + 0.17, 1), Vector3(r * 0.5, h + r * 0.17, 0), Vector3(0.001, h + r * 0.24, 0)])
 	b.add(paint, KitMesh.lathe(prof, 30), t)
 	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.001, 0.05, 0), Vector3(r, 0.05, 1)]), 30), t)
 	for k: int in 4:
@@ -515,7 +518,7 @@ static func _pane(p: PackedVector3Array, n: Vector3) -> Array:
 	var nrm := PackedVector3Array([n, n, n, -n, -n, -n])
 	var cols := PackedColorArray()
 	cols.resize(6)
-	cols.fill(Color.WHITE)
+	cols.fill(Color(0.25, 1.0, 0.5))
 	var uvs := PackedVector2Array()
 	uvs.resize(6)
 	var idx := PackedInt32Array([0, 1, 2, 3, 5, 4])

@@ -295,3 +295,39 @@ func test_the_shapes_are_light_grounded_and_solid_where_they_look_it() -> void:
 			assert_true(box.grow(0.3).intersects(part))
 			assert_gt(part.position.x, box.position.x - 0.3, "%s: no unseen wall" % names[k])
 			assert_lt(part.end.x, box.end.x + 0.3)
+
+
+## Every hex must stay cleanable: what stands on it leaves most of it open for the junk that lies there.
+func test_no_hex_is_lost_under_what_stands_alone() -> void:
+	var n: Node3D = _make()
+	for job: Callable in n.get("_mesh_jobs"):
+		job.call()
+	var info: Dictionary = n.get("LAND")
+	var names: PackedStringArray = n.get("NAMES")
+	var worst: Dictionary = {}
+	for e: Array in _all(n):
+		if not info.has(e[0]):
+			continue
+		var boxes: Array = n.call("collider_boxes", e)
+		var at: Vector3 = (e[1] as Transform3D).origin.normalized()
+		for c: int in grid.cells_around(grid.cell_at(at), 1):
+			var f: Basis = SphereGrid.frame(grid.centers[c])
+			var open: int = 0
+			var all: int = 0
+			for ix: int in range(-10, 11):
+				for iz: int in range(-10, 11):
+					var d: Vector3 = (grid.centers[c] + (f.x * ix + f.z * iz) / terrain.R).normalized()
+					if grid.cell_at_from(d, c) != c:
+						continue
+					all += 1
+					var p: Vector3 = d * (terrain.R + terrain.height(d) + 0.8)
+					var hit: bool = false
+					for bx: Array in boxes:
+						var q: Vector3 = (bx[0] as Transform3D).affine_inverse() * p
+						hit = hit or (absf(q.x) < bx[1].x * 0.5 and absf(q.z) < bx[1].z * 0.5)
+					open += 0 if hit else 1
+			var share: float = float(open) / maxf(all, 1.0)
+			worst[names[int(e[0])]] = minf(share, float(worst.get(names[int(e[0])], 1.0)))
+	gut.p(worst)
+	for k: String in worst:
+		assert_gt(float(worst[k]), 0.35, "%s leaves room on every hex" % k)

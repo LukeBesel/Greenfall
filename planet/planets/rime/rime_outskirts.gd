@@ -124,6 +124,7 @@ var _land_at: int = 0              # bases and runs whose surroundings are plann
 var _land: Array = []              # [direction, kind, radius] of what stands alone
 var _far: Dictionary = {}          # kind -> MultiMeshInstance3D: its simpler far version
 var _drawn_cells: Dictionary = {}  # rock and ice kinds: the hex of each drawn one, in drawing order
+var _far_cells: Dictionary = {}    # the same for the far versions
 var _land_dirty: bool = false
 var _land_wait: float = 0.0
 var _site: RimeHubSite             # a scratch site: lends the bases' own builders, never in the tree
@@ -732,13 +733,14 @@ static func M(k: String) -> String:
 
 
 ## Commits a builder into kind k's MultiMesh, with the kit's materials for a ruined site baked in.
-func _bake(k: int, b: KitMesh.Builder, shadow: bool, state: String = "broken", powered: bool = false) -> void:
+func _bake(k: int, b: KitMesh.Builder, shadow: bool, state: String = "broken", powered: bool = false, land: bool = false) -> void:
 	var mi: MeshInstance3D = KitMesh.instance(b, state, powered)
 	var m: ArrayMesh = mi.mesh
 	for s: int in m.get_surface_count():
-		m.surface_set_material(s, mi.get_surface_override_material(s))
+		var mat: Material = mi.get_surface_override_material(s)
+		m.surface_set_material(s, Land.material("heap") if land and mat != null and mat.resource_name == "snow" else mat)
 	mi.free()
-	_set_mesh(k, m, null, shadow)
+	_set_mesh(k, m, null, shadow, land)
 	for ch: Node in _scratch.get_children():  # the builders' own colliders are not wanted here
 		ch.free()
 
@@ -1078,7 +1080,7 @@ func _m_ice() -> void:
 	var dr := _b()
 	TideProps.add_mesh(dr, M("snow"), s._lumpy(1, 0.3, 1.5), Transform3D(Basis.from_scale(Vector3(1.5, 0.42, 3.4)), Vector3(0, -0.12, 0)))
 	TideProps.add_mesh(dr, M("snow"), s._lumpy(3, 0.3, 1.4), Transform3D(Basis(Vector3.UP, 0.25) * Basis.from_scale(Vector3(1.0, 0.27, 2.6)), Vector3(0.9, -0.09, 3.3)))
-	_bake(K_DRIFT, dr, false)
+	_bake(K_DRIFT, dr, false, "broken", false, true)
 	# A frozen pond: a pale sheet of cracked ice lying in the snow (walked over like the ground).
 	var pond := ShaderMaterial.new()
 	pond.shader = ICE_SHADER
@@ -1124,7 +1126,7 @@ func _m_land(k: int) -> void:
 			m = Land.sastrugi(101)
 	if m != null:
 		var ice: bool = k in [K_BERG_A, K_BERG_B, K_ARCH]
-		m.surface_set_material(0, Land.material(ice, k == K_SASTRUGI))
+		m.surface_set_material(0, Land.material("ice" if ice else ("carved" if k == K_SASTRUGI else "rock")))
 		_set_mesh(k, m, null, k != K_SASTRUGI, true)
 		if k == K_ARCH:  # (walked through)
 			_col[k] = [[Vector3(-4.75, 1.4, 0), Vector3(3.6, 5.0, 4.4)], [Vector3(4.75, 1.4, 0), Vector3(3.2, 5.0, 4.0)]]
@@ -1150,7 +1152,7 @@ func _m_land(k: int) -> void:
 			Land.spare_pipe(b, s)
 		K_FENCE:
 			Land.fence(b, s)
-	_bake(k, b, true)
+	_bake(k, b, true, "broken", false, true)
 	_col[k] = Land.solids(_mm[k].multimesh.mesh, 1 if k == K_FENCE else 5, 0.7, 2.0 if k == K_FENCE else 5.0)
 	_far_version(k)
 
@@ -1169,13 +1171,24 @@ func _far_version(k: int) -> void:
 			var edges: Array = levels.keys()
 			edges.sort()
 			for e: float in edges:
+				if e > 0.3:  # (metres off: past this whole panels and masts vanish)
+					break
 				a[Mesh.ARRAY_INDEX] = levels[e]
 				if AutoLod.triangles(a) * 6 < tris:
 					break
+		var mat: Material = full.surface_get_material(s)
+		if mat != null and mat.resource_name.begins_with("paint") and a[Mesh.ARRAY_COLOR] != null:
+			# Its bevels are gone, so every corner left is an edge: the paint must not chip all over.
+			var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+			for i: int in cols.size():
+				cols[i].r *= 0.3
+			a[Mesh.ARRAY_COLOR] = cols
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, full.surface_get_format(s) & (0x1FF << Mesh.ARRAY_FORMAT_CUSTOM_BASE))
 		m.surface_set_material(s, full.surface_get_material(s))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
 	mm.mesh = m
 	var mi := MultiMeshInstance3D.new()
 	mi.name = NAMES[k] + "Far"
@@ -1599,6 +1612,7 @@ func _rebuild(pos: Vector3) -> void:
 	var prop2: float = PROP_M * PROP_M
 	_valves_near.clear()
 	_drawn_cells.clear()
+	_far_cells.clear()
 	var small2: float = SMALL_M * SMALL_M
 	for ch: int in grid.chunks_within(pos.normalized(), VIEW_LINE_M):
 		for e: Array in _line.get(ch, []):
@@ -1622,6 +1636,7 @@ func _rebuild(pos: Vector3) -> void:
 					_note_cell(k, e[2])
 			elif d2 < prop2 or (d2 < view2 and (k == K_VALVE or k == K_RISER or k == K_PYLON)):
 				(lists[k] as Array).append(xf)
+				_note_cell(k, e[2])
 				if k == K_LAMP:
 					(lists[K_LENS_ON if _warm(e[2]) else K_LENS_OFF] as Array).append(xf)
 				elif k == K_VALVE and d2 < 140.0 * 140.0 and _warm(e[2]):
@@ -1645,8 +1660,18 @@ func _rebuild(pos: Vector3) -> void:
 		if _far.has(k2):
 			var close: Array = []
 			var off: Array = []
-			for xf3: Transform3D in xfs:
-				(close if xf3.origin.distance_squared_to(pos) < LAND_FAR_M * LAND_FAR_M else off).append(xf3)
+			var close_c := PackedInt32Array()
+			var off_c := PackedInt32Array()
+			var all_c: PackedInt32Array = _drawn_cells.get(k2, PackedInt32Array())
+			for i: int in xfs.size():
+				if (xfs[i] as Transform3D).origin.distance_squared_to(pos) < LAND_FAR_M * LAND_FAR_M:
+					close.append(xfs[i])
+					close_c.append(all_c[i])
+				else:
+					off.append(xfs[i])
+					off_c.append(all_c[i])
+			_drawn_cells[k2] = close_c
+			_far_cells[k2] = off_c
 			var fi: MultiMeshInstance3D = _far[k2]
 			fi.multimesh.instance_count = off.size()
 			for i: int in off.size():
@@ -1687,7 +1712,7 @@ func _rebuild(pos: Vector3) -> void:
 
 
 func _note_cell(k: int, c: int) -> void:
-	if k >= K_CRAG_A and k <= K_SASTRUGI:
+	if k >= K_CRAG_A or k == K_DRIFT:
 		if not _drawn_cells.has(k):
 			_drawn_cells[k] = PackedInt32Array()
 		var l: PackedInt32Array = _drawn_cells[k]
@@ -1695,14 +1720,18 @@ func _note_cell(k: int, c: int) -> void:
 		_drawn_cells[k] = l
 
 
-## Tells each drawn rock and block of ice how much of the ground round it is clean.
+## Tells each drawn rock, block of ice and drift how much of the ground round it is clean.
 func _tell_clean() -> void:
 	_land_dirty = false
 	for k: int in _drawn_cells:
-		var l: PackedInt32Array = _drawn_cells[k]
-		var mm: MultiMesh = _mm[k].multimesh
-		if mm.instance_count != l.size():
-			continue
+		if _mm[k] != null:
+			_tell_batch(_mm[k].multimesh, _drawn_cells[k])
+	for k: int in _far_cells:
+		_tell_batch((_far[k] as MultiMeshInstance3D).multimesh, _far_cells[k])
+
+
+func _tell_batch(mm: MultiMesh, l: PackedInt32Array) -> void:
+	if mm.instance_count == l.size():
 		for i: int in l.size():
 			var clean: float = 0.0 if cells.is_dirty(l[i]) else 1.0
 			var nb: PackedInt32Array = grid.neighbors(l[i])
