@@ -67,7 +67,7 @@ func _setup() -> void:
 	_build_outskirts()  # [planet-hooks]
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
-	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
+	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)

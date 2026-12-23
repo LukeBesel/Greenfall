@@ -1,7 +1,10 @@
 class_name VisionTvs
 extends Node3D
-## Rare old TVs that still hold a moment of Verdance's past (data/visions.json): one in the dirty
-## land of each of five towns on the way to the ending. A flicker and soft static give one away.
+## Rare old TVs that still hold a moment of a planet's past: one in the dirty land of each of five
+## towns on the way to Verdance's ending (data/visions.json), and of a few bases of each later planet
+## (data/planets/<id>/visions.json: the same keys, over the shared ones). A flicker and soft static
+## give one away. Verdance's are shuffled by the seed; a later planet's slot names its "vision", so
+## that its set shows the very place it stands in, as it once was.
 ## Lumi tunes it in, a vision plays (story/vision_player.gd), and it is kept in the Codex.
 ## Never needed for progress. Hosted per town by the hub frame (planet/orbit/hub_frame.gd), like
 ## the treasures: the spot is chosen on the first visit from the save's seed and saved
@@ -37,32 +40,59 @@ var _t: float = 0.0
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
-		_cfg = Economy.read_json(PATH)
+		var all: Dictionary = Economy.read_json(PATH)
+		var first: String = str(Homeward.planet_def(0).get("id", "verdance"))
+		var by: Dictionary = {first: {"slots": all.get("slots", []), "visions": all.get("visions", [])}}
+		for k: int in range(1, Homeward.planets().size()):
+			var pid: String = str(Homeward.planet_def(k)["id"])
+			var own: Dictionary = PlanetFiles.read(pid, "visions.json")
+			if not (own.get("visions", []) as Array).is_empty():
+				by[pid] = {"slots": own.get("slots", []), "visions": own["visions"]}
+		for pid: String in by:
+			for v: Dictionary in by[pid]["visions"]:
+				v["planet"] = pid
+		all["planets"] = by
+		_cfg = all
 	return _cfg
 
 
-## Every vision, oldest first.
-static func visions() -> Array:
-	return cfg().get("visions", [])
+## The planet Lumi is on.
+static func here() -> String:
+	return PlanetCfg.current_or("verdance")
 
 
+## The planets that have visions, in the order Lumi reaches them.
+static func planets() -> Array:
+	return (cfg()["planets"] as Dictionary).keys()
+
+
+## Every vision of a planet, oldest first.
+static func visions(planet_: String = here()) -> Array:
+	return ((cfg()["planets"] as Dictionary).get(planet_, {}) as Dictionary).get("visions", [])
+
+
+## A vision of any planet.
 static func vision(id: String) -> Dictionary:
-	for v: Dictionary in visions():
-		if str(v["id"]) == id:
-			return v
+	for pid: String in planets():
+		for v: Dictionary in visions(pid):
+			if str(v["id"]) == id:
+				return v
 	return {}
 
 
-static func slots() -> Array:
-	return cfg().get("slots", [])
+static func slots(planet_: String = here()) -> Array:
+	return ((cfg()["planets"] as Dictionary).get(planet_, {}) as Dictionary).get("slots", [])
 
 
-static func found_ids() -> Array[String]:
+## What Lumi has watched, on one planet or on all of them (""). The list travels with him
+## (systems/locker_items.gd), so the Codex and the last Museum have it anywhere.
+static func found_ids(planet_: String = "") -> Array[String]:
 	var out: Array[String] = []
 	var l: Variant = GameState.flags.get("visions_found", [])
 	if l is Array:
 		for v: Variant in l:
-			if not (str(v) in out) and not vision(str(v)).is_empty():
+			var d: Dictionary = vision(str(v))
+			if not (str(v) in out) and not d.is_empty() and planet_ in ["", str(d["planet"])]:
 				out.append(str(v))
 	return out
 
@@ -71,8 +101,14 @@ static func is_found(id: String) -> bool:
 	return id in found_ids()
 
 
-static func total() -> int:
-	return visions().size()
+## How many there are on a planet, or on all of them ("").
+static func total(planet_: String = "") -> int:
+	if planet_ != "":
+		return visions(planet_).size()
+	var n: int = 0
+	for pid: String in planets():
+		n += visions(pid).size()
+	return n
 
 
 ## Keeps a vision. False when it was kept already.
@@ -85,10 +121,17 @@ static func keep(id: String) -> bool:
 	return true
 
 
-## Which vision each slot shows: the save's seed shuffles them, so two games differ.
-static func order_for(seed_v: int) -> Array[String]:
+## Which vision each slot shows: the save's seed shuffles them, so two games differ. Slots that name
+## their own keep it.
+static func order_for(seed_v: int, planet_: String = here()) -> Array[String]:
 	var ids: Array[String] = []
-	for v: Dictionary in visions():
+	for s: Dictionary in slots(planet_):
+		if s.has("vision"):
+			ids.append(str(s["vision"]))
+	if ids.size() == slots(planet_).size():
+		return ids
+	ids.clear()
+	for v: Dictionary in visions(planet_):
 		ids.append(str(v["id"]))
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v * 31 + 90173
@@ -110,7 +153,7 @@ static func slot_of(hub: int) -> int:
 
 # --- Into the world --------------------------------------------------------------------------------
 
-## The one line the world calls (planet/sites/orbit_sites.gd). Verdance only.
+## The one line the world calls (planet/sites/orbit_sites.gd).
 static func attach(so: Node) -> void:
 	var w := Waiter.new()
 	w.name = "VisionTvAttach"
@@ -129,9 +172,7 @@ class Waiter extends Node:
 		var hf: Variant = so.get("hub_frame")
 		if not (hf is HubFrame):
 			return
-		var sites: Variant = so.get("sites")
-		var sm: Variant = (sites as Node).get("sm") if sites is Node else null
-		if sm is Node and str((sm as Node).get("planet_id")) == "verdance":
+		if not VisionTvs.slots().is_empty():
 			VisionTvs.host_on(hf as HubFrame, so.get("w") as Node)
 		queue_free()
 
@@ -492,11 +533,15 @@ static func told(w: Node, id: String, first: bool) -> void:
 	if not first:
 		return
 	var d: Dictionary = vision(id)
+	var on: String = str(d.get("planet", here()))
 	EventBus.toast.emit(TranslationServer.translate("Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno}).") % [
-		TranslationServer.translate(str(d.get("name", id))), found_ids().size(), total()], "story")
-	print("[visions] kept %s (%d of %d)" % [id, found_ids().size(), total()])
+		TranslationServer.translate(str(d.get("name", id))), found_ids(on).size(), total(on)], "story")
+	print("[visions] kept %s (%d of %d)" % [id, found_ids(on).size(), total(on)])
 	var wren: Variant = w.get("wren") if is_instance_valid(w) else null
-	if is_instance_valid(wren) and (wren as Wren).lines.has(str(d.get("line", ""))):
+	if is_instance_valid(wren) and d.has("wren"):  # a later planet's own line, in its visions.json
+		(wren as Wren).lines["vision_" + id] = [d["wren"]]
+		(wren as Wren).say("vision_" + id, 1.0, true)
+	elif is_instance_valid(wren) and (wren as Wren).lines.has(str(d.get("line", ""))):
 		(wren as Wren).say(str(d["line"]), 1.0, true)
 
 

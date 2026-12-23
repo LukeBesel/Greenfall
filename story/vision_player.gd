@@ -390,7 +390,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- Sound -----------------------------------------------------------------------------------------
 
 func _bed(kind: String, i: int) -> AudioStreamPlayer:
-	var b: Array = StorySfx.VISION_BEDS[kind][i]
+	var b: Array = StorySfx.vision_beds(kind)[i]
 	var st: AudioStreamWAV = StorySfx.vision_bed(str(b[0])) if StorySfx.vision_ready(kind) else null
 	if st == null:
 		return null
@@ -406,7 +406,7 @@ func _bed(kind: String, i: int) -> AudioStreamPlayer:
 
 func _start_beds() -> void:
 	var kind: String = str(_def.get("scene", ""))
-	for i: int in (StorySfx.VISION_BEDS.get(kind, []) as Array).size():
+	for i: int in StorySfx.vision_beds(kind).size():
 		var p: AudioStreamPlayer = _bed(kind, i)
 		if p:
 			_beds.append(p)

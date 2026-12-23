@@ -1,6 +1,6 @@
 class_name VisionScenes
 extends RefCounted
-## The five visions the old TVs show (story/vision_player.gd plays them): small 3D sets of
+## The five visions the old TVs of Verdance show (story/vision_player.gd plays them): small 3D sets of
 ## Verdance as it was, oldest first. Each is built in short steps while the static plays, moves by
 ## its own clock (tick(t) sets everything for second t, so any moment can be looked at), and is
 ## freed when the static takes it back. Sizes are metres; nothing here touches the real planet.
@@ -16,11 +16,28 @@ static func make(kind: String) -> Stage:
 		"birds": return Birds.new()
 		"town": return Town.new()
 		"leaving": return Leaving.new()
-	return null
+	var own: GDScript = own_script(kind)
+	return own.make() if own else null
+
+
+## The later planets' visions have a file each, story/visions/<scene>.gd:
+##   static func make() -> VisionScenes.Stage
+##   static func files() -> PackedStringArray     everything it loads
+##   const BEDS: Array                            its sounds, as StorySfx.VISION_BEDS has them
+##   static func bed(id: String, rng: RandomNumberGenerator) -> AudioStreamWAV
+##       makes one of them on a worker thread; null for one StorySfx already knows
+static func own_script(kind: String) -> GDScript:
+	var path: String = "res://story/visions/%s.gd" % kind
+	return load(path) as GDScript if ResourceLoader.exists(path) else null
 
 
 ## What a vision reads from disk, for the loader threads to fetch while Lumi walks up to the set.
 static func files(kind: String) -> PackedStringArray:
+	var own: GDScript = own_script(kind)
+	if own:
+		var l: PackedStringArray = own.files()
+		l.append("res://art/shaders/vision_crt.gdshader")
+		return l
 	var out := PackedStringArray([VisionKit.FROND, VisionKit.BEAST, VisionKit.SKY, VisionKit.SHAFT, "res://art/shaders/vision_crt.gdshader"])
 	var tex: Array = {"sea": ["damp_sand"], "ferns": ["leafy_grass"], "birds": ["leafy_grass"], "town": ["concrete_pavement", "concrete_wall_008", "dirt"], "leaving": ["concrete_pavement", "concrete_wall_008"]}.get(kind, [])
 	for t: String in tex:

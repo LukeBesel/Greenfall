@@ -212,6 +212,12 @@ const VISION_BEDS: Dictionary = {
 	"leaving": [["v_wind", -2.0, true], ["v_rocket", -10.0, false], ["v_empty", -6.0, false]],
 }
 
+## The beds of a vision, a later planet's from its own file (VisionScenes.own_script).
+static func vision_beds(kind: String) -> Array:
+	var own: GDScript = VisionScenes.own_script(kind)
+	return own.BEDS if own else VISION_BEDS.get(kind, [])
+
+
 static var _visions: Dictionary = {}      # bed -> AudioStreamWAV
 static var _vision_made: Dictionary = {}  # filled by the worker, merged when it is done
 static var _vision_task: int = -1
@@ -225,20 +231,24 @@ static func prewarm_vision(kind: String) -> void:
 		finish_pending()
 	var want: Array[String] = []
 	for k: String in ["static", kind]:
-		for b: Array in VISION_BEDS.get(k, []):
-			if not _visions.has(b[0]):
+		for b: Array in vision_beds(k):
+			if not _visions.has(b[0]) and not str(b[0]) in want:
 				want.append(str(b[0]))
 	if want.is_empty():
 		return
+	var own: GDScript = VisionScenes.own_script(kind)
 	_vision_task = WorkerThreadPool.add_task(func() -> void:
 		for id: String in want:
-			_vision_made[id] = _vision_bed(id))
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(id)
+			var made: AudioStreamWAV = own.bed(id, rng) if own else null  # null: one of the shared beds
+			_vision_made[id] = made if made else _vision_bed(id))
 
 
 static func vision_ready(kind: String) -> bool:
 	if _vision_task >= 0 and WorkerThreadPool.is_task_completed(_vision_task):
 		finish_pending()
-	for b: Array in VISION_BEDS.get(kind, []):
+	for b: Array in vision_beds(kind):
 		if not _visions.has(b[0]):
 			return false
 	return true
