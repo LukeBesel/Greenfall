@@ -262,7 +262,7 @@ func _process(delta: float) -> void:
 	_offered_fill = patch.compartment.reserved_fill() if _press_visible else -1.0
 	if _press_visible and is_inside_tree():
 		_verify_press_offer.call_deferred()
-	if _lvl_t > 0.0 and _restore_delay <= 0.0:
+	if _lvl_t > 0.0 and _restore_delay <= 0.0 and not _stands_aside():
 		var floor_s := 2.9 if DevHooks.has("lumi-levelup") else 0.0
 		_lvl_t = maxf(floor_s, _lvl_t - delta)
 	var st: Dictionary = LumiLevel.state()
@@ -289,6 +289,16 @@ func _process(delta: float) -> void:
 		_drawn = now
 		_drawn_s = 0.0
 		queue_redraw()
+
+
+## The dock is off the screen for now: the map, a flight or a film has hidden the HUD, or it steps
+## aside for a base's title or the Command view. This is the only place that says what a level paid,
+## so its few seconds wait. (Switched off in the Settings it is not coming back: they run out.)
+func _stands_aside() -> bool:
+	if not is_inside_tree():
+		return false
+	var hud := get_canvas_layer_node() as HUD
+	return (visible and not is_visible_in_tree()) or (hud != null and hud.all_held()) or SphereCommand.open_in(world)
 
 
 ## The bar is drawn again when something on it changes, not in every picture: its soft-edged lines are
