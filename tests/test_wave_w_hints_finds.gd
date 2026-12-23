@@ -100,3 +100,27 @@ func test_a_paint_found_under_the_trash_is_named() -> void:
 	assert_true(LumiStyle.swatch_unlocked("copper"), "the third block Lumi clears holds a paint")
 	var paint := tr(str(LumiStyle.swatch("copper").name))
 	assert_eq(_shown.filter(func(line: String) -> bool: return line.contains(paint)).size(), 1, "and the screen says so")
+
+
+class Rubble extends RefCounted:
+	func hex_center(_hid: int) -> Vector3:
+		return Vector3.ZERO
+
+
+class Yard extends Node3D:
+	var field := Rubble.new()
+
+
+func test_the_first_cd_hint_waits_until_hints_are_shown() -> void:
+	var finds := CdFinds.new()
+	finds.world = autofree(Yard.new())
+	finds._first_done = true
+	add_child_autofree(finds)
+	finds.set_process(false)
+	finds._show("s:dune_caravan", 4, true)
+	assert_true(_shown.is_empty(), "before the first robot no hint is shown")
+	GameState.stats["robots_built"] = 1.0
+	finds._show("s:morning_shift", 5, true)
+	assert_eq(_shown, [tr("A scratched CD lay under the trash.")] as Array[String], "the first one that can be shown")
+	finds._show("s:sunbaked", 6, true)
+	assert_eq(_shown.size(), 1, "and only once")
