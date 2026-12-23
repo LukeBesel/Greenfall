@@ -21,7 +21,6 @@ extends Node3D
 const ID := "anvil"
 const BIOME := "anvil_foundry"
 const DATA_PATH := "res://planet/planets/anvil/anvil.json"
-const PLANETS_PATH := "res://data/planets.json"
 const STAGES := {"always": Vector2i(1, 5), "ruin": Vector2i(1, 1), "mid": Vector2i(2, 3), "up": Vector2i(2, 5), "high": Vector2i(3, 5), "future": Vector2i(4, 5)}
 const EMBER := Color(1.0, 0.36, 0.12)
 const CORE_WARM := Color(1.0, 0.82, 0.55)
@@ -83,7 +82,7 @@ static func load_json(path: String) -> Dictionary:
 
 
 static func planet_entry() -> Dictionary:
-	return load_json(PLANETS_PATH).get(ID, {})
+	return PlanetFiles.planets().get(ID, {})
 
 
 static func prepare_field(p_field: HexField, _kind: Dictionary = {}) -> void:
