@@ -1778,10 +1778,11 @@ func place_top_cube() -> void:
 
 ## Where a bale of this size goes when he puts it down: 1.25 m ahead or on the bale that lies there.
 ## With a wall, a fence or a machine in the way it goes to the first free spot nearer to him or round
-## him (the flat world had JunkCube.free_spot for this); walled in all round, ahead after all.
+## him (the flat world had JunkCube.free_spot for this); walled in all round, ahead after all, on top
+## of what stands there.
 func _put_down_spot(size: float) -> Vector3:
 	var front: Vector3 = global_position + forward() * 1.25
-	var ahead: Vector3 = _on_top_of(front, size)
+	var ahead: Vector3 = _on_top_of(front, size, 2.5)
 	if _from_above(front).get("collider") is JunkCube:
 		return ahead
 	for turn: float in [0.0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, PI]:
@@ -1800,8 +1801,8 @@ func _from_above(front: Vector3) -> Dictionary:
 
 
 ## The middle of a bale that rests on what lies at `front`: a bale, a heap, the ground, or a thing no
-## higher than a metre (a plate, a bench). Never a roof over it.
-func _on_top_of(front: Vector3, size: float) -> Vector3:
+## higher than `top_m` (a plate, a bench). Never a roof over it.
+func _on_top_of(front: Vector3, size: float, top_m: float = 1.0) -> Vector3:
 	var u: Vector3 = sphere.up_at(front)
 	var rest: float = size * 0.5 + 0.02
 	var above: Dictionary = _from_above(front)
@@ -1809,7 +1810,7 @@ func _on_top_of(front: Vector3, size: float) -> Vector3:
 		var cp: Vector3 = (above["collider"] as JunkCube).global_position
 		return cp + u * (((above["position"] as Vector3) - cp).dot(u) + rest)
 	var low: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
-		front + u, front - u, PhysLayers.SOLID))
+		front + u * top_m, front - u, PhysLayers.SOLID))
 	var h: float = (sphere.ground(u) - front).dot(u)
 	if not low.is_empty():
 		h = ((low["position"] as Vector3) - front).dot(u)
@@ -1841,7 +1842,7 @@ func _blocked(box: Vector3, at: Transform3D) -> bool:
 	q.collision_mask = PhysLayers.SOLID
 	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 16):
 		var co := hit["collider"] as CollisionObject3D
-		if co != null and (co.collision_layer & PhysLayers.MOUND) == 0 and not HexLeftovers.is_terrain(co):
+		if co != null and (co.collision_layer & PhysLayers.MOUND) == 0 and not SphereStreamer.is_ground(co):
 			return true
 	return false
 
