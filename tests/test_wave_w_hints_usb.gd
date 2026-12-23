@@ -1,0 +1,85 @@
+extends GutTest
+## Reading a USB drive puts its clue on the screen: the song and the place.
+
+const Clues := preload("res://systems/usb_clues.gd")
+
+var _flags: Dictionary
+var _stats: Dictionary
+var _orbit: Dictionary
+var _funds: Dictionary
+var _income: Array[Vector2]
+var _profile: Dictionary
+var _planet: String
+var _radius: float
+var _shown: Array[String] = []
+
+
+func before_each() -> void:
+	_flags = GameState.flags
+	_stats = GameState.stats
+	_orbit = GameState.orbit
+	_funds = GameState.currencies
+	_income = GameState._income_log
+	_profile = CradleMode.profile
+	_planet = PlanetCfg.current
+	_radius = JunkCube.planet_radius
+	GameState.flags = {}
+	GameState.stats = {}
+	GameState.orbit = {}
+	GameState.currencies = {}
+	GameState._income_log = []
+	CradleMode.profile = CradleMode.default_profile()
+	PlanetCfg.current = "verdance"
+	JunkCube.planet_radius = 0.0
+	_shown.clear()
+	EventBus.toast.connect(_on_toast)
+
+
+func after_each() -> void:
+	EventBus.toast.disconnect(_on_toast)
+	GameState.flags = _flags
+	GameState.stats = _stats
+	GameState.orbit = _orbit
+	GameState.currencies = _funds
+	GameState._income_log = _income
+	CradleMode.profile = _profile
+	PlanetCfg.current = _planet
+	JunkCube.planet_radius = _radius
+
+
+## Only what the message bar really shows.
+func _on_toast(text: String, kind: String) -> void:
+	if not Subtitles.cut(text, kind):
+		_shown.append(text)
+
+
+class Trail extends "res://systems/usb_clues.gd":
+	func _exact(_id: String) -> Vector3:
+		return Vector3.UP * 1450.0
+
+
+class Places extends OrbitSites:
+	func site_name(_i: int) -> String:
+		return "Garden Row"
+
+
+func test_a_usb_drive_says_what_was_on_it() -> void:
+	var song: String = Treasures.cds("verdance")[0].cd
+	var orbit: SliceOrbit = autofree(SliceOrbit.new())
+	orbit.w = autofree(Node3D.new())
+	orbit.sites = autofree(Places.new())
+	var trail := Trail.new()
+	trail.set_process(false)
+	add_child_autofree(trail)
+	trail.set_process(false)
+	trail.orbit = orbit
+	trail.song = song
+	trail.site = 2
+	trail.drive = Node3D.new()
+	trail.add_child(trail.drive)
+	trail._read()
+	assert_true(Clues.found(song))
+	assert_eq(_shown.size(), 1, "the clue is on the screen")
+	if not _shown.is_empty():
+		assert_string_contains(_shown[0], Tunes.title(song))
+		assert_string_contains(_shown[0], "Garden Row")
