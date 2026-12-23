@@ -25,6 +25,7 @@ const CHECK_S: float = 0.5
 const CALM_S: float = 6.0
 const CARD_S: float = 900.0
 const CARD_POS: int = 60000         ## the card's place on the timeline (Objectives.position)
+const LAST_SHARE: float = 0.15      # the last planet asks from here
 const ASK_MAX: int = 3              ## "Not now" that often, and nobody asks again
 
 static var offer: bool = false      ## the goal card shows the parcel now
@@ -124,10 +125,15 @@ static func due() -> Dictionary:
 	for d: Dictionary in all():
 		var k: int = Homeward.planet_index(str(d["to"]))
 		if at(d) == "" and str(d["to"]) == pid and int(state(str(d["id"])).get("no", 0)) < ASK_MAX \
-				and Homeward.leave_ready(k) and HubPlan.woken(int(d["base"])) \
+				and _way_on(k) and HubPlan.woken(int(d["base"])) \
 				and Homeward.world_of(Homeward.planet_index(str(d["from"]))) >= 0:
 			return d
 	return {}
+
+
+## The way to the next planet is open. The last planet has none: as much of it is clean.
+static func _way_on(k: int) -> bool:
+	return Homeward.leave_ready(k) or Homeward.leave_pct(k) <= 0.0 and Homeward.clean_share(k) >= LAST_SHARE
 
 
 func keep() -> void:
