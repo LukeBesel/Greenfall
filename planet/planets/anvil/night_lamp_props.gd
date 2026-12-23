@@ -21,14 +21,14 @@ const LAMP_ENERGY: float = 2.4
 ## ends of the grain, grain its scale, jitter how far whole pieces differ, edge how pale worn edges are.
 const STUFF: Dictionary = {
 	"slate": {"dark": "#23272b", "light": "#50585c", "grain": Vector3(1.6, 1.6, 1.6), "rough": 0.72, "jitter": 0.42, "edge": 0.1},
-	"slab": {"dark": "#1d2325", "light": "#414b4c", "grain": Vector3(0.5, 1.7, 0.5), "rough": 0.42, "jitter": 0.08, "edge": 0.22},
+	"slab": {"dark": "#252c2e", "light": "#38423f", "grain": Vector3(0.45, 2.6, 0.45), "rough": 0.42, "jitter": 0.06, "edge": 0.22},
 	"copper": {"dark": "#8a4a2a", "light": "#d08a58", "grain": Vector3(2.2, 2.2, 2.2), "rough": 0.36, "jitter": 0.12, "edge": 0.3, "metal": 0.75},
 	"brassrim": {"dark": "#7c5a26", "light": "#cda050", "grain": Vector3(1.8, 1.8, 1.8), "rough": 0.32, "jitter": 0.1, "edge": 0.3, "metal": 0.75},
 	"porcelain": {"dark": "#b9ae98", "light": "#e9e2d2", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.2, "jitter": 0.1, "edge": 0.0},
 	"glaze": {"dark": "#2e150c", "light": "#6a3820", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.17, "jitter": 0.2, "edge": 0.12},
 	"tar": {"dark": "#100d0a", "light": "#2a231c", "grain": Vector3(2.4, 0.7, 2.4), "rough": 0.42, "jitter": 0.1, "edge": 0.05},
-	"pole": {"dark": "#231a13", "light": "#66533f", "grain": Vector3(5.0, 0.32, 5.0), "rough": 0.86, "jitter": 0.12, "edge": 0.12},
-	"lime": {"dark": "#6d6456", "light": "#b3a993", "grain": Vector3(0.7, 0.45, 0.7), "rough": 0.92, "jitter": 0.05, "edge": 0.1},
+	"pole": {"dark": "#1f1812", "light": "#43362a", "grain": Vector3(9.0, 0.3, 9.0), "rough": 0.8, "jitter": 0.12, "edge": 0.12},
+	"lime": {"dark": "#857b6a", "light": "#aea48e", "grain": Vector3(0.7, 0.45, 0.7), "rough": 0.92, "jitter": 0.05, "edge": 0.1},
 	"dial": {"dark": "#c9bd9c", "light": "#e2d8bd", "grain": Vector3(1.0, 1.0, 1.0), "rough": 0.5, "jitter": 0.0, "edge": 0.0},
 }
 
@@ -68,7 +68,7 @@ void fragment() {
 	float mid = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	ALBEDO = mix(vec3(0.42, 0.4, 0.36), warm * 0.4, level);
 	ROUGHNESS = 0.16;
-	EMISSION = mix(warm, vec3(1.0, 0.9, 0.72), mid * mid * 0.7) * level * mix(0.7, 1.9, mid);
+	EMISSION = mix(warm, vec3(1.0, 0.84, 0.58), mid * mid * 0.6) * level * mix(0.75, 1.35, mid);
 }"
 
 ## A window somebody lives behind. COLOR.b says who: how far the curtains are drawn and what stands on
@@ -101,8 +101,26 @@ void fragment() {
 	ALBEDO = mix(dull, tone * 0.12, level);
 	ROUGHNESS = 0.14;
 	SPECULAR = 0.6;
-	EMISSION = tone * shine * level * 1.35;
+	EMISSION = tone * shine * level * 1.15;
 }"
+
+## The soft air round a lit bulb: each quad's four corners lie in its middle and are spread towards the
+## camera here, COLOR.b of 2 m wide.
+const HALO_CODE: String = "shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+uniform vec3 warm : source_color;
+uniform float level = 0.0;
+void vertex() {
+	vec4 mid = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	mid.xy += (UV - 0.5) * COLOR.b * 2.0;
+	mid.z += 0.12;
+	POSITION = PROJECTION_MATRIX * mid;
+}
+void fragment() {
+	float d = clamp(1.0 - length(UV - 0.5) * 2.0, 0.0, 1.0);
+	ALBEDO = warm * d * d * d * level * 0.55;
+}"
+const LIT: Array[String] = ["bulb", "pane", "halo"]
 
 static var _mats: Dictionary = {}
 static var _shaders: Dictionary = {}
@@ -142,8 +160,16 @@ static func part(root: Node3D, nm: String, at: Vector3 = Vector3.ZERO) -> Node3D
 static func mat(key: String, look: String) -> Material:
 	if STUFF.has(key):
 		return _stuff(key)
-	if key in ["bulb", "pane"]:
+	if key in LIT:
 		return glow(key, 0.0)
+	if key in ["wood", "beam"]:  # weathered boards and tarred beams, finer in the grain than the yard's
+		if not _mats.has(key):
+			var w: StandardMaterial3D = Yard._wood(Color(0.13, 0.105, 0.08), Color(0.36, 0.3, 0.235)) if key == "wood" else Yard._wood(Color(0.07, 0.055, 0.045), Color(0.19, 0.15, 0.12))
+			w.uv1_scale = Vector3(8.0, 0.3, 1.0)
+			_mats[key] = w
+		return _mats[key]
+	if key == "brick_new":
+		return AnvilHubs.mat("brick")
 	if key == "cable":
 		if not _mats.has(key):
 			var m := StandardMaterial3D.new()
@@ -184,7 +210,7 @@ static func glow(key: String, k: float) -> ShaderMaterial:
 	var id: String = "%s:%d" % [key, step]
 	if not _mats.has(id):
 		var m := ShaderMaterial.new()
-		m.shader = _shader(key, BULB_CODE if key == "bulb" else PANE_CODE)
+		m.shader = _shader(key, {"bulb": BULB_CODE, "pane": PANE_CODE, "halo": HALO_CODE}[key])
 		m.set_shader_parameter("warm", BULB)
 		m.set_shader_parameter("level", float(step) / STEPS)
 		_mats[id] = m
@@ -220,13 +246,20 @@ static func light_up(thing: Node3D, k: float) -> void:
 			var mi: MeshInstance3D = n as MeshInstance3D
 			for s: int in mi.mesh.get_surface_count():
 				var key: String = (mi.mesh as ArrayMesh).surface_get_name(s)
-				if key in ["bulb", "pane"]:
+				if key in LIT:
 					mi.set_surface_override_material(s, glow(key, k))
+
+
+static func halo(b: KitMesh.Builder, at: Vector3, wide: float) -> void:
+	var idx := PackedInt32Array([0, 1, 2, 0, 2, 3])
+	b.add("halo", [PackedVector3Array([at, at, at, at]), PackedVector3Array([Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]), PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE]),
+		PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), idx], Transform3D.IDENTITY, wide * 0.5, 0.0)
 
 
 ## A bulb hanging from at, r its radius.
 static func bulb(b: KitMesh.Builder, at: Vector3, r: float, sides: int = 10) -> void:
 	b.add("bulb", KitMesh.lathe(PackedVector3Array([Vector3(0, -r * 2.5, 0), Vector3(r * 0.62, -r * 2.25, 0), Vector3(r, -r * 1.5, 0), Vector3(r * 0.8, -r * 0.8, 0), Vector3(r * 0.42, -r * 0.2, 0), Vector3(r * 0.4, 0, 0)]), sides), Yard.x(at))
+	halo(b, at - Vector3(0, r * 1.5, 0), r * 9.0)
 
 
 ## An enamelled tin shade over t, r wide at its rim: painted outside, white within, a bulb in it.
@@ -343,15 +376,15 @@ static func pump() -> Node3D:
 	# Trough of old planks in iron hoops
 	for z: float in [0.5, 1.06]:
 		for k: int in 2:
-			Yard.plank(b, Vector3(1.16, 0.19, 0.04), Yard.x(Vector3(0.1, 0.14 + k * 0.195, z)))
+			Yard.plank(b, Vector3(1.16, 0.19, 0.04), Yard.x(Vector3(0.1, 0.14 + k * 0.195, z)), "wood")
 	for s: float in [-1.0, 1.0]:
-		Yard.plank(b, Vector3(0.04, 0.39, 0.54), Yard.x(Vector3(0.1 + s * 0.54, 0.237, 0.78)))
+		Yard.plank(b, Vector3(0.04, 0.39, 0.54), Yard.x(Vector3(0.1 + s * 0.54, 0.237, 0.78)), "wood")
 		for z: float in [0.474, 1.086]:
 			Yard.box(b, "rusty", Vector3(0.05, 0.42, 0.012), Yard.x(Vector3(0.1 + s * 0.4, 0.24, z)), 0.0)
-	Yard.plank(b, Vector3(1.1, 0.04, 0.54), Yard.x(Vector3(0.1, 0.07, 0.78)), "sleeper", 0.0)
+	Yard.plank(b, Vector3(1.1, 0.04, 0.54), Yard.x(Vector3(0.1, 0.07, 0.78)), "beam", 0.0)
 	b.add("water", KitMesh.quad(Vector2(1.06, 0.54)), Yard.x(Vector3(0.1, 0.33, 0.78), Vector3(-90, 0, 0)))
 	# The lamp's post
-	Yard.plank(b, Vector3(0.09, 2.5, 0.09), Yard.x(Vector3(0.62, 1.1, -0.55)), "sleeper", 0.01)
+	Yard.plank(b, Vector3(0.09, 2.5, 0.09), Yard.x(Vector3(0.62, 1.1, -0.55)), "beam", 0.01)
 	b.tube("paint:black", PackedVector3Array([Vector3(0.62, 2.2, -0.5), Vector3(0.62, 2.42, -0.3), Vector3(0.6, 2.46, 0.0), Vector3(0.6, 2.36, 0.1)]), 0.014, 6, 0.1)
 	b.tube("rubber", PackedVector3Array([Vector3(0.68, 2.2, -0.5), Vector3(0.68, 0.7, -0.5), Vector3(0.3, 0.72, -0.86)]), 0.012, 5, 0.1)
 	node(b, root, "Body")
@@ -432,7 +465,8 @@ static func dance_hall_sign() -> Node3D:
 		for q: Vector2 in spots:
 			var t: Transform3D = Yard.x(Vector3(q.x, q.y - 0.86, 0.115), Vector3(-90, 0, 0))
 			l.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.045, 0, 1), Vector3(0.04, -0.025, 1), Vector3(0.0, -0.03, 0)]), 8), t)
-			l.add("bulb", KitMesh.lathe(PackedVector3Array([Vector3(0, -0.115, 0), Vector3(0.03, -0.1, 0), Vector3(0.042, -0.07, 0), Vector3(0.022, -0.025, 0)]), 8), t)
+			l.add("bulb", KitMesh.lathe(PackedVector3Array([Vector3(0, -0.115, 0), Vector3(0.03, -0.1, 0), Vector3(0.046, -0.07, 0), Vector3(0.022, -0.025, 0)]), 8), t)
+			halo(l, t * Vector3(0, -0.08, 0), 0.42)
 		node(l, part(root, "On" if lit else "Off"), "Bulbs")
 	light(root.get_node("On") as Node3D, Vector3(0, 0.0, 1.1), 9.0, 2.0)
 	light_up(root, 0.0)
