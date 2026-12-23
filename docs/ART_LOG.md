@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Check the amber panel under the Parts Finder dish from behind. Submit 43M with the five-worker comparison. Then finish 44M, 45M and 38M before the shop entrance.
+**Next step** — Finish the Multibot 44M rack handoff using the paired lift and rear views. Then submit the Skimmer 45M lake checks and beetle 38M before returning to the shop entrance.
 
 ## Laptop meshes · slots 38–45
+
+### 43M · Parts Finder · READY FOR REVIEW
+
+[Parts Finder](../assets/helpers/finder_mid.glb) · [Mast](bakeoff/codex/production/crew43m_mast.jpg) · [Street](bakeoff/codex/production/crew43m_lane.jpg) · [Lift](bakeoff/codex/production/crew43m_work.jpg) · [Distance](bakeoff/codex/production/crew43m_range.jpg) · [Five-worker sheet](bakeoff/codex/production/crew43m_lineup.jpg) · [Mounts](bakeoff/codex/checkpoint/mid/README.md)
+
+The yellow scanner is to Lumi’s right in the chase view. I restored the amber cover, dark slats, two fasteners and silver edges under its dish after the first reduction lost that contrast from behind. The 68 extra triangles use the same surface. Checked the four finishes and lift in Verdance with the dish at local Z 0.320 m. Near appears at left and Mid at right.
+
+Restored / Salvage / Modern / Hover go from 10,428 / 10,978 / 11,076 / 13,236 to **2,290 / 2,354 / 2,524 / 2,588** active triangles. Three scanner fittings remain separate. Use the 39M common parts, 520 mm face, 2K crew maps and 41M whip clearance. The revised model passed fresh import and glTF validation.
+
+The contact sheet places Scoopie, Haul Bug, Seedling, Drip and Parts Finder in one street at a common depth. Rows run from Restored through Salvage and Modern to Hover. All five use Mid in that sheet.
 
 ### 42M · Drip · READY FOR REVIEW
 

@@ -50,3 +50,7 @@ The proof uses the clearance route from the approved Drip. Keep the start on the
 | Modern | (0.30, 0.60, 0.10) | (0.24, 0.49, −0.41) | (−0.05, −0.15, −0.07) | (0.24, 0.49, −0.50) |
 
 Leave the hover outlet as built. The antenna clearance is the one described under Seedling.
+
+## Parts Finder
+
+Swap sc_body_finder for the common body on the individual worker. The shell includes the 702-triangle chassis and sensor mounting. Keep the three active scanner meshes at X 0 and Z 0.320 m. This includes the approved +0.080 m move from the original socket. Use the existing orientations, scales, metal and light overrides. The finder_mast, finder_dish and finder_ring centres are at Y 0.915, 1.090 and 1.140 m. Their 16, 36 and 60 triangles bring the library to 814. The amber shield stays attached to the deck while the live rim glows. The scanner cleared the head and arm sweeps across 425 sampled poses per finish with the earlier whip adjustment.
