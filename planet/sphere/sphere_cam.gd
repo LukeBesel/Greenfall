@@ -678,6 +678,7 @@ func _update_camera(delta: float) -> void:
 		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE
 		if not chasing and follow_focus_offset == Vector3.ZERO:
 			tilt_to = maxf(tilt_to, _bench_tilt(vf, want_d, motor.hv if motor else Vector3.ZERO))
+			tilt_to = maxf(tilt_to, _over_near(vf, tp, u, spd, delta))
 		# A glance past the shelf used to start the full climb in one frame.
 		# Ease the angular speed too. The hard wall sweep below stays immediate.
 		var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
@@ -795,6 +796,59 @@ func _update_camera(delta: float) -> void:
 		camera.global_transform = camera.global_transform * Transform3D(Basis(Vector3(0, 0, 1), sin(_noise_t * 0.9 + 5.0) * 0.03 * sh), Vector3.ZERO)
 	var base_fov: float = float(_setting("fov", fov))
 	camera.fov = lerpf(camera.fov, base_fov + BOOST_LENS * _boost_fx - 8.0 * e, SphereMath.damp(6.0, delta)) if delta > 0.0 else base_fov
+
+
+## [h4] What stands right beside him (nearer than PROP_NEAR) is left out of the arm's sweeps, or the
+## camera would end in his head: a machine, a truck or a slag heap there stood between him and the
+## lens and he was gone from the picture. The view rises until it sees over it, with the same eased,
+## rate-limited tilt as at a wall. How far (radians), 0 when he is in sight. Passing by at a walk does
+## not start it: only what still hides him after OVER_WAIT_S does.
+const OVER_REACH_M: float = 2.6
+const OVER_WAIT_S: float = 0.22
+const OVER_STEP: float = 0.2
+const OVER_MARGIN: float = 0.07
+var _over_t: float = 0.0
+var _over_ray: PhysicsRayQueryParameters3D
+
+
+func _over_near(vf: Basis, tp: Vector3, u: Vector3, spd: float, delta: float) -> float:
+	if prop_mask == 0 or not is_inside_tree() or not _covered(vf, tp, u, pitch):
+		_over_t = maxf(0.0, _over_t - delta)
+		return 0.0
+	_over_t = minf(OVER_WAIT_S, _over_t + delta)
+	if spd > 1.0 and _over_t < OVER_WAIT_S and _tilt < 0.05:
+		return 0.0
+	var low: float = pitch  # still covered
+	while low > TILT_MAX:
+		var high: float = maxf(low - OVER_STEP, TILT_MAX)
+		if not _covered(vf, tp, u, high):
+			for k: int in 3:  # the edge itself, or the view would step up and down as he bobs
+				var mid: float = (low + high) * 0.5
+				if _covered(vf, tp, u, mid):
+					low = mid
+				else:
+					high = mid
+			return pitch - maxf(high - OVER_MARGIN, TILT_MAX)
+		low = high
+	return 0.0  # under a roof: nothing to gain by looking down on it
+
+
+## Whether something solid close by hides both his head and his body from a view at `at_pitch`.
+func _covered(vf: Basis, tp: Vector3, u: Vector3, at_pitch: float) -> bool:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	if space == null:
+		return false
+	if _over_ray == null:
+		_over_ray = PhysicsRayQueryParameters3D.new()
+	_over_ray.collision_mask = collide_mask | prop_mask
+	_over_ray.exclude = _post_bodies  # those step out of the picture (_clear_sight)
+	var dir: Vector3 = vf.z * cos(at_pitch) - vf.y * sin(at_pitch)
+	for h: float in [1.05, 0.6]:
+		_over_ray.from = tp + u * h
+		_over_ray.to = tp + u * 1.1 + dir * OVER_REACH_M
+		if space.intersect_ray(_over_ray).is_empty():
+			return false
+	return true
 
 
 ## Project the shelf onto the horizontal sight line. Ease the clearance
