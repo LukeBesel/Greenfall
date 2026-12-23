@@ -20,6 +20,11 @@ const ROLE_COL: Dictionary = {
 
 var state: int = -1
 var role: String = "clean"
+## A small scene has a free robot up and doing: no "z" over it meanwhile (its lamp stays grey).
+var up: bool = false:
+	set(on):
+		up = on
+		_glyph.visible = _shows_glyph()
 var _lamp: MeshInstance3D
 var _mat: StandardMaterial3D
 var _glyph: Label3D
@@ -166,8 +171,12 @@ func set_state(p_state: int) -> void:
 	_mat.albedo_color = lk[0]
 	_glyph.text = str(lk[1])
 	_glyph.modulate = lk[0]
-	_glyph.visible = str(lk[1]) != ""
+	_glyph.visible = _shows_glyph()
 	_lamp.scale = Vector3.ONE
+
+
+func _shows_glyph() -> bool:
+	return _glyph.text != "" and not (up and state == CrewTalk.IDLE)
 
 
 ## Another job for the same robot: the lamp takes its colour.

@@ -10,6 +10,7 @@ extends Node
 const SCENES: Array[String] = ["welcome", "helping_hand", "night_rest", "play"]
 const DIR: String = "res://robots/sphere/scenes/%s.gd"
 const LOOK_S: float = 0.7           # how often a new scene is looked for
+const AGAIN_S: float = 12.0         # after one that was cut short before there was anything to see
 const MAX_ON: int = 3
 const SEEN_M: float = 45.0          # further from Lumi nobody would see it
 
@@ -52,6 +53,9 @@ func _process(delta: float) -> void:
 		if not s.who.all(_still.bind(s)) or not s.step(delta):
 			s.end()
 			on.remove_at(i)
+			var k: int = _kinds.find(s.get_script())
+			if k >= 0 and not s.came_off():
+				_wait[k] = minf(_wait[k], AGAIN_S)
 	for k: int in _wait.size():
 		_wait[k] = maxf(0.0, _wait[k] - delta)
 	_t -= delta

@@ -735,6 +735,11 @@ var salute: float = 0.0       # 0..1 during the Bay's hello, before the first jo
 ## A small scene (robots/sphere/scenes/) lets a free robot go through the motions of its work. Only
 ## the picture: the crew's own `working` stays false.
 var act_work: bool = false
+## A small scene: `attend` wins over the work for a moment (a thank-you in the middle of a sweep).
+var heed: bool = false
+## A small scene: a Haul Bug's fork lifts along, 0..1 of HEAVE_M (at its own work it barely moves).
+var heave: float = 0.0
+const HEAVE_M: float = 0.3
 var _rest: float = 0.0         # 0 awake .. 1 settled
 var _plain_pitch: float = 0.0
 var _happy_t: float = 0.0     # [faces] > 0: the family face shows happy eyes (PlanetRobots.feel)
@@ -1840,7 +1845,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		if lifting:
 			arm_to = 0.15 * fork_lift
 		elif not working and not Settings.reduced_motion:
-			arm_to += 0.12 * salute  # forks up: a Haul Bug's greeting
+			arm_to += 0.12 * salute + HEAVE_M * heave  # forks up: a Haul Bug's greeting, or it lifts along
 		if qk >= 0.0:
 			arm_to += 0.11 * _qk_env(qk, 0.0, 0.22, 0.7, 0.9)  # [quirks] forks up for a look
 	_was_working = working
@@ -1878,7 +1883,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_aim_rams()
 	elif _arm != null:
 		_arm_v += ((arm_to - _arm_a) * 120.0 - _arm_v * 11.0) * dt
-		_arm_a = clampf(_arm_a + _arm_v * dt, -0.02, 0.16)
+		_arm_a = clampf(_arm_a + _arm_v * dt, -0.02, maxf(0.16, HEAVE_M + 0.05 if heave > 0.0 or _arm_a > 0.16 else 0.0))
 		_arm.position.y = (HB["fork"] as Vector3).y + _arm_a
 		_arm.rotation.x = fork_lift * 0.19
 	# Clamps: open wide when empty, shut on a load; they let go and take hold again when it changes.
@@ -1909,7 +1914,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			_glance = 0.0
 		var yaw_to: float = _glance + clampf(_turn * 0.16, -0.4, 0.4) + (sin(_t * 0.9 + _seed) * 0.25 if idle else 0.0)
 		var pit_to: float = -_pitch * 0.9 - _sq * 2.0 - 0.2 * _rest
-		if attend != Vector3.ZERO and not working and is_inside_tree():
+		if attend != Vector3.ZERO and (heed or not working) and is_inside_tree():
 			# Something worth a look (Lumi): the head turns to it as far as the neck goes.
 			var l: Vector3 = (_body.global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
 			var flat: float = Vector2(l.x, l.z).length()
@@ -2365,7 +2370,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		var look_y: float = (sin(_t * 0.55 * pace + _blink_phase) * 0.35 * (1.35 if mood == MOOD_WAIT else 1.0) + sin(_t * 1.7) * 0.05) * (1.0 - _rest)
 		var look_x: float = -0.2 * _rest
 		var quick: float = 3.0
-		if attend != Vector3.ZERO and not working and is_inside_tree():
+		if attend != Vector3.ZERO and (heed or not working) and is_inside_tree():
 			var l: Vector3 = ((_head.get_parent() as Node3D).global_transform * Transform3D(Basis.IDENTITY, _head.position)).affine_inverse() * attend
 			var flat: float = Vector2(l.x, l.z).length()
 			if flat > 0.2:
@@ -2375,7 +2380,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		var dt: float = minf(delta, 0.05)
 		_head_pitch_v += (-_head_pitch * 60.0 - _head_pitch_v * 8.0) * dt
 		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
-		_head_yaw = lerpf(_head_yaw, 0.0 if working else look_y, clampf(delta * quick, 0.0, 1.0))
+		_head_yaw = lerpf(_head_yaw, 0.0 if working and not heed else look_y, clampf(delta * quick, 0.0, 1.0))
 		_plain_pitch = lerpf(_plain_pitch, -0.25 if working else look_x, clampf(delta * 3.0, 0.0, 1.0))
 		_head.rotation.y = _head_yaw
 		_head.rotation.x = _plain_pitch + _head_pitch

@@ -46,6 +46,11 @@ func pause_s() -> float:
 	return 40.0
 
 
+## At its end: whether it got as far as something to see. One cut short may be tried again soon.
+func came_off() -> bool:
+	return true
+
+
 func body(i: int) -> SphereBot:
 	return who[i]["bot"] as SphereBot
 
@@ -108,6 +113,7 @@ func let_go(i: int) -> void:
 		return
 	var b: SphereBot = body(i)
 	b.look_turn = 0.0
+	up_and_doing(i, false)
 	if CrewScenes.spare(who[i]):
 		b.goal = Vector3.ZERO
 		b.path.clear()
@@ -116,3 +122,42 @@ func let_go(i: int) -> void:
 		rv.salute = 0.0
 		rv.attend = Vector3.ZERO
 		rv.act_work = false
+
+
+## A free robot that may be sent a few metres: it has looked for work and found none (not the beat
+## between two jobs), stands on land, and is not the one waiting for Lumi's help.
+func can_stroll(u: Dictionary) -> bool:
+	if not CrewScenes.spare(u) or str(u.get("idle", "")) == "" or (stage.crew != null and is_same(u, stage.crew.rescue)):
+		return false
+	var b: SphereBot = u["bot"] as SphereBot
+	return not b.has_goal() and str(u.get("type", "")) not in SphereRobotKinds.AFLOAT and (b.crossing == null or not b.crossing.on_deck(b.dir))
+
+
+## Where `p` lies seen from robot `u` looking along `way`: metres ahead, metres to its left.
+static func seen_from(b: SphereBot, p: Vector3, way: Vector3) -> Vector2:
+	var to: Vector3 = p - b.global_position
+	return Vector2(to.dot(way), to.dot(b.dir.cross(way)))
+
+
+## Whether Lumi stands where robot `i` is driving: robots don't steer round her by themselves.
+func lumi_ahead(i: int) -> bool:
+	var focus: Node3D = stage.crew.focus if stage.crew != null else null
+	if focus == null or not is_instance_valid(focus):
+		return false
+	var at: Vector2 = seen_from(body(i), focus.global_position, body(i).heading)
+	return at.x > -0.5 and at.x < 2.4 and absf(at.y) < 1.3
+
+
+## Whether no other robot stands within a body's length of `p`.
+func nobody_at(p: Vector3, me: Dictionary) -> bool:
+	for u: Dictionary in stage.crew.near_units():
+		if u["bot"] != null and not is_same(u, me) and (u["bot"] as Node3D).global_position.distance_squared_to(p) < 3.6:
+			return false
+	return true
+
+
+## No "z" over a free robot while it does something in a scene. let_go() brings it back.
+func up_and_doing(i: int, on: bool) -> void:
+	var badge: BotBadge = body(i).get_node_or_null(^"Badge") as BotBadge
+	if badge != null:
+		badge.up = on
