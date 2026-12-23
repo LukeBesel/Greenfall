@@ -94,6 +94,8 @@ func _setup() -> void:
 		DevHooks.tool("full_run_log").attach(so)
 	if DevHooks.has("quit-points") or DevHooks.has("quit-check"):  # dev: quitting and continuing at every story step (tools/quit_points.gd)
 		(load("res://tools/quit_points.gd") as GDScript).call("attach", so)
+	if DevHooks.has("lost-player"):  # dev: a player who is lost, at one recorded story step (tools/lost_player.gd)
+		(load("res://tools/lost_player.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
