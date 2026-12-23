@@ -136,6 +136,7 @@ static func key_name(ev: InputEvent, pad: bool) -> String:
 ## character (KEY_MARK + its place in `keys`). _draw_line_keys draws its badge there, as
 ## PromptLabel does elsewhere; name_keys writes its name instead.
 const KEY_MARK: int = 0xE000
+const KEY_GAP: float = 2.0  ## clear of the words on each side of a badge
 
 
 static func _mark(keys: Array[InputEvent], ev: InputEvent) -> String:
@@ -174,7 +175,7 @@ static func line_width(face: Font, text: String, keys: Array[InputEvent], fs: in
 	var w := 0.0
 	for piece: Variant in _pieces(text, keys):
 		w += face.get_string_size(piece, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if piece is String \
-			else PromptGlyph.badge_w(_key_badge(piece), fs)
+			else PromptGlyph.badge_w(_key_badge(piece), fs) + KEY_GAP * 2.0
 	return w
 
 
@@ -188,8 +189,8 @@ func _draw_line_keys(at: Vector2, face: Font, text: String, keys: Array[InputEve
 		var w := PromptGlyph.badge_w(spec, fs)
 		var h := float(PromptGlyph.badge_h(fs))
 		var mid := at.y - fs * PromptGlyph.CAP * 0.5
-		PromptGlyph.draw_badge(self, Rect2(Vector2(roundf(at.x), roundf(mid - h * 0.5)), Vector2(w, h)), spec, UITheme.CREAM, PromptGlyph.inner_px(fs))
-		at.x += w
+		PromptGlyph.draw_badge(self, Rect2(Vector2(roundf(at.x + KEY_GAP), roundf(mid - h * 0.5)), Vector2(w, h)), spec, UITheme.CREAM, PromptGlyph.inner_px(fs))
+		at.x += w + KEY_GAP * 2.0
 
 
 ## Wider than 16:9 the HUD's corners sit in a centred 16:9 frame (HUD._fit_safe): so do these boxes.
