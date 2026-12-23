@@ -29,6 +29,7 @@ static var _shot_cache: Dictionary = {}  # amb_* -> Array[AudioStreamWAV]
 
 var planet: String = ""
 var restoration: float = 0.0
+var duck_db: float = 0.0  ## how far the beds step back while the weather blows (audio/weather_sounds.gd)
 var _loops: Dictionary = {}  # loop id -> {player, cur, w}
 var _timers: Array[float] = []
 var _shots: Array[AudioStreamPlayer] = []
@@ -235,7 +236,7 @@ func _process(delta: float) -> void:
 			if float(l["w"]) <= 0.0:
 				gone.append(lid)
 			continue
-		AudioVol.set_db(p, linear_to_db(cur) + LOOP_DB)  # [qafix] crash fix: no per-frame volume churn
+		AudioVol.set_db(p, linear_to_db(cur) + LOOP_DB + duck_db)  # [qafix] crash fix: no per-frame volume churn
 		if not p.playing:
 			p.play(_rng.randf() * maxf(0.0, p.stream.get_length() - 0.1))
 	for lid: String in gone:

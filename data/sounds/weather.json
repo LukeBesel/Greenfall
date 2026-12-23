@@ -1,0 +1,109 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/weather.py. Sources: docs/sounds/weather.md.",
+ "sounds": {
+  "weather_gust": [
+   "weather/weather_gust_1.ogg",
+   "weather/weather_gust_2.ogg",
+   "weather/weather_gust_3.ogg",
+   "weather/weather_gust_4.ogg"
+  ],
+  "weather_dust_wind": [
+   "weather/weather_dust_wind_1.ogg"
+  ],
+  "weather_sand_drift": [
+   "weather/weather_sand_drift_1.ogg"
+  ],
+  "weather_gold_dust": [
+   "weather/weather_gold_dust_1.ogg"
+  ],
+  "weather_seed_drift": [
+   "weather/weather_seed_drift_1.ogg"
+  ],
+  "weather_clean_wind": [
+   "weather/weather_clean_wind_1.ogg"
+  ],
+  "weather_blowing_snow": [
+   "weather/weather_blowing_snow_1.ogg"
+  ],
+  "weather_sea_breeze": [
+   "weather/weather_sea_breeze_1.ogg"
+  ],
+  "weather_ground_mist": [
+   "weather/weather_ground_mist_1.ogg"
+  ],
+  "weather_sea_fog": [
+   "weather/weather_sea_fog_1.ogg"
+  ],
+  "weather_ice_fog": [
+   "weather/weather_ice_fog_1.ogg"
+  ],
+  "weather_rain_mist": [
+   "weather/weather_rain_mist_1.ogg"
+  ],
+  "weather_fireflies": [
+   "weather/weather_fireflies_1.ogg"
+  ],
+  "weather_heat_still": [
+   "weather/weather_heat_still_1.ogg"
+  ],
+  "weather_star_dust": [
+   "weather/weather_star_dust_1.ogg"
+  ],
+  "weather_diamond_dust": [
+   "weather/weather_diamond_dust_1.ogg"
+  ],
+  "weather_aurora_night": [
+   "weather/weather_aurora_night_1.ogg"
+  ],
+  "weather_ash_fall": [
+   "weather/weather_ash_fall_1.ogg"
+  ],
+  "weather_sea_glow": [
+   "weather/weather_sea_glow_1.ogg"
+  ],
+  "weather_steam": [
+   "weather/weather_steam_1.ogg"
+  ],
+  "weather_warm_embers": [
+   "weather/weather_warm_embers_1.ogg"
+  ],
+  "weather_rain_soft": [
+   "weather/weather_rain_soft_1.ogg"
+  ],
+  "weather_rain_sea": [
+   "weather/weather_rain_sea_1.ogg"
+  ],
+  "weather_rain_iron": [
+   "weather/weather_rain_iron_1.ogg"
+  ],
+  "weather_snow_soft": [
+   "weather/weather_snow_soft_1.ogg"
+  ]
+ },
+ "loops": [
+  "weather_ash_fall",
+  "weather_aurora_night",
+  "weather_blowing_snow",
+  "weather_clean_wind",
+  "weather_diamond_dust",
+  "weather_dust_wind",
+  "weather_fireflies",
+  "weather_gold_dust",
+  "weather_ground_mist",
+  "weather_heat_still",
+  "weather_ice_fog",
+  "weather_rain_iron",
+  "weather_rain_mist",
+  "weather_rain_sea",
+  "weather_rain_soft",
+  "weather_sand_drift",
+  "weather_sea_breeze",
+  "weather_sea_fog",
+  "weather_sea_glow",
+  "weather_seed_drift",
+  "weather_snow_soft",
+  "weather_star_dust",
+  "weather_steam",
+  "weather_warm_embers"
+ ]
+}
