@@ -21,6 +21,7 @@ const POLL_S: float = 0.5
 ## a second beam beside the card's, and over every woken base for good.)
 const BEACON_H: float = 7.0
 const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
+const LANDMARK_KEEP_M: float = 5.0  # this near, a wake that can be paid keeps E from a bale
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
 const CREAM := Color(0.98, 0.93, 0.8)
@@ -97,8 +98,9 @@ func _register_spot() -> bool:
 		return true
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		(ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying,
+		var e: Dictionary = (ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying,
 			func() -> Dictionary: return HubPlan.wake_cost(planet))
+		(ia as Interactables).mark_build(e, false, LANDMARK_KEEP_M, func() -> bool: return can_wake(site) and not needs_supply_upgrade(site))
 		_spot_registered = true
 	return _spot_registered
 
