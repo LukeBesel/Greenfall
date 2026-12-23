@@ -42,7 +42,7 @@ func _plain() -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(900.0, 900.0)
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.78, 0.84, 0.92)
+	m.albedo_color = Color(0.2, 0.23, 0.2)  # earth, as cleaned ground can be: the lead brings its own ice
 	m.roughness = 0.85
 	pm.material = m
 	var mi := MeshInstance3D.new()

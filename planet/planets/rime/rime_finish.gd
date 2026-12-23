@@ -26,6 +26,7 @@ extends Node3D
 ##   -- --fresh --orbit-planet=rime --planet-start=rime --no-intro --all-tech --planet-restore=S
 ##   --rime-finish-dress (dev: the base lit and WREN's tower up, as at a real 100%)
 ##   --rime-finish-skip=S / --rime-finish-pause=S (dev: Esc / Space S film seconds in)
+##   --rime-finish-look (dev: after a load, Lumi by the restored water, looking across it)
 ##   --rime-finish-probe[=quit] (dev, headless is fine: after the film prints PASS / FAIL lines:
 ##   is the lead one stretch of water, and does the rim stop Lumi, driven with real key presses
 ##   from both sides, and let her walk away; add --orbit-hop=K --hop-skip for base K)
@@ -37,6 +38,7 @@ const SAVE_KEY := "rime_lead"
 const CFG_PATH := "res://data/planets/rime/finish.json"
 const LEAD_SHADER := preload("res://planet/planets/rime/rime_lead.gdshader")
 const AURORA_SHADER := preload("res://planet/planets/rime/rime_aurora.gdshader")
+const PAN_SHADER := preload("res://planet/planets/rime/rime_pan.gdshader")
 
 ## Where the camera stands during the beat (x to the camera's side, y up, z along the crack from
 ## its start): the same places as _camera()'s keys, checked when the crack's line is chosen.
@@ -99,6 +101,7 @@ var _lap_k: float = 0.0
 var _dusk: float = 0.0  # 0..1, by day: the light goes toward dusk for the aurora
 var _dusk_set: Array = []  # [object, property or "shader:param", base value, value we wrote]
 var _dusk_lights: Array[DirectionalLight3D] = []
+var _pan_mat: ShaderMaterial
 var _settled: bool = false  # the rest state is laid (under the closing fade)
 var _fade_t: float = 0.0
 
@@ -219,6 +222,7 @@ func _total() -> float:
 
 
 func _build_all() -> void:
+	_build_pan()
 	_build_lead()
 	_build_glows()
 	_build_steam()
@@ -282,6 +286,11 @@ func _restore_step() -> void:
 	_apply(_t)
 	_lap_start()
 	print("[rime-finish] restored at base %d" % i)
+	if DevHooks.has("rime-finish-look"):  # dev: Lumi by the restored water, looking across it at the camp
+		var lumi: Node3D = _lumi()
+		if lumi is Patch:
+			var c: Vector3 = _path_at(_len * 0.5)
+			(lumi as Patch).place_on_sphere(_o + _fb * Vector3(c.x + _side * (_half_width(_len * 0.5) + 9.0), c.y + 0.5, _len * 0.5), _fb * Vector3(-_side, 0, 0))
 
 
 func _saved_xf() -> Variant:
@@ -750,6 +759,56 @@ func _ribbon(st: SurfaceTool, pts: PackedVector3Array, s0: float, widths: Packed
 				st.add_vertex(quad[idx][0])
 
 
+## The sheet of lake ice the lead opens in: packed snow over ice, on the ground round the whole
+## lead with a ragged shore (rime_pan.gdshader). The ground beside a camp may be earth, grass or
+## frost; the water always opens in ice. It comes in softly in the film's first moments and stays.
+func _build_pan() -> void:
+	var out: float = _f("pan_m", 8.0)
+	if out <= 0.0 or _path.size() < 2:
+		return
+	const COLS := 10
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows: Array = []
+	var n: int = _path.size()
+	var ext: int = int(_f("pan_end_m", 6.0))
+	for i: int in range(-ext, n + ext):
+		var ci: int = clampi(i, 0, n - 1)
+		var p: Vector3 = _path[ci]
+		var fwd: Vector3 = _path[mini(ci + 1, n - 1)] - _path[maxi(ci - 1, 0)]
+		var right: Vector3 = Vector3.UP.cross(fwd).normalized()
+		var centre: Vector3 = p + fwd.normalized() * float(i - ci)
+		var half: float = _reach(float(ci)) + out
+		var row: Array = []
+		for j: int in COLS + 1:
+			var u: float = float(j) / COLS * 2.0 - 1.0
+			var q: Vector3 = centre + right * (u * half)
+			var hg: Array = _ground(_o + _fb * q, _fb.y)
+			var gy: float = ((hg[0] as Vector3) - _o).dot(_fb.y) if hg[1] else p.y - 0.03
+			# Never over the water's level inside the lead; outside it lies on its ground.
+			if absf(u * half) <= _reach(float(ci)) and i >= 0 and i < n:
+				gy = minf(gy, p.y - 0.03)
+			row.append([Vector3(q.x, gy + 0.035, q.z), Vector2(u, float(i)), Vector2(float(mini(i + ext, n + ext - 1 - i)), 0.0)])
+		rows.append(row)
+	for i: int in rows.size() - 1:
+		for j: int in COLS:
+			var quad: Array = [rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]]
+			for idx: int in [0, 1, 2, 0, 2, 3]:
+				st.set_normal(Vector3.UP)
+				st.set_uv(quad[idx][1])
+				st.set_uv2(quad[idx][2])
+				st.add_vertex(quad[idx][0])
+	_pan_mat = ShaderMaterial.new()
+	_pan_mat.shader = PAN_SHADER
+	_pan_mat.render_priority = 0
+	var mi := MeshInstance3D.new()
+	mi.name = "Pan"
+	mi.mesh = st.commit()
+	mi.material_override = _pan_mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+
+
 ## The lead's own ribbon. Across: the level middle (water, ice wall) out to _reach(), then an
 ## apron down to the ground at either edge, where the frosted lip fades out. Each vertex lies on
 ## its own ground and carries in UV2.y how far it rises to the water's level: the hairline runs
@@ -895,6 +954,10 @@ void fragment() {
 		var dist: float = rng.randf_range(11.0, _f("lights_reach_m", 58.0))
 		var lp: Vector3 = mid + Vector3(sin(ang) * dist, 0, cos(ang) * dist * 1.25)
 		if absf(lp.x - _path_at(lp.z).x) < 7.0 and lp.z > -3.0 and lp.z < _len + 3.0:
+			continue
+		# Under ice only: on the lead's own sheet, or toward the camp and its snow (x points at it).
+		var on_sheet: bool = absf(lp.x - _path_at(lp.z).x) < _reach(clampf(lp.z, 0.0, _len)) + _f("pan_m", 8.0) - 3.0 and lp.z > 0.0 and lp.z < _len
+		if not on_sheet and (_site_i < 0 or lp.x < 6.0 or lp.x > _f("lights_camp_m", 34.0)):
 			continue
 		var hg: Array = _ground(_o + _fb * lp, _fb.y)
 		if not hg[1]:
@@ -1126,6 +1189,8 @@ func _snd(rec: String, db: float, old: String, old_pitch: float, old_db: float, 
 		Audio.play(rec, 1.0, db, jitter, "film")  # a film's cue: heard under the film, ends with a skip
 	elif old != "":
 		Audio.play(old, old_pitch, old_db)
+	if DevHooks.has("rime-finish-probe"):
+		print("[rime-finish] sound at %.1f s: %s" % [_t, rec if Audio.has_sound(rec) else ("%s (stand-in)" % old if old != "" else "none")])
 
 
 ## The open water's quiet lapping, on its own player: it comes in with the water and stays.
@@ -1141,6 +1206,9 @@ func _lap_start() -> void:
 	_lap.bus = "Ambience"
 	_lap.volume_db = -70.0
 	add_child(_lap)
+	if DevHooks.has("rime-finish-probe"):
+		print("[rime-finish] sound at %.1f s: lake_lap on its own player (%s, %.0f s%s)" % [_t, _lap.bus, _lap.stream.get_length(),
+			", loops" if _lap.stream is AudioStreamWAV and (_lap.stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED else ""])
 	_lap.finished.connect(func() -> void:  # a take that does not loop by itself
 		if is_instance_valid(_lap) and _lap_k > 0.001 and is_inside_tree():
 			_lap.play())
@@ -1287,6 +1355,8 @@ func _apply(t: float) -> void:
 		_lead_mat.set_shader_parameter("open", open)
 		_lead_mat.set_shader_parameter("glow", glow)
 		_lead_mat.set_shader_parameter("t_slow", _slow)
+	if _pan_mat:
+		_pan_mat.set_shader_parameter("show", 1.0 if done else _ease(t, 0.0, _f("pan_in_s", 1.6)))
 	if _glow_mat:
 		_glow_mat.set_shader_parameter("wake", lights)
 	if _lamp:
