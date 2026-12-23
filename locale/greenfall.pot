@@ -2463,15 +2463,15 @@ msgstr ""
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr ""
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   wake the duck"
 msgstr ""
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   squeeze a duck"
 msgstr ""
 
-#: story/duck_convoy.gd:706
+#: story/duck_convoy.gd:733
 msgid "E   greet the ducks"
 msgstr ""
 

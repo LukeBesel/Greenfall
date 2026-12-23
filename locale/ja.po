@@ -2459,15 +2459,15 @@ msgstr "Cradle号は軌道上で待機中。星系マップ（{open_globe}）で
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   wake the duck"
 msgstr "E   アヒルを起こす"
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   squeeze a duck"
 msgstr "E   アヒルをにぎってみる"
 
-#: story/duck_convoy.gd:706
+#: story/duck_convoy.gd:733
 msgid "E   greet the ducks"
 msgstr "E   アヒルたちにあいさつ"
 

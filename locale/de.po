@@ -2468,15 +2468,15 @@ msgstr "Die Cradle hält ihre Umlaufbahn. Auf der Sonnensystemkarte ({open_globe
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Die Cradle hält ihre Umlaufbahn. Stelle das ganze System wieder her: Die Sonnensystemkarte ist im Hologramm ({open_globe}). Baue den Mk-V-Orbitalantrieb, um Ochre und Tidewell zu erreichen."
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   wake the duck"
 msgstr "E   die Ente wecken"
 
-#: story/duck_convoy.gd:267
+#: story/duck_convoy.gd:284
 msgid "E   squeeze a duck"
 msgstr "E   eine Ente drücken"
 
-#: story/duck_convoy.gd:706
+#: story/duck_convoy.gd:733
 msgid "E   greet the ducks"
 msgstr "E   die Enten grüßen"
 

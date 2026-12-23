@@ -21,6 +21,8 @@ const LINE_M: float = 12.0  # how far off it forms up, and hops off to
 const STEP_M: float = 0.4
 const HOP_M: float = 0.42
 const PULSE_S: float = 0.4
+const BIG: float = 1.25  # the sights are drawn this much over life size, to read from the play camera
+const PAIR_M: float = 0.62  # between two pairs of the convoy
 ## The yard's things keep this much room, also the ones not built yet.
 const YARD: Array[String] = ["bench", "depot", "bin", "pod", "signal_tower", "telescope", "radio", "locker", "nursery", "rocket_pad", "stations", "bot_bay", "composter", "baler"]
 
@@ -233,6 +235,8 @@ func why_not(p: Vector3, ring: float = 0.0, yard: bool = false) -> String:
 		return "yard"
 	if hub_ground and so.globe.site_manager.nearest == 0 and YARD.any(func(nm: String) -> bool: return so.yard_point(nm).distance_to(p) < 6.0):
 		return "taken"
+	if _tries < GIVE_UP / 2 and _on_street(p):
+		return "street"
 	for e: Dictionary in items._items if items else []:
 		var n: Variant = e["node"]
 		if is_instance_valid(n) and (n as Node3D).is_inside_tree() and (n as Node3D).global_position.distance_to(p) < minf(float(e["r"]), 3.5) + 2.6:
@@ -248,6 +252,19 @@ func why_not(p: Vector3, ring: float = 0.0, yard: bool = false) -> String:
 	return "" if reach.is_free(d) and (yard or reach.escapes((p + b.z * 1.6).normalized())) else "shut in"
 
 
+## The middle of a town's street: robots drive there, so it is the second choice.
+func _on_street(p: Vector3) -> bool:
+	var sm := so.globe.site_manager
+	var site: SitePrefab = sm.prefab(sm.nearest) if sm.nearest >= 0 else null
+	if site == null or site.content == null:
+		return false
+	for town: Node in site.content.get_children():
+		if town is VerdanceSite:
+			var q := (sm.sites[sm.nearest]["transform"] as Transform3D).affine_inverse() * p
+			return Vector2(q.x, q.z).length() < (town as VerdanceSite).town_r and (town as VerdanceSite).layout.surface_at(q.x, q.z) == CityLayout.Surface.ROAD
+	return false
+
+
 func _blocked(from: Vector3, to: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(from, to, PhysLayers.SOLID)
 	return not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
@@ -258,7 +275,7 @@ func _blocked(from: Vector3, to: Vector3) -> bool:
 func _put_down(p: Vector3, yaw: float) -> void:
 	var d := next_sight()
 	var up := p.normalized()
-	sight = _stand(str(d["kind"]), Transform3D(SphereGrid.frame(up) * Basis(Vector3.UP, yaw), p), false)
+	sight = _stand(str(d["kind"]), Transform3D((SphereGrid.frame(up) * Basis(Vector3.UP, yaw)).scaled_local(Vector3.ONE * BIG), p))
 	sight["id"] = d["id"]
 	st()["at"] = [up.x, up.y, up.z, yaw]
 	_quack = 2.0
@@ -271,7 +288,7 @@ func _put_down(p: Vector3, yaw: float) -> void:
 
 
 ## Props, ducks (one MultiMesh) and hats, standing at `xf`.
-func _stand(kind: String, xf: Transform3D, far: bool) -> Dictionary:
+func _stand(kind: String, xf: Transform3D) -> Dictionary:
 	var b := DuckProps.build(kind)
 	var root := Node3D.new()
 	add_child(root)
@@ -280,7 +297,7 @@ func _stand(kind: String, xf: Transform3D, far: bool) -> Dictionary:
 	if kind != "gnomes":
 		OrbitUp.fit_box(b["node"])
 	var ducks: Array[Transform3D] = b["ducks"]
-	var mm := _multimesh(root, ducks.size(), far)
+	var mm := _multimesh(root, ducks.size(), false)
 	for k: int in b["wears"]:
 		root.add_child(b["wears"][k])
 	var out := {"node": root, "mm": mm, "ducks": ducks, "wears": b["wears"], "pulse": {}}
@@ -449,7 +466,7 @@ func _start_leaving(e: Dictionary, after: float) -> void:
 	items.unregister(e["node"])
 	var root: Node3D = e["node"]
 	var c := root.global_position
-	var b := root.global_basis
+	var b := root.global_basis.orthonormalized()
 	var reach := TargetReach.for_field(so.w.get("field"))
 	var away := (c - _lumi().global_position).slide(c.normalized()).normalized()
 	var best := Vector2.UP
@@ -574,11 +591,21 @@ func _start_parade(e: Dictionary) -> void:
 	for k: int in hats:
 		holder.add_child(hats[k])
 	parade = {"mm": _multimesh(holder, count, true), "wears": hats, "holder": holder, "path": path, "t": -1.6, "leave_at": leave_at,
-		"late": root.global_transform * (e["ducks"][0] as Transform3D), "e": e, "quack": 0.0, "ground": _foot(c, b, Vector2.from_angle(a0 + arc) * 1.25)}
+		"late": root.global_transform * (e["ducks"][0] as Transform3D), "e": e, "quack": 0.0, "ground": _foot(c, b, _in_view(c, b))}
 	for i: int in count:
 		_pose(parade, i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), path[0]))
 	((holder.get_child(-1)) as MultiMeshInstance3D).extra_cull_margin = 4.0
 	print("[ducks] the convoy: %d ducks, %.0f m, worst %.0f" % [count, path.size() * STEP_M, worst])
+
+
+## Where the little one waits: beside the boot, on the side Lumi doesn't hide from the player.
+func _in_view(c: Vector3, b: Basis) -> Vector2:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or _lumi() == null:
+		return Vector2(1.2, 0)
+	var right := cam.global_basis.x.slide(b.y).normalized()
+	var at := right * (-1.0 if (_lumi().global_position - c).dot(right) > 0.0 else 1.0) + right.cross(b.y) * 0.6
+	return Vector2(at.dot(b.x), at.dot(b.z)) * 1.1
 
 
 func _tick_parade(delta: float) -> void:
@@ -591,12 +618,12 @@ func _tick_parade(delta: float) -> void:
 	var full: float = (path.size() - 1) * STEP_M
 	var lumi := _lumi()
 	var at := lumi.global_position if lumi else Vector3.ZERO
-	var tail: float = v * t - (count / 2) * 0.52
+	var tail: float = v * t - (count / 2) * PAIR_M
 	for i: int in count:
-		var s: float = v * t - (i / 2) * 0.52 - (i % 2) * 0.12
+		var s: float = v * t - (i / 2) * PAIR_M - (i % 2) * 0.12
 		if s < 0.0 or s > full + 0.5:
 			continue
-		var x := _hopping(path, s, DuckProps.SIZE * (0.92 + 0.05 * (i * 7 % 4)), i, 0.24 if i % 2 == 0 else -0.24, Vector3.ZERO, 0.0, true)
+		var x := _hopping(path, s, DuckProps.SIZE * BIG * (0.92 + 0.05 * (i * 7 % 4)), i, 0.28 if i % 2 == 0 else -0.28, Vector3.ZERO, 0.0, true)
 		# They part round Lumi.
 		var off := (x.origin - at).slide(x.origin.normalized())
 		if off.length() < 0.95:
@@ -644,10 +671,10 @@ func _tick_late(pr: Dictionary, tail: float, delta: float) -> void:
 			if float(pr["look"]) > 1.1:
 				pr["run"] = 0.0
 		look = look.slide(up).normalized()
-		var stand := Basis(up.cross(look), up, look).scaled_local(Vector3.ONE * size)
+		var stand := Basis(up.cross(look), up, look)
 		var p := from.origin.lerp(ground, k) + up * sin(k * PI) * 0.5
 		var bob: float = 0.0 if Settings.reduced_motion or k < 1.0 else absf(sin(float(pr["t"]) * 5.0)) * 0.06
-		_pose(e, 0, inv * Transform3D(from.basis.slerp(stand, k) if k < 1.0 else stand, p + up * bob))
+		_pose(e, 0, inv * Transform3D((from.basis.orthonormalized().slerp(stand, k) if k < 1.0 else stand).scaled_local(Vector3.ONE * size), p + up * bob))
 		return
 	pr["run"] = float(pr["run"]) + delta * float(cfg()["convoy_mps"]) * 1.35
 	var rest := path.slice(int(leave_at / STEP_M))
@@ -700,7 +727,7 @@ func _tend_home() -> void:
 			return
 	var a: Array = s["home"]
 	var at := so.globe.terrain.ground(Vector3(a[0], a[1], a[2]).normalized())
-	home = _stand("tub", Transform3D(SphereGrid.frame(at.normalized()) * Basis(Vector3.UP, float(a[3])), at), false)
+	home = _stand("tub", Transform3D((SphereGrid.frame(at.normalized()) * Basis(Vector3.UP, float(a[3]))).scaled_local(Vector3.ONE * BIG), at))
 	home["near"] = false
 	home["t"] = 0.0
 	var e: Dictionary = items.register(home["node"], 2.9, tr("E   greet the ducks"), greet, func() -> bool: return not home.is_empty() and (home["pulse"] as Dictionary).is_empty())
@@ -772,7 +799,7 @@ func _dev() -> void:
 	if not e.has("dev_at"):
 		e["dev_at"] = DevHooks._elapsed
 		var up := node.global_basis.y
-		lumi.global_position = so.globe.terrain.ground((node.global_position + node.global_basis.z * 2.7).normalized()) + up * 0.2
+		lumi.global_position = so.globe.terrain.ground((node.global_position + node.global_basis.orthonormalized() * Vector3(1.7, 0, 2.1)).normalized()) + up * 0.2
 		lumi.global_basis = Basis.looking_at(-node.global_basis.z, up)
 		so.cam.reset_frame(lumi.forward())
 		so.cam.snap()
