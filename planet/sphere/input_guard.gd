@@ -12,7 +12,8 @@ extends Node
 ## Bumped on every focus loss; SphereInput compares it to drop latched presses.
 static var focus_epoch: int = 0
 ## The window is in the background. A controller still reaches the game there, so Lumi's input
-## reads nothing until the window is back (SphereInput.keys_withheld).
+## reads nothing until the window is back (SphereInput.keys_withheld), and _input here keeps the
+## controller's presses from every screen. What asks Input itself for a stick has to look at this.
 static var away: bool = false
 ## The last mouse press brought the window back to the front. SphereInput clears it once the button
 ## is up again.
@@ -107,13 +108,27 @@ func _input(event: InputEvent) -> void:
 		click_back = away or Time.get_ticks_msec() - _back_ms < roundi(InputFeel.num("focus_click_s") * 1000.0)
 	if away and (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 		away = false  # only the front window gets these: the message that it came back was lost
+	if away and pad_press(event):
+		get_viewport().set_input_as_handled()  # no screen and nothing in the world gets it
+		return
 	if event is InputEventMouseMotion and _captured() and settling():
 		dropped += 1
 		get_viewport().set_input_as_handled()
 
 
+## A controller's press: a button that goes down, a stick or trigger off its rest. Letting go is none
+## and always goes through, or what was held before the window went away would stay held.
+static func pad_press(event: InputEvent) -> bool:
+	if event is InputEventJoypadMotion:
+		return absf((event as InputEventJoypadMotion).axis_value) >= Settings.STICK_DEADZONE
+	return event is InputEventJoypadButton and event.is_pressed()
+
+
 func _process(_delta: float) -> void:
 	_check_mode()
+	# The last node under the root gets _input first. A world or a menu loaded later comes after it.
+	if get_index() < get_parent().get_child_count() - 1:
+		get_parent().move_child(self, -1)
 	if _settle_frames > 0:
 		_settle_frames -= 1
 	for i: int in range(_watched.size() - 1, -1, -1):

@@ -493,7 +493,7 @@ func _process(delta: float) -> void:
 
 
 func _input_poll(_delta: float) -> void:
-	if world.get("bot") != null or _blocked():
+	if world.get("bot") != null or InputGuard.away or _blocked():
 		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
