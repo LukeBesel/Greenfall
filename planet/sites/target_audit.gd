@@ -3,9 +3,9 @@ extends RefCounted
 ## [v4world] Dev: --target-reach. Owner playtest 3 #55: every collectible and objective target on
 ## the globe must be reachable. Builds each hub site in turn (as --site-reach does), stands the hub
 ## frame there so its outposts and eggs are placed as in play, lets the hub's cells
-## materialize round its pad (parts, wrecks), then tests every target with TargetReach (with the
+## materialize round its pad (wrecks), then tests every target with TargetReach (with the
 ## colliders loaded): memory shards (where each surfaces), CDs (where each would turn up, every
-## 3rd hex), outposts, eggs and gnomes, the First Seed greenhouse, buried parts,
+## 3rd hex), outposts, eggs and gnomes, the First Seed greenhouse,
 ## the hub's build anchors (SiteReach.audit), no shut-in pocket round each outpost (TargetReach.pockets), and the purple beacon's point for raw hex centres
 ## (TargetReach.beacon_point, every 3rd hex). Prints a [targets] line per hub and kind, the
 ## failures, and "[targets] N unreachable" with PASS/FAIL; exits 1 on any failure.
@@ -93,8 +93,8 @@ static func run_dev(so: SliceOrbit) -> void:
 		for k: int in 20:
 			await tree.process_frame
 		# [v15qa] The ground round him comes in over frames (the streamer's ring, then each cell's
-		# pieces a few ms a frame). Counting while it did gave 18 or 19 buried parts at hub 1 from run
-		# to run. Wait until the pad's own cell is in the ring, then fill every near cell now.
+		# pieces a few ms a frame). Counting while it did gave a different
+		# count from run to run. Wait until the pad's own cell is in the ring, then fill every near cell now.
 		var pad_cell: int = so.globe.grid.cell_at(pad.origin)
 		var t_ring: int = Time.get_ticks_msec()
 		while not so.globe.streamer.is_near(pad_cell) and Time.get_ticks_msec() - t_ring < 60000:
@@ -140,10 +140,6 @@ static func run_dev(so: SliceOrbit) -> void:
 				check.call("cd", cdf.call("spot", c, false), null)
 			if n_cd % CD_EVERY == 1:  # the beam on a raw hex centre (inside a building or not) stands on open ground
 				check.call("beacon", TargetReach.beacon_point(so.w, f.hex_center(c)), null)
-			if f.materialized[c] != 0:
-				for pi: int in f.parts_in(c) if f.has_method("parts_in") else []:
-					if f.part_found[pi] == 0:
-						check.call("part", f.part_pos[pi], null)
 		if i == 0:
 			if cdf != null and cdf.has_method("first_spot") and (cdf.call("first_spot") as Vector3).is_finite():  # [v10snd]
 				var fsp: Vector3 = cdf.call("first_spot")

@@ -7,8 +7,8 @@ extends HexField
 ## junk fraction when scooped. Positions are world points on the sphere; "up" is radial.
 ## Phase B replaces the slice's HexField with this (parts, piles, landmarks, biomes).
 ## [orbB] Field parity, all per cell id and deterministic per (seed, cell), made on materialize:
-## - parts: buried robot parts at the flat field's chance per hex (data/parts.json), found by
-##   the detector (nearest_part searches nearby cells only); found parts persist by cell key.
+## - parts: none lie in the ground (Parts are found inside the junk); an old save's "parts_found"
+##   keys are kept as they came.
 ## - piles: 0-2 junk mounds per land cell, Vector4(x, z, radius, height) in the cell's own frame
 ##   (SphereGrid.frame at its centre); pieces sit on them and settle as the cell is cleaned.
 ## - landmarks: big wreck props at the flat districts' rate per hex (Economy.landmarks_for).
@@ -47,23 +47,18 @@ var _type_wsum: float = 0.0
 var _lift_cache: Dictionary = {}  # model id -> [upright lift, lying lift]
 var piece_lift := PackedFloat32Array()  # [orbB] rest offset above the ground (before the pile)
 var piece_model_vol := PackedFloat32Array()  # [orbB] the model's own volume (piece_vol is scaled for pacing)
-var parts_def: Dictionary = {}  # data/parts.json (set before cells materialize; Economy.parts by default)
 var landmark_defs: Array = []   # [{id, count}] (Economy.landmarks_for(biome))
 var locked_biomes: Dictionary = {}  # biome index -> true: those cells stay locked
 ## [planet-looks] x DRAW_PIECES (PlanetLook.junk(pid).density; the ledger stays FLAT_HEX_VOL). The
 ## planet's junk biome set is HexField.biome_set (biome_model swaps pieces into it); {} = Verdance's.
 var density: float = 1.0
-var _cell_parts: Dictionary = {}  # cell -> PackedInt32Array of part ids
-var _part_key := PackedInt32Array()  # part id -> cell * 4 + k (save key)
-var _found_keys: Dictionary = {}  # saved found parts (cell * 4 + k -> true), applied on materialize
+var _found_keys: Dictionary = {}  # parts an old save dug up (cell * 4 + k -> true): only kept and written back
 var _cell_landmark: Dictionary = {}  # cell -> index into landmarks
 var _saved_unlocked: Dictionary = {}
 var _saved_taken: Dictionary = {}  # [o167] cell -> base64 bitmask of slots already gone (to_dict "taken")  # cells of a locked biome a save says are open
 ## [v1yard] func(dir: Vector3) -> bool: ground where no piece may lie (the start yard's pad, the
 ## pod, building footprints; YardKeepOut). Pieces that land there are re-rolled, then dropped.
 var keep_out: Callable
-## [v9a] func(dir) -> bool: ground where no part may be buried (near the start yard's E spots).
-var part_avoid: Callable
 var pile_block: Callable  # [v5look] (cell) -> bool: no junk mounds on this cell (the hinterland's road hexes)
 ## [v8fix] Ground kept clear of junk mounds: [dir (unit), radius m] pairs (an outpost's ruin). A
 ## heap there wedged its colliders in between the ruin's and boxed Lumi in (clear_piles_near).
@@ -143,7 +138,6 @@ func _init(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 		var w: float = float(Economy.junk_types[id].get("weight", 1.0))
 		_type_w.append(w)
 		_type_wsum += w
-	parts_def = Economy.parts
 	landmark_defs = Economy.landmarks_for("")
 	_bag_type = Economy.junk_ids.find("plastic") if AssetLib.has_model("trashbag") else -1  # [v1world]
 
@@ -223,7 +217,7 @@ func pieces_in(cell: int) -> PackedInt32Array:
 	return hex_pieces[cell]
 
 
-## Makes the scoopable pieces of a cell (once), with its buried parts, landmark and piles.
+## Makes the scoopable pieces of a cell (once), with its landmark and piles.
 ## Count follows the cell's junk left, so a hex the crews half cleaned shows half its junk.
 ## Returns the new piece ids.
 func materialize(cell: int) -> PackedInt32Array:
@@ -273,7 +267,6 @@ func _mz_begin(cell: int) -> bool:
 	if before_lay.is_valid():  # [v6qa]
 		before_lay.call(cell)
 	if hex_hub[cell] == 0:
-		_roll_parts(cell)
 		if not cells.has_flag(cell, SphereCells.F_SITE):  # [orbD] no wreck landmarks in a hub site's streets
 			_roll_landmark(cell)
 	if not cells.is_dirty(cell):
@@ -890,93 +883,6 @@ func _roll_piles(cell: int) -> Array[TrashPiles.Pile]:
 	return out
 
 
-# --- [orbB] Parts ------------------------------------------------------------------------------
-
-## [X020] Off: nothing is buried (no digging, Lucas 15 Dec). Tests that need old parts set it.
-static var BURY_PARTS: bool = false
-
-func _roll_parts(cell: int) -> void:
-	# [X020] Lucas, 15 Dec: "Digging should not be part of the game." Parts are found inside the
-	# junk only (Lumi's scoop and the one parts-finder robot). No part is buried any more, so the
-	# detector, the dig prompt and every hint gated on a signal have nothing to find. A save's
-	# "parts_found" keys still load into _found_keys and are written back unchanged (to_dict).
-	if not BURY_PARTS:
-		return
-	var rar: Array = parts_def.get("rarities", [])
-	var types: Array = parts_def.get("types", [])
-	if rar.is_empty() or types.is_empty():
-		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, cell, 21])
-	var chance: float = float(parts_def.get("chance_per_hex", 0.14))
-	var n: int = int(floor(chance)) + (1 if rng.randf() < chance - floor(chance) else 0)
-	if n == 0:
-		return
-	var wsum: float = 0.0
-	for r: Dictionary in rar:
-		wsum += float(r["weight"])
-	var ctr: Vector3 = grid.centers[cell]
-	var f: Basis = SphereGrid.frame(ctr)
-	var ids := PackedInt32Array()
-	for k: int in mini(n, 4):
-		var off := Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * hex_size * 0.6
-		var d: Vector3 = (ctr + (f.x * off.x + f.z * off.y) / grid.radius_m).normalized()
-		var roll: float = rng.randf() * wsum
-		var ri: int = 0
-		for i: int in rar.size():
-			roll -= float(rar[i]["weight"])
-			if roll <= 0.0:
-				ri = i
-				break
-		var key: int = cell * 4 + k
-		ids.append(part_pos.size())
-		part_pos.append(_part_ground(d))
-		part_type.append(rng.randi() % types.size())
-		part_rarity.append(ri)
-		part_found.append(1 if _found_keys.has(key) else 0)
-		_part_key.append(key)
-	_cell_parts[cell] = ids
-
-
-## [v4world] Owner playtest 3 #55: a buried part never lies inside a building, a lake, on steep
-## ground or walled in: it moves to the nearest reachable open ground (TargetReach; no rng drawn,
-## so the rolls stay as they were).
-func _part_ground(d: Vector3) -> Vector3:
-	var t: TargetReach = TargetReach.for_field(self)
-	if t == null:
-		return terrain.ground(d)
-	if part_avoid.is_valid():  # [v9a] clear of the yard's E spots
-		var av: Callable = part_avoid
-		return t.open_spot(d, func(g: Vector3) -> bool: return bool(av.call(g.normalized())))
-	return t.open_spot(d)
-
-
-## Nearest unfound part within range (or -1): only the cells around pos are searched.
-func nearest_part(pos: Vector3, max_dist: float) -> int:
-	var best: int = -1
-	var best_d: float = max_dist
-	for c: int in grid.cells_around(grid.cell_at(pos), int(ceil(max_dist / 17.3)) + 1):
-		for i: int in _cell_parts.get(c, PackedInt32Array()):
-			if part_found[i] == 1:
-				continue
-			var d: float = part_distance(i, pos)
-			if d < best_d:
-				best_d = d
-				best = i
-	return best
-
-
-func part_distance(i: int, pos: Vector3) -> float:
-	var a: Vector3 = part_pos[i]
-	var up: Vector3 = a.normalized()
-	var v: Vector3 = pos - a
-	return (v - up * v.dot(up)).length()  # along the ground, like the flat x/z distance
-
-
-func parts_in(cell: int) -> PackedInt32Array:
-	return _cell_parts.get(cell, PackedInt32Array())
-
-
 # --- [orbB] Landmarks --------------------------------------------------------------------------
 
 func _roll_landmark(cell: int) -> void:
@@ -1121,9 +1027,6 @@ func unlock(cell: int) -> void:
 
 func to_dict() -> Dictionary:
 	var found := PackedInt32Array(_found_keys.keys())
-	for i: int in part_found.size():
-		if part_found[i] == 1 and not _found_keys.has(_part_key[i]):
-			found.append(_part_key[i])
 	found.sort()
 	var out: Dictionary = {"seed": seed_value, "parts_found": _b64(found), "unlocked": _b64(PackedInt32Array(_unlocked_keys()))}
 	var taken: Dictionary = _taken_slots()
@@ -1169,9 +1072,6 @@ func apply_dict(d: Dictionary) -> bool:
 	_found_keys.clear()
 	for k: int in Marshalls.base64_to_raw(str(d.get("parts_found", ""))).to_int32_array():
 		_found_keys[k] = true
-	for i: int in part_found.size():
-		if _found_keys.has(_part_key[i]):
-			part_found[i] = 1
 	_saved_taken.clear()
 	var tk: Variant = d.get("taken", {})
 	if tk is Dictionary:
