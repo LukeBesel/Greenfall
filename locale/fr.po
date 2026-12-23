@@ -317,23 +317,23 @@ msgstr "Base améliorée : %s. À construire : %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Épurateur d'air construit. Le ciel se dégage plus vite maintenant."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BALANCE"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "AVANT-POSTE %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GRANDE BENNE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "AVANT-POSTE %d  ·  EN LIGNE"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECHARGE"
 
@@ -735,71 +735,71 @@ msgstr "Ancienne capitale"
 msgid "Lake"
 msgstr "Lac"
 
-#: planet/bellford/bellford.gd:167
+#: planet/bellford/bellford.gd:168
 msgid "West Bank"
 msgstr "Rive ouest"
 
-#: planet/bellford/bellford.gd:168
+#: planet/bellford/bellford.gd:169
 msgid "East Bank"
 msgstr "Rive est"
 
-#: planet/bellford/bellford.gd:222
+#: planet/bellford/bellford.gd:223
 msgid "Rocket parts recovered from both banks."
 msgstr "Pièces de fusée récupérées sur les deux rives."
 
-#: planet/bellford/bellford.gd:237
+#: planet/bellford/bellford.gd:238
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr "À mi-chemin du pont ! L'équipe a trouvé une boîte à outils des Colons : %s."
 
-#: planet/bellford/bellford.gd:339
+#: planet/bellford/bellford.gd:340
 msgid "Repair the Wend Bridge"
 msgstr "Répare le pont du Wend"
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:341
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Appuie sur {interact} au bout ouest du pont."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4331
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4331
 msgid "Find Parts in trash on the west bank."
 msgstr "Cherche des pièces dans les déchets sur la rive ouest."
 
-#: planet/bellford/bellford.gd:341
+#: planet/bellford/bellford.gd:342
 msgid "The controls are at the west end. Fix the bridge so your crew can cross."
 msgstr "Les commandes sont du côté ouest. Répare le pont pour faire passer ton équipe."
 
-#: planet/bellford/bellford.gd:349 planet/bellford/bellford.gd:578
+#: planet/bellford/bellford.gd:350 planet/bellford/bellford.gd:579
 msgid "Clean the west bank"
 msgstr "Nettoie la rive ouest"
 
-#: planet/bellford/bellford.gd:349
+#: planet/bellford/bellford.gd:350
 msgid "Clean the east bank"
 msgstr "Nettoie la rive est"
 
-#: planet/bellford/bellford.gd:350
+#: planet/bellford/bellford.gd:351
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "Nettoie des îlots avec ton équipe pour récupérer des pièces de fusée."
 
-#: planet/bellford/bellford.gd:355
+#: planet/bellford/bellford.gd:356
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "Nettoie les îlots près de la base pour atteindre les commandes du pont."
 
-#: planet/bellford/bellford.gd:356
+#: planet/bellford/bellford.gd:357
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "Il y a des pièces de fusée sur les deux rives. Commence de ce côté du Wend."
 
-#: planet/bellford/bellford.gd:358
+#: planet/bellford/bellford.gd:359
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Traverse le pont, Lumi. Ton équipe peut rapporter les balles."
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2652 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2652 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Laisse les déchets lourds à ton équipe ou achète Force de levage II à l'établi."
 
-#: planet/bellford/bellford.gd:583
+#: planet/bellford/bellford.gd:584
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Réparer le pont du Wend  (%s)"
 
-#: planet/bellford/bellford.gd:605
+#: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Pont du Wend ouvert. Ton équipe peut traverser."
 
@@ -855,23 +855,23 @@ msgstr "%s   charger la caisse"
 msgid "%s   load the plant"
 msgstr "%s   charger la plante"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   rouler la pierre sur le côté"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   ouvrir le portail"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   remettre la caisse en place"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   la planter ici"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Chargement 42 : livré."
 
@@ -1258,75 +1258,75 @@ msgstr "+1 GRAINE"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Une vieille graine sèche, encore scellée dans son enveloppe. Les déchets en cachent quelques-unes."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi est de retour dans la cour."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi ne sait pas nager. Avec les Jets de vol de l'établi, il flotte au-dessus des lacs."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Prends d'abord la boîte de graines : suis le rayon jusqu'à la serre."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Pas encore de graines. Continue de nettoyer."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Plus de graines. Les plantes en fleur en donnent d'autres."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante d'abord : appuie sur  {tool_plant}  pour la graine"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Arrosoir vide. Remplis-le à la base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Nettoie d'abord cet hexagone. Les graines ont besoin d'un sol propre."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Quelque chose pousse déjà ici. Essaie une place libre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Les graines ont besoin de terre, pas de route ni de plateforme. Essaie les bacs de la serre."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni de plateforme."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "TROP PLEINE  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
@@ -4312,27 +4312,27 @@ msgstr "abaissé après un test de fluidité"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Graphismes réglés sur %s pour garder la fluidité. Tu peux changer ça dans les paramètres."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tes robots ont nettoyé %s %% de %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Aucun monde en vue."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Un colis de soutien est déjà en route."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un colis de soutien n'accélérera pas le nettoyage de cette équipe."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Il faut %s."
 
@@ -20633,6 +20633,54 @@ msgstr "Le sol propre verdit tout seul, et le sol vert donne de la lumière vert
 #: data/story_reasons.json:exit
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr "La Foreuse profonde d'Ochre peut atteindre la décharge enfouie sous Verdance."
+
+#: data/street_wakes.json:moments[pigeons].juno
+msgid "It gave me a button. I'm keeping it."
+msgstr "Il m'a donné un bouton. Je le garde."
+
+#: data/street_wakes.json:moments[pigeons].lumi
+msgid "A button. For me?"
+msgstr "Un bouton. Pour moi ?"
+
+#: data/street_wakes.json:moments[hydrant].lumi
+msgid "Bless you."
+msgstr "À tes souhaits."
+
+#: data/street_wakes.json:moments[light].juno
+msgid "There hasn't been a car in years. He's still waiting."
+msgstr "Aucune voiture n'est passée depuis des années. Il attend quand même."
+
+#: data/street_wakes.json:moments[light].alone.lumi
+msgid "It's red. I suppose I wait."
+msgstr "C'est rouge. J'attends, je suppose."
+
+#: data/street_wakes.json:moments[tune].juno
+msgid "Nobody lives there. So who closed the curtain?"
+msgstr "Personne n'habite là. Alors qui a fermé le rideau ?"
+
+#: data/street_wakes.json:moments[tune].lumi
+msgid "Nobody lives there. Do they?"
+msgstr "Personne n'habite là. Si ?"
+
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "Une chaussette toute seule. J'ai peut-être la botte qui va avec."
+
+#: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
+msgid "That spot is taken, then."
+msgstr "Bon, cette place est prise."
+
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "Il n'y a pas de quoi être désolé."
+
+#: data/street_wakes.json:sign.label
+msgid "SORRY"
+msgstr "DÉSOLÉ"
+
+#: data/street_wakes.json:sign.text
+msgid "WE ARE OPEN"
+msgstr "C'EST OUVERT"
 
 #: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
 #: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group

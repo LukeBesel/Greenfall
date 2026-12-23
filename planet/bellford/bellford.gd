@@ -57,6 +57,7 @@ func _ready() -> void:
 	_split_banks()
 	_build_bridge()
 	_measure()
+	StreetWakes.attach(self)
 	if DevHooks.has("bellford-fix"):
 		_fix(true)
 	if DevHooks.has("bellford-at"):

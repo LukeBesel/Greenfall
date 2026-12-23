@@ -317,23 +317,23 @@ msgstr "基地をアップグレード：%s。新しく建てられるもの：%
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "空気清浄機ができた。空が早くきれいになる。"
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "はかり"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "前哨基地 %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  大型コンテナ"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "前哨基地 %d  ·  稼働中"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "リチャージ"
 
@@ -735,71 +735,71 @@ msgstr "旧首都"
 msgid "Lake"
 msgstr "湖"
 
-#: planet/bellford/bellford.gd:167
+#: planet/bellford/bellford.gd:168
 msgid "West Bank"
 msgstr "西岸"
 
-#: planet/bellford/bellford.gd:168
+#: planet/bellford/bellford.gd:169
 msgid "East Bank"
 msgstr "東岸"
 
-#: planet/bellford/bellford.gd:222
+#: planet/bellford/bellford.gd:223
 msgid "Rocket parts recovered from both banks."
 msgstr "両岸でロケットの部品を回収したよ。"
 
-#: planet/bellford/bellford.gd:237
+#: planet/bellford/bellford.gd:238
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr "橋まであと半分！クルーが入植者の工具箱を見つけたよ：%s。"
 
-#: planet/bellford/bellford.gd:339
+#: planet/bellford/bellford.gd:340
 msgid "Repair the Wend Bridge"
 msgstr "Wend橋を修理"
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:341
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を使おう。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4331
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4331
 msgid "Find Parts in trash on the west bank."
 msgstr "西岸のゴミからパーツを探そう。"
 
-#: planet/bellford/bellford.gd:341
+#: planet/bellford/bellford.gd:342
 msgid "The controls are at the west end. Fix the bridge so your crew can cross."
 msgstr "操作盤は西側にあるよ。仲間が渡れるように橋を直そう。"
 
-#: planet/bellford/bellford.gd:349 planet/bellford/bellford.gd:578
+#: planet/bellford/bellford.gd:350 planet/bellford/bellford.gd:579
 msgid "Clean the west bank"
 msgstr "西岸をきれいにする"
 
-#: planet/bellford/bellford.gd:349
+#: planet/bellford/bellford.gd:350
 msgid "Clean the east bank"
 msgstr "東岸をきれいにする"
 
-#: planet/bellford/bellford.gd:350
+#: planet/bellford/bellford.gd:351
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "クルーと区画を片付けてロケットの部品を回収しよう。"
 
-#: planet/bellford/bellford.gd:355
+#: planet/bellford/bellford.gd:356
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "基地近くの区画を片付けて橋の操作盤にたどり着こう。"
 
-#: planet/bellford/bellford.gd:356
+#: planet/bellford/bellford.gd:357
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "川の両岸にロケットの部品があるよ。まずはWend川のこちら側から。"
 
-#: planet/bellford/bellford.gd:358
+#: planet/bellford/bellford.gd:359
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールは仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2652 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2652 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
-#: planet/bellford/bellford.gd:583
+#: planet/bellford/bellford.gd:584
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Wend橋を修理  （%s）"
 
-#: planet/bellford/bellford.gd:605
+#: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これで仲間も渡れるよ。"
 
@@ -855,23 +855,23 @@ msgstr "%s   箱を積む"
 msgid "%s   load the plant"
 msgstr "%s   苗を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   石を転がしてどかす"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   門を開ける"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   箱を積み直す"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
@@ -1256,75 +1256,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中にいくつか隠れている。"
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumiは庭に戻った。"
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や発着場はだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や発着場はだめ。"
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -4289,27 +4289,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -20604,6 +20604,54 @@ msgstr "きれいな地面はひとりでに緑になり、緑の地面は緑の
 #: data/story_reasons.json:exit
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr "Ochreのディープドリルなら、Verdanceの地中に埋まったゴミまで届くよ。"
+
+#: data/street_wakes.json:moments[pigeons].juno
+msgid "It gave me a button. I'm keeping it."
+msgstr "ボタンをくれた。とっておく。"
+
+#: data/street_wakes.json:moments[pigeons].lumi
+msgid "A button. For me?"
+msgstr "ボタン。もらっていいの？"
+
+#: data/street_wakes.json:moments[hydrant].lumi
+msgid "Bless you."
+msgstr "お大事に。"
+
+#: data/street_wakes.json:moments[light].juno
+msgid "There hasn't been a car in years. He's still waiting."
+msgstr "もう何年も車なんて来てないのに。まだ待ってる。"
+
+#: data/street_wakes.json:moments[light].alone.lumi
+msgid "It's red. I suppose I wait."
+msgstr "赤だ。待つしかないか。"
+
+#: data/street_wakes.json:moments[tune].juno
+msgid "Nobody lives there. So who closed the curtain?"
+msgstr "あそこ、誰も住んでないよ。じゃあ、カーテンを閉めたのは誰？"
+
+#: data/street_wakes.json:moments[tune].lumi
+msgid "Nobody lives there. Do they?"
+msgstr "あそこ、誰も住んでない。……よね？"
+
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "片方だけのくつ下。合う長ぐつ、持ってるかも。"
+
+#: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
+msgid "That spot is taken, then."
+msgstr "あの場所は、もう先客がいるね。"
+
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "あやまらなくていいのに。"
+
+#: data/street_wakes.json:sign.label
+msgid "SORRY"
+msgstr "すみません"
+
+#: data/street_wakes.json:sign.text
+msgid "WE ARE OPEN"
+msgstr "営業中です"
 
 #: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
 #: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group

@@ -194,7 +194,12 @@ static func _by_id(id: String) -> Dictionary:
 
 ## Play is free: no screen, film, flight, event, story step or lesson has the player.
 func play_free() -> bool:
-	if world == null or Loader.active or not Settings.companion_chats or not Settings.subtitles_enabled:
+	return Settings.companion_chats and Settings.subtitles_enabled and scene_free()
+
+
+## The same without the chat settings: a small thing may happen in the street (StreetWakes).
+func scene_free() -> bool:
+	if world == null or Loader.active:
 		return false
 	var lumi := _lumi()
 	if lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree() or lumi.thermal.needs_gauge():
@@ -282,6 +287,16 @@ func play(m: Dictionary) -> void:
 	_next_beat()
 
 
+## One line of theirs about something in the world (StreetWakes): {id, beats}. False while anybody
+## speaks or play is not free. It counts as talk, so the next chat keeps its distance, but not as heard.
+func aside(m: Dictionary) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or not is_instance_valid(bar) or not bar.story_toast_ready() or not play_free():
+		return false
+	play(m.merged({"aside": true}))
+	return true
+
+
 func _next_beat() -> void:
 	beat += 1
 	_shown = 0.0
@@ -332,8 +347,13 @@ func stop() -> void:
 	var id: String = playing["id"]
 	var s := st()
 	var told: bool = beat == (playing["beats"] as Array).size() - 1 and _shown >= HEARD_S
+	var by_the_way: bool = playing.has("aside")
 	playing = {}
 	_quiet = 0.0
+	if by_the_way:
+		s["last"] = maxf(float(s.get("last", 0.0)), float(s["t"]) - float(cfg().get("react_gap_s", 360.0)) + float(cfg().get("retry_s", 90.0)))
+		s["next"] = maxf(float(s["next"]), float(s["t"]) + float(cfg().get("retry_s", 90.0)))
+		return
 	if told or _cut_id == id:
 		if not id in (s["seen"] as Array):
 			(s["seen"] as Array).append(id)
