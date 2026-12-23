@@ -711,6 +711,14 @@
   "pt_BR": "A água limpa está chegando ao recife. Vamos ver o que sobrou dele.",
   "zh_CN": "干净的水正流到礁石那里。我们看看还剩下些什么。"
  },
+ "Cleans at %d%% speed here. The %s works at full speed.": {
+  "de": "Säubert hier nur mit %d %% Tempo. Der %s arbeitet mit vollem Tempo.",
+  "es": "Aquí limpia al %d%% de velocidad. El %s trabaja a toda velocidad.",
+  "fr": "Ici, il nettoie à %d %% de sa vitesse. Le %s travaille à pleine vitesse.",
+  "ja": "ここでは%d%%の速さで掃除する。%sなら全速で働く。",
+  "pt_BR": "Aqui limpa a %d%% da velocidade. O %s trabalha em velocidade máxima.",
+  "zh_CN": "在这里只有 %d%% 的清理速度。%s 能全速工作。"
+ },
  "Clear a path to the turntable.": {
   "de": "Räum einen Weg zur Drehscheibe frei.",
   "es": "Abre camino hasta la plataforma giratoria.",

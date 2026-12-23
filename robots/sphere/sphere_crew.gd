@@ -221,6 +221,24 @@ var _smart_for: String = "?"
 var _smart: bool = false
 
 
+var _ground_for: String = "?"
+var _ground: float = 1.0
+
+
+## How fast a cleaner works on this planet's ground, of its own rate: a planet's "crew_work" (1 when
+## it names none, as on Verdance and Ochre). Frost, deep water and heavy scrap slow the robots made
+## elsewhere; the planet's own robot (Frost Plow, Dredger, Scrap Cutter) is built for it and is not.
+func ground_pace(type_id: String) -> float:
+	if _ground_for != planet_id:
+		_ground_for = planet_id
+		_ground = clampf(float(PlanetCfg.value(planet_id, "crew_work", 1.0)), 0.1, 1.0)
+	return 1.0 if _ground == 1.0 or PlanetRobots.planet_of(type_id) == planet_id else _ground
+
+
+func work_rate(type_id: String, tier: int) -> float:
+	return CrewRate.unit_rate(type_id, tier) * ground_pace(type_id)
+
+
 ## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
 ## repeat, a driver checking its bale is still there, Scoopies brushing their lane, deliveries
 ## that look at each yard's open work). On every planet unless its planet.json says
@@ -3004,7 +3022,7 @@ func _work(u: Dictionary, dt: float) -> void:
 		return
 	var upc: float = units_per(c)
 	var have: float = junk_left(c) * upc
-	var take: float = minf(have, CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt)
+	var take: float = minf(have, work_rate(str(u["type"]), int(u["tier"])) * dt)
 	var swept := work_cell(c, (have - take) / upc)
 	if swept >= 0.0:
 		# A large final piece can finish the hex ahead of the fractional
@@ -3070,7 +3088,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 		b.go_to_point(u["reach_at"])
 	var per_unit: float = units_per(c) / maxf(field.hex_total[c], 0.001)
 	var units: float = field.piece_vol[pid] * per_unit
-	u["acc"] = minf(float(u.get("acc", 0.0)) + CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt, units * 2.0)
+	u["acc"] = minf(float(u.get("acc", 0.0)) + work_rate(str(u["type"]), int(u["tier"])) * dt, units * 2.0)
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
 	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
@@ -3078,7 +3096,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	# ready for it (it used to dash to each piece at full speed and stand there waiting).
 	if not u.has("spd0"):
 		u["spd0"] = b.speed
-	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(CrewRate.unit_rate(str(u["type"]), int(u["tier"])), 0.001)
+	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(work_rate(str(u["type"]), int(u["tier"])), 0.001)
 	# On the lane the pace is the scoop's (an upgraded scoop takes pieces faster), not the calm top
 	# speed of the drive between hexes: capped there too, a Mk IV crew cleaned 18 hexes for 23.
 	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, maxf(float(u["spd0"]), SphereRobotKinds.stat_speed(str(u["type"]), int(u["tier"]))))
@@ -4112,7 +4130,7 @@ func to_dict() -> Dictionary:
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else CrewRate.unit_rate(u["type"], u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
 			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
 		if u.has("water"):
