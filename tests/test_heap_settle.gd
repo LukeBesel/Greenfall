@@ -308,6 +308,10 @@ func test_a_heaps_body_fits_it_from_the_start() -> void:
 			if want.is_empty():
 				continue
 			seen += 1
+			var first: PackedVector3Array = (cs.shape as ConvexPolygonShape3D).points
+			view.piles._stand(s, true)
+			view.piles._stand(s, true)
+			assert_eq((cs.shape as ConvexPolygonShape3D).points, first, "made again it is the same, not turned once more")
 			var top: float = -INF
 			for v: Vector3 in want:
 				top = maxf(top, v.y)
