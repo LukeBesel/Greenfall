@@ -183,6 +183,7 @@ func _apply_quality(preset: int) -> void:
 	var surface: Shader = load(ShaderPreheat.lake(_quality))
 	if _mat.shader != surface:
 		_mat.shader = surface
+	_mat.set_shader_parameter("ice", float((PlanetCfg.look(PlanetCfg.current_or("verdance")).get("ground", {}) as Dictionary).get("ice", 0.0)))  # [planet-world]
 	_mat.set_shader_parameter("ripple_far", DevHooks.get_f("water-ripple-far", RIPPLE_FAR[_quality]))
 
 

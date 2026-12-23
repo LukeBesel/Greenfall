@@ -16,6 +16,13 @@ uniform float tex_scale = 0.22;
 uniform vec3 tint_dirt = vec3(1.0);
 uniform vec3 tint_clean = vec3(1.0);
 uniform vec3 tint_grass = vec3(1.0);
+// [planet-world] Far trash from the air (dark bags, the common stuff, pale paper) and how white the
+// frost biome lies over the ground; per planet, data/planets/<id>/planet.json look.ground.
+uniform vec3 far_dark = vec3(0.07, 0.07, 0.08);
+uniform vec3 far_mid = vec3(0.4, 0.31, 0.22);
+uniform vec3 far_pale = vec3(0.6, 0.56, 0.48);
+uniform float frost_cover = 0.55;
+uniform float ice = 0.0;  // 1: open water is a sheet of pale ice (Rime)
 uniform sampler2D tex_paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool town_paving = false;
 // Garden Row's old service road. Great-circle normal and globe radius (zero
@@ -159,8 +166,8 @@ void fragment() {
 	float far_k = far_shell > 0.5 ? 1.0 : smoothstep(45.0, 95.0, length(VERTEX));
 	float tl = dot(tri(tex_rubble, wpos * 0.09, w), vec3(0.333));
 	float tl2 = dot(tri(tex_rubble, wpos * 0.23 + 3.7, w), vec3(0.333));
-	vec3 trash = mix(vec3(0.07, 0.07, 0.08), vec3(0.4, 0.31, 0.22), smoothstep(0.3, 0.46, tl));
-	trash = mix(trash, vec3(0.6, 0.56, 0.48), smoothstep(0.55, 0.66, tl2) * 0.7);  // [first-hour] was paler and wider: the far land read as bare sand from the air
+	vec3 trash = mix(far_dark, far_mid, smoothstep(0.3, 0.46, tl));
+	trash = mix(trash, far_pale, smoothstep(0.55, 0.66, tl2) * 0.7);  // [first-hour] was paler and wider: the far land read as bare sand from the air
 	// [first-hour] Owner's reference: dark, grimy, wet street ground, not bright orange dry dirt. The
 	// trashed ground sits darker and greyer (its warmth stays in the low sun and the rust).
 	dirt = mix(dirt, vec3(dot(dirt, vec3(0.3, 0.5, 0.2))) * vec3(0.92, 0.95, 1.0), 0.38) * 0.8;
@@ -221,7 +228,7 @@ void fragment() {
 	green = max(green, gcov);
 	vec3 col = mix(mix(clean, gcol, green), dirt, dirty);
 	// Biome tints (frost, dust, marsh) so regions read from orbit.
-	if (abs(biome - 5.0) < 0.5) col = mix(col, vec3(0.86, 0.9, 0.95), 0.55);
+	if (abs(biome - 5.0) < 0.5) col = mix(col, vec3(0.86, 0.9, 0.95), frost_cover);
 	else if (abs(biome - 4.0) < 0.5) col *= vec3(1.12, 0.98, 0.8);
 	else if (abs(biome - 3.0) < 0.5) col *= vec3(0.85, 0.95, 0.8);
 	float water = far_shell > 0.5 ? step(4.5, state) : smoothstep(0.45, 0.8, wet);  // [v1world] chunks: smooth wetness (UV2.y), not the warped owner's state
@@ -353,6 +360,13 @@ void fragment() {
 		if (moon_vis > 0.001) {
 			float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);
 			wem += vec3(0.62, 0.72, 1.0) * (pow(nm, mix(90.0, 260.0, c)) * mix(0.35, 1.3, c) + pow(nm, 24.0) * 0.05) * moon_vis * matte;
+		}
+		if (ice > 0.0) {  // [planet-world] a frozen lake: still, pale, snow blown over it, dark where it is deep
+			float drifted = smoothstep(0.42, 0.7, vnoise3(wpos * 0.045) * 0.7 + vnoise3(wpos * 0.21) * 0.3);
+			vec3 sheet = mix(vec3(0.42, 0.62, 0.78), vec3(0.16, 0.36, 0.56), deep * mix(0.5, 1.0, c));
+			wcol = mix(wcol, mix(sheet, vec3(0.8, 0.87, 0.94), drifted * 0.8), ice);
+			foam *= 1.0 - ice;
+			wem *= 1.0 - 0.75 * ice;
 		}
 		col = mix(col, mix(wcol, foam_c, foam * mix(0.3, 0.45, c)), ow);
 	}

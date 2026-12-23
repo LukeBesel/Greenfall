@@ -13,6 +13,12 @@ uniform sampler2D shell_b : filter_nearest;
 uniform sampler2D shell_c : filter_nearest, hint_default_black;  // [water] R = water dirt
 uniform int shell_w = 512;
 uniform sampler2D tex_noise : source_color, filter_linear_mipmap, repeat_enable;
+// [planet-world] Far trash and swept soil from orbit; per planet (SphereStreamer.far_look).
+uniform vec3 far_dark = vec3(0.11, 0.1, 0.1);
+uniform vec3 far_mid = vec3(0.44, 0.34, 0.24);
+uniform vec3 far_pale = vec3(0.7, 0.66, 0.56);
+uniform vec3 far_rust = vec3(0.52, 0.22, 0.14);
+uniform vec3 far_clean = vec3(0.56, 0.54, 0.40);
 uniform float outline = 0.38;
 uniform float glow = 1.0;
 
@@ -101,11 +107,11 @@ void fragment() {
 	// Three scales, so it reads at every height of the fall (blotches of heaps, streets of litter, specks).
 	float tn = dot(tri(tex_noise, wpos * 0.009, w), vec3(0.333)) * 0.55 + dot(tri(tex_noise, wpos * 0.045, w), vec3(0.333)) * 0.45;
 	float tn2 = dot(tri(tex_noise, wpos * 0.031, w), vec3(0.333)) * 0.5 + dot(tri(tex_noise, wpos * 0.13, w), vec3(0.333)) * 0.5;
-	vec3 trash = mix(vec3(0.11, 0.1, 0.1), vec3(0.44, 0.34, 0.24), smoothstep(0.38, 0.52, tn));
-	trash = mix(trash, vec3(0.7, 0.66, 0.56), smoothstep(0.52, 0.6, tn2) * 0.75);
-	trash = mix(trash, vec3(0.52, 0.22, 0.14), smoothstep(0.56, 0.62, tn) * 0.5);
+	vec3 trash = mix(far_dark, far_mid, smoothstep(0.38, 0.52, tn));
+	trash = mix(trash, far_pale, smoothstep(0.52, 0.6, tn2) * 0.75);
+	trash = mix(trash, far_rust, smoothstep(0.56, 0.62, tn) * 0.5);
 	dirt = mix(dirt * 0.65, trash, 0.72);
-	vec3 cleaned = mix(base, vec3(0.56, 0.54, 0.40), 0.7);  // fresh cleared soil
+	vec3 cleaned = mix(base, far_clean, 0.7);  // fresh cleared soil
 	// Greener the further it got: planted (light) -> restored (lush).
 	float gl = green / land;
 	vec3 grass = mix(vec3(0.50, 0.66, 0.26), vec3(0.14, 0.50, 0.20), smoothstep(0.3, 0.9, gl));
