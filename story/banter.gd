@@ -62,6 +62,7 @@ static func attach(p_world: Node) -> Banter:
 
 
 func _ready() -> void:
+	add_to_group("banter")
 	rng.randomize()
 	bubble = ThoughtBubble.new()
 	add_child(bubble)
@@ -194,7 +195,12 @@ static func _by_id(id: String) -> Dictionary:
 
 ## Play is free: no screen, film, flight, event, story step or lesson has the player.
 func play_free() -> bool:
-	if world == null or Loader.active or not Settings.companion_chats or not Settings.subtitles_enabled:
+	return Settings.companion_chats and Settings.subtitles_enabled and hands_free()
+
+
+## The same, whether or not the player wants to read small talk (story/odd_finds.gd).
+func hands_free() -> bool:
+	if world == null or Loader.active:
 		return false
 	var lumi := _lumi()
 	if lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree() or lumi.thermal.needs_gauge():
@@ -282,6 +288,23 @@ func play(m: Dictionary) -> void:
 	_next_beat()
 
 
+## One thought of Lumi's about something odd in his hands (story/odd_finds.gd, story/odd_bales.gd). It is no
+## small talk: nothing is ticked off, the next chat only waits a little. False: not now.
+func say(line: String) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+		return false
+	play({"id": "odd", "guest": true, "beats": [{"lumi": line}]})
+	return true
+
+
+## This moment has had its day (a later joke builds on it).
+static func mark_seen(id: String) -> void:
+	var seen: Array = st()["seen"]
+	if not id in seen:
+		seen.push_front(id)
+
+
 func _next_beat() -> void:
 	beat += 1
 	_shown = 0.0
@@ -331,6 +354,13 @@ func stop() -> void:
 		return
 	var id: String = playing["id"]
 	var s := st()
+	if playing.has("guest"):
+		var soon: float = float(s["t"]) + float(cfg().get("retry_s", 90.0))
+		s["next"] = maxf(float(s["next"]), soon)
+		s["last"] = maxf(float(s.get("last", 0.0)), soon - float(cfg().get("react_gap_s", 360.0)))
+		playing = {}
+		_quiet = 0.0
+		return
 	var told: bool = beat == (playing["beats"] as Array).size() - 1 and _shown >= HEARD_S
 	playing = {}
 	_quiet = 0.0

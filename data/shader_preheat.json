@@ -112,6 +112,9 @@
 		"{\"shading_mode\":0}": [
 			"100f"
 		],
+		"{\"transparency\":1}": [
+			"100f"
+		],
 		"{\"uv1_triplanar\":true}": [
 			"2000101f"
 		],

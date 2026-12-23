@@ -807,6 +807,7 @@ func _build_yard_systems() -> void:
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
 	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
+	await OddFinds.attach(self)  # the odd things in the trash and their crate (story/odd_finds.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]
@@ -1179,7 +1180,7 @@ func _refresh_home_obstacles() -> void:
 	var circles: Array = []
 	# The built telescope replaces YardSite's stand-in outside the prefab.
 	# Its parent stays visible, so also observe the actual model arriving.
-	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope"]:
+	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope", OddFinds.CRATE]:
 		var machine := w.get_node_or_null(id) as Node3D
 		if not machine:
 			continue

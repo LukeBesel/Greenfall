@@ -51,6 +51,10 @@ static func everything(host: Node) -> Dictionary:
 	out["scratched CD"] = CdFinds.build_cd.bind(true)
 	out["first CD"] = CdFinds.build_first_cd
 	out["old television"] = VisionTvs.build_tv
+	for d: Dictionary in OddFinds.cfg()["finds"]:
+		out["odd find " + str(d["id"])] = OddProps.build.bind(str(d["id"]))
+	for id: String in ["crate", "mat", "gnome_hat", "teddy_arm"]:
+		out["odd " + id] = OddProps.build.bind(id)
 	for s: Dictionary in Contracts.shop():
 		if str(s.get("kind", "")) == "livery":
 			out["robot extra " + str(s["id"])] = Liveries.build.bind(str(s["id"]))
