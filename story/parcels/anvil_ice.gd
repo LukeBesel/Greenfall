@@ -215,6 +215,11 @@ func stand() -> void:
 	if _spring == null:
 		_build()
 	_sweep()
+	_set_new_pot()
+
+
+## The empty pot with the fresh number, once the water runs.
+func _set_new_pot() -> void:
 	if _new_pot == null and WorldParcels.at(def) == "done" and not _hide_new:
 		_new_pot = Props.pot(Props.POTS + 1, true)
 		_spring.add_child(_new_pot)
@@ -619,7 +624,7 @@ func _close_up() -> void:
 	get_tree().create_timer(DARK_S).timeout.connect(func() -> void:
 		_hide_new = false
 		if _spring != null:
-			stand())
+			_set_new_pot())
 	var x: Transform3D = _spring.global_transform
 	await finish(x * Vector3(4.6, 2.5, 8.0), x * Vector3(12.6, 1.9, 7.2), x * Vector3(10.6, 0.7, 1.5))
 	if _trail != null:
