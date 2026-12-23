@@ -295,7 +295,7 @@ func test_the_switch_is_left_to_the_player() -> void:
 
 ## OH-3 on a straight road made by hand, as in test_ochre_last_haul.gd.
 func _truck(land: OchreHinter, snags: Array) -> OchreLastHaul:
-	GameState.flags = {OchreLampLine.DONE: true}
+	GameState.flags = {"ochre_line_open": true, OchreLampLine.DONE: true}
 	GameState.stats = {}
 	var haul: OchreLastHaul = _line(land)._haul
 	haul.set_process(false)
@@ -319,7 +319,7 @@ func _drive(haul: OchreLastHaul, seconds: float) -> void:
 
 
 func test_a_drive_finished_for_the_player_is_saved_as_if_driven() -> void:
-	GameState.flags = {OchreLampLine.DONE: true}
+	GameState.flags = {"ochre_line_open": true, OchreLampLine.DONE: true}
 	var first: OchreLampLine = _lamps()
 	var land: OchreHinter = first.land
 	first.free()
@@ -345,7 +345,7 @@ func test_a_drive_finished_for_the_player_is_saved_as_if_driven() -> void:
 
 
 func test_a_fallen_crate_is_back_on_the_bed_after_a_skip() -> void:
-	GameState.flags = {OchreLampLine.DONE: true}
+	GameState.flags = {"ochre_line_open": true, OchreLampLine.DONE: true}
 	var first: OchreLampLine = _lamps()
 	var land: OchreHinter = first.land
 	first.free()
