@@ -64,7 +64,7 @@ func test_paid_ochre_crew_clears_the_landing_job_during_absence_without_extra_pa
 	assert_eq(_sm.region_counts(0), Vector2i(3, 8))
 	assert_eq(GameState.stats.hexes_cleaned, 0)
 	obj.restore_away_hexes(_sm)
-	assert_eq(obj.current().id, "hub_fly_2")
+	assert_eq(obj.current().id, "tower")
 	assert_eq(int(GameState.flags.objective_step), 1)
 	assert_eq(obj.value_of(step), 3.0)
 	var cells := SphereCells.new(_sm.cells.n)
@@ -73,7 +73,7 @@ func test_paid_ochre_crew_clears_the_landing_job_during_absence_without_extra_pa
 	var replay := _card("ochre")
 	replay.restore_away_hexes(_sm)
 	replay.restore_away_hexes(_sm)
-	assert_eq(replay.current().id, "hub_fly_2")
+	assert_eq(replay.current().id, "tower")
 	assert_eq(GameState.stats.hexes_cleaned, 0)
 	assert_eq(GameState.orbit.hexes_paid, {})
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 4000.0, 0.0001)
@@ -129,7 +129,7 @@ func test_only_work_since_arrival_combines_with_live_pay_on_return() -> void:
 	assert_eq(obj.progress()[1], "2 / 3")
 	_cleared(4)
 	obj.restore_away_hexes(_sm)
-	assert_eq(obj.current().id, "hub_fly_2")
+	assert_eq(obj.current().id, "tower")
 	assert_eq(GameState.stats.hexes_cleaned, 1)
 
 
@@ -167,7 +167,7 @@ func test_legacy_spotless_depot_moves_on_but_unmeasured_or_wrong_region_does_not
 	assert_eq(obj.progress()[1], "0 / 3")
 	_sm.planet_id = "ochre"
 	obj.restore_away_hexes(_sm)
-	assert_eq(obj.current().id, "hub_fly_2")
+	assert_eq(obj.current().id, "tower")
 	assert_eq(GameState.stats.hexes_cleaned, 0)
 
 
@@ -299,3 +299,17 @@ func test_ten_robot_goal_follows_the_local_plot_order_and_release() -> void:
 	assert_eq(obj.current()._bay_site, "2")
 	assert_eq(obj.bench_row(), ["bots", "build_scoopie"])
 	assert_eq(obj.current().id, "tw_crew10")
+
+
+## A save from before the signal tower was a step comes back to it when the mast is not up yet, and
+## goes past it when it is.
+func test_a_save_from_before_the_tower_step_lands_on_the_right_step(id: String = use_parameters(["ochre", "rime", "anvil"])) -> void:
+	for built: int in [0, 1]:
+		GameState.flags = {"objectives_v2": true, "local_route_v1": true, "objective_step": 1, "onboard_brief": true, "signal_tower": built}
+		GameState.stats = {"hexes_cleaned": 5}
+		_sm.planet_id = id
+		HubPlan.active_planet = id
+		PlanetCfg.current = id
+		var obj: Objectives = add_child_autofree(Objectives.new())
+		assert_eq(str(obj.current().id), "hub_fly_2" if built else "tower", id)
+		assert_true(GameState.flags.local_route_v2)
