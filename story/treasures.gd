@@ -13,6 +13,7 @@ const PATH: String = "res://data/treasures.json"
 const AMBER := Color(1.0, 0.702, 0.259)  # #ffb342: the one next step / usable
 const GLINT_PERIOD_S: float = 5.5
 const LIFT_S: float = 0.8
+const LETTER_S: float = 2.5  # from the last pickup to the set's letter
 ## Drawn a little bigger than the models so they read from the play camera.
 const WORLD_SCALE: float = 1.35
 
@@ -27,6 +28,7 @@ var placed: Array[Dictionary] = []  # {id, def, node, hex, glint}
 var _t: float = 0.0
 var _poll: float = 0.0
 var _dev_use: Dictionary = {}
+var _letter_s: float = -1.0  # until the set's letter may open; below 0: none waits
 
 
 # --- Data (static: the shelf and the tests read it without a world) ----------------------
@@ -168,6 +170,8 @@ static func is_kept(id: String) -> bool:
 
 func setup() -> void:
 	planet = _planet_id()
+	if GameState.flags.has("treasures_letter_due_%s" % planet):  # the game was closed, or Lumi flew on, before it could open
+		_letter_s = LETTER_S
 	if hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
 		Museum.attach.call_deferred(world)
 	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
@@ -353,6 +357,10 @@ func _process(delta: float) -> void:
 	if _poll <= 0.0:
 		_poll = 0.5
 		_refresh()
+	if _letter_s >= 0.0:
+		_letter_s = maxf(0.0, _letter_s - delta)
+		if _letter_s <= 0.0 and _screen_free():
+			_open_set_letter()
 	if not _dev_use.is_empty() and DevHooks._elapsed >= DevHooks.get_f("treasure-use", 1.0) - 12.0 and not bool(_dev_use.get("moved", false)):
 		_dev_use["moved"] = true
 		_dev_go(str(_dev_use["id"]))  # again: a hop may have moved Lumi since
@@ -468,8 +476,9 @@ func _kept(e: Dictionary) -> void:
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
 	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
-	if set_done(planet):
-		_open_set_letter.call_deferred()
+	if set_done(planet) and not bool(GameState.flags.get("treasures_set_%s" % planet, false)):
+		GameState.flags["treasures_letter_due_%s" % planet] = true
+		_letter_s = LETTER_S
 
 
 func _kept_cd(song_id: String) -> void:
@@ -489,13 +498,20 @@ static func _sfx(sound: String, pitch: float, db: float, old: String, old_pitch:
 		Audio.play(old, old_pitch, old_db)
 
 
+## No screen, story film or flight. The letter came up over the map or Juno's pages, and closing it
+## took the pointer from them (under a film it gave Lumi his controls back).
+func _screen_free() -> bool:
+	if not is_instance_valid(world) or (world.has_method("any_screen_open") and bool(world.call("any_screen_open"))):
+		return false
+	var d: HomewardDirector = HomewardDirector.of(world)
+	return d == null or d._quiet()
+
+
 ## The last of a planet's treasures: its letter opens once, a moment after the pickup.
 func _open_set_letter() -> void:
-	var key: String = "treasures_set_%s" % planet
-	if bool(GameState.flags.get(key, false)):
-		return
-	GameState.flags[key] = true
-	await get_tree().create_timer(2.5, false).timeout
+	_letter_s = -1.0
+	GameState.flags["treasures_set_%s" % planet] = true
+	GameState.flags.erase("treasures_letter_due_%s" % planet)
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
 	if doc.is_empty() or dv == null:
