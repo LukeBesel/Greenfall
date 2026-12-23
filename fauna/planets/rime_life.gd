@@ -89,6 +89,18 @@ static func on_snow(fa: Fauna, p: Vector3, ground: float) -> float:
 	return maxf(ground, s.height(q))
 
 
+## The blocks of ice pushed up round a base have no colliders, and on a drift the prop scan misses them.
+static func add_ice(fa: Fauna, space: FaunaSpace) -> void:
+	on_snow(fa, Vector3.ZERO, 0.0)
+	var s := fa._snow as Snow
+	if s == null or not is_instance_valid(s.site):
+		return
+	var back: Transform3D = s.to_site.affine_inverse()
+	for c: Vector3 in s.site.get("ice_spots"):
+		var p: Vector3 = back * Vector3(c.x, 0.0, c.y)
+		space.add_disc(Vector2(p.x, p.z), c.z)
+
+
 ## Warm places within reach of p, nearest first: Vector4(x, y, z, metres to stay clear of its middle).
 static func warm_places(fa: Fauna, p: Vector3, reach: float) -> Array:
 	var out: Array = []

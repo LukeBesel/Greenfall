@@ -56,6 +56,7 @@ var _pools_mi: Array[MeshInstance3D] = []
 var _steam: Array[CPUParticles3D] = []
 var _decks: Array[Vector3] = []
 var _ice_bounds: Array[AABB] = []
+var ice_spots: Array[Vector3] = []  # x, z, half width of each lasting block of ice: animals walk round them
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
@@ -804,6 +805,9 @@ func _room_for_debris(p: Vector3, radius: float) -> bool:
 
 func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void:
 	_ice_bounds.append(xf * mesh.get_aabb())
+	if group == "always":
+		var bb: AABB = _ice_bounds[-1]
+		ice_spots.append(Vector3(bb.get_center().x, bb.get_center().z, (bb.size.x + bb.size.z) * 0.21))
 	if not _ice_b.has(group):
 		_ice_b[group] = PropBatch.Batch.new()
 	(_ice_b[group] as PropBatch.Batch).add(mesh, xf, mat)

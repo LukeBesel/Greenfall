@@ -889,6 +889,7 @@ func _ensure_space() -> void:
 	space = sp
 	var t0: int = Time.get_ticks_usec()
 	var n: int = space.scan(world, skip)
+	RIME.add_ice(self, space)
 	_space_done = _globe  # an empty result is a result too (it rescanned on every call)
 	if DevHooks.has("fauna-debug") or DevHooks.has("fauna-report"):
 		print("[fauna] space: %d props, %d cells, %d perches, %.1f ms" % [n, space.cells.size(), space.perches.size(), (Time.get_ticks_usec() - t0) / 1000.0])
@@ -908,6 +909,7 @@ func _space_step() -> void:
 		return
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
+		RIME.add_ice(self, _space_next)
 		space = _space_next
 		_space_next = null
 	Hitch.mark("fauna space scan", h)

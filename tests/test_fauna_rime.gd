@@ -78,3 +78,19 @@ func test_they_stand_on_a_bases_snow() -> void:
 	assert_lt(off / 200.0, 0.06, "close to the drawn snow")
 	assert_gt(top, 0.5, "there are drifts to stand on")
 	assert_eq(RIME.on_snow(fa, Vector3(60, 0, 0), 0.25), 0.25, "past the snow: the ground")
+
+
+func test_the_ice_blocks_of_a_base_are_in_the_way() -> void:
+	var site: RimeHubSite = RimeHubSite.new()
+	add_child_autofree(site)
+	site._make("hub_camp", 5, 44.0)
+	var fa: Fauna = autofree(Fauna.new())
+	var s := RIME.Snow.new()
+	s.site = site
+	fa._snow = s
+	var space := FaunaSpace.new()
+	RIME.add_ice(fa, space)
+	assert_gt(site.ice_spots.size(), 20)
+	var c: Vector3 = site.ice_spots[0]
+	assert_true(space.blocked(Vector3(c.x, 0, c.y), 0.2))
+	assert_lt(space.cells.size(), 5000, "room is left to walk")
