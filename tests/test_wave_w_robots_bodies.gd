@@ -91,6 +91,35 @@ func test_bodies_follow_lumi_to_the_robots_beside_her() -> void:
 	assert_eq(crew.near_count(), 3)
 
 
+func test_no_robot_vanishes_close_to_lumi_while_she_walks() -> void:
+	var crew := _crew(2)
+	var behind := _put(crew, 10.0)
+	var mid := _put(crew, 30.0)
+	var ahead := _put(crew, 45.0)
+	assert_null(ahead["bot"])
+	_walk(crew, 75.0)
+	_run(crew, 3.0)
+	assert_not_null(behind["bot"], "65 m away it is still in plain sight")
+	assert_not_null(mid["bot"])
+	assert_null(ahead["bot"])
+	_walk(crew, 95.0)
+	_run(crew, 3.0)
+	assert_null(behind["bot"], "85 m away it may go")
+	assert_not_null(mid["bot"])
+	assert_not_null(ahead["bot"])
+	assert_eq(crew.near_count(), 2)
+
+
+func test_a_hired_robot_has_a_body_also_in_a_tight_crowd() -> void:
+	var crew := _crew(2)
+	_put(crew, 20.0)
+	var far := _put(crew, 50.0)
+	var hired := _put(crew, 6.0)
+	assert_not_null(hired["bot"])
+	assert_null(far["bot"])
+	assert_eq(crew.near_count(), 2)
+
+
 func test_the_robot_that_waits_for_help_can_be_seen() -> void:
 	var crew := _crew(2)
 	_walk(crew, 170.0)
@@ -107,8 +136,8 @@ func test_the_robot_that_waits_for_help_can_be_seen() -> void:
 
 func test_two_robots_about_as_far_away_do_not_trade_a_body_back_and_forth() -> void:
 	var crew := _crew(1)
-	var first := _put(crew, -70.0)
-	var second := _put(crew, 60.0)
+	var first := _put(crew, -120.0)
+	var second := _put(crew, 110.0)
 	var body: Variant = first["bot"]
 	assert_not_null(body)
 	_run(crew, 5.0)

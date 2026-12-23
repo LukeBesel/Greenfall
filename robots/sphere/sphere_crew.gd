@@ -2654,18 +2654,21 @@ func _enforce_budget() -> void:
 ## at the same distance would trade for ever.
 const TRADE_M: float = 20.0
 const TRADE_EVERY_S: float = 1.0
+## While Lumi walks a robot nearer than this never gives its body up: it would vanish in plain sight.
+const TRADE_FAR_M: float = 80.0
 
 
 ## Whether a robot `dist` m from Lumi gets a body. With every body taken the farthest robot gives
 ## its own up for one clearly closer. They went to whoever came first and stayed there: in a crew
 ## past max_near a robot just hired, or stuck and waiting for Lumi's help, could not be seen.
-func _room_for(dist: float) -> bool:
+## `least`: how far away (m) that farthest robot has to be.
+func _room_for(dist: float, least: float = 0.0) -> bool:
 	if dist >= PROMOTE_M:
 		return false
 	if near_count() < max_near:
 		return true
 	var far: Dictionary = {}
-	var most: float = dist + TRADE_M
+	var most: float = maxf(dist + TRADE_M, least)
 	for u: Dictionary in _near_list:
 		if is_same(u, rescue) or str(u["mode"]) in ["hello", "passenger"]:
 			continue
@@ -2697,9 +2700,9 @@ func _trade_bodies(delta: float) -> void:
 		if d > closest:
 			closest = d
 			best = u
-	if best.is_empty() or not _room_for(_focus_dist(unit_dir(best))):
+	if best.is_empty() or not _room_for(_focus_dist(unit_dir(best)), TRADE_FAR_M):
 		return
-	_trade_at = _t + 0.1
+	_trade_at = _t + 0.25
 	# The time since its last far step is still its own (_far_work_wait: up to 8 s). This frame's
 	# share comes with the near robots right after.
 	var dt: float = _t - delta - float(best.get("far_t", _t))
