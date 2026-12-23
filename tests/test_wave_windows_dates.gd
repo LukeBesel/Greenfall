@@ -1,6 +1,6 @@
 extends GutTest
-## A photo's time and an achievement's date are the player's own, like "last played" on the title: they
-## were shown in UTC, so a photo taken at 20:00 in Berlin said 18:00, and an evening's achievement in
+## A photo's time, an achievement's date and the time of a save to recover are the player's own, like
+## "last played" on the title: they were shown in UTC, so a photo taken at 20:00 in Berlin said 18:00, and an evening's achievement in
 ## America had the next day's date. (On a computer set to UTC there is no difference to see.)
 
 var _flags: Dictionary
@@ -38,6 +38,25 @@ func test_an_achievement_has_the_players_date() -> void:
 	var card: Button = autofree(book._achievement_card(Achievements.def("home_landed")))
 	var day := Time.get_date_string_from_unix_time(midnight if bias >= 0 else midnight - 1)
 	assert_true(_texts(card).any(func(t: String) -> bool: return t.ends_with(day)), "%s in %s" % [day, _texts(card)])
+
+
+## The Profiles page with one planet to recover, saved at `saved`.
+class Recovery extends ProfilePicker:
+	var saved := 0.0
+
+	func _recoverable() -> Array:
+		return [{"status": "offer", "planet": "verdance", "slot": 1, "facts": {"saved_unix": saved, "time_played": 3600.0}}]
+
+
+func test_a_save_to_recover_shows_the_time_on_the_players_clock() -> void:
+	var picker := Recovery.new()
+	add_child_autofree(picker)
+	var clock: Array[String] = [Time.get_datetime_string_from_system(false, true)]
+	picker.saved = Time.get_unix_time_from_system()
+	picker._recover(1)
+	clock.append(Time.get_datetime_string_from_system(false, true))
+	var lines: Array = picker.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
+	assert_true(lines.any(func(t: String) -> bool: return t.contains(clock[0]) or t.contains(clock[1])), "%s in %s" % [clock[0], lines])
 
 
 func _texts(n: Node) -> Array[String]:
