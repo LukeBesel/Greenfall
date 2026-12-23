@@ -67,13 +67,24 @@ func _ready() -> void:
 	_steel = Mats.metal("dark_steel")
 	_build_pad()
 	var hp: Vector3 = hopper_pos()
-	var main: Array[Vector3] = [hp + Vector3(-PAD_HALF - 0.05, 0.16, 0), hp + Vector3(-2.0, 0.52, 0), Vector3(1.25, 0.52, hp.z)]
+	var main: Array[Vector3] = [hp + Vector3(-PAD_HALF - 0.05, 0.16, 0), hp + Vector3(-2.0, 0.52, 0), Vector3.ZERO]
+	main[2] = scale_end(main[1])
 	_add_line(main, "depot")
 	YardArt.kitify(self)  # [yard] bevelled kit parts and shaders
 
 
 func hopper_pos() -> Vector3:
-	return Stations.HOPPER_POS
+	return stations.hopper_at if stations else Stations.HOPPER_POS
+
+
+## Where the belt from `from` lets go of its bales: over the scale's rim, on the side it comes from.
+## At a base laid out like the first one the belt passes the bin, so it ends on the far side from it.
+static func scale_end(from: Vector3) -> Vector3:
+	var c: Vector3 = Stations.SCALE_POS
+	if from.z > c.z + 1.0 and from.x > 0.0:
+		return Vector3(1.25, from.y, c.z + 1.1)
+	var d: Vector3 = Vector3(from.x - c.x, 0, from.z - c.z).normalized() * 1.6
+	return Vector3(c.x + d.x, from.y, c.z + d.z)
 
 
 func pad_contains(p: Vector3) -> bool:

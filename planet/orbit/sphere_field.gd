@@ -33,7 +33,7 @@ const FLAT_DISTRICT_HEXES: float = 61.0  # a radius-4 flat district: landmark co
 const FLAT_HEX_VOL: float = 407.0
 const FLAT_LAKE_VOL: float = 75.0  # a flat lake hex: 70-110 floaters of ~0.8
 const FLAT_BITE_VOL: float = 1.22
-const PILE_EMBED := Vector2(0.86, 1.03)  # a heap's own pieces lie in its skin (TrashPileView fills the inside)
+const PILE_EMBED := Vector2(0.86, 1.03)  # > 0 marks a piece stacked in a heap (its height is piece_rest)
 const FLOATERS: Array = [["plastic", "plastic_bottle_gallon"], ["plastic", "bleach_bottle"], ["plastic", "trashbag"], ["plastic", "multi_cleaner_bottle"], ["rubber", "rubber_duck_toy"], ["rubber", "old_tyre"], ["rubber", "dirty_football"], ["glass", "wine_bottles_01"], ["paper", "cardboard_box_01"], ["plastic", "plastic_crate_01"]]
 const LYING_FLOATERS: Array = ["plastic_bottle_gallon", "bleach_bottle", "multi_cleaner_bottle", "old_tyre", "wine_bottles_01"]
 
@@ -46,6 +46,7 @@ var _type_w: Array[float] = []
 var _type_wsum: float = 0.0
 var _lift_cache: Dictionary = {}  # model id -> [upright lift, lying lift]
 var piece_lift := PackedFloat32Array()  # [orbB] rest offset above the ground (before the pile)
+var piece_rest := PackedFloat32Array()  # a heap's piece: how high its underside lies on what is under it (TrashPiles.stack)
 var piece_model_vol := PackedFloat32Array()  # [orbB] the model's own volume (piece_vol is scaled for pacing)
 var landmark_defs: Array = []   # [{id, count}] (Economy.landmarks_for(biome))
 var locked_biomes: Dictionary = {}  # biome index -> true: those cells stay locked
@@ -365,7 +366,7 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 			in_pile = false
 			heap = null
 		var models: Array = Economy.junk_types[Economy.junk_ids[ti]].get("models", [])
-		var mdl: Dictionary = _pick_model(rng, models) if not models.is_empty() else {}
+		var mdl: Dictionary = (_pick_heap_model(rng, models, heap, cell * 4096 + k) if heap != null else _pick_model(rng, models)) if not models.is_empty() else {}
 		if not biome_set.is_empty() and not mdl.is_empty():  # [planet-looks] the planet's own junk (own RNG: the main draws never shift)
 			mdl = biome_model(mdl, Economy.junk_ids[ti], cell, cell * 4096 + k)  # keyed by cell and slot: the same swap after a reload
 		if small_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.MEDIUM_VOL:  # [v1yard] no big items at the start; [v2feel] nor medium: all liftable at Lift 0
@@ -385,9 +386,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		var b := Basis(lf.y, rng.randf() * TAU) * lf
 		if lie:
 			b = Basis(b.x, PI * 0.5) * b
-		if in_pile:  # heaped junk leans every which way
-			b = Basis(b.z, rng.randf_range(-0.5, 0.5)) * b
-			b = Basis(lf.x * sin(a) - lf.z * cos(a), -0.55 * r / heap.shape.z) * b  # and with the slope
+		if in_pile:  # heaped junk leans every which way (and with the heap's side: _restack)
+			b = Basis(b.z, rng.randf_range(-0.5, 0.5) * 0.5) * b
 		b = b.scaled(Vector3.ONE * sc)
 		var lift: float = float(_lifts(mid)[1 if lie else 0]) * sc - 0.02
 		var pid: int = _add_piece(cell, d, b, lift, ti, mid, 1 if lie else 0, vol, sc, rng.randf_range(PILE_EMBED.x, PILE_EMBED.y) if in_pile else 0.0)
@@ -397,6 +397,7 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 		out.append(pid)
 		vol_sum += vol
 	hex_pieces[cell] = out
+	_build_piles(cell, heaps, out, lm_at if not lm.is_empty() else Vector2.INF, lm_clear)
 	# The cell's ledger in volume: total so that left / total stays the cell's junk fraction.
 	_scale_cell(out, vol_sum, FLAT_HEX_VOL)
 	var gone: float = FLAT_HEX_VOL * (1.0 - left)  # [o167] the part already cleared
@@ -425,6 +426,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 	hex_left[cell] = FLAT_HEX_VOL * left
 	hex_total[cell] = FLAT_HEX_VOL
 	if left < 1.0:
+		for p: TrashPiles.Pile in heaps:
+			p.dirty = true
 		resettle(cell)
 	materialized[cell] = 1
 	_mz_cell = -1
@@ -470,6 +473,8 @@ var _defer_leftover: bool = false
 
 func remove_piece(pid: int) -> bool:
 	var flipped: bool = super(pid)
+	if _piece_pile.has(pid):
+		(_piece_pile[pid] as TrashPiles.Pile).dirty = true
 	if flipped and not counts_hex(piece_hex[pid]):
 		cleaned_count -= 1  # [opus O038] HexField counts every flip; lakes and hub ground never count
 	if not flipped and not _defer_leftover and pid >= 0 and pid < piece_hex.size():
@@ -624,6 +629,7 @@ func _add_piece(cell: int, d: Vector3, b: Basis, lift: float, ti: int, mid: Stri
 	piece_embed.append(embed)
 	piece_alive.append(1)
 	piece_lift.append(lift)
+	piece_rest.append(0.0)
 	piece_model_vol.append(vol)
 	piece_xf.append(Transform3D(b, Vector3.ZERO))
 	_seat(pid, d)
@@ -638,7 +644,7 @@ func _seat(pid: int, d: Vector3) -> void:
 		base -= d * SphereWater.BELOW_LAND  # [v1world] floaters ride the lake surface (was the bed, water_drop down)
 	var pos: Vector3 = base + d * piece_lift[pid]
 	if piece_embed[pid] > 0.0:
-		pos += d * ground_height(cell, base) * piece_embed[pid]
+		pos += d * piece_rest[pid]
 	piece_pos[pid] = pos
 	var xf: Transform3D = piece_xf[pid]
 	xf.origin = pos
@@ -692,6 +698,8 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
 		xf.basis = Basis(Quaternion(d0, d)) * xf.basis
 		piece_xf[pid] = xf
 		piece_embed[pid] = 0.0  # off its heap: on the plain ground
+		if _piece_pile.has(pid):
+			(_piece_pile[pid] as TrashPiles.Pile).dirty = true
 		_seat(pid, d)
 		moved.append(pid)
 	if not dropped.is_empty():  # out of the cell's list too
@@ -706,17 +714,192 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
 var _mz_recheck: bool = false  # [v6qa] keep-out grew while the cell in progress was being laid
 
 
-## Re-seat a cell's remaining pieces on its (shrinking) piles. Returns the pieces that moved.
+## A cell's heaps that lost pieces are stacked again: what lay on a piece that went comes down.
+## Returns the pieces that moved.
 func resettle(cell: int) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	if (hex_piles[cell] as Array).is_empty():
 		return out
 	_count_piles(cell)
-	for pid: int in pieces_in(cell):
-		if piece_alive[pid] == 1 and piece_embed[pid] > 0.0:
-			_seat(pid, piece_pos[pid].normalized())
-			out.append(pid)
+	for p: TrashPiles.Pile in piles_of(cell):
+		if p.dirty:
+			out.append_array(_restack(p))
 	return out
+
+
+## Whether a heap of the cell waits to be stacked again (pieces went while nobody looked).
+func piles_dirty(cell: int) -> bool:
+	for shape: Vector4 in hex_piles[cell]:
+		var p: TrashPiles.Pile = (_cell_piles.get(cell, {}) as Dictionary).get(shape)
+		if p != null and p.dirty:
+			return true
+	return false
+
+
+## Makes real heaps of a new cell's heap pieces. Each heap is as wide as its pieces fill
+## (data/trash_piles.json "aspect", "pack"), never wider than the ground kept for it; its pieces
+## are drawn in toward its middle ("bunch") and stacked, big ones first. Loose pieces that would
+## lie under a heap are moved to its foot, so none is hidden inside.
+func _build_piles(cell: int, heaps: Array[TrashPiles.Pile], out: PackedInt32Array, lm_at: Vector2, lm_clear: float) -> void:
+	if heaps.is_empty():
+		return
+	var cfg: Dictionary = TrashPiles.data()
+	var ctr: Vector3 = grid.centers[cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	for p: TrashPiles.Pile in heaps:
+		var mid := Vector2(p.shape.x, p.shape.y)
+		var mine: Array = []
+		var vol: float = 0.0
+		for pid: int in out:
+			if _piece_pile.get(pid) != p or piece_embed[pid] <= 0.0:
+				continue
+			var dim: Vector2 = _lying_size(pid)
+			vol += PI * dim.x * dim.x * dim.y * TrashPiles.PRESS
+			mine.append([dim.x * dim.x * dim.y * (0.75 + 0.5 * fposmod(pid * 0.618, 1.0)), pid, dim])
+		mine.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0] or (x[0] == y[0] and x[1] < y[1]))
+		# Dropped in a narrow heap first; TrashPiles.lay lets them slide out to the width they need.
+		var start: float = clampf(pow(3.0 * vol / (float(cfg["aspect"]) * PI), 1.0 / 3.0), 0.4, p.shape.z)
+		for e: Array in mine:
+			var pid: int = e[1]
+			var dim: Vector2 = e[2]
+			var rel: Vector3 = piece_pos[pid].normalized() - ctr  # cell_local, with the frame at hand
+			var l: Vector2 = Vector2(rel.dot(f.x), rel.dot(f.z)) * grid.radius_m - mid
+			var q: float = clampf(l.length() / (p.shape.z * 0.94), 0.0, 1.0)
+			p.pids.append(pid)
+			p.at.append((l.normalized() if l.length() > 0.001 else Vector2.RIGHT) * pow(q, float(cfg["bunch"])) * start)
+			p.foot.append(dim.x)
+			p.thick.append(dim.y)
+		TrashPiles.lay(p, p.shape.z, float(cfg["repose"]))
+		# Heaped junk is the big stuff: the whole stack is drawn larger, pieces and places alike (so
+		# it stays a stack), until it fills the ground kept for it. Looks only: volumes stay.
+		var grow: float = clampf(p.shape.z * float(cfg.get("fill_room", 1.0)) / maxf(p.reach, 0.1), 1.0, float(cfg.get("piece_scale", 1.0)))
+		if grow > 1.001:
+			for i: int in p.pids.size():
+				var pid: int = p.pids[i]
+				p.at[i] *= grow
+				p.foot[i] *= grow
+				p.thick[i] *= grow
+				piece_scale[pid] *= grow
+				piece_lift[pid] = (piece_lift[pid] + 0.02) * grow - 0.02
+				var sxf: Transform3D = piece_xf[pid]
+				sxf.basis = sxf.basis.scaled(Vector3.ONE * grow)
+				piece_xf[pid] = sxf
+			p.reach *= grow
+			p.half = 0.0  # the height map is laid out again for the larger stack (_restack below)
+		for i: int in p.pids.size():
+			var to: Vector2 = mid + p.at[i]
+			var pid: int = p.pids[i]  # turned to its new spot; _restack below seats it (one ground lookup, not two)
+			var d: Vector3 = into_cell(cell, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+			var xf: Transform3D = piece_xf[pid]
+			xf.basis = Basis(Quaternion(piece_pos[pid].normalized(), d)) * xf.basis
+			piece_xf[pid] = xf
+			piece_pos[pid] = d * piece_pos[pid].length()
+	if hex_water[cell] == 0:
+		for pid: int in out:
+			if piece_embed[pid] > 0.0:
+				continue
+			var rel: Vector3 = piece_pos[pid].normalized() - ctr
+			var at: Vector2 = Vector2(rel.dot(f.x), rel.dot(f.z)) * grid.radius_m
+			for p: TrashPiles.Pile in heaps:
+				var mid := Vector2(p.shape.x, p.shape.y)
+				var l: Vector2 = at - mid
+				var lim: float = p.shape.z * 1.8
+				if l.length() >= lim or l.length() < 0.001:
+					continue
+				var to: Vector2 = mid + l.normalized() * (p.reach + (lim - p.reach) * pow(l.length() / lim, float(cfg["skirt_pull"])))
+				var d: Vector3 = into_cell(cell, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+				if (keep_out.is_valid() and bool(keep_out.call(d))) or to.distance_to(lm_at) < lm_clear:
+					continue
+				var clear: bool = true
+				for o: TrashPiles.Pile in heaps:
+					clear = clear and (o == p or to.distance_to(Vector2(o.shape.x, o.shape.y)) > o.reach)
+				if clear:
+					_move_to(pid, d)
+					break
+	for p: TrashPiles.Pile in heaps:
+		_restack(p, true)
+
+
+## Half the width and the height (m) of a piece as it lies.
+func _lying_size(pid: int) -> Vector2:
+	var mid: String = piece_model[pid]
+	if mid == "" or not AssetLib.has_mesh(mid):
+		return Vector2(0.12, 0.12)
+	var s: Vector3 = AssetLib.model_aabb(mid).size * piece_scale[pid]
+	if piece_pose[pid] != 0:
+		return Vector2(0.5 * sqrt(s.x * s.y), s.z)
+	return Vector2(0.5 * sqrt(s.x * s.z), s.y)
+
+
+## A new piece to another spot of its cell, turned with the ground there.
+func _move_to(pid: int, d: Vector3) -> void:
+	var xf: Transform3D = piece_xf[pid]
+	xf.basis = Basis(Quaternion(piece_pos[pid].normalized(), d)) * xf.basis
+	piece_xf[pid] = xf
+	_seat(pid, d)
+
+
+## Set by the view: Callable(pile, on) -> each piece's rest height by the meshes it draws, or an
+## empty array where it does not draw the heap (SphereJunkView.settle_pile).
+var heap_settle: Callable
+
+
+## A heap's piece moves `by` m along the ground (cell frame) as the heap spreads (HeapSettle.spread).
+func shift_heap_piece(p: TrashPiles.Pile, i: int, by: Vector2) -> void:
+	var pid: int = p.pids[i]
+	p.at[i] += by
+	var ctr: Vector3 = grid.centers[p.cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	var to: Vector2 = Vector2(p.shape.x, p.shape.y) + p.at[i]
+	_move_to(pid, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+
+
+## Every heap of the cell stacked again (the view has just shown it: by the drawn shapes now).
+func restack_cell(cell: int) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if (hex_piles[cell] as Array).is_empty():
+		return out
+	for p: TrashPiles.Pile in piles_of(cell):
+		if not p.pids.is_empty():
+			out.append_array(_restack(p))
+	return out
+
+
+## Stacks a heap's pieces again (TrashPiles.stack) and seats the ones whose height changed.
+## lean: a new heap, its pieces also tip with the side they lie on. Returns the pieces that moved.
+func _restack(p: TrashPiles.Pile, lean: bool = false) -> PackedInt32Array:
+	var moved := PackedInt32Array()
+	p.dirty = false
+	var on := PackedByteArray()
+	on.resize(p.pids.size())
+	for i: int in p.pids.size():
+		var pid: int = p.pids[i]
+		on[i] = 1 if piece_alive[pid] == 1 and piece_embed[pid] > 0.0 and _piece_pile.get(pid) == p else 0
+	# By the shapes that are drawn where the view shows the heap (HeapSettle), else by discs.
+	var rest: PackedFloat32Array = heap_settle.call(p, on) if heap_settle.is_valid() and not lean else PackedFloat32Array()
+	p.exact = rest.size() == on.size()
+	if not p.exact:
+		rest = TrashPiles.stack(p, on)
+	var f: Basis = SphereGrid.frame(grid.centers[p.cell])
+	for i: int in p.pids.size():
+		if on[i] == 0:
+			continue
+		var pid: int = p.pids[i]
+		if lean:
+			var g: Vector2 = TrashPiles.rise(p, p.at[i], maxf(p.foot[i], TrashPiles.GRID_M))
+			if g.length() > 0.05:
+				var up: Vector3 = piece_pos[pid].normalized()
+				var axis: Vector3 = up.cross(-(f.x * g.x + f.z * g.y))
+				if axis.length() > 0.001:
+					var xf: Transform3D = piece_xf[pid]
+					xf.basis = Basis(axis.normalized(), minf(atan(g.length()) * 0.6, 0.45)) * xf.basis
+					piece_xf[pid] = xf
+		elif absf(rest[i] - piece_rest[pid]) < 0.005:
+			continue
+		piece_rest[pid] = rest[i]
+		_seat(pid, piece_pos[pid].normalized())
+		moved.append(pid)
+	return moved
 
 
 ## Pile height (m) at a world point of a cell: heaps shrink to 30% as the cell is cleaned.
@@ -759,37 +942,47 @@ func _count_piles(cell: int) -> void:
 		p.left = 0.0 if hex_clean[cell] == 1 or p.total == 0 else float(n.get(p, 0)) / p.total
 
 
-## A piece was taken out of a heap: up to its size's "roll" pieces resting above it come loose and
-## roll down toward `to` (a world point). Returns their pids; piece_pos is where they end up.
-func loosen(taken: int, to: Vector3) -> PackedInt32Array:
-	var out := PackedInt32Array()
+## A piece was taken out of a heap: what lay on it comes down. Returns the pieces that moved;
+## piece_pos is where they end up.
+func loosen(taken: int, _to: Vector3 = Vector3.ZERO) -> PackedInt32Array:
 	var p: TrashPiles.Pile = _piece_pile.get(taken)
-	if p == null or p.left <= 0.0:
-		return out
-	var from: Vector3 = piece_pos[taken]
-	var up: Vector3 = from.normalized()
-	var mid: Vector3 = pile_transform(p.cell, p.shape).origin
-	var near: Array = []
-	for pid: int in pieces_in(p.cell):
-		if piece_alive[pid] == 0 or _piece_pile.get(pid) != p:
-			continue
-		var gap: Vector3 = piece_pos[pid] - from
-		if gap.dot(up) > 0.12 and gap.length() < 1.3:
-			near.append([gap.length(), pid])
-	near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
-	for k: int in mini(int(p.size_spec()["roll"]), near.size()):
-		var pid: int = near[k][1]
-		var way: Vector3 = piece_pos[pid] - mid
-		way = (way - up * way.dot(up)).normalized() + (to - from - up * (to - from).dot(up)).normalized() * 0.6
-		var roll: float = 0.5 + 0.5 * fposmod(pid * 0.618, 1.0)
-		var d: Vector3 = into_cell(p.cell, (piece_pos[pid] + way.normalized() * roll).normalized())
-		if keep_out.is_valid() and bool(keep_out.call(d)):
-			continue
-		if cell_local(p.cell, d).distance_to(Vector2(p.shape.x, p.shape.y)) > p.shape.z * TrashPiles.radius_k(p.left):
-			piece_embed[pid] = 0.0  # rolled clear of the heap
-		_seat(pid, d)
-		out.append(pid)
-	return out
+	if p == null or not (hex_piles[p.cell] as Array).has(p.shape):
+		return PackedInt32Array()
+	return _restack(p)
+
+
+## How a heap piece's model is drawn: the same draw as any piece (_pick_model, so a heap holds
+## as much small, medium and large junk as before and Lift upgrades open the same share of it),
+## then, among the type's models of that size, the bulky ones and the ones the heap's kind names
+## (data/trash_piles.json "fill") far more likely: bags, tyres, boxes and sets lying on each other.
+## The second pick is keyed by `key` (cell and slot) and keeps the first one's volume, so the main
+## draws, what the hex holds and what each piece pays never shift.
+func _pick_heap_model(rng: RandomNumberGenerator, models: Array, heap: TrashPiles.Pile, key: int) -> Dictionary:
+	var base: Dictionary = _pick_model(rng, models)
+	var size: int = size_class(float(base.get("vol", 0.5)))
+	var favour: Dictionary = heap.favour()
+	var total: float = 0.0
+	var w := PackedFloat32Array()
+	for m: Dictionary in models:
+		var id: String = str(m.get("id", ""))
+		if not _bulk.has(id):
+			var s: Vector3 = AssetLib.model_aabb(id).size if AssetLib.has_mesh(id) else Vector3.ONE * 0.27
+			_bulk[id] = clampf(s.x * s.y * s.z / 0.02, 0.1, 8.0)
+		w.append(float(m.get("w", 1.0)) * float(_bulk[id]) * (1.0 + 2.0 * float(favour.get(id, 0.0))) if size_class(float(m.get("vol", 0.5))) == size else 0.0)
+		total += w[w.size() - 1]
+	if total <= 0.0:
+		return base
+	var r: float = float(hash(key * 7919 + 13) % 100003) / 100003.0 * total
+	for k: int in models.size():
+		r -= w[k]
+		if r <= 0.0 and w[k] > 0.0:
+			var as_base: Dictionary = (models[k] as Dictionary).duplicate()
+			as_base["vol"] = base.get("vol", 0.5)  # it counts and pays as the piece drawn first: the ledger never shifts
+			return as_base
+	return base
+
+
+var _bulk: Dictionary = {}  # model -> how much room it takes, against a 20 litre piece
 
 
 ## A world point in a cell's own frame (x east, z south, metres along the ground from its centre).
@@ -834,7 +1027,9 @@ func clear_piles_near(p: Vector3, r: float) -> PackedInt32Array:
 			continue
 		hex_piles[c] = kept
 		for pid: int in pieces_in(c):
-			if piece_alive[pid] == 1 and piece_embed[pid] > 0.0:
+			var heap: TrashPiles.Pile = _piece_pile.get(pid)
+			if piece_alive[pid] == 1 and piece_embed[pid] > 0.0 and heap != null and not kept.has(heap.shape):
+				piece_embed[pid] = 0.0  # its heap went: on the plain ground
 				_seat(pid, piece_pos[pid].normalized())
 		out.append(c)
 	return out

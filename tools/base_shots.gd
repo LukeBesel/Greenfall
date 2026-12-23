@@ -5,9 +5,11 @@ extends RefCounted
 ## 2 Shack + generator + lamps, 3 Bot Bay + Locker, 4 signal tower, 5 shuttle on the pad. Each stage
 ## saves its views at the times in --base-shots-times (default day; "day,dusk,night").
 ##   --base-shots-stages=0,5   which stages (default all)
+##   --base-shots-buy              instead of stages: buys each machine for real and looks at it
 ##   --base-shots-start=S      wall seconds before the first frame (default 105)
 ##   --base-shots-views=wide,bench  only these views
-##   --base-shots-also=nursery     more yard builds at stage 2 (the view "nursery" looks at the plot)
+##   --base-shots-also=nursery     more yard builds at stage 2 (the view "nursery" looks at the plot);
+##                                 also scrubbers (all six), scope, fabricator, stations, each with its view
 ## Frames: PREFIX_s<stage>_<view>_<time>.png. tools/base_shots.sh runs it inside the render lock.
 
 const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
@@ -22,10 +24,15 @@ const VIEWS: Dictionary = {
 	"west": [Vector3(-1.5, 0, 4.0), Vector3(-8.0, 0, 4.4), 6.5, -0.2],
 	"east": [Vector3(2.4, 0, 4.0), Vector3(8.4, 0, 4.2), 5.6, -0.18],
 	"botbay": [Vector3(4.6, 0, 6.4), Vector3(8.0, 0, 7.6), 3.2, -0.1],
-	"locker": [Vector3(5.6, 0, 1.4), Vector3(8.5, 0, 0.2), 2.8, -0.1],
+	"locker": [Vector3(5.6, 0, 4.8), Vector3(8.5, 0, 3.6), 2.8, -0.1],
 	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.4, 0, -7.5), 6.5, 0.02],
 	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
 	"nursery": [Vector3(-8.6, 0, -5.6), Vector3(-12.6, 0, -6.8), 5.0, -0.34],  # with --base-shots-also=nursery
+	# with --base-shots-also=scrubbers,scope,fabricator,stations (dev: stood as built, not bought)
+	"scrubbers": [Vector3(4.6, 0, -2.2), Vector3(8.8, 0, -3.3), 4.2, -0.2],
+	"scope": [Vector3(3.4, 0, -3.4), Vector3(4.8, 0, -9.0), 5.5, -0.2],
+	"fabricator": [Vector3(-3.6, 0, -4.4), Vector3(-6.0, 0, -9.6), 4.6, -0.2],
+	"stations": [Vector3(10.6, 0, 1.5), Vector3(16.5, 0, 1.5), 7.0, -0.26],
 	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
 const STAGE_VIEWS: Array = [
@@ -55,6 +62,10 @@ static func run_dev(so: Node) -> void:
 		for l: Node in tree.root.find_children("*", "Light3D", true, false):
 			if not (l is DirectionalLight3D):
 				(l as Light3D).light_energy *= DevHooks.get_f("base-shots-light-x", 4.0)
+	if DevHooks.has("base-shots-buy"):
+		await _buy(so, w, os_, prefix)
+		tree.quit()
+		return
 	var top: int = 0
 	for s: String in stages:
 		top = maxi(top, int(s))
@@ -127,8 +138,18 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 				camp.call("_apply_bench", true, false)
 		2:
 			for id: String in ["shack", "generator", "lamps"] + Array(DevHooks.get_s("base-shots-also", "").split(",", false)):
-				YardBuilds.mark_built(id)
-				YardBuilds.events.built.emit(id)
+				match id:
+					"scrubbers":
+						GameState.world["hub_scrubbers"] = 6
+					"scope":
+						GameState.world["telescope"] = {"built": true}
+					"fabricator":
+						BotFabricator.state(BotFabricator.planet_of(w))["built"] = true
+					"stations":
+						GameState.world["stations"] = {"conveyor": true, "recycler": true, "baler": {"pos": [0.0, 0.0]}}
+					_:
+						YardBuilds.mark_built(id)
+						YardBuilds.events.built.emit(id)
 		3:
 			for id: String in ["bot_bay", "locker"]:
 				YardBuilds.mark_built(id)
@@ -173,6 +194,82 @@ static func _stand(so: Node, os_: OrbitSites, off: Vector3, look_at: Vector3, di
 	cam.pitch = pitch
 	cam.reset_frame(look)
 	cam.snap()
+
+
+## --base-shots-buy: every machine is paid for and built by the call its Build button makes, from a
+## full purse at base level 5, then photographed where the game put it: PREFIX_buy_<id>.png.
+static func _buy(so: Node, w: Node, os_: OrbitSites, prefix: String) -> void:
+	Camp.set_bench_ok(true)
+	var hub: Hub = w.get("hub") as Hub
+	hub.level = 5
+	GameState.world["hub_level"] = 5
+	GameState.flags["fabricator_unlocked"] = true
+	GameState.flags["research"] = {"done": ["conveyor", "auto_baler", "recycler", "observatory"]}
+	for c: String in GameState.currencies:
+		GameState.currencies[c] = BigNum.from_float(9.0e6)
+	_time(so, float(TIMES["day"]))
+	var st: Stations = Stations.of(w)
+	var scope: Telescope = Telescope.of(w)
+	var bought: Array = []  # [id, a node of it]
+	for id: String in ["conveyor", "recycler", "auto_baler"]:
+		var why: String = st.block_reason(id) if st else "no Stations here"
+		var ok: bool = st != null and st.build(id)
+		print("[base-shots] buy %s: %s" % [id, "ok" if ok else "FAILED (%s)" % why])
+		if ok:
+			bought.append([id, {"conveyor": st.conveyor, "recycler": st.recycler, "auto_baler": st.baler}[id]])
+	var scope_why: String = scope.block_reason() if scope else "no Telescope here"
+	var scope_ok: bool = scope != null and scope.build()
+	print("[base-shots] buy telescope: %s" % ("ok" if scope_ok else "FAILED (%s)" % scope_why))
+	if scope_ok:
+		bought.append(["telescope", scope])
+	var fab_why: String = BotFabricator.block_reason(w)
+	var fab_ok: bool = BotFabricator.build(w)
+	print("[base-shots] buy fabricator: %s" % ("ok" if fab_ok else "FAILED (%s)" % fab_why))
+	if fab_ok:
+		bought.append(["fabricator", w.get_meta("builder_table", null)])
+	print("[base-shots] buy scrubber: %s" % ("ok" if hub.build_scrubber() and hub.build_scrubber() else "FAILED"))
+	var yard: Node = so.get_tree().root.find_child("YardSite", true, false)
+	await so.get_tree().create_timer(5.0).timeout  # game time: the build-ins, and YardSite's look at the state once a second
+	if yard:
+		bought.append(["scrubber", yard.get_node_or_null("Yard_scrubber0")])
+	for r: Node in w.get_children():
+		if r is MachineReveal:
+			r.queue_free()
+	var inv: Transform3D = os_.sm.prefab(0).global_transform.affine_inverse()
+	for b: Array in bought:
+		var n := b[1] as Node3D
+		if n == null:
+			print("[base-shots] shot %s: nothing stands" % b[0])
+			continue
+		var box := AABB()
+		var any: bool = false
+		for m: Node in n.find_children("*", "MeshInstance3D", true, false):
+			var mi := m as MeshInstance3D
+			if mi.mesh == null or not mi.is_visible_in_tree():
+				continue
+			var part: AABB = (inv * mi.global_transform) * mi.mesh.get_aabb()
+			box = box.merge(part) if any else part
+			any = true
+		if not any:
+			print("[base-shots] shot %s: nothing visible" % b[0])
+			continue
+		var mid: Vector3 = box.get_center() * Vector3(1, 0, 1)
+		var from: Vector3 = (-mid).normalized() if mid.length() > 0.5 else Vector3.BACK
+		_stand(so, os_, mid + from.rotated(Vector3.UP, 0.5) * (maxf(box.size.x, box.size.z) * 0.5 + 2.6), mid, 5.0, -0.24)
+		await DevHooks.wait_wall_for(3.0)
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			DevHooks.save_viewport("%s_buy_%s.png" % [prefix, b[0]])
+		var plot := AABB(prefab_at(os_, "nursery") - Vector3(1.7, 0, 2.5), Vector3(3.4, 3.0, 5.0))  # 5.0 x 3.4 m, turned
+		if box.intersects(plot):
+			var both: AABB = box.intersection(plot)
+			print("[base-shots] %s stands on the nursery's plot: %.1f x %.1f m" % [b[0], both.size.x, both.size.z])
+		print("[base-shots] shot %s at %s size %s" % [b[0], str(mid.snapped(Vector3.ONE * 0.1)), str(box.size.snapped(Vector3.ONE * 0.1))])
+		await so.get_tree().process_frame
+
+
+static func prefab_at(os_: OrbitSites, anchor: String) -> Vector3:
+	return os_.sm.prefab(0).anchor_local(anchor).origin
 
 
 ## --base-shots-fix[=view]: at night, from `view` (default west), the bench is fixed the way the game

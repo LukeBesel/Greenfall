@@ -176,7 +176,7 @@ static func _fauna_check(tree: SceneTree, s: Node, so: SliceOrbit, check: Callab
 	check.call("orbit_fauna_on_the_ground", "[]", str(bad))
 	var far_p := Vector3(0, 0, 120.0)  # 120 m out the frame's up is degrees off; the animal's is the ground's
 	var off_frame: float = rad_to_deg((fa.global_basis * Vector3.UP).angle_to(fa.to_global(far_p).normalized()))
-	var off_animal: float = rad_to_deg((fa.global_basis * (fa._tilt(far_p) * Vector3.UP)).angle_to(fa.to_global(far_p).normalized()))
+	var off_animal: float = rad_to_deg((fa.global_basis * (fa._tilt(far_p, fa.to_local(Vector3.ZERO)) * Vector3.UP)).angle_to(fa.to_global(far_p).normalized()))
 	check.call("orbit_fauna_upright_far_out", true, off_frame > 3.0 and off_animal < 0.05)
 	# Easter eggs: this hub's set, standing on the ground clear of the yard; one can be poked.
 	var eg: EasterEggs = hf.node("EasterEggs") as EasterEggs

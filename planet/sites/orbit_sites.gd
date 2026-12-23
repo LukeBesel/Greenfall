@@ -106,6 +106,8 @@ func _setup() -> void:
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
 		BaseShots.run_dev(so)
+	if DevHooks.has("yard-spots"):  # dev: every machine of the start yard on its own ground (tools/yard_spots.gd)
+		(load("res://tools/yard_spots.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
 		WalkPlanets.run_dev(so)
 	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
@@ -749,7 +751,7 @@ func _on_anchors_fixed(i: int, p: SitePrefab) -> void:
 		if d is Depot:
 			(d as Depot).seat_bin(p)  # [v3clear]
 		if stations:
-			stations.transform = (d as Node3D).transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+			_seat_stations(d as Node3D)
 
 
 ## Ground litter on junk cells near Lumi (planet/sites/sphere_litter.gd, the flat LitterView's
@@ -957,10 +959,22 @@ func _build_stations() -> void:
 	stations.world = so.w
 	# _ready restores belt cargo into the world's Cubes node at the hopper.
 	# Set the feeder frame first or the bales stay behind at the site origin.
-	stations.transform = dep.transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+	_seat_stations(dep)
 	dep.get_parent().add_child(stations)
 	if "stations" in so.w:
 		so.w.set("stations", stations)
+
+
+## The stations' frame puts their scale spot on the site's depot; the hopper and the recycler stand
+## on the site's "stations" and "recycler" anchors.
+func _seat_stations(dep: Node3D) -> void:
+	stations.transform = dep.transform * Transform3D(Basis(), -Stations.SCALE_POS)
+	var p: SitePrefab = sm.prefab(0) if sm else null
+	if p and p.anchor("stations") and p.anchor("recycler"):
+		var inv: Transform3D = (p.anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)).affine_inverse()
+		stations.seat(inv * p.anchor_local("stations").origin, inv * p.anchor_local("recycler").origin)
+	else:
+		stations.seat(Stations.CAMP_HOPPER_POS, Stations.CAMP_RECYCLER_POS)
 
 
 func interact_prompt() -> String:
@@ -1026,8 +1040,17 @@ func save_state() -> Dictionary:
 	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
 		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
 		# long walk from where he got off (direction + height above the ground, then its basis).
-		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
+		var at: Transform3D = sled_rest()
+		d["sled_at"] = so.globe.to_dirh(at.origin) + SliceOrbit._basis_arr(at.basis)
 	return d
+
+
+## Where the parked sled is, for a save. Called (player/sled_call.gd) and still in the air, that is
+## where it is going to land: a save made in those seconds left it hanging in the sky after
+## Continue, out of E's reach.
+func sled_rest() -> Transform3D:
+	var c: SledCall = get_node_or_null("SledCall") as SledCall
+	return c.landing() if c != null and c.flying else sled.global_transform
 
 
 func load_state(d: Dictionary) -> void:
