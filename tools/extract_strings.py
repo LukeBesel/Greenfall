@@ -53,7 +53,8 @@ JSON_RULES: dict[str, dict] = {
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
-    "treasures.json": {"keys": COMMON_KEYS | {"note", "done"}},  # [treasures] the finds' notes and the set letter
+    "finds.json": {"keys": COMMON_KEYS | {"note", "done"}},  # what the robots turn up (story/crew_finds.gd)
+    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner"}},  # [treasures] the finds' notes and the set letter
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
     "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "twist"}},  # [v7play] the release gate ("closed"); [end] the ending
     # sites is the prefab registry for SiteBuilders. Only hubs have the
@@ -61,6 +62,7 @@ JSON_RULES: dict[str, dict] = {
     "fabricator.json": {"pools": {"name", "desc"}},
     "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages"}, "skip_fields": {"sites"}},
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
+    "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).

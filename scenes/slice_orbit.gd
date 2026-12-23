@@ -1008,6 +1008,15 @@ func _build_hub_frame() -> void:
 		tr_.setup()
 		return tr_)
 	await BuildBudget.idle()
+	hub_frame.host("CrewFinds", func(f: HubFrame, hub: int) -> Node:  # what the robots turn up, to 100%
+		var finds := CrewFinds.new()
+		finds.name = "CrewFinds"
+		finds.world = w
+		finds.hub_index = hub
+		f.add_child(finds)
+		finds.frame_cells = f.region()
+		finds.setup()
+		return finds)
 	await BuildBudget.check("hub frame:treasures")
 	w.set("fauna", hub_frame.node("Fauna") as Fauna)
 	hub_frame.host("Decor", func(f: HubFrame, hub: int) -> Node:  # Garden Mode's decorations at this hub

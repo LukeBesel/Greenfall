@@ -1,5 +1,5 @@
 {
-  "_doc": "A Museum for every planet, at its home base (site 0). A planet's own shows what was found there and can be built once Lumi has reached a planet after it. The last planet's shows every find of every planet, with an empty place for each one still missing; filling it earns museum_complete. cost, pos (metres from the middle of the home base, x and z) and yaw_deg here are for a planet that sets none of its own. raise: metres the floor stands over ground that is uneven or wet. planets: each planet's settings; data/planets/<id>/museum.json goes on top of them and may add exhibits of its own. rows: the plinths from the door to the back wall, up to four to a row in a small hall or eight in the wide one; an exhibit no row names joins the last row with room. Curiosities, trinkets and CDs fill the wall cases instead. Each keepsake in data/treasures.json adds a plinth using its own name, note and model, and a curiosity that lies on one planet only gets a plinth there as egg_<id>. The other exhibits below are individual eggs, collected parts, complete sets, and planetary relics.",
+  "_doc": "A Museum for every planet, at its home base (site 0). A planet's own shows what was found there and can be built once Lumi has reached a planet after it. The last planet's shows every find of every planet, with an empty place for each one still missing; filling it earns museum_complete. cost, pos (metres from the middle of the home base, x and z) and yaw_deg here are for a planet that sets none of its own. raise: metres the floor stands over ground that is uneven or wet. planets: each planet's settings; data/planets/<id>/museum.json goes on top of them and may add exhibits of its own. rows: the plinths from the door to the back wall, up to four to a row in a small hall or eight in the wide one; an exhibit no row names joins the last row with room. Curiosities, trinkets and CDs fill the wall cases instead. Each keepsake in data/treasures.json adds a plinth using its own name, note and model, and a curiosity that lies on one planet only gets a plinth there as egg_<id>. The things people left at a planet's later bases (data/planets/<id>/treasures.json) are one exhibit, kind \"things\": both side cases of the planet's own hall, one plinth in the last. The other exhibits below are individual eggs, collected parts, complete sets, and planetary relics. planet \"all\": found on every planet; the curiosities, CDs and old TV visions show in each hall the ones of its planet, and in the last hall all of them.",
   "cost": {"cubes": 300000, "parts": 150},
   "pos": [-13.5, 3.25],
   "yaw_deg": 90.0,
@@ -25,7 +25,8 @@
         ["gnomes", "duck", "biscuit", "time_capsule", "broadcast", "wren", "gold_cube", "visions"],
         ["tin_rocket", "seed_tin", "work_whistle", "hand_radio", "ride_token", "harmonica", "shards", "ferry"],
         ["ochre_glass", "lunch_tin", "shift_tally", "dust_goggles", "tidewell_pearl", "keeper_log", "oil_can", "headset"],
-        ["rime_core", "thermos", "mitten", "pocket_thermometer", "anvil_ingot", "approved_stamp", "adding_roll", "name_plate"]
+        ["rime_core", "thermos", "mitten", "pocket_thermometer", "anvil_ingot", "approved_stamp", "adding_roll", "name_plate"],
+        ["things_ochre", "things_tidewell", "things_rime", "things_anvil"]
       ]
     }
   },
@@ -40,12 +41,16 @@
     {"id": "curiosities", "name": "Cabinet of Curiosities", "planet": "all", "kind": "eggs", "shape": "star", "hint": "Find every curiosity. Codex > Curiosities has the hints."},
     {"id": "shards", "name": "Memory Shards", "planet": "verdance", "kind": "shards", "shape": "shard", "hint": "Letters, notes and drawings surface as the ground is cleaned."},
     {"id": "trinkets", "name": "Trinkets and Curios", "planet": "all", "kind": "trinkets", "shape": "box", "hint": "World events, requests, streaks and Curio Capsules."},
-    {"id": "visions", "name": "Old TV Visions", "planet": "verdance", "kind": "visions", "shape": "tv", "hint": "Some old TVs still flicker in Verdance's towns. Tune them in."},
+    {"id": "visions", "name": "Old TV Visions", "planet": "all", "kind": "visions", "shape": "tv", "hint": "Some old TVs still flicker in the junk. Tune them in."},
     {"id": "ferry", "name": "Night Ferry Kit", "planet": "verdance", "kind": "ferry", "shape": "box", "hint": "Look for mint lights along the Garden Row road."},
     {"id": "cds", "name": "The CD Wall", "planet": "all", "kind": "cds", "shape": "disc", "hint": "CDs turn up in the rubble as the ground is cleaned."},
     {"id": "ochre_glass", "name": "Ochre Sun-Glass", "planet": "ochre", "kind": "relic", "ref": "ochre_glass", "cut": "lens", "shape": "gem", "color": "#f0a040", "hint": "Restore Ochre."},
     {"id": "tidewell_pearl", "name": "Tidewell Pearl", "planet": "tidewell", "kind": "relic", "ref": "tidewell_pearl", "cut": "pearl", "shape": "gem", "color": "#e8f0ff", "hint": "Restore Tidewell."},
     {"id": "rime_core", "name": "Rime Heart-Ice", "planet": "rime", "kind": "relic", "ref": "rime_core", "cut": "ice", "shape": "gem", "color": "#9fd8ff", "hint": "Restore Rime."},
-    {"id": "anvil_ingot", "name": "Anvil Ingot", "planet": "anvil", "kind": "relic", "ref": "anvil_ingot", "cut": "ingot", "shape": "gem", "color": "#d0a070", "hint": "Restore Anvil."}
+    {"id": "anvil_ingot", "name": "Anvil Ingot", "planet": "anvil", "kind": "relic", "ref": "anvil_ingot", "cut": "ingot", "shape": "gem", "color": "#d0a070", "hint": "Restore Anvil."},
+    {"id": "things_ochre", "name": "Left Behind on Ochre", "planet": "ochre", "kind": "things", "shape": "box", "hint": "Every later base on Ochre hides something its people left. Clean the ground around it."},
+    {"id": "things_tidewell", "name": "Left Behind on Tidewell", "planet": "tidewell", "kind": "things", "shape": "box", "hint": "Every later base on Tidewell hides something its people left. Clean the ground around it."},
+    {"id": "things_rime", "name": "Left Behind on Rime", "planet": "rime", "kind": "things", "shape": "box", "hint": "Every later base on Rime hides something its people left. Clean the ground around it."},
+    {"id": "things_anvil", "name": "Left Behind on Anvil", "planet": "anvil", "kind": "things", "shape": "box", "hint": "Every later base on Anvil hides something its people left. Clean the ground around it."}
   ]
 }

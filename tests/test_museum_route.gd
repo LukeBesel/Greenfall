@@ -176,7 +176,7 @@ func test_each_keepsake_counts_and_completion_happens_once() -> void:
 	GameState.flags["museum_eggs"] = Codex.egg_defs().map(func(e: Dictionary): return e["id"])
 	GameState.flags["trinkets"] = Collection.defs().map(func(d: Dictionary): return d["id"])
 	GameState.flags["shards_found"] = Economy.read_json("res://data/shards.json")["shards"].map(func(d: Dictionary): return d["id"])
-	GameState.flags["visions_found"] = VisionTvs.visions().map(func(d: Dictionary): return d["id"])
+	GameState.flags["visions_found"] = Museum.vision_ids()
 	for d: Dictionary in Museum.FieldRelics.catalog():
 		Codex.unlock("relics:" + str(d["id"]))
 	for id: String in Tunes.listed():
@@ -186,7 +186,7 @@ func test_each_keepsake_counts_and_completion_happens_once() -> void:
 		if x["kind"] == "relic":
 			Homeward.relics().append(x["ref"])
 	for planet: String in Treasures.planets():
-		for d: Dictionary in Treasures.list(planet):
+		for d: Dictionary in Treasures.all(planet):
 			var id := str(d["id"])
 			assert_eq(Museum.exhibit(id)["planet"], planet)
 			if id != "harmonica":

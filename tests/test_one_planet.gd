@@ -252,7 +252,7 @@ func test_with_the_planets_open_everything_is_back() -> void:
 		Tunes.listed_artists().size(), Research.shown_ids().size(), Codex.curiosities().size(), Achievements.shown_defs().size()]
 	_open_planets()
 	assert_false(OnePlanet.on())
-	assert_eq(Codex.total(), Codex.entries().size())
+	assert_eq(Codex.total(), Codex.shown().size(), "what stays hidden is not counted")
 	assert_eq(Codex.shown().size(), Codex.entries().size())
 	assert_eq(Codex.categories().size(), (Codex.cfg()["categories"] as Array).size())
 	assert_gt(Codex.total("homeward"), 0)
