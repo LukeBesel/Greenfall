@@ -96,7 +96,7 @@ static func dish(k: int) -> Dictionary:
 	var needle := _done(n, "Needle", 40.0)
 	root.add_child(needle)
 	needle.position = GAUGE + Vector3(0, -0.12, 0.0)
-	var plate := words(0.00112, Color(0.96, 0.86, 0.62))
+	var plate := words(0.00096, Color(0.96, 0.86, 0.62))
 	root.add_child(plate)
 	plate.position = Vector3(0, 0.92, 0.602)
 	return {"root": root, "head": head, "bowl": bowl, "needle": needle, "plate": plate}
