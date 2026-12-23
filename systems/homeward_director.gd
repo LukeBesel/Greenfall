@@ -307,6 +307,7 @@ func record_survey(share: float) -> void:
 	var chart: float = float(Homeward.cfg().get("chart_at", 0.5))
 	if Homeward.current_planet() > 0 and before < chart and now >= chart:
 		_queue.append("half")
+		Homeward.mark_beat(_half_due(Homeward.current_planet()))  # the survey is saved already: owed until it is told
 	# [v6story] The exit beat: the way onward has just opened (whatever the gate is).
 	# [v7arc] Any planet (data/story_arc.json): its fuel and power go into the home meters here.
 	var k: int = Homeward.current_planet()
@@ -483,6 +484,54 @@ func _restore_records() -> void:
 	if Homeward.current_planet() == 0 and Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_LOG) \
 			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and "restored:0" not in _queue:
 		_queue.append("restored:0")
+	_owed_words(here)
+
+
+## What WREN still owes after a quit: the halfway reply of this planet, and exit lines cut short.
+## The beats themselves are in the profile the moment they happen, so nothing else brings them back.
+func _owed_words(here: int) -> void:
+	if here > 0 and Homeward.beat_done(_half_due(here)) and "half" not in _queue:
+		_queue.append("half")
+	if here > 0 and Homeward.beat_done(_late_due(here)) and "late" not in _queue:
+		_queue.append("late")
+	for k: int in Homeward.planets().size():
+		if not Homeward.beat_done(_exit_due(k)) or "words:%d" % k in _queue:
+			continue
+		if k + 1 < Homeward.planets().size() and Homeward.world_of(k + 1) >= 0:
+			_told(_exit_due(k))  # flown on already: old news
+		else:
+			_queue.append("words:%d" % k)
+
+
+## Profile beats: planet k passed its halfway mark and WREN has not answered yet; she has not
+## finished the lines of planet k's exit beat.
+func _half_due(k: int) -> String:
+	return "%s_half_due" % _pid(k)
+
+
+func _late_due(k: int) -> String:
+	return "%s_late_due" % _pid(k)
+
+
+func _exit_due(k: int) -> String:
+	return "%s_voice_due" % StoryArc.exit_beat(k)
+
+
+func _told(due: String) -> void:
+	if Homeward.beat_done(due):
+		(Homeward.state()["beats"] as Array).erase(due)
+		Homeward.save()
+
+
+## StoryArc.speak, and `due` is settled when she comes to the last line.
+func _speak_owed(lines: Array[String], due: String) -> void:
+	var wr := world.get("wren") as Wren
+	if wr == null or lines.is_empty():
+		StoryArc.speak(world, lines)
+		_told(due)
+		return
+	for i: int in lines.size():
+		wr.speak(lines[i], wr.stage(), true, Callable(), _told.bind(due) if i == lines.size() - 1 else Callable())
 
 
 ## [O140] Profile beat: planet k (k > 0) reached 100% and its restored moment has not played yet.
@@ -539,10 +588,14 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b.begins_with("words:"):
+		_exit_words(int(b.get_slice(":", 1)))
 	elif b == "late":
-		Homeward.mark_beat("%s_late" % _pid())
 		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
-		StoryArc.speak(world, why)
+		if not Homeward.beat_done(_late_due(Homeward.current_planet())):
+			(Homeward.state()["beats"] as Array).append(_late_due(Homeward.current_planet()))
+		Homeward.mark_beat("%s_late" % _pid())
+		_speak_owed(why, _late_due(Homeward.current_planet()))
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
@@ -559,10 +612,16 @@ func _pump() -> void:
 ## WREN says the planet's leave toast (v6pace), then how far home is, the planet's leave lines and
 ## the reason to fly on (data/story_arc.json), each once; the meters show as a toast.
 func _exit_beat(k: int) -> void:
+	if not Homeward.beat_done(_exit_due(k)):
+		(Homeward.state()["beats"] as Array).append(_exit_due(k))  # saved with the beat itself
 	Homeward.mark_beat(StoryArc.exit_beat(k))
+	_exit_words(k)
+
+
+func _exit_words(k: int) -> void:
 	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
-	StoryArc.speak(world, StoryArc.exit_lines(k, m))
+	_speak_owed(StoryArc.exit_lines(k, m), _exit_due(k))
 	EventBus.toast.emit(StoryArc.format_meter(m), "story")
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
 
@@ -576,7 +635,8 @@ func _codex_notice(doc: Dictionary) -> String:
 
 ## Shows a planet document (data/homeward.json docs) once per profile.
 func _doc_beat(key: String, wren_key: String) -> void:
-	if Homeward.beat_done(key):
+	var again: bool = wren_key == "home_half" and Homeward.beat_done(_half_due(Homeward.current_planet()))
+	if Homeward.beat_done(key) and not again:
 		return
 	Homeward.mark_beat(key)
 	var doc: Dictionary = (Homeward.cfg().get("docs", {}) as Dictionary).get(key, {})
@@ -588,9 +648,11 @@ func _doc_beat(key: String, wren_key: String) -> void:
 		reply = StoryArc._lines(Homeward.current_planet(), "half")
 	if not reply.is_empty():
 		PatchModel.sing_at(world)
-		StoryArc.speak(world, reply)
+		_speak_owed(reply, _half_due(Homeward.current_planet()))
 	elif world.get("wren") != null and wren_key != "":  # [v7arc] "" when the story arc spoke already
 		world.wren.say(wren_key, 1.0, true)
+		if again:
+			_told(_half_due(Homeward.current_planet()))
 	# Let the pilot choose when to read. An automatic pause here cut into
 	# WREN's directions back to the ship seconds after touchdown.
 	if not doc.is_empty() and (key.ends_with("_arrive") or not reply.is_empty()):
