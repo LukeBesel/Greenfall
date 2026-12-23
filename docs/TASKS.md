@@ -26,7 +26,14 @@
 - Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**Exact next step:** batch 13 (texts of planets 2 to 5, robots that ease off after 15% there, Ochre's ground) finishes its tests, then a new Mac app and Windows zip from it with a true first start of each. After that Ochre's second act (PR 224, needs pictures and a full test run), then PRs 258 and 269 once their cold starts are reported, then the Steam pictures (docs/steam/SCREENSHOTS.md).
+**State on 23 December, 20:00 UTC: this account may stop until 29 December, 19:00 UTC (weekly limit).** The Dell uses another account and goes on.
+- `team/lead` holds everything up to batch twenty-three: flashback TVs, more Tidewell chapters, better texts in all languages, looks rounds one and two, the short ending.
+- Lucas's Mac app is e2ab43ff1 (batches 17 to 19) unless docs/BUILDS.md or the lead says that batch twenty-three went in after its first start.
+- **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"). `team/screens` changes its bar and words: take `ui/loading_screen.gd` from team/lead when that branch is merged.
+- Ready to test: `team/looks-three` (Verdance: soft shade under street furniture on Low, fuller tubs, no pot on a road that is still being built).
+- Unfinished work of this Mac's helpers, saved as it was, nothing proven: branches `team/wip-*`. `wip-ground` (ground of all planets, horizon line; its `tools/h2_*` files are trials to delete), `wip-hitches` (faster models, robot command view; delete `h7_old_procmesh.gd`), others named by their work.
+
+**Exact next step:** finish the play-throughs of batch twenty-three that were still running (the other Planet 1 groups, planet_music, walk_museum) and fix what fails. Then looks-three, then the wip branches one at a time: read, finish, test, look at pictures, merge. After that `team/screens` with the point above, PRs 269 and 274 (first start; one old Mac got slower with them, so time a true first start), then the frame rate at 1080p in the busiest place.
 
 **A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 
