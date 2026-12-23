@@ -73,7 +73,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		EventBus.hex_cleaned.emit(hid, WalkHome.w.field.hex_center(hid), BigNum.new(0.0))
 		await tree.create_timer(2.0).timeout
 		_check(Tunes.first_cd_found() and Tunes.now_playing() == song, "its hex comes clean with Lumi %.0f m away: the CD flies to him and Sunbaked plays ('%s')" % [far, Tunes.now_playing()])
-		_check(cdf0.get_node_or_null("FirstCdCard") != null and "Juno" in cdf0.first_card_text, "and the card shows")
+		_check(cdf0.get_node_or_null("FirstCdCard") != null and ("Juno" in cdf0.first_card_text) == Glim.is_found(), "and the card shows, with Juno once he is found")
 		_check(not (await _disc(1)).is_finite() and not CdFinds.pending().keys().any(func(k: Variant) -> bool: return str(k).begins_with(CdFinds.FIRST_KEY)), "no CD is left behind")
 		return _done()
 
