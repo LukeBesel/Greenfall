@@ -1,5 +1,5 @@
 {
-  "_doc": "Lumi and Juno's small talk (story/banter.gd). Rare and only for fun: nothing here teaches or tells the story. beats: one bubble at a time, lumi = a thought bubble (he never speaks aloud), juno = he says it; Juno can tell what Lumi is thinking. when: every tag must hold ('!' = must not); tags are listed in Banter.tag(). first: may open a new game. react: about something that just happened, so it may come after react_gap_s instead of the long gap; each plays once a game. The others never repeat until all of them have been seen. Writing: dry and warm, short, about the thing in front of them. No jokes about real brands or people, no story secrets.",
+  "_doc": "Lumi and Juno's small talk (story/banter.gd). Rare and only for fun: nothing here teaches or tells the story. beats: one bubble at a time, lumi = a thought bubble (he never speaks aloud), juno = he says it; Juno can tell what Lumi is thinking. when: every tag must hold ('!' = must not); tags are listed in Banter.tag(). first: may open a new game. react: about something that just happened, so it may come after react_gap_s instead of the long gap; each plays once a game. aside: never drawn at random, only by Banter.at_once() (one thought, also during the lesson). The others never repeat until all of them have been seen. Writing: dry and warm, short, about the thing in front of them. No jokes about real brands or people, no story secrets.",
   "first_s": 600,
   "gap_s": [480, 900],
   "react_gap_s": 360,
@@ -70,6 +70,12 @@
     {"id": "fizz", "when": ["juno", "egg_vending"], "react": true, "beats": [{"juno": "The last can of FIZZ in the world. Don't shake it."}, {"lumi": "I hover. Everything gets shaken."}]},
     {"id": "who_would_play", "when": ["juno", "egg_arcade"], "react": true, "beats": [{"juno": "It's a game about a little robot who cleans up a city."}, {"lumi": "Who would play that?"}]},
     {"id": "biscuit", "when": ["juno", "egg_lost_cat"], "react": true, "beats": [{"juno": "Biscuit likes you more than me."}, {"lumi": "You shone a light in his face."}, {"juno": "I was saying hello."}]},
-    {"id": "breathing", "when": ["juno", "egg_tyre_tower"], "react": true, "beats": [{"juno": "When you poked that tower, I stopped breathing."}, {"lumi": "You don't breathe."}, {"juno": "Well, not now."}]}
+    {"id": "breathing", "when": ["juno", "egg_tyre_tower"], "react": true, "beats": [{"juno": "When you poked that tower, I stopped breathing."}, {"lumi": "You don't breathe."}, {"juno": "Well, not now."}]},
+    {"id": "bin_burp", "aside": true, "react": true, "beats": [{"lumi": "Bless you."}]},
+    {"id": "bin_spit", "when": ["juno", "bin_spit"], "react": true, "beats": [{"juno": "The bin gave one back."}, {"lumi": "It was being polite."}]},
+    {"id": "bin_lick", "when": ["juno", "bin_lick"], "react": true, "beats": [{"juno": "The bin just licked its rim clean."}, {"lumi": "I'd do that too, if I had a tongue."}]},
+    {"id": "receipt", "when": ["juno", "receipt"], "react": true, "beats": [{"juno": "The scale printed a receipt. What does it say?"}, {"lumi": "'Heavy.'"}]},
+    {"id": "bay_claw", "when": ["juno", "bay_claw"], "react": true, "beats": [{"juno": "Something waved at us from inside the bay."}, {"lumi": "I waved back."}]},
+    {"id": "drawer_duck", "when": ["juno", "drawer_duck"], "react": true, "beats": [{"lumi": "There's a duck in the drawer."}, {"juno": "Close it. He's working."}]}
   ]
 }

@@ -4611,11 +4611,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1297
+#: scenes/slice_orbit.gd:1298
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -5455,7 +5455,7 @@ msgstr "残り %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
-#: story/objectives.gd:1694 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
+#: story/objectives.gd:1694 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%sを出発させる"
 
@@ -7210,7 +7210,7 @@ msgstr "Junoのピンをたどって、ヘックスを片づけよう。"
 msgid "Your map pin stays put."
 msgstr "マップのピンはそのままだよ。"
 
-#: systems/camp/bot_bay.gd:129 ui/hud.gd:872
+#: systems/camp/bot_bay.gd:132 ui/hud.gd:872
 msgid "E   open the Bot Bay"
 msgstr "E   ボットベイを開く"
 
@@ -13708,6 +13708,50 @@ msgstr "きみは息をしてない。"
 #: data/banter.json:moments[breathing].beats[2].juno
 msgid "Well, not now."
 msgstr "うん、今はね。"
+
+#: data/banter.json:moments[bin_burp].beats[0].lumi
+msgid "Bless you."
+msgstr "おだいじに。"
+
+#: data/banter.json:moments[bin_spit].beats[0].juno
+msgid "The bin gave one back."
+msgstr "ゴミ箱が1本返してきた。"
+
+#: data/banter.json:moments[bin_spit].beats[1].lumi
+msgid "It was being polite."
+msgstr "礼儀正しいんだよ。"
+
+#: data/banter.json:moments[bin_lick].beats[0].juno
+msgid "The bin just licked its rim clean."
+msgstr "ゴミ箱が自分のふちをなめて、きれいにした。"
+
+#: data/banter.json:moments[bin_lick].beats[1].lumi
+msgid "I'd do that too, if I had a tongue."
+msgstr "舌があったら、ぼくもやる。"
+
+#: data/banter.json:moments[receipt].beats[0].juno
+msgid "The scale printed a receipt. What does it say?"
+msgstr "はかりがレシートを出したよ。なんて書いてある？"
+
+#: data/banter.json:moments[receipt].beats[1].lumi
+msgid "'Heavy.'"
+msgstr "「重い」"
+
+#: data/banter.json:moments[bay_claw].beats[0].juno
+msgid "Something waved at us from inside the bay."
+msgstr "中から何かが手をふってきた。"
+
+#: data/banter.json:moments[bay_claw].beats[1].lumi
+msgid "I waved back."
+msgstr "ふり返しておいた。"
+
+#: data/banter.json:moments[drawer_duck].beats[0].lumi
+msgid "There's a duck in the drawer."
+msgstr "引き出しにアヒルがいる。"
+
+#: data/banter.json:moments[drawer_duck].beats[1].juno
+msgid "Close it. He's working."
+msgstr "閉めてあげて。仕事中だよ。"
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."

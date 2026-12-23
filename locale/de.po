@@ -4620,11 +4620,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1297
+#: scenes/slice_orbit.gd:1298
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -5464,7 +5464,7 @@ msgstr "noch %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Räum weiter auf. Komm zurück, wenn dein Roboter fertig ist."
 
-#: story/objectives.gd:1694 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
+#: story/objectives.gd:1694 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%s losschicken"
 
@@ -7233,7 +7233,7 @@ msgstr "Folge Junos Markierung und räum das Hexfeld."
 msgid "Your map pin stays put."
 msgstr "Deine Kartenmarkierung bleibt erhalten."
 
-#: systems/camp/bot_bay.gd:129 ui/hud.gd:872
+#: systems/camp/bot_bay.gd:132 ui/hud.gd:872
 msgid "E   open the Bot Bay"
 msgstr "E   Bot-Bucht öffnen"
 
@@ -13739,6 +13739,50 @@ msgstr "Du atmest nicht."
 #: data/banter.json:moments[breathing].beats[2].juno
 msgid "Well, not now."
 msgstr "Na, jetzt nicht mehr."
+
+#: data/banter.json:moments[bin_burp].beats[0].lumi
+msgid "Bless you."
+msgstr "Gesundheit."
+
+#: data/banter.json:moments[bin_spit].beats[0].juno
+msgid "The bin gave one back."
+msgstr "Die Tonne hat eine zurückgegeben."
+
+#: data/banter.json:moments[bin_spit].beats[1].lumi
+msgid "It was being polite."
+msgstr "Sie wollte höflich sein."
+
+#: data/banter.json:moments[bin_lick].beats[0].juno
+msgid "The bin just licked its rim clean."
+msgstr "Die Tonne hat sich gerade den Rand sauber geleckt."
+
+#: data/banter.json:moments[bin_lick].beats[1].lumi
+msgid "I'd do that too, if I had a tongue."
+msgstr "Würde ich auch, wenn ich eine Zunge hätte."
+
+#: data/banter.json:moments[receipt].beats[0].juno
+msgid "The scale printed a receipt. What does it say?"
+msgstr "Die Waage hat einen Bon gedruckt. Was steht drauf?"
+
+#: data/banter.json:moments[receipt].beats[1].lumi
+msgid "'Heavy.'"
+msgstr "„Schwer.“"
+
+#: data/banter.json:moments[bay_claw].beats[0].juno
+msgid "Something waved at us from inside the bay."
+msgstr "Aus der Bucht hat uns etwas zugewunken."
+
+#: data/banter.json:moments[bay_claw].beats[1].lumi
+msgid "I waved back."
+msgstr "Ich hab zurückgewunken."
+
+#: data/banter.json:moments[drawer_duck].beats[0].lumi
+msgid "There's a duck in the drawer."
+msgstr "In der Schublade ist eine Ente."
+
+#: data/banter.json:moments[drawer_duck].beats[1].juno
+msgid "Close it. He's working."
+msgstr "Mach zu. Sie arbeitet."
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."

@@ -4611,11 +4611,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1297
+#: scenes/slice_orbit.gd:1298
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1447 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -5455,7 +5455,7 @@ msgstr "剩余 %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "继续清理吧。机器人造好后再回来。"
 
-#: story/objectives.gd:1694 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
+#: story/objectives.gd:1694 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
 
@@ -7210,7 +7210,7 @@ msgstr "跟着 Juno 的标记走，把那个六角格清理干净。"
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
-#: systems/camp/bot_bay.gd:129 ui/hud.gd:872
+#: systems/camp/bot_bay.gd:132 ui/hud.gd:872
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
@@ -13708,6 +13708,50 @@ msgstr "你不呼吸。"
 #: data/banter.json:moments[breathing].beats[2].juno
 msgid "Well, not now."
 msgstr "对啊，从那以后就不了。"
+
+#: data/banter.json:moments[bin_burp].beats[0].lumi
+msgid "Bless you."
+msgstr "慢点吃。"
+
+#: data/banter.json:moments[bin_spit].beats[0].juno
+msgid "The bin gave one back."
+msgstr "垃圾桶还回来一个。"
+
+#: data/banter.json:moments[bin_spit].beats[1].lumi
+msgid "It was being polite."
+msgstr "它在讲礼貌。"
+
+#: data/banter.json:moments[bin_lick].beats[0].juno
+msgid "The bin just licked its rim clean."
+msgstr "垃圾桶刚把自己的边舔干净了。"
+
+#: data/banter.json:moments[bin_lick].beats[1].lumi
+msgid "I'd do that too, if I had a tongue."
+msgstr "我要是有舌头，也会这么做。"
+
+#: data/banter.json:moments[receipt].beats[0].juno
+msgid "The scale printed a receipt. What does it say?"
+msgstr "秤打了一张小票。上面写了什么？"
+
+#: data/banter.json:moments[receipt].beats[1].lumi
+msgid "'Heavy.'"
+msgstr "“重。”"
+
+#: data/banter.json:moments[bay_claw].beats[0].juno
+msgid "Something waved at us from inside the bay."
+msgstr "里面有东西朝我们挥手。"
+
+#: data/banter.json:moments[bay_claw].beats[1].lumi
+msgid "I waved back."
+msgstr "我也挥了挥手。"
+
+#: data/banter.json:moments[drawer_duck].beats[0].lumi
+msgid "There's a duck in the drawer."
+msgstr "抽屉里有只鸭子。"
+
+#: data/banter.json:moments[drawer_duck].beats[1].juno
+msgid "Close it. He's working."
+msgstr "关上吧。它在上班。"
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."

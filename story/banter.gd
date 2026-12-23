@@ -22,6 +22,7 @@ const FRESH: Dictionary = {"junk": 8.0, "cleaned": 20.0, "bale": 15.0, "egg": 90
 const FRESH_S: float = 60.0
 ## A moment counts as heard once its last line has been up this long.
 const HEARD_S: float = 0.8
+const ASIDE_S: float = 1.6
 
 var world: Node
 var bubble: ThoughtBubble
@@ -41,6 +42,7 @@ var _cut_id: String = ""
 var _hop_n: int = 0
 var _in_air: bool = false
 var _flying: bool = false
+var _aside: bool = false  # the moment on screen came by at_once()
 
 
 static func cfg() -> Dictionary:
@@ -169,7 +171,7 @@ func pick(due: bool) -> Dictionary:
 	var left: int = 0
 	for m: Dictionary in moments():
 		var again: bool = not m.get("react", false)
-		if m["id"] in seen:
+		if m["id"] in seen or m.get("aside", false):
 			continue
 		left += 1 if again else 0
 		if first and not m.get("first", false):
@@ -208,7 +210,7 @@ func play_free() -> bool:
 	if events and (not events.active.is_empty() or events._quiet_step()):
 		return false
 	var tutorial := world.get("tutorial") as Tutorial
-	if tutorial and not tutorial.done():
+	if tutorial and not tutorial.done() and not _aside:  # an aside stands beside the lesson and never holds it up
 		return false
 	var wren := world.get("wren") as Wren
 	if wren and wren.queued() > 0:
@@ -278,8 +280,32 @@ func play(m: Dictionary) -> void:
 	playing = m
 	print("[banter] %s at %.0f s" % [m["id"], float(st()["t"])])
 	beat = -1
-	Subtitles.chat_up = true
+	Subtitles.chat_up = not _aside
 	_next_beat()
+
+
+## One thought about what has just happened in front of Lumi, even during the restart lesson. It plays
+## once a game, only while nothing is on the message bar nor due within ASIDE_S, and ends the moment
+## something comes up there: it holds back no notice. It leaves the clock of the other moments alone.
+func at_once(id: String) -> bool:
+	var m := _by_id(id)
+	if m.is_empty() or not playing.is_empty() or id in (st()["seen"] as Array):
+		return false
+	_aside = true
+	if play_free() and _bar_free(ASIDE_S):
+		(st()["seen"] as Array).append(id)
+		play(m)
+	else:
+		_aside = false
+	return _aside
+
+
+## Nothing is up, and what waits in line stays there for `secs` more by the bar's own pace.
+func _bar_free(secs: float) -> bool:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or not bar._cur.is_empty():
+		return false
+	return bar._queue.is_empty() or Subtitles.pace_wait(bar._queue[0], bar._starts, bar._last_hint, bar._clock) >= secs
 
 
 func _next_beat() -> void:
@@ -309,7 +335,7 @@ static func read_s(text: String) -> float:
 func _play(delta: float) -> void:
 	st()["t"] = float(st()["t"]) + delta
 	var bar := Subtitles.current
-	if not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+	if not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
 		stop()
 		return
 	_shown += delta
@@ -328,6 +354,10 @@ func stop() -> void:
 	if is_instance_valid(bubble):
 		bubble.hide_line()
 	if playing.is_empty():
+		return
+	if _aside:
+		_aside = false
+		playing = {}
 		return
 	var id: String = playing["id"]
 	var s := st()

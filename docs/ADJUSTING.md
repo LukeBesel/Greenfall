@@ -530,6 +530,13 @@ The ring, hood, post and stalk that hold it are a model (`assets/yard/signs.glb`
 `tools/yard_build/machines/signs.py`; `MachineArt.dress` hangs it under every sign and scales it
 to `size`). Look: `res://tools/yard_lineup.tscn -- --shots=signs,signs_close,signs_other,signs_far`.
 
+**Machines with character: `data/machine_moods.json`** (story/machine_moods.gd). How many loads, sales and
+bench visits lie between two reactions (`loads_gap`, `sales_gap`, `visits_gap`: [least, most]), how long
+between two knocks in a Bot Bay that is building (`knock_gap_s`) and how often one of them is the claw
+(`claw_every`), how near Lumi must be (`see_m`, `pass_m`) and how loud they are (`volume_db`). The burp of the
+first load, the first bale's needle and the first drawer play once a game (`flags.machine_moods.done`). What
+Lumi and Juno say about them is in `data/banter.json`. Nothing here touches pay, prices or timing.
+
 **Hub landmarks: `data/landmarks.json`.** Which hub has which landmark stays in
 `data/planets.json` (`hubs[].landmark.kind`, see "Hubs" above). This file is how each kind looks.
 
