@@ -420,23 +420,23 @@ msgstr "Ballen +%d %%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   Außenposten verbessern: %s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "Außenposten %d: %s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "Außenposten %d, Upgrade: %s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "Außenposten %d: %s. Ballen bringen hier +%d %%; Roboter über der Plattform bekommen einen Tempo-Schub."
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "AUSSENPOSTEN %d  RUINE · Reparatur ab %d %% sauber"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "AUSSENPOSTEN %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "OBSERVATORIUM"
 msgid "E   Telescope: look across the system"
 msgstr "E   Teleskop: über das System blicken"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "Du brauchst noch %s."
 
@@ -869,11 +869,11 @@ msgstr "Zum Bauen brauchst du %s."
 msgid "Built: %s. It belongs to this base."
 msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  überspringen"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Du verlierst an Höhe. Lande beim Kranwerk."
 
@@ -1241,7 +1241,7 @@ msgstr "SERIE"
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -4103,20 +4103,20 @@ msgstr "Profil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Niedrig"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "Mittel"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Hoch"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4128,27 +4128,27 @@ msgstr "nach einer Bildraten-Prüfung gesenkt"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Grafik auf %s gestellt, damit alles flüssig läuft. Du kannst das in den Einstellungen ändern."
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Deine Roboter haben auf %s weitergearbeitet, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Deine Roboter haben %s %% von %s gereinigt, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "Keine Welt im Blick."
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "Ein Hilfspaket ist schon unterwegs."
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Mit einem Hilfspaket räumt dieses Team auch nicht schneller auf."
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "Braucht %s."
 

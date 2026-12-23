@@ -420,23 +420,23 @@ msgstr "Balles +%d %%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   Améliorer l'avant-poste : %s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "Avant-poste %d : %s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "Amélioration avant-poste %d : %s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "Avant-poste %d : %s. Les balles s'y vendent %d %% plus cher ; les robots qui passent sur la plaque gagnent un coup de vitesse."
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "AVANT-POSTE %d  EN RUINE · réparable à %d %% de nettoyage"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "AVANT-POSTE %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "OBSERVATOIRE"
 msgid "E   Telescope: look across the system"
 msgstr "E   Télescope : observer le système"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "Il te manque encore %s."
 
@@ -869,11 +869,11 @@ msgstr "Pour le construire, il faut %s."
 msgid "Built: %s. It belongs to this base."
 msgstr "Construit : %s. Il appartient à cette base."
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  passer"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Tu perds de l'altitude. Pose-toi au Chantier du Portique."
 
@@ -1241,7 +1241,7 @@ msgstr "SÉRIE"
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
@@ -4103,20 +4103,20 @@ msgstr "Profil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Bas"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "Moyen"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Élevé"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4128,27 +4128,27 @@ msgstr "abaissé après un test de fluidité"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Graphismes réglés sur %s pour garder la fluidité. Tu peux changer ça dans les paramètres."
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tes robots ont nettoyé %s %% de %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "Aucun monde en vue."
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "Un colis de soutien est déjà en route."
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un colis de soutien n'accélérera pas le nettoyage de cette équipe."
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "Il faut %s."
 
