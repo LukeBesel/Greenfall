@@ -182,7 +182,7 @@
       "set": {
         "title": "Where the heat went",
         "body": "We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n\nI kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n\nTomas",
-        "done": "Tomas's things are safe on the shelf."
+        "done": "Tomas's things are on the shelf, with room for a mitten."
       },
       "treasures": [
         {
@@ -193,7 +193,7 @@
           "reveal": "clean",
           "name": "Thermos",
           "note": "Coffee, black. Up top it goes cold in four minutes, so drink it below.",
-          "hint": "Under the trash near Rime's first base."
+          "hint": "Under the trash close to Drill Camp."
         },
         {
           "id": "mitten",
@@ -203,7 +203,7 @@
           "reveal": "clean",
           "name": "One Mitten",
           "note": "Lost the other one down borehole six. Don't go after it.",
-          "hint": "Under the trash at Rime's second base."
+          "hint": "Under the trash somewhere at Thaw Springs."
         },
         {
           "id": "pocket_thermometer",
@@ -213,7 +213,7 @@
           "reveal": "clean",
           "name": "Pocket Thermometer",
           "note": "The lake read 31 degrees the year I came. Look at it now.",
-          "hint": "Under the trash at Rime's third base."
+          "hint": "Under the trash somewhere at Derrick Nine."
         }
       ]
     },
