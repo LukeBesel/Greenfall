@@ -1089,12 +1089,12 @@ msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "[Ĥôļð %s ţô ţôšš šçŕàþ  ·  %d/2 ~~~~~~~]"
 
 #: planet/sites/scrap_beetles.gd:256
-msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
-msgstr "[À šçŕàþ bééţļé. Ţôšš šômé šçŕàþ àţ îţ ƒôŕ Þàŕţš, ôŕ ĵûšţ ŵàļķ àŵàý. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
+msgstr "[À šçŕàþ bééţļé. Ţôšš šômé šçŕàþ àţ îţ ƒôŕ çûbéš, ôŕ ĵûšţ ŵàļķ àŵàý. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/sites/scrap_beetles.gd:438
-msgid "Scrap beetle cleared! +%d parts"
-msgstr "[Šçŕàþ bééţļé çļéàŕéð! +%d þàŕţš ~~~~~~~~]"
+msgid "Scrap beetle cleared!"
+msgstr "[Šçŕàþ bééţļé çļéàŕéð¡ ~~~~~~]"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."

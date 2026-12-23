@@ -1092,12 +1092,12 @@ msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Maintiens %s pour lancer des déchets  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:256
-msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
-msgstr "Un scarabée ferrailleur. Lance-lui des déchets pour gagner des pièces, ou passe ton chemin."
+msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
+msgstr "Un scarabée ferrailleur. Lance-lui des déchets pour gagner des cubes, ou passe ton chemin."
 
 #: planet/sites/scrap_beetles.gd:438
-msgid "Scrap beetle cleared! +%d parts"
-msgstr "Scarabée ferrailleur vaincu ! +%d pièces"
+msgid "Scrap beetle cleared!"
+msgstr "Scarabée ferrailleur vaincu !"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."

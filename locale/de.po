@@ -1092,12 +1092,12 @@ msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Halte %s gedrückt, um Müll zu werfen  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:256
-msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
-msgstr "Ein Müllkäfer. Wirf Müll nach ihm für Teile, oder geh einfach weiter."
+msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
+msgstr "Ein Müllkäfer. Wirf Müll nach ihm für Würfel, oder geh einfach weiter."
 
 #: planet/sites/scrap_beetles.gd:438
-msgid "Scrap beetle cleared! +%d parts"
-msgstr "Müllkäfer besiegt! +%d Teile"
+msgid "Scrap beetle cleared!"
+msgstr "Müllkäfer besiegt!"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."

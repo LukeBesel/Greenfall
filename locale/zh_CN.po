@@ -1090,12 +1090,12 @@ msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "按住 %s 扔垃圾  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:256
-msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
-msgstr "一只垃圾甲虫。朝它扔垃圾能得到零件，也可以直接走开。"
+msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
+msgstr "一只垃圾甲虫。朝它扔垃圾能得到方块，也可以直接走开。"
 
 #: planet/sites/scrap_beetles.gd:438
-msgid "Scrap beetle cleared! +%d parts"
-msgstr "赶走了垃圾甲虫！零件 +%d"
+msgid "Scrap beetle cleared!"
+msgstr "赶走了垃圾甲虫！"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."

@@ -96,6 +96,12 @@ static func claim(flags: Dictionary, id: int) -> bool:
 	return true
 
 
+## What a beetle pays, in cubes (Lucas: money, never Parts). It follows trade_mult like a flight's
+## price, so it stays a small treat early and late.
+static func reward() -> float:
+	return Hub.nice(num("reward_cubes") * Hub.trade_mult())
+
+
 static func arc(a: Vector3, b: Vector3, up: Vector3, t: float) -> Vector3:
 	return a.lerp(b, t) + up * (4.0 * t * (1.0 - t) * clampf(a.distance_to(b) * 0.14, 0.7, 2.0))
 
@@ -253,7 +259,7 @@ func _notice() -> void:
 	_set_mood(Mood.NOTICE)
 	if not GameState.flags.has(MET):  # once per save: what it is, and that it is optional
 		GameState.flags[MET] = true
-		Subtitles.say(tr("A scrap beetle. Toss some scrap at it for Parts, or just walk away."), "glim")
+		Subtitles.say(tr("A scrap beetle. Toss some scrap at it for cubes, or just walk away."), "glim")
 	Audio.play_at("squeak", global_position, 1.5, -12.0)
 	Audio.play_at("servo", global_position, 1.25, -14.0)
 
@@ -452,10 +458,12 @@ func _impact(at: Vector3) -> void:
 		return
 	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
-		var pay := int(num("reward_parts"))
-		GameState.add_currency("parts", BigNum.from_float(pay))
-		CoinFlight.fly_parts(at, pay)
-		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
+		var pay := reward()
+		GameState.add_currency(Currencies.CUBES, BigNum.from_float(pay))
+		Audio.play("coin", 1.15, -5.0, 0.0)
+		CoinFlight.receipt(at, pay)
+		CoinFlight.fly(at, pay)
+		EventBus.toast.emit(tr("Scrap beetle cleared!"), "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
 	var wait: Array = _cfg()["wait_s"]
