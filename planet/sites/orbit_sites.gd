@@ -132,6 +132,8 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
+		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
 		BaleSpots.run_dev(so)
 	if DevHooks.has("mesh-at"):  # [v15qa] dev: what is drawn and what is solid at a spot (tools/mesh_at.gd)
