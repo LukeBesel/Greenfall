@@ -1,0 +1,178 @@
+{
+ "title": "Greenfall store pictures, draft",
+ "masters": {
+  "wide": {
+   "file": "key_wide.png",
+   "guide": [1920, 1080],
+   "face": [0.6075, 0.4343, 0.7125, 0.5657],
+   "body": [0.5708, 0.3245, 0.7492, 0.7091]
+  },
+  "hero": {
+   "file": "key_hero.png",
+   "guide": [1920, 620],
+   "face": [0.4675, 0.4291, 0.5325, 0.5709],
+   "body": [0.4447, 0.3108, 0.5553, 0.7254]
+  },
+  "tall": {
+   "file": "key_tall.png",
+   "guide": [1000, 1500],
+   "face": [0.33, 0.6202, 0.67, 0.7798],
+   "body": [0.211, 0.4869, 0.789, 0.9539]
+  }
+ },
+ "sizes": [
+  {
+   "name": "header_capsule",
+   "size": [920, 430],
+   "master": "wide",
+   "focus": [0.544, 0.51],
+   "zoom": 2.07,
+   "logo": {
+    "variant": "stacked",
+    "height": 0.54,
+    "at": [0.055, 0.5],
+    "anchor": [0, 0.5],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "left",
+     "reach": 0.7,
+     "amount": 0.7
+    }
+   ],
+   "calm": 0.8
+  },
+  {
+   "name": "library_header",
+   "size": [920, 430],
+   "master": "wide",
+   "focus": [0.544, 0.51],
+   "zoom": 2.07,
+   "logo": {
+    "variant": "stacked",
+    "height": 0.54,
+    "at": [0.055, 0.5],
+    "anchor": [0, 0.5],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "left",
+     "reach": 0.7,
+     "amount": 0.7
+    }
+   ],
+   "calm": 0.8
+  },
+  {
+   "name": "small_capsule",
+   "size": [462, 174],
+   "master": "wide",
+   "focus": [0.5515, 0.5],
+   "zoom": 2.86,
+   "logo": {
+    "variant": "stacked",
+    "height": 0.86,
+    "at": [0.03, 0.5],
+    "anchor": [0, 0.5],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "left",
+     "reach": 0.8,
+     "amount": 0.85
+    }
+   ],
+   "calm": 1.5
+  },
+  {
+   "name": "main_capsule",
+   "size": [1232, 706],
+   "master": "wide",
+   "focus": [0.529, 0.46],
+   "zoom": 1.5,
+   "logo": {
+    "variant": "stacked",
+    "width": 0.4,
+    "at": [0.055, 0.45],
+    "anchor": [0, 0.5],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "left",
+     "reach": 0.6,
+     "amount": 0.7
+    }
+   ],
+   "calm": 0.6
+  },
+  {
+   "name": "vertical_capsule",
+   "size": [748, 896],
+   "master": "tall",
+   "focus": [0.5, 1],
+   "zoom": 1.0,
+   "logo": {
+    "variant": "stacked",
+    "width": 0.66,
+    "at": [0.5, 0.05],
+    "anchor": [0.5, 0],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "top",
+     "reach": 0.6,
+     "amount": 0.7
+    }
+   ],
+   "calm": 0.6
+  },
+  {
+   "name": "library_capsule",
+   "size": [600, 900],
+   "master": "tall",
+   "focus": [0.5, 0.5],
+   "zoom": 1.0,
+   "logo": {
+    "variant": "stacked",
+    "width": 0.8,
+    "at": [0.5, 0.055],
+    "anchor": [0.5, 0],
+    "shadow": 0.85
+   },
+   "shade": [
+    {
+     "side": "top",
+     "reach": 0.6,
+     "amount": 0.7
+    }
+   ],
+   "calm": 0.6
+  },
+  {
+   "name": "library_hero",
+   "size": [3840, 1240],
+   "master": "hero",
+   "focus": [0.5, 0.5],
+   "zoom": 1.0
+  },
+  {
+   "name": "page_background",
+   "size": [1438, 810],
+   "master": "wide",
+   "focus": [0.5, 0.5],
+   "zoom": 1.0,
+   "dim": 0.72,
+   "saturation": 0.8
+  }
+ ],
+ "icon": {
+  "master": "wide",
+  "focus": [0.66, 0.49],
+  "size": 0.145
+ }
+}

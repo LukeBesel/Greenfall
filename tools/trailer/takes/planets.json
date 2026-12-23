@@ -1,0 +1,7 @@
+{"about": "One short look at each of the other four planets, fully clean, from the save where all five are finished. One start of the game per planet: --world=1 ochre, 2 tidewell, 3 rime, 4 anvil, with --trailer-only=planet_NAME.",
+"takes": [
+{"id": "planet_ochre", "site": 2, "secs": 1.7, "hour": 0.4, "clouds": 0.3, "settle": 4, "lumi": {"at": ["mark", 4, 0, 11], "face": -90, "walk": 0.45}, "cam": [{"t": 0, "pos": ["mark", 5, 3, 34], "look": ["mark", 0, 8, 0], "fov": 55}, {"t": 1.7, "pos": ["mark", 4, 2.7, 31.5], "look": ["mark", 0, 8, 0], "fov": 55}]},
+{"id": "planet_tidewell", "site": 1, "secs": 1.7, "hour": 0.4, "clouds": 0.3, "settle": 4, "lumi": {"at": ["mark", 4, 0, 11], "face": -90, "walk": 0.45}, "cam": [{"t": 0, "pos": ["mark", 5, 3, 34], "look": ["mark", 0, 9, 0], "fov": 55}, {"t": 1.7, "pos": ["mark", 3.6, 3, 32], "look": ["mark", 0, 9, 0], "fov": 55}]},
+{"id": "planet_rime", "site": 3, "secs": 1.7, "hour": 0.4, "clouds": 0.3, "settle": 4, "lumi": {"at": ["mark", 4, 0, 11], "face": -90, "walk": 0.45}, "cam": [{"t": 0, "pos": ["mark", 5, 3, 34], "look": ["mark", 0, 9, 0], "fov": 55}, {"t": 1.7, "pos": ["mark", 4, 2.7, 31.5], "look": ["mark", 0, 9, 0], "fov": 55}]},
+{"id": "planet_anvil", "site": 7, "secs": 2.2, "hour": 0.4, "clouds": 0.3, "settle": 4, "lumi": {"at": ["mark", 4, 0, 11], "face": -90, "walk": 0.45}, "cam": [{"t": 0, "pos": ["mark", 5, 3, 34], "look": ["mark", 0, 9, 0], "fov": 55}, {"t": 2.2, "pos": ["mark", 3.6, 2.7, 31], "look": ["mark", 0, 9, 0], "fov": 55}]}
+]}

@@ -1,0 +1,8 @@
+{"about": "Store screenshots with the screens, from a real played save (the one saved just after the landing on Ochre), back on Verdance: --world=0. 1920x1080, --trailer-stills=1.",
+"takes": [
+{"id": "07_command", "secs": 1, "hour": 0.42, "clouds": 0.2, "hud": true, "command": 110, "settle": 8, "lumi": {"at": [-18, 10], "face": 0}},
+{"id": "08_upgrades", "secs": 1, "hour": 0.42, "hud": true, "screen": "upgrades", "settle": 4, "lumi": {"at": [-18, 10], "face": 0}},
+{"id": "08_robots", "secs": 1, "hour": 0.42, "hud": true, "screen": "robots", "settle": 4, "lumi": {"at": [-18, 10], "face": 0}},
+{"id": "09_map", "secs": 1, "hour": 0.42, "hud": true, "screen": "map", "settle": 5, "lumi": {"at": [-18, 10], "face": 0}},
+{"id": "11_play", "secs": 3, "hour": 0.42, "clouds": 0.3, "hud": true, "settle": 6, "lumi": {"at": [-18, 14], "face": 0, "walk": 0.7, "scoop": [[0, 9]]}}
+]}
