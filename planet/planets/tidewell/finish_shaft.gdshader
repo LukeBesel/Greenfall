@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 #include "res://planet/planets/tidewell/finish_lib.gdshaderinc"
 
-uniform float gain = 0.10;
+uniform float gain = 0.30;
 
 varying float seed;
 varying vec3 wpos;

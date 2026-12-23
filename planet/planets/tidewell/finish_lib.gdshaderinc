@@ -120,7 +120,7 @@ float daylight() {
 
 // Looking through the water from inside it: the colour the distance goes to, along d.
 vec3 water_col(vec3 d) {
-	vec3 clear = mix(vec3(0.018, 0.235, 0.330), vec3(0.004, 0.070, 0.125), smoothstep(0.0, -0.7, d.y));
+	vec3 clear = mix(vec3(0.026, 0.330, 0.430), vec3(0.008, 0.125, 0.195), smoothstep(0.0, -0.7, d.y));
 	clear = mix(clear, vec3(0.10, 0.52, 0.50), smoothstep(0.0, 0.85, d.y));
 	float s = max(dot(d, sun_dir), 0.0);
 	clear += vec3(0.10, 0.34, 0.30) * pow(s, 5.0);
@@ -129,7 +129,7 @@ vec3 water_col(vec3 d) {
 }
 
 float water_haze(float dist) {
-	return 1.0 - exp(-max(dist - 0.6, 0.0) * mix(0.16, 0.052, under_clean));
+	return 1.0 - exp(-max(dist - 0.6, 0.0) * mix(0.13, 0.046, under_clean));
 }
 
 // The net of light on the sea bed.

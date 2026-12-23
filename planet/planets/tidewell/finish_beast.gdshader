@@ -7,15 +7,18 @@ render_mode diffuse_burley, specular_schlick_ggx, cull_disabled, fog_disabled;
 
 uniform vec3 coats[4];
 uniform float shine = 0.5;
+uniform float hide = 0.0;  // 1: the longback's skin: pale below, freckled, light running over its back
 
 varying vec3 wpos;
 varying vec3 tint;
+varying vec3 lpos;
 
 vec3 rot_x(vec3 v, float a) { float c = cos(a); float s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 rot_y(vec3 v, float a) { float c = cos(a); float s = sin(a); return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z); }
 vec3 rot_z(vec3 v, float a) { float c = cos(a); float s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
 
 void vertex() {
+	lpos = VERTEX;
 	vec3 piv = CUSTOM0.xyz;
 	int part = int(CUSTOM0.w + 0.5);
 	float ph = INSTANCE_CUSTOM.x;
@@ -53,12 +56,18 @@ void fragment() {
 	float dist = length(cam);
 	vec3 alb = pow(COLOR.rgb * mix(vec3(1.0), tint, UV.x), vec3(2.2));
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	if (hide > 0.5) {
+		float pale = smoothstep(0.10, -0.45, wn.y + (vnoise(lpos.xz * 3.0) - 0.5) * 0.4);
+		alb = mix(alb, vec3(0.62, 0.68, 0.66) * (0.84 + 0.16 * sin(lpos.x * 34.0)), pale * 0.8);
+		alb *= 0.80 + 0.36 * vnoise3(lpos * 2.2);
+		alb += vec3(0.16, 0.20, 0.21) * smoothstep(0.80, 0.90, vnoise3(lpos * 7.0)) * (1.0 - pale);
+	}
 	vec3 deep = sunk(wpos.y);
 	alb *= deep;
 	float net = caustic(wpos.xz + sun_dir.xz / max(sun_dir.y, 0.3) * wpos.y) * clamp(wn.y, 0.0, 1.0) * mood.y * under_clean;
 	float f = under > 0.5 ? water_haze(dist) : 0.0;
 	ALBEDO = alb * (1.0 - f);
-	EMISSION = (alb * net * 0.9 + alb * 0.14 * (1.0 - 0.4 * wn.y)) * (1.0 - f) + water_col(-cam / dist) * f;
+	EMISSION = (alb * net * (0.9 + 1.6 * hide) + alb * 0.14 * (1.0 - 0.4 * wn.y)) * (1.0 - f) + water_col(-cam / dist) * f;
 	ROUGHNESS = mix(0.7, 0.28, shine * UV.y);
 	SPECULAR = 0.5 * (1.0 - f);
 	METALLIC = 0.0;

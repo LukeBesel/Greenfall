@@ -47,7 +47,7 @@ void fragment() {
 	vec3 alb = mix(body * (0.55 + 0.6 * COLOR.g), mix(body, vec3(1.0, 0.96, 0.88), 0.62), COLOR.r * COLOR.r);
 	if (COLOR.b > 0.75) {  // folds, like a brain's
 		float f = abs(sin((vnoise3(lpos * 5.0) * 2.0 + vnoise3(lpos * 11.0) * 0.5) * 9.0));
-		alb *= mix(1.0, mix(0.42, 1.22, smoothstep(0.1, 0.7, f)), 0.35 + 0.65 * near);
+		alb *= mix(1.0, mix(0.66, 1.16, smoothstep(0.05, 0.75, f)), 0.35 + 0.65 * near);
 	} else if (COLOR.b > 0.25) {
 		float dots = smoothstep(0.35, 0.8, vnoise3(lpos * 42.0));
 		alb *= mix(1.0, 0.74 + 0.6 * dots, near) * (0.85 + 0.3 * grain);
@@ -72,7 +72,7 @@ void fragment() {
 		net = caustic(at) * exp(wpos.y * 0.10) * clamp(wn.y * 0.8 + 0.25, 0.0, 1.0) * (mood.y + 0.06 * mood.z) * mix(1.0, under_clean, under);
 	}
 	// Living colour holds its own a little against the blue of the deep.
-	vec3 glow = alb * net * 0.9 + alb * k * (1.0 - tree) * 0.16 * mood.y;
+	vec3 glow = alb * net * 0.9 + alb * k * (1.0 - tree) * 0.22 * mood.y;
 	glow += alb * leaf * tree * max(0.0, dot(-cam / dist, sun_dir)) * mood.y * 0.5;  // sun through the leaves
 	glow += alb * vec3(1.0, 0.62, 0.30) * warm * exp(-max(wpos.y - 0.6, 0.0) * 0.28) * (0.35 + 0.65 * clamp(0.5 - 0.5 * wn.x, 0.0, 1.0));
 	float f;

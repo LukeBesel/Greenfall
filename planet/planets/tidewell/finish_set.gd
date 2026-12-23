@@ -327,6 +327,19 @@ func _off_camera(p: Vector3) -> float:
 	return best
 
 
+## A boulder here would fill a reef shot: right ahead of where its camera starts or ends.
+func _blocks_view(p: Vector3, size: float) -> bool:
+	for s: Array in _shots:
+		if str(s[0]) in ["reef", "giants"]:
+			for k: int in 2:
+				var eye: Vector3 = _v3(s[2 + k])
+				var ahead: Vector3 = (_v3(s[4 + k]) - eye).normalized()
+				var along: float = (p - eye).dot(ahead)
+				if along > -1.0 and along < 6.5 and ((p - eye) - ahead * along).length() < 1.0 + along * 0.4 + size:
+					return true
+	return false
+
+
 func _build_reef() -> void:
 	var nz: FastNoiseLite = _nz()
 	var rng := RandomNumberGenerator.new()
@@ -359,7 +372,10 @@ func _build_reef() -> void:
 		(lists[id][1] as Array[Color]).append(Color(c.r, c.g, c.b, rng.randf()))
 	for i: int in _count("rock"):
 		var p: Vector3 = place.call(0.8)
-		put.call("rock" if i % 2 == 0 else "rock2", p - Vector3(0, 0.15, 0), rng.randf_range(0.7, 2.1), 0.3, Color(0.50, 0.42, 0.44).lerp(Color(0.62, 0.36, 0.46), rng.randf()).srgb_to_linear())
+		var size: float = rng.randf_range(0.7, 2.1)
+		if _blocks_view(p, size):
+			size = 0.32
+		put.call("rock" if i % 2 == 0 else "rock2", p - Vector3(0, 0.15, 0), size, 0.3, Color(0.50, 0.42, 0.44).lerp(Color(0.62, 0.36, 0.46), rng.randf()).srgb_to_linear())
 	for i: int in _count("coral"):
 		var u: float = rng.randf()
 		for k: Array in REEF:
@@ -436,7 +452,7 @@ func _build_swimmers() -> void:
 	var dark: Array[Color] = [Color(0, 0, 0, 1)]
 	_turtle = _many(Meshes.to_mesh(_made["turtle"]), _mat("finish_beast.gdshader", {"coats": coats, "shine": 0.5}), one, dark)
 	var hide := PackedVector3Array([Vector3(0.40, 0.50, 0.58), Vector3.ONE, Vector3.ONE, Vector3.ONE])
-	_whale = _many(FaunaModels.mesh("longback"), _mat("finish_beast.gdshader", {"coats": hide, "shine": 0.7}), one, dark, false)
+	_whale = _many(FaunaModels.mesh("longback"), _mat("finish_beast.gdshader", {"coats": hide, "shine": 0.7, "hide": 1.0}), one, dark, false)
 
 
 ## One of the outskirts' own pieces (outskirts_meshes.gd), as found and as it stands now.
@@ -746,7 +762,7 @@ func seek(at: float) -> void:
 	var wake: Dictionary = _d["wake"]
 	var woke: float = maxf(0.0, t - float(wake["at_s"]))
 	var wake_r: float = woke * float(wake["mps"]) - 3.0 if id != "before" and id != "tide" else 60.0
-	var under_clean: float = lerpf(0.42, 1.0, smoothstep(0.0, 3.6, woke))
+	var under_clean: float = lerpf(0.42, 1.0, smoothstep(0.0, 2.6, woke))
 	var sun_dir: Vector3 = (SUN_DUSK if mood.z > 0.5 else SUN_DAY).normalized()
 	for pair: Array in [["mood", mood], ["sun_dir", sun_dir], ["front", front], ["clock", t], ["under", 1.0 if under else 0.0], ["under_clean", under_clean], ["wake_at", Vector2(float(wake["at"][0]), float(wake["at"][1]))], ["wake_r", wake_r]]:
 		_all(pair[0], pair[1])
@@ -771,8 +787,8 @@ func _light(mood: Vector3, under: bool, under_clean: float, sun_dir: Vector3) ->
 	env.fog_density = 0.0065 * mood.x + 0.0016 * mood.y + 0.0018 * mood.z
 	if under:
 		env.ambient_light_color = Color(0.40, 0.41, 0.32).lerp(Color(0.62, 0.92, 0.95), under_clean)
-		env.ambient_light_energy = lerpf(0.55, 0.95, under_clean)
-		_sun.light_energy = lerpf(0.5, 2.1, under_clean)
+		env.ambient_light_energy = lerpf(0.75, 1.15, under_clean)
+		_sun.light_energy = lerpf(0.7, 2.5, under_clean)
 	env.fog_light_energy = 1.0
 	env.adjustment_saturation = 0.92 * mood.x + 1.10 * mood.y + 0.96 * mood.z
 
