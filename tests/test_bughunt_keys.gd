@@ -155,7 +155,7 @@ func _nothing_up(why: String) -> void:
 	assert_false(get_tree().paused, "%s: the game runs" % why)
 	assert_true(_input_on(), "%s: Lumi has his controls" % why)
 	assert_eq(JunoHub.inset, 0.0, why)
-	assert_false(_hub()._shade.visible, "%s: the goals' shade is gone" % why)
+	assert_false(_hub()._goals_page.is_open or _hub()._goals_page._root.visible, "%s: the goals page is gone" % why)
 	assert_false((_hub()._goals() as GoalsPanel).expanded, "%s: the goal card is small again" % why)
 	assert_true((_hub()._goals() as GoalsPanel).is_visible_in_tree(), "%s: the goal card still shows" % why)
 

@@ -11,6 +11,7 @@ extends Node
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-pad-only=NAME,...         the screen "pad": only these of the one-by-one visits (tools/pad_pass.gd)
+##   --ui-audit-tabs=goals,music           only these pages of a screen that has pages (juno, codex, keepsakes)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],...  chosen workbench rows in chosen states (_bench_picks)
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
@@ -487,6 +488,9 @@ func _screens_pass() -> void:
 		await (e["open"] as Callable).call()
 		await _wait_s(maxf(0.6, DevHooks.get_f("ui-audit-settle", 0.0)))
 		var tabs: Array = (e["tabs"] as Callable).call() if e.has("tabs") else [""]
+		if DevHooks.has("ui-audit-tabs"):
+			var picked: Array = tabs.filter(func(t: Variant) -> bool: return str(t) in DevHooks.get_s("ui-audit-tabs", "").split(","))
+			tabs = picked if not picked.is_empty() else tabs
 		for t: Variant in tabs:
 			if e.has("set_tab"):
 				await (e["set_tab"] as Callable).call(t)
@@ -599,7 +603,7 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel")}.get(jh.page, w),
+		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel"), "goals": jh._goals_page}.get(jh.page, w),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
