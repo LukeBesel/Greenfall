@@ -149,6 +149,7 @@ func _towns(cs, so, patch) -> void:
 	var was := 0
 	var now := 0
 	var above := 0
+	var took: Array[int] = []  # microseconds of each look for a way in
 	for i in 4:
 		var pad: Transform3D = sm.pad_xf(i)
 		patch.place_on_sphere(so.globe.terrain.ground(pad.origin.normalized()), -pad.basis.z)
@@ -175,7 +176,9 @@ func _towns(cs, so, patch) -> void:
 				if _inside(cs, spot + away * 26.0 + spot.normalized() * 16.0, spot) > 0:
 					w0 += 1
 				if caller.has_method("_way_in"):
+					var t0: int = Time.get_ticks_usec()
 					var from: Vector3 = caller._way_in(spot, spot.normalized(), away).origin
+					took.append(Time.get_ticks_usec() - t0)
 					if _inside(cs, from, spot) > 0:
 						n0 += 1
 					if (from - spot).slide(spot.normalized()).length() < 1.0:
@@ -185,6 +188,9 @@ func _towns(cs, so, patch) -> void:
 		now += n0
 		print("[land] town %d: %d calls, the straight line runs through something solid in %d, the way it takes now in %d" % [i, spots, w0, n0])
 	print("[land] towns together: %d calls, before %d, now %d, straight down %d" % [all, was, now, above])
+	if not took.is_empty():
+		took.sort()
+		print("[land] one look for a way in: middle %.2f ms, slowest %.2f ms (%d looks)" % [took[took.size() / 2] / 1000.0, took[-1] / 1000.0, took.size()])
 
 func _decks(cs, so, patch) -> void:
 	var sm = so.sites.sm
