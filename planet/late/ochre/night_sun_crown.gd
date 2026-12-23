@@ -223,25 +223,24 @@ static func lift_car(b: Geo) -> void:
 
 # --- Stage 4: the lens ----------------------------------------------------------------------------------------
 
-## The lens: rings of prisms on an egg of glass, each ring a flat face and a short step.
+## The lens: a smooth egg of glass. Its bull's eyes, rings and facets are cut in night_sun_lens.gdshader.
 static func lens_mesh(low: bool) -> ArrayMesh:
-	return KitMesh.cached("night_sun:lens:%s" % low, func() -> Resource:
+	return KitMesh.cached("night_sun:lens2:%s" % low, func() -> Resource:
+		var g := Geo.Grid.new()
+		var rows: int = 20 if low else 40
+		var sides: int = 40 if low else 80
+		for i: int in rows + 1:
+			var f: float = deg_to_rad(lerpf(-86.0, 86.0, float(i) / rows))
+			for k: int in sides + 1:
+				var d := Vector3(sin(TAU * k / sides) * cos(f), sin(f), cos(TAU * k / sides) * cos(f))
+				g.v.append(d * LENS_SIZE)
+				g.n.append((d / LENS_SIZE).normalized())
+				g.uv.append(Vector2(float(k) / sides, float(i) / rows))
+				if i > 0 and k > 0:
+					var q: int = i * (sides + 1) + k
+					g.face(q - sides - 2, q - sides - 1, q, q - 1)
 		var b := Geo.new(1, {})
-		var prof := PackedVector3Array()
-		var n: int = 13 if low else 23
-		for k: int in n:
-			var f0: float = lerpf(-84.0, 84.0, float(k) / n)
-			var f1: float = lerpf(-84.0, 84.0, float(k + 1) / n)
-			var p0 := Vector2(cos(deg_to_rad(f0)) * LENS_SIZE.x, sin(deg_to_rad(f0)) * LENS_SIZE.y)
-			var p1 := Vector2(cos(deg_to_rad(f1)) * LENS_SIZE.x, sin(deg_to_rad(f1)) * LENS_SIZE.y)
-			var o: Vector2 = ((p0 + p1) * Vector2(1.0 / LENS_SIZE.x, 1.0 / LENS_SIZE.y)).normalized()
-			# The face leans towards the equator, the step goes back in.
-			var lip: float = 0.17
-			if f0 + f1 < 0.0:
-				prof.append_array([Vector3(p0.x, p0.y, 0), Vector3(p1.x + o.x * lip, p1.y + o.y * lip, 1)])
-			else:
-				prof.append_array([Vector3(p0.x + o.x * lip, p0.y + o.y * lip, 1), Vector3(p1.x, p1.y, 0)])
-		b.ring("lens", prof, 0.0, 360.0, 32 if low else 64)
+		b.add("lens", g.flat())
 		return b.commit()) as ArrayMesh
 
 

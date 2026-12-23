@@ -46,7 +46,7 @@ func _build(stage_: int, opts: Dictionary) -> Node3D:
 	_lamps()
 	_planting()
 	root.set_meta("console", Vector3(5.2, 0.0, 23.0))
-	root.set_meta("top", Vector3(0, 22.3 + FLOOR, Frame.Z_ROUND))
+	root.set_meta("top", Vector3(0, 25.8 + FLOOR, Frame.Z_ROUND) if stage >= 2 else Vector3(0, 18.5 + FLOOR, Frame.Z_FRONT))
 	root.set_meta("door", Vector3(0, FLOOR, 14.5))
 	root.call("set_night", 0.0)
 	return root
@@ -65,7 +65,8 @@ func _materials() -> void:
 	_shader("stone", "stone").set_shader_parameter("grain", AssetLib.tex("sand_01", "diff"))
 	_shader("leaf", "leaf")
 	_shader("lamp", "lamp")
-	mats["iron"] = KitMat.paint_vc("restored")
+	_shader("iron", "iron")
+	_shader("glow", "glow")
 	mats["earth"] = AssetLib.pbr_material("farm_soil", 0.55, Color(1.25, 1.1, 0.95), true)
 
 
@@ -136,7 +137,22 @@ func _house() -> void:
 		_many("BarsAisle", _mesh("bar_a", Frame.aisle_bar), "iron", a, 1)
 	_put("GlassLow", _mesh("glass_low", Frame.glass_low), "glass", 1, true, false)
 	_put("GlassHigh", _mesh("glass_high", func() -> RefCounted: return Frame.glass_high(low)), "glass", 1, false, false).sorting_offset = 1.0
+	_glow("GlowLow", _mesh("glass_low", Frame.glass_low), 1)
+	_glow("GlowHigh", _mesh("glow_high", func() -> RefCounted: return Frame.glass_high(true)), 1)
+	if stage == 1:
+		_put("Cap", _mesh("cap", func() -> RefCounted: return Frame.cap(low)), "iron", 1, false)
+	else:
+		_put("Dome", _mesh("dome", func() -> RefCounted: return Frame.dome_iron(low)), "iron", 2, false)
+		_put("DomeGlass", _mesh("dome_glass", func() -> RefCounted: return Frame.dome_glass(low)), "glass", 2, false, false).sorting_offset = 1.5
+		_glow("GlowDome", _mesh("dome_glass", func() -> RefCounted: return Frame.dome_glass(low)), 2)
 	_put("Earth", _mesh("earth%d" % stage, _earth), "earth", 1, false, false)
+
+
+## The same panes again as a warm backdrop, at night only (palm_house_glow.gdshader).
+func _glow(name_: String, m: Mesh, new_in: int) -> void:
+	var mi: MeshInstance3D = _put(name_, m, "glow", new_in, false, false)
+	mi.sorting_offset = -4.0
+	(root.get("night_only") as Array).append(mi)
 
 
 func _earth() -> RefCounted:
@@ -183,9 +199,11 @@ func _lamps() -> void:
 	if stage >= 2:
 		_many("Lamps", _mesh("lamp_i", Works.lamp_iron), "iron", Works.lamp_places(stage), 2)
 		_many("LampGlass", _mesh("lamp_g", Works.lamp_glass), "lamp", Works.lamp_places(stage), 2)
-	# Light: along the nave, over the round end, and before the door. Low keeps two.
-	var list: Array = [[Vector3(0, 6.2, 5.0), 17.0, 6.5], [Vector3(0, 6.2, -9.5), 17.0, 6.5], [Vector3(0, 3.2, 18.6), 12.0, 3.2],
-		[Vector3(9.4, 3.6, 0.0), 14.0, 4.5], [Vector3(-9.4, 3.6, 0.0), 14.0, 4.5], [Vector3(0, 11.5, -2.0), 13.0, 3.5]]
+	# Light: the nave, the yard before the door, the round end, out over the sand on both sides, and high up (from
+	# stage 2 in the lantern dome). Low keeps the first two.
+	var list: Array = [[Vector3(0, 6.2, 4.0), 18.0, 5.0], [Vector3(0, 3.0, 18.4), 15.0, 5.0], [Vector3(0, 6.2, -10.0), 18.0, 5.0],
+		[Vector3(13.6, 3.0, -2.0), 17.0, 5.0], [Vector3(-13.6, 3.0, -2.0), 17.0, 5.0],
+		[Vector3(0, 15.6, Frame.Z_ROUND), 11.0, 3.5] if stage >= 2 else [Vector3(0, 11.5, -2.0), 13.0, 2.5]]
 	for i: int in (2 if low else 6):
 		var l := OmniLight3D.new()
 		l.name = "Lamp%d" % i
@@ -209,12 +227,12 @@ var _tint: Dictionary = {}   ## plant -> tints
 var _since: Dictionary = {}  ## plant -> the stage it came with
 
 
-func _plant(kind: String, p: Vector3, size: float, turn: float = -1.0, tint: Color = Color.WHITE, indoors: float = 1.0, tilt: float = 0.0) -> void:
+func _plant(kind: String, p: Vector3, size: float, turn: float = -1.0, tint: Color = Color.WHITE, indoors: float = 1.0, tilt: float = 0.0, taller: float = 1.0) -> void:
 	if not _at.has(kind):
 		_at[kind] = [] as Array[Transform3D]
 		_tint[kind] = PackedColorArray()
 	var a: float = turn if turn >= 0.0 else rng.randf() * TAU
-	(_at[kind] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, rng.randf_range(-tilt, tilt)) * Basis.from_scale(Vector3(size, size * rng.randf_range(0.92, 1.1), size)), p))
+	(_at[kind] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, rng.randf_range(-tilt, tilt)) * Basis.from_scale(Vector3(size, size * taller * rng.randf_range(0.92, 1.1), size)), p))
 	var shade: float = rng.randf_range(0.86, 1.12)
 	var t := Color(tint.r * shade, tint.g * shade, tint.b * shade * rng.randf_range(0.9, 1.05), indoors)
 	var list: PackedColorArray = _tint[kind]
@@ -275,25 +293,25 @@ func _planting() -> void:
 		for q: int in 4:
 			var b: Array = nave_beds[q]
 			var l: int = lens[q]
-			_sow("fern", b, l * 2 - (2 if full and l > 2 else 0), 0.3, 0.9, Vector2(0.8, 1.3), GREENS)
-			_sow("bush", b, l * 4, 0.1, 0.92, Vector2(0.8, 1.7), GREENS)
-			_sow("flowers", b, (l * 7) / 2, 0.08, 0.3, Vector2(0.8, 1.2), BLOOMS)
-			_sow("flowers", b, l, 0.75, 0.93, Vector2(0.8, 1.1), BLOOMS)
+			_sow("fern", b, (l + (l >> 1) if full else l * 2), 0.3, 0.9, Vector2(0.8, 1.3), GREENS)
+			_sow("bush", b, l * (3 if full else 4), 0.1, 0.92, Vector2(0.8, 1.7), GREENS)
+			_sow("flowers", b, (l * 5) / 2 if full else (l * 7) / 2, 0.08, 0.3, Vector2(0.8, 1.2), BLOOMS)
+			_sow("flowers", b, l >> 1 if full else l, 0.75, 0.93, Vector2(0.8, 1.1), BLOOMS)
 			_sow("tuft", b, l * 3, 0.06, 0.95, Vector2(0.8, 1.3), GREENS)
 			_sow("agave", b, maxi(1, l - 2), 0.12, 0.3, Vector2(0.7, 1.0))
-			_sow("young", b, maxi(1, l - 2 if not full else l - 3), 0.5, 0.8, Vector2(1.0, 1.4) if not full else Vector2(0.8, 1.2))
+			_sow("young", b, maxi(1, l - 2 if not full else l - 4), 0.5, 0.8, Vector2(1.0, 1.4) if not full else Vector2(0.8, 1.2))
 			if full:
 				_sow("banana", b, maxi(1, l - 3), 0.52, 0.68, Vector2(0.75, 1.0))
-		_sow("fern", wall, 6, 0.3, 0.8, Vector2(0.9, 1.4), GREENS)
-		_sow("bush", wall, 34 if full else 40, 0.15, 0.85, Vector2(0.9, 1.8), GREENS)
+		_sow("fern", wall, 4 if full else 6, 0.3, 0.8, Vector2(0.9, 1.4), GREENS)
+		_sow("bush", wall, 28 if full else 40, 0.15, 0.85, Vector2(0.9, 1.8), GREENS)
 		_sow("flowers", wall, 7, 0.12, 0.3, Vector2(0.8, 1.2), BLOOMS)
-		_sow("banana", wall, 10 if full else 7, 0.6, 0.78, Vector2(0.85, 1.2) if full else Vector2(0.6, 0.8))
+		_sow("banana", wall, 8 if full else 7, 0.6, 0.78, Vector2(0.85, 1.2) if full else Vector2(0.6, 0.8))
 		_sow("tuft", wall, 24, 0.08, 0.3, Vector2(0.8, 1.2), GREENS)
 		_water_plants()
 	if stage >= 3:
 		_grown()
 	var make: Dictionary = {"young": Plants.young.bind(17, low), "tuft": Plants.tuft.bind(low), "agave": Plants.agave.bind(low), "bush": Plants.bush.bind(low), "fern": Plants.fern.bind(low),
-		"flowers": Plants.flowers.bind(low), "banana": Plants.banana.bind(low), "reeds": Plants.reeds.bind(low), "lilies": Plants.lilies, "palm": Plants.palm.bind(4, low), "door_vine": Plants.door_vine.bind(low),
+		"flowers": Plants.flowers.bind(low), "banana": Plants.banana.bind(low), "reeds": Plants.reeds.bind(low), "lilies": Plants.lilies, "palm": Plants.palm.bind(4, low), "ivy": Plants.ivy.bind(low), "door_vine": Plants.door_vine.bind(low),
 		"climber": Plants.climber.bind(low), "basket": Plants.basket.bind(low)}
 	for kind: String in _at:
 		var tall: bool = kind in ["palm", "banana"]
@@ -314,7 +332,7 @@ func _water_plants() -> void:
 
 
 func _grown() -> void:
-	for kind: String in ["palm", "climber", "basket", "door_vine"]:
+	for kind: String in ["palm", "climber", "basket", "door_vine", "ivy"]:
 		_since[kind] = 3
 	# Tall palms in two rows, leaning together over the water, and two beside the cascade.
 	var i: int = 0
@@ -322,20 +340,27 @@ func _grown() -> void:
 		for side: float in [-1.0, 1.0]:
 			var at := Vector3(side * p.x, 0.4 if p.y > -10.0 else 0.35, p.y + side * 0.35)
 			var to: Vector3 = Vector3(side * -0.4, 0, at.z + rng.randf_range(-1.6, 1.6) if p.y > -10.0 else -7.0) - at
-			_plant("palm", at, [1.12, 0.94, 1.06, 1.2, 1.22][i], fposmod(atan2(-to.z, to.x), TAU))
+			_plant("palm", at, [1.12, 0.94, 1.06, 1.2, 1.22][i], fposmod(atan2(-to.z, to.x), TAU), Color.WHITE, 1.0, 0.0, 1.16 if p.y > -10.0 else 1.0)
 		i += 1
 	for k: int in [0, 2, 4, 6, 7, 10, 12, 18, 20, 23, 24, 26, 28, 30]:
 		var f: Transform3D = Frame.uf(k)
 		_plant("climber", f.origin, 1.0, (0.0 if k <= 8 else (PI if k >= 22 else (k - 8.0) / 14.0 * PI)))
 	for k: float in [0.5, 1.5, 3.5, 4.5, 5.5, 7.5, 10.5, 19.5, 22.5, 24.5, 25.5, 26.5, 28.5, 29.5]:
 		_plant("basket", Frame.at(k, Frame.R_NAVE - 0.05, Frame.EAVES - 0.2), rng.randf_range(1.0, 1.35))
+	# Outside: green up the walls and over the ribs, and four palms before the front, leaning away from it.
+	for k: float in [1.0, 4.0, 7.0, 10.0, 13.5, 16.5, 20.0, 23.0, 26.0, 29.0]:
+		_plant("ivy", Frame.uf(k).origin, 1.0, fposmod(Frame.uf(k).basis.get_euler().y, TAU), Color.WHITE, 0.2)
+	for side: float in [-1.0, 1.0]:
+		var away: float = 0.0 if side > 0.0 else PI
+		_plant("palm", Vector3(side * 10.4, Works.FRONT_Y + 0.5, 16.6), 1.12, fposmod(away - side * 0.5, TAU), Color.WHITE, 0.2, 0.0, 1.16)
+		_plant("palm", Vector3(side * 7.6, Works.FRONT_Y + 0.5, 17.9), 0.86, fposmod(away - side * 1.0, TAU), Color.WHITE, 0.2)
 	_plant("door_vine", Vector3.ZERO, 1.0, 0.0, Color.WHITE, 0.3)
 	# Before the door.
 	for b: Array in Works.front_beds():
 		const Y := 0.52
-		_sow("bush", b, 17, 0.04, 0.97, Vector2(1.0, 2.0), GREENS, Y, 0.25)
+		_sow("bush", b, 14, 0.04, 0.97, Vector2(1.0, 2.0), GREENS, Y, 0.25)
 		_sow("agave", b, 5, 0.3, 0.85, Vector2(1.0, 1.6), [], Y, 0.25)
-		_sow("flowers", b, 10, 0.6, 0.95, Vector2(0.9, 1.3), BLOOMS, Y, 0.25)
-		_sow("tuft", b, 26, 0.05, 0.97, Vector2(0.9, 1.6), GREENS, Y, 0.25)
+		_sow("flowers", b, 8, 0.6, 0.95, Vector2(0.9, 1.3), BLOOMS, Y, 0.25)
+		_sow("tuft", b, 18, 0.05, 0.97, Vector2(0.9, 1.6), GREENS, Y, 0.25)
 		_sow("young", b, 2, 0.25, 0.45, Vector2(1.1, 1.5), [], Y, 0.25)
 		_sow("fern", b, 2, 0.1, 0.6, Vector2(1.0, 1.4), GREENS, Y, 0.25)

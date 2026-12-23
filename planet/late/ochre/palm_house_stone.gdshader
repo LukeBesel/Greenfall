@@ -53,7 +53,9 @@ void fragment() {
 	vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
 	float close = 1.0 - smoothstep(12.0, 40.0, length(VERTEX));
 	NORMAL = normalize(abs(det) * NORMAL - grad * close);
-	ALBEDO = c * 0.86;
+	// Paler than the sand but not white in the sun; outside it goes dark with the night, inside the lamps keep it.
+	float inside = step(abs(op.x), 12.45) * step(op.z, 13.95) * step(-20.4, op.z) * step(-0.3, op.y);
+	ALBEDO = c * mix(0.66, mix(0.24, 0.5, inside), night);
 	ROUGHNESS = mix(0.88, 0.35, wet);
 	SPECULAR = mix(0.25, 0.5, wet);
 	AO = COLOR.g;

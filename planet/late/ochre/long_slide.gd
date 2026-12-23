@@ -32,6 +32,8 @@ const DEEP: float = 1.6             # footings go this far under the ground's ow
 const GLOBE_R: float = 1564.0      # Ochre: the ground is 0.7 m lower at the landing deck
 const WHITE := Color(0.86, 0.83, 0.76, 0.0)
 const OCHRE := Color(0.6, 0.23, 0.1, 0.0)
+const STEEL := Color(0.23, 0.15, 0.11, 0.0)   # the dark bronze of everything that carries
+const STONE := Color(0.62, 0.5, 0.38, 0.0)     # footings
 const TIMBER := Color(0.62, 0.42, 0.26, 0.3)   # the kit's weathered timber (KitMat.WOOD_FLAG)
 
 
@@ -122,10 +124,10 @@ static func _mat(key: String) -> Material:
 	match key:
 		"paint":
 			return KitMat.paint_vc("restored")
-		"bright":  # polished rims, warm from the glass beside them
+		"bright":  # the rims: dark polished bronze
 			if _bright == null:
 				_bright = StandardMaterial3D.new()
-				_bright.albedo_color = Color(0.93, 0.85, 0.72)
+				_bright.albedo_color = Color(0.5, 0.3, 0.17)
 				_bright.metallic = 0.8
 				_bright.roughness = 0.26
 			return _bright
@@ -159,7 +161,7 @@ static func _frames(from: float, to: float, step: float) -> Array[Transform3D]:
 
 static func _steel(parent: Node3D, glass_end: float, stage: int) -> void:
 	var steel := Geo.new()   # bright: the rims
-	var white := Geo.new()   # painted: spine, supports, decks
+	var white := Geo.new()   # painted: spine and supports dark, decks pale
 	white.paint = WHITE
 	for side: float in [-1.0, 1.0]:
 		var p := PackedVector3Array()
@@ -167,8 +169,10 @@ static func _steel(parent: Node3D, glass_end: float, stage: int) -> void:
 			var th: float = deg_to_rad(_open_at(s, glass_end)) * side
 			p.append(Path.frame(s) * Vector3(sin(th) * (R + WALL * 0.5), R - cos(th) * (R + WALL * 0.5), 0.0))
 		steel.tube(p, 0.052, 0.052, 7)
-	white.along(_frames(2.1, Path.length() - 12.0, 1.1), Vector2(0, KEEL), 0.105, 8)
+	white.paint = STEEL
+	white.along(_frames(2.1, Path.length() - 12.0, 1.1), Vector2(0, KEEL), 0.14, 8)
 	_supports(white)
+	white.paint = WHITE
 	_start_deck(white, steel)
 	_landing(white, steel, stage)
 	_part(parent, white, "Frame", "paint")
@@ -178,7 +182,7 @@ static func _steel(parent: Node3D, glass_end: float, stage: int) -> void:
 ## A hoop of flat steel round the glass at each joint, on two struts to the spine.
 static func _ribs(parent: Node3D, glass_end: float) -> void:
 	var sk := Geo.new()
-	sk.paint = WHITE
+	sk.paint = STEEL
 	var ro: float = R + WALL + 0.012
 	var segs: int = 14
 	for face: int in 4:  # outside, front, back; the inside lies on the glass and shows through it
@@ -188,8 +192,8 @@ static func _ribs(parent: Node3D, glass_end: float) -> void:
 			var d := Vector3(sin(th), -cos(th), 0.0)
 			var c := Vector3(0, R, 0)
 			var i0: Vector3 = c + d * ro
-			var o0: Vector3 = c + d * (ro + 0.075)
-			var z := Vector3(0, 0, 0.038)
+			var o0: Vector3 = c + d * (ro + 0.11)
+			var z := Vector3(0, 0, 0.055)
 			match face:
 				0:
 					sk._vert(o0 - z, d, 0.4)
@@ -206,7 +210,7 @@ static func _ribs(parent: Node3D, glass_end: float) -> void:
 		sk._rows(base, 2, segs + 1, face != 3 and face != 0 and false)
 	for sx: float in [-1.0, 1.0]:
 		var th2: float = deg_to_rad(40.0) * sx
-		sk.rod(Vector3(0, KEEL, 0), Vector3(sin(th2) * (ro + 0.03), R - cos(th2) * (ro + 0.03), 0), 0.034, 5)
+		sk.rod(Vector3(0, KEEL, 0), Vector3(sin(th2) * (ro + 0.03), R - cos(th2) * (ro + 0.03), 0), 0.046, 5)
 	sk.rod(Vector3(0, KEEL, 0), Vector3(0, -WALL - 0.02, 0), 0.03, 5)
 	var at: Array[Transform3D] = []
 	var s: float = PANEL * 2.0
@@ -228,50 +232,33 @@ static func _ribs(parent: Node3D, glass_end: float) -> void:
 
 # --- the supports ----------------------------------------------------------------------------------
 
-## Slim tapered masts from the spine to the ground. Where the slide passes below itself the mast opens round the
-## lower turn like the eye of a needle and closes again under it.
+## Lattice towers: [where the upper turn rests on it, where the lower one hangs on its side (under 0: none), degrees
+## from +Z, metres from the axis, its own turn in degrees, half its width at the ground, the top of its block]. They
+## stand between the tower and the lower turn, some on the edge of the tower's terrace, or outside where a tunnel is
+## in the way.
+const PYLONS: Array[Array] = [[17.8, 135.2, 43.0, 16.5, 43.0, 1.35, 0.42], [34.0, 153.2, 95.0, 13.8, 95.0, 1.15, 0.78], [49.4, 170.4, 151.0, 18.7, 180.0, 1.15, 0.42],
+	[63.6, 187.6, -154.0, 12.85, -154.0, 1.15, 0.78], [80.0, 203.2, -99.0, 12.9, -99.0, 1.15, 0.78], [96.6, -1.0, -50.0, 21.8, -50.0, 1.2, 0.42], [113.0, -1.0, -11.0, 21.6, -11.0, 1.3, 0.42]]
+const PIERS: Array[float] = [211.5, 222.5, 233.0, 241.5]   # where the chute runs low: a block and a cradle
+const FORK: float = 6.4      # m under the upper turn: here a tower opens into its V
+const REACH: float = 3.7     # how far along the line the V holds it, each way
+const HEAD_W: float = 0.42   # half a tower's width at its head
+
+
+## Where everything that carries the glass stands: {s, top: its axis at its highest, low: -1 (none is forked over the
+## line), w: half its width at the ground, block: the height of its footing, turn: its frame's turn, at: on the ground}.
 static func supports() -> Array:
 	var out: Array = []
-	var s: float = 20.0
-	var total: float = Path.length()
-	while s < total - 16.0:
-		var best: Dictionary = {}
-		for off: float in [0.0, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0, 4.0, -4.0]:
-			var c: Dictionary = _column(s + off)
-			c["cost"] = float(c["cost"]) + absf(off) * 0.12
-			if best.is_empty() or float(c["cost"]) < float(best["cost"]):
-				best = c
-		out.append(best)
-		s = float(best["s"]) + 13.4
+	for q: Array in PYLONS:
+		var a: float = deg_to_rad(q[2])
+		var up: Vector3 = Path.frame(q[0]) * Vector3(0, KEEL, 0)
+		var g := Vector3(sin(a), 0, cos(a)) * float(q[3])
+		g.y = _ground(g.x, g.z)
+		out.append({"s": q[0], "top": Vector3(g.x, up.y - FORK, g.z), "low": -1, "side": q[1], "w": q[5], "block": q[6], "turn": deg_to_rad(q[4]), "at": g})
+	for s: float in PIERS:
+		var f: Transform3D = Path.frame(s)
+		var k: Vector3 = f * Vector3(0, KEEL, 0)
+		out.append({"s": s, "top": k, "low": -1, "side": -2.0, "w": 0.75, "turn": atan2(f.basis.z.x, f.basis.z.z), "at": Vector3(k.x, _ground(k.x, k.z), k.z)})
 	return out
-
-
-static func _column(s: float) -> Dictionary:
-	var f: Transform3D = Path.frame(s)
-	var top: Vector3 = f * Vector3(0, KEEL, 0)
-	var flat := Vector2(top.x, top.z)
-	var d: Dictionary = Path.data()
-	var pos: PackedVector3Array = d["pos"]
-	var near: float = INF
-	var low: int = -1
-	for i: int in range(0, pos.size(), 2):
-		var p: Vector3 = pos[i]
-		if p.y < top.y - 3.0:
-			var l: float = Vector2(p.x, p.z).distance_to(flat)
-			if l < near:
-				near = l
-				low = i
-	var cost: float = 0.0
-	if near < 3.1:
-		cost += 0.5 + near * 0.6  # straight over it is best, half over it the worst
-	cost += maxf(0.0, 3.4 - flat.distance_to(Vector2(LIFT.x, LIFT.z))) * 3.0
-	cost += maxf(0.0, 12.6 - flat.length()) * 3.0
-	return {"s": s, "top": top, "side": (f.basis.x * Vector3(1, 0, 1)).normalized(), "low": low if near < 3.1 else -1, "cost": cost}
-
-
-static func _soft(a: float, b: float, x: float) -> float:
-	var t: float = clampf((x - a) / (b - a), 0.0, 1.0)
-	return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
 
 
 ## The round planet's ground at (x, z), before its bumps.
@@ -279,71 +266,111 @@ static func _ground(x: float, z: float) -> float:
 	return -(x * x + z * z) / (2.0 * GLOBE_R)
 
 
-## [{at: Vector3 on the ground, h}] where the supports of `q` meet it: see _supports().
-static func _feet(q: Dictionary) -> Array[Vector3]:
-	var top: Vector3 = q["top"]
-	var low: int = q["low"]
-	var out: Array[Vector3] = []
-	if low >= 0:
-		var eye: Vector3 = Path.data()["pos"][low]
-		if eye.y - 7.5 <= 2.5:
-			var side: Vector3 = ((Path.data()["right"][low] as Vector3) * Vector3(1, 0, 1)).normalized()
-			for sx: float in [-1.0, 1.0]:
-				var p: Vector3 = Vector3(eye.x, 0, eye.z) + side * sx * 1.95
-				out.append(Vector3(p.x, _ground(p.x, p.z), p.z))
-			return out
-	out.append(Vector3(top.x, _ground(top.x, top.z), top.z))
-	return out
-
-
 static func _supports(w: Geo) -> void:
-	var d: Dictionary = Path.data()
-	var pos: PackedVector3Array = d["pos"]
-	var rt: PackedVector3Array = d["right"]
 	for q: Dictionary in supports():
-		var top: Vector3 = q["top"]
-		var low: int = q["low"]
-		var h: float = top.y
-		var r0: float = 0.1 + h * 0.0017
-		var r1: float = 0.12 + h * 0.0036
-		var feet: Array[Vector3] = []
-		var rad := func(y: float) -> float: return lerpf(r1, r0, clampf(y / h, 0.0, 1.0))
-		var foot := Vector3(top.x, _ground(top.x, top.z), top.z)
-		if low < 0:
-			w.tube(PackedVector3Array([top, foot + Vector3(0, -DEEP, 0)]), r0, r1, 10)
-			feet.append(foot)
+		if float(q["side"]) < -1.5:
+			_pier(w, q)
 		else:
-			var eye: Vector3 = pos[low]
-			var side: Vector3 = (rt[low] * Vector3(1, 0, 1)).normalized()
-			var up_y: float = minf(eye.y + 15.0, h - 1.5)
-			var joins: bool = eye.y - 7.5 > 2.5
-			var down_y: float = maxf(eye.y - 11.0, 2.0)
-			var end_y: float = down_y if joins else -DEEP - 0.6
-			w.tube(PackedVector3Array([top, Vector3(top.x, up_y - 0.2, top.z)]), r0, rad.call(up_y), 10)
-			for sx: float in [-1.0, 1.0]:
-				var p := PackedVector3Array()
-				for k: int in 31:
-					var y: float = lerpf(up_y, end_y, k / 30.0)
-					var e: float = _soft(up_y, eye.y + 1.4, y)
-					if joins:
-						e *= _soft(down_y, eye.y - 0.4, y)
-					var c: Vector3 = Vector3(top.x, y, top.z).lerp(Vector3(eye.x, y, eye.z), e if joins else _soft(up_y, eye.y + 1.4, y))
-					p.append(c + side * sx * lerpf(rad.call(y) * 0.45, 1.95, e))
-				w.tube(p, float(rad.call(up_y)) * 0.72, float(rad.call(end_y)) * 0.78, 8)
-				if not joins:
-					feet.append(Vector3(p[30].x, _ground(p[30].x, p[30].z), p[30].z))
-			w.tube(PackedVector3Array([Vector3(top.x, up_y + 0.35, top.z), Vector3(top.x, up_y - 0.75, top.z)]), float(rad.call(up_y)) * 1.18, float(rad.call(up_y)) * 1.25, 10)
-			if joins:
-				w.tube(PackedVector3Array([Vector3(top.x, down_y + 0.75, top.z), Vector3(top.x, down_y - 0.35, top.z)]), float(rad.call(down_y)) * 1.25, float(rad.call(down_y)) * 1.18, 10)
-				w.tube(PackedVector3Array([Vector3(top.x, down_y + 0.2, top.z), foot + Vector3(0, -DEEP, 0)]), rad.call(down_y), r1, 10)
-				feet.append(foot)
-		w.tube(PackedVector3Array([top + Vector3(0, 0.12, 0), top - Vector3(0, 0.6, 0)]), 0.17, r0 * 1.12, 10)
-		var keep: Color = w.paint
-		w.paint = OCHRE
-		for at: Vector3 in feet:
-			var r: float = r1 if low < 0 or feet.size() == 1 else r1 * 0.8
-			w.lathe(PackedVector3Array([Vector3(r + 0.42, -DEEP, 0), Vector3(r + 0.42, 0.16, 1), Vector3(r + 0.34, 0.26, 1), Vector3(r + 0.07, 0.32, 1), Vector3(r + 0.05, 0.7, 1), Vector3(r - 0.02, 0.74, 1)]), 14, Transform3D(Basis(), at))
-		w.paint = keep
+			_pylon(w, q)
+
+
+## A square lattice tower that narrows to its head, stands on a block with four shoes and opens into a V under the line.
+static func _pylon(w: Geo, q: Dictionary) -> void:
+	var at: Vector3 = q["at"]
+	var turn := Basis(Vector3.UP, float(q["turn"]))
+	var h: float = (q["top"] as Vector3).y - at.y
+	var w0: float = q["w"]
+	var wide := func(y: float) -> float: return lerpf(w0, HEAD_W, pow(clampf(y / h, 0.0, 1.0), 0.6))
+	var p := func(i: int, y: float) -> Vector3:
+		var e: float = wide.call(y)
+		return at + turn * Vector3([-e, e, e, -e][i % 4], y, [-e, -e, e, e][i % 4])
+	# Bays about as high as they are wide.
+	var ys := PackedFloat32Array([0.75])
+	while ys[ys.size() - 1] < h - 1.4:
+		ys.append(ys[ys.size() - 1] + maxf(float(wide.call(ys[ys.size() - 1])) * 2.5, 1.5))
+	var k: float = (h - 0.75) / (ys[ys.size() - 1] - 0.75)
+	for i: int in ys.size():
+		ys[i] = 0.75 + (ys[i] - 0.75) * k
+	for i: int in 4:
+		var leg := PackedVector3Array()
+		for y: float in ys:
+			leg.append(p.call(i, y))
+		w.tube(leg, 0.17, 0.11, 7)
+		for n: int in ys.size() - 1:
+			w.rod(p.call(i, ys[n]), p.call(i + 1, ys[n + 1]), 0.058, 4)
+			w.rod(p.call(i + 1, ys[n]), p.call(i, ys[n + 1]), 0.058, 4)
+			w.rod(p.call(i, ys[n + 1]), p.call(i + 1, ys[n + 1]), 0.06, 4)
+	# The head, and the V up to the spine.
+	var head: Vector3 = at + Vector3(0, h, 0)
+	w.box(Vector3(HEAD_W * 2.0 + 0.34, 0.34, HEAD_W * 2.0 + 0.34), Transform3D(turn, head), 0.05)
+	_vee(w, head, float(q["s"]), REACH, 0.2, 0.13)
+	if float(q["side"]) > 0.0:
+		_bracket(w, q, wide)
+	# The block it stands on, deep in the ground, with a shoe under each leg.
+	var keep: Color = w.paint
+	w.paint = STONE
+	var b: float = w0 + 0.42
+	var high: float = q["block"]
+	w.box(Vector3(b * 2.0, DEEP + high, b * 2.0), Transform3D(turn, at + Vector3(0, (high - DEEP) * 0.5, 0)), 0.09)
+	w.paint = OCHRE
+	for i: int in 4:
+		var c: Vector3 = p.call(i, 0.6)
+		c.y = at.y + high - 0.42
+		w.box(Vector3(0.52, 0.12, 0.52), Transform3D(turn, c + Vector3(0, 0.47, 0)), 0.02)
+		w.lathe(PackedVector3Array([Vector3(0.24, 0.5, 0), Vector3(0.24, 0.66, 1), Vector3(0.18, 0.92, 1), Vector3(0.12, 0.94, 1)]), 10, Transform3D(Basis(), c))
+	w.paint = keep
+
+
+## Two tapered arms from `from` to the spine at s - reach and s + reach, tied by a bar, and a short post between.
+static func _vee(w: Geo, from: Vector3, s: float, reach: float, r0: float, r1: float) -> void:
+	var tips: Array[Vector3] = []
+	for sx: float in [-1.0, 1.0]:
+		var tip: Vector3 = Path.frame(s + sx * reach) * Vector3(0, KEEL, 0)
+		tips.append(tip)
+		w.tube(PackedVector3Array([from, tip]), r0, r1, 9)
+		w.along(_frames(s + sx * reach - 0.5, s + sx * reach + 0.5, 0.5), Vector2(0, KEEL), 0.21, 10)
+	w.rod(from.lerp(tips[0], 0.55), from.lerp(tips[1], 0.55), r1 * 0.7, 6)
+	for t: Vector3 in tips:
+		w.rod(from.lerp(t, 0.55), Path.frame(s) * Vector3(0, KEEL, 0), r1 * 0.7, 6)
+
+
+## The lower turn hangs on the tower's side: a V from two legs, and a strut under it.
+static func _bracket(w: Geo, q: Dictionary, wide: Callable) -> void:
+	var s: float = q["side"]
+	var at: Vector3 = q["at"]
+	var keel: Vector3 = Path.frame(s) * Vector3(0, KEEL, 0)
+	var out: Vector3 = ((keel - at) * Vector3(1, 0, 1)).normalized()
+	var side: Vector3 = out.cross(Vector3.UP)
+	var fwd: Vector3 = -Path.frame(s).basis.z
+	if side.dot(fwd) < 0.0:
+		side = -side
+	var hi: float = maxf(keel.y - at.y - 1.0, 1.3)
+	var lo: float = maxf(hi - 2.2, 1.0)
+	for sx: float in [-1.0, 1.0]:
+		var tip: Vector3 = Path.frame(s + sx * 2.4) * Vector3(0, KEEL, 0)
+		var e: float = wide.call(hi)
+		var a: Vector3 = at + Vector3(0, hi, 0) + (out + side * sx) * e
+		var e2: float = wide.call(lo)
+		var c: Vector3 = at + Vector3(0, lo, 0) + (out + side * sx) * e2
+		w.tube(PackedVector3Array([a, tip]), 0.12, 0.085, 8)
+		if hi - lo > 0.8:
+			w.tube(PackedVector3Array([c, tip]), 0.1, 0.075, 8)
+		w.along(_frames(s + sx * 2.4 - 0.4, s + sx * 2.4 + 0.4, 0.4), Vector2(0, KEEL), 0.2, 10)
+
+
+## Where the chute runs low: a block across it with two stout arms up to its hoops.
+static func _pier(w: Geo, q: Dictionary) -> void:
+	var f: Transform3D = Path.frame(q["s"])
+	var at: Vector3 = q["at"]
+	var turn := Basis(Vector3.UP, float(q["turn"]))
+	var top: float = maxf(minf(f.origin.y - 0.62, 1.1), 0.12)
+	for sx: float in [-1.0, 1.0]:
+		var tip: Vector3 = f * Vector3(sx * 0.72, 0.18, 0)
+		w.tube(PackedVector3Array([Vector3(at.x, top - 0.1, at.z) + turn * Vector3(sx * 0.62, 0, 0), tip]), 0.13, 0.09, 8)
+	var keep: Color = w.paint
+	w.paint = STONE
+	w.box(Vector3(1.9, top + DEEP, 1.0), Transform3D(turn, Vector3(at.x, (top - DEEP) * 0.5, at.z)), 0.08)
+	w.paint = keep
 
 
 # --- the start, the lift ------------------------------------------------------------------------------
@@ -386,24 +413,24 @@ static func _start_deck(w: Geo, st: Geo) -> void:
 
 static func _lift(parent: Node3D, root: Root) -> void:
 	var w := Geo.new()
-	w.paint = WHITE
+	w.paint = STEEL
 	# Built in its own frame: the car at the origin, the tower and the gangway towards -z.
 	var fr: Transform3D = Root.lift_frame()
 	var x0: float = 0.0
 	var top: float = DECK_Y - 0.2
 	var c: Array[Vector2] = [Vector2(x0 - 0.42, -1.63), Vector2(x0 + 0.42, -1.63), Vector2(x0 + 0.42, -1.13), Vector2(x0 - 0.42, -1.13)]
 	for i: int in 4:
-		w.tube(PackedVector3Array([Vector3(c[i].x, -1.5, c[i].y), Vector3(c[i].x, top, c[i].y)]), 0.062 if i < 2 else 0.075, 0.062 if i < 2 else 0.075, 6)
+		w.tube(PackedVector3Array([Vector3(c[i].x, -1.5, c[i].y), Vector3(c[i].x, top, c[i].y)]), 0.1, 0.085, 8)
 	var bays: int = 30
 	for k: int in bays:
 		var y0: float = 0.4 + (top - 0.5) * k / bays
 		var y1: float = 0.4 + (top - 0.5) * (k + 1) / bays
 		for i: int in 4:
 			var j: int = (i + 1) % 4
-			w.rod(Vector3(c[i].x, y1, c[i].y), Vector3(c[j].x, y1, c[j].y), 0.024, 4)
+			w.rod(Vector3(c[i].x, y1, c[i].y), Vector3(c[j].x, y1, c[j].y), 0.032, 4)
 			if i != 2:  # the car's side stays open
 				var fl: bool = (k + i) % 2 == 0
-				w.rod(Vector3(c[i].x, y0 if fl else y1, c[i].y), Vector3(c[j].x, y1 if fl else y0, c[j].y), 0.02, 4)
+				w.rod(Vector3(c[i].x, y0 if fl else y1, c[i].y), Vector3(c[j].x, y1 if fl else y0, c[j].y), 0.03, 4)
 	# It is held by the tower's three walkways.
 	var hub: Vector3 = fr.affine_inverse() * Vector3.ZERO
 	for q: Vector2 in TIES:
@@ -411,11 +438,12 @@ static func _lift(parent: Node3D, root: Root) -> void:
 		var side: Vector3 = dir.cross(Vector3.UP)
 		var far: Vector3 = Vector3(hub.x, q.x, hub.z) - dir * q.y
 		for sx: float in [-1.0, 1.0]:
-			w.rod(Vector3(sx * 0.42, q.x, -1.63), far + side * sx * 0.7, 0.045, 6)
-			w.rod(Vector3(sx * 0.42, q.x - 1.3, -1.63), far + side * sx * 0.7, 0.026, 5)
+			w.rod(Vector3(sx * 0.42, q.x, -1.63), far + side * sx * 0.7, 0.07, 6)
+			w.rod(Vector3(sx * 0.42, q.x - 1.3, -1.63), far + side * sx * 0.7, 0.04, 5)
 		w.rod(Vector3(-0.42, q.x, -1.63), far + side * 0.7, 0.022, 5)
 		w.rod(Vector3(0.42, q.x, -1.63), far - side * 0.7, 0.022, 5)
 	# The gangway from its head to the deck.
+	w.paint = WHITE
 	var y: float = DECK_Y + 0.015
 	var len_: float = GANG - 0.72
 	w.box(Vector3(1.3, 0.12, len_), Transform3D(Basis(), Vector3(0, y - 0.09, -0.92 - len_ * 0.5)), 0.03)
@@ -557,7 +585,7 @@ static func _tunnels(parent: Node3D, root: Root, low: bool) -> void:
 	var m: ShaderMaterial = _glass_mat()
 	root.glass.append(m)
 	var hoop := Geo.new()
-	hoop.paint = WHITE
+	hoop.paint = STEEL
 	# From the rim up and over: a horseshoe that stands on the chute's own hoops.
 	var rim := Vector2(sin(deg_to_rad(OPEN)) * (R + 0.06), R - cos(deg_to_rad(OPEN)) * (R + 0.06))
 	var a0: float = atan2(rim.y - TUNNEL_Y, rim.x) + 0.12
@@ -702,9 +730,15 @@ static func _lamps(parent: Node3D, root: Root, low: bool) -> void:
 static func _solid(parent: Node3D, stage: int, glass_end: float) -> void:
 	var k := Geo.new()
 	for q: Dictionary in supports():
-		for at: Vector3 in _feet(q):
-			var h: float = minf(4.0, float((q["top"] as Vector3).y) - at.y - 0.3)
-			k.box(Vector3(0.8, h + 1.0, 0.8), Transform3D(Basis(), at + Vector3(0, h * 0.5 - 0.5, 0)))
+		var at: Vector3 = q["at"]
+		var turn := Transform3D(Basis(Vector3.UP, float(q["turn"])), at)
+		if float(q["side"]) < -1.5:
+			var t: float = maxf(minf(Path.frame(q["s"]).origin.y - 0.62, 1.1), 0.12)
+			k.box(Vector3(1.9, t + 1.0, 1.0), Transform3D(turn.basis, Vector3(at.x, (t - 1.0) * 0.5, at.z)))
+			continue
+		var e: float = float(q["w"])
+		k.box(Vector3(e * 2.0 + 0.84, 1.0 + float(q["block"]), e * 2.0 + 0.84), turn * Transform3D(Basis(), Vector3(0, (float(q["block"]) - 1.0) * 0.5, 0)))
+		k.box(Vector3(e * 2.0 + 0.2, 4.0, e * 2.0 + 0.2), turn * Transform3D(Basis(), Vector3(0, 2.4, 0)))
 	# The low end of the chute, as a trough.
 	var s: float = 0.0
 	while s < glass_end and Path.frame(s).origin.y > 4.4:

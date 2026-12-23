@@ -37,9 +37,12 @@ void fragment() {
 	float scar = smoothstep(0.3, 0.5, abs(fract(lp.y * 5.2 + 0.25 * vn(lp.xz * 9.0)) - 0.5));
 	c *= mix(1.0, (0.76 + 0.46 * fibre) * mix(1.0, 0.86, scar), bark);
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
-	ALBEDO = c;
+	// By night, seen from outside, what grows in the house stands dark before the lamplight; near by it is lit again.
+	float near = 1.0 - smoothstep(9.0, 22.0, length(VERTEX));
+	near = max(near, (1.0 - step(0.5, indoors)) * 0.55);  // the front garden stands in the light of the door
+	ALBEDO = c * mix(1.0, mix(0.22, 0.75, near), night);
 	ROUGHNESS = mix(0.52, 0.9, UV.y);
 	SPECULAR = 0.35 * (1.0 - UV.y);
-	BACKLIGHT = c * vec3(0.95, 0.9, 0.35) * (1.0 - UV.y) * 0.8;
-	EMISSION = c * vec3(1.0, 0.66, 0.34) * night * indoors * 0.9;
+	BACKLIGHT = c * vec3(0.95, 0.9, 0.35) * (1.0 - UV.y) * 0.8 * mix(1.0, mix(0.15, 0.7, near), night);
+	EMISSION = c * vec3(1.0, 0.66, 0.34) * night * indoors * mix(0.02, 0.6, near);
 }

@@ -4,7 +4,7 @@ extends RefCounted
 ##   1  The Footing    stone terraces, the door arch and hall, 14 m of shaft with a crane at work on it
 ##   2  The Shaft      the whole tapering lattice, its warm glass climbing round it, closed by a glass lantern
 ##   3  The Gallery    a round glazed deck at 58 m under its own roof, and the lift
-##   4  The Night Sun  the ribbed lens in its cradle inside twelve petals of mirrors
+##   4  The Night Sun  the cut lens in its cradle inside twelve petals of mirrors
 ## Parts: night_sun_geo.gd (builder), _parts.gd (footing, shaft), _crown.gd (all above), _root.gd (motion, night).
 ## Kept free for the slide that leaves the gallery: nothing beyond 11 m from the axis between 12 and 56 m,
 ## and in front (|x| < 5) nothing beyond z = 6 from the terraces' floor up to 60 m.
@@ -28,6 +28,8 @@ static func build(stage: int, opts: Dictionary) -> Node3D:
 	fresh.name = "New"
 	root.add_child(fresh)
 	var mats: Dictionary = _mats(root)
+	if stage == 4:
+		_wash(root, mats)
 	var top: int = Parts.LEVELS.size() - 1
 	var seed_: int = int(opts.get("seed", 1))
 	var old := Geo.new(seed_, PALETTE, "restored")
@@ -103,6 +105,16 @@ static func _mats(root: Root) -> Dictionary:
 	return out
 
 
+## The second pass of paint and stone at night: the lens's light on them.
+static func _wash(root: Root, mats: Dictionary) -> void:
+	for key: String in ["paint", "stone", "concrete"]:
+		var m: Material = (KitMat.paint_vc("restored") if key == "paint" else mats[key] as Material).duplicate()
+		var w: ShaderMaterial = _shader(root, "wash")
+		w.set_shader_parameter("stone", key != "paint")
+		root.washed.append([m, w])
+		mats[key] = m
+
+
 static func _mesh(parent: Node3D, b: Geo, name_: String, mats: Dictionary) -> MeshInstance3D:
 	var mi: MeshInstance3D = KitMesh.instance(b, "restored")
 	mi.name = name_
@@ -163,8 +175,8 @@ static func _lens(root: Root, fresh: Node3D, mats: Dictionary, low: bool) -> voi
 	var halo := MeshInstance3D.new()
 	halo.name = "Halo"
 	var q := QuadMesh.new()
-	q.size = Vector2(52, 52)
-	q.custom_aabb = AABB(Vector3(-26, -26, -26), Vector3(52, 52, 52))
+	q.size = Vector2(150, 150)
+	q.custom_aabb = AABB(Vector3(-75, -75, -75), Vector3(150, 150, 150))
 	halo.mesh = q
 	halo.material_override = _shader(root, "halo")
 	halo.position = Crown.LENS
@@ -198,25 +210,26 @@ static func _lights(root: Root, fresh: Node3D, stage: int, low: bool) -> void:
 		s.name = "Pool"
 		s.position = Vector3(0, 66, 0)
 		s.rotation_degrees.x = -90.0
-		s.spot_range = 130.0
-		s.spot_angle = 43.0
-		s.spot_angle_attenuation = 1.3
+		s.spot_range = 150.0
+		s.spot_angle = 57.0
+		s.spot_angle_attenuation = 2.2
 		s.spot_attenuation = 0.35
 		s.light_color = Color(1.0, 0.77, 0.5)
 		s.light_specular = 0.2
 		s.shadow_enabled = false
 		fresh.add_child(s)
-		root.night_lights.append({"light": s, "day": 0.0, "night": 13.0})
+		root.night_lights.append({"light": s, "day": 0.0, "night": 44.0})
 	if low:
 		return
 	if stage == 1:
 		omni.call(fresh, Vector3(-1.6, 18.5, 2.6), 14.0, 0.0, 2.2)                      # the crane's work lamp
-	if stage >= 2:
+	if stage == 2 or stage == 3:
 		omni.call(root if stage > 2 else fresh, Vector3(0, 40, 0), 14.0, 0.0, 1.4)       # inside the shaft's waist
 	if stage >= 3:
 		omni.call(root if stage > 3 else fresh, Vector3(0, 60.3, 3.2), 11.0, 0.25, 2.6)  # the gallery
 	if stage == 4:
-		omni.call(fresh, Crown.LENS + Vector3(0, -0.5, 0), 15.0, 0.0, 2.6)               # the lens on its petals
+		omni.call(fresh, Crown.LENS + Vector3(0, -0.5, 0), 18.0, 0.0, 5.0)               # the lens on its petals
+		omni.call(fresh, Vector3(0, 50, 0), 26.0, 0.0, 4.0)                              # and thrown back up, under them
 
 
 ## Plain shapes to stand on and bump into. In no render layer, so they are never drawn.

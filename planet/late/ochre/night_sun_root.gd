@@ -13,6 +13,7 @@ var stage: int = 1
 var night: float = 0.0
 var night_mats: Array[ShaderMaterial] = []   # those with a `night` uniform
 var trim: ShaderMaterial
+var washed: Array[Array] = []                # stage 4: [material, the light laid over it at night]
 var night_lights: Array[Dictionary] = []     # {light, day, night}
 var night_only: Array[Node3D] = []
 var petals: MultiMesh
@@ -47,6 +48,12 @@ func set_night(k: float) -> void:
 		_aim(1.0)  # a night that starts at once (a load, a sleep) finds the petals already open
 	for m: ShaderMaterial in night_mats:
 		m.set_shader_parameter("night", night)
+	for q: Array in washed:
+		var wash: ShaderMaterial = q[1]
+		(q[0] as Material).next_pass = wash if night > 0.02 else null
+		if is_inside_tree():
+			wash.set_shader_parameter("lens_w", global_transform * Crown.LENS)
+			wash.set_shader_parameter("up_w", global_transform.basis.y.normalized())
 	if trim:
 		trim.set_shader_parameter("energy", lerpf(0.7, 1.5, night))
 	for d: Dictionary in night_lights:

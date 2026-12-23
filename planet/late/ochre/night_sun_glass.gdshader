@@ -2,7 +2,7 @@ shader_type spatial;
 // [late] The warm glass of the Night Sun's shaft: reeded, honey-coloured sheets that hold the day's
 // light. Drawn solid, with what stands behind worked out along the look ray: the bright column round
 // the lift and the winding stair before it, so that the inside slides as Lumi walks past. By night the
-// sheets glow, more towards the top, with a slow swell that climbs the tower. UV in metres.
+// sheets glow, more towards the top. UV in metres.
 render_mode cull_disabled;
 uniform float night = 0.0;
 uniform float y0 = 6.0;
@@ -52,7 +52,6 @@ void fragment() {
 	ALBEDO = mix(deep, honey, clamp(inside * (0.62 + 0.4 * r), 0.0, 1.0)) * (0.95 + 0.05 * reed) * (1.0 - f * 0.6);
 	ROUGHNESS = 0.09;
 	SPECULAR = 0.8;
-	float swell = 0.88 + 0.12 * sin(op.y * 0.21 - TIME * 0.35 + ang * 0.8);
-	float lit = mix(0.5, 1.12, h * h) * (0.42 + 0.72 * inside) * (0.86 + 0.26 * r) * swell * (0.94 + 0.1 * reed);
-	EMISSION = glow * lit * mix(0.17, 1.0, night) + sky * f * mix(0.8, 0.02, night);
+	float lit = mix(0.5, 1.12, h * h) * (0.42 + 0.72 * inside) * (0.86 + 0.26 * r) * (0.94 + 0.1 * reed);
+	EMISSION = glow * lit * mix(0.17, 1.2, night) + sky * f * mix(0.8, 0.02, night);
 }

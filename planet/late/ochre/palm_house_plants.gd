@@ -80,10 +80,10 @@ static func _trunk(g: RefCounted, h: float, bend: float, r0: float, r1: float, r
 static func palm(seed_v: int, low: bool) -> RefCounted:
 	var rng := _rng(seed_v)
 	var g: RefCounted = Geo.new()
-	var top: Vector3 = _trunk(g, 7.6, 1.25, 0.17, 0.12, 9 if not low else 5, 7 if not low else 5)
+	var top: Vector3 = _trunk(g, 7.6, 1.25, 0.17, 0.12, 7 if not low else 5, 7 if not low else 5)
 	var green := Color(0.35, 0.54, 0.24)
 	var tip := Color(0.62, 0.71, 0.36)
-	var pairs: int = 7 if low else 11
+	var pairs: int = 7 if low else 9
 	var kinds: Array = [frond(2.5, 1.15, 1.5, pairs, 0.62, green.lightened(0.05), tip, rng), frond(2.8, 0.62, 1.8, pairs, 0.7, green, tip, rng), frond(2.6, 0.12, 1.5, pairs, 0.68, green.darkened(0.12), tip.darkened(0.1), rng)]
 	var n: int = 10 if low else 15
 	for i: int in n:
@@ -254,7 +254,7 @@ static func _vine_tone(rng: RandomNumberGenerator, bloom: bool) -> Color:
 static func climber(low: bool) -> RefCounted:
 	var rng := _rng(61)
 	var g: RefCounted = Geo.new()
-	var n: int = 80 if low else 150
+	var n: int = 80 if low else 124
 	for i: int in n:
 		var f: float = float(i) / n
 		var y: float = 0.4 + 6.9 * pow(f, 0.95)
@@ -270,11 +270,40 @@ static func climber(low: bool) -> RefCounted:
 	return g
 
 
+## Green up the outside of the house: from the ground over the wall and a rib of the aisle's roof, thick below,
+## fraying out above. Stands at uf(k).
+static func ivy(low: bool) -> RefCounted:
+	var rng := _rng(67)
+	var g: RefCounted = Geo.new()
+	var line := PackedVector2Array([Vector2(13.0, -1.0), Vector2(13.0, 1.15), Vector2(Frame.R_OUT + 0.1, 1.3), Vector2(Frame.R_OUT + 0.1, 2.4)])
+	line.append_array(Frame.aisle(9).slice(2))
+	var total: float = 0.0
+	for i: int in line.size() - 1:
+		total += line[i].distance_to(line[i + 1])
+	var n: int = 100 if low else 210
+	for i: int in n:
+		var f: float = pow((i + rng.randf()) / n, 1.15)
+		var want: float = f * total * 0.86
+		var j: int = 0
+		while j < line.size() - 2 and want > line[j].distance_to(line[j + 1]):
+			want -= line[j].distance_to(line[j + 1])
+			j += 1
+		var dir: Vector2 = (line[j + 1] - line[j]).normalized()
+		var p: Vector2 = line[j] + dir * want
+		var o := Vector3(dir.y, -dir.x, 0)
+		var wide: float = lerpf(1.05, 0.22, pow(f, 0.7)) * (0.75 + 0.25 * sin(f * 21.0))
+		var z: float = rng.randf_range(-1.0, 1.0) * wide + 0.25 * sin(f * 9.0)
+		var at := Vector3(p.x, p.y, z) + o * rng.randf_range(0.06, 0.2)
+		var d: Vector3 = (o * 0.4 + Vector3(0, -0.6, 0) + Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.9, 0.9))).normalized()
+		g.leaf(at, d, d.cross(o).normalized(), rng.randf_range(0.3, 0.46), 0.32, _vine_tone(rng, f > 0.3 and rng.randf() < 0.22), o, 0.25, 0.2, 0.5)
+	return g
+
+
 ## Blossom over the arch of the door: thick on one side, thinning out down the other.
 static func door_vine(low: bool) -> RefCounted:
 	var rng := _rng(63)
 	var g: RefCounted = Geo.new()
-	var n: int = 260 if low else 620
+	var n: int = 260 if low else 480
 	for i: int in n:
 		var f: float = pow(rng.randf(), 1.35)      # 0 the foot on the right, 1 half way down the left
 		var s: float = lerpf(-4.2, 11.6, f)        # metres along the arch from its spring
@@ -308,7 +337,7 @@ static func basket(low: bool) -> RefCounted:
 	var from: int = g.c.size()
 	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(0.0, -1.16, 0), Vector3(0.24, -1.0, 0), Vector3(0.27, -0.88, 0)]), 7), Transform3D.IDENTITY)
 	_repaint(g, g.c.size() - from, Color(0.62, 0.42, 0.28), 0.0)
-	for i: int in (9 if low else 15):  # trailing strands, leaf over leaf
+	for i: int in (9 if low else 12):  # trailing strands, leaf over leaf
 		var o: Vector3 = _turn(i * GOLDEN)
 		var ln: int = rng.randi_range(3, 8)
 		var p: Vector3 = o * 0.24 + Vector3(0, -0.8, 0)

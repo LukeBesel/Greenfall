@@ -14,7 +14,7 @@ void fragment() {
 	float ride = rider < 0.0 ? 0.0 : 1.0;
 	float ahead = ride * smoothstep(-4.0, 3.0, d) * (1.0 - smoothstep(8.0, 34.0, d));
 	float bead = 0.5 + 0.5 * sin(UV.x * 0.5 - TIME * 2.4);
-	float calm = 0.82 + 0.18 * sin(UV.x * 0.09 - TIME * 0.5);
+	float calm = 0.82 + 0.18 * sin(UV.x * 0.09);
 	float e = up * mix(calm, 0.55, ride) + ahead * (0.75 + 0.45 * bead) * mix(0.55, 1.0, night);
 	ALBEDO = mix(vec3(0.86, 0.8, 0.7), hot, clamp(e, 0.0, 1.0)) * 0.8;
 	ROUGHNESS = 0.4;

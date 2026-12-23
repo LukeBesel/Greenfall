@@ -11,6 +11,9 @@ const BRIDGES: PackedFloat32Array = [2.7, -6.5]
 const STEP := 1.5
 const STEPS := 5
 const FRONT_Y := -0.85               ## where the front garden's kerbs stand
+const RILL_X := 4.25                 ## the spring's two channels out into the yard, one each side of the ramp
+const RILL_Y := -0.16
+const BASIN := Vector3(4.35, -0.44, 20.0)
 
 
 static func step_y(i: int) -> float:
@@ -70,7 +73,33 @@ static func spring_stone(low: bool) -> RefCounted:
 		g.box(Vector3(h * 2.0, 0.16, 0.16), KitMesh.xf(Vector3(0, y - 0.05, z + STEP - 0.06)), 0.04)
 		for side: float in [-1.0, 1.0]:
 			g.box(Vector3(0.4, y + 0.24, STEP - 0.03), KitMesh.xf(Vector3(side * (h + 0.17), (y + 0.24) * 0.5 - 0.02, z + STEP * 0.5)), 0.045)
+	_rills(g)
 	return g
+
+
+## Out into the yard: from a spout in the front wall a raised channel runs beside the ramp to a square basin.
+static func _rills(g: RefCounted) -> void:
+	for side: float in [-1.0, 1.0]:
+		var x: float = side * RILL_X
+		var b := Vector3(side * BASIN.x, 0, BASIN.z)
+		g.block = Vector2(0.9, 0.36)
+		g.box(Vector3(1.0, 1.9, 4.5), KitMesh.xf(Vector3(x, -1.28, 16.75)), 0.02)        # channel bed
+		g.box(Vector3(1.6, 1.6, 2.0), KitMesh.xf(Vector3(b.x, -1.5, b.z)), 0.02)            # basin bed
+		for q: float in [-1.0, 1.0]:
+			g.box(Vector3(0.24, 2.0, 4.55), KitMesh.xf(Vector3(x + q * 0.55, -1.15, 16.77)), 0.03)
+			g.box(Vector3(0.26, 2.0, 2.2), KitMesh.xf(Vector3(b.x + q * 0.84, -1.35, b.z)), 0.03)
+		g.box(Vector3(1.7, 2.0, 0.26), KitMesh.xf(Vector3(b.x, -1.35, b.z + 0.98)), 0.03)
+		g.block = Vector2.ZERO
+		g.col.r = 1.0
+		for q: float in [-1.0, 1.0]:
+			g.box(Vector3(0.32, 0.1, 4.5), KitMesh.xf(Vector3(x + q * 0.55, -0.1, 16.75)), 0.03)
+			g.box(Vector3(0.36, 0.1, 2.3), KitMesh.xf(Vector3(b.x + q * 0.84, -0.32, b.z)), 0.03)
+		g.box(Vector3(2.04, 0.1, 0.36), KitMesh.xf(Vector3(b.x, -0.32, b.z + 0.98)), 0.03)
+		g.box(Vector3(0.9, 0.14, 0.16), KitMesh.xf(Vector3(x, -0.22, 19.0)), 0.03)          # lip into the basin
+		# The spout: a stone block on the wall with a trough of its own.
+		g.box(Vector3(1.0, 0.5, 0.3), KitMesh.xf(Vector3(x, 0.62, 14.6)), 0.04)
+		g.box(Vector3(0.56, 0.16, 0.6), KitMesh.xf(Vector3(x, 0.6, 14.85)), 0.03)
+		g.col.r = 0.0
 
 
 static func water_quad(g: RefCounted, a: Vector3, b: Vector3, c: Vector3, d: Vector3, y0: float, y1: float, fall0: float, fall1: float, up: Vector3) -> void:
@@ -94,11 +123,20 @@ static func running(low: bool) -> RefCounted:
 		water_quad(g, Vector3(-h, y, zl - 0.02), Vector3(h, y, zl - 0.02), Vector3(-h, y - 0.06, zl + 0.07), Vector3(h, y - 0.06, zl + 0.07), s, s + 0.12, 0.0, 0.5, out)
 		water_quad(g, Vector3(-h, y - 0.06, zl + 0.07), Vector3(h, y - 0.06, zl + 0.07), Vector3(-h, foot, zl + 0.13), Vector3(h, foot, zl + 0.13), s + 0.12, s + 0.5, 0.5, 0.95, Vector3.BACK)
 		s += 0.5
+	# The rills: out of the spout, along the channel, over the lip into the basin, and a low jet there.
+	for side: float in [-1.0, 1.0]:
+		var x: float = side * RILL_X
+		water_quad(g, Vector3(x - 0.2, 0.7, 14.75), Vector3(x + 0.2, 0.7, 14.75), Vector3(x - 0.2, 0.69, 15.14), Vector3(x + 0.2, 0.69, 15.14), 0.0, 0.4, 0.2, 0.5, Vector3.UP)
+		water_quad(g, Vector3(x - 0.2, 0.69, 15.14), Vector3(x + 0.2, 0.69, 15.14), Vector3(x - 0.22, RILL_Y, 15.34), Vector3(x + 0.22, RILL_Y, 15.34), 0.4, 1.2, 0.5, 1.0, Vector3.BACK)
+		water_quad(g, Vector3(x - 0.44, RILL_Y, 14.6), Vector3(x + 0.44, RILL_Y, 14.6), Vector3(x - 0.44, RILL_Y, 19.08), Vector3(x + 0.44, RILL_Y, 19.08), 0.0, 4.4, 0.25, 0.1, Vector3.UP)
+		water_quad(g, Vector3(x - 0.42, RILL_Y, 19.08), Vector3(x + 0.42, RILL_Y, 19.08), Vector3(x - 0.42, BASIN.y, 19.22), Vector3(x + 0.42, BASIN.y, 19.22), 4.4, 4.8, 0.5, 1.0, Vector3.BACK)
 	# The bell: up through the middle, over, down into the bowl; and what runs over the rim.
 	var sides: int = 12 if low else 20
 	var prof: Array[Vector3] = [Vector3(0.05, 0.6, 0.9), Vector3(0.04, 1.2, 1.0), Vector3(0.1, 1.3, 1.0), Vector3(0.24, 1.27, 0.95), Vector3(0.38, 1.1, 0.95), Vector3(0.47, 0.88, 1.0), Vector3(0.52, 0.7, 1.0)]
 	var spill: Array[Vector3] = [Vector3(0.02, 0.7, 0.05), Vector3(0.87, 0.715, 0.0)]
-	for line: Array[Vector3] in [prof, spill]:
+	for part: Array in [[prof, FOUNTAIN], [spill, FOUNTAIN], [prof, Vector3(BASIN.x, -1.04, BASIN.z)], [prof, Vector3(-BASIN.x, -1.04, BASIN.z)]]:
+		var line: Array[Vector3] = part[0]
+		var foot_at: Vector3 = part[1]
 		for i: int in line.size() - 1:
 			var a := PackedVector3Array()
 			var b := PackedVector3Array()
@@ -109,8 +147,8 @@ static func running(low: bool) -> RefCounted:
 			for k: int in sides + 1:
 				var t: float = TAU * k / sides
 				var o := Vector3(cos(t), 0, sin(t))
-				a.append(FOUNTAIN + o * line[i].x + Vector3(0, line[i].y, 0))
-				b.append(FOUNTAIN + o * line[i + 1].x + Vector3(0, line[i + 1].y, 0))
+				a.append(foot_at + o * line[i].x + Vector3(0, line[i].y, 0))
+				b.append(foot_at + o * line[i + 1].x + Vector3(0, line[i + 1].y, 0))
 				nn.append((o * absf(d.y) + Vector3.UP * absf(d.x)).normalized())
 				var u: float = 0.25 + 0.5 * absf(fposmod(k / float(sides) * 3.0, 1.0) * 2.0 - 1.0)
 				ua.append(Vector2(u, i * 0.2))
@@ -139,6 +177,13 @@ static func pool() -> RefCounted:
 		for q: int in 2:
 			for j: int in 13:
 				g.uv2[at + q * 13 + j] = Vector2(1.0 if absf(xs[i + q]) > hw - 0.01 else 0.35 if xs[i + q] != 0.0 else 0.0, 0)
+	for side: float in [-1.0, 1.0]:  # the two basins in the yard
+		var c := Vector3(side * BASIN.x, BASIN.y, BASIN.z)
+		var at: int = g.uv2.size()
+		g.strip(PackedVector3Array([c + Vector3(-0.72, 0, -0.98), c + Vector3(0.72, 0, -0.98)]), PackedVector3Array([c + Vector3(-0.72, 0, 0.9), c + Vector3(0.72, 0, 0.9)]), PackedVector3Array([Vector3.UP, Vector3.UP]), PackedVector3Array([Vector3.UP, Vector3.UP]),
+			PackedVector2Array([Vector2(-0.72, -0.98), Vector2(0.72, -0.98)]), PackedVector2Array([Vector2(-0.72, 0.9), Vector2(0.72, 0.9)]), Color.WHITE, Color.WHITE)
+		for j: int in 4:
+			g.uv2[at + j] = Vector2(0.6, 0)
 	return g
 
 
@@ -231,6 +276,8 @@ static func pendant_places(stage: int) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
 	for z: float in [11.25, 5.75, 0.25, -5.25]:
 		out.append(KitMesh.xf(Vector3(0, 11.2, z)))
+	if stage >= 2:
+		out.append(KitMesh.xf(Vector3(0, 19.0, Frame.Z_ROUND)))  # the lantern dome's own
 	if stage >= 3:
 		for i: int in 8:  # one over each aisle walk and along the gallery
 			var k: float = [2.0, 6.0, 9.5, 13.0, 17.0, 20.5, 24.0, 28.0][i]
@@ -325,7 +372,7 @@ static func front_beds() -> Array:
 		var b := PackedVector3Array()
 		for i: int in 9:
 			var t: float = i / 8.0
-			a.append(Vector3(side * lerpf(4.3, 12.5, t), FRONT_Y, 15.0))
-			b.append(Vector3(side * lerpf(4.1, 12.9, t), FRONT_Y, 15.75 + 4.4 * pow(cos(PI * 0.5 * t), 0.6) * (0.86 + 0.14 * sin(PI * t))))
+			a.append(Vector3(side * lerpf(5.55, 12.5, t), FRONT_Y, 15.0))
+			b.append(Vector3(side * lerpf(5.65, 12.9, t), FRONT_Y, 15.75 + 4.4 * pow(cos(PI * 0.5 * t), 0.6) * (0.86 + 0.14 * sin(PI * t))))
 		out.append([a, b])
 	return out

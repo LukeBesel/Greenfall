@@ -8,5 +8,5 @@ void vertex() { h = UV.y; }
 void fragment() {
 	float edge = pow(abs(dot(normalize(NORMAL), normalize(VIEW))), 3.2);
 	ALBEDO = warm;
-	ALPHA = night * edge * pow(clamp(h / 60.0, 0.0, 1.0), 1.6) * smoothstep(62.0, 54.0, h) * 0.24;
+	ALPHA = night * edge * pow(clamp(h / 60.0, 0.0, 1.0), 1.6) * smoothstep(62.0, 54.0, h) * 0.34;
 }

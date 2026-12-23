@@ -22,8 +22,8 @@ const DECK := 2.6                  ## the gallery's floor
 const RAMP_K := 4.6                ## the ramps start here (and at 30 - this)
 const GALLERY := Vector2(7.72, 10.2)
 
-const CREAM := Color("#dcd6c4")
-const VERD := Color("#4d8177")
+const CREAM := Color("#879a8c")            ## the frame: a calm sage
+const VERD := Color("#3f7568")             ## gutters, doors, roofs: a deeper verdigris
 const BRONZE := Color("#4a4238")
 const WOOD := Color("#9a6a43")
 
@@ -144,7 +144,7 @@ static func half_rib(low: bool, column: bool = true) -> RefCounted:
 	if not column:
 		return g
 	# The column.
-	var s: int = 6
+	var s: int = 5
 	var x := KitMesh.xf(Vector3(R_NAVE - 0.1, 0, 0))
 	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(0.115, 0.7, 0), Vector3(0.095, 6.2, 0)]), s), x)
 	g.paint = Color(VERD, 0.0)
@@ -159,8 +159,8 @@ static func half_rib(low: bool, column: bool = true) -> RefCounted:
 		var line: Array[Transform3D] = []
 		var reach: float = 1.15 if dir == Vector3.RIGHT else 0.56
 		var rise: float = 1.05 if dir == Vector3.RIGHT else 0.62
-		for i: int in 5:
-			var t: float = PI * 0.5 * i / 4.0
+		for i: int in 4:
+			var t: float = PI * 0.5 * i / 3.0
 			var p: Vector3 = Vector3(R_NAVE - 0.1, EAVES - 0.2 - rise, 0) + dir * (0.1 + reach * (1.0 - cos(t))) + Vector3.UP * rise * sin(t)
 			var tan: Vector3 = (dir * sin(t) + Vector3.UP * cos(t)).normalized()
 			var o: Vector3 = dir.cross(Vector3.UP)
@@ -174,7 +174,7 @@ static func half_rib(low: bool, column: bool = true) -> RefCounted:
 ## The glazing bars you can touch: every second one of those the glass shader draws.
 static func aisle_bar() -> RefCounted:
 	var g: RefCounted = iron()
-	g.sweep(rib_frames(aisle(7)), rect(-0.05, -0.016, 0.03, 0.016), true, PackedFloat32Array(), false, PackedInt32Array([3]))
+	g.sweep(rib_frames(aisle(5)), rect(-0.05, -0.016, 0.03, 0.016), true, PackedFloat32Array(), false, PackedInt32Array([3]))
 	return g
 
 
@@ -213,7 +213,6 @@ static func iron_work(low: bool) -> RefCounted:
 		var f: Transform3D = uf(k)
 		g.rod(f * Vector3(R_NAVE + 0.14, NAVE_FOOT, 0.14), f * Vector3(R_NAVE + 0.14, EAVES + 0.02, 0.14), 0.035, 6)
 	_lantern(g, low)
-	_crown(g, low)
 	_front(g, low)
 	if not low:
 		_vents(g)
@@ -241,34 +240,74 @@ static func _lantern(g: RefCounted, low: bool) -> void:
 			bar(g, Vector3(side * 0.78, LANTERN, z), Vector3(side * 0.78, 15.95, z), Vector3(side, 0, 0), 0.08, 0.08)
 
 
-## Over the round end: a glass drum under a swept copper roof and a long spire.
-static func _crown(g: RefCounted, low: bool) -> void:
-	var t := KitMesh.xf(Vector3(0, 0, Z_ROUND))
-	var sides: int = 14 if low else 24
-	g.paint = Color(CREAM, 0.0)
-	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(2.3, 13.7, 0), Vector3(2.3, 13.95, 0), Vector3(2.12, 14.05, 0), Vector3(2.0, 14.2, 0), Vector3(1.88, 14.2, 0)]), sides), t)
-	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(1.86, 16.3, 0), Vector3(2.02, 16.3, 0), Vector3(2.1, 16.42, 0), Vector3(2.38, 16.5, 0)]), sides), t)
-	for i: int in 14:
-		var d := Vector3(cos(TAU * i / 14.0), 0, sin(TAU * i / 14.0))
-		var o := Vector3(0, 0, Z_ROUND)
-		bar(g, o + d * 1.95 + Vector3(0, 14.15, 0), o + d * 1.95 + Vector3(0, 16.35, 0), d, 0.09, 0.1)
+## Stage 1 closes the round end with a small copper cap.
+static func cap(low: bool) -> RefCounted:
+	var g: RefCounted = iron()
 	g.paint = Color(VERD, 0.0)
-	var prof := PackedVector3Array([Vector3(2.36, 16.44, 0), Vector3(2.44, 16.5, 0), Vector3(2.42, 16.58, 0), Vector3(2.2, 16.74, 0), Vector3(2.12, 17.0, 0), Vector3(1.98, 17.45, 0), Vector3(1.62, 17.95, 0), Vector3(1.12, 18.38, 0),
-		Vector3(0.64, 18.76, 0), Vector3(0.34, 19.2, 0), Vector3(0.19, 19.75, 0), Vector3(0.12, 20.3, 0)])
-	g.prim(KitMesh.lathe(prof, sides), t)
-	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(0.12, 20.25, 0), Vector3(0.24, 20.38, 0), Vector3(0.28, 20.52, 0), Vector3(0.22, 20.68, 0), Vector3(0.06, 20.78, 0), Vector3(0.05, 21.2, 0), Vector3(0.1, 21.28, 0), Vector3(0.05, 21.36, 0), Vector3(0.0, 22.3, 0)]), 10), t)
-	if low:
-		return
-	for i: int in 9:  # the seams of the copper
-		var a: float = TAU * (i + 0.5) / 9.0
-		var line := PackedVector2Array()
-		for p: Vector3 in prof.slice(3):
-			line.append(Vector2(p.x, p.y))
-		var fr: Array[Transform3D] = rib_frames(line)
+	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(0.7, 15.86, 0), Vector3(1.06, 15.9, 0), Vector3(1.06, 15.98, 0), Vector3(0.7, 16.22, 0), Vector3(0.32, 16.55, 0), Vector3(0.12, 16.8, 0), Vector3(0.16, 16.92, 0), Vector3(0.05, 17.02, 0), Vector3(0.0, 17.6, 0)]), 10 if low else 18), KitMesh.xf(Vector3(0, 0, Z_ROUND)))
+	return g
+
+
+const DOME_R := 3.2
+const DOME_BARS := 16
+## The dome's glass above the drum: radius, height.
+const DOME: PackedVector2Array = [Vector2(3.26, 17.2), Vector2(3.34, 17.9), Vector2(3.2, 18.7), Vector2(2.82, 19.5), Vector2(2.2, 20.25), Vector2(1.4, 20.9), Vector2(1.0, 21.15)]
+
+
+## Stage 2, over the round end: the lantern dome. A tall glazed drum, a copper cornice, a dome of ribs and glass and
+## a copper cap with a long spire. By night it is lit from inside.
+static func dome_iron(low: bool) -> RefCounted:
+	var g: RefCounted = iron()
+	var t := KitMesh.xf(Vector3(0, 0, Z_ROUND))
+	var o := Vector3(0, 0, Z_ROUND)
+	var sides: int = 16 if low else 24
+	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(3.5, 12.95, 0), Vector3(3.62, 13.1, 0), Vector3(3.62, 13.4, 0), Vector3(3.42, 13.5, 0), Vector3(3.36, 13.72, 0), Vector3(3.08, 13.72, 0), Vector3(3.08, 13.3, 0)]), sides), t)
+	for i: int in DOME_BARS:
+		var a: float = TAU * i / DOME_BARS
+		var d := Vector3(cos(a), 0, sin(a))
+		bar(g, o + d * (DOME_R + 0.05) + Vector3(0, 13.7, 0), o + d * (DOME_R + 0.05) + Vector3(0, 16.95, 0), d, 0.13, 0.17)
+		var fr: Array[Transform3D] = rib_frames(DOME)
 		var turn := t * Transform3D(Basis(Vector3.UP, a), Vector3.ZERO)
 		for j: int in fr.size():
 			fr[j] = turn * fr[j]
-		g.sweep(fr, rect(-0.01, -0.02, 0.035, 0.02), true, PackedFloat32Array(), false, PackedInt32Array([3]))
+		g.sweep(fr, rect(-0.08, -0.045, 0.06, 0.045))
+	var ring := func(r: float, y: float, w: float) -> void:
+		g.prim(KitMesh.lathe(PackedVector3Array([Vector3(r - w, y - w, 0), Vector3(r + w, y - w, 0), Vector3(r + w, y + w, 0), Vector3(r - w, y + w, 0)]), sides), t)
+	ring.call(DOME_R + 0.04, 15.75, 0.05)
+	ring.call(3.2, 18.72, 0.05)
+	ring.call(2.2, 20.26, 0.05)
+	g.paint = Color(VERD, 0.0)
+	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(3.08, 16.85, 0), Vector3(3.36, 16.88, 0), Vector3(3.5, 17.0, 0), Vector3(3.84, 17.08, 0), Vector3(3.88, 17.2, 0), Vector3(3.6, 17.28, 0), Vector3(3.3, 17.34, 0), Vector3(3.2, 17.34, 0)]), sides), t)
+	g.prim(KitMesh.lathe(PackedVector3Array([Vector3(0.95, 21.05, 0), Vector3(1.26, 21.06, 0), Vector3(1.28, 21.2, 0), Vector3(1.02, 21.34, 0), Vector3(0.86, 21.7, 0), Vector3(0.5, 22.15, 0), Vector3(0.27, 22.7, 0), Vector3(0.15, 23.3, 0),
+		Vector3(0.28, 23.42, 0), Vector3(0.32, 23.58, 0), Vector3(0.24, 23.76, 0), Vector3(0.07, 23.86, 0), Vector3(0.055, 24.4, 0), Vector3(0.12, 24.5, 0), Vector3(0.05, 24.6, 0), Vector3(0.0, 25.8, 0)]), 10 if low else 18), t)
+	return g
+
+
+static func dome_glass(low: bool) -> RefCounted:
+	var g: RefCounted = Geo.new()
+	var n: int = DOME_BARS if low else DOME_BARS * 2
+	var line := PackedVector2Array([Vector2(DOME_R, 13.7), Vector2(DOME_R, 16.95)])
+	line.append_array(DOME)
+	var y: float = 0.0
+	for i: int in line.size() - 1:
+		var step: Vector2 = line[i + 1] - line[i]
+		if i != 1:  # the cornice covers the step from drum to dome
+			var a := PackedVector3Array()
+			var b := PackedVector3Array()
+			var nn := PackedVector3Array()
+			var ua := PackedVector2Array()
+			var ub := PackedVector2Array()
+			for k: int in n + 1:
+				var d := Vector3(cos(TAU * k / n), 0, sin(TAU * k / n))
+				a.append(d * line[i].x + Vector3(0, line[i].y, Z_ROUND))
+				b.append(d * line[i + 1].x + Vector3(0, line[i + 1].y, Z_ROUND))
+				nn.append((d * step.y - Vector3.UP * step.x).normalized())
+				ua.append(Vector2(k * 32.0 / n, y))
+				ub.append(Vector2(k * 32.0 / n, y + step.length()))
+			g.block = Vector2(TAU * (line[i].x + line[i + 1].x) * 0.5 / 32.0, 1.05)
+			g.strip(a, b, nn, nn, ua, ub, AQUA if i == 0 else CLEAR, AQUA if i == 0 else CLEAR)
+		y += step.length()
+	return g
 
 
 ## The front wall: mullions, the fan over the door, the beam under it and a spire on the gable.
@@ -495,21 +534,6 @@ static func glass_high(low: bool) -> RefCounted:
 		g.block = Vector2([PI * 1.0 / 12.0, PI * 2.4 / 24.0, PI * 4.6 / 24.0][ring], [0.75, 0.9, 1.1][ring])
 		var tone: Color = [AMBER, ROSE, CLEAR][ring]
 		g.strip(a, b, nn, nn, ua, ub, tone, tone)
-	# The crown's drum.
-	var ca := PackedVector3Array()
-	var cb := PackedVector3Array()
-	var cn := PackedVector3Array()
-	var cu := PackedVector2Array()
-	var cw := PackedVector2Array()
-	for i: int in 29:
-		var d := Vector3(cos(TAU * i / 28.0), 0, sin(TAU * i / 28.0))
-		ca.append(d * 1.92 + Vector3(0, 14.15, Z_ROUND))
-		cb.append(d * 1.92 + Vector3(0, 16.35, Z_ROUND))
-		cn.append(d)
-		cu.append(Vector2(i, 0))
-		cw.append(Vector2(i, 2.2))
-	g.block = Vector2(TAU * 1.92 / 28.0, 1.1)
-	g.strip(ca, cb, cn, cn, cu, cw, AQUA, AQUA)
 	# Door leaves.
 	for side: float in [-1.0, 1.0]:
 		var t: Transform3D = _leaf(side)
