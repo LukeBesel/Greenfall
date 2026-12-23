@@ -728,11 +728,14 @@ func build_rocket(i: int, free: bool = false) -> bool:
 ## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E there
 ## is the spot's, not a bale's (Interactables.at_build).
 func _register_spot(ia: Interactables, e: Node3D, i: int, id: String) -> void:
-	ia.mark_build(ia.register(e, float((SPOTS[id] as Array)[4]),
+	var entry: Dictionary = ia.register(e, float((SPOTS[id] as Array)[4]),
 		func() -> String: return _prompt(i, id),
 		func() -> void: _use(i, id),
 		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)) and FarYard.offered(id),
-		func() -> Dictionary: return {} if FarYard.is_built(i, id) or FarYard.level_locked(planet, i, id) else FarYard.cost(planet, id)))
+		func() -> Dictionary: return {} if FarYard.is_built(i, id) or FarYard.level_locked(planet, i, id) else FarYard.cost(planet, id))
+	if id == SledPost.ID:
+		entry["over_sled"] = true  # who rides up to buy it gets off beside the sled: E is the spot's, as at the rocket (HoverSled.takes_e)
+	ia.mark_build(entry)
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).

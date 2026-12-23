@@ -644,6 +644,46 @@ func test_a_far_sled_post_needs_a_sled_and_is_paid_for_once() -> void:
 	assert_false(YardBuilds.built(SLED_POST), "nor does the home yard get one")
 
 
+## The parked sled takes E within 3.0 m and the spot reaches 2.2 m: whoever rode up to the spot got off, on, off.
+func test_a_player_who_rides_up_to_the_spot_buys_the_sled_post() -> void:
+	_own_sled(1)
+	var press := InputEventAction.new()
+	press.action = "interact"
+	press.pressed = true
+	for stop: Vector3 in [Vector3.ZERO, Vector3(0.5, 0, 0), Vector3(-1.5, 0, 0.5)]:  # he gets off 1.6 m to the right
+		GameState.orbit = {"schema": 1}
+		GameState.currencies = {"cubes": BigNum.from_float(5000.0), "parts": BigNum.from_float(500.0)}
+		var yard := _yards([9])
+		var at: Variant = yard.spot_point(9, SLED_POST)
+		if at == null:
+			fail_test("base 9 has no spot for a Sled Post")
+			return
+		var w: Node = yard.so.w
+		var ia := w.get("interactables") as Interactables
+		var p := Patch.new()
+		p.process_mode = Node.PROCESS_MODE_DISABLED
+		p.sphere_motor = SphereMotor.new()
+		p.world = w
+		w.add_child(p)
+		var s := HoverSled.new()
+		s.lumi = p
+		w.add_child(s)
+		p.global_position = (at as Vector3) + stop
+		s.mount()
+		s._unhandled_input(press)
+		assert_false(s.mounted, "the first E gets him off")
+		assert_lt(s.global_position.distance_to(p.global_position), HoverSled.REACH, "with the sled still in reach")
+		assert_eq(s.prompt(), "", "stopped at %s: the screen does not offer the ride" % str(stop))
+		assert_string_contains(ia.prompt(p.global_position), FarYard.title(SLED_POST))
+		s._unhandled_input(press)
+		assert_false(s.mounted, "the second E is the spot's")
+		if s.mounted:
+			continue
+		assert_true(ia.try_use(p.global_position))
+		assert_true(FarYard.is_built(9, SLED_POST), "and buys the post")
+		assert_true(s.takes_e(), "once it stands, the sled has E again")
+
+
 ## A workbench lists the start yard's builds wherever it stands: a far base's sold the start yard's Sled
 ## Post and Locker while the marked spots beside the player stayed empty.
 func test_a_far_workbench_does_not_sell_what_has_a_spot_there() -> void:
