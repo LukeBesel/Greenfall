@@ -917,6 +917,9 @@ func _shot_cable() -> void:
 
 
 func _shot_runs() -> void:
+	_st["sweeps"] = SWEEPS
+	for mi: MeshInstance3D in _lid_snow:
+		mi.visible = false
 	_carrying = false
 	_st["warm"] = true
 	_st["pulls"] = PULLS

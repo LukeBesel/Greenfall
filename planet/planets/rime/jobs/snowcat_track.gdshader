@@ -3,8 +3,8 @@ shader_type spatial;
 // UV.y metres along, COLOR.a how much of it is there (0 at a strip's ends), COLOR.r how new the row is.
 render_mode blend_mix, depth_draw_always, cull_disabled, diffuse_burley, specular_schlick_ggx, skip_vertex_transform;
 
-uniform vec3 crest : source_color = vec3(0.86, 0.91, 0.97);
-uniform vec3 groove : source_color = vec3(0.5, 0.6, 0.76);
+uniform vec3 crest : source_color = vec3(0.72, 0.78, 0.87);
+uniform vec3 groove : source_color = vec3(0.45, 0.54, 0.7);
 uniform float rib_m = 0.19;
 uniform float half_m = 1.55;
 uniform float show = 1.0;

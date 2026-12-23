@@ -70,7 +70,8 @@ func _ready() -> void:
 	_lid.position = Props.HATCH + Vector3(0, 0.06, -0.64)
 	_light = SpotLight3D.new()
 	_light.light_color = Color(1.0, 0.87, 0.66)
-	_light.spot_range = 24.0
+	_light.light_energy = 6.0
+	_light.spot_range = 26.0
 	_light.spot_angle = 38.0
 	_light.spot_attenuation = 0.8
 	_light.shadow_enabled = false
@@ -259,7 +260,7 @@ func _pose(delta: float) -> void:
 	_comb.rotation.x = 0.3 * (1.0 - _comb_down)
 	_blade.position = Vector3(0, lerpf(0.86, 0.5, push) if running else 0.5, 2.3)
 	_lid_open = move_toward(_lid_open, 1.0 if running else 0.0, delta * 1.4)
-	_lid.rotation.x = -1.95 * smoothstep(0.0, 1.0, _lid_open)
+	_lid.rotation.x = -3.05 * smoothstep(0.0, 1.0, _lid_open)
 	_spray.emitting = running and speed > 0.8
 	if _hum.playing:
 		var own: bool = Audio.has_sound("ri_snowcat_engine")

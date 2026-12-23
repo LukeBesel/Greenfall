@@ -12,6 +12,7 @@ const MOST: int = 900
 const NEAR_M: float = 1.5       # groomed already: another row this close and along the same way adds nothing
 const SEE_M: float = 220.0
 const LIFT_M: float = 0.03
+const SPARE: int = 3
 
 var floor_at: Callable          # (Vector3) -> Vector3, the ground there
 var frame: Transform3D          # the base's own space
@@ -114,7 +115,7 @@ func comb(p: Vector3) -> bool:
 	_rows[k].append_array(_row(s, n - 1))
 	@warning_ignore("integer_division")
 	var c: int = (n - 1) / CHUNK
-	if (n - 1) % CHUNK == 0:
+	if c > 0 and (n - 1) % CHUNK <= 2:  # its last rows were thin while they were the strip's end
 		_draw(k, c - 1)
 	_draw(k, c)
 	if _covered_by_older(at, k):
@@ -161,7 +162,8 @@ func _covered_by_older(p: Vector2, but: int) -> bool:
 	return false
 
 
-## The stretches of the closed track (base space) nobody has combed yet, each with a point to spare.
+## The stretches of the closed track (base space) nobody has combed yet, each a little over the ends beside it:
+## both are thin there.
 func gaps(loop: PackedVector2Array) -> Array:
 	var n: int = loop.size()
 	var bare := PackedByteArray()
@@ -178,10 +180,12 @@ func gaps(loop: PackedVector2Array) -> Array:
 		var j: int = i % n
 		if bare[j] == 1:
 			if run.is_empty():
-				run.append(loop[j - 1])
+				for back: int in range(SPARE, 0, -1):
+					run.append(loop[posmod(j - back, n)])
 			run.append(loop[j])
 		elif not run.is_empty():
-			run.append(loop[j])
+			for on: int in SPARE:
+				run.append(loop[(j + on) % n])
 			out.append(run)
 			run = PackedVector2Array()
 	return out
