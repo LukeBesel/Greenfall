@@ -639,7 +639,7 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
-		fleet.append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
+		fleet.append(crews.crew.away_robot(u))
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0
