@@ -26,7 +26,6 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | none | `team/planet-animals` and its planet branches, `team/planet-finishes`, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-tracks`, `team/rime-long` | not handed in as finished |
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
-| 358 | `team/fabricator-line` | the same row is already fixed by PR 322 |
 
 ## Not to be merged now
 
