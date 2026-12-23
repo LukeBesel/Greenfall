@@ -46,12 +46,18 @@ var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
 var _shown_id: String = ""
+var _screen_up: bool = false
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
 
 
 func _ready() -> void:
 	layer = 6
+	# At once and not in the next frame: a screen that stops the game left the banner behind it.
+	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
+		_screen_up = open
+		if open:
+			_root.visible = false)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -82,6 +88,26 @@ func _ready() -> void:
 		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = 1.0)
 
 
+## HUD size and Text size, applied when they change. The banner and the meter are Labels in boxes (HUD
+## size); the meter also keeps beside the dock, which is drawn larger by both.
+var _dock_grow: float = 1.0
+var _grow: float = 1.0
+
+
+func _fit_scale() -> void:
+	var s: float = Settings.hud_factor()
+	var g: float = ReadableUI.drawn()
+	if s == _grow and g == _dock_grow:
+		return
+	_grow = s
+	_dock_grow = g
+	_banner_box.scale = Vector2.ONE * s
+	_streak.scale = Vector2.ONE * s
+	_streak.offset_left = (Hotbar.LEVEL_W * 0.5 + 10.0) * g
+	_streak.offset_right = _streak.offset_left + STREAK_W * g / s
+	_fit_streak()
+
+
 func _build_banner() -> void:
 	# [hudpro] A card like the goal cards: diamond, name and time left on a caption line; what to
 	# do in body size; the live progress as a quiet caption under it (they ran together on one line).
@@ -91,15 +117,16 @@ func _build_banner() -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(vb)
 	_banner_box = vb
+	HUD.grow_from(vb, Vector2.ZERO)
 	_banner = PanelContainer.new()
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.custom_minimum_size = Vector2(BANNER_W, 0)
-	var sb: StyleBoxFlat = UITheme.box(Color(0.03, 0.04, 0.05, 0.55), Color(0.9, 0.9, 0.85, 0.14), 1, 11, 0)
+	ObjectiveCard.quiet_frame(_banner)  # the goal card's plate
+	var sb: StyleBox = _banner.get_theme_stylebox("panel")
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 9
-	_banner.add_theme_stylebox_override("panel", sb)
 	vb.add_child(_banner)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 3)
@@ -131,7 +158,7 @@ func _build_banner() -> void:
 	_b_hint.max_lines_visible = 2
 	_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tv.add_child(_b_hint)
-	_b_prog = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_prog = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_prog.clip_text = true
 	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -163,7 +190,7 @@ static func event_slot(view: Vector2, wallet: Rect2, goal: Rect2, width: float, 
 func _place_banner() -> void:
 	var vs: Vector2 = _root.size
 	_banner_box.size = _banner_box.get_combined_minimum_size()
-	var w: float = _banner_box.size.x
+	var w: float = _banner_box.size.x * _grow
 	var x: float = floorf((vs.x - w) * 0.5)
 	var y: float = 16.0
 	var hud: Node = events.world.get("hud") if events and events.world else null
@@ -197,6 +224,7 @@ func _build_streak() -> void:
 	_streak.offset_bottom = -Hotbar.BOTTOM_PAD - 6.0
 	_streak.offset_top = _streak.offset_bottom - 30.0
 	_root.add_child(_streak)
+	HUD.grow_from(_streak, Vector2(0, 1))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
 	vb.alignment = BoxContainer.ALIGNMENT_END
@@ -278,10 +306,11 @@ func _process(delta: float) -> void:
 	if events == null:
 		return
 	_t += delta
+	_fit_scale()
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _screen_up and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs
@@ -289,7 +318,7 @@ func _process(delta: float) -> void:
 	var clear := Settings.hud_mode != Settings.HudMode.HIDDEN and not Hotbar.radio_active() and (hud == null or hud.visible)
 	_banner_box.visible = clear
 	var dock := hud.hotbar if hud else null
-	var room := _root.size.x * 0.5 >= Hotbar.BAND_HALF_W + HudReadable.SAFE
+	var room := _root.size.x * 0.5 >= Hotbar.band_half_w() + HudReadable.SAFE
 	_streak.visible = clear and room and (not dock or (dock.is_visible_in_tree() and dock.modulate.a > 0.1 and not dock.celebrating()))
 	_update_banner(delta)
 	_update_streak(delta)
@@ -338,7 +367,7 @@ func _update_banner(delta: float) -> void:
 		_banner.modulate.a = 0.0
 		var tw := create_tween()
 		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
-		Audio.play("blip", 1.5, -10.0)
+		Audio.play("blip", 1.5, -10.0, 0.04, "menu")
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	if shower:
@@ -405,13 +434,14 @@ func _draw_marker() -> void:
 	var dist: float = 0.0
 	if w and w.get("patch") != null:
 		dist = OrbitUp.ground_dist(w.patch.global_position, p)
+	var g: float = ReadableUI.drawn()
 	var avoid: Array[Rect2] = []
 	var hud := w.get("hud") as HUD if w else null
 	if hud:
 		avoid = hud.guide_panels()
 	var ob := w.get("objectives") as Objectives if w else null
 	if ob and ob.waypoint and ob.waypoint._badge and ob.waypoint._badge.visible:
-		avoid.append(Rect2(ob.waypoint._badge.position - Vector2(25, 22), Vector2(50, 64)))
+		avoid.append(Rect2(ob.waypoint._badge.position - Vector2(25, 22) * g, Vector2(50, 64) * g))
 	var m: float = 56.0
 	var on_screen: bool = not behind and sp.x > m and sp.x < vs.x - m and sp.y > m and sp.y < vs.y - m
 	if on_screen:
@@ -422,8 +452,8 @@ func _draw_marker() -> void:
 			return
 		if c.distance_to(sp) > 12.0:
 			_marker.draw_line(c, sp, Color(col, 0.65), 1.5, true)
-		Waypoint.Badge.draw_signal(_marker, c, col)
-		_dist_text(c + Vector2(0, 26), dist)
+		Waypoint.Badge.draw_signal(_marker, c, col, g)
+		_dist_text(c + Vector2(0, 26) * g, dist)
 		return
 	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
 	# the hotbar, or under the subtitle line, when the event was behind Lumi).
@@ -438,31 +468,31 @@ func _draw_marker() -> void:
 	var half: Vector2 = area.size * 0.5
 	var k: float = minf(absf(half.x / dir.x) if absf(dir.x) > 0.0001 else INF, absf(half.y / dir.y) if absf(dir.y) > 0.0001 else INF)
 	var at: Vector2 = centre + dir * k
-	var side_x: float = Hotbar.BAND_HALF_W + 30.0
-	if at.y > vs.y - BAND_TOP and absf(at.x - vs.x * 0.5) < side_x:
-		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y)
+	var side_x: float = Hotbar.band_half_w() + 30.0
+	if at.y > vs.y - BAND_TOP * g and absf(at.x - vs.x * 0.5) < side_x:
+		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y * g)
 	# Room for the inward caption as well as the arrowhead.
 	for i: int in avoid.size():
 		if avoid[i].has_area():
-			avoid[i] = avoid[i].grow(20.0)
+			avoid[i] = avoid[i].grow(20.0 * g)
 	at = Waypoint.Badge.clear_position(at.clamp(area.position, area.end), area, avoid)
 	if not at.is_finite():
 		return
 	var perp := Vector2(-dir.y, dir.x)
-	var tip: Vector2 = at + dir * 12.0
-	var tri := PackedVector2Array([tip, at - dir * 3.0 + perp * 9.0, at - dir * 3.0 - perp * 9.0])
+	var tip: Vector2 = at + dir * 12.0 * g
+	var tri := PackedVector2Array([tip, at + (perp * 9.0 - dir * 3.0) * g, at - (perp * 9.0 + dir * 3.0) * g])
 	var sh := PackedVector2Array()
 	for q: Vector2 in tri:
 		sh.append(q + Vector2(0, 1.5))
 	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4))
 	_marker.draw_colored_polygon(tri, Color(col, 0.9))
-	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
+	_dist_text(at + (Vector2(0, 4.0) - dir * 24.0) * g, dist)
 
 
 ## "12 m" centred on a point, in the HUD's caption size with its halo.
 func _dist_text(at: Vector2, dist: float) -> void:
 	var f: Font = HudReadable.font()
-	var px: int = HudReadable.PX_CAPTION
+	var px: int = roundi(HudReadable.PX_CAPTION * ReadableUI.drawn())
 	var t := Waypoint.Badge.distance_text(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)

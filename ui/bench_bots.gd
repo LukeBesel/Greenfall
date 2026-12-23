@@ -10,7 +10,7 @@ extends RefCounted
 ##   Fabricator - plans at Gantry, then automatic orders and the next arm upgrade.
 
 # l10n:begin
-const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["crew", "Crew"], ["fabricator", "Fabricator"]]
+const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Upgrades"], ["crew", "Crew"], ["fabricator", "Fabricator"]]
 # l10n:end
 const ROLE_ICON: Dictionary = {"clean": "scoop", "haul": "cube", "plant": "plant", "water": "water", "skim": "water", "any": "star"}
 const LaunchJobs := preload("res://story/launch_jobs.gd")
@@ -397,7 +397,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var in_crew: int = fleet.crew_size(crew)
 		# Build.
 		if not Research.robot_unlocked(rid) and n == 0:
-			out.append({"id": "build_" + rid, "cat": "build", "state": "locked", "name": name_,
+			out.append({"id": "build_" + rid, "cat": "build", "state": "locked", "name": name_, "icon": icon,
 				"requires": Research.robot_lock_text(rid)})  # [v4bots] research, or "comes later"
 		else:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
@@ -476,6 +476,9 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		if count == 0:
 			continue
 		var it: Dictionary = BenchLists._upgrade_item(id, "fleet")
+		for u: Dictionary in Economy.robots[rid2].get("upgrades", []):  # in the language of now, not of the game's start
+			if "%s.%s" % [rid2, u.stat] == str(Economy.upgrade_defs[id].stat):
+				it["name"] = _tr("%s: %s") % [_tr(str(Economy.robots[rid2].name)), _tr(str(u.name))]
 		if it["state"] == "ready":
 			it["desc"] = TranslationServer.translate_plural("Upgrades %d robot on this planet", "Upgrades %d robots on this planet", count) % count
 		if fleet is SphereFleet:
@@ -645,7 +648,7 @@ class Deliveries extends VBoxContainer:
 		_wire()
 
 	func _back(event: InputEvent, row: Delivery) -> void:
-		if is_instance_valid(_last_action) and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		if is_instance_valid(_last_action) and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 			row.accept_event()
 			_last_action.grab_focus()
 

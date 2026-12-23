@@ -403,10 +403,11 @@ func _broken_pose() -> void:
 	var flash: bool = ph < 0.07 or (ph > 0.17 and ph < 0.27)
 	if _flare > 0.0:
 		flash = fmod(_t * 9.0, 1.0) < 0.45 or fmod(_t * 5.3, 1.0) < 0.2
-	if Settings.reduced_motion:
+	var calm: bool = Settings.calm_light()
+	if calm:
 		flash = false
 	var ember: float = 0.3 + (2.4 if flash else 0.0)
-	var flick: float = 0.3 if not Settings.reduced_motion and 0.0 < w and w < 0.7 and fmod(_t * 13.0, 1.0) >= 0.6 else 1.0
+	var flick: float = 0.3 if not calm and 0.0 < w and w < 0.7 and fmod(_t * 13.0, 1.0) >= 0.6 else 1.0
 	_core_mat.emission_energy_multiplier = lerpf(ember, 3.6, w) * flick
 	_display.set_shader_parameter("energy", lerpf(0.12 + (0.45 if flash else 0.0), 1.0, w))
 	_display.set_shader_parameter("open_eye", smoothstep(0.32, 0.82, w))

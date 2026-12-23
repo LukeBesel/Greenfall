@@ -15,7 +15,6 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	custom_minimum_size = Vector2(218, 134)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
-	tooltip_text = tr("Drag to turn  ·  Wheel to zoom")
 	HoloFrame.instrument(self,true)
 	spin = 0.0 if Settings.reduced_motion else turn
 	_radius = radius
@@ -25,7 +24,7 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	for node: Node in _vp.get_children():
 		if node is MeshInstance3D and node.mesh is TorusMesh:
 			node.scale = Vector3.ONE * radius
-			node.material_override = Mats.lamp(Inst.ORANGE, 0.65)
+			node.material_override = Mats.lamp(Inst.ICE, 0.65)
 		elif node is WorldEnvironment:
 			node.environment.background_color = Color("#1b1e22")
 			node.environment.ambient_light_energy = 0.8
@@ -66,11 +65,11 @@ func _gui_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_pivot.rotation.y += stick * delta * 2.4
 		_still = 0.0
-	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_axis("photo_farther", "photo_closer")  # the triggers, or what the player chose for the camera
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta, 0.0, 1.0)
 		_fit()

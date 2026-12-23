@@ -16,6 +16,7 @@ var who: String = "lumi"
 var _of: Node3D
 var _glass: Glass
 var _label: Label
+var _name: Label  # who it is (Settings.bubble_names)
 var _on: bool = false
 var _fade: Tween
 
@@ -32,6 +33,12 @@ func _ready() -> void:
 	_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_label.set_meta(&"a11y_text_fixed", true)  # sized here, like the message bar
 	_glass.add_child(_label)
+	_name = UITheme.label("", 12, Color.WHITE)
+	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_name.set_meta(&"a11y_text_fixed", true)
+	_name.add_theme_font_override("font", UITheme.face("bold", 2))
+	_glass.add_child(_name)
 	visible = false
 	set_process(false)
 
@@ -62,6 +69,13 @@ func text() -> String:
 
 func rect() -> Rect2:
 	return _glass.get_global_rect()
+
+
+## The name over a bubble: Juno's as on the message bar, Lumi's as the player named him.
+static func name_of(p_who: String) -> String:
+	if p_who == "juno":
+		return TranslationServer.translate(Subtitles.SPEAKERS["glim"]["tag"])
+	return str(GameState.flags.get("patch_name", "Lumi"))
 
 
 func _fade_to(a: float) -> void:
@@ -100,8 +114,19 @@ func _restyle() -> void:
 	var rows: int = maxi(1, roundi(box.y / single))
 	var row: float = maxf(face.get_height(px), _label.get_line_height())
 	var tall: float = ceilf(rows * row) + float((rows - 1) * _label.get_theme_constant("line_spacing"))
-	_label.size = Vector2(ceilf(box.x) + 2.0, tall)
-	_glass.size = Vector2(ceilf(box.x) + 2.0, tall) + Glass.PAD * 2.0
+	var inner := Vector2(ceilf(box.x) + 2.0, tall)  # not read back: a set size is held at the label's old minimum
+	_label.size = inner
+	_name.visible = Settings.bubble_names
+	if _name.visible:
+		_name.text = name_of(who)
+		_name.add_theme_font_size_override("font_size", Subtitles.font_sizes()[0])
+		_name.add_theme_color_override("font_color", _glass.light)
+		Subtitles.style_text(_name, level)
+		_name.position = Glass.PAD
+		_name.size = _name.get_minimum_size()
+		_label.position.y += _name.size.y
+		inner = Vector2(maxf(inner.x, _name.size.x), inner.y + _name.size.y)
+	_glass.size = inner + Glass.PAD * 2.0
 
 
 func _process(_delta: float) -> void:
@@ -138,7 +163,7 @@ func _place() -> void:
 
 class Glass extends Control:
 	const PAD := Vector2(16, 10)
-	const EDGE := Color("#c4eaff55")
+	const EDGE := Color("#76daf355")
 	var ink: Color
 	var light: Color
 	var thought: bool = true
@@ -150,7 +175,7 @@ class Glass extends Control:
 			sb.bg_color = ink
 			sb.border_color = EDGE
 			sb.set_border_width_all(1)
-			sb.set_corner_radius_all(18 if thought else 8)
+			sb.set_corner_radius_all(8)
 			draw_style_box(sb, Rect2(Vector2.ZERO, size))
 		var inset: float = 24.0 if thought else 16.0
 		var from := Vector2(clampf(tip.x, inset, size.x - inset), size.y if tip.y > size.y * 0.5 else 0.0)

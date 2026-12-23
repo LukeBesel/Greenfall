@@ -225,8 +225,12 @@ func take_tin() -> void:
 func _total_time() -> float:
 	var t: float = 0.0
 	for l: Array in LINES:
-		t += float(l[1])
+		t += _slot(l)
 	return t
+
+
+func _slot(l: Array) -> float:
+	return Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 
 
 func _cinematic() -> void:
@@ -262,7 +266,7 @@ func _cinematic() -> void:
 		cam.set("pitch", lerpf(-0.18, -0.42, v)), 0.0, 1.0, total)
 	for l: Array in LINES:
 		world.wren.line_started.emit(str(l[0]), 1)
-		await get_tree().create_timer(float(l[1])).timeout
+		await get_tree().create_timer(_slot(l)).timeout
 	for i: int in _bars.size():
 		var r: ColorRect = _bars[i]
 		var tw := create_tween()

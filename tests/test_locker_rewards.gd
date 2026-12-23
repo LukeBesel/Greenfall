@@ -243,3 +243,46 @@ func test_found_visions_travel_with_the_codex() -> void:
 	GameState.flags = {"visions_found": ["sea", "town"]}  # back home: the older save there
 	CradleMode.restore_locker()
 	assert_eq(VisionTvs.found_ids().size(), 3)
+
+
+func test_pointing_at_a_choice_tries_it_on_and_only_a_press_keeps_it() -> void:
+	GameState.flags = {"locker_owned": true, "skins_unlocked": ["aurora"]}
+	var b := LumiBuilder.new()
+	add_child_autofree(b)
+	await wait_process_frames(2)
+	assert_true(b._done_btn.disabled, "nothing new to wear yet")
+	b._select("head")
+	await wait_process_frames(2)
+	assert_true(b._trial.is_empty(), "opening a page tries nothing on")
+	var worn := str(b.edit["head"])
+	var other: Button = null
+	for row: Button in b._choices():
+		if LumiStyle.option_unlocked("head", "none") and worn != "none" and row.accessibility_name == tr("None"):
+			other = row
+	assert_not_null(other)
+	other.mouse_entered.emit()
+	assert_eq(str(b._trial["head"]), "none")
+	assert_eq(str(b.edit["head"]), worn)
+	other.mouse_exited.emit()
+	assert_true(b._trial.is_empty())
+	assert_true(b._done_btn.disabled)
+	other.pressed.emit()
+	assert_eq(str(b.edit["head"]), "none")
+	assert_false(b._done_btn.disabled, "now there is something to wear")
+	assert_ne(str(LumiStyle.current()["head"]), "none")
+	b._done()
+	assert_eq(str(LumiStyle.current()["head"]), "none")
+	assert_true(b._done_btn.disabled)
+
+
+func test_a_tip_goes_with_the_screen_that_showed_it() -> void:
+	var tip := TipPanel.new()
+	add_child_autofree(tip)
+	var b := Button.new()
+	add_child(b)
+	tip._target = b
+	tip._shown_for = b
+	tip._panel.visible = true
+	b.free()
+	tip._process(0.1)
+	assert_false(tip._panel.visible)

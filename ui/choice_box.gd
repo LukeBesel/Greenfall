@@ -32,7 +32,7 @@ func _build(title: String, text: String, options: Array[String]) -> void:
 	root.theme = UITheme.get_theme()
 	add_child(root)
 	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.035, 0.04, 0.7)
+	dim.color = Color(0.01, 0.04, 0.07, 0.6)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(dim)
 	var center := CenterContainer.new()
@@ -46,21 +46,27 @@ func _build(title: String, text: String, options: Array[String]) -> void:
 	col.add_theme_constant_override("separation", 12)
 	panel.add_child(col)
 	if title != "":
-		col.add_child(_line(UITheme.label(title, 24, BenchKit.HOLO)))
-	col.add_child(_line(UITheme.label(text, 17)))
+		col.add_child(heading(title))
+	var words := Inst.text(text, 17)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(words)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 4)
+	col.add_child(gap)
 	for i: int in options.size():
 		var b := Button.new()
 		b.text = options[i]
 		b.custom_minimum_size = Vector2(0, 46)
 		b.add_theme_font_size_override("font_size", 17)
-		Inst.tab(b, false)
+		Inst.secondary(b)
 		b.pressed.connect(answer.bind(i))
 		col.add_child(b)
 		buttons.append(b)
 
 
-func _line(l: Label) -> Label:
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+## What a question box asks, in the words of the button that opened it (also ui/profile_picker.gd).
+static func heading(words: String) -> Label:
+	var l := Inst.text(words, 22, UITheme.CREAM, Inst.strong())
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return l
 
@@ -91,7 +97,7 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "ui_cancel"):
 		get_viewport().set_input_as_handled()
 		answer(0)
 

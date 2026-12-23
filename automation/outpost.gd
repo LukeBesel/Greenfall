@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 	if _fault_mat:
 		# The last thing still powered: a dying amber fault light, blinking unevenly.
 		var on: bool = fmod(_t, 2.3) < 0.18 or (fmod(_t, 2.3) > 0.4 and fmod(_t, 2.3) < 0.5)
-		_fault_mat.emission_energy_multiplier = 3.0 if on else 0.15
+		_fault_mat.emission_energy_multiplier = 0.8 if Settings.calm_light() else (3.0 if on else 0.15)
 	if _status_mat:
 		_status_mat.emission_energy_multiplier = 2.4 + 0.6 * sin(_t * 2.0)
 	if is_instance_valid(_ring) and not busy:
@@ -238,7 +238,7 @@ func _process(delta: float) -> void:
 			rm.rotation.z = sin(_t * 0.7) * 0.25
 	if is_instance_valid(_holo):
 		_holo.position.y = 1.95 + 0.04 * sin(_t * 1.3)
-		_holo.visible = fmod(_t * 7.3, 11.0) > 0.25  # rare flicker
+		_holo.visible = fmod(_t * 7.3, 11.0) > 0.25 or Settings.calm_light()  # rare flicker
 	if _charge_mat:
 		var k: float = 0.5 + 0.5 * sin(_t * 3.0)
 		_charge_mat.emission_energy_multiplier = 1.4 + 2.2 * k

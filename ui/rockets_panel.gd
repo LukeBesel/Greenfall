@@ -3,6 +3,8 @@ extends VBoxContainer
 ## Workbench launch pad status, local supply range and optional hull.
 
 var world: Node
+var _buy: Button  # the hull upgrade, when one is offered
+var _entry: Button  # the list row that opened this panel
 
 
 ## Keep the supply upgrades on every globe, even on saves that first
@@ -18,7 +20,7 @@ static func buy_offer(tier: int) -> bool:
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 10)
+	add_theme_constant_override("separation", 12)
 	refresh()
 
 
@@ -33,52 +35,75 @@ func _ready_to_launch() -> bool:
 	return world.rocket_status() == "" if world.has_method("rocket_status") else ((world.hub != null and Hub.rocket_open(world.hub.level)) or DevHooks.has("rocket"))
 
 
+## A on the list row steps in here (ListDetail), B or Esc steps back out.
+func focus_controls(row: Button) -> void:
+	_entry = row
+	if is_instance_valid(_buy) and not _buy.disabled:
+		_buy.grab_focus()
+	else:
+		Audio.play("buzz", 1.2, -10.0)
+
+
+func _back(event: InputEvent, button: Button) -> void:
+	if (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")) and is_instance_valid(_entry) and _entry.is_visible_in_tree():
+		button.accept_event()
+		_entry.grab_focus()
+
+
+## A glass box with its small heading.
+func _box(heading: String) -> VBoxContainer:
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.14), 1, 12))
+	add_child(box)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	box.add_child(v)
+	v.add_child(UITheme.label(heading, 13, UITheme.MUTED))
+	return v
+
+
 func refresh() -> void:
+	_buy = null
 	for c: Node in get_children():
 		c.queue_free()
 	if world == null or world.get("planet") == null:
 		return
 	var planet: PlanetData = world.planet
 	var ready_: bool = _ready_to_launch()
-	var status := PanelContainer.new()
-	status.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM_LIGHT, UITheme.RUST, 1, 6, 14))
-	add_child(status)
-	var sv := VBoxContainer.new()
-	status.add_child(sv)
-	sv.add_child(UITheme.label(tr("LAUNCH PAD"), 13, UITheme.MUTED))
+	var sv := _box(tr("LAUNCH PAD"))
 	var why: String = world.rocket_status() if world.get("orbit") == null and world.has_method("rocket_status") else ""
 	if OrbitSites.grounded():
-		var wreck := UITheme.label(OrbitSites.grounded_text(), 18, UITheme.GOLD)
+		var wreck := UITheme.label(OrbitSites.grounded_text(), 17, UITheme.CREAM)
 		wreck.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sv.add_child(wreck)
 	elif ready_:
-		sv.add_child(UITheme.label(tr("A flight costs %s.") % Currencies.local_amount(Hub.flight_cost()), 20, UITheme.GREEN))
+		sv.add_child(BenchKit.body(tr("A flight costs %s.") % Currencies.local_amount(Hub.flight_cost()), UITheme.CREAM))
+		if world.get("orbit") != null:
+			var go := HBoxContainer.new()
+			go.add_theme_constant_override("separation", 8)
+			go.add_child(PromptGlyph.new("interact", 18))
+			go.add_child(BenchKit.body(tr("At the rocket: choose where to fly."), UITheme.CREAM, 15))
+			sv.add_child(go)
 	elif why.begins_with(tr("Energy cells recharging: %s. Rocket upgrades refill them faster.").get_slice("%", 0)):  # [l10n]
-		var lr := UITheme.label(why, 18, UITheme.GOLD)
+		var lr := UITheme.label(why, 17, UITheme.CREAM)
 		lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sv.add_child(lr)
 	else:
 		var lvl: int = world.hub.level if world.hub else 1
-		sv.add_child(UITheme.label(tr("Not built yet"), 20, UITheme.CREAM))
-		var l := UITheme.label(Hub.rocket_lock_text(lvl), 14, UITheme.MUTED)
+		sv.add_child(UITheme.label(tr("Not built yet"), 18, UITheme.CREAM))
+		var l := UITheme.label(Hub.rocket_lock_text(lvl), 15, UITheme.MUTED)
 		if not Demo.rockets_allowed():  # [steam]
 			l.text = tr("Rockets to the rest of Verdance are in the full game. The demo stays in the first district.")
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sv.add_child(l)
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 8)
-	bar.value = 100.0 * minf(1.0, float(world.hub.level if world.hub else 1) / float(maxi(Hub.rocket_level(), 1))) if not ready_ else 100.0
-	sv.add_child(bar)
+	if not ready_ and not OrbitSites.grounded():
+		var bar := FabricatorPanel.assembly_bar()
+		bar.value = minf(1.0, float(world.hub.level if world.hub else 1) / float(maxi(Hub.rocket_level(), 1)))
+		sv.add_child(bar)
 	_tier_box()
 	if world.get("orbit") != null:
-		if OrbitSites.grounded():
-			return
 		# [v5play] On the round planet the rocket itself is the way to fly (press E at the pad, pick
 		# a hub). The list below launched the flat game's rocket: script errors, no flight.
-		var how := UITheme.label((tr("Walk to the rocket on the launch pad and press [%s] to choose where to fly.") % Settings.glyph("interact")) if ready_ else Hub.rocket_lock_text(world.hub.level if world.hub else 1), 15, UITheme.CREAM)
-		how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		add_child(how)
 		return
 	add_child(UITheme.label(tr("NEARBY BASES"), 13, UITheme.MUTED))
 	var here_i: int = int(world.hub_index)
@@ -118,25 +143,19 @@ func refresh() -> void:
 ## The globe runs HubHop for every model. Old countdown, warp and cargo
 ## schedules don't apply to the pilot's flight or to cargo at the yard.
 func _tier_box() -> void:
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM_LIGHT, UITheme.RUST, 1, 6, 14))
-	add_child(box)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	box.add_child(v)
+	var v := _box(tr("ROCKET"))
 	var d: Dictionary = RocketTiers.def()
-	v.add_child(UITheme.label(tr("ROCKET"), 13, UITheme.MUTED))
-	v.add_child(UITheme.label(tr(str(d.get("name", ""))), 20, UITheme.CREAM))
+	v.add_child(UITheme.label(tr(str(d.get("name", ""))), 18, UITheme.CREAM))
 	var coverage: String = tr("Supplies every base on this planet") if RocketTiers.tier() >= 3 else tr("Supplies up to %d bases") % RocketTiers.hub_limit()
-	var reach := UITheme.label(coverage, 14, UITheme.GREEN)
+	var reach := UITheme.label(coverage, 15, UITheme.MUTED)
 	reach.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(reach)
 	var nd: Dictionary = RocketTiers.next_def()
 	if nd.is_empty() or int(nd["tier"]) > offer_limit():
 		return
 	v.add_child(HSeparator.new())
-	v.add_child(UITheme.label(tr("Next").to_upper() + "  ·  " + tr(str(nd["name"])).to_upper(), 13, UITheme.GOLD))
-	var desc := UITheme.label(tr(str(nd.get("desc", ""))), 14, UITheme.CREAM)
+	v.add_child(UITheme.label(tr("Next").to_upper() + "  ·  " + tr(str(nd["name"])).to_upper(), 13, Inst.ICE))
+	var desc := UITheme.label(tr(str(nd.get("desc", ""))), 15, UITheme.CREAM)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(desc)
 	v.add_child(BenchKit.flight_price(nd.get("cost", {})))
@@ -145,7 +164,11 @@ func _tier_box() -> void:
 	b.text = tr("Upgrade to %s") % tr(str(nd["name"])) if why == "" else why
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.disabled = why != ""
-	b.custom_minimum_size = Vector2(300, 42)
+	b.focus_mode = Control.FOCUS_NONE if b.disabled else Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(0, 44)
+	b.add_theme_font_size_override("font_size", 16)
+	Inst.primary(b)
+	b.gui_input.connect(_back.bind(b))
 	b.pressed.connect(func() -> void:
 		if buy_offer(int(nd["tier"])):
 			Audio.play("buy", 0.8, -2.0)
@@ -154,5 +177,9 @@ func _tier_box() -> void:
 				world.refresh_rocket()
 		else:
 			Audio.play("buzz", 1.2, -8.0)
-		refresh())
+		var held := b.has_focus()
+		refresh()
+		if held and is_instance_valid(_entry):
+			_entry.grab_focus())
 	v.add_child(b)
+	_buy = b

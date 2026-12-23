@@ -79,6 +79,8 @@ func _make(id: String) -> Node3D:
 			return rc
 		"lumi":
 			return PatchModel.new()
+		"glim":  # Juno, for her upgrades
+			return GlimBot.new()
 	var bot := ItemPicture._robot_of(id)
 	if not bot.is_empty():
 		var rv := RobotVisual.new()
@@ -96,7 +98,7 @@ func _robot_ids() -> Array[String]:
 	return out
 
 
-const IDS: Array[String] = ["lumi", "signal_tower", "bot_bay", "locker", "composter", "radio", "generator", "lamps", "nursery",
+const IDS: Array[String] = ["lumi", "glim", "signal_tower", "bot_bay", "locker", "composter", "radio", "generator", "lamps", "nursery",
 	"air_scrubber", "bot_fabricator", "conveyor", "auto_baler", "recycler"]
 
 
@@ -160,7 +162,7 @@ func _run() -> void:
 		var r: float = maxf(box.size.length() * 0.5, 0.2)
 		var dist: float = r / tan(deg_to_rad(cam.fov * 0.5)) * 1.08
 		var dir: Vector3 = Vector3(0.62, 0.36, 0.7).normalized()
-		if model is PatchModel:  # his face looks to -Z
+		if model is PatchModel or model is GlimBot:  # his face looks to -Z
 			dir = Vector3(0.5, 0.2, -0.85).normalized()
 			key.rotation_degrees = Vector3(-35, 165, 0)
 		if model is FabricatorModel:

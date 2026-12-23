@@ -20,6 +20,10 @@ var _rail: HBoxContainer
 var _list: HBoxContainer
 var _scroll: ScrollContainer
 var _who_btns: Array[Button] = []
+var _arrows: Array[Button] = []
+var _tab_scroll: ScrollContainer
+var _fit_tabs: Callable
+var _close: Button  # the overlay's, beside the tabs
 var _host: VBoxContainer
 var _fit: Control
 var _editor: Control
@@ -70,23 +74,34 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	var hm: PanelContainer = HoloFrame.module(8)
 	vb.add_child(hm)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
+	head.add_theme_constant_override("separation", 12)
 	hm.add_child(head)
-	var t: Control = HoloFrame.header_title(TranslationServer.translate("LOCKER"))
-	head.add_child(t)
+	var name_box := MarginContainer.new()
+	name_box.add_theme_constant_override("margin_left", 8)
+	name_box.add_child(Inst.header(TranslationServer.translate("LOCKER")))
+	head.add_child(name_box)
 	var rail := HBoxContainer.new()
 	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(rail)
 	var close := Button.new()
 	close.text = TranslationServer.translate("Close")
 	close.custom_minimum_size = Vector2(92, 40)
-	BenchKit.style_action(close, BenchKit.HOLO)
-	head.add_child(close)
+	Inst.secondary(close)
+	var close_box := HBoxContainer.new()
+	close_box.alignment = BoxContainer.ALIGNMENT_END
+	close_box.add_child(close)
+	head.add_child(close_box)
+	# Both ends equally wide where there is room, so the tabs stand in the middle of the page.
+	var even := func() -> void:
+		var side := maxf(name_box.get_combined_minimum_size().x, close.get_combined_minimum_size().x)
+		close_box.custom_minimum_size.x = side if head.size.x > side * 2.0 + 560.0 else 0.0
+	head.resized.connect(even)
 	var lp := LockerPanel.new()
 	lp.world = w
 	lp.fleet = w.get("fleet") as Fleet if w else null
 	lp.modules = true
 	lp._rail = rail
+	lp._close = close
 	lp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(lp)
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
@@ -111,6 +126,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	cl.set_meta("shut", shut)
 	var catcher := _OverlayInput.new()
 	catcher.on_close = shut
+	catcher.on_tab = lp.next_tab
 	cl.add_child(catcher)
 	(w if w and w.is_inside_tree() else tree.root).add_child(cl)
 	tree.paused = true
@@ -126,13 +142,17 @@ static func open_overlay(w: Node) -> CanvasLayer:
 
 class _OverlayInput extends Node:
 	var on_close: Callable
+	var on_tab: Callable
 
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 
 	func _unhandled_input(event: InputEvent) -> void:
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 			on_close.call()
+			get_viewport().set_input_as_handled()
+		elif not get_parent().has_meta("closing") and (Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev")):
+			on_tab.call(1 if Settings.just_pressed(event, "ui_tab_next") else -1)
 			get_viewport().set_input_as_handled()
 
 
@@ -161,40 +181,55 @@ func _ready() -> void:
 	strip.set_anchors_preset(Control.PRESET_FULL_RECT)
 	slot.add_child(strip)
 	_rail = strip
+	strip.add_theme_constant_override("separation", 8)
 	sc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	sc.custom_minimum_size.y = 42
+	sc.custom_minimum_size.y = 40
 	sc.follow_focus = true
-	for dir: int in [-1,1]:
-		var arrow := Button.new()
-		arrow.text = "‹" if dir < 0 else "›"
-		arrow.tooltip_text = tr("Previous category") if dir < 0 else tr("Next category")
-		Inst.tab(arrow,false)
-		arrow.add_theme_font_size_override("font_size",22)
-		arrow.custom_minimum_size = Vector2(42,34)
+	_tab_scroll = sc
+	var glyphs: Array[Control] = []
+	for dir: int in [-1, 1]:
+		# Arrows only when the tabs don't all fit; the shoulder buttons only on a controller.
+		var arrow := HoloFrame.step_button(dir, tr("Previous category") if dir < 0 else tr("Next category"), step_tab)
 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		arrow.pressed.connect(_cycle_category.bind(dir,sc))
-		strip.add_child(arrow)
-		if dir < 0:
-			strip.add_child(sc)
+		_arrows.append(arrow)
+		var glyph := PromptGlyph.new("ui_tab_prev" if dir < 0 else "ui_tab_next", 15)
+		glyphs.append(glyph)
+		for c: Control in ([glyph, arrow, sc] if dir < 0 else [arrow, glyph]):
+			strip.add_child(c)
 	_list = HBoxContainer.new()
 	_list.alignment = BoxContainer.ALIGNMENT_CENTER
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 5)
+	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 6)
 	sc.add_child(_list)
 	var fit_tabs := func() -> void:
-		var arrows := 2.0 * (42.0 + strip.get_theme_constant("separation"))
-		var room := maxf(92.0, slot.size.x - arrows)
+		var gap := float(strip.get_theme_constant("separation"))
+		var pad := Settings.last_input_pad
+		var room := slot.size.x
+		for g: Control in glyphs:
+			g.visible = pad
+			if pad:
+				room -= g.get_combined_minimum_size().x + gap
 		# Tabs give up their spare width before one of them is cut (they scroll if that is not enough).
 		var gaps := float(_list.get_theme_constant("separation") * maxi(0, _who_btns.size() - 1))
+		var wide := func(each: float) -> float:
+			return _who_btns.reduce(func(sum: float, b: Button) -> float: return sum + maxf(each, b.get_minimum_size().x), gaps)
+		var scrolls: bool = wide.call(0.0) > room
+		for arrow: Button in _arrows:
+			arrow.visible = scrolls
+			if scrolls:
+				room -= arrow.custom_minimum_size.x + gap
 		var each := LockerTab.WIDTH
-		while each > 0.0 and _who_btns.reduce(func(sum: float, b: Button) -> float: return sum + maxf(each, b.get_minimum_size().x), gaps) > room:
+		while each > 0.0 and wide.call(each) > room:
 			each -= 1.0
 		for b: Button in _who_btns:
 			b.custom_minimum_size.x = each
-		sc.custom_minimum_size.x = minf(_list.get_combined_minimum_size().x, room)
-		slot.custom_minimum_size = Vector2(92.0 + arrows, strip.get_combined_minimum_size().y)
+		sc.custom_minimum_size.x = maxf(92.0, minf(_list.get_combined_minimum_size().x, room))
+		slot.custom_minimum_size = Vector2(180.0, 40.0)
 	slot.resized.connect(fit_tabs)
 	_list.minimum_size_changed.connect(fit_tabs)
+	_fit_tabs = fit_tabs
+	Settings.input_device_changed.connect(_on_device)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -275,9 +310,13 @@ func _rebuild_list() -> void:
 		var id: String = target["id"]
 		if id not in ["lumi", "glim"] and CosmeticTargets.is_unlocked(id):
 			_add_who("target:" + id, CosmeticTargets.display_name(id), true)
-	_add_who("bots", tr("Robots"), not LockerEditors.bot_types(fleet).is_empty())
-	_add_who("rocket", tr("Rocket"), _rocket_open())
+	_add_who("bots", tr("Robots"), not LockerEditors.bot_types(fleet).is_empty(), tr("Build a robot at the Bot Bay"))
+	_add_who("rocket", tr("Rocket"), _rocket_open(), tr("Build the rocket"))
 	_add_who("cats", tr("Pets"), true)
+	if _close:  # the D-pad's geometric search does not always find it from the tabs
+		var last := _who_btns[-1]
+		last.focus_neighbor_right = last.get_path_to(_close)
+		_close.focus_neighbor_left = _close.get_path_to(last)
 	if not _available(_who):
 		_who = "target:lumi"
 	_style_list()
@@ -288,32 +327,43 @@ func _rocket_open() -> bool:
 
 
 func _add_who(id: String, title: String, available: bool, hint: String = "") -> void:
-	var b := LockerTab.new(id, title, available)
-	if not available:
-		b.tooltip_text = hint if hint != "" else tr("Locked")
+	var b := LockerTab.new(id, title, available, hint)
 	b.pressed.connect(func() -> void: set_editing(id))
 	_list.add_child(b)
 	_who_btns.append(b)
 
 
-func _cycle_category(step: int, sc: ScrollContainer) -> void:
-	for i in _who_btns.size():
-		if _who_btns[i].get_meta("who") != _who:
-			continue
-		for n in range(1,_who_btns.size()):
-			var btn := _who_btns[posmod(i+n*step,_who_btns.size())]
-			if not btn.disabled:
-				set_editing(btn.get_meta("who"))
-				sc.ensure_control_visible(btn)
-				return
-		return
+func _on_device(_pad: bool) -> void:
+	_fit_tabs.call()
+
+
+## The next open tab in that direction (arrows, shoulder buttons). Locked ones are passed over.
+func step_tab(step: int) -> void:
+	var at := _who_btns.find(_tab_of(_who))
+	for n: int in range(1, _who_btns.size()):
+		var btn := _who_btns[posmod(at + n * step, _who_btns.size())]
+		if not btn.disabled:
+			set_editing(btn.get_meta("who"))
+			_tab_scroll.ensure_control_visible(btn)
+			return
+
+
+func _tab_of(id: String) -> Button:
+	for b: Button in _who_btns:
+		if str(b.get_meta("who")) == id:
+			return b
+	return null
+
+
+## LB / RB (and their keys): the next open tab, with the focus on it: the old page's controls are gone.
+func next_tab(step: int) -> void:
+	step_tab(step)
+	_tab_of(_who).grab_focus()
 
 
 func _available(id: String) -> bool:
-	for b: Button in _who_btns:
-		if str(b.get_meta("who")) == id:
-			return not b.disabled
-	return false
+	var b := _tab_of(id)
+	return b != null and not b.disabled
 
 
 func _style_list() -> void:
@@ -337,6 +387,10 @@ func set_editing(who: String) -> void:
 	_who = who
 	Audio.play("click", 1.1, -8.0)
 	_style_list()
+	# The focus goes along to the new tab: the page about to close may hold it, or the tab before.
+	var held: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	if held == null or _host.is_ancestor_of(held) or _list.is_ancestor_of(held):
+		_tab_of(who).grab_focus()
 	_show_editor()
 	editing_changed.emit(who)
 

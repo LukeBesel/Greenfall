@@ -144,10 +144,11 @@ func _process(delta: float) -> void:
 	var beat: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * TAU * PULSE_HZ)
 	if laser:  # [v10guide] a clear pulse, steady under reduced motion
 		_mat.set_shader_parameter("alpha", _alpha * (0.85 if Settings.reduced_motion else 0.78 + 0.14 * beat))
-		_mat.set_shader_parameter("tint", FxPalette.MARK)
+		_mat.set_shader_parameter("tint", FxPalette.shown(FxPalette.MARK))
 	else:
 		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 if Settings.reduced_motion else 0.6 + 0.4 * beat))
 		_mat.set_shader_parameter("tint", FxPalette.PAY)
+	_label.pixel_size = 0.0008 * Settings.text_factor()
 	_label.text = "%d%%" % int(floor(frac * 100.0))
 	_label.visible = show_label
 	_label.modulate.a = _alpha

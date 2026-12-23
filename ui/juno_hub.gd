@@ -7,7 +7,11 @@ extends CanvasLayer
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
 ## A scan, the lens, photo mode and Garden Mode need the whole screen: their tabs start them and
-## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi.
+## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi, and
+## "Show me the way" answers a player who is lost (GlimDirector.ask_way).
+## "Finish this for me" does the puzzle of the current step (systems/puzzle_help.gd, Settings > Accessibility).
+## One screen for the player: every page keeps to page_rect(), and the bar's cross, the button and
+## Esc / B close whichever page is up.
 
 const ACTION: String = "open_juno"
 const GOALS: String = "open_goals"
@@ -16,16 +20,20 @@ const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
 	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
+	["way", "Show me the way"], ["finish", "Finish this for me"],  # last: the others keep their number keys
 ]
+## What the two long ones are called when the row has no room for all of it.
+const SHORT: Dictionary = {"way": "The way", "finish": "Finish"}  # l10n
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
+const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden", "way", "finish"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
-const TRIGGER_ON: float = 0.5
-const TRIGGER_OFF: float = 0.3
 ## A hint that names a page ("press J for my upgrades") leads there for this long.
 const ASK_MS: int = 90000
+
+## The pages' shared frame at scale 1 (what the music page is drawn on).
+const PAGE := Vector2(1240, 682)
 
 ## Room the bar takes from the top of the screen now (0 while it is away). The pages lay out below it.
 static var inset: float = 0.0
@@ -37,9 +45,10 @@ var is_open: bool = false
 var page: String = ""
 var _bar: PanelContainer
 var _title: Label
-var _keys: Array[Label] = []  # LT, RT and the close key
+var _keys: Array[Control] = []  # LT, RT and the close key: badges
+var _confirm: PromptLabel
+var _close: Button
 var _tabs: Dictionary[String, Button] = {}
-var _axis_down: Dictionary[int, bool] = {}
 var _shade: CanvasLayer
 ## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
 var _pick: String = ""
@@ -54,6 +63,16 @@ static func ask(id: String) -> String:
 
 static func of(w: Node) -> JunoHub:
 	return w.get_node_or_null("JunoHub") as JunoHub if is_instance_valid(w) else null
+
+
+## Where a page of his goes: under the bar, in the middle, never stretched on a wide screen.
+static func page_rect(view: Vector2) -> Rect2:
+	var k := page_scale(view)
+	return Rect2(((view - PAGE * k + Vector2(0, inset)) * 0.5).round(), PAGE * k)
+
+
+static func page_scale(view: Vector2) -> float:
+	return maxf(0.1, minf((view.x - 28.0) / PAGE.x, (view.y - 24.0 - inset) / PAGE.y))
 
 
 func _ready() -> void:
@@ -74,7 +93,7 @@ func _ready() -> void:
 	_bar.add_child(row)
 	_title = Inst.text("", 18, HoloFrame.EDGE, Inst.stencil())
 	row.add_child(_title)
-	row.add_child(_key_label())
+	row.add_child(_key_badge(PromptGlyph.new("juno_tab_prev", 14)))
 	for p: Array in PAGES:
 		var b := Button.new()
 		b.name = "Tab_" + str(p[0])
@@ -83,8 +102,20 @@ func _ready() -> void:
 		b.pressed.connect(go.bind(str(p[0])))
 		row.add_child(b)
 		_tabs[str(p[0])] = b
-	row.add_child(_key_label())
-	row.add_child(_key_label())
+	row.add_child(_key_badge(PromptGlyph.new("juno_tab_next", 14)))
+	_confirm = PromptLabel.new("{ui_accept}  confirm", 14, UITheme.CREAM)
+	_confirm.template = tr("{ui_accept}  confirm")
+	row.add_child(_confirm)
+	row.add_child(_key_badge(PromptGlyph.new(ACTION, 14)))
+	_close = Button.new()
+	_close.name = "CloseJuno"
+	_close.focus_mode = Control.FOCUS_NONE
+	_close.custom_minimum_size = Vector2(36, BAR_H - 10.0)
+	_close.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_close.pressed.connect(close)
+	_close.draw.connect(cross.bind(_close))
+	_style(_close, false)
+	row.add_child(_close)
 	# The goals page is the goal card itself, unfolded: a light shade under the HUD sets it off.
 	_shade = CanvasLayer.new()
 	_shade.layer = 0
@@ -107,10 +138,21 @@ func _exit_tree() -> void:
 	inset = 0.0
 
 
-func _key_label() -> Label:
-	var l := Inst.text("", 13, UITheme.MUTED, Inst.strong())
-	_keys.append(l)
-	return l
+func _key_badge(glyph: PromptGlyph) -> Control:
+	var room := MarginContainer.new()
+	for side: String in ["margin_left", "margin_right"]:
+		room.add_theme_constant_override(side, 6)
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	room.add_child(glyph)
+	_keys.append(room)
+	return room
+
+
+## The cross of a close button, the same on every page.
+static func cross(b: Button) -> void:
+	var c := b.size * 0.5
+	for s: float in [-1.0, 1.0]:
+		b.draw_line(c + Vector2(-6, -s * 6), c + Vector2(6, s * 6), Color.WHITE if b.is_hovered() else UITheme.CREAM, 1.8, true)
 
 
 func _so() -> SliceOrbit:
@@ -153,6 +195,9 @@ func _has(id: String) -> bool:
 			return _music() != null and _music().has_music()
 		"upgrades":
 			return Glim.is_found() and _upgrades() != null
+		"way":  # also before Juno is up (GlimDirector.ask_way)
+			var story := world.get("objectives") as Objectives if is_instance_valid(world) else null
+			return story != null and GlimDirector.of(world) != null and not story.guide_off() and not StoryScene.busy(world)
 		"scan":
 			return Glim.is_found() and GlimDirector.of(world) != null
 		"lens":  # not behind an old TV's picture or WREN's telescope (the old key did nothing there either)
@@ -163,6 +208,8 @@ func _has(id: String) -> bool:
 			return CameraBot.available() and not StoryScene.busy(world)
 		"garden":
 			return Decor.unlocked()
+		"finish":
+			return PuzzleHelp.offers_skip(world)
 	return true
 
 
@@ -242,7 +289,6 @@ func _set_bar(on: bool) -> void:
 	page = ""
 	_pick = ""
 	inset = BAR_TOP + BAR_H + 8.0 if on else 0.0
-	_axis_down.clear()
 	_bar.visible = on
 	if on:
 		_refresh()
@@ -323,6 +369,8 @@ func _start_mode(id: String) -> void:
 		"vehicle":
 			if SledCall.call_here(world):
 				EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
+		"way":
+			GlimDirector.of(world).ask_way()
 		"scan":
 			GlimDirector.of(world).ask_scan()
 		"lens":
@@ -331,6 +379,31 @@ func _start_mode(id: String) -> void:
 			(world.get("photo") as PhotoMode).try_open()
 		"garden":
 			LateDirector.of(world).open_garden()
+		"finish":
+			_ask_finish()
+
+
+## Says what is finished and asks once; the game stands still meanwhile.
+func _ask_finish() -> void:
+	var at := PuzzleHelp.current(world)
+	if at.is_empty():
+		return
+	var box := ChoiceBox.ask(tr("Finish this for me"), "%s\n\n%s" % [at["text"], tr("It counts as done, and you keep every reward.")],
+		[tr("Not now"), tr("Finish it")], true)
+	box.chosen.connect(func(i: int) -> void:
+		var lumi := world.get("patch") as Patch
+		if lumi and lumi.input is PlayerInput:
+			(lumi.input as PlayerInput).swallow()  # the B that says no is also Drop
+		if i == 1 and PuzzleHelp.skip_current(world):
+			_say_finished())
+
+
+func _say_finished() -> void:
+	var letter := world.get("doc_view") as DocumentView
+	if letter and letter.is_open:  # some puzzles end with something to read
+		await letter.closed
+	if Glim.is_found():
+		Subtitles.say(tr("There, that one is done. On to the next."), "glim")
 
 
 ## The goals page has no screen of its own, so the world asks here whether it is up.
@@ -345,23 +418,26 @@ func _input(event: InputEvent) -> void:
 		if _over_map(event):
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(ACTION) and not event.is_echo():
+	if Settings.just_pressed(event, ACTION) and not event.is_echo():
 		close()
-	elif event.is_action_pressed("open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
+	elif Settings.just_pressed(event, "open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
 			and page not in ["map", "robots"]:  # the robots' page has Tab for the job
 		go("map")
-	elif event.is_action_pressed(GOALS) and not event.is_echo():
+	elif Settings.just_pressed(event, GOALS) and not event.is_echo():
 		if page == "goals":
 			close()
 		else:
 			go("goals")
-	elif page == "goals" and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+	elif page == "goals" and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		close()
-	elif _pick != "" and event is InputEventJoypadButton and event.is_action("ui_accept"):
-		if event.is_pressed():
+	elif _pick != "" and Settings.is_pad_event(event) and event.is_action("ui_accept"):
+		if Settings.just_pressed(event, "ui_accept"):
 			go(_pick)
-	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
-		_trigger(event as InputEventJoypadMotion)
+	elif event.is_action("juno_tab_next") or event.is_action("juno_tab_prev"):  # one page per pull of a trigger
+		if Settings.just_pressed(event, "juno_tab_next"):
+			step(1)
+		elif Settings.just_pressed(event, "juno_tab_prev"):
+			step(-1)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
 		var shown := pages()
 		var i := _digit(event as InputEventKey)
@@ -374,8 +450,8 @@ func _input(event: InputEvent) -> void:
 
 ## The map is up on its own key: Juno's button and the goals' go straight on from it.
 func _over_map(event: InputEvent) -> bool:
-	var juno := event.is_action_pressed(ACTION)
-	if event.is_echo() or not (juno or event.is_action_pressed(GOALS)):
+	var juno := Settings.just_pressed(event, ACTION)
+	if event.is_echo() or not (juno or Settings.just_pressed(event, GOALS)):
 		return false
 	var so := _so()
 	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
@@ -398,16 +474,6 @@ func _digit(k: InputEventKey) -> int:
 	return code - KEY_1 if code >= KEY_1 and code <= KEY_9 else -1
 
 
-## One page per pull of a trigger.
-func _trigger(m: InputEventJoypadMotion) -> void:
-	var down: bool = _axis_down.get(m.axis, false)
-	if down and m.axis_value < TRIGGER_OFF:
-		_axis_down[m.axis] = false
-	elif not down and m.axis_value > TRIGGER_ON:
-		_axis_down[m.axis] = true
-		step(1 if m.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
-
-
 ## The next or previous tab. What needs the whole screen only starts when chosen: a trigger marks
 ## such a tab over the page that is up, and A starts it. (They had no way in on a controller: the
 ## hint says "press View and choose Scan", and Call vehicle is nowhere else.)
@@ -428,10 +494,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open or event.is_echo():
 		return
 	var so := _so()
-	if event.is_action_pressed(GOALS):
+	if Settings.just_pressed(event, GOALS):
 		if not open("goals"):
 			return
-	elif not event.is_action_pressed(ACTION):
+	elif not Settings.just_pressed(event, ACTION):
 		return
 	elif so and so.cam and so.cam.lens_view and not so.any_screen_open():
 		so.cam.lens_view = false
@@ -463,18 +529,18 @@ func _refresh() -> void:
 		return
 	var pad := Settings.last_input_pad
 	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
-	_keys[0].text = PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)) + " " if pad else ""
-	_keys[1].text = " " + PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)) if pad else ""
-	if _pick != "":
-		_keys[1].text += "   " + tr("{ui_accept}  confirm").replace("{ui_accept}", PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)))
-	_keys[2].text = "   %s  " % (tr("%s  close") % Settings.glyph(ACTION))
+	_keys[0].visible = pad
+	_keys[1].visible = pad
+	_confirm.visible = _pick != ""
+	_confirm.set_template(tr("{ui_accept}  confirm"))
+	_close.tooltip_text = tr("Close")
+	_close.accessibility_name = tr("Close")
 	var shown := pages()
 	for i: int in PAGES.size():
 		var id := str(PAGES[i][0])
 		var b := _tabs[id]
 		b.visible = id in shown
 		b.text = tr(str(PAGES[i][1]))
-		b.tooltip_text = "" if pad else str(shown.find(id) + 1)
 		_style(b, id == (_pick if _pick != "" else page))
 	_fit()
 
@@ -491,10 +557,15 @@ func _style(b: Button, on: bool, pad_x: int = 8) -> void:
 	b.add_theme_font_override("font", UITheme.face("semibold"))
 
 
-## Smaller type first, then without the name and the close key, then closer together: the tabs
-## always fit in one row.
+## Smaller type first, then without the name and the key's badge, then the long names short, then
+## closer together: the tabs always fit in one row, and the cross stays for the mouse.
 func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
-	for px: int in [16, 15, 14, 13, 12]:
+	_gaps(4, 6)
+	for step_: Array in [[16, false], [15, false], [14, false], [16, true], [15, true], [14, true], [13, true]]:
+		var px: int = step_[0]
+		for p: Array in PAGES:
+			if SHORT.has(p[0]):
+				_tabs[str(p[0])].text = tr(str(SHORT[p[0]] if step_[1] else p[1]))
 		for bare: bool in [false, true]:
 			_title.visible = not bare
 			_keys[2].visible = not bare
@@ -504,9 +575,25 @@ func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
 			if _bar.get_combined_minimum_size().x <= room and (not bare or px <= 14):
 				_centre()
 				return
-	for id: String in _tabs:
-		_style(_tabs[id], id == (_pick if _pick != "" else page), 3)
+	for px: int in [13, 12, 12]:
+		if _tabs["map"].get_theme_font_size("font_size") == 12:
+			_gaps(1, 2)  # the last thing to give
+		for id: String in _tabs:
+			_style(_tabs[id], id == (_pick if _pick != "" else page), 3)
+			_tabs[id].add_theme_font_size_override("font_size", px)
+		if _bar.get_combined_minimum_size().x <= room:
+			break
+	if _confirm.visible and _bar.get_combined_minimum_size().x > room:  # the button alone, without the word
+		_confirm.set_template("{ui_accept}")
 	_centre()
+
+
+## Room between the tabs, and beside the badges of the keys.
+func _gaps(between: int, beside: int) -> void:
+	_title.get_parent().add_theme_constant_override("separation", between)
+	for room: Control in _keys:
+		for side: String in ["margin_left", "margin_right"]:
+			room.add_theme_constant_override(side, beside)
 
 
 func _centre() -> void:

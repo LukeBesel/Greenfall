@@ -141,7 +141,7 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 		c.wren(tr(str(line[0])).format({"name": GameState.flags.get("patch_name", "Lumi")}), 2)
 	else:
 		# WREN speaks in chirps. Keep the sound without queuing invisible pages.
-		Audio.play("blip", 1.0, Subtitles.CHIRP_DB)
+		Audio.play("speech", 1.0, Subtitles.CHIRP_DB)
 	_remaining = float(line[1])
 	_next_line += 1
 	return false

@@ -6,6 +6,7 @@ var _goal_card: PanelContainer
 var _hint: Label
 var _amount: Label
 var _bar: ProgressBar
+var _turn: Label
 
 
 func _ready() -> void:
@@ -16,13 +17,12 @@ func _ready() -> void:
 		body = body.get_parent()
 	if body is HBoxContainer and body.get_child_count()==2:
 		body.move_child(body.get_child(1),0)
-	HoloFrame.compact(_d_btn)
 	# The stand and progress card fill the area normally used by the detail spring.
 	for child: Control in _detail.get_children():
 		if child.get_class() == "Control" and child.size_flags_vertical & Control.SIZE_EXPAND:
 			child.visible = false
 	var plate := _d_name.get_parent() as PanelContainer
-	plate.add_theme_stylebox_override("panel",HoloFrame.glass(0.94,0.65,3))
+	plate.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	plate.remove_child(_d_name)
 	var nav := HBoxContainer.new()
 	plate.add_child(nav)
@@ -32,10 +32,13 @@ func _ready() -> void:
 	_d_name.add_theme_color_override("font_color",Color.WHITE)
 	nav.add_child(_d_name)
 	nav.add_child(HoloFrame.step_button(1,tr("Next design"),page))
+	_turn = ModelPreview.turn_hint()
+	_detail.add_child(_turn)
 	_counter.add_theme_font_size_override("font_size", 15)
 	_counter.add_theme_color_override("font_color", Inst.CREAM)
 
 
+## What a look is painted with: one colour, or paint with its accent stripe and lamp. Locked: a lock.
 class Swatch extends Control:
 	var colors: Array
 	var locked := false
@@ -66,21 +69,13 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		row = it.duplicate()
 		row["requires"] = it["progress_label"]
 	super._style_row(b, row)
-	if b:
-		var active := str(it.id) == _sel
-		# Preserve the list's content margins. Changing a locked row's
-		# minimum width here retriggers its resize handler synchronously.
-		for state in ["normal","hover","pressed"]:
-			var style := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat
-			if style:
-				style.bg_color = Color("124661e6") if active or state!="normal" else Color("061a2799")
-				style.border_color = HoloFrame.EDGE if active else Color("40768a88")
-				b.add_theme_stylebox_override(state,style)
-		var title: Label = b.get_meta("parts")[1]
-		title.add_theme_color_override("font_color",HoloFrame.EDGE if active else Color("d5e4ee"))
 	var locked: bool = it.get("state","") == "locked" or it.get("purchase_sound",false) and not it.get("wearable",false)
 	if not b or (not it.has("swatch") and not locked):
 		return
+	if locked:  # the lock stands in front of the name already
+		for c: Node in (b.get_meta("parts")[4] as Node).get_children():
+			if c is BenchKit.Glyph:
+				c.hide()
 	var box: CenterContainer = b.get_meta("parts")[0]
 	if box.get_child_count() and box.get_child(0) is Swatch and box.get_child(0).locked == locked:
 		return
@@ -88,6 +83,13 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		box.remove_child(child)
 		child.queue_free()
 	box.add_child(Swatch.new([Color("071522")] if locked else it["swatch"],locked))
+
+
+## The tags in the face of the rest of the screen.
+func _tag_label(t: String, col: Color) -> Label:
+	var l := super._tag_label(t, col)
+	l.add_theme_font_override("font", Inst.strong())
+	return l
 
 
 func _fit_picture() -> void:
@@ -113,6 +115,9 @@ func _show_detail(it: Dictionary) -> void:
 	if _goal_card == null:
 		_build_goal_card()
 	_goal_card.visible = it.has("progress_label")
+	if _turn:  # the last line, under the picture; a silhouette has nothing to look at closer
+		_turn.visible = not _goal_card.visible
+		_detail.move_child(_turn, -1)
 	if _goal_card.visible:
 		_d_req.visible = false
 		_hint.text = it["requires"]
@@ -125,7 +130,7 @@ func _build_goal_card() -> void:
 	_goal_card = PanelContainer.new()
 	_goal_card.name = "GoalCard"
 	_goal_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_goal_card.add_theme_stylebox_override("panel", Inst.box(Inst.INK, Inst.LINE, 1, 16))
+	_goal_card.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.12), 1, 16))
 	_detail.add_child(_goal_card)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -144,9 +149,9 @@ func _build_goal_card() -> void:
 	_bar.show_percentage = false
 	_bar.custom_minimum_size.y = 8
 	_bar.add_theme_stylebox_override("background", Inst.box(Inst.GRAPHITE, Inst.LINE, 1, 0))
-	_bar.add_theme_stylebox_override("fill", Inst.box(Inst.AMBER, Color.TRANSPARENT, 0, 0))
+	_bar.add_theme_stylebox_override("fill", Inst.box(Inst.ICE, Color.TRANSPARENT, 0, 0))
 	col.add_child(_bar)
-	_amount = Inst.text("", 16, Inst.AMBER, Inst.strong())
+	_amount = Inst.text("", 16, Inst.MUTED, Inst.strong())
 	_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_amount.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_amount)

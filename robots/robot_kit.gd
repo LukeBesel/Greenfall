@@ -601,4 +601,4 @@ func _process(delta: float) -> void:
 		var base: Vector3 = fl.get_meta("base", fl.position)
 		fl.position = base + Vector3(0, sin(_t * 1.8 + base.x * 7.0) * 0.012, 0)
 	for m: StandardMaterial3D in _blink:
-		m.emission_energy_multiplier = 1.2 + (1.6 if fmod(_t, 2.2) < 0.18 else 0.0)
+		m.emission_energy_multiplier = 1.2 + (1.6 if fmod(_t, 2.2) < 0.18 and not Settings.calm_light() else 0.0)

@@ -43,10 +43,11 @@ static func _shown(c: CanvasItem) -> bool:
 
 
 ## Where the control is laid out on screen. Its own scale is left out: a button that grows a
-## little while it has the focus (UITheme.juice) is not off its row.
+## little while it has the focus (UITheme.juice) is not off its row. A part of the HUD drawn larger
+## by HUD size counts as drawn (HUD.grow_from marks it).
 static func rect_of(c: Control) -> Rect2:
 	var xf: Transform2D = c.get_global_transform_with_canvas()
-	if c.scale != Vector2.ONE and c.scale.x != 0.0 and c.scale.y != 0.0:
+	if not c.has_meta(&"hud_scaled") and c.scale != Vector2.ONE and c.scale.x != 0.0 and c.scale.y != 0.0:
 		var p: Vector2 = c.pivot_offset
 		xf = xf * Transform2D(0.0, p) * Transform2D.IDENTITY.scaled(Vector2.ONE / c.scale) * Transform2D(0.0, -p)
 	return (xf * Rect2(Vector2.ZERO, c.size)).abs()
@@ -210,7 +211,7 @@ static func layout(roots: Array, view: Rect2, ignore_overlap: Callable = Callabl
 		if seen.size.x <= 0.5 or seen.size.y <= 0.5:
 			continue  # scrolled out of sight: fine
 		var spb: ScrollContainer = _scroll_parent(c)
-		var can_scroll: bool = spb != null and spb.get_child_count() > 0 and (spb.get_child(0) as Control).size.y > spb.size.y + TOL
+		var can_scroll: bool = spb != null and spb.get_child_count() > 0 and ((spb.get_child(0) as Control).size.y > spb.size.y + TOL or (spb.get_child(0) as Control).size.x > spb.size.x + TOL)
 		if c is Button and (not can_scroll or c.has_meta("primary_action")) and (seen.size.y < r.size.y - TOL or seen.size.x < r.size.x - TOL):  # [v9d] a button half cut by its panel (a list that scrolls is fine)
 			out.append(_issue("clipped", c, r, "button cut by its panel (%d of %d px shown)" % [roundi(seen.size.y), roundi(r.size.y)]))
 		var sp: ScrollContainer = _scroll_parent(c)

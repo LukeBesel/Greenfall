@@ -159,14 +159,20 @@ func _draw() -> void:
 	elif state == "queued":
 		var qp: int = Research.queue_position(node_id) + 1
 		draw_style_box(UITheme.box(UITheme.GOLD, Color(0, 0, 0, 0), 0, 8, 0), Rect2(Vector2(size.x - 34, 7), Vector2(26, 17)))
-		draw_string(UITheme.font(), Vector2(size.x - 34, 20), "#%d" % qp, HORIZONTAL_ALIGNMENT_CENTER, 26, 12, Color(0.1, 0.07, 0.03))
+		draw_string(UITheme.font(), Vector2(size.x - 34, 20), "#%d" % qp, HORIZONTAL_ALIGNMENT_CENTER, 26, ReadableUI.fit_px(UITheme.font(), "#%d" % qp, 12, 24.0), Color(0.1, 0.07, 0.03))
 	# Text.
 	var f: Font = UITheme.font()
 	var tx: float = 62.0
-	var lines: PackedStringArray = _wrap(f, tr(str(d.get("name", node_id))), size.x - tx - 22.0, 16)
+	var room: float = size.x - tx - 8.0
+	var title: String = tr(str(d.get("name", node_id)))
+	var px: int = ReadableUI.px(16)
+	var lines: PackedStringArray = _wrap(f, title, size.x - tx - 22.0, px)
+	while px > 16 and _widest(f, lines, px) > room:  # the card keeps its size: the largest text that fits it
+		px -= 1
+		lines = _wrap(f, title, size.x - tx - 22.0, px)
 	var y0: float = 36.0 if lines.size() == 1 else 28.0
 	for i: int in lines.size():
-		draw_string(f, Vector2(tx, y0 + i * 19.0), lines[i], HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, 16, name_col)
+		draw_string(f, Vector2(tx, y0 + i * (px + 3.0)), lines[i], HORIZONTAL_ALIGNMENT_LEFT, room, px, name_col)
 	var sub_y: float = 62.0 if lines.size() == 1 else 72.0
 	var sub: String = ""
 	var sub_col: Color = UITheme.MUTED
@@ -183,9 +189,16 @@ func _draw() -> void:
 		_:
 			sub = tr("%s  ·  %s") % [L10nFmt.amount("cubes", Research.cost(node_id).to_float()), Research.time_text(Research.duration(node_id))]
 			sub_col = UITheme.GOLD if state == "available" and _affordable else UITheme.MUTED
-	draw_string(f, Vector2(tx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, size.x - tx - 8.0, 14, sub_col)
+	draw_string(f, Vector2(tx, sub_y), sub, HORIZONTAL_ALIGNMENT_LEFT, room, ReadableUI.fit_px(f, sub, 14, room), sub_col)
 	if _flash > 0.0:
 		draw_style_box(UITheme.box(Color(1, 0.95, 0.8, _flash * 0.45), Color(0, 0, 0, 0), 0, 12, 0), rect)
+
+
+static func _widest(f: Font, lines: PackedStringArray, fs: int) -> float:
+	var w: float = 0.0
+	for line: String in lines:
+		w = maxf(w, f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return w
 
 
 ## Splits a name over at most two lines that fit `width`.

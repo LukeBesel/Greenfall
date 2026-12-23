@@ -1951,7 +1951,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		var blink: bool = cyc < 0.12 or (cyc > 0.3 and cyc < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
 		_eye.scale.y = lerpf(_eye.scale.y, 0.1 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
 		var e: float = float(_eye_mat.get_meta("base"))
-		var sputter: bool = look == "salvage" and fmod(_t * 1.7 + _blink_phase, 5.0) < 0.3 and sin(_t * 60.0) > 0.0
+		var sputter: bool = look == "salvage" and eye_sputters(_t, _blink_phase, 0.3, Settings.calm_light())
 		_eye_mat.emission_energy_multiplier = e * (0.3 if sputter else (1.2 if working else lerpf(1.0, 0.5, _rest)))
 	var pulse: float = 0.88 + 0.12 * sin(_t * 2.6 + _seed)
 	for m: StandardMaterial3D in _glow_mats:
@@ -1961,7 +1961,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		# Working: a quick amber beat. Rolling or loaded: steady. Parked: a slow breath.
 		if working:
 			_status_mat.emission = AMBER
-			_status_mat.emission_energy_multiplier = 0.6 + 2.4 * (1.0 if fmod(_t, 0.5) < 0.25 else 0.0)
+			_status_mat.emission_energy_multiplier = work_light(_t, Settings.calm_light())
 		else:
 			_status_mat.emission = _ring_mat.emission
 			_status_mat.emission_energy_multiplier = 1.8 if speed > 0.15 or _load > 0 else (0.9 + 0.5 * sin(_t * 1.4 + _seed)) * lerpf(1.0, 0.45, _rest)
@@ -1970,9 +1970,27 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 				_status_mat.emission = AMBER
 				_status_mat.emission_energy_multiplier = 1.1 + 0.9 * sin(_t * 2.1)
 	if _beacon_mat != null:
-		_beacon_mat.emission_energy_multiplier = 0.8 + (2.4 if fmod(_t + _seed, 1.4) < 0.15 else 0.0)
+		_beacon_mat.emission_energy_multiplier = 0.8 + 2.4 * beacon_blink(_t + _seed, Settings.calm_light())
 	if _beam and _beam.visible:
-		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
+		_beam_core_mat.albedo_color.a = beam_core(_t, Settings.calm_light())
+
+
+# --- The lights that blink, at second `t` (`calm`: Less flashing, they hold) ---
+
+static func eye_sputters(t: float, phase: float, length: float, calm: bool) -> bool:
+	return not calm and fmod(t * 1.7 + phase, 5.0) < length and sin(t * 60.0) > 0.0
+
+
+static func work_light(t: float, calm: bool) -> float:
+	return 1.8 if calm else 0.6 + 2.4 * (1.0 if fmod(t, 0.5) < 0.25 else 0.0)
+
+
+static func beacon_blink(t: float, calm: bool) -> float:
+	return 0.35 if calm else (1.0 if fmod(t, 1.4) < 0.15 else 0.0)
+
+
+static func beam_core(t: float, calm: bool) -> float:
+	return 0.3 if calm else 0.3 + 0.1 * sin(t * 40.0)
 
 
 ## [quirks] Advances the worker's idle quirk (sets _qk_u: 0..1 while it plays, -1 otherwise).
@@ -2348,7 +2366,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		var e: float = float(_eye_mat.get_meta("base")) * lerpf(1.0, 0.5, _rest)
 		if look == "salvage":
 			# Loose wire: the old eye sputters now and then.
-			var sputter: bool = fmod(_t * 1.7 + _blink_phase, 5.0) < 0.35 and sin(_t * 60.0) > 0.0
+			var sputter: bool = eye_sputters(_t, _blink_phase, 0.35, Settings.calm_light())
 			_eye_mat.emission_energy_multiplier = e * (0.25 if sputter else 1.0)
 		else:
 			_eye_mat.emission_energy_multiplier = e * (1.15 if working else 1.0) * (0.92 + 0.08 * sin(_t * 5.0))
@@ -2380,8 +2398,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	if _field_mat:
 		_field_mat.albedo_color.a = 0.07 + 0.03 * sin(_t * 4.0) + (0.05 if working else 0.0)
 	if _beam and _beam.visible:
-		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
+		_beam_core_mat.albedo_color.a = beam_core(_t, Settings.calm_light())
 	if _beacon_mat:
-		_beacon_mat.emission_energy_multiplier = 1.0 + (2.0 if fmod(_t, 1.4) < 0.15 else 0.0)
+		_beacon_mat.emission_energy_multiplier = 1.0 + 2.0 * beacon_blink(_t, Settings.calm_light())
 	if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
 		PlanetRobots.feel(self, working, delta)

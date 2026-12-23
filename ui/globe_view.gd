@@ -28,6 +28,7 @@ var _shell_snap: Image
 var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
+var _blind: bool = false  # the palette the legend and the globe were painted with
 
 var _snapshot := PackedByteArray()
 var _snapshot_time: float = -1.0
@@ -53,6 +54,8 @@ var _zoom: float = 3.2
 const ZOOM_MIN: float = 1.4
 const ZOOM_MAX: float = 6.0
 const ZOOM_HOME: float = 3.2
+const FULL_BACK: float = 1.15  # full screen, the camera stands this much further off, so the globe clears the plate
+const FULL_GLYPH: float = 0.45  # and the glyphs and names are this much smaller: that globe is over twice as big on screen
 const PITCH_MAX: float = 1.4
 const SPIN_MAX: float = 4.0  # rad/s a flick can leave the globe with
 const SPIN_FADE: float = 4.5  # per second: the coast is over in about a second
@@ -110,7 +113,7 @@ var hub_count: Callable = Callable()
 ## [v10ui] Owner, playtest 3 #109: "see how many sections you have left on the planet and what %
 ## you have done". With this set (the round game) the map is the planet's progress view: always
 ## live and free, a whole-number "N% clean" over the base areas, "X of Y bases clean" and one row
-## per area (picture, name, bar, %, a tick when clean). Unannounced towns show a locked "?".
+## per area (picture, name, bar, %, green when clean). Bases not found yet share one line, a lock each.
 ## Returns [{name, ok, n, kind: home|awake|asleep|locked, here}], in the order of the base path.
 var areas_fn: Callable = Callable()
 ## The live survey also counts ground outside the main route's rows.
@@ -127,7 +130,12 @@ var _card_glyph: TextureRect  # the state of the base the card is about
 var _card_sub: Label
 var _area_rows: VBoxContainer
 var _area_sig: String = ""
-var _legend: HFlowContainer
+var _legend: VBoxContainer
+var _legend_line: Control
+var _bar_full: bool = false
+var _world_line: Control
+var _shown_bases: int = 0  # bases the card shows: a row each, or a lock each for the ones not found yet
+var _controls: BoxContainer  # the key line and Find Lumi: side by side where there is room
 
 
 ## Whole percent for thresholds and the planet summary.
@@ -227,16 +235,24 @@ func _ready() -> void:
 	_card_title = b1.get_child(0).get_child(1).get_child(0) as Label
 	_card_glyph = b1.get_child(0).get_node("Glyph") as TextureRect
 	_card_sub = b1.get_child(0).get_child(1).get_child(1) as Label
-	_pct = UITheme.label("0.0 %", 32, CREAM)
-	b1.add_child(_pct)
-	_pct_sub = UITheme.label("", 13, UITheme.MUTED)
-	b1.add_child(_pct_sub)
+	var lead := HFlowContainer.new()  # "12% clean   114 of 946 hexes": one line where it fits
+	lead.add_theme_constant_override("h_separation", 12)
+	lead.add_theme_constant_override("v_separation", 0)
+	b1.add_child(lead)
+	_pct = UITheme.label("0.0 %", 24, CREAM)
+	_pct.add_theme_font_override("font", UITheme.face("semibold"))
+	lead.add_child(_pct)
+	_pct_sub = UITheme.label("", 14, UITheme.MUTED)
+	_pct_sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	lead.add_child(_pct_sub)
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
 	_bar.custom_minimum_size = Vector2(0, 8)
-	_bar.add_theme_stylebox_override("fill", UITheme.box(_legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
-	_bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.35), Color(0, 0, 0, 0), 0, 4, 0))
+	_meter(_bar, UITheme.ICE)
 	b1.add_child(_bar)
+	_world_line = _hairline()
+	_world_line.visible = false
+	b1.add_child(_world_line)
 	_world_row = HBoxContainer.new()
 	_world_row.visible = false
 	b1.add_child(_world_row)
@@ -245,32 +261,36 @@ func _ready() -> void:
 	_world_row.add_child(_world_name)
 	_world_pct = UITheme.label("", 16, CREAM)
 	_world_row.add_child(_world_pct)
-	_world_left = UITheme.label("", 13, UITheme.MUTED)
+	_world_left = UITheme.label("", 14, UITheme.MUTED)
 	_world_left.visible = false
 	b1.add_child(_world_left)
-	_areas_lbl = UITheme.label("", 12, CREAM)  # [v10ui] "2 of 6 bases clean"; [v15qa] small: the planet's % under this base's
+	_areas_lbl = UITheme.label("", 14, CREAM)  # [v10ui] "2 of 6 bases clean"; [v15qa] small: the planet's % under this base's
 	_areas_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_areas_lbl.visible = false
 	b1.add_child(_areas_lbl)
 	_area_rows = VBoxContainer.new()
-	_area_rows.add_theme_constant_override("separation", 1)
+	_area_rows.add_theme_constant_override("separation", 2)
 	_area_rows.visible = false
 	b1.add_child(_area_rows)
-	_legend = HFlowContainer.new()  # the globe's colours in three words
-	_legend.add_theme_constant_override("h_separation", 8)
-	_legend.add_theme_constant_override("v_separation", 2)
+	_legend_line = _hairline()
+	_legend_line.visible = false
+	b1.add_child(_legend_line)
+	_legend = VBoxContainer.new()  # what the globe shows: the ground's colours, then a base's picture
+	_legend.add_theme_constant_override("separation", 4)
 	_legend.visible = false
-	for lg: Array in [[_legend_col(PlanetData.State.JUNK), tr("Trash")], [_legend_col(PlanetData.State.CLEAN), tr("Clean")], [_legend_col(PlanetData.State.RESTORED), tr("Green")]]:
-		var lr: HBoxContainer = UITheme.stat_row(lg[0], lg[1])
-		(lr.get_child(1) as Label).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		(lr.get_child(1) as Label).add_theme_font_size_override("font_size", 12)
-		_legend.add_child(lr)
+	var ground := _legend_row()
+	for lg: Array in [[PlanetData.State.JUNK, tr("Trash")], [PlanetData.State.CLEAN, tr("Clean")], [PlanetData.State.RESTORED, tr("Green")]]:
+		var dot := Panel.new()
+		dot.custom_minimum_size = Vector2(12, 12)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.add_theme_stylebox_override("panel", UITheme.box(_legend_col(lg[0]), Color(0, 0, 0, 0), 0, 4, 0))
+		var entry := _legend_entry(dot, lg[1])
+		ground.add_child(entry)
+		if lg[0] == PlanetData.State.JUNK:
+			RoleMark.Swatch.on(entry)  # trash is hatched on the globe too
+	var states := _legend_row()
 	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
-		var entry := HBoxContainer.new()
-		entry.add_theme_constant_override("separation", 4)
-		entry.add_child(_glyph_rect(key[0], 14.0))
-		entry.add_child(UITheme.label(key[1], 12, CREAM))
-		_legend.add_child(entry)
+		states.add_child(_legend_entry(_glyph_rect(key[0], 16.0), key[1]))
 	b1.add_child(_legend)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 4)
@@ -282,7 +302,11 @@ func _ready() -> void:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
-	_age = UITheme.label("", 13, UITheme.GOLD)
+		if k[0] == "junk":
+			RoleMark.Swatch.on(r)
+	_blind = UITheme.colorblind()
+	Settings.changed.connect(_follow_palette)
+	_age = UITheme.label("", 13, UITheme.MUTED)
 	b1.add_child(_age)
 	_ark = UITheme.label("", 13, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
 	b1.add_child(_ark)
@@ -323,28 +347,35 @@ func _ready() -> void:
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(top)
 	var tv := VBoxContainer.new()
-	tv.add_theme_constant_override("separation", 2)
+	tv.add_theme_constant_override("separation", 6)
 	top.add_child(tv)
 	_big = UITheme.label("", 24, CREAM)
 	_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tv.add_child(_big)
-	_first_hint = PromptLabel.new("", 17, CREAM)
+	_first_hint = PromptLabel.new("", 16, CREAM)
 	_first_hint.name = "FirstHint"
 	_first_hint.align_center = true
 	_first_hint.visible = false
 	tv.add_child(_first_hint)
-	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 13)  # [deck]
+	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 14)  # [deck]
 	hint.align_center = true
-	tv.add_child(hint)
+	_controls = BoxContainer.new()
+	_controls.alignment = BoxContainer.ALIGNMENT_CENTER
+	_controls.add_theme_constant_override("separation", 6)
+	tv.add_child(_controls)
+	_controls.add_child(hint)
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hint = hint
 	_find_btn = Button.new()  # [v10ui] the obvious way back after turning the globe
 	_find_btn.name = "FindLumi"
 	_find_btn.custom_minimum_size = Vector2(150, 34)
 	_find_btn.text = tr("Find Lumi")
 	_find_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_find_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_holo_button(_find_btn)
 	_find_btn.pressed.connect(find_lumi)
-	tv.add_child(_find_btn)
+	_controls.add_child(_find_btn)
+	CloseButton.inline(_controls, tr("Close"), func() -> void: CloseButton.send(self, "open_globe"))
 	_top_plate = top
 	_left_card = left
 	left.minimum_size_changed.connect(_fit_survey)
@@ -375,7 +406,12 @@ func _fit_top() -> void:
 		return
 	var w: float = _root.size.x
 	var right_w: float = _rocket_card.get_combined_minimum_size().x + 28.0 if _rocket_card and _rocket_card.visible else 0.0
-	var plate_w: float = maxf(0.0 if progress_mode() else _big.get_minimum_size().x, maxf(_hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
+	# Key line and button side by side while the plate stays clear of the card, else one under the other.
+	var row_w: float = _hint.get_combined_minimum_size().x + 16.0 + _find_btn.get_combined_minimum_size().x
+	var side_by_side: bool = progress_mode() and w * 0.5 - row_w * 0.5 - 12.0 > 28.0 + 300.0 + 12.0
+	_controls.vertical = not side_by_side
+	_controls.add_theme_constant_override("separation", 16 if side_by_side else 6)
+	var plate_w: float = maxf(0.0 if progress_mode() else _big.get_minimum_size().x, maxf(row_w if side_by_side else _hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
 	if progress_mode():
 		var compact := _root.size.y < 640.0
 		_left_card.position = (Vector2(14, 12) if compact else Vector2(28, 28)) + Vector2(0, JunoHub.inset)
@@ -402,12 +438,40 @@ func _fit_top() -> void:
 	_top_plate.grow_vertical = Control.GROW_DIRECTION_END
 
 
-const HOLO := Color(0.9, 0.9, 0.87)  # [g7] the cards' ink: cream, the one look (ui/inst.gd); colours and frames only
 const GLOBE_TINT := Color(0.47, 0.86, 0.78)  # the hologram globe keeps its own tint
-const CREAM := Color(0.98, 0.93, 0.8)
+const CREAM := UITheme.CREAM
 
 
-## [v2map] A warm, rounded plate: dark teal glass, a hairline, a sprout glyph by a cream title.
+static func _hairline() -> ColorRect:
+	var line := ColorRect.new()
+	line.color = Inst.LINE
+	line.custom_minimum_size = Vector2(0, 1)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return line
+
+
+static func _meter(bar: ProgressBar, col: Color) -> void:
+	bar.add_theme_stylebox_override("fill", UITheme.box(col, Color(0, 0, 0, 0), 0, 4, 0))
+	bar.add_theme_stylebox_override("background", UITheme.box(Color(UITheme.ICE, 0.14), Color(0, 0, 0, 0), 0, 4, 0))
+
+
+func _legend_row() -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 14)
+	row.add_theme_constant_override("v_separation", 2)
+	_legend.add_child(row)
+	return row
+
+
+static func _legend_entry(mark: Control, text: String) -> HBoxContainer:
+	var entry := HBoxContainer.new()
+	entry.add_theme_constant_override("separation", 6)
+	entry.add_child(mark)
+	entry.add_child(UITheme.label(text, 13, UITheme.MUTED))
+	return entry
+
+
+## A plate with a picture, a name, a small second line and a hairline under them.
 func _holo_card(title: String, width: float, subtitle: String) -> Array:
 	var pc := PanelContainer.new()
 	var sb := Inst.panel(16)
@@ -430,19 +494,14 @@ func _holo_card(title: String, width: float, subtitle: String) -> Array:
 	tv.add_theme_constant_override("separation", 0)
 	head.add_child(tv)
 	tv.add_child(UITheme.label(title, 20, CREAM))
-	tv.add_child(UITheme.label(subtitle, 11, Color(HOLO, 0.85)))
-	var line := ColorRect.new()
-	line.color = Color(HOLO, 0.3)
-	line.custom_minimum_size = Vector2(0, 1)
-	body.add_child(line)
+	tv.add_child(UITheme.label(subtitle, 13, UITheme.MUTED))
+	body.add_child(_hairline())
 	return [pc, body]
 
 
 func _holo_button(b: Button) -> void:
 	Inst.secondary(b)
-	b.add_theme_color_override("font_color", CREAM)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(HOLO, 0.35))
+	b.add_theme_font_size_override("font_size", 16)
 
 
 func _exit_tree() -> void:
@@ -484,9 +543,11 @@ func open_view() -> void:
 	_root.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 	var ht: int = Hitch.t()
 	_set_handheld(holder != null and world_root != null)
+	if not _handheld:
+		_show_hud(false)
 	Hitch.mark("map place", ht)
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.25)
@@ -602,9 +663,15 @@ func close_view() -> void:
 	is_open = false
 	_root.visible = false
 	_set_handheld(false)
-	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
+	_show_hud(true)
+	Audio.play("whoosh", 1.1, -12.0, 0.04, "menu")  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
+
+
+func _show_hud(on: bool) -> void:
+	if world_root and world_root.get("hud") != null:
+		world_root.hud.visible = on
 
 
 ## Switch between the hand-held hologram in the world and the full-screen view (rocket flight).
@@ -795,6 +862,7 @@ func _refresh_progress() -> void:
 	var planet_pct := HUD.fmt_small_pct(float(pr["frac"]) * 100.0)
 	var left := int(pr["n"]) - int(pr["ok"])
 	_world_row.visible = not here.is_empty()  # else the big number is already the planet's
+	_world_line.visible = _world_row.visible
 	_world_left.visible = true
 	_world_name.text = planet_name
 	_world_pct.text = tr("%s%% clean") % planet_pct
@@ -826,6 +894,10 @@ func _refresh_progress() -> void:
 			_card_glyph.texture = MapGlyphs.texture("sprout")
 			_card_sub.text = tr("Base areas")
 		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
+	var full := _bar.value >= 100.0
+	if full != _bar_full:
+		_bar_full = full
+		_meter(_bar, UITheme.GREEN if full else UITheme.ICE)
 	var note := _restoration_note(pr)
 	if not str(pr.destination).is_empty():
 		_areas_lbl.text = (_areas_lbl.text + "  →  " + str(pr.destination)).strip_edges()
@@ -842,6 +914,7 @@ func _refresh_progress() -> void:
 	_areas_lbl.visible = _areas_lbl.text != ""
 	_area_rows.visible = true
 	_legend.visible = true
+	_legend_line.visible = true
 	_rows.visible = false
 	_age.visible = false
 	_resurvey.visible = false
@@ -850,7 +923,8 @@ func _refresh_progress() -> void:
 		_system_btn.visible = open_system.is_valid() and Homeward.system_open()
 	_ark.text = Bloom.globe_line() if PlanetCfg.current_or("verdance") == "verdance" else ""
 	_ark.visible = _ark.text != ""
-	var sig: String = TranslationServer.get_locale()
+	var small := _root.size.y < 640.0
+	var sig: String = TranslationServer.get_locale() + str(small)
 	for a: Dictionary in areas:
 		sig += "|%s:%s:%s:%s:%s" % [str(a.get("name", "")), _area_pct(a), str(a.get("kind", "")), str(a.get("here", false)), str(_area_done(a))]
 	if sig == _area_sig:
@@ -859,8 +933,15 @@ func _refresh_progress() -> void:
 	for c: Node in _area_rows.get_children():
 		_area_rows.remove_child(c)
 		c.queue_free()
+	_shown_bases = areas.size()
+	var hidden := 0
 	for a: Dictionary in areas:
-		_area_rows.add_child(_area_row(a))
+		if str(a.get("kind", "locked")) == "locked":
+			hidden += 1
+		else:
+			_area_rows.add_child(_area_row(a, small))
+	if hidden > 0:
+		_area_rows.add_child(_hidden_row(hidden))
 	if _pin:  # the globe shows the same states
 		_place_glyphs()
 
@@ -923,7 +1004,7 @@ func read_progress() -> Dictionary:
 		rows.append({"name": str(a.get("name", "")), "pct": p, "kind": str(a.get("kind", "")), "done": _area_done(a), "here": bool(a.get("here", false))})
 	var ha: Dictionary = pr["local"]
 	return {"pct": int(pr["pct"]), "done": int(pr["done"]), "total": int(pr["total"]), "big": _pct.text,
-		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": "%s %s\n%s" % [_world_name.text, _world_pct.text, _areas_lbl.text], "left": _world_left.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
+		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": "%s %s\n%s" % [_world_name.text, _world_pct.text, _areas_lbl.text], "left": _world_left.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _shown_bases}
 
 
 ## A base's state, on the globe, in its row and in the key: the same four pictures.
@@ -966,36 +1047,45 @@ static func _area_pct(a: Dictionary) -> String:
 	return HUD.fmt_area_pct(float(a.get("ok", 0)) / maxf(1.0, float(a.get("n", 0))))
 
 
-func _area_row(a: Dictionary) -> Control:
-	var kind: String = str(a.get("kind", "locked"))
-	var locked: bool = kind == "locked"
-	var done := _area_done(a)
-	var col: Color = Color(CREAM, 0.6) if locked else (UITheme.GREEN if done else CREAM)
+## The bases Lumi has not found: a lock for each and one line, not a row of "Locked" each.
+func _hidden_row(n: int) -> Control:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 6)
+	var locks := HBoxContainer.new()
+	locks.add_theme_constant_override("separation", 0)
+	for i: int in n:
+		locks.add_child(_glyph_rect("locked", 16.0))
+	hb.add_child(locks)
+	var l := UITheme.label(tr_n("%d more base to find", "%d more bases to find", n) % n, 14, UITheme.MUTED)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(l)
+	return hb
+
+
+func _area_row(a: Dictionary, small: bool = false) -> Control:
+	var done := _area_done(a)
 	var here := bool(a.get("here", false))
+	var col: Color = UITheme.GREEN if done else CREAM
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
 	hb.add_child(_glyph_rect("lumi" if here else state_glyph(area_state(a)), 20.0))
-	var nm := UITheme.label(tr("Locked") if locked else str(a.get("name", "")), 14, col)
+	var nm := UITheme.label(str(a.get("name", "")), 14 if small else 16, col)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.custom_minimum_size = Vector2(96, 0)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(nm)
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(64, 8)
+	bar.custom_minimum_size = Vector2(56, 6)
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bar.value = 0.0 if locked else 100.0 * float(a.get("ok", 0)) / maxf(1.0, float(a.get("n", 0)))
-	bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.GREEN if done else _legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
-	bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.18 if locked else 0.35), Color(0, 0, 0, 0), 0, 4, 0))
+	bar.value = 100.0 * float(a.get("ok", 0)) / maxf(1.0, float(a.get("n", 0)))
+	_meter(bar, UITheme.GREEN if done else UITheme.ICE)
 	hb.add_child(bar)
-	var pl := UITheme.label("" if locked else "%s%%" % _area_pct(a), 14, col)
+	var pl := UITheme.label("%s%%" % _area_pct(a), 14, col)
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	pl.custom_minimum_size = Vector2(40, 0)
 	hb.add_child(pl)
-	var tick := StepIcons.Picture.new("check", 18.0, UITheme.GREEN)
-	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tick.modulate.a = 1.0 if done else 0.0
-	hb.add_child(tick)
 	return hb
 
 
@@ -1051,6 +1141,7 @@ func _build_mesh() -> void:
 			col = col.lerp(Color(1.0, 0.85, 0.6), 0.3)
 		if st == PlanetData.State.JUNK:
 			col = col.darkened(0.25 * planet.junk[i])
+			col.a = 1.0 - clampf(planet.junk[i], 0.0, 1.0)  # not drawn: the hologram's hatch reads it
 		col = col.srgb_to_linear()
 		var c: Vector3 = g.centers[i] * (1.0 + (0.004 if st != PlanetData.State.WATER else -0.002))
 		var corners: PackedVector3Array = g.corners(i)
@@ -1125,6 +1216,12 @@ func _lat_long_mesh() -> ArrayMesh:
 	return m
 
 
+## The look stick on the map follows the look speed and both inverts. (Taking hold of the globe with
+## the mouse does not: it goes with the hand.)
+static func stick_turn(push: Vector2) -> Vector2:
+	return push * SphereInput.look_signs() * Settings.stick_sensitivity
+
+
 func _process(delta: float) -> void:
 	if not is_open:
 		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
@@ -1135,7 +1232,7 @@ func _process(delta: float) -> void:
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
 		_end_drag()
 	# [deck] Right stick spins and tilts the globe; the shoulders zoom (held, not per event).
-	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	var look: Vector2 = stick_turn(Input.get_vector("look_left", "look_right", "look_up", "look_down"))
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if look != Vector2.ZERO and free:
@@ -1172,10 +1269,18 @@ func _process(delta: float) -> void:
 	_pivot.basis = turn_basis(_yaw, _pitch)
 	_cam.position = Vector3(0, 0, _zoom)
 	_cam.look_at(Vector3.ZERO)
+	if progress_mode() and _fly_t < 0.0 and _root.size.y > 0.0:  # full screen: the globe stands in the space beside the card, under the plate
+		_cam.position.z = _zoom * FULL_BACK
+		var unit: float = _cam.position.z * tan(deg_to_rad(_cam.fov) * 0.5) / (_root.size.y * 0.5)
+		_cam.h_offset = -(_left_card.position.x + _left_card.size.x * _left_card.scale.x) * 0.5 * unit
+		_cam.v_offset = 28.0 * unit
+	else:
+		_cam.h_offset = 0.0
+		_cam.v_offset = 0.0
 	if _handheld:
 		_place_handheld(delta)
-		if Subtitles.current and progress_mode():  # [v15qa] WREN's line waits while the map is up (it lay over the map)
-			Subtitles.current.hush(0.4)
+	if Subtitles.current and progress_mode():  # [v15qa] WREN's line waits while the map is up (it lay over the map)
+		Subtitles.current.hush(0.4)
 	if _fly_t >= 0.0:
 		_fly_t += delta / _fly_dur
 		var t: float = clampf(_fly_t, 0.0, 1.0)
@@ -1190,7 +1295,6 @@ func _process(delta: float) -> void:
 	var pc: int = patch_cell_provider.call()
 	if pc >= 0:
 		_marker.position = (sphere_grid.centers[pc] if sphere_grid else planet.grid.centers[pc]) * 1.02  # [orbE]
-		_marker.scale = Vector3.ONE * (1.0 + 0.3 * sin(Time.get_ticks_msec() * 0.008))
 		if sphere_grid:  # [orbE] "you are here": a gold pin standing on Lumi's big hex
 			_here_pin(sphere_grid.centers[pc])
 	if Engine.get_process_frames() % 30 == 0:
@@ -1223,7 +1327,7 @@ func _turn_per_px() -> float:
 	var h: float = _root.size.y
 	if _handheld and _world_cam and _anchor:
 		return turn_per_px(_anchor.scale.x, _world_cam.global_position.distance_to(_anchor.global_position), _world_cam.fov, h)
-	return turn_per_px(1.0, _zoom, _cam.fov, h)
+	return turn_per_px(1.0, _cam.position.z if _cam.position.z > 0.0 else _zoom, _cam.fov, h)
 
 
 ## Whether the point (in the root's own coordinates) is on a card, a button or the top plate.
@@ -1384,7 +1488,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("open_globe"):
+	if is_open and Settings.just_pressed(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 
@@ -1392,17 +1496,17 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("lens_view"):
+	if Settings.just_pressed(event, "lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return
 		close_view()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventKey and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
-		_zoom_by(0.9 if event.is_action_pressed("zoom_in") else 1.1)
+	elif event is InputEventKey and (Settings.just_pressed(event, "zoom_in") or Settings.just_pressed(event, "zoom_out")):
+		_zoom_by(0.9 if Settings.just_pressed(event, "zoom_in") else 1.1)
 		get_viewport().set_input_as_handled()
 	# (Controller spin / zoom: polled in _process.)
 
@@ -1707,7 +1811,7 @@ func _here_pin(dir: Vector3) -> void:
 	if not _pod_placed and Engine.get_process_frames() % 60 == 0:  # the start site may still be building
 		_place_glyphs()
 	var up: Vector3 = dir.normalized()
-	_pin.position = up * (1.006 + 0.004 * sin(Time.get_ticks_msec() * 0.004))
+	_pin.position = up * 1.006
 	_declutter(up)
 
 
@@ -1752,7 +1856,7 @@ static func glyph_layout(lumi: Vector3, hubs: Array, pod: Vector3, zoom: float, 
 
 
 func _declutter(lumi_dir: Vector3) -> void:
-	var sc: float = glyph_scale(_zoom, _handheld)
+	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH)
 	var lay: Dictionary = glyph_layout(lumi_dir, _hub_dirs, _pod_dir, _zoom, _handheld)
 	_pin.pixel_size = GLYPH_PX * 1.15 * sc
 	_pin.offset = Vector2(float(lay["lumi_px"]), MapGlyphs.SIZE * 0.5)
@@ -1906,5 +2010,26 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 
 
 ## Legend / bar colour for a cell state (colour-blind palette aware).
+## The map has its own colour-blind palette: its legend and its globe take it as soon as it is picked.
+func _follow_palette() -> void:
+	if _blind == UITheme.colorblind():
+		return
+	_blind = UITheme.colorblind()
+	var states: Dictionary = {"junk": PlanetData.State.JUNK, "clean": PlanetData.State.CLEAN, "planted": PlanetData.State.PLANTED,
+		"growing": PlanetData.State.GROWING, "restored": PlanetData.State.RESTORED}
+	for row: Node in _rows.get_children():
+		if states.has(str(row.name)):
+			_paint_swatch(row, states[str(row.name)])
+	var short: Array[int] = [PlanetData.State.JUNK, PlanetData.State.CLEAN, PlanetData.State.RESTORED]
+	for i: int in short.size():
+		_paint_swatch(_legend.get_child(0).get_child(i), short[i], 4)  # the first row: the ground's colours
+	if is_open:
+		_build_mesh()
+
+
+func _paint_swatch(row: Node, state: int, corner: int = 6) -> void:
+	(row.get_child(0) as Panel).add_theme_stylebox_override("panel", UITheme.box(_legend_col(state), Color(0, 0, 0, 0), 0, corner, 0))
+
+
 func _legend_col(state: int) -> Color:
 	return UITheme.globe_state_color(state, COLORS.get(state, Color.WHITE))

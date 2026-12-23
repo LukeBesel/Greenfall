@@ -10,6 +10,7 @@ var _status: Label
 var _reserve: CheckButton
 var _reserve_label: Label
 var _help: Label
+var _pace: Label  # how fast it builds and what the shares below mean
 var _funds: BenchKit.CostRow
 var _clock: Label
 var _receipt := Receipt.new()
@@ -50,7 +51,7 @@ class Receipt extends HBoxContainer:
 		price.set_cost(cost)
 		var site := machine.projected_site(model)
 		var yard := HubPlan.hub_name(machine.planet_id, site) if site >= 0 else ""
-		route.text = tr("Likely yard · %s") % yard if not yard.is_empty() else ""
+		route.text = tr("Likely goes to %s") % yard if not yard.is_empty() else ""
 		route.visible = not route.text.is_empty()
 		accessibility_name = "  ".join([paid.text, Currencies.cost_text(cost, 1.0, true), route.text])
 
@@ -93,7 +94,7 @@ static func show_assembly(machine: BotFabricator, st: Dictionary, bar: ProgressB
 func _ready() -> void:
 	# Leave room for two lines of translated help at 720p with all four
 	# models unlocked. Retain the full touch targets and allow text scaling.
-	add_theme_constant_override("separation", 2)
+	add_theme_constant_override("separation", 4)
 	_status = BenchKit.body("", UITheme.CREAM)
 	_clock = assembly_clock(self, _status)
 	_progress = assembly_bar()
@@ -130,7 +131,23 @@ func _ready() -> void:
 	add_child(_pause)
 	_help = BenchKit.body("", UITheme.MUTED, 14)
 	add_child(_help)
+	_pace = BenchKit.body("", ObjectiveCard.ICE, 14)
+	add_child(_pace)
 	refresh()
+
+
+## How long one robot takes, in the largest whole unit.
+func pace_text() -> String:
+	var s := roundi(fab.build_seconds())
+	@warning_ignore("integer_division")
+	var each := tr("%d min") % (s / 60) if s >= 60 and s % 60 == 0 else tr("%ds") % s
+	var sum := 0
+	for t: String in _roster:
+		sum += fab.weight(t)
+	var line := tr("One robot every %s") % each
+	if sum == 0:
+		return line + "  ·  " + tr("Every share is 0: raise one to build.")
+	return line + ("  ·  " + tr("Mix for every %d robots") % sum if sum > 1 else "")
 
 
 func _changed() -> void:
@@ -178,7 +195,7 @@ func _sync_rows() -> void:
 		var cost := BenchKit.CostRow.new(16, BenchKit.SMALL_SIZE)
 		model.add_child(cost)
 		_costs[t] = cost
-		row.add_child(_step_button("-", t, -1))
+		row.add_child(_step_button("−", t, -1))
 		var n := UITheme.label("0", BenchKit.BODY_SIZE, Color.WHITE)
 		n.custom_minimum_size.x = 28
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -195,7 +212,9 @@ func _step_button(text: String, t: String, d: int) -> Button:
 	var b := BenchKit.soft_button(text)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_END
 	b.custom_minimum_size = Vector2(44, 44)
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 18)
+	b.tooltip_text = tr("More of this robot") if d > 0 else tr("Fewer of this robot. 0 skips it.")
+	b.accessibility_name = tr(str(Economy.robots.get(t, {}).get("name", t))) + "  " + b.tooltip_text
 	_steps.append(b)
 	b.gui_input.connect(_back.bind(b))
 	b.pressed.connect(func() -> void:
@@ -232,7 +251,7 @@ func _wire_focus() -> void:
 
 
 func _back(event: InputEvent, button: Button) -> void:
-	if not (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+	if not (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		return
 	if is_instance_valid(_entry) and _entry.is_visible_in_tree():
 		button.accept_event()
@@ -280,10 +299,12 @@ func refresh(entry: Button = null) -> void:
 		_help.text = tr("One order ahead of the mix. Cancel it under Build next before work starts.")
 	elif status.get("waiting_for_work", false):
 		_help.text = tr("No jobs for this mix. Building resumes when a job opens.")
-	elif st.get("cur", "") != "":
-		_help.text = tr("Mix · Set a model to 0 to skip it.")
+	elif st.get("cur", "") != "" or not fab.paused():
+		_help.text = ""  # it runs: the status and the pace say it all
 	else:
 		_help.text = tr("You pay for each robot when work starts. Set a model to 0 to skip it.")
+	_help.visible = not _help.text.is_empty()
+	_pace.text = pace_text()
 	show_assembly(fab, st, _progress, _clock)
 	_receipt.refresh(fab, st)
 	if _reserve:
@@ -297,12 +318,19 @@ func refresh(entry: Button = null) -> void:
 		_reserve.text = tr("On") if _reserve.button_pressed else tr("Off")
 	for t: String in _counts:
 		(_counts[t] as Label).text = str(fab.weight(t))
+		(_counts[t] as Label).add_theme_color_override("font_color", Color.WHITE if fab.weight(t) > 0 else UITheme.MUTED)
 		(_costs[t] as BenchKit.CostRow).set_cost(BotFabricator.robot_cost(t, fab.planet_id), "", fab._required(t))
 	if fab.paused():
 		var started: bool = fab.shuttle_on() or fab.built_count() > 0 or st.get("cur", "") != ""
 		_pause.text = tr("Resume") if started else tr("Start building")
 	else:
 		_pause.text = tr("Pause")
+	# Amber asks for a press. A running line needs none, so Pause stays quiet.
+	if _pause.get_meta("amber", true) != fab.paused():
+		_pause.set_meta("amber", fab.paused())
+		BenchKit.style_action(_pause, BenchKit.PRIMARY if fab.paused() else BenchKit.HOLO)
+		if not fab.paused():
+			_pause.remove_theme_font_override("font")
 
 
 ## One voluntary order uses the existing production line. A paid worker
@@ -463,9 +491,11 @@ class Priority extends VBoxContainer:
 						title += "  →  " + yard
 			_names[id].text = title
 			button.accessibility_name = button.text + "  " + title + "  " + Currencies.cost_text(price, 1.0, true)
-			button.get_parent().modulate.a = 0.55 if button.disabled else 1.0
+			button.get_parent().modulate.a = 0.75 if button.disabled else 1.0
 			if button.disabled:
 				_return_focus(button)
+			button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
+			button.tooltip_text = "" if not button.disabled else (tr("One order at a time. Cancel the other one first.") if _pending != "" else (_help.text if _help.text != "" else tr("Waiting for work.")))
 		if is_instance_valid(_entry):
 			_wire()
 
@@ -498,7 +528,7 @@ class Priority extends VBoxContainer:
 			_entry.grab_focus()
 
 	func _back(event: InputEvent, button: Button) -> void:
-		if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and is_instance_valid(_entry):
+		if (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")) and is_instance_valid(_entry):
 			button.accept_event()
 			_entry.grab_focus()
 

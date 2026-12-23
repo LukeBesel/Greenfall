@@ -8,7 +8,7 @@ extends RefCounted
 ## Settings.text_factor(). The size a screen asked for is kept in meta, so a screen that sets a new
 ## size later (theme_changed) is scaled again from its own number, and a change of Text size
 ## rescales the whole tree at once. Text that opts out: meta "a11y_text_fixed" (the subtitle bar
-## scales its own presets). Text drawn in code with draw_string() is not reached here.
+## scales its own presets). Text drawn in code with draw_string() asks px() for its size instead.
 ## The same node hook gives new interface items the colour-blind material (ColorblindPalette).
 
 const PROPS: Dictionary = {
@@ -67,6 +67,26 @@ static func size_for(asked: int, floor_px: int = Settings.MIN_FONT_PX, factor: f
 	if factor < 0.0:
 		factor = scale
 	return roundi(maxi(asked, floor_px) * factor)
+
+
+## The size for text drawn in code (draw_string): `n` at the player's Text size.
+static func px(n: int) -> int:
+	return roundi(n * Settings.text_factor())
+
+
+## The same for a box that cannot grow: as large as still fits `room`, never smaller than `n`.
+static func fit_px(f: Font, text: String, n: int, room: float) -> int:
+	var p: int = px(n)
+	while p > n and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, p).x > room:
+		p -= 1
+	return p
+
+
+## How much larger a part of the HUD that is drawn whole (the tool dock, the compass, the markers) is
+## drawn: HUD size and Text size together, so its boxes grow with its words. Parts made of Labels take
+## Settings.hud_factor() alone: their text follows Text size by itself.
+static func drawn() -> float:
+	return Settings.hud_factor() * Settings.text_factor()
 
 
 ## Brings `c`'s font size(s) to the floor and the Text size. Returns true when something changed.

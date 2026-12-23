@@ -9,6 +9,8 @@ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabl
 
 uniform float t_now = 0.0;
 uniform float energy = 1.0;
+// 1 while the player asked for no flashing (Settings.calm_light).
+global uniform float calm_light;
 
 varying vec4 v_c;
 
@@ -95,9 +97,9 @@ void fragment() {
 	float light = fill * scan + border * 1.1 + bracket * 1.4 + g * 1.5 + sweep * 0.25;
 	// Flicker: always a faint shimmer, a hard flicker-on for the first ~0.8 s after birth.
 	float k = floor(TIME * 18.0);
-	float on = age > 0.8 ? 1.0 : step(0.35, h11(k + seed * 13.0)) * smoothstep(0.0, 0.8, age);
+	float on = age > 0.8 ? 1.0 : max(calm_light, step(0.35, h11(k + seed * 13.0))) * smoothstep(0.0, 0.8, age);
 	on = age < 0.0 ? 0.0 : on;
-	float flick = 0.93 + 0.07 * sin(TIME * 31.0 + seed * 9.0) * sin(TIME * 7.0);
+	float flick = 0.93 + 0.07 * (1.0 - calm_light) * sin(TIME * 31.0 + seed * 9.0) * sin(TIME * 7.0);
 	vec3 col = mix(tint, vec3(1.0), clamp(g * 0.35 + bracket * 0.3, 0.0, 1.0));
 	ALBEDO = col * light * e * on * flick;
 }

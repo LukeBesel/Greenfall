@@ -193,6 +193,7 @@ func _process(delta: float) -> void:
 		var progress := _goals.progress(gi)
 		r["shown"] = lerpf(float(r["shown"]), progress, clampf(delta * 6.0, 0.0, 1.0))
 		sig += "%d:%.3f," % [gi, progress]
+		(r["line"] as Control).custom_minimum_size.y = ReadableUI.px(12)
 		(r["line"] as Control).queue_redraw()
 	# Minimal: dim after a few seconds without progress.
 	if sig != _last_sig:
@@ -255,23 +256,25 @@ func _draw_line(r: Dictionary) -> void:
 	elif tgt > 1.0:
 		var v: float = minf(_goals.value_of(gi), tgt)
 		txt = "%s / %s" % [_n(floorf(v)), _n(tgt)]
-	var lw: float = 150.0 if expanded else 120.0
+	var px: int = ReadableUI.px(12)
+	var base: float = y + 8.0 + (px - 12) * 0.7
+	var lw: float = (150.0 if expanded else 120.0) / Settings.text_factor()  # larger words take their room from the bar
 	var x0: float = w - lw
 	line.draw_rect(Rect2(x0, y, lw, 2.0), Color(1, 1, 1, 0.14))
 	line.draw_rect(Rect2(x0, y, lw * (1.0 if fl > 0.0 else f), 2.0), col)
 	var tx: float = x0 - 8.0
 	if txt != "":
-		var tw: float = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var tw: float = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		tx -= tw
-		line.draw_string_outline(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
-		line.draw_string(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
+		line.draw_string_outline(font, Vector2(tx, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0, 0, 0, 0.4))
+		line.draw_string(font, Vector2(tx, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
 		tx -= 12.0
 	if expanded:
 		var rw: String = reward_text(_goals.reward_of(gi), 1.0)
 		if rw != "":
-			var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			line.draw_string_outline(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
-			line.draw_string(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(UITheme.GOLD, 0.9))
+			var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			line.draw_string_outline(font, Vector2(tx - w2, base), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0, 0, 0, 0.4))
+			line.draw_string(font, Vector2(tx - w2, base), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(UITheme.GOLD, 0.9))
 
 
 func _on_completed(gi: int) -> void:

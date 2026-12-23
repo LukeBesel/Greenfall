@@ -33,8 +33,8 @@ static func wave(c: Control, samples: Array, r: Rect2, k: float, tint: Color) ->
 
 
 ## Ambient rotation, shuffle the collection, stop.
-static func mode_icon(b: Button, index: int) -> void:
-	var c := b.size * 0.5
+static func mode_icon(b: Button, index: int, at := Vector2(INF, INF)) -> void:
+	var c := at if at.is_finite() else b.size * 0.5
 	var ink := Color.WHITE if b.has_focus() or b.is_hovered() else b.get_theme_color("font_color")
 	match index:
 		0:

@@ -24,7 +24,7 @@ signal captured(path: String)
 const SHOT_DIR: String = "user://screenshots"
 const FREE_RADIUS: float = 25.0
 const WEATHER: Array[String] = ["Live", "Clear", "Haze", "Mist"]  # l10n
-const RES: Array[String] = ["1x  (window)", "2x  (sharper)"]  # l10n
+const RES: Array[String] = ["Normal", "Double"]  # l10n
 const CAM_MODES: Array[String] = ["Orbit Lumi", "Free fly"]  # l10n
 
 var world: Node
@@ -367,18 +367,23 @@ func _build_ui() -> void:
 	_panel.slider(s, tr("Distance"), "distance", 1.0, 12.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
 	_panel.slider(s, tr("Height"), "height", -0.3, 2.5, 0.05, func(v: float) -> String: return "%.2f m" % v)
 	_panel.action(s, tr("Reset camera"), reset_camera)
-	s = _panel.section(tr("Lens"))
-	_panel.toggle(s, tr("Auto-focus Lumi"), "autofocus")
-	_panel.slider(s, tr("Focus distance"), "focus", 0.5, 30.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
-	_panel.slider(s, tr("Blur"), "blur", 0.0, 1.0, 0.01, func(v: float) -> String: return tr("Off") if v < 0.01 else "%d%%" % int(v * 100.0))
-	_panel.slider(s, tr("Exposure"), "exposure", 0.4, 2.2, 0.01, func(v: float) -> String: return tr("%+.1f EV") % (log(v) / log(2.0)))
-	s = _panel.section(tr("Look"))
+	s = _panel.section(tr("Lumi"))
+	_panel.cycler(s, tr("Pose"), "pose", PhotoPoser.pose_names())
+	_panel.cycler(s, tr("Eyes"), "eyes", PhotoPoser.eye_names())
+	_panel.slider(s, tr("Turn"), "turn", -180.0, 180.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
+	_panel.toggle(s, tr("Show robots"), "robots")
+	s = _panel.section(tr("Look"), false)
 	_panel.cycler(s, tr("Filter"), "filter", PhotoFilters.names())
 	_panel.slider(s, tr("Contrast"), "contrast", 0.6, 1.5, 0.01, func(v: float) -> String: return "%d" % int(round((v - 1.0) * 100.0)))
 	_panel.slider(s, tr("Saturation"), "saturation", 0.0, 1.6, 0.01, func(v: float) -> String: return "%d" % int(round((v - 1.0) * 100.0)))
 	_panel.slider(s, tr("Warmth"), "warmth", -1.0, 1.0, 0.01, func(v: float) -> String: return "%d" % int(round(v * 100.0)))
 	_panel.slider(s, tr("Vignette"), "vignette", 0.0, 1.0, 0.01, func(v: float) -> String: return "%d%%" % int(v * 100.0))
 	_panel.slider(s, tr("Grain"), "grain", 0.0, 1.0, 0.01, func(v: float) -> String: return "%d%%" % int(v * 100.0))
+	s = _panel.section(tr("Lens"), false)
+	_panel.toggle(s, tr("Auto-focus Lumi"), "autofocus")
+	_panel.slider(s, tr("Focus distance"), "focus", 0.5, 30.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
+	_panel.slider(s, tr("Blur"), "blur", 0.0, 1.0, 0.01, func(v: float) -> String: return tr("Off") if v < 0.01 else "%d%%" % int(v * 100.0))
+	_panel.slider(s, tr("Exposure"), "exposure", 0.4, 2.2, 0.01, func(v: float) -> String: return tr("%+.1f EV") % (log(v) / log(2.0)))
 	s = _panel.section(tr("World"), false)
 	_panel.toggle(s, tr("Set time of day"), "time_override")
 	_panel.slider(s, tr("Time", "time of day"), "time", 0.0, 1.0, 0.005, func(v: float) -> String:
@@ -386,11 +391,6 @@ func _build_ui() -> void:
 		@warning_ignore("integer_division")
 		return "%02d:%02d" % [mins / 60, mins % 60])
 	_panel.cycler(s, tr("Weather"), "weather", WEATHER)
-	s = _panel.section(tr("Lumi"))
-	_panel.cycler(s, tr("Pose"), "pose", PhotoPoser.pose_names())
-	_panel.cycler(s, tr("Eyes"), "eyes", PhotoPoser.eye_names())
-	_panel.slider(s, tr("Turn"), "turn", -180.0, 180.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
-	_panel.toggle(s, tr("Show robots"), "robots")
 	s = _panel.section(tr("Frame"), false)
 	_panel.toggle(s, tr("Hide HUD"), "hide_hud")
 	_panel.toggle(s, tr("Rule of thirds"), "thirds")
@@ -401,13 +401,13 @@ func _build_ui() -> void:
 	_toast.add_theme_stylebox_override("panel", Inst.panel(10))
 	_toast.anchor_top = 1.0
 	_toast.anchor_bottom = 1.0
-	_toast.offset_left = 20.0
-	_toast.offset_top = -64.0
-	_toast.offset_bottom = -20.0
+	_toast.offset_left = 24.0
+	_toast.offset_top = -68.0
+	_toast.offset_bottom = -24.0
 	_toast.modulate.a = 0.0
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_toast)
-	_toast_label = UITheme.label("", 14, UITheme.CREAM)
+	_toast_label = UITheme.label("", 15, UITheme.CREAM)
 	_toast.add_child(_toast_label)
 	_panel._update_hints()
 	var dev_open: String = DevHooks.get_s("photo-open", "")
@@ -483,6 +483,8 @@ func _on_value(key: String) -> void:
 				_c_pitch = _t_pitch
 			elif _cam:
 				reset_camera(false)
+			if _panel:
+				_panel._update_hints()
 
 
 func _apply_grade() -> void:
@@ -604,56 +606,41 @@ func _patch_yaw(patch: Node3D) -> float:
 	return atan2(z.x, z.z)
 
 
-func _pad() -> int:
-	var pads: Array[int] = Input.get_connected_joypads()
-	if Settings.last_pad_device in pads:
-		return Settings.last_pad_device
-	return pads[0] if not pads.is_empty() else -1
-
-
-func _axis(pad: int, a: JoyAxis) -> float:
-	if pad < 0:
+## Two opposite move controls as one number. The arrow keys, which walk the open panel, do not count.
+func _letters_axis(minus: String, plus: String) -> float:
+	var panel_open: bool = not (_panel == null or _panel.collapsed or _ui_hidden)
+	if panel_open and (Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_RIGHT) \
+			or Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_DOWN)):
 		return 0.0
-	var v: float = Input.get_joy_axis(pad, a)
-	return 0.0 if absf(v) < 0.15 else (v - signf(v) * 0.15) / 0.85
-
-
-func _key(k: Key) -> float:
-	return 1.0 if Input.is_physical_key_pressed(k) else 0.0
+	return Input.get_axis(minus, plus)
 
 
 func _poll_input(delta: float) -> void:
-	var pad: int = _pad()
 	var free: bool = int(values["cam_mode"]) == 1
+	var on_pad: bool = Settings.last_input_pad
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden
-	var fast: float = 2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
-	var inv: float = -1.0 if Settings.invert_y else 1.0
-	# Look / orbit: right stick always; left stick too when the panel isn't using it.
-	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X), _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
+	var fast: float = 2.5 if Input.is_action_pressed("photo_fast") else 1.0
+	var signs: Vector2 = SphereInput.look_signs() * Settings.stick_sensitivity
+	# Look / orbit: the look stick always; the move controls too when the panel isn't using them.
+	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down") * signs
 	var move := Vector2.ZERO
-	if panel_off:
-		var ls := Vector2(_axis(pad, JOY_AXIS_LEFT_X), _axis(pad, JOY_AXIS_LEFT_Y))
+	if panel_off or not on_pad:  # a controller walks the open panel with these, a keyboard does not
+		var by := Vector2(_letters_axis("move_left", "move_right"), _letters_axis("move_forward", "move_back"))
 		if free:
-			move += ls
+			move += by
+		elif on_pad:
+			look += by * signs
 		else:
-			look += ls * Vector2(1.0, inv)
-	var kx: float = _key(KEY_D) - _key(KEY_A)
-	var ky: float = _key(KEY_S) - _key(KEY_W)
-	if free:
-		move += Vector2(kx, ky)
-	else:
-		look += Vector2(kx, -ky * 0.7)
+			look += Vector2(by.x, -by.y * 0.7)
 	_t_yaw -= look.x * 1.9 * delta
 	_t_pitch -= look.y * 1.3 * delta
-	var trig: float = _axis(pad, JOY_AXIS_TRIGGER_RIGHT) - _axis(pad, JOY_AXIS_TRIGGER_LEFT)
-	var up: float = _key(KEY_R) - _key(KEY_F)
-	var roll: float = _key(KEY_E) - _key(KEY_Q)
-	var zoom: float = _key(KEY_X) - _key(KEY_Z)
-	if pad >= 0:
-		zoom += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_RIGHT_SHOULDER) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER) else 0.0)
-		if panel_off:
-			up += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_UP) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_DOWN) else 0.0)
-			roll += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_RIGHT) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_LEFT) else 0.0)
+	var trig: float = Input.get_axis("photo_farther", "photo_closer")
+	var zoom: float = Input.get_axis("photo_narrow", "photo_wide")
+	var up: float = 0.0
+	var roll: float = 0.0
+	if panel_off or not on_pad:
+		up = Input.get_axis("photo_down", "photo_up")
+		roll = Input.get_axis("photo_roll_left", "photo_roll_right")
 	var changed: Array[String] = []
 	if free:
 		var b := Basis(Vector3.UP, _t_yaw)
@@ -752,59 +739,50 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
-		var k: Key = (event as InputEventKey).physical_keycode
-		if _ui_hidden and k != KEY_C:
+	var pad: bool = Settings.is_pad_event(event)
+	if not pad and not event is InputEventKey:
+		return
+	if _ui_hidden:  # any press brings the interface back, except the one that takes the photo
+		var pressed: bool = event.is_pressed() and not event.is_echo() and not event is InputEventJoypadMotion
+		if pressed and (pad or not Settings.just_pressed(event, "photo_take")):
 			_set_ui_hidden(false)
 			get_viewport().set_input_as_handled()
 			return
-		match k:
-			KEY_TAB:
-				_panel.set_collapsed(not _panel.collapsed)
-			KEY_H:
-				_set_ui_hidden(true)
-			KEY_C:
-				capture()
-			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
-					close()
-				else:
-					return
-		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-		var b: JoyButton = (event as InputEventJoypadButton).button_index
-		if _ui_hidden:
-			_set_ui_hidden(false)
-			get_viewport().set_input_as_handled()
-			return
-		match b:
-			JOY_BUTTON_Y:
-				_panel.set_collapsed(not _panel.collapsed)
-			JOY_BUTTON_X:
-				capture()
-			JOY_BUTTON_BACK:
-				set_value("cam_mode", 1 - int(values["cam_mode"]))
-				_panel.refresh("cam_mode")
-			JOY_BUTTON_RIGHT_STICK:
-				reset_camera()
-			JOY_BUTTON_A:
-				if _panel.collapsed:
-					capture()
-				else:
-					return
-			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
-				if _panel.collapsed or b == JOY_BUTTON_LEFT_SHOULDER or b == JOY_BUTTON_RIGHT_SHOULDER:
-					pass  # polled in _poll_input
-				elif get_viewport().gui_get_focus_owner() == null:
-					_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
-				else:
-					return
-			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
-					close()
-				else:
-					return
-		get_viewport().set_input_as_handled()
+	if Settings.just_pressed(event, "photo_panel"):
+		_panel.set_collapsed(not _panel.collapsed)
+	elif Settings.just_pressed(event, "photo_hide"):
+		_set_ui_hidden(true)
+	elif Settings.just_pressed(event, "photo_take"):
+		capture()
+	elif Settings.just_pressed(event, "photo_free"):
+		set_value("cam_mode", 1 - int(values["cam_mode"]))
+		_panel.refresh("cam_mode")
+	elif Settings.just_pressed(event, "photo_reset"):
+		reset_camera()
+	elif pad and _panel.collapsed and Settings.just_pressed(event, "ui_accept"):
+		capture()
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "ui_cancel"):
+		close()
+	elif pad and event.is_pressed() and not _panel.collapsed and get_viewport().gui_get_focus_owner() == null \
+			and ["ui_up", "ui_down", "ui_left", "ui_right"].any(func(a: String) -> bool: return event.is_action(a)):
+		_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
+	elif not (pad and _polled(event)):
+		return
+	get_viewport().set_input_as_handled()
+
+
+## A controller button _poll_input reads: the panel must not act on it too. With the panel open the
+## D-pad is the panel's.
+func _polled(event: InputEvent) -> bool:
+	if event is InputEventJoypadMotion or not event.is_pressed():
+		return false
+	for action: String in ["photo_narrow", "photo_wide", "photo_closer", "photo_farther"]:
+		if event.is_action(action):
+			return true
+	for action: String in ["photo_up", "photo_down", "photo_roll_left", "photo_roll_right"]:
+		if event.is_action(action):
+			return _panel.collapsed
+	return false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -840,7 +818,8 @@ func _unhandled_input(event: InputEvent) -> void:
 ## camera's look (SphereInput.mouse_look): screen pixels, so a drag turns the same in a window, full
 ## screen and at any UI scale (event.relative shrinks as the interface scale grows).
 static func drag_turn(mm: InputEventMouseMotion) -> Vector2:
-	return SphereInput.mouse_look(mm, -1.0 if Settings.invert_y else 1.0) * Settings.mouse_sensitivity * 1.2
+	var signs: Vector2 = SphereInput.look_signs()
+	return SphereInput.mouse_look(mm, signs.y, signs.x) * Settings.mouse_sensitivity * 1.2
 
 
 func _set_ui_hidden(h: bool) -> void:
@@ -905,7 +884,7 @@ func capture() -> String:
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
 	if _flash:
-		_flash.color.a = 0.35
+		_flash.color.a = 0.18
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:
 		_panel.flash_capture()

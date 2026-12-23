@@ -8,14 +8,25 @@ extends Node
 ## Options:
 ##   --ui-audit-sizes=1280x720,1920x1080   (default SIZES)
 ##   --ui-audit-scales=0.8,1,1.5           (default SCALES)
+##   --ui-audit-hud=1,1.5                  HUD sizes too (default: the one in use, so the run is no longer)
+##   --ui-audit-text=1,1.3                 Text sizes too (the same)
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
+##   --ui-audit-pad-only=NAME,...         the screen "pad": only these of the one-by-one visits (tools/pad_pass.gd)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
+##   --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],...  chosen workbench rows in chosen states (_bench_picks)
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
-##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
+##   --ui-audit-locker-all[=paint,bots]    the Locker: every list of Lumi's builder and every other tab (or only these)
+##   --ui-audit-locker-full                with it: robots, three pets and a hat are there to dress
 ##   --ui-audit-cards-all                  the objective card on every step of the planet, not five of them
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-flat                       with it: the world is drawn only behind the HUD (software rendering is slow)
+##   --ui-audit-still[=/abs/picture.jpg]   with it: the world is never drawn at all, not even while loading;
+##                                         the picture (or flat grey) stands behind the screens. By far the
+##                                         fastest way to look at menus on a machine without a graphics card
+##   --ui-audit-ring                       title screen: the focus ring shows, as with keys or a controller
+##   --ui-audit-settle=S                   wait at least S seconds after opening a screen (3D views fade in slowly)
+##   --ui-audit-hologram                   with --ui-audit-still: draw the world for the map after all, as in play (slow)
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -25,12 +36,16 @@ extends Node
 ## it is and expanded. The bar must not touch Lumi's body (LumiScreen) or the goal stack, and where
 ## it covers the hotbar the hotbar must be dimmed.
 
+const PadPass := preload("res://tools/pad_pass.gd")
 ## [v8ui] 1500x1000: a 3:2 laptop window (the owner's MacBook, item 76).
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts"]
-const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
+const YardScreens := preload("res://tools/ui_audit_yard.gd")  # the machines' screens
+const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts", "fabricator", "stations", "requests", "launchpad", "ark", "keepsakes", "survey_far", "rockets_far", "system_far", "worlds", "telescope", "lens", "cdask", "playing", "cards"]
+## title_first: a first launch. profiles: the Profiles page, empty, with one and three profiles, and its
+## questions. choice: a question box (ui/choice_box.gd).
+const TITLE_SCREENS: Array[String] = ["title", "title_first", "title_settings", "profiles", "choice", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
 
@@ -96,6 +111,16 @@ func scales() -> Array[float]:
 	return SCALES if out.is_empty() else out
 
 
+## A list of sizes from a flag, else only the size in use.
+func _more_scales(flag: String, now: float) -> Array[float]:
+	var out: Array[float] = []
+	for p: Variant in _list(flag, []):
+		out.append(float(str(p)))
+	if out.is_empty():
+		out.append(now)
+	return out
+
+
 func _want(screen: String) -> bool:
 	return screen in _list("ui-audit-screens", SCREENS + TITLE_SCREENS)
 
@@ -105,23 +130,41 @@ func _set_locale(loc: String) -> void:
 	Settings.apply_language()
 
 
-## Calls `check(cfg)` at every size and interface scale (awaited).
+## Calls `check(cfg)` at every size and interface scale (awaited), and at every HUD and Text size asked for.
 func _each_size(name_: String, check: Callable) -> void:
 	var root: Window = get_tree().root
-	if DevHooks.has("ui-audit-flat"):
+	if DevHooks.has("ui-audit-flat") and not DevHooks.has("ui-audit-still"):
 		root.disable_3d = name_.get_slice("/", 0) not in ["hud", "arrival", "photo", "toasts"]
+	var hud0: float = Settings.hud_scale
+	var text0: float = Settings.text_scale
+	var huds: Array[float] = _more_scales("ui-audit-hud", hud0)
+	var texts: Array[float] = _more_scales("ui-audit-text", text0)
+	var asked: bool = huds.size() * texts.size() > 1 or huds[0] != hud0 or texts[0] != text0
 	for sz: Vector2i in sizes():
 		for sc: float in scales():
 			root.size = sz
 			Settings.ui_scale = sc
-			Settings.apply_ui_scale()
-			await _frames(3)
-			await check.call("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc])
-			await _shot(name_, sz, sc)
+			for h: float in huds:
+				for t: float in texts:
+					Settings.hud_scale = h
+					Settings.text_scale = t
+					Settings.apply_ui_scale()
+					var more: String = ""
+					if asked:
+						more = "_hud%.2f_text%.2f" % [h, t]
+						Settings.changed.emit()
+						await _frames(12)  # the HUD's boxes settle at their new size
+					await _frames(3)
+					await check.call("%s %s %dx%d@%.2f%s" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc, more])
+					await _shot(name_ + more, sz, sc)
+	if asked:
+		Settings.hud_scale = hud0
+		Settings.text_scale = text0
+		Settings.changed.emit()
 
 
 ## --ui-audit-shots=/abs/dir (rendered run): a picture of every screen at every size and scale,
-## DIR/<WxH>@<scale>/<screen>.png, for the contact sheets (tools/screens_sheet.py).
+## DIR/<WxH>@<scale>/<screen>[.<language>].png, for the contact sheets (tools/screens_sheet.py).
 func _shot(name_: String, sz: Vector2i, sc: float) -> void:
 	var dir: String = DevHooks.get_s("ui-audit-shots", "")
 	if dir == "" or DisplayServer.get_name() == "headless":
@@ -131,10 +174,33 @@ func _shot(name_: String, sz: Vector2i, sc: float) -> void:
 	var sub: String = "%s/%dx%d@%.2f" % [dir, sz.x, sz.y, sc]
 	DirAccess.make_dir_recursive_absolute(sub)
 	var img: Image = get_viewport().get_texture().get_image()
-	img.save_png("%s/%s.png" % [sub, name_.replace("/", "_")])
+	var loc: String = TranslationServer.get_locale()
+	img.save_png("%s/%s%s.png" % [sub, name_.replace("/", "_"), "" if loc == "en" else "." + loc])
+
+
+## --ui-audit-still: a picture where the world would be.
+func _backdrop() -> void:
+	if not DevHooks.has("ui-audit-still"):
+		return
+	get_tree().root.disable_3d = true
+	var cl := CanvasLayer.new()
+	cl.layer = -100
+	add_child(cl)
+	_still = cl
+	var img: Image = Image.load_from_file(DevHooks.get_s("ui-audit-still", "")) if FileAccess.file_exists(DevHooks.get_s("ui-audit-still", "")) else null
+	if img == null:
+		img = Image.create(4, 4, false, Image.FORMAT_RGB8)
+		img.fill(Color(0.42, 0.44, 0.42))
+	var t := TextureRect.new()
+	t.texture = ImageTexture.create_from_image(img)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(t)
 
 
 func _run() -> void:
+	_backdrop()
 	await _frames(int(DevHooks.get_f("ui-audit-wait", 120.0)))
 	var root: Window = get_tree().root
 	var size0: Vector2i = root.size
@@ -287,13 +353,14 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 	if kh and kh.is_visible_in_tree() and kh.modulate.a > 0.05 and hb and hb.is_visible_in_tree():
 		var kr: Rect2 = UIAudit.rect_of(kh)
 		var slots: Rect2 = hb.get_global_rect().grow_side(SIDE_TOP, -14.0)
-		if kr.intersects(slots.grow_side(SIDE_LEFT, -90.0).grow_side(SIDE_RIGHT, -90.0)) and minf(kr.intersection(slots).size.x, kr.intersection(slots).size.y) >= UIAudit.OVERLAP_MIN:
+		var edge: float = -90.0 * ReadableUI.drawn()
+		if kr.intersects(slots.grow_side(SIDE_LEFT, edge).grow_side(SIDE_RIGHT, edge)) and minf(kr.intersection(slots).size.x, kr.intersection(slots).size.y) >= UIAudit.OVERLAP_MIN:
 			_report(cfg, "overlap", "key hints with the hotbar", "hints %s hotbar %s" % [_r(kr), _r(slots)])
 		var hm: Control = hud.get("_hints_mc") as Control
 		var giving: bool = float(hud.get("_hints_give")) < 0.95  # fading out (it takes 0.25 s)
 		if subs.pill().visible and (hm == null or hm.modulate.a > 0.1) and not giving:
 			_report(cfg, "covers", "key hints still up during a WREN line", "hints %s pill %s" % [_r(kr), _r(pill)])
-		if kr.size.y > 60.0:
+		if kr.size.y > 60.0 * ReadableUI.drawn():
 			_report(cfg, "offplace", "key hints wrap to more than one row", "hints %s" % _r(kr))
 		if kr.position.y < view.size.y * 0.55:
 			_report(cfg, "offplace", "key hints mid-screen", "hints %s view %dx%d" % [_r(kr), roundi(view.size.x), roundi(view.size.y)])
@@ -345,6 +412,14 @@ func _screens_pass() -> void:
 		pm.open_menu()
 		await _wait_s(0.4)
 		await _each_size("pause", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+		if _want("rebind"):  # with keys or a controller: the focus ring on Resume, then on Settings
+			UIFeel._inst.pointer = false
+			await _wait_s(0.3)
+			await _each_size("pause/Focus", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+			(pm.get("_settings_btn") as Button).grab_focus()
+			await _wait_s(0.3)
+			await _each_size("pause/Focus2", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+			UIFeel._inst.pointer = true
 		if _want("settings"):
 			pm.call("_open_settings")
 			await _wait_s(0.4)
@@ -356,6 +431,22 @@ func _screens_pass() -> void:
 					(tabs[i] as Control).grab_focus()  # as "More settings" and the bumpers do
 				await _wait_s(0.1)
 				await _each_size("settings/" + SettingsPanel.TABS[i], func(cfg: String) -> void: _audit(cfg, "settings", [sp], true, tabs))
+			if _want("rebind"):  # a key box that waits, a key with two jobs
+				sp.select_tab(3)
+				sp.call("_begin_capture", "move_left", false)
+				await _wait_s(0.1)
+				await _each_size("settings/Rebind", func(cfg: String) -> void: _audit(cfg, "settings", [sp], true))
+				sp.call("_end_capture")
+				var was: InputEvent = Settings.binding("move_left", false)
+				sp.apply_binding("move_left", Settings.binding("move_right", false))
+				await _wait_s(0.1)
+				await _each_size("settings/Clash", func(cfg: String) -> void: _audit(cfg, "settings", [sp], true))
+				sp.apply_binding("move_left", was)
+			sp.close_panel()
+		if _want("rebind"):
+			pm.call("_say_unsaved")  # the disk is full
+			await _wait_s(0.1)
+			await _each_size("pause/Unsaved", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
 		pm.close_menu()
 		await _frames(2)
 		pm.queue_free()
@@ -363,7 +454,7 @@ func _screens_pass() -> void:
 		await _frames(2)
 	if _want("workbench"):
 		await _bench_pass(w, "")
-		if DevHooks.has("ui-audit-rows"):
+		if DevHooks.has("ui-audit-rows") or DevHooks.get_s("ui-audit-bench", "").contains("bots:"):
 			await _bench_pass(w, "bots")
 	if _want("locker"):
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
@@ -383,10 +474,12 @@ func _screens_pass() -> void:
 		var layers: Node = so.get("layers")
 		var gv: GlobeView = layers.get("survey") as GlobeView if layers else null
 		if gv:
+			var hold: Node3D = _flat_map(gv)
 			gv.open_view()
-			await _wait_s(0.8)
+			await _wait_s(maxf(0.8, DevHooks.get_f("ui-audit-settle", 0.0)))
 			await _each_size("survey", func(cfg: String) -> void: _audit(cfg, "survey", [gv]))
 			gv.close_view()
+			gv.holder = hold
 			await _wait_s(0.5)
 			so.call("set_input", true)
 			get_tree().paused = false
@@ -394,7 +487,7 @@ func _screens_pass() -> void:
 		if not _want(str(e["name"])):
 			continue
 		await (e["open"] as Callable).call()
-		await _wait_s(0.6)
+		await _wait_s(maxf(0.6, DevHooks.get_f("ui-audit-settle", 0.0)))
 		var tabs: Array = (e["tabs"] as Callable).call() if e.has("tabs") else [""]
 		for t: Variant in tabs:
 			if e.has("set_tab"):
@@ -411,21 +504,82 @@ func _screens_pass() -> void:
 		get_tree().paused = false
 	if _want("command"):
 		await _command_pass()
-	if _want("toasts") and hud:  # the longest things the corner says, two at once
-		for t: String in [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"], FreePlay.limit_line(0)]:
-			EventBus.toast.emit(t, "story")
-		await _wait_s(1.0)
-		await _each_size("toasts", func(cfg: String) -> void: _audit(cfg, "toasts", [hud], false))
+	if _want("toasts") and hud:  # the longest things the message bar says; one at a time, as in play
+		var lines: Array[String] = [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"],
+			TranslationServer.translate("%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.") % ["Verdance", 25, tr("Signal Tower"), "Ochre"]]
+		var bar := Subtitles.current
+		for i: int in lines.size():
+			await _each_size("toasts/%d" % i, func(cfg: String) -> void:
+				bar._starts = []  # the bar's pace (three messages in half a minute) held them back until after the picture
+				bar._queue.clear()
+				bar.show_now("")
+				EventBus.toast.emit(lines[i], "story")
+				await _wait_s(0.5)
+				if not bar.pill().is_visible_in_tree():
+					_report(cfg, "missing", "toast", "the message bar is empty")
+				_audit(cfg, "toasts", [hud, bar], false))
+	if _want("cards") and hud:  # what comes up now and then: an event's banner, a new planet's card, a thought, the base card
+		await _cards_pass(w, hud as HUD)
 	if _want("arrival"):
 		await _arrival_pass()
 	if _want("loading"):
 		var ld: CanvasLayer = get_tree().root.get_node_or_null("Loader") as CanvasLayer
 		if ld:
-			ld.visible = true
+			ld.set("_alpha", 1.0)  # its picture is faded out after a load
+			ld.call("_apply_alpha")
 			for stage: int in 4:
 				(ld.get("_status") as Label).text = ld.call("_status_text", stage)
+				ld.set("shown", [0.04, 0.35, 0.88, 1.0][stage])
+				ld.call("_update_lumi", 0.0)
+				(ld.get("_canvas") as Control).queue_redraw()
 				await _each_size("loading/%d" % stage, func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
-			ld.visible = false
+			ld.set("flight_destination", LoadingScreen.flight_name("slice.tscn", "ochre", true))  # the words of a flight (no ship)
+			ld.set("first_orbit", true)
+			(ld.get("_status") as Label).text = ld.call("_status_text", 2)
+			ld.set("shown", 0.6)
+			(ld.get("_canvas") as Control).queue_redraw()
+			await _each_size("loading/flight", func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
+			ld.set("flight_destination", "")
+			ld.set("first_orbit", false)
+			ld.set("_alpha", 0.0)
+			ld.call("_apply_alpha")
+
+
+## The map is a hologram in the world. Where the world is not drawn (--ui-audit-still) it opens in
+## its own full-screen view instead, so the pictures show the globe. Returns the holder to put back.
+func _flat_map(gv: GlobeView) -> Node3D:
+	var hold: Node3D = gv.holder
+	if DevHooks.has("ui-audit-hologram"):
+		get_tree().root.disable_3d = false
+		if _still:
+			_still.visible = false
+	elif DevHooks.has("ui-audit-still"):
+		gv.holder = null
+	return hold
+
+
+## A later game for the map, the rocket's list and the planets: three bases awake, a fourth found,
+## Ochre and Tidewell reached. In memory only; `_later(false)` puts the save back.
+var _kept: Array = []
+var _still: CanvasLayer
+
+
+func _later(on: bool) -> void:
+	if on:
+		_kept = [GameState.orbit.duplicate(true), CradleMode.profile.duplicate(true), CradleMode.persist]
+		CradleMode.persist = false
+		var far: Array = HubPlan.entries("verdance").filter(func(d: Dictionary) -> bool: return HubPlan.is_main("verdance", int(d["site"])) and not HubPlan.is_home("verdance", int(d["site"])))
+		for i: int in mini(3, far.size()):
+			HubPlan.state(int(far[i]["site"]))["seen"] = true
+			if i < 2:
+				HubPlan.state(int(far[i]["site"]))["woken"] = true
+		Homeward.state()["drive"] = 5
+		(Homeward.state()["pct"] as Dictionary).merge({"verdance": 0.42, "ochre": 0.16, "tidewell": 0.0}, true)
+	elif not _kept.is_empty():
+		GameState.orbit = _kept[0]
+		CradleMode.profile = _kept[1]
+		CradleMode.persist = _kept[2]
+		_kept = []
 
 
 ## Screens opened from the pause menu, the rocket and the map, and a found document:
@@ -436,31 +590,122 @@ func _extra_screens() -> Array[Dictionary]:
 	var cx: CodexScreen = w.get("codex") as CodexScreen
 	if cx:
 		out.append({"name": "codex", "root": func() -> Node: return cx,
-			"open": func() -> void: cx.open_screen("codex"), "close": func() -> void: cx.close_screen(),
+			"open": func() -> void:
+				if DevHooks.has("museum-sample"):
+					Museum.dev_sample()
+				cx.open_screen("codex"),
+			"close": func() -> void: cx.close_screen(),
 			"is_open": func() -> bool: return cx.is_open,
 			"tabs": func() -> Array: return CodexScreen.TABS.map(func(t: Dictionary) -> String: return str(t["id"])),
 			"set_tab": func(t: Variant) -> void: cx.open_screen(str(t)),
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return w,
+		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel")}.get(jh.page, w),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
 			"other": func() -> Array: return _buttons_named(get_tree().root, "Tab")})
+	var ep := w.get_node_or_null("ExtrasPanel") as ExtrasPanel
+	if ep:
+		out.append({"name": "keepsakes", "root": func() -> Node: return ep,
+			"open": func() -> void:
+				_fill_keepsakes()
+				if DevHooks.has("treasure-pictures"):
+					await preload("res://tools/treasure_pictures.gd").bake(ep, DevHooks.get_s("treasure-pictures", ""))
+				ep.open_panel("treasures"),
+			"close": func() -> void: ep.close_panel(), "is_open": func() -> bool: return ep.is_open,
+			"tabs": func() -> Array: return ExtrasPanel.open_tabs(),
+			"set_tab": func(t: Variant) -> void: ep.open_panel(str(t)),
+			"other": func() -> Array: return ep._tab_btns.values()})
 	var numbers: Array[Node] = [null]  # the page of numbers after the ending's film
 	out.append({"name": "numbers", "root": func() -> Node: return numbers[0],
-		"open": func() -> void: numbers[0] = EndingStats.open(w), "close": func() -> void: numbers[0].queue_free(), "is_open": func() -> bool: return true})
+		"open": func() -> void:
+			get_tree().paused = true  # as the ending does (story/verdance_ending.gd): the HUD and WREN step away
+			EventBus.ui_modal_changed.emit(true)
+			(w.get("hud") as CanvasLayer).visible = false  # and the compass with it
+			numbers[0] = EndingStats.open(w),
+		"close": func() -> void:
+			if is_instance_valid(numbers[0]):
+				numbers[0].queue_free()
+			get_tree().paused = false
+			(w.get("hud") as CanvasLayer).visible = true
+			EventBus.ui_modal_changed.emit(false),
+		"is_open": func() -> bool: return is_instance_valid(numbers[0]) and not bool(numbers[0].get("_done"))})
 	var sites: Node = so.get("sites")
 	var pk: RocketPicker = sites.get("picker") as RocketPicker if sites else null
 	if pk:
 		out.append({"name": "rockets", "root": func() -> Node: return pk,
 			"open": func() -> void: pk.open(), "close": func() -> void: pk.close(), "is_open": func() -> bool: return pk.is_open})
+		out.append({"name": "rockets_far", "root": func() -> Node: return pk,
+			"open": func() -> void:
+				_later(true)
+				pk.open(),
+			"close": func() -> void:
+				pk.close()
+				_later(false),
+			"is_open": func() -> bool: return pk.is_open})
 	var layers: Node = so.get("layers")
 	var sm: SystemMap = layers.get("system_map") as SystemMap if layers else null
 	if sm:
 		out.append({"name": "system", "root": func() -> Node: return sm,
 			"open": func() -> void: sm.open_map(true), "close": func() -> void: sm.close_map(), "is_open": func() -> bool: return sm.is_open})
+		out.append({"name": "system_far", "root": func() -> Node: return sm,
+			"open": func() -> void:
+				_later(true)
+				sm.open_map(false, true),
+			"close": func() -> void:
+				sm.close_map()
+				_later(false),
+			"is_open": func() -> bool: return sm.is_open,
+			"tabs": func() -> Array: return ["0", "1", "2"],
+			"set_tab": func(t: Variant) -> void:
+				sm.call("_select", int(str(t)))
+				sm.call("_rebuild_cards")
+				await _wait_s(DevHooks.get_f("ui-audit-settle", 0.0))})
+	var gv: GlobeView = layers.get("survey") as GlobeView if layers else null
+	if gv:
+		var hold: Array = [null]
+		out.append({"name": "survey_far", "root": func() -> Node: return gv,
+			"open": func() -> void:
+				_later(true)
+				hold[0] = _flat_map(gv)
+				gv.open_view(),
+			"close": func() -> void:
+				gv.close_view()
+				gv.holder = hold[0]
+				_later(false),
+			"is_open": func() -> bool: return gv.is_open})
+	var worlds: Array = [null]  # the title's list of planets with their own saves
+	out.append({"name": "worlds", "root": func() -> Node: return worlds[0],
+		"open": func() -> void:
+			_kept = [GameState.orbit.duplicate(true), CradleMode.profile.duplicate(true), CradleMode.persist]
+			CradleMode.persist = false
+			WorldPicker.dev_sample(4)
+			var wp := WorldPicker.new()
+			wp.theme = UITheme.get_theme()
+			var cl := CanvasLayer.new()
+			cl.layer = 30
+			w.add_child(cl)
+			cl.add_child(wp)
+			worlds[0] = wp
+			wp.open_picker(),
+		"close": func() -> void:
+			(worlds[0] as Node).get_parent().queue_free()
+			ProfileSlots.dev_summaries.clear()
+			_later(false),
+		"is_open": func() -> bool: return worlds[0] != null})
+	var tv: Array = [null]
+	out.append({"name": "telescope", "root": func() -> Node: return tv[0],
+		"open": func() -> void:
+			var v := TelescopeView.new()
+			w.add_child(v)
+			tv[0] = v
+			v.open_view(),
+		"close": func() -> void:
+			(tv[0] as TelescopeView).close_view()
+			(tv[0] as Node).queue_free(),
+		"is_open": func() -> bool: return tv[0] != null})
 	var ph: PhotoMode = w.get("photo") as PhotoMode
 	if ph:
 		out.append({"name": "photo", "root": func() -> Node: return ph,
@@ -473,6 +718,32 @@ func _extra_screens() -> Array[Dictionary]:
 	if gpl and Decor.unlocked():  # needs base level 5, the Cradle, or --garden
 		out.append({"name": "garden", "root": func() -> Node: return gpl,
 			"open": func() -> void: gpl.open(), "close": func() -> void: gpl.close(), "is_open": func() -> bool: return gpl.is_open})
+	var hud: HUD = w.get("hud") as HUD
+	if hud:  # the small music player on the HUD
+		out.append({"name": "playing", "root": func() -> Node: return hud,
+			"open": func() -> void:
+				# By hand: without a sound device nothing is on the air.
+				var row: Control = hud.now_playing
+				row.set_process(false)
+				row.song = "sunbaked"
+				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
+				row._name.text = tr(Tunes.title(row.song))
+				row.wave.show_song(0.4, true, ObjectiveCard.ICE)
+				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
+					b.focus_mode = Control.FOCUS_NONE
+				var refit := func() -> void: row._fit((row.get_parent() as Control).size)
+				refit.call()
+				(row.get_parent() as Control).resized.connect(refit)
+				row.show(),
+			"close": func() -> void: hud.now_playing.set_process(true), "is_open": func() -> bool: return hud.now_playing.visible})
+	var lens: Array[Node] = w.find_children("*", "LensOverlay", true, false)
+	if not lens.is_empty():
+		out.append({"name": "lens", "root": func() -> Node: return lens[0],
+			"open": func() -> void: so.cam.lens_view = true, "close": func() -> void: so.cam.lens_view = false, "is_open": func() -> bool: return so.cam.lens_view})
+	var cd := w.get_node_or_null("ScratchedCdUI") as ScratchedCdUI  # a scratched CD found: play it now or keep it
+	if cd:
+		out.append({"name": "cdask", "root": func() -> Node: return cd,
+			"open": func() -> void: cd.ask("dune_caravan"), "close": func() -> void: cd.call("_answer", "keep"), "is_open": func() -> bool: return cd._ask.visible})
 	var hd: HomewardDirector = HomewardDirector.of(w)  # [v7play] the "to be continued" card
 	if hd and hd.tbc:
 		var tc: ToBeContinued = hd.tbc
@@ -490,7 +761,27 @@ func _extra_screens() -> Array[Dictionary]:
 			out.append({"name": "document", "root": func() -> Node: return dv,
 				"open": func() -> void: dv.call("show_doc", doc), "close": func() -> void: dv.call("close_doc"),
 				"is_open": func() -> bool: return bool(dv.get("is_open"))})
+	out.append_array(YardScreens.screens(so))
 	return out
+
+
+## The Keepsakes panel has a tab for each thing the player has: a first treasure, the CD player, the
+## nursery and an album with pictures (the still behind the screens stands in for them).
+func _fill_keepsakes() -> void:
+	if Treasures.found_ids().is_empty():
+		GameState.flags["treasures"] = [str(Treasures.list(Treasures.planets()[0])[0]["id"])]
+	YardBuilds.mark_built("radio")
+	YardBuilds.mark_built("nursery")
+	var still: String = DevHooks.get_s("ui-audit-still", "")
+	if (PhotoAlbum.st()["photos"] as Array).is_empty() and FileAccess.file_exists(still):
+		for hub: int in 2:
+			var e: Dictionary = PhotoAlbum.entry(hub)
+			e["name"] = HubPlan.hub_name("verdance", hub)
+			e["before"] = still
+			if hub == 0:
+				e["m50"] = still
+		for i: int in 3:
+			(PhotoAlbum.st()["photos"] as Array).append({"src": still, "thumb": still, "unix": 1766000000.0 + i * 90000.0})
 
 
 ## Buttons a screen reaches by bumpers rather than the d-pad (its tab strip): every Button whose
@@ -581,6 +872,43 @@ func _check_command(cfg: String, ov: CommandOverlay, hud: Node) -> void:
 				_report(cfg, "overlap", "command %s with HUD %s" % [nm, UIAudit.short_path(c)], "\"%s\" %s" % [UIAudit.text_of(c).left(32), _r(x2)])
 
 
+func _cards_pass(w: Node, hud: HUD) -> void:
+	var ev: WorldEvents = w.get("events") as WorldEvents
+	if ev:
+		if not ev.active.is_empty():
+			ev.active.clear()
+		ev.start("supply_drop", true)
+	var thought := ThoughtBubble.new()
+	add_child(thought)
+	thought.show_line(tr(LONG_LINE), "lumi", w.get("patch") as Node3D)
+	await _wait_s(1.0)
+	await _each_size("cards/thought", func(cfg: String) -> void: _audit(cfg, "cards", [thought], false))
+	thought.queue_free()
+	Subtitles.current._queue.clear()  # the banner waits for a free message bar
+	Subtitles.current.show_now("")
+	await _wait_s(0.6)
+	var roots: Array = [hud] + ([ev.hud] if ev and ev.hud else [])
+	await _each_size("cards/event", func(cfg: String) -> void: _audit(cfg, "cards", roots, false))
+	var hp: HubPurpose = so.get("sites").get("purpose") as HubPurpose if so.get("sites") else null
+	if hp:  # the base card, on its longest name
+		var card: Control = hp.get("_card")
+		hp.set_process(false)
+		(hp.get("_card_title") as Label).text = HubPlan.hub_name(hp.planet, 2).to_upper()
+		(hp.get("_card_body") as Label).text = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(hp.planet)
+		card.show()
+		await _each_size("cards/base", func(cfg: String) -> void: _audit(cfg, "cards", [card], false))
+		card.hide()
+		hp.set_process(true)
+	DevHooks.args["banner-hold"] = "600"
+	var b := WorldBanner.new()
+	w.add_child(b)
+	b._build(CradleMode.current_world())
+	await _wait_s(2.2)
+	await _each_size("cards/planet", func(cfg: String) -> void: _audit(cfg, "cards", [b], false))
+	b.queue_free()
+	DevHooks.args.erase("banner-hold")
+
+
 ## [v7look] A base's arrival title (hub_purpose.gd show_title), the hub with the longest words in this
 ## language, with a long WREN line up: it must fit the screen, wrap without cutting, and stay clear of
 ## the top-right cards (they step aside), the cube counter and the subtitle bar.
@@ -607,7 +935,7 @@ func _arrival_pass() -> void:
 	await _each_size("arrival", func(cfg: String) -> void:
 		subs.show_now(tr(LONG_LINE), "wren")
 		hp.show_title(best)
-		await _wait_s(0.45)
+		await _wait_s(0.9)  # faded in, and the HUD faded out
 		_check_arrival(cfg, hp, hud, subs))
 	var t: Control = hp.title_node()
 	if t:
@@ -654,12 +982,26 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 ## other tabs on the rail.
 func _locker_pass(cl: CanvasLayer) -> void:
 	var lp := cl.find_children("*", "LockerPanel", true, false)[0] as LockerPanel
+	if DevHooks.has("ui-audit-locker-full"):  # a save further on: robots to dress, a few pets and hats
+		for id: String in ["salvage_logic", "haul_rig"]:
+			Research.unlock_story(id)
+		GameState.flags["pet_friends"] = ["Biscuit", "Domino", "Mochi"]
+		GameState.flags["trail_cat"] = 1
+		Glim.st()["owned"] = [Glim.key_of("hats", "cap_red")]
+		LumiStyle.save_look(0, LumiStyle.preset("aurora"), "Aurora")
+		(lp._editor as LumiBuilder)._set_value("paint", Color("#48dcff"))
+		(lp._editor as LumiBuilder)._set_value("head", "none")
+		await _wait_s(1.3)
+	var pages := DevHooks.get_s("ui-audit-locker-all", "1")
+	var only: PackedStringArray = [] if pages == "1" else pages.split(",")
 	for slot: String in (lp._editor as LumiBuilder)._order:
+		if not only.is_empty() and slot not in only:
+			continue
 		(lp._editor as LumiBuilder)._select(slot)
 		await _each_size("locker/" + slot, func(cfg: String) -> void: _audit(cfg, "locker", [cl]))
 	for b: Button in lp._who_btns.duplicate():
 		var who := str(b.get_meta("who"))
-		if b.disabled or who == lp.editing():
+		if b.disabled or who == lp.editing() or (not only.is_empty() and who.trim_prefix("target:") not in only):
 			continue
 		lp.set_editing(who)
 		await _wait_s(0.3)
@@ -687,11 +1029,41 @@ func _bench_pass(w: Node, solo: String) -> void:
 			await _bench_sizes(up, "workbench/" + id)
 	else:
 		await _bench_sizes(up, "botbay")
+	await _bench_picks(up, solo)
 	up.close_screen()
 	await _wait_s(0.3)
 	up.queue_free()
 	get_tree().paused = false
 	await _frames(2)
+
+
+## --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],... looks at chosen rows in chosen states, one
+## picture each: patch:compartment_size:0 (too dear), patch:baler:900:0:1 (bought out). The tab
+## "bots" is the Bot Bay (it is opened as soon as one is listed).
+func _bench_picks(up: UpgradesScreen, solo: String) -> void:
+	var purse: Dictionary = GameState.currencies.duplicate()
+	var levels: Dictionary = GameState.upgrades.duplicate()
+	for spec: String in _list("ui-audit-bench", []):
+		var bits := spec.split(":")
+		if bits.size() < 2 or (bits[0] == "bots") != (solo == "bots"):
+			continue
+		if bits.size() > 2:
+			GameState.currencies["cubes"] = BigNum.from_float(float(bits[2]))
+		if bits.size() > 3:
+			GameState.currencies["parts"] = BigNum.from_float(float(bits[3]))
+		if bits.size() > 4:
+			GameState.upgrades[bits[1]] = int(bits[4])
+		up.call("_set_tab", bits[0])
+		await _wait_s(0.2)
+		var page := "%s/%s" % ["botbay" if solo == "bots" else "workbench", "_".join(bits.slice(1))]
+		if not up._panel is ListDetail or not (up._panel as ListDetail).select_id(bits[1]):
+			_report(page, "missing", bits[1], "could not select the listed item")
+			continue
+		await _each_size(page, func(cfg: String) -> void:
+			await _check_detail(cfg, up)
+			_audit(cfg, "workbench", [up]))
+		GameState.currencies = purse.duplicate()
+		GameState.upgrades = levels.duplicate()
 
 
 func _bench_sizes(up: UpgradesScreen, page: String) -> void:
@@ -928,6 +1300,8 @@ func _pad_pass() -> void:
 		so.call("set_input", true)
 		get_tree().paused = false
 	for e: Dictionary in _extra_screens():
+		if str(e["name"]).ends_with("_far"):
+			continue  # the same screens again, only fuller
 		await (e["open"] as Callable).call()
 		await _wait_s(0.6)
 		var nm: String = cfg + " " + str(e["name"])
@@ -941,6 +1315,7 @@ func _pad_pass() -> void:
 			await _wait_s(0.4)
 		get_tree().paused = false
 		await _frames(4)
+	await PadPass.run(self)
 
 
 func _pad_title(mm: Node) -> void:
@@ -963,9 +1338,54 @@ func _pad_title(mm: Node) -> void:
 		sp.close_panel()
 	else:
 		_pad_focus_ok(cfg, [ui], "back on the title menu")
+	await PadPass.run_title(self, mm)
 
 
 # --- Title screen ------------------------------------------------------------------------
+
+## The title built again (in the language set now), once it has faded in.
+func _title_again() -> Node:
+	get_tree().reload_current_scene()
+	await _frames(3)
+	var until: int = Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < until:
+		var mm: Node = get_tree().current_scene
+		if mm != null and mm.get("_main") != null and not bool(mm.get("building")) and int(mm.get("_intro_ms")) < 0 and not Loader.busy():
+			await _wait_s(0.2)
+			return mm
+		await _frames(1)
+	return null
+
+
+## The Profiles page with none, one and three profiles played, and each of its questions. The slots
+## are shown from made-up summaries (ProfileSlots.dev_summaries); no file is written.
+func _profiles_pass(mm: Node) -> void:
+	var pk: ProfilePicker = mm.get("_picker")
+	var keep: Dictionary = ProfileSlots.dev_summaries.duplicate()
+	var names: Array[String] = ["", "Mira", "Grandma's second try, 24"]
+	for played: int in [0, 1, 3]:
+		for n: int in range(1, SaveManager.PROFILES + 1):
+			var on: bool = n <= played
+			ProfileSlots.dev_summaries[n] = ProfileSlots.summary_from({"name": names[n - 1], "worlds": [{"name": "Verdance", "slot": 0}]},
+				{"stats": {"time_played": 45540.0 / n}, "currencies": {"cubes": BigNum.from_float(999990.0 / n).serialize()},
+				"flags": {"last_district": "Lantern Court"}}, n) if on else ProfileSlots.summary_from({}, {}, n)
+		pk.call("_rebuild")
+		if not pk.visible:
+			mm.call("_open_profiles")
+		else:
+			pk.call("_focus", Vector2i(0, 0))
+		await _wait_s(0.4)
+		await _each_size("profiles/" + str(played), func(cfg: String) -> void: _audit(cfg, "profiles", [pk]))
+	for q: Array in [["name", "_ask_name"], ["rename", "_rename"], ["delete", "_delete"], ["start_over", "_new"]]:
+		pk.callv(str(q[1]), [3, false] if q[0] == "start_over" else [3])
+		await _wait_s(0.3)
+		await _each_size("profiles/" + str(q[0]), func(cfg: String) -> void: _audit(cfg, "profiles", [pk.get("_dialog")]))
+		pk.call("_close_dialog")
+		await _frames(2)
+	ProfileSlots.dev_summaries = keep
+	pk.close_picker()
+	await _frames(2)
+
 
 func _run_title() -> void:
 	# [v8ui] Owner item 76: the audit used whatever save was on disk (or none, so no Continue button
@@ -975,15 +1395,34 @@ func _run_title() -> void:
 		DevHooks.args["menu-long-save"] = "1"
 	for loc: Variant in _list("ui-audit-locales", LOCALES):
 		_set_locale(str(loc))
-		get_tree().reload_current_scene()
-		await _wait_s(1.5)
-		var mm: Node = get_tree().current_scene
+		if _want("title_first"):
+			var long: bool = DevHooks.args.erase("menu-long-save")
+			DevHooks.args["menu-nosave"] = "1"
+			var first: Node = await _title_again()
+			if first:
+				await _each_size("title_first", func(cfg: String) -> void: _audit(cfg, "title_first", [first.get("_ui")]))
+			DevHooks.args.erase("menu-nosave")
+			if long:
+				DevHooks.args["menu-long-save"] = "1"
+		var mm: Node = await _title_again()
 		if mm == null:
 			_report("title " + str(loc), "missing", "title", "no scene")
 			continue
 		var ui: Control = mm.get("_ui") as Control
 		if _want("title"):
+			if DevHooks.has("ui-audit-ring") and UIFeel.get_feel():
+				UIFeel.get_feel().pointer = false  # as with keys or a controller: the focus shows
 			await _each_size("title", func(cfg: String) -> void: _audit(cfg, "title", [ui]))
+		if _want("profiles"):
+			await _profiles_pass(mm)
+		if _want("choice"):
+			var box := ChoiceBox.ask(tr("Graphics"),
+				tr("Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings.").format({"now": tr("High"), "low": tr("Low")}),
+				[tr("Keep {preset}").format({"preset": tr("High")}), tr("Use {preset}").format({"preset": tr("Low")})], false)
+			await _wait_s(0.3)
+			await _each_size("choice", func(cfg: String) -> void: _audit(cfg, "choice", [box]))
+			box.answer(0)
+			await _frames(2)
 		if _want("title_settings"):
 			mm.call("_open_settings")
 			await _wait_s(0.4)

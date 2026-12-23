@@ -133,7 +133,7 @@ const LATE_MAX_S := 10.0
 static func line_times(lines: Array) -> Array[float]:
 	var out: Array[float] = [FIRST_LINE_AT]
 	for l: Array in lines:
-		out.append(out[-1] + maxf(float(l[1]), Subtitles.total_time(_spoken(l)) + 0.1))
+		out.append(out[-1] + maxf(float(l[1]), Subtitles.total_time(_spoken(l), Subtitles.hold_now()) + 0.1))
 	return out
 
 

@@ -1871,6 +1871,7 @@ func _on_parts_changed(id: String, balance: BigNum) -> void:
 func _process(delta: float) -> void:
 	if world == null:
 		return
+	way_left_s = maxf(0.0, way_left_s - delta)
 	_update_focus()
 	var gl: Goals = goals()
 	if gl and not gl.driven:
@@ -1882,7 +1883,7 @@ func _process(delta: float) -> void:
 		_t -= delta
 		if _t <= 0.0:
 			_t = REFRESH_S
-			waypoint.set_target(null if guide_off() else waypoint_target())
+			waypoint.set_target(null if guide_off() else marker_target())
 		return
 	_narrate()  # [v2guide]
 	_full_float_t = maxf(0.0, _full_float_t - delta)
@@ -1924,17 +1925,18 @@ func _refresh() -> void:
 		waypoint.set_target(null)
 		return
 	_nudge_tick(REFRESH_S, def)
+	_lost_tick(REFRESH_S, def)
 	_tip_tick(REFRESH_S, def)
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
 	if situation == "" and _stuck_on != "" and _stuck_on == str(def.get("id", "")):
-		situation = glyphs(tr(str(def.get("hint", ""))))
+		situation = stuck_hint(def)
 	_walk_beats(def)  # [journey]
 	if def.is_empty() or (_hold > 0.0 and not _keep_survey_hex(def)):
 		_set_hex(-1)
-	waypoint.set_target(null if guide_off() else waypoint_target())
+	waypoint.set_target(null if guide_off() else marker_target())
 	if def.is_empty() or _hold > 0.0:
 		return
 	if def.has("_ending"):  # [end] nothing to count or outline: the beam and the director do the rest
@@ -2125,6 +2127,9 @@ func _fold_front() -> bool:
 
 const NUDGE_S: float = 50.0
 const NUDGE_GAP_S: float = 120.0
+## With a strong guide (Settings.guide_level) it comes sooner.
+const NUDGE_STRONG_S: float = 30.0
+const NUDGE_STRONG_GAP_S: float = 60.0
 
 var nudges: int = 0
 var chimes: int = 0  ## finished steps that played their chime (tests)
@@ -2173,15 +2178,141 @@ func _nudge_tick(dt: float, def: Dictionary) -> void:
 	if _nudge_paused():
 		return
 	_nudge_t += dt
-	if _nudge_t >= NUDGE_S and _nudge_gap <= 0.0:
+	var strong := Settings.guide_level == Access.Guide.STRONG
+	if _nudge_t >= (NUDGE_STRONG_S if strong else NUDGE_S) and _nudge_gap <= 0.0:
 		_nudge_t = 0.0
-		_nudge_gap = NUDGE_GAP_S
+		_nudge_gap = NUDGE_STRONG_GAP_S if strong else NUDGE_GAP_S
 		nudges += 1
-		if def.has("_planet") and def.has("hint") and PlanetSteps.guided():
+		if strong or _has_route_hint(def):
 			_stuck_on = str(def.get("id", ""))
 		if waypoint:
 			waypoint.pulse()
 		nudged.emit()
+
+
+static func _has_route_hint(def: Dictionary) -> bool:
+	return def.has("_planet") and def.has("hint") and PlanetSteps.guided()
+
+
+## The line on the card once the player has stood still on a step: the step's own hint. A strong guide
+## has one for every step. (A hint that belongs to a wait or to a missing desk is on the card already,
+## and is wrong once that is over; dump3's is a reason, not a direction.)
+func stuck_hint(def: Dictionary) -> String:
+	if _has_route_hint(def):
+		return glyphs(tr(str(def["hint"])))
+	if Settings.guide_level != Access.Guide.STRONG:
+		return ""
+	if def.has("hint") and not def.has("wait_flag") and not def.has("needs_bench") and def.get("id") != "dump3":
+		return glyphs(tr(str(def["hint"])))
+	if marker_target() is Vector3:
+		return tr("Follow the amber marker.")
+	return ask_tip()
+
+
+## How to ask Juno, or "" while his button has no key.
+static func ask_tip() -> String:
+	var key := Settings.glyph("open_juno")
+	return "" if key == "—" else TranslationServer.translate("Press %s and choose Show me the way.") % key
+
+
+# --- Lost but busy ---------------------------------------------------------------------------------
+# The nudge above starts over with every piece of trash, so a player who cleans happily in the wrong
+# place never heard a word. This looks at the step alone: its place, its count, what its price still
+# needs, and whether Lumi has come nearer to the marker. When none of them has moved for LOST_S of
+# play, Juno says the task once more and names "Show me the way" (GlimDirector.say_lost).
+
+const LOST_S: float = 300.0
+const LOST_STRONG_S: float = 180.0
+const LOST_GAP_S: float = 600.0
+const LOST_LOOK_S: float = 1.0
+## Coming this much nearer to the marker counts as getting on.
+const LOST_NEARER_M: float = 3.0
+## Standing still for longer than this is not busy: the nudge above has that case.
+const LOST_IDLE_S: float = 20.0
+
+var lost_tips: int = 0
+var _lost_t: float = 0.0
+var _lost_gap: float = 0.0
+var _lost_look: float = 0.0
+var _lost_sig: String = ""
+var _lost_mark: Variant = null
+var _lost_near: float = INF
+var _lost_at := Vector3.INF
+var _lost_idle: float = 0.0
+
+
+## What counts as getting on with the step. Trash only does where any trash is the job.
+func lost_signature(def: Dictionary) -> String:
+	var pr: Array = progress(false, def)
+	var out := "%d|%s|%s|%.2f" % [position(), str(def.get("id", "")), str(pr[1]), float(pr[0])]
+	var price: Dictionary = Currencies.fold(step_price(def))
+	for id: String in Currencies.IDS:
+		var need := float(price.get(id, 0.0))
+		if need > 0.0:
+			out += "|%d" % floori(minf(GameState.get_currency(id).to_float(), need))
+	if _free_cleaning(def):
+		out += "|%d" % int(GameState.stats.get("junk_scooped", 0))
+	elif def.get("type") == "planet_pct" or def.has("_survey_cell") or def.has("bank") or def.has("_outpost") or def.has("_yard_clean"):
+		# A big hex can take longer than LOST_S, and the count only moves once it is clean.
+		var f := world.get("field") as HexField if world else null
+		if f and target_hex >= 0 and target_hex < f.hex_count():
+			out += "|%d:%d" % [target_hex, floori(f.removed_fraction(target_hex) * 20.0)]
+	return out
+
+
+static func _free_cleaning(def: Dictionary) -> bool:
+	if def.has("_survey_cell") or def.has("bank") or def.has("_outpost") or def.has("_yard_clean"):
+		return false
+	return str(def.get("key", "")) in ["hexes_cleaned", "junk_scooped"] or bool(def.get("hex", false))
+
+
+func _lost_tick(dt: float, def: Dictionary) -> void:
+	_lost_gap = maxf(0.0, _lost_gap - dt)
+	_lost_look += dt
+	if _lost_look < LOST_LOOK_S:
+		return
+	var passed := _lost_look
+	_lost_look = 0.0
+	if def.is_empty() or def.has("_ending") or Settings.guide_level == Access.Guide.OFF:
+		_lost_t = 0.0
+		return
+	# The restart checklist has its own directions, and a step without a place (a wait, "pet a cat") has no way to show.
+	var wait := str(def.get("wait_flag", ""))
+	var waits: bool = def.has("_research_active") or (wait != "" and not GameState.flags.get(wait, false))
+	if _checklist_active() or waits or str(step_target(def).get("to", "")) == "":
+		_lost_t = 0.0
+		return
+	if _nudge_paused() or ShuttleBuild.building or guide_off():
+		return
+	var p := _patch()
+	if p and p.is_inside_tree():
+		_lost_idle += passed
+		if not _lost_at.is_finite() or p.global_position.distance_to(_lost_at) > 1.0:
+			_lost_at = p.global_position
+			_lost_idle = 0.0
+		var mark: Variant = waypoint_target()
+		if mark is Vector3:
+			var left := OrbitUp.ground_dist(p.global_position, mark)
+			if not _lost_mark is Vector3 or (mark as Vector3).distance_to(_lost_mark) > LOST_NEARER_M:
+				_lost_near = left  # another place: measured from here
+			elif left < _lost_near - LOST_NEARER_M:
+				_lost_near = left
+				_lost_t = 0.0
+		_lost_mark = mark
+	var sig := lost_signature(def)
+	if sig != _lost_sig:
+		_lost_sig = sig
+		_lost_t = 0.0
+		return
+	if _lost_idle < LOST_IDLE_S:
+		_lost_t += passed
+	if _lost_t < (LOST_STRONG_S if Settings.guide_level == Access.Guide.STRONG else LOST_S) or _lost_gap > 0.0:
+		return
+	var juno := GlimDirector.of(world)
+	if juno and juno.say_lost():  # else the bar is busy, or Juno is not up yet: the next look asks again
+		_lost_t = 0.0
+		_lost_gap = LOST_GAP_S
+		lost_tips += 1
 
 
 # --- The target hex -----------------------------------------------------------------------------
@@ -3037,13 +3168,14 @@ func bench_row() -> Array:
 ## temporary stop to unload. A nearby outlined hex needs no distant beacon
 ## but is still a useful place for the little bot to point.
 func guide_target() -> Variant:
-	if guide_off() or not revealed or _hold > 0.0 or not Glim.is_found():
+	var asked := way_shown()  # before Juno is up, and during the restart checklist, only on request
+	if guide_off() or _hold > 0.0 or not (asked or (revealed and Glim.is_found())):
 		return null
 	if world.has_method("any_modal_open") and world.call("any_modal_open"):
 		return null
 	var tut := world.get("tutorial") as Tutorial
 	if tut and not tut.done():
-		return null
+		return waypoint_target() if asked else null
 	var def := current()
 	# Progress can reach the target before the card's next refresh.
 	if def.is_empty() or (not def.has("_ending") and value_of(def) >= target_of(def)):
@@ -3051,11 +3183,61 @@ func guide_target() -> Variant:
 	var dest: Variant = waypoint_target()
 	if dest is Vector3:
 		return dest
-	if _local_count_work(def):
+	var more := asked or Settings.guide_level == Access.Guide.STRONG
+	if _local_count_work(def) and not more:
 		return null
 	if target_hex >= 0 and step_target(def).get("to") == "hex" and world.get("field") is HexField and _hex_ok(target_hex):
-		return _local_sweep.point(world, target_hex)
-	return null
+		var spot: Variant = _local_sweep.point(world, target_hex)
+		if spot is Vector3 or not more:
+			return spot
+	return marker_target() if more else null
+
+
+## "Show me the way" (Juno's bar, GlimDirector.ask_way): for this long the trail is longer, the badge
+## stays beside the compass, and there is always somewhere to point.
+const WAY_S: float = 20.0
+var way_left_s: float = 0.0
+
+
+func way_shown() -> bool:
+	return way_left_s > 0.0
+
+
+func show_way() -> void:
+	show_now()
+	way_left_s = WAY_S
+	_t = 0.0  # the marker takes its place on the next frame
+	if waypoint:
+		waypoint.pulse()
+
+
+## Where the marker stands. waypoint_target(), and where that has no place: with a strong guide the
+## cleaning on the spot too, and after "Show me the way" also the nearest trash, then home.
+func marker_target() -> Variant:
+	var at: Variant = waypoint_target()
+	var asked := way_shown()
+	if at is Vector3 or not (asked or Settings.guide_level == Access.Guide.STRONG):
+		return at
+	if ShuttleBuild.building or _patch() == null:
+		return null
+	var tut := world.get("tutorial") as Tutorial
+	if tut and not tut.done():
+		return null
+	var def := current()
+	if not def.is_empty() and str(step_target(def).get("to", "")) == "hex":
+		var f := world.get("field") as HexField
+		if f and _beam_cell_active(f, target_hex):
+			return _bank_safe(f.hex_center(target_hex))
+		at = hex_beam()
+		if at == null:
+			at = trash_beam()
+		if at == null and f and Pace.liftable_near(f, _patch().global_position, EMPTY_R):
+			return null  # the work lies all round Lumi: home would lead away from it
+	if at == null and asked:
+		at = trash_beam()
+		if at == null:
+			at = home_pos()
+	return _bank_safe(at)
 
 
 ## Any tile counts on aggregate cleanup jobs. Don't redirect a player already

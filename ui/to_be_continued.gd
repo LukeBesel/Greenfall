@@ -70,7 +70,7 @@ func _ready() -> void:
 	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_line.custom_minimum_size.x = 520
-	_hint = PromptLabel.new("", 15, Color(1, 1, 1, 0.75))
+	_hint = PromptLabel.new("", 16, UITheme.CREAM)
 	_hint.align_center = true
 	var foot := VBoxContainer.new()
 	foot.add_theme_constant_override("separation", 6)
@@ -117,7 +117,7 @@ func open_card() -> void:
 	GameState.flags[seen_flag()] = true
 	_root.visible = true
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.8)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.4)
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
@@ -183,7 +183,7 @@ func open_next(k: int) -> void:
 			b.grab_focus.call_deferred()
 	_root.visible = true
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.8)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.4)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	print("[home] next planet card: %s" % str(Homeward.planet_def(k).get("id", "")))
 
@@ -220,12 +220,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if _next >= 0:  # [ending] the buttons take Enter / A and clicks; Esc / B stays; nothing else gets through
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 			_answer(false)
 		get_viewport().set_input_as_handled()
 		return
-	var back: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")  # B / Esc: at once
-	var press: bool = _t >= 1.2 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") \
+	var back: bool = Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")  # B / Esc: at once
+	var press: bool = _t >= 1.2 and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "ui_accept") \
 		or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed))  # a moment to read before a held key closes it
 	if back or press:
 		close_card()
