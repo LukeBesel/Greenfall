@@ -7,19 +7,20 @@ extends CanvasLayer
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
 ## A scan, the lens, photo mode and Garden Mode need the whole screen: their tabs start them and
-## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi.
+## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi, and
+## "Show me the way" answers a player who is lost (GlimDirector.ask_way).
 
 const ACTION: String = "open_juno"
 const GOALS: String = "open_goals"
 # l10n:begin
 const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
-	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["way", "Show me the way"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
+const MODES: Array[String] = ["way", "vehicle", "scan", "lens", "photo", "garden"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
@@ -153,6 +154,9 @@ func _has(id: String) -> bool:
 			return _music() != null and _music().has_music()
 		"upgrades":
 			return Glim.is_found() and _upgrades() != null
+		"way":  # also before Juno is up (GlimDirector.ask_way)
+			var story := world.get("objectives") as Objectives if is_instance_valid(world) else null
+			return story != null and GlimDirector.of(world) != null and not story.guide_off() and not StoryScene.busy(world)
 		"scan":
 			return Glim.is_found() and GlimDirector.of(world) != null
 		"lens":  # not behind an old TV's picture or WREN's telescope (the old key did nothing there either)
@@ -323,6 +327,8 @@ func _start_mode(id: String) -> void:
 		"vehicle":
 			if SledCall.call_here(world):
 				EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
+		"way":
+			GlimDirector.of(world).ask_way()
 		"scan":
 			GlimDirector.of(world).ask_scan()
 		"lens":

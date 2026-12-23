@@ -75,6 +75,7 @@ var _prompt_mc: MarginContainer  # [v8bot] the interact prompt and hex readout (
 var _hints_mc: MarginContainer  # [v7look] lifted over the hotbar's readouts on narrow screens
 var _hold_corner_s: float = 0.0
 var _hold_all := false
+var _card_s: float = 0.0  # the goal card was asked for: it shows for this long with the HUD hidden too
 var _renewal := false
 var _bottom: Control
 var _scrims: Control
@@ -364,6 +365,14 @@ func hold_corner(s: float, all: bool = false, renewed: bool = false) -> void:
 	_renewal = _hold_all and renewed
 
 
+## "Show me the way": the goal card fades in again. With HUD: Hidden it stays for `s` seconds.
+func show_goal_card(s: float) -> void:
+	_card_s = s
+	_apply_mode()
+	if goals and goals.objective:
+		goals.objective.show_again()
+
+
 ## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
 func all_held() -> bool:
 	return _hold_all and _hold_corner_s > 0.0
@@ -427,7 +436,7 @@ func _apply_mode() -> void:
 	var hidden: bool = Settings.hud_mode == Settings.HudMode.HIDDEN
 	_top_left.visible = not hidden
 	_scrims.visible = not hidden
-	_top_right.visible = not hidden
+	_top_right.visible = not hidden or _card_s > 0.0
 	hotbar.visible = not hidden
 	_context.visible = not hidden
 
@@ -576,6 +585,10 @@ func _process(delta: float) -> void:
 	_district_card.modulate.a = move_toward(_district_card.modulate.a, dwant, delta * (3.0 if dwant > 0.0 else 0.6))
 	# [v7look] a big moment (a base's arrival title) has the screen: the top-right cards step aside
 	_hold_corner_s = maxf(_hold_corner_s - delta, 0.0)
+	if _card_s > 0.0:
+		_card_s -= delta
+		if _card_s <= 0.0:
+			_apply_mode()
 	# [v7look] On a narrow screen (960 wide, or UI 1.5) the key-hint pill ran over the hotbar's right
 	# readouts (STREAK, the hex count): it wraps to two rows beside them; only if even that is too
 	# wide does it sit just above the hotbar band.

@@ -272,6 +272,8 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	assert_eq([hub.page, hub._pick], ["robots", "lens"], "round the end: a tab that starts something is only marked")
 	hub.step(-1)
 	hub.step(-1)
+	assert_eq([hub.page, hub._pick], ["robots", "way"])
+	hub.step(-1)
 	assert_eq([hub.page, hub._pick], ["map", ""], "and the page before those")
 	hub.close()
 	GameState.flags = flags
@@ -300,7 +302,7 @@ func test_before_juno_the_button_has_the_goals_the_codex_and_the_map() -> void:
 	GameState.flags.erase("glim_found")
 	GameState.stats["robots_built"] = 0
 	if not Glim.is_found():
-		assert_eq(_hub().pages(), ["goals", "codex", "map", "lens"] as Array[String])
+		assert_eq(_hub().pages(), ["goals", "codex", "map", "way", "lens"] as Array[String])
 		_hub().open("map")
 		assert_string_contains(_hub()._title.text, tr("Lumi").to_upper())
 		_hub().close()

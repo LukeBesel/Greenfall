@@ -225,8 +225,26 @@ var pulses: int = 0
 
 
 func pulse() -> void:
+	if quiet():
+		return
 	_pulse_t = PULSE_S
 	pulses += 1
+
+
+## The player just asked for the way (Objectives.show_way).
+func _asked() -> bool:
+	var ob := world.get("objectives") as Objectives if world else null
+	return ob != null and ob.way_shown()
+
+
+## The guide is off: the badge stays, without the swell and the arrow at the screen's edge.
+func quiet() -> bool:
+	return Settings.guide_level == Access.Guide.OFF and not _asked()
+
+
+## The badge and its distance stay up beside the compass strip.
+func badge_stays() -> bool:
+	return Settings.guide_level == Access.Guide.STRONG or _asked()
 
 
 const RECHECK_S: float = 2.0
@@ -312,11 +330,14 @@ func _process(delta: float) -> void:
 		pt = bearing_point(p.global_position, lane if lane is Vector3 else anchor)
 	# The long-range strip owns this bearing. Keep Juno's world beam,
 	# then hand over to the exact interaction pin on approach.
-	if _up.has(_route):
+	var stays := badge_stays()
+	if _up.has(_route) and not stays:
 		_badge.clear()
 		return
 	var reserved := home_rect() if _home else Rect2()
-	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0, reserved)
+	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and (not bench or stays) else 0.0, reserved)
+	if quiet():
+		arrow.hide()
 
 
 ## [opening-guide] The arrivals' soft curve: 0 before, 1 after, eased in and out between.
