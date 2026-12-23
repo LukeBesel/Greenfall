@@ -1,7 +1,8 @@
 class_name PauseMenu
 extends CanvasLayer
 ## Pause menu. Pauses the tree while open. Settings live in the shared SettingsPanel.
-## [ui2] Resume, Codex, Photo mode, (Garden / Ark when open), Keepsakes, Settings, Quit (saves, then title).
+## Three groups: Resume; Codex, Keepsakes, Photo mode, Music, Garden / Ark / Solar system (each once it
+## is there) with Skip tutorial and the opening film small under them; Settings and Quit (saves, then title).
 
 signal closed
 signal codex_requested
@@ -28,12 +29,19 @@ var _btn_pad: MarginContainer  # the list's side margins: a gutter for the scrol
 var _scroll: ScrollContainer
 var _hints: KeyHints
 var _fit_sig: String = ""
+var _rules: Array[Control] = []  # the lines between the groups
+var _note: Label  # under Quit: it saves
+var _hidden_hud: Array[CanvasLayer] = []
 
 ## [hud2] The menu keeps this far from the top and bottom of the screen; a screen too short for it
 ## (UI scale 1.5 with every late-game entry) packs the buttons tighter, then scrolls the list.
 const EDGE: float = 16.0
-## Per level: [button height, gap between buttons, panel padding, title px].
-const FIT: Array = [[46.0, 10, 22, 28], [40.0, 5, 14, 22]]
+## Per level: [Resume's height, the other rows, the small rows, gap between rows, space round a group,
+## panel padding, title px]. The last level is one even list (it may scroll by whole rows).
+const FIT: Array = [[48.0, 40.0, 32.0, 6, 14.0, 20, 22], [42.0, 34.0, 28.0, 4, 6.0, 12, 20], [34.0, 34.0, 34.0, 4, 0.0, 12, 19]]
+## The layers of the play HUD (waypoint and compass 1, lens 4, HUD 5, events 6). The menu hides them:
+## the game stands still, so they cannot leave by themselves. Films and landing covers are higher.
+const HUD_BELOW: int = 7
 ## Space between the buttons and the scroll bar when the list scrolls.
 const SCROLL_GAP: float = 6.0
 ## The key strip's bottom margin, and the clear gap it keeps under the menu (else it stays hidden).
@@ -62,16 +70,13 @@ func _ready() -> void:
 	center.add_child(panel)
 	_panel = panel
 	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 10)
+	outer.add_theme_constant_override("separation", 12)
 	panel.add_child(outer)
 	_vb = outer
-	var title := UITheme.label(tr("PAUSED"), 28, BenchKit.HOLO)  # [ui2]
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	outer.add_child(title)
-	_title = title
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 4)
-	outer.add_child(gap)
+	var head: Control = Inst.header(tr("PAUSED"))
+	outer.add_child(head)
+	_title = head.get_child(1) as Label
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# [hud2] The buttons sit in a list that scrolls only when even the packed menu is taller than
 	# the screen (_fit); otherwise it is a plain column.
 	_scroll = ScrollContainer.new()
@@ -88,30 +93,22 @@ func _ready() -> void:
 	_scroll.add_child(_btn_pad)
 	_btn_pad.add_child(vb)
 	_btn_box = vb
+	# Three groups: back to the game; the things to look at (and, small, what only the first half hour
+	# offers); Settings and Quit.
 	var buttons: Array[Button] = []
 	_first = _button(vb, tr("Resume"), close_menu)
 	buttons.append(_first)
+	Inst.primary(_first)
+	_rule(vb)
 	var codex_btn: Button = _button(vb, tr("Codex"), func() -> void:
 		close_menu()
 		codex_requested.emit())
 	buttons.append(codex_btn)
-	# [v11film] Owner: "add rewatch option to cut scene for a little bit after it happens". Shown
-	# for the first half hour of play while Lumi is near the pod (Intro.rewatch_offered); after
-	# that the film stays in the Codex. The game is stopped while it plays: nothing changes.
-	var film_btn: Button = _button(vb, tr("Watch the opening again"), func() -> void:
+	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery
 		close_menu()
-		var it: Variant = get_parent().get("intro") if get_parent() else null
-		if it is Intro:
-			get_tree().create_timer(0.25).timeout.connect((it as Intro).replay))
-	film_btn.name = "FilmBtn"
-	buttons.append(film_btn)
-	var skip_btn: Button = _button(vb, tr("Skip tutorial"), func() -> void:
-		close_menu()
-		var tut := _tutorial()
-		if tut:
-			tut.skip())
-	skip_btn.name = "SkipTutorialBtn"  # only while the opening checklist runs
-	buttons.append(skip_btn)
+		ExtrasPanel.open_for(get_parent(), ""))
+	keeps.name = "KeepsakesBtn"  # [v6screens] hidden while it has no tab to show
+	buttons.append(keeps)
 	var photo_btn: Button = _button(vb, tr("Photo mode"), func() -> void:  # [photo]
 		close_menu()
 		photo_requested.emit()
@@ -131,11 +128,26 @@ func _ready() -> void:
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
-	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery
+	var skip_btn: Button = _button(vb, tr("Skip tutorial"), func() -> void:
 		close_menu()
-		ExtrasPanel.open_for(get_parent(), ""))
-	keeps.name = "KeepsakesBtn"  # [v6screens] hidden while it has no tab to show
-	buttons.append(keeps)
+		var tut := _tutorial()
+		if tut:
+			tut.skip())
+	skip_btn.name = "SkipTutorialBtn"  # only while the opening checklist runs
+	buttons.append(skip_btn)
+	# [v11film] Owner: "add rewatch option to cut scene for a little bit after it happens". Shown
+	# for the first half hour of play while Lumi is near the pod (Intro.rewatch_offered); after
+	# that the film stays in the Codex. The game is stopped while it plays: nothing changes.
+	var film_btn: Button = _button(vb, tr("Watch the opening again"), func() -> void:
+		close_menu()
+		var it: Variant = get_parent().get("intro") if get_parent() else null
+		if it is Intro:
+			get_tree().create_timer(0.25).timeout.connect((it as Intro).replay))
+	film_btn.name = "FilmBtn"
+	buttons.append(film_btn)
+	for b: Button in [film_btn, skip_btn]:
+		_quiet(b)
+	_rule(vb)
 	_settings_btn = _button(vb, tr("Settings"), _open_settings)
 	buttons.append(_settings_btn)
 	# [ui2] No Save button: the game autosaves every minute and on quit. Quit saves and goes to
@@ -144,6 +156,16 @@ func _ready() -> void:
 	_quit_btn = quit_btn
 	quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")  # [focus] no Save button: say it saves
 	buttons.append(quit_btn)
+	_note = UITheme.label(tr("Quit saves your game first."), 13, UITheme.MUTED)
+	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_note.custom_minimum_size.x = 336.0  # its height is known before the first layout
+	outer.add_child(_note)
+	for b: Button in buttons:  # the level sets the height (FIT), not the box's own padding
+		for k: String in ["normal", "hover", "pressed"]:
+			var sb: StyleBox = b.get_theme_stylebox(k)
+			sb.content_margin_top = 3
+			sb.content_margin_bottom = 3
 	_buttons = buttons
 	_link_focus()
 	# [onboard] The controls at a glance, under the menu.
@@ -159,22 +181,12 @@ func _ready() -> void:
 	keys_mc.add_child(_hints)
 	_center_keys = keys_mc
 	_root.add_child(keys_mc)
-	# [perf] The speed test's key (systems/perf_bench.gd): one quiet line in the corner. A tool for
-	# testers, so a release build does not show it (F9 still works there).
-	var bench := Label.new()
-	bench.name = "SpeedTestHint"
-	bench.text = tr("F9: speed test")
-	bench.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	bench.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	bench.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	bench.position -= Vector2(16, 6)
-	bench.add_theme_font_size_override("font_size", 13)
-	bench.modulate = Color(1, 1, 1, 0.55)
-	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bench.visible = OS.is_debug_build()
-	_root.add_child(bench)
 	_settings = SettingsPanel.new()
 	_settings.dim_background = false
+	_settings.offer_speed_test = OS.is_debug_build()  # a tool for testers: F9 works without the row
+	_settings.speed_test_requested.connect(func() -> void:
+		close_menu()
+		PerfBench.toggle.call_deferred(get_tree()))
 	_settings.closed.connect(func() -> void:
 		_menu.visible = true
 		_fit()  # [onboard] [ui4] [hud2]
@@ -209,7 +221,7 @@ func _link_focus() -> void:
 func _button(parent: Control, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 46)
+	b.custom_minimum_size = Vector2(0, 40)
 	b.add_theme_font_size_override("font_size", 17)
 	Inst.tab(b, false)  # the buttons of the Settings screen it opens
 	b.pressed.connect(func() -> void:
@@ -218,6 +230,31 @@ func _button(parent: Control, text: String, cb: Callable) -> Button:
 	UITheme.juice(b, 1.025)
 	parent.add_child(b)
 	return b
+
+
+## A small entry without a box: there for whoever looks for it, not one of the everyday ones.
+func _quiet(b: Button) -> void:
+	b.set_meta("quiet", true)
+	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_stylebox_override("normal", Inst.box(Color.TRANSPARENT, Color.TRANSPARENT, 0, 4))
+	b.add_theme_stylebox_override("hover", Inst.box(Color(UITheme.BTN_HOVER, 0.6), Color.TRANSPARENT, 0, 4))
+	b.add_theme_stylebox_override("pressed", Inst.box(UITheme.BTN_PRESSED, Color.TRANSPARENT, 0, 4))
+	b.add_theme_color_override("font_color", UITheme.MUTED)
+	b.add_theme_color_override("font_hover_color", UITheme.CREAM)
+	b.add_theme_color_override("font_focus_color", UITheme.CREAM)
+
+
+## A hairline between two groups.
+func _rule(parent: Control) -> void:
+	var c := CenterContainer.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var line := ColorRect.new()
+	line.color = Color(UITheme.ICE, 0.16)
+	line.custom_minimum_size = Vector2(336, 1)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(line)
+	parent.add_child(c)
+	_rules.append(c)
 
 
 func _open_settings() -> void:
@@ -230,31 +267,43 @@ func _open_settings() -> void:
 func _quit_to_title() -> void:
 	SaveManager.save_game()
 	if SaveManager.write_failed and not _save_failed:
-		_save_failed = true
-		_title.text = tr("The game could not be saved. Check for free disk space.")
-		_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_title.add_theme_font_size_override("font_size", 18)
-		_quit_btn.text = tr("Quit without saving")
-		_quit_btn.tooltip_text = ""
-		_fit()
+		_say_unsaved()
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Loader.goto(TITLE_SCENE)  # [intro2] loading screen
 
 
+func _say_unsaved() -> void:
+	_save_failed = true
+	_title.text = tr("The game could not be saved. Check for free disk space.")
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.add_theme_font_override("font", UITheme.face("medium"))
+	_title.custom_minimum_size.x = 320.0
+	_note.visible = false
+	_quit_btn.text = tr("Quit without saving")
+	_quit_btn.tooltip_text = ""
+	_fit()
+
+
 func open_menu() -> void:
 	if _save_failed:  # try again from the start: the disk may have room now
 		_save_failed = false
 		_title.text = tr("PAUSED")
-		_title.add_theme_font_size_override("font_size", 28)
+		_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_title.add_theme_font_override("font", Inst.stencil())
+		_title.custom_minimum_size.x = 0.0
+		_note.visible = true
 		_quit_btn.text = tr("Quit")
 		_quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")
 	var cx: Node = get_parent().get("codex") if get_parent() else null  # [ui7] never stack on the Codex
 	if cx and bool(cx.get("is_open")) and cx.has_method("close_screen"):
 		cx.call("close_screen")
+	if not is_open:
+		_hidden_hud = HoloFrame.hide_hud(get_tree(), HUD_BELOW)
 	is_open = true
 	_root.visible = true
 	_menu.visible = true
@@ -356,14 +405,17 @@ func _set_level(lv: int) -> void:
 	var f: Array = FIT[lv]
 	for b: Button in _buttons:
 		if is_instance_valid(b):
-			b.custom_minimum_size.y = float(f[0])
-	_btn_box.add_theme_constant_override("separation", int(f[1]))
-	_vb.add_theme_constant_override("separation", int(f[1]))
+			b.custom_minimum_size.y = float(f[0 if b == _first else (2 if b.has_meta("quiet") else 1)])
+	for c: Control in _rules:
+		c.visible = float(f[4]) > 0.0
+		c.custom_minimum_size.y = float(f[4])
+	_btn_box.add_theme_constant_override("separation", int(f[3]))
+	_vb.add_theme_constant_override("separation", maxi(6, int(f[3]) * 2))
 	var sb: StyleBox = _panel.get_theme_stylebox("panel")
 	if sb is StyleBoxFlat:
 		for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-			(sb as StyleBoxFlat).set_content_margin(side, float(f[2]))
-	_title.add_theme_font_size_override("font_size", int(f[3]))
+			(sb as StyleBoxFlat).set_content_margin(side, float(f[5]))
+	_title.add_theme_font_size_override("font_size", 17 if _save_failed else int(f[6]))
 
 
 ## [hud2] For tests and audits: the fit level in use (0 = full size) and whether the list scrolls.
@@ -380,6 +432,7 @@ func close_menu() -> void:
 	if _settings.is_open:
 		_settings.close_panel()
 	_root.visible = false
+	HoloFrame.show_hud(_hidden_hud)
 	get_tree().paused = false
 	Settings.save_settings()
 	EventBus.ui_modal_changed.emit(false)

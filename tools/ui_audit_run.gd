@@ -381,6 +381,22 @@ func _screens_pass() -> void:
 					(tabs[i] as Control).grab_focus()  # as "More settings" and the bumpers do
 				await _wait_s(0.1)
 				await _each_size("settings/" + SettingsPanel.TABS[i], func(cfg: String) -> void: _audit(cfg, "settings", [sp], true, tabs))
+			if _want("rebind"):  # a key box that waits, a key with two jobs
+				sp.select_tab(3)
+				sp.call("_begin_capture", "move_left", false)
+				await _wait_s(0.1)
+				await _each_size("settings/Rebind", func(cfg: String) -> void: _audit(cfg, "settings", [sp], true))
+				sp.call("_end_capture")
+				var was: InputEvent = Settings.binding("move_left", false)
+				sp.apply_binding("move_left", Settings.binding("move_right", false))
+				await _wait_s(0.1)
+				await _each_size("settings/Clash", func(cfg: String) -> void: _audit(cfg, "settings", [sp], true))
+				sp.apply_binding("move_left", was)
+			sp.close_panel()
+		if _want("rebind"):
+			pm.call("_say_unsaved")  # the disk is full
+			await _wait_s(0.1)
+			await _each_size("pause/Unsaved", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
 		pm.close_menu()
 		await _frames(2)
 		pm.queue_free()
@@ -1002,6 +1018,11 @@ func _run_title() -> void:
 		_set_locale(str(loc))
 		get_tree().reload_current_scene()
 		await _wait_s(1.5)
+		for k: int in 120:  # a slow computer builds the title later
+			if get_tree().current_scene != null and get_tree().current_scene.get("_settings") != null:
+				break
+			await _wait_s(0.5)
+		await _wait_s(0.5)
 		var mm: Node = get_tree().current_scene
 		if mm == null:
 			_report("title " + str(loc), "missing", "title", "no scene")
