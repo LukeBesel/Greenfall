@@ -1,5 +1,26 @@
 # QA log (second Claude owns this file)
 
+## One save from a new game through the planets, 23 December 2026 (branch `team/whole-game`)
+
+One save, nothing handed over: Verdance by `--full-run` with real keys and clicks, the later planets by the pacing bot, every flight with real keys and clicks. The script sets Lumi down beside the rocket instead of walking there. Built on `c290a70f` with PR 242. No graphics card, one run.
+
+| Planet | Minutes there until the next planet opened (15%) | Robots then |
+|---|---:|---:|
+| Verdance | 136.9 | 26 |
+| Ochre | 86.6 | 53 |
+| Tidewell | 83.8 (Mk VI drive paid at 85.1) | 58 |
+| Rime, Anvil | UNTESTED so far | |
+
+Ochre and Tidewell are far under the 200 and 240 minutes aimed for. A save that starts on Ochre with `--planet-start` was at 3.2% after 95 minutes, so measure the length of a planet on an earned save.
+
+**Passed at Ochre, Tidewell and Rime:** launch from the map, the drive bought by a click, the planet's own money, the arrival crew given once, the save of every planet behind, a flight back with its pay, the Museum offered on the planet left, quit and Continue before and after each flight with the same crew, money, drive and share. Verdance's Museum was built for 500,000 cubes on a copy of the save and stood after Continue.
+
+**Fixed here:** a trash pile stacked again while it was still spreading threw a script error every frame (115 on Ochre).
+
+**Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82.
+
+**Run it:** the two Verdance commands below, then on the same `--save-dir`, copying the save folder after each: `--orbit --no-intro --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8`, `--orbit --no-intro --whole-game=fly`, and so on. `--whole-game=museum`, `=visit --whole-game-to=0` and `=crews` are for a look aside (tools/whole_game.gd).
+
 ## Can anyone get stuck, how long for a person, and 15% to 100%, 23 December 2026 (branch `team/stuck-players`)
 
 **Nobody got stuck for good.** Scripted players with real keys and clicks, planet seed 4471, game minutes, no graphics card, one run each, builds `08c1b02b` and later. No script errors in the game in any of them.
