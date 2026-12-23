@@ -111,7 +111,7 @@ func test_e_closes_the_bot_bay_it_opened() -> void:
 	await _wait(0.5)
 	assert_true(bay.is_open())
 	await _pad(JOY_BUTTON_LEFT_STICK)
-	assert_string_contains(bay.screen._close_text(), Settings.glyph("ui_cancel"), "a controller reads its B")
+	assert_eq((bay.screen._close_btn as CloseButton).glyph._spec, PromptGlyph.spec_for("ui_cancel", true), "a controller sees its B")
 	await _key(KEY_E)
 	await _wait(0.5)
 	assert_false(bay.is_open(), "E closes it")

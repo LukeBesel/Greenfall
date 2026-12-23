@@ -287,3 +287,27 @@ func test_the_yard_gutter_spreads_on_its_own_cleared_hex_without_replacing_shoot
 	tg.cells.set_state(ci, PlanetData.State.WATER)
 	tg._drain(Time.get_ticks_usec() + 1000000)
 	assert_eq(b.sk.count(-1), b.p.size())
+
+
+## Leaf tips stuck up through the yard's slabs: the cells had picked their spots before the base stood.
+func test_a_base_coming_up_makes_the_cells_round_it_choose_their_spots_again() -> void:
+	var grid := SphereGrid.new()
+	grid.generate(2)
+	grid.radius_m = SphereGrid.radius_for(2, 10.0)
+	var v: CellVerdure = autofree(CellVerdure.new())
+	v.grid = grid
+	v.terrain = SphereTerrain.new(grid)
+	v.cells = SphereCells.new(grid.cell_count())
+	var here: int = 3
+	var far: int = 0
+	for c: int in grid.cell_count():
+		if grid.centers[c].distance_to(grid.centers[here]) > grid.centers[far].distance_to(grid.centers[here]):
+			far = c
+	v.cells.flags[here] |= SphereCells.F_SITE
+	v.cells.flags[far] |= SphereCells.F_SITE
+	v._cache[here] = {}
+	v._cache[far] = {}
+	v._choose_again(grid.centers[here], 4.0, true)
+	assert_false(v._cache.has(here))
+	assert_true(v._todo.has(here))
+	assert_true(v._cache.has(far), "a cell far from the base keeps its plants")

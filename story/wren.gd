@@ -63,6 +63,12 @@ func awake() -> bool:
 	return SignalTower.tier() > 0
 
 
+## Her lines reach the player: the tower carries her and speech is not switched off in Settings.
+## A notice that says the same thing stands in for her only when they do not.
+func heard() -> bool:
+	return awake() and Settings.subtitles_enabled
+
+
 ## [onboard] Clarity follows the relay signal: tower tier 1 crackly, 2 clearer, 3+ clear.
 func stage() -> int:
 	return clampi(SignalTower.tier() - 1, 0, 2)
@@ -175,6 +181,11 @@ func queued() -> int:
 	return _queue.size() + (1 if GameState.flags.has("wren_gantry") and awake() else 0)
 
 
+## The crash at Gantry Works is still unanswered: her other lines wait behind it.
+func _gantry_due() -> bool:
+	return GameState.flags.has("wren_gantry") and awake() and PlanetCfg.current_or("verdance") == "verdance"
+
+
 ## The Gantry checkpoint is written before the arrival title gives the radio back.
 ## Resume the next unsent line on Continue. Older wrecks have no pending call.
 func _gantry_report() -> void:
@@ -193,6 +204,7 @@ func _gantry_report() -> void:
 	else:
 		speak(tr("For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."), stage(), false, Callable(),
 			func() -> void: GameState.flags.erase("wren_gantry"))
+	_queue.back()["gantry"] = true
 
 
 ## [onboard] The signal gate between line_started and the subtitles.
@@ -332,8 +344,11 @@ func _process(delta: float) -> void:
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
 	while not _queue.is_empty() and _stale(_queue[0]):  # [v6story] a step line that came too late
 		_queue.pop_front()
-	if GameState.flags.has("wren_gantry") and not modal and _queue.is_empty() and _cooldown <= 0.0:
+	var crashed := _gantry_due()
+	if crashed and not modal and _cooldown <= 0.0 and (_queue.is_empty() or not _queue[0].get("gantry", false)):
 		_gantry_report()
+		if not _queue.is_empty() and _queue.back().get("gantry", false):
+			_queue.push_front(_queue.pop_back())
 	# These optional moments never queue behind a scene or block a new job.
 	if _garden_s > 0.0:
 		_garden_s -= delta
@@ -357,7 +372,9 @@ func _process(delta: float) -> void:
 			if _growth_map_ready() and Settings.binding("open_globe", Settings.last_input_pad):
 				GameState.flags["wren_growth_map"] = true
 				speak(tr("Remember that first blade of grass, Lumi? Look at your map now [%s].") % Settings.glyph("open_globe"), stage())
-	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not _bar_busy():  # [v2guide] nothing during modals
+	# "Half charged. You're glowing" came before "Lumi? There you are." in the wreck: she finds him first.
+	var waits: bool = crashed and not _queue.is_empty() and not _queue[0].get("gantry", false)
+	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not waits and not _bar_busy():  # [v2guide] nothing during modals
 		var l: Dictionary = _queue.pop_front()
 		if not l.has("once") or Once.take(str(l["once"])):  # [O196] a once line is spent as it is spoken
 			line_started.emit(l["text"], int(l["stage"]))

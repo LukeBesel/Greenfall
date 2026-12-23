@@ -217,6 +217,14 @@ job_walk_landing() {
 	done
 }
 
+job_late_works() {
+	# Ochre's late works (docs/LATE_WORKS.md): every purchase, a restart, another planet and back, the slide.
+	local start="--fresh --orbit --no-intro --planet-start=ochre --orbit-planet=ochre --rocket"
+	run late_works -- $start --walk-late-works --save-dir=check_exit_late_$$
+	run late_works_reload -- --orbit --no-intro --walk-late-works=reload --save-dir=check_exit_late_$$
+	run late_works_trip -- --orbit --no-intro --open-planets --walk-late-works=trip --save-dir=check_exit_late_$$
+	run late_works_ride -- $start --walk-late-works=ride --time-scale=2 --save-dir=check_exit_late_ride_$$
+}
 job_walk_museum() {
 	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
 	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$

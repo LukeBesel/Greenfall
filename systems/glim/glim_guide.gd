@@ -515,7 +515,7 @@ func _bale_in_reach(ob: Objectives, step: String) -> String:
 	var model := "scoopie" if step in ["hex3", "robot2"] and fleet.robot_total() < 2 else "haulbug"
 	if GameState.can_afford("cubes", fleet.build_cost(model)):
 		return ""
-	return tr("Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale.") % Settings.glyph("interact")
+	return tr("Until we have a Haul Bug, press [%s] by a bale and carry it to the scale.") % Settings.glyph("interact")
 
 
 func _crew_bale_tip(goals: Goals) -> String:

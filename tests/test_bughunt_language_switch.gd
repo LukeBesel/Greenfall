@@ -57,7 +57,7 @@ func test_the_title_menu_follows_the_language_picked_in_settings() -> void:
 		await get_tree().process_frame
 		var got: Array[String] = _upper(_texts(title.get("_menu_box")))
 		for word: String in ["Continue", "Profiles", "Settings", "Quit"]:
-			assert_has(got, tr(word).to_upper(), "%s in %s" % [word, code])
+			assert_has(got, tr(word), "%s in %s" % [word, code])
 		var line: String = str(((title.get("_continue") as Button).get_meta("sub_variants") as Array)[0])
 		assert_string_contains(line, tr("Nov"), "the Continue line's date in %s" % code)
 		assert_true((title.get("_main") as Control).visible, "the menu is back")

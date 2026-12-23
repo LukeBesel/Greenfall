@@ -331,7 +331,7 @@ func test_the_close_button_is_only_there_for_the_mouse_alone() -> void:
 	var host := CanvasLayer.new()
 	add_child_autofree(host)
 	var hits: Array[int] = [0]
-	var c := CloseButton.add(host, "Close", func() -> void: hits[0] += 1)
+	var c := MouseClose.add(host, "Close", func() -> void: hits[0] += 1)
 	c._process(0.0)
 	assert_false(c.visible)
 	Settings.mouse_only = true

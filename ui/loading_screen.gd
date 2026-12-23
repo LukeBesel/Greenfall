@@ -222,6 +222,7 @@ func goto(path: String) -> void:
 		cur.process_mode = Node.PROCESS_MODE_DISABLED  # the old scene stops while it is covered
 	active = true
 	_fading_out = false
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	_stage = 1
 	_t = 0.0
 	_shown_ms = Time.get_ticks_msec()
@@ -494,6 +495,8 @@ func _process(delta: float) -> void:
 				_stage = 4
 				_status.text = _status_text(3)
 				_fading_out = true
+				if _path == TITLE_SCENE:  # its buttons work already: a click on CONTINUE in this fade was lost
+					_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
 				last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
 					"warmup_longest_ms": int(_warm_max_ms), "longest_ms": int(max_stall_ms), "longest_stage": stages[_stall_stage]}

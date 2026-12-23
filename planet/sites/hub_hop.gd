@@ -134,10 +134,10 @@ func _show_skip_hint(on: bool) -> void:
 	l.offset_right = -24.0
 	l.offset_top = 18.0
 	_skip_hint.add_child(l)
-	CloseButton.add(_skip_hint, tr("Skip"), func() -> void: _skip_asked = true)
+	MouseClose.add(_skip_hint, tr("Skip"), func() -> void: _skip_asked = true)
 
 
-var _skip_asked: bool = false  # the mouse's Skip button (ui/close_button.gd)
+var _skip_asked: bool = false  # the mouse's Skip button (ui/mouse_close.gd)
 
 
 func _notification(what: int) -> void:

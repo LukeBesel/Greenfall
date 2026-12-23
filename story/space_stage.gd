@@ -145,7 +145,7 @@ func raise() -> void:
 	var img: Array[Image] = []
 	var task: int = BuildBudget.add_task(_paint_stars.bind(img), "stars")
 	while BuildBudget.running(task):
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 	_pano.panorama = ImageTexture.create_from_image(img[0])
 	await _piece()
 	for id: String in _wanted():
@@ -180,7 +180,7 @@ func _build(id: String) -> void:
 ## Between two pieces of a set: the next frame when the stage is built in pieces, else nothing at all.
 func _piece() -> void:
 	if in_pieces:
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 
 
 ## The empty root of a set, hidden until the set stands.

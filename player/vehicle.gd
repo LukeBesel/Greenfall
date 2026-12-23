@@ -123,6 +123,7 @@ func _ride(delta: float) -> void:
 	_model.position = Vector3(0, -RIDE_LIFT - 0.12 + sin(_t * 3.2) * 0.02 * (1.0 - minf(spd / 25.0, 0.7)), 0)
 	_model.rotation = Vector3(_pitch, 0, _bank)
 	var boost: float = m.boost_t
+	Audio.loop("sled_loop", 0.45 + 0.55 * minf(spd / 25.0, 1.0), 0.9 + 0.25 * minf(spd / 25.0, 1.0))
 	var heat: float = clampf(0.25 + spd / 30.0 + boost * 0.6, 0.0, 1.3)
 	_glow_mat.albedo_color.a = clampf(heat * 0.55, 0.0, 0.8)
 	for c: MeshInstance3D in _exhaust:
@@ -282,6 +283,8 @@ func dismount() -> void:
 	mounted = false
 	_stop_toggles()
 	_got_off = true
+	Audio.loop("sled_loop", 0.0)
+	Audio.play("whoosh", 1.1, -12.0)
 	mounted_changed.emit(false)
 
 

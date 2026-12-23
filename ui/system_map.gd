@@ -237,7 +237,7 @@ func fly(from_k: int, to_k: int, duration: float) -> void:
 		open_map()
 	else:
 		_rebuild_cards()
-	Audio.play("whoosh", 0.5, -4.0)
+	Audio.play("whoosh", 0.5, -14.0)
 
 
 # --- 3D scene ----------------------------------------------------------------------------------
@@ -918,7 +918,7 @@ func _controls() -> HFlowContainer:
 	_sync_accept_hint()
 	row.add_child(_accept_hint)
 	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 13, ink))
-	CloseButton.inline(row, tr("Back"), func() -> void: CloseButton.send(self, "ui_cancel"))
+	MouseClose.inline(row, tr("Back"), func() -> void: MouseClose.send(self, "ui_cancel"))
 	return row
 
 

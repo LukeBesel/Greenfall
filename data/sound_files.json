@@ -305,11 +305,60 @@
   ],
   "tidewell_watch": [
    "tidewell_watch_1.ogg"
+  ],
+  "ice_ring": [
+   "ice_ring_1.ogg",
+   "ice_ring_2.ogg",
+   "ice_ring_3.ogg"
+  ],
+  "ice_sing": [
+   "ice_sing_1.ogg",
+   "ice_sing_2.ogg",
+   "ice_sing_3.ogg"
+  ],
+  "lake_crack": [
+   "lake_crack_1.ogg",
+   "lake_crack_2.ogg",
+   "lake_crack_3.ogg"
+  ],
+  "ice_turn": [
+   "ice_turn_1.ogg",
+   "ice_turn_2.ogg",
+   "ice_turn_3.ogg"
+  ],
+  "ice_thaw": [
+   "ice_thaw_1.ogg",
+   "ice_thaw_2.ogg"
+  ],
+  "ice_push": [
+   "ice_push_1.ogg",
+   "ice_push_2.ogg"
+  ],
+  "ice_stop": [
+   "ice_stop_1.ogg",
+   "ice_stop_2.ogg",
+   "ice_stop_3.ogg"
+  ],
+  "camp_bell": [
+   "camp_bell_1.ogg",
+   "camp_bell_2.ogg"
+  ],
+  "lamp_on": [
+   "lamp_on_1.ogg",
+   "lamp_on_2.ogg"
+  ],
+  "ice_slide": [
+   "ice_slide_1.ogg"
+  ],
+  "skate_glide": [
+   "skate_glide_1.ogg"
   ]
  },
  "loops": [
   "cradle_drive",
-  "lake_lap"
+  "ice_slide",
+  "lake_lap",
+  "skate_glide"
  ],
  "keep_for": {
   "scoop": [

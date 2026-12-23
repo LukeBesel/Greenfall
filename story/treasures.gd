@@ -17,6 +17,7 @@ const LIFT_S: float = 0.8
 const WORLD_SCALE: float = 1.35
 
 static var _cfg: Dictionary = {}
+static var _others: Dictionary = {}
 
 var world: Node
 var hub_index: int = 0
@@ -48,13 +49,26 @@ static func planet_cfg(pid: String) -> Dictionary:
 	return (cfg().get("planets", {}) as Dictionary).get(pid, {})
 
 
+## The set of the planet's main person: its letter and the card's steps count only these.
 static func list(pid: String) -> Array:
 	return planet_cfg(pid).get("treasures", [])
 
 
+## What other people left at the planet's later bases, one to a base (data/planets/<id>/treasures.json).
+## Kept, shown and exhibited like the set, but no step waits for them.
+static func others(pid: String) -> Array:
+	if not _others.has(pid):
+		_others[pid] = PlanetFiles.read(pid, "treasures.json").get("treasures", [])
+	return _others[pid]
+
+
+static func all(pid: String) -> Array:
+	return list(pid) + others(pid)
+
+
 static func def(id: String) -> Dictionary:
 	for pid: String in planets():
-		for d: Dictionary in list(pid):
+		for d: Dictionary in all(pid):
 			if str(d["id"]) == id:
 				return d
 	return {}
@@ -62,7 +76,7 @@ static func def(id: String) -> Dictionary:
 
 static func planet_of(id: String) -> String:
 	for pid: String in planets():
-		for d: Dictionary in list(pid):
+		for d: Dictionary in all(pid):
 			if str(d["id"]) == id:
 				return pid
 	return ""
@@ -90,6 +104,12 @@ static func found_on(pid: String) -> int:
 
 static func total_on(pid: String) -> int:
 	return list(pid).size()
+
+
+## [found, all] of what other people left on a planet.
+static func others_tally(pid: String) -> Vector2i:
+	var have: Array = found_ids()
+	return Vector2i(others(pid).filter(func(d: Dictionary) -> bool: return str(d["id"]) in have).size(), others(pid).size())
 
 
 static func set_done(pid: String) -> bool:
@@ -171,7 +191,7 @@ func setup() -> void:
 	if hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
 		Museum.attach.call_deferred(world)
 	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
-	for d: Dictionary in list(planet) + cds(planet):
+	for d: Dictionary in all(planet) + cds(planet):
 		if int(d.get("site", -1)) == hub_index:
 			here.append(d)
 	if world and set_done(planet):
@@ -470,7 +490,7 @@ func _kept(e: Dictionary) -> void:
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
 	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
-	if set_done(planet):
+	if set_done(planet) and d in list(planet):
 		_open_set_letter.call_deferred()
 
 
@@ -496,11 +516,11 @@ func _open_set_letter() -> void:
 	var key: String = "treasures_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await get_tree().create_timer(2.5, false).timeout
+	await StoryScene.wait(self, 2.5, false)
 	# Never over a flight, a story film or a screen that leaves the game running (the map, the
 	# rocket's list).
 	while not _letter_turn():
-		await get_tree().create_timer(0.5, false).timeout
+		await StoryScene.wait(self, 0.5, false)
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
 	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):

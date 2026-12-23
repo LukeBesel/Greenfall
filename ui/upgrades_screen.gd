@@ -189,10 +189,7 @@ func _ready() -> void:
 		var gap := Control.new()
 		gap.custom_minimum_size = Vector2(12, 0)
 		header.add_child(gap)
-	var close := Button.new()
-	Settings.bind_text(close, _close_text)  # [deck]
-	close.custom_minimum_size = Vector2(136, 38)
-	BenchKit.style_action(close, BenchKit.HOLO)
+	var close := CloseButton.new()
 	close.pressed.connect(close_screen)
 	_close_btn = close
 	header.add_child(close)
@@ -537,18 +534,12 @@ func _crew_tool_row(obj: Objectives) -> Array:
 	return ["patch", id] if tab_visible("patch", fleet.world) else []
 
 
-## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
-		_close_btn.text = _close_text()
-
-
-func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("ui_cancel")
+var _taps := TapGuard.new()
 
 
 func open_screen() -> void:
 	is_open = true
+	_taps.opened()
 	BenchLists.amount = 1
 	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
@@ -590,6 +581,9 @@ func open_screen() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _taps.takes(event):
+		get_viewport().set_input_as_handled()
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
 	if Settings.just_pressed(event, "open_globe"):

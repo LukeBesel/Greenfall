@@ -381,6 +381,31 @@ func test_back_on_ochre_the_card_never_goes_blank() -> void:
 	plan["main_path"] = was
 
 
+func test_a_sleeping_side_base_says_how_to_wake_it_on_the_first_stay_too() -> void:
+	_land("anvil", 6)
+	assert_false(Goals.can_revisit(Homeward.current_planet()), "Lumi has not flown on")
+	var side: int = HubPlan.entries("anvil")[-1].site  # Old Smelt
+	assert_false(HubPlan.is_main("anvil", side))
+	for step: Dictionary in HubPlan.chain("anvil", side):
+		assert_ne(step["do"], "robot", "its crew rides in: by then one robot costs thousands of Parts")
+	for e: Dictionary in HubPlan.entries("anvil"):
+		HubPlan.state(e.site)["woken"] = e.site != 0 and e.site != side
+	HubPlan.state(side)["seen"] = true
+	var w := _world()
+	var hp := _sites(w, "anvil", side)
+	hp.task = {"do": "clean", "have": 0, "need": 6}
+	w.goals = autofree(Goals.new())
+	w.goals.world = w
+	w.goals.chain = [{"id": "anvil_g_pct100", "text": "Finish cleaning Anvil", "type": "planet_pct", "target": 1.0, "reward": {}}]
+	var o := _bare_card(w, PlanetSteps.objectives([], "anvil"))
+	o.step = o.chain.size()
+	o._refresh_route()
+	assert_eq(o.current().text, tr("Wake %s") % HubPlan.hub_name("anvil", side))
+	HubPlan.state(side)["woken"] = true
+	o._refresh_route()
+	assert_eq(o._visiting_yard, -1, "awake: back to the goal")
+
+
 func test_a_percent_goal_shows_its_pay_on_the_card() -> void:
 	_land("tidewell", 6)
 	var w := _world()

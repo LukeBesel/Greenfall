@@ -539,7 +539,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # the pointer came loose in another window
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or CloseButton.leaves(event):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or MouseClose.leaves(event):
 		_leave()
 	elif event.is_action_pressed("interact"):
 		if _phase == Phase.LOOK:
@@ -563,7 +563,7 @@ func _take() -> void:
 		_to(Phase.SETTLE)
 		return
 	tries += 1
-	_miss.text = tr("The hair line isn't on what the note describes yet.")
+	_miss.text = tr("The thin line isn't where the note says yet.")
 	_miss_t = MISS_S
 	Sounds.play("glass_miss", "clunk", 1.5, -16.0)
 

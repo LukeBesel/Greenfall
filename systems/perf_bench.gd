@@ -438,7 +438,7 @@ static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
 ## Save keys that are clocks (they tick between a load and the look at it).
 const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"],
 	["flags", "sky_turns_verdance"], ["orbit", "keep_t"],
-	["flags", "banter", "t"]]  # the night sky's turns, the keepers' tick and the small talk's clock run on the same way
+	["flags", "banter", "t"], ["flags", "beetle_wait"]]  # the night sky's turns, the keepers' tick, the small talk's clock and the beetles' wait run on the same way
 
 
 ## The heavy case, in memory only (the state was taken before): the start area clean and fully

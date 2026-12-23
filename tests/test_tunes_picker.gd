@@ -166,3 +166,21 @@ func test_a_controller_steps_through_every_tab_of_the_row() -> void:
 		at = at.find_valid_focus_neighbor(SIDE_RIGHT)
 		assert_eq(at, want[i], "step %d to the right" % i)
 	assert_eq(at.find_valid_focus_neighbor(SIDE_LEFT), want[-2], "and back")
+
+
+func test_every_songs_name_and_credit_shows_in_full_in_every_language() -> void:
+	var was := TranslationServer.get_locale()
+	for code: String in ["en", "de", "fr", "es", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(code)
+		for s: Dictionary in Tunes.songs():
+			_picker._preview(str(s["id"]))
+			var name_: Label = _picker._track
+			assert_lte(name_.get_theme_font("font").get_string_size(name_.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_.get_theme_font_size("font_size")).x, name_.size.x, "%s: %s" % [code, name_.text])
+			var by: Label = _picker._credit
+			assert_eq(by.get_visible_line_count(), by.get_line_count(), "%s: every line shows: %s" % [code, by.text])
+			assert_gte(by.get_theme_font_size("font_size"), 15)
+			assert_lte(by.position.y + by.size.y, _picker._wave_top, "%s: over the wave: %s" % [code, by.text])
+			assert_gte(name_.position.y, _picker._heading.position.y + _picker._heading.size.y, "clear of the heading")
+			if by.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				assert_lte(by.get_theme_font("font").get_string_size(by.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x, by.size.x, "%s: %s" % [code, by.text])
+	TranslationServer.set_locale(was)

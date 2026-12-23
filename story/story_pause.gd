@@ -38,7 +38,7 @@ func _ready() -> void:
 	_card = c
 	c.visible = false
 	# Every film listens for the skip key itself. A replayed film stops the game under it.
-	CloseButton.add(self, tr("Skip"), func() -> void: CloseButton.send(self, "ui_cancel"), true)
+	MouseClose.add(self, tr("Skip"), func() -> void: MouseClose.send(self, "ui_cancel"), true)
 
 
 ## Hint text for the cinematic's corner label.

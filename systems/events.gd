@@ -507,10 +507,13 @@ func _clear_props() -> void:
 			n.queue_free()
 	_props.clear()
 	if world and world.get("interactables") != null:
-		for k: String in ["animal", "robot"]:
+		for k: String in ["animal", "robot", "anchor"]:
 			var v: Variant = active.get(k)
 			if is_instance_valid(v) and v is Node3D:
 				world.interactables.unregister(v)
+	var crew: Variant = active.get("crew")
+	if is_instance_valid(crew) and is_same((crew as SphereCrew).hiccup, active.get("unit")):
+		(crew as SphereCrew).end_hiccup()
 	var r: Variant = active.get("robot")
 	if is_instance_valid(r) and r is Robot:
 		(r as Robot).set_physics_process(true)
@@ -923,6 +926,8 @@ func _update_rain(delta: float) -> void:
 
 func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 	var fleet: Fleet = world.get("fleet") as Fleet
+	if fleet is SphereFleet:
+		return _start_hiccup_round((fleet as SphereFleet).crew)
 	if fleet == null or fleet.robots().is_empty():
 		return false
 	var pp: Vector3 = world.patch.global_position
@@ -948,7 +953,102 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 	return true
 
 
+## [late] The round planets' robots are SphereCrew's records, not Robot nodes, so this event could never
+## start there: every one of 108 events in the logged full games was a rain shower. The robot stands
+## still (SphereCrew.hiccup); the marker and the interact spot sit on an anchor of our own, because its
+## body comes and goes with the distance.
+const HICCUP_NEAR_M: float = 12.0
+const HICCUP_FAR_M: float = 120.0
+
+func _start_hiccup_round(crew: SphereCrew) -> bool:
+	if crew == null or not crew.hiccup.is_empty():
+		return false
+	var pp: Vector3 = world.patch.global_position
+	var pick: Array[Dictionary] = []
+	for u: Dictionary in crew.robots():
+		if not _resume.is_empty():
+			if str(u["name"]) == str(_resume.get("robot_name", "")) and not crew.waits(u):
+				pick = [u]
+				break
+			continue
+		if u["bot"] == null or crew.waits(u) or str(u["mode"]) not in ["idle", "go", "work", "to_bale", "to_depot"] \
+				or str(u["type"]) in SphereRobotKinds.AFLOAT:
+			continue
+		var at: Vector3 = (u["bot"] as SphereBot).global_position
+		var m: float = at.distance_to(pp)
+		if m < HICCUP_NEAR_M or m > HICCUP_FAR_M:
+			continue
+		if Bellford.active() and (Bellford.on_east(at) != Bellford.on_east(pp) or Bellford.inst.bridge.on_deck(at)):
+			continue  # never across the river, nor in the way on the bridge
+		pick.append(u)
+	if pick.is_empty():
+		return false
+	pick.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return crew.unit_dir(a).angle_to(pp) < crew.unit_dir(b).angle_to(pp))
+	var it: Dictionary = pick[rng.randi() % mini(3, pick.size())]
+	crew.start_hiccup(it)
+	var anchor := Node3D.new()
+	anchor.name = "HiccupSpot"
+	add_child(anchor)
+	_keep(anchor)
+	active["crew"] = crew
+	active["unit"] = it
+	active["anchor"] = anchor
+	active["robot_name"] = str(it["name"])
+	var marker: Node3D = EventProps.hiccup_marker(active["color"])
+	anchor.add_child(marker)
+	active["marker"] = marker
+	_place_hiccup()
+	world.interactables.register(anchor, 2.8, tr("E   fix %s's hiccup") % str(it["name"]), _fix_hiccup)
+	return true
+
+
+func _place_hiccup() -> void:
+	var crew: SphereCrew = active["crew"]
+	var anchor: Node3D = active["anchor"]
+	var bot := (active["unit"] as Dictionary)["bot"] as SphereBot
+	var at: Vector3 = bot.global_position if bot else crew.surface.ground(crew.unit_dir(active["unit"]))
+	var top: float = BotBadge.top_of(bot.visual) + 0.75 if bot and bot.visual else 2.2
+	anchor.global_transform = Transform3D(SphereGrid.frame(at.normalized()), at)
+	(active["marker"] as Node3D).position = Vector3(0, top + sin(_anim_t * 3.0) * 0.08, 0)
+	active["pos"] = at
+
+
+func _update_hiccup_round(delta: float) -> void:
+	var crew: Variant = active.get("crew")
+	if not is_instance_valid(crew) or not is_same((crew as SphereCrew).hiccup, active["unit"]):
+		_finish(false)
+		return
+	_place_hiccup()
+	var at: Vector3 = active["pos"]
+	var ring: Node3D = (active["marker"] as Node3D).get_node_or_null("Ring")
+	if ring:
+		ring.rotate_y(delta * 2.0)
+	var m: float = at.distance_to(world.patch.global_position)
+	if m > SphereCrew.DEMOTE_M:  # Lumi left for another base: it gets over it by itself
+		_finish(false)
+		return
+	var bot := (active["unit"] as Dictionary)["bot"] as SphereBot
+	if _tick_t > 1.6 and bot:
+		_tick_t = 0.0
+		Vfx.burst("steam", at + at.normalized(), Color(0.9, 0.9, 0.9, 0.5), 0.5)
+		if m < 40.0:
+			Audio.play("squeak", rng.randf_range(1.3, 1.6), -10.0)
+		if bot.visual and not Settings.reduced_motion:
+			var rest: float = bot.visual.position.y
+			if not active.has("rest"):
+				active["rest"] = rest
+			var tw := bot.visual.create_tween()
+			tw.tween_property(bot.visual, "position:y", float(active["rest"]) + 0.18, 0.08)
+			tw.tween_property(bot.visual, "position:y", float(active["rest"]), 0.18).set_trans(Tween.TRANS_BOUNCE)
+	active["progress"] = tr("%s is %d m away") % [str(active["robot_name"]), int(m)]
+	if float(active["left"]) <= 0.0:
+		_finish(false, tr("%s shook off its hiccups on its own. It looks embarrassed.") % str(active["robot_name"]))
+
+
 func _update_hiccup(delta: float) -> void:
+	if active.has("unit"):
+		_update_hiccup_round(delta)
+		return
 	var r: Variant = active.get("robot")
 	if not is_instance_valid(r) or not (r is Robot):
 		_finish(false)
@@ -977,6 +1077,14 @@ func _update_hiccup(delta: float) -> void:
 
 
 func _fix_hiccup() -> void:
+	if active.get("id", "") == "robot_hiccup" and active.has("unit"):
+		var at: Vector3 = active["pos"]
+		Vfx.burst("sparkle", at + at.normalized(), Color(1.0, 0.75, 0.35), 0.9)
+		Audio.play("servo", 1.0, -4.0)
+		Audio.play("ding", 1.2, -6.0)
+		var paid: String = _pay(def("robot_hiccup").get("reward", {}), at, "robot_hiccup")
+		_finish(true, tr("%s is fixed and back to work. %s") % [str(active["robot_name"]), paid])
+		return
 	var r: Variant = active.get("robot")
 	if active.get("id", "") != "robot_hiccup" or not is_instance_valid(r) or not (r is Robot):
 		return

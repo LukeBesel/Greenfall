@@ -193,3 +193,47 @@ func test_shot_paths_are_timestamped_pngs() -> void:
 	var p: String = PhotoMode.next_shot_path()
 	assert_true(p.begins_with("user://screenshots/greenfall_"), p)
 	assert_true(p.ends_with(".png"))
+
+
+class PanelOwner extends Node:
+	func get_value(key: String) -> Variant:
+		return 1 if key == "cam_mode" else 0
+
+	func set_value(_key: String, _v: Variant) -> void:
+		pass
+
+
+## The key line under the photo panel: badges and words, whole, at interface scale 1.5 on a small screen.
+func test_the_key_hints_fit_on_a_small_screen_in_every_language() -> void:
+	var was := TranslationServer.get_locale()
+	var pad := Settings.last_input_pad
+	var box := SubViewport.new()
+	box.size = Vector2i(853, 480)
+	add_child_autofree(box)
+	for code: String in ["en", "de", "fr", "es", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(code)
+		for on_pad: bool in [false, true]:
+			Settings.last_input_pad = on_pad
+			var own := PanelOwner.new()
+			add_child(own)
+			var p := PhotoPanel.new()
+			p.owner_mode = own
+			box.add_child(p)
+			for folded: bool in [false, true]:
+				p.set_collapsed(folded)
+				for i: int in 3:
+					await get_tree().process_frame
+				var why := "%s, controller %s, folded %s" % [code, on_pad, folded]
+				var frame: Control = p._tab if folded else p._panel
+				assert_true(Rect2(0, 0, 853, 480).encloses(frame.get_global_rect()), "%s: %s" % [why, frame.get_global_rect()])
+				var hints := 0
+				for l: Node in p._hint_boxes[1 if folded else 0].get_children():
+					if (l as Control).visible:
+						hints += 1
+						assert_true(frame.get_global_rect().encloses((l as Control).get_global_rect()), why)
+						assert_false(PromptLabel.parse((l as PromptLabel).template, on_pad).filter(func(part: Array) -> bool: return part[0] == "glyph").is_empty(), "%s: a key badge" % why)
+				assert_eq(hints, 5 if on_pad else 4, why)
+			p.free()
+			own.free()
+	Settings.last_input_pad = pad
+	TranslationServer.set_locale(was)

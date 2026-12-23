@@ -110,7 +110,7 @@ func _ready() -> void:
 	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(prompt)
 	_hint = prompt
-	CloseButton.add(self, tr("Skip"), close)
+	MouseClose.add(self, tr("Skip"), close)
 	StorySfx.ensure()
 	StorySfx.prewarm_vision(str(_def.get("scene", "")))
 	Audio.hush_music("vision")
@@ -222,8 +222,8 @@ func _wait_for(ask: Callable) -> void:
 	if ask.is_valid():
 		await ask.call()
 	if DisplayServer.get_name() != "headless":
-		await get_tree().process_frame
-		await get_tree().process_frame
+		await StoryScene.frame(self)
+		await StoryScene.frame(self)
 		_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # the bare set has been drawn; the rest when it is ready
 		await _workers_idle()
 	_waiting = false
@@ -243,7 +243,7 @@ func _workers_idle() -> void:
 			seen[OS.get_thread_caller_id()] = true
 			lock.unlock(), n, n, false, "vision shaders")
 		while not WorkerThreadPool.is_group_task_completed(job):
-			await get_tree().process_frame
+			await StoryScene.frame(self)
 		WorkerThreadPool.wait_for_group_task_completion(job)
 
 
@@ -257,7 +257,7 @@ func _ask_shaders() -> void:
 			left.append(p)
 	for p: String in left:
 		while ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await get_tree().process_frame
+			await StoryScene.frame(self)
 		var r: Resource = ResourceLoader.load_threaded_get(p)
 		if r:
 			_kept.append(r)

@@ -155,7 +155,7 @@ func press(id: String) -> void:
 		return
 	if SCREENS.has(id):
 		shut({})
-		CloseButton.send(self, SCREENS[id])  # as its key: whoever opens it checks whether it may
+		MouseClose.send(self, SCREENS[id])  # as its key: whoever opens it checks whether it may
 		return
 	var go_on: Dictionary = _kept
 	if id == "walk":

@@ -1,0 +1,163 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/tw_more.py. Sources: docs/sounds/tw_more.md.",
+ "sounds": {
+  "tw_grove_load": [
+   "tw_more/tw_grove_load_1.ogg"
+  ],
+  "tw_grove_plant": [
+   "tw_more/tw_grove_plant_1.ogg",
+   "tw_more/tw_grove_plant_2.ogg",
+   "tw_more/tw_grove_plant_3.ogg",
+   "tw_more/tw_grove_plant_4.ogg"
+  ],
+  "tw_grove_grow": [
+   "tw_more/tw_grove_grow_1.ogg"
+  ],
+  "tw_grove_find_wood": [
+   "tw_more/tw_grove_find_wood_1.ogg"
+  ],
+  "tw_grove_find_tin": [
+   "tw_more/tw_grove_find_tin_1.ogg"
+  ],
+  "tw_grove_turtle": [
+   "tw_more/tw_grove_turtle_1.ogg"
+  ],
+  "tw_grove_hat": [
+   "tw_more/tw_grove_hat_1.ogg"
+  ],
+  "tw_mail_engine_start": [
+   "tw_more/tw_mail_engine_start_1.ogg"
+  ],
+  "tw_mail_board": [
+   "tw_more/tw_mail_board_1.ogg",
+   "tw_more/tw_mail_board_2.ogg"
+  ],
+  "tw_mail_push": [
+   "tw_more/tw_mail_push_1.ogg",
+   "tw_more/tw_mail_push_2.ogg",
+   "tw_more/tw_mail_push_3.ogg",
+   "tw_more/tw_mail_push_4.ogg",
+   "tw_more/tw_mail_push_5.ogg"
+  ],
+  "tw_mail_haul": [
+   "tw_more/tw_mail_haul_1.ogg",
+   "tw_more/tw_mail_haul_2.ogg",
+   "tw_more/tw_mail_haul_3.ogg"
+  ],
+  "tw_mail_haul_in": [
+   "tw_more/tw_mail_haul_in_1.ogg",
+   "tw_more/tw_mail_haul_in_2.ogg",
+   "tw_more/tw_mail_haul_in_3.ogg"
+  ],
+  "tw_mail_buoy_up": [
+   "tw_more/tw_mail_buoy_up_1.ogg",
+   "tw_more/tw_mail_buoy_up_2.ogg",
+   "tw_more/tw_mail_buoy_up_3.ogg"
+  ],
+  "tw_mail_buoy_bell": [
+   "tw_more/tw_mail_buoy_bell_1.ogg",
+   "tw_more/tw_mail_buoy_bell_2.ogg",
+   "tw_more/tw_mail_buoy_bell_3.ogg"
+  ],
+  "tw_mail_post": [
+   "tw_more/tw_mail_post_1.ogg",
+   "tw_more/tw_mail_post_2.ogg"
+  ],
+  "tw_mail_north_bell": [
+   "tw_more/tw_mail_north_bell_1.ogg"
+  ],
+  "tw_mail_page": [
+   "tw_more/tw_mail_page_1.ogg",
+   "tw_more/tw_mail_page_2.ogg",
+   "tw_more/tw_mail_page_3.ogg"
+  ],
+  "tw_mail_lens_lift": [
+   "tw_more/tw_mail_lens_lift_1.ogg"
+  ],
+  "tw_mail_lens_set": [
+   "tw_more/tw_mail_lens_set_1.ogg"
+  ],
+  "tw_mail_crane_lever": [
+   "tw_more/tw_mail_crane_lever_1.ogg"
+  ],
+  "tw_mail_hook": [
+   "tw_more/tw_mail_hook_1.ogg",
+   "tw_more/tw_mail_hook_2.ogg"
+  ],
+  "tw_mail_set_down": [
+   "tw_more/tw_mail_set_down_1.ogg",
+   "tw_more/tw_mail_set_down_2.ogg"
+  ],
+  "tw_mail_valve_stiff": [
+   "tw_more/tw_mail_valve_stiff_1.ogg"
+  ],
+  "tw_mail_valve_turn": [
+   "tw_more/tw_mail_valve_turn_1.ogg"
+  ],
+  "tw_mail_chicks": [
+   "tw_more/tw_mail_chicks_1.ogg",
+   "tw_more/tw_mail_chicks_2.ogg",
+   "tw_more/tw_mail_chicks_3.ogg",
+   "tw_more/tw_mail_chicks_4.ogg"
+  ],
+  "tw_mail_chicks_home": [
+   "tw_more/tw_mail_chicks_home_1.ogg"
+  ],
+  "tw_song_whale_far": [
+   "tw_more/tw_song_whale_far_1.ogg",
+   "tw_more/tw_song_whale_far_2.ogg",
+   "tw_more/tw_song_whale_far_3.ogg"
+  ],
+  "tw_song_whale_near": [
+   "tw_more/tw_song_whale_near_1.ogg",
+   "tw_more/tw_song_whale_near_2.ogg",
+   "tw_more/tw_song_whale_near_3.ogg"
+  ],
+  "tw_song_blow": [
+   "tw_more/tw_song_blow_1.ogg",
+   "tw_more/tw_song_blow_2.ogg",
+   "tw_more/tw_song_blow_3.ogg"
+  ],
+  "tw_song_breach": [
+   "tw_more/tw_song_breach_1.ogg"
+  ],
+  "tw_song_dive": [
+   "tw_more/tw_song_dive_1.ogg"
+  ],
+  "tw_song_shy": [
+   "tw_more/tw_song_shy_1.ogg",
+   "tw_more/tw_song_shy_2.ogg"
+  ],
+  "tw_song_net_off": [
+   "tw_more/tw_song_net_off_1.ogg",
+   "tw_more/tw_song_net_off_2.ogg",
+   "tw_more/tw_song_net_off_3.ogg",
+   "tw_more/tw_song_net_off_4.ogg"
+  ],
+  "tw_song_free": [
+   "tw_more/tw_song_free_1.ogg"
+  ],
+  "tw_song_wreck_bell": [
+   "tw_more/tw_song_wreck_bell_1.ogg",
+   "tw_more/tw_song_wreck_bell_2.ogg",
+   "tw_more/tw_song_wreck_bell_3.ogg"
+  ],
+  "tw_song_bell_wrap": [
+   "tw_more/tw_song_bell_wrap_1.ogg"
+  ],
+  "tw_song_log": [
+   "tw_more/tw_song_log_1.ogg"
+  ],
+  "tw_grove_air": [
+   "tw_more/tw_grove_air_1.ogg"
+  ],
+  "tw_mail_engine": [
+   "tw_more/tw_mail_engine_1.ogg"
+  ]
+ },
+ "loops": [
+  "tw_grove_air",
+  "tw_mail_engine"
+ ],
+ "gain_db": -8.0
+}

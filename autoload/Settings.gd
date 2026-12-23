@@ -262,6 +262,7 @@ func _ready() -> void:
 	apply_ui_scale()
 	add_child(QualityProbe.new())  # [deck] first-play frame-time probe (steps a detected preset down)
 	ReadableUI.install(get_tree())  # [deck] font-size floor for every Label/Button; [a11y] Text size, colour-blind
+	add_child(UISounds.new())  # buttons, tabs, sliders and switches that say nothing of their own (ui/ui_sounds.gd)
 	apply_accessibility()
 	changed.connect(apply_accessibility)  # [a11y] every settings change previews at once
 

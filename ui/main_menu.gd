@@ -43,6 +43,8 @@ func _ready() -> void:
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-mouse"):  # from the title with the mouse alone (tools/walk_mouse.gd)
 		(load("res://tools/walk_mouse.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("pad-only"):  # a whole run on a controller, from the title on (tools/pad_only.gd)
+		(load("res://tools/pad_only.gd") as GDScript).call("title", self)
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach_title(get_tree())
 	SaidLately.lines.clear()
@@ -67,7 +69,27 @@ func _ready() -> void:
 	await TitleModels.show_in_turn(self)
 	process_mode = Node.PROCESS_MODE_INHERIT
 	building = false
-	_offer_quality()
+	await _ask_version()
+	if is_inside_tree() and not _leaving:
+		_offer_quality()
+
+
+## Steam Cloud and this computer were both played: the player picks which version to play
+## (ui/version_choice.gd). Each profile asks once.
+func _ask_version() -> void:
+	for n: int in range(1, SaveManager.PROFILES + 1):
+		for v: String in CloudVersions.waiting(SaveManager.profile_dir(n)):
+			while Loader.active:  # not under the loading screen
+				await get_tree().process_frame
+				if not is_inside_tree():
+					return
+			if _leaving:
+				return
+			if await VersionChoice.ask(n, [v], true):
+				get_tree().reload_current_scene()  # Continue and the profile are the other version's now
+				return
+			if not is_inside_tree():
+				return
 
 
 ## An install from before built-in graphics started on Low still runs on High. Its settings file does
@@ -735,9 +757,7 @@ func _save_summary() -> String:
 	var parts: Array[String] = [tr(CradleMode.world_name()), played, Currencies.local_amount(cubes, Currencies.world_planet())]  # [planets-money] that world's money
 	var saved: float = float(_save.get("saved_unix", 0.0))
 	if saved > 0.0:
-		var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved + Time.get_time_zone_from_system().get("bias", 0) * 60))
-		var months: Array[String] = [tr("Jan"), tr("Feb"), tr("Mar"), tr("Apr"), tr("May"), tr("Jun"), tr("Jul"), tr("Aug"), tr("Sep"), tr("Oct"), tr("Nov"), tr("Dec")]
-		parts.append("%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]])
+		parts.append(ProfileSlots.date_text(saved))
 	return "  ·  ".join(parts)
 
 

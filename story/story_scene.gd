@@ -65,3 +65,29 @@ static func is_press(event: InputEvent) -> bool:
 static func swallow(vp: Viewport, event: InputEvent) -> void:
 	if is_press(event) and not (Settings.just_pressed(event, "pause") and not Settings.just_pressed(event, "ui_cancel")):
 		vp.set_input_as_handled()
+
+
+## `await StoryScene.frame(self)`: the next drawn frame, `await StoryScene.wait(self, s)`: s seconds.
+## Both end with the node. When the world is left in the middle of a scene, a wait on the tree's own
+## frame or timer wakes a script that has no tree any more, or is gone.
+const FRAME: StringName = &"story_frame"
+
+
+static func frame(n: Node) -> Signal:
+	if not n.has_meta(FRAME):
+		n.add_user_signal(FRAME)
+		n.set_meta(FRAME, n.emit_signal.bind(FRAME))
+	var wake: Callable = n.get_meta(FRAME)
+	var each: Signal = n.get_tree().process_frame
+	if not each.is_connected(wake):
+		each.connect(wake)
+		n.tree_exiting.connect(each.disconnect.bind(wake), CONNECT_ONE_SHOT)
+	return Signal(n, FRAME)
+
+
+## `paused_too`: runs on behind the pause menu, as the tree's own timers do.
+static func wait(n: Node, s: float, paused_too: bool = true) -> Signal:
+	var tw: Tween = n.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS if paused_too else Tween.TWEEN_PAUSE_STOP)
+	tw.tween_interval(s)
+	return tw.finished

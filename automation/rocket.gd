@@ -880,4 +880,4 @@ func _build_ui() -> void:
 	_hint.offset_right = -24.0
 	_hint.modulate.a = 0.0
 	_ui.add_child(_hint)
-	CloseButton.add(_ui, tr("Skip"), skip_sequence)
+	MouseClose.add(_ui, tr("Skip"), skip_sequence)

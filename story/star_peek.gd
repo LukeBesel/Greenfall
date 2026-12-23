@@ -81,7 +81,7 @@ func start() -> void:
 	mask.shader = sh
 	rect.material = mask
 	_layer.add_child(rect)
-	CloseButton.add(_layer, tr("Close"), close)
+	MouseClose.add(_layer, tr("Close"), close)
 	cam.current = true
 	if DevHooks.has("shot"):  # dev: slow software renders capture the open eyepiece, not the iris
 		_open = 1.0

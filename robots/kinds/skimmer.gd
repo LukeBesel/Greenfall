@@ -39,6 +39,7 @@ const START_S: float = 1.75
 const REST: Array = [-12.0, 68.0, 0.0, 0.42]
 
 static var _rb_cache: Dictionary = {}
+static var _merged: Dictionary = {}
 static var _net_tex: Texture2D
 
 
@@ -47,6 +48,23 @@ static func _rb(size: Vector3, r: float, seg: int = 2) -> ArrayMesh:
 	if not _rb_cache.has(key):
 		_rb_cache[key] = ProcMesh.rounded_box(size, r, seg)
 	return _rb_cache[key]
+
+
+## A rounded box that is only merged into something else: it never goes to the graphics card, so
+## merging it doesn't wait to read it back.
+static func _rm(size: Vector3, r: float, seg: int = 2) -> Mesh:
+	var key: String = "m|%s|%.3f|%d" % [size, r, seg]
+	if not _rb_cache.has(key):
+		_rb_cache[key] = MeshData.of(ProcMesh.rounded_arrays(size, r, seg))
+	return _rb_cache[key]
+
+
+## The merged parts of a look are the same for every Skimmer: they share one mesh.
+static func _merge(v: RobotVisual, part: String, parts: Array) -> ArrayMesh:
+	var key: String = "%s|%s" % [v.look, part]
+	if not _merged.has(key):
+		_merged[key] = ProcMesh.merge(parts)
+	return _merged[key]
 
 
 static func _plain(c: Color, rough: float, metal: float = 0.0) -> StandardMaterial3D:
@@ -141,11 +159,11 @@ static func build(v: RobotVisual) -> void:
 		deck = _pontoons(v, b, hull, pale, bottom, dark, lk, darks)
 	# The tub between the pontoons and the deck plate on top.
 	var tub_y: float = deck - 0.095
-	corals.append(ProcMesh.part(_rb(Vector3(0.58, 0.16, 0.8), 0.06, 2), ProcMesh.xf(Vector3(0, tub_y, -0.07))))
+	corals.append(ProcMesh.part(_rm(Vector3(0.58, 0.16, 0.8), 0.06, 2), ProcMesh.xf(Vector3(0, tub_y, -0.07))))
 	v._mi(b, _rb(Vector3(0.5, 0.025, 0.72), 0.012, 1), pale, Vector3(0, deck - 0.012, -0.07))
 	# A chunky little torso up front with a cream chest plate, the neck, and the head on top,
 	# watching the water.
-	corals.append(ProcMesh.part(_rb(Vector3(0.36, 0.13, 0.3), 0.055, 2), ProcMesh.xf(Vector3(0, deck + 0.06, NECK_Z + 0.01))))
+	corals.append(ProcMesh.part(_rm(Vector3(0.36, 0.13, 0.3), 0.055, 2), ProcMesh.xf(Vector3(0, deck + 0.06, NECK_Z + 0.01))))
 	v._mi(b, _rb(Vector3(0.22, 0.075, 0.03), 0.02, 1), pale, Vector3(0, deck + 0.065, NECK_Z - 0.135))
 	darks.append(ProcMesh.part(ProcMesh.cyl(0.07, 0.085, 0.06, 12), ProcMesh.xf(Vector3(0, deck + 0.14, NECK_Z))))
 	var neck: Node3D = v._node(b, Vector3(0, deck + 0.12, NECK_Z))
@@ -167,14 +185,14 @@ static func build(v: RobotVisual) -> void:
 		var ls: Array = []
 		for s: float in [-1.0, 1.0]:
 			ls.append(ProcMesh.part(ProcMesh.box(Vector3(0.004, 0.012, 0.78)), ProcMesh.xf(Vector3(s * (PX + PONTOON.x * 0.5 + 0.0075), 0.14, -0.01))))
-		v._mi(b, ProcMesh.merge(ls), v._glow(EYE, 1.3), Vector3.ZERO)
+		v._mi(b, _merge(v, "lights", ls), v._glow(EYE, 1.3), Vector3.ZERO)
 	if lk in ["salvage", "restored"]:
 		v._stencil(b, "SKM-%d" % (1 if lk == "salvage" else 2), Vector3(PX + PONTOON.x * 0.5 + 0.004, 0.075, 0.2), Vector3(0, 90, 0), 30, Color(0.95, 0.92, 0.84, 0.85))
 	# Net arm on the starboard shoulder.
 	var sh := Vector3(0.31, deck + 0.05, -0.02)
 	darks.append(ProcMesh.part(ProcMesh.cyl(0.07, 0.08, 0.05, 12), ProcMesh.xf(sh + Vector3(0, -0.025, 0))))
-	v._mi(b, ProcMesh.merge(darks), dark, Vector3.ZERO)
-	v._mi(b, ProcMesh.merge(corals), body, Vector3.ZERO)
+	v._mi(b, _merge(v, "darks", darks), dark, Vector3.ZERO)
+	v._mi(b, _merge(v, "corals", corals), body, Vector3.ZERO)
 	_arm(v, b, sh, body, dark, pole, hoop_mat, lk)
 	# Drips off the net (a few beads of water falling back into the lake).
 	var drip_mat := _plain(Color(0.78, 0.86, 0.9), 0.05, 0.0)
@@ -259,13 +277,13 @@ static func _pontoons(v: RobotVisual, b: Node3D, hull: Material, pale: Material,
 		var c := Vector3(s * PX, cy, 0)
 		if lk == "salvage" and s < 0.0:
 			continue
-		bands.append(ProcMesh.part(_rb(Vector3(PONTOON.x + 0.012, 0.04, PONTOON.z - 0.1), 0.02, 1), ProcMesh.xf(c + Vector3(0, 0.07, -0.01))))
-		hulls.append(ProcMesh.part(_rb(PONTOON, 0.1, 2), ProcMesh.xf(c)))
-		bots.append(ProcMesh.part(_rb(Vector3(PONTOON.x + 0.008, 0.1, PONTOON.z + 0.008), 0.06, 1), ProcMesh.xf(c + Vector3(0, -0.065, 0))))
+		bands.append(ProcMesh.part(_rm(Vector3(PONTOON.x + 0.012, 0.04, PONTOON.z - 0.1), 0.02, 1), ProcMesh.xf(c + Vector3(0, 0.07, -0.01))))
+		hulls.append(ProcMesh.part(_rm(PONTOON, 0.1, 2), ProcMesh.xf(c)))
+		bots.append(ProcMesh.part(_rm(Vector3(PONTOON.x + 0.008, 0.1, PONTOON.z + 0.008), 0.06, 1), ProcMesh.xf(c + Vector3(0, -0.065, 0))))
 	if not hulls.is_empty():
-		v._mi(b, ProcMesh.merge(hulls), hull, Vector3.ZERO)
-	v._mi(b, ProcMesh.merge(bots), bottom, Vector3.ZERO)
-	v._mi(b, ProcMesh.merge(bands), pale, Vector3.ZERO)
+		v._mi(b, _merge(v, "hulls", hulls), hull, Vector3.ZERO)
+	v._mi(b, _merge(v, "bots", bots), bottom, Vector3.ZERO)
+	v._mi(b, _merge(v, "bands", bands), pale, Vector3.ZERO)
 	if lk == "salvage":
 		# Port: a sun-bleached plastic drum with ribs, lashed on with rope; starboard: a patch plate.
 		var drum: Material = v._worn(Color(0.6, 0.68, 0.72), 0.78, 0.3, 0.6, 0.5)
@@ -274,14 +292,14 @@ static func _pontoons(v: RobotVisual, b: Node3D, hull: Material, pale: Material,
 			dparts.append(ProcMesh.part(ProcMesh.cyl(0.1, 0.112, 0.04, 14), ProcMesh.xf(Vector3(-PX, cy + 0.01, z2), Vector3(90, 0, 0))))
 		for z3: float in [-0.2, 0.2]:
 			dparts.append(ProcMesh.part(ProcMesh.torus(0.112, 0.126, 14, 3), ProcMesh.xf(Vector3(-PX, cy + 0.01, z3), Vector3(90, 0, 0))))
-		v._mi(b, ProcMesh.merge(dparts), drum, Vector3.ZERO)
+		v._mi(b, _merge(v, "dparts", dparts), drum, Vector3.ZERO)
 		var rope: Array = []
 		for z4: float in [-0.33, 0.33]:
 			rope.append(ProcMesh.part(ProcMesh.torus(0.118, 0.134, 14, 4), ProcMesh.xf(Vector3(-PX, cy + 0.01, z4), Vector3(90, 0, 0), Vector3(1.0, 1.0, 1.0))))
 		# A coil of spare rope on the bow.
 		rope.append(ProcMesh.part(ProcMesh.torus(0.035, 0.065, 14, 4), ProcMesh.xf(Vector3(0.17, deck + 0.012, -0.43), Vector3(0, 0, 0), Vector3(1.0, 0.7, 1.0))))
 		rope.append(ProcMesh.part(ProcMesh.torus(0.03, 0.058, 14, 4), ProcMesh.xf(Vector3(0.17, deck + 0.032, -0.43), Vector3(0, 0, 0), Vector3(1.0, 0.7, 1.0))))
-		v._mi(b, ProcMesh.merge(rope), _plain(Color(0.6, 0.5, 0.34), 0.95), Vector3.ZERO)
+		v._mi(b, _merge(v, "rope", rope), _plain(Color(0.6, 0.5, 0.34), 0.95), Vector3.ZERO)
 		v._mi(b, ProcMesh.box(Vector3(0.012, 0.1, 0.22)), v._worn(Color(0.48, 0.32, 0.22), 0.55, 0.85, 0.5, 0.4), Vector3(PX + PONTOON.x * 0.5 + 0.004, cy + 0.03, -0.18), Vector3(4, 0, 0))
 	return deck
 
@@ -330,7 +348,7 @@ static func _basket(v: RobotVisual, b: Node3D, deck: float, dark: Material, lk: 
 		for s2: float in [-1.0, 1.0]:
 			for s3: float in [-1.0, 1.0]:
 				slats.append(ProcMesh.part(ProcMesh.box(Vector3(0.035, h, 0.035)), ProcMesh.xf(c + Vector3(s2 * (hx - 0.005), h * 0.5, s3 * (hz - 0.005)))))
-		v._mi(b, ProcMesh.merge(slats), v._wood(0.45), Vector3.ZERO)
+		v._mi(b, _merge(v, "slats", slats), v._wood(0.45), Vector3.ZERO)
 		return
 	for s2: float in [-1.0, 1.0]:
 		for s3: float in [-1.0, 1.0]:
@@ -342,7 +360,7 @@ static func _basket(v: RobotVisual, b: Node3D, deck: float, dark: Material, lk: 
 	for s: float in [-1.0, 1.0]:
 		walls.append(ProcMesh.part(ProcMesh.box(Vector3(0.002, h, BASKET.z)), ProcMesh.xf(c + Vector3(s * hx, h * 0.5, 0))))
 		walls.append(ProcMesh.part(ProcMesh.box(Vector3(BASKET.x, h, 0.002)), ProcMesh.xf(c + Vector3(0, h * 0.5, s * hz))))
-	var wm := v._mi(b, ProcMesh.merge(walls), _net(Color(0.16, 0.2, 0.19), Vector2(14, 6)), Vector3.ZERO)
+	var wm := v._mi(b, _merge(v, "walls", walls), _net(Color(0.16, 0.2, 0.19), Vector2(14, 6)), Vector3.ZERO)
 	wm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -350,7 +368,7 @@ static func _basket(v: RobotVisual, b: Node3D, deck: float, dark: Material, lk: 
 static func _paddle(v: RobotVisual, b: Node3D, deck: float, pale: Material, lk: String, darks: Array, corals: Array) -> void:
 	var c := Vector3(0, 0.095, 0.47)
 	var r: float = 0.13
-	corals.append(ProcMesh.part(_rb(Vector3(0.38, 0.05, 0.3), 0.022, 1), ProcMesh.xf(Vector3(0, deck - 0.045, c.z - 0.01))))
+	corals.append(ProcMesh.part(_rm(Vector3(0.38, 0.05, 0.3), 0.022, 1), ProcMesh.xf(Vector3(0, deck - 0.045, c.z - 0.01))))
 	for s: float in [-1.0, 1.0]:
 		darks.append(ProcMesh.part(ProcMesh.cyl(0.035, 0.035, 0.05, 10), ProcMesh.xf(Vector3(s * 0.165, c.y, c.z), Vector3(0, 0, 90))))
 	var wheel := v._node(b, c)
@@ -360,7 +378,7 @@ static func _paddle(v: RobotVisual, b: Node3D, deck: float, pale: Material, lk: 
 	for k: int in 6:
 		var a: float = k * TAU / 6.0
 		parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.27, 0.1, 0.014)), ProcMesh.xf(Vector3(0, sin(a), cos(a)) * (r - 0.05), Vector3(rad_to_deg(-a) + 90.0, 0, 0))))
-	v._mi(wheel, ProcMesh.merge(parts), v._wood(0.5) if lk == "salvage" else pale, Vector3.ZERO)
+	v._mi(wheel, _merge(v, "paddle", parts), v._wood(0.5) if lk == "salvage" else pale, Vector3.ZERO)
 
 
 ## Mk IV: a ducted fan on a strut at the stern.
@@ -372,7 +390,7 @@ static func _fan(v: RobotVisual, b: Node3D, deck: float, dk: Material, pale: Mat
 	var blades: Array = [ProcMesh.part(ProcMesh.sphere(0.03, 8, 4))]
 	for k: int in 5:
 		blades.append(ProcMesh.part(ProcMesh.box(Vector3(0.045, 0.006, 0.07)), ProcMesh.xf(Vector3(sin(k * TAU / 5.0), 0, cos(k * TAU / 5.0)) * 0.06, Vector3(0, k * 72.0, 28))))
-	v._mi(spin, ProcMesh.merge(blades), pale, Vector3.ZERO)
+	v._mi(spin, _merge(v, "blades", blades), pale, Vector3.ZERO)
 
 
 ## The net arm: a turret on the shoulder (yaw), a boom (lift), a wrist that keeps the hoop level
@@ -390,7 +408,7 @@ static func _arm(v: RobotVisual, b: Node3D, sh: Vector3, body: Material, dark: M
 		ProcMesh.part(ProcMesh.cyl(0.021, 0.021, BOOM_L - 0.2, 8), ProcMesh.xf(Vector3(0.2 + (BOOM_L - 0.2) * 0.5, 0, 0), Vector3(0, 0, 90))),
 		ProcMesh.part(ProcMesh.sphere(0.026, 8, 4), ProcMesh.xf(Vector3(BOOM_L, 0, 0))),
 	]
-	v._mi(slide, ProcMesh.merge(arm_parts), pole, Vector3.ZERO)
+	v._mi(slide, _merge(v, "arm_parts", arm_parts), pole, Vector3.ZERO)
 	var wrist := v._node(slide, Vector3(BOOM_L, 0, 0))
 	var hc := Vector3(HOOP_OFF, 0, 0)
 	var hoop := v._node(wrist, Vector3.ZERO)
@@ -398,19 +416,19 @@ static func _arm(v: RobotVisual, b: Node3D, sh: Vector3, body: Material, dark: M
 		ProcMesh.part(ProcMesh.torus(HOOP_R - 0.016, HOOP_R + 0.016, 20, 5), ProcMesh.xf(hc, Vector3.ZERO, Vector3(1.0, 1.0, 0.92 if lk == "salvage" else 1.0))),
 		ProcMesh.part(ProcMesh.cyl(0.012, 0.012, 0.05, 6), ProcMesh.xf(Vector3(0.012, 0, 0), Vector3(0, 0, 90))),
 	]
-	v._mi(hoop, ProcMesh.merge(ring_parts), hoop_mat, Vector3.ZERO)
+	v._mi(hoop, _merge(v, "ring_parts", ring_parts), hoop_mat, Vector3.ZERO)
 	# The three cork floats are lashed to the rim. Open gaps between them leave the
 	# wear on the original hoop visible, particularly on the salvaged net.
 	var floats: Array = []
 	var oval := 0.92 if lk == "salvage" else 1.0
 	for angle: float in [-1.22, 0.0, 1.22]:
 		var buoy := ProcMesh.xf(hc + Vector3(cos(angle), 0, -sin(angle) * oval) * HOOP_R, Vector3(0, rad_to_deg(angle), 0))
-		floats.append(ProcMesh.part(_rb(Vector3(0.051, 0.047, 0.106), 0.018, 1), buoy, Color("#ff862d")))
+		floats.append(ProcMesh.part(_rm(Vector3(0.051, 0.047, 0.106), 0.018, 1), buoy, Color("#ff862d")))
 		floats.append(ProcMesh.part(ProcMesh.box(Vector3(0.053, 0.049, 0.024)), buoy, Color("#ffefc9")))
 	var cork := _plain(Color.WHITE, 0.47)
 	cork.vertex_color_use_as_albedo = true
 	cork.vertex_color_is_srgb = true
-	v._mi(hoop, ProcMesh.merge(floats), cork, Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	v._mi(hoop, _merge(v, "floats", floats), cork, Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var bag := v._mi(hoop, ProcMesh.hemisphere(HOOP_R - 0.006, 12, 4), _net(Color(0.15, 0.19, 0.18), Vector2(10, 4)), hc, Vector3(180, 0, 0), Vector3(1.0, 0.95, 1.0 if lk != "salvage" else 0.92))
 	bag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var catch_ := WetSalvage.new()

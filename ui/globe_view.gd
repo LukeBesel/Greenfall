@@ -306,9 +306,9 @@ func _ready() -> void:
 			RoleMark.Swatch.on(r)
 	_blind = UITheme.colorblind()
 	Settings.changed.connect(_follow_palette)
-	_age = UITheme.label("", 13, UITheme.MUTED)
+	_age = UITheme.label("", 14, UITheme.MUTED)
 	b1.add_child(_age)
-	_ark = UITheme.label("", 13, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
+	_ark = UITheme.label("", 14, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
 	b1.add_child(_ark)
 	_resurvey = Button.new()
 	_resurvey.custom_minimum_size = Vector2(0, 38)
@@ -375,7 +375,7 @@ func _ready() -> void:
 	_holo_button(_find_btn)
 	_find_btn.pressed.connect(find_lumi)
 	_controls.add_child(_find_btn)
-	CloseButton.inline(_controls, tr("Close"), func() -> void: CloseButton.send(self, "open_globe"))
+	MouseClose.inline(_controls, tr("Close"), func() -> void: MouseClose.send(self, "open_globe"))
 	_top_plate = top
 	_left_card = left
 	left.minimum_size_changed.connect(_fit_survey)
@@ -467,7 +467,7 @@ static func _legend_entry(mark: Control, text: String) -> HBoxContainer:
 	var entry := HBoxContainer.new()
 	entry.add_theme_constant_override("separation", 6)
 	entry.add_child(mark)
-	entry.add_child(UITheme.label(text, 13, UITheme.MUTED))
+	entry.add_child(UITheme.label(text, 14, UITheme.MUTED))
 	return entry
 
 
@@ -494,7 +494,7 @@ func _holo_card(title: String, width: float, subtitle: String) -> Array:
 	tv.add_theme_constant_override("separation", 0)
 	head.add_child(tv)
 	tv.add_child(UITheme.label(title, 20, CREAM))
-	tv.add_child(UITheme.label(subtitle, 13, UITheme.MUTED))
+	tv.add_child(UITheme.label(subtitle, 14, UITheme.MUTED))
 	body.add_child(_hairline())
 	return [pc, body]
 
@@ -599,7 +599,7 @@ func _refresh_hubs() -> void:
 		c.queue_free()
 	var ready_: bool = rocket_ready.call()
 	if not ready_:
-		var l := UITheme.label(str(rocket_lock_text.call()), 13, UITheme.MUTED)
+		var l := UITheme.label(str(rocket_lock_text.call()), 14, UITheme.MUTED)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_hub_list.add_child(l)
 	var here: Vector3 = planet.grid.centers[planet.hubs[current_hub]]
@@ -620,7 +620,7 @@ func _refresh_hubs() -> void:
 		vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		vb.add_theme_constant_override("separation", 0)
 		vb.add_child(UITheme.label(nm, 15, Color.WHITE))
-		vb.add_child(UITheme.label(tr("%d sectors away") % int(km * 1000.0 / 17.3), 12, UITheme.MUTED))
+		vb.add_child(UITheme.label(tr("%d sectors away") % int(km * 1000.0 / 17.3), 14, UITheme.MUTED))
 		hb.add_child(vb)
 		var b := Button.new()
 		b.text = tr("Launch")
@@ -649,7 +649,7 @@ func fly(from_hub: int, to_hub: int, duration: float) -> void:
 	_drag = false
 	_spin = Vector2.ZERO
 	_homing = false
-	Audio.play("whoosh", 0.5, -4.0)
+	Audio.play("whoosh", 0.5, -14.0)
 
 
 ## Open, and not in the middle of a flight.

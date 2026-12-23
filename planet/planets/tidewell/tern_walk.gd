@@ -14,6 +14,7 @@ const RUN_MS: Vector2 = Vector2(2.4, 6.5)  # right behind him; when he gets ahea
 const DIRTY_COST: float = 3.0  # a hex to clear counts as this many clean ones
 const WET_COST: float = 1.5  # they paddle, but would rather walk
 const FLY_M: float = 11.0
+const ASK_S: float = 0.5  # held up by trash, they look for a way round it this often
 const ROW_EVEN_M: float = 0.4  # the ground under the nest boxes differs by no more than this
 
 var _nest: Node3D
@@ -25,6 +26,7 @@ var _track: Array[Vector3] = []  # Lumi's steps, oldest first; the first chick s
 var _tail: Array[Vector3] = []  # where the first chick has been, newest first
 var _waits: bool = false
 var _safe: int = 0  # so many of the next steps are a way round that was looked for: not asked again
+var _asked: float = -ASK_S  # when a way round was last looked for
 var _way: Array[int] = []
 var _look: float = 0.0
 var _peep: float = 0.0
@@ -122,7 +124,7 @@ func _call(k: int) -> void:
 	_safe = 0
 	_way.clear()
 	_look = 0.0
-	Audio.play("pop", 1.7, -6.0)
+	Audio.play("tw_mail_chicks")
 
 
 # --- The walk ------------------------------------------------------------------------------------
@@ -171,7 +173,9 @@ func _run(delta: float, away: float) -> void:
 	while left > 0.0 and _track.size() > 1 and _track[0].distance_to(lumi.global_position) > 1.6:
 		if _safe <= 0 and not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
 			_peeps()
-			_track.assign(_round_it() if not round else [_track[0]] as Array[Vector3])
+			var ask: bool = not round and _t - _asked >= ASK_S
+			_track.assign(_round_it() if ask else [_track[0]] as Array[Vector3])
+			_asked = _t if ask else _asked
 			round = true
 			_safe = _track.size() - 1
 			if _track.size() < 2:
@@ -224,9 +228,9 @@ func _all_clean(leg: Array[Vector3]) -> bool:
 
 
 func _peeps() -> void:
-	if _t - _peep > 2.5:
-		_peep = _t
-		Audio.play("pop", 1.9, -10.0)
+	if _t > _peep:  # now and then, never a beat
+		_peep = _t + randf_range(8.0, 14.0)
+		Audio.play("tw_mail_chicks")
 
 
 ## Each chick stands on the first one's track, a little behind the one before it, and waddles.
@@ -267,7 +271,7 @@ func _come_home() -> void:
 	_birds.clear()
 	jobs.call("count_done", k)
 	_dress_nest()
-	Audio.play("ding", 1.2 + 0.08 * k, -5.0)
+	Audio.play("tw_mail_chicks_home")
 	Vfx.burst("dust", _nest.global_position + _nest.global_basis.y * 0.7, FxPalette.dust(0.3), 0.7)
 
 

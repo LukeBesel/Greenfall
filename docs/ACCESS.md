@@ -17,7 +17,7 @@ Ask these, not the fields, where the game reads them:
 - Boost as a toggle, the full jump from a tap and the mouse alone live in `planet/sphere/sphere_input.gd`
   ("One hand, or the mouse alone"); the mouse's action bar is `ui/mouse_bar.gd`. Anything that takes Lumi
   away without a screen calls `SphereInput.clear_toggles()`. Never fake a key with `Input.action_press`.
-- `CloseButton.add(...)` (`ui/close_button.gd`): the Close or Skip button of a screen that only a key closes.
+- `MouseClose.add(...)` and `MouseClose.inline(...)` (`ui/mouse_close.gd`): the Close or Skip button of a screen that only a key closes.
 - `PuzzleHelp`: how forgiving a puzzle is and whether it may be skipped ([PUZZLE_HELP.md](PUZZLE_HELP.md)).
 - `SphereInput.look_signs()`: what a look is multiplied by (both inverts, vertical look speed), in every view.
 

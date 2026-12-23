@@ -340,8 +340,8 @@ class Run:
         desk = data("workbench")["tiers"]
         if self.base >= 2 and "Research Desk" not in self.owned:
             add("Research Desk", desk[2]["cost"], lambda: self.owned.add("Research Desk"))
-        if self.base >= 3 and "Research Desk" in self.owned and "Request Board" not in self.owned:
-            add("Request Board", desk[3]["cost"], lambda: self.owned.add("Request Board"))
+        if self.base >= 3 and "Research Desk" in self.owned and "Requests Board" not in self.owned:
+            add("Requests Board", desk[3]["cost"], lambda: self.owned.add("Requests Board"))
         if "Research Desk" in self.owned and len(self.queue) < data("research")["max_queue"]:
             waiting = {q[0] for q in self.queue}
             for uid, n in STUDIES.items():

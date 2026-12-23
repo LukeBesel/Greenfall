@@ -134,7 +134,7 @@ func _setup_globe(data: Dictionary) -> void:
 	for s: Dictionary in Outposts.plan_cells(self, f, frame_cells, {}, hub_index):  # keep off the outpost slabs
 		avoid.append(s["pos"] as Vector3)
 	await BuildBudget.check("eggs:outposts")
-	var plan: Array[Dictionary] = plan_spots_cells(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)
+	var plan: Array[Dictionary] = plan_spots_cells(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31, true)
 	if "vending" in ids and PlanetCfg.current_or() == "verdance" and so is SliceOrbit:
 		var globe := (so as SliceOrbit).globe
 		var site: SitePrefab = globe.site_manager.prefab(hub_index) if globe and globe.site_manager else null
@@ -211,7 +211,7 @@ func _move_road_vending(town: VerdanceSite, f: SphereField, plan: Array[Dictiona
 
 ## plan_spots for a globe hub region, in `frame`'s local metres (+Y up): open, clean-able land away
 ## from the yard, wrecks, heaps, water and each other. Deterministic per hub.
-static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int) -> Array[Dictionary]:
+static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int, widen: bool = false) -> Array[Dictionary]:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v
 	var used: Array[Vector3] = avoid.duplicate()
@@ -234,39 +234,54 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 		var has_final: bool = d.has("final")
 		var min_r: float = maxf(15.0, float(d.get("min_spawn_dist", 0.0)))
 		for part: int in n_parts + (1 if has_final else 0):
-			var best := Vector3.INF
-			var best_hex: int = -1
-			for attempt: int in 120:
-				var hid: int = hexes[r.randi() % hexes.size()]
-				var c: Vector3 = frame.to_local(f.hex_center(hid))
-				var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
-				if f.hex_hub[hid] != 0:
-					continue  # [o168] after the draws: the same stream whichever cells are hub ground
-				var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
-				if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
-					continue
-				if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
-					continue  # [v3city] not inside a town building or a parked wreck
-				var min_d: float = 9.0 if attempt < 70 else 5.0
-				var clash: bool = false
-				for u: Vector3 in used + lms:
-					if Vector2(u.x - p.x, u.z - p.z).length() < min_d:
-						clash = true
-						break
-				if clash:
-					continue
-				var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
-				if tr_ and tr_.reach(wp) != "":
-					continue
-				best = frame.to_local(wp)
-				best_hex = hid
-				break
-			if best == Vector3.INF:
+			var got: Array = _open_spot(frame, f, hexes, r, 120, min_r, [9.0, 5.0], used + lms)
+			# No room: look longer, closer to the others and to the pad, on a draw of its own so that
+			# every other find keeps its spot.
+			var wide := RandomNumberGenerator.new()
+			wide.seed = hash([seed_v, egg_id, part])
+			for step: Array in (WIDER if widen else []):
+				if got.is_empty():
+					got = _open_spot(frame, f, hexes, wide, 500, minf(min_r, float(step[0])), [step[1]], used + lms)
+			if got.is_empty():
+				if widen:
+					push_warning("[eggs] no spot for %s part %d" % [egg_id, part])
 				continue
+			var best: Vector3 = got[0]
+			var best_hex: int = got[1]
 			used.append(best)
 			var yaw: float = atan2(-best.x, -best.z) + r.randf_range(-0.35, 0.35)  # facing back toward the hub
 			out.append({"id": egg_id, "part": part, "final": has_final and part == n_parts, "pos": best, "yaw": yaw, "hex": best_hex})
 	return out
+
+
+## Where the search goes on when a find has no spot: [metres from the pad at least, metres between finds].
+const WIDER: Array = [[1000.0, 5.0], [15.0, 3.5], [10.0, 2.5]]
+
+
+## One spot on open land: [position in `frame`, its hex], or [] after `tries`. `apart`: the room between
+## finds, first the wide one, then (after 70 tries) the last.
+static func _open_spot(frame: Node3D, f: SphereField, hexes: Array[int], r: RandomNumberGenerator, tries: int, min_r: float, apart: Array, taken: Array[Vector3]) -> Array:
+	for attempt: int in tries:
+		var hid: int = hexes[r.randi() % hexes.size()]
+		var c: Vector3 = frame.to_local(f.hex_center(hid))
+		var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
+		if f.hex_hub[hid] != 0:
+			continue  # [o168] after the draws: the same stream whichever cells are hub ground
+		if Vector2(p.x, p.z).length() > HubFrame.SLEEP_M - 20.0:
+			continue  # the base's finds go to sleep out there: it would vanish as Lumi walks up
+		var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
+		if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
+			continue
+		if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
+			continue  # [v3city] not inside a town building or a parked wreck
+		var min_d: float = float(apart[0] if attempt < 70 else apart[-1])
+		if taken.any(func(u: Vector3) -> bool: return Vector2(u.x - p.x, u.z - p.z).length() < min_d):
+			continue
+		var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
+		if tr_ and tr_.reach(wp) != "":
+			continue
+		return [frame.to_local(wp), hid]
+	return []
 
 
 # --- Placement (pure, deterministic) -------------------------------------------------
@@ -682,6 +697,7 @@ func _process(delta: float) -> void:
 	_tick = 0.0
 	var pp: Vector3 = world.patch.global_position
 	update_jukebox(pp)  # [eggs2]
+	_out_of_walls(dt)
 	for e: Dictionary in placed:
 		var n: Node3D = e["node"]
 		if not n.visible:
@@ -709,6 +725,33 @@ func _process(delta: float) -> void:
 			_ring_cd = 7.0
 			Audio.play("phone_ring", 1.0, -8.0)
 			_wobble(n.get_node_or_null("Anim"), 0.06)
+
+
+var _walls_t: float = 0.0
+var _walls_known: int = 0  # the version of the town's footprints the finds were last checked against
+
+
+## A town can finish building after its finds are laid (a flight lands on both at once): one that ends
+## up inside a house moves to the nearest open ground, as the memory shards do.
+func _out_of_walls(dt: float) -> void:
+	_walls_t -= dt
+	if _walls_t > 0.0 or _placing_eggs or not (world.get("field") is SphereField):
+		return
+	_walls_t = 2.0
+	var t: TargetReach = TargetReach.for_world(world, true)
+	if t == null or t.keep_out == null or t.keep_out.version == _walls_known:
+		return
+	_walls_known = t.keep_out.version
+	for e: Dictionary in placed:
+		var n: Node3D = e["node"]
+		if not t.keep_out.in_building(n.global_position.normalized()):
+			continue
+		var at: Vector3 = t.open_spot(n.global_position)
+		n.position = to_local(at)
+		var h: int = world.field.hex_at(at)
+		if world.field.hex_hub[h] == 0:
+			e["hex"] = h
+		print("[eggs] %s %d stood in a building: moved" % [e["id"], int(e["part"])])
 
 
 var _glint_t: float = 0.0
