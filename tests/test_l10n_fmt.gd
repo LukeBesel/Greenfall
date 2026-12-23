@@ -63,7 +63,7 @@ func test_research_effect_lines() -> void:
 	assert_true("+10% Scoopie speed" in Research.effect_lines("salvage_logic"), str(Research.effect_lines("salvage_logic")))
 	assert_eq(L10nFmt.stat_effect("2", false, "", "tank"), "+2 tank")
 	TranslationServer.set_locale("fr")
-	assert_eq(L10nFmt.stat_effect("10", true, "Scoopie", "vitesse"), "+10 % de vitesse pour Scoopie")
+	assert_eq(L10nFmt.stat_effect("10", true, "Scoopie", "vitesse"), "+10\u00a0% de vitesse pour Scoopie")
 	TranslationServer.set_locale("de")
 	var de: Array[String] = Research.effect_lines("salvage_logic")
 	assert_false(de.is_empty())
