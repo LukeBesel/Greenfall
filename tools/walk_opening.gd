@@ -250,6 +250,11 @@ static func _intro() -> void:
 	if intro == null or not intro.running:
 		print("%s note: no intro this run (--no-intro or a save)" % TAG)
 		return
+	if DevHooks.has("rusher"):  # tools/rusher.gd hammers Esc from the first frame
+		(load("res://tools/rusher.gd") as GDScript).call("attach", _tree)
+		await _wait(func() -> bool: return not intro.busy(), 60.0)
+		_check(not intro.busy() and _input_on(), "intro: a hammered Esc skips it and gives the controls")
+		return
 	await _secs(4.0)
 	if _reloads:  # the intro has no pause menu (Esc skips it): the window is closed mid-film
 		var saved: String = "intro_done=%s brief=%s" % [str(GameState.flags.get("intro_done", false)), str(GameState.flags.get("onboard_brief", false))]
@@ -2263,7 +2268,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		_hold_action("move_back", z > n * 0.4)
 		_hold_action("move_forward", z < -n * 0.4)
 		_hold_action("scoop", scoop and d.length() < 3.0)
-		if DevHooks.has("hurry"):  # a player in a hurry: boost held on open stretches, let go near things
+		if DevHooks.has("hurry") or DevHooks.has("rusher"):  # a player in a hurry: boost held on open stretches, let go near things
 			_hold_action("boost", d.length() > 10.0 and side <= 0.0)
 		if _full:
 			_hold_action("jump", _gt() < hop_until)

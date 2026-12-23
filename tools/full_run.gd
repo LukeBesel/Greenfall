@@ -14,10 +14,12 @@ extends RefCounted
 ## asked for, at every stop, with nothing kept back for the next town.
 ## --full-run-random=SECONDS: that long of random keys and clicks (tools/random_player.gd) before each town
 ## and at every whole percent, then the normal player goes on. --full-clean: tools/full_clean.gd.
+## --rusher[=tools|crew|leave]: a player in a hurry (tools/rusher.gd).
 
 const Towns := preload("res://tools/walk_opening_garden.gd")
 const Route := preload("res://tools/walk_opening_route.gd")
 const RandomPlayer := preload("res://tools/random_player.gd")
+const Rusher := preload("res://tools/rusher.gd")
 const TAG := "[full-run]"
 const MAX_SLIPS: int = 12
 const RESEARCH: Array[String] = ["soil_survey", "water_testing", "salvage_logic", "big_tanks", "seedling_blueprint", "drip_blueprint"]
@@ -46,6 +48,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	WalkOpening._tree = so.w.get_tree()
 	EventBus.cube_made.connect(WalkOpening._measure_press)
 	EventBus.toast.connect(func(t: String, _k: String) -> void: WalkOpening._toasts.append(t))
+	Rusher.attach(WalkOpening._tree)
 	await Loader.wait_done()
 	if not await WalkOpening._bind(so):
 		print("%s FAIL: no Lumi" % TAG)
@@ -69,6 +72,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	if DevHooks.has("slow-player"):
 		print("%s slow player: %.1f min of pauses and wrong turns in this process" % [TAG, WalkOpening._lingered / 60.0])
 	print("%s %.1f min  end: %s" % [TAG, FullRunLog.now_min(), FullRunLog.status(WalkOpening._so)])
+	Rusher.report()
 	for s: String in _slips:
 		print("%s slip: %s" % [TAG, s])
 	print("%s %s" % [TAG, "PASS" if WalkOpening._fails.is_empty() else "FAIL: " + "; ".join(WalkOpening._fails)])
@@ -442,7 +446,7 @@ static func _card() -> Dictionary:
 
 ## The old TV the goal card leads to now, or null.
 static func _card_tv() -> VisionTvs:
-	if _card().get("cue", "") != "vision":
+	if Rusher.on() or _card().get("cue", "") != "vision":
 		return null
 	return WalkOpening._so.hub_frame.node(VisionTvs.HOST_KEY) as VisionTvs
 
@@ -492,6 +496,8 @@ static func _can(price: Dictionary) -> bool:
 static func _next_buy() -> Dictionary:
 	if DevHooks.has("full-run-spender"):
 		return _worst_buy()
+	if Rusher.on():
+		return Rusher.next_buy(func(price: Dictionary) -> bool: return _can(_with_reserve(price)), _skip_buys, _local)
 	var out: Array[Dictionary] = []
 	var w := WalkOpening._w
 	var hub := w.get("hub") as Hub
@@ -761,6 +767,8 @@ static func _ending() -> void:
 		await _free_play()
 		return
 	print("%s %.1f min  %.2f%% clean, the way onward: blocker '%s'" % [TAG, FullRunLog.now_min(), _pct() * 100.0, Homeward.departure_blocker(0)])
+	if Rusher.on() and Rusher.mode() == "leave" and VerdanceEnding.step() == "":
+		await Rusher.leave_now()
 	if VerdanceEnding.owes_rest():  # closed after the film: the numbers, credits or card come back
 		print("%s the save still owes the end of the ending, from step '%s'" % [TAG, VerdanceEnding.step()])
 		await _after_film()
@@ -794,6 +802,12 @@ static func _ending() -> void:
 	if not WalkOpening._fails.is_empty():
 		return
 	print("%s %.1f min  the film plays" % [TAG, FullRunLog.now_min()])
+	if Rusher.on():
+		await Rusher.through_the_ending()
+		print("%s %.1f min  free play after the ending: %s" % [TAG, FullRunLog.now_min(), FullRunLog.status(WalkOpening._so)])
+		if WalkOpening._fails.is_empty():
+			await _free_play()
+		return
 	if DevHooks.has("full-run-skip"):
 		await WalkOpening._secs(4.0)
 		await WalkOpening._key_tap(KEY_ESCAPE)
