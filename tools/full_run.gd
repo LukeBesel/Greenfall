@@ -10,6 +10,7 @@ extends RefCounted
 ## ending (--full-run-skip skips the film with Esc) and keeps playing after it.
 ## --full-run-stop=PCT saves and stops there. A walk that gets stuck is printed as SLIP and tried again,
 ## at most MAX_SLIPS times.
+## --pad-only: the same run on a controller alone (tools/pad_only.gd).
 ## --full-run-spender: a player who buys badly. Every cube and Part goes into whatever costs most and is not
 ## asked for, at every stop, with nothing kept back for the next town.
 ## --full-run-random=SECONDS: that long of random keys and clicks (tools/random_player.gd) before each town
@@ -46,6 +47,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	WalkOpening._reloads = true
 	WalkOpening._ts = maxf(Engine.time_scale, 1.0)
 	WalkOpening._tree = so.w.get_tree()
+	PadOnly.start(WalkOpening._tree)
 	EventBus.cube_made.connect(WalkOpening._measure_press)
 	EventBus.toast.connect(func(t: String, _k: String) -> void: WalkOpening._toasts.append(t))
 	Rusher.attach(WalkOpening._tree)
@@ -67,6 +69,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	await _play()
 	WalkOpening._release_all()
+	PadOnly.finish()
 	WalkOpening._check(VerdanceEnding.onward_done() or DevHooks.has("full-run-stop") or DevHooks.has("full-run-towns"), "the run reached free play after the ending")
 	_save("end")
 	if DevHooks.has("slow-player"):
@@ -814,12 +817,12 @@ static func _ending() -> void:
 	await _after_film()
 
 
-static func _after_film() -> void:
-	await WalkOpening._wait(func() -> bool: return _find(EndingStats) != null, 400.0)
+## The ending's numbers: they wait for a press. False when the run cannot go on from here.
+static func _numbers() -> bool:
 	var stats := _find(EndingStats) as EndingStats
 	WalkOpening._check(stats != null, "the numbers follow the film")
 	if stats == null:
-		return
+		return false
 	await _real(6.0)
 	var said: PackedStringArray = []
 	for l: Node in stats.find_children("*", "Label", true, false):
@@ -829,8 +832,16 @@ static func _after_film() -> void:
 	if DevHooks.has("full-run-quit-at-numbers"):  # the game is killed here; the next start must go on with the numbers
 		print("%s killed at the numbers, step '%s'" % [TAG, VerdanceEnding.step()])
 		OS.kill(OS.get_process_id())
-		return
+		return false
 	await WalkOpening._key_tap(KEY_ENTER)
+	return true
+
+
+static func _after_film() -> void:
+	await WalkOpening._wait(func() -> bool: return _find(EndingStats) != null or _find(CreditsRoll) != null, 400.0)
+	if _find(EndingStats) != null or _find(CreditsRoll) == null:  # else the save was left at the credits
+		if not await _numbers():
+			return
 	await _until(func() -> bool: return _find(CreditsRoll) != null, 20.0)
 	WalkOpening._check(_find(CreditsRoll) != null, "the credits follow the numbers")
 	if not WalkOpening._fails.is_empty():

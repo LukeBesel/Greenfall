@@ -304,7 +304,8 @@ func _ask_name(n: int) -> void:
 	entry.focus_neighbor_bottom = entry.get_path_to(buttons[1])
 	for button: Button in buttons:
 		button.focus_neighbor_top = button.get_path_to(entry)
-	entry.call_deferred("grab_focus")
+	# A controller cannot type: A on the name box did nothing, so PLAY seemed dead there.
+	(buttons[1] if Settings.last_input_pad else entry).call_deferred("grab_focus")
 
 
 static func start_new_game(pilot_name: String = "") -> bool:
