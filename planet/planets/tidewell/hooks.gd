@@ -23,6 +23,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	grove.set("mail", mail)
 	(mail.get("parts") as Dictionary)["grove"] = grove
 	host.add_child(grove)
+	var lost: Node3D = (load("res://planet/planets/tidewell/lost_run.gd") as GDScript).new()
+	lost.set("mail", mail)
+	(mail.get("parts") as Dictionary)["ferry"] = lost
+	host.add_child(lost)
+	if DevHooks.has("autoplay") or DevHooks.has("tw-lost"):  # dev: a test player's hands on its screens
+		host.add_child((load("res://tools/tw_lost_hands.gd") as GDScript).new())
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
@@ -33,6 +39,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_mail_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-grove"):  # dev: plays the walking forest (tools/tw_grove_preview.gd)
 		host.add_child((load("res://tools/tw_grove_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-lost"):  # dev: plays the lost ferry (tools/tw_lost_preview.gd)
+		host.add_child((load("res://tools/tw_lost_preview.gd") as GDScript).new())
 	return node
 
 

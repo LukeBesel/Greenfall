@@ -65,6 +65,13 @@
       "done": "Five islets are green, and their roots keep the sea clean."
     },
     {
+      "id": "tw_lost",
+      "title": "The lost ferry",
+      "starts_at": "tw_lost_log",
+      "line": "The last ferry sailed into the fog. Let's find out where it went.",
+      "done": "The Marigold's bell hangs at the dock. Everyone got home."
+    },
+    {
       "id": "tw_tide",
       "title": "The tide comes in",
       "starts_at": "tw_drive_6",
