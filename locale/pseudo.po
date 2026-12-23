@@ -884,35 +884,35 @@ msgstr "[Àñð ļôôķ ûþ. Ţĥé šķý çàmé ôûţ ţô ļîšţéñ. ~
 msgid "%s   answer the harbour radio"
 msgstr "[%s   àñšŵéŕ ţĥé ĥàŕbôûŕ ŕàðîô ~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:308
+#: planet/planets/tidewell/mail_run.gd:333
 msgid "%s   step off"
 msgstr "[%s   šţéþ ôƒƒ ~~]"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   get the mail boat going"
 msgstr "[%s   ĝéţ ţĥé màîļ bôàţ ĝôîñĝ ~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   take the wheel"
 msgstr "[%s   ţàķé ţĥé ŵĥééļ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:389
+#: planet/planets/tidewell/mail_run.gd:416
 msgid "%s   haul the sack aboard"
 msgstr "[%s   ĥàûļ ţĥé šàçķ àbôàŕð ~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:394
+#: planet/planets/tidewell/mail_run.gd:421
 msgid "%s   right the bell buoy"
 msgstr "[%s   ŕîĝĥţ ţĥé béļļ bûôý ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   open the letter box"
 msgstr "[%s   ôþéñ ţĥé ļéţţéŕ bôx ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   post the letter"
 msgstr "[%s   þôšţ ţĥé ļéţţéŕ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:473
+#: planet/planets/tidewell/mail_run.gd:500
 msgid "A postcard: %s"
 msgstr "[À þôšţçàŕð: %s ~~]"
 
@@ -25295,8 +25295,8 @@ msgid "The mail boat"
 msgstr "[Ţĥé màîļ bôàţ ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker and press E."
-msgstr "[Îţ ļîéš ôñ ţĥé ŵàţéŕ ôƒƒ ýôûŕ ƒîŕšţ bàšé. Fôļļôŵ ţĥé màŕķéŕ àñð þŕéšš É. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "[Îţ ļîéš ôñ ţĥé ŵàţéŕ ôƒƒ ýôûŕ ƒîŕšţ bàšé. Fôļļôŵ ţĥé màŕķéŕ ţô îţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
 msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."

@@ -887,35 +887,35 @@ msgstr "上も見て。空が聞きに来てくれたよ。"
 msgid "%s   answer the harbour radio"
 msgstr "%s   港の無線に応答する"
 
-#: planet/planets/tidewell/mail_run.gd:308
+#: planet/planets/tidewell/mail_run.gd:333
 msgid "%s   step off"
 msgstr "%s   船を降りる"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   get the mail boat going"
 msgstr "%s   郵便船を動かす"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   take the wheel"
 msgstr "%s   舵をとる"
 
-#: planet/planets/tidewell/mail_run.gd:389
+#: planet/planets/tidewell/mail_run.gd:416
 msgid "%s   haul the sack aboard"
 msgstr "%s   郵便袋を引き上げる"
 
-#: planet/planets/tidewell/mail_run.gd:394
+#: planet/planets/tidewell/mail_run.gd:421
 msgid "%s   right the bell buoy"
 msgstr "%s   鐘のブイを起こす"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   open the letter box"
 msgstr "%s   ポストを開ける"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   post the letter"
 msgstr "%s   手紙を入れる"
 
-#: planet/planets/tidewell/mail_run.gd:473
+#: planet/planets/tidewell/mail_run.gd:500
 msgid "A postcard: %s"
 msgstr "絵はがき：%s"
 
@@ -25269,8 +25269,8 @@ msgid "The mail boat"
 msgstr "郵便船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker and press E."
-msgstr "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。"
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "最初の拠点の沖に浮かんでいるよ。マーカーをたどって行こう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
 msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
@@ -25519,6 +25519,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "It lies on the water off your first base. Follow the marker and press E."
+#~ msgstr "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。"
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "依頼達成。作業台で受け取ろう。"

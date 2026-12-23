@@ -886,35 +886,35 @@ msgstr ""
 msgid "%s   answer the harbour radio"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:308
+#: planet/planets/tidewell/mail_run.gd:333
 msgid "%s   step off"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   get the mail boat going"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   take the wheel"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:389
+#: planet/planets/tidewell/mail_run.gd:416
 msgid "%s   haul the sack aboard"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:394
+#: planet/planets/tidewell/mail_run.gd:421
 msgid "%s   right the bell buoy"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   open the letter box"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   post the letter"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:473
+#: planet/planets/tidewell/mail_run.gd:500
 msgid "A postcard: %s"
 msgstr ""
 
@@ -24953,7 +24953,7 @@ msgid "The mail boat"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker and press E."
+msgid "It lies on the water off your first base. Follow the marker to it."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines

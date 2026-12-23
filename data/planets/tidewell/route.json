@@ -363,7 +363,7 @@
       "id": "tw_mail_boat",
       "text": "Get the old mail boat going",
       "short": "The mail boat",
-      "desc": "It lies on the water off your first base. Follow the marker and press E.",
+      "desc": "It lies on the water off your first base. Follow the marker to it.",
       "type": "stat",
       "key": "tw_mail_boat",
       "target": 1,

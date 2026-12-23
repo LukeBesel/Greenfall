@@ -3647,13 +3647,13 @@
   "pt_BR": "Os moradores das ilhas tinham música em cada cais. A Barcaça de Minério ainda tem um CD a bordo.",
   "zh_CN": "岛上的人在每个码头都放着音乐。矿石驳船上还留着一张 CD。"
  },
- "It lies on the water off your first base. Follow the marker and press E.": {
-  "de": "Es liegt vor deiner ersten Basis auf dem Wasser. Folge der Markierung und drück E.",
-  "es": "Está en el agua, frente a tu primera base. Sigue el marcador y pulsa E.",
-  "fr": "Il est sur l'eau, au large de ta première base. Suis le repère et appuie sur E.",
-  "ja": "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。",
-  "pt_BR": "Ele está na água, em frente à sua primeira base. Siga o marcador e aperte E.",
-  "zh_CN": "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
+ "It lies on the water off your first base. Follow the marker to it.": {
+  "de": "Es liegt vor deiner ersten Basis auf dem Wasser. Folge der Markierung dorthin.",
+  "es": "Está en el agua, frente a tu primera base. Sigue el marcador hasta él.",
+  "fr": "Il est sur l'eau, au large de ta première base. Suis le repère jusqu'à lui.",
+  "ja": "最初の拠点の沖に浮かんでいるよ。マーカーをたどって行こう。",
+  "pt_BR": "Ele está na água, em frente à sua primeira base. Siga o marcador até ele.",
+  "zh_CN": "它就停在你第一座基地外的水面上。跟着标记走过去吧。"
  },
  "It lies under the trash at Cinder Gate. Follow the marker.": {
   "de": "Es liegt unter dem Müll am Schlackentor. Folge der Markierung.",

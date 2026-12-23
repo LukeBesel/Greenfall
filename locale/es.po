@@ -887,35 +887,35 @@ msgstr "Y mira hacia arriba. El cielo ha salido a escuchar."
 msgid "%s   answer the harbour radio"
 msgstr "%s   responder a la radio del puerto"
 
-#: planet/planets/tidewell/mail_run.gd:308
+#: planet/planets/tidewell/mail_run.gd:333
 msgid "%s   step off"
 msgstr "%s   bajar del barco"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   get the mail boat going"
 msgstr "%s   poner en marcha el barco correo"
 
-#: planet/planets/tidewell/mail_run.gd:309
+#: planet/planets/tidewell/mail_run.gd:334
 msgid "%s   take the wheel"
 msgstr "%s   tomar el timón"
 
-#: planet/planets/tidewell/mail_run.gd:389
+#: planet/planets/tidewell/mail_run.gd:416
 msgid "%s   haul the sack aboard"
 msgstr "%s   subir la saca a bordo"
 
-#: planet/planets/tidewell/mail_run.gd:394
+#: planet/planets/tidewell/mail_run.gd:421
 msgid "%s   right the bell buoy"
 msgstr "%s   enderezar la boya de campana"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   open the letter box"
 msgstr "%s   abrir el buzón"
 
-#: planet/planets/tidewell/mail_run.gd:405
+#: planet/planets/tidewell/mail_run.gd:432
 msgid "%s   post the letter"
 msgstr "%s   echar la carta"
 
-#: planet/planets/tidewell/mail_run.gd:473
+#: planet/planets/tidewell/mail_run.gd:500
 msgid "A postcard: %s"
 msgstr "Una postal: %s"
 
@@ -25298,8 +25298,8 @@ msgid "The mail boat"
 msgstr "El barco correo"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker and press E."
-msgstr "Está en el agua, frente a tu primera base. Sigue el marcador y pulsa E."
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "Está en el agua, frente a tu primera base. Sigue el marcador hasta él."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
 msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
@@ -25548,6 +25548,9 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "It lies on the water off your first base. Follow the marker and press E."
+#~ msgstr "Está en el agua, frente a tu primera base. Sigue el marcador y pulsa E."
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "Contrato completado. Cobra la recompensa en el banco de trabajo."
