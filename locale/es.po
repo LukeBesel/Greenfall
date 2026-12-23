@@ -3817,7 +3817,7 @@ msgstr "Oleada del Arca %d  ·  %d / %d flores en el planeta"
 msgid "Wilderness: %s."
 msgstr "Tierras salvajes: %s."
 
-#: systems/bloom.gd:325
+#: systems/bloom.gd:325 tools/ui_audit_run.gd:415
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
 msgstr "Oleada %d del Arca de Semillas plantada. Cuando florecen suficientes flores, el Cradle envía más semillas y un regalo. El mapa ({open_globe}) cuenta la próxima oleada."
 
