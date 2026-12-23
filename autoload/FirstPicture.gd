@@ -24,6 +24,7 @@ const DARK := Color(0.018, 0.022, 0.032)  # the window's own colour before any p
 const BAR_W: float = 410.0  # LoadingScreen.BAR_W
 const FADE_S: float = 0.5
 const FRAME_MS: int = 12
+const MAX_SERVE_MS: int = 100
 ## Frames the picture stays once the game runs: the loading screen has then drawn itself under it.
 const KEEP_FRAMES: int = 3
 const FILES: String = "res://data/first_files.json"
@@ -106,7 +107,10 @@ func let_go() -> void:
 func _wait() -> void:
 	var t: int = Time.get_ticks_msec()
 	_frame()
-	while Time.get_ticks_msec() - t < FRAME_MS:
+	# At least as long as the picture took: with a slow one, or a screen that makes each picture wait for its
+	# turn, the threads would get one answer a picture, and a file needs many.
+	var drawn: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - drawn < maxi(FRAME_MS, mini(drawn - t, MAX_SERVE_MS)):
 		if _line:
 			_line.call("move")
 		RenderingServer.force_sync()
