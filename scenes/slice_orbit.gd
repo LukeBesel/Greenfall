@@ -65,23 +65,19 @@ func build(p_world: Node3D) -> void:
 	var calls := {}
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
-		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+		calls = MadeSounds.group("native")
+		if calls.is_empty():
+			calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	OrbitPreload.planet = pid
 	if BuildBudget.active():
+		BuildBudget.step("scene file")
 		await ShaderPreheat.run(pid)
+		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
-		var files := JunkLooks.files()
-		for m: String in ["diff", "nor_gl", "arm"]:
-			files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
-		for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
-			files.append(AssetLib.MODEL_DIR % [id, id])
-		for t: String in ["litter_atlas", "litter_normal"]:
-			files.append("res://art/models/junk/%s.png" % t)
-		files.append(FaunaModels.BAKED)
-		BuildBudget.ahead(files)
+		BuildBudget.ahead(OrbitPreload.build_files())
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
 	var spec: Dictionary = GlobeSpec.of(pid)
@@ -166,6 +162,7 @@ func build(p_world: Node3D) -> void:
 	var site: Node3D = await globe.build_start_site()
 	BuildBudget.sub(0.85)
 	BuildBudget.lap("orbit start site")
+	BuildBudget.step("start town")
 	if DevHooks.has("load-report"):  # [orbE] what the start site loads on the main thread
 		print("[orbit-load] start site %d ms" % (Time.get_ticks_msec() - tq))
 	await BuildBudget.check("orbit start site")  # [orbE]
@@ -178,6 +175,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.span(0.60, 0.65)
 	_build_patch(not loaded)
 	BuildBudget.lap("orbit patch")
+	BuildBudget.step("reach check, Lumi")
 	await BuildBudget.check("orbit patch")  # [v5load]
 	_build_depot(site)
 	BuildBudget.lap("orbit depot")
@@ -194,6 +192,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit bench")  # [v5load]
 	crews.build_crew(self)  # [orbC] the robot crew (planet/orbit/orbit_crews.gd)
 	BuildBudget.lap("orbit build_crew")
+	BuildBudget.step("depot, sites, hub, bench, crew")
 	if DevHooks.has("orbit-bots"):  # [orbC] stand-in bots only on request (the crew replaces them)
 		crews.spawn_demo_bots(globe.start_cell(), int(DevHooks.get_f("orbit-bots", 4.0)), w)
 	await BuildBudget.check("orbit crew")  # [orbE]
@@ -253,16 +252,19 @@ func build(p_world: Node3D) -> void:
 	pm.closed.connect(on_modal_closed)
 	w.set("pause_menu", pm)
 	BuildBudget.lap("orbit hud+pause")
+	BuildBudget.step("garden, green, HUD")
 	await BuildBudget.check("orbit hud")  # [orbE]
 	_build_upgrades()
 	BuildBudget.lap("orbit upgrades")
 	await BuildBudget.check("orbit upgrades")
 	w.call("_setup_research_codex")  # slice.gd's own: Research, Achievements, the Codex (UI + data)
 	BuildBudget.lap("orbit codex")
+	BuildBudget.step("upgrades, codex")
 	await BuildBudget.check("orbit codex")  # [orbE]
 	await BuildBudget.join(ck_task)  # [v5load]
 	if calls_task >= 0:
 		await BuildBudget.join(calls_task)
+	if not calls.is_empty():
 		FaunaNativeSounds.ensure(calls)
 	if snd_task >= 0:
 		await BuildBudget.join(snd_task)
@@ -275,9 +277,11 @@ func build(p_world: Node3D) -> void:
 		await BuildBudget.check("story sfx")
 	_build_story()
 	BuildBudget.lap("orbit story")
+	BuildBudget.step("sounds, robots, animals")
 	await _build_yard_systems()
 	BuildBudget.sub(0.75)
 	BuildBudget.lap("orbit yard systems")
+	BuildBudget.step("yard systems")
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
 		restore_world()
@@ -294,6 +298,7 @@ func build(p_world: Node3D) -> void:
 	layers = await OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
+	BuildBudget.step("layers")
 	await BuildBudget.check("orbit layers")  # [orbE]
 	await LowDetail.join_shadows(w)
 	BuildBudget.span(0.8, 1.0)
@@ -303,6 +308,7 @@ func build(p_world: Node3D) -> void:
 	globe.stats["preload_wait_ms"] = Time.get_ticks_msec() - tw
 	globe.stats["preload_models"] = preload_n
 	BuildBudget.lap("orbit preload finish")
+	BuildBudget.step("shadows, files")
 	globe.update_centres()
 	var t2: int = Time.get_ticks_msec()
 	globe.defer_fill = BuildBudget.active()  # [v5load] the first ring's junk fills in slices (refresh_junk_async)
@@ -310,21 +316,25 @@ func build(p_world: Node3D) -> void:
 		globe.junk_view.prepare_async()  # beside the chunks: refresh_junk_async() waits for it
 	await globe.streamer.settle_async(20000, not DevHooks.has("orbit-settle-all"))  # [orbE] near chunks only; the rest streams in
 	BuildBudget.sub(0.4)
+	BuildBudget.step("near ground")
 	globe.stats["settle_ms"] = Time.get_ticks_msec() - t2
 	var t3: int = Time.get_ticks_msec()
 	await globe.refresh_junk_async()
 	BuildBudget.sub(0.95)
 	OrbitPreload.done()  # [v5load] the surface copies the worker mesh tasks read
+	FirstPicture.let_go()
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
 	if loaded and not migrate:
 		_step_out_of_machines()
 	BuildBudget.lap("orbit junk fill")
+	BuildBudget.step("junk")
 	await BuildBudget.check("orbit junk")  # [orbE]
 	await ShaderPreheat.finish()
 	Settings.apply_quality_to_tree(w)
 	QualityUpscale.follow()  # after the preset: that switches TAA on, and MetalFX does not go with it
 	day.after_quality(view_mode == "command")
 	BuildBudget.lap("orbit quality")
+	BuildBudget.step("graphics preparation, the rest")
 	if DevHooks.has("give"):
 		GameState.add_currency("cubes", BigNum.from_float(DevHooks.get_f("give", 100.0)))
 	Pace.sync_flags()
@@ -335,11 +345,11 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
 	if DevHooks.has("tri-split"):  # dev: triangles a group, picture and shadows apart (tools/tri_split.gd)
-		var ts := TriSplit.new()
+		var ts: Node = DevHooks.tool("tri_split").new()
 		ts.so = self
 		w.add_child(ts)
 	if DevHooks.has("pix-split"):  # dev: what a frame costs, pixels or triangles or draws (tools/pix_split.gd)
-		var ps := PixSplit.new()
+		var ps: Node = DevHooks.tool("pix_split").new()
 		ps.so = self
 		w.add_child(ps)
 	if DevHooks.has("motion-shots"):
@@ -362,7 +372,7 @@ func build(p_world: Node3D) -> void:
 	if not bool(w.get("building")):  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
-		UIAuditRun.attach(self)
+		DevHooks.tool("ui_audit_run").attach(self)
 	if DevHooks.has("yard-probe"):  # [v1yard] junk distance from the pad and pod, what stands at the start
 		YardProbe.attach(self)
 	if DevHooks.has("ground-probe"):  # [v3qa] floating / sunken props and junk around Lumi
@@ -370,9 +380,10 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("hex-audit"):  # [v8hex] start-area hexes that can't be cleared with the starter tools
 		HexAudit.attach(self)
 	LifeDev.attach(self)  # [v6life] --life-clean / --life-report
-	LightTour.attach(self)  # [light] --light-tour (tools/light_tour.gd)
+	if DevHooks.has("light-tour"):  # [light] (tools/light_tour.gd)
+		DevHooks.tool("light_tour").attach(self)
 	if DevHooks.has("feel"):  # [v6feel] scripted feel checks (tools/feel_probe.gd)
-		FeelProbe.attach(self)
+		DevHooks.tool("feel_probe").attach(self)
 	if DevHooks.has("walk-homecoming"):
 		(load("res://tools/walk_homecoming.gd") as GDScript).call("run_dev", self)
 
@@ -412,7 +423,7 @@ func _build_patch(fresh: bool) -> void:
 		"-":
 			patch.input = SphereInput.new()
 			if DevHooks.has("autoplay"):  # the pacing bot (tools/autoplay.gd), moving along the ground
-				var ab := AutoplayBot.new(w)
+				var ab: InputSource = DevHooks.tool("autoplay").new(w)
 				ab.world_space = true
 				patch.input = ab
 				w.set("bot", ab)
@@ -630,7 +641,7 @@ func try_interact(p: Patch) -> void:
 		return
 	if near_bench():
 		var camp: Camp = w.get("camp")
-		if not Camp.bench_ok():
+		if not _bench_works():
 			if camp:
 				camp.repair_bench()
 			else:
@@ -640,6 +651,9 @@ func try_interact(p: Patch) -> void:
 
 
 func interact_prompt(p: Patch) -> String:
+	var ride: String = sites.interact_prompt() if sites else ""  # [orbD] the hover-sled reads E first, so it shows first
+	if ride != "":
+		return ride
 	var ia: Interactables = w.get("interactables")
 	var ip: String = ia.prompt(p.global_position, p.prompt_bill) if ia else ""
 	if ip != "":
@@ -654,16 +668,15 @@ func interact_prompt(p: Patch) -> String:
 	if sh and sh.nearby(p.global_position) >= 0:
 		return "shard"
 	if near_bench():
+		if _at_field_bench():
+			return tr("E   Open the workbench")
 		var camp: Camp = w.get("camp")
 		if camp:
 			return camp.bench_prompt()
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	var sp: String = sites.interact_prompt() if sites else ""  # [orbD] the hover-sled
-	if sp == "" and crews:  # [v6crew] standing by a robot: what it is doing, or why it can't work
-		sp = crews.robot_prompt(p)
-	return sp
+	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
 
 
 func any_modal_open() -> bool:
@@ -730,7 +743,7 @@ func _build_story() -> void:
 	w.add_child(tut)
 	w.set("tutorial", tut)
 	if DevHooks.has("clarity-log"):  # [v3clear] what the player is told, over time (tools/clarity_log.gd)
-		w.add_child(ClarityLog.new(w))
+		w.add_child(DevHooks.tool("clarity_log").new(w))
 	var ct := Contracts.new()
 	ct.name = "Contracts"
 	ct.world = w
@@ -1266,6 +1279,11 @@ func _sync_hub_level(l: int) -> void:
 		EventBus.toast.emit(tr("The radio is by the workbench now, out of the way."), "low")
 
 
+## At a later planet's landing yard, by the marked spot where E builds its first workbench (free).
+func at_bench_spot() -> bool:
+	return Camp.bench_missing() and near_bench() and not (sites and sites.purpose and sites.purpose.bench_point() is Vector3)
+
+
 ## The workbench: the start site's "bench" anchor (falls back to the pad centre).
 func bench_position() -> Vector3:
 	var sm: SiteManager = globe.site_manager
@@ -1284,6 +1302,16 @@ func near_bench() -> bool:
 	return patch != null and patch.global_position.distance_to(bench_position()) < BENCH_RANGE
 
 
+## Whether bench_position() is a far base's own bench: it works from the day it is built.
+func _at_field_bench() -> bool:
+	return sites != null and sites.purpose != null and sites.purpose.bench_point() is Vector3
+
+
+## The bench Lumi is at: the landing yard's may still be broken, or not built (a later planet).
+func _bench_works() -> bool:
+	return _at_field_bench() or Camp.bench_ok()
+
+
 func _build_upgrades() -> void:
 	var up := UpgradesScreen.new()
 	up.fleet = w.get("fleet")
@@ -1299,7 +1327,7 @@ func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if pm.is_open or not (near_bench() or DevHooks.has("open")):
 		return
-	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
+	if not _bench_works() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
 		if camp:
 			camp.repair_bench()
@@ -1587,8 +1615,8 @@ func restore_world() -> void:
 	patch.restore_cargo(ld.get("cargo", {}))
 	if sites:  # [orbD]
 		sites.load_state(od.get("site_state", {}))
-	if ClockCheck.wanted():  # dev: --clock-check / --work-watch (tools/clock_check.gd)
-		ClockCheck.before_restore(self)
+	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):  # dev: --clock-check / --work-watch (tools/clock_check.gd)
+		DevHooks.tool("clock_check").before_restore(self)
 	crews.restore_crew(self, od)  # [orbC] the crew as saved: no time is made up for a closed game (item 110)
 	# Landing from another planet: this planet's crews are paid for the play time spent elsewhere.
 	var remote: Dictionary = RemoteProgress.arrive(crews)
@@ -1602,8 +1630,8 @@ func restore_world() -> void:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(arrival_line, "story"))
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
 		HomewardDirector.of(w).check_soon()
-	if ClockCheck.wanted():
-		ClockCheck.after_restore(self)
+	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):
+		DevHooks.tool("clock_check").after_restore(self)
 
 
 ## A save from before the start yard was laid out again can have Lumi standing where a machine is now:

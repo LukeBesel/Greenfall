@@ -1,5 +1,24 @@
 # Pacing sheet · 13 December 2026
 
+## Planet 1 is on Lucas's targets, 23 December 2026
+
+Measured with everything merged up to batch thirteen: 15% at minutes 118.5 to 126 (slow player 151), 100% of the ground at 269 and 275 (slow player 340).
+For a person that is about 2.5 to 3.2 hours and 5.7 to 6.9 hours (estimate). Targets: 2.5 to 3 and about 7. Nothing was changed.
+Table and runs in [QA_LOG.md](QA_LOG.md).
+
+## Solid trash does not make Planet 1 longer, 23 December 2026
+
+Free play after the ending, new game, normal player: 124.3 to 127.9 minutes in four runs before trash was solid (PR 223),
+121.9 and 129.5 after it, 123.0 with PR 252 (one hop is enough) merged in. The walk to Garden Row was the slow spot:
+355 and 428 seconds instead of 215 to 291, and 274 again once the player hops and PR 252 is in.
+Every step is in [QA_LOG.md](QA_LOG.md).
+
+## The last tenth takes 30 minutes instead of 101, 23 December 2026
+
+From 90% of a planet on, the crews of clean bases ride to where trash is left (data/robots.json `move_on`).
+100% of Verdance's ground came at minute 275.8 instead of 363.4, about 6.9 hours for a person at 1.5 times.
+Table and runs in [QA_LOG.md](QA_LOG.md).
+
 ## A shorter west bank gains nothing, 23 December 2026
 
 Tried because the west bank is the longest single chore of the first hour: `west_blocks` 35 instead of 50 in

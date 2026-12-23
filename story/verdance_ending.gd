@@ -376,7 +376,7 @@ func _ready() -> void:
 	_frame(0.0)
 	Audio.music_sting("first_sprout")
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence (tools/intro_capture.gd)
-		var cap := IntroCapture.new()
+		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
 

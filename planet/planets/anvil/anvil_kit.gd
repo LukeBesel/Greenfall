@@ -126,7 +126,7 @@ static func stack(b: KitMesh.Builder, t: Transform3D, h: float, r: float, seed_v
 		for k: int in 3:
 			var y5: float = h * (0.12 + 0.28 * k)
 			var gp := PackedVector3Array([Vector3(rad.call(y5) + 0.05, y5, 1), Vector3(rad.call(y5) + 0.35, y5 + 0.4, 0), Vector3(rad.call(y5 + 6.0) + 0.35, y5 + 5.6, 0), Vector3(rad.call(y5 + 6.0) + 0.05, y5 + 6.0, 1)])
-			b.add("leaves", KitMesh.lathe(gp, 36), tt)
+			b.add("planting", KitMesh.lathe(gp, 36), tt)
 	# Caged ladder on standoffs, from the plinth to the top gallery.
 	var ly: float = h * 0.72
 	KitProps.ladder(b, tt * x(Vector3(0, 0, r + 0.25)), ly)
@@ -282,16 +282,16 @@ static func furnace(b: KitMesh.Builder, t: Transform3D) -> void:
 
 
 ## A ladle gantry crane over a channel: two A-frame legs, a hazard-striped girder, a trolley,
-## cables down to a lathed ladle.
-static func crane(b: KitMesh.Builder, c: Vector3, span: float, height: float, yaw: float) -> void:
+## cables down to a lathed ladle. inset moves the -x leg in under the girder.
+static func crane(b: KitMesh.Builder, c: Vector3, span: float, height: float, yaw: float, inset: float = 0.0) -> void:
 	var basis := Basis(Vector3.UP, yaw)
 	for sgn: float in [-1.0, 1.0]:
-		var leg: Vector3 = c + basis * Vector3(sgn * span * 0.5, 0, 0)
+		var leg: Vector3 = c + basis * Vector3(sgn * span * 0.5 + (inset if sgn < 0.0 else 0.0), 0, 0)
 		for dz: float in [-2.0, 2.0]:
 			b.rod("paint:accent", leg + basis * Vector3(0, 0.4, dz), leg + Vector3(0, height, 0), 0.32, 8)
 			b.box("concrete", Vector3(1.4, 0.8, 1.4), x(leg + basis * Vector3(0, 0.4, dz)), 0.12)
 		b.rod("paint:main", leg + basis * Vector3(0, height * 0.4, -1.2), leg + basis * Vector3(0, height * 0.4, 1.2), 0.14, 6)
-	b.box("hazard", Vector3(span + 1.6, 1.1, 0.9), Transform3D(basis, c + Vector3(0, height + 0.5, 0)), 0.12)
+	b.box("hazard", Vector3(span + 1.6 - inset, 1.1, 0.9), Transform3D(basis, c + basis * Vector3(inset * 0.5, height + 0.5, 0)), 0.12)
 	b.box("dark_steel", Vector3(1.6, 0.9, 1.6), Transform3D(basis, c + Vector3(0, height - 0.4, 0)), 0.1)
 	for dx: float in [-0.3, 0.3]:
 		b.rod("rubber", c + basis * Vector3(dx, height - 0.8, 0), c + basis * Vector3(dx, 6.6, 0), 0.035, 5)
@@ -316,3 +316,94 @@ static func i_beam(b: KitMesh.Builder, a: Vector3, c: Vector3, w: float, key: St
 	b.box(key, Vector3(w * 0.18, l, w), tb * x(Vector3(0, l * 0.5, 0)), 0.03)
 	for sx: float in [-1.0, 1.0]:
 		b.box(key, Vector3(w, l, w * 0.14), tb * x(Vector3(0, l * 0.5, sx * w * 0.5)), 0.03)
+
+
+## A bed of planting on a roof or a wall: a box of `size` round t, swollen unevenly, that
+## kit_planting.gdshader cuts into separate leaves with a ragged edge.
+static func planting(b: KitMesh.Builder, size: Vector3, t: Transform3D) -> void:
+	b.add("planting", KitMesh._prim("planting:%s" % size, func() -> Array: return _planting_bed(size)), t)
+
+
+static func _planting_bed(size: Vector3) -> Array:
+	var h: Vector3 = size * 0.5
+	var r: float = minf(h.x, minf(h.y, h.z)) * 0.9
+	var inner: Vector3 = h - Vector3(r, r, r)
+	var nz := FastNoiseLite.new()
+	nz.seed = 61
+	nz.frequency = 0.45
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	# The thinnest way through is the depth of the bed; the outline is measured in the other two.
+	var deep: int = size.min_axis_index()
+	for na: int in 3:
+		var ua: int = (na + 1) % 3
+		var va: int = (na + 2) % 3
+		var nu: int = clampi(ceili(size[ua] / 0.45), 2, 22)
+		var nv: int = clampi(ceili(size[va] / 0.45), 2, 22)
+		for sg: float in [1.0, -1.0]:
+			var base: int = v.size()
+			for j: int in nv + 1:
+				for i: int in nu + 1:
+					var p := Vector3.ZERO
+					p[na] = h[na] * sg
+					p[ua] = lerpf(-h[ua], h[ua], float(i) / nu)
+					p[va] = lerpf(-h[va], h[va], float(j) / nv)
+					var c: Vector3 = p.clamp(-inner, inner)
+					var n: Vector3 = (p - c).normalized()
+					var q: Vector3 = c + n * r
+					q += n * nz.get_noise_3dv(q * 3.0) * minf(0.16, r * 0.8)
+					var rim: float = INF
+					for ax: int in 3:
+						if ax != deep:
+							rim = minf(rim, h[ax] - absf(p[ax]))
+					v.append(q)
+					nn.append(n)
+					cc.append(Color(1.0 - clampf(rim / 0.4, 0.0, 1.0), 1.0, 0.5, 1.0))
+					uv.append(Vector2(p[ua], p[va]))
+			for j: int in nv:
+				for i: int in nu:
+					var a: int = base + j * (nu + 1) + i
+					var quad: Array[int] = [a, a + 1, a + nu + 2, a + nu + 1]
+					if sg > 0.0:
+						quad.reverse()
+					idx.append_array(PackedInt32Array([quad[0], quad[1], quad[2], quad[0], quad[2], quad[3]]))
+	return [v, nn, cc, uv, idx]
+
+
+## A column's foot: base plate on the footing, stiffeners against the web, four anchor bolts.
+## `basis` as i_beam() turns the column.
+static func column_foot(b: KitMesh.Builder, at: Vector3, basis: Basis, w: float) -> void:
+	var t := Transform3D(basis, at)
+	b.box("dark_steel", Vector3(w * 1.7, 0.05, w * 1.9), t * x(Vector3(0, 0.025, 0)), 0.01)
+	for sx: float in [-1.0, 1.0]:
+		b.box("dark_steel", Vector3(w * 0.6, 0.34, 0.03), t * x(Vector3(sx * w * 0.36, 0.2, 0)), 0.006)
+		for sz: float in [-1.0, 1.0]:
+			b.rod("steel", t * Vector3(sx * w * 0.68, 0.0, sz * w * 0.78), t * Vector3(sx * w * 0.68, 0.17, sz * w * 0.78), 0.022, 6)
+			b.add("steel", KitMesh.bolt(0.045, 0.045), t * x(Vector3(sx * w * 0.68, 0.05, sz * w * 0.78)))
+
+
+## Two beams meet at `at`: a plate on each side of the joint with two rows of bolts. `along` is the way
+## the first beam runs on, `side` the direction the plates face.
+static func splice(b: KitMesh.Builder, at: Vector3, along: Vector3, side: Vector3, size: Vector2, off: float) -> void:
+	var y: Vector3 = along.normalized()
+	var z: Vector3 = (side - y * side.dot(y)).normalized()
+	var bs := Basis(y.cross(z), y, z)
+	for s: float in [-1.0, 1.0]:
+		var t := Transform3D(bs * Basis(Vector3.UP, 0.0 if s > 0.0 else PI), at + z * s * off)
+		b.box("dark_steel", Vector3(size.x, size.y, 0.035), t, 0.008)
+		for i: int in 3:
+			for sx: float in [-1.0, 1.0]:
+				b.add("steel", KitMesh.bolt(0.04, 0.035), t * x(Vector3(sx * size.x * 0.32, (i - 1) * size.y * 0.33, 0.017), Vector3(90, 0, 0)))
+
+
+## A beam torn off at its end: the flanges curl apart and the web is ragged.
+static func torn_end(b: KitMesh.Builder, at: Vector3, along: Vector3, w: float, key: String, rng: RandomNumberGenerator) -> void:
+	var bs: Basis = KitMesh.look_y(at, along).basis
+	for sz: float in [-1.0, 1.0]:
+		var bend: float = rng.randf_range(0.25, 0.9) * sz
+		b.box(key, Vector3(w * rng.randf_range(0.5, 0.95), rng.randf_range(0.35, 0.8), w * 0.12), Transform3D(bs, at) * Transform3D(Basis(Vector3.RIGHT, bend), Vector3(rng.randf_range(-0.1, 0.1) * w, 0.12, sz * w * 0.55)), 0.01)
+	for i: int in 3:
+		b.box(key, Vector3(w * 0.14, rng.randf_range(0.2, 0.6), w * 0.24), Transform3D(bs, at) * x(Vector3(0, 0.05, (i - 1) * w * 0.28), Vector3(rng.randf_range(-14, 14), 0, rng.randf_range(-10, 10))), 0.01)

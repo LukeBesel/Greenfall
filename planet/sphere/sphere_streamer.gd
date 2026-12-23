@@ -268,8 +268,9 @@ func settle_async(max_ms: int = 20000, near_only: bool = false) -> void:
 		_pump(1)
 		# [v5load] Hand the frame back when the slice is used up, and also whenever no job has
 		# landed yet: spinning here until the slice ran out froze the loader for the whole slice.
-		if BuildBudget.due() or not _job_landed():
-			await BuildBudget.pause("settle")
+		await BuildBudget.check("settle")
+		if not _job_landed():
+			await BuildBudget.wait_while(func() -> bool: return not _job_landed() and not _jobs.is_empty(), "settle")
 	for c: int in later:
 		if not _chunks.has(c) and not _jobs.has(c):
 			_pending[c] = later[c]

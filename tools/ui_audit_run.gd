@@ -13,12 +13,14 @@ extends Node
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
 ##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
+##   --ui-audit-cards-all                  the objective card on every step of the planet, not five of them
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale,
 ##                                         one folder per language when more than one is asked for.
 ##                                         Sizes above the desktop work: the window has no frame and
 ##                                         stands outside the desktop. A picture of another size than
 ##                                         asked is reported.
 ##   --ui-audit-table                      one line for each screen, language and size with what was found
+##   --ui-audit-flat                       with it: the world is drawn only behind the HUD (software rendering is slow)
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -32,7 +34,7 @@ extends Node
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "botbay", "juno", "endcard", "pad"]
+const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "botbay", "pad", "juno", "numbers", "toasts"]
 const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
@@ -42,6 +44,7 @@ var title: bool = false
 var issues: int = 0
 var _seen: Dictionary = {}  # key -> {line, configs: Array[String]}
 var _order: Array[String] = []
+var _stats0: Dictionary = {}  # the real numbers while _open_numbers() shows others
 var _rows: Array[String] = []  # --ui-audit-table
 var _plain := L10nAudit.new()  # its test for text that never went through tr()
 
@@ -113,6 +116,8 @@ func _set_locale(loc: String) -> void:
 ## Calls `check(cfg)` at every size and interface scale (awaited).
 func _each_size(name_: String, check: Callable) -> void:
 	var root: Window = get_tree().root
+	if DevHooks.has("ui-audit-flat"):
+		root.disable_3d = name_.get_slice("/", 0) not in ["hud", "arrival", "photo", "toasts"]
 	for sz: Vector2i in sizes():
 		for sc: float in scales():
 			root.size = sz
@@ -342,7 +347,10 @@ func _screens_pass() -> void:
 				(tut as Tutorial).step = Tutorial.STEPS.size()
 				EventBus.tutorial_changed.emit("")
 			ob.revealed = true
-			for sid: String in ["dump3", "bench2", "base2", "hub_wake_4", "robot"]:
+			var steps: Array = ["dump3", "bench2", "base2", "hub_wake_4", "robot", "home_drive_5"]
+			if DevHooks.has("ui-audit-cards-all"):
+				steps = ob.chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
+			for sid: String in steps:
 				var k: int = ob.chain.map(func(d: Dictionary) -> String: return str(d.get("id", ""))).find(sid)
 				if k < 0:
 					continue
@@ -418,16 +426,20 @@ func _screens_pass() -> void:
 				await _wait_s(0.2)
 			var nm: String = str(e["name"]) + ("/" + str(t) if str(t) != "" else "")
 			var root: Node = (e["root"] as Callable).call()
-			await _each_size(nm, func(cfg: String) -> void: _audit(cfg, str(e["name"]), [root], true, (e["other"] as Callable).call() if e.has("other") else []))
+			await _each_size(nm, func(cfg: String) -> void:
+				_audit(cfg, str(e["name"]), [root], true, (e["other"] as Callable).call() if e.has("other") else [])
+				if nm == "juno/robots":  # the crew card and its hints are drawn, not controls
+					await _check_command(cfg, w.find_children("*", "CommandOverlay", true, false)[0] as CommandOverlay, hud))
 		await (e["close"] as Callable).call()
 		await _wait_s(0.4)
 		get_tree().paused = false
-	if _want("juno"):
-		await _juno_pass(w)
-	if _want("endcard"):
-		await _end_card_pass(w)
 	if _want("command"):
 		await _command_pass()
+	if _want("toasts") and hud:  # the longest things the corner says, two at once
+		for t: String in [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"], FreePlay.limit_line(0)]:
+			EventBus.toast.emit(t, "story")
+		await _wait_s(1.0)
+		await _each_size("toasts", func(cfg: String) -> void: _audit(cfg, "toasts", [hud], false))
 	if _want("arrival"):
 		await _arrival_pass()
 	if _want("loading"):
@@ -438,47 +450,6 @@ func _screens_pass() -> void:
 				(ld.get("_status") as Label).text = ld.call("_status_text", stage)
 				await _each_size("loading/%d" % stage, func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
 			ld.visible = false
-
-
-## Juno's button: every page with the bar of tabs over it, so words of a page under the bar are found.
-## Pages Lumi has not got yet are named (`--glim --glim-music` gives him all of them).
-func _juno_pass(w: Node) -> void:
-	var hub: JunoHub = JunoHub.of(w)
-	if hub == null:
-		_report("juno", "missing", "Juno's tabs", "")
-		return
-	for id: String in ["goals", "robots", "music", "codex", "upgrades", "map"]:
-		if not hub.open(id) or hub.page != id:
-			_report("juno/" + id, "missing", "Juno's page " + id, "tabs now: %s" % ", ".join(hub.pages()))
-			hub.close()
-			continue
-		await _wait_s(2.0 if id == "robots" else 0.6)
-		var page_root: Node = w.get("hud")
-		match id:
-			"music": page_root = w.get_node_or_null("TunesPicker")
-			"codex": page_root = w.get("codex")
-			"upgrades": page_root = w.get_node_or_null("GlimPanel")
-			"map": page_root = (so.get("layers") as Node).get("survey")
-		if page_root == null:
-			_report("juno/" + id, "missing", "the screen of Juno's page " + id, "")
-		await _each_size("juno/" + id, func(cfg: String) -> void: _audit(cfg, "juno", [hub, page_root], false))
-		hub.close()
-		await _wait_s(0.5)
-	so.call("set_input", true)
-	get_tree().paused = false
-
-
-## The numbers after the ending film, with the long values of a long save.
-func _end_card_pass(w: Node) -> void:
-	var stats: Dictionary = GameState.stats.duplicate(true)
-	GameState.stats.merge({"time_played": 359999.0, "hexes_cleaned": 1284300, "robots_built": 1284, "plants_sprouted": 1284300}, true)
-	GameState.stats["cubes_earned_total"] = BigNum.from_float(9.9999e14).serialize()
-	var card: EndingStats = EndingStats.open(w)
-	await _wait_s(maxf(EndingStats.COUNT_S, 0.6) + 0.4)
-	await _each_size("endcard", func(cfg: String) -> void: _audit(cfg, "endcard", [card]))
-	card.close()
-	await _wait_s(0.6)
-	GameState.stats = stats
 
 
 ## Screens opened from the pause menu, the rocket and the map, and a found document:
@@ -494,6 +465,16 @@ func _extra_screens() -> Array[Dictionary]:
 			"tabs": func() -> Array: return CodexScreen.TABS.map(func(t: Dictionary) -> String: return str(t["id"])),
 			"set_tab": func(t: Variant) -> void: cx.open_screen(str(t)),
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
+	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
+	if jh:
+		out.append({"name": "juno", "root": func() -> Node: return w,
+			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
+			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
+			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
+			"other": func() -> Array: return _buttons_named(get_tree().root, "Tab")})
+	var numbers: Array[Node] = [null]  # the page of numbers after the ending's film
+	out.append({"name": "numbers", "root": func() -> Node: return numbers[0],
+		"open": func() -> void: await _open_numbers(w, numbers), "close": func() -> void: _close_numbers(numbers), "is_open": func() -> bool: return true})
 	var sites: Node = so.get("sites")
 	var pk: RocketPicker = sites.get("picker") as RocketPicker if sites else null
 	if pk:
@@ -534,6 +515,21 @@ func _extra_screens() -> Array[Dictionary]:
 				"open": func() -> void: dv.call("show_doc", doc), "close": func() -> void: dv.call("close_doc"),
 				"is_open": func() -> bool: return bool(dv.get("is_open"))})
 	return out
+
+
+## The page after the ending's film, with the widest numbers a long save shows.
+func _open_numbers(w: Node, page: Array[Node]) -> void:
+	_stats0 = GameState.stats
+	GameState.stats = _stats0.duplicate(true)
+	GameState.stats.merge({"time_played": 359999.0, "hexes_cleaned": 1284300, "robots_built": 1284, "plants_sprouted": 1284300,
+		"cubes_earned_total": BigNum.from_float(9.9999e14).serialize()}, true)
+	page[0] = EndingStats.open(w)
+	await _wait_s(EndingStats.COUNT_S + 0.4)  # they count up
+
+
+func _close_numbers(page: Array[Node]) -> void:
+	page[0].queue_free()
+	GameState.stats = _stats0
 
 
 ## Buttons a screen reaches by bumpers rather than the d-pad (its tab strip): every Button whose
@@ -951,12 +947,15 @@ func _pad_pass() -> void:
 	var layers: Node = so.get("layers")
 	var gv: GlobeView = layers.get("survey") as GlobeView if layers else null
 	if gv:
-		await _press(JOY_BUTTON_BACK)
+		await _press(JOY_BUTTON_BACK)  # Juno's button: the map is one of his pages
 		await _wait_s(0.8)
-		if not gv.is_open:
-			_report(cfg + " survey", "pad", "View does not open the survey map", "")
-			gv.open_view()
-			await _wait_s(0.8)
+		var jh := JunoHub.of(w)
+		if not jh.is_open:
+			_report(cfg + " survey", "pad", "View does not open Juno's pages", "")
+			jh.open("map")
+		else:
+			jh.go("map")
+		await _wait_s(0.8)
 		await _press(JOY_BUTTON_B)
 		await _wait_s(0.6)
 		if gv.is_open:
@@ -964,7 +963,7 @@ func _pad_pass() -> void:
 			gv.close_view()
 			await _wait_s(0.5)
 		else:
-			print("[ui-audit] pad survey: View opens it, B closes it")
+			print("[ui-audit] pad survey: View opens Juno's pages with the map, B closes it")
 		so.call("set_input", true)
 		get_tree().paused = false
 	for e: Dictionary in _extra_screens():

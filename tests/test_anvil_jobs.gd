@@ -1,0 +1,64 @@
+extends GutTest
+## The work only one of Anvil's late bases has: chain step "job" (planet/planets/anvil/foundry_jobs.gd
+## on Tidewell's island_jobs.gd). The bases themselves are walked by tools/tw_jobs_preview.gd.
+
+const Props := preload("res://planet/planets/anvil/foundry_job_props.gd")
+const JOBS: Dictionary = {11: "points", 13: "pots", 14: "orchard", 16: "stands", 17: "logbooks", 18: "lanterns", 19: "gates"}
+
+
+static func _jobs() -> Dictionary:
+	var out: Dictionary = {}
+	for e: Dictionary in HubPlan.entries("anvil"):
+		for step: Dictionary in HubPlan.chain("anvil", int(e["site"])):
+			if step["do"] == "job":
+				out[int(e["order"])] = step
+	return out
+
+
+func test_seven_late_bases_each_have_a_job_of_their_own() -> void:
+	var found: Dictionary = {}
+	for order: int in _jobs():
+		found[order] = str(_jobs()[order]["id"])
+	assert_eq(found, JOBS)
+
+
+func test_every_job_has_the_lines_its_card_and_keys_need() -> void:
+	for step: Dictionary in _jobs().values():
+		var id: String = step["id"]
+		assert_ne(str(step["text"]) % [1, 2], str(step["text"]), id + " counts on the card")
+		assert_true(str(step.get("prompt", "")) != "" and str(step.get("done", "")) != "", id)
+		if step.get("clear", false):
+			assert_ne(str(step.get("clear_text", "")), "", id + " says why a hex is cleared")
+		if step.has("carry"):
+			var key: String = "carry_text" if step["carry"] == "bring" else "fetch_text"
+			assert_ne(str(step[key]) % [1, 2], str(step[key]), id)
+			assert_ne(str(step.get("take_prompt", "")), "", id)
+
+
+func test_every_spot_looks_different_once_its_work_is_done() -> void:
+	for id: String in JOBS.values():
+		for index: int in 3:
+			var before: Node3D = Props.spot(id, index, false)
+			var after: Node3D = Props.spot(id, index, true)
+			assert_gt(before.get_child_count(), 0, id)
+			assert_gt(after.get_child_count(), 0, id)
+			assert_ne(_bytes(before), _bytes(after), "%s %d changes" % [id, index])
+			before.free()
+			after.free()
+
+
+func test_what_is_carried_has_a_look_and_a_place_to_go() -> void:
+	for id: String in ["logbooks", "orchard"]:
+		for made: Node3D in [Props.dock(id, 0), Props.dock(id, 6), Props.load_of(id, 1), Props.load_of(id, 3)]:
+			assert_gt(made.get_child_count(), 0, id)
+			made.free()
+
+
+static func _bytes(root: Node3D) -> int:
+	for n: Node in root.get_children():
+		if n is MeshInstance3D:
+			var all: Array = []
+			for k: int in (n as MeshInstance3D).mesh.get_surface_count():
+				all.append((n as MeshInstance3D).mesh.surface_get_arrays(k))
+			return hash(all)
+	return 0

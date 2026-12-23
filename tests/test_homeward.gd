@@ -362,7 +362,7 @@ func test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent
 		Homeward.make_planet_world(k)
 		Homeward.state().pct[Homeward.planet_def(k).id] = 0.25
 		Homeward.grant_techs(k)
-	assert_eq(Homeward.blocking_tech(0), "heat_core")
+	assert_eq(Homeward.blocking_tech(0), "cryo_beacon")
 	assert_true(Homeward.discovered(3))
 	assert_false(Homeward.discovered(4))
 	var map: GlobeView = autofree(GlobeView.new())
@@ -379,7 +379,7 @@ func test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent
 			assert_true(Homeward.unlocked(4))
 		var source := 4 if stage == 2 else 3
 		var title := tr("Build the Mk VI drive") if stage == 0 else StoryArc.tool_goal("cryo_beacon" if stage == 1 else "heat_core")
-		assert_eq(Homeward.cap_for(0), 0.9)
+		assert_eq(Homeward.cap_for(0), 0.97 if stage == 2 else 0.9, "Rime's own tool already helps Verdance")
 		assert_eq(StoryArc.local_tool_goal(source), title)
 		assert_eq(Objectives._return_trip().text, title)
 		var panel: VBoxContainer = autofree(VBoxContainer.new())
@@ -1220,3 +1220,29 @@ func test_crew_after_boarding_cannot_open_departure() -> void:
 	show._process(0.01)
 	sm.before_footprints.emit()
 	assert_eq(Homeward.stored_pct(0), 0.0)
+
+
+## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
+func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	var show := _returning_director()
+	var wren := show.world.wren as Wren
+	GameState.flags["signal_tower"] = 0
+	show._late_word(1, 0.25)
+	assert_does_not_have(show._queue, "late", "WREN is silent until the tower stands")
+	GameState.flags["signal_tower"] = 1
+	show._late_word(1, 0.15)
+	assert_does_not_have(show._queue, "late")
+	show._late_word(0, 0.5)
+	assert_does_not_have(show._queue, "late", "Verdance's crews never slow")
+	show._late_word(1, 0.95)
+	assert_does_not_have(show._queue, "late", "too late to matter")
+	show._late_word(1, 0.25)
+	show._late_word(1, 0.26)
+	assert_eq(show._queue.count("late"), 1)
+	show._pump()
+	assert_true(Homeward.beat_done("ochre_late"))
+	assert_eq(wren.queued(), 1)
+	show._late_word(1, 0.4)
+	assert_does_not_have(show._queue, "late", "once per planet")

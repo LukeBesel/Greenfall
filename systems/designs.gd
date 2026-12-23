@@ -240,8 +240,9 @@ static func companion_mult(stat_id: String) -> float:
 	if id >= 0 and id < COMPANIONS.size() and COMPANIONS[id][1] == stat_id:
 		return 1.03
 	if stat_id.ends_with(".speed"):
-		var theme := RobotDesign.theme_for(stat_id.get_slice(".",0))
-		if theme != "":
+		# Only once it shows: a Mk I is too rusty to paint, so its chosen design waits for Mk II.
+		var kind := stat_id.get_slice(".", 0)
+		if RobotDesign.theme_for(kind) != "" and int(GameState.flags.get("tier_" + kind, 0)) > 0:
 			return 1.02
 	return 1.0
 

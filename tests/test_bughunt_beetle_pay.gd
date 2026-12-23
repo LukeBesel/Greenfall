@@ -163,3 +163,21 @@ func test_older_saves_load_and_pay_nothing_twice() -> void:
 			assert_eq(GameState.get_currency("cubes").to_float(), cubes)
 		assert_eq(GameState.get_currency("parts").to_float(), parts, "never Parts")
 		again._spills.clear()
+
+
+func test_the_wait_for_the_next_beetle_survives_continue() -> void:
+	var bugs := _scene(6.0)
+	bugs._impact(bugs.global_position)
+	bugs._impact(bugs.global_position)
+	assert_eq(int(bugs.cell), -1, "two tins clear it")
+	var left: float = bugs._wait
+	assert_gte(left, float(Beetles._cfg()["wait_s"][0]), "the next one takes its time")
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	var again := _scene(6.0)
+	assert_almost_eq(float(again._wait), left, 0.01, "Continue goes on with the same wait")
+	GameState.flags.erase(Beetles.WAIT)
+	var fresh := _scene(6.0)
+	assert_eq(float(fresh._wait), Beetles.num("first_wait_s"), "a save without the wait starts as before")
+	GameState.flags[Beetles.WAIT] = 3.0
+	var soon := _scene(6.0)
+	assert_eq(float(soon._wait), Beetles.num("first_wait_s"), "never right after loading")

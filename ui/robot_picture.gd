@@ -3,13 +3,14 @@ extends SubViewport
 ## The shop picture of a robot whose kind wears something from the Locker. The stock robots have
 ## finished pictures in ui/pictures (tools/item_pictures.gd, which stages them the same way). A
 ## dressed one is drawn once, the first time a screen asks for it, and again only after its clothes
-## change. The model is thrown away as soon as it is drawn, so an open menu costs nothing.
+## change. Only the finished picture stays: a viewport holds about 16 MB in buffers for
+## as long as it lives, drawn or not.
 
 const SIZE := Vector2i(512, 384)
+const MARGIN: int = 10  # px left free round the model
 
-static var _made: Dictionary = {}  # "type/look" -> RobotPicture
-
-var _wears: String = ""
+static var _made: Dictionary = {}  # "type/look" -> ImageTexture, see-through until it is drawn
+static var _worn: Dictionary = {}  # "type/look" -> the clothes() it shows, or is about to
 
 
 ## What a kind wears, as one line; "" = nothing, so the finished picture is right.
@@ -23,29 +24,26 @@ static func clothes(type_id: String, look: String) -> String:
 
 static func texture(type_id: String, look: String) -> Texture2D:
 	var key := type_id + "/" + look
-	var pic: RobotPicture = _made.get(key)
-	if not is_instance_valid(pic):
-		pic = RobotPicture.new()
-		pic.own_world_3d = true
-		pic.transparent_bg = true
-		pic.size = SIZE
-		pic.msaa_3d = Viewport.MSAA_4X
-		pic.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		pic.process_mode = Node.PROCESS_MODE_ALWAYS  # the menus that show it pause the game
-		_made[key] = pic
-		(Engine.get_main_loop() as SceneTree).root.add_child.call_deferred(pic)
+	if not _made.has(key):
+		_made[key] = ImageTexture.create_from_image(Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8))
 	var wears := clothes(type_id, look)
-	if pic._wears != wears:
-		pic._wears = wears
-		pic._draw_robot.call_deferred(type_id, look)
-	return pic.get_texture()
+	if _worn.get(key, "") != wears:
+		_worn[key] = wears
+		_draw_robot.call_deferred(type_id, look, wears)
+	return _made[key]
 
 
-func _draw_robot(type_id: String, look: String) -> void:
-	var wears := _wears
-	_clear()
+static func _draw_robot(type_id: String, look: String, wears: String) -> void:
+	var vp := RobotPicture.new()
+	vp.own_world_3d = true
+	vp.transparent_bg = true
+	vp.size = SIZE * 2  # then cut to the robot
+	vp.msaa_3d = Viewport.MSAA_4X
+	vp.process_mode = Node.PROCESS_MODE_ALWAYS  # the menus that show it pause the game
+	var tree := Engine.get_main_loop() as SceneTree
+	tree.root.add_child(vp)
 	var model := Node3D.new()
-	add_child(model)
+	vp.add_child(model)
 	var v := RobotVisual.new()
 	v._lod_t = INF
 	model.add_child(v)
@@ -57,20 +55,32 @@ func _draw_robot(type_id: String, look: String) -> void:
 		var worn := Liveries.build(livery)
 		if worn:
 			model.add_child(worn)
-	stage(self, model)
-	render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	stage(vp, model)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	for i: int in 3:
-		await get_tree().process_frame
+		await tree.process_frame
 	await RenderingServer.frame_post_draw
-	if wears == _wears:  # not dressed again meanwhile
-		render_target_update_mode = SubViewport.UPDATE_DISABLED
-		_clear()
+	var key := type_id + "/" + look
+	if _worn[key] == wears:  # not dressed again meanwhile
+		var img := vp.get_texture().get_image()
+		(_made[key] as ImageTexture).update(fit(img))
+	vp.queue_free()
 
 
-func _clear() -> void:
-	for c: Node in get_children():
-		remove_child(c)
-		c.queue_free()
+## The model as large as the picture allows, in its middle.
+static func fit(img: Image) -> Image:
+	img.convert(Image.FORMAT_RGBA8)
+	var used: Rect2i = img.get_used_rect()
+	var out := Image.create(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
+	if not used.has_area():
+		return out
+	var cut: Image = img.get_region(used)
+	var room: Vector2i = SIZE - Vector2i(MARGIN, MARGIN) * 2
+	var f: float = minf(float(room.x) / used.size.x, float(room.y) / used.size.y)
+	var to := Vector2i((Vector2(used.size) * f).round())
+	cut.resize(to.x, to.y, Image.INTERPOLATE_LANCZOS)
+	out.blit_rect(cut, Rect2i(Vector2i.ZERO, to), (SIZE - to) / 2)
+	return out
 
 
 ## Light, camera and framing of every robot picture. The model must already be in the viewport.

@@ -66,9 +66,15 @@ void fragment() {
 		BACKLIGHT = col * 0.45;
 		rough = 0.95;
 	} else if (cls > 0.4) {
-		// Painted steel: chipped paint showing rust underneath.
-		float chip = smoothstep(0.62, 0.7, noise(v_world.xz * 3.0 + v_world.y * 3.0) * 0.7 + gl * 0.5);
-		vec3 rust = vec3(0.3, 0.13, 0.05) * mix(0.6, 1.2, gl);
+		// Painted steel: small chips and freckles of rust, thicker where a wide patch has started, with a
+		// thin brown run below. Soft edges: hard ones on a dark post read as tiger stripes.
+		vec2 on = vec2(v_world.x + v_world.z, v_world.y);
+		float patch_ = noise(v_world.xz * 2.1 + v_world.y * 1.7);
+		float fine = noise(on * 13.0) * 0.55 + noise(on * 31.0) * 0.45;
+		float chip = smoothstep(0.62, 0.9, fine * 0.55 + patch_ * 0.4 + gl * 0.3);
+		float run = smoothstep(0.55, 0.95, noise(vec2(on.x * 24.0, on.y * 1.3))) * smoothstep(0.35, 0.8, patch_) * vert;
+		vec3 rust = mix(vec3(0.1, 0.05, 0.03), vec3(0.22, 0.095, 0.04), noise(on * 19.0)) * mix(0.7, 1.2, gl);
+		chip = max(chip, run * 0.4);
 		col = mix(col, rust, chip);
 		rough = mix(0.55, 0.9, chip);
 		metal = mix(0.35, 0.1, chip);
@@ -78,10 +84,13 @@ void fragment() {
 		col *= 1.0 - 0.15 * smoothstep(0.5, 0.9, noise(v_world.xz * 14.0 + v_world.y * 14.0));
 		rough = 0.5 + gl * 0.25;
 	} else {
-		// Painted wood / board: grain and flaking.
-		float grain = 0.9 + 0.1 * sin(v_world.y * 40.0 + noise(v_world.xz * 3.0) * 6.0);
-		float flake = smoothstep(0.66, 0.72, noise(v_world.xy * 4.0 + v_world.zy * 4.0));
-		col = mix(col * grain, g * 0.55, flake);
+		// Painted wood / board: long grain, and paint lost in thin slivers along it, down to grey timber.
+		// Round patches of the grime texture read as camouflage on posts and boards.
+		vec2 on = vec2(v_world.x + v_world.z, v_world.y);
+		float grain = noise(vec2(on.x * 46.0, on.y * 2.2));
+		float flake = smoothstep(0.6, 0.86, noise(vec2(on.x * 15.0, on.y * 1.1)) * 0.6 + grain * 0.25 + noise(on * 1.3) * 0.25);
+		vec3 timber = vec3(0.2, 0.175, 0.145) * mix(0.75, 1.15, grain) * mix(0.8, 1.2, gl);
+		col = mix(col * mix(0.82, 1.06, grain), timber, flake * 0.8);
 		rough = 0.9;
 	}
 	col = mix(col, dirt, clamp(streak * 0.35 + splash * 0.5, 0.0, 0.75));

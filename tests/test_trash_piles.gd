@@ -175,6 +175,26 @@ func test_pieces_taken_out_of_sight_are_settled_when_asked() -> void:
 	assert_eq(_hangs(f, p), "")
 
 
+func test_a_heaps_solid_body_can_be_climbed() -> void:
+	# One hop reaches 0.85 m, and he walks up 42 degrees.
+	var f: SphereField = _field()
+	var seen: int = 0
+	for p: TrashPiles.Pile in f.all_piles:
+		var body: PackedVector3Array = TrashPiles.hull(p)
+		if body.is_empty():
+			continue
+		seen += 1
+		var foot: float = 0.0
+		for v: Vector3 in body:
+			foot = maxf(foot, Vector2(v.x, v.z).length())
+		for v: Vector3 in body:
+			var far_in: float = foot - Vector2(v.x, v.z).length()
+			if v.y > 0.51 + far_in * tan(deg_to_rad(36.5)):
+				fail_test("cell %d: %.2f m high %.2f m in from its edge" % [p.cell, v.y, far_in])
+				return
+	assert_gt(seen, 10, "heaps measured")
+
+
 func test_the_view_adds_no_padding_and_its_body_goes_with_the_heap() -> void:
 	var f := _field()
 	var p: TrashPiles.Pile = _heap(f, "medium")
