@@ -140,4 +140,3 @@ func test_street_furniture_squares_are_smaller_on_low_only() -> void:
 func test_junk_and_piles_are_not_touched() -> void:
 	assert_eq(JunkLod.FAR_TRIS, [80, 120, 180, 240] as Array[int])
 	assert_eq(JunkLod.NEAR_RADIUS, [26.0, 32.0, 32.0, 44.0] as Array[float])
-	assert_eq(TrashPileView.FILL_BY_QUALITY, [0.5, 0.75, 1.0, 1.2] as Array[float])

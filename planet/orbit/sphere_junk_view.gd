@@ -16,6 +16,7 @@ var budget: int = 600           # [orbB] pieces shown/hidden per frame when the 
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
 var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 var piles := TrashPileView.new()
+var solids := JunkSolids.new()  # big loose junk is solid near Lumi
 var _cell_props: Dictionary = {}   # [orbB] cell -> Node3D (its landmark)
 # [orbB] JunkLOD on the globe (planet/junk_lod.gd's scheme, for a growing piece set): per model a
 # NEAR MultiMesh (the flat game's junk mesh) and a FAR one (JunkLod.far_mesh), instances packed
@@ -59,7 +60,8 @@ var _worn := PackedFloat32Array()  # pid -> share of it taken, as drawn (0 = who
 var _jolts: Dictionary = {}        # pid -> seconds of the dip left
 var _sinks: Dictionary = {}        # pid -> seconds since swept (negative: waiting its turn)
 ## Pieces rolling down a heap after one under them was taken: pid -> [where it lay, seconds, how long].
-const ROLL_S: float = 0.62
+const ROLL_S: float = 0.36
+const ROLL_AGAIN_S: float = 0.16
 var _rolls: Dictionary = {}
 
 ## [planet-looks] The planet's junk coat (PlanetLook.junk_coat: dust, frost, salt, rust): rgb and
@@ -94,6 +96,10 @@ func setup(p_field: HexField) -> void:
 		piles.name = "Piles"
 		add_child(piles)
 		piles.setup(sfield, quality)
+		solids.setup(self)
+		add_child(solids)
+	if sfield:
+		sfield.heap_settle = settle_pile
 		if DevHooks.has("pile-shots"):
 			add_child(load("res://tools/pile_shots.gd").new())
 	if DevHooks.has("no-junk-lod"):
@@ -105,6 +111,10 @@ func _process(delta: float) -> void:
 	var h: int = Hitch.t()
 	_pump(budget, PUMP_US)
 	Hitch.mark("junk pump", h)
+	if not _settle_todo.is_empty():
+		h = Hitch.t()
+		settle_shown()
+		Hitch.mark("junk heap settle", h)
 	if not _far_todo.is_empty():
 		h = Hitch.t()
 		_build_far(_far_todo.pop_front())
@@ -245,7 +255,7 @@ func _street_offset(pid: int, g: int, xf: Transform3D) -> float:
 ## [art3] Where a piece is DRAWN: its own transform, except a lying piece of a kit look, which is
 ## set down on the ground (the kit piece is not as deep as the model it stands in for) and, for a
 ## flat look (keyboard, paper), laid on its base again. The piece itself (SphereField) is untouched.
-func _xf(pid: int) -> Transform3D:
+func _xf(pid: int, still: bool = false) -> Transform3D:
 	var xf: Transform3D = sfield.piece_xf[pid]
 	var g: int = _grp[pid] if pid < _grp.size() else -1
 	if g < 0:
@@ -263,10 +273,124 @@ func _xf(pid: int) -> Transform3D:
 		_street_lift[pid] = lift
 	if lift > 0.0:
 		xf.origin += xf.origin.normalized() * lift
+	if still:  # where it lies, without the tumble, dip or sinking it may be showing
+		var w: float = 1.0 - WEAR_SHRINK * _worn[pid]
+		return xf if w == 1.0 else _scaled_on_ground(xf, g, w, false)
 	if _rolls.has(pid):
 		xf = _rolling(xf, _rolls[pid])
 	var k: float = _draw_scale(pid)
 	return xf if k == 1.0 else _scaled_on_ground(xf, g, k, false)
+
+
+## [pile-fix] A heap's pieces set down on each other by the meshes they are drawn with (HeapSettle).
+## Empty where the heap is not shown: the field then stacks it by discs (TrashPiles.stack).
+func settle_pile(p: TrashPiles.Pile, on: PackedByteArray) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	if not _shapes_ready(p, 0):
+		return out
+	HeapSettle.clear(p)
+	if not p.spread:
+		p.spread_at = 0  # it was spreading on this map: from the first piece again
+	var n: int = p.pids.size()
+	out.resize(n)
+	for i: int in n:
+		if on[i] == 1:
+			var s: HeapSettle.Shape = p.shapes[i]
+			out[i] = HeapSettle.drop(p, s) - s.base
+	return out
+
+
+## Reads the drawn shape of every piece of heap `p` that has none yet (new, or bitten smaller).
+## budget_us > 0: stops after that long; false then, and where the heap is not drawn.
+func _shapes_ready(p: TrashPiles.Pile, budget_us: int) -> bool:
+	if not _shown_cells.has(p.cell):
+		return false
+	var n: int = p.pids.size()
+	if p.shapes.size() != n:
+		p.shapes = []
+		p.shapes.resize(n)
+		HeapSettle.size(p)
+	var t0: int = Time.get_ticks_usec()
+	var fi: Basis = SphereGrid.frame(sfield.grid.centers[p.cell]).inverse()
+	var mid := Vector2(p.shape.x, p.shape.y)
+	for i: int in n:
+		var pid: int = p.pids[i]
+		if p.shapes[i] != null or sfield.piece_alive[pid] == 0 or sfield.pile_of(pid) != p:
+			continue
+		if pid >= _grp.size() or _grp[pid] < 0:
+			return false  # not all of it has its mesh yet
+		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
+			return false
+		var xf: Transform3D = _xf(pid, true)
+		var l: Vector2 = sfield.cell_local(p.cell, xf.origin) - mid
+		var s: HeapSettle.Shape = HeapSettle.shape(p.ex_n, p.ex_half, Transform3D(fi * xf.basis, Vector3(l.x, 0.0, l.y)), _g_mm[_grp[pid] * 2].mesh)
+		# Its drawn origin over the ground under it when the field holds it at height 0.
+		s.base = xf.origin.length() - (sfield.piece_pos[pid].length() - sfield.piece_lift[pid])
+		p.shapes[i] = s
+	return true
+
+
+## The heaps of the cells shown since the last call are set down by their drawn shapes. In play a
+## little each frame (SETTLE_US to read shapes, then one cell stacked); all = every waiting cell now.
+func settle_shown(all: bool = false) -> void:
+	while not _settle_todo.is_empty():
+		var at: int = _settle_todo.size() - 1
+		if not all:  # the nearest first: it is the one looked at
+			for k: int in _settle_todo.size():
+				if sfield.hex_center(_settle_todo[k]).distance_squared_to(_last_cam) < sfield.hex_center(_settle_todo[at]).distance_squared_to(_last_cam):
+					at = k
+		var c: int = _settle_todo[at]
+		if _shown_cells.has(c):
+			for p: TrashPiles.Pile in sfield.piles_of(c):
+				if not _shapes_ready(p, 0 if all else SETTLE_US):
+					if not all:
+						return
+			for p: TrashPiles.Pile in sfield.piles_of(c):
+				if not p.spread and not _spread(p, 0 if all else SETTLE_US):
+					return
+			sfield.restack_cell(c)
+			for p: TrashPiles.Pile in sfield.piles_of(c):  # all of it at once: some only moved sideways
+				for pid: int in p.pids:
+					_set_xf(pid)
+			piles.refresh(c)
+		_settle_todo.remove_at(at)
+		if not all:
+			return
+
+
+const SETTLE_US: int = 1000
+
+
+## A whole heap, seen for the first time, slides apart to where its drawn shapes lie (no towers).
+## Returns false while there is more to do (budget_us > 0: a few pieces a call).
+func _spread(p: TrashPiles.Pile, budget_us: int = 0) -> bool:
+	var on := PackedByteArray()
+	on.resize(p.pids.size())
+	for i: int in p.pids.size():
+		on[i] = 1 if p.shapes[i] != null else 0
+	var cfg: Dictionary = TrashPiles.data()
+	var moved: PackedVector2Array = HeapSettle.spread(p, on, float(cfg.get("slide", 0.5)), minf(p.shape.z, p.ex_half - 0.3), budget_us)
+	for i: int in moved.size():
+		if moved[i] != Vector2.ZERO:
+			sfield.shift_heap_piece(p, i, moved[i])
+	p.spread = p.spread_at >= p.pids.size()
+	if p.spread:
+		p.reach = 0.0
+		for i: int in p.pids.size():
+			p.reach = maxf(p.reach, p.at[i].length() + p.foot[i])
+	return p.spread
+var _settle_todo: Array[int] = []
+
+
+## A piece of a heap is drawn anew (bitten smaller): what lies on it comes down with it.
+func _reshape(pid: int) -> void:
+	var p: TrashPiles.Pile = sfield.pile_of(pid)
+	if p == null or p.shapes.is_empty():
+		return
+	var i: int = p.pids.find(pid)
+	if i >= 0 and i < p.shapes.size():
+		p.shapes[i] = null
+		p.dirty = true
 
 
 ## [junk2] How big a piece is drawn, times its own size: smaller with every bite taken, a short
@@ -327,10 +451,15 @@ func _loosen(pid: int) -> void:
 	var n: int = 0
 	for p: int in sfield.loosen(pid, cam.global_position):
 		if old.has(p):
-			_rolls[p] = [old[p], -0.09 * n, ROLL_S]
+			# Down at once, a hair after each other. It used to wait 0.09 s a piece, and every pickup
+			# started all of them again: while Lumi scooped, what had lost its hold stayed in the air.
+			if _rolls.has(p):
+				_rolls[p] = [old[p], 0.0, ROLL_AGAIN_S]  # on its way already: on from where it is
+			else:
+				_rolls[p] = [old[p], -minf(0.015 * n, 0.12), ROLL_S]
 			n += 1
 	if n > 0:
-		Audio.pile(str(heap.spec()["sound"]), clampf(heap.shape.w / 3.0, 0.1, 1.0), at)
+		Audio.pile(str(heap.spec()["sound"]), clampf(heap.top / 2.0, 0.1, 1.0), at)
 
 
 func _animate_pieces(delta: float) -> void:
@@ -448,6 +577,7 @@ func _queue_ring(near: PackedInt32Array) -> void:
 
 func flush() -> void:
 	_pump(1 << 30)
+	settle_shown(true)
 
 
 ## [v5load] rebuild() + flush() behind the loading screen, yielding between cells, plus the far
@@ -461,6 +591,9 @@ func rebuild_async(near: PackedInt32Array) -> void:
 	while not _far_todo.is_empty():
 		_build_far(_far_todo.pop_front())
 		await BuildBudget.check("junk far mesh")
+	while not _settle_todo.is_empty():  # nothing slides into place once he can see it
+		settle_shown()
+		await BuildBudget.check("junk heaps")
 
 
 var _prepared: int = 0  # 1 under way, 2 done
@@ -625,6 +758,8 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 				_street_lift[pid] = lift
 				_append(pid, _want(_grp[pid], band))
 				done += 1
+			if not (sfield.hex_piles[c] as Array).is_empty():
+				_settle_todo.append(c)
 		else:
 			if not _shown_cells.has(c):
 				continue
@@ -660,6 +795,10 @@ func update_bands(cam: Vector3) -> void:
 		if now == was:
 			continue
 		_band[c] = now
+		if now >= 1 and sfield.piles_dirty(c):  # robots took pieces while it was far: stack what is left
+			for pid: int in sfield.resettle(c):
+				_set_xf(pid)
+			piles.refresh(c)
 		piles.set_near(c, now == 2)
 		flips += 1
 		for pid: int in sfield.pieces_in(c):
@@ -710,6 +849,7 @@ func piece_bitten(pid: int) -> void:
 	if pid < 0 or pid >= _where.size() or _where[pid] == 0 or _vol0[pid] <= 0.0:
 		return
 	_worn[pid] = clampf(1.0 - sfield.piece_vol[pid] / _vol0[pid], 0.0, 1.0)
+	_reshape(pid)
 	if not Settings.reduced_motion:
 		_jolts[pid] = JOLT_S
 	_set_xf(pid)
@@ -793,13 +933,17 @@ func set_focus_hex(id: int) -> void:
 	focus_cell = id
 
 
-## The ground reads SphereCells' state texture; here the cell's heaps shrink and the pieces on
-## them settle (flat FieldView._update_mounds / _resettle).
+## The ground reads SphereCells' state texture; here what lay on a piece that went comes down
+## (SphereField.resettle). Only where it is seen close: a far heap is stacked again when Lumi
+## comes near (update_bands), so crews working out of sight cost nothing here.
 func refresh_hex(id: int, _flipped_now: bool = false) -> void:
 	if sfield == null:
 		return
-	for pid: int in sfield.resettle(id):
-		_set_xf(pid)
+	if int(_band.get(id, 0)) >= 1 or sfield.hex_clean[id] == 1:
+		for pid: int in sfield.resettle(id):
+			_set_xf(pid)
+	elif _shown_cells.has(id) and sfield.piles_dirty(id) and not _settle_todo.has(id):
+		_settle_todo.push_front(id)  # seen from afar: stacked again within a few frames
 	piles.refresh(id)
 
 
@@ -1064,7 +1208,7 @@ func _loose_look(pid: int, key: int, offset: float) -> String:
 	var heap: TrashPiles.Pile = sfield.pile_of(pid)
 	var fits: bool
 	if heap != null:
-		fits = heap.shape.z >= float(sp["room"])
+		fits = false  # a heap is stacked by its pieces' own sizes (TrashPiles.stack): no trolley standing in for a bottle
 	else:
 		var at: Transform3D = sfield.piece_xf[pid]
 		if sfield.piece_pose[pid] != 0:

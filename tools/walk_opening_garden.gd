@@ -140,6 +140,13 @@ static func _walk(at: Vector3, label: String, radius: float = 1.5) -> void:
 		func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius,
 		label, radius * 0.8, 150.0)
 	await WalkOpening._secs(0.4)
+	for again: int in 2:  # a fast arrival slides past the spot: step back to it, as a player does
+		if WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius or not WalkOpening._fails.is_empty():
+			break
+		await WalkOpening._walk_to(func() -> Vector3: return at,
+			func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius * 0.6,
+			label, radius * 0.5, 30.0)
+		await WalkOpening._secs(0.6)
 
 
 ## Same buttons and normal prices. Count actual debits so a sale made by a
@@ -374,6 +381,14 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 				if nearby >= 0 and f.piece_hex[nearby] in hp.sm.regions[local]:
 					pid = nearby
 		if pid < 0:
+			if WalkOpening._ob.situation.contains("Too heavy") and GameState.level_of("lift_strength") < 2 \
+					and WalkOpening._wallet("cubes") >= Economy.upgrade_cost("lift_strength").to_float():
+				# The card says "Too heavy" and points to the bench: do what it says.
+				print("%s %s: the card says '%s'" % [TAG, label, WalkOpening._ob.situation])
+				await WalkOpening._open_bench()
+				await _improve({"lift_strength": 2})
+				await WalkOpening._close_bench()
+				continue
 			zero += 1
 			if zero == 2 or zero % 8 == 0:
 				var ob := WalkOpening._ob
@@ -620,7 +635,10 @@ static func _pay(price: Dictionary, label: String, action: Callable = Callable()
 	if action.is_valid():
 		await action.call()
 	else:
+		var asked: String = WalkOpening._p.prompt
 		await WalkOpening._tap("interact")
+		await WalkOpening._secs(0.4)
+		print("%s E for %s: prompt '%s' -> '%s', carrying %d, %.1f m/s" % [TAG, label, asked, WalkOpening._p.prompt, WalkOpening._p.carried.size(), WalkOpening._p.velocity.length()])
 	await WalkOpening._secs(1.0)
 	EventBus.fabricator_order_paid.disconnect(automatic)
 	EventBus.currency_changed.disconnect(changed)

@@ -64,7 +64,7 @@ func why(pid: int, big_counts: bool = true, phys: bool = true, max_size: int = -
 		if k != "":
 			return k
 	var keep: PhysicsDirectSpaceState3D = reach.space
-	if not near:
+	if not near or (f.piece_embed[pid] > 0.0 and f.pile_of(pid) != null):  # in a heap: the heap comes down to it
 		reach.space = null
 	var r: String = reach.reach(p)
 	reach.space = keep
@@ -92,7 +92,7 @@ func _covered(p: Vector3, up: Vector3) -> String:
 		if hit.is_empty():
 			break
 		var hc: Object = hit.get("collider")
-		if is_terrain(hc):
+		if is_terrain(hc) or _is_heap(hc):
 			ex.append(hit["rid"])
 			continue
 		last_hit = describe(hc)
@@ -100,11 +100,16 @@ func _covered(p: Vector3, up: Vector3) -> String:
 	_pq.transform = Transform3D(SphereGrid.frame(up), p + up * 0.1)
 	for h: Dictionary in space.intersect_shape(_pq, 4):
 		var co: Object = h.get("collider")
-		if is_terrain(co):
+		if is_terrain(co) or _is_heap(co):
 			continue
 		last_hit = describe(co)
 		return "inside"
 	return ""
+
+
+## A trash heap's solid body (TrashPileView) is the pieces themselves: it hides none of them.
+static func _is_heap(o: Object) -> bool:
+	return o is CollisionObject3D and ((o as CollisionObject3D).collision_layer & PhysLayers.MOUND) != 0
 
 
 ## The globe's own ground (the streamer's chunk colliders sit at the planet's centre; every prop

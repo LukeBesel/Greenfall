@@ -26,10 +26,17 @@ var _nursery: Node3D
 var _telescope: Node3D
 var _stations: Dictionary = {}  # id -> Node3D
 var _fabricator: FabricatorModel
+var _scrubbers: Array[Node3D] = []  # the bought Air Scrubbers, one unit each (their logic is Hub's)
+var _scrub_fans: Array[Node3D] = []
+var _built_once: bool = false
 var _poll: float = 0.0
 var _solid_sig: String = ""  # [yard-obstacles] last solid_signature() the crew was told about
 var _bench_sign: Node3D  # [v6yard]
 var _roof_sign: Node3D
+## Where the Air Scrubbers stand (site-local): a bank on the pad's south edge between the crashed pod
+## and the Bot Bay, facing the yard, in pairs from the kerb inward.
+const SCRUBBER_AT := Vector3(4.7, 0, 9.3)
+const SCRUBBER_STEP := Vector2(1.6, 1.95)  # the unit beside it, the next pair further into the yard
 const SIGN_ON_BENCH := Vector3(-0.35, 1.84, -0.32)   # in the bench's "Upper": on the pegboard's top shelf
 const SIGN_ON_ROOF := Vector3(0.0, 2.55, 1.27)       # shack-local: on the roof's raised front edge
 
@@ -268,6 +275,8 @@ func _process(delta: float) -> void:
 		var sky: Variant = world.get("sky_director") if world else null
 		if sky is SkyDirector and (sky as SkyDirector).sun:
 			YardArt.drive_night_lights(get_tree(), (sky as SkyDirector).sun.global_basis.z)
+	for f: Node3D in _scrub_fans:
+		f.rotate_object_local(Vector3.FORWARD, delta * 9.0)
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 1.0
@@ -302,6 +311,8 @@ func _apply() -> void:
 	for id: String in _stations:
 		_show(_stations[id], Stations.built_in_state(id))
 	_show(_fabricator, BotFabricator.built(world))
+	_stand_scrubbers(int(GameState.world.get("hub_scrubbers", 0)))
+	_built_once = true
 	var sig: String = solid_signature()
 	if sig != _solid_sig:
 		_solid_sig = sig
@@ -313,9 +324,30 @@ func _apply() -> void:
 ## must be routed round at once, not only after a reload.
 func solid_signature() -> String:
 	var out := PackedStringArray()
-	for n: Variant in [_composter, _radio, _nursery, _telescope, _fabricator] + _extra_lamps + _stations.values():
+	for n: Variant in [_composter, _radio, _nursery, _telescope, _fabricator] + _extra_lamps + _stations.values() + _scrubbers:
 		out.append("%d:%s" % [(n as Node3D).get_instance_id(), (n as Node3D).visible] if is_instance_valid(n) else "-")
 	return ",".join(out)
+
+
+## Where Air Scrubber `i` stands (site-local) and which way it faces.
+static func scrubber_xf(i: int) -> Transform3D:
+	var at := SCRUBBER_AT + Vector3(-SCRUBBER_STEP.x * float(i % 2), 0, -SCRUBBER_STEP.y * float(i / 2))
+	return Transform3D(Basis(Vector3.UP, PI), at)
+
+
+## One unit for every Air Scrubber bought (GameState.world.hub_scrubbers; Hub runs logic-only on
+## the globe and draws none). A unit bought while playing arrives with a puff of dust.
+func _stand_scrubbers(count: int) -> void:
+	while _scrubbers.size() < count:
+		var unit := ScrubberModel.standalone()
+		unit.name = "Yard_scrubber%d" % _scrubbers.size()
+		unit.transform = YardSite.scrubber_xf(_scrubbers.size())
+		add_child(unit)
+		YardArt.solid(unit, Vector3(1.45, 2.2, 1.6), Vector3(0, 1.1, -0.1), "ScrubberBody")
+		_scrub_fans.append(unit.get_node("FanPivot") as Node3D)
+		_scrubbers.append(unit)
+		if _built_once and is_inside_tree():
+			Vfx.burst("dust", unit.global_position + unit.global_basis.y * 0.4, Color(0.7, 0.65, 0.6, 0.6), 1.5)
 
 
 func _refresh_crew() -> void:
@@ -360,12 +392,12 @@ func _yield_to_real_systems() -> void:
 ## lit, so the bin reads from across the yard, day or night.
 func _bin_bay() -> void:
 	_bay = YardSite.bin_bay(prefab.anchor_local("depot").origin, prefab.anchor_local("bin").origin)
-	# The way to the recycler's hand plate runs past the bay's north end here: the lamp stands at the
-	# south end, turned to the same middle.
+	# The way to the recycler's hand plate runs past the bay's north end here, and the Museum's door
+	# opens onto its south end: the lamp stands on the kerb between the scale and the bin.
 	var post: Node3D = _bay.get_node_or_null("BayLamp") as Node3D
 	if post:
-		post.position.z = 2.85  # past the scale's plate, short of the radio
-		(post.get_node("BayLight") as Node3D).rotation_degrees.y = -45.0
+		post.position.z = 0.0
+		(post.get_node("BayLight") as Node3D).rotation_degrees.y = -90.0
 	add_child(_bay)
 
 
@@ -443,6 +475,8 @@ func report() -> String:
 			parts.append("%s:%s" % [k, "on" if n.is_visible_in_tree() else "off"])
 	var mine: Dictionary = {"lamps+": _extra_lamps[0] if not _extra_lamps.is_empty() else null, "composter": _composter, "radio": _radio,
 		"nursery": _nursery, "telescope": _telescope, "fabricator": _fabricator}
+	for u: Node3D in _scrubbers:
+		mine[String(u.name).trim_prefix("Yard_")] = u
 	for id: String in _stations:
 		mine[id] = _stations[id]
 	for k: String in mine:

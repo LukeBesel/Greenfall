@@ -55,3 +55,23 @@ func test_ochres_finish_film_has_its_sounds() -> void:
 	for sound: String in ["ochre_seep", "ochre_well", "ochre_fall", "ochre_stream", "ochre_pond", "ochre_pump", "ochre_glint", "ochre_swell"]:
 		assert_true(Audio.has_sound(sound), sound)
 		assert_between((Audio.streams_of(sound)[0] as AudioStream).get_length(), 2.0, 7.5, "%s fits its shot" % sound)
+
+
+## [finish-sounds] Anvil's finish moment (the last furnace goes out): the furnace is quiet by 12 s,
+## and nothing runs past the 30 s of the moment when it starts at its cue.
+func test_anvils_finish_moment_has_its_sounds() -> void:
+	var starts: Dictionary = {"anvil_furnace": 0.0, "anvil_pour": 0.8, "anvil_quench": 8.4, "anvil_cooling": 10.0,
+		"anvil_shoots": 11.0, "anvil_air": 14.5, "anvil_birds": 17.0, "anvil_ring": 20.5}
+	for sound: String in starts:
+		assert_true(Audio.has_sound(sound), sound)
+		assert_lt(float(starts[sound]) + (Audio.streams_of(sound)[0] as AudioStream).get_length(), 30.0, sound)
+	assert_between((Audio.streams_of("anvil_furnace")[0] as AudioStream).get_length(), 11.0, 13.0, "the roar is gone by about 12 s")
+
+
+## [finish-sounds] Tidewell's finish film (the tide comes in clean), 34 s.
+func test_tidewells_finish_film_has_its_sounds() -> void:
+	var starts: Dictionary = {"tidewell_still": 0.0, "tidewell_tide": 6.6, "tidewell_reef": 14.6, "tidewell_fish": 16.2,
+		"tidewell_bell": 22.9, "tidewell_lamps": 23.3, "tidewell_watch": 26.9}
+	for sound: String in starts:
+		assert_true(Audio.has_sound(sound), sound)
+		assert_lt(float(starts[sound]) + (Audio.streams_of(sound)[0] as AudioStream).get_length(), 34.0, sound)
