@@ -137,8 +137,8 @@
       0.95,
       0.6
     ],
-    "fog_mult": 1.6,
-    "fog_mult_clean": 0.85,
+    "fog_mult": 0.9,
+    "fog_mult_clean": 0.45,
     "moon": [
       1.0,
       0.9,

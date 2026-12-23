@@ -11,6 +11,7 @@ const KIT: String = "quay_shop"
 const STATES: Array[String] = ["Ruined", "Overgrown"]
 const PARTS: Array = [["shop_entry", "Entry", 0, 0], ["shop_window", "Window", 1, 0], ["shop_flat", "Flat", 0, 1], ["shop_flat", "Flat", 1, 1]]
 const FILE: String = "res://assets/buildings/%s.glb"
+const FILES: Array[String] = ["shop_entry", "shop_window", "shop_flat"]
 ## At most this many in a town, each in a block of its own, nearest to the yard first.
 const MOST: int = 2
 ## The house bay the door stands in. The bays at the ends carry the downpipe and the iron balcony.
@@ -99,7 +100,7 @@ static func covers(bay: int, storey: int) -> bool:
 static func load_kit() -> Dictionary:
 	var detail: String = "Low" if Settings.quality == Settings.Quality.LOW else ""
 	var found: Dictionary = {}
-	for f: String in ["shop_entry", "shop_window", "shop_flat"]:
+	for f: String in FILES:
 		await BuildBudget.check("city:shop")
 		var got: Resource = await BuildBudget.fetch(FILE % f)
 		var scene: PackedScene = got if got is PackedScene else load(FILE % f)

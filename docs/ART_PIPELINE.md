@@ -13,6 +13,8 @@ docs/ART_LOG.md slots 46 to 50) set the look; everything new uses their atlas an
 | The models (never edit by hand, rebuild) | `assets/yard/NAME.glb` |
 | The shared textures | `assets/yard/yard_color.png`, `yard_normal.png`, `yard_orm.png` |
 | Mounting in the game | `systems/camp/yard_models.gd` (`YardModels.machine`) and `systems/camp/machines/` |
+| Machines of one planet only | `assets/yard/haul_truck.glb`, `excavator.glb` (Ochre, mounted by `planet/planets/ochre/haul_truck.gd` and `excavator.gd`), `reclaimer.glb` (Anvil, `planet/planets/anvil/reclaimer.gd`). List them in `YardModels.PLANET_PATHS`, so only their planet loads them |
+| Look at a place or a street car | `tools/site_tour.gd` (every base of a planet in the real game), `tools/car_view.tscn` (parked cars) |
 | Tests | `tests/test_machine_models.gd`, `tests/test_machine_NAME.gd` |
 
 ## Build and look

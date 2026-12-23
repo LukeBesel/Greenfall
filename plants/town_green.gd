@@ -164,7 +164,7 @@ func _ready() -> void:
 	cells.cell_changed.connect(_on_cell)
 	_order_plans()
 	if DevHooks.has("town-green-tour") and manager and manager.globe:
-		TownGreenTour.run(manager.globe.get_parent(), manager.globe as OrbitPlanet, site.hub_index)
+		DevHooks.tool("town_green_tour").run(manager.globe.get_parent(), manager.globe as OrbitPlanet, site.hub_index)
 
 
 func _exit_tree() -> void:
@@ -774,10 +774,11 @@ func _kind(nm: String, count: int, mat: Material, woody: bool) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if woody else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var r: float = site.town_r + 12.0
 	mi.custom_aabb = AABB(Vector3(-r, -1.0, -r), Vector3(r * 2.0, 14.0, r * 2.0))
+	mi.visible = false  # until its first plant: a batch with no copies still costs its draws
 	add_child(mi)
 	_kind_of[nm] = _kinds.size()
 	var free: Array[int] = []
-	_kinds.append({"name": nm, "mm": mm, "free": free, "top": 0, "cap": count})
+	_kinds.append({"name": nm, "mm": mm, "node": mi, "free": free, "top": 0, "cap": count})
 
 
 func _take(ki: int) -> int:
@@ -792,6 +793,8 @@ func _take(ki: int) -> int:
 	var mm: MultiMesh = k["mm"]
 	mm.set_instance_color(top, Color.WHITE)
 	mm.visible_instance_count = top + 1
+	if top == 0:
+		(k["node"] as MultiMeshInstance3D).visible = true
 	return top
 
 

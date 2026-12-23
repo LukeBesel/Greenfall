@@ -1,7 +1,11 @@
 class_name DesignPreview
-extends SubViewportContainer
+extends TextureRect
 ## A small turntable of Lumi in one design (the Cosmetics picker and the unlock toast): its own
 ## World3D in a SubViewport, a camera, a key/rim light pair and a slowly spinning PatchModel.
+## Drawn with the game view's MSAA: another kind of view needs every pipeline made again, which stopped
+## the game for 2.5 s at the first unlock. Smooth edges come from drawing it larger than it is shown.
+
+const OVERSIZE: int = 2
 
 var spin_speed: float = 0.55
 var _vp: SubViewport
@@ -12,16 +16,19 @@ var _yaw: float = -0.5
 
 
 func _init(px: Vector2i = Vector2i(320, 320)) -> void:
-	stretch = true
+	expand_mode = EXPAND_IGNORE_SIZE
+	texture_filter = TEXTURE_FILTER_LINEAR
 	custom_minimum_size = Vector2(px)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_vp = SubViewport.new()
 	_vp.own_world_3d = true
 	_vp.transparent_bg = true
-	_vp.msaa_3d = Viewport.MSAA_4X
-	_vp.size = px
+	_vp.msaa_3d = (Engine.get_main_loop() as SceneTree).root.msaa_3d
+	_vp.size = px * OVERSIZE
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	add_child(_vp)
+	texture = _vp.get_texture()
+	resized.connect(func() -> void: _vp.size = Vector2i(size.max(Vector2.ONE)) * OVERSIZE)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CLEAR_COLOR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR

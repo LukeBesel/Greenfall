@@ -16,6 +16,7 @@ const CYAN := Color("#50ffdf")
 const FIGHT := "beetle_fight"
 const SPILL := "beetle_spill"
 const MET := "beetle_met"
+const WAIT := "beetle_wait"
 const SCAN_S := 0.75
 const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
@@ -38,7 +39,10 @@ var trips := 0         # times it went home since it turned up or was last hit
 var home := Vector3.ZERO
 var _clock := 0.0
 var _scan := 0.0
-var _wait := 0.0       # play time before the next beetle may turn up
+var _wait := 0.0:      # play time before the next beetle may turn up, kept in the save
+	set(v):
+		_wait = v
+		GameState.flags[WAIT] = maxf(v, 0.0)
 var _recover := 0.0
 var _mood_t := 0.0
 var _calm := 0.0       # leaves Lumi alone for this long
@@ -110,7 +114,7 @@ static func in_reach(offset: Vector3, forward: Vector3) -> bool:
 
 
 func _ready() -> void:
-	_wait = num("first_wait_s")
+	_wait = maxf(num("first_wait_s"), float(GameState.flags.get(WAIT, 0.0)))
 	# Read in the background, so the first beetle does not stop the game. The far body wears the same
 	# pictures and is quick after it (both at once would wait on each other's).
 	if BuildBudget.threads_ok():
@@ -438,7 +442,7 @@ func _toss(delta: float) -> void:
 		ready = get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 	_tip.visible = ready
 	if ready:
-		_tip.text = tr("Hold %s to toss scrap  ·  %d/2") % [Settings.glyph("scoop"), hits]
+		_tip.text = tr("Hold %s to toss scrap  ·  %d/%d") % [Settings.glyph("scoop"), hits, int(num("hits"))]
 		if _recover <= 0.0 and lumi.input and lumi.input.scoop_held():
 			_from = start
 			_flight = 0.0

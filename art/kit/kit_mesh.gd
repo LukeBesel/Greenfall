@@ -91,6 +91,15 @@ class Builder:
 				col = col.darkened(0.15)
 			col.a = 0.0
 			return ["paint", col]
+		if key.begins_with("wood:"):
+			# Weathered timber, drawn with the paint so it costs no draw call: the shader reads the flag.
+			var wc: Color = KitMat.color(key.substr(5))
+			wc.a = KitMat.WOOD_FLAG
+			return ["paint", wc]
+		if key.begins_with("coral:"):
+			var cc: Color = KitMat.color(key.substr(6))
+			cc.a = KitMat.CORAL_FLAG
+			return ["paint", cc]
 		if key == "hazard":
 			var hz: Color = KitMat.color(str(palette.get("hazard", "yellow")))
 			hz.a = 1.0
@@ -154,7 +163,7 @@ class Builder:
 		var sc: PackedColorArray = s[2]
 		sc.append_array(cols)
 		var su: PackedVector2Array = s[3]
-		su.append_array(puv)
+		su.append_array(KitMesh.grain_uv(prim) if key.begins_with("wood:") else puv)
 		var si: PackedInt32Array = s[4]
 		si.append_array(idx)
 		var sx: PackedFloat32Array = s[5]
@@ -239,6 +248,7 @@ class Builder:
 			im.generate_lods(25.0, 60.0, [])
 			return im.get_mesh()
 		var m: ArrayMesh = into if into else ArrayMesh.new()
+		var made: Array = []
 		for k: String in order:
 			var s: Array = surf[k]
 			if (s[4] as PackedInt32Array).is_empty():
@@ -247,6 +257,9 @@ class Builder:
 			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
 				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 			m.surface_set_name(m.get_surface_count() - 1, k)
+			made.append(arrays)
+		if into == null:
+			AutoLod.later(m, made)
 		return m
 
 
@@ -451,6 +464,39 @@ static func bevel_cylinder(radius: float, height: float, bevel: float = 0.03, si
 		p.append(Vector3(radius - b - e, height, 0))
 	p.append(Vector3(0, height, 0))
 	return lathe(p, sides)
+
+
+## Texture coordinates for timber, in metres: x runs along the part's longest side (the way the grain
+## runs), y across it. A round post is unrolled, so its grain follows the pole.
+static func grain_uv(prim: Array) -> PackedVector2Array:
+	var pv: PackedVector3Array = prim[0]
+	var pn: PackedVector3Array = prim[1]
+	var puv: PackedVector2Array = prim[3]
+	var out := PackedVector2Array()
+	out.resize(pv.size())
+	if pv.is_empty():
+		return out
+	var bounds := AABB(pv[0], Vector3.ZERO)
+	for p: Vector3 in pv:
+		bounds = bounds.expand(p)
+	var la: int = bounds.size.max_axis_index()
+	var a1: int = (la + 1) % 3
+	var a2: int = (la + 2) % 3
+	var slanted: int = 0
+	for n: Vector3 in pn:
+		if absf(n[la]) < 0.5 and minf(absf(n[a1]), absf(n[a2])) > 0.2:
+			slanted += 1
+	var round_post: bool = la == 1 and slanted * 4 > pv.size()
+	for i: int in pv.size():
+		var p: Vector3 = pv[i]
+		var n: Vector3 = pn[i]
+		if absf(n[la]) > 0.7:
+			out[i] = Vector2(p[a1] * 0.3, p[a2])  # the sawn end
+		elif round_post:
+			out[i] = Vector2(p[la], puv[i].x)  # already metres round the post
+		else:
+			out[i] = Vector2(p[la], p[a2] if absf(n[a1]) > absf(n[a2]) else p[a1])
+	return out
 
 
 ## Cheap bolt/rivet head (domed, 6 sides) standing on y = 0, ~30 triangles.
@@ -732,6 +778,9 @@ static func ground_patch(size: Vector2, state: String = "repaired", seed_: int =
 	var gi := MultiMeshInstance3D.new()
 	gi.name = "Grit"
 	gi.multimesh = data.grit
+	# Pebbles under 10 cm: gone where they are a pixel or two (the range counts from the middle).
+	gi.visibility_range_end = size.length() * 0.5 + (35.0 if Settings.quality == Settings.Quality.LOW else 70.0)
+	gi.visibility_range_end_margin = 4.0
 	gi.material_override = KitMat.concrete(state, Color(0.4, 0.37, 0.345))  # [a2] dark damp slabs beside the streets (was 0.62: pale lots in a dark town)
 	gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(gi)

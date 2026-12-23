@@ -198,11 +198,22 @@ func speed_ratio() -> float:
 	return hv.length() / maxf(speed, 0.01)
 
 
+## Trash (Lucas, 23 Dec 2026: "make sure you cant walk through trash. If you jump on it you can walk
+## on it"). From the ground the side of a heap or of a big piece stops him. A hop that meets it takes
+## him up onto it where its top is within a step of him (JUNK_HOP_S from take-off, so a hop on the
+## spot is enough), and while he is on it (on_junk) he walks on over what lies higher, as over kerbs.
+const JUNK_HOP_S: float = 0.7
+var on_junk: bool = false
+var _junk_t: float = 0.0
+
+
 ## Ground under the body: [altitude above it, normal].
 func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 	var p: Vector3 = body.global_position
 	var alt: float = surface.altitude(p)
 	var n: Vector3 = surface.ground_normal(u)
+	var was_on: bool = on_junk
+	on_junk = false
 	if use_ray and body.is_inside_tree():
 		var space: PhysicsDirectSpaceState3D = body.get_world_3d().direct_space_state
 		if space:
@@ -213,6 +224,9 @@ func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 				if a2 < alt:
 					alt = a2
 					n = hit["normal"]
+					var co: CollisionObject3D = hit["collider"] as CollisionObject3D
+					# By a hop or a fall only: a low edge that passes under him on foot is no way up.
+					on_junk = co != null and co.collision_layer & PhysLayers.MOUND != 0 and (was_on or _junk_t > 0.0 or vv < -2.0)
 	return [alt, n]
 
 
@@ -246,6 +260,7 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 	altitude = g[0]
 	ground_normal = SphereMath.slerp_safe(ground_normal, g[1], SphereMath.damp(12.0, delta)) if ground_normal.dot(g[1]) > -0.5 else g[1]
 	_jump_lock = maxf(0.0, _jump_lock - delta)
+	_junk_t = maxf(0.0, _junk_t - delta)
 	# --- Horizontal -------------------------------------------------------------------------
 	var w: Vector3 = SphereMath.tangent(wish, u).limit_length(1.0)
 	boost_t = move_toward(boost_t, 1.0 if boost and w.length() > 0.1 else 0.0, delta / maxf(boost_ramp, 0.01) * (1.0 if boost else 2.0))
@@ -324,6 +339,7 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 		_buffer = 0.0
 		_coyote = 0.0
 		_jump_lock = 0.12
+		_junk_t = JUNK_HOP_S
 		jumped.emit()
 	elif grounded:
 		var c: float = 2.0 * sqrt(spring_k)
@@ -436,6 +452,8 @@ func _level_slide(body: CharacterBody3D, u: Vector3, delta: float) -> void:
 		var n: Vector3 = SphereMath.tangent(n3, u)
 		if _can_climb(body, col, u, n):
 			break  # he keeps his speed and goes on as soon as the lift clears it
+		if _onto_junk(body, col, u, n):
+			break
 		if n.length() < 0.15:  # the top or underside of something: nothing to slide on
 			if n3.dot(u) > 0.0 and grounded:  # [v11jump] not in the air: a hop that clips a fence's top is not carried over it
 				_climb = maxf(_climb, altitude + _under + 0.06)
@@ -475,7 +493,7 @@ func _can_climb(body: CharacterBody3D, col: KinematicCollision3D, u: Vector3, n_
 	if co is RigidBody3D:
 		return false
 	if co is CollisionObject3D and ((co as CollisionObject3D).collision_layer & PhysLayers.MOUND) != 0:
-		return false
+		return false  # trash: _onto_junk
 	var base: Vector3 = body.global_position - u * altitude  # the ground under him
 	var cp: Vector3 = col.get_position()
 	var at: Vector3 = cp - n_level.normalized() * 0.15
@@ -489,6 +507,33 @@ func _can_climb(body: CharacterBody3D, col: KinematicCollision3D, u: Vector3, n_
 	if top > max_step or top < 0.02:
 		return false
 	_climb = maxf(_climb, top + _under + 0.03)  # over the planet's own ground
+	_climb_t = 0.35
+	return true
+
+
+## True when what he met is trash he is getting onto: he hopped at it, or stands on it already.
+func _onto_junk(body: CharacterBody3D, col: KinematicCollision3D, u: Vector3, n_level: Vector3) -> bool:
+	var co: CollisionObject3D = col.get_collider() as CollisionObject3D
+	if max_step <= 0.0 or mound_mask != 0 or (_junk_t <= 0.0 and not on_junk) or n_level.length() < 0.15 or co == null or co.collision_layer & PhysLayers.MOUND == 0:
+		return false
+	var base: Vector3 = body.global_position - u * altitude  # the ground, or the trash, under him
+	var at: Vector3 = col.get_position() - n_level.normalized() * 0.2
+	at = base + SphereMath.tangent(at - base, u)
+	var high: float = altitude + max_step  # what is within a step of where he is now
+	var q := PhysicsRayQueryParameters3D.create(at + u * (high + 0.3), at - u * 0.2, PhysLayers.MOUND, [body.get_rid()])
+	q.hit_from_inside = true
+	var hit: Dictionary = body.get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return false
+	var top: float = ((hit["position"] as Vector3) - base).dot(u)
+	if top > high or top < 0.02:
+		return false
+	if not grounded and vv <= 0.5:  # at the top of the hop or past it: this is where he lands
+		grounded = true
+		hopping = false
+		landed.emit(maxf(-vv, 0.0))
+		vv = 0.0
+	_climb = maxf(_climb, top + _under + 0.03)
 	_climb_t = 0.35
 	return true
 

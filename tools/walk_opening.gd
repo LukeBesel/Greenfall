@@ -197,6 +197,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		_finish()
 		return
 	await _intro()
+	await Loader.wait_done()  # its curtain lifts by the wall clock and holds Tab and V back: at --time-scale=6 the walk was faster
 	await _brief_reload()
 	# WREN's brief plays first after a skip (its lines run on the subtitle clock): wait on the
 	# condition, long, not a tight time.
@@ -367,6 +368,7 @@ static func _checklist() -> void:
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), func() -> bool: return bool(_w.call("near_bench")), "the bench")
 	await _frames(3)
 	_check(tut.step_id() == "repair" and Settings.glyph("interact") in tut.current_text(), "checklist 1: the card says fix the bench with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	await _wait(func() -> bool: return _shown_prompt() != "", 1.0)  # a busy machine draws it a few frames later
 	var pr: String = _shown_prompt()
 	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
 	await _tap("interact")
@@ -2285,7 +2287,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		if _full and still > 0.6 and _gt() > hop_until + 0.6 and _p.can_hop():
 			# A cleaner can leave a rigid bale on an already planned path.
 			for hit: KinematicCollision3D in _p.sphere_motor.hits:
-				if hit.get_collider() is JunkCube:
+				if hit.get_collider() is JunkCube or _is_solid_trash(hit):
 					# With shared A, Use wins. Let the normal side-step and
 					# path planner go around rather than lifting or dropping a
 					# bale, digging, or opening a station with a jump attempt.
@@ -2293,7 +2295,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 						break
 					hop_until = _gt() + 0.4
 					still = 0.0
-					print("%s hop over a loose bale on the way to %s" % [TAG, what])
+					print("%s hop over %s on the way to %s at %s" % [TAG, "a loose bale" if hit.get_collider() is JunkCube else "solid trash", what, _yard(_p.global_position)])
 					break
 		if still > 2.0 and not path.is_empty():
 			# At the Fairground bench, planning from the same corner kept
@@ -2316,6 +2318,14 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			still = 0.0
 	_release_all()
 	await _frames(3)
+
+
+## A piece or pile of trash in his way (solid since PR 223): a person hops onto it.
+static func _is_solid_trash(hit: KinematicCollision3D) -> bool:
+	var body := hit.get_collider() as Node
+	if body == null or not str(body.get_path()).contains("/Junk/"):
+		return false
+	return absf(hit.get_normal().dot(_p.global_position.normalized())) < 0.8
 
 
 static var _steer_log: bool = false

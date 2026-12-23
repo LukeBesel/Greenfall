@@ -31,7 +31,108 @@
 			"code": "shader_type spatial;\nrender_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;\nuniform float show = 0.0;  // 0 while the opening checklist runs, then fades in\nvoid fragment() {\n\tfloat side = 1.0 - abs(UV.x - 0.5) * 2.0;\n\tfloat up = UV.y;  // 1 at the foot\n\t// Pale, cool light, as off a disc: amber is the guide beam's colour (the one next step) and\n\t// nothing else in the world wears it.\n\tALBEDO = vec3(0.8, 0.93, 1.0);\n\tfloat core = smoothstep(0.0, 0.7, side) * 0.55 + smoothstep(0.55, 1.0, side) * 0.45;  // a brighter middle\n\tALPHA = 0.62 * show * core * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen\n}\n"
 		}
 	],
+	"last": [
+		"res://art/shaders/fauna_eye.gdshader",
+		"res://art/shaders/fauna_fur.gdshader",
+		"res://art/shaders/light_seam.gdshader",
+		"res://art/shaders/pickup_glow.gdshader",
+		"res://art/shaders/sun_disc.gdshader",
+		"res://art/shaders/tractor_beam.gdshader",
+		"res://planet/sites/sphere_water.gdshader",
+		"res://systems/camp/bin_cell.gdshader",
+		"res://systems/camp/bin_fire.gdshader",
+		"res://systems/glim/glim_lift.gdshader",
+		"{\"ao_enabled\":true,\"cull_mode\":2,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}",
+		"{\"ao_enabled\":true,\"emission_enabled\":true,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"vertex_color_use_as_albedo\":true}",
+		"{\"ao_enabled\":true,\"emission_enabled\":true,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1}",
+		"{\"backlight_enabled\":true,\"cull_mode\":2,\"rim_enabled\":true}",
+		"{\"backlight_enabled\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"billboard_keep_scale\":true,\"billboard_mode\":1,\"blend_mode\":1,\"shading_mode\":0,\"transparency\":1}",
+		"{\"billboard_keep_scale\":true,\"billboard_mode\":1,\"cull_mode\":2,\"fixed_size\":true,\"no_depth_test\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"billboard_keep_scale\":true,\"billboard_mode\":1,\"cull_mode\":2,\"no_depth_test\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"billboard_keep_scale\":true,\"billboard_mode\":2,\"cull_mode\":2,\"shading_mode\":0,\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"billboard_keep_scale\":true,\"billboard_mode\":3,\"cull_mode\":2,\"distance_fade_mode\":1,\"shading_mode\":0,\"transparency\":1}",
+		"{\"blend_mode\":1,\"cull_mode\":2,\"disable_fog\":true,\"shading_mode\":0,\"transparency\":1}",
+		"{\"blend_mode\":1,\"cull_mode\":2,\"shading_mode\":0,\"transparency\":1}",
+		"{\"clearcoat_enabled\":true,\"cull_mode\":2}",
+		"{\"clearcoat_enabled\":true,\"emission_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"clearcoat_enabled\":true}",
+		"{\"cull_mode\":2,\"diffuse_mode\":2,\"normal_enabled\":true,\"texture_filter\":5,\"uv1_triplanar\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"cull_mode\":2,\"emission_enabled\":true,\"transparency\":1}",
+		"{\"cull_mode\":2,\"emission_operator\":1,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1}",
+		"{\"cull_mode\":2,\"metallic_texture_channel\":2,\"roughness_texture_channel\":1,\"transparency\":2}",
+		"{\"cull_mode\":2,\"shading_mode\":0,\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}",
+		"{\"cull_mode\":2,\"shading_mode\":0,\"transparency\":1}",
+		"{\"cull_mode\":2,\"shading_mode\":0}",
+		"{\"emission_enabled\":true,\"transparency\":1}",
+		"{\"rim_enabled\":true}",
+		"{\"shading_mode\":0,\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}"
+	],
+	"later_layouts": {
+		"res://art/shaders/hero_paint.gdshader": [
+			"2000101f",
+			"101f"
+		],
+		"res://player/lumi_hatch.gdshader": [
+			"2000101f"
+		],
+		"res://player/lumi_vent.gdshader": [
+			"2000101f"
+		],
+		"res://player/lumi_visor.gdshader": [
+			"2000101f"
+		],
+		"res://systems/glim/glim_enamel.gdshader": [
+			"100f"
+		],
+		"res://systems/glim/glim_fabric.gdshader": [
+			"100f"
+		],
+		"{\"backlight_enabled\":true,\"cull_mode\":2,\"rim_enabled\":true}": [
+			"2000101f"
+		],
+		"{\"clearcoat_enabled\":true,\"emission_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"100f"
+		],
+		"{\"cull_mode\":2,\"emission_enabled\":true,\"transparency\":1}": [
+			"2000101f"
+		],
+		"{\"cull_mode\":2,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1}": [
+			"20001017",
+			"2000101f"
+		],
+		"{\"emission_enabled\":true}": [
+			"100f",
+			"f",
+			"2000101f"
+		],
+		"{\"rim_enabled\":true}": [
+			"2000101f"
+		],
+		"{\"shading_mode\":0}": [
+			"100f"
+		],
+		"{\"uv1_triplanar\":true}": [
+			"2000101f"
+		],
+		"{\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"100f"
+		],
+		"{\"vertex_color_use_as_albedo\":true}": [
+			"100f"
+		],
+		"{}": [
+			"100f",
+			"2000101f"
+		]
+	},
 	"later_materials": [
+		{
+			"billboard_mode": 1.0,
+			"distance_fade_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
 		{
 			"billboard_keep_scale": true,
 			"billboard_mode": 1.0,
@@ -85,19 +186,37 @@
 		{
 			"shading_mode": 0.0,
 			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_mode": 1,
+			"blend_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"cull_mode": 2,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
 		}
 	],
 	"later_shaders": [
 		"res://art/shaders/ark_dome.gdshader",
 		"res://art/shaders/ark_hull.gdshader",
 		"res://art/shaders/fauna.gdshader",
+		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
+		"res://art/shaders/lumi_icon.gdshader",
+		"res://art/shaders/rain_puddle.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
-		"res://robots/worker_tool.gdshader"
+		"res://robots/worker_tool.gdshader",
+		"res://systems/glim/glim_fabric.gdshader"
 	],
 	"materials": [
 		{
@@ -649,6 +768,15 @@
 		"res://systems/glim/glim_lift.gdshader"
 	],
 	"layouts": {
+		"{\"ao_enabled\":true,\"cull_mode\":2,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"ao_enabled\":true,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"emission_enabled\":true}": [
+			"1017"
+		],
 		"res://art/shaders/fauna_fur.gdshader": [
 			"1c0f"
 		],
@@ -662,6 +790,8 @@
 			"1001"
 		],
 		"res://art/shaders/junk_piece.gdshader": [
+			"1017",
+			"101f",
 			"1037",
 			"20001017"
 		],

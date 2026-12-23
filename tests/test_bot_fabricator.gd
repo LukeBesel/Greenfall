@@ -990,6 +990,33 @@ func test_full_planet_still_lets_a_new_base_hire_its_first_robot() -> void:
 		GameState.orbit["hub_plan"] = plan
 
 
+## The Fabricator can fill a planet before its card asks for the planet's own robot ("Run 8 Sand
+## Sifters"): with no room for the last of them the card stood on that step for good.
+func test_full_planet_still_builds_the_robot_the_card_asks_for() -> void:
+	var fleet := SphereFleet.new()
+	fleet.crew = _crew()
+	add_child_autofree(fleet)
+	var world := CardWorld.new()
+	add_child_autofree(world)
+	fleet.world = world
+	_give(1e7, 1e6)
+	Research.grant("salvage_logic")
+	var old := PlanetCfg.current
+	for own: Array in [["ochre", "sand_sifter"], ["rime", "frost_plow"]]:
+		PlanetCfg.current = own[0]
+		world.objectives.step = {}
+		while fleet.robot_total() < fleet.planet_cap():
+			fleet.crew.spawn("haulbug", 0, 100)
+		assert_true(fleet.robot_total() >= fleet.planet_cap(), own[0])
+		assert_eq(fleet.build_block_reason(own[1]), tr("No room for more robots."), "the card asks for nothing")
+		world.objectives.step = {"type": "robot", "key": own[1], "target": 1}
+		assert_eq(fleet.build_block_reason(own[1]), "", own[1])
+		assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "only the robot it asks for")
+		fleet.crew.spawn(own[1], 0, 100)
+		assert_eq(fleet.build_block_reason(own[1]), tr("No room for more robots."), "enough of them now")
+	PlanetCfg.current = old
+
+
 func test_verdance_manual_last_hire_refunds_only_the_paid_order_once() -> void:
 	GameState.flags.erase("fabricator")
 	var crew := _crew()
@@ -1894,6 +1921,17 @@ func test_shuttle_preview_waits_for_work_or_a_mix() -> void:
 	row = BenchBots._shuttle_row(f)
 	assert_eq(row.action, "Stop shuttle")
 	assert_eq(row.desc, "Set a mix to start.")
+
+
+class CardWorld extends Node:
+	var objectives := CardStep.new()
+
+
+class CardStep extends RefCounted:
+	var step: Dictionary = {}
+
+	func current() -> Dictionary:
+		return step
 
 
 class ShuttleSurvey extends SiteManager:

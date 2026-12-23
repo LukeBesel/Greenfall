@@ -223,10 +223,9 @@ const START_YARD_ANCHORS: Dictionary = {
 	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
 }
 
-## Rime's and Tidewell's own camp buildings stand on the ground this plan uses, so their start yards
-## keep the spots they had until those planets have a plan of their own (--yard-spots shows what is in
-## the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
-const CAMP_YARDS: Array[String] = ["rime", "tidewell"]
+## Rime's own camp buildings stand on the ground this plan uses, so its start yard keeps the spots it
+## had until it has a plan of its own (--yard-spots shows what is in the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
+const CAMP_YARDS: Array[String] = ["rime"]
 const CAMP_YARD_ANCHORS: Dictionary = {
 	"stations": [Vector3(16.5, 0, 1.5), 0.0],
 	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
