@@ -75,7 +75,7 @@ const SHOTS: Array[Array] = [
 	["cool", 11.5, Vector3(27.0, 8.6, 39.0), Vector3(25.4, 9.6, 40.6), Vector3(11.0, 0.8, 12.0), Vector3(10.0, 1.0, 10.0), 46.0, 46.0],
 	["stacks", 16.5, Vector3(-9.0, 27.0, -46.0), Vector3(-10.4, 28.6, -48.4), Vector3(-104.0, 43.0, -223.0), Vector3(-104.0, 45.0, -223.0), 44.0, 42.0],
 	["sky", 22.5, Vector3(19.5, 1.4, -3.6), Vector3(18.6, 1.4, -4.8), Vector3(-9.0, 14.0, -21.0), Vector3(-9.0, 17.0, -21.0), 72.0, 70.0],
-	["ingot", 28.5, Vector3(8.75, 1.32, 23.35), Vector3(8.95, 1.2, 22.72), Vector3(9.55, 0.6, 20.6), Vector3(9.42, 0.44, 20.9), 38.0, 34.0],
+	["ingot", 28.5, Vector3(8.75, 1.32, 23.35), Vector3(8.95, 1.2, 22.72), Vector3(9.55, 0.66, 20.6), Vector3(9.42, 0.53, 20.9), 38.0, 34.0],
 	["garden", 33.0, Vector3(6.2, 1.5, 15.6), Vector3(6.6, 1.35, 14.6), Vector3(13.3, 0.85, 8.1), Vector3(13.1, 0.8, 7.9), 48.0, 46.0],
 	["wide", 38.0, Vector3(32.0, 13.0, 54.0), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 12.4, -4.0), Vector3(1.0, 13.4, -4.0), 50.0, 50.0],
 ]
@@ -378,7 +378,11 @@ func keep_clear(at: Vector3) -> bool:
 		return true
 	for k: int in 6:
 		var pot: Vector3 = garden.pot_at(k)
-		if p.distance_to(Vector2(pot.x, pot.z)) < 0.75:
+		# Nor right in front of a pot, where it would hide the number.
+		var foot := Vector2(pot.x, pot.z)
+		var eye: Vector3 = SHOTS[shot_named("garden")][3]
+		var front: Vector2 = foot + (Vector2(eye.x, eye.z) - foot).limit_length(3.2)
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, foot, front)) < 0.75:
 			return true
 	for i: int in [1, 4, 5, 6]:
 		if p.distance_to(Vector2((SHOTS[i][3] as Vector3).x, (SHOTS[i][3] as Vector3).z)) < 1.6 or p.distance_to(Vector2((SHOTS[i][2] as Vector3).x, (SHOTS[i][2] as Vector3).z)) < 1.6:
@@ -498,8 +502,9 @@ func _build_stage() -> void:
 	pm.size = Vector2(7000, 7000)
 	back.mesh = pm
 	back.position.y = -0.22
-	# The plain beyond the site takes the same ground, and greens over with it (_apply).
-	_far_mat = _kit.terrain_mat.duplicate() as ShaderMaterial
+	# The plain beyond the site takes the same colours, and greens over a little behind it (_apply).
+	_far_mat = ShaderMaterial.new()
+	_far_mat.shader = preload("res://planet/planets/anvil/finish_plain.gdshader")
 	back.material_override = _far_mat
 	_site_root.add_child(back)
 	# Far ground: low rises on the plain and two ranges of old slag hills behind them, so the horizon
@@ -526,6 +531,16 @@ func _build_stage() -> void:
 		hill.material_override = _far_mat
 		hill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_site_root.add_child(hill)
+	# Old slag tips between the stacks, so the plain is not empty.
+	for p: Array in cfg["tips"]["list"]:
+		var tip := MeshInstance3D.new()
+		tip.name = "Tip"
+		tip.mesh = heaps[int(p[0]) % heaps.size()]
+		var tw: float = p[2]
+		tip.transform = Transform3D(Basis(Vector3.UP, tw) * Basis.from_scale(Vector3(tw, tw * 0.3, tw * 0.7)), ahead(p[0], p[1], -0.6))
+		tip.material_override = _far_mat
+		tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_site_root.add_child(tip)
 
 
 ## The parts of the built site the film moves: the channel, the pool, the tap, the ground cover
@@ -1295,13 +1310,13 @@ func _apply() -> void:
 	if _far_mat:  # the plain: rust to moss and olive, a little behind the site
 		var far: float = _ss(from + 2.0, to + 1.0, t)
 		var src: ShaderMaterial = _kit.terrain_mat
-		_far_mat.set_shader_parameter("restore", src.get_shader_parameter("restore"))
-		_far_mat.set_shader_parameter("site_inv", src.get_shader_parameter("site_inv"))
-		_far_mat.set_shader_parameter("site_shift", src.get_shader_parameter("site_shift"))
+		_far_mat.set_shader_parameter("green", far)
+		_far_mat.set_shader_parameter("to_site", _site.global_transform.affine_inverse())
 		for key: String in ["dust_col", "rock_col", "band_col"]:
 			var c: Vector3 = (_ground_cols[key] as Vector3) * lerpf(SOOTED, 1.0, _ss(18.0, 30.0, t))
 			src.set_shader_parameter(key, c)
-			_far_mat.set_shader_parameter(key, c.lerp(Vector3(0.15, 0.23, 0.075), far * (0.9 if key == "dust_col" else 0.6)))
+			if key != "band_col":
+				_far_mat.set_shader_parameter(key, c)
 	var inv: Transform3D = _site.global_transform.affine_inverse() if _site.is_inside_tree() else Transform3D.IDENTITY
 	for gm: ShaderMaterial in _grass:
 		gm.set_shader_parameter("reach", reach)

@@ -1,6 +1,6 @@
 extends RefCounted
 ## [anvil-finish] What Anvil grows back in its finish film (finish_scene.gd): flowers and grass on the
-## slag round the pool and the site's rim, creeper up the cold stacks, blossom trees in the yard, birch
+## slag round the pool and the site's rim, creeper up the cold stacks, trees in the yard, birch
 ## and pine out on the plain, the wind turbines, and the counting robot's numbered pots: he is never
 ## seen, but the last pot in his row has no number on it. Plants are the game's own (plants/flora_kit.gd).
 ## Numbers: finish.json.
@@ -16,6 +16,7 @@ var vines: ShaderMaterial
 var _leaf: ShaderMaterial
 var _lamps: Array[MeshInstance3D] = []
 var _lamp_full: Array[float] = []
+var _pools: Array[OmniLight3D] = []
 var _rotors: Array[AnvilRotor] = []
 var _rotor_full: Array[float] = []
 var _rotor_rest: Array[Basis] = []
@@ -49,6 +50,7 @@ func _plant(kind: String, spots: Array[Array], petals: Array[Color], shadow: boo
 	rng.seed = kind.hash()
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true  # the Compatibility renderer reads custom data wrongly without them (town_lawns.gd)
 	mm.use_custom_data = true
 	mm.mesh = mesh
 	mm.instance_count = spots.size()
@@ -59,6 +61,7 @@ func _plant(kind: String, spots: Array[Array], petals: Array[Color], shadow: boo
 		xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.15), s)), spots[i][0]))
 		d.append(float(spots[i][2]))
 		mm.set_instance_transform(i, xf[i])
+		mm.set_instance_color(i, Color.WHITE)
 		var c: Color = petals[rng.randi() % petals.size()]
 		mm.set_instance_custom_data(i, Color(c.r, c.g, c.b, rng.randf() * 0.98))
 	var mi := MultiMeshInstance3D.new()
@@ -91,8 +94,8 @@ static func _on_heap(mesh: ArrayMesh, xf: Transform3D, n: int, rng: RandomNumber
 func _slag_flowers() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2140
-	var kinds: Array[String] = ["grass_a", "grass_a", "flower_lupin", "flower_poppy", "flower_daisy", "fern", "bush_c", "flower_umbel"]
-	var weight: Array[int] = [7, 6, 4, 4, 4, 3, 1, 2]
+	var kinds: Array[String] = ["grass_a", "grass_b", "flower_lupin", "flower_poppy", "flower_daisy", "fern", "bush_c", "flower_umbel"]
+	var weight: Array[int] = [5, 4, 4, 4, 4, 3, 1, 2]
 	var bag: Array[int] = []
 	for k: int in weight.size():
 		for q: int in weight[k]:
@@ -126,12 +129,10 @@ func _slag_flowers() -> void:
 		_plant(kinds[k], spots[k], petals)
 
 
-## The kit's plants, a little brighter than in play: nearly every shot here looks into the low sun.
+## The kit's plants, on a copy of their material, so the evening can dim them (apply).
 func _flora() -> ShaderMaterial:
 	if _leaf == null:
 		_leaf = FloraKit.material().duplicate() as ShaderMaterial
-		_leaf.set_shader_parameter("leaf_gain", 1.7)
-		_leaf.set_shader_parameter("lush", 1.25)
 	return _leaf
 
 
@@ -149,10 +150,12 @@ static func _clean(mi: MeshInstance3D) -> void:
 func _trees() -> void:
 	var spots: Array[Array] = []
 	var g: Dictionary = film.cfg["garden"]
-	for k: int in (g["blossom"] as Array).size():
-		var p: Array = g["blossom"][k]
+	for k: int in (g["trees"] as Array).size():
+		var p: Array = g["trees"][k]
 		spots.append([Vector3(p[0], -0.05, p[1]), 1.0 + 0.12 * (k % 3), 6.0 + 4.0 * (k % 4)])
-	_plant("tree_blossom_1", spots, [Color(1.0, 0.62, 0.68), Color(1.0, 0.72, 0.72)], true)
+	var none: Array[Color] = [Color.WHITE]
+	_plant("tree_birch_1", spots.filter(func(s: Array) -> bool: return int(s[0].x) % 2 == 0) as Array[Array], none, true)
+	_plant("tree_blossom_1", spots.filter(func(s: Array) -> bool: return int(s[0].x) % 2 != 0) as Array[Array], [Color(1.0, 0.6, 0.64), Color(1.0, 0.74, 0.72)], true)
 
 
 ## Birch and pine in loose groves out on the plain, clear of the view over the works.
@@ -252,11 +255,13 @@ func _vines() -> void:
 				y += 0.42 * size
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true  # the Compatibility renderer reads custom data wrongly without them (town_lawns.gd)
 	mm.use_custom_data = true
 	mm.mesh = _spray_mesh()
 	mm.instance_count = xf.size()
 	for i: int in xf.size():
 		mm.set_instance_transform(i, xf[i])
+		mm.set_instance_color(i, Color.WHITE)
 		mm.set_instance_custom_data(i, data[i])
 	vines = ShaderMaterial.new()
 	vines.shader = VINE
@@ -296,20 +301,28 @@ func _far_works() -> void:
 		if n:
 			n.position = film.ahead(float(r[1]), float(r[2]), -0.25)
 			n.rotation_degrees.y = float(r[3])
-			if str(r[0]) == "cottage_row":  # somebody is home: lamps in the upper windows (three houses, 7 m each)
+			if str(r[0]) == "cottage_row" and not film.low:  # somebody is home: lamps in the upper windows (three houses, 7 m each; on Low they are plain blocks without windows)
 				for h: int in 3:
 					for side: float in [-1.75, 1.75]:
 						if (h * 2 + int(side > 0.0) + i) % 3 != 0:
-							_lamp(n.transform * Vector3((h - 1) * 7.0 + side, 4.4, 4.1), 3.2, 0.8)
+							_lamp(n.transform * Vector3((h - 1) * 7.0 + side, 4.4, 4.1), 7.0, 1.0)
+							_lamp(n.transform * Vector3((h - 1) * 7.0 + side, 4.4, -4.1), 7.0, 1.0)
 	for post: Vector3 in [Vector3(-12.0, 5.4, 2.0), Vector3(4.0, 5.4, -6.0)]:  # the yard's two lamp posts (AnvilSites)
-		_lamp(post, 5.0, 0.7)
+		_lamp(post, 13.0, 1.0)
+		var o := OmniLight3D.new()
+		o.name = "YardLamp"
+		o.light_color = Color(1.0, 0.66, 0.34)
+		o.omni_range = 17.0
+		o.position = post
+		film.site().add_child(o)
+		_pools.append(o)
 
 
 ## A warm light that comes on as the evening falls.
 func _lamp(at: Vector3, size: float, full: float) -> void:
 	var h: MeshInstance3D = film._halo("Lamp%d" % _lamps.size(), size)
 	h.position = at
-	(h.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.68, 0.32, 0.0)
+	(h.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.5, 0.18, 0.0)
 	_lamps.append(h)
 	_lamp_full.append(full)
 
@@ -326,7 +339,7 @@ func _pots() -> void:
 		var eye: Vector3 = AnvilFinish.SHOTS[AnvilFinish.shot_named("garden")][3]
 		root.rotation.y = atan2(eye.x - at.x, eye.z - at.z) + 0.12 * sin(k * 2.1)
 		film.site().add_child(root)
-		var i: int = k + 1
+		var i: int = k + 1 if k < count else 6  # the last one is the biggest
 		var dry: Node3D = POTS.spot("pots", i, false)
 		var bloom: Node3D = POTS.spot("pots", i, true)
 		for m: Node in bloom.find_children("*", "MeshInstance3D", true, false):
@@ -345,7 +358,7 @@ func _pots() -> void:
 		pm.albedo_color = Color("#efe6cf")
 		pm.roughness = 0.35
 		plate.material_override = pm
-		plate.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-14.0)), Vector3(0.0, 0.345 * s, 0.4 * s + 0.055))
+		plate.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-14.0)), Vector3(0.0, 0.345 * s, 0.4 * s + (0.07 if k < count else 0.105)))
 		root.add_child(plate)
 		if k == count:
 			continue
@@ -369,6 +382,11 @@ func apply(t: float) -> void:
 	for k: int in _lamps.size():  # one after another, unhurried
 		var on: float = lerpf(float(dusk[0]) + 1.6, float(dusk[1]) - 0.8, float((k * 5) % _lamps.size()) / _lamps.size())
 		AnvilFinish._halo_set(_lamps[k], _lamp_full[k] * smoothstep(on, on + 0.9, t))
+	for o: OmniLight3D in _pools:
+		o.light_energy = 2.6 * smoothstep(float(dusk[0]) + 2.0, float(dusk[1]), t)
+		o.visible = o.light_energy > 0.01
+	if _leaf:
+		_leaf.set_shader_parameter("lush", lerpf(0.85, 0.5, smoothstep(float(dusk[0]), float(dusk[1]), t)))
 	if vines:
 		vines.set_shader_parameter("clock", t)
 		vines.set_shader_parameter("climb", smoothstep(float(g["vines"][0]), float(g["vines"][1]), t))

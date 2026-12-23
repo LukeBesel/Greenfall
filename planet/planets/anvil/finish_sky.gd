@@ -98,9 +98,12 @@ func _birds() -> void:
 	for f: Array in c["flocks"]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true  # the Compatibility renderer reads custom data wrongly without them
 		mm.use_custom_data = true
 		mm.mesh = FaunaModels.mesh("crane_fly")
 		mm.instance_count = int(f[4])
+		for i: int in mm.instance_count:
+			mm.set_instance_color(i, Color.WHITE)
 		var m := ShaderMaterial.new()
 		m.shader = BIRD
 		var white := PackedVector3Array()

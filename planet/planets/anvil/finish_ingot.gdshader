@@ -80,6 +80,7 @@ void fragment() {
 	vec3 skin = metal * vec3(0.74, 0.5, 0.34);
 	float shoulder = (1.0 - smoothstep(0.9, 0.995, n_obj.y)) * smoothstep(0.02, 0.35, n_obj.y);
 	float worn = clamp(0.62 + 0.55 * (cast_n - 0.5) + shoulder * 0.5, 0.0, 1.0);
+	worn = mix(worn, 0.86 + 0.12 * (cast_n - 0.5), top);  // turned smooth
 	vec3 alb = mix(skin, gold, worn);
 	// A fine line struck round the band inside each shoulder, as on a coin.
 	float r = length(lp.xz);
@@ -91,15 +92,15 @@ void fragment() {
 	float rim = smoothstep(0.0, 0.25, d) * (1.0 - smoothstep(0.25, 0.7, d));
 	alb = mix(alb, gold * 1.1, rim * 0.7);
 	ALBEDO = alb;
-	METALLIC = mix(mix(0.92, 0.6, top), 0.45, max(d, line * 0.5));
+	METALLIC = mix(mix(0.92, 0.82, top), 0.45, max(d, line * 0.5));
 	ROUGHNESS = clamp(mix(0.44, 0.24, worn) + d * 0.3 - rim * 0.1, 0.12, 1.0);
 	SPECULAR = 0.5;
 	float temp = heat * (0.62 + 0.3 * cast_n - 0.25 * d);
 	// The top was turned smooth: the light stands on it in two soft fans, as on any lathed metal, and
 	// each fine groove takes it a little differently.
 	float th = atan(lp.z, lp.x);
-	float fan = pow(abs(cos(th - fan_turn)), 7.0) + 0.4 * pow(abs(cos(th - fan_turn - 1.15)), 16.0);
+	float fan = pow(abs(cos(th - fan_turn)), 12.0) + 0.45 * pow(abs(cos(th - fan_turn - 1.15)), 16.0);
 	float groove = 0.8 + 0.4 * vn(vec2(r * 420.0, 3.0));
 	vec3 sheen = vec3(1.0, 0.7, 0.3) * fan * groove * top * (1.0 - d) * (1.0 - line) * (1.0 - smoothstep(0.0, 0.5, heat));
-	EMISSION = ramp(temp) * 1.5 + sheen * 0.42 + gold * rim * 0.25 * (1.0 - heat);
+	EMISSION = ramp(temp) * 1.5 + sheen * 0.62 + gold * rim * 0.25 * (1.0 - heat);
 }
