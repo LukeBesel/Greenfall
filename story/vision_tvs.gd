@@ -532,6 +532,8 @@ func use() -> void:
 	if _hiss:
 		_hiss.stop()
 	var first: bool = keep(vision_id)
+	if first and not vision_id in _unsaid():
+		GameState.flags["visions_unsaid"] = _unsaid() + [vision_id]  # until told() says it: the game may be left while it plays
 	var id: String = vision_id
 	p.finished.connect(func() -> void: told(world, id, first))
 
@@ -549,10 +551,14 @@ static func told(w: Node, id: String, first: bool) -> void:
 	_say(w, id, d, false)
 
 
+static func _unsaid() -> Array:
+	return GameState.flags["visions_unsaid"] if GameState.flags.get("visions_unsaid") is Array else []
+
+
 ## WREN's line about a vision, once. On a planet whose signal tower is still down he can't be heard: then
 ## he says it when the set is watched again.
 static func _say(w: Node, id: String, d: Dictionary, again: bool) -> void:
-	var late: Array = GameState.flags.get("visions_unsaid", []) if GameState.flags.get("visions_unsaid") is Array else []
+	var late: Array = _unsaid()
 	if again and not id in late:
 		return
 	var wren: Wren = w.get("wren") as Wren if is_instance_valid(w) else null
