@@ -424,7 +424,7 @@ func _place() -> void:
 			var along_l: float = clampf(rel.dot(dir), 0.0, _len)
 			if (rel - dir * along_l).length() < _f("width_m", 2.5) * 1.6 + 2.5:
 				bumps += 8.0
-		var score: float = bumps + float(cand[2]) + (hi - lo) * 1.2 + worst  # water lies level
+		var score: float = bumps + float(cand[2]) + (hi - lo) * 3.0 + worst  # water lies level: no drift across it
 		if score < best_score:
 			best_score = score
 			best = cand
