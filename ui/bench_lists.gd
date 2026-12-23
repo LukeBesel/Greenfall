@@ -117,6 +117,12 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 			it["purchase_sound"] = false
 			# The row may be redrawn while an input is still buffered.
 			it["act"] = Pace.set_automatic_press.bind(not automatic)
+	elif it["state"] == "done":
+		# The last level is in: no next one to quote or to buy.
+		it["action"] = ""
+		it["price"] = {}
+		if cat != "fleet":  # the Bot Bay fills in its own values (BenchBots._quote_fleet)
+			it["table"] = it["table"].slice(0, 2)
 	return it
 
 
