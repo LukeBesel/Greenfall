@@ -205,8 +205,8 @@ def _frame(k: Kit) -> None:
     if k.far:
         for sz in (-1, 1):
             for x in (-0.66, 0.66):
-                k.box((0.04, FRAME_Y - 0.1, 0.04), (x, (FRAME_Y + 0.1) / 2, sz * FRAME_Z), "paint:" + TEAL, bevel=0, keep=True)
-            k.box((1.36, 0.04, 0.04), (0, FRAME_Y, sz * FRAME_Z), "paint:" + TEAL, bevel=0, keep=True)
+                k.box((0.04, FRAME_Y - 0.1, 0.04), (x, (FRAME_Y + 0.1) / 2, sz * FRAME_Z), tube, bevel=0, keep=True)
+            k.box((1.36, 0.04, 0.04), (0, FRAME_Y, sz * FRAME_Z), tube, bevel=0, keep=True)
         return
     for sz in (-1, 1):
         z = sz * FRAME_Z

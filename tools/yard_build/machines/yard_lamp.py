@@ -24,9 +24,9 @@ FLOOR = 3.51     # the lantern's floor: the glass stands on it
 GLASS_TOP = 3.75
 BAR_R = 0.163    # the glazing bars' circle (the glass is at 0.15)
 PALE = mix(TEAL, CREAM, 0.36)   # old-town enamel, sun-faded
-ENAMEL = "chipped:" + PALE
-ENAMEL_L = "chipped:" + mix(TEAL, CREAM, 0.5)
-ENAMEL_R = "rusty:" + mix(TEAL, CREAM, 0.25)
+ENAMEL = "worn:" + PALE
+ENAMEL_L = "worn:" + mix(TEAL, CREAM, 0.5)
+ENAMEL_R = "rusty:" + mix(TEAL, CREAM, 0.42)
 
 
 def _ring(k: Kit, r, y, h, mat, out=0.012, seg=16, keep=None) -> None:
@@ -39,7 +39,7 @@ def _foot(k: Kit) -> None:
     # the eight-sided ground plate and plinth (flats to the front), then the round pedestal
     k.lathe([(0.305, 0.0), (0.305, 0.05), (0.28, 0.075), (0.235, 0.085), (0.235, 0.16), (0.21, 0.185)], (0, 0, 0), iron, (0, 22.5, 0), seg=8, crease=20.0, keep=True)
     if k.far:
-        k.lathe([(0.19, 0.18), (0.185, 0.56), (0.10, 0.70), (0.07, 0.92)], (0, 0, 0), "paint:" + PALE, seg=8, keep=True, caps=False)
+        k.lathe([(0.19, 0.18), (0.185, 0.56), (0.10, 0.70), (0.07, 0.92)], (0, 0, 0), ENAMEL, seg=8, keep=True, caps=False)
         return
     for a in range(8):
         ang = a * math.tau / 8
@@ -63,9 +63,10 @@ def _foot(k: Kit) -> None:
 def _shaft(k: Kit) -> None:
     r0, y0, r1, y1 = 0.066, 0.92, 0.050, 2.60
     if k.far:
-        k.lathe([(0.066, 0.90), (0.045, 3.36), (0.075, 3.40)], (0, 0, 0), "paint:" + PALE, seg=6, keep=True, caps=False)
+        k.lathe([(0.066, 0.90), (0.045, 3.36), (0.075, 3.40)], (0, 0, 0), ENAMEL, seg=6, keep=True, caps=False)
+        k.box((0.72, 0.035, 0.035), (0, 2.96, 0), ENAMEL, bevel=0, keep=True, faces="yzYZ")
         return
-    k.lathe([(0.074, 0.90), (r0, y0), (r1, y1)], (0, 0, 0), ENAMEL, seg=16 if k.near else 8, keep=True, caps=False)
+    k.lathe([(0.074, 0.90), (r0, y0), (r1, y1)], (0, 0, 0), ENAMEL_R, seg=16 if k.near else 8, keep=True, caps=False)
     # the reeds: eight cast ribs up the lower shaft, leaning in with its taper
     ln = y1 - y0 - 0.10
     tilt = math.degrees(math.atan((r0 - r1) / (y1 - y0)))
@@ -127,7 +128,7 @@ def _lantern(k: Kit) -> None:
         # the glazing bars read as the lantern's corners from far off
         for i in range(0, 6, 2):
             a = i * math.tau / 6
-            k.box((0.02, GLASS_TOP - FLOOR, 0.02), (math.cos(a) * BAR_R, (FLOOR + GLASS_TOP) / 2, math.sin(a) * BAR_R), "paint:" + PALE, bevel=0, keep=True, faces="xzXZ")
+            k.box((0.02, GLASS_TOP - FLOOR, 0.02), (math.cos(a) * BAR_R, (FLOOR + GLASS_TOP) / 2, math.sin(a) * BAR_R), ENAMEL, bevel=0, keep=True, faces="xzXZ")
         return
     k.lathe([(0.098, 3.915), (0.098, 3.95)], (0, 0, 0), "steel:" + shade(IRON, 0.8), seg=12, keep=1, caps=False)  # the vent's dark gap
     k.lathe([(0.105, 3.948), (0.132, 3.95), (0.136, 3.96), (0.06, 3.992), (0.03, 3.998)], (0, 0, 0), hood, seg=12, keep=True)
