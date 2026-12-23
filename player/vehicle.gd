@@ -250,7 +250,8 @@ func _rocket_first() -> bool:
 ## The workbench right after a ride: whoever rides up to it wants to open it. The screen offered it
 ## while he rode, the first E got him off and every E after that put him back on the sled. Once a screen
 ## has been open E is the sled's again, so he can ride on. (Any screen: beside the radio, which has E
-## before the bench does, he could neither open the bench nor ride.)
+## before the bench does, he could neither open the bench nor ride. But not by the rocket: its own list
+## is a screen too, and E went to the sled after a look at it.)
 func _bench_first() -> bool:
 	return _got_off and _at_bench()
 
@@ -260,7 +261,7 @@ func _at_bench() -> bool:
 
 
 func _screen_open() -> bool:
-	return lumi.world != null and lumi.world.has_method("any_screen_open") and bool(lumi.world.call("any_screen_open"))
+	return _rocket().is_empty() and lumi.world != null and lumi.world.has_method("any_screen_open") and bool(lumi.world.call("any_screen_open"))
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it

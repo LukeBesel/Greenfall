@@ -222,13 +222,18 @@ func test_he_steps_off_within_reach_of_the_workbench() -> void:
 		assert_false(_sled.takes_e(), "and it has E")
 
 
-func test_he_steps_off_within_reach_of_the_rocket() -> void:
+func _rocket() -> Node3D:
 	_world.interactables = Interactables.new()
 	_world.add_child(_world.interactables)
 	var rocket := Node3D.new()
 	_world.add_child(rocket)
 	rocket.global_position = Vector3.UP * R + Vector3(-5.8, 0, 0)
 	_world.interactables.register(rocket, 6.5, "E   Rocket", func() -> void: pass)["over_sled"] = true
+	return rocket
+
+
+func test_he_steps_off_within_reach_of_the_rocket() -> void:
+	var rocket: Node3D = _rocket()
 	_sled.mount()
 	_run(0.5)
 	_sled.dismount()
@@ -293,3 +298,21 @@ func test_beside_the_radio_e_is_the_sleds_again_once_that_has_been_open() -> voi
 	_sled._process(0.1)
 	_world.radio.is_open = false
 	assert_true(_sled.takes_e(), "a screen has been open: he can ride on")
+
+
+func test_after_a_look_at_the_rockets_list_e_is_still_the_rockets() -> void:
+	_rocket()
+	_sled.mount()
+	_run(0.5)
+	_sled.dismount()
+	_run(1.0)
+	assert_false(_sled.takes_e(), "(set-up) he rode up to the rocket: it has E")
+	_world.radio.is_open = true  # its list: a screen that does not pause the game
+	_sled._process(0.1)
+	_world.radio.is_open = false
+	_sled._process(0.1)
+	assert_false(_sled.takes_e(), "closed again: E opens the list, not the sled")
+	_lumi.global_position = _sled.global_position + Vector3(0, 0, 30)
+	_sled._process(0.1)
+	_lumi.global_position = _sled.global_position + Vector3(1, 0, 0)
+	assert_true(_sled.takes_e(), "walked off and back to the sled: he rides")
