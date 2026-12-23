@@ -242,6 +242,8 @@ func _process(delta: float) -> void:
 	var hz: float = float(look(state, role)[2])
 	if hz > 0.0:
 		var k: float = 0.5 + 0.5 * sin(_t * TAU * hz)
+		if state == CrewTalk.HELLO and Settings.calm_light():
+			k = 0.5  # no white flashing
 		_lamp.scale = Vector3.ONE * lerpf(0.75, 1.3, k)
 		if state == CrewTalk.HELLO:
 			_mat.albedo_color = Color(1, 1, 1).lerp(FxPalette.shown(role_color(role)), k)
