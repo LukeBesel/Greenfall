@@ -62,9 +62,7 @@ func _make(id: String) -> Node3D:
 			n.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
 			return n
 		"air_scrubber":
-			var su: MeshInstance3D = YardArt.scrubber().mi(0.15)
-			YardArt.set_powered(su, true)
-			return su
+			return ScrubberModel.standalone()
 		"bot_fabricator":
 			return FabricatorModel.new()
 		"conveyor":
