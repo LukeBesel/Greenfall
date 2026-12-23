@@ -3308,6 +3308,7 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)  # glass breaks in flat faces: without this Godot rounds every edge
 	for j: int in nx:
 		for i: int in ny:
 			var a: Vector3 = grid[j * (ny + 1) + i]
@@ -3339,6 +3340,7 @@ static func shard_mesh(variant: int) -> ArrayMesh:
 	var tip := Vector3(rng.randf_range(-0.12, 0.16), 1.0, rng.randf_range(-0.1, 0.1))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)  # glass breaks in flat faces: without this Godot rounds every edge
 	for k: int in 5:
 		var k1: int = (k + 1) % 5
 		for p: Vector3 in [base[k], mid[k], base[k1], base[k1], mid[k], mid[k1], mid[k], tip, mid[k1]]:
