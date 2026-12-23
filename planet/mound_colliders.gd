@@ -42,7 +42,9 @@ static func make(parent: Node3D, pile: Vector4) -> StaticBody3D:
 
 
 ## `scale` is the mound mesh's scale (radius, height, radius); <= 0 height switches it off.
-static func update(b: StaticBody3D, scale: Vector3, visible: bool, left: float = 1.0) -> void:
+## hull: the hull's own points in the body's space (a trash pile's packed core, TrashPileView);
+## empty = the hemisphere above.
+static func update(b: StaticBody3D, scale: Vector3, visible: bool, left: float = 1.0, hull := PackedVector3Array()) -> void:
 	if b == null:
 		return
 	var cs: CollisionShape3D = b.get_child(0)
@@ -54,7 +56,7 @@ static func update(b: StaticBody3D, scale: Vector3, visible: bool, left: float =
 		var s := Vector3(scale.x * INSET_R * shrink, scale.y * INSET_H, scale.z * INSET_R * shrink)
 		for p: Vector3 in _unit_points():
 			pts.append(p * s)
-		(cs.shape as ConvexPolygonShape3D).points = pts
+		(cs.shape as ConvexPolygonShape3D).points = pts if hull.is_empty() else hull
 	# Bales resting on the heap settle onto what is left of it.
 	if b.is_inside_tree():
 		var r2: float = (scale.x + 0.6) * (scale.x + 0.6)

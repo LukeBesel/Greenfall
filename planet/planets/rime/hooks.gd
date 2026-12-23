@@ -13,10 +13,18 @@ const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 ## Called once when the globe is ready. ctx: planet, grid, terrain, cells, hubs, seed, keep_out,
 ## focus. Returns the node it added to host, or null when the piece is not there.
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
+	_restore_finish(host, ctx)
 	if not ResourceLoader.exists(OUTSKIRTS_PATH):
 		return null
 	var script: GDScript = load(OUTSKIRTS_PATH)
 	return script.build(host, ctx)
+
+
+## A Rime whose moment has played keeps its opened water and wider aurora: laid again each time
+## the globe is built (rime_finish.gd restore(); nothing happens before the moment).
+static func _restore_finish(host: Node, ctx: Dictionary) -> void:
+	if ResourceLoader.exists(FINISH_PATH) and GameState.flags.has("rime_lead"):
+		(load(FINISH_PATH) as GDScript).restore(host, ctx)
 
 
 ## Called once at 100% when no screen is open. ctx: planet, index, lumi, site. Returns a node
