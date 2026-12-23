@@ -28,6 +28,17 @@ class StubWorld extends Node3D:
 		add_child(music)
 
 
+## Stands in for audio/sound_log.gd: which sounds played and which were held back.
+class Ear extends Node:
+	var got: Array[String] = []
+
+	func played(sound: String, _bus: String, _db: float, _len: float, _variant: String = "", _pitch: float = 1.0) -> void:
+		got.append(sound)
+
+	func dropped(sound: String) -> void:
+		got.append("dropped " + sound)
+
+
 class StubMusic extends Node:
 	var cinematic: bool = false
 	var calls: int = 0
@@ -371,6 +382,80 @@ func test_esc_skips_the_hooks_film() -> void:
 	assert_eq(said[0], 1, "a skipped film still says finished, once")
 	assert_false(get_viewport().disable_3d)
 	assert_true(world.hud.visible)
+
+
+## The sounds are recorded on another branch: with the files here they are heard as film sounds,
+## without them the film is silent and nothing complains. Both are checked: names the game lacks
+## stand in with one of its own sounds.
+func test_each_cue_plays_its_sound_and_a_skip_ends_them() -> void:
+	var ids: Array = AnvilFinish.CUES.map(func(c: Array) -> String: return str(c[1]))
+	var table: Dictionary = (load("res://planet/planets/anvil/finish_show.gd") as GDScript).get_script_constant_map()["SOUNDS"]
+	for id: String in table:
+		assert_true(ids.has(id), "%s is one of the film's cues" % id)
+	for id: String in ["tap_close", "wide", "line"]:
+		assert_false(table.has(id), "%s has no sound of its own" % id)
+	var real: bool = Audio.has_sound("anvil_furnace")
+	var lent: Array[String] = []
+	var log_was: Node = Audio.sound_log
+	var ear: Ear = autofree(Ear.new())
+	Audio.sound_log = ear
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	await _until_playing(show)
+	for i: int in 3:
+		await get_tree().process_frame
+	if not real:
+		assert_eq(Audio._film_players.size(), 0, "no files, no sound, no error")
+		for id: String in table:
+			if not Audio.has_sound(str(table[id])):
+				Audio._sounds[str(table[id])] = Audio._sounds["fanfare"]
+				lent.append(str(table[id]))
+		show.call("_on_cue", "furnace_bed", 0.0)
+	assert_eq(Audio._film_players.size(), 1, "the furnace is heard as a film's sound")
+	show.call("_on_cue", "tap_close", 5.6)
+	assert_eq(Audio._film_players.size(), 1, "the tap closing plays nothing")
+	_press(show, &"ui_accept")
+	assert_true(Audio.is_world_paused(), "a pause holds the sounds")
+	_press(show, &"ui_accept")
+	assert_false(Audio.is_world_paused())
+	_press(show, &"ui_cancel")
+	assert_false(Audio._film_players.values().has(null), "a skip fades every one of them out")
+	var n: int = Audio._film_players.size()
+	show.call("_on_cue", "ingot", 20.5)
+	assert_eq(Audio._film_players.size(), n, "and no new one starts under the fade")
+	Engine.time_scale = 12.0
+	await _until_over(show)
+	Engine.time_scale = _old_scale
+	await get_tree().create_timer(0.4, true, false, true).timeout
+	assert_eq(Audio._film_players.size(), 0, "all quiet after a skip")
+	# And the whole film gives each of them once.
+	ear.got.clear()
+	var again: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	await _until_playing(again)
+	Engine.time_scale = 6.0
+	await _until_over(again)
+	Engine.time_scale = _old_scale
+	Audio.stop_film_cues()
+	Audio.sound_log = log_was
+	gut.p("sounds from %s: %s" % ["the files" if real else "a stand-in", str(ear.got)])
+	for id: String in table:
+		assert_eq(ear.got.count("film:" + str(table[id])), 1, "%s plays %s once" % [id, table[id]])
+	for nm: String in lent:
+		Audio._sounds.erase(nm)
+
+
+func test_the_arrival_card_and_base_titles_stay_under_the_film() -> void:
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	var card: WorldBanner = WorldBanner.show_world(world, {"index": 4, "name": "Anvil", "type": "rust", "modifiers": []})
+	var show: Node = AnvilFinish.hook(world, {"planet": "anvil", "index": 4})
+	await _until_playing(show)
+	var stage: CanvasLayer = show.get("_layer")
+	assert_gt(stage.layer, card.layer if card else 14, "the film covers the planet's arrival card")
+	assert_lt(stage.layer, 18, "and stays under the game's menus")
+	_press(show, &"ui_cancel")
+	Engine.time_scale = 12.0
+	await _until_over(show)
+	Engine.time_scale = _old_scale
 
 
 func test_leaving_the_world_in_the_middle_gives_the_screen_back_and_says_nothing() -> void:

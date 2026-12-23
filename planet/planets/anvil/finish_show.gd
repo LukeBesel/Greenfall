@@ -19,6 +19,23 @@ const FADE_IN_S: float = 0.9
 const FADE_OUT_S: float = 0.6
 ## The last picture stays this long after the film's end at most, while the line is still up.
 const HOLD_MAX_S: float = 4.0
+## Over everything the world itself puts up (HUD 5, a base's title card 6, tooltips 12, the planet's
+## arrival card 14: ui/world_banner.gd), under the menus (18 and up), the letterbox (40) and the
+## subtitle line (45). The film stood on 2, and a card that was up stayed on top of it.
+const STAGE_LAYER: int = 15
+## The film's sound cues (AnvilFinish.CUES) -> the recorded sound each one plays (data/sound_files.json).
+## No entry, no sound: the furnace's roar falls away by itself after the tap closes, and the wide
+## shot and the line belong to the planet's music. A sound the game does not have is left out.
+const SOUNDS: Dictionary = {
+	"furnace_bed": "anvil_furnace",
+	"pour_start": "anvil_pour",
+	"pour_pool": "anvil_quench",
+	"cooling": "anvil_cooling",
+	"first_green": "anvil_shoots",
+	"last_smoke": "anvil_air",
+	"sky_clears": "anvil_birds",
+	"ingot": "anvil_ring",
+}
 
 var world: Node
 var ctx: Dictionary = {}
@@ -62,6 +79,7 @@ func _run() -> void:
 		for i: int in 3:  # the set's first pictures are drawn under the black
 			await _cine.frame
 		film.line.connect(_on_line)
+		film.cue.connect(_on_cue)
 		film.play()
 		_cine.fade_to(0.0, FADE_IN_S)
 		while not film.done and not _cine.skipped:
@@ -85,7 +103,7 @@ func _run() -> void:
 func _open() -> void:
 	_layer = CanvasLayer.new()
 	_layer.name = "FinishStage"
-	_layer.layer = 2
+	_layer.layer = STAGE_LAYER
 	add_child(_layer)
 	var box := SubViewportContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -121,6 +139,15 @@ func _on_line(text: String) -> void:
 		_cine.caption(text)
 
 
+## A skip ends the sounds (story/cine.gd, Audio.stop_film_cues) and a pause holds them (StoryPause),
+## as in every story film; the film runs on under the fade of a skip, so no new one starts then.
+func _on_cue(id: String, _at_s: float) -> void:
+	var sound: String = str(SOUNDS.get(id, ""))
+	if sound == "" or _cine == null or _cine.skipped or not Audio.has_sound(sound):
+		return
+	Audio.film_cue(sound, 1.0, 0.0)
+
+
 func _done() -> void:
 	if over:
 		return
@@ -137,5 +164,7 @@ func _exit_tree() -> void:
 	if playing and not over:
 		playing = false
 		Audio.end_duck(self)
+		if Audio.is_inside_tree():
+			Audio.stop_film_cues()
 		if _layer != null:
 			get_viewport().disable_3d = false
