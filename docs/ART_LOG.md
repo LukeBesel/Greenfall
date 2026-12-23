@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Submit Skimmer 45M after checking the four hulls, tipping net and variable load at the lake. Then check the beetle on live terrain for 38M and return to shop entry 52.
+**Next step** — Check the lighter beetle on live terrain in rest, warning and pursuit. Verify the two texture import paths and sole contact before submitting 38M. Shop entry 52 follows.
 
 ## Laptop meshes · slots 38–45
+
+### 45M · Skimmer · READY FOR REVIEW
+
+[Skimmer](../assets/helpers/skimmer_mid.glb) · [Verdance lake](bakeoff/codex/production/skimmer45m_game.jpg) · [Deck](bakeoff/codex/production/skimmer45m_deck.jpg) · [Tipping and sweep](bakeoff/codex/production/skimmer45m_sweep.jpg) · [Socket map](bakeoff/codex/checkpoint/mid/README.md)
+
+Checked the four finishes on actual lake cell 99802 at 62°, chase distance and closer. Near at left, Mid at right. The lashed drum, paddle, net, cargo and powered skirt each keep their own mounting. The paddle is named skp_paddle because Godot treats a wheel suffix as a vehicle node on import. The fresh import has all 54 meshes. The test resolved 48 kit pieces, six trim meshes and all seven 500 mm eye shapes.
+
+Restored / Salvage / Modern / Hover go from 8,894 / 9,438 / 8,918 / 9,002 to **2,152 / 2,270 / 2,176 / 2,130** at rest. With a visible catch and a 62% pile, Mid uses 2,434 / 2,552 / 2,458 / 2,412. Use the 39M eye shapes and existing 2K crew maps. The lead still needs to select the active pieces at runtime.
+
+**Clearance** — The camera rig used a neck retraction up to 75 mm, an outward turret slide up to 70 mm on the dip and a 110 mm landing point above the deck. These visual offsets are for both levels. The original 40 mm landing target let part of the spinning catch pass below the floor. A separate local geometry sweep at 10, 15, 30 and 60 Hz cleared the deck at the revised height. No water, collision, catch logic or scene edits.
 
 ### 44M · Multibot · READY FOR REVIEW
 

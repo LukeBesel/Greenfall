@@ -58,3 +58,29 @@ Swap sc_body_finder for the common body on the individual worker. The shell incl
 ## Multibot
 
 Use sc_body_multibot instead of sc_body. The 734-triangle casting includes 312 triangles in the tool rack. The seven job pieces add 148. Use the multibot_ keys post_l, post_r, tray, seed, water, tooth and strip on their original mounts. Preserve the capsule rotation, stencil offset, live glow and green, blue and yellow borrowed tool colours. The deck, cartridges and moving head are distinct. Maintain the whip clearance from the Seedling entry on both levels.
+
+## Skimmer
+
+The 4,628 stored triangles cover the different hulls and equipment. Use skimmer_mid with the 500 mm eye set from worker_eyes_mid. The other parts, including the four face pieces, are in the boat library. Preserve the existing materials, light overrides, parent nodes, local transforms, pilot motion, float height and water effects. Do the assembly after building the live Far proxy. Limit the active gear to one set per worker.
+
+### Trim on the original pivots
+
+Use four trim pieces at zero local offset with the shared Forge surface, shadows off and the existing near visibility range. Select sk_salvage, sk_restored (also Modern) or sk_hover below the body. Attach sk_head to the head, sk_lift to the lift pivot and sk_hoop to the hoop. These are separate from the hull, face and net surfaces below.
+
+### Hull choices
+
+The mesh keys below use the skp_ prefix. The order follows direct body meshes before the catch. The live hover pool stays between line and deck.
+
+| Finish | Suffixes |
+|---|---|
+| Restored | pontoon, keel, band, deck, chest, walls, frame, body |
+| Salvage | pontoon_one, keel_one, band_one, drum, lashings, patch, deck, chest, crate, frame_crate, body |
+| Modern | pontoon, keel, band, deck, chest, walls, lights, frame, body |
+| Hover | skirt, cushion, piping, line, original pool, deck, chest, walls_high, duct, frame_high, body_high |
+
+### Motion
+
+- Use r3_face_0.500_0_vc, _1, _3_vc and _4 on the head with the usual decimal point normalization. Retain an existing merged ThemeFitting in place of _3_vc when present. Keep skp_aerial, skp_lamp and the Salvage skp_crown at their own mounts. Use the same per-instance shape switch described above.
+- Keep skp_paddle under the drive wheel or skp_fan under the hover ring. Use skp_turret on yaw. The lift carries skp_spindle and skp_sleeve. The sliding pole uses skp_slide. Attach skp_rim, skp_corks and skp_bag to the hoop. Salvage uses skp_rim_oval and skp_corks_oval. The existing net texture remains live.
+- Use skp_wet on the catch, skp_drip per drop and skp_pile0 / 1 / 2 on the loaded pile at positive fill below 23%, from 23% to under 57% and from 57% upward. Reapply after WorkerLoad syncs and on any loaded switch. Preserve the existing height normalization using the active pile mesh’s own bounds.
+- For the reviewed motion the turret slides out along body X up to 70 mm as the arm dips from 3° to 35° below horizontal. The neck moves from Z −0.250 m to −0.325 m as the lift rises from 70° to 100°. Ease both with smoothstep. Use the shifted shoulder when computing the hoop and carrying the catch. On release aim the visible bundle at deck height plus 110 mm over the basket centre. Retain reduced motion and the actual hopper record. These are proposed attachment and animation settings for the lead.
