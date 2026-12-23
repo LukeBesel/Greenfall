@@ -397,7 +397,8 @@ func _anchor(use: Interactables, xf: Transform3D, words: String, on_use: Callabl
 	var n := Node3D.new()
 	add_child(n)
 	n.global_transform = xf
-	use.register(n, USE_M, words, on_use, func() -> bool: return not _busy)
+	# Free, like the bin: a bale beside the stone took E, up and down again, and OH-3 stood for good.
+	use.mark_build(use.register(n, USE_M, words, on_use, func() -> bool: return not _busy), true)
 	return n
 
 
