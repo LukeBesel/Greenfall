@@ -39,6 +39,8 @@ const SEG_M: float = 4.0
 const MIN_GAP_M: float = 2.6
 const WATER: int = 5
 const BUDGET_US: int = 2500
+const WRECK_CLEAR_M: float = 0.6   # a big junk wreck keeps this far off a solid thing
+const FAR_KEY: int = 4096         # added to a mesh key (kind * 2 + tidy) for the kind's far mesh
 
 signal rebuilt
 signal keep_out_late(cells: PackedInt32Array)
@@ -84,6 +86,7 @@ var _road_mm: MultiMeshInstance3D
 var _body: StaticBody3D
 var _body_pos := Vector3.INF
 var _last_pos := Vector3.INF
+var _last_eye := Vector3.INF      # where the camera was at the last fill (it decides near or far meshes)
 var _chunks := PackedInt32Array()
 var _want_segs := PackedInt32Array()
 var _want_at: int = 0
@@ -103,6 +106,9 @@ var _hidden: bool = false  # dev: planned but not there (no junk keep-out, nothi
 var _budget: int = BUDGET_US  # per frame; a dev render (a frame every few seconds) takes it all at once
 var _poll: float = 0.0
 var _cost := FastNoiseLite.new()
+var _field: SphereField            # the junk field, for _wreck_clear
+var _wreck_discs: Array = []       # our discs in its pile_clear just now
+var _lod2 := PackedFloat32Array()  # per kind: its far-mesh distance, squared
 
 
 ## The junk keep-out of a planet with no start-yard one: only this land's footprints. Whoever
@@ -155,7 +161,8 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	_body = StaticBody3D.new()
 	_body.name = "Colliders"
 	add_child(_body)
-	_warm = PackedStringArray(["marker", "shack_a", "tank", "pylon", "wire", "stores", "cairn", "stake", "sign", "fence", "shack_b", "shed"])
+	_warm = PackedStringArray(["marker", "shack_a", "tank", "pylon", "wire", "stores", "cairn", "stake", "sign", "fence", "shack_b", "shed",
+		"pylon~", "shack_a~", "tank~", "marker~", "stores~", "cairn~", "sign~", "fence~", "shack_b~", "shed~"])  # "~": the kind's far mesh
 	_hidden = DevHooks.has("ochre-land-hide")
 	if DevHooks.has("ochre-land-sync") or DevHooks.has("ochre-land-goto") or DevHooks.has("ochre-land-tour"):
 		_budget = 1 << 30
@@ -982,6 +989,40 @@ func is_track_cell(c: int) -> bool:
 func ensure_decided(c: int) -> void:
 	if not _registered and grid != null:
 		need_plan(grid.centers[c])
+	_wreck_clear(c)
+
+
+## The junk field rolls a hex's big wreck (a car, a tree trunk, road barriers) right after it asks
+## ensure_decided, and only keeps it off its "pile_clear" discs, not off the junk keep-out: so the
+## solid things on this hex and the ones round it are handed over as such discs, for this roll
+## only (the ones of the hex before are taken back; a planet's worth would slow every roll).
+func _wreck_clear(c: int) -> void:
+	if _hidden or grid == null or not _registered:
+		return
+	if _field == null:
+		var sites: OrbitSites = OrbitSites.of(get_parent()) if is_inside_tree() else null
+		if sites != null and sites.so != null and sites.so.globe != null:
+			_field = sites.so.globe.get("field") as SphereField
+		if _field == null:
+			return
+	for old: Array in _wreck_discs:
+		_field.pile_clear.erase(old)
+	_wreck_discs.clear()
+	for o: int in grid.cells_around(c, 1):
+		if not _solid_by_cell.has(o):
+			continue
+		for id: int in _solid_by_cell[o]:
+			var sz: Vector2 = _size(id)
+			var fx: Transform3D = _xr[id] if _kr[id] != _kt[id] else _xt[id]
+			var along: Vector3 = (fx.basis.z if sz.y >= sz.x else fx.basis.x).normalized()
+			var long_m: float = maxf(sz.x, sz.y)
+			var r: float = minf(sz.x, sz.y) * 0.5 + WRECK_CLEAR_M
+			var n: int = maxi(1, int(ceil(long_m / maxf(r * 1.4, 0.5))))
+			for k: int in n:  # a row of discs along its length
+				var at: float = 0.0 if n == 1 else lerpf(-0.5, 0.5, float(k) / (n - 1)) * (long_m - r)
+				var disc: Array = [(fx.origin + along * at).normalized(), r]
+				_wreck_discs.append(disc)
+				_field.pile_clear.append(disc)
 
 
 func need_plan(dir: Vector3) -> void:
@@ -1038,7 +1079,7 @@ func _process(delta: float) -> void:
 		_fill_step()
 		Hitch.mark("ochre land fill", h)
 		return
-	if _last_pos == Vector3.INF or pos.distance_to(_last_pos) > REBUILD_M:
+	if _last_pos == Vector3.INF or pos.distance_to(_last_pos) > REBUILD_M or _eye(pos).distance_to(_last_eye) > REBUILD_M:
 		_begin_fill(pos)
 		return
 	if _body_pos == Vector3.INF or pos.distance_to(_body_pos) > 12.0:
@@ -1050,7 +1091,7 @@ func _process(delta: float) -> void:
 		var h3: int = Hitch.t()
 		var k: String = _warm[0]
 		_warm.remove_at(0)
-		_mmi(int(_kind_i[k]), false)
+		_mmi(int(_kind_i[k.trim_suffix("~")]), false, k.ends_with("~"))
 		Hitch.mark("ochre land mesh", h3)
 		return
 	_poll += delta
@@ -1107,7 +1148,7 @@ func _fill_step() -> void:
 			_need.resize(_need.size() - 1)
 			if not _mm.has(key):
 				@warning_ignore("integer_division")
-				_mmi(key / 2, key % 2 == 1)
+				_mmi((key % FAR_KEY) / 2, key % 2 == 1, key >= FAR_KEY)
 				if _budget == BUDGET_US:
 					return
 		_phase = 3
@@ -1169,18 +1210,18 @@ func mesh_ground(dir: Vector3) -> Vector3:
 	return terrain.ground(dir)
 
 
-func _mmi(kind: int, tidy: bool) -> MultiMeshInstance3D:
-	var key: int = kind * 2 + (1 if tidy else 0)
+func _mmi(kind: int, tidy: bool, far: bool = false) -> MultiMeshInstance3D:
+	var key: int = kind * 2 + (1 if tidy else 0) + (FAR_KEY if far else 0)
 	if _mm.has(key):
 		return _mm[key]
 	var name_: String = _kinds[kind]
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = OchreHinterProps.mesh(name_, tidy)
+	mm.mesh = OchreHinterProps.mesh_far(name_, tidy) if far else OchreHinterProps.mesh(name_, tidy)
 	var mi := MultiMeshInstance3D.new()
-	mi.name = name_ + ("_tidy" if tidy else "_ruined")
+	mi.name = name_ + ("_tidy" if tidy else "_ruined") + ("_far" if far else "")
 	mi.multimesh = mm
-	var small: bool = name_ in ["marker", "stake", "wire", "wire_down", "boots"]
+	var small: bool = far or name_ in ["marker", "stake", "wire", "wire_down", "boots"]  # a far thing's shadow is past the shadow distance anyway
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if small else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	mi.set_meta("no_collide", true)
 	add_child(mi)
@@ -1224,6 +1265,13 @@ func _road_mmi() -> MultiMeshInstance3D:
 	return _road_mm
 
 
+## Where the picture is taken from: the camera, or Lumi when there is none. A thing further than
+## its kind's OchreHinterProps.lod_m from here is drawn as its far mesh.
+func _eye(pos: Vector3) -> Vector3:
+	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	return cam.global_position if cam != null else pos
+
+
 ## What is in sight from pos, by mesh: _lists (kind * 2 + tidy -> transforms), and the meshes
 ## not made yet.
 func _gather(pos: Vector3) -> void:
@@ -1232,6 +1280,15 @@ func _gather(pos: Vector3) -> void:
 	if _hidden:
 		return
 	var n_items: int = 0
+	var n_far: int = 0
+	var eye: Vector3 = _eye(pos)
+	_last_eye = eye
+	var no_far: bool = DevHooks.has("ochre-land-no-far")  # dev: full meshes at any distance (the "before" of a measurement)
+	if _lod2.is_empty():
+		for k: int in _kinds.size():
+			var lod: float = OchreHinterProps.lod_m(_kinds[k])
+			_lod2.append(lod * lod)
+	var lod2: PackedFloat32Array = _lod2
 	for ch: int in _chunks:
 		var ids: Variant = _by_chunk.get(ch)
 		if ids == null:
@@ -1247,6 +1304,9 @@ func _gather(pos: Vector3) -> void:
 			if xf.origin.distance_squared_to(pos) > far * far:
 				continue
 			var key: int = kind * 2 + (1 if tidy else 0)
+			if not no_far and kind < lod2.size() and xf.origin.distance_squared_to(eye) > lod2[kind]:
+				key += FAR_KEY
+				n_far += 1
 			if not _lists.has(key):
 				_lists[key] = []
 				if not _mm.has(key):
@@ -1254,6 +1314,7 @@ func _gather(pos: Vector3) -> void:
 			(_lists[key] as Array).append(xf)
 			n_items += 1
 	stats["drawn"] = n_items
+	stats["drawn_far"] = n_far
 
 
 func _apply(pos: Vector3) -> void:
@@ -1263,7 +1324,7 @@ func _apply(pos: Vector3) -> void:
 			(_mm[key2] as MultiMeshInstance3D).multimesh.instance_count = 0
 	for key3: int in _lists:
 		@warning_ignore("integer_division")
-		var mm: MultiMesh = _mmi(key3 / 2, key3 % 2 == 1).multimesh
+		var mm: MultiMesh = _mmi((key3 % FAR_KEY) / 2, key3 % 2 == 1, key3 >= FAR_KEY).multimesh
 		var xfs: Array = _lists[key3]
 		mm.instance_count = xfs.size()
 		for i: int in xfs.size():
@@ -1391,6 +1452,23 @@ func nearest_kind(kind: String, from: Vector3) -> Array:
 	return best
 
 
+## What the land hands the renderer right now: things and triangles, full meshes and far ones.
+## These are all the things within their view range of Lumi, in front of the camera or not.
+func drawn_line() -> String:
+	var n: Array[int] = [0, 0]
+	var tris: Array[int] = [0, 0]
+	for key: int in _mm:
+		var mm: MultiMesh = (_mm[key] as MultiMeshInstance3D).multimesh
+		var t: int = 0
+		for s: int in mm.mesh.get_surface_count():
+			@warning_ignore("integer_division")
+			t += mm.mesh.surface_get_array_index_len(s) / 3
+		var f: int = 1 if key >= FAR_KEY else 0
+		n[f] += mm.instance_count
+		tris[f] += mm.instance_count * t
+	return "props handed to the renderer: %d full (%d triangles), %d far (%d triangles), %d meshes" % [n[0], tris[0], n[1], tris[1], _mm.size()]
+
+
 func dev_hooks(so: Node) -> void:
 	if DevHooks.has("ochre-land-report"):
 		get_tree().create_timer(DevHooks.get_f("ochre-land-report", 20.0)).timeout.connect(func() -> void:
@@ -1402,6 +1480,7 @@ func dev_hooks(so: Node) -> void:
 			for g: Array in _groups:
 				gs[g[0]] = int(gs.get(g[0], 0)) + 1
 			print("[ochre-land] %s" % str(stats))
+			print("[ochre-land] %s" % drawn_line())
 			print("[ochre-land] kinds %s" % str(per))
 			print("[ochre-land] places %s, track hexes %d, meshes built %d" % [str(gs), _track_cells.size(), _mm.size()]))
 	if DevHooks.has("ochre-land-tour"):
@@ -1481,6 +1560,9 @@ func _dev_tour(so: Node) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s_%d.png" % [out, i])
 		print("[ochre-land] tour %d saved %s_%d.png (%s)" % [i, out, i, stops[i]])
+		print("[ochre-land] tour %d %s; whole picture: %d triangles, %d draw calls" % [i, drawn_line(),
+			get_viewport().get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME),
+			get_viewport().get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)])
 	get_tree().quit()
 
 

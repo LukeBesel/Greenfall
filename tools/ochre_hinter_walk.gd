@@ -7,10 +7,11 @@ extends RefCounted
 ##   - the ground reached, and free ground walled in by the land's things (pockets),
 ##   - whether the walk leaves the disc in every compass direction that has free ground,
 ##   - junk pieces on blocked or unreachable ground (they could never be cleaned),
+##   - big junk wrecks (the field's landmarks) that sit in or against one of the land's things,
 ## and, over the whole planet, the tightest gap between two solid things (Lumi is 1.1 m wide) and
 ## any solid thing that stands on a road, in water or on a base's pad.
 ## Run: godot --headless --path . -- --fresh --planet-start=ochre --orbit-planet=ochre --orbit --no-intro
-##        --ochre-land-walk [--ochre-land-walk-spots=6]     (exit 1 on a failure)
+##        --ochre-land-walk [--ochre-land-walk-spots=12]     (exit 1 on a failure)
 
 const STEP: float = 0.5
 const BOX := Vector3(1.1, 0.95, 1.0)
@@ -20,6 +21,7 @@ const POCKET_M2: float = 6.0
 const BIG_POCKET_M2: float = 25.0
 const MAX_RISE: float = 0.62
 const MIN_GAP_M: float = 1.6
+const WRECK_GAP_M: float = 0.4  # a big junk wreck nearer than this to one of the land's things sits in or against it
 
 
 static func run_dev(so: Node, h: OchreHinter) -> void:
@@ -41,7 +43,7 @@ static func run_dev(so: Node, h: OchreHinter) -> void:
 	if int(audit["tight"]) + int(audit["on_road"]) + int(audit["wet"]) + int(audit["on_pad"]) > 0:
 		fails += 1
 	var spots: Array = []
-	for what: String in ["camp", "drill", "conveyor", "camp", "machine", "camp", "curio", "culvert"]:
+	for what: String in ["camp", "drill", "conveyor", "camp", "machine", "camp", "curio", "culvert", "machine", "pylon", "camp", "machine", "drill", "camp", "conveyor", "machine"]:
 		for pl: Array in h.places(what, h.hub_dirs[0]):
 			var far: bool = true
 			for s: Array in spots:
@@ -50,7 +52,7 @@ static func run_dev(so: Node, h: OchreHinter) -> void:
 			if far:
 				spots.append(pl)
 				break
-	spots = spots.slice(0, int(DevHooks.get_f("ochre-land-walk-spots", 6.0)))
+	spots = spots.slice(0, int(DevHooks.get_f("ochre-land-walk-spots", 12.0)))
 	for s2: Array in spots:
 		var d: Vector3 = s2[0]
 		var tr_: TargetReach = TargetReach.for_field(field)
@@ -71,10 +73,11 @@ static func run_dev(so: Node, h: OchreHinter) -> void:
 		var pk: PackedStringArray = []
 		for e: Array in (r["pockets"] as Array).slice(0, 4):
 			pk.append("%d m2@(%.0f,%.0f)" % [int(e[0]), (e[1] as Vector2).x, (e[1] as Vector2).y])
-		print("[ochre-walk] %s (%.0f, %.0f): %d m2 free, %d m2 reached, %d m2 under things, shut %s, pockets %d%s, junk %d pieces / %d unreachable%s (%d ms) %s" % [
+		print("[ochre-walk] %s (%.0f, %.0f): %d m2 free, %d m2 reached, %d m2 under things, shut %s, pockets %d%s, junk %d pieces / %d unreachable%s, wrecks %d / %d against things%s (%d ms) %s" % [
 			str(s2[2]), loc.x, loc.y, int(r["free_m2"]), int(r["reached_m2"]), int(r["solid_m2"]), "none" if (r["shut"] as PackedStringArray).is_empty() else ",".join(r["shut"]),
 			(r["pockets"] as Array).size(), "" if pk.is_empty() else " (" + ", ".join(pk) + ")", int(r["pieces"]), int(r["bad_pieces"]),
-			"" if (r["bad_at"] as Array).is_empty() else " at " + str(r["bad_at"]), Time.get_ticks_msec() - t0, "ok" if r["pass"] else "FAIL"])
+			"" if (r["bad_at"] as Array).is_empty() else " at " + str(r["bad_at"]), int(r["wrecks"]), (r["bad_wrecks"] as Array).size(),
+			"" if (r["bad_wrecks"] as Array).is_empty() else " " + str((r["bad_wrecks"] as Array).slice(0, 4)), Time.get_ticks_msec() - t0, "ok" if r["pass"] else "FAIL"])
 		fails += 0 if r["pass"] else 1
 	if spots.is_empty():
 		print("[ochre-walk] FAIL: no places")
@@ -248,6 +251,26 @@ static func run(h: Node3D, terrain: SphereTerrain, field: SphereField, centre: V
 				bad_pieces += 1
 				if bad_at.size() < 6:
 					bad_at.append(lp.snappedf(0.1))
+	# Big junk wrecks (the field's landmarks: cars, barriers, tanks) against the land's solid things.
+	var wrecks: int = 0
+	var bad_wrecks: Array = []
+	if h is OchreHinter:
+		var land: OchreHinter = h
+		for lm: Dictionary in field.landmarks:
+			if bool(lm.get("gone", false)) or (lm["pos"] as Vector3).normalized().angle_to(c_dir) * R > half_m:
+				continue
+			wrecks += 1
+			var model: String = str(lm["model"])
+			var bb: AABB = AssetLib.model_aabb(model) if AssetLib.has_model(model) else AABB(Vector3(-1, 0, -1), Vector3(2, 1, 2))
+			var lxf: Transform3D = lm.get("stand", Transform3D(lm["basis"], lm["pos"]))
+			lxf.origin = lxf * Vector3(bb.get_center().x, 0.0, bb.get_center().z)
+			for c2: int in field.grid.cells_around(int(lm["hex"]), 2):
+				for sol: Array in land.solids(c2):
+					var gap: float = Hinterland.rect_gap(lxf, Vector2(bb.size.x, bb.size.z), sol[1], sol[2])
+					if gap < WRECK_GAP_M:
+						bad_wrecks.append("%s %.1f m from %s" % [model, gap, str(sol[0])])
+	out["wrecks"] = wrecks
+	out["bad_wrecks"] = bad_wrecks
 	out["free_m2"] = free_n * STEP * STEP
 	out["reached_m2"] = reached * STEP * STEP
 	out["pockets"] = pockets
@@ -256,7 +279,7 @@ static func run(h: Node3D, terrain: SphereTerrain, field: SphereField, centre: V
 	out["bad_pieces"] = bad_pieces
 	out["bad_at"] = bad_at
 	var big: Array = pockets.filter(func(pk: Array) -> bool: return float(pk[0]) >= BIG_POCKET_M2)
-	out["pass"] = bool(out["start_free"]) and shut.is_empty() and big.is_empty() and bad_pieces == 0
+	out["pass"] = bool(out["start_free"]) and shut.is_empty() and big.is_empty() and bad_pieces == 0 and bad_wrecks.is_empty()
 	return out
 
 
