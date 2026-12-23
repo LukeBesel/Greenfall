@@ -807,7 +807,8 @@ class GivenWalk extends SiteReach.LandingWalk:
 		return grid
 
 
-## A prefab base's buildings change with its level, and its yard is laid out again on every load.
+## A prefab base's buildings change with its level, and its yard is laid out again on every load. Without
+## room by the rules a paid post goes where Lumi can still walk to it: it was put beside the rocket unseen.
 func test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room() -> void:
 	HubPlan.active_planet = "ochre"
 	_own_sled(1)
@@ -817,7 +818,11 @@ func test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room() -> void:
 	terrain.set_noise(0.0, 1.0, 0.0, 1.0)
 	var up := Vector3(0.3, 0.8, 0.2).normalized()
 	var shut: Array = _grid([[-61.0, -61.0, 61.0, 61.0]])
-	for paid: bool in [false, true]:
+	# Open only beside the rocket, on its far side: a post fits there, a walking lane round it does not.
+	var strip: Array = _grid([[-62.0, -62.0, -6.1, 62.0], [-3.4, -62.0, 62.0, 62.0], [-62.0, -62.0, 62.0, -9.1], [-62.0, -5.9, 62.0, 62.0]])
+	for k: int in 3:
+		var paid: bool = k > 0
+		var ground: Array = shut if k == 1 else strip
 		GameState.orbit = {"schema": 1}
 		if paid:
 			FarYard.mark_built(1, SLED_POST)
@@ -833,9 +838,9 @@ func test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room() -> void:
 		yard.sm.sites[1] = {"transform": p.global_transform}
 		yard.sm.probed[1] = true
 		var walk := GivenWalk.new()
-		walk.grid = {"state": shut[0], "n": shut[1]}
+		walk.grid = {"state": ground[0], "n": ground[1]}
 		yard.prepare_landing(1, walk)
-		for k: int in 120:
+		for f: int in 120:
 			if yard._models.has("1:bench") and yard._e.has("1:bot_bay"):
 				break
 			await get_tree().process_frame
@@ -849,8 +854,13 @@ func test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room() -> void:
 		else:
 			assert_true(post.visible, "the one that was paid for still stands")
 			var at: Vector3 = p.to_local(post.global_position)
-			var want: Vector3 = p.anchor_local("rocket_pad") * SledPost.POST
-			assert_lt(Vector2(at.x - want.x, at.z - want.z).length(), 0.05, "by the rocket")
+			var pad: Vector3 = p.anchor_local("rocket_pad").origin
+			if ground == shut:
+				assert_lt(Vector2(at.x - pad.x - SledPost.POST.x, at.z - pad.z - SledPost.POST.z).length(), 0.05, "nowhere to walk at all: by the rocket")
+				continue
+			assert_true(_free_under(ground[0], ground[1], at, FarYard.spot_r(SLED_POST)), "on ground Lumi can walk to (%s)" % str(at.snapped(Vector3.ONE * 0.1)))
+			assert_true(_free_under(ground[0], ground[1], p.to_local(yard.spot_point(1, SLED_POST)), 0.0), "its E point too")
+			assert_gte(Vector2(at.x - pad.x, at.z - pad.z).length(), FarYard.ROCKET_R + FarYard.spot_r(SLED_POST) - 0.01, "off the rocket")
 
 
 ## What `p` draws inside `box` (site-local), by mesh. Kit clutter has no collider: only its faces show it.
