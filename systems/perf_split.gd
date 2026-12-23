@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 			_times.append(now - _last_us)
 	_last_us = now
 	_watch_shadows()
-	if _t < CASE_S:
+	if _t < (CASE_S if _i < 0 or _cases[_i].size() < 3 else float(_cases[_i][2])):
 		return
 	if _i >= 0:
 		_report()
@@ -81,12 +81,12 @@ func _report() -> void:
 	_times.sort()
 	var ms: float = _times[_times.size() / 2] / 1000.0 if not _times.is_empty() else 0.0
 	var vp: RID = get_viewport().get_viewport_rid()
-	print("[split] %-34s %6.2f ms  draws %d prims %.2fM  shadow draws %d prims %.2fM  render cpu %.2f ms" % [_cases[_i][0], ms,
+	print("[split] %-34s %6.2f ms  draws %d prims %.2fM  shadow draws %d prims %.2fM  render cpu %.2f gpu %.2f ms" % [_cases[_i][0], ms,
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
 		RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),
 		RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1e6,
-		RenderingServer.viewport_get_measured_render_time_cpu(vp)])
+		RenderingServer.viewport_get_measured_render_time_cpu(vp), RenderingServer.viewport_get_measured_render_time_gpu(vp)])
 
 
 static func _with(o: Object, p: StringName, v: Variant) -> Callable:
@@ -94,6 +94,17 @@ static func _with(o: Object, p: StringName, v: Variant) -> Callable:
 		var was: Variant = o.get(p)
 		o.set(p, v)
 		return func() -> void: o.set(p, was)
+
+
+## Every canvas layer that shows now, hidden: what the interface costs to draw.
+func _no_interface() -> Callable:
+	var shown: Array[Node] = get_tree().root.find_children("*", "CanvasLayer", true, false).filter(func(l: Node) -> bool: return (l as CanvasLayer).visible)
+	for l: Node in shown:
+		(l as CanvasLayer).visible = false
+	return func() -> void:
+		for l: Node in shown:
+			if is_instance_valid(l):
+				(l as CanvasLayer).visible = true
 
 
 func _setup(w: Node) -> void:
@@ -113,7 +124,16 @@ func _setup(w: Node) -> void:
 	print("[split] preset %s, 3D scale %.2f, vsync off" % [QualityDetect.preset_name(Settings.quality), vp.scaling_3d_scale])
 	_print_heaviest(w)
 	var nothing := func() -> Callable: return Callable()
+	_cases.append(["baseline, just loaded", nothing])
+	var rest: float = DevHooks.get_f("perf-split-rest", 0.0)  # what is built in the first minute of play is not part of a standing frame
+	if rest > 0.0:
+		_cases.append(["%d s later" % roundi(rest), nothing, rest])
 	_cases.append(["baseline", nothing])
+	_cases.append(["no interface", _no_interface])
+	_cases.append(["no physics engine", func() -> Callable:
+		PhysicsServer3D.set_active(false)
+		return func() -> void: PhysicsServer3D.set_active(true)])
+	_cases.append(["30 physics ticks", _with(Engine, &"physics_ticks_per_second", 30)])
 	if sun:
 		_cases.append(["sun: shadows to 55 m", _with(sun, &"directional_shadow_max_distance", 55.0)])
 		_cases.append(["no sun shadow", _with(sun, &"shadow_enabled", false)])
