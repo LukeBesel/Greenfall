@@ -396,8 +396,10 @@ func _build_nursery() -> void:
 	var recs: Array = Nursery.list()
 	var fl: Fleet = world.get("fleet") as Fleet if world else null
 	var crew: Array = fl.robots() if fl else []
+	# On a round planet the fleet's robots are the crew's, and those can't retire: say nothing of them.
+	var none: bool = fl == null or fl.robot_total() == 0
 	if recs.is_empty():
-		_nursery_start(crew.is_empty())
+		_nursery_start(crew.is_empty(), none)
 		if crew.is_empty():  # one calm page, not two empty boxes
 			return
 	else:
@@ -406,23 +408,25 @@ func _build_nursery() -> void:
 	if not recs.is_empty():  # (the first page says it itself)
 		right.add_child(_wrap(tr("Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."), 14, UITheme.MUTED))
 	if crew.is_empty():
-		right.add_child(_wrap(tr("No robots at this base."), 15, UITheme.CREAM))
-		right.add_child(_wrap(tr("Build a robot at the Bot Bay"), 14, UITheme.MUTED))
+		if none:
+			right.add_child(_wrap(tr("No robots at this base."), 15, UITheme.CREAM))
+			right.add_child(_wrap(tr("Build a robot at the Bot Bay"), 14, UITheme.MUTED))
 		return
 	_nursery_crew(right, fl)
 
 
 ## Before the first caretaker: what the nursery is for and how it gets one.
-func _nursery_start(alone: bool) -> void:
+func _nursery_start(alone: bool, no_robots: bool) -> void:
 	var page: VBoxContainer = _col(1.2)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.alignment = BoxContainer.ALIGNMENT_CENTER
 	var mid := VBoxContainer.new()
-	mid.add_theme_constant_override("separation", 16)
+	var low: bool = _page.y < 480.0  # interface scale 1.5: all of it without scrolling
+	mid.add_theme_constant_override("separation", 8 if low else 16)
 	mid.custom_minimum_size.x = minf(520.0, _page.x - 60.0) if alone else 0.0
 	mid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if alone else Control.SIZE_EXPAND_FILL
 	page.add_child(mid)
-	var pic := ResearchIcons.IconView.new("flower", 72, UITheme.ICE)
+	var pic := ResearchIcons.IconView.new("flower", 48 if low else 72, UITheme.ICE)
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	mid.add_child(pic)
 	var name_l: Label = _wrap(tr("The garden is waiting for its first caretaker"), 20, UITheme.CREAM)
@@ -432,7 +436,7 @@ func _nursery_start(alone: bool) -> void:
 		["bot", tr("Old or Mk I-II robots can retire here and look after the nursery garden.")],
 		["gear", tr("Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery.")],
 		["sprout", tr("Each caretaker makes plants grow %d%% faster, up to %d%%.") % [roundi(Nursery.BONUS_PER * 100.0), roundi(Nursery.BONUS_CAP * 100.0)]]]
-	if alone:
+	if no_robots:
 		lines.append(["map", tr("No robots at this base.") + " " + tr("Build a robot at the Bot Bay") + "."])
 	for l: Array in lines:
 		var row := HBoxContainer.new()
