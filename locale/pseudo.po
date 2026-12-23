@@ -348,7 +348,7 @@ msgstr "[Çļéàŕ ţĥé ţŕàšĥ àŕôûñð îţ ƒîŕšţ (%d%% ôƒ %d
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:260 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:275 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "[Ñôţ éñôûĝĥ %s ôŕ þàŕţš. ~~~~~]"
@@ -2538,7 +2538,7 @@ msgstr "[Ýôûŕ bàšé ĥàš ĝŕôŵñ àš ƒàŕ àš ţĥé ðémô ĝô
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "[Îñ ţĥé ƒûļļ ĝàmé Ļûmî bûîļðš ţĥé bàšé ûþ ţô ļévéļ 5, þļàñţš ŵĥôļé ðîšţŕîçţš ûñţîļ ţĥéý ţĥŕîvé, ĝŕôŵš ţĥém îñţô à bŕîĝĥţ ƒûţûŕé çîţý, àñð ƒļîéš ŕôçķéţš ţô ðôžéñš ôƒ bàšéš àçŕôšš ţĥé þļàñéţ. Ýôûŕ ðémô þŕôĝŕéšš çàŕŕîéš ôvéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1071
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1090
 msgid "Hexes cleaned"
 msgstr "[Ĥéxéš çļéàñéð ~~]"
 
@@ -2547,11 +2547,11 @@ msgid "Bales made"
 msgstr "[Bàļéš màðé ~]"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:38
 msgid "Robots built"
 msgstr "[Ŕôbôţš bûîļţ ~]"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:33
 msgid "Time played"
 msgstr "[Ţîmé þļàýéð ~]"
 
@@ -2567,7 +2567,7 @@ msgstr "[Ţîţļé šçŕééñ ~]"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
@@ -3090,7 +3090,7 @@ msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Š�
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:714
-#: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
+#: ui/bench_lists.gd:360 ui/codex_screen.gd:1193
 msgid "%ds"
 msgstr "[%dš ~]"
 
@@ -3198,7 +3198,7 @@ msgstr "[Ŕéŵàŕð: %s ~]"
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "[Ţĥé ŕôçķéţ ŵàîţš ôñ ţĥé þàð. Ĥômé îš ƒîŕšţ ôñ îţš ļîšţ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:858 story/vision_tvs.gd:396
+#: story/objectives.gd:858 story/vision_tvs.gd:439 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   [Ţûñé îñ ţĥé ôļð ŢV ~~~]"
 
@@ -3705,11 +3705,11 @@ msgstr "[Ŕéšţ à ļîţţļé, Ļûmî. Ţĥé ñéxţ ĝàŕðéñ çàñ �
 msgid "Verdance is growing again"
 msgstr "[Véŕðàñçé îš ĝŕôŵîñĝ àĝàîñ ~~~~~~]"
 
-#: story/vision_tvs.gd:396
+#: story/vision_tvs.gd:439 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   [Ŵàţçĥ îţ àĝàîñ ~~]"
 
-#: story/vision_tvs.gd:495
+#: story/vision_tvs.gd:539
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "[Vîšîôñ ķéþţ: %s (%d ôƒ %d). Ŵàţçĥ îţ àĝàîñ îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -3797,11 +3797,11 @@ msgstr "[Fôûñð ôñ ţĥé þļàñéţ îţ béļôñĝš ţô. ~~~~~~~~~]"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "[Ýôû ƒôûñð %s! Ţĥé Çôðéx ķééþš ýôûŕ ðîšçôvéŕîéš. Ôþéñ îţ ŵîţĥ %s. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/codex.gd:249 ui/codex_screen.gd:621
+#: systems/codex.gd:249 ui/codex_screen.gd:640
 msgid "Old Town"
 msgstr "[Ôļð Ţôŵñ ~]"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:621
+#: systems/codex.gd:253 ui/codex_screen.gd:640
 msgid "Wilderness bases"
 msgstr "[Ŵîļðéŕñéšš bàšéš ~~~]"
 
@@ -3810,7 +3810,7 @@ msgid " · often %s"
 msgstr " [· ôƒţéñ %s ~]"
 
 #: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
-#: ui/codex_screen.gd:621 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:640 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "[Fŕôñţîéŕš ~]"
 
@@ -3818,11 +3818,11 @@ msgstr "[Fŕôñţîéŕš ~]"
 msgid " · %s"
 msgstr " [· %s]"
 
-#: systems/codex.gd:265 ui/codex_screen.gd:621
+#: systems/codex.gd:265 ui/codex_screen.gd:640
 msgid "Other worlds"
 msgstr "[Ôţĥéŕ ŵôŕļðš ~]"
 
-#: systems/codex.gd:266 ui/codex_screen.gd:621
+#: systems/codex.gd:266 ui/codex_screen.gd:640
 msgid "Anywhere"
 msgstr "[Àñýŵĥéŕé ~]"
 
@@ -4438,55 +4438,59 @@ msgstr "[Àçĥîévéméñţ: %s ~~]"
 msgid "Buy for %s"
 msgstr "[Bûý ƒôŕ %s ~]"
 
-#: systems/museum.gd:258
+#: systems/museum.gd:273
 msgid "Reach the next planet first."
 msgstr "[Ŕéàçĥ ţĥé ñéxţ þļàñéţ ƒîŕšţ. ~~~~~~~]"
 
-#: systems/museum.gd:422
+#: systems/museum.gd:437
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "[Ţĥé Mûšéûm îš bûîļţ. Évéŕýţĥîñĝ Ļûmî ƒôûñð ĥàš à þļàçé ñôŵ, ƒôŕ ŵĥôévéŕ çôméš ñéxţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "[ŢĤÉ MÛŠÉÛM ÔF ÇÔMÎÑĜ BÀÇĶ ~~~~~~]"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF %s"
 msgstr "[ŢĤÉ MÛŠÉÛM ÔF %s ~~~]"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "[évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ ~~~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "[ŵĥàţ Ļûmî ƒôûñð ĥéŕé, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ ~~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:521 ui/codex_screen.gd:291 ui/codex_screen.gd:734
+#: systems/museum.gd:536 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "[%d / %d çômþļéţé ~~~]"
 
-#: systems/museum.gd:535 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:550 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "[Ķééþšàķéš ~]"
 
-#: systems/museum.gd:548 ui/codex_screen.gd:898
+#: systems/museum.gd:563 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "[ÉVÉŔÝ ÞĻÀÑÉŢ ~]"
 
-#: systems/museum.gd:620
+#: systems/museum.gd:637
 msgid "E   salute the Gnome Patrol"
 msgstr "E   [šàļûţé ţĥé Ĝñômé Þàţŕôļ ~~~~~]"
 
-#: systems/museum.gd:620 tools/walk_museum.gd:85
+#: systems/museum.gd:638
+msgid "E   Watch a vision"
+msgstr "E   [Ŵàţçĥ à vîšîôñ ~~]"
+
+#: systems/museum.gd:638 tools/walk_museum.gd:85
 msgid "E   read the plaque"
 msgstr "E   [ŕéàð ţĥé þļàqûé ~~]"
 
-#: systems/museum.gd:732
+#: systems/museum.gd:772
 msgid "Every find of %s has its place in the Museum."
 msgstr "[Évéŕý ƒîñð ôƒ %s ĥàš îţš þļàçé îñ ţĥé Mûšéûm. ~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:991
+#: systems/museum.gd:1043
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé: évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5557,8 +5561,8 @@ msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
-#: tools/walk_museum.gd:89 ui/codex_screen.gd:577 ui/codex_screen.gd:703
-#: ui/codex_screen.gd:899 ui/codex_screen.gd:922 ui/treasure_shelf.gd:90
+#: tools/walk_museum.gd:89 ui/codex_screen.gd:596 ui/codex_screen.gd:722
+#: ui/codex_screen.gd:918 ui/codex_screen.gd:941 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "[Ñôţ ƒôûñð ýéţ ~~]"
 
@@ -5764,7 +5768,7 @@ msgid "Models"
 msgstr "[Môðéļš ~]"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:455 ui/bench_bots.gd:729
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
+#: ui/codex_screen.gd:1105 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "[Ŕôbôţš ~]"
@@ -6321,7 +6325,7 @@ msgstr "[Ýôûŕ ÇÐš (%d / %d): %s ~~~~~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:1104
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:1123
 msgid "Achievements"
 msgstr "[Àçĥîévéméñţš ~]"
 
@@ -6333,7 +6337,7 @@ msgstr "[Šţàţš ~]"
 msgid "Curiosities"
 msgstr "[Çûŕîôšîţîéš ~]"
 
-#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:409
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:752 ui/tunes_picker.gd:409
 #: ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
 msgid "Collection"
 msgstr "[Çôļļéçţîôñ ~]"
@@ -6374,11 +6378,11 @@ msgstr "[Ŵàţçĥ îţ àĝàîñ ~~]"
 msgid "Somewhere in the junk, an old TV still flickers."
 msgstr "[Šôméŵĥéŕé îñ ţĥé ĵûñķ, àñ ôļð ŢV šţîļļ ƒļîçķéŕš. ~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:466 ui/codex_screen.gd:572
+#: ui/codex_screen.gd:482 ui/codex_screen.gd:591
 msgid "Visions on old TVs"
 msgstr "[Vîšîôñš ôñ ôļð ŢVš ~~~]"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:600
 msgid ""
 "\n"
 "\n"
@@ -6388,221 +6392,221 @@ msgstr ""
 "\n"
 "[Çļéàŕéð šô ƒàŕ: %s ~~~~]"
 
-#: ui/codex_screen.gd:588 ui/codex_screen.gd:709 ui/codex_screen.gd:903
+#: ui/codex_screen.gd:607 ui/codex_screen.gd:728 ui/codex_screen.gd:922
 msgid "Hint: %s"
 msgstr "[Ĥîñţ: %s ~]"
 
-#: ui/codex_screen.gd:610
+#: ui/codex_screen.gd:629
 msgid "CURIOSITIES"
 msgstr "[ÇÛŔÎÔŠÎŢÎÉŠ ~]"
 
-#: ui/codex_screen.gd:611 ui/codex_screen.gd:831
+#: ui/codex_screen.gd:630 ui/codex_screen.gd:850
 msgid "%d / %d found"
 msgstr "[%d / %d ƒôûñð ~~]"
 
-#: ui/codex_screen.gd:707
+#: ui/codex_screen.gd:726
 msgid "Found  ·  %s"
 msgstr "[Fôûñð  ·  %s ~]"
 
-#: ui/codex_screen.gd:710
+#: ui/codex_screen.gd:729
 msgid "Parts found: %d / %d"
 msgstr "[Þàŕţš ƒôûñð: %d / %d ~~~~]"
 
-#: ui/codex_screen.gd:711
+#: ui/codex_screen.gd:730
 msgid "Reward: a small surprise"
 msgstr "[Ŕéŵàŕð: à šmàļļ šûŕþŕîšé ~~~~~]"
 
-#: ui/codex_screen.gd:828 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:847 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "[Ţŕéàšûŕéš ~]"
 
-#: ui/codex_screen.gd:840
+#: ui/codex_screen.gd:859
 msgid "LUMI'S COLLECTION"
 msgstr "[ĻÛMÎ'Š ÇÔĻĻÉÇŢÎÔÑ ~~~]"
 
-#: ui/codex_screen.gd:884
+#: ui/codex_screen.gd:903
 msgid "TRINKETS AND CURIOS"
 msgstr "[ŢŔÎÑĶÉŢŠ ÀÑÐ ÇÛŔÎÔŠ ~~~~]"
 
-#: ui/codex_screen.gd:901
+#: ui/codex_screen.gd:920
 msgid "In Lumi's collection."
 msgstr "[Îñ Ļûmî'š çôļļéçţîôñ. ~~~~]"
 
-#: ui/codex_screen.gd:906
+#: ui/codex_screen.gd:925
 msgid "Keep exploring."
 msgstr "[Ķééþ éxþļôŕîñĝ. ~~]"
 
-#: ui/codex_screen.gd:911
+#: ui/codex_screen.gd:930
 msgid "The Museum: built"
 msgstr "[Ţĥé Mûšéûm: bûîļţ ~~~]"
 
-#: ui/codex_screen.gd:913
+#: ui/codex_screen.gd:932
 msgid "There is room for a Museum at this planet's home base."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ à Mûšéûm àţ ţĥîš þļàñéţ'š ĥômé bàšé. ~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:925
+#: ui/codex_screen.gd:944
 msgid "In your collection"
 msgstr "[Îñ ýôûŕ çôļļéçţîôñ ~~~]"
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:949
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "[Ĥîñţ: à šĥý vîšîţôŕ çôméš ţô Ļûšĥ àñð Ţĥŕîvîñĝ ĥéxéš. Bŕîñĝ à çàméŕà. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:931
+#: ui/codex_screen.gd:950
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "[Ĥîñţ: àñîmàļš çômé bàçķ àš ţĥé ĝŕôûñð ĥéàļš. Þĥôţôĝŕàþĥ ţĥém îñ þĥôţô môðé ({open_juno}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:932
+#: ui/codex_screen.gd:951
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "[Ĥîñţ: ƒîñîšĥ %d ŕéqûéšţš (Ŕéqûéšţš ţàb àţ ţĥé ŵôŕķbéñçĥ). ~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:933
+#: ui/codex_screen.gd:952
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "[Ĥîñţ: Çûŕîô Çàþšûļéš, ôñ ţĥé Ŕéqûéšţš ŕéŵàŕð ţŕàçķ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:953
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "[Ĥîñţ: ķééþ šçôôþîñĝ ŵîţĥôûţ šţôþþîñĝ ûñţîļ ţĥé šţŕéàķ méţéŕ îš ƒûļļ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:935
+#: ui/codex_screen.gd:954
 msgid "Hint: turns up during %s."
 msgstr "[Ĥîñţ: ţûŕñš ûþ ðûŕîñĝ %s. ~~~~~~]"
 
-#: ui/codex_screen.gd:1017
+#: ui/codex_screen.gd:1036
 msgid "Unlocked  ·  %s"
 msgstr "[Ûñļôçķéð  ·  %s ~~]"
 
-#: ui/codex_screen.gd:1017 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "[Ûñļôçķéð ~]"
 
-#: ui/codex_screen.gd:1068
+#: ui/codex_screen.gd:1087
 msgid "Total"
 msgstr "[Ţôţàļ ~]"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "Trash removed"
 msgstr "[Ţŕàšĥ ŕémôvéð ~~]"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "by type"
 msgstr "[bý ţýþé ~]"
 
-#: ui/codex_screen.gd:1070 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1089 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "[Çļéàñîñĝ ~]"
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:35
 msgid "Hexes restored"
 msgstr "[Ĥéxéš ŕéšţôŕéð ~~]"
 
-#: ui/codex_screen.gd:1073
+#: ui/codex_screen.gd:1092
 msgid "Bales pressed"
 msgstr "[Bàļéš þŕéššéð ~~]"
 
-#: ui/codex_screen.gd:1074
+#: ui/codex_screen.gd:1093
 msgid "Pure bales"
 msgstr "[Þûŕé bàļéš ~]"
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1094
 msgid "Perfect bales"
 msgstr "[Þéŕƒéçţ bàļéš ~~]"
 
-#: ui/codex_screen.gd:1076
+#: ui/codex_screen.gd:1095
 msgid "Lumpy bales"
 msgstr "[Ļûmþý bàļéš ~]"
 
-#: ui/codex_screen.gd:1077
+#: ui/codex_screen.gd:1096
 msgid "Bales cashed in"
 msgstr "[Bàļéš çàšĥéð îñ ~~]"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1079
+#: ui/codex_screen.gd:1098
 msgid "{money} earned"
 msgstr "[{money} éàŕñéð ~~]"
 
-#: ui/codex_screen.gd:1081
+#: ui/codex_screen.gd:1100
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "[Ĝŕôŵîñĝ ~]"
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:39
 msgid "Plants grown"
 msgstr "[Þļàñţš ĝŕôŵñ ~]"
 
-#: ui/codex_screen.gd:1082
+#: ui/codex_screen.gd:1101
 msgid "Seeds planted"
 msgstr "[Šééðš þļàñţéð ~~]"
 
-#: ui/codex_screen.gd:1083
+#: ui/codex_screen.gd:1102
 msgid "Plants bloomed"
 msgstr "[Þļàñţš bļôôméð ~~]"
 
-#: ui/codex_screen.gd:1084
+#: ui/codex_screen.gd:1103
 msgid "Air filtered"
 msgstr "[Àîŕ ƒîļţéŕéð ~]"
 
-#: ui/codex_screen.gd:1088
+#: ui/codex_screen.gd:1107
 msgid "Bales by robots"
 msgstr "[Bàļéš bý ŕôbôţš ~~]"
 
-#: ui/codex_screen.gd:1089
+#: ui/codex_screen.gd:1108
 msgid "Parts found"
 msgstr "[Þàŕţš ƒôûñð ~]"
 
-#: ui/codex_screen.gd:1092
+#: ui/codex_screen.gd:1111
 msgid "Exploring"
 msgstr "[Éxþļôŕîñĝ ~]"
 
-#: ui/codex_screen.gd:1093
+#: ui/codex_screen.gd:1112
 msgid "Distance traveled"
 msgstr "[Ðîšţàñçé ţŕàvéļéð ~~~]"
 
-#: ui/codex_screen.gd:1094
+#: ui/codex_screen.gd:1113
 msgid "Memory shards read"
 msgstr "[Mémôŕý šĥàŕðš ŕéàð ~~~]"
 
-#: ui/codex_screen.gd:1095
+#: ui/codex_screen.gd:1114
 msgid "Codex entries"
 msgstr "[Çôðéx éñţŕîéš ~~]"
 
-#: ui/codex_screen.gd:1099
+#: ui/codex_screen.gd:1118
 msgid "Progress"
 msgstr "[Þŕôĝŕéšš ~]"
 
-#: ui/codex_screen.gd:1100
+#: ui/codex_screen.gd:1119
 msgid "Upgrades bought"
 msgstr "[Ûþĝŕàðéš bôûĝĥţ ~~]"
 
-#: ui/codex_screen.gd:1101
+#: ui/codex_screen.gd:1120
 msgid "Field notes logged"
 msgstr "[Fîéļð ñôţéš ļôĝĝéð ~~~]"
 
-#: ui/codex_screen.gd:1102
+#: ui/codex_screen.gd:1121
 msgid "Projects known"
 msgstr "[Þŕôĵéçţš ķñôŵñ ~~]"
 
-#: ui/codex_screen.gd:1103
+#: ui/codex_screen.gd:1122
 msgid "Paid projects finished"
 msgstr "[Þàîð þŕôĵéçţš ƒîñîšĥéð ~~~~~]"
 
-#: ui/codex_screen.gd:1105
+#: ui/codex_screen.gd:1124
 msgid "Best base level"
 msgstr "[Béšţ bàšé ļévéļ ~~]"
 
-#: ui/codex_screen.gd:1158
+#: ui/codex_screen.gd:1177
 msgid "%s kg"
 msgstr "[%s ķĝ ~]"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1178
 msgid "%.1f kg"
 msgstr "[%.1f ķĝ ~]"
 
-#: ui/codex_screen.gd:1163
+#: ui/codex_screen.gd:1182
 msgid "%.2f km"
 msgstr "[%.2f ķm ~]"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1192
 msgid "%dm %02ds"
 msgstr "[%dm %02dš ~]"
 
@@ -16147,8 +16151,8 @@ msgid "Old TV Visions"
 msgstr "[Ôļð ŢV Vîšîôñš ~~]"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-msgstr "[Šômé ôļð ŢVš šţîļļ ƒļîçķéŕ îñ Véŕðàñçé'š ţôŵñš. Ţûñé ţĥém îñ. ~~~~~~~~~~~~~~~~~~]"
+msgid "Some old TVs still flicker in the junk. Tune them in."
+msgstr "[Šômé ôļð ŢVš šţîļļ ƒļîçķéŕ îñ ţĥé ĵûñķ. Ţûñé ţĥém îñ. ~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[ferry].name
 msgid "Night Ferry Kit"
@@ -23725,6 +23729,42 @@ msgstr "[Fîñîšĥ çļéàñîñĝ Àñvîļ ~~~~]"
 msgid "When the last hex is clean, the last furnace can go out."
 msgstr "[Ŵĥéñ ţĥé ļàšţ ĥéx îš çļéàñ, ţĥé ļàšţ ƒûŕñàçé çàñ ĝô ôûţ. ~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/anvil/visions.json:visions[anvil_meadow].name
+msgid "The red meadows"
+msgstr "[Ţĥé ŕéð méàðôŵš ~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].desc
+msgid "Anvil was red before anyone built a furnace on it. It was the leaves."
+msgstr "[Àñvîļ ŵàš ŕéð béƒôŕé àñýôñé bûîļţ à ƒûŕñàçé ôñ îţ. Îţ ŵàš ţĥé ļéàvéš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].wren
+msgid "All that red, and not one flake of it was rust."
+msgstr "[Àļļ ţĥàţ ŕéð, àñð ñôţ ôñé ƒļàķé ôƒ îţ ŵàš ŕûšţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].name
+msgid "The night of lanterns"
+msgstr "[Ţĥé ñîĝĥţ ôƒ ļàñţéŕñš ~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].desc
+msgid "Once a year the furnaces were banked, so that people could see the stars. Everyone let a lantern go."
+msgstr "[Ôñçé à ýéàŕ ţĥé ƒûŕñàçéš ŵéŕé bàñķéð, šô ţĥàţ þéôþļé çôûļð šéé ţĥé šţàŕš. Évéŕýôñé ļéţ à ļàñţéŕñ ĝô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
+msgid "One night a year they let the sky in. You are giving it back, {name}."
+msgstr "[Ôñé ñîĝĥţ à ýéàŕ ţĥéý ļéţ ţĥé šķý îñ. Ýôû àŕé ĝîvîñĝ îţ bàçķ, {name}. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].name
+msgid "The last light on"
+msgstr "[Ţĥé ļàšţ ļîĝĥţ ôñ ~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].desc
+msgid "The office emptied one window at a time. Somebody forgot to tell the night shift."
+msgstr "[Ţĥé ôƒƒîçé émþţîéð ôñé ŵîñðôŵ àţ à ţîmé. Šômébôðý ƒôŕĝôţ ţô ţéļļ ţĥé ñîĝĥţ šĥîƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_office].wren
+msgid "One light left on. He was still counting, all this time."
+msgstr "[Ôñé ļîĝĥţ ļéƒţ ôñ. Ĥé ŵàš šţîļļ çôûñţîñĝ, àļļ ţĥîš ţîmé. ~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
 msgstr "[Ţŵô šûñš ~]"
@@ -24661,6 +24701,42 @@ msgstr "[Ôçĥŕé ţô 100% ~~]"
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "[Ţĥé ļàšţ ĝŕôûñð. Ţĥéñ ţĥé šþŕîñĝ bŕéàķš ţĥŕôûĝĥ àñð ŕûñš àçŕôšš ţĥé þîţ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/visions.json:visions[ochre_river].name
+msgid "The river"
+msgstr "[Ţĥé ŕîvéŕ ~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_river].desc
+msgid "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning."
+msgstr "[Béƒôŕé ţĥé þîţš ţĥéŕé ŵàš à ŕîvéŕ ĥéŕé, àñð ĝŕàšš àš ƒàŕ àš ţĥé šûñš çôûļð ŕéàçĥ. À ĥéŕð çàmé ðôŵñ ţô ðŕîñķ évéŕý môŕñîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_river].wren
+msgid "There was a whole river. That spring is the last of it, {name}."
+msgstr "[Ţĥéŕé ŵàš à ŵĥôļé ŕîvéŕ. Ţĥàţ šþŕîñĝ îš ţĥé ļàšţ ôƒ îţ, {name}. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].name
+msgid "First shift"
+msgstr "[Fîŕšţ šĥîƒţ ~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].desc
+msgid "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back."
+msgstr "[Ţĥé ƒîŕšţ mîñéŕš ŵéñţ ðôŵñ béƒôŕé ţĥé šûñš ŵéŕé ûþ. Évéŕý ôñé ôƒ ţĥém çàŕŕîéð à ļàmþ, àñð évéŕý ļàmþ çàmé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].wren
+msgid "They sang on the way down. The records never mentioned that."
+msgstr "[Ţĥéý šàñĝ ôñ ţĥé ŵàý ðôŵñ. Ţĥé ŕéçôŕðš ñévéŕ méñţîôñéð ţĥàţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].name
+msgid "The last convoy"
+msgstr "[Ţĥé ļàšţ çôñvôý ~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].desc
+msgid "The trucks left Ochre at dusk, one behind the other. One of them had not been told."
+msgstr "[Ţĥé ţŕûçķš ļéƒţ Ôçĥŕé àţ ðûšķ, ôñé béĥîñð ţĥé ôţĥéŕ. Ôñé ôƒ ţĥém ĥàð ñôţ bééñ ţôļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].wren
+msgid "He kept his lights on for them. Of course he did."
+msgstr "[Ĥé ķéþţ ĥîš ļîĝĥţš ôñ ƒôŕ ţĥém. Ôƒ çôûŕšé ĥé ðîð. ~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
 msgstr "[Ţĥé ƒŕôžéñ çàmþ ~~]"
@@ -24721,7 +24797,7 @@ msgstr "[Évéŕý þîþé ĥéŕé ŕûñš ţĥé šàmé ŵàý. Ļéţ'š �
 msgid "Melt Works can turn ice into fuel again."
 msgstr "[Méļţ Ŵôŕķš çàñ ţûŕñ îçé îñţô ƒûéļ àĝàîñ. ~~~~~~~~~~~]"
 
-#: data/planets/rime/chapters.json:chapters[rime_heart].title
+#: data/planets/rime/chapters.json:chapters[rime_heart].title data/planets/rime/visions.json:visions[rime_heart].name
 msgid "The warm heart"
 msgstr "[Ţĥé ŵàŕm ĥéàŕţ ~~]"
 
@@ -25112,6 +25188,38 @@ msgstr "[Çļéàñ 50% oƒ Ŕîmé ~~~]"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "[Ŕîmé ţô 50% ~]"
+
+#: data/planets/rime/visions.json:visions[rime_heart].desc
+msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
+msgstr "[Ðééþ ûñðéŕ ţĥé îçé ţĥéŕé ŵàš à šéà ţĥàţ ĥàð ñévéŕ šééñ ţĥé šķý. Îţ ŵàš ŵàŕm, àñð îţ ŵàš ñôţ émþţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_heart].wren
+msgid "They drilled for the heat. I do not think they ever looked."
+msgstr "[Ţĥéý ðŕîļļéð ƒôŕ ţĥé ĥéàţ. Î ðô ñôţ ţĥîñķ ţĥéý évéŕ ļôôķéð. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_lake].name
+msgid "The lake that never froze"
+msgstr "[Ţĥé ļàķé ţĥàţ ñévéŕ ƒŕôžé ~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_lake].desc
+msgid "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge."
+msgstr "[Ŕîmé ŵàš çôļð ôñ ţôþ àñð ŵàŕm ûñðéŕñéàţĥ. Ôñ çļéàŕ ñîĝĥţš ţĥé ļàķé šţéàméð, àñð ţĥé ƒôŕéšţ çàmé ðôŵñ ţô îţš éðĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_lake].wren
+msgid "So that is what a lake sounds like. I had always wondered."
+msgstr "[Šô ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. Î ĥàð àļŵàýš ŵôñðéŕéð. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_snow].name
+msgid "The first snow"
+msgstr "[Ţĥé ƒîŕšţ šñôŵ ~~]"
+
+#: data/planets/rime/visions.json:visions[rime_snow].desc
+msgid "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful."
+msgstr "[Ôñé évéñîñĝ îţ šñôŵéð ôñ ţĥé ĥôţ šþŕîñĝš, ƒôŕ ţĥé ƒîŕšţ ţîmé àñýôñé çôûļð ŕémémbéŕ. Évéŕýbôðý çàmé ôûţ ţô šéé. Îţ ŵàš béàûţîƒûļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/visions.json:visions[rime_snow].wren
+msgid "They thought it was a gift. It was the heat, leaving."
+msgstr "[Ţĥéý ţĥôûĝĥţ îţ ŵàš à ĝîƒţ. Îţ ŵàš ţĥé ĥéàţ, ļéàvîñĝ. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].title
 msgid "The harbour radio"
@@ -25856,3 +25964,39 @@ msgstr "[Çļéàŕ évéŕý ļàšţ ĥéx. Ţĥéñ ŵàţçĥ ţĥé ţîð�
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "[Ñéàŕļý ţĥéŕé. Î ŵàñţ ţô šéé ŵĥàţ ţĥîš šéà ļôôķš ļîķé ŵîţĥ ñôţĥîñĝ ļéƒţ îñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].name
+msgid "The reef awake"
+msgstr "[Ţĥé ŕééƒ àŵàķé ~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].desc
+msgid "On a warm night the whole reef lit itself. Everything that lived there came out to see."
+msgstr "[Ôñ à ŵàŕm ñîĝĥţ ţĥé ŵĥôļé ŕééƒ ļîţ îţšéļƒ. Évéŕýţĥîñĝ ţĥàţ ļîvéð ţĥéŕé çàmé ôûţ ţô šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].wren
+msgid "It made its own light. We only have to give it clean water."
+msgstr "[Îţ màðé îţš ôŵñ ļîĝĥţ. Ŵé ôñļý ĥàvé ţô ĝîvé îţ çļéàñ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
+msgid "The evening ferry"
+msgstr "[Ţĥé évéñîñĝ ƒéŕŕý ~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].desc
+msgid "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea."
+msgstr "[Évéŕý évéñîñĝ ţĥé ƒéŕŕý bŕôûĝĥţ ţĥé îšļàñðš ĥômé. Šôméôñé ĥûñĝ à ļàñţéŕñ ôûţ ƒôŕ éàçĥ bôàţ šţîļļ àţ šéà. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].wren
+msgid "They counted the boats in every night. I like these people."
+msgstr "[Ţĥéý çôûñţéð ţĥé bôàţš îñ évéŕý ñîĝĥţ. Î ļîķé ţĥéšé þéôþļé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].name
+msgid "The gardeners"
+msgstr "[Ţĥé ĝàŕðéñéŕš ~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].desc
+msgid "It rained on the day they planted the mangroves. The last boat waited until they were done."
+msgstr "[Îţ ŕàîñéð ôñ ţĥé ðàý ţĥéý þļàñţéð ţĥé màñĝŕôvéš. Ţĥé ļàšţ bôàţ ŵàîţéð ûñţîļ ţĥéý ŵéŕé ðôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
+msgid "They knew they would never see them grown. You have, {name}."
+msgstr "[Ţĥéý ķñéŵ ţĥéý ŵôûļð ñévéŕ šéé ţĥém ĝŕôŵñ. Ýôû ĥàvé, {name}. ~~~~~~~~~~~~~~~~~~]"

@@ -351,7 +351,7 @@ msgstr "まず周りのゴミを片づけよう（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:260 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:275 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%sかパーツが足りない。"
@@ -2532,7 +2532,7 @@ msgstr "基地は体験版で行けるところまで育った。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "製品版では、Lumiは基地をレベル5まで育て、地区まるごと緑で満たし、明るい未来都市へと成長させ、ロケットで星じゅうの数十の基地へ飛んでいきます。体験版の進行状況は引き継がれます。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1071
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1090
 msgid "Hexes cleaned"
 msgstr "片づけたヘックス"
 
@@ -2541,11 +2541,11 @@ msgid "Bales made"
 msgstr "作ったベール"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:38
 msgid "Robots built"
 msgstr "作ったロボット"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:33
 msgid "Time played"
 msgstr "プレイ時間"
 
@@ -2561,7 +2561,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -3084,7 +3084,7 @@ msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなる
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:714
-#: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
+#: ui/bench_lists.gd:360 ui/codex_screen.gd:1193
 msgid "%ds"
 msgstr "%d秒"
 
@@ -3192,7 +3192,7 @@ msgstr "報酬：%s"
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:858 story/vision_tvs.gd:396
+#: story/objectives.gd:858 story/vision_tvs.gd:439 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   古いテレビを合わせる"
 
@@ -3699,11 +3699,11 @@ msgstr "少し休んで、Lumi。次の庭は待ってくれる。"
 msgid "Verdance is growing again"
 msgstr "Verdanceに緑が戻る"
 
-#: story/vision_tvs.gd:396
+#: story/vision_tvs.gd:439 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   もう一度見る"
 
-#: story/vision_tvs.gd:495
+#: story/vision_tvs.gd:539
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "幻を記録しました：%s（%d / %d）。図鑑（{open_juno}）でもう一度見られます。"
 
@@ -3791,11 +3791,11 @@ msgstr "それが属する惑星で見つかった。"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "%sを発見！見つけたものは図鑑に記録されるよ。%sで開こう。"
 
-#: systems/codex.gd:249 ui/codex_screen.gd:621
+#: systems/codex.gd:249 ui/codex_screen.gd:640
 msgid "Old Town"
 msgstr "旧市街"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:621
+#: systems/codex.gd:253 ui/codex_screen.gd:640
 msgid "Wilderness bases"
 msgstr "荒野の基地"
 
@@ -3804,7 +3804,7 @@ msgid " · often %s"
 msgstr " · よく出る場所：%s"
 
 #: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
-#: ui/codex_screen.gd:621 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:640 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "辺境"
 
@@ -3812,11 +3812,11 @@ msgstr "辺境"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:265 ui/codex_screen.gd:621
+#: systems/codex.gd:265 ui/codex_screen.gd:640
 msgid "Other worlds"
 msgstr "ほかの世界"
 
-#: systems/codex.gd:266 ui/codex_screen.gd:621
+#: systems/codex.gd:266 ui/codex_screen.gd:640
 msgid "Anywhere"
 msgstr "どこでも"
 
@@ -4418,55 +4418,59 @@ msgstr "実績：%s"
 msgid "Buy for %s"
 msgstr "%sで購入"
 
-#: systems/museum.gd:258
+#: systems/museum.gd:273
 msgid "Reach the next planet first."
 msgstr "まず次の惑星に着こう。"
 
-#: systems/museum.gd:422
+#: systems/museum.gd:437
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物館が完成した。Lumiが見つけたものすべてに、あとから来る誰かのための居場所ができた。"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "帰還の博物館"
 
-#: systems/museum.gd:448
+#: systems/museum.gd:463
 msgid "THE MUSEUM OF %s"
 msgstr "%sの博物館"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumiが見つけたすべてを、あとから来る誰かのために"
 
-#: systems/museum.gd:450
+#: systems/museum.gd:465
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumiがここで見つけたものを、あとから来る誰かのために"
 
-#: systems/museum.gd:521 ui/codex_screen.gd:291 ui/codex_screen.gd:734
+#: systems/museum.gd:536 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "%d / %d 完成"
 
-#: systems/museum.gd:535 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:550 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "思い出の品"
 
-#: systems/museum.gd:548 ui/codex_screen.gd:898
+#: systems/museum.gd:563 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "すべての惑星"
 
-#: systems/museum.gd:620
+#: systems/museum.gd:637
 msgid "E   salute the Gnome Patrol"
 msgstr "E   ノーム・パトロールに敬礼"
 
-#: systems/museum.gd:620 tools/walk_museum.gd:85
+#: systems/museum.gd:638
+msgid "E   Watch a vision"
+msgstr ""
+
+#: systems/museum.gd:638 tools/walk_museum.gd:85
 msgid "E   read the plaque"
 msgstr "E   銘板を読む"
 
-#: systems/museum.gd:732
+#: systems/museum.gd:772
 msgid "Every find of %s has its place in the Museum."
 msgstr "%sで見つけたものすべてが、博物館に収まった。"
 
-#: systems/museum.gd:991
+#: systems/museum.gd:1043
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "すべての台座が埋まった。博物館は完成：Lumiが見つけたすべてを、あとから来る誰かのために。"
 
@@ -5537,8 +5541,8 @@ msgstr "ドライブを建造"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_museum.gd:89 ui/codex_screen.gd:577 ui/codex_screen.gd:703
-#: ui/codex_screen.gd:899 ui/codex_screen.gd:922 ui/treasure_shelf.gd:90
+#: tools/walk_museum.gd:89 ui/codex_screen.gd:596 ui/codex_screen.gd:722
+#: ui/codex_screen.gd:918 ui/codex_screen.gd:941 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "まだ見つかっていない"
 
@@ -5744,7 +5748,7 @@ msgid "Models"
 msgstr "モデル"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:455 ui/bench_bots.gd:729
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
+#: ui/codex_screen.gd:1105 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
@@ -6299,7 +6303,7 @@ msgstr "持っているCD（%d / %d）：%s"
 msgid "Codex"
 msgstr "図鑑"
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:1104
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:1123
 msgid "Achievements"
 msgstr "実績"
 
@@ -6311,7 +6315,7 @@ msgstr "統計"
 msgid "Curiosities"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:409
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:752 ui/tunes_picker.gd:409
 #: ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
 msgid "Collection"
 msgstr "コレクション"
@@ -6352,11 +6356,11 @@ msgstr "もう一度見る"
 msgid "Somewhere in the junk, an old TV still flickers."
 msgstr "ゴミのどこかで、古いテレビがまだちらついている。"
 
-#: ui/codex_screen.gd:466 ui/codex_screen.gd:572
+#: ui/codex_screen.gd:482 ui/codex_screen.gd:591
 msgid "Visions on old TVs"
 msgstr "古いテレビの幻"
 
-#: ui/codex_screen.gd:581
+#: ui/codex_screen.gd:600
 msgid ""
 "\n"
 "\n"
@@ -6366,221 +6370,221 @@ msgstr ""
 "\n"
 "これまでに片づけた量：%s"
 
-#: ui/codex_screen.gd:588 ui/codex_screen.gd:709 ui/codex_screen.gd:903
+#: ui/codex_screen.gd:607 ui/codex_screen.gd:728 ui/codex_screen.gd:922
 msgid "Hint: %s"
 msgstr "ヒント：%s"
 
-#: ui/codex_screen.gd:610
+#: ui/codex_screen.gd:629
 msgid "CURIOSITIES"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:611 ui/codex_screen.gd:831
+#: ui/codex_screen.gd:630 ui/codex_screen.gd:850
 msgid "%d / %d found"
 msgstr "%d / %d 発見"
 
-#: ui/codex_screen.gd:707
+#: ui/codex_screen.gd:726
 msgid "Found  ·  %s"
 msgstr "発見  ·  %s"
 
-#: ui/codex_screen.gd:710
+#: ui/codex_screen.gd:729
 msgid "Parts found: %d / %d"
 msgstr "見つけたパーツ：%d / %d"
 
-#: ui/codex_screen.gd:711
+#: ui/codex_screen.gd:730
 msgid "Reward: a small surprise"
 msgstr "報酬：ちょっとしたサプライズ"
 
-#: ui/codex_screen.gd:828 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:847 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "宝物"
 
-#: ui/codex_screen.gd:840
+#: ui/codex_screen.gd:859
 msgid "LUMI'S COLLECTION"
 msgstr "Lumiのコレクション"
 
-#: ui/codex_screen.gd:884
+#: ui/codex_screen.gd:903
 msgid "TRINKETS AND CURIOS"
 msgstr "小物と珍品"
 
-#: ui/codex_screen.gd:901
+#: ui/codex_screen.gd:920
 msgid "In Lumi's collection."
 msgstr "Lumiのコレクションにある。"
 
-#: ui/codex_screen.gd:906
+#: ui/codex_screen.gd:925
 msgid "Keep exploring."
 msgstr "探索を続けよう。"
 
-#: ui/codex_screen.gd:911
+#: ui/codex_screen.gd:930
 msgid "The Museum: built"
 msgstr "博物館：完成"
 
-#: ui/codex_screen.gd:913
+#: ui/codex_screen.gd:932
 msgid "There is room for a Museum at this planet's home base."
 msgstr "この惑星のホームベースに、博物館を建てる場所がある。"
 
-#: ui/codex_screen.gd:925
+#: ui/codex_screen.gd:944
 msgid "In your collection"
 msgstr "コレクション済み"
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:949
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "ヒント：「豊か」と「繁栄」のヘックスに、恥ずかしがりやの訪問者がやってくる。カメラを持っていこう。"
 
-#: ui/codex_screen.gd:931
+#: ui/codex_screen.gd:950
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "ヒント：地面が癒えると動物が戻ってくる。フォトモード（{open_juno}）で撮影しよう。"
 
-#: ui/codex_screen.gd:932
+#: ui/codex_screen.gd:951
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "ヒント：依頼を %d 件こなそう（作業台の依頼タブ）。"
 
-#: ui/codex_screen.gd:933
+#: ui/codex_screen.gd:952
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "ヒント：珍品カプセルは、作業台の依頼の報酬トラックにある。"
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:953
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "ヒント：コンボメーターがいっぱいになるまで休まずすくい続けよう。"
 
-#: ui/codex_screen.gd:935
+#: ui/codex_screen.gd:954
 msgid "Hint: turns up during %s."
 msgstr "ヒント：%sのあいだに現れる。"
 
-#: ui/codex_screen.gd:1017
+#: ui/codex_screen.gd:1036
 msgid "Unlocked  ·  %s"
 msgstr "解除  ·  %s"
 
-#: ui/codex_screen.gd:1017 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "解放済み"
 
-#: ui/codex_screen.gd:1068
+#: ui/codex_screen.gd:1087
 msgid "Total"
 msgstr "合計"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "Trash removed"
 msgstr "取り除いたゴミ"
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1088
 msgid "by type"
 msgstr "種類別"
 
-#: ui/codex_screen.gd:1070 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1089 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清掃"
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:35
 msgid "Hexes restored"
 msgstr "よみがえったヘックス"
 
-#: ui/codex_screen.gd:1073
+#: ui/codex_screen.gd:1092
 msgid "Bales pressed"
 msgstr "圧縮したベール"
 
-#: ui/codex_screen.gd:1074
+#: ui/codex_screen.gd:1093
 msgid "Pure bales"
 msgstr "ピュアベール"
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1094
 msgid "Perfect bales"
 msgstr "パーフェクトベール"
 
-#: ui/codex_screen.gd:1076
+#: ui/codex_screen.gd:1095
 msgid "Lumpy bales"
 msgstr "でこぼこベール"
 
-#: ui/codex_screen.gd:1077
+#: ui/codex_screen.gd:1096
 msgid "Bales cashed in"
 msgstr "換金したベール"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1079
+#: ui/codex_screen.gd:1098
 msgid "{money} earned"
 msgstr "稼いだ{money}"
 
-#: ui/codex_screen.gd:1081
+#: ui/codex_screen.gd:1100
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "栽培"
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:39
 msgid "Plants grown"
 msgstr "育った植物"
 
-#: ui/codex_screen.gd:1082
+#: ui/codex_screen.gd:1101
 msgid "Seeds planted"
 msgstr "植えた種"
 
-#: ui/codex_screen.gd:1083
+#: ui/codex_screen.gd:1102
 msgid "Plants bloomed"
 msgstr "咲いた植物"
 
-#: ui/codex_screen.gd:1084
+#: ui/codex_screen.gd:1103
 msgid "Air filtered"
 msgstr "ろ過した空気"
 
-#: ui/codex_screen.gd:1088
+#: ui/codex_screen.gd:1107
 msgid "Bales by robots"
 msgstr "ロボットのベール"
 
-#: ui/codex_screen.gd:1089
+#: ui/codex_screen.gd:1108
 msgid "Parts found"
 msgstr "見つけたパーツ"
 
-#: ui/codex_screen.gd:1092
+#: ui/codex_screen.gd:1111
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:1093
+#: ui/codex_screen.gd:1112
 msgid "Distance traveled"
 msgstr "移動した距離"
 
-#: ui/codex_screen.gd:1094
+#: ui/codex_screen.gd:1113
 msgid "Memory shards read"
 msgstr "読んだメモリーの破片"
 
-#: ui/codex_screen.gd:1095
+#: ui/codex_screen.gd:1114
 msgid "Codex entries"
 msgstr "図鑑の項目"
 
-#: ui/codex_screen.gd:1099
+#: ui/codex_screen.gd:1118
 msgid "Progress"
 msgstr "進行状況"
 
-#: ui/codex_screen.gd:1100
+#: ui/codex_screen.gd:1119
 msgid "Upgrades bought"
 msgstr "購入したアップグレード"
 
-#: ui/codex_screen.gd:1101
+#: ui/codex_screen.gd:1120
 msgid "Field notes logged"
 msgstr "記録したフィールドノート"
 
-#: ui/codex_screen.gd:1102
+#: ui/codex_screen.gd:1121
 msgid "Projects known"
 msgstr "習得済みの研究"
 
-#: ui/codex_screen.gd:1103
+#: ui/codex_screen.gd:1122
 msgid "Paid projects finished"
 msgstr "自費で完了した研究"
 
-#: ui/codex_screen.gd:1105
+#: ui/codex_screen.gd:1124
 msgid "Best base level"
 msgstr "最高基地レベル"
 
-#: ui/codex_screen.gd:1158
+#: ui/codex_screen.gd:1177
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1178
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:1163
+#: ui/codex_screen.gd:1182
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1192
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
@@ -16121,8 +16125,8 @@ msgid "Old TV Visions"
 msgstr "古いテレビの映像"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-msgstr "Verdanceの町では、古いテレビがまだちらついている。チューニングしよう。"
+msgid "Some old TVs still flicker in the junk. Tune them in."
+msgstr ""
 
 #: data/museum.json:exhibits[ferry].name
 msgid "Night Ferry Kit"
@@ -23699,6 +23703,42 @@ msgstr "Anvilをすみずみまできれいにする"
 msgid "When the last hex is clean, the last furnace can go out."
 msgstr "最後のヘックスがきれいになったら、最後の炉の火を消せる。"
 
+#: data/planets/anvil/visions.json:visions[anvil_meadow].name
+msgid "The red meadows"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].desc
+msgid "Anvil was red before anyone built a furnace on it. It was the leaves."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_meadow].wren
+msgid "All that red, and not one flake of it was rust."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].name
+msgid "The night of lanterns"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].desc
+msgid "Once a year the furnaces were banked, so that people could see the stars. Everyone let a lantern go."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
+msgid "One night a year they let the sky in. You are giving it back, {name}."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].name
+msgid "The last light on"
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].desc
+msgid "The office emptied one window at a time. Somebody forgot to tell the night shift."
+msgstr ""
+
+#: data/planets/anvil/visions.json:visions[anvil_office].wren
+msgid "One light left on. He was still counting, all this time."
+msgstr ""
+
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
 msgstr "ふたつの太陽"
@@ -24635,6 +24675,42 @@ msgstr "Ochre 100%"
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "最後の地面だ。片付けば泉があふれ出し、採掘場を流れていく。"
 
+#: data/planets/ochre/visions.json:visions[ochre_river].name
+msgid "The river"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_river].desc
+msgid "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_river].wren
+msgid "There was a whole river. That spring is the last of it, {name}."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].name
+msgid "First shift"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].desc
+msgid "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_lamps].wren
+msgid "They sang on the way down. The records never mentioned that."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].name
+msgid "The last convoy"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].desc
+msgid "The trucks left Ochre at dusk, one behind the other. One of them had not been told."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_convoy].wren
+msgid "He kept his lights on for them. Of course he did."
+msgstr ""
+
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
 msgstr "凍てついたキャンプ"
@@ -24695,7 +24771,7 @@ msgstr "ここのパイプは、どれも同じ方向へ伸びている。どこ
 msgid "Melt Works can turn ice into fuel again."
 msgstr "融氷工場が、また氷を燃料に変えられるようになった。"
 
-#: data/planets/rime/chapters.json:chapters[rime_heart].title
+#: data/planets/rime/chapters.json:chapters[rime_heart].title data/planets/rime/visions.json:visions[rime_heart].name
 msgid "The warm heart"
 msgstr "暖かな中心"
 
@@ -25086,6 +25162,38 @@ msgstr "Rimeの50%をきれいにする"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "Rimeを50%に"
+
+#: data/planets/rime/visions.json:visions[rime_heart].desc
+msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_heart].wren
+msgid "They drilled for the heat. I do not think they ever looked."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].name
+msgid "The lake that never froze"
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].desc
+msgid "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_lake].wren
+msgid "So that is what a lake sounds like. I had always wondered."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].name
+msgid "The first snow"
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].desc
+msgid "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful."
+msgstr ""
+
+#: data/planets/rime/visions.json:visions[rime_snow].wren
+msgid "They thought it was a gift. It was the heat, leaving."
+msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].title
 msgid "The harbour radio"
@@ -25830,6 +25938,45 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].name
+msgid "The reef awake"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].desc
+msgid "On a warm night the whole reef lit itself. Everything that lived there came out to see."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_reef].wren
+msgid "It made its own light. We only have to give it clean water."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
+msgid "The evening ferry"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].desc
+msgid "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_ferry].wren
+msgid "They counted the boats in every night. I like these people."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].name
+msgid "The gardeners"
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].desc
+msgid "It rained on the day they planted the mangroves. The last boat waited until they were done."
+msgstr ""
+
+#: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
+msgid "They knew they would never see them grown. You have, {name}."
+msgstr ""
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdanceの町では、古いテレビがまだちらついている。チューニングしよう。"
 
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "場所：ゴミがまだ積もっているところ。"

@@ -133,3 +133,23 @@ and Mk VI for Rime and Anvil. Anvil contributes at 50%. See `data/homeward.json`
 worlds. Build it at Landing Yard on Verdance with no additional cubes or Parts. At the yellow
 fence beside the pad, interact once to plant the last seed and again to launch. Lumi returns the
 tray to the Cradle’s seed vault and reunites with WREN. Free play resumes after the credits.
+
+## Visions on old TVs, planets 2 to 5
+
+One old TV at each of three bases shows that same place as it once was, for about 20 seconds. Nothing
+asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDANCE.md.
+
+| Planet | Base | Vision | What it says |
+|---|---|---|---|
+| Ochre | Spring Terraces | The river: a herd drinks at sunrise | The desert was a savanna |
+| Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
+| Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on | Who stayed behind |
+| Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
+| Tidewell | Old Ferry Dock | The evening ferry comes home | People lived gently with the sea |
+| Tidewell | North Quay | The gardeners plant mangroves, their boat waiting | They left something growing for whoever comes |
+| Rime | The Borehole | The warm heart: life in the sea under the ice | What the drill was aimed at |
+| Rime | Lantern Lake | The lake that never froze | The moon was warm underneath |
+| Rime | Thaw Springs | The first snow | It looked like a gift; it was the heat leaving |
+| Anvil | Stillwater Towers | The red meadows | Before the first foundry |
+| Anvil | Lantern Court | The night of lanterns | One night the furnaces were banked |
+| Anvil | Tallstack | The last light on | Somebody in the basement was never told |
