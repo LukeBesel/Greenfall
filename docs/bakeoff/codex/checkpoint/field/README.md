@@ -15,3 +15,5 @@ Open each compressed NumPy archive with pickling off. The arrays are right-hande
 - [washer_80.npz](washer_80.npz) · Washer at the cell edge, slot 30. Check the open hinge, moulded drum seal, partly pulled tray and the stamped flutes on each side.
 
 - [tangle_80.npz](tangle_80.npz) · Demolition tangle at the cell edge, slot 33. Check the open arch behind the folded zinc, the pipe mouth and the hooked bar crossing the sheet.
+
+- [crt_80.npz](crt_80.npz) · CRT monitor at the cell edge, slot 34. Inspect the punctured glass, exposed circuit board and copper lead in both rotations.
