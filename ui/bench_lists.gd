@@ -86,7 +86,11 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 		if Hotbar.chest_units(load_now, now) == Hotbar.chest_units(load_now, nxt):
 			it.table[1][1] = Hotbar.chest_text(load_now, now)
 			it.table[2][1] = Hotbar.chest_text(load_now, nxt)
-	if id in ["auto_compactor", "auto_collect"]:
+	if id == "compartment_size":  # "0 / 12 -> 0 / 17" is a load; the detail says what the chest holds
+		it["gain"] = [_tr("Holds %s") % roundi(now), _tr("Holds %s") % roundi(nxt)]
+	if mx == 1:  # one purchase, not a ladder
+		it["action"] = _tr("Buy")
+	if id in ["auto_compactor", "auto_collect", "baler", "hover_jets"]:
 		it["table"][1][1] = _tr("On") if lv > 0 else _tr("Off")
 		it["table"][2][1] = _tr("On")
 	if d.has("chart_levels"):
@@ -249,6 +253,7 @@ static func _base(world: Node) -> Array:
 			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
 				"desc": _tr(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
+				"gain": [_tr("Bales sell for +%d%%") % roundi(hub.sell_mult() * 100.0), _tr("Bales sell for +%d%%") % roundi(next_scale * 100.0)],
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	out.append_array(_trim(ahead))
 	return out
@@ -391,7 +396,10 @@ static func _build_item(world: Node, e: Dictionary) -> Dictionary:
 		"state": "ready" if reason == "" else ("short" if short else "locked"), "table": table,
 		"requires": "" if reason == "" or short else reason, "action": _tr("Upgrade") if tiered else _tr("Build"),
 		"act": func() -> bool: return HubBuilds.build(world, id)}
-	if not tiered:
+	if ItemPicture.texture(id) != null:  # the thing itself, small
+		out["icon"] = id
+		out["icon_set"] = "picture"
+	elif not tiered:
 		out["icon_set"] = "ui"
 	if id == "bot_fabricator" and BotFabricator.local_orders(BotFabricator.planet_of(world)):
 		var quote := fabricator_quote(world, cost, reason == "", BotFabricator.planet_of(world))
@@ -491,6 +499,7 @@ static func research() -> Array:
 					if not Research.has(r) and not Research.is_active(r) and not Research.is_queued(r):
 						names.append(_tr(str(Research.def(r).get("name", r))))
 				it["requires"] = ", ".join(names) if not names.is_empty() else Research.reason(id)
+				it["requires_research"] = not names.is_empty()
 				# A project and a planet tool can both be missing. Keep both
 				# requirements once the player has visited the source world.
 				var tech := str(d.get("requires_tech", ""))

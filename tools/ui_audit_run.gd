@@ -11,6 +11,7 @@ extends Node
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
+##   --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],...  chosen workbench rows in chosen states (_bench_picks)
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
 ##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
 ##   --ui-audit-cards-all                  the objective card on every step of the planet, not five of them
@@ -388,7 +389,7 @@ func _screens_pass() -> void:
 		await _frames(2)
 	if _want("workbench"):
 		await _bench_pass(w, "")
-		if DevHooks.has("ui-audit-rows"):
+		if DevHooks.has("ui-audit-rows") or DevHooks.get_s("ui-audit-bench", "").contains("bots:"):
 			await _bench_pass(w, "bots")
 	if _want("locker"):
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
@@ -712,11 +713,41 @@ func _bench_pass(w: Node, solo: String) -> void:
 			await _bench_sizes(up, "workbench/" + id)
 	else:
 		await _bench_sizes(up, "botbay")
+	await _bench_picks(up, solo)
 	up.close_screen()
 	await _wait_s(0.3)
 	up.queue_free()
 	get_tree().paused = false
 	await _frames(2)
+
+
+## --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],... looks at chosen rows in chosen states, one
+## picture each: patch:compartment_size:0 (too dear), patch:baler:900:0:1 (bought out). The tab
+## "bots" is the Bot Bay (it is opened as soon as one is listed).
+func _bench_picks(up: UpgradesScreen, solo: String) -> void:
+	var purse: Dictionary = GameState.currencies.duplicate()
+	var levels: Dictionary = GameState.upgrades.duplicate()
+	for spec: String in _list("ui-audit-bench", []):
+		var bits := spec.split(":")
+		if bits.size() < 2 or (bits[0] == "bots") != (solo == "bots"):
+			continue
+		if bits.size() > 2:
+			GameState.currencies["cubes"] = BigNum.from_float(float(bits[2]))
+		if bits.size() > 3:
+			GameState.currencies["parts"] = BigNum.from_float(float(bits[3]))
+		if bits.size() > 4:
+			GameState.upgrades[bits[1]] = int(bits[4])
+		up.call("_set_tab", bits[0])
+		await _wait_s(0.2)
+		var page := "%s/%s" % ["botbay" if solo == "bots" else "workbench", "_".join(bits.slice(1))]
+		if not up._panel is ListDetail or not (up._panel as ListDetail).select_id(bits[1]):
+			_report(page, "missing", bits[1], "could not select the listed item")
+			continue
+		await _each_size(page, func(cfg: String) -> void:
+			await _check_detail(cfg, up)
+			_audit(cfg, "workbench", [up]))
+		GameState.currencies = purse.duplicate()
+		GameState.upgrades = levels.duplicate()
 
 
 func _bench_sizes(up: UpgradesScreen, page: String) -> void:
