@@ -110,19 +110,39 @@ static func default_material(p_cells: SphereCells) -> ShaderMaterial:
 	return m
 
 
-## [planet-world] What a planet looks like from the air: look.ground.far, colours for its far trash
-## ("dark" bags, the "mid" stuff, "pale" paper, "rust") and swept soil ("clean"), frost_cover (how
-## white the frost biome lies) and ice (1: lakes are sheets of ice). Left out: Verdance's browns, the shaders' defaults. The ground shader
-## and the orbit shell share them; each uses the ones it has.
-static func far_look(m: ShaderMaterial, planet_id: String) -> void:
+## [planet-world] A planet's own ground and far view: look.ground in its planet.json, every key
+## optional (left out: Verdance's, the shaders' defaults).
+##   far     {dark, mid, pale, rust, clean} the far trash (bags, stuff, paper, rust) and swept soil.
+##           On the ground they are multiplied by "dirt", like the rest of the dirt
+##   frost_cover  how white the frost biome lies; ice  1: lakes are sheets of ice
+##   drift, stain [r, g, b, amount] pale streaks and dark blots on trashed ground
+##   moss [r, g, b], scrub [r, g, b, amount] the first green and a second plant on clean ground
+##   wetness 0..1 puddles and damp
+##   orbit   the orbit shell only: the "far" keys again, land [r, g, b, amount] (instead of the
+##           biomes' colours), grass_lo, grass_hi, sea (times the clean water's colour)
+static func far_look(m: ShaderMaterial, planet_id: String, orbit: bool = false) -> void:
 	var lg: Dictionary = PlanetCfg.look(planet_id).get("ground", {})
-	var far: Dictionary = lg.get("far", {})
+	var over: Dictionary = lg.get("orbit", {}) if orbit else {}
+	var far: Dictionary = (lg.get("far", {}) as Dictionary).merged(over, true)
 	for k: String in far:
-		var c: Color = PlanetLook.to_color(far[k])
-		m.set_shader_parameter("far_" + k, Vector3(c.r, c.g, c.b))
-	for k: String in ["frost_cover", "ice"]:
+		m.set_shader_parameter(("far_" if k in FAR_KEYS else "orbit_") + k, _look_vec(far[k]))
+	for k: String in ["frost_cover", "ice", "wetness"]:
 		if lg.has(k):
 			m.set_shader_parameter(k, float(lg[k]))
+	for k: String in ["drift", "stain", "scrub"]:
+		if lg.has(k):
+			m.set_shader_parameter("ground_" + k, _look_vec(lg[k]))
+	if lg.has("moss"):
+		m.set_shader_parameter("moss_col", _look_vec(lg["moss"]))
+
+
+const FAR_KEYS: Array[String] = ["dark", "mid", "pale", "rust", "clean"]
+
+
+## [r, g, b] or [r, g, b, amount] as the shader takes it.
+static func _look_vec(v: Variant) -> Variant:
+	var c: Color = PlanetLook.to_color(v)
+	return Vector4(c.r, c.g, c.b, c.a) if v is Array and (v as Array).size() > 3 else Vector3(c.r, c.g, c.b)
 
 
 ## ring_m: radius of this centre's near ring (-1 = near_m, 0 = none).

@@ -66,8 +66,12 @@ func build(p_world: Node3D) -> void:
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
+	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
+	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
+	OrbitPreload.planet = pid
 	if BuildBudget.active():
-		await ShaderPreheat.run()
+		await ShaderPreheat.run(pid)
 	if not OrbitPreload.one_at_a_time():
 		var files := JunkLooks.files()
 		for m: String in ["diff", "nor_gl", "arm"]:
@@ -79,9 +83,6 @@ func build(p_world: Node3D) -> void:
 		BuildBudget.ahead(files)
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
-	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
-	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
-	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
 	var snd_out: Dictionary = {}

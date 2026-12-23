@@ -82,6 +82,21 @@ func test_the_finish_moment_plays_before_the_letter_and_only_once() -> void:
 	assert_eq((Homeward.state()["beats"] as Array).count("anvil_restored"), 1, "the time limit adds nothing afterwards")
 
 
+func test_the_fifth_planet_cleaned_still_gets_its_moment() -> void:
+	for id: String in ["verdance", "ochre", "tidewell", "rime"]:
+		(Homeward.state()["pct"] as Dictionary)[id] = 1.0
+	assert_false(Homeward.ends_here(), "no closed planet follows the last one")
+	var d := _director()
+	_reach_100(d)
+	assert_true(Homeward.all_restored())
+	var show: Node = _hooks.get("last")
+	assert_not_null(show)
+	if show:
+		assert_false(Homeward.beat_done("anvil_restored"))
+		show.emit_signal("finished")
+	assert_true(Homeward.beat_done("anvil_restored"))
+
+
 func test_a_moment_that_never_ends_does_not_hold_the_game() -> void:
 	var d := _director()
 	_reach_100(d)
