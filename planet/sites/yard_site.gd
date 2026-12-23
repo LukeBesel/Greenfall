@@ -248,6 +248,7 @@ func _build(bench: Node3D) -> void:
 		BotFabricator.state(BotFabricator.planet_of(world))["built"] = true
 	_apply()
 	YardBuilds.events.built.connect(func(_id: String) -> void: _apply())
+	TrashBin.events.built.connect(_apply)
 	EventBus.upgrade_bought.connect(func(_a: Variant = null, _b: Variant = null) -> void: _apply())
 	if DevHooks.has("yard-report"):  # dev: what stands in the yard (after Camp has applied the builds)
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: print(report()))
@@ -291,6 +292,7 @@ func _apply() -> void:
 		_roof_sign.visible = roofed
 		_bench_sign.visible = not roofed
 	OutpostPad.set_powered(get_tree() if is_inside_tree() else null, YardBuilds.built("generator"))  # [art4] deck-edge lights
+	_show(_bay, Camp.bin_ok())
 	if _bay_fix_t <= 0.0:  # [art-bases] the bin bay's lamp is lit from the moment the workbench is fixed
 		YardSite.bay_power(_bay, Camp.bench_ok())
 	var lamps: bool = YardBuilds.built("lamps")

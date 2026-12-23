@@ -407,6 +407,11 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if str(def.get("role", "")) == "water" and fleet.water_net:
 				table.insert(2, [_tr("Tanks"), "%d / %d" % [fleet.water_net.tanks.size(), int(WaterNet.cfg().get("max", 6))]])
 			var desc := _tr(str(def.get("desc", "")))
+			var own_kinds := PlanetRobots.types_for(PlanetSteps.planet())
+			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and not own_kinds.is_empty():
+				var pace := (fleet as SphereFleet).crew.ground_pace(rid)
+				if pace < 1.0:  # why a planet's own robot is worth its Parts
+					desc += "\n" + _tr("The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
 			if rid == "haulbug" and why == "" and fleet is SphereFleet:
 				var sf := fleet as SphereFleet
 				var here := sf.here_hub()
@@ -518,7 +523,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var note: String = quote.warning if quote.warning != "" else quote.ready
 		var table := [[_tr("Build"), Currencies.cost_text(price, 1.0, true), price, "cost"]]
 		table.append_array(quote.rows)
-		var path := " → ".join([_tr("Workbench"), _tr("Build"), _tr("Machines")])
+		var path := " → ".join([_tr("Workbench"), _tr("Upgrades"), _tr("Base")])
 		out.append({"id": "fabricator_preview", "counter": _tr("Verdance"), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui",
 			"picture": "bot_fabricator", "name": _tr("Bot Fabricator"), "tag": _tr("Workbench"),
 			"desc": path + "\n" + _tr("Start automatic orders at any Bot Bay on Verdance."),

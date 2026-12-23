@@ -125,6 +125,7 @@ func test_no_line_on_any_planet_builds_faster_than_one_a_minute() -> void:
 	var crew: SphereCrew = _crew()
 	var f: BotFabricator = _fab(crew, [{"cell": 100}])
 	f.cap = 50
+	BotFabricator.state("test_planet")["level"] = f.max_level()
 	_give(1e12, 1e9)
 	for i: int in 605:
 		f.tick(1.0)
@@ -148,7 +149,7 @@ func test_waits_for_money_and_pauses() -> void:
 	assert_eq(f.status, "Paused.")
 	f.set_paused(false)
 	f.tick(1.0)
-	f.tick(100.0)
+	f.tick(f.build_seconds())
 	assert_eq(crew.robots().size(), 1)
 
 
@@ -170,7 +171,7 @@ func test_unlock_from_the_third_planet() -> void:
 	add_child_autofree(w)
 	if not DevHooks.has("fabricator"):
 		assert_false(BotFabricator.unlocked(w), "not on Verdance")
-		assert_false(HubBuilds.listed(w, "bot_fabricator"), "no spoilers in the Build tab")
+		assert_false(HubBuilds.listed(w, "bot_fabricator"), "no spoilers at the workbench")
 	GameState.flags["fabricator_unlocked"] = true
 	assert_true(BotFabricator.unlocked(w))
 	var e: Dictionary = HubBuilds.entry(w, "bot_fabricator")
@@ -1163,7 +1164,7 @@ func test_unbuilt_table_at_the_bay_is_a_read_only_plan_until_purchase() -> void:
 			break
 		await _tap(key)
 	assert_eq(menu._sel, "fabricator_preview")
-	assert_string_contains(menu._d_desc.text, "Workbench → Build → Machines")
+	assert_string_contains(menu._d_desc.text, "Workbench → Upgrades → Base")
 	assert_eq(menu._counter.text, "Verdance")
 	assert_string_contains(menu._d_req.text, "1 cube")
 	assert_false(menu._d_btn.visible)
@@ -1222,7 +1223,7 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 	for stage: int in [2, 3, 5]:
 		yard.hub.level = stage
 		GameState.flags["rocket_piece_fuel"] = stage == 5
-		var builds := BenchLists.builds(yard).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
+		var builds := BenchLists.upgrades(yard).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
 		assert_eq(builds.size(), 1)
 		if builds.is_empty():
 			return
@@ -1242,7 +1243,7 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		assert_eq(keep.parts, 300.0)
 		assert_eq(keep.cubes, 1200000.0 if stage == 5 else 12500.0)
 		var balance := func() -> Dictionary:
-			return BenchLists.builds(yard).filter(func(item: Dictionary) -> bool: return item.id == "bot_fabricator")[0]
+			return BenchLists.upgrades(yard).filter(func(item: Dictionary) -> bool: return item.id == "bot_fabricator")[0]
 		assert_string_contains(row.get("spend_warning", ""), "Scoopie", "the mix may choose another worker if there is no cleaning job")
 		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.cubes + worker.cubes))
 		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.parts + worker.parts))
