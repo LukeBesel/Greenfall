@@ -17,7 +17,7 @@ const SHOTS: Array[Dictionary] = [
 	{"kind": "silo", "site": 0, "at": Vector2(14.0, -52.2), "look": Vector3(17.0, 8.0, -18.0), "fov": 46.0},
 	{"kind": "wheel", "site": 1, "at": Vector2(46.8, 27.0), "look": Vector3(36.2, 9.0, -15.4), "fov": 44.0},
 	{"kind": "dome", "site": 2, "at": Vector2(-27.0, 46.8), "look": Vector3(-27.0, 5.0, 13.0), "fov": 44.0},
-	{"kind": "pump", "site": 3, "at": Vector2(7.5, 53.5), "look": Vector3(13.9, 16.0, -42.7), "fov": 34.0},
+	{"kind": "pump", "site": 3, "at": Vector2(0.0, 54.0), "look": Vector3(13.9, 16.0, -42.7), "fov": 34.0},
 	{"kind": "stack", "site": 6, "at": Vector2(6.0, -62.5), "look": Vector3(19.0, 17.0, -13.0), "fov": 50.0},
 	{"kind": "mast", "site": 7, "at": Vector2(18.5, 50.7), "look": Vector3(-27.0, 16.0, 13.0), "fov": 42.0}]
 const LENS := Vector3(0.0, 1.52, 0.34)     # in the camera's own frame
