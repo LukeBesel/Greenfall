@@ -16259,6 +16259,10 @@ msgid "Special Module"
 msgstr "Módulo especial"
 
 #: data/planet_words.json:all
+msgid "Seed Ark wave %d planted across this planet. The Cradle drops a gift. Next wave: %d blooms."
+msgstr "Oleada %d del Arca de Semillas plantada por todo el planeta. El Cradle suelta un regalo. Próxima oleada: %d flores."
+
+#: data/planet_words.json:all
 msgid "First Green Ground"
 msgstr "Primer verdor"
 

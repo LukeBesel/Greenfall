@@ -16230,6 +16230,10 @@ msgid "Special Module"
 msgstr "特殊モジュール"
 
 #: data/planet_words.json:all
+msgid "Seed Ark wave %d planted across this planet. The Cradle drops a gift. Next wave: %d blooms."
+msgstr "シードアーク第%d波が惑星じゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花 %d 輪。"
+
+#: data/planet_words.json:all
 msgid "First Green Ground"
 msgstr "はじめての緑"
 

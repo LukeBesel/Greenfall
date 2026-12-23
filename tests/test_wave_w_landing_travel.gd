@@ -101,3 +101,31 @@ func test_a_new_planet_does_not_teach_the_first_lessons_again() -> void:
 	var layers: OrbitLayers = autofree(OrbitLayers.new())
 	layers._map_hint(0, Vector3.ZERO, BigNum.zero())
 	assert_eq(_said, [] as Array[String], "nor which key opens the map")
+
+
+func test_the_big_bloom_milestone_names_the_planet_it_was_reached_on() -> void:
+	var bloom: Bloom = autofree(Bloom.new())
+	for planet: String in OTHERS:
+		PlanetCfg.use_planet(planet)
+		_said.clear()
+		bloom._celebrate("verdance_bloom")
+		assert_eq(_said.size(), 1, planet)
+		assert_string_contains(str(_said), tr(PlanetCfg.name_of(planet)))
+		assert_false(str(_said).contains("Verdance"), str(_said))
+	PlanetCfg.use_planet("verdance")
+	_said.clear()
+	bloom._celebrate("verdance_bloom")
+	assert_string_contains(str(_said), tr("Verdance Bloom"))
+
+
+func test_seed_ark_waves_are_not_planted_across_verdance_on_another_planet() -> void:
+	var bloom: Bloom = autofree(Bloom.new())
+	Bloom.done_list().append("verdance_bloom")
+	Bloom.ark_state()
+	for planet: String in OTHERS + (["verdance"] as Array[String]):
+		PlanetCfg.use_planet(planet)
+		_said.clear()
+		GameState.inc_stat("plants_bloomed", Bloom.ark_target(int(Bloom.ark_state()["wave"])))
+		bloom._report_waves()
+		assert_eq(_said.size(), 1, planet)
+		assert_eq(str(_said).contains("Verdance"), planet == "verdance", str(_said))

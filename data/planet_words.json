@@ -1,6 +1,7 @@
 {
   "_doc": "What a sentence of Verdance's says on the other planets (core/planet_words.gd puts it in place of the translation, for every tr() of it, while the globe is one of them). \"all\": every planet but Verdance; a planet's own block wins over it. The left side is the English text exactly as the game has it; keep its %s, %d and {keys}. The money is never named in \"all\": it is glass, salt, ice or ingots.",
   "all": {
+    "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.": "Seed Ark wave %d planted across this planet. The Cradle drops a gift. Next wave: %d blooms.",
     "First Meadow": "First Green Ground",
     "25 Thriving hexes anywhere on Verdance.": "25 Thriving hexes anywhere on this planet.",
     "Reach 25 Thriving hexes across Verdance.": "Reach 25 Thriving hexes across one planet.",

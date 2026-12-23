@@ -325,12 +325,15 @@ func _celebrate(id: String) -> void:
 	var finale := bool(ms.get("finale", false))
 	var title := tr(str(ms.get("name", id)))
 	var reward := _reward_text(ms.get("reward", {}))
+	var planet := PlanetCfg.current_or()
 	if finale:
+		# Only Verdance has the film (Homeward.redirect_finale), and the milestone has its name.
+		if planet != "verdance":
+			title = tr(PlanetCfg.name_of(planet)) + "  ·  " + tr("In Bloom")
 		# The answer tells us why the ship must stay in orbit. Give the
 		# reward a single line and let the film have the radio and music.
 		EventBus.toast.emit(title + "  ·  " + reward, "story")
 	else:
-		var planet := PlanetCfg.current_or()
 		var detail := tr(str(ms.get("desc", "")))
 		var label := tr("Verdance Bloom: %s. %s") % [title, detail]
 		if planet != "verdance":

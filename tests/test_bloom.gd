@@ -139,12 +139,15 @@ func test_ark_keeps_paying_during_the_answer_and_announces_the_latest_wave_once(
 
 func test_cradle_answer_keeps_the_reward_and_leaves_the_story_to_the_film() -> void:
 	DevHooks.args["open-planets"] = true
+	var previous := PlanetCfg.current
+	PlanetCfg.current = "verdance"
 	var bloom: Bloom = autofree(Bloom.new())
 	var notices := []
 	var collect := func(text: String, kind: String) -> void: notices.append([kind, text])
 	EventBus.toast.connect(collect)
 	bloom._celebrate("verdance_bloom")
 	EventBus.toast.disconnect(collect)
+	PlanetCfg.current = previous
 	var ms: Dictionary = Bloom.milestones().filter(func(m: Dictionary) -> bool: return m.id == "verdance_bloom")[0]
 	assert_eq(notices, [["story", tr("Verdance Bloom") + "  ·  " + Bloom._reward_text(ms.reward)]])
 	assert_true(bloom._finale_pending)
