@@ -2171,7 +2171,7 @@ msgid "Dirty"
 msgstr "未清理"
 
 #: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:666
-#: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:1028 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
@@ -2541,15 +2541,15 @@ msgid "Bales made"
 msgstr "已制作捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:39
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:34
 msgid "Time played"
 msgstr "游戏时长"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:446
 msgid "Wishlist on Steam"
 msgstr "在 Steam 上加入愿望单"
 
@@ -2983,11 +2983,6 @@ msgstr "{name}，看见工作台上方的灯了吗？我一直给你留着。"
 msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
 msgstr "听，五支队伍都来报到了。以前我等一声滴响就要等上一整夜。欢迎回家。"
 
-#: story/homecoming.gd:234 data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name
-#: data/radio.json:songs[homecoming].name
-msgid "Homecoming"
-msgstr "归乡"
-
 #: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
 msgstr "我们在 Verdance 上空飞了三百年。Lumi，找到能降落的绿地了吗？"
@@ -3390,7 +3385,7 @@ msgstr "趁队伍卖捆包时，收集金属获取零件。"
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:4026 ui/settings_panel.gd:975
+#: story/objectives.gd:4026 ui/settings_panel.gd:1003
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
@@ -4514,20 +4509,20 @@ msgstr "存档 %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
-#: ui/settings_panel.gd:763
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
+#: ui/settings_panel.gd:791
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Ultra"
 msgstr "超高"
 
@@ -5413,7 +5408,7 @@ msgstr "加入队列"
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:481 ui/fabricator_panel.gd:456
 #: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
-#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
+#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:249
 msgid "Cancel"
 msgstr "取消"
 
@@ -5470,7 +5465,7 @@ msgid "Base"
 msgstr "基础"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:449
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "退出"
@@ -5485,7 +5480,7 @@ msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:100 ui/main_menu.gd:429 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "继续"
 
@@ -5514,13 +5509,13 @@ msgstr "新存档"
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:808 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:447
+#: ui/main_menu.gd:798 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "设置"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
-#: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/licenses_page.gd:47
+#: ui/profile_picker.gd:50 ui/settings_panel.gd:249 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
 
@@ -5554,7 +5549,7 @@ msgstr "可在工作台选购升级"
 msgid "Fly"
 msgstr "起飞"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:433
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr "开始游戏"
@@ -5886,14 +5881,14 @@ msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成�
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:873
+#: ui/settings_panel.gd:901
 msgid "On"
 msgstr "开"
 
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:873
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:901
 msgid "Off"
 msgstr "关"
 
@@ -5923,7 +5918,7 @@ msgid "This base"
 msgstr "这个基地"
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1000
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1028
 #: ui/tunes_picker.gd:334 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
@@ -6470,7 +6465,7 @@ msgstr "按种类"
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1072 ui/ending_stats.gd:36
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
@@ -6504,7 +6499,7 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1082 ui/ending_stats.gd:40
 msgid "Plants grown"
 msgstr "长出的植物"
 
@@ -6667,46 +6662,13 @@ msgstr "已解锁。按下即可穿戴。"
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
-#: ui/credits_roll.gd:60
+#: ui/credits_roll.gd:14 ui/main_menu.gd:381
+msgid "One small robot. One very big cleanup."
+msgstr "一个小机器人。一场超大的清扫。"
+
+#: ui/credits_roll.gd:108
 msgid "Esc  Skip"
 msgstr "Esc  跳过"
-
-#: ui/credits_roll.gd:121
-msgid "The Cradle is home."
-msgstr "Cradle号到家了。"
-
-#: ui/credits_roll.gd:158
-msgid "MADE FROM TRASH, WITH CARE"
-msgstr "以垃圾制成，用心打造"
-
-#: ui/credits_roll.gd:159
-msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
-msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
-
-#: ui/credits_roll.gd:160 ui/main_menu.gd:863
-msgid "Music by Lucas"
-msgstr "音乐：Lucas"
-
-#: ui/credits_roll.gd:161
-msgid "Built with the Godot Engine."
-msgstr "使用 Godot 引擎制作。"
-
-#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
-#: ui/credits_roll.gd:171
-msgid "MODELS AND TEXTURES FROM {source}"
-msgstr "模型与贴图来自 {source}"
-
-#: ui/credits_roll.gd:172
-msgid "Free for everyone to use (CC0). Thank you."
-msgstr "所有人均可自由使用（CC0）。谢谢。"
-
-#: ui/credits_roll.gd:179
-msgid "Thank you for playing."
-msgstr "感谢游玩。"
-
-#: ui/credits_roll.gd:180
-msgid "Your crews are still tending the worlds below."
-msgstr "你的队伍还在照料下方的星球。"
 
 #: ui/crew_board.gd:75 ui/crew_board.gd:113
 msgid "Busy. Try again in a moment."
@@ -6785,24 +6747,24 @@ msgstr "{interact}  [k]/ Esc  [/k]关闭"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "记 忆 碎 片   ·   %s"
 
-#: ui/ending_stats.gd:36
+#: ui/ending_stats.gd:37
 msgid "Trash cleaned"
 msgstr "已清理垃圾"
 
-#: ui/ending_stats.gd:37
+#: ui/ending_stats.gd:38
 msgid "Cubes earned"
 msgstr "获得的方块"
 
-#: ui/ending_stats.gd:40
+#: ui/ending_stats.gd:41
 msgid "Things found"
 msgstr "发现的物品"
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:42
 msgid "Songs collected"
 msgstr "收集的歌曲"
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:149
+#: ui/ending_stats.gd:150
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} 已清理 {pct}%。你的机器人会继续工作。"
 
@@ -7555,7 +7517,7 @@ msgstr "加速"
 msgid "jump"
 msgstr "跳"
 
-#: ui/key_names.gd:14 ui/settings_panel.gd:247
+#: ui/key_names.gd:14 ui/settings_panel.gd:248
 msgid "Confirm"
 msgstr "确认"
 
@@ -7739,6 +7701,31 @@ msgstr "最后一格 · 后方 %d 米"
 #: ui/lens_overlay.gd:117
 msgid "Block repair · %d hexes left"
 msgstr "街区修复 · 还剩 %d 个六角格"
+
+#: ui/licenses_page.gd:36 ui/settings_panel.gd:750
+msgid "Licenses"
+msgstr ""
+
+#: ui/licenses_page.gd:150
+msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
+msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
+
+#: ui/licenses_page.gd:151
+msgid "Music by Lucas"
+msgstr "音乐：Lucas"
+
+#: ui/licenses_page.gd:152
+msgid "Built with the Godot Engine."
+msgstr "使用 Godot 引擎制作。"
+
+#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
+#: ui/licenses_page.gd:162
+msgid "MODELS AND TEXTURES FROM {source}"
+msgstr "模型与贴图来自 {source}"
+
+#: ui/licenses_page.gd:163
+msgid "Free for everyone to use (CC0). Thank you."
+msgstr "所有人均可自由使用（CC0）。谢谢。"
 
 #: ui/list_detail.gd:106
 msgid "Nothing here yet. Keep playing."
@@ -8044,43 +8031,39 @@ msgstr "清除"
 msgid "Unsaved changes"
 msgstr "有未保存的修改"
 
-#: ui/main_menu.gd:82 ui/settings_panel.gd:12
+#: ui/main_menu.gd:81 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "画面"
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:82
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:83
 msgid "Keep {preset}"
 msgstr "保持“{preset}”"
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:83
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
-#: ui/main_menu.gd:382
-msgid "One small robot. One very big cleanup."
-msgstr "一个小机器人。一场超大的清扫。"
-
-#: ui/main_menu.gd:386
+#: ui/main_menu.gd:385
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个区域"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:440
 msgid "Add new, rename, start over, delete"
 msgstr "新建、改名、重新开始、删除"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:440
 msgid "Rename, start over, delete"
 msgstr "改名、重新开始、删除"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:441
 msgid "Profiles"
 msgstr "存档"
 
-#: ui/main_menu.gd:457
+#: ui/main_menu.gd:456
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
@@ -8135,32 +8118,6 @@ msgstr "11月"
 #: ui/main_menu.gd:695
 msgid "Dec"
 msgstr "12月"
-
-#: ui/main_menu.gd:808
-msgid "Credits"
-msgstr "制作人员"
-
-#: ui/main_menu.gd:834
-msgid "CREDITS"
-msgstr "制作人员"
-
-#: ui/main_menu.gd:862
-msgid ""
-"[b][color=#%s]GREENFALL[/color][/b]\n"
-"Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
-"\n"
-msgstr ""
-"[b][color=#%s]GREENFALL[/color][/b]\n"
-"代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
-"\n"
-
-#: ui/main_menu.gd:866
-msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
-msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
-
-#: ui/main_menu.gd:884
-msgid "%s [color=#%s]by %s[/color]"
-msgstr "%s [color=#%s]作者：%s[/color]"
 
 #: ui/objective_card.gd:266
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
@@ -8302,7 +8259,7 @@ msgstr "火箭飞行期间无法使用拍照模式。"
 msgid "Photo mode isn't available during a cinematic."
 msgstr "过场动画期间无法使用拍照模式。"
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:522
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:528
 msgid "Camera"
 msgstr "相机"
 
@@ -8310,7 +8267,7 @@ msgstr "相机"
 msgid "Mode"
 msgstr "模式"
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:530
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:536
 msgid "Field of view"
 msgstr "视野"
 
@@ -8855,357 +8812,369 @@ msgstr "游戏"
 msgid "Accessibility"
 msgstr "辅助功能"
 
-#: ui/settings_panel.gd:77
+#: ui/settings_panel.gd:78
 msgid "SETTINGS"
 msgstr "设置"
 
-#: ui/settings_panel.gd:80
+#: ui/settings_panel.gd:81
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "{ui_tab_prev}{ui_tab_next}  切换页面     {ui_cancel}  返回"
 
-#: ui/settings_panel.gd:84 ui/system_map.gd:895
+#: ui/settings_panel.gd:85 ui/system_map.gd:895
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  返回"
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Reset %s?"
 msgstr "重置%s？"
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Changes are saved automatically."
 msgstr "更改会自动保存。"
 
-#: ui/settings_panel.gd:247
+#: ui/settings_panel.gd:248
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
-#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+#: ui/settings_panel.gd:343 ui/settings_panel.gd:446
 msgid "Master"
 msgstr "总音量"
 
-#: ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Quality preset"
 msgstr "画质预设"
 
-#: ui/settings_panel.gd:345 ui/settings_panel.gd:479
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:485
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: ui/settings_panel.gd:351
+#: ui/settings_panel.gd:357
 msgid "Look speed"
 msgstr "视角速度"
 
-#: ui/settings_panel.gd:361 ui/settings_panel.gd:724
+#: ui/settings_panel.gd:367 ui/settings_panel.gd:730
 msgid "System default"
 msgstr "跟随系统"
 
-#: ui/settings_panel.gd:362 ui/settings_panel.gd:721 ui/settings_panel.gd:725
+#: ui/settings_panel.gd:368 ui/settings_panel.gd:727 ui/settings_panel.gd:731
 msgid "Language"
 msgstr "语言"
 
-#: ui/settings_panel.gd:367
+#: ui/settings_panel.gd:373
 msgid "More settings"
 msgstr "更多设置"
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Everything else"
 msgstr "其他全部"
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Graphics, controls, subtitles and accessibility."
 msgstr "画面、操作、字幕和辅助功能。"
 
-#: ui/settings_panel.gd:425
+#: ui/settings_panel.gd:431
 msgid "Sound effects"
 msgstr "音效"
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:435
 msgid "Reward sounds"
 msgstr "奖励音效"
 
-#: ui/settings_panel.gd:433
+#: ui/settings_panel.gd:439
 msgid "Wind and animals"
 msgstr "风声和动物"
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:445
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:447 ui/settings_panel.gd:730
+#: ui/settings_panel.gd:453 ui/settings_panel.gd:736
 msgid "Interface"
 msgstr "界面"
 
-#: ui/settings_panel.gd:454
+#: ui/settings_panel.gd:460
 msgid "Rendering"
 msgstr "渲染"
 
-#: ui/settings_panel.gd:455 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:461 ui/settings_panel.gd:467
 msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
 msgstr "“低”运行最快。“超高”画面最好，需要性能强的显卡。"
 
-#: ui/settings_panel.gd:456
+#: ui/settings_panel.gd:462
 msgid "This renderer always uses the Low preset."
 msgstr "此渲染器始终使用“低”预设。"
 
-#: ui/settings_panel.gd:458
+#: ui/settings_panel.gd:464
 msgid "Detected: %s for %s. "
 msgstr "检测到：%s，适用于 %s。"
 
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:465
 msgid "Your choice (hardware: %s). "
 msgstr "你的选择（硬件：%s）。"
 
-#: ui/settings_panel.gd:467
+#: ui/settings_panel.gd:473
 msgid "Renderer"
 msgstr "渲染器"
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Standard"
 msgstr "标准"
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Light"
 msgstr "轻量"
 
-#: ui/settings_panel.gd:469
+#: ui/settings_panel.gd:475
 msgid "Light suits older integrated graphics. Restart the game to change it (now: %s)."
 msgstr "“轻量”适合较旧的集成显卡。重启游戏后生效（当前：%s）。"
 
-#: ui/settings_panel.gd:475
+#: ui/settings_panel.gd:481
 msgid "Render scale"
 msgstr "渲染缩放"
 
-#: ui/settings_panel.gd:477
+#: ui/settings_panel.gd:483
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "调低会以较小尺寸渲染 3D；界面保持清晰。"
 
-#: ui/settings_panel.gd:478
+#: ui/settings_panel.gd:484
 msgid "Display"
 msgstr "显示"
 
-#: ui/settings_panel.gd:482
+#: ui/settings_panel.gd:488
 msgid "V-Sync"
 msgstr "垂直同步"
 
-#: ui/settings_panel.gd:488 ui/settings_panel.gd:517
+#: ui/settings_panel.gd:494 ui/settings_panel.gd:523
 msgid "Bindings"
 msgstr "按键绑定"
 
-#: ui/settings_panel.gd:491
+#: ui/settings_panel.gd:497
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "操作   （选择一个绑定来重新设置）"
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "KEYBOARD / MOUSE"
 msgstr "键盘 / 鼠标"
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "CONTROLLER"
 msgstr "手柄"
 
-#: ui/settings_panel.gd:510
+#: ui/settings_panel.gd:516
 msgid "Reset bindings"
 msgstr "重置按键"
 
-#: ui/settings_panel.gd:517
+#: ui/settings_panel.gd:523
 msgid "Restore every key and controller binding."
 msgstr "恢复所有键盘和手柄绑定。"
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:525
 msgid "Button prompts"
 msgstr "按键图标"
 
-#: ui/settings_panel.gd:521
+#: ui/settings_panel.gd:527
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "手柄图标：“自动”会跟随已连接的手柄。"
 
-#: ui/settings_panel.gd:523
+#: ui/settings_panel.gd:529
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
-#: ui/settings_panel.gd:526
+#: ui/settings_panel.gd:532
 msgid "Stick look speed"
 msgstr "摇杆视角速度"
 
-#: ui/settings_panel.gd:529
+#: ui/settings_panel.gd:535
 msgid "Invert look Y"
 msgstr "反转 Y 轴视角"
 
-#: ui/settings_panel.gd:533
+#: ui/settings_panel.gd:539
 msgid "Mouse smoothing"
 msgstr "鼠标平滑"
 
-#: ui/settings_panel.gd:534
+#: ui/settings_panel.gd:540
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:541
 msgid "Scooping"
 msgstr "铲取"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Scoop button"
 msgstr "铲取按键"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Hold"
 msgstr "按住"
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Toggle"
 msgstr "切换"
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:587
+#: ui/settings_panel.gd:593
 msgid "Also: %s"
 msgstr "另外：%s"
 
-#: ui/settings_panel.gd:609
+#: ui/settings_panel.gd:615
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:733
+#: ui/settings_panel.gd:739
 msgid "Show control hints"
 msgstr "显示操作提示"
 
-#: ui/settings_panel.gd:735
+#: ui/settings_panel.gd:741
 msgid "Lumi and Juno's chats"
 msgstr "Lumi 和 Juno 的闲聊"
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:742
 msgid "Now and then they share a thought. Just for fun."
 msgstr "他们偶尔会冒出点想法。只为好玩。"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "完整"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:738
+#: ui/settings_panel.gd:744
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
 #: ui/settings_panel.gd:745
+msgid "About"
+msgstr ""
+
+#: ui/settings_panel.gd:747
+msgid "Read"
+msgstr ""
+
+#: ui/settings_panel.gd:750
+msgid "Notices for the engine, fonts, models and textures."
+msgstr ""
+
+#: ui/settings_panel.gd:773
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:750
+#: ui/settings_panel.gd:778
 msgid "Text size"
 msgstr "文字大小"
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:779
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:785
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:787
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:760 ui/settings_panel.gd:761
+#: ui/settings_panel.gd:788 ui/settings_panel.gd:789
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:790
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:765 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:793 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "无"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Soft"
 msgstr "半透明"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:766
+#: ui/settings_panel.gd:794
 msgid "The dark band behind subtitle text."
 msgstr "字幕文字后面的深色底条。"
 
-#: ui/settings_panel.gd:768
+#: ui/settings_panel.gd:796
 msgid "Colour"
 msgstr "颜色"
 
-#: ui/settings_panel.gd:769
+#: ui/settings_panel.gd:797
 msgid "Colour-blind mode"
 msgstr "色盲模式"
 
-#: ui/settings_panel.gd:770
+#: ui/settings_panel.gd:798
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
 
-#: ui/settings_panel.gd:772
+#: ui/settings_panel.gd:800
 msgid "Motion"
 msgstr "动态效果"
 
-#: ui/settings_panel.gd:773
+#: ui/settings_panel.gd:801
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:774
+#: ui/settings_panel.gd:802
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "无闪屏、震动和闪烁；镜头更平稳。"
 
-#: ui/settings_panel.gd:775
+#: ui/settings_panel.gd:803
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:971
+#: ui/settings_panel.gd:999
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Next step"
 msgstr "下一步"
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Can't / danger"
 msgstr "不可 / 危险"
 
@@ -10440,6 +10409,10 @@ msgstr "折叠空间"
 #: data/achievements.json:achievements[home_drive_6].desc
 msgid "Build the Mk VI Interplanetary drive."
 msgstr "建造 Mk VI 星际推进器。"
+
+#: data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name data/radio.json:songs[homecoming].name
+msgid "Homecoming"
+msgstr "归乡"
 
 #: data/achievements.json:achievements[home_homecoming].desc
 msgid "Launch home to the Cradle."
@@ -25830,6 +25803,39 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
+
+#~ msgid "The Cradle is home."
+#~ msgstr "Cradle号到家了。"
+
+#~ msgid "MADE FROM TRASH, WITH CARE"
+#~ msgstr "以垃圾制成，用心打造"
+
+#~ msgid "Thank you for playing."
+#~ msgstr "感谢游玩。"
+
+#~ msgid "Your crews are still tending the worlds below."
+#~ msgstr "你的队伍还在照料下方的星球。"
+
+#~ msgid "Credits"
+#~ msgstr "制作人员"
+
+#~ msgid "CREDITS"
+#~ msgstr "制作人员"
+
+#~ msgid ""
+#~ "[b][color=#%s]GREENFALL[/color][/b]\n"
+#~ "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
+#~ "\n"
+#~ msgstr ""
+#~ "[b][color=#%s]GREENFALL[/color][/b]\n"
+#~ "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
+#~ "\n"
+
+#~ msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
+#~ msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
+
+#~ msgid "%s [color=#%s]by %s[/color]"
+#~ msgstr "%s [color=#%s]作者：%s[/color]"
 
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "出没：垃圾还堆着的地方。"

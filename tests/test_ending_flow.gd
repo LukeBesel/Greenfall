@@ -81,11 +81,11 @@ func test_an_empty_save_still_has_numbers() -> void:
 		assert_ne(EndingStats.shown(0.0, str(v[3])), "")
 
 
-func test_credits_group_makers_by_source_and_keep_notes_out() -> void:
+func test_licenses_group_makers_by_source_and_keep_notes_out() -> void:
 	var text: String = ""
 	var head: String = ""
 	var under: Dictionary = {}
-	for e: Array in CreditsRoll.entries():
+	for e: Array in LicensesPage.entries():
 		text += str(e[1]) + "\n"
 		if e[0] == "head":
 			head = str(e[1])
