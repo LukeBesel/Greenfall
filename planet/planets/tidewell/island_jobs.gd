@@ -14,8 +14,8 @@ extends Node3D
 const Props := preload("res://planet/planets/tidewell/island_job_props.gd")
 const POLL_S: float = 0.4
 const USE_M: float = 2.6
-const DOCK_M: float = 6.0
-const CARRY_UP_M: float = 1.75
+const DOCK_M: float = 6.0  # from the landmark toward the pad; a step's "dock" replaces it
+const CARRY_UP_M: float = 1.2
 const ROOM_M: float = 3.5  # free of heaps round a lamp or the dock
 
 var _purpose: HubPurpose
@@ -159,7 +159,7 @@ static func _stand(at: Vector3, toward: Vector3) -> Transform3D:
 func _dock_point(foot: Vector3) -> Vector3:
 	var toward: Vector3 = (_purpose.sm.pad_xf(_site).origin - foot).slide(foot.normalized()).normalized()
 	var reach: TargetReach = TargetReach.for_world(get_parent(), true)
-	return reach.open_spot(foot + toward * DOCK_M)
+	return reach.open_spot(foot + toward * float(_step.get("dock", DOCK_M)))
 
 
 func _spot_at(k: int) -> Vector3:

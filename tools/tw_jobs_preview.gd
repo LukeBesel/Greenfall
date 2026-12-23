@@ -83,6 +83,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		var up: Vector3 = pos.normalized()
 		var side: Vector3 = (pad - pos).slide(up).normalized()
 		lumi.global_position = pos + side * FREE_M + up * 0.3
+		(_world.get("cam") as SphereCam).reset_frame(side.rotated(up, PI * 0.5))  # both side by side in the picture
 		await _seconds(0.8)
 		if turn < 4:
 			var use: Interactables = _world.get("interactables") as Interactables
