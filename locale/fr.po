@@ -324,11 +324,11 @@ msgstr "Verrouillé. Passe ta base au niveau %d pour construire le pas de tir."
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr "Pas encore de fusée. Tu pourras en construire une quand WREN trouvera où aller."
 
-#: automation/hub.gd:175
+#: automation/hub.gd:181
 msgid "Base upgraded: %s."
 msgstr "Base améliorée : %s."
 
-#: automation/hub.gd:215
+#: automation/hub.gd:221
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Épurateur d'air construit. Le ciel se dégage plus vite maintenant."
 
@@ -728,7 +728,7 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:451 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:455 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -869,11 +869,11 @@ msgstr "Pour le construire, il faut %s."
 msgid "Built: %s. It belongs to this base."
 msgstr "Construit : %s. Il appartient à cette base."
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  passer"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1014
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Tu perds de l'altitude. Pose-toi au Chantier du Portique."
 
@@ -1059,27 +1059,27 @@ msgstr "La fusée est en vol."
 msgid "Bases awake: %d of %d"
 msgstr "Bases réveillées : %d sur %d"
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_travel.gd:1498 ui/rockets_panel.gd:51
-msgid "Flying costs nothing."
-msgstr "Voler ne coûte rien."
+#: planet/sites/orbit_sites.gd:247
+msgid "You can fly with what you have."
+msgstr "Tu peux voler avec ce que tu as."
 
-#: planet/sites/orbit_sites.gd:293
+#: planet/sites/orbit_sites.gd:296
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
-#: planet/sites/orbit_sites.gd:376
+#: planet/sites/orbit_sites.gd:379
 msgid "HOME"
 msgstr "MAISON"
 
-#: planet/sites/orbit_sites.gd:376 planet/sites/orbit_sites.gd:430 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:379 planet/sites/orbit_sites.gd:434 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
-#: planet/sites/orbit_sites.gd:378 story/objectives.gd:1587
+#: planet/sites/orbit_sites.gd:381 story/objectives.gd:1587
 msgid "Upgrade the rocket first"
 msgstr "Améliore d'abord la fusée"
 
-#: planet/sites/orbit_sites.gd:450 ui/globe_view.gd:530 ui/rockets_panel.gd:85
+#: planet/sites/orbit_sites.gd:454 ui/globe_view.gd:530 ui/rockets_panel.gd:85
 msgid "%s site"
 msgstr "Site : %s"
 
@@ -2752,7 +2752,7 @@ msgid "Rocket"
 msgstr "Fusée"
 
 #: story/objectives.gd:387 story/objectives.gd:509 tools/walk_opening_drive.gd:1218
-#: ui/rocket_picker.gd:245
+#: ui/rocket_picker.gd:252
 msgid "Other planets"
 msgstr "Autres planètes"
 
@@ -2781,7 +2781,7 @@ msgstr "Construis la fusée du Retour"
 msgid "Return to Landing Yard on Verdance"
 msgstr "Retourne à la Cour d'atterrissage sur Verdance"
 
-#: story/objectives.gd:568 ui/rocket_picker.gd:236 ui/system_map.gd:849
+#: story/objectives.gd:568 ui/rocket_picker.gd:243 ui/system_map.gd:849
 #: data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "Décoller vers la maison"
@@ -3105,7 +3105,7 @@ msgstr "Tu es à mi-chemin, Lumi. Ton équipe a vendu un chargement à la base."
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Tu es à mi-chemin, Lumi. Je t'entends toujours."
 
-#: story/objectives.gd:4112 ui/rocket_picker.gd:178
+#: story/objectives.gd:4112 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -5102,13 +5102,17 @@ msgstr "Chaque chargement te rapproche de la presse à balles."
 msgid "Optional bench upgrades"
 msgstr "Établi · Bonus facultatifs"
 
-#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:213
 msgid "Fly"
 msgstr "Voler"
 
 #: tools/walk_travel.gd:1434 ui/system_map.gd:1039
 msgid "Rocket not ready"
 msgstr "Fusée pas prête"
+
+#: tools/walk_travel.gd:1497 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
+msgid "Free"
+msgstr "Gratuit"
 
 #: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:111
 #: tools/walk_treasures.gd:114 data/treasures.json:planets.verdance.treasures[tin_rocket].name
@@ -5171,11 +5175,11 @@ msgstr "MONDES"
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "HÉRITAGES  ·  CONSERVÉS SUR CHAQUE MONDE"
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:260 ui/system_map.gd:902
+#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:267 ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmer"
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:96 ui/rocket_picker.gd:261
+#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:97 ui/rocket_picker.gd:268
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  fermer"
 
@@ -8273,29 +8277,33 @@ msgstr "Chaque robot de ce type travaille plus vite."
 msgid "Build one first."
 msgstr "Construis-en d'abord un."
 
-#: ui/rocket_picker.gd:72 ui/rockets_panel.gd:122
+#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:122
 msgid "ROCKET"
 msgstr "FUSÉE"
 
-#: ui/rocket_picker.gd:79 ui/rocket_picker.gd:144
+#: ui/rocket_picker.gd:80 ui/rocket_picker.gd:145
 msgid "Where to?"
 msgstr "On va où ?"
 
-#: ui/rocket_picker.gd:157
+#: ui/rocket_picker.gd:158
 msgid "No other bases found yet."
 msgstr "Pas encore d'autre base trouvée."
 
-#: ui/rocket_picker.gd:268
+#: ui/rocket_picker.gd:287
 msgid "An idle robot you bring will work at the new base."
 msgstr "Le robot que tu emmènes travaillera à la nouvelle base."
 
-#: ui/rocket_picker.gd:277
+#: ui/rocket_picker.gd:296
 msgid "Fly with %s"
 msgstr "Voler avec %s"
 
 #: ui/rockets_panel.gd:48
 msgid "LAUNCH PAD"
 msgstr "PAS DE TIR"
+
+#: ui/rockets_panel.gd:51
+msgid "A flight costs %s."
+msgstr "Un vol coûte %s."
 
 #: ui/rockets_panel.gd:58
 msgid "Not built yet"
@@ -9197,10 +9205,6 @@ msgstr "Monde natal"
 #: ui/world_picker.gd:117
 msgid "%d hexes"
 msgstr "%d hexagones"
-
-#: ui/yard_builds_panel.gd:128
-msgid "Free"
-msgstr "Gratuit"
 
 #: data/achievements.json:achievements[first_scoop].name
 msgid "First Scoop"
@@ -20837,6 +20841,9 @@ msgstr "Nettoie 30 % de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell à 30 %"
+
+#~ msgid "Flying costs nothing."
+#~ msgstr "Voler ne coûte rien."
 
 #~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 #~ msgstr "WREN te parle par la tour radio. Chaque niveau rend sa voix plus claire."

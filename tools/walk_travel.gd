@@ -139,7 +139,7 @@ static func _station_two(so: SliceOrbit) -> void:
 	_check(site == 9, "the next station is Garden Row (site %d)" % site)
 	_apply_state(S2)
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
-	# 1. Short of the base's wake price: the flight is free, so the beam stands on the rocket all the
+	# 1. Short of the base's wake price: a short wallet still flies, so the beam stands on the rocket all the
 	# same and the fly step shows no price (play-tester: "cubes 61K / 200K" on "Fly to the next base"
 	# read as the flight's price; the wake step carries it, where it is paid).
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
@@ -1492,11 +1492,10 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
-	# What a flight costs is said before the click: nothing.
-	var free_said: bool = false
-	for l: Node in os_.picker.find_children("*", "Label", true, false):
-		free_said = free_said or (l as Label).text.contains(TranslationServer.translate("Flying costs nothing."))
-	_check(free_said, "the rocket's list says that flying costs nothing")
+	# What a flight costs is said before the click.
+	var fare: float = HubHop.fare(hp.planet, os_.rocket_site(), to_site)
+	var fare_text: String = Settings.fmt(BigNum.from_float(Currencies.display_price(fare))) if fare > 0.0 else TranslationServer.translate("Free")
+	_check(_row_has(os_.picker, HubPlan.hub_name(hp.planet, to_site), fare_text), "the row shows what the flight costs: %s" % fare_text)
 	for i: int in range(1, os_.sm.sites.size()):
 		if not HubPlan.woken(i) and _row_of(os_.picker, HubPlan.hub_name(hp.planet, i)) != null:
 			_check(not _row_has(os_.picker, HubPlan.hub_name(hp.planet, i), "No robots"), "the rocket's list, %s (asleep): no line about robots" % HubPlan.hub_name(hp.planet, i))

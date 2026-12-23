@@ -48,7 +48,7 @@ func refresh() -> void:
 	sv.add_child(UITheme.label(tr("LAUNCH PAD"), 13, UITheme.MUTED))
 	var why: String = world.rocket_status() if world.get("orbit") == null and world.has_method("rocket_status") else ""
 	if ready_:
-		sv.add_child(UITheme.label(tr("Flying costs nothing."), 20, UITheme.GREEN))
+		sv.add_child(UITheme.label(tr("A flight costs %s.") % Currencies.local_amount(Hub.flight_cost()), 20, UITheme.GREEN))
 	elif why.begins_with(tr("Energy cells recharging: %s. Rocket upgrades refill them faster.").get_slice("%", 0)):  # [l10n]
 		var lr := UITheme.label(why, 18, UITheme.GOLD)
 		lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

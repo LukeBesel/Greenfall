@@ -235,13 +235,16 @@ func _wire_survey() -> void:
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
-	# What the player needs before the click: how far along, and that a flight costs nothing (the
-	# list showed no price and said so nowhere; waking a base is what costs, and its card says it).
+	# What the player needs before the click: how far along, and that a short wallet still flies.
+	# Each row shows its own fare.
 	picker.planet_line_fn = func() -> String:
 		if not HubPlan.has_plan(sm.planet_id):
 			return ""
 		var awake := HubPlan.awake_progress(sm.planet_id)
-		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [awake.x, awake.y], tr("Flying costs nothing.")]
+		var line := tr("Bases awake: %d of %d") % [awake.x, awake.y]
+		if GameState.can_afford(Currencies.CUBES, BigNum.from_float(Hub.flight_cost())):
+			return line
+		return "%s  ·  %s" % [line, tr("You can fly with what you have.")]
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -390,6 +393,7 @@ func _picker_destinations() -> Array:
 	var rows := destinations()
 	var from_i := rocket_site()
 	for e: Dictionary in rows:
+		e["fare"] = HubHop.fare(sm.planet_id, from_i, int(e["site"]))
 		CrewRide.offer(self, from_i, e)
 		# Match the climb WREN proposes, even after a supply trip home.
 		# Once Gantry has been visited its usual shipyard offer returns.
@@ -888,6 +892,13 @@ func planet_fraction() -> float:
 	return sm.planet_fraction() if sm else 0.0
 
 
+## Take the fare, or whatever is there when it is short: an empty wallet never strands Lumi.
+## Returns what was paid.
+static func _pay_fare(fare: float) -> float:
+	var paid := minf(fare, Currencies.have_units(GameState.get_currency(Currencies.CUBES).to_float()))
+	return paid if paid > 0.0 and GameState.spend(Currencies.CUBES, BigNum.from_float(paid)) else 0.0
+
+
 ## Rocket hop to hub i from the nearest one.
 func hop_to(i: int, passenger: Dictionary = {}) -> bool:
 	if sm == null or hop.flying or bool(so.w.get("launching")):
@@ -909,7 +920,11 @@ func hop_to(i: int, passenger: Dictionary = {}) -> bool:
 	# Boarding is transient. The checkpoint still owns this robot at its
 	# original bay. Only a completed landing (including a skip) moves it.
 	SaveManager.save_game(true, true)
+	# Paid after that save, so a quit in flight loses neither the flight nor the fare.
+	var paid := _pay_fare(HubHop.fare(sm.planet_id, from_i, to_i))
 	var ok: bool = await hop.hop_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, from_i, to_i)
+	if not ok and paid > 0.0:
+		GameState.settle_order({Currencies.CUBES: paid}, true)
 	if not rider.is_empty():
 		CrewRide.finish(self, from_i, to_i, rider, ok)
 	if ok:
@@ -917,7 +932,7 @@ func hop_to(i: int, passenger: Dictionary = {}) -> bool:
 		# registered the visit, moved the rocket and restored Lumi. A normal
 		# return to a familiar base must survive an interruption too.
 		SaveManager.save_game(true, true)
-	print("[hop] hub %d -> %d: %s" % [from_i, to_i, "ok" if ok else "refused"])
+	print("[hop] hub %d -> %d: %s, fare %.0f" % [from_i, to_i, "ok" if ok else "refused", paid if ok else 0.0])
 	return ok
 
 
