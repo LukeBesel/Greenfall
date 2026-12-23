@@ -69,7 +69,7 @@ func close_bridge() -> void:
 	is_open = false
 	_root.visible = false
 	get_tree().paused = _was_paused
-	Input.mouse_mode = _mouse_was
+	InputGuard.give_back(_mouse_was)
 	if world and world.get("hud") != null:
 		world.hud.visible = true
 	EventBus.ui_modal_changed.emit(false)
