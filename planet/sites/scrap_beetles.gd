@@ -265,7 +265,7 @@ func _notice() -> void:
 	_set_mood(Mood.NOTICE)
 	if not GameState.flags.has(MET):  # once per save: what it is, and that it is optional
 		GameState.flags[MET] = true
-		Subtitles.say(tr("A scrap beetle. Toss some scrap at it for cubes, or just walk away."), "glim")
+		Subtitles.say(tr("A scrap beetle. Toss some trash at it for cubes, or just walk away."), "glim")
 	Audio.play_at("squeak", global_position, 1.5, -12.0)
 	Audio.play_at("servo", global_position, 1.25, -14.0)
 
@@ -442,7 +442,7 @@ func _toss(delta: float) -> void:
 		ready = get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 	_tip.visible = ready
 	if ready:
-		_tip.text = tr("Hold %s to toss scrap  ·  %d/%d") % [Settings.glyph("scoop"), hits, int(num("hits"))]
+		_tip.text = tr("Hold %s to toss trash  ·  %d/%d") % [Settings.glyph("scoop"), hits, int(num("hits"))]
 		if _recover <= 0.0 and lumi.input and lumi.input.scoop_held():
 			_from = start
 			_flight = 0.0

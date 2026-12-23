@@ -28,6 +28,7 @@
   "res://art/kit/sash.gdshader",
   "res://art/shaders/worker_far.gdshader",
   "res://planet/orbit/junk_coat.gdshader",
+  "res://planet/planets/anvil/job_glow.gdshader",
   "res://planet/planets/anvil/anvil_coat.gdshader",
   "res://planet/planets/anvil/anvil_grass.gdshader",
   "res://planet/planets/anvil/anvil_land.gdshader",

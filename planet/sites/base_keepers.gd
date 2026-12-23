@@ -59,6 +59,8 @@ static func late_pace(planet_id: String) -> float:
 
 
 func _process(delta: float) -> void:
+	if Loader.active:  # as for the crews: nothing is cleaned or paid behind a loading screen
+		return
 	_t += delta
 	if _t < TICK_S:
 		GameState.orbit["keep_t"] = _t  # [opus O157]

@@ -27,6 +27,10 @@ var origin: Vector3
 var radius: float
 ## Goes up with every change to the obstacle groups: a held route older than this needs holds().
 var version: int = 0
+## Cells looked at before a search gives up, and metres looked at beyond the straight line: more for a
+## robot that stands (YardDrive's way out, on a worker thread).
+var max_expand: int = MAX_EXPAND
+var margins: Array[float] = MARGINS
 var _x: Vector3
 var _y: Vector3
 var _groups: Dictionary = {}  # key -> Array[PackedFloat64Array]
@@ -294,7 +298,7 @@ func plan(from: Vector3, to: Vector3, body_m: float) -> Dictionary:
 	if segment_clearance(a, b, need + 0.5) >= need:
 		return _finish(out, a, [b], body_m, 0.0, 0)
 	var expanded: int = 0
-	for margin: float in MARGINS:
+	for margin: float in margins:
 		for res: float in RES_STEPS:
 			var r: Dictionary = _search(a, b, need, res, margin)
 			expanded += int(r["expanded"])
@@ -420,7 +424,7 @@ func _search(a: Vector2, b: Vector2, need: float, res: float, margin: float) -> 
 			found = true
 			break
 		expanded += 1
-		if expanded > MAX_EXPAND:
+		if expanded > max_expand:
 			out["why"] = "budget"
 			break
 		var cx: int = id % w

@@ -15,9 +15,10 @@
     {"id": "rime"},
     {"id": "anvil"}
   ],
-  "later": {"_doc": "[planets] Kept out of the game while the round world has nothing that completes them (Homeward.goal_hidden, Achievements.shown_defs); they stay in the data for saves and Steam. The restore goals would hold the card for hours: the missions thread brings per-planet goals instead.",
-    "goals": ["home_restore_2", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "ark_1", "ark_3", "late_ark_5", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2"],
-    "achievements": ["home_answered", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40"]},
+  "later": {"_doc": "[planets] Kept out of the game while the round world has nothing that completes them (Homeward.goal_hidden, Achievements.shown_defs); they stay in the data for saves and Steam. The Robot Nursery opened with the first planted seed and takes a flat-world Robot, and the round world has neither. biome_1 (came with home_landed), data_500 (counts a currency that is gone) and hub_2 (the story does it) were retired to stay within the 100 achievements Steam allows a new game. new_worlds: false hides \"Seed a new world\" on the Ark Bridge until it has been played (dev: --new-worlds shows it). The restore goals would hold the card for hours: the missions thread brings per-planet goals instead.",
+    "goals": ["home_restore_2", "home_restore_4", "home_restore_5", "home_drive_7", "home_last_seed", "home_launch", "ark_1", "ark_3", "late_ark_5", "late_bridge", "late_heirloom_1", "late_heirloom_10", "late_world_1", "late_world_2", "extras_retire"],
+    "new_worlds": false,
+    "achievements": ["biome_1", "data_500", "hub_2", "extras_retire_1", "extras_visits_5", "home_answered", "late_bridge", "late_world_1", "late_world_3", "late_heirloom_1", "late_heirloom_20", "late_starseeds_100", "late_older_pod", "ark_1", "ark_10", "late_eggs_40"]},
   "closed": {
     "_doc": "[v7play] Release gate. A planet with \"open\": false (above) is not built for this release: the system map shows it with map_line, no launch goes there, the goals in hide_goals leave the chain and the Codex hides the achievements in hide_achievements and the workbench the builds in hide_builds (the Telescope: it watches crews on other worlds; one already built stays) while the next planet is closed. [end] While the next planet is closed the game ends on this one (Homeward.ends_here; systems/homeward_director.gd \"The ending\"): no exit beat, no system map, no drive, no tech cap from a closed planet. When the leave gate opens (Verdance: six stations awake) WREN says home_line once and the card shows home_step (text, desc) with the beam on the home base; with Lumi there the finale plays (story/bloom_finale.gd) and then the end card (ui/to_be_continued.gd) shows once per save: card.title, card.line, card.hint. After it: free play. To open a planet, set its \"open\" to true (or delete the key). Dev: --open-planets opens them all (the old campaign).",
     "map_line": "Coming in a future update",
@@ -33,14 +34,14 @@
     "hide_egg_where": ["new_world"]
   },
   "tech": [
-    {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Verdance needs Ochre's drill to recover beyond 68%."},
-    {"id": "tide_pump", "name": "Tide Pump", "planet": "tidewell", "at": 0.25, "desc": "Verdance needs Tidewell's pump to recover beyond 80%."},
-    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Verdance needs Rime's beacon to recover beyond 90%."},
-    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Verdance needs Anvil's forge heat for its final 3%."}
+    {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Ochre's drill lets Verdance recover beyond 68%."},
+    {"id": "tide_pump", "name": "Tide Pump", "planet": "tidewell", "at": 0.25, "desc": "Tidewell's pump lets Verdance recover beyond 80%."},
+    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Rime's beacon lets Verdance recover beyond 90%."},
+    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Anvil's forge heat lets Verdance recover its final 3%."}
   ],
   "relics": {
-    "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the dune winds. It holds a little of Ochre's light."},
-    "tidewell_pearl": {"name": "Tidewell Pearl", "desc": "The first pearl grown in Tidewell's sea in two hundred years."},
+    "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the two suns. It holds a little of Ochre's light."},
+    "tidewell_pearl": {"name": "Tidewell Pearl", "desc": "The first pearl from Tidewell's sea in three hundred years."},
     "rime_core": {"name": "Rime Heart-Ice", "desc": "A core sample from the thawed lakes, still faintly warm."},
     "anvil_ingot": {"name": "Anvil Ingot", "desc": "The foundry's last ingot, recast as a plain ring with a seed stamped in it."}
   },
@@ -55,15 +56,15 @@
     "verdance_lights": {"kind": "log", "title": "Lights on the Wend", "body": "Lumi,\n\nI checked the old recording of your landing. The only light on the Wend was the little blue one under your pod. This morning the river was full of lights. They were every window on both banks, upside down in the water.\n\nI’m keeping mine on until you get here.\n\n— WREN"},
     "ochre_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Site closure notice, Ochre Open Pit 1", "body": "OCHRE OPEN PIT 1: CLOSED\n\nOre grade below threshold. All extraction ends at shift change.\nRemaining equipment: abandon in place (removal not cost-effective).\nWaste rock, slag and packaging: leave on site.\nResidents: none of our concern; contracts expired.\n\nThank you for your years of service.\n— Mine Office"},
     "ochre_half": {"kind": "log", "title": "Haul truck log, unit OH-7", "body": "DAY 1,904\nLoad 41 to the slag dunes.\nDAY 1,905\nNo orders.\nDAY 1,906\nNo orders.\nDAY 3,000\nStill parked. The wind keeps burying my wheels. A lizard lives under my bumper now. I have named it Load 42."},
-    "ochre_restored": {"kind": "note", "title": "Chalk on a pit wall", "body": "[In big careful letters, on the old benches of the pit:]\n\nTHE GREEN CAME BACK.\n\n[Underneath, smaller, in WREN's handwriting font:] One down, Lumi. Four to go."},
+    "ochre_restored": {"kind": "note", "title": "Chalk on a pit wall", "body": "[In big careful letters, on the old benches of the pit:]\n\nTHE GREEN CAME BACK.\n\n[Underneath, smaller, in WREN's handwriting font:] I saw it from here, Lumi."},
     "tidewell_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Dredging schedule, final revision", "body": "TIDEWELL SEABED OPERATIONS\n\nNodules recovered: 100%.\nReef and kelp beds: 'overburden', removed.\nSilt plumes: within acceptable limits (limits revised).\nIsland towns: notified by post.\n\nNext quarter: none. Tidewell is closed for business."},
     "tidewell_half": {"kind": "voicemail", "title": "Harbour radio, on a loop", "body": "...this is Tidewell harbour, still broadcasting. The water's gone grey and the fish have gone quiet. If anyone hears this, we planted mangroves along the north quay before we left. Check on them for us? They were only little..."},
-    "tidewell_restored": {"kind": "letter", "title": "A message in a bottle", "body": "To whoever finds this,\n\nThe sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n\nThank you for being the reason.\n\n— Pim, age 9, Tidewell"},
+    "tidewell_restored": {"kind": "letter", "title": "A message in a bottle", "body": "To whoever finds this,\n\nGrandad says the sea was once so green you could see it from the hill. He says it'll come back if someone gives it a reason.\n\nIf it has, thank you.\n\nPim, age 9, Tidewell"},
     "rime_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Core tap report, Rime", "body": "RIME DEEP CORE TAP\n\nHeat extracted and sold: all of it.\nSurface temperature: falling (expected).\nLakes: freezing (expected).\nPopulation: relocated (see invoice).\n\nNote from Finance: the moon was not ours to keep warm."},
     "rime_half": {"kind": "log", "title": "Greenhouse keeper's diary", "body": "Day 1. The heaters are off. Moved the seedlings to the kitchen.\nDay 9. Kitchen's cold too. Wrapped them in my coat.\nDay 30. We're leaving on the last shuttle. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon."},
     "rime_restored": {"kind": "note", "title": "A note pinned in a thawed greenhouse", "body": "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known he helped)"},
     "anvil_arrive": {"kind": "contract", "header": "M I N E   H E A D   O F F I C E", "title": "Board minutes, the final meeting", "body": "ITEM 1: The system is spent. Motion to dissolve: carried.\nITEM 2: Clean-up costs. Motion to not: carried.\nITEM 3: The Settlers' ark keeps asking about a 'charter'. Motion to ignore: carried.\nITEM 4: Audit drones to continue indefinitely, for form's sake.\n\nMeeting closed. Lights left on."},
-    "anvil_half": {"kind": "memo", "title": "The last audit", "body": "COUNTING ROBOT 0001\nSUBJECT: Anvil foundry district\nFINDING: Unauthorised gardens. 214 counts.\nFINDING: Unauthorised gardens. 215 counts.\nFINDING: ...\nRECOMMENDATION: Recommend we stop counting. It is rather nice."},
+    "anvil_half": {"kind": "memo", "title": "The last audit", "body": "COUNTING ROBOT 0001\nSUBJECT: Anvil foundry district\nFINDING: Unauthorised gardens. 214 counts.\nFINDING: Unauthorised gardens. 215 counts.\nFINDING: ...\nRECOMMENDATION: That we stop counting. It is rather nice here."},
     "anvil_restored": {"kind": "letter", "title": "From the mine's last clerk", "body": "Whoever you are,\n\nI kept the books for forty years. I wrote down every ton we took. I never wrote down what we left.\n\nIf you're reading this in a garden on Anvil, then someone finally balanced the account. Thank you.\n\n— T. Hale, Accounts"}
   }
 }

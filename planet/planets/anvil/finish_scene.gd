@@ -50,7 +50,7 @@ const DURATION: float = 30.0
 const SITE: String = "lava_forge"
 
 # l10n:begin
-const LINE: String = "The last furnace is out. Anvil can breathe again."
+const LINE: String = "The last furnace is out. The sky over Anvil clears."
 # l10n:end
 const LINE_AT: float = 26.0
 const LINE_FADE_S: float = 1.2

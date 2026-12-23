@@ -29,6 +29,15 @@ static func show_next() -> void:
 	tree.root.add_child.call_deferred(_inst)
 
 
+## The title drops the cards still waiting: they belong to the game that was left, and played on
+## over the title and in the next profile's game.
+static func clear() -> void:
+	Designs.pending_toasts.clear()
+	if _inst and is_instance_valid(_inst):
+		_inst.queue_free()
+	_inst = null
+
+
 func _ready() -> void:
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
