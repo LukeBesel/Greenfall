@@ -340,12 +340,12 @@ func record_survey(share: float) -> void:
 	_pump()
 
 
-## Past the first 15% the crews of planets 2 to 5 slow down (SphereCrew.late_pace). WREN says why,
+## Where a planet's robots slow down in Lumi's sight too (SphereCrew.late_pace_at "pace"), WREN says why,
 ## once per planet and after the way onward, so nobody takes it for a fault.
 func _late_word(k: int, clean: float) -> void:
 	if k <= 0 or clean > 0.9 or "late" in _queue or Homeward.beat_done("%s_late" % _pid(k)):
 		return
-	if SphereCrew.late_pace_at(_pid(k), clean) < LATE_TOLD and SignalTower.tier() > 0:
+	if SphereCrew.late_pace_at(_pid(k), clean, "pace") < LATE_TOLD and SignalTower.tier() > 0:
 		_queue.append("late")
 
 

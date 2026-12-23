@@ -500,8 +500,8 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	return r
 
 
-## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: planets 2 to 5
-## slow down as they get cleaner (SphereCrew.late_pace), and a long trip must not get round that.
+## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: on planets
+## 2 to 5 it follows how clean they are (SphereCrew.late_pace), and a long trip must not get round that.
 ## The robots' own rates already hold the pace at leaving, so only the change since then counts here.
 static func eased_seconds(snap: Dictionary, t: float) -> float:
 	var pid := str(snap.get("planet_id", ""))
@@ -510,20 +510,22 @@ static func eased_seconds(snap: Dictionary, t: float) -> float:
 		return t
 	var start := Homeward.stored_pct(Homeward.planet_index(pid))  # what late_pace() read at leaving
 	var pace := SphereCrew.late_pace_at(pid, start)
-	var lowest := SphereCrew.late_pace_at(pid, 1.0)
+	var points := SphereCrew.late_points(pid)
+	var settled: float = 0.0 if points.is_empty() else float(points[-1]["at"])  # past this share it stays the same
 	# The steps before `t` never change while Lumi stays away, so they are worked out once per save: a
 	# map or goal card asks every second, and hours away took it 50 ms a planet each time.
 	var c: Dictionary = _eased.get(pid, {})
 	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start:
-		c = {"snap": snap, "start": start, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace])}
+		c = {"snap": snap, "start": start, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace]), "share": start}
 		_eased[pid] = c
 	var sums: PackedFloat64Array = c["sums"]
 	var paces: PackedFloat64Array = c["paces"]
 	var k := int(t / EASE_STEP_S)
-	while sums.size() <= k and paces[-1] > lowest:
+	while sums.size() <= k and float(c["share"]) < settled:
 		var eased := sums[-1] + EASE_STEP_S * paces[-1] / pace
 		sums.append(eased)
-		paces.append(SphereCrew.late_pace_at(pid, start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n))
+		c["share"] = start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n
+		paces.append(SphereCrew.late_pace_at(pid, float(c["share"])))
 	c["sums"] = sums  # a packed array is a copy
 	c["paces"] = paces
 	k = mini(k, sums.size() - 1)
