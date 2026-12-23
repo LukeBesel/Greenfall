@@ -445,6 +445,14 @@ func loading() -> bool:
 	return l != null and bool(l.get("active"))
 
 
+## True while the title is the scene. GameState holds the blank game of the start there, or the one
+## just left, never what the slot holds. The title switches `enabled` off for that, but a run with
+## --save-dir saves without `enabled`, and its autosave wrote the blank game over the save.
+func on_title() -> bool:
+	var sc: Node = get_tree().current_scene
+	return sc != null and sc.scene_file_path == LoadingScreen.TITLE_SCENE
+
+
 func slot_path(s: int = -1) -> String:
 	return "%s/slot_%d.save" % [save_dir(), slot if s < 0 else s]  # [steam] save_dir()
 
@@ -458,7 +466,7 @@ func has_save(s: int = -1) -> bool:
 func save_game(gather: bool = true, background: bool = false) -> bool:
 	if not (enabled or dev_dir != "") or not is_inside_tree():  # [beat] --save-dir saves even with --fresh
 		return false
-	if loading():
+	if loading() or on_title():
 		return false
 	if PerfBench.active:  # [perf] the speed test plays a route and puts the game back: nothing of it is saved
 		return false
