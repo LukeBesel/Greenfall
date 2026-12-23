@@ -483,7 +483,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.no_depth_test = true
 		m.render_priority = 8
-		m.albedo_color = Color(HEAVY_COL, 0.9)
+		m.albedo_color = Color(FxPalette.shown(HEAVY_COL), 0.9)
 		t.material = m
 		_heavy_ring.mesh = t
 		heavy_node.add_child(_heavy_ring)
@@ -494,7 +494,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		_heavy_label.font_size = 44
 		_heavy_label.outline_size = 10
 		_heavy_label.outline_modulate = Color(0.05, 0.03, 0.02, 0.85)
-		_heavy_label.modulate = HEAVY_COL.lightened(0.25)
+		_heavy_label.modulate = FxPalette.shown(HEAVY_COL).lightened(0.25)
 		_heavy_label.render_priority = 10
 		_heavy_label.outline_render_priority = 9
 		heavy_node.add_child(_heavy_label)
@@ -515,6 +515,7 @@ func _process(delta: float) -> void:
 		return
 	_heavy_left -= delta
 	var pulse: float = 0.7 + 0.3 * sin(Time.get_ticks_msec() * 0.008)
-	(_heavy_ring.mesh as TorusMesh).material.set("albedo_color", Color(HEAVY_COL, 0.9 * pulse))
+	(_heavy_ring.mesh as TorusMesh).material.set("albedo_color", Color(FxPalette.shown(HEAVY_COL), 0.9 * pulse))
+	_heavy_label.modulate = FxPalette.shown(HEAVY_COL).lightened(0.25)  # follows the colour-blind mode
 	if _heavy_left <= 0.0:
 		heavy_node.visible = false
