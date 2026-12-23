@@ -34,6 +34,7 @@ func after_each() -> void:
 	SaveManager.finish_write()
 	if SaveManager.has_method("rejoin"):
 		SaveManager.call("rejoin")
+	SaveManager.write_failed = false
 	_wipe(SaveManager.root_dir())
 	SaveManager.dev_dir = _keep[0]
 	SaveManager.profile_slot = _keep[1]
@@ -88,6 +89,36 @@ func _other_window(cubes: float) -> void:
 	d["currencies"]["cubes"] = BigNum.from_float(cubes).serialize()
 	d["saved_unix"] = float(d["saved_unix"]) + 30.0
 	_outside(SaveManager.slot_path(), d)
+
+
+## The other window saves its profile under another name.
+func _other_profile() -> void:
+	var d: Dictionary = SaveManager.read_dict(CradleMode.profile_path())
+	d["name"] = "Other"
+	_outside(CradleMode.profile_path(), d)
+
+
+func _name_on_disk() -> String:
+	return str(SaveManager.read_dict(CradleMode.profile_path()).get("name", ""))
+
+
+## The side copy of `path` cannot be written (a full disk). Returns the folder in its way.
+func _block_side(path: String) -> String:
+	var sides: Dictionary = SaveManager.get("_sides")
+	sides[path] = path + ".other-blocked"
+	var dir := str(sides[path]) + ".tmp"
+	assert_eq(DirAccess.make_dir_recursive_absolute(dir), OK)
+	return dir
+
+
+func _errors_expected() -> void:
+	for e: Variant in get_errors():
+		e.handled = true
+
+
+func _frames(n: int = 3) -> void:
+	for i: int in n:
+		await get_tree().process_frame
 
 
 func _boxes() -> Array:
@@ -309,3 +340,196 @@ func test_own_profile_writes_during_an_autosave_are_no_other_game() -> void:
 		SaveManager.finish_write()
 	assert_true(SaveManager.save_game(false), "still the save")
 	assert_eq(_all_copies().size(), 2)
+
+
+# --- What a review of the two answers found -------------------------------------------------------
+
+func test_no_answer_moves_a_save_without_this_games_copy() -> void:
+	for blocked: String in ["world", "profile"]:
+		_other_window(900.0)
+		_other_profile()
+		GameState.currencies["cubes"] = BigNum.from_float(150.0)
+		var wall := _block_side(SaveManager.slot_path() if blocked == "world" else CradleMode.profile_path())
+		SaveManager.save_game(false)
+		SaveManager.call("keep_this_game")
+		assert_almost_eq(_on_disk(), 900.0, 0.01, "%s: the only good save stays where it is" % blocked)
+		assert_eq(_name_on_disk(), "Other", "%s: and its profile" % blocked)
+		assert_ne(SaveManager.call("use_other_game"), true, "%s: no copy, so this game is not left either" % blocked)
+		assert_true(SaveManager.get("apart"), "%s: still to be answered" % blocked)
+		_errors_expected()
+		DirAccess.remove_absolute(wall)
+		SaveManager.enabled = true
+		SaveManager.save_game(false)
+		assert_eq(SaveManager.call("keep_this_game"), true, "%s: with room on the disk it works" % blocked)
+		assert_almost_eq(_on_disk(), 150.0, 0.01)
+		assert_has(_all_copies(), 900.0)
+		_errors_expected()
+
+
+class Flight extends Node:
+	var flying: bool = true
+
+
+func test_nothing_is_asked_or_moved_in_flight() -> void:
+	var hop := Flight.new()
+	hop.add_to_group(&"hub_hop")
+	add_child_autofree(hop)
+	_other_window(900.0)
+	_other_profile()
+	GameState.currencies["cubes"] = BigNum.from_float(150.0)
+	assert_false(CradleMode.save_profile(), "the profile is saved in flight as well")
+	await _frames()
+	assert_eq(_boxes().size(), 0, "not asked in the air")
+	assert_eq(SaveManager.call("ask_before_leaving"), false, "Quit leaves as it always did")
+	SaveManager.call("keep_this_game")
+	assert_almost_eq(_on_disk(), 900.0, 0.01, "no world of this game to put there yet")
+	hop.flying = false
+	SaveManager.save_game(false)
+	await _frames()
+	assert_eq(_boxes().size(), 1, "asked after the landing")
+	if _boxes().size() == 1:
+		(_boxes()[0] as ChoiceBox).answer(0)
+	assert_almost_eq(_on_disk(), 150.0, 0.01)
+	assert_has(_all_copies(), 900.0)
+
+
+## One window alone: what its own refused rename left behind is no other game.
+func test_an_own_temp_profile_from_last_time_is_no_other_game() -> void:
+	var d: Dictionary = SaveManager.read_dict(CradleMode.profile_path())
+	d["name"] = "Newest"
+	d["saved_unix"] = float(d["saved_unix"]) + 30.0
+	_outside(CradleMode.profile_path() + ".tmp", d)
+	CradleMode.reload_for_profile()  # the next start
+	assert_eq(str(CradleMode.profile.get("name")), "Newest")
+	assert_true(CradleMode.save_profile())
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager.get("apart"))
+	assert_eq(_name_on_disk(), "Newest")
+
+
+func test_a_new_game_begins_with_nothing_to_choose() -> void:
+	_other_window(900.0)
+	SaveManager.save_game(false)
+	assert_true(SaveManager.get("apart"))
+	assert_true(CradleMode.reset_all())
+	assert_false(SaveManager.get("apart"))
+	_play(1.0)
+	assert_true(SaveManager.save_game(false))
+	assert_almost_eq(_on_disk(), 1.0, 0.01)
+
+
+func test_the_demo_end_screen_goes_with_the_game() -> void:
+	assert_true("_to_title" in SaveManager)
+	if not "_to_title" in SaveManager:
+		return
+	var went: Array = []
+	var before: Callable = SaveManager.get("_to_title")
+	SaveManager.set("_to_title", func() -> void: went.append(1))
+	var layer := CanvasLayer.new()  # as Demo.show_end_screen builds it with a window
+	layer.name = "DemoEndScreen"
+	layer.add_child(load("res://steam/demo_end_screen.gd").new())
+	get_tree().root.add_child(layer)
+	_other_window(900.0)
+	SaveManager.save_game(false)
+	assert_eq(SaveManager.call("ask_before_leaving"), true)
+	assert_eq(_boxes().size(), 1)
+	if _boxes().size() == 1:
+		(_boxes()[0] as ChoiceBox).answer(1)
+	assert_eq(went, [1], "to the title")
+	assert_true(layer.is_queued_for_deletion(), "with nothing over it")
+	assert_false(get_tree().paused)
+	SaveManager.set("_to_title", before)
+	await _frames()
+
+
+func test_not_asked_over_the_credits() -> void:
+	CreditsRoll.playing += 1
+	_other_window(900.0)
+	SaveManager.save_game(false)
+	await _frames()
+	assert_eq(_boxes().size(), 0)
+	CreditsRoll.playing -= 1
+	await _frames()
+	assert_eq(_boxes().size(), 1, "but after them")
+
+
+## Windows only: elsewhere an open file can be renamed.
+func test_a_file_held_open_leaves_both_saves_as_they_were() -> void:
+	if OS.get_name() != "Windows":
+		pass_test("an open file is no obstacle here")
+		return
+	for held: String in [CradleMode.profile_path(), SaveManager.slot_path()]:
+		_other_window(900.0)
+		_other_profile()
+		GameState.currencies["cubes"] = BigNum.from_float(150.0)
+		CradleMode.profile["name"] = "Mine"
+		SaveManager.save_game(false)
+		var said: Array = []
+		var hear := func(text: String, _kind: String) -> void: said.append(text)
+		EventBus.toast.connect(hear)
+		var hold := FileAccess.open(held, FileAccess.READ)
+		assert_eq(SaveManager.call("ask_before_leaving"), true)
+		if _boxes().size() == 1:
+			(_boxes()[0] as ChoiceBox).answer(0)
+		EventBus.toast.disconnect(hear)
+		assert_almost_eq(_on_disk(), 900.0, 0.01, "%s held: the world is still the other game's" % held.get_file())
+		assert_eq(_name_on_disk(), "Other", "%s held: and so is the profile" % held.get_file())
+		assert_eq(said.filter(func(s: String) -> bool: return "Another program" in s).size(), 1, "the real reason")
+		await _frames(5)
+		assert_eq(_boxes().size(), 0, "not asked again at once")
+		hold = null
+		_errors_expected()
+		assert_eq(SaveManager.call("keep_this_game"), true)
+		assert_almost_eq(_on_disk(), 150.0, 0.01)
+		assert_eq(_name_on_disk(), "Mine")
+		_errors_expected()
+
+
+## The other window saves while this one is between its look at the save and the renames.
+func test_a_save_that_lands_while_this_one_is_written_is_kept() -> void:
+	var path := SaveManager.slot_path()
+	var d: Dictionary = JSON.parse_string(JSON.stringify(SaveManager.read_dict(path)))
+	d["currencies"]["cubes"] = BigNum.from_float(900.0).serialize()
+	d["saved_unix"] = float(d["saved_unix"]) + 30.0
+	_outside(path + ".waits", d)
+	GameState.currencies["cubes"] = BigNum.from_float(150.0)
+	GameState.flags["filler"] = Crypto.new().generate_random_bytes(6 << 20).hex_encode()  # a slow write
+	var other := Thread.new()
+	other.start(func() -> bool:
+		var end := Time.get_ticks_msec() + 20000
+		while not FileAccess.file_exists(path + ".tmp"):
+			if Time.get_ticks_msec() > end:
+				return false
+			OS.delay_usec(200)
+		DirAccess.remove_absolute(path + ".bak")
+		DirAccess.rename_absolute(path, path + ".bak")
+		return DirAccess.rename_absolute(path + ".waits", path) == OK)
+	SaveManager.save_game(false)
+	assert_true(other.wait_to_finish(), "the other window saved meanwhile")
+	GameState.flags.erase("filler")
+	assert_almost_eq(_on_disk(), 900.0, 0.01, "its save is still the save")
+	SaveManager.save_game(false)
+	SaveManager.save_game(false)
+	assert_has(_all_copies(), 900.0)
+	assert_has(_all_copies(), 150.0)
+
+
+func test_every_window_has_its_own_name_for_its_copy() -> void:
+	_other_window(900.0)
+	SaveManager.save_game(false)
+	var sides := Array(DirAccess.get_files_at(SaveManager.save_dir())).filter(func(n: String) -> bool: return ".other" in n)
+	assert_eq(sides.size(), 2, "the world and its profile")
+	for nm: String in sides:
+		assert_string_contains(nm, "-%d" % OS.get_process_id())
+
+
+## A game cut off between the renames of "Keep this game" leaves the slot empty for a moment.
+func test_a_world_left_only_as_a_side_copy_comes_back() -> void:
+	var d: Dictionary = JSON.parse_string(JSON.stringify(SaveManager.read_dict(SaveManager.slot_path())))
+	d["currencies"]["cubes"] = BigNum.from_float(300.0).serialize()
+	d["saved_unix"] = float(d["saved_unix"]) + 30.0
+	_outside(SaveManager.slot_path() + ".other-20260101-000000-1", d)
+	DirAccess.rename_absolute(SaveManager.slot_path(), SaveManager.slot_path() + ".bak")
+	_start_again()
+	assert_true(SaveManager.has_save())
+	assert_almost_eq(_on_disk(), 300.0, 0.01, "the newest copy")

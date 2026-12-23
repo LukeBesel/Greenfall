@@ -65,35 +65,39 @@ msgstr "Requer base nível %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:552 autoload/SaveManager.gd:597 ui/pause_menu.gd:234
+#: autoload/SaveManager.gd:631 autoload/SaveManager.gd:676 ui/pause_menu.gd:234
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disco."
 
-#: autoload/SaveManager.gd:463
+#: autoload/SaveManager.gd:492
 msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
 msgstr "Este jogo também foi salvo em outra janela. Qual você quer continuar jogando? Uma cópia do outro fica na pasta de jogos salvos."
 
-#: autoload/SaveManager.gd:464
+#: autoload/SaveManager.gd:493
 msgid "Keep this game"
 msgstr "Manter este jogo"
 
-#: autoload/SaveManager.gd:464
+#: autoload/SaveManager.gd:493
 msgid "Open the other game"
 msgstr "Abrir o outro jogo"
 
-#: autoload/SaveManager.gd:598 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:570
+msgid "Another program is using the save file. Nothing was changed. You will be asked again."
+msgstr "Outro programa está usando o arquivo de salvamento. Nada foi alterado. A pergunta vai aparecer de novo."
+
+#: autoload/SaveManager.gd:677 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Continuar jogando"
 
-#: autoload/SaveManager.gd:598 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:677 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "Sair sem salvar"
 
-#: autoload/SaveManager.gd:728
+#: autoload/SaveManager.gd:810
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Um arquivo de salvamento estava danificado e não pôde ser aberto. Ele foi mantido, e um novo jogo começou."
 
-#: autoload/SaveManager.gd:729
+#: autoload/SaveManager.gd:811
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "Um arquivo de salvamento estava danificado. A cópia anterior foi carregada e o arquivo danificado foi mantido."
 

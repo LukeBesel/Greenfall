@@ -65,35 +65,39 @@ msgstr "需要基地等级 %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:552 autoload/SaveManager.gd:597 ui/pause_menu.gd:234
+#: autoload/SaveManager.gd:631 autoload/SaveManager.gd:676 ui/pause_menu.gd:234
 msgid "The game could not be saved. Check for free disk space."
 msgstr "无法保存游戏。请检查磁盘可用空间。"
 
-#: autoload/SaveManager.gd:463
+#: autoload/SaveManager.gd:492
 msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
 msgstr "这个游戏也在另一个窗口中保存过。你想继续玩哪一个？另一个会在存档文件夹中保留一份副本。"
 
-#: autoload/SaveManager.gd:464
+#: autoload/SaveManager.gd:493
 msgid "Keep this game"
 msgstr "保留这个游戏"
 
-#: autoload/SaveManager.gd:464
+#: autoload/SaveManager.gd:493
 msgid "Open the other game"
 msgstr "打开另一个游戏"
 
-#: autoload/SaveManager.gd:598 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:570
+msgid "Another program is using the save file. Nothing was changed. You will be asked again."
+msgstr "另一个程序正在使用存档文件。没有做任何更改。稍后会再次询问你。"
+
+#: autoload/SaveManager.gd:677 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "继续游戏"
 
-#: autoload/SaveManager.gd:598 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:677 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "不保存并退出"
 
-#: autoload/SaveManager.gd:728
+#: autoload/SaveManager.gd:810
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "一个存档文件已损坏，无法打开。文件仍然保留，已开始新游戏。"
 
-#: autoload/SaveManager.gd:729
+#: autoload/SaveManager.gd:811
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "一个存档文件已损坏。已载入之前保存的副本，损坏的文件仍然保留。"
 
