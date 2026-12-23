@@ -16,7 +16,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
 	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.03, 0.62)
+	dim.color = Color(0.01, 0.04, 0.07, 0.6)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var center := CenterContainer.new()
@@ -24,13 +24,13 @@ func _ready() -> void:
 	add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(620, 0)
-	pc.add_theme_stylebox_override("panel", SettingsPanel.glass())
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
-	vb.add_child(UITheme.label(tr("PLANETS"), 28, BenchKit.HOLO))
-	var sub := UITheme.label(tr("Every planet keeps its own save. Pick one to continue there."), 14, UITheme.MUTED)
+	vb.add_child(Inst.header(tr("PLANETS")))
+	var sub := UITheme.label(tr("Every planet keeps its own save. Pick one to continue there."), 15, UITheme.MUTED)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(sub)
 	var scroll := ScrollContainer.new()
@@ -63,15 +63,13 @@ func _row(i: int) -> Button:
 	var w: Dictionary = CradleMode.worlds()[i]
 	var here: bool = i == CradleMode.current_index()
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, 84)
+	b.custom_minimum_size = Vector2(0, 88)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var normal: StyleBoxFlat = UITheme.box(Color(0.05, 0.055, 0.06, 0.8), UITheme.GOLD if here else Color(1, 1, 1, 0.08), 1, 4, 10)
-	var hover: StyleBoxFlat = UITheme.box(Color(0.1, 0.09, 0.07, 0.9), UITheme.GOLD, 1, 4, 10)
-	hover.border_width_left = 4
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("focus", hover)
-	b.add_theme_stylebox_override("pressed", hover)
+	var look: Dictionary = Inst.row(here)
+	b.add_theme_stylebox_override("normal", look["normal"])
+	b.add_theme_stylebox_override("hover", look["hover"])
+	b.add_theme_stylebox_override("pressed", look["hover"])
+	b.add_theme_stylebox_override("focus", look["focus"])
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.offset_left = 12
@@ -90,14 +88,14 @@ func _row(i: int) -> Button:
 	var tl := UITheme.label(title, 17, Color.WHITE)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(tl)
-	var wd := UITheme.label(WorldGen.describe(w), 13, UITheme.CREAM)
+	var wd := UITheme.label(WorldGen.describe(w), 14, UITheme.CREAM)
 	wd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(wd)
-	var sl := UITheme.label(status_line(w, i), 13, UITheme.MUTED)
+	var sl := UITheme.label(status_line(w, i), 14, UITheme.MUTED)
 	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(sl)
 	if here:
-		var cur := UITheme.label(tr("Current"), 12, UITheme.GOLD)
+		var cur := UITheme.label(tr("Current"), 14, UITheme.ICE)
 		cur.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cur.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hb.add_child(cur)

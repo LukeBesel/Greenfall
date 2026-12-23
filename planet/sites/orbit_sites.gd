@@ -266,7 +266,7 @@ func _wire_survey() -> void:
 		var line := tr("Bases awake: %d of %d") % [awake.x, awake.y]
 		if GameState.can_afford(Currencies.CUBES, BigNum.from_float(Hub.flight_cost())):
 			return line
-		return "%s  ·  %s" % [line, tr("You can fly with what you have.")]
+		return "%s\n%s" % [line, tr("You can fly even if you can't pay the full price.")]
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
