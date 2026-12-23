@@ -20,10 +20,11 @@ const SHEET_M: float = 0.07       # a box thinner than this is one two-sided qua
 const FLAT: Dictionary = {
 	"steel": [Color(0.4, 0.33, 0.28), Color(0.5, 0.5, 0.51)],
 	"dark_steel": [Color(0.2, 0.16, 0.14), Color(0.2, 0.2, 0.22)],
-	"rusty": [Color(0.36, 0.2, 0.12), Color(0.4, 0.24, 0.15)],
+	"rusty": [Color(0.6, 0.47, 0.33), Color(0.5, 0.36, 0.25)],  # the kit's rust is pale and dusty in Ochre's light
 	"concrete": [Color(0.5, 0.45, 0.39), Color(0.58, 0.56, 0.52)],
 	"rubber": [Color(0.09, 0.085, 0.085), Color(0.09, 0.09, 0.095)],
-	"sand": [Color(0.5, 0.33, 0.24), Color(0.5, 0.33, 0.24)],
+	"sand": [Color(0.3, 0.17, 0.12), Color(0.3, 0.17, 0.12)],
+	"rust_flat": [Color(0.3, 0.19, 0.13), Color(0.3, 0.19, 0.13)],
 	"rock": [Color(0.55, 0.4, 0.3), Color(0.55, 0.4, 0.3)],
 }
 const RUST := Color(0.36, 0.21, 0.13)

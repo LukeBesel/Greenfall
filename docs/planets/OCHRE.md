@@ -191,6 +191,35 @@ of the Hinterland. `--no-hinterland` turns it off.
 
 Numbers live at the top of the two scripts (`VIEW_M`, `ROAD_W`, `KINDS` …).
 
+Near and far (23 Dec, round 2):
+
+- Every prop kind has a **far mesh** (`OchreHinterProps.mesh_far`, built by `ochre_hinter_far.gd`):
+  the same build calls as the full mesh, but boxes are plain, thin sheets one quad, cylinders
+  prisms, thin rods and decals dropped, mounds and boulders melted onto a coarse grid; one
+  surface, one shared material, colour per vertex, at most `FAR_TRIS` (320) triangles. Full meshes
+  are 320 to 12,300 triangles. A thing further from the camera than `OchreHinterProps.lod_m(kind)`
+  (88 m for a marker to 190 m for a fallen pylon; `LOD_BASE_M`, `LOD_PER_M`, `LOD_MAX_M`) is drawn
+  as its far mesh, still batched in one MultiMesh per kind and look, without a shadow. The land
+  refills when Lumi or the camera has moved 40 m.
+- Measured in a rendered run (Low, 960x540, software GL), triangles of the land's props handed to
+  the renderer, full meshes only (`--ochre-land-no-far`) -> with far meshes:
+  at a camp from the play camera 189,898 -> 51,559; the same camp from 90 m up 187,622 -> 48,678;
+  a camp from 170 m away in the air 176,566 -> 12,730 (draw calls of the whole picture 126 -> 95).
+  The whole picture at a camp from the play camera is about 2 million triangles, nearly all of it
+  junk and ground, so the props were about a tenth of the picture and are now about a fortieth.
+- The dozer blade (4.8 m wide, 1.7 m high) and the haul tyre (3.3 m across) were rebuilt:
+  `_dozer_blade`, `_tyre` in `ochre_hinter_props.gd`.
+- Big junk wrecks: the junk field keeps its wrecks (cars, tree trunks, barriers) off its
+  `pile_clear` discs only, not off the junk keep-out, and one stood 0.2 m from a shack. The land
+  now hands the field the footprints round a hex as discs just before that hex's wreck is rolled
+  (`OchreHinter._wreck_clear`, from `ensure_decided`). The walk check counts wrecks within 0.4 m of
+  a solid thing at twelve places (145 wrecks, none against anything).
+
+More dev flags: `--ochre-land-no-far` (full meshes at any distance), and the tour prints
+`props handed to the renderer: N full (T triangles), M far (...)` and the picture's triangles
+and draw calls at every stop. `tools/ochre_land_preview.tscn` takes `--far` (back row: the far
+mesh), `--lumi` (Lumi beside each prop), `--swap`, `--yaw=DEG`, `--dist=M`.
+
 Dev flags (after `--`):
 
 | Flag | What it does |
@@ -201,7 +230,7 @@ Dev flags (after `--`):
 | `--ochre-land-tidy` | shows everything in its tidy look |
 | `--ochre-land-hide` | plans but draws nothing (for "before" pictures) |
 | `--ochre-land-sync` | plans on the main thread (timing) |
-| `--ochre-land-walk` | runs `tools/ochre_hinter_walk.gd`: checks the whole plan and flood-fills on foot round six places; prints `[ochre-walk] PASS` or `FAIL` |
+| `--ochre-land-walk` | runs `tools/ochre_hinter_walk.gd`: checks the whole plan and flood-fills on foot round twelve places (junk on blocked ground, wrecks against things); prints `[ochre-walk] PASS` or `FAIL` |
 
 `tools/ochre_land_preview.tscn` shows the props in a line without the planet.
 

@@ -50,7 +50,7 @@ const TIN_B: String = "paint:#a9765a"
 const DOOR: String = "paint:#2f7f7c"
 const TIMBER: String = "paint:#6b5138"
 const RIG: String = "paint:#d99a1c"
-const DOWN_STEEL: String = "paint:#5f4130"  # a fallen pylon's lattice: weathered brown (the kit's "rusty" reads cream in Ochre's light)
+const DOWN_STEEL: String = "rust_flat"  # a fallen pylon's lattice: plain weathered brown (on thin rods the kit's edge wear takes over and the whole lattice reads cream)
 
 ## Far meshes (mesh_far): the most triangles one may have, and where they take over.
 const FAR_TRIS: int = 320
@@ -63,6 +63,7 @@ static var far: bool = false
 static var _cache: Dictionary = {}
 static var _sand_mat: StandardMaterial3D
 static var _rock_mat: StandardMaterial3D
+static var _rust_mat: StandardMaterial3D
 
 
 static func footprint(kind: String) -> Vector2:
@@ -151,6 +152,8 @@ static func _bake(b: KitMesh.Builder, state: String) -> ArrayMesh:
 			m.surface_set_material(s, sand_mat())
 		elif m.surface_get_name(s) == "rock":
 			m.surface_set_material(s, rock_mat())
+		elif m.surface_get_name(s) == "rust_flat":
+			m.surface_set_material(s, rust_mat())
 		else:
 			m.surface_set_material(s, mi.get_surface_override_material(s))
 	mi.free()
@@ -168,6 +171,18 @@ static func sand_mat() -> StandardMaterial3D:
 		_sand_mat.roughness = 1.0
 		_sand_mat.metallic_specular = 0.1
 	return _sand_mat
+
+
+static func rust_mat() -> StandardMaterial3D:
+	if _rust_mat == null:
+		_rust_mat = StandardMaterial3D.new()
+		_rust_mat.albedo_texture = AssetLib.tex("rusty_metal_02", "diff")
+		_rust_mat.uv1_triplanar = true
+		_rust_mat.uv1_scale = Vector3.ONE * 0.6
+		_rust_mat.albedo_color = Color(0.45, 0.33, 0.28)
+		_rust_mat.roughness = 0.9
+		_rust_mat.metallic_specular = 0.15
+	return _rust_mat
 
 
 static func rock_mat() -> StandardMaterial3D:
