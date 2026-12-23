@@ -304,13 +304,19 @@ static func _again(so: SliceOrbit) -> SliceOrbit:
 	var parts: float = GameState.get_currency("parts").to_float()
 	var drive: int = Homeward.drive()
 	var clean: float = Homeward.planet_clean(k)
+	var orders := {"cubes": 0.0, "parts": 0.0}  # what the Bot Fabricator pays for its next robot meanwhile
+	var paid := func(_type: String, price: Dictionary) -> void:
+		for key: String in orders:
+			orders[key] += float(price.get(key, 0.0))
+	EventBus.fabricator_order_paid.connect(paid)
 	so = await WalkPlanets._reload(so)
+	EventBus.fabricator_order_paid.disconnect(paid)
 	if so == null:
 		return null
 	var pn: String = Homeward.planet_name(k)
 	WalkPlanets._check(Homeward.current_planet() == k and Homeward.drive() == drive, "Continue: on %s, drive Mk %d" % [Homeward.planet_name(Homeward.current_planet()), Homeward.drive()])
 	_same(WalkBases._staff(so), crew, "Continue: %s's crew" % pn)
-	WalkPlanets._check(_money() >= cubes - 1.0 and GameState.get_currency("parts").to_float() >= parts - 0.5, "Continue: the money is there (%.0f, was %.0f; %.0f Parts, was %.0f)" % [_money(), cubes, GameState.get_currency("parts").to_float(), parts])
+	WalkPlanets._check(_money() >= cubes - orders.cubes - 1.0 and GameState.get_currency("parts").to_float() >= parts - orders.parts - 0.5, "Continue: the money is there (%.0f, was %.0f; %.0f Parts, was %.0f; the Fabricator paid %.0f and %.0f Parts)" % [_money(), cubes, GameState.get_currency("parts").to_float(), parts, orders.cubes, orders.parts])
 	WalkPlanets._check(Homeward.planet_clean(k) >= clean - 0.0001, "Continue: %.3f%% clean, was %.3f%%" % [Homeward.planet_clean(k) * 100.0, clean * 100.0])
 	return so
 
