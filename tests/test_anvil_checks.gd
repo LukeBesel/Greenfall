@@ -1,7 +1,7 @@
 extends GutTest
 ## [anvil-checks] What Anvil's 20 bases cost to wake, and the order they open in.
 ## The wake price is Hub.far_cost(n), n = far bases already awake (data/hub.json far_hub, a planet's
-## own numbers in data/homeward.json planets[k].far_hub). It does not look at WHICH base is woken,
+## own numbers in data/planets/<id>/homeward.json far_hub). It does not look at WHICH base is woken,
 ## so a base costs what its place in the player's own order costs. Run with -glog=2 to read the
 ## printed table.
 
@@ -127,10 +127,21 @@ func test_the_optional_bases_stay_affordable() -> void:
 	for i: int in range(7, a.size()):
 		worst = maxf(worst, float(a[i][2]) / maxf(1.0, float(a[i - 1][2])))
 	var extra: float = _sum(a, 2, 7)
-	if extra > EXTRA_PARTS_MAX or worst > EXTRA_STEP_MAX:
-		# Needs Anvil's own far_hub numbers in data/homeward.json (a shared file): see the
-		# anvil-checks report. Until then the 12 optional bases ask for 44,150 Parts.
-		pending("optional bases 9..20 cost %.0f Parts in all (last one %.0f); wants data/homeward.json anvil far_hub" % [extra, float(a[a.size() - 1][2])])
-		return
 	assert_lte(extra, EXTRA_PARTS_MAX)
 	assert_lte(worst, EXTRA_STEP_MAX)
+
+
+func test_an_optional_base_costs_a_few_minutes_of_income() -> void:
+	# Every sale pays sell_growth times more for each base awake (Hub.trade_mult), so a wake price
+	# that grew slower would soon cost nothing, and one that grew much faster would never be paid.
+	var growth: float = float(Hub.far_cfg().get("sell_growth", 1.0))
+	assert_almost_eq(growth, 3.5, 0.01, "the prices below were set for this")
+	var a: Array = _wake_in_order(range(1, 20))
+	# Base 9 is the first with all eight main bases selling (16M to 52M Ingots a minute in an autoplay run).
+	assert_between(float(a[7][1]), 16.0e6, 104.0e6, "base 9 costs one or two minutes of that")
+	for i: int in range(7, a.size()):
+		var step: float = float(a[i][1]) / float(a[i - 1][1])
+		if i > 7:
+			assert_between(step, growth, growth * 1.25, "base %d costs %.2f times base %d in Ingots" % [i + 2, step, i + 1])
+		assert_between(float(a[i][2]), 200.0, 400.0, "base %d asks for a few minutes of Parts" % (i + 2))
+
