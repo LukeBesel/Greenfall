@@ -85,12 +85,36 @@ static func of(p_world: Node, p_key: String = HOME) -> BotBay:
 	return null
 
 
+static var _paint: BaseMaterial3D
+
+
+## [h4] The bay's broad pale roof took the low morning sun like a mirror: it burned white through
+## the whole first hour, as if a lamp were on fire up there. Its paint is old and dull now. The same
+## maps and the same shader as the yard's other machines, so nothing new is compiled.
+static func _chalk(shell: MeshInstance3D) -> void:
+	for s: int in shell.mesh.get_surface_count():
+		var was := shell.mesh.surface_get_material(s) as BaseMaterial3D
+		if was == null or was.resource_name != "Yard":
+			continue
+		if _paint == null:
+			_paint = was.duplicate() as BaseMaterial3D
+			var dull := Image.create(4, 4, false, Image.FORMAT_RGB8)
+			dull.fill(Color(0.92, 0.92, 0.92))
+			_paint.roughness_texture = ImageTexture.create_from_image(dull)
+			_paint.metallic = 0.35
+			_paint.metallic_specular = 0.2
+		(shell.get_meta("yard_lod")[2] as Dictionary)["Yard"] = _paint  # kept when the quality changes
+		shell.set_surface_override_material(s, _paint)
+
+
 func setup(p_world: Node, p_key: String = HOME) -> void:
 	world = p_world
 	key = p_key
 	name = "BotBay" if key == HOME else "BotBay_%s" % key
 	add_to_group("bot_bay")
-	_pad = YardModels.bot_bay(self)[1]
+	var parts: Array[MeshInstance3D] = YardModels.bot_bay(self)
+	_pad = parts[1]
+	_chalk(parts[0])
 	YardArt.solid(self, Vector3(SIZE.x - 0.2, 2.6, 0.5), Vector3(0, 1.3, -0.95), "BayBack")
 	for s: float in [-1.0, 1.0]:
 		YardArt.solid(self, Vector3(0.4, 2.6, 1.9), Vector3(s * 1.3, 1.3, -0.2), "BaySide")

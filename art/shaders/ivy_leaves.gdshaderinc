@@ -41,11 +41,11 @@ vec2 ivy_root(vec2 p, float h) {
 vec3 ivy_colour(vec3 lf, float detail, float dry) {
 	float tone = mix(0.5, lf.y, detail);
 	vec3 leafy = mix(vec3(0.046, 0.082, 0.037), vec3(0.14, 0.188, 0.085), tone);
-	vec3 autumn = mix(vec3(0.09, 0.065, 0.038), vec3(0.23, 0.16, 0.088), tone);
+	vec3 autumn = mix(vec3(0.050, 0.038, 0.024), vec3(0.165, 0.118, 0.066), tone);
 	float old = dry + step(0.935, lf.y) * 0.38 * detail;
 	vec3 c = mix(leafy, autumn, clamp(old, 0.0, 1.0));
-	float shade = smoothstep(0.24, 0.56, lf.x);
-	return c * (1.0 + (0.18 * lf.z - 0.39 * shade) * detail);
+	float shade = smoothstep(0.20, 0.52, lf.x);
+	return c * (1.0 + (0.18 * lf.z - 0.58 * shade) * detail);
 }
 
 // A climbing leader with alternating sprays of leaves. Three-metre masonry joints
