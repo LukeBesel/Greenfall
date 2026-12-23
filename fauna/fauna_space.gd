@@ -15,6 +15,9 @@ const PROP_MAX_SIDE: float = 4.5
 const PROP_MIN_H: float = 0.18
 const PROP_MAX_BOTTOM: float = 0.8
 const TRUNK_R: float = 0.2
+const BOUGH_SWAY: float = 0.12
+const WIND := Vector3(0.62, 0.21, 0.76)  # W1 in plants/flora.gdshader
+const LEAN: float = 0.45  # how far the wind leans a plant on the whole, per sway weight (metres at size 1)
 const BARK_UV := Rect2(0.5, 0.25, 0.245, 0.245)  # the bark's tile in the trees' atlas (art/models/flora)
 ## Node names (prefixes) that are never obstacles: ground cover, decals, effects, animals.
 const SKIP_PREFIX: Array[String] = ["Weeds", "Puddles", "Flags", "Fauna", "Grass", "Decal", "Cracks", "Garden", "Junk", "Piece",
@@ -261,7 +264,13 @@ func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh) -> void:
 	if xf.basis.get_scale().y < 0.05:
 		return  # a slot not in use
 	if tree and bb.size.y >= 2.5:
-		perches.append(xf * twig_point(FloraKit.mesh(nm.trim_suffix("_lod")) if nm.ends_with("_lod") else m))
+		var up: Vector3 = (xf.origin - frame.origin).normalized()  # frame.origin: the planet's centre
+		var wind: Vector3 = frame.basis * WIND
+		wind = (wind - up * wind.dot(up)).normalized()
+		for b: Vector4 in boughs(FloraKit.mesh(nm.trim_suffix("_lod")) if nm.ends_with("_lod") else m):
+			var p: Vector3 = xf * Vector3(b.x, b.y, b.z)
+			if p.y - xf.origin.y > 1.9:
+				perches.append(p + wind * b.w * xf.basis.get_scale().y * LEAN)
 	add_rect(Rect2(xf.origin.x, xf.origin.z, 0.0, 0.0).grow(TRUNK_R))
 	_n += 1
 
@@ -312,25 +321,34 @@ static func top_point(m: Mesh, who: Node = null) -> Vector3:
 	return out
 
 
-## The end of a tree's highest twig (local space): wood to sit on, among the leaves. (The highest
-## vertex of all is the clear corner of a leaf card: an owl sat in the air.)
-static func twig_point(m: Mesh) -> Vector3:
+## Where a bird sits in a tree (local space; w: how much the wind moves it there, as the plants'
+## shader reads it): on top of up to three boughs in the crown, thick enough to keep still. Not the
+## tips: the highest corner of all is clear leaf card, and the top twigs swing by half a metre.
+static var _boughs: Dictionary = {}  # mesh RID id -> Array[Vector4]
+
+
+static func boughs(m: Mesh) -> Array[Vector4]:
 	var k: int = m.get_rid().get_id()
-	if _tops.has(k):
-		return _tops[k]
-	var out := Vector3.ZERO
+	if _boughs.has(k):
+		return _boughs[k]
+	var cand: Array[Vector4] = []
 	for si: int in m.get_surface_count():
 		var arr: Array = m.surface_get_arrays(si)
-		if arr.size() <= Mesh.ARRAY_TEX_UV or not (arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array):
+		if arr.size() <= Mesh.ARRAY_TEX_UV or not (arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array) or not (arr[Mesh.ARRAY_COLOR] is PackedColorArray):
 			continue
 		var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var nv: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+		var col: PackedColorArray = arr[Mesh.ARRAY_COLOR]
 		for i: int in pv.size():
-			if pv[i].y > out.y and BARK_UV.has_point(uv[i]):
-				out = pv[i]
-	if out == Vector3.ZERO:
-		return m.get_aabb().get_center() + Vector3(0, m.get_aabb().size.y * 0.4, 0)
-	_tops[k] = out
+			if BARK_UV.has_point(uv[i]) and col[i].r <= BOUGH_SWAY and nv[i].y > 0.4 and Vector2(pv[i].x, pv[i].z).length() > 0.45:
+				cand.append(Vector4(pv[i].x, pv[i].y, pv[i].z, col[i].r))
+	cand.sort_custom(func(x: Vector4, y: Vector4) -> bool: return x.y > y.y)
+	var out: Array[Vector4] = []
+	for c: Vector4 in cand:
+		if out.size() < 3 and out.all(func(o: Vector4) -> bool: return Vector3(o.x - c.x, o.y - c.y, o.z - c.z).length() > 0.7):
+			out.append(c)
+	_boughs[k] = out
 	return out
 
 

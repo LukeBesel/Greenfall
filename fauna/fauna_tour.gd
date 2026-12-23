@@ -120,7 +120,7 @@ static func run(fa: Fauna) -> void:
 			cam.reset_frame(fwd.rotated(wp.normalized(), 0.34))  # a little past it: straight behind Lumi he hides it
 			cam.snap()
 			(cam.get("camera") as Camera3D).current = true
-			await _frames(tree, 6)
+			await _frames(tree, 40 if a.perch else 6)  # (the trees round a Lumi put down here are planted again first)
 			print("[tour] %s: state %s, %.1f m from Lumi, pos %s, %s" % [tag, Fauna.St.keys()[a.state], a.pos.distance_to(fa._l(patch.global_position)), str(a.pos.snapped(Vector3(0.1, 0.1, 0.1))), _inside(fa, a)])
 			DevHooks.save_viewport("%s_%s_play.png" % [prefix, tag])
 			# Close: the animal alone, three-quarter front, a body length or two away.
@@ -133,7 +133,7 @@ static func run(fa: Fauna) -> void:
 			if a.kind in Fauna.NEAR_CAM_KINDS:
 				# Birds are not drawn within NEAR_CAM_M of a camera: stand back and zoom.
 				var back: float = Fauna.NEAR_CAM_M + 3.6
-				close.fov = clampf(32.0 * (focus - eye).length() / back, 3.0, 32.0)
+				close.fov = clampf((60.0 if a.perch else 32.0) * (focus - eye).length() / back, 3.0, 32.0)
 				eye = focus + (eye - focus).normalized() * back
 			close.global_transform = Transform3D(Basis.looking_at(focus - eye, up), eye)
 			close.current = true
@@ -228,10 +228,31 @@ static func _conjure(fa: Fauna, sid: String) -> Fauna.Animal:
 static func _inside(fa: Fauna, a: Fauna.Animal) -> String:
 	var r: float = FaunaSpace.radius_of(a.sp, a.kind)
 	var bits: PackedStringArray = []
-	if a.kind in ["school", "swim", "swarm"] or a.perch or a.state in [Fauna.St.FLY, Fauna.St.SOAR]:
+	if a.perch:
+		return "%.1f m up, %s" % [a.pos.y - fa._ground_y(a.pos), _under(fa, a)]
+	if a.kind in ["school", "swim", "swarm"] or a.state in [Fauna.St.FLY, Fauna.St.SOAR]:
 		return "n/a (water / air / perch)"
 	if fa._props_blocked(a.pos, r * 0.6):
 		bits.append("IN A PROP (space grid)")
 	if not fa._phys_clear(a.pos, r * 0.6):
 		bits.append("IN A COLLIDER")
 	return "clear" if bits.is_empty() else ", ".join(bits)
+
+
+## What a perched bird sits on, as it is drawn now: the nearest bough of a tree.
+static func _under(fa: Fauna, a: Fauna.Animal) -> String:
+	var best: float = INF
+	var what: String = "no tree"
+	for n: Node in fa.world.find_children("tree_*", "MultiMeshInstance3D", true, false):
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		var bs: Array[Vector4] = FaunaSpace.boughs(mm.mesh)
+		for i: int in mm.visible_instance_count:
+			var xf: Transform3D = mm.get_instance_transform(i)
+			if xf.basis.get_scale().y < 0.05:
+				continue
+			for b: Vector4 in bs:
+				var d: float = fa._l((n as Node3D).global_transform * (xf * Vector3(b.x, b.y, b.z))).distance_to(a.pos)
+				if d < best:
+					best = d
+					what = "%.2f m from a bough of a %s" % [d, n.name]
+	return what
