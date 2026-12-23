@@ -537,7 +537,7 @@ func _apply_sphere() -> void:
 ## A new value in the sky's material makes the graphics chip draw the whole sky again, clouds and all,
 ## on the six sides of its light map. On Low the values follow ten times a second instead of in every
 ## frame. In a film, on a flight and wherever Lumi moves fast they follow at once.
-const SKY_EVERY_S: float = 0.1
+var sky_every: float = 0.1  # seconds; 0: in every frame
 const SKY_MOVED: float = 0.0015  # radians round the planet: about 3 m
 var _sky_rests: bool = false
 var _sky_wait: float = 0.0
@@ -549,7 +549,7 @@ func _may_rest(delta: float, film_on: bool) -> bool:
 	var eye: Vector3 = (eye_fn.call() as Vector3 if eye_fn.is_valid() else _player_pos()).normalized()
 	if _sky_wait > 0.0 and LowDetail.wanted() and not film_on and film_dust <= 0.0 and eye.distance_squared_to(_sky_eye) < SKY_MOVED * SKY_MOVED:
 		return true
-	_sky_wait = SKY_EVERY_S
+	_sky_wait = sky_every
 	_sky_eye = eye
 	return false
 
