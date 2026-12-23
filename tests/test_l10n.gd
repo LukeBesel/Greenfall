@@ -372,6 +372,7 @@ func test_pets_the_sled_and_juno_in_the_locker_are_translated() -> void:
 	if not had:
 		Economy.upgrade_defs.erase(HoverSled.UPGRADE_ID)
 		Economy.upgrade_order.erase(HoverSled.UPGRADE_ID)
+		Economy._index_upgrades()
 
 
 func _game_scripts(dir: String, out: Array[String]) -> void:

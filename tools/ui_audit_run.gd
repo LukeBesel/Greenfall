@@ -45,7 +45,6 @@ var issues: int = 0
 var _seen: Dictionary = {}  # key -> {line, configs: Array[String]}
 var _order: Array[String] = []
 var _stats0: Dictionary = {}  # the real numbers while _open_numbers() shows others
-var _rows: Array[String] = []  # --ui-audit-table
 var _plain := L10nAudit.new()  # its test for text that never went through tr()
 
 
@@ -127,7 +126,7 @@ func _each_size(name_: String, check: Callable) -> void:
 			var before: int = issues
 			await check.call("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc])
 			if DevHooks.has("ui-audit-table"):
-				_rows.append("[ui-audit] table | %s | %s | %dx%d | %.2f | %d |" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc, issues - before])
+				print("[ui-audit] table | %s | %s | %dx%d | %.2f | %d |" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc, issues - before])
 			await _shot(name_, sz, sc)
 
 
@@ -177,8 +176,6 @@ func _run() -> void:
 	Settings.apply_ui_scale()
 	_set_locale(loc0)
 	_flush()
-	for line: String in _rows:
-		print(line)
 	_plain.free()
 	print("[ui-audit] done: %d issues (%d places)" % [issues, _order.size()])
 	if not DevHooks.has("ui-audit-stay"):

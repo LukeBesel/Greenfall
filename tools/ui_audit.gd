@@ -215,6 +215,8 @@ static func words(roots: Array, plain: L10nAudit = null) -> Array[Dictionary]:
 		if t.strip_edges() == "":
 			continue
 		var font: Font = c.get_theme_font("normal_font" if c is RichTextLabel else "font")
+		if c is Label and (c as Label).label_settings and (c as Label).label_settings.font:
+			font = (c as Label).label_settings.font
 		var missing: String = ""
 		for ch: String in t:
 			var u: int = ch.unicode_at(0)
