@@ -918,11 +918,7 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 	var limit := INF
 	for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
-		# A bus stop's panels count within 5 m of him, as before (further out the prop sweep eases
-		# the arm in). A sign board up on posts has nothing a sweep can find (no body: StreetDressing.
-		# _view_panel), so it counts wherever the sight line can reach it; a hidden hub layer's never.
-		var far := 5.0 if panel.get_parent() is CollisionObject3D else chest.distance_to(eye) + (panel.shape as BoxShape3D).size.length() * 0.5
-		if panel.global_position.distance_squared_to(chest) > far * far or panel.disabled or not panel.is_visible_in_tree() or panel.get_world_3d() != get_world_3d():
+		if panel.global_position.distance_squared_to(chest) > 25.0 or panel.disabled or panel.get_world_3d() != get_world_3d():
 			continue
 		var local := panel.global_transform.affine_inverse()
 		var half := (panel.shape as BoxShape3D).size * 0.5 + Vector3.ONE * 0.18
