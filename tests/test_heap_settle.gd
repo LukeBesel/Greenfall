@@ -267,3 +267,121 @@ func test_a_heap_stacked_anew_while_it_spreads_starts_over() -> void:
 	HeapSettle.spread(p, on, 0.5, p.shape.z)
 	assert_eq(p.heights.size(), p.ex_n * p.ex_n)
 	assert_eq(p.spread_at, p.pids.size())
+
+
+func _plain_view() -> SphereJunkView:
+	var f := SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.solids.set_physics_process(false)
+	view.setup(f)
+	return view
+
+
+## Behind the loading screen a worker sets a heap down before it is drawn; in play one does it
+## after; flush() does it on the spot. A heap must lie the same whichever way it came.
+func test_a_heap_lies_the_same_whichever_way_it_is_set_down() -> void:
+	var cells: PackedInt32Array = _cells().slice(0, 16)
+	var views: Array[SphereJunkView] = [_plain_view(), _plain_view(), _plain_view()]
+	for c: int in cells:
+		for v: SphereJunkView in views:
+			v.sfield.materialize(c)
+		views[0].settle_ahead(c)
+	await views[0].rebuild_async(cells)
+	views[1].rebuild(cells)
+	views[1]._pump(1 << 30)
+	var turns: int = 0
+	while (not views[1]._settle_todo.is_empty() or not views[1]._settle_jobs.is_empty()) and turns < 2000:
+		views[1].settle_shown()  # as _process does
+		turns += 1
+		OS.delay_msec(1)
+	views[2].rebuild(cells)
+	views[2].flush()
+	assert_true(views[0]._ahead.is_empty(), "nothing is left waiting")
+	var heaps: int = 0
+	var off: int = 0
+	for c: int in cells:
+		for p: TrashPiles.Pile in views[2].sfield.piles_of(c):
+			heaps += 1
+			for v: SphereJunkView in views:
+				for q: TrashPiles.Pile in v.sfield.piles_of(c):
+					assert_true(q.spread and q.exact, "set down by its drawn shapes")
+			for pid: int in p.pids:
+				for v: SphereJunkView in [views[0], views[1]]:
+					if v.sfield.piece_xf[pid].origin.distance_to(views[2].sfield.piece_xf[pid].origin) > 0.002:
+						off += 1
+	assert_gt(heaps, 5)
+	assert_eq(off, 0, "pieces that lie elsewhere")
+
+
+## The solid body is the shape of the heap as it is drawn, from the start, not only once a piece
+## has been taken.
+func test_a_heaps_body_fits_it_from_the_start() -> void:
+	var cells: PackedInt32Array = _cells()
+	var view: SphereJunkView = _plain_view()
+	for c: int in cells:
+		view.sfield.materialize(c)
+		view.settle_ahead(c)
+	await view.rebuild_async(cells)
+	var seen: int = 0
+	for c: int in cells:
+		for s: TrashPileView.Shown in view.piles._cells.get(c, []):
+			var want: PackedVector3Array = TrashPiles.hull(s.pile)
+			var cs: CollisionShape3D = s.body.get_child(0)
+			assert_eq(cs.disabled, want.is_empty())
+			if want.is_empty():
+				continue
+			seen += 1
+			var first: PackedVector3Array = (cs.shape as ConvexPolygonShape3D).points
+			view.piles._stand(s, true)
+			view.piles._stand(s, true)
+			assert_eq((cs.shape as ConvexPolygonShape3D).points, first, "made again it is the same, not turned once more")
+			var top: float = -INF
+			for v: Vector3 in want:
+				top = maxf(top, v.y)
+			var got: float = -INF
+			for v: Vector3 in (cs.shape as ConvexPolygonShape3D).points:
+				got = maxf(got, v.y - s.tilt.x * v.x - s.tilt.y * v.z - 0.02)
+			assert_almost_eq(got, top, 0.01)
+	assert_gt(seen, 5)
+
+
+## Pieces taken while a worker still sets their heap down: the rest comes to lie without them.
+func test_pieces_taken_while_a_heap_is_set_down() -> void:
+	var cells: PackedInt32Array = _cells().slice(0, 12)
+	var view: SphereJunkView = _plain_view()
+	for c: int in cells:
+		view.sfield.materialize(c)
+	view.rebuild(cells)
+	view._pump(1 << 30)
+	view.settle_shown(false, 64)
+	var f: SphereField = view.sfield
+	for c: int in cells:
+		for p: TrashPiles.Pile in f.piles_of(c):
+			for i: int in range(0, p.pids.size(), 3):
+				f.piece_alive[p.pids[i]] = 0
+	view.settle_shown(true)
+	for c: int in cells:
+		for p: TrashPiles.Pile in f.piles_of(c):
+			var was := PackedFloat32Array()
+			for pid: int in p.pids:
+				was.append(f.piece_rest[pid])
+			f.restack_cell(c)
+			for i: int in p.pids.size():
+				if f.piece_alive[p.pids[i]] == 1:
+					assert_almost_eq(f.piece_rest[p.pids[i]], was[i], 0.006)
+
+
+## into_cell() leaves the grid out for a spot well inside: the answer must be the grid's.
+func test_a_spot_well_inside_a_cell_is_its_own() -> void:
+	var f := SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for c: int in _cells():
+		var ctr: Vector3 = _grid.centers[c]
+		var b: Basis = SphereGrid.frame(ctr)
+		for k: int in 40:
+			var a: float = rng.randf() * TAU
+			var r: float = f._inner_m(c) * rng.randf()
+			assert_eq(_grid.cell_at_exact((ctr + (b.x * cos(a) + b.z * sin(a)) * (r / _grid.radius_m)).normalized()), c)

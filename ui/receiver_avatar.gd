@@ -3,6 +3,8 @@ extends TextureRect
 ## equipped model, including paint and accessories, in its own small viewport.
 static var _studio: Environment
 
+const SMOOTH := 1.4
+
 var port: SubViewport
 var bot: GlimBot
 var pilot: PatchModel
@@ -56,7 +58,9 @@ func _setup(tiny: bool) -> void:
 	port.size = Vector2i(300,220) if tiny else Vector2i(1008,690)
 	port.own_world_3d = true
 	port.transparent_bg = true
-	port.msaa_3d = Viewport.MSAA_2X
+	# Twice the pixels, not MSAA: the only pipelines Godot makes ahead are for views without it, and the
+	# first portrait stopped the game for a second while its own were made.
+	port.scaling_3d_scale = SMOOTH
 	add_child(port)
 	_camera = Camera3D.new()
 	_camera.environment = _studio_environment()

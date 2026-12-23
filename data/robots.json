@@ -562,6 +562,12 @@
     "electronics": 0.06,
     "metal": 0.012
   },
+  "move_on": {
+    "_doc": "From this share of the planet on, cleaners and haulers of a base whose own ground is clean ride to a base that still has trash (robots/sphere/crew_ride.gd move_on). Up to one in `waves` of all robots leaves every `every_s` seconds. Remove the block to switch it off.",
+    "from_share": 0.9,
+    "every_s": 3.0,
+    "waves": 20
+  },
   "crew_cap": {
     "_doc": "Max robots per crew (role) = base + per_level * hub level.",
     "base": 1,

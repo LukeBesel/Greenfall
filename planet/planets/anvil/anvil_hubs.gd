@@ -223,6 +223,7 @@ static func mat(key: String) -> Material:
 ## their surfaces (sooted variants while ruined).
 static func node(b: KitMesh.Builder, root: Node3D, nm: String, powered: bool) -> MeshInstance3D:
 	var mi: MeshInstance3D = AnvilKit.node(b, root, nm, powered)
+	AnvilReclaimer.mount_all(b, root, powered)
 	var am: ArrayMesh = mi.mesh as ArrayMesh
 	var soot: bool = b.state == "broken"
 	for s: int in am.get_surface_count():
@@ -1735,50 +1736,15 @@ static func hopper(b: KitMesh.Builder, t: Transform3D) -> void:
 	b.decal("num_0%d" % (1 + b.rng.randi() % 6), Vector2(1.6, 1.6), t * x(Vector3(0, h + 3.2, 2.28)))
 
 
-## A bucket-wheel reclaimer: crawler tracks, a slewing deck with its machine house, a lattice
-## boom out to the wheel of buckets, a counterweight boom, a mast with stays.
+## A bucket-wheel reclaimer (AnvilReclaimer: crawlers, a machine house, a lattice boom out to the
+## wheel of buckets, a counterweight and a mast), with the stays that hold the boom at `boom_pitch`.
 static func bucket_wheel(b: KitMesh.Builder, t: Transform3D, boom_pitch: float) -> void:
-	for sz: float in [-1.0, 1.0]:
-		b.box("rubber", Vector3(7.0, 1.4, 1.6), t * x(Vector3(0, 0.7, sz * 2.4)), 0.3)
-		b.box("dark_steel", Vector3(6.0, 0.4, 1.0), t * x(Vector3(0, 1.5, sz * 2.4)), 0.04)
-	b.box("paint:main", Vector3(6.0, 1.0, 5.4), t * x(Vector3(0, 2.2, 0)), 0.08)
-	b.cyl("dark_steel", 2.4, 0.6, t * x(Vector3(0, 2.7, 0)), 0.05, 20)
-	var deck: Transform3D = t * x(Vector3(0, 3.3, 0))
-	b.box("paint:accent", Vector3(5.0, 3.0, 4.0), deck * x(Vector3(-1.0, 1.5, 0)), 0.1)
-	b.box("glass", Vector3(0.06, 1.0, 2.4), deck * x(Vector3(1.54, 2.2, 0)), 0.01)
-	# boom to the wheel
-	var root_p: Vector3 = Vector3(1.0, 2.5, 0)
-	var tip: Vector3 = root_p + Vector3(cos(boom_pitch), sin(boom_pitch), 0) * 16.0
-	for sy: float in [-0.7, 0.7]:
-		for sz2: float in [-0.7, 0.7]:
-			b.rod("paint:accent", deck * (root_p + Vector3(0, sy, sz2)), deck * (tip + Vector3(0, sy * 0.6, sz2 * 0.6)), 0.12, 6)
-	for k: int in 10:
-		var p0: Vector3 = root_p.lerp(tip, k / 10.0)
-		var p1: Vector3 = root_p.lerp(tip, (k + 1) / 10.0)
-		b.rod("dark_steel", deck * (p0 + Vector3(0, -0.7, 0.7)), deck * (p1 + Vector3(0, 0.7, 0.7)), 0.05, 4)
-		b.rod("dark_steel", deck * (p0 + Vector3(0, -0.7, -0.7)), deck * (p1 + Vector3(0, 0.7, -0.7)), 0.05, 4)
-	b.box("rubber", Vector3(15.0, 0.1, 1.2), deck * Transform3D(Basis(Vector3.BACK, boom_pitch), root_p.lerp(tip, 0.5) + Vector3(0, 0.05, 0)), 0.02)
-	# the wheel: rim ring on its side, spokes, buckets
-	var wt: Transform3D = deck * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), tip + Vector3(0.6, 0, -1.3))
-	b.add("paint:main", ring(3.2, 3.6, 0.0, 0.7, 28), wt)
-	b.add("dark_steel", KitMesh.bevel_cylinder(0.7, 1.0, 0.05, 12), wt * x(Vector3(0, -0.15, 0)))
-	for k2: int in 10:
-		var a: float = TAU * k2 / 10.0
-		b.rod("dark_steel", wt * Vector3(cos(a) * 0.6, 0.35, sin(a) * 0.6), wt * Vector3(cos(a) * 3.3, 0.35, sin(a) * 3.3), 0.08, 4)
-		var bt: Transform3D = wt * Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a) * 3.8, 0.35, sin(a) * 3.8))
-		b.box("hazard" if k2 % 2 == 0 else "paint:accent", Vector3(1.0, 1.0, 1.2), bt, 0.08)
-		b.box("dark_steel", Vector3(0.12, 0.9, 1.2), bt * x(Vector3(0.5, 0, 0.1)), 0.02)
-	# counterweight boom and mast with stays
-	var cw: Vector3 = Vector3(-9.0, 3.6, 0)
-	for sz3: float in [-0.6, 0.6]:
-		b.rod("paint:accent", deck * Vector3(-2.5, 2.8, sz3), deck * (cw + Vector3(0, 0, sz3)), 0.12, 6)
-	b.box("concrete", Vector3(2.6, 2.4, 2.4), deck * x(cw + Vector3(-0.6, -0.8, 0)), 0.08)
-	var mast: Vector3 = Vector3(-1.5, 9.5, 0)
-	for sz4: float in [-0.8, 0.8]:
-		b.rod("paint:main", deck * Vector3(-0.5, 3.0, sz4 * 1.6), deck * (mast + Vector3(0, 0, sz4 * 0.3)), 0.16, 6)
-	b.rod("steel", deck * mast, deck * (tip + Vector3(0, 0.8, 0)), 0.05, 4)
-	b.rod("steel", deck * mast, deck * (cw + Vector3(0, 1.2, 0)), 0.05, 4)
-	b.rod("steel", deck * mast, deck * (root_p.lerp(tip, 0.55) + Vector3(0, 0.8, 0)), 0.04, 4)
+	AnvilReclaimer.add(b, t, boom_pitch)
+	var mast := Vector3(-1.5, 12.9, 0)
+	var boom := Transform3D(Basis(Vector3.BACK, boom_pitch), AnvilReclaimer.HINGE)
+	for side: float in [-0.5, 0.5]:
+		b.rod("steel", t * (mast + Vector3(0, 0, side * 0.5)), t * (boom * Vector3(15.0, 0.75, side)), 0.045, 5)
+		b.rod("steel", t * (mast + Vector3(0, 0, side * 0.5)), t * (boom * Vector3(8.8, 0.9, side)), 0.045, 5)
 
 
 ## Each pair of wheels runs along X. Keep both rails just below the

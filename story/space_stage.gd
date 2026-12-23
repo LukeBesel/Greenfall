@@ -46,6 +46,14 @@ var _leaf_mat: StandardMaterial3D
 var _leaf_mesh: ArrayMesh
 ## The Cradle's reply never cuts inside or follows a pod. Choose before entering the tree.
 var orbit_only := false
+## Build this one set and no other ("" = all three). Choose before entering the tree.
+var only := ""
+## In play a whole stage in one frame stopped the game for 3 s on the second MacBook (most of it: thinning the
+## vault's plants). With this on, _ready() makes the empty stage alone and raise() builds the sets over many
+## frames; has_set() says which stand. Choose before entering the tree (Cine.prepare_stage does).
+var in_pieces := false
+var _built: Array[String] = []
+var _pano: PanoramaSkyMaterial
 ## [v9intro] Warm bounce light off the planet (fills the ark's belly, which was black on black).
 var fill: DirectionalLight3D
 ## [v9intro] Drifting specks around the camera in the space set: they give speed and depth to a
@@ -58,6 +66,8 @@ var _mote_pos: PackedVector3Array = PackedVector3Array()
 const MOTES: int = 110
 const MOTE_BOX: float = 46.0
 const GLOW_SHADER := preload("res://art/shaders/cine_glow.gdshader")
+## Twice the pixels, as two samples each did.
+const PLAY_SCALE: float = 1.4
 const PUFF_SHADER := preload("res://art/shaders/cine_puff.gdshader")
 const TRAIL_SHADER := preload("res://art/shaders/cine_trail.gdshader")
 
@@ -69,7 +79,14 @@ func _ready() -> void:
 	vp = SubViewport.new()
 	vp.world_3d = World3D.new()
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	vp.msaa_3d = Viewport.MSAA_2X
+	# Godot makes pipelines ahead only for the project's own antialiasing (none). A stage with another kind
+	# makes each of its own in the frame that first draws it: the film does that behind the loading screen,
+	# but in play it stopped the game for 0.65 s. There FXAA alone smooths the edges, or on the high presets
+	# more pixels do.
+	if not in_pieces:
+		vp.msaa_3d = Viewport.MSAA_2X
+	elif Settings.quality >= Settings.Quality.HIGH:
+		vp.scaling_3d_scale = PLAY_SCALE
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if RenderingServer.get_current_rendering_method() != "gl_compatibility" else Viewport.SCREEN_SPACE_AA_DISABLED  # [qafix] QA #35
 	vp.handle_input_locally = false
 	vp.gui_disable_input = true
@@ -77,10 +94,9 @@ func _ready() -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	var pano := PanoramaSkyMaterial.new()
-	pano.panorama = _stars()
-	pano.energy_multiplier = 1.0  # [g9film] the stars are drawn with their own range now (_stars)
-	sky.sky_material = pano
+	_pano = PanoramaSkyMaterial.new()
+	_pano.energy_multiplier = 1.0  # [g9film] the stars are drawn with their own range now (_stars)
+	sky.sky_material = _pano
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.32, 0.36, 0.45)
@@ -106,11 +122,71 @@ func _ready() -> void:
 	cam.far = 6000.0
 	vp.add_child(cam)
 	cam.current = true
-	_build_space()
-	if not orbit_only:
-		_build_vault()
-		_build_garden()
-	show_set("space")
+	_build_lights()
+	if in_pieces:
+		return
+	_pano.panorama = _stars()
+	for id: String in _wanted():
+		_build(id)
+	show_set(_wanted()[0])
+
+
+func _wanted() -> Array[String]:
+	if only != "":
+		return [only]
+	return ["space"] if orbit_only else ["space", "vault", "garden"]
+
+
+## Builds the sets over many frames, out of sight; for a stage that is `in_pieces`. The caller goes on
+## meanwhile and looks at has_set(). Freeing the stage ends it.
+func raise() -> void:
+	var img: Array[Image] = []
+	var task: int = BuildBudget.add_task(_paint_stars.bind(img), "stars")
+	while BuildBudget.running(task):
+		await get_tree().process_frame
+	_pano.panorama = ImageTexture.create_from_image(img[0])
+	await _piece()
+	for id: String in _wanted():
+		if id == "vault":
+			for plant: Array in VAULT_PLANTS + [VAULT_CAN]:
+				if AssetLib.has_model(str(plant[0])):
+					await AssetLib.lite_ahead(str(plant[0]), int(plant[2]))
+		await _build(id)
+		if _set == "":
+			show_set(id)
+		await _piece()
+
+
+func has_set(id: String) -> bool:
+	return id in _built
+
+
+func _build(id: String) -> void:
+	match id:
+		"space":
+			await _build_space()
+		"vault":
+			await _build_vault()
+		"garden":
+			_build_garden()
+	_sets[id].visible = _set == id
+	_built.append(id)
+
+
+## Between two pieces of a set: the next frame when the stage is built in pieces, else nothing at all.
+func _piece() -> void:
+	if in_pieces:
+		await get_tree().process_frame
+
+
+## The empty root of a set, hidden until the set stands.
+func _new_set(id: String, at := Vector3.ZERO) -> Node3D:
+	var root := Node3D.new()
+	root.position = at
+	root.visible = false
+	vp.add_child(root)
+	_sets[id] = root
+	return root
 
 
 # --- Sets ------------------------------------------------------------------------------
@@ -187,10 +263,7 @@ func set_fill(dir: Vector3) -> void:
 	fill.global_basis = Basis.looking_at(d, Vector3.UP if absf(d.y) < 0.95 else Vector3.RIGHT)
 
 
-func _build_space() -> void:
-	var root := Node3D.new()
-	vp.add_child(root)
-	_sets["space"] = root
+func _build_lights() -> void:
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-24, 52, 0)
 	sun.light_energy = 2.2
@@ -202,7 +275,12 @@ func _build_space() -> void:
 	fill.light_color = Color(0.85, 0.66, 0.5)
 	fill.light_energy = 0.3
 	fill.shadow_enabled = false
+	fill.light_cull_mask = 1
 	vp.add_child(fill)
+
+
+func _build_space() -> void:
+	var root: Node3D = _new_set("space")
 	_build_motes(root)
 	planet = MeshInstance3D.new()
 	var sm := SphereMesh.new()
@@ -217,7 +295,6 @@ func _build_space() -> void:
 	planet.position = Vector3(0, -PLANET_R - 60.0, -120.0)
 	planet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	planet.layers = 4  # [g9film] the planet's own bounce (`fill`) does not light the planet
-	fill.light_cull_mask = 1
 	root.add_child(planet)
 	atmo = MeshInstance3D.new()
 	var am := SphereMesh.new()
@@ -236,8 +313,12 @@ func _build_space() -> void:
 	atmo.material_override = amat
 	atmo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	planet.add_child(atmo)
+	await _piece()
 	ark = CradleShip.new()
+	ark.in_pieces = in_pieces
 	root.add_child(ark)
+	if in_pieces:
+		await ark.build()
 	if orbit_only:
 		return
 	pod = Intro.build_pod()
@@ -287,10 +368,7 @@ var _grow_pendant: Node3D
 
 
 func _build_vault() -> void:
-	var root := Node3D.new()
-	root.position = VAULT_AT
-	vp.add_child(root)
-	_sets["vault"] = root
+	var root: Node3D = _new_set("vault", VAULT_AT)
 	var dark := StandardMaterial3D.new()
 	dark.albedo_color = Color(0.12, 0.13, 0.15)
 	dark.metallic = 0.4
@@ -400,8 +478,10 @@ func _build_vault() -> void:
 	vsun.light_color = Color(1.0, 0.95, 0.88)
 	vsun.light_cull_mask = 2
 	root.add_child(vsun)
+	await _piece()
 	# Planting beds: two crescents left and right of the walkway, edged in white, full of plants.
 	_build_beds(root, soil, white)
+	await _piece()
 	# The planter table in the middle, the tray on it, the grow lamp over it.
 	_mesh(root, ProcMesh.cyl(0.36, 0.5, 0.74, 24), white, Vector3(0, 0.37, 0))
 	_mesh(root, ProcMesh.cyl(0.52, 0.52, 0.07, 24), white, Vector3(0, 0.775, 0))
@@ -428,9 +508,9 @@ func _build_vault() -> void:
 	var bulb_m: StandardMaterial3D = Mats.lamp(Color(1.0, 0.82, 0.6), 1.3)
 	_vault_lamp_mats.append(bulb_m)
 	_mesh(_grow_pendant, ProcMesh.cyl(0.16, 0.16, 0.02, 16), bulb_m, Vector3(0, -3.5, 0))
-	if AssetLib.has_model("watering_can_metal_01"):
+	if AssetLib.has_model(str(VAULT_CAN[0])):
 		var can := MeshInstance3D.new()
-		can.mesh = AssetLib.model_mesh_lite("watering_can_metal_01", 2500)
+		can.mesh = AssetLib.model_mesh_lite(str(VAULT_CAN[0]), int(VAULT_CAN[2]))
 		can.position = Vector3(-2.15, 0.0, 1.35)  # by the bed, clear of the close shots at the table
 		can.rotation.y = 2.2
 		can.scale = Vector3.ONE * (0.4 / maxf(0.1, AssetLib.model_aabb("watering_can_metal_01").size.y))
@@ -447,6 +527,7 @@ func _build_vault() -> void:
 	bay.scale = Vector3(1, 1, 0.82)
 	var bay_rim := _mesh(root, ProcMesh.torus(1.42, 1.56, 40, 6), Mats.lamp(Color(1.0, 0.7, 0.26), 0.35), Vector3(0, 0.03, 3.95))
 	bay_rim.scale = Vector3(1, 0.3, 0.86)
+	await _piece()
 	vault_pod = Intro.build_pod()
 	var gv: GlimBot = vault_pod.get_node_or_null(GlimDirector.STUCK_NAME) as GlimBot
 	if gv:  # [v4calm] in the ark he's awake, perched on Lumi's pod; dark only after the fall
@@ -456,6 +537,7 @@ func _build_vault() -> void:
 	vault_pod.position = Vector3(0, 0, 3.95)
 	root.add_child(vault_pod)
 	EscapePod.set_open(vault_pod, true)
+	await _piece()
 	var bay_lamp := OmniLight3D.new()
 	bay_lamp.light_color = Color(1.0, 0.86, 0.7)  # [g8film] was orange: Glim and the pod read pink under it
 	bay_lamp.light_energy = 0.7
@@ -512,18 +594,23 @@ func _build_vault() -> void:
 	alarm_light.position = Vector3(0, 4.0, 2.4)
 	root.add_child(alarm_light)
 	_build_vault_wind(root)
+	await _piece()
 	lumi = PatchModel.new()
 	root.add_child(lumi)
 	lumi.position = Vector3(0, 0.15, -1.1)
 	lumi.rotation.y = 0.0  # faces -Z by default; turned toward the tray by the cinematic
 
 
+## Model, its size beside the others, and how many triangles are plenty for it.
+const VAULT_PLANTS: Array[Array] = [["fern_02", 1.5, 2500], ["shrub_01", 1.0, 2500], ["shrub_02", 1.0, 2500], ["pine_sapling_small", 1.3, 2500],
+	["periwinkle_plant", 1.6, 2000], ["flower_gazania", 1.5, 1500]]  # [g8film] no grass cards: cut down to a lite mesh they drew as flat green boards
+const VAULT_CAN: Array = ["watering_can_metal_01", 1.0, 2500]
+
+
 ## The planting beds and what grows in them (each plant its own node, so the wind can bend it).
 func _build_beds(root: Node3D, soil: StandardMaterial3D, _white: Material) -> void:
-	var kinds: Array = [["fern_02", 1.5, 2500], ["shrub_01", 1.0, 2500], ["shrub_02", 1.0, 2500], ["pine_sapling_small", 1.3, 2500],
-		["periwinkle_plant", 1.6, 2000], ["flower_gazania", 1.5, 1500]]  # [g8film] no grass cards: cut down to a lite mesh they drew as flat green boards
 	var meshes: Array = []
-	for k: Array in kinds:
+	for k: Array in VAULT_PLANTS:
 		if AssetLib.has_model(str(k[0])):
 			meshes.append([AssetLib.model_mesh_lite(str(k[0]), int(k[2])), float(k[1])])
 	var rng := RandomNumberGenerator.new()
@@ -860,10 +947,10 @@ static func build_tray() -> Node3D:
 
 
 func _build_garden() -> void:
-	var root := Node3D.new()
-	root.position = GARDEN_AT
-	vp.add_child(root)
-	_sets["garden"] = root
+	var root: Node3D = _new_set("garden", GARDEN_AT)
+	if only == "garden":  # else the vault's Lumi comes over
+		lumi = PatchModel.new()
+		root.add_child(lumi)
 	var grass := StandardMaterial3D.new()
 	grass.albedo_color = Color(0.32, 0.55, 0.22)
 	grass.roughness = 0.95
@@ -945,6 +1032,14 @@ func _mesh(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3) -> MeshInsta
 ## bright, and they thicken a little along a faint band. (It was nine thousand dots of much the
 ## same brightness at 2.3 times the energy, which read as a printed pattern behind everything.)
 static func _stars() -> ImageTexture:
+	return ImageTexture.create_from_image(_star_image())
+
+
+static func _paint_stars(out: Array[Image]) -> void:
+	out.append(_star_image())
+
+
+static func _star_image() -> Image:
 	var w: int = 4096
 	var h: int = 2048
 	var img := Image.create(w, h, false, Image.FORMAT_RGB8)
@@ -969,7 +1064,7 @@ static func _stars() -> ImageTexture:
 			for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 				var q := Vector2i(posmod(x + o.x, w), clampi(y + o.y, 0, h - 1))
 				img.set_pixelv(q, img.get_pixelv(q) + c * 0.18)
-	return ImageTexture.create_from_image(img)
+	return img
 
 
 # --- Camera -----------------------------------------------------------------------------
@@ -1428,6 +1523,8 @@ func _build_motes(root: Node3D) -> void:
 
 
 func _update_motes(delta: float) -> void:
+	if _motes == null:
+		return
 	var on: bool = _set == "space" and motes_on
 	_motes.visible = on
 	if not on:

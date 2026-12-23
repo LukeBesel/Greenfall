@@ -1,7 +1,7 @@
 class_name OchreExcavator
 extends RefCounted
-## [planet-ochre] A towering bucket-wheel excavator (~48 m tall, ~90 m long), built from boxes and
-## merged per material. Local frame: origin on the ground under the turntable, +X along the boom,
+## [planet-ochre] A towering bucket-wheel excavator (~48 m tall, ~90 m long): the body and
+## the wheel are modelled (below), the lattice booms and the mast merged per material. Local frame: origin on the ground under the turntable, +X along the boom,
 ## crawlers along Z.
 ##   "working": crawlers, house, mast and counterweight always; the boom slumps with its wheel
 ##               dug into the ground while ruined, and is raised once the base is fixed up.
@@ -63,67 +63,19 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		n.transform = xf
 		(groups[g] as Node3D).add_child(n)
 		nodes[g] = n
+	var look: String = _look(mats)
+	mats = mats.duplicate()
+	mats["paint"] = _lattice_paint(look, mats["paint"])
 	var paint: Material = mats["paint"]
 	var steel: Material = mats["steel"]
 	var dark: Material = mats["dark"]
 	var base := OchreProps.Batch.new()
-	# Crawlers, frame and turntable.
-	for x: float in [-4.6, 4.6]:
-		# Track frame, idlers, rollers and a belt of grousered pads.
-		base.box(Vector3(x, 1.7, 0), Vector3(2.4, 2.2, 18.0), steel)
-		for z: float in [-9.0, 9.0]:
-			base.add(OchreProps.kcyl(1.7, 1.7, 3.7, 14), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 1.7, z)), dark)
-		for z: int in 6:
-			base.add(OchreProps.kcyl(0.55, 0.55, 3.0, 10), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 0.75, -6.5 + z * 2.6)), steel)
-		for i: int in 26:
-			var zz: float = -8.4 + i * 0.68
-			base.box(Vector3(x, 0.18, zz), Vector3(3.8, 0.36, 0.6), dark)
-			base.box(Vector3(x, 3.22, zz), Vector3(3.8, 0.36, 0.6), dark)
-		for i: int in 8:
-			var a: float = PI * 0.5 + PI * i / 7.0
-			for zs: float in [-9.0, 9.0]:
-				var o := Vector3(0, sin(a), cos(a) * signf(zs)) * 1.75
-				base.box(Vector3(x, 1.7, zs) + o, Vector3(3.8, 0.5, 0.5), dark, Basis(Vector3.RIGHT, -a * signf(zs)))
-	base.box(Vector3(0, 3.9, 0), Vector3(12.0, 1.4, 12.0), steel)
-	base.add(OchreProps.kcyl(6.4, 6.8, 1.6, 20), ProcMesh.xf(Vector3(0, 5.4, 0)), steel)
-	# House, roof machinery, cab, walkways.
-	base.box(Vector3(-1.5, 10.6, 0), Vector3(15.0, 9.0, 10.5), paint)
-	base.box(Vector3(-3.0, 16.6, 0), Vector3(8.5, 3.0, 7.5), paint)
-	base.box(Vector3(6.6, 12.2, 5.8), Vector3(3.4, 3.2, 3.2), paint)
-	base.box(Vector3(8.35, 12.6, 5.8), Vector3(0.1, 1.6, 2.6), mats["glass"])
-	base.box(Vector3(6.6, 12.6, 7.42), Vector3(2.8, 1.5, 0.08), mats["glass"])
-	base.box(Vector3(7.0, 13.95, 5.8), Vector3(4.2, 0.18, 3.8), dark)
-	base.box(Vector3(-1.5, 6.3, 5.6), Vector3(16.0, 0.25, 1.4), steel)
-	# Walkways with handrails round the house, a stair down to the crawlers, ducts, stacks, vents.
-	for side: float in [-1.0, 1.0]:
-		base.box(Vector3(-1.5, 15.2, side * 5.95), Vector3(15.6, 0.2, 1.2), steel)
-		for i: int in 9:
-			base.box(Vector3(-9.0 + i * 1.9, 15.8, side * 6.5), Vector3(0.08, 1.1, 0.08), steel)
-		base.box(Vector3(-1.5, 16.35, side * 6.5), Vector3(15.6, 0.08, 0.08), steel)
-		base.box(Vector3(-1.5, 15.85, side * 6.5), Vector3(15.6, 0.06, 0.06), steel)
-	for i: int in 14:
-		base.box(Vector3(-8.5 + i * 0.55, 6.1 - i * 0.42, 6.9), Vector3(0.5, 0.08, 1.0), steel)
-	base.beam(Vector3(-8.7, 6.3, 7.45), Vector3(-1.2, 0.4, 7.45), 0.12, steel)
-	base.beam(Vector3(-8.7, 7.3, 7.45), Vector3(-1.2, 1.4, 7.45), 0.06, steel)
-	for i: int in 3:
-		base.add(OchreProps.kcyl(0.45, 0.5, 4.5, 10), ProcMesh.xf(Vector3(-6.5 + i * 1.5, 20.2, -2.5)), dark)
-	base.add(OchreProps.kcyl(0.4, 0.4, 13.0, 10), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-1.5, 9.0, -5.55)), steel)
-	base.add(OchreProps.kcyl(0.4, 0.4, 13.0, 10), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-1.5, 11.0, -5.55)), steel)
-	for i: int in 5:
-		base.box(Vector3(-7.5 + i * 3.0, 12.5, 5.3), Vector3(1.6, 2.4, 0.1), dark)
-		for k: int in 5:
-			base.box(Vector3(-7.5 + i * 3.0, 11.6 + k * 0.45, 5.37), Vector3(1.4, 0.06, 0.06), steel)
-	# Hazard chevrons on the counterweight and the crawler ends.
-	for i: int in 9:
-		base.box(Vector3(-35.56, 14.0, -2.8 + i * 0.7), Vector3(0.06, 2.4, 0.32), dark if i % 2 == 0 else paint, Basis(Vector3.RIGHT, 0.55))
-		base.box(Vector3(-35.56, 17.6, -2.8 + i * 0.7), Vector3(0.06, 2.4, 0.32), paint if i % 2 == 0 else dark, Basis(Vector3.RIGHT, -0.55))
-	for i: int in 9:
-		base.box(Vector3(-9.0 + i * 1.9, 13.7, -5.3), Vector3(0.12, 4.0, 0.12) if i % 2 == 0 else Vector3(1.0, 0.5, 0.06), dark)
-	# Counterweight boom and its block (behind the house).
+	_model(nodes["always"], "Body", look)
+	_body_solid(nodes["always"])
+	# Counterweight boom (behind the house; its block is part of the model).
 	var cw0 := Vector3(-8.0, 12.5, 0)
 	var cw1 := Vector3(-30.0, 17.0, 0)
 	_truss(base, cw0, cw1, 1.4, paint, steel, 1.0)
-	base.box(cw1 + Vector3(-2.0, -1.5, 0), Vector3(7.0, 6.0, 6.5), mats["concrete"])
 	# Discharge conveyor boom, slung off the back to one side.
 	var dc0 := Vector3(-6.0, 7.5, 5.5)
 	var dc1 := Vector3(-34.0, 4.0, 19.0)
@@ -161,7 +113,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 			var brk: Vector3 = PIVOT + Vector3(cos(deg_to_rad(-12.0)), sin(deg_to_rad(-12.0)), 0) * 14.0
 			_truss(bb, PIVOT, brk, 1.7, paint, steel, 1.55)
 			root = brk + Vector3(1.0, -1.5, 1.5)
-			tip = Vector3(root.x + 27.0, 1.6, root.z + 8.0)
+			tip = Vector3(root.x + 16.0, 1.6, root.z + 5.0)
 		_truss(bb, root, tip, 1.7, paint, steel, 1.2)
 		bb.box(tip + Vector3(-1.0, 0, 1.4), Vector3(4.0, 3.0, 1.2), steel)
 		if kind != "fallen":
@@ -172,23 +124,32 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		for mi: MeshInstance3D in bb.flush(nodes[g], true, 1600.0):
 			if mi.material_override == paint:
 				(out["paint"] as Array).append(mi)
-		var wheel := Node3D.new()
+		var woken: bool = str(mats.get("kit_state", "repaired")) != "broken"
+		var wheel: Node3D = OchreMotion.spinner(Vector3.BACK, -0.1) if kind == "fallen" and woken else Node3D.new()
 		wheel.name = "Wheel"
 		wheel.position = tip + Vector3(0, 0, 3.6)
 		if kind == "fallen":
-			wheel.position = tip + Vector3(3.0, 1.2, 4.0)
-			wheel.rotation = Vector3(deg_to_rad(84.0), deg_to_rad(10.0), 0.0)
-			# The teeth and planter rims extend beyond the ring. The two
-			# warning boards beside them stand another four metres out.
+			# The Fallen Wheel: the wheel did not fall flat. While the base is ruined it stands on
+			# its rim where the boom dropped it, a third of it under the sand, leaning. Woken, it
+			# hangs clear of the ground in a cradle of two A-frames and turns, about a minute a turn.
+			var lift: float = WHEEL_R + 3.1 if woken else WHEEL_R * 0.55
+			wheel.position = Vector3(tip.x + 4.5, lift, tip.z + 4.2)
+			wheel.rotation = Vector3.ZERO if woken else Vector3(deg_to_rad(-13.0), deg_to_rad(6.0), deg_to_rad(8.0))
+			out["wheel_at"] = xf * wheel.position
+			# The buckets reach past the rim; leave room for Lumi to pass beside them.
 			(groups[g] as Node3D).set_meta("guide_disc", {
-				"center": xf * wheel.position, "radius": (WHEEL_R + 2.25) * xf.basis.x.length() + 4.0})
+				"center": xf * Vector3(wheel.position.x, 0, wheel.position.z), "radius": (WHEEL_R + 2.25) * xf.basis.x.length() + 2.0})
+			if woken:
+				_cradle(nodes[g], wheel.position, mats)
 		(nodes[g] as Node3D).add_child(wheel)
-		_wheel(wheel, mats, kind == "fallen" or g == "ruin", rng)
+		_wheel(wheel, "Ruin" if g == "ruin" else look, not (kind == "fallen" and woken))
+		if kind == "fallen" and woken:
+			for mi: Node in wheel.get_children():
+				mi.set_meta("no_collide", true)  # it turns: a still collider would not match it
+			(nodes[g] as Node3D).add_child(_wheel_block(wheel.position))
 		if g == "up":
 			(out["wheels"] as Array).append(wheel)
 			_wheel_future(wheel, mats, true)
-		if kind == "fallen":
-			_wheel_future(wheel, mats, false)
 	# Futuristic: wind-catcher tower, roof planters, vines along the raised boom.
 	var fb := OchreProps.Batch.new()
 	var terra: Material = mats["terra"]
@@ -217,33 +178,145 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 	return out
 
 
-## The wheel: two rims, spokes, a hub and the buckets (a few lost while ruined).
-static func _wheel(wheel: Node3D, mats: Dictionary, ruined: bool, rng: RandomNumberGenerator) -> void:
+## The woken wheel's cradle: an A-frame each side of the wheel carrying the axle in a bearing
+## block, cross-tied at the feet, on concrete pads. Painted like the machine.
+static func _cradle(node: Node3D, hub: Vector3, mats: Dictionary) -> void:
 	var b := OchreProps.Batch.new()
-	var segs: int = 24
-	for side: float in [-1.3, 1.3]:
-		for i: int in segs:
-			var a0: float = TAU * i / segs
-			var a1: float = TAU * (i + 1) / segs
-			b.beam(Vector3(cos(a0), sin(a0), 0) * WHEEL_R + Vector3(0, 0, side), Vector3(cos(a1), sin(a1), 0) * WHEEL_R + Vector3(0, 0, side), 0.55, mats["paint"])
-		for k: int in 8:
-			var a: float = TAU * k / 8.0
-			b.beam(Vector3(0, 0, side * 0.6), Vector3(cos(a), sin(a), 0) * (WHEEL_R - 0.3) + Vector3(0, 0, side), 0.4, mats["steel"])
-	b.add(OchreProps.kcyl(1.6, 1.6, 3.6, 14), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3.ZERO), mats["steel"])
+	for side: float in [-1.0, 1.0]:
+		var top: Vector3 = hub + Vector3(0, 0, side * 3.0)
+		for sx: float in [-1.0, 1.0]:
+			var foot := Vector3(hub.x + sx * 5.2, 0.5, hub.z + side * 4.4)
+			b.beam(foot, top, 0.7, mats["paint"])
+			b.box(Vector3(foot.x, 0.25, foot.z), Vector3(2.2, 1.0, 2.2), mats["concrete"])
+		b.beam(Vector3(hub.x - 5.2, 0.9, hub.z + side * 4.4), Vector3(hub.x + 5.2, 0.9, hub.z + side * 4.4), 0.4, mats["steel"])
+		b.beam(Vector3(hub.x - 2.6, WHEEL_R * 0.5 + 0.9, hub.z + side * 3.7), Vector3(hub.x + 2.6, WHEEL_R * 0.5 + 0.9, hub.z + side * 3.7), 0.35, mats["steel"])
+		b.box(top, Vector3(2.0, 2.0, 1.3), mats["steel"])
+		b.add(OchreProps.kcyl(0.75, 0.75, 1.6, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), top), mats["dark"])
+	b.add(OchreProps.kcyl(0.5, 0.5, 6.4, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), hub), mats["dark"])
+	b.flush(node, true, 1600.0)
+
+
+## What stops Lumi and the robots at the turning wheel (its own meshes turn, so they carry no
+## collider): a still slab the wheel's size and thickness, square below the axle so there is no
+## wedge to roll into under the rim, and a block over the cradle's feet and ties so nothing can
+## get in between the wheel and its frames. Solid from both sides; never drawn (no render layer).
+static func _wheel_block(hub: Vector3) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r: float = WHEEL_R + 2.3
+	var half: float = 1.9
+	var ring := PackedVector2Array([Vector2(hub.x + r, -1.5)])
+	for k: int in 13:
+		var a: float = PI * k / 12.0
+		ring.append(Vector2(hub.x + cos(a) * r, hub.y + sin(a) * r))
+	ring.append(Vector2(hub.x - r, -1.5))
+	var tri := func(a: Vector3, b: Vector3, c: Vector3) -> void:
+		for v: Vector3 in [a, b, c, a, c, b]:
+			st.add_vertex(v)
+	for k: int in ring.size():
+		var p: Vector2 = ring[k]
+		var q: Vector2 = ring[(k + 1) % ring.size()]
+		for sz: float in [-half, half]:
+			tri.call(Vector3(hub.x, hub.y, hub.z + sz), Vector3(p.x, p.y, hub.z + sz), Vector3(q.x, q.y, hub.z + sz))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z - half), Vector3(q.x, q.y, hub.z + half))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z + half), Vector3(p.x, p.y, hub.z + half))
+	# The block over the cradle's feet.
+	var lo := Vector3(hub.x - 6.5, -1.5, hub.z - 5.7)
+	var hi := Vector3(hub.x + 6.5, 1.5, hub.z + 5.7)
+	var c8: Array[Vector3] = []
+	for i: int in 8:
+		c8.append(Vector3(hi.x if i & 1 else lo.x, hi.y if i & 2 else lo.y, hi.z if i & 4 else lo.z))
+	for f: Array in [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]:
+		tri.call(c8[f[0]], c8[f[1]], c8[f[2]])
+		tri.call(c8[f[0]], c8[f[2]], c8[f[3]])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "WheelBlock"
+	mi.mesh = st.commit()
+	mi.layers = 0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+
+## The wheel round its axle (local Z): the model and, unless it turns, a plain solid in its shape.
+static func _wheel(wheel: Node3D, look: String, solid: bool) -> void:
+	_model(wheel, "Wheel", look)
+	if not solid:
+		return
+	var b := OchreProps.Batch.new()
+	var m: Material = OchreSites.mat("dark")
 	for k: int in 16:
-		if ruined and rng.randf() < 0.25:
-			continue
 		var a: float = TAU * k / 16.0
-		var rad := Vector3(cos(a), sin(a), 0)
-		var tan := Vector3(-sin(a), cos(a), 0)
-		var bs := Basis(tan, rad, Vector3(0, 0, 1))
-		b.box(rad * (WHEEL_R + 0.6), Vector3(2.6, 1.8, 3.0), mats["dark"], bs)
-		b.box(rad * (WHEEL_R + 0.2) - tan * 1.2, Vector3(0.3, 2.4, 3.1), mats["paint"], bs)
-		b.box(rad * (WHEEL_R + 1.5) + tan * 1.1, Vector3(0.5, 0.35, 3.2), mats["steel"], bs)
-		b.beam(rad * (WHEEL_R - 0.4), rad * (WHEEL_R + 1.3) - tan * 1.3, 0.12, mats["steel"])
-		for t: int in 3:
-			b.add(OchreProps.kcyl(0.05, 0.22, 0.8, 4), Transform3D(bs, rad * (WHEEL_R + 1.8) + tan * 1.0 + Vector3(0, 0, -0.9 + t * 0.9)), mats["steel"])
-	b.flush(wheel, true, 1600.0)
+		var bs := Basis(Vector3(-sin(a), cos(a), 0), Vector3(cos(a), sin(a), 0), Vector3(0, 0, -1))
+		b.box(bs.y * (WHEEL_R + 0.5), Vector3(2.6, 2.4, 3.1), m, bs)
+		if k % 2 == 0:
+			b.box(bs.y * WHEEL_R * 0.5, Vector3(0.8, WHEEL_R, 2.7), m, bs)
+	_add_solid(b, wheel, "WheelSolid")
+
+
+# --- The model (assets/yard/excavator.glb, tools/yard_build/machines/excavator.py) -----------------------
+
+const GLB: String = "res://assets/yard/excavator.glb"
+## Full detail up to this many metres.
+const NEAR_M: float = 110.0
+static var _paints: Dictionary = {}
+
+
+## Which finish of the model goes with these materials: "Ruin", "Future" or "" (cleaned).
+static func _look(mats: Dictionary) -> String:
+	if str(mats.get("kit_state", "repaired")) == "broken" or mats["paint"] == OchreSites.mat("paint_ruin"):
+		return "Ruin"
+	return "Future" if mats["paint"] == OchreSites.mat("paint_future") else ""
+
+
+## The booms, the mast and the cradle in the model's own rig yellow (the cream finish has its own).
+static func _lattice_paint(look: String, given: Material) -> Material:
+	if look == "Future":
+		return given
+	if not _paints.has(look):
+		var m: Material
+		if look == "Ruin":
+			m = Mats.worn_paint(Color(0.6, 0.38, 0.13), 0.5, 0.9, 3.0, 0.9)
+		else:
+			m = Mats.worn_paint(Color(0.74, 0.46, 0.06), 0.95, 0.15, 3.0, 0.4)
+		_paints[look] = m
+	return _paints[look]
+
+
+static func _model(parent: Node3D, part: String, look: String) -> void:
+	var node := YardModels.machine(parent, GLB, part + look, NEAR_M)
+	YardArt.set_powered(node, look != "Ruin")
+	node.set_meta("no_collide", true)
+	for far: Node in node.get_children():
+		far.set_meta("no_collide", true)
+
+
+## What Lumi and the robots meet at the body: a few boxes, never drawn.
+static func _body_solid(node: Node3D) -> void:
+	var b := OchreProps.Batch.new()
+	var m: Material = OchreSites.mat("dark")
+	for x: float in [-4.6, 4.6]:
+		b.box(Vector3(x, 1.7, 0), Vector3(3.8, 3.4, 17.6), m)
+		for z: float in [-8.7, 8.7]:
+			b.add(OchreProps.kcyl(1.65, 1.65, 3.7, 14), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(x, 1.72, z)), m)
+	b.box(Vector3(0, 4.0, 0), Vector3(13.4, 1.4, 8.8), m)
+	b.add(OchreProps.kcyl(6.3, 6.3, 1.6, 20), ProcMesh.xf(Vector3(0, 5.3, 0)), m)
+	b.box(Vector3(-1.5, 10.6, 0), Vector3(15.0, 9.0, 10.5), m)
+	b.box(Vector3(-3.0, 16.6, 0), Vector3(8.5, 3.0, 7.5), m)
+	b.box(Vector3(6.6, 12.2, 6.2), Vector3(3.4, 3.2, 2.5), m)
+	for side: float in [-1.0, 1.0]:
+		b.box(Vector3(-1.5, 15.15, side * 5.95), Vector3(15.4, 0.2, 1.25), m)
+		b.box(Vector3(-1.5, 6.05, side * 6.0), Vector3(15.4, 0.2, 1.25), m)
+	for i: int in 14:  # the stair
+		b.box(Vector3(-8.35 + i * 0.52, 5.85 - i * 0.41, 7.15), Vector3(0.55, 0.42, 1.0), m)
+	b.box(Vector3(-32.0, 15.5, 0), Vector3(7.2, 6.4, 6.6), m)
+	_add_solid(b, node, "BodySolid")
+
+
+static func _add_solid(b: OchreProps.Batch, parent: Node3D, nm: String) -> void:
+	for mi: MeshInstance3D in b.flush(parent, false):
+		mi.name = nm
+		mi.layers = 0
 
 
 ## Futuristic wheel: greenery spilling from every bucket and cream sail vanes between the spokes.
@@ -271,7 +344,7 @@ static func _wheel_future(wheel: Node3D, mats: Dictionary, vanes: bool) -> void:
 			holder.add_child(mi)
 
 
-## Kit detail layer (art/kit): bolt rows on the house panels, decals (Ledger label, number,
+## Kit detail layer (art/kit): decals (Ledger label, number,
 ## warnings, chevrons), cab and walkway trim lights and a mast beacon (lit only when not broken),
 ## grab rails by the stair. One extra MeshInstance3D.
 static func _kit_detail(node: Node3D, kind: String, state: String, seed_v: int) -> void:
@@ -280,14 +353,10 @@ static func _kit_detail(node: Node3D, kind: String, state: String, seed_v: int) 
 	for side: float in [-1.0, 1.0]:
 		var z: float = side * 5.28
 		var rot := Vector3(0, 0 if side > 0 else 180, 0)
-		for row: int in 3:
-			for i: int in 14:
-				b.add("dark_steel", KitMesh.bolt(0.05, 0.05), KitMesh.xf(Vector3(-8.5 + i * 1.08, 7.0 + row * 3.6, z), Vector3(90 * side, 0, 0)))
-		b.decal("logo", Vector2(2.6, 2.6), KitMesh.xf(Vector3(-5.0, 11.5, z + side * 0.02), rot))
-		b.decal("num_0%d" % (1 + seed_v % 6), Vector2(1.8, 1.8), KitMesh.xf(Vector3(2.5, 11.5, z + side * 0.02), rot))
-		b.decal("warn", Vector2(1.1, 1.0), KitMesh.xf(Vector3(5.8, 8.0, z + side * 0.02), rot))
-		b.decal("chevrons", Vector2(4.0, 0.9), KitMesh.xf(Vector3(-1.5, 6.6, z + side * 0.02), rot))
-	b.decal("label_scrap", Vector2(4.2, 1.05), KitMesh.xf(Vector3(-1.5, 14.0, 5.3)))
+		b.decal("logo", Vector2(2.3, 2.3), KitMesh.xf(Vector3(-4.7, 10.7, z + side * 0.02), rot))
+		b.decal("num_0%d" % (1 + seed_v % 6), Vector2(1.7, 1.7), KitMesh.xf(Vector3(1.7, 10.7, z + side * 0.02), rot))
+		b.decal("warn", Vector2(0.9, 0.82), KitMesh.xf(Vector3(5.3, 8.0, z + side * 0.02), rot))
+	b.decal("label_scrap", Vector2(4.2, 1.05), KitMesh.xf(Vector3(-3.0, 17.35, 3.84)))
 	if kind != "fallen":
 		b.box("trim:warm", Vector3(3.2, 0.08, 0.08), KitMesh.xf(Vector3(6.6, 13.9, 7.45)))
 		b.box("trim:cool", Vector3(15.4, 0.06, 0.06), KitMesh.xf(Vector3(-1.5, 15.32, 6.5)))
@@ -295,7 +364,6 @@ static func _kit_detail(node: Node3D, kind: String, state: String, seed_v: int) 
 		b.add("trim:red", KitMesh.bevel_cylinder(0.35, 0.4, 0.05, 10), KitMesh.xf(Vector3(-4.0, 48.2, 0)))
 		for z: float in [-1.1, 1.1]:
 			b.add("trim:white", KitMesh.bevel_cylinder(0.3, 0.2, 0.04, 10), KitMesh.xf(Vector3(8.4, 12.0, 4.6 + z), Vector3(0, 0, -90)))
-	KitProps.railing(b, Transform3D.IDENTITY, Vector3(-8.7, 6.4, 7.6), Vector3(-1.2, 0.5, 7.6), 1.0, "paint:rail", state)
 	if broken:
 		KitProps.debris(b, KitMesh.xf(Vector3(0, 0, 0)), 14.0, 22)
 	var mi: MeshInstance3D = KitMesh.instance(b, state, not broken)
@@ -303,24 +371,16 @@ static func _kit_detail(node: Node3D, kind: String, state: String, seed_v: int) 
 	node.add_child(mi)
 
 
-## The same layer for a haul truck: bolts on the bed ribs, decals on the doors and bed, cab
-## marker lights and headlamps (dark when broken). xf is the truck's transform in `node`.
+## The marks on a haul truck: the Ledger's logo on a side plate of the bed and the truck's
+## number on another. xf is the truck's transform in `node`.
 static func truck_detail(node: Node3D, xf: Transform3D, state: String, seed_v: int) -> void:
 	var b := KitMesh.Builder.new(9500 + seed_v, OchreSites.KIT_PALETTE, state)
 	var broken: bool = state == "broken"
-	for z: float in [-2.66, 2.66]:
-		var rot := Vector3(0, 0 if z > 0 else 180, 0)
-		for i: int in 6:
-			for k: int in 3:
-				b.add("dark_steel", KitMesh.bolt(0.04, 0.04), xf * KitMesh.xf(Vector3(-4.8 + i * 1.45, 3.5 + k * 0.7, z), Vector3(90 * signf(z), 0, 0)))
-		b.decal("logo", Vector2(1.4, 1.4), xf * KitMesh.xf(Vector3(-1.2, 4.3, z + signf(z) * 0.03), rot))
-		b.decal("num_0%d" % (1 + seed_v % 6), Vector2(0.9, 0.9), xf * KitMesh.xf(Vector3(4.2, 3.9, z * 0.84 + signf(z) * 0.03), rot))
-	b.decal("chevrons", Vector2(4.2, 0.6), xf * KitMesh.xf(Vector3(5.74, 2.0, 0), Vector3(0, 90, 0)))
-	for z: float in [-1.8, 1.8]:
-		b.add("trim:white", KitMesh.bevel_cylinder(0.22, 0.12, 0.03, 10), xf * KitMesh.xf(Vector3(5.72, 2.6, z), Vector3(0, 0, -90)))
-	for z: float in [0.4, 1.2, 2.0]:
-		b.add("trim:warm", KitMesh.bevel_cylinder(0.07, 0.08, 0.02, 8), xf * KitMesh.xf(Vector3(4.2, 4.72, z)))
+	var bed: Transform3D = xf * OchreHaulTruck.bed(broken)
+	for side: float in [-1.0, 1.0]:
+		var rot := Vector3(0, 0 if side > 0 else 180, 0)
+		b.decal("logo", Vector2(1.05, 1.05), bed * KitMesh.xf(Vector3(1.775, 1.2, side * 2.585), rot))
+		b.decal("num_0%d" % (1 + seed_v % 6), Vector2(0.95, 0.95), bed * KitMesh.xf(Vector3(-2.1, 0.95, side * 2.585), rot))
 	var mi: MeshInstance3D = KitMesh.instance(b, state, not broken)
 	mi.name = "TruckKitDetail"
 	node.add_child(mi)
-
