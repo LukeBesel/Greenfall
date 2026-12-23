@@ -15,7 +15,6 @@ extends Node
 const RIPPLE_SPEED: float = 5.0  ## matches ground_pbr.gdshader ripple_speed
 const ROBOT_CYAN := FxPalette.MARK  # [fx] cyan is Lumi's alone (docs/ART_DIRECTION.md): a new robot's marks are amber
 
-static var _parts_mesh: ArrayMesh
 
 var world: Node
 var _pending_robot: String = ""
@@ -82,76 +81,7 @@ static func hex_done(center: Vector3, radius: float, gain: BigNum) -> void:
 	Vfx.sweep(center, radius, CleanTrail.WIPE_M_S, FxPalette.dust(0.3), false)
 	if gain != null and gain.to_float() > 0.0:
 		Vfx.float_text(center + u * 1.2, "+" + Settings.fmt(gain), CurrencyCluster.gain_color(), 0.7, 1.0)
-
-
-## A gear over the chest for Parts Lumi's scoop earned.
-## The player owns the effect so leaving the world also cancels its tween.
-static func parts_paid(patch: Patch, paid: float) -> Tween:
-	if not patch.is_inside_tree() or not patch.model:
-		return null
-	if paid <= 0.0 or Currencies.planet_id() != Currencies.VERDANCE or patch.has_node("SalvagePayment"):
-		return null  # one gear for a burst of finds, each still credited separately
-	var mi := MeshInstance3D.new()
-	mi.name = "SalvagePayment"
-	patch.add_child(mi)
-	var tw := mi.create_tween()
-	var still := Settings.reduced_motion
-	mi.mesh = _parts_gear()
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var cam := patch.get_viewport().get_camera_3d()
-	var right := cam.global_basis.x if cam else patch.global_basis.x
-	mi.global_position = patch.global_position + patch.up() * 1.35 + right * 0.5
-	tw.tween_interval(0.65 if still else 0.3)
-	if not still:
-		tw.tween_property(mi, "position", patch.model.chest_point, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_callback(mi.queue_free)
-	return tw
-
-
-## One opaque surface, a round open bore and eight chunky teeth. The slight offset of
-## the back rim shows the thickness even when the face is square to the camera.
-static func _parts_gear() -> ArrayMesh:
-	if _parts_mesh:
-		return _parts_mesh
-	const TOOTH := [-0.32, -0.19, 0.19, 0.32]
-	const STEPS := 8 * 4
-	const PROFILE := 6
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var gold := Color("#ffbd3b")
-	var edge := Color("#fff1bd")
-	var shade := Color("#864311")
-	for i: int in STEPS:
-		var a := TAU / 8.0 * (floori(i / 4.0) + float(TOOTH[i % 4]))
-		var v := Vector3(cos(a), sin(a), 0.0)
-		var radius := 0.24 if i % 4 in [1, 2] else 0.172
-		var back := Vector3(0.012, -0.025, -0.06)
-		var points := [v * 0.071 + back, v * 0.071, v * 0.093, v * (radius - 0.019),
-			v * radius + back * 0.14, v * radius + back]
-		var light := clampf((v.y - v.x) * 0.65, 0.0, 1.0)
-		var colors := [shade, Color("#a5540f"), edge, gold, gold.lerp(edge, light), shade]
-		for j: int in PROFILE:
-			st.set_color(colors[j])
-			st.add_vertex(points[j])
-	for i: int in STEPS:
-		var a := i * PROFILE
-		var b := (i + 1) % STEPS * PROFILE
-		for j: int in PROFILE:
-			var a0 := a + j
-			var a1 := a + (j + 1) % PROFILE
-			var b0 := b + j
-			var b1 := b + (j + 1) % PROFILE
-			for idx: int in [a0, b0, b1, a0, b1, a1]:
-				st.add_index(idx)
-	_parts_mesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.billboard_keep_scale = true
-	_parts_mesh.surface_set_material(0, mat)
-	return _parts_mesh
+		CoinFlight.fly(center + u * 1.2, gain.to_float(), CoinFlight.FEW_CUBES)
 
 
 ## Only the presentation travels. The bin has already paid for the load, even if Lumi leaves.
@@ -211,7 +141,7 @@ static func bale_sold(at: Vector3, up: Vector3, value: BigNum, perfect: bool, cr
 static func crew_sale(at: Vector3, paid: float) -> bool:
 	if not CoinFlight.receipt(at, paid, true):
 		return false
-	CoinFlight.fly(at, paid)
+	CoinFlight.fly(at, paid, CoinFlight.FEW_CUBES)
 	if not Settings.reduced_motion:
 		Vfx.burst("dust", at, FxPalette.dust(0.35), 0.4)
 	return true

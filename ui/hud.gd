@@ -39,6 +39,8 @@ var goals: GoalsPanel
 var lumi: LumiLevel
 
 var _root: Control
+var _plate_skin := ""
+var _plate_style: Variant
 var _currency: CurrencyCluster
 var _district: VBoxContainer
 const PinnedGoal := preload("res://ui/pinned_goal.gd")
@@ -211,7 +213,7 @@ func _build_top_right() -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_right.add_child(vb)
 	_district_card = PanelContainer.new()
-	ObjectiveCard.frame(_district_card, true)
+	ObjectiveCard.quiet_frame(_district_card)
 	_district_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_district_card.custom_minimum_size = Vector2(ChecklistCard.W, 0)
 	_district_card.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -513,8 +515,19 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 	Hitch.mark("hud planet %", ht)
 
 
+## The plates' underline is Lumi's own light: draw it again when the player changes the look.
+func _match_look() -> void:
+	var style: Variant = GameState.flags.get("lumi_style")
+	var skin := Designs.current()
+	if skin != _plate_skin or not is_same(style, _plate_style):
+		_plate_skin = skin
+		_plate_style = style
+		get_tree().call_group(ObjectiveCard.QUIET, "queue_redraw")
+
+
 func _process(delta: float) -> void:
 	_fit_safe()
+	_match_look()
 	_pinned.call("tick", delta)
 	_lift_laid = _prompt_lift  # [hud2] set last frame, laid out since: the prompt's rect shows it now
 	if _prompt is WorldPrompt:  # [hud2] a long prompt wraps inside the safe frame, never past it

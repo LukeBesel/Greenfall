@@ -13,8 +13,8 @@ extends PanelContainer
 ## A finished objective ticks green for a beat, then the next one slides in.
 ## [chapters] Expanded goals show the chapter above the title.
 
-const W: float = 300.0
-const PIC: float = 48.0
+const W: float = 284.0
+const PIC: float = 34.0
 const ACCENT := Color("#ffbf57")
 const ICE := Color("#79e9f7")
 const PAPER := Color("#f4fbff")
@@ -105,6 +105,43 @@ static func frame(panel: PanelContainer, location: bool = false) -> void:
 					Vector2(cut, 0), Vector2(52, 0)]), ACCENT, 2.0, true))
 
 
+## The plate behind everything that stays on the play screen: the wallet, the goals
+## card and the base line under it. The world shows through, so the text carries its
+## own dark edge (the theme reaches every label inside). Menus keep the solid frame.
+const QUIET := &"quiet_plate"
+const PLATE := Color("#091926")
+const PLATE_ALPHA := 0.5
+static var _edge_theme: Theme
+
+
+static func quiet_frame(panel: PanelContainer) -> void:
+	var pad := StyleBoxEmpty.new()
+	pad.content_margin_left = 11
+	pad.content_margin_right = 12
+	pad.content_margin_top = 4
+	pad.content_margin_bottom = 5
+	panel.add_theme_stylebox_override("panel", pad)
+	if _edge_theme == null:
+		_edge_theme = Theme.new()
+		for type: String in ["Label", "RichTextLabel"]:
+			_edge_theme.set_constant("outline_size", type, 5)
+			_edge_theme.set_color("font_outline_color", type, Color(PLATE, 0.85))
+	panel.theme = _edge_theme
+	panel.add_to_group(QUIET)
+	panel.draw.connect(func() -> void:
+		var w := panel.size.x
+		var h := panel.size.y
+		if w < 16.0 or h < 16.0:
+			return
+		var end := 9.0
+		var path := PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, h - end), Vector2(w - end, h), Vector2(0, h)])
+		panel.draw_colored_polygon(path, Color(PLATE, PLATE_ALPHA))
+		var light := LumiStyle.hud_light()
+		path.append(path[0])
+		panel.draw_polyline(path, Color(light, 0.3 * PLATE_ALPHA), 1.0, true)
+		panel.draw_polyline(PackedVector2Array([Vector2(w - 30, h), Vector2(w - end, h), Vector2(w, h - end)]), light, 2.0, true))
+
+
 static func lettering(label: Label, weight: String = "semibold", tracking: int = 0) -> void:
 	label.add_theme_font_override("font", UITheme.face(weight, tracking))
 	label.add_theme_constant_override("line_spacing", 0)
@@ -125,9 +162,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	frame(self)
+	quiet_frame(self)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 9)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	_pic = StepIcons.Picture.new("star", PIC, ACCENT)
@@ -138,14 +175,14 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(vb)
-	var tw: float = W - 24.0 - PIC - 10.0
+	var tw: float = W - 23.0 - PIC - 9.0
 	_chapter = UITheme.label("", 12, CHAPTER)  # [chapters]
 	lettering(_chapter, "semibold", 1)
 	_chapter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_chapter.custom_minimum_size = Vector2(tw, 0)
 	_chapter.visible = false
 	vb.add_child(_chapter)
-	_title = UITheme.label("", 20, PAPER)
+	_title = UITheme.label("", 17, PAPER)
 	lettering(_title, "cond_semibold")
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.custom_minimum_size = Vector2(tw, 0)
