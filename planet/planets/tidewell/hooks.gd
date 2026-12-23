@@ -27,6 +27,9 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	song.set("mail", mail)
 	(mail.get("parts") as Dictionary)["song"] = song
 	host.add_child(song)
+	host.add_child((load("res://planet/planets/tidewell/fun.gd") as GDScript).new())
+	if DevHooks.has("tw-fun"):  # dev: plays one kind of the small surprises (tools/tw_fun_preview.gd)
+		host.add_child((load("res://tools/tw_fun_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
