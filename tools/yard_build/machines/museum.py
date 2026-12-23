@@ -158,6 +158,13 @@ def front(k: Kit) -> None:
                 fb(k, (0.02, 0.96, 0.36), (px - s * 0.506, y0 + 0.48, -0.2), ENAMEL if j else DADO, "x" if s > 0 else "X", keep=True)
                 fb(k, (0.02, 0.96, 0.36), (px + s * 0.506, y0 + 0.48, -0.2), PANEL if j else DADO, "X" if s > 0 else "x", keep=True, fit=bool(j))
         k.box((1.12, 0.12, 0.54), (px, WALL_H - 0.06, -0.2), FRAME, bevel=0.02, keep=True)
+        if not k.far:  # a bulkhead lantern on the pier's face
+            k.box((0.2, 0.3, 0.035), (px, 2.2, 0.03), FRAME_D, bevel=0.008, keep=1)
+            k.box((0.22, 0.03, 0.16), (px, 2.34, 0.09), FRAME_D, bevel=0.006, keep=1)
+            k.box((0.14, 0.2, 0.09), (px, 2.21, 0.085), "lamp:" + WARM, bevel=0.012, keep=1)
+            k.box((0.18, 0.025, 0.13), (px, 2.095, 0.08), FRAME_D, bevel=0, keep=False)
+            for bx in (-0.078, 0.078):
+                k.box((0.012, 0.22, 0.012), (px + bx, 2.21, 0.135), FRAME_D, bevel=0, keep=False)
         # Door post: an H section on a bolted plate.
         x = s * 3.7
         h = 2.9 - FLOOR
@@ -341,6 +348,7 @@ def back(k: Kit) -> None:
     tiles(k, (-wi, 1.0), (wi, 2.25), ENAMEL, "z", WALL_T - 0.01, "Z", n_in, gap=0.02, keep=True)
     tiles(k, (-wi, 2.25), (wi, WALL_H), ENAMEL, "z", WALL_T - 0.01, "Z", n_in, gap=0.02, keep=True)
     fb(k, (wi * 2, 0.14, 0.016), (0, FLOOR + 0.07, WALL_T + 0.008), FRAME_D, "YZ", keep=1)
+    fb(k, (wi * 2, 0.05, 0.012), (0, 1.0, WALL_T + 0.006), FRAME, "yYZ", keep=False)  # dado rail
     k.box((9.4, 0.045, 0.03), (0, 1.3, WALL_T + 0.015), FRAME, bevel=0, keep=1)  # the rail under the records
     for x in (-4.6, 4.6):
         k.box((0.06, 0.09, 0.036), (x, 1.3, WALL_T + 0.018), PLATE, bevel=0, keep=False)
@@ -478,7 +486,8 @@ def plinth(k: Kit) -> None:
     k.part("Plinth")
     w, h, d = PLINTH
     if k.far:
-        fb(k, (w, h, d), (0, h / 2, 0), ENAMEL, "xXzZY", keep=True)
+        fb(k, (w, h, d), (0, h / 2, 0), ENAMEL, "xXzZ", keep=True)
+        fb(k, (w, 0.02, d), (0, h - 0.01, 0), "wood:" + TIMBER, "Y", keep=True)
         return
     # A dark kick, an enamel body in steel corner angles, a timber top.
     fb(k, (w - 0.1, 0.1, d - 0.1), (0, 0.05, 0), DARK, "xXzZ", keep=k.near)
@@ -495,8 +504,8 @@ def plinth(k: Kit) -> None:
     fb(k, (w - 0.11, 0.03, 0.02), (0, 0.115, d / 2 - 0.008), FRAME_D, "Z", keep=False)
     # The name plate (the game writes on it at z 0.466) under a hooded picture light.
     fb(k, (0.74, 0.2, 0.012), (0, 0.66, d / 2 + 0.006), BRASSY, "xXyYZ" if k.near else "Z", keep=True)
-    fb(k, (0.52, 0.028, 0.06), (0, 0.815, d / 2 + 0.03), DARK, "xXYZ" if k.near else "YZ", keep=1)
-    fb(k, (0.46, 0.01, 0.04), (0, 0.797, d / 2 + 0.03), "lamp:" + WARM, "yZ" if k.near else "y", keep=1)
+    fb(k, (0.52, 0.028, 0.06), (0, 0.84, d / 2 + 0.03), DARK, "xXYZ" if k.near else "YZ", keep=1)
+    fb(k, (0.46, 0.01, 0.04), (0, 0.822, d / 2 + 0.03), "lamp:" + WARM, "yZ" if k.near else "y", keep=1)
 
 
 @part
