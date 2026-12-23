@@ -1001,7 +1001,7 @@ static func _gables(ice: IceMesh) -> void:
 static func _finish(ice: IceMesh) -> void:
 	for i: int in 5:  # the floor: slabs of polished ice, a finger above the lake's own
 		for j: int in 9:
-			ice.like(0.5, 0.7, 0.12)
+			ice.like(0.22, 0.95, 0.05)
 			ice.upright(Vector3(1.27, 0.05, 1.28), Vector3((i - 2) * 1.28, -0.04, (j - 4) * 1.29), 0.99, 0.018, 0.0, 2, 0)
 	for s: float in [-1.0, 1.0]:
 		for o: Dictionary in _side_windows():

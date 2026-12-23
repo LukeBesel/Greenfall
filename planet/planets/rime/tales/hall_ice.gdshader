@@ -85,6 +85,13 @@ void fragment() {
 	float px = length(fwidth(op));
 	float fine = 1.0 - smoothstep(0.012, 0.05, px);
 
+	// The room inside sees little of the sky.
+	float room = 0.0;
+	if (kind.w > 1.5) {
+		float under = op.y < 2.55 ? step(abs(op.x), 3.3) : step(length(vec2(abs(op.x) + 1.0, op.y - 2.55)), 4.34);
+		room = under * step(abs(op.z), 5.88);
+	}
+
 	// Inside.
 	float cloud = vn3((q + r * 0.22) * vec3(1.5, 2.3, 1.5));
 	float cloud2 = vn3((q + r * 0.55) * 3.7 + 9.0);
@@ -105,7 +112,7 @@ void fragment() {
 	float along = abs(n.x) > abs(n.z) ? op.z : op.x;
 	float stroke = (op.y + along * (seed3 - 0.5) * 0.24 + (vn3(q * vec3(1.2, 7.0, 1.2)) - 0.5) * 0.05) * 21.0;
 	float groove = abs(fract(stroke) - 0.5) * 2.0;
-	float sawn = upright * saw * fine * smoothstep(0.42, 0.75, vn3(q * vec3(2.1, 5.0, 2.1) + 3.0)) * (1.0 - clear * 0.7);
+	float sawn = upright * saw * fine * smoothstep(0.42, 0.75, vn3(q * vec3(2.1, 5.0, 2.1) + 3.0)) * (1.0 - clear * 0.7) * (1.0 - 0.6 * room);
 	float grit = vn3(q * 24.0) * 0.6 + vn3(q.zxy * 51.0) * 0.4;
 	vec2 rim = min(UV, 1.0 - UV) * UV2;
 	float in_m = UV2.x > 0.0 ? min(rim.x, rim.y) : 0.2;  // metres to the face's nearest edge
@@ -127,24 +134,19 @@ void fragment() {
 	col = mix(col, vec3(0.95, 0.98, 1.0), cut);
 	col *= 0.84 + 0.24 * grit;
 
-	// The room inside sees little of the sky.
-	float room = 0.0;
-	if (kind.w > 1.5) {
-		float under = op.y < 2.55 ? step(abs(op.x), 3.3) : step(length(vec2(abs(op.x) + 1.0, op.y - 2.55)), 4.34);
-		room = under * step(abs(op.z), 5.88);
-	}
 	float shade = COLOR.g * (1.0 - 0.45 * room);
 	col *= shade;
 
 	vec3 bump = vec3(0.0, (fract(stroke) - 0.5) * 0.2 * sawn, 0.0);
 	bump += (vec3(bend, cloud2, grit) - 0.5) * vec3(0.12, 0.08, 0.12) * fine;
 	NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * normalize(n + bump), 0.0)).xyz);
-	vec3 skin = col * 0.82 * (1.0 - 0.6 * room);
-	ROUGHNESS = clamp(mix(0.13 + 0.16 * grit + sawn * 0.25 + milky * 0.12, 0.85, max(top, edge * 0.6)), 0.08, 1.0);
+	vec3 skin = col * mix(0.64, 0.22, room);
+	ROUGHNESS = clamp(mix(0.13 + 0.16 * grit + sawn * 0.25 + milky * 0.12, 0.85, max(top, edge * 0.6)), hall ? 0.3 : 0.08, 1.0);  // (the hall's own glints come from its lamps, below)
 	SPECULAR = 0.5;
 	// Night light gathered in the ice: blue, stronger towards the head of a loose block.
-	float gather = hall ? 0.75 + 0.5 * seed3 : (upright > 0.5 ? 0.9 + 2.4 * UV.y * UV.y : 1.0) * (1.0 + clear * 1.3);
+	float gather = hall ? 0.95 + 0.6 * seed3 : (upright > 0.5 ? 0.9 + 2.4 * UV.y * UV.y : 1.0) * (1.0 + clear * 1.3);
 	vec3 e = mix(deep, body, 0.2 + 0.6 * body_m) * inner * gather * (1.0 - fres * 0.6) * (0.35 + 1.3 * body_m) * (1.0 - top) * (1.0 + 0.9 * room);
+	e += room * (vec3(0.05, 0.13, 0.19) * fres + vec3(0.03, 0.075, 0.1) * edge);
 	e += frost * (cut * (hall ? 0.45 : 0.16) + cr * 0.03 + top * (hall ? 0.02 : 0.05));
 
 	// The lamps: straight on the faces that look at them, through the ice on those that look away.
@@ -162,23 +164,24 @@ void fragment() {
 			vec3 h = normalize(to / sqrt(d2) + v);
 			glint += on_k * warm * pow(max(dot(nb, h), 0.0), 70.0) * step(0.0, nl) * 1.3 / (1.0 + d2 * 0.12);
 			// Seen from the room the ice keeps its blue and only glows round each lamp.
-			float far = 1.0 / (1.0 + d2 * mix(0.1, 0.36, room));
+			float far = 1.0 / (1.0 + d2 * mix(0.13, 0.3, room));
 			far *= sqrt(far);
 			vec3 tone = mix(mix(vec3(0.6, 0.2, 0.04), ember, smoothstep(0.02, 0.14, far)), warm, smoothstep(0.08, 0.5, far));
+			tone = mix(tone, vec3(1.0, 0.71, 0.38), room);
 			through += on_k * tone * far * mix(smoothstep(0.3, -0.4, nl), 0.45 + 0.55 * abs(nl), room);
 		}
 		// A block lights up from its heart: clouds hold the light, seams catch it, the edges stay dark.
 		float heart = mix(0.42, 1.0, smoothstep(0.0, 0.24, in_m)) * (1.0 - 0.55 * COLOR.r);
-		float glow = COLOR.a * heart * (0.25 + 2.4 * body_m * body_m + cr * 0.7) * mix(0.5, 1.25, seed2) * (1.0 - 0.85 * top) * mix(0.7, 1.0, nv);
+		float glow = COLOR.a * heart * (0.25 + 2.4 * body_m * body_m + cr * 0.7) * mix(0.3, 1.4, seed2) * (1.0 - 0.85 * top) * mix(0.7, 1.0, nv);
 		if (kind.z > 2.5) {
 			glow = mix(1.0 + 0.5 * cloud, 0.12, room);  // a window shows the lit room itself
 		}
-		vec3 lit = through * glow * mix(3.0, 2.0, room);
-		lit += direct * (0.1 + 0.9 * rime + 0.5 * milky * cloud + 0.8 * top) * 0.9;
+		vec3 lit = through * glow * mix(4.4, 2.0, room);
+		lit += direct * (0.06 + 0.7 * rime + 0.4 * milky * cloud + 0.8 * top) * mix(0.9, 0.5, room);
 		lit += glint * (1.0 - 0.8 * top) * (0.6 + 0.8 * grit);
 		float lum = dot(lit, vec3(0.33));
 		// Where the flame shines through, the night's blue is lost in it.
-		float drown = clamp(lum * 1.7, 0.0, 0.85);
+		float drown = clamp(lum * mix(1.25, 0.9, room), 0.0, 0.85);
 		skin *= 1.0 - drown * 0.8;
 		e = e * (1.0 - drown) + lit / (1.0 + lum * 0.45) * COLOR.g;
 	}
