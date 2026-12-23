@@ -243,6 +243,7 @@ func _swallow(cube: JunkCube) -> void:
 	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
 	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
+	cube.tree_exiting.connect(tw.kill)  # it can go first (a base put away under it)
 	tw.tween_method(func(t: float) -> void:
 		if not bare:
 			cube.global_position = to_global(lift_path(from, _chute_mouth, t))
