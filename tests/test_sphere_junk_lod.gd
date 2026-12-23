@@ -81,6 +81,43 @@ func test_camera_move_flips_and_hide() -> void:
 		assert_eq(_view.counts().x + _view.counts().y, _alive_count())
 
 
+## A piece that changes its batch, or its place in one, takes along where it is drawn. Needs a picture:
+## without one the engine keeps no batches to look into.
+func test_every_piece_is_drawn_where_it_lies() -> void:
+	if DisplayServer.get_name() == "headless":
+		pending("run it without --headless")
+		return
+	_view.flush()
+	var start: Vector3 = _cam.global_position
+	var side: Vector3 = _centre.normalized().cross(Vector3.RIGHT).normalized()
+	_cam.global_position = _centre + _centre.normalized() * 5.0 - side * 40.0
+	var looked: int = 0
+	var off: int = 0
+	for step: int in 9:
+		_cam.global_position += side * 10.0
+		_view.update_bands(_cam.global_position)
+		var taken: int = 0
+		for cell: int in _cells:
+			for pid: int in _field.pieces_in(cell):
+				if _view._where[pid] == 0:
+					continue
+				if (pid + step) % 97 == 0 and taken < 5:  # Lumi takes a few
+					taken += 1
+					_field.remove_piece(pid)
+					_view._remove(pid)
+					continue
+				looked += 1
+				var at: Transform3D = _view._g_mm[_view._grp[pid] * 2 + _view._where[pid] - 1].get_instance_transform(_view._slot[pid])
+				var lies: Transform3D = _view._xf(pid)
+				if at.origin.distance_to(lies.origin) > 0.002 or not at.basis.is_equal_approx(lies.basis):
+					off += 1
+	assert_gt(looked, 1000)
+	assert_eq(off, 0, "pieces drawn somewhere else")
+	assert_eq(_view.counts().x + _view.counts().y, _alive_count())
+	_cam.global_position = start
+	_view.update_bands(start)
+
+
 func test_ring_leaves() -> void:
 	_view.flush()
 	var keep: PackedInt32Array = _cells.slice(0, 7)
