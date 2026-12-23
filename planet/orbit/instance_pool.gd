@@ -109,5 +109,16 @@ func drop(h: int) -> void:
 	_free.append(h)
 
 
+## Where the copies drawn by this pool's multimesh stand (pool space). A headless run cannot read
+## them back from the MultiMesh itself: it answers with the identity for every copy.
+func placed(mm: MultiMesh) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	var g: int = _mm.find(mm)
+	if g >= 0:
+		for h: int in _ids[g]:
+			out.append(_xf[h])
+	return out
+
+
 func live() -> int:
 	return _group.size() - _free.size()
