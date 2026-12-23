@@ -213,3 +213,19 @@ func test_title_profile_line_uses_that_worlds_money() -> void:
 	var s: Dictionary = ProfileSlots.summary_from(prof, save, 1)
 	assert_eq(str(s["planet"]), "rime")
 	assert_string_contains(ProfilePicker.summary_text(s)[1], " ice")
+
+
+## Lucas, 22 Dec: the underline on the play screen's plates is Lumi's own light, never white.
+func test_the_plates_take_lumis_light_and_never_white() -> void:
+	var was: Variant = GameState.flags.get("lumi_style")
+	var blue := PatchModel.glow_of("aurora")
+	GameState.flags["lumi_style"] = LumiStyle.preset(Designs.current())
+	assert_true(LumiStyle.hud_light().is_equal_approx(LumiStyle.col(LumiStyle.current(), "glow")), "the worn look's light")
+	var pale := LumiStyle.preset(Designs.current())
+	LumiStyle.set_value(pale, "glow", Color(0.97, 0.98, 1.0))
+	GameState.flags["lumi_style"] = pale
+	assert_true(LumiStyle.hud_light().is_equal_approx(blue), "a white light falls back to light blue")
+	if was == null:
+		GameState.flags.erase("lumi_style")
+	else:
+		GameState.flags["lumi_style"] = was

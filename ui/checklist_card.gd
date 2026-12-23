@@ -34,15 +34,15 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	ObjectiveCard.frame(self)
+	ObjectiveCard.quiet_frame(self)
 	var body := HBoxContainer.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_theme_constant_override("separation", 10)
+	body.add_theme_constant_override("separation", 9)
 	add_child(body)
 	_badge = Control.new()
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the currency art
-	_badge.custom_minimum_size = Vector2(40, 40)
+	_badge.custom_minimum_size = Vector2(34, 34)
 	_badge.draw.connect(_draw_badge)
 	body.add_child(_badge)
 	var vb := VBoxContainer.new()
@@ -75,7 +75,7 @@ func _ready() -> void:
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.add_theme_font_override("normal_font", UITheme.face("semibold"))
-	_text.add_theme_font_size_override("normal_font_size", 19)
+	_text.add_theme_font_size_override("normal_font_size", 17)
 	_text.add_theme_color_override("default_color", ObjectiveCard.PAPER)
 	_text.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 	command.add_child(_text)

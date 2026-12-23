@@ -7,8 +7,10 @@ const FIRST_BALE_BONUS := "first_crew_notes"
 const CHIP_LIFE: float = 3.5
 const ORDER_HOLD := 1.5
 ## Large enough to tell the cube's plates and the gear's teeth apart.
-const CUBE_PX := 34.0
-const PARTS_PX := 26.0
+const CUBE_PX := 40.0
+const PARTS_PX := 30.0
+## Smaller digits beside the artwork (Lucas, 22 Dec).
+const COUNT_PX := 22
 ## [money] Chips only for these (cubes are the big readout).
 const CHIP_IDS: Array[String] = ["parts"]  # [v13goals] no seeds
 
@@ -42,11 +44,11 @@ static func _wallet_frame(icon_width: float) -> PanelContainer:
 	var bezel := PanelContainer.new()
 	bezel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bezel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	ObjectiveCard.frame(bezel, true)
+	ObjectiveCard.quiet_frame(bezel)
 	var pad := bezel.get_theme_stylebox("panel")
 	pad.content_margin_top = 2
 	pad.content_margin_bottom = 2
-	pad.content_margin_left = 23.0 - icon_width * 0.5
+	pad.content_margin_left = 26.0 - icon_width * 0.5
 	return bezel
 
 
@@ -66,17 +68,17 @@ func _ready() -> void:
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_icon.draw.connect(_draw_icon)
 	row.add_child(_icon)
-	_count = UITheme.label("0", HudReadable.PX_DISPLAY, UITheme.CREAM)
+	_count = UITheme.label("0", COUNT_PX, UITheme.CREAM)
 	_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_count)
-	_rate = UITheme.label("", HudReadable.PX_TITLE, gain_color())
+	_rate = UITheme.label("", HudReadable.PX_BODY, gain_color())
 	_rate.add_theme_font_override("font", UITheme.face("semibold"))
 	# [hudpro] The rate sits on the counter's baseline (it floated at its middle like a superscript).
 	var rate_box := MarginContainer.new()
 	rate_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rate_box.size_flags_vertical = Control.SIZE_SHRINK_END
 	var hf: Font = HudReadable.font()
-	rate_box.add_theme_constant_override("margin_bottom", maxi(0, int(round(hf.get_descent(HudReadable.PX_DISPLAY) - hf.get_descent(HudReadable.PX_TITLE)))))
+	rate_box.add_theme_constant_override("margin_bottom", maxi(0, int(round(hf.get_descent(COUNT_PX) - hf.get_descent(HudReadable.PX_BODY)))))
 	rate_box.add_child(_rate)
 	row.add_child(rate_box)
 	_parts_frame = _wallet_frame(PARTS_PX)
@@ -116,10 +118,11 @@ static func gain_color(id: String = Currencies.CUBES) -> Color:
 
 
 func _draw_icon() -> void:
-	var radius := CUBE_PX * 0.47 + (0.0 if Settings.reduced_motion else 2.0 * _bump * _bump)
+	var rest := _icon.size.x * 0.47
+	var radius := rest + (0.0 if Settings.reduced_motion else 2.0 * _bump * _bump)
 	var tint := Currencies.local_color().lerp(gain_color(), _bump)
 	CurrencyIcon.draw_token(_icon, Currencies.CUBES, _icon.size * 0.5, radius, tint)
-	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, CUBE_PX * 0.47, _bump, Color("#77efff"))
+	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, rest, _bump, Color("#77efff"))
 
 
 func _parts_shown() -> float:
