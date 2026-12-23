@@ -4,6 +4,7 @@ extends GutTest
 var _keep: Dictionary
 var _profile: Dictionary
 var _building: bool
+var _amount: int
 
 
 func before_each() -> void:
@@ -12,6 +13,8 @@ func before_each() -> void:
 		_keep[key] = GameState.get(key)
 	_profile = CradleMode.profile
 	_building = ShuttleBuild.building
+	_amount = BenchLists.amount
+	BenchLists.amount = 1
 	CradleMode.profile = CradleMode.default_profile()
 	ShuttleBuild.building = false
 	GameState.currencies = {}
@@ -30,6 +33,7 @@ func after_each() -> void:
 		GameState.set(key, _keep[key])
 	CradleMode.profile = _profile
 	ShuttleBuild.building = _building
+	BenchLists.amount = _amount
 	Research.now_override = -1.0
 
 
@@ -133,3 +137,40 @@ func test_the_last_rocket_names_its_research_before_the_price_is_saved_up() -> v
 	assert_eq(_rocket_row().get("state"), "short")
 	assert_eq(_rocket_row().get("requires"), "", "only the price is left")
 	assert_ne(RocketTiers.blocker(), "")
+
+
+func test_a_finished_machine_upgrade_offers_no_further_level() -> void:
+	GameState.world = {"hub_level": 5, "stations": {"conveyor": true, "recycler": true, "baler": {}}}
+	_set_cubes(1.0e9)
+	var panel := _panel(BenchLists.UPGRADE_CATS, BenchLists.upgrades.bind(null))
+	for id: String in ["belt_speed", "baler_speed", "recycler_yield"]:
+		var top: int = Economy.upgrade_max(id)
+		GameState.upgrades[id] = top - 1
+		assert_true(panel.select_id(id))
+		assert_true(panel._d_btn.visible, "%s: the last level is for sale" % id)
+		assert_eq(panel._d_btn.text, tr("Buy level %d") % top)
+		assert_eq(Economy.buy_upgrade(id, 1), 1)
+		panel.refresh()
+		var row: Dictionary = panel._find(id)
+		assert_eq(row.state, "done", id)
+		assert_eq(row.action, "", id)
+		assert_eq(row.price, {}, id)
+		assert_eq(row.table.size(), 2, "%s: level and value, no next one" % id)
+		assert_false(panel._d_btn.visible, id)
+		assert_eq(panel._d_line.get_child_count(), 2, "%s: the icon and today's value, no arrow" % id)
+		assert_eq(Economy.buy_upgrade(id, 1), 0)
+	await get_tree().process_frame  # release the replaced rows
+
+
+func test_a_finished_robot_upgrade_offers_no_further_level() -> void:
+	for id: String in ["bot_scoopie_speed", "bot_scoopie_scoop_rate", "bot_haulbug_speed", "bot_haulbug_carry"]:
+		GameState.upgrades[id] = Economy.upgrade_max(id)
+		var row := BenchLists._upgrade_item(id, "fleet")
+		assert_eq(row.state, "done", id)
+		assert_eq(row.action, "", id)
+		assert_eq(row.price, {}, id)
+		# The Bot Bay still fills in what this model really does with it.
+		BenchBots._quote_fleet(row, str(Economy.upgrade_defs[id].robot), 0)
+		assert_gt(row.table.size(), 2, id)
+		assert_false(str(row.table).contains("→"), id)
+		assert_false(str(row.table).contains(tr("Next")), id)
