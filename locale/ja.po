@@ -9247,8 +9247,8 @@ msgid "PHOTO MODE   Y"
 msgstr "フォトモード   Y"
 
 #: ui/photo_panel.gd:334
-msgid "Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit"
-msgstr "ドラッグ 回転/視点 · ホイール 距離 · WASD移動 · R/F高さ · Q/Eロール · Z/Xズーム · C撮影 · Tabパネルを隠す · H UIを隠す · Esc終了"
+msgid "Drag orbit/look · Wheel distance · {move} move · {r}/{f} height · {q}/{e} roll · {z}/{x} zoom · {c} capture · Tab hide panel · {h} hide UI · Esc exit"
+msgstr "ドラッグ 回転/視点 · ホイール 距離 · {move}移動 · {r}/{f}高さ · {q}/{e}ロール · {z}/{x}ズーム · {c}撮影 · Tabパネルを隠す · {h} UIを隠す · Esc終了"
 
 #: ui/photo_panel.gd:335
 msgid "PHOTO MODE   Tab"
