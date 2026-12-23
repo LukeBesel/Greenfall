@@ -705,6 +705,20 @@ static func radio_open() -> bool:
 	return DevHooks.has("glim-music") or ((first_cd_found() or not (st()["found"] as Array).is_empty()) and not found().is_empty())
 
 
+## The CD left in the landing deck's radio ("" when its file is missing). It plays at that radio
+## before any CD is found and is never granted: the collection gets it when its own CD turns up.
+static func radio_disc() -> String:
+	var id: String = str(cfg().get("radio_disc", ""))
+	return id if id != "" and has_file(id) else ""
+
+
+## The radio's own CD can be played now: Lumi stands at the radio, or Juno is close enough to work it.
+static func radio_disc_ready() -> bool:
+	var d := director()
+	var deck: Radio = d.get("radio_source") as Radio if d else null
+	return radio_disc() != "" and is_instance_valid(deck) and deck.starter and (deck.in_reach() or (glim_built() and deck.in_earshot()))
+
+
 ## Lumi picks up the first CD: the song joins the collection and plays at once (once, then the
 ## usual quiet and random songs). The caller shows first_cd_text().
 static func find_first_cd() -> bool:
@@ -985,7 +999,7 @@ static func can_play_anywhere(id: String) -> bool:
 
 ## Never trust the menu used to reach this list. Check the live yard interaction.
 static func can_play(id: String) -> bool:
-	if can_play_anywhere(id):
+	if can_play_anywhere(id) or (id == radio_disc() and radio_disc_ready()):
 		return true
 	if not first_cd_found() or (id != SHUFFLE and (not is_found(id) or not has_file(id))):
 		return false
@@ -1048,7 +1062,7 @@ static func radio_mode() -> String:
 
 ## The radio (from the first CD on): Shuffle / Pick / Off.
 static func open_picker(world: Node) -> void:
-	if world == null or not radio_open():
+	if world == null or not (radio_open() or radio_disc_ready()):
 		return
 	var p: Node = world.get_node_or_null("TunesPicker")
 	if p and p.has_method("open"):
