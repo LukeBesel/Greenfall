@@ -89,6 +89,25 @@ func test_bases_that_are_awake_are_not_asked_for() -> void:
 	assert_eq(_money(), [500.0, 5.0], "their gifts came when they woke")
 
 
+## The radio was answered before the outer islands and the boat's later chapters came: those chapters
+## are left out, and after Sunk Pier the card goes on to Far Rig without showing each of their steps.
+func test_chapters_that_are_left_out_do_not_come_up_one_by_one() -> void:
+	_awake(range(1, 11))
+	GameState.flags["tw_harbour_answered"] = true
+	var card: Objectives = _load(true, "")
+	GameState.flags["tw_harbour_answered"] = true
+	for d: Dictionary in card.chain:
+		if d.has("trail"):
+			GameState.stats[d["key"]] = int(d["target"])
+	card.step = _at(card, "hub_wake_11")
+	card.complete()
+	assert_eq(card.current()["id"], "hub_fly_12")
+	_awake(range(1, 12))
+	card.step = _at(card, "hub_wake_11")
+	card.complete()
+	assert_gte(card.step, card.chain.size(), "and with Far Rig awake the story is over")
+
+
 ## One of the three woken as a side base: only the two others are asked for, each by its own name.
 func test_one_side_base_awake() -> void:
 	for site: int in [9, 10, 11]:

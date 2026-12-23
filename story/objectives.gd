@@ -1999,6 +1999,11 @@ func complete() -> void:
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
 			step += 1
+	if step < chain.size() and chain[step].has("trail") and value_of(chain[step]) >= target_of(chain[step]):
+		# A chapter that is left out (a save from before it, a sea no boat can sail) counts as done long
+		# before the card comes to it: it is passed at once, its steps don't come up one after the other.
+		while step < chain.size() and value_of(chain[step]) >= target_of(chain[step]):
+			step += 1
 	GameState.flags["objective_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
