@@ -170,6 +170,9 @@ static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 	match a.act:
 		"to_sleep":
+			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos):
+				end(a)  # not with its feet in the water
+				return
 			a.act = "sleep"
 		"to_drink":
 			if FaunaShore.toward(fa, a.pos) == Vector3.ZERO:
@@ -398,7 +401,7 @@ static func water_spot(fa: Fauna, a: Fauna.Animal) -> Vector3:
 		if p == Vector3.INF:
 			continue
 		p -= way * FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
-		p.y = fa._ground_y(p) + FaunaShore.bank(FaunaShore.wet(fa, p))
+		p.y = fa._ground_y(p) + FaunaShore.bank(fa, p, FaunaShore.wet(fa, p))
 		if _path_ok(fa, a, p):
 			return p
 	return Vector3.INF
@@ -419,6 +422,8 @@ static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 static func _drink(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	if fa._scared(a, float(a.life.get("shy", 2.6))) or a.act_t <= 0.0:
 		end(a)
+		a.target = fa._wander_target(a, 4.0)  # back up the bank
+		a.state = Fauna.St.WALK
 		return false
 	a.state = Fauna.St.GRAZE
 	if a.wet == Vector3.ZERO:

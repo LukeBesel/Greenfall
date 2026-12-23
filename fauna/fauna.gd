@@ -1522,11 +1522,12 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 				a.target = a.pos
 				return true
 		var w: float = FaunaShore.wet(self, np) if _globe else 0.0
-		if w > 0.5:
-			if a.kind in SHORE_SHY and w > FaunaShore.DRY + 0.04 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
+		if w > 0.35:
+			var down: float = FaunaShore.low(self, np, w)
+			if a.kind in SHORE_SHY and down < -FaunaShore.DRY_M - 0.02 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
 				a.target = a.pos
 				return true
-			np.y = _ground_y(np) + FaunaShore.bank(w)
+			np.y = _ground_y(np) + maxf(down, -FaunaShore.DEEP_M)
 		else:
 			np.y = _ground_y(np)
 	a.pos = np
