@@ -1,7 +1,7 @@
 extends Node3D
 ## [tw-sea] Draws Tidewell's outskirts round the focus (Lumi): the plan (outskirts_plan.gd)
 ## decides each hex once, a few hundred a frame; the pieces in view go into one MultiMesh per
-## kind, look, state and distance (full within near_m, a plain-box build past it) (outskirts_meshes.gd, built one a frame when first needed); box colliders
+## kind, look, state and distance (full within near_m, a plain-box build past it) (outskirts_meshes.gd, built a few a frame when first needed); box colliders
 ## only for the solid pieces within collide_m. A piece shows its restored look when most hexes
 ## round it are clean (SphereCells: land hexes that left the JUNK state, water hexes whose junk is
 ## gone), checked again a moment after a hex changes. Numbers: planet/planets/tidewell/outskirts.json.
@@ -176,12 +176,14 @@ func _process(delta: float) -> void:
 	if plan == null or focus == null or not is_instance_valid(focus) or not focus.is_inside_tree():
 		return
 	var pos: Vector3 = focus.global_position
+	# A slow frame gets a bigger share, so the land stands as soon on a slow computer as on a fast one.
+	var budget: int = clampi(int(delta * 120000.0), _budget_us, _budget_us * 16)
 	if _pending_at < _pending.size():
 		var t0: int = Time.get_ticks_usec()
 		while _pending_at < _pending.size():
 			_decide(_pending[_pending_at])
 			_pending_at += 1
-			if Time.get_ticks_usec() - t0 > _budget_us:
+			if Time.get_ticks_usec() - t0 > budget:
 				break
 		if not _late.is_empty():
 			var late: PackedInt32Array = _late
@@ -195,7 +197,10 @@ func _process(delta: float) -> void:
 		return
 	if not _queue.is_empty():
 		var t1: int = Time.get_ticks_usec()
-		_build_mesh(_queue.pop_back())
+		while not _queue.is_empty():
+			_build_mesh(_queue.pop_back())
+			if Time.get_ticks_usec() - t1 > budget:
+				break
 		Hitch.mark("tw outskirts mesh", t1 if Hitch.on else 0)
 		stats["mesh_ms"] = float(stats["mesh_ms"]) + float(Time.get_ticks_usec() - t1) / 1000.0
 		if _queue.is_empty():
