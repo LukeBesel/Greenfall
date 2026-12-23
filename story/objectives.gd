@@ -304,7 +304,6 @@ func _brief_after(delay: float, heard := 0) -> void:
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
-	GameState.flags["onboard_brief"] = true
 	var w: Wren = _wren()
 	if w == null or heard >= brief_lines.size() or w.awake():
 		_reveal()
@@ -336,6 +335,9 @@ func show_now() -> void:
 func _reveal() -> void:
 	if revealed:
 		return
+	# Marked with her last line, not as the brief is queued: a game closed in those seconds came
+	# back with the card alone and WREN's first words gone for good.
+	GameState.flags["onboard_brief"] = true
 	revealed = true
 	_catch_up()
 	changed.emit(step)
