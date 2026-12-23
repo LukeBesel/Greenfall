@@ -72,6 +72,8 @@ var fidget_amt: float = 0.0
 var drowsy: float = 0.0
 var lid: float = 0.0
 var nod: float = 0.0
+## Lids held a little lower against sand or ash in the air (planet/weather/weather_reactions.gd).
+var squint: float = 0.0
 ## Startle strength fired this tick (0 = none); the kind of fidget that started this tick ("" = none).
 var woke: float = 0.0
 var started: String = ""
@@ -247,6 +249,17 @@ func _pick(t: float, xf: Transform3D) -> void:
 	_recent.resize(mini(_recent.size(), 2))
 
 
+## Something worth a look now, for this many seconds. False if he can't just now (settling, in a
+## fidget, dozing off, busy).
+func glance_at(at: Vector3, seconds: float) -> bool:
+	if busy or idle_time < ATTEND_FROM or fidget != "" or _fidget_due(idle_time, seconds) or drowsy >= 0.5:
+		return false
+	target = {"kind": "glance", "id": "weather", "at": at}
+	_look_until = idle_time + seconds
+	_body_hold = BODY_DELAY
+	return true
+
+
 func _end_look(t: float) -> void:
 	target = {}
 	_next_look_at = t + rng.randf_range(1.0, 3.2) * (1.0 + drowsy * 2.0)
@@ -375,7 +388,7 @@ func apply(m: PatchModel) -> void:
 	m.idle_settle(relax, sink)
 	m.idle_look(Vector3(head.x, head.y, 0.0), body_yaw, look_w, eyes)
 	m.idle_pose(fidget, fidget_amt, fidget_t)
-	m.idle_drowse(drowsy, lid, nod)
+	m.idle_drowse(drowsy, maxf(lid, squint), nod)
 	if woke > 0.0:
 		m.idle_wake(woke)
 

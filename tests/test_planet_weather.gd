@@ -187,3 +187,22 @@ func test_nothing_is_drawn_on_the_map_or_in_space() -> void:
 		w._process(0.1)
 		for l: WeatherLayer in w.layers.values():
 			assert_false(l.visible)
+
+
+## What changes over seconds goes to the shader ten times a second; a layer that comes into view
+## has all of it at once.
+func test_a_layer_shows_whole_from_its_first_frame() -> void:
+	var w := _weather("ochre")
+	w.hold("-")
+	w._process(0.016)
+	w.hold("sand_drift")
+	w._process(0.016)
+	assert_false(w.slow)
+	var l: WeatherLayer = w.layers["sand"]
+	assert_true(l.visible)
+	assert_almost_eq(float(l.mat.get_shader_parameter("strength")), l.amount, 0.002)
+	assert_gt(float(l.mat.get_shader_parameter("alpha")), 0.0)
+	assert_not_null(l.mat.get_shader_parameter("tint"))
+	var from: Vector3 = l.mat.get_shader_parameter("travel")
+	w._process(0.016)
+	assert_ne(l.mat.get_shader_parameter("travel"), from, "and moves every frame")
