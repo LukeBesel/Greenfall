@@ -3,6 +3,7 @@ extends RefCounted
 ##   outskirts: the desert between the eight bases (planet/planets/ochre/ochre_hinter.gd).
 ##     and Sam's lamp line along its haul roads (planet/planets/ochre/ochre_lamp_line.gd).
 ##     and the side moments that open with the next planet (planet/planets/ochre/moments/).
+##     and the small surprises everywhere (planet/planets/ochre/fun/).
 ##   finish: the film at 100%, the spring breaks through (story/finish/ochre_finish.gd).
 
 
@@ -19,6 +20,18 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(moments)
 	moments.setup(land, host)
 	line.moments = moments
+	if not DevHooks.has("no-ochre-fun"):
+		var fun := OchreFun.new()
+		host.add_child(fun)
+		fun.setup(land, host, moments)
+		if DevHooks.has("ochre-fun"):
+			var act: Node = (load("res://tools/ochre_fun_preview.gd") as GDScript).new()
+			act.set("fun", fun)
+			host.add_child(act)
+	if DevHooks.has("fun-log"):
+		var log_it: Node = (load("res://tools/fun_log.gd") as GDScript).new()
+		log_it.set("world", host)
+		host.add_child(log_it)
 	if DevHooks.has("ochre-moment"):
 		var show: Node = (load("res://tools/ochre_moment_preview.gd") as GDScript).new()
 		show.set("moments", moments)
