@@ -149,6 +149,7 @@
           "site": 1,
           "kind": "oil_can",
           "reveal": "clean",
+          "max_m": 60.0,
           "name": "Lamp Oil Can",
           "note": "The lamp takes a can a week. Two in a storm.",
           "hint": "Under the trash at Tidewell's second base."
@@ -158,6 +159,7 @@
           "site": 2,
           "kind": "headset",
           "reveal": "clean",
+          "max_m": 60.0,
           "name": "Radio Headset",
           "note": "Channel 9, every hour on the hour. Somebody might be listening.",
           "hint": "Under the trash at Tidewell's third base."

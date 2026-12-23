@@ -2028,7 +2028,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	w.objectives = o
 	yard.so = w.orbit
 	HubPlan.state(1)["woken"] = true
-	for next_id: String in ["tw_haulbug", "tw_hex25", "tw_base3"]:
+	for next_id: String in ["tw_keepsake2", "tw_haulbug", "tw_hex25", "tw_base3"]:
 		o.step += 1
 		assert_eq(o.current().id, next_id)
 		assert_true(yard._card_says_it(), "do not suggest Corran Rig during " + next_id)

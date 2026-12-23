@@ -22001,6 +22001,46 @@ msgstr "[Àţ ţĥé Bôţ Bàý, bûîļð à Ðŕéðĝéŕ ţô çļéàŕ ţ
 msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
 msgstr "[À Ðŕéðĝéŕ ļîƒţš ţŕàšĥ ôûţ ôƒ ţĥé ŵàţéŕ àñð ļéàvéš bàļéš ôñ ţĥé šĥôŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
+msgid "Find a keepsake on Tidewell"
+msgstr "[Fîñð à ķééþšàķé ôñ Ţîðéŵéļļ ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
+msgid "Find a keepsake"
+msgstr "[Fîñð à ķééþšàķé ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
+msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
+msgstr "[Šôméôñé ļéƒţ ţĥéîŕ ţĥîñĝš béĥîñð ĥéŕé. Ţĥé ƒîŕšţ îš ûñðéŕ ţĥé ţŕàšĥ ñéàŕ Šàļţþàñ Ļàñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
+msgid "Clear the hexes round your base. Keepsakes lie under the trash."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ýôûŕ bàšé. Ķééþšàķéš ļîé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
+msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
+msgstr "[Šôméôñé ķéþţ ţĥàţ ŕàðîô ĝôîñĝ, Ļûmî. Î'ð ļîķé ţô ķñôŵ ŵĥô ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].text
+msgid "Find Ruth's oil can at North Quay"
+msgstr "[Fîñð Ŕûţĥ'š ôîļ çàñ àţ Ñôŕţĥ Qûàý ~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].short
+msgid "Find the oil can"
+msgstr "[Fîñð ţĥé ôîļ çàñ ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].desc
+msgid "The log belongs to Ruth, who kept the light. Her oil can is under the trash at North Quay."
+msgstr "[Ţĥé ļôĝ béļôñĝš ţô Ŕûţĥ, ŵĥô ķéþţ ţĥé ļîĝĥţ. Ĥéŕ ôîļ çàñ îš ûñðéŕ ţĥé ţŕàšĥ àţ Ñôŕţĥ Qûàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].hint
+msgid "Clear the hexes round the North Quay pad. It lies close by."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ñôŕţĥ Qûàý þàð. Îţ ļîéš çļôšé bý. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].lines
+msgid "A can a week, two in a storm. That lamp burned for years after the last boat left."
+msgstr "[À çàñ à ŵééķ, ţŵô îñ à šţôŕm. Ţĥàţ ļàmþ bûŕñéð ƒôŕ ýéàŕš àƒţéŕ ţĥé ļàšţ bôàţ ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].desc
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr "[Àţ ţĥé Bôţ Bàý. Îţ çàŕŕîéš bàļéš ţô ţĥé šçàļé šô ýôû ðôñ'ţ ĥàvé ţô. ~~~~~~~~~~~~~~~~~~~~]"
@@ -22033,26 +22073,6 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. À bîĝĝéŕ bàšé ŕû�
 msgid "The pans can power more robots if you build the base up."
 msgstr "[Ţĥé þàñš çàñ þôŵéŕ môŕé ŕôbôţš îƒ ýôû bûîļð ţĥé bàšé ûþ. ~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
-msgid "Find a keepsake on Tidewell"
-msgstr "[Fîñð à ķééþšàķé ôñ Ţîðéŵéļļ ~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
-msgid "Find a keepsake"
-msgstr "[Fîñð à ķééþšàķé ~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
-msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
-msgstr "[Šôméôñé ļéƒţ ţĥéîŕ ţĥîñĝš béĥîñð ĥéŕé. Ţĥé ƒîŕšţ îš ûñðéŕ ţĥé ţŕàšĥ ñéàŕ Šàļţþàñ Ļàñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
-msgid "Clear the hexes round your base. Keepsakes lie under the trash."
-msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ýôûŕ bàšé. Ķééþšàķéš ļîé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
-msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
-msgstr "[Šôméôñé ķéþţ ţĥàţ ŕàðîô ĝôîñĝ, Ļûmî. Î'ð ļîķé ţô ķñôŵ ŵĥô ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
-
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
 msgstr "[Bôôšţ ţĥé ţôŵéŕ ~~]"
@@ -22064,6 +22084,26 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. À šţŕôñĝéŕ šîĝñ
 #: data/planets/tidewell/route.json:objectives[tw_tower2].lines
 msgid "Boost the tower, Lumi. I want to answer that harbour call on its own channel."
 msgstr "[Bôôšţ ţĥé ţôŵéŕ, Ļûmî. Î ŵàñţ ţô àñšŵéŕ ţĥàţ ĥàŕbôûŕ çàļļ ôñ îţš ôŵñ çĥàññéļ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].text
+msgid "Find Ruth's headset at Corran Rig"
+msgstr "[Fîñð Ŕûţĥ'š ĥéàðšéţ àţ Çôŕŕàñ Ŕîĝ ~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].short
+msgid "Find the headset"
+msgstr "[Fîñð ţĥé ĥéàðšéţ ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].desc
+msgid "Ruth called the rig every hour. Her headset is under the trash at Corran Rig."
+msgstr "[Ŕûţĥ çàļļéð ţĥé ŕîĝ évéŕý ĥôûŕ. Ĥéŕ ĥéàðšéţ îš ûñðéŕ ţĥé ţŕàšĥ àţ Çôŕŕàñ Ŕîĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].hint
+msgid "Clear the hexes round the Corran Rig pad. It lies close by."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Çôŕŕàñ Ŕîĝ þàð. Îţ ļîéš çļôšé bý. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].lines
+msgid "Channel 9, every hour on the hour. She never knew if anyone was listening. We are."
+msgstr "[Çĥàññéļ 9, évéŕý ĥôûŕ ôñ ţĥé ĥôûŕ. Šĥé ñévéŕ ķñéŵ îƒ àñýôñé ŵàš ļîšţéñîñĝ. Ŵé àŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].text
 msgid "Grow the crew to ten robots"

@@ -22004,6 +22004,46 @@ msgstr "Bau in der Bot-Bucht einen Dredger, der den Meeresboden säubert."
 msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
 msgstr "Ein Dredger holt Müll aus dem Wasser und legt die Ballen am Ufer ab."
 
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
+msgid "Find a keepsake on Tidewell"
+msgstr "Finde ein Andenken auf Tidewell"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
+msgid "Find a keepsake"
+msgstr "Finde ein Andenken"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
+msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
+msgstr "Jemand hat hier seine Sachen zurückgelassen. Das erste Stück liegt unter dem Müll beim Salinenlandeplatz."
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
+msgid "Clear the hexes round your base. Keepsakes lie under the trash."
+msgstr "Säubere die Hexfelder rund um deine Basis. Andenken liegen unter dem Müll."
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
+msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
+msgstr "Jemand hat dieses Radio am Laufen gehalten, Lumi. Ich wüsste gern, wer das war."
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].text
+msgid "Find Ruth's oil can at North Quay"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].short
+msgid "Find the oil can"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].desc
+msgid "The log belongs to Ruth, who kept the light. Her oil can is under the trash at North Quay."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].hint
+msgid "Clear the hexes round the North Quay pad. It lies close by."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].lines
+msgid "A can a week, two in a storm. That lamp burned for years after the last boat left."
+msgstr ""
+
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].desc
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr ""
@@ -22036,26 +22076,6 @@ msgstr "Werkbank, Tab „Upgrades“. Eine größere Basis versorgt mehr Roboter
 msgid "The pans can power more robots if you build the base up."
 msgstr "Wenn du die Basis ausbaust, liefern die Salinen Strom für mehr Roboter."
 
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
-msgid "Find a keepsake on Tidewell"
-msgstr "Finde ein Andenken auf Tidewell"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
-msgid "Find a keepsake"
-msgstr "Finde ein Andenken"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
-msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
-msgstr "Jemand hat hier seine Sachen zurückgelassen. Das erste Stück liegt unter dem Müll beim Salinenlandeplatz."
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
-msgid "Clear the hexes round your base. Keepsakes lie under the trash."
-msgstr "Säubere die Hexfelder rund um deine Basis. Andenken liegen unter dem Müll."
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
-msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
-msgstr "Jemand hat dieses Radio am Laufen gehalten, Lumi. Ich wüsste gern, wer das war."
-
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
 msgstr "Verstärke den Funkturm"
@@ -22067,6 +22087,26 @@ msgstr "Werkbank, Tab „Upgrades“. Ein stärkeres Signal erreicht die äußer
 #: data/planets/tidewell/route.json:objectives[tw_tower2].lines
 msgid "Boost the tower, Lumi. I want to answer that harbour call on its own channel."
 msgstr "Verstärke den Funkturm, Lumi. Ich will dem Hafen auf seinem eigenen Kanal antworten."
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].text
+msgid "Find Ruth's headset at Corran Rig"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].short
+msgid "Find the headset"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].desc
+msgid "Ruth called the rig every hour. Her headset is under the trash at Corran Rig."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].hint
+msgid "Clear the hexes round the Corran Rig pad. It lies close by."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].lines
+msgid "Channel 9, every hour on the hour. She never knew if anyone was listening. We are."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].text
 msgid "Grow the crew to ten robots"

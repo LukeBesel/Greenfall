@@ -21975,6 +21975,46 @@ msgstr "ボットベイでDredgerを作って海底をきれいにしよう。"
 msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
 msgstr "Dredgerは水中のゴミを引き上げて、岸にベールを置くよ。"
 
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
+msgid "Find a keepsake on Tidewell"
+msgstr "Tidewellで思い出の品を見つける"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
+msgid "Find a keepsake"
+msgstr "思い出の品を見つける"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
+msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
+msgstr "ここに誰かの持ち物が残されている。ひとつ目は、塩田の着陸場の近くのゴミの下だ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
+msgid "Clear the hexes round your base. Keepsakes lie under the trash."
+msgstr "基地のまわりのヘックスを片づけよう。思い出の品はゴミの下にある。"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
+msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
+msgstr "誰かがあの無線を守り続けていたんだ、Lumi。どんな人だったのか、知りたいな。"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].text
+msgid "Find Ruth's oil can at North Quay"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].short
+msgid "Find the oil can"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].desc
+msgid "The log belongs to Ruth, who kept the light. Her oil can is under the trash at North Quay."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].hint
+msgid "Clear the hexes round the North Quay pad. It lies close by."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake2].lines
+msgid "A can a week, two in a storm. That lamp burned for years after the last boat left."
+msgstr ""
+
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].desc
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr ""
@@ -22007,26 +22047,6 @@ msgstr "作業台の「アップグレード」タブ。基地が大きくなる
 msgid "The pans can power more robots if you build the base up."
 msgstr "基地を大きくすれば、塩田からもっと多くのロボットに電力を送れるよ。"
 
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
-msgid "Find a keepsake on Tidewell"
-msgstr "Tidewellで思い出の品を見つける"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
-msgid "Find a keepsake"
-msgstr "思い出の品を見つける"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
-msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
-msgstr "ここに誰かの持ち物が残されている。ひとつ目は、塩田の着陸場の近くのゴミの下だ。"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
-msgid "Clear the hexes round your base. Keepsakes lie under the trash."
-msgstr "基地のまわりのヘックスを片づけよう。思い出の品はゴミの下にある。"
-
-#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
-msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
-msgstr "誰かがあの無線を守り続けていたんだ、Lumi。どんな人だったのか、知りたいな。"
-
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
 msgstr "塔を強化する"
@@ -22038,6 +22058,26 @@ msgstr "作業台のアップグレードタブ。信号が強くなれば、外
 #: data/planets/tidewell/route.json:objectives[tw_tower2].lines
 msgid "Boost the tower, Lumi. I want to answer that harbour call on its own channel."
 msgstr "塔を強化して、Lumi。港の呼びかけに、同じチャンネルで返事をしたいんだ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].text
+msgid "Find Ruth's headset at Corran Rig"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].short
+msgid "Find the headset"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].desc
+msgid "Ruth called the rig every hour. Her headset is under the trash at Corran Rig."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].hint
+msgid "Clear the hexes round the Corran Rig pad. It lies close by."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake3].lines
+msgid "Channel 9, every hour on the hour. She never knew if anyone was listening. We are."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].text
 msgid "Grow the crew to ten robots"

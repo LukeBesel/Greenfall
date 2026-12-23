@@ -51,7 +51,34 @@
       ]
     },
     {
+      "id": "tw_keepsake",
+      "text": "Find a keepsake on Tidewell",
+      "short": "Find a keepsake",
+      "desc": "Someone left their things behind here. The first is under the trash near Saltpan Landing.",
+      "hint": "Clear the hexes round your base. Keepsakes lie under the trash.",
+      "type": "stat",
+      "key": "treasures_found",
+      "target": 1,
+      "lines": [
+        "Someone kept that radio going, Lumi. I'd like to know who they were."
+      ]
+    },
+    {
       "hub": 2
+    },
+    {
+      "id": "tw_keepsake2",
+      "text": "Find Ruth's oil can at North Quay",
+      "short": "Find the oil can",
+      "desc": "The log belongs to Ruth, who kept the light. Her oil can is under the trash at North Quay.",
+      "hint": "Clear the hexes round the North Quay pad. It lies close by.",
+      "type": "stat",
+      "key": "treasures_found",
+      "target": 2,
+      "radio": true,
+      "lines": [
+        "A can a week, two in a storm. That lamp burned for years after the last boat left."
+      ]
     },
     {
       "id": "tw_haulbug",
@@ -89,19 +116,6 @@
       ]
     },
     {
-      "id": "tw_keepsake",
-      "text": "Find a keepsake on Tidewell",
-      "short": "Find a keepsake",
-      "desc": "Someone left their things behind here. The first is under the trash near Saltpan Landing.",
-      "hint": "Clear the hexes round your base. Keepsakes lie under the trash.",
-      "type": "stat",
-      "key": "treasures_found",
-      "target": 1,
-      "lines": [
-        "Someone kept that radio going, Lumi. I'd like to know who they were."
-      ]
-    },
-    {
       "id": "tw_tower2",
       "text": "Boost the signal tower",
       "short": "Boost the tower",
@@ -115,6 +129,20 @@
     },
     {
       "hub": 3
+    },
+    {
+      "id": "tw_keepsake3",
+      "text": "Find Ruth's headset at Corran Rig",
+      "short": "Find the headset",
+      "desc": "Ruth called the rig every hour. Her headset is under the trash at Corran Rig.",
+      "hint": "Clear the hexes round the Corran Rig pad. It lies close by.",
+      "type": "stat",
+      "key": "treasures_found",
+      "target": 3,
+      "radio": true,
+      "lines": [
+        "Channel 9, every hour on the hour. She never knew if anyone was listening. We are."
+      ]
     },
     {
       "id": "tw_crew10",
