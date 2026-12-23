@@ -2791,6 +2791,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
+		"tower":  # another planet's own first mast: the workbench, as on Verdance ("bench" with a short purse goes out to earn)
+			out = {"to": "bench", "row": ["patch", "signal_tower" if SignalTower.tier() == 0 else "hb_signal_tower"]}
 		"robot":
 			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
 			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
