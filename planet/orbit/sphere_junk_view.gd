@@ -29,9 +29,23 @@ var _g_flat := PackedByteArray()   # [art3] group -> 1: a lying piece is drawn f
 var _sacks: Dictionary = {}       # group -> near bounds, same seat in both bands
 var _g_heavy := PackedByteArray()
 var _g_mm: Array[MultiMesh] = []   # 2 per group: [near, far]
-var _g_mmi: Array[MultiMeshInstance3D] = []
+## What is drawn: BUFS a group, [near, far, and the far band's three other quarters]. One far batch a
+## model lay all round Lumi, so what was behind the camera was drawn with the rest. The far band is
+## cut in four by two of the world's axes through the camera, and the engine leaves out the quarters
+## out of sight. A cell that Lumi walked past changes its quarter a little later (update_bands).
+const BUFS: int = 5
+const QUARTER_SLACK_M: float = 6.0  # a cell this near to a cut keeps its quarter
+const TURNS: int = 4                # cells that change their quarter in one update_bands, at most
+var _b_mm: Array[MultiMesh] = []
+var _b_mmi: Array[MultiMeshInstance3D] = []
+var _quarters: bool = true
+var _cut_a: int = 0                 # the two axes of the cuts: those that lie flattest here
+var _cut_b: int = 2
+var _turning: bool = false          # cells are left that wait for their turn
+var _side: Dictionary = {}          # shown cell -> its quarter, 0-3
+var _quart := PackedByteArray()     # pid -> the quarter it is drawn in while it is far
 var _g_cast: Dictionary = {}       # group -> MultiMeshInstance3D: the near pieces again as light meshes that only cast shadows
-var _g_pids: Array[PackedInt32Array] = []
+var _b_pids: Array[PackedInt32Array] = []
 var _where := PackedByteArray()    # pid -> 0 hidden, 1 near, 2 far
 var _slot := PackedInt32Array()    # pid -> index in its buffer
 var _grp := PackedInt32Array()     # pid -> group
@@ -106,6 +120,7 @@ func setup(p_field: HexField) -> void:
 			add_child(load("res://tools/pile_shots.gd").new())
 		if DevHooks.has("pile-walk"):
 			add_child(load("res://tools/pile_walk.gd").new())
+	_quarters = not DevHooks.has("no-junk-quarters")
 	if DevHooks.has("no-junk-lod"):
 		near_radius = 1e9
 		heavy_radius = 1e9
@@ -167,22 +182,24 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 	var far_mesh: Mesh = near_mesh  # until _process builds the light one (JunkLod.far_mesh is slow)
 	if has:
 		_far_todo.append(g)
-	for k: int in 2:
+	for k: int in BUFS:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = near_mesh if k == 0 else far_mesh
 		mm.instance_count = 0
 		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "Junk_%s%s" % [gkey.replace("#", "_"), "" if k == 0 else "_far"]
+		mmi.name = "Junk_%s%s" % [gkey.replace("#", "_"), "" if k == 0 else ("_far" if k == 1 else "_%d_far" % k)]
 		mmi.multimesh = mm
 		mmi.extra_cull_margin = 4.0
 		mmi.material_overlay = _coat_material()  # [planet-looks] null on Verdance
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visible = false
 		add_child(mmi)
-		_g_mm.append(mm)
-		_g_mmi.append(mmi)
-		_g_pids.append(PackedInt32Array())
+		if k < 2:
+			_g_mm.append(mm)
+		_b_mm.append(mm)
+		_b_mmi.append(mmi)
+		_b_pids.append(PackedInt32Array())
 	if vol >= 1.2:
 		var cast := InstancePool.caster(_g_mm[g * 2 + 1].mesh)
 		add_child(cast)
@@ -197,6 +214,7 @@ func _grow_pid_arrays() -> void:
 		_where.resize(n)
 		_slot.resize(n)
 		_grp.resize(n)
+		_quart.resize(n)
 		_street_lift.resize(n)
 		_lay.resize(n)
 		_lay_up.resize(n)
@@ -709,12 +727,18 @@ func _want(g: int, band: int) -> int:
 	return 1 if band == 2 or (band == 1 and _g_heavy[g] == 0) else 2
 
 
+## The batch a shown piece is drawn in.
+func _buf(pid: int) -> int:
+	return _grp[pid] * BUFS + _where[pid] - 1 + (_quart[pid] if _where[pid] == 2 else 0)
+
+
 ## `at`: where it is drawn, when the caller knows (working it out is most of the work).
 func _append(pid: int, where: int, at: Variant = null) -> void:
 	var g: int = _grp[pid]
-	var b: int = g * 2 + where - 1
-	var mm: MultiMesh = _g_mm[b]
-	var list: PackedInt32Array = _g_pids[b]
+	var q: int = int(_side.get(sfield.piece_hex[pid], 0)) if where == 2 else 0
+	var b: int = g * BUFS + where - 1 + q
+	var mm: MultiMesh = _b_mm[b]
+	var list: PackedInt32Array = _b_pids[b]
 	var i: int = list.size()
 	if i >= mm.instance_count:  # grow (resizing clears the buffer: write the packed ones back)
 		mm.instance_count = maxi(64, mm.instance_count * 2)
@@ -727,26 +751,27 @@ func _append(pid: int, where: int, at: Variant = null) -> void:
 		_vol0[pid] = sfield.piece_vol[pid]
 	_draw_at(b, i, _xf(pid) if at == null else at as Transform3D)
 	_draw_count(b, i + 1)
-	_g_pids[b] = list
+	_b_pids[b] = list
 	_where[pid] = where
+	_quart[pid] = q
 	_slot[pid] = i
 
 
 func _remove(pid: int) -> void:
 	if pid >= _where.size() or _where[pid] == 0:
 		return
-	var b: int = _grp[pid] * 2 + _where[pid] - 1
-	var list: PackedInt32Array = _g_pids[b]
+	var b: int = _buf(pid)
+	var list: PackedInt32Array = _b_pids[b]
 	var i: int = _slot[pid]
 	var last: int = list.size() - 1
 	if i != last:
 		var moved: int = list[last]
 		list[i] = moved
 		_slot[moved] = i
-		_draw_at(b, i, _g_mm[b].get_instance_transform(last))  # it stands where it stood
+		_draw_at(b, i, _b_mm[b].get_instance_transform(last))  # it stands where it stood
 	list.resize(last)
 	_draw_count(b, last)
-	_g_pids[b] = list
+	_b_pids[b] = list
 	_where[pid] = 0
 
 
@@ -914,9 +939,11 @@ func prepare_async() -> void:
 
 
 func _build_far(g: int) -> void:
-	_g_mm[g * 2 + 1].mesh = _far_mesh_of(g)
+	var mesh: Mesh = _far_mesh_of(g)
+	for k: int in range(1, BUFS):
+		_b_mm[g * BUFS + k].mesh = mesh
 	if _g_cast.has(g):
-		(_g_cast[g] as MultiMeshInstance3D).multimesh.mesh = _g_mm[g * 2 + 1].mesh
+		(_g_cast[g] as MultiMeshInstance3D).multimesh.mesh = mesh
 
 
 func _far_mesh_of(g: int) -> Mesh:
@@ -1003,6 +1030,9 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 			var band: int = _band_for(c, cam.global_position, 0) if cam else 2
 			_ensure_extras(c, band == 2)  # [orbB] heaps and wrecks of the near ring (made once, kept)
 			_band[c] = band
+			if cam and _quarters:
+				_turn_cuts(cam.global_position.normalized())
+				_side[c] = _quarter(c, cam.global_position, -1)
 			for pid: int in sfield.pieces_in(c):
 				if sfield.piece_alive[pid] == 1:
 					_append(pid, _want(_grp[pid], band))
@@ -1014,6 +1044,7 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 				continue
 			_shown_cells.erase(c)
 			_band.erase(c)
+			_side.erase(c)
 			_drop_extras(c)  # [O053] made again from the field when the cell comes back
 			for p: TrashPiles.Pile in sfield.piles_of(c):
 				p.shapes = []  # read again when a piece of it goes; its height map stays, its body is made from it
@@ -1036,15 +1067,25 @@ func _band_for(c: int, cam: Vector3, was: int) -> int:
 
 ## Re-sort shown cells into near / far around the camera (only cells that cross move pieces).
 func update_bands(cam: Vector3) -> void:
-	if cam.distance_squared_to(_last_cam) < 0.25:
+	if cam.distance_squared_to(_last_cam) < 0.25 and not _turning:
 		return
 	_last_cam = cam
+	if _quarters:
+		_turn_cuts(cam.normalized())
+	var turns: int = 0
 	var flips: int = 0
 	for c: int in _band:
 		var was: int = _band[c]
 		var now: int = _band_for(c, cam, was)
+		var side: int = _side.get(c, 0)
+		var q: int = _quarter(c, cam, side) if _quarters else 0
 		if now == was:
+			if q != side and turns < TURNS:
+				turns += 1
+				_side[c] = q
+				_change_quarter(c)
 			continue
+		_side[c] = q
 		_band[c] = now
 		if now == 2 or (now == 1 and sfield.piles_dirty(c)):  # robots took pieces while it was far: stack what is left
 			_read_soon(c)
@@ -1053,22 +1094,66 @@ func update_bands(cam: Vector3) -> void:
 		for pid: int in sfield.pieces_in(c):
 			if _where[pid] != 0:
 				var w: int = _want(_grp[pid], now)
-				if w != _where[pid]:
-					var at: Transform3D = _g_mm[_grp[pid] * 2 + _where[pid] - 1].get_instance_transform(_slot[pid])
+				if w != _where[pid] or (w == 2 and _quart[pid] != q):
+					var at: Transform3D = _b_mm[_buf(pid)].get_instance_transform(_slot[pid])
 					_remove(pid)
 					_append(pid, w, at)
 	stats["flips"] = flips
+	stats["turns"] = turns
+	_turning = turns == TURNS
 	_count()
+
+
+## The two of the world's axes that lie flattest on the ground at `up`. Kept while they are nearly
+## as good, so that the whole band does not change its quarters to and fro.
+func _turn_cuts(up: Vector3) -> void:
+	var tall: Vector3 = up.abs()
+	if maxf(tall[_cut_a], tall[_cut_b]) < tall[3 - _cut_a - _cut_b] * 1.15:
+		return
+	var skip: int = tall.max_axis_index()
+	_cut_a = 1 if skip == 0 else 0
+	_cut_b = 1 if skip == 2 else 2
+
+
+## Which quarter around the camera a cell lies in. was: the one it is in now (-1: none yet).
+func _quarter(c: int, cam: Vector3, was: int) -> int:
+	var d: Vector3 = sfield.hex_center(c) - cam
+	var a: int = 1 if d[_cut_a] > 0.0 else 0
+	var b: int = 2 if d[_cut_b] > 0.0 else 0
+	if was >= 0:
+		if absf(d[_cut_a]) < QUARTER_SLACK_M:
+			a = was & 1
+		if absf(d[_cut_b]) < QUARTER_SLACK_M:
+			b = was & 2
+	return a + b
+
+
+## The cell's far pieces go to the batch of its quarter as they are drawn now.
+func _change_quarter(c: int) -> void:
+	var q: int = _side.get(c, 0)
+	for pid: int in sfield.pieces_in(c):
+		if _where[pid] == 2 and _quart[pid] != q:
+			var at: Transform3D = _b_mm[_buf(pid)].get_instance_transform(_slot[pid])
+			_remove(pid)
+			_append(pid, 2, at)
+
+
+## Dev (tools/pix_split.gd): the far band in quarters, or in one batch a model as before.
+func set_quarters(on: bool) -> void:
+	_quarters = on
+	for c: int in _band:
+		_side[c] = _quarter(c, _last_cam, -1) if on else 0
+		_change_quarter(c)
 
 
 func _count() -> void:
 	var nn: int = 0
 	var ff: int = 0
-	for b: int in _g_pids.size():
-		if b % 2 == 0:
-			nn += _g_pids[b].size()
+	for b: int in _b_pids.size():
+		if b % BUFS == 0:
+			nn += _b_pids[b].size()
 		else:
-			ff += _g_pids[b].size()
+			ff += _b_pids[b].size()
 	stats["pieces"] = nn + ff
 	stats["near"] = nn
 	stats["far"] = ff
@@ -1156,21 +1241,21 @@ func _reseat_piece(pid: int) -> void:
 
 func _set_xf(pid: int) -> void:
 	if pid < _where.size() and _where[pid] != 0:
-		_draw_at(_grp[pid] * 2 + _where[pid] - 1, _slot[pid], _xf(pid))
+		_draw_at(_buf(pid), _slot[pid], _xf(pid))
 
 
 ## Buffer b's copy i, and its shadow when b is a near buffer whose pieces cast one.
 func _draw_at(b: int, i: int, xf: Transform3D) -> void:
-	_g_mm[b].set_instance_transform(i, xf)
-	if b % 2 == 0 and _g_cast.has(b / 2):
-		(_g_cast[b / 2] as MultiMeshInstance3D).multimesh.set_instance_transform(i, xf)
+	_b_mm[b].set_instance_transform(i, xf)
+	if b % BUFS == 0 and _g_cast.has(b / BUFS):
+		(_g_cast[b / BUFS] as MultiMeshInstance3D).multimesh.set_instance_transform(i, xf)
 
 
 func _draw_count(b: int, n: int) -> void:
-	_g_mm[b].visible_instance_count = n
-	_g_mmi[b].visible = n > 0
-	if b % 2 == 0 and _g_cast.has(b / 2):
-		var cast: MultiMeshInstance3D = _g_cast[b / 2]
+	_b_mm[b].visible_instance_count = n
+	_b_mmi[b].visible = n > 0
+	if b % BUFS == 0 and _g_cast.has(b / BUFS):
+		var cast: MultiMeshInstance3D = _g_cast[b / BUFS]
 		cast.multimesh.visible_instance_count = n
 		cast.visible = n > 0
 

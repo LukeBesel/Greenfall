@@ -81,6 +81,57 @@ func test_camera_move_flips_and_hide() -> void:
 		assert_eq(_view.counts().x + _view.counts().y, _alive_count())
 
 
+## Every far piece is in the batch of the quarter its cell lies in, once, wherever Lumi walks.
+func test_far_band_is_drawn_in_quarters() -> void:
+	_view.flush()
+	var start: Vector3 = _cam.global_position
+	var side: Vector3 = _centre.normalized().cross(Vector3.RIGHT).normalized()
+	_cam.global_position = _centre + _centre.normalized() * 5.0
+	for step: int in 7:
+		_cam.global_position += side * 9.0
+		for again: int in 60:
+			_view.update_bands(_cam.global_position)
+			if not _view._turning:
+				break
+		assert_false(_view._turning, "all cells got their turn")
+		var quarters: Dictionary = {}
+		var wrong: int = 0
+		var lost: int = 0
+		var far: int = 0
+		for cell: int in _cells:
+			var q: int = _view._quarter(cell, _cam.global_position, int(_view._side[cell]))
+			for pid: int in _field.pieces_in(cell):
+				if _view._where[pid] != 2:
+					continue
+				far += 1
+				quarters[_view._quart[pid]] = true
+				wrong += 1 if _view._quart[pid] != q else 0
+				lost += 1 if _view._b_pids[_view._buf(pid)][_view._slot[pid]] != pid else 0
+		assert_eq(wrong, 0, "in the batch of its quarter")
+		assert_eq(lost, 0, "where the lists say")
+		assert_eq(far, _view.counts().y, "drawn once")
+		if step == 0:
+			assert_eq(quarters.size(), 4, "far trash on all four sides")
+	_view.set_quarters(false)
+	assert_eq(_view.counts().x + _view.counts().y, _alive_count())
+	for b: int in _view._b_pids.size():
+		if b % SphereJunkView.BUFS > 1:
+			assert_true(_view._b_pids[b].is_empty(), "one batch a model again")
+	_view.set_quarters(true)
+	assert_eq(_view.counts().x + _view.counts().y, _alive_count())
+	_cam.global_position = start
+	_view.update_bands(start)
+
+
+func test_cuts_lie_flat_on_the_ground() -> void:
+	for up: Vector3 in [Vector3.UP, Vector3.RIGHT, Vector3.BACK, Vector3(0.2, -0.9, 0.4).normalized(), Vector3(-0.8, 0.3, 0.5).normalized()]:
+		_view._turn_cuts(up)
+		var skip: int = 3 - _view._cut_a - _view._cut_b
+		assert_ne(_view._cut_a, _view._cut_b)
+		assert_eq(skip, up.abs().max_axis_index(), "never along the way up")
+	_view._turn_cuts(_cam.global_position.normalized())
+
+
 func test_ring_leaves() -> void:
 	_view.flush()
 	var keep: PackedInt32Array = _cells.slice(0, 7)
