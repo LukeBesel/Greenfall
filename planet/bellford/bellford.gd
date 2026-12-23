@@ -693,6 +693,6 @@ func _dev_clip() -> void:
 	_fix(false)
 	await tree.create_timer(3.0).timeout
 	if p:
-		await WalkBellford._walk_to(tree, p, east_end, 16.0)
+		await DevHooks.tool("walk_bellford")._walk_to(tree, p, east_end, 16.0)
 	await tree.create_timer(1.0).timeout
 	tree.quit(0)
