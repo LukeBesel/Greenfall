@@ -44,6 +44,9 @@ var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
 ## The planet whose look back is up (-1: none).
 var _looking: int = -1
+## [moments] The planet whose way onward Lumi is looking up at (-1: none), and how long that has waited.
+var _looking_up: int = -1
+var _sky_wait: float = 0.0
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
@@ -185,6 +188,13 @@ func _dev_hooks() -> void:
 		get_tree().create_timer(float(spec[1]) if spec.size() > 1 else 4.0, false).timeout.connect(func() -> void:
 			GameState.flags["home_dev_flown"] = true
 			_launch(world, Homeward.PLANET_BASE - int(spec[0])))
+	if DevHooks.has("moment-sky"):  # dev: story/finish/moment_sky.gd
+		var star: PackedStringArray = DevHooks.get_s("moment-sky", "2").split(",")
+		get_tree().create_timer(float(star[1]) if star.size() > 1 else 4.0, false).timeout.connect(func() -> void:
+			await Loader.wait_done()
+			while world.has_node("WorldBanner"):
+				await get_tree().process_frame
+			MomentSky.play(world, int(star[0])))
 	if DevHooks.has("homecoming"):
 		get_tree().create_timer(DevHooks.get_f("homecoming", 3.0), false).timeout.connect(func() -> void:
 			Homecoming.play_now(world))
@@ -537,6 +547,8 @@ func _pump() -> void:
 		return
 	if _queue.front() == "restored:0" and Homeward.beat_done(Homeward.GREEN_LOG) and not _renewal_turn():
 		return
+	if not _sky_turn(_queue.front()):
+		return
 	var b: String = _queue.pop_front()
 	_busy = true
 	if b == "half":
@@ -545,15 +557,51 @@ func _pump() -> void:
 		Homeward.mark_beat("%s_late" % _pid())
 		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
 		StoryArc.speak(world, why)
-	elif b == "exit":  # [v6story]
-		_exit_beat(Homeward.current_planet())
-	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
-		_exit_beat(int(b.get_slice(":", 1)))
+	elif b.begins_with("exit"):  # [v6story]; "exit:K": [O063] an owed exit from another planet
+		var from: int = _exit_planet(b)
+		if _look_up(from):
+			return  # the exit beat follows it
+		_exit_beat(from)
 	elif b.begins_with("restored:"):
 		var k: int = int(b.get_slice(":", 1))
 		if _play_finish(k):
 			return  # the rest of the moment follows it
 		_restored_beat(k)
+	_busy = false
+
+
+func _exit_planet(b: String) -> int:
+	return int(b.get_slice(":", 1)) if b.contains(":") else Homeward.current_planet()
+
+
+## [moments] Before the exit beat of planets 2 to 4 Lumi looks up at the next world's star
+## (story/finish/moment_sky.gd). It waits for him to stand still and for silence, a while at most.
+func _sky_turn(b: String) -> bool:
+	if not b.begins_with("exit") or MomentSky.star_of(_exit_planet(b)) < 0 or not MomentSky.can_show(world):
+		return true
+	_sky_wait += CHECK_S
+	if not MomentSky.calm(world, _sky_wait):
+		return false
+	_sky_wait = 0.0
+	return true
+
+
+## False when there is no picture. The beat is marked only after it, so a quit in the middle owes both.
+func _look_up(k: int) -> bool:
+	var show: MomentSky = MomentSky.play(world, MomentSky.star_of(k))
+	if show == null:
+		return false
+	_looking_up = k
+	show.finished.connect(_looked_up.bind(k), CONNECT_ONE_SHOT)
+	show.tree_exited.connect(_looked_up.bind(k), CONNECT_ONE_SHOT)
+	return true
+
+
+func _looked_up(k: int) -> void:
+	if _looking_up != k or not is_inside_tree():
+		return  # told already, or the whole world is being closed: still owed
+	_looking_up = -1
+	_exit_beat(k)
 	_busy = false
 
 

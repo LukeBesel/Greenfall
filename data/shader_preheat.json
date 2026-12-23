@@ -216,6 +216,8 @@
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
 		"res://robots/worker_tool.gdshader",
+		"res://story/finish/moment_green.gdshader",
+		"res://story/finish/moment_light.gdshader",
 		"res://systems/glim/glim_fabric.gdshader"
 	],
 	"materials": [

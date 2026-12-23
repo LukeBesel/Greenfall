@@ -690,7 +690,9 @@ func launch_planet(target: int) -> bool:
 	GameState.flags["arrived_from_rocket"] = true
 	print("[hop] interplanet to %s" % Homeward.planet_name(k))
 	var source_library: Variant = GameState.flags.get("songs")
+	var look := MomentFlight.prepare(sm, k)  # [moments] the look back, and the planet he comes back to
 	if not Homeward.travel_to_planet(k, get_tree()):
+		look.free()
 		GameState.flags.erase("arrived_from_rocket")
 		hop.cancel_departure(sm, patch, so.cam, so.globe.terrain, from_i)
 		_sync_rocket()
@@ -698,6 +700,7 @@ func launch_planet(target: int) -> bool:
 		if not so.any_screen_open():
 			so.on_modal_closed()
 		return false
+	look.board.call_deferred()  # after the loading screen, which starts at the end of this frame
 	var deck := Tunes.director()
 	if deck:
 		deck.carry_case_request(source_library)
@@ -738,6 +741,7 @@ func _arrive() -> void:
 		var awards := so.w.get("achievements") as Achievements
 		if awards:
 			awards.record_landing()
+		MomentFlight.landed(so)  # [moments]
 		# The first visit may have no slot yet. A return may still have a
 		# stale far-away pad and unclaimed crew earnings on disk.
 		SaveManager.save_game(true, true)
