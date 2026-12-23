@@ -5,10 +5,16 @@ extends GutTest
 
 
 class World extends Node:
+	var orbit: SliceOrbit
 	var launching := false
 	var screen := false
 	func any_modal_open() -> bool:
 		return screen
+
+
+class Orbit extends SliceOrbit:
+	func set_input(_on: bool) -> void:
+		pass
 
 
 ## Juno's page with the robots from above: the game runs on, and no menu counts as open.
@@ -98,3 +104,20 @@ func test_it_waits_for_lumi_to_come_back() -> void:
 	assert_false(await _film_runs(3.0), "the truck stop is not there to be seen")
 	haul.stop = Transform3D()
 	assert_true(await _film_runs(10.0), "back at the truck stop")
+
+
+## Back by rocket, the base's name stands over the picture for some seconds after touchdown.
+func test_it_waits_for_the_name_of_the_base_after_a_landing() -> void:
+	var haul := _at_the_garden()
+	var w: World = haul.line.get_parent()
+	w.orbit = autofree(Orbit.new())
+	w.orbit.sites = autofree(OrbitSites.new())
+	w.orbit.sites.hop = autofree(HubHop.new())
+	w.orbit.sites.purpose = autofree(HubPurpose.new())
+	var title := Control.new()
+	w.add_child(title)
+	w.orbit.sites.purpose._title = title
+	haul._farewell()
+	assert_false(await _film_runs(3.0), "not under the name")
+	title.queue_free()
+	assert_true(await _film_runs(10.0), "it comes once the name is gone")

@@ -613,6 +613,9 @@ func _farewell() -> void:
 ## Nothing else on screen and no flight. From a screen opened just now Lumi can fly off before the evening
 ## comes: then it waits until the truck stop stands again.
 func _free_for_the_evening(world: Node) -> bool:
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites != null and sites.purpose != null and sites.purpose.title_node() != null:
+		return false  # just landed: the base's name is still up, and a press meant for the landing skipped it all
 	var home := HomewardDirector.of(world)
 	var juno := JunoHub.of(world)
 	return (home == null or home._quiet()) and (juno == null or not juno.is_open) and _stop_frame() != null
