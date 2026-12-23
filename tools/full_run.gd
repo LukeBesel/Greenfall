@@ -10,6 +10,7 @@ extends RefCounted
 ## ending (--full-run-skip skips the film with Esc) and keeps playing after it.
 ## --full-run-stop=PCT saves and stops there. A walk that gets stuck is printed as SLIP and tried again,
 ## at most MAX_SLIPS times.
+## --pad-only: the same run on a controller alone (tools/pad_only.gd).
 ## --full-run-spender: a player who buys badly. Every cube and Part goes into whatever costs most and is not
 ## asked for, at every stop, with nothing kept back for the next town.
 ## --full-run-random=SECONDS: that long of random keys and clicks (tools/random_player.gd) before each town
@@ -44,6 +45,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	WalkOpening._reloads = true
 	WalkOpening._ts = maxf(Engine.time_scale, 1.0)
 	WalkOpening._tree = so.w.get_tree()
+	PadOnly.start(WalkOpening._tree)
 	EventBus.cube_made.connect(WalkOpening._measure_press)
 	EventBus.toast.connect(func(t: String, _k: String) -> void: WalkOpening._toasts.append(t))
 	await Loader.wait_done()
@@ -64,6 +66,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	await _play()
 	WalkOpening._release_all()
+	PadOnly.finish()
 	WalkOpening._check(VerdanceEnding.onward_done() or DevHooks.has("full-run-stop") or DevHooks.has("full-run-towns"), "the run reached free play after the ending")
 	_save("end")
 	if DevHooks.has("slow-player"):
