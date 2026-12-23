@@ -79,6 +79,7 @@ func setup(ctx: Dictionary) -> void:
 	add_child(_body)
 	_cells.cell_changed.connect(_on_cell_changed)
 	set_process(true)
+	print("[tw-sea] outskirts up: %d routes between %d bases, junk keep-out %s" % [plan.routes.size(), plan.hubs.size(), "on" if _keep_out else "off"])
 
 
 # --- What the shared code may ask ----------------------------------------------------------
