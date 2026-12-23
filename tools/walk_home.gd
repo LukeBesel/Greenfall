@@ -471,6 +471,10 @@ static func _part_hex2() -> void:
 		return
 	var c: Array[String] = _card()
 	_check(c[0] == "Clean 3 hexes" and c[3] == "1 / 3", "hex2: the card says Clean 3 hexes, 1 / 3 (%s)" % str(c))
+	for k: int in 8:  # the pick can come a moment after the step changes (a busy computer): 2 s at most
+		if ob.target_hex >= 0:
+			break
+		await tree.create_timer(0.25).timeout
 	_check(ob.target_hex >= 0, "hex2: a hex is outlined on the ground (%d)" % ob.target_hex)
 	await _face_target()
 	await _shot("hex2_start")
