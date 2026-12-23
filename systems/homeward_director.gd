@@ -39,6 +39,9 @@ var _bed: Node3D
 var _complex: Node3D
 var _queue: Array[String] = []
 var _busy: bool = false
+## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
+var _finishing: int = -1
+const FINISH_MAX_S: float = 60.0
 var _opening_letter := false
 var _welcoming := ""
 var _arrival_notice := ""
@@ -525,7 +528,10 @@ func _pump() -> void:
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
 		_exit_beat(int(b.get_slice(":", 1)))
 	elif b.begins_with("restored:"):
-		_restored_beat(int(b.get_slice(":", 1)))
+		var k: int = int(b.get_slice(":", 1))
+		if _play_finish(k):
+			return  # the rest of the moment follows it
+		_restored_beat(k)
 	_busy = false
 
 
@@ -744,6 +750,35 @@ func _renewal_cheer() -> void:
 	var pilot := world.get("patch") as Patch
 	if pilot and Settings.last_input_pad:
 		pilot.rumble(0.16, 0.09, 0.15)
+
+
+## [planet-hooks] The planet's own finish moment (core/planet_hooks.gd), before its toast, relic and
+## letter. False when it has none. The moment stays owed until those are given, so a quit in the
+## middle plays it again.
+func _play_finish(k: int) -> bool:
+	if k <= 0 or k != Homeward.current_planet() or Homeward.ends_here():
+		return false
+	var sites := OrbitSites.of(world)
+	var show: Node = PlanetHooks.run(_pid(k), "finish", world, {"planet": _pid(k), "index": k, "lumi": world.get("patch"),
+		"site": sites.sm.nearest if sites and sites.sm else 0})
+	if show == null:
+		return false
+	print("[home] planet %d %s finish moment" % [k, _pid(k)])
+	_finishing = k
+	if show.has_signal("finished"):
+		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
+	else:
+		push_error("The finish moment of %s has no signal finished" % _pid(k))
+	get_tree().create_timer(FINISH_MAX_S).timeout.connect(_finish_over.bind(k))
+	return true
+
+
+func _finish_over(k: int) -> void:
+	if _finishing != k:
+		return
+	_finishing = -1
+	_restored_beat(k)
+	_busy = false
 
 
 func _restored_beat(k: int) -> void:
