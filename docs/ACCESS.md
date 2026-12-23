@@ -26,7 +26,7 @@ Shapes beside colours, for anything new that says something by colour:
 - Trash on the ground or the map: `cb_hatch` (`art/shaders/cb_hatch.gdshaderinc`) behind `if (cb_pattern > 0.0)`.
 - A meaning colour on a 3D material or label: `FxPalette.shown(colour)`, asked again on `Settings.changed`.
 
-## The guide (Settings > Gameplay > Guide)
+## The guide (Settings > Accessibility > Guide)
 
 Read live, so a change counts at once. "Show me the way" in Juno's bar (`GlimDirector.ask_way`) works at every
 level, also with the guide off: it is an answer. For `Objectives.WAY_S` the trail is the strong one.

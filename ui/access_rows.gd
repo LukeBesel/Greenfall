@@ -40,6 +40,9 @@ static func audio(panel: SettingsPanel, p: VBoxContainer) -> void:
 
 
 static func camera(panel: SettingsPanel, p: VBoxContainer) -> void:
+	panel._toggle(p, _t("Swap sticks"), Settings.swap_sticks, func(v: bool) -> void:
+		Settings.swap_sticks = v
+		panel._refresh_bindings(), _t("Walk with the right stick, look with the left."))  # the rows above name the sticks
 	_flag(panel, p, _t("Invert look X"), "invert_x")
 	panel._slider(p, _t("Up and down speed"), Settings.look_y_scale, 0.5, 1.5, 0.1, _times, func(v: float) -> void: Settings.look_y_scale = v)
 	panel._slider(p, _t("Look stick dead zone"), Settings.look_deadzone, 0.05, 0.4, 0.05, panel._pct, func(v: float) -> void: Settings.look_deadzone = v)
@@ -49,11 +52,10 @@ static func camera(panel: SettingsPanel, p: VBoxContainer) -> void:
 
 
 static func holding(panel: SettingsPanel, p: VBoxContainer) -> void:
+	panel._section(p, _t("Hold or tap"))
+	panel._cycler(p, _t("Scoop button"), [_t("Hold"), _t("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void: Settings.hold_to_scoop = i == 0)
 	panel._cycler(p, _t("Boost button"), [_t("Hold"), _t("Toggle")], 0 if Settings.hold_to_boost else 1, func(i: int) -> void: Settings.hold_to_boost = i == 0)
 	_flag(panel, p, _t("Full jump with a tap"), "full_hop_on_tap", _t("No need to hold the button for the highest jump."))
-	panel._toggle(p, _t("Swap sticks"), Settings.swap_sticks, func(v: bool) -> void:
-		Settings.swap_sticks = v
-		panel._refresh_bindings(), _t("Walk with the right stick, look with the left."))  # the rows above name the sticks
 	_flag(panel, p, _t("Play with the mouse only"), "mouse_only",
 		_t("Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."))
 

@@ -551,10 +551,6 @@ func _build_controls(p: VBoxContainer) -> void:
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
 		tr("Eases mouse look over a few frames."))
 	AccessRows.camera(self, p)
-	_section(p, tr("Buttons"))
-	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
-		Settings.hold_to_scoop = i == 0)
-	AccessRows.holding(self, p)
 	_fold_button = _value_button()
 	_fold_button.pressed.connect(func() -> void:
 		_unfold(not _fold_open)
@@ -865,7 +861,6 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
-	AccessRows.help(self, p)
 
 
 ## [a11y] Every accessibility option in one place, each with a line on what it does. Every change
@@ -908,6 +903,8 @@ func _build_access(p: VBoxContainer) -> void:
 	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
 		func(v: float) -> void: Settings.shake_intensity = v)
 	AccessRows.motion(self, p)
+	AccessRows.holding(self, p)
+	AccessRows.help(self, p)
 
 
 # --- Row widgets ----------------------------------------------------------------------

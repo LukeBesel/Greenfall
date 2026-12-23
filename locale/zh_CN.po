@@ -2187,7 +2187,7 @@ msgid "Dirty"
 msgstr "未清理"
 
 #: robots/sphere/command_overlay.gd:670 ui/globe_view.gd:264 ui/hud.gd:772
-#: ui/settings_panel.gd:1134 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:1131 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
@@ -2199,7 +2199,7 @@ msgstr "点击更换工作。"
 msgid "%s to change its job."
 msgstr "%s：更换工作。"
 
-#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:62
+#: robots/sphere/command_overlay.gd:792 ui/access_rows.gd:64
 msgid "Help"
 msgstr "救援"
 
@@ -3414,7 +3414,7 @@ msgstr "趁队伍卖捆包时，收集金属获取零件。"
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:4208 ui/settings_panel.gd:1109
+#: story/objectives.gd:4208 ui/settings_panel.gd:1106
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
@@ -4554,7 +4554,7 @@ msgid "Low"
 msgstr "低"
 
 #: systems/quality_detect.gd:160 ui/settings_panel.gd:357 ui/settings_panel.gd:476
-#: ui/settings_panel.gd:894
+#: ui/settings_panel.gd:889
 msgid "Medium"
 msgstr "中"
 
@@ -5639,159 +5639,167 @@ msgid "Silent while another window is in front."
 msgstr ""
 
 #: ui/access_rows.gd:43
-msgid "Invert look X"
-msgstr ""
-
-#: ui/access_rows.gd:44
-msgid "Up and down speed"
-msgstr ""
-
-#: ui/access_rows.gd:45
-msgid "Look stick dead zone"
-msgstr ""
-
-#: ui/access_rows.gd:46
-msgid "Camera turns with Lumi"
-msgstr ""
-
-#: ui/access_rows.gd:46 ui/access_rows.gd:48 ui/access_rows.gd:63
-#: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
-#: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
-#: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:1007
-msgid "Off"
-msgstr "关"
-
-#: ui/access_rows.gd:46
-msgid "Gently"
-msgstr ""
-
-#: ui/access_rows.gd:46 ui/access_rows.gd:48 ui/access_rows.gd:63
-#: ui/access_rows.gd:65 ui/access_rows.gd:75
-msgid "Normal"
-msgstr ""
-
-#: ui/access_rows.gd:47
-msgid "Off: the view only turns when you turn it."
-msgstr ""
-
-#: ui/access_rows.gd:48
-msgid "Camera moves back on boost"
-msgstr ""
-
-#: ui/access_rows.gd:48
-msgid "A little"
-msgstr ""
-
-#: ui/access_rows.gd:52
-msgid "Boost button"
-msgstr ""
-
-#: ui/access_rows.gd:52 ui/settings_panel.gd:555
-msgid "Hold"
-msgstr "按住"
-
-#: ui/access_rows.gd:52 ui/settings_panel.gd:555
-msgid "Toggle"
-msgstr "切换"
-
-#: ui/access_rows.gd:53
-msgid "Full jump with a tap"
-msgstr ""
-
-#: ui/access_rows.gd:53
-msgid "No need to hold the button for the highest jump."
-msgstr ""
-
-#: ui/access_rows.gd:54
 msgid "Swap sticks"
 msgstr ""
 
-#: ui/access_rows.gd:56
+#: ui/access_rows.gd:45
 msgid "Walk with the right stick, look with the left."
 msgstr ""
 
+#: ui/access_rows.gd:46
+msgid "Invert look X"
+msgstr ""
+
+#: ui/access_rows.gd:47
+msgid "Up and down speed"
+msgstr ""
+
+#: ui/access_rows.gd:48
+msgid "Look stick dead zone"
+msgstr ""
+
+#: ui/access_rows.gd:49
+msgid "Camera turns with Lumi"
+msgstr ""
+
+#: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
+#: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
+#: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
+#: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:1004
+msgid "Off"
+msgstr "关"
+
+#: ui/access_rows.gd:49
+msgid "Gently"
+msgstr ""
+
+#: ui/access_rows.gd:49 ui/access_rows.gd:51 ui/access_rows.gd:65
+#: ui/access_rows.gd:67 ui/access_rows.gd:77
+msgid "Normal"
+msgstr ""
+
+#: ui/access_rows.gd:50
+msgid "Off: the view only turns when you turn it."
+msgstr ""
+
+#: ui/access_rows.gd:51
+msgid "Camera moves back on boost"
+msgstr ""
+
+#: ui/access_rows.gd:51
+msgid "A little"
+msgstr ""
+
+#: ui/access_rows.gd:55
+msgid "Hold or tap"
+msgstr ""
+
+#: ui/access_rows.gd:56
+msgid "Scoop button"
+msgstr "铲取按键"
+
+#: ui/access_rows.gd:56 ui/access_rows.gd:57
+msgid "Hold"
+msgstr "按住"
+
+#: ui/access_rows.gd:56 ui/access_rows.gd:57
+msgid "Toggle"
+msgstr "切换"
+
 #: ui/access_rows.gd:57
-msgid "Play with the mouse only"
+msgid "Boost button"
 msgstr ""
 
 #: ui/access_rows.gd:58
+msgid "Full jump with a tap"
+msgstr ""
+
+#: ui/access_rows.gd:58
+msgid "No need to hold the button for the highest jump."
+msgstr ""
+
+#: ui/access_rows.gd:59
+msgid "Play with the mouse only"
+msgstr ""
+
+#: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
 msgstr ""
 
-#: ui/access_rows.gd:63
+#: ui/access_rows.gd:65
 msgid "Guide"
 msgstr ""
 
-#: ui/access_rows.gd:63
+#: ui/access_rows.gd:65
 msgid "Strong"
 msgstr ""
 
-#: ui/access_rows.gd:64
+#: ui/access_rows.gd:66
 msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
 msgstr ""
 
-#: ui/access_rows.gd:65
+#: ui/access_rows.gd:67
 msgid "Puzzles"
 msgstr ""
 
-#: ui/access_rows.gd:65
+#: ui/access_rows.gd:67
 msgid "Easier"
 msgstr ""
 
-#: ui/access_rows.gd:65
+#: ui/access_rows.gd:67
 msgid "Easier, can be skipped"
 msgstr ""
 
-#: ui/access_rows.gd:66
+#: ui/access_rows.gd:68
 msgid "Skipping is in Juno's tabs. You keep every reward."
 msgstr ""
 
-#: ui/access_rows.gd:70
+#: ui/access_rows.gd:72
 msgid "HUD size"
 msgstr ""
 
-#: ui/access_rows.gd:71
+#: ui/access_rows.gd:73
 msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
 msgstr ""
 
-#: ui/access_rows.gd:75
+#: ui/access_rows.gd:77
 msgid "Subtitles stay"
 msgstr ""
 
-#: ui/access_rows.gd:75
+#: ui/access_rows.gd:77
 msgid "Longer"
 msgstr ""
 
-#: ui/access_rows.gd:75
+#: ui/access_rows.gd:77
 msgid "Twice as long"
 msgstr ""
 
-#: ui/access_rows.gd:76
+#: ui/access_rows.gd:78
 msgid "Names on speech bubbles"
 msgstr ""
 
-#: ui/access_rows.gd:77
+#: ui/access_rows.gd:79
 msgid "Sound captions"
 msgstr ""
 
-#: ui/access_rows.gd:77
+#: ui/access_rows.gd:79
 msgid "Important sounds as words, with the side they come from."
 msgstr ""
 
-#: ui/access_rows.gd:81
+#: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
 msgstr ""
 
-#: ui/access_rows.gd:82
+#: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
 msgstr ""
 
-#: ui/access_rows.gd:86
+#: ui/access_rows.gd:88
 msgid "Less flashing"
 msgstr ""
 
-#: ui/access_rows.gd:86
+#: ui/access_rows.gd:88
 msgid "Lights and beams stay steady. Reduced motion includes this."
 msgstr ""
 
@@ -6103,7 +6111,7 @@ msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成�
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:1007
+#: ui/settings_panel.gd:1004
 msgid "On"
 msgstr "开"
 
@@ -6133,7 +6141,7 @@ msgid "This base"
 msgstr "这个基地"
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:492 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1134
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1131
 #: ui/tunes_picker.gd:334 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
@@ -7172,7 +7180,7 @@ msgstr "照片"
 msgid "Photos you take in photo mode show up here."
 msgstr "在拍照模式中拍的照片会出现在这里。"
 
-#: ui/extras_panel.gd:283 ui/pause_menu.gd:115 ui/settings_panel.gd:581
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:115 ui/settings_panel.gd:577
 msgid "Photo mode"
 msgstr "拍照模式"
 
@@ -9301,7 +9309,7 @@ msgstr "{ui_cancel}  返回"
 msgid "Reset %s?"
 msgstr "重置%s？"
 
-#: ui/settings_panel.gd:259 ui/settings_panel.gd:684
+#: ui/settings_panel.gd:259 ui/settings_panel.gd:680
 msgid "Changes are saved automatically."
 msgstr "更改会自动保存。"
 
@@ -9325,11 +9333,11 @@ msgstr "全屏"
 msgid "Look speed"
 msgstr "视角速度"
 
-#: ui/settings_panel.gd:374 ui/settings_panel.gd:853
+#: ui/settings_panel.gd:374 ui/settings_panel.gd:849
 msgid "System default"
 msgstr "跟随系统"
 
-#: ui/settings_panel.gd:375 ui/settings_panel.gd:850 ui/settings_panel.gd:854
+#: ui/settings_panel.gd:375 ui/settings_panel.gd:846 ui/settings_panel.gd:850
 msgid "Language"
 msgstr "语言"
 
@@ -9361,7 +9369,7 @@ msgstr "风声和动物"
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:460 ui/settings_panel.gd:859
+#: ui/settings_panel.gd:460 ui/settings_panel.gd:855
 msgid "Interface"
 msgstr "界面"
 
@@ -9469,222 +9477,214 @@ msgstr "鼠标平滑"
 msgid "Eases mouse look over a few frames."
 msgstr "在几帧内平滑鼠标视角。"
 
-#: ui/settings_panel.gd:554
-msgid "Buttons"
-msgstr ""
-
-#: ui/settings_panel.gd:555
-msgid "Scoop button"
-msgstr "铲取按键"
-
-#: ui/settings_panel.gd:562
+#: ui/settings_panel.gd:558
 msgid "More controls"
 msgstr ""
 
-#: ui/settings_panel.gd:562
+#: ui/settings_panel.gd:558
 msgid "Old keys, menus, robot orders and photo mode."
 msgstr ""
 
-#: ui/settings_panel.gd:573
+#: ui/settings_panel.gd:569
 msgid "Hide"
 msgstr ""
 
-#: ui/settings_panel.gd:573
+#: ui/settings_panel.gd:569
 msgid "Show"
 msgstr ""
 
-#: ui/settings_panel.gd:580
+#: ui/settings_panel.gd:576
 msgid "In play"
 msgstr ""
 
-#: ui/settings_panel.gd:580
+#: ui/settings_panel.gd:576
 msgid "In menus"
 msgstr ""
 
-#: ui/settings_panel.gd:581
+#: ui/settings_panel.gd:577
 msgid "Robot orders"
 msgstr ""
 
-#: ui/settings_panel.gd:619
+#: ui/settings_panel.gd:615
 msgctxt "remove a key"
 msgid "Clear"
 msgstr ""
 
-#: ui/settings_panel.gd:620
+#: ui/settings_panel.gd:616
 msgid "Leaves it without a key and a button."
 msgstr ""
 
-#: ui/settings_panel.gd:644
+#: ui/settings_panel.gd:640
 msgid "press a button…"
 msgstr "请按一个按钮…"
 
-#: ui/settings_panel.gd:644
+#: ui/settings_panel.gd:640
 msgid "press a key…"
 msgstr "请按一个键…"
 
-#: ui/settings_panel.gd:654
+#: ui/settings_panel.gd:650
 msgid "Also: %s"
 msgstr "另外：%s"
 
-#: ui/settings_panel.gd:665
+#: ui/settings_panel.gd:661
 msgid "Hold %s to cancel."
 msgstr ""
 
-#: ui/settings_panel.gd:680
+#: ui/settings_panel.gd:676
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "冲突：%s 同时被 %s 和 %s 使用。"
 
-#: ui/settings_panel.gd:827
+#: ui/settings_panel.gd:823
 msgid "%s is already %s there. Choose another one."
 msgstr ""
 
-#: ui/settings_panel.gd:828
+#: ui/settings_panel.gd:824
 msgid "%s would be left without a button. Give it another one first."
 msgstr ""
 
-#: ui/settings_panel.gd:833
+#: ui/settings_panel.gd:829
 msgid "%s was used by %s, which is on %s now."
 msgstr ""
 
-#: ui/settings_panel.gd:834
+#: ui/settings_panel.gd:830
 msgid "%s is not used by %s any more."
 msgstr ""
 
-#: ui/settings_panel.gd:862
+#: ui/settings_panel.gd:858
 msgid "Show control hints"
 msgstr "显示操作提示"
 
-#: ui/settings_panel.gd:864
+#: ui/settings_panel.gd:860
 msgid "Lumi and Juno's chats"
 msgstr "Lumi 和 Juno 的闲聊"
 
-#: ui/settings_panel.gd:865
+#: ui/settings_panel.gd:861
 msgid "Now and then they share a thought. Just for fun."
 msgstr "他们偶尔会冒出点想法。只为好玩。"
 
-#: ui/settings_panel.gd:866
+#: ui/settings_panel.gd:862
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:866
+#: ui/settings_panel.gd:862
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "完整"
 
-#: ui/settings_panel.gd:866
+#: ui/settings_panel.gd:862
 msgid "Minimal"
 msgstr "精简"
 
-#: ui/settings_panel.gd:866
+#: ui/settings_panel.gd:862
 msgid "Hidden"
 msgstr "隐藏"
 
-#: ui/settings_panel.gd:867
+#: ui/settings_panel.gd:863
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "精简：几秒后淡出额外信息。隐藏：只保留提示和消息。"
 
-#: ui/settings_panel.gd:875
+#: ui/settings_panel.gd:870
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:880
+#: ui/settings_panel.gd:875
 msgid "Text size"
 msgstr "文字大小"
 
-#: ui/settings_panel.gd:881
+#: ui/settings_panel.gd:876
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "放大所有文字：菜单、HUD、卡片和字幕。"
 
-#: ui/settings_panel.gd:887
+#: ui/settings_panel.gd:882
 msgid "Interface scale"
 msgstr "界面缩放"
 
-#: ui/settings_panel.gd:889
+#: ui/settings_panel.gd:884
 msgid "Size of menus, HUD and subtitles."
 msgstr "菜单、HUD 和字幕的大小。"
 
-#: ui/settings_panel.gd:891 ui/settings_panel.gd:892
+#: ui/settings_panel.gd:886 ui/settings_panel.gd:887
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:893
+#: ui/settings_panel.gd:888
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WREN 的台词和剧情字幕，并显示说话者的名字。"
 
-#: ui/settings_panel.gd:894
+#: ui/settings_panel.gd:889
 msgid "Subtitle size"
 msgstr "字幕大小"
 
-#: ui/settings_panel.gd:894
+#: ui/settings_panel.gd:889
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:894
+#: ui/settings_panel.gd:889
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:894
+#: ui/settings_panel.gd:889
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:896
+#: ui/settings_panel.gd:891
 msgid "Subtitle backing"
 msgstr "字幕背景"
 
-#: ui/settings_panel.gd:896 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:891 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "无"
 
-#: ui/settings_panel.gd:896
+#: ui/settings_panel.gd:891
 msgid "Soft"
 msgstr "半透明"
 
-#: ui/settings_panel.gd:896
+#: ui/settings_panel.gd:891
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:897
+#: ui/settings_panel.gd:892
 msgid "The dark band behind subtitle text."
 msgstr "字幕文字后面的深色底条。"
 
-#: ui/settings_panel.gd:900
+#: ui/settings_panel.gd:895
 msgid "Colour"
 msgstr "颜色"
 
-#: ui/settings_panel.gd:901
+#: ui/settings_panel.gd:896
 msgid "Colour-blind mode"
 msgstr "色盲模式"
 
-#: ui/settings_panel.gd:902
+#: ui/settings_panel.gd:897
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
 
-#: ui/settings_panel.gd:905
+#: ui/settings_panel.gd:900
 msgid "Motion"
 msgstr "动态效果"
 
-#: ui/settings_panel.gd:906
+#: ui/settings_panel.gd:901
 msgid "Reduced motion"
 msgstr "减少动态效果"
 
-#: ui/settings_panel.gd:907
+#: ui/settings_panel.gd:902
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "无闪屏、震动和闪烁；镜头更平稳。"
 
-#: ui/settings_panel.gd:908
+#: ui/settings_panel.gd:903
 msgid "Camera shake"
 msgstr "镜头晃动"
 
-#: ui/settings_panel.gd:1105
+#: ui/settings_panel.gd:1102
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:1134
+#: ui/settings_panel.gd:1131
 msgid "Next step"
 msgstr "下一步"
 
-#: ui/settings_panel.gd:1134
+#: ui/settings_panel.gd:1131
 msgid "Can't / danger"
 msgstr "不可 / 危险"
 

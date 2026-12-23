@@ -253,7 +253,7 @@ static func _fit_chars(s: String, f: Font, p_px: int, room: float) -> String:
 ## The key at the start of a prompt line: the interact glyph on either device, then 2+ spaces.
 static func lead_key(t: String) -> String:
 	for pad: bool in [false, true]:
-		var ev: InputEvent = Settings.binding("interact", pad)
+		var ev: InputEvent = Settings.prompt_binding("interact", pad)
 		if ev == null:
 			continue
 		var g: String = PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)
