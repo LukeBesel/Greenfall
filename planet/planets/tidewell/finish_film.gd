@@ -61,6 +61,7 @@ var _sea: MeshInstance3D    # the base's sea patch (null: no water here, the sho
 var _sea_inv := Transform3D()
 var _sea_r: float = 48.0
 var _reach: float = 40.0    # metres of water in front of the shore
+var _yard := false           # the base stands on land inside its sea, not on decks
 var _out: float = 0.0       # metres from Lumi to the shot's own ground: 0 on a deck over the water, more on a yard
 var _bed: Image             # the sea's own bed map (R = metres of ground, in the site's plane)
 var _bed_size: float = 1.0
@@ -288,6 +289,7 @@ func _frame_of_film() -> void:
 		var site: Node = _sea.get_parent()
 		while site != null and site.get("radius") == null:
 			site = site.get_parent()
+		_yard = site != null and site.get("land") != null and not site.get("land").is_empty()
 		_sea_r = float(site.get("radius")) if site != null else _sea.mesh.get_aabb().size.x * 0.5
 		var sea_mat: ShaderMaterial = _sea.material_override as ShaderMaterial
 		if sea_mat and sea_mat.get_shader_parameter("near_tex") is Texture2D:
@@ -311,26 +313,29 @@ func _frame_of_film() -> void:
 	print("[tw-finish] water %s, %d m of it, the shore %d m from Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach), int(_out)])
 
 
-## Metres from Lumi along a heading in the sea's plane to where the water begins and stays (0
-## where he stands over it, on a deck).
+## Metres from Lumi along a heading in the sea's plane to where open water begins and stays: past
+## the yard he stands on (it lies a little under the sea, inside its bund), or the deck.
 func _shore(u: Vector2) -> float:
 	var at3: Vector3 = _sea_inv * _c
 	var at := Vector2(at3.x, at3.z)
+	var w3: World3D = _lumi.get_world_3d()
+	if w3 == null or w3.direct_space_state == null:
+		return 0.0
 	var wet_from: float = 0.0
 	var d: float = 0.0
 	while d <= SHORE_MAX_M:
-		if _ground(at + u * d) > -0.25:
+		if not _is_open(w3, at + u * d):
 			wet_from = d + 1.0
-		elif d - wet_from >= 8.0:
-			break
+		elif d - wet_from >= 8.0 and not _yard:
+			break  # an islet farther out is not the shore
 		d += 1.0
 	return wet_from
 
 
-## How far the shots over the water move out for a shore that far off: a few metres short of
+## How far the shots over the water move out for a shore that far off: some metres short of
 ## it, so the beach still edges the picture.
 static func shore_shift(shore_m: float) -> float:
-	return clampf(shore_m - 4.0, 0.0, SHORE_MAX_M)
+	return clampf(shore_m - 10.0, 0.0, SHORE_MAX_M)
 
 
 ## Metres of open water from Lumi along a heading in the sea's plane: rays straight down every
@@ -340,8 +345,6 @@ func _open_m(u: Vector2) -> float:
 	var w3: World3D = _lumi.get_world_3d()
 	if w3 == null or w3.direct_space_state == null:
 		return 1e6
-	var b: Basis = _sea.global_basis.orthonormalized()
-	var up: Vector3 = b.y
 	var at: Vector3 = _sea_inv * _c
 	var side := Vector2(-u.y, u.x)
 	var open: float = 0.0
@@ -351,12 +354,7 @@ func _open_m(u: Vector2) -> float:
 		var clear: int = 0
 		for off: float in [-5.0, 0.0, 5.0]:
 			var q2: Vector2 = Vector2(at.x, at.z) + u * d + side * off
-			var p: Vector3 = _sea.global_transform * Vector3(q2.x, 0.0, q2.y)
-			var q := PhysicsRayQueryParameters3D.create(p + up * 30.0, p - up * 0.2)
-			if _lumi is CollisionObject3D:
-				q.exclude = [(_lumi as CollisionObject3D).get_rid()]
-			var hit: Dictionary = w3.direct_space_state.intersect_ray(q)
-			if (hit.is_empty() or ((hit["position"] as Vector3) - p).dot(up) < 0.3) and _ground(q2) < -0.25:
+			if _is_open(w3, q2):
 				clear += 1
 		if clear == 3:
 			open += 4.0
@@ -364,6 +362,19 @@ func _open_m(u: Vector2) -> float:
 			break
 		d += 4.0
 	return open
+
+
+## True where nothing solid stands over the water at a point of the sea's plane.
+func _is_open(w3: World3D, at: Vector2) -> bool:
+	if _ground(at) >= -0.25:
+		return false
+	var up: Vector3 = _sea.global_basis.y.normalized()
+	var p: Vector3 = _sea.global_transform * Vector3(at.x, 0.0, at.y)
+	var q := PhysicsRayQueryParameters3D.create(p + up * 30.0, p - up * 0.2)
+	if _lumi is CollisionObject3D:
+		q.exclude = [(_lumi as CollisionObject3D).get_rid()]
+	var hit: Dictionary = w3.direct_space_state.intersect_ray(q)
+	return hit.is_empty() or ((hit["position"] as Vector3) - p).dot(up) < 0.3
 
 
 ## The ground at a point of the sea's plane, in metres over the water (below 0: water there).
