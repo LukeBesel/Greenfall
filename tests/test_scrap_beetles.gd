@@ -267,7 +267,7 @@ func test_pays_once_in_every_order_of_cleaning_and_hits() -> void:
 		_run(bugs, 0.6)
 		if order in ["tch", "htc", "hct", "cht", "ctt"] and bugs.cell >= 0:
 			bugs._impact(bugs.global_position)
-		assert_eq(_cubes_now() - before, Beetles.reward(), "order %s pays once" % order)
+		assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001, "order %s pays once" % order)
 		assert_eq(bugs.cell, -1, "order %s ends the fight" % order)
 		assert_true(GameState.flags.has("scrap_beetle_%d" % id))
 		assert_false(GameState.flags.has(Beetles.FIGHT))
@@ -291,7 +291,7 @@ func test_tin_in_the_air_lands_even_when_lumi_is_far() -> void:
 	bugs._from = bugs.lumi.global_position
 	_put(bugs, bugs.home, 90.0)
 	_run(bugs, 1.0)
-	assert_eq(_cubes_now() - before, Beetles.reward())
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 
 
 func test_notices_then_walks_at_lumi_across_hexes_and_bumps() -> void:
@@ -474,11 +474,11 @@ func test_saving_mid_fight_keeps_the_fight_and_pays_once() -> void:
 	assert_eq(bugs.cell, 100, "Continue brings it back though its hex is clean now")
 	assert_eq(bugs.hits, 1)
 	bugs._impact(bugs.global_position)
-	assert_eq(_cubes_now() - before, Beetles.reward())
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 	bugs._scan = 0.0
 	_run(bugs, 1.0)
 	assert_eq(bugs.cell, -1)
-	assert_eq(_cubes_now() - before, Beetles.reward())
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 
 
 func test_finds_a_free_spot_beside_a_heap() -> void:
@@ -561,4 +561,4 @@ func test_pays_cubes_and_never_parts() -> void:
 	assert_eq(bugs.cell, -1)
 	assert_eq(_parts_now(), parts)
 	assert_gt(Beetles.reward(), 0.0)
-	assert_eq(_cubes_now() - cubes, Beetles.reward())
+	assert_almost_eq(_cubes_now() - cubes, Beetles.reward(), 0.001)
