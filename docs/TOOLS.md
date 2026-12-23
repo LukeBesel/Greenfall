@@ -11,6 +11,7 @@ Every command-line check, screenshot tool and walk in the repo. Moved out of AGE
 - Import / refresh resources: `godot --headless --import --path .`
 - Run headless (logic, tests): `godot --headless --path . <scene-or-script args>`
 - Test builds: `tools/make_builds.sh GODOT OUT_FOLDER` makes the Mac zip and the Windows zip from the last commit, starts each once without a window, names them with the commit, writes `SHA256SUMS.txt` and cuts files over 480 MB into parts. Needs the export templates of both systems. For testers: docs/BUILDS.md.
+- `tools/patched_template.sh PROJECT_COPY OUT_FOLDER`: the Mac builds of that copy use Godot's template with safe lamp code for the 2019 Intel MacBooks. `make_builds.sh` runs it by itself. After a Godot update it stops with FAIL until `tools/patch_engine_lights.sh` knows the new shader text.
 - Rendered run (screenshots): `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720`
 - Always render with `--rendering-driver opengl3`. Software Vulkan (lavapipe) runs under 1 fps here and gets OOM-killed. One render at a time (`flock /tmp/gf-render.lock ...`; `tools/shot.sh` and `tools/turnaround.sh` take the lock themselves), Low quality, 960x540.
 - Audio errors from ALSA in the container are expected; Godot falls back to the dummy driver.

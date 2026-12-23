@@ -42,6 +42,8 @@ jobs:
           unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
           rm -f *.zip *.tpz
+          # Lamp code that is safe on the 2019 Intel MacBooks (Intel half of the Mac template only).
+          bash tools/patch_engine_lights.sh ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/macos.zip
 
       - name: Import project
         run: ./godot --headless --path . --import || true

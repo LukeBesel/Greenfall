@@ -18,6 +18,7 @@ if [ -z "${ID:-}" ]; then git -C "$repo" archive HEAD | tar -x -C "$src"; else c
 # The import can crash part of the way (seen once, 22 Dec 2026); what is done stays done, so go on.
 for try in 1 2 3; do "$godot" --headless --path "$src" --import > "$out/import.log" 2>&1 && break; [ $try -lt 3 ] || { echo "FAIL: the import crashed three times"; exit 1; }; done
 
+bash "$src/tools/patched_template.sh" "$src" "$out"
 bash "$src/tools/check_export.sh" "$godot" "$out/mac"
 mv "$out/mac/Greenfall.zip" "$out/Greenfall-mac-$id.zip"
 
@@ -40,4 +41,4 @@ for f in Greenfall-*.zip; do
 	[ "$(wc -c < "$f")" -gt 480000000 ] || continue
 	split -b 480000000 "$f" "$f.part"; shasum -a 256 "$f".part* >> SHA256SUMS.txt; rm "$f"
 done
-rm -rf "$src" "$out/mac" "$out/home" "$out/$win"; ls -l "$out"
+rm -rf "$src" "$out/mac" "$out/home" "$out/$win" "$out/macos_patched.zip"; ls -l "$out"
