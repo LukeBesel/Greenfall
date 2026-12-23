@@ -137,8 +137,8 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var cdf: Node = WalkHome.w.find_child("CdFinds", true, false)
 	var said: String = str(cdf.get("first_card_text"))
 	var card: Node = cdf.get_node_or_null("FirstCdCard")
-	_check(card != null and said != "" and key in said and TranslationServer.translate(Tunes.title(song)) in said and "Juno" in said,
-		"a card with a CD picture names the song, the radio key %s and Juno: \"%s\"" % [key, said])
+	_check(card != null and said != "" and key in said and TranslationServer.translate(Tunes.title(song)) in said and ("Juno" in said) == Glim.is_found(),
+		"a card with a CD picture names the song, the radio key %s, and Juno once he is found: \"%s\"" % [key, said])
 	_check(not (await _disc(1)).is_finite(), "the CD is gone from the ground")
 
 	# 4. The radio: stop, play again.

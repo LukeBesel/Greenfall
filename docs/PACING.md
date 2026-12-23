@@ -1,5 +1,20 @@
 # Pacing sheet · 13 December 2026
 
+## When the next planet opens on planets 2 to 5, 23 December 2026 (final values)
+
+The way onward opens at a clean share plus the last step of the planet's story. Test player from the earned landing saves, game minutes.
+
+| Planet | Clean share | Opened at | Note |
+|---|---:|---:|---|
+| Ochre | 25% | 204 | 24.7% clean when the story ended at 202 |
+| Tidewell | 25% | 248 | about 14 minutes of it lost at the Far Rig's crane by an older test player |
+| Rime | 10% | 181 | With all fifteen base jobs and three chapters: base 11 awake at 170, story done at 178 with 9.6% clean. Roughly half an hour of it lost by the test player at the ice belts of Melt Works; the same job played with real keys passes |
+| Anvil | 20%, the last mark of its story | 212 | before Engine Nine (17 minutes) and The home light (18) |
+
+A person needs about 1.5 times as long (a guess), and longer in Rime's puzzles, whose answers the test player knows.
+
+After the story the crews out of sight work slower (`data/crew_pace.json`, "after"), so 100% stays a goal of its own. Measured on Tidewell with the final value: 0.44 points a minute, 100% near minute 390. Ochre's and Anvil's values are worked out from the speed with the old one. No planet was played to 100% with them.
+
 ## Still on target on the newest version, 23 December 2026 (evening)
 
 One run each on `706e8315`, game minutes. "Steady" uses the same opening flags as the older runs, so compare that one. "Normal" stands idle early on.

@@ -1,6 +1,6 @@
 # Merge queue: which pull request waits on what
 
-Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 22:20 UTC. GitHub is right where the two differ.
+Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 22:35 UTC. GitHub is right where the two differ.
 
 Only the lead pushes `team/lead` and builds the apps. Batches are put together and tested before that. Each batch holds the one before it.
 
@@ -13,7 +13,7 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 
 ## In the final batch
 
-`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 347, 349, 350, 352 to 357, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
+`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
 
 ## After the finish
 
@@ -22,11 +22,11 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | PR | Branch | Why it is out |
 |---|---|---|
 | 341 | `team/world-parcels` (an errand for each new planet) | no translations, not played on the joined branch |
-| 351 | `team/planet-weather` | its checks were still running |
+| 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
+| 325 | `team/access`, `team/access-26` | playable for everyone: planned as the first update after the finish. About 300 files and three shaders, too much to test tonight |
 | none | `team/planet-animals` and its planet branches, `team/planet-finishes`, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-tracks`, `team/rime-long` | not handed in as finished |
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
-| 358 | `team/fabricator-line` | the same row is already fixed by PR 322 |
 
 ## Not to be merged now
 
