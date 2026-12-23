@@ -95,7 +95,7 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
 
-**Old saves in newer versions, 23 December 2026 (the pacing bot, no graphics card).** Each save was loaded, compared with what it held, and played on. No script errors in any.
+**Old saves in newer versions, 23 December 2026 (the pacing bot, no graphics card).** Each save was loaded, compared with what it held, and played on. No script errors in these runs.
 
 | Save | Loaded in | What happened |
 |---|---|---|
@@ -105,6 +105,8 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 | Tidewell, minute 94, the end of its older story | `fcb26ac8` | Takes up the mail boat, then flies to base 10 of 12 |
 | Rime, minute 124, 15.0% clean, seven bases | `fcb26ac8` | Plays on to minute 136 |
 | Anvil, minute 55, four bases | `fcb26ac8` | Flies to its fifth base |
+
+The five late saves were loaded again in batch twenty-four (`d89ac13a`): all carry on the same way (Ochre only to minute 176). Two script errors came up, both from a treasure's letter that was still waiting when its base left the world; nothing was lost, and `team/letter-flight` fixes it.
 
 UNTESTED: whether a base that was woken before it had its job shows the work as done on screen; the bot did not go back to one.
 
