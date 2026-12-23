@@ -60,6 +60,8 @@ const SHOTS: Dictionary = {
 	"lm_crane": [Vector3(136.0, 9.0, 230.0), Vector3(120.0, 7.5, 200.0)],
 	"lm_radio_mast": [Vector3(200.0, 12.0, 244.0), Vector3(180.0, 14.0, 200.0)],
 	"lm_ferris_wheel": [Vector3(255.0, 8.0, 234.0), Vector3(240.0, 10.5, 200.0)],
+	"lm_ferris_near": [Vector3(246.5, 13.5, 214.0), Vector3(241.5, 15.0, 200.0)],
+	"lm_ferris_deck": [Vector3(236.0, 3.4, 212.0), Vector3(241.0, 3.6, 200.0)],
 	"lm_smokestack": [Vector3(320.0, 10.0, 243.0), Vector3(300.0, 13.0, 200.0)],
 	"lm_kiosk": [Vector3(6.5, 2.2, 211.0), Vector3(4.4, 1.2, 204.0)],
 	"lm_tower_crane": [Vector3(376.0, 10.0, 234.0), Vector3(361.0, 12.0, 200.0)],

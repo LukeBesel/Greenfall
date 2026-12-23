@@ -457,6 +457,14 @@ func _refresh_route() -> void:
 				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty() \
 				and value_of(chain[step]) < target_of(chain[step]):
 			visit = hp.site
+	elif settled and not back and pending_drive(gi):
+		# [last-tenth] The card named this town as something to do before the drive (FreePlay.meanwhile).
+		var sites := OrbitSites.of(world)
+		var hp := sites.purpose if sites else null
+		if hp and hp.site > 0 and hp.site == FreePlay.next_town(hp.planet) and not hp.current_step(hp.site).is_empty():
+			visit = hp.site
+			if not hp.woke.is_connected(_on_yard_woken):
+				hp.woke.connect(_on_yard_woken)
 	if route != _home_route or visit != _visiting_yard:
 		# The crew can move the next restoration mark while Lumi is
 		# mid-block. Let _pick_hex recheck the existing outline.
@@ -466,6 +474,10 @@ func _refresh_route() -> void:
 		if not same_survey:
 			_set_hex(-1)
 		changed.emit(step)
+
+
+func pending_drive(gi: int) -> bool:
+	return gi >= 0 and str(goals().chain[gi].get("id", "")) == "home_drive_5"
 
 
 ## The local step disappears on payment. Switch the card and beam together
@@ -808,6 +820,10 @@ func current() -> Dictionary:
 			# The completion bonus belongs to the drive, not the request.
 			if job.has("price") and job.get("cue", "") in ["request", "claim"]:
 				d["desc"] = ""
+	if d["id"] in ["home_drive_5", "home_land_1"] and not d.has("_launch_work"):  # [last-tenth] what to do while the drive waits
+		d["_meanwhile"] = FreePlay.meanwhile(world)
+		if d["_meanwhile"] != "":
+			why = TranslationServer.translate(why) + "\n" + d["_meanwhile"]
 	if why != "":
 		d["desc"] = TranslationServer.translate(why) + ("\n" + str(d["desc"]) if str(d["desc"]) != "" else "")
 	var route := _survey_route.task(d, world)
@@ -2843,6 +2859,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
 			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
 				var find: Variant = PlanetSteps.find_spot(world, key)
+				if find == null:
+					find = _find_rocket(key)
 				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
@@ -3173,6 +3191,17 @@ func _shard_rocket() -> Variant:
 	if sites and sites.purpose and sites.rocket_site() == sites.purpose.site:
 		return away_rocket()
 	return null
+
+
+## The rocket, for a find the card asks for that lies at another base than this one, else null.
+func _find_rocket(key: String) -> Variant:
+	var sites := OrbitSites.of(world)
+	if sites == null or sites.purpose == null or sites.rocket_spot == null or not sites.rocket_spot.visible:
+		return null
+	var site := PlanetSteps.find_site(key)
+	if site < 0 or site == sites.purpose.site or sites.rocket_site() != sites.purpose.site or OrbitSites.grounded():
+		return null
+	return sites.rocket_spot.global_position
 
 
 func _bench_pos() -> Variant:
