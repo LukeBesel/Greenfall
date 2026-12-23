@@ -920,19 +920,19 @@ msgstr "挂上吊钩"
 msgid "That one goes on later."
 msgstr "那一块要晚点再装。"
 
-#: planet/planets/tidewell/grove_run.gd:335
+#: planet/planets/tidewell/grove_run.gd:336
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"
 
-#: planet/planets/tidewell/grove_run.gd:454
+#: planet/planets/tidewell/grove_run.gd:455
 msgid "%s   load the young mangroves"
 msgstr "%s   装上红树苗"
 
-#: planet/planets/tidewell/grove_run.gd:455
+#: planet/planets/tidewell/grove_run.gd:456
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   挂上哈多先生的帽子"
 
-#: planet/planets/tidewell/grove_run.gd:466
+#: planet/planets/tidewell/grove_run.gd:467
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
 
@@ -1405,35 +1405,35 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:346
+#: planet/planets/tidewell/mail_run.gd:348
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:347
+#: planet/planets/tidewell/mail_run.gd:349
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:347
+#: planet/planets/tidewell/mail_run.gd:349
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:435
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:438
+#: planet/planets/tidewell/mail_run.gd:440
 msgid "%s   raise the bell buoy"
 msgstr "%s   立起钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:449
+#: planet/planets/tidewell/mail_run.gd:451
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:449
+#: planet/planets/tidewell/mail_run.gd:451
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:518
+#: planet/planets/tidewell/mail_run.gd:520
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -1760,7 +1760,7 @@ msgstr "慢一点。"
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "最后一张网解开了。它现在想去哪儿都行，却还待在船边。"
 
-#: planet/planets/tidewell/song_run.gd:752
+#: planet/planets/tidewell/song_run.gd:756
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr "最后一口钟也安静了。听，现在多么宁静。"
 
@@ -1850,19 +1850,19 @@ msgstr ""
 "\n"
 "下面是新写的墨迹：两头。"
 
-#: planet/planets/tidewell/valve_play.gd:64
+#: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
 msgstr "看工头的告示板"
 
-#: planet/planets/tidewell/valve_play.gd:64
+#: planet/planets/tidewell/valve_play.gd:65
 msgid "read the board again"
 msgstr "再看一遍告示板"
 
-#: planet/planets/tidewell/valve_play.gd:83
+#: planet/planets/tidewell/valve_play.gd:84
 msgid "turn the valve with the %s"
 msgstr "转动“%s”阀门"
 
-#: planet/planets/tidewell/valve_play.gd:102
+#: planet/planets/tidewell/valve_play.gd:103
 msgid "It springs back. Not that one yet."
 msgstr "它弹回去了。还没轮到这个。"
 
@@ -2235,75 +2235,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:482
+#: player/patch.gd:484
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:705
+#: player/patch.gd:707
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:929
+#: player/patch.gd:931
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:930
+#: player/patch.gd:932
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:977 player/patch.gd:1005
+#: player/patch.gd:979 player/patch.gd:1007
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:984
+#: player/patch.gd:986
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:988
+#: player/patch.gd:990
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:1007
+#: player/patch.gd:1009
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1009
+#: player/patch.gd:1011
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1010
+#: player/patch.gd:1012
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1011
+#: player/patch.gd:1013
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1382
+#: player/patch.gd:1384
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1444 ui/objective_card.gd:854
+#: player/patch.gd:1446 ui/objective_card.gd:854
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1446
+#: player/patch.gd:1448
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1448
+#: player/patch.gd:1450
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1452 ui/event_hud.gd:211 ui/event_hud.gd:374
+#: player/patch.gd:1454 ui/event_hud.gd:211 ui/event_hud.gd:374
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1453 ui/lens_overlay.gd:68
+#: player/patch.gd:1455 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1676
+#: player/patch.gd:1678
 msgid "Found: %s"
 msgstr "找到：%s"
 

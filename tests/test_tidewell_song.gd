@@ -29,6 +29,7 @@ class Boat extends Node3D:
 ## The mail round as far as the song asks it.
 class Mail extends Node3D:
 	var ready_: bool = false
+	var left_out: bool = false
 	var lane: RefCounted
 	var boat := Boat.new()
 
@@ -220,3 +221,30 @@ func _put(run: Node3D, m: float) -> Vector3:
 func test_no_step_or_page_says_anything_about_keys_or_dashes() -> void:
 	for text: String in Array(Words.pages()) + _steps().map(func(d: Dictionary) -> String: return "%s %s %s" % [d["text"], d["desc"], d.get("lines", "")]):
 		assert_false(text.contains("—") or text.contains("[E]"), text)
+
+
+func test_trash_he_does_not_get_at_does_not_hold_it_for_good() -> void:
+	var run := _with_whale()
+	GameState.stats[Run.FREE_STEP] = 4
+	run._state["m"] = 250.0
+	var dirty: int = run.lane.grid.cell_at_exact(run._lead.at(270.0))
+	run.lane.cells.junk[dirty] = 1.0
+	var p: Vector3 = _put(run, 310.0)
+	for i: int in 200:  # 20 s: it waits for him to clear it
+		run._moving = move_toward(run._moving, run._led(0.1, p), 0.3)
+		run._state["m"] += run._moving * 0.1
+	assert_lt(float(run._state["m"]), 260.0)
+	for i: int in 300:
+		run._moving = move_toward(run._moving, run._led(0.1, p), 0.3)
+		run._state["m"] += run._moving * 0.1
+	assert_gt(float(run._state["m"]), 275.0, "then it dives under it")
+
+
+func test_without_a_mail_round_there_is_no_song() -> void:
+	var run: Node3D = add_child_autofree(Run.new())
+	run.mail = autofree(Mail.new())
+	autofree(run.mail.boat.lumi)
+	autofree(run.mail.boat)
+	run.mail.left_out = true
+	run._process(1.0)
+	assert_true(run.over())

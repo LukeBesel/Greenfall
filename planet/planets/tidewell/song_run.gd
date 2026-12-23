@@ -93,8 +93,8 @@ func _process(delta: float) -> void:
 	if GameState.flags.get(ANSWERED, false) and not GameState.flags.has(STATE):
 		_skip()  # an older save whose story is over
 		return
-	if mail != null and not mail.ready_ and not mail.is_processing():
-		_skip()  # no way over this sea, so no boat either
+	if mail != null and mail.left_out:
+		_skip()
 		return
 	if mail == null or not mail.ready_:
 		return
@@ -700,7 +700,8 @@ func _led(delta: float, p: Vector3) -> float:
 		_held_t += delta
 		return 0.0
 	if _moving > 1.0:
-		_held_t = 0.0
+		if _dirt_ahead() < 0:  # past the trash it did not wait for any longer
+			_held_t = 0.0
 		_breath_t -= delta
 		if _breath_t < 0.0:
 			_breath_t = randf_range(14.0, 24.0)
@@ -728,8 +729,11 @@ func _next_bell() -> int:
 ## A dirty hex just ahead of it, -1 for none. When the bow may not clean any more, or he does not get
 ## at it, the whale dives under.
 func _rubbish() -> int:
-	if _held_t > 25.0 or not mail.boat.get("_may"):
-		return -1
+	return -1 if _held_t > 25.0 or not mail.boat.get("_may") else _dirt_ahead()
+
+
+## The same whether it waits for it or not.
+func _dirt_ahead() -> int:
 	var m: float = float(_state["m"])
 	for on: float in [12.0, 22.0]:
 		var c: int = lane.grid.cell_at_exact(_lead.at(m + on))
