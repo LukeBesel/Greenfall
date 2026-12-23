@@ -390,10 +390,11 @@ func _blocked() -> bool:
 	return bool(world.get("launching")) if world.get("launching") != null else false
 
 
-## A film, an old TV's picture or a map has the screen: Juno's own pings and the scan key
-## wait. The ring ran through the picture and the whoosh played over it.
+## A film, an old TV's picture, a map or a flight between bases has the screen: Juno's own pings
+## and the scan key wait. The ring ran through the picture and the whoosh played over it.
 func _picture_up() -> bool:
-	return StoryScene.busy(world) or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
+	return StoryScene.busy(world) or SaveManager.in_flight() \
+			or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
 
 
 ## The hexes a pulse covers: Lumi's own (ring 0) or the rings around it.

@@ -193,3 +193,19 @@ func test_the_scan_key_waits_for_a_film_and_for_the_map() -> void:
 	assert_false(director.scan.active(), "a press from under the map is spent")
 	_tap_scan()
 	assert_true(director.scan.active(), "the next one scans")
+
+
+func test_auto_scan_and_the_scan_key_wait_for_a_flight_between_bases() -> void:
+	Glim.st()["tiers"] = {"auto": 1}
+	var every := Glim.value("auto", "every") + 0.1
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	hop.flying = true
+	assert_true(SaveManager.in_flight())
+	director._process(every)
+	assert_false(director.scan.active(), "no ring round the shuttle")
+	_tap_scan()
+	assert_false(director.scan.active(), "nor by the key")
+	hop.flying = false
+	_tap_scan()
+	assert_true(director.scan.active(), "after the landing it scans")
