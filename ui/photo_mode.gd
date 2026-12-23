@@ -604,9 +604,10 @@ func _patch_yaw(patch: Node3D) -> float:
 	return atan2(z.x, z.z)
 
 
+## The controller in the player's hands. It was the first one listed: with a second one connected (a
+## pad on the table, a wheel, Steam's own) photo mode's sticks and triggers did nothing.
 func _pad() -> int:
-	var pads: Array[int] = Input.get_connected_joypads()
-	return pads[0] if not pads.is_empty() else -1
+	return Settings.last_pad_device
 
 
 func _axis(pad: int, a: JoyAxis) -> float:
