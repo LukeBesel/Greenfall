@@ -92,15 +92,15 @@ static func mirror_field(site: Node3D, b: KitMesh.Builder, stage: int) -> Dictio
 			var p := tower + Vector3(cos(a) * rad, 0, sin(a) * rad)
 			if p.length() < 15.5 or p.length() > 44.5 or absf(p.x) < 3.5 and p.z < 0.0 and p.z > -22.0:
 				continue  # keep the yard's middle, the lane north and the site's edge clear
-			b.box("concrete", Vector3(0.9, 0.3, 0.9), KitMesh.xf(p + Vector3(0, 0.1, 0)), 0.05)
+			b.add("concrete", KitMesh.lathe(PackedVector3Array([Vector3(0.62, -0.1, 0), Vector3(0.62, 0.2, 0), Vector3(0.56, 0.26, 0), Vector3(0, 0.26, 0)]), 12), KitMesh.xf(p))
 			var piv := p + Vector3(0, post, 0)
 			if broken and rng.randf() < 0.14:
 				# Off its post: the stump stands, the pane lies in the sand beside it.
-				b.cyl("rusty", 0.13, post * rng.randf_range(0.35, 0.8), KitMesh.xf(p), 0.02, 8)
+				_pedestal(b, p, post * rng.randf_range(0.35, 0.8), "rusty")
 				fallen.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)), p + Vector3(rng.randf_range(-1.5, 1.5), 0.22, rng.randf_range(1.2, 2.4))))
 				continue
-			b.cyl("dark_steel", 0.13, post, KitMesh.xf(p), 0.02, 8)
-			b.box("dark_steel", Vector3(0.5, 0.32, 0.4), KitMesh.xf(p + Vector3(0, post - 0.2, 0)), 0.05)
+			_pedestal(b, p, post - 0.5, "paint:pole")
+			_turntable(b, p + Vector3(0, post - 0.5, 0), atan2(tower.x - p.x, tower.z - p.z), i % 3 == 0)
 			if broken:
 				var droop: bool = rng.randf() < 0.4
 				var yaw: float = rng.randf() * TAU if droop else atan2(tower.x - p.x, tower.z - p.z) + rng.randf_range(-0.9, 0.9)
@@ -133,26 +133,111 @@ static func mirror_field(site: Node3D, b: KitMesh.Builder, stage: int) -> Dictio
 	return {"pos": tt * Vector3(0, 0, 8.6), "top": tower + Vector3(0, h + 6.0, 0)}
 
 
-## One sun mirror's head (origin at its pivot, face +Y): a steel frame with back ribs and the
-## glass. Two surfaces, shared by every pane of a field.
+## A mirror's post up to its drive: a flanged tube on anchor bolts.
+static func _pedestal(b: KitMesh.Builder, p: Vector3, h: float, key: String) -> void:
+	b.add(key, KitMesh.lathe(PackedVector3Array([Vector3(0.36, 0.26, 0), Vector3(0.36, 0.3, 0), Vector3(0.21, 0.31, 0),
+		Vector3(0.17, 0.44, 0), Vector3(0.15, h, 0), Vector3(0, h, 0)]), 12), KitMesh.xf(p))
+	for k: int in 4:
+		var a: float = PI * 0.5 * k + PI * 0.25
+		b.add("dark_steel", KitMesh.bolt(0.035, 0.06), KitMesh.xf(p + Vector3(cos(a) * 0.29, 0.3, sin(a) * 0.29)))
+
+
+## The drive on top of a post: the slewing ring, its gearbox and motor, the cable down to a junction
+## box (on every third post) and the two cheeks that hold the head's axle.
+static func _turntable(b: KitMesh.Builder, p: Vector3, yaw: float, box: bool) -> void:
+	var t := Transform3D(Basis(Vector3.UP, yaw), p)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.16, -0.02, 0), Vector3(0.27, 0.0, 0), Vector3(0.27, 0.09, 0), Vector3(0.22, 0.1, 0), Vector3(0.22, 0.17, 0), Vector3(0, 0.17, 0)]), 14), t)
+	b.box("paint:main", Vector3(0.3, 0.2, 0.34), t * KitMesh.xf(Vector3(0, 0.25, -0.06)), 0.03)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.085, 0, 0), Vector3(0.085, 0.24, 0), Vector3(0.06, 0.27, 0), Vector3(0, 0.27, 0)]), 8), t * KitMesh.xf(Vector3(0, 0.08, -0.22), Vector3(-90, 0, 0)))
+	for sx: float in [-0.2, 0.2]:
+		b.box("dark_steel", Vector3(0.05, 0.42, 0.22), t * KitMesh.xf(Vector3(sx, 0.36, 0)), 0.01)
+	if box:
+		b.box("paint:main", Vector3(0.3, 0.4, 0.16), t * KitMesh.xf(Vector3(0, -1.25, 0.22)), 0.02)
+		b.rod("rubber", t * Vector3(0.05, -1.05, 0.2), t * Vector3(0.12, 0.2, 0.12), 0.02, 5)
+
+
+## One sun mirror's head (origin at its pivot, face +Y): eight glass facets on pads, each canted a
+## little towards the middle, over four pressed ribs on a round torque tube. Shared by every mirror
+## of a field. A dusty head has lost a facet and cracked its frame's paint.
 static func _pane_mesh(dusty: bool) -> ArrayMesh:
 	var key: String = "ochre_pane_%s" % dusty
 	if OchreProps._cache.has(key):
 		return OchreProps._cache[key]
 	var b := KitMesh.Builder.new(733, OchreSites.KIT_PALETTE, "broken" if dusty else "restored")
-	b.box("paint:main", Vector3(4.7, 0.12, 3.3), KitMesh.xf(Vector3(0, 0.16, 0)), 0.03)
-	for x: float in [-1.5, 0.0, 1.5]:
-		b.box("dark_steel", Vector3(0.12, 0.2, 3.0), KitMesh.xf(Vector3(x, 0.04, 0)), 0.02)
-	b.box("dark_steel", Vector3(4.4, 0.16, 0.16), KitMesh.xf(Vector3(0, -0.08, 0)), 0.03)
-	for x: float in [-1.12, 1.12]:
-		for z: float in [-0.78, 0.78]:
-			b.box("mirror", Vector3(2.2, 0.04, 1.52), KitMesh.xf(Vector3(x, 0.235, z)), 0.008)
+	# The torque tube along X with its end caps and the clamp at the drive.
+	b.add("paint:pole", KitMesh.lathe(PackedVector3Array([Vector3(0, -2.15, 0), Vector3(0.11, -2.15, 0), Vector3(0.11, 2.15, 0), Vector3(0, 2.15, 0)]), 12), KitMesh.xf(Vector3.ZERO, Vector3(0, 0, 90)))
+	for x: float in [-0.3, 0.3]:
+		b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.11, -0.03, 0), Vector3(0.17, -0.03, 0), Vector3(0.17, 0.03, 0), Vector3(0.11, 0.03, 0)]), 12), KitMesh.xf(Vector3(x, 0, 0), Vector3(0, 0, 90)))
+	# Ribs: deep at the tube and thin at the tips, with a rail along the back of every facet row.
+	for x: float in [-1.75, -0.58, 0.58, 1.75]:
+		for side: float in [-1.0, 1.0]:
+			var pts: Array[Vector2] = [Vector2(0.08, -0.13), Vector2(0.75, -0.02), Vector2(1.62, 0.12), Vector2(1.62, 0.17), Vector2(0.08, 0.17)]
+			_rib(b, "dark_steel", x, side, pts, 0.05)
+	for z: float in [-1.45, -0.32, 0.32, 1.45]:
+		b.box("dark_steel", Vector3(4.6, 0.045, 0.07), KitMesh.xf(Vector3(0, 0.185, z)), 0.0)
+	# The linear drive that tips the head, from the tube's lever to the rib.
+	b.rod("steel", Vector3(0.3, -0.42, 0.1), Vector3(0.58, 0.02, 0.95), 0.035, 6)
+	b.rod("dark_steel", Vector3(0.3, -0.42, 0.1), Vector3(0.4, -0.27, 0.4), 0.06, 8)
+	b.box("dark_steel", Vector3(0.05, 0.42, 0.12), KitMesh.xf(Vector3(0.3, -0.22, 0.05)), 0.0)
+	for i: int in 4:
+		for j: int in 2:
+			if dusty and i == 3 and j == 0:
+				continue
+			var x: float = (i - 1.5) * 1.165
+			var z: float = (j - 0.5) * 1.65
+			# Canted so that all eight throw to one spot; a cracked one has slipped on its pads.
+			var tilt := Vector3(-z * 1.1, 0, x * 1.1)
+			if dusty and i == 1 and j == 1:
+				tilt += Vector3(3.0, 2.0, -4.0)
+			var at: Transform3D = KitMesh.xf(Vector3(x, 0.245 + 0.004 * (x * x + z * z), z), tilt)
+			b.box("paint:main", Vector3(1.13, 0.03, 1.61), at, 0.008)
+			b.add("mirror", _facet(1.09, 1.57), at * KitMesh.xf(Vector3(0, 0.0165, 0)))
 	var m: ArrayMesh = b.commit()
 	for s: int in m.get_surface_count():
 		var nm: String = m.surface_get_name(s)
 		m.surface_set_material(s, OchreSites.mat("mirror_dusty" if dusty else "mirror") if nm == "mirror" else KitMat.for_key(nm, b.state, true, OchreSites.KIT_PALETTE))
 	OchreProps._cache[key] = m
 	return m
+
+
+## A flat pressed rib at x: the outline (z, y) on one side of the tube, both faces and the edge.
+static func _rib(b: KitMesh.Builder, key: String, x: float, side: float, pts: Array[Vector2], thick: float) -> void:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var put := func(p: Vector3, nn: Vector3) -> void:
+		v.append(p)
+		n.append(nn)
+		c.append(Color(0, 1, 0.5))
+		uv.append(Vector2(p.z, p.y))
+	for sx: float in [-1.0, 1.0]:
+		var base: int = v.size()
+		for p: Vector2 in pts:
+			put.call(Vector3(x + sx * thick * 0.5, p.y, side * p.x), Vector3(sx, 0, 0))
+		for k: int in range(1, pts.size() - 1):
+			KitMesh._emit_tri(idx, base, base + k, base + k + 1, v[base], v[base + k], v[base + k + 1], Vector3(sx, 0, 0))
+	for k: int in pts.size():
+		var p: Vector2 = pts[k]
+		var q: Vector2 = pts[(k + 1) % pts.size()]
+		var d: Vector2 = (q - p).normalized()
+		var nn := Vector3(0, -d.x, side * d.y)
+		var base: int = v.size()
+		for sx: float in [-1.0, 1.0]:
+			put.call(Vector3(x + sx * thick * 0.5, p.y, side * p.x), nn)
+			put.call(Vector3(x + sx * thick * 0.5, q.y, side * q.x), nn)
+		KitMesh._emit_tri(idx, base, base + 1, base + 3, v[base], v[base + 1], v[base + 3], nn)
+		KitMesh._emit_tri(idx, base, base + 3, base + 2, v[base], v[base + 3], v[base + 2], nn)
+	b.add(key, [v, n, c, uv, idx])
+
+
+## A sheet of glass w by d facing +Y.
+static func _facet(w: float, d: float) -> Array:
+	var v := PackedVector3Array([Vector3(-w, 0, -d) * 0.5, Vector3(w, 0, -d) * 0.5, Vector3(w, 0, d) * 0.5, Vector3(-w, 0, d) * 0.5])
+	var n := PackedVector3Array([Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP])
+	var white := Color(0, 1, 0.5)
+	return [v, n, PackedColorArray([white, white, white, white]), PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]), PackedInt32Array([0, 1, 2, 0, 2, 3])]
 
 
 # --- Truck Stop OH-7 ------------------------------------------------------------------------------------
@@ -203,16 +288,7 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	_load_42(site, b, tb, marks, Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)), stage)
 	# The fuel tank (the landmark): a big horizontal tank on saddles, ladder, hose to the truck.
 	var tk := Vector3(2.0, 0, -27.0)
-	b.add("paint:main" if not ruined else "rusty", KitMesh.bevel_cylinder(2.3, 9.0, 0.2, 24), KitMesh.xf(tk + Vector3(0, 2.6, 0), Vector3(90, 30, 0)) * KitMesh.xf(Vector3(0, -4.5, 0)))
-	for k: int in 3:
-		var sp: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(0, 0, -3.5 + k * 3.5)
-		b.box("concrete", Vector3(3.6, 0.6, 0.8), KitMesh.xf(sp + Vector3(0, 0.3, 0), Vector3(0, 30, 0)))
-		b.box("dark_steel", Vector3(3.2, 1.2, 0.4), KitMesh.xf(sp + Vector3(0, 1.0, 0), Vector3(0, 30, 0)))
-	for k: int in 3:
-		var bp: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(0, 2.6, -3.0 + k * 3.0)
-		b.add("paint:accent" if k != 1 else "hazard", KitMesh.bevel_cylinder(2.36, 0.3, 0.05, 24), KitMesh.xf(bp, Vector3(90, 30, 0)))
-	b.decal("label_scrap", Vector2(2.6, 0.7), KitMesh.xf(tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(2.37, 3.0, 0), Vector3(0, 120, 0)))
-	KitProps.ladder(b, KitMesh.xf(tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(2.4, 0.0, 2.0), Vector3(0, 120, 0)), 4.6)
+	_fuel_tank(b, Transform3D(Basis(Vector3.UP, deg_to_rad(30.0)), tk), ruined, st)
 	var hose_a: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(-1.5, 1.0, -4.6)
 	var hose_b: Vector3 = truck_xf * Vector3(1.6, 0.6, -1.0)
 	if not ruined:
@@ -281,6 +357,85 @@ static func _load_42(site: Node3D, b: KitMesh.Builder, _tb: OchreProps.Batch, ma
 	b.rod("dark_steel", tt * Vector3(0, -0.1, 0), tt * Vector3(0, 0.62, 0), 0.025, 6)
 	b.box("paint:main", Vector3(0.62, 0.24, 0.03), tt * KitMesh.xf(Vector3(0, 0.66, 0.02)), 0.008)
 	OchreLandmarks.marking(site, TranslationServer.translate("Load 42"), tt * Transform3D(Basis(), Vector3(0, 0.655, 0.04)), 0.15, Color(0.28, 0.12, 0.08), 40.0)
+
+
+## The stop's fuel tank, 9 m long along Z of t on three saddles: dished ends, plate seams, a manway
+## and a railed walk on top, a vent stack, a fill line with its valves at the front end, a sight
+## gauge and a stair ladder on the yard side (+X).
+static func _fuel_tank(b: KitMesh.Builder, t: Transform3D, ruined: bool, st: String) -> void:
+	var r: float = 2.3
+	var cy: float = 2.6
+	var shell: String = "rusty" if ruined else "paint:main"
+	var along: Transform3D = t * KitMesh.xf(Vector3(0, cy, 0), Vector3(90, 0, 0))  # +Y of the lathe runs along the tank
+	var prof := PackedVector3Array([Vector3(0, -4.95, 0)])
+	for k: int in range(1, 7):
+		var a: float = deg_to_rad(90.0 * k / 6.0)
+		prof.append(Vector3(r * sin(a), -4.2 - 0.75 * cos(a), 0))
+	for k: int in 7:
+		var a: float = deg_to_rad(90.0 * k / 6.0)
+		prof.append(Vector3(r * cos(a), 4.2 + 0.75 * sin(a), 0))
+	b.add(shell, KitMesh.lathe(prof, 32), along)
+	# Weld seams between the plates, and the straps that hold it down over the saddles.
+	for y: float in [-4.2, -2.1, 0.0, 2.1, 4.2]:
+		b.add(shell, _hoop(r, 0.022, 0.05), along * KitMesh.xf(Vector3(0, y, 0)))
+	b.add("paint:accent", _hoop(r, 0.012, 0.55), along * KitMesh.xf(Vector3(0, 1.05, 0)))
+	for y: float in [-3.3, 0.35, 3.3]:
+		b.add("dark_steel", _hoop(r, 0.035, 0.16), along * KitMesh.xf(Vector3(0, y, 0)))
+		var at: Transform3D = t * KitMesh.xf(Vector3(0, 0, y))
+		b.box("concrete", Vector3(4.0, 0.45, 0.95), at * KitMesh.xf(Vector3(0, 0.22, 0)), 0.05)
+		# A saddle: a web with a flange each side and ribs, up to the belly's curve.
+		for sx: float in [-1.0, 1.0]:
+			b.box("dark_steel", Vector3(0.09, 1.5, 0.5), at * KitMesh.xf(Vector3(sx * 1.55, 1.1, 0), Vector3(0, 0, sx * 6.0)), 0.015)
+			b.box("dark_steel", Vector3(0.07, 0.62, 0.46), at * KitMesh.xf(Vector3(sx * 0.62, 0.72, 0)), 0.012)
+			b.add("dark_steel", KitMesh.bolt(0.05, 0.08), at * KitMesh.xf(Vector3(sx * 1.8, 0.45, 0.3)))
+			b.add("dark_steel", KitMesh.bolt(0.05, 0.08), at * KitMesh.xf(Vector3(sx * 1.8, 0.45, -0.3)))
+		b.box("dark_steel", Vector3(3.3, 0.75, 0.06), at * KitMesh.xf(Vector3(0, 0.75, 0)), 0.012)
+		b.box("dark_steel", Vector3(3.8, 0.06, 0.6), at * KitMesh.xf(Vector3(0, 0.47, 0)), 0.012)
+	# On top: the manway with its bolted lid, the vent stack, and a grating walk with a rail.
+	var top: float = cy + r
+	b.box("dark_steel", Vector3(1.3, 0.06, 6.4), t * KitMesh.xf(Vector3(0.35, top + 0.12, 0.1)), 0.012)
+	for z: float in [-2.9, -1.0, 1.0, 3.0]:
+		b.box("dark_steel", Vector3(1.3, 0.3, 0.06), t * KitMesh.xf(Vector3(0.35, top - 0.03, z)), 0.0)
+	if ruined:
+		KitProps.railing(b, t, Vector3(0.95, top + 0.15, -3.05), Vector3(0.95, top + 0.15, 0.4), 1.0, "paint:rail", st)
+	else:
+		KitProps.railing(b, t, Vector3(0.95, top + 0.15, -3.05), Vector3(0.95, top + 0.15, 1.55), 1.0, "paint:rail", st)
+		KitProps.railing(b, t, Vector3(0.95, top + 0.15, 2.45), Vector3(0.95, top + 0.15, 3.25), 1.0, "paint:rail", st)
+	KitProps.railing(b, t, Vector3(-0.3, top + 0.15, -3.05), Vector3(0.95, top + 0.15, -3.05), 1.0, "paint:rail", st)
+	var mw: Transform3D = t * KitMesh.xf(Vector3(-0.62, top - 0.12, 1.3))
+	b.add(shell, KitMesh.lathe(PackedVector3Array([Vector3(0.42, 0, 0), Vector3(0.42, 0.34, 0), Vector3(0.53, 0.34, 0), Vector3(0.53, 0.47, 0), Vector3(0.48, 0.5, 0), Vector3(0, 0.53, 0)]), 18), mw)
+	for k: int in 10:
+		var a: float = TAU * k / 10.0
+		b.add("dark_steel", KitMesh.bolt(0.03, 0.05), mw * KitMesh.xf(Vector3(cos(a) * 0.47, 0.49, sin(a) * 0.47)))
+	b.tube("paint:pipe", PackedVector3Array([t * Vector3(-0.5, top - 0.1, -1.6), t * Vector3(-0.5, top + 1.5, -1.6), t * Vector3(-0.95, top + 1.5, -1.6), t * Vector3(-0.95, top + 1.2, -1.6)]), 0.07, 10, 0.2)
+	# The end nearest the truck: the draw-off with two valves and a hose coupling, and a drain.
+	var ez: float = -4.75
+	b.tube("paint:pipe", PackedVector3Array([t * Vector3(-1.0, 1.35, -4.4), t * Vector3(-1.0, 1.35, ez - 0.55), t * Vector3(-1.5, 1.0, ez - 0.55), t * Vector3(-1.5, 1.0, ez + 0.15)]), 0.11, 12, 0.22)
+	for z: float in [-0.12, -0.36]:
+		b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.1, 0, 0), Vector3(0.2, 0, 0), Vector3(0.2, 0.05, 0), Vector3(0.1, 0.05, 0)]), 12), t * KitMesh.xf(Vector3(-1.0, 1.35, ez + z), Vector3(90, 0, 0)))
+	b.box("paint:accent", Vector3(0.22, 0.24, 0.2), t * KitMesh.xf(Vector3(-1.0, 1.42, ez - 0.22)), 0.03)
+	b.rod("steel", t * Vector3(-1.0, 1.5, ez - 0.22), t * Vector3(-1.0, 1.78, ez - 0.22), 0.02, 6)
+	b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(0.15, 0, 0), Vector3(0.18, 0.015, 0), Vector3(0.15, 0.03, 0), Vector3(0.12, 0.015, 0), Vector3(0.15, 0, 0)]), 16), t * KitMesh.xf(Vector3(-1.0, 1.76, ez - 0.22)))
+	b.box("dark_steel", Vector3(0.3, 0.025, 0.03), t * KitMesh.xf(Vector3(-1.0, 1.775, ez - 0.22)), 0.0)
+	# The sight gauge and the maker's plate on the yard side.
+	b.box("dark_steel", Vector3(0.07, 2.0, 0.2), t * KitMesh.xf(Vector3(r + 0.05, cy, -2.7)), 0.02)
+	b.box("glass", Vector3(0.04, 1.8, 0.09), t * KitMesh.xf(Vector3(r + 0.09, cy, -2.7)), 0.01)
+	b.decal("label_scrap", Vector2(2.4, 0.65), t * KitMesh.xf(Vector3(r + 0.035, cy + 0.1, -0.85), Vector3(0, 90, 0)))
+	KitProps.ladder(b, t * KitMesh.xf(Vector3(r + 0.25, 0.0, 2.0), Vector3(0, 90, 0)), top + 0.15)
+	b.box("dark_steel", Vector3(1.75, 0.05, 0.75), t * KitMesh.xf(Vector3(1.75, top + 0.12, 2.0)), 0.01)
+	for z: float in [1.62, 2.38]:
+		b.rod("paint:rail", t * Vector3(0.95, top + 1.15, z), t * Vector3(r + 0.25, top + 1.15, z), 0.025, 6)
+		b.rod("paint:rail", t * Vector3(r + 0.25, top + 0.1, z), t * Vector3(r + 0.25, top + 1.15, z), 0.025, 6)
+	if ruined:
+		# A torn seam patched long ago, and the lid of the manway thrown on the sand.
+		b.box("rusty", Vector3(0.05, 1.1, 1.3), t * KitMesh.xf(Vector3(r * cos(0.5) + 0.02, cy + r * sin(0.5), 3.1), Vector3(0, 0, rad_to_deg(0.5))), 0.01)
+	else:
+		b.box("trim:warm", Vector3(0.1, 0.12, 0.22), t * KitMesh.xf(Vector3(0.95, top + 1.22, 3.25)), 0.02)
+
+
+## A band of width w standing `out` proud of a cylinder of radius r, centred on y = 0.
+static func _hoop(r: float, out: float, w: float) -> Array:
+	return KitMesh.lathe(PackedVector3Array([Vector3(r - 0.02, -w * 0.5, 0), Vector3(r + out, -w * 0.5, 0), Vector3(r + out, w * 0.5, 0), Vector3(r - 0.02, w * 0.5, 0)]), 32)
 
 
 ## The fuel island: a kerbed island with three pumps under a two-bay canopy on three columns, on
