@@ -345,8 +345,10 @@ static func _take(mi: MeshInstance3D, s: int, xf: Transform3D, flat: bool, sets:
 	var own := false
 	if st:
 		if st.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and st.albedo_color.a < 0.5:
-			return  # beams and haze
-		own = st.albedo_texture != null
+			if st.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED or st.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
+				return  # beams and haze
+			own = true  # glass and ice stay clear
+		own = own or st.albedo_texture != null
 		col = st.albedo_color
 		tinted = st.vertex_color_use_as_albedo
 		if st.emission_enabled:

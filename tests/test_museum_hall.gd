@@ -138,7 +138,7 @@ func test_a_new_find_redoes_only_its_own_bay() -> void:
 	var before: Array = bays.map(func(b: Dictionary) -> Mesh: return (b["node"] as MeshInstance3D).mesh)
 	Collection.grant(str(bays[1]["slots"][0]["id"]), true)
 	m._refresh_exhibits()
-	assert_eq(m._jobs.size(), 1)
+	assert_eq(m._jobs.size(), 2, "its model, then its bay")
 	m.fill_all()
 	for i: int in bays.size():
 		var now: Mesh = (bays[i]["node"] as MeshInstance3D).mesh
