@@ -95,8 +95,12 @@ func test_one_button_opens_the_map_tab_and_closes_it() -> void:
 	assert_true(so.layers.survey.is_open)
 	assert_true(_hub()._bar.visible)
 	assert_false(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls stay off while the map is open")
-	await _tap("open_upgrades")
-	assert_true(so.layers.survey.is_open and not _world.upgrades.is_open, "the workbench key does nothing under it")
+	await _tap("open_globe")
+	assert_false(so.layers.survey.is_open or _hub()._bar.visible, "the map's own key closes it, tabs and all")
+	await _tap("open_globe")
+	assert_true(so.layers.survey.is_open, "and opens it")
+	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
 	await _tap(JunoHub.ACTION)
 	assert_false(so.layers.survey.is_open or _hub()._bar.visible, "the same button closes it")
 	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
@@ -259,20 +263,50 @@ func test_junos_button_does_nothing_under_the_rocket_list() -> void:
 	await _close_all()
 
 
+## Lucas, 22 Dec: the map is on Tab, and it says how much of the whole planet is left.
+func test_tab_opens_and_shuts_the_map_even_at_the_workbench() -> void:
+	await _close_all()
+	var so := _so()
+	var map := so.layers.survey
+	var pilot: Patch = _world.get("patch")
+	var spot := pilot.global_position
+	pilot.global_position = so.bench_position()
+	await get_tree().physics_frame
+	assert_true(so.near_bench())
+	await _tap("open_globe")
+	assert_true(map.is_open, "Tab is the map at the bench too; E is the bench")
+	assert_false(_world.upgrades.is_open)
+	map._find_btn.grab_focus()  # Tab would move on from a focused button
+	var counts := so.globe.site_manager.live_counts()
+	assert_string_contains(map._world_left.text, GlobeView._num(counts.y - counts.x))
+	assert_string_contains(map._world_pct.text, HUD.fmt_small_pct(100.0 * counts.x / counts.y))
+	assert_true(map._world_row.is_visible_in_tree() and map._world_left.is_visible_in_tree())
+	await _tap("open_globe")
+	assert_false(map.is_open)
+	so.open_upgrades()
+	if not _world.upgrades.is_open:  # the first use mends the bench
+		so.open_upgrades()
+	if _world.upgrades.is_open:
+		await _tap("open_globe")
+		assert_false(_world.upgrades.is_open, "Tab still shuts the workbench")
+		assert_false(map.is_open, "and the same press opens nothing else")
+	pilot.global_position = spot
+	await _close_all()
+
+
 func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> void:
 	await _close_all()
 	var so := _so()
 	var cmd := _world.get_node("SphereCommand") as SphereCommand
 	await _tap(JunoHub.ask("robots"))
-	GameState.flags.erase("bench_hint_seen")
-	await _tap("open_upgrades")  # physical Tab, as bound by default
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Tab belongs to the job selector")
+	await _tap("open_globe")  # physical Tab, as bound by default
+	assert_false(so.layers.survey.is_open, "Tab belongs to the job selector")
 	var y := InputEventJoypadButton.new()
 	y.button_index = JOY_BUTTON_Y
 	for down: bool in [true, false]:
 		y.pressed = down
 		get_viewport().push_input(y, true)
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Y does not also ask for a workbench")
+	assert_false(so.layers.survey.is_open, "Y does not also open the map")
 	assert_true(cmd.using_pad)
 	var a := InputEventJoypadButton.new()
 	a.button_index = JOY_BUTTON_A
@@ -316,7 +350,7 @@ func test_junos_live_receiver_blocks_gameplay_keys_and_releases_the_player() -> 
 	assert_false(player.enabled)
 	assert_false(so.cam.input_enabled)
 	var clock := float(_world._t)
-	await _tap("open_upgrades")
+	await _tap("open_globe")
 	assert_true(picker.is_open)
 	assert_gt(float(_world._t), clock, "The actual world advances behind the settings")
 	assert_false(_world.codex.is_open)

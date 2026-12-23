@@ -152,7 +152,7 @@ func test_the_worlds_keys_do_nothing_under_a_vision() -> void:
 	var spread: bool = goals.expanded
 	for a: String in ["goals", "robots", "map"]:
 		await _key(JunoHub.ask(a))
-	await _key("open_upgrades")
+	await _key("open_globe")
 	JunoHub.ask("map")
 	var tap := InputEventAction.new()  # the View button's short tap
 	tap.action = "open_juno"

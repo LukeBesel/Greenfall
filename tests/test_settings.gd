@@ -446,6 +446,24 @@ func test_old_screen_keys_become_junos_one_button() -> void:
 	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
 
 
+## The map moved from M to Tab and Y (Lucas, 23 Dec).
+func test_a_key_the_player_chose_never_doubles_with_the_map() -> void:
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_M)))
+	_old_file({"jump": [{"t": "key", "code": KEY_TAB}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("jump", _key(KEY_TAB)), "the player's own key stays")
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_M)), "the map stays on M")
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	# The map's own key, chosen by the player: kept.
+	Settings.reset_bindings()
+	_old_file({"open_globe": [{"t": "key", "code": KEY_M}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_M)))
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+
+
 ## The Command view's job key when it also does something else, or null.
 func _job_clash() -> InputEvent:
 	var ev := SphereCommand.job_binding(false)

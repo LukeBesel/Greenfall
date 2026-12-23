@@ -9,7 +9,7 @@ extends RefCounted
 
 const TAG: String = "[walk-screens]"
 ## What a player can press in play to open something.
-const KEYS: Array[String] = ["open_juno", "open_upgrades", "pause", "glim_scan", "lens_view", "interact"]
+const KEYS: Array[String] = ["open_juno", "open_globe", "pause", "glim_scan", "lens_view", "interact"]
 ## The pages of Juno's button, each opened the way a hint leads there.
 const PAGES: Array[String] = ["map", "robots", "goals", "music", "codex", "upgrades", "photo", "garden"]
 
@@ -51,7 +51,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			continue
 		for key: String in KEYS:
 			await _combo(base, key, false)
-		for key: String in ["pause", "open_juno", "open_upgrades", "drop"]:
+		for key: String in ["pause", "open_juno", "open_globe", "drop"]:
 			await _combo(base, key, true)
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
 	_tree.quit(0 if _fails.is_empty() else 1)
@@ -74,7 +74,7 @@ static func _film() -> void:
 	_p = _w.get("patch") as Patch
 	await _secs(3.0)
 	for pad: bool in [false, true]:
-		for key: String in PAGES + ["open_upgrades", "interact"] as Array[String]:
+		for key: String in PAGES + ["open_globe", "interact"] as Array[String]:
 			if not it.running:
 				_check(false, "the film still plays before %s" % key)
 				break

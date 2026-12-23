@@ -1223,7 +1223,6 @@ func reseat_yard() -> void:
 # --- Hub and workbench (the start site) ---------------------------------------------------
 
 const BENCH_RANGE: float = 3.2
-const BENCH_CLOSE: float = 15.0  # in the yard: "move closer", not "head back"
 
 
 ## The base: hub.json levels, costs and scrubbers, logic only (the site prefab shows each level).
@@ -1278,20 +1277,10 @@ func _build_upgrades() -> void:
 	w.set("upgrades", up)
 
 
-## slice.gd's open_upgrades: only at the bench (Tab elsewhere peeks the key hints).
+## slice.gd's open_upgrades: only at the bench (E; Tab is the map).
 func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if pm.is_open:
-		return
-	if not near_bench() and not DevHooks.has("open"):
-		var hud: Node = w.get("hud")
-		if hud and hud.has_method("peek_hints"):
-			hud.call("peek_hints")
-		if not GameState.flags.get("bench_hint_seen", false):
-			GameState.flags["bench_hint_seen"] = true
-			var pilot: Patch = w.get("patch")
-			var close := pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE
-			EventBus.toast.emit(tr("Move closer to the workbench.") if close else tr("Upgrades need a workbench. Head back to the base."), "info")
+	if pm.is_open or not (near_bench() or DevHooks.has("open")):
 		return
 	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
@@ -1442,16 +1431,7 @@ func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
-	# Keep pause and the flight's own skip available. Opening Command
-	# mid-hop took the chase camera and left movement off on landing.
-	if (sites and sites.hop and sites.hop.flying) or bool(w.get("launching")):
-		if event.is_action_pressed("open_upgrades"):
-			w.get_viewport().set_input_as_handled()
-			return
-	if event.is_action_pressed("open_upgrades"):
-		open_upgrades()
-		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and cam.view == "command":
+	if event.is_action_pressed("ui_cancel") and cam.view == "command":
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
 		w.get_viewport().set_input_as_handled()

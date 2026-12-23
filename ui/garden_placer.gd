@@ -325,7 +325,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pick_up()
 	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
 		close()
-	elif event.is_action_pressed("open_upgrades") or event.is_action_pressed("tool_scoop"):
+	elif event.is_action_pressed("open_globe") or event.is_action_pressed("tool_scoop"):
 		pass  # swallowed while placing
 	else:
 		used = false
