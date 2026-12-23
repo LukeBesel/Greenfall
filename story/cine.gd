@@ -4,7 +4,8 @@ extends Node
 ## begin() takes the camera, HUD and controls; end() always hands them back (also if the node is
 ## freed early). Space / A pauses, Esc / B skips. On skip `skipped` turns true and hold() returns true, so a
 ## beat written as `if await c.hold(2.0): return` stops at once; the owner then calls end().
-## open_stage() puts a SpaceStage (the off-world sets) full screen under the letterbox.
+## open_stage() puts a SpaceStage (the off-world sets) full screen under the letterbox; prepare_stage()
+## builds it beforehand, so the game doesn't stop for it.
 
 signal ended
 ## Every drawn frame while the beat lives. Wait on this, not on the tree's process_frame: when the
@@ -110,15 +111,49 @@ func memory_tint(on: bool) -> void:
 	_vignette.visible = on
 
 
+## Starts building the stage out of sight, a piece a frame, while the beat goes on. `only`: the one set the beat
+## shows ("" = all). Then `await stage_built(set)` once the screen is black, and open_stage().
+func prepare_stage(only: String = "", orbit_only: bool = false) -> void:
+	_add_stage(only, orbit_only, true)
+	_stage_layer.visible = false
+	stage.set_live(false)
+	stage.raise()  # goes on by itself
+
+
+## Waits until this set stands. True if the beat was skipped.
+func stage_built(id: String) -> bool:
+	while not skipped and not stage.has_set(id):
+		await get_tree().process_frame
+	return skipped
+
+
+## Shows the prepared stage, or builds one here and now.
 func open_stage(orbit_only: bool = false) -> SpaceStage:
+	if stage == null:
+		_add_stage("", orbit_only, false)
+	_stage_layer.visible = true
+	stage.set_live(true)
+	get_viewport().disable_3d = true
+	return stage
+
+
+## Lets the stage draw a few frames under the black: its first ones are slow, and a fade running over them
+## would jump.
+func settle() -> void:
+	for i: int in 3:
+		if not skipped:
+			await get_tree().process_frame
+
+
+func _add_stage(only: String, orbit_only: bool, in_pieces: bool) -> void:
 	_stage_layer = CanvasLayer.new()
 	_stage_layer.layer = 2
 	add_child(_stage_layer)
 	stage = SpaceStage.new()
+	stage.only = only
 	stage.orbit_only = orbit_only
+	stage.in_pieces = in_pieces
 	_stage_layer.add_child(stage)
-	get_viewport().disable_3d = true
-	return stage
 
 
 func close_stage() -> void:

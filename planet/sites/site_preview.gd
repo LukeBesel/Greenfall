@@ -7,6 +7,7 @@ extends Node3D
 ##     --site-cam=dist,pitch,yaw --shot=screenshots/orbD/x.png --shot-delay=20 --quit-after=24
 ## --site=planet/id (default verdance/start_yard), --sites=all (every planet's hub sites side by
 ## side, report only), --stage=1..5, --restore=0..1, --hub=N (hub index: seeds the ruin blocks),
+## --site-eye=x,y,z,lookx,looky,lookz (stand there instead of circling the middle),
 ## --tilt (build the site on a tilted frame, like a site far round the globe: checks site_inv).
 
 var prefabs: Array[SitePrefab] = []
@@ -106,5 +107,10 @@ func _place_cam(p: SitePrefab) -> void:
 	var target: Vector3 = p.global_transform * Vector3(0, 3, 0)
 	var up: Vector3 = p.global_transform.basis.y
 	var off: Vector3 = p.global_transform.basis * (Vector3(sin(yaw), 0, cos(yaw)) * cos(pitch) * dist + Vector3(0, sin(pitch) * dist, 0))
+	var eye: PackedFloat64Array = DevHooks.get_s("site-eye", "").split_floats(",", false)
+	if eye.size() == 6:
+		off = p.global_transform * Vector3(eye[0], eye[1], eye[2]) - target
+		target = p.global_transform * Vector3(eye[3], eye[4], eye[5])
+		off += p.global_transform * Vector3(0, 3, 0) - target
 	_cam.look_at_from_position(target + off, target, up)
 	_cam.current = true

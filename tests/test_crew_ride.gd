@@ -485,3 +485,126 @@ func test_only_touchdown_rehomes_the_passenger(skip: bool = use_parameters([fals
 	CradleMode.profile = old[1]
 	CradleMode.persist = old[2]
 	HubPlan._data = old[3]
+
+
+func _homes(hub: int) -> int:
+	return crew.hub_robots(hub).size()
+
+
+## [last-tenth] From 90% of a planet on, finished crews ride to where trash is left by themselves
+## (CrewRide.move_on). DONE is clean, HOME is not.
+func _survey() -> void:
+	for i: int in sm.regions.size():
+		for c: int in sm.regions[i]:
+			sm._region_of[c] = i
+
+
+## Enough trash at HOME for `n` more robots, still over 90% of the planet.
+func _trash(n: int) -> void:
+	for i: int in n:
+		crew.cells.set_junk(sm.regions[0][i], 1.0)
+
+
+func test_a_finished_crew_moves_on_by_itself() -> void:
+	_survey()
+	assert_gt(sm.planet_fraction(), 0.9)
+	var moved := Ride.move_on(sites)
+	assert_eq(moved.size(), 2, "the cleaner and, with bales waiting only over there, the hauler")
+	assert_eq(moved[0].from, 1)
+	assert_eq(moved[0].to, 0)
+	assert_eq(_homes(DONE), 0, "nobody is kept back at a clean base")
+	assert_eq(_homes(HOME), 2)
+	assert_eq(GameState.currencies, {}, "the ride is free")
+	crew.run_far(60.0, 0.25)
+	assert_lt(crew.cells.junk[HOME], 1.0)
+
+
+func test_before_ninety_percent_every_crew_stays() -> void:
+	_survey()
+	_trash(sm.regions[0].size() / 2)
+	assert_lt(sm.planet_fraction(), 0.9)
+	assert_true(Ride.move_on(sites).is_empty())
+	assert_eq(_homes(DONE), 2)
+
+
+func test_sweeping_uncounted_streets_does_not_hold_a_cleaner_back() -> void:
+	_survey()
+	var street := grid.cells_around(DONE, 7)[-1]
+	assert_false(sm.counts_for_pct(street, sm.all_regions_count()))
+	cleaner.job = street
+	cleaner.mode = "go"
+	assert_true(Ride.options(sites, 1, 0).filter(func(u: Dictionary) -> bool: return u.role == "clean").is_empty(), "the manual ride waits for it")
+	assert_true(Ride.move_on(sites).any(func(m: Dictionary) -> bool: return is_same(m.unit, cleaner)))
+	assert_eq(cleaner.job, -1)
+	assert_false(crew.is_claimed(street))
+
+
+func test_who_stays() -> void:
+	_survey()
+	_trash(12)
+	var water := crew.spawn("skimmer", 1, DONE, DONE)
+	var planter := crew.spawn("seedling", 1, DONE, DONE)
+	var waterer := crew.spawn("drip", 1, DONE, DONE)
+	hauler.carry = [17.5]
+	crew.set_zone_cell("clean", DONE, true)
+	crew._assign_zones()
+	assert_true(Ride.move_on(sites).is_empty(), "a painted zone keeps its cleaners, a load is delivered first")
+	hauler.carry = []
+	crew.set_zone_cell("clean", DONE, false)
+	crew._assign_zones()
+	assert_eq(Ride.move_on(sites).size(), 2)
+	for u: Dictionary in [water, planter, waterer]:
+		assert_eq(u.hub, DONE, "%s stays with its base" % u.type)
+
+
+func test_a_hauler_first_takes_the_bales_at_its_own_base() -> void:
+	_survey()
+	crew.bales.append({"id": 2, "cell": DONE, "value": 20.0, "claimed": ""})
+	assert_eq(Ride.move_on(sites).size(), 1)
+	assert_eq(hauler.hub, DONE)
+
+
+func test_no_more_robots_than_blocks_and_no_ride_to_a_clean_or_closed_base() -> void:
+	_survey()
+	for i: int in 4:
+		crew.spawn("scoopie", 1, DONE, DONE)
+	for i: int in 5:
+		Ride.move_on(sites)
+	assert_eq(crew.hub_robots(HOME).filter(func(u: Dictionary) -> bool: return u.role == "clean").size(), 1, "one block, one cleaner")
+	crew.cells.set_junk(HOME, 0.0)
+	assert_true(Ride.move_on(sites).is_empty(), "nothing is left on the planet")
+	crew.cells.set_junk(HOME, 1.0)
+	_trash(6)
+	GameState.flags.bench_tier = 1
+	assert_true(Ride.move_on(sites).is_empty(), "HOME has no open Bot Bay")
+
+
+func test_the_crew_limit_does_not_stop_them_and_the_need_is_shared_out() -> void:
+	_survey()
+	var third := 5000
+	crew.hubs.append(third)
+	sm.sites.append({"cell": third})
+	sm.built.append(1)
+	sm.regions.append(grid.cells_around(third, 5))
+	GameState.orbit.hub_plan["2"] = {"woken": true}
+	GameState.orbit.bot_bays["2"] = true
+	_survey()
+	for i: int in 8:
+		crew.cells.set_junk(sm.regions[0][i], 1.0)
+		crew.cells.set_junk(sm.regions[2][i], 1.0)
+	for i: int in 7:
+		crew.spawn("scoopie", 1, DONE, DONE)
+	for i: int in 10:
+		Ride.move_on(sites)
+	var count := func(hub: int) -> int: return crew.hub_robots(hub).filter(func(u: Dictionary) -> bool: return u.role == "clean").size()
+	assert_eq(count.call(DONE), 0)
+	assert_eq(count.call(HOME), 4)
+	assert_eq(count.call(third), 4)
+	assert_gt(4, fleet.crew_cap(), "more than this base could hire")
+
+
+func test_crews_may_move_on_on_every_planet() -> void:
+	for pid: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
+		assert_true(BotFabricator.feature(pid, "crew_shuttle"), pid)
+	for own: String in ["sand_sifter", "frost_plow", "scrap_cutter"]:  # the Dredger works on water, so it stays
+		assert_eq(SphereFleet.crew_of_type(own), "clean", own)

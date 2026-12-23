@@ -128,3 +128,14 @@ func test_batches_of_one_material_become_one_mesh() -> void:
 	assert_false(merged.visible)
 	assert_true(batches[0].visible)
 	Settings.quality = was
+
+
+func test_a_tiny_part_of_the_pod_stays_for_thirty_metres() -> void:
+	var cable := MeshInstance3D.new()
+	add_child_autofree(cable)
+	var box := BoxMesh.new()
+	box.size = Vector3.ONE * 0.05
+	cable.mesh = box
+	LowDetail.trim(cable, 4.0, LowDetail.NEAR_PART_M)
+	assert_gte(cable.visibility_range_end, 30.0)
+	assert_eq(cable.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)

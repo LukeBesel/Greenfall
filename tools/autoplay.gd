@@ -193,7 +193,47 @@ func interact_pressed() -> bool:
 	return i
 
 
+func jump_pressed() -> bool:
+	var j: bool = _jump
+	_jump = false
+	return j
+
+
+func jump_held() -> bool:
+	return true
+
+
 # --- Movement --------------------------------------------------------------------------
+
+## Trash is solid (Lucas, 23 Dec 2026): where a heap or a big piece stops him he hops onto it, as a
+## player does. After HOPS hops that got him nowhere the sidesteps below take over for a while.
+const HOPS: int = 4
+const HOP_WAIT_S: float = 0.5
+const SCOOP_WAIT_S: float = 2.5
+var _jump: bool = false
+var _leaps: int = 0
+var _leap_t: float = 0.0
+var _leap_from := Vector3.ZERO
+
+
+func _leap_trash(p: Patch, delta: float) -> void:
+	if _move.length() < 0.2 or p.global_position.distance_to(_leap_from) > 0.6:
+		_leap_from = p.global_position
+		_leap_t = 0.0
+		_leaps = 0
+		return
+	_leap_t += delta
+	if _leaps >= HOPS:
+		if _leap_t > 6.0:
+			_leaps = 0
+		return
+	# With the scoop at a piece he waits longer: it may just be a big one.
+	if _leap_t >= (SCOOP_WAIT_S if _scoop else HOP_WAIT_S) and JunkSolids.ahead(p, _move):
+		_leap_t = 0.0
+		_leaps += 1
+		_jump = true
+
+
 
 var _detour_t: float = 0.0
 var _detour := Vector3.ZERO
@@ -334,8 +374,9 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_find(p) or _do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_find(p) or _do_tin(p) or (not _find_busy and _do_bench(p)) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
+	_leap_trash(p, delta)
 	_watch_stuck(p, delta)
 
 
@@ -349,6 +390,7 @@ func _free_walk(p: Patch, delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
+	_leap_trash(p, delta)
 	_watch_stuck(p, delta)
 
 
@@ -562,29 +604,69 @@ func _do_bench(p: Patch) -> bool:
 
 
 ## [tw-finds] A later planet's keepsakes and CDs: its card can ask for one, and waits for it. One that
-## shows is fetched when it is near or when the card asks; when the card asks and it lies under the
-## trash, its hex is cleaned first. One that lies at another base is a trip the bot does not fly: it
-## goes on cleaning for FIND_TRIP_S and then keeps it (logged, so a pace run stays honest).
-const FIND_TRIP_S: float = 480.0
-
-
+## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
+## first, when the card asks or at a far base (the bot does not fly back for a CD).
 func _do_find(p: Patch) -> bool:
-	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
+	_find_busy = false
+	if PlanetSteps.finds_here("treasures_found") < 0:
 		return false
 	var asked: String = _card_key()
+	# The find the card asks for lies at another base: fly there with the rocket, and home again after it.
+	var os2: OrbitSites = OrbitSites.of(world)
+	if os2 != null and os2.purpose != null and _hop_state == 0 and os2.rocket_unlocked() and _now() > _find_fly_t:
+		var to: int = PlanetSteps.find_site(asked) if asked in ["treasures_found", "cds_found"] else (0 if _find_trip else -1)
+		if to >= 0 and to != os2.purpose.site:
+			_find_fly_t = _now() + 15.0
+			if to == os2.rocket_site():  # the rocket stands there already: he strayed off the base's ground
+				_find_back(p, os2, "off the base")
+				return true
+			_find_trip = to != 0
+			_find_near = 0.0
+			_focus_hex = -1
+			_target_piece = -1
+			print("[arc] %.1f min  flying to site %d for a find (card %s)" % [_now() / 60.0, to, asked])
+			os2.hop_to(to)
+			return true
+	if not p.carried.is_empty():
+		return false
 	for key: String in ["treasures_found", "cds_found"]:
 		var spot: Variant = PlanetSteps.find_spot(world, key)
-		if key == asked and (not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0) and not _at_far():
-			_find_trip += _dt
-			if _find_trip > FIND_TRIP_S:
-				_find_trip = 0.0
-				_keep_elsewhere(key)
+		if key == asked and spot is Vector3 and float(_find_t.get(spot, 0.0)) > 90.0:
+			_find_t[spot] = float(_find_t[spot]) + _dt  # the card still waits for it: another go after two minutes
+			if float(_find_t[spot]) > 210.0:
+				_find_t.erase(spot)
 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
-			if key == asked and not _at_far() and not _skip_hex.has(h):
+			var off: float = world.field.hex_center(h).distance_to(p.global_position)
+			if key == asked and off > 14.0:
+				_skip_hex.erase(h)  # skipped from afar (its pieces only load near Lumi): worth a look up close
+			if (key == asked or (_at_far() and off < 14.0)) and not _skip_hex.has(h) and not _far_given_up.has(h):
 				_focus_hex = h
+				if key == asked and off > 12.0 and float(_find_t.get(h, 0.0)) < 150.0:  # walk over first
+					_find_t[h] = float(_find_t.get(h, 0.0)) + _dt
+					_far_cells[h] = true
+					_set_task("find")
+					_go(p, world.field.hex_center(h), 3.0)
+					return true
+				if key == asked and off > 12.0:  # it could not get there
+					_find_t.erase(h)
+					_find_back(p, os2, "%.0f m short of the find" % off)
+					return true
+				_far_cells[h] = true  # kept by _far_focus too
+				if key == asked:
+					_find_near += _dt
+					_find_busy = _find_near < 300.0
+			elif key == asked and _find_trip and os2.purpose.site > 0:
+				# Its hex is set aside for a while: clean beside it, not on the home base's ground far away.
+				_find_rest += _dt
+				if _find_rest > 45.0:
+					_find_rest = 0.0
+					_skip_hex.erase(h)
+					_far_given_up.erase(h)
+				_hop_to = os2.purpose.site
+				return _far_work(p, os2)
 			continue
 		if key != asked and p.global_position.distance_to(spot) > 40.0:
 			continue
@@ -597,22 +679,22 @@ func _do_find(p: Patch) -> bool:
 	return false
 
 
+## Back to the rocket's pad for another go, as when boxed in (_watch_stuck).
+func _find_back(p: Patch, sites: OrbitSites, why: String) -> void:
+	print("[bot-trap] t=%.1f task=find pos=%s, %s: back to the pad" % [_now() / 60.0, str(p.global_position), why])
+	var pad: Vector3 = sites.sm.pad_xf(sites.rocket_site()).origin
+	p.place_on_sphere(pad + pad.normalized() * 0.3, p.forward())
+	_focus_hex = -1
+	_target_piece = -1
+	_far_cells.clear()
+
+
+var _find_rest: float = 0.0
+var _find_near: float = 0.0
+var _find_busy: bool = false  # clearing the find's hex: no trip to the bench between (he turned back and forth)
 var _find_t: Dictionary = {}
-var _find_trip: float = 0.0
-
-
-## The stand-in for flying back to a base for its keepsake or CD.
-func _keep_elsewhere(key: String) -> void:
-	var here: String = PlanetSteps.planet()
-	for d: Dictionary in Treasures.list(here) if key == "treasures_found" else Treasures.cds(here):
-		if Treasures.is_kept(str(d["id"])):
-			continue
-		print("[bot] %.1f min  kept %s without the trip to its base" % [_now() / 60.0, d["id"]])
-		if d.has("cd"):
-			Tunes.grant(str(d["cd"]))
-		else:
-			Treasures.keep(str(d["id"]))
-		return
+var _find_fly_t: float = 0.0
+var _find_trip: bool = false
 
 
 func _do_shard(p: Patch) -> bool:

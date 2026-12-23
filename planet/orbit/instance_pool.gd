@@ -30,7 +30,7 @@ func group(key: String, make: Callable, shadow_mesh := Callable()) -> int:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 	_mm.append(mm)
-	var cast: MultiMeshInstance3D = caster(shadow_mesh.call()) if shadow_mesh.is_valid() else null
+	var cast: MultiMeshInstance3D = caster(shadow_mesh.call(), false) if shadow_mesh.is_valid() else null
 	if cast:
 		add_child(cast)
 	_cast.append(cast.multimesh if cast else null)
@@ -40,8 +40,10 @@ func group(key: String, make: Callable, shadow_mesh := Callable()) -> int:
 
 ## Copies of a mesh that show only as shadows. The full meshes cost as much in every shadow split
 ## as in the picture itself.
-static func caster(mesh: Mesh) -> MultiMeshInstance3D:
-	var node := MultiMeshInstance3D.new()
+## With `trim` a small thing casts none on Low, where every batch of shadows is a draw call.
+static func caster(mesh: Mesh, trim: bool = true) -> MultiMeshInstance3D:
+	var small: bool = trim and mesh.get_aabb().get_longest_axis_size() < LowDetail.SHADOW_FROM_M
+	var node: MultiMeshInstance3D = SmallShadow.new() if small else MultiMeshInstance3D.new()
 	node.multimesh = MultiMesh.new()
 	node.multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	node.multimesh.mesh = mesh
@@ -122,3 +124,13 @@ func placed(mm: MultiMesh) -> Array[Transform3D]:
 
 func live() -> int:
 	return _group.size() - _free.size()
+
+
+## Hidden by its layers: its owner shows and hides the node itself as copies come and go.
+class SmallShadow extends MultiMeshInstance3D:
+	func _ready() -> void:
+		Settings.changed.connect(_fit)
+		_fit()
+
+	func _fit() -> void:
+		layers = 0 if LowDetail.wanted() else 1

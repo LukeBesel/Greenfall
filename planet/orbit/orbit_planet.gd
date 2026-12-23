@@ -697,6 +697,7 @@ func refresh_junk_async() -> void:
 		_fill_set.erase(c)
 		if field.materialized[c] == 0 and streamer.is_near(c):
 			field.materialize(c)
+			junk_view.settle_ahead(c)
 		await BuildBudget.check("junk fill")
 	_junk_dirty = false
 	await junk_view.rebuild_async(streamer.near_cells())
