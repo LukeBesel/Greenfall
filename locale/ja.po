@@ -889,39 +889,39 @@ msgstr "%s   港の無線に応答する"
 
 #: planet/planets/tidewell/mail_run.gd:308
 msgid "%s   step off"
-msgstr ""
+msgstr "%s   船を降りる"
 
 #: planet/planets/tidewell/mail_run.gd:309
 msgid "%s   get the mail boat going"
-msgstr ""
+msgstr "%s   郵便船を動かす"
 
 #: planet/planets/tidewell/mail_run.gd:309
 msgid "%s   take the wheel"
-msgstr ""
+msgstr "%s   舵をとる"
 
 #: planet/planets/tidewell/mail_run.gd:389
 msgid "%s   haul the sack aboard"
-msgstr ""
+msgstr "%s   郵便袋を引き上げる"
 
 #: planet/planets/tidewell/mail_run.gd:394
 msgid "%s   right the bell buoy"
-msgstr ""
+msgstr "%s   鐘のブイを起こす"
 
 #: planet/planets/tidewell/mail_run.gd:405
 msgid "%s   open the letter box"
-msgstr ""
+msgstr "%s   ポストを開ける"
 
 #: planet/planets/tidewell/mail_run.gd:405
 msgid "%s   post the letter"
-msgstr ""
+msgstr "%s   手紙を入れる"
 
 #: planet/planets/tidewell/mail_run.gd:473
 msgid "A postcard: %s"
-msgstr ""
+msgstr "絵はがき：%s"
 
 #: planet/planets/tidewell/mail_words.gd:12
 msgid "To Coral Reach"
-msgstr ""
+msgstr "サンゴの瀬へ"
 
 #: planet/planets/tidewell/mail_words.gd:12
 msgid ""
@@ -934,10 +934,18 @@ msgid ""
 "Your neighbour across the water,\n"
 "Bram"
 msgstr ""
+"イネスへ\n"
+"\n"
+"サンゴ礁は私たちがいなくなったらさびしがるかな、と聞いたね。たぶん、ほとんど気づかないと思う。最初の船より前からここにいて、少しも急いでいないから。\n"
+"\n"
+"君の水中マスクは、フックにかけたままにしておいて。いつか誰かが使うとき、こんなにきれいにしていたのは誰だろうと思うはずだよ。\n"
+"\n"
+"海の向かいの隣人\n"
+"ブラムより"
 
 #: planet/planets/tidewell/mail_words.gd:13
 msgid "To North Quay"
-msgstr ""
+msgstr "北の岸壁へ"
 
 #: planet/planets/tidewell/mail_words.gd:13
 msgid ""
@@ -949,10 +957,17 @@ msgid ""
 "\n"
 "The harbour office"
 msgstr ""
+"ハドウ様\n"
+"\n"
+"騒音についての苦情、たしかに受け取りました。カモメたちと話をしました。カモメのほうからも、あなたに苦情があるそうです。\n"
+"\n"
+"お弁当を分けてあげることをおすすめします。ほかのみんなは、それでうまくいきました。\n"
+"\n"
+"港湾事務所"
 
 #: planet/planets/tidewell/mail_words.gd:14
 msgid "To the Old Ferry Dock"
-msgstr ""
+msgstr "古い渡し場へ"
 
 #: planet/planets/tidewell/mail_words.gd:14
 msgid ""
@@ -964,10 +979,17 @@ msgid ""
 "\n"
 "The ferry crew"
 msgstr ""
+"みなさんへ\n"
+"\n"
+"最後のフェリーは金曜日に出ます。座席の数を数え、人の数を数えて、それから座席を取り外しました。\n"
+"\n"
+"誰も置いていきません。時刻表に残っている決まりは、もうそれだけです。\n"
+"\n"
+"フェリー乗組員一同"
 
 #: planet/planets/tidewell/mail_words.gd:15
 msgid "To the Ore Barge"
-msgstr ""
+msgstr "鉱石運搬船へ"
 
 #: planet/planets/tidewell/mail_words.gd:15
 msgid ""
@@ -979,10 +1001,17 @@ msgid ""
 "\n"
 "Olga, mail boat"
 msgstr ""
+"夜勤のみなさんへ\n"
+"\n"
+"郵便局はあなたたちに、切手11枚とティーポット1つの貸しがあります。切手のほうは忘れることにしました。\n"
+"\n"
+"霧の夜にはいつも、私のために灯りをつけておいてくれてありがとう。積み込みのためだと言っていましたね。本当は、一度もそうじゃなかった。\n"
+"\n"
+"郵便船 オルガ"
 
 #: planet/planets/tidewell/mail_words.gd:16
 msgid "To Pim's Hill"
-msgstr ""
+msgstr "Pimの丘へ"
 
 #: planet/planets/tidewell/mail_words.gd:16
 msgid ""
@@ -995,10 +1024,18 @@ msgid ""
 "Love,\n"
 "Aunt Tilde"
 msgstr ""
+"Pimへ\n"
+"\n"
+"フェリーがいっぱいだから、おじいちゃんの椅子は丘に残していくね。港のほうに向けておいたよ。これでいつも、誰かが船を待っていることになるから。\n"
+"\n"
+"大きくなったら、帰ってきて座ってごらん。景色はきっと、もっとよくなってるよ。\n"
+"\n"
+"愛をこめて\n"
+"ティルデおばさんより"
 
 #: planet/planets/tidewell/mail_words.gd:17
 msgid "To whoever hears the big bell"
-msgstr ""
+msgstr "大きな鐘を聞いた人へ"
 
 #: planet/planets/tidewell/mail_words.gd:17
 msgid ""
@@ -1010,10 +1047,17 @@ msgid ""
 "\n"
 "Olga, mail boat"
 msgstr ""
+"こんにちは\n"
+"\n"
+"この鐘がまた鳴っているなら、誰かが起こしてくれたのですね。重さは4トンあるから、あなたは私より力持ちか、とてもいい船を持っているのでしょう。\n"
+"\n"
+"私たちは60年間、この鐘を頼りに船を進めてきました。霧の中では自分の手も見えないけれど、帰る場所の音はいつでも聞こえます。\n"
+"\n"
+"郵便船 オルガ"
 
 #: planet/planets/tidewell/mail_words.gd:18
 msgid "To the next captain"
-msgstr ""
+msgstr "次の船長へ"
 
 #: planet/planets/tidewell/mail_words.gd:18
 msgid ""
@@ -1027,54 +1071,63 @@ msgid ""
 "\n"
 "Olga"
 msgstr ""
+"船長へ\n"
+"\n"
+"これはあなたへの手紙です。配達はいつもここで終わるから、港のポストに入れておきました。\n"
+"\n"
+"この船は少し左に曲がりたがります。話しかけられるのが好きです。郵便で大事だったのは、紙ではありません。この海の誰ひとり、忘れられたと思わずにすむように。そのための郵便でした。\n"
+"\n"
+"もう、あなたの船です。鐘はいつもぴかぴかにしておいて。\n"
+"\n"
+"オルガ"
 
 #: planet/planets/tidewell/mail_words.gd:24
 msgid "\"The soup was better at your place. Don't tell Mum.\""
-msgstr ""
+msgstr "「スープは、そっちで食べたほうがおいしかった。母さんにはないしょだよ。」"
 
 #: planet/planets/tidewell/mail_words.gd:25
 msgid "\"Saw a whale. Bram says it was a rock. It waved.\""
-msgstr ""
+msgstr "「クジラを見たよ。ブラムは岩だって言う。でも、手をふってくれた。」"
 
 #: planet/planets/tidewell/mail_words.gd:26
 msgid "\"Your left boot is here. Your right boot is anyone's guess.\""
-msgstr ""
+msgstr "「左の長靴はここにある。右のは、誰にもわからない。」"
 
 #: planet/planets/tidewell/mail_words.gd:27
 msgid "\"We named the new gull after you. It is also very loud.\""
-msgstr ""
+msgstr "「新しいカモメに君の名前をつけたよ。そいつも、とてもうるさいんだ。」"
 
 #: planet/planets/tidewell/mail_words.gd:28
 msgid "\"Practice on Tuesday. Bring the other half of the tuba.\""
-msgstr ""
+msgstr "「練習は火曜日。チューバのもう半分を持ってきて。」"
 
 #: planet/planets/tidewell/mail_words.gd:29
 msgid "\"Happy birthday! The cake is in the second sack. Was.\""
-msgstr ""
+msgstr "「誕生日おめでとう！ケーキは2つ目の袋の中。…だったんだけど。」"
 
 #: planet/planets/tidewell/mail_words.gd:30
 msgid "\"The sea is flat, the sky is pink, and I can hear your bell from here.\""
-msgstr ""
+msgstr "「海は静かで、空はピンク色。君の鐘がここまで聞こえるよ。」"
 
 #: planet/planets/tidewell/mail_words.gd:31
 msgid "\"Wish you were here. There is room, everybody else is fishing.\""
-msgstr ""
+msgstr "「君もいたらよかったのに。場所はあるよ、みんな釣りに行ってるから。」"
 
 #: planet/planets/tidewell/mail_words.gd:32
 msgid "\"I won the regatta! I was the only boat. Still counts.\""
-msgstr ""
+msgstr "「レースで優勝したよ！船は私だけだったけど。それでも優勝は優勝。」"
 
 #: planet/planets/tidewell/mail_words.gd:33
 msgid "\"The mangroves are up to my knee now. Come and see.\""
-msgstr ""
+msgstr "「マングローブがひざの高さまで育ったよ。見にきて。」"
 
 #: planet/planets/tidewell/mail_words.gd:34
 msgid "\"Tell the lighthouse I said good night.\""
-msgstr ""
+msgstr "「灯台に、おやすみって伝えて。」"
 
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
-msgstr ""
+msgstr "「これを見つけたら、返事をください。時間ならいくらでもあるから。」"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -2382,15 +2435,15 @@ msgstr "そこまで行ける空きロボットがいない。もっと近くの
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2440
+#: robots/sphere/sphere_crew.gd:2449
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
@@ -24789,15 +24842,15 @@ msgstr "外の島々が目を覚まし、星図にRimeが載った。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
-msgstr ""
+msgstr "最後の郵便"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].line
 msgid "The islands are awake. They only need somebody to sail between them."
-msgstr ""
+msgstr "島は目を覚ました。あとは、そのあいだを船で行き来する誰かがいればいい。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].done
 msgid "Every letter is home, and every bell on the sea is ringing."
-msgstr ""
+msgstr "手紙はぜんぶ届いて、海じゅうの鐘が鳴っている。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -25209,123 +25262,123 @@ msgstr "浚渫の計画書は海藻の森を「邪魔な土」と呼んでいた
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
 msgid "Get the old mail boat going"
-msgstr ""
+msgstr "古い郵便船を動かそう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
 msgid "The mail boat"
-msgstr ""
+msgstr "郵便船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
 msgid "It lies on the water off your first base. Follow the marker and press E."
-msgstr ""
+msgstr "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
 msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr ""
+msgstr "9つの島はぜんぶ目を覚ましたのに、行き来するものがない。着陸パッドの沖に古い郵便船があるよ、Lumi。袋はまだいっぱいだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
 msgid "Sail the mail to Coral Reach"
-msgstr ""
+msgstr "サンゴの瀬に郵便を届けよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
 msgid "Mail to Coral Reach"
-msgstr ""
+msgstr "サンゴの瀬へ郵便"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
 msgid "Steer along the cork floats. The bow clears the sea. Right the sunken bells you pass."
-msgstr ""
+msgstr "コルクの浮きに沿って進もう。船首が海をきれいにしてくれるよ。途中の沈んだ鐘を起こそう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
 msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr ""
+msgstr "誰も届けなかった手紙が7通。最初はサンゴの瀬あてだよ。昔の船長は鐘を頼りに進んでいた。だから、もう一度起こしてあげよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
-msgstr ""
+msgstr "北の岸壁に郵便を届けよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
 msgid "Mail to North Quay"
-msgstr ""
+msgstr "北の岸壁へ郵便"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
 msgid "Follow the floats, right the bells and pick up the lost sacks."
-msgstr ""
+msgstr "浮きをたどって、鐘を起こし、なくなった郵便袋を拾おう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
 msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr ""
+msgstr "聞こえる？鐘が鳴って、別の鐘が答えてる。次の手紙は、苦情への返事だよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
 msgid "Sail the mail to the Old Ferry Dock"
-msgstr ""
+msgstr "古い渡し場に郵便を届けよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
 msgid "Mail to the ferry dock"
-msgstr ""
+msgstr "渡し場へ郵便"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
 msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr ""
+msgstr "ハドウさんとは、気が合ったと思うな。これにはフェリーのスタンプが押してあるよ、Lumi。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
 msgid "Sail the mail to the Ore Barge"
-msgstr ""
+msgstr "鉱石運搬船に郵便を届けよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
 msgid "Mail to the Ore Barge"
-msgstr ""
+msgstr "鉱石運搬船へ郵便"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
 msgid "The longest stretch. Right the bells and pick up the lost sacks."
-msgstr ""
+msgstr "いちばん長い道のり。鐘を起こして、なくなった郵便袋を拾おう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
 msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr ""
+msgstr "座席を外したのか。それで、みんな乗れたんだね。次は運搬船だ。夜勤の人たちに、郵便を届けないと。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
-msgstr ""
+msgstr "Pimの丘に郵便を届けよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
-msgstr ""
+msgstr "Pimの丘へ郵便"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
-msgstr ""
+msgstr "次の手紙にはPimの名前が書いてある。とても大きくて、とてもていねいな字だよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].text
 msgid "Sail out to the big bell"
-msgstr ""
+msgstr "大きな鐘まで船を出そう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].short
 msgid "Out to the big bell"
-msgstr ""
+msgstr "大きな鐘へ"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].desc
 msgid "It stands out at sea, halfway home. Follow the floats."
-msgstr ""
+msgstr "帰り道の途中、沖のほうにあるよ。浮きをたどろう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].lines
 msgid "This one has no island on it. It says: to whoever hears the big bell. That is a long way out."
-msgstr ""
+msgstr "これには島の名前がない。「大きな鐘を聞いた人へ」って書いてある。ずいぶん沖のほうだよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].text
 msgid "Bring the mail boat home"
-msgstr ""
+msgstr "郵便船を帰そう"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].short
 msgid "The last letter"
-msgstr ""
+msgstr "最後の手紙"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
 msgid "Follow the floats back to your first base. One letter is left."
-msgstr ""
+msgstr "浮きをたどって最初の拠点へ戻ろう。手紙はあと1通。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
-msgstr ""
+msgstr "ここまで聞こえるよ、Lumi。海にいるロボットたちも、みんな手を止めて聞いてる。手紙はあと1通。ポストは拠点にあるよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
@@ -25341,7 +25394,7 @@ msgstr "無線はずっと呼びかけていた。最初の基地の信号塔へ
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
-msgstr ""
+msgstr "郵便は届いたし、鐘も鳴ってる。港の無線は、まだ「誰かいますか」と聞いているよ。教えてあげて、Lumi。"
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"

@@ -889,39 +889,39 @@ msgstr "%s   回应港口的无线电"
 
 #: planet/planets/tidewell/mail_run.gd:308
 msgid "%s   step off"
-msgstr ""
+msgstr "%s   下船"
 
 #: planet/planets/tidewell/mail_run.gd:309
 msgid "%s   get the mail boat going"
-msgstr ""
+msgstr "%s   启动邮船"
 
 #: planet/planets/tidewell/mail_run.gd:309
 msgid "%s   take the wheel"
-msgstr ""
+msgstr "%s   掌舵"
 
 #: planet/planets/tidewell/mail_run.gd:389
 msgid "%s   haul the sack aboard"
-msgstr ""
+msgstr "%s   把邮袋拉上船"
 
 #: planet/planets/tidewell/mail_run.gd:394
 msgid "%s   right the bell buoy"
-msgstr ""
+msgstr "%s   扶正钟浮标"
 
 #: planet/planets/tidewell/mail_run.gd:405
 msgid "%s   open the letter box"
-msgstr ""
+msgstr "%s   打开信箱"
 
 #: planet/planets/tidewell/mail_run.gd:405
 msgid "%s   post the letter"
-msgstr ""
+msgstr "%s   投进信件"
 
 #: planet/planets/tidewell/mail_run.gd:473
 msgid "A postcard: %s"
-msgstr ""
+msgstr "一张明信片：%s"
 
 #: planet/planets/tidewell/mail_words.gd:12
 msgid "To Coral Reach"
-msgstr ""
+msgstr "致珊瑚水道"
 
 #: planet/planets/tidewell/mail_words.gd:12
 msgid ""
@@ -934,10 +934,18 @@ msgid ""
 "Your neighbour across the water,\n"
 "Bram"
 msgstr ""
+"亲爱的伊内丝：\n"
+"\n"
+"你问珊瑚礁会不会想念我们。我想它几乎不会察觉。第一艘船来之前它就在这里了，它一点也不着急。\n"
+"\n"
+"把你的潜水面镜留在挂钩上吧。总有一天会有人用到它，还会好奇是谁把它保养得这么干净。\n"
+"\n"
+"你隔海的邻居\n"
+"布拉姆"
 
 #: planet/planets/tidewell/mail_words.gd:13
 msgid "To North Quay"
-msgstr ""
+msgstr "致北码头"
 
 #: planet/planets/tidewell/mail_words.gd:13
 msgid ""
@@ -949,10 +957,17 @@ msgid ""
 "\n"
 "The harbour office"
 msgstr ""
+"尊敬的哈多先生：\n"
+"\n"
+"您关于噪音的投诉我们已经收到。我们和海鸥谈过了。它们也要投诉您。\n"
+"\n"
+"我们建议您把午饭分给它们一点。我们其他人都是这么解决的。\n"
+"\n"
+"港口办公室"
 
 #: planet/planets/tidewell/mail_words.gd:14
 msgid "To the Old Ferry Dock"
-msgstr ""
+msgstr "致旧渡口"
 
 #: planet/planets/tidewell/mail_words.gd:14
 msgid ""
@@ -964,10 +979,17 @@ msgid ""
 "\n"
 "The ferry crew"
 msgstr ""
+"各位：\n"
+"\n"
+"最后一班渡船星期五开。我们数了座位，也数了人，然后把座位都拆掉了。\n"
+"\n"
+"一个人也不会留下。现在时刻表上只剩这一条规定。\n"
+"\n"
+"渡船全体船员"
 
 #: planet/planets/tidewell/mail_words.gd:15
 msgid "To the Ore Barge"
-msgstr ""
+msgstr "致矿石驳船"
 
 #: planet/planets/tidewell/mail_words.gd:15
 msgid ""
@@ -979,10 +1001,17 @@ msgid ""
 "\n"
 "Olga, mail boat"
 msgstr ""
+"致夜班的各位：\n"
+"\n"
+"你们还欠邮局十一张邮票和一把茶壶。邮票我决定就算了。\n"
+"\n"
+"谢谢你们在每个大雾的夜里为我留着灯。你们说是为了装货。其实从来都不是。\n"
+"\n"
+"邮船 奥尔加"
 
 #: planet/planets/tidewell/mail_words.gd:16
 msgid "To Pim's Hill"
-msgstr ""
+msgstr "致 Pim 的小山"
 
 #: planet/planets/tidewell/mail_words.gd:16
 msgid ""
@@ -995,10 +1024,18 @@ msgid ""
 "Love,\n"
 "Aunt Tilde"
 msgstr ""
+"亲爱的 Pim：\n"
+"\n"
+"渡船坐满了，所以爷爷的椅子就留在山上了。我把它转过来，朝着港口。这样就总有人在等着船回来。\n"
+"\n"
+"等你长大了，可以回来坐一坐。到那时，风景一定更好了。\n"
+"\n"
+"爱你的\n"
+"蒂尔德阿姨"
 
 #: planet/planets/tidewell/mail_words.gd:17
 msgid "To whoever hears the big bell"
-msgstr ""
+msgstr "致听见大钟的人"
 
 #: planet/planets/tidewell/mail_words.gd:17
 msgid ""
@@ -1010,10 +1047,17 @@ msgid ""
 "\n"
 "Olga, mail boat"
 msgstr ""
+"你好：\n"
+"\n"
+"如果这口钟又响了，那就是有人把它扶起来了。它有四吨重，所以你要么力气比我大，要么有一艘非常好的船。\n"
+"\n"
+"六十年来，我们一直靠它认路。大雾里连自己的手都看不见，但总能听见家的声音。\n"
+"\n"
+"邮船 奥尔加"
 
 #: planet/planets/tidewell/mail_words.gd:18
 msgid "To the next captain"
-msgstr ""
+msgstr "致下一任船长"
 
 #: planet/planets/tidewell/mail_words.gd:18
 msgid ""
@@ -1027,54 +1071,63 @@ msgid ""
 "\n"
 "Olga"
 msgstr ""
+"亲爱的船长：\n"
+"\n"
+"这封信是给你的。我把它留在家门口的信箱里，因为每一趟都在这里结束。\n"
+"\n"
+"这艘船有点往左偏。它喜欢有人跟它说话。送信从来都不只是为了那几张纸，而是为了让这片海上的每个人都不会觉得自己被忘记了。\n"
+"\n"
+"现在它是你的了。记得把钟擦亮。\n"
+"\n"
+"奥尔加"
 
 #: planet/planets/tidewell/mail_words.gd:24
 msgid "\"The soup was better at your place. Don't tell Mum.\""
-msgstr ""
+msgstr "“还是你家的汤好喝。别告诉妈妈。”"
 
 #: planet/planets/tidewell/mail_words.gd:25
 msgid "\"Saw a whale. Bram says it was a rock. It waved.\""
-msgstr ""
+msgstr "“我看见鲸鱼了。布拉姆说那是块石头。可它朝我挥手了。”"
 
 #: planet/planets/tidewell/mail_words.gd:26
 msgid "\"Your left boot is here. Your right boot is anyone's guess.\""
-msgstr ""
+msgstr "“你的左靴子在这儿。右靴子嘛，谁也不知道。”"
 
 #: planet/planets/tidewell/mail_words.gd:27
 msgid "\"We named the new gull after you. It is also very loud.\""
-msgstr ""
+msgstr "“我们给新来的海鸥起了你的名字。它也特别吵。”"
 
 #: planet/planets/tidewell/mail_words.gd:28
 msgid "\"Practice on Tuesday. Bring the other half of the tuba.\""
-msgstr ""
+msgstr "“星期二排练。把大号的另一半带来。”"
 
 #: planet/planets/tidewell/mail_words.gd:29
 msgid "\"Happy birthday! The cake is in the second sack. Was.\""
-msgstr ""
+msgstr "“生日快乐！蛋糕在第二个袋子里。曾经在。”"
 
 #: planet/planets/tidewell/mail_words.gd:30
 msgid "\"The sea is flat, the sky is pink, and I can hear your bell from here.\""
-msgstr ""
+msgstr "“海面很平静，天空是粉色的，我在这儿都能听见你的钟声。”"
 
 #: planet/planets/tidewell/mail_words.gd:31
 msgid "\"Wish you were here. There is room, everybody else is fishing.\""
-msgstr ""
+msgstr "“要是你也在就好了。地方很空，别人都去钓鱼了。”"
 
 #: planet/planets/tidewell/mail_words.gd:32
 msgid "\"I won the regatta! I was the only boat. Still counts.\""
-msgstr ""
+msgstr "“帆船赛我赢了！虽然只有我一艘船。那也算赢。”"
 
 #: planet/planets/tidewell/mail_words.gd:33
 msgid "\"The mangroves are up to my knee now. Come and see.\""
-msgstr ""
+msgstr "“红树已经长到我膝盖那么高了。来看看吧。”"
 
 #: planet/planets/tidewell/mail_words.gd:34
 msgid "\"Tell the lighthouse I said good night.\""
-msgstr ""
+msgstr "“替我跟灯塔说声晚安。”"
 
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
-msgstr ""
+msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -2382,15 +2435,15 @@ msgstr "没有空闲机器人能到那里。试试近一点的街区。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d台"
 
-#: robots/sphere/sphere_crew.gd:2440
+#: robots/sphere/sphere_crew.gd:2449
 msgid "%s is free! Back to work."
 msgstr "%s脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开 Juno 的地图，走到“救援”标记处。"
 
@@ -24789,15 +24842,15 @@ msgstr "外围的岛屿都已唤醒，星图上也有了 Rime。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
-msgstr ""
+msgstr "最后一趟邮件"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].line
 msgid "The islands are awake. They only need somebody to sail between them."
-msgstr ""
+msgstr "岛屿都醒了。现在只缺一个在它们之间航行的人。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].done
 msgid "Every letter is home, and every bell on the sea is ringing."
-msgstr ""
+msgstr "每封信都到家了，海上的每一口钟都在响。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -25209,123 +25262,123 @@ msgstr "疏浚计划把海带林叫作“废土”。我叫它“摇篮”。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
 msgid "Get the old mail boat going"
-msgstr ""
+msgstr "启动旧邮船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
 msgid "The mail boat"
-msgstr ""
+msgstr "邮船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
 msgid "It lies on the water off your first base. Follow the marker and press E."
-msgstr ""
+msgstr "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
 msgid "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr ""
+msgstr "九座岛都醒了，可岛与岛之间什么也没有来往。着陆平台外停着一艘旧邮船，Lumi。船上的邮袋还是满的。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
 msgid "Sail the mail to Coral Reach"
-msgstr ""
+msgstr "把邮件送到珊瑚水道"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
 msgid "Mail to Coral Reach"
-msgstr ""
+msgstr "送信：珊瑚水道"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
 msgid "Steer along the cork floats. The bow clears the sea. Right the sunken bells you pass."
-msgstr ""
+msgstr "沿着软木浮标航行。船头会清理海面。把路上沉下去的钟扶起来。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
 msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr ""
+msgstr "七封没人送的信。第一封是给珊瑚水道的。以前的船长靠钟声认路，我们把那些钟重新扶起来吧。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
-msgstr ""
+msgstr "把邮件送到北码头"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
 msgid "Mail to North Quay"
-msgstr ""
+msgstr "送信：北码头"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
 msgid "Follow the floats, right the bells and pick up the lost sacks."
-msgstr ""
+msgstr "跟着浮标走，扶起钟，捡回丢失的邮袋。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
 msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr ""
+msgstr "听见了吗？一口钟响了，另一口在回应。下一封信是对一份投诉的答复。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
 msgid "Sail the mail to the Old Ferry Dock"
-msgstr ""
+msgstr "把邮件送到旧渡口"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
 msgid "Mail to the ferry dock"
-msgstr ""
+msgstr "送信：旧渡口"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
 msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr ""
+msgstr "我应该会喜欢哈多先生。这封上面盖着渡船的邮戳，Lumi。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
 msgid "Sail the mail to the Ore Barge"
-msgstr ""
+msgstr "把邮件送到矿石驳船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
 msgid "Mail to the Ore Barge"
-msgstr ""
+msgstr "送信：矿石驳船"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
 msgid "The longest stretch. Right the bells and pick up the lost sacks."
-msgstr ""
+msgstr "最长的一段路。扶起钟，捡回丢失的邮袋。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
 msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr ""
+msgstr "他们把座位拆了。原来大家就是这样离开的。去驳船吧，夜班的人还等着信呢。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
-msgstr ""
+msgstr "把邮件送到 Pim 的小山"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
-msgstr ""
+msgstr "送信：Pim 的小山"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
-msgstr ""
+msgstr "下一封信上写着 Pim 的名字。字写得很大，也很工整。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].text
 msgid "Sail out to the big bell"
-msgstr ""
+msgstr "出海去找大钟"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].short
 msgid "Out to the big bell"
-msgstr ""
+msgstr "前往大钟"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].desc
 msgid "It stands out at sea, halfway home. Follow the floats."
-msgstr ""
+msgstr "它立在海上，就在回家的半路上。跟着浮标走。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_bell].lines
 msgid "This one has no island on it. It says: to whoever hears the big bell. That is a long way out."
-msgstr ""
+msgstr "这封没写岛名。上面写着：致听见大钟的人。那可是在很远的海上。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].text
 msgid "Bring the mail boat home"
-msgstr ""
+msgstr "把邮船开回家"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].short
 msgid "The last letter"
-msgstr ""
+msgstr "最后一封信"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
 msgid "Follow the floats back to your first base. One letter is left."
-msgstr ""
+msgstr "跟着浮标回到你的第一座基地。还剩一封信。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
-msgstr ""
+msgstr "我在这上面都听见了，Lumi。海上的每支队伍都停下来听。还剩一封信，信箱就在家里。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
@@ -25341,7 +25394,7 @@ msgstr "无线电一直在呼叫。去你第一个基地的信号塔，给它回
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
-msgstr ""
+msgstr "信都送到了，钟声也响起来了。港口的无线电还在问有没有人。去告诉它吧，Lumi。"
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
