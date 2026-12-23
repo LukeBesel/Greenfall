@@ -5404,8 +5404,8 @@ msgid "Tanks"
 msgstr "Tanques"
 
 #: ui/bench_bots.gd:414
-msgid "Cleans at %d%% speed here. The %s works at full speed."
-msgstr "Aquí limpia al %d%% de velocidad. El %s trabaja a toda velocidad."
+msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
+msgstr "La basura de este planeta es más difícil de quitar, así que limpia al %d%% de velocidad. El %s está hecho para ella y trabaja a toda velocidad."
 
 #: ui/bench_bots.gd:425
 msgid "Build a %s"
@@ -21859,6 +21859,7 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
 
 #~ msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
 #~ msgstr "Pulsa %s para que ilumine lo que falta. Pulsa %s para ver mis mejoras."

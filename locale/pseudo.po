@@ -5401,8 +5401,8 @@ msgid "Tanks"
 msgstr "[Ţàñķš ~]"
 
 #: ui/bench_bots.gd:414
-msgid "Cleans at %d%% speed here. The %s works at full speed."
-msgstr "[Çļéàñš àţ %d%% šþééð ĥéŕé. Ţĥé %s ŵôŕķš àţ ƒûļļ šþééð. ~~~~~~~~~~~~~~~~]"
+msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
+msgstr "[Ţĥé ţŕàšĥ îš ĥàŕðéŕ ţô çļéàŕ ôñ ţĥîš þļàñéţ, šô îţ çļéàñš àţ %d%% šþééð. Ţĥé %s îš bûîļţ ƒôŕ îţ àñð ŵôŕķš àţ ƒûļļ šþééð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/bench_bots.gd:425
 msgid "Build a %s"

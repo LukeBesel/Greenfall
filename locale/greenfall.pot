@@ -5390,7 +5390,7 @@ msgid "Tanks"
 msgstr ""
 
 #: ui/bench_bots.gd:414
-msgid "Cleans at %d%% speed here. The %s works at full speed."
+msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
 msgstr ""
 
 #: ui/bench_bots.gd:425

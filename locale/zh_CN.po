@@ -5381,8 +5381,8 @@ msgid "Tanks"
 msgstr "水箱"
 
 #: ui/bench_bots.gd:414
-msgid "Cleans at %d%% speed here. The %s works at full speed."
-msgstr "在这里只有 %d%% 的清理速度。%s 能全速工作。"
+msgid "The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed."
+msgstr "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
 
 #: ui/bench_bots.gd:425
 msgid "Build a %s"
@@ -21830,6 +21830,7 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
 
 #~ msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
 #~ msgstr "点按%s，我就照亮剩下的垃圾。按%s可以升级我。"
