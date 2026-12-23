@@ -10,7 +10,7 @@ const STEP: String = "ochre_switch"
 const DUSK: float = 0.79        # the hour of the film (SkyDirector.time_of_day)
 const RUN_M: float = 5200.0     # the longest way along the roads, and a little more
 const RUN_S: float = 15.0
-const HIGH_M: float = 2700.0     # the camera at the end: the whole mine in the picture
+const HIGH_M: float = 2150.0     # the camera at the end: the whole mine in the picture
 const BEAM_M: float = 260.0
 const BEAM_R: float = 6.0
 
@@ -150,6 +150,7 @@ func _show(film: Cine) -> void:
 	var home: Vector3 = _tower.global_position.normalized()
 	var mid: Vector3 = _middle()
 	var lit: Dictionary = {0: true}
+	_thin_air(film)
 	var t: float = 0.0
 	while t < RUN_S:
 		var k: float = t / RUN_S
@@ -171,6 +172,15 @@ func _show(film: Cine) -> void:
 	Audio.play("fanfare", 1.0, -8.0)
 	_say(film, lines, 2)
 	await film.hold(5.0)
+
+
+## From this high the evening's haze lies over the whole planet: the film's own camera sees through a third of it.
+func _thin_air(film: Cine) -> void:
+	var sky: SkyDirector = line.get_parent().get("sky_director") as SkyDirector
+	if sky == null or sky.env == null:
+		return
+	film.cam.environment = sky.env.duplicate()
+	film.cam.environment.fog_density *= 0.35
 
 
 func _say(film: Cine, lines: Array, i: int) -> void:

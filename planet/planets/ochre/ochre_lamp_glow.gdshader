@@ -11,10 +11,15 @@ uniform float wave_m = -1.0;  // the switch: only lamps nearer than this are lit
 
 varying float v_on;
 
+// The switch's film and the nights after it: the lamps carry farther.
+float full_or_wave() {
+	return max(full, step(0.0, wave_m));
+}
+
 void vertex() {
 	vec3 at = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	float far_m = distance(at, CAMERA_POSITION_WORLD);
-	float size = 1.0 + 0.25 * full + min(far_m * 0.008, 12.0);
+	float size = 1.0 + 0.25 * full + min(far_m * mix(0.008, 0.0125, full_or_wave()), 22.0);
 	v_on = wave_m < 0.0 ? 1.0 : 1.0 - smoothstep(wave_m - 60.0, wave_m, INSTANCE_CUSTOM.x);
 	// The newest lamps of the wave flare a little.
 	float front = wave_m < 0.0 ? 0.0 : smoothstep(wave_m - 260.0, wave_m - 60.0, INSTANCE_CUSTOM.x) * v_on;

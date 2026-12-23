@@ -58,17 +58,28 @@ Two data facts found on the way (both in shared files, neither changes the pace)
 ### With all eight bases in the story (23 December, later)
 
 The table above is from the older map: five bases in the story, no finds, no jobs of their own. The numbers
-that count now, from a play with solid trash, the hopping test player, the ship and carried tools, and a Bot
-Bay and robot at every later base (crews 1.0, one run):
+that count now, with solid trash, the hopping test player, the ship and carried tools, a Bot Bay and robot at
+every later base, crews 1.0, and the lamp line after the last base:
 
 | | Test-player minutes |
 |---|---:|
-| 15% clean (the next planet opens) | 82 to 85 |
-| The last base wakes, the story ends | 99 |
-| Longest time on one ask | 12.4 (saving for the rocket's Mk II, minute 36) |
+| 15% clean (the next planet opens) | 78 |
+| The last base wakes, the lamp line begins | 108 to 111 |
+| The switch is thrown, the story ends | about 167 |
+| Longest time on one ask | 12.1 (waking base 3); on the lamp line 9.1 (the road to Bench Cut) |
 
-A person takes about 1.5 times as long (an estimate until a real playthrough is timed), so about 2.5 hours.
-The target is 200 minutes to the end of the story. It is not reached, and waiting is not the way to reach it.
+The minutes on the lamp line: Glass Flats road 3.5, Spring Terraces 5.1, eight Sifters 3.4, Slag Dunes 6.6,
+Fallen Wheel 5.4, Bench Cut 9.1, OH-7 6.0 and 4.7 (two halves), Mirror Field 3.8 and 3.7 (two halves), the last
+road 3.9, the switch under 1.
+
+These come from one play in two pieces: the test player stood stuck behind the baler for half an hour at the
+OH-7 road, so that part was timed again from a save after `tools/autoplay.gd` was fixed. The half hour is taken
+out. The planet was already 100% clean in that second piece (the robots went on during the stall), which left
+fewer lamps under trash, so the last five walks may be a minute or two longer in a real play. The planet is
+76% clean at the Bench Cut road, 84% at the OH-7 road.
+
+A person takes about 1.5 times as long (an estimate until a real playthrough is timed), so about 4 hours to
+the end of the story. The target is 5 (200 test-player minutes).
 
 Two traps when reading an older log: trash was not solid in plays before 23 December 11:00, and the test
 player stood still on the way to outposts (a trash pile in the way) for up to 25 minutes a time.
