@@ -251,6 +251,7 @@ static func _base(world: Node) -> Array:
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	out.append_array(_trim(ahead))
+	out.append_array(LateWorks.rows(world))
 	return out
 
 

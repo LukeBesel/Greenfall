@@ -1,0 +1,47 @@
+{
+  "_doc": "Late works: big things to buy when the money piles up on planets 2 to 5 (docs/LATE_WORKS.md, systems/late/late_works.gd). Never needed for the story, not in the 100%, no income, no timer. PRICES ARE HERE AND ONLY HERE: stages[].cost, in the planet's own money (the id is 'cubes' on every planet). opens.bases: how many of the planet's bases must be awake first ('main' = every base of its story, planet.json hub_defaults.main_path). lines: what WREN says once, in a quiet moment at the home base, when the works open. works: id, name, desc, model (planet/late/<planet>/<id>.gd), base (always 0, the home base), pos [x, z] in metres from the middle of its pad (x east, z south; the model's +Z looks at the pad), size [width, depth] of the ground it takes over, clear: more ground kept free of trash, as [x, z, width, depth] in the model's own metres, needs: another work's stage that must stand first, board [x, z]: where its drawing board stands on the pad until the first stage is bought, sketch: the lines on that board, each a row of x, y pairs from 0 to 1 (y up). A stage: name, desc, cost, caption (what WREN says in the purchase film), hour (0 to 1, 0.5 = noon: the time of day the film shows, else the hour it is).",
+  "planets": {
+    "ochre": {
+      "_prices": "PLACEHOLDERS, 23 Dec 2026: waiting for the late income measured by the planets thread.",
+      "_places": "From --late-works-probe: the tower (290 degrees, 78 m) with its slide coming down to 27 m from the pad's middle, and the palm house (10 degrees, 66 m), are the flattest spots with no building, road, lamp, wreck or big junk mound on them.",
+      "opens": {"bases": "main"},
+      "lines": ["We have more glass than we need, Lumi.", "The miners left drawings on the pad. None of it is work. Build it if you like it."],
+      "works": [
+        {
+          "id": "night_sun", "name": "The Night Sun", "model": "res://planet/late/ochre/night_sun.gd", "base": 0,
+          "desc": "A tower that keeps the light of two suns and gives it back at night.",
+          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-16.0, 8.0],
+          "sketch": [[0.32, 0.06, 0.42, 0.7], [0.68, 0.06, 0.58, 0.7], [0.36, 0.3, 0.64, 0.3], [0.39, 0.5, 0.61, 0.5], [0.33, 0.12, 0.63, 0.3, 0.38, 0.5, 0.59, 0.7], [0.34, 0.7, 0.66, 0.7], [0.4, 0.82, 0.43, 0.75, 0.5, 0.72, 0.57, 0.75, 0.6, 0.82, 0.57, 0.89, 0.5, 0.92, 0.43, 0.89, 0.4, 0.82], [0.1, 0.06, 0.9, 0.06]],
+          "stages": [
+            {"name": "The Foot", "desc": "Deep footings, four legs and the hall under them.", "cost": {"cubes": 4000000}, "caption": "That is a deep hole for a lamp."},
+            {"name": "The Tower", "desc": "Steel up to where the wind is steady.", "cost": {"cubes": 12000000}, "caption": "I can see it from up here now."},
+            {"name": "The Lens", "desc": "The gallery and the great lens, made of Ochre's own glass.", "cost": {"cubes": 30000000}, "caption": "Every pane was sand once."},
+            {"name": "The Light", "desc": "It fills all day and shines all night.", "cost": {"cubes": 70000000}, "caption": "Ochre has three suns tonight, Lumi.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "palm_house", "name": "The Palm House", "model": "res://planet/late/ochre/palm_house.gd", "base": 0,
+          "desc": "A glasshouse with a real garden, a short walk from the pad.",
+          "pos": [11.5, 65.0], "size": [28.0, 44.0], "board": [-4.5, 12.3],
+          "sketch": [[0.1, 0.12, 0.1, 0.42, 0.2, 0.6, 0.35, 0.68, 0.5, 0.86, 0.65, 0.68, 0.8, 0.6, 0.9, 0.42, 0.9, 0.12], [0.05, 0.12, 0.95, 0.12], [0.1, 0.42, 0.9, 0.42], [0.35, 0.12, 0.35, 0.68, 0.65, 0.68, 0.65, 0.12], [0.5, 0.12, 0.49, 0.45], [0.38, 0.42, 0.49, 0.5, 0.6, 0.41], [0.4, 0.54, 0.49, 0.5, 0.59, 0.54]],
+          "stages": [
+            {"name": "The Frame", "desc": "Iron ribs, a stone floor and the first beds.", "cost": {"cubes": 6000000}, "caption": "A house with no walls. It will come."},
+            {"name": "The Glass", "desc": "Panes in every rib, and water for the beds.", "cost": {"cubes": 18000000}, "caption": "It is cooler in there already."},
+            {"name": "The Garden", "desc": "Tall palms, a pool and lamps for the evening.", "cost": {"cubes": 45000000}, "caption": "The miners never saw this much green."}
+          ]
+        },
+        {
+          "id": "long_slide", "name": "The Long Slide", "model": "res://planet/late/ochre/long_slide.gd", "base": 0,
+          "desc": "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes.",
+          "needs": {"work": "night_sun", "stage": 3},
+          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0]], "board": [-16.0, 8.0],
+          "sketch": [[0.2, 0.08, 0.2, 0.9], [0.3, 0.08, 0.3, 0.9], [0.14, 0.86, 0.36, 0.86], [0.3, 0.84, 0.44, 0.76, 0.42, 0.68, 0.26, 0.62, 0.12, 0.55, 0.13, 0.47, 0.28, 0.43, 0.46, 0.38, 0.6, 0.24, 0.76, 0.14, 0.92, 0.12], [0.55, 0.28, 0.55, 0.08], [0.74, 0.15, 0.74, 0.08], [0.05, 0.08, 0.95, 0.08]],
+          "stages": [
+            {"name": "The Slide", "desc": "Glass all the way down, and a lift to the top.", "cost": {"cubes": 25000000}, "caption": "I would hold on, if I had hands."},
+            {"name": "The Lights", "desc": "Lamps along the whole slide, for riding at night.", "cost": {"cubes": 40000000}, "caption": "Go on. One more time.", "hour": 0.92}
+          ]
+        }
+      ]
+    }
+  }
+}
