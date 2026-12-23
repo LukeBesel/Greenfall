@@ -108,3 +108,25 @@ func test_an_older_world_file_keeps_its_unpaid_beetle() -> void:
 	Settlement.reconcile({"campaign_parts": {"rev": 3, "amount": [5.0, 0], "slots": [0, 1]}})
 	assert_false(GameState.flags.has("scrap_beetle_173"), "its beetle was never paid in this world")
 	assert_true(Beetles.claim(GameState.flags, 173), "so it can still pay")
+
+
+## Garden Mode, the telescope, the rocket's panel and a repair take Lumi's keys without a film, a
+## menu or a pause. A beetle that was after him kept walking up and bumping a Lumi who could not
+## move or throw.
+func test_it_waits_while_the_keys_are_taken_from_lumi() -> void:
+	var bugs := _scene(6.0)
+	for i: int in 90:
+		bugs._physics_process(TICK)
+	assert_eq(bugs.mood, Beetles.Mood.HUNT, "it is after him")
+	var at: Vector3 = bugs.global_position
+	var fill: float = bugs.lumi.compartment.fill
+	(bugs.lumi.input as Hands).enabled = false
+	for i: int in 60 * 8:
+		bugs._physics_process(TICK)
+	assert_eq(bugs.bumps, 0, "no bump while he cannot answer")
+	assert_eq(bugs.global_position, at, "it stands where it was")
+	assert_eq(bugs.lumi.compartment.fill, fill)
+	(bugs.lumi.input as Hands).enabled = true
+	for i: int in 60 * 8:
+		bugs._physics_process(TICK)
+	assert_gt(bugs.bumps, 0, "and carries on when he has his keys back")

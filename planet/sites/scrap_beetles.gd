@@ -147,10 +147,12 @@ func _physics_process(delta: float) -> void:
 	_live(delta)
 
 
-## False during films, titles, menus and screens, and while Lumi drives or flies.
+## False during films, titles, menus and screens, while Lumi drives or flies, and whenever his keys are taken.
 func _awake() -> bool:
 	var so := sites.so
 	if not so.cam or so.cam.view != "follow" or lumi.cine_hold or lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false
+	if lumi.input and lumi.input.get("enabled") == false:  # Garden Mode, the telescope, a repair: his keys are taken
 		return false
 	var hud := so.w.get("hud") as HUD
 	if hud and (not hud.visible or hud.all_held()):
