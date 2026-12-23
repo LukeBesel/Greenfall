@@ -1292,15 +1292,18 @@ been timed on the Intel laptops.
 
 On a laptop with built-in Intel graphics a Low frame takes 25 to 43 ms on the chip alone (1280x720).
 `systems/low_saves.gd` holds savings for Low only, each under a name: `--no-low-NAME` puts the full
-version back for a run. `--quality=0 --low-split[=DIR]` (tools/low_split.gd) times them where Lumi
-stands, one at a time, off, on, off, on, and saves a picture without each. The last column is a guess
-from the code until that has run on such a laptop; a saving that shows nothing there should go.
+version back for a run. `--quality=0 --low-split[=DIR]` (tools/low_split.gd) times them on the chip,
+one at a time, off, on, on, off, prints every pair and saves a picture without each. It does so where
+Lumi stands; `--low-views=yard,street` adds a street with much wall in view, for facades and relief. The
+case with nothing switched comes first and last: a saving smaller than its pairs differ is not proven.
+The junk's ring is compared at 26, 23 and 20 m. The last column is a guess from the code until that has
+run on such a laptop; a saving that shows nothing there should go.
 
 | Name | What Low leaves out | What changes in the picture | Guess |
 |---|---|---|---|
-| aniso | textures seen at a slant are read 2 times at most, not 4 | ground and roads a little softer far ahead | 0.5 to 2 ms |
+| aniso | textures seen at a slant are read 2 times at most, not 4 | ground and roads a little softer far ahead; Lumi's metal and rust too where they are seen at a slant | 0.5 to 2 ms; nothing on the Light renderer, which does not heed the setting |
 | ground | texture sides worth under 2%, clean earth and grass under a full cover of dirt, paving where none shows: about 28 reads a pixel in a dirty yard become about 13 | nothing to be seen, by the sums | 0.5 to 2 ms |
-| ring | junk is drawn in full to 20 m, not 26: about 1,100 of 2,700 pieces round a busy yard drop from about 220 triangles to 45 | pieces 20 to 26 m off are coarser, the big ones there lose their shadow | 1 to 3 ms |
-| sky | the finest of the cloud layers: 10 noise reads a sky pixel for 13, in the sky's light map 6 | cloud edges a little softer; the light from the sky the same but for the wisps | 0.2 to 1 ms |
+| ring | junk is drawn in full to 23 m, not 26: about 600 of 2,700 pieces round a busy yard drop from about 220 triangles to 45 | hexes 23 to 26 m off are coarser (their nearest pieces are 14 m off), the big pieces there lose their shadow; with the camera farther than 23 m off heaps drop instead of rolling (it was 26) | 0.5 to 1.5 ms |
+| sky | the finest of the cloud layers: 10 noise reads a sky pixel for 13, in the sky's light map 6; on Verdance, with clouds of its own, 18 texture reads for 24 | clouds a little softer; the light from the sky the same but for the wisps | 0.2 to 1 ms |
 | facades | window panes are worked out where an opening is, ivy where it can grow; it was done for every pixel of a wall and thrown away | nothing: the parts left out came to exactly 0 | 0.2 to 1 ms in town |
 | relief | relief maps of junk and house walls are not read where they have faded out; on walls they fade from 30 to 90 m, not 60 to 180 | walls past 30 m a little flatter, their panes less uneven | 0.2 to 0.8 ms |
