@@ -5,7 +5,8 @@ extends Node
 ## lines, the goal card, its row at the workbench, the purchase, the walk in through the door on the
 ## real keys, E at a plaque, a find that comes in later, and the save. Prints [walk-museum] lines and
 ## exits 1 on a failure. Its save, loaded again without --fresh and with --walk-museum=reload, checks that
-## the hall and its finds came back. Rendered with --walk-museum-shots=/abs/dir it saves a picture at each step.
+## the hall and its finds came back. Rendered with --walk-museum-shots=/abs/dir it saves a picture at each step
+## (--walk-museum-list=inside,wall for some of them).
 
 var _w: Node
 var _fails: Array[String] = []
@@ -133,6 +134,18 @@ func _intruders(m: Museum) -> String:
 		for v: Vector3 in xf * mi.mesh.get_faces():
 			if room.has_point(v):
 				return "%s at %s" % [mi.name, v]
+	# Street furniture is drawn in batches: its colliders tell where it stands.
+	var ask := PhysicsShapeQueryParameters3D.new()
+	var box := BoxShape3D.new()
+	box.size = room.size
+	ask.shape = box
+	ask.transform = m.global_transform * Transform3D(Basis(), room.get_center())
+	ask.collision_mask = 0xFFFFFFFF
+	for hit: Dictionary in m.get_world_3d().direct_space_state.intersect_shape(ask, 256):
+		var n: Node = hit["collider"]
+		if n is StaticBody3D and not m.is_ancestor_of(n):
+			var at: Vector3 = PhysicsServer3D.body_get_shape_transform(hit["rid"], hit["shape"]).origin
+			return "%s, solid %d at %s" % [_w.get_path_to(n), hit["shape"], m.to_local((n as Node3D).global_transform * at)]
 	var f: SphereField = (_w.get("orbit") as SliceOrbit).globe.field
 	for i: int in 200:
 		var at: Vector3 = m.to_global(Vector3((i % 20 / 19.0 - 0.5) * room.size.x, 0, -m._depth * floorf(i / 20.0) / 9.0))
@@ -174,7 +187,7 @@ func _check(ok: bool, what: String) -> void:
 
 
 func _shot(id: String, settle_s: float) -> void:
-	if _dir == "" or DisplayServer.get_name() == "headless":
+	if _dir == "" or DisplayServer.get_name() == "headless" or not id in DevHooks.get_s("walk-museum-list", id).split(","):
 		return
 	await _wait(settle_s)
 	await RenderingServer.frame_post_draw

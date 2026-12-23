@@ -261,6 +261,15 @@ static func attach(w: Node) -> Museum:
 	return m
 
 
+## The hall's ground in the yard's own metres: the town leaves its street furniture off it.
+static func ground() -> Rect2:
+	var p: Array = cfg().get("pos", [-15.0, 4.0])
+	var d: float = MuseumHall.depth(maxi(rows().size(), 2))
+	var room := AABB(Vector3(-MuseumHall.WIDTH * 0.5, 0, -d), Vector3(MuseumHall.WIDTH, 1, d + 1.2))
+	var at: AABB = Transform3D(Basis(Vector3.UP, deg_to_rad(float(cfg().get("yaw_deg", 0.0)))), Vector3(float(p[0]), 0, float(p[1]))) * room
+	return Rect2(at.position.x, at.position.z, at.size.x, at.size.z)
+
+
 func _pos() -> Vector3:
 	var p: Array = cfg().get("pos", [-15.0, 4.0])
 	var v := Vector3(float(p[0]), 0.0, float(p[1]))
