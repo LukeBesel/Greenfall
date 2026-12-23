@@ -1871,6 +1871,7 @@ func _breach_lamp(k: float) -> void:
 		room.add_child(lamp)
 		lamp.global_position = SpaceStage.VAULT_AT + Vector3(1.6, 2.0, -3.0)
 	lamp.light_energy = 2.2 * k
+	lamp.visible = k > 0.0  # costs nothing in the shots after this one
 
 
 ## The hull buckles under the pressure loss between gusts.
@@ -1977,15 +1978,29 @@ func _cue_let_go() -> void:
 	_snd("bay_release", 1.0, -1.0, "clunk")
 
 
+## Where the freed pod is from its clamp, `tau` seconds after it opened, as seen from the ark.
+## Straight down until it is under its neighbours in the rack (it used to fall back at once,
+## through the next pod); then it drops behind. Slow at first, then the planet has it.
+static func release_offset(tau: float) -> Vector3:
+	var free: float = maxf(0.0, tau - 2.0)
+	return Vector3(-0.95 * free * free, -0.5 * tau - 0.55 * tau * tau, 0.12 * free * free)
+
+
+## How far it has rolled over by then: not before it has room to.
+static func release_tilt(tau: float) -> float:
+	var free: float = maxf(0.0, tau - 1.6)
+	return 0.2 * free * free
+
+
 func _run_release(lt: float, _u: float, delta: float) -> void:
 	var st: SpaceStage = _stage
 	# The ark cannot stop or steer: it drifts on, dark aft, the dome bleeding air.
 	st.ark.position = Vector3(lt * _p("ark_speed", 1.6), 0, 0)
 	var tau: float = maxf(0.0, lt - float(_acc.get("go", INF)))
-	# Slow at first (it hangs a moment under the keel), then the planet has it.
-	st.pod.global_position = _pod_p0 + Vector3(-0.5 * tau - 0.1 * tau * tau, -0.5 * tau - 0.55 * tau * tau, 0.5 * tau)
+	# It shares the ark's drift, so its way out is the same however few frames are drawn.
+	st.pod.global_position = _pod_p0 + st.ark.position + release_offset(tau)
 	var b0: Basis = _acc.get("rot0", Basis())
-	st.pod.global_basis = Basis(Vector3(1, 0, 0.4).normalized(), 0.14 * tau * tau) * b0
+	st.pod.global_basis = Basis(Vector3(1, 0, 0.4).normalized(), release_tilt(tau)) * b0
 	_ark_wounds(lt, delta, 0.8)
 
 
