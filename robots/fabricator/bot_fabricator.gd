@@ -278,15 +278,17 @@ func _required(type_id: String) -> Dictionary:
 
 
 ## Off Verdance the line has no reserve and no protect switch, and it spends shared
-## Parts the next drive needs. Once the wallet already holds the drive's money, keep the
-## whole drive bill so the line stops before it takes those Parts (O171).
+## Parts the next drive needs. Once the wallet holds the drive's money it keeps the
+## whole bill (O171), and before that it keeps the drive's Parts once they are saved up. An early
+## yard with fewer Parts than that still gets its robots.
 static func drive_hold(pid: String) -> Dictionary:
 	if pid == "verdance":
 		return {}
 	var cost: Dictionary = Homeward.next_drive().get("cost", {})
-	if cost.is_empty() or Currencies.missing("cubes", float(cost.get("cubes", 0.0))) > 0.0:
-		return {}
-	return cost.duplicate()
+	if not cost.is_empty() and Currencies.missing("cubes", float(cost.get("cubes", 0.0))) <= 0.0:
+		return cost.duplicate()  # saved up: the last Parts are for the drive too
+	var parts := float(cost.get("parts", 0.0))
+	return {"parts": parts} if parts > 0.0 and Currencies.missing("parts", parts) <= 0.0 else {}
 
 
 ## Stage the receipt and queue together before a wallet listener can

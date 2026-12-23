@@ -327,3 +327,19 @@ func test_an_older_save_keeps_its_running_line_and_gets_a_receipt() -> void:
 	assert_eq(crew.robots().size(), 1, "the paid robot still arrives")
 	assert_eq(int(st.made.haulbug), 1)
 	assert_eq(st.cur, "")
+
+
+func test_the_line_keeps_the_drives_parts_before_its_money_is_saved() -> void:
+	var f := _fab("rime")
+	f.set_protected_funds(false)
+	Homeward.state()["drive"] = 0
+	var bill: Dictionary = Homeward.next_drive().cost
+	var bot := BotFabricator.robot_cost("scoopie", "rime")
+	_give(float(bot.cubes), float(bill.parts))
+	assert_eq(BotFabricator.drive_hold("rime"), {"parts": float(bill.parts)})
+	assert_false(GameState.can_afford_all(f._required("scoopie")), "the drive's saved Parts are not spent on a robot")
+	_give(float(bot.cubes), float(bill.parts) + float(bot.parts))
+	assert_true(GameState.can_afford_all(f._required("scoopie")), "spare Parts are")
+	_give(float(bot.cubes), float(bot.parts))
+	assert_true(GameState.can_afford_all(f._required("scoopie")), "an early yard is not held up")
+	assert_eq(BotFabricator.drive_hold("verdance"), {})
