@@ -815,6 +815,14 @@ msgstr "Seu robô limpou um hexágono."
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Área limpa! Marque outro local no Comando dos robôs ou deixe sua equipe continuar."
 
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr "Pronto. Está ouvindo, Lumi? É assim que soa um lago."
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr "E olhe para cima. O céu saiu para ouvir."
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "Lixeira"

@@ -815,6 +815,14 @@ msgstr "Dein Roboter hat ein Hexfeld geräumt."
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Gebiet sauber! Markiere ein neues Ziel in der Roboterzentrale oder lass dein Team weitermachen."
 
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr "Da. Hörst du das, Lumi? So klingt ein See."
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr "Und schau nach oben. Der Himmel ist gekommen, um zuzuhören."
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "Mülltonne"

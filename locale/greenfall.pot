@@ -814,6 +814,14 @@ msgstr ""
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr ""
 
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr ""
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr ""
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr ""

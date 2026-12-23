@@ -815,6 +815,14 @@ msgstr "你的机器人清理了一格。"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "区域已清理！在机器人指挥界面标记新地点，或让队伍继续工作。"
 
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr "听到了吗，Lumi？这就是湖的声音。"
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr "再抬头看看。天空也出来听了。"
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "垃圾桶"
