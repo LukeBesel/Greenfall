@@ -1354,9 +1354,11 @@ func _rest_search(hub: int, role: String, lim: float) -> void:
 	# Stagger fallback checks for bulk terrain changes across far ticks.
 	# A temporarily unreachable target must get its usual retry first.
 	var until := _t + 2.0 + float(maxi(0, hubs.find(hub))) * far_every
-	for c: int in _skip:
+	for c: int in _skip.keys():
 		if float(_skip[c]) >= _t:
 			until = minf(until, float(_skip[c]))
+		else:
+			_skip.erase(c)  # over: it stayed for the rest of the session, one for every hex ever given up on
 	if not _empty_work.has(hub) or float(_empty_work[hub]["radius"]) != lim:
 		_empty_work[hub] = {"radius": lim}
 	if role == "clean":
