@@ -170,7 +170,7 @@ static func _stand(b: KitMesh.Builder, stopped: bool) -> void:
 	b.box(ACCENT, Vector3(2.1, 0.28, 0.8), KitMesh.xf(Vector3(0, 2.2, 0)), 0.05)
 	for y: float in [0.86, 1.4]:
 		b.cyl("steel", 0.24, 1.4, KitMesh.xf(Vector3(0.7, y, 0), Vector3(0, 0, 90)), 0.03, 18)
-	b.box("paint:#6d6a66" if stopped else "trim:#ff7a2a", Vector3(1.05, 0.04, 2.6), KitMesh.xf(Vector3(0, 1.13, 0)), 0.008)
+	b.box("paint:#6d6a66" if stopped else "trim:#a8380a", Vector3(1.05, 0.04, 2.6), KitMesh.xf(Vector3(0, 1.13, 0)), 0.008)
 	for z: float in [-1.15, 1.15]:
 		b.cyl("steel", 0.09, 1.2, KitMesh.xf(Vector3(0.6, 1.02, z), Vector3(0, 0, 90)), 0.02, 12)
 		for x: float in [-0.55, 0.55]:
@@ -184,7 +184,7 @@ static func _stand(b: KitMesh.Builder, stopped: bool) -> void:
 	for k: int in 3:
 		var a: float = PI * k / 3.0
 		b.rod(YELLOW, Vector3(cos(a) * -0.4, 2.62, sin(a) * -0.4), Vector3(cos(a) * 0.4, 2.62, sin(a) * 0.4), 0.025, 6)
-	b.cyl("trim:#6fd66a" if stopped else "trim:#ffb02e", 0.1, 0.16, KitMesh.xf(Vector3(0.85, 2.34, 0.25)), 0.03, 12)
+	b.cyl("trim:#2a8a2a" if stopped else "trim:#a85a08", 0.1, 0.16, KitMesh.xf(Vector3(0.85, 2.34, 0.25)), 0.03, 12)
 
 
 ## A burst office box with one of the logbooks standing in it; empty once the logbook is taken.
@@ -262,7 +262,7 @@ static func _lantern(b: KitMesh.Builder, lit: bool) -> void:
 	b.box(CREAM, Vector3(0.7, 0.08, 0.7), KitMesh.xf(Vector3(0, 0.54, 0)), 0.02)
 	b.cyl(IRON_DARK, 0.07, 1.6, KitMesh.xf(Vector3(0, 0.56, 0)), 0.01, 10)
 	b.cyl("paint:#b3372c" if lit else "paint:#6e4438", 0.3, 0.08, KitMesh.xf(Vector3(0, 2.14, 0)), 0.02, 6)
-	b.cyl("trim:warm" if lit else "paint:#5d574d", 0.23, 0.55, KitMesh.xf(Vector3(0, 2.22, 0)), 0.02, 6)
+	b.cyl("trim:#9a3e0a" if lit else "paint:#5d574d", 0.23, 0.55, KitMesh.xf(Vector3(0, 2.22, 0)), 0.02, 6)
 	for k: int in 6:
 		var a: float = TAU * k / 6.0
 		b.rod(IRON_DARK, Vector3(cos(a) * 0.26, 2.2, sin(a) * 0.26), Vector3(cos(a) * 0.26, 2.8, sin(a) * 0.26), 0.022, 5)
@@ -276,7 +276,7 @@ static func _gate(b: KitMesh.Builder, shut: bool) -> void:
 	for x: float in [-0.95, 0.95]:
 		b.box("paint:#6f4a3a", Vector3(0.4, 0.5, 2.6), KitMesh.xf(Vector3(x, 0.25, 0)), 0.04)
 		b.box(ACCENT, Vector3(0.2, 2.3, 0.3), KitMesh.xf(Vector3(x, 1.4, 0)), 0.03)
-	b.box("paint:#3a3532" if shut else "trim:#ff6a1e", Vector3(1.5, 0.12, 2.5), KitMesh.xf(Vector3(0, 0.12, 0)), 0.02)
+	b.box("paint:#3a3532" if shut else "trim:#a03208", Vector3(1.5, 0.12, 2.5), KitMesh.xf(Vector3(0, 0.12, 0)), 0.02)
 	for k: int in 5:
 		b.add("paint:#2c2826", KitMesh.pebble(k % 4), Transform3D(Basis(Vector3.UP, k * 1.3).scaled(Vector3(0.26, 0.08, 0.2)), Vector3(-0.5 + 0.25 * k, 0.17, 0.9 * sin(k * 2.1))))
 	b.box(ACCENT, Vector3(2.3, 0.24, 0.36), KitMesh.xf(Vector3(0, 2.6, 0)), 0.04)
@@ -292,4 +292,4 @@ static func _gate(b: KitMesh.Builder, shut: bool) -> void:
 	for k: int in 2:
 		var a: float = PI * k / 2.0
 		b.rod(YELLOW, Vector3(cos(a) * -0.34, 2.95, sin(a) * -0.34), Vector3(cos(a) * 0.34, 2.95, sin(a) * 0.34), 0.022, 6)
-	b.cyl("trim:#6fd66a" if shut else "trim:#ff4a2a", 0.09, 0.14, KitMesh.xf(Vector3(0.95, 2.72, 0)), 0.03, 12)
+	b.cyl("trim:#2a8a2a" if shut else "trim:#a81c0a", 0.09, 0.14, KitMesh.xf(Vector3(0.95, 2.72, 0)), 0.03, 12)

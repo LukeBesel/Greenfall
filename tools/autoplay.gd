@@ -261,6 +261,10 @@ func _hexes() -> Variant:
 
 
 func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
+	var past_wall: Vector3 = _round_wall(p, target, stop_dist)
+	if past_wall != Vector3.ZERO:
+		_go_raw(p, past_wall, 0.3)
+		return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
 	var orb: Variant = world.get("orbit")  # [orbD] on a globe hub site: round its buildings along the streets
 	if orb is SliceOrbit and (orb as SliceOrbit).globe.site_manager:
 		var via: Vector3 = (orb as SliceOrbit).globe.site_manager.detour(p.global_position, target)
@@ -272,6 +276,35 @@ func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
 		_go_raw(p, round_gh, 1.0)
 		return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
 	return _go_raw(p, target, stop_dist)
+
+
+## Walks at a far base: no nearer for four seconds means a wall in between (Slagback's terraces), so
+## look round for the way as on the walk to the second base. ZERO while the straight line will do.
+const FAR_TASKS: Array[String] = ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]
+var _round_path: Array[Vector3] = []
+var _round_to: Vector3 = Vector3.ZERO
+var _round_best: float = INF
+var _round_t: float = 0.0
+func _round_wall(p: Patch, target: Vector3, stop_dist: float) -> Vector3:
+	if not _at_far() or not _task in FAR_TASKS:
+		return Vector3.ZERO
+	var left: float = target.distance_to(p.global_position)
+	if target.distance_to(_round_to) > 2.0 or left <= stop_dist:
+		_round_to = target
+		_round_path.clear()
+		_round_best = INF
+	while not _round_path.is_empty() and _round_path[0].distance_to(p.global_position) < 0.8:
+		_round_path.pop_front()
+		_round_best = INF
+	if not _round_path.is_empty() and _now() - _round_t < 30.0:
+		return _round_path[0]
+	if left < _round_best - 0.5:
+		_round_best = left
+		_round_t = _now()
+	elif _now() - _round_t > 4.0:
+		_round_t = _now()
+		_round_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, target)
+	return Vector3.ZERO
 
 
 ## [v5play] The First Seed greenhouse stands by the yard's south-east corner, on the bot's way
@@ -384,7 +417,7 @@ func update(delta: float) -> void:
 ## A walk to a job at a far base frees itself like any other: without this the bot pushed at a heap
 ## between it and an outpost until the base's time was up.
 func _free_walk(p: Patch, delta: float) -> void:
-	if not _task in ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]:
+	if not _task in FAR_TASKS:
 		return
 	if _escape_t > 0.0:
 		_escape_t -= delta
@@ -1250,6 +1283,8 @@ var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney fin
 var _walk_best: float = INF
 var _walk_still_t: float = 0.0
 var _walk_snags: int = 0
+var _far_picked_up: bool = false
+var _far_wait: float = 0.0
 
 
 func _far_restored(os_: OrbitSites) -> int:
@@ -1268,6 +1303,15 @@ func _arc(p: Patch) -> bool:
 		return _exit_done
 	if os_.hop.flying or bool(world.get("launching")):
 		return true
+	if not _far_picked_up and os_.purpose != null:  # a save made at a far base: carry on with that base
+		_far_wait += _dt
+		var here: int = os_.purpose.site  # known a moment after the load
+		_far_picked_up = here > 0 or _hop_state != 0 or _far_wait > 20.0
+		if _hop_state == 0 and here > 0 and os_.sm.built[here] == 0:
+			_hop_state = 2
+			_hop_to = here
+			_hop_t = _now()
+			print("[arc] %.1f min  carries on at site %d" % [_now() / 60.0, here])
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
 	match _hop_state:
