@@ -171,7 +171,10 @@ void fragment() {
 		// band of saturated blue. Reuse the existing snow grain.
 		float dust = (1.0 - snow_amt) * (0.3 + 0.3 * n3) * (1.0 - crev);
 		alb = mix(alb, snow, dust) * mix(0.72, 0.95, snow_amt);
-		rough = max(rough, 0.33 + 0.17 * n3);
+		// Trodden snow, not varnish: the planet's light burned a white patch into it at night and the
+		// drifts shone like plastic by day (nothing tells a base "night" in play, so it holds always).
+		rough = max(rough, 0.62 + 0.12 * n3);
+		spec *= 0.45;
 	}
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
