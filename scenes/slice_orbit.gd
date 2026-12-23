@@ -651,6 +651,9 @@ func try_interact(p: Patch) -> void:
 
 
 func interact_prompt(p: Patch) -> String:
+	var ride: String = sites.interact_prompt() if sites else ""  # [orbD] the hover-sled reads E first, so it shows first
+	if ride != "":
+		return ride
 	var ia: Interactables = w.get("interactables")
 	var ip: String = ia.prompt(p.global_position, p.prompt_bill) if ia else ""
 	if ip != "":
@@ -671,10 +674,7 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	var sp: String = sites.interact_prompt() if sites else ""  # [orbD] the hover-sled
-	if sp == "" and crews:  # [v6crew] standing by a robot: what it is doing, or why it can't work
-		sp = crews.robot_prompt(p)
-	return sp
+	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
 
 
 func any_modal_open() -> bool:

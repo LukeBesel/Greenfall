@@ -47,6 +47,7 @@ var cells: SphereCells
 var water: SphereWater
 var _mm: Array[MultiMesh] = []
 var _free: Array = []  # per kind: Array of free slots
+var _views: Array[MultiMeshInstance3D] = []
 var _top := PackedInt32Array()  # per kind: slots handed out so far
 var _cell: Dictionary = {}  # cell -> Array of Piece
 var _banks: Dictionary = {}  # land cell -> nearby water cells with reeds on that edge
@@ -195,6 +196,8 @@ func _take(kind: int) -> int:
 	var s: int = _top[kind]
 	_top[kind] = s + 1
 	mm.visible_instance_count = _top[kind]
+	if s == 0:
+		_views[kind].visible = true
 	return s
 
 
@@ -613,7 +616,9 @@ func _build_kit() -> void:
 		mmi.multimesh = mm
 		mmi.material_override = junk_mat if k <= FOAM else life_mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.visible = false  # until its first piece: a batch with no copies still costs its draws
 		add_child(mmi)
+		_views.append(mmi)
 		_mm.append(mm)
 		_free.append([])
 		_top[k] = 0

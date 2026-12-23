@@ -128,6 +128,12 @@
 	},
 	"later_materials": [
 		{
+			"billboard_mode": 1.0,
+			"distance_fade_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
 			"billboard_keep_scale": true,
 			"billboard_mode": 1.0,
 			"depth_draw_mode": 2.0,
@@ -203,6 +209,7 @@
 		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
+		"res://art/shaders/rain_puddle.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
@@ -761,6 +768,15 @@
 		"res://systems/glim/glim_lift.gdshader"
 	],
 	"layouts": {
+		"{\"ao_enabled\":true,\"cull_mode\":2,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"ao_enabled\":true,\"metallic_texture_channel\":2,\"normal_enabled\":true,\"roughness_texture_channel\":1,\"texture_filter\":5}": [
+			"1017"
+		],
+		"{\"emission_enabled\":true}": [
+			"1017"
+		],
 		"res://art/shaders/fauna_fur.gdshader": [
 			"1c0f"
 		],
@@ -774,6 +790,8 @@
 			"1001"
 		],
 		"res://art/shaders/junk_piece.gdshader": [
+			"1017",
+			"101f",
 			"1037",
 			"20001017"
 		],

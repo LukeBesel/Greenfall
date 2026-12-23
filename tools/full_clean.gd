@@ -29,7 +29,7 @@ static func run() -> void:
 				Homeward.techs().append(str(t["id"]))
 		print("%s STAGED: the four planets' tools are on board, ceiling %.0f%%" % [TAG, Homeward.cap_for(0) * 100.0])
 	EventBus.toast.connect(func(t: String, k: String) -> void:
-		if k == "story":
+		if k in ["story", "crew_clean"]:
 			print("%s %.1f min  said: %s" % [TAG, FullRunLog.now_min(), t]))
 	var stop: float = DevHooks.get_f("full-clean-stop", 100.0) / 100.0
 	_best_at = FullRunLog.now_min()
