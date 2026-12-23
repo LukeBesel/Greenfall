@@ -1296,6 +1296,7 @@ func found(id: String) -> void:
 	if is_found(id) or not defs.has(id):
 		return
 	var d: Dictionary = defs[id]
+	var again: bool = id in GameState.flags.get("museum_eggs", [])  # counted on a world before this one
 	GameState.flags["egg_" + id] = true
 	var list: Array = GameState.flags.get("eggs_found", [])
 	if not (id in list):
@@ -1334,6 +1335,6 @@ func found(id: String) -> void:
 				w.say("egg_" + id, 1.0, true)
 			else:
 				w.say("egg_found", 1.0, true))
-	if found_count() == defs.size():
+	if not again and found_count() == defs.size():
 		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
 			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))

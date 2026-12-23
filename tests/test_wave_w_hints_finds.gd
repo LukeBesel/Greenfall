@@ -143,3 +143,24 @@ func test_the_find_receipt_counts_as_the_codex_does_on_a_later_world() -> void:
 		assert_string_contains(_shown[0], "(4 / %d)" % eggs.defs.size())
 	GameState.flags["museum_eggs"] = before + ["hopscotch"]
 	assert_eq(EasterEggs.found_count(), 4, "a find counts once")
+
+
+## The line comes 6 s after the find that completes the list, never for an old one found again.
+func test_the_whole_list_is_announced_only_by_a_new_find(again: bool = use_parameters([false, true])) -> void:
+	var eggs := EasterEggs.new()
+	add_child_autofree(eggs)
+	eggs.set_process(false)
+	var kept: Array[String] = []
+	for e: Dictionary in Economy.read_json("res://data/eggs.json")["eggs"]:
+		var id := str(e["id"])
+		eggs.defs[id] = e
+		if again or id != "hopscotch":
+			kept.append(id)
+	GameState.flags["museum_eggs"] = kept
+	var speed := Engine.time_scale
+	Engine.time_scale = 30.0
+	eggs.found("hopscotch")
+	await get_tree().create_timer(8.0).timeout
+	Engine.time_scale = speed
+	assert_eq(EasterEggs.found_count(), eggs.defs.size())
+	assert_eq(_shown.count(tr("Every curiosity on the list is found.")), 0 if again else 1)
