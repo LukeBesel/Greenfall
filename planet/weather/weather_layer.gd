@@ -89,7 +89,11 @@ func step(delta: float, p_amount: float, gust: float, clean: float, w: PlanetWea
 	var drift := Vector3(float(v[0]) * gust, float(v[1]), float(v[2]) * gust) * (0.4 if calm else 1.0)
 	_travel += drift * delta
 	mat.set_shader_parameter("travel", _travel)
-	mat.set_shader_parameter("anchor", w.walked.posmodv(box * 2.0))
+	var at := w.walked
+	if cfg.has("above"):  # the box keeps to the ground, this many metres over it, not to the camera
+		position.y = w.ground_y + float(cfg["above"])
+		at.y += w.ground_y
+	mat.set_shader_parameter("anchor", at.posmodv(box * 2.0))
 	mat.set_shader_parameter("clock", w.clock)
 	mat.set_shader_parameter("strength", amount)
 	mat.set_shader_parameter("alpha", lerpf(float(cfg.get("alpha", 0.16 if veil else 0.6)), float(cfg.get("alpha_clean", cfg.get("alpha", 0.16 if veil else 0.6))), clean) * (0.6 if calm else 1.0))
