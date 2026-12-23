@@ -957,9 +957,9 @@ static func _build_bench() -> ArrayMesh:
 	b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.036, 0.232, 0), Vector3(0.034, 0.25, 1), Vector3(0.026, 0.275, 1), Vector3(0, 0.28, 0)]), 10), t)
 	b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.0, 0.004, 0), Vector3(0.028, 0.004, 0), Vector3(0.036, 0.065, 1), Vector3(0.033, 0.065, 1), Vector3(0.026, 0.012, 0), Vector3(0, 0.012, 0)]), 10), KitMesh.xf(Vector3(0.27, 0.438, 0.09)))
 	# a folded blanket
-	_box(b, "paint:#5b352c", Vector3(0.4, 0.042, 0.29), Vector3(0.62, 0.457, 0), Vector3(0, 4, 0), 0.018)
-	_box(b, "paint:#5b352c", Vector3(0.37, 0.036, 0.27), Vector3(0.625, 0.492, -0.005), Vector3(0, 1, 1.5), 0.016)
-	_slat(b, "paint:#8f7f66", Vector3(0.05, 0.004, 0.272), Vector3(0.74, 0.512, -0.005), Vector3(0, 1, 1.5))
+	_box(b, "pad:#4d2b26", Vector3(0.4, 0.05, 0.3), Vector3(0.62, 0.461, 0), Vector3(0, 4, 0), 0.024)
+	_box(b, "pad:#4d2b26", Vector3(0.37, 0.042, 0.275), Vector3(0.625, 0.503, -0.005), Vector3(0, 1, 1.5), 0.02)
+	_slat(b, "paint:#8f7f66", Vector3(0.05, 0.004, 0.24), Vector3(0.72, 0.5265, -0.005), Vector3(0, 1, 1.5))
 	# the lantern on its crook
 	_pole(b, DARK, Vector3(1.12, -0.1, -0.12), Vector3(1.1, 1.72, -0.14), 0.036, 0.027)
 	b.tube(IRON, PackedVector3Array([Vector3(1.1, 1.56, -0.13), Vector3(1.11, 1.76, -0.02), Vector3(1.12, 1.8, 0.1), Vector3(1.12, 1.74, 0.19), Vector3(1.12, 1.66, 0.2)]), 0.01, 5)

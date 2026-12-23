@@ -89,7 +89,7 @@ void fragment() {
 	float in_core = core * (1.0 - 0.8 * gape);
 	vec3 e = light * (halo * 0.9 + side * 0.75 + seam * 0.35) + mix(light, vec3(0.75, 0.97, 1.0), 0.55) * in_core * 1.5;
 
-	float crack_a = clamp(max(max(core, side * 0.85), max(broken * 0.35 + seam * 0.35, max(rime * 0.75, halo * grow * 0.75))), 0.0, 1.0) * ends;
+	float crack_a = clamp(max(max(core, side * 0.85), max(broken * 0.24 + seam * 0.35, max(rime * 0.75, halo * grow * 0.75))), 0.0, 1.0) * ends;
 	vec3 crack_c = mix(vec3(0.05, 0.16, 0.26), vec3(0.32, 0.5, 0.62), broken * pl.y);
 	crack_c = mix(crack_c, vec3(0.86, 0.94, 1.0), clamp(rime * 0.9 + seam * 0.4, 0.0, 1.0));
 	crack_c = mix(crack_c, vec3(0.02, 0.1, 0.14), core);
@@ -103,6 +103,6 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(n, 0.0))).xyz);
 	ROUGHNESS = mix(0.7, 0.25, broken);
 	SPECULAR = 0.15;
-	EMISSION = (e * power * ends + light * shim * 0.9) / max(a, 0.12);
+	EMISSION = (e * power * ends + light * shim * 0.9) / max(a, 0.12) + vec3(0.008, 0.03, 0.065) * broken;
 	ALPHA = a;
 }

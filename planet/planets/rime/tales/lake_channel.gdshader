@@ -124,15 +124,16 @@ void fragment() {
 	float hair = (1.0 - smoothstep(hair_w, hair_w + px, d)) * (1.0 - step(0.012, hw)) * min(1.0, 0.05 / px);
 
 	vec3 col = vec3(0.4, 0.55, 0.66);
-	float a = loose * 0.16 * (0.4 + ragged);
+	float a = loose * 0.1 * (0.4 + ragged);
 	col = mix(col, vec3(0.56, 0.78, 0.98), smoothstep(0.0, 0.5, crush));
-	a = max(a, crush * 0.95);
+	a = max(a, smoothstep(0.1, 0.34, crush) * 0.95);
 	col = mix(col, vec3(0.03, 0.1, 0.15), seam * 0.8);
 	a = max(a, seam * 0.75);
 	vec3 n = normalize(vec3((vnoise(lpos.xz * 11.0) - 0.5) * crush, 1.0, (vnoise(lpos.xz * 11.0 + 9.0) - 0.5) * crush));
 	float rough = mix(0.4, 0.85, crush);
 	float spec = mix(0.3, 0.08, crush);
-	vec3 em = light * exp(-d / 0.1) * 0.25 * hair;
+	// Its own blue: over black ice the thin rime took the tan of the giant's light.
+	vec3 em = light * exp(-d / 0.1) * 0.25 * hair + vec3(0.012, 0.045, 0.095);
 
 	vec3 in_c = mix(water, vec3(0.45, 0.6, 0.7), brash * 0.7);
 	in_c = mix(in_c, floe_c, floe);
