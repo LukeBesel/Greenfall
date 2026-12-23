@@ -20,7 +20,20 @@ extends RefCounted
 ##   hub_depot       Snowcat Depot: a three-bay vehicle shed, snowcats, a fuel pump, ploughs
 ##   hub_relay       Relay Ridge: a big dish, a lattice mast, equipment hut, cable drums
 
-const IDS: PackedStringArray = ["hub_springs", "hub_derrick", "hub_lake", "hub_melt", "hub_borehole", "hub_glasshouse", "hub_depot", "hub_relay"]
+const IDS: PackedStringArray = ["hub_springs", "hub_derrick", "hub_lake", "hub_melt", "hub_borehole", "hub_glasshouse", "hub_depot", "hub_relay",
+	"hub_coldstore", "hub_mess", "hub_halt", "hub_shaft", "hub_ferry", "hub_weather", "hub_bend"]
+## The seven bases that used to repeat a prefab have a place of their own (rime_more_bases.gd).
+## Until data/planets.json names the new prefab, the hub's id picks it: {hub id: [old prefab, new]}.
+const BY_HUB: Dictionary = {
+	"cold_store": ["hub_melt", "hub_coldstore"],
+	"mess_hall": ["hub_springs", "hub_mess"],
+	"ice_road": ["hub_depot", "hub_halt"],
+	"north_shaft": ["hub_borehole", "hub_shaft"],
+	"ferry_cut": ["hub_lake", "hub_ferry"],
+	"weather_hut": ["hub_relay", "hub_weather"],
+	"pipe_bend": ["hub_derrick", "hub_bend"],
+}
+const MORE_PATH: String = "res://planet/planets/rime/rime_more_bases.gd"
 const TURN: float = 32.0  # variant 1: the feature ring turns this many degrees (after mirroring)
 
 ## Flattened discs under each base's structures, in layout space ([x, z, r], before the variant).
@@ -33,6 +46,14 @@ const FLATS: Dictionary = {
 	"hub_glasshouse": [[-16.0, -9.0, 8.0], [3.0, -20.0, 6.0], [17.0, -5.0, 5.0], [-15.0, 12.0, 6.5], [14.0, 12.0, 4.5]],
 	"hub_depot": [[0.0, -21.0, 12.0], [17.0, 6.0, 5.0], [-16.0, 6.0, 5.5], [-12.0, 16.0, 4.0]],
 	"hub_relay": [[-16.0, -15.0, 8.0], [16.0, -11.0, 5.0], [16.0, 8.0, 5.0], [-15.0, 10.0, 5.0]],
+	# The seven newer bases: plain site space (x east, z south), the yard mirrored (variant 1).
+	"hub_coldstore": [[-7.0, -22.0, 10.0], [7.0, -22.0, 10.0], [16.0, -17.5, 4.5], [17.0, 6.5, 6.5], [-17.0, 6.5, 6.5]],
+	"hub_mess": [[-4.0, -21.5, 9.5], [4.0, -21.5, 9.5], [14.0, -15.5, 3.5], [17.5, 6.5, 6.5], [-17.0, 6.5, 6.5]],
+	"hub_halt": [[-22.0, -23.0, 8.0], [-8.0, -22.0, 9.0], [8.0, -22.0, 9.0], [22.0, -23.0, 8.0], [17.0, 6.5, 6.0], [-17.0, 6.5, 6.0]],
+	"hub_shaft": [[0.0, -23.0, 7.0], [-12.5, -21.5, 6.0], [12.0, -21.0, 7.0], [17.0, 6.5, 6.5], [-17.0, 6.5, 6.0]],
+	"hub_ferry": [[24.0, 3.0, 17.0], [-3.0, -19.5, 6.0], [9.0, -18.0, 4.0], [-17.0, 6.5, 6.0]],
+	"hub_weather": [[-5.0, -19.5, 6.5], [8.5, -21.0, 5.0], [-14.0, -17.5, 3.0], [17.5, 6.5, 7.5], [-17.0, 6.5, 6.0]],
+	"hub_bend": [[-8.0, -35.0, 6.0], [-5.0, -24.0, 9.0], [7.0, -19.5, 7.0], [17.0, -20.0, 7.0], [28.0, -21.0, 6.0], [17.0, 7.0, 6.5], [-17.0, 6.5, 6.0]],
 }
 
 
@@ -40,18 +61,30 @@ static func has(id: String) -> bool:
 	return id in IDS
 
 
+## The site a hub's entry really gets: its own place when it still names the prefab it used to repeat.
+static func resolve(site: String, hub: Dictionary) -> String:
+	var own: Variant = BY_HUB.get(str(hub.get("id", "")))
+	if own is Array and site == str((own as Array)[0]):
+		return str((own as Array)[1])
+	return site
+
+
+static func is_more(id: String) -> bool:
+	return IDS.find(id) >= 8
+
+
 # --- Layout ---------------------------------------------------------------------------------
 
 ## Layout point (x, z) for the site's variant: mirrored and turned for variant 1. y = 0.
 static func L(s: RimeHubSite, x: float, z: float) -> Vector3:
-	if s.variant != 1:
+	if s.variant != 1 or s.layout_plain:
 		return Vector3(x, 0, z)
 	return Vector3(-x, 0, z).rotated(Vector3.UP, deg_to_rad(TURN))
 
 
 ## Layout yaw for the variant.
 static func Y(s: RimeHubSite, yaw: float) -> float:
-	return yaw if s.variant != 1 else -yaw + deg_to_rad(TURN)
+	return yaw if s.variant != 1 or s.layout_plain else -yaw + deg_to_rad(TURN)
 
 
 ## Layout point on the ground.
@@ -79,9 +112,11 @@ static func plan(s: RimeHubSite) -> void:
 	s.set_anchor("depot", Vector3(7.5 * mx, 0, 3.0), -PI * 0.5 * mx, 2.0)
 	s.set_anchor("bot_bay", Vector3(7.0 * mx, 0, 7.2), -PI * 0.5 * mx, 1.8)
 	s.set_anchor("door", Vector3(0, 0, 8.5), 0.0, 1.6)
+	s.layout_plain = is_more(s.site_id)
 	for f: Array in FLATS.get(s.site_id, []):
 		var p: Vector3 = L(s, float(f[0]), float(f[1]))
 		s._flat.append(Vector3(p.x, p.z, float(f[2])))
+	s.layout_plain = false
 
 
 ## The yard's steel deck plates laid as walks, not strewn: from the way in to the launch plate,
@@ -131,6 +166,10 @@ static func build(s: RimeHubSite) -> void:
 			_depot(s, a, r, g, f)
 		"hub_relay":
 			_relay(s, a, r, g, f)
+		_:
+			s.layout_plain = true
+			(load(MORE_PATH) as GDScript).call("build", s, a, r, g, f)
+			s.layout_plain = false
 	_yard(s, a, r, g, f)
 	TideProps.flush(s, a, "always")
 	TideProps.flush(s, r, "ruin")
@@ -237,6 +276,8 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	s._scatter_models(["propane_tank", "Barrel_01", "metal_toolbox", "small_lpg_tank"] if s.variant != 1 else ["barrel_03", "industrial_pastic_container", "portable_generator", "propane_tank"], keep, s._groups["ruin"], 200.0)
 	# Restored: chairs round a brazier, crate stacks, a planter or two by the bench.
 	var br: Vector3 = L(s, -9.5, 9.5)
+	if is_more(s.site_id):
+		br = Vector3(-6.2, 0, 12.8)  # the newer bases build where the mirrored yard put its fire
 	br.y = s.ground_y(br.x, br.z)
 	TideProps.pipe(g, br, Basis(), Vector3(0, 0, 0), Vector3(0, 0.7, 0), 0.38, M("dark"), 12)
 	TideProps.pipe(g, br, Basis(), Vector3(0, 0.7, 0), Vector3(0, 0.78, 0), 0.3, M("lamp_warm"), 12)
