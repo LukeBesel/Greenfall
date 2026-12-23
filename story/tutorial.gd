@@ -41,6 +41,7 @@ func _ready() -> void:
 		marker = TutorialMarker.new()
 		marker.world = world
 		add_child(marker)
+	TrashBin.events.built.connect(_on_bin_built)
 	_announce.call_deferred()
 	if DevHooks.has("chest-full"):  # [v2guide] dev: start with a full chest (shots of the dump step)
 		_dev_fill_chest.call_deferred()
@@ -111,6 +112,16 @@ func _walk_to_bench() -> bool:
 	return step_id() == "repair" and world != null and world.has_method("near_bench") and not world.call("near_bench")
 
 
+func _on_bin_built() -> void:
+	if step_id() == "dump":
+		_target_t = 0.0
+		_announce()
+
+
+func _bin_waits() -> bool:
+	return world != null and world.get("depot") is Depot and not (world.depot as Depot).standing
+
+
 ## Step text with key glyphs (BBCode colour), no counter.
 func current_text() -> String:
 	if done():
@@ -124,6 +135,8 @@ func current_text() -> String:
 		return tr("Reach the workbench") + "  [color=#ffb347]%s[/color]" % keys
 	if step_id() == "scoop" and not Settings.hold_to_scoop:
 		return glyphs_bb(tr("Tap to start or stop scooping  {scoop}"))
+	if step_id() == "dump" and _bin_waits():
+		return glyphs_bb(tr("Build the trash bin  {interact}"))
 	if suggests_chest():
 		return tr("Buy a bigger chest")
 	return glyphs_bb(tr(str(STEPS[step]["text"])))
@@ -194,7 +207,7 @@ func target() -> Dictionary:
 		"repair":
 			return {"pos": world.call("bench_pos"), "kind": "bench"}  # [orbB] the globe's bench anchor too
 		"dump":
-			if p.compartment.is_empty():
+			if p.compartment.is_empty() and not _bin_waits():
 				return _pickup_target(f, at)
 			var bin: Variant = Objectives.bin_point(world)  # [v2guide] the bin's body, not the scale plate
 			if bin is Vector3:

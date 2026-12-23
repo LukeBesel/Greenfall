@@ -37,6 +37,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _save(tree, "step_cl_%d_%s%s" % [c, (tut0 as Tutorial).step_id(), tag], ob, mk0)
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Variant = w.get("tutorial")
 	if tut is Tutorial:  # past the opening checklist (its card would cover the step's)
 		(tut as Tutorial).step = Tutorial.STEPS.size()

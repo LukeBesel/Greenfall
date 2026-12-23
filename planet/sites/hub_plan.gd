@@ -158,7 +158,7 @@ static func landmark_name(planet: String, site: int) -> String:
 
 ## The local steps of a far hub: [{do: "clean", hexes}, {do: "build", id}, {do: "robot", count},
 ## {do: "outposts", count}, {do: "wake"}].
-## Always ends in the wake. The home hub has none.
+## Always starts with the base's trash bin and ends in the wake. The home hub has none.
 static func chain(planet: String, site: int) -> Array:
 	var e: Dictionary = entry(planet, site)
 	if e.is_empty() or is_home(planet, site):
@@ -190,6 +190,7 @@ static func chain(planet: String, site: int) -> Array:
 				out.insert(i + 1, out[0])
 				out[0] = {"do": "clean", "hexes": early}
 				break
+	out.push_front({"do": "build", "id": FarYard.BIN})  # nothing can be emptied or sold at a base before this
 	out.append({"do": "wake"})
 	return out
 
@@ -396,7 +397,7 @@ static func wake(planet: String, site: int) -> Array[String]:
 	# The base's yard record starts here if nothing was built first, so FarYard.is_built's
 	# fallback for saves from before the build spots (a free bench) never applies to a new wake.
 	if not (state(site).get("yard") is Dictionary):
-		state(site)["yard"] = {"bench": false}
+		state(site)["yard"] = {"bench": false, FarYard.BIN: FarYard.is_built(site, FarYard.BIN)}
 	state(site)["woken"] = true
 	GameState.flags["hub_woken_%d" % site] = true
 	GameState.inc_stat("hubs_woken")

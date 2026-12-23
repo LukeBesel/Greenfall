@@ -518,7 +518,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var note: String = quote.warning if quote.warning != "" else quote.ready
 		var table := [[_tr("Build"), Currencies.cost_text(price, 1.0, true), price, "cost"]]
 		table.append_array(quote.rows)
-		var path := " → ".join([_tr("Workbench"), _tr("Build"), _tr("Machines")])
+		var path := " → ".join([_tr("Workbench"), _tr("Upgrades"), _tr("Base")])
 		out.append({"id": "fabricator_preview", "counter": _tr("Verdance"), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui",
 			"picture": "bot_fabricator", "name": _tr("Bot Fabricator"), "tag": _tr("Workbench"),
 			"desc": path + "\n" + _tr("Start automatic orders at any Bot Bay on Verdance."),
