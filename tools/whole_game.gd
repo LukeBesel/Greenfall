@@ -46,7 +46,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		"museum":
 			await _museum(so)
 		"crews":
-			_crews()
+			_crews(so)
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
@@ -192,11 +192,16 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	print("%s %s before: %d robots, %.2f%% clean, %.0f s away" % [TAG, tn, crew, clean * 100.0, away])
 	if not await WalkPlanets._choose_flight(so, to):
 		return
+	var orders: Array[String] = []  # the Bot Fabricator pays for the next robot the moment one is done
+	var paid := func(type: String, _price: Dictionary) -> void: orders.append(type)
+	EventBus.fabricator_order_paid.connect(paid)
 	so = await WalkPlanets._next_world(so.w.get_tree(), tn)
+	EventBus.fabricator_order_paid.disconnect(paid)
 	if so == null:
 		return
 	WalkPlanets._check(Homeward.current_planet() == to and Currencies.local_name() == WalkPlanets.tr_(WalkPlanets.MONEY[to]), "on %s with its own money" % tn)
-	WalkPlanets._check(WalkBases._staff(so).size() == crew, "%s: %d robots, %d in its save" % [tn, WalkBases._staff(so).size(), crew])
+	var here: int = WalkBases._staff(so).size()
+	WalkPlanets._check(here >= crew and here <= crew + orders.size(), "%s: %d robots, %d in its save, the Fabricator began %d more" % [tn, here, crew, orders.size()])
 	WalkPlanets._check(Homeward.clean_share(to) >= clean - 0.0001, "%s: %.3f%% clean, %.3f%% on the map before" % [tn, Homeward.clean_share(to) * 100.0, clean * 100.0])
 	if away >= RemoteProgress.min_away_s():
 		WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
@@ -251,7 +256,14 @@ static func _visited(k: int) -> void:
 		WalkPlanets._check(Museum.unlocked(str(Homeward.planet_def(j).get("id", ""))), "%s's Museum is unlocked" % pn)
 
 
-static func _crews() -> void:
+static func _crews(so: SliceOrbit) -> void:
+	var sm: SiteManager = so.sites.sm
+	for i: int in sm.sites.size():
+		if sm.built[i] != 0:
+			var c: Vector2i = sm.region_counts(i)
+			print("%s here, %s: %d of %d cells clean round it, %d robots" % [TAG, so.sites.site_name(i), c.x, c.y,
+				WalkBases._staff(so).filter(func(n: String) -> bool: return n.begins_with("%d/" % int(sm.sites[i]["cell"]))).size()])
+	print("%s the card: %s" % [TAG, str((so.w.get("objectives") as Objectives).current().get("text", ""))])
 	for w: Dictionary in RemoteProgress.visited_worlds():
 		if RemoteProgress.is_current_world(w):
 			continue
@@ -297,13 +309,24 @@ static func _again(so: SliceOrbit) -> SliceOrbit:
 	var parts: float = GameState.get_currency("parts").to_float()
 	var drive: int = Homeward.drive()
 	var clean: float = Homeward.planet_clean(k)
+	for i: int in 240:  # the homecoming film plays when Verdance greened a lot meanwhile; Esc there skips, it does not pause
+		if not CradleAnswers.playing:
+			break
+		await WalkPlanets._wait(so.w.get_tree(), 0.5)
+	WalkPlanets._check(not CradleAnswers.playing, "no film holds the screen")
+	var orders := {"cubes": 0.0, "parts": 0.0}  # what the Bot Fabricator pays for its next robot meanwhile
+	var paid := func(_type: String, price: Dictionary) -> void:
+		for key: String in orders:
+			orders[key] += float(price.get(key, 0.0))
+	EventBus.fabricator_order_paid.connect(paid)
 	so = await WalkPlanets._reload(so)
+	EventBus.fabricator_order_paid.disconnect(paid)
 	if so == null:
 		return null
 	var pn: String = Homeward.planet_name(k)
 	WalkPlanets._check(Homeward.current_planet() == k and Homeward.drive() == drive, "Continue: on %s, drive Mk %d" % [Homeward.planet_name(Homeward.current_planet()), Homeward.drive()])
 	_same(WalkBases._staff(so), crew, "Continue: %s's crew" % pn)
-	WalkPlanets._check(_money() >= cubes - 1.0 and GameState.get_currency("parts").to_float() >= parts - 0.5, "Continue: the money is there (%.0f, was %.0f; %.0f Parts, was %.0f)" % [_money(), cubes, GameState.get_currency("parts").to_float(), parts])
+	WalkPlanets._check(_money() >= cubes - orders.cubes - 1.0 and GameState.get_currency("parts").to_float() >= parts - orders.parts - 0.5, "Continue: the money is there (%.0f, was %.0f; %.0f Parts, was %.0f; the Fabricator paid %.0f and %.0f Parts)" % [_money(), cubes, GameState.get_currency("parts").to_float(), parts, orders.cubes, orders.parts])
 	WalkPlanets._check(Homeward.planet_clean(k) >= clean - 0.0001, "Continue: %.3f%% clean, was %.3f%%" % [Homeward.planet_clean(k) * 100.0, clean * 100.0])
 	return so
 
