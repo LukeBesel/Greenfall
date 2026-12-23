@@ -183,11 +183,11 @@ func _bench(n: int) -> void:
 		live.spawn(MIX[(k / live.hubs.size()) % MIX.size()], 0, around[(k + 1) % around.size()], hub, "BC-%04d" % k)
 		k += 1
 	if arg("bc-far-work", "") != "":  # A/B: 0.25 is the old step for far cleaners
-		live.far_work_every = float(arg("bc-far-work", "2"))
+		live.set("far_work_every", float(arg("bc-far-work", "2")))
 	if arg("bc-bale-lists", "") != "":  # A/B: 0 searches every waiting bale on the planet
-		live.bale_lists = arg("bc-bale-lists", "1") != "0"
-	_out["far_work_every"] = live.far_work_every
-	_out["bale_lists"] = live.bale_lists
+		live.set("bale_lists", arg("bc-bale-lists", "1") != "0")
+	_out["far_work_every"] = live.get("far_work_every")  # null on a build without it
+	_out["bale_lists"] = live.get("bale_lists")
 	_out["n"] = live.units.size()
 	_say("spawned n=%d near=%d" % [live.units.size(), live.near_count()])
 	live.set_process(false)
