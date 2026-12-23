@@ -108,6 +108,8 @@ static func differs(a: Dictionary, b: Dictionary) -> PackedStringArray:
 			var m: float = pa.distance_to(pb) * 1500.0
 			if m > 6.0 or absf(float(a[k][3]) - float(b[k][3])) > 1.5:
 				out.append("Lumi %.1f m away, height %.2f -> %.2f" % [m, a[k][3], b[k][3]])
+		elif k == "fabricator" and a[k] != "-" and str(b.get(k, "-")) != "-":
+			changed(JSON.parse_string(a[k]), JSON.parse_string(b[k]), "fabricator", out)
 		elif a[k] is float and b.get(k) is float:
 			if absf(float(a[k]) - float(b[k])) > maxf(0.02, absf(float(a[k])) * 1e-4):
 				out.append("%s %s -> %s%s" % [k, str(a[k]), str(b[k]), " (%s)" % str(a.get("bale list", "")) if k == "bales" else ""])
@@ -118,7 +120,7 @@ static func differs(a: Dictionary, b: Dictionary) -> PackedStringArray:
 
 ## Paths of the save that a load changes by design or that move with the clock.
 const FREE: Array[String] = ["campaign_parts", "saved_unix", "income_ticks", "crew_sale_ticks", "stats.time_played", "orbit.day_t", "orbit.lumi.at", "orbit.lumi.fwd",
-	"orbit.robots.robots", "orbit.crew_regions", "flags.time_of_day", "flags.radio", "flags.beetle_wait", "flags.whole_carry", "flags.chapters_seen", "flags.objective_step", "orbit.site_state.sled_mounted", "orbit.site_state.sled_at", "flags.orbit_spin", "flags.orbit_clouds", "stats.distance_m"]
+	"orbit.robots.robots", "orbit.crew_regions", "flags.time_of_day", "flags.radio", "flags.bench_tabs", "flags.codex", "stats.system_pct", "flags.beetle_wait", "flags.whole_carry", "flags.chapters_seen", "flags.objective_step", "orbit.site_state.sled_mounted", "orbit.site_state.sled_at", "flags.orbit_spin", "flags.orbit_clouds", "stats.distance_m"]
 
 
 ## Key paths of a save that are gone or different when the loaded game writes it again.

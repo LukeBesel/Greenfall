@@ -1,5 +1,5 @@
 extends RefCounted
-## Dev: a save at any moment gives everything back (tools/save_anywhere/run.sh runs all of it).
+## Dev: a save at any moment gives everything back.
 ##   --save-anywhere=play  [--sa-tag=NAME] [--sa-n=40] [--sa-every=45] [--sa-seed=1]
 ##       with --autoplay: takes a save the way closing the window does at the first frame of every new
 ##       kind of moment (a purchase, a flight, a film, a bale in the arms, water, ...) and every so many
@@ -219,7 +219,7 @@ static func _check_one(name: String) -> bool:
 	here["at"][3] = so.globe.to_dirh(so.call("_lumi_save_pos", p0))[3]  # the height alone: the autoplay may walk already
 	if bool(note["saved"]):
 		for d: String in Books.differs(note["live"], here):
-			bad.append("live: " + d)
+			bad.append("live: " + d + (", over him now: " + _over(p0) if d.begins_with("Lumi ") else ""))
 	print("%s check %s (%s): %d differences after loading" % [TAG, name, note["label"], bad.size()])
 	for d: String in bad:
 		print("%s   %s" % [TAG, d])
@@ -239,6 +239,17 @@ static func _check_one(name: String) -> bool:
 			bad.append("nothing moved in %.0f s" % play)
 	print("%s %s %s (%s)" % [TAG, "PASS" if bad.is_empty() else "FAIL", name, note["label"]])
 	return bad.is_empty()
+
+
+## What a line from 6 m above Lumi to his feet meets first, and how high over the ground.
+static func _over(p: Patch) -> String:
+	var up: Vector3 = p.global_position.normalized()
+	var ground: Vector3 = so.globe.terrain.ground(up)
+	var ray := PhysicsRayQueryParameters3D.create(ground + up * 6.0, ground + up * 0.1, 0xFFFFFFFF, [p.get_rid()])
+	var hit: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty():
+		return "nothing"
+	return "%s at %.2f m (layer %d)" % [str((hit["collider"] as Node).get_path()).right(80), ((hit["position"] as Vector3) - ground).dot(up), int((hit["collider"] as CollisionObject3D).collision_layer)]
 
 
 ## "" when Lumi stands on the ground and one of four ways is open to him.
@@ -266,4 +277,4 @@ static func _stuck() -> String:
 	p.input = old
 	if alt < -0.6 or alt > 4.0:
 		return "stuck: Lumi %.2f m over the ground after loading" % alt
-	return "" if best > 1.0 else "stuck: Lumi moved %.2f m in four ways (%s)" % [best, str(so.globe.to_dirh(from))]
+	return "" if best > 1.0 else "stuck: Lumi moved %.2f m in four ways, over him %s (%s)" % [best, _over(p), str(so.globe.to_dirh(from))]

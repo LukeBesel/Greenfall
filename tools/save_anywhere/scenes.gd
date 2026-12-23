@@ -293,6 +293,12 @@ func _ending() -> void:
 	for i: int in 14:
 		await _s(4.0)
 		Main.snap("homecoming, %d s in" % (i * 4 + 4))
+	for i: int in 120:
+		if CreditsRoll.playing > 0:
+			await _s(3.0)
+			Main.snap("the credits roll")
+			return
+		await _s(1.0)
 
 
 ## The story brought to step `id` and its film started by `go`; saves on the way and after.
@@ -334,14 +340,15 @@ func _finish() -> void:
 ## Lumi set down where he should not be able to stand: in the middle of the yard's machines and of
 ## the base, under the ground, and on the smallest dry spot in a lake.
 func _inside() -> void:
-	var st: Stations = w().get("stations") as Stations
 	var g: OrbitPlanet = Main.so.globe
 	var spots: Dictionary = {}
-	for k: String in ["conveyor", "recycler", "baler", "depot"]:
-		if st != null and st.get(k) is Node3D:
-			spots["inside the " + k] = (st.get(k) as Node3D).global_position
-	if w().get("hub") is Node3D:
-		spots["inside the base"] = (w().get("hub") as Node3D).global_position
+	var yard: Node3D = g.site_manager.prefab(0)
+	if yard != null:
+		for b: Node in yard.find_children("*", "StaticBody3D", true, false):
+			var at: Vector3 = g.terrain.ground((b as Node3D).global_position.normalized())
+			if spots.size() < 6 and at.distance_to(yard.global_position) < 16.0 and at.distance_to(yard.global_position) > 1.0 \
+					and Main.so.in_machine(lumi(), Transform3D(lumi().global_basis, at)):
+				spots["inside %s" % str(b.get_parent().name)] = at
 	spots["2 m under the ground"] = lumi().global_position - lumi().global_position.normalized() * 2.0
 	var best: int = -1
 	var least: int = 7
