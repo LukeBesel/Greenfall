@@ -553,8 +553,9 @@ func test_campaign_sites_have_a_plan_including_optional_stops() -> void:
 		assert_eq(HubPlan.entries(planet).size(), count, planet)
 		for site: int in count:
 			assert_false(HubPlan.entry(planet, site).is_empty(), "%s site %d" % [planet, site])
-	assert_eq(HubPlan.main_total("anvil"), 8)
-	for site: int in range(10, 20):
+	assert_eq(HubPlan.main_total("anvil"), 19)
+	for e: Dictionary in HubPlan.entries("anvil").slice(19):
+		var site: int = e["site"]
 		assert_false(HubPlan.is_main("anvil", site))
 		assert_ne(SiteBuilders.hub_prefab("anvil", site), "")
 
@@ -564,7 +565,7 @@ func test_missing_optional_site_is_reported() -> void:
 	var last: Variant = hubs.pop_back()
 	var issues := PlanetCfg.problems("anvil")
 	hubs.append(last)
-	assert_true(issues.has("anvil: site 19 has no planned hub in hubs[]"))
+	assert_true(issues.has("anvil: site %d has no planned hub in hubs[]" % int(last["site"])))
 
 
 class TravelWorld extends Node3D:
@@ -1990,7 +1991,7 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
 	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
-	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # every base of Ochre is in its story
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
 	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)

@@ -30,9 +30,18 @@ void vertex() {
 }
 
 void fragment() {
-	float up = smoothstep(0.25, 0.85, wn.y);
-	float n = vnoise(wp.xz * 5.0) * 0.6 + vnoise(wp.xz * 19.0) * 0.4;
-	float streak = vnoise(vec2((wp.x + wp.z) * 9.0, wp.y * 1.5));
+	// [anvil-look] On the globe "up" is away from the planet's centre (the world origin; Anvil's
+	// radius is 3.7 km), not world +Y: a base on the far side wore its dust on the wrong faces. The
+	// flat field and the previews sit at the origin and keep +Y.
+	vec3 upv = length(wp) > 3000.0 ? normalize(wp) : vec3(0.0, 1.0, 0.0);
+	vec3 tx = normalize(cross(upv, abs(upv.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+	// Measured from the mesh's own origin: at 3.7 km from the centre the hash has no grain left.
+	vec3 lp = wp - NODE_POSITION_WORLD;
+	vec2 g = vec2(dot(lp, tx), dot(lp, cross(upv, tx)));  // along the ground
+	float h = dot(lp, upv);
+	float up = smoothstep(0.25, 0.85, dot(wn, upv));
+	float n = vnoise(g * 5.0) * 0.6 + vnoise(g * 19.0) * 0.4;
+	float streak = vnoise(vec2((g.x + g.y) * 9.0, h * 1.5));
 	float top = up * top_amt * smoothstep(0.25, 0.65, n);
 	float sides = film * (1.0 - up) * (0.5 + 0.5 * streak);
 	ALBEDO = mix(soot.rgb, dust.rgb * (0.85 + 0.3 * n), step(sides, top));
