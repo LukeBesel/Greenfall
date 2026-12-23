@@ -402,3 +402,29 @@ func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> 
 	for pid: String in ["verdance", "ochre"]:
 		crew.planet_id = pid
 		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
+
+
+## Ochre was fully clean after about three hours of play, half the time meant for it. Late ground is
+## slower for the whole crew, however many robots there are; the first 15% and Verdance are not.
+func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		assert_eq(SphereCrew.late_pace_at(pid, 0.0), 1.0, pid)
+		assert_eq(SphereCrew.late_pace_at(pid, 0.15), 1.0, pid + ": the way opens at full speed")
+		var last := 1.0
+		for pct: float in [0.2, 0.25, 0.3]:
+			assert_lt(SphereCrew.late_pace_at(pid, pct), last, "%s at %.2f" % [pid, pct])
+			last = SphereCrew.late_pace_at(pid, pct)
+		assert_eq(SphereCrew.late_pace_at(pid, 0.95), last, pid + ": it never stops easing into nothing")
+		assert_gt(last, 0.25)
+	assert_eq(SphereCrew.late_pace_at("verdance", 0.9), 1.0)
+	var before := CradleMode.profile
+	var persist := CradleMode.persist
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	crew.planet_id = "ochre"
+	Homeward.state()["pct"]["ochre"] = 0.6
+	crew._late_frame = -1
+	assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * SphereCrew.late_pace_at("ochre", 0.6), 0.0001)
+	CradleMode.profile = before
+	CradleMode.persist = persist
+	crew._late_frame = -1
