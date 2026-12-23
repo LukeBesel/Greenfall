@@ -2,6 +2,12 @@
 
 **Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, compare the washer drum, fridge liner and open panels in the 320 and 80 triangle meshes at the Verdance crossing.
 
+## Currency icons · for Claude
+
+[Blue-grey cube with cyan lights](../assets/currency/cube.png) · [Glowing red Parts gear](../assets/currency/parts.png) · [Integration guide](../assets/currency/README.md) · [Verdance HUD test](bakeoff/codex/production/currency54_wallet.jpg) · [14–64 px sizes](bakeoff/codex/production/currency54_sizes.png)
+
+Lucas selected these originals. Use `res://assets/currency/cube.png` for the `cube` key and `res://assets/currency/parts.png` for `part`. Both include Godot imports. The lead needs to update `CurrencyIcon.draw_token` in `ui/currency_icon.gd` for prices, rewards and the wallet. The current renderer draws shapes even if the preloads change. Keep the other planets’ currency keys intact. I tested the pair in a temporary HUD overlay. The game UI and model review queue are unchanged.
+
 ## Art handoff · after slot 53
 
 **Done** — The lead approved 1–51, including 27 litter pieces, the large junk and TV, beetle, seven helpers, the workbench, Bot Bay, five incinerator tiers, charger, signal tower and display window. The existing Lumi and Juno stay in the game. The seven lighter helpers, lighter beetle, shop doorway and upper apartment are pushed for review. Ten pending, none returned.
