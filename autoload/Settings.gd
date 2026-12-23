@@ -3,6 +3,9 @@ extends Node
 
 const SETTINGS_PATH: String = "user://settings.cfg"
 
+## An input event with this device fits every connected controller (0 is only the first one).
+const ANY_PAD: int = -1
+
 signal changed
 ## Emitted when the last input switches between keyboard/mouse and a controller.
 signal input_device_changed(pad: bool)
@@ -96,6 +99,37 @@ var colorblind: bool:
 var last_input_pad: bool = false
 var reduced_motion: bool = false
 var hold_to_scoop: bool = true  # false = toggle
+# The accessibility options: what each one is for, its range and where it is saved are in
+# systems/access.gd (Access.FIELDS), its row in ui/access_rows.gd.
+var hud_scale: float = 1.0
+var subtitle_hold: float = 1.0
+var bubble_names: bool = false
+var sound_captions: bool = false
+var shape_cues: bool = false
+var reduce_flashing: bool = false
+var guide_level: int = Access.Guide.NORMAL
+var puzzle_help: int = Access.Puzzles.NORMAL
+var hold_to_boost: bool = true  # false = tap to start and stop
+var full_hop_on_tap: bool = false
+var swap_sticks: bool = false:
+	set(v):
+		if v != swap_sticks:
+			swap_sticks = v
+			_renew_defaults()
+var mouse_only: bool = false
+var invert_x: bool = false
+var look_y_scale: float = 1.0
+var look_deadzone: float = STICK_DEADZONE:
+	set(v):
+		look_deadzone = v
+		_apply_deadzones()
+var camera_follow: float = 1.0
+var boost_camera: float = 1.0
+var mono_audio: bool = false
+var mute_unfocused: bool = false
+var voice_volume: float = 0.9
+var robot_volume: float = 0.9
+var songs_volume: float = 0.55
 var master_volume: float = 0.9
 var sfx_volume: float = 0.9
 var music_volume: float = 0.55
@@ -182,9 +216,13 @@ func _ready() -> void:
 	sfx_volume = SoundCfg.volume_default("sfx", sfx_volume)
 	ui_volume = SoundCfg.volume_default("ui", ui_volume)
 	jingle_volume = SoundCfg.volume_default("jingles", jingle_volume)
+	for own: String in Access.FOLLOWS:
+		set(own, get(Access.FOLLOWS[own]))
 	for fields: Array in TAB_FIELDS.values():
 		for key: String in fields:
 			_initial[key] = get(key)
+	for key: String in Access.FIELDS:
+		_initial[key] = get(key)
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
@@ -227,6 +265,22 @@ func _a11y_arg(a: String) -> void:
 ## text size x interface scale stays within TEXT_TOTAL_MAX (never below 1).
 func text_factor() -> float:
 	return clampf(text_scale, 1.0, maxf(1.0, TEXT_TOTAL_MAX / maxf(ui_scale, 0.01)))
+
+
+## How much larger the HUD is drawn (Settings > HUD size), held so that with the interface scale and
+## the text size it stays within Access.HUD_TOTAL_MAX.
+func hud_factor() -> float:
+	return clampf(minf(hud_scale, Access.HUD_TOTAL_MAX / maxf(ui_scale, 0.01)) / text_factor(), 1.0, Access.HUD_TOTAL_MAX)
+
+
+## No flashes and no flicker: asked for alone, or as part of Reduced motion.
+func calm_light() -> bool:
+	return reduced_motion or reduce_flashing
+
+
+## Shapes and patterns beside colours: asked for alone, or as part of a colour-blind mode.
+func show_shapes() -> bool:
+	return shape_cues or colorblind_mode != 0
 
 
 ## [a11y] Applies Text size and the colour-blind mode to everything on screen (cheap when unchanged).
@@ -285,27 +339,50 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 
 func _joy(button: JoyButton) -> InputEventJoypadButton:
 	var e := InputEventJoypadButton.new()
+	e.device = ANY_PAD  # not only the first controller
 	e.button_index = button
 	return e
 
 
 func _axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
 	var e := InputEventJoypadMotion.new()
+	e.device = ANY_PAD
 	e.axis = axis
 	e.axis_value = value
 	return e
 
 
+## The defaults again (Swap sticks changes them), with the player's own bindings put back on top.
+func _renew_defaults() -> void:
+	if _defaults.is_empty():
+		return
+	var own := _overrides.duplicate()
+	_overrides.clear()
+	_register_default_actions()
+	for action: String in own:
+		_set_events(action, own[action])
+	_quiet_keys_yield()
+
+
+func _apply_deadzones() -> void:
+	for action: String in _defaults:
+		InputMap.action_set_deadzone(action, _deadzone_for(action))
+
+
 func _register_default_actions() -> void:
+	var move_x: JoyAxis = JOY_AXIS_RIGHT_X if swap_sticks else JOY_AXIS_LEFT_X
+	var move_y: JoyAxis = JOY_AXIS_RIGHT_Y if swap_sticks else JOY_AXIS_LEFT_Y
+	var look_x: JoyAxis = JOY_AXIS_LEFT_X if swap_sticks else JOY_AXIS_RIGHT_X
+	var look_y: JoyAxis = JOY_AXIS_LEFT_Y if swap_sticks else JOY_AXIS_RIGHT_Y
 	_defaults = {
-		"move_forward": [_key(KEY_W), _key(KEY_UP), _axis(JOY_AXIS_LEFT_Y, -1.0)],
-		"move_back": [_key(KEY_S), _key(KEY_DOWN), _axis(JOY_AXIS_LEFT_Y, 1.0)],
-		"move_left": [_key(KEY_A), _key(KEY_LEFT), _axis(JOY_AXIS_LEFT_X, -1.0)],
-		"move_right": [_key(KEY_D), _key(KEY_RIGHT), _axis(JOY_AXIS_LEFT_X, 1.0)],
-		"look_left": [_axis(JOY_AXIS_RIGHT_X, -1.0)],
-		"look_right": [_axis(JOY_AXIS_RIGHT_X, 1.0)],
-		"look_up": [_axis(JOY_AXIS_RIGHT_Y, -1.0)],
-		"look_down": [_axis(JOY_AXIS_RIGHT_Y, 1.0)],
+		"move_forward": [_key(KEY_W), _key(KEY_UP), _axis(move_y, -1.0)],
+		"move_back": [_key(KEY_S), _key(KEY_DOWN), _axis(move_y, 1.0)],
+		"move_left": [_key(KEY_A), _key(KEY_LEFT), _axis(move_x, -1.0)],
+		"move_right": [_key(KEY_D), _key(KEY_RIGHT), _axis(move_x, 1.0)],
+		"look_left": [_axis(look_x, -1.0)],
+		"look_right": [_axis(look_x, 1.0)],
+		"look_up": [_axis(look_y, -1.0)],
+		"look_down": [_axis(look_y, 1.0)],
 		"scoop": [_mouse(MOUSE_BUTTON_LEFT), _key(KEY_X), _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],  # [v11jump] the second key was Space (now the hop)
 		"cube": [_mouse(MOUSE_BUTTON_RIGHT), _key(KEY_C), _joy(JOY_BUTTON_X)],
 		"interact": [_key(KEY_E), _joy(JOY_BUTTON_A)],
@@ -359,7 +436,7 @@ func _deadzone_for(action: String) -> float:
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 			return TRIGGER_DEADZONE
-	return STICK_DEADZONE
+	return look_deadzone if action.begins_with("look_") else STICK_DEADZONE
 
 
 ## [v7look] A dev or test run that overrides settings on the command line (--ui-scale, --locale,
@@ -419,6 +496,7 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
+	Access.save(cfg, self)
 	cfg.save(settings_path)
 	changed.emit()
 
@@ -496,6 +574,7 @@ func load_settings() -> void:
 	quality_asked = _flag(cfg, "display", "quality_asked", false)
 	glyph_style = clampi(int(_num(cfg, "controls", "glyph_style", 0)), 0, 3)
 	stick_sensitivity = clampf(_num(cfg, "controls", "stick_sensitivity", 1.0), 0.5, 2.0)
+	Access.read(cfg, self)
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
 	if not LANGUAGES.any(func(e: Array) -> bool: return e[0] == language):
 		language = ""  # a language this build does not have: the system's
@@ -643,6 +722,7 @@ func _set_events(action: String, evs: Array[InputEvent]) -> void:
 	InputMap.action_erase_events(action)
 	for ev: InputEvent in evs:
 		InputMap.action_add_event(action, ev)
+	InputMap.action_set_deadzone(action, _deadzone_for(action))  # a stick or a trigger may have come or gone
 	var same: bool = evs.size() == (_defaults[action] as Array).size()
 	if same:
 		for i: int in evs.size():
@@ -783,7 +863,7 @@ func reset_bindings() -> void:
 func reset_tab(tab: String) -> bool:
 	if not TAB_FIELDS.has(tab):
 		return false
-	for key: String in TAB_FIELDS[tab]:
+	for key: String in TAB_FIELDS[tab] + Access.fields_of(tab):
 		set(key, _initial[key])
 	if tab == "Basics":
 		var look := "stick_sensitivity" if last_input_pad else "mouse_sensitivity"
@@ -862,10 +942,12 @@ static func event_from_dict(d: Dictionary) -> InputEvent:
 			return m
 		"joy":
 			var j := InputEventJoypadButton.new()
+			j.device = ANY_PAD
 			j.button_index = int(d.get("button", 0)) as JoyButton
 			return j
 		"axis":
 			var a := InputEventJoypadMotion.new()
+			a.device = ANY_PAD
 			a.axis = int(d.get("axis", 0)) as JoyAxis
 			a.axis_value = float(d.get("value", 1.0))
 			return a

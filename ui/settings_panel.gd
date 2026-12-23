@@ -448,6 +448,7 @@ func _build_audio(p: VBoxContainer) -> void:
 		Settings.ui_volume = v
 		Audio.apply_volumes()
 		Audio.play("click", 1.0, -6.0))
+	AccessRows.audio(self, p)
 
 
 func _build_graphics(p: VBoxContainer) -> void:
@@ -532,9 +533,11 @@ func _build_controls(p: VBoxContainer) -> void:
 		func(v: float) -> void: Settings.fov = v)
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
 		tr("Eases mouse look over a few frames."))
-	_section(p, tr("Scooping"))
+	AccessRows.camera(self, p)
+	_section(p, tr("Buttons"))
 	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
 		Settings.hold_to_scoop = i == 0)
+	AccessRows.holding(self, p)
 
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
@@ -736,6 +739,7 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
+	AccessRows.help(self, p)
 
 
 ## [a11y] Every accessibility option in one place, each with a line on what it does. Every change
@@ -757,6 +761,7 @@ func _build_access(p: VBoxContainer) -> void:
 	_cycler(p, tr("Interface scale"), names, idx, func(i: int) -> void:
 		Settings.ui_scale = UI_SCALES[i]
 		Settings.apply_ui_scale(), tr("Size of menus, HUD and subtitles."))
+	AccessRows.hud_size(self, p)
 	_section(p, tr("Subtitles"))
 	_toggle(p, tr("Subtitles"), Settings.subtitles_enabled, func(v: bool) -> void: Settings.subtitles_enabled = v,
 		tr("WREN's lines and story captions, with the speaker's name."))
@@ -765,15 +770,18 @@ func _build_access(p: VBoxContainer) -> void:
 	_cycler(p, tr("Subtitle backing"), [tr("None"), tr("Soft"), tr("Solid")], Settings.subtitle_backing, func(i: int) -> void:
 		Settings.subtitle_backing = i, tr("The dark band behind subtitle text."))
 	p.add_child(SubtitleSample.new())
+	AccessRows.subtitles(self, p)
 	_section(p, tr("Colour"))
 	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:
 		Settings.colorblind_mode = i, tr("Changes the interface's red, green and amber to colours your eyes can tell apart."))
 	p.add_child(ColourSample.new())
+	AccessRows.shapes(self, p)
 	_section(p, tr("Motion"))
 	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
 		tr("No screen flashes, shaking or flicker; a steadier camera."))
 	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
 		func(v: float) -> void: Settings.shake_intensity = v)
+	AccessRows.motion(self, p)
 
 
 # --- Row widgets ----------------------------------------------------------------------
