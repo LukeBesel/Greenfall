@@ -177,7 +177,8 @@ static func entry(world: Node, id: String) -> Dictionary:
 				e["reason"] = t.block_reason()
 		"museum":
 			e["name"] = TranslationServer.translate("Museum")
-			e["desc"] = TranslationServer.translate("A hall with a plinth for everything Lumi found, for whoever comes next.")
+			e["desc"] = TranslationServer.translate("A hall with a plinth for everything Lumi found, for whoever comes next.") if Museum.whole() \
+				else TranslationServer.translate("A hall for everything Lumi found on this planet, for whoever comes next.")
 			e["cost"] = Museum.cost()
 			e["reason"] = Museum.blocker()
 		"bot_bay":  # [v10pace] the Bot Bay: price and conditions of data/workbench.json tiers[1]
