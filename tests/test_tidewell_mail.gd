@@ -159,6 +159,7 @@ func test_the_last_legs_start_again_from_a_base() -> void:
 func test_each_story_line_comes_at_its_moment() -> void:
 	var beats: Array = (Homeward.state()["beats"] as Array)
 	var had: Array = beats.duplicate()
+	beats.clear()  # a computer that has played the game has a profile with moments in it
 	assert_eq(Lines.due(false, 0.2, false), [] as Array[String])
 	assert_eq(Lines.due(true, 0.8, false), ["letter", "three_quarters"] as Array[String])
 	assert_eq(Lines.due(false, 1.0, true), ["finish"] as Array[String])
