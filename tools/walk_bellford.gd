@@ -21,6 +21,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	# can queue the opening radio call during the initial city build.
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(so.w)
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("walk-bellford", 6.0)).timeout
 	var w: Node = so.w

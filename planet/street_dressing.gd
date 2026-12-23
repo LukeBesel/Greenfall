@@ -643,6 +643,7 @@ func _build_shopfronts() -> void:
 		names[k] = names[j]
 		names[j] = t
 	var canopy_ends := {}
+	var doors: Array = ShopBay.doors(layout)
 	for idx: int in order:
 		var s: Dictionary = _shops[idx]
 		var c: Vector2 = s["c"]
@@ -681,21 +682,21 @@ func _build_shopfronts() -> void:
 				_neon_sign(txt, p, al3, 0.42, ncol, 1.0 if txt == "BAR" else 0.0, true)
 				_neon_sign(txt, p, -al3, 0.42, ncol, 0.0, true)
 			else:
-				var p2: Vector3 = base + out3 * 0.42 + Vector3.UP * 3.55
+				var p2: Vector3 = ShopBay.sign_at(doors, base + out3 * 0.42 + Vector3.UP * 3.55)
 				_neon_sign(txt, p2, out3, 0.5, ncol, 1.0 if txt == "LAUNDRY" else 0.0, txt == "OPEN", _neon_count % 3 != 1)
 		elif label_left > 0 and _rng.randf() < 0.75:
 			label_left -= 1
 			var nm: String = names[label_left % names.size()]
-			_painted_sign(nm, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
+			_painted_sign(nm, ShopBay.sign_at(doors, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6)), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
 		# Painted pots by the door, the odd crate or barrel against the wall.
 		var n_pots: int = _rng.randi_range(0, 3) if toward else _rng.randi_range(0, 1)
 		for k: int in n_pots:
 			var off: float = _rng.randf_range(-width * 0.45, width * 0.45)
 			var pp: Vector3 = base + al3 * off + out3 * _rng.randf_range(0.32, 0.45)
-			_pot(pp, true)
+			_pot(ShopBay.clear_of(doors, pp), true)
 		if _rng.randf() < 0.35:
 			var off2: float = (_rng.randf_range(0.35, 0.48) * (1.0 if _rng.randf() < 0.5 else -1.0)) * width
-			var cp: Vector3 = base + al3 * off2 + out3 * 0.42
+			var cp: Vector3 = ShopBay.clear_of(doors, base + al3 * off2 + out3 * 0.42, 1.8)
 			var crate: bool = _rng.randf() < 0.5
 			if start_base and StartArea.inside_local(cp.x, cp.z, 2.0):  # [v8hex] no junk-looking crates or barrels round base 1
 				pass

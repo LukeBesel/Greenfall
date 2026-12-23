@@ -226,6 +226,14 @@ func _litter_material() -> ShaderMaterial:
 		var r: float = CARPET_RANGE[clampi(Settings.quality, 0, 3)]
 		_litter_mat.set_shader_parameter("fade_from", r * 0.4)
 		_litter_mat.set_shader_parameter("fade_to", r)
+		# [planet-world] The litter wears the planet's coat as its junk does, and reads as the
+		# planet's far trash where it thins out.
+		var pid: String = PlanetCfg.current_or("verdance")
+		var coat: Color = PlanetLook.junk_coat(pid)
+		_litter_mat.set_shader_parameter("coat", Color(coat.r, coat.g, coat.b, coat.a * 0.8))
+		var far: Variant = (PlanetCfg.look(pid).get("ground", {}) as Dictionary).get("far", {}).get("mid")
+		if far != null:
+			_litter_mat.set_shader_parameter("far_mean", (PlanetLook.to_color(far) * 0.6).linear_to_srgb())
 	return _litter_mat
 
 

@@ -21,6 +21,16 @@ static func _efficiency(r: Dictionary) -> float:
 	return Economy.robot_stat(str(r.get("type", "scoopie")), "efficiency", int(r.get("tier", 0)))
 
 
+## One robot of a parked crew as the away maths reads it (the estimate from a save and the landing
+## that pays it): a planter or a waterer tends, it does no away cleaning (SphereCrew.to_dict saves
+## the same 0), so what the map says is what landing pays.
+static func away_robot(type_id: String, tier: int, role: String) -> Dictionary:
+	var r := {"type": type_id, "tier": tier, "role": role}
+	if SphereRobotKinds.role_of(type_id, role) in CrewTending.ROLES:
+		r["unit_rate"] = 0.0
+	return r
+
+
 ## Cleaners work in parallel until the region runs out. Weight each one's
 ## bale quality by its share of the pickup rate, even for the last partial load.
 static func _production(robots: Array) -> Dictionary:

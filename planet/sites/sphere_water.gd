@@ -180,11 +180,10 @@ func _sky_tick(delta: float) -> void:
 ## share one material, so an automatic step down also updates a settled lake.
 func _apply_quality(preset: int) -> void:
 	_quality = clampi(preset, 0, RIPPLE_FAR.size() - 1)
-	var surface: Shader = preload("res://planet/sites/sphere_water.gdshader")
-	if _quality >= Settings.Quality.HIGH:
-		surface = preload("res://planet/sites/mirror_water.gdshader")
+	var surface: Shader = load(ShaderPreheat.lake(_quality))
 	if _mat.shader != surface:
 		_mat.shader = surface
+	_mat.set_shader_parameter("ice", float((PlanetCfg.look(PlanetCfg.current_or("verdance")).get("ground", {}) as Dictionary).get("ice", 0.0)))  # [planet-world]
 	_mat.set_shader_parameter("ripple_far", DevHooks.get_f("water-ripple-far", RIPPLE_FAR[_quality]))
 
 

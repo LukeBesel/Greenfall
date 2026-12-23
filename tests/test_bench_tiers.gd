@@ -223,7 +223,8 @@ func test_objective_upgrades_and_builds_are_ones_the_bench_has() -> void:
 		if str(d.get("type", "")) == "upgrade":
 			assert_true(Economy.upgrade_defs.has(str(d["key"])), "%s names a real upgrade" % d["id"])
 			assert_eq(Economy.lock_reason(str(d["key"])), "", "%s is never locked" % d["id"])
-	assert_eq(BenchLists.BUILD_CATS[0][0], "story", "the tower's category is the Build tab's first")
+	var base: Array = BenchLists.upgrades(null).filter(func(r: Dictionary) -> bool: return r["cat"] == "base")
+	assert_true(_ids(base).has("bot_bay"), "the Bot Bay is a row under Base")
 
 
 func test_bench_objective_reads_the_tier() -> void:
@@ -238,8 +239,8 @@ func test_bay_shows_the_first_robot_kit_separately_from_its_purchase_price() -> 
 	GameState.flags["signal_tower"] = 1
 	GameState.stats["hexes_cleaned"] = 1.0
 	var panel := ListDetail.new()
-	panel.provider = func() -> Array: return BenchLists.builds(null)
-	panel.categories = BenchLists.BUILD_CATS
+	panel.provider = func() -> Array: return BenchLists.upgrades(null)
+	panel.categories = BenchLists.UPGRADE_CATS
 	panel.size = Vector2(940, 520)
 	add_child_autofree(panel)
 	panel.refresh(true)

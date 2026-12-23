@@ -123,7 +123,7 @@ func test_a_rocket_built_at_home_still_flies() -> void:
 	assert_false(FarYard.rocket_wanted("verdance", FarYard.rocket_base("verdance")), "Garden Row asks for no second rocket")
 	GameState.flags["shuttle_plans"] = true
 	assert_false(FarYard.rocket_wanted("verdance", FarYard.rocket_base("verdance")), "not even once the step asks for one")
-	assert_false(HubBuilds.listed(null, "shuttle"), "nor does the home Build tab")
+	assert_false(HubBuilds.listed(null, "shuttle"), "nor does the home workbench")
 	var o := Objectives.new()
 	var sh: Dictionary = o_def("shuttle")
 	assert_eq(o.value_of(sh), o.target_of(sh), "'Build the rocket' completes itself when it comes")

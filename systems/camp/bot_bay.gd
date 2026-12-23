@@ -2,7 +2,7 @@ class_name BotBay
 extends Node3D
 ## [v10pace] The Bot Bay as its own machine (owner: "Make the bot bay another thing like the tool
 ## bench. seperate from other stuff"): a robot assembly bay in the yard. It is built once per base
-## (the workbench's Build tab: data/builds.json "bot_bay"; price and conditions in
+## (the workbench, Upgrades, Base: data/builds.json "bot_bay"; price and conditions in
 ## data/workbench.json tiers[1]); walk up, press E, and its own screen opens: build and upgrade
 ## robots, nothing else (UpgradesScreen in solo mode, ui/upgrades_screen.gd). The workbench has no
 ## Bots tab any more. Robots built here roll out of this bay, so they start work at this base.

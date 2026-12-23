@@ -32,7 +32,7 @@ func test_stat_breakdown_base_for_robot_stats() -> void:
 	var rows: Array[Dictionary] = Economy.stat_breakdown(sid)
 	assert_eq(rows[0]["text"], Economy._fmt_stat(float(stats[stat_name])))
 	assert_true(str(rows[0]["source"]).begins_with("Base"))
-	assert_eq(Economy.stat_breakdown("capacity")[0]["source"], "Base")
+	assert_eq(Economy.stat_breakdown("capacity")[0]["source"], "Base value")
 
 
 func test_detector_range_is_a_real_stat() -> void:
@@ -55,7 +55,7 @@ func test_goal_titles_fit_goals_card() -> void:
 
 func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	GameState.flags["bench_tier"] = BenchTiers.max_tier()
-	GameState.flags["bench_tabs"] = ["patch", "bots", "build", "research", "contracts"]  # [ui2] all tabs open
+	GameState.flags["bench_tabs"] = ["patch", "bots", "research", "contracts"]  # [ui2] all tabs open
 	var scr := UpgradesScreen.new()
 	add_child_autofree(scr)
 	scr._set_tab("patch")
@@ -63,7 +63,7 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	await wait_physics_frames(3)
 	var owner_: Control = scr.get_viewport().gui_get_focus_owner()
 	assert_not_null(owner_, "a control is focused when the screen opens")
-	scr._set_tab("research")  # [ui3] a tab with focusable cards (Research is fourth)
+	scr._set_tab("research")  # [ui3] a tab with focusable cards (Research is third)
 	await wait_physics_frames(3)
 	owner_ = scr.get_viewport().gui_get_focus_owner()
 	assert_not_null(owner_, "a control is focused after switching to Research")
@@ -72,16 +72,16 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 		assert_true(scr._grid.is_ancestor_of(owner_) or scr._list_host.is_ancestor_of(owner_), "focus is inside the research panel")  # [ui7] list tabs float in _list_host
 	# Active tab lit ([ui2] holo), the others quiet.
 	# [g7] The open tab is bright and the others muted (the look itself is ui/inst.gd).
-	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), Inst.tab_ink(true))
+	assert_eq(scr._tab_buttons[2].get_theme_color("font_color"), Inst.tab_ink(true))
 	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), Inst.tab_ink(false))
 	assert_ne(Inst.tab_ink(true), Inst.tab_ink(false), "the open tab reads differently from the others")
-	# RB from Build goes to the next tab on screen (Research), per TABS order ([v10pace] Bots is the Bot Bay's own screen).
-	scr._tab = "build"
+	# RB from Upgrades goes to the next tab on screen (Research), per TABS order ([v10pace] Bots is the Bot Bay's own screen).
+	scr._tab = "patch"
 	var ev := InputEventAction.new()
 	ev.action = "ui_tab_next"
 	ev.pressed = true
 	scr._input(ev)
-	assert_eq(scr._tab, "research")  # [ui6] Research follows Build
+	assert_eq(scr._tab, "research")  # [ui6] Research follows Upgrades
 	scr._set_tab("contracts")
 	await wait_physics_frames(2)
 	var close := InputEventAction.new()
