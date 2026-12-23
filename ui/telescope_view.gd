@@ -562,6 +562,7 @@ func _suns_for(planet_id: String, au: float) -> Dictionary:
 
 func _show_remote(i: int) -> void:
 	mode = "remote"
+	picked = i  # the focus can move on to another world while the picture fades: the readings and the care package went there
 	_clear_scene()
 	_lens.set_shader_parameter("vignette", 0.6)
 	var en: Dictionary = entries[i]
