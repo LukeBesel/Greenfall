@@ -46,6 +46,23 @@ func test_a_window_with_room_stays_where_it_is() -> void:
 		assert_eq(_fitted(inner, laptop), inner, "also where the player pushed it over the edge")
 
 
+## Snapped to one half of a small screen a window counts as too tall, by its unseen edges. Every change
+## of V-Sync, render scale or preset put it back in the middle.
+func test_the_window_is_measured_once_after_the_start_and_after_full_screen() -> void:
+	assert_true(Settings.has_method("fit_due"), "it is not measured at every change")
+	if not Settings.has_method("fit_due"):
+		return
+	var due := func(mode: int) -> bool: return bool(Settings.call("fit_due", mode))
+	assert_false(due.call(DisplayServer.WINDOW_MODE_FULLSCREEN))
+	assert_false(due.call(DisplayServer.WINDOW_MODE_MINIMIZED), "not while it is down, but afterwards")
+	assert_true(due.call(DisplayServer.WINDOW_MODE_WINDOWED), "back from full screen")
+	for i: int in 3:
+		assert_false(due.call(DisplayServer.WINDOW_MODE_WINDOWED), "V-Sync, render scale, preset: the window stays")
+	assert_false(due.call(DisplayServer.WINDOW_MODE_FULLSCREEN))
+	assert_false(due.call(DisplayServer.WINDOW_MODE_MAXIMIZED), "a maximized window fits")
+	assert_false(due.call(DisplayServer.WINDOW_MODE_WINDOWED), "what the player makes of it then stays")
+
+
 func test_a_window_the_player_or_a_tool_made_larger_stays() -> void:
 	if not _there():
 		return

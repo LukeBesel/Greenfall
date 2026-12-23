@@ -1070,7 +1070,7 @@ func apply_display() -> void:
 ## (1366x768 with the taskbar, any low resolution): the lowest rows of the picture, with the tools and
 ## the keys, lay under the taskbar.
 func _fit_window() -> void:
-	if OS.get_name() != "Windows" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+	if OS.get_name() != "Windows" or not fit_due(DisplayServer.window_get_mode()):
 		return
 	var inner := Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size())
 	var outer := Rect2i(DisplayServer.window_get_position_with_decorations(), DisplayServer.window_get_size_with_decorations())
@@ -1078,6 +1078,22 @@ func _fit_window() -> void:
 	if to != inner:
 		DisplayServer.window_set_size(to.size)
 		DisplayServer.window_set_position(to.position)
+
+
+var _fitted: bool = false
+
+
+## Whether the window is to be measured now: once after the start and once after each full screen.
+## apply_display() also runs for V-Sync, the render scale and the preset, and what the player did to
+## the window since (one half of the screen) is theirs.
+func fit_due(mode: int) -> bool:
+	if mode in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
+		_fitted = false
+		return false
+	if _fitted or mode == DisplayServer.WINDOW_MODE_MINIMIZED:
+		return false
+	_fitted = true
+	return mode == DisplayServer.WINDOW_MODE_WINDOWED
 
 
 ## Where the picture of a window goes: `inner` is the picture now, `outer` the same with title bar and
