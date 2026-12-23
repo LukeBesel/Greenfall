@@ -499,9 +499,11 @@ static func research() -> Array:
 					if source > 0 and Homeward.world_of(source) >= 0:
 						it["requires"] += "  ·  " + Research.reason(id)
 			_:
-				var why: String = Research.reason(id)
+				var why: String = Research.lock_reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")
-				it["requires"] = "" if it["state"] == "ready" or it["state"] == "short" else why
+				# Named while the price is still short too: nobody saves up for a project the base can't start.
+				it["requires"] = why
+				it["reason"] = why
 				it["action"] = _tr("Research") if Research.active().is_empty() else _tr("Queue")
 				it["act"] = func() -> bool: return Research.start(id)
 		out.append(it)
