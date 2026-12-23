@@ -207,7 +207,7 @@ const START_YARD_ANCHORS: Dictionary = {
 	"stations": [Vector3(-6.4, 0, -4.4), PI * 0.5],  # the conveyor's hopper pad (Stations.seat)
 	"recycler": [Vector3(-10.7, 0, -6.6), PI * 0.5],
 	"radio": [Vector3(-9.5, 0, 4.75), 0.0],  # beside the workbench, its back to the deck's edge (Radio.FLOOR before the first upgrade)
-	"signal_tower": [Vector3(9.4, 0, -7.5), -PI * 0.5],  # [v9a] 1.4 m east: its E spot stood 2.1 m from the telescope's door
+	"signal_tower": [Vector3(9.5, 0, -7.7), -PI * 0.5],  # 3 m from the telescope's door (6.5, -7.1), so E never means both
 	"telescope": [Vector3(5.4, 0, -9.0), 0.0],
 	"shack": [Vector3(-7.35, 0, 7.5), PI * 0.5],  # over the bench: the flat lean-to has it 0.65 m in from its centre
 	"fabricator": [Vector3(-6.0, 0, -9.6), 0.0],
