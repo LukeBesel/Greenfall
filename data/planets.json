@@ -92,6 +92,7 @@
     ]
   },
   "rime": {
+    "look": {"ground": {"dirt_tex": "snow_02", "clean_tex": "snow_02", "dirt": [0.72, 0.78, 0.86], "clean": [1.0, 1.0, 1.0], "grass": [0.9, 1.0, 0.95]}},
     "climate": {"module": "heater", "exposure_s": 50},
     "chain": "res://data/rime_route.json",
     "globe": {
@@ -733,6 +734,7 @@
     ]
   },
   "tidewell": {
+    "look": {"ground": {"dirt_tex": "sand_01", "clean_tex": "sand_01", "dirt": [0.86, 0.84, 0.76], "clean": [1.05, 1.0, 0.9], "grass": [0.9, 1.05, 0.85]}},
     "globe": {"radius": 1.3, "frequency": 166, "hub_count": 12},
     "name": "Tidewell",
     "_doc_hubs": "[planet-tidewell] Tidewell's bases (branch game/planet-tidewell): an ocean world of island towns, rigs and moorings. Each hub names its own prefab from sites (planet/planets/tidewell/sites.gd); hubs[].variant dresses one prefab differently per base. Main path 6: Saltpan Landing (home), North Quay, Corran Rig, the Ore Barge, Coral Reach, Bell Moorings; six optional places after. Money here is Salt (data/currencies.json local).",
@@ -992,6 +994,7 @@
     }
   },
   "anvil": {
+    "look": {"ground": {"dirt_tex": "dry_ground_rocks", "clean_tex": "dirty_concrete", "dirt": [1.1, 0.78, 0.62], "clean": [1.0, 0.86, 0.76], "grass": [1.0, 0.95, 0.75]}},
     "climate": {"module": "air_conditioner", "exposure_s": 34, "night_heat": 0.68},
     "chain": "res://data/anvil_route.json",
     "globe": {"radius": 2.0, "frequency": 256, "hub_count": 20},
