@@ -801,7 +801,7 @@ func test_garden_walk_halfway_reports_only_the_work_done_back_home(work: String 
 	walk.left = 800.0
 	walk._walk_beats(job)
 	assert_eq(world.wren.queued(), 1, "backtracking cannot repeat the check-in")
-	var expected := {"sale": "sold a load", "clean": "turning the yard green", "other": "still hear you", "shore": "sea"}
+	var expected := {"sale": "burned a load", "clean": "turning the yard green", "other": "still hear you", "shore": "sea"}
 	assert_string_contains(world.wren._queue[0].text, expected[work])
 
 
@@ -1167,15 +1167,15 @@ func test_selling_advice_follows_the_driver_at_this_base() -> void:
 	var crew := _saving_at_signal_heights()
 	var guide := director.guide
 	crew.short_haul.clear()
-	assert_string_contains(guide.next_cue(card).text, "at the scale")
+	assert_string_contains(guide.next_cue(card).text, "to the scale")
 	crew.units.append({"type": "haulbug", "role": "haul", "hub": 21})
-	assert_string_contains(guide.next_cue(card).text, "at the scale")
+	assert_string_contains(guide.next_cue(card).text, "to the scale")
 	crew.units.back().hub = 17
 	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells")
 	PlanetCfg.current = "ochre"
 	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells them for glass")
 	crew.units.back().hub = 21
-	assert_string_contains(guide.next_cue(card).text, "at the scale for glass")
+	assert_string_contains(guide.next_cue(card).text, "to the scale by the bin for glass")
 
 
 func test_midgame_hire_needs_a_real_local_backlog_and_matches_the_bay() -> void:

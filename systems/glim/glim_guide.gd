@@ -213,8 +213,8 @@ func next_cue(ob: Objectives) -> Dictionary:
 				return {"id": "earn", "text": tr("Press bales. Your Haul Bug sells them for %s.") % Currencies.local_unit()}
 			return {"id": "earn", "text": tr("Press bales. Your Haul Bug sells them for cubes.")}
 		if not Currencies.local_is_cubes():
-			return {"id": "earn", "text": tr("Sell bales at the scale for %s.") % Currencies.local_unit()}
-		return {"id": "earn", "text": tr("Sell bales at the scale for cubes.")}
+			return {"id": "earn", "text": tr("Carry bales to the scale by the bin for %s.") % Currencies.local_unit()}
+		return {"id": "earn", "text": tr("Carry bales to the scale by the bin for cubes.")}
 	# Both banks are done and the walk is long: the one stretch with savings and nothing to buy.
 	if d.get("id") == "hub_fly_2" and not said.has("hub_fly_2/depot") and _depot_before_walk(ob, d):
 		return {"id": "hub_fly_2/depot", "text": tr("We can afford the Depot at the home workbench. Bales sell for more with it.")}
@@ -424,7 +424,7 @@ func _backlog_tip(ob: Objectives, price: Dictionary) -> String:
 	if fleet.crew_size("clean") == 0 or not fleet.can_build("haulbug") or not CrewTalk.needs_hauler(fleet.crew, hub):
 		return ""
 	if fleet.crew_size("haul") == 0:
-		return tr("Add a Haul Bug here to sell the crew’s bales.")
+		return tr("Add a Haul Bug here to carry the crew’s bales to the bin.")
 	return CrewTalk.pile_line(fleet.crew, hub)
 
 
@@ -514,7 +514,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		return {"id": id + "/supply", "text": tr("More towns need supplies. Let's upgrade the rocket at the workbench.")}
 	if d.get("type") == "river":
 		if id == "wend_approach" and target.get("row", []) == ["patch", Pace.UP_LIFT]:
-			cue["text"] = tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")
+			cue["text"] = tr("Let your crew lift heavy trash or buy Lift Strength II at the workbench.")
 		elif id == "wend_approach" and target.get("row", []) == ["patch", Pace.UP_SCOOP_SIZE]:
 			cue["text"] = tr("Scoop Size II grabs up to three pieces at once.")
 		elif id == "wend_approach" or d.get("bank") == "repair":
@@ -741,7 +741,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 		"clean":
 			if int(job["need"]) > 1:
 				if d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
-					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
 				if town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet)):
 					var tip := _fleet_tip(ob.world, hp, town)
 					# The recent hires can leave the wallet short. Give the
@@ -773,7 +773,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 					_:
 						line = tr("The crew can help us clear the rest of this patch.")
 						if town == "garden_row" and _can_improve_chest(hp):
-							line = tr("I'll watch the crew. You can upgrade %s at the bench.") % tr(str(Economy.upgrade_defs["compartment_size"]["name"]))
+							line = tr("Upgrade %s at the workbench while your crew cleans.") % tr(str(Economy.upgrade_defs["compartment_size"]["name"]))
 			elif town == "garden_row":
 				line = tr("I see Garden Row's Windpump! Clear one hex for our crew.")
 			elif repairing:
@@ -934,7 +934,7 @@ func _fleet_tip(world: Node, hp: HubPurpose, town: String) -> Dictionary:
 			var yard := FarYard.of(world)
 			if not _paying_load(world, fleet.crew, hub, yard.depot(hp.site) if yard else null, price, true):
 				return {"saving": true}
-		return {"topic": "fleet/backlog", "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+		return {"topic": "fleet/backlog", "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
 	if fleet.count("scoopie") < 2:
 		return {}
 	if town == "gantry_works" and int(HubPlan.peek(hp.site).get("outposts", 0)) == 0:

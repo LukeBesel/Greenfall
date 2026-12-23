@@ -3,7 +3,7 @@
   "objectives": [
     {"id": "anvil_gate", "text": "Clean 3 hexes on Anvil", "short": "Clean 3 hexes", "type": "stat", "key": "hexes_cleaned", "target": 3, "desc": "Follow the marker. Clear all the trash from each hex."},
     {"id": "tower", "text": "Build the signal tower", "type": "tower", "target": 1, "desc": "Workbench, under Base. WREN can't reach Anvil until it stands."},
-    {"id": "anvil_ingots", "text": "Sell 3 bales for Ingots", "short": "Sell 3 bales", "type": "stat", "key": "cubes_cashed", "target": 3, "desc": "Press trash into bales. The scale by the bin pays in Ingots."},
+    {"id": "anvil_ingots", "text": "Sell 3 bales for Ingots", "short": "Burn 3 bales", "type": "stat", "key": "cubes_cashed", "target": 3, "desc": "Press trash into bales. The scale by the bin pays in Ingots."},
     {"id": "anvil_bay", "text": "Build the Bot Bay", "type": "bench", "target": 2, "radio": true, "desc": "Workbench, under Base. Cinder Gate needs a crew of its own.", "lines": ["I can hear you again, Lumi. One window is lit in the head office. Someone is still at work."]},
     {"id": "anvil_hex10", "text": "Clean 10 hexes on Anvil", "short": "Clean 10 hexes", "type": "stat", "key": "hexes_cleaned", "target": 10, "radio": true, "desc": "The hexes your crew clears count too.", "lines": ["The switchboard at Cinder Gate still has one live wire. It runs to the mill."]},
     {"id": "anvil_stamp", "text": "Find one of Edwin's things", "short": "Find Edwin's things", "type": "stat", "key": "treasures_found", "target": 1, "radio": true, "desc": "It lies under the trash at Cinder Gate. Follow the marker.", "lines": ["Edwin Marsh kept the books in the head office. He left some things behind."]},
@@ -48,7 +48,7 @@
     {"id": "anvil_g_scoop", "text": "Pick up 50 pieces of trash", "short": "Pick up trash", "type": "stat", "key": "junk_scooped", "target": 50, "reward": {"cubes": 200}, "why": "Every piece you pick up is one less on Anvil."},
     {"id": "anvil_g_bale1", "text": "Press a bale on Anvil", "short": "Press a bale", "type": "stat", "key": "cubes_made", "target": 1, "reward": {"cubes": 200}, "why": "Pressed trash melts down into more Ingots than loose trash."},
     {"id": "anvil_g_perfect", "text": "Press a perfect bale", "type": "stat", "key": "perfect_cubes", "target": 1, "reward": {"cubes": 400}, "why": "A perfect bale has no gaps, so nothing is lost."},
-    {"id": "anvil_g_sell10", "text": "Sell 10 bales", "type": "stat", "key": "cubes_cashed", "target": 10, "reward": {"cubes": 800, "parts": 10}, "why": "The scale weighs your bale and melts it into Ingots."},
+    {"id": "anvil_g_sell10", "text": "Burn 10 bales", "type": "stat", "key": "cubes_cashed", "target": 10, "reward": {"cubes": 800, "parts": 10}, "why": "The scale weighs your bale and melts it into Ingots."},
     {"id": "anvil_g_earn10k", "text": "Earn 10,000 Ingots", "type": "earned", "target": 10000, "reward": {"cubes": 1000}, "why": "Everything on Anvil is built from Ingots."},
     {"id": "anvil_g_cool", "text": "Fit an Air Conditioner", "type": "upgrade", "key": "air_conditioner", "target": 1, "reward": {"cubes": 1500}, "why": "Anvil's ground is hot. An Air Conditioner keeps your casing cool."},
     {"id": "anvil_g_hex5", "text": "Clean 5 hexes", "type": "stat", "key": "hexes_cleaned", "target": 5, "reward": {"cubes": 1000}},

@@ -489,7 +489,7 @@ static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 		if ob.situation.contains("scale"):
 			break
 	var bt: Variant = ob.waypoint_target()
-	_check(ob.situation == TranslationServer.translate("Carry your bale to this base's scale by its bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
+	_check(ob.situation == TranslationServer.translate("Carry your bale to the scale by this base's bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
 		"carrying a bale here: the card says '%s', the beam stands %s m from this base's scale" % [ob.situation, "%.1f" % (bt as Vector3).distance_to(dep.global_position) if bt is Vector3 else "nowhere,"])
 	var c0: float = GameState.get_currency("cubes").to_float()
 	var sold0: int = dep.cashed

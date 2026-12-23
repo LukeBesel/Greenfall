@@ -52,7 +52,7 @@
     },
     "locker": {
       "name": "Locker",
-      "desc": "A tall steel locker by the workbench. Open it to change Lumi's look, Juno's and your robots'.",
+      "desc": "A tall steel locker by the workbench. Open it to change how Lumi, Juno and your robots look.",
       "cost": {"cubes": 600, "parts": 120},
       "pos": [-6.4, 4.6],
       "yaw_deg": 90.0

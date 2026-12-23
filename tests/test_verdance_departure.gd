@@ -901,7 +901,7 @@ func test_early_fifteen_percent_keeps_the_drive_bill_and_offers_only_small_local
 	# Near the price the player can simply ignore the offer and keep selling.
 	GameState.currencies["cubes"] = BigNum.from_float(float(cost.cubes) * 0.9)
 	assert_eq(o.bench_row(), [])
-	assert_string_contains(o.current().desc, "Sell full bales")
+	assert_string_contains(o.current().desc, "Burn full bales")
 	GameState.currencies["cubes"] = BigNum.from_float(float(cost.cubes))
 	assert_eq(o.step_target(o.current()).pos, pad.position)
 	assert_false(o.current().has("_launch_work"))
@@ -916,7 +916,7 @@ func test_early_fifteen_percent_keeps_the_drive_bill_and_offers_only_small_local
 		assert_eq(o.step_target(o.current()).to, "hex")
 		assert_eq(Economy.buy_upgrade(tool), 1)
 	assert_eq(o.bench_row(), [])
-	assert_string_contains(o.current().desc, "Sell full bales")
+	assert_string_contains(o.current().desc, "Burn full bales")
 	GameState.currencies["cubes"] = BigNum.from_float(float(cost.cubes))
 	GameState.currencies["parts"] = BigNum.from_float(float(cost.parts) - 1.0)
 	assert_eq(o.step_target(o.current()).to, "hex")
