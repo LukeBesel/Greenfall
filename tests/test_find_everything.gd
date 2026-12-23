@@ -135,11 +135,15 @@ func test_every_keepsake_is_whole_and_has_its_place() -> void:
 			ids[id] = true
 			for key: String in ["name", "note", "hint", "kind"]:
 				assert_ne(str(d.get(key, "")), "", "%s has a %s" % [id, key])
-			assert_between(int(d.get("site", -1)), 0, SphereWork.hub_count(pid) - 1, "%s lies at a base of %s" % [id, pid])
+			var from_crew: bool = d in Treasures.crew(pid)  # robots turn these up anywhere; the shelf keeps them, not the Museum
+			if from_crew:
+				assert_between(float(d.get("at", -1.0)), 0.001, 0.999, "%s turns up while %s is being cleaned" % [id, pid])
+			else:
+				assert_between(int(d.get("site", -1)), 0, SphereWork.hub_count(pid) - 1, "%s lies at a base of %s" % [id, pid])
+				assert_false(Museum.exhibit(id).is_empty(), "%s has a place in the Museum" % id)
 			var n: Node3D = TreasureProps.build(str(d.get("kind", "")))
 			assert_false(n.find_children("*", "MeshInstance3D", true, false).is_empty(), "%s has a model" % id)
 			n.free()
-			assert_false(Museum.exhibit(id).is_empty(), "%s has a place in the Museum" % id)
 
 
 func test_every_exhibit_has_a_source() -> void:
