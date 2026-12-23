@@ -156,7 +156,7 @@ func test_swept_yard_keeps_only_the_current_machine_footprints_after_repair_and_
 	GameState.flags = flags
 	GameState.world = world
 	assert_true(deck._pieces.is_empty())
-	assert_eq(_contact_at(deck, Vector3(-4.56, 0, 5.96)), 0, "swept radio")
+	assert_gt(_contact_at(deck, Vector3(-4.56, 0, 5.96)), 95, "the radio stays")
 	var anchors := site.anchors()
 	for key: String in ["bench", "depot", "bin"]:
 		assert_gt(_contact_at(deck, anchors[key][0]), 95, key)

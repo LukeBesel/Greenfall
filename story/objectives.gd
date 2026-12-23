@@ -82,9 +82,14 @@ func _ready() -> void:
 	# The three new routes replace the shared Verdance tutorial. An old
 	# numeric index has no meaning here. _catch_up restores the first unmet
 	# step from saved hub counts, clean shares and rocket tier, without rewards.
-	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v1", false):
-		GameState.flags["local_route_v1"] = true
+	# v2: the signal tower became the second step, so the index moved again.
+	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
 		step = 0
+	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
+		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
+			step += 1
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step
@@ -303,6 +308,13 @@ func _play_brief(heard := 0) -> void:
 	for i: int in range(heard, brief_lines.size()):
 		w.speak(last if i == brief_lines.size() - 1 else tr(str(brief_lines[i])), 0, true)
 	get_tree().create_timer(30.0).timeout.connect(_reveal)
+
+
+## The player asks for the goals (Juno's Goals page) while WREN is still explaining: the card comes now.
+func show_now() -> void:
+	var tut := world.get("tutorial") as Tutorial if world else null
+	if tut == null or tut.done():
+		_reveal()
 
 
 func _reveal() -> void:

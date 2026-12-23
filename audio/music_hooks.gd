@@ -97,7 +97,7 @@ func _on_district_complete(_hub: int) -> void:
 
 
 ## [tunes] The owner's songs in play: the background shuffle (unless the intro is about to take
-## over), the CDs in the rubble and the radio (N, from the first CD on).
+## over), the CDs in the rubble and the radio (J, from the first CD on).
 ## Dev: --cds=id,id grants CDs, --scratched=id,id puts scratched CDs in the case, --cd-drop makes
 ## the next cleaned hex turn up a CD.
 

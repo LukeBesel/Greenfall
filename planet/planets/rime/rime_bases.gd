@@ -488,6 +488,20 @@ static func _lantern_post(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder
 ## A geothermal bathhouse: a long pitched-roof bathhouse, three pools in sinter rims (frozen
 ## over, then steaming turquoise), a boardwalk with lanterns, the spring tank on legs feeding the
 ## pools through a lagged pipe, a changing hut, towel racks.
+## A water tank on four legs with a ladder: the springs' and the glasshouse's landmark.
+static func _water_tank(s: RimeHubSite, a: KitMesh.Builder, x: float, z: float, paint: String) -> Vector3:
+	var tk: Vector3 = G(s, x, z)
+	KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(paint), a.state)
+	for k: int in 4:
+		var ang: float = TAU * (k + 0.5) / 4.0
+		TideProps.pipe(a, tk, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.3 + Vector3(0, -0.2, 0), Vector3(cos(ang), 0, sin(ang)) * 1.0 + Vector3(0, 1.9, 0), 0.1, M("steel"), 6)
+	TideProps.ladder(a, tk, Basis(), Vector3(0, 0.0, 1.6), Vector3(0, 5.0, 1.6), 0.5, Vector3(0, 0, 1), M("steel"))
+	TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, 5.2, 0), 1.6)
+	foot(s, tk, 2.2)
+	s.mark_landmark("water_tower", tk, 5.2, 3.2)
+	return tk
+
+
 static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var pm := ShaderMaterial.new()
 	pm.shader = RimeHubSite.POOL_SHADER
@@ -531,14 +545,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 		var q: Vector3 = L(s, [-9.0, -13.4, -13.6, 9.0, 9.5][k], [5.8, 8.0, 11.5, -6.6, 10.4][k])
 		_lantern_post(s, a, g, q, 2.0)
 	# Spring tank on legs by the changing hut, lagged pipe to the big pool.
-	var tk: Vector3 = G(s, -19.5, -6.0)
-	KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(P(s, "cream", "orange")), a.state)
-	for k: int in 4:
-		var ang: float = TAU * (k + 0.5) / 4.0
-		TideProps.pipe(a, tk, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.3 + Vector3(0, -0.2, 0), Vector3(cos(ang), 0, sin(ang)) * 1.0 + Vector3(0, 1.9, 0), 0.1, M("steel"), 6)
-	TideProps.ladder(a, tk, Basis(), Vector3(0, 0.0, 1.6), Vector3(0, 5.0, 1.6), 0.5, Vector3(0, 0, 1), M("steel"))
-	TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, 5.2, 0), 1.6)
-	foot(s, tk, 2.2)
+	var tk: Vector3 = _water_tank(s, a, -19.5, -6.0, P(s, "cream", "orange"))
 	_trestle_run(s, a, [[-19.5, -4.0], [-20.0, 1.5], [-18.5, 4.0]], 0.7, 0.18, P(s, "red", "ledger"))
 	s._steam_at(tk + Vector3(0, 5.2, 0), 0.4)
 	# Towel racks and a bench by the pools (restored), frozen-in junk at the rims (ruin).
@@ -567,6 +574,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 ## yard, its drawworks shed, two drill-pipe racks, fuel sledges lined up, a mud tank.
 static func _derrick(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var o: Vector3 = _derrick_tower(s, a, r, g, f, -15.0, -16.0, 0.4, 30.0)
+	s.mark_landmark("crane", o, 30.0, 6.5)
 	_cab(s, a, g, f, -6.5, -19.5, 0.1, Vector3(5.5, 2.7, 3.2), P(s, "orange", "teal"))  # drawworks shed
 	TideProps.pipe(a, Vector3.ZERO, Basis(), L(s, -8.5, -18.5) + Vector3(0, s.ground_y(L(s, -8.5, -18.5).x, L(s, -8.5, -18.5).z) + 3.0, 0), o + Vector3(0, 30.5, 0), 0.04, M("dark"), 4)
 	_pipe_rack(s, a, 16.0, -6.0, 1.2, 8.0)
@@ -686,6 +694,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	_light(g, tw + Vector3(0, th + 0.9, 0), 14.0, 2.0)
 	TideProps.ladder(a, tw, Basis(), Vector3(0, 0, 1.4), Vector3(0, th, 1.0), 0.5, Vector3(0, 0, 1), M("timber2"))
 	TideProps.solid_cyl(s._groups["always"], tw, Basis(), Vector3.ZERO, Vector3(0, th + 2.0, 0), 1.5)
+	s.mark_landmark("lighthouse", tw, th + 2.1, 3.2)
 	foot(s, tw, 2.2)
 	# Shore camp: a gear cabin, an auger sled, a fish-drying rack.
 	_cab(s, a, g, f, -15.0, -10.0, 0.5, Vector3(6.0, 2.6, 3.4), P(s, "teal", "red"))
@@ -787,6 +796,7 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	s._steam_at(st + Vector3(0, 18.0, 0), 0.5)
 	TideProps.solid_cyl(s._groups["always"], st, Basis(), Vector3.ZERO, Vector3(0, 17.0, 0), 1.3)
 	foot(s, st, 1.6)
+	s.mark_landmark("smokestack", st, 17.5, 3.2)
 	_trestle_run(s, a, [[14.5, -8.0], [12.0, -14.0], [6.5, -17.0], [6.5, -18.8]], 2.6, 0.26, P(s, "red", "orange"))
 	_trestle_run(s, a, [[15.0, -7.0], [12.5, -13.2], [7.0, -16.2], [7.4, -19.2]], 2.0, 0.18, "cream")
 	# Fuel: a horizontal fuel tank, a drum yard, a fuel sledge.
@@ -835,6 +845,7 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 	var toward := wh - o
 	bs = Basis(Vector3.UP, atan2(toward.x, toward.z))
 	var ht: float = 17.0
+	s.mark_landmark("crane", o, ht + 4.0, 9.6)
 	var steel := M("steel")
 	var paint := M(P(s, "#a5692f", "#913933"))
 	for sd: float in [-1.0, 1.0]:
@@ -1039,6 +1050,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	TideProps.solid_box(s._groups["always"], wh, Basis(), Vector3(0, 1.3, 0), Vector3(2.2, 2.6, 2.2))
 	foot(s, wh, 1.8)
 	s._steam_at(wh + Vector3(0, 3.0, 0), 0.4)
+	_water_tank(s, a, 20.5, -9.5, P(s, "teal", "cream"))
 	_trestle_run(s, a, [[16.0, -6.5], [13.0, -14.0], [10.5, -18.0]], 1.2, 0.2, "cream")
 	_trestle_run(s, a, [[-3.5, -21.0], [-9.5, -15.5], [-11.0, -12.0]], 1.2, 0.2, "cream")
 	_shed(s, a, g, f, 16.5, 4.0, -1.6, Vector3(4.0, 2.6, 3.2), P(s, "olive", "plum"), "cream")  # potting shed
@@ -1113,6 +1125,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	parked.y += 0.2 - s.ground_y(parked.x, parked.z)
 	s._snowcat(a, g, parked, Y(s, 0.0), P(s, "orange", "red"))
 	s._snowcat(a, g, L(s, 16.5, 4.5), Y(s, 2.7), P(s, "ledger", "teal"))
+	s.mark_landmark("old_bus", L(s, 16.5, 4.5), 3.2, 3.6)
 	foot(s, L(s, 16.5, 4.5), 2.6)
 	s._snowcat(a, g, L(s, -14.5, 14.0), Y(s, -0.6), P(s, "red", "ledger"))
 	foot(s, L(s, -14.5, 14.0), 2.6)
@@ -1187,6 +1200,7 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	# Tall lattice mast with a beacon; a second small antenna on the hut.
 	var mp: Vector3 = L(s, 16.0, -11.0)
 	s._mast(a, g, mp, 24.0)
+	s.mark_landmark("radio_mast", mp, 24.0, 2.5)
 	foot(s, mp, 2.0)
 	# Equipment hut: cabin with an aircon box, cable trays to the dish and mast.
 	_cab(s, a, g, f, 16.0, 8.0, -1.3, Vector3(6.5, 2.8, 3.6), P(s, "cream", "orange"))

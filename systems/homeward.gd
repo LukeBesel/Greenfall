@@ -16,7 +16,6 @@ extends RefCounted
 ## Pure helpers (tests): planet_pct, system_pct, can_reach, drive_blocker.
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
-const PATH: String = "res://data/homeward.json"
 ## Rocket targets below this are planets (-100 - planet index); HOME is the launch to the Cradle.
 const PLANET_BASE: int = -100
 const HOME: int = -200
@@ -32,7 +31,7 @@ static var _cfg: Dictionary = {}
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
-		_cfg = Economy.read_json(PATH)
+		_cfg = PlanetFiles.homeward()
 	return _cfg
 
 

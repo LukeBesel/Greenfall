@@ -1,7 +1,7 @@
 class_name StoryArc
 extends RefCounted
 ## The Homeward rocket needs fuel and drive power. Every planet in data/homeward.json's order has a story block in
-## data/story_arc.json: what it gives toward home, its one-line reason to go, its open question,
+## data/story_arc.json or data/planets/<id>/story.json: what it gives toward home, its one-line reason to go, its open question,
 ## and WREN's lines on arrival and on leaving. Read generically: no planet-specific code.
 ##
 ## A planet's gift is earned once, at its exit beat (the moment its way onward opens: the
@@ -9,14 +9,12 @@ extends RefCounted
 ## Homeward beat "<id>_exit" (Verdance's is the older "verdance_exit", so old saves keep it).
 ## Pure helpers for tests: meter_of, format_meter, gives_of.
 
-const PATH: String = "res://data/story_arc.json"
-
 static var _cfg: Dictionary = {}
 
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
-		_cfg = Economy.read_json(PATH)
+		_cfg = PlanetFiles.story()
 	return _cfg
 
 

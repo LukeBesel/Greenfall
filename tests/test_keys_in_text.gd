@@ -1,6 +1,6 @@
 extends GutTest
 ## [v9d] Player text never names a key: "press E", "(H)", "LMB" read wrong after a rebind and on a
-## pad. Key names go through the binding glyphs ({interact}, {garden_mode}, ... filled in by
+## pad. Key names go through the binding glyphs ({interact}, {open_juno}, ... filled in by
 ## Objectives.glyphs / Tutorial.glyphs). Interact prompts that start with "E   " are fine: the HUD
 ## swaps that E for the binding (ui/hud.gd _prompt_text).
 

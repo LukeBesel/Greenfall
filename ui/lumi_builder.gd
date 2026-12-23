@@ -839,7 +839,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		_done()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_upgrades"):
+	elif event.is_action_pressed("open_globe"):
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
 		var i: int = maxi(0, _order.find(_slot))

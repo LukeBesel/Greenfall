@@ -518,7 +518,7 @@ func _spot(id: int) -> Vector3:
 	var globe := sites.so.globe
 	if globe.field and globe.field.materialized[id] == 0:
 		return Vector3.ZERO
-	if sites.hinterland and sites.hinterland.is_track_cell(id):
+	if sites.is_track_cell(id):
 		return Vector3.ZERO
 	var centre := globe.terrain.ground(globe.grid.centers[id])
 	var frame := SphereGrid.frame(globe.grid.centers[id])
