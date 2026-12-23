@@ -39,3 +39,7 @@ The live Depot._swallow arc would clip these rims. On the Verdance anchors the p
 The [follow-camera views](../../production/incinerator48_game.jpg) use Verdance's real start, camera and player. The [material comparison](../../production/incinerator48_pulse.jpg) uses the same tier 3 chamber and light tween twice. First row uses current settings. Second row uses a proposed darker base, tested locally on Low with the Compatibility renderer. Set only the chamber's `plasma.albedo_color` to `Color("#05282a")` and `plasma.emission` to `Color(0.21, 0.415, 0.456)`. Leave the orange heat channel, sound, 1.4 to 3.3 to 1.4 multiplier, timing and reduced-motion handling intact. The tier and intake views use this proposed material. Treat it as a lighting trial for the lead. Measured on the captured JPEGs, 355 cyan pixels in a fixed 147 × 70 patch across the socket and cassettes averaged 195 then 196 in the stock test and 170 then 203 in the trial (8-bit Rec. 709 luma, rounded). These are relative measurements from the two Low renders. No runtime change ships here.
 
 The gameplay shots use a temporary mesh swap. The staged 0.55 m bale sits on the proposed lift path at mouth + (0, 0.205, 0). Keep the original guide beacon and pad. Leave the emission meshes off beyond the distance switch.
+
+## Low study
+
+See the [editable Low study](low/README.md) for geometry, placement and comparison renders. These sources are separate from the approved game model.

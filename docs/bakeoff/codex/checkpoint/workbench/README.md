@@ -49,3 +49,7 @@ The three loose props currently intersect the cabinet on return. A trial with co
 | Oil tin | (.205, .53, .34) |
 
 The oil tin still touches its seat by less than 1 mm just before landing. Verify with the game props. No gameplay changes made.
+
+## Low study
+
+See the [editable Low study](low/README.md) for geometry, placement and comparison renders. These sources are separate from the approved game model.

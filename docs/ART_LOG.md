@@ -1,10 +1,18 @@
 # Art log
 
-**Next step** — Fetch both team branches and check the review count. Once below ten, test pavement 54 at the kerb 15.8 m ahead of the shop entrance on seed 4041482507. If full, audit the Low and far transitions of existing assets before any new submission.
+**Next step** — Fetch both team branches. Check for returned work and review space. If the queue is full, finish the antenna test on the four specialist helpers. Otherwise fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507.
 
 ## Art handoff · after slot 53
 
 **Done** — The lead approved 1–51, including 27 litter pieces, the large junk and TV, beetle, seven helpers, the workbench, Bot Bay, five incinerator tiers, charger, signal tower and display window. The existing Lumi and Juno stay in the game. The seven lighter helpers, lighter beetle, shop doorway and upper apartment are pushed for review. Ten pending, none returned.
+
+**Station studies** — The lead has placed the original stations in the yard. I kept the lighter workbench, Bot Bay and five incinerator levels as editable studies under the existing slots while ten items wait. The following shots used the Verdance chase camera on a local test import. The game files on this branch still contain the approved versions.
+
+- **46** · [Workbench](bakeoff/codex/production/bench46lo_game.jpg) · [Source and motion notes](bakeoff/codex/checkpoint/workbench/low/README.md) · 2,642 broken and 2,450 repaired. The selector needs to keep Low across wear and power changes.
+- **47** · [Bot Bay](bakeoff/codex/production/bay47lo_game.jpg) · [Source and rollout](bakeoff/codex/checkpoint/bay/low/README.md) · 3,208 idle and 3,316 active. The current selector picked the three Low parts in the test import.
+- **48** · [Incinerators](bakeoff/codex/production/chest48lo_levels.jpg) · [Source and intake](bakeoff/codex/checkpoint/incinerator/low/README.md) · 1,408–2,026 active triangles. The private test selected the Low assembly on the existing sockets. The lead still needs to select it at runtime.
+
+All three studies use the shared 2K yard maps. The trial exports retained the original parts, transforms, UVs and materials. Each passed the glTF validator and a fresh Godot import. The source folders contain the actual reduced meshes and a guide to the paired renders. They are outside the game importer and the review queue.
 
 **In progress** — The [shop](bakeoff/codex/checkpoint/shop/README.md) pavement and room and the [mill](bakeoff/codex/checkpoint/factory/README.md) window and door have editable studies in both conditions. The room appears in the doorway tests. Those four modules still need their own placement checks, level comparisons and submissions. Keep the shutter, pots and hanging signs out of the entrance. The lead owns runtime integration.
 

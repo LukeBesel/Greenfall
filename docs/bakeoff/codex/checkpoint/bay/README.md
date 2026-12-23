@@ -32,3 +32,7 @@ The order timer at its old height intersects the badge in the live view. The tes
 ## Clearance
 
 I tested the new fittings with a combined envelope of 2,568 land robot poses and 15 Skimmer tilt samples per finish. The swept side clearance above the running surface is at least 37 mm over 128 angular intervals from −36.87° to +36.87°. The hulls on the two flanks and across the rear of the exported parts library are optional proxies. Keep the live site’s three colliders for gameplay. The early compare.jpg shows the previous deck height. The game-camera views in the art log show the finished fit.
+
+## Low study
+
+See the [editable Low study](low/README.md) for geometry, placement and comparison renders. These sources are separate from the approved game model.
