@@ -8950,5 +8950,677 @@
   "ja": "10 km移動する。",
   "pt_BR": "Percorra 10 km.",
   "zh_CN": "行进 10 公里。"
+ },
+ "%s   cut the net away": {
+  "de": "%s   das Netz losschneiden",
+  "es": "%s   cortar la red",
+  "fr": "%s   couper le filet",
+  "ja": "%s   網を切ってはずす",
+  "pt_BR": "%s   cortar a rede",
+  "zh_CN": "%s   割开渔网"
+ },
+ "%s   hang up Mr. Haddow's hat": {
+  "de": "%s   Herrn Haddows Hut aufhängen",
+  "es": "%s   colgar el sombrero del señor Haddow",
+  "fr": "%s   accrocher le chapeau de M. Haddow",
+  "ja": "%s   ハドウさんの帽子を掛ける",
+  "pt_BR": "%s   pendurar o chapéu do Sr. Haddow",
+  "zh_CN": "%s   挂上哈多先生的帽子"
+ },
+ "%s   light the stove": {
+  "de": "%s   den Ofen anzünden",
+  "es": "%s   encender la estufa",
+  "fr": "%s   allumer le poêle",
+  "ja": "%s   ストーブに火をつける",
+  "pt_BR": "%s   acender o fogão",
+  "zh_CN": "%s   点燃炉子"
+ },
+ "%s   load the young mangroves": {
+  "de": "%s   die jungen Mangroven aufladen",
+  "es": "%s   cargar los mangles jóvenes",
+  "fr": "%s   charger les jeunes palétuviers",
+  "ja": "%s   マングローブの苗を積む",
+  "pt_BR": "%s   carregar as mudas de mangue",
+  "zh_CN": "%s   装上红树苗"
+ },
+ "%s   pick up the hat": {
+  "de": "%s   den Hut aufheben",
+  "es": "%s   recoger el sombrero",
+  "fr": "%s   ramasser le chapeau",
+  "ja": "%s   帽子を拾う",
+  "pt_BR": "%s   pegar o chapéu",
+  "zh_CN": "%s   捡起帽子"
+ },
+ "%s   plant the mangrove": {
+  "de": "%s   die Mangrove pflanzen",
+  "es": "%s   plantar el mangle",
+  "fr": "%s   planter le palétuvier",
+  "ja": "%s   マングローブを植える",
+  "pt_BR": "%s   plantar o mangue",
+  "zh_CN": "%s   种下红树"
+ },
+ "%s   set the deck chair up": {
+  "de": "%s   den Liegestuhl aufstellen",
+  "es": "%s   montar la tumbona",
+  "fr": "%s   déplier la chaise longue",
+  "ja": "%s   デッキチェアを立てる",
+  "pt_BR": "%s   armar a espreguiçadeira",
+  "zh_CN": "%s   支起躺椅"
+ },
+ "%s   stand the sign up": {
+  "de": "%s   das Schild aufstellen",
+  "es": "%s   levantar el cartel",
+  "fr": "%s   redresser le panneau",
+  "ja": "%s   看板を立てる",
+  "pt_BR": "%s   levantar a placa",
+  "zh_CN": "%s   立起牌子"
+ },
+ "A tray of them waits on the landing at North Quay. The mail boat comes along.": {
+  "de": "Eine Kiste davon wartet auf dem Landeplatz am Nordkai. Das Postboot kommt mit.",
+  "es": "Una bandeja espera en la plataforma del Muelle Norte. El barco correo te acompaña.",
+  "fr": "Un plateau de jeunes plants attend sur l'aire du Quai Nord. Le bateau postal t'accompagne.",
+  "ja": "苗のトレイが北の岸壁の着陸パッドにあるよ。郵便船も一緒に行く。",
+  "pt_BR": "Uma bandeja delas espera na plataforma do Cais Norte. O barco do correio vai junto.",
+  "zh_CN": "一盘树苗放在北码头的着陆平台上。邮船会一起去。"
+ },
+ "A turtle comes ashore here every spring. She makes no noise at all, and she is still the best company I have had this year.\n\nI mend my net so that it never catches her. If it has torn loose again, please cut it away. She knows the way from there.\n\nA. Haddow": {
+  "de": "Jedes Frühjahr kommt hier eine Schildkröte an Land. Sie macht überhaupt keinen Lärm, und doch ist sie die beste Gesellschaft, die ich dieses Jahr hatte.\n\nIch flicke mein Netz, damit sie sich nie darin verfängt. Falls es sich wieder losgerissen hat, schneiden Sie es bitte weg. Von da an kennt sie den Weg.\n\nA. Haddow",
+  "es": "Cada primavera una tortuga sale a tierra aquí. No hace ningún ruido y, aun así, es la mejor compañía que he tenido este año.\n\nRemiendo mi red para que nunca la atrape. Si se ha vuelto a soltar, haga el favor de cortarla. Desde ahí, ella conoce el camino.\n\nA. Haddow",
+  "fr": "Chaque printemps, une tortue vient à terre ici. Elle ne fait aucun bruit, et c'est pourtant la meilleure compagnie que j'aie eue cette année.\n\nJe raccommode mon filet pour qu'il ne la prenne jamais. S'il s'est encore détaché, veuillez le couper. Elle connaît le chemin à partir de là.\n\nA. Haddow",
+  "ja": "毎年春になると、ここに1匹のウミガメが上がってきます。物音ひとつ立てませんが、それでも今年いちばんの話し相手でした。\n\n彼女がかからぬよう、網はいつも繕っています。もしまた外れていたら、どうか切ってやってください。そこから先の道は、彼女が知っています。\n\nA・ハドウ",
+  "pt_BR": "Toda primavera, uma tartaruga vem à terra aqui. Ela não faz barulho nenhum e, ainda assim, é a melhor companhia que tive este ano.\n\nRemendo a minha rede para que nunca a prenda. Se ela tiver se soltado de novo, faça o favor de cortá-la. Dali em diante, a tartaruga conhece o caminho.\n\nA. Haddow",
+  "zh_CN": "每年春天，都有一只海龟在这里上岸。她一点声音也没有，却是我今年最好的伴。\n\n我一直补着渔网，免得缠住她。如果网又松脱了，请把它割开。剩下的路她认得。\n\nA. 哈多"
+ },
+ "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters.": {
+  "de": "A. Haddow. Das ist der Mann, der sich über die Möwen beschwert hat. Auf der nächsten Insel steht seine Handschrift, in sehr großen Buchstaben.",
+  "es": "A. Haddow. Es el hombre que se quejó de las gaviotas. En el islote siguiente está su letra, en tamaño muy grande.",
+  "fr": "A. Haddow. C'est l'homme qui s'était plaint des mouettes. Sur l'îlot suivant, on voit son écriture, en très grandes lettres.",
+  "ja": "A・ハドウ。カモメに苦情を言っていた人だ。次の小島に、その人の字があるよ。とても大きな字で。",
+  "pt_BR": "A. Haddow. É o homem que reclamou das gaivotas. A próxima ilhota tem a letra dele, em tamanho bem grande.",
+  "zh_CN": "A. 哈多。就是投诉海鸥的那个人。下一座小岛上有他的笔迹，字写得非常大。"
+ },
+ "All five islets are planted. The roots keep them clean from now on.": {
+  "de": "Alle fünf kleinen Inseln sind bepflanzt. Ab jetzt halten die Wurzeln sie sauber.",
+  "es": "Los cinco islotes están plantados. A partir de ahora, las raíces los mantienen limpios.",
+  "fr": "Les cinq îlots sont plantés. Désormais, les racines les gardent propres.",
+  "ja": "5つの小島ぜんぶに植え終わったよ。これからは根っこがきれいに保ってくれる。",
+  "pt_BR": "As cinco ilhotas estão plantadas. De agora em diante, as raízes as mantêm limpas.",
+  "zh_CN": "五座小岛都种好了。从现在起，树根会让它们保持干净。"
+ },
+ "Bring Mr. Haddow's hat back to North Quay": {
+  "de": "Bring Herrn Haddows Hut zurück zum Nordkai",
+  "es": "Lleva el sombrero del señor Haddow de vuelta al Muelle Norte",
+  "fr": "Rapporte le chapeau de M. Haddow au Quai Nord",
+  "ja": "ハドウさんの帽子を北の岸壁へ返そう",
+  "pt_BR": "Leve o chapéu do Sr. Haddow de volta ao Cais Norte",
+  "zh_CN": "把哈多先生的帽子送回北码头"
+ },
+ "Chair Islet": {
+  "de": "Stuhlinsel",
+  "es": "Islote de la Silla",
+  "fr": "Îlot de la Chaise",
+  "ja": "椅子の小島",
+  "pt_BR": "Ilhota da Cadeira",
+  "zh_CN": "椅子小岛"
+ },
+ "Clear the marked hex. A beam from the bridge is under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter liegt ein Träger der Brücke.",
+  "es": "Limpia el hexágono marcado. Debajo hay una viga del puente.",
+  "fr": "Nettoie l'hexagone indiqué. Une poutre du pont est dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下に橋の鉄骨があるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Uma viga da ponte está embaixo.",
+  "zh_CN": "清理标记的六角格。下面有桥的一根钢梁。"
+ },
+ "Clear the marked hex. One of the wheel's buckets is under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter liegt eine Schaufel des Rads.",
+  "es": "Limpia el hexágono marcado. Debajo hay un cangilón de la rueda.",
+  "fr": "Nettoie l'hexagone indiqué. Un godet de la roue est dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下にホイールのバケットがあるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Uma das caçambas da roda está embaixo.",
+  "zh_CN": "清理标记的六角格。下面有斗轮的一个矿斗。"
+ },
+ "Clear the marked hex. The potters left bricks under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter haben die Töpfer Ziegel liegen lassen.",
+  "es": "Limpia el hexágono marcado. Los alfareros dejaron ladrillos debajo.",
+  "fr": "Nettoie l'hexagone indiqué. Les potiers ont laissé des briques dessous.",
+  "ja": "印の付いたヘックスを片付けよう。その下に陶工が残したレンガがあるよ。",
+  "pt_BR": "Limpe o hexágono marcado. Os oleiros deixaram tijolos embaixo.",
+  "zh_CN": "清理标记的六角格。陶工在下面留了一些砖。"
+ },
+ "Day nine without neighbours.\n\nIt rained. The stove works. I said good morning to the kettle and caught myself waiting for an answer.\n\nIt is very quiet.\n\nA. Haddow": {
+  "de": "Tag neun ohne Nachbarn.\n\nEs hat geregnet. Der Ofen funktioniert. Ich habe dem Kessel Guten Morgen gesagt und mich dabei ertappt, wie ich auf eine Antwort wartete.\n\nEs ist sehr still.\n\nA. Haddow",
+  "es": "Noveno día sin vecinos.\n\nHa llovido. La estufa funciona. Le di los buenos días a la tetera y me sorprendí esperando una respuesta.\n\nHay mucho silencio.\n\nA. Haddow",
+  "fr": "Neuvième jour sans voisins.\n\nIl a plu. Le poêle fonctionne. J'ai dit bonjour à la bouilloire et je me suis surpris à attendre une réponse.\n\nC'est très calme.\n\nA. Haddow",
+  "ja": "隣人のいない生活、9日目。\n\n雨。ストーブは使えます。やかんにおはようと言い、返事を待っている自分に気づきました。\n\nとても静かです。\n\nA・ハドウ",
+  "pt_BR": "Nono dia sem vizinhos.\n\nChoveu. O fogão funciona. Dei bom-dia à chaleira e me peguei esperando uma resposta.\n\nEstá muito silencioso.\n\nA. Haddow",
+  "zh_CN": "没有邻居的第九天。\n\n下雨了。炉子能用。我对水壶说了声早安，然后发现自己竟在等它回答。\n\n非常安静。\n\nA. 哈多"
+ },
+ "Find the bridge's steel beams: %d / %d": {
+  "de": "Finde die Stahlträger der Brücke: %d / %d",
+  "es": "Encuentra las vigas de acero del puente: %d / %d",
+  "fr": "Retrouve les poutres d'acier du pont : %d / %d",
+  "ja": "橋の鉄骨を見つけよう：%d / %d",
+  "pt_BR": "Encontre as vigas de aço da ponte: %d / %d",
+  "zh_CN": "找到桥的钢梁：%d / %d"
+ },
+ "Find the wheel's lost buckets: %d / %d": {
+  "de": "Finde die verlorenen Schaufeln des Rads: %d / %d",
+  "es": "Encuentra los cangilones perdidos de la rueda: %d / %d",
+  "fr": "Retrouve les godets perdus de la roue : %d / %d",
+  "ja": "ホイールのなくなったバケットを見つけよう：%d / %d",
+  "pt_BR": "Encontre as caçambas perdidas da roda: %d / %d",
+  "zh_CN": "找回斗轮丢失的矿斗：%d / %d"
+ },
+ "Five buckets, all back in a row. The wheel can dig again.": {
+  "de": "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann wieder graben.",
+  "es": "Cinco cangilones, todos en fila otra vez. La rueda ya puede volver a excavar.",
+  "fr": "Cinq godets, tous de nouveau alignés. La roue peut recommencer à creuser.",
+  "ja": "バケットが5つ、またきれいに並んだ。これでホイールはまた掘れるね。",
+  "pt_BR": "Cinco caçambas, todas em fila de novo. A roda já pode voltar a escavar.",
+  "zh_CN": "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+ },
+ "Five islets are green, and their roots keep the sea clean.": {
+  "de": "Fünf kleine Inseln sind grün, und ihre Wurzeln halten das Meer sauber.",
+  "es": "Cinco islotes están verdes y sus raíces mantienen limpio el mar.",
+  "fr": "Cinq îlots sont verts, et leurs racines gardent la mer propre.",
+  "ja": "5つの小島が緑になり、根っこが海をきれいに保っている。",
+  "pt_BR": "Cinco ilhotas estão verdes, e suas raízes mantêm o mar limpo.",
+  "zh_CN": "五座小岛绿了，它们的根让大海保持干净。"
+ },
+ "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair.": {
+  "de": "Folge den Schwimmern und geh an Land. Mach jedes markierte Hexfeld sauber, pflanze dort eine Mangrove und sieh dir den Liegestuhl an.",
+  "es": "Sigue los flotadores y baja a tierra. Limpia cada hexágono marcado, planta allí un mangle y échale un vistazo a la tumbona.",
+  "fr": "Suis les flotteurs et va à terre. Nettoie chaque hexagone indiqué, plantes-y un palétuvier et regarde la chaise longue.",
+  "ja": "浮きをたどって上陸しよう。印の付いたヘックスを片付けて、そこにマングローブを植える。デッキチェアも見てみよう。",
+  "pt_BR": "Siga as boias e desça em terra. Limpe cada hexágono marcado, plante um mangue ali e dê uma olhada na espreguiçadeira.",
+  "zh_CN": "跟着浮标走，然后上岸。清理每个标记的六角格，在那里种一棵红树，再看看那把躺椅。"
+ },
+ "Four islets planted. The turtle is back in the water.": {
+  "de": "Vier kleine Inseln sind bepflanzt. Die Schildkröte ist wieder im Wasser.",
+  "es": "Cuatro islotes plantados. La tortuga ha vuelto al agua.",
+  "fr": "Quatre îlots plantés. La tortue est retournée à l'eau.",
+  "ja": "小島4つに植え終わったよ。ウミガメは海に帰った。",
+  "pt_BR": "Quatro ilhotas plantadas. A tartaruga voltou para a água.",
+  "zh_CN": "四座小岛种好了。海龟回到水里了。"
+ },
+ "Hat Islet": {
+  "de": "Hutinsel",
+  "es": "Islote del Sombrero",
+  "fr": "Îlot du Chapeau",
+  "ja": "帽子の小島",
+  "pt_BR": "Ilhota do Chapéu",
+  "zh_CN": "帽子小岛"
+ },
+ "I give up.\n\nA gull has nested in my hat. Three eggs. For a week I have been walking on tiptoe so as not to wake them.\n\nI am going home to plant trees along the quay. Gulls need somewhere to sit. They will be noisy. I believe I have missed it.\n\nA. Haddow": {
+  "de": "Ich gebe auf.\n\nEine Möwe hat in meinem Hut genistet. Drei Eier. Seit einer Woche gehe ich auf Zehenspitzen, um sie nicht zu wecken.\n\nIch gehe nach Hause und pflanze Bäume am Kai entlang. Möwen brauchen einen Platz zum Sitzen. Sie werden laut sein. Ich glaube, das hat mir gefehlt.\n\nA. Haddow",
+  "es": "Me rindo.\n\nUna gaviota ha anidado en mi sombrero. Tres huevos. Llevo una semana andando de puntillas para no despertarlos.\n\nMe voy a casa a plantar árboles a lo largo del muelle. Las gaviotas necesitan un sitio donde posarse. Harán ruido. Creo que lo he echado de menos.\n\nA. Haddow",
+  "fr": "Je renonce.\n\nUne mouette a fait son nid dans mon chapeau. Trois œufs. Depuis une semaine, je marche sur la pointe des pieds pour ne pas les réveiller.\n\nJe rentre planter des arbres le long du quai. Il faut bien que les mouettes se posent quelque part. Elles seront bruyantes. Je crois que cela m'a manqué.\n\nA. Haddow",
+  "ja": "降参です。\n\nカモメが私の帽子に巣を作りました。卵が3つ。起こさぬよう、この1週間つま先立ちで歩いています。\n\n家に帰り、岸壁に木を植えます。カモメにも止まる場所が要りますから。さぞやかましいことでしょう。どうやら、それが恋しかったようです。\n\nA・ハドウ",
+  "pt_BR": "Eu desisto.\n\nUma gaivota fez ninho no meu chapéu. Três ovos. Há uma semana ando na ponta dos pés para não acordá-los.\n\nVou para casa plantar árvores ao longo do cais. As gaivotas precisam de um lugar para pousar. Farão barulho. Creio que senti falta disso.\n\nA. Haddow",
+  "zh_CN": "我认输。\n\n一只海鸥在我的帽子里筑了巢。三个蛋。这一周我走路都轻手轻脚，生怕吵醒它们。\n\n我要回家，沿着码头种树。海鸥总得有地方落脚。它们会很吵。我想，我是怀念那声音了。\n\nA. 哈多"
+ },
+ "Inside the kettle": {
+  "de": "Im Kessel",
+  "es": "Dentro de la tetera",
+  "fr": "Dans la bouilloire",
+  "ja": "やかんの中",
+  "pt_BR": "Dentro da chaleira",
+  "zh_CN": "水壶里"
+ },
+ "It belongs on the landing at the quay, by the trees he planted.": {
+  "de": "Er gehört an den Landeplatz am Kai, zu den Bäumen, die Herr Haddow gepflanzt hat.",
+  "es": "Su sitio está en la plataforma del muelle, junto a los árboles que él plantó.",
+  "fr": "Sa place est sur l'aire du quai, près des arbres qu'il a plantés.",
+  "ja": "置き場所は岸壁の着陸パッド、ハドウさんが植えた木のそばだよ。",
+  "pt_BR": "O lugar dele é na plataforma do cais, junto às árvores que ele plantou.",
+  "zh_CN": "它该放在码头的着陆平台边，挨着他种的那些树。"
+ },
+ "It is only a short way to the next one. He did not get far from those gulls.": {
+  "de": "Bis zur nächsten ist es nicht weit. Sehr weit ist er vor den Möwen nicht geflohen.",
+  "es": "El siguiente está muy cerca. No llegó muy lejos de esas gaviotas.",
+  "fr": "Le suivant est tout près. Il ne s'est pas beaucoup éloigné de ces mouettes.",
+  "ja": "次の島まではすぐだよ。カモメから、あまり遠くへは行けなかったんだね。",
+  "pt_BR": "A próxima fica pertinho. Ele não foi muito longe daquelas gaivotas.",
+  "zh_CN": "下一座很近。他没能躲开那些海鸥多远。"
+ },
+ "It lies close by. Clear the marked hexes, plant, and see to the stove.": {
+  "de": "Sie liegt ganz in der Nähe. Mach die markierten Hexfelder sauber, pflanze und kümmere dich um den Ofen.",
+  "es": "Está muy cerca. Limpia los hexágonos marcados, planta y ocúpate de la estufa.",
+  "fr": "Il est tout proche. Nettoie les hexagones indiqués, plante, et occupe-toi du poêle.",
+  "ja": "すぐ近くだよ。印の付いたヘックスを片付けて、植えて、ストーブも見てあげよう。",
+  "pt_BR": "Fica bem perto. Limpe os hexágonos marcados, plante e cuide do fogão.",
+  "zh_CN": "就在附近。清理标记的六角格，种树，再看看炉子。"
+ },
+ "It lies on the water off your first base. Follow the marker and press E.": {
+  "de": "Es liegt vor deiner ersten Basis auf dem Wasser. Folge der Markierung und drück E.",
+  "es": "Está en el agua, frente a tu primera base. Sigue el marcador y pulsa E.",
+  "fr": "Il est sur l'eau, au large de ta première base. Suis le repère et appuie sur E.",
+  "ja": "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。",
+  "pt_BR": "Ele está na água, em frente à sua primeira base. Siga o marcador e aperte E.",
+  "zh_CN": "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
+ },
+ "Kettle Islet": {
+  "de": "Kesselinsel",
+  "es": "Islote de la Tetera",
+  "fr": "Îlot de la Bouilloire",
+  "ja": "やかんの小島",
+  "pt_BR": "Ilhota da Chaleira",
+  "zh_CN": "水壶小岛"
+ },
+ "Load the young mangroves at North Quay": {
+  "de": "Lade die jungen Mangroven am Nordkai auf",
+  "es": "Carga los mangles jóvenes en el Muelle Norte",
+  "fr": "Charge les jeunes palétuviers au Quai Nord",
+  "ja": "北の岸壁でマングローブの苗を積もう",
+  "pt_BR": "Carregue as mudas de mangue no Cais Norte",
+  "zh_CN": "在北码头装上红树苗"
+ },
+ "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit.": {
+  "de": "Mangroven wandern, Lumi. Sehr langsam. Tragen wir sie das erste Stück.",
+  "es": "Los mangles caminan, Lumi. Muy despacio. Llevémoslos el primer trecho.",
+  "fr": "Les palétuviers marchent, Lumi. Très lentement. Portons-les au début.",
+  "ja": "マングローブは歩くんだよ、Lumi。とてもゆっくりね。最初だけ運んであげよう。",
+  "pt_BR": "Os mangues andam, Lumi. Bem devagar. Vamos carregá-los no começo.",
+  "zh_CN": "红树会走路，Lumi。走得很慢。最开始这一段，我们来送它们。"
+ },
+ "Mr. Haddow's hat hangs on the quay. A gull is already looking at it.": {
+  "de": "Herrn Haddows Hut hängt am Kai. Eine Möwe schaut ihn sich schon an.",
+  "es": "El sombrero del señor Haddow cuelga en el muelle. Una gaviota ya lo está mirando.",
+  "fr": "Le chapeau de M. Haddow est accroché sur le quai. Une mouette le regarde déjà.",
+  "ja": "ハドウさんの帽子は岸壁に掛かった。もうカモメが1羽、じっと見てるよ。",
+  "pt_BR": "O chapéu do Sr. Haddow está pendurado no cais. Uma gaivota já está de olho nele.",
+  "zh_CN": "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
+ },
+ "Not one squeak left. The engines can roll out now.": {
+  "de": "Kein Quietschen mehr. Die Loks können jetzt hinausrollen.",
+  "es": "Ni un chirrido. Las locomotoras ya pueden salir.",
+  "fr": "Plus un seul grincement. Les locomotives peuvent sortir maintenant.",
+  "ja": "もうどこもきしまない。機関車はいつでも出発できるよ。",
+  "pt_BR": "Nem um rangido. As locomotivas já podem sair.",
+  "zh_CN": "一点吱嘎声都没有了。机车可以开出去了。"
+ },
+ "Notice.\n\nThe gulls have found me. I counted two on Monday and nineteen on Tuesday. I did not give them my lunch. They took it.\n\nI am moving to the next islet. This sign stays here to tell them off.\n\nA. Haddow": {
+  "de": "Bekanntmachung.\n\nDie Möwen haben mich gefunden. Am Montag zählte ich zwei, am Dienstag neunzehn. Ich habe ihnen mein Mittagessen nicht gegeben. Sie haben es sich genommen.\n\nIch ziehe auf die nächste kleine Insel. Dieses Schild bleibt hier und weist sie zurecht.\n\nA. Haddow",
+  "es": "Aviso.\n\nLas gaviotas me han encontrado. El lunes conté dos y el martes, diecinueve. No les di mi almuerzo. Se lo llevaron.\n\nMe traslado al islote siguiente. Este cartel se queda aquí para reprenderlas.\n\nA. Haddow",
+  "fr": "Avis.\n\nLes mouettes m'ont retrouvé. J'en ai compté deux lundi et dix-neuf mardi. Je ne leur ai pas donné mon déjeuner. Elles l'ont pris.\n\nJe déménage sur l'îlot suivant. Ce panneau reste ici pour les réprimander.\n\nA. Haddow",
+  "ja": "告知\n\nカモメに見つかりました。月曜に2羽、火曜に19羽。昼食を分けた覚えはありません。取られたのです。\n\n次の小島へ移ります。この看板は、カモメに注意するため残しておきます。\n\nA・ハドウ",
+  "pt_BR": "Aviso.\n\nAs gaivotas me encontraram. Contei duas na segunda-feira e dezenove na terça. Não lhes dei o meu almoço. Elas o tomaram.\n\nVou me mudar para a próxima ilhota. Esta placa fica aqui para repreendê-las.\n\nA. Haddow",
+  "zh_CN": "告示\n\n海鸥找到我了。星期一我数到两只，星期二十九只。我没有把午饭给它们。是它们抢走的。\n\n我将搬往下一座小岛。此牌留在这里训斥它们。\n\nA. 哈多"
+ },
+ "Oil the engine wheels: %d / %d": {
+  "de": "Öle die Räder der Loks: %d / %d",
+  "es": "Engrasa las ruedas de las locomotoras: %d / %d",
+  "fr": "Huile les roues des locomotives : %d / %d",
+  "ja": "機関車の車輪に油をさそう：%d / %d",
+  "pt_BR": "Lubrifique as rodas das locomotivas: %d / %d",
+  "zh_CN": "给机车的车轮上油：%d / %d"
+ },
+ "On the back of the sign": {
+  "de": "Auf der Rückseite des Schilds",
+  "es": "En el reverso del cartel",
+  "fr": "Au dos du panneau",
+  "ja": "看板の裏",
+  "pt_BR": "No verso da placa",
+  "zh_CN": "牌子背面"
+ },
+ "On the net post": {
+  "de": "Am Netzpfosten",
+  "es": "En el poste de la red",
+  "fr": "Sur le poteau du filet",
+  "ja": "網の杭に",
+  "pt_BR": "No poste da rede",
+  "zh_CN": "网桩上的字条"
+ },
+ "One islet left. From up here I can see six stakes and one hat.": {
+  "de": "Noch eine kleine Insel. Von hier oben sehe ich sechs Pflöcke und einen Hut.",
+  "es": "Queda un islote. Desde aquí arriba veo seis estacas y un sombrero.",
+  "fr": "Plus qu'un îlot. D'ici, je vois six piquets et un chapeau.",
+  "ja": "残る小島はあと1つ。ここから見えるのは、杭が6本と、帽子が1つ。",
+  "pt_BR": "Falta uma ilhota. Daqui de cima vejo seis estacas e um chapéu.",
+  "zh_CN": "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
+ },
+ "Pinned to the deck chair": {
+  "de": "An den Liegestuhl geheftet",
+  "es": "Prendido en la tumbona",
+  "fr": "Épinglé à la chaise longue",
+  "ja": "デッキチェアに留めてあった紙",
+  "pt_BR": "Preso na espreguiçadeira",
+  "zh_CN": "别在躺椅上的字条"
+ },
+ "Plant the mangroves on Chair Islet": {
+  "de": "Pflanze die Mangroven auf der Stuhlinsel",
+  "es": "Planta los mangles en el Islote de la Silla",
+  "fr": "Plante les palétuviers sur l'îlot de la Chaise",
+  "ja": "椅子の小島にマングローブを植えよう",
+  "pt_BR": "Plante os mangues na Ilhota da Cadeira",
+  "zh_CN": "在椅子小岛种下红树"
+ },
+ "Plant the mangroves on Hat Islet": {
+  "de": "Pflanze die Mangroven auf der Hutinsel",
+  "es": "Planta los mangles en el Islote del Sombrero",
+  "fr": "Plante les palétuviers sur l'îlot du Chapeau",
+  "ja": "帽子の小島にマングローブを植えよう",
+  "pt_BR": "Plante os mangues na Ilhota do Chapéu",
+  "zh_CN": "在帽子小岛种下红树"
+ },
+ "Plant the mangroves on Kettle Islet": {
+  "de": "Pflanze die Mangroven auf der Kesselinsel",
+  "es": "Planta los mangles en el Islote de la Tetera",
+  "fr": "Plante les palétuviers sur l'îlot de la Bouilloire",
+  "ja": "やかんの小島にマングローブを植えよう",
+  "pt_BR": "Plante os mangues na Ilhota da Chaleira",
+  "zh_CN": "在水壶小岛种下红树"
+ },
+ "Plant the mangroves on Sign Islet": {
+  "de": "Pflanze die Mangroven auf der Schildinsel",
+  "es": "Planta los mangles en el Islote del Cartel",
+  "fr": "Plante les palétuviers sur l'îlot du Panneau",
+  "ja": "看板の小島にマングローブを植えよう",
+  "pt_BR": "Plante os mangues na Ilhota da Placa",
+  "zh_CN": "在牌子小岛种下红树"
+ },
+ "Plant the mangroves on Turtle Islet": {
+  "de": "Pflanze die Mangroven auf der Schildkröteninsel",
+  "es": "Planta los mangles en el Islote de la Tortuga",
+  "fr": "Plante les palétuviers sur l'îlot de la Tortue",
+  "ja": "ウミガメの小島にマングローブを植えよう",
+  "pt_BR": "Plante os mangues na Ilhota da Tartaruga",
+  "zh_CN": "在海龟小岛种下红树"
+ },
+ "Sail on, clear the marked hexes and plant. Somebody left a sign there.": {
+  "de": "Fahr weiter, mach die markierten Hexfelder sauber und pflanze. Dort hat jemand ein Schild hinterlassen.",
+  "es": "Sigue navegando, limpia los hexágonos marcados y planta. Alguien dejó un cartel allí.",
+  "fr": "Continue en mer, nettoie les hexagones indiqués et plante. Quelqu'un y a laissé un panneau.",
+  "ja": "先へ進んで、印の付いたヘックスを片付けて植えよう。誰かが看板を残していったよ。",
+  "pt_BR": "Siga navegando, limpe os hexágonos marcados e plante. Alguém deixou uma placa lá.",
+  "zh_CN": "继续航行，清理标记的六角格，然后种树。有人在那里留了一块牌子。"
+ },
+ "Sail on, clear the marked hexes and plant. Something is caught in a net there.": {
+  "de": "Fahr weiter, mach die markierten Hexfelder sauber und pflanze. Dort hat sich etwas in einem Netz verfangen.",
+  "es": "Sigue navegando, limpia los hexágonos marcados y planta. Hay algo atrapado en una red.",
+  "fr": "Continue en mer, nettoie les hexagones indiqués et plante. Quelque chose y est pris dans un filet.",
+  "ja": "先へ進んで、印の付いたヘックスを片付けて植えよう。何かが網にかかっているよ。",
+  "pt_BR": "Siga navegando, limpe os hexágonos marcados e plante. Há algo preso numa rede lá.",
+  "zh_CN": "继续航行，清理标记的六角格，然后种树。那里有什么东西被网缠住了。"
+ },
+ "Set the small rain funnels upright: %d / %d": {
+  "de": "Stell die kleinen Regentrichter auf: %d / %d",
+  "es": "Endereza los embudos pequeños: %d / %d",
+  "fr": "Redresse les petits entonnoirs à pluie : %d / %d",
+  "ja": "小さな雨のじょうごを起こそう：%d / %d",
+  "pt_BR": "Endireite os funis pequenos de chuva: %d / %d",
+  "zh_CN": "把小雨水漏斗扶正：%d / %d"
+ },
+ "Seven funnels are up again. Now it only has to rain.": {
+  "de": "Sieben Trichter stehen wieder. Jetzt muss es nur noch regnen.",
+  "es": "Siete embudos otra vez en pie. Ahora solo falta que llueva.",
+  "fr": "Sept entonnoirs sont de nouveau debout. Il n'y a plus qu'à attendre la pluie.",
+  "ja": "じょうごが7つ、また立ったよ。あとは雨を待つだけ。",
+  "pt_BR": "Sete funis de pé outra vez. Agora só falta chover.",
+  "zh_CN": "七个漏斗又立起来了。现在就等下雨了。"
+ },
+ "Seven neat stacks. The potters could start again tomorrow.": {
+  "de": "Sieben ordentliche Stapel. Die Töpfer könnten morgen wieder anfangen.",
+  "es": "Siete pilas bien ordenadas. Los alfareros podrían empezar mañana mismo.",
+  "fr": "Sept piles bien droites. Les potiers pourraient reprendre demain.",
+  "ja": "きれいな山が7つ。陶工たちは、明日からでもまた始められそうだね。",
+  "pt_BR": "Sete pilhas bem arrumadas. Os oleiros poderiam recomeçar amanhã.",
+  "zh_CN": "整整齐齐的七堆。陶工们明天就能重新开工了。"
+ },
+ "Sign Islet": {
+  "de": "Schildinsel",
+  "es": "Islote del Cartel",
+  "fr": "Îlot du Panneau",
+  "ja": "看板の小島",
+  "pt_BR": "Ilhota da Placa",
+  "zh_CN": "牌子小岛"
+ },
+ "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi.": {
+  "de": "Dann sind das seine Bäume am Kai. Erst sucht er die Stille, und dann pflanzt er den Möwen ein Zuhause. Bring ihm seinen Hut zurück, Lumi.",
+  "es": "Así que esos árboles del muelle son suyos. Tanto buscar silencio, y plantó un hogar para las gaviotas. Devuélvele su sombrero, Lumi.",
+  "fr": "Alors ce sont ses arbres, sur le quai. Tout ce calme, et il a planté une maison pour les mouettes. Rapporte-lui son chapeau, Lumi.",
+  "ja": "じゃあ、岸壁の木はあの人のだったんだ。あんなに静けさを求めて、最後はカモメの家を植えたんだね。帽子を返してあげよう、Lumi。",
+  "pt_BR": "Então aquelas árvores no cais são dele. Tanto silêncio, e ele plantou um lar para as gaivotas. Leve o chapéu de volta para ele, Lumi.",
+  "zh_CN": "原来码头上的树是他种的。躲了那么久的清静，最后却给海鸥种了一个家。把帽子还给他吧，Lumi。"
+ },
+ "Something is moving on the next islet, Lumi. Slowly. I think it needs you.": {
+  "de": "Auf der nächsten Insel bewegt sich etwas, Lumi. Langsam. Ich glaube, es braucht dich.",
+  "es": "Algo se mueve en el islote siguiente, Lumi. Despacio. Creo que te necesita.",
+  "fr": "Quelque chose bouge sur l'îlot suivant, Lumi. Lentement. Je crois qu'on a besoin de toi.",
+  "ja": "次の小島で何かが動いてるよ、Lumi。ゆっくりとね。きみの助けがいるみたいだ。",
+  "pt_BR": "Tem alguma coisa se mexendo na próxima ilhota, Lumi. Devagar. Acho que precisa de você.",
+  "zh_CN": "下一座小岛上有东西在动，Lumi。很慢。我想它需要你。"
+ },
+ "Stack the potters' bricks: %d / %d": {
+  "de": "Staple die Ziegel der Töpfer: %d / %d",
+  "es": "Apila los ladrillos de los alfareros: %d / %d",
+  "fr": "Empile les briques des potiers : %d / %d",
+  "ja": "陶工のレンガを積もう：%d / %d",
+  "pt_BR": "Empilhe os tijolos dos oleiros: %d / %d",
+  "zh_CN": "把陶工的砖堆好：%d / %d"
+ },
+ "Take the beam to the trestles by the stacks: %d / %d": {
+  "de": "Bring den Träger zu den Böcken bei den Schloten: %d / %d",
+  "es": "Lleva la viga a los caballetes junto a las chimeneas: %d / %d",
+  "fr": "Apporte la poutre aux tréteaux près des cheminées : %d / %d",
+  "ja": "鉄骨を煙突のそばの台へ運ぼう：%d / %d",
+  "pt_BR": "Leve a viga aos cavaletes ao lado das chaminés: %d / %d",
+  "zh_CN": "把钢梁送到烟囱旁的支架上：%d / %d"
+ },
+ "Take the bucket to the rack by the wheel: %d / %d": {
+  "de": "Bring die Schaufel zum Gestell am Rad: %d / %d",
+  "es": "Lleva el cangilón al soporte junto a la rueda: %d / %d",
+  "fr": "Apporte le godet au râtelier près de la roue : %d / %d",
+  "ja": "バケットをホイールのそばの棚へ運ぼう：%d / %d",
+  "pt_BR": "Leve a caçamba ao suporte ao lado da roda: %d / %d",
+  "zh_CN": "把矿斗送到斗轮旁的架子上：%d / %d"
+ },
+ "That's every beam. The bridge can be whole again.": {
+  "de": "Das sind alle Träger. Die Brücke kann wieder ganz werden.",
+  "es": "Ya están todas las vigas. El puente puede volver a estar entero.",
+  "fr": "Toutes les poutres sont là. Le pont peut redevenir entier.",
+  "ja": "鉄骨がぜんぶそろった。橋はもとどおりになれるね。",
+  "pt_BR": "São todas as vigas. A ponte pode ficar inteira de novo.",
+  "zh_CN": "钢梁都齐了。这座桥又能完整了。"
+ },
+ "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart.": {
+  "de": "Erst die entfernteste, dann arbeiten wir uns zurück. Auf der Karte heißt sie Stuhlinsel. Ich weiß nicht, warum. Es ist eine sehr kleine Karte.",
+  "es": "Primero el más lejano, y luego vamos volviendo. La carta lo llama Islote de la Silla. No sé por qué. Es una carta muy pequeña.",
+  "fr": "D'abord le plus lointain, puis nous reviendrons petit à petit. La carte l'appelle l'îlot de la Chaise. Je ne sais pas pourquoi. C'est une toute petite carte.",
+  "ja": "まずはいちばん遠い島。そこから順に戻ってこよう。海図には「椅子の小島」とある。理由はわからない。とても小さな海図なんだ。",
+  "pt_BR": "Primeiro a mais distante, depois vamos voltando. O mapa a chama de Ilhota da Cadeira. Não sei por quê. É um mapa bem pequeno.",
+  "zh_CN": "先去最远的那座，再一路往回走。海图上叫它椅子小岛。我不知道为什么。这张海图很小。"
+ },
+ "The first mangroves are in. Their roots will hold this shore together.": {
+  "de": "Die ersten Mangroven sind gepflanzt. Ihre Wurzeln halten dieses Ufer zusammen.",
+  "es": "Ya están plantados los primeros mangles. Sus raíces sujetarán esta orilla.",
+  "fr": "Les premiers palétuviers sont plantés. Leurs racines tiendront ce rivage.",
+  "ja": "最初のマングローブを植えたよ。この岸は、根っこが支えてくれる。",
+  "pt_BR": "Os primeiros mangues estão plantados. As raízes vão segurar esta margem.",
+  "zh_CN": "第一批红树种下了。它们的根会护住这片岸。"
+ },
+ "The hat": {
+  "de": "Der Hut",
+  "es": "El sombrero",
+  "fr": "Le chapeau",
+  "ja": "帽子",
+  "pt_BR": "O chapéu",
+  "zh_CN": "帽子"
+ },
+ "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind.": {
+  "de": "Die letzte, nahe am Kai. Mach die markierten Hexfelder sauber, pflanze und finde das Letzte, was Herr Haddow zurückgelassen hat.",
+  "es": "El último, cerca del muelle. Limpia los hexágonos marcados, planta y encuentra lo último que dejó el señor Haddow.",
+  "fr": "Le dernier, près du quai. Nettoie les hexagones indiqués, plante, et trouve la dernière chose que M. Haddow a laissée.",
+  "ja": "最後の島は岸壁のすぐ近く。印の付いたヘックスを片付けて植えて、ハドウさんの最後の忘れものを見つけよう。",
+  "pt_BR": "A última, perto do cais. Limpe os hexágonos marcados, plante e encontre a última coisa que o Sr. Haddow deixou para trás.",
+  "zh_CN": "最后一座，靠近码头。清理标记的六角格，种树，再找到哈多先生留下的最后一样东西。"
+ },
+ "The walking forest": {
+  "de": "Der wandernde Wald",
+  "es": "El bosque que camina",
+  "fr": "La forêt qui marche",
+  "ja": "歩く森",
+  "pt_BR": "A floresta que anda",
+  "zh_CN": "会走路的森林"
+ },
+ "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together.": {
+  "de": "Da draußen gibt es kleine Inseln, die kein Team erreicht, Lumi. Zu klein für ein Shuttle und noch voller Müll. Jemand hat eine Kiste junger Mangroven am Kai stehen lassen. Ihre Wurzeln können ein Ufer zusammenhalten.",
+  "es": "Ahí fuera hay islotes a los que ningún equipo puede llegar, Lumi. Son demasiado pequeños para un transbordador y siguen llenos de basura. Alguien dejó una bandeja de mangles jóvenes en el muelle. Sus raíces pueden sujetar una orilla.",
+  "fr": "Il y a des îlots, là-bas, qu'aucune équipe ne peut atteindre, Lumi. Trop petits pour une navette, et encore pleins de déchets. Quelqu'un a laissé un plateau de jeunes palétuviers sur le quai. Leurs racines peuvent tenir un rivage.",
+  "ja": "沖には、どのクルーも行けない小島があるんだ、Lumi。シャトルには小さすぎて、まだゴミだらけ。岸壁に、誰かがマングローブの苗のトレイを置いていったよ。その根っこは、岸をしっかり支えてくれる。",
+  "pt_BR": "Há ilhotas lá fora que nenhuma equipe alcança, Lumi. Pequenas demais para uma nave de transporte e ainda cheias de lixo. Alguém deixou uma bandeja de mudas de mangue no cais. As raízes delas conseguem segurar uma margem.",
+  "zh_CN": "外海有些小岛，哪支队伍都到不了，Lumi。太小了，穿梭机停不下，而且还满是垃圾。有人在码头上留了一盘红树苗。它们的根能护住一片岸。"
+ },
+ "Three islets planted. The kettle is singing again.": {
+  "de": "Drei kleine Inseln sind bepflanzt. Der Kessel singt wieder.",
+  "es": "Tres islotes plantados. La tetera vuelve a silbar.",
+  "fr": "Trois îlots plantés. La bouilloire chante de nouveau.",
+  "ja": "小島3つに植え終わったよ。やかんがまた歌ってる。",
+  "pt_BR": "Três ilhotas plantadas. A chaleira voltou a cantar.",
+  "zh_CN": "三座小岛种好了。水壶又唱起歌来了。"
+ },
+ "To whom it may concern,\n\nI have moved out here because of the noise. The gulls do not come this far. It is perfectly quiet.\n\nI shall stay for good.\n\nA. Haddow": {
+  "de": "An alle, die es angeht:\n\nIch bin wegen des Lärms hierhergezogen. So weit kommen die Möwen nicht. Es ist vollkommen still.\n\nIch werde für immer bleiben.\n\nA. Haddow",
+  "es": "A quien corresponda:\n\nMe he mudado aquí a causa del ruido. Las gaviotas no llegan tan lejos. El silencio es perfecto.\n\nMe quedaré para siempre.\n\nA. Haddow",
+  "fr": "À qui de droit,\n\nje me suis installé ici à cause du bruit. Les mouettes ne viennent pas jusque-là. Le calme est parfait.\n\nJ'y resterai pour de bon.\n\nA. Haddow",
+  "ja": "関係者各位\n\n騒音のため、こちらに移りました。カモメもここまでは来ません。まったくもって静かです。\n\n永住するつもりです。\n\nA・ハドウ",
+  "pt_BR": "A quem possa interessar:\n\nMudei-me para cá por causa do barulho. As gaivotas não chegam tão longe. O silêncio é perfeito.\n\nFicarei para sempre.\n\nA. Haddow",
+  "zh_CN": "敬启者：\n\n因噪音之故，本人已迁居此地。海鸥飞不到这么远。这里十分安静。\n\n本人将长住于此。\n\nA. 哈多"
+ },
+ "Turtle Islet": {
+  "de": "Schildkröteninsel",
+  "es": "Islote de la Tortuga",
+  "fr": "Îlot de la Tortue",
+  "ja": "ウミガメの小島",
+  "pt_BR": "Ilhota da Tartaruga",
+  "zh_CN": "海龟小岛"
+ },
+ "Two islets planted. The sign says NO GULLS. A gull is sitting on it.": {
+  "de": "Zwei kleine Inseln sind bepflanzt. Auf dem Schild steht: MÖWEN VERBOTEN. Eine Möwe sitzt darauf.",
+  "es": "Dos islotes plantados. El cartel dice PROHIBIDAS LAS GAVIOTAS. Hay una gaviota posada encima.",
+  "fr": "Deux îlots plantés. Le panneau dit INTERDIT AUX MOUETTES. Une mouette est posée dessus.",
+  "ja": "小島2つに植え終わったよ。看板には「カモメ禁止」。その上にカモメがとまってる。",
+  "pt_BR": "Duas ilhotas plantadas. A placa diz PROIBIDO GAIVOTAS. Há uma gaivota pousada nela.",
+  "zh_CN": "两座小岛种好了。牌子上写着“海鸥禁入”。上面正蹲着一只海鸥。"
+ },
+ "Under the hat": {
+  "de": "Unter dem Hut",
+  "es": "Debajo del sombrero",
+  "fr": "Sous le chapeau",
+  "ja": "帽子の下",
+  "pt_BR": "Debaixo do chapéu",
+  "zh_CN": "帽子下面"
+ },
+ "Young mangroves": {
+  "de": "Junge Mangroven",
+  "es": "Mangles jóvenes",
+  "fr": "Jeunes palétuviers",
+  "ja": "マングローブの苗",
+  "pt_BR": "Mudas de mangue",
+  "zh_CN": "红树苗"
+ },
+ "hang the bucket on the rack": {
+  "de": "die Schaufel ans Gestell hängen",
+  "es": "colgar el cangilón en el soporte",
+  "fr": "accrocher le godet au râtelier",
+  "ja": "バケットを棚に掛ける",
+  "pt_BR": "pendurar a caçamba no suporte",
+  "zh_CN": "把矿斗挂到架子上"
+ },
+ "lay the beam on the trestles": {
+  "de": "den Träger auf die Böcke legen",
+  "es": "poner la viga en los caballetes",
+  "fr": "poser la poutre sur les tréteaux",
+  "ja": "鉄骨を台にのせる",
+  "pt_BR": "colocar a viga nos cavaletes",
+  "zh_CN": "把钢梁放到支架上"
+ },
+ "oil the wheels": {
+  "de": "die Räder ölen",
+  "es": "engrasar las ruedas",
+  "fr": "huiler les roues",
+  "ja": "車輪に油をさす",
+  "pt_BR": "lubrificar as rodas",
+  "zh_CN": "给车轮上油"
+ },
+ "pick up the beam": {
+  "de": "den Träger aufheben",
+  "es": "recoger la viga",
+  "fr": "ramasser la poutre",
+  "ja": "鉄骨を拾う",
+  "pt_BR": "pegar a viga",
+  "zh_CN": "捡起钢梁"
+ },
+ "pick up the bucket": {
+  "de": "die Schaufel aufheben",
+  "es": "recoger el cangilón",
+  "fr": "ramasser le godet",
+  "ja": "バケットを拾う",
+  "pt_BR": "pegar a caçamba",
+  "zh_CN": "捡起矿斗"
+ },
+ "set the funnel upright": {
+  "de": "den Trichter aufstellen",
+  "es": "enderezar el embudo",
+  "fr": "redresser l'entonnoir",
+  "ja": "じょうごを起こす",
+  "pt_BR": "endireitar o funil",
+  "zh_CN": "扶正漏斗"
+ },
+ "stack the bricks": {
+  "de": "die Ziegel stapeln",
+  "es": "apilar los ladrillos",
+  "fr": "empiler les briques",
+  "ja": "レンガを積む",
+  "pt_BR": "empilhar os tijolos",
+  "zh_CN": "堆好砖"
+ },
+ "Clean 1% of Ochre": {
+  "de": "Säubere 1 % von Ochre",
+  "es": "Limpia el 1% de Ochre",
+  "fr": "Nettoie 1 % de Ochre",
+  "ja": "Ochreの1%をきれいにする",
+  "pt_BR": "Limpe 1% de Ochre",
+  "zh_CN": "把 Ochre 清理到 1%"
+ },
+ "Clean 3% of Ochre": {
+  "de": "Säubere 3 % von Ochre",
+  "es": "Limpia el 3% de Ochre",
+  "fr": "Nettoie 3 % de Ochre",
+  "ja": "Ochreの3%をきれいにする",
+  "pt_BR": "Limpe 3% de Ochre",
+  "zh_CN": "把 Ochre 清理到 3%"
+ },
+ "Clean 4% of Ochre": {
+  "de": "Säubere 4 % von Ochre",
+  "es": "Limpia el 4% de Ochre",
+  "fr": "Nettoie 4 % de Ochre",
+  "ja": "Ochreの4%をきれいにする",
+  "pt_BR": "Limpe 4% de Ochre",
+  "zh_CN": "把 Ochre 清理到 4%"
+ },
+ "Ochre to 1%": {
+  "de": "Ochre zu 1 %",
+  "es": "Ochre al 1%",
+  "fr": "Ochre à 1 %",
+  "ja": "Ochre 1%",
+  "pt_BR": "Ochre até 1%",
+  "zh_CN": "Ochre 到 1%"
+ },
+ "Ochre to 3%": {
+  "de": "Ochre zu 3 %",
+  "es": "Ochre al 3%",
+  "fr": "Ochre à 3 %",
+  "ja": "Ochre 3%",
+  "pt_BR": "Ochre até 3%",
+  "zh_CN": "Ochre 到 3%"
+ },
+ "Ochre to 4%": {
+  "de": "Ochre zu 4 %",
+  "es": "Ochre al 4%",
+  "fr": "Ochre à 4 %",
+  "ja": "Ochre 4%",
+  "pt_BR": "Ochre até 4%",
+  "zh_CN": "Ochre 到 4%"
  }
 }

@@ -317,23 +317,23 @@ msgstr "Base mejorada: %s. Nuevo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Depurador de aire construido. Ahora el cielo se despeja más rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BÁSCULA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "PUESTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GRAN CONTENEDOR"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "PUESTO %d  ·  EN LÍNEA"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -855,23 +855,23 @@ msgstr "%s   cargar la caja"
 msgid "%s   load the plant"
 msgstr "%s   cargar la planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   apartar la piedra"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   abrir la verja"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   volver a subir la caja"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   plantarla aquí"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregada."
 
@@ -913,27 +913,27 @@ msgstr ""
 
 #: planet/planets/tidewell/grove_run.gd:330
 msgid "%s   plant the mangrove"
-msgstr ""
+msgstr "%s   plantar el mangle"
 
 #: planet/planets/tidewell/grove_run.gd:449
 msgid "%s   load the young mangroves"
-msgstr ""
+msgstr "%s   cargar los mangles jóvenes"
 
 #: planet/planets/tidewell/grove_run.gd:450
 msgid "%s   hang up Mr. Haddow's hat"
-msgstr ""
+msgstr "%s   colgar el sombrero del señor Haddow"
 
 #: planet/planets/tidewell/grove_run.gd:461
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
-msgstr ""
+msgstr "El sombrero del señor Haddow cuelga en el muelle. Una gaviota ya lo está mirando."
 
 #: planet/planets/tidewell/grove_words.gd:14
 msgid "%s   set the deck chair up"
-msgstr ""
+msgstr "%s   montar la tumbona"
 
 #: planet/planets/tidewell/grove_words.gd:14
 msgid "Pinned to the deck chair"
-msgstr ""
+msgstr "Prendido en la tumbona"
 
 #: planet/planets/tidewell/grove_words.gd:15
 msgid ""
@@ -945,14 +945,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"A quien corresponda:\n"
+"\n"
+"Me he mudado aquí a causa del ruido. Las gaviotas no llegan tan lejos. El silencio es perfecto.\n"
+"\n"
+"Me quedaré para siempre.\n"
+"\n"
+"A. Haddow"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "%s   stand the sign up"
-msgstr ""
+msgstr "%s   levantar el cartel"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "On the back of the sign"
-msgstr ""
+msgstr "En el reverso del cartel"
 
 #: planet/planets/tidewell/grove_words.gd:18
 msgid ""
@@ -964,14 +971,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"Aviso.\n"
+"\n"
+"Las gaviotas me han encontrado. El lunes conté dos y el martes, diecinueve. No les di mi almuerzo. Se lo llevaron.\n"
+"\n"
+"Me traslado al islote siguiente. Este cartel se queda aquí para reprenderlas.\n"
+"\n"
+"A. Haddow"
 
 #: planet/planets/tidewell/grove_words.gd:20
 msgid "%s   light the stove"
-msgstr ""
+msgstr "%s   encender la estufa"
 
 #: planet/planets/tidewell/grove_words.gd:20
 msgid "Inside the kettle"
-msgstr ""
+msgstr "Dentro de la tetera"
 
 #: planet/planets/tidewell/grove_words.gd:21
 msgid ""
@@ -983,14 +997,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"Noveno día sin vecinos.\n"
+"\n"
+"Ha llovido. La estufa funciona. Le di los buenos días a la tetera y me sorprendí esperando una respuesta.\n"
+"\n"
+"Hay mucho silencio.\n"
+"\n"
+"A. Haddow"
 
 #: planet/planets/tidewell/grove_words.gd:23
 msgid "%s   cut the net away"
-msgstr ""
+msgstr "%s   cortar la red"
 
 #: planet/planets/tidewell/grove_words.gd:23
 msgid "On the net post"
-msgstr ""
+msgstr "En el poste de la red"
 
 #: planet/planets/tidewell/grove_words.gd:24
 msgid ""
@@ -1000,14 +1021,19 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"Cada primavera una tortuga sale a tierra aquí. No hace ningún ruido y, aun así, es la mejor compañía que he tenido este año.\n"
+"\n"
+"Remiendo mi red para que nunca la atrape. Si se ha vuelto a soltar, haga el favor de cortarla. Desde ahí, ella conoce el camino.\n"
+"\n"
+"A. Haddow"
 
 #: planet/planets/tidewell/grove_words.gd:26
 msgid "%s   pick up the hat"
-msgstr ""
+msgstr "%s   recoger el sombrero"
 
 #: planet/planets/tidewell/grove_words.gd:26
 msgid "Under the hat"
-msgstr ""
+msgstr "Debajo del sombrero"
 
 #: planet/planets/tidewell/grove_words.gd:27
 msgid ""
@@ -1019,26 +1045,33 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"Me rindo.\n"
+"\n"
+"Una gaviota ha anidado en mi sombrero. Tres huevos. Llevo una semana andando de puntillas para no despertarlos.\n"
+"\n"
+"Me voy a casa a plantar árboles a lo largo del muelle. Las gaviotas necesitan un sitio donde posarse. Harán ruido. Creo que lo he echado de menos.\n"
+"\n"
+"A. Haddow"
 
 #: planet/planets/tidewell/grove_words.gd:33
 msgid "The first mangroves are in. Their roots will hold this shore together."
-msgstr ""
+msgstr "Ya están plantados los primeros mangles. Sus raíces sujetarán esta orilla."
 
 #: planet/planets/tidewell/grove_words.gd:34
 msgid "Two islets planted. The sign says NO GULLS. A gull is sitting on it."
-msgstr ""
+msgstr "Dos islotes plantados. El cartel dice PROHIBIDAS LAS GAVIOTAS. Hay una gaviota posada encima."
 
 #: planet/planets/tidewell/grove_words.gd:35
 msgid "Three islets planted. The kettle is singing again."
-msgstr ""
+msgstr "Tres islotes plantados. La tetera vuelve a silbar."
 
 #: planet/planets/tidewell/grove_words.gd:36
 msgid "Four islets planted. The turtle is back in the water."
-msgstr ""
+msgstr "Cuatro islotes plantados. La tortuga ha vuelto al agua."
 
 #: planet/planets/tidewell/grove_words.gd:37
 msgid "All five islets are planted. The roots keep them clean from now on."
-msgstr ""
+msgstr "Los cinco islotes están plantados. A partir de ahora, las raíces los mantienen limpios."
 
 #: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
@@ -1847,75 +1880,75 @@ msgstr "+1 SEMILLA"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La basura esconde algunas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de vuelta en el patio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi no sabe nadar. Con los Jets flotantes del banco de trabajo flota sobre los lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Primero recoge la lata de semillas: sigue el rayo hasta el invernadero."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Aún no hay semillas. Sigue limpiando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sin semillas. Las plantas en flor dan más."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Primero planta: pulsa  {tool_plant}  para la semilla"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regadera vacía. Rellénala en la base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpia primero este hexágono. Las semillas necesitan suelo limpio."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Aquí ya está creciendo algo. Prueba en un sitio libre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los bancales del invernadero."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -2787,15 +2820,15 @@ msgstr "Ningún robot libre puede llegar. Prueba con una manzana más cercana."
 msgid "Robots heading there or working: %d"
 msgstr "Robots en camino o trabajando allí: %d"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2466
 msgid "%s is free! Back to work."
 msgstr "¡%s está libre! A trabajar."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "¡%s se atascó en la arena! Abre el mapa de Juno y ve a Ayuda."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "¡%s se atascó en el barro! Abre el mapa de Juno y ve a Ayuda."
 
@@ -4901,27 +4934,27 @@ msgstr "reducido tras comprobar la tasa de imágenes"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos en %s para que todo vaya fluido. Puedes cambiarlo en Ajustes."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tus robots siguieron trabajando en %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tus robots limpiaron el %s%% de %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Ningún mundo a la vista."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Ya hay un paquete de ayuda en camino."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un paquete de ayuda no hará que este equipo limpie más rápido."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Necesita %s."
 
@@ -25338,15 +25371,15 @@ msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
-msgstr ""
+msgstr "El bosque que camina"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].line
 msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
-msgstr ""
+msgstr "Los mangles caminan, Lumi. Muy despacio. Llevémoslos el primer trecho."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].done
 msgid "Five islets are green, and their roots keep the sea clean."
-msgstr ""
+msgstr "Cinco islotes están verdes y sus raíces mantienen limpio el mar."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
@@ -25998,115 +26031,115 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].text
 msgid "Load the young mangroves at North Quay"
-msgstr ""
+msgstr "Carga los mangles jóvenes en el Muelle Norte"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].short
 msgid "Young mangroves"
-msgstr ""
+msgstr "Mangles jóvenes"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].desc
 msgid "A tray of them waits on the landing at North Quay. The mail boat comes along."
-msgstr ""
+msgstr "Una bandeja espera en la plataforma del Muelle Norte. El barco correo te acompaña."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].lines
 msgid "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
-msgstr ""
+msgstr "Ahí fuera hay islotes a los que ningún equipo puede llegar, Lumi. Son demasiado pequeños para un transbordador y siguen llenos de basura. Alguien dejó una bandeja de mangles jóvenes en el muelle. Sus raíces pueden sujetar una orilla."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].text
 msgid "Plant the mangroves on Chair Islet"
-msgstr ""
+msgstr "Planta los mangles en el Islote de la Silla"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].short
 msgid "Chair Islet"
-msgstr ""
+msgstr "Islote de la Silla"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].desc
 msgid "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair."
-msgstr ""
+msgstr "Sigue los flotadores y baja a tierra. Limpia cada hexágono marcado, planta allí un mangle y échale un vistazo a la tumbona."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].lines
 msgid "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
-msgstr ""
+msgstr "Primero el más lejano, y luego vamos volviendo. La carta lo llama Islote de la Silla. No sé por qué. Es una carta muy pequeña."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].text
 msgid "Plant the mangroves on Sign Islet"
-msgstr ""
+msgstr "Planta los mangles en el Islote del Cartel"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].short
 msgid "Sign Islet"
-msgstr ""
+msgstr "Islote del Cartel"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].desc
 msgid "Sail on, clear the marked hexes and plant. Somebody left a sign there."
-msgstr ""
+msgstr "Sigue navegando, limpia los hexágonos marcados y planta. Alguien dejó un cartel allí."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].lines
 msgid "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
-msgstr ""
+msgstr "A. Haddow. Es el hombre que se quejó de las gaviotas. En el islote siguiente está su letra, en tamaño muy grande."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].text
 msgid "Plant the mangroves on Kettle Islet"
-msgstr ""
+msgstr "Planta los mangles en el Islote de la Tetera"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].short
 msgid "Kettle Islet"
-msgstr ""
+msgstr "Islote de la Tetera"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
 msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
-msgstr ""
+msgstr "Está muy cerca. Limpia los hexágonos marcados, planta y ocúpate de la estufa."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
-msgstr ""
+msgstr "El siguiente está muy cerca. No llegó muy lejos de esas gaviotas."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
-msgstr ""
+msgstr "Planta los mangles en el Islote de la Tortuga"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].short
 msgid "Turtle Islet"
-msgstr ""
+msgstr "Islote de la Tortuga"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
 msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
-msgstr ""
+msgstr "Sigue navegando, limpia los hexágonos marcados y planta. Hay algo atrapado en una red."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
 msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
-msgstr ""
+msgstr "Algo se mueve en el islote siguiente, Lumi. Despacio. Creo que te necesita."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].text
 msgid "Plant the mangroves on Hat Islet"
-msgstr ""
+msgstr "Planta los mangles en el Islote del Sombrero"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].short
 msgid "Hat Islet"
-msgstr ""
+msgstr "Islote del Sombrero"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
 msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
-msgstr ""
+msgstr "El último, cerca del muelle. Limpia los hexágonos marcados, planta y encuentra lo último que dejó el señor Haddow."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
-msgstr ""
+msgstr "Queda un islote. Desde aquí arriba veo seis estacas y un sombrero."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
-msgstr ""
+msgstr "Lleva el sombrero del señor Haddow de vuelta al Muelle Norte"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].short
 msgid "The hat"
-msgstr ""
+msgstr "El sombrero"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].desc
 msgid "It belongs on the landing at the quay, by the trees he planted."
-msgstr ""
+msgstr "Su sitio está en la plataforma del muelle, junto a los árboles que él plantó."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].lines
 msgid "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
-msgstr ""
+msgstr "Así que esos árboles del muelle son suyos. Tanto buscar silencio, y plantó un hogar para las gaviotas. Devuélvele su sombrero, Lumi."
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"

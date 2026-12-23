@@ -317,23 +317,23 @@ msgstr "基地をアップグレード：%s。新しく建てられるもの：%
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "空気清浄機ができた。空が早くきれいになる。"
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "はかり"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "前哨基地 %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  大型コンテナ"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "前哨基地 %d  ·  稼働中"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "リチャージ"
 
@@ -855,23 +855,23 @@ msgstr "%s   箱を積む"
 msgid "%s   load the plant"
 msgstr "%s   苗を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   石を転がしてどかす"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   門を開ける"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   箱を積み直す"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
@@ -913,27 +913,27 @@ msgstr ""
 
 #: planet/planets/tidewell/grove_run.gd:330
 msgid "%s   plant the mangrove"
-msgstr ""
+msgstr "%s   マングローブを植える"
 
 #: planet/planets/tidewell/grove_run.gd:449
 msgid "%s   load the young mangroves"
-msgstr ""
+msgstr "%s   マングローブの苗を積む"
 
 #: planet/planets/tidewell/grove_run.gd:450
 msgid "%s   hang up Mr. Haddow's hat"
-msgstr ""
+msgstr "%s   ハドウさんの帽子を掛ける"
 
 #: planet/planets/tidewell/grove_run.gd:461
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
-msgstr ""
+msgstr "ハドウさんの帽子は岸壁に掛かった。もうカモメが1羽、じっと見てるよ。"
 
 #: planet/planets/tidewell/grove_words.gd:14
 msgid "%s   set the deck chair up"
-msgstr ""
+msgstr "%s   デッキチェアを立てる"
 
 #: planet/planets/tidewell/grove_words.gd:14
 msgid "Pinned to the deck chair"
-msgstr ""
+msgstr "デッキチェアに留めてあった紙"
 
 #: planet/planets/tidewell/grove_words.gd:15
 msgid ""
@@ -945,14 +945,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"関係者各位\n"
+"\n"
+"騒音のため、こちらに移りました。カモメもここまでは来ません。まったくもって静かです。\n"
+"\n"
+"永住するつもりです。\n"
+"\n"
+"A・ハドウ"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "%s   stand the sign up"
-msgstr ""
+msgstr "%s   看板を立てる"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "On the back of the sign"
-msgstr ""
+msgstr "看板の裏"
 
 #: planet/planets/tidewell/grove_words.gd:18
 msgid ""
@@ -964,14 +971,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"告知\n"
+"\n"
+"カモメに見つかりました。月曜に2羽、火曜に19羽。昼食を分けた覚えはありません。取られたのです。\n"
+"\n"
+"次の小島へ移ります。この看板は、カモメに注意するため残しておきます。\n"
+"\n"
+"A・ハドウ"
 
 #: planet/planets/tidewell/grove_words.gd:20
 msgid "%s   light the stove"
-msgstr ""
+msgstr "%s   ストーブに火をつける"
 
 #: planet/planets/tidewell/grove_words.gd:20
 msgid "Inside the kettle"
-msgstr ""
+msgstr "やかんの中"
 
 #: planet/planets/tidewell/grove_words.gd:21
 msgid ""
@@ -983,14 +997,21 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"隣人のいない生活、9日目。\n"
+"\n"
+"雨。ストーブは使えます。やかんにおはようと言い、返事を待っている自分に気づきました。\n"
+"\n"
+"とても静かです。\n"
+"\n"
+"A・ハドウ"
 
 #: planet/planets/tidewell/grove_words.gd:23
 msgid "%s   cut the net away"
-msgstr ""
+msgstr "%s   網を切ってはずす"
 
 #: planet/planets/tidewell/grove_words.gd:23
 msgid "On the net post"
-msgstr ""
+msgstr "網の杭に"
 
 #: planet/planets/tidewell/grove_words.gd:24
 msgid ""
@@ -1000,14 +1021,19 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"毎年春になると、ここに1匹のウミガメが上がってきます。物音ひとつ立てませんが、それでも今年いちばんの話し相手でした。\n"
+"\n"
+"彼女がかからぬよう、網はいつも繕っています。もしまた外れていたら、どうか切ってやってください。そこから先の道は、彼女が知っています。\n"
+"\n"
+"A・ハドウ"
 
 #: planet/planets/tidewell/grove_words.gd:26
 msgid "%s   pick up the hat"
-msgstr ""
+msgstr "%s   帽子を拾う"
 
 #: planet/planets/tidewell/grove_words.gd:26
 msgid "Under the hat"
-msgstr ""
+msgstr "帽子の下"
 
 #: planet/planets/tidewell/grove_words.gd:27
 msgid ""
@@ -1019,26 +1045,33 @@ msgid ""
 "\n"
 "A. Haddow"
 msgstr ""
+"降参です。\n"
+"\n"
+"カモメが私の帽子に巣を作りました。卵が3つ。起こさぬよう、この1週間つま先立ちで歩いています。\n"
+"\n"
+"家に帰り、岸壁に木を植えます。カモメにも止まる場所が要りますから。さぞやかましいことでしょう。どうやら、それが恋しかったようです。\n"
+"\n"
+"A・ハドウ"
 
 #: planet/planets/tidewell/grove_words.gd:33
 msgid "The first mangroves are in. Their roots will hold this shore together."
-msgstr ""
+msgstr "最初のマングローブを植えたよ。この岸は、根っこが支えてくれる。"
 
 #: planet/planets/tidewell/grove_words.gd:34
 msgid "Two islets planted. The sign says NO GULLS. A gull is sitting on it."
-msgstr ""
+msgstr "小島2つに植え終わったよ。看板には「カモメ禁止」。その上にカモメがとまってる。"
 
 #: planet/planets/tidewell/grove_words.gd:35
 msgid "Three islets planted. The kettle is singing again."
-msgstr ""
+msgstr "小島3つに植え終わったよ。やかんがまた歌ってる。"
 
 #: planet/planets/tidewell/grove_words.gd:36
 msgid "Four islets planted. The turtle is back in the water."
-msgstr ""
+msgstr "小島4つに植え終わったよ。ウミガメは海に帰った。"
 
 #: planet/planets/tidewell/grove_words.gd:37
 msgid "All five islets are planted. The roots keep them clean from now on."
-msgstr ""
+msgstr "5つの小島ぜんぶに植え終わったよ。これからは根っこがきれいに保ってくれる。"
 
 #: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
@@ -1845,75 +1878,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中にいくつか隠れている。"
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumiは庭に戻った。"
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や発着場はだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や発着場はだめ。"
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -2778,15 +2811,15 @@ msgstr "そこまで行ける空きロボットがいない。もっと近くの
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2466
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2488
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
@@ -4878,27 +4911,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -25309,15 +25342,15 @@ msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
-msgstr ""
+msgstr "歩く森"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].line
 msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
-msgstr ""
+msgstr "マングローブは歩くんだよ、Lumi。とてもゆっくりね。最初だけ運んであげよう。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].done
 msgid "Five islets are green, and their roots keep the sea clean."
-msgstr ""
+msgstr "5つの小島が緑になり、根っこが海をきれいに保っている。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
@@ -25969,115 +26002,115 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].text
 msgid "Load the young mangroves at North Quay"
-msgstr ""
+msgstr "北の岸壁でマングローブの苗を積もう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].short
 msgid "Young mangroves"
-msgstr ""
+msgstr "マングローブの苗"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].desc
 msgid "A tray of them waits on the landing at North Quay. The mail boat comes along."
-msgstr ""
+msgstr "苗のトレイが北の岸壁の着陸パッドにあるよ。郵便船も一緒に行く。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].lines
 msgid "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
-msgstr ""
+msgstr "沖には、どのクルーも行けない小島があるんだ、Lumi。シャトルには小さすぎて、まだゴミだらけ。岸壁に、誰かがマングローブの苗のトレイを置いていったよ。その根っこは、岸をしっかり支えてくれる。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].text
 msgid "Plant the mangroves on Chair Islet"
-msgstr ""
+msgstr "椅子の小島にマングローブを植えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].short
 msgid "Chair Islet"
-msgstr ""
+msgstr "椅子の小島"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].desc
 msgid "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair."
-msgstr ""
+msgstr "浮きをたどって上陸しよう。印の付いたヘックスを片付けて、そこにマングローブを植える。デッキチェアも見てみよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_1].lines
 msgid "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
-msgstr ""
+msgstr "まずはいちばん遠い島。そこから順に戻ってこよう。海図には「椅子の小島」とある。理由はわからない。とても小さな海図なんだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].text
 msgid "Plant the mangroves on Sign Islet"
-msgstr ""
+msgstr "看板の小島にマングローブを植えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].short
 msgid "Sign Islet"
-msgstr ""
+msgstr "看板の小島"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].desc
 msgid "Sail on, clear the marked hexes and plant. Somebody left a sign there."
-msgstr ""
+msgstr "先へ進んで、印の付いたヘックスを片付けて植えよう。誰かが看板を残していったよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_2].lines
 msgid "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
-msgstr ""
+msgstr "A・ハドウ。カモメに苦情を言っていた人だ。次の小島に、その人の字があるよ。とても大きな字で。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].text
 msgid "Plant the mangroves on Kettle Islet"
-msgstr ""
+msgstr "やかんの小島にマングローブを植えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].short
 msgid "Kettle Islet"
-msgstr ""
+msgstr "やかんの小島"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
 msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
-msgstr ""
+msgstr "すぐ近くだよ。印の付いたヘックスを片付けて、植えて、ストーブも見てあげよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
-msgstr ""
+msgstr "次の島まではすぐだよ。カモメから、あまり遠くへは行けなかったんだね。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
-msgstr ""
+msgstr "ウミガメの小島にマングローブを植えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].short
 msgid "Turtle Islet"
-msgstr ""
+msgstr "ウミガメの小島"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
 msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
-msgstr ""
+msgstr "先へ進んで、印の付いたヘックスを片付けて植えよう。何かが網にかかっているよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
 msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
-msgstr ""
+msgstr "次の小島で何かが動いてるよ、Lumi。ゆっくりとね。きみの助けがいるみたいだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].text
 msgid "Plant the mangroves on Hat Islet"
-msgstr ""
+msgstr "帽子の小島にマングローブを植えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].short
 msgid "Hat Islet"
-msgstr ""
+msgstr "帽子の小島"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
 msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
-msgstr ""
+msgstr "最後の島は岸壁のすぐ近く。印の付いたヘックスを片付けて植えて、ハドウさんの最後の忘れものを見つけよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
-msgstr ""
+msgstr "残る小島はあと1つ。ここから見えるのは、杭が6本と、帽子が1つ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
-msgstr ""
+msgstr "ハドウさんの帽子を北の岸壁へ返そう"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].short
 msgid "The hat"
-msgstr ""
+msgstr "帽子"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].desc
 msgid "It belongs on the landing at the quay, by the trees he planted."
-msgstr ""
+msgstr "置き場所は岸壁の着陸パッド、ハドウさんが植えた木のそばだよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].lines
 msgid "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
-msgstr ""
+msgstr "じゃあ、岸壁の木はあの人のだったんだ。あんなに静けさを求めて、最後はカモメの家を植えたんだね。帽子を返してあげよう、Lumi。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"

@@ -26,7 +26,19 @@ static func bevel_box(size: Vector3) -> Mesh:
 	var key := Vector3i(roundi(size.x * 20.0), roundi(size.y * 20.0), roundi(size.z * 20.0))
 	if not _bevels.has(key):
 		var r: float = clampf(minf(size.x, minf(size.y, size.z)) * 0.18, 0.02, 0.12)
-		_bevels[key] = ProcMesh.rounded_box(size, r, 1)
+		# The kit's box keeps its faces flat; the shared rounded one shades a whole side like a drum.
+		# No index list: a Batch that mixes indexed and plain meshes drops the plain ones without a word.
+		var prim: Array = KitMesh.bevel_box(size, r)
+		var points: PackedVector3Array = prim[0]
+		var normals: PackedVector3Array = prim[1]
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i: int in prim[-1]:
+			st.set_color(Color.WHITE)
+			st.set_normal(normals[i])
+			st.add_vertex(points[i])
+		var m: ArrayMesh = st.commit()
+		_bevels[key] = m
 	return _bevels[key]
 
 
