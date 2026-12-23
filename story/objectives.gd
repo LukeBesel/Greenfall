@@ -4216,6 +4216,8 @@ func _can_nudge_scoop(at: Vector3) -> bool:
 		if i > 0 and i < sites.sm.sites.size() and OrbitUp.ground_dist(at, sites.sm.pad_xf(i).origin) < 25.0:
 			return false
 	var d := current()
+	if d.get("trail", "") == "mail" and d.get("part", "") != "grove":
+		return false  # at the wheel of the mail boat nobody looks for something to pick up
 	return not d.has("_yard_price") and str(step_target(d).get("to", "")) in ["hex", ""]
 
 

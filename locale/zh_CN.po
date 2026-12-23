@@ -759,7 +759,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4334
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4336
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -883,39 +883,229 @@ msgstr "听到了吗，Lumi？这就是湖的声音。"
 msgid "And look up. The sky came out to listen."
 msgstr "再抬头看看。天空也出来听了。"
 
+#: planet/planets/tidewell/crane_play.gd:213
+msgid "pick up the lens"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:218
+msgid "put the lens in"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:322
+msgid "take the crane's lever"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:326
+msgid "set it down"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:329
+msgid "let go of the lever"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "hook it"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "That one goes on later."
+msgstr ""
+
+#: planet/planets/tidewell/grove_run.gd:330
+msgid "%s   plant the mangrove"
+msgstr "%s   种下红树"
+
+#: planet/planets/tidewell/grove_run.gd:449
+msgid "%s   load the young mangroves"
+msgstr "%s   装上红树苗"
+
+#: planet/planets/tidewell/grove_run.gd:450
+msgid "%s   hang up Mr. Haddow's hat"
+msgstr "%s   挂上哈多先生的帽子"
+
+#: planet/planets/tidewell/grove_run.gd:461
+msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
+msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "%s   set the deck chair up"
+msgstr "%s   支起躺椅"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "Pinned to the deck chair"
+msgstr "别在躺椅上的字条"
+
+#: planet/planets/tidewell/grove_words.gd:15
+msgid ""
+"To whom it may concern,\n"
+"\n"
+"I have moved out here because of the noise. The gulls do not come this far. It is perfectly quiet.\n"
+"\n"
+"I shall stay for good.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"敬启者：\n"
+"\n"
+"因噪音之故，本人已迁居此地。海鸥飞不到这么远。这里十分安静。\n"
+"\n"
+"本人将长住于此。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "%s   立起牌子"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "On the back of the sign"
+msgstr "牌子背面"
+
+#: planet/planets/tidewell/grove_words.gd:18
+msgid ""
+"Notice.\n"
+"\n"
+"The gulls have found me. I counted two on Monday and nineteen on Tuesday. I did not give them my lunch. They took it.\n"
+"\n"
+"I am moving to the next islet. This sign stays here to tell them off.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"告示\n"
+"\n"
+"海鸥找到我了。星期一我数到两只，星期二十九只。我没有把午饭给它们。是它们抢走的。\n"
+"\n"
+"我将搬往下一座小岛。此牌留在这里训斥它们。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "%s   light the stove"
+msgstr "%s   点燃炉子"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "Inside the kettle"
+msgstr "水壶里"
+
+#: planet/planets/tidewell/grove_words.gd:21
+msgid ""
+"Day nine without neighbours.\n"
+"\n"
+"It rained. The stove works. I said good morning to the kettle and caught myself waiting for an answer.\n"
+"\n"
+"It is very quiet.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"没有邻居的第九天。\n"
+"\n"
+"下雨了。炉子能用。我对水壶说了声早安，然后发现自己竟在等它回答。\n"
+"\n"
+"非常安静。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "%s   cut the net away"
+msgstr "%s   割开渔网"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "On the net post"
+msgstr "网桩上的字条"
+
+#: planet/planets/tidewell/grove_words.gd:24
+msgid ""
+"A turtle comes ashore here every spring. She makes no noise at all, and she is still the best company I have had this year.\n"
+"\n"
+"I mend my net so that it never catches her. If it has torn loose again, please cut it away. She knows the way from there.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"每年春天，都有一只海龟在这里上岸。她一点声音也没有，却是我今年最好的伴。\n"
+"\n"
+"我一直补着渔网，免得缠住她。如果网又松脱了，请把它割开。剩下的路她认得。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "%s   pick up the hat"
+msgstr "%s   捡起帽子"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "Under the hat"
+msgstr "帽子下面"
+
+#: planet/planets/tidewell/grove_words.gd:27
+msgid ""
+"I give up.\n"
+"\n"
+"A gull has nested in my hat. Three eggs. For a week I have been walking on tiptoe so as not to wake them.\n"
+"\n"
+"I am going home to plant trees along the quay. Gulls need somewhere to sit. They will be noisy. I believe I have missed it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"我认输。\n"
+"\n"
+"一只海鸥在我的帽子里筑了巢。三个蛋。这一周我走路都轻手轻脚，生怕吵醒它们。\n"
+"\n"
+"我要回家，沿着码头种树。海鸥总得有地方落脚。它们会很吵。我想，我是怀念那声音了。\n"
+"\n"
+"A. 哈多"
+
+#: planet/planets/tidewell/grove_words.gd:33
+msgid "The first mangroves are in. Their roots will hold this shore together."
+msgstr "第一批红树种下了。它们的根会护住这片岸。"
+
+#: planet/planets/tidewell/grove_words.gd:34
+msgid "Two islets planted. The sign says NO GULLS. A gull is sitting on it."
+msgstr "两座小岛种好了。牌子上写着“海鸥禁入”。上面正蹲着一只海鸥。"
+
+#: planet/planets/tidewell/grove_words.gd:35
+msgid "Three islets planted. The kettle is singing again."
+msgstr "三座小岛种好了。水壶又唱起歌来了。"
+
+#: planet/planets/tidewell/grove_words.gd:36
+msgid "Four islets planted. The turtle is back in the water."
+msgstr "四座小岛种好了。海龟回到水里了。"
+
+#: planet/planets/tidewell/grove_words.gd:37
+msgid "All five islets are planted. The roots keep them clean from now on."
+msgstr "五座小岛都种好了。从现在起，树根会让它们保持干净。"
+
 #: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "%s   回应港口的无线电"
 
-#: planet/planets/tidewell/mail_run.gd:334
+#: planet/planets/tidewell/mail_run.gd:338
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:417
+#: planet/planets/tidewell/mail_run.gd:425
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:422
+#: planet/planets/tidewell/mail_run.gd:430
 msgid "%s   right the bell buoy"
 msgstr "%s   扶正钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:502
+#: planet/planets/tidewell/mail_run.gd:510
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -1128,6 +1318,192 @@ msgstr "“替我跟灯塔说声晚安。”"
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
+
+#: planet/planets/tidewell/song_run.gd:346
+msgid "%s   read the page in the buoy"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:352
+msgid "%s   tie the clapper of the bell"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:368
+msgid "%s   put the whale log in the box"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:431
+msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "There it is again. It pulls something behind it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "It is tired. It hardly comes up any more."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:508
+msgid "Take the wheel of the mail boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:511
+msgid "An old buoy from the school. There is a page in it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:513
+msgid "It has to be over there. Follow the marker."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:515
+msgid "Very loud now. It is right here somewhere."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:517
+msgid "The song is getting louder."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:518
+msgid "The song is getting quieter. Turn the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:519 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: data/planets/tidewell/route.json:objectives[tw_song_3].desc
+msgid "Sail and listen. The rings on the water come from the song's side."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:522
+msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:524
+msgid "It drags the nets on. Stay beside it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:525
+msgid "Bring the boat slowly alongside and cut the net."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:529
+msgid "It can't hear where you are. Go back to it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:531
+msgid "It won't swim through trash. Clear the way with the bow."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:533
+msgid "The bell frightens it. Tie the clapper."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:534 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+msgid "Sail slowly ahead. It follows the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:536 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+msgid "The last bit, out to deep water. It is right behind you."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:536
+msgid "Listen."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:592
+msgid "Too fast. It hides under the water when the boat rushes at it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:650
+msgid "Wait until it comes up."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:652
+msgid "Stay beside it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "%s   cut the net"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "Slowly."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:678
+msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:746
+msgid "The last bell is quiet. Listen how still it is now."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:11
+msgid "Whale log of class two"
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:16
+msgid ""
+"Monday.\n"
+"\n"
+"We put our buoy in the water today. It has an ear at the bottom. Mats says buoys don't have ears. This one does, we built it.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one! Or it was Mats.\n"
+"\n"
+"Class two, North Quay school"
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:17
+msgid ""
+"Thursday.\n"
+"\n"
+"We heard it again. Miss Oda says it sings so that the others know where it is. When nobody answers, it sings louder.\n"
+"\n"
+"We all answered. It is hard to sing like a whale. The baker came out to see if we were all right.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one. It was not Mats."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:18
+msgid ""
+"Friday.\n"
+"\n"
+"The Corran men hung their old nets in the water because it was cheaper than taking them home. Miss Oda wrote them a letter. Then she wrote another one.\n"
+"\n"
+"We think the whale should know which way is out, so we want to paint arrows on the bells. Miss Oda says whales can't read.\n"
+"\n"
+"Whales seen: a tail!!!\n"
+"Whales heard: one. It sounded sad."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:19
+msgid ""
+"Last day of school.\n"
+"\n"
+"We are going on the ferry tomorrow. The buoys stay here and keep listening. Somebody has to.\n"
+"\n"
+"There is one line left on this page. If you see our whale, please fill it in.\n"
+"\n"
+"Whales seen:                    \n"
+"\n"
+"Under it, in fresh ink: two."
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the foreman's board"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the board again"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:83
+msgid "turn the valve with the %s"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:102
+msgid "It springs back. Not that one yet."
+msgstr ""
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -3232,7 +3608,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "你不在时，队伍也能自己清理和出售捆包。"
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4331 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4333 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 
@@ -3272,7 +3648,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "收集金属获取零件，卖掉捆包赚取方块。"
 
-#: story/objectives.gd:1142 story/objectives.gd:4322
+#: story/objectives.gd:1142 story/objectives.gd:4324
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -3280,7 +3656,7 @@ msgstr "继续清理。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "推进器的钱攒够了。帮队伍清理下一个六角格。"
 
-#: story/objectives.gd:1165 story/objectives.gd:4332
+#: story/objectives.gd:1165 story/objectives.gd:4334
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -3451,35 +3827,35 @@ msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4278
+#: story/objectives.gd:4280
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4279
+#: story/objectives.gd:4281
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4289
+#: story/objectives.gd:4291
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4400 story/objectives.gd:4472 story/waypoint_badge.gd:121
+#: story/objectives.gd:4402 story/objectives.gd:4474 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d 米"
 
-#: story/objectives.gd:4422
+#: story/objectives.gd:4424
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
 
-#: story/objectives.gd:4461
+#: story/objectives.gd:4463
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "走到一半了，Lumi。你的队伍在基地卖掉了一车货。"
 
-#: story/objectives.gd:4465
+#: story/objectives.gd:4467
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4471 ui/rocket_picker.gd:182
+#: story/objectives.gd:4473 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -17634,6 +18010,22 @@ msgstr "浅滩。唤醒海带桅杆，队伍就能找到从前的海带林。"
 msgid "Corran scraped the kelp off this seabed. Kelp grows back fast in clean water."
 msgstr "Corran 把海带从海底刮走了。在干净的水里，海带很快就会长回来。"
 
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].text
+msgid "Fetch the lost tern chicks: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].clear_text
+msgid "Clear the marked hex. The chicks are sitting behind it."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].prompt
+msgid "call the chicks"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].done
+msgid "All six broods are home, and the terns are sitting with them."
+msgstr ""
+
 #: data/planets.json:tidewell.hubs[tern_rocks].name
 msgid "Tern Rocks"
 msgstr "燕鸥礁"
@@ -17654,6 +18046,42 @@ msgstr "礁石。点亮燕鸥灯，海鸟就有地方可以回来了。"
 msgid "Terns nested on these rocks. They won't land while the nets are here."
 msgstr "燕鸥以前在这些礁石上筑巢。只要渔网还在，它们就不会落下来。"
 
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].text
+msgid "Close the cannery's valves: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].clear_text
+msgid "Clear the marked hex. There is a valve under it."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "First, the one who walks sideways."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one that keeps a ship from leaving."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Next, the star that has never seen the sky."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "After that, eight arms and not one sleeve."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one we put in cans."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Last, the one that calls us home."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].done
+msgid "The last valve is shut. Nothing more washes out of the cannery."
+msgstr ""
+
 #: data/planets.json:tidewell.hubs[sunk_pier].name
 msgid "Sunk Pier"
 msgstr "沉没的栈桥"
@@ -17673,6 +18101,18 @@ msgstr "罐头厂的栈桥。清理栈桥烟囱，就不会再有东西冲进海
 #: data/planets.json:tidewell.hubs[sunk_pier].reason
 msgid "The cannery slid into the sea with its stores. Cans are still washing out."
 msgstr "罐头厂连同存货一起滑进了海里。现在还有罐头漂出来。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].text
+msgid "Hook the next piece of the Far Light: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].clear_text
+msgid "Clear the marked hex. The crane needs room."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].done
+msgid "The Far Light stands again. It shines past the edge of the charts."
+msgstr ""
 
 #: data/planets.json:tidewell.hubs[far_rig].name
 msgid "Far Rig"
@@ -20333,6 +20773,18 @@ msgstr "启动渡口起重机，让木筏在岛屿之间运送捆包。"
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
 msgstr "启动海带桅杆，让队伍找到从前的海带林。"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_10.why
+msgid "Wake the Tern Light so the terns can find their rocks at night."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_11.why
+msgid "Wake the Pier Stack and nothing more washes off the pier into the bay."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_12.why
+msgid "Wake the Far Crane so the furthest shallows get a crew."
+msgstr ""
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_pad].lines
 msgid "Clear a little ground by the pad, Lumi. Then we listen."
@@ -25183,6 +25635,66 @@ msgstr "岛屿都醒了。现在只缺一个在它们之间航行的人。"
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "每封信都到家了，海上的每一口钟都在响。"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].title
+msgid "The terns' light"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].line
+msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].done
+msgid "The terns have landed. Every nest under the light is full."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still running. Somebody has to turn it off."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The cannery is quiet, and the bay is clearing."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].title
+msgid "The song under the water"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].line
+msgid "Listen to the radio, Lumi. Something is singing, and it isn't us."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].done
+msgid "Two whales are out in deep water, and they are not quiet about it."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].title
+msgid "The walking forest"
+msgstr "会走路的森林"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].line
+msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
+msgstr "红树会走路，Lumi。走得很慢。最开始这一段，我们来送它们。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].done
+msgid "Five islets are green, and their roots keep the sea clean."
+msgstr "五座小岛绿了，它们的根让大海保持干净。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].title
+msgid "The edge of the charts"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].line
+msgid "One island left. The charts stop there, and so did the last light."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].done
+msgid "The Far Light is shining. Now the whole sea can find its way home."
+msgstr ""
+
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
 msgstr "潮水涨起来"
@@ -25691,6 +26203,226 @@ msgstr "跟着浮标回到你的第一座基地。还剩一封信。"
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
 msgstr "我在这上面都听见了，Lumi。海上的每支队伍都停下来听。还剩一封信，信箱就在家里。"
 
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].text
+msgid "Take the mail boat out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].short
+msgid "A song"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].desc
+msgid "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].lines
+msgid "Do you hear that, Lumi? It's on every channel. I thought the radio was broken. It isn't a bell and it isn't a ship. I think something is singing down there."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].text
+msgid "Follow the song over the sea"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].short
+msgid "Follow the song"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].lines
+msgid "There is no place on the map for a song, Lumi. Listen, and steer to where it gets louder. I'll listen too."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].text
+msgid "Follow the song further out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].short
+msgid "Further out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].lines
+msgid "A whale. A real one, Lumi. I have nothing in my files that is still alive and that big. It's calling again, further out."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].text
+msgid "Find out where the song ends"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].short
+msgid "Where it ends"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].lines
+msgid "Whales heard: one. That was years ago, and it's still the same one. Why would it stay here?"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].text
+msgid "Cut the whale out of the nets"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].short
+msgid "The nets"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].desc
+msgid "Follow the floats. Bring the boat slowly alongside and cut the net."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].lines
+msgid "Those are Corran's nets. They hung them here and went home. Go gently, Lumi. It doesn't know yet that you're different."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].text
+msgid "Lead the whale past the old bells"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].short
+msgid "Lead the whale"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].lines
+msgid "It listens to find its way, and all it can hear is scrap. Every one of those wreck bells is clanging. Sail ahead, tie them up, and it will follow you out."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].text
+msgid "Bring the whale to deep water"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].short
+msgid "Deep water"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
+msgid "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].text
+msgid "Take the whale log to North Quay"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].short
+msgid "The whale log"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].desc
+msgid "The school's box still hangs on the landing at North Quay. Follow the floats."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].lines
+msgid "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].text
+msgid "Load the young mangroves at North Quay"
+msgstr "在北码头装上红树苗"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].short
+msgid "Young mangroves"
+msgstr "红树苗"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].desc
+msgid "A tray of them waits on the landing at North Quay. The mail boat comes along."
+msgstr "一盘树苗放在北码头的着陆平台上。邮船会一起去。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].lines
+msgid "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
+msgstr "外海有些小岛，哪支队伍都到不了，Lumi。太小了，穿梭机停不下，而且还满是垃圾。有人在码头上留了一盘红树苗。它们的根能护住一片岸。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].text
+msgid "Plant the mangroves on Chair Islet"
+msgstr "在椅子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].short
+msgid "Chair Islet"
+msgstr "椅子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].desc
+msgid "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair."
+msgstr "跟着浮标走，然后上岸。清理每个标记的六角格，在那里种一棵红树，再看看那把躺椅。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].lines
+msgid "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
+msgstr "先去最远的那座，再一路往回走。海图上叫它椅子小岛。我不知道为什么。这张海图很小。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].text
+msgid "Plant the mangroves on Sign Islet"
+msgstr "在牌子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].short
+msgid "Sign Islet"
+msgstr "牌子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].desc
+msgid "Sail on, clear the marked hexes and plant. Somebody left a sign there."
+msgstr "继续航行，清理标记的六角格，然后种树。有人在那里留了一块牌子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].lines
+msgid "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
+msgstr "A. 哈多。就是投诉海鸥的那个人。下一座小岛上有他的笔迹，字写得非常大。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].text
+msgid "Plant the mangroves on Kettle Islet"
+msgstr "在水壶小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].short
+msgid "Kettle Islet"
+msgstr "水壶小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
+msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+msgstr "就在附近。清理标记的六角格，种树，再看看炉子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "It is only a short way to the next one. He did not get far from those gulls."
+msgstr "下一座很近。他没能躲开那些海鸥多远。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].text
+msgid "Plant the mangroves on Turtle Islet"
+msgstr "在海龟小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].short
+msgid "Turtle Islet"
+msgstr "海龟小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
+msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+msgstr "继续航行，清理标记的六角格，然后种树。那里有什么东西被网缠住了。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
+msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
+msgstr "下一座小岛上有东西在动，Lumi。很慢。我想它需要你。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].text
+msgid "Plant the mangroves on Hat Islet"
+msgstr "在帽子小岛种下红树"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].short
+msgid "Hat Islet"
+msgstr "帽子小岛"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
+msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+msgstr "最后一座，靠近码头。清理标记的六角格，种树，再找到哈多先生留下的最后一样东西。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "One islet left. From up here I can see six stakes and one hat."
+msgstr "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
+msgid "Bring Mr. Haddow's hat back to North Quay"
+msgstr "把哈多先生的帽子送回北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].short
+msgid "The hat"
+msgstr "帽子"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].desc
+msgid "It belongs on the landing at the quay, by the trees he planted."
+msgstr "它该放在码头的着陆平台边，挨着他种的那些树。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].lines
+msgid "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
+msgstr "原来码头上的树是他种的。躲了那么久的清静，最后却给海鸥种了一个家。把帽子还给他吧，Lumi。"
+
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
 msgstr "从信号塔回应港口的无线电"
@@ -25731,18 +26463,6 @@ msgstr "清理任意基地附近标记的六角格。你留下的队伍会继续
 msgid "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
 msgstr "五分之一的海。红树林的根抓住了淤泥，和电台里说的一样。"
 
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].text data/planets/tidewell/route.json:goals[tw_tern_rocks].short
-msgid "Wake Tern Rocks"
-msgstr "唤醒燕鸥礁"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].desc
-msgid "Fly to Tern Rocks and light the Tern Light."
-msgstr "飞到燕鸥礁，点亮燕鸥灯。"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].lines
-msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
-
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
 msgstr "把 Tidewell 清理到 30%"
@@ -25758,30 +26478,6 @@ msgstr "清理任意基地附近标记的六角格。每座基地的机器人也
 #: data/planets/tidewell/route.json:goals[tw_pct30].lines
 msgid "The grey is going out of the water. From orbit the shallows look like glass."
 msgstr "水里的灰色正在褪去。从轨道上看，浅滩就像玻璃一样。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].text data/planets/tidewell/route.json:goals[tw_sunk_pier].short
-msgid "Wake the Sunk Pier"
-msgstr "唤醒沉没的栈桥"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].desc
-msgid "Fly to the Sunk Pier and clear the Pier Stack."
-msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].lines
-msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].text data/planets/tidewell/route.json:goals[tw_far_rig].short
-msgid "Wake Far Rig"
-msgstr "唤醒远海平台"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].desc
-msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].lines
-msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
@@ -25831,8 +26527,32 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "找到 Verdance 上全部 29 件奇物。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "找到全部六件荒野奇物。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "造访三种不同生物群系中的荒野基地。"
+
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "出没：垃圾还堆着的地方。"
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "卖掉三个捆包换冰"
@@ -25849,29 +26569,32 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 #~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
 #~ msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
 
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "找到 Verdance 上全部 29 件奇物。"
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "唤醒燕鸥礁"
 
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "找到全部六件荒野奇物。"
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "飞到燕鸥礁，点亮燕鸥灯。"
 
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "造访三种不同生物群系中的荒野基地。"
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
 
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "唤醒沉没的栈桥"
 
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
 
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
 
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
+#~ msgid "Wake Far Rig"
+#~ msgstr "唤醒远海平台"
 
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
 
 #~ msgid "Distance rolled"
 #~ msgstr "行驶距离"

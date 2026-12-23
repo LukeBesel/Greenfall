@@ -19,6 +19,14 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	mail.set("hubs", ctx.get("hubs", []))
 	mail.set("field_out", node)
 	host.add_child(mail)
+	var grove: Node3D = (load("res://planet/planets/tidewell/grove_run.gd") as GDScript).new()
+	grove.set("mail", mail)
+	(mail.get("parts") as Dictionary)["grove"] = grove
+	host.add_child(grove)
+	var song: Node3D = (load("res://planet/planets/tidewell/song_run.gd") as GDScript).new()
+	song.set("mail", mail)
+	(mail.get("parts") as Dictionary)["song"] = song
+	host.add_child(song)
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
@@ -27,6 +35,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_jobs_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-mail"):  # dev: sails the last mail's round (tools/tw_mail_preview.gd)
 		host.add_child((load("res://tools/tw_mail_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-grove"):  # dev: plays the walking forest (tools/tw_grove_preview.gd)
+		host.add_child((load("res://tools/tw_grove_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-outer"):  # dev: plays the outer islands' jobs (tools/tw_outer_preview.gd)
+		host.add_child((load("res://tools/tw_outer_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-song"):  # dev: plays the song under the water (tools/tw_song_preview.gd)
+		host.add_child((load("res://tools/tw_song_preview.gd") as GDScript).new())
 	return node
 
 

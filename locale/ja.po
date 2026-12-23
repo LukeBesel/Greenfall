@@ -759,7 +759,7 @@ msgstr "Wend橋を修理"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を使おう。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4334
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4336
 msgid "Find Parts in trash on the west bank."
 msgstr "西岸のゴミからパーツを探そう。"
 
@@ -883,39 +883,229 @@ msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
 msgid "And look up. The sky came out to listen."
 msgstr "上も見て。空が聞きに来てくれたよ。"
 
+#: planet/planets/tidewell/crane_play.gd:213
+msgid "pick up the lens"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:218
+msgid "put the lens in"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:322
+msgid "take the crane's lever"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:326
+msgid "set it down"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:329
+msgid "let go of the lever"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "hook it"
+msgstr ""
+
+#: planet/planets/tidewell/crane_play.gd:330
+msgid "That one goes on later."
+msgstr ""
+
+#: planet/planets/tidewell/grove_run.gd:330
+msgid "%s   plant the mangrove"
+msgstr "%s   マングローブを植える"
+
+#: planet/planets/tidewell/grove_run.gd:449
+msgid "%s   load the young mangroves"
+msgstr "%s   マングローブの苗を積む"
+
+#: planet/planets/tidewell/grove_run.gd:450
+msgid "%s   hang up Mr. Haddow's hat"
+msgstr "%s   ハドウさんの帽子を掛ける"
+
+#: planet/planets/tidewell/grove_run.gd:461
+msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
+msgstr "ハドウさんの帽子は岸壁に掛かった。もうカモメが1羽、じっと見てるよ。"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "%s   set the deck chair up"
+msgstr "%s   デッキチェアを立てる"
+
+#: planet/planets/tidewell/grove_words.gd:14
+msgid "Pinned to the deck chair"
+msgstr "デッキチェアに留めてあった紙"
+
+#: planet/planets/tidewell/grove_words.gd:15
+msgid ""
+"To whom it may concern,\n"
+"\n"
+"I have moved out here because of the noise. The gulls do not come this far. It is perfectly quiet.\n"
+"\n"
+"I shall stay for good.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"関係者各位\n"
+"\n"
+"騒音のため、こちらに移りました。カモメもここまでは来ません。まったくもって静かです。\n"
+"\n"
+"永住するつもりです。\n"
+"\n"
+"A・ハドウ"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "%s   看板を立てる"
+
+#: planet/planets/tidewell/grove_words.gd:17
+msgid "On the back of the sign"
+msgstr "看板の裏"
+
+#: planet/planets/tidewell/grove_words.gd:18
+msgid ""
+"Notice.\n"
+"\n"
+"The gulls have found me. I counted two on Monday and nineteen on Tuesday. I did not give them my lunch. They took it.\n"
+"\n"
+"I am moving to the next islet. This sign stays here to tell them off.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"告知\n"
+"\n"
+"カモメに見つかりました。月曜に2羽、火曜に19羽。昼食を分けた覚えはありません。取られたのです。\n"
+"\n"
+"次の小島へ移ります。この看板は、カモメに注意するため残しておきます。\n"
+"\n"
+"A・ハドウ"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "%s   light the stove"
+msgstr "%s   ストーブに火をつける"
+
+#: planet/planets/tidewell/grove_words.gd:20
+msgid "Inside the kettle"
+msgstr "やかんの中"
+
+#: planet/planets/tidewell/grove_words.gd:21
+msgid ""
+"Day nine without neighbours.\n"
+"\n"
+"It rained. The stove works. I said good morning to the kettle and caught myself waiting for an answer.\n"
+"\n"
+"It is very quiet.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"隣人のいない生活、9日目。\n"
+"\n"
+"雨。ストーブは使えます。やかんにおはようと言い、返事を待っている自分に気づきました。\n"
+"\n"
+"とても静かです。\n"
+"\n"
+"A・ハドウ"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "%s   cut the net away"
+msgstr "%s   網を切ってはずす"
+
+#: planet/planets/tidewell/grove_words.gd:23
+msgid "On the net post"
+msgstr "網の杭に"
+
+#: planet/planets/tidewell/grove_words.gd:24
+msgid ""
+"A turtle comes ashore here every spring. She makes no noise at all, and she is still the best company I have had this year.\n"
+"\n"
+"I mend my net so that it never catches her. If it has torn loose again, please cut it away. She knows the way from there.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"毎年春になると、ここに1匹のウミガメが上がってきます。物音ひとつ立てませんが、それでも今年いちばんの話し相手でした。\n"
+"\n"
+"彼女がかからぬよう、網はいつも繕っています。もしまた外れていたら、どうか切ってやってください。そこから先の道は、彼女が知っています。\n"
+"\n"
+"A・ハドウ"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "%s   pick up the hat"
+msgstr "%s   帽子を拾う"
+
+#: planet/planets/tidewell/grove_words.gd:26
+msgid "Under the hat"
+msgstr "帽子の下"
+
+#: planet/planets/tidewell/grove_words.gd:27
+msgid ""
+"I give up.\n"
+"\n"
+"A gull has nested in my hat. Three eggs. For a week I have been walking on tiptoe so as not to wake them.\n"
+"\n"
+"I am going home to plant trees along the quay. Gulls need somewhere to sit. They will be noisy. I believe I have missed it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"降参です。\n"
+"\n"
+"カモメが私の帽子に巣を作りました。卵が3つ。起こさぬよう、この1週間つま先立ちで歩いています。\n"
+"\n"
+"家に帰り、岸壁に木を植えます。カモメにも止まる場所が要りますから。さぞやかましいことでしょう。どうやら、それが恋しかったようです。\n"
+"\n"
+"A・ハドウ"
+
+#: planet/planets/tidewell/grove_words.gd:33
+msgid "The first mangroves are in. Their roots will hold this shore together."
+msgstr "最初のマングローブを植えたよ。この岸は、根っこが支えてくれる。"
+
+#: planet/planets/tidewell/grove_words.gd:34
+msgid "Two islets planted. The sign says NO GULLS. A gull is sitting on it."
+msgstr "小島2つに植え終わったよ。看板には「カモメ禁止」。その上にカモメがとまってる。"
+
+#: planet/planets/tidewell/grove_words.gd:35
+msgid "Three islets planted. The kettle is singing again."
+msgstr "小島3つに植え終わったよ。やかんがまた歌ってる。"
+
+#: planet/planets/tidewell/grove_words.gd:36
+msgid "Four islets planted. The turtle is back in the water."
+msgstr "小島4つに植え終わったよ。ウミガメは海に帰った。"
+
+#: planet/planets/tidewell/grove_words.gd:37
+msgid "All five islets are planted. The roots keep them clean from now on."
+msgstr "5つの小島ぜんぶに植え終わったよ。これからは根っこがきれいに保ってくれる。"
+
 #: planet/planets/tidewell/harbour_answer.gd:62
 msgid "%s   answer the harbour radio"
 msgstr "%s   港の無線に応答する"
 
-#: planet/planets/tidewell/mail_run.gd:334
+#: planet/planets/tidewell/mail_run.gd:338
 msgid "%s   step off"
 msgstr "%s   船を降りる"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   get the mail boat going"
 msgstr "%s   郵便船を動かす"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   take the wheel"
 msgstr "%s   舵をとる"
 
-#: planet/planets/tidewell/mail_run.gd:417
+#: planet/planets/tidewell/mail_run.gd:425
 msgid "%s   haul the sack aboard"
 msgstr "%s   郵便袋を引き上げる"
 
-#: planet/planets/tidewell/mail_run.gd:422
+#: planet/planets/tidewell/mail_run.gd:430
 msgid "%s   right the bell buoy"
 msgstr "%s   鐘のブイを起こす"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   open the letter box"
 msgstr "%s   ポストを開ける"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   post the letter"
 msgstr "%s   手紙を入れる"
 
-#: planet/planets/tidewell/mail_run.gd:502
+#: planet/planets/tidewell/mail_run.gd:510
 msgid "A postcard: %s"
 msgstr "絵はがき：%s"
 
@@ -1128,6 +1318,192 @@ msgstr "「灯台に、おやすみって伝えて。」"
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "「これを見つけたら、返事をください。時間ならいくらでもあるから。」"
+
+#: planet/planets/tidewell/song_run.gd:346
+msgid "%s   read the page in the buoy"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:352
+msgid "%s   tie the clapper of the bell"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:368
+msgid "%s   put the whale log in the box"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:431
+msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "There it is again. It pulls something behind it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:432
+msgid "It is tired. It hardly comes up any more."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:508
+msgid "Take the wheel of the mail boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:511
+msgid "An old buoy from the school. There is a page in it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:513
+msgid "It has to be over there. Follow the marker."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:515
+msgid "Very loud now. It is right here somewhere."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:517
+msgid "The song is getting louder."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:518
+msgid "The song is getting quieter. Turn the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:519 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: data/planets/tidewell/route.json:objectives[tw_song_3].desc
+msgid "Sail and listen. The rings on the water come from the song's side."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:522
+msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:524
+msgid "It drags the nets on. Stay beside it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:525
+msgid "Bring the boat slowly alongside and cut the net."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:529
+msgid "It can't hear where you are. Go back to it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:531
+msgid "It won't swim through trash. Clear the way with the bow."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:533
+msgid "The bell frightens it. Tie the clapper."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:534 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+msgid "Sail slowly ahead. It follows the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:536 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+msgid "The last bit, out to deep water. It is right behind you."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:536
+msgid "Listen."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:592
+msgid "Too fast. It hides under the water when the boat rushes at it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:650
+msgid "Wait until it comes up."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:652
+msgid "Stay beside it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "%s   cut the net"
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:653
+msgid "Slowly."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:678
+msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:746
+msgid "The last bell is quiet. Listen how still it is now."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:11
+msgid "Whale log of class two"
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:16
+msgid ""
+"Monday.\n"
+"\n"
+"We put our buoy in the water today. It has an ear at the bottom. Mats says buoys don't have ears. This one does, we built it.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one! Or it was Mats.\n"
+"\n"
+"Class two, North Quay school"
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:17
+msgid ""
+"Thursday.\n"
+"\n"
+"We heard it again. Miss Oda says it sings so that the others know where it is. When nobody answers, it sings louder.\n"
+"\n"
+"We all answered. It is hard to sing like a whale. The baker came out to see if we were all right.\n"
+"\n"
+"Whales seen: none.\n"
+"Whales heard: one. It was not Mats."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:18
+msgid ""
+"Friday.\n"
+"\n"
+"The Corran men hung their old nets in the water because it was cheaper than taking them home. Miss Oda wrote them a letter. Then she wrote another one.\n"
+"\n"
+"We think the whale should know which way is out, so we want to paint arrows on the bells. Miss Oda says whales can't read.\n"
+"\n"
+"Whales seen: a tail!!!\n"
+"Whales heard: one. It sounded sad."
+msgstr ""
+
+#: planet/planets/tidewell/song_words.gd:19
+msgid ""
+"Last day of school.\n"
+"\n"
+"We are going on the ferry tomorrow. The buoys stay here and keep listening. Somebody has to.\n"
+"\n"
+"There is one line left on this page. If you see our whale, please fill it in.\n"
+"\n"
+"Whales seen:                    \n"
+"\n"
+"Under it, in fresh ink: two."
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the foreman's board"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:64
+msgid "read the board again"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:83
+msgid "turn the valve with the %s"
+msgstr ""
+
+#: planet/planets/tidewell/valve_play.gd:102
+msgid "It springs back. Not that one yet."
+msgstr ""
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -3232,7 +3608,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "クルーは自分たちだけで掃除してベールを売れるよ。"
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4331 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4333 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "ボットベイで作ったHaul Bugは、Lumiのベールも売ってくれるよ。"
 
@@ -3272,7 +3648,7 @@ msgstr "金属くずを集めてパーツを手に入れよう。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "金属を集めてパーツを入手。ベールを売ってキューブを稼ごう。"
 
-#: story/objectives.gd:1142 story/objectives.gd:4322
+#: story/objectives.gd:1142 story/objectives.gd:4324
 msgid "Keep cleaning."
 msgstr "掃除を続けよう。"
 
@@ -3280,7 +3656,7 @@ msgstr "掃除を続けよう。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "ドライブの資金が貯まったよ。クルーと次のヘックスを片付けよう。"
 
-#: story/objectives.gd:1165 story/objectives.gd:4332
+#: story/objectives.gd:1165 story/objectives.gd:4334
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "%sのボットベイでScoopieを追加しよう。"
 
@@ -3451,35 +3827,35 @@ msgstr "オレンジ色のマーカーをたどって、煙が高く上がるお
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:4278
+#: story/objectives.gd:4280
 msgid "Fly to Garden Row"
 msgstr "ガーデン通りへ飛ぼう"
 
-#: story/objectives.gd:4279
+#: story/objectives.gd:4281
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:4289
+#: story/objectives.gd:4291
 msgid "Clean here or fly to %s to wake another base."
 msgstr "ここを掃除するか、%sへ飛んで別の基地を起動しよう。"
 
-#: story/objectives.gd:4400 story/objectives.gd:4472 story/waypoint_badge.gd:121
+#: story/objectives.gd:4402 story/objectives.gd:4474 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4422
+#: story/objectives.gd:4424
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
 
-#: story/objectives.gd:4461
+#: story/objectives.gd:4463
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "半分まで来たね、Lumi。仲間が基地でひと荷分売ったよ。"
 
-#: story/objectives.gd:4465
+#: story/objectives.gd:4467
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:4471 ui/rocket_picker.gd:182
+#: story/objectives.gd:4473 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -17634,6 +18010,22 @@ msgstr "浅瀬。海藻のマストを起こせば、仲間たちが昔の海藻
 msgid "Corran scraped the kelp off this seabed. Kelp grows back fast in clean water."
 msgstr "Corranはこの海底から海藻をはぎ取った。きれいな水なら、海藻はすぐに育つ。"
 
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].text
+msgid "Fetch the lost tern chicks: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].clear_text
+msgid "Clear the marked hex. The chicks are sitting behind it."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].prompt
+msgid "call the chicks"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[tern_rocks].chain[terns].done
+msgid "All six broods are home, and the terns are sitting with them."
+msgstr ""
+
 #: data/planets.json:tidewell.hubs[tern_rocks].name
 msgid "Tern Rocks"
 msgstr "アジサシ岩"
@@ -17654,6 +18046,42 @@ msgstr "岩場。アジサシの灯りをともせば、海鳥たちに帰る場
 msgid "Terns nested on these rocks. They won't land while the nets are here."
 msgstr "この岩にはアジサシが巣を作っていた。網があるうちは降りてこない。"
 
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].text
+msgid "Close the cannery's valves: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].clear_text
+msgid "Clear the marked hex. There is a valve under it."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "First, the one who walks sideways."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one that keeps a ship from leaving."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Next, the star that has never seen the sky."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "After that, eight arms and not one sleeve."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Then the one we put in cans."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].lines
+msgid "Last, the one that calls us home."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].done
+msgid "The last valve is shut. Nothing more washes out of the cannery."
+msgstr ""
+
 #: data/planets.json:tidewell.hubs[sunk_pier].name
 msgid "Sunk Pier"
 msgstr "沈んだ桟橋"
@@ -17673,6 +18101,18 @@ msgstr "缶詰工場の桟橋。桟橋の煙突を片づければ、もう湾に
 #: data/planets.json:tidewell.hubs[sunk_pier].reason
 msgid "The cannery slid into the sea with its stores. Cans are still washing out."
 msgstr "缶詰工場は品物ごと海へすべり落ちた。今も缶が流れ出てくる。"
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].text
+msgid "Hook the next piece of the Far Light: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].clear_text
+msgid "Clear the marked hex. The crane needs room."
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[far_rig].chain[crane].done
+msgid "The Far Light stands again. It shines past the edge of the charts."
+msgstr ""
 
 #: data/planets.json:tidewell.hubs[far_rig].name
 msgid "Far Rig"
@@ -20333,6 +20773,18 @@ msgstr "渡し場のクレーンを動かせば、いかだで島から島へベ
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
 msgstr "海藻のマストを動かせば、仲間たちが昔の海藻の森を見つけられる。"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_10.why
+msgid "Wake the Tern Light so the terns can find their rocks at night."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_11.why
+msgid "Wake the Pier Stack and nothing more washes off the pier into the bay."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_12.why
+msgid "Wake the Far Crane so the furthest shallows get a crew."
+msgstr ""
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_pad].lines
 msgid "Clear a little ground by the pad, Lumi. Then we listen."
@@ -25183,6 +25635,66 @@ msgstr "島は目を覚ました。あとは、そのあいだを船で行き来
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "手紙はぜんぶ届いて、海じゅうの鐘が鳴っている。"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].title
+msgid "The terns' light"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].line
+msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_terns].done
+msgid "The terns have landed. Every nest under the light is full."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still running. Somebody has to turn it off."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The cannery is quiet, and the bay is clearing."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].title
+msgid "The song under the water"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].line
+msgid "Listen to the radio, Lumi. Something is singing, and it isn't us."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_song].done
+msgid "Two whales are out in deep water, and they are not quiet about it."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].title
+msgid "The walking forest"
+msgstr "歩く森"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].line
+msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
+msgstr "マングローブは歩くんだよ、Lumi。とてもゆっくりね。最初だけ運んであげよう。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_grove].done
+msgid "Five islets are green, and their roots keep the sea clean."
+msgstr "5つの小島が緑になり、根っこが海をきれいに保っている。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].title
+msgid "The edge of the charts"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].line
+msgid "One island left. The charts stop there, and so did the last light."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_far].done
+msgid "The Far Light is shining. Now the whole sea can find its way home."
+msgstr ""
+
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
 msgstr "潮が満ちる"
@@ -25691,6 +26203,226 @@ msgstr "浮きをたどって最初の拠点へ戻ろう。手紙はあと1通�
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
 msgstr "ここまで聞こえるよ、Lumi。海にいるロボットたちも、みんな手を止めて聞いてる。手紙はあと1通。ポストは拠点にあるよ。"
 
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].text
+msgid "Take the mail boat out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].short
+msgid "A song"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].desc
+msgid "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_boat].lines
+msgid "Do you hear that, Lumi? It's on every channel. I thought the radio was broken. It isn't a bell and it isn't a ship. I think something is singing down there."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].text
+msgid "Follow the song over the sea"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].short
+msgid "Follow the song"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_1].lines
+msgid "There is no place on the map for a song, Lumi. Listen, and steer to where it gets louder. I'll listen too."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].text
+msgid "Follow the song further out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].short
+msgid "Further out"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_2].lines
+msgid "A whale. A real one, Lumi. I have nothing in my files that is still alive and that big. It's calling again, further out."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].text
+msgid "Find out where the song ends"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].short
+msgid "Where it ends"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_3].lines
+msgid "Whales heard: one. That was years ago, and it's still the same one. Why would it stay here?"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].text
+msgid "Cut the whale out of the nets"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].short
+msgid "The nets"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].desc
+msgid "Follow the floats. Bring the boat slowly alongside and cut the net."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_free].lines
+msgid "Those are Corran's nets. They hung them here and went home. Go gently, Lumi. It doesn't know yet that you're different."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].text
+msgid "Lead the whale past the old bells"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].short
+msgid "Lead the whale"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_bells].lines
+msgid "It listens to find its way, and all it can hear is scrap. Every one of those wreck bells is clanging. Sail ahead, tie them up, and it will follow you out."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].text
+msgid "Bring the whale to deep water"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].short
+msgid "Deep water"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
+msgid "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].text
+msgid "Take the whale log to North Quay"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].short
+msgid "The whale log"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].desc
+msgid "The school's box still hangs on the landing at North Quay. Follow the floats."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_song_log].lines
+msgid "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].text
+msgid "Load the young mangroves at North Quay"
+msgstr "北の岸壁でマングローブの苗を積もう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].short
+msgid "Young mangroves"
+msgstr "マングローブの苗"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].desc
+msgid "A tray of them waits on the landing at North Quay. The mail boat comes along."
+msgstr "苗のトレイが北の岸壁の着陸パッドにあるよ。郵便船も一緒に行く。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_load].lines
+msgid "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
+msgstr "沖には、どのクルーも行けない小島があるんだ、Lumi。シャトルには小さすぎて、まだゴミだらけ。岸壁に、誰かがマングローブの苗のトレイを置いていったよ。その根っこは、岸をしっかり支えてくれる。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].text
+msgid "Plant the mangroves on Chair Islet"
+msgstr "椅子の小島にマングローブを植えよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].short
+msgid "Chair Islet"
+msgstr "椅子の小島"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].desc
+msgid "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair."
+msgstr "浮きをたどって上陸しよう。印の付いたヘックスを片付けて、そこにマングローブを植える。デッキチェアも見てみよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_1].lines
+msgid "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
+msgstr "まずはいちばん遠い島。そこから順に戻ってこよう。海図には「椅子の小島」とある。理由はわからない。とても小さな海図なんだ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].text
+msgid "Plant the mangroves on Sign Islet"
+msgstr "看板の小島にマングローブを植えよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].short
+msgid "Sign Islet"
+msgstr "看板の小島"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].desc
+msgid "Sail on, clear the marked hexes and plant. Somebody left a sign there."
+msgstr "先へ進んで、印の付いたヘックスを片付けて植えよう。誰かが看板を残していったよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_2].lines
+msgid "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
+msgstr "A・ハドウ。カモメに苦情を言っていた人だ。次の小島に、その人の字があるよ。とても大きな字で。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].text
+msgid "Plant the mangroves on Kettle Islet"
+msgstr "やかんの小島にマングローブを植えよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].short
+msgid "Kettle Islet"
+msgstr "やかんの小島"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
+msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+msgstr "すぐ近くだよ。印の付いたヘックスを片付けて、植えて、ストーブも見てあげよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "It is only a short way to the next one. He did not get far from those gulls."
+msgstr "次の島まではすぐだよ。カモメから、あまり遠くへは行けなかったんだね。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].text
+msgid "Plant the mangroves on Turtle Islet"
+msgstr "ウミガメの小島にマングローブを植えよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].short
+msgid "Turtle Islet"
+msgstr "ウミガメの小島"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
+msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+msgstr "先へ進んで、印の付いたヘックスを片付けて植えよう。何かが網にかかっているよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
+msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
+msgstr "次の小島で何かが動いてるよ、Lumi。ゆっくりとね。きみの助けがいるみたいだ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].text
+msgid "Plant the mangroves on Hat Islet"
+msgstr "帽子の小島にマングローブを植えよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].short
+msgid "Hat Islet"
+msgstr "帽子の小島"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
+msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+msgstr "最後の島は岸壁のすぐ近く。印の付いたヘックスを片付けて植えて、ハドウさんの最後の忘れものを見つけよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "One islet left. From up here I can see six stakes and one hat."
+msgstr "残る小島はあと1つ。ここから見えるのは、杭が6本と、帽子が1つ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
+msgid "Bring Mr. Haddow's hat back to North Quay"
+msgstr "ハドウさんの帽子を北の岸壁へ返そう"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].short
+msgid "The hat"
+msgstr "帽子"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].desc
+msgid "It belongs on the landing at the quay, by the trees he planted."
+msgstr "置き場所は岸壁の着陸パッド、ハドウさんが植えた木のそばだよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_quay].lines
+msgid "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
+msgstr "じゃあ、岸壁の木はあの人のだったんだ。あんなに静けさを求めて、最後はカモメの家を植えたんだね。帽子を返してあげよう、Lumi。"
+
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
 msgstr "信号塔から港の無線に応答する"
@@ -25731,18 +26463,6 @@ msgstr "どの基地の近くでも、印のついたヘックスを片づけよ
 msgid "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
 msgstr "海の5分の1。無線が言っていたとおり、マングローブの根が泥を押さえている。"
 
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].text data/planets/tidewell/route.json:goals[tw_tern_rocks].short
-msgid "Wake Tern Rocks"
-msgstr "アジサシ岩を起こす"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].desc
-msgid "Fly to Tern Rocks and light the Tern Light."
-msgstr "アジサシ岩へ飛んで、アジサシの灯りをともそう。"
-
-#: data/planets/tidewell/route.json:goals[tw_tern_rocks].lines
-msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-msgstr "裸の岩に小さな灯り。安心して降りられる場所があれば、海鳥は大きな海も越えてくる。"
-
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
 msgstr "Tidewellの30%を片づける"
@@ -25758,30 +26478,6 @@ msgstr "どの基地の近くでも、印のついたヘックスを片づけよ
 #: data/planets/tidewell/route.json:goals[tw_pct30].lines
 msgid "The grey is going out of the water. From orbit the shallows look like glass."
 msgstr "水から灰色が消えていく。軌道から見ると、浅瀬がガラスみたいだ。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].text data/planets/tidewell/route.json:goals[tw_sunk_pier].short
-msgid "Wake the Sunk Pier"
-msgstr "沈んだ桟橋を起こす"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].desc
-msgid "Fly to the Sunk Pier and clear the Pier Stack."
-msgstr "沈んだ桟橋へ飛んで、桟橋の煙突を片づけよう。"
-
-#: data/planets/tidewell/route.json:goals[tw_sunk_pier].lines
-msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-msgstr "魚が静かになったころ、缶詰工場は閉まった。桟橋が海に落ちたのは、そのすぐあと。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].text data/planets/tidewell/route.json:goals[tw_far_rig].short
-msgid "Wake Far Rig"
-msgstr "沖のリグを起こす"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].desc
-msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-msgstr "沖のリグへ飛んで、沖のクレーンを起こそう。Tidewellで最後の基地だ。"
-
-#: data/planets/tidewell/route.json:goals[tw_far_rig].lines
-msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-msgstr "Corranの最後のリグ。動かしたまま置いていかれて、止めに戻る人もいなかった。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
@@ -25831,8 +26527,32 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "Verdanceの珍品29個をすべて見つける。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "荒野の珍品6つをすべて見つける。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "3つの異なるバイオームで荒野の基地を訪れる。"
+
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "場所：ゴミがまだ積もっているところ。"
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。"
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "依頼を10件達成。どの項目もチェック済み、どの項目も緑。"
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "依頼25件。王冠は曲がった缶。それでもかぶる。"
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "ふわふわ浮かぶ四つ葉のクローバー。レア：ロボットが見つける必要がある。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "レアな回収品（スキャン性能の高いロボット）"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "ベールを3個売って氷をもらう"
@@ -25849,29 +26569,32 @@ msgstr "もう少し。何も落ちていないこの海がどう見えるか、
 #~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
 #~ msgstr "ボットベイでもう1台作ろう。旅立ったあとも働きつづけてくれる。"
 
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "Verdanceの珍品29個をすべて見つける。"
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "アジサシ岩を起こす"
 
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "荒野の珍品6つをすべて見つける。"
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "アジサシ岩へ飛んで、アジサシの灯りをともそう。"
 
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "3つの異なるバイオームで荒野の基地を訪れる。"
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "裸の岩に小さな灯り。安心して降りられる場所があれば、海鳥は大きな海も越えてくる。"
 
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。"
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "沈んだ桟橋を起こす"
 
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "依頼を10件達成。どの項目もチェック済み、どの項目も緑。"
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "沈んだ桟橋へ飛んで、桟橋の煙突を片づけよう。"
 
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "依頼25件。王冠は曲がった缶。それでもかぶる。"
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "魚が静かになったころ、缶詰工場は閉まった。桟橋が海に落ちたのは、そのすぐあと。"
 
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "ふわふわ浮かぶ四つ葉のクローバー。レア：ロボットが見つける必要がある。"
+#~ msgid "Wake Far Rig"
+#~ msgstr "沖のリグを起こす"
 
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "レアな回収品（スキャン性能の高いロボット）"
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "沖のリグへ飛んで、沖のクレーンを起こそう。Tidewellで最後の基地だ。"
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "Corranの最後のリグ。動かしたまま置いていかれて、止めに戻る人もいなかった。"
 
 #~ msgid "Distance rolled"
 #~ msgstr "走った距離"
