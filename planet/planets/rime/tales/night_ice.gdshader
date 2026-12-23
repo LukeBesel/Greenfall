@@ -96,7 +96,7 @@ void fragment() {
 	sheets = min(sheets, 1.3) * fracture;
 	float fres = pow(1.0 - face, 3.0);
 	float inside = clamp(0.35 + 0.5 * r.y + 0.4 * (n1 - 0.5), 0.0, 1.0);   // looking up it is bright, down it is dark
-	vec3 col = mix(deep, body, inside * 0.8);
+	vec3 col = mix(deep, body, 0.12 + inside * 0.8);
 	col = mix(col, pale, clamp(sheets * 0.42 + glint * 0.3 + fres * 0.34, 0.0, 0.85));
 	col = mix(col, pale, edge * (0.5 + 0.35 * n2));
 	vec3 off = (op - core) / 0.5;

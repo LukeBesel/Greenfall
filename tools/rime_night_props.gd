@@ -38,6 +38,7 @@ func _go() -> void:
 		["close_lens", _lenses, Vector3(-0.6, 1.9, 3.9), Vector3(0, 0.75, 0)],
 		["close_beds", _beds, Vector3(0.4, 2.3, 4.2), Vector3(0, 0.45, 0)],
 		["close_lantern", _lantern, Vector3(2.0, 1.7, 2.9), Vector3(0.3, 0.8, 0.2)],
+		["melting", _melting, Vector3(0.2, 2.4, 4.6), Vector3(0, 0.6, 0)],
 		["house", _houses, Vector3(1.0, 4.2, 11.5), Vector3(0, 1.2, 0)],
 		["edge", _edge, Vector3(14.6, 1.9, 0.6), Vector3(19.0, 0.5, 0.9)],
 		["edge2", _edge2, Vector3(14.6, 1.9, 0.6), Vector3(19.0, 0.6, 0.9)],
@@ -123,6 +124,14 @@ func _beds() -> void:
 	P.set_bed(_put(P.bed("green"), Vector3(2.1, 0, 0), -10), 0.4)
 	P.set_bed(_put(P.bed("white"), Vector3(0.6, 0, -3)), 1.0)
 	_put(P.wall(), Vector3(-2.6, 0, -3), 10)
+
+
+func _melting() -> void:
+	for k: int in 3:
+		var w: Node3D = _put(P.wall(), Vector3(-3.2 + 3.2 * k, 0, -2.4))
+		P.set_melt(w, [0.0, 0.35, 0.65][k])
+		P.set_lit(w, "white", [0.0, 0.8, 0.8][k])
+		P.set_bed(_put(P.bed(["white", "green", "violet"][k]), Vector3(-2.2 + 2.2 * k, 0, 0.6)), [0.15, 0.3, 1.0][k])
 
 
 func _lantern() -> void:

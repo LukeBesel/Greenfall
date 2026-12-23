@@ -7,7 +7,7 @@ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shado
 uniform vec3 tint : source_color = vec3(1.0, 0.8, 0.52);
 uniform float power = 0.5;
 uniform float half_w = 0.36;
-uniform float veil = 0.75;       // how much of what lies behind it the light hides: it must show on pale ice too
+uniform float veil = 0.64;       // how much of what lies behind it the light hides: it must show on pale ice too
 uniform float pool_w = 1.0;
 uniform float pool = 0.16;
 uniform float beads = 0.0;
@@ -64,7 +64,7 @@ void fragment() {
 	if (is_pool > 0.5) {
 		float g = max(0.0, exp(-u * u * 4.5) - 0.012);
 		ALBEDO = tint * g * ends * pool * mix(1.0, bead, 0.6) * (0.75 + 0.5 * vn(vec2(u * 3.0, z * 1.4))) * fade;
-		ALPHA = clamp(g * ends * pool * 0.8 * fade, 0.0, 1.0);
+		ALPHA = clamp(g * ends * pool * 0.5 * fade, 0.0, 1.0);
 	} else {
 		float soft = max(0.0, exp(-u * u * 5.0) - 0.0068);
 		float core = exp(-u * u * 24.0);

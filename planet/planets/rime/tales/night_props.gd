@@ -25,11 +25,11 @@ const BEAM_Y: float = 1.0       # the height the light travels at
 const NOTCHES: int = 8
 const TINT: Dictionary = {
 	"white": Color(1.0, 0.8, 0.52),
-	"green": Color(0.3, 1.0, 0.58),
-	"violet": Color(0.66, 0.42, 1.0),
+	"green": Color(0.24, 1.0, 0.46),
+	"violet": Color(0.56, 0.36, 1.0),
 }
 const PALETTE: Dictionary = {"main": "#5f6a70", "crate": "#7a5a3c"}
-const IRON := "paint:#5a646b"
+const IRON := "paint:#48525a"
 const OAK := "wood:#a17a56"
 const PINE := "wood:#c4a67e"
 
@@ -261,7 +261,7 @@ static func _heap(rx: float, h: float, rz: float, seed_v: int, sides: int = 11, 
 	var g := Geo.new()
 	var nz := FastNoiseLite.new()
 	nz.seed = seed_v
-	nz.frequency = 1.5
+	nz.frequency = 0.9
 	var rows: Array[PackedVector3Array] = []
 	for r: int in rings + 1:
 		var row := PackedVector3Array()
@@ -323,7 +323,7 @@ static func _mat(key: String) -> Material:
 		"brass":
 			m = _shader(BRASS, {})
 		"paint":  # the kit's worn paint and timber, without the grime that climbs from the ground: this is ice
-			m = _clean(KitMat.for_key(key, "repaired", false), {"grime": 0.15, "grime_height": 0.2, "dust": 0.0, "rust": 0.35, "edge_wear": 0.42})
+			m = _clean(KitMat.for_key(key, "repaired", false), {"grime": 0.15, "grime_height": 0.2, "dust": 0.0, "rust": 0.3, "edge_wear": 0.24, "patch_wear": 0.0})
 		"steel":
 			m = _clean(KitMat.for_key(key, "repaired", false), {"grime": 0.0, "dust": 0.0, "rust": 0.12, "base_metallic": 0.35, "base_tint": Color(1.7, 1.75, 1.85)})
 		"snow":
@@ -359,13 +359,13 @@ static func _mat(key: String) -> Material:
 		"soil":
 			m = _flat(Color(0.12, 0.085, 0.06), 0.95, 0.0)
 		"beam":
-			var p: Dictionary = {"tint": TINT[arg]}
+			var p: Dictionary = {"tint": TINT[arg], "power": 0.72}
 			if arg == "violet":
 				p["beads"] = 1.0
-				p["power"] = 0.62
+				p["power"] = 0.8
 			m = _shader(BEAM, p)
 		"pool":  # light lying on the ice
-			m = _shader(GLOW, {"tint": TINT[arg], "power": 0.26})
+			m = _shader(GLOW, {"tint": TINT[arg], "power": 0.24})
 		"foot":  # the soft light round a lens's foot: the hint
 			m = _shader(GLOW, {"tint": Color(0.55, 0.85, 1.0), "power": 0.5, "hole": 0.6, "breathe": 0.45})
 		"bloom":
@@ -563,7 +563,7 @@ static func set_lit(node: Node3D, kind: String, much: float) -> void:
 
 ## The stand: an iron foot frozen into the ice, a brass dial with eight notches.
 static func _build_stand(b: KitMesh.Builder) -> void:
-	b.add("snow", _heap(0.7, 0.07, 0.69, 5, 20, 2, 0.2))
+	b.add("snow", _heap(0.7, 0.07, 0.68, 5, 24, 2, 0.09))
 	b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.56, 0.0, 0.3), Vector3(0.56, 0.1, 1), Vector3(0.5, 0.13, 1), Vector3(0.34, 0.16, 0.4), Vector3(0.32, 0.24, 0.4), Vector3(0.5, 0.265, 0.6)]), 16))
 	for k: int in 4:
 		b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.035, 0, 1), Vector3(0.03, 0.025, 1), Vector3(0, 0.03, 0.5)]), 6), _at(Vector3(cos(TAU * (k + 0.5) / 4.0) * 0.46, 0.13, sin(TAU * (k + 0.5) / 4.0) * 0.46)))
@@ -740,7 +740,7 @@ static func set_melt(node: Node3D, much: float) -> void:
 
 
 static func _build_bed(b: KitMesh.Builder, want: String) -> void:
-	b.add("snow", _heap(0.98, 0.09, 0.74, 8, 20, 2, 0.17))
+	b.add("snow", _heap(0.98, 0.09, 0.75, 8, 24, 2, 0.09))
 	# two boards high all round, corner posts, iron angles
 	for y: float in [0.1, 0.255]:
 		for sd: float in [-1.0, 1.0]:
@@ -1160,9 +1160,9 @@ static func _build_gh_green(b: KitMesh.Builder) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for sx: float in [-1.0, 1.0]:
-		for k: int in 7:
-			var p := Vector3(sx * rng.randf_range(0.95, 1.6), 0, lerpf(-2.4, 2.4, k / 6.0))
-			_seedling(g, p, rng.randf_range(0.85, 1.35), ["white", "green", "violet"][(k + int(sx > 0.0)) % 3], rng)
+		for k: int in 8:
+			var p := Vector3(sx * (1.05 if k % 2 == 0 else 1.5), 0, lerpf(-2.4, 2.4, k / 7.0))
+			_seedling(g, p, rng.randf_range(0.7, 1.15), ["white", "green", "violet"][(k + int(sx > 0.0)) % 3], rng)
 	_leafs(b, g)
 
 
@@ -1235,7 +1235,7 @@ static func _build_sledge(b: KitMesh.Builder) -> void:
 	_crate(b, _at(Vector3(-0.02, 0.35, -0.72), Vector3(0, 4, 0)), Vector3(0.74, 0.46, 0.56))
 	_crate(b, _at(Vector3(0.12, 0.35, -0.04), Vector3(0, -6, 0)), Vector3(0.56, 0.36, 0.5))
 	_crate(b, _at(Vector3(0.0, 0.81, -0.7), Vector3(0, 13, 0)), Vector3(0.5, 0.28, 0.4))
-	b.add("ice", _chunk(Vector3(0.5, 0.3, 0.4), 0.03, 0.02, 8), _at(Vector3(-0.06, 0.5, 0.5), Vector3(0, 9, 0)))
+	b.add("ice", _hewn(Vector3(0.5, 0.3, 0.4), Vector3i(2, 2, 2), 0.02, 8), _at(Vector3(-0.06, 0.5, 0.5), Vector3(0, 9, 0)))
 	b.add("snow", _heap(0.3, 0.05, 0.24, 2, 9, 2), _at(Vector3(0.12, 0.71, -0.04)))
 	b.add("rope", KitMesh.sweep(PackedVector3Array([Vector3(-0.4, 0.45, 1.22), Vector3(-0.3, 0.12, 1.5), Vector3(0.05, 0.03, 1.72), Vector3(0.32, 0.1, 1.5), Vector3(0.4, 0.45, 1.22)]), 0.014, 5, 0.12))
 
@@ -1288,9 +1288,9 @@ static func _build_rack(b: KitMesh.Builder) -> void:
 
 
 static func _build_blocks(b: KitMesh.Builder) -> void:
-	b.add("block", _chunk(Vector3(0.62, 0.34, 0.5), 0.03, 0.02, 1), _at(Vector3(-0.22, 0.16, 0), Vector3(0, 7, 0)))
-	b.add("block", _chunk(Vector3(0.52, 0.34, 0.46), 0.03, 0.02, 2), _at(Vector3(0.36, 0.16, 0.08), Vector3(0, -12, 0)))
-	b.add("block", _chunk(Vector3(0.56, 0.32, 0.46), 0.03, 0.02, 3), _at(Vector3(0.02, 0.49, 0.02), Vector3(0, 16, 0)))
+	b.add("block", _hewn(Vector3(0.62, 0.34, 0.5), Vector3i(2, 2, 2), 0.022, 1), _at(Vector3(-0.22, 0.16, 0), Vector3(0, 7, 0)))
+	b.add("block", _hewn(Vector3(0.52, 0.34, 0.46), Vector3i(2, 2, 2), 0.022, 2), _at(Vector3(0.36, 0.16, 0.08), Vector3(0, -12, 0)))
+	b.add("block", _hewn(Vector3(0.56, 0.32, 0.46), Vector3i(2, 2, 2), 0.022, 3), _at(Vector3(0.02, 0.49, 0.02), Vector3(0, 16, 0)))
 
 
 static func _build_shards(b: KitMesh.Builder, v: int) -> void:
