@@ -36,6 +36,10 @@ uniform float salt_floor = 0.0;
 uniform float slag_amt = 0.0;
 uniform float glass_amt = 0.0;
 uniform float crop_amt = 1.0;
+// A base's ground patch (UV2.x = metres from its middle): toward its rim, rim_m out, it takes on the
+// planet's own dirt in ragged tongues, so the patch does not end in a line. 0 = no rim.
+uniform float rim_m = 0.0;
+uniform vec3 rim_tint = vec3(0.26, 0.34, 0.34);
 // Local frame for strata and slopes (a site placed on a globe passes its own up and origin).
 uniform vec3 local_up = vec3(0.0, 1.0, 0.0);
 uniform vec3 local_origin = vec3(0.0);
@@ -179,9 +183,16 @@ void fragment() {
 		vec3 gl = mix(vec3(0.1, 0.3, 0.27), vec3(0.3, 0.55, 0.46), fbm(p * 0.5)) * mix(0.55, 1.0, smoothstep(0.0, 0.05, cr3));
 		glassy = sheet * glass_amt;
 		alb = mix(alb, gl, glassy * 0.85);
-		rough = mix(rough, 0.07, glassy);
+		rough = mix(rough, 0.17, glassy);  // (0.07 threw both suns back as one white blaze)
 	}
 	alb *= mix(vec3(1.0), ground_tint, flatness);
+	if (rim_m > 0.0 && UV2.x > 0.0) {
+		float in_m = rim_m - UV2.x + (n3 - 0.47) * 9.0 + (n2 - 0.47) * 7.0;
+		float out_w = 1.0 - smoothstep(4.5, 10.5, in_m);
+		alb = mix(alb, grav * rim_tint, out_w);
+		rough = mix(rough, 0.93, out_w);
+		glassy *= 1.0 - out_w;
+	}
 	// Tailings stains: grey-yellow streaks running down the walls from the benches.
 	float streak = smoothstep(0.62, 0.8, fbm(vec2(p.x * 0.09 + p.y * 0.09, lh * 0.02) + 4.0)) * wallness * pit * (1.0 - restore);
 	alb = mix(alb, vec3(0.7, 0.66, 0.5), streak * 0.35);
