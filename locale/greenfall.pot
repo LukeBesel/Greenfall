@@ -17292,6 +17292,14 @@ msgstr ""
 msgid "Thaw Springs. Wake the Spring Tank and warm water runs to the camp again."
 msgstr ""
 
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].text
+msgid "Set the baths to the right heat: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].done
+msgid "Three warm baths. Somebody should be in one of them."
+msgstr ""
+
 #: data/planets.json:rime.hubs[derrick_nine].name
 msgid "Derrick Nine"
 msgstr ""
@@ -17310,6 +17318,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[derrick_nine].hint
 msgid "Derrick Nine. Wake the Drill Derrick. This time it lifts ice, not rock."
+msgstr ""
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].text
+msgid "Winch the loaded sledges home: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].done
+msgid "Four sledges, all home. That's a winter of ice."
 msgstr ""
 
 #: data/planets.json:rime.hubs[lantern_lake].name
@@ -17332,6 +17348,14 @@ msgstr ""
 msgid "Lantern Lake. Wake the Lantern Tower. Under the huts, the water still moves."
 msgstr ""
 
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].text
+msgid "Fish the lost things out of the ice: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].done
+msgid "Five things the lake kept for someone. They go in the hut."
+msgstr ""
+
 #: data/planets.json:rime.hubs[melt_works].name
 msgid "Melt Works"
 msgstr ""
@@ -17350,6 +17374,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[melt_works].hint
 msgid "Melt Works. Wake the Melt Stack and we can fill the rocket from the ice."
+msgstr ""
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].text
+msgid "Send the ice to the right hopper: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].done
+msgid "Clear, blue and grey, each where it belongs."
 msgstr ""
 
 #: data/planets.json:rime.hubs[the_borehole].name
@@ -17372,6 +17404,14 @@ msgstr ""
 msgid "The Borehole. Wake the Headframe. The drill logs say what they took."
 msgstr ""
 
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].text
+msgid "Read the marks down the shaft: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].done
+msgid "That's all of them, right down to where the heat was."
+msgstr ""
+
 #: data/planets.json:rime.hubs[glasshouse_ridge].name
 msgid "Glasshouse Ridge"
 msgstr ""
@@ -17390,6 +17430,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].hint
 msgid "Glasshouse Ridge. Wake the Ridge Tank and the domes get warm water again."
+msgstr ""
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].text
+msgid "Plant the keeper's five beds: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].done
+msgid "Five beds, just as the diary has them."
 msgstr ""
 
 #: data/planets.json:rime.hubs[snowcat_depot].name
@@ -17412,6 +17460,14 @@ msgstr ""
 msgid "Snowcat Depot. Wake the Last Snowcat. The sheds are full of spare Parts."
 msgstr ""
 
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].text
+msgid "Drive the snowcat round the flags: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].done
+msgid "The track is groomed. It drives like a warm loaf."
+msgstr ""
+
 #: data/planets.json:rime.hubs[relay_ridge].name
 msgid "Relay Ridge"
 msgstr ""
@@ -17430,6 +17486,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
+msgstr ""
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].text
+msgid "Tune in the old memos: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].done
+msgid "Four memos, and the same name under every one."
 msgstr ""
 
 #: data/planets.json:rime.hubs[cold_store].name
@@ -17452,6 +17516,14 @@ msgstr ""
 msgid "Cold Store. Wake the Store Stack. The sheds are still stacked with Ice."
 msgstr ""
 
+#: data/planets.json:rime.hubs[cold_store].chain[scales].text
+msgid "Weigh out the winter crates: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].done
+msgid "Four loads, right to the gram."
+msgstr ""
+
 #: data/planets.json:rime.hubs[mess_hall].name
 msgid "Mess Hall"
 msgstr ""
@@ -17470,6 +17542,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[mess_hall].hint
 msgid "Mess Hall. Wake the Hall Tank and the kitchen has hot water again."
+msgstr ""
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].text
+msgid "Cook the chalked menu: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].done
+msgid "Soup for forty. There are two of us."
 msgstr ""
 
 #: data/planets.json:rime.hubs[ice_road].name
@@ -17492,6 +17572,14 @@ msgstr ""
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
 msgstr ""
 
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].text
+msgid "Build snow markers along the road: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].done
+msgid "Nobody will miss the road now."
+msgstr ""
+
 #: data/planets.json:rime.hubs[north_shaft].name
 msgid "North Shaft"
 msgstr ""
@@ -17510,6 +17598,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
+msgstr ""
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].text
+msgid "Ring the shaft's signals: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].done
+msgid "The old code still works. The cage came up."
 msgstr ""
 
 #: data/planets.json:rime.hubs[ferry_cut].name
@@ -17532,6 +17628,14 @@ msgstr ""
 msgid "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again."
 msgstr ""
 
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].text
+msgid "Crack the channel open: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].done
+msgid "Open water. The ferry has somewhere to go."
+msgstr ""
+
 #: data/planets.json:rime.hubs[weather_hut].name
 msgid "Weather Hut"
 msgstr ""
@@ -17552,6 +17656,14 @@ msgstr ""
 msgid "Weather Hut. Wake the Weather Mast. The log has the day the lakes froze."
 msgstr ""
 
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].text
+msgid "Follow the weather balloons: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].done
+msgid "Three readings, from very high up."
+msgstr ""
+
 #: data/planets.json:rime.hubs[pipe_bend].name
 msgid "Pipe Bend"
 msgstr ""
@@ -17570,6 +17682,14 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[pipe_bend].hint
 msgid "Pipe Bend. Wake the Pipe Derrick. The heat went up this pipe and off the moon."
+msgstr ""
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].text
+msgid "Mend the heat pipe's joints: %d / %d"
+msgstr ""
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].done
+msgid "The pulse runs all the way through."
 msgstr ""
 
 #: data/planets.json:ochre.tagline
