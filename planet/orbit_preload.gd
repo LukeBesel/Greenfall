@@ -265,7 +265,7 @@ static func start() -> int:
 	if not BuildBudget.threads_ok():  # [v12load] headless: loader threads must not make meshes beside the build's
 		return 0
 	var serial := one_at_a_time()
-	for path: String in YardModels.PATHS:
+	for path: String in YardModels.PATHS + Array(YardModels.PLANET_PATHS.get(planet, []), TYPE_STRING, "", null):
 		_queue(path, serial)
 	var ids: PackedStringArray = PackedStringArray()
 	var entries := listed()

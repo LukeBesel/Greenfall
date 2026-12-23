@@ -72,6 +72,18 @@ playing, with one frame of about 3 s. Lucas asked for at least 50% less.
 **Already being done elsewhere:** warming up shaders, and stops of a second or more on the first walk. Report those, do not fix them.
 **Done when** the report has a before and after table and every start still reaches play ten times out of ten.
 
+**First starts that never finish (added 23 December).** Godot 4.7.2 can lock up for good while it prepares
+shaders on its Mobile renderer, which is Light under Settings, Renderer (godotengine/godot issue 123060). The
+game never picks Light by itself. We need to know how often it happens on this laptop:
+
+- Do 5 first starts on Light and 5 on Standard. Before each one, move the `shader_cache` folder out of the
+  game's user folder, as described above, and start with `--no-intro --fresh --load-report`.
+- For each start write down: the renderer, whether the loading picture ever stood still for good (wait three
+  minutes before you call it that), and the `[loader] ready` time.
+- Has any first load ever stood still for good on this laptop, in any version? If so, which renderer was it on?
+- When PR 258 has a build, measure it against the version before it: one very first start and one later start
+  each. Send the lines `[step]` (PR 258 only), `scripts ready`, `[preheat] waited` and `[loader] ready`.
+
 ### 3. Frame rate on Windows, measured and fixed
 
 18 to 22 FPS on Low. The graphics chip is only half to two thirds busy there, so the processor side is

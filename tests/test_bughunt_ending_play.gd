@@ -11,12 +11,16 @@ var _base: Dictionary
 var _cam0: Camera3D
 var _pos0: Vector3
 var _scale0: float
+var _planet0: String
+var _mood0: String
 
 
 func before_all() -> void:
 	_args = DevHooks.args.duplicate()
 	_was_enabled = SaveManager.enabled
 	_scale0 = Engine.time_scale
+	_planet0 = PlanetCfg.current
+	_mood0 = Audio.get_music_mood()
 	SaveManager.enabled = false
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"
@@ -54,6 +58,8 @@ func after_all() -> void:
 	DevHooks.args = _args
 	SaveManager.enabled = _was_enabled
 	GameState.new_game()
+	PlanetCfg.current = _planet0
+	Audio.set_music_mood(_mood0)
 
 
 func _so() -> SliceOrbit:

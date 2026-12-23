@@ -56,6 +56,9 @@ var power: float = 1.0
 var breach: float = 0.0
 var breach_dir := Vector3(0.75, 0.55, -0.35)
 
+## Set before entering the tree: _ready() then leaves the ship to build(), which takes a frame for each part.
+var in_pieces := false
+
 var _ring: Node3D
 var _hull_mat: ShaderMaterial
 var _ring_mat: ShaderMaterial
@@ -239,6 +242,13 @@ static func _paint(col: Color, rough: float = 0.45, metal: float = 0.3) -> Stand
 # --- Build -------------------------------------------------------------------------------
 
 func _ready() -> void:
+	if in_pieces:
+		set_process(false)
+	else:
+		build()
+
+
+func build() -> void:
 	_glow = Mats.lamp(LAMP, 0.8)
 	_engine = Mats.lamp(Color(0.4, 0.82, 1.0), 6.0)
 	_nav = Mats.lamp(Color(1.0, 0.88, 0.74), 3.0)  # [g9film] small warm strobes (they were orange)
@@ -248,14 +258,26 @@ func _ready() -> void:
 	_seam.emission = ALARM
 	_seam.emission_energy_multiplier = 0.0
 	_build_hull()
+	await _piece()
 	_build_exchangers()
+	await _piece()
 	_build_dome()
+	await _piece()
 	_build_ring()
+	await _piece()
 	_build_engines()
+	await _piece()
 	_build_keel()
 	_build_fittings()
+	await _piece()
 	_build_pods()
 	_build_running_lights()
+	set_process(true)
+
+
+func _piece() -> void:
+	if in_pieces:
+		await get_tree().process_frame
 
 
 ## Rescue outriggers. Each station describes z, inner and outer x, height of

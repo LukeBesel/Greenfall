@@ -46,6 +46,9 @@ static func texture(kind: String) -> ImageTexture:
 			shapes = [[_circle.bind(Vector2(32, 36), 18.0), Color(SMOKE, 0.9)],
 				[_filled.bind(Vector2(32, 36), 15.0, 36.0), TEAL],
 				[_ring.bind(Vector2(32, 36), 18.0, 3.0), CREAM]]
+		"spot":  # a patch still dirty, near the end of a planet
+			shapes = [[_circle.bind(Vector2(32, 32), 28.0), CREAM],
+				[_circle.bind(Vector2(32, 32), 20.0), EMBER]]
 		"plume":
 			shapes = [[_circle.bind(Vector2(30, 46), 9.0), SMOKE],
 				[_circle.bind(Vector2(36, 31), 11.0), SMOKE],

@@ -913,54 +913,16 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 			_:
 				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
-				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(-8.0, 0, -28.5), 0.0, stage, 53)
+				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
 	return lm
 
 
-## A haul truck (chassis, ribbed dump bed, cab, rails, ladder, stacks, treaded wheels with rims).
+## A haul truck, mounted where the batch is flushed. The look follows the stage's paint: rusted in
+## ruins, rig yellow once cleaned, cream at the last stage (OchreHaulTruck).
 static func truck(b: OchreProps.Batch, xf: Transform3D, paint: Material, ruined: bool) -> void:
-	var put := func(pos: Vector3, size: Vector3, m: Material, rot: Vector3 = Vector3.ZERO) -> void:
-		b.add(OchreProps.kbox(size), xf * ProcMesh.xf(pos, rot), m)
-	for z: float in [-1.1, 1.1]:
-		put.call(Vector3(0, 1.9, z), Vector3(11.0, 0.7, 0.5), mat("dark"))
-	put.call(Vector3(5.4, 2.2, 0), Vector3(0.6, 1.4, 5.0), paint)
-	for i: int in 7:
-		put.call(Vector3(5.72, 2.0 + i * 0.16, 0), Vector3(0.04, 0.08, 3.2), mat("dark"))
-	b.add(OchreProps.kcyl(0.55, 0.55, 2.2, 12), xf * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.8, 1.7, 2.35)), mat("steel"))
-	var bed := ProcMesh.xf(Vector3(-1.2, 3.0, 0), Vector3(0, 0, -6.0 if not ruined else -16.0))
-	b.add(OchreProps.kbox(Vector3(8.0, 0.3, 5.2)), xf * bed * ProcMesh.xf(Vector3.ZERO, Vector3.ZERO), paint)
-	for z: float in [-2.55, 2.55]:
-		b.add(OchreProps.kbox(Vector3(8.0, 2.4, 0.18)), xf * bed * ProcMesh.xf(Vector3(0, 1.2, z), Vector3(z * 3.0, 0, 0)), paint)
-		for i: int in 6:
-			b.add(OchreProps.kbox(Vector3(0.18, 2.4, 0.18)), xf * bed * ProcMesh.xf(Vector3(-3.6 + i * 1.45, 1.2, z * 1.04), Vector3.ZERO), mat("dark"))
-	b.add(OchreProps.kbox(Vector3(0.2, 2.4, 5.2)), xf * bed * ProcMesh.xf(Vector3(-4.0, 1.2, 0), Vector3.ZERO), paint)
-	b.add(OchreProps.kbox(Vector3(2.4, 0.18, 5.4)), xf * bed * ProcMesh.xf(Vector3(5.0, 2.5, 0), Vector3(0, 0, 8.0)), paint)
-	put.call(Vector3(4.2, 3.6, 1.2), Vector3(2.2, 2.2, 2.0), paint)
-	put.call(Vector3(5.32, 3.95, 1.2), Vector3(0.05, 1.0, 1.6), mat("glass_broken") if ruined else mat("glass"))
-	put.call(Vector3(4.2, 3.95, 2.22), Vector3(1.6, 0.9, 0.05), mat("glass"))
-	put.call(Vector3(4.6, 2.45, -0.3), Vector3(1.6, 0.12, 4.4), mat("steel"))
-	for i: int in 6:
-		put.call(Vector3(5.1, 2.5, -2.2 + i * 0.85), Vector3(0.05, 0.9, 0.05), mat("steel"))
-	put.call(Vector3(5.1, 2.95, -0.1), Vector3(0.05, 0.05, 4.3), mat("steel"))
-	for i: int in 5:
-		put.call(Vector3(5.75, 0.5 + i * 0.4, -2.2), Vector3(0.05, 0.05, 0.6), mat("steel"))
-	for z: float in [-0.6, 0.0]:
-		b.add(OchreProps.kcyl(0.14, 0.16, 2.6, 8), xf * ProcMesh.xf(Vector3(3.2, 4.4, z)), mat("dark"))
-	put.call(Vector3(5.5, 4.2, 2.6), Vector3(0.1, 0.6, 0.35), mat("dark"))
-	for z: float in [-1.8, 1.8]:
-		put.call(Vector3(5.73, 2.6, z), Vector3(0.04, 0.3, 0.5), mat("glass"))
-	for x: float in [-3.4, 3.6]:
-		for z: float in [-2.4, 2.4]:
-			if ruined and x > 0.0 and z > 0.0:
-				continue
-			var wx := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(x, 1.55, z))
-			b.add(OchreProps.kcyl(1.55, 1.55, 1.1, 18), xf * wx, mat("rubber"))
-			for g: int in 9:
-				var a: float = TAU * g / 9.0
-				b.add(OchreProps.kbox(Vector3(0.28, 1.14, 0.2)), xf * wx * ProcMesh.xf(Vector3(cos(a) * 1.5, 0, sin(a) * 1.5), Vector3(0, -rad_to_deg(a), 0)), mat("rubber"))
-			b.add(OchreProps.kcyl(0.9, 0.9, 1.16, 14), xf * wx, mat("steel"))
-			b.add(OchreProps.kcyl(0.3, 0.3, 1.3, 8), xf * wx, mat("dark"))
+	var look: String = "TruckRuin" if ruined else ("TruckFuture" if paint == mat("paint_future") else "Truck")
+	b.mounts.append(OchreHaulTruck.mount.bind(xf, look))
 
 
 # --- Landmark sites ------------------------------------------------------------------------------------
