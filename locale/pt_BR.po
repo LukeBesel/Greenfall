@@ -22322,6 +22322,10 @@ msgstr "Limpe 20% de Ochre"
 msgid "Ochre to 20%"
 msgstr "Ochre até 20%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_20].why
+msgid "One fifth of the pit. The crews keep cleaning while you are away."
+msgstr "Um quinto da mina. As equipes continuam limpando enquanto você está fora."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr "Limpe 25% de Ochre"
@@ -22329,6 +22333,10 @@ msgstr "Limpe 25% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_25].short
 msgid "Ochre to 25%"
 msgstr "Ochre até 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].why
+msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
+msgstr "Com 25%, a Broca profunda dos mineiros é nossa. Verdance precisa dela."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -22338,6 +22346,10 @@ msgstr "Limpe 30% de Ochre"
 msgid "Ochre to 30%"
 msgstr "Ochre até 30%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_30].why
+msgid "The dust is thinner now. You can see the far rim of the pit."
+msgstr "A poeira está mais fina. Dá para ver a outra borda da mina."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "Limpe 35% de Ochre"
@@ -22345,6 +22357,10 @@ msgstr "Limpe 35% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].short
 msgid "Ochre to 35%"
 msgstr "Ochre até 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].why
+msgid "Grass is holding on the pit's first step. It is the hardest one."
+msgstr "A grama está resistindo no primeiro degrau da mina. É o mais difícil."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -22354,6 +22370,10 @@ msgstr "Limpe 40% de Ochre"
 msgid "Ochre to 40%"
 msgstr "Ochre até 40%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_40].why
+msgid "Eight crews at work. Ochre has not been this busy since the mine."
+msgstr "Oito equipes trabalhando. Ochre não ficava tão movimentada desde a mina."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Limpe 45% de Ochre"
@@ -22362,9 +22382,17 @@ msgstr "Limpe 45% de Ochre"
 msgid "Ochre to 45%"
 msgstr "Ochre até 45%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_45].why
+msgid "The spring has reached the second terrace. Keep the hexes round it clean."
+msgstr "A nascente chegou ao segundo terraço. Mantenha limpos os hexágonos em volta."
+
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
 msgstr "Encontre um CD em Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].why
+msgid "The miners left their music too. CDs hide under trash near the bases."
+msgstr "Os mineiros também deixaram suas músicas. Há CDs debaixo do lixo perto das bases."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].text
 msgid "Clean 50% of Ochre"
@@ -22374,6 +22402,10 @@ msgstr "Limpe 50% de Ochre"
 msgid "Ochre to 50%"
 msgstr "Ochre até 50%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_50].why
+msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
+msgstr "Metade da mina. O WREN guardou um diário de caminhão para ler para você na metade do caminho."
+
 #: data/planets/ochre/route.json:goals[ochre_base5].text
 msgid "Rebuild the depot to level 5"
 msgstr "Reconstrua o depósito até o nível 5"
@@ -22381,6 +22413,10 @@ msgstr "Reconstrua o depósito até o nível 5"
 #: data/planets/ochre/route.json:goals[ochre_base5].short
 msgid "Depot to level 5"
 msgstr "Depósito no nível 5"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].why
+msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
+msgstr "Bancada, aba Melhorias. Um pátio com jardim, aqui onde nada crescia."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"
@@ -22390,6 +22426,10 @@ msgstr "Limpe 55% de Ochre"
 msgid "Ochre to 55%"
 msgstr "Ochre até 55%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].why
+msgid "More green than dust now. The lizards are out on the warm stones."
+msgstr "Já há mais verde do que poeira. Os lagartos saíram para as pedras quentes."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
 msgstr "Limpe 60% de Ochre"
@@ -22397,6 +22437,10 @@ msgstr "Limpe 60% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_60].short
 msgid "Ochre to 60%"
 msgstr "Ochre até 60%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].why
+msgid "The mirrors run clean all day. The rocket's cells are nearly full."
+msgstr "Os espelhos funcionam limpos o dia todo. As células do foguete estão quase cheias."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
@@ -22406,6 +22450,10 @@ msgstr "Limpe 65% de Ochre"
 msgid "Ochre to 65%"
 msgstr "Ochre até 65%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_65].why
+msgid "The ramps are clear, top to bottom. You can walk the whole pit."
+msgstr "As rampas estão livres de cima a baixo. Dá para andar por toda a mina."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
 msgstr "Limpe 70% de Ochre"
@@ -22413,6 +22461,10 @@ msgstr "Limpe 70% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_70].short
 msgid "Ochre to 70%"
 msgstr "Ochre até 70%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].why
+msgid "The wind carries seed now, not dust. Follow the marker."
+msgstr "Agora o vento leva sementes, não poeira. Siga o marcador."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
@@ -22422,6 +22474,10 @@ msgstr "Limpe 75% de Ochre"
 msgid "Ochre to 75%"
 msgstr "Ochre até 75%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_75].why
+msgid "Three quarters. The last of it lies deeper than these tools reach."
+msgstr "Três quartos. O que falta está mais fundo do que estas ferramentas alcançam."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_80].text
 msgid "Clean 80% of Ochre"
 msgstr "Limpe 80% de Ochre"
@@ -22429,6 +22485,10 @@ msgstr "Limpe 80% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].short
 msgid "Ochre to 80%"
 msgstr "Ochre até 80%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].why
+msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
+msgstr "Para passar de 75%, Ochre precisa da Bomba de maré. Ela fica em Tidewell."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
@@ -22438,6 +22498,10 @@ msgstr "Limpe 85% de Ochre"
 msgid "Ochre to 85%"
 msgstr "Ochre até 85%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_85].why
+msgid "The pump lifts the spring to the dry benches. Clean where it runs."
+msgstr "A bomba leva a água da nascente aos degraus secos. Limpe por onde ela corre."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_90].text
 msgid "Clean 90% of Ochre"
 msgstr "Limpe 90% de Ochre"
@@ -22445,6 +22509,10 @@ msgstr "Limpe 90% de Ochre"
 #: data/planets/ochre/route.json:goals[ochre_pct_90].short
 msgid "Ochre to 90%"
 msgstr "Ochre até 90%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].why
+msgid "Nine tenths. Only the baked ground round the smelter is left."
+msgstr "Nove décimos. Só falta o chão cozido em volta da fundição."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
@@ -22454,6 +22522,10 @@ msgstr "Limpe 95% de Ochre"
 msgid "Ochre to 95%"
 msgstr "Ochre até 95%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_95].why
+msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
+msgstr "Para passar de 90%, Ochre precisa do Núcleo térmico. Ele fica em Anvil."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
 msgstr "Limpe Ochre inteiro"
@@ -22461,6 +22533,10 @@ msgstr "Limpe Ochre inteiro"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].short
 msgid "Ochre to 100%"
 msgstr "Ochre até 100%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].why
+msgid "The last ground. Then the spring breaks through and runs across the pit."
+msgstr "O último pedaço de chão. Depois a nascente rompe e corre por toda a mina."
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"

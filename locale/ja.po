@@ -22293,6 +22293,10 @@ msgstr "Ochreの20%をきれいにする"
 msgid "Ochre to 20%"
 msgstr "Ochre 20%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_20].why
+msgid "One fifth of the pit. The crews keep cleaning while you are away."
+msgstr "採掘場の五分の一。きみがいないあいだも、仲間たちは掃除を続ける。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr "Ochre の25%をきれいにする"
@@ -22300,6 +22304,10 @@ msgstr "Ochre の25%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_25].short
 msgid "Ochre to 25%"
 msgstr "Ochre 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].why
+msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
+msgstr "25%になれば、鉱夫たちのディープドリルが手に入る。Verdanceに必要なんだ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -22309,6 +22317,10 @@ msgstr "Ochreの30%をきれいにする"
 msgid "Ochre to 30%"
 msgstr "Ochre 30%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_30].why
+msgid "The dust is thinner now. You can see the far rim of the pit."
+msgstr "砂ぼこりが薄くなった。採掘場の向こう側のふちが見える。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "Ochreの35%をきれいにする"
@@ -22316,6 +22328,10 @@ msgstr "Ochreの35%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].short
 msgid "Ochre to 35%"
 msgstr "Ochre 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].why
+msgid "Grass is holding on the pit's first step. It is the hardest one."
+msgstr "採掘場の一段目に草が根づいた。ここがいちばん難しい段なんだ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -22325,6 +22341,10 @@ msgstr "Ochreの40%をきれいにする"
 msgid "Ochre to 40%"
 msgstr "Ochre 40%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_40].why
+msgid "Eight crews at work. Ochre has not been this busy since the mine."
+msgstr "八つのチームが働いている。Ochreがこんなににぎやかなのは、鉱山のころ以来だ。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Ochreの45%をきれいにする"
@@ -22333,9 +22353,17 @@ msgstr "Ochreの45%をきれいにする"
 msgid "Ochre to 45%"
 msgstr "Ochre 45%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_45].why
+msgid "The spring has reached the second terrace. Keep the hexes round it clean."
+msgstr "泉の水が二段目まで届いた。まわりのヘックスをきれいにしておこう。"
+
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
 msgstr "OchreでCDを見つける"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].why
+msgid "The miners left their music too. CDs hide under trash near the bases."
+msgstr "鉱夫たちは音楽も残していった。基地の近くのゴミの下にCDが隠れている。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].text
 msgid "Clean 50% of Ochre"
@@ -22345,6 +22373,10 @@ msgstr "Ochreの50%をきれいにする"
 msgid "Ochre to 50%"
 msgstr "Ochre 50%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_50].why
+msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
+msgstr "採掘場の半分。WRENが、折り返しで読もうとトラックの日誌を取ってあるよ。"
+
 #: data/planets/ochre/route.json:goals[ochre_base5].text
 msgid "Rebuild the depot to level 5"
 msgstr "資材置き場をレベル5に再建する"
@@ -22352,6 +22384,10 @@ msgstr "資材置き場をレベル5に再建する"
 #: data/planets/ochre/route.json:goals[ochre_base5].short
 msgid "Depot to level 5"
 msgstr "資材置き場をレベル5に"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].why
+msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
+msgstr "作業台の「アップグレード」タブ。何も育たなかったこの場所に、庭のあるヤードを。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"
@@ -22361,6 +22397,10 @@ msgstr "Ochreの55%をきれいにする"
 msgid "Ochre to 55%"
 msgstr "Ochre 55%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].why
+msgid "More green than dust now. The lizards are out on the warm stones."
+msgstr "もう砂ぼこりより緑のほうが多い。温かい石の上にトカゲたちが出てきた。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
 msgstr "Ochreの60%をきれいにする"
@@ -22368,6 +22408,10 @@ msgstr "Ochreの60%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_60].short
 msgid "Ochre to 60%"
 msgstr "Ochre 60%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].why
+msgid "The mirrors run clean all day. The rocket's cells are nearly full."
+msgstr "鏡は一日じゅう、くもりなく働いている。ロケットの電池はもうすぐいっぱいだ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
@@ -22377,6 +22421,10 @@ msgstr "Ochreの65%をきれいにする"
 msgid "Ochre to 65%"
 msgstr "Ochre 65%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_65].why
+msgid "The ramps are clear, top to bottom. You can walk the whole pit."
+msgstr "坂道は上から下まで片付いた。採掘場をすみずみまで歩けるよ。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
 msgstr "Ochreの70%をきれいにする"
@@ -22384,6 +22432,10 @@ msgstr "Ochreの70%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_70].short
 msgid "Ochre to 70%"
 msgstr "Ochre 70%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].why
+msgid "The wind carries seed now, not dust. Follow the marker."
+msgstr "風が運ぶのは、もう砂ぼこりじゃなくて種だ。マーカーをたどろう。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
@@ -22393,6 +22445,10 @@ msgstr "Ochreの75%をきれいにする"
 msgid "Ochre to 75%"
 msgstr "Ochre 75%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_75].why
+msgid "Three quarters. The last of it lies deeper than these tools reach."
+msgstr "四分の三。残りは、今の道具では届かない深さにある。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_80].text
 msgid "Clean 80% of Ochre"
 msgstr "Ochreの80%をきれいにする"
@@ -22400,6 +22456,10 @@ msgstr "Ochreの80%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].short
 msgid "Ochre to 80%"
 msgstr "Ochre 80%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].why
+msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
+msgstr "75%から先へ進むには、タイドポンプがいる。Tidewellで見つかる。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
@@ -22409,6 +22469,10 @@ msgstr "Ochreの85%をきれいにする"
 msgid "Ochre to 85%"
 msgstr "Ochre 85%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_85].why
+msgid "The pump lifts the spring to the dry benches. Clean where it runs."
+msgstr "ポンプが泉の水を乾いた段まで押し上げる。水の通り道を片付けよう。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_90].text
 msgid "Clean 90% of Ochre"
 msgstr "Ochreの90%をきれいにする"
@@ -22416,6 +22480,10 @@ msgstr "Ochreの90%をきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_90].short
 msgid "Ochre to 90%"
 msgstr "Ochre 90%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].why
+msgid "Nine tenths. Only the baked ground round the smelter is left."
+msgstr "十分の九。残るのは、製錬所のまわりの焼き固まった地面だけ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
@@ -22425,6 +22493,10 @@ msgstr "Ochreの95%をきれいにする"
 msgid "Ochre to 95%"
 msgstr "Ochre 95%"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_95].why
+msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
+msgstr "90%から先へ進むには、ヒートコアがいる。Anvilで見つかる。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
 msgstr "Ochreをすべてきれいにする"
@@ -22432,6 +22504,10 @@ msgstr "Ochreをすべてきれいにする"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].short
 msgid "Ochre to 100%"
 msgstr "Ochre 100%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].why
+msgid "The last ground. Then the spring breaks through and runs across the pit."
+msgstr "最後の地面だ。片付けば泉があふれ出し、採掘場を流れていく。"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
