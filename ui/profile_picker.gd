@@ -2,7 +2,7 @@ class_name ProfilePicker
 extends Control
 ## [worlds2] Title screen save profiles (ui/main_menu.gd > Profiles): three slots, each with its
 ## name, play time, worlds, current world and district, and Bloom %. Per slot: Continue (then the
-## world list, ui/world_picker.gd, when the profile has more than one world) or, when empty, Play;
+## world list, ui/world_picker.gd, when the profile has more than one world) or, when empty, New profile;
 ## Start over (confirm; [v10ui] the title has no New Game button any more), Rename and Delete (confirm). Pad friendly: a focus grid over the slot buttons;
 ## cancel backs out of a dialog, then the picker. All text through tr().
 
@@ -93,6 +93,9 @@ func _rebuild() -> void:
 
 func _card(n: int) -> Control:
 	var s: Dictionary = ProfileSlots.summary(n)
+	if not s["empty"] and ProfileSlots.is_free(n):  # only a name so far: still a slot for a new profile
+		s = s.duplicate()
+		s["empty"] = true
 	var active: bool = n == SaveManager.profile_slot
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.06, 0.85), UITheme.GOLD if active else Color(1, 1, 1, 0.08), 1, 4, 12))
@@ -131,7 +134,7 @@ func _card(n: int) -> Control:
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Continue"), _continue.bind(n), true))
 	else:
-		btns.append(_btn(row, tr("Play"), _new.bind(n, true), true))
+		btns.append(_btn(row, tr("New profile"), _new.bind(n, true), true))
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Start over"), _new.bind(n, false)))
 	# [g7] On a controller Rename opened a text box nobody could type in (only B left it). There is
