@@ -2209,7 +2209,7 @@ msgstr "Robôs construídos"
 msgid "Time played"
 msgstr "Tempo de jogo"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:448
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:440
 msgid "Wishlist on Steam"
 msgstr "Adicionar à lista de desejos na Steam"
 
@@ -2221,7 +2221,7 @@ msgstr "Tela de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1154 ui/main_menu.gd:720
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1154 ui/main_menu.gd:677
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -4967,8 +4967,8 @@ msgid "Queue"
 msgstr "Pôr na fila"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
-#: tools/title_walk.gd:124 tools/title_walk.gd:241 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:115 ui/bench_lists.gd:480 ui/fabricator_panel.gd:456
+#: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:480 ui/fabricator_panel.gd:456
 #: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
 #: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
 msgid "Cancel"
@@ -5026,8 +5026,8 @@ msgstr "O Fabricador cobra por cada robô assim que a montagem começa."
 msgid "Machines"
 msgstr "Máquinas"
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:183
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:451
+#: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
+#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:443
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "Sair"
@@ -5041,8 +5041,8 @@ msgstr "Melhorar"
 msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
-#: tools/title_walk.gd:91 ui/ending_stats.gd:99 ui/main_menu.gd:422
-#: ui/profile_picker.gd:135
+#: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
+#: ui/ending_stats.gd:99 ui/main_menu.gd:423 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "Continuar"
 
@@ -5051,19 +5051,19 @@ msgstr "Continuar"
 msgid "Start over"
 msgstr "Recomeçar"
 
-#: tools/title_walk.gd:91 tools/title_walk.gd:101 tools/walk_pad_title.gd:149
+#: tools/title_walk.gd:91 tools/title_walk.gd:101 tools/walk_pad_title.gd:148
 #: ui/profile_picker.gd:143
 msgid "Rename"
 msgstr "Renomear"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:93 tools/title_walk.gd:98
-#: tools/title_walk.gd:99 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:145 ui/profile_picker.gd:327
+#: tools/title_walk.gd:99 tools/walk_pad_title.gd:106 tools/walk_pad_title.gd:121
+#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:327
 msgid "Delete"
 msgstr "Excluir"
 
-#: tools/title_walk.gd:101 tools/title_walk.gd:123 tools/title_walk.gd:126
-#: tools/walk_pad_title.gd:136 ui/profile_picker.gd:137
+#: tools/title_walk.gd:101 tools/title_walk.gd:131 tools/title_walk.gd:134
+#: tools/walk_pad_title.gd:135 ui/profile_picker.gd:137
 msgid "New profile"
 msgstr "Novo perfil"
 
@@ -5071,12 +5071,12 @@ msgstr "Novo perfil"
 msgid "Erase and start"
 msgstr "Apagar e começar"
 
-#: tools/title_walk.gd:183 tools/walk_pad_title.gd:78 ui/main_menu.gd:449
-#: ui/main_menu.gd:844 ui/pause_menu.gd:142
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:441
+#: ui/main_menu.gd:801 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "Configurações"
 
-#: tools/title_walk.gd:241 ui/key_names.gd:14 ui/main_menu.gd:885
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:842
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Voltar"
@@ -5106,7 +5106,7 @@ msgstr "Bancada · Melhorias opcionais"
 msgid "Fly"
 msgstr "Voar"
 
-#: tools/walk_pad_title.gd:142 tools/walk_pad_title.gd:143 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:427
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "Jogar"
@@ -6245,7 +6245,7 @@ msgstr "FEITO DE LIXO, COM CARINHO"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "Código, malhas procedurais, música e sons sintetizados e os textos são originais de Greenfall."
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:899
+#: ui/credits_roll.gd:152 ui/main_menu.gd:856
 msgid "Music by Lucas"
 msgstr "Música de Lucas"
 
@@ -7595,107 +7595,107 @@ msgstr "Limpar"
 msgid "Unsaved changes"
 msgstr "Alterações não salvas"
 
-#: ui/main_menu.gd:80 ui/settings_panel.gd:12
+#: ui/main_menu.gd:79 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:80
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Os gráficos estão em “{now}”, o que é pesado para este computador. “{low}” roda melhor. Você pode mudar isso nas configurações."
 
-#: ui/main_menu.gd:82
+#: ui/main_menu.gd:81
 msgid "Keep {preset}"
 msgstr "Manter “{preset}”"
 
-#: ui/main_menu.gd:82
+#: ui/main_menu.gd:81
 msgid "Use {preset}"
 msgstr "Usar “{preset}”"
 
-#: ui/main_menu.gd:376
+#: ui/main_menu.gd:375
 msgid "One small robot. One very big cleanup."
 msgstr "Um robozinho. Uma faxina enorme."
 
-#: ui/main_menu.gd:380
+#: ui/main_menu.gd:379
 msgid "DEMO  ·  the first district"
 msgstr "DEMO  ·  o primeiro distrito"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:434
 msgid "Add new, rename, start over, delete"
 msgstr "Adicionar, renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:434
 msgid "Rename, start over, delete"
 msgstr "Renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:443
+#: ui/main_menu.gd:435
 msgid "Profiles"
 msgstr "Perfis"
 
-#: ui/main_menu.gd:459
+#: ui/main_menu.gd:450
 msgid "Made with Godot"
 msgstr "Feito com Godot"
 
-#: ui/main_menu.gd:720
+#: ui/main_menu.gd:677
 msgid "%dm"
 msgstr "%d min"
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Jan"
 msgstr "jan."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Feb"
 msgstr "fev."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Mar"
 msgstr "mar."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Apr"
 msgstr "abr."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "May"
 msgstr "mai."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Jun"
 msgstr "jun."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Jul"
 msgstr "jul."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Aug"
 msgstr "ago."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Sep"
 msgstr "set."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Oct"
 msgstr "out."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Nov"
 msgstr "nov."
 
-#: ui/main_menu.gd:731
+#: ui/main_menu.gd:688
 msgid "Dec"
 msgstr "dez."
 
-#: ui/main_menu.gd:844
+#: ui/main_menu.gd:801
 msgid "Credits"
 msgstr "Créditos"
 
-#: ui/main_menu.gd:870
+#: ui/main_menu.gd:827
 msgid "CREDITS"
 msgstr "CRÉDITOS"
 
-#: ui/main_menu.gd:898
+#: ui/main_menu.gd:855
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -7705,11 +7705,11 @@ msgstr ""
 "Código, malhas procedurais, áudio sintetizado e textos são originais de Greenfall.\n"
 "\n"
 
-#: ui/main_menu.gd:902
+#: ui/main_menu.gd:859
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "Recursos de terceiros: CC0, Poly Haven (polyhaven.com)."
 
-#: ui/main_menu.gd:920
+#: ui/main_menu.gd:877
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]por %s[/color]"
 

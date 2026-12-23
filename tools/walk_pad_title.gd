@@ -68,9 +68,6 @@ func _run() -> void:
 		_write_save(n, [3000.0, 5400.0, 600.0][n - 1])
 	m = await _title()
 	_check(_focus() == m.get("_continue"), "three profiles: CONTINUE has the focus (%s)" % _fname(_focus()))
-	for n: int in [2, 3]:
-		var pb: Button = (m.get("_profile_btns") as Dictionary).get(n) as Button
-		_check(await _go_to(pb), "three profiles: the D-pad reaches profile %d's button" % n)
 	_scan("the title with three profiles")
 	await _shot("three_profiles")
 	var st: Button = null
@@ -104,6 +101,8 @@ func _run() -> void:
 		_check(_focus() is Button and pk.is_ancestor_of(_focus()), "profiles: the focus is on a button (%s)" % _fname(_focus()))
 		_scan("the Profiles page")
 		await _shot("profiles_page")
+		for n: int in [2, 3]:
+			_check(await _go_to(_row_btn(pk, n, tr("Continue"))), "profiles: the D-pad reaches profile %d's Continue" % n)
 		var at_del: bool = await _go_to(_row_btn(pk, 3, tr("Delete")))
 		_check(at_del, "profiles: the D-pad reaches profile 3's Delete")
 		if not at_del:
