@@ -809,7 +809,8 @@ static func _depot_shed(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
 
 ## Bench Cut: the first pit's wall behind the yard. Three quarried benches, 4 m each, sweep in
 ## an arc from north-west to north-east (33-47 m out) in Ochre's banded rock, sand banked at each
-## foot, the ends running down to the plain. The wind pump stands on the top bench; its riser
+## foot, the ends running down to the plain. A haul road cuts through the wall (bench_cut), so the
+## land behind it is a straight walk from the yard and not a way round. The wind pump stands on the top bench; its riser
 ## comes down the steps to a stock tank in the yard. Restored: crops along the benches (the
 ## terrain shader's farms), a rail along the top.
 const BENCH_R0: float = 33.5
@@ -817,6 +818,15 @@ const BENCH_TREAD: float = 4.0
 const BENCH_RISE: float = 4.0
 const BENCH_A0: float = PI * 1.05
 const BENCH_A1: float = PI * 1.95
+const BENCH_CUT_A: float = PI * 1.4   # where the haul road goes through
+const BENCH_CUT_HALF: float = 4.5     # half its flat floor, metres
+const BENCH_CUT_SIDE: float = 7.0     # the benches step up again over this many metres
+
+
+## How much of the wall stands at angle `a` (radians): 0 on the haul road's floor, 1 on the full wall.
+static func bench_cut(a: float) -> float:
+	var off: float = absf(a - BENCH_CUT_A) * (BENCH_R0 + 1.5 * BENCH_TREAD)
+	return smoothstep(BENCH_CUT_HALF, BENCH_CUT_HALF + BENCH_CUT_SIDE, off)
 
 
 static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> Dictionary:
@@ -845,12 +855,12 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 	prof.append([15.6, 8.0, 0.0, 0.6, 0.75, 1.0])
 	prof.append([17.6, 3.0, 0.0, 0.3, 0.75, 1.0])
 	prof.append([19.5, -0.8, 0.0, 0.0, 0.75, 0.0])
-	var spokes: int = 60
+	var spokes: int = 84
 	var grid: Array = []
 	for j: int in spokes + 1:
 		var f: float = float(j) / spokes
 		var a: float = lerpf(BENCH_A0, BENCH_A1, f)
-		var e: float = smoothstep(0.0, 0.14, f) * smoothstep(1.0, 0.86, f)
+		var e: float = smoothstep(0.0, 0.14, f) * smoothstep(1.0, 0.86, f) * bench_cut(a)
 		var wob: float = nz.get_noise_1d(a * 9.0) * 0.55
 		var row: Array = []
 		for i: int in prof.size():
@@ -885,7 +895,10 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 			var a: float = lerpf(BENCH_A0 + 0.2, BENCH_A1 - 0.2, (i + rng.randf()) / 9.0)
 			var s: float = rng.randf_range(0.6, 1.5) * (1.25 if tier == 0 else 0.8)
 			var r: float = BENCH_R0 + tier * BENCH_TREAD - rng.randf_range(0.6, 2.0)
-			bt.add(OchreProps.boulder(4 + (i + tier) % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.3, s * 0.8, s)), Vector3(cos(a) * r, tier * BENCH_RISE + (0.25 if tier > 0 else 0.4), sin(a) * r)), rock, STRATA[tier])
+			var yaw: float = rng.randf() * TAU
+			if bench_cut(a) < 1.0:
+				continue  # the haul road stays clear
+			bt.add(OchreProps.boulder(4 + (i + tier) % 3), Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(s * 1.3, s * 0.8, s)), Vector3(cos(a) * r, tier * BENCH_RISE + (0.25 if tier > 0 else 0.4), sin(a) * r)), rock, STRATA[tier])
 	bt.flush(site, true, 900.0)
 	# The pump on the top bench and its riser down the steps.
 	var pa: float = PI * 1.6
@@ -909,6 +922,8 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 			var a1: float = a0 + (BENCH_A1 - BENCH_A0 - 0.4) / 12.0 * 0.86
 			if absf(a0 - pa) < 0.14 or absf(a1 - pa) < 0.05:
 				continue
+			if bench_cut(a0) < 1.0 or bench_cut(a1) < 1.0 or (a0 < BENCH_CUT_A and a1 > BENCH_CUT_A):
+				continue  # no rail over the haul road
 			KitProps.railing(kb, Transform3D.IDENTITY, Vector3(cos(a0) * rr, top_y + 0.05, sin(a0) * rr), Vector3(cos(a1) * rr, top_y + 0.05, sin(a1) * rr), 1.0, "paint:rail", OchreSites.kit_state(stage))
 		OchreLandmarks.commit(site, kb, stage, "BenchRail", {}, false)
 	return lm
