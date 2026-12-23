@@ -731,7 +731,10 @@ const MOOD_WAIT: int = 2
 var attend := Vector3.ZERO
 var mood: int = MOOD_READY
 var pace: float = 1.0
-var salute: float = 0.0       # 0..1 during the Bay's hello, before the first job
+var salute: float = 0.0       # 0..1 during the Bay's hello, before the first job, and in small scenes
+## A small scene (robots/sphere/scenes/) lets a free robot go through the motions of its work. Only
+## the picture: the crew's own `working` stays false.
+var act_work: bool = false
 var _rest: float = 0.0         # 0 awake .. 1 settled
 var _plain_pitch: float = 0.0
 var _happy_t: float = 0.0     # [faces] > 0: the family face shows happy eyes (PlanetRobots.feel)
@@ -1823,6 +1826,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 				# Let the scoop trail the chassis through a stop, then ease back to travel height.
 				arm_to -= clampf(_acc * 0.012 + _sq_v * 0.26, -0.08, 0.08) * carry
 				curl_to -= _pitch * 0.8
+			if not Settings.reduced_motion:
 				# Tip the empty scoop in greeting as the machine turns to Lumi.
 				arm_to += 0.46 * salute
 				curl_to += 0.32 * salute
@@ -1835,6 +1839,8 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		arm_to = (0.045 + 0.04 * sin(_t * 3.0)) if working else (0.03 if speed > 0.3 else 0.0)
 		if lifting:
 			arm_to = 0.15 * fork_lift
+		elif not working and not Settings.reduced_motion:
+			arm_to += 0.12 * salute  # forks up: a Haul Bug's greeting
 		if qk >= 0.0:
 			arm_to += 0.11 * _qk_env(qk, 0.0, 0.22, 0.7, 0.9)  # [quirks] forks up for a look
 	_was_working = working
@@ -2280,6 +2286,7 @@ func _animate_kit_bits(delta: float) -> void:
 # --- Idle life -------------------------------------------------------------------------
 
 func animate(speed: float, working: bool, delta: float) -> void:
+	working = working or act_work
 	_t += delta
 	NearCrew.tick()
 	_stand_on_floor(delta)
