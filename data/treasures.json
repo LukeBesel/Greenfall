@@ -94,6 +94,7 @@
       "treasures": [
         {
           "id": "lunch_tin",
+          "max_m": 100.0,
           "site": 0,
           "kind": "lunch_tin",
           "reveal": "clean",
@@ -103,6 +104,7 @@
         },
         {
           "id": "shift_tally",
+          "max_m": 110.0,
           "site": 1,
           "kind": "shift_tally",
           "reveal": "clean",
@@ -112,6 +114,7 @@
         },
         {
           "id": "dust_goggles",
+          "max_m": 110.0,
           "site": 2,
           "kind": "dust_goggles",
           "reveal": "clean",

@@ -113,7 +113,7 @@ the play camera or from the air. Code: `planet/planets/ochre/` (`sites.gd` build
 | 1 | Old Haul Depot (home) | Ore silo with conveyor gallery (19 m); the gate and name board north of the pad; rail spur with two ore carts under a loading conveyor; shed frame north-east of the yard | plated yard on sand | rust, gallery fallen, cap missing, name board hanging by one end, conveyor head down on the track, one cart off the rails with its ore spilled, shed bare ribs | patched and lit, gallery up, board straight and lit, carts in line under the chute, half the shed sheeted with a lamp under it |
 | 2 | The Fallen Wheel | Bucket wheel, 20 m across | pale sand | wheel on its rim, a third under sand, leaning, buckets missing | wheel in a cradle of two A-frames, turning (about a minute a turn) |
 | 3 | Spring Terraces | Glass spring dome (13 m) | salt pan, then crops | bare ribs, sand banked on the dome, dry pan | glass, pool, stone flume with running water from dome to pool (stage 3+) |
-| 4 | Bench Cut | Wind pump on the top bench (top 33 m above the yard) | red pit gravel, three 4 m benches in banded rock | wheel missing blades, tail hanging, tower leaning, dry tank | wheel turns, tank full, rail on the top bench, crops along the benches |
+| 4 | Bench Cut | Wind pump on the top bench (top 33 m above the yard) | red pit gravel, three 4 m benches in banded rock with a haul road cut through them (`OchreHubs.bench_cut`), so the land behind is a straight walk | wheel missing blades, tail hanging, tower leaning, dry tank | wheel turns, tank full, rail on the top bench, crops along the benches |
 | 5 | Mirror Field | Receiver tower (27 m) and about 50 sun mirrors, 4.6 x 3.2 m each | pale salt floor | sanded panes, drooped or off their posts, dark receiver | bright panes that turn with the brighter sun, warm receiver |
 | 6 | Truck Stop OH-7 | Haul truck OH-7 (12 m), the fuel island under its two-bay canopy, the tin diner, a stack of haul tyres (6 m across each), the stop's sign (13 m) where the lane comes in | oil-darkened sand, a concrete apron with oil stains, ruts in and out | truck low on flat tyres in drifts, far canopy bay down, a pump over, tyres thrown about and half buried, awning hanging, sign by a corner | dug out, rig yellow, canopy straight and lit, hoses on the pumps, tyres stacked, lamp over the diner's door, lit sign |
 | 7 | Slag Dunes | Brick smelter stack (36 m) | dark clinker, slag tips up to 7 m | top third fallen and lying at the foot, loose bands | whole, a calm column of heat over the mouth (no smoke), slow red lamps |
@@ -363,8 +363,10 @@ spring breaks through and runs across the pit (the finish film is another piece)
 - `{"hub": k}` in the file stands for base k's generated steps: a rocket upgrade when the rocket
   cannot keep k bases, "Fly to the next base" (the why is the base's `reason` in
   `data/planets.json`), "Wake base k of 8" (the why is `goal_reasons.by_planet.ochre` in
-  `data/story_reasons.json`). At the base the card follows its local jobs (clean 6 hexes, build
-  its workbench, wake the landmark).
+  `data/story_reasons.json`). At the base the card follows its local jobs: clean 6 hexes, build its
+  workbench, wake the landmark. The later bases have a job of their own on top (`chain` on the base in
+  `planet.json`): Bench Cut 1 outpost repair, Mirror Field a Bot Bay and a first robot, Truck Stop OH-7
+  2 outposts, Slag Dunes a Bot Bay, a robot and 1 outpost, Sun-Glass Flats 2 outposts.
 - At 15% the engine puts the flight onward on the card. Back on Ochre, the **goals** take over,
   one at a time in file order, each with its own reason and a reward in Glass and Parts.
   A goal that already holds when its turn comes is paid quietly.
@@ -378,35 +380,38 @@ spring breaks through and runs across the pit (the finish film is another piece)
 |---|---|---|---|---|---|---|
 | 1 | 1. Two suns | `ochre_depot` | Clean 3 hexes on Ochre | the outlined hex | Clear the old depot so we can trace the miners' tracks. | A trail of slag leads from the depot to a wheel as tall as a house. |
 | 2 | 1. Two suns | `tower` | Build the signal tower | workbench | Workbench, under Base. Then WREN can talk to you. | Build the tower, Lumi. Then I can stay with you. |
-| 3 | 2. The Fallen Wheel | `hub_fly_2` | Fly to the next base (The Fallen Wheel) | the rocket | The big digger's wheel still turns. Clear it and it can grind the slag for us. | (the why) |
-| 4 | 2. The Fallen Wheel | `hub_wake_2` | Wake base 2 of 8 | the base's own jobs, then its Bucket Wheel | Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean. | (the why) |
-| 5 | 3. A depot of our own | `ochre_bay` | Build the Bot Bay | workbench | Workbench, under Base. The depot needs its own workshop. | The miners left their robot workshop in its crate. Let's unpack it. |
-| 6 | 3. A depot of our own | `ochre_base2` | Rebuild the depot to level 2 | workbench, Upgrades tab | Workbench, Upgrades tab. Room for one more robot. | Put a roof on the old depot, Lumi. The crew will need the shade. |
-| 7 | 3. A depot of our own | `ochre_sifter` | Build a Sand Sifter | the Bot Bay | At the Bot Bay. Its drum sifts trash out of the sand. | Ochre has a robot of its own. Soft tyres, so it never sinks in a dune. |
-| 8 | 3. A depot of our own | `ochre_hex20` | Clean 20 hexes on Ochre | the outlined hex | Follow the marker. Your Sand Sifter's hexes count too. | The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest. |
-| 9 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
-| 10 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
-| 11 | 4. Water under glass | `ochre_green` | Clean 2% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
-| 12 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
-| 13 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
-| 14 | 5. Wind and mirrors | `hub_fly_4` | Fly to the next base (Bench Cut) | the rocket | The wind never stops in the pit. Wake the wind pump and it makes power for home. | (the why) |
-| 15 | 5. Wind and mirrors | `hub_wake_4` | Wake base 4 of 8 | the base's own jobs, then its Wind Pump | Wake the Wind Pump on the top bench. It is the first of our power for home. | (the why) |
-| 16 | 5. Wind and mirrors | `ochre_seed` | Clean 5% of Ochre | the outlined hex | Clean marked hexes near any base. Your crews help too. | The wind used to carry dust across the whole pit. Today it carried a seed. |
-| 17 | 5. Wind and mirrors | `hub_fly_5` | Fly to the next base (Mirror Field) | the rocket | Two suns and a field of mirrors. Clean them and they fill the rest of our power. | (the why) |
-| 18 | 5. Wind and mirrors | `hub_wake_5` | Wake base 5 of 8 | the base's own jobs, then its Sun Mirrors | Turn the Sun Mirrors back to the suns. They fill the rest of our power. | (the why) |
-| 19 | 5. Wind and mirrors | `ochre_sifters3` | Run 3 Sand Sifters | the Bot Bay | At the Bot Bay. Sifters clear the sand round the mirrors. | The mirrors stand knee deep in sand. Sifters can clear it without a scratch. |
-| 20 | 5. Wind and mirrors | `ochre_power` | Clean 10% of Ochre | the outlined hex | Fly to new bases. Each one you wake cleans while you’re away. | Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank. |
-| 21 | 6. Load 42 | `rocket_tier_3` | Upgrade the rocket to Mk III | workbench, rocket row | Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out. | (the why) |
-| 22 | 6. Load 42 | `hub_fly_6` | Fly to the next base (Truck Stop OH-7) | the rocket | The truck's tank is still full. That fuel is for our last flight home. | (the why) |
-| 23 | 6. Load 42 | `hub_wake_6` | Wake base 6 of 8 | the base's own jobs, then its Haul Truck OH-7 | Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper. | (the why) |
-| 24 | 6. Load 42 | `ochre_base4` | Rebuild the depot to level 4 | workbench, Upgrades tab | Workbench, Upgrades tab. Sun panels for the depot's roof. | The mirrors have light to spare. Give the depot a roof that makes power. |
-| 25 | 6. Load 42 | `ochre_charge` | Clean 12% of Ochre | the outlined hex | Clean marked hexes near any base. Every crew counts. | OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi. |
-| 26 | 7. Slag and glass | `hub_fly_7` | Fly to the next base (Slag Dunes) | the rocket | Slag Dunes, at the rocket. The old smelter there made every brick of Glass. | (the why) |
-| 27 | 7. Slag and glass | `hub_wake_7` | Wake base 7 of 8 | the base's own jobs, then its Smelter Stack | Light the Smelter Stack. Its crew can clear the dunes of waste rock. | (the why) |
-| 28 | 7. Slag and glass | `ochre_sifters5` | Run 5 Sand Sifters | the Bot Bay | At the Bot Bay. The dunes between the bases are theirs. | The stack is lit, and the dunes round it are loose. Five drums could keep up. |
-| 29 | 7. Slag and glass | `hub_fly_8` | Fly to the next base (Sun-Glass Flats) | the rocket | Sun-Glass Flats, at the rocket. The suns melted the sand there to glass. | (the why) |
-| 30 | 7. Slag and glass | `hub_wake_8` | Wake base 8 of 8 | the base's own jobs, then its Survey Mast | Raise the Survey Mast. From the flats it can see all eight bases. | (the why) |
-| 31 | 7. Slag and glass | `ochre_exit` | Clean 15% of Ochre | the outlined hex | Help the crews clear the dust while WREN traces the signal. | There's a voice under the static. Let's see if we can get a fix on it. |
+| 3 | 1. Two suns | `ochre_sam_1` | Find one of Sam's things | the find itself | His lunch tin is under the trash near the depot. | Someone left a lunch tin out here, Lumi. There's still a name on the lid. |
+| 4 | 2. The Fallen Wheel | `hub_fly_2` | Fly to the next base (The Fallen Wheel) | the rocket | The big digger's wheel still turns. Clear it and it can grind the slag for us. | (the why) |
+| 5 | 2. The Fallen Wheel | `hub_wake_2` | Wake base 2 of 8 | the base's own jobs, then its Bucket Wheel | Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean. | (the why) |
+| 6 | 2. The Fallen Wheel | `ochre_sam_2` | Find two of Sam's things | the find itself | His shift tally is under the trash here, near the wheel. | Sam Okafor, B shift. He hung his tally by the wheel every morning. |
+| 7 | 3. A depot of our own | `ochre_bay` | Build the Bot Bay | workbench | Workbench, under Base. The depot needs its own workshop. | The miners left their robot workshop in its crate. Let's unpack it. |
+| 8 | 3. A depot of our own | `ochre_base2` | Rebuild the depot to level 2 | workbench, Upgrades tab | Workbench, Upgrades tab. Room for one more robot. | Put a roof on the old depot, Lumi. The crew will need the shade. |
+| 9 | 3. A depot of our own | `ochre_sifter` | Build a Sand Sifter | the Bot Bay | At the Bot Bay. Its drum sifts trash out of the sand. | Ochre has a robot of its own. Soft tyres, so it never sinks in a dune. |
+| 10 | 3. A depot of our own | `ochre_hex20` | Clean 20 hexes on Ochre | the outlined hex | Follow the marker. Your Sand Sifter's hexes count too. | The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest. |
+| 11 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
+| 12 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
+| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash here, near the spring. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
+| 14 | 4. Water under glass | `ochre_green` | Clean 2% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
+| 15 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
+| 16 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
+| 17 | 5. Wind and mirrors | `hub_fly_4` | Fly to the next base (Bench Cut) | the rocket | The wind never stops in the pit. Wake the wind pump and it makes power for home. | (the why) |
+| 18 | 5. Wind and mirrors | `hub_wake_4` | Wake base 4 of 8 | the base's own jobs, then its Wind Pump | Wake the Wind Pump on the top bench. It is the first of our power for home. | (the why) |
+| 19 | 5. Wind and mirrors | `ochre_seed` | Clean 5% of Ochre | the outlined hex | Clean marked hexes near any base. Your crews help too. | The wind used to carry dust across the whole pit. Today it carried a seed. |
+| 20 | 5. Wind and mirrors | `hub_fly_5` | Fly to the next base (Mirror Field) | the rocket | Two suns and a field of mirrors. Clean them and they fill the rest of our power. | (the why) |
+| 21 | 5. Wind and mirrors | `hub_wake_5` | Wake base 5 of 8 | the base's own jobs, then its Sun Mirrors | Turn the Sun Mirrors back to the suns. They fill the rest of our power. | (the why) |
+| 22 | 5. Wind and mirrors | `ochre_sifters3` | Run 3 Sand Sifters | the Bot Bay | At the Bot Bay. Sifters clear the sand round the mirrors. | The mirrors stand knee deep in sand. Sifters can clear it without a scratch. |
+| 23 | 5. Wind and mirrors | `ochre_power` | Clean 8% of Ochre | the outlined hex | Fly to new bases. Each one you wake cleans while you’re away. | Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank. |
+| 24 | 6. Load 42 | `rocket_tier_3` | Upgrade the rocket to Mk III | workbench, rocket row | Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out. | (the why) |
+| 25 | 6. Load 42 | `hub_fly_6` | Fly to the next base (Truck Stop OH-7) | the rocket | The truck's tank is still full. That fuel is for our last flight home. | (the why) |
+| 26 | 6. Load 42 | `hub_wake_6` | Wake base 6 of 8 | the base's own jobs, then its Haul Truck OH-7 | Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper. | (the why) |
+| 27 | 6. Load 42 | `ochre_base4` | Rebuild the depot to level 4 | workbench, Upgrades tab | Workbench, Upgrades tab. Sun panels for the depot's roof. | The mirrors have light to spare. Give the depot a roof that makes power. |
+| 28 | 6. Load 42 | `ochre_charge` | Clean 11% of Ochre | the outlined hex | Clean marked hexes near any base. Every crew counts. | OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi. |
+| 29 | 7. Slag and glass | `hub_fly_7` | Fly to the next base (Slag Dunes) | the rocket | Slag Dunes, at the rocket. The old smelter there made every brick of Glass. | (the why) |
+| 30 | 7. Slag and glass | `hub_wake_7` | Wake base 7 of 8 | the base's own jobs, then its Smelter Stack | Light the Smelter Stack. Its crew can clear the dunes of waste rock. | (the why) |
+| 31 | 7. Slag and glass | `ochre_sifters5` | Run 5 Sand Sifters | the Bot Bay | At the Bot Bay. The dunes between the bases are theirs. | The stack is lit, and the dunes round it are loose. Five drums could keep up. |
+| 32 | 7. Slag and glass | `hub_fly_8` | Fly to the next base (Sun-Glass Flats) | the rocket | Sun-Glass Flats, at the rocket. The suns melted the sand there to glass. | (the why) |
+| 33 | 7. Slag and glass | `hub_wake_8` | Wake base 8 of 8 | the base's own jobs, then its Survey Mast | Raise the Survey Mast. From the flats it can see all eight bases. | (the why) |
+| 34 | 7. Slag and glass | `ochre_exit` | Clean 15% of Ochre | the outlined hex | Help the crews clear the dust while WREN traces the signal. | There's a voice under the static. Let's see if we can get a fix on it. |
 
 Planet-% steps show the engine's own title on the card ("Clean 5% of base areas").
 
@@ -429,32 +434,31 @@ Chapter 8 starts at a goal.
 
 | # | Goal id | On the card | Done when | Why (card) | Reward |
 |---|---|---|---|---|---|
-| 1 | `ochre_sam_1` | Find one of Sam's things | 1 of Sam Okafor's things found | Sam Okafor worked B shift here. His lunch tin is under the trash by the depot. | 20,000 Glass |
-| 2 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 60,000 Glass, 100 Parts |
-| 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 80,000 Glass, 150 Parts |
-| 4 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 100,000 Glass, 150 Parts |
-| 5 | `ochre_sam_2` | Find two of Sam's things | 2 of Sam Okafor's things found | Sam's shift tally is under the trash at the Fallen Wheel. | 40,000 Glass |
-| 6 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 120,000 Glass, 150 Parts |
-| 7 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 150,000 Glass, 200 Parts |
-| 8 | `ochre_sam_3` | Find all three of Sam's things | 3 of Sam Okafor's things found | Sam's dust goggles are under the trash at Spring Terraces. | 80,000 Glass, 100 Parts |
-| 9 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |
-| 10 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
-| 11 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 250,000 Glass, 300 Parts |
-| 12 | `ochre_base5` | Rebuild the depot to level 5 | home depot at level 5 | Workbench, Upgrades tab. A garden yard, here where nothing grew. | 150,000 Glass |
-| 13 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
-| 14 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
-| 15 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
-| 16 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
-| 17 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
-| 18 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
-| 19 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
-| 20 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
-| 21 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
-| 22 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
+| 1 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 60,000 Glass, 100 Parts |
+| 2 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 80,000 Glass, 150 Parts |
+| 3 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 100,000 Glass, 150 Parts |
+| 4 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 120,000 Glass, 150 Parts |
+| 5 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 150,000 Glass, 200 Parts |
+| 6 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |
+| 7 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
+| 8 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 250,000 Glass, 300 Parts |
+| 9 | `ochre_base5` | Rebuild the depot to level 5 | home depot at level 5 | Workbench, Upgrades tab. A garden yard, here where nothing grew. | 150,000 Glass |
+| 10 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
+| 11 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
+| 12 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
+| 13 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
+| 14 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
+| 15 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
+| 16 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
+| 17 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
+| 18 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
+| 19 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
 
-Sam's three things lie under the trash at the depot, the Fallen Wheel and Spring Terraces
-(`data/treasures.json`); the CDs under the trash at the Fallen Wheel and Spring Terraces. Each
-sits in the list after the cleaning that uncovers it.
+Sam's three things are steps of the story, each asked for at the base where it lies: the lunch tin near
+the depot before the first flight, the tally at the Fallen Wheel and the goggles at Spring Terraces right
+after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find
+only while Lumi is at that base, so don't move one to a point where she is somewhere else. The CD stays a
+goal: hidden CDs only show once Lumi owns Verdance's first one.
 
 ### Not in the chain yet (needs shared code)
 
