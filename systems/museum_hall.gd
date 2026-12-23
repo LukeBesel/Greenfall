@@ -246,7 +246,7 @@ class Baked:
 	func mesh() -> ArrayMesh:
 		var out := ArrayMesh.new()
 		for s: Array in surfaces:
-			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s[1])
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s[1], [], {}, MuseumHall.format(s[1]))
 			out.surface_set_material(out.get_surface_count() - 1, s[0])
 		return out
 
@@ -300,9 +300,15 @@ static func joined(parts: Array) -> ArrayMesh:
 			(by[s[0]] as Array).append([s[1], p[1]])
 	var out := ArrayMesh.new()
 	for m: Material in by:
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _join(by[m]))
+		var arr: Array = _join(by[m])
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, format(arr))
 		out.surface_set_material(out.get_surface_count() - 1, m)
 	return out
+
+
+## A model's extra numbers for its shader (story/things/anvil.gd) are four floats to a corner.
+static func format(arr: Array) -> int:
+	return Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT if arr[Mesh.ARRAY_CUSTOM0] is PackedFloat32Array else 0
 
 
 static func _join(list: Array) -> Array:

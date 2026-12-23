@@ -8,7 +8,7 @@ const TP := preload("res://story/treasure_props.gd")
 const FieldRelics := preload("res://systems/field_relics.gd")
 const CdFinds := preload("res://planet/cd_finds.gd")
 
-const SETS: Array[String] = ["eggs", "shards", "trinkets", "visions", "ferry", "cds"]
+const SETS: Array[String, "things"] = ["eggs", "shards", "trinkets", "visions", "ferry", "cds"]
 const SKY: Array[String] = ["charter", "buried_worlds", "binary_suns", "verdance_first_orbit", "verdance_lights"]  # no floor under these
 const PAPER := Color(0.86, 0.81, 0.69)
 const INK := Color(0.13, 0.14, 0.18)
@@ -1692,6 +1692,12 @@ static func _exhibit(root: Node3D, id: String) -> void:
 				var one := Node3D.new()
 				_shard(one, q[0])
 				put(root, one, q[1], q[2], q[3])
+		"things":
+			_steps(root, 0.95)
+			var some: Array[String] = Museum.thing_ids(str(Museum.exhibit(id)["planet"]))
+			for i: int in mini(5, some.size()):
+				var back: bool = i < 2
+				put(root, TP.build(some[i]), Vector3((i - 0.5) * 0.46 if back else (i - 3) * 0.32, high if back else low, -0.14 if back else 0.15), 10.0 - 9.0 * (i % 3), 0.3 if back else 0.2)
 		"visions":
 			var m := Museum.new()
 			for q: Array in [[Vector3(-0.1, 0, 0.0), 16.0, 0.62], [Vector3(0.46, 0, -0.22), -22.0, 0.46]]:

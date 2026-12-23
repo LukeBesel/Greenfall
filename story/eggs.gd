@@ -735,7 +735,7 @@ var _walls_known: int = 0  # the version of the town's footprints the finds were
 ## up inside a house moves to the nearest open ground, as the memory shards do.
 func _out_of_walls(dt: float) -> void:
 	_walls_t -= dt
-	if _walls_t > 0.0 or _placing_eggs or not (world.field is SphereField):
+	if _walls_t > 0.0 or _placing_eggs or not (world.get("field") is SphereField):
 		return
 	_walls_t = 2.0
 	var t: TargetReach = TargetReach.for_world(world, true)
