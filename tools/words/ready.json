@@ -1511,6 +1511,14 @@
   "pt_BR": "Os hexágonos limpos pelas suas equipes e pelos Dredger também contam.",
   "zh_CN": "队伍和 Dredger 清理的六角格也算。"
  },
+ "Hold %s to toss scrap  ·  %d/%d": {
+  "de": "Halte %s gedrückt, um Müll zu werfen  ·  %d/%d",
+  "es": "Mantén pulsado %s para lanzar basura  ·  %d/%d",
+  "fr": "Maintiens %s pour lancer des déchets  ·  %d/%d",
+  "ja": "%s長押しでゴミを投げる  ·  %d/%d",
+  "pt_BR": "Segure %s para jogar lixo  ·  %d/%d",
+  "zh_CN": "按住 %s 扔垃圾  ·  %d/%d"
+ },
  "Home on Tidewell. The Pan Light shows the way back to the pad.": {
   "de": "Deine Basis auf Tidewell. Das Salinenlicht zeigt den Weg zurück zum Landeplatz.",
   "es": "Tu base en Tidewell. La Luz de las salinas muestra el camino de vuelta a la plataforma.",
@@ -2070,6 +2078,14 @@
   "ja": "鐘付きブイを鳴らそう。Tidewellのどの島にも聞こえる。",
   "pt_BR": "Toque a Boia de sino. Todas as ilhas de Tidewell vão ouvir.",
   "zh_CN": "敲响钟浮标。Tidewell 的每座岛都会听到。"
+ },
+ "Robots need a way through here": {
+  "de": "Roboter brauchen hier einen Durchgang",
+  "es": "Los robots necesitan paso por aquí",
+  "fr": "Les robots doivent pouvoir passer ici",
+  "ja": "ここはロボットの通り道です",
+  "pt_BR": "Os robôs precisam passar por aqui",
+  "zh_CN": "这里要给机器人留出通道"
  },
  "Robots press 500 bales": {
   "de": "Roboter pressen 500 Ballen",
