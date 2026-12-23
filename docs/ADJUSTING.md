@@ -12,6 +12,7 @@ an empty place for each one still missing. Nothing in the game mentions a Museum
 |---|---|
 | One planet's Museum | Its entry in `data/museum.json` `planets`, or `data/planets/<id>/museum.json`, which goes on top of it. Both take the keys below |
 | Where it stands | `pos` ([x, z] in metres from the middle of the home base, the middle of its door) and `yaw_deg` (0 faces +z). The base must keep `Museum.ground("<id>")` free at every level |
+| Uneven or wet ground | `raise`: how many metres the floor stands over it, on a stone terrace with a ramp |
 | What it costs | `cost` (Cubes and Parts only; the planet's own money) |
 | Which find stands where | `rows`: the plinths from the door to the back wall. Rows of up to 4 make a small hall, up to 8 a wide one. A find no row names joins the last one |
 | A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`), with its `planet`. In a planet's own `museum.json` the planet is filled in. A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |

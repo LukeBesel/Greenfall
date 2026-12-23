@@ -14,6 +14,8 @@ const BACK_ROOM := 1.75      # from the last row's centre to the back wall
 const AISLE := 1.55          # the first plinth's centre, from the middle of the hall
 const PLINTH_GAP := 1.6
 const PLINTH := Vector3(1.0, 0.9, 0.9)
+const TERRACE_M := 2.1       # a raised hall: the terrace before the door, and its ramp
+const RAMP_M := 2.3
 const FLOOR := 0.08
 const WALL_H := 3.5
 const WALL_T := 0.3
@@ -132,14 +134,17 @@ static func _tinted(rough: float, metal: float) -> StandardMaterial3D:
 
 ## The hall without its finds. Its "Roof" child holds everything over head height, so the camera can
 ## see in while Lumi is inside. `rows` holds each row's plinth points, `glass` the ones under a
-## show glass, `cases` the side walls with one; low: one lamp lights the room.
-static func build(w: float, d: float, rows: Array, glass: Array[Vector3], cases: Array[float], low: bool) -> Node3D:
+## show glass, `cases` the side walls with one; `up` how far
+## the floor stands over the ground, on a stone terrace with a ramp; low: one lamp lights the room.
+static func build(w: float, d: float, up: float, rows: Array, glass: Array[Vector3], cases: Array[float], low: bool) -> Node3D:
 	var hall := Node3D.new()
 	hall.name = "Hall"
 	var b := MeshBatch.new()
 	_floor(b, w, d)
 	_walls(b, w, d)
 	_front(b, w)
+	if up > 0.0:
+		_terrace(b, w, d, up)
 	_plinths(b, rows)
 	for p: Vector3 in glass:
 		_box(b, "glass", Vector3(0.84, 0.62, 0.74), p + Vector3(0, PLINTH.y + 0.31, 0), Vector3.ZERO, false)
@@ -152,7 +157,7 @@ static func build(w: float, d: float, rows: Array, glass: Array[Vector3], cases:
 	_roof(b, w, d)
 	b.flush(roof)
 	_lights(hall, d, low)
-	_colliders(hall, w, d, cases)
+	_colliders(hall, w, d, up, cases)
 	return hall
 
 
@@ -241,6 +246,26 @@ static func _plinths(b: MeshBatch, rows: Array) -> void:
 			_box(b, "brass", Vector3(0.74, 0.2, 0.012), p + Vector3(0, 0.66, PLINTH.z * 0.5 + 0.006), Vector3.ZERO, false)
 
 
+## The stone the hall stands on where the ground is uneven or wet: under the whole floor, a terrace
+## with the benches before the door, and a ramp as wide as the hall down to the ground.
+static func _terrace(b: MeshBatch, w: float, d: float, up: float) -> void:
+	var deep: float = up + 0.6
+	_box(b, "stone", Vector3(w + 0.5, deep, d + 0.35 + TERRACE_M), Vector3(0, -deep * 0.5, (TERRACE_M - d - 0.35) * 0.5))
+	b.merge(ProcMesh.box(_ramp_size(w, up)), _ramp_xf(up), mat("stone"), false)
+	_box(b, "steel", Vector3(w + 0.3, 0.02, 0.08), Vector3(0, 0.005, TERRACE_M - 0.06), Vector3.ZERO, false)
+
+
+static func _ramp_size(w: float, up: float) -> Vector3:
+	return Vector3(w - 0.6, 0.5, Vector2(RAMP_M + 0.5, up * (RAMP_M + 0.5) / RAMP_M).length())
+
+
+## The ramp's top runs from the terrace's edge to the ground RAMP_M further on, and a little into it.
+static func _ramp_xf(up: float) -> Transform3D:
+	var tilt := Basis(Vector3.RIGHT, atan2(up, RAMP_M))
+	var along: float = (RAMP_M + 0.5) * 0.5
+	return Transform3D(tilt, Vector3(0, -up * along / RAMP_M, TERRACE_M + along) - tilt.y * 0.25)
+
+
 ## A long steel and glass case against a side wall, its shelves stepped for small things.
 static func _case(b: MeshBatch, w: float, d: float, side: float) -> void:
 	var c: Vector3 = case_span(w, d, side)
@@ -325,13 +350,19 @@ static func _lights(hall: Node3D, d: float, low: bool) -> void:
 		hall.add_child(l)
 
 
-static func _colliders(hall: Node3D, w: float, d: float, cases: Array[float]) -> void:
+static func _colliders(hall: Node3D, w: float, d: float, up: float, cases: Array[float]) -> void:
 	var hw: float = w * 0.5
 	EggProps.collider(hall, Vector3(w, 1.0, d), Vector3(0, FLOOR - 0.5, -d * 0.5))
 	var sill := Node3D.new()
 	sill.transform = ProcMesh.xf(Vector3(0, FLOOR - 0.2, 0.62), Vector3(5.5, 0, 0))
 	hall.add_child(sill)
 	EggProps.collider(sill, Vector3(w - 1.0, 0.3, 1.1), Vector3.ZERO)
+	if up > 0.0:
+		EggProps.collider(hall, Vector3(w + 0.5, up + 0.6, TERRACE_M), Vector3(0, -(up + 0.6) * 0.5, TERRACE_M * 0.5))
+		var ramp := Node3D.new()
+		ramp.transform = _ramp_xf(up)
+		hall.add_child(ramp)
+		EggProps.collider(ramp, _ramp_size(w, up), Vector3.ZERO)
 	EggProps.collider(hall, Vector3(w, WALL_H, WALL_T), Vector3(0, WALL_H * 0.5, -d + WALL_T * 0.5))
 	for side: float in [-1.0, 1.0]:
 		EggProps.collider(hall, Vector3(WALL_T, WALL_H, d), Vector3(side * (hw - WALL_T * 0.5), WALL_H * 0.5, -d * 0.5))
