@@ -190,6 +190,8 @@ func scan_step(budget_us: int) -> bool:
 					if perch_sized(bb, gy):
 						perches.append(ixf * top_point(mm.mesh, mmi))
 						_tall.append(bb)
+					elif crown_sized(bb, gy):
+						_tall.append(bb.grow(-minf(bb.size.x, bb.size.z) * 0.12))
 					if prop_sized(bb, gy):
 						_stamp_bb(bb)
 						_n += 1
@@ -203,6 +205,8 @@ func scan_step(budget_us: int) -> bool:
 				if perch_sized(bb2, gy2):
 					perches.append(mxf * top_point(mi.mesh, mi))
 					_tall.append(bb2)
+				elif crown_sized(bb2, gy2):
+					_tall.append(bb2.grow(-minf(bb2.size.x, bb2.size.z) * 0.12))
 				if prop_sized(bb2, gy2):
 					_stamp_bb(bb2)
 					_n += 1
@@ -243,7 +247,7 @@ func _drop_covered() -> void:
 
 ## The ground under a box, asked only for one that could be a prop or a perch at all.
 func _ground_under(bb: AABB) -> float:
-	if not ground_at.is_valid() or bb.size.y < PROP_MIN_H or minf(bb.size.x, bb.size.z) > PROP_MAX_SIDE:
+	if not ground_at.is_valid() or bb.size.y < PROP_MIN_H or minf(bb.size.x, bb.size.z) > 14.0:
 		return 0.0
 	return float(ground_at.call(bb.get_center()))
 
@@ -265,6 +269,11 @@ func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh) -> void:
 ## Something a small bird could sit on top of: tall and slim, or a roof crown up high.
 static func perch_sized(bb: AABB, ground_y: float = 0.0) -> bool:
 	return bb.end.y - ground_y >= 2.5 and bb.end.y - ground_y <= 30.0 and bb.size.y >= 0.3 and maxf(bb.size.x, bb.size.z) <= PROP_MAX_SIDE
+
+
+## A street tree (or a kiosk): an owl on the lamp under it had its head in a branch.
+static func crown_sized(bb: AABB, ground_y: float = 0.0) -> bool:
+	return bb.size.y > 3.5 and bb.position.y - ground_y < 3.0 and maxf(bb.size.x, bb.size.z) > PROP_MAX_SIDE and maxf(bb.size.x, bb.size.z) < 14.0
 
 
 ## The middle of a mesh's highest vertices (local space): where a bird stands on it.

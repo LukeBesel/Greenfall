@@ -167,6 +167,12 @@ func test_no_perch_inside_a_lamp() -> void:
 	assert_eq(s.perches, PackedVector3Array([Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)]), "the pole's top is inside the lantern")
 
 
+func test_crowns_over_lamps() -> void:
+	assert_true(FaunaSpace.crown_sized(AABB(Vector3(-3, 0, -3), Vector3(6, 7, 6))), "a street tree")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-10, 0, -10), Vector3(20, 15, 20))), "a building")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-3, 8, -3), Vector3(6, 4, 6))), "a roof top")
+
+
 func test_songbird_perches() -> void:
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(-0.8, 0.1, -0.2), Vector3(1.6, 5.4, 0.4))), "a lamp post")
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(0, 9.0, 0), Vector3(3.0, 0.6, 0.5))), "a roof crown")
