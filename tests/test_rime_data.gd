@@ -147,7 +147,8 @@ func test_every_step_is_a_kind_the_card_can_measure() -> void:
 		assert_gt(float(e.get("target", 0)), 0.0, "%s has a target" % e.get("id"))
 		match typ:
 			"stat":
-				assert_true(str(e.get("key", "")) in COUNTED, "%s counts a stat the game keeps" % e.get("id"))
+				# a story chapter's step (planet/planets/rime/tales/) counts for itself
+				assert_true(str(e.get("key", "")) in COUNTED or (e.has("trail") and e["key"] == e["id"]), "%s counts a stat the game keeps" % e.get("id"))
 			"build":
 				assert_true(HubBuilds.ids().has(str(e.get("key", ""))), "%s names a machine of data/builds.json" % e.get("id"))
 			"tower":
@@ -621,8 +622,8 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps"],
-				k + " is a key systems/story_arc.gd or story/planet_steps.gd reads")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "light"],
+				k + " is a key systems/story_arc.gd, story/planet_steps.gd or a chapter of planet/planets/rime/tales/ reads")
 
 
 ## "steps": {"hub_wake_3": {"why": "..."}}: Rime's own line for a generated base step
@@ -670,7 +671,7 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 		all.append(str(h["reason"]))
 		all.append(str(h["hint"]))
 	var st: Dictionary = _json("story.json")
-	for k: String in ["arrive", "leave"]:
+	for k: String in ["arrive", "leave", "light"]:
 		for l: Variant in st.get(k, []):
 			all.append(str(l))
 	for id: String in st.get("steps", {}):
