@@ -13,12 +13,28 @@ const LEAF := "paint:#4f8a3c"
 const LEAF_LIGHT := "paint:#7db04f"
 const FELT := "paint:#4d4a5e"
 
+static var _felt: StandardMaterial3D
+
 
 static func _done(root: Node3D, b: KitMesh.Builder, far_m: float = 420.0) -> Node3D:
 	var mesh: MeshInstance3D = KitMesh.instance(b, b.state, true)
 	mesh.visibility_range_end = far_m
+	_soften(mesh)
 	root.add_child(mesh)
 	return root
+
+
+## The kit's paints lie on plate metal; the hat is felt, so it gets a plain matt surface.
+static func _soften(mesh: MeshInstance3D) -> void:
+	for i: int in mesh.mesh.get_surface_count():
+		if (mesh.mesh as ArrayMesh).surface_get_name(i) != FELT:
+			continue
+		if _felt == null:
+			_felt = StandardMaterial3D.new()
+			_felt.albedo_color = Color(FELT.trim_prefix("paint:"))
+			_felt.roughness = 1.0
+			_felt.metallic_specular = 0.1
+		mesh.set_surface_override_material(i, _felt)
 
 
 ## A leaf: a flat pointed blade from `foot` along `dir`.
