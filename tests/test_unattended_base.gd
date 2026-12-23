@@ -289,7 +289,7 @@ func test_rocket_shows_real_unstaffed_rate_only_during_a_local_absence() -> void
 	var keepers := BaseKeepers.attach(yard.so.sites)
 	for world: String in ["ochre", "tidewell", "rime", "anvil"]:
 		CradleMode.current_world()["planet"] = world
-		assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % 2.5)
+		assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % (0.3 if world == "rime" else 2.5), world)  # Rime's bases leave the cleaning to its crew
 	CradleMode.current_world()["planet"] = "verdance"
 	assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % 1.9)
 	CradleMode.current_world()["planet"] = "ochre"
