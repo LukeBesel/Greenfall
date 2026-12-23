@@ -8,6 +8,8 @@ const RED := Color(0.72, 0.21, 0.15)
 const DARK := Color(0.13, 0.13, 0.15)
 const BRASS := Color(0.80, 0.62, 0.28)
 const CRATE_M: float = 0.34  # the gnome's crate, so he is seen over the trash
+## They stand among trash of every size: a little larger than life, so they are seen from the road.
+const BIG: float = 1.3
 const CROW := Color(0.055, 0.06, 0.08)
 
 
@@ -25,6 +27,7 @@ static func _node(parent: Node3D, nm: String, parts: Array, at: Vector3 = Vector
 ## A hitch-hiking gnome with a cardboard sign and his thumb out.
 static func gnome(with_sign: bool) -> Node3D:
 	var n := Node3D.new()
+	n.scale = Vector3.ONE * BIG
 	var body := EggProps.gnome(0)
 	body.name = "Gnome"
 	body.scale = Vector3.ONE * 1.75
@@ -93,6 +96,7 @@ static func letters(parent: Node3D, text: String, at: Vector3, room: Vector2, in
 ## The scarecrow of the other curiosities with a head that turns, and a crow on each arm.
 static func scarecrow() -> Node3D:
 	var n := EggProps.scarecrow()
+	n.scale = Vector3.ONE * BIG
 	for c: Node in n.get_children():
 		if c is StaticBody3D:  # RoadFolk makes the solids, once Lumi stands clear
 			n.remove_child(c)

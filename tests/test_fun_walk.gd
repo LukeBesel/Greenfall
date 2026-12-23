@@ -83,6 +83,9 @@ func test_lines_are_short_and_translated_pieces_hold() -> void:
 				assert_true(b.keys()[0] in ["lumi", "juno"])
 				assert_lt(str(b.values()[0]).length(), 60)
 	assert_gt(said, 5)
+	var signs: Node3D = autofree(road._signs(1290.0))
+	for i: int in 3:
+		assert_between(4.7 - (signs.get_node("Sign%d" % i) as Node3D).position.x, 3.0, 5.2)
 	assert_true(str(Folk.def("signs")["others"][0]["front"]).contains("{farther}"))
 	assert_true(Folk.def("trolley").get("say", []).is_empty() and Folk.def("signs").get("say", []).is_empty(), "some of them say it all themselves")
 

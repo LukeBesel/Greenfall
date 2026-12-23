@@ -199,6 +199,7 @@ func _place(id: String) -> void:
 			look += road_ * 0.8
 		CRATE:
 			n = Props.crate()
+			n.scale = Vector3.ONE * Props.BIG
 			look += road_ * 0.8
 		"scarecrow":
 			n = Props.scarecrow()
@@ -248,8 +249,9 @@ func _make_solid(id: String, n: Node3D) -> void:
 		return
 	var body := PropColliders.body(n, "RoadFolkBody")
 	for post: Node3D in (n.get_children().filter(func(c: Node) -> bool: return c.name.begins_with("Sign")) if id == "signs" else [n]):
-		var size: Vector3 = {"gnome": Vector3(0.6, 1.2, 0.5), CRATE: Vector3(0.6, 0.34, 0.5), "phone": Vector3(0.6, 2.0, 0.4)}.get(id, Vector3(0.25, 1.9, 0.25))
-		PropColliders.add_box(body, post.global_transform.translated_local(Vector3(0, size.y * 0.5, 0)), size)
+		var size: Vector3 = {"gnome": Vector3(0.8, 1.6, 0.6), CRATE: Vector3(0.8, 0.44, 0.6), "phone": Vector3(0.6, 2.0, 0.4)}.get(id, Vector3(0.25, 1.9, 0.25))
+		var xf := post.global_transform.orthonormalized()
+		PropColliders.add_box(body, xf.translated_local(Vector3(0, size.y * 0.5, 0)), size)
 
 
 func _signs(m: float) -> Node3D:
@@ -264,7 +266,7 @@ func _signs(m: float) -> Node3D:
 	for i: int in 3:
 		var s := Props.road_sign(faces[i][0], faces[i][1], i)
 		s.name = "Sign%d" % i
-		s.position = Vector3(0, 0, -float(d["gap_m"]) * i)
+		s.position = Vector3(float(d["step_m"]) * i, 0, -float(d["gap_m"]) * i)  # each nearer the road, none behind another
 		n.add_child(s)
 	return n
 
@@ -356,7 +358,7 @@ func take_gnome() -> void:
 	t.tween_method(func(k: float) -> void:
 		if is_instance_valid(lumi):
 			n.global_position = from.lerp(lumi.global_position + up * 0.7, k) + up * sin(k * PI) * 0.7
-			n.scale = Vector3.ONE * lerpf(1.0, 0.15, k * k), 0.0, 1.0, 0.45)
+			n.scale = Vector3.ONE * Props.BIG * lerpf(1.0, 0.15, k * k), 0.0, 1.0, 0.45)
 	t.tween_callback(func() -> void:
 		if live.has("gnome") and live["gnome"]["node"] == n:
 			_free("gnome"))
@@ -378,7 +380,7 @@ func _gnome_home(e: Dictionary) -> void:
 	var spot := home_spot(pad, home * terrain.R, _taken(pad), func(p: Vector3) -> bool: return reach == null or reach.is_free(p.normalized()))
 	n.global_transform = Transform3D(Basis.IDENTITY, spot)
 	var z := (home * terrain.R - spot).slide(spot.normalized()).normalized()  # he watches the road
-	n.global_basis = Basis(spot.normalized().cross(z), spot.normalized(), z)
+	n.global_basis = Basis(spot.normalized().cross(z), spot.normalized(), z) * Basis.from_scale(Vector3.ONE * Props.BIG)
 	# On the yard's slab, not in it.
 	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(spot + up * 1.2, spot - up * 0.8, PhysLayers.SOLID))
 	if not hit.is_empty():

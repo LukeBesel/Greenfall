@@ -10,7 +10,7 @@
     "phone": {"at": 0.44, "side": 4.4, "ring_m": 34.0, "ring_s": 2.4, "hush_m": 7.0, "again_m": 13.0,
       "say": [{"lumi": "It's never for me."}]},
     "trolley": {"at": 0.56, "side": -3.7, "roll_m": 40.0, "speed": 7.0},
-    "signs": {"at": 0.69, "side": 4.3, "gap_m": 2.7,
+    "signs": {"at": 0.69, "side": 4.7, "gap_m": 2.7, "step_m": 0.55,
       "others": [{"front": "MORE LIKE\n{farther}", "back": "ROUGHLY"}, {"front": "THIS SIGN\nIS NEW HERE", "back": "I ONLY JUST\nGOT HERE"}]},
     "robot": {"at": 0.82, "side": 3.2, "speed": 0.42, "greet_m": 11.0, "away_speed": 0.05, "away_max_m": 70.0,
       "say": [{"lumi": "I hope it packed a spare key."}]}
