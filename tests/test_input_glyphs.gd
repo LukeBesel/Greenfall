@@ -17,6 +17,7 @@ func before_each() -> void:
 func after_each() -> void:
 	for k: String in _saved:
 		Settings.set(k, _saved[k])
+	Settings.reset_bindings()
 
 
 func _key(code: Key, pressed: bool = true, echo: bool = false) -> InputEventKey:
