@@ -70,4 +70,4 @@ Each case is the real game, headless. The game keeps running under the film and 
 
 ### The hook in the game
 
-`HomewardDirector._restored_beat` plays a planet's film when `story/finish/<planet id>_finish.gd` exists, then carries on with the report. Until the shared "one celebration film per planet" hook is merged this is a local patch (`/workspace/shared_patches/finish.patch`, 13 lines). Whatever the shared hook looks like, it only has to call `OchreFinish.play(host, {"world": world}, done)`.
+`HomewardDirector._restored_beat` plays a planet's film when `story/finish/<planet id>_finish.gd` exists, then carries on with the report. Until the shared "one celebration film per planet" hook is merged this is a local patch (`/workspace/shared_patches/finish.patch`). Whatever the shared hook looks like, it only has to call `OchreFinish.play(host, {"world": world}, done)`.
