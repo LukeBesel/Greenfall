@@ -150,7 +150,7 @@ func test_the_clover_is_rare() -> void:
 
 func test_bot_bay_is_a_build_not_a_bench_upgrade() -> void:
 	assert_eq(str(BenchTiers.def(2).get("build", "")), "bot_bay")
-	assert_true("bot_bay" in HubBuilds.ids() and HubBuilds.kind_now("bot_bay") == "one_time", "it is bought in the Build tab")
+	assert_true("bot_bay" in HubBuilds.ids() and HubBuilds.kind_now("bot_bay") == "one_time", "it is bought at the workbench")
 	assert_false(BotBay.built())
 	GameState.flags["signal_tower"] = 1
 	GameState.stats["hexes_cleaned"] = 1.0
@@ -253,7 +253,7 @@ func test_shuttle_has_a_real_price_and_is_hidden_until_asked() -> void:
 	YardBuilds.state()["bench"] = true
 	var site: int = FarYard.rocket_base("verdance")
 	assert_eq(site, 9, "Garden Row's pad takes the first rocket")
-	assert_false(HubBuilds.listed(null, "shuttle"), "not in the home Build tab")
+	assert_false(HubBuilds.listed(null, "shuttle"), "not at the home workbench")
 	assert_false(FarYard.rocket_wanted("verdance", site), "no marked spot before WREN asks")
 	GameState.flags["shuttle_plans"] = true
 	assert_false(HubBuilds.listed(null, "shuttle"), "[journey] nor once she asks: it is built at Garden Row")

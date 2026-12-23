@@ -89,6 +89,11 @@ func hub_level() -> int:
 	return int(GameState.world.get("hub_level", 1))
 
 
+## The research project that opens the telescope before its base level does.
+static func research_id() -> String:
+	return str(RemoteProgress.cfg().get("requires_research", "observatory"))
+
+
 ## The cost with "parts" mapped to the game's parts currency (the money rework) or bolts.
 static func cost() -> Dictionary:
 	var c: Dictionary = (RemoteProgress.cfg().get("cost", {"cubes": 6000, "parts": 40}) as Dictionary).duplicate()
@@ -104,8 +109,8 @@ static func cost() -> Dictionary:
 func block_reason() -> String:
 	if built():
 		return tr("Built.")
-	var rid: String = str(data.get("requires_research", "observatory"))
-	var lv: int = int(data.get("requires_level", 4))
+	var rid: String = Telescope.research_id()
+	var lv: int = HubBuilds.base_level("telescope")
 	if hub_level() < lv and not (Research.exists(rid) and Research.has(rid)):
 		return tr("Requires base level %d or research: %s.") % [lv, tr(str(Research.def(rid).get("name", rid))) if Research.exists(rid) else rid]
 	if not Hub.can_pay(cost()):

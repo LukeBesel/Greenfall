@@ -1,6 +1,6 @@
 class_name BenchRow
 extends PanelContainer
-## [ui3] One compact holo row for the workbench lists (Build tab buildings, Upgrades tab tiers):
+## [ui3] One compact holo row for the workbench lists (buildings and tiers):
 ## name and tier line on the left with one line of description, the cost (green = affordable,
 ## red with what's missing) and one button on the right. Call show_entry() to fill or update it;
 ## nothing is rebuilt when the values haven't changed.

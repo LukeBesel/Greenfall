@@ -171,9 +171,10 @@ func test_tabs_are_the_simple_six() -> void:
 	var ids: Array[String] = []
 	for t: Dictionary in UpgradesScreen.TABS:
 		ids.append(str(t["id"]))
-	assert_eq(ids, ["patch", "build", "bots", "research", "contracts"] as Array[String])  # [ui3] [ui6]
+	assert_eq(ids, ["patch", "bots", "research", "contracts"] as Array[String])  # builds are rows under Upgrades, Base
 	assert_eq(UpgradesScreen.TAB_ALIASES["builder"], "patch")
 	assert_eq(UpgradesScreen.TAB_ALIASES["cosmetics"], "patch")
+	assert_eq(UpgradesScreen.TAB_ALIASES["build"], "patch", "the old Build tab leads to Upgrades")
 
 
 func test_robot_card_builds_with_parts() -> void:

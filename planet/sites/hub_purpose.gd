@@ -289,6 +289,8 @@ func step_text(i: int, d: Dictionary) -> String:
 		"outposts":
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
+			if str(d.get("id", "")) == FarYard.BIN:
+				return tr("Build the trash bin on the marked spot.")
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
 		"robot":
 			if int(d.get("need", 1)) <= 1:
