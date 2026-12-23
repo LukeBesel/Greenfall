@@ -27,6 +27,7 @@ const DIRS: Array[String] = ["ui_left", "ui_right", "ui_up", "ui_down"]
 const HISTORY: int = 12
 
 var _stick: Dictionary = {}  # device -> Vector2 (left stick)
+var _stick_dev: int = -1  # the controller whose stick pushed last
 var _stick_dir: String = ""
 var _pad_dir: String = ""  # held d-pad direction
 var _next_ms: int = 0
@@ -86,7 +87,10 @@ func _input(event: InputEvent) -> void:
 			else:
 				v.y = jm.axis_value
 			_stick[jm.device] = v
-			_stick_changed(v)
+			# A second controller lying on the table sends small movements too: they end no push of this one.
+			if jm.device == _stick_dev or v.length() >= STICK_ON:
+				_stick_dev = jm.device
+				_stick_changed(v)
 		return
 	if event is InputEventJoypadButton:
 		var jb: InputEventJoypadButton = event as InputEventJoypadButton
