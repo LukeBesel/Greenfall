@@ -23,7 +23,7 @@
   {"take": "street_clean", "at": 44, "until": 47, "in": 0},
   {"take": "park_dirty", "at": 47, "until": 48, "in": 0},
   {"take": "park_clean", "at": 48, "until": 50, "in": 0.5},
-  {"take": "launch", "at": 50, "until": 52, "in": 1.0},
+  {"take": "launch", "at": 50, "until": 52, "in": 1.5},
   {"take": "planet_verdance", "at": 52, "until": 53.5, "in": 0},
   {"take": "planet_ochre", "at": 53.5, "until": 55, "in": 0},
   {"take": "planet_tidewell", "at": 55, "until": 56.5, "in": 0},
