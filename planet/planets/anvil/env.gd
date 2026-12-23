@@ -815,6 +815,7 @@ func _puff_mat(c: Color) -> StandardMaterial3D:
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.billboard_keep_scale = true  # [anvil-bases2] or every puff is drawn at its mesh's size, whatever the particle's scale
 	m.vertex_color_use_as_albedo = true
 	m.albedo_color = c
 	m.albedo_texture = soft_dot()

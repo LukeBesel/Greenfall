@@ -95,7 +95,7 @@ func test_ten_extra_bases_have_their_own_design() -> void:
 		var lm: Dictionary = own["landmark"]
 		var pos: Vector3 = lm["pos"]
 		assert_gt(Vector2(pos.x, pos.z).length(), 13.0, id + ": the landmark spot is outside the core")
-		assert_gt((lm["top"] as Vector3).y, 7.0, id + ": the landmark stands tall")
+		assert_gt((lm["top"] as Vector3).y, 11.5, id + ": the landmark stands tall (round 2: bolder centrepieces)")
 		for stage: int in [1, 5]:
 			assert_eq(int(_build(str(hub["prefab"]), hub, i, stage)["lm_hits"]), 0, "%s stage %d: something solid stands on the landmark spot" % [id, stage])
 		var look: Dictionary = AnvilHubs.LOOKS[id]
@@ -145,3 +145,65 @@ func test_ten_designs_build_at_every_stage() -> void:
 			assert_true(bool(built["ok"]) and int(built["stage"]) == stage, "%s stage %d builds" % [hub["id"], stage])
 			assert_eq(int(built["stats"]["core_hits"]), 0, "%s stage %d: the core is clear: %s" % [hub["id"], stage, str(built["stats"]["core_where"])])
 			assert_eq(int(built["lm_hits"]), 0, "%s stage %d: the landmark spot is free" % [hub["id"], stage])
+
+
+## [anvil-bases2] Every house's back yard keeps its way out: no wall or privy stands in the gap
+## between the back wall and the side wall (Furnace Row had four yards walled shut; Kiln Street
+## and Lantern Court are built from the same row).
+func test_back_yards_keep_their_gap() -> void:
+	for st: int in [1, 5]:
+		var b := KitMesh.Builder.new(7, AnvilKit.FOUNDRY, AnvilKit.kit_state(st))
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		AnvilHubs.terrace_row(b, Transform3D.IDENTITY, 6, 6.0, rng, -1)
+		var holder := Node3D.new()
+		add_child_autofree(holder)
+		var mi: MeshInstance3D = AnvilHubs.node(b, holder, "Row", false)
+		var f: PackedVector3Array = mi.mesh.get_faces()
+		for k: int in 6:
+			var cx: float = -18.0 + (k + 0.5) * 6.0
+			var hits: int = 0
+			for i: int in range(0, f.size(), 3):
+				for p: Vector3 in [f[i], f[i + 1], f[i + 2], (f[i] + f[i + 1] + f[i + 2]) / 3.0]:
+					# the gap: 0.6 to 2.4 m right of the house's middle, across the back wall's line
+					if p.y > 0.3 and p.y < 2.0 and p.x > cx + 0.6 and p.x < cx + 2.4 and p.z < -3.75 - 3.0 and p.z > -3.75 - 5.2:
+						hits += 1
+			assert_eq(hits, 0, "stage %d house %d: its back yard's gap is open" % [st, k])
+
+
+## [anvil-bases2] The themed floors (cinder, cobbles, tree pits) are flat: SitePrefab only makes
+## walls of meshes 0.9 m tall or more, so a floor must stay under that, and every one of the ten
+## designs that has a floor keeps it out of the 12 m core.
+func test_floors_are_flat() -> void:
+	var hubs: Array = _hubs()
+	var found: int = 0
+	for i: int in range(10, 20):
+		var site_root := Node3D.new()
+		add_child_autofree(site_root)
+		var built: Node3D = AnvilSites.build(site_root, str(hubs[i]["prefab"]), 5, 1.0, {"hub_index": i, "seed": 4471 + i * 7919, "hub": hubs[i]})
+		for nm: String in ["Ballast", "BrickYard", "MillFloor", "GlassFloor", "AshRoad", "TreePits", "Street", "Court"]:
+			var mi: MeshInstance3D = built.get_node_or_null(nm) as MeshInstance3D
+			if mi == null:
+				continue
+			found += 1
+			var bb: AABB = mi.mesh.get_aabb()
+			assert_lt(bb.size.y, 0.9, "%s %s is flat (never a wall)" % [hubs[i]["id"], nm])
+			assert_lt(bb.position.y + bb.size.y, 0.3, "%s %s lies on the ground" % [hubs[i]["id"], nm])
+		site_root.free()
+	assert_gt(found, 6, "the designs have their themed floors")
+
+
+## [anvil-bases2] Ruined paint and rust wear dark (soot over iron, oxide red), not the kit's pale
+## plate: the copies AnvilHubs.node puts on a ruined base.
+func test_ruined_paint_is_not_pale() -> void:
+	var rusty: ShaderMaterial = AnvilHubs.weathered("rusty", "broken", KitMat.rusty("broken")) as ShaderMaterial
+	assert_not_null(rusty)
+	var c: Color = rusty.get_shader_parameter("paint_color")
+	assert_lt(c.get_luminance(), 0.25, "rust is a dark oxide")
+	assert_gt(c.r, c.b * 2.0, "and red")
+	assert_lt(float(rusty.get_shader_parameter("rust")), 0.3, "the kit's pale rust texture is held back")
+	assert_ne(rusty, KitMat.rusty("broken"), "the kit's own material is left alone")
+	assert_eq(float(KitMat.rusty("broken").get_shader_parameter("paint_amount")), 0.0, "the kit's rust is unchanged")
+	var paint: ShaderMaterial = AnvilHubs.weathered("paint", "broken", KitMat.paint_vc("broken")) as ShaderMaterial
+	assert_lt(float(paint.get_shader_parameter("fade")), 0.3, "ruined paint keeps its colour")
+	assert_lt((paint.get_shader_parameter("base_tint") as Color).get_luminance(), 0.4, "and chips to dark iron")
