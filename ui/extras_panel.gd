@@ -8,6 +8,9 @@ extends CanvasLayer
 const TABS: Array[String] = ["treasures", "radio", "album", "nursery"]
 const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD player", "album": "Album", "nursery": "Nursery"}  # l10n
 const VIEW_SIZE := Vector2(560, 315)
+## The Album reads this many small photos as it opens; the others follow, a few each frame.
+const THUMBS_AT_ONCE: int = 12
+const THUMBS_A_FRAME: int = 4
 
 var world: Node
 var is_open: bool = false
@@ -22,6 +25,9 @@ var _album_photo: int = -1
 var _view: BeforeAfterView
 var _slider: HSlider
 var _tex_cache: Dictionary = {}
+var _thumbs_due: Array[Array] = []  # [button, path] of the small photos still to read
+var _full_src: String = ""  # the photo shown in full: only this one stays in _tex_cache
+var _album_col: ScrollContainer
 var _confirm: String = ""
 
 
@@ -96,6 +102,18 @@ func _ready() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_body)
 	_root.visible = false
+	set_process(false)  # only while small photos wait to be read
+
+
+func _process(_delta: float) -> void:
+	var left: int = THUMBS_A_FRAME
+	while left > 0 and not _thumbs_due.is_empty():
+		var due: Array = _thumbs_due.pop_front()
+		if is_instance_valid(due[0]):
+			_show_thumb(due[0], due[1])
+			left -= 1
+	if _thumbs_due.is_empty():
+		set_process(false)
 
 
 func open_panel(p_tab: String = "") -> void:
@@ -129,6 +147,8 @@ func close_panel() -> void:
 	is_open = false
 	_root.visible = false
 	_tex_cache.clear()
+	_thumbs_due.clear()
+	_album_col = null  # the next visit starts at the top
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
 	if world and world.has_method("_on_modal_closed"):
@@ -149,6 +169,9 @@ func _set_tab(t: String) -> void:
 
 
 func _rebuild() -> void:
+	var scrolled: int = _album_col.scroll_vertical if _album_col else 0
+	_album_col = null
+	_thumbs_due.clear()
 	for c: Node in _body.get_children():
 		_body.remove_child(c)
 		c.queue_free()
@@ -162,11 +185,23 @@ func _rebuild() -> void:
 		"nursery": _build_nursery()
 	if _first:
 		_focus_current.call_deferred(_first)
+	if _album_col and scrolled > 0:
+		_scroll_back.call_deferred(scrolled)
 
 
 func _focus_current(control: Control) -> void:
 	if is_instance_valid(control) and control == _first and control.is_visible_in_tree():
 		control.grab_focus()
+
+
+## The Album's new column has no height before the next frame, and the focus moves it: only then
+## does it go back to where the player had scrolled.
+func _scroll_back(to: int) -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	if _album_col:
+		_album_col.scroll_vertical = to
 
 
 # --- Shared bits -------------------------------------------------------------------------
@@ -224,6 +259,12 @@ func _tex(path: String, district: bool = false) -> Texture2D:
 	return _tex_cache[key]
 
 
+func _show_thumb(b: Button, path: String) -> void:
+	b.icon = _tex(path)
+	if b.icon:
+		b.text = ""
+
+
 # --- Radio -------------------------------------------------------------------------------
 
 func _build_radio() -> void:
@@ -244,7 +285,13 @@ func _build_album() -> void:
 			_album_hub = GameState.current_hub
 		elif not hubs.is_empty():
 			_album_hub = hubs[0]
+	# A photo in full size takes 8 MB (33 MB at twice the size): the last one goes when another is chosen.
+	var full: String = str((photos[_album_photo] as Dictionary).get("src", "")) if _album_photo >= 0 and _album_photo < photos.size() else ""
+	if full != _full_src:
+		_tex_cache.erase("photo/" + _full_src)
+		_full_src = full
 	var left: VBoxContainer = _col(250, tr("DISTRICTS"))
+	_album_col = left.get_parent() as ScrollContainer
 	if hubs.is_empty():
 		left.add_child(_wrap(tr("Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."), 13, UITheme.MUTED))
 	for h: int in hubs:
@@ -264,13 +311,17 @@ func _build_album() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	left.add_child(grid)
-	for i: int in range(photos.size() - 1, -1, -1):  # the newest first; PhotoAlbum.MAX_PHOTOS keeps the list short
+	for i: int in range(photos.size() - 1, -1, -1):  # the newest first
 		var p: Dictionary = photos[i]
 		var tb := Button.new()
 		tb.custom_minimum_size = Vector2(108, 61)
-		tb.icon = _tex(str(p.get("thumb", "")))
 		tb.expand_icon = true
-		tb.text = "" if tb.icon else tr("Photo")
+		tb.text = tr("Photo")
+		var thumb: String = str(p.get("thumb", ""))
+		if grid.get_child_count() < THUMBS_AT_ONCE or _tex_cache.has("photo/" + thumb):
+			_show_thumb(tb, thumb)
+		else:
+			_thumbs_due.append([tb, thumb])
 		var idx: int = i
 		tb.pressed.connect(func() -> void:
 			_album_photo = idx
@@ -278,6 +329,7 @@ func _build_album() -> void:
 		grid.add_child(tb)
 		if idx == _album_photo:
 			_first = tb
+	set_process(not _thumbs_due.is_empty())
 	if photos.is_empty():
 		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 13, UITheme.MUTED))
 		left.add_child(_wrap(tr("Pause") + " > " + tr("Photo mode"), 14, UITheme.CREAM))
