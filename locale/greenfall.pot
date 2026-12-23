@@ -21677,7 +21677,7 @@ msgid "The rig crew wrote down everything the cold broke. That's a long list, an
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
-msgid "Recycle 20 bales"
+msgid "Recycle 12 bales"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_recycle].desc
@@ -21689,7 +21689,7 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 5% of Rime"
+msgid "Clean 3% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
@@ -21785,27 +21785,15 @@ msgid "Build the Telescope"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_telescope].desc
-msgid "Workbench, Build tab. See how your crews are doing on the other planets."
+msgid "Workbench, under Base. See how your crews are doing on the other planets."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_telescope].hint
-msgid "At the workbench, choose the Telescope in the Build tab."
+msgid "At the workbench, choose the Telescope under Base."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_telescope].lines
 msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
-msgstr ""
-
-#: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr ""
-
-#: data/planets/rime/route.json:objectives[rime_pct10].desc
-msgid "Clean marked hexes near any base. Every base you woke is helping."
-msgstr ""
-
-#: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
@@ -21822,6 +21810,18 @@ msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
 msgid "Five plows could have that channel open by summer. I should check if Rime has one."
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct10].text
+msgid "Clean 10% of Rime"
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct10].desc
+msgid "Clean marked hexes near any base. Every base you woke is helping."
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct10].lines
+msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_base5].text

@@ -1,6 +1,6 @@
 --- a/story/objectives.gd
 +++ b/story/objectives.gd
-@@ -2730,6 +2730,12 @@
+@@ -2789,6 +2789,12 @@
  			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
  		"research":
  			out = {"to": "bench", "row": ["research", key]}
@@ -13,10 +13,10 @@
  		"hub_level", "bases_l5", "frontier_base":
  			out = {"to": "bench", "row": ["patch", "hub_level"]}
  			if str(def.get("hub", "")) == "second":
-@@ -2771,6 +2777,10 @@
+@@ -2830,6 +2836,10 @@
  					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
  				else:
- 					out = {"to": "bench", "row": ["build", "recycler"]}
+ 					out = {"to": "bench", "row": ["patch", "recycler"]}
 +			elif key in ["research_done", "contracts_done"] and bench_short(def):  # [rime] the desk or the board first
 +				out = {"to": "bench" if GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["patch", "bench_tier"]}
 +			elif key == "contracts_done":  # [rime] requests are taken and claimed on the board
@@ -24,7 +24,7 @@
  			elif key in DEPOT_STATS:
  				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
  			elif key in BENCH_STATS:
-@@ -2793,6 +2803,14 @@
+@@ -2852,6 +2862,14 @@
  	return _resolve(_earn_first(def, out))
  
  

@@ -21958,8 +21958,8 @@ msgid "The rig crew wrote down everything the cold broke. That's a long list, an
 msgstr "[Ţĥé ŕîĝ çŕéŵ ŵŕôţé ðôŵñ évéŕýţĥîñĝ ţĥé çôļð bŕôķé. Ţĥàţ'š à ļôñĝ ļîšţ, àñð à ûšéƒûļ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
-msgid "Recycle 20 bales"
-msgstr "[Ŕéçýçļé 20 bàļéš ~~~]"
+msgid "Recycle 12 bales"
+msgstr "[Ŕéçýçļé 12 bàļéš ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].desc
 msgid "Build the Recycler at the workbench. It turns bales into Parts."
@@ -21970,8 +21970,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "[Ðŕîļļ bîţš, çàbļé, ĥàļƒ à šţôvé. Ţĥé Ŕéçýçļéŕ çàñ màķé Þàŕţš ôƒ àļļ ôƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 5% of Rime"
-msgstr "[Çļéàñ 5% oƒ Ŕîmé ~~~]"
+msgid "Clean 3% of Rime"
+msgstr "[Çļéàñ 3% oƒ Ŕîmé ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22066,28 +22066,16 @@ msgid "Build the Telescope"
 msgstr "[Bûîļð ţĥé Ţéļéšçôþé ~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].desc
-msgid "Workbench, Build tab. See how your crews are doing on the other planets."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Šéé ĥôŵ ýôûŕ çŕéŵš àŕé ðôîñĝ ôñ ţĥé ôţĥéŕ þļàñéţš. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Workbench, under Base. See how your crews are doing on the other planets."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. Šéé ĥôŵ ýôûŕ çŕéŵš àŕé ðôîñĝ ôñ ţĥé ôţĥéŕ þļàñéţš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].hint
-msgid "At the workbench, choose the Telescope in the Build tab."
-msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé ţĥé Ţéļéšçôþé îñ ţĥé Bûîļð ţàb. ~~~~~~~~~~~~~~~~~]"
+msgid "At the workbench, choose the Telescope under Base."
+msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé ţĥé Ţéļéšçôþé ûñðéŕ Bàšé. ~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].lines
 msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
 msgstr "[Ţĥé ŵéàţĥéŕ çŕéŵ ôñļý évéŕ ļôôķéð ðôŵñ. Ļéţ'š ļôôķ ûþ. Î mîšš Véŕðàñçé à ļîţţļé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "[Çļéàñ 10% oƒ Ŕîmé ~~~]"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].desc
-msgid "Clean marked hexes near any base. Every base you woke is helping."
-msgstr "[Çļéàñ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Évéŕý bàšé ýôû ŵôķé îš ĥéļþîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-msgstr "[Ñéàŕļý à ţéñţĥ ôƒ à môôñ, Ļûmî. Î çôûñţéð ţŵîçé. Ţĥé ñîĝĥţš àŕé ļôñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
@@ -22104,6 +22092,18 @@ msgstr "[Ţŵô môŕé ƒŕôm ţĥé Bôţ Bàý. Ţĥé ļàķé îçé îš 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
 msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 msgstr "[Fîvé þļôŵš çôûļð ĥàvé ţĥàţ çĥàññéļ ôþéñ bý šûmméŕ. Î šĥôûļð çĥéçķ îƒ Ŕîmé ĥàš ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].text
+msgid "Clean 10% of Rime"
+msgstr "[Çļéàñ 10% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].desc
+msgid "Clean marked hexes near any base. Every base you woke is helping."
+msgstr "[Çļéàñ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Évéŕý bàšé ýôû ŵôķé îš ĥéļþîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].lines
+msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "[Ñéàŕļý à ţéñţĥ ôƒ à môôñ, Ļûmî. Î çôûñţéð ţŵîçé. Ţĥé ñîĝĥţš àŕé ļôñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"

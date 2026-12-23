@@ -21932,8 +21932,8 @@ msgid "The rig crew wrote down everything the cold broke. That's a long list, an
 msgstr "钻塔的工人记下了所有被冻坏的东西。单子很长，也很有用。"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
-msgid "Recycle 20 bales"
-msgstr "回收 20 个捆包"
+msgid "Recycle 12 bales"
+msgstr "回收 12 个捆包"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].desc
 msgid "Build the Recycler at the workbench. It turns bales into Parts."
@@ -21944,8 +21944,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "钻头、电缆、半个炉子。回收炉能把它们全变成零件。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 5% of Rime"
-msgstr "把 Rime 清理到 5%"
+msgid "Clean 3% of Rime"
+msgstr "把 Rime 清理到 3%"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22040,28 +22040,16 @@ msgid "Build the Telescope"
 msgstr "建造望远镜"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].desc
-msgid "Workbench, Build tab. See how your crews are doing on the other planets."
-msgstr "工作台的“建造”页签。看看你的队伍在其他星球上过得怎么样。"
+msgid "Workbench, under Base. See how your crews are doing on the other planets."
+msgstr "工作台，“基地”分类。看看你的队伍在其他星球上过得怎么样。"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].hint
-msgid "At the workbench, choose the Telescope in the Build tab."
-msgstr "在工作台的“建造”页签里选择望远镜。"
+msgid "At the workbench, choose the Telescope under Base."
+msgstr "在工作台的“基地”分类选择望远镜。"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].lines
 msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
 msgstr "气象队的人总是只看着脚下。我们抬头看看吧。我有点想念 Verdance。"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "把 Rime 清理到 10%"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].desc
-msgid "Clean marked hexes near any base. Every base you woke is helping."
-msgstr "清理任意基地附近的标记六角格。你唤醒的每个基地都在帮忙。"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-msgstr "快到一颗卫星的十分之一了，Lumi。我数了两遍。这里的夜很长。"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
@@ -22078,6 +22066,18 @@ msgstr "在机器人舱再造两台。湖冰是 Rime 上最硬的冰。"
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
 msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 msgstr "五台 Plow 到夏天就能打通那条水道。我该查查 Rime 有没有夏天。"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].text
+msgid "Clean 10% of Rime"
+msgstr "把 Rime 清理到 10%"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].desc
+msgid "Clean marked hexes near any base. Every base you woke is helping."
+msgstr "清理任意基地附近的标记六角格。你唤醒的每个基地都在帮忙。"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].lines
+msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "快到一颗卫星的十分之一了，Lumi。我数了两遍。这里的夜很长。"
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -22302,6 +22302,18 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
+#~ msgstr "工作台的“建造”页签。看看你的队伍在其他星球上过得怎么样。"
+
+#~ msgid "At the workbench, choose the Telescope in the Build tab."
+#~ msgstr "在工作台的“建造”页签里选择望远镜。"
+
+#~ msgid "Recycle 20 bales"
+#~ msgstr "回收 20 个捆包"
+
+#~ msgid "Clean 5% of Rime"
+#~ msgstr "把 Rime 清理到 5%"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "卖掉三个捆包换冰"

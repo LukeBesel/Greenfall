@@ -14,7 +14,7 @@
  		_do_clean(p)
  	_watch_stuck(p, delta)
  
-@@ -552,18 +557,41 @@
+@@ -552,18 +557,43 @@
  ## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
  ## first, when the card asks or at a far base (the bot does not fly back for a CD).
  func _do_find(p: Patch) -> bool:
@@ -22,6 +22,8 @@
  	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
  		return false
 -	var asked: String = _card_key()
++	if asked == "treasures_found" and world.objectives != null:
++		_find_back(int(world.objectives.current().get("target", 1)))
  	for key: String in ["treasures_found", "cds_found"]:
  		var spot: Variant = PlanetSteps.find_spot(world, key)
  		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
@@ -57,9 +59,30 @@
  			continue
  		if key != asked and p.global_position.distance_to(spot) > 40.0:
  			continue
-@@ -577,6 +605,9 @@
+@@ -576,7 +606,30 @@
+ 	return false
  
  
++## [rime] The card wants a keepsake that lies at another base ("Find all three of Tomas's things"). A
++## person flies back for it; the bot has no trip back to an awake base. Stand-in: four minutes for each,
++## the time two flights and one hex take, then it is on the shelf. The log says so.
++func _find_back(want: int) -> void:
++	var pl: String = PlanetSteps.planet()
++	if Treasures.found_on(pl) >= want or PlanetSteps.find_spot(world, "treasures_found") is Vector3:
++		_find_back_t = 0.0
++		return
++	_find_back_t += _dt
++	if _find_back_t < 240.0:
++		return
++	_find_back_t = 0.0
++	for t: Dictionary in Treasures.list(pl):
++		if not Treasures.is_found(str(t["id"])):
++			Treasures.keep(str(t["id"]))
++			print("[bot-find] %.1f min  %s lies at another base: four minutes for the trip, then kept (stand-in)" % [_now() / 60.0, t["id"]])
++			return
++
++
++var _find_back_t: float = 0.0
  var _find_t: Dictionary = {}
 +var _find_walk: Dictionary = {}  # hex -> seconds spent walking to it
 +var _find_clean: Dictionary = {}  # hex -> seconds spent clearing it
@@ -67,7 +90,54 @@
  
  
  func _do_shard(p: Patch) -> bool:
-@@ -1617,6 +1648,19 @@
+@@ -646,6 +699,19 @@
+ 		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
+ 		return false
+ 	var full: bool = p.carried.size() >= p.carry_cap()
++	var feed: Variant = _feed_recycler()
++	if feed is Vector3:
++		if not full and _nearest_loose(p) != null and _task_t < 60.0:
++			return false
++		_set_task("recycle")
++		if _task_t > 8.0 and p.has_method("place_on_sphere"):
++			# Caught between the yard's machines (_go is a straight line): a person walks round them.
++			print("[bot-find] %.1f min  could not walk to the Recycler: set down on its plate" % (_now() / 60.0))
++			p.place_on_sphere(feed + (feed as Vector3).normalized() * 0.5, p.forward())
++			_task_t = 0.0
++			return true
++		_go(p, feed, 0.4)  # its plate takes the stack while Lumi stands on it
++		return true
+ 	if _haulers() > 0:
+ 		# Haul Bugs take bales; set the stack down and get back to work.
+ 		_drop_all(p)
+@@ -746,6 +812,17 @@
+ const PACE_GARDEN_CHAIN: Array[String] = ["soil_survey", "hardy_weeds", "wild_mint", "pollinator_survey"]
+ 
+ 
++## [rime] The Recycler's feed plate while the card asks for recycled bales ("Recycle 20 bales"): the bales
++## go there and not to the scale, Haul Bugs or not. null: no such step, or no Recycler yet.
++func _feed_recycler() -> Variant:
++	if _card_key() != "bales_recycled":
++		return null
++	var st: Stations = Stations.of(world)
++	if st == null or st.recycler == null or not st.recycler.is_inside_tree():
++		return null
++	return st.recycler.to_global(Recycler.PAD_LOCAL)
++
++
+ func _drop_all(p: Patch) -> void:
+ 	var guard: int = 0
+ 	while not p.carried.is_empty() and guard < 12:
+@@ -756,7 +833,7 @@
+ func _do_pickup(p: Patch) -> bool:
+ 	if _at_far():
+ 		return false  # [v6pace] at a far station: nothing to take home to
+-	if _haulers() > 0 or p.carried.size() >= p.carry_cap():
++	if (_haulers() > 0 and not (_feed_recycler() is Vector3)) or p.carried.size() >= p.carry_cap():
+ 		return false
+ 	var loose: JunkCube = _nearest_loose(p)
+ 	if loose == null:
+@@ -1617,6 +1694,19 @@
  	var ob_m: Objectives = world.get("objectives") as Objectives
  	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
  		GameState.flags["map_seen"] = true

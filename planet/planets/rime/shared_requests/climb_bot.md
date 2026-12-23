@@ -1,6 +1,6 @@
 # The autoplay bot on Rime's long card (tools/autoplay.gd)
 
-`climb_bot.patch`, written against **team/tidewell** (it changes that branch's `_do_find`). Test player
+`climb_bot.patch`, written on team/tidewell's bot; it also applies to team/lead (c93c7528). Test player
 only: nothing in the shipped game changes.
 
 1. **A find under the trash is walked to, cleared and only then left.** `_do_find` made the find's hex
@@ -16,3 +16,8 @@ only: nothing in the shipped game changes.
 3. **It claims finished requests** while the card asks for them (`contracts_done`).
 
 Apply: `git apply planet/planets/rime/shared_requests/climb_bot.patch`
+
+4. **It feeds the Recycler** while the card counts recycled bales, Haul Bugs or not. Without it "Recycle
+   20 bales" (12 now) stood for 55 minutes. After 8 s of walking against a wall it is set on the plate.
+5. **Keepsakes at other bases** ("Find all three of Tomas's things"): the bot has no trip back to an awake
+   base, so it waits four minutes for each and takes it (logged as a stand-in). A person flies there.

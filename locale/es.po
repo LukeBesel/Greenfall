@@ -21961,8 +21961,8 @@ msgid "The rig crew wrote down everything the cold broke. That's a long list, an
 msgstr "El equipo de la torre anotó todo lo que rompió el frío. Es una lista larga, y muy útil."
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
-msgid "Recycle 20 bales"
-msgstr "Recicla 20 pacas"
+msgid "Recycle 12 bales"
+msgstr "Recicla 12 pacas"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].desc
 msgid "Build the Recycler at the workbench. It turns bales into Parts."
@@ -21973,8 +21973,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "Brocas, cable, media estufa. La Recicladora puede sacar Piezas de todo eso."
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 5% of Rime"
-msgstr "Limpia el 5% de Rime"
+msgid "Clean 3% of Rime"
+msgstr "Limpia el 3% de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22069,28 +22069,16 @@ msgid "Build the Telescope"
 msgstr "Construye el Telescopio"
 
 #: data/planets/rime/route.json:objectives[rime_telescope].desc
-msgid "Workbench, Build tab. See how your crews are doing on the other planets."
-msgstr "Banco de trabajo, pestaña Construir. Mira cómo les va a tus equipos en los otros planetas."
+msgid "Workbench, under Base. See how your crews are doing on the other planets."
+msgstr "Banco de trabajo, en Base. Mira cómo les va a tus equipos en los otros planetas."
 
 #: data/planets/rime/route.json:objectives[rime_telescope].hint
-msgid "At the workbench, choose the Telescope in the Build tab."
-msgstr "En el banco de trabajo, elige el Telescopio en la pestaña Construir."
+msgid "At the workbench, choose the Telescope under Base."
+msgstr "En el banco de trabajo, elige el Telescopio en Base."
 
 #: data/planets/rime/route.json:objectives[rime_telescope].lines
 msgid "The weather crew only ever looked down. Let's look up. I miss Verdance a little."
 msgstr "El equipo del tiempo solo miraba hacia abajo. Miremos arriba. Echo un poco de menos Verdance."
-
-#: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "Limpia el 10% de Rime"
-
-#: data/planets/rime/route.json:objectives[rime_pct10].desc
-msgid "Clean marked hexes near any base. Every base you woke is helping."
-msgstr "Limpia los hexágonos marcados cerca de cualquier base. Todas las bases que despertaste ayudan."
-
-#: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-msgstr "Casi una décima parte de una luna, Lumi. La conté dos veces. Aquí las noches son largas."
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
@@ -22107,6 +22095,18 @@ msgstr "Dos más de la Bahía de robots. El hielo del lago es el más duro de Ri
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
 msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 msgstr "Cinco Plows abrirían ese canal antes del verano. Debería comprobar si Rime tiene verano."
+
+#: data/planets/rime/route.json:objectives[rime_pct10].text
+msgid "Clean 10% of Rime"
+msgstr "Limpia el 10% de Rime"
+
+#: data/planets/rime/route.json:objectives[rime_pct10].desc
+msgid "Clean marked hexes near any base. Every base you woke is helping."
+msgstr "Limpia los hexágonos marcados cerca de cualquier base. Todas las bases que despertaste ayudan."
+
+#: data/planets/rime/route.json:objectives[rime_pct10].lines
+msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "Casi una décima parte de una luna, Lumi. La conté dos veces. Aquí las noches son largas."
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -22331,6 +22331,18 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
+#~ msgstr "Banco de trabajo, pestaña Construir. Mira cómo les va a tus equipos en los otros planetas."
+
+#~ msgid "At the workbench, choose the Telescope in the Build tab."
+#~ msgstr "En el banco de trabajo, elige el Telescopio en la pestaña Construir."
+
+#~ msgid "Recycle 20 bales"
+#~ msgstr "Recicla 20 pacas"
+
+#~ msgid "Clean 5% of Rime"
+#~ msgstr "Limpia el 5% de Rime"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "Vende tres pacas por Hielo"
