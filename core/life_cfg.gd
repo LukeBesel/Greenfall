@@ -3,7 +3,8 @@ extends RefCounted
 ## [v6life] How the world comes back to life where Lumi cleans (owner items 58 and 62), from
 ## data/life.json: the green on clean ground (plants/cell_verdure.gd), the town stages
 ## (planet/sites/town_life.gd) and the butterflies (plants/flutter.gd). "_default" holds every
-## value; a planet block ("verdance", "ochre", ...) repeats only what it changes. The sound bed
+## value; a planet block ("verdance", ...) or a planet's own data/planets/<id>/life.json (the
+## same shape as a block) repeats only what it changes. The sound bed
 ## that follows the ground is in data/sound.json (planets.<id>.ambience.life). See docs/ADJUSTING.md.
 
 const PATH: String = "res://data/life.json"
@@ -37,8 +38,7 @@ static func section(sec: String) -> Dictionary:
 	if not (planets is Dictionary):
 		return {}
 	var out: Dictionary = {}
-	for pid: String in ["_default", planet_id]:
-		var p: Variant = (planets as Dictionary).get(pid)
+	for p: Variant in [(planets as Dictionary).get("_default"), (planets as Dictionary).get(planet_id), PlanetFiles.read(planet_id, "life.json")]:
 		if p is Dictionary and (p as Dictionary).get(sec) is Dictionary:
 			out.merge((p as Dictionary)[sec], true)
 	return out

@@ -192,10 +192,17 @@ func _default_anchors() -> void:
 					set_anchor(nm, own[nm][0], own[nm][1])
 					designed.append(nm)
 	if start_yard:
-		for nm: String in VerdanceSite.START_YARD_ANCHORS:
+		var plan: Dictionary = VerdanceSite.start_yard_plan(planet_id)
+		for nm: String in plan:
 			if anchor(nm) == null:
-				var e: Array = VerdanceSite.START_YARD_ANCHORS[nm]
+				var e: Array = plan[nm]
 				set_anchor(nm, e[0], e[1])
+		if "depot" in designed and plan.has("recycler"):  # a site with a scale spot of its own: the feeder and recycler go with it
+			var frame: Transform3D = anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)
+			for nm: String in ["stations", "recycler"]:
+				if not nm in designed:
+					var at: Vector3 = frame * (Stations.HOPPER_POS if nm == "stations" else Stations.RECYCLER_POS)
+					set_anchor(nm, at, frame.basis.get_euler().y)
 	for nm: String in defaults:
 		if anchor(nm) == null:
 			set_anchor(nm, yard_frame * (defaults[nm][0] as Vector3), defaults[nm][1] + yard_frame.basis.get_euler().y)

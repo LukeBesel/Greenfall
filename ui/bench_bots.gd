@@ -179,6 +179,8 @@ static func _haul_upgrade(fleet: SphereFleet, here: int, budget: float = INF) ->
 ## cubes-only upgrade. Leave the last tenth to the rocket or base upgrade.
 static func _fairground_budget(fleet: SphereFleet, here: int) -> float:
 	var site := fleet.crew.hubs.find(here)
+	if fleet.crew.planet_id != "verdance":
+		return 0.0  # Fairground and Stack Works are Verdance's towns.
 	if site < 0 or not HubPlan.woken(site) or HubPlan.entry("verdance", site).get("id") != "fairground":
 		return 0.0
 	var next := HubPlan.next_site("verdance")
@@ -200,7 +202,7 @@ static func _fairground_budget(fleet: SphereFleet, here: int) -> float:
 ## Claimed loads and piles across impassable water don't count.
 static func _remote_offer(fleet: SphereFleet, allow_early: bool = true) -> Dictionary:
 	var crew := fleet.crew
-	if not crew or crew.planet_id != "verdance":
+	if not crew or not crew.smart():
 		return {}
 	if crew.hubs.size() < 2 or crew.bales.size() < CrewTalk.PILE_NO_HAULER + CrewTalk.PILE_PER_HAULER:
 		return {}
@@ -286,7 +288,7 @@ static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
 			continue
 		var price := {"cubes": fleet.build_cost(id).to_float(), "parts": fleet.build_parts(id).to_float()}
 		var offer := {"id": id, "price": price}
-		if planet != "verdance":
+		if not BotFabricator.feature(planet, "crew_smarts"):
 			return offer
 		if first.is_empty():
 			first = offer
@@ -315,7 +317,7 @@ static func opening_row(fleet: Fleet, requested: Array, first_open: bool = true)
 			return mission_row(fleet, obj.current() if obj else {})
 		return requested
 	if fleet.crew_size("clean") == 0:
-		if sf.crew.planet_id == "verdance" and here != sf.crew.hub_cell and sf.crew.hub_robots(here).is_empty():
+		if sf.crew.smart() and here != sf.crew.hub_cell and sf.crew.hub_robots(here).is_empty():
 			var local := local_hire_offer(fleet, sf.crew.planet_id)
 			if not local.is_empty():
 				return ["bots", "build_" + str(local.id)]
@@ -405,12 +407,17 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if str(def.get("role", "")) == "water" and fleet.water_net:
 				table.insert(2, [_tr("Tanks"), "%d / %d" % [fleet.water_net.tanks.size(), int(WaterNet.cfg().get("max", 6))]])
 			var desc := _tr(str(def.get("desc", "")))
+			var own_kinds := PlanetRobots.types_for(PlanetSteps.planet())
+			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and not own_kinds.is_empty():
+				var pace := (fleet as SphereFleet).crew.ground_pace(rid)
+				if pace < 1.0:  # why a planet's own robot is worth its Parts
+					desc += "\n" + _tr("The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
 			if rid == "haulbug" and why == "" and fleet is SphereFleet:
 				var sf := fleet as SphereFleet
 				var here := sf.here_hub()
 				if here >= 0 and sf.crew != null and CrewTalk.needs_hauler(sf.crew, here):
 					desc = CrewTalk.pile_line(sf.crew, here)
-			var item := {"id": "build_" + rid, "cat": "build", "icon": icon, "name": name_, "desc": desc,
+			var item := {"id": "build_" + rid, "cat": "build", "icon": icon, "picture": ItemPicture.robot(rid, t), "name": name_, "desc": desc,
 				"lv": mini(in_crew, cap), "max": cap if cap <= 10 else 0, "price": cost,
 				"state": "ready" if why == "" else ("short" if short or n > 0 else "locked"),  # owned types keep their name
 				"table": table, "requires": "" if short else why, "reason": "" if short else why,
@@ -440,7 +447,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 				if not drives:
 					table.append([_tr("Robots"), str(n)])
 				table.append([_tr("Cost"), Currencies.cost_text(tc)])
-				out.append({"id": "tier_" + rid, "cat": "tiers", "icon": icon, "name": "%s  ·  %s" % [name_, _tr(str(nt["name"]))],
+				out.append({"id": "tier_" + rid, "cat": "tiers", "icon": icon, "picture": ItemPicture.robot(rid, t + 1), "name": "%s  ·  %s" % [name_, _tr(str(nt["name"]))],
 					"desc": desc, "lv": t + 1, "max": tiers_n, "price": tc, "table": table,
 					"state": "ready" if bool(req["ok"]) else "short",
 					"requires": "", "action": _tr("Upgrade to %s") % _tr(str(nt["name"])),
@@ -484,7 +491,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var summary := _tr("Robots built") + "  %d" % fab.built_count()
 		var next := fab.upcoming(1)
 		var current := str(BotFabricator.state(fab.planet_id).get("cur", ""))
-		var image := current if ItemPicture.texture(current) else "bot_fabricator"
+		var image := ItemPicture.robot(current, fleet.tier_of(current)) if ItemPicture.texture(current) else "bot_fabricator"
 		if not next.is_empty() and fab.fleet_size() + int(current != "") < fab.cap_now():
 			summary += "  ·  " + _tr("Next") + "  " + _tr(str(Economy.robots[next[0]].name))
 		out.append({"id": "fabricator", "counter": summary.to_upper(), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui", "picture": image, "name": _tr("Bot Fabricator"),
@@ -499,7 +506,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			out.append(speed)
 		if fab.shuttle_available() or fab.shuttle_on():
 			out.append(_shuttle_row(fab))
-		if fab.planet_id == "verdance":
+		if BotFabricator.local_orders(fab.planet_id):
 			var waiting := fab.queue()
 			var badge := "%d / %d" % [waiting.size(), maxi(1, waiting.size())]
 			out.append({"id": "priority", "counter": summary.to_upper(), "cat": "fabricator",
@@ -516,7 +523,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var note: String = quote.warning if quote.warning != "" else quote.ready
 		var table := [[_tr("Build"), Currencies.cost_text(price, 1.0, true), price, "cost"]]
 		table.append_array(quote.rows)
-		var path := " → ".join([_tr("Workbench"), _tr("Build"), _tr("Machines")])
+		var path := " → ".join([_tr("Workbench"), _tr("Upgrades"), _tr("Base")])
 		out.append({"id": "fabricator_preview", "counter": _tr("Verdance"), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui",
 			"picture": "bot_fabricator", "name": _tr("Bot Fabricator"), "tag": _tr("Workbench"),
 			"desc": path + "\n" + _tr("Start automatic orders at any Bot Bay on Verdance."),
@@ -571,7 +578,7 @@ class Delivery extends HBoxContainer:
 			draw_rect(Rect2(0, 3, 3, size.y - 6), ObjectiveCard.ICE)
 
 	func show_order(pid: String, order: Dictionary) -> void:
-		image.texture = ItemPicture.texture(str(order.type))
+		image.texture = ItemPicture.texture(ItemPicture.robot(str(order.type), int(GameState.flags.get("tier_" + str(order.type), 0))))
 		worker.text = str(order.name)
 		model.text = HubPlan.hub_name(pid, int(order["from"])) if order.has("from") else tr(str(Economy.robots.get(str(order.type), {}).get("name", order.type)))
 		destination.text = HubPlan.hub_name(pid, int(order.site))
@@ -651,7 +658,7 @@ class Deliveries extends VBoxContainer:
 
 static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 	var on := fab.shuttle_on()
-	var seconds := int(BotFabricator.settings(fab.planet_id).shuttle_s)
+	var seconds := int(BotFabricator.settings(fab.planet_id).get("shuttle_s", 60.0))
 	var action := _tr("Use shuttle")
 	var desc := _tr("Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait.") % seconds
 	if on:

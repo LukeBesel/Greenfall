@@ -88,7 +88,7 @@ func _press_hint() -> String:
 	if not Pace.baler_unlocked() or not BenchTiers.tab_open("contracts"):
 		return ""
 	if Glim.is_found() and Contracts.metal_request_active():
-		return tr("With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}.")
+		return tr("With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}.")
 	if Contracts.needs_bales("perfect_bales"):
 		return Contracts.press_tip("perfect_bales")
 	if Contracts.needs_bales("pure_bales") or int(GameState.stats.get("pure_cubes", 0)) == 0:

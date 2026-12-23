@@ -30,7 +30,7 @@ Check [the handoff](archive/HANDOFF.md) for any newer source changes.
 
 **Keyboard navigation.** Use **Q / E** for workbench tabs. With a row selected, use **← / →** for categories like Machines or Fabricator and **↑ / ↓** for rows. The D-pad works the same way. **Return** or controller **A** confirms a purchase. On the built Fabricator, confirm once to focus Start and again to start automatic orders. Esc returns to the list.
 
-**First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Build → Machines**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.
+**First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Upgrades → Base**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.
 
 **First flight.** Wake all six main bases, finish the repairs and clean 15% of Verdance. Save 1,200,000 cubes and 300 Parts. Press **E** at the rocket. With the drive ready to buy, **Return** opens **Other planets**. Confirm Ochre to zoom in, then choose **Build the drive**. **Launch** is a separate action. To return immediately, use the rocket on Ochre and choose Verdance.
 
@@ -53,21 +53,21 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Action | Keyboard / mouse | Controller |
 |---|---|---|
 | Move | WASD | Left stick |
-| Hover boost | Hold Shift while moving | Hold left stick click while moving |
+| Hover boost | Double-tap W and keep it down, or hold Shift | Hold left stick click while moving |
 | Look | Mouse | Right stick |
 | Scoop junk (tractor beam) | Hold Left mouse / X | Right trigger |
 | Jump (hold for the full hop, tap for a small one) | Space | A (when there is nothing to use) |
 | Press a bale | Right mouse / C | X |
 | Pick up / interact | E | A |
-| Drop | Q | B |
 | Zoom | Trackpad pinch or mouse wheel | LB / RB |
-| Juno's scan | F | Left trigger |
-| Juno: robots, goals, music, Codex, upgrades, map | J, then the tabs (click or number keys) | Back / Select, then the triggers |
+| Goals | G | Juno's Goals tab |
+| Juno: robots, goals, music, Codex, upgrades, map, scan, lens | J, then the tabs (click or number keys) | Back / Select, then the triggers |
 | Upgrades (at the workbench) | E | A |
-| Survey hologram (planet map) | Tab | Y |
-| Lens view | V | Right stick click |
+| Survey hologram (planet map) | Tab | Y, or Juno's Map tab |
 | Photo mode | Juno's Photo tab or the pause menu | Pause menu |
 | Pause / settings | Esc | Start |
+
+A few old keys still work without being shown anywhere: Q drop, F scan, V lens (`Settings.QUIET`). They give way when the player puts something on them.
 
 ### In Command view
 

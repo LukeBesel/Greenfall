@@ -9,13 +9,21 @@ extends Node3D
 ## Dev hooks: --stations=all (or conveyor,baler,recycler) builds them free, --route=N sets auto-route,
 ## --stations-demo puts bales on the belts, --stations-pose=K freezes the baler at press progress K.
 
-const HOPPER_POS := Vector3(7.0, 0.0, -0.8)
-const RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
+## Where the feeder's hopper pad and the recycler stand, in this node's frame (the scale is at
+## (0, 0, -1.8)). A base with "stations" and "recycler" anchors says so itself (seat).
+const HOPPER_POS := Vector3(6.4, 0.0, -0.2)
+const RECYCLER_POS := Vector3(8.6, 0.0, -4.5)
+## Without those anchors (VerdanceSite.CAMP_YARDS).
+const CAMP_HOPPER_POS := Vector3(7.0, 0.0, -0.8)
+const CAMP_RECYCLER_POS := Vector3(7.0, 0.0, -4.8)
+const SCALE_POS := Vector3(0.0, 0.0, -1.8)
 const DEMO_BALER_POS := Vector3(-5.8, 0.0, -2.2)
 const FRONTIER_REFRESH_MS := 3000
 ## Auto-route settings: 0 = off, N = every Nth bale on the feeder goes to the recycler.
 const ROUTES: Array[int] = [0, 4, 2, 1]
 
+var hopper_at := HOPPER_POS
+var recycler_at := RECYCLER_POS
 var world: Node
 var data: Dictionary = {}
 var conveyor: Conveyor
@@ -55,6 +63,26 @@ func _ready() -> void:
 	st.erase("held")
 	if DevHooks.has("stations-demo"):
 		_demo_feed.call_deferred()
+
+
+## Stands the hopper and the recycler on these spots (this node's frame), the belts between them.
+## Bales riding the belts keep their place on them.
+func seat(hopper: Vector3, recycler_spot: Vector3) -> void:
+	hopper.y = 0.0
+	recycler_spot.y = 0.0
+	if hopper.is_equal_approx(hopper_at) and recycler_spot.is_equal_approx(recycler_at):
+		return
+	hopper_at = hopper
+	recycler_at = recycler_spot
+	if recycler:
+		recycler.position = recycler_at
+	if conveyor:
+		var held: Array = conveyor.held_dicts()
+		remove_child(conveyor)
+		conveyor.queue_free()
+		conveyor = null
+		_spawn_conveyor()
+		_restore_held(held)
 
 
 static func of(n: Node) -> Stations:
@@ -128,8 +156,6 @@ func block_reason(id: String) -> String:
 	if Research.exists(id) and not Research.has(id):
 		return tr("Requires research: %s.") % tr(str(Research.def(id).get("name", id)))
 	var d: Dictionary = def(id)
-	if hub_level() < int(d.get("requires_level", 1)):
-		return tr("Requires base level %d.") % int(d.get("requires_level", 1))
 	if not Hub.can_pay(d.get("cost", {})):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money]
@@ -148,13 +174,13 @@ func build(id: String) -> bool:
 			_spawn_conveyor()
 			conveyor.build_in()
 			EventBus.toast.emit(tr("Conveyor Feeder online. Drop bales on the yellow pad."), "story")
-			MachineReveal.reveal(world, tr(str(def("conveyor").get("name", "Conveyor Feeder"))), HOPPER_POS, false)  # [camp]
+			MachineReveal.reveal(world, tr(str(def("conveyor").get("name", "Conveyor Feeder"))), hopper_at, false)  # [camp]
 		"recycler":
 			st["recycler"] = true
 			_spawn_recycler()
 			recycler.build_in()
 			EventBus.toast.emit(tr("Recycler lit. Bales that go in here are gone for good."), "story")
-			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), RECYCLER_POS, false)  # [camp]
+			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), recycler_at, false)  # [camp]
 		"auto_baler":
 			var p := _baler_destination(true)
 			_spawn_baler(p, true)
@@ -252,7 +278,7 @@ func _spawn_recycler() -> void:
 	recycler = Recycler.new()
 	recycler.name = "Recycler"
 	recycler.stations = self
-	recycler.position = RECYCLER_POS
+	recycler.position = recycler_at
 	add_child(recycler)
 	if conveyor:
 		conveyor.add_recycler_line()
@@ -479,25 +505,50 @@ func _frontier_on_globe() -> Vector3:
 		var w: float = 1.0 - field.removed_fraction(id)
 		c += to_local(field.hex_center(id)) * w
 		wsum += w
-	if wsum <= 0.0:
-		return DEMO_BALER_POS
-	c /= wsum
-	var best := Vector3.INF
-	var best_d: float = INF
+	# Nothing left to clean here: beside the yard (c stays at its centre). The flat game's spare
+	# spot (DEMO_BALER_POS) is the home workbench on the globe: the press landed on top of it.
+	if wsum > 0.0:
+		c /= wsum
+	var cands: Array = []  # [distance to the junk front squared, Stations-local spot]
 	for id: int in reg:
 		if field.is_water(id) or not field.is_clean(id) or field.hex_hub[id] == 2:
 			continue
 		var lp: Vector3 = to_local(field.hex_center(id))
 		if Vector2(lp.x, lp.z).length() < 14.0:
 			continue  # keep the base yard free
-		var d: float = lp.distance_squared_to(c)
-		if d < best_d:
-			best_d = d
-			best = lp
-	if best == Vector3.INF:
+		cands.append([lp.distance_squared_to(c), lp])
+	var reach: TargetReach = TargetReach.for_world(world, true, self)  # the press itself is no obstacle to its own spot
+	var best: Vector3 = Stations.pick_open(cands, func(lp: Vector3) -> bool: return _baler_fits(reach, lp))
+	if best == Vector3.INF:  # no clean hex is open: the nearest open ground to a spot just outside the yard
 		var dir: Vector3 = Vector3(c.x, 0, c.z).normalized()
-		return dir * 16.0 if dir != Vector3.ZERO else DEMO_BALER_POS
+		best = (dir if dir != Vector3.ZERO else Vector3.FORWARD) * 16.0
+		if reach != null:
+			best = to_local(reach.open_spot(to_global(best)))
 	return Vector3(best.x, 0.0, best.z)
+
+
+## The spot nearest the junk front where the machine can stand (`open`), from [[distance, spot]].
+## A clean hex's centre can lie inside a house or on a parked car: the press landed there, no
+## robot could drive to it and "relocate" offered the same spot again. Vector3.INF when none is open.
+static func pick_open(cands: Array, open: Callable) -> Vector3:
+	cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	for e: Array in cands:
+		if bool(open.call(e[1])):
+			return e[1]
+	return Vector3.INF
+
+
+## Whether the auto-baler can stand at a Stations-local spot: open walkable ground (no building,
+## water, steep bank or collider) under the press, behind it where cleaners tip their hoppers and
+## in front where its bales roll out, and a walk leads away from it.
+func _baler_fits(reach: TargetReach, lp: Vector3) -> bool:
+	if reach == null:
+		return true
+	var to_base := Vector3(-lp.x, 0.0, -lp.z).normalized()  # AutoBaler.place: the output faces the base
+	for off: float in [0.0, -1.7, 2.3]:  # the press, AutoBaler.dump_point, AutoBaler.output_point
+		if not reach.is_free(to_global(lp + to_base * off).normalized()):
+			return false
+	return reach.escapes(to_global(lp).normalized())
 
 
 ## [orbD] On a globe a machine placed far out in this node's tangent plane floats or sinks (the

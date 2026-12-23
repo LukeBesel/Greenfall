@@ -3,6 +3,7 @@ extends Node3D
 ## [scope] The Telescope: a small observatory at the base (bought in the Hub tab, ui/telescope_panel.gd).
 ## E at its door opens the telescope view (ui/telescope_view.gd): pick another world you've visited
 ## and watch its crew at work. While in use the dome's two shells part and the optical tube rises.
+## The look: systems/camp/machines/telescope_model.gd (tools/yard_build/machines/telescope.py).
 ## Built once per district: GameState.world["telescope"] = {"built": true}. data/telescope.json.
 ## It also counts play time for the crews on the other visited worlds (systems/remote_progress.gd),
 ## whether or not a telescope is built (robots work everywhere; the telescope just lets you watch).
@@ -18,7 +19,7 @@ var _model: Node3D
 var _shell_l: Node3D
 var _shell_r: Node3D
 var _tube: Node3D
-var _ring_mat: StandardMaterial3D
+var _lift: Node3D
 var _open: float = 0.0
 var _open_target: float = 0.0
 var _t: float = 0.0
@@ -89,6 +90,11 @@ func hub_level() -> int:
 	return int(GameState.world.get("hub_level", 1))
 
 
+## The research project that opens the telescope before its base level does.
+static func research_id() -> String:
+	return str(RemoteProgress.cfg().get("requires_research", "observatory"))
+
+
 ## The cost with "parts" mapped to the game's parts currency (the money rework) or bolts.
 static func cost() -> Dictionary:
 	var c: Dictionary = (RemoteProgress.cfg().get("cost", {"cubes": 6000, "parts": 40}) as Dictionary).duplicate()
@@ -104,8 +110,8 @@ static func cost() -> Dictionary:
 func block_reason() -> String:
 	if built():
 		return tr("Built.")
-	var rid: String = str(data.get("requires_research", "observatory"))
-	var lv: int = int(data.get("requires_level", 4))
+	var rid: String = Telescope.research_id()
+	var lv: int = HubBuilds.base_level("telescope")
 	if hub_level() < lv and not (Research.exists(rid) and Research.has(rid)):
 		return tr("Requires base level %d or research: %s.") % [lv, tr(str(Research.def(rid).get("name", rid))) if Research.exists(rid) else rid]
 	if not Hub.can_pay(cost()):
@@ -142,7 +148,17 @@ func open_view(pick: int = -1) -> void:
 	if delay <= 0.0:
 		view.open_view(pick)
 	else:
-		get_tree().create_timer(delay).timeout.connect(func() -> void: view.open_view(pick))
+		get_tree().create_timer(delay).timeout.connect(_open_after_dome.bind(pick))
+
+
+## The dome has parted. A screen opened meanwhile (Esc: the pause menu; the map) keeps the screen:
+## the view came up on top of it, and closing the view unpaused the game under it. That screen
+## gives Lumi's keys back when it closes.
+func _open_after_dome(pick: int) -> void:
+	if world and world.has_method("any_screen_open") and bool(world.call("any_screen_open")):
+		_open_target = 0.0
+		return
+	view.open_view(pick)
 
 
 func _on_view_closed() -> void:
@@ -156,6 +172,11 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_open = move_toward(_open, _open_target, delta * 0.9)
+	_pose()
+
+
+## Puts the dome's halves, the tube and its fork where `_open` (0 closed .. 1 open) and the time say.
+func _pose() -> void:
 	var e: float = _open * _open * (3.0 - 2.0 * _open)
 	# The shells swing a little and slide apart on their rails: a clean slit, not a cracked egg.
 	_shell_l.rotation.z = deg_to_rad(16.0) * e
@@ -164,9 +185,8 @@ func _process(delta: float) -> void:
 	_shell_r.position.x = 1.6 + 0.32 * e
 	_tube.rotation.x = deg_to_rad(25.0 + 32.0 * e)
 	_tube.position.y = 1.7 + 0.35 * e
+	_lift.position.y = _tube.position.y
 	_model.get_node("Dome").rotation.y = sin(_t * 0.05) * 0.25
-	if _ring_mat:
-		_ring_mat.emission_energy_multiplier = 1.1 + 0.5 * e + 0.12 * sin(_t * 1.3)
 
 
 # --- Model -----------------------------------------------------------------------------------
@@ -204,66 +224,20 @@ static func _glow_mat(c: Color, energy: float) -> StandardMaterial3D:
 	return m
 
 
-## A quarter sphere (half a dome): azimuth over half a turn on one side of the x = 0 plane.
-static func dome_half(r: float, side: float, segs: int = 18, rings: int = 9) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in rings:
-		for j: int in segs:
-			var quad: Array[Vector3] = []
-			for k: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				var el: float = (float(i + k.y) / rings) * PI * 0.5
-				var az: float = (float(j + k.x) / segs) * PI - PI * 0.5
-				quad.append(Vector3(side * cos(el) * cos(az), sin(el), cos(el) * sin(az)) * r)
-			var tri: Array = [[0, 1, 2], [0, 2, 3]] if side > 0.0 else [[0, 2, 1], [0, 3, 2]]
-			for t: Array in tri:
-				for idx: int in t:
-					st.set_normal(quad[idx].normalized())
-					st.add_vertex(quad[idx])
-	return st.commit()
-
-
-func _mi(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3, rot: Vector3 = Vector3.ZERO) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	m.mesh = mesh
-	m.material_override = mat
-	m.position = pos
-	m.rotation = rot
-	parent.add_child(m)
-	return m
-
-
 func _spawn(animate: bool) -> void:
 	if _model != null:
 		return
-	var pearl := _mat(Color(0.92, 0.93, 0.94), 0.3, 0.0, 0.6)
-	var satin := _mat(Color(0.16, 0.17, 0.19), 0.38, 0.65)
-	var glass := Mats.glass(Color(0.06, 0.1, 0.14, 0.85), 0.04)
-	var inner := _mat(Color(0.08, 0.085, 0.1), 0.6, 0.3)
-	inner.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var shell := pearl.duplicate() as StandardMaterial3D
-	shell.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_ring_mat = _glow_mat(Color(0.55, 0.88, 1.0), 1.2)
 	_model = Node3D.new()
 	_model.name = "Observatory"
 	_model.position = _pos()
 	_model.rotation.y = deg_to_rad(float(data.get("yaw_deg", 90.0)))
 	add_child(_model)
-	# Plinth: a low satin hex step with a hairline light seam.
-	_mi(_model, ProcMesh.cyl(2.25, 2.35, 0.18, 6), satin, Vector3(0, 0.09, 0))
-	_mi(_model, ProcMesh.torus(2.17, 2.2, 6, 4), _ring_mat, Vector3(0, 0.185, 0), Vector3(0, PI / 6.0, 0))
-	# Drum: pearl shell, a band of dark glass, a satin cornice and the thin glow line under the dome.
-	_mi(_model, ProcMesh.cyl(1.62, 1.68, 1.25, 32), pearl, Vector3(0, 0.8, 0))
-	_mi(_model, ProcMesh.cyl(1.635, 1.635, 0.22, 32), glass, Vector3(0, 1.02, 0))
-	_mi(_model, ProcMesh.cyl(1.72, 1.66, 0.1, 32), satin, Vector3(0, 1.48, 0))
-	_mi(_model, ProcMesh.torus(1.705, 1.72, 40, 4), _ring_mat, Vector3(0, 1.535, 0))
-	# Door: a tall glass slot framed in satin, facing out, with a slim lit sill.
+	# [machines] The look is modelled (systems/camp/machines/telescope_model.gd, assets/yard/telescope.glb):
+	# the pad, drum, door, gutter, ladder, cabinet and pier are one part; what moves has its own.
+	TelescopeModel.body(_model)
 	var door := Node3D.new()
 	door.position = Vector3(0, 0, 1.6)
 	_model.add_child(door)
-	_mi(door, ProcMesh.box(Vector3(0.95, 1.18, 0.12)), satin, Vector3(0, 0.78, 0.02))
-	_mi(door, ProcMesh.box(Vector3(0.78, 1.04, 0.05)), glass, Vector3(0, 0.78, 0.09))
-	_mi(door, ProcMesh.box(Vector3(0.78, 0.025, 0.04)), _ring_mat, Vector3(0, 0.25, 0.12))
 	var sign_l := Label3D.new()
 	sign_l.text = tr("OBSERVATORY")
 	sign_l.font_size = 26
@@ -272,38 +246,34 @@ func _spawn(animate: bool) -> void:
 	sign_l.outline_size = 0
 	sign_l.position = Vector3(0, 1.3, 0.14)
 	door.add_child(sign_l)
-	# Dome: two pearl shells that part on hinges along the rim; dark inside.
+	# Dome: a ring that turns on the drum's track and two halves that part on hinges along its rim.
 	var dome := Node3D.new()
 	dome.name = "Dome"
-	dome.position = Vector3(0, 1.53, 0)
+	dome.position = TelescopeModel.DOME_AT
 	_model.add_child(dome)
+	TelescopeModel.ring(dome)
 	_shell_l = Node3D.new()
-	_shell_l.position = Vector3(-1.6, 0, 0)
+	_shell_l.name = "ShellL"
+	_shell_l.position = Vector3(-TelescopeModel.HINGE_X, 0, 0)
 	dome.add_child(_shell_l)
 	_shell_r = Node3D.new()
-	_shell_r.position = Vector3(1.6, 0, 0)
+	_shell_r.name = "ShellR"
+	_shell_r.position = Vector3(TelescopeModel.HINGE_X, 0, 0)
 	dome.add_child(_shell_r)
-	_mi(_shell_l, dome_half(1.6, -1.0), shell, Vector3(1.6, 0, 0))
-	_mi(_shell_r, dome_half(1.6, 1.0), shell, Vector3(-1.6, 0, 0))
-	_mi(_shell_l, dome_half(1.56, -1.0), inner, Vector3(1.6, 0, 0))
-	_mi(_shell_r, dome_half(1.56, 1.0), inner, Vector3(-1.6, 0, 0))
-	# Optical tube on a fork mount, tilted up through the slit when open.
-	var mount := _mi(_model, ProcMesh.cyl(0.32, 0.42, 1.1, 16), satin, Vector3(0, 1.2, 0))
-	mount.name = "Mount"
+	TelescopeModel.shell(_shell_l, false)
+	TelescopeModel.shell(_shell_r, true)
+	# The refractor on a fork; the fork and its column rise with the tube, the tube tilts in it.
+	_lift = Node3D.new()
+	_lift.name = "LiftAt"
+	_lift.position = TelescopeModel.PIVOT_AT
+	_model.add_child(_lift)
+	TelescopeModel.lift(_lift)
 	_tube = Node3D.new()
-	_tube.position = Vector3(0, 1.7, 0)
+	_tube.name = "TubeAt"
+	_tube.position = TelescopeModel.PIVOT_AT
 	_model.add_child(_tube)
-	_mi(_tube, ProcMesh.cyl(0.24, 0.27, 1.8, 20), pearl, Vector3(0, 0, -0.2), Vector3(PI * 0.5, 0, 0))
-	_mi(_tube, ProcMesh.cyl(0.285, 0.285, 0.14, 20), satin, Vector3(0, 0, -1.06), Vector3(PI * 0.5, 0, 0))
-	_mi(_tube, ProcMesh.cyl(0.22, 0.22, 0.02, 20), glass, Vector3(0, 0, -1.14), Vector3(PI * 0.5, 0, 0))
-	_mi(_tube, ProcMesh.torus(0.272, 0.286, 24, 4), _ring_mat, Vector3(0, 0, -0.95), Vector3(PI * 0.5, 0, 0))
-	# A slim mast with a soft aviation light, like the rest of the restored base.
-	_mi(_model, ProcMesh.cyl(0.025, 0.035, 1.4, 6), satin, Vector3(1.35, 2.1, -0.9))
-	_mi(_model, ProcMesh.sphere(0.06, 8, 4), Mats.lamp(Color(0.6, 0.9, 1.0), 2.0), Vector3(1.35, 2.83, -0.9))
-	YardArt.kitify(_model)  # [yard] bevelled kit parts and shaders (glass, glow rings and domes stay)
-	var annex: MeshInstance3D = YardArt.observatory_dress().mi(0.12, "Annex")  # [yard]
-	_model.add_child(annex)
-	YardArt.set_powered(annex, true)
+	TelescopeModel.tube(_tube)
+	_pose()
 	_anchor = Node3D.new()
 	_anchor.position = _model.position + Basis(Vector3.UP, _model.rotation.y) * Vector3(0, 0, 2.2)
 	add_child(_anchor)

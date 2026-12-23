@@ -150,7 +150,7 @@ func test_swept_yard_keeps_only_the_current_machine_footprints_after_repair_and_
 	for id: int in Quay.SCRAPS.size():
 		swept[str(id)] = true
 	GameState.flags = {Quay.SWEPT: swept}
-	GameState.world = {}
+	GameState.world = {"camp": {"bin": true}}
 	var deck := Quay.new()
 	site.add_child(deck)
 	GameState.flags = flags

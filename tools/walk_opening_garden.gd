@@ -125,11 +125,28 @@ static func _play(fleet: SphereFleet) -> void:
 		await _station(fleet)
 
 
+static var _crossing: bool = false
+
+
 static func _walk(at: Vector3, label: String, radius: float = 1.5) -> void:
+	# The other bank of the Wend: over the bridge first, as the guide leads a player. Straight at it
+	# he stands pushing into the river (east shore, 23 December).
+	var here: Vector3 = WalkOpening._p.global_position
+	if not _crossing and Bellford.active() and Bellford.bridge_fixed() and here.distance_to(at) < 500.0 and Bellford.on_east(here) != Bellford.on_east(at):
+		_crossing = true
+		await _cross("east" if Bellford.on_east(at) else "west")
+		_crossing = false
 	await WalkOpening._walk_to(func() -> Vector3: return at,
 		func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius,
 		label, radius * 0.8, 150.0)
 	await WalkOpening._secs(0.4)
+	for again: int in 2:  # a fast arrival slides past the spot: step back to it, as a player does
+		if WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius or not WalkOpening._fails.is_empty():
+			break
+		await WalkOpening._walk_to(func() -> Vector3: return at,
+			func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius * 0.6,
+			label, radius * 0.5, 30.0)
+		await WalkOpening._secs(0.6)
 
 
 ## Same buttons and normal prices. Count actual debits so a sale made by a
@@ -364,6 +381,14 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 				if nearby >= 0 and f.piece_hex[nearby] in hp.sm.regions[local]:
 					pid = nearby
 		if pid < 0:
+			if WalkOpening._ob.situation.contains("Too heavy") and GameState.level_of("lift_strength") < 2 \
+					and WalkOpening._wallet("cubes") >= Economy.upgrade_cost("lift_strength").to_float():
+				# The card says "Too heavy" and points to the bench: do what it says.
+				print("%s %s: the card says '%s'" % [TAG, label, WalkOpening._ob.situation])
+				await WalkOpening._open_bench()
+				await _improve({"lift_strength": 2})
+				await WalkOpening._close_bench()
+				continue
 			zero += 1
 			if zero == 2 or zero % 8 == 0:
 				var ob := WalkOpening._ob
@@ -435,7 +460,7 @@ static func staff_woken_yard(order: int) -> void:
 	_local_sales = 0
 	_last_t = _now()
 	var yard := FarYard.of(WalkOpening._w)
-	await WalkOpening._wait(func() -> bool: return yard.depot(_site) != null and fleet.here_hub() == _local_cell, 180.0)
+	await WalkOpening._wait(func() -> bool: return yard.spot_point(_site, FarYard.BIN) is Vector3 and fleet.here_hub() == _local_cell, 180.0)
 	var report := func(hub: int, value: float) -> void:
 		if hub == _local_cell and value > 0.0:
 			_local_sales += 1
@@ -447,6 +472,16 @@ static func staff_woken_yard(order: int) -> void:
 static func _station(fleet: SphereFleet, optional := false) -> void:
 	var hp := WalkOpening._so.sites.purpose
 	var yard := FarYard.of(WalkOpening._w)
+	if not FarYard.is_built(_site, FarYard.BIN):
+		if not optional:
+			WalkOpening._check(hp.current_step(_site).get("id") == FarYard.BIN, "the trash bin is the first job at " + _town)
+		await _walk(yard.spot_point(_site, FarYard.BIN), "bin spot")
+		await WalkOpening._tap("interact")
+		await WalkOpening._secs(1.0)
+		WalkOpening._check(FarYard.is_built(_site, FarYard.BIN) and yard.depot(_site) != null, "E builds the trash bin at %s, for free" % _town)
+		_mark(FarYard.BIN)
+	if not WalkOpening._fails.is_empty():
+		return
 	var next := hp.current_step(_site)
 	if str(next.get("do")) == "clean" and int(next.get("need")) == 1:
 		await _clean_until(func() -> bool: return hp.cleaned_here(_site) >= 1, _town + " first block")
@@ -600,7 +635,10 @@ static func _pay(price: Dictionary, label: String, action: Callable = Callable()
 	if action.is_valid():
 		await action.call()
 	else:
+		var asked: String = WalkOpening._p.prompt
 		await WalkOpening._tap("interact")
+		await WalkOpening._secs(0.4)
+		print("%s E for %s: prompt '%s' -> '%s', carrying %d, %.1f m/s" % [TAG, label, asked, WalkOpening._p.prompt, WalkOpening._p.carried.size(), WalkOpening._p.velocity.length()])
 	await WalkOpening._secs(1.0)
 	EventBus.fabricator_order_paid.disconnect(automatic)
 	EventBus.currency_changed.disconnect(changed)

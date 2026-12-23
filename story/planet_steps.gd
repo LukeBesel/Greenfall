@@ -8,8 +8,8 @@ extends RefCounted
 ## does not exist:
 ##   for each main-path hub k = 2..main_path (hub_defaults.main_path, in hubs[] order):
 ##     rocket_tier_T   when the rocket in use cannot keep k hubs (data/rockets.json tiers[].hubs)
-##     hub_fly_k       hubs_seen >= k-1   why: the hub's `reason`, else story_reasons
-##                     goal_reasons.by_planet.<planet>.hub_fly_k, else the hub's `desc`
+##     hub_fly_k       hubs_seen >= k-1   why: the hub's `reason`, else its line in the
+##                     planet's story.json, else the hub's `desc`
 ##     hub_wake_k      hubs_woken >= k-1  "Wake station k of N"
 ## They take the place of the shared hub steps in the objective chain (where the first one stood),
 ## and the shared hub goals are left out of the goal chain. "shared" (Verdance) changes nothing.
@@ -22,6 +22,54 @@ const ROMAN: Array[String] = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 ## The planet the card is for: the globe's.
 static func planet() -> String:
 	return PlanetCfg.current_or("verdance")
+
+
+## Keepsakes and CDs found on this planet, for a step or goal of its own that counts them ("Find
+## Sam's lunch tin", "Find a CD on Ochre"). The stats count the whole collection, which travels with
+## Lumi (LockerItems), so those steps were met on landing. -1: read the stat (Verdance, other keys).
+static func finds_here(key: String) -> int:
+	var p := planet()
+	if p == "verdance" or not PlanetCfg.has(p):
+		return -1
+	match key:
+		"treasures_found":
+			return Treasures.found_on(p)
+		"cds_found":
+			if not Tunes.first_cd_found():
+				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
+			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
+	return -1
+
+
+## [tw-finds] Where the nearest keepsake or CD of this base still lies, for a card step that asks
+## for one: null when nothing is left here. The step waits for the find, so the beam shows it.
+static func find_spot(world: Node, key: String) -> Variant:
+	var sites: OrbitSites = OrbitSites.of(world)
+	var patch: Node3D = world.get("patch") as Node3D
+	if sites == null or patch == null or not is_instance_valid(sites.so.hub_frame):
+		return null
+	var finds: Treasures = sites.so.hub_frame.node("Treasures") as Treasures
+	if finds == null:
+		return null
+	var best: Variant = null
+	var best_d: float = INF
+	for e: Dictionary in finds.placed:
+		if (e["def"] as Dictionary).has("cd") != (key == "cds_found") or bool(e.get("taken", false)) \
+				or not is_instance_valid(e["node"]) or Treasures.is_kept(str(e["id"])):
+			continue
+		var at: Vector3 = (e["node"] as Node3D).global_position
+		var d: float = patch.global_position.distance_to(at)
+		if d < best_d:
+			best_d = d
+			best = at
+	return best
+
+
+## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,
+## funded actions, pay shown on the card). On for every planet unless its planet.json says
+## "features": {"guidance": false}. What only belongs to Verdance's own story asks for its id.
+static func guided(p: String = "") -> bool:
+	return PlanetCfg.has_feature(p if p != "" else planet(), "guidance")
 
 
 static func generated(p: String) -> bool:
@@ -94,13 +142,11 @@ static func goals(chain: Array, p: String = "") -> Array:
 	return chain.filter(func(d: Variant) -> bool: return not (d is Dictionary and is_hub_step(d)))
 
 
-## data/story_reasons.json goal_reasons.by_planet.<planet>.<step id> ("" when none: the shared
-## by-prefix line is used).
+## The planet's own line for a generated step: "steps": {"hub_wake_3": {"why": "..."}} in
+## data/planets/<id>/story.json ("" when none: the shared by-prefix line is used).
 static func _by_planet(p: String, id: String) -> String:
-	var gr: Variant = (Economy.read_json("res://data/story_reasons.json") as Dictionary).get("goal_reasons", {})
-	var bp: Variant = (gr as Dictionary).get("by_planet", {}) if gr is Dictionary else {}
-	var pd: Variant = (bp as Dictionary).get(p, {}) if bp is Dictionary else {}
-	return str((pd as Dictionary).get(id, "")) if pd is Dictionary else ""
+	var steps: Dictionary = PlanetFiles.read(p, "story.json").get("steps", {})
+	return str((steps.get(id, {}) as Dictionary).get("why", ""))
 
 
 static func _fly_why(p: String, e: Dictionary, k: int) -> String:
@@ -117,6 +163,10 @@ static func _fly_why(p: String, e: Dictionary, k: int) -> String:
 ## minus the shared hub steps). In "objectives" an entry {"hub": k} stands for hub k's generated
 ## steps (a rocket upgrade when the rocket cannot keep k hubs, hub_fly_k, hub_wake_k); {"hubs":
 ## "rest"} for every main-path hub not placed yet. Without the file nothing changes.
+## A step may carry its own "hint": the card shows it once the player has stood still on the step for
+## a while (Objectives._nudge_tick), or while the step waits (wait_flag, needs_bench). A goal may
+## carry its own "why". A planet_pct step with bases still to come after it also offers the flight
+## to the next one ("_flights", set here).
 static func own_chain(p: String) -> Dictionary:
 	return PlanetFiles.read(p, "route.json")
 
@@ -156,4 +206,9 @@ static func expand_own(list: Array, p: String) -> Array:
 		var c: Dictionary = e.duplicate(true)
 		c["_planet"] = p
 		out.append(c)
+	var more := false
+	for i: int in range(out.size() - 1, -1, -1):
+		if more and out[i].get("type") == "planet_pct":
+			out[i]["_flights"] = true
+		more = more or is_hub_step(out[i])
 	return out

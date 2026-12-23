@@ -112,6 +112,8 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 			ok = false
 		if not bool(e.get("enabled", true)):
 			ok = false  # [pace] no spontaneous reward crates (owner playtest #2): supplies are found, never dropped
+		if PlanetCfg.current_or() in (e.get("not_on", []) as Array):
+			ok = false  # no rain on a frozen moon or in a foundry
 		out[id] = ok
 	return out
 
@@ -216,6 +218,8 @@ func _paused() -> bool:
 	if Loader.active:
 		return true
 	if bool(world.get("launching")):
+		return true
+	if StoryScene.busy(world):  # a story film: an event ran out unseen behind the ending
 		return true
 	# [O223] A rocket hop between bases is a rocket flight too: the clock waits, as it does for a
 	# launch to another planet (that world's save keeps the event as it was).

@@ -60,12 +60,11 @@ func test_conveyor_costs_parts() -> void:
 	assert_false(s.build("conveyor"), "only once")
 
 
-func test_recycler_needs_hub_level_2() -> void:
+## The base level is asked for by the research (data/research.json), not a second time by the build.
+func test_a_researched_recycler_builds_at_any_base_level() -> void:
 	var s := _stations()
 	_rich()
-	assert_string_starts_with(s.block_reason("recycler"), "Requires")
-	assert_false(s.build("recycler"))
-	GameState.world["hub_level"] = 2
+	assert_eq(HubBuilds.base_level("recycler"), 4)
 	assert_eq(s.block_reason("recycler"), "")
 	assert_true(s.build("recycler"))
 	assert_not_null(s.recycler)
@@ -340,8 +339,8 @@ func test_build_list_enters_controls_and_previews_routes_without_sending_a_bale(
 	_rich()
 	var menu := ListDetail.new()
 	menu.modules = true
-	menu.categories = BenchLists.BUILD_CATS
-	menu.provider = func() -> Array: return BenchLists.builds(stations)
+	menu.categories = BenchLists.UPGRADE_CATS
+	menu.provider = func() -> Array: return BenchLists.upgrades(stations)
 	menu.size = Vector2(728, 380)
 	add_child_autofree(menu)
 	assert_true(menu.select_id("stations_ctl"))
@@ -380,7 +379,7 @@ func test_bale_station_cards_quote_and_charge_the_exact_local_max() -> void:
 	for machine: String in ["conveyor", "auto_baler", "recycler"]:
 		assert_true(stations.build(machine))
 	var panel: StationsPanel
-	for entry: Dictionary in BenchLists.builds(stations):
+	for entry: Dictionary in BenchLists.upgrades(stations):
 		if entry.id == "stations_ctl":
 			panel = entry.custom.call(stations) as StationsPanel
 	assert_not_null(panel)

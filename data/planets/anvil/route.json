@@ -4,7 +4,7 @@
      "desc": "Follow the marker. Clear all the trash from each hex.",
      "lines": ["The switchboard at Cinder Gate still has one live wire. It runs to the mill."]},
     {"id": "tower", "text": "Build the signal tower", "type": "tower", "target": 1,
-     "desc": "Workbench, Build tab. Then WREN can talk to you.",
+     "desc": "Workbench, under Base. Then WREN can talk to you.",
      "lines": ["Build the tower, Lumi. Then I can stay with you."]},
     {"hub": 2}, {"hub": 3}, {"hub": 4},
     {"id": "anvil_trail", "text": "Clean 15% of Anvil", "type": "planet_pct", "target": 0.15,
