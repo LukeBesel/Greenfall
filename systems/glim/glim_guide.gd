@@ -161,7 +161,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and not said.has("command_map") and GameState.stats.get("robots_built", 0) > 0:
 		var key := Settings.glyph("open_juno")
 		if key != "—":
-			return {"id": "command_map", "text": tr("Press %s for my map. Pick a dirty hex to send Scoopie there first.") % key}
+			return {"id": "command_map", "text": tr("Press %s and choose Robots. Pick a dirty hex to send Scoopie there first.") % key}
 	# WREN's plans can arrive several hexes before the hire objective. Once
 	# the Bay can act on them, stop suggesting hand delivery as the only job.
 	if d.get("_haul_offer", false) and target.get("to") == "hex":

@@ -92,6 +92,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_opening").run_dev(so)
 	if DevHooks.has("full-run") or DevHooks.has("full-run-log"):  # dev: a timeline of a long run (tools/full_run_log.gd)
 		DevHooks.tool("full_run_log").attach(so)
+	if DevHooks.has("quit-points") or DevHooks.has("quit-check"):  # dev: quitting and continuing at every story step (tools/quit_points.gd)
+		(load("res://tools/quit_points.gd") as GDScript).call("attach", so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)

@@ -214,6 +214,39 @@ func test_a_trigger_tap_in_the_background_leaves_no_scoop_on() -> void:
 	Settings.hold_to_scoop = hold
 
 
+## The cable pulled or the battery empty while the stick is pushed: Lumi walked on by himself and the
+## game went on without its player. It stops as Start would stop it, and the pad picks it up again.
+func test_a_lost_controller_pauses_the_game() -> void:
+	var pm := _world.get("pause_menu") as PauseMenu
+	_stick(-1.0)
+	assert_gt(await _moved(), 0.5, "the stick walks him")
+	assert_true(Settings.last_input_pad)
+	Input.joy_connection_changed.emit(Settings.last_pad_device, false)
+	await _ticks(4)
+	assert_true(pm.is_open and get_tree().paused, "the pause menu is up")
+	_stick(0.0)
+	pm.close_menu()
+	await _ticks(30)  # (the few steps he was in when it stopped)
+	assert_lt(await _moved(), 0.1, "he stands still after it")
+	assert_true((_lumi().input as PlayerInput).enabled, "and has his controls")
+	# Over a screen that is already up nothing else opens.
+	_so().layers.open_survey()
+	await _ticks(4)
+	_stick(-1.0)
+	Input.joy_connection_changed.emit(Settings.last_pad_device, false)
+	await _ticks(4)
+	assert_false(pm.is_open, "no menu over the map")
+	# A second controller nobody is using goes away: play goes on.
+	_so().layers.survey.close_view()
+	await _ticks(10)
+	_stick(0.0)
+	_stick(-1.0)
+	Input.joy_connection_changed.emit(Settings.last_pad_device + 1, false)
+	await _ticks(4)
+	assert_false(pm.is_open, "another pad's cable is nothing to stop for")
+	Settings.last_input_pad = false
+
+
 ## Some systems lose the focus-in message. A key pressed in this window proves it is back.
 func test_a_key_press_proves_the_window_is_back() -> void:
 	InputGuard.instance().notification(NOTIFICATION_APPLICATION_FOCUS_OUT)

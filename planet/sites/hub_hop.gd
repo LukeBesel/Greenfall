@@ -297,8 +297,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	_warm_crash(true)
 	var deadline := Time.get_ticks_msec() + 6000
 	var p: SitePrefab = sm.build_hub(to_i, false, true)
-	if not p.is_built:
-		await p.rebuilt
+	await town_ready(p)
 	# _on_built defers the footprint pass. Its first physics tick moves
 	# the rocket pad clear of walls, before it audits the other anchors.
 	await get_tree().process_frame
@@ -339,6 +338,26 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	else:
 		clear_veil()
 	return true
+
+
+## The longest wait for a town. A slow computer needs a few seconds.
+const TOWN_WAIT_MS: int = 90000
+
+
+## Waits under the veil until the destination town stands. A town taken away mid-build, or a build that
+## never ends, must not keep the veil up for good: the flight goes on to the estimated pad.
+func town_ready(p: SitePrefab, max_ms: int = TOWN_WAIT_MS) -> void:
+	var left: int = max_ms
+	var last: int = Time.get_ticks_msec()
+	while is_instance_valid(p) and not p.is_queued_for_deletion() and not p.is_built:
+		await get_tree().process_frame
+		var now: int = Time.get_ticks_msec()
+		if can_process():  # the pause menu doesn't use the wait up
+			left -= now - last
+		last = now
+		if left <= 0:
+			push_warning("[hop] the town was not built in %d s: landing without it" % roundi(max_ms / 1000.0))
+			return
 
 
 ## Interplanet departure from hub i's pad: lift off, climb out, then the veil covers the

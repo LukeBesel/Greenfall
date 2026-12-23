@@ -1417,6 +1417,43 @@ class FairgroundScale extends FarYard:
 		return null
 
 
+## A stroll out of Gantry Works' range: its bench is 700 m away and Landing Yard 2.5 km. The card said
+## "Follow the amber marker home to the tall smoke" and the beam stood at Landing Yard.
+func test_a_stroll_out_of_a_far_base_leads_back_to_that_base() -> void:
+	var saved := [JunkCube.planet_radius, Pace.heavy_at]
+	JunkCube.planet_radius = 0.0
+	Pace.heavy_at = 0
+	GameState.flags = {"signal_tower": 1}
+	GameState.upgrades = {"baler": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "tower2")
+	var w := o.world as TravelWorld
+	w.depot = add_child_autofree(Node3D.new())
+	w.patch = Walker.new()
+	w.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w.patch)
+	w.patch.position = Vector3.RIGHT * 1800.0
+	yard.sm.sites[7].transform = Transform3D(Basis(), Vector3.RIGHT * 2500.0)
+	var pad := yard.sm.pad_xf(7).origin
+	yard.site = -1
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "no bench there yet: home is the only one")
+	FarYard.mark_built(7, "bench")
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, "Back to Gantry Works")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "Gantry Works", "a bale goes to its scale too")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.position = Vector3.RIGHT * 900.0
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "nearer to Landing Yard: home")
+	JunkCube.planet_radius = saved[0]
+	Pace.heavy_at = saved[1]
+
+
 func test_continue_at_gantry_waits_for_the_saved_bench_instead_of_pointing_home() -> void:
 	var saved := [JunkCube.planet_radius, Pace.heavy_at]
 	JunkCube.planet_radius = 0.0

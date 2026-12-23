@@ -120,6 +120,13 @@ class CrashCard extends Objectives:
 	func _brief_after(_delay: float, heard := 0) -> void:
 		_play_brief(heard)
 
+	## What _ready does on a start without the film.
+	func super_ready() -> void:
+		if GameState.flags.get("onboard_brief", false):
+			_reveal()
+		else:
+			_brief_after(2.0)
+
 
 func test_crash_radio_resumes_only_the_unheard_lines_and_leaves_repair_to_the_checklist() -> void:
 	var old_world := GameState.world
@@ -162,6 +169,31 @@ func test_crash_radio_resumes_only_the_unheard_lines_and_leaves_repair_to_the_ch
 		assert_eq(w.wren.queued(), 0)
 	GameState.world = old_world
 	Subtitles.current = old_bar
+
+
+## The film skipped, the game closed before WREN's last line and continued: she says it all again.
+func test_a_game_closed_during_the_first_brief_hears_it_after_continue() -> void:
+	var old_world := GameState.world
+	GameState.world = {}
+	GameState.flags = {}
+	for start: String in ["new game", "after Continue"]:
+		var w := _world()
+		w.wren = Wren.new()
+		w.add_child(w.wren)
+		var card := CrashCard.new()
+		card.world = w
+		card.brief_lines = Intro.brief_lines()
+		w.add_child(card)
+		card.super_ready()
+		assert_eq(w.wren.queued(), 2, "%s: both lines wait for their turn" % start)
+		w.wren._process(0.1)
+		assert_false(GameState.flags.get("onboard_brief", false), "%s: the brief is not over yet" % start)
+		assert_false(card.revealed, "%s: the card waits for her last line" % start)
+		if start == "after Continue":
+			w.wren._process(8.0)
+			assert_true(GameState.flags.get("onboard_brief", false), "her last line ends the brief")
+			assert_true(card.revealed)
+	GameState.world = old_world
 
 
 # --- A1: the tower is one ordered sequence -----------------------------------------------------------

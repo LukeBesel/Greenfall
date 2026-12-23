@@ -110,7 +110,38 @@ func test_album_milestones() -> void:
 	e["base5"] = "user://x_b5.jpg"
 	assert_eq(PhotoAlbum.latest_after(3), "base5")
 	assert_eq(PhotoAlbum.shots_taken(), 3)
+	e["m50_unix"] = 200.0
+	e["base5_unix"] = 100.0
+	assert_eq(PhotoAlbum.latest_after(3), "m50", "the newest picture, not the last in the list")
 	assert_true(PhotoAlbum.dir().begins_with("user://"))
+
+
+class AlbumWorld extends Node3D:
+	var orbit: SliceOrbit
+	var field: HexField
+
+
+## A player at 99% on the map got "Half clean": the album counted the trash outside the bases too.
+func test_album_half_clean_is_half_of_what_the_map_counts() -> void:
+	var sm: SiteManager = autofree(SiteManager.new())
+	sm.cells = SphereCells.new(100)
+	sm.built = PackedByteArray([1])
+	for i: int in 100:
+		sm.cells.set_junk(i, 1.0)
+		if i < 40:
+			sm._region_of[i] = 0  # the other 60 lie outside the bases
+	var w: AlbumWorld = autofree(AlbumWorld.new())
+	w.orbit = autofree(SliceOrbit.new())
+	w.orbit.sites = autofree(OrbitSites.new())
+	w.orbit.sites.sm = sm
+	var album: PhotoAlbum = autofree(PhotoAlbum.new())
+	album.world = w
+	for i: int in 19:
+		sm.cells.set_junk(i, 0.0)
+	assert_eq(album._clean_share(), sm.planet_fraction())
+	assert_false("m50" in PhotoAlbum.reached(album._clean_share(), 0.0, 1))
+	sm.cells.set_junk(19, 0.0)
+	assert_true("m50" in PhotoAlbum.reached(album._clean_share(), 0.0, 1), "20 of the 40 that count")
 
 
 # --- Keepsakes ------------------------------------------------------------------------------

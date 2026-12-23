@@ -881,10 +881,10 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		var click := e as InputEventMouseButton
 		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
-		elif e.is_action_pressed("ui_left"):
+		elif MenuNav.pressed(e, &"ui_left"):
 			step.call(-1)
 			b.accept_event()
-		elif e.is_action_pressed("ui_right"):
+		elif MenuNav.pressed(e, &"ui_right"):
 			step.call(1)
 			b.accept_event())
 	_row(p, text, b, hint)

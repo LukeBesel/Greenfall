@@ -753,8 +753,8 @@ func _process(delta: float) -> void:
 	if not is_open or _cam == null:
 		return
 	_t += delta
-	var rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
-	var ry: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	var rx: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var ry: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_Y)
 	if absf(rx) > 0.2:
 		_yaw -= rx * delta * 1.2
 	if absf(ry) > 0.2:

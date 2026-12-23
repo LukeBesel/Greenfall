@@ -390,6 +390,13 @@ job_walk_pad_title() {
 	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
 }
 
+job_walk_controller() {
+	# Every screen on a controller alone, from the title through a new game to Continue
+	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
+	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
+	run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
+}
+
 job_shore() {
 	# [g9] Lumi cannot get into a lake without Hover Jets, from any point of the start town's shores
 	# at any heading, walking, on the boost or wandering along the edge, and no push on the edge is

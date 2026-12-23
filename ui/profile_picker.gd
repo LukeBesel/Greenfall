@@ -285,7 +285,7 @@ func _ask_name(n: int) -> void:
 	_limit_name(entry)
 	entry.custom_minimum_size = Vector2(380, 48)
 	box.add_child(entry)
-	var error := UITheme.label(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
+	var error := UITheme.label(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
 	error.hide()
 	box.add_child(error)
 	var prompt := _dialog

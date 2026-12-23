@@ -1299,7 +1299,7 @@ static func _short(v: Variant) -> String:
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
-	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed, 20.0)
+	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed or (_w.get("wren") as Wren).queued() > 0, 20.0)
 	if _ob.revealed:
 		print("%s note: the card came before a brief could be interrupted" % TAG)
 		return
