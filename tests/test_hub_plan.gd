@@ -39,7 +39,21 @@ func after_each() -> void:
 	st.merge(_research)
 	Research.reload()
 	HubPlan.active_planet = _active
+	for site: int in _own_chains:
+		HubPlan.entry("ochre", site)["chain"] = _own_chains[site]
+	_own_chains.clear()
 	HubPlan.reload()
+
+
+## Ochre's own job list at a base is its planet's business and may change; these tests need the
+## planet's plain list (clean, workbench, wake) and get it here. after_each puts the real one back.
+var _own_chains: Dictionary = {}
+
+func _plain_jobs(site: int) -> void:
+	var e: Dictionary = HubPlan.entry("ochre", site)
+	if e.has("chain"):
+		_own_chains[site] = e["chain"]
+		e.erase("chain")
 
 
 class LocalCrew extends HubPurpose:
@@ -717,6 +731,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	GameState.orbit["rocket_owned"] = true
 	var yard := _garden_row()
 	yard.planet = "ochre"
+	_plain_jobs(3)
 	yard.sm.planet_id = "ochre"
 	yard.sm.cells = SphereCells.new(100)
 	yard.sm.built.resize(10)
@@ -869,6 +884,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	GameState.orbit["rocket_owned"] = true
 	var yard := _garden_row()
 	yard.planet = "ochre"
+	_plain_jobs(6)
 	yard.sm.planet_id = "ochre"
 	yard.sm.cells = SphereCells.new(100)
 	yard.sm.built.resize(8)
@@ -1521,6 +1537,7 @@ func test_ochre_truck_funding_survives_a_sale_trip_to_the_mirrors() -> void:
 	GameState.orbit.merge({"rocket_owned": true, "rocket_site": 5})
 	var yard := _garden_row(6)
 	yard.planet = "ochre"
+	_plain_jobs(5)
 	yard.sm.planet_id = "ochre"
 	yard.sm.built.resize(8)
 	yard.sm.regions[5] = yard.sm.regions[9]

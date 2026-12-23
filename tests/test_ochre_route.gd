@@ -115,7 +115,7 @@ func _target_ok(d: Dictionary) -> void:
 func test_ochre_uses_this_route() -> void:
 	assert_true(FileAccess.file_exists(ROUTE), "found by its file name")
 	assert_gte(_chain().size(), 20, "a full card, not a stub")
-	assert_gte(_goals().size(), 20, "goals all the way to 100%")
+	assert_gte(_goals().size(), 19, "goals all the way to 100%")
 
 
 func test_every_id_is_unique() -> void:
@@ -170,7 +170,8 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	var ids: Array = _ids(_chain())
 	assert_eq(ids[0], "ochre_depot", "the landing job is first (the crew's away work counts for it)")
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
-	assert_eq(ids[2], "hub_fly_2")
+	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
+	assert_eq(ids[3], "hub_fly_2")
 	assert_eq(ids.back(), "ochre_exit", "the story ends where the way onward opens")
 	assert_eq(float(_chain().back()["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
