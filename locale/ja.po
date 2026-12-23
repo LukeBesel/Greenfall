@@ -829,9 +829,253 @@ msgstr "ロボットがヘックスを1つきれいにしたよ。"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "清掃完了！ロボット指令で次の場所を選ぶか、そのままクルーに任せよう。"
 
+#: planet/planets/anvil/cast_crane.gd:359 planet/planets/anvil/cast_furnace.gd:141 planet/planets/anvil/cast_ladle.gd:310
+msgid "Step off"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:561
+msgid "~ We have enough of that one. It goes back."
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:561
+msgid "~ Not for this ring. It goes back to its place."
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:862
+msgid "Hold: wind it on"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Drive the crane"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Hold: lower"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Hold: set down"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:872
+msgid "~ The derrick by the mast takes it from here"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:874
+msgid "E   Hold to wind the ring onto the mast"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:874
+msgid "E   Hold to wind the lamp onto the mast"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:880
+msgid "E   Hold to set it down"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:882
+msgid "~ Bring it over the furnace"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:883
+msgid "~ Bring it to the mast"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:883
+msgid "~ Bring it to its place"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:885
+msgid "E   Hold to lower the hook"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:885
+msgid "~ Drive the hook over the casting"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:887
+msgid "E   Hold to lower the magnet"
+msgstr ""
+
+#: planet/planets/anvil/cast_crane.gd:888
+msgid "~ Drive the magnet over a crate"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:222
+msgid "More air"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:222
+msgid "Less air"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:229
+msgid "~ Just right. Melted: %d of 100"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:232
+msgid "~ Good. The needle is on its way"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:233
+msgid "~ Too cold. Give it more air"
+msgstr ""
+
+#: planet/planets/anvil/cast_furnace.gd:233
+msgid "~ Too hot. Give it less air"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:618
+msgid "Choose a vent"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:618
+msgid "Hold: let the air in"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:620
+msgid "Turn the mould"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:620 planet/planets/anvil/cast_ladle.gd:621
+msgid "Hold: pour"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:621
+msgid "Roll the ladle"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:629
+msgid "~ This side is cool enough for now. Go to the brightest"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:630
+msgid "~ Good. It is losing its glow"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:630
+msgid "E   Hold to let the air in"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:632
+msgid "~ The furnace fills the ladle"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:635
+msgid "~ Roll the ladle to the cup"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:637
+msgid "~ This half is ahead. Let it settle and roll to the other cup"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:639
+msgid "~ Too much, it spits. Let it sink back a little"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:642
+msgid "~ This side is full. Turn the mould"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:643
+msgid "~ A good stream. Filled: %d of 100"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:644
+msgid "~ A little more"
+msgstr ""
+
+#: planet/planets/anvil/cast_ladle.gd:644
+msgid "~ Hold it tipped until it runs"
+msgstr ""
+
 #: planet/planets/anvil/finish_scene.gd:53
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "最後の炉が消えた。Anvilの空が晴れていく。"
+
+#: planet/planets/anvil/light_words.gd:7
+msgid "%s   pull the cover off"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:8
+msgid "%s   climb up to the crane"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:9
+msgid "%s   tend the furnace"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:10
+msgid "%s   take the ladle"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:11
+msgid "%s   cool the ring"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:12
+msgid "%s   open the mould"
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:13 planet/planets/ochre/moments/ochre_moment_camps.gd:472
+msgid "%s   throw the switch"
+msgstr "%s   スイッチを切りかえる"
+
+#: planet/planets/anvil/light_words.gd:15
+msgid "Somebody has greased these machines every spring, Lumi. I think I know who."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:18
+msgid "Bellford has lit every lamp on the bridge. It is noon there, Lumi."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:18
+msgid "They say you should see it anyway."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:19
+msgid "That was OH-7's horn. Once to say thank you, and once because he likes the horn."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:20
+msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:21
+msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:21
+msgid "It looks warm down there. I never thought I would say that."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:22
+msgid "The window in the head office has gone dark, and nobody is counting."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:22
+msgid "It's all right. He has only gone outside to look."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:25
+msgid "One from each of them."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:26
+msgid "Five colours, and together they come out white."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:27
+msgid "I can see it from the Cradle, Lumi. I don't even need the good telescope."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:28
+msgid "Leave it on, please."
+msgstr ""
+
+#: planet/planets/anvil/light_words.gd:30
+msgid "The home light is lit."
+msgstr ""
 
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
@@ -1393,10 +1637,6 @@ msgstr "%s   アンテナを回す"
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:469
 msgid "%s   swap these two names"
 msgstr "%s   このふたつの名前を入れかえる"
-
-#: planet/planets/ochre/moments/ochre_moment_camps.gd:472
-msgid "%s   throw the switch"
-msgstr "%s   スイッチを切りかえる"
 
 #: planet/planets/ochre/moments/ochre_moment_gates.gd:118
 msgid "%s   lower the gate"
@@ -22729,6 +22969,34 @@ msgstr "出湯口。ここからでも熱さが伝わってくるよ。"
 msgid "The counting robot is at his window. Wave, Lumi."
 msgstr "計数ロボットが窓のところにいるよ。手を振って、Lumi。"
 
+#: data/story_arc.json:planets.anvil.juno
+msgid "Three covers to pull off. The yard is right beside The Pour."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Crane first, then the furnace, then the ladle."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Glass likes it low and steady."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Three of copper, one of tin. I'll count with you."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Watch the colours. Cool the bright side first."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big one. Follow the mould round."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The lamp goes on top. The switch is at the foot of the mast."
+msgstr ""
+
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
 msgstr "すべての星をきれいにしたら、Verdanceの着陸ヤードで帰郷ロケットを作ろう。"
@@ -25242,6 +25510,18 @@ msgstr "まだひとつ、炉が燃えている。もうすぐだよ。"
 msgid "The last furnace is low. The counting robot can rest."
 msgstr "最後の炉の火が弱まった。計数ロボットも、やっと休める。"
 
+#: data/planets/anvil/chapters.json:chapters[home_light].title
+msgid "The home light"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[home_light].line
+msgid "Five metals from five planets, for one light."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[home_light].done
+msgid "The Cradle has a light to steer by."
+msgstr ""
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Anvilでヘックスを3個片づける"
@@ -25653,6 +25933,90 @@ msgstr "どの基地の近くでも、印の付いたヘックスを片づけよ
 #: data/planets/anvil/route.json:objectives[anvil_count].lines
 msgid "The furnace is low, and its power is ours. Give the counting robot more green to look at."
 msgstr "炉の火は弱まって、その力はわたしたちのものだ。計数ロボットに、もっと緑を見せてあげよう。"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].text
+msgid "Open the casting yard"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].desc
+msgid "It lies beside The Pour. Pull the covers off the three machines."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].lines
+msgid "He can rest now. There is one more thing I would like to build, Lumi. A light the Cradle can steer by."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].text
+msgid "Cast the copper ring"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].desc
+msgid "Lift the copper into the furnace, melt it, pour it, set the ring."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].lines
+msgid "Five planets, five rings. Verdance sent copper from the old bridge in Bellford."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].text
+msgid "Cast the glass ring"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].desc
+msgid "Pick only the crates with the sun on them. Keep the heat low."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].lines
+msgid "Ochre sent broken mirrors. OH-7 brought them to the pad himself, he says."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].text
+msgid "Cast the bronze ring"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].desc
+msgid "Three crates of copper and one of tin make bronze."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].lines
+msgid "This one is from Tidewell. It was a bell once. It can be heard again, in a way."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].text
+msgid "Cast the ring from Rime"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].desc
+msgid "Open the vents where the ring still glows, so it cools evenly."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].lines
+msgid "Rime sent a length of cold pipe. Anvil took their heat for years. They sent it anyway."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].text
+msgid "Cast the steel ring"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].desc
+msgid "The big mould turns while you pour. Follow it round."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].lines
+msgid "The last ring is Anvil's own. The furnace that never went out can do some good."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].text
+msgid "Light the home light"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].desc
+msgid "Set the lamp on the mast, then throw the switch."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].lines
+msgid "Five rings on one mast. All it needs is a lamp."
+msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].text
 msgid "Pick up 50 pieces of trash"

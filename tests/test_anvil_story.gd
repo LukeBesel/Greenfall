@@ -107,10 +107,10 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 	assert_eq(ids[0], "anvil_gate", "the first job (Objectives.restore_away_hexes)")
 	var last: int = -1
 	for id: String in ["anvil_gate", "tower", "hub_fly_2", "hub_fly_5", "hub_fly_8", "anvil_trail", "hub_fly_12",
-			"hub_fly_16", "hub_wake_19", "anvil_count"]:
+			"hub_fly_16", "hub_wake_19", "anvil_light_on"]:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
-	assert_eq(ids.back(), "anvil_count", "the story ends with a step of its own; the goals go on to 100%")
+	assert_eq(ids.back(), "anvil_light_on", "the story ends with a step of its own; the goals go on to 100%")
 	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
 
 
@@ -196,7 +196,7 @@ func test_chapters_cover_the_chain() -> void:
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 11)
+	assert_eq(n, 12)
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
 	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
 	var prev: int = 0

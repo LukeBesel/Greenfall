@@ -11,6 +11,7 @@
     {"id": "engine_nine", "title": "Engine Nine", "starts_at": "anvil_nine_wake", "line": "Eight engines in the book, and tracks from a ninth.", "done": "The garden train has made its last delivery."},
     {"id": "gardens", "title": "Unauthorised gardens", "starts_at": "anvil_cutters6", "line": "Every pot has a number. Someone expects to find them all.", "done": "Every garden on the list has been found."},
     {"id": "tall_stack", "title": "Above the smoke", "starts_at": "hub_fly_15", "line": "Someone is still counting, Lumi. Let's get a view of that office.", "done": "WREN can hear the head office."},
-    {"id": "last_furnace", "title": "The last furnace", "starts_at": "anvil_base5", "line": "One furnace is still burning. We're nearly there.", "done": "The last furnace is low. The counting robot can rest."}
+    {"id": "last_furnace", "title": "The last furnace", "starts_at": "anvil_base5", "line": "One furnace is still burning. We're nearly there.", "done": "The last furnace is low. The counting robot can rest."},
+    {"id": "home_light", "title": "The home light", "starts_at": "anvil_light_yard", "line": "Five metals from five planets, for one light.", "done": "The Cradle has a light to steer by."}
   ]
 }

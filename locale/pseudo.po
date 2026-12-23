@@ -826,9 +826,253 @@ msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx. ~~~~~~]"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "[Àŕéà çļéàñ! Màŕķ à ñéŵ šþôţ îñ Ŕôbôţ Çômmàñð ôŕ ļéţ ýôûŕ çŕéŵ ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: planet/planets/anvil/cast_crane.gd:359 planet/planets/anvil/cast_furnace.gd:141 planet/planets/anvil/cast_ladle.gd:310
+msgid "Step off"
+msgstr "[Šţéþ ôƒƒ ~]"
+
+#: planet/planets/anvil/cast_crane.gd:561
+msgid "~ We have enough of that one. It goes back."
+msgstr "[~ Ŵé ĥàvé éñôûĝĥ ôƒ ţĥàţ ôñé. Îţ ĝôéš bàçķ. ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:561
+msgid "~ Not for this ring. It goes back to its place."
+msgstr "[~ Ñôţ ƒôŕ ţĥîš ŕîñĝ. Îţ ĝôéš bàçķ ţô îţš þļàçé. ~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:862
+msgid "Hold: wind it on"
+msgstr "[Ĥôļð: ŵîñð îţ ôñ ~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Drive the crane"
+msgstr "[Ðŕîvé ţĥé çŕàñé ~~]"
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Hold: lower"
+msgstr "[Ĥôļð: ļôŵéŕ ~]"
+
+#: planet/planets/anvil/cast_crane.gd:863
+msgid "Hold: set down"
+msgstr "[Ĥôļð: šéţ ðôŵñ ~~]"
+
+#: planet/planets/anvil/cast_crane.gd:872
+msgid "~ The derrick by the mast takes it from here"
+msgstr "[~ Ţĥé ðéŕŕîçķ bý ţĥé màšţ ţàķéš îţ ƒŕôm ĥéŕé ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:874
+msgid "E   Hold to wind the ring onto the mast"
+msgstr "E   [Ĥôļð ţô ŵîñð ţĥé ŕîñĝ ôñţô ţĥé màšţ ~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:874
+msgid "E   Hold to wind the lamp onto the mast"
+msgstr "E   [Ĥôļð ţô ŵîñð ţĥé ļàmþ ôñţô ţĥé màšţ ~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:880
+msgid "E   Hold to set it down"
+msgstr "E   [Ĥôļð ţô šéţ îţ ðôŵñ ~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:882
+msgid "~ Bring it over the furnace"
+msgstr "[~ Bŕîñĝ îţ ôvéŕ ţĥé ƒûŕñàçé ~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:883
+msgid "~ Bring it to the mast"
+msgstr "[~ Bŕîñĝ îţ ţô ţĥé màšţ ~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:883
+msgid "~ Bring it to its place"
+msgstr "[~ Bŕîñĝ îţ ţô îţš þļàçé ~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:885
+msgid "E   Hold to lower the hook"
+msgstr "E   [Ĥôļð ţô ļôŵéŕ ţĥé ĥôôķ ~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:885
+msgid "~ Drive the hook over the casting"
+msgstr "[~ Ðŕîvé ţĥé ĥôôķ ôvéŕ ţĥé çàšţîñĝ ~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:887
+msgid "E   Hold to lower the magnet"
+msgstr "E   [Ĥôļð ţô ļôŵéŕ ţĥé màĝñéţ ~~~~~]"
+
+#: planet/planets/anvil/cast_crane.gd:888
+msgid "~ Drive the magnet over a crate"
+msgstr "[~ Ðŕîvé ţĥé màĝñéţ ôvéŕ à çŕàţé ~~~~~~~~]"
+
+#: planet/planets/anvil/cast_furnace.gd:222
+msgid "More air"
+msgstr "[Môŕé àîŕ ~]"
+
+#: planet/planets/anvil/cast_furnace.gd:222
+msgid "Less air"
+msgstr "[Ļéšš àîŕ ~]"
+
+#: planet/planets/anvil/cast_furnace.gd:229
+msgid "~ Just right. Melted: %d of 100"
+msgstr "[~ Ĵûšţ ŕîĝĥţ. Méļţéð: %d ôƒ 100 ~~~~~~~~]"
+
+#: planet/planets/anvil/cast_furnace.gd:232
+msgid "~ Good. The needle is on its way"
+msgstr "[~ Ĝôôð. Ţĥé ñééðļé îš ôñ îţš ŵàý ~~~~~~~~]"
+
+#: planet/planets/anvil/cast_furnace.gd:233
+msgid "~ Too cold. Give it more air"
+msgstr "[~ Ţôô çôļð. Ĝîvé îţ môŕé àîŕ ~~~~~~~]"
+
+#: planet/planets/anvil/cast_furnace.gd:233
+msgid "~ Too hot. Give it less air"
+msgstr "[~ Ţôô ĥôţ. Ĝîvé îţ ļéšš àîŕ ~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:618
+msgid "Choose a vent"
+msgstr "[Çĥôôšé à véñţ ~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:618
+msgid "Hold: let the air in"
+msgstr "[Ĥôļð: ļéţ ţĥé àîŕ îñ ~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:620
+msgid "Turn the mould"
+msgstr "[Ţûŕñ ţĥé môûļð ~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:620 planet/planets/anvil/cast_ladle.gd:621
+msgid "Hold: pour"
+msgstr "[Ĥôļð: þôûŕ ~]"
+
+#: planet/planets/anvil/cast_ladle.gd:621
+msgid "Roll the ladle"
+msgstr "[Ŕôļļ ţĥé ļàðļé ~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:629
+msgid "~ This side is cool enough for now. Go to the brightest"
+msgstr "[~ Ţĥîš šîðé îš çôôļ éñôûĝĥ ƒôŕ ñôŵ. Ĝô ţô ţĥé bŕîĝĥţéšţ ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:630
+msgid "~ Good. It is losing its glow"
+msgstr "[~ Ĝôôð. Îţ îš ļôšîñĝ îţš ĝļôŵ ~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:630
+msgid "E   Hold to let the air in"
+msgstr "E   [Ĥôļð ţô ļéţ ţĥé àîŕ îñ ~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:632
+msgid "~ The furnace fills the ladle"
+msgstr "[~ Ţĥé ƒûŕñàçé ƒîļļš ţĥé ļàðļé ~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:635
+msgid "~ Roll the ladle to the cup"
+msgstr "[~ Ŕôļļ ţĥé ļàðļé ţô ţĥé çûþ ~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:637
+msgid "~ This half is ahead. Let it settle and roll to the other cup"
+msgstr "[~ Ţĥîš ĥàļƒ îš àĥéàð. Ļéţ îţ šéţţļé àñð ŕôļļ ţô ţĥé ôţĥéŕ çûþ ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:639
+msgid "~ Too much, it spits. Let it sink back a little"
+msgstr "[~ Ţôô mûçĥ, îţ šþîţš. Ļéţ îţ šîñķ bàçķ à ļîţţļé ~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:642
+msgid "~ This side is full. Turn the mould"
+msgstr "[~ Ţĥîš šîðé îš ƒûļļ. Ţûŕñ ţĥé môûļð ~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:643
+msgid "~ A good stream. Filled: %d of 100"
+msgstr "[~ À ĝôôð šţŕéàm. Fîļļéð: %d ôƒ 100 ~~~~~~~~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:644
+msgid "~ A little more"
+msgstr "[~ À ļîţţļé môŕé ~~]"
+
+#: planet/planets/anvil/cast_ladle.gd:644
+msgid "~ Hold it tipped until it runs"
+msgstr "[~ Ĥôļð îţ ţîþþéð ûñţîļ îţ ŕûñš ~~~~~~~]"
+
 #: planet/planets/anvil/finish_scene.gd:53
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "[Ţĥé ļàšţ ƒûŕñàçé îš ôûţ. Ţĥé šķý ôvéŕ Àñvîļ çļéàŕš. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:7
+msgid "%s   pull the cover off"
+msgstr "[%s   þûļļ ţĥé çôvéŕ ôƒƒ ~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:8
+msgid "%s   climb up to the crane"
+msgstr "[%s   çļîmb ûþ ţô ţĥé çŕàñé ~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:9
+msgid "%s   tend the furnace"
+msgstr "[%s   ţéñð ţĥé ƒûŕñàçé ~~~~]"
+
+#: planet/planets/anvil/light_words.gd:10
+msgid "%s   take the ladle"
+msgstr "[%s   ţàķé ţĥé ļàðļé ~~~~]"
+
+#: planet/planets/anvil/light_words.gd:11
+msgid "%s   cool the ring"
+msgstr "[%s   çôôļ ţĥé ŕîñĝ ~~~]"
+
+#: planet/planets/anvil/light_words.gd:12
+msgid "%s   open the mould"
+msgstr "[%s   ôþéñ ţĥé môûļð ~~~~]"
+
+#: planet/planets/anvil/light_words.gd:13 planet/planets/ochre/moments/ochre_moment_camps.gd:472
+msgid "%s   throw the switch"
+msgstr "[%s   ţĥŕôŵ ţĥé šŵîţçĥ ~~~~]"
+
+#: planet/planets/anvil/light_words.gd:15
+msgid "Somebody has greased these machines every spring, Lumi. I think I know who."
+msgstr "[Šômébôðý ĥàš ĝŕéàšéð ţĥéšé màçĥîñéš évéŕý šþŕîñĝ, Ļûmî. Î ţĥîñķ Î ķñôŵ ŵĥô. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:18
+msgid "Bellford has lit every lamp on the bridge. It is noon there, Lumi."
+msgstr "[Béļļƒôŕð ĥàš ļîţ évéŕý ļàmþ ôñ ţĥé bŕîðĝé. Îţ îš ñôôñ ţĥéŕé, Ļûmî. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:18
+msgid "They say you should see it anyway."
+msgstr "[Ţĥéý šàý ýôû šĥôûļð šéé îţ àñýŵàý. ~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:19
+msgid "That was OH-7's horn. Once to say thank you, and once because he likes the horn."
+msgstr "[Ţĥàţ ŵàš ÔĤ-7'š ĥôŕñ. Ôñçé ţô šàý ţĥàñķ ýôû, àñð ôñçé béçàûšé ĥé ļîķéš ţĥé ĥôŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:20
+msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
+msgstr "[Ţîðéŵéļļ îš ŕîñĝîñĝ ţĥé ĥàŕbôûŕ béļļ. Ţĥéý ķéþţ ôñé bàçķ, ĵûšţ ƒôŕ ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:21
+msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+msgstr "[Ŕîmé ĥàš ñô béļļ àñð ñô ĥôŕñ. Ţĥéý ĥàvé þûţ à ļàmþ îñ évéŕý ŵîñðôŵ îñšţéàð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:21
+msgid "It looks warm down there. I never thought I would say that."
+msgstr "[Îţ ļôôķš ŵàŕm ðôŵñ ţĥéŕé. Î ñévéŕ ţĥôûĝĥţ Î ŵôûļð šàý ţĥàţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:22
+msgid "The window in the head office has gone dark, and nobody is counting."
+msgstr "[Ţĥé ŵîñðôŵ îñ ţĥé ĥéàð ôƒƒîçé ĥàš ĝôñé ðàŕķ, àñð ñôbôðý îš çôûñţîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:22
+msgid "It's all right. He has only gone outside to look."
+msgstr "[Îţ'š àļļ ŕîĝĥţ. Ĥé ĥàš ôñļý ĝôñé ôûţšîðé ţô ļôôķ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:25
+msgid "One from each of them."
+msgstr "[Ôñé ƒŕôm éàçĥ ôƒ ţĥém. ~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:26
+msgid "Five colours, and together they come out white."
+msgstr "[Fîvé çôļôûŕš, àñð ţôĝéţĥéŕ ţĥéý çômé ôûţ ŵĥîţé. ~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:27
+msgid "I can see it from the Cradle, Lumi. I don't even need the good telescope."
+msgstr "[Î çàñ šéé îţ ƒŕôm ţĥé Çŕàðļé, Ļûmî. Î ðôñ'ţ évéñ ñééð ţĥé ĝôôð ţéļéšçôþé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/light_words.gd:28
+msgid "Leave it on, please."
+msgstr "[Ļéàvé îţ ôñ, þļéàšé. ~~~~]"
+
+#: planet/planets/anvil/light_words.gd:30
+msgid "The home light is lit."
+msgstr "[Ţĥé ĥômé ļîĝĥţ îš ļîţ. ~~~~~]"
 
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
@@ -1423,10 +1667,6 @@ msgstr "[%s   ţûŕñ ţĥé àñţéññà ~~~~]"
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:469
 msgid "%s   swap these two names"
 msgstr "[%s   šŵàþ ţĥéšé ţŵô ñàméš ~~~~~~]"
-
-#: planet/planets/ochre/moments/ochre_moment_camps.gd:472
-msgid "%s   throw the switch"
-msgstr "[%s   ţĥŕôŵ ţĥé šŵîţçĥ ~~~~]"
 
 #: planet/planets/ochre/moments/ochre_moment_gates.gd:118
 msgid "%s   lower the gate"
@@ -22803,6 +23043,34 @@ msgstr "[Ţĥé Þôûŕ. Î çàñ ƒééļ ţĥé ĥéàţ ƒŕôm ĥéŕé. ~
 msgid "The counting robot is at his window. Wave, Lumi."
 msgstr "[Ţĥé çôûñţîñĝ ŕôbôţ îš àţ ĥîš ŵîñðôŵ. Ŵàvé, Ļûmî. ~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.anvil.juno
+msgid "Three covers to pull off. The yard is right beside The Pour."
+msgstr "[Ţĥŕéé çôvéŕš ţô þûļļ ôƒƒ. Ţĥé ýàŕð îš ŕîĝĥţ béšîðé Ţĥé Þôûŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Crane first, then the furnace, then the ladle."
+msgstr "[Çŕàñé ƒîŕšţ, ţĥéñ ţĥé ƒûŕñàçé, ţĥéñ ţĥé ļàðļé. ~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Glass likes it low and steady."
+msgstr "[Ĝļàšš ļîķéš îţ ļôŵ àñð šţéàðý. ~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Three of copper, one of tin. I'll count with you."
+msgstr "[Ţĥŕéé ôƒ çôþþéŕ, ôñé ôƒ ţîñ. Î'ļļ çôûñţ ŵîţĥ ýôû. ~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Watch the colours. Cool the bright side first."
+msgstr "[Ŵàţçĥ ţĥé çôļôûŕš. Çôôļ ţĥé bŕîĝĥţ šîðé ƒîŕšţ. ~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big one. Follow the mould round."
+msgstr "[Ţĥé bîĝ ôñé. Fôļļôŵ ţĥé môûļð ŕôûñð. ~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The lamp goes on top. The switch is at the foot of the mast."
+msgstr "[Ţĥé ļàmþ ĝôéš ôñ ţôþ. Ţĥé šŵîţçĥ îš àţ ţĥé ƒôôţ ôƒ ţĥé màšţ. ~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
 msgstr "[Ôñçé évéŕý ŵôŕļð îš çļéàñ, bûîļð ţĥé Ĥôméŵàŕð ŕôçķéţ àţ Ļàñðîñĝ Ýàŕð ôñ Véŕðàñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -25316,6 +25584,18 @@ msgstr "[Ôñé ƒûŕñàçé îš šţîļļ bûŕñîñĝ. Ŵé'ŕé ñéàŕ
 msgid "The last furnace is low. The counting robot can rest."
 msgstr "[Ţĥé ļàšţ ƒûŕñàçé îš ļôŵ. Ţĥé çôûñţîñĝ ŕôbôţ çàñ ŕéšţ. ~~~~~~~~~~~~~~~~]"
 
+#: data/planets/anvil/chapters.json:chapters[home_light].title
+msgid "The home light"
+msgstr "[Ţĥé ĥômé ļîĝĥţ ~~]"
+
+#: data/planets/anvil/chapters.json:chapters[home_light].line
+msgid "Five metals from five planets, for one light."
+msgstr "[Fîvé méţàļš ƒŕôm ƒîvé þļàñéţš, ƒôŕ ôñé ļîĝĥţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/chapters.json:chapters[home_light].done
+msgid "The Cradle has a light to steer by."
+msgstr "[Ţĥé Çŕàðļé ĥàš à ļîĝĥţ ţô šţééŕ bý. ~~~~~~~~~]"
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "[Çļéàñ 3 ĥéxéš ôñ Àñvîļ ~~~~~]"
@@ -25727,6 +26007,90 @@ msgstr "[Çļéàñ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Ţĥéñ ţĥ
 #: data/planets/anvil/route.json:objectives[anvil_count].lines
 msgid "The furnace is low, and its power is ours. Give the counting robot more green to look at."
 msgstr "[Ţĥé ƒûŕñàçé îš ļôŵ, àñð îţš þôŵéŕ îš ôûŕš. Ĝîvé ţĥé çôûñţîñĝ ŕôbôţ môŕé ĝŕééñ ţô ļôôķ àţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].text
+msgid "Open the casting yard"
+msgstr "[Ôþéñ ţĥé çàšţîñĝ ýàŕð ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].desc
+msgid "It lies beside The Pour. Pull the covers off the three machines."
+msgstr "[Îţ ļîéš béšîðé Ţĥé Þôûŕ. Þûļļ ţĥé çôvéŕš ôƒƒ ţĥé ţĥŕéé màçĥîñéš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_yard].lines
+msgid "He can rest now. There is one more thing I would like to build, Lumi. A light the Cradle can steer by."
+msgstr "[Ĥé çàñ ŕéšţ ñôŵ. Ţĥéŕé îš ôñé môŕé ţĥîñĝ Î ŵôûļð ļîķé ţô bûîļð, Ļûmî. À ļîĝĥţ ţĥé Çŕàðļé çàñ šţééŕ bý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].text
+msgid "Cast the copper ring"
+msgstr "[Çàšţ ţĥé çôþþéŕ ŕîñĝ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].desc
+msgid "Lift the copper into the furnace, melt it, pour it, set the ring."
+msgstr "[Ļîƒţ ţĥé çôþþéŕ îñţô ţĥé ƒûŕñàçé, méļţ îţ, þôûŕ îţ, šéţ ţĥé ŕîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_copper].lines
+msgid "Five planets, five rings. Verdance sent copper from the old bridge in Bellford."
+msgstr "[Fîvé þļàñéţš, ƒîvé ŕîñĝš. Véŕðàñçé šéñţ çôþþéŕ ƒŕôm ţĥé ôļð bŕîðĝé îñ Béļļƒôŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].text
+msgid "Cast the glass ring"
+msgstr "[Çàšţ ţĥé ĝļàšš ŕîñĝ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].desc
+msgid "Pick only the crates with the sun on them. Keep the heat low."
+msgstr "[Þîçķ ôñļý ţĥé çŕàţéš ŵîţĥ ţĥé šûñ ôñ ţĥém. Ķééþ ţĥé ĥéàţ ļôŵ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_glass].lines
+msgid "Ochre sent broken mirrors. OH-7 brought them to the pad himself, he says."
+msgstr "[Ôçĥŕé šéñţ bŕôķéñ mîŕŕôŕš. ÔĤ-7 bŕôûĝĥţ ţĥém ţô ţĥé þàð ĥîmšéļƒ, ĥé šàýš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].text
+msgid "Cast the bronze ring"
+msgstr "[Çàšţ ţĥé bŕôñžé ŕîñĝ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].desc
+msgid "Three crates of copper and one of tin make bronze."
+msgstr "[Ţĥŕéé çŕàţéš ôƒ çôþþéŕ àñð ôñé ôƒ ţîñ màķé bŕôñžé. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_bronze].lines
+msgid "This one is from Tidewell. It was a bell once. It can be heard again, in a way."
+msgstr "[Ţĥîš ôñé îš ƒŕôm Ţîðéŵéļļ. Îţ ŵàš à béļļ ôñçé. Îţ çàñ bé ĥéàŕð àĝàîñ, îñ à ŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].text
+msgid "Cast the ring from Rime"
+msgstr "[Çàšţ ţĥé ŕîñĝ ƒŕôm Ŕîmé ~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].desc
+msgid "Open the vents where the ring still glows, so it cools evenly."
+msgstr "[Ôþéñ ţĥé véñţš ŵĥéŕé ţĥé ŕîñĝ šţîļļ ĝļôŵš, šô îţ çôôļš évéñļý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_cold].lines
+msgid "Rime sent a length of cold pipe. Anvil took their heat for years. They sent it anyway."
+msgstr "[Ŕîmé šéñţ à ļéñĝţĥ ôƒ çôļð þîþé. Àñvîļ ţôôķ ţĥéîŕ ĥéàţ ƒôŕ ýéàŕš. Ţĥéý šéñţ îţ àñýŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].text
+msgid "Cast the steel ring"
+msgstr "[Çàšţ ţĥé šţééļ ŕîñĝ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].desc
+msgid "The big mould turns while you pour. Follow it round."
+msgstr "[Ţĥé bîĝ môûļð ţûŕñš ŵĥîļé ýôû þôûŕ. Fôļļôŵ îţ ŕôûñð. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_steel].lines
+msgid "The last ring is Anvil's own. The furnace that never went out can do some good."
+msgstr "[Ţĥé ļàšţ ŕîñĝ îš Àñvîļ'š ôŵñ. Ţĥé ƒûŕñàçé ţĥàţ ñévéŕ ŵéñţ ôûţ çàñ ðô šômé ĝôôð. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].text
+msgid "Light the home light"
+msgstr "[Ļîĝĥţ ţĥé ĥômé ļîĝĥţ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].desc
+msgid "Set the lamp on the mast, then throw the switch."
+msgstr "[Šéţ ţĥé ļàmþ ôñ ţĥé màšţ, ţĥéñ ţĥŕôŵ ţĥé šŵîţçĥ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_light_on].lines
+msgid "Five rings on one mast. All it needs is a lamp."
+msgstr "[Fîvé ŕîñĝš ôñ ôñé màšţ. Àļļ îţ ñééðš îš à ļàmþ. ~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].text
 msgid "Pick up 50 pieces of trash"
