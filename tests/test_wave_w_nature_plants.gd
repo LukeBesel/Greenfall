@@ -3,6 +3,7 @@ extends GutTest
 ## the building was known before the plants came up or joined the keep-out later.
 
 const HOUSE := Vector2(9.0, 8.0)
+const FULL: float = 0.7  # a tree's size is 0.75 or more, or half of that beside a house
 
 class FakeWorld extends Node3D:
 	var patch: Node3D
@@ -105,7 +106,18 @@ func _gap(xf: Transform3D, fr: Transform3D, size: Vector2) -> float:
 	return Vector2(maxf(absf(q.x) - size.x * 0.5, 0.0), maxf(absf(q.z) - size.y * 0.5, 0.0)).length()
 
 
-## [plants inside the houses, grown trees whose crown reaches well into one]
+## Every tree spot's plant in the first `n` cells of the globe.
+func _trees(n: int) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	for c: int in n:
+		var e: Dictionary = _green._make_cache(c, false)
+		for i: int in (e["xf"] as Array).size():
+			if int(e["cls"][i]) == CellVerdure.C_TREE:
+				out.append(e["xf"][i])
+	return out
+
+
+## [plants inside the houses, full-size trees whose crown reaches well into one]
 func _in_the_way(at: Array[Transform3D]) -> Array[int]:
 	var inside: int = 0
 	var crowns: int = 0
@@ -118,7 +130,7 @@ func _in_the_way(at: Array[Transform3D]) -> Array[int]:
 					continue
 				var gap: float = _gap(xf, fr, HOUSE)
 				inside += int(gap <= 0.0)
-				if int(e["cls"][i]) == CellVerdure.C_TREE:
+				if int(e["cls"][i]) == CellVerdure.C_TREE and xf.basis.x.length() > FULL:
 					crowns += int(gap < 4.1 * xf.basis.x.length() * 0.6)
 	return [inside, crowns]
 
@@ -137,13 +149,49 @@ func test_plants_keep_out_of_houses_that_were_there_first() -> void:
 	var moved: int = 0
 	var beside: int = 0
 	for c: int in _green._cache:
+		var stood: Dictionary = {}
+		for xf: Transform3D in free[c]:
+			stood[xf.origin] = true
 		for xf: Transform3D in _green._cache[c]["xf"]:
 			kept += 1
-			moved += int(not (free[c] as Array).has(xf))
+			moved += int(not stood.has(xf.origin))
 			beside += int(at.any(func(fr: Transform3D) -> bool: return _gap(xf, fr, HOUSE) < 1.0))
 	assert_gt(kept, 1000)
 	assert_eq(moved, 0, "every other plant stands where it stood")
 	assert_gt(beside, 5, "and the grass still comes up to the walls")
+
+
+## A house fills most of its hex. With room asked for a full crown a street of houses had grass and
+## next to no trees; small ones stand there now.
+func test_a_street_of_houses_keeps_small_trees() -> void:
+	const CELLS: int = 300
+	var free: int = _trees(CELLS).size()
+	assert_gt(free, 150)
+	for c: int in CELLS:
+		_build([_frame(c, float(c))])
+	var kept: Array[Transform3D] = _trees(CELLS)
+	assert_gt(kept.size() * 5, free, "at least one tree in five, %d of %d" % [kept.size(), free])
+	var into: int = 0
+	var small: int = 0
+	for xf: Transform3D in kept:
+		var c: int = _grid.cell_at(xf.origin.normalized())
+		var gap: float = _gap(xf, _frame(c, float(c)), HOUSE)
+		var size: float = xf.basis.x.length()
+		into += int(gap <= 0.9 or (size > FULL and gap < 4.1 * size * 0.6))
+		small += int(size < FULL)
+	assert_eq(into, 0, "no trunk at a wall, no full-size crown in one")
+	assert_gt(small, 0)
+
+
+func test_fences_and_wrecks_do_not_shrink_the_trees() -> void:
+	const CELLS: int = 300
+	var free: int = _trees(CELLS).size()
+	for c: int in CELLS:
+		var foot := Vector2(6.0, 0.3) if c % 2 == 0 else Vector2(2.0, 4.4)
+		_ko.add_world(c, [[_frame(c, float(c)), Rect2(-foot * 0.5, foot)]])
+	var kept: Array[Transform3D] = _trees(CELLS)
+	assert_gt(kept.size() * 4, free * 3, "only a trunk in the way goes, %d of %d stay" % [kept.size(), free])
+	assert_true(kept.all(func(xf: Transform3D) -> bool: return xf.basis.x.length() > FULL), "at their full size")
 
 
 ## A town's lots and paving hold its trees back, but its site's ground reaches some 40 m further:

@@ -350,6 +350,8 @@ const WOODS: Array[int] = [0, 1, 2]  # FloraKit.TREES: birch, oak, pine
 const TREE_SIZE: Array = [[0.16, 0.3], [0.42, 0.62], [0.78, 1.0]]
 ## The widest oak's crown reaches this far (m), multiplied by the spot and age scales.
 const CROWN_M: float = 4.1
+## A tree beside a house, as a share of its full size.
+const SMALL_TREE: float = 0.5
 ## [regions] Which species, bushes and flowers an area grows comes from its community
 ## (FloraRegions); the old one fixed planet-wide tree mix is the "meadow" community's now.
 const YELLOW := Color(1.0, 0.82, 0.22)
@@ -604,21 +606,29 @@ func _make_room() -> void:
 
 
 ## Whether a building takes the spot at `d`. Past a town's own lots nothing else keeps plants out of
-## the houses. The keep-out's footprints reach FOOT_GROW_M past the walls: a tree keeps its grown
-## crown off them too (`crown` metres), a bush stays outside, small plants may come up to the wall.
-func _in_building(ko: YardKeepOut, d: Vector3, cl: int, crown: float) -> bool:
+## the houses. The keep-out's footprints reach FOOT_GROW_M past the walls: a trunk or a bush stays
+## outside, small plants may come up to the wall. (A hall's floor has no such edge.)
+func _in_building(ko: YardKeepOut, d: Vector3, cl: int) -> bool:
 	if ko.bare_ground(d):
 		return true
 	var inside: bool = ko.in_building(d)
 	if cl == C_TREE and not inside:
-		for q: Vector3 in _ring(d, crown - YardKeepOut.FOOT_GROW_M):
-			if ko.in_building(q) or ko.bare_ground(q):
+		for q: Vector3 in _ring(d, YardKeepOut.FOOT_GROW_M):
+			if ko.bare_ground(q):
 				return true
 	elif cl > C_BUSH and inside:
 		for q: Vector3 in _ring(d, YardKeepOut.FOOT_GROW_M * 0.7):
 			if not ko.in_building(q):
 				return false
 	return inside
+
+
+## Whether a crown this wide (metres from its trunk at `d`) reaches into a house or a hall.
+func _crown_in_house(ko: YardKeepOut, d: Vector3, crown: float) -> bool:
+	for q: Vector3 in _ring(d, crown - YardKeepOut.FOOT_GROW_M):
+		if ko.in_house(q) or ko.bare_ground(q):
+			return true
+	return false
 
 
 ## Eight directions r metres round d.
@@ -780,9 +790,12 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 		e["made"] = int(e["made"]) + 1
 		if near_span and _on_span(p, cl, size, rr):
 			continue
-		# (In a town the lots and the paving already hold the trees back.)
-		if ko and _in_building(ko, d, cl, 0.0 if in_town and _on_town_plan(p, towns) else CROWN_M * size * (0.85 + 0.3 * rr)):
+		if ko and _in_building(ko, d, cl):
 			continue
+		# A house leaves next to no room for a full crown on its hex: a small tree stands beside it.
+		# (In a town the lots and the paving already hold the trees back.)
+		if ko and cl == C_TREE and not (in_town and _on_town_plan(p, towns)) and _crown_in_house(ko, d, CROWN_M * size * (0.85 + 0.3 * rr)):
+			size *= SMALL_TREE
 		var b: Basis = SphereGrid.frame(d).rotated(d, yaw).scaled(Vector3(size, size, size))
 		xf.append(Transform3D(b, p - d * 0.03))
 		ms.append(mask(p))

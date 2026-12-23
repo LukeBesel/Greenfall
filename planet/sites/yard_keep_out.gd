@@ -136,14 +136,28 @@ func blocks(dir: Vector3) -> bool:
 ## site's binned footprints and every hub town's, outskirts' and hinterland's, but not the pad or
 ## the pod's crash site (Lumi walks there). TargetReach uses it (owner playtest 3 #55).
 func in_building(dir: Vector3) -> bool:
+	return _in_footprint(dir, 0.0)
+
+
+## Footprints narrower than this (fences, poles, car wrecks, garden sheds) are no house.
+const HOUSE_M: float = 3.0
+
+
+## Like in_building, but only what is as wide as a house (a tree's crown keeps off those).
+func in_house(dir: Vector3) -> bool:
+	return _in_footprint(dir, HOUSE_M + FOOT_GROW_M * 2.0)
+
+
+## least: the footprint's narrow side as it is kept here, grown (m).
+func _in_footprint(dir: Vector3, least: float) -> bool:
 	if _binned:
 		var q: Vector2 = local(dir)
 		var bin: Variant = _bins.get(Vector2i(floori(q.x / BIN_M), floori(q.y / BIN_M)))
 		if bin != null:
 			for r2: Rect2 in bin:
-				if r2.has_point(q):
+				if r2.has_point(q) and minf(r2.size.x, r2.size.y) >= least:
 					return true
-	return _world_n > 0 and _blocks_world(dir, true)
+	return _world_n > 0 and _blocks_world(dir, true, least)
 
 
 ## [v4world] Bumped whenever footprints are added: spots checked before can be checked again.
@@ -218,7 +232,7 @@ func _wkey(d: Vector3, rad: float) -> Vector3i:
 	return Vector3i(floori(p.x), floori(p.y), floori(p.z))
 
 
-func _blocks_world(dir: Vector3, hard_only: bool = false) -> bool:
+func _blocks_world(dir: Vector3, hard_only: bool = false, least: float = 0.0) -> bool:
 	var d: Vector3 = dir.normalized()
 	var base: Vector3 = d * radius / WORLD_M
 	var b0 := Vector3i(floori(base.x), floori(base.y), floori(base.z))
@@ -230,7 +244,8 @@ func _blocks_world(dir: Vector3, hard_only: bool = false) -> bool:
 			if hard_only and e[3]:  # [v5look]
 				continue
 			var lp: Vector3 = (e[0] as Transform3D) * (d * float(e[2]))
-			if (e[1] as Rect2).has_point(Vector2(lp.x, lp.z)):
+			var fp: Rect2 = e[1]
+			if fp.has_point(Vector2(lp.x, lp.z)) and minf(fp.size.x, fp.size.y) >= least:
 				return true
 	return false
 
