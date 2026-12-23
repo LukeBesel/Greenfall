@@ -53,6 +53,7 @@ var _c_reward: Label
 # Codex tab detail pane.
 var _d_icon: ResearchIcons.IconView
 var _d_mark: OrbitEmblem
+var _d_art: HBoxContainer
 var _d_cat: Label
 var _d_name: Label
 var _d_desc: Label
@@ -548,10 +549,43 @@ static func _para(dv: VBoxContainer, px: int, col: Color) -> Label:
 	return l
 
 
-func _set_pic(pic: Control) -> void:
+## The chosen thing's own picture, or `icon` while it has none.
+func _set_pic(icon: Control, key: String = "", got: bool = true) -> void:
 	for c: Node in _c_pic.get_children():
 		c.queue_free()
-	_c_pic.add_child(pic)
+	var art := art_view(key, got)
+	if art:
+		icon.queue_free()
+	_c_pic.add_child(art if art else icon)
+
+
+## The pictures of the Codex: `static func picture(key: String) -> Texture2D`, null where there is none.
+const ART_SCRIPT: String = "res://systems/codex_art.gd"
+
+
+static func art_for(key: String) -> Texture2D:
+	if key == "" or not ResourceLoader.exists(ART_SCRIPT):
+		return null
+	return (load(ART_SCRIPT) as GDScript).call("picture", key) as Texture2D
+
+
+## A 4:3 picture as wide as the pane: in colour once found, a dark shape before. Null without a picture.
+static func art_view(key: String, got: bool, tex: Texture2D = art_for(key)) -> Control:
+	if tex == null:
+		return null
+	var box := AspectRatioContainer.new()
+	box.ratio = 4.0 / 3.0
+	box.stretch_mode = AspectRatioContainer.STRETCH_WIDTH_CONTROLS_HEIGHT
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.resized.connect(func() -> void: box.custom_minimum_size.y = box.size.x * 0.75)
+	var r := TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	r.modulate = Color.WHITE if got else Color(0.05, 0.12, 0.16)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(r)
+	return box
 
 
 # --- Codex tab -----------------------------------------------------------------------
@@ -591,6 +625,8 @@ func _build_codex() -> Control:
 	_d_icon = ResearchIcons.IconView.new("book", 64, UITheme.ICE)
 	_d_icon.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	dv.add_child(_d_icon)
+	_d_art = HBoxContainer.new()
+	dv.add_child(_d_art)
 	_d_mark = OrbitEmblem.new()
 	_d_mark.keepsake = true
 	_d_mark.custom_minimum_size = Vector2(0, 72)
@@ -713,7 +749,13 @@ func _show_entry(e: Dictionary) -> void:
 			icon = str(cat.get("icon", "book"))
 	var log_id := str(e.get("id", "")) if got and e["cat"] == "homeward" else ""
 	_d_mark.visible = log_id == Homeward.ORBIT_LOG or log_id == Homeward.GREEN_LOG
-	_d_icon.visible = not _d_mark.visible
+	for c: Node in _d_art.get_children():
+		c.queue_free()
+	var art := art_view(str(e["key"]), got) if not _d_mark.visible else null
+	if art:
+		_d_art.add_child(art)
+	_d_art.visible = art != null
+	_d_icon.visible = not _d_mark.visible and art == null
 	if _d_mark.visible:
 		_d_mark.restored = log_id == Homeward.GREEN_LOG
 		_d_mark.queue_redraw()
@@ -782,7 +824,7 @@ func _build_curiosities() -> Control:
 
 func _show_curio(c: Dictionary) -> void:
 	var got: bool = bool(c["found"])
-	_set_pic(ResearchIcons.IconView.new("star" if got else "lock", 64, UITheme.ICE if got else UITheme.MUTED))
+	_set_pic(ResearchIcons.IconView.new("star" if got else "lock", 64, UITheme.ICE if got else UITheme.MUTED), "egg:" + str(c["id"]), got)
 	_c_where.text = str(c["where"]).to_upper()
 	_c_name.text = tr(str(c["name"])) if got else tr("Not found yet")
 	if got:
@@ -896,7 +938,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 		return
 	var p: Vector2i = Museum.progress(x)
 	var got: bool = p.x > 0
-	_set_pic(_exhibit_pic(x, 120.0 if x.get("kind") == "treasure" else 72.0))
+	_set_pic(_exhibit_pic(x, 120.0 if x.get("kind") == "treasure" else 72.0), "exhibit:" + str(x["id"]), got)
 	var planet: String = str(x.get("planet", ""))
 	if planet == "all" and OnePlanet.on():  # [one planet] the only planet there is
 		planet = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))
@@ -921,7 +963,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 func _show_trinket(t: Dictionary) -> void:
 	var got: bool = Collection.has(str(t["id"]))
 	var src: String = str(t.get("source", ""))
-	_set_pic(CollectIcon.new(_trinket_shape(t), got, COLLECT_COLOR, 72.0))
+	_set_pic(CollectIcon.new(_trinket_shape(t), got, COLLECT_COLOR, 72.0), "trinket:" + str(t["id"]), got)
 	_c_where.text = Collection.source_name(src).to_upper()
 	_c_name.text = tr(str(t["name"])) if got else tr("Not found yet")
 	_c_text.text = tr(str(t.get("desc", ""))) if got else _trinket_hint(t)
