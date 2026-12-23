@@ -5698,7 +5698,12 @@ msgstr "荒野：%s。"
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:323 ui/bench_bots.gd:537 ui/globe_view.gd:231
+#: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
+msgid "Verdance"
+msgstr "Verdance"
+
+#: systems/bloom.gd:341
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 
@@ -7908,11 +7913,6 @@ msgstr "等级"
 #: ui/bench_bots.gd:523
 msgid "Build next"
 msgstr "优先制造"
-
-#: ui/bench_bots.gd:537 ui/globe_view.gd:231 data/homeward.json:planets[verdance].name
-#: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
-msgid "Verdance"
-msgstr "Verdance"
 
 #: ui/bench_bots.gd:539
 msgid "Start automatic orders at any Bot Bay on Verdance."
