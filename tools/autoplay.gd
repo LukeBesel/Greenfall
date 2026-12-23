@@ -1585,6 +1585,17 @@ func _arc(p: Patch) -> bool:
 			_event("launch", {"to": idle, "why": "home is clean, this base has no crew"})
 			os_.hop_to(idle)
 			return true
+	# Paid for and nothing in his hands: walk home and fly. A round between two heaps just outside the
+	# yard kept him from the pad for an hour on Ochre, with ten times the price in his pocket.
+	if want_hub and arc_turn and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) \
+			and not _at_base(p) and Hub.can_pay(fc) and nf + 2 <= RocketTiers.hub_limit():
+		# Ninety seconds at most, then two minutes of the usual round, which knows ways out of corners.
+		if _now() - _fly_home_t > 210.0:
+			_fly_home_t = _now()
+		if _now() - _fly_home_t < 90.0:
+			_set_task("fly_home")
+			_go(p, _bench_at(), 2.0)
+			return true
 	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
 		var to: int = HubPlan.next_site(os_.sm.planet_id) if os_.purpose != null else -1
@@ -2535,6 +2546,7 @@ func _card_cost() -> Dictionary:
 
 
 var _saving_arc: bool = false
+var _fly_home_t: float = -1000.0  # when he last set off home for a flight he can pay
 
 
 ## The next step of the hub chain once the rocket stands on the pad: the rocket tier that reaches

@@ -25383,7 +25383,7 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
+msgid "Clean 1% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
@@ -25507,7 +25507,7 @@ msgid "Five plows could have that channel open by summer. I should check if Rime
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
+msgid "Clean 4% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
@@ -25515,7 +25515,7 @@ msgid "Clean marked hexes near any base. Every base you woke is helping."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+msgid "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
@@ -25551,7 +25551,7 @@ msgid "Clean 15% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+msgid "Clear the marked hexes. Then we can fly to Anvil."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_exit].lines
@@ -25695,7 +25695,7 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake, and Rime is on the chart."
+msgid "The outer islands are awake."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
@@ -26039,11 +26039,11 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 5% of Tidewell"
+msgid "Clean 3% of Tidewell"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 5%"
+msgid "Tidewell to 3%"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
@@ -26051,7 +26051,7 @@ msgid "Clear the marked hex. Robots at every base help too."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "One twentieth of the islands. You can see the shallows going green from the barge."
+msgid "The first islands are coming clean. You can see the shallows going green from the barge."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
@@ -26099,11 +26099,11 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 9% of Tidewell"
+msgid "Clean 5% of Tidewell"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 9%"
+msgid "Tidewell to 5%"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
@@ -26123,35 +26123,19 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 12% of Tidewell"
+msgid "Clean 7% of Tidewell"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 12%"
+msgid "Tidewell to 7%"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
-msgid "Keep clearing hexes near any base. Rime opens at 15%."
+msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].text
-msgid "Clean 15% of Tidewell"
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].short
-msgid "Tidewell to 15%"
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
-msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
@@ -26652,6 +26636,22 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].text
+msgid "Clean 25% of Tidewell"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].short
+msgid "Tidewell to 25%"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
+msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
+msgid "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
 msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short

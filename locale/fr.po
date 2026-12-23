@@ -143,7 +143,7 @@ msgstr "Carte"
 
 #: autoload/Settings.gd:20
 msgid "Lens view"
-msgstr "Vue objectif"
+msgstr "Vue optique"
 
 #: autoload/Settings.gd:20 ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
@@ -1120,7 +1120,7 @@ msgstr "Profondeurs en mètres"
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "N"
-msgstr ""
+msgstr "N"
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1274,17 +1274,17 @@ msgstr "un doigt"
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "E"
-msgstr ""
+msgstr "E"
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "W"
-msgstr ""
+msgstr "O"
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
@@ -3658,11 +3658,11 @@ msgstr "Appuie sur  {tool_plant}  pour la graine. Puis maintiens  {scoop}  sur u
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "Ou lance d'abord une équipe à %s. La fusée y va."
+msgstr "Ou forme d'abord une équipe à %s. La fusée y va."
 
 #: story/free_play.gd:62
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "%s compte comme propre à %d%% pour l'instant. Pour le reste, il faut : %s de %s. Les déchets que tu ramasses compteront plus tard."
+msgstr "Pour l'instant, %s compte comme propre à %d%%. Pour le reste, il faut %s de %s. Les déchets que tu enlèves compteront plus tard."
 
 #: story/goals.gd:113 story/objectives.gd:526
 msgid "Clean Verdance to %d%%"
@@ -6639,14 +6639,14 @@ msgstr "Cherche toutes les %d s un robot libre à transférer gratuitement. La c
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:901
 msgid "On"
-msgstr "On"
+msgstr "Activé"
 
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
 #: ui/photo_panel.gd:283 ui/settings_panel.gd:901
 msgid "Off"
-msgstr "Off"
+msgstr "Désactivé"
 
 #: ui/bench_bots.gd:721 ui/bench_lists.gd:73 ui/bench_lists.gd:235
 #: ui/crew_board.gd:63 ui/list_detail.gd:990
@@ -8231,7 +8231,7 @@ msgstr "Appeler le véhicule"
 
 #: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 msgid "Lens"
-msgstr "Objectif"
+msgstr "Optique"
 
 #: ui/juno_hub.gd:18
 msgid "Garden"
@@ -25810,8 +25810,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "Des forets, du câble, une moitié de poêle. Le Recycleur peut tout changer en Pièces."
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "Nettoie 3 % de Rime"
+msgid "Clean 1% of Rime"
+msgstr "Nettoie 1 % de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -25934,16 +25934,16 @@ msgid "Five plows could have that channel open by summer. I should check if Rime
 msgstr "Cinq Plows ouvriraient ce chenal d'ici l'été. Il faudrait que je vérifie si Rime en a un."
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "Nettoie 10 % de Rime"
+msgid "Clean 4% of Rime"
+msgstr "Nettoie 4 % de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
 msgid "Clean marked hexes near any base. Every base you woke is helping."
 msgstr "Nettoie les hexagones marqués près de n'importe quelle base. Chaque base réveillée t'aide."
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-msgstr "Presque un dixième de lune, Lumi. J'ai compté deux fois. Les nuits sont longues ici."
+msgid "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "Un vingt-cinquième de lune, Lumi. J'ai compté deux fois. Les nuits sont longues ici."
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -25978,8 +25978,8 @@ msgid "Clean 15% of Rime"
 msgstr "Nettoie 15 % de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "Dégage les hexagones marqués. À 15 %, on pourra partir pour Anvil."
+msgid "Clear the marked hexes. Then we can fly to Anvil."
+msgstr "Dégage les hexagones marqués. Ensuite, on pourra partir pour Anvil."
 
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
@@ -26122,8 +26122,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "Encore trois îles, Lumi. Un enfant nous a écrit de la première."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake, and Rime is on the chart."
-msgstr "Les îles du large sont réveillées, et Rime est sur la carte."
+msgid "The outer islands are awake."
+msgstr "Les îles du large sont réveillées."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -26466,20 +26466,20 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "Des îles lointaines, je n'entends que des grésillements. Une tour plus haute réglerait ça."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 5% of Tidewell"
-msgstr "Nettoie 5 % de Tidewell"
+msgid "Clean 3% of Tidewell"
+msgstr "Nettoie 3 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 5%"
-msgstr "Tidewell à 5 %"
+msgid "Tidewell to 3%"
+msgstr "Tidewell à 3 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "Dégage l'hexagone marqué. Les robots de chaque base aident aussi."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "One twentieth of the islands. You can see the shallows going green from the barge."
-msgstr "Un vingtième des îles. Depuis la péniche, on voit les hauts-fonds verdir."
+msgid "The first islands are coming clean. You can see the shallows going green from the barge."
+msgstr "Les premières îles redeviennent propres. Depuis la péniche, on voit les hauts-fonds verdir."
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
@@ -26526,12 +26526,12 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr "Quinze robots, et toi. Le port comptait quatre cents personnes et a quand même perdu la mer. On s'en sort mieux qu'eux."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 9% of Tidewell"
-msgstr "Nettoie 9 % de Tidewell"
+msgid "Clean 5% of Tidewell"
+msgstr "Nettoie 5 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 9%"
-msgstr "Tidewell à 9 %"
+msgid "Tidewell to 5%"
+msgstr "Tidewell à 5 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26550,36 +26550,20 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "Le bac reliait toutes les îles de cette mer. Ses horaires sont encore au mur. On peut en faire autant."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 12% of Tidewell"
-msgstr "Nettoie 12 % de Tidewell"
+msgid "Clean 7% of Tidewell"
+msgstr "Nettoie 7 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 12%"
-msgstr "Tidewell à 12 %"
+msgid "Tidewell to 7%"
+msgstr "Tidewell à 7 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
-msgid "Keep clearing hexes near any base. Rime opens at 15%."
-msgstr "Continue à dégager des hexagones près des bases. Rime s'ouvre à 15 %."
+msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
+msgstr "Continue à dégager des hexagones près des bases. Les équipes continuent pendant que tu suis l'histoire."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
 msgstr "Les bateaux suivaient cette cloche pour rentrer dans la brume. J'aimerais entendre la nôtre d'ici."
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].text
-msgid "Clean 15% of Tidewell"
-msgstr "Nettoie 15 % de Tidewell"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].short
-msgid "Tidewell to 15%"
-msgstr "Tidewell à 15 %"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr "Nettoie les derniers hexagones marqués. Rime s'ouvre, et ces îles ont encore besoin de toi."
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
-msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-msgstr "Quinze pour cent. Les équipes peuvent prendre le relais. J'ai trouvé quelque chose dans les journaux des dragues, Lumi. À propos de Rime."
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
 msgid "Run four Dredgers"
@@ -27081,6 +27065,22 @@ msgstr "La radio appelle depuis tout ce temps. Va à la tour radio de ta premiè
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
 msgstr "Le courrier est distribué et les cloches sonnent. La radio du port demande encore s'il y a quelqu'un. Va le lui dire, Lumi."
 
+#: data/planets/tidewell/route.json:objectives[tw_pct25].text
+msgid "Clean 25% of Tidewell"
+msgstr "Nettoie 25 % de Tidewell"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].short
+msgid "Tidewell to 25%"
+msgstr "Tidewell à 25%"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
+msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
+msgstr "Dégage les hexagones marqués. Le port a eu sa réponse, alors ensuite on pourra partir pour Rime."
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
+msgid "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
+msgstr "Le port sait qu'on est là. Et j'ai trouvé quelque chose dans les journaux des dragues, Lumi. À propos de Rime. Aide encore un peu les équipes."
+
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
 msgstr "Construis la propulsion Mk VI pour Rime"
@@ -27205,6 +27205,108 @@ msgstr "Il pleuvait le jour où ils ont planté les palétuviers. Le dernier bat
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, {name}."
 
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Nettoie 3 % de Rime"
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "Nettoie 10 % de Rime"
+
+#~ msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+#~ msgstr "Presque un dixième de lune, Lumi. J'ai compté deux fois. Les nuits sont longues ici."
+
+#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+#~ msgstr "Dégage les hexagones marqués. À 15 %, on pourra partir pour Anvil."
+
+#~ msgid "The outer islands are awake, and Rime is on the chart."
+#~ msgstr "Les îles du large sont réveillées, et Rime est sur la carte."
+
+#~ msgid "One twentieth of the islands. You can see the shallows going green from the barge."
+#~ msgstr "Un vingtième des îles. Depuis la péniche, on voit les hauts-fonds verdir."
+
+#~ msgid "Clean 9% of Tidewell"
+#~ msgstr "Nettoie 9 % de Tidewell"
+
+#~ msgid "Tidewell to 9%"
+#~ msgstr "Tidewell à 9 %"
+
+#~ msgid "Clean 12% of Tidewell"
+#~ msgstr "Nettoie 12 % de Tidewell"
+
+#~ msgid "Tidewell to 12%"
+#~ msgstr "Tidewell à 12 %"
+
+#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
+#~ msgstr "Continue à dégager des hexagones près des bases. Rime s'ouvre à 15 %."
+
+#~ msgid "Clean 15% of Tidewell"
+#~ msgstr "Nettoie 15 % de Tidewell"
+
+#~ msgid "Tidewell to 15%"
+#~ msgstr "Tidewell à 15 %"
+
+#~ msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
+#~ msgstr "Nettoie les derniers hexagones marqués. Rime s'ouvre, et ces îles ont encore besoin de toi."
+
+#~ msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+#~ msgstr "Quinze pour cent. Les équipes peuvent prendre le relais. J'ai trouvé quelque chose dans les journaux des dragues, Lumi. À propos de Rime."
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Nettoie 15 % d'Ochre"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre à 15 %"
+
+#~ msgid "All eight bases are awake, and WREN has a fix on the call."
+#~ msgstr "Les huit bases sont réveillées, et WREN a localisé l'appel."
+
+#~ msgid "Clean 5% of Ochre"
+#~ msgstr "Nettoie 5 % de Ochre"
+
+#~ msgid "Ochre to 5%"
+#~ msgstr "Ochre à 5 %"
+
+#~ msgid "Clean 8% of Ochre"
+#~ msgstr "Nettoie 8 % d'Ochre"
+
+#~ msgid "Ochre to 8%"
+#~ msgstr "Ochre à 8 %"
+
+#~ msgid "Clean 11% of Ochre"
+#~ msgstr "Nettoie 11 % d'Ochre"
+
+#~ msgid "Ochre to 11%"
+#~ msgstr "Ochre à 11 %"
+
+#~ msgid "Wake Tern Rocks"
+#~ msgstr "Réveille les Rochers des Sternes"
+
+#~ msgid "Fly to Tern Rocks and light the Tern Light."
+#~ msgstr "Vole jusqu'aux Rochers des Sternes et allume le Feu des sternes."
+
+#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+#~ msgstr "Une petite lumière sur la roche nue. Les oiseaux de mer traversent tout un océan pour se poser en lieu sûr."
+
+#~ msgid "Wake the Sunk Pier"
+#~ msgstr "Réveille la Jetée Engloutie"
+
+#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
+#~ msgstr "Vole jusqu'à la Jetée Engloutie et dégage la Cheminée de la jetée."
+
+#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+#~ msgstr "La conserverie a fermé quand les poissons se sont tus. Sa jetée a glissé dans la mer peu après."
+
+#~ msgid "Wake Far Rig"
+#~ msgstr "Réveille la Plateforme du Large"
+
+#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+#~ msgstr "Vole jusqu'à la Plateforme du Large et réveille la Grue du large. C'est la dernière base de Tidewell."
+
+#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+#~ msgstr "La dernière plateforme de Corran. Ils l'ont laissée tourner et personne n'est revenu l'éteindre."
+
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "De vieilles télés clignotent encore dans les villes de Verdance. Règle-les."
+
 #~ msgid "The Cradle is home."
 #~ msgstr "Le Cradle est à la maison."
 
@@ -27238,92 +27340,8 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "%s [color=#%s]by %s[/color]"
 #~ msgstr "%s [color=#%s]par %s[/color]"
 
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "Trouve les 29 curiosités de Verdance."
-
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "Trouve les six curiosités sauvages."
-
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "Visite des bases sauvages dans trois biomes différents."
-
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "Où : partout où les déchets s'entassent encore."
-
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "Ton premier contrat signé. Le stylo a une minuscule feuille au bout."
-
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "Dix contrats remplis. Chaque case cochée, chaque case verte."
-
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "Vingt-cinq contrats. La couronne est une canette tordue. Tu la portes quand même."
-
-#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-#~ msgstr "De vieilles télés clignotent encore dans les villes de Verdance. Règle-les."
-
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "Un trèfle à quatre feuilles qui flotte. Rare : un robot doit en repérer un."
-
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "Trouvaille de récup rare (robots avec un bon Scan)"
-
-#~ msgid "All eight bases are awake, and WREN has a fix on the call."
-#~ msgstr "Les huit bases sont réveillées, et WREN a localisé l'appel."
-
-#~ msgid "Clean 5% of Ochre"
-#~ msgstr "Nettoie 5 % de Ochre"
-
-#~ msgid "Ochre to 5%"
-#~ msgstr "Ochre à 5 %"
-
-#~ msgid "Clean 8% of Ochre"
-#~ msgstr "Nettoie 8 % d'Ochre"
-
-#~ msgid "Ochre to 8%"
-#~ msgstr "Ochre à 8 %"
-
-#~ msgid "Clean 11% of Ochre"
-#~ msgstr "Nettoie 11 % d'Ochre"
-
-#~ msgid "Ochre to 11%"
-#~ msgstr "Ochre à 11 %"
-
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "Nettoie 15 % d'Ochre"
-
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre à 15 %"
-
-#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-#~ msgstr "Neuf îles sont réveillées, Lumi. La radio du port demande encore s'il y a quelqu'un. Rentre et dis-le-lui."
-
-#~ msgid "Wake Tern Rocks"
-#~ msgstr "Réveille les Rochers des Sternes"
-
-#~ msgid "Fly to Tern Rocks and light the Tern Light."
-#~ msgstr "Vole jusqu'aux Rochers des Sternes et allume le Feu des sternes."
-
-#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-#~ msgstr "Une petite lumière sur la roche nue. Les oiseaux de mer traversent tout un océan pour se poser en lieu sûr."
-
-#~ msgid "Wake the Sunk Pier"
-#~ msgstr "Réveille la Jetée Engloutie"
-
-#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
-#~ msgstr "Vole jusqu'à la Jetée Engloutie et dégage la Cheminée de la jetée."
-
-#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-#~ msgstr "La conserverie a fermé quand les poissons se sont tus. Sa jetée a glissé dans la mer peu après."
-
-#~ msgid "Wake Far Rig"
-#~ msgstr "Réveille la Plateforme du Large"
-
-#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-#~ msgstr "Vole jusqu'à la Plateforme du Large et réveille la Grue du large. C'est la dernière base de Tidewell."
-
-#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-#~ msgstr "La dernière plateforme de Corran. Ils l'ont laissée tourner et personne n'est revenu l'éteindre."
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "Vends trois balles contre de la Glace"
@@ -27339,6 +27357,30 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 
 #~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
 #~ msgstr "Construis-en un autre à la baie à robots. Ils continuent de travailler quand tu repars."
+
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "Trouve les 29 curiosités de Verdance."
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "Trouve les six curiosités sauvages."
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "Visite des bases sauvages dans trois biomes différents."
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "Ton premier contrat signé. Le stylo a une minuscule feuille au bout."
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "Dix contrats remplis. Chaque case cochée, chaque case verte."
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "Vingt-cinq contrats. La couronne est une canette tordue. Tu la portes quand même."
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "Un trèfle à quatre feuilles qui flotte. Rare : un robot doit en repérer un."
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "Trouvaille de récup rare (robots avec un bon Scan)"
 
 #~ msgid "Distance rolled"
 #~ msgstr "Distance parcourue"
@@ -27370,6 +27412,9 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "Jets under the treads. Lumi floats across lakes."
 #~ msgstr "Des jets sous les chenilles. Lumi flotte au-dessus des lacs."
 
+#~ msgid "It lies on the water off your first base. Follow the marker and press E."
+#~ msgstr "Il est sur l'eau, au large de ta première base. Suis le repère et appuie sur E."
+
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "Contrat rempli. À récupérer à l'établi."
 
@@ -27394,8 +27439,14 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "Press E at each round bed in front of the old truck."
 #~ msgstr "Appuie sur E devant chaque parterre rond, face au vieux camion."
 
+#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
+#~ msgstr "Neuf îles sont réveillées, Lumi. La radio du port demande encore s'il y a quelqu'un. Rentre et dis-le-lui."
+
 #~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
 #~ msgstr "Établi, onglet Améliorations. Une cour-jardin, ici où rien ne poussait."
+
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "Maintiens %s pour lancer des déchets  ·  %d/2"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "Le pont roulant fonctionne encore. Dégage le parc à bobines et réveille-le."
@@ -27532,39 +27583,6 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "Termine les hexagones marqués. Les cinq mondes doivent être propres pour rentrer."
 
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "Fais sonner la bouée à cloche. Toute la mer l'entendra. Dernière étape avant le départ."
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "La dernière plateforme de Corran, au bord des cartes marines."
-
-#~ msgid "Clean 10% of Tidewell"
-#~ msgstr "Nettoie 10 % de Tidewell"
-
-#~ msgid "Tidewell to 10%"
-#~ msgstr "Tidewell à 10 %"
-
-#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "Un dixième des îles. Depuis la barge, on voit les hauts-fonds reverdir."
-
-#~ msgid "Clean 14% of Tidewell"
-#~ msgstr "Nettoie 14 % de Tidewell"
-
-#~ msgid "Tidewell to 14%"
-#~ msgstr "Tidewell à 14 %"
-
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "Dégage les derniers hexagones marqués pour ouvrir la route de Rime."
-
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "Pour restaurer les derniers 3 % de Verdance, il faut cette balise de Rime."
-
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "Pour restaurer Verdance au-delà de 90 %, il faut la chaleur de la forge d'Anvil."
-
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "Maintiens %s pour lancer des déchets  ·  %d/2"
-
 #~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
 #~ msgstr "Le camion a du carburant pour notre dernier vol. Réveille-le pour vendre les balles plus cher partout sur Ochre."
 
@@ -27574,8 +27592,17 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "La source coule à nouveau, Lumi. Cette éolienne pourrait nous donner de l'énergie pour le vol de retour."
 
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "Pour restaurer les derniers 3 % de Verdance, il faut cette balise de Rime."
+
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "Pour restaurer Verdance au-delà de 90 %, il faut la chaleur de la forge d'Anvil."
+
+#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
+#~ msgstr "Des CD sont cachés au Quai Nord, à la Plateforme de Corran et à la Péniche de Minerai."
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "Dégage les derniers hexagones marqués pour ouvrir la route de Rime."
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "Une vieille station à l'écart de la route. Réveille-la pour obtenir des Pièces."
@@ -27613,8 +27640,74 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "Onglet Construire. Il éclaire la nuit et trouve les déchets oubliés."
 
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
+
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "Châssis réparé. Le Fabricateur de robots t'attend à l'établi, sous Construire → Machines."
+
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "Fais sonner la bouée à cloche. Toute la mer l'entendra. Dernière étape avant le départ."
+
+#~ msgid "One more base. The boats here steered home by a bell."
+#~ msgstr "Encore une base. Ici, les bateaux rentraient au son d'une cloche."
+
+#~ msgid "The bell is ringing, and Rime is on the chart."
+#~ msgstr "La cloche sonne, et Rime est sur la carte."
+
+#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
+#~ msgstr "Établi, onglet Construire. Sans elle, WREN ne peut pas joindre Tidewell."
+
+#~ msgid "The tower is in the workbench's Build tab."
+#~ msgstr "La tour est dans l'onglet Construire de l'établi."
+
+#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
+#~ msgstr "Les gens des îles avaient de la musique sur chaque quai. Cherche autour des bases que tu as visitées."
+
+#~ msgid "Wake Pim's Hill"
+#~ msgstr "Réveille la Colline de Pim"
+
+#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
+#~ msgstr "Vole jusqu'à la Colline de Pim et réveille la Pompe de la colline. D'en haut, on voit tout le port."
+
+#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
+#~ msgstr "Une lettre dans une bouteille venait de cette colline. Pim avait neuf ans. Allons voir ce que Pim voyait."
+
+#~ msgid "Wake the Old Ferry Dock"
+#~ msgstr "Réveille l'Ancien Embarcadère"
+
+#~ msgid "Wake the Ferry Dock"
+#~ msgstr "Réveille l'embarcadère"
+
+#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
+#~ msgstr "Vole jusqu'à l'Ancien Embarcadère et réveille la Grue du bac."
+
+#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
+#~ msgstr "Le bac desservait toutes les îles de cette mer. Son horaire est encore au mur."
+
+#~ msgid "Wake Kelp Shallows"
+#~ msgstr "Réveille les Hauts-fonds aux Algues"
+
+#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
+#~ msgstr "Vole jusqu'aux Hauts-fonds aux Algues et réveille le Mât des algues."
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "La dernière plateforme de Corran, au bord des cartes marines."
+
+#~ msgid "Clean 10% of Tidewell"
+#~ msgstr "Nettoie 10 % de Tidewell"
+
+#~ msgid "Tidewell to 10%"
+#~ msgstr "Tidewell à 10 %"
+
+#~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
+#~ msgstr "Un dixième des îles. Depuis la barge, on voit les hauts-fonds reverdir."
+
+#~ msgid "Clean 14% of Tidewell"
+#~ msgstr "Nettoie 14 % de Tidewell"
+
+#~ msgid "Tidewell to 14%"
+#~ msgstr "Tidewell à 14 %"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "Réveille les six bases et atteins l'objectif de départ de Verdance."
@@ -28066,9 +28159,6 @@ msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, 
 
 #~ msgid "Clean a quarter of Tidewell"
 #~ msgstr "Nettoie un quart de Tidewell"
-
-#~ msgid "Tidewell to 25%"
-#~ msgstr "Tidewell à 25%"
 
 #~ msgid "At a quarter clean the crews can carry on alone, and Rime opens."
 #~ msgstr "À un quart, les équipes prennent le relais et la route vers Rime s’ouvre."
