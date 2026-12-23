@@ -210,6 +210,11 @@ func _sync() -> void:
 
 
 func _drop_latched() -> void:
+	# The double tap's memory too: the pause menu stops the ticks, so its clock stood still and a
+	# tap before Esc counted with a press after it (and a boost went on after the menu).
+	_sprint = false
+	_fwd_tapped = false
+	_fwd_since = 99.0
 	_scoop_toggled = false
 	_press_turned_on = false
 	_interact_left = 0.0
