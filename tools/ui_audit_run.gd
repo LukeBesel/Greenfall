@@ -370,6 +370,14 @@ func _screens_pass() -> void:
 		pm.open_menu()
 		await _wait_s(0.4)
 		await _each_size("pause", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+		if _want("rebind"):  # with keys or a controller: the focus ring on Resume, then on Settings
+			UIFeel._inst.pointer = false
+			await _wait_s(0.3)
+			await _each_size("pause/Focus", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+			(pm.get("_settings_btn") as Button).grab_focus()
+			await _wait_s(0.3)
+			await _each_size("pause/Focus2", func(cfg: String) -> void: _audit(cfg, "pause", [pm]))
+			UIFeel._inst.pointer = true
 		if _want("settings"):
 			pm.call("_open_settings")
 			await _wait_s(0.4)
