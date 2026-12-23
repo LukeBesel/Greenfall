@@ -568,6 +568,16 @@ func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden:
 	return true
 
 
+## Whether a town's own lots and paving decide at p (_spot_ok). The site flag reaches some 40 m
+## further, over the first houses of the outskirts.
+func _on_town_plan(p: Vector3, towns: Array) -> bool:
+	for t: Array in towns:
+		var loc: Vector3 = (t[1] as Transform3D) * p
+		if Vector2(loc.x, loc.z).length() <= (t[0] as VerdanceSite).town_r + 2.0:
+			return true
+	return false
+
+
 ## Every building's ground on this globe (the junk keep-out), or null.
 func _buildings() -> YardKeepOut:
 	return _field.keep_out.get_object() as YardKeepOut if _field and _field.keep_out.is_valid() else null
@@ -771,7 +781,7 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 		if near_span and _on_span(p, cl, size, rr):
 			continue
 		# (In a town the lots and the paving already hold the trees back.)
-		if ko and _in_building(ko, d, cl, 0.0 if in_town else CROWN_M * size * (0.85 + 0.3 * rr)):
+		if ko and _in_building(ko, d, cl, 0.0 if in_town and _on_town_plan(p, towns) else CROWN_M * size * (0.85 + 0.3 * rr)):
 			continue
 		var b: Basis = SphereGrid.frame(d).rotated(d, yaw).scaled(Vector3(size, size, size))
 		xf.append(Transform3D(b, p - d * 0.03))

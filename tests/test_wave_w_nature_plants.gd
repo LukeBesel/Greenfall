@@ -6,6 +6,13 @@ const HOUSE := Vector2(9.0, 8.0)
 
 class FakeWorld extends Node3D:
 	var patch: Node3D
+	var garden: Garden
+
+class TownGarden extends Garden:
+	var towns: Array = []
+
+	func _towns() -> Array:
+		return towns
 
 var _grid: SphereGrid
 var _globe: OrbitPlanet
@@ -59,10 +66,21 @@ func _frame(c: int, turn: float) -> Transform3D:
 	return Transform3D(SphereGrid.frame(d).rotated(d, turn), _globe.terrain.ground(d))
 
 
-## The houses: one on each cell of the first ring round Lumi.
-func _houses() -> Array[Transform3D]:
+## A town round Lumi that reaches r metres. Its site takes in every cell here, as a real one's does.
+func _town(r: float) -> void:
+	var vs: VerdanceSite = autofree(VerdanceSite.new())
+	vs.town_r = r
+	var g: TownGarden = autofree(TownGarden.new())
+	g.towns = [[vs, _frame(_home, 0.0).affine_inverse()]]
+	_green.world.set("garden", g)
+	for c: int in _grid.cells_around(_home, 5):
+		_globe.cells.set_flag(c, SphereCells.F_SITE)
+
+
+## The houses: one on each cell of the first ring round Lumi, or of more rings.
+func _houses(rings: int = 1) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
-	for c: int in _grid.cells_around(_home, 1):
+	for c: int in _grid.cells_around(_home, rings):
 		if c != _home:
 			out.append(_frame(c, float(c)))
 	return out
@@ -96,6 +114,8 @@ func _in_the_way(at: Array[Transform3D]) -> Array[int]:
 		for i: int in (e["xf"] as Array).size():
 			var xf: Transform3D = e["xf"][i]
 			for fr: Transform3D in at:
+				if xf.origin.distance_squared_to(fr.origin) > 144.0:
+					continue
 				var gap: float = _gap(xf, fr, HOUSE)
 				inside += int(gap <= 0.0)
 				if int(e["cls"][i]) == CellVerdure.C_TREE:
@@ -124,6 +144,24 @@ func test_plants_keep_out_of_houses_that_were_there_first() -> void:
 	assert_gt(kept, 1000)
 	assert_eq(moved, 0, "every other plant stands where it stood")
 	assert_gt(beside, 5, "and the grass still comes up to the walls")
+
+
+## A town's lots and paving hold its trees back, but its site's ground reaches some 40 m further:
+## trees there grew into the first houses past the town.
+func test_trees_just_past_a_town_keep_out_of_the_houses() -> void:
+	_town(2.0)
+	var at: Array[Transform3D] = _houses(3)
+	_build(at)
+	_grow()
+	assert_eq(_in_the_way(at), [0, 0] as Array[int], "[inside a house, crown in a wall]")
+	_green.free()
+	before_each()
+	_town(200.0)
+	_build(at)
+	_grow()
+	var way: Array[int] = _in_the_way(at)
+	assert_eq(way[0], 0)
+	assert_gt(way[1], 0, "in the town itself its lots and paving decide, as before")
 
 
 ## After a load, and when a far town is built as Lumi comes near, the plants are there first.
