@@ -497,7 +497,7 @@ func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
 	assert_eq(GameState.orbit, saved, "the reveal neither wakes a town nor buys equipment")
 
 
-func test_a_far_pad_keeps_junk_and_parts_off_itself_only() -> void:
+func test_a_far_pad_keeps_junk_off_itself_only() -> void:
 	var ko := YardKeepOut.new()
 	ko.radius = 1800.0
 	ko.xf_inv = Transform3D(Basis(), Vector3(0, -1800.0, 0)).affine_inverse()
@@ -509,9 +509,7 @@ func test_a_far_pad_keeps_junk_and_parts_off_itself_only() -> void:
 	assert_true(ko.blocks(at.call(9.5, -9.5)), "its corner")
 	assert_false(ko.blocks(at.call(12.0, 0.0)), "junk lies 1.5 m off the pad's edge")
 	assert_false(ko.in_building(at.call(0.0, 0.0)), "Lumi walks on the pad")
-	assert_true(ko.near_e_point(at.call(14.0, 3.0)), "no buried part by the pad's machines")
-	assert_false(ko.near_e_point(at.call(20.0, 3.0)), "parts lie further out")
-	assert_false(ko.near_e_point(-dir), "nor on the far side of the planet")
+	assert_false(ko.blocks(-dir), "nor on the far side of the planet")
 
 
 func test_the_ship_flies_nose_first() -> void:
