@@ -557,6 +557,7 @@ func _load_translation(locale: String) -> void:
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
 	_load_translation(resolved_locale())
+	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 

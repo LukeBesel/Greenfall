@@ -17,6 +17,7 @@ const TOWN_NAMES: Dictionary = {
 	"suburb": "Suburb",
 	"harbour": "Harbour town",
 	"start": "Old town",
+	"rig": "Dredging rig",
 }
 # l10n:end
 const FALLBACK_COST: Array = [1200.0, 2000.0, 3000.0, 4000.0, 5000.0]

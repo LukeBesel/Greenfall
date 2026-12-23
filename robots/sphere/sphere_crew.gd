@@ -229,6 +229,24 @@ var _smart_for: String = "?"
 var _smart: bool = false
 
 
+var _ground_for: String = "?"
+var _ground: float = 1.0
+
+
+## How fast a cleaner works on this planet's ground, of its own rate: a planet's "crew_work" (1 when
+## it names none, as on Verdance and Ochre). Frost, deep water and heavy scrap slow the robots made
+## elsewhere; the planet's own robot (Frost Plow, Dredger, Scrap Cutter) is built for it and is not.
+func ground_pace(type_id: String) -> float:
+	if _ground_for != planet_id:
+		_ground_for = planet_id
+		_ground = clampf(float(PlanetCfg.value(planet_id, "crew_work", 1.0)), 0.1, 1.0)
+	return 1.0 if _ground == 1.0 or PlanetRobots.planet_of(type_id) == planet_id else _ground
+
+
+func work_rate(type_id: String, tier: int) -> float:
+	return CrewRate.unit_rate(type_id, tier) * ground_pace(type_id)
+
+
 ## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
 ## repeat, a driver checking its bale is still there, Scoopies brushing their lane, deliveries
 ## that look at each yard's open work). On every planet unless its planet.json says
@@ -2441,7 +2459,7 @@ func _stat(type_id: String, stat_id: String, tier: int) -> float:
 
 ## CrewRate.unit_rate and SphereRobotKinds.stat_speed, by way of _stat.
 func _unit_rate(u: Dictionary) -> float:
-	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9
+	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"]))
 
 
 func _stat_speed(u: Dictionary) -> float:
@@ -4320,7 +4338,7 @@ func to_dict() -> Dictionary:
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else CrewRate.unit_rate(u["type"], u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
 			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
 		if u.has("water"):
