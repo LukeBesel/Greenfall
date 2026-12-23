@@ -825,6 +825,14 @@ func _cut_full_body() -> void:
 			g.visibility_range_end_margin = 3.0 if full_body else 0.0
 
 
+## The idle quirk now instead of after a while: a scoop lifts and shakes, a fork goes up for a look.
+## For a robot that has just woken (its head must be free: no `attend`).
+func stretch() -> void:
+	_qk_t = 0.0
+	_qk_still = 0.0
+	_qk_nodded = false
+
+
 ## One small nod: a job done, or a hello. The antenna flicks and the springs take it.
 func nod(strength: float = 1.0) -> void:
 	_head_pitch_v -= 3.2 * strength
