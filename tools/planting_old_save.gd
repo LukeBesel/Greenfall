@@ -76,19 +76,25 @@ func _write_old(d: Dictionary, version: int) -> void:
 	rd["robots"] = list
 	orbit["robots"] = rd
 	# A planted, thirsty cell in the garden: one Lumi cleaned (hexes_paid), three plants, no water.
+	# The globe keeps its garden in its own hub dict (orbit.hub_worlds["0"]), not in "world".
 	var paid: Dictionary = orbit.get("hexes_paid", {}) if orbit.get("hexes_paid") is Dictionary else {}
 	var w: Dictionary = d.get("world", {}) if d.get("world") is Dictionary else {}
-	if not paid.is_empty():
+	var hubs: Dictionary = orbit.get("hub_worlds", {}) if orbit.get("hub_worlds") is Dictionary else {}
+	var home: Dictionary = hubs.get("0", {}) if hubs.get("0") is Dictionary else {}
+	if paid.is_empty():
+		print("[old-planting] note: no ground was cleaned in the run before, so no planted cell is checked")
+	else:
 		var hid: String = str(paid.keys()[0])
 		var sp := PackedByteArray([2, 3, 1])
 		var st := PackedByteArray([2, 1, 3])
 		var wa := PackedFloat32Array([0.0, 0.0, 0.0])
-		var g: Dictionary = w.get("garden", {}) if w.get("garden") is Dictionary else {}
+		var g: Dictionary = home.get("garden", {}) if home.get("garden") is Dictionary else {}
 		var cells: Dictionary = g.get("cells", {}) if g.get("cells") is Dictionary else {}
 		cells[hid] = [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), Marshalls.raw_to_base64(wa.to_byte_array())]
 		g["cells"] = cells
-		w["garden"] = g
-		d["world"] = w
+		home["garden"] = g
+		hubs["0"] = home
+		orbit["hub_worlds"] = hubs
 		fl["old_plant_cell"] = hid
 	d["orbit"] = orbit
 	if version <= 5:  # before owner item 110: the away keys were still in the save
@@ -125,9 +131,9 @@ func _verify(path: String, d: Dictionary) -> int:
 		fails.append("objective step %d" % step)
 	var hid: String = str(fl.get("old_plant_cell", ""))
 	if hid != "":
-		var cells: Dictionary = ((d.get("world", {}) as Dictionary).get("garden", {}) as Dictionary).get("cells", {})
+		var cells: Dictionary = (((((d.get("orbit", {}) as Dictionary).get("hub_worlds", {}) as Dictionary).get("0", {}) as Dictionary).get("garden", {}) as Dictionary).get("cells", {}) as Dictionary)
 		var e: Variant = cells.get(hid)
-		if not (e is Array and (e as Array).size() == 3):
+		if not (e is Array and (e as Array).size() >= 3):
 			fails.append("the planted cell %s is gone from the garden" % hid)
 		else:
 			var wa: PackedFloat32Array = Marshalls.base64_to_raw(str(e[2])).to_float32_array()
