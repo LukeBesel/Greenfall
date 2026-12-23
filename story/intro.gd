@@ -1236,8 +1236,9 @@ func _say(key: String) -> void:
 		text = glitch_tail(text)
 	_subs().queue_line(text, str(l[1]))
 	if key.begins_with("brief_") and not _replay:
-		GameState.flags["onboard_brief"] = true  # the objectives don't replay it
 		brief_spoken = int(key.get_slice("_", 1)) + 1
+		if brief_spoken >= brief_lines().size():  # all of it: a quit after the first line still owes the rest
+			GameState.flags["onboard_brief"] = true  # the objectives don't replay it
 
 
 # =============================================================================================
