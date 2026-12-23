@@ -9,13 +9,21 @@ extends Node
 ##   --pix-fsr          with --pix-scale: sharpened up by FSR 1, as the game does below 100%
 ##   --pix-cases=a,b    only cases whose name holds one of these words
 ##   --pix-seg=S        seconds a state is held (default 0.9, the first 0.3 not counted)
+##   --pix-pairs=N      how often each thing is switched off and on (default 2)
+##   --pix-stall=MS     a frame longer than this is the computer's own doing (standby, a scan): it is left out
+##                      with the 0.3 s after it, and the state is held that much longer, 8 s at most (default 400)
+##   --pix-shots        with DIR: a picture of each case, as the game is (_a) and with the thing switched (_b), and
+##                      how far the two are apart (compare with the case "nothing": smoke and clouds move)
 ## At the end it fits the "hide" cases: ms a 100k triangles and ms a 100 draw calls.
 
 const SETTLE_S: float = 6.0
+const HOLD_MAX_S: float = 8.0
 const DEPTH_FIRST := "rendering/driver/depth_prepass/enable"
 
 var so: SliceOrbit = null
 var _seg: float = 0.9
+var _stall_us: int = 400000
+var _stalls: int = 0  # frames left out since the last case was printed
 var _fit: Array[Array] = []  # [ms saved, triangles less, draws less]
 
 
@@ -31,11 +39,17 @@ func _hold() -> Array[float]:
 	var times := PackedFloat32Array()
 	var chip := PackedFloat32Array()
 	var t0: int = Time.get_ticks_usec()
+	var give_up: int = t0 + int(maxf(HOLD_MAX_S, _seg) * 1e6)
 	var last: int = t0
-	while Time.get_ticks_usec() - t0 < int(_seg * 1e6):
+	var got: int = 0  # us of frames that count
+	while got < int((_seg - 0.3) * 1e6) and last < give_up:
 		await tree.process_frame
 		var now: int = Time.get_ticks_usec()
-		if now - t0 > 300000:
+		if now - last > _stall_us:
+			_stalls += 1
+			t0 = now
+		elif now - t0 > 300000:
+			got += now - last
 			times.append((now - last) / 1000.0)
 			chip.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		last = now
@@ -46,7 +60,22 @@ func _hold() -> Array[float]:
 		float(rs.get_rendering_info(rs.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)), float(rs.get_rendering_info(rs.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))]
 
 
-## Off, on, off, on: both orders, and a drift of the machine shows as the two pairs disagreeing.
+func _shot(label: String, which: String) -> Image:
+	var dir: String = DevHooks.get_s("pix-split", "1")
+	if dir == "1" or not DevHooks.has("pix-shots"):
+		return null
+	var img: Image = get_viewport().get_texture().get_image()
+	img.save_png(dir.path_join("%s_%s.png" % [label.left(30).validate_filename().replace(" ", "_").replace("/", "_"), which]))
+	return img
+
+
+static func _mid(list: Array) -> float:
+	var v: Array = list.duplicate()
+	v.sort()
+	return (float(v[(v.size() - 1) / 2]) + float(v[v.size() / 2])) * 0.5
+
+
+## Off, on, off, on: both orders, and a drift of the machine shows as the pairs disagreeing.
 func _case(label: String, kind: String, apply: Callable, hide: bool = false) -> void:
 	var only: String = DevHooks.get_s("pix-cases", "")
 	if only != "":
@@ -55,21 +84,39 @@ func _case(label: String, kind: String, apply: Callable, hide: bool = false) -> 
 			hit = hit or label.to_lower().contains(word.to_lower())
 		if not hit:
 			return
-	var a1: Array[float] = await _hold()
-	var undo: Callable = apply.call()
-	var b1: Array[float] = await _hold()
-	undo.call()
-	var a2: Array[float] = await _hold()
-	undo = apply.call()
-	var b2: Array[float] = await _hold()
-	undo.call()
-	var base: float = (a1[0] + a2[0]) * 0.5
-	var with: float = (b1[0] + b2[0]) * 0.5
-	print("[pix] %-44s %-7s frame %6.2f -> %6.2f ms (saves %5.2f; pairs %5.2f, %5.2f)  chip %5.2f -> %5.2f  tris %5dk -> %5dk  draws %4d -> %4d" % [
-		label.left(44), kind, base, with, base - with, a1[0] - b1[0], a2[0] - b2[0], (a1[1] + a2[1]) * 0.5, (b1[1] + b2[1]) * 0.5,
-		int(a1[2] / 1000.0), int(b1[2] / 1000.0), int(a1[3]), int(b1[3])])
+	var off: Array[Array] = [[], []]  # frame, chip: as the game is
+	var on: Array[Array] = [[], []]   # the same with the thing switched
+	var saves: Array[Array] = [[], []]
+	var a: Array[float] = []
+	var b: Array[float] = []
+	var pic: Image = null
+	_stalls = 0
+	for i: int in maxi(1, int(DevHooks.get_f("pix-pairs", 2.0))):
+		a = await _hold()
+		if i == 0:
+			pic = _shot(label, "a")
+		var undo: Callable = apply.call()
+		b = await _hold()
+		if i == 0 and pic:
+			var m: Dictionary = pic.compute_image_metrics(_shot(label, "b"), false)
+			print("[pix] %-44s pictures apart: mean %.3f, most %.0f of 255" % [label.left(44), float(m["mean"]), float(m["max"])])
+		undo.call()
+		if a[0] == 0.0 or b[0] == 0.0:
+			continue  # nothing but stalls
+		for k: int in 2:
+			off[k].append(a[k])
+			on[k].append(b[k])
+			saves[k].append(a[k] - b[k])
+	if off[0].is_empty():
+		print("[pix] %-44s %-7s nothing measured: %d stalls" % [label.left(44), kind, _stalls])
+		return
+	var pairs: String = ", ".join(saves[0].map(func(v: float) -> String: return "%.2f" % v))
+	var save: float = _mid(saves[0])
+	print("[pix] %-44s %-7s frame %6.2f -> %6.2f ms (saves %5.2f; pairs %s)  chip %5.2f -> %5.2f (saves %5.2f)  tris %5dk -> %5dk  draws %4d -> %4d  stalls %d" % [
+		label.left(44), kind, _mid(off[0]), _mid(on[0]), save, pairs, _mid(off[1]), _mid(on[1]), _mid(saves[1]),
+		int(a[2] / 1000.0), int(b[2] / 1000.0), int(a[3]), int(b[3]), _stalls])
 	if hide:
-		_fit.append([base - with, a1[2] - b1[2], a1[3] - b1[3]])
+		_fit.append([save, a[2] - b[2], a[3] - b[3]])
 
 
 static func _with(o: Object, p: StringName, v: Variant) -> Callable:
@@ -86,6 +133,7 @@ func _run() -> void:
 		await tree.process_frame
 	await DevHooks.wait_wall_for(DevHooks.get_f("pix-settle", SETTLE_S))
 	_seg = DevHooks.get_f("pix-seg", 0.9)
+	_stall_us = int(DevHooks.get_f("pix-stall", 400.0) * 1000.0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	var vp: Viewport = get_viewport()
@@ -159,10 +207,14 @@ func _run() -> void:
 	await _case("no screen AA (FXAA off)", "pixel", _with(vp, &"screen_space_aa", Viewport.SCREEN_SPACE_AA_DISABLED))
 	if vp.msaa_3d != Viewport.MSAA_DISABLED:
 		await _case("no MSAA", "pixel", _with(vp, &"msaa_3d", Viewport.MSAA_DISABLED))
-	# Every solid thing is drawn twice: first its depth alone, then its colour where it is in front.
-	await _case("no depth pass first", "vert", func() -> Callable:
-		ProjectSettings.set_setting(DEPTH_FIRST, false)
-		return func() -> void: ProjectSettings.set_setting(DEPTH_FIRST, true))
+	# Every solid thing is drawn twice: first its depth alone, then its colour where it is in front. The
+	# colour pass is made for one of the two when the game starts, so switching it off here would leave
+	# solid things out of the picture. Start with it off (override.cfg) to have it switched ON here.
+	if not bool(ProjectSettings.get_setting(DEPTH_FIRST)):
+		print("[pix] started without a depth pass first")
+		await _case("WITH a depth pass first", "vert", func() -> Callable:
+			ProjectSettings.set_setting(DEPTH_FIRST, true)
+			return func() -> void: ProjectSettings.set_setting(DEPTH_FIRST, false))
 	for k: float in [2.0, 4.0]:
 		await _case("simpler shapes: LOD threshold x%d" % int(k), "vert", _with(vp, &"mesh_lod_threshold", vp.mesh_lod_threshold * k))
 	await _case("no 3D at all", "all", _with(vp, &"disable_3d", true))
@@ -194,6 +246,8 @@ func _run() -> void:
 		await _case("sky not drawn behind it all", "pixel", _with(env, &"background_mode", Environment.BG_COLOR))
 		for d: Node in w.find_children("*", "Node", true, false):
 			if d is SkyDirector:
+				if d.get("sky_every") != null:
+					await _case("sky light map in EVERY frame", "pixel", _with(d, &"sky_every", 0.0))
 				await _case("sky and lights stand still", "pixel", _with(d, &"process_mode", Node.PROCESS_MODE_DISABLED))
 	var clear: Array[Node] = _see_through(w)
 	await _case("hide see-through things (%d)" % clear.size(), "pixel", _all(clear, &"visible", false))
@@ -240,6 +294,12 @@ func _run() -> void:
 				await _case("hide town/" + str(c.name), "vert+dc", _with(c, &"visible", false), true)
 	var junk: Node = w.get_node_or_null("Globe/Junk")
 	if junk:
+		if junk.has_method("set_quarters"):  # behind the camera too, as it was before the far band was cut in four
+			await _case("far trash in ONE batch a model", "vert+dc", func() -> Callable:
+				junk.call("set_quarters", false)
+				return func() -> void: junk.call("set_quarters", true))
+			var behind: Array[Node] = _out_of_sight(junk)
+			await _case("hide far quarters out of sight (%d batches)" % behind.size(), "vert+dc", _all(behind, &"visible", false))
 		var far: Array[Node] = []
 		var near: Array[Node] = []
 		for c: Node in junk.get_children():
@@ -277,6 +337,25 @@ static func _see_through(w: Node) -> Array[Node]:
 				known[s] = blend.search(s.code) != null and not s.code.contains("ALPHA_SCISSOR_THRESHOLD")
 			if known[s]:
 				out.append(g)
+	return out
+
+
+## The far trash batches of the quarters that have no cell in sight from here.
+func _out_of_sight(junk: Node) -> Array[Node]:
+	var out: Array[Node] = []
+	var planes: Array[Plane] = get_viewport().get_camera_3d().get_frustum()
+	var seen: Dictionary = {}
+	for c: int in junk._side:
+		if int(junk._band.get(c, 0)) == 2:
+			continue  # near trash only
+		var at: Vector3 = junk.sfield.hex_center(c)
+		if planes.all(func(p: Plane) -> bool: return p.distance_to(at) < 14.0):
+			seen[int(junk._side[c])] = int(seen.get(int(junk._side[c]), 0)) + 1
+	print("[pix] far trash: cells in sight by quarter %s" % seen)
+	for b: int in junk._b_mmi.size():
+		var k: int = b % int(junk.BUFS)
+		if k > 0 and not seen.has(k - 1) and (junk._b_mmi[b] as Node3D).visible:
+			out.append(junk._b_mmi[b])
 	return out
 
 
