@@ -89,3 +89,21 @@ func test_the_ark_bridge_puts_the_pause_and_the_mouse_back() -> void:
 		assert_eq(get_tree().paused, held)
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Keepsakes and CDs travel with Lumi, so a planet's "Find ..." step was met on landing.
+func test_a_planets_find_steps_count_only_what_was_found_there() -> void:
+	var was := [GameState.flags, GameState.stats]
+	GameState.flags = {"treasures": ["tin_rocket", "seed_tin"], "songs": {"found": ["fall_of_lm1"]}}
+	GameState.stats = {"treasures_found": 2, "cds_found": 1}
+	var goals := Goals.new()
+	autofree(goals)
+	goals.chain.assign([{"id": "a", "type": "stat", "key": "treasures_found"}, {"id": "b", "type": "stat", "key": "cds_found"}])
+	PlanetCfg.use_planet("verdance")
+	assert_eq([goals.value_of(0), goals.value_of(1)], [2.0, 1.0], "Verdance counts as before")
+	PlanetCfg.use_planet("ochre")
+	assert_eq([goals.value_of(0), goals.value_of(1)], [0.0, 0.0], "nothing found on Ochre yet")
+	GameState.flags["treasures"].append("lunch_tin")
+	assert_eq(goals.value_of(0), 1.0, "Sam's lunch tin")
+	GameState.flags = was[0]
+	GameState.stats = was[1]
