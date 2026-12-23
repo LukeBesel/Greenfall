@@ -292,6 +292,24 @@ def recipes():
     R["tv_static"] = (-26, False, [[L(fs(524204), 1.0, 0.9, fin=0.04, fout=0.15)]])
     # Juno's line opening: a real handset's squelch.
     R["radio"] = (-25, False, [[L(fs(524204), a, 0.32, db=-4, fin=0.01, fout=0.05), L(fs(524205), 0.03, 0.22, at=0.26)] for a in (0.6, 2.2, 3.7)])
+    # A planet's finish moment at 100% ------------------------------------------------------------
+    # Rime, the ice opens (planet/planets/rime/rime_finish.gd). A lake's ice giving: real lake ice
+    # singing, slowed to a groan, over slowed metal for the weight.
+    R["ice_groan"] = (-19, True, [
+        [L(fs(497048), 2.6, 1.9, speed=0.32, hi=1800, fin=0.3, fout=2.5), L(fs(172411), 28.6, 2.4, speed=0.45, db=-10, hi=900, fin=0.5, fout=2.0)],
+        [L(fs(497048), 3.3, 1.6, speed=0.4, hi=2000, fin=0.25, fout=2.2), L(fs(172411), 1.2, 2.0, speed=0.5, db=-11, hi=900, fin=0.4, fout=1.8)]])
+    # A dry crack running out across the ice for nine seconds: single cracks first, then it runs.
+    R["ice_crack"] = (-17, True, [[
+        L(fs(316603), 0.1, 2.0, lo=300, fout=0.4), L(fs(342546), 0.9, 1.2, at=1.6, db=-3, lo=300), L(fs(452645), 0.2, 1.3, at=2.8, db=-3, lo=300),
+        L(fs(316603), 5.4, 3.7, at=3.6, lo=300, fin=0.2, fout=0.8), L(fs(329744), 5.6, 2.3, at=6.2, db=-2, lo=300, fout=0.8),
+        L(fs(452645), 4.6, 1.7, at=7.2, db=-5, lo=300, fout=1.2)]])
+    # Warm water meets cold air: one soft breath of steam.
+    R["steam_breath"] = (-25, True, [[
+        L(fs(542585), 0.5, 4.2, speed=0.8, hi=5000, fin=1.2, fout=2.4), L(fs(416080), 0.02, 2.4, speed=0.5, db=-8, hi=4000, fin=0.6, fout=1.8, at=0.4)]])
+    # The northern lights: a wine glass singing and a struck bowl, both raised, under thin high air.
+    R["aurora_shimmer"] = (-25, True, [[
+        L(fs(396293), 6.0, 10.0, lo=500, fin=3.5, fout=4.5), L(fs(616335), 0.3, 6.5, speed=2.0, db=-9, at=2.0, lo=600, fin=1.5, fout=2.5),
+        L(fs(396293), 8.0, 9.0, speed=1.5, db=-7, at=3.0, lo=700, fin=3.0, fout=3.0), L(fs(521820), 36.0, 10.0, lo=2500, db=-13, fin=4.0, fout=4.0)]])
     return R
 
 
@@ -345,13 +363,23 @@ def main():
         x = np.repeat(x.mean(1, keepdims=True), 2, 1)
         x *= 0.63 / np.abs(x).max()
         wavfile.write(os.path.join(ROOT, "audio/sfx/cradle_drive_1.wav"), SR, (x[:, 0] * 32767).astype("<i2"))
-        data["loops"] = ["cradle_drive"]
+        data["loops"] = sorted(set(data.get("loops", [])) | {"cradle_drive"})
         data["keep_for"] = {"scoop": ["whoosh", "servo", "sparkle"]}
         # Names the game plays for a refusal and an upgrade that had no sound of their own.
         data["sounds"]["error"] = data["sounds"]["buzz"]
         data["sounds"]["upgrade"] = data["sounds"]["confirm"]
         data["sounds"]["cradle_drive"] = ["cradle_drive_1.wav"]
         print("cradle_drive loop: loud %.1f" % loudness(x))
+    if not only or "lake_lap" in only:
+        # Open water lapping in the lead Rime's ice leaves (rime_finish.gd plays it on from 12 s).
+        x = loop(mix([L(fs(464801), 8.0, 16.0, lo=140, hi=2800)]), 12.0, 3.0)
+        x = np.repeat(x.mean(1, keepdims=True), 2, 1)
+        x *= 10 ** (-24 / 20) / np.sqrt((x ** 2).mean())
+        x = limit(x, 0.5)
+        wavfile.write(os.path.join(ROOT, "audio/sfx/lake_lap_1.wav"), SR, (x[:, 0] * 32767).astype("<i2"))
+        data["loops"] = sorted(set(data.get("loops", [])) | {"lake_lap"})
+        data["sounds"]["lake_lap"] = ["lake_lap_1.wav"]
+        print("lake_lap loop: %.0f s, rms %.1f dBFS, peak %.2f" % (len(x) / SR, 10 * np.log10((x ** 2).mean()), np.abs(x).max()))
     print("note pitches: " + ", ".join("%s %.1f Hz" % kv for kv in _pitch.items()))
     json.dump(data, open(table, "w"), indent=1)
     open(table, "a").write("\n")
