@@ -39,7 +39,10 @@ const GROUP_STATE: Dictionary = {"always": "repaired", "ruin": "broken", "green"
 
 
 ## Kit key for a TideProps material name (env kept for the old call shape).
-static func m(_env: Node, key: String) -> String:
+static func m(env: Node, key: String) -> String:
+	# A base's own paint job (TideSite.look_keys from TideSiteLooks: the far rig is oxide red).
+	if env is TideSite and (env as TideSite).look_keys.has(key):
+		return str((env as TideSite).look_keys[key])
 	return str(KEYS.get(key, "paint:" + key))
 
 
@@ -54,6 +57,8 @@ const PALETTES: Dictionary = {
 static func builder(env: Node, group: String) -> KitMesh.Builder:
 	var rng: RandomNumberGenerator = env.get("_rng")
 	var pal: Dictionary = PALETTES["rime" if env is RimeHubSite else "tidewell"]
+	if env is TideSite and not (env as TideSite).look_palette.is_empty():
+		pal = (env as TideSite).look_palette  # the base's own hut colours (hubs[].variant)
 	return KitMesh.Builder.new(rng.randi(), pal, str(GROUP_STATE.get(group, "repaired")))
 
 
