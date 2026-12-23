@@ -227,6 +227,28 @@ func _build_all() -> void:
 	_build_glows()
 	_build_steam()
 	_build_aurora()
+	_clear_plants()
+
+
+## Wild plants keep off the water and its ice (CellVerdure asks its own-ground nodes): grass stood in the
+## open lead. The cells near it choose their spots again.
+func grows_at(p: Vector3) -> bool:
+	if p.z < -5.0 or p.z > _len + 5.0:
+		return true
+	return absf(p.x - _path_at(clampf(p.z, 0.0, _len)).x) > _reach(clampf(p.z, 0.0, _len)) + _f("pan_m", 8.0) * 0.6
+
+
+func _clear_plants() -> void:
+	var cv := world.get_node_or_null("CellVerdure") as CellVerdure if is_instance_valid(world) else null
+	if cv == null or cv.grid == null or _path.size() < 2:
+		return
+	cv._own_ground.append(self)
+	var mid: Vector3 = global_transform * _path_at(_len * 0.5)
+	for c: int in cv._cache.keys():
+		if cv.terrain.ground(cv.grid.centers[c].normalized()).distance_to(mid) < _len * 0.5 + 12.0 + cv.hex_r:
+			cv._cache.erase(c)
+			cv._release(c)
+			cv._todo[c] = true
 
 
 func _sm() -> SiteManager:

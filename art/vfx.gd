@@ -13,6 +13,7 @@ var _texts: Array[Label3D] = []
 var _text_idx: int = 0
 var _soft_tex: GradientTexture2D
 var _star_tex: GradientTexture2D
+var _dust_tex: GradientTexture2D  # [h4] thins out towards the rim, so a puff has no edge
 var _root: Node3D
 
 
@@ -22,6 +23,9 @@ func _ready() -> void:
 	add_child(_root)
 	_soft_tex = _radial_texture(Color(1, 1, 1, 1), Color(1, 1, 1, 0), 0.0)
 	_star_tex = _radial_texture(Color(1, 1, 1, 1), Color(1, 1, 1, 0), 0.55)
+	_dust_tex = _radial_texture(Color(1, 1, 1, 0.9), Color(1, 1, 1, 0), 0.0)
+	_dust_tex.gradient.add_point(0.3, Color(1, 1, 1, 0.55))
+	_dust_tex.gradient.add_point(0.6, Color(1, 1, 1, 0.16))
 	for kind: String in ["dust", "sparkle", "steam", "confetti", "soil", "bits", "big_sparkle", "spark", "puff"]:  # [v7look] + spark; [v11jump] + puff
 		_pools[kind] = []
 		_pool_idx[kind] = 0
@@ -96,7 +100,8 @@ func _make(kind: String) -> CPUParticles3D:
 	var curve := Curve.new()
 	match kind:
 		"dust":
-			q.material = _quad_material(_soft_tex, false)
+			q.material = _quad_material(_dust_tex, false)
+			q.size = Vector2(0.38, 0.38)  # the thin rim hardly shows: a puff reads as big as before
 			p.amount = 10
 			p.lifetime = 0.7
 			p.direction = Vector3(0, 1, 0)
@@ -111,7 +116,7 @@ func _make(kind: String) -> CPUParticles3D:
 			curve.add_point(Vector2(0, 0.5))
 			curve.add_point(Vector2(1, 1.6))
 		"puff":  # [v11jump] Lumi's hop: a small soft ring of thruster haze that spreads low and is gone
-			q.material = _quad_material(_soft_tex, false)
+			q.material = _quad_material(_dust_tex, false)
 			q.size = Vector2(0.24, 0.24)
 			p.amount = 9
 			p.lifetime = 0.38
@@ -128,7 +133,7 @@ func _make(kind: String) -> CPUParticles3D:
 			curve.add_point(Vector2(0, 0.5))
 			curve.add_point(Vector2(1, 1.5))
 		"steam":
-			q.material = _quad_material(_soft_tex, false)
+			q.material = _quad_material(_dust_tex, false)
 			q.size = Vector2(0.45, 0.45)
 			p.amount = 14
 			p.lifetime = 1.0
@@ -223,6 +228,11 @@ func _make(kind: String) -> CPUParticles3D:
 	return p
 
 
+## [h4] A puff born on the ground was cut in half by it, a hard flat edge under every scoop: it starts
+## about its own radius higher.
+const LIFTED := {"dust": 0.2, "puff": 0.1}
+
+
 ## One-shot burst of a kind at a world position.
 func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale: float = 1.0) -> void:
 	if not _pools.has(kind):
@@ -248,6 +258,8 @@ func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale:
 	elif u.dot(Vector3.UP) < 0.9999:
 		bz = Basis(Quaternion(Vector3.UP, u))
 	p.global_basis = bz
+	if kind in LIFTED:
+		p.global_position = pos + u * float(LIFTED[kind])
 	p.gravity = bz * (p.get_meta("g", p.gravity) as Vector3)
 	p.color = color
 	p.amount = maxi(1, int(_base_amount(kind) * amount_scale * Settings.particle_scale()))  # [deck] fewer on Low
@@ -293,16 +305,67 @@ func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: fl
 	pos = _clear_of_hud(pos, rise)
 	l.global_position = pos
 	l.scale = Vector3.ONE * size
+	var steady: bool = _hold_on_screen(l, pos, size)
 	l.modulate.a = 0.0
 	l.visible = true
 	var tw: Tween = create_tween()
 	l.set_meta("tween", tw)
 	tw.set_parallel(true)
 	tw.tween_property(l, "modulate:a", color.a, 0.12)
-	tw.tween_property(l, "global_position", pos + OrbitUp.up(pos) * rise, 1.6)  # [v1guide] rises along the local up on the globe.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(l, "modulate:a", 0.0, 0.5).set_delay(1.1)
-	tw.tween_property(l, "outline_modulate:a", 0.0, 0.5).set_delay(1.1)
+	if steady:
+		tw.tween_method(_place_line.bind(l), 0.0, 1.0, LINE_S)
+	else:
+		tw.tween_property(l, "global_position", pos + OrbitUp.up(pos) * rise, 1.6)  # [v1guide] rises along the local up on the globe.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var stay: float = LINE_S - 0.5 if steady else 1.1
+	tw.tween_property(l, "modulate:a", 0.0, 0.5).set_delay(stay)
+	tw.tween_property(l, "outline_modulate:a", 0.0, 0.5).set_delay(stay)
 	tw.chain().tween_callback(func() -> void: l.visible = false)
+
+
+## [h4] A whole sentence over Lumi ("Your chest is full. Bring it to the bin.") hung in the world: a
+## few steps on it was a metre-high word running off the screen, or too small to read from afar. A
+## sentence now keeps one reading size and its place on the screen while it shows; short rewards
+## ("+8 cubes") and words that belong to a thing stay in the world.
+const LINE_S: float = 2.4
+const LINE_MIN_PX: float = 600.0   # wider than this in the label's own 48 px letters = a sentence
+const LINE_WRAP_PX: float = 1300.0
+const LINE_EM: float = 0.026       # letter size as a part of the screen's height (28 px at 1080p)
+const LINE_RISE: float = 0.03
+
+
+func _hold_on_screen(l: Label3D, pos: Vector3, size: float) -> bool:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	var font: Font = l.font if l.font else ThemeDB.fallback_font
+	var wide: float = font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x
+	var steady: bool = cam != null and size <= 0.6 and wide > LINE_MIN_PX and not cam.is_position_behind(pos)
+	l.fixed_size = steady
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if steady and wide > LINE_WRAP_PX else TextServer.AUTOWRAP_OFF
+	l.width = LINE_WRAP_PX
+	if not steady:
+		return false
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	l.scale = Vector3.ONE * LINE_EM * 2.0 * tan(deg_to_rad(cam.fov) * 0.5) / (l.font_size * l.pixel_size)
+	var half: float = minf(wide, LINE_WRAP_PX) * 0.5 * LINE_EM * view.y / l.font_size + 24.0
+	var at: Vector2 = cam.unproject_position(pos)
+	at.x = clampf(at.x, minf(half, view.x * 0.5), maxf(view.x - half, view.x * 0.5))
+	# The gold marker often floats just there: the words go under it.
+	for n: Node in get_tree().get_nodes_in_group("guide_badge"):
+		var b := n as Control
+		if b.is_visible_in_tree() and absf(b.position.x - at.x) < half + 20.0 and absf(b.position.y - at.y) < view.y * 0.06:
+			at.y = b.position.y + view.y * 0.075
+	l.set_meta("line_at", at / view)
+	_place_line(0.0, l)
+	return true
+
+
+## Runs only while a sentence shows (its own tween calls it).
+func _place_line(t: float, l: Label3D) -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null:
+		return
+	var at: Vector2 = l.get_meta("line_at", Vector2(0.5, 0.4))
+	at.y -= LINE_RISE * t
+	l.global_position = cam.project_position(at * get_viewport().get_visible_rect().size, 5.0)
 
 
 ## [vqa] Floating text keeps out of the HUD bands: if it would start in the bottom 30% of the

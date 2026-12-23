@@ -361,6 +361,11 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 		if raw == null:
 			_check(nb == 0, tag, "trash: no beam (the hex outline shows it; beams showing %d)" % nb)
 			return
+		# All the trash left round Lumi is too heavy and he can pay for the Lift: the card says so and leads to the workbench.
+		if ob.situation_to == "bench" and ob.situation != "" and GameState.can_afford("cubes", Economy.upgrade_cost("lift_strength")):
+			var off: float = OrbitUp.ground_dist(raw as Vector3, _bench())
+			_check(off <= 3.0 and nb <= 1, tag, "too heavy here ('%s'): workbench, %.1f m off (beams %d)" % [ob.situation, off, nb])
+			return
 		var f: SphereField = so.globe.field
 		var h: int = f.hex_at(raw as Vector3)
 		# [green] The robots can finish the beam's hex in the moment before the look (CI, earn_100k):
@@ -871,6 +876,8 @@ static func _goal_expect(id: String, typ: String, key: String, d: Dictionary) ->
 			return {"at": _bay(), "what": "Bot Bay", "r": 2.0}
 		"cubes_cashed":
 			return {"trash": true}  # no bale in hand: go and make one (with one: the scale, checked in the story)
+		"air_filtered" when int(GameState.world.get("hub_scrubbers", 0)) == 0 and HubBuilds.listed(w, "air_scrubber"):
+			return {"at": _bench(), "what": "workbench (build a scrubber)", "r": 3.0}
 		"robot_bales", "perfect_cubes", "cats_petted", "air_filtered", "eggs_found", "decor_placed", "decor_kinds", "decor_charm_best", "heirloom_levels":
 			return {"none": true}  # nothing to walk to: the robots press them, a cat is met, ...
 		"bales_recycled":

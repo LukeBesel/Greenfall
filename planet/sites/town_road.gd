@@ -47,7 +47,7 @@ static func material(cells: SphereCells, state_w: int, paving: bool = false, see
 	m.set_shader_parameter("surf_nrm", AssetLib.tex(id, "nor_gl"))
 	m.set_shader_parameter("tex_scale", 0.29 if paving else 0.22)
 	# Cool the aggregate a little so that the light supplies the amber at dawn.
-	m.set_shader_parameter("tint", Color(0.418, 0.393, 0.372) if paving else Color(0.224, 0.232, 0.25))
+	m.set_shader_parameter("tint", Color(0.418, 0.393, 0.372) if paving else Color(0.285, 0.290, 0.302))
 	m.set_shader_parameter("paving", 1.0 if paving else 0.0)
 	if paving:
 		var kerb := 0.5 * (CityLayout.PITCH - CityLayout.ROAD_W)
