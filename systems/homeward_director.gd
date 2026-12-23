@@ -42,6 +42,8 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+## The planet whose look back is up (-1: none).
+var _looking: int = -1
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
@@ -785,7 +787,9 @@ func _renewal_cheer() -> void:
 ## letter. False when it has none. The moment stays owed until those are given, so a quit in the
 ## middle plays it again.
 func _play_finish(k: int) -> bool:
-	if k <= 0 or k != Homeward.current_planet() or Homeward.ends_here():
+	if k < 0 or k != Homeward.current_planet() or Homeward.ends_here() or Homeward.beat_done(_finish_seen(k)):
+		return false
+	if k == 0 and Homeward.beat_done(Homeward.GREEN_SHOWN):  # an older save: its moment was given before there was a film
 		return false
 	var sites := OrbitSites.of(world)
 	var show: Node = PlanetHooks.run(_pid(k), "finish", world, {"planet": _pid(k), "index": k, "lumi": world.get("patch"),
@@ -802,10 +806,29 @@ func _play_finish(k: int) -> bool:
 	return true
 
 
+## Profile beat: this planet's film and look back have played through or were skipped. Verdance's title
+## can be put off after them (_renewal_visible), and must not bring the film with it again.
+func _finish_seen(k: int) -> String:
+	return "%s_finish_seen" % _pid(k)
+
+
+## The film is over: the planet as it was and as it is, with what this save did there
+## (story/finish/look_back.gd), then the toast, relic and letter.
 func _finish_over(k: int) -> void:
 	if _finishing != k:
 		return
 	_finishing = -1
+	var back: Node = LookBack.play(world, k)
+	if back == null:
+		_moment_over(k)
+		return
+	_looking = k
+	back.connect("finished", _moment_over.bind(k), CONNECT_ONE_SHOT)
+
+
+func _moment_over(k: int) -> void:
+	_looking = -1
+	Homeward.mark_beat(_finish_seen(k))
 	_restored_beat(k)
 	_busy = false
 
