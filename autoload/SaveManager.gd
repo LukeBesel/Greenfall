@@ -191,8 +191,11 @@ static func import_demo_tree(src_root: String, dst_root: String) -> void:
 	if not DirAccess.dir_exists_absolute(src_dir):
 		return
 	DirAccess.make_dir_recursive_absolute(dst_root.path_join("p1"))
+	var gone := erased_record(dst_root.path_join("p1"))
 	for nm: String in DirAccess.get_files_at(src_dir):
 		var dst: String = dst_root.path_join("p1").path_join(nm)  # [worlds2] into the first profile
+		if gone.has(nm) and _stamp_of(src_dir.path_join(nm)) <= float(gone[nm]):
+			continue  # erased here on purpose since (Delete takes the .demo_imported mark with it)
 		if nm.ends_with(".save") and not FileAccess.file_exists(dst) and not FileAccess.file_exists(dst + ".demo_imported"):
 			DirAccess.copy_absolute(src_dir.path_join(nm), dst)
 			FileAccess.open(dst + ".demo_imported", FileAccess.WRITE)
