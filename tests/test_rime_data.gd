@@ -531,7 +531,7 @@ func test_a_finished_old_step_is_not_reopened_by_its_new_target() -> void:
 func test_chapters_start_on_the_card_in_order_and_cover_it() -> void:
 	var ids: Array = _ids(_built())
 	var chapters: Array = _json("chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 7, 10, "seven to ten chapters")
+	assert_between(chapters.size(), 7, 12, "seven to twelve chapters (three are the story chapters on the ice)")
 	var seen: Dictionary = {}
 	var said: Dictionary = {}
 	var at: int = -1
