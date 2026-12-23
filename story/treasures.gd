@@ -507,11 +507,18 @@ func _screen_free() -> bool:
 	return d == null or d._quiet()
 
 
+## The set's letter is on screen, by itself or from the shelf (ui/treasure_shelf.gd): no longer owed.
+static func letter_opened(pid: String) -> void:
+	GameState.flags["treasures_set_%s" % pid] = true
+	GameState.flags.erase("treasures_letter_due_%s" % pid)
+
+
 ## The last of a planet's treasures: its letter opens once, a moment after the pickup.
 func _open_set_letter() -> void:
 	_letter_s = -1.0
-	GameState.flags["treasures_set_%s" % planet] = true
-	GameState.flags.erase("treasures_letter_due_%s" % planet)
+	if not GameState.flags.has("treasures_letter_due_%s" % planet):
+		return  # read on the shelf meanwhile
+	letter_opened(planet)
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
 	if doc.is_empty() or dv == null:

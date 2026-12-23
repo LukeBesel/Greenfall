@@ -116,6 +116,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 			var dv: Variant = w.get("doc_view") if w else null
 			if dv:
 				panel.call("close_panel")
+				Treasures.letter_opened(pid)
 				(dv as DocumentView).show_doc(Treasures.set_doc(pid)))
 		rv.add_child(rb)
 
