@@ -65,6 +65,7 @@ func raise(frame: Signal = Signal()) -> void:
 		g.set_sun_dirs(sun, sun.rotated(Vector3.UP, 0.24))
 		var light: Dictionary = PlanetGlobe.sun_light(str(d["id"]))
 		g.set_sun_colors(light["a"] * float(d["bright"]), light["b"] * float(d["bright"]))
+		g.process_mode = PROCESS_MODE_DISABLED
 		globes.append(g)
 		_own.append(_thing(g, d))
 		if not frame.is_null():
@@ -76,6 +77,8 @@ func pose(i: int, t: float, dur: float) -> void:
 	var d: Dictionary = list()[i]
 	for k: int in globes.size():
 		globes[k].visible = k == i
+		# The others wait with their best side in place instead of turning away unseen.
+		globes[k].process_mode = PROCESS_MODE_INHERIT if k == i else PROCESS_MODE_DISABLED
 	globes[i].set_restoration(healed(t))
 	if _own[i]:
 		# Anvil's smoke goes as the world heals; everything else comes a little after.

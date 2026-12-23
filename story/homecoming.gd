@@ -311,7 +311,7 @@ func _globe(parent: Node3D, pid: String, at: Vector3, radius: float, detail: int
 	g.position = at
 	g.radius = radius
 	g.lod_fixed = mini(detail, 2 if Settings.quality >= Settings.Quality.MEDIUM else 1)
-	g.spin_scale = 0.0 if Settings.reduced_motion else 0.2
+	g.spin_scale = 0.0  # its green side must still face the picture a minute from now; _window lets them turn
 	parent.add_child(g)
 	g.setup(pid, green)
 	g.set_sun_dirs(to_sun, to_sun.rotated(Vector3.UP, 0.24))
@@ -651,12 +651,16 @@ func _shelf() -> bool:
 		_juno_at(beside, v + home if t < LAST_DOWN_S + 0.7 else lumi.global_position + Vector3(0, 0.9, 0)))
 
 
-## The lamps no longer shine on the glass: one mirrored in it hung among the worlds like a smudge.
-func _calm_glass() -> void:
+## The blue lamp by the bench no longer shines on the glass: mirrored in it, it hung among the worlds like a
+## smudge. `matt`: nor does any other (the things on the sill are small by then and miss nothing).
+func _calm_glass(matt: bool = false) -> void:
 	var root: Node3D = _c.stage.root_of("vault")
 	(root.get_node("Glass") as VisualInstance3D).layers = GLASS_LAYER
-	for l: Node in root.find_children("*", "OmniLight3D", true, false):
-		(l as OmniLight3D).light_cull_mask &= ~GLASS_LAYER
+	for l: OmniLight3D in root.find_children("*", "OmniLight3D", true, false):
+		if l.light_color.b > l.light_color.r * 2.0:
+			l.light_cull_mask &= ~GLASS_LAYER
+		if matt:
+			l.light_specular = 0.0
 
 
 const GLASS_LAYER := 1 << 6
@@ -677,7 +681,9 @@ func _window() -> bool:
 	lumi.set_happy(1.0)
 	lumi.transform = Transform3D(Basis(), WINDOW_SPOT)
 	lumi.look_toward(v + Vector3(-6, 1, -30))
-	_calm_glass()
+	_calm_glass(true)
+	for g: PlanetGlobe in _outside:
+		g.spin_scale = 0.0 if Settings.reduced_motion else 0.1
 	var reply: float = line_times(WINDOW_LINES)[1] + 0.9
 	var sung: Array[bool] = [false]
 	var skipped: bool = await _run(WINDOW_LINES, func(t: float, total: float, dt: float) -> void:
