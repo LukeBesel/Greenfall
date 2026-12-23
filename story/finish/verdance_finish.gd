@@ -96,6 +96,7 @@ func _run() -> void:
 		_open()
 		var t0: int = Time.get_ticks_msec()
 		await film.build(_cine.frame)
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		for i: int in 3:  # the first pictures are slow: they are drawn under the black
 			await _cine.frame
 		print("[verdance-finish] set up in %d ms" % (Time.get_ticks_msec() - t0))
@@ -117,7 +118,7 @@ func _play() -> void:
 	while t < end and not _cine.skipped and _ran_s < LONGEST_S:
 		await _cine.frame
 		# A slow frame must not jump the film; get_process_delta_time is 0 while it is paused.
-		var next: float = minf(t + minf(get_process_delta_time(), 0.1), end)
+		var next: float = minf(t + minf(get_process_delta_time(), 0.25), end)
 		if t < turn and next >= turn:
 			_hold_picture()
 		t = next
@@ -185,7 +186,7 @@ func _open() -> void:
 	_layer.add_child(box)
 	_vp = SubViewport.new()
 	_vp.world_3d = World3D.new()
-	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until the set stands (_run)
 	_vp.handle_input_locally = false
 	_vp.gui_disable_input = true
 	_vp.scaling_3d_scale = get_viewport().scaling_3d_scale

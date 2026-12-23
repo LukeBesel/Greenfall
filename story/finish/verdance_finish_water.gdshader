@@ -8,6 +8,7 @@ render_mode unshaded, shadows_disabled, cull_back;
 uniform sampler2D mirror : source_color, filter_linear, repeat_disable;
 uniform float clean = 0.0;
 uniform float clock = 0.0;
+uniform float windows = 0.0;  // how far the evening has come: extra strength for lit windows
 uniform vec3 murk : source_color = vec3(0.075, 0.066, 0.052);
 uniform vec3 deep : source_color = vec3(0.012, 0.03, 0.04);
 uniform vec4 swimmers[6];  // xz, heading: the ducks' ripples; w 0 = none
@@ -78,7 +79,12 @@ void fragment() {
 	float scum = smoothstep(0.45, 0.75, vn(site.xz * vec2(0.5, 0.17) + vec2(0.0, clock * 0.03)) * 0.7 + 0.3 * vn(site.xz * vec2(1.9, 0.8)));
 	vec3 skin = murk * (0.7 + 0.9 * scum);
 	vec3 dead = mix(skin, r * vec3(0.8, 0.76, 0.7), clamp(f * 0.55, 0.0, 0.42) * (1.0 - 0.55 * scum));
+	// A lamp still shows in it: the one blue light, drawn long.
+	float cool = max(r.b - max(r.r, 0.1), 0.0);
+	dead += vec3(0.12, 0.45, 1.0) * smoothstep(0.14, 0.5, cool) * 0.55;
 	// The living one: dark and clear, and all sky and windows.
 	vec3 alive = deep + r * mix(0.42, 0.96, clamp(f, 0.0, 1.0));
+	// Lit windows keep their strength in it, over the pale walls they sit in.
+	alive += vec3(1.0, 0.62, 0.26) * smoothstep(0.12, 0.5, r.r - r.b * 1.1) * windows;
 	ALBEDO = mix(dead, alive, clean);
 }

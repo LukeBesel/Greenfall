@@ -129,6 +129,10 @@ func shot_at(t: float) -> int:
 ## Builds everything, a piece a frame. `next` is awaited between pieces (the film's own frame
 ## signal: a wait on the tree would wake a node that is gone when the world is left meanwhile).
 func build(next: Signal) -> void:
+	var t0: int = Time.get_ticks_msec()
+	var step := func(what: String) -> void:
+		if DevHooks.has("vf-times"):  # dev: what the building costs
+			print("[verdance-finish] %5d ms  %s" % [Time.get_ticks_msec() - t0, what])
 	cfg = load_cfg()
 	_low = Settings.quality <= 0
 	_site = Node3D.new()
@@ -146,26 +150,35 @@ func build(next: Signal) -> void:
 	_task = WorkerThreadPool.add_task(_town_arrays, false, "verdance finish town")
 	await next
 	_build_ground()
+	step.call("banks")
 	await next
 	_build_water()
 	await next
+	step.call("water")
 	_build_lamps()
+	step.call("lamps")
 	await next
 	_build_bridges()
+	step.call("bridges")
 	await next
 	_build_plants()
+	step.call("plants")
 	await next
 	_build_trash()
 	await next
+	step.call("trash")
 	_build_cast()
 	_build_animals()
+	step.call("cast")
 	while _task >= 0 and not WorkerThreadPool.is_task_completed(_task):
 		await next
 	_end_task()
+	step.call("the town's arrays")
 	for key: String in _arrays:
 		_town_mesh(key)
 		await next
 	_arrays.clear()
+	step.call("the town")
 	var inv: Transform3D = _site.global_transform.affine_inverse()
 	for m: ShaderMaterial in _plants + _lamps:
 		m.set_shader_parameter("to_site", Projection(inv))
@@ -440,6 +453,14 @@ func _build_lamps() -> void:
 	var heads: Array[Transform3D] = []
 	for x: Transform3D in at:
 		heads.append(x.translated(Vector3.UP * lantern.HEAD_Y))
+	# The bridge's own lanterns, along both its rails. They were not there when it was broken.
+	var over: Array[Transform3D] = []
+	var over_heads: Array[Transform3D] = []
+	for x: float in [-13.0, -6.5, 6.5, 13.0]:
+		for s: float in [-1.0, 1.0]:
+			over.append(Transform3D(Basis.IDENTITY, Vector3(x, BANK_Y + 0.93, BRIDGE_Z + s * 3.05)))
+			over_heads.append(over[-1].translated(Vector3.UP * lantern.HEAD_Y))
+	_after.append(_many("BridgeLanterns", lantern.casing(), over, null))
 	var panes := _shader("verdance_finish_lamp")
 	_lamps.append(panes)
 	_many("LanternPanes", lantern.panes(), heads, panes).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -449,6 +470,8 @@ func _build_lamps() -> void:
 	q.size = Vector2(3.4, 3.4)
 	var h := _many("LanternAir", q, heads, halo)
 	h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_after.append(_many("BridgePanes", lantern.panes(), over_heads, panes))
+	_after.append(_many("BridgeAir", q, over_heads, halo))
 
 
 func _build_bridges() -> void:
@@ -519,7 +542,7 @@ func _build_plants() -> void:
 		_put(grown, ["grass_a", "grass_a", "grass_b"][rng.randi() % 3], u * (1.0 if rng.randf() < 0.45 else -1.0), z, rng.randf_range(0.5, 0.85), rng)
 	for k: int in int(520 * share):
 		var u: float = rng.randf_range(18.2, 24.6)
-		_put(grown, FloraKit.FLOWERS[rng.randi() % FloraKit.FLOWERS.size()], u * (1.0 if rng.randf() < 0.4 else -1.0), 20.0 - 110.0 * pow(rng.randf(), 1.5), rng.randf_range(0.5, 0.8), rng)
+		_put(grown, ["flower_daisy", "flower_poppy", "flower_aster"][rng.randi() % 3], u * (1.0 if rng.randf() < 0.4 else -1.0), 20.0 - 110.0 * pow(rng.randf(), 1.5), rng.randf_range(0.5, 0.8), rng)
 	for k: int in int(230 * share):
 		var u: float = rng.randf_range(18.6, 24.4) if rng.randf() < 0.6 else rng.randf_range(35.2, 36.4)
 		var z: float = rng.randf_range(40.0, -300.0)
@@ -552,7 +575,7 @@ func _put(into: Dictionary, nm: String, u: float, z: float, size: float, rng: Ra
 	if u < 0.0 and u > -26.0 and (Vector2(u, z).distance_to(POD_AT) < 2.7 or Vector2(u, z).distance_to(_lumi_home()) < 1.9):
 		return
 	(into[nm][0] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * size), p))
-	var tint: Color = [Color(1, 0.96, 0.9), Color(1.0, 0.84, 0.5), Color(0.86, 0.78, 1.0)][rng.randi() % 3]
+	var tint: Color = [Color(1, 0.96, 0.9), Color(1.0, 0.72, 0.28), Color(1.0, 0.45, 0.36), Color(0.66, 0.55, 1.0)][rng.randi() % 4]
 	# A packed array inside an array is a copy: put it back.
 	var cols: PackedColorArray = into[nm][1]
 	cols.append(Color(tint.r, tint.g, tint.b, rng.randf()))
@@ -601,11 +624,11 @@ func _build_cast() -> void:
 	_pod.rotation = Vector3(0.05, deg_to_rad(-115.0), -0.07)
 	_site.add_child(_pod)
 	_pod_light = OmniLight3D.new()
-	_pod_light.light_color = Color(0.36, 0.72, 1.0)
+	_pod_light.light_color = Color(0.16, 0.5, 1.0)
 	_pod_light.omni_range = 7.0
 	_pod_light.position = Vector3(0.0, 0.16, 0.0)
 	_pod.add_child(_pod_light)
-	# The light itself, on the pod's skirt towards the river.
+	# The light itself, under the hull.
 	_pod_glow = MeshInstance3D.new()
 	var lens := SphereMesh.new()
 	lens.radius = 0.11
@@ -613,10 +636,11 @@ func _build_cast() -> void:
 	_pod_glow.mesh = lens
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color(0.5, 1.3, 2.6)
+	m.albedo_color = Color(0.25, 0.95, 3.0)
 	_pod_glow.material_override = m
-	_site.add_child(_pod_glow)
-	_pod_glow.position = Vector3(POD_AT.x + 1.05, bank_h(POD_AT.x) + 0.2, POD_AT.y + 0.35)
+	_pod.add_child(_pod_glow)
+	_pod_glow.position = Vector3(0.0, 0.3, 0.0)
+	_before.append(_pod_glow)
 	lumi_stand = Stand.new()
 	lumi_stand.name = "LumiStand"
 	_site.add_child(lumi_stand)
@@ -793,7 +817,7 @@ func _move_animals(t: float) -> void:
 	var at: PackedVector4Array = PackedVector4Array()
 	for i: int in 6:
 		# A loose line of ducks crossing the lit water of the fourth shot.
-		var s: float = t - 23.5 - 1.35 * i - 0.5 * sin(i * 2.4)
+		var s: float = t - 21.0 - 3.1 * i - 0.5 * sin(i * 2.4)
 		var p := Vector2(-1.5 + 0.42 * s + 0.7 * sin(i * 1.9), -15.0 - 0.16 * s + 0.55 * cos(i * 2.7))
 		var dir := Vector2(0.42, -0.16).normalized()
 		var bob: float = 0.008 * sin(t * 2.0 + i)
@@ -805,11 +829,11 @@ func _move_animals(t: float) -> void:
 	for i: int in 9:
 		# A wedge of ducks going home over the roofs in the last shot.
 		var arm: float = ceilf(i * 0.5) * (1.0 if i % 2 == 0 else -1.0)
-		var dir := Vector3(0.62, 0.02, -0.78).normalized()
+		var dir := Vector3(0.12, 0.03, -1.0).normalized()
 		var side := dir.cross(Vector3.UP).normalized()
-		var p := Vector3(-34.0, 24.0, -66.0) + dir * (7.0 * (t - 33.0) - absf(arm) * 1.9) + side * arm * 1.7
+		var p := Vector3(-9.0, 21.0, -80.0) + dir * (4.5 * (t - 33.0) - absf(arm) * 1.9) + side * arm * 1.7
 		p.y += 0.25 * sin(t * 1.1 + i)
-		_birds.set_instance_transform(i, Transform3D(Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * 2.0), p))
+		_birds.set_instance_transform(i, Transform3D(Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * 2.4), p))
 		_birds.set_instance_custom_data(i, Fauna.pack_custom(t * 13.0 + i * 1.3, 0.8, 0.0, 0.0, 0, 0.0))
 
 
@@ -825,7 +849,10 @@ func _shoot(t: float) -> void:
 	var end: float = float(shots[i + 1]["at"]) if i + 1 < shots.size() else float(cfg["end"])
 	var u: float = clampf((t - start) / float(s.get("settle_s", end - start)), 0.0, 1.0)
 	var k: float = lerpf(u, smoothstep(0.0, 1.0, u), 0.8)
+	# A rising camera looks up ahead first, or it would stare down at the water on its way.
+	var look_k: float = 1.0 - pow(1.0 - k, 2.6) if s.has("via") else k
 	if Settings.reduced_motion:
+		look_k = 1.0
 		k = 1.0  # every shot stands still where its move would have ended
 	var a: Vector3 = _v(s["from"])
 	var b: Vector3 = _v(s["to"])
@@ -834,7 +861,7 @@ func _shoot(t: float) -> void:
 		var v: Vector3 = _v(s["via"])
 		p = a.lerp(v, k).lerp(v.lerp(b, k), k)
 	var fov: Array = s["fov"]
-	view(p, _v(s["look_from"]).lerp(_v(s["look_to"]), k), lerpf(float(fov[0]), float(fov[1]), k))
+	view(p, _v(s["look_from"]).lerp(_v(s["look_to"]), look_k), lerpf(float(fov[0]), float(fov[1]), k))
 
 
 ## Camera at `pos` looking at `look` (set metres), and the one under the water with it.
@@ -863,6 +890,14 @@ func _air(t: float, alive: bool) -> void:
 	sky_director.spin = SkyDirector.spin_for_local_time(track(cfg["hour"], t), _site.global_position)
 	_keep_hour(func() -> void: sky_director._apply_sphere())
 	_env.adjustment_brightness = 1.0 if alive else float(grey["brightness"])
+	var dim: float = track(cfg["dim"], t)
+	_env.ambient_light_energy *= dim
+	for l: DirectionalLight3D in [sky_director.moon, sky_director.companion]:
+		if l:
+			l.light_energy *= dim
+	var glow: float = track(cfg["glow"], t)
+	_town.set_shader_parameter("life_night", glow)
+	_water.set_shader_parameter("windows", (glow - 1.0) * 1.1)
 	if not alive:  # the director writes saturation and fog afresh each time
 		_env.adjustment_saturation *= float(grey["saturation"])
 		_env.fog_density *= float(grey["fog"])

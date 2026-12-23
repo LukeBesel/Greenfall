@@ -12,8 +12,11 @@ extends Node3D
 
 ## What the show asks of a world (story/cine.gd): nothing is there, so nothing is handed back.
 class Stage extends Node3D:
-	var hud: Control = null
+	var hud := CanvasLayer.new()
 	var music: Node = null
+
+	func _init() -> void:
+		add_child(hud)
 
 
 var _dir: String = ""
@@ -31,7 +34,9 @@ func _ready() -> void:
 		DirAccess.make_dir_recursive_absolute(_dir)
 	var stage := Stage.new()
 	add_child(stage)
-	add_child(Subtitles.new())
+	var subs := Subtitles.new()
+	subs.world = stage
+	stage.add_child(subs)
 	_show = VerdanceFinish.hook(stage, {"lumi": stage}) as VerdanceFinish
 	_show.finished.connect(func() -> void: get_tree().quit())
 
