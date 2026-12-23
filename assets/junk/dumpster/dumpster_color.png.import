@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crmfq1bu7tmbi"
-path.bptc="res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.bptc.ctex"
-path.astc="res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.astc.ctex"
+path.s3tc="res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.s3tc.ctex"
+path.etc2="res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/dumpster/dumpster_color.png"
-dest_files=["res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.bptc.ctex", "res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.astc.ctex"]
+dest_files=["res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.s3tc.ctex", "res://.godot/imported/dumpster_color.png-e38e421b63166a799b90a8536659008a.etc2.ctex"]
 
 [params]
 

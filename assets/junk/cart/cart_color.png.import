@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5q7soh6o4ml"
-path.bptc="res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.bptc.ctex"
-path.astc="res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.astc.ctex"
+path.s3tc="res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.s3tc.ctex"
+path.etc2="res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/cart/cart_color.png"
-dest_files=["res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.bptc.ctex", "res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.astc.ctex"]
+dest_files=["res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.s3tc.ctex", "res://.godot/imported/cart_color.png-2918bcf5b66d499002b0e5922f427c6c.etc2.ctex"]
 
 [params]
 

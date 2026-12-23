@@ -12,6 +12,8 @@ const BIOMES: Array[String] = ["rustlands", "sprawl", "neon_coast", "fungal_mars
 ## ordinary hubs so existing hub indices never move. kind id -> hub index.
 const FRONTIER_KINDS: Array[String] = ["dust_flats", "frozen_port", "sunken_city", "cradle_returns"]
 const FRONTIER_BIOMES: Array[String] = ["dust_flats", "frozen_port", "sunken_city", "cradle_landing"]
+## Biomes with no set of their own in data/junk.json, which names the others.
+const PLAIN_BIOMES: Dictionary = {"sprawl": "Sprawl", "old_capital": "Old Capital", "lake": "Lake"}  # l10n
 
 var grid: GeoSphere
 var seed_value: int
@@ -39,6 +41,13 @@ func _init(p_seed: int = 4471, level: int = 6, hex_radius_m: float = 10.0, p_gri
 	grid = p_grid if p_grid else GeoSphere.cached(level)  # [orbB] any-frequency globes pass their grid
 	var cell_area: float = 2.598 * hex_radius_m * hex_radius_m
 	radius_m = sqrt(cell_area * grid.cell_count() / (4.0 * PI))
+
+
+## The biome's name as the player reads it, in their language.
+static func biome_name(b: int) -> String:
+	var id: String = BIOMES[b]
+	var known: Dictionary = Economy.biome_sets.get(id, {})
+	return TranslationServer.translate(str(known.get("name", PLAIN_BIOMES.get(id, id.capitalize()))))
 
 
 func cell_count() -> int:

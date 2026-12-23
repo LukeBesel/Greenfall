@@ -419,15 +419,22 @@ static func stamp(data: PackedByteArray, at: Vector2, r: float) -> void:
 	var x1: int = mini(TEX - 1, int(ceil(cx + rp + 1.0)))
 	var y0: int = maxi(0, int(floor(cy - rp - 1.0)))
 	var y1: int = mini(TEX - 1, int(ceil(cy + rp + 1.0)))
+	var out2: float = (rp + 0.75) * (rp + 0.75)  # nothing is drawn from here out
 	for y: int in range(y0, y1 + 1):
 		var dy: float = float(y) + 0.5 - cy
-		var row: int = y * TEX
+		var dy2: float = dy * dy
+		if dy2 >= out2:
+			continue
+		var idx: int = (y * TEX + x0) * stride
 		for x: int in range(x0, x1 + 1):
-			var dx: float = float(x) + 0.5 - cx
-			var v: int = int(clampf((rp - sqrt(dx * dx + dy * dy)) / 1.5 + 0.5, 0.0, 1.0) * 255.0)
-			var idx: int = (row + x) * stride
-			if v > data[idx]:
-				data[idx] = v
+			if data[idx] < 255:
+				var dx: float = float(x) + 0.5 - cx
+				var d2: float = dx * dx + dy2
+				if d2 < out2:
+					var v: int = int(minf((rp - sqrt(d2)) / 1.5 + 0.5, 1.0) * 255.0)
+					if v > data[idx]:
+						data[idx] = v
+			idx += stride
 
 
 ## How swept the map says a world point is (0..1); -1 outside the map. For checks.

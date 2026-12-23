@@ -723,7 +723,7 @@ func _build_gameplay(p: VBoxContainer) -> void:
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
 		Settings.show_control_hints = on)
-	_cycler(p, tr("HUD"), [tr("Full"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
+	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
 
 

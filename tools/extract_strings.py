@@ -48,6 +48,8 @@ JSON_RULES: dict[str, dict] = {
                                 "gave_text", "full", "why"}},
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
+    "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "treasures.json": {"keys": COMMON_KEYS | {"note", "done"}},  # [treasures] the finds' notes and the set letter
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)

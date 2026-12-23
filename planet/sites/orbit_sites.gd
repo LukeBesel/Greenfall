@@ -447,7 +447,7 @@ func site_name(i: int) -> String:
 		var cell: int = pl.hubs[int(_site_hub[i])]
 		if pl.city[cell] >= 0:
 			return tr(str(pl.cities[pl.city[cell]]["name"]))
-		return tr("%s site") % PlanetData.BIOMES[pl.biome[cell]].capitalize().replace("_", " ")
+		return tr("%s site") % PlanetData.biome_name(pl.biome[cell])
 	return tr("Base %d") % i
 
 

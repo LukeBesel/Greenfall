@@ -1,6 +1,8 @@
 extends Button
 ## Labels only. Dim tabs are locked.
 
+const WIDTH: float = 92.0
+
 
 func _init(id: String, title: String, available: bool) -> void:
 	set_meta("who", id)
@@ -8,7 +10,7 @@ func _init(id: String, title: String, available: bool) -> void:
 	disabled = not available
 	focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
 	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	custom_minimum_size = Vector2(92, 34)
+	custom_minimum_size = Vector2(WIDTH, 34)
 	add_theme_font_override("font", Inst.strong())
 	add_theme_font_size_override("font_size", 16)
 	add_theme_color_override("font_disabled_color", Inst.MUTED)
