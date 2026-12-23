@@ -2132,27 +2132,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:546
+#: scenes/slice_orbit.gd:550
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:568 ui/objective_card.gd:840
+#: scenes/slice_orbit.gd:572 ui/objective_card.gd:840
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:242 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:242 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:243 ui/hud.gd:810
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:243 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1250
+#: scenes/slice_orbit.gd:1254
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1384 systems/camp/camp.gd:288
+#: scenes/slice_orbit.gd:1388 systems/camp/camp.gd:288
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 

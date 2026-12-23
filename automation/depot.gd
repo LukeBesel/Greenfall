@@ -157,6 +157,7 @@ func set_standing(on: bool, animate: bool = false) -> void:
 		if n:
 			n.scale = Vector3(1, 0.05, 1)
 			rise.tween_property(n, "scale", Vector3.ONE, 0.6)
+	power_up()
 
 
 ## The marked spot covers the scale's place and the bin's, and faces the way the scale does.
