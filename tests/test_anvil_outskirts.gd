@@ -226,6 +226,7 @@ func test_plan_tells_the_story_in_the_right_places() -> void:
 	assert_gte(int(count.get("pipeline", 0)), 6)
 	assert_gte(int(count.get("cottage_row", 0)), 2)
 	assert_gte(int(count.get("pylon_row", 0)), 4)
+	assert_gte(int(count.get("signal_box", 0)), 1, "a signal box stands by the line near a base")
 	assert_gte(count.size(), 10, "at least ten kinds of piece between two bases")
 
 
@@ -259,3 +260,175 @@ func test_links_join_each_base_to_its_nearest() -> void:
 	for pair: Vector2i in l:
 		assert_lt(pair.x, pair.y, "lower index first")
 	assert_eq(str(l), str(O.links(pts, 1)))
+
+
+# --- The land on a globe (anvil_outskirts_field.gd, the game's "outskirts" hook) ------------------
+
+var _g_grid: SphereGrid
+var _g_terrain: SphereTerrain
+
+
+## A small globe with three bases (two of them close, so their ways meet), a stub of what
+## OrbitSites hands the hook.
+func _ctx(seed_v: int = 77, water: bool = false) -> Dictionary:
+	if _g_grid == null:
+		_g_grid = SphereGrid.for_freq(64, GlobeSpec.HEX_M)
+	var grid: SphereGrid = _g_grid
+	var terrain := SphereTerrain.new(grid, 7)
+	_g_terrain = terrain
+	var cells := SphereCells.new(grid.cell_count())
+	cells.junk.fill(1.0)
+	var hubs: Array[Vector3] = []
+	var a := Vector3(0.2, 0.9, 0.3).normalized()
+	var f: Basis = SphereGrid.frame(a)
+	for off: Vector2 in [Vector2.ZERO, Vector2(520, 0), Vector2(430, 300)]:
+		var c: int = grid.cell_at((a * terrain.R + f.x * off.x + f.z * off.y).normalized())
+		var s: Dictionary = terrain.reserve_site(c, 82.0, 40.0)
+		for sc: int in s["cells"]:
+			cells.set_flag(sc, SphereCells.F_SITE)
+		hubs.append(grid.centers[c])
+	if water:
+		for wc: int in grid.cells_within((hubs[0] + hubs[1]).normalized(), 45.0):
+			cells.state[wc] = 5
+	var focus := Node3D.new()
+	add_child_autofree(focus)
+	focus.global_position = hubs[0] * terrain.R
+	var site := {"transform": Transform3D(SphereGrid.frame(hubs[0]), hubs[0] * terrain.R)}
+	return {"planet": "anvil", "grid": grid, "terrain": terrain, "cells": cells, "hubs": hubs, "seed": seed_v,
+		"keep_out": YardKeepOut.for_ground(site, terrain), "focus": focus, "prewarm": false}
+
+
+func _field(ctx: Dictionary) -> AnvilOutskirtsField:
+	var host: Node3D = add_child_autofree(Node3D.new())
+	var field: AnvilOutskirtsField = O.hook(host, ctx) as AnvilOutskirtsField
+	if field:
+		field.set_process(false)
+		for i: int in field.links.size():
+			field._finish(i)
+	return field
+
+
+func test_the_hook_gives_the_game_a_node_with_the_hinterland_calls() -> void:
+	var ctx: Dictionary = _ctx()
+	var host: Node3D = add_child_autofree(Node3D.new())
+	var node: Node3D = load("res://planet/planets/anvil/hooks.gd").call("outskirts", host, ctx)
+	assert_not_null(node)
+	assert_eq(node.get_parent(), host)
+	assert_true(node.has_signal("keep_out_late"))
+	assert_true(node.has_method("is_track_cell"))
+	assert_true(node.has_method("ensure_decided"))
+	assert_null(O.hook(host, {"grid": ctx["grid"], "terrain": ctx["terrain"], "cells": ctx["cells"], "hubs": [Vector3.UP]}), "one base: no land between")
+	assert_null(O.hook(host, {}), "no globe: nothing")
+
+
+func test_junk_about_to_be_laid_gets_its_way_planned_first() -> void:
+	var ctx: Dictionary = _ctx()
+	var host: Node3D = add_child_autofree(Node3D.new())
+	var field: AnvilOutskirtsField = O.hook(host, ctx)
+	field.set_process(false)
+	assert_eq(field.all_pieces().size(), 0, "nothing is planned until asked")
+	var hubs: Array = ctx["hubs"]
+	var grid: SphereGrid = ctx["grid"]
+	field.ensure_decided(grid.cell_at(((hubs[0] as Vector3) + (hubs[1] as Vector3)).normalized()))
+	assert_gt(field.all_pieces().size(), 10, "the way through that cell is laid")
+	var ko: YardKeepOut = ctx["keep_out"]
+	for p: AnvilOutskirtsField.Piece in field.all_pieces():
+		var d: Vector3 = p.xf.origin.normalized()
+		assert_true(ko.blocks(d), p.piece + " keeps junk off its ground")
+		assert_eq(ko.in_building(d), not O.LINE.has(p.piece), p.piece + ": only line pieces may be walked across")
+		assert_true(field.is_track_cell(grid.cell_at(d)), p.piece + ": no mound under it")
+
+
+func test_the_land_hangs_on_the_bases_and_the_seed() -> void:
+	var one: AnvilOutskirtsField = _field(_ctx(77))
+	var two: AnvilOutskirtsField = _field(_ctx(77))
+	var other: AnvilOutskirtsField = _field(_ctx(78))
+	assert_eq(one.links.size(), 3, "three bases, each to its two nearest")
+	var a: Array = one.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
+	var b: Array = two.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
+	var c: Array = other.all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
+	assert_gt(a.size(), 40)
+	assert_eq(a, b, "same bases and seed: the same land")
+	assert_ne(a, c, "another seed: other land")
+	# A save keeps the hexes that lie wholly under a piece as building ground (F_HUB): the same
+	# land must stand after the load.
+	var ctx: Dictionary = _ctx(77)
+	var cells: SphereCells = ctx["cells"]
+	var grid: SphereGrid = ctx["grid"]
+	for p: AnvilOutskirtsField.Piece in one.all_pieces():
+		cells.set_flag(grid.cell_at(p.xf.origin), SphereCells.F_HUB)
+	var loaded: Array = _field(ctx).all_pieces().map(func(p: AnvilOutskirtsField.Piece) -> Array: return [p.piece, p.xf])
+	assert_eq(loaded, a, "after a save and load: the same land")
+
+
+func test_pieces_stand_on_fit_ground_clear_of_bases_water_and_each_other() -> void:
+	var ctx: Dictionary = _ctx(77, true)
+	var field: AnvilOutskirtsField = _field(ctx)
+	var grid: SphereGrid = ctx["grid"]
+	var cells: SphereCells = ctx["cells"]
+	var terrain: SphereTerrain = ctx["terrain"]
+	var all: Array[AnvilOutskirtsField.Piece] = field.all_pieces()
+	assert_gt(all.size(), 30)
+	assert_gt(int(field.stats["dropped"]), 0, "the lake and the meeting ways cost some pieces")
+	for p: AnvilOutskirtsField.Piece in all:
+		var d: Vector3 = p.xf.origin.normalized()
+		for h: Vector3 in ctx["hubs"]:
+			assert_gt(h.angle_to(d) * terrain.R, 122.0, p.piece + " is off every base's ground")
+		for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1), Vector2.ZERO]:
+			var cd: Vector3 = (p.xf * Vector3(q.x * p.size.x * 0.5, 0, q.y * p.size.y * 0.5)).normalized()
+			var cell: int = grid.cell_at(cd)
+			assert_ne(cells.state[cell], 5, p.piece + " is not in water")
+			assert_false(cells.has_flag(cell, SphereCells.F_SITE), p.piece + " is not on a base's cells")
+			var over: float = terrain.height(cd) - (((p.xf * Vector3(q.x * p.size.x * 0.5, 0, q.y * p.size.y * 0.5)).length()) - terrain.R)
+			assert_between(over, -O.SINK_M, 0.45, p.piece + " sits on the ground (ground over its floor, m)")
+		assert_gt(p.xf.basis.y.dot(d), cos(0.24), p.piece + " stands nearly upright")
+	var worst: float = INF
+	for i: int in all.size():
+		for j: int in i:
+			if all[i].link == all[j].link or all[i].xf.origin.distance_to(all[j].xf.origin) > 60.0:
+				continue
+			worst = minf(worst, AnvilOutskirtsField.gap(all[i], all[j]))
+	assert_gte(worst, O.PLAN_GAP_M - 0.05, "pieces of two ways that meet keep apart")
+
+
+func test_pieces_recover_with_the_land_and_collide_only_near_lumi() -> void:
+	var ctx: Dictionary = _ctx()
+	var field: AnvilOutskirtsField = _field(ctx)
+	var cells: SphereCells = ctx["cells"]
+	var grid: SphereGrid = ctx["grid"]
+	var focus: Node3D = ctx["focus"]
+	var p: AnvilOutskirtsField.Piece
+	for q: AnvilOutskirtsField.Piece in field.all_pieces():
+		if q.piece == "cottage_row":
+			p = q
+			break
+	assert_not_null(p, "a cottage row stands somewhere")
+	if p == null:
+		return
+	focus.global_position = p.xf.origin + p.xf.basis.z * 20.0
+	for k: int in 400:  # the frames it takes: meshes one a frame, then the draw lists
+		if not field._warm.is_empty():
+			field._warm_one()
+		elif field._dirty or field._last_pos == Vector3.INF:
+			field._rebuild(focus.global_position)
+		else:
+			break
+	assert_eq(p.band, O.DERELICT)
+	assert_true(field._shapes.has(p), "boxes near Lumi")
+	assert_gt(int(field.stats["near"]), 0)
+	assert_gt(int(field.stats["far"]), 0, "far copies past %d m" % int(AnvilOutskirtsField.NEAR_M))
+	for q2: Variant in field._shapes:
+		assert_lt((q2 as AnvilOutskirtsField.Piece).xf.origin.distance_to(focus.global_position), AnvilOutskirtsField.COLLIDE_M + 20.0, "no boxes far from Lumi")
+	assert_almost_eq(field.restoration(p), 0.0, 0.01)
+	var rebuilds: int = int(field.stats["rebuilds"])
+	for k2: int in 200:
+		field._recover()
+	assert_false(field._dirty, "nothing cleaned: nothing rebuilt")
+	for c: int in grid.cells_within(p.xf.origin.normalized(), 80.0):
+		cells.junk[c] = 0.0
+	assert_almost_eq(field.restoration(p), 1.0, 0.01)
+	for k3: int in 200:
+		field._recover()
+	assert_eq(p.band, O.RESTORED, "cleaned land restores the piece")
+	assert_true(field._dirty, "its look is drawn again")
+	assert_eq(int(field.stats["rebuilds"]), rebuilds)

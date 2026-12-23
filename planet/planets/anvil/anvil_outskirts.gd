@@ -2,7 +2,7 @@ class_name AnvilOutskirts
 extends RefCounted
 ## [anvil-outskirts] The foundry land between Anvil's bases: what the Ledger left behind on the
 ## way from one works to the next. Self-contained (reads the Anvil kit, edits nothing shared), so
-## a shared "land between prefab bases" layer can use it with four calls:
+## the game's layer for the globe (anvil_outskirts_field.gd, made by hook() below) uses it with four calls:
 ##
 ##   AnvilOutskirts.plan(dist_m, seed, base_r_a, base_r_b)   pure data: which piece goes where
 ##   AnvilOutskirts.place(a, b, entry, radius)               entry -> Transform3D (flat or globe)
@@ -39,19 +39,19 @@ extends RefCounted
 ## stand on it. opts {"far": true} drops bolts, braces, plants, glass and litter for distant
 ## copies. Worst variant, triangles near / far (preview: --outskirts-stats):
 ##                    derelict       mended         restored
-##   ore_rail          608 /  166     866 /  166    1748 /  166
-##   derailed_wagon   4758 /  342    4992 /  284    6762 /  308
+##   ore_rail          596 /  166     866 /  166    1748 /  166
+##   derailed_wagon   4746 /  342    4992 /  284    6762 /  308
 ##   pipeline          756 /  236     918 /  236    1422 /  236
 ##   leaking_joint    1640 /  516    1756 /  548    3194 /  516
 ##   concrete_road    1860 /  292    2286 /  316    3462 /  364
 ##   lorry_shell      3364 /  616    4002 /  716    5858 /  752
 ##   pylon_row        2562 / 1090    2856 /  904    3640 /  968
 ##   slag_heap        4342 / 2100    5164 / 2100    7006 / 2208
-##   cottage_row      2270 /  268    2826 /  292    6576 /  292
-##   pump_shed        4872 /  192    4994 /  192    5762 /  192
-##   scrap_yard       4420 /  444    3996 /  444    4026 /  552
+##   cottage_row      3374 /  268    3186 /  292    6576 /  292
+##   pump_shed        5220 /  192    5054 /  192    5762 /  192
+##   scrap_yard       4684 /  444    3996 /  444    4026 /  552
 ##   settling_pond    1272 /  148    1188 /  168    3036 /  148
-##   signal_box       2092 /  258    2370 /  258    3000 /  258
+##   signal_box       2440 /  258    2430 /  258    3000 /  258
 ##   chimney_stump     616 /  464     976 /  464    2238 /  496
 ##   notice_board      120 /  108     294 /  108     786 /  216
 ## A whole 360 m way between two bases (29 pieces) is about 51k triangles derelict and 100k
@@ -102,7 +102,7 @@ const OUT_PALETTE: Dictionary = {"main": "#5b4c44", "accent": "#8e3a2c", "pipe":
 const PALETTE: Dictionary = {"dust": [0.56, 0.2, 0.1], "soot": [0.06, 0.05, 0.045], "lichen": [0.44, 0.54, 0.3],
 	"redleaf": [0.62, 0.12, 0.1], "green": [0.3, 0.52, 0.2], "line": [1.0, 0.88, 0.7]}
 const RUSTS: Array[String] = ["paint:main", "paint:accent", "paint:pipe", "paint:pole", "paint:rail"]
-const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron"]
+const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet"]
 const HUB_KEYS: Array[String] = ["brick", "roofing", "slate", "cobble", "water"]
 
 static var _cache: Dictionary = {}
@@ -285,6 +285,11 @@ static func built(piece: String, seed_v: int, restoration: float, far: bool = fa
 	return bt
 
 
+## Whether that look's mesh is already made (built() would not have to build it).
+static func is_built(piece: String, seed_v: int, restoration: float, far: bool = false) -> bool:
+	return _cache.has("%s:%d:%d:%d" % [piece, band(restoration), 1 if far else 0, absi(seed_v) % VARIANTS])
+
+
 static func clear_cache() -> void:
 	_cache.clear()
 	_mats.clear()
@@ -311,6 +316,9 @@ static func mat(key: String, soot: bool) -> Material:
 	match key:
 		"brick", "roofing", "slate", "cobble", "water":
 			m = AnvilHubs.mat(id)
+		"sheet":
+			# Fence sheet: old corrugated iron in every look (clean roofing read as new cream panels).
+			m = AnvilHubs.mat("roofing_soot")
 		"iron":
 			m = AssetLib.pbr_material("rusty_metal_02", 0.5, Color(0.6, 0.42, 0.34), true)
 			(m as StandardMaterial3D).metallic = 0.25
@@ -450,8 +458,18 @@ static func _track(c: Ctx, a: Vector3, e: Vector3) -> void:
 	var side := Vector3(-d.z, 0, d.x).normalized()
 	var n: int = maxi(1, int(d.length() / (2.7 if c.far else 0.9)))
 	var basis := Basis(side, Vector3.UP, side.cross(Vector3.UP))
+	var jr := RandomNumberGenerator.new()  # its own, so the near and far copies still agree on the rest
+	jr.seed = c.rng.seed + 7919
 	for k: int in n:
-		c.bx("concrete", Vector3(2.0, 0.16, 0.3), Transform3D(basis, a + d * ((k + 0.5) / n) + Vector3(0, 0.08, 0)))
+		var sb: Basis = basis
+		var at: Vector3 = a + d * ((k + 0.5) / n) + Vector3(0, 0.08, 0)
+		if c.derelict and not c.far:
+			# Nobody has packed this line for years: sleepers have crept, a few have rotted out.
+			if jr.randf() < 0.07:
+				continue
+			sb = Basis(Vector3.UP, jr.randf_range(-0.07, 0.07)) * basis
+			at += side * jr.randf_range(-0.09, 0.09) - Vector3(0, jr.randf_range(0.0, 0.05), 0)
+		c.bx("concrete", Vector3(2.0, 0.16, 0.3), Transform3D(sb, at))
 	for sx: float in [-0.62, 0.62]:
 		c.rod("steel", a + side * sx + Vector3(0, 0.22, 0), e + side * sx + Vector3(0, 0.22, 0), 0.06, 6)
 
@@ -470,6 +488,19 @@ static func _window(c: Ctx, t: Transform3D, size: Vector2, boarded: bool) -> voi
 	else:
 		c.b.add("sash", KitMesh.quad(size - Vector2(0.14, 0.14)), t * x(Vector3(0, 0, 0.05)))
 		c.bx("paint:main", Vector3(size.x - 0.1, 0.06, 0.06), t * x(Vector3(0, 0, 0.05)))
+
+
+## Fallen brick and wind-drifted slag along the foot of a wall (t: the middle of the wall's foot,
+## +X along it, +Z away from it): what stops a building reading as a box set on the ground. Thick
+## while derelict, swept to a few stones when mended, gone when restored.
+static func _rubble(c: Ctx, t: Transform3D, length: float) -> void:
+	if c.far or c.restored:
+		return
+	var n: int = int(length / (1.5 if c.derelict else 4.0))
+	for k: int in n:
+		var sc := Vector3(c.rng.randf_range(0.35, 0.95), c.rng.randf_range(0.14, 0.38), c.rng.randf_range(0.3, 0.6))
+		var o := Vector3(c.rng.randf_range(-0.5, 0.5) * length, -0.04, c.rng.randf_range(0.05, 0.55))
+		c.b.add("slag" if k % 3 != 0 else "brick", KitMesh.pebble(k % 4), t * Transform3D(Basis(Vector3.UP, c.rng.randf() * TAU) * Basis.from_scale(sc), o))
 
 
 ## A small brick building on t (front +Z): plinth, walls, a gable roof along x or a flat roof
@@ -507,6 +538,13 @@ static func _hut(c: Ctx, t: Transform3D, size: Vector3, opts: Dictionary = {}) -
 		if not c.far:
 			c.bx("concrete", Vector3(w + 0.24, 0.1, d + 0.24), t * x(Vector3(0, h + 0.65, 0)))
 			c.bx("brick", Vector3(w - 0.5, 0.12, d - 0.5), t * x(Vector3(0, h + 0.62, 0)))
+	# (After everything seeded above, on its own generator: the windows keep their boards.)
+	var keep: int = c.rng.state
+	_rubble(c, t * x(Vector3(0, 0, d * 0.5 + 0.15)), w)
+	_rubble(c, t * x(Vector3(0, 0, -d * 0.5 - 0.15), Vector3(0, 180, 0)), w)
+	_rubble(c, t * x(Vector3(w * 0.5 + 0.15, 0, 0), Vector3(0, 90, 0)), d)
+	_rubble(c, t * x(Vector3(-w * 0.5 - 0.15, 0, 0), Vector3(0, -90, 0)), d)
+	c.rng.state = keep
 	var win_size: Vector2 = opts.get("win_size", Vector2(0.9, 1.1))
 	var win_y: float = float(opts.get("win_y", h * 0.58))
 	for wx: float in opts.get("win", []):
@@ -848,6 +886,9 @@ static func _p_leaking_joint(c: Ctx) -> void:
 static func _road(c: Ctx, length: float) -> void:
 	var b: KitMesh.Builder = c.b
 	var nx: int = int(length / 4.0)
+	# The hardcore the slabs were laid on, down into the ground: on a rise or a dip the road
+	# stands on its bed (the slabs alone are 0.44 m thick and showed daylight under their ends).
+	b.add("ballast", AnvilHubs.prism(PackedVector2Array([Vector2(-3.5, -1.15), Vector2(3.5, -1.15), Vector2(2.95, -0.2), Vector2(-2.95, -0.2)]), length), Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO))
 	for k: int in nx:
 		for sz: float in [-1.0, 1.0]:
 			var p := Vector3(-length * 0.5 + 2.0 + k * 4.0, -0.12, sz * 1.31)
@@ -1163,7 +1204,7 @@ static func _p_pump_shed(c: Ctx) -> void:
 
 
 static func _sheet(c: Ctx, px: float, pz: float, w: float, lean: float, yaw: float = 0.0) -> void:
-	c.bx("roofing", Vector3(w - 0.06, 2.1, 0.05), x(Vector3(px, 1.1, pz), Vector3(lean, yaw, c.rng.randf_range(-1.2, 1.2) if not c.restored else 0.0)), 0.01)
+	c.bx("sheet", Vector3(w - 0.06, 2.1, 0.05), x(Vector3(px, 1.1, pz), Vector3(lean, yaw, c.rng.randf_range(-1.2, 1.2) if not c.restored else 0.0)), 0.01)
 
 
 static func _fence(c: Ctx, x0: float, x1: float) -> void:
@@ -1176,7 +1217,7 @@ static func _fence(c: Ctx, x0: float, x1: float) -> void:
 		var roll: float = c.rng.randf()
 		if c.derelict and roll < 0.22:
 			# A sheet down in front of its bay.
-			c.bx("roofing", Vector3(w - 0.1, 0.05, 2.1), x(Vector3(x0 + (k + 0.5) * w, 0.05, 1.2), Vector3(0, c.rng.randf_range(-14, 14), 0)), 0.01)
+			c.bx("sheet", Vector3(w - 0.1, 0.05, 2.1), x(Vector3(x0 + (k + 0.5) * w, 0.05, 1.2), Vector3(0, c.rng.randf_range(-14, 14), 0)), 0.01)
 			continue
 		_sheet(c, x0 + (k + 0.5) * w, 0.06, w, (c.rng.randf_range(4, 11) if roll < 0.5 else 0.0) if c.derelict else 0.0)
 	if not c.far:
@@ -1364,7 +1405,8 @@ static func _p_chimney_stump(c: Ctx) -> void:
 	var sides: int = 8
 	var h: float = 6.2 + c.variant * 0.5
 	var t: Transform3D = x(Vector3(sx, 0, 0), Vector3(0, 22.5, 0))
-	c.cyl("concrete", 2.6, 1.9, t * x(Vector3(0, -1.0, 0)), 0.12, sides)
+	# (A brick plinth: a plain concrete drum read as a white tub once the land was restored.)
+	b.add("brick", KitMesh.lathe(PackedVector3Array([Vector3(2.6, -1.0, 0), Vector3(2.6, 0.7, 0), Vector3(2.12, 0.98, 0)]), sides), t)
 	var prof := PackedVector3Array([Vector3(0, 0.9, 0), Vector3(2.15, 0.9, 1), Vector3(2.05, 1.3, 0), Vector3(1.78, h, 0), Vector3(1.78, h + 0.01, 1), Vector3(1.3, h + 0.01, 1), Vector3(1.3, h - 2.4, 0), Vector3(0, h - 2.4, 0)])
 	b.add("brick", KitMesh.lathe(prof, sides), t)
 	# The broken top: courses standing to different heights round the rim.
@@ -1462,8 +1504,8 @@ static func plan(dist_m: float, seed_v: int, base_r_a: float = 75.0, base_r_b: f
 	var n: int = int((s1 - s0) / LINE_STEP)
 	var lead: float = s0 + ((s1 - s0) - n * LINE_STEP) * 0.5 + LINE_STEP * 0.5
 	var used: Array = []  # [centre: Vector2 (along, side), half: Vector2, yaw]
-	# The ore line, the whole way; one wagon came off about every 200 m.
-	var wagon_every: int = 8
+	# The ore line, the whole way; one wagon came off about every 400 m.
+	var wagon_every: int = 16
 	var wagon_at: int = rng.randi_range(mini(3, n - 1), mini(wagon_every, n) - 1) if n > 2 else -1
 	for k: int in n:
 		var piece: String = "derailed_wagon" if (k - wagon_at) % wagon_every == 0 and k >= wagon_at and wagon_at >= 0 else "ore_rail"
@@ -1490,7 +1532,7 @@ static func plan(dist_m: float, seed_v: int, base_r_a: float = 75.0, base_r_b: f
 		var from: float = s0 if end2 == 0 else s1
 		var span: float = minf(NEAR_M, (s1 - s0) * 0.5)
 		_try(out, used, "notice_board", from + sgn * 4.0, -(CLEAR_M + 1.0), 0.0, rng, "near", s0, s1)
-		_try(out, used, "signal_box", from + sgn * minf(34.0, span * 0.5), LANE["rail"] + 8.5, PI, rng, "near", s0, s1)
+		_try(out, used, "signal_box", from + sgn * minf(34.0, span * 0.5), LANE["rail"] + 9.0, PI, rng, "near", s0, s1)  # (8.5 left exactly PLAN_GAP_M to the rail: refused by a rounding error, every time)
 		_try(out, used, "cottage_row", from + sgn * minf(30.0 + rng.randf_range(0, 20), span * 0.6), 46.5 + rng.randf_range(0, 5), PI, rng, "near", s0, s1)
 		if span > 90.0:
 			_try(out, used, "cottage_row", from + sgn * (70.0 + rng.randf_range(0, 30)), -(44.5 + rng.randf_range(0, 5)), 0.0, rng, "near", s0, s1)
@@ -1609,14 +1651,27 @@ static func _try(out: Array[Dictionary], used: Array, piece: String, along: floa
 	var ext: float = absf(cos(yaw)) * half.x + absf(sin(yaw)) * half.y
 	if along - ext < s0 or along + ext > s1:
 		return false
+	var reach: float = half.length() + PLAN_GAP_M
 	for u: Array in used:
-		if rect_gap(r, u) < PLAN_GAP_M:
+		# (Far apart along the way: no need to measure. A long way has two hundred footprints.)
+		if absf((u[0] as Vector2).x - along) < reach + (u[1] as Vector2).length() and rect_gap(r, u) < PLAN_GAP_M:
 			return false
 	out.append(e)
 	used.append(r)
 	return true
 
 
-## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "outskirts"). Not wired yet.
-static func hook(_host: Node3D, _ctx: Dictionary) -> Node3D:
-	return null
+## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "outskirts"): the land
+## between the bases on the real globe (anvil_outskirts_field.gd), under `host`.
+static func hook(host: Node3D, ctx: Dictionary) -> Node3D:
+	if host == null or ctx.get("grid") == null or ctx.get("terrain") == null or ctx.get("cells") == null:
+		return null
+	var hubs: Array = ctx.get("hubs", [])
+	if hubs.size() < 2:
+		return null
+	var field := AnvilOutskirtsField.new()
+	field.name = "AnvilOutskirts"
+	host.add_child(field)
+	field.setup(ctx)
+	AnvilOutskirtsShots.attach(field, host)
+	return field
