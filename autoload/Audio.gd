@@ -211,6 +211,11 @@ func _setup_buses() -> void:
 			mhp.cutoff_hz = hp_hz
 			mhp.resonance = 0.5
 			AudioServer.add_bus_effect(0, mhp)
+		# Mono sound (Settings.mono_audio): no difference left between the ears. Before the limiter,
+		# so that still has the last word. apply_volumes() turns it on.
+		var mono := AudioEffectStereoEnhance.new()
+		mono.pan_pullout = 0.0
+		AudioServer.add_bus_effect(0, mono)
 		var mlim := AudioEffectHardLimiter.new()
 		mlim.ceiling_db = -0.5
 		AudioServer.add_bus_effect(0, mlim)
@@ -253,7 +258,10 @@ func _setup_buses() -> void:
 func apply_volumes() -> void:
 	# [sound] A slider at 0 mutes its bus (linear_to_db(0) is -inf); the duck rides on top.
 	# [v6sound] The sliders under Master, each with its own bus; trims and the duck are data/sound.json.
-	_set_bus_level(0, Settings.master_volume, 0.0)
+	_set_bus_level(0, 0.0 if _in_background and Settings.mute_unfocused else Settings.master_volume, 0.0)
+	for i: int in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectStereoEnhance and AudioServer.is_bus_effect_enabled(0, i) != Settings.mono_audio:
+			AudioServer.set_bus_effect_enabled(0, i, Settings.mono_audio)
 	_set_bus_level(AudioServer.get_bus_index("SFX"), Settings.sfx_volume, SoundCfg.bus_trim_db("SFX"))
 	_set_bus_level(AudioServer.get_bus_index("Voices"), Settings.voice_volume, SoundCfg.bus_trim_db("Voices"))
 	_set_bus_level(AudioServer.get_bus_index("Robots"), Settings.robot_volume, SoundCfg.bus_trim_db("Robots"))
@@ -266,6 +274,24 @@ func apply_volumes() -> void:
 	_set_bus_level(AudioServer.get_bus_index("Songs"), Settings.songs_volume * music_open, SoundCfg.bus_trim_db("Songs") + music_duck_db)
 	_set_bus_level(AudioServer.get_bus_index("Ambience"), Settings.ambience_volume,
 		SoundCfg.bus_trim_db("Ambience") + SoundCfg.duck("ambience_db", DUCK_AMB_DB) * _duck)
+
+
+## Another program's window is in front (Settings.mute_unfocused). Only the application's own focus
+## counts: a window's is also lost to the game's own menus and pop-ups.
+var _in_background: bool = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_set_background(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_set_background(false)
+
+
+func _set_background(on: bool) -> void:
+	if _in_background != on:
+		_in_background = on
+		apply_volumes()
 
 
 func _set_bus_level(idx: int, linear: float, offset_db: float) -> void:
@@ -1110,6 +1136,9 @@ func _turn_play(now_s: float) -> void:
 
 func _process(delta: float) -> void:
 	_sync_world_pause()  # [v8pause]
+	# A focus notice that never came must not leave the game silent.
+	if _in_background and DisplayServer.get_name() != "headless" and DisplayServer.window_is_focused():
+		_set_background(false)
 	var loading := Loader.busy()
 	if _loading_music_muted != loading:
 		_loading_music_muted = loading
