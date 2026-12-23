@@ -153,6 +153,8 @@ func _has(id: String) -> bool:
 			return Glim.is_found() and _upgrades() != null
 		"scan":
 			return Glim.is_found() and GlimDirector.of(world) != null
+		"lens":  # not behind an old TV's picture or WREN's telescope (the old key did nothing there either)
+			return not StoryScene.busy(world)
 		"vehicle":  # only while a hover-sled is owned and was left behind (player/sled_call.gd)
 			return SledCall.usable(world)
 		"photo":
