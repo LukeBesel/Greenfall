@@ -226,7 +226,7 @@ func test_gantry_quotes_the_outpost_at_a_distance_only_after_the_ground_is_ready
 	var hud := view.objective
 	hud.bind(o)
 	hud._process(12.0)
-	assert_eq(o.current().desc, "Clear the outpost hex.")
+	assert_eq(o.current().desc, "Clean the hex with the ruined outpost.")
 	assert_true(hud._bar.visible)
 	assert_eq(hud._count.text, "28% / 50%")
 	assert_false(hud._reward_row.visible)
@@ -1417,6 +1417,43 @@ class FairgroundScale extends FarYard:
 		return null
 
 
+## A stroll out of Gantry Works' range: its bench is 700 m away and Landing Yard 2.5 km. The card said
+## "Follow the amber marker home to the tall smoke" and the beam stood at Landing Yard.
+func test_a_stroll_out_of_a_far_base_leads_back_to_that_base() -> void:
+	var saved := [JunkCube.planet_radius, Pace.heavy_at]
+	JunkCube.planet_radius = 0.0
+	Pace.heavy_at = 0
+	GameState.flags = {"signal_tower": 1}
+	GameState.upgrades = {"baler": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "tower2")
+	var w := o.world as TravelWorld
+	w.depot = add_child_autofree(Node3D.new())
+	w.patch = Walker.new()
+	w.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w.patch)
+	w.patch.position = Vector3.RIGHT * 1800.0
+	yard.sm.sites[7].transform = Transform3D(Basis(), Vector3.RIGHT * 2500.0)
+	var pad := yard.sm.pad_xf(7).origin
+	yard.site = -1
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "no bench there yet: home is the only one")
+	FarYard.mark_built(7, "bench")
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, "Back to Gantry Works")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "Gantry Works", "a bale goes to its scale too")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.position = Vector3.RIGHT * 900.0
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "nearer to Landing Yard: home")
+	JunkCube.planet_radius = saved[0]
+	Pace.heavy_at = saved[1]
+
+
 func test_continue_at_gantry_waits_for_the_saved_bench_instead_of_pointing_home() -> void:
 	var saved := [JunkCube.planet_radius, Pace.heavy_at]
 	JunkCube.planet_radius = 0.0
@@ -1488,7 +1525,7 @@ func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() 
 	Pace.heavy_at = Time.get_ticks_msec()
 	Pace.heavy_need = Pace.SIZE_LARGE
 	o.situation = o.situation_hint()
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	pilot.carried.clear()
 	o.situation = o.situation_hint()
@@ -1521,7 +1558,7 @@ func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() 
 	GameState.currencies.parts = BigNum.from_float(bill.parts)
 	pilot.carried.append(autofree(JunkCube.new()))
 	o.situation = o.situation_hint()
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	pilot.carried.clear()
 	GameState.currencies.cubes = BigNum.from_float(bill.cubes)
@@ -1636,7 +1673,7 @@ func test_big_wheel_funding_keeps_the_scale_and_then_the_landmark_in_reach() -> 
 	assert_string_contains(o.current().desc, "Save up for")
 	scale.set_physics_process(true)
 	assert_eq(ObjectiveCard.title_of(o.current()), "Recover the fuel cell")
-	assert_eq(o.current().desc, "Sell bales at the scale for cubes.")
+	assert_eq(o.current().desc, "Carry bales to the scale by the bin for cubes.")
 	assert_eq(o.step_price(), bill)
 	assert_eq(o.step_target(o.current()).to, "hex")
 	w.patch.carried.append(autofree(JunkCube.new()))
@@ -1644,7 +1681,7 @@ func test_big_wheel_funding_keeps_the_scale_and_then_the_landmark_in_reach() -> 
 	Pace.heavy_at = 0
 	o.situation = o.situation_hint()
 	Pace.heavy_at = heavy
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	w.patch.carried.clear()
 	o.situation = ""
@@ -2051,7 +2088,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(0)
 	assert_eq(o.step_price(), bill)
 	assert_eq(o.step_target(o.current()).to, "hex")
-	assert_eq(o.current().desc, "Sell bales at the scale for salt.")
+	assert_eq(o.current().desc, "Carry bales to the scale by the bin for salt.")
 	GameState.currencies["cubes"] = BigNum.from_float(bill.cubes)
 	assert_eq(o.step_target(o.current()).get("pos"), yard.landmark_pos)
 	var w := o.world as TravelWorld

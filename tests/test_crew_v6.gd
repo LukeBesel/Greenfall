@@ -1024,26 +1024,22 @@ func test_hover_label_avoids_command_card_and_paint_hints() -> void:
 		assert_true(Rect2(Vector2.ZERO, screen).encloses(box))
 
 
-func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
+func test_command_names_only_the_mouse_and_the_key_that_opened_it() -> void:
 	var w := _world()
 	var cmd: SphereCommand = autofree(SphereCommand.new())
 	cmd.crew = w["crew"]
 	cmd.grid = _g
 	cmd.surface = w["surface"]
 	var original := InputMap.action_get_events("cube")
-	var line := tr("Hold %s to paint   Hold %s to erase   %s to go back")
-	var back := CommandOverlay.back_key(false)
-	var x := Settings.event_label(Settings._key(KEY_X))
-	var c := Settings.event_label(Settings._key(KEY_C))
-	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Right-click")
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
+	# Painting with keys works, but the screen only ever names the mouse and Juno's key.
+	var mouse_line := str(CommandOverlay.hint_lines(cmd)[1])
 	cmd._keyboard_aim = true
 	cmd._paint_key = KEY_X
-	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings.set_binding("cube", Settings._key(KEY_I))
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_I)), back])
-	Settings._set_events("cube", [Settings._mouse(MOUSE_BUTTON_RIGHT)])
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, tr("RMB"), back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings._set_events("cube", original)
 	cmd.using_pad = true
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])

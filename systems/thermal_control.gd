@@ -131,9 +131,9 @@ func tick(dt: float, world: Node, pos: Vector3, cell: int, boosting: bool, worki
 		else:
 			GameState.flags[FLAG] = snapshot()
 	if prev < WARN and load_fraction >= WARN and Once.take("climate_" + planet):
-		var tip := tr("Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.")
+		var tip := tr("Too hot. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.")
 		if cold:
-			tip = tr("Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench.")
+			tip = tr("Too cold. Boost to warm up or cross clean ground. Fit a Heater at the workbench.")
 		EventBus.toast.emit(tip, "hint")
 	return reset_left <= 0.0
 

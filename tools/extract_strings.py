@@ -25,6 +25,8 @@ import re
 import sys
 from collections import OrderedDict
 
+import polish_words
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALE_DIR = os.path.join(ROOT, "locale")
 POT_PATH = os.path.join(LOCALE_DIR, "greenfall.pot")
@@ -50,7 +52,8 @@ JSON_RULES: dict[str, dict] = {
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
-                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast"}, "maps": {"juno"}},  # maps: {id: line}
+                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
+                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
@@ -65,6 +68,7 @@ JSON_RULES: dict[str, dict] = {
     "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages",
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
+    "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
@@ -323,6 +327,8 @@ def scan_json(cat: Catalog, path: str) -> None:
             continue
         if k in pools:
             take_all(x, r + ":" + k)
+        elif k in keys and isinstance(x, str):
+            take_all(x, r + ":" + k, True)  # a file with one thing in it (data/telescope.json)
         else:
             walk(x, k)
 
@@ -503,6 +509,7 @@ def build() -> Catalog:
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
+    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
     return cat
 
 
@@ -580,6 +587,7 @@ def main() -> int:
         for k in cat.entries:
             if not tr.get(k) and not k[0] and lang in ready.get(k[1], {}):
                 tr[k] = ready[k[1]][lang]
+        polish_words.apply_translations(lang, tr)  # tools/words/polish/: edits win over the text they name
         obsolete = {k: v for k, v in tr.items() if k not in cat.entries}
         pre = []
         with open(p, encoding="utf-8") as fh:

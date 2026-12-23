@@ -98,7 +98,8 @@ func _ready() -> void:
 	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bar.draw.connect(_draw_bar)
 	row.add_child(_bar)
-	_bar_label = UITheme.label("", 12, UITheme.MUTED)
+	_bar_label = UITheme.label("", 15, UITheme.CREAM)
+	ObjectiveCard.lettering(_bar_label)
 	row.add_child(_bar_label)
 	visible = false
 	modulate.a = 0.0
@@ -240,9 +241,9 @@ func _process(delta: float) -> void:
 
 func _draw_bar() -> void:
 	var w: float = _bar.size.x
-	var y: float = _bar.size.y * 0.5 - 1.0
-	_bar.draw_rect(Rect2(0, y, w, 2.0), Color(1, 1, 1, 0.14))
-	_bar.draw_rect(Rect2(0, y, w * clampf(_shown if _flash <= 0.0 else 1.0, 0.0, 1.0), 2.0), ObjectiveCard.ACCENT.lerp(UITheme.GREEN, _flash))
+	var y: float = _bar.size.y * 0.5 - 3.0
+	_bar.draw_rect(Rect2(0, y, w, 6.0), ObjectiveCard.OPEN)
+	_bar.draw_rect(Rect2(0, y, w * clampf(_shown if _flash <= 0.0 else 1.0, 0.0, 1.0), 6.0), ObjectiveCard.ACCENT.lerp(UITheme.GREEN, _flash))
 
 
 func _draw_steps() -> void:
@@ -252,7 +253,7 @@ func _draw_steps() -> void:
 	var cur: int = tutorial.step
 	var step_width := _steps.size.x / n
 	for i: int in n:
-		var col := Color(ObjectiveCard.ICE, 0.23)
+		var col := ObjectiveCard.OPEN
 		if i < cur or tutorial.done():
 			col = UITheme.GREEN
 		elif i == cur:

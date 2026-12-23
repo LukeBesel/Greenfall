@@ -24,7 +24,6 @@ const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
 const LANDMARK_KEEP_M: float = 5.0  # this near, a wake that can be paid keeps E from a bale
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
-const CREAM := Color(0.98, 0.93, 0.8)
 
 var sites: OrbitSites
 var so: SliceOrbit
@@ -373,7 +372,7 @@ func landmark_prompt() -> String:
 
 ## Why one more base can't be restored yet (the rocket's tier).
 func limit_text() -> String:
-	return tr("The rocket can carry supplies to %d bases. Upgrade it at the workbench.") % HubPlan.rocket_limit()
+	return tr("The rocket can supply only %d bases. Upgrade it at the workbench.") % HubPlan.rocket_limit()
 
 
 func use_landmark() -> void:
@@ -713,7 +712,7 @@ func _refresh() -> void:
 				if Homeward.drive() < 5 and Homeward.current_planet() == 0 and not Homeward.ends_here():
 					body = Homeward.departure_blocker(0)
 					if body == "":
-						body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet)
+						body = tr("All %d bases are awake. Build the drive at the rocket.") % HubPlan.main_total(planet)
 				else:
 					body = status_text(site)
 	card_text = (title + ": " + body) if body != "" else ""
@@ -949,7 +948,7 @@ func _build_ui() -> void:
 	_card = PanelContainer.new()
 	_card.name = "HubCard"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.11, 0.1, 0.78), Color(TEAL, 0.5), 1, 8, 10))
+	ObjectiveCard.quiet_frame(_card)
 	_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_card.offset_top = 64.0
@@ -958,10 +957,11 @@ func _build_ui() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)
 	_card.add_child(vb)
-	_card_title = UITheme.label("", 11, Color(TEAL, 0.95))
+	_card_title = UITheme.label("", 12, UITheme.ICE)
+	ObjectiveCard.lettering(_card_title, "semibold", 1)
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
-	_card_body = UITheme.label("", 15, CREAM)
+	_card_body = UITheme.label("", 15, UITheme.CREAM)
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
@@ -1025,9 +1025,6 @@ func _arrival_line(vb: VBoxContainer, text: String, color: Color) -> void:
 	var line := UITheme.label(text, 17, color)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.add_theme_constant_override("outline_size", 5)
-	line.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
-	line.modulate.a = 0.92
 	vb.add_child(line)
 
 
@@ -1056,11 +1053,10 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		var mark := preload("res://ui/orbit_emblem.gd").new()
 		mark.restored = renewed
 		vb.add_child(mark)
-	var big: Label = UITheme.label(nm.to_upper(), 33, Color("#fff5dd"))
+	var big: Label = UITheme.label(nm.to_upper(), 32, UITheme.CREAM)
+	ObjectiveCard.lettering(big, "semibold", 2)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	big.add_theme_constant_override("outline_size", 8)
-	big.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(big)
 	var sub_t: String = tr("100% restored") if renewed else town_name(i)
 	# Bespoke landing sites such as Ochre's depot have no town type.
@@ -1080,11 +1076,9 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		var name_t := HubPlan.landmark_name(planet, i)
 		if not sub_t.contains(name_t):  # A wake task already names the landmark.
 			sub_t = tr("%s  ·  the %s") % [sub_t, name_t]
-	var sub: Label = UITheme.label(sub_t, 18, Color("#84efff"))
+	var sub: Label = UITheme.label(sub_t, 18, UITheme.ICE)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.add_theme_constant_override("outline_size", 5)
-	sub.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(sub)
 	var reason := "" if renewed else arrival_reason(planet, i)
 	title_reason = tr(reason) if reason != "" else ""
@@ -1092,20 +1086,15 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		title_reason = report
 	elif not renewed and HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
 		title_reason = status_text(i)
-	_arrival_line(vb, title_reason, UITheme.GOLD if not report.is_empty() else UITheme.CREAM)
+	_arrival_line(vb, title_reason, UITheme.CREAM)
 	if welcome:
 		_arrival_line(vb, WorldBanner.kit_text(_new_planet, true), UITheme.CREAM)
-		_arrival_line(vb, WorldBanner.crew_text(), UITheme.GOLD)
+		_arrival_line(vb, WorldBanner.crew_text(), UITheme.MUTED)
 	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
 	# not be read (rendered at Signal Heights by day, 8 Dec).
-	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color("#071521e6")
-	plate.border_width_top = 2
-	plate.border_color = Color("#88edc8") if renewed else Color("#ffbd59")
-	plate.set_corner_radius_all(4)
-	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
-	plate.shadow_size = 6
-	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
+	# The HUD's own plate, a little denser. Green edge for the whole planet restored, else Lumi's colour.
+	var light := Color("#88edc8") if renewed else Color.TRANSPARENT
+	vb.draw.connect(func() -> void: ObjectiveCard.plate(vb, Rect2(Vector2(-20, -10), vb.size + Vector2(40, 22)), 0.88, light))
 	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb

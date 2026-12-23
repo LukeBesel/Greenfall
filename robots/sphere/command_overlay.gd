@@ -20,6 +20,7 @@ const PAINT_WHAT: Dictionary = {"clean": "Pick a dirty hex to clean first.", "pl
 	"water": "Pick where to water.", "skim": "Pick water to skim first."}
 # l10n:end
 const LEGEND_ORDER: Array[String] = ["clean", "haul", "plant", "water", "skim", "find"]
+const HINT_PX: int = 19
 const CLUSTER_PX: float = 26.0
 ## [v8bot] The - / + buttons beside "Robots here" (width with its gap, height).
 const BTN_W: float = 36.0
@@ -43,7 +44,7 @@ func worker_at(at: Vector2) -> Dictionary:
 
 var cmd: SphereCommand
 var _font: Font
-var _box: StyleBoxFlat
+var _btn: StyleBoxFlat
 var stats: Dictionary = {}  # pips / clusters drawn last frame (tests, dev)
 ## [v6screens] The boxes drawn last frame, {name, rect, text_w}, so the layout audit
 ## (tools/ui_audit_run.gd) can check them like Controls: on screen, clear of the HUD and each other.
@@ -58,21 +59,12 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # [v6screens] was set_anchors_preset: it kept a small size, so the top hints sat off the left edge
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = get_theme_default_font()
-	_box = StyleBoxFlat.new()
-	_box.bg_color = Color(0.055, 0.06, 0.07, 0.86)
-	_box.set_corner_radius_all(10)
-	_box.border_color = Color(1, 1, 1, 0.14)
-	_box.set_border_width_all(1)
+	_btn = UITheme.box(UITheme.TEAL, Color(UITheme.ICE, 0.45), 1)  # [v8bot] the - / + buttons
 
 
-## [v8bot] The - / + buttons' box.
-func _btn_box() -> StyleBoxFlat:
-	var b := StyleBoxFlat.new()
-	b.bg_color = Color(1, 1, 1, 0.12)
-	b.border_color = Color(1, 1, 1, 0.45)
-	b.set_border_width_all(1)
-	b.set_corner_radius_all(6)
-	return b
+## Every box of this view is the HUD's own plate, denser: these hold more text.
+func _plate(r: Rect2) -> void:
+	ObjectiveCard.plate(self, r, 0.78)
 
 
 ## Screen position of a world point if the camera sees it (in front, above the horizon), else null.
@@ -134,7 +126,7 @@ static func back_key(pad: bool) -> String:
 static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	var crew: SphereCrew = p_cmd.crew
 	var hub: int = p_cmd.view_hub()
-	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.MUTED, "size": 14}]
+	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.ICE, "size": 13}]
 	if crew.crossing and p_cmd.grid:
 		var cell := p_cmd.hover_cell
 		if cell < 0 and p_cmd.cam and p_cmd.cam.command_focus != Vector3.ZERO:
@@ -142,25 +134,25 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		if p_cmd.in_signal(cell) and p_cmd.focus_in_signal():
 			var bank: Dictionary = crew.crossing.town.section_progress(cell)
 			if not bank.is_empty():
-				out.append({"text": "%s   %d / %d" % [str(bank.name).to_upper(), bank.ok, bank.n], "col": UITheme.MUTED, "size": 14})
+				out.append({"text": "%s   %d / %d" % [str(bank.name).to_upper(), bank.ok, bank.n], "col": UITheme.ICE, "size": 13, "head": true})
 	if not p_cmd.focus_in_signal():
-		out.append({"text": TranslationServer.translate("Signal %d%%") % 0, "col": Color.CYAN, "size": 16})
+		out.append({"text": TranslationServer.translate("Signal %d%%") % 0, "col": UITheme.CREAM, "size": 16})
 		return out
 	var sum: Dictionary = CrewTalk.hub_summary(crew, hub)
 	var n: int = int(sum["robots"])
 	if n == 0:
-		out.append({"text": TranslationServer.translate("No robots here yet."), "col": UITheme.CREAM, "size": 20})
+		out.append({"text": TranslationServer.translate("No robots here yet."), "col": UITheme.CREAM, "size": 18})
 		var site: int = 0 if hub == crew.hub_cell else crew.hubs.find(hub)
 		if site >= 0:
 			var next: String = TranslationServer.translate("Build a robot at the Bot Bay") if BotBay.built(str(site)) else TranslationServer.translate("Build the Bot Bay")
 			out.append({"text": next, "col": UITheme.MUTED, "size": 16})
 		_append_dispatch(out, crew, hub, available)
 		return out
-	out.append({"text": TranslationServer.translate_plural("%d robot", "%d robots", n) % n, "col": UITheme.CREAM, "size": 22})
+	out.append({"text": TranslationServer.translate_plural("%d robot", "%d robots", n) % n, "col": UITheme.CREAM, "size": 20})
 	if str(sum.get("delivery", "")) != "":
 		out.append({"text": sum["delivery"], "col": BotBadge.AMBER, "size": 16})
 	elif float(sum["active_hexes_per_hour"]) >= 1.0:
-		out.append({"text": TranslationServer.translate("About %d hexes an hour") % roundi(float(sum["active_hexes_per_hour"])), "col": UITheme.GREEN, "size": 18})
+		out.append({"text": TranslationServer.translate("About %d hexes an hour") % roundi(float(sum["active_hexes_per_hour"])), "col": UITheme.GREEN, "size": 16})
 	# Legend: one row per job the hub has robots for, with what they are doing.
 	var by: Dictionary = {}
 	var islands := false
@@ -199,9 +191,12 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	return out
 
 
+const HEAD_GAP := 6.0  ## air above a section of the card
+
+
 static func _row_height(row: Dictionary) -> float:
 	var fs := float(row["size"])
-	return fs + 9.0 + (maxf(0.0, BTN_H - fs - 4.0) if row.has("count") else 0.0)
+	return fs + 9.0 + (HEAD_GAP if row.has("head") else 0.0) + (maxf(0.0, BTN_H - fs - 4.0) if row.has("count") else 0.0)
 
 
 ## A requested worker may be sent to a yard outside the top five. Keep that
@@ -220,9 +215,9 @@ static func _dispatch(crew: SphereCrew) -> Array:
 		location = TranslationServer.translate("Base %d") % (int(order.site) + 1)
 	var kind := TranslationServer.translate(str(Economy.robots[order.type].name))
 	return [
-		{"text": "%s · %s" % [TranslationServer.translate("Bot Fabricator").to_upper(), kind], "col": UITheme.MUTED, "size": 14},
-		{"text": "%s  →  %s" % [order.name, location], "col": ObjectiveCard.ICE, "size": 17},
-		{"text": fab.delivery_line(order), "col": UITheme.CREAM, "size": 15},
+		{"text": "%s · %s" % [TranslationServer.translate("Bot Fabricator").to_upper(), kind], "col": UITheme.ICE, "size": 13, "head": true},
+		{"text": "%s  →  %s" % [order.name, location], "col": UITheme.CREAM, "size": 16},
+		{"text": fab.delivery_line(order), "col": UITheme.MUTED, "size": 15},
 	]
 
 
@@ -265,7 +260,7 @@ static func count_lines(p_cmd: SphereCommand) -> Array:
 		"col": UITheme.GREEN, "size": 15})
 	if ct[1] > 1:
 		out.append({"text": TranslationServer.translate("D-pad left / right: how many come") if p_cmd.using_pad
-			else TranslationServer.translate("Click - or + (or keys - +): how many come"), "col": UITheme.MUTED, "size": 14})
+			else TranslationServer.translate("Click - or + to choose how many come"), "col": UITheme.MUTED, "size": 14})
 	return out
 
 
@@ -294,7 +289,7 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 		var wa := int(a["waiting"]) if a["delivery"] != "" else 0
 		var wb := int(b["waiting"]) if b["delivery"] != "" else 0
 		return wa > wb if wa != wb else int(a["n"]) > int(b["n"]))
-	var out: Array = [{"text": TranslationServer.translate("OTHER BASES"), "col": UITheme.MUTED, "size": 14}]
+	var out: Array = [{"text": TranslationServer.translate("OTHER BASES"), "col": UITheme.ICE, "size": 13, "head": true}]
 	for r: Dictionary in rows.slice(0, MAX_OTHER):
 		var nm: String = HubPlan.hub_name(crew.planet_id, int(r["i"]))
 		if nm == "":
@@ -320,9 +315,9 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	if p_cmd.beyond_signal or not p_cmd.focus_in_signal():
 		what = p_cmd.signal_hint()
 	if p_cmd.drag_role != "":
-		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here for the selection, or drag to a block."), ""]
+		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here to work the selection, or drag to a hex."), ""]
 	if not p_cmd.drag_worker.is_empty():
-		var action := TranslationServer.translate("Drag to a work hex.")
+		var action := TranslationServer.translate("Drag to a hex with work.")
 		if p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.rescue):
 			action = TranslationServer.translate("Release to mark my spot. Walk up to free me.")
 		elif p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
@@ -336,23 +331,13 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
 			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
-	elif p_cmd._paint_key != KEY_NONE:
-		# A trackpad can still point at the block while both strokes use keys.
-		var paint := SphereCommand.paint_binding("scoop")
-		var erase := SphereCommand.paint_binding("cube")
-		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
-			Settings.event_label(paint if paint else Settings._mouse(MOUSE_BUTTON_LEFT)),
-			Settings.event_label(erase if erase else Settings._mouse(MOUSE_BUTTON_RIGHT)), back_key(false)]
-	else:
-		how = TranslationServer.translate("Click to select   ·   Shift-click to undo   ·   Drag to pan   ·   %s to go back") % back_key(false)
+	else:  # only the mouse and the key that opened the view: no other key is ever named on screen
+		how = TranslationServer.translate("Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back") % back_key(false)
 	var controls := PackedStringArray()
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
-		if p_cmd._paint_key == KEY_NONE:
-			controls.append(TranslationServer.translate("Click a crew row or drag a dot"))
-		var middle := Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
-		var key := Settings.event_label(binding) + " / " if binding else ""
-		controls.append(TranslationServer.translate("%s · Send nearest robot") % (key + middle))
+		if p_cmd.crew and not p_cmd.crew.hub_robots(p_cmd.view_hub()).is_empty():
+			controls.append(TranslationServer.translate("Drag a robot to a hex to send it there"))
 	elif binding:
 		var label := PadGlyphs.event_name(binding)
 		if binding is InputEventJoypadButton and binding.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
@@ -519,8 +504,7 @@ func _draw() -> void:
 		if hp.size() >= 3:
 			# [v6crew] an unpainted hex under the cursor shows what a click does: it fills in the job's colour
 			if not (crew.zones.get(cmd.role, {}) as Dictionary).has(cmd.hover_cell):
-				var pulse_h: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)
-				draw_colored_polygon(hp, Color(zcol, 0.14 + 0.12 * pulse_h))
+				draw_colored_polygon(hp, Color(zcol, 0.22))
 			hp.append(hp[0])
 			draw_polyline(hp, Color(1, 1, 1, 0.95), 3.0, true)
 			draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
@@ -554,7 +538,6 @@ func _draw() -> void:
 	dots.clear()
 	var groups: Array = cluster(pts, CLUSTER_PX)
 	var nclusters: int = 0
-	var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)
 	for cl: Dictionary in groups:
 		var best: String = "clean"
 		var bn: int = -1
@@ -571,7 +554,7 @@ func _draw() -> void:
 			draw_circle(pos, PIP_R + 2.5, Color(0, 0, 0, 0.7))
 			draw_circle(pos, PIP_R, BotBadge.GREY if worst == 1 else col)
 			if worst == 0:
-				draw_arc(pos, PIP_R + 3.0 + pulse * 2.5, 0.0, TAU, 20, Color(col, 0.75 - pulse * 0.4), 1.6, true)
+				draw_arc(pos, PIP_R + 4.0, 0.0, TAU, 24, Color(col, 0.6), 1.6, true)
 			elif worst == 1:
 				draw_circle(pos, PIP_R * 0.45, col)
 		else:
@@ -601,12 +584,12 @@ func _draw() -> void:
 	var left := wallet.end.x + 12.0
 	var room := size.x - left - 48.0
 	var face := _font
-	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX).x
 	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var w2 := face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	if maxf(maxf(w0, w1), w2) > room:
 		face = UITheme.face("cond_semibold")
-		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX).x
 		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		w2 = face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var hint_width := maxf(maxf(w0, w1), w2)
@@ -633,7 +616,7 @@ func _draw() -> void:
 			var goal := Homeward.leave_pct(k) if k >= 0 else 0.0
 			var planet := planet_lines(Homeward.planet_name(k), sm.live_counts(), goal, goal > 0.0 and Homeward.leave_ready(k))
 			if not planet.is_empty():
-				progress.append({"text": planet[0].to_upper(), "col": Color("#65edff"), "size": 14})
+				progress.append({"text": planet[0].to_upper(), "col": UITheme.ICE, "size": 13, "head": true})
 				progress.append({"text": planet[1], "col": UITheme.CREAM, "size": 16})
 			# Anchor local progress to Lumi, independent of where Juno pans.
 			if is_instance_valid(cmd.cam.target):
@@ -642,7 +625,7 @@ func _draw() -> void:
 				if site >= 0:
 					var local := clean_text(sm.region_counts(site))
 					if not local.is_empty():
-						progress.append({"text": HubPlan.hub_name(crew.planet_id, site).to_upper(), "col": Color("#65edff"), "size": 14})
+						progress.append({"text": HubPlan.hub_name(crew.planet_id, site).to_upper(), "col": UITheme.ICE, "size": 13, "head": true})
 						progress.append({"text": local, "col": UITheme.CREAM, "size": 16})
 	var available := size.y - origin.y - 96.0
 	for line: Dictionary in progress:
@@ -650,7 +633,7 @@ func _draw() -> void:
 	var lines: Array = card_lines(cmd, available)
 	lines.append_array(progress)
 	var key := [
-		{"text": tr("Dirty"), "col": Color("#65edff"), "size": 14, "mark": Survey.DIRTY},
+		{"text": tr("Dirty"), "col": UITheme.ICE, "size": 14, "mark": Survey.DIRTY},
 		{"text": tr("Clean"), "col": Color("#dcfff6"), "size": 14, "mark": Survey.CLEAN}]
 	if bank != "":
 		key.append({"text": tr("Goal area"), "col": Color("#ffcb61"), "size": 14, "mark": Survey.GOAL})
@@ -665,14 +648,14 @@ func _draw() -> void:
 		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (24.0 if l.has("job") and l.job != "haul" else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
 		ch += _row_height(l)
 	var card := Rect2(origin, Vector2(cw + 32.0, ch))
-	draw_style_box(_box, card)
+	_plate(card)
 	panels.append({"name": "card", "rect": card, "text_w": cw})
 	var y: float = origin.y + 10.0
 	worker_rows.clear()
 	buttons.clear()  # [v8bot]
 	for l: Dictionary in lines:
 		var fs2: int = int(l["size"])
-		y += fs2 + 2.0
+		y += fs2 + 2.0 + (HEAD_GAP if l.has("head") else 0.0)
 		var x: float = origin.x + 16.0
 		if l.has("count"):  # [v8bot] [-] Robots here: 2 of 3 [+]
 			var tw2: float = _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x
@@ -681,7 +664,7 @@ func _draw() -> void:
 			buttons["plus"] = Rect2(Vector2(x + BTN_W + tw2 + 8.0, by), Vector2(BTN_W - 8.0, BTN_H))
 			for k: String in buttons:
 				var br: Rect2 = buttons[k]
-				draw_style_box(_btn_box(), br)
+				draw_style_box(_btn, br)
 				var sym: String = "-" if k == "minus" else "+"
 				_text(br.get_center() + Vector2(0, 7), sym, 20, UITheme.CREAM, true)
 			draw_string(_font, Vector2(x + BTN_W, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
@@ -698,7 +681,7 @@ func _draw() -> void:
 				var row := Rect2(x - 6, y - fs2 - 1, cw + 12, fs2 + 7)
 				worker_rows[l.job] = row
 				var hot: bool = cmd.drag_role == l.job or row.has_point(get_local_mouse_position())
-				var accent := Color("#65edff")
+				var accent := UITheme.ICE
 				draw_rect(row, Color(accent, 0.25 if hot else 0.10))
 				var tip := Vector2(row.end.x - 9, row.get_center().y)
 				draw_polyline(PackedVector2Array([tip + Vector2(-5,-5), tip, tip + Vector2(-5,5)]), accent, 2.0, true)
@@ -708,10 +691,10 @@ func _draw() -> void:
 			x += 22.0
 		draw_string(_font, Vector2(x, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 		y += 7.0
-	draw_style_box(_box, hint_box)
+	_plate(hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
 	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
-	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
+	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX, UITheme.CREAM)
 	draw_string(face, Vector2(mid_x - w1 * 0.5, 67 + top), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	if w2 > 0:
 		draw_string(face, Vector2(mid_x - w2 * 0.5, 88 + top), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
@@ -723,16 +706,16 @@ func _draw() -> void:
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
 			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
-				line += "  ·  " + tr("Drag to a work hex.")
+				line += "  ·  " + tr("Drag to a hex with work.")
 			if hu.type == "multibot" and not is_same(hu, crew.rescue):
 				var job_key := SphereCommand.job_binding(cmd.using_pad)
 				if not cmd.centered():
 					line += "  ·  " + tr("Click to change its job.")
-				elif job_key:
-					line += "  ·  " + tr("%s to change its job.") % (PadGlyphs.event_name(job_key) if cmd.using_pad else Settings.event_label(job_key))
+				elif job_key and cmd.using_pad:
+					line += "  ·  " + tr("%s to change its job.") % PadGlyphs.event_name(job_key)
 			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			var box := _look_rect(hs, w, size, card)
-			draw_style_box(_box, box)
+			_plate(box)
 			panels.append({"name": "look", "rect": box, "text_w": w})
 			draw_string(_font, box.position + Vector2(8, 19), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
 
@@ -825,7 +808,7 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		var width := ceilf(_font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x) + 20
 		label = destination_box(at, above, width, size, avoid)
 	if label.has_area():
-		draw_style_box(_box, label)
+		_plate(label)
 		draw_string(_font, label.position + Vector2(0, 19), caption, HORIZONTAL_ALIGNMENT_CENTER,
 				label.size.x, 16, Waypoint.Badge.GOLD)
 	else:
@@ -975,19 +958,16 @@ const FLAG := Waypoint.Badge.Navigator.PIN
 
 
 func _draw_flag_controls() -> void:
-	var binding := cmd.pin_control(cmd.using_pad)
+	var binding := cmd.pin_control(true) if cmd.using_pad else null  # the keyboard's key is not one of the few we show
 	if not binding:
 		return
-	var key := PadGlyphs.event_name(binding) if cmd.using_pad else Settings.event_label(binding)
+	var key := PadGlyphs.event_name(binding)
 	var label := tr("%s  ·  Set waypoint") % key
 	if Waypoint.personal_point() != Vector3.ZERO:
-		if cmd.using_pad:
-			label = tr("%s  ·  Move flag or mark it again to clear") % key
-		else:
-			label = tr("%s  ·  Move waypoint     Shift + %s  ·  Clear") % [key, key]
+		label = tr("%s  ·  Move waypoint or mark it again to clear") % key
 	var width := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 28
 	var box := Rect2(Vector2(size.x - width - 20, size.y - 56), Vector2(width, 34))
-	draw_style_box(_box, box)
+	_plate(box)
 	_text(box.get_center() + Vector2(0,5), label, 15, FLAG, true)
 	panels.append({"name": "flag", "rect": box, "text_w": width - 28})
 

@@ -1,0 +1,41 @@
+{
+  "_doc": "The boards of \"The long night\" (night_board.gd says what each part means; cells of 3 m from the ice's middle). sheets: radius in metres; stops: snow walls between the boards, [x, y, x, y] in cells (with a fifth value: something else the light ends at). way: one way to do it, for the hint and the test player; tests/test_rime_night.gd looks for every other one.",
+  "sheets": {
+    "a": {"radius": 22, "seed": 5, "stops": [[-5.2, -1, 5.2, -1], [0, 0.2, 0, 5.2]]},
+    "b": {"radius": 22, "seed": 11, "stops": [[-5.2, -1, 5.2, -1], [0, 0.2, 0, 5.2]]},
+    "c": {"radius": 22, "seed": 23, "stops": [[-0.7, -4, 0.7, -4, 1]]}
+  },
+  "boards": [
+    {"ice": "a", "rect": [-4, -6, 4, -2], "lamp": [-3, -3, 2],
+     "lenses": [{"at": [0, -3], "dir": 5}],
+     "stands": [], "walls": [], "beds": [[2, -5, "white"]],
+     "way": [{"set": [[0, 1]]}]},
+    {"ice": "a", "rect": [-6, 0, -1, 5], "lamp": [-5, 3, 1], "page": 0,
+     "lenses": [{"at": [-2, 0], "dir": 1}, {"at": [-2, 4], "dir": 4}, {"at": [-6, 0], "dir": 6}],
+     "stands": [], "walls": [], "beds": [[-2, 2, "white"], [-4, 0, "white"]],
+     "way": [{"set": [[0, 4], [1, 7], [2, 2]]}]},
+    {"ice": "a", "rect": [1, 0, 6, 5], "lamp": [3, 5, 0],
+     "lenses": [{"at": [3, 2], "dir": 1}, {"at": [5, 4], "dir": 5}, {"at": [5, 0], "dir": 3}, {"at": [1, 0], "dir": 1}],
+     "stands": [], "walls": [[3, 0, 2], [1, 4, 0]], "beds": [[5, 2, "white"], [1, 2, "white"]],
+     "way": [{"melt": [0], "set": [[0, 3], [1, 0], [2, 6]]}, {"set": [[0, 3], [1, 0], [2, 6], [3, 4]]}]},
+    {"ice": "b", "rect": [-4, -6, 4, -2], "lamp": [4, -4, 7], "page": 1,
+     "lenses": [{"at": [2, -6], "dir": 2, "prism": true}, {"at": [-1, -6], "dir": 2}, {"at": [-4, -3], "dir": 7}, {"at": [2, -3], "dir": 0}],
+     "stands": [], "walls": [], "beds": [[-2, -3, "white"], [0, -3, "white"], [3, -2, "white"]],
+     "way": [{"set": [[0, 5], [1, 5], [2, 2], [3, 3]]}]},
+    {"ice": "b", "rect": [-6, 0, -1, 5], "lamp": [-2, 5, 0],
+     "lenses": [{"at": [-2, 3], "dir": 4}, {"at": [-5, 0], "dir": 7, "prism": true}, {"at": [-5, 4], "dir": 6}, {"at": [-1, 0], "dir": 2}],
+     "stands": [], "walls": [], "beds": [[-5, 2, "white"], [-3, 0, "green"], [-1, 2, "violet"]],
+     "way": [{"set": [[0, 7], [1, 3], [2, 1], [3, 4]]}]},
+    {"ice": "b", "rect": [1, 0, 6, 5], "lamp": [1, 1, 3], "page": 2,
+     "lenses": [{"at": [2, 2], "dir": 6}, {"at": [4, 0], "dir": 1}, {"at": [4, 4], "dir": 2}, {"stand": 0, "dir": 2}],
+     "stands": [[1, 3], [2, 4], [6, 2]], "walls": [[1, 3, 5]], "beds": [[4, 2, "white"], [1, 5, "white"]],
+     "way": [{"melt": [0], "set": [[0, 5]]}, {"set": [[0, 1], [1, 4], [2, 6], [3, 1, 5]]}]},
+    {"ice": "c", "rect": [-6, -3, 6, 6], "lamp": [3, -3, 5],
+     "lenses": [{"at": [0, 0], "dir": 2}, {"at": [4, 4], "dir": 4, "prism": true}, {"at": [4, 2], "dir": 3}, {"at": [-4, 2], "dir": 6}, {"stand": 0, "dir": 0},
+      {"at": [-2, 6], "dir": 5}, {"at": [-2, 3], "dir": 7}],
+     "stands": [[-5, 0], [-4, 4], [-2, -3]], "walls": [[-5, 0, 6], [1, 1, 3]],
+     "beds": [[0, 2, "white"], [1, -3, "violet"], [-1, 4, "green"], [2, 3, "white"]],
+     "way": [{"melt": [0], "set": [[0, 6]]}, {"melt": [1], "set": [[0, 3]]},
+      {"set": [[0, 3], [1, 7], [2, 6], [3, 1], [4, 1, 3], [5, 0], [6, 2]]}]}
+  ]
+}

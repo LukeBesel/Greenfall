@@ -48,6 +48,7 @@ func _valve_of(line: int) -> int:
 
 func _dress(k: int) -> void:
 	for old: Node in _valves[k].get_children():
+		_valves[k].remove_child(old)  # _turn looks for the new one's wheel at once
 		old.queue_free()
 	_valves[k].add_child(Props.valve(SIGNS[sign_of(k, count())], done(k)))
 

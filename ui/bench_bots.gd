@@ -10,7 +10,7 @@ extends RefCounted
 ##   Fabricator - plans at Gantry, then automatic orders and the next arm upgrade.
 
 # l10n:begin
-const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["crew", "Crew"], ["fabricator", "Fabricator"]]
+const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Upgrades"], ["crew", "Crew"], ["fabricator", "Fabricator"]]
 # l10n:end
 const ROLE_ICON: Dictionary = {"clean": "scoop", "haul": "cube", "plant": "plant", "water": "water", "skim": "water", "any": "star"}
 const LaunchJobs := preload("res://story/launch_jobs.gd")
@@ -397,12 +397,12 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var in_crew: int = fleet.crew_size(crew)
 		# Build.
 		if not Research.robot_unlocked(rid) and n == 0:
-			out.append({"id": "build_" + rid, "cat": "build", "state": "locked", "name": name_,
+			out.append({"id": "build_" + rid, "cat": "build", "state": "locked", "name": name_, "icon": icon,
 				"requires": Research.robot_lock_text(rid)})  # [v4bots] research, or "comes later"
 		else:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
 			var why: String = fleet.build_block_reason(rid)
-			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough %s") % Currencies.local_unit()
+			var short: bool = why == _tr("Not enough Parts") or why == _tr("Not enough %s") % Currencies.local_unit()
 			if rid == "finder":
 				cap = 1
 				in_crew = n
@@ -416,9 +416,9 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and not own_kinds.is_empty():
 				var pace := (fleet as SphereFleet).crew.ground_pace(rid)
 				if pace < 1.0:  # why a planet's own robot is worth its Parts
-					desc += "\n" + _tr("The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
+					desc += "\n" + _tr("The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
 			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and (fleet as SphereFleet).crew.late_pace_of({"bot": true}) < 1.0:  # in sight
-				desc += "\n" + _tr("The trash that is left lies deeper. Every robot here needs longer for it now.")
+				desc += "\n" + _tr("The trash left here lies deeper, so every robot works slower now.")
 			if rid == "haulbug" and why == "" and fleet is SphereFleet:
 				var sf := fleet as SphereFleet
 				var here := sf.here_hub()
@@ -476,6 +476,9 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		if count == 0:
 			continue
 		var it: Dictionary = BenchLists._upgrade_item(id, "fleet")
+		for u: Dictionary in Economy.robots[rid2].get("upgrades", []):  # in the language of now, not of the game's start
+			if "%s.%s" % [rid2, u.stat] == str(Economy.upgrade_defs[id].stat):
+				it["name"] = _tr("%s: %s") % [_tr(str(Economy.robots[rid2].name)), _tr(str(u.name))]
 		if it["state"] == "ready":
 			it["desc"] = TranslationServer.translate_plural("Upgrades %d robot on this planet", "Upgrades %d robots on this planet", count) % count
 		if fleet is SphereFleet:
@@ -667,7 +670,7 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 	var on := fab.shuttle_on()
 	var seconds := int(BotFabricator.settings(fab.planet_id).get("shuttle_s", 60.0))
 	var action := _tr("Use shuttle")
-	var desc := _tr("Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait.") % seconds
+	var desc := _tr("Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait.") % seconds
 	if on:
 		action = _tr("Resume hiring")
 		desc = _tr("The Fabricator charges for each new robot as soon as work starts.")

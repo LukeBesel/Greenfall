@@ -76,7 +76,7 @@ func close() -> void:
 
 ## Everything on the page, as BBCode.
 static func page_text() -> String:
-	var gold: String = UITheme.GOLD.to_html(false)
+	var gold: String = UITheme.ICE.to_html(false)
 	var muted: String = UITheme.MUTED.to_html(false)
 	var out: PackedStringArray = []
 	for e: Array in entries():
@@ -147,7 +147,7 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 			var said: String = credit_text(line)
 			if said != "":
 				intro.append(said)
-	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
+	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesised music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
 	out.append(["small", TranslationServer.translate("Built with the Godot Engine.")])
 	out.append(["gap", ""])

@@ -506,6 +506,10 @@ static func _fly_on(so: SliceOrbit, k: int, to: int) -> bool:
 	await _wait(tree, 1.0)
 	_check(SystemMap.launch_blocker(w, to) != "", "%s below its gate: %s stays shut ('%s')" % [pn, tn, SystemMap.launch_blocker(w, to)])
 	Homeward.hud_override = Homeward.leave_pct(k) + 0.01
+	if not Homeward.leave_story_told(k):  # clean enough, but the way on belongs to the planet's story too
+		await _wait(tree, 1.0)
+		_check(SystemMap.launch_blocker(w, to) != "", "%s clean enough before its story: %s stays shut ('%s')" % [pn, tn, SystemMap.launch_blocker(w, to)])
+		Homeward.mark_beat(Homeward.leave_story_beat(k))
 	for i: int in 40:
 		if Homeward.beat_done(StoryArc.exit_beat(k)):
 			break

@@ -273,7 +273,7 @@ static func blocker() -> String:
 	if not unlocked():
 		return TranslationServer.translate("Reach the next planet first.")
 	if not GameState.can_afford_all(cost()):
-		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
+		return TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit()
 	return ""
 
 
@@ -435,7 +435,7 @@ func build_from_hub() -> bool:
 	GameState.inc_stat("museum_built")
 	_build_hall(true)
 	Audio.play("buy", 0.85, -2.0)
-	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now, for whoever comes next."), "story")
+	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now."), "story")
 	return true
 
 
@@ -771,7 +771,7 @@ func _celebrate() -> void:
 	if check_complete():
 		_complete_moment.call_deferred()
 	elif check_planet(planet):
-		EventBus.toast.emit(tr("Every find of %s has its place in the Museum.") % Homeward.planet_name(Homeward.planet_index(planet)), "story")
+		EventBus.toast.emit(tr("Every find from %s is in the Museum.") % Homeward.planet_name(Homeward.planet_index(planet)), "story")
 		Audio.play("chime", 1.0, -6.0)
 
 
@@ -1042,7 +1042,7 @@ static func _empty_mark() -> MuseumHall.Baked:
 
 func _complete_moment() -> void:
 	Achievements.check_all()
-	EventBus.toast.emit(tr("Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."), "story")
+	EventBus.toast.emit(tr("Every plinth is full. The Museum is complete."), "story")
 	Vfx.burst("sparkle", to_global(Vector3(0, 2.4, -4.0)), Color(1.0, 0.85, 0.6))
 	Audio.play("chime", 1.0, -4.0)
 	if gnome_bed:

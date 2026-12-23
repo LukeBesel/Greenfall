@@ -304,14 +304,13 @@ func _brief_after(delay: float, heard := 0) -> void:
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
-	GameState.flags["onboard_brief"] = true
 	var w: Wren = _wren()
 	if w == null or heard >= brief_lines.size() or w.awake():
 		_reveal()
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:
@@ -336,6 +335,9 @@ func show_now() -> void:
 func _reveal() -> void:
 	if revealed:
 		return
+	# Marked with her last line, not as the brief is queued: a game closed in those seconds came
+	# back with the card alone and WREN's first words gone for good.
+	GameState.flags["onboard_brief"] = true
 	revealed = true
 	_catch_up()
 	changed.emit(step)
@@ -720,9 +722,9 @@ func current() -> Dictionary:
 					hiring["_yard_price"] = FarYard.cost(PlanetSteps.planet(), "bot_bay")
 					hiring["desc"] = tr("Build the Bot Bay on the marked spot.")
 					if parts_only_short(hiring._yard_price):
-						hiring["desc"] = tr("Find Parts in junk to build the Bot Bay.")
+						hiring["desc"] = tr("Find Parts in trash to build the Bot Bay.")
 					elif not GameState.can_afford_all(hiring._yard_price):
-						hiring["desc"] = tr("Sell bales at the scale for %s.") % Currencies.local_unit(PlanetSteps.planet())
+						hiring["desc"] = tr("Carry bales to the scale by the bin for %s.") % Currencies.local_unit(PlanetSteps.planet())
 				else:
 					hiring["desc"] = tr("Build a robot at the Bot Bay. Come back to release it.")
 				return hiring
@@ -775,7 +777,7 @@ func current() -> Dictionary:
 			# The quote changes, but either robot still completes the saved step.
 			var partner: Dictionary = chain[step].duplicate()
 			partner["_partner"] = "haulbug"
-			partner["desc"] = tr("Add a Haul Bug here to sell the crew’s bales.")
+			partner["desc"] = tr("Add a Haul Bug here to carry the crew’s bales to the bin.")
 			return _bay_card(partner)
 		if chain[step].get("id") == "research1" and not Research.active_id().is_empty():
 			# The bench now offers to cancel the project. Show its live clock
@@ -810,7 +812,7 @@ func current() -> Dictionary:
 	var why: String = str(d["why"]) if d.has("why") else goal_reason(d)  # [v6story] the in-world reason first, then the reward
 	if d.get("key") == "shards_found" and _shard_rocket() is Vector3:
 		var home := HubPlan.hub_name(PlanetSteps.planet(), 0)
-		why = tr("Back to %s") % home if home != "" else tr("The rocket waits on the pad. Home is first on its list.")
+		why = tr("Back to %s") % home if home != "" else tr("Go to the rocket on the pad. Home is first on its list.")
 	if d.get("type") == "planet_pct" or d["id"] == "home_drive_5":
 		var job := _launch_work(str(d["id"]))
 		if not job.is_empty():
@@ -965,14 +967,14 @@ func _sale_lesson(def: Dictionary) -> Dictionary:
 	var perfect := g.value_of(offer) >= g.target_of(offer)
 	# Follow the live prompt.
 	if guide_bale and pilot.prompt == "pick_up":
-		card["desc"] = tr("Perfect! {interact} to pick up. Finish selling for +%d cubes.") % bonus if perfect \
+		card["desc"] = tr("Perfect! {interact} to pick up. Burn the rest for +%d cubes.") % bonus if perfect \
 			else tr("Pick up with {interact}. Carry the bale to the scale.")
 	elif not perfect:
-		card["desc"] = tr("Press {cube} on the check. One Perfect adds %d cubes after %d sales.") % [bonus, sales]
+		card["desc"] = tr("Press {cube} on the check. One Perfect adds %d cubes after %d bales.") % [bonus, sales]
 	elif left == 1:
-		card["desc"] = tr("Perfect! {cube} to bale. Sell one more for +%d cubes.") % bonus
+		card["desc"] = tr("Perfect! {cube} to bale. Burn one more for +%d cubes.") % bonus
 	else:
-		card["desc"] = tr("Perfect! {cube} to bale. Finish selling for +%d cubes.") % bonus
+		card["desc"] = tr("Perfect! {cube} to bale. Burn the rest for +%d cubes.") % bonus
 	return card
 
 
@@ -1004,11 +1006,11 @@ static func base_bill(d: Dictionary) -> bool:
 	return d.has("_planet") and PlanetSteps.guided(d["_planet"]) and (d.get("type") == "hub_level" or d.get("key") == "rocket_tier")
 
 
-## "Sell bales at the scale for cubes." in this planet's own money.
+## "Carry bales to the scale by the bin for cubes." in this planet's own money.
 static func sell_tip() -> String:
 	if Currencies.local_is_cubes():
-		return TranslationServer.translate("Sell bales at the scale for cubes.")
-	return TranslationServer.translate("Sell bales at the scale for %s.") % Currencies.local_unit()
+		return TranslationServer.translate("Carry bales to the scale by the bin for cubes.")
+	return TranslationServer.translate("Carry bales to the scale by the bin for %s.") % Currencies.local_unit()
 
 
 ## Offer the next useful hire without changing the cleanup counter,
@@ -1020,7 +1022,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		return def
 	var why := ""
 	if fleet.crew_size("haul") > 0:
-		why = tr("Your crew can clean and sell bales without you.")
+		why = tr("Your crew can clean and burn bales without you.")
 	elif def.get("id") != "hex3":
 		# Keep the cleanup target. The Bay is an option, even if Juno's
 		# one-time line has passed or subtitles were disabled on a reload.
@@ -1029,7 +1031,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		if fleet.can_build("haulbug"):
 			var offer := def.duplicate()
 			offer["_haul_offer"] = true
-			offer["desc"] = tr("A Haul Bug from the Bot Bay can sell your bales too.")
+			offer["desc"] = tr("A Haul Bug from the Bot Bay can carry your bales too.")
 			return offer
 		# Keep the optional driver's quote off the ten-block progress bar.
 		# A manual scan can help with the final Parts before the hire step.
@@ -1041,9 +1043,9 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 				and fleet.join_crew("haulbug") != "" and value_of(def) < target_of(def):
 			var bill := {"cubes": cubes.to_float(), "parts": parts.to_float()}
 			if not funded:
-				var tip := tr("Sell bales at the scale while your crew cleans.")
+				var tip := tr("Carry bales to the scale while your crew cleans.")
 				if short_parts and HexSalvage.per_hex() > 0:
-					tip = tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+					tip = tr("Clean new hexes for Parts. Burn bales for cubes.") if Currencies.local_is_cubes() \
 						else tr("Clean new hexes for Parts.") + " " + sell_tip()
 				return _hire_gap(def, tr("Haul Bug"), bill, tip)
 			# The optional scanner detour is useful only once the sales are done.
@@ -1054,11 +1056,11 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		if short_parts and HexSalvage.per_hex() > 0:
 			why = tr("Clean new hexes for Parts.")
 		elif not funded:
-			why = tr("Sell bales at the scale while your crew cleans.")
+			why = tr("Carry bales to the scale while your crew cleans.")
 		else:
 			return def
 	elif fleet.robot_total() > 1:
-		why = tr("Sell bales at the scale while your crew cleans.")
+		why = tr("Carry bales to the scale while your crew cleans.")
 	elif fleet.can_build("scoopie"):
 		var offer := def.duplicate()
 		offer["_scoopie_offer"] = true
@@ -1068,7 +1070,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		var bill := {"cubes": fleet.build_cost("scoopie").to_float(), "parts": fleet.build_parts("scoopie").to_float()}
 		var tip := ""
 		if Currencies.missing("cubes", bill.cubes) > 0.0:
-			tip = tr("Sell bales at the scale for cubes.")
+			tip = tr("Carry bales to the scale by the bin for cubes.")
 		elif HexSalvage.per_hex() > 0:
 			tip = tr("Clean new hexes for Parts.")
 		return _hire_gap(def, tr("Scoopie"), bill, tip)
@@ -1105,11 +1107,11 @@ func _bay_card(def: Dictionary) -> Dictionary:
 		elif funded:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
-			why = tr("Sell bales at the scale for cubes.")
+			why = tr("Carry bales to the scale by the bin for cubes.")
 		elif metal_available():
-			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Sell bales for cubes.")
+			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Burn bales for cubes.")
 		else:
-			why = tr("Clean new hexes for Parts.") if parts_only_short(cost) else tr("Clean new hexes for Parts. Sell bales for cubes.")
+			why = tr("Clean new hexes for Parts.") if parts_only_short(cost) else tr("Clean new hexes for Parts. Burn bales for cubes.")
 	var task := def.duplicate()
 	task["_bay_action"] = action
 	task["desc"] = why
@@ -1148,7 +1150,7 @@ func _launch_work(id: String) -> Dictionary:
 		var extra := LaunchJobs.funded(world, id, drive_cost, bench, bay, fleet)
 		if not extra.is_empty():
 			return extra
-		return {"why": tr("Drive funded. Help your crew clear the next hex."), "cue": "funded"}
+		return {"why": tr("The drive is covered. Help your crew clean the next hex."), "cue": "funded"}
 	if id in ["pct_25", "home_drive_5"] or _drive_almost_paid(drive_cost):
 		var work := _drive_work(drive_cost, i, fleet, bay, id == "home_drive_5")
 		work["price"] = drive_cost
@@ -1158,7 +1160,7 @@ func _launch_work(id: String) -> Dictionary:
 		var cleaners := fleet.crew_size("clean")
 		if cleaners > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 				and fleet.build_parts("haulbug").to_float() <= spare:
-			return {"why": tr("A Haul Bug from the Bot Bay can sell your bales too."), "bay": "build_haulbug",
+			return {"why": tr("A Haul Bug from the Bot Bay can carry your bales too."), "bay": "build_haulbug",
 				"upgrade_cost": {"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}}
 		if id == "pct_17" and cleaners == 1 and fleet.can_build("scoopie") \
 				and fleet.build_parts("scoopie").to_float() <= spare:
@@ -1173,7 +1175,7 @@ func _launch_work(id: String) -> Dictionary:
 					var why := tr("Upgrade every Scoopie to clean faster.") if model == "scoopie" else tr("Upgrade every Haul Bug for faster deliveries.")
 					return {"why": why, "bay": "tier_" + model,
 						"upgrade_cost": {"cubes": upgrade.cost.to_float(), "parts": upgrade.parts.to_float()}}
-	return {"why": tr("Press at 90–100% full for a better price."), "cue": "full_bales"}
+	return {"why": tr("Press bales at 90–100% full for more cubes."), "cue": "full_bales"}
 
 
 ## Reserve the launch Parts throughout the survey. Once the last tenth
@@ -1196,7 +1198,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 			if not claim.is_empty():
 				return claim
 		return {"why": tr("Clean new hexes for Parts."), "cue": "parts"}
-	var sell := {"why": tr("Sell full bales to pay for the Orbital drive."), "cue": "fund_drive"}
+	var sell := {"why": tr("Burn full bales to pay for the Orbital drive."), "cue": "fund_drive"}
 	if site < 0:
 		return sell
 	var bench := site == 0 or FarYard.is_built(site, "bench")
@@ -1227,18 +1229,18 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	# even to a player who has chosen to carry every bale by hand.
 	if bay and not by_bench and fleet.crew_size("clean") > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 			and fleet.build_cost("haulbug").to_float() <= budget and fleet.build_parts("haulbug").to_float() <= spare:
-		return {"why": tr("A Haul Bug from the Bot Bay can sell your bales too."), "bay": "build_haulbug"}
+		return {"why": tr("A Haul Bug from the Bot Bay can carry your bales too."), "bay": "build_haulbug"}
 	if not bench:
 		return sell
 	if launch_ready and LaunchJobs.can_build_board(world):
 		var price := BenchTiers.next_cost()
 		if float(price.get("cubes", 0)) <= budget and float(price.get("parts", 0)) <= spare:
-			return {"why": tr("Build the Request Board to earn cubes."), "bench": "bench_tier"}
+			return {"why": tr("Build the Request Board at the workbench to earn cubes."), "bench": "bench_tier"}
 	for tool: String in ["compartment_size", "multi_lock"]:
 		var needed := 2 if tool == "compartment_size" else 1
 		if GameState.level_of(tool) < needed and Economy.is_unlocked(tool) and Economy.upgrade_cost(tool).to_float() <= budget:
 			var label := tr(str(Economy.upgrade_defs[tool]["name"]))
-			return {"why": tr("I'll watch the crew. You can upgrade %s at the bench.") % label, "bench": tool}
+			return {"why": tr("Upgrade %s at the workbench while your crew cleans.") % label, "bench": tool}
 	return sell
 
 
@@ -1757,16 +1759,16 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if is_instance_valid(scale) and scale.is_visible_in_tree() and scale.is_physics_processing() \
 					and Pace.baler_unlocked() and GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 				if hp.planet != "verdance":
-					saving = tr("Sell bales at the scale for %s.") % Currencies.local_unit(hp.planet)
+					saving = tr("Carry bales to the scale by the bin for %s.") % Currencies.local_unit(hp.planet)
 				else:
-					saving = tr("Sell bales at the scale for cubes.")
+					saving = tr("Carry bales to the scale by the bin for cubes.")
 			return {"text": hp.step_text(hp.site, st), "price": cost, "saving": saving}
 	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
 	var txt: String = hp.step_text(hp.site, st)
 	if st["do"] == "outposts":
 		var ruin := hp.outpost_focus()
 		if ruin.has("hex"):
-			return {"text": tr("Clear the outpost hex."), "outpost": ruin, "have": ruin["have"], "need": ruin["need"]}
+			return {"text": tr("Clean the hex with the ruined outpost."), "outpost": ruin, "have": ruin["have"], "need": ruin["need"]}
 		if ruin.has("price"):
 			var repair := {"text": tr("Repair a ruined outpost.") if need == 1 else txt, "outpost": ruin,
 				"have": int(st["have"]), "need": need, "price": ruin["price"], "saving": tr("Save up to repair the outpost.")}
@@ -1797,7 +1799,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 				return {"bay_order": paid, "site": str(hp.site)}
 		var hire := BenchBots.local_hire_offer(world.get("fleet"), hp.planet)
 		if not hire.is_empty():
-			var order := {"text": txt, "saving": tr("Save up for a local robot."), "price": hire.price}
+			var order := {"text": txt, "saving": tr("Save up for a robot at this base."), "price": hire.price}
 			if PlanetSteps.guided(hp.planet):
 				order["offer"] = tr("Bot Bay") + "  ·  " + tr(str(Economy.robots[hire.id].name))
 			return order
@@ -1982,7 +1984,7 @@ func complete() -> void:
 		step += 1
 	while step < chain.size() and _done_before(chain[step]):
 		step += 1
-	if offers_survey_flight(chain[i]):
+	if offers_survey_flight(chain[i]) or chain[i].has("trail"):  # after a planet's own chapter too: a base may have been woken before its turn
 		# Early flights and repairs already had their moment and their gift.
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
@@ -2649,7 +2651,7 @@ func _depot_lift(def: Dictionary) -> bool:
 func depot_tip() -> String:
 	var crew := world.get("fleet") as SphereFleet if world else null
 	if crew and crew.crew_size("clean") > 0:
-		return tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")
+		return tr("Let your crew lift heavy trash or buy Lift Strength II at the workbench.")
 	return tr("Too heavy. Buy Lift Strength at the workbench.")
 
 
@@ -2992,6 +2994,8 @@ func _resolve(t: Dictionary) -> Dictionary:
 			elif _field_bench_pending():
 				t["to"] = ""
 				t["pos"] = null
+			elif _near_yard() > 0:
+				t["pos"] = _way_back()
 			elif away_rocket() is Vector3:  # at a far base with no bench: the rocket home
 				t["pos"] = away_rocket()
 				t["fly_home"] = true
@@ -3105,7 +3109,7 @@ func waypoint_target() -> Variant:
 		if pos == null:
 			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take
 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
-		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
+		pos = _way_back()  # [v6pace] from a far base home is a rocket hop
 	elif def.get("type", "") == "river":
 		return pos  # Bellford.crossing_target already chose the dry leg.
 	return _bank_safe(pos)
@@ -3163,7 +3167,7 @@ func situation_target() -> Array:
 		return []
 	match situation_to:
 		"home":
-			return [away_rocket() if away_rocket() is Vector3 else home_pos()]
+			return [_way_back()]
 		"bin", "depot":
 			# [v10base] Every far base has its own bin and scale (FarYard): the line names them, so
 			# the beam stands on them, not on the rocket home.
@@ -3177,6 +3181,8 @@ func situation_target() -> Array:
 				return [fy.spot_point(fi, FarYard.BIN)]
 			if fi > 0 and fy.depot(fi) != null and fy.depot(fi).is_inside_tree():
 				return [fy.depot(fi).bin_world() if situation_to == "bin" else fy.depot(fi).global_position]
+			if _near_yard() > 0:
+				return [_way_back()]
 			if away_rocket() is Vector3:
 				return [away_rocket()]
 	return [_resolve({"to": situation_to, "row": []}).get("pos", null)]
@@ -3216,6 +3222,34 @@ func away_rocket() -> Variant:
 	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or os_.rocket_spot == null or not os_.rocket_spot.visible:
 		return null
 	return os_.rocket_spot.global_position
+
+
+## Lumi can stroll out of a far base's range (HubFrame.SLEEP_M). Its bench, bin and scale are still
+## the nearest ones: the card sent him home on foot instead, 2.5 km from Gantry Works. The base to
+## walk back to while he is between bases, -1 when Landing Yard is nearer or no such yard stands.
+func _near_yard() -> int:
+	var sites := OrbitSites.of(world) if world else null
+	var pilot := _patch()
+	if not sites or not sites.purpose or not sites.sm or sites.purpose.site >= 0 or not pilot or not pilot.is_inside_tree():
+		return -1
+	var best := -1
+	var bd := INF
+	for i: int in sites.sm.sites.size():
+		if not sites.sm.sites[i].get("transform") is Transform3D or (i > 0 and not FarYard.is_built(i, "bench")):
+			continue
+		var d := OrbitUp.ground_dist(pilot.global_position, sites.sm.pad_xf(i).origin)
+		if d < bd:
+			bd = d
+			best = i
+	return best if best > 0 else -1
+
+
+## Where a trip back to a bench, bin or scale leads: the rocket at a far base, the far base he just left, or home.
+func _way_back() -> Variant:
+	if away_rocket() is Vector3:
+		return away_rocket()
+	var yard := _near_yard()
+	return OrbitSites.of(world).sm.pad_xf(yard).origin if yard > 0 else home_pos()
 
 
 ## The home base's signal tower; from another base the rocket, which flies there.
@@ -3450,7 +3484,7 @@ static func way_label() -> String:
 	var at := Chapters.of_step(ids.find(step_id), ids, pid)
 	if at < 0:
 		return ""
-	return TranslationServer.translate("The way on opens with %d%% clean (%d%% now) and chapter %d of the story.") % [
+	return TranslationServer.translate("The way on opens at %d%% clean (%d%% now) and chapter %d of the story.") % [
 		roundi(Homeward.leave_pct(k) * 100.0), floori((Homeward.clean_share(k) + Homeward.SHARE_EPS) * 100.0), Chapters.number(at)]
 
 
@@ -3529,7 +3563,7 @@ func _on_upgrade_bought(id: String, lv: int) -> void:
 	if id != Pace.UP_BALER or lv < 1 or GameState.flags.get("bale_howto", false):
 		return
 	GameState.flags["bale_howto"] = true
-	# [clarity] One instruction, said once. In the story's order the next card ("Sell 3 bales")
+	# [clarity] One instruction, said once. In the story's order the next card ("Burn 3 bales")
 	# says how to press a bale in its why line, so the toast said it a second time in the same
 	# seconds. It still comes when the Baler is bought out of order (the card then says something else).
 	if card_says_bale_key():
@@ -3934,7 +3968,7 @@ func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 		for bot: Dictionary in fleet.crew.units:
 			if bot["mode"] in ["to_bale", "to_depot"]:
 				if metal_available():
-					return tr("Scoop metal for Parts while the crew sells bales.")
+					return tr("Scoop metal for Parts while the crew burns bales.")
 				break
 	if only_parts and metal_available():
 		return tr("Scoop up scrap metal for Parts.")
@@ -4033,13 +4067,13 @@ func _metal_near() -> bool:
 ## in the existing delivery line. The scale is still the destination.
 func home_delivery(count: int) -> String:
 	if count > 1:
-		return tr("Sell bales at the scale for cubes.")
+		return tr("Carry bales to the scale by the bin for cubes.")
 	var sold := int(GameState.stats.get("cubes_cashed", 0))
 	if sold >= 2 and sold < 5 and GameState.level_of("carry_stack") > 0:
 		var pilot := _patch()
 		var depot := world.get("depot") as Depot if world else null
 		if pilot and pilot.carry_cap() > count and not (depot and depot.pad_contains(pilot.global_position)):
-			return tr("Stack another bale or sell at the scale.")
+			return tr("Stack another bale or take this one to the scale.")
 	return tr("Carry your bale to the scale by the bin.")
 
 
@@ -4055,12 +4089,14 @@ func bin_waits() -> bool:
 func _carry_line(yard: FarYard, far: bool) -> String:
 	situation_to = "depot"
 	if bin_waits():
-		return tr("Build the trash bin first. Its scale buys your bales.")
+		return tr("Build the trash bin first. Its scale takes your bales.")
 	if Outposts.nearer_player_scale(world, yard):
-		return tr("Walk onto the outpost scale to sell.")
+		return tr("Carry your bale onto the outpost scale.")
 	if yard and yard.site() > 0:
-		return tr("Carry your bale to this base's scale by its bin.")
+		return tr("Carry your bale to the scale by this base's bin.")
 	if far:
+		if _near_yard() > 0:
+			return tr("Carry your bale on to %s. It has a scale.") % HubPlan.hub_name(PlanetSteps.planet(), _near_yard())
 		return tr("Carry your bale home: the scale is under the tall smoke.")
 	var pilot := _patch()
 	return home_delivery(pilot.carried.size() if pilot else 1)
@@ -4165,6 +4201,9 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
+		# [h4] The first line on a new planet sent Lumi to a workbench that was not built yet.
+		if not far and Camp.bench_missing() and not field_bench() is Vector3:
+			return tr("Build the workbench on its marked spot first.")
 		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
 		var only_parts := parts_only_short(price)
@@ -4199,7 +4238,9 @@ func situation_hint(dt: float = 0.0) -> String:
 	if far and needs_home() and not bench_here:
 		situation_to = "home"
 		if away_rocket() is Vector3:
-			return tr("The rocket waits on the pad. Home is first on its list.")  # [v6pace] a far base: fly home
+			return tr("Go to the rocket on the pad. Home is first on its list.")  # [v6pace] a far base: fly home
+		if _near_yard() > 0:
+			return tr("Back to %s") % HubPlan.hub_name(PlanetSteps.planet(), _near_yard())
 		return tr("Follow the amber marker home to the tall smoke.")
 	situation_kind = "scoop"
 	if f != null and _can_nudge_scoop(p.global_position):
@@ -4347,7 +4388,7 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 		var kept: Dictionary = {} if Bellford.bridge_fixed() else Bellford.inst.cost()
 		if fleet.can_build(model) and LaunchJobs.spare(kept, price):
 			task["_launch_work"] = {"bay": "build_" + model, "upgrade_cost": price,
-				"why": tr("A Haul Bug from the Bot Bay can sell your bales too.") if model == "haulbug" \
+				"why": tr("A Haul Bug from the Bot Bay can carry your bales too.") if model == "haulbug" \
 					else tr("Add a Scoopie at the %s Bot Bay.") % HubPlan.hub_name("verdance", 0)}
 		elif task.bank == "west" and parts_only_short(price):
 			task["_launch_work"] = {"cue": "parts", "why": tr("Find Parts in trash on the west bank.")}
@@ -4438,7 +4479,7 @@ func discovery_hint(usual: String) -> String:
 	if _exploration_hint_for == destination:
 		return ""
 	_exploration_hint_for = destination
-	return tr("Gold leads to %s. Mint gear and pink CD clues are optional.") % destination
+	return tr("Follow the gold light to %s. Other lights are optional.") % destination
 
 
 var _walk_start := Vector2(-1.0, -1.0)
@@ -4477,7 +4518,7 @@ func _walk_beats(def: Dictionary) -> void:
 	if left < whole * 0.5 and Once.take(half):
 		var work := _walk_work()
 		if _walk_start.x >= 0.0 and work.x > _walk_start.x:
-			w.speak(tr("Halfway, Lumi. Your crew sold a load back home."), w.stage())
+			w.speak(tr("Halfway, Lumi. Your crew burned a load back home."), w.stage())
 		elif _walk_start.y >= 0.0 and work.y > _walk_start.y:
 			w.say("walk_half", 1.0, true)
 		else:
