@@ -1158,7 +1158,7 @@ func _fill_step() -> void:
 			if not _mm.has(key):
 				@warning_ignore("integer_division")
 				_mmi((key % FAR_KEY) / 2, key % 2 == 1, key >= FAR_KEY)
-				if _budget == BUDGET_US:
+				if Time.get_ticks_usec() - t0 > _budget:  # cheap ones share a frame
 					return
 		_phase = 3
 		return

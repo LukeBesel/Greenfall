@@ -7,8 +7,8 @@ render_mode cull_disabled, blend_mix, depth_draw_never;
 // Per instance (MultiMesh custom data): x = metres along the road at the strip's start,
 // y = the strip's length, z = 1 when tidy, w = a seed.
 uniform sampler2D bed_tex : source_color, filter_linear_mipmap, repeat_enable;
-uniform vec3 bed = vec3(0.24, 0.165, 0.13);
-uniform vec3 dust = vec3(0.33, 0.24, 0.19);
+uniform vec3 bed = vec3(0.2, 0.14, 0.115);
+uniform vec3 dust = vec3(0.255, 0.185, 0.15);
 uniform float half_width = 2.8;
 
 varying vec2 road;   // metres across (0 at the middle), metres along
@@ -80,8 +80,14 @@ void fragment() {
 	vec2 id = floor(sp);
 	vec2 off = vec2(hash(id), hash(id + 17.0)) * 0.6 + 0.2;
 	float size = hash(id + 41.0);
-	float stone = smoothstep(0.24 * size, 0.14 * size, distance(fract(sp), off)) * step(0.5 + 0.35 * rut, size) * close;
-	col = mix(col, vec3(0.44, 0.34, 0.27) * (0.6 + 0.7 * hash(id + 5.0)), stone * 0.75);
+	vec2 to = fract(sp) - off;
+	float turn = hash(id + 29.0) * 6.283;
+	to = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * to;
+	float shape = length(to * vec2(1.0, 1.7)) + (vnoise(p * 31.0) - 0.5) * 0.12;
+	float where = smoothstep(0.35, 0.75, vnoise(p * 0.8 + 11.0)) * (1.0 - 0.8 * rut);  // washed together in patches
+	float stone = smoothstep(0.26 * size, 0.17 * size, shape) * step(0.92 - 0.5 * where, size) * close;
+	col *= 1.0 - 0.35 * smoothstep(0.34 * size, 0.2 * size, shape) * step(0.92 - 0.5 * where, size) * close;  // its own shade
+	col = mix(col, vec3(0.3, 0.215, 0.17) * (0.55 + 0.75 * hash(id + 5.0)), stone * 0.8);
 	// Dust settles on what is not driven.
 	col = mix(col, dust * (0.7 + 0.5 * tex.r), mix(0.42, 0.12, tidy) * (0.3 + 0.7 * vnoise(p * 0.4)) * (1.0 - 0.6 * rut));
 	ALBEDO = out_as(col, OUTPUT_IS_SRGB);

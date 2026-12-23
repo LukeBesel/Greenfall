@@ -403,9 +403,9 @@ static func _spoil(b: KitMesh.Builder) -> void:
 	var nz := FastNoiseLite.new()
 	nz.seed = 5
 	nz.frequency = 1.0
-	for m: Array in [[Vector3(-1.5, 0, 0.3), 5.6, 4.9, 1.08], [Vector3(2.9, 0, -0.9), 4.3, 3.5, 1.0]]:
+	for m: Array in [[Vector3(-1.5, 0, 0.3), 5.7, 4.1, 1.08], [Vector3(2.9, 0, -0.9), 4.4, 2.8, 1.0]]:
 		var pts: Array[PackedVector3Array] = []
-		var sides: int = 10 if far else 26
+		var sides: int = 10 if far else 40
 		var rings: int = 4 if far else 9
 		var h: float = m[2]
 		for k: int in rings:
@@ -413,7 +413,9 @@ static func _spoil(b: KitMesh.Builder) -> void:
 			var row := PackedVector3Array()
 			for j: int in sides:
 				var a: float = TAU * j / sides
-				var rad: float = lerpf(float(m[1]) * 1.12, float(m[1]) * 0.24, pow(t, 0.86)) * (1.0 + 0.15 * nz.get_noise_2d(cos(a) * 1.5 + h, sin(a) * 1.5) + 0.05 * nz.get_noise_3d(cos(a) * 2.6, t * 2.0, sin(a) * 2.6))
+				var rad: float = lerpf(float(m[1]) * 1.12, float(m[1]) * 0.2, pow(t, 0.74)) * (1.0 + 0.15 * nz.get_noise_2d(cos(a) * 1.5 + h, sin(a) * 1.5) + 0.05 * nz.get_noise_3d(cos(a) * 2.6, t * 2.0, sin(a) * 2.6))
+				if not far:  # rain has cut gullies down it, deepest half way
+					rad *= 1.0 - 0.17 * sin(PI * clampf(t * 1.1, 0.0, 1.0)) * smoothstep(0.1, 0.6, absf(nz.get_noise_2d(a * 3.1 + h * 5.0, t * 0.7)) * 2.0)
 				row.append((m[0] as Vector3) + Vector3(cos(a) * rad * float(m[3]), lerpf(-1.8, h, t), sin(a) * rad))
 			pts.append(row)
 		b.add("spoil", OchreHinterRocks._skin(pts, (m[0] as Vector3) + Vector3(0, h + 0.25, 0), -1.0), Transform3D.IDENTITY, 0.5, 0.6)

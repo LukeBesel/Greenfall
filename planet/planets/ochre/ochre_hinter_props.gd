@@ -82,8 +82,8 @@ const DOWN_STEEL: String = "rust_flat"  # a fallen pylon's lattice: plain weathe
 
 ## Far meshes (mesh_far): the most triangles one may have, and where they take over.
 const FAR_TRIS: int = 320
-const FAR_TRIS_BIG: int = 620  # the works that stand on the horizon (few of them, all outline)
-const BIG: Array[String] = ["headframe", "dragline", "ore_bin"]
+const FAR_TRIS_BIG: int = 620  # what stands on the horizon in several parts (over FAR_TRIS a whole part would go: a cap without its stem)
+const BIG: Array[String] = ["headframe", "dragline", "ore_bin", "spire_b", "spire_c"]
 const LOD_BASE_M: float = 85.0
 const LOD_PER_M: float = 9.0
 const LOD_MAX_M: float = 190.0

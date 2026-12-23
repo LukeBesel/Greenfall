@@ -25,8 +25,8 @@ static func build(kind: String, b: KitMesh.Builder, ruined: bool) -> bool:
 		"stones": _rocks(b, 37, 9, 0.3, 3.2)
 		"dead_tree": _tree(b, 5, 4.6)
 		"dead_tree_b": _tree(b, 12, 3.4)
-		"scrub_a": _scrub(b, 3, ruined, 0.95, 38)
-		"scrub_b": _scrub(b, 8, ruined, 0.55, 26)
+		"scrub_a": _scrub(b, 3, ruined, 0.95, 54)
+		"scrub_b": _scrub(b, 8, ruined, 0.55, 36)
 		"fossil": _fossil(b, ruined)
 		_: return false
 	return true
@@ -289,8 +289,8 @@ static func _slabs(b: KitMesh.Builder) -> void:
 
 # --- What grew here ----------------------------------------------------------------------------
 
-const WOOD: String = "bone:8d8072"
-const WOOD_DARK: String = "bone:6e6053"
+const WOOD: String = "bone:6f6355"
+const WOOD_DARK: String = "bone:584c41"
 
 
 static func _limb(b: KitMesh.Builder, key: String, a: Vector3, c: Vector3, r0: float, r1: float, sides: int = 6) -> void:
@@ -337,7 +337,7 @@ static func _branch(b: KitMesh.Builder, rng: RandomNumberGenerator, from: Vector
 static func _scrub(b: KitMesh.Builder, seed_v: int, ruined: bool, h: float, blades: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
-	var cols: PackedStringArray = "scrub:a89468 scrub:8d7a54 scrub:bca57a".split(" ") if ruined else "scrub:8c9a62 scrub:768658 scrub:a9a970".split(" ")
+	var cols: PackedStringArray = "scrub:7f6b47 scrub:665538 scrub:8e7850".split(" ") if ruined else "scrub:8c9a62 scrub:768658 scrub:a9a970".split(" ")
 	var n: int = 7 if OchreHinterProps.far else blades
 	for k: int in n:
 		var a: float = k * 2.4 + rng.randf() * 0.5
@@ -345,7 +345,7 @@ static func _scrub(b: KitMesh.Builder, seed_v: int, ruined: bool, h: float, blad
 		var l: float = h * rng.randf_range(0.65, 1.1)
 		var foot := Vector3(cos(a), 0, sin(a)) * h * 0.28 * rng.randf()
 		var out := Vector3(cos(a), 0, sin(a))
-		var side := Vector3(-sin(a), 0, cos(a)) * l * (0.11 if OchreHinterProps.far else 0.036)
+		var side := Vector3(-sin(a), 0, cos(a)) * l * (0.11 if OchreHinterProps.far else 0.022)
 		var p1: Vector3 = foot + out * l * lean * 0.38 + Vector3(0, l * 0.62, 0)
 		var p2: Vector3 = foot + out * l * lean * 0.95 + Vector3(0, l * lerpf(1.0, 0.62, lean), 0)
 		var nn: Vector3 = (Vector3.UP * 0.8 + out * 0.5).normalized()

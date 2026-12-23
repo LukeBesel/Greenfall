@@ -26,7 +26,7 @@ const FLAT: Dictionary = {
 	"sand": [Color(0.17, 0.083, 0.052), Color(0.17, 0.083, 0.052)],
 	"rust_flat": [Color(0.3, 0.19, 0.13), Color(0.3, 0.19, 0.13)],
 	"rock": [Color(0.55, 0.4, 0.3), Color(0.55, 0.4, 0.3)],
-	"spoil": [Color(0.25, 0.165, 0.11), Color(0.25, 0.165, 0.11)],
+	"spoil": [Color(0.19, 0.125, 0.095), Color(0.19, 0.125, 0.095)],
 }
 const RUST := Color(0.36, 0.21, 0.13)
 
@@ -216,7 +216,7 @@ func add(key: String, prim: Array, t: Transform3D = Transform3D.IDENTITY, seed_:
 		for k: int in pv.size():
 			_v.append(pv[k])
 			_n.append((nb * pn[k]).normalized())
-			_c.append(col if not beds else OchreHinterKit.bed_colour(pv[k].y).darkened(0.24))
+			_c.append(col if not beds else OchreHinterKit.bed_colour(pv[k].y).darkened(0.38))
 		for idx: int in pi:
 			_i.append(base + idx)
 		_end_part(first, ext[2] * ext[1])

@@ -8,9 +8,9 @@ extends KitMesh.Builder
 const DIR: String = "res://planet/planets/ochre/"
 const OWN: Array[String] = ["tin", "strata", "sand", "bone", "scrub", "spoil"]
 ## The beds of the desert's rock, bottom to top (sRGB); each is OchreHinterRocks.BAND_M thick.
-const BEDS: Array[Color] = [Color("7d503b"), Color("86573f"), Color("734938"), Color("8e6148"), Color("996e51"), Color("7e513d"), Color("8a5b42"), Color("a17c60"),
-	Color("946549"), Color("794d37"), Color("85543d"), Color("906046"), Color("a88567"), Color("97694b"), Color("82543e"), Color("764a39"),
-	Color("8b5941"), Color("9c7456"), Color("875a42"), Color("7d4f3a"), Color("926449"), Color("a38061"), Color("88573f"), Color("7b4e3a")]
+const BEDS: Array[Color] = [Color("7d503b"), Color("86573f"), Color("734938"), Color("8e6148"), Color("996e51"), Color("7e513d"), Color("8a5b42"), Color("986c50"),
+	Color("946549"), Color("794d37"), Color("85543d"), Color("906046"), Color("9d7457"), Color("97694b"), Color("82543e"), Color("764a39"),
+	Color("8b5941"), Color("9c7456"), Color("875a42"), Color("7d4f3a"), Color("926449"), Color("996f52"), Color("88573f"), Color("7b4e3a")]
 const BAND_M: float = 0.8
 
 static var _mats: Dictionary = {}
@@ -41,7 +41,7 @@ static func bed_colour(y: float) -> Color:
 static func material(surface: String, broken: bool) -> Material:
 	if surface == "spoil":
 		if not _mats.has(surface):
-			var sm: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.16, Color(0.6, 0.5, 0.46), true)
+			var sm: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.16, Color(0.42, 0.35, 0.32), true)
 			sm.metallic_specular = 0.1
 			_mats[surface] = sm
 		return _mats[surface]

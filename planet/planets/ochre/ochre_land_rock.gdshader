@@ -61,7 +61,7 @@ void fragment() {
 	col *= 1.0 - 0.3 * smoothstep(0.1, 0.0, f) * (0.4 + 0.6 * vnoise(vec2(side * 0.8, float(k))));
 	// Fine lamination inside a bed.
 	col *= 0.93 + 0.14 * vnoise(vec2(side * 0.35, op.y * 7.0));
-	col *= 0.1 + lum * 3.1;
+	col *= 0.1 + lum * 2.45;
 	float steep = 1.0 - smoothstep(0.35, 0.7, abs(n.y));
 	float run = smoothstep(0.56, 0.82, vnoise(vec2(side * 1.5, op.y * 0.11 + 4.0)) * 0.75 + vnoise(vec2(side * 5.0, op.y * 0.2)) * 0.25);
 	col = mix(col, col * vec3(0.52, 0.46, 0.44), run * steep * 0.7);
