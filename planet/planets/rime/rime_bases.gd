@@ -1191,6 +1191,84 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 
 # --- Snowcat Depot ---------------------------------------------------------------------------
 
+## The Last Snowcat: the depot's one cat that still ran, left up on the inspection ramp (two
+## track beams on legs, a drive-up ramp at one end), under the depot's tall pennant mast with its
+## number plate and lamp. The mast is what shows from across the ice; the cat on the ramp is
+## what it marks.
+static func _last_snowcat(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder, x: float, z: float) -> void:
+	var lc: Vector3 = G(s, x, z)
+	var cb := Basis(Vector3.UP, Y(s, 0.0))
+	var mb: GDScript = load(MORE_PATH)
+	var dk: float = 1.55  # the track beams' top
+	var ln: float = 5.0
+	var frame: String = M("#c9a227")
+	TideProps.box(a, lc, cb, Vector3(0, 0.02, 0.9), Vector3(4.6, 0.3, ln + 4.4), M("concrete"), Vector3.ZERO, 0.05)
+	for sd: float in [-1.0, 1.0]:
+		# A track beam, its three legs, the drive-up ramp, a wheel stop.
+		TideProps.box(a, lc, cb, Vector3(sd * 1.15, dk - 0.13, 0), Vector3(0.95, 0.26, ln), frame, Vector3.ZERO, 0.04)
+		TideProps.box(a, lc, cb, Vector3(sd * 1.15, dk + 0.01, 0), Vector3(0.8, 0.03, ln - 0.1), M("steel"), Vector3.ZERO, 0.0)
+		TideProps.box(a, lc, cb, Vector3(sd * 1.64, dk - 0.13, 0), Vector3(0.03, 0.2, ln), "hazard", Vector3.ZERO, 0.0)
+		for k: int in 3:
+			var lz: float = (k - 1) * (ln * 0.5 - 0.3)
+			TideProps.box(a, lc, cb, Vector3(sd * 1.15, (dk - 0.26) * 0.5 + 0.1, lz), Vector3(0.28, dk - 0.3, 0.28), frame, Vector3.ZERO, 0.03)
+			TideProps.box(a, lc, cb, Vector3(sd * 1.15, 0.2, lz), Vector3(0.6, 0.08, 0.6), M("steel"), Vector3.ZERO, 0.01)
+		a.rod(frame, lc + cb * Vector3(sd * 1.15, 0.3, -ln * 0.5 + 0.3), lc + cb * Vector3(sd * 1.15, dk - 0.3, 0), 0.06, 5)
+		var rl: float = 3.6
+		var tilt: float = rad_to_deg(atan2(dk - 0.2, rl))
+		TideProps.box(a, lc, cb, Vector3(sd * 1.15, (dk + 0.2) * 0.5 - 0.1, ln * 0.5 + rl * 0.5 - 0.05), Vector3(0.95, 0.16, rl + 0.25), frame, Vector3(tilt, 0, 0), 0.03)
+		for k: int in 6:
+			TideProps.box(a, lc, cb, Vector3(sd * 1.15, dk - 0.08 - (k + 0.5) * (dk - 0.2) / 6.0 + 0.1, ln * 0.5 + (k + 0.5) * rl / 6.0), Vector3(0.9, 0.05, 0.08), M("steel"), Vector3(tilt, 0, 0), 0.0)
+		TideProps.box(a, lc, cb, Vector3(sd * 1.15, dk + 0.14, -ln * 0.5 + 0.12), Vector3(0.9, 0.26, 0.2), M("red"), Vector3.ZERO, 0.04)
+		TideProps.box(g, lc, cb, Vector3(sd * 0.66, dk - 0.2, 0), Vector3(0.04, 0.05, ln - 0.6), M("lamp_warm"), Vector3.ZERO, 0.0)
+		TideProps.box(f, lc, cb, Vector3(sd * 1.66, dk - 0.26, 0), Vector3(0.03, 0.04, ln), M("lamp_cool"), Vector3.ZERO, 0.0)
+		mb.call("_icicles", s, "ruin", lc + cb * Vector3(sd * 1.6, dk - 0.26, -ln * 0.5 + 0.2), lc + cb * Vector3(sd * 1.6, dk - 0.26, ln * 0.5 - 0.2), 9, 0.3, 1.1)
+	for cz: float in [-ln * 0.5 + 0.3, ln * 0.5 - 0.3]:
+		TideProps.box(a, lc, cb, Vector3(0, dk - 0.36, cz), Vector3(2.3, 0.14, 0.2), frame, Vector3.ZERO, 0.02)
+	# A drip tray and a trolley jack left in the pit between the beams.
+	TideProps.box(a, lc, cb, Vector3(0, 0.22, 0.4), Vector3(1.1, 0.1, 1.6), M("dark"), Vector3.ZERO, 0.02)
+	TideProps.box(a, lc, cb, Vector3(0.1, 0.36, -1.3), Vector3(0.5, 0.3, 1.0), M("red"), Vector3(0, 12.0, 0), 0.05)
+	s._snowcat(a, g, Vector3(lc.x, dk + 0.03, lc.z), Y(s, PI), P(s, "ledger", "teal"))
+	TideProps.box(g, lc, cb, Vector3(0, dk + 2.08, 0.6 + 1.03), Vector3(1.7, 0.6, 0.03), M("glass_lit"), Vector3.ZERO, 0.0)
+	TideProps.add_mesh(r, M("snow"), s._lumpy(2, 0.3, 1.4), Transform3D(Basis.from_scale(Vector3(1.1, 0.32, 1.1)), lc + cb * Vector3(0.1, dk + 2.75, 0.6)))
+	TideProps.add_mesh(r, M("snow"), s._lumpy(4, 0.3, 1.4), Transform3D(Basis.from_scale(Vector3(0.9, 0.26, 0.8)), lc + cb * Vector3(-0.2, dk + 1.6, -1.2)))
+	TideProps.solid_box(s._groups["always"], lc, cb, Vector3(0, dk * 0.5, 0), Vector3(3.3, dk, ln))
+	TideProps.solid_box(s._groups["always"], lc, cb, Vector3(0, dk * 0.5, ln * 0.5 + 1.8), Vector3(3.3, dk, 3.6))
+	foot(s, lc + cb * Vector3(0, 0, 0.9), 4.8)
+	# The pennant mast at the ramp's yard-side corner: a banded tube on a concrete block, the
+	# depot's round number plate, a long pennant, a lamp.
+	var mp: Vector3 = lc + cb * Vector3(-2.9, 0, -2.6)
+	mp.y = s.ground_y(mp.x, mp.z)
+	var mh: float = 12.0
+	TideProps.box(a, mp, cb, Vector3(0, 0.3, 0), Vector3(1.3, 1.0, 1.3), M("concrete"), Vector3.ZERO, 0.08)
+	for k: int in 6:
+		var ya: float = 0.8 + k * (mh - 0.8) / 6.0
+		var yb: float = 0.8 + (k + 1) * (mh - 0.8) / 6.0
+		TideProps.pipe(a, mp, cb, Vector3(0, ya, 0), Vector3(0, yb, 0), lerpf(0.2, 0.11, (k + 0.5) / 6.0), M(P(s, "ledger", "teal")) if k % 2 == 0 else M("#eef1f1"), 10)
+	for k: int in 3:
+		var ang: float = TAU * k / 3.0 + 0.6
+		var gd := Vector3(cos(ang), 0, sin(ang)) * 3.4
+		gd.y = s.ground_y(mp.x + gd.x, mp.z + gd.z) - mp.y + 0.1
+		a.rod(M("dark"), mp + Vector3(0, mh * 0.7, 0), mp + gd, 0.016, 3)
+	var pb := Basis(Vector3.UP, atan2(-mp.x, -mp.z))  # the plate faces the yard
+	TideProps.pipe(a, mp, pb, Vector3(0, mh - 3.4, 0.14), Vector3(0, mh - 3.4, 0.24), 1.15, M("#eef1f1"), 24)
+	TideProps.pipe(a, mp, pb, Vector3(0, mh - 3.4, 0.16), Vector3(0, mh - 3.4, 0.22), 1.27, M(P(s, "ledger", "teal")), 24)
+	TideProps.decal(a, mp, pb, Vector3(0, mh - 3.4, 0.25), Vector3.BACK, 1.3, 1.3, "num_03")
+	TideProps.pipe(a, mp, pb, Vector3(0, mh - 3.4, -0.14), Vector3(0, mh - 3.4, -0.24), 1.15, M("#eef1f1"), 24)
+	# The pennant: stiff with ice and hanging when ruined, flying when restored.
+	for k: int in 4:
+		g.rod(M("#c9772e" if k % 2 == 0 else "#eef1f1"), mp + pb * Vector3(0.15 + k * 0.6, mh - 0.6 - k * 0.05, 0), mp + pb * Vector3(0.75 + k * 0.6, mh - 0.65 - k * 0.05, 0), 0.3 - k * 0.06, 8)
+		r.rod(M("#c9772e" if k % 2 == 0 else "#eef1f1"), mp + pb * Vector3(0.2 + k * 0.04, mh - 0.6 - k * 0.55, 0), mp + pb * Vector3(0.24 + k * 0.04, mh - 1.15 - k * 0.55, 0), 0.26 - k * 0.05, 8)
+	TideProps.pipe(a, mp, cb, Vector3(0, mh, 0), Vector3(0, mh + 0.3, 0), 0.16, M("dark"), 8)
+	TideProps.pipe(g, mp, cb, Vector3(0, mh + 0.3, 0), Vector3(0, mh + 0.62, 0), 0.2, M("lamp_warm"), 10)
+	TideProps.pipe(a, mp, cb, Vector3(0, mh + 0.62, 0), Vector3(0, mh + 0.7, 0), 0.26, M("red"), 10)
+	mb.call("_ring", f, M("lamp_cool"), mp + Vector3(0, mh - 3.4, 0) + pb * Vector3(0, 0, 0.26), pb * Vector3.BACK, 1.3, 0.03, 24)
+	mb.call("_frost", s, "ruin", mp + pb * Vector3(-0.5, mh - 3.0, 0.2), Vector3(0.6, 0.7, 0.35), 2)
+	mb.call("_icicles", s, "ruin", mp + pb * Vector3(-1.0, mh - 4.4, 0.2), mp + pb * Vector3(1.0, mh - 4.4, 0.2), 6, 0.4, 1.4)
+	_light(g, mp + Vector3(0, 4.5, 0) + pb * Vector3(0, 0, 1.5), 10.0, 1.6)
+	TideProps.solid_cyl(s._groups["always"], mp, Basis(), Vector3.ZERO, Vector3(0, mh, 0), 0.7)
+	foot(s, mp, 1.5)
+	s.mark_landmark("old_bus", mp, mh + 0.7, 2.4)
+
 ## A three-bay vehicle shed north of the yard (corrugated walls, roller doors, one bay open with
 ## a snowcat inside), more snowcats parked, a fuel pump island with a canopy, plough blades,
 ## spare tracks, a tyre stack and a workbench.
@@ -1246,9 +1324,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	# _snowcat adds local terrain height. Seat the tracks on the level slab.
 	parked.y += 0.2 - s.ground_y(parked.x, parked.z)
 	s._snowcat(a, g, parked, Y(s, 0.0), P(s, "orange", "red"))
-	s._snowcat(a, g, L(s, 16.5, 4.5), Y(s, 2.7), P(s, "ledger", "teal"))
-	s.mark_landmark("old_bus", L(s, 16.5, 4.5), 3.2, 3.6)
-	foot(s, L(s, 16.5, 4.5), 2.6)
+	_last_snowcat(s, a, r, g, f, 16.5, 4.5)
 	s._snowcat(a, g, L(s, -14.5, 14.0), Y(s, -0.6), P(s, "red", "ledger"))
 	foot(s, L(s, -14.5, 14.0), 2.6)
 	# Fuel island: a concrete plinth, two pumps, a canopy on posts, a hose.
@@ -1322,6 +1398,22 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	# Tall lattice mast with a beacon; a second small antenna on the hut.
 	var mp: Vector3 = L(s, 16.0, -11.0)
 	s._mast(a, g, mp, 24.0)
+	# What makes it the Relay Mast: three white relay drums at different heights looking out
+	# over the ice, a work platform under each, a red marker lamp beside each (restored).
+	var mo: Vector3 = G(s, 16.0, -11.0)
+	for k: int in 3:
+		var ry: float = [10.0, 15.0, 19.6][k]
+		var ang: float = Y(s, [0.7, 2.8, 4.6][k])
+		var dir := Vector3(cos(ang), 0, sin(ang))
+		var rr: float = lerpf(0.72, 0.36, ry / 24.0) + 0.12
+		var dr: float = 1.15 - k * 0.18
+		TideProps.pipe(a, mo, Basis(), Vector3(0, ry - dr - 0.2, 0), Vector3(0, ry - dr - 0.12, 0), rr + 1.0, M("steel"), 12)
+		TideProps.pipe(a, mo, Basis(), dir * rr + Vector3(0, ry, 0), dir * (rr + 0.3) + Vector3(0, ry, 0), 0.1, M("steel"), 6)
+		TideProps.pipe(a, mo, Basis(), dir * (rr + 0.3) + Vector3(0, ry, 0), dir * (rr + 0.85) + Vector3(0, ry, 0), dr, M("#eef1f1"), 20)
+		TideProps.pipe(a, mo, Basis(), dir * (rr + 0.85) + Vector3(0, ry, 0), dir * (rr + 0.9) + Vector3(0, ry, 0), dr + 0.05, M("#8794a0"), 20)
+		TideProps.pipe(g, mo, Basis(), dir * -rr + Vector3(0, ry + 0.2, 0), dir * -rr + Vector3(0, ry + 0.4, 0), 0.09, M("lamp_red"), 6)
+		TideProps.pipe(f, mo, Basis(), dir * (rr + 0.9) + Vector3(0, ry, 0), dir * (rr + 0.93) + Vector3(0, ry, 0), dr * 0.35, M("lamp_cool"), 12)
+		s._ice_add("ruin", s._lumpy(k, 0.3, 1.5), Transform3D(Basis.from_scale(Vector3(dr * 0.8, 0.3, dr * 0.6)), mo + dir * (rr + 0.55) + Vector3(0, ry + dr, 0)), s._ice_mat("frost"))
 	s.mark_landmark("radio_mast", mp, 24.0, 2.5)
 	foot(s, mp, 2.0)
 	# Equipment hut: cabin with an aircon box, cable trays to the dish and mast.
