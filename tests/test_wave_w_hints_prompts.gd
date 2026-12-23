@@ -56,6 +56,7 @@ func test_a_sleeping_landmark_says_on_the_screen_what_it_waits_for() -> void:
 
 class Yard extends Node3D:
 	var interactables: Interactables
+	var orbit: SliceOrbit
 	var uses: int = 0
 
 	func try_interact(_p: Patch) -> void:
@@ -171,6 +172,31 @@ func test_a_line_to_read_leaves_e_to_everything_else_in_reach() -> void:
 	# Ready to wake, the landmark is a thing of the job again and the nearest one.
 	line["prompt"] = "E   Wake the water tower"
 	assert_eq(ia.prompt(Vector3.ZERO), "E   Wake the water tower")
+
+
+class LandingOrbit extends SliceOrbit:
+	func at_bench_spot() -> bool:
+		return true
+
+
+## A later planet's first workbench, still to be built, with a bale at Lumi's feet.
+func test_a_line_to_read_does_not_give_the_unbuilt_workbench_to_a_bale() -> void:
+	var yard := _yard()
+	var p := _pilot(yard)
+	yard.orbit = autofree(LandingOrbit.new())
+	yard.orbit.w = yard
+	var bale := JunkCube.create(BigNum.from_float(65.0), {})
+	yard.add_child(bale)
+	bale.freeze = true
+	bale.global_position = Vector3(0, 0, -0.8)
+	var words: Array[String] = [LINE]
+	yard.interactables.register(_anchor(8.0), 11.0, func() -> String: return words[0], func() -> void: pass)
+	assert_eq(p.nearest_loose_cube(), bale, "the bale is in reach")
+	assert_true(p._at_build_spot(), "E is the workbench's")
+	assert_null(p.pickup_target(), "not the bale's")
+	words[0] = "E   Wake the water tower"
+	assert_false(p._at_build_spot(), "something else to use there: as before")
+	assert_eq(p.pickup_target(), bale)
 
 
 ## A on a controller is use and hop. Real presses are read by both in the same tick.
