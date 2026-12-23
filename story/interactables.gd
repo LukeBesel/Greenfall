@@ -90,6 +90,8 @@ func nearest(pos: Vector3) -> Dictionary:
 			d = (dv - u * dv.dot(u)).length()
 		if d >= float(e["r"]):
 			continue
+		if _words(e) == "":  # nothing on the screen, so no E either (the trash bin with no upgrade to buy)
+			continue
 		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
 		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.
 		var low: bool = bool(e.get("low", false))
@@ -109,6 +111,10 @@ func prompt(pos: Vector3, bill: Dictionary = {}) -> String:
 		return ""
 	if e.has("price"):
 		bill.merge(e.price.call())
+	return _words(e)
+
+
+func _words(e: Dictionary) -> String:
 	var p: Variant = e["prompt"]
 	return str((p as Callable).call()) if p is Callable else str(p)
 
