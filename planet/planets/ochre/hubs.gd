@@ -162,7 +162,7 @@ static func _pane_mesh(dusty: bool) -> ArrayMesh:
 static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNumberGenerator) -> Dictionary:
 	var ruined: bool = stage <= 1
 	var st: String = OchreSites.kit_state(stage)
-	var truck_xf := Transform3D(Basis(Vector3.UP, -0.55) * Basis.from_scale(Vector3.ONE * 2.1), Vector3(-6.0, 0.0, -4.0))
+	var truck_xf := Transform3D(Basis(Vector3.UP, -0.55) * Basis.from_scale(Vector3.ONE * 2.1), Vector3(-19.0, 0.0, -18.0))
 	var tb := OchreProps.Batch.new()
 	# OH-7 keeps its rig yellow when it is cleaned up (the depot's trucks go white at the last stage).
 	OchreSites.truck(tb, truck_xf, OchreSites.mat("paint_ruin" if ruined else "paint_mid"), ruined)
@@ -179,7 +179,7 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 			var s: float = rng.randf_range(2.2, 3.6)
 			tb.add(OchreProps.boulder(8 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.6, s * 0.45, s)), truck_xf * (off / 2.1)), rock_mat(), SAND)
 	tb.flush(site, true, 900.0)
-	OchreSites._avoid.append([Vector2(-6.0, -4.0), 15.0])
+	OchreSites._avoid.append([Vector2(-19.0, -18.0), 15.0])
 	# The lizard ("Load 42"): a small sand-coloured body, tail and head, in the bumper's shade.
 	var lz := OchreProps.Batch.new()
 	var lp: Vector3 = truck_xf * Vector3(0.0, 0.0, 3.4)
@@ -195,7 +195,7 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 		mi.set_meta("no_collide", true)
 	# The fuel tank (the landmark): a big horizontal tank on saddles, ladder, hose to the truck.
 	var b := KitMesh.Builder.new(8800 + stage, OchreSites.KIT_PALETTE, st)
-	var tk := Vector3(14.0, 0, -12.0)
+	var tk := Vector3(2.0, 0, -27.0)
 	var tx: Transform3D = KitMesh.xf(tk, Vector3(0, 0, 90)) * KitMesh.xf(Vector3(-2.6, 0, 0))
 	b.add("paint:main" if not ruined else "rusty", KitMesh.bevel_cylinder(2.3, 9.0, 0.2, 24), KitMesh.xf(tk + Vector3(0, 2.6, 0), Vector3(90, 30, 0)) * KitMesh.xf(Vector3(0, -4.5, 0)))
 	for k: int in 3:
@@ -211,7 +211,7 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	var hose_b: Vector3 = truck_xf * Vector3(1.6, 0.6, -1.0)
 	if not ruined:
 		b.tube("rubber", PackedVector3Array([hose_a, (hose_a + hose_b) * 0.5 + Vector3(0, -0.6, 0), hose_b]), 0.14, 8, 0.5)
-		for p: Vector3 in [Vector3(22.0, 0, 4.0), Vector3(-20.0, 0, 14.0), Vector3(4.0, 0, 22.0), Vector3(-22.0, 0, -18.0)]:
+		for p: Vector3 in [Vector3(22.0, 0, 4.0), Vector3(-20.0, 0, 14.0), Vector3(4.0, 0, 22.0), Vector3(20.0, 0, -16.0)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
 	else:
 		KitProps.debris(b, KitMesh.xf(Vector3(6.0, 0, 6.0)), 10.0, 30)
@@ -221,10 +221,12 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 		var a: float = TAU * k / 16.0
 		var p := Vector3(cos(a) * 32.0, 0, sin(a) * 28.0)
 		var tilt: float = (rng.randf_range(-35.0, 35.0) if ruined and k % 3 == 0 else 0.0)
+		if p.distance_to(Vector3(-19.0, 0, -18.0)) < 17.0 or p.distance_to(tk) < 8.0:
+			continue  # the cordon opens where the truck and its tank stand
 		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
 	KitProps.crate_stack(b, KitMesh.xf(Vector3(18.0, 0, 10.0), Vector3(0, 25, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(Vector3(10.0 + k * 0.8, 0, -18.0)), "paint:barrel", ruined and k % 2 == 0)
+		KitProps.barrel(b, KitMesh.xf(Vector3(12.0 + k * 0.8, 0, -20.0)), "paint:barrel", ruined and k % 2 == 0)
 	if stage >= 2:
 		OchreSites._kb(site, "module_small", Vector3(-24.0, 0, 14.0), 60.0, stage, 91)
 	if stage >= 4:

@@ -68,7 +68,7 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 				_toppled(site, st, r, rng)
 				var wa: Vector3 = site.get_meta("wheel_at", Vector3(30.0, 10.0, 0.0))
 				lm = {"pos": Vector3(wa.x - 9.0, 0, wa.z + 13.5), "top": Vector3(wa.x, wa.y + 10.5, wa.z)}
-			_scatter(site, 46.0, 4.0 if variant != "truck" else 15.0, st, r, rng, 1100)
+			_scatter(site, 46.0, 13.0 if variant != "truck" else 15.0, st, r, rng, 1100)
 		"pit_fragment":
 			_pit(site, tmat, st, r, rng)
 		"oasis":
@@ -740,8 +740,10 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var fut := Node3D.new()
 	fut.visible = stage >= 4
 	site.add_child(fut)
-	var xf := Transform3D(Basis(Vector3.UP, 0.3) * Basis.from_scale(Vector3.ONE * 0.9), Vector3(-6.0, -0.3, 2.0))
-	_avoid.append([Vector2(-6.0, 2.0), 16.0])
+	# The machine lies along the north side, clear of the landing pad and the yard's own spots in
+	# the middle (it used to sit on them: the door spot was cut off).
+	var xf := Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(0.0, -0.3, -21.0))
+	_avoid.append([Vector2(0.0, -21.0), 16.0])
 	var ex: Dictionary = OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
 	site.set_meta("wheel_at", ex.get("wheel_at", Vector3(30.0, 10.0, 0.0)))
 	if stage <= 1:
@@ -756,15 +758,15 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 		var p := Vector3(cos(a) * 34.0, 0, sin(a) * 30.0)
 		var tilt: float = (_rng.randf_range(-35.0, 35.0) if stage <= 1 and k % 3 == 0 else 0.0)
 		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
-	KitProps.crate_stack(b, KitMesh.xf(Vector3(18.0, 0, -14.0), Vector3(0, 30, 0)), 5, st)
+	KitProps.crate_stack(b, KitMesh.xf(Vector3(16.0, 0, -5.0), Vector3(0, 30, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(Vector3(20.0 + k * 0.8, 0, -10.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
+		KitProps.barrel(b, KitMesh.xf(Vector3(18.0 + k * 0.8, 0, -1.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
 	if stage <= 1:
 		KitProps.debris(b, KitMesh.xf(Vector3(4.0, 0, 6.0)), 18.0, 50)
 	else:
 		for p: Vector3 in [Vector3(26.0, 0, -6.0), Vector3(-24.0, 0, 16.0), Vector3(6.0, 0, 27.0)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
-		_kb(site, "module_small", Vector3(24.0, 0, -20.0), -40.0, stage, 61)
+		_kb(site, "module_small", Vector3(-25.0, 0, 11.0), 60.0, stage, 61)
 	if stage >= 4:
 		for k: int in 5:
 			KitProps.planter(b, KitMesh.xf(Vector3(-14.0 + k * 3.0, 0, 22.0), Vector3(0, 10, 0)), 2.2, st)
