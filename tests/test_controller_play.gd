@@ -34,6 +34,23 @@ func test_the_dpad_stays_in_a_profile_question() -> void:
 	assert_true(_focus() is Button and picker.is_ancestor_of(_focus()), "the page takes the focus back")
 
 
+## PLAY on the title asks for a name. On a controller A on the empty name box did nothing.
+func test_a_new_game_starts_with_a_alone() -> void:
+	var was: bool = Settings.last_input_pad
+	for pad: bool in [true, false]:
+		Settings.last_input_pad = pad
+		var picker := ProfilePicker.new()
+		add_child_autofree(picker)
+		picker.open_picker()
+		picker._new(2, true)
+		await wait_process_frames(3)
+		if pad:
+			assert_true(_focus() is Button and (_focus() as Button).text == tr("Play"), "a controller starts on Play")
+		else:
+			assert_true(_focus() is LineEdit, "a keyboard starts in the name box")
+	Settings.last_input_pad = was
+
+
 func test_the_dpad_walks_the_locker_builder_footer() -> void:
 	var box := VBoxContainer.new()
 	box.size = Vector2(1280, 720)
