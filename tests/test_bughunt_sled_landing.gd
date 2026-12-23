@@ -22,6 +22,8 @@ var _fr: Transform3D
 var _world: Yard
 var _call: SledCall
 var _sled: HoverSled
+var _upgrades: Dictionary
+var _planet: String
 
 
 func before_all() -> void:
@@ -47,7 +49,16 @@ func _level(d: Vector3) -> bool:
 	return true
 
 
+func after_each() -> void:
+	GameState.upgrades = _upgrades
+	PlanetCfg.use_planet(_planet)
+
+
 func before_each() -> void:
+	_planet = PlanetCfg.current
+	HoverSled.register_upgrade()
+	_upgrades = GameState.upgrades.duplicate(true)
+	GameState.upgrades[HoverSled.UPGRADE_ID] = 1
 	_world = Yard.new()
 	_world.field = _field
 	add_child_autofree(_world)
@@ -260,3 +271,19 @@ func test_on_a_slope_the_ground_itself_is_no_obstacle() -> void:
 		lumi._move(1.0 / 60.0)
 	assert_between(lumi.global_position.distance_to(_sled.global_position), 1.0, HoverSled.REACH, "he steps off beside it")
 	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), 0.0, 0.3, "and stands on the slope")
+
+
+## Lumi stranded on an islet gets the sled under him. He is on foot there, and it was put as deep as
+## under a rider: 0.55 m down in the ground.
+func test_brought_to_an_islet_it_stands_on_the_ground() -> void:
+	var sites: OrbitSites = _call.sites
+	sites.sm = autofree(SiteManager.new())
+	sites.so.globe = autofree(OrbitPlanet.new())
+	sites.so.globe.field = _field
+	var water: PackedByteArray = _field.hex_water.duplicate()
+	for c: int in _grid.neighbors(_field.hex_at_exact(_fr.origin)):
+		_field.hex_water[c] = 1
+	var moved: bool = sites.unstrand()
+	_field.hex_water = water
+	assert_true(moved, "(set-up) it is brought to him")
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, "on the ground under his feet")
