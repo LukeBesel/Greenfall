@@ -46,6 +46,7 @@ var _floats: MultiMeshInstance3D
 var _floats_leg: int = -1
 var _wait: float = 0.0
 var _laying: bool = false
+var _ashore: bool = false       # the last letter is read: Lumi leaves the wheel by himself
 var _ahead: Dictionary = {}     # the round, looked for before the story asks for it
 
 
@@ -355,8 +356,10 @@ func _tend() -> void:
 	var leg: int = leg_now()
 	if boat.aboard:
 		_keep()
-		if _hopping():
+		var viewer: DocumentView = _world.get("doc_view") as DocumentView
+		if _hopping() or (_ashore and (viewer == null or not viewer.is_open)):
 			boat.leave(self)
+			_ashore = false
 	elif boat.global_position.distance_to(lumi) > BACK_M * 0.5:
 		var stop: int = _stop_by(lumi)  # the boat comes round to the landing Lumi has flown to
 		if stop >= 0:
@@ -510,6 +513,7 @@ func _post(id: String, stop: int) -> void:
 	if int((cfg["stops"] as Array)[stop]) < 0:
 		Audio.play("tidewell_bell", 0.6, -2.0)
 	_count(leg)
+	_ashore = leg_now() >= legs()
 	var viewer: DocumentView = _world.get("doc_view") as DocumentView
 	if viewer == null:
 		return

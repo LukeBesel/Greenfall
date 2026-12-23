@@ -1461,7 +1461,7 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
-	if d.get("at", "") == "tower" and os_.purpose.site == 0:  # a card step done with E at the home signal tower
+	if d.get("at", "") == "tower" and (os_.purpose.site == 0 or os_.purpose.site < 0 and OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M):  # a card step done with E at the home signal tower
 		var mast: Node3D = world.get_node_or_null("SignalTower") as Node3D
 		if mast != null and p_ok(p) and p.carried.is_empty():
 			_set_task("tower")
@@ -2012,6 +2012,7 @@ func _far_steps_line() -> String:
 ## follow the card's marker, clean the hex it waits for, press E at the end. When the card then asks
 ## for something at home, fly there: a job ends kilometres away.
 const JOB_HEX_S: float = 150.0
+const JOB_WALK_M: float = 450.0  # so near home it walks
 var _job_trip: bool = false
 var _job_fly_t: float = 0.0
 var _job_hex: int = -1
@@ -2025,6 +2026,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if os_.purpose.site == 0 or OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < 120.0:
 			_job_trip = false
 			return false
+		if OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M:
+			return false  # no flight to where he is already: the card's step walks there
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
 	if job == null or p._cubing > 0.0:

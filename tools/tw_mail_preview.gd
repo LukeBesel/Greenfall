@@ -88,6 +88,16 @@ func _go() -> void:
 		if not await _sail(leg, card):
 			return _end()
 	if legs >= _run_.legs():
+		await _seconds(1.5)
+		_say("he leaves the wheel by himself after the last letter", not boat.aboard)
+		var tower: Node3D = _world.get_node_or_null("SignalTower") as Node3D
+		var next: Variant = card.waypoint_target()
+		print("[tw-mail] ashore %.0f m from home, the marker: %s" % [_lumi.global_position.distance_to(OrbitSites.of(_world).sm.pad_xf(0).origin), next])
+		if tower != null:
+			_say("the card's marker shows him the signal tower", next is Vector3 and (next as Vector3).distance_to(tower.global_position) < 12.0)
+		boat.board()
+		await _seconds(1.0)
+		_say("he may take the boat out again", boat.aboard)
 		await _ram_the_shore()
 		await _press()
 		await _seconds(1.0)
