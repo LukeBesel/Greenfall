@@ -1088,6 +1088,10 @@ msgstr "[%s šîţé ~]"
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "[Ĥôļð %s ţô ţôšš šçŕàþ  ·  %d/2 ~~~~~~~]"
 
+#: planet/sites/scrap_beetles.gd:256
+msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
+msgstr "[À šçŕàþ bééţļé. Ţôšš šômé šçŕàþ àţ îţ ƒôŕ Þàŕţš, ôŕ ĵûšţ ŵàļķ àŵàý. ~~~~~~~~~~~~~~~~~~~~]"
+
 #: planet/sites/scrap_beetles.gd:438
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "[Šçŕàþ bééţļé çļéàŕéð! +%d þàŕţš ~~~~~~~~]"

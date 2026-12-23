@@ -490,3 +490,52 @@ func test_finds_a_free_spot_beside_a_heap() -> void:
 	assert_ne(spot, Vector3.ZERO, "it does not give the hex up")
 	assert_gt(spot.distance_to(centre), 2.0)
 	assert_eq(globe.grid.cell_at(spot.normalized()), 100)
+
+
+func test_leaves_a_lumi_alone_who_cannot_toss() -> void:
+	for what: String in ["planting", "hauling"]:
+		var bugs := _scene(8.0)
+		if what == "planting":
+			bugs.lumi.tool = Patch.Tool.PLANT
+		else:
+			bugs.lumi.carried.append(autofree(JunkCube.new()))
+		_run(bugs, 6.0)
+		assert_eq(bugs.mood, Beetles.Mood.REST, what)
+		assert_eq(bugs.bumps, 0, what)
+		bugs.lumi.tool = Patch.Tool.SCOOP
+		bugs.lumi.carried.clear()
+		_run(bugs, 0.2)
+		assert_eq(bugs.mood, Beetles.Mood.NOTICE, "scoop out and hands free again")
+
+
+func test_juno_names_the_first_beetle_once_per_save() -> void:
+	var bugs := _scene(8.0)
+	assert_false(GameState.flags.has(Beetles.MET))
+	_run(bugs, 0.2)
+	assert_eq(bugs.mood, Beetles.Mood.NOTICE)
+	assert_true(GameState.flags.has(Beetles.MET))
+
+
+func test_loses_interest_after_being_sent_home_with_no_tin_thrown() -> void:
+	var bugs := _scene(5.0)
+	var homes := 0
+	var was: int = bugs.mood
+	for i: int in 60 * 240:
+		bugs._physics_process(TICK)
+		if bugs.cell < 0:
+			break
+		if bugs.mood == Beetles.Mood.HOME and was != Beetles.Mood.HOME:
+			homes += 1
+		was = bugs.mood
+	assert_eq(homes, int(Beetles.num("trips")))
+	assert_eq(bugs.cell, -1, "it folded away")
+	assert_false(bugs.visible)
+	assert_false(GameState.flags.has("scrap_beetle_100"), "unpaid: it can turn up again")
+
+
+func test_a_hit_beetle_never_loses_interest() -> void:
+	var bugs := _scene(5.0)
+	bugs.hits = 1
+	GameState.flags[Beetles.FIGHT] = {"cell": 100, "hits": 1}
+	_run(bugs, 240.0)
+	assert_eq(bugs.cell, 100, "a started fight stays to be finished")

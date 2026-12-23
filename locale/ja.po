@@ -1089,6 +1089,10 @@ msgstr "%sの地点"
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "%s長押しでゴミを投げる  ·  %d/2"
 
+#: planet/sites/scrap_beetles.gd:256
+msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
+msgstr "ゴミ虫だ。ゴミを投げればパーツが手に入るよ。そのまま離れてもいい。"
+
 #: planet/sites/scrap_beetles.gd:438
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "ゴミ虫を退治！ パーツ +%d"

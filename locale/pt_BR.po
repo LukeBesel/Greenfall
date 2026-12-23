@@ -1091,6 +1091,10 @@ msgstr "Local: %s"
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Segure %s para jogar lixo  ·  %d/2"
 
+#: planet/sites/scrap_beetles.gd:256
+msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
+msgstr "Um besouro de sucata. Jogue lixo nele para ganhar peças, ou só siga em frente."
+
 #: planet/sites/scrap_beetles.gd:438
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "Besouro de sucata eliminado! +%d peças"

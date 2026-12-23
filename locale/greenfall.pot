@@ -1090,6 +1090,10 @@ msgstr ""
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr ""
 
+#: planet/sites/scrap_beetles.gd:256
+msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
+msgstr ""
+
 #: planet/sites/scrap_beetles.gd:438
 msgid "Scrap beetle cleared! +%d parts"
 msgstr ""

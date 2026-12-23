@@ -1091,6 +1091,10 @@ msgstr "Lugar: %s"
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Mantén pulsado %s para lanzar basura  ·  %d/2"
 
+#: planet/sites/scrap_beetles.gd:256
+msgid "A scrap beetle. Toss some scrap at it for Parts, or just walk away."
+msgstr "Un escarabajo de la basura. Lánzale basura para ganar piezas, o sigue tu camino."
+
 #: planet/sites/scrap_beetles.gd:438
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "¡Escarabajo de la basura eliminado! +%d piezas"
