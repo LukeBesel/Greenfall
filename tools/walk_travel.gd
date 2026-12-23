@@ -990,6 +990,8 @@ static func _midflight(so: SliceOrbit) -> void:
 	await _wait(tree, 2.0)
 	var site: int = HubPlan.next_site(hp.planet)
 	SaveManager.save_game()
+	# The fare is paid at lift-off, after the save, so a quit in the air brings it back.
+	var stock: Array = _stock()
 	# 1. Out of the pad: the pause key in the air.
 	if not await _lift_off(so, site):
 		return
@@ -1009,7 +1011,6 @@ static func _midflight(so: SliceOrbit) -> void:
 	_check(pm != null and not pm.is_open and hop.flying and not p.visible and p.process_mode == Node.PROCESS_MODE_DISABLED,
 		"closing the pause menu in the air: the flight goes on, Lumi stays aboard (flying %s, shown %s, mode %d)" % [hop.flying, p.visible, p.process_mode])
 	# 2. Quit and Continue on the way out.
-	var stock: Array = _stock()
 	so = await _reload(so, "quit mid-flight", true)
 	if so == null:
 		return
@@ -1017,6 +1018,7 @@ static func _midflight(so: SliceOrbit) -> void:
 	# 3. Fly on from wherever that left the rocket, and quit during the landing.
 	var os_: OrbitSites = so.sites
 	var dest: int = 0 if os_.rocket_site() != 0 else site
+	stock = _stock()
 	if not await _lift_off(so, dest):
 		return
 	hop = os_.hop
@@ -1025,7 +1027,6 @@ static func _midflight(so: SliceOrbit) -> void:
 			break
 		await tree.create_timer(0.02).timeout
 	_check(hop.flying and hop.progress >= 0.75, "the landing is under way (progress %.2f)" % hop.progress)
-	stock = _stock()
 	so = await _reload(so, "quit during the landing", true)
 	if so == null:
 		return
@@ -1547,7 +1548,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = _stock()
-	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5, "the trip cost nothing (money and Parts %s -> %s)" % [str(stock0), str(stock1)])
+	_check(stock1[0] >= stock0[0] - fare - 0.5 and stock1[1] >= stock0[1] - 0.5, "the trip cost no more than its fare of %.0f (money and Parts %s -> %s)" % [fare, str(stock0), str(stock1)])
 	_check(p.global_position.distance_to(os_.sm.pad_xf(to_site).origin) < 12.0, "Lumi stands by the pad (%.1f m)" % p.global_position.distance_to(os_.sm.pad_xf(to_site).origin))
 	if to_site > 0 and first:
 		await _shot(tree, "landed_%d" % to_site)

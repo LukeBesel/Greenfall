@@ -101,10 +101,11 @@ static func _flight(so: SliceOrbit) -> void:
 		_check(os_.rocket_site() == gantry and bool(GameState.flags.get("rocket_frame_bent")), "Continue keeps Gantry and the damaged frame")
 		_check(os_.hop.parked() != null and os_.hop.parked().condition == ShipModel.COND_WRECK, "the wreck is visible after Continue")
 		_check(not HubHop.first_diversion("verdance", launch, gantry), "the diversion is not repeated")
-		for dest: int in [launch, gantry]:
-			var ok: bool = await os_.hop_to(dest)
-			_check(ok and not hop._divert and os_.rocket_site() == dest, "emergency return to %d" % dest)
-			_check(hop.parked() != null and hop.parked().condition == ShipModel.COND_WRECK, "hopping does not repair the hull")
+		_check(os_.rocket_prompt() == OrbitSites.grounded_text(), "after Continue the wreck says how to repair it")
+		os_.open_rocket()
+		await tree.process_frame
+		_check(not os_.picker.is_open, "the flight list stays closed until the repair")
+		_check(not await os_.hop_to(launch) and os_.rocket_site() == gantry, "the wreck cannot fly")
 	else:
 		if os_.rocket_site() != launch:
 			_check(await os_.hop_to(launch), "return to the Garden Row pad")

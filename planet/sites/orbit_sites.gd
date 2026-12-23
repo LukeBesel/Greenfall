@@ -292,16 +292,32 @@ func rocket_site() -> int:
 	return clampi(int(GameState.orbit.get("rocket_site", 0)), 0, maxi(sm.sites.size() - 1, 0)) if sm else 0
 
 
+## The first climb crashed at Gantry Works. The ship stays there until the crane mends its frame.
+## A save from when the wreck could still hop may hold it at another base: that one can fly back.
+static func grounded() -> bool:
+	return bool(GameState.flags.get("rocket_frame_bent", false)) and PlanetCfg.current_or("verdance") == "verdance" \
+		and HubPlan.entry("verdance", int(GameState.orbit.get("rocket_site", 0))).get("id", "") == "gantry_works"
+
+
+static func grounded_text() -> String:
+	return TranslationServer.translate("Rocket: wrecked. Wake the %s to repair it.") % HubPlan.landmark_name("verdance", int(GameState.orbit.get("rocket_site", 0)))
+
+
 func rocket_prompt() -> String:
-	return tr("E   Rocket: choose where to fly")
+	return grounded_text() if grounded() else tr("E   Rocket: choose where to fly")
 
 
 func open_rocket() -> void:
 	_open_picker(false)
 
 
+## The one door to the flight list, from the pad and from the planet map.
 func _open_picker(local_choice: bool) -> void:
 	if picker == null or picker.is_open or hop.flying:
+		return
+	if grounded():
+		Audio.play("blip", 0.7, -6.0)
+		EventBus.toast.emit(grounded_text(), "hint")
 		return
 	so.set_input(false)
 	if Subtitles.current:  # [v10base] play-tester item 22: a WREN line stayed readable through the list
@@ -575,7 +591,7 @@ const BOARDING_RADIUS := 6.5
 ## over placing a bale, so another machine beside the pad cannot take the key.
 static func boarding_prompt(world: Node, pos: Vector3) -> String:
 	var sites := of(world)
-	if not sites or not is_instance_valid(sites.rocket_spot) or not sites.rocket_spot.is_visible_in_tree():
+	if grounded() or not sites or not is_instance_valid(sites.rocket_spot) or not sites.rocket_spot.is_visible_in_tree():
 		return ""
 	# Avoid scanning the whole interaction list while hauling across town.
 	# Allow for the deck and jump height before checking the actual reach.
@@ -613,6 +629,8 @@ func _process(delta: float) -> void:
 ## Save before "launching" blocks writes. Closing the map reveals the old
 ## town's layer again, so release its title and WREN hold only once we board.
 func _begin_launch() -> bool:
+	if grounded():
+		return false
 	if not SaveManager.save_game() and CradleMode.persist:
 		return false
 	so.w.set("launching", true)
@@ -901,7 +919,7 @@ static func _pay_fare(fare: float) -> float:
 
 ## Rocket hop to hub i from the nearest one.
 func hop_to(i: int, passenger: Dictionary = {}) -> bool:
-	if sm == null or hop.flying or bool(so.w.get("launching")):
+	if sm == null or hop.flying or bool(so.w.get("launching")) or grounded():
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)

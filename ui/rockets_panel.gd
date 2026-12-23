@@ -47,7 +47,11 @@ func refresh() -> void:
 	status.add_child(sv)
 	sv.add_child(UITheme.label(tr("LAUNCH PAD"), 13, UITheme.MUTED))
 	var why: String = world.rocket_status() if world.get("orbit") == null and world.has_method("rocket_status") else ""
-	if ready_:
+	if OrbitSites.grounded():
+		var wreck := UITheme.label(OrbitSites.grounded_text(), 18, UITheme.GOLD)
+		wreck.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sv.add_child(wreck)
+	elif ready_:
 		sv.add_child(UITheme.label(tr("A flight costs %s.") % Currencies.local_amount(Hub.flight_cost()), 20, UITheme.GREEN))
 	elif why.begins_with(tr("Energy cells recharging: %s. Rocket upgrades refill them faster.").get_slice("%", 0)):  # [l10n]
 		var lr := UITheme.label(why, 18, UITheme.GOLD)
@@ -68,6 +72,8 @@ func refresh() -> void:
 	sv.add_child(bar)
 	_tier_box()
 	if world.get("orbit") != null:
+		if OrbitSites.grounded():
+			return
 		# [v5play] On the round planet the rocket itself is the way to fly (press E at the pad, pick
 		# a hub). The list below launched the flat game's rocket: script errors, no flight.
 		var how := UITheme.label((tr("Walk to the rocket on the launch pad and press [%s] to choose where to fly.") % Settings.glyph("interact")) if ready_ else Hub.rocket_lock_text(world.hub.level if world.hub else 1), 15, UITheme.CREAM)
