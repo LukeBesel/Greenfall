@@ -135,6 +135,11 @@ static func _work() -> void:
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
 		await _compile(vp, [item])
+	var late: Dictionary = _layouts("later_layouts")
+	for key: String in late:
+		while BuildBudget.active():
+			await _tree().process_frame
+		await _compile(vp, [key if key.begins_with("res://") else JSON.parse_string(key)], late)
 	await RobotsAhead.draw(vp)
 	vp.queue_free()
 	first_time = false
@@ -142,11 +147,10 @@ static func _work() -> void:
 
 ## First the shaders (the main thread waits on one as soon as something is made with it), then their
 ## pipelines, BATCH at a time.
-static func _compile(vp: SubViewport, items: Array) -> void:
+static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts()) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
 	var forms: Dictionary = {}  # what was made -> its vertex layouts
-	var layouts: Dictionary = _layouts()
 	for i: int in range(0, items.size(), BATCH):
 		for item: Variant in items.slice(i, i + BATCH):
 			var r: Resource = _start(item)
@@ -272,9 +276,11 @@ static func _hidden_view(host: Node) -> SubViewport:
 ## A pipeline is made for a shader and for the kind of vertices it is given (skin weights, colours, packed
 ## models): one that a box alone does not get ready froze the first frame an animal or a wreck was seen.
 ## "layouts" in the list: shader file or material settings -> the mesh formats the game draws it with,
-## in hex, as `--hitch` prints them behind "first seen" without the leading 8.
-static func _layouts() -> Dictionary:
-	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get("layouts", {})
+## in hex, as `--hitch` prints them behind "first seen" without the leading 8. "later_layouts" is the same for
+## what only a find or a cosmetic draws (tools/scene_freezes/find_audit.gd fills it): made in play, so the
+## loading screen doesn't wait for it, also where the shader itself is made behind it.
+static func _layouts(part: String = "layouts") -> Dictionary:
+	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get(part, {})
 
 
 static func _key(item: Variant) -> String:
@@ -480,7 +486,7 @@ static func record(mats: Array[Material], later: bool = false) -> void:
 	for text: String in keys:
 		(out["later_materials" if kinds[text][1] else "materials"] as Array).append(kinds[text][0])
 	for key: String in list:
-		if key.begins_with("title_") or key == "layouts":
+		if key.begins_with("title_") or key.ends_with("layouts"):
 			out[key] = list[key]
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t") + "\n")
