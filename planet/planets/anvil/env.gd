@@ -49,6 +49,9 @@ var stacks: Array[Dictionary] = []
 var flat_site: bool = false
 var terrain_mat: ShaderMaterial
 var slag_mat: ShaderMaterial
+## [anvil-look] Every ground material a site kit has handed out: on the globe a site stands at any
+## tilt, so they are told the site's frame (anvil_terrain.gdshader site_inv) whenever it moves.
+var _site_mats: Array[ShaderMaterial] = []
 
 var _n1 := FastNoiseLite.new()
 var _n2 := FastNoiseLite.new()
@@ -75,15 +78,21 @@ var _rng := RandomNumberGenerator.new()
 
 # --- Static entry points ---------------------------------------------------------------------
 
+## [anvil-look] Parsed once: every site kit asked for anvil.json and the whole of data/planets.json
+## again (each base, each rebuild). Callers get their own copy.
+static var _json: Dictionary = {}
+
+
 static func load_json(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return v if v is Dictionary else {}
+	if not _json.has(path):
+		var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+		_json[path] = v if v is Dictionary else {}
+	return (_json[path] as Dictionary).duplicate(true)
 
 
 static func planet_entry() -> Dictionary:
-	return load_json(PLANETS_PATH).get(ID, {})
+	var e: Variant = PlanetEnvs.all().get(ID, {})  # the registry's own parse of data/planets.json
+	return (e as Dictionary).duplicate(true) if e is Dictionary else {}
 
 
 static func prepare_field(p_field: HexField, _kind: Dictionary = {}) -> void:
@@ -518,7 +527,46 @@ static func kit() -> AnvilEnv:
 	k.slag_mat.set_shader_parameter("strata", 0.0)
 	k.slag_mat.set_shader_parameter("ember", 1.6)
 	k.set_process(false)
+	k.set_notify_transform(true)
 	return k
+
+
+func _notification(what: int) -> void:
+	if flat_site and (what == NOTIFICATION_ENTER_TREE or what == NOTIFICATION_TRANSFORM_CHANGED):
+		_sync_site_frame()
+
+
+## [anvil-look] The site's frame for its ground materials: world to site (+Y up on the pad), and a
+## shift of the noise from where the site stands, so no two yards wear the same soot and ash.
+func _sync_site_frame() -> void:
+	if not is_inside_tree():
+		return
+	var xf: Transform3D = global_transform.orthonormalized()
+	var inv: Transform3D = xf.affine_inverse()
+	var o: Vector3 = xf.origin
+	var shift := Vector2(fposmod(o.x * 0.731 + o.y * 0.377, 400.0), fposmod(o.z * 0.613 - o.y * 0.291, 400.0))
+	for m: ShaderMaterial in _site_mats:
+		m.set_shader_parameter("site_inv", inv)
+		m.set_shader_parameter("site_shift", shift)
+
+
+## [anvil-look] The site ground's zones (anvil.json "site_ground"): soot round the works, ash drifts
+## on the plain, the rim easing into the planet's ground.
+func _site_ground(m: ShaderMaterial) -> void:
+	var sg: Dictionary = look.get("site_ground", {})
+	var pal: Dictionary = entry.get("palette", {})
+	var soot: Color = col(sg.get("soot", pal.get("soot")), Color(0.06, 0.05, 0.045))
+	var ash: Color = col(sg.get("ash"), Color(0.6, 0.56, 0.52))
+	var rim: Color = col(sg.get("rim"), Color(0.3, 0.15, 0.1))
+	m.set_shader_parameter("site_zone", float(sg.get("amount", 1.0)))
+	m.set_shader_parameter("works_r", float(sg.get("works_r", 30.0)))
+	m.set_shader_parameter("soot_col", Vector3(soot.r, soot.g, soot.b))
+	m.set_shader_parameter("ash_col", Vector3(ash.r, ash.g, ash.b))
+	m.set_shader_parameter("rim_r", float(sg.get("rim_r", 0.0)))
+	m.set_shader_parameter("rim_col", Vector3(rim.r, rim.g, rim.b))
+	if sg.has("dust"):
+		var dust: Color = col(sg["dust"], Color(0.56, 0.2, 0.1))
+		m.set_shader_parameter("dust_col", Vector3(dust.r, dust.g, dust.b))
 
 
 ## Ground height for props (0 on the field and on flat sites).
@@ -544,6 +592,11 @@ func _terrain_material(slag: float) -> ShaderMaterial:
 			var c: Color = col(pal[k], Color.WHITE)
 			m.set_shader_parameter(k + "_col", Vector3(c.r, c.g, c.b))
 	m.set_shader_parameter("slag", slag)
+	if flat_site:
+		_site_ground(m)
+		_site_mats.append(m)
+		if is_inside_tree():
+			_sync_site_frame()
 	return m
 
 
