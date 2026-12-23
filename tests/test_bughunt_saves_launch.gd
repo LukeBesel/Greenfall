@@ -119,3 +119,22 @@ func test_a_lost_profile_keeps_the_drive_its_worlds_name() -> void:
 			DirAccess.remove_absolute(SaveManager.save_dir().path_join(f))
 	CradleMode.load_profile()
 	assert_eq(Homeward.drive(), 5)
+
+
+## A new game on a full disk said the name was the trouble.
+func test_a_new_game_that_cannot_be_written_names_the_disk() -> void:
+	CradleMode.persist = true
+	CradleMode.profile = CradleMode.default_profile()
+	var block := CradleMode.profile_path() + ".tmp"
+	DirAccess.make_dir_recursive_absolute(block)  # nothing can be written there, as on a full disk
+	var picker := ProfilePicker.new()
+	add_child_autofree(picker)
+	picker.open_picker()
+	picker._ask_name(1)
+	(picker.find_child("PilotName", true, false) as LineEdit).text_submitted.emit("Mika")
+	var said: Array = picker.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.is_visible_in_tree()) \
+		.map(func(l: Label) -> String: return l.text)
+	assert_has(said, tr("The game could not be saved. Check for free disk space."))
+	DirAccess.remove_absolute(block)
+	for e: Variant in get_errors():  # the engine reports the refused write
+		e.handled = true

@@ -65,6 +65,7 @@ msgid "Mk I"
 msgstr ""
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr ""
 
@@ -3692,19 +3693,19 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr ""
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr ""
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
@@ -8287,10 +8288,6 @@ msgstr ""
 
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
-msgstr ""
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
 msgstr ""
 
 #: ui/profile_picker.gd:325

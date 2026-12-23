@@ -66,6 +66,7 @@ msgid "Mk I"
 msgstr "Mk I"
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr "La partie n'a pas pu être sauvegardée. Vérifie qu'il reste de l'espace disque."
 
@@ -3706,19 +3707,19 @@ msgstr "Débloqué après %d demandes"
 msgid "Locked"
 msgstr "Verrouillé"
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "Héritage débloqué : %s, niveau %d. Il suit Lumi sur chaque monde."
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr "Au maximum"
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "Restaure une planète pour un choix, ou se débloque avec les jalons de l'Arche (suivant : %s, à %d de restauration)"
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "Héritage : %s, niveau %d. Il suit Lumi sur chaque monde."
 
@@ -8313,10 +8314,6 @@ msgstr "Tout ce que contient ce profil sera effacé. Les autres profils restent 
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr "Choisis ton nom"
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
-msgstr "Impossible de sauvegarder ton nom. Réessaie."
 
 #: ui/profile_picker.gd:325
 msgid "DELETE %s?"
@@ -25162,6 +25159,9 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "Couldn’t save your name. Try again."
+#~ msgstr "Impossible de sauvegarder ton nom. Réessaie."
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Trouve les 29 curiosités de Verdance."

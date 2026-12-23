@@ -63,6 +63,7 @@ msgid "Mk I"
 msgstr "[Mķ Î ~]"
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr "[Ţĥé ĝàmé çôûļð ñôţ bé šàvéð. Çĥéçķ ƒôŕ ƒŕéé ðîšķ šþàçé. ~~~~~~~~~~~~~~~~]"
 
@@ -3703,19 +3704,19 @@ msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "[Ĥéîŕļôôm ûñļôçķéð: %s, ļévéļ %d. Îţ ţŕàvéļš ŵîţĥ Ļûmî ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr "[Fûļļý ĝŕôŵñ ~]"
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "[Ŕéšţôŕé à þļàñéţ ƒôŕ à þîçķ, ôŕ ûñļôçķš ŵîţĥ Àŕķ mîļéšţôñéš (ñéxţ: %s, àţ %d ŕéšţôŕàţîôñ) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "[Ĥéîŕļôôm: %s, ļévéļ %d. Îţ ţŕàvéļš ŵîţĥ Ļûmî ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~]"
 
@@ -8310,10 +8311,6 @@ msgstr "[Évéŕýţĥîñĝ îñ ţĥîš þŕôƒîļé ŵîļļ bé éŕàš�
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr "[Çĥôôšé ýôûŕ ñàmé ~~~]"
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
-msgstr "[Çôûļðñ’ţ šàvé ýôûŕ ñàmé. Ţŕý àĝàîñ. ~~~~~~~~~]"
 
 #: ui/profile_picker.gd:325
 msgid "DELETE %s?"

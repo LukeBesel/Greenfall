@@ -66,6 +66,7 @@ msgid "Mk I"
 msgstr "Mk I"
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr "ゲームを保存できませんでした。ディスクの空き容量を確認してください。"
 
@@ -3697,19 +3698,19 @@ msgstr "依頼 %d 件で解放"
 msgid "Locked"
 msgstr "ロック中"
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝を解放：%s、レベル %d。Lumiといっしょにどの世界へも旅をする。"
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr "最大レベル"
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "惑星を再生すると家宝を選べる。箱舟の節目でも解放（次：%s、復興度 %d）"
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝：%s、レベル %d。Lumiといっしょにどの世界へも旅をする。"
 
@@ -8284,10 +8285,6 @@ msgstr "このプロフィールのすべてが消去される。ほかのプロ
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr "名前を決めよう"
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
-msgstr "名前を保存できませんでした。もう一度お試しください。"
 
 #: ui/profile_picker.gd:325
 msgid "DELETE %s?"
@@ -25133,6 +25130,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Couldn’t save your name. Try again."
+#~ msgstr "名前を保存できませんでした。もう一度お試しください。"
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Verdanceの珍品29個をすべて見つける。"

@@ -66,6 +66,7 @@ msgid "Mk I"
 msgstr "Mk I"
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disco."
 
@@ -3706,19 +3707,19 @@ msgstr "Libera após %d pedidos"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "Relíquia liberada: %s, nível %d. Ela viaja com Lumi para todos os mundos."
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr "No máximo"
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "Restaure um planeta para ganhar uma escolha ou libere com os marcos da Arca (próximo: %s, com %d de restauração)"
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "Relíquia: %s, nível %d. Ela viaja com Lumi para todos os mundos."
 
@@ -8313,10 +8314,6 @@ msgstr "Tudo neste perfil será apagado. Os outros perfis ficam como estão."
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr "Escolha seu nome"
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
-msgstr "Não foi possível salvar seu nome. Tente de novo."
 
 #: ui/profile_picker.gd:325
 msgid "DELETE %s?"
@@ -25162,6 +25159,9 @@ msgstr "Limpe até o último hexágono. Depois veja a maré subir."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Falta pouco. Quero ver como fica este mar sem nada dentro dele."
+
+#~ msgid "Couldn’t save your name. Try again."
+#~ msgstr "Não foi possível salvar seu nome. Tente de novo."
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Encontre todas as 29 curiosidades de Verdance."

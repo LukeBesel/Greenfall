@@ -66,6 +66,7 @@ msgid "Mk I"
 msgstr "Mk I"
 
 #: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:288
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Das Spiel konnte nicht gespeichert werden. Prüfe, ob genug Speicherplatz frei ist."
 
@@ -3706,19 +3707,19 @@ msgstr "Frei nach %d Aufträgen"
 msgid "Locked"
 msgstr "Gesperrt"
 
-#: systems/cradle_mode.gd:483
+#: systems/cradle_mode.gd:491
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "Erbstück freigeschaltet: %s, Stufe %d. Es reist mit Lumi auf jede Welt."
 
-#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
+#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
 msgid "Fully grown"
 msgstr "Voll ausgebaut"
 
-#: systems/cradle_mode.gd:547
+#: systems/cradle_mode.gd:555
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "Stelle einen Planeten wieder her, um eins zu wählen, oder schalte es mit Archen-Meilensteinen frei (nächstes: %s, bei %d Wiederherstellung)"
 
-#: systems/cradle_mode.gd:560
+#: systems/cradle_mode.gd:568
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "Erbstück: %s, Stufe %d. Es reist mit Lumi auf jede Welt."
 
@@ -8313,10 +8314,6 @@ msgstr "Alles in diesem Profil wird gelöscht. Die anderen Profile bleiben, wie 
 #: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr "Wähle deinen Namen"
-
-#: ui/profile_picker.gd:288
-msgid "Couldn’t save your name. Try again."
-msgstr "Name konnte nicht gespeichert werden. Versuche es erneut."
 
 #: ui/profile_picker.gd:325
 msgid "DELETE %s?"
@@ -25162,6 +25159,9 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Couldn’t save your name. Try again."
+#~ msgstr "Name konnte nicht gespeichert werden. Versuche es erneut."
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Finde alle 29 Kuriositäten auf Verdance."
