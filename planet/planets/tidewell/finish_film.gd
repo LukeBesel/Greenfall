@@ -299,7 +299,7 @@ func _frame_of_film() -> void:
 				_sea_y = sea_mat.get_shader_parameter("sea_y")
 		var at3: Vector3 = _sea_inv * _c
 		var f3: Vector3 = _sea_inv.basis * ahead
-		var pick: Array = pick_seaward(Vector2(at3.x, at3.z), _sea_r, Vector2(f3.x, f3.z).normalized(), _open_m)
+		var pick: Array = pick_seaward(Vector2(at3.x, at3.z), _sea_r, Vector2(f3.x, f3.z).normalized(), _view_m)
 		var u: Vector2 = pick[0]
 		_out = shore_shift(_shore(u))
 		if DevHooks.has("tw-finish-log"):  # dev: the open water along each of the 16 headings
@@ -307,7 +307,7 @@ func _frame_of_film() -> void:
 			for k: int in 16:
 				runs.append(int(_open_m(Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)))))
 			print("[tw-finish] open water by heading %s, Lumi at %s facing %s, picked %s" % [runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
-		_reach = clampf(float(pick[1]) + (_shore(u) if _yard else 0.0) - _out, 14.0, 90.0)
+		_reach = clampf((_open_m(u) + _shore(u) if _yard else float(pick[1])) - _out, 14.0, 90.0)
 		sea_dir = (_sea.global_basis * Vector3(u.x, 0.0, u.y)).slide(up).normalized()
 	_fb = Basis.looking_at(sea_dir, up)
 	print("[tw-finish] water %s, %d m of it, the shore %d m from Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach), int(_out)])
@@ -336,6 +336,21 @@ func _shore(u: Vector2) -> float:
 ## it, so the beach still edges the picture.
 static func shore_shift(shore_m: float) -> float:
 	return clampf(shore_m - 10.0, 0.0, SHORE_MAX_M)
+
+
+## What a heading is worth to the film: its open water, less where the rocket's pad stands in it
+## (a low deck the rays below take for water).
+func _view_m(u: Vector2) -> float:
+	var open: float = _open_m(u)
+	var site: Node = _sea.get_parent()
+	while site != null and not site.has_method("anchors"):
+		site = site.get_parent()
+	if not _yard or site == null or not (site.call("anchors") as Dictionary).has("rocket_pad"):
+		return open
+	var pad: Vector3 = _sea_inv * ((site as Node3D).global_transform * ((site.call("anchors")["rocket_pad"] as Array)[0] as Vector3))
+	var at: Vector3 = _sea_inv * _c
+	var to := Vector2(pad.x - at.x, pad.z - at.z)
+	return open * smoothstep(0.35, 0.8, absf(u.angle_to(to)))
 
 
 ## Metres of open water from Lumi along a heading in the sea's plane: rays straight down every

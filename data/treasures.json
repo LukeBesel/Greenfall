@@ -139,6 +139,7 @@
           "site": 0,
           "kind": "keeper_log",
           "reveal": "clean",
+          "max_m": 48.0,
           "name": "Keeper's Log",
           "note": "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.",
           "hint": "Under the trash near Tidewell's first base."
