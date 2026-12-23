@@ -7,7 +7,7 @@ extends Node
 ## A new scene: a script that extends CrewScene in robots/sphere/scenes/, and its name in SCENES.
 ## Runs after BotLife (process_priority), so what a scene sets on a RobotVisual in a frame wins.
 
-const SCENES: Array[String] = ["welcome", "helping_hand", "night_rest", "play"]
+const SCENES: Array[String] = ["welcome", "helping_hand", "after_you", "night_rest", "play"]
 const DIR: String = "res://robots/sphere/scenes/%s.gd"
 const LOOK_S: float = 0.7           # how often a new scene is looked for
 const AGAIN_S: float = 12.0         # after one that was cut short before there was anything to see
