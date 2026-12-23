@@ -202,3 +202,34 @@ Tidewell's finish film (the tide comes in clean) plays seven more from the same 
 | burbujas_bubbles.wav | JavierSerrat | https://freesound.org/people/JavierSerrat/sounds/464187/ |
 | S29-19 Bell buoy.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675693/ |
 | Kalimba (C-note) | foochie_foochie | https://freesound.org/people/foochie_foochie/sounds/331047/ |
+
+## December 23 · Rime's story chapters
+
+Eleven sounds from the same tool for the shared ice: ice_ring, ice_sing, lake_crack, ice_turn, ice_thaw, ice_push, ice_stop, camp_bell, lamp_on and the loops ice_slide and skate_glide. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), read on each page on 23 December 2026; Freesound's high-quality previews. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Switch.Lamp.Metallic.Antique.wav | jessepash | https://freesound.org/people/jessepash/sounds/139961/ |
+| ice_skitters.wav | mannhawks | https://freesound.org/people/mannhawks/sounds/147894/ |
+| IndividualIceCube44-24b.wav | ahill86 | https://freesound.org/people/ahill86/sounds/206160/ |
+| Wine Glass Tones | Zott820 | https://freesound.org/people/Zott820/sounds/209581/ |
+| IciclesMeltingInRockHollowFeb2014.wav | kvgarlic | https://freesound.org/people/kvgarlic/sounds/217410/ |
+| two large cobblestone blocks | jobel0092 | https://freesound.org/people/jobel0092/sounds/268055/ |
+| Skating.wav | 13FPanska_Marval_Lukas | https://freesound.org/people/13FPanska_Marval_Lukas/sounds/379329/ |
+| Ratchet drill - Unbranded - Tighten | ldezem | https://freesound.org/people/ldezem/sounds/386208/ |
+| Stone on frozen lake | hellonyou | https://freesound.org/people/hellonyou/sounds/426852/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| Pressure Plate | proolsen | https://freesound.org/people/proolsen/sounds/466272/ |
+| Heavy Stone Push | msavioti | https://freesound.org/people/msavioti/sounds/558254/ |
+| Bell, dinner, large, old, clang, various hits, Chris S cottage, summer 03.flac | TRP | https://freesound.org/people/TRP/sounds/574664/ |
+| Heavy stone door opens 2 | PostProdDog | https://freesound.org/people/PostProdDog/sounds/578491/ |
+| rock hitting icy lake | ultraaxvii | https://freesound.org/people/ultraaxvii/sounds/591152/ |
+| Frozen lake freezing again | toban | https://freesound.org/people/toban/sounds/613571/ |
+| Standing lamp switch onoff.wav | greatsoundstube | https://freesound.org/people/greatsoundstube/sounds/631539/ |
+| Breaking icicles 3 | AugustSandberg | https://freesound.org/people/AugustSandberg/sounds/677717/ |
+| Ice - Lake fractures | Vrymaa | https://freesound.org/people/Vrymaa/sounds/737896/ |
+| Stone Sliding | qubodup | https://freesound.org/people/qubodup/sounds/743262/ |
+| Gas Stove Ignition 3 | C-V | https://freesound.org/people/C-V/sounds/751151/ |
+| Ice cube falling in glass 2 | Valerie-Vivegnis | https://freesound.org/people/Valerie-Vivegnis/sounds/837691/ |
+| Stone Slab Door Grinding - Heavy Rock Scrape (Mono) | NahuelMartinez | https://freesound.org/people/NahuelMartinez/sounds/844329/ |
+| Cast Iron Debris Hit | loganzsound | https://freesound.org/people/loganzsound/sounds/848517/ |
