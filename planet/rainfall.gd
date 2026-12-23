@@ -115,13 +115,17 @@ func _process(delta: float) -> void:
 	var e: Vector3 = sky.eye_fn.call()
 	# Spawn above the lens. Particles already in flight keep their own
 	# world position while the emitter follows the player around the globe.
-	var height := 4.0 if _ice else BOX.y
+	var soft: float = sky.clarity if _ice else 0.0  # a healed planet's snow: fewer, larger, slower flakes
+	var height := lerpf(4.0, 3.0, soft) if _ice else BOX.y
 	drops.global_transform = Transform3D(SphereGrid.frame(e), e + e.normalized() * height)
 	drops.emitting = true
 	if _ice:
 		if not _held:
 			_wind_time += delta
-		drops.direction = snow_drift(_wind_time,amount,Settings.reduced_motion)
+		drops.direction = snow_drift(_wind_time, amount * (1.0 - 0.7 * soft), Settings.reduced_motion)
+		drops.initial_velocity_min = SNOW_MPS * lerpf(0.73, 0.5, soft)
+		drops.initial_velocity_max = SNOW_MPS * lerpf(1.27, 0.85, soft)
+		_snow_mat.set_shader_parameter("soft", soft)
 		_snow_mat.set_shader_parameter("strength", amount)
 		_snow_mat.set_shader_parameter("daylight", sky.daylight)
 		_snow_mat.set_shader_parameter("gentle", Settings.reduced_motion)

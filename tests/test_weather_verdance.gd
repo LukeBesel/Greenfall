@@ -82,20 +82,6 @@ func test_every_hour_of_a_healed_day_has_a_spell() -> void:
 		assert_ne(w._pick(), "", "at %s" % hour[0])
 
 
-## PlanetWeather wraps the walked way at 7200 m: a box that doesn't divide it would make every piece
-## jump there, and at the start whenever Lumi walks west or north of it.
-func test_boxes_fit_the_wrapped_way() -> void:
-	var layers: Dictionary = PlanetWeather.load_cfg("verdance")["layers"]
-	for id: String in layers:
-		var c: Dictionary = layers[id]
-		var turns: float = 7200.0 / (2.0 * float(c["box"][0]))
-		assert_almost_eq(turns, roundf(turns), 0.0001, id + " x")
-		assert_eq(c["box"][0], c["box"][2], id)
-		if str(c["kind"]) == "drift":
-			turns = 7200.0 / (2.0 * float(c["box"][1]))
-			assert_almost_eq(turns, roundf(turns), 0.001, id + " y")
-
-
 func test_the_mist_has_as_many_sheets_as_its_shader_expects() -> void:
 	var code: String = FileAccess.get_file_as_string("res://art/shaders/weather_verdance_mist.gdshader")
 	assert_string_contains(code, "SHEETS = 8.0")

@@ -134,7 +134,7 @@
  },
  "spells": [
   {
-   "id": "ash_fall",
+   "id": "ash_fall", "leaves": "ash",
    "when": "any",
    "weight": 4,
    "weight_clean": 0.4,
@@ -187,7 +187,7 @@
    "wind": 1.4
   },
   {
-   "id": "copper_dusk",
+   "id": "copper_dusk", "lovely": true,
    "when": "low_sun",
    "weight": 0,
    "weight_clean": 6,

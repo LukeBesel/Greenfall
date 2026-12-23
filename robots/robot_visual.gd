@@ -1338,6 +1338,7 @@ func _build_worker(base_type: String) -> void:
 	_ground_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_ground_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_ground_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_ground_mat.disable_fog = true  # added light: with fog on it a thick air drew the whole square
 	_ground_mat.albedo_texture = _glow_tex
 	_ground_mat.disable_receive_shadows = true
 	_ground.material_override = _ground_mat

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, fog_disabled, depth_draw_never, cull_disabled, shadows_disabled;
 
 uniform vec4 glow : source_color = vec4(0.12, 0.91, 1.0, 1.0);
 uniform float strength = 1.0;
