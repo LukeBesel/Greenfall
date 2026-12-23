@@ -18,6 +18,13 @@ const NECK := Vector3(0.25, 0.74, -0.33)
 static var _pool_tex: GradientTexture2D
 const SAW_R: float = 0.2
 const SPARKS: int = 4
+## The steel tracks: drum radius to the shoes' faces, shoes round one drum, and what follows from
+## them: the spacing along the belt and the straight runs' length (a whole number of shoes).
+const TRACK_R: float = 0.18
+const SHOE_H: float = 0.016
+const DRUM_SHOES: int = 8
+const SHOE_D: float = TAU * TRACK_R / DRUM_SHOES
+const RUN_L: float = SHOE_D * 8.0
 ## Arm angles (degrees): boom from the turret, stick relative to the boom.
 const IDLE_BOOM: float = 60.0
 const IDLE_STICK: float = -140.0
@@ -142,25 +149,35 @@ static func build(v: RobotVisual) -> void:
 	var b: Dictionary = {}
 
 	# --- Running gear --------------------------------------------------------------------
+	var tracks: Array = []  # [drive sprocket, top shoes, bottom shoes] a side
 	if not v.hover:
 		for sx: float in [-1.0, 1.0]:
 			var x: float = 0.43 * sx
 			var w: float = 0.24
 			# Steel track loop: top and bottom runs, faceted wraps round idler and sprocket.
-			_add(b, "plates", ProcMesh.box(Vector3(w, 0.035, 1.12)), Vector3(x, 0.3425, 0))
-			_add(b, "plates", ProcMesh.box(Vector3(w, 0.035, 1.12)), Vector3(x, 0.0175, 0))
-			for z: float in [-0.56, 0.56]:
-				_add(b, "plates", _cyl(0.18, 0.18, w, 10), Vector3(x, 0.18, z), Vector3(0, 0, 90))
+			# The belt lies a little inside; the shoes on it make the full size and run (animate()).
+			_add(b, "plates", ProcMesh.box(Vector3(w, 0.021, RUN_L)), Vector3(x, 0.3355, 0))
+			_add(b, "plates", ProcMesh.box(Vector3(w, 0.021, RUN_L)), Vector3(x, 0.0245, 0))
+			for z: float in [-RUN_L * 0.5, RUN_L * 0.5]:
+				_add(b, "plates", _cyl(0.166, 0.166, w, 8), Vector3(x, TRACK_R, z), Vector3(0, 0, 90))
+			var top: MeshInstance3D = v._mi(body, _shoes_mesh(w, sx), gear, Vector3(x, TRACK_R * 2.0, 0))
+			var low: MeshInstance3D = v._mi(body, _shoes_mesh(w, sx), gear, Vector3(x, 0, 0), Vector3(180, 0, 0))
 			# Track frame and road wheels inside the loop.
 			_add(b, "dark", ProcMesh.box(Vector3(0.15, 0.13, 0.9)), Vector3(x, 0.2, 0))
 			for z2: float in [-0.27, 0.0, 0.27]:
 				_add(b, "gear", _cyl(0.075, 0.075, 0.21, 8), Vector3(x, 0.11, z2), Vector3(0, 0, 90))
 			# Drive sprocket (back) and idler (front): they turn with the drive.
-			for z3: float in [0.56, -0.56]:
-				var wn := v._node(body, Vector3(x, 0.18, z3))
-				wn.set_meta("r", 0.18)
+			for z3: float in [RUN_L * 0.5, -RUN_L * 0.5]:
+				var wn := v._node(body, Vector3(x, TRACK_R, z3))
+				wn.set_meta("r", TRACK_R)
 				v._wheels.append(wn)
+				if z3 > 0.0:
+					tracks.append([wn, top, low])
 				var wb: Dictionary = {}
+				# The shoes on the bend turn with the drum and meet the ones on the runs.
+				for i6: int in DRUM_SHOES:
+					var a6: float = i6 * TAU / DRUM_SHOES
+					_add(wb, "gear", _shoe(w, sx), Vector3(0, cos(a6), sin(a6)) * (TRACK_R - SHOE_H * 0.5), Vector3(rad_to_deg(a6), 0, 0))
 				_add(wb, "gear", _cyl(0.15, 0.15, w + 0.03, 10), Vector3.ZERO, Vector3(0, 0, 90))
 				_add(wb, "gear", ProcMesh.box(Vector3(w + 0.045, 0.22, 0.045)), Vector3.ZERO)
 				_add(wb, "gear", _cyl(0.055, 0.055, w + 0.07, 6), Vector3.ZERO, Vector3(0, 0, 90))
@@ -344,13 +361,38 @@ static func build(v: RobotVisual) -> void:
 	hot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hot.visible = false
 
-	v.set_meta("sc", {"turret": turret, "boom": boom, "stick": stick, "saw": saw, "rams": rams, "sparks": sparks, "hot": hot,
+	v.set_meta("sc", {"turret": turret, "boom": boom, "stick": stick, "saw": saw, "rams": rams, "sparks": sparks, "hot": hot, "tracks": tracks,
 		"neck": neck, "boom_a": IDLE_BOOM, "stick_a": IDLE_STICK, "spin": 0.0, "emit": 0.0, "work": 0.0})
 	_aim_rams(v.get_meta("sc"))
 	_aim_neck(v.get_meta("sc"), 1.0, 0.0)
 	v.emitter_point = Vector3(0.25, 0.45, -0.76)
 	v.nozzle_point = Vector3(-0.3, 0.4, -1.15)
 	v.fork_point = Vector3(0, 0.35, -0.8)
+
+
+## One track shoe, a plate face up, without the two sides nobody sees: the one on the belt and the
+## one towards the hull (`out` is the side of the robot it is on).
+static func _shoe(w: float, out: float) -> ArrayMesh:
+	var arr: Array = ProcMesh.box(Vector3(w + 0.012, SHOE_H, SHOE_D * 0.6)).get_mesh_arrays()
+	var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var keep := PackedInt32Array()
+	for i: int in range(0, idx.size(), 3):
+		var n: Vector3 = nrm[idx[i]]
+		if n.y > -0.5 and n.x * out > -0.5:
+			keep.append_array(idx.slice(i, i + 3))
+	arr[Mesh.ARRAY_INDEX] = keep
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return m
+
+
+## The track shoes of one straight run, faces up at y = 0. A shift of up to one spacing stays on it.
+static func _shoes_mesh(w: float, out: float) -> ArrayMesh:
+	var parts: Array = []
+	for k: int in 8:
+		parts.append(ProcMesh.part(_shoe(w, out), ProcMesh.xf(Vector3(0, -SHOE_H * 0.5, -RUN_L * 0.5 + (k + 0.5) * SHOE_D), Vector3.ZERO, Vector3.ONE)))
+	return ProcMesh.merge(parts)
 
 
 ## A soft pool of light: an additive quad with a radial falloff texture (smooth, no ring edges).
@@ -422,6 +464,11 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var sc: Dictionary = v.get_meta("sc")
 	var dt: float = minf(delta, 0.1)
 	var t: float = v._t
+	# The shoes go round with their own side's sprocket: along the top forwards, along the ground back.
+	for tr: Array in sc["tracks"]:
+		var o: float = fposmod(-(tr[0] as Node3D).rotation.x * TRACK_R, SHOE_D) - SHOE_D * 0.5
+		(tr[1] as Node3D).position.z = -o
+		(tr[2] as Node3D).position.z = o
 	# Heavy arm: eases between folded and cutting, with a slow feed while it cuts.
 	var work: float = move_toward(float(sc["work"]), 1.0 if working else 0.0, dt * 0.7)
 	sc["work"] = work

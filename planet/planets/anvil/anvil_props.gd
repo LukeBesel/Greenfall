@@ -198,11 +198,16 @@ static func make_mat(env: AnvilEnv, key: String) -> Material:
 		"tyre":
 			return Mats.rubber(Color(0.09, 0.06, 0.05))
 		"ore":
-			var o := StandardMaterial3D.new()
-			o.albedo_color = Color(0.2, 0.12, 0.09)
-			o.roughness = 0.8
-			o.metallic = 0.3
+			# Tipped ore and coke: broken lumps (one plain colour read as poured chocolate up close).
+			var o := AssetLib.pbr_material("dry_ground_rocks", 1.5, Color(0.42, 0.3, 0.25), true)
+			o.metallic = 0.0
+			o.normal_scale = 1.6
 			return o
+		"rust_heap":  # a heap's own space is one unit wide: "rust" stretched its picture over the whole pile
+			var rh := AssetLib.pbr_material("dry_ground_rocks", 1.7, Color(0.82, 0.62, 0.45), true)
+			rh.metallic = 0.0
+			rh.normal_scale = 1.4
+			return rh
 		"white":
 			var w := StandardMaterial3D.new()
 			w.albedo_color = Color(0.9, 0.9, 0.88)

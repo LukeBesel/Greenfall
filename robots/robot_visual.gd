@@ -641,6 +641,26 @@ var _spd_prev: float = 0.0
 var _acc: float = 0.0
 var _turn: float = 0.0
 var _fwd_prev := Vector3.ZERO
+## How fast a planet robot turns now (rad/s, left is +): its two sides' wheels and tracks differ by it.
+var turn_rate: float = 0.0
+## The floor of the base this robot is on, where that is drawn over the globe's ground: a yard slab
+## (OutpostPad), or the meshes of a site's own ground. And how far the robot stands up on it (m).
+var _pad: Node3D
+var _floors: Array = []
+var _floor_t: float = 0.0
+var _floor_to: float = 0.0
+var _floor_up: float = 0.0
+var _floor_n := Vector3.UP  # its slope, in the robot's own frame
+var _stood: bool = false
+const FLOOR_NAMES: Array[String] = ["Ground", "SiteIce", "Islet"]
+const FLOOR_FAR_M: float = 90.0
+const FLOOR_MOST_M: float = 7.0
+const SITE_NEAR_M: float = 130.0
+const PAD_TOP_M: float = 0.077   # the slabs' tops over the yard's ground (OutpostPad draws them, no collider)
+const PAD_HALF_M: float = 10.6
+## A scoop's bite puffs a little dust, up to this far from the camera.
+const BITE_DUST_M: float = 16.0
+var _bit: bool = false
 var _sq: float = 0.0           # body height on its suspension (m)
 var _sq_v: float = 0.0
 var _pitch: float = 0.0
@@ -1526,6 +1546,119 @@ func _tint_ground() -> void:
 		_far_mat.set_shader_parameter("glow", c)
 
 
+## A base's floor is drawn and solid higher than the globe's own ground, which is all the crew's way-
+## finding knows: the yard slabs by 8 cm, Ochre's sand by up to 90, Rime's snow by over 2 m. The wheels
+## sat that deep in it (on Rime the whole robot drove under the snow). The whole robot stands up on whatever is drawn there.
+func _stand_on_floor(delta: float) -> void:
+	_floor_t -= delta
+	var look_now: bool = _floor_t <= 0.0
+	if look_now:
+		_floor_t = 0.5
+		_find_floor()
+	if not full_body and not look_now and _floor_up == _floor_to:
+		return
+	if full_body or look_now:  # one drawn as its far mesh asks twice a second
+		_floor_to = _floor_height()
+	# On a drift's side it leans with the slope, or the uphill wheels dig in and the others hang.
+	var lean := Quaternion(Vector3.UP, _floor_n)
+	if not quaternion.is_equal_approx(lean):
+		quaternion = quaternion.slerp(lean, clampf(delta * 8.0, 0.0, 1.0)) if _stood else lean
+	var up: float = move_toward(_floor_up, _floor_to, delta * 6.0) if _stood else _floor_to
+	_stood = true
+	if up == _floor_up:
+		return
+	var badge: Node3D = get_parent().get_node_or_null("Badge") as Node3D
+	if badge != null:
+		badge.position.y += up - _floor_up
+	_floor_up = up
+	position.y = up
+
+
+func _find_floor() -> void:
+	_pad = null
+	_floors = []
+	var bot: SphereBot = get_parent() as SphereBot
+	if bot == null or not is_inside_tree():
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or cam.global_position.distance_squared_to(global_position) > FLOOR_FAR_M * FLOOR_FAR_M:
+		return
+	for n: Node in get_tree().get_nodes_in_group(OutpostPad.GROUP):
+		if (n as Node3D).global_position.distance_squared_to(global_position) < 400.0:
+			_pad = n
+			return
+	var u: Vector3 = bot.dir
+	var at: Vector3 = bot.global_position
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + u * FLOOR_MOST_M, at - u * 0.3, PhysLayers.WORLD))
+	if hit.is_empty():
+		return
+	var body: Node = hit["collider"]
+	if not body.has_meta("floors"):  # once a site: the mesh its ground is
+		var found: Array = []
+		if body.get_parent() is Node3D:
+			for k: String in FLOOR_NAMES:
+				found.append_array(body.get_parent().find_children(k, "MeshInstance3D", true, false))
+		body.set_meta("floors", found)
+	_floors = body.get_meta("floors")
+	if _floors.is_empty():
+		_floors = _site_floors(body)
+
+
+## A site's low ground has no body of its own (Anvil's yards): the ray went through to the globe.
+## The site itself is asked then; what it drew last is remembered with it.
+func _site_floors(body: Node) -> Array:
+	var found: Array = []
+	var globe: Node = body.get_parent()
+	while globe != null and not globe.has_node(^"Sites"):
+		globe = globe.get_parent()
+	if globe == null:
+		return found
+	for place: Node in globe.get_node(^"Sites").get_children():
+		for s: Node in place.get_children():
+			var site: SitePrefab = s as SitePrefab
+			if site == null or not is_instance_valid(site.content) or site.global_position.distance_squared_to(global_position) > SITE_NEAR_M * SITE_NEAR_M:
+				continue
+			if not site.content.has_meta("floors"):
+				if not site.is_built:
+					continue
+				var its: Array = []
+				for k: String in FLOOR_NAMES:
+					its.append_array(site.content.find_children(k, "MeshInstance3D", true, false))
+				site.content.set_meta("floors", its)
+			found.append_array(site.content.get_meta("floors"))
+	return found
+
+
+## How far the floor lies over the robot's own ground (m).
+func _floor_height() -> float:
+	var bot: SphereBot = get_parent() as SphereBot
+	if bot == null:
+		return 0.0
+	var at: Vector3 = bot.global_position - bot.dir * bot.hover
+	# The robot itself only leans seven tenths of a slope: its back wheels hung 10 cm over a hillside.
+	_floor_n = Vector3.UP if hover or floats else (bot.global_basis.inverse() * bot._normal).normalized()
+	if is_instance_valid(_pad) and _pad.is_inside_tree():
+		var l: Vector3 = _pad.global_transform.affine_inverse() * at
+		var edge: float = PAD_HALF_M - maxf(absf(l.x), absf(l.z))
+		return clampf(PAD_TOP_M - l.y, 0.0, 0.12) * smoothstep(-0.35, 0.25, edge)
+	var up: float = 0.0
+	for f: Variant in _floors:
+		if not is_instance_valid(f) or not (f as Node3D).is_visible_in_tree():
+			continue
+		var mi: MeshInstance3D = f
+		var inv: Transform3D = mi.global_transform.affine_inverse()
+		var tm: TriangleMesh = mi.mesh.generate_triangle_mesh() if mi.mesh != null else null
+		var hit: Dictionary = tm.intersect_ray(inv * (at + bot.dir * FLOOR_MOST_M), (inv.basis * -bot.dir).normalized()) if tm != null else {}
+		if not hit.is_empty():
+			var over: float = (mi.global_transform * (hit["position"] as Vector3) - at).dot(bot.dir)
+			if over > up:
+				up = over
+				var n: Vector3 = (bot.global_basis.inverse() * (mi.global_basis * (hit["normal"] as Vector3))).normalized()
+				n = n if n.y > 0.0 else -n
+				_floor_n = n if n.y > 0.7 else _floor_n
+	return up
+
+
 ## A few times a second: near or far, the glow on the ground (the Locker can recolour the lights),
 ## the sun for the paint's rim.
 func _slow_tick() -> void:
@@ -1550,6 +1683,8 @@ func _slow_tick() -> void:
 		var gy: float = 0.0
 		if not hit.is_empty():
 			gy = ((hit["position"] as Vector3) - global_position).dot(up)
+			if _floor_up > 0.0:
+				gy = maxf(gy, 0.0)  # it stands on the floor already
 		_ground.position.y = clampf(gy, -0.5, 0.3) + 0.04
 	var f: int = Engine.get_process_frames()
 	if f - _sun_frame > 240:
@@ -1575,6 +1710,16 @@ const SCOOP_KEYS: Array = [
 	[1.0, 0.0, 0.1, 0.0],
 ]
 const SCOOP_S: float = 2.7
+
+
+## The bucket's lip goes in: one small puff off the ground, only close to the camera.
+func _bite_dust() -> void:
+	if hover or not full_body or Settings.reduced_motion or not get_parent() is SphereBot:
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or cam.global_position.distance_squared_to(global_position) > BITE_DUST_M * BITE_DUST_M:
+		return
+	Vfx.burst("dust", to_global(Vector3(0, 0.06, -0.95)), FxPalette.dust(0.35), 0.4)
 
 
 func _animate_worker(speed: float, working: bool, delta: float) -> void:
@@ -1656,6 +1801,11 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 				sag -= 0.016 * bite
 				lunge -= 0.035 * bite
 			# The load leaves the bucket: the body rocks back and the suspension takes it.
+			if _cycle < 0.14 or _cycle > 0.4:
+				_bit = false
+			elif _cycle > 0.2 and not _bit:
+				_bit = true
+				_bite_dust()
 			if _cycle > 0.62 and not _dumped:
 				_dumped = true
 				_sq_v -= 0.3
@@ -2150,6 +2300,7 @@ func _animate_kit_bits(delta: float) -> void:
 func animate(speed: float, working: bool, delta: float) -> void:
 	_t += delta
 	NearCrew.tick()
+	_stand_on_floor(delta)
 	if _worker and _body != null:
 		_animate_worker(speed, working, delta)
 		if _salvage:
@@ -2158,8 +2309,14 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
 			PlanetRobots.feel(self, working, delta)
 		return
-	for w: Node3D in _wheels:
-		w.rotation.x = wrapf(w.rotation.x - speed * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
+	if not _wheels.is_empty() and is_inside_tree():
+		var f: Vector3 = -global_basis.z
+		turn_rate = 0.0
+		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
+			turn_rate = clampf(_fwd_prev.signed_angle_to(f, global_basis.y.normalized()) / delta, -5.0, 5.0)
+		_fwd_prev = f
+	for w: Node3D in _wheels:  # the outer side covers more ground in a turn (as _animate_worker)
+		w.rotation.x = wrapf(w.rotation.x - (speed + turn_rate * w.position.x) * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
 	if hover and _body:
 		_body.position.y = sin(_t * 2.2) * 0.035
 		_body.rotation.z = sin(_t * 1.3) * 0.03

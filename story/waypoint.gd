@@ -171,6 +171,7 @@ func _ready() -> void:
 	layer.layer = 1
 	add_child(layer)
 	_badge = Badge.new()
+	_badge.add_to_group("guide_badge")  # [h4] a sentence over Lumi keeps clear of it (art/vfx.gd)
 	layer.add_child(_badge.edge)
 	layer.add_child(_badge)
 	arrow = _badge.edge

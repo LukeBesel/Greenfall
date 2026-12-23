@@ -979,6 +979,7 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _home_check(so, before, shown, "before leaving")
 	await _fly_by_click(so, site, true)
 	await _wait(tree, 6.0)  # long enough for a far town to be dropped
+	await _bin_spot(so, site)  # the card asks for the trash bin before it names a hex
 	# [v10base] Bales pressed here stay here (they used to rain onto Lumi after a flight or a Continue).
 	var p: Patch = w.get("patch") as Patch
 	for k: int in 12:
