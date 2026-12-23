@@ -59,6 +59,7 @@ JSON_RULES: dict[str, dict] = {
     # names, descriptions, landmarks and recovery lines shown in the game.
     "fabricator.json": {"pools": {"name", "desc"}},
     "planets.json": {"keys": COMMON_KEYS | {"line", "reason"}, "skip_fields": {"sites"}},
+    "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).
     "assets.json": {"skip": True},

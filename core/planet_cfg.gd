@@ -141,6 +141,7 @@ static func look(id: String) -> Dictionary:
 static func use_planet(id: String) -> void:
 	current = id
 	LifeCfg.use_planet(id)
+	PlanetWords.apply(id)
 	HubPlan.active_planet = id  # the start yard is built before HubPurpose comes up; it reads the plan
 
 

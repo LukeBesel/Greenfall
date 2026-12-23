@@ -112,6 +112,8 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 			ok = false
 		if not bool(e.get("enabled", true)):
 			ok = false  # [pace] no spontaneous reward crates (owner playtest #2): supplies are found, never dropped
+		if PlanetCfg.current_or() in (e.get("not_on", []) as Array):
+			ok = false  # no rain on a frozen moon or in a foundry
 		out[id] = ok
 	return out
 

@@ -114,7 +114,8 @@ func _ready() -> void:
 	_wait = num("first_wait_s")
 	# Read in the background, so the first beetle does not stop the game. The far body wears the same
 	# pictures and is quick after it (both at once would wait on each other's).
-	ResourceLoader.load_threaded_request(RIGS[0])
+	if BuildBudget.threads_ok():
+		ResourceLoader.load_threaded_request(RIGS[0])
 	_restore_spills()
 
 

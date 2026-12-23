@@ -221,75 +221,75 @@ msgstr "Touchpad"
 msgid "Paddle 1"
 msgstr "Paddle 1"
 
-#: autoload/Settings.gd:861
+#: autoload/Settings.gd:862
 msgid "LMB"
 msgstr "Botão esq."
 
-#: autoload/Settings.gd:862
+#: autoload/Settings.gd:863
 msgid "RMB"
 msgstr "Botão dir."
 
-#: autoload/Settings.gd:863
+#: autoload/Settings.gd:864
 msgid "MMB"
 msgstr "Botão do meio"
 
-#: autoload/Settings.gd:864
+#: autoload/Settings.gd:865
 msgid "Wheel up"
 msgstr "Roda p/ cima"
 
-#: autoload/Settings.gd:865
+#: autoload/Settings.gd:866
 msgid "Wheel down"
 msgstr "Roda p/ baixo"
 
-#: autoload/Settings.gd:866
+#: autoload/Settings.gd:867
 msgid "Mouse %d"
 msgstr "Mouse %d"
 
-#: autoload/Settings.gd:868 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:869 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botão %d"
 
-#: autoload/Settings.gd:873
+#: autoload/Settings.gd:874
 msgid "LS left"
 msgstr "LS esquerda"
 
-#: autoload/Settings.gd:873
+#: autoload/Settings.gd:874
 msgid "LS right"
 msgstr "LS direita"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:875
 msgid "LS up"
 msgstr "LS cima"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:875
 msgid "LS down"
 msgstr "LS baixo"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:876
 msgid "RS left"
 msgstr "RS esquerda"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:876
 msgid "RS right"
 msgstr "RS direita"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:877
 msgid "RS up"
 msgstr "RS cima"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:877
 msgid "RS down"
 msgstr "RS baixo"
 
-#: autoload/Settings.gd:913
+#: autoload/Settings.gd:914
 msgid "Right-click"
 msgstr "Clique direito"
 
-#: autoload/Settings.gd:917
+#: autoload/Settings.gd:918
 msgid "Bale"
 msgstr "Prensar"
 
-#: autoload/Settings.gd:918
+#: autoload/Settings.gd:919
 msgid "%s or %s"
 msgstr "%s ou %s"
 
@@ -1012,23 +1012,23 @@ msgstr "%s   BASES %d/%d"
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPO"
 
-#: planet/sites/hub_purpose.gd:671
+#: planet/sites/hub_purpose.gd:670
 msgid "This base is awake. Next: fly to %s."
 msgstr "Esta base despertou. A seguir: voe para %s."
 
-#: planet/sites/hub_purpose.gd:678
+#: planet/sites/hub_purpose.gd:677
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:1021
+#: planet/sites/hub_purpose.gd:1026
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1028
+#: planet/sites/hub_purpose.gd:1033
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Áreas das bases · %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:1038
+#: planet/sites/hub_purpose.gd:1043
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1068,15 +1068,15 @@ msgstr "Primeiro melhore o foguete"
 msgid "%s site"
 msgstr "Local: %s"
 
-#: planet/sites/scrap_beetles.gd:262
+#: planet/sites/scrap_beetles.gd:263
 msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
 msgstr "Um besouro de sucata. Jogue lixo nele para ganhar cubos, ou só siga em frente."
 
-#: planet/sites/scrap_beetles.gd:439
+#: planet/sites/scrap_beetles.gd:440
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Segure %s para jogar lixo  ·  %d/2"
 
-#: planet/sites/scrap_beetles.gd:466
+#: planet/sites/scrap_beetles.gd:467
 msgid "Scrap beetle cleared!"
 msgstr "Besouro de sucata eliminado!"
 
@@ -1126,7 +1126,7 @@ msgstr ""
 "PRENSA DE COMPOSTO  Nv %d\n"
 "funil %d%%  →  sementes"
 
-#: plants/garden.gd:579
+#: plants/garden.gd:580
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Um hexágono está totalmente restaurado. Algo pequenininho já vive nele."
 
@@ -1618,7 +1618,7 @@ msgid "PAUSED"
 msgstr "PAUSADO"
 
 #: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:317
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:322
 #: ui/bench_bots.gd:424 ui/bench_bots.gd:718 ui/bench_bots.gd:752
 msgid "Full"
 msgstr "Cheio"
@@ -2766,7 +2766,7 @@ msgid "Other planets"
 msgstr "Outros planetas"
 
 #: story/objectives.gd:535 story/objectives.gd:801 story/objectives.gd:1686
-#: ui/ark_bridge.gd:162 ui/ark_bridge.gd:271
+#: ui/ark_bridge.gd:167 ui/ark_bridge.gd:276
 msgid "Back to %s"
 msgstr "Voltar para %s"
 
@@ -3336,7 +3336,7 @@ msgstr "E   Ver de novo"
 msgid "E   Tune in the old TV"
 msgstr "E   Sintonizar a TV antiga"
 
-#: story/vision_tvs.gd:493
+#: story/vision_tvs.gd:495
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Visão guardada: %s (%d de %d). Veja de novo no Códice ({open_juno})."
 
@@ -3642,96 +3642,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · SUPRIMENTOS"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:325
+#: systems/events.gd:327
 msgid "north"
 msgstr "ao norte"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:325
+#: systems/events.gd:327
 msgid "north-east"
 msgstr "ao nordeste"
 
-#: systems/events.gd:326
+#: systems/events.gd:328
 msgid "east"
 msgstr "a leste"
 
-#: systems/events.gd:326
+#: systems/events.gd:328
 msgid "south-east"
 msgstr "ao sudeste"
 
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "south"
 msgstr "ao sul"
 
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "south-west"
 msgstr "ao sudoeste"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "west"
 msgstr "a oeste"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "north-west"
 msgstr "ao noroeste"
 
-#: systems/events.gd:644 systems/lumi_level.gd:251
+#: systems/events.gd:646 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d sementes"
 
-#: systems/events.gd:794
+#: systems/events.gd:796
 msgid "%d pieces of trash left around the crate"
 msgstr "Restam %d pedaços de lixo em volta da caixa"
 
-#: systems/events.gd:819
+#: systems/events.gd:821
 msgid "Supply crate opened: %s"
 msgstr "Caixa de suprimentos aberta: %s"
 
-#: systems/events.gd:821
+#: systems/events.gd:823
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "O sinalizador da caixa se apagou e um drone a levou de volta para cima. Outra vai chegar."
 
-#: systems/events.gd:886
+#: systems/events.gd:888
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "A chuva foi embora. O chão absorveu tudo: %s"
 
-#: systems/events.gd:914
+#: systems/events.gd:916
 msgid "E   fix %s's hiccup"
 msgstr "E   curar o soluço de %s"
 
-#: systems/events.gd:941
+#: systems/events.gd:943
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:943
+#: systems/events.gd:945
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s se livrou do soluço sozinho. Parece envergonhado."
 
-#: systems/events.gd:957
+#: systems/events.gd:959
 msgid "%s is fixed and back to work. %s"
 msgstr "%s foi consertado e voltou ao trabalho. %s"
 
-#: systems/events.gd:1020
+#: systems/events.gd:1022
 msgid "Wildlife Visit: %s"
 msgstr "Visita de animal: %s"
 
-#: systems/events.gd:1021
+#: systems/events.gd:1023
 msgid "E   take a photo of the %s"
 msgstr "E   tirar uma foto: %s"
 
-#: systems/events.gd:1062
+#: systems/events.gd:1064
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:1065
+#: systems/events.gd:1067
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s foi embora. Vai voltar em algum lugar verde."
 
-#: systems/events.gd:1095
+#: systems/events.gd:1097
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clique! %s está na sua coleção. %s"
 
-#: systems/events.gd:1095
+#: systems/events.gd:1097
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clique! Mais uma foto linda: %s. %s"
 
@@ -5178,112 +5178,112 @@ msgstr "%d lugares limpos esperam plantadores."
 msgid "%d plants are thirsty and not growing."
 msgstr "%d plantas estão com sede e não crescem."
 
-#: ui/ark_bridge.gd:100
+#: ui/ark_bridge.gd:105
 msgid "THE CRADLE  ·  SEED VAULT DECK"
 msgstr "A CRADLE  ·  CONVÉS DO COFRE DE SEMENTES"
 
-#: ui/ark_bridge.gd:101
+#: ui/ark_bridge.gd:106
 msgid "ARK BRIDGE"
 msgstr "PONTE DA ARCA"
 
-#: ui/ark_bridge.gd:102
+#: ui/ark_bridge.gd:107
 msgid "The vault holds seeds for every world in the system. Take what Lumi learned somewhere new; nothing here is ever undone."
 msgstr "O cofre guarda sementes para todos os mundos do sistema. Leve o que Lumi aprendeu para um lugar novo; nada aqui é desfeito."
 
-#: ui/ark_bridge.gd:107
+#: ui/ark_bridge.gd:112
 msgid "Restoration %d"
 msgstr "Restauração %d"
 
-#: ui/ark_bridge.gd:110
+#: ui/ark_bridge.gd:115
 msgid "+%d banked from %s"
 msgstr "+%d guardadas em %s"
 
-#: ui/ark_bridge.gd:110
+#: ui/ark_bridge.gd:115
 msgid "Earn more from Seed Ark waves and restoration"
 msgstr "Ganhe mais com as ondas da Arca de Sementes e a restauração"
 
-#: ui/ark_bridge.gd:125
+#: ui/ark_bridge.gd:130
 msgid "WORLDS"
 msgstr "MUNDOS"
 
-#: ui/ark_bridge.gd:143
+#: ui/ark_bridge.gd:148
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "RELÍQUIAS  ·  MANTIDAS EM TODOS OS MUNDOS"
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:267 ui/system_map.gd:902
+#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:267 ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmar"
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:97 ui/rocket_picker.gd:268
+#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:97 ui/rocket_picker.gd:268
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  fechar"
 
-#: ui/ark_bridge.gd:196
+#: ui/ark_bridge.gd:201
 msgid "WORLD %d"
 msgstr "MUNDO %d"
 
-#: ui/ark_bridge.gd:202 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:207 ui/world_picker.gd:115
 msgid "Not visited yet"
 msgstr "Ainda não visitado"
 
-#: ui/ark_bridge.gd:204
+#: ui/ark_bridge.gd:209
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr "%s  ·  %d hexágonos  ·  %d ondas da arca  ·  %d curiosidades"
 
-#: ui/ark_bridge.gd:206 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:211 ui/world_picker.gd:119
 msgid "restored"
 msgstr "restaurado"
 
-#: ui/ark_bridge.gd:213 ui/frontier_rockets.gd:40 ui/system_map.gd:1029
+#: ui/ark_bridge.gd:218 ui/frontier_rockets.gd:40 ui/system_map.gd:1029
 msgid "You are here"
 msgstr "Você está aqui"
 
-#: ui/ark_bridge.gd:216
+#: ui/ark_bridge.gd:221
 msgid "By rocket"
 msgstr "De foguete"
 
-#: ui/ark_bridge.gd:219
+#: ui/ark_bridge.gd:224
 msgid "Travel"
 msgstr "Viajar"
 
-#: ui/ark_bridge.gd:244
+#: ui/ark_bridge.gd:249
 msgid "SEED A NEW WORLD"
 msgstr "SEMEAR UM MUNDO NOVO"
 
-#: ui/ark_bridge.gd:246
+#: ui/ark_bridge.gd:251
 msgid "The Cradle has to come home first."
 msgstr "Primeiro a Cradle precisa voltar para casa."
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:559
+#: ui/ark_bridge.gd:267 ui/frontier_rockets.gd:42 ui/globe_view.gd:559
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "Lançar"
 
-#: ui/ark_bridge.gd:282
+#: ui/ark_bridge.gd:287
 msgid "%d seeds"
 msgstr "%d sementes"
 
-#: ui/ark_bridge.gd:284 ui/world_banner.gd:122
+#: ui/ark_bridge.gd:289 ui/world_banner.gd:122
 msgid "robots waiting: %d"
 msgstr "robôs esperando: %d"
 
-#: ui/ark_bridge.gd:286 ui/world_banner.gd:126
+#: ui/ark_bridge.gd:291 ui/world_banner.gd:126
 msgid "research tier %d known"
 msgstr "categoria de pesquisa %d conhecida"
 
-#: ui/ark_bridge.gd:288 ui/world_banner.gd:128
+#: ui/ark_bridge.gd:293 ui/world_banner.gd:128
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "Kit inicial: só Lumi. As relíquias acrescentam mais."
 
-#: ui/ark_bridge.gd:289 ui/world_banner.gd:129
+#: ui/ark_bridge.gd:294 ui/world_banner.gd:129
 msgid "Starting kit: %s"
 msgstr "Kit inicial: %s"
 
-#: ui/ark_bridge.gd:321
+#: ui/ark_bridge.gd:326
 msgid "Take  (%d picks)"
 msgstr "Pegar  (%d escolhas)"
 
-#: ui/ark_bridge.gd:321
+#: ui/ark_bridge.gd:326
 msgid "Milestone"
 msgstr "Marco"
 
@@ -16069,6 +16069,182 @@ msgstr "Módulo sensor"
 #: data/parts.json:types[module].name
 msgid "Special Module"
 msgstr "Módulo especial"
+
+#: data/planet_words.json:all
+msgid "First Green Ground"
+msgstr "Primeiro verde"
+
+#: data/planet_words.json:all
+msgid "25 Thriving hexes anywhere on this planet."
+msgstr "25 hexágonos prósperos em qualquer lugar deste planeta."
+
+#: data/planet_words.json:all
+msgid "Reach 25 Thriving hexes across one planet."
+msgstr "Chegue a 25 hexágonos prósperos em um planeta."
+
+#: data/planet_words.json:all
+msgid "Sell bales at the scale."
+msgstr "Venda fardos na balança."
+
+#: data/planet_words.json:all
+msgid "Clean new hexes for Parts, and sell bales."
+msgstr "Limpe novos hexágonos para obter peças e venda fardos."
+
+#: data/planet_words.json:all
+msgid "Scoop metal for Parts, and sell bales."
+msgstr "Recolha metal para obter peças e venda fardos."
+
+#: data/planet_words.json:all
+msgid "Press bales. Your Haul Bug sells them."
+msgstr "Prense fardos. Seu Haul Bug vende."
+
+#: data/planet_words.json:all
+msgid "Build the Request Board for paid jobs."
+msgstr "Monte o quadro de pedidos para ter trabalhos pagos."
+
+#: data/planet_words.json:all
+msgid "Claim paid jobs. Sort Pure bales with the press."
+msgstr "Faça pedidos pagos. Use a prensa para separar fardos puros."
+
+#: data/planet_words.json:all
+msgid "The most gain for its price."
+msgstr "O maior ganho pelo preço."
+
+#: data/planet_words.json:all
+msgid "Perfect! {interact} to pick up. Finish selling for +%d."
+msgstr "Perfeito! Pegue com {interact}. Conclua as vendas para ganhar +%d."
+
+#: data/planet_words.json:all
+msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
+msgstr "Aperte {cube} ao ver a marca. Um fardo perfeito rende mais %d após %d vendas."
+
+#: data/planet_words.json:all
+msgid "Perfect! {cube} to bale. Sell one more for +%d."
+msgstr "Perfeito! Use {cube} para prensar. Venda mais um para ganhar +%d."
+
+#: data/planet_words.json:all
+msgid "Perfect! {cube} to bale. Finish selling for +%d."
+msgstr "Perfeito! Use {cube} para prensar. Conclua as vendas para ganhar +%d."
+
+#: data/planet_words.json:all
+msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
+msgstr "Prensa um fardo sozinho quando o baú está cheio. Um fardo perfeito prensado à mão ainda vale mais."
+
+#: data/planet_words.json:all
+msgid "Lumi powers the coils. Toss in a bale to get paid."
+msgstr "Lumi energiza as bobinas. Jogue um fardo dentro para receber."
+
+#: data/planet_words.json:all
+msgid "Two coils burn bales faster and pay more."
+msgstr "Duas bobinas queimam fardos mais rápido e pagam mais."
+
+#: data/planet_words.json:all
+msgid "A hotter chamber gets more from each bale."
+msgstr "Mais calor rende mais por fardo."
+
+#: data/planet_words.json:all
+msgid "A fusion core gets the most from each bale."
+msgstr "O núcleo de fusão tira o máximo de cada fardo."
+
+#: data/planet_words.json:all
+msgid "Dump trash here to pay for a bigger chest."
+msgstr "Jogue lixo aqui para pagar um baú maior."
+
+#: data/planet_words.json:all
+msgid "Start small, Lumi. Every load in the bin pays."
+msgstr "Comece devagar, Lumi. Cada carga na lixeira é paga."
+
+#: data/planet_words.json:all
+msgid "Empty your chest at the bin to get paid."
+msgstr "Esvazie o baú na lixeira para receber."
+
+#: data/planet_words.json:all
+msgid "Carry bales to the scale by the bin. Three of them pay well."
+msgstr "Leve fardos até a balança, ao lado da lixeira. Três fardos pagam bem."
+
+#: data/planet_words.json:all
+msgid "Claim your pay at the workbench. Open Requests."
+msgstr "Resgate seu pagamento em Pedidos na bancada."
+
+#: data/planet_words.json:all
+msgid "Request for pay"
+msgstr "Pedido pago"
+
+#: data/planet_words.json:all
+msgid "Waiting for money and Parts."
+msgstr "Esperando dinheiro e peças."
+
+#: data/planet_words.json:all
+msgid "Earn 1,000 in total from what you sell."
+msgstr "Ganhe 1.000 no total com o que você vende."
+
+#: data/planet_words.json:all
+msgid "Earn 100,000 in total from what you sell."
+msgstr "Ganhe 100.000 no total com o que você vende."
+
+#: data/planet_words.json:all
+msgid "Earn 1,000,000 in total from what you sell."
+msgstr "Ganhe 1.000.000 no total com o que você vende."
+
+#: data/planet_words.json:all
+msgid "Every piece you pick up is one less on this planet."
+msgstr "Cada pedaço de lixo que você pega é um a menos neste planeta."
+
+#: data/planet_words.json:all
+msgid "The bin pays for every load of trash."
+msgstr "A lixeira paga por cada carga de lixo."
+
+#: data/planet_words.json:all
+msgid "The scale weighs your bale, recycles it and pays you."
+msgstr "A balança pesa seu fardo, recicla e paga você."
+
+#: data/planet_words.json:all
+msgid "Big trash is worth the most. It takes strong arms."
+msgstr "O lixo grande é o que mais vale. É preciso ter braços fortes."
+
+#: data/planet_words.json:all
+msgid "Big machines cost a great deal."
+msgstr "Máquinas grandes custam muito caro."
+
+#: data/planet_words.json:all
+msgid "Your robots turn trash into income while you do other things."
+msgstr "Seus robôs transformam lixo em renda enquanto você faz outras coisas."
+
+#: data/planet_words.json:all
+msgid "Every strong base keeps its part of the planet clean."
+msgstr "Cada base forte mantém limpa a parte dela do planeta."
+
+#: data/planet_words.json:all
+msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
+msgstr "Um besouro de sucata. Jogue lixo nele para ganhar uma recompensa, ou só siga em frente."
+
+#: data/planet_words.json:all
+msgid "Start automatic orders at any Bot Bay on this planet."
+msgstr "Inicie os pedidos automáticos em qualquer Baia de robôs deste planeta."
+
+#: data/planet_words.json:all
+msgid "{robot} is working. The first new robot here in three hundred years."
+msgstr "{robot} está trabalhando. O primeiro robô novo aqui em trezentos anos."
+
+#: data/planet_words.json:all
+msgid "Every planet has its own colours under the trash. Let's see what these are."
+msgstr "Cada planeta tem suas próprias cores debaixo do lixo. Vamos ver quais são estas."
+
+#: data/planet_words.json:ochre
+msgid "Shade Yard"
+msgstr "Pátio de sombra"
+
+#: data/planet_words.json:tidewell
+msgid "Harbour Yard"
+msgstr "Pátio do porto"
+
+#: data/planet_words.json:rime
+msgid "Thaw Yard"
+msgstr "Pátio do degelo"
+
+#: data/planet_words.json:anvil
+msgid "Forge Yard"
+msgstr "Pátio da forja"
 
 #: data/planets.json:verdance.hubs[landing_yard].landmark.name
 msgid "Water Tower"
