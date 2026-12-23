@@ -125,8 +125,8 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5410, {}, "restored")
 	var half: float = boxes * BOX_M * 0.5
-	for x: float in [-half + 0.15, half - 0.15]:
-		b.rod(TIMBER_DARK, Vector3(x, -0.2, 0), Vector3(x, BOX_Y, 0), 0.09, 8)
+	for x: float in [-half + 0.15, 0.0, half - 0.15]:
+		b.rod(TIMBER_DARK, Vector3(x, -0.7, 0), Vector3(x, BOX_Y, 0), 0.09, 8)
 	b.box(TIMBER, Vector3(half * 2.0 + 0.2, 0.09, 1.05), KitMesh.xf(Vector3(0, BOX_Y, 0)), 0.02)
 	# A ramp for short legs.
 	b.box(TIMBER, Vector3(0.9, 0.05, 1.9), KitMesh.xf(Vector3(0, BOX_Y * 0.5, 1.28), Vector3(31, 0, 0)), 0.01)
@@ -135,7 +135,8 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 	for k: int in boxes:
 		var x: float = (k - (boxes - 1) * 0.5) * BOX_M
 		var paint: String = [CREAM, "paint:#7fb0b8", "paint:#e0a64f", "paint:#c97b63"][k % 4]
-		b.box(paint, Vector3(1.05, 0.7, 0.07), KitMesh.xf(Vector3(x, BOX_Y + 0.4, -0.44)), 0.01)
+		# Open at both ends: he comes from the pad and stands by the light, and sees the chicks from both.
+		b.box(paint, Vector3(1.05, 0.16, 0.06), KitMesh.xf(Vector3(x, BOX_Y + 0.12, -0.44)), 0.01)
 		for side: float in [-0.5, 0.5]:
 			b.box(paint, Vector3(0.06, 0.7, 0.9), KitMesh.xf(Vector3(x + side, BOX_Y + 0.4, 0)), 0.01)
 		b.box(paint, Vector3(1.05, 0.16, 0.06), KitMesh.xf(Vector3(x, BOX_Y + 0.12, 0.44)), 0.01)

@@ -105,6 +105,15 @@ func _play(site: int, job: Dictionary, card: Objectives) -> void:
 	_say("he can walk again", not _lumi.has_meta("aboard") and _lumi.sphere_motor.speed_mult > 0.0)
 
 
+## Tern Rocks: the brood is right behind him on land, for a picture.
+func _chicks_behind() -> bool:
+	var play: Node = _hp.jobs.get("_play")
+	if not _pictures() or not "_led" in play or int(play.get("_led")) < 0 or (play.get("_tail") as Array).size() < 12:
+		return false
+	var field: SphereField = _world.get("field") as SphereField
+	return not field.is_water(field.hex_at(_lumi.global_position)) and (play.get("_track")[0] as Vector3).distance_to(_lumi.global_position) < 5.5
+
+
 func _under_way() -> bool:
 	var play: Node = _hp.jobs.get("_play")
 	if "_led" in play:
@@ -118,7 +127,7 @@ func _heights() -> PackedStringArray:
 	var out: PackedStringArray = []
 	for n: Node in (_hp.jobs.get("_play") as Node).get_children():
 		var at: Vector3 = (n as Node3D).global_position
-		out.append("%s %.1f%s" % [n.name, at.length() - field.terrain.ground(at.normalized()).length(), " sea" if field.is_water(field.hex_at(at)) else ""])
+		out.append("%s %.1f%s%s" % [n.name, at.length() - field.terrain.ground(at.normalized()).length(), " %.0f m from the light" % at.distance_to(_hp.jobs.get("_purpose").landmark(_hp.jobs.get("_site"))["pos"]) if n.name == "Nests" else "", " sea" if field.is_water(field.hex_at(at)) else ""])
 	return out
 
 
@@ -130,6 +139,7 @@ func _walk(now: Dictionary) -> bool:
 	var path: Array[Vector3] = []
 	var tries: int = 0
 	var looked: float = _now()
+	var led_at: float = 200.0
 	var near: float = 2.6 if now.has("dock") else 2.0
 	while true:
 		var next: Dictionary = _hp.job_focus()
@@ -139,7 +149,8 @@ func _walk(now: Dictionary) -> bool:
 		var left: float = _lumi.global_position.distance_to(goal)
 		if now.has("hex") and left < 11.0:
 			return true
-		if now.has("dock") and "_led" in _hp.jobs.get("_play") and left < 30.0 and left > 12.0 and not _took.has("led"):
+		if _chicks_behind() and int(_took.get("led", 0)) < 3 and left < led_at:
+			led_at = left - 12.0
 			await _picture("led")
 		if left < near:
 			_steer(Vector3.ZERO)

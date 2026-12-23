@@ -14,6 +14,7 @@ const RUN_MS: Vector2 = Vector2(2.4, 6.5)  # right behind him; when he gets ahea
 const DIRTY_COST: float = 3.0  # a hex to clear counts as this many clean ones
 const WET_COST: float = 1.5  # they paddle, but would rather walk
 const FLY_M: float = 11.0
+const ROW_EVEN_M: float = 0.4  # the ground under the nest boxes differs by no more than this
 
 var _nest: Node3D
 var _broods: Array[Node3D] = []
@@ -35,7 +36,7 @@ func lay_out() -> void:
 	_nest = Node3D.new()
 	_nest.name = "Nests"
 	add_child(_nest)
-	_nest.global_transform = jobs.call("_stand", jobs.call("_dock_point", foot), foot)
+	_nest.global_transform = _nest_place(foot)
 	jobs.call("_make_room", _nest.global_position)
 	for k: int in count():
 		var brood := Node3D.new()
@@ -50,6 +51,35 @@ func lay_out() -> void:
 		add_child(tern)
 		_terns.append(tern)
 	_dress_nest()
+
+
+## Where the row of boxes stands: even open ground by the landmark, wide enough for all of them, the
+## boxes open toward the pad (where he comes from). The dock's usual spot when there is none.
+func _nest_place(foot: Vector3) -> Transform3D:
+	var pad: Vector3 = (jobs.get("_purpose").sm.pad_xf(jobs.get("_site")) as Transform3D).origin
+	var dock: Vector3 = jobs.call("_dock_point", foot)
+	var reach: TargetReach = TargetReach.for_world(jobs.get_parent(), true)
+	var uneven: Callable = func(at: Vector3) -> bool: return not _row_fits(jobs.call("_stand", at, pad), reach)
+	var at: Vector3 = reach.open_spot(dock, uneven)
+	return jobs.call("_stand", dock if uneven.call(at) else at, pad)
+
+
+func _row_fits(place: Transform3D, reach: TargetReach) -> bool:
+	var half: float = count() * Props.BOX_M * 0.5
+	for x: float in [-half, -half * 0.5, 0.0, half * 0.5, half]:
+		for z: float in [-0.6, 2.4]:
+			var at: Vector3 = place * Vector3(x, 0.0, z)
+			var ground: Vector3 = reach.terrain.ground(at.normalized())
+			if not reach.is_free(at.normalized()) or _covered(ground) or absf(ground.length() - place.origin.length()) > ROW_EVEN_M:
+				return false
+	return true
+
+
+## Anything built over this ground (the deck, its ramp, a wall)?
+func _covered(ground: Vector3) -> bool:
+	var up: Vector3 = ground.normalized()
+	var ray := PhysicsRayQueryParameters3D.create(ground + up * 4.0, ground + up * 0.08, PhysLayers.WORLD)
+	return not get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _dress(k: int) -> void:
