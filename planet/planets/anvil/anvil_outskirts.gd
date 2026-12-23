@@ -1525,7 +1525,7 @@ static func plan(dist_m: float, seed_v: int, base_r_a: float = 75.0, base_r_b: f
 		var from: float = s0 if end2 == 0 else s1
 		var span: float = minf(NEAR_M, (s1 - s0) * 0.5)
 		_try(out, used, "notice_board", from + sgn * 4.0, -(CLEAR_M + 1.0), 0.0, rng, "near", s0, s1)
-		_try(out, used, "signal_box", from + sgn * minf(34.0, span * 0.5), LANE["rail"] + 8.5, PI, rng, "near", s0, s1)
+		_try(out, used, "signal_box", from + sgn * minf(34.0, span * 0.5), LANE["rail"] + 9.0, PI, rng, "near", s0, s1)  # (8.5 left exactly PLAN_GAP_M to the rail: refused by a rounding error, every time)
 		_try(out, used, "cottage_row", from + sgn * minf(30.0 + rng.randf_range(0, 20), span * 0.6), 46.5 + rng.randf_range(0, 5), PI, rng, "near", s0, s1)
 		if span > 90.0:
 			_try(out, used, "cottage_row", from + sgn * (70.0 + rng.randf_range(0, 30)), -(44.5 + rng.randf_range(0, 5)), 0.0, rng, "near", s0, s1)

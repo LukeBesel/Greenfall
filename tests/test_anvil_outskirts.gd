@@ -226,6 +226,7 @@ func test_plan_tells_the_story_in_the_right_places() -> void:
 	assert_gte(int(count.get("pipeline", 0)), 6)
 	assert_gte(int(count.get("cottage_row", 0)), 2)
 	assert_gte(int(count.get("pylon_row", 0)), 4)
+	assert_gte(int(count.get("signal_box", 0)), 1, "a signal box stands by the line near a base")
 	assert_gte(count.size(), 10, "at least ten kinds of piece between two bases")
 
 
