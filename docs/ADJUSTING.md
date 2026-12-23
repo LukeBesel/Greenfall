@@ -299,7 +299,7 @@ The home base has one list at the workbench, **Upgrades → Base**: what can be 
 
 | Base level | Opens at the workbench | Research it opens |
 |---|---|---|
-| 1 Lean-to | Signal Tower and its Mk II, Juno's repair, Bot Bay, Lean-to, Generator, Yard Lamps, Twin Incinerator | |
+| 1 Lean-to | Signal Tower and its Mk II, Juno's repair, Bot Bay, Lean-to, Generator, Yard Lamps, Sled Post (once a hover-sled is owned), Twin Incinerator | |
 | 2 Workshop | Locker, CD Player (not on Verdance, where the start radio moves to the workbench by itself), Blink (or after 25 minutes of play), Air Scrubbers, Research Desk, Plasma Incinerator | Conveyor |
 | 3 Depot | Request Board, Core Press, Signal Tower Mk III | Auto-Baler |
 | 4 Solar Yard | Fusion Incinerator, Telescope (or its research) | Recycler |

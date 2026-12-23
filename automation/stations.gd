@@ -477,25 +477,50 @@ func _frontier_on_globe() -> Vector3:
 		var w: float = 1.0 - field.removed_fraction(id)
 		c += to_local(field.hex_center(id)) * w
 		wsum += w
-	if wsum <= 0.0:
-		return DEMO_BALER_POS
-	c /= wsum
-	var best := Vector3.INF
-	var best_d: float = INF
+	# Nothing left to clean here: beside the yard (c stays at its centre). The flat game's spare
+	# spot (DEMO_BALER_POS) is the home workbench on the globe: the press landed on top of it.
+	if wsum > 0.0:
+		c /= wsum
+	var cands: Array = []  # [distance to the junk front squared, Stations-local spot]
 	for id: int in reg:
 		if field.is_water(id) or not field.is_clean(id) or field.hex_hub[id] == 2:
 			continue
 		var lp: Vector3 = to_local(field.hex_center(id))
 		if Vector2(lp.x, lp.z).length() < 14.0:
 			continue  # keep the base yard free
-		var d: float = lp.distance_squared_to(c)
-		if d < best_d:
-			best_d = d
-			best = lp
-	if best == Vector3.INF:
+		cands.append([lp.distance_squared_to(c), lp])
+	var reach: TargetReach = TargetReach.for_world(world, true, self)  # the press itself is no obstacle to its own spot
+	var best: Vector3 = Stations.pick_open(cands, func(lp: Vector3) -> bool: return _baler_fits(reach, lp))
+	if best == Vector3.INF:  # no clean hex is open: the nearest open ground to a spot just outside the yard
 		var dir: Vector3 = Vector3(c.x, 0, c.z).normalized()
-		return dir * 16.0 if dir != Vector3.ZERO else DEMO_BALER_POS
+		best = (dir if dir != Vector3.ZERO else Vector3.FORWARD) * 16.0
+		if reach != null:
+			best = to_local(reach.open_spot(to_global(best)))
 	return Vector3(best.x, 0.0, best.z)
+
+
+## The spot nearest the junk front where the machine can stand (`open`), from [[distance, spot]].
+## A clean hex's centre can lie inside a house or on a parked car: the press landed there, no
+## robot could drive to it and "relocate" offered the same spot again. Vector3.INF when none is open.
+static func pick_open(cands: Array, open: Callable) -> Vector3:
+	cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	for e: Array in cands:
+		if bool(open.call(e[1])):
+			return e[1]
+	return Vector3.INF
+
+
+## Whether the auto-baler can stand at a Stations-local spot: open walkable ground (no building,
+## water, steep bank or collider) under the press, behind it where cleaners tip their hoppers and
+## in front where its bales roll out, and a walk leads away from it.
+func _baler_fits(reach: TargetReach, lp: Vector3) -> bool:
+	if reach == null:
+		return true
+	var to_base := Vector3(-lp.x, 0.0, -lp.z).normalized()  # AutoBaler.place: the output faces the base
+	for off: float in [0.0, -1.7, 2.3]:  # the press, AutoBaler.dump_point, AutoBaler.output_point
+		if not reach.is_free(to_global(lp + to_base * off).normalized()):
+			return false
+	return reach.escapes(to_global(lp).normalized())
 
 
 ## [orbD] On a globe a machine placed far out in this node's tangent plane floats or sinks (the

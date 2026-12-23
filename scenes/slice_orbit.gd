@@ -1439,6 +1439,9 @@ func unhandled_input(event: InputEvent) -> void:
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+		cam.lens_view = false
+		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()
 		set_input(false)

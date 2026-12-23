@@ -279,6 +279,7 @@ func save_viewport(path: String) -> void:
 
 ## [v7play] Dev: --nan-probe=S prints every Node3D whose global transform is not finite (the
 ## engine's "!v.is_finite()" at instance_set_transform), every 10 s from S s on.
+## Then tools/nan_scan.gd's report on every MultiMesh buffer (rendered runs; NANSCAN_ROWS=1 lists each).
 func _nan_probe(root: Node) -> void:
 	var n: int = 0
 	var stack: Array[Node] = [root]
@@ -295,3 +296,4 @@ func _nan_probe(root: Node) -> void:
 		for c: Node in nd.get_children():
 			stack.append(c)
 	print("[nan] %d non-finite Node3D at %.0f s" % [n, _elapsed])
+	NanScan.print_report(root)  # instance buffers too: not finite, absurdly far, or hidden with no size under a shader that divides by it

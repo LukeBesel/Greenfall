@@ -495,8 +495,8 @@ func _register_bin() -> void:
 	ia.register(_bin_anchor, BIN_REACH, bin_prompt, use_bin, func() -> bool: return bin_ok())
 	if depot is Depot:
 		(depot as Depot).set_standing(bin_ok())
-		ia.register(depot, Depot.SPOT_REACH, func() -> String: return tr("E   Build the trash bin"),
-			func() -> void: build_bin(), func() -> bool: return not bin_ok())
+		ia.mark_build(ia.register(depot, Depot.SPOT_REACH, func() -> String: return tr("E   Build the trash bin"),
+			func() -> void: build_bin(), func() -> bool: return not bin_ok()), true)
 
 
 ## Builds the trash bin and its scale on their marked spot. Free: it is what earns the first cubes.

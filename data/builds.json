@@ -11,6 +11,7 @@
     {"id": "trash_bin", "kind": "tiered", "base_levels": [1, 1, 2, 3, 4]},
     {"id": "locker", "kind": "one_time", "base_level": 2},
     {"id": "radio", "kind": "one_time", "base_level": 2},
+    {"id": "sled_post", "kind": "one_time", "base_level": 1},
     {"id": "camera_bot", "kind": "one_time", "base_level": 2},
     {"id": "air_scrubber", "kind": "tiered", "base_level": 2},
     {"id": "conveyor", "kind": "one_time", "research": true},

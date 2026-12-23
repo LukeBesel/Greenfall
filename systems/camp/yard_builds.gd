@@ -5,7 +5,7 @@ extends RefCounted
 ## State (per district): GameState.world["camp"] = {"bench": bool (repaired), "built": {id: true}}.
 
 const PATH: String = "res://data/camp.json"
-const IDS: Array[String] = ["shack", "generator", "lamps", "composter", "radio", "locker", "camera_bot", "nursery", "bot_bay", "shuttle"]  # [camp2] [ui6] [camp3] [v10pace]
+const IDS: Array[String] = ["shack", "generator", "lamps", "composter", "radio", "locker", "camera_bot", "nursery", "bot_bay", "shuttle", "sled_post"]  # [camp2] [ui6] [camp3] [v10pace]
 
 static var _cfg: Dictionary = {}
 static var events: YardEvents = YardEvents.new()

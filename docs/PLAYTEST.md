@@ -53,21 +53,21 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Action | Keyboard / mouse | Controller |
 |---|---|---|
 | Move | WASD | Left stick |
-| Hover boost | Hold Shift while moving | Hold left stick click while moving |
+| Hover boost | Double-tap W and keep it down, or hold Shift | Hold left stick click while moving |
 | Look | Mouse | Right stick |
 | Scoop junk (tractor beam) | Hold Left mouse / X | Right trigger |
 | Jump (hold for the full hop, tap for a small one) | Space | A (when there is nothing to use) |
 | Press a bale | Right mouse / C | X |
 | Pick up / interact | E | A |
-| Drop | Q | B |
 | Zoom | Trackpad pinch or mouse wheel | LB / RB |
-| Juno's scan | F | Left trigger |
-| Juno: robots, goals, music, Codex, upgrades, map | J, then the tabs (click or number keys) | Back / Select, then the triggers |
+| Goals | G | Juno's Goals tab |
+| Juno: robots, goals, music, Codex, upgrades, map, scan, lens | J, then the tabs (click or number keys) | Back / Select, then the triggers |
 | Upgrades (at the workbench) | E | A |
-| Survey hologram (planet map) | Tab | Y |
-| Lens view | V | Right stick click |
+| Survey hologram (planet map) | Tab | Y, or Juno's Map tab |
 | Photo mode | Juno's Photo tab or the pause menu | Pause menu |
 | Pause / settings | Esc | Start |
+
+A few old keys still work without being shown anywhere: Q drop, F scan, V lens (`Settings.QUIET`). They give way when the player puts something on them.
 
 ### In Command view
 
