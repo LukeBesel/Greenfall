@@ -5737,7 +5737,7 @@ msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr ""
 
 #: ui/bench_bots.gd:665
-msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+msgid "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait."
 msgstr ""
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
@@ -6466,7 +6466,7 @@ msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr ""
 
 #: ui/contracts_panel.gd:112
-msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
+msgid "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth."
 msgstr ""
 
 #: ui/contracts_panel.gd:115
@@ -11071,7 +11071,7 @@ msgid "We could not."
 msgstr ""
 
 #: data/banter.json:moments[popcorn].beats[0].lumi
-msgid "Three hundred year old popcorn."
+msgid "Three-hundred-year-old popcorn."
 msgstr ""
 
 #: data/banter.json:moments[popcorn].beats[1].juno
@@ -15998,7 +15998,7 @@ msgid "Rebuild the base to level 2"
 msgstr ""
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Upgrade the Workshop for more bots and bigger payouts."
+msgid "Build the Workshop for more robots and bigger payouts."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].lines
@@ -16383,7 +16383,7 @@ msgid "Hear that hum? The lift coil still works."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still turns."
+msgid "The old gardens. The Windpump still stands."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[gantry_works].name
@@ -18247,7 +18247,7 @@ msgid "Shore Pumps"
 msgstr ""
 
 #: data/research.json:nodes[pump_lines].desc
-msgid "Pumps push the murk away from the shore. Skimmers move faster."
+msgid "Pumps at the shore stir the still water. Skimmers move faster."
 msgstr ""
 
 #: data/research.json:nodes[irrigation].name
@@ -18287,7 +18287,7 @@ msgid "Haul Routes"
 msgstr ""
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
 msgstr ""
 
 #: data/research.json:nodes[recycler].desc

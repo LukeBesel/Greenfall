@@ -662,7 +662,7 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 	var on := fab.shuttle_on()
 	var seconds := int(BotFabricator.settings(fab.planet_id).get("shuttle_s", 60.0))
 	var action := _tr("Use shuttle")
-	var desc := _tr("Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait.") % seconds
+	var desc := _tr("Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait.") % seconds
 	if on:
 		action = _tr("Resume hiring")
 		desc = _tr("The Fabricator charges for each new robot as soon as work starts.")

@@ -65,7 +65,7 @@
     {"id": "one_sock", "when": ["juno", "egg_odd_sock"], "react": true, "beats": [{"juno": "One sock found."}, {"lumi": "One to go."}, {"juno": "It's a big planet, Lumi."}]},
     {"id": "employee", "when": ["juno", "egg_gold_cube"], "react": true, "beats": [{"lumi": "Employee of the month. What does it do that I don't?"}, {"juno": "Nothing. But it does it all day."}]},
     {"id": "on_hold", "when": ["juno", "egg_payphone"], "react": true, "beats": [{"juno": "Four hundred and twelve years on hold."}, {"lumi": "We could wait."}, {"juno": "We could not."}]},
-    {"id": "popcorn", "when": ["juno", "egg_microwave"], "react": true, "beats": [{"lumi": "Three hundred year old popcorn."}, {"juno": "Don't."}, {"lumi": "I wasn't going to."}, {"juno": "Your chest is open."}]},
+    {"id": "popcorn", "when": ["juno", "egg_microwave"], "react": true, "beats": [{"lumi": "Three-hundred-year-old popcorn."}, {"juno": "Don't."}, {"lumi": "I wasn't going to."}, {"juno": "Your chest is open."}]},
     {"id": "counting_us", "when": ["juno", "egg_camera"], "react": true, "beats": [{"juno": "That camera is counting us."}, {"lumi": "How many are we?"}, {"juno": "Two. It checked twice."}]},
     {"id": "fizz", "when": ["juno", "egg_vending"], "react": true, "beats": [{"juno": "The last can of FIZZ in the world. Don't shake it."}, {"lumi": "I hover. Everything gets shaken."}]},
     {"id": "who_would_play", "when": ["juno", "egg_arcade"], "react": true, "beats": [{"juno": "It's a game about a little robot who cleans up a city."}, {"lumi": "Who would play that?"}]},

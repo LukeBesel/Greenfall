@@ -5751,7 +5751,7 @@ msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "Inicia los pedidos automáticos en cualquier Bahía de robots de Verdance."
 
 #: ui/bench_bots.gd:665
-msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+msgid "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait."
 msgstr "Busca cada %d s un robot libre para trasladarlo gratis. El pedido pagado se termina primero. Los nuevos esperan."
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
@@ -6483,8 +6483,8 @@ msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "Ahora:  %s  ·  %s  ·  quedan %s"
 
 #: ui/contracts_panel.gd:112
-msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
-msgstr "Todas las recompensas desbloqueadas. Cada %d encargos más pagan piezas por valor de una pieza Vintage."
+msgid "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth."
+msgstr "Todas las recompensas están desbloqueadas. Desde ahora, cada %d encargos dan tantas piezas como vale una pieza Vintage."
 
 #: ui/contracts_panel.gd:115
 msgid "Next unlock in %d request:  %s"
@@ -11114,7 +11114,7 @@ msgid "We could not."
 msgstr "No podríamos."
 
 #: data/banter.json:moments[popcorn].beats[0].lumi
-msgid "Three hundred year old popcorn."
+msgid "Three-hundred-year-old popcorn."
 msgstr "Palomitas de hace trescientos años."
 
 #: data/banter.json:moments[popcorn].beats[1].juno
@@ -16187,8 +16187,8 @@ msgid "Rebuild the base to level 2"
 msgstr "Reconstruye la base al nivel 2"
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Upgrade the Workshop for more bots and bigger payouts."
-msgstr "Mejora el taller para tener más robots y cobrar más."
+msgid "Build the Workshop for more robots and bigger payouts."
+msgstr "Construye el taller para tener más robots y cobrar más."
 
 #: data/objectives.json:objectives[base2].lines
 msgid "Choose the Workshop at the workbench to upgrade the base."
@@ -16572,8 +16572,8 @@ msgid "Hear that hum? The lift coil still works."
 msgstr "¿Oyes ese zumbido? La bobina de elevación funciona."
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still turns."
-msgstr "Los viejos jardines. La Bomba de viento sigue girando."
+msgid "The old gardens. The Windpump still stands."
+msgstr "Los viejos jardines. La Bomba de viento sigue en pie."
 
 #: data/planets.json:verdance.hubs[gantry_works].name
 msgid "Gantry Works"
@@ -18444,8 +18444,8 @@ msgid "Shore Pumps"
 msgstr "Bombas de orilla"
 
 #: data/research.json:nodes[pump_lines].desc
-msgid "Pumps push the murk away from the shore. Skimmers move faster."
-msgstr "Las bombas alejan el lodo de la orilla. Los Skimmers se mueven más rápido."
+msgid "Pumps at the shore stir the still water. Skimmers move faster."
+msgstr "Las bombas de la orilla remueven el agua quieta. Los Skimmers se mueven más rápido."
 
 #: data/research.json:nodes[irrigation].name
 msgid "Clear Springs"
@@ -18484,8 +18484,8 @@ msgid "Haul Routes"
 msgstr "Rutas de transporte"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
-msgstr "Líneas pintadas en el suelo. Los Haul Bugs dejan de chocarse entre sí."
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "Líneas pintadas en el suelo. Los Haul Bugs van más rápido y llevan una paca más."
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into parts. That trash is gone for good."
@@ -25251,6 +25251,27 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+#~ msgstr "Busca cada %d s un robot libre para trasladarlo gratis. El pedido pagado se termina primero. Los nuevos esperan."
+
+#~ msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
+#~ msgstr "Todas las recompensas desbloqueadas. Cada %d encargos más pagan piezas por valor de una pieza Vintage."
+
+#~ msgid "Three hundred year old popcorn."
+#~ msgstr "Palomitas de hace trescientos años."
+
+#~ msgid "Upgrade the Workshop for more bots and bigger payouts."
+#~ msgstr "Mejora el taller para tener más robots y cobrar más."
+
+#~ msgid "The old gardens. The Windpump still turns."
+#~ msgstr "Los viejos jardines. La Bomba de viento sigue girando."
+
+#~ msgid "Pumps push the murk away from the shore. Skimmers move faster."
+#~ msgstr "Las bombas alejan el lodo de la orilla. Los Skimmers se mueven más rápido."
+
+#~ msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
+#~ msgstr "Líneas pintadas en el suelo. Los Haul Bugs dejan de chocarse entre sí."
 
 #~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 #~ msgstr "El Cradle está en casa. El Arca de Semillas está abierta: cada flor de Verdance cuenta para la próxima oleada. El progreso se ve en el holograma ({open_globe})."

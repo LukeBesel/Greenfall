@@ -5727,7 +5727,7 @@ msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "Verdanceのどのボットベイでも自動製造を始められるよ。"
 
 #: ui/bench_bots.gd:665
-msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+msgid "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait."
 msgstr "%d秒ごとに空きロボットを探して無料で移動。支払い済みの注文を先に仕上げ、新規注文は保留。"
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
@@ -6457,8 +6457,8 @@ msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "開催中：  %s  ·  %s  ·  残り%s"
 
 #: ui/contracts_panel.gd:112
-msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
-msgstr "報酬はすべて解放済み。依頼を%d件こなすごとにヴィンテージ部品1個分のパーツがもらえます。"
+msgid "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth."
+msgstr "報酬はすべて解放済み。これからは依頼を%d件こなすごとに、ヴィンテージ部品1個分のパーツがもらえます。"
 
 #: ui/contracts_panel.gd:115
 msgid "Next unlock in %d request:  %s"
@@ -11085,7 +11085,7 @@ msgid "We could not."
 msgstr "待たない。"
 
 #: data/banter.json:moments[popcorn].beats[0].lumi
-msgid "Three hundred year old popcorn."
+msgid "Three-hundred-year-old popcorn."
 msgstr "300年前のポップコーン。"
 
 #: data/banter.json:moments[popcorn].beats[1].juno
@@ -16158,8 +16158,8 @@ msgid "Rebuild the base to level 2"
 msgstr "基地をレベル2に再建する"
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Upgrade the Workshop for more bots and bigger payouts."
-msgstr "作業場を強化してロボットと報酬を増やそう。"
+msgid "Build the Workshop for more robots and bigger payouts."
+msgstr "作業場を建ててロボットと報酬を増やそう。"
 
 #: data/objectives.json:objectives[base2].lines
 msgid "Choose the Workshop at the workbench to upgrade the base."
@@ -16543,8 +16543,8 @@ msgid "Hear that hum? The lift coil still works."
 msgstr "この音、聞こえる？ 浮上コイルはまだ動くよ。"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still turns."
-msgstr "古い庭だ。風力ポンプはまだ回っている。"
+msgid "The old gardens. The Windpump still stands."
+msgstr "古い庭だ。風力ポンプはまだ立っている。"
 
 #: data/planets.json:verdance.hubs[gantry_works].name
 msgid "Gantry Works"
@@ -18415,8 +18415,8 @@ msgid "Shore Pumps"
 msgstr "岸のポンプ"
 
 #: data/research.json:nodes[pump_lines].desc
-msgid "Pumps push the murk away from the shore. Skimmers move faster."
-msgstr "ポンプがにごりを岸から押しやる。Skimmerが速く動ける。"
+msgid "Pumps at the shore stir the still water. Skimmers move faster."
+msgstr "岸のポンプがよどんだ水を動かす。Skimmerが速く動ける。"
 
 #: data/research.json:nodes[irrigation].name
 msgid "Clear Springs"
@@ -18455,8 +18455,8 @@ msgid "Haul Routes"
 msgstr "運搬ルート"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
-msgstr "地面に引いたライン。Haul Bugどうしがぶつからなくなる。"
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "地面に引いたライン。Haul Bugが速く走り、ベールをもう1つ運べる。"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into parts. That trash is gone for good."
@@ -25222,6 +25222,27 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+#~ msgstr "%d秒ごとに空きロボットを探して無料で移動。支払い済みの注文を先に仕上げ、新規注文は保留。"
+
+#~ msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
+#~ msgstr "報酬はすべて解放済み。依頼を%d件こなすごとにヴィンテージ部品1個分のパーツがもらえます。"
+
+#~ msgid "Three hundred year old popcorn."
+#~ msgstr "300年前のポップコーン。"
+
+#~ msgid "Upgrade the Workshop for more bots and bigger payouts."
+#~ msgstr "作業場を強化してロボットと報酬を増やそう。"
+
+#~ msgid "The old gardens. The Windpump still turns."
+#~ msgstr "古い庭だ。風力ポンプはまだ回っている。"
+
+#~ msgid "Pumps push the murk away from the shore. Skimmers move faster."
+#~ msgstr "ポンプがにごりを岸から押しやる。Skimmerが速く動ける。"
+
+#~ msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
+#~ msgstr "地面に引いたライン。Haul Bugどうしがぶつからなくなる。"
 
 #~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 #~ msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_globe}）で見られる。"

@@ -162,7 +162,7 @@
     {
       "id": "base2",
       "text": "Rebuild the base to level 2", "short": "Base to level 2",
-      "desc": "Upgrade the Workshop for more bots and bigger payouts.",
+      "desc": "Build the Workshop for more robots and bigger payouts.",
       "type": "hub_level",
       "target": 2,
       "lines": [

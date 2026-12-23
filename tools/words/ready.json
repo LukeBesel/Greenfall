@@ -8614,5 +8614,61 @@
   "ja": "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはマップ画面（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。",
   "pt_BR": "A Cradle está mantendo a órbita. Restaure o sistema inteiro: o mapa do sistema solar fica na tela do mapa ({open_globe}). Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell.",
   "zh_CN": "Cradle号正在轨道上等待。恢复整个星系：太阳系地图在地图界面（{open_globe}）里。建造 Mk V 轨道推进器，就能前往 Ochre 和 Tidewell。"
+ },
+ "Build the Workshop for more robots and bigger payouts.": {
+  "de": "Bau die Werkstatt: mehr Roboter und höhere Erlöse.",
+  "es": "Construye el taller para tener más robots y cobrar más.",
+  "fr": "Construis l'Atelier pour avoir plus de robots et gagner plus.",
+  "ja": "作業場を建ててロボットと報酬を増やそう。",
+  "pt_BR": "Construa a oficina para ter mais robôs e ganhar mais.",
+  "zh_CN": "建造车间，增加机器人名额和收益。"
+ },
+ "Painted lines on the ground. Haul Bugs drive faster and carry one more bale.": {
+  "de": "Aufgemalte Linien am Boden. Haul Bugs fahren schneller und tragen einen Ballen mehr.",
+  "es": "Líneas pintadas en el suelo. Los Haul Bugs van más rápido y llevan una paca más.",
+  "fr": "Des lignes peintes au sol. Les Haul Bugs roulent plus vite et portent une balle de plus.",
+  "ja": "地面に引いたライン。Haul Bugが速く走り、ベールをもう1つ運べる。",
+  "pt_BR": "Linhas pintadas no chão. Os Haul Bugs andam mais rápido e carregam mais um fardo.",
+  "zh_CN": "地上画好的线。Haul Bug 跑得更快，还能多运一个捆包。"
+ },
+ "Pumps at the shore stir the still water. Skimmers move faster.": {
+  "de": "Pumpen am Ufer bringen das stille Wasser in Bewegung. Skimmer fahren schneller.",
+  "es": "Las bombas de la orilla remueven el agua quieta. Los Skimmers se mueven más rápido.",
+  "fr": "Des pompes sur la rive remuent l'eau calme. Les Skimmers vont plus vite.",
+  "ja": "岸のポンプがよどんだ水を動かす。Skimmerが速く動ける。",
+  "pt_BR": "As bombas na margem agitam a água parada. Os Skimmers andam mais rápido.",
+  "zh_CN": "岸边的水泵搅动静水。Skimmer 跑得更快。"
+ },
+ "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait.": {
+  "de": "Alle %d s nach freien Robotern zum kostenlosen Versetzen suchen. Bezahlte Aufträge werden fertig, neue warten.",
+  "es": "Busca cada %d s un robot libre para trasladarlo gratis. El pedido pagado se termina primero. Los nuevos esperan.",
+  "fr": "Cherche toutes les %d s un robot libre à transférer gratuitement. La commande payée se termine, les autres attendent.",
+  "ja": "%d秒ごとに空きロボットを探して無料で移動。支払い済みの注文を先に仕上げ、新規注文は保留。",
+  "pt_BR": "A cada %d s, procura um robô livre para transferir de graça. O trabalho pago termina primeiro. Novos pedidos esperam.",
+  "zh_CN": "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
+ },
+ "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth.": {
+  "de": "Alle Belohnungen sind freigeschaltet. Ab jetzt bringen je %d Aufträge so viele Teile, wie ein Vintage-Teil wert ist.",
+  "es": "Todas las recompensas están desbloqueadas. Desde ahora, cada %d encargos dan tantas piezas como vale una pieza Vintage.",
+  "fr": "Toutes les récompenses sont débloquées. Désormais, toutes les %d demandes, tu reçois autant de pièces que vaut une pièce Vintage.",
+  "ja": "報酬はすべて解放済み。これからは依頼を%d件こなすごとに、ヴィンテージ部品1個分のパーツがもらえます。",
+  "pt_BR": "Todas as recompensas foram desbloqueadas. A partir de agora, a cada %d pedidos você recebe peças no valor de uma peça Vintage.",
+  "zh_CN": "所有奖励已解锁。从现在起，每完成%d个委托，可获得一个古董零件价值的零件。"
+ },
+ "The old gardens. The Windpump still stands.": {
+  "de": "Die alten Gärten. Die Windpumpe steht noch.",
+  "es": "Los viejos jardines. La Bomba de viento sigue en pie.",
+  "fr": "Les vieux jardins. L'Éolienne de pompage tient encore debout.",
+  "ja": "古い庭だ。風力ポンプはまだ立っている。",
+  "pt_BR": "Os velhos jardins. A Bomba de vento ainda está de pé.",
+  "zh_CN": "这里是老花园。风力水泵还立着。"
+ },
+ "Three-hundred-year-old popcorn.": {
+  "de": "Dreihundert Jahre altes Popcorn.",
+  "es": "Palomitas de hace trescientos años.",
+  "fr": "Du pop-corn vieux de trois cents ans.",
+  "ja": "300年前のポップコーン。",
+  "pt_BR": "Pipoca de trezentos anos.",
+  "zh_CN": "三百年前的爆米花。"
  }
 }

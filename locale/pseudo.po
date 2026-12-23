@@ -5748,8 +5748,8 @@ msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "[Šţàŕţ àûţômàţîç ôŕðéŕš àţ àñý Bôţ Bàý ôñ Véŕðàñçé. ~~~~~~~~~~~~~~~]"
 
 #: ui/bench_bots.gd:665
-msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
-msgstr "[Çĥéçķ évéŕý %dš ƒôŕ à šþàŕé bôţ ţô môvé ƒôŕ ƒŕéé. Þàîð ŵôŕķ ƒîñîšĥéš ƒîŕšţ. Ñéŵ ôŕðéŕš ŵàîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait."
+msgstr "[Çĥéçķ évéŕý %dš ƒôŕ à šþàŕé ŕôbôţ ţô môvé ƒôŕ ƒŕéé. Þàîð ŵôŕķ ƒîñîšĥéš ƒîŕšţ. Ñéŵ ôŕðéŕš ŵàîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
@@ -6480,8 +6480,8 @@ msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "[Ļîvé ñôŵ:  %s  ·  %s  ·  %s ļéƒţ ~~~~~~~~]"
 
 #: ui/contracts_panel.gd:112
-msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
-msgstr "[Évéŕý ŕéŵàŕð ûñļôçķéð. Éàçĥ %d môŕé ŕéqûéšţš þàý à Vîñţàĝé þàŕţ'š ŵôŕţĥ ôƒ þàŕţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth."
+msgstr "[Évéŕý ŕéŵàŕð îš ûñļôçķéð. Fŕôm ñôŵ ôñ, évéŕý %d ŕéqûéšţš þàý àš màñý Þàŕţš àš à Vîñţàĝé þàŕţ îš ŵôŕţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/contracts_panel.gd:115
 msgid "Next unlock in %d request:  %s"
@@ -11111,8 +11111,8 @@ msgid "We could not."
 msgstr "[Ŵé çôûļð ñôţ. ~~]"
 
 #: data/banter.json:moments[popcorn].beats[0].lumi
-msgid "Three hundred year old popcorn."
-msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕ ôļð þôþçôŕñ. ~~~~~~~~]"
+msgid "Three-hundred-year-old popcorn."
+msgstr "[Ţĥŕéé-ĥûñðŕéð-ýéàŕ-ôļð þôþçôŕñ. ~~~~~~~~]"
 
 #: data/banter.json:moments[popcorn].beats[1].juno
 msgid "Don't."
@@ -16184,8 +16184,8 @@ msgid "Rebuild the base to level 2"
 msgstr "[Ŕébûîļð ţĥé bàšé ţô ļévéļ 2 ~~~~~~]"
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Upgrade the Workshop for more bots and bigger payouts."
-msgstr "[Ûþĝŕàðé ţĥé Ŵôŕķšĥôþ ƒôŕ môŕé bôţš àñð bîĝĝéŕ þàýôûţš. ~~~~~~~~~~~~~~~~]"
+msgid "Build the Workshop for more robots and bigger payouts."
+msgstr "[Bûîļð ţĥé Ŵôŕķšĥôþ ƒôŕ môŕé ŕôbôţš àñð bîĝĝéŕ þàýôûţš. ~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[base2].lines
 msgid "Choose the Workshop at the workbench to upgrade the base."
@@ -16569,8 +16569,8 @@ msgid "Hear that hum? The lift coil still works."
 msgstr "[Ĥéàŕ ţĥàţ ĥûm? Ţĥé ļîƒţ çôîļ šţîļļ ŵôŕķš. ~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still turns."
-msgstr "[Ţĥé ôļð ĝàŕðéñš. Ţĥé Ŵîñðþûmþ šţîļļ ţûŕñš. ~~~~~~~~~~~~]"
+msgid "The old gardens. The Windpump still stands."
+msgstr "[Ţĥé ôļð ĝàŕðéñš. Ţĥé Ŵîñðþûmþ šţîļļ šţàñðš. ~~~~~~~~~~~~]"
 
 #: data/planets.json:verdance.hubs[gantry_works].name
 msgid "Gantry Works"
@@ -18441,8 +18441,8 @@ msgid "Shore Pumps"
 msgstr "[Šĥôŕé Þûmþš ~]"
 
 #: data/research.json:nodes[pump_lines].desc
-msgid "Pumps push the murk away from the shore. Skimmers move faster."
-msgstr "[Þûmþš þûšĥ ţĥé mûŕķ àŵàý ƒŕôm ţĥé šĥôŕé. Šķîmméŕš môvé ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Pumps at the shore stir the still water. Skimmers move faster."
+msgstr "[Þûmþš àţ ţĥé šĥôŕé šţîŕ ţĥé šţîļļ ŵàţéŕ. Šķîmméŕš môvé ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[irrigation].name
 msgid "Clear Springs"
@@ -18481,8 +18481,8 @@ msgid "Haul Routes"
 msgstr "[Ĥàûļ Ŕôûţéš ~]"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
-msgstr "[Þàîñţéð ļîñéš ôñ ţĥé ĝŕôûñð. Ĥàûļ Bûĝš šţôþ bûmþîñĝ îñţô éàçĥ ôţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "[Þàîñţéð ļîñéš ôñ ţĥé ĝŕôûñð. Ĥàûļ Bûĝš ðŕîvé ƒàšţéŕ àñð çàŕŕý ôñé môŕé bàļé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into parts. That trash is gone for good."

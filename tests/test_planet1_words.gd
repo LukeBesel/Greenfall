@@ -74,3 +74,17 @@ func test_planet_shares_in_the_bloom_texts() -> void:
 				assert_false("bases" in str(ms["desc"]), "%s: there are only %d bases" % [ms["id"], bases])
 	for key: String in _known:
 		assert_false("hologram ({open_globe})" in key, key)
+
+
+func test_research_and_goal_texts_match_their_effects() -> void:
+	var node := {}
+	for n: Dictionary in Economy.read_json("res://data/research.json")["nodes"]:
+		node[n["id"]] = n
+	assert_eq(node["haul_routes"]["effects"].map(func(e: Dictionary) -> String: return e["stat"]), ["haulbug.speed", "haulbug.carry"])
+	assert_string_contains(node["haul_routes"]["desc"], "faster and carry one more bale")
+	assert_eq(node["pump_lines"]["effects"].map(func(e: Dictionary) -> String: return e["stat"]), ["skimmer.speed"])
+	assert_false("murk" in str(node["pump_lines"]["desc"]), "nothing moves the murk")
+	for key: String in _known:
+		assert_false("Upgrade the Workshop" in key, "level 2 is the Workshop itself")
+		assert_false("Windpump still turns" in key, "it sleeps until Lumi wakes it")
+		assert_false("spare bot" in key, "robots, as everywhere else")

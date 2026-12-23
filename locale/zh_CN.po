@@ -5727,7 +5727,7 @@ msgid "Start automatic orders at any Bot Bay on Verdance."
 msgstr "在 Verdance 的任意机器人舱启动自动生产。"
 
 #: ui/bench_bots.gd:665
-msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+msgid "Check every %ds for a spare robot to move for free. Paid work finishes first. New orders wait."
 msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
@@ -6457,8 +6457,8 @@ msgid "Live now:  %s  ·  %s  ·  %s left"
 msgstr "进行中：  %s  ·  %s  ·  剩余%s"
 
 #: ui/contracts_panel.gd:112
-msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
-msgstr "所有奖励已解锁。每再完成%d个委托，可获得一个古董零件价值的零件。"
+msgid "Every reward is unlocked. From now on, every %d requests pay as many Parts as a Vintage part is worth."
+msgstr "所有奖励已解锁。从现在起，每完成%d个委托，可获得一个古董零件价值的零件。"
 
 #: ui/contracts_panel.gd:115
 msgid "Next unlock in %d request:  %s"
@@ -11085,7 +11085,7 @@ msgid "We could not."
 msgstr "不可以。"
 
 #: data/banter.json:moments[popcorn].beats[0].lumi
-msgid "Three hundred year old popcorn."
+msgid "Three-hundred-year-old popcorn."
 msgstr "三百年前的爆米花。"
 
 #: data/banter.json:moments[popcorn].beats[1].juno
@@ -16158,8 +16158,8 @@ msgid "Rebuild the base to level 2"
 msgstr "把基地重建到 2 级"
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Upgrade the Workshop for more bots and bigger payouts."
-msgstr "升级车间，增加机器人名额和收益。"
+msgid "Build the Workshop for more robots and bigger payouts."
+msgstr "建造车间，增加机器人名额和收益。"
 
 #: data/objectives.json:objectives[base2].lines
 msgid "Choose the Workshop at the workbench to upgrade the base."
@@ -16543,8 +16543,8 @@ msgid "Hear that hum? The lift coil still works."
 msgstr "听见嗡嗡声了吗？升力线圈还能用。"
 
 #: data/planets.json:verdance.hubs[garden_row].hint
-msgid "The old gardens. The Windpump still turns."
-msgstr "这里是老花园。风力水泵还在转。"
+msgid "The old gardens. The Windpump still stands."
+msgstr "这里是老花园。风力水泵还立着。"
 
 #: data/planets.json:verdance.hubs[gantry_works].name
 msgid "Gantry Works"
@@ -18415,8 +18415,8 @@ msgid "Shore Pumps"
 msgstr "岸边水泵"
 
 #: data/research.json:nodes[pump_lines].desc
-msgid "Pumps push the murk away from the shore. Skimmers move faster."
-msgstr "水泵把浑水推离岸边。Skimmer 跑得更快。"
+msgid "Pumps at the shore stir the still water. Skimmers move faster."
+msgstr "岸边的水泵搅动静水。Skimmer 跑得更快。"
 
 #: data/research.json:nodes[irrigation].name
 msgid "Clear Springs"
@@ -18455,8 +18455,8 @@ msgid "Haul Routes"
 msgstr "运输路线"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
-msgstr "地上画好的线。Haul Bug 不再互相撞了。"
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "地上画好的线。Haul Bug 跑得更快，还能多运一个捆包。"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into parts. That trash is gone for good."
@@ -25222,6 +25222,27 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
+
+#~ msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
+#~ msgstr "每隔 %d 秒查看是否有闲置机器人可免费调派。先完成已付款的订单，新订单暂缓。"
+
+#~ msgid "Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts."
+#~ msgstr "所有奖励已解锁。每再完成%d个委托，可获得一个古董零件价值的零件。"
+
+#~ msgid "Three hundred year old popcorn."
+#~ msgstr "三百年前的爆米花。"
+
+#~ msgid "Upgrade the Workshop for more bots and bigger payouts."
+#~ msgstr "升级车间，增加机器人名额和收益。"
+
+#~ msgid "The old gardens. The Windpump still turns."
+#~ msgstr "这里是老花园。风力水泵还在转。"
+
+#~ msgid "Pumps push the murk away from the shore. Skimmers move faster."
+#~ msgstr "水泵把浑水推离岸边。Skimmer 跑得更快。"
+
+#~ msgid "Painted lines on the ground. Haul Bugs stop bumping into each other."
+#~ msgstr "地上画好的线。Haul Bug 不再互相撞了。"
 
 #~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 #~ msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度显示在全息图上（{open_globe}）。"
