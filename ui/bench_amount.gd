@@ -1,8 +1,8 @@
 extends VBoxContainer
 ## The strip under a workbench row's numbers: how many levels to buy at once (x1 / x10 / Max, only
 ## where levels can be bought) and "Pin goal", which keeps this row's price on the HUD
-## (ui/pinned_goal.gd). Mouse: click. Keyboard and pad: the "buy_max" key steps the amount, the
-## goals key (X on a pad) pins. ListDetail shows it as the row's `custom` control.
+## (ui/pinned_goal.gd). Mouse: click. Keyboard and pad: the "buy_max" key steps the amount (named on
+## a pad only: Shift is not one of the keys the game shows), the goals key (X on a pad) pins. ListDetail shows it as the row's `custom` control.
 
 signal refresh_requested  # ListDetail reads the rows again
 
@@ -32,6 +32,9 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 6)
 	add_child(row)
 	if levels:
+		var buy := Inst.text(tr("Buy"), 14, Inst.MUTED)
+		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(buy)
 		for n: int in AMOUNTS:
 			var b := _button(tr("Max") if n == 0 else "x%d" % n, 52.0)
 			b.pressed.connect(set_amount.bind(n))
@@ -40,19 +43,20 @@ func _ready() -> void:
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
+	_hint = PromptLabel.new("", 14, Inst.MUTED)
+	_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_hint)
 	_pin = _button("", 104.0)
 	_pin.pressed.connect(toggle_pin)
 	row.add_child(_pin)
-	_hint = PromptLabel.new("", 13, Inst.MUTED)
-	add_child(_hint)
 	_style()
 
 
 func _button(text: String, w: float) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(w, 32)
-	b.add_theme_font_size_override("font_size", 14)
+	b.custom_minimum_size = Vector2(w, 34)
+	b.add_theme_font_size_override("font_size", 15)
 	b.focus_mode = Control.FOCUS_NONE  # like the category chips: the list keeps the focus
 	return b
 
@@ -71,11 +75,7 @@ func _style() -> void:
 	_pin.text = tr("Pinned") if pinned else tr("Pin goal")
 	_pin.tooltip_text = tr("Show this price on screen while you play.")
 	Inst.tab(_pin, pinned)
-	var parts: PackedStringArray = []
-	if levels:
-		parts.append("{buy_max}  " + tr("amount"))
-	parts.append("{kbd:pin_goal}{pad:#%d}  " % JOY_BUTTON_X + (tr("unpin") if pinned else tr("pin")))
-	_hint.set_template("     ".join(parts))
+	_hint.set_template(("[p]{buy_max}  %s     [/p]" % tr("amount") if levels else "") + "{kbd:pin_goal}{pad:#%d}" % JOY_BUTTON_X)
 
 
 func set_amount(n: int) -> void:

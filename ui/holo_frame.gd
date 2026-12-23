@@ -46,9 +46,10 @@ static func mono_label(text: String, px: int, col: Color) -> Label:
 
 ## The screen's name plate.
 static func header_title(name_: String) -> Control:
-	var title := Inst.text("  //  " + name_.to_upper() + "  ",19,EDGE,Inst.stencil())
-	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return title
+	var pad := MarginContainer.new()
+	pad.add_theme_constant_override("margin_left", 8)
+	pad.add_child(Inst.header(name_))
+	return pad
 
 
 ## The HUD layers under the frame (CanvasLayer 1..`below`-1) are hidden while it is open, so no
@@ -92,6 +93,18 @@ static func fit_margins(mc: MarginContainer, vp: Vector2) -> void:
 	mc.add_theme_constant_override("margin_right", side)
 	mc.add_theme_constant_override("margin_top", top)
 	mc.add_theme_constant_override("margin_bottom", bottom)
+
+
+## The workbench and the Bot Bay: a centred frame, wide enough for a list and its detail and never
+## stretched across an ultra-wide screen. Short logical screens (interface scale 1.5) get every pixel.
+static func fit_bench(mc: MarginContainer, vp: Vector2) -> void:
+	var small: bool = vp.y < 650.0
+	var side: int = int((vp.x - minf(vp.x * (0.93 if small else 0.86), 1240.0)) * 0.5)
+	var edge: int = int(vp.y * (0.03 if small else 0.06))
+	for m: String in ["margin_left", "margin_right"]:
+		mc.add_theme_constant_override(m, side)
+	for m: String in ["margin_top", "margin_bottom"]:
+		mc.add_theme_constant_override(m, edge)
 
 
 ## The screen arrives and leaves with a little weight (ui/inst.gd): no unfold from a line, no
