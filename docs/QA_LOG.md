@@ -32,6 +32,17 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Tidewell again with its new base crews (`06a5573b`):** 15% after 66.8 game minutes, 45 robots at seven bases (83.8 minutes and 58 robots with the old steps). By the game's estimate it then gains 23.6, 37.1, 42.8 and 43.1 points after 1 to 4 hours away; it was 0.7 and then nothing.
 
+**Tidewell's whole story from the earned landing (`bbeaa18e` with PR 286, one run of the pacing bot, no graphics card).** It has the longer island jobs, but not yet the chapter "The last mail". The save starts with 754 Parts and the hand tools earned on Verdance and Ochre.
+
+| Milestone | Game minute on Tidewell | Planet clean | Robots |
+|---|---:|---:|---:|
+| Seventh of nine bases awake | 66.2 | 16.8% | 47 |
+| Eighth base awake | 81.5 | 26.8% | 65 |
+| Ninth base awake | 91.7 | 33.4% | 78 |
+| The harbour radio answered, the story ends | 92.3 | 33.8% | 79 |
+
+15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
+
 **Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
 
 | Left at | Points cleaned | Paid |
