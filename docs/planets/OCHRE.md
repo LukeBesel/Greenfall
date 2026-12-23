@@ -386,7 +386,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
   A goal that already holds when its turn comes is paid quietly.
 - Past 75% Ochre needs the Tide Pump and past 90% the Heat Core (`data/homeward.json`
   `needs_tech`); the 80% and 95% goals say so on the card.
-- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2; `ochre_switch` last.
+- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2; `ochre_garden` last.
 - Between `ochre_exit` and the goals comes the second act, Sam's lamp line (below).
 
 ### The story steps
@@ -441,6 +441,14 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 46 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | The second half runs down to the mirrors. Follow the marker. | He wrote about rain in this one. It rained here once. He drew a star next to it. |
 | 47 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
 | 48 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
+| 49 | 10. The last order | `ochre_haul_call` | Answer the call from OH-7 | OH-7's cab, or the rocket | At Truck Stop OH-7, press E in front of the old truck. | Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot. |
+| 50 | 10. The last order | `ochre_load_glass` | Load six crates of Glass | the nearest crate or pot | At Slag Dunes, press E at each crate beside the little truck. | One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can. |
+| 51 | 10. The last order | `ochre_haul_spring` | Bring OH-3 to Spring Terraces | the next stone or gate on his road | Go ahead and clear his road. He waits if you fall far behind. | Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop. |
+| 52 | 10. The last order | `ochre_load_green` | Load six young plants | the nearest crate or pot | At Spring Terraces, press E at each pot beside the truck. | So that is load 42. A garden! The truck stop's cook ordered it, for the shade. |
+| 53 | 10. The last order | `ochre_haul_flats` | Bring OH-3 to Sun-Glass Flats | the next stone or gate on his road | Roll the stones aside and open the gates. | Gently now, OH-3. The palms have never been on a truck before. |
+| 54 | 10. The last order | `ochre_haul_mirror` | Bring OH-3 to Mirror Field | the next stone or gate on his road | The long way round. Go ahead and clear his road. | OH-7 keeps asking where his load is. I told him: under the lights, and on its way. |
+| 55 | 10. The last order | `ochre_haul_home` | Bring OH-3 to OH-7 | the next stone or gate on his road | The last stretch. The truck stop is at the end of the lights. | Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works. |
+| 56 | 10. The last order | `ochre_garden` | Plant the garden at OH-7 | the nearest empty bed | Press E at each round bed in front of the old truck. | Right here, by his bumper. Leave the middle free. Somebody lives there. |
 
 Planet-% steps show the engine's own title on the card ("Clean 5% of base areas").
 
@@ -467,6 +475,23 @@ and every base answers with a light that stays.
   --orbit-planet=ochre --orbit --no-intro --rocket --ochre-switch` (rendered, `--ochre-switch=/abs/dir` saves a
   picture a second). `--ochre-lamp-walk=8 --autoplay --time-scale=8` walks the roads. `tests/test_ochre_lamps.gd`.
 
+### The last order (the chapter after the switch)
+
+`planet/planets/ochre/ochre_last_haul.gd` (`OchreLastHaul`, owned by the lamp line, which hands it the steps with
+`"trail": "haul"`). OH-7 has one order left, load 42, and can't roll. Lumi loads his little brother OH-3 at Slag
+Dunes and Spring Terraces and leads him 7.8 km over four of the lit roads to the truck stop, where the load
+becomes a garden before OH-7's bumper. The last scene shows it in the evening; WREN reads `story.json` "load_42".
+
+- OH-3 drives by himself at 10 m/s, 13 when Lumi is well ahead, and waits when Lumi is more than 320 m away or
+  stands before his wheels. Every 210 m there is a stone to roll aside, a gate to open, or a bump that throws a
+  crate off behind him. All of them want one press of E; stones and gates can be cleared before he comes, so whoever
+  walks ahead keeps him rolling. Nothing is timed and nothing can be lost.
+- A drive counts in tenths of its way. It is done 14 m before his halt, so Lumi standing there can't hold it up.
+- `GameState.flags["ochre_haul"]` keeps where he is, what is cleared, loaded and planted; `ochre_load_42` is set when
+  the last scene ends. A save that was closed during that scene plays it again.
+- On the ground of older saves these roads don't exist: loading and driving count as done, the garden stays.
+- Run it: `--ochre-haul=60 --autoplay` (minutes), pictures: `--ochre-haul-shots=DIR`. Tests: `tests/test_ochre_last_haul.gd`.
+
 ### Chapters
 
 | # | Title | Starts at | WREN as it starts | Said as it ends |
@@ -480,9 +505,10 @@ and every base answers with a light that stays.
 | 7 | Slag and glass | `hub_fly_7` | Two bases left, Lumi. The smelter, and the glass past it. | All eight bases are awake, and WREN has a fix on the call. |
 | 8 | The lamp line | `ochre_lamp_1` | One job left on Sam's list, Lumi. The lamps along the haul roads. | The high roads are lit, from the depot to Bench Cut. |
 | 9 | The road home | `ochre_base5` | Half the line is lit. The other half goes the long way round. | Every road on Ochre is lit. Nobody gets lost here again. |
-| 10 | The whole pit | `ochre_pct_20` | The crews can hold Ochre now. Every hex from here is a gift. | Ochre is clean. The spring runs across the pit. |
+| 10 | The last order | `ochre_haul_call` | Somebody saw the lights, Lumi. He is calling from the truck stop. | Load 42 is delivered. OH-7 has a garden, and no more orders. |
+| 11 | The whole pit | `ochre_pct_20` | The crews can hold Ochre now. Every hex from here is a gift. | Ochre is clean. The spring runs across the pit. |
 
-Chapter 10 starts at a goal.
+Chapter 11 starts at a goal.
 
 ### Goals, 15% to 100%
 
