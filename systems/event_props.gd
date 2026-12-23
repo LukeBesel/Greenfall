@@ -222,7 +222,12 @@ static func hiccup_marker(col: Color) -> Node3D:
 
 ## The ember-like rectangles from untextured quads were particularly visible
 ## close to the lens. Use the same soft falloff for streaks and tiny splashes.
+static var _rain_mats: Dictionary = {}  # Color -> StandardMaterial3D: made once, every shower uses them
+
+
 static func _rain_material(color: Color) -> StandardMaterial3D:
+	if _rain_mats.has(color):
+		return _rain_mats[color]
 	var glow := GradientTexture2D.new()
 	glow.width = 32
 	glow.height = 32
@@ -240,6 +245,7 @@ static func _rain_material(color: Color) -> StandardMaterial3D:
 	mat.distance_fade_max_distance = 5.8
 	mat.albedo_texture = glow
 	mat.albedo_color = color
+	_rain_mats[color] = mat
 	return mat
 
 
@@ -301,27 +307,38 @@ static func rain() -> Node3D:
 	return n
 
 
-## A shimmering puddle: dark glossy water with a slowly pulsing sky-blue sheen.
+const PUDDLE_SHADER := preload("res://art/shaders/rain_puddle.gdshader")
+static var _puddle_mesh: PlaneMesh
+static var _puddle_mat: ShaderMaterial
+
+
+## A shimmering puddle: dark glossy water with a slowly pulsing sky-blue sheen. Every puddle shares
+## one flat mesh and one unlit material, so a shower costs the lamps nothing.
 static func puddle(radius: float) -> MeshInstance3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.12, 0.16, 0.22, 0.72)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.metallic = 0.6
-	m.roughness = 0.04
-	m.emission_enabled = true
-	m.emission = Color(0.35, 0.55, 0.85)
-	m.emission_energy_multiplier = 0.25
-	var cm := CylinderMesh.new()
-	cm.top_radius = radius
-	cm.bottom_radius = radius
-	cm.height = 0.015
-	cm.radial_segments = 20
-	cm.rings = 1
+	if _puddle_mesh == null:
+		_puddle_mesh = PlaneMesh.new()
+		_puddle_mesh.size = Vector2(2.0, 2.0)
 	var mi := MeshInstance3D.new()
-	mi.mesh = cm
-	mi.material_override = m
-	mi.scale = Vector3(1.0, 1.0, randf_range(0.55, 0.9))
+	mi.mesh = _puddle_mesh
+	mi.material_override = puddle_material()
+	mi.scale = Vector3(radius, 1.0, radius * randf_range(0.55, 0.9))
 	return _no_shadow(mi)
+
+
+static func puddle_material() -> ShaderMaterial:
+	if _puddle_mat == null:
+		_puddle_mat = ShaderMaterial.new()
+		_puddle_mat.shader = PUDDLE_SHADER
+	return _puddle_mat
+
+
+## The puddles mirror this sky (SphereWater.sky_params; {} keeps the colours they had).
+static func light_puddles(sky: Dictionary) -> void:
+	var m := puddle_material()
+	m.set_shader_parameter("shimmer", 0.0 if Settings.reduced_motion else 1.0)
+	for k: String in ["sky_hor", "sky_zen", "sky_day"]:
+		if sky.has(k):
+			m.set_shader_parameter(k, sky[k])
 
 
 # --- Visiting animals ---------------------------------------------------------------------------
