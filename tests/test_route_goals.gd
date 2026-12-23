@@ -134,7 +134,7 @@ func test_fresh_bale_teaches_pickup_instead_of_another_empty_press() -> void:
 	pilot.compartment.pending = 1.0
 	assert_string_contains(_card.current().desc, "{cube}")
 	pilot.compartment.pending = 0.0
-	pilot.prompt = "dig"
+	pilot.prompt = "shard"
 	assert_string_contains(_card.current().desc, "{cube}")
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 

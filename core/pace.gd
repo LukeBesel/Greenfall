@@ -545,16 +545,9 @@ class MagnetArm extends RefCounted:
 
 # --- Unlock flags (for flag-gated events, requests and goals) ------------------------------
 
-## Mirrors the unlock upgrades into GameState.flags: has_baler, has_lift_medium, has_lift_large,
-## has_signal_finder. data/events.json requires.flag and request templates' "requires" read these.
+## Mirrors the unlock upgrades into GameState.flags: has_baler, has_lift_medium, has_lift_large.
+## data/events.json requires.flag and request templates' "requires" read these.
 static func sync_flags() -> void:
 	GameState.flags["has_baler"] = baler_unlocked()
 	GameState.flags["has_lift_medium"] = lift_class() >= SIZE_MEDIUM
 	GameState.flags["has_lift_large"] = lift_class() >= SIZE_LARGE
-	GameState.flags["has_signal_finder"] = signal_finder()
-
-
-## The Signal Finder upgrade: the detector can lock onto strong pings (the violet-beam Rare Part
-## Signal event). The buddy's scanner tiers may take this over later (same flag).
-static func signal_finder() -> bool:
-	return Economy.stat("signal_finder") >= 0.5

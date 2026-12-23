@@ -26,7 +26,7 @@ func _patch_of_cells(n: int) -> PackedInt32Array:
 
 
 func before_each() -> void:
-	# Digging is off in the game; these older tests still cover the dormant code.
+	# Nothing is buried in the game; the roll itself still lives in planet/orbit/sphere_field.gd.
 	SphereField.BURY_PARTS = true
 
 

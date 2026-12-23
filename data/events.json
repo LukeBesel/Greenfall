@@ -21,11 +21,7 @@
       "requires": {"hex_level": 4, "flag": "photo_taught"},
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
-      "reward": {"income_s": 60, "trinket_chance": 1.0}},
-    {"id": "rare_part_signal", "enabled": false, "name": "Rare Part Signal", "weight": 2, "requires": {"flag": "has_signal_finder"}, "duration_s": 480, "color": "#c08bff",
-      "toast": "A rare part signal %s of you. Follow the violet beam.",
-      "hud": "Collect the part under the violet beam",
-      "reward": {"income_s": 40, "parts": [50, 100], "part_rarity": [3, 4], "trinket_chance": 0.3}}
+      "reward": {"income_s": 60, "trinket_chance": 1.0}}
   ],
   "animals": [
     {"id": "glowtail_fox", "name": "Glowtail Fox", "body": "fox", "color": "#d9773a", "glow": "#5fe6ff"},
@@ -140,7 +136,6 @@
     "event_rain_shower": [["Is that... water? From the sky?"], ["Rain. I'd forgotten the sound. Your plants hadn't."], ["Rain on clean ground. It smells like a memory."]],
     "event_robot_hiccup": [["One of your robots is stuck."], ["{robot} has the hiccups. Try a firm pat on the chassis."], ["{robot} needs you. Gently, they're sensitive."]],
     "event_wildlife_visit": [["Something alive is moving out there. Not a robot."], ["A visitor! Go slowly. Take a picture, it lasts longer."], ["The thriving hexes are calling things home. Look."]],
-    "event_rare_part_signal": [["Strong signal. Something old and well made."], ["That ping is Settler-grade. Follow the violet light."], ["A rare part, close. I can almost hear it."]],
     "event_won": [["Well done. That's going in my log."], ["Nicely handled."], ["You make this look easy."]],
     "streak_max": [["You're on a roll!"], ["Max streak. The scoop is singing."], ["Look at you go."]],
     "contract_done": [["Contract complete. Collect at the workbench."], ["Another contract done. Tokens are waiting."], ["Contract fulfilled. The board's lit up green."]]

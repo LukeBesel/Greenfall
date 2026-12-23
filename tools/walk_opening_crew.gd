@@ -122,7 +122,7 @@ static func _buy_at_bay(fleet: SphereFleet, model: String, offer: Dictionary = {
 	return WalkOpening._fails.is_empty()
 
 
-## Dig for any missing Parts while the crew works. The Bay, plans, price
+## Earn any missing Parts while the crew works. The Bay, plans, price
 ## and cue must agree without the normal cleanup objective bypass.
 static func _early_ready(fleet: SphereFleet) -> bool:
 	if not await WalkOpening._on_step("hex10"):

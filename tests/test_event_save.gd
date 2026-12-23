@@ -20,7 +20,7 @@ var _toasts: Array = []
 func before_each() -> void:
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
-	GameState.flags = {"has_baler": true, "has_signal_finder": true}
+	GameState.flags = {"has_baler": true}
 	GameState.stats = {"hexes_cleaned": 10}
 	_toasts = []
 	EventBus.toast.connect(_on_toast)
@@ -43,7 +43,6 @@ func _world() -> FakeWorld:
 		types.append(Economy.junk_types[id])
 	w.field = HexField.new(3, 10.0, 5)
 	w.field.generate(types, Vector2i(40, 50))
-	w.field.bury_parts(Economy.read_json("res://data/parts.json") if FileAccess.file_exists("res://data/parts.json") else {})
 	w.patch = Node3D.new()
 	w.add_child(w.patch)
 	add_child_autofree(w)
@@ -99,7 +98,7 @@ func test_a_load_never_starts_a_new_event_at_once() -> void:
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
-	for id: String in ["rain_shower", "rare_part_signal"]:
+	for id: String in ["rain_shower"]:
 		for k: int in 6:
 			assert_true(ev.start(id, true), "%s starts" % id)
 			ev._process(0.1)
@@ -107,46 +106,24 @@ func test_a_load_never_starts_a_new_event_at_once() -> void:
 			ev = _reload(w, ev)
 			for i: int in 20:
 				ev._process(0.1)
-			assert_eq(str(ev.active.get("id", "")), "" if id == "rare_part_signal" else id, "%s is still the event after load %d" % [id, k + 1])
+			assert_eq(str(ev.active.get("id", "")), id, "%s is still the event after load %d" % [id, k + 1])
 			assert_eq(_toasts.size(), 0, "load %d of %s tells the player nothing new: %s" % [k + 1, id, str(_toasts)])
 			ev.cancel()
 			WorldEvents.persist_state()["next_in"] = 300.0
 
 
-func test_retired_signal_does_not_resume_or_consume_a_part() -> void:
+func test_a_saved_event_that_was_removed_is_dropped_quietly() -> void:
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
 	assert_false(ev.start("rare_part_signal"))
-	var before := w.field.part_found.duplicate()
 	WorldEvents.persist_state()["active"] = {"id":"rare_part_signal", "left":300.0, "part":0}
 	var ev2 := _reload(w, ev)
 	ev2._process(0.1)
 	assert_true(ev2.active.is_empty())
-	assert_eq(w.field.part_found, before)
+	assert_eq(_toasts.size(), 0)
 	assert_false(WorldEvents.persist_state().has("active"))
 	assert_gt(float(WorldEvents.persist_state()["next_in"]), 0.0)
-
-
-func test_an_event_that_cannot_come_back_is_dropped_quietly() -> void:
-	var w: FakeWorld = _world()
-	if w.field.part_pos.is_empty():
-		pass_test("no buried parts in the test field")
-		return
-	var ev: WorldEvents = _events(w)
-	ev._process(0.1)
-	assert_true(ev.start("rare_part_signal", true))
-	var part: int = int(ev.active["part"])
-	ev._process(0.1)
-	var ev2: WorldEvents = _reload(w, ev)
-	w.field.part_found[part] = 1  # e.g. a robot dug it up in the save's last moment
-	_toasts = []
-	for i: int in 20:
-		ev2._process(0.1)
-	assert_true(ev2.active.is_empty(), "no event")
-	assert_eq(_toasts.size(), 0, "and no message")
-	assert_false(WorldEvents.persist_state().has("active"))
-	assert_gte(float(WorldEvents.persist_state()["next_in"]), 200.0, "the next event waits the usual gap")
 
 
 func test_an_old_save_made_during_an_event_waits_the_usual_gap() -> void:
@@ -172,25 +149,3 @@ func test_the_scheduler_still_starts_events_in_play() -> void:
 	ev._process(0.1)
 	assert_false(ev.active.is_empty(), "a countdown that runs out in play starts an event")
 	assert_true(WorldEvents.persist_state().get("active") is Dictionary, "and the save knows it")
-
-
-func test_part_selection_and_signal_strength_follow_the_curved_surface() -> void:
-	var old := JunkCube.planet_radius
-	var w := _world()
-	var ev := _events(w)
-	JunkCube.planet_radius = 1840.0
-	var origin := Vector3.RIGHT * JunkCube.planet_radius
-	w.patch.global_position = origin
-	# On this meridian an x/z-only reading loses nearly the entire first walk.
-	w.field.part_pos = PackedVector3Array([
-		origin.rotated(Vector3.BACK, 25.0 / JunkCube.planet_radius),
-		origin.rotated(Vector3.UP, 34.0 / JunkCube.planet_radius)])
-	w.field.part_found = PackedByteArray([0, 0])
-	assert_true(ev.start("rare_part_signal", true))
-	assert_eq(ev.active.get("part", -1), 0)
-	ev._update_signal()
-	assert_eq(ev.active.get("progress", ""), tr("Signal %d%%") % 37)
-	w.patch.global_position = w.field.part_pos[0]
-	ev._update_signal()
-	assert_eq(ev.active.get("progress", ""), tr("Signal %d%%") % 100)
-	JunkCube.planet_radius = old

@@ -62,24 +62,21 @@ func test_pick_event_is_weighted() -> void:
 
 
 func test_eligibility_from_context() -> void:
-	var early: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "planted": 0, "robots": 0, "max_hex_level": 1, "parts_left": 3, "flags": {"has_baler": true, "has_signal_finder": true}})
+	var early: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "planted": 0, "robots": 0, "max_hex_level": 1, "flags": {"has_baler": true}})
 	assert_false(early["supply_drop"], "[pace] no crates out of the sky")
 	assert_false(early.has("salvage_surge"), "the 3x surge is gone (owner, 8 Dec 2026)")
-	assert_false(early["rare_part_signal"], "old unlock flags cannot revive signals")
+	assert_false(early.has("rare_part_signal"), "no digging: the buried-part signal is gone")
 	assert_false(early["rain_shower"], "rain needs plants")
 	assert_false(early["robot_hiccup"], "hiccup needs a robot")
 	assert_false(early["wildlife_visit"], "wildlife needs a Sustained hex")
 	assert_false(early.has("ledger_audit"), "the audit event is gone")
-	var fresh: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "parts_left": 3, "flags": {}})  # [pace]
-	assert_false(fresh["rare_part_signal"], "the violet beam needs the Signal Finder")
-	var late: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0})
+	var late: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5})
 	assert_false(late["supply_drop"])
-	assert_false(late["rare_part_signal"])
 	assert_true(late["rain_shower"])
 	assert_true(late["robot_hiccup"])
 	# Wildlife visits wait for the first successful Blink photo.
 	assert_false(late["wildlife_visit"], "no visitor before the photo has been introduced")
-	var taught: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0, "flags": {"photo_taught": true}})
+	var taught: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "flags": {"photo_taught": true}})
 	assert_true(taught["wildlife_visit"])
 
 
@@ -405,7 +402,6 @@ func test_requests_can_finish_the_supply_and_capsule_collections() -> void:
 	c.count_done(1)
 	assert_true(Collection.has("brass_compass"))
 	c.count_done(9)
-	assert_true(Collection.unfound("rare_part_signal").is_empty())
 	for id in ["maker_badge", "signal_crystal"]:
 		assert_eq(Collection.def(id).source, "capsule")
 	var pending := Collection.unfound("capsule").size()

@@ -38,6 +38,7 @@ var _body: Control
 var _tab: String = "codex"
 var _last_entry := ""
 var _tab_buttons: Dictionary = {}
+var _close_btn: Button
 var _summary: Label
 var _tween: Tween
 # Curiosities tab detail pane.
@@ -114,7 +115,8 @@ func _ready() -> void:
 	header.add_child(story)
 	_story_btn = story
 	var close := Button.new()
-	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
+	_close_btn = close
+	Settings.bind_text(close, _close_text)  # [deck]
 	close.custom_minimum_size = Vector2(140, 44)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_screen)
@@ -174,6 +176,16 @@ func _fit_header() -> void:
 		var fits: bool = want <= _panel.size.x - 40.0 - 640.0  # the icon, CODEX, the count on one line, Close
 		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
 		_story_btn.custom_minimum_size.x = want if fits else 120.0
+
+
+## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
+		_close_btn.text = _close_text()
+
+
+func _close_text() -> String:
+	return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel")
 
 
 func open_screen(tab: String = "") -> void:
