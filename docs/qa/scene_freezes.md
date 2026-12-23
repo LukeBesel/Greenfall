@@ -44,12 +44,12 @@ All of it is in the parts that are made in play, 8 s after loading, one at a tim
 
 The first launch prepares 120 shaders before the build and waits 45 s for them at most. What isn't done by then is not skipped: it goes on beside the build. But the list was in no order, all shaders came before any pipeline, and so a wait that ran out could leave the ground or Lumi unprepared.
 
-- **Order.** 85 entries that the first picture shows now come first, shader and pipelines both. The other 35 (`last` in `data/shader_preheat.json`) are hidden or away at the start, about a quarter of the work. They are prepared while the world builds, and the loading screen closes only when they are done.
+- **Order.** 85 entries that the first picture shows now come first, shader and pipelines both. The other 35 (`last` in `data/shader_preheat.json`) are hidden or away at the start and follow. They are about a quarter of the work.
 - **Built twice.** Nothing is: an entry is one shader, and the title's are skipped the second time.
 - **Never used.** 16 entries are not in the world at the start (18% of the work), for example the animals' fur and eyes. Most were put in on purpose, because they stopped the first walk. They stay, at the end.
 - **What each costs:** `tools/scene_freezes/preheat_cost.tscn`. No single one stands out: the dearest, `kit_surface`, is 3%, and the ten dearest are about a fifth.
 
-First launches on software Vulkan: the wait before the build was 35 and 40 s with everything in it, and 23 s with only the first 85. In two pairs of trial launches the whole load was 5 and 10 s shorter (of about 90 s). The rest starts once the build's files are read; started earlier it cost a frame of 0.6 to 1 s.
+One first launch on software Vulkan: the first 85 took 30 s, the other 35 took 10 s.
 
 ## Not done
 
