@@ -6359,6 +6359,14 @@
   "pt_BR": "O lixo deste planeta é mais difícil de tirar, então ele limpa a %d%% da velocidade. O %s foi feito para isso e trabalha em velocidade máxima.",
   "zh_CN": "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
  },
+ "The trash that is left lies deeper. Every robot here needs longer for it now.": {
+  "de": "Der restliche Müll liegt tiefer. Jeder Roboter hier braucht jetzt länger dafür.",
+  "es": "La basura que queda está más hondo. Ahora todos los robots de aquí tardan más.",
+  "fr": "Les déchets qui restent sont plus profonds. Chaque robot met maintenant plus de temps ici.",
+  "ja": "残っているゴミは、もっと深いところにある。ここのロボットはどれも、前より時間がかかる。",
+  "pt_BR": "O lixo que falta está mais fundo. Agora todos os robôs daqui demoram mais.",
+  "zh_CN": "剩下的垃圾埋得更深。这里的每台机器人现在都要花更长时间。"
+ },
  "The truck stop. Say good night to the lizard, he wrote. So it was here all along.": {
   "de": "Der Rastplatz. Sag der Eidechse gute Nacht, hat er geschrieben. Sie war also schon immer hier.",
   "es": "La parada de camiones. Dale las buenas noches a la lagartija, escribió. Así que siempre estuvo aquí.",

@@ -1,0 +1,8 @@
+{
+  "_doc": "How the crews of planets 2 to 5 slow down once a planet's story is on its way (robots/sphere/sphere_crew.gd late_pace). Up to 'from' of the planet clean they work at full speed, then ease down to 'pace' of it at 'full' and stay there: the trash that is left lies deeper. It follows the planet, not the crew, so one more robot always helps in full. Without it about 75 robots finished Ochre three hours of play before Lucas's goal for 100%. A planet.json can carry its own \"late_work\" block; Verdance has none and never slows.",
+  "late_work": {
+    "from": 0.15,
+    "full": 0.3,
+    "pace": 0.35
+  }
+}
