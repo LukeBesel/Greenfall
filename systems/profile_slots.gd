@@ -135,6 +135,7 @@ static func rename(n: int, new_name: String) -> bool:
 	if nm == "" or profile_unreadable(n):
 		return false
 	if n == SaveManager.profile_slot:
+		CradleMode.refresh_from_disk()
 		CradleMode.profile["name"] = nm
 		if CradleMode.persist:
 			return CradleMode.save_profile()
@@ -143,7 +144,8 @@ static func rename(n: int, new_name: String) -> bool:
 	if d.is_empty():  # no profile file at all (profile_unreadable above): a new, named profile
 		d = CradleMode.default_profile()
 	d["name"] = nm
-	d["saved_unix"] = Time.get_unix_time_from_system()
+	var was: Variant = d.get("saved_unix", 0.0)  # [O110] never behind the stamp it had, as save_profile
+	d["saved_unix"] = maxf(Time.get_unix_time_from_system(), float(was) + 1.0 if SaveManager._number(was) else 0.0)
 	DirAccess.make_dir_recursive_absolute(SaveManager.profile_dir(n))
 	var ok: bool = SaveManager.write_dict(profile_file(n), d)
 	if ok:

@@ -24,6 +24,7 @@ const LEGACY_CHALLENGE_SLOT := 9
 const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const Guard := preload("res://systems/save_guard.gd")  # a second copy of the game on the same saves
 const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
@@ -97,7 +98,10 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
+	Guard.release(profile_path().get_base_dir())
+	var on_disk := Guard.look(profile_path())
 	var d: Dictionary = read_profile_copy(profile_path())
+	Guard.note(profile_path(), on_disk)
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
 	profile = from_dict(d)
@@ -271,7 +275,7 @@ static func save_profile() -> bool:
 	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
 		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
-	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
+	var ok: bool = Guard.write(profile_path(), to_dict()) == Guard.OK_WRITTEN
 	if ok:
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
 	return ok
@@ -865,6 +869,7 @@ static func _change_scene(tree: SceneTree) -> void:
 ## Continue loads it. A world with no save yet is prepared fresh (with the carried-over meta flags
 ## read from the save of the world that was current). Returns false for a bad index.
 static func select_world(i: int) -> bool:
+	refresh_from_disk()
 	if i < 0 or i >= worlds().size():
 		return false
 	SaveManager.finish_write()
@@ -902,6 +907,8 @@ static func select_world(i: int) -> bool:
 	_p()["current"] = i
 	apply_current()
 	save_profile()
+	if not SaveManager.has_save() and i == 0:
+		GameState.new_game()  # the game played before a quit to the title is still in memory
 	if not SaveManager.has_save() and i > 0:
 		prepare_new_world_state(carry)
 		# Picking the interrupted destination directly must also land the rocket.
@@ -957,6 +964,16 @@ static func reload_for_profile() -> void:
 	apply_current()
 
 
+## On the title: another copy of the game may have played this profile since it was read here.
+## Nothing of a game is in memory then, so what is on disk is simply read again.
+static func refresh_from_disk() -> void:
+	SaveManager.finish_write()
+	if persist and (Guard.behind == profile_path().get_base_dir() or Guard.changed(profile_path())):
+		reload_for_profile()
+		if not SaveManager.has_save():  # started over in the other window
+			GameState.new_game()
+
+
 ## The first reset checkpoint must never point at an old world, even if
 ## the process stops before cleanup. Keep the profile name.
 static func _fresh_profile() -> Dictionary:
@@ -971,7 +988,7 @@ static func _fresh_profile() -> Dictionary:
 
 ## Title screen New Game: every world is erased and the profile starts over.
 static func reset_all(pilot_name: String = "") -> bool:
-	SaveManager.finish_write()
+	refresh_from_disk()
 	var fresh := _fresh_profile()
 	fresh[Settlement.KEY] = Settlement.new_book()  # [x007] a new campaign id: no old world's receipt applies
 	var clean := ProfileSlots.clean_name(pilot_name)
@@ -1002,6 +1019,7 @@ static func reset_all(pilot_name: String = "") -> bool:
 		# first save must never revive a previous campaign's wallet.
 		SaveManager.write_dict(path, fresh)
 		SteamService.on_saved(path)
+		Guard.note(path)
 	profile = fresh
 	apply_current()
 	return true

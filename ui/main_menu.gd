@@ -764,6 +764,8 @@ func _go(fade: bool) -> void:
 ## it): during the fade the save is not loaded yet, and a focus loss then (a click on another
 ## window) wrote the title's blank state over the player's slot.
 func _load_game() -> void:
+	if not GameState.reload_in_memory:
+		CradleMode.refresh_from_disk()
 	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
 	Loader.goto(GAME_SCENE)
 

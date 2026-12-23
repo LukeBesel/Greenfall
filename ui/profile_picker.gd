@@ -223,7 +223,8 @@ func _grab(b: Variant) -> void:
 
 func _use(n: int) -> void:
 	if n == SaveManager.profile_slot:
-		return  # already loaded (CradleBoot)
+		CradleMode.refresh_from_disk()  # already loaded (CradleBoot), unless a second window played it since
+		return
 	_changed = true
 	SaveManager.set_profile(n)
 	CradleMode.reload_for_profile()

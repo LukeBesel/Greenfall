@@ -4,6 +4,7 @@ extends Node
 ## their state into GameState.world.
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const Guard := preload("res://systems/save_guard.gd")  # a second copy of the game on the same saves
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_INTERVAL: float = 60.0
 
@@ -158,6 +159,7 @@ func delete_profile(n: int) -> void:
 			gone.append(nm)
 			SteamService.on_deleted(dir.path_join(nm))
 	record_erased(dir, gone, newest)
+	Guard.forget_dir(dir)
 	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
 
 
@@ -288,6 +290,8 @@ func _tell_damage(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_tell_damage(delta)
+	if Guard.behind != "":
+		_ask_other()
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
@@ -301,7 +305,7 @@ func _process(delta: float) -> void:
 # late save) runs on a worker thread. Every other save (quit, focus loss, travel, the menu) is
 # synchronous as before, and first waits for a background write still in flight.
 var _write_task: int = -1
-var _write_box: Array = [false]
+var _write_box: Array = [Guard.FAILED]
 var _write_path: String = ""
 var _write_parts: Dictionary = {}
 ## [x004] While true (the autosave's gather), a large section may be handed to the save thread:
@@ -328,10 +332,57 @@ func finish_write() -> void:
 	for j: GardenSaveJob in _write_jobs:  # [x004] the hub dict gets this frame's real garden back
 		j.land()
 	_write_jobs = []
-	if bool(_write_box[0]):
-		_saved(_write_path, parts)
-	else:
+	_written(int(_write_box[0]), _write_path, parts)
+
+
+## One write has ended (Guard.write). Returns true when the save itself is on disk.
+func _written(how: int, path: String, parts: Dictionary) -> bool:
+	match how:
+		Guard.OK_WRITTEN:
+			_saved(path, parts)
+		Guard.ASIDE:
+			write_failed = false  # kept beside the other window's newer save: _ask_other tells the player
+		_:
+			_failed()
+	return how == Guard.OK_WRITTEN
+
+
+var _other_box: ChoiceBox
+
+
+## Another copy of the game saved this profile since this one last did (systems/save_guard.gd).
+## Its save stays; what was played here since is beside it as <save>.other. The player chooses.
+func _ask_other() -> void:
+	if is_instance_valid(_other_box) or loading() or not (enabled or dev_dir != "") or Guard.behind != save_dir():
+		return
+	print("[save] another copy of the game saved %s since: this one is kept in %s files beside it" % [save_dir(), Guard.ASIDE_EXT])
+	_other_box = ChoiceBox.ask(tr("Open in two windows"),
+		tr("This game was also played in another Greenfall window, and that window saved last. Which one do you want to go on with? The other one is kept as a file."),
+		[tr("Go to the title and use the newest save"), tr("Keep playing this one")], true)
+	_other_box.chosen.connect(_on_other_chosen)
+
+
+func _on_other_chosen(i: int) -> void:
+	_other_box = null
+	if i == 1:
+		keep_playing_this_one()
+		return
+	enabled = false  # as on the title: nothing more of this game is written
+	get_tree().paused = false
+	EventBus.ui_modal_changed.emit(false)
+	Loader.goto("res://scenes/main_menu.tscn")
+
+
+## The other window's newer files are kept as <save>.other and this game is saved over them.
+func keep_playing_this_one() -> bool:
+	finish_write()
+	var newest := Guard.take_over(save_dir())
+	if newest < 0.0:
 		_failed()
+		return false
+	GameState.saved_unix = maxf(GameState.saved_unix, newest)
+	CradleMode.profile["saved_unix"] = maxf(float(CradleMode.profile.get("saved_unix", 0.0)), newest)
+	return CradleMode.save_profile() and save_game()
 
 
 ## Play time (ms) until which a failed save is not announced again.
@@ -456,7 +507,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)
 	if background:
-		var box: Array = [false]
+		var box: Array = [Guard.FAILED]
 		var jobs: Array = _gather_jobs
 		_gather_jobs = []
 		_write_box = box
@@ -467,28 +518,28 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
-			box[0] = SaveManager.write_dict(path, d)
+			box[0] = Guard.write(path, d)
 			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
-	var ok: bool = write_dict(path, d)
+	var how: int = Guard.write(path, d)
 	Hitch.mark("save", h)
-	if ok:
-		_saved(path, parts)
-	else:
-		_failed()
-	return ok
+	return _written(how, path, parts)
 
 
 func load_game() -> bool:
 	finish_write()  # [v5load]
-	if not has_save():
-		return false
 	var path: String = slot_path()
+	Guard.release(path.get_base_dir())
+	var on_disk: Dictionary = Guard.look(path)
+	if not has_save():
+		Guard.note(path, on_disk)
+		return false
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
 	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
 	var d: Dictionary = newer_tmp(path)
 	var damaged := false
+	var moved := not d.is_empty()
 	if not d.is_empty():
 		# The save under its temp name is the newest whole one (see newer_tmp): finish its two
 		# renames now, as write_dict would have. A file still held open keeps its name for this run.
@@ -500,10 +551,12 @@ func load_game() -> bool:
 			d = read_dict(path + ext)
 			if not d.is_empty() and well_formed(d):
 				if ext != "":  # back under the save's own name: has_save() and the title look for that
+					moved = true
 					DirAccess.rename_absolute(path + ext, path)
 				break
 			d = {}
 			damaged = true
+			moved = true
 			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
 			# backup that may be partly recoverable. A half-written .tmp is left where it is.
 			if ext != ".tmp":
@@ -513,7 +566,10 @@ func load_game() -> bool:
 		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
 			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
 		_notice_wait = NOTICE_DELAY
+	# As it was before the read, unless a copy was moved into its place just now.
+	Guard.note(path, on_disk if not moved else {})
 	if d.is_empty():
+		GameState.new_game()  # the game played before a quit to the title is still in memory
 		return false
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
 		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
@@ -546,7 +602,7 @@ func delete_save(s: int = -1) -> void:
 	if DirAccess.dir_exists_absolute(dir):
 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
 			var ext: String = nm.to_lower().trim_prefix(path.get_file())  # [O217] a folding disk's other spelling is the same file
-			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
+			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or ext.begins_with(Guard.ASIDE_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
 				newest = maxf(newest, _stamp_of(dir.path_join(nm)))
 				removed = DirAccess.remove_absolute(dir.path_join(nm)) == OK or removed
 	if FileAccess.file_exists(path):
@@ -556,6 +612,7 @@ func delete_save(s: int = -1) -> void:
 		removed = true
 	if removed:
 		record_erased(dir, [path.get_file()], newest)
+	Guard.note(path)
 	# [o170] The erased world's album pictures: the next world in this slot draws the same seed and
 	# would otherwise find them at the same paths.
 	remove_tree(dir.path_join("album").path_join("slot_%d" % (slot if s < 0 else s)))
