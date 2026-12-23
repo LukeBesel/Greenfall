@@ -164,6 +164,7 @@ func _paint() -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 1000
+	get_tree().root.close_requested.connect(_closed)
 	set_process(_vp.is_valid())
 
 
@@ -197,13 +198,9 @@ func _close() -> void:
 	_font = null
 
 
-## The window's close button and Cmd+Q. Everyone hears this before the game goes: SaveManager saves,
-## and says no (auto_accept_quit) when the save failed and the player has to choose.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_closed.call_deferred()
-
-
+## The window's close button and Cmd+Q. The window says so after every node has heard the close
+## request: SaveManager has saved by then, or said no (auto_accept_quit) because the save failed and
+## the player has to choose.
 func _closed() -> void:
 	if get_tree().auto_accept_quit:
 		leave()
@@ -221,7 +218,7 @@ func quit_game() -> void:
 ## on a full 16 GB laptop. Nothing may be lost, so first: the save that is being written, with its
 ## profile and cloud copy, Steam's last stats and its shutdown.
 func leave() -> void:
-	if not quick_exit(DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_cmdline_user_args()):
+	if not quick_exit(DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_cmdline_user_args(), OS.has_feature("template")):
 		return
 	for last: Array in [[^"/root/SaveManager", &"finish_write"], [^"/root/SteamService", &"close_down"]]:
 		var node: Node = get_node_or_null(last[0])
@@ -239,9 +236,11 @@ func _exit_tree() -> void:
 	leave()
 
 
-## Players only. A run with a script or dev arguments ends the engine's own way: its exit code and
-## the leaks it prints are what those runs are for. --quick-exit tries this path in one of them.
-static func quick_exit(display: String, args: PackedStringArray, user_args: PackedStringArray) -> bool:
+## Players, and any exported game with a window: on a Mac the engine's own shutdown can crash at its
+## very end, and the system then says that Greenfall quit unexpectedly. In the editor's binary a run
+## with a script or dev arguments ends the engine's way: its exit code and the leaks it prints are
+## what those runs are for. --quick-exit tries this path in one of them.
+static func quick_exit(display: String, args: PackedStringArray, user_args: PackedStringArray, exported: bool) -> bool:
 	if display == "headless" or "-s" in args or "--script" in args:
 		return false
-	return user_args.is_empty() or "--quick-exit" in user_args
+	return exported or user_args.is_empty() or "--quick-exit" in user_args
