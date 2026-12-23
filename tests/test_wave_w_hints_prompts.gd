@@ -52,3 +52,81 @@ func test_a_sleeping_landmark_says_on_the_screen_what_it_waits_for() -> void:
 	assert_eq(hud._prompt_text(hp.landmark_prompt()), hp.limit_text(), "why this rocket can wake no more bases")
 	hp.limited = false
 	assert_true(hp.landmark_prompt().begins_with("E "), "ready: the key is offered")
+
+
+class Yard extends Node3D:
+	var interactables: Interactables
+	var uses: int = 0
+
+	func try_interact(_p: Patch) -> void:
+		uses += 1
+
+
+class Pilot extends Patch:
+	func _ready() -> void:
+		pass
+
+
+class BenchOrbit extends SliceOrbit:
+	var at_bench := true
+	var opened: int = 0
+
+	func near_bench() -> bool:
+		return at_bench
+
+	func _at_field_bench() -> bool:
+		return true
+
+	func open_upgrades() -> void:
+		opened += 1
+
+
+func _yard() -> Yard:
+	var yard := Yard.new()
+	add_child_autofree(yard)
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	return yard
+
+
+func _pilot(yard: Yard) -> Pilot:
+	var p := Pilot.new()
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	p.world = yard
+	p.input = FeelProbe.FeelInput.new()
+	yard.add_child(p)
+	return p
+
+
+func _anchor(x: float) -> Node3D:
+	var n := Node3D.new()
+	add_child_autofree(n)
+	n.global_position = Vector3(x, 0, 0)
+	return n
+
+
+func test_a_line_to_read_leaves_e_to_the_workbench_in_its_reach() -> void:
+	var yard := _yard()
+	var p := _pilot(yard)
+	var orbit: BenchOrbit = autofree(BenchOrbit.new())
+	orbit.w = yard
+	var told: Array[int] = [0]
+	var words: Array[String] = [LINE]
+	yard.interactables.register(_anchor(8.0), 11.0, func() -> String: return words[0], func() -> void: told[0] += 1, Callable(), func() -> Dictionary: return {"cubes": 100.0})
+	assert_eq(orbit.interact_prompt(p), tr("E   Open the workbench"))
+	assert_true(p.prompt_bill.is_empty(), "without the landmark's price")
+	orbit.try_interact(p)
+	assert_eq(orbit.opened, 1, "E opens the workbench it names")
+	assert_eq(told[0], 0)
+	# Away from the bench the line is back, and E still answers there.
+	orbit.at_bench = false
+	assert_eq(orbit.interact_prompt(p), LINE)
+	orbit.try_interact(p)
+	assert_eq(told[0], 1)
+	# A landmark that can be woken keeps E, as before.
+	orbit.at_bench = true
+	words[0] = "E   Wake the water tower"
+	assert_eq(orbit.interact_prompt(p), words[0])
+	orbit.try_interact(p)
+	assert_eq(told[0], 2)
+	assert_eq(orbit.opened, 1)
