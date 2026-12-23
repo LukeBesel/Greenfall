@@ -193,5 +193,3 @@ func test_shot_paths_are_timestamped_pngs() -> void:
 	var p: String = PhotoMode.next_shot_path()
 	assert_true(p.begins_with("user://screenshots/greenfall_"), p)
 	assert_true(p.ends_with(".png"))
-	assert_true(Settings.REBINDABLE.any(func(e: Array) -> bool: return e[0] == "photo_mode"))
-	assert_true(InputMap.has_action("photo_mode"))

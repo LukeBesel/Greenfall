@@ -99,18 +99,17 @@ static func build(v: RobotVisual) -> void:
 	var strip: bool = lk == "modern"
 	match lk:
 		"salvage":
-			var c1: Color = CORAL.lerp(Color(0.62, 0.48, 0.42), 0.35)
-			body = v._worn(c1, 0.64, 0.6, 0.55, 0.4)
-			hull = _stained(v, c1, 0.58, 0.7, 0.95, 0.4, -0.07, 0.14)
-			pale = v._worn(CREAM.darkened(0.1), 0.7, 0.55, 0.6, 0.3)
+			body = v._worn(RobotVisual.scrap(CORAL), 0.51, 1.0, 0.8, 0.15)
+			hull = _stained(v, RobotVisual.scrap(CREAM.darkened(0.45)), 0.52, 1.0, 0.95, 0.15, -0.07, 0.14)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.16), 0.55, 0.85, 0.95, 0.2)
 			hoop_mat = v._worn(Color(0.42, 0.4, 0.37), 0.3, 0.9, 0.5, 0.2)
 			pole = hoop_mat
 		"restored":
-			body = v._worn(CORAL, 0.95, 0.2, 0.3, 0.0)
-			hull = _stained(v, CORAL, 0.93, 0.3, 0.6, 0.02, -0.07, 0.12)
-			pale = v._worn(CREAM, 0.95, 0.25, 0.3, 0.03)
+			body = v._worn(CORAL, 0.56, 0.7, 0.45, 0.05)
+			hull = _stained(v, CORAL, 0.58, 0.7, 0.7, 0.05, -0.07, 0.12)
+			pale = v._worn(CREAM, 0.57, 0.7, 0.45, 0.05)
 			dark = v._worn(Color(0.15, 0.155, 0.165), 0.92, 0.3, 0.4, 0.0)
 			bottom = v._worn(Color(0.13, 0.14, 0.13), 0.9, 0.4, 0.8, 0.0)
 			hoop_mat = pale
@@ -202,9 +201,32 @@ static func build(v: RobotVisual) -> void:
 	d["heel"] = 0.0
 	d["deck"] = deck
 	_pose(v, REST)
+	_pair(v, d)
 	v.emitter_point = _hoop_at(sh, [40.0, dip, 0.0, BOOM_L])
 	v.nozzle_point = v.emitter_point
 	v.fork_point = Vector3(0, deck, -0.62)
+
+
+## The middle mesh of every part build() made (assets/helpers/skimmer_mid.glb), in the order it made them.
+const MID_HULL := {
+	"restored": ["pontoon", "keel", "band", "deck", "chest", "walls", "frame", "body"],
+	"salvage": ["pontoon_one", "keel_one", "band_one", "drum", "lashings", "patch", "deck", "chest", "crate", "frame_crate", "body"],
+	"modern": ["pontoon", "keel", "band", "deck", "chest", "walls", "lights", "frame", "body"],
+	"hover": ["skirt", "cushion", "piping", "line", "", "deck", "chest", "walls_high", "duct", "frame_high", "body_high"],
+}
+
+
+static func _pair(v: RobotVisual, d: Dictionary) -> void:
+	var name_of := func(p: String) -> String: return "skp_" + p if p != "" else ""
+	var on := func(n: Node) -> Array: return n.get_children().filter(func(c: Node) -> bool: return c is MeshInstance3D)
+	v._pair_mids(on.call(v._body), ((MID_HULL[v.look] as Array) + ["wet", "drip", "drip"]).map(name_of))
+	var face: Array = ["r3_face_0_500_0_vc", "r3_face_0_500_1", "r3_face_0_500_3_vc", "r3_face_0_500_4", "skp_aerial", "skp_lamp"]
+	v._pair_mids(on.call(v._head), face + (["skp_crown"] if v.look == "salvage" else []))
+	v._pair_mids(on.call(d["yaw"]), ["skp_turret"])
+	v._pair_mids(on.call(d["lift"]), ["skp_spindle", "skp_sleeve"])
+	v._pair_mids(on.call(d["slide"]), ["skp_slide"])
+	v._pair_mids(on.call(d["hoop"]), ["skp_rim_oval", "skp_corks_oval", "skp_bag"] if v.look == "salvage" else ["skp_rim", "skp_corks", "skp_bag"])
+	v._pair_mids(on.call(v._rings[0] if v.hover else v._wheels[0]), ["skp_fan" if v.hover else "skp_paddle"])
 
 
 ## The crew's fittings (assets/helpers/skimmer.glb, the shared crew atlas) over the painted body, and
@@ -217,8 +239,8 @@ static func fittings(v: RobotVisual) -> void:
 	v._wpart(v._head, "sk_head", Vector3.ZERO, false)
 	v._wpart(d["lift"], "sk_lift", Vector3.ZERO, false)
 	v._wpart(d["hoop"], "sk_hoop", Vector3.ZERO, false)
-	if v._far == null or not v._theme.is_empty():
-		return  # a painted robot keeps the far mesh that was made in its own colours
+	if v._far == null or not v._theme.is_empty() or v.look == "salvage":
+		return  # a painted or a scrap robot keeps the far mesh that was made in its own colours
 	var paint: Material = v._far.mesh.surface_get_material(0)
 	v._far.mesh = RobotVisual._wparts["sk_far_" + kit]
 	v._far.set_surface_override_material(0, paint)

@@ -136,13 +136,13 @@ func test_rebind_replaces_primary_only() -> void:
 
 func test_rebind_persists_through_save_and_load() -> void:
 	Settings.set_binding("interact", _key(KEY_F))
-	Settings.set_binding("drop", _joy(JOY_BUTTON_Y))
+	Settings.set_binding("cube", _joy(JOY_BUTTON_Y))
 	Settings.save_settings()
 	Settings.reset_bindings()
 	assert_eq(Settings.event_label(Settings.binding("interact", false)), "E")
 	Settings.load_settings()
 	assert_eq(Settings.event_label(Settings.binding("interact", false)), "F")
-	assert_eq(Settings.event_label(Settings.binding("drop", true)), "Y")
+	assert_eq(Settings.event_label(Settings.binding("cube", true)), "Y")
 	assert_true(InputMap.action_has_event("interact", _key(KEY_F)))
 
 
@@ -150,9 +150,9 @@ func test_conflict_detected_in_same_context_only() -> void:
 	assert_eq(Settings.find_conflict("interact", _key(KEY_Q)), "drop")
 	# ui_tab_next also uses E but lives in the UI context: no conflict.
 	assert_eq(Settings.find_conflict("interact", _key(KEY_E)), "")
-	Settings.set_binding("interact", _key(KEY_Q))
+	Settings.set_binding("interact", _key(KEY_C))
 	assert_true(Settings.conflicts().has("interact"))
-	assert_true(Settings.conflicts().has("drop"))
+	assert_true(Settings.conflicts().has("cube"))
 
 
 func test_reset_to_defaults() -> void:
@@ -387,3 +387,102 @@ func test_clicking_the_left_arrow_of_a_choice_goes_back() -> void:
 		b.gui_input.emit(click)
 		b.pressed.emit()
 	assert_eq(got, [0, 1, 2] as Array[int], "left arrow back, right arrow and the name forward")
+
+
+## Everything that runs through Juno is on J (Lucas, 23 Dec); changing a robot's job in Command is on N.
+func test_juno_opens_on_j_and_the_job_change_on_n() -> void:
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_J)))
+	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_BACK)))
+	for gone: String in ["open_radio", "open_command", "open_codex", "toggle_goals", "photo_mode", "garden_mode"]:
+		assert_false(InputMap.has_action(gone), gone)
+		assert_false(Settings.REBINDABLE.any(func(e: Array) -> bool: return e[0] == gone), gone)
+	assert_eq(Settings.event_label(SphereCommand.job_binding(false)), "N")
+	assert_true(Settings.REBINDABLE.any(func(e: Array) -> bool: return e[0] == "open_juno"), "the settings page shows it")
+
+
+func test_a_key_the_player_chose_never_doubles_with_juno() -> void:
+	# J was already given to something else: Juno's stays on N.
+	_old_file({"jump": [{"t": "key", "code": KEY_J}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("jump", _key(KEY_J)), "the player's own key stays")
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_N)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	assert_null(_job_clash())
+	# J and N both taken: the next free key.
+	Settings.reset_bindings()
+	_old_file({"jump": [{"t": "key", "code": KEY_J}], "boost": [{"t": "key", "code": KEY_N}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_K)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	# Juno's own key, chosen by the player: kept, and the job change takes another.
+	Settings.reset_bindings()
+	_old_file({"open_juno": [{"t": "key", "code": KEY_N}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_N)))
+	assert_false(InputMap.action_has_event("open_juno", _key(KEY_J)))
+	assert_eq(Settings.event_label(SphereCommand.job_binding(false)), "J")
+	assert_null(_job_clash())
+
+
+## A file from before the one button: the key and the button the player chose for the music player
+## become Juno's; the other old screen keys are free again.
+func test_old_screen_keys_become_junos_one_button() -> void:
+	_old_file({"open_radio": [{"t": "key", "code": KEY_L}, {"t": "joy", "button": JOY_BUTTON_MISC1}], "open_codex": [{"t": "key", "code": KEY_O}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_L)))
+	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_MISC1)))
+	assert_eq(InputMap.action_get_events("open_juno").size(), 2, "one key and one button")
+	assert_eq(Settings.find_conflict("jump", _key(KEY_O)), "", "the old Codex key is free")
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	Settings.save_settings()
+	Settings.reset_bindings()
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_L)), "kept after the next save")
+	# A key already in use elsewhere is passed over.
+	Settings.reset_bindings()
+	_old_file({"open_radio": [{"t": "key", "code": KEY_O}], "jump": [{"t": "key", "code": KEY_O}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_J)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+
+
+## Few keys are shown (Lucas, 23 Dec). An old one still works until the player puts something on it.
+func test_unnamed_keys_give_way() -> void:
+	assert_true(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	Settings.set_binding("jump", _key(KEY_V))
+	assert_false(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	assert_true(InputMap.action_has_event("lens_view", Settings._joy(JOY_BUTTON_RIGHT_STICK)), "only the key that was taken")
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	Settings.reset_bindings()
+	assert_true(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	# A file from before: the player's own G and F stay.
+	_old_file({"jump": [{"t": "key", "code": KEY_G}], "boost": [{"t": "key", "code": KEY_F}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("jump", _key(KEY_G)))
+	assert_false(InputMap.action_has_event("open_goals", _key(KEY_G)))
+	assert_false(InputMap.action_has_event("glim_scan", _key(KEY_F)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+
+
+## The map moved from M to Tab and Y (Lucas, 23 Dec).
+func test_a_key_the_player_chose_never_doubles_with_the_map() -> void:
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_M)))
+	_old_file({"jump": [{"t": "key", "code": KEY_TAB}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("jump", _key(KEY_TAB)), "the player's own key stays")
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_M)), "the map stays on M")
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	# The map's own key, chosen by the player: kept.
+	Settings.reset_bindings()
+	_old_file({"open_globe": [{"t": "key", "code": KEY_M}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("open_globe", _key(KEY_M)))
+	assert_false(InputMap.action_has_event("open_globe", _key(KEY_TAB)))
+
+
+## The Command view's job key when it also does something else, or null.
+func _job_clash() -> InputEvent:
+	var ev := SphereCommand.job_binding(false)
+	return ev if ev and Settings.find_conflict("", ev) != "" else null

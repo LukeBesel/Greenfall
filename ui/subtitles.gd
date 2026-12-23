@@ -142,6 +142,9 @@ static var cut_count: int = 0
 ## [g8film] While a story film that plays in the live world owns the bar (story/verdance_ending.gd),
 ## toasts are kept and shown when it is over: an achievement line sat in the film's subtitle place.
 static var film_holds_toasts: bool = false
+## Lumi and Juno are chatting (story/banter.gd): small notices and the guide wait the few seconds it
+## takes. Speech, story lines and warnings do not, and end it (needs_bar).
+static var chat_up: bool = false
 var _held_toasts: Array[Dictionary] = []
 
 
@@ -709,7 +712,7 @@ func _fit_width() -> void:
 ## Directions are ephemeral. Juno waits for a free slot and checks the
 ## live objective again instead of queuing instructions behind radio scenes.
 func guide_ready() -> bool:
-	if not Settings.subtitles_enabled:
+	if chat_up or not Settings.subtitles_enabled:
 		return false
 	if story_toast_ready():
 		return true
@@ -955,7 +958,14 @@ func has_continuation() -> bool:
 func _waiting_for_slot(head: Dictionary) -> bool:
 	if head.get("film_cue", false) and _is_low():
 		return false
+	if chat_up and int(head.get("prio", 3)) < 2:
+		return true
 	return pace_wait(head, _starts, _last_hint, _clock) > 0.0
+
+
+## Something is up or waiting that small talk must give way to.
+func needs_bar() -> bool:
+	return not _cur.is_empty() or _queue.any(func(q: Dictionary) -> bool: return int(q.get("prio", 3)) >= 2)
 
 
 func _next() -> void:

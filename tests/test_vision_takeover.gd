@@ -201,8 +201,8 @@ func test_garden_mode_does_not_open_under_a_vision() -> void:
 	var placers: Array = _world.find_children("*", "GardenPlacer", true, false)
 	assert_eq(placers.size(), 1)
 	await _play_sea()
-	_key("garden_mode", true)
-	_key("garden_mode", false)
+	_key(JunoHub.ask("garden"), true)
+	_key(JunoHub.ACTION, false)
 	await get_tree().process_frame
 	assert_false(placers[0].is_open)
 	await _close_vision()

@@ -104,7 +104,7 @@ const PARTS: Array[Array] = [
 	["rest", 11.0, false],
 ]
 const WIPE_S: float = 3.4  ## the old yard is wiped away in the first seconds of "now"
-const STILL := "res://ui/pictures/ending_before.jpg"
+const STILL := "res://ui/pictures/ending_before.png"
 ## The camera both yards are seen from, in the home pad's own metres: where it stands, what it
 ## looks at, and where it drifts to once the old yard is gone. The picture was rendered from here.
 const YARD_CAM := Vector3(17.0, 7.5, 17.0)
@@ -243,6 +243,7 @@ static func on_world_ready(w: Node) -> void:
 	if seen() and at is Array and (at as Array).size() == 3 and w.get_node_or_null("CradleParked") == null:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
 	EndingWatch.attach(w)
+	MuseumGuide.attach(w)
 	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
 		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
 	if DevHooks.has("verdance-ending"):

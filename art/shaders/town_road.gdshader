@@ -8,6 +8,7 @@ shader_type spatial;
 //   UV2.x    owner cell (the globe's state texture; -1 = none), UV2.y across the strip -1..1
 //   COLOR.a  how solid the strip is here (ends break up into the ground)
 render_mode diffuse_burley;
+#define WET_ASPHALT  // muted puddles; cars and the pad keep their own mirror
 #include "res://art/shaders/street_sky.gdshaderinc"
 
 uniform sampler2D state_tex : filter_nearest;

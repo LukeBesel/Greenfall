@@ -11,8 +11,12 @@ extends Node
 ## other; in between (clean but bare) it is nearly silent. One-shots are rare: each has its own
 ## BeepGate slot, and a bird phrase ("song", "chirp") also takes Fauna's shared bird-call clock.
 ## Loops are synthesized (or loaded, for a res:// file) on a worker thread at start: no hitch.
+## A loop can also follow Lumi's travel over the ground (on: moving, moving_land, moving_water): the
+## other planets' sand, snow, shallows and slag under his hover ring. He floats, so it is a soft
+## brush of the ground, not footfalls.
 
 const Synth := preload("res://audio/ambience_synth.gd")
+const Beds := preload("res://audio/ambience.gd")  # its recorded-file loaders
 const BIRDS: Array[String] = ["song", "chirp", "coo"]
 ## Fallbacks for the life block's "mix", "when" and "min_gap_floor_s" (data/sound.json is the source).
 const MIX: Dictionary = {"dirty_from": 0.25, "dirty_full": 0.85, "green_from": 0.12, "green_full": 0.6, "dirty_hushes_green": 0.6}
@@ -41,6 +45,9 @@ var _fade_s: float = 6.0
 var _rng := RandomNumberGenerator.new()
 var _mix: Dictionary = MIX
 var _when: Dictionary = WHEN
+var moving: float = 0.0  # 0..1: how fast Lumi travels over the ground (0 in the air, on the sled or paused)
+var on_water: bool = false  # Lumi is over a water cell (he floats over it on Tidewell)
+var _move_speed: Vector2 = Vector2(0.8, 4.5)  # travel_speed: m/s where the ground sound starts / is full
 var min_gap_floor: float = MIN_GAP_FLOOR_S
 
 
@@ -76,6 +83,9 @@ func configure(p_bed: Dictionary) -> void:
 	_mix = _merged(MIX, bed.get("mix"))
 	_when = _merged(WHEN, bed.get("when"))
 	min_gap_floor = maxf(0.0, float(bed.get("min_gap_floor_s", MIN_GAP_FLOOR_S)))
+	var ts: Variant = bed.get("travel_speed")
+	if ts is Array and (ts as Array).size() >= 2:
+		_move_speed = Vector2(float(ts[0]), maxf(float(ts[0]) + 0.1, float(ts[1])))
 	var loops: Variant = bed.get("loops")
 	if loops is Dictionary:
 		for lid: String in loops:
@@ -123,8 +133,8 @@ func _synth(want: Array) -> void:
 	var out: Dictionary = {}
 	for w: Array in want:
 		var id: String = w[1]
-		if id.begins_with("res://"):
-			out[id] = ResourceLoader.load(id) if ResourceLoader.exists(id) else null
+		if id.begins_with("res://"):  # a recorded file; a one-shot brings its other takes (name_2.ogg ...)
+			out[id] = Beds._file(id, true) if w[0] == "loop" else Beds.file_takes(id)
 		elif w[0] == "loop":
 			out[id] = Synth._level(Synth.wind(rng, 8.0, 0.8, 0.0, 0.0)) if id == "leaves" else Synth.loop_pcm(id)
 		elif id == "amb_creak":
@@ -221,9 +231,14 @@ func _process(delta: float) -> void:
 			var m: Vector2 = measure(cells, grid.cells_around(_cell, _rings))
 			dirty = m.x
 			green = m.y
+			on_water = _cell >= 0 and cells.state[_cell] == 5
 	var want: Vector2 = weights(dirty, green, _mix)
+	moving = _travel()
 	for l: Dictionary in _loops:
 		var on: String = l["on"]
+		if on.begins_with("moving"):  # the ground under Lumi: follows his speed at once, not the slow bed fade
+			_fade(l, moving * moving_share(on, on_water), dt, 0.35)
+			continue
 		_fade(l, want.x if on == "dirty" else (want.y if on == "green" else (1.0 if on == "always" else 0.0)), dt)
 	for e: Dictionary in _events:
 		e["t"] = float(e["t"]) - dt
@@ -252,8 +267,36 @@ func _process(delta: float) -> void:
 		shots_played[snd] = int(shots_played.get(snd, 0)) + 1
 
 
-func _fade(l: Dictionary, want: float, dt: float) -> void:
-	l["vol"] = move_toward(float(l["vol"]), want, dt / _fade_s)
+## 0..1 for how fast Lumi moves over the ground on his own (travel_speed in the life block).
+func _travel() -> float:
+	var patch: Variant = world.get("patch") if world else null
+	if not (patch is CharacterBody3D) or not (patch as Node).is_inside_tree() or Audio.is_world_paused():
+		return 0.0
+	var lumi: CharacterBody3D = patch
+	var sled: Node = lumi.get_node_or_null("HoverSled")
+	if sled != null and bool(sled.get("mounted")):
+		return 0.0
+	var motor: Variant = lumi.get("sphere_motor")  # on the globe the motor knows the ground; hv: speed along it
+	if motor is SphereMotor:
+		return travel_weight((motor as SphereMotor).hv.length(), _move_speed) if (motor as SphereMotor).grounded else 0.0
+	return travel_weight(lumi.velocity.length(), _move_speed) if lumi.is_on_floor() else 0.0
+
+
+static func travel_weight(speed: float, range_ms: Vector2) -> float:
+	return smoothstep(range_ms.x, range_ms.y, speed)
+
+
+## Whether a travel loop sounds over this ground: moving (any), moving_land, moving_water.
+static func moving_share(on: String, water: bool) -> float:
+	match on:
+		"moving": return 1.0
+		"moving_land": return 0.0 if water else 1.0
+		"moving_water": return 1.0 if water else 0.0
+	return 0.0
+
+
+func _fade(l: Dictionary, want: float, dt: float, fade_s: float = -1.0) -> void:
+	l["vol"] = move_toward(float(l["vol"]), want, dt / (fade_s if fade_s > 0.0 else _fade_s))
 	var p: AudioStreamPlayer = l["player"]
 	if p.stream == null:
 		return

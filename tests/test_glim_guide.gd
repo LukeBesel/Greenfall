@@ -868,7 +868,7 @@ func test_garden_walk_teaches_the_bound_boost_once_and_does_not_repeat_wrens_cre
 	var guide := director.guide
 	var d := walk.current()
 	Settings.last_input_pad = false
-	assert_string_contains(guide.next_cue(walk).text, "Hold [%s] to boost" % Settings.glyph("boost"))
+	assert_string_contains(guide.next_cue(walk).text, "Double-tap [%s] to boost" % Settings.glyph("move_forward"))
 	var usual := "This way to Garden Row. I'll stay close."
 	assert_eq(guide._walk_line(walk, d, "Garden Row", true), usual, "touch has no boost button")
 	Settings.last_input_pad = true
@@ -1835,21 +1835,21 @@ func test_first_cd_waits_for_speech_then_shows_the_live_replay_controls() -> voi
 	finds._show_card(Tunes.first_cd_text("sunbaked"))
 	assert_false(CdFinds.reading_first_card(world))
 	assert_true(bar.is_busy("wren"))
-	assert_string_contains(finds.first_card_text, Settings.glyph("open_radio"))
+	assert_string_contains(finds.first_card_text, Settings.glyph("open_juno"))
 	Settings.last_input_pad = true
 	world.wren.speak("Next line.")
 	bar.clear()
 	finds._reveal_card()
 	assert_true(CdFinds.reading_first_card(world))
 	assert_string_contains(finds.first_card_text, "Sunbaked")
-	assert_true(finds.first_card_text.ends_with("\nPause > Radio"))
+	assert_true(finds.first_card_text.ends_with("\n" + Settings.glyph("open_juno")))
 	world.wren._process(0.3)
 	assert_eq(world.wren.queued(), 1)
 	finds.get_node("FirstCdCard").free()
 	world.wren._process(0.3)
 	assert_eq(world.wren.queued(), 0)
 	Glim.set_found()
-	assert_true(Tunes.first_cd_text("sunbaked").ends_with("\nPause > Juno"))
+	assert_true(Tunes.first_cd_text("sunbaked").ends_with("\n" + Settings.glyph("open_juno")))
 	Settings.last_input_pad = old_pad
 
 
@@ -2577,7 +2577,7 @@ func test_first_crew_steering_lesson_uses_the_current_device_and_retires() -> vo
 		Settings.last_input_pad = pad
 		var cue := director.guide.next_cue(card)
 		assert_eq(cue.get("id"), "command_map")
-		assert_string_contains(str(cue.get("text")), Settings.glyph("open_command"))
+		assert_string_contains(str(cue.get("text")), Settings.glyph("open_juno"))
 	GameState.flags.glim_guide.command_map = true
 	assert_ne(director.guide.next_cue(card).get("id"), "command_map")
 	Settings.last_input_pad = old_pad

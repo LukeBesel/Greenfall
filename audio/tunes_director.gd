@@ -11,7 +11,7 @@ extends Node
 ##   the music back to the synth score. The radio (set_radio) overrides it: one song on repeat,
 ##   or the whole collection shuffled back to back with crossfades. A repeat fades at the seam
 ##   without overlapping its own tail. [v10snd] Before the first CD
-##   is found (Tunes.first_cd_found) no song plays; finding it plays its song at once (play_now).
+##   is found (Tunes.first_cd_found) only the landing radio's own CD plays (Tunes.radio_disc); finding it plays its song at once (play_now).
 ## While a song plays or the shuffle owns the silence, the synth score is hushed
 ## (Audio.tunes_hush), so the two never play over each other. When no song file fits, nothing is
 ## hushed and the synth score plays as before (the fallback).
@@ -321,6 +321,7 @@ func play_moment(m: String) -> bool:
 func play_now(id: String) -> bool:
 	if scratch_busy() or not Tunes.has_file(id):
 		return false
+	_listen(false)  # the landing radio may have been paused: a find still plays
 	if _start_blocked():
 		_first_waiting = id
 		return true
@@ -534,6 +535,8 @@ func _drive_radio(s: Dictionary, playing: bool, xf: float) -> void:
 			var id: String = Tunes.pick_any(recent, rng)
 			if id != "" and (not playing or id != str(s["id"])):
 				_start(id, xf if playing else END_FADE_S)
+	elif radio == Tunes.radio_disc() and Tunes.first_cd_found() and not Tunes.is_found(radio) and _radio_falloff() <= 0.0:
+		Radio.play("")  # walked away from the landing radio: the random songs take over
 	elif not playing:
 		_start(radio, END_FADE_S)
 
@@ -590,7 +593,7 @@ func _clear_slot(i: int) -> void:
 
 ## Apart from Sunbaked, the deck is local until Glim downloads the collection.
 func _radio_falloff() -> float:
-	if radio == Tunes.first_cd_id() or Tunes.glim_music():
+	if radio == Tunes.first_cd_id() or (Tunes.glim_music() and (radio != Tunes.radio_disc() or Tunes.is_found(radio))):
 		return 1.0
 	if not is_instance_valid(radio_source) or not radio_source.is_visible_in_tree() \
 			or not is_instance_valid(listener) or not listener.is_inside_tree():

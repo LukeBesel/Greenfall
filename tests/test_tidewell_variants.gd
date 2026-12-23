@@ -67,6 +67,8 @@ func test_prefabs_place_no_machines() -> void:
 	for hub: Dictionary in _hubs():
 		var s: TideSite = _place(hub, 1, 1.0)
 		for n: Node in s.find_children("*", "", true, false):
+			if n is HubLandmarkNode:  # the base's landmark (shared code): woken, not built
+				continue
 			assert_null(n.get_script(), "%s: %s is plain scenery" % [hub["id"], n.name])
 			assert_false(n is Area3D, "%s: %s offers nothing to press E on" % [hub["id"], n.name])
 			assert_false(n.is_in_group("interactable") or n.is_in_group("stations"), "%s: %s is no station" % [hub["id"], n.name])
