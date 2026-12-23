@@ -620,9 +620,12 @@ func cell_at(pos: Vector3) -> int:
 	return globe.cell_at(pos)
 
 
+## A line that only tells something ("~ ", as a sleeping landmark's from 11 m off) comes last, here and
+## in interact_prompt: the workbench or a shard standing in its reach keeps E.
 func try_interact(p: Patch) -> void:
 	var ia: Interactables = w.get("interactables")
-	if ia and ia.try_use(p.global_position):
+	var told: bool = ia != null and ia.prompt(p.global_position).begins_with("~ ")
+	if ia and not told and ia.try_use(p.global_position):
 		return
 	var fs: FirstSeed = w.get("first_seed")
 	if fs and fs.near_tin(p.global_position):  # the Settler seed tin in the greenhouse
@@ -649,6 +652,8 @@ func try_interact(p: Patch) -> void:
 				repair_bench()
 		else:
 			open_upgrades()
+	elif told:
+		ia.try_use(p.global_position)
 
 
 func interact_prompt(p: Patch) -> String:
@@ -657,8 +662,9 @@ func interact_prompt(p: Patch) -> String:
 		return ride
 	var ia: Interactables = w.get("interactables")
 	var ip: String = ia.prompt(p.global_position, p.prompt_bill) if ia else ""
-	if ip != "":
+	if ip != "" and not ip.begins_with("~ "):
 		return ip
+	p.prompt_bill.clear()  # the price of what is not offered
 	var fs: FirstSeed = w.get("first_seed")
 	if fs and fs.near_tin(p.global_position):
 		return "seed"
@@ -677,6 +683,8 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
+	if ip != "":
+		return ip
 	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
 
 
