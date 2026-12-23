@@ -1,0 +1,21 @@
+{
+	"_doc": "The true ending's pictures (story/homecoming.gd). worlds: one short picture a world on the way home (story/finish/homecoming_worlds.gd). A globe of radius 100 stands at the origin; eye, look and fov are the camera's, from the start to the end of the picture. sun: towards the light. bright: how strong the light is there. turn: how the globe is turned (degrees), so its best side shows. ship: the rocket's way, from, to and its size. before_s: how long the world is seen as it was; heal_s: how long it takes to become what it is. spring, reach: where Ochre's water rises (in the globe's own space) and how far it runs. extra_at: when its own thing begins to show (seconds), extra_s: how long that takes.",
+	"world_s": 5.3,
+	"dissolve_s": 0.9,
+	"before_s": 1.0,
+	"heal_s": 1.9,
+	"extra_at": 2.2,
+	"extra_s": 1.5,
+	"worlds": [
+		{"id": "verdance", "bright": 1.6, "sun": [-0.9, 0.3, 0.42], "turn": [8, 60, 0], "eye": [[14, 12, 206], [2, 9, 192]], "look": [[14, -6, 0], [8, -8, 0]], "fov": [38, 36],
+			"ship": [[-34, -14, 150], [22, 6, 132]], "ship_size": 0.55},
+		{"id": "ochre", "spring": [-0.2, 0.5, 0.84], "reach": 0.9, "bright": 1.0, "sun": [-0.75, 0.4, 0.42], "turn": [0, 62, 0], "eye": [[-16, 10, 196], [-4, 6, 182]], "look": [[-14, 4, 0], [-8, 2, 0]], "fov": [38, 36],
+			"ship": [[34, 12, 150], [-16, 17, 128]], "ship_size": 0.55},
+		{"id": "tidewell", "bright": 2.0, "sun": [0.6, 0.95, 0.5], "turn": [0, 243, 0], "eye": [[10, 6, 206], [0, 8, 192]], "look": [[2, -6, 0], [5, -8, 0]], "fov": [38, 36],
+			"ship": [[-36, 6, 150], [20, 20, 130]], "ship_size": 0.55},
+		{"id": "rime", "bright": 1.15, "sun": [-0.95, 0.0, 0.0], "turn": [38, 0, 0], "eye": [[0, 60, 200], [-8, 64, 188]], "look": [[-6, 60, 0], [-4, 60, 0]], "fov": [38, 36],
+			"ship": [[30, 34, 150], [-22, 50, 132]], "ship_size": 0.55},
+		{"id": "anvil", "bright": 2.6, "sun": [0.55, 0.5, 0.75], "turn": [0, 0, 0], "eye": [[12, 10, 206], [0, 14, 192]], "look": [[12, 14, 0], [8, 14, 0]], "fov": [38, 36],
+			"ship": [[-36, -4, 150], [20, 16, 130]], "ship_size": 0.55}
+	]
+}

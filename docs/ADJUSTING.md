@@ -729,3 +729,15 @@ res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime
 In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
 `cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
 and the real-input walk `--walk-treasures` (in tools/check_exit.sh).
+
+## The true ending (homecoming)
+`data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
+camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other
+pictures and all lines are in `story/homecoming.gd`; what stands on the sill comes from the save
+(`story/finish/homecoming_shelf.gd`). Look at it without the globe, nothing is saved:
+```
+res://tools/homecoming_preview.tscn -- --fresh --quality=1 --hc-frames=/abs/DIR --hc-every=20 [--hc-part=climb,worlds,dock,vault,shelf,window]
+```
+`--hc-stills=0.4,5` draws only the five worlds at those seconds; `--hc-treasures=none --hc-relics=0`, `--hc-no-juno`
+and `--hc-awake` (launched before all five were clean) show the other saves. Checks: `tests/test_homecoming.gd` and
+`--walk-homecoming --watch-homecoming`.
