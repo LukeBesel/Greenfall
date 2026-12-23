@@ -86,6 +86,7 @@
         1,
         2
       ],
+      "cd_max_m": 90.0,
       "set": {
         "title": "Last shift",
         "body": "We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n\nIf anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n\nSam, B shift",
@@ -127,10 +128,11 @@
     "tidewell": {
       "owner": "Ruth Penhale",
       "cd_sites": [
+        3,
         1,
-        2,
-        3
+        2
       ],
+      "cd_max_m": 90.0,
       "set": {
         "title": "Leave the radio on",
         "body": "The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n\nWe planted mangroves along the south shore. They hold the mud when the tide comes in.\n\nIf you can hear this, the islands are still here.\n\nRuth, Tidewell Light",
@@ -142,6 +144,7 @@
           "site": 0,
           "kind": "keeper_log",
           "reveal": "clean",
+          "max_m": 48.0,
           "name": "Keeper's Log",
           "note": "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.",
           "hint": "Under the trash near Tidewell's first base."
@@ -151,6 +154,7 @@
           "site": 1,
           "kind": "oil_can",
           "reveal": "clean",
+          "max_m": 60.0,
           "name": "Lamp Oil Can",
           "note": "The lamp takes a can a week. Two in a storm.",
           "hint": "Under the trash at Tidewell's second base."
@@ -160,6 +164,7 @@
           "site": 2,
           "kind": "headset",
           "reveal": "clean",
+          "max_m": 60.0,
           "name": "Radio Headset",
           "note": "Channel 9, every hour on the hour. Somebody might be listening.",
           "hint": "Under the trash at Tidewell's third base."
@@ -173,6 +178,7 @@
         2,
         3
       ],
+      "cd_max_m": 90.0,
       "set": {
         "title": "Where the heat went",
         "body": "We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n\nI kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n\nTomas",
@@ -183,6 +189,7 @@
           "id": "thermos",
           "site": 0,
           "kind": "thermos",
+          "max_m": 60.0,
           "reveal": "clean",
           "name": "Thermos",
           "note": "Coffee, black. Up top it goes cold in four minutes, so drink it below.",
@@ -192,6 +199,7 @@
           "id": "mitten",
           "site": 1,
           "kind": "mitten",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "One Mitten",
           "note": "Lost the other one down borehole six. Don't go after it.",
@@ -201,6 +209,7 @@
           "id": "pocket_thermometer",
           "site": 2,
           "kind": "pocket_thermometer",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "Pocket Thermometer",
           "note": "The lake read 31 degrees the year I came. Look at it now.",
@@ -211,10 +220,11 @@
     "anvil": {
       "owner": "Edwin Marsh",
       "cd_sites": [
+        3,
         1,
-        2,
-        3
+        2
       ],
+      "cd_max_m": 90.0,
       "set": {
         "title": "To whoever cleans up",
         "body": "I worked in Accounts for thirty one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n\nI'm asking now. I'm sorry it's late.\n\nThe counting robot in the basement doesn't know the company closed. Please tell it it can stop.\n\nEdwin Marsh",
@@ -225,6 +235,7 @@
           "id": "approved_stamp",
           "site": 0,
           "kind": "approved_stamp",
+          "max_m": 60.0,
           "reveal": "clean",
           "name": "Approved Stamp",
           "note": "I must have used it ten thousand times. I never once read what was under it.",
@@ -234,6 +245,7 @@
           "id": "adding_roll",
           "site": 1,
           "kind": "adding_roll",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "Adding Machine Roll",
           "note": "Every world, added up. The total was always good.",
@@ -243,6 +255,7 @@
           "id": "name_plate",
           "site": 2,
           "kind": "name_plate",
+          "max_m": 90.0,
           "reveal": "clean",
           "name": "Desk Nameplate",
           "note": "E. Marsh, Accounts. Third floor, by the window that doesn't open.",

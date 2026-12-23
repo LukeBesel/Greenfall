@@ -735,6 +735,14 @@
   "pt_BR": "Compre 15 melhorias",
   "zh_CN": "购买 15 项升级"
  },
+ "CDs are hidden at North Quay and the Ore Barge.": {
+  "de": "CDs sind am Nordkai und beim Erzkahn versteckt.",
+  "es": "Hay CD escondidos en el Muelle Norte y la Barcaza de Mineral.",
+  "fr": "Des CD sont cachés au Quai Nord et à la Péniche de Minerai.",
+  "ja": "CDは北の岸壁と鉱石運搬船に隠されている。",
+  "pt_BR": "Há CDs escondidos no Cais Norte e na Barcaça de Minério.",
+  "zh_CN": "CD 藏在北码头和矿石驳船。"
+ },
  "CDs are hidden at North Quay, Corran Rig and the Ore Barge.": {
   "de": "CDs sind am Nordkai, auf Corrans Plattform und beim Erzkahn versteckt.",
   "es": "Hay CD escondidos en el Muelle Norte, la Plataforma de Corran y la Barcaza de Mineral.",
@@ -5054,6 +5062,22 @@
   "ja": "アップグレードタブだよ。シンダーゲートが大きくなれば、仲間も増やせる。",
   "pt_BR": "Aba Melhorias. Um Portão das Cinzas maior mantém uma equipe maior.",
   "zh_CN": "“升级”页签。煤渣门越大，队伍就能越大。"
+ },
+ "Verdance needs Anvil's forge heat for its final 3%.": {
+  "de": "Für die letzten 3 % braucht Verdance die Hitze aus Anvils Schmiede.",
+  "es": "Verdance necesita el calor de la forja de Anvil para el 3% final.",
+  "fr": "Pour restaurer les derniers 3 % de Verdance, il faut la chaleur de la forge d'Anvil.",
+  "ja": "Verdanceの最後の3%を復元するには、Anvilの炉の熱が必要。",
+  "pt_BR": "Verdance precisa do calor da forja de Anvil para os 3% finais.",
+  "zh_CN": "要完成 Verdance 最后3%的修复，需要用到 Anvil 的熔炉热能。"
+ },
+ "Verdance needs Rime's beacon to recover beyond 90%.": {
+  "de": "Mit Rimes Leuchtfeuer kann sich Verdance über 90 % hinaus erholen.",
+  "es": "Verdance necesita la baliza de Rime para superar el 90% de restauración.",
+  "fr": "Pour restaurer Verdance au-delà de 90 %, il faut la balise de Rime.",
+  "ja": "Verdanceの再生率を90%より上げるには、Rimeのビーコンが必要。",
+  "pt_BR": "Verdance precisa do farol de Rime para passar de 90% de restauração.",
+  "zh_CN": "要让 Verdance 的修复进度超过90%，需要用到 Rime 的信标。"
  },
  "WREN can reach you on Anvil.": {
   "de": "WREN kann dich auf Anvil erreichen.",
