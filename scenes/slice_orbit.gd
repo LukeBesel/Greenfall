@@ -1496,7 +1496,7 @@ func unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
 		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause"):
+	elif MenuNav.pressed(event, "pause"):
 		_pause()
 		w.get_viewport().set_input_as_handled()
 	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):

@@ -345,12 +345,12 @@ func _input(event: InputEvent) -> void:
 		if _over_map(event):
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(ACTION) and not event.is_echo():
+	if MenuNav.pressed(event, ACTION):
 		close()
 	elif event.is_action_pressed("open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
 			and page not in ["map", "robots"]:  # the robots' page has Tab for the job
 		go("map")
-	elif event.is_action_pressed(GOALS) and not event.is_echo():
+	elif MenuNav.pressed(event, GOALS):
 		if page == "goals":
 			close()
 		else:
@@ -360,6 +360,8 @@ func _input(event: InputEvent) -> void:
 	elif _pick != "" and event is InputEventJoypadButton and event.is_action("ui_accept"):
 		if event.is_pressed():
 			go(_pick)
+	elif event is InputEventJoypadMotion and (event.is_action(ACTION) or event.is_action(GOALS)):
+		pass  # the rest of the pull that opened Juno, or the way back: with a trigger as her button it turned the page too
 	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 		_trigger(event as InputEventJoypadMotion)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
@@ -374,8 +376,8 @@ func _input(event: InputEvent) -> void:
 
 ## The map is up on its own key: Juno's button and the goals' go straight on from it.
 func _over_map(event: InputEvent) -> bool:
-	var juno := event.is_action_pressed(ACTION)
-	if event.is_echo() or not (juno or event.is_action_pressed(GOALS)):
+	var juno := MenuNav.pressed(event, ACTION)
+	if not (juno or MenuNav.pressed(event, GOALS)):
 		return false
 	var so := _so()
 	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
@@ -428,10 +430,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open or event.is_echo():
 		return
 	var so := _so()
-	if event.is_action_pressed(GOALS):
+	if MenuNav.pressed(event, GOALS):
 		if not open("goals"):
 			return
-	elif not event.is_action_pressed(ACTION):
+	elif not MenuNav.pressed(event, ACTION):
 		return
 	elif so and so.cam and so.cam.lens_view and not so.any_screen_open():
 		so.cam.lens_view = false
