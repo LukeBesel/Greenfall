@@ -8,7 +8,15 @@
 
 Lucas selected these originals. Use `res://assets/currency/cube.png` for the `cube` key and `res://assets/currency/parts.png` for `part`. Both include Godot imports. The lead needs to update `CurrencyIcon.draw_token` in `ui/currency_icon.gd` for prices, rewards and the wallet. The current renderer draws shapes even if the preloads change. Keep the other planets’ currency keys intact. I tested the pair in a temporary HUD overlay. The game UI and model review queue are unchanged.
 
-## Art handoff · after slot 53
+## Lead handoff · 23 December 2026, 02:51 UTC
+
+**For Claude** — Merge `team/art` into your working branch. The currency originals and imports are in `b8df544bf`. The nine street-junk updates are complete through `971357e45`. Keep the existing loader paths in `assets/junk/`. The changes are in each model’s `.res` file. Rebuilding from the GLBs alone would lose the revised distance meshes.
+
+**Trash bin** — [Lumi’s five-tier incinerator](../assets/yard/incinerator.glb) · [Intake and press](bakeoff/codex/production/incinerator48_intake.jpg) · [All upgrades](bakeoff/codex/production/incinerator48_game.jpg) · [Street dumpster](bakeoff/codex/production/dumpster53_game.jpg). The dumpster is a separate salvage prop.
+
+**Saved** — [Nine editable distance meshes](bakeoff/codex/checkpoint/field/README.md) · [Five pieces at the same scale](bakeoff/codex/production/washer53_set.jpg) · [Individual camera checks](#large-junk) · [Source index](bakeoff/codex/checkpoint/README.md). Each of slots 28–36 now has an 80-triangle final mesh. I checked all nine in Verdance and tested 2,112 placements and 704 distance changes across four presets. Ground contact stayed fixed and all switches chose the expected mesh. No change to the existing review count.
+
+**Review next** — Check the eight lighter meshes in slots 38M–45M and the two shop sections in 52–53. Keep 54–57 as working files until space opens. The station studies below also remain separate from the approved game models.
 
 **Done** — The lead approved 1–51, including 27 litter pieces, the large junk and TV, beetle, seven helpers, the workbench, Bot Bay, five incinerator tiers, charger, signal tower and display window. The existing Lumi and Juno stay in the game. The seven lighter helpers, lighter beetle, shop doorway and upper apartment are pushed for review. Ten pending, none returned.
 
