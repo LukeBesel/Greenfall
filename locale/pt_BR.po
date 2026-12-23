@@ -12323,8 +12323,8 @@ msgid "Rat"
 msgstr "Rato"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
-msgstr "Onde: onde o lixo ainda está empilhado."
+msgid "Where: Piled-up trash, and clean towns at night."
+msgstr "Onde: no lixo empilhado e, à noite, em cidades limpas."
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
@@ -25859,6 +25859,9 @@ msgstr "Limpe até o último hexágono. Depois veja a maré subir."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Falta pouco. Quero ver como fica este mar sem nada dentro dele."
+
+#~ msgid "Where: Wherever trash is still piled up."
+#~ msgstr "Onde: onde o lixo ainda está empilhado."
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "Venda três fardos por Gelo"

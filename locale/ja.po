@@ -12294,8 +12294,8 @@ msgid "Rat"
 msgstr "ネズミ"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
-msgstr "場所：ゴミがまだ積もっているところ。"
+msgid "Where: Piled-up trash, and clean towns at night."
+msgstr "場所：積もったゴミの中と、夜のきれいな町。"
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."
@@ -25830,6 +25830,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Where: Wherever trash is still piled up."
+#~ msgstr "場所：ゴミがまだ積もっているところ。"
 
 #~ msgid "Sell three bales for Ice"
 #~ msgstr "ベールを3個売って氷をもらう"

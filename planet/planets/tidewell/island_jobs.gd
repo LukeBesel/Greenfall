@@ -68,7 +68,10 @@ func _state() -> Dictionary:
 	return HubPlan.job_state(_site, str(_step["id"]))
 
 
+## A base woken before it had its job (an older save) shows the work as done.
 func _is_done(k: int) -> bool:
+	if HubPlan.woken(_site):
+		return true
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("done", []):
 		if int(v) == k:  # a loaded save has them as floats
 			return true
@@ -479,7 +482,8 @@ func _dress(k: int) -> void:
 func _dress_dock() -> void:
 	if is_instance_valid(_dock_look):
 		_dock_look.queue_free()
-	_dock_look = props.dock(str(_step["id"]), (_state().get("done", []) as Array).size())
+	var there: int = _nodes.size() if HubPlan.woken(_site) else (_state().get("done", []) as Array).size()
+	_dock_look = props.dock(str(_step["id"]), there)
 	_dock.add_child(_dock_look)
 
 

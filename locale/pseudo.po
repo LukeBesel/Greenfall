@@ -12320,8 +12320,8 @@ msgid "Rat"
 msgstr "[Ŕàţ ~]"
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
-msgstr "[Ŵĥéŕé: Ŵĥéŕévéŕ ţŕàšĥ îš šţîļļ þîļéð ûþ. ~~~~~~~~~~~]"
+msgid "Where: Piled-up trash, and clean towns at night."
+msgstr "[Ŵĥéŕé: Þîļéð-ûþ ţŕàšĥ, àñð çļéàñ ţôŵñš àţ ñîĝĥţ. ~~~~~~~~~~~~~~]"
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap."

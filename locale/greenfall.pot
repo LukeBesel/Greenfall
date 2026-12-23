@@ -12227,7 +12227,7 @@ msgid "Rat"
 msgstr ""
 
 #: data/codex.json:animals.rat.hint
-msgid "Where: Wherever trash is still piled up."
+msgid "Where: Piled-up trash, and clean towns at night."
 msgstr ""
 
 #: data/codex.json:animals.rat.desc
