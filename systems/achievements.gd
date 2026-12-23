@@ -84,6 +84,18 @@ static func best_hub_level() -> int:
 	return best
 
 
+## The curiosities a "curiosities" condition counts, on whichever planet Lumi found them (as the Codex
+## page and the Museum do): "" all of them, "wild" the wilderness ones, or a planet's own.
+static func curiosities(key: String) -> Array[String]:
+	if key != "wild":
+		return Museum.egg_ids(key)
+	var out: Array[String] = []
+	for e: Dictionary in Codex.egg_defs():
+		if str(e.get("where", "")) == "wild":
+			out.append(str(e["id"]))
+	return out
+
+
 ## Current value of an achievement condition (compare with cond.target).
 static func value_of(cond: Dictionary) -> float:
 	var key: String = str(cond.get("key", ""))
@@ -122,7 +134,13 @@ static func value_of(cond: Dictionary) -> float:
 			return float(unlocked_count())
 		"list":
 			var lv: Variant = GameState.flags.get(key, [])
-			return float((lv as Array).size()) if lv is Array else 0.0
+			var n: float = float((lv as Array).size()) if lv is Array else 0.0
+			# The list is one world's, and each planet has one kind of ground: count the planets reached.
+			if key == "biomes_visited":
+				n = maxf(n, float(GameState.stats.get("planets_visited", 1.0)) - 1.0)
+			return n
+		"curiosities":
+			return float(curiosities(key).filter(Codex.kept_curiosity).size())
 	return 0.0
 
 

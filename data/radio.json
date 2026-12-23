@@ -14,6 +14,6 @@
     {"id": "anvil_foundry", "name": "Foundry Heart", "desc": "A dark, groovy forge that learns to hope.", "hint": "Land on Anvil", "cond": {"type": "planet_seen", "key": "anvil", "target": 1}},
     {"id": "anvil_ash", "name": "Ash Choir", "desc": "An eerie choir over brass and embers.", "hint": "A base on Anvil at level 3", "cond": {"type": "planet_level", "key": "anvil", "target": 3}},
     {"id": "anvil_engine", "name": "Red Engine", "desc": "Sub bass and metal hits, the furnaces running clean.", "hint": "A base on Anvil at level 5", "cond": {"type": "planet_level", "key": "anvil", "target": 5}},
-    {"id": "homecoming", "name": "Homecoming", "desc": "The ark's theme, for the journey home.", "hint": "Bring the Cradle home", "cond": {"type": "flag", "key": "cradle_returned", "target": 1}}
+    {"id": "homecoming", "name": "Homecoming", "desc": "The ark's theme, for the journey home.", "hint": "Bring the Cradle home", "cond": {"type": "stat", "key": "homecoming", "target": 1}}
   ]
 }

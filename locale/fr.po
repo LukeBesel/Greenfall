@@ -441,7 +441,7 @@ msgstr "Espace / Échap  passer"
 msgid "Top tier"
 msgstr "Rang max"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:332 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:334 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "Construis la fusée"
 
@@ -449,7 +449,7 @@ msgstr "Construis la fusée"
 msgid "Needs the Rocket Cargo research"
 msgstr "Nécessite la recherche Fret de fusée"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:847
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:851
 msgid "Not enough %s or parts"
 msgstr "Pas assez de %s ou de pièces"
 
@@ -549,31 +549,31 @@ msgstr "Pas encore de presse à balles. Vide ton coffre à la poubelle."
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Plus de déchets en vrac. Appuie sur [%s] pour une balle, puis pose-la sur la balance."
 
-#: fauna/fauna.gd:2517
+#: fauna/fauna.gd:2520
 msgid "E   pet %s"
 msgstr "E   caresser %s"
 
-#: fauna/fauna.gd:2518
+#: fauna/fauna.gd:2521
 msgid "E   pet the cat"
 msgstr "E   caresser le chat"
 
-#: fauna/fauna.gd:2576
+#: fauna/fauna.gd:2579
 msgid "E   scatter crumbs for the birds"
 msgstr "E   lancer des miettes aux oiseaux"
 
-#: fauna/fauna.gd:2624
+#: fauna/fauna.gd:2627
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes ajouté à ta Collection."
 
-#: fauna/fauna.gd:2680
+#: fauna/fauna.gd:2683
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:3090 ui/subtitles.gd:858
+#: fauna/fauna.gd:3093 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
-#: fauna/fauna.gd:3179
+#: fauna/fauna.gd:3182
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Photo prise : %s. Elle est dans ta Collection."
 
@@ -759,7 +759,7 @@ msgstr "Répare le pont du Wend"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Appuie sur {interact} au bout ouest du pont."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4331
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4334
 msgid "Find Parts in trash on the west bank."
 msgstr "Cherche des pièces dans les déchets sur la rive ouest."
 
@@ -1037,7 +1037,7 @@ msgstr "Construis des robots à la baie à robots : %d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Améliore la fusée, puis réveille : %s"
 
-#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:330
+#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:332
 msgid "Wake the %s (%s)"
 msgstr "Réveille : %s (%s)"
 
@@ -1176,7 +1176,7 @@ msgstr "Maintiens %s pour lancer des déchets  ·  %d/%d"
 msgid "Scrap beetle cleared!"
 msgstr "Scarabée ferrailleur vaincu !"
 
-#: planet/sites/sphere_water.gd:422
+#: planet/sites/sphere_water.gd:438
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr "L'eau... je vois le fond. Lumi, quelque chose bouge là-dessous."
 
@@ -2263,11 +2263,11 @@ msgstr "E   Ouvrir l'établi"
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1280
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1429 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -2909,7 +2909,7 @@ msgstr "Plante la dernière graine"
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "Nettoie %d %% de %s (%d %% maintenant)"
 
-#: story/objectives.gd:623 systems/homeward.gd:246
+#: story/objectives.gd:623 systems/homeward.gd:248
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaure %s à %d %% (%d %%)"
 
@@ -2951,7 +2951,7 @@ msgstr "Recherche en cours. Aide à nettoyer l'hexagone suivant."
 msgid "Reward: %s"
 msgstr "Récompense : %s"
 
-#: story/objectives.gd:813 story/objectives.gd:4182
+#: story/objectives.gd:813 story/objectives.gd:4185
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "La fusée attend sur l'aire. La maison est en tête de sa liste."
 
@@ -2985,7 +2985,7 @@ msgid "need %s"
 msgstr "manque %s"
 
 #: story/objectives.gd:1010 story/objectives.gd:1071 story/objectives.gd:1108
-#: story/objectives.gd:1762 story/objectives.gd:4016 story/survey_route.gd:203
+#: story/objectives.gd:1762 story/objectives.gd:4019 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:532
 msgid "Sell bales at the scale for cubes."
 msgstr "Vends des balles à la balance pour gagner des cubes."
@@ -2995,7 +2995,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "Ton équipe peut nettoyer et vendre des balles sans toi."
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4328 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4331 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "Un Haul Bug de la baie à robots peut aussi vendre tes balles."
 
@@ -3009,7 +3009,7 @@ msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces. Vends des balles
 
 #: story/objectives.gd:1047 story/objectives.gd:1050 story/objectives.gd:1055
 #: story/objectives.gd:1073 story/objectives.gd:1112 story/objectives.gd:1198
-#: story/objectives.gd:3922 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3925 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:439
 msgid "Clean new hexes for Parts."
 msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces."
@@ -3027,7 +3027,7 @@ msgstr "Tu peux maintenant construire un deuxième Scoopie à la baie à robots.
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1110 story/objectives.gd:3920 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1110 story/objectives.gd:3923 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "Ramasse des déchets en métal pour obtenir des pièces."
 
@@ -3035,7 +3035,7 @@ msgstr "Ramasse des déchets en métal pour obtenir des pièces."
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "Ramasse du métal pour les pièces. Vends des balles pour les cubes."
 
-#: story/objectives.gd:1142 story/objectives.gd:4319
+#: story/objectives.gd:1142 story/objectives.gd:4322
 msgid "Keep cleaning."
 msgstr "Continue de nettoyer."
 
@@ -3043,7 +3043,7 @@ msgstr "Continue de nettoyer."
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "Tu as de quoi payer la propulsion. Aide ton équipe à nettoyer le prochain hexagone."
 
-#: story/objectives.gd:1165 story/objectives.gd:4329
+#: story/objectives.gd:1165 story/objectives.gd:4332
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Construis un Scoopie dans la baie à robots de %s."
 
@@ -3129,120 +3129,120 @@ msgstr "Nettoie %d hexagones près de %s."
 msgid "Goal complete  ·  %s"
 msgstr "Objectif atteint  ·  %s"
 
-#: story/objectives.gd:2653 story/objectives.gd:4104 story/objectives.gd:4148
+#: story/objectives.gd:2653 story/objectives.gd:4107 story/objectives.gd:4151
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Trop lourd. Achète la Force de levage à l'établi."
 
-#: story/objectives.gd:3355
+#: story/objectives.gd:3358
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "L'éolienne de pompage a une bobine de sustentation de rechange. Ton équipe peut continuer ici."
 
-#: story/objectives.gd:3505
+#: story/objectives.gd:3508
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Presse à balles installée. Remplis ton coffre, puis appuie sur [%s] pour faire une balle."
 
-#: story/objectives.gd:3542 story/objectives.gd:4065 tools/walk_opening.gd:1386
+#: story/objectives.gd:3545 story/objectives.gd:4068 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Ton coffre est plein. Appuie sur [%s] pour faire une balle."
 
-#: story/objectives.gd:3917
+#: story/objectives.gd:3920
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Ramasse du métal pour obtenir des pièces pendant que l'équipe vend les balles."
 
-#: story/objectives.gd:4022
+#: story/objectives.gd:4025
 msgid "Stack another bale or sell at the scale."
 msgstr "Empile une autre balle ou vends à la balance."
 
-#: story/objectives.gd:4023 ui/settings_panel.gd:975
+#: story/objectives.gd:4026 ui/settings_panel.gd:975
 msgid "Carry your bale to the scale by the bin."
 msgstr "Porte ta balle à la balance, près de la poubelle."
 
-#: story/objectives.gd:4038
+#: story/objectives.gd:4041
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "Construis d'abord la poubelle. Sa balance achète tes balles."
 
-#: story/objectives.gd:4040
+#: story/objectives.gd:4043
 msgid "Walk onto the outpost scale to sell."
 msgstr "Monte sur la balance de l'avant-poste pour vendre."
 
-#: story/objectives.gd:4042 tools/walk_travel.gd:492
+#: story/objectives.gd:4045 tools/walk_travel.gd:492
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Porte ta balle à la balance près de la poubelle de cette base."
 
-#: story/objectives.gd:4044
+#: story/objectives.gd:4047
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Rapporte ta balle à la maison : la balance est sous la grande fumée."
 
-#: story/objectives.gd:4066
+#: story/objectives.gd:4069
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "Ton coffre est plein. Construis la poubelle pour le vider."
 
-#: story/objectives.gd:4067
+#: story/objectives.gd:4070
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Ton coffre est plein. Apporte-le à la poubelle."
 
-#: story/objectives.gd:4103 story/objectives.gd:4137
+#: story/objectives.gd:4106 story/objectives.gd:4140
 msgid "Build the workbench on its marked spot first."
 msgstr "Construis d'abord l'établi à son emplacement marqué."
 
-#: story/objectives.gd:4115
+#: story/objectives.gd:4118
 msgid "Your chest is full. %s has a bin too."
 msgstr "Ton coffre est plein. %s a aussi une poubelle."
 
-#: story/objectives.gd:4119
+#: story/objectives.gd:4122
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Porte ta balle jusqu'à %s. Il y a une balance."
 
-#: story/objectives.gd:4123
+#: story/objectives.gd:4126
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Coffre plein. Suis le repère orange jusqu'à la poubelle de cette base."
 
-#: story/objectives.gd:4123
+#: story/objectives.gd:4126
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:4173 ui/list_detail.gd:1053 ui/objective_card.gd:530
+#: story/objectives.gd:4176 ui/list_detail.gd:1053 ui/objective_card.gd:530
 #: ui/objective_card.gd:911
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Ramasse des appareils électroniques et du métal pour trouver des pièces."
 
-#: story/objectives.gd:4183
+#: story/objectives.gd:4186
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Suis le repère orange pour rentrer, vers la colonne de fumée."
 
-#: story/objectives.gd:4191
+#: story/objectives.gd:4194
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Rien à ramasser ici. Va là où il y a plus de déchets."
 
-#: story/objectives.gd:4275
+#: story/objectives.gd:4278
 msgid "Fly to Garden Row"
 msgstr "Vole vers l'Allée des Jardins"
 
-#: story/objectives.gd:4276
+#: story/objectives.gd:4279
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Prends ta fusée pour l'Allée des Jardins. L'éolienne de pompage a une bobine de sustentation de rechange."
 
-#: story/objectives.gd:4286
+#: story/objectives.gd:4289
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Nettoie ici ou vole vers %s pour réveiller une autre base."
 
-#: story/objectives.gd:4397 story/objectives.gd:4469 story/waypoint_badge.gd:121
+#: story/objectives.gd:4400 story/objectives.gd:4472 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4419
+#: story/objectives.gd:4422
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "Le repère doré te guide vers %s. Les indices vert menthe des engrenages et roses des CD sont facultatifs."
 
-#: story/objectives.gd:4458
+#: story/objectives.gd:4461
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Tu es à mi-chemin, Lumi. Ton équipe a vendu un chargement à la base."
 
-#: story/objectives.gd:4462
+#: story/objectives.gd:4465
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Tu es à mi-chemin, Lumi. Je t'entends toujours."
 
-#: story/objectives.gd:4468 ui/rocket_picker.gd:182
+#: story/objectives.gd:4471 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -3506,19 +3506,19 @@ msgstr "J'entends ton équipe depuis l'orbite, Lumi. La balance de la cour vient
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Tu te souviens du premier brin d'herbe, Lumi ? Regarde ta carte maintenant [%s]."
 
-#: systems/achievements.gd:257
+#: systems/achievements.gd:275
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_juno})."
 
-#: systems/achievements.gd:264 ui/subtitles.gd:856
+#: systems/achievements.gd:282 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
-#: systems/achievements.gd:271
+#: systems/achievements.gd:289
 msgid "Codex: %d new entries."
 msgstr "Codex : %d nouvelles entrées."
 
-#: systems/achievements.gd:274
+#: systems/achievements.gd:292
 msgid "Codex entry: %s"
 msgstr "Entrée du Codex : %s"
 
@@ -3949,67 +3949,67 @@ msgstr "+30 Pièces !"
 msgid "Follow the mint light to recover the %s."
 msgstr "Suis la lueur vert menthe pour récupérer cet objet · %s"
 
-#: systems/homeward.gd:243
+#: systems/homeward.gd:245
 msgid "Wake %d old bases on %s to level %d (%d so far)"
 msgstr "Réveille %d anciennes bases sur %s au niveau %d (%d pour l'instant)"
 
-#: systems/homeward.gd:245
+#: systems/homeward.gd:247
 msgid "Restore %s to %d%% (%d%%) or get a base to level %d"
 msgstr "Restaure %s à %d %% (%d %%) ou monte une base au niveau %d"
 
-#: systems/homeward.gd:253
+#: systems/homeward.gd:255
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaure une autre planète à %d %% (record %d %%)"
 
-#: systems/homeward.gd:367
+#: systems/homeward.gd:369
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "Nettoie %d %% des zones des bases (%d %% pour l'instant)"
 
-#: systems/homeward.gd:435
+#: systems/homeward.gd:437
 msgid "Needs %s: found on %s"
 msgstr "Nécessite %s : se trouve sur %s"
 
-#: systems/homeward.gd:635
+#: systems/homeward.gd:637
 msgid "New tech: %s. %s"
 msgstr "Nouvelle techno : %s. %s"
 
-#: systems/homeward.gd:700
+#: systems/homeward.gd:704
 msgid "Needs the %s drive"
 msgstr "Nécessite la propulsion %s"
 
-#: systems/homeward.gd:704
+#: systems/homeward.gd:708
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Pas encore de carte : restaure %s à %d %%"
 
-#: systems/homeward.gd:727
+#: systems/homeward.gd:731
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "Une sauvegarde de %s est encore sur cet ordinateur, mais n'est pas liée à ce profil"
 
-#: systems/homeward.gd:824
+#: systems/homeward.gd:828
 msgid "The Homeward rocket is built"
 msgstr "La fusée du Retour est construite"
 
-#: systems/homeward.gd:827
+#: systems/homeward.gd:831
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Le Cradle doit d'abord répondre (Retour du Cradle)"
 
-#: systems/homeward.gd:832
+#: systems/homeward.gd:836
 msgid "Needs full fuel and power. %s"
 msgstr "Il faut le plein de carburant et d'énergie. %s"
 
-#: systems/homeward.gd:834
+#: systems/homeward.gd:838
 msgid "Needs %d planet relics (%d)"
 msgstr "Nécessite %d reliques planétaires (%d)"
 
-#: systems/homeward.gd:840
+#: systems/homeward.gd:844
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaure d'abord chaque planète (%d %%)"
 
-#: systems/homeward.gd:842
+#: systems/homeward.gd:846
 msgid "Build it at Verdance's Landing Yard"
 msgstr "Construis-la à la Cour d'atterrissage de Verdance"
 
-#: systems/homeward.gd:867
+#: systems/homeward.gd:871
 msgid "Rocket drive built: %s."
 msgstr "Propulsion construite : %s."
 
@@ -4360,7 +4360,7 @@ msgstr "Déjà en file"
 msgid "Queue is full"
 msgstr "File pleine"
 
-#: systems/research.gd:471 systems/research.gd:538
+#: systems/research.gd:471 systems/research.gd:544
 msgid "Research: %s"
 msgstr "Recherche : %s"
 
@@ -4432,23 +4432,27 @@ msgstr "graines par fleur"
 msgid "Counts as one research project"
 msgstr "Compte pour un projet de recherche"
 
-#: systems/research.gd:513
+#: systems/research.gd:503
+msgid "+{amount}% {stat} for all robots"
+msgstr "+{amount} % de {stat} pour tous les robots"
+
+#: systems/research.gd:519
 msgid "Unlocks the %s robot"
 msgstr "Débloque le robot %s"
 
-#: systems/research.gd:515
+#: systems/research.gd:521
 msgid "Unlocks %s seeds"
 msgstr "Débloque les graines : %s"
 
-#: systems/research.gd:517
+#: systems/research.gd:523
 msgid "Unlocks: %s"
 msgstr "Débloque : %s"
 
-#: systems/research.gd:780
+#: systems/research.gd:786
 msgid "New robot plans: %s. %s"
 msgstr "Nouveaux plans de robot : %s. %s"
 
-#: systems/research.gd:785
+#: systems/research.gd:791
 msgid "Research complete: %s."
 msgstr "Recherche terminée : %s."
 
@@ -9836,9 +9840,9 @@ msgstr "Bouffée d'air frais"
 msgid "Filter 500 units of dusty air."
 msgstr "Filtre 500 unités d'air poussiéreux."
 
-#: data/achievements.json:achievements[codex_20].name data/achievements.json:achievements[naturalist].name
-msgid "Naturalist"
-msgstr "Naturaliste"
+#: data/achievements.json:achievements[codex_20].name
+msgid "Well Read"
+msgstr "Grand lecteur"
 
 #: data/achievements.json:achievements[codex_20].desc
 msgid "Fill in 20 codex entries."
@@ -9889,8 +9893,8 @@ msgid "Every Last Secret"
 msgstr "Jusqu'au dernier secret"
 
 #: data/achievements.json:achievements[curio_all].desc
-msgid "Find all 29 curiosities on Verdance."
-msgstr "Trouve les 29 curiosités de Verdance."
+msgid "Find every curiosity on Verdance."
+msgstr "Trouve toutes les curiosités de Verdance."
 
 #: data/achievements.json:achievements[wild_curio].name
 msgid "Off the Beaten Path"
@@ -9905,8 +9909,8 @@ msgid "Wild at Heart"
 msgstr "L'appel du sauvage"
 
 #: data/achievements.json:achievements[wild_curio_all].desc
-msgid "Find all six wilderness curiosities."
-msgstr "Trouve les six curiosités sauvages."
+msgid "Find every wilderness curiosity."
+msgstr "Trouve toutes les curiosités sauvages."
 
 #: data/achievements.json:achievements[biome_1].name
 msgid "Off-Road"
@@ -9921,8 +9925,8 @@ msgid "Postcards From Verdance"
 msgstr "Cartes postales de Verdance"
 
 #: data/achievements.json:achievements[biome_3].desc
-msgid "Visit wilderness bases in three different biomes."
-msgstr "Visite des bases sauvages dans trois biomes différents."
+msgid "Land on three planets beyond Verdance."
+msgstr "Pose-toi sur trois planètes autres que Verdance."
 
 #: data/achievements.json:achievements[campfire].name
 msgid "Sit a While"
@@ -10055,6 +10059,10 @@ msgstr "Clair comme de l'eau de roche"
 #: data/achievements.json:achievements[lake_fish].desc
 msgid "See fish in a clean lake."
 msgstr "Vois des poissons dans un lac propre."
+
+#: data/achievements.json:achievements[naturalist].name
+msgid "Naturalist"
+msgstr "Naturaliste"
 
 #: data/achievements.json:achievements[naturalist].desc
 msgid "Spot 10 different animals."
@@ -14393,24 +14401,24 @@ msgid "Contract Pen"
 msgstr "Stylo de contrat"
 
 #: data/events.json:trinkets[contract_pen].desc
-msgid "Your first contract signed. The pen has a tiny leaf on top."
-msgstr "Ton premier contrat signé. Le stylo a une minuscule feuille au bout."
+msgid "Your first request signed off. The pen has a tiny leaf on top."
+msgstr "Ta première demande signée. Le stylo a une minuscule feuille au bout."
 
 #: data/events.json:trinkets[contract_clipboard].name
 msgid "Foreman's Clipboard"
 msgstr "Porte-bloc du contremaître"
 
 #: data/events.json:trinkets[contract_clipboard].desc
-msgid "Ten contracts done. Every box ticked, every box green."
-msgstr "Dix contrats remplis. Chaque case cochée, chaque case verte."
+msgid "Ten requests done. Every box ticked, every box green."
+msgstr "Dix demandes remplies. Chaque case cochée, chaque case verte."
 
 #: data/events.json:trinkets[contract_crown].name
 msgid "Contractor's Crown"
 msgstr "Couronne du prestataire"
 
 #: data/events.json:trinkets[contract_crown].desc
-msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-msgstr "Vingt-cinq contrats. La couronne est une canette tordue. Tu la portes quand même."
+msgid "Twenty-five requests. The crown is a bent can. You wear it anyway."
+msgstr "Vingt-cinq demandes. La couronne est une canette tordue. Tu la portes quand même."
 
 #: data/events.json:trinkets[capsule_rubber_frog].name
 msgid "Rubber Frog"
@@ -18723,12 +18731,8 @@ msgid "Lucky Clover"
 msgstr "Trèfle porte-bonheur"
 
 #: data/robot_parts.json:parts[lucky_clover].desc
-msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-msgstr "Un trèfle à quatre feuilles qui flotte. Rare : un robot doit en repérer un."
-
-#: data/robot_parts.json:parts[lucky_clover].source.hint
-msgid "Rare salvage find (robots with a good Scan)"
-msgstr "Trouvaille de récup rare (robots avec un bon Scan)"
+msgid "A four-leaf clover that floats."
+msgstr "Un trèfle à quatre feuilles qui flotte."
 
 #: data/robot_parts.json:parts[maker_crest].name
 msgid "Settler Crest"
@@ -25146,6 +25150,30 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "Trouve les 29 curiosités de Verdance."
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "Trouve les six curiosités sauvages."
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "Visite des bases sauvages dans trois biomes différents."
+
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "Ton premier contrat signé. Le stylo a une minuscule feuille au bout."
+
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "Dix contrats remplis. Chaque case cochée, chaque case verte."
+
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "Vingt-cinq contrats. La couronne est une canette tordue. Tu la portes quand même."
+
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "Un trèfle à quatre feuilles qui flotte. Rare : un robot doit en repérer un."
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "Trouvaille de récup rare (robots avec un bon Scan)"
 
 #~ msgid "Distance rolled"
 #~ msgstr "Distance parcourue"

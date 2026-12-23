@@ -73,6 +73,17 @@ static func regions(biome: String) -> Array[String]:
 	return [biome]
 
 
+## The animals a planet of the campaign adds to its ground's own (data/fauna.json "planets"): the tags
+## its bases share, and the ones a single base adds. A globe's junk set names its ground after the
+## planet ("tidewell", "rime"), a tag no species knows, so without this only its coast had animals.
+static func planet_regions(planet: String, hub: int) -> Array[String]:
+	var own: Dictionary = (cfg().get("planets", {}) as Dictionary).get(planet, {})
+	var out: Array[String] = []
+	out.assign(own.get("regions", []))
+	out.append_array((own.get("bases", {}) as Dictionary).get(str(hub), []))
+	return out
+
+
 static func in_region(d: Dictionary, regs: Array) -> bool:
 	for r: Variant in d.get("regions", []):
 		if str(r) in regs:
@@ -104,10 +115,12 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 			return false
 		return not bool(d.get("open_sea", false)) or bool(ctx.get("sea_far", false))
 	if where == "water":
-		if not bool(ctx.get("water", false)) or not bool(ctx.get("clean", false)):
+		if not bool(ctx.get("water", false)):
 			return false
-		if bool(ctx.get("sea", false)):
-			return false  # [wildlife] lake fish, ducks and turtles keep to the lakes
+		if bool(ctx.get("sea", false)):  # [wildlife] lake fish and ducks keep to the lakes; a turtle also swims off a clean shore
+			return bool(d.get("sea_ok", false)) and not bool(ctx.get("sea_far", false)) and (bool(ctx.get("clean", false)) or bool(ctx.get("sea_clean", false)))
+		if not bool(ctx.get("clean", false)):
+			return false
 		return not d.has("near_level") or int(ctx.get("near_level", 0)) >= int(d["near_level"])
 	if bool(ctx.get("water", false)):
 		return false
@@ -155,6 +168,19 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 	return maxi(n, 0)
 
 
+## Share of the land in these contexts that is clean (base yards left out; 1 when there is none).
+static func clean_share(contexts: Array) -> float:
+	var land: int = 0
+	var clean: int = 0
+	for c: Dictionary in contexts:
+		if bool(c.get("water", false)) or bool(c.get("hub", false)):
+			continue
+		land += 1
+		if bool(c.get("clean", false)):
+			clean += 1
+	return float(clean) / float(land) if land > 0 else 1.0
+
+
 ## The district's animals now. contexts: Array of hex contexts; focus_d: hex id -> distance to
 ## Lumi (nearest first); regs: region tags. Returns Array of {sp, hex, n} (hex -1 for district-wide).
 static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, focus_d: Dictionary = {}, clarity: float = 0.0,
@@ -178,7 +204,7 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 			cap -= pairs * 2
 		var used: int = 0
 		if str(d.get("where", "")) == "district":
-			if in_region(d, regs) and time_ok(d, night):
+			if in_region(d, regs) and time_ok(d, night) and clean_share(contexts) >= float(d.get("min_area", 0.0)):
 				var ph: Array = d.get("per_hex", [1, 1])
 				var r := RandomNumberGenerator.new()
 				r.seed = hash([district_seed, sid])

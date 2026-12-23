@@ -47,17 +47,17 @@ HUB_2,Home Improvements,Upgrade the hub.,no,Client,,,,hub_2,gear
 HUB_5,Hub Sweet Hub,Reach hub level 5.,no,Client,,,,hub_5,rocket
 PARTS_10,Magpie,Collect 10 robot parts.,no,Client,,,,parts_10,chip
 AIR,Breath of Fresh Air,Filter 500 units of dusty air.,no,Client,,,,air,wave
-CODEX_20,Naturalist,Fill in 20 codex entries.,no,Client,,,,codex_20,book
+CODEX_20,Well Read,Fill in 20 codex entries.,no,Client,,,,codex_20,book
 LANDMARKS_ALL,Sightseer,Visit every kind of landmark.,no,Client,,,,landmarks_all,map
 ACH_25,Overachiever,Unlock 25 achievements.,no,Client,,,,ach_25,trophy
-CURIO_5,Nosy Parker,Find 5 curiosities.,no,Client,EGGS_FOUND,0,5,curio_5,star
-CURIO_15,Cabinet of Curiosities,Find 15 curiosities.,no,Client,EGGS_FOUND,0,15,curio_15,star
+CURIO_5,Nosy Parker,Find 5 curiosities.,no,Client,,,,curio_5,star
+CURIO_15,Cabinet of Curiosities,Find 15 curiosities.,no,Client,,,,curio_15,star
 MUSEUM_COMPLETE,For Whoever Comes Next,Fill every plinth in the Museum.,no,Client,,,,museum_complete,star
-CURIO_ALL,Every Last Secret,Find all 29 curiosities on Verdance.,no,Client,EGGS_FOUND,0,29,curio_all,trophy
+CURIO_ALL,Every Last Secret,Find every curiosity on Verdance.,no,Client,,,,curio_all,trophy
 WILD_CURIO,Off the Beaten Path,Find a curiosity that only lives in the wilderness.,no,Client,,,,wild_curio,map
-WILD_CURIO_ALL,Wild at Heart,Find all six wilderness curiosities.,no,Client,,,,wild_curio_all,map
+WILD_CURIO_ALL,Wild at Heart,Find every wilderness curiosity.,no,Client,,,,wild_curio_all,map
 BIOME_1,Off-Road,Land at a wilderness base.,no,Client,,,,biome_1,rocket
-BIOME_3,Postcards From Verdance,Visit wilderness bases in three different biomes.,no,Client,,,,biome_3,rocket
+BIOME_3,Postcards From Verdance,Land on three planets beyond Verdance.,no,Client,,,,biome_3,rocket
 CAMPFIRE,Sit a While,Rekindle the last campfire.,yes,Client,,,,campfire,flower
 BLOOM_MEADOW,First Meadow,Reach 25 Thriving hexes across Verdance.,no,Client,,,,bloom_meadow,flower
 BLOOM_DISTRICT,A District in Bloom,Make 60% of the land round one base fully green.,no,Client,,,,bloom_district,tree
@@ -102,3 +102,15 @@ EXTRAS_RADIO_ALL,Full Rotation,Unlock every song on the base radio.,no,Client,,,
 EXTRAS_ALBUM_4,Then and Now,Collect 4 pictures in the photo album.,no,Client,,,,extras_album_4,map
 EXTRAS_RETIRE_1,Happy Retirement,Retire a robot to the nursery garden.,no,Client,,,,extras_retire_1,bot
 EXTRAS_VISITS_5,Garden Party,Say hi to the nursery caretakers 5 times.,no,Client,,,,extras_visits_5,flower
+TRAIL_CAT_FRIEND_1,Room for Two,Choose a pet to walk with Lumi.,no,Client,,,,trail_cat_friend_1,heart
+TRAIL_CAT_STYLED_1,A Perfect Fit,Give your pet a hat from Juno’s collection.,no,Client,,,,trail_cat_styled_1,star
+TRAIL_CDS_FOUND_3,Road Trip Mix,Find three CDs.,no,Client,,,,trail_cds_found_3,wave
+TRAIL_GLIM_SCANS_10,Second Pair of Eyes,Scan ten times with Juno.,no,Client,,,,trail_glim_scans_10,map
+TRAIL_LUMI_LEVELS_10,Growing Up,Help Lumi level up ten times.,no,Client,,,,trail_lumi_levels_10,star
+TRAIL_BELLFORD_BRIDGE_1,Meet Me Halfway,Repair the Bellford bridge.,no,Client,,,,trail_bellford_bridge_1,map
+TRAIL_HUBS_WOKEN_3,Lights in the Windows,Wake three bases.,no,Client,,,,trail_hubs_woken_3,bot
+TRAIL_PLANET_FLIGHTS_5,Frequent Flyer,Take five flights between planets.,no,Client,,,,trail_planet_flights_5,rocket
+TRAIL_HEXES_RESTORED_100,A Hundred Little Gardens,Restore 100 hexes.,no,Client,HEXES_RESTORED,0,100,trail_hexes_restored_100,flower
+TRAIL_HEXES_RESTORED_1000,A Greener Horizon,"Restore 1,000 hexes.",no,Client,HEXES_RESTORED,0,1000,trail_hexes_restored_1000,flower
+TRAIL_RESCUE,A Helping Hand,Free a stuck cleaner by walking up to it.,no,Client,,,,trail_rescue,heart
+TRAIL_CAT_WALK,Four Paws on Tour,Walk 1 km together with a pet.,no,Client,,,,trail_cat_walk,heart

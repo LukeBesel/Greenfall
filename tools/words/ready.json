@@ -8310,5 +8310,77 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
+ },
+ "Well Read": {
+  "de": "Belesen",
+  "es": "Gran lector",
+  "fr": "Grand lecteur",
+  "ja": "読書家",
+  "pt_BR": "Leitor voraz",
+  "zh_CN": "博览群书"
+ },
+ "Find every curiosity on Verdance.": {
+  "de": "Finde alle Kuriositäten auf Verdance.",
+  "es": "Encuentra todas las curiosidades de Verdance.",
+  "fr": "Trouve toutes les curiosités de Verdance.",
+  "ja": "Verdanceの珍品をすべて見つける。",
+  "pt_BR": "Encontre todas as curiosidades de Verdance.",
+  "zh_CN": "找到 Verdance 上的全部奇物。"
+ },
+ "Find every wilderness curiosity.": {
+  "de": "Finde alle Wildnis-Kuriositäten.",
+  "es": "Encuentra todas las curiosidades de las tierras salvajes.",
+  "fr": "Trouve toutes les curiosités sauvages.",
+  "ja": "荒野の珍品をすべて見つける。",
+  "pt_BR": "Encontre todas as curiosidades selvagens.",
+  "zh_CN": "找到全部荒野奇物。"
+ },
+ "Land on three planets beyond Verdance.": {
+  "de": "Lande auf drei Planeten außer Verdance.",
+  "es": "Aterriza en tres planetas además de Verdance.",
+  "fr": "Pose-toi sur trois planètes autres que Verdance.",
+  "ja": "Verdance以外の3つの惑星に着陸する。",
+  "pt_BR": "Pouse em três planetas além de Verdance.",
+  "zh_CN": "降落在 Verdance 以外的三个星球上。"
+ },
+ "Your first request signed off. The pen has a tiny leaf on top.": {
+  "de": "Dein erster abgezeichneter Auftrag. Der Stift hat ein winziges Blatt obendrauf.",
+  "es": "Tu primer encargo firmado. El bolígrafo tiene una hojita en la punta.",
+  "fr": "Ta première demande signée. Le stylo a une minuscule feuille au bout.",
+  "ja": "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。",
+  "pt_BR": "Seu primeiro pedido assinado. A caneta tem uma folhinha na ponta.",
+  "zh_CN": "你签下的第一份委托。笔顶有一片小小的叶子。"
+ },
+ "Ten requests done. Every box ticked, every box green.": {
+  "de": "Zehn Aufträge erledigt. Jedes Kästchen abgehakt, jedes Kästchen grün.",
+  "es": "Diez encargos hechos. Cada casilla marcada, cada casilla en verde.",
+  "fr": "Dix demandes remplies. Chaque case cochée, chaque case verte.",
+  "ja": "依頼を10件達成。どの項目もチェック済み、どの項目も緑。",
+  "pt_BR": "Dez pedidos feitos. Cada caixa marcada, cada caixa verde.",
+  "zh_CN": "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+ },
+ "Twenty-five requests. The crown is a bent can. You wear it anyway.": {
+  "de": "Fünfundzwanzig Aufträge. Die Krone ist eine verbogene Dose. Du trägst sie trotzdem.",
+  "es": "Veinticinco encargos. La corona es una lata doblada. Te la pones igualmente.",
+  "fr": "Vingt-cinq demandes. La couronne est une canette tordue. Tu la portes quand même.",
+  "ja": "依頼25件。王冠は曲がった缶。それでもかぶる。",
+  "pt_BR": "Vinte e cinco pedidos. A coroa é uma lata torta. Você usa mesmo assim.",
+  "zh_CN": "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+ },
+ "A four-leaf clover that floats.": {
+  "de": "Ein schwebendes vierblättriges Kleeblatt.",
+  "es": "Un trébol de cuatro hojas que flota.",
+  "fr": "Un trèfle à quatre feuilles qui flotte.",
+  "ja": "ふわふわ浮かぶ四つ葉のクローバー。",
+  "pt_BR": "Um trevo de quatro folhas que flutua.",
+  "zh_CN": "一片漂浮的四叶草。"
+ },
+ "+{amount}% {stat} for all robots": {
+  "de": "+{amount} % {stat} für alle Roboter",
+  "es": "+{amount} % de {stat} para todos los robots",
+  "fr": "+{amount} % de {stat} pour tous les robots",
+  "ja": "全ロボットの{stat} +{amount}%",
+  "pt_BR": "+{amount}% de {stat} para todos os robôs",
+  "zh_CN": "所有机器人的{stat} +{amount}%"
  }
 }
