@@ -8532,6 +8532,10 @@ msgstr "変更は自動で保存されます。"
 msgid "Reset to defaults"
 msgstr "初期設定に戻す"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "全体の音量"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "画質プリセット"
