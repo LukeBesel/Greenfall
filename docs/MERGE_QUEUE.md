@@ -1,17 +1,17 @@
 # Merge queue: which pull request waits on what
 
-Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 19:04 UTC. GitHub is right where the two differ.
+Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 19:20 UTC. GitHub is right where the two differ.
 
 Only the lead pushes `team/lead` and builds the apps. Batches are put together and tested before that. Each batch holds the one before it.
 
 | Batch | Branch | Holds | State |
 |---|---|---|---|
-| Seventeen | `team/batch-seventeen` | PRs 285, 222, 287, 276, 228, 288, 289, 290 | in `team/lead` |
-| Eighteen | `team/next-batch` | PRs 291, 281, the newest texts of 222, `team/looks-one` | unit set passed; play-throughs running. Goes to the lead as part of nineteen |
-| Nineteen | `team/batch-nineteen` | PRs 292, 293, 268 | unit set passed (4,794 tests); play-throughs running. Not run on a Mac. Anvil's story after base 16 not yet played to its end |
-| Twenty | `team/batch-twenty` | PRs 294, 295, and the fixes `team/bug-hunt-landmark-bale`, `-two-robots`, `-order-price`, `-design-cards-title`, `-far-visitor`, `-curiosity-count` | merged; tested as part of twenty-two |
-| Twenty-one | `team/batch-twenty-one` | PRs 297, 298, 299, `team/looks-two` | merged; tested as part of twenty-two |
-| Twenty-two | `team/batch-twenty-two` | PRs 300 to 317 (every text in the game, seven languages) | merged, full tests running |
+| Seventeen to nineteen | `team/batch-nineteen` | PRs 285, 222, 287, 276, 228, 288, 289, 290, 291, 281, 292, 293, 268, `team/looks-one` | in `team/lead`. Anvil's story after base 16 not yet played to its end |
+| Twenty | `team/batch-twenty` | PRs 294, 295, six fixes from `team/bug-hunt-*` | tested as part of twenty-three |
+| Twenty-one | `team/batch-twenty-one` | PRs 297, 298, 299, `team/looks-two` | tested as part of twenty-three |
+| Twenty-two | `team/batch-twenty-two` | PRs 300 to 317 (every text in the game) | tested as part of twenty-three |
+| Twenty-three | `team/batch-twenty-three` | PR 318 (Planet 1 testers) | full tests running |
+| Twenty-four | `team/batch-twenty-four` | next finished work | open |
 
 ## Not in a batch yet
 
