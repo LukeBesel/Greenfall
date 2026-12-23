@@ -22,8 +22,15 @@ class Mission extends Objectives:
 	func guide_off() -> bool:
 		return false
 
+	var metal := -1
+
 	func parts_metal() -> int:
-		return -1
+		return metal
+
+
+class Pilot extends Patch:
+	func _ready() -> void:
+		pass
 
 
 class Yard extends Node3D:
@@ -122,6 +129,24 @@ func test_only_an_asked_scan_puts_the_guide_light_out() -> void:
 	assert_eq(director.do_scan(true), 1)
 	light._process(0.02)
 	assert_false(light.visible)
+
+
+func test_only_an_asked_scan_holds_the_tip_about_metal() -> void:
+	var pilot := Pilot.new()
+	pilot.process_mode = Node.PROCESS_MODE_DISABLED
+	yard.add_child(pilot)
+	pilot.position = yard.patch.position
+	yard.patch = pilot
+	yard.objectives.metal = Economy.junk_ids.find("metal")
+	director.scan.field.piece_type.append(yard.objectives.metal)
+	assert_true(director.parts_scan_ready(yard.objectives))
+	assert_eq(director.do_scan(false), 1)
+	director._cooldown = 0.0
+	assert_true(director.scan.active())
+	assert_true(director.parts_scan_ready(yard.objectives), "his own ping leaves the tip ready")
+	assert_eq(director.do_scan(true), 1)
+	director._cooldown = 0.0
+	assert_false(director.parts_scan_ready(yard.objectives), "the player is looking at a scan already")
 
 
 func test_auto_scan_waits_for_a_film_and_for_the_map() -> void:

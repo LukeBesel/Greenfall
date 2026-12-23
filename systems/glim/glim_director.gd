@@ -407,7 +407,7 @@ static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 
 
 func parts_scan_ready(ob: Objectives) -> bool:
-	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.active() or _blocked():
+	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.holds_guide() or _blocked():
 		return false
 	var metal := ob.parts_metal()
 	if metal < 0 or world.get("bot") != null:
