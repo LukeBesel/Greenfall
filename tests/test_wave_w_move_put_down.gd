@@ -7,6 +7,7 @@ const R: float = 1840.0
 var lumi: Patch
 var _yard: Node3D
 var _was: float
+var _put_at: Vector3  # the last bale put down, from Lumi
 
 
 func before_each() -> void:
@@ -70,6 +71,7 @@ func _put_down() -> Vector3:
 	lumi.world = null
 	var at: Vector3 = (c.get_meta(Patch.DROP_POSE) as Transform3D).origin
 	c.free()
+	_put_at = at - from
 	return Vector3((at - from).dot(fwd), at.length() - R, (at - from).slide(Vector3.UP).length())
 
 
@@ -110,6 +112,20 @@ func test_the_houses_and_fences_between_the_bases_are_walls_too() -> void:
 			assert_lt(at.x + _size() * 0.5, 0.85, "%.1f m high, %.2f m deep: on his side" % [high, deep])
 			assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03, "on the ground")
 			_yard.get_child(1).free()
+
+
+## Between two houses, 1.3 m apart, and he looks 23 degrees past the gap's line: straight ahead is the
+## one house, 46 degrees round the other.
+func test_in_a_gap_he_looks_into_askew_it_goes_along_the_gap() -> void:
+	for askew: float in [0.4, -0.4]:
+		for side: float in [PI * 0.5, -PI * 0.5]:
+			_box(Vector3(6, 4, 3), 0.65 + 1.5, 2.0, PhysLayers.WORLD, true, askew + side)
+		var at: Vector3 = await _put_down()
+		var across: float = absf(_put_at.dot(lumi.forward().rotated(Vector3.UP, askew + PI * 0.5)))
+		assert_lt(across + _size() * 0.5, 0.65, "clear of both houses (%.1f)" % askew)
+		assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03, "on the ground")
+		_yard.get_child(1).free()
+		_yard.get_child(1).free()
 
 
 ## Nowhere to put it: on top of what stands ahead, as before, not inside it.

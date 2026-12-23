@@ -1785,7 +1785,8 @@ func _put_down_spot(size: float) -> Vector3:
 	var ahead: Vector3 = _on_top_of(front, size, 2.5)
 	if _from_above(front).get("collider") is JunkCube:
 		return ahead
-	for turn: float in [0.0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, PI]:
+	# Steps of 0.4: twice as wide, none of them led along a gap between two houses he looked into askew.
+	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0, 2.4, -2.4, 2.8, -2.8, PI]:
 		for m: float in [1.25, 0.95]:
 			var dest: Vector3 = _on_top_of(global_position + forward().rotated(up(), turn) * m, size)
 			if _bale_fits(dest, size):
