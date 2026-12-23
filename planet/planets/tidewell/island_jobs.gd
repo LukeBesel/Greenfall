@@ -110,6 +110,7 @@ func _leave() -> void:
 	_dock_look = null
 	_load = null
 	if is_instance_valid(_play):
+		_play.set_process(false)  # its turn in this frame is still to come, and its base is no longer the one asked
 		_play.queue_free()
 	_play = null
 

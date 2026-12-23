@@ -74,15 +74,15 @@ func nearest(pos: Vector3) -> Dictionary:
 		var n: Node3D = nv
 		if not n.is_inside_tree() or not n.is_visible_in_tree():  # [camp] hidden parents (unbuilt yard builds) too
 			continue
-		var en: Callable = e["enabled"]
-		if en.is_valid() and not bool(en.call()):
-			continue
 		var d: float = Vector2(n.global_position.x - pos.x, n.global_position.z - pos.z).length()
 		if JunkCube.planet_radius > 0.0:  # [orbB] round planet: distance along the ground
 			var dv: Vector3 = n.global_position - pos
 			var u: Vector3 = pos.normalized()
 			d = (dv - u * dv.dot(u)).length()
 		if d >= float(e["r"]):
+			continue
+		var en: Callable = e["enabled"]  # after the distance: some of them count a whole base's hexes
+		if en.is_valid() and not bool(en.call()):
 			continue
 		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
 		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.
