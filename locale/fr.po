@@ -65,27 +65,31 @@ msgstr "Base niveau %d requise"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:354 autoload/SaveManager.gd:395 ui/pause_menu.gd:234
+#: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
 msgid "The game could not be saved. Check for free disk space."
 msgstr "La partie n'a pas pu être sauvegardée. Vérifie qu'il reste de l'espace disque."
 
-#: autoload/SaveManager.gd:396 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:421 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Continuer à jouer"
 
-#: autoload/SaveManager.gd:396 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:421 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "Quitter sans sauvegarder"
 
-#: autoload/SaveManager.gd:516
+#: autoload/SaveManager.gd:541
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Un fichier de sauvegarde était endommagé et n'a pas pu être ouvert. Il est conservé, et une nouvelle partie a commencé."
 
-#: autoload/SaveManager.gd:517
+#: autoload/SaveManager.gd:542
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "Un fichier de sauvegarde était endommagé. La copie précédente a été chargée et le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:529
+#: autoload/SaveManager.gd:548
+msgid "A save file was missing. The copy saved before it was loaded."
+msgstr "Un fichier de sauvegarde manquait. La copie précédente a été chargée."
+
+#: autoload/SaveManager.gd:558
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "Cette sauvegarde vient d'une version plus récente du jeu : il peut en manquer une partie ici. Une copie est conservée."
 

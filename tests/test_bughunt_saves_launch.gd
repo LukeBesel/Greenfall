@@ -74,3 +74,33 @@ func test_a_profile_from_a_newer_version_is_kept_aside() -> void:
 	CradleMode.save_profile()
 	var kept := SaveManager.read_dict("%s.v%d" % [CradleMode.profile_path(), CradleMode.PROFILE_VERSION + 1])
 	assert_eq(int(kept.get("new_thing", 0)), 5)
+
+
+## The world's file is gone but its backup is whole: the title said "Empty slot" and PLAY started a
+## new game, which erased the backup too.
+func test_a_missing_save_comes_back_from_its_backup() -> void:
+	GameState.add_currency("cubes", BigNum.from_float(77.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+	var path := SaveManager.slot_path()
+	DirAccess.remove_absolute(path)
+	SaveManager._from_backup = SaveManager.restore_missing(SaveManager.save_dir())  # as at a start
+	assert_true(ProfileSlots.played(1), "the title offers Continue")
+	GameState.new_game()
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 77.0, 0.01)
+	assert_eq(SaveManager.damage_notice, tr("A save file was missing. The copy saved before it was loaded."))
+	assert_eq(SaveManager.restore_missing(SaveManager.save_dir()).size(), 0, "a save that is there is left alone")
+
+
+func test_an_erased_game_is_not_put_back_from_a_backup() -> void:
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+	var bak := SaveManager.slot_path() + SaveManager.BACKUP_EXT
+	var bytes := FileAccess.get_file_as_bytes(bak)
+	SaveManager.delete_save()
+	var f := FileAccess.open(bak, FileAccess.WRITE)  # as a cloud or a backup tool would bring it back
+	f.store_buffer(bytes)
+	f.close()
+	assert_eq(SaveManager.restore_missing(SaveManager.save_dir()).size(), 0)
+	assert_false(SaveManager.has_save())
