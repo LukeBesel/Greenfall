@@ -2274,17 +2274,18 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 		_job_near_t = _now()
 		_job_path.clear()
 	var near: float = 3.2 if spot.has("dock") else 2.2  # how close E reaches it
+	var walks: bool = away > (12.0 if spot.has("hex") else near)  # else he is at work on its hex
 	if away < _job_best - 1.0:
 		_job_best = away
 		_job_near_t = _now()
-	elif away > near and _now() - _job_near_t > 10.0:  # a deck or a building in between: look for the way round
+	elif walks and _now() - _job_near_t > 10.0:  # a deck or a building in between: look for the way round
 		_job_near_t = _now()
 		_job_best = away
 		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at)
 	while not _job_path.is_empty() and _job_path[0].distance_to(p.global_position) < 0.9:
 		_job_path.pop_front()
 		_job_near_t = _now()
-	if not _job_path.is_empty() and away > near:
+	if not _job_path.is_empty() and walks:
 		_set_task("far_job")
 		_go_raw(p, _job_path[0], 0.3)
 		return true
