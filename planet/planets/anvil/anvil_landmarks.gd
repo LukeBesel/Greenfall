@@ -941,7 +941,7 @@ static func _steam_shovel(c: AnvilOutskirts.Ctx) -> void:
 	var kt: Transform3D = Transform3D(ht.basis, Vector3(bucket.x, 0.0, bucket.z))
 	b.add("iron", AnvilHubs.prism(PackedVector2Array([Vector2(-0.8, 0.05), Vector2(0.65, 0.0), Vector2(0.95, 1.35), Vector2(-0.75, 1.3)]), 1.6), kt)
 	c.bx("soot", Vector3(1.4, 0.03, 1.3), kt * x(Vector3(0.05, 1.33, 0), Vector3(0, 0, 1.6)))
-	for k8: int in 4:
+	for k8: int in (0 if c.far else 4):
 		c.bx("dark_steel", Vector3(0.5, 0.12, 0.16), kt * x(Vector3(1.1, 1.38, -0.6 + k8 * 0.4), Vector3(0, 0, 24)))
 	b.add("slag", AnvilLandKit.mound(2), _sc(Vector3(bucket.x + 0.9, -0.1, bucket.z), Vector3(1.6, 0.8, 1.5), 0.4), 0.5, 0.0)
 	if c.restored:
