@@ -25,3 +25,39 @@ func test_a_piece_reads_and_keeps_its_own_state() -> void:
 	assert_eq(int(GameState.flags["rime_fun_test_piece"]["met"]), 2)
 	GameState.flags.erase("rime_fun_test_piece")
 	piece.free()
+
+
+class Passing extends "res://planet/planets/rime/fun/piece.gd":
+	var began: int = 0
+	func _init() -> void:
+		event = true
+		ready_ = true
+	func quiet() -> bool:
+		return false
+	func can_start() -> bool:
+		return true
+	func start() -> bool:
+		began += 1
+		return true
+
+
+func test_passing_pieces_take_turns() -> void:
+	var fun: Node3D = Fun.new()
+	var two: Array[Node3D] = [Passing.new(), Passing.new()]
+	for i: int in 2:
+		var id: String = "p%d" % i
+		fun.get("pieces")[id] = two[i]
+		fun.add_child(two[i])
+		two[i].connect("ended", fun.get("_on_ended").bind(id))
+	fun.call("_process", 100.0)
+	assert_eq(fun.get("passing"), "", "quiet at first")
+	fun.call("_process", 200.0)
+	assert_eq(fun.get("passing"), "p0")
+	fun.call("_process", 9999.0)
+	assert_eq(int(two[1].get("began")), 0, "one at a time")
+	two[0].emit_signal("ended", true)
+	fun.call("_process", 10.0)
+	assert_eq(fun.get("passing"), "", "and some minutes apart")
+	fun.call("_process", 9999.0)
+	assert_eq(fun.get("passing"), "p1", "then the other one")
+	fun.free()

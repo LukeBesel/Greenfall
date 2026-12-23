@@ -6,7 +6,16 @@ extends Node3D
 const DIR: String = "res://planet/planets/rime/fun/"
 const PIECES: Array[String] = ["snow_bots", "geysers", "sky_ice", "lights", "ice_blocks", "iced_bot", "ice_song"]
 
+## The passing pieces come one at a time, some minutes of play apart, the one that was longest ago first.
+const FIRST_S: float = 240.0
+const GAP_S: Vector2 = Vector2(300.0, 480.0)
+const ASK_S: float = 4.0  # between two looks when none could begin
+
 var pieces: Dictionary = {}  # id -> its node
+var passing: String = ""     # the piece that is on now
+var recent: Array[String] = []
+
+var _next: float = FIRST_S
 
 
 func _init() -> void:
@@ -24,8 +33,40 @@ func setup(ctx: Dictionary, land: Node3D) -> void:
 		piece.call("setup", id, ctx, land)
 		add_child(piece)
 		pieces[id] = piece
+		piece.connect("ended", _on_ended.bind(id))
 	if DevHooks.has("rime-fun"):
 		_dev.call_deferred(DevHooks.get_s("rime-fun", ""))
+
+
+func _process(delta: float) -> void:
+	if passing != "" or Loader.active:
+		return
+	_next -= delta
+	if _next > 0.0:
+		return
+	_next = ASK_S
+	if _other_event():
+		return
+	var able: Array[String] = startable()
+	able.sort_custom(func(a: String, b: String) -> bool: return recent.find(a) < recent.find(b))
+	for id: String in able:
+		if start(id):
+			return
+
+
+## The world's own events (systems/events.gd) and ours don't come together.
+func _other_event() -> bool:
+	for p: Node3D in pieces.values():
+		var world: Node = p.get("world")
+		var events: Variant = world.get("events") if world != null else null
+		return events is WorldEvents and not (events as WorldEvents).active.is_empty()
+	return false
+
+
+func _on_ended(_handled: bool, id: String) -> void:
+	if id == passing:
+		passing = ""
+		_next = randf_range(GAP_S.x, GAP_S.y)
 
 
 ## The passing pieces that could begin now.
@@ -39,7 +80,16 @@ func startable() -> Array[String]:
 
 
 func start(id: String) -> bool:
-	return pieces.has(id) and bool(pieces[id].call("start"))
+	if not pieces.has(id):
+		return false
+	passing = id  # before start(): a piece may end at once
+	if not bool(pieces[id].call("start")):
+		passing = ""
+		return false
+	recent.erase(id)
+	recent.append(id)
+	print("[rime-fun] %s begins" % id)
+	return true
 
 
 func _dev(id: String) -> void:

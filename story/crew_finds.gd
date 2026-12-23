@@ -279,6 +279,8 @@ func _release() -> void:
 # --- Where --------------------------------------------------------------------------------------------
 
 func _share() -> float:
+	if DevHooks.has("crew-finds"):  # dev: --crew-finds=0.5 as if the planet were that clean
+		return DevHooks.get_f("crew-finds", 1.0)
 	var so: Node = world.get("orbit")
 	var globe: OrbitPlanet = so.get("globe") as OrbitPlanet if so != null else null
 	return globe.site_manager.planet_fraction() if globe != null and globe.site_manager != null else 0.0
