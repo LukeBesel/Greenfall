@@ -585,7 +585,7 @@ func tend(lumi: Vector3) -> void:
 
 
 func _process(delta: float) -> void:
-	_step(minf(delta, 0.1))
+	_step(minf(delta, 0.25))
 
 
 func _step(delta: float) -> void:
@@ -764,8 +764,9 @@ class Legs extends InputSource:
 ## wrong note and one look at the vane are part of it.
 func demo(preview: Node) -> void:
 	await preview.call("go", _f * Vector3(0, 0, -6.0))
-	for i: int in N:
-		await _walk(preview, front(i))
+	if not DevHooks.has("ochre-moment-shots"):
+		for i: int in N:
+			await _walk(preview, front(i))
 	for i: int in FALLEN:
 		await _walk(preview, front(i))
 		await preview.call("press")
@@ -818,6 +819,10 @@ func _watch(preview: Node, shots: bool) -> Array[int]:
 ## On his own wheels, so a way that is shut shows here.
 func _walk(preview: Node, to: Vector3) -> void:
 	var lumi: Patch = all.world.get("patch") as Patch
+	if DevHooks.has("ochre-moment-shots"):  # drawing is slow: no walks in between
+		lumi.place_on_sphere(to + _f.basis.y * 0.6, _f.basis.z)
+		await preview.call("wait", 0.6)
+		return
 	var own: InputSource = lumi.input
 	var legs := Legs.new()
 	lumi.input = legs
