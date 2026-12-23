@@ -14800,7 +14800,8 @@ msgstr "Säubere 20 Hexfelder"
 msgid "Upgrade the base to level 3"
 msgstr "Verbessere die Basis auf Stufe 3"
 
-#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/tidewell/route.json:objectives[tw_base3].short
+#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/rime/route.json:objectives[rime_base3].short
+#: data/planets/tidewell/route.json:objectives[tw_base3].short
 msgid "Base to level 3"
 msgstr "Basis auf Stufe 3"
 
@@ -14808,7 +14809,7 @@ msgstr "Basis auf Stufe 3"
 msgid "Upgrade the base to level 4"
 msgstr "Verbessere die Basis auf Stufe 4"
 
-#: data/goals.json:goals[base_4].short
+#: data/goals.json:goals[base_4].short data/planets/rime/route.json:objectives[rime_base4].short
 msgid "Base to level 4"
 msgstr "Basis auf Stufe 4"
 
@@ -14837,7 +14838,7 @@ msgstr "Rakete auf Mk III"
 msgid "Upgrade the base to level 5"
 msgstr "Verbessere die Basis auf Stufe 5"
 
-#: data/goals.json:goals[base_5].short
+#: data/goals.json:goals[base_5].short data/planets/rime/route.json:goals[rime_base_5].short
 msgid "Base to level 5"
 msgstr "Basis auf Stufe 5"
 
@@ -15866,7 +15867,7 @@ msgstr "Leere dein Brustfach an der Tonne, um Würfel zu verdienen."
 msgid "With a Baler, you can pack each load on the spot, Lumi."
 msgstr "Mit der Ballenpresse kannst du jede Ladung gleich vor Ort pressen, Lumi."
 
-#: data/objectives.json:objectives[power].text data/planets/tidewell/route.json:objectives[tw_salt].short
+#: data/objectives.json:objectives[power].text data/planets/rime/route.json:objectives[rime_ice].short data/planets/tidewell/route.json:objectives[tw_salt].short
 msgid "Sell 3 bales"
 msgstr "Verkauf 3 Ballen"
 
@@ -16517,6 +16518,14 @@ msgstr "Lagermast"
 msgid "Home on Rime. The camp, the workbench and the first robots."
 msgstr "Deine Basis auf Rime. Das Lager, die Werkbank und die ersten Roboter."
 
+#: data/planets.json:rime.hubs[drill_camp].reason
+msgid "The rocket's pad on Rime. Every heat pipe on this moon starts at this camp."
+msgstr "Der Landeplatz der Rakete auf Rime. Jedes Wärmerohr dieses Mondes beginnt in diesem Lager."
+
+#: data/planets.json:rime.hubs[drill_camp].hint
+msgid "Drill Camp. Home for now. The Camp Mast can carry my voice once you build a tower."
+msgstr "Bohrlager. Fürs Erste unser Zuhause. Der Lagermast trägt meine Stimme, sobald du einen Turm baust."
+
 #: data/planets.json:rime.hubs[thaw_springs].name
 msgid "Thaw Springs"
 msgstr "Tauquellen"
@@ -16528,6 +16537,14 @@ msgstr "Quelltank"
 #: data/planets.json:rime.hubs[thaw_springs].desc
 msgid "Warm water still runs under the ice. Wake it and the camp has heat."
 msgstr "Unter dem Eis fließt noch warmes Wasser. Weck die Quelle, dann hat das Lager wieder Wärme."
+
+#: data/planets.json:rime.hubs[thaw_springs].reason
+msgid "Steam on the horizon, Lumi. Something under Thaw Springs is still warm."
+msgstr "Dampf am Horizont, Lumi. Unter den Tauquellen ist noch etwas warm."
+
+#: data/planets.json:rime.hubs[thaw_springs].hint
+msgid "Thaw Springs. Wake the Spring Tank and warm water runs to the camp again."
+msgstr "Tauquellen. Weck den Quelltank, dann fließt wieder warmes Wasser zum Lager."
 
 #: data/planets.json:rime.hubs[derrick_nine].name
 msgid "Derrick Nine"
@@ -16541,6 +16558,14 @@ msgstr "Bohrturm"
 msgid "The ninth drill rig. Its sledges still hold ice for fuel."
 msgstr "Die neunte Bohranlage. Auf den Schlitten liegt noch Eis für Treibstoff."
 
+#: data/planets.json:rime.hubs[derrick_nine].reason
+msgid "Derrick Nine cut ice for the fuel works. Its sledges are still loaded."
+msgstr "Bohrturm Neun schnitt Eis für das Treibstoffwerk. Seine Schlitten sind noch beladen."
+
+#: data/planets.json:rime.hubs[derrick_nine].hint
+msgid "Derrick Nine. Wake the Drill Derrick. This time it lifts ice, not rock."
+msgstr "Bohrturm Neun. Weck den Bohrturm. Diesmal hebt er Eis, kein Gestein."
+
 #: data/planets.json:rime.hubs[lantern_lake].name
 msgid "Lantern Lake"
 msgstr "Laternensee"
@@ -16552,6 +16577,14 @@ msgstr "Laternenturm"
 #: data/planets.json:rime.hubs[lantern_lake].desc
 msgid "Fishing huts on a frozen lake. Under the ice, the water moves."
 msgstr "Fischerhütten auf einem zugefrorenen See. Unter dem Eis fließt das Wasser."
+
+#: data/planets.json:rime.hubs[lantern_lake].reason
+msgid "Someone kept a lamp lit at Lantern Lake. Fishing huts, on a mining moon."
+msgstr "Am Laternensee ließ jemand eine Lampe brennen. Fischerhütten, auf einem Bergbaumond."
+
+#: data/planets.json:rime.hubs[lantern_lake].hint
+msgid "Lantern Lake. Wake the Lantern Tower. Under the huts, the water still moves."
+msgstr "Laternensee. Weck den Laternenturm. Unter den Hütten bewegt sich das Wasser noch."
 
 #: data/planets.json:rime.hubs[melt_works].name
 msgid "Melt Works"
@@ -16565,6 +16598,14 @@ msgstr "Schmelzschlot"
 msgid "Where the miners turned ice into rocket fuel. Wake it for Parts."
 msgstr "Hier machten die Bergleute aus Eis Raketentreibstoff. Weck das Werk für Teile."
 
+#: data/planets.json:rime.hubs[melt_works].reason
+msgid "The old heat pipes all lead to Melt Works. That's where ice becomes fuel."
+msgstr "Die alten Wärmerohre führen alle zum Schmelzwerk. Dort wird aus Eis Treibstoff."
+
+#: data/planets.json:rime.hubs[melt_works].hint
+msgid "Melt Works. Wake the Melt Stack and we can fill the rocket from the ice."
+msgstr "Schmelzwerk. Weck den Schmelzschlot, dann können wir die Rakete mit Eis betanken."
+
 #: data/planets.json:rime.hubs[the_borehole].name
 msgid "The Borehole"
 msgstr "Das Bohrloch"
@@ -16576,6 +16617,14 @@ msgstr "Fördergerüst"
 #: data/planets.json:rime.hubs[the_borehole].desc
 msgid "The shaft they drilled to the moon's warm heart."
 msgstr "Diesen Schacht bohrten sie bis zum warmen Herzen des Mondes."
+
+#: data/planets.json:rime.hubs[the_borehole].reason
+msgid "The Borehole goes down to where this moon's warm heart was. I want to see."
+msgstr "Das Bohrloch reicht bis dorthin, wo das warme Herz dieses Mondes war. Ich will es sehen."
+
+#: data/planets.json:rime.hubs[the_borehole].hint
+msgid "The Borehole. Wake the Headframe. The drill logs say what they took."
+msgstr "Das Bohrloch. Weck das Fördergerüst. In den Bohrprotokollen steht, was sie mitnahmen."
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].name
 msgid "Glasshouse Ridge"
@@ -16589,6 +16638,14 @@ msgstr "Kammtank"
 msgid "Domes kept warm by the springs. The first green on Rime."
 msgstr "Die Quellen halten die Kuppeln warm. Das erste Grün auf Rime."
 
+#: data/planets.json:rime.hubs[glasshouse_ridge].reason
+msgid "A keeper's diary says seedlings were left at Glasshouse Ridge. In a coat."
+msgstr "Im Tagebuch eines Hüters steht, dass am Gewächshauskamm Setzlinge zurückblieben. In einem Mantel."
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].hint
+msgid "Glasshouse Ridge. Wake the Ridge Tank and the domes get warm water again."
+msgstr "Gewächshauskamm. Weck den Kammtank, dann bekommen die Kuppeln wieder warmes Wasser."
+
 #: data/planets.json:rime.hubs[snowcat_depot].name
 msgid "Snowcat Depot"
 msgstr "Raupendepot"
@@ -16597,9 +16654,17 @@ msgstr "Raupendepot"
 msgid "Last Snowcat"
 msgstr "Letzte Schneeraupe"
 
-#: data/planets.json:rime.hubs[snowcat_depot].desc data/planets.json:rime.hubs[ice_road].desc data/planets.json:rime.hubs[pipe_bend].desc
-msgid "An old station off the route. Wake it for Parts."
-msgstr "Eine alte Station abseits der Route. Weck sie für Teile."
+#: data/planets.json:rime.hubs[snowcat_depot].desc
+msgid "The garage for the camp's snowcats. One never left its bay."
+msgstr "Die Garage für die Schneeraupen des Lagers. Eine hat ihren Stellplatz nie verlassen."
+
+#: data/planets.json:rime.hubs[snowcat_depot].reason
+msgid "The crews parked their snowcats at the depot and took the last shuttle out."
+msgstr "Die Mannschaften stellten ihre Schneeraupen im Depot ab und nahmen das letzte Shuttle."
+
+#: data/planets.json:rime.hubs[snowcat_depot].hint
+msgid "Snowcat Depot. Wake the Last Snowcat. The sheds are full of spare Parts."
+msgstr "Raupendepot. Weck die Letzte Schneeraupe. In den Schuppen liegen jede Menge Teile."
 
 #: data/planets.json:rime.hubs[relay_ridge].name
 msgid "Relay Ridge"
@@ -16609,10 +16674,17 @@ msgstr "Funkkamm"
 msgid "Relay Mast"
 msgstr "Funkmast"
 
-#: data/planets.json:rime.hubs[relay_ridge].desc data/planets.json:rime.hubs[cold_store].desc data/planets.json:rime.hubs[north_shaft].desc
-#: data/planets.json:rime.hubs[weather_hut].desc
-msgid "An old station off the route. Wake it for Ice."
-msgstr "Eine alte Station abseits der Route. Weck sie für Eis."
+#: data/planets.json:rime.hubs[relay_ridge].desc
+msgid "A radio mast on the high ridge. Every mine memo passed through it."
+msgstr "Ein Funkmast auf dem hohen Kamm. Jedes Memo der Mine lief über ihn."
+
+#: data/planets.json:rime.hubs[relay_ridge].reason
+msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
+msgstr "Der Funkkamm gab jedes Memo der Mine weiter. Vielleicht hat er Kopien behalten."
+
+#: data/planets.json:rime.hubs[relay_ridge].hint
+msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
+msgstr "Funkkamm. Weck den Funkmast, dann können wir lesen, wer die Befehle unterschrieb."
 
 #: data/planets.json:rime.hubs[cold_store].name
 msgid "Cold Store"
@@ -16622,6 +16694,18 @@ msgstr "Kühlhaus"
 msgid "Store Stack"
 msgstr "Lagerschlot"
 
+#: data/planets.json:rime.hubs[cold_store].desc
+msgid "Sheds cut into the ice, where the camp kept a winter of food."
+msgstr "In das Eis geschnittene Schuppen. Hier lagerte das Lager Essen für einen ganzen Winter."
+
+#: data/planets.json:rime.hubs[cold_store].reason
+msgid "The Cold Store fed every crew on Rime. They left the shelves full."
+msgstr "Das Kühlhaus versorgte jede Mannschaft auf Rime. Die Regale ließen sie voll zurück."
+
+#: data/planets.json:rime.hubs[cold_store].hint
+msgid "Cold Store. Wake the Store Stack. The sheds are still stacked with Ice."
+msgstr "Kühlhaus. Weck den Lagerschlot. In den Schuppen stapelt sich noch Eis."
+
 #: data/planets.json:rime.hubs[mess_hall].name
 msgid "Mess Hall"
 msgstr "Kantine"
@@ -16630,9 +16714,17 @@ msgstr "Kantine"
 msgid "Hall Tank"
 msgstr "Kantinentank"
 
-#: data/planets.json:rime.hubs[mess_hall].desc data/planets.json:rime.hubs[ferry_cut].desc
-msgid "An old station off the route. Wake it for parts."
-msgstr "Eine alte Station abseits der Route. Weck sie für Teile."
+#: data/planets.json:rime.hubs[mess_hall].desc
+msgid "The long hut where every shift ate together. The kettle is still on the stove."
+msgstr "Die lange Hütte, in der jede Schicht zusammen aß. Der Kessel steht noch auf dem Herd."
+
+#: data/planets.json:rime.hubs[mess_hall].reason
+msgid "Every shift ate at the Mess Hall. The cook's menu is still chalked on the board."
+msgstr "Jede Schicht aß in der Kantine. Der Speiseplan steht noch mit Kreide an der Tafel."
+
+#: data/planets.json:rime.hubs[mess_hall].hint
+msgid "Mess Hall. Wake the Hall Tank and the kitchen has hot water again."
+msgstr "Kantine. Weck den Kantinentank, dann hat die Küche wieder heißes Wasser."
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -16642,6 +16734,18 @@ msgstr "Eisstraßenhalt"
 msgid "Road Snowcat"
 msgstr "Straßenraupe"
 
+#: data/planets.json:rime.hubs[ice_road].desc
+msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
+msgstr "Ein Halt an der Raupenstraße über das Eis. Treibstofffässer und eine Wartehütte."
+
+#: data/planets.json:rime.hubs[ice_road].reason
+msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
+msgstr "Die Eisstraße führte von den Bohranlagen zum Werk. Auf halbem Weg liegt ein Halt."
+
+#: data/planets.json:rime.hubs[ice_road].hint
+msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
+msgstr "Eisstraßenhalt. Weck die Straßenraupe. Der Straßentrupp ließ Teile in der Hütte zurück."
+
 #: data/planets.json:rime.hubs[north_shaft].name
 msgid "North Shaft"
 msgstr "Nordschacht"
@@ -16649,6 +16753,18 @@ msgstr "Nordschacht"
 #: data/planets.json:rime.hubs[north_shaft].landmark.name
 msgid "North Headframe"
 msgstr "Nordfördergerüst"
+
+#: data/planets.json:rime.hubs[north_shaft].desc
+msgid "A second shaft, sunk when the first ran cold. One was not enough."
+msgstr "Ein zweiter Schacht, gegraben, als der erste erkaltete. Einer reichte nicht."
+
+#: data/planets.json:rime.hubs[north_shaft].reason
+msgid "One shaft wasn't enough for them. They sank another in the north."
+msgstr "Ein Schacht war ihnen nicht genug. Im Norden gruben sie noch einen."
+
+#: data/planets.json:rime.hubs[north_shaft].hint
+msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
+msgstr "Nordschacht. Weck das Nordfördergerüst. Jede Ladung schrieben sie mit Kreide an die Wand."
 
 #: data/planets.json:rime.hubs[ferry_cut].name
 msgid "Ferry Cut"
@@ -16658,6 +16774,18 @@ msgstr "Fährkanal"
 msgid "Ferry Lantern"
 msgstr "Fährlaterne"
 
+#: data/planets.json:rime.hubs[ferry_cut].desc
+msgid "A channel sawn through the lake ice, kept open for the supply ferry."
+msgstr "Ein Kanal, in das Eis des Sees gesägt und für die Versorgungsfähre offen gehalten."
+
+#: data/planets.json:rime.hubs[ferry_cut].reason
+msgid "They sawed a channel through the lake ice for a ferry. Then it froze over."
+msgstr "Sie sägten für eine Fähre einen Kanal ins Eis des Sees. Dann fror er zu."
+
+#: data/planets.json:rime.hubs[ferry_cut].hint
+msgid "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again."
+msgstr "Fährkanal. Weck die Fährlaterne. Eines Tages kann die Fähre wieder übersetzen."
+
 #: data/planets.json:rime.hubs[weather_hut].name
 msgid "Weather Hut"
 msgstr "Wetterhütte"
@@ -16666,6 +16794,18 @@ msgstr "Wetterhütte"
 msgid "Weather Mast"
 msgstr "Wettermast"
 
+#: data/planets.json:rime.hubs[weather_hut].desc
+msgid "A small hut and a mast that logged the cold. Colder every year."
+msgstr "Eine kleine Hütte und ein Mast, die die Kälte aufzeichneten. Jedes Jahr kälter."
+
+#: data/planets.json:rime.hubs[weather_hut].reason
+msgid "The Weather Hut wrote down the cold every day. I want to see when it began."
+msgstr "Die Wetterhütte schrieb die Kälte jeden Tag auf. Ich will sehen, wann sie begann."
+
+#: data/planets.json:rime.hubs[weather_hut].hint
+msgid "Weather Hut. Wake the Weather Mast. The log has the day the lakes froze."
+msgstr "Wetterhütte. Weck den Wettermast. Im Logbuch steht der Tag, an dem die Seen zufroren."
+
 #: data/planets.json:rime.hubs[pipe_bend].name
 msgid "Pipe Bend"
 msgstr "Rohrbogen"
@@ -16673,6 +16813,18 @@ msgstr "Rohrbogen"
 #: data/planets.json:rime.hubs[pipe_bend].landmark.name
 msgid "Pipe Derrick"
 msgstr "Rohrbohrturm"
+
+#: data/planets.json:rime.hubs[pipe_bend].desc
+msgid "Where the main heat pipe turns toward the launch pads. Valves as big as doors."
+msgstr "Hier biegt das Hauptwärmerohr zu den Startrampen ab. Ventile, so groß wie Türen."
+
+#: data/planets.json:rime.hubs[pipe_bend].reason
+msgid "The heat pipe turns at Pipe Bend. Away from the camps, toward the launch pads."
+msgstr "Am Rohrbogen biegt das Wärmerohr ab. Weg von den Lagern, hin zu den Startrampen."
+
+#: data/planets.json:rime.hubs[pipe_bend].hint
+msgid "Pipe Bend. Wake the Pipe Derrick. The heat went up this pipe and off the moon."
+msgstr "Rohrbogen. Weck den Rohrbohrturm. Die Wärme stieg durch dieses Rohr und verließ den Mond."
 
 #: data/planets.json:ochre.tagline
 msgid "The miners' first open-pit strip mine, closest to the twin suns."
@@ -19254,9 +19406,49 @@ msgstr "Jemand hat die Setzlinge in einen Mantel gewickelt. So hast du deine auc
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
 msgstr "Rime. Du hast mich früher gefragt, wie ein See klingt. Wecken wir diesen auf, damit du ihn hören kannst."
 
+#: data/story_arc.json:planets.rime.arrive
+msgid "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."
+msgstr "All das Eis ist gefrorener Treibstoff, Lumi. Geschmolzen kann die Rakete es trinken."
+
 #: data/story_arc.json:planets.rime.leave
 msgid "I found the order to drain the heat. It came from the head office on Anvil."
 msgstr "Ich habe den Befehl gefunden, die Wärme abzuzapfen. Er kam aus der Zentrale auf Anvil."
+
+#: data/story_arc.json:planets.rime.leave
+msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
+msgstr "Hör mal, Lumi. Wasser, das sich unter dem Eis bewegt. Noch kein See, aber er kommt."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_2.why
+msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
+msgstr "Das Pumpenhaus ist voller Teile. Ein Team hier kann die Quellen sauber halten."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_3.why
+msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
+msgstr "Auf den Schlitten liegt Eis, das wir ausgeben können, Lumi. Ein Team hier kann mehr schneiden."
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "Diese Rakete kann drei Basen versorgen, Lumi. Der Laternensee wäre die vierte."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_4.why
+msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
+msgstr "Zünde die Lampe wieder an, Lumi. Dann findet dein Team den See auch im Dunkeln."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_5.why
+msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
+msgstr "Das Werk hat noch sein Werkzeug, Lumi. Weck es, dann gehören die Teile uns."
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "Fünf Basen, mehr kann diese Rakete nicht versorgen. Das Bohrloch braucht eine größere."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_6.why
+msgid "The miners never collected their last pay. It is still in the winder house."
+msgstr "Die Bergleute haben ihren letzten Lohn nie abgeholt. Er liegt noch im Fördermaschinenhaus."
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_7.why
+msgid "Someone meant to come back for these seedlings. We can keep them warm instead."
+msgstr "Jemand wollte diese Setzlinge wieder abholen. Halten wir sie an seiner Stelle warm."
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -21735,6 +21927,90 @@ msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
 msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
 
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
+msgid "The frozen camp"
+msgstr "Das gefrorene Lager"
+
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].line
+msgid "Cold down there, Lumi. Start close to the camp."
+msgstr "Kalt da unten, Lumi. Fang nah am Lager an."
+
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].done
+msgid "Drill Camp has a voice, a Heater and a little Ice."
+msgstr "Das Bohrlager hat eine Stimme, eine Heizung und ein wenig Eis."
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].title
+msgid "Steam on the horizon"
+msgstr "Dampf am Horizont"
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].line
+msgid "See that steam? Something at Thaw Springs is still warm."
+msgstr "Siehst du den Dampf? An den Tauquellen ist noch etwas warm."
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].done
+msgid "Thaw Springs is awake, and the camp has heat."
+msgstr "Die Tauquellen sind wach, und das Lager hat Wärme."
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].title
+msgid "A crew for the cold"
+msgstr "Ein Team für die Kälte"
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].line
+msgid "This frost holds on to its trash. We need a plow."
+msgstr "Dieser Frost hält seinen Müll fest. Wir brauchen einen Frost Plow."
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].done
+msgid "A Frost Plow is working the ice at Drill Camp."
+msgstr "Ein Frost Plow bearbeitet das Eis am Bohrlager."
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].title
+msgid "Ice for the rocket"
+msgstr "Eis für die Rakete"
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].line
+msgid "This ice is frozen fuel, Lumi. Derrick Nine used to cut it."
+msgstr "Dieses Eis ist gefrorener Treibstoff, Lumi. Bohrturm Neun hat es früher geschnitten."
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].done
+msgid "Derrick Nine and Lantern Lake are awake."
+msgstr "Bohrturm Neun und der Laternensee sind wach."
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].title
+msgid "Follow the pipes"
+msgstr "Folge den Rohren"
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].line
+msgid "Every pipe here runs the same way. Let's see where."
+msgstr "Jedes Rohr hier läuft in dieselbe Richtung. Sehen wir nach, wohin."
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].done
+msgid "Melt Works can turn ice into fuel again."
+msgstr "Das Schmelzwerk kann wieder Eis in Treibstoff verwandeln."
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].title
+msgid "The warm heart"
+msgstr "Das warme Herz"
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].line
+msgid "The Borehole goes all the way down. I want to see why."
+msgstr "Das Bohrloch reicht ganz nach unten. Ich will sehen, warum."
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].done
+msgid "We know what the miners took, and the domes are warm."
+msgstr "Wir wissen, was die Bergleute mitnahmen, und die Kuppeln sind warm."
+
+#: data/planets/rime/chapters.json:chapters[rime_office].title
+msgid "Signed by head office"
+msgstr "Gezeichnet: die Zentrale"
+
+#: data/planets/rime/chapters.json:chapters[rime_office].line
+msgid "Every memo on this moon has the same stamp. Whose is it?"
+msgstr "Jedes Memo auf diesem Mond trägt denselben Stempel. Wem gehört er?"
+
+#: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Rime is warming, and the way to Anvil is open."
+msgstr "Rime wird wärmer, und der Weg nach Anvil ist frei."
+
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
 msgstr "Säubere 3 Hexfelder auf Rime"
@@ -21747,13 +22023,109 @@ msgstr "Folge der Markierung. Heb in jedem Hexfeld allen Müll auf."
 msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
 msgstr "Ich dachte, dieser Mond wäre völlig durchgefroren. Sieh dir den Dampf an, Lumi."
 
+#: data/planets/rime/route.json:objectives[rime_ice].text
+msgid "Sell three bales for Ice"
+msgstr "Verkauf drei Ballen für Eis"
+
+#: data/planets/rime/route.json:objectives[rime_ice].desc
+msgid "Carry bales to the scale by the bin. On Rime it pays in Ice."
+msgstr "Trag Ballen zur Waage neben der Tonne. Auf Rime zahlt sie in Eis."
+
+#: data/planets/rime/route.json:objectives[rime_ice].lines
+msgid "The miners paid each other in Ice. Clear bricks, cut from meltwater."
+msgstr "Die Bergleute bezahlten einander mit Eis. Klare Blöcke, aus Schmelzwasser geschnitten."
+
+#: data/planets/rime/route.json:objectives[rime_heater].text data/planets/rime/route.json:objectives[rime_heater].short
+msgid "Fit the Heater"
+msgstr "Bau die Heizung ein"
+
+#: data/planets/rime/route.json:objectives[rime_heater].desc
+msgid "Workbench, Upgrades tab. It keeps the cold off you for longer."
+msgstr "Werkbank, Tab „Upgrades“. Sie hält die Kälte länger von dir fern."
+
+#: data/planets/rime/route.json:objectives[rime_heater].lines
+msgid "You'll frost over out there, Lumi. Fit a Heater before you go far."
+msgstr "Da draußen setzt du Frost an, Lumi. Bau eine Heizung ein, bevor du dich weit entfernst."
+
+#: data/planets/rime/route.json:objectives[rime_heater2].text
+msgid "Upgrade the Heater to level 2"
+msgstr "Verbessere die Heizung auf Stufe 2"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].short
+msgid "Heater level 2"
+msgstr "Heizung Stufe 2"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].desc
+msgid "Workbench, Upgrades tab. At level 2 the cold can't slow you down."
+msgstr "Werkbank, Tab „Upgrades“. Ab Stufe 2 kann dich die Kälte nicht mehr bremsen."
+
+#: data/planets/rime/route.json:objectives[rime_heater2].lines
+msgid "The springs still had a spare coil. Your Heater can take it."
+msgstr "Die Quellen hatten noch eine Ersatzspule. Deine Heizung kann sie aufnehmen."
+
+#: data/planets/rime/route.json:objectives[rime_base3].text
+msgid "Rebuild Drill Camp to level 3"
+msgstr "Bau das Bohrlager auf Stufe 3 aus"
+
+#: data/planets/rime/route.json:objectives[rime_base3].desc data/planets/tidewell/route.json:objectives[tw_base3].desc
+msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
+msgstr "Werkbank, Tab „Upgrades“. Eine größere Basis versorgt mehr Roboter."
+
+#: data/planets/rime/route.json:objectives[rime_base3].lines
+msgid "Your crew was built for grass, Lumi. Make room at the camp for one more."
+msgstr "Dein Team wurde für Gras gebaut, Lumi. Schaff im Lager Platz für einen mehr."
+
+#: data/planets/rime/route.json:objectives[rime_plow].text data/planets/rime/route.json:objectives[rime_plow].short
+msgid "Build a Frost Plow"
+msgstr "Bau einen Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow].desc
+msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
+msgstr "Bau in der Bot-Bucht einen Frost Plow, der den Müll aus dem Eis taut."
+
+#: data/planets/rime/route.json:objectives[rime_plow].hint
+msgid "At the workbench, choose Bot Bay in the Build tab."
+msgstr "Wähle an der Werkbank unter „Bauen“ die Bot-Bucht."
+
+#: data/planets/rime/route.json:objectives[rime_plow].lines
+msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
+msgstr "Ein Frost Plow hat eine warme Klinge. Er taut den Müll los und lässt Ballen zurück."
+
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 10% of Rime"
-msgstr "Säubere 10 % von Rime"
+msgid "Clean 5% of Rime"
+msgstr "Säubere 5 % von Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
 msgstr "Die Bergleute holten Wärme unter dem Eis hervor. Die alten Rohre führen zum Schmelzwerk."
+
+#: data/planets/rime/route.json:objectives[rime_plow2].text
+msgid "Run two Frost Plows"
+msgstr "Setze zwei Frost Plows ein"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].short
+msgid "Two Frost Plows"
+msgstr "Zwei Frost Plows"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].desc
+msgid "Build another at the Bot Bay. Plows keep working when you fly on."
+msgstr "Bau noch einen in der Bot-Bucht. Sie arbeiten weiter, wenn du weiterfliegst."
+
+#: data/planets/rime/route.json:objectives[rime_plow2].lines
+msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
+msgstr "Das Schmelzwerk füllte aus diesem Eis jeden Tag einen Tanker. Wir brauchen nur eine Raketenfüllung."
+
+#: data/planets/rime/route.json:objectives[rime_base4].text
+msgid "Rebuild Drill Camp to level 4"
+msgstr "Bau das Bohrlager auf Stufe 4 aus"
+
+#: data/planets/rime/route.json:objectives[rime_base4].desc
+msgid "Workbench, Upgrades tab. The Borehole's Ice helps pay for it."
+msgstr "Werkbank, Tab „Upgrades“. Das Eis vom Bohrloch hilft beim Bezahlen."
+
+#: data/planets/rime/route.json:objectives[rime_base4].lines
+msgid "They drilled down to this moon's warm heart and sold it by the tanker. So the lakes froze."
+msgstr "Sie bohrten bis zum warmen Herzen dieses Mondes und verkauften es tankerweise. Darum froren die Seen zu."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 15% of Rime"
@@ -21766,6 +22138,34 @@ msgstr "Säubere die markierten Hexfelder. Bei 15 % können wir nach Anvil flie
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
 msgstr "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft."
+
+#: data/planets/rime/route.json:goals[rime_plow_3].text
+msgid "Run three Frost Plows"
+msgstr "Setze drei Frost Plows ein"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].short
+msgid "Three Frost Plows"
+msgstr "Drei Frost Plows"
+
+#: data/planets/rime/route.json:goals[rime_base_5].text
+msgid "Rebuild Drill Camp to level 5"
+msgstr "Bau das Bohrlager auf Stufe 5 aus"
+
+#: data/planets/rime/route.json:goals[rime_pct30].text
+msgid "Clean 30% of Rime"
+msgstr "Säubere 30 % von Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct30].short
+msgid "Rime to 30%"
+msgstr "Rime auf 30 %"
+
+#: data/planets/rime/route.json:goals[rime_pct50].text
+msgid "Clean 50% of Rime"
+msgstr "Säubere 50 % von Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct50].short
+msgid "Rime to 50%"
+msgstr "Rime auf 50 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
@@ -21822,10 +22222,6 @@ msgstr "Die Mangroven leben. Sie sind klein, aber sie leben. Das wird jemanden f
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "Bau den Salinenlandeplatz auf Stufe 3 aus"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].desc
-msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
-msgstr "Werkbank, Tab „Upgrades“. Eine größere Basis versorgt mehr Roboter."
 
 #: data/planets/tidewell/route.json:objectives[tw_base3].lines
 msgid "The pans can power more robots if you build the base up."
@@ -21931,6 +22327,18 @@ msgstr "Säubere 30 % von Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30 %"
 
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "Eine alte Station abseits der Route. Weck sie für Teile."
+
+#~ msgid "An old station off the route. Wake it for Ice."
+#~ msgstr "Eine alte Station abseits der Route. Weck sie für Eis."
+
+#~ msgid "An old station off the route. Wake it for parts."
+#~ msgstr "Eine alte Station abseits der Route. Weck sie für Teile."
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "Säubere 10 % von Rime"
+
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "Baue zuerst die Roboter-Gärtnerei im Bauen-Tab."
 
@@ -21957,9 +22365,6 @@ msgstr "Tidewell auf 30 %"
 
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "Tab „Bauen“. Er leuchtet im Dunkeln und findet übersehenen Müll."
-
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "Wähle an der Werkbank unter „Bauen“ die Bot-Bucht."
 
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "Rahmen repariert. Bot-Fabrikator an der Werkbank unter Bauen → Maschinen."
