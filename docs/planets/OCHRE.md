@@ -275,41 +275,45 @@ Planet 2, the desert strip-mine world. Each worker's piece has its own section h
 
 ## Finish moment
 
-When Ochre reaches 100% clean, a short film plays before the usual "Ochre is restored. System: N%." line and the letter: **the spring breaks through and runs across the pit**. 39 seconds, no words, no new characters, calm. Space or A pauses it, Esc or B skips it.
+When Ochre reaches 100% clean, a film plays before the look back, the "Ochre is restored. System: N%." line and the letter: **the pit as it was, the spring breaking through, and the pit as an oasis at sundown with every lamp of Sam's line awake**. 49 seconds, no words, no new characters, calm. Space or A pauses it, Esc or B skips it.
 
 What the player sees:
 
 | # | Shot (`id`) | Seconds | What happens |
 |---|---|---|---|
-| 1 | `dome` | 0 to 5.5 | Spring Terraces, the Spring Dome behind the dry pool bed. The bed darkens from the middle out and beads with water. Lumi and Juno stand by the wall, watching. |
-| 2 | `well` | 5.5 to 11.5 | Low over the pool. Water wells up, fills it and leaves through the gap in the terrace walls. The gardens begin to green. |
-| 3 | `rim` | 11.5 to 17 | From the air just off the first bench, the rim against the sky: the water is at the lip as the shot opens, falls as a narrow tongue that thickens into a sheet, wets the rock to both sides, raises a little spray at the foot and runs on along the bench. |
-| 4 | `benches` | 17 to 22 | Close, from below and to one side, the camera sinking with the water: it comes down three benches, fall by fall, the two suns glinting on the level runs. |
-| 5 | `pond` | 22 to 27.5 | The pit floor. The stream is already coming down the last two steps; the old pond clears in the first second (`pond_clear`) and goes on filling, the two suns on it. |
-| 6 | `green` | 27.5 to 33 | The wide bench. Green follows the water's edge, the wind pump begins to turn, the mirrors of Mirror Field catch the suns once, one soft glint running along the rows (drawn larger with distance so it reads from the pump). |
-| 7 | `air` | 33 to 39 | Ochre's pit from the air: a blue thread from the spring on the rim to the pond. Fade to black, then the game's own report. |
+| 1 | `found` | 0 to 3.6 | Before. The whole pit from above the far rim, dry and pale under blowing dust, a puddle of sludge at the bottom, the mine's dead machines on the wide bench. |
+| 2 | `still` | 3.6 to 6.2 | Before. The wide bench: the broken wind pump, fallen mirrors, a dead haul truck, the giant digger with its boom down. |
+| 3 | `dome` | 6.2 to 10.4 | Spring Terraces. The dry pool bed darkens from the middle out and beads with water. Lumi and Juno watch. |
+| 4 | `well` | 10.4 to 14.8 | Low over the pool: water wells up, fills it and leaves through the gap in the terrace walls. |
+| 5 | `rim` | 14.8 to 19.2 | The water falls over the rim, a narrow tongue that thickens into a sheet. |
+| 6 | `benches` | 19.2 to 24.2 | Down the benches fall by fall; on each one a pool fills to both sides, and green comes up behind it. |
+| 7 | `pond` | 24.2 to 29 | The pit floor, low over the pond as it clears and fills, reeds, flowers and herons at its edge. |
+| 8 | `green` | 29 to 36 | After, from the same place as shot 2: grass, flowers and palms follow the stream, the player's robots plant and water, the digger stands repaired, the pump turns, the mirrors catch the suns, cranes fly over. |
+| 9 | `sundown` | 36 to 49 | Lumi and Juno on the rim as the suns go down. The lamp beside him wakes. The camera rises to the very view of shot 1: water on every bench, and the light runs round the rim, down the haul roads and out over the plain until all 332 lamps and all eight bases are lit. Fade to black. |
 
 ### Where it lives
 
 | File | What it is |
 |---|---|
-| `data/planets/ochre/finish_shots.json` | Every number: shots, cameras, what happens when (`tracks`), sounds, the set's layout and light. The `_doc` at its top explains each field. |
-| `story/finish/ochre_finish.gd` | The film (`OchreFinish`). `OchreFinish.play(host, {"world": world}, done)` adds it under `host` and calls `done` when the game has the screen back. Built on `story/cine.gd` (black bars, pause, skip, hand-back of camera, HUD and controls). |
-| `story/finish/ochre_finish_set.gd` | The set (`OchreFinishSet`): a pit of its own in its own 3D world, shown under the bars. Built from Ochre's kit: `OchrePit`, the planet's terrain material, the `oasis` prefab, Bench Cut's wind pump, Mirror Field's mirrors, the game's Lumi and Juno. |
-| `story/finish/ochre_finish_*.gdshader` | The stream (a fall starts thin and thickens, `full`), its banks (damp, wider and darker down a wall, then green), the spray at each fall's foot, the darkening pool bed, the mirrors' glint. |
+| `data/planets/ochre/finish_shots.json` | Every number: shots, cameras, the hours (`light`), what happens when (`tracks`), sounds, what grows and stands on the set. The `_doc` fields explain each one. |
+| `story/finish/ochre_finish.gd` | The film (`OchreFinish`). `OchreFinish.play(host, {"world": world}, done)` adds it under `host` and calls `done` when the game has the screen back. Built on `story/cine.gd` (black bars, pause, skip, hand-back of camera, HUD and controls). Every shot is drawn once behind the black before the first is shown. |
+| `story/finish/ochre_finish_set.gd` | The set (`OchreFinishSet`): a pit of its own in its own 3D world, shown under the bars: ground, water, sky, Spring Terraces, wind pump, mirrors. The ground is worked out on worker threads, the rest built a piece a frame under black. |
+| `story/finish/ochre_finish_life.gd` | Plants, rocks, machines, robots, birds, Lumi and Juno, the lamp line and the bases' lights (`OchreFinishLife`). |
+| `story/finish/ochre_finish_*.gdshader` | `ground` (rock in beds, scree, gravel, damp, grass), `water` (pool, pond and the benches' pools, mirrors the film's own sky), `stream` (falls and level runs), `plant` (grows in the shader), `spray`, `wet` (the dark pool bed), `dust`, `glint`. `ochre_finish_lib.gdshaderinc`: the pools' outline, shared by ground and water. |
 | `tools/ochre_finish_preview.tscn` | Plays the film without the globe. |
 | `tools/ochre_finish_stills.sh`, `tools/ochre_finish_render.sh`, `tools/ochre_finish_check.sh` | Pictures of single moments, the whole film as a contact sheet, and the "same world" check. |
-| `tests/test_ochre_finish.gd` | The shot table is whole; a skipped film hands the screen back. |
+| `tests/test_ochre_finish.gd` | The shot table is whole, before and after share a view; played through, skipped, freed midway or while it is built, the film hands the screen back. |
 
-The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. It is not stored as "seen": if the game is closed during the film, the report after it is still owed, so the film should play again on the next load (not tried).
+The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. The lamps in it are always all 332: a planet at 100% may still have some of Sam's line dark in the world itself.
 
 ### Changing it
 
-- **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 439 m (crest 43, bench 242-393, pond 431)`.
+- **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 434 m (crest 42, bench 239-389, pond 427)`.
+- **Before and after:** `found` ends and `sundown` ends on the same camera, `still` and `green` share theirs. Change both or neither (the test looks).
+- **The hour and the air:** `light`. `day` holds every number; `found`, `gold` and `dusk` only what differs. A shot's `look` may be `[from, to]`.
 - **Sound:** recorded takes from the planets' sound set (`ochre_seep`, `ochre_well`, `ochre_fall`, `ochre_stream`, `ochre_pond`, `ochre_pump`, `ochre_glint`, `ochre_swell`) over the planet's own warm wind; `beds` are loops, `sfx` are single sounds by name. Not yet judged by ear.
-- **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens. `place.fall_half` is the sheet's half width, `spray_wide` / `spray_high` the spray card.
-- **Mirror Field from the air:** the field is hidden when the camera is further than `mirrors.seen_m` (its lamp burnt a white patch into the air shot).
-- **Look of the set:** `place` (where the spring stands, the channel, the plants) and `light` (the suns, haze, exposure) in the same file.
+- **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens.
+- **Reduced motion:** the camera stands still where each shot would have ended.
 
 ### Seeing it
 

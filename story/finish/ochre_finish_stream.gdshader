@@ -7,14 +7,16 @@ render_mode cull_disabled, depth_draw_never, shadows_disabled;  // drawn after t
 uniform float front = 0.0;
 uniform float time_s = 0.0;
 uniform float wide = 1.0;  // far shots draw the thread a little wider so it does not break up
-uniform vec3 deep : source_color = vec3(0.02, 0.19, 0.4);
-uniform vec3 bright : source_color = vec3(0.14, 0.5, 0.78);
+uniform vec3 deep : source_color = vec3(0.09, 0.3, 0.34);
+uniform vec3 bright : source_color = vec3(0.36, 0.62, 0.66);
 
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 
 uniform float fall_stand = 0.3;  // how far a fall's sheet stands off its wall, metres
+uniform float light = 1.0;  // how much day there is: white water does not shine at dusk
+uniform vec3 sky_shine : source_color = vec3(0.0);  // the sky's colour on the level runs
 uniform vec3 sun_glint : source_color = vec3(1.0, 0.93, 0.74);
 uniform vec3 sun_b_glint : source_color = vec3(1.0, 0.62, 0.38);
 varying float full;  // 0 where the water has only just come, 1 once the flow has thickened
@@ -53,7 +55,7 @@ void fragment() {
 	float spark_a = smoothstep(0.86, 0.97, vn(vec2(UV.x * 17.0 + 1.7, s * 3.1 - time_s * run * 1.1)));
 	float spark_b = smoothstep(0.88, 0.97, vn(vec2(UV.x * 15.0 + 8.3, s * 2.7 - time_s * run * 0.8 + 40.0)));
 	float level = 1.0 - smoothstep(0.1, 0.5, steep);
-	EMISSION = ALBEDO * (0.08 + (wide - 1.0) * 0.3) + (sun_glint * spark_a * 1.5 + sun_b_glint * spark_b * 1.0) * level * there;
+	EMISSION = ALBEDO * (0.08 + (wide - 1.0) * 0.3) * light + sky_shine * there * mix(0.75, 0.4, steep) + (sun_glint * spark_a * 1.5 + sun_b_glint * spark_b * 1.0) * level * there * light;
 	ROUGHNESS = mix(0.05, 0.3, white);
 	SPECULAR = 0.75;
 	ALPHA = there * edge * mix(0.82, 0.96, white);
