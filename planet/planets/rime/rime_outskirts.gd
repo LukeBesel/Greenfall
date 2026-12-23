@@ -931,11 +931,11 @@ static func _pond_mesh() -> ArrayMesh:
 		var a: Vector3 = rim[k]
 		var b: Vector3 = rim[(k + 1) % N]
 		st.set_normal(Vector3.UP)
-		for p: Vector3 in [Vector3.ZERO, b, a]:
+		for p: Vector3 in [Vector3.ZERO, a, b]:
 			st.add_vertex(p)
 		var nrm: Vector3 = ((a + b) * 0.5).normalized()
 		st.set_normal((nrm + Vector3.UP * 0.6).normalized())
-		for p: Vector3 in [a, b, b * 1.04 + Vector3.DOWN, a, b * 1.04 + Vector3.DOWN, a * 1.04 + Vector3.DOWN]:
+		for p: Vector3 in [a, b * 1.04 + Vector3.DOWN, b, a, a * 1.04 + Vector3.DOWN, b * 1.04 + Vector3.DOWN]:
 			st.add_vertex(p)
 	return st.commit()
 
@@ -1054,8 +1054,8 @@ func _drifts(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Arra
 		out.append([K_DRIFT, Transform3D(_frame(dd, along, rng.randf_range(-0.15, 0.15)) * Basis.from_scale(Vector3(sc, sc * rng.randf_range(0.8, 1.2), sc * rng.randf_range(0.9, 1.3))), _ground(dd)), c])
 
 
-## A frozen pond, laid to the lie of the ground it is on and a little under it, so the snow
-## laps over its edge.
+## A frozen pond, laid to the lie of the ground it is on, a hand's width proud of it (its skirt
+## goes down into the snow), so uneven ground laps over an edge here and there.
 func _pond(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array) -> void:
 	var r: float = rng.randf_range(3.5, 6.0)
 	var hx: float = terrain.height((d + f.x * (r / R)).normalized()) - terrain.height((d - f.x * (r / R)).normalized())
@@ -1064,7 +1064,7 @@ func _pond(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array)
 		return  # (a pond lies on level ground)
 	var up: Vector3 = (d - f.x * (hx / (2.0 * r)) - f.z * (hz / (2.0 * r))).normalized()
 	var b: Basis = _frame(up, f.z, rng.randf() * TAU) * Basis.from_scale(Vector3(r, 0.6, r * rng.randf_range(0.75, 1.0)))
-	out.append([K_POND, Transform3D(b, _ground(d, -0.04)), c])
+	out.append([K_POND, Transform3D(b, _ground(d, 0.08)), c])
 
 
 ## A stand of spires: one tall core with shorter ones leaning out of its foot (they touch, so
