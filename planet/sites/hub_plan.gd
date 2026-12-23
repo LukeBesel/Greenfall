@@ -23,17 +23,21 @@ const FALLBACK_COST: Array = [1200.0, 2000.0, 3000.0, 4000.0, 5000.0]
 
 ## The planet whose boosts apply (set by HubPurpose when a globe comes up).
 static var active_planet: String = ""
+static var _data: Dictionary = {}
 static var _mods: Dictionary = {}
 static var _mods_for: String = "?"
 
 
 static func planet_data(planet: String) -> Dictionary:
-	var d: Variant = PlanetFiles.planets().get(planet, {})
+	if _data.is_empty():
+		_data = PlanetFiles.planets()
+	var d: Variant = _data.get(planet, {})
 	return d if d is Dictionary else {}
 
 
 ## Tests: drop the cached data and boosts.
 static func reload() -> void:
+	_data = {}
 	_entries_cache = {}
 	_reasons = {}
 	_mods_for = "?"
