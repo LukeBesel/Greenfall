@@ -4,7 +4,8 @@ extends Node
 ##   - a held stick or d-pad repeats: Godot steps once per push (ui_up.. hold the d-pad and the
 ##     left stick), then the next step comes after FIRST_REPEAT s and one every REPEAT s after
 ##     that (joypad buttons send no echo, and the stick sends no step while held); a held step
-##     stops at the end of a list, a fresh press wraps round;
+##     stops at the end of a list, a fresh press wraps round; a stick still pushed from walking
+##     when a screen opens does nothing there until it is let go or pushed another way;
 ##   - a focused slider steps by about a twentieth of its range (never less than its own step),
 ##     by arrows, d-pad or stick, held or tapped;
 ##   - a d-pad / arrow / Tab step that lands on a disabled button goes on past it (or stays),
@@ -15,6 +16,7 @@ extends Node
 
 const FIRST_REPEAT: float = 0.35
 const REPEAT: float = 0.09
+const PLAY_MS: int = 200  # no menu had the focus for this long: a stick pushed now walks Lumi
 const STICK_ON: float = 0.5
 const STICK_OFF: float = 0.3
 const SLIDER_STEPS: float = 20.0
@@ -28,6 +30,8 @@ var _stick: Dictionary = {}  # device -> Vector2 (left stick)
 var _stick_dir: String = ""
 var _pad_dir: String = ""  # held d-pad direction
 var _next_ms: int = 0
+var _menu_ms: int = -PLAY_MS  # when a menu last had the focus while a direction was held
+var _from_play: bool = false  # the held direction was already pushed before the menu came up
 var _last_nav: String = ""
 var _last_nav_frame: int = -100
 var _focus: Control = null
@@ -90,6 +94,7 @@ func _input(event: InputEvent) -> void:
 		if d != "":
 			if jb.pressed:
 				_pad_dir = d
+				_from_play = false
 				_next_ms = Time.get_ticks_msec() + int(FIRST_REPEAT * 1000.0)
 			elif d == _pad_dir:
 				_pad_dir = ""
@@ -147,6 +152,7 @@ func _stick_changed(v: Vector2) -> void:
 	_stick_dir = d
 	if d == "":
 		return
+	_from_play = false
 	# Godot's ui_up.. take the stick's first push themselves (one step per push): this only repeats.
 	_next_ms = Time.get_ticks_msec() + int(FIRST_REPEAT * 1000.0)
 
@@ -195,11 +201,17 @@ func _send(action: String) -> void:
 func _process(_delta: float) -> void:
 	# Held stick / d-pad: repeat.
 	var held: String = _stick_dir if _stick_dir != "" else _pad_dir
-	if held != "" and Time.get_ticks_msec() >= _next_ms:
+	if held != "":
+		var now: int = Time.get_ticks_msec()
 		var f: Control = menu_focus()
-		if f != null and not (_stick_dir != "" and _in_stick_screen(f)) and not _wraps(f, held):
-			_send(held)
-		_next_ms = Time.get_ticks_msec() + int(REPEAT * 1000.0)
+		if f != null:
+			_menu_ms = now
+		elif now - _menu_ms > PLAY_MS:
+			_from_play = true
+		if now >= _next_ms:
+			if f != null and not _from_play and not (_stick_dir != "" and _in_stick_screen(f)) and not _wraps(f, held):
+				_send(held)
+			_next_ms = now + int(REPEAT * 1000.0)
 	_watch_focus()
 
 
