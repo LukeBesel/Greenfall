@@ -71,6 +71,11 @@ static func _write(so: SliceOrbit, pid: String, bad: Array[String]) -> void:
 	var g: OrbitPlanet = so.globe
 	var sm: SiteManager = g.site_manager
 	var patch: Patch = so.w.get("patch")
+	# Behind the loading screen he stands still (scenes/slice.gd): the walk starts once it is gone.
+	var held: float = 0.0
+	while held < SITE_WAIT_S and not patch.can_process():
+		await tree.create_timer(0.1).timeout
+		held += 0.1
 	# Walk: Lumi's own input straight ahead (with the lap test's detour round props).
 	var keep: InputSource = patch.input
 	var auto := SphereAutoInput.new(Vector3(0, 0, -1), false)
