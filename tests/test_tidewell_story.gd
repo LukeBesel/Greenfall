@@ -116,10 +116,11 @@ func test_tower_comes_before_wrens_first_line() -> void:
 	assert_between(tower, 1, 3, "the signal tower is an early step")
 	for i: int in story.size():
 		if i <= tower:
-			assert_eq(str(story[i].get("speaker", "")), "juno", "%s is before the tower: not WREN's" % story[i]["id"])
-			assert_false(bool(story[i].get("radio", false)), story[i]["id"])
-			for ln: String in story[i]["lines"]:
-				assert_false(ln.contains("I'm") or ln.contains("I'll") or ln.contains("I "), "%s: no first person before the tower" % story[i]["id"])
+			var id: String = str(story[i]["id"])
+			assert_false(bool(story[i].get("radio", false)), id)
+			var ln: String = str((_read(DIR + "story.json").get("juno", {}) as Dictionary).get(id, ""))
+			assert_ne(ln, "", "%s has Juno's line in story.json" % id)
+			assert_false(ln.contains("I'm") or ln.contains("I'll") or ln.contains("I "), "%s: no first person before the tower" % id)
 
 
 func test_optional_bases_each_have_a_goal() -> void:

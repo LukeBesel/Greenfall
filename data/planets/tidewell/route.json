@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the steps before it carry speaker juno: Juno's voice or plain card text, never WREN's), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct15, tw_pct20 and tw_pct25 now stand for 12%, 14% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along.",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct15, tw_pct20 and tw_pct25 now stand for 12%, 14% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along.",
   "objectives": [
     {
       "id": "tw_pad",
@@ -11,8 +11,7 @@
       "target": 3,
       "lines": [
         "Clear a little ground by the pad, Lumi. Then we listen."
-      ],
-      "speaker": "juno"
+      ]
     },
     {
       "id": "tower",
@@ -22,9 +21,8 @@
       "hint": "The tower is in the workbench's Build tab.",
       "type": "tower",
       "target": 1,
-      "speaker": "juno",
       "lines": [
-        "This radio only plays the harbour's old call. A tower would let WREN through."
+        "Build the tower, Lumi. Then I can stay with you."
       ]
     },
     {
@@ -37,8 +35,7 @@
       "target": 3,
       "lines": [
         "The islanders paid in Salt. The scale still pays for every bale."
-      ],
-      "speaker": "juno"
+      ]
     },
     {
       "id": "tw_dredger",

@@ -49,5 +49,9 @@
     "hub_wake_6": {
       "why": "Ring the Bell Buoy. Every island on Tidewell will hear it."
     }
+  },
+  "juno": {
+    "tw_pad": "Clear a little ground by the pad, Lumi. Then we listen.",
+    "tower": "This radio only plays the harbour's old call. A tower would let WREN through."
   }
 }
