@@ -1,5 +1,5 @@
 {
-  "_doc": "[ochre-story] Ochre's chapters: the list that sits under \"ochre\" in data/chapters.json (story/chapters.gd; merged by /workspace/shared_patches/story.patch). Each starts at a step of data/planets/ochre/route.json (objectives, or a goal for the last one) and lasts until the next starts. line: WREN as the chapter starts, under 70 characters. done: what the chapter gave, said as it ends.",
+  "_doc": "[ochre-story] Ochre's chapters (story/chapters.gd). Each starts at a step of data/planets/ochre/route.json (objectives, or a goal for the last one) and lasts until the next starts. line: WREN as the chapter starts, under 70 characters. done: what the chapter gave, said as it ends.",
   "chapters": [
     {
       "id": "two_suns",
