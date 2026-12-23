@@ -953,7 +953,7 @@ func way_to_goal() -> Vector3:
 	if _deep_t >= 0.0:
 		return p  # he looks on
 	var to: Vector3 = _goal()
-	if p.distance_to(to) < 40.0:
+	if p.distance_to(to) < (60.0 if part_now() < PLACES else 40.0):
 		return to
 	if part_now() in [3, 4, 5] and _lead.off_m(p) < 60.0:
 		var m: float = _lead.nearest_m(p)
