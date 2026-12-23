@@ -108,7 +108,7 @@ func select(id: String) -> void:
 
 
 func open() -> bool:
-	if is_open or world == null or decor == null:
+	if is_open or world == null or decor == null or StoryScene.busy(world):
 		return false
 	if not Decor.unlocked():
 		EventBus.toast.emit(tr("Garden Mode opens when this base reaches level 5, or once the Cradle comes home."), "info")

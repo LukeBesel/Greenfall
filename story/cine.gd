@@ -31,6 +31,7 @@ var _pauser: StoryPause
 
 func begin() -> void:
 	running = true
+	add_to_group(StoryScene.FILMS)
 	get_tree().process_frame.connect(frame.emit)
 	# The crew keeps working under a live film. Reserve the subtitle
 	# space for the dialogue, then deliver any queued rewards on return.
@@ -243,13 +244,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## The world's keys (Codex, map, workbench, Command view, goals) do nothing behind the film: they
 ## opened their screens over it, and the film then ended under a menu (tests/test_cine_keys.gd).
 func _swallow(event: InputEvent) -> void:
-	if (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
+	if StoryScene.is_press(event):
 		get_viewport().set_input_as_handled()
 
 
 func _set_player_enabled(on: bool) -> void:
-	var patch: Node = world.patch
-	if patch.get("input") is PlayerInput:
-		(patch.input as PlayerInput).enabled = on
-	if world.get("cam") != null:
-		world.cam.input_enabled = on
+	StoryScene.set_input(world, on)

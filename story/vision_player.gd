@@ -3,7 +3,8 @@ extends CanvasLayer
 ## Plays one vision from an old TV, full screen (docs/STORY_VERDANCE.md "Visions on old TVs"):
 ## static rises over the game, the set of that vision is built behind it a few milliseconds a
 ## frame, the picture comes through for about 20 seconds, the static takes it back. E or Esc ends it
-## at once, whenever. Lumi keeps still and the game's own 3D rests meanwhile. Everything made here
+## at once, whenever; Start on a controller opens the pause menu over it. Lumi keeps still and the
+## game's own 3D rests meanwhile. No film starts over it, nor it over one (StoryScene). Everything made here
 ## is freed at the end.
 ## The Codex plays the same thing again: VisionPlayer.open(world, id).
 
@@ -53,9 +54,9 @@ static func playing() -> bool:
 	return is_instance_valid(current) and not current._done
 
 
-## Starts a vision over `w`; null when one is already up.
+## Starts a vision over `w`; null when one is already up, or a film is.
 static func open(w: Node, vision_id: String) -> VisionPlayer:
-	if playing() or VisionTvs.vision(vision_id).is_empty() or w == null:
+	if w == null or VisionTvs.vision(vision_id).is_empty() or StoryScene.busy(w):
 		return null
 	var p := VisionPlayer.new()
 	p.world = w
@@ -119,6 +120,7 @@ var _cover: Control
 
 
 func _exit_tree() -> void:
+	_done = true
 	_let_go()
 
 
@@ -326,36 +328,39 @@ func _cover_game(on: bool) -> void:
 		_main.disable_3d = true if on else _was_no_3d
 	if on:
 		_hid = HoloFrame.hide_hud(get_tree(), layer)
-		Subtitles.film_hold(true)
+		_holds_toasts = not Subtitles.film_holds_toasts
+		if _holds_toasts:
+			Subtitles.film_hold(true)
 		Audio.hold_world("vision", true)
 		_snow_bed = _bed("static", 0)
 	else:
 		HoloFrame.show_hud(_hid)
 		_hid = []
-		Subtitles.film_hold(false)
+		if _holds_toasts:
+			Subtitles.film_hold(false)
+		_holds_toasts = false
 		Audio.hold_world("vision", false)
 
 
 var _covered: bool = false
+var _holds_toasts: bool = false
 
 
 ## Lumi stands still and the camera with him; the world's keys wait (sphere_input.gd reads eggs._tv).
+## Never handed back while a film holds them: that film gives them back itself.
 func _lock(on: bool) -> void:
 	_held = on
 	if not is_instance_valid(world):
 		return
-	var patch: Variant = world.get("patch")
-	if is_instance_valid(patch):
-		if patch.get("cine_hold") != null:
-			patch.set("cine_hold", on)
-		if patch.get("input") is PlayerInput:
-			(patch.get("input") as PlayerInput).enabled = not on
-	var cam: Variant = world.get("cam")
-	if is_instance_valid(cam):
-		cam.set("input_enabled", not on)
 	var eggs: Variant = world.get("eggs")
 	if is_instance_valid(eggs) and (eggs as Object).get("_tv") in [null, self]:
 		(eggs as Object).set("_tv", self if on else null)
+	if not on and StoryScene.busy(world):
+		return
+	var patch: Variant = world.get("patch")
+	if is_instance_valid(patch) and patch.get("cine_hold") != null:
+		patch.set("cine_hold", on)
+	StoryScene.set_input(world, not on)
 
 
 func _busy_screen() -> bool:
@@ -368,15 +373,16 @@ func _input(event: InputEvent) -> void:
 		return
 	if _t < 0.25 and phase == Phase.TUNE:
 		return  # the press that tuned it in
-	for a: String in ["interact", "ui_cancel", "pause"]:
+	for a: String in ["interact", "ui_cancel"]:
 		if event.is_action_pressed(a):
 			get_viewport().set_input_as_handled()
 			close()
 			return
-	for a: String in ["open_codex", "open_upgrades", "open_command", "open_globe"]:
-		if InputMap.has_action(a) and event.is_action_pressed(a):
-			get_viewport().set_input_as_handled()
-			return
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _done and not _busy_screen():
+		StoryScene.swallow(get_viewport(), event)
 
 
 # --- Sound -----------------------------------------------------------------------------------------

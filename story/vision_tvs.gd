@@ -383,7 +383,7 @@ func _spawn(p: Dictionary) -> void:
 	tv.add_child(_light)
 	var ia: Variant = world.get("interactables")
 	if ia != null:
-		(ia as Interactables).register(tv, float(cfg().get("use_m", 2.8)), _prompt, use, func() -> bool: return not VisionPlayer.playing())
+		(ia as Interactables).register(tv, float(cfg().get("use_m", 2.8)), _prompt, use, func() -> bool: return not StoryScene.busy(world))
 	var tm := Timer.new()
 	tm.wait_time = 0.5
 	tm.timeout.connect(_look)

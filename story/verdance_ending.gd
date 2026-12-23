@@ -225,13 +225,7 @@ static func yard_point(w: Node, local: Vector3) -> Vector3:
 
 ## True while another story scene owns the screen (the ending never starts over one).
 static func other_story_busy(w: Node) -> bool:
-	if BloomFinale.playing or CradleAnswers.playing or Homecoming.playing:
-		return true
-	var cc: Node = w.get_node_or_null("CoreCharge")
-	if cc != null and bool(cc.get("_busy")):
-		return true
-	var film: Variant = w.get("intro")
-	return film is Intro and (film as Intro).running
+	return StoryScene.busy(w)
 
 
 ## Call once when the world is up: the ark stands over the town again in a save that has seen the
@@ -324,10 +318,7 @@ func _ready() -> void:
 		world.music.set_cinematic(true)
 	if world.get("hud"):
 		world.hud.visible = false
-	if world.get("cam"):
-		world.cam.input_enabled = false
-	if patch.get("input") is PlayerInput:
-		(patch.get("input") as PlayerInput).enabled = false
+	StoryScene.set_input(world, false)
 	# Out of the picture: the objective's beam and outlines (the HUD is hidden, they are 3D).
 	# They show themselves again every frame, so they are stopped as well as hidden.
 	for n: Node in guide_marks(world):
@@ -796,10 +787,7 @@ func _restore() -> void:
 	_cam = null
 	if world.get("hud"):
 		world.hud.visible = true
-	if world.get("cam"):
-		world.cam.input_enabled = true
-	if patch and patch.get("input") is PlayerInput:
-		(patch.get("input") as PlayerInput).enabled = true
+	StoryScene.set_input(world, true)
 	if patch and patch.get("cine_hold") != null:
 		patch.set("cine_hold", false)
 	if world.get("music") != null:
