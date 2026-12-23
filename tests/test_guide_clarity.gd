@@ -1926,7 +1926,7 @@ func test_recent_heavy_piece_does_not_steer_a_ready_flight_back_to_the_bench() -
 	o.world = w
 	o.revealed = true
 	o.chain = PlanetSteps.objectives([], "ochre")
-	o.step = 1
+	o.step = 2
 	assert_eq(o.current().id, "hub_fly_2")
 	o.situation = o.situation_hint()
 	assert_eq(o.situation_to, "")

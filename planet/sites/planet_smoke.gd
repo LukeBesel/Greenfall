@@ -161,6 +161,8 @@ static func _landmark_kind(p: SitePrefab) -> String:
 		var n: Node = todo.pop_back()
 		if n is StreetDressing:
 			return str((n as StreetDressing).landmark_info()["kind"])
+		if n.has_method("landmark_info"):  # a prefab planet's site (HubPurpose.landmark)
+			return str((n.call("landmark_info") as Dictionary).get("kind", ""))
 		todo.append_array(n.get_children())
 	return ""
 
