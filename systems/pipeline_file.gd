@@ -6,7 +6,7 @@ extends Node
 ## only at the very end, which the quick exit skips. So the engine's own saves are held back
 ## (autoload/FirstPicture.gd), and the file is written here: once nothing has compiled for a while
 ## and every worker is free, while the game is paused or loading, or on the way out. The other drivers
-## keep no such file.
+## keep no such file, and on a Mac none is kept either: see needed().
 
 const STEP: String = "rendering/rendering_device/pipeline_cache/save_chunk_size_mb"
 const NEVER_MB: float = 100000.0
@@ -36,8 +36,17 @@ var _longest: int = 0
 var _last: int = 0
 
 
+## Not on a Mac: there the file holds Metal source, and reading it could mean compiling all of it
+## again before the window shows anything (37 s, measured). Apple keeps the compiled shaders itself.
+## A file from an earlier version goes.
 static func needed() -> bool:
-	return RenderingServer.get_rendering_device() != null and RenderingServer.get_current_rendering_driver_name() == "vulkan"
+	if RenderingServer.get_rendering_device() == null or RenderingServer.get_current_rendering_driver_name() != "vulkan":
+		return false
+	if OS.get_name() != "macOS":
+		return true
+	if file() != "":
+		DirAccess.remove_absolute(file())
+	return false
 
 
 func _ready() -> void:

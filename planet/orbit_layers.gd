@@ -3,7 +3,7 @@ extends Node
 ## [orbE] Phase E on the real slice (--orbit, scenes/slice_orbit.gd): the sky and day/night
 ## (SkyDirector's sphere mode takes over OrbitDay's environment, suns and sky shader), Glim's
 ## lantern in place of the stand-in Lumi lamp, the Future Layer on chunks, the survey hologram
-## (M), the system map (from the hologram) and photo mode. Everything sits on the slice's
+## (Tab), the system map (from the hologram) and photo mode. Everything sits on the slice's
 ## usual names (sky_director, globe, photo) so the game's systems find it. One call from
 ## SliceOrbit.build: OrbitLayers.attach(self).
 
@@ -142,6 +142,11 @@ func _build() -> void:
 			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
 	if TickRate.wanted():
 		add_child(TickRate.new())
+	if DisplayServer.get_name() != "headless":
+		var low := LowDetail.new()
+		low.sites = g.site_manager
+		low.world = w
+		add_child(low)
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
 		var tour := OrbitSkyTour.new()
@@ -341,6 +346,10 @@ func open_survey() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_globe") and not survey.is_open:
+		# In the Command view Tab and Y are the next job (robots/sphere/sphere_command.gd).
+		if so.cam.view == "command" and ((event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_TAB) \
+				or (event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == JOY_BUTTON_Y)):
+			return
 		open_survey()
 		get_viewport().set_input_as_handled()
 

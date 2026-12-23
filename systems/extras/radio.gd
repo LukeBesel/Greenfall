@@ -14,6 +14,13 @@ const PATH: String = "res://data/radio.json"
 ## from the workbench (they used to share the E prompt). Position: data/camp.json builds.radio.
 const POS := Vector3(6.6, 0.0, 3.4)
 const REACH: float = 1.6
+## Verdance's landing deck starts with a radio on the floor and one CD in it (Tunes.radio_disc). The
+## first base upgrade stands it beside the workbench, at the yard's "radio" anchor.
+const FLOOR := Vector3(-4.56, 0.087, 5.96)
+const FLOOR_YAW: float = 2.0
+const LENGTH: float = 1.06
+const EARSHOT_M: float = 20.0
+const BENCH_OWN_M: float = 2.2  # this near the workbench, E is always the bench's
 
 static var _cfg: Dictionary = {}
 
@@ -22,10 +29,15 @@ var _cone: Node3D
 var _set: Node3D  # [camp] the radio itself, on its crate
 var _cone2: Node3D  # [camp] the CD player's right speaker
 var _anchor: Node3D  # [camp]
+var starter: bool = false  # this yard's radio was already here
+var _stand: Node3D
+var _left: MeshInstance3D  # the radio that was left here
+var _body: StaticBody3D
 var _dial: MeshInstance3D
 var _dial_mat: StandardMaterial3D
 var _t: float = 0.0
 var _check_t: float = 0.0
+var _note_t: float = 0.0
 
 
 # --- Rules (static) ---------------------------------------------------------------------
@@ -45,6 +57,15 @@ static func song(id: String) -> Dictionary:
 		if str(s["id"]) == id:
 			return s
 	return {}
+
+
+## True in the yard whose radio was there before Lumi (Verdance's landing deck).
+static func left_here() -> bool:
+	return GameState.current_hub == 0 and SolarSystem.current_id() == "verdance" and Tunes.radio_disc() != ""
+
+
+static func beside_bench() -> bool:
+	return int(GameState.world.get("hub_level", 1)) >= 2 and left_here()
 
 
 static func st() -> Dictionary:
@@ -140,6 +161,8 @@ static func playing() -> String:
 ## Plays a song ("" = back to the mood music). False if it is still locked.
 ## [tunes] "shuffle" and the owner's songs (systems/tunes.gd ids) go to the CD player's songs.
 static func play(id: String) -> bool:
+	if id == Tunes.OFF and not Tunes.radio_open():
+		id = ""  # stopping the landing radio must not keep the first CD's music away
 	if id == Tunes.SHUFFLE or id == Tunes.OFF or not Tunes.song(id).is_empty() or (id == "" and Tunes.radio_mode() != ""):  # [tunes]
 		if id != "" and id != Tunes.SHUFFLE and id != Tunes.OFF and not Tunes.play(id):
 			return false
@@ -174,7 +197,7 @@ static func play(id: String) -> bool:
 ## Use the same player and reach point as the live E prompt. Opening the
 ## collection in another menu never grants access to a distant CD player.
 func in_reach() -> bool:
-	if not is_visible_in_tree() or not YardBuilds.built("radio") or not is_instance_valid(world):
+	if not is_visible_in_tree() or not (starter or YardBuilds.built("radio")) or not is_instance_valid(world):
 		return false
 	if not is_instance_valid(_anchor) or not _anchor.is_visible_in_tree():
 		return false
@@ -182,9 +205,26 @@ func in_reach() -> bool:
 	return is_instance_valid(patch) and patch.is_inside_tree() and OrbitUp.ground_dist(_anchor.global_position, patch.global_position) < REACH
 
 
+func in_earshot() -> bool:
+	var patch := world.get("patch") as Node3D if is_instance_valid(world) else null
+	return is_visible_in_tree() and is_instance_valid(patch) and patch.is_inside_tree() \
+		and global_position.distance_to(patch.global_position) < EARSHOT_M
+
+
+## Still lying on the deck, where Lumi found it.
+func on_floor() -> bool:
+	return starter and not YardBuilds.built("radio")
+
+
+## Its model already stands on the console.
+func is_tidy() -> bool:
+	return _stand != null and _stand.visible
+
+
 func setup(p_world: Node) -> void:
 	world = p_world
 	name = "Radio"
+	starter = Radio.left_here()
 	_build()
 	position = YardBuilds.pos("radio", POS)
 	rotation.y = deg_to_rad(float(YardBuilds.def("radio").get("yaw_deg", 180.0)))
@@ -195,9 +235,9 @@ func setup(p_world: Node) -> void:
 	_anchor = anchor
 	if world.get("interactables") != null:
 		(world.interactables as Interactables).register(anchor, REACH,
-			func() -> String: return tr("E   CD player: %s") % (tr("stopped") if playing() == Tunes.OFF else (tr(title(playing())) if playing() != "" else tr("mood music"))),  # [camp] owner: it is a CD player
+			func() -> String: return tr("E   Play the CD in the radio") if _untouched() else tr("E   CD player: %s") % (tr("stopped") if playing() == Tunes.OFF else (tr(title(playing())) if playing() != "" else tr("mood music"))),  # [camp] owner: it is a CD player
 			_open_player,
-			func() -> bool: return visible)  # [camp] only once it's built
+			func() -> bool: return visible and not _bench_first())  # [camp] only once it's built
 	set_built(YardBuilds.built("radio"), false)  # [camp]
 	# Quietly catch up on songs earned before this build (no toast burst on load).
 	_note_here()
@@ -212,10 +252,30 @@ func setup(p_world: Node) -> void:
 ## Restore the deck's own saved selection even while Lumi is elsewhere.
 ## This isn't a new button press and mustn't increment radio_plays.
 func _open_player() -> void:
-	if Tunes.radio_open() and world.has_node("TunesPicker"):
+	if _untouched():
+		play(Tunes.radio_disc())
+	if (Tunes.radio_open() or Tunes.radio_disc_ready()) and world.has_node("TunesPicker"):
 		Tunes.open_picker(world)
 	else:
 		ExtrasPanel.open_for(world, "radio")
+
+
+## The workbench is close by, and E there belongs to it (its repair, then its upgrades). On the deck the
+## radio lies on the way to it, so the bench has its whole reach; once the radio stands beside it, the
+## bench has the ground near it and the radio answers in front of itself.
+func _bench_first() -> bool:
+	if not starter or not world.has_method("near_bench") or not bool(world.call("near_bench")):
+		return false
+	if on_floor():
+		return true
+	var at: Vector3 = (world.get("patch") as Node3D).global_position
+	var to_bench := OrbitUp.ground_dist(world.call("bench_pos"), at)
+	return to_bench < BENCH_OWN_M or to_bench < OrbitUp.ground_dist(_anchor.global_position, at)
+
+
+## The one CD is still waiting to be played: no song on, and no CD of Lumi's own yet.
+func _untouched() -> bool:
+	return starter and playing() == "" and not Tunes.first_cd_found()
 
 
 func _restore_selection() -> void:
@@ -223,6 +283,8 @@ func _restore_selection() -> void:
 	var td := Tunes.director()
 	var mode := ""
 	if saved == Tunes.OFF or Tunes.can_play_anywhere(saved):
+		mode = saved
+	elif starter and saved == Tunes.radio_disc():
 		mode = saved
 	elif visible and Tunes.first_cd_found():
 		if saved == Tunes.SHUFFLE or (Tunes.is_found(saved) and Tunes.has_file(saved)):
@@ -235,9 +297,10 @@ func _restore_selection() -> void:
 
 ## [camp] Shows the radio once it's built (live: it drops onto its crate with a puff).
 func set_built(on: bool, animate: bool) -> void:
-	visible = on
+	visible = on or starter
 	if _anchor:
-		_anchor.visible = on
+		_anchor.visible = visible
+	_pose()
 	if not on or not animate:
 		return
 	_restore_selection()
@@ -273,6 +336,8 @@ func _process(delta: float) -> void:
 			_cone2.scale = _cone.scale
 	if _dial_mat:
 		_dial_mat.emission_energy_multiplier = (1.6 + 0.4 * sin(_t * 2.0)) if on else 0.7
+	if starter and visible:
+		_notes(delta)
 	_check_t += delta
 	if _check_t < 2.0:
 		return
@@ -283,9 +348,45 @@ func _process(delta: float) -> void:
 		Audio.play("chime", 1.3, -8.0)
 
 
+## A note drifts up now and then while this radio can be heard, like the jukebox's.
+func _notes(delta: float) -> void:
+	_note_t -= delta
+	if _note_t > 0.0:
+		return
+	_note_t = 1.8
+	var td := Tunes.director()
+	if td and td.radio != "" and td.on_air() and not td.listening_paused and in_earshot():
+		var up := global_basis.y.normalized()
+		Vfx.float_text(global_position + up * (0.7 if on_floor() else 1.4), ["♪", "♫"][randi() % 2], Color(0.62, 0.86, 1.0), 0.8, 1.4)
+
+
 func _note_here() -> void:
 	var hb: Variant = world.get("hub") if world else null
 	note_planet(Audio.get_planet_theme(), (hb as Hub).level if hb is Hub else int(GameState.world.get("hub_level", 1)))
+
+
+## On the deck it is only the radio. Beside the workbench it stands on the CD console and is solid.
+func _pose() -> void:
+	if not starter:
+		return
+	var low := on_floor()
+	_stand.visible = not low
+	_left.position.y = 0.0 if low else 0.7
+	for c: Node in _body.get_children():
+		(c as CollisionShape3D).disabled = low
+
+
+## The radio of the landing deck, the same model the opening film shows there. Its front is +Z.
+func _build_left() -> void:
+	_set.visible = false
+	_left = MeshInstance3D.new()
+	_left.name = "LeftRadio"
+	_left.mesh = JunkLooks.kit_item("wave_radio", 0)
+	_left.rotation.y = PI * 0.5
+	_left.scale = Vector3.ONE * (LENGTH / _left.mesh.get_aabb().get_longest_axis_size())
+	add_child(_left)
+	_body = YardArt.solid(self, Vector3(0.8, 1.2, 1.0), Vector3(0, 0.6, 0), "RadioBody")
+	_pose()
 
 
 func _build() -> void:
@@ -293,10 +394,14 @@ func _build() -> void:
 	# it reads from the camera), facing into the yard.
 	var stand: MeshInstance3D = YardArt.radio_stand().mi(0.15, "Stand")  # [yard] kit console + speaker stacks
 	add_child(stand)
+	_stand = stand
 	YardArt.set_powered(stand, true)  # only shows once built
 	_set = Node3D.new()
 	_set.position = Vector3(0, 0.7, 0)
 	add_child(_set)
+	if starter:
+		_build_left()
+		return
 	# [camp] The CD player (owner): a chunky retro boombox. Front faces +X (the yard): two big
 	# speakers, a CD tray in the middle with a disc behind smoked plastic, a lit display strip,
 	# a row of chunky keys on top and a chrome carry handle.

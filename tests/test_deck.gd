@@ -165,10 +165,10 @@ func test_settings_glyph_follows_family() -> void:
 
 
 func test_prompt_template_parse() -> void:
-	var t: String = "{ui_tab_prev}{ui_tab_next}  switch   [k]Wheel  zoom[/k][p]{zoom_in}  zoom[/p]  {kbd:open_command}{pad:ui_cancel}  back"
+	var t: String = "{ui_tab_prev}{ui_tab_next}  switch   [k]Wheel  zoom[/k][p]{zoom_in}  zoom[/p]  {kbd:open_juno}{pad:ui_cancel}  back"
 	var kb: Array = PromptLabel.parse(t, false)
 	var pad: Array = PromptLabel.parse(t, true)
-	assert_eq(kb, [["glyph", "ui_tab_prev"], ["glyph", "ui_tab_next"], ["text", "  switch   Wheel  zoom  "], ["glyph", "open_command"], ["text", "  back"]])
+	assert_eq(kb, [["glyph", "ui_tab_prev"], ["glyph", "ui_tab_next"], ["text", "  switch   Wheel  zoom  "], ["glyph", "open_juno"], ["text", "  back"]])
 	assert_eq(pad, [["glyph", "ui_tab_prev"], ["glyph", "ui_tab_next"], ["text", "  switch   "], ["glyph", "zoom_in"], ["text", "  zoom  "], ["glyph", "ui_cancel"], ["text", "  back"]])
 
 

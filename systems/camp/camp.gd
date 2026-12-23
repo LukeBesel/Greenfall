@@ -499,7 +499,7 @@ func standing() -> Array[String]:
 		"composter": world.get("composter"), "signal_tower": world.get_node_or_null("SignalTower")}
 	var ex: ExtrasDirector = ExtrasDirector.of(world)
 	if ex:
-		checks["cd_player"] = ex.radio
+		checks["cd_player"] = null if ex.radio and ex.radio.on_floor() else ex.radio
 		checks["nursery"] = ex.nursery
 	var st: Stations = Stations.of(world)
 	if st:

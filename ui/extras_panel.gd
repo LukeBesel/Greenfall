@@ -280,7 +280,7 @@ func _build_album() -> void:
 			_first = tb
 	if photos.is_empty():
 		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 13, UITheme.MUTED))
-		left.add_child(_wrap(tr("Pause") + " > " + PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"), 14, UITheme.CREAM))
+		left.add_child(_wrap(tr("Pause") + " > " + tr("Photo mode"), 14, UITheme.CREAM))
 	var right: VBoxContainer = _col(0)
 	if _album_photo >= 0 and _album_photo < photos.size():
 		var p2: Dictionary = photos[_album_photo]

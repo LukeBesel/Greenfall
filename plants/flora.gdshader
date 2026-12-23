@@ -90,6 +90,12 @@ void vertex() {
 	VERTEX += NORMAL * (fl * 0.016 * sc * leaf * strength * wind * min(1.0, vc.r * 12.0));
 	// colour patches a few metres across (dry / lush), the same for neighbours
 	patchy = sin(dot(origin, W2) * 0.21) * sin(dot(origin, W1.zxy) * 0.17 + 1.3);
+	// A slot given back is hidden with no size at the planet's centre (CellVerdure.ZERO), where there
+	// is no up and no normal: every line above then gives NaN corners, and those went to the graphics chip.
+	if (sc < 0.0001) {
+		VERTEX = vec3(0.0);
+		NORMAL = vec3(0.0, 1.0, 0.0);
+	}
 }
 
 void fragment() {

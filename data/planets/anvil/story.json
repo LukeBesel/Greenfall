@@ -1,0 +1,10 @@
+{
+  "gives": {"fuel": 1, "power": 3},
+  "from": "Power from the old foundry reactor, switched back on. Fuel from its last tank.",
+  "reason": "The miners' head office. Its big reactor has the last power we need.",
+  "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting.",
+  "question": "Will Lumi make it back to WREN aboard the Cradle?",
+  "half": ["The counting robot found 215 gardens. He wants to stop counting and sit in one."],
+  "arrive": ["Anvil. One light in the whole office. Someone else has been keeping watch."],
+  "leave": ["There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."]
+}

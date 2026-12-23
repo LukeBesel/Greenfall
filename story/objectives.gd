@@ -310,6 +310,13 @@ func _play_brief(heard := 0) -> void:
 	get_tree().create_timer(30.0).timeout.connect(_reveal)
 
 
+## The player asks for the goals (Juno's Goals page) while WREN is still explaining: the card comes now.
+func show_now() -> void:
+	var tut := world.get("tutorial") as Tutorial if world else null
+	if tut == null or tut.done():
+		_reveal()
+
+
 func _reveal() -> void:
 	if revealed:
 		return
@@ -357,7 +364,7 @@ func position() -> int:
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0)
 
 
 ## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
@@ -637,6 +644,8 @@ func current() -> Dictionary:
 		return home
 	if _ending_now():  # [end]
 		return ending_step()
+	if MuseumGuide.offer:  # optional, and only for a while (systems/museum_guide.gd)
+		return MuseumGuide.step()
 	# A pilot can land before the next flight objective. Use the same
 	# local work list as the main towns only while Lumi chooses to stay.
 	if _visiting_yard >= 0:
@@ -2513,6 +2522,8 @@ func step_target(def: Dictionary) -> Dictionary:
 			if pad is Vector3:
 				return {"to": "place", "pos": pad, "row": []}
 		return out
+	if def.has("_museum"):
+		return _resolve({"to": "bench", "row": ["build", "museum"]})
 	if def.has("_ending"):  # [end] home: the rocket from a far base, else the home base's tower
 		var ar: Variant = away_rocket()
 		return {"to": "place", "pos": ar if ar is Vector3 else HomewardDirector.ending_spot(world), "row": []}
