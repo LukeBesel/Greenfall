@@ -4615,11 +4615,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1307
+#: scenes/slice_orbit.gd:1308
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1456 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -22178,6 +22178,78 @@ msgstr "方舟信标"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "关于方舟信号的可选研究。即使不做这项研究也能回家。"
+
+#: data/road_folk.json:folk.gnome.prompt
+msgid "E   Take the gnome along"
+msgstr "E   带上地精"
+
+#: data/road_folk.json:folk.gnome.take[0].juno
+msgid "He's been waiting since before the roads closed."
+msgstr "道路还没封的时候，它就在这儿等了。"
+
+#: data/road_folk.json:folk.gnome.take[1].lumi
+msgid "Then he must be in a hurry."
+msgstr "那它一定很赶时间。"
+
+#: data/road_folk.json:folk.gnome.home[0].juno
+msgid "The gnome says this is his stop."
+msgstr "地精说它到站了。"
+
+#: data/road_folk.json:folk.gnome.home[1].lumi
+msgid "He never said a word."
+msgstr "它一句话也没说过。"
+
+#: data/road_folk.json:folk.gnome.home[2].juno
+msgid "He's shy."
+msgstr "它害羞。"
+
+#: data/road_folk.json:folk.scarecrow.say[0].juno
+msgid "It's supposed to scare the crows."
+msgstr "它本来是用来吓乌鸦的。"
+
+#: data/road_folk.json:folk.scarecrow.say[1].lumi
+msgid "Does it know that?"
+msgstr "它自己知道吗？"
+
+#: data/road_folk.json:folk.scarecrow.say[2].juno
+msgid "Nobody has the heart to tell it."
+msgstr "谁也不忍心告诉它。"
+
+#: data/road_folk.json:folk.phone.say[0].lumi
+msgid "It's never for me."
+msgstr "从来都不是找我的。"
+
+#: data/road_folk.json:folk.signs.others[0].front
+msgid ""
+"MORE LIKE\n"
+"{farther}"
+msgstr ""
+"我看有\n"
+"{farther}"
+
+#: data/road_folk.json:folk.signs.others[0].back
+msgid "ROUGHLY"
+msgstr "大概吧"
+
+#: data/road_folk.json:folk.signs.others[1].front
+msgid ""
+"THIS SIGN\n"
+"IS NEW HERE"
+msgstr ""
+"本牌子\n"
+"刚来不久"
+
+#: data/road_folk.json:folk.signs.others[1].back
+msgid ""
+"I ONLY JUST\n"
+"GOT HERE"
+msgstr ""
+"我也是\n"
+"刚到的"
+
+#: data/road_folk.json:folk.robot.say[0].lumi
+msgid "I hope it packed a spare key."
+msgstr "希望它带了备用的发条钥匙。"
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"

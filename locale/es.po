@@ -4624,11 +4624,11 @@ msgstr "E   Abrir el banco de trabajo"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1307
+#: scenes/slice_orbit.gd:1308
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1456 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -22209,6 +22209,78 @@ msgstr "Baliza del Arca"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "Estudio opcional de la señal del arca. Puedes volver a casa sin él."
+
+#: data/road_folk.json:folk.gnome.prompt
+msgid "E   Take the gnome along"
+msgstr "E   Llevar al gnomo"
+
+#: data/road_folk.json:folk.gnome.take[0].juno
+msgid "He's been waiting since before the roads closed."
+msgstr "Lleva esperando desde antes de que cerraran las carreteras."
+
+#: data/road_folk.json:folk.gnome.take[1].lumi
+msgid "Then he must be in a hurry."
+msgstr "Entonces tendrá prisa."
+
+#: data/road_folk.json:folk.gnome.home[0].juno
+msgid "The gnome says this is his stop."
+msgstr "El gnomo dice que esta es su parada."
+
+#: data/road_folk.json:folk.gnome.home[1].lumi
+msgid "He never said a word."
+msgstr "No ha dicho ni una palabra."
+
+#: data/road_folk.json:folk.gnome.home[2].juno
+msgid "He's shy."
+msgstr "Es tímido."
+
+#: data/road_folk.json:folk.scarecrow.say[0].juno
+msgid "It's supposed to scare the crows."
+msgstr "Se supone que asusta a los cuervos."
+
+#: data/road_folk.json:folk.scarecrow.say[1].lumi
+msgid "Does it know that?"
+msgstr "¿Y lo sabe?"
+
+#: data/road_folk.json:folk.scarecrow.say[2].juno
+msgid "Nobody has the heart to tell it."
+msgstr "Nadie se atreve a decírselo."
+
+#: data/road_folk.json:folk.phone.say[0].lumi
+msgid "It's never for me."
+msgstr "Nunca es para mí."
+
+#: data/road_folk.json:folk.signs.others[0].front
+msgid ""
+"MORE LIKE\n"
+"{farther}"
+msgstr ""
+"MÁS BIEN\n"
+"{farther}"
+
+#: data/road_folk.json:folk.signs.others[0].back
+msgid "ROUGHLY"
+msgstr "MÁS O MENOS"
+
+#: data/road_folk.json:folk.signs.others[1].front
+msgid ""
+"THIS SIGN\n"
+"IS NEW HERE"
+msgstr ""
+"ESTE CARTEL\n"
+"ES NUEVO AQUÍ"
+
+#: data/road_folk.json:folk.signs.others[1].back
+msgid ""
+"I ONLY JUST\n"
+"GOT HERE"
+msgstr ""
+"YO ACABO\n"
+"DE LLEGAR"
+
+#: data/road_folk.json:folk.robot.say[0].lumi
+msgid "I hope it packed a spare key."
+msgstr "Espero que lleve una llave de repuesto."
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"

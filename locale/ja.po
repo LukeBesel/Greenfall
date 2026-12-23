@@ -4615,11 +4615,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1307
+#: scenes/slice_orbit.gd:1308
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1456 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1457 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -22178,6 +22178,78 @@ msgstr "アークビーコン"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "箱舟の信号を調べる任意の研究。研究しなくても帰還できる。"
+
+#: data/road_folk.json:folk.gnome.prompt
+msgid "E   Take the gnome along"
+msgstr "E   ノームを連れていく"
+
+#: data/road_folk.json:folk.gnome.take[0].juno
+msgid "He's been waiting since before the roads closed."
+msgstr "道路が閉まる前から、ずっと待ってたんだって。"
+
+#: data/road_folk.json:folk.gnome.take[1].lumi
+msgid "Then he must be in a hurry."
+msgstr "じゃあ、きっと急いでるね。"
+
+#: data/road_folk.json:folk.gnome.home[0].juno
+msgid "The gnome says this is his stop."
+msgstr "ノームが、ここで降りるって。"
+
+#: data/road_folk.json:folk.gnome.home[1].lumi
+msgid "He never said a word."
+msgstr "ひとことも話してないよ。"
+
+#: data/road_folk.json:folk.gnome.home[2].juno
+msgid "He's shy."
+msgstr "はずかしがりやなんだ。"
+
+#: data/road_folk.json:folk.scarecrow.say[0].juno
+msgid "It's supposed to scare the crows."
+msgstr "カラスをおどかす係なんだよ。"
+
+#: data/road_folk.json:folk.scarecrow.say[1].lumi
+msgid "Does it know that?"
+msgstr "本人は知ってるの？"
+
+#: data/road_folk.json:folk.scarecrow.say[2].juno
+msgid "Nobody has the heart to tell it."
+msgstr "かわいそうで、だれも言えないんだ。"
+
+#: data/road_folk.json:folk.phone.say[0].lumi
+msgid "It's never for me."
+msgstr "ぼくあてだったこと、一度もないな。"
+
+#: data/road_folk.json:folk.signs.others[0].front
+msgid ""
+"MORE LIKE\n"
+"{farther}"
+msgstr ""
+"いや、\n"
+"{farther}"
+
+#: data/road_folk.json:folk.signs.others[0].back
+msgid "ROUGHLY"
+msgstr "だいたいね"
+
+#: data/road_folk.json:folk.signs.others[1].front
+msgid ""
+"THIS SIGN\n"
+"IS NEW HERE"
+msgstr ""
+"この看板は\n"
+"新入りです"
+
+#: data/road_folk.json:folk.signs.others[1].back
+msgid ""
+"I ONLY JUST\n"
+"GOT HERE"
+msgstr ""
+"いま来た\n"
+"ばかりです"
+
+#: data/road_folk.json:folk.robot.say[0].lumi
+msgid "I hope it packed a spare key."
+msgstr "ねじの予備、持ってるといいな。"
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"

@@ -572,6 +572,15 @@ turning). Check the numbers with `godot --headless --path . res://tools/machine_
 `res://tools/yard_lineup.tscn -- --shots=v6 --lm-state=broken|repaired|restored --out=screenshots/yard/v6`
 (rendered; one picture per machine and landmark).
 
+## The walk to the second base: who stands by the road
+
+`data/road_folk.json` (code `planet/sites/road_folk.gd`, looks `planet/sites/road_folk_props.gd`): the gnome, the scarecrow, the
+telephone, the trolley, the three signs and the wind-up robot beside the road to Garden Row. `at` is each one's share of the way,
+`side` its metres from the middle of the road (keep it between 3 and 5.2: past the asphalt, inside the strip kept clear of heaps).
+`say` / `take` / `home` are bubbles as in `data/banter.json`, said once a game and only while play is free. Also there: how far and
+fast the trolley rolls (`roll_m`, `speed`), when the telephone rings and stops (`ring_m`, `hush_m`, `again_m`) and how fast the
+robot walks (`speed`; `away_speed` and `away_max_m` while nobody is near). The state is `GameState.flags.road_folk`.
+
 ## A new planet (v7planet)
 
 `data/planets.json` `_default` is what every planet gets; a planet block (`"<id>": {...}`) repeats only what it changes: `name`, `globe` (`frequency`, `hub_count`, optional `seed`: the size), `site_kit` (`towns` or `prefab`), `look.ground` (ground textures and colour multipliers), `hub_defaults`, `hubs`, `hub_steps` (`generated`: the card's fly/wake/rocket steps come from the planet's `hubs[]`; Verdance keeps `shared`). `"dev": true` makes a test planet that only `--orbit-planet=<id>` reaches.
