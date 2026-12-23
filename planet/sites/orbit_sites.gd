@@ -108,6 +108,8 @@ func _setup() -> void:
 		BaseShots.run_dev(so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
 		WalkPlanets.run_dev(so)
+	if DevHooks.has("whole-game"):  # dev: one earned save through all five planets (tools/whole_game.gd)
+		(load("res://tools/whole_game.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
 		WalkLanding.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
