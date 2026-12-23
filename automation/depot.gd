@@ -227,8 +227,7 @@ func _feed_player(d: Vector3) -> void:
 			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
 			if _chute:
 				paid += Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS, null, mouth_world())
-				if not Pace.dump_allowed():
-					Pace.bin_refused_hint(patch, bin_world())
+				Pace.bin_refused_hint(patch, bin_world())
 			if paid > 0.0 and _fire:
 				get_tree().create_timer(LOOSE_FALL_S, false).timeout.connect(_fire.burn)
 
