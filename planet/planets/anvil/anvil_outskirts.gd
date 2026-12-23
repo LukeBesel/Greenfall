@@ -1614,8 +1614,10 @@ static func _try(out: Array[Dictionary], used: Array, piece: String, along: floa
 	var ext: float = absf(cos(yaw)) * half.x + absf(sin(yaw)) * half.y
 	if along - ext < s0 or along + ext > s1:
 		return false
+	var reach: float = half.length() + PLAN_GAP_M
 	for u: Array in used:
-		if rect_gap(r, u) < PLAN_GAP_M:
+		# (Far apart along the way: no need to measure. A long way has two hundred footprints.)
+		if absf((u[0] as Vector2).x - along) < reach + (u[1] as Vector2).length() and rect_gap(r, u) < PLAN_GAP_M:
 			return false
 	out.append(e)
 	used.append(r)

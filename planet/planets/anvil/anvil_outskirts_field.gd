@@ -12,9 +12,11 @@ extends Node3D
 ## meet near a shared base). Line pieces (rail, main, road) tilt with the ground; the rest stand
 ## nearly upright on footings.
 ##
-## When: a way is worked out a little each frame (PLAN_US) once Lumi is within PLAN_AHEAD_M of it,
-## and at once when the junk field is about to lay a cell near it (ensure_decided), so every
-## footprint is in the junk keep-out before any junk lies there. A cell's junk that was made
+## When: the ways are worked out a little each frame (PLAN_US), the nearest to Lumi first, until
+## the whole globe is planned (well under a minute of play), and at once when the junk field is
+## about to lay a cell near an unplanned one (ensure_decided: the two ways out of the base Lumi
+## starts at, while the planet loads), so every footprint is in the junk keep-out before any junk
+## lies there. A cell's junk that was made
 ## earlier is moved off by OrbitSites (keep_out_late).
 ##
 ## Drawing: one MultiMesh per look in view (piece, band, near or far, variant), so a hundred rail
@@ -41,7 +43,6 @@ const SMALL_VIEW_M: float = 300.0  # pieces under SMALL_M across are not drawn p
 const SMALL_M: float = 8.0
 const COLLIDE_M: float = 70.0
 const REBUILD_M: float = 40.0
-const PLAN_AHEAD_M: float = 900.0
 const CORRIDOR_M: float = 95.0     # how far from its straight way a plan reaches
 const PLAN_US: int = 1500
 const REST_R_M: float = 40.0
@@ -328,7 +329,8 @@ func _work(i: int, budget_us: int) -> bool:
 	l.done = true
 	stats["links_done"] += 1
 	stats["pieces"] += l.pieces.size()
-	_dirty = true
+	if _last_pos == Vector3.INF or link_m(l, _last_pos.normalized()) < VIEW_M + CORRIDOR_M:
+		_dirty = true
 	return true
 
 
@@ -475,7 +477,8 @@ func _process(delta: float) -> void:
 		_work(i, PLAN_US)
 		_plan_time(t0)
 		Hitch.mark("anvil land plan", h)
-	elif not _warm.is_empty():
+		h = Hitch.t()
+	if not _warm.is_empty():
 		_warm_one()
 		Hitch.mark("anvil land mesh", h)
 	elif _dirty or _last_pos == Vector3.INF or pos.distance_to(_last_pos) > REBUILD_M:
@@ -501,11 +504,11 @@ func _process(delta: float) -> void:
 				print("[anvil-land] looks: %s" % ", ".join(rows))
 
 
-## The nearest unfinished way within PLAN_AHEAD_M of pos, or -1.
+## The unfinished way nearest to pos, or -1 when the whole globe is planned.
 func _next_link(pos: Vector3) -> int:
 	var d: Vector3 = pos.normalized()
 	var best: int = -1
-	var bm: float = PLAN_AHEAD_M
+	var bm: float = INF
 	for i: int in links.size():
 		if links[i].done:
 			continue
