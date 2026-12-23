@@ -210,14 +210,14 @@ func test_world_finish_expires_and_ignores_distant_clears() -> void:
 	assert_eq(stage.get_child_count(), 1)
 
 
-class SurveyGlobe extends Node3D:
+class FakeGlobe extends Node3D:
 	var grid := SphereGrid.new()
 	var terrain: SphereTerrain
 	var cells: SphereCells
 
 
 func test_shared_hex_tracks_the_active_yard_without_double_counting_the_planet() -> void:
-	var globe := SurveyGlobe.new()
+	var globe := FakeGlobe.new()
 	add_child_autofree(globe)
 	globe.grid.generate(4)
 	globe.cells = SphereCells.new(globe.grid.cell_count())
