@@ -12,7 +12,7 @@ Three kinds of recipe, per planet:
   LOOPS   name -> layers (tools/build_sounds.py's L(): source, from s, length s, db, lo, hi ...).
           The mix is evened out (a slow gain rides the gusts down), its end is faded into its
           start, and it is set to -20 dBFS RMS, the level the game's built-in loops have.
-  TREADS  name -> (source, [from, to] spans, lo, hi): the ground under Lumi's hover ring. Short
+  TREADS  name -> (source, [from, to] spans, lo, hi[, blur s]): the ground under Lumi's hover ring. Short
           grains of real footfalls on that ground are laid over each other into a steady brush.
   SHOTS   name -> (peak dBFS, far Hz, takes): calls and creaks; each take is a list of layers.
           far Hz low-passes the take, as from a distance. Files: name.ogg, name_2.ogg ...
@@ -40,30 +40,33 @@ LOOPS = {
     "tidewell": {
         # Open surf; an old dock working against its piles; small waves on a clean shore.
         "sea": [L(fs(824106), 32.0, 30.0, lo=70)],
-        "dock": [L(fs(91912), 149.0, 30.0, lo=120)],
-        "lap": [L(fs(518467), 26.0, 30.0, lo=140)],
+        "dock": [L(fs(91912), 149.0, 30.0, lo=120, hi=3500)],
+        "lap": [L(fs(518467), 26.0, 30.0, lo=140, hi=4500)],
     },
     "rime": {
-        # A winter storm; thin wind over the ice; meltwater running and dripping.
-        "wind": [L(fs(505999), 85.0, 30.0, lo=80)],
-        "drift": [L(fs(521820), 6.0, 30.0, lo=220)],
-        "melt": [L(fs(446019), 25.0, 30.0, lo=200, hi=7000), L(fs(514967), 0.5, 30.0, lo=600, db=-5)],
+        # A cold polar wind; thin wind over the ice; meltwater running and dripping.
+        "wind": [L(fs(117136), 28.0, 30.0, lo=120)],
+        "drift": [L(fs(521820), 6.0, 30.0, lo=300)],
+        "melt": [L(fs(446019), 25.0, 30.0, lo=200, hi=4500), L(fs(514967), 0.5, 30.0, lo=600, hi=5000, db=-7)],
     },
     "anvil": {
         # A plant still humming somewhere; wind in the overhead lines; a far gate scraping; a brook with crickets.
         "hum": [L(fs(642446), 25.0, 30.0, lo=70, hi=3500)],
         "wires": [L(fs(829000), 76.0, 30.0, lo=90)],
-        "yard": [L(fs(758863), 1.0, 30.0, lo=160)],
-        "brook": [L(fs(567730), 206.0, 30.0, lo=150), L(fs(440574), 69.0, 30.0, lo=900, db=-9)],
+        "yard": [L(fs(758863), 1.0, 30.0, lo=240)],
+        "brook": [L(fs(567730), 206.0, 30.0, lo=150, hi=4500), L(fs(440574), 69.0, 30.0, lo=900, db=-9)],
     },
 }
 
+# Loops whose ticks are blurred (diffuse(), seconds): the dock's creaks stay, without their snap.
+SOFT = {("tidewell", "dock"): 0.012}
+
 TREADS = {
-    "ochre": {"tread": (fs(560950), [(1.4, 4.4), (5.2, 6.2), (7.8, 8.8)], 250, 9000)},
-    "tidewell": {"tread": (fs(244247), [(8.7, 9.2), (13.5, 18.1)], 200, 8000),
-                 "tread_water": (fs(861369), [(0.2, 7.1)], 180, 7000)},
-    "rime": {"tread": (fs(380041), [(0.1, 0.5), (1.0, 1.3), (1.8, 2.1), (2.6, 2.9), (4.2, 4.5), (5.8, 6.1)], 200, 9000)},
-    "anvil": {"tread": (fs(401345), [(0.0, 2.5), (3.8, 7.3), (8.3, 11.0)], 220, 9000)},
+    "ochre": {"tread": (fs(560950), [(1.4, 4.4), (5.2, 6.2), (7.8, 8.8)], 250, 4500)},
+    "tidewell": {"tread": (fs(244247), [(8.7, 9.2), (13.5, 18.1)], 200, 4500),
+                 "tread_water": (fs(861369), [(0.2, 7.1)], 180, 4000)},
+    "rime": {"tread": (fs(842553), [(0.3, 1.1), (1.4, 3.6), (3.9, 4.3), (4.8, 6.1), (7.5, 9.0)], 200, 4500, 0.1)},  # a longer blur: snow squeaks at about 16 a second
+    "anvil": {"tread": (fs(401345), [(0.0, 2.5), (3.8, 7.3), (8.3, 11.0)], 220, 4500)},
 }
 
 SHOTS = {
@@ -103,15 +106,27 @@ def even(x, seconds=2.0, amount=0.6):
     return x * ((env / np.exp(np.log(env).mean())) ** -amount)[:, None]
 
 
-def make_loop(layers):
+def diffuse(x, seconds):
+    """Blurs every tick into a short breath (a loop: it wraps): the sound is laid over a burst of
+    fading noise, so grit becomes a brush and a knock loses its snap. The tone stays."""
+    rng = np.random.default_rng(5)
+    n = int(seconds * SR)
+    burst = rng.standard_normal(n) * np.exp(-np.arange(n) / (n / 4.0))
+    spec = np.fft.rfft(burst, len(x))[:, None]
+    return np.fft.irfft(np.fft.rfft(x, axis=0) * spec, len(x), axis=0)
+
+
+def make_loop(layers, soft=0.0):
     x = even(bs.mix(layers))
     x = bs.loop(x, LOOP_S, CROSS_S)
+    if soft > 0.0:
+        x = diffuse(x, soft)
     x = sosfiltfilt(butter(2, 60, "hp", fs=SR, output="sos"), np.concatenate([x, x, x]), axis=0)[len(x):2 * len(x)]
     x = x * 10 ** ((-20.0 - rms_db(x)) / 20)
     return bs.limit(x, 0.7)
 
 
-def make_tread(src, spans, lo, hi, seconds=10.0):
+def make_tread(src, spans, lo, hi, blur=0.035, seconds=10.0):
     """A steady brush of the ground from grains of footfalls (hover ring, not feet)."""
     rng = np.random.default_rng(11)
     raw = bs.load(src)
@@ -120,7 +135,7 @@ def make_tread(src, spans, lo, hi, seconds=10.0):
     out = np.zeros((n, 2))
     for _ in range(int(seconds * 22)):
         a, b = spans[rng.integers(len(spans))]
-        g = int(rng.uniform(0.14, 0.32) * SR)
+        g = int(rng.uniform(0.25, 0.5) * SR)
         s = int(rng.uniform(a, max(a + 0.01, b - g / SR)) * SR)
         grain = raw[s:s + g]
         grain = grain / (np.sqrt((grain ** 2).mean()) + 1e-9) * np.hanning(len(grain))[:, None]
@@ -130,6 +145,8 @@ def make_tread(src, spans, lo, hi, seconds=10.0):
         idx = (at + np.arange(len(grain))) % n  # wraps: the loop is seamless by construction
         out[idx] += grain
     out = even(np.concatenate([out, out, out]), 0.5, 0.5)[n:2 * n]
+    out = sosfiltfilt(butter(2, hi, "lp", fs=SR, output="sos"), np.concatenate([out, out, out]), axis=0)[n:2 * n]
+    out = diffuse(out, blur)
     out = out * 10 ** ((-20.0 - rms_db(out)) / 20)
     return bs.limit(out, 0.7)
 
@@ -176,12 +193,12 @@ def main():
             continue
         made[planet] = {}
         for name, layers in LOOPS[planet].items():
-            x = make_loop(layers)
+            x = make_loop(layers, SOFT.get((planet, name), 0.0))
             made[planet][name] = x
             print("%-34s loop %.0f s  rms %.1f  peak %.2f  under 80 Hz %.0f%%  seam %.1f dB" % (
                 write(planet, name, x), len(x) / SR, rms_db(x), np.abs(x).max(), low_share(x), seam(x)))
-        for name, (src, spans, lo, hi) in TREADS[planet].items():
-            x = make_tread(src, spans, lo, hi)
+        for name, recipe in TREADS[planet].items():
+            x = make_tread(*recipe)
             made[planet][name] = x
             print("%-34s tread %.0f s  rms %.1f  peak %.2f  under 80 Hz %.0f%%" % (
                 write(planet, name, x), len(x) / SR, rms_db(x), np.abs(x).max(), low_share(x)))

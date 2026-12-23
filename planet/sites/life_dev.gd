@@ -132,7 +132,7 @@ static func report(so: Node) -> String:
 		out.append("flutter %d" % (fl as Flutter).shown)
 	var la: Variant = w.get_node_or_null("LifeAmbience")
 	if la is LifeAmbience:
-		out.append("sound dirty %.2f green %.2f shots %s" % [(la as LifeAmbience).dirty, (la as LifeAmbience).green, str((la as LifeAmbience).shots_played)])
+		out.append("sound dirty %.2f green %.2f moving %.2f shots %s" % [(la as LifeAmbience).dirty, (la as LifeAmbience).green, (la as LifeAmbience).moving, str((la as LifeAmbience).shots_played)])
 	var sm: SiteManager = (so.get("globe") as OrbitPlanet).site_manager
 	for i: int in sm.prefabs.size() if sm else 0:
 		var pf: Variant = sm.prefabs[i]

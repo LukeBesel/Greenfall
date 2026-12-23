@@ -274,9 +274,12 @@ func _travel() -> float:
 		return 0.0
 	var lumi: CharacterBody3D = patch
 	var sled: Node = lumi.get_node_or_null("HoverSled")
-	if not lumi.is_on_floor() or (sled != null and bool(sled.get("mounted"))):
+	if sled != null and bool(sled.get("mounted")):
 		return 0.0
-	return travel_weight(lumi.velocity.length(), _move_speed)
+	var motor: Variant = lumi.get("sphere_motor")  # on the globe the motor knows the ground; hv: speed along it
+	if motor is SphereMotor:
+		return travel_weight((motor as SphereMotor).hv.length(), _move_speed) if (motor as SphereMotor).grounded else 0.0
+	return travel_weight(lumi.velocity.length(), _move_speed) if lumi.is_on_floor() else 0.0
 
 
 static func travel_weight(speed: float, range_ms: Vector2) -> float:

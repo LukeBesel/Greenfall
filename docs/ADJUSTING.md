@@ -130,6 +130,7 @@ street lights (`lights:`) got gaps too; they only show up later in a run.
 | At most N of one sound at once | `variety.max_voices` (chime 2, sparkle 3, fanfare 1, ding 2; `_default` for every other sound, none now) |
 | The least random pitch spread of a sound | `variety.pitch_spread` (0.05 = +-5%) |
 | Roots the scoop's rising combo ladder starts on (one per combo) | `variety.ladder_roots` (semitones) |
+| The sound beds of Ochre, Tidewell, Rime and Anvil (recordings in `audio/planets/<planet>/`, mixed by `tools/build_planet_sounds.py`) | `planets.<id>.ambience`: `loops` (the planet's wind, sea or machinery: level while ruined, once restored), `events` (far creaks, bells, ice), `min_gap_s`; `life.loops` (the ground round Lumi: `dirty`, `green`, and under his hover ring `moving` / `moving_land` / `moving_water`), `life.events` (wildlife on green ground), `life.travel_speed` |
 | How often birds call: the shared gap, per species, per minute | `wildlife.gap_s.call`, `wildlife.species_gap_s`, `wildlife.calls_per_min` |
 | Birds thin out while Lumi stands still | `wildlife.still_after_s`, `still_full_s`, `still_mult` |
 | A bird answering itself once (a short phrase, then silence) | `wildlife.phrase`: `sound: [chance, shortest s, longest s]` |
