@@ -68,6 +68,9 @@ const SHOTS: Dictionary = {
 	"recycler": [Vector3(75.5, 3.6, 6.5), Vector3(71.3, 1.2, 0.0)],
 	"recycler_back": [Vector3(66.6, 3.0, -4.6), Vector3(71.2, 1.1, -0.2)],
 	"recycler_top": [Vector3(72.6, 3.4, 2.6), Vector3(72.0, 1.0, 0.2)],
+	"scope": [Vector3(70.6, 3.3, -2.2), Vector3(66.0, 1.6, -9.0)],  # the observatory, door side
+	"scope_back": [Vector3(60.6, 3.6, -14.6), Vector3(66.0, 1.5, -9.0)],
+	"scope_close": [Vector3(68.4, 1.7, -4.6), Vector3(66.3, 1.2, -8.2)],
 	# [v7pod] the crashed pod at each repair stage, in its crash pose (CrashSite), door toward +Z:
 	# pod_in<N> looks straight into the open hatch, pod_q<N> from a three-quarter angle.
 	"pod_in0": [Vector3(200.0, 1.25, 3.3), Vector3(200.0, 0.85, 0.0)],
@@ -301,6 +304,9 @@ func _build_stations() -> void:
 	sc.remove_child(model)
 	add_child(model)
 	model.position = Vector3(66.0, 0, -9.0)
+	if DevHooks.has("scope-open"):  # the dome parted and the tube up, as while the telescope is in use
+		sc.set("_open", 1.0)
+		sc.call("_pose")
 	sc.free()
 
 
