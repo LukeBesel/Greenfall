@@ -4036,7 +4036,7 @@ msgstr "報酬：%s"
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "発射台のロケットへ行こう。リストの一番上がホームだよ。"
 
-#: story/objectives.gd:860 story/vision_tvs.gd:444 tools/walk_visions.gd:60
+#: story/objectives.gd:860 story/vision_tvs.gd:452 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   古いテレビのチャンネルを合わせる"
 
@@ -4543,11 +4543,11 @@ msgstr "少し休んで、Lumi。次の庭は待ってくれる。"
 msgid "Verdance is growing again"
 msgstr "Verdanceに緑が戻る"
 
-#: story/vision_tvs.gd:444 tools/walk_visions.gd:83
+#: story/vision_tvs.gd:452 tools/walk_visions.gd:84
 msgid "E   Watch it again"
 msgstr "E   もう一度見る"
 
-#: story/vision_tvs.gd:546
+#: story/vision_tvs.gd:554
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "幻を記録しました：%s（%d / %d）。図鑑（{open_juno}）でもう一度見られます。"
 

@@ -279,7 +279,7 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		var c: int = near[r.randi() % near.size()]
 		var p: Vector3 = frame.to_local(f.hex_center(c)) + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.5
 		var turn: float = r.randf_range(-0.6, 0.6)
-		if refuse(frame, f, c, p, lo, hi, used) != "":
+		if kept_free(slot, p) or refuse(frame, f, c, p, lo, hi, used) != "":
 			continue
 		var at: Vector3 = frame.to_local(f.terrain.ground(frame.to_global(p).normalized()))
 		var yaw: float = open_yaw(frame, f, at, atan2(-at.x, -at.z) + turn)
@@ -291,6 +291,14 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		if spare.is_empty():
 			spare = out  # clean land only when no dirty spot will do (an old save)
 	return spare
+
+
+## Ground the base keeps for something else: the slot's "free", boxes [x, z, x, z] in the base's own frame.
+static func kept_free(slot: Dictionary, p: Vector3) -> bool:
+	for b: Array in slot.get("free", []):
+		if p.x > float(b[0]) and p.z > float(b[1]) and p.x < float(b[2]) and p.z < float(b[3]):
+			return true
+	return false
 
 
 ## Which way it looks: as near `want` as leaves open ground before the glass, so that a wall or a

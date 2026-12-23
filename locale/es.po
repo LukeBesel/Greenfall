@@ -4045,7 +4045,7 @@ msgstr "Recompensa: %s"
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "Ve al cohete de la plataforma. Casa es el primer destino de su lista."
 
-#: story/objectives.gd:860 story/vision_tvs.gd:444 tools/walk_visions.gd:60
+#: story/objectives.gd:860 story/vision_tvs.gd:452 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   Sintonizar el viejo televisor"
 
@@ -4552,11 +4552,11 @@ msgstr "Descansa un poco, Lumi. El próximo jardín puede esperar."
 msgid "Verdance is growing again"
 msgstr "Verdance vuelve a crecer"
 
-#: story/vision_tvs.gd:444 tools/walk_visions.gd:83
+#: story/vision_tvs.gd:452 tools/walk_visions.gd:84
 msgid "E   Watch it again"
 msgstr "E   Verla otra vez"
 
-#: story/vision_tvs.gd:546
+#: story/vision_tvs.gd:554
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Visión guardada: %s (%d de %d). Vuelve a verla en el Códice ({open_juno})."
 
