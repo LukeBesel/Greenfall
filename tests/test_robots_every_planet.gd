@@ -417,6 +417,8 @@ func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -
 		assert_eq(SphereCrew.late_pace_at(pid, 0.95), last, pid + ": it never stops easing into nothing")
 		assert_gt(last, 0.25)
 	assert_eq(SphereCrew.late_pace_at("verdance", 0.9), 1.0)
+	assert_eq(SphereCrew.late_pace_at("verdance", 0.9, "unseen"), 1.0)
+	assert_eq(SphereCrew.late_pace_at("ochre", 0.15, "unseen"), 1.0)
 	var before := CradleMode.profile
 	var persist := CradleMode.persist
 	CradleMode.persist = false
@@ -425,6 +427,9 @@ func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -
 	Homeward.state()["pct"]["ochre"] = 0.6
 	crew._late_frame = -1
 	assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * SphereCrew.late_pace_at("ochre", 0.6), 0.0001)
+	var far := {"type": "scoopie", "tier": 1, "role": "clean", "bot": null}
+	assert_almost_eq(crew._unit_rate(far) / crew.work_rate("scoopie", 1),
+		SphereCrew.late_pace_at("ochre", 0.6, "unseen") / SphereCrew.late_pace_at("ochre", 0.6), 0.001, "slower only out of sight")
 	CradleMode.profile = before
 	CradleMode.persist = persist
 	crew._late_frame = -1
