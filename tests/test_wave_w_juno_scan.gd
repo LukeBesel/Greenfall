@@ -40,8 +40,10 @@ class Yard extends Node3D:
 	var hud: CanvasLayer
 	var orbit: SliceOrbit
 	var menu := false
+	var looks := 0
 
 	func any_screen_open() -> bool:
+		looks += 1
 		return menu
 
 
@@ -209,3 +211,11 @@ func test_auto_scan_and_the_scan_key_wait_for_a_flight_between_bases() -> void:
 	hop.flying = false
 	_tap_scan()
 	assert_true(director.scan.active(), "after the landing it scans")
+
+
+func test_a_frame_without_the_scan_key_looks_nothing_up() -> void:
+	director._input_poll(0.02)
+	assert_eq(yard.looks, 0)
+	_tap_scan()
+	assert_gt(yard.looks, 0)
+	assert_true(director.scan.active(), "press and release still scan")
