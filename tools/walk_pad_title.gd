@@ -132,6 +132,19 @@ func _run() -> void:
 		await _wait(0.5)
 		_check(not _has_save(3) and _has_save(1) and _has_save(2), "profiles: A on Delete erases that profile and no other")
 		_check(_focus() is Button and pk.is_ancestor_of(_focus()) and _focus().is_visible_in_tree(), "profiles: after the delete the focus is on a button of the page (%s)" % _fname(_focus()))
+		# The freed slot takes a new profile: A opens the name box, B backs out with nothing added.
+		var add: Button = _row_btn(pk, 3, tr("New profile"))
+		var at_add: bool = add != null and await _go_to(add)
+		_check(at_add, "profiles: the D-pad reaches New profile in the free slot")
+		if at_add:
+			await _press(JOY_BUTTON_A)
+			await _wait(0.4)
+			_check(_dialog_btn(pk, tr("Play")) != null, "profiles: A on New profile asks for a name")
+			_check(await _go_to(_dialog_btn(pk, tr("Play"))), "profiles: the D-pad reaches the name box's Play")
+			await _press(JOY_BUTTON_B)
+			await _wait(0.4)
+			_check(pk.get("_dialog") == null and SaveManager.profile_slot == 1 and not _has_save(3), "profiles: B adds nothing")
+			_check(_focus() == add, "profiles: the focus is back on New profile (%s)" % _fname(_focus()))
 		# Rename: a text box. A pad has no keys: it must at least be possible to leave it.
 		var rn: Button = _row_btn(pk, 2, tr("Rename"))
 		if rn and await _go_to(rn):

@@ -1,6 +1,6 @@
 extends Node3D
 ## Title screen: Aurora hovering over a sunset junk lot, a slow orbiting camera and the front-end
-## menu (Continue or Play, the other profiles, New profile, Profiles, Settings, Quit).
+## menu (Continue or Play, the other profiles, Profiles, Settings, Quit).
 ## Any DevHooks flag (e.g. tools/shot.sh's --fresh --shot=...) skips straight to the game so the
 ## existing tooling keeps working; pass --menu to stay here (title screenshots), or
 ## --menu=settings|credits|confirm to open that sub-screen.
@@ -21,7 +21,6 @@ var _settings: SettingsPanel
 var _credits: Control
 var _continue: Button  # the active profile's button when it has a save (the walks click it)
 var _play: Button  # [v10ui] first launch: the one big button
-var _new_profile: Button  # [v10ui] a new game in an empty profile (only once somebody has played)
 var _profile_btns: Dictionary = {}  # [v10ui] slot -> the button that plays that profile
 var _first_btn: Button
 var _profiles_btn: Button  # [worlds2] save profiles, then worlds (ui/profile_picker.gd)
@@ -398,20 +397,16 @@ func _build_ui() -> void:
 	# [v10ui] Owner, 20 Nov: "Remove new game button if we have profiles thing." The title had
 	# Continue, New Game and Profiles: three ways into the same saves. Now the title lists the
 	# profiles themselves: one button per profile that has been played (the one played last is
-	# CONTINUE), and one way to start a new game: PLAY on a first launch, NEW PROFILE after that
-	# (while a slot is free). Starting over, renaming and deleting are per profile, on the
-	# Profiles page, each behind its own confirm step (ui/profile_picker.gd).
+	# CONTINUE). A first launch has one big PLAY. Owner, 23 Dec: "Dont have new profiles on main
+	# screen. Just have profiles and you can add new there." So adding a profile, starting over,
+	# renaming and deleting are all on the Profiles page (ui/profile_picker.gd).
 	var active: int = SaveManager.profile_slot
 	var others: Array[int] = []
 	var active_played := not _save.is_empty() or (_played(active) and not DevHooks.has("menu-nosave"))
-	var free_slot: int = 0 if active_played else active
+	var has_free_slot: bool = false
 	for n: int in range(1, SaveManager.PROFILES + 1):
-		if n == active:
-			continue
-		if not _played(n):
-			if free_slot == 0:
-				free_slot = n
-		else:
+		has_free_slot = has_free_slot or ProfileSlots.is_free(n)
+		if n != active and _played(n):
 			others.append(n)
 	var pname: String = ProfileSlots.display_name(CradleMode.profile, active)
 	if active_played:
@@ -444,11 +439,8 @@ func _build_ui() -> void:
 		_profile_btns[active] = _play
 		buttons.append(_play)
 	else:
-		if free_slot > 0:
-			_new_profile = _menu_button(tr("New profile"), _play_profile.bind(free_slot))
-			_new_profile.name = "NewProfile"
-			buttons.append(_new_profile)
-		_profiles_btn = _menu_button(tr("Profiles"), _open_profiles, tr("Rename, start over, delete"))
+		var can_do: String = tr("Add new, rename, start over, delete") if has_free_slot else tr("Rename, start over, delete")
+		_profiles_btn = _menu_button(tr("Profiles"), _open_profiles, can_do)
 		_profiles_btn.name = "Profiles"
 		buttons.append(_profiles_btn)
 	_first_btn = buttons[0]
@@ -573,7 +565,7 @@ func _fit_title() -> void:
 
 ## [g7] With three played profiles at the largest interface scale on a 720p screen the list was
 ## taller than the screen even at the small sizes: SETTINGS was cut and QUIT fell off the bottom,
-## out of reach of the mouse. The other profiles and NEW PROFILE are all on the Profiles page too,
+## out of reach of the mouse. The other profiles are all on the Profiles page too,
 ## so they step back (last first) until the list fits; CONTINUE, PROFILES, SETTINGS and QUIT stay.
 ## `--menu --title-walk` plays this case (tools/title_walk.gd, step 3b).
 var _all_buttons: Array[Button] = []
@@ -586,8 +578,6 @@ func _fit_rows(h: float, tiny: bool) -> void:
 		var b: Button = _profile_btns[n]
 		if is_instance_valid(b) and b != _continue and b != _play:
 			extra.append(b)
-	if _new_profile != null:
-		extra.append(_new_profile)
 	for b: Button in extra:
 		b.visible = true
 	var head: float = (22.0 if tiny else 36.0) + (72.0 if tiny else 90.0) + 3.0 + 12.0 + 6.0 + 16.0
@@ -769,18 +759,8 @@ func _on_continue() -> void:
 	_go(true)
 
 
-## [v10ui] Whether somebody has played in profile n (a slot that was only renamed, or started over
-## and never played, is still free).
 static func _played(n: int) -> bool:
-	if ProfileSlots.dev_summaries.has(n):
-		return not bool(ProfileSlots.dev_summaries[n]["empty"])
-	var dir: String = SaveManager.profile_dir(n)
-	if not DirAccess.dir_exists_absolute(dir):  # never played: no folder yet (listing it logs an error)
-		return false
-	for nm: String in DirAccess.get_files_at(dir):
-		if nm.begins_with("slot_") and (nm.ends_with(".save") or nm.ends_with(".save.tmp")):
-			return true
-	return false
+	return ProfileSlots.played(n)
 
 
 ## [v10ui] A profile's button on the title: continue it, or start a new game in it if it is empty
@@ -824,7 +804,7 @@ func _load_game() -> void:
 	Loader.goto(GAME_SCENE)
 
 
-## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.
+## [worlds2] Save profiles: pick a profile (and then a world), add one, start over in one, rename or delete.
 func _open_profiles() -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
