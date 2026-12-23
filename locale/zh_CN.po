@@ -31211,8 +31211,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "中继山脊还在发信号，Lumi。三百年来，没有人回应过它。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 8% of Rime"
-msgstr "把 Rime 清理到 8%"
+msgid "Clean 10% of Rime"
+msgstr "把 Rime 清理到 10%"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -32570,8 +32570,8 @@ msgstr ""
 "还能再写一位：\n"
 "______________________"
 
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "把 Rime 清理到 10%"
+#~ msgid "Clean 8% of Rime"
+#~ msgstr "把 Rime 清理到 8%"
 
 #~ msgid "Clean 15% of Rime"
 #~ msgstr "把 Rime 清理到 15%"

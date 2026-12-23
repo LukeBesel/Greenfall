@@ -31211,8 +31211,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "中継所の尾根はまだ送信しているよ、Lumi。三百年間、誰も返事をしていない。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 8% of Rime"
-msgstr "Rimeの8%をきれいにする"
+msgid "Clean 10% of Rime"
+msgstr "Rimeの10%をきれいにする"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -32570,8 +32570,8 @@ msgstr ""
 "そして、もう一人分の空き：\n"
 "______________________"
 
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "Rimeの10%をきれいにする"
+#~ msgid "Clean 8% of Rime"
+#~ msgstr "Rimeの8%をきれいにする"
 
 #~ msgid "Clean 15% of Rime"
 #~ msgstr "Rimeの15%をきれいにする"

@@ -31241,8 +31241,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "Der Funkkamm sendet immer noch, Lumi. Seit dreihundert Jahren hat ihm niemand geantwortet."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 8% of Rime"
-msgstr "Säubere 8 % von Rime"
+msgid "Clean 10% of Rime"
+msgstr "Säubere 10 % von Rime"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -32600,8 +32600,8 @@ msgstr ""
 "Und Platz für noch jemanden:\n"
 "______________________"
 
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "Säubere 10 % von Rime"
+#~ msgid "Clean 8% of Rime"
+#~ msgstr "Säubere 8 % von Rime"
 
 #~ msgid "Clean 15% of Rime"
 #~ msgstr "Säubere 15 % von Rime"
