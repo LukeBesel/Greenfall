@@ -146,7 +146,7 @@ func test_label_number_and_title() -> void:
 
 func test_label_is_translated() -> void:
 	TranslationServer.set_locale("de")
-	assert_eq(Chapters.label(2, "verdance"), "Kapitel 3 · Die erste Crew")
+	assert_eq(Chapters.label(2, "verdance"), "Kapitel 3 · Das erste Team")
 	for l: String in ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
 		TranslationServer.set_locale(l)
 		for i: int in Chapters.list("verdance").size():
