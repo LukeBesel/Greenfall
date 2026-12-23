@@ -146,6 +146,8 @@ func _setup() -> void:
 		MeshAt.run_dev(so)
 	if DevHooks.has("cam-wall"):  # [v15qa] dev: the play camera never in or behind a wall where Lumi can stand (tools/cam_wall.gd)
 		CamWall.run_dev(so)
+	if DevHooks.has("view-blockers"):  # dev: what is drawn between the play camera and Lumi at the bases (tools/view_blockers.gd)
+		(load("res://tools/view_blockers.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("beam-audit"):  # dev: the purple mission beam at every step of the game (tools/beam_audit.gd)
 		BeamAudit.run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)

@@ -2658,18 +2658,26 @@ func _build_name_sign(broken: bool) -> void:
 		board_xf = Transform3D(Basis(Vector3.BACK, -0.62).rotated(Vector3.UP, 0.12), pivot) * Transform3D(Basis(), Vector3(2.4, -0.62, 0))
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
-	else:
-		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
 	# that read as camouflage behind the letters. The face is an enamel plate now (the plastic
 	# class: faded and scuffed, no patches), so the name is the one thing on it.
 	bg.a = PLAST
-	_deco.box(board_xf, Vector3(4.8, 1.3, 0.08), bg)
+	# Whole, the board is a mesh of its own: it leaves the view while it hides Lumi (SightBoard).
+	var geo: Geo = _deco if broken else Geo.new()
+	geo.box(board_xf, Vector3(4.8, 1.3, 0.08), bg)
 	var trim: Color = post.lightened(0.1)
-	_deco.box(board_xf.translated_local(Vector3(0, 0.67, 0.02)), Vector3(4.9, 0.07, 0.1), trim)
-	_deco.box(board_xf.translated_local(Vector3(0, -0.67, 0.02)), Vector3(4.9, 0.07, 0.1), trim)
+	geo.box(board_xf.translated_local(Vector3(0, 0.67, 0.02)), Vector3(4.9, 0.07, 0.1), trim)
+	geo.box(board_xf.translated_local(Vector3(0, -0.67, 0.02)), Vector3(4.9, 0.07, 0.1), trim)
+	var layer: Node3D = _cur
+	if not broken:
+		_cur = _sight_board(board_xf * AABB(Vector3(-2.45, -0.705, -0.04), Vector3(4.9, 1.41, 0.11)))
+		var face := MeshInstance3D.new()
+		face.name = "Board"
+		face.mesh = geo.mesh()
+		face.material_override = _deco_mat()
+		_cur.add_child(face)
 	var txt: String = district.to_upper()
 	if broken:
 		# [v10ui] Critic 17: a third of the letters used to drop out ("OL T W"), which reads as a
@@ -2684,6 +2692,7 @@ func _build_name_sign(broken: bool) -> void:
 	if not broken:
 		var slogan: String = "BRIGHTER DAYS AHEAD" if start_base else SIGN_SLOGANS[(hub_index * 5 + 3) % SIGN_SLOGANS.size()]
 		_label(slogan, board_xf.translated_local(Vector3(0, -0.4, 0.05)), 64, minf(0.0032, 4.3 / (slogan.length() * 64 * 0.62)), ink.darkened(0.1))
+	_cur = layer
 
 
 ## Clamp lamps on the two back light poles while the base is patched up (level 2).
@@ -2803,19 +2812,14 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 	PropColliders.add_cyl(_body, base, r, h)
 
 
-## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
-## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
-## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
-## body, so no physics; under `parent`, so it is hidden with its hub layer.
-func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
-	var cs := CollisionShape3D.new()
-	cs.name = "ViewPanel"
-	var box := BoxShape3D.new()
-	box.size = size
-	cs.shape = box
-	cs.transform = xf
-	cs.add_to_group(&"shelter_panel")
-	parent.add_child(cs)
+## A node of the current layer for a board up on posts that steps out of the view while it stands
+## between the camera and Lumi (planet/sight_board.gd). `box`: the board in the node's own metres.
+func _sight_board(box: AABB) -> SightBoard:
+	var b := SightBoard.new()
+	b.name = "SightBoard"
+	b.box = box
+	_cur.add_child(b)
+	return b
 
 
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
@@ -2829,12 +2833,11 @@ func _build_holo_sign() -> void:
 		_deco.box(Transform3D(Basis(), bp + Vector3(0, 2.86, 0)), Vector3(0.4, 0.12, 0.4), GLASS)
 		_tubes.box(Transform3D(Basis(), bp + Vector3(0, 1.4, 0.155)), Vector3(0.05, 2.5, 0.01), CYAN, Vector2(13.0, 0.0))
 		_tubes.box(Transform3D(Basis(), bp + Vector3(0, 2.94, 0)), Vector3(0.3, 0.03, 0.3), _accent, Vector2(13.4, 0.0))
-	var holo := Node3D.new()
+	var holo: SightBoard = _sight_board(AABB(Vector3(-2.5, -0.675, -0.03), Vector3(5.0, 1.35, 0.06)))
 	holo.name = "HoloSign"
 	holo.position = Vector3(x, 3.7, z + 0.1)
 	holo.set_meta("base", holo.position)
 	holo.set_meta("nospin", true)
-	_cur.add_child(holo)
 	_hover.append(holo)
 	var g := Geo.new()
 	var w: float = 5.0
@@ -2863,7 +2866,6 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
-	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo
