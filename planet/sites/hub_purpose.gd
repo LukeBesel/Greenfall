@@ -416,7 +416,7 @@ func wake(i: int, free: bool = false) -> bool:
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
 	# [v13goals] [calm] The wake was six toasts at once. One toast: the line, then what it gave on one row under it.
-	var head: String = tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	var head: String = tr("%s is awake. %s keeps cleaning after you leave.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
 	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
 	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
 	# trade line) ran over three more lines on the bar; the counters and the card show those.

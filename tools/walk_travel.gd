@@ -599,10 +599,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 			last[0] = amt.to_float()
 	EventBus.currency_changed.connect(watch)
 	_toasts.clear()
+	var first: bool = not Once.done("far_built")  # only the first build away from home says so
 	await _tap(tree, "interact")
 	await _wait(tree, 1.5)
 	EventBus.currency_changed.disconnect(watch)
-	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built"),
+	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built") == first,
 		"E with the price builds it there and takes the price (%.0f cubes; %s)" % [float(paid[0]), _quote("Built")])
 	# The marking looks twice a game second (BuildSpot.CHECK_S). _wait above counts real seconds, in
 	# which a slow machine may run only a few frames, so give it up to 3 game seconds more.
@@ -2202,10 +2203,12 @@ static func _frames(tree: SceneTree, n: int) -> void:
 
 
 static func _event(action: String) -> InputEvent:
-	var pad: bool = DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
+	var pad: bool = PadOnly.on or DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
-			return ev.duplicate()
+			var e: InputEvent = ev.duplicate()
+			e.device = PadOnly.device
+			return e
 		if not pad and (ev is InputEventMouseButton or ev is InputEventKey):
 			return ev.duplicate()
 	return null
@@ -2225,6 +2228,8 @@ static func _send(action: String, down: bool) -> void:
 	elif ev is InputEventJoypadMotion:
 		var jm: InputEventJoypadMotion = ev
 		jm.axis_value = (1.0 if jm.axis_value >= 0.0 else -1.0) if down else 0.0
+	if PadOnly.on and down:
+		PadOnly.count(_event(action))
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
 

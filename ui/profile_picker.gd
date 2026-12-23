@@ -175,6 +175,8 @@ func _card(n: int) -> Control:
 	# planet is offered or tied. Nothing is restored without the dialog's confirmation.
 	if active and not _recoverable().is_empty():
 		btns.append(_btn(row, tr("Recover a planet"), _recover.bind(n)))
+	if not CloudVersions.kept(SaveManager.profile_dir(n)).is_empty():
+		btns.append(_btn(row, tr("Other version"), _versions.bind(n)))
 	for b: Button in btns:  # the whole card comes into view, not only the button
 		b.focus_entered.connect(func() -> void: _scroll.ensure_control_visible(pc))
 	_grid.append(btns)
@@ -352,7 +354,8 @@ func _ask_name(n: int) -> void:
 	entry.focus_neighbor_bottom = entry.get_path_to(buttons[1])
 	for button: Button in buttons:
 		button.focus_neighbor_top = button.get_path_to(entry)
-	entry.edit.call_deferred()
+	# A controller cannot type: A on the name box did nothing, so PLAY seemed dead there.
+	(buttons[1] if Settings.last_input_pad else entry).call_deferred("grab_focus")
 
 
 static func start_new_game(pilot_name: String = "") -> bool:
@@ -373,6 +376,14 @@ func _delete(n: int) -> void:
 	_confirm(tr("Delete %s?") % ProfileSlots.summary(n)["name"],
 		tr("This profile's progress will be erased. This can't be undone."),
 		tr("Delete"), del, Vector2i(n - 1, 0), true)
+
+
+## A version from another computer that was not chosen (ui/version_choice.gd) can still be opened.
+func _versions(n: int) -> void:
+	if await VersionChoice.ask(n, CloudVersions.kept(SaveManager.profile_dir(n)), false):
+		_changed = true
+		_rebuild()
+		_focus(Vector2i(n - 1, 0))
 
 
 ## [O122] Offered or tied orphans of the active profile (read-only scan).

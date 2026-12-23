@@ -17,5 +17,6 @@
     {"id": "sensor", "name": "Sensor Module", "model": "boombox"},
     {"id": "module", "name": "Special Module", "model": "classic_laptop"}
   ],
+  "haul_luck": {"_doc": "A floor under bad luck while the first Haul Bug's card is short of Parts (systems/haul_luck.gd): after first_s seconds of play the next metal or electronics piece holds a find of at least rarity `least` (2 = Restored), then every again_s.", "first_s": 130.0, "again_s": 50.0, "least": 2},
   "hex_salvage": {"_doc": "[pacing] Parts salvaged from every hex cleaned for the first time, by Lumi (systems/hex_salvage.gd): parts + per_hub x far bases woken; fractions carry over.", "parts": 1.0, "per_hub": 0.5}
 }
