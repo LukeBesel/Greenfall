@@ -67,7 +67,8 @@ def _body(k: Kit) -> None:
         k.box((0.014, 1.02, 0.86), (cx + s * 0.142, 1.72, 0), "panel:" + CREAM_D, bevel=0.004, fit=True, keep=1)
         if s < 0:
             k.box((0.014, 0.66, 0.86), (cx + s * 0.142, 0.76, 0), "panel:" + CREAM, bevel=0.004, fit=True, keep=1)
-            k.vent(0.5, 0.2, (cx + s * 0.15, 0.76, 0), "paint:" + CREAM_D, (0, s * 90, 0), slats=4)
+            if k.near:  # on Low the kit would leave the bare dark recess
+                k.vent(0.5, 0.2, (cx + s * 0.15, 0.76, 0), "paint:" + CREAM_D, (0, s * 90, 0), slats=4)
             if k.near:
                 k.handle(0.22, (cx + s * 0.149, 1.72, 0.30), rot=(0, s * 90, 0))
         k.box((0.02, 1.6, 0.9), (s * (HW - 0.006), FLOOR + 0.85, 0), "steel:" + STEEL, bevel=0.005, keep=1)
@@ -143,6 +144,8 @@ def _body(k: Kit) -> None:
         k.box((0.08, 1.56, 0.1), (s * 0.64, 3.31, 0.55), rail, bevel=0.018, keep=True)
         k.box((0.12, 0.06, 0.14), (s * 0.64, 2.59, 0.55), dark, bevel=0.012)
     k.box((1.42, 0.1, 0.12), (0, 4.08, 0.55), rail, bevel=0.022, keep=True)
+    for s in (-1, 1):  # corner gussets
+        k.box((0.26, 0.035, 0.03), (s * 0.535, 3.955, 0.55), rail, (0, 0, s * 45), bevel=0)
     k.box((0.09, 0.2, 0.07), (0, 4.2, 0.55), dark, bevel=0.014, keep=1)
 
     # --- Roller ramp out the front, tilted down to the ground, and the plate the bale lands on.
@@ -172,7 +175,8 @@ def _body(k: Kit) -> None:
     k.box((0.07, 0.18, 0.9), (px + 0.30, 0.09, -0.15), iron, bevel=0.015, keep=1)
     k.box((0.52, 0.54, 0.84), (px, 0.51, -0.15), "paint:" + CREAM, bevel=0.04, keep=True)
     k.box((0.40, 0.34, 0.012), (px, 0.52, 0.273), "panel:" + CREAM_D, bevel=0.004, fit=True, keep=1)
-    k.vent(0.5, 0.2, (px + 0.262, 0.52, -0.15), "paint:" + CREAM_D, (0, 90, 0), slats=4)
+    if k.near:
+        k.vent(0.5, 0.2, (px + 0.262, 0.52, -0.15), "paint:" + CREAM_D, (0, 90, 0), slats=4)
     for z in (-0.38, 0.08):  # the motor's cradle
         k.box((0.26, 0.05, 0.05), (px, 0.795, z), dark, bevel=0.01)
     k.cyl(0.15, 0.48, (px, 0.95, -0.15), "paint:" + TEAL, (90, 0, 0), seg=14, bevel=0.025, keep=True)
