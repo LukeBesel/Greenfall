@@ -91,8 +91,13 @@ func _run() -> void:
 func _reach_100(w: Node) -> void:
 	var home: HomewardDirector = HomewardDirector.of(w)
 	var pid: String = "tidewell"
+	for t: Dictionary in Homeward.tech_defs():  # the last percent wait for tools from the later planets
+		if not Homeward.has_tech(str(t["id"])):
+			Homeward.techs().append(str(t["id"]))
 	(Homeward.state()["pct"] as Dictionary)[pid] = 0.999
-	home._on_restored(Homeward.store_current(1.0))
+	var got: Array[int] = Homeward.store_current(1.0)
+	print("[tw-finish] real 100%%: planet %d stored %s now %.4f" % [Homeward.current_planet(), got, Homeward.stored_pct(2)])
+	home._on_restored(got)
 	var film_seen := false
 	for i: int in 240:
 		var film: Node = w.find_child("TidewellFinish*", true, false)
