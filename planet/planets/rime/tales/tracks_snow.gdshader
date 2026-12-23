@@ -40,6 +40,7 @@ void fragment() {
 		h = 0.35 + h * 0.5;
 	}
 	vec3 col = mix(hollow, crest, clamp(h * 0.95 + (wide - 0.5) * 0.35, 0.0, 1.0));
+	col *= heaped ? mix(0.42, 1.0, COLOR.g) : 1.0;
 	ALBEDO = col * (0.72 + 0.32 * tex);
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;

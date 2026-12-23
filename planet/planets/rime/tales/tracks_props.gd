@@ -199,13 +199,13 @@ static func _print_mesh(kind: String, left: bool) -> ArrayMesh:
 					g.wall(_at_y(q, H * 0.3, 0.012), _at_y(q, H), Color(0, 0.6, 0.5, 0), Color(0, 1, 0.95, 0.2), 0.2)
 					g.lid(_at_y(q, H), Color(0, 1, 1, 1))
 			"drag":  # the furrow of a toe that did not lift: a low ridge from behind up to the heel
-				var spine: Array[Vector3] = [Vector3(0.045, 0.01, -0.84), Vector3(0.05, 0.022, -0.66), Vector3(0.022, 0.034, -0.48), Vector3(0.012, 0.026, -0.36)]
+				var spine: Array[Vector3] = [Vector3(0.04, 0.012, -0.72), Vector3(0.034, 0.032, -0.6), Vector3(0.018, 0.045, -0.47), Vector3(0.012, 0.03, -0.375)]
 				var o := PackedVector2Array()
 				for p: Vector3 in spine:
 					o.append(Vector2(p.x + p.y, p.z))
 				for i: int in range(spine.size() - 1, -1, -1):
 					o.append(Vector2(spine[i].x - spine[i].y, spine[i].z))
-				_pedestal(g, _ccw(o), H * 0.42, 0.9, 5)
+				_pedestal(g, _ccw(o), H * 0.3, 0.72, 5)
 			_:
 				_pedestal(g, _ccw(_sole(kind, 22)), H, 1.0, 2)
 		return g.commit())
@@ -438,14 +438,14 @@ static func puff() -> Node3D:
 	var p := CPUParticles3D.new()
 	p.name = "Puff"
 	p.one_shot = true
-	p.amount = 26
+	p.amount = 40
 	p.lifetime = 1.5
 	p.explosiveness = 0.72
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
 	p.emission_ring_axis = Vector3.UP
 	p.emission_ring_radius = 0.75
 	p.emission_ring_inner_radius = 0.2
-	p.emission_ring_height = 0.1
+	p.emission_ring_height = 0.25
 	p.direction = Vector3.UP
 	p.spread = 80.0
 	p.initial_velocity_min = 0.35
@@ -454,10 +454,10 @@ static func puff() -> Node3D:
 	p.radial_accel_max = 1.3
 	p.damping_min = 0.7
 	p.damping_max = 1.2
-	p.gravity = Vector3(0, -0.45, 0)
+	p.gravity = Vector3(0, -0.3, 0)
 	p.angle_max = 360.0
-	p.scale_amount_min = 0.35
-	p.scale_amount_max = 0.95
+	p.scale_amount_min = 0.2
+	p.scale_amount_max = 0.62
 	p.scale_amount_curve = _once("puffcurve", func() -> Curve:
 		var c := Curve.new()
 		c.add_point(Vector2(0, 0.35))
@@ -467,7 +467,7 @@ static func puff() -> Node3D:
 	p.color_ramp = _once("pufframp", func() -> Gradient:
 		var g := Gradient.new()
 		g.offsets = PackedFloat32Array([0.0, 0.12, 0.5, 1.0])
-		g.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.3), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
+		g.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.62), Color(1, 1, 1, 0.34), Color(1, 1, 1, 0)])
 		return g)
 	p.mesh = _once("puffmesh", func() -> Mesh:
 		var fade := GradientTexture2D.new()
@@ -501,10 +501,12 @@ static func _b(sd: int) -> KitMesh.Builder:
 	return KitMesh.Builder.new(sd, {}, "repaired")
 
 
-static func _snow_prop() -> Material:
-	return _once("snowprop", func() -> Material:
+## soften: how far its faces are lit like the flat snow round it; 0 shows every one.
+static func _snow_prop(soften: float = 0.36) -> Material:
+	return _once("snowprop:%.2f" % soften, func() -> Material:
 		var m: ShaderMaterial = snow().duplicate()
 		m.set_shader_parameter("heaped", true)
+		m.set_shader_parameter("soften", soften)
 		return m)
 
 
@@ -517,7 +519,7 @@ static func _kit(key: String, fill: Callable) -> MeshInstance3D:
 		fill.call(b)
 		var m: ArrayMesh = b.commit()
 		for s: int in m.get_surface_count():
-			m.surface_set_material(s, _snow_prop() if m.surface_get_name(s) == "snow" else KitMat.for_key(m.surface_get_name(s), "repaired"))
+			m.surface_set_material(s, _snow_prop(0.05 if key == "find:fort" else 0.36) if m.surface_get_name(s) == "snow" else KitMat.for_key(m.surface_get_name(s), "repaired"))
 		return m)
 	return mi
 
@@ -815,7 +817,13 @@ static func set_flag(node: Node3D, k: float) -> void:
 # --- Finds ----------------------------------------------------------------------------------------------
 
 static func _ball(r: float) -> Array:
-	return KitMesh.lathe(PackedVector3Array([Vector3(0, -r, 0), Vector3(r * 0.72, -r * 0.7, 0), Vector3(r, 0, 0), Vector3(r * 0.72, r * 0.7, 0), Vector3(0, r, 0)]), 7)
+	return _once("ball:%.3f" % r, func() -> Array:
+		var a: Array = KitMesh.lathe(PackedVector3Array([Vector3(0, -r, 0), Vector3(r * 0.72, -r * 0.7, 0), Vector3(r, 0, 0), Vector3(r * 0.72, r * 0.7, 0), Vector3(0, r, 0)]), 7).duplicate()
+		var c: PackedColorArray = (a[2] as PackedColorArray).duplicate()
+		for i: int in c.size():  # dark where it sits on the next
+			c[i].g = smoothstep(-0.9, 0.75, (a[0] as PackedVector3Array)[i].y / r)
+		a[2] = c
+		return a)
 
 
 ## What someone lost or left: "mitten", "lid", "fort", "scarf", "mug", "sled".
@@ -1034,9 +1042,6 @@ static func shelter(open: bool) -> Node3D:
 			Lake._mound(b, Vector3(sin(a) * 2.3, -0.03, cos(a) * 2.3), 1.05, 0.26 + 0.07 * sin(k * 2.0), 50 + k)
 		for s: float in [-1.0, 1.0]:
 			Lake._mound(b, Vector3(s * 1.15, -0.02, 2.6), 0.72, 0.24, 60 + int(s))
-		_cap(b, Vector3(0.62, 0.12, 0.3), KitMesh.xf(Vector3(0, 1.4, 1.78)), 31)  # in the crease between way and dome
-		for s: float in [-1.0, 1.0]:
-			_cap(b, Vector3(0.36, 0.1, 0.24), KitMesh.xf(Vector3(s * 0.72, 1.13, 1.86), Vector3(0, s * 20.0, s * -48.0)), 32)
 		# the bench at the back, a hide and a folded blanket on it
 		b.add("snow", Lake._beam(Vector3(2.5, 0.34, 0.75), 0.05), KitMesh.xf(Vector3(0.1, 0.17, -1.22)))
 		Lake._box(b, "paint:#6b5540", Vector3(1.5, 0.035, 0.66), Vector3(0.35, 0.36, -1.17), Vector3(0, 2, 0), 0.012)
@@ -1079,7 +1084,7 @@ static func _dome_mesh() -> ArrayMesh:
 			var up0: float = RISE[c]
 			var up1: float = RISE[c + 1]
 			# the entrance is cut out: blocks beside it are shortened, those in it left out
-			var door: float = asin(clampf((WAY_W + 0.13) / (DOME_OUT * cos(up0)), 0.0, 1.0)) if up0 < 0.6 else 0.0
+			var door: float = asin(clampf((WAY_W + 0.13 if c < 2 else 0.5) / (DOME_OUT * cos(up0)), 0.0, 1.0)) if up0 < 0.6 else 0.0
 			var w0: float = wrapf(a0, -PI, PI)
 			var w1: float = w0 + TAU / m
 			if door > 0.0 and w1 > -door and w0 < door:
@@ -1264,7 +1269,7 @@ static func dress(radius: float, seed: int) -> Node3D:
 	var mi := MeshInstance3D.new()
 	mi.name = "Ridges"
 	mi.mesh = ridges.commit()
-	mi.material_override = _snow_prop()
+	mi.material_override = _snow_prop(0.12)
 	n.add_child(mi)
 	for i: int in 5:
 		var a: float = turn + 0.4 + TAU * (i + rng.randf_range(-0.25, 0.25)) / 5.0
@@ -1319,7 +1324,7 @@ static func _sastruga(g: Geo, a: float, radius: float, rng: RandomNumberGenerato
 		for j: int in W + 1:
 			var p := func(x: int, y: int) -> Vector3: return pts[clampi(x, 0, L) * (W + 1) + clampi(y, 0, W)]
 			var nn: Vector3 = (p.call(i + 1, j) - p.call(i - 1, j)).cross(p.call(i, j + 1) - p.call(i, j - 1))
-			g.vert(pts[i * (W + 1) + j], nn if nn.y > 0.0 else -nn, Color(1, 1, 1))
+			g.vert(pts[i * (W + 1) + j], nn if nn.y > 0.0 else -nn, Color(1, smoothstep(-0.12, 0.2, pts[i * (W + 1) + j].y), 1))
 	for i: int in L:
 		for j: int in W:
 			var q: int = base + i * (W + 1) + j

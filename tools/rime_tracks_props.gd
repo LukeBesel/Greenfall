@@ -115,6 +115,8 @@ func _shots() -> Array:
 		["close", _close, Vector3(0, 1.9, 2.6), Vector3(0, 0, 0)],
 		["glow", _glow, eye, see],
 		["powder", _powder, eye, see],
+		["puff", _puff, eye, see],
+		["cross", _cross, Vector3(0, 5.0, 6.6), Vector3(0, 0, 0)],
 		["shelter", _shelter.bind(true), Vector3(3.6, 3.2, 8.2), Vector3(0, 0.9, 0.4)],
 		["shelter_shut", _shelter.bind(false), Vector3(-2.6, 2.6, 7.4), Vector3(0, 0.9, 0.4)],
 		["shelter_in", _shelter.bind(true), Vector3(0.7, 1.35, 1.35), Vector3(-0.1, 0.45, -1.3)],
@@ -126,6 +128,8 @@ func _shots() -> Array:
 		["field_day", _field, eye, see],
 		["close_day", _close, Vector3(0, 1.9, 2.6), Vector3(0, 0, 0)],
 		["powder_day", _powder, eye, see],
+		["puff_day", _puff, eye, see],
+		["cross_day", _cross, Vector3(0, 5.0, 6.6), Vector3(0, 0, 0)],
 		["shelter_day", _shelter.bind(true), Vector3(3.6, 3.2, 8.2), Vector3(0, 0.9, 0.4)],
 		["boots", _boots, Vector3(0, 1.3, 2.7), Vector3(0, 0.25, 0)],
 		["rack_day", _rack, Vector3(0, 2.4, 3.6), Vector3(0, 0.85, 0)],
@@ -251,3 +255,22 @@ func _boots() -> void:
 	for k: int in 3:
 		_put(Props.boots(Props.SOLES[k]), Vector3(k - 1.0, 0, 0))
 	_put(Props.hut(), Vector3(-1.0, 0, -2.2))
+
+
+func _puff() -> void:
+	_field()
+	_put(Props.powder(R))
+	_put(Props.puff(), Vector3(1.6, 0.25, 1.6))
+
+
+## Three lines crossing, the slim one lifted over the others where they meet; toes dragged on one.
+func _cross() -> void:
+	var under: Array = walk(Vector2(-3.4, 2.6), Vector2(3.4, -2.6), "bars", 0.8, 0.9)
+	var over: Array = walk(Vector2(3.2, 2.8), Vector2(-3.2, -2.6), "crescent", 0.2, 0.8)
+	_put(Props.prints(under))
+	var top: Node3D = _put(Props.prints(over))
+	for i: int in over.size():
+		for u: Array in under:
+			if (over[i][0] as Vector3 * Vector3(1, 1, 0)).distance_to(u[0] as Vector3 * Vector3(1, 1, 0)) < 0.7:
+				Props.set_over(top, i, 1.0)
+	_put(Props.prints(walk(Vector2(-3.6, -1.4), Vector2(3.8, 1.6), "nails_drag", 0.5, 0.95)))
