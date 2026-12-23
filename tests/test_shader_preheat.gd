@@ -74,3 +74,38 @@ func test_the_cache_folder_is_the_running_renderers() -> void:
 func test_an_empty_cache_is_quiet() -> void:
 	ShaderPreheat._cached()
 	assert_engine_error_count(0)
+
+
+## [walkfreeze] Low and Medium draw lakes with another shader than High: the preset in use gets its own
+## one ready in the opening, and neither is missing.
+func test_each_preset_has_its_lake_ready_first() -> void:
+	var was: int = Settings.quality
+	for q: int in [0, 2]:
+		Settings.quality = q
+		var mine: String = ShaderPreheat.lake(q)
+		var other: String = ShaderPreheat.lake(2 - q)
+		assert_ne(mine, other)
+		assert_true(ShaderPreheat._listed("").has(mine), "%s in the opening on preset %d" % [mine, q])
+		assert_false(ShaderPreheat._listed("").has(other))
+		assert_true(ShaderPreheat._listed("later_").has(other), "%s later on preset %d" % [other, q])
+	Settings.quality = was
+
+
+## [walkfreeze] The cat by the pod, a packed wreck and Low's lakes froze the first frame they were seen:
+## their shaders were ready, but not for their kind of vertices.
+func test_layouts_make_the_meshes_the_game_draws() -> void:
+	var known: Array = (ShaderPreheat._listed("") + ShaderPreheat._listed("later_")).map(ShaderPreheat._key)
+	var layouts: Dictionary = ShaderPreheat._layouts()
+	assert_gt(layouts.size(), 0)
+	for key: String in layouts:
+		assert_true(known.has(key), "%s is in the list" % key)
+		for text: String in layouts[key]:
+			var mesh: ArrayMesh = ShaderPreheat.box_of(text.hex_to_int())
+			assert_eq("%x" % (mesh.surface_get_format(0) & 0x7ffffffff), text, key)
+
+
+func test_what_stands_by_the_pod_is_ready_before_play() -> void:
+	var first: Array = ShaderPreheat._listed("").map(ShaderPreheat._key)
+	for shader: String in ["fauna_fur", "fauna_eye"]:
+		assert_true(first.any(func(k: String) -> bool: return k.ends_with(shader + ".gdshader")), shader)
+	assert_true(first.has(JSON.stringify({"emission_enabled": true, "transparency": 1}, "", true)), "the ferry's things")

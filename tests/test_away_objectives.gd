@@ -327,6 +327,25 @@ func test_no_tower_stands_on_a_new_planet() -> void:
 
 ## A save from before the signal tower was a step comes back to it when the mast is not up yet, and
 ## goes past it when it is.
+func test_a_changed_route_keeps_what_was_done_and_asks_for_what_is_new() -> void:
+	GameState.flags = {"objectives_v2": true, "onboard_brief": true, "signal_tower": 1, "objective_step": 3,
+		"route_ids": ["rime_camp", "tower", "gone", "hub_fly_2"]}
+	GameState.stats = {}
+	_sm.planet_id = "rime"
+	HubPlan.active_planet = "rime"
+	PlanetCfg.current = "rime"
+	var obj: Objectives = add_child_autofree(Objectives.new())
+	var i: int = 0
+	while str(obj.chain[i].id) in ["rime_camp", "tower"]:
+		i += 1
+	assert_eq(obj.step, i, "rime_camp was done, so it is not asked for again though its count is 0 here")
+	assert_eq(GameState.flags.route_done, ["rime_camp", "tower", "gone"])
+	GameState.flags["objective_step"] = i
+	var again: Objectives = add_child_autofree(Objectives.new())
+	assert_eq(again.step, i, "the same route does not move the card")
+	assert_eq(GameState.flags.route_done.size(), 3)
+
+
 func test_a_save_from_before_the_tower_step_lands_on_the_right_step(id: String = use_parameters(["ochre", "rime", "anvil"])) -> void:
 	for built: int in [0, 1]:
 		GameState.flags = {"objectives_v2": true, "local_route_v1": true, "objective_step": 1, "onboard_brief": true, "signal_tower": built}
@@ -335,5 +354,6 @@ func test_a_save_from_before_the_tower_step_lands_on_the_right_step(id: String =
 		HubPlan.active_planet = id
 		PlanetCfg.current = id
 		var obj: Objectives = add_child_autofree(Objectives.new())
-		assert_eq(str(obj.current().id), "hub_fly_2" if built else "tower", id)
-		assert_true(GameState.flags.local_route_v2)
+		var ids: Array = obj.chain.map(func(d: Dictionary) -> String: return str(d.id))
+		assert_eq(obj.step, ids.find("tower") + built, "%s: past the tower only once it stands" % id)
+		assert_eq(GameState.flags.route_ids.size(), obj.chain.size())

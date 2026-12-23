@@ -130,13 +130,11 @@ func test_museum_progress_and_completion() -> void:
 	assert_false(bool(GameState.flags.get("museum_complete", false)))
 
 
-func test_museum_unlocks_at_the_end() -> void:
+func test_museum_is_not_there_at_the_start() -> void:
 	var hw: Dictionary = Homeward.state().duplicate(true)
 	Homeward.state()["answered"] = false
-	assert_false(Museum.unlocked(), "locked until the Cradle answers")
+	assert_false(Museum.unlocked(), "locked until Lumi has reached the next planet (tests/test_museum_hall.gd)")
 	assert_ne(Museum.blocker(), "")
-	Homeward.state()["answered"] = true
-	assert_true(Museum.unlocked())
 	for k: String in hw:
 		Homeward.state()[k] = hw[k]
 
@@ -148,7 +146,7 @@ func test_museum_builds_with_ghosts_for_missing() -> void:
 	var m := Museum.new()
 	add_child_autofree(m)
 	m._build_hall(false)
-	assert_eq(m.plinths.size(), Museum.exhibits().size())
+	assert_eq(m.plinths.size(), Museum.shown().size())
 	assert_not_null(m.gnome_bed)
 	assert_true(m.gnome_bed.figures[1].visible)
 	assert_false(m.gnome_bed.figures[0].visible, "a ghost stands in the empty slot")

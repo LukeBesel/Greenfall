@@ -45,6 +45,8 @@ static func owed() -> String:
 		return "rest"
 	if VerdanceEnding.onward_done() or Homeward.ends_here() or Homeward.current_planet() != 0:
 		return ""
+	if VerdanceEnding.seen():  # a save from the one-planet release: it saw the Cradle come home, before STEP was kept
+		return ""
 	if not Homeward.beat_done(StoryArc.exit_beat(0)):
 		return ""
 	return "film"

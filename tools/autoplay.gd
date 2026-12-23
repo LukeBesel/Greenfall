@@ -1737,6 +1737,8 @@ static func _fabricator_mix(world: Node) -> void:
 		want["scoopie"] = 2
 	if fab.mix() != want:
 		fab.set_mix(want)
+	if fab.paused() and BotFabricator.local_orders(fab.planet_id):
+		fab.set_paused(false)  # [planet-features] a new table starts paused on every planet
 
 
 ## Materials the next base level still needs (cubes ignored).

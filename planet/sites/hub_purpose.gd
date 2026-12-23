@@ -34,7 +34,7 @@ var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
 var _t: float = 0.0
 var _lvl_t: float = 0.0
-var _clean_yards := Vector2i.ZERO  # Finished / total once all Verdance yards are awake.
+var _clean_yards := Vector2i.ZERO  # Finished / total once all the planet's yards are awake.
 var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
@@ -440,7 +440,7 @@ func _update_levels() -> void:
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
-	if planet == "verdance" and awake == entries.size():
+	if awake == entries.size() and PlanetSteps.guided(planet):
 		if sm.region_clean(0) >= 1.0:
 			clean += 1
 		_clean_yards = Vector2i(clean, awake)
@@ -689,7 +689,7 @@ func _refresh() -> void:
 
 
 func _landmark_due(guided: bool, ready: bool) -> bool:
-	if not guided or planet != "verdance":
+	if not guided or not PlanetSteps.guided(planet):
 		return true
 	return ready and not needs_supply_upgrade(site) and GameState.can_afford_all(HubPlan.wake_cost(planet))
 

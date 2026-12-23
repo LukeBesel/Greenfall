@@ -65,11 +65,12 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		# first time, and an unversioned user://geosphere_<lv>.bin after). [O052]
 		planet = PlanetData.new(seed_value, maxi(lv, 0), GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
 		terrain = SphereTerrain.new(grid, seed_value)
+		planet.mix = mix
 		planet.generate()
 		# The survey's elevation lifts the macro terrain: lakes sit low, hills read from Command view.
 		var sorted_e: PackedFloat32Array = planet.elevation.duplicate()
 		sorted_e.sort()
-		var sea: float = sorted_e[int(sorted_e.size() * 0.25)]
+		var sea: float = sorted_e[int(sorted_e.size() * float(mix.get("water_fraction", 0.25)))]
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
 			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
 		BellfordRiver.live = {}
@@ -377,6 +378,10 @@ var refill_old_pads: bool = false
 ## [journey] Which journey ground this globe has (JourneyGround.VERSION for a new game, the save's
 ## orbit.shore on a load: 0 = the survey as it was before).
 var shore_v: int = 0
+## [planet-world] How this planet's sea, frost and dust are shared out (PlanetData.mix, data/planets/
+## <id>/planet.json "mix"). A save keeps the one it was made with; {} is Verdance's, and that of every
+## planet saved before the mixes were used.
+var mix: Dictionary = {}
 ## [bellford] Which Bellford ground this globe has (BellfordRiver.VERSION for a new game, the save's
 ## orbit.bellford on a load: 0 = no river). bellford: the river's geometry (BellfordRiver.carve).
 var bellford_v: int = 0

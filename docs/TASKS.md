@@ -1,4 +1,4 @@
-# Lead board (22 Dec 2026)
+# Lead board (23 Dec 2026)
 
 **NEEDS FROM LUCAS**
 - Nothing right now.
@@ -9,18 +9,32 @@
 - Seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md, docs/steam/music_rights.json). Lucas, 22 Dec: keep using them for now. Before the game is sold: remake them on a paid plan, replace them, or launch with only our own 11 songs.
 - Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
 
-**Launch target:** an ordinary Windows laptop with built-in graphics must run this game (docs/PLAYTEST_REPORT.md). Lucas, 22 Dec: load and speed at least 50% better, ahead of new content.
+**Launch target:** an ordinary Windows laptop with built-in graphics must run this game. Lucas, 22 Dec: a working, playable game first; load and speed at least 50% better.
 | What | Before | Now | Measured |
 |---|---|---|---|
-| First launch, waiting in all | 303 s | 82 s | exported Mac app, 1080p High |
-| Start to first picture | 7.3 s | 0.3 s | this Mac |
-| Later launch, title + New Game | 20 s | 17 s | exported Mac app: NOT there yet |
-| Low, processor slowed four times | 19 FPS | 40 FPS | this Mac, a simulation |
-| Windows laptop | High 8 to 13, Low 13 to 17 FPS, 67 to 78 s blank | UNTESTED on the new build | team/playtest |
+| First launch, waiting in all | 303 s | about 66 to 75 s | exported Mac app, 1080p High, busy Mac |
+| Start to first picture | 7.3 s | 0.3 s here, 3 s on the laptop | |
+| Later launch, New Game on High | 20 s with the title | 7.9 s without the title (aim 7) | this Mac |
+| First robot rolls out | stop of 0.4 to 0.7 s | under 0.03 s | this Mac, Vulkan Low |
+| Windows laptop, title / New Game | 95 s from source | 35 to 39 s / 35 to 47 s, real build | docs/PLAYTEST_REPORT.md |
+| Windows laptop, Low | 13 to 17 FPS | 18 to 22 FPS, NOT there yet | before the 75% picture size for built-in graphics |
+| Intel MacBook, Low | | 24 FPS; the processor is the limit | older version |
 
-**In progress, each on its own files:** later launches and long frames; Low preset with less on screen; memory; Codex's helpers 41 to 45; workbench, Bot Bay, then incinerator, charger and signal tower (slots 46 to 50). In the cloud: leftovers, translations, Steam text, film review, code review, QA.
+**Who does what now**
+- Lead (this Mac): merging, Planet 1, builds. Helper: script time of Lumi on slow processors.
+- Windows laptop: docs/PLAYTEST_TASKS.md, building and testing.
+- Two Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180 and 211) and long runs.
+- Cloud threads: base upgrades (PR 186), trash piles made of single pieces, planets 2 to 5, museums, bug hunt, QA.
 
-**Exact next step:** review and commit the slices the helpers hand over, then export the Mac app with packed shaders (tools/pack_shader_cache.sh), time it again and take the Steam pictures (docs/steam/SCREENSHOTS.md).
+**Exact next step:** merge the batch that is in its long tests, then PR 186 (nothing stands after a landing), then Rime's story (193) and finish (218), then trash piles. After that a new Mac app and Windows zip, and the Steam pictures (docs/steam/SCREENSHOTS.md).
+
+**Done on 23 Dec**
+1. Limited boost on double-tap W with an upgrade, a faster hover-sled that comes when called, a short key list (left and right click, E, Tab, J, G).
+2. Robots start as scrap and look better with every upgrade; one colour a kind from the Locker. Red fire in the trash bin.
+3. Shadows no longer jump back and forth: the lights that cast them follow the sky in small steps (planet/sky_director.gd `_aim`).
+4. New models for the baler, conveyor, recycler, Locker, Bot Fabricator, generator, lamp and scale. Two shops to walk into. A museum on every planet.
+5. Four stops of up to 1.7 s on the first walk are gone. Crews of thousands cost less than half.
+6. About 20 bugs from the bug hunt. Shared work for planets 2 to 5, Rime's land and sixteen bases.
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
@@ -45,13 +59,15 @@
 19. First picture at once, quick exit, first launch 73% shorter, half the physics ticks on slow computers.
 
 **Queue, ranked by what a player notices**
-1. Later launches in half the time.
-2. The Windows laptop on the new build, then whatever it shows.
-3. Minutes 43 to 57 replayed with the cheaper Depot; money after the ending; a beat between base 6 and the ending (QA requests 11 to 14).
-4. macOS build, Steam screenshot list. No publishing without Lucas.
-5. Redo ui/pictures/ending_before.png with the new litter and light.
+1. The graphics hang on Intel Macs.
+2. 30 FPS on Low on the Windows laptop and the Intel MacBooks. On OpenGL a draw call costs four times what it does on Metal: Lumi (94 draws), landing pod (99), hub frame (43), HUD (about 150).
+3. FPS fell from 30 to 13 in 40 minutes on an Intel MacBook; find what grows.
+4. Freezes of 2 to 5 s there: first conveyor station, first skimmer upgrade, rain starting.
+5. Junk far away: 667k triangles, once trash piles are merged.
+6. Money after the ending; a beat between base 6 and the ending (QA requests 13 and 14).
+7. Two Bot Bays price the same robot equally while both orders wait (fleet.gd `_priced_count`); a landmark takes E while Lumi carries a bale (hub_purpose.gd).
 
-**UNTESTED:** a real save played to 15% and through the ending; Ultra preset and Windows speed; a first start on a Mac that never ran the game; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
+**UNTESTED:** a real save played to 15% and through the ending; the Ultra preset; the newest version on the Intel MacBooks and on Windows; whether 75% picture size helps the laptop; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
 
 **Small leftovers:** Ochre lines that say "Dig" (data/planets.json 697 and 721); "Warming up 100%" while the loader fades; dormant digging code; docs/ADJUSTING.md cites a muted sound.
 

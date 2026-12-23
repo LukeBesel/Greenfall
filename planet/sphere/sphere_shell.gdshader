@@ -13,6 +13,16 @@ uniform sampler2D shell_b : filter_nearest;
 uniform sampler2D shell_c : filter_nearest, hint_default_black;  // [water] R = water dirt
 uniform int shell_w = 512;
 uniform sampler2D tex_noise : source_color, filter_linear_mipmap, repeat_enable;
+// [planet-world] Far trash and swept soil from orbit; per planet (SphereStreamer.far_look).
+uniform vec3 far_dark = vec3(0.11, 0.1, 0.1);
+uniform vec3 far_mid = vec3(0.44, 0.34, 0.24);
+uniform vec3 far_pale = vec3(0.7, 0.66, 0.56);
+uniform vec3 far_rust = vec3(0.52, 0.22, 0.14);
+uniform vec3 far_clean = vec3(0.56, 0.54, 0.40);
+uniform vec4 orbit_land = vec4(0.0);  // rgb instead of the biome palette, a = how much
+uniform vec3 orbit_grass_lo = vec3(0.50, 0.66, 0.26);
+uniform vec3 orbit_grass_hi = vec3(0.14, 0.50, 0.20);
+uniform vec3 orbit_sea = vec3(1.0);  // times the clean water's colour
 uniform float outline = 0.38;
 uniform float glow = 1.0;
 
@@ -94,21 +104,21 @@ void fragment() {
 		vec3(0.28, 0.44, 0.46),  // sunken_city
 		vec3(0.56, 0.60, 0.38)   // cradle_landing
 	);
-	vec3 base = BIOME[bi];
+	vec3 base = mix(BIOME[bi], orbit_land.rgb, orbit_land.a);
 	vec3 dirt = base * (0.92 + 0.25 * (n - 0.45));
 	// [v1world] Trashed ground reads as trash from orbit and on the intro fall: a mottle of dark bags,
 	// rust and sun-bleached paper over grimy soil (the biome only tints it), until the cell is cleaned.
 	// Three scales, so it reads at every height of the fall (blotches of heaps, streets of litter, specks).
 	float tn = dot(tri(tex_noise, wpos * 0.009, w), vec3(0.333)) * 0.55 + dot(tri(tex_noise, wpos * 0.045, w), vec3(0.333)) * 0.45;
 	float tn2 = dot(tri(tex_noise, wpos * 0.031, w), vec3(0.333)) * 0.5 + dot(tri(tex_noise, wpos * 0.13, w), vec3(0.333)) * 0.5;
-	vec3 trash = mix(vec3(0.11, 0.1, 0.1), vec3(0.44, 0.34, 0.24), smoothstep(0.38, 0.52, tn));
-	trash = mix(trash, vec3(0.7, 0.66, 0.56), smoothstep(0.52, 0.6, tn2) * 0.75);
-	trash = mix(trash, vec3(0.52, 0.22, 0.14), smoothstep(0.56, 0.62, tn) * 0.5);
+	vec3 trash = mix(far_dark, far_mid, smoothstep(0.38, 0.52, tn));
+	trash = mix(trash, far_pale, smoothstep(0.52, 0.6, tn2) * 0.75);
+	trash = mix(trash, far_rust, smoothstep(0.56, 0.62, tn) * 0.5);
 	dirt = mix(dirt * 0.65, trash, 0.72);
-	vec3 cleaned = mix(base, vec3(0.56, 0.54, 0.40), 0.7);  // fresh cleared soil
+	vec3 cleaned = mix(base, far_clean, 0.7);  // fresh cleared soil
 	// Greener the further it got: planted (light) -> restored (lush).
 	float gl = green / land;
-	vec3 grass = mix(vec3(0.50, 0.66, 0.26), vec3(0.14, 0.50, 0.20), smoothstep(0.3, 0.9, gl));
+	vec3 grass = mix(orbit_grass_lo, orbit_grass_hi, smoothstep(0.3, 0.9, gl));
 	grass *= 0.95 + 0.2 * (n2 - 0.45);
 	vec3 urban = mix(mix(vec3(0.3, 0.27, 0.25), trash, 0.5), vec3(0.38, 0.44, 0.62), clean / land);  // [v1world] trashed streets -> clean blue-grey (was slate blue while dirty)
 	urban *= 0.85 + 0.35 * step(0.5, fract(n2 * 9.0));  // block speckle
@@ -116,7 +126,7 @@ void fragment() {
 	float cs = smoothstep(0.0, 0.4, city);
 	ground = mix(ground, mix(urban, ground, 0.1 + 0.35 * gl), cs);
 	// [water] The coastline: the blended share wobbled by a little noise so hex rims become shores.
-	bool frozen = bi == 5 || bi == 9;
+	bool frozen = (bi == 5 || bi == 9) && orbit_land.a < 0.5;
 	float wdirt = wdn.x / max(wdn.y, 1e-3);
 	float pol = smoothstep(0.06, 0.8, wdirt);  // 0 clean .. 1 polluted; follows cleaning smoothly
 	float cn = vnoise(wpos * 0.04) * 0.7 + vnoise(wpos * 0.1) * 0.3;
@@ -142,7 +152,7 @@ void fragment() {
 	float slick = max((1.0 - smoothstep(0.0, 0.045, abs(sl - 0.55))) * patchy, smoothstep(0.68, 0.78, sl) * 0.7);
 	slick *= (1.0 - shallow * 0.6);
 	sea_dirty = mix(sea_dirty, vec3(0.05, 0.055, 0.05), slick * 0.75);
-	vec3 sea = mix(sea_clean, sea_dirty, pol);
+	vec3 sea = mix(sea_clean * orbit_sea, sea_dirty, pol);
 	sea *= 0.9 + 0.2 * sw;
 	float sea_r = mix(0.38, 0.48, pol) + (sw - 0.5) * 0.14 - slick * pol * 0.08;  // soft broad sheen (was 0.15: a hard dot)
 	if (frozen) {
