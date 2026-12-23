@@ -3606,75 +3606,75 @@ msgstr "+1 GRAINE"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Une vieille graine toute sèche, encore scellée dans son enveloppe. Les déchets en cachent d'autres."
 
-#: player/patch.gd:566
+#: player/patch.gd:510
 msgid "Lumi is back in the yard."
 msgstr "Lumi est de retour dans la cour."
 
-#: player/patch.gd:789
+#: player/patch.gd:733
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi ne sait pas nager. Avec les Jets de vol de l'établi, il flotte au-dessus des lacs."
 
-#: player/patch.gd:1014
+#: player/patch.gd:958
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Prends d'abord la boîte de graines : suis le rayon jusqu'à la serre."
 
-#: player/patch.gd:1015
+#: player/patch.gd:959
 msgid "No seeds yet. Keep cleaning."
 msgstr "Pas encore de graines. Continue de nettoyer."
 
-#: player/patch.gd:1062 player/patch.gd:1090
+#: player/patch.gd:1006 player/patch.gd:1034
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Plus de graines. Les plantes en fleur en donnent d'autres."
 
-#: player/patch.gd:1069
+#: player/patch.gd:1013
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante d'abord : appuie sur  {tool_plant}  pour la graine"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1017
 msgid "Watering can is empty. Refill at the base."
 msgstr "Arrosoir vide. Remplis-le à la base."
 
-#: player/patch.gd:1092
+#: player/patch.gd:1036
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Nettoie d'abord cet hexagone. Les graines ont besoin d'un sol propre."
 
-#: player/patch.gd:1094
+#: player/patch.gd:1038
 msgid "Something is growing here already. Try a free spot."
 msgstr "Quelque chose pousse déjà ici. Essaie une place libre."
 
-#: player/patch.gd:1095
+#: player/patch.gd:1039
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage. Essaie les bacs de la serre."
 
-#: player/patch.gd:1096
+#: player/patch.gd:1040
 msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage."
 
-#: player/patch.gd:1467
+#: player/patch.gd:1411
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1529 ui/objective_card.gd:865
+#: player/patch.gd:1473 ui/objective_card.gd:865
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
-#: player/patch.gd:1531
+#: player/patch.gd:1475
 msgid "OVERSTUFFED  %s"
 msgstr "TROP PLEINE  %s"
 
-#: player/patch.gd:1533
+#: player/patch.gd:1477
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1537 ui/event_hud.gd:218 ui/event_hud.gd:381
+#: player/patch.gd:1481 ui/event_hud.gd:218 ui/event_hud.gd:381
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: player/patch.gd:1538 ui/lens_overlay.gd:72
+#: player/patch.gd:1482 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1774
+#: player/patch.gd:1718
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
@@ -17167,18 +17167,6 @@ msgstr "J'entends la pelle d'ici."
 #: data/events.json:wren
 msgid "That was fast."
 msgstr "Tu as fait vite."
-
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "Un vieil ordre de travail de réglé. Merci."
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "Celui-là attendait sur la liste depuis longtemps."
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "Encore un de moins au tableau."
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
@@ -31813,6 +31801,15 @@ msgstr ""
 "\n"
 "Et de la place pour quelqu'un d'autre :\n"
 "______________________"
+
+#~ msgid "One old work order done. Thank you."
+#~ msgstr "Un vieil ordre de travail de réglé. Merci."
+
+#~ msgid "That one was on the list a long time."
+#~ msgstr "Celui-là attendait sur la liste depuis longtemps."
+
+#~ msgid "Another one off the board."
+#~ msgstr "Encore un de moins au tableau."
 
 #~ msgid "%s is awake. %s keeps cleaning when you fly on."
 #~ msgstr "%s se réveille. %s continue de nettoyer quand tu repars."

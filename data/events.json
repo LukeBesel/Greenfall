@@ -137,7 +137,6 @@
     "event_robot_hiccup": [["One of your robots is stuck."], ["{robot} keeps hopping. A firm pat usually helps."], ["{robot} needs you. Be gentle, please."]],
     "event_wildlife_visit": [["Something alive is moving out there. Not a robot."], ["You have a visitor. Go slowly. Take a picture for me."], ["The green is bringing them back. Look."]],
     "event_won": [["Well done. That goes in my log."], ["Nicely handled."], ["You make this look easy."]],
-    "streak_max": [["Still going, Lumi."], ["I can hear the scoop from here."], ["That was fast."]],
-    "contract_done": [["One old work order done. Thank you."], ["That one was on the list a long time."], ["Another one off the board."]]
+    "streak_max": [["Still going, Lumi."], ["I can hear the scoop from here."], ["That was fast."]]
   }
 }
