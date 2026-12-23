@@ -313,6 +313,7 @@ func test_first_ochre_landing_explains_the_return_only_once() -> void:
 	bloom._visit_biome()
 	assert_eq(GameState.flags.get("biomes_visited"), ["dust_dunes"], "still counts for exploration")
 	assert_true(toasts.is_empty(), "the depot has buildings and its own welcome")
+	GameState.flags["signal_tower"] = 1
 	director._arrival_beat(1)
 	assert_eq(SystemMap.launch_blocker(null, 0), "", "Lumi can fly back from the landing pad immediately")
 	assert_eq(bag.wren._queue.size(), 1)
@@ -340,6 +341,34 @@ func test_first_ochre_landing_explains_the_return_only_once() -> void:
 	director._arrival_beat(0)
 	assert_eq(bag.wren._queue.size(), 2, "WREN welcomes Lumi home only once")
 	assert_eq(SystemMap.launch_blocker(null, 1), "", "Ochre stays open")
+
+
+func test_wren_is_silent_on_a_new_planet_until_its_signal_tower_stands() -> void:
+	for k: int in [1, 2, 3, 4]:
+		var pid := str(Homeward.planet_def(k)["id"])
+		var bag: StoryBag = autofree(StoryBag.new())
+		bag.wren = autofree(Wren.new())
+		bag.wren.world = bag
+		var director := HomewardDirector.new()
+		director.name = "HomewardDirector"
+		director.set_process(false)
+		director.world = bag
+		bag.add_child(director)
+		Homeward.make_planet_world(k)
+		CradleMode.profile["current"] = k
+		GameState.flags.erase("signal_tower")
+		director._arrival_beat(k)
+		assert_eq(bag.wren._queue.size(), 0, pid + ": no tower, no WREN")
+		assert_true(Homeward.beat_done(pid + "_arrive"), "the rest of the landing goes on")
+		assert_false(Homeward.beat_done(pid + "_arc_arrive"), "she still owes her welcome")
+		GameState.flags["signal_tower"] = 1
+		bag.wren.on_signal_raised(1)
+		var texts: Array = bag.wren._queue.map(func(l: Dictionary) -> String: return l["text"])
+		for line: String in StoryArc.arrive_lines(k):
+			assert_has(texts, line)
+		var said: int = bag.wren._queue.size()
+		director.signal_up()
+		assert_eq(bag.wren._queue.size(), said, pid + ": once")
 
 
 func _welcome_radio() -> HomewardDirector:
