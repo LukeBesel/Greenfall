@@ -16,7 +16,7 @@ const FLOOR_Y: float = 0.14                      # the substation's floor
 const BOARD_Z: float = 1.5                       # the board's place in the hut, from its middle
 const SWITCH_OPEN: float = 1.12                  # a knife switch leans this far out (rad)
 const DIAL_FROM: float = 128.0                   # the needle at 0, degrees left of straight up
-const DIAL_R: float = 0.4
+const DIAL_R: float = 0.38
 const MAIN_OFF: float = 2.25                     # the main lever's lean from straight up, off and on
 const MAIN_ON: float = 0.62
 const CORE_R: float = 0.27                       # an empty drum
@@ -67,7 +67,7 @@ static func set_lamp(lamp: Node3D, k: float) -> void:
 
 ## One of the substation's fuse boxes: door 0 shut to 1 open, the fuse in its jaws or not.
 static func set_fuse(box_: Node3D, door: float, fuse: bool) -> void:
-	(box_.get_node("Door") as Node3D).rotation.y = -2.0 * clampf(door, 0.0, 1.0)
+	(box_.get_node("Door") as Node3D).rotation.y = -2.0 * clampf(door, 0.0, 1.0) * float(box_.get_meta("hinge"))
 	(box_.get_node("Fuse") as Node3D).visible = fuse
 
 
@@ -142,7 +142,7 @@ static func _walls(b: KitMesh.Builder) -> void:
 		for z: float in [-_HD + 0.2, _HD - 0.2]:
 			Yard.box(b, "brick", Vector3(0.44, _EAVES, 0.44), Yard.x(Vector3(s * (_HW - 0.16), _EAVES * 0.5, z)), 0.015)
 		for k: int in 19:
-			Yard.box(b, "brick", Vector3(0.12, 0.13, 0.12), Yard.x(Vector3(s * (_HW + 0.03), _EAVES - 0.14, -2.07 + k * 0.23)), 0.0)
+			Yard.box(b, "clay", Vector3(0.12, 0.13, 0.12), Yard.x(Vector3(s * (_HW + 0.03), _EAVES - 0.14, -2.07 + k * 0.23)), 0.0)
 	Yard.box(b, "brick", Vector3(5.5, _EAVES + 0.2, 0.3), Yard.x(Vector3(0, _EAVES * 0.5 - 0.1, -_HD + 0.15)), 0.015)
 	Yard.box(b, "cobble", Vector3(5.6, 0.42, 0.36), Yard.x(Vector3(0, 0.24, -_HD + 0.13)), 0.02)
 	var gable := PackedVector2Array([Vector2(-_HW, 0), Vector2(_HW, 0), Vector2(0, _RISE)])
@@ -206,7 +206,7 @@ static func _roof(b: KitMesh.Builder) -> void:
 		# Where slates are gone: tin, nailed and tarred
 		var tin: Transform3D = t * Yard.x(Vector3(s * (1.25 if s > 0.0 else 2.2), 0.078, 1.05 if s > 0.0 else -0.9), Vector3(0, 6.0 * s, -s * 2.0))
 		Yard.box(b, "tar", Vector3(0.94, 0.012, 0.8), tin * Yard.x(Vector3(0, -0.004, 0)), 0.0)
-		Yard.box(b, "rusty", Vector3(0.86, 0.016, 0.72), tin, 0.0)
+		Yard.box(b, "paint:slate", Vector3(0.86, 0.016, 0.72), tin, 0.0)
 		for q: float in [-1.0, 1.0]:
 			Yard.rivets(b, "steel", tin * Vector3(-0.38, 0.008, q * 0.31), tin * Vector3(0.38, 0.008, q * 0.31), t.basis.y, 0.15, 0.014)
 	var top: float = _EAVES + _RISE
@@ -230,7 +230,7 @@ static func _around(b: KitMesh.Builder) -> void:
 		Yard.box(b, "concrete", Vector3(1.0, 0.08, 0.16), t * Yard.x(Vector3(0, -0.53, 0.04), Vector3(6, 0, 0)), 0.012)
 		for k: int in 9:  # bricks on end over it
 			var u: float = (k - 4) / 4.0
-			Yard.box(b, "brick", Vector3(0.095, 0.24, 0.05), t * Yard.x(Vector3(u * 0.45, 0.63 - 0.04 * u * u, 0.012), Vector3(0, 0, -u * 9.0)), 0.006)
+			Yard.box(b, "clay", Vector3(0.095, 0.24, 0.05), t * Yard.x(Vector3(u * 0.45, 0.63 - 0.04 * u * u, 0.012), Vector3(0, 0, -u * 9.0)), 0.006)
 		# Gutter in its hooks, a downpipe at the back
 		b.add("dark_steel", AnvilHubs.ring(0.062, 0.072, -_HD - 0.24, _HD + 0.24, 7, 180.0), Transform3D(Basis(Vector3.RIGHT, PI * 0.5) * Basis(Vector3.UP, PI), Vector3(s * (_HW + 0.35), _EAVES - 0.06, 0)))
 		for z: float in [-2.0, -0.7, 0.7, 2.0]:
@@ -269,7 +269,7 @@ static func _around(b: KitMesh.Builder) -> void:
 		for r: int in int(w[1]):
 			var n: int = int(w[2]) - absi(r - 2) % 3
 			for k: int in n:
-				Yard.box(b, "brick_new", Vector3(0.2, 0.062, 0.02), (w[0] as Transform3D) * Yard.x(Vector3((k - n * 0.5 + (0.5 if r % 2 == 0 else 0.0)) * 0.212, r * 0.074, 0.002)), 0.0)
+				Yard.box(b, "clay", Vector3(0.2, 0.062, 0.02), (w[0] as Transform3D) * Yard.x(Vector3((k - n * 0.5 + (0.5 if r % 2 == 0 else 0.0)) * 0.212, r * 0.074, 0.002)), 0.0)
 	# The trench for the cables, its iron lids; one is a door from somewhere else
 	for k: int in 2:
 		Yard.box(b, "tread" if k != 1 else "paint:green_old", Vector3(0.62, 0.03, 0.42), Yard.x(Vector3(-2.45 - (0.02 if k == 1 else 0.0), 0.055, 2.9 + k * 0.44), Vector3(0, 2.0 if k == 1 else 0.0, 0)), 0.0)
@@ -280,6 +280,8 @@ static func _around(b: KitMesh.Builder) -> void:
 static func _fuse_box(root: Node3D, i: int, at: Vector3, turn_deg: float) -> void:
 	var box_: Node3D = Lamps.part(root, "FuseBox%d" % i, at)
 	box_.rotation_degrees.y = turn_deg
+	var h: float = -1.0 if i == 0 else 1.0  # hinged on the left; the one in front the other way, clear of the board
+	box_.set_meta("hinge", h)
 	var b: KitMesh.Builder = Yard.builder(402 + i)
 	Yard.box(b, "paint:green_old", Vector3(0.62, 0.8, 0.03), Yard.x(Vector3(0, 0, 0.02)), 0.008)
 	for s: float in [-1.0, 1.0]:
@@ -305,13 +307,13 @@ static func _fuse_box(root: Node3D, i: int, at: Vector3, turn_deg: float) -> voi
 	f.tube("leather", PackedVector3Array([Vector3(0, 0.09, 0.05), Vector3(0, 0.09, 0.12), Vector3(0, -0.09, 0.12), Vector3(0, -0.09, 0.05)]), 0.014, 6, 0.04)
 	Lamps.node(f, Lamps.part(box_, "Fuse", Vector3(0, 0, 0.15)), "Cartridge", "yard", Lamps.NEAR_M)
 	var d: KitMesh.Builder = Yard.builder(406 + i)
-	Yard.box(d, "paint:green_old", Vector3(0.62, 0.8, 0.022), Yard.x(Vector3(0.31, 0, 0)), 0.008)
-	Yard.shape(d, "paint:cream", Yard.x(Vector3(0.31, 0.06, 0.012)), PackedVector2Array([Vector2(0.03, 0.17), Vector2(-0.08, -0.02), Vector2(-0.005, -0.015), Vector2(-0.035, -0.17), Vector2(0.08, 0.035), Vector2(0.005, 0.03)]))
-	Yard.box(d, "steel", Vector3(0.03, 0.12, 0.03), Yard.x(Vector3(0.57, 0, 0.022)), 0.008)
+	Yard.box(d, "paint:green_old", Vector3(0.62, 0.8, 0.022), Yard.x(Vector3(h * 0.31, 0, 0)), 0.008)
+	Yard.shape(d, "paint:cream", Yard.x(Vector3(h * 0.31, 0.06, 0.012)), PackedVector2Array([Vector2(0.03, 0.17), Vector2(-0.08, -0.02), Vector2(-0.005, -0.015), Vector2(-0.035, -0.17), Vector2(0.08, 0.035), Vector2(0.005, 0.03)]))
+	Yard.box(d, "steel", Vector3(0.03, 0.12, 0.03), Yard.x(Vector3(h * 0.57, 0, 0.022)), 0.008)
 	for y: float in [-0.28, 0.28]:
-		Yard.box(d, "dark_steel", Vector3(0.24, 0.045, 0.01), Yard.x(Vector3(0.12, y, 0.015)), 0.0)
+		Yard.box(d, "dark_steel", Vector3(0.24, 0.045, 0.01), Yard.x(Vector3(h * 0.12, y, 0.015)), 0.0)
 		Yard.bar(d, "dark_steel", Vector3(0, y - 0.05, 0.005), Vector3(0, y + 0.05, 0.005), 0.016, 6)
-	Lamps.node(d, Lamps.part(box_, "Door", Vector3(-0.31, 0, 0.235)), "Leaf", "yard", 120.0)
+	Lamps.node(d, Lamps.part(box_, "Door", Vector3(h * -0.31, 0, 0.235)), "Leaf", "yard", 120.0)
 	set_fuse(box_, 0.0, false)
 
 
@@ -370,7 +372,7 @@ static func board(n: int, pictures: Array[String] = []) -> Node3D:
 	for y: float in [0.74, 2.73]:
 		Yard.box(b, "paint:black", Vector3(3.54, 0.06, 0.08), Yard.x(Vector3(0, y, -0.03)), 0.012)
 	_board_iron(b, n)
-	_meter(b, Vector3(0, 2.28, 0))
+	_meter(b, Vector3(0, 2.3, 0))
 	Lamps.node(b, root, "Panel", "yard", 160.0)
 	var step: float = _step(n)
 	for i: int in n:
@@ -384,16 +386,16 @@ static func board(n: int, pictures: Array[String] = []) -> Node3D:
 		var out: Transform3D = Yard.x(Vector3.ZERO, Vector3(90, 0, 0))
 		lb.add("brassrim", KitMesh.lathe(PackedVector3Array([Vector3(0.062, 0, 1), Vector3(0.062, 0.02, 1), Vector3(0.045, 0.035, 1), Vector3(0.04, 0.03, 0)]), 14), out)
 		lb.add("bulb", KitMesh.lathe(PackedVector3Array([Vector3(0.043, 0.02, 0), Vector3(0.036, 0.055, 0), Vector3(0.018, 0.07, 0), Vector3(0, 0.074, 0)]), 12), out)
-		Lamps.node(lb, Lamps.part(root, "Lamp%d" % i, Vector3(px, 1.84, 0.0)), "Jewel", "yard", 160.0)
+		Lamps.node(lb, Lamps.part(root, "Lamp%d" % i, Vector3(px, 1.825, 0.0)), "Jewel", "yard", 160.0)
 	_breaker(root)
-	var needle: Node3D = Lamps.part(root, "Needle", Vector3(0, 2.28, 0.062))
+	var needle: Node3D = Lamps.part(root, "Needle", Vector3(0, 2.3, 0.062))
 	var h: KitMesh.Builder = Yard.builder(490)
 	Yard.shape(h, "paint:ink", Transform3D.IDENTITY, PackedVector2Array([Vector2(-0.012, -0.08), Vector2(0.012, -0.08), Vector2(0.011, 0.2), Vector2(0.0, 0.31), Vector2(-0.011, 0.2)]))
 	h.add("brassrim", KitMesh.bevel_cylinder(0.03, 0.016, 0.005, 14), Yard.x(Vector3.ZERO, Vector3(90, 0, 0)))
 	Lamps.node(h, needle, "Hand", "enamel", 160.0)
 	var band := MeshInstance3D.new()
 	band.name = "Band"
-	band.position = Lamps.TURN * Vector3(0, 2.28, 0.05)
+	band.position = Lamps.TURN * Vector3(0, 2.3, 0.05)
 	band.visibility_range_end = 160.0
 	root.add_child(band)
 	set_needle(root, 0.0, 0.7)
@@ -437,7 +439,7 @@ static func _board_iron(b: KitMesh.Builder, n: int) -> void:
 		var a: float = deg_to_rad(-70.0 + k * 17.5)
 		Yard.brush(b, "paint:ink", f, PackedVector2Array([Vector2(sin(a), cos(a)) * 0.095, Vector2(sin(a), cos(a)) * 0.12]), 0.006)
 	Yard.brush(b, "paint:ink", f, PackedVector2Array([Vector2(0.02, -0.03), Vector2(-0.075, 0.085)]), 0.009)
-	b.add("rusty", KitMesh.lathe(PackedVector3Array([Vector3(0.17, 0, 1), Vector3(0.165, 0.012, 1), Vector3(0, 0.014, 0)]), 20), Yard.x(Vector3(-0.8, 2.36, 0), Vector3(90, 0, 0)))
+	b.add("tinware", KitMesh.lathe(PackedVector3Array([Vector3(0.17, 0, 1), Vector3(0.165, 0.012, 1), Vector3(0, 0.014, 0)]), 20), Yard.x(Vector3(-0.8, 2.36, 0), Vector3(90, 0, 0)))
 	for k: int in 4:
 		var a: float = TAU * (k + 0.4) / 4.0
 		b.add("steel", KitMesh.bolt(0.012, 0.01), Yard.x(Vector3(-0.8 + cos(a) * 0.14, 2.36 + sin(a) * 0.14, 0.012), Vector3(90, 0, 0)))
@@ -457,7 +459,7 @@ static func _meter(b: KitMesh.Builder, at: Vector3) -> void:
 		var a: float = _dial(k / 20.0)
 		var d := Vector2(sin(a), cos(a))
 		var long: bool = k % 5 == 0
-		Yard.brush(b, "paint:ink", f, PackedVector2Array([d * (0.27 if long else 0.3), d * 0.34]), 0.014 if long else 0.007)
+		Yard.brush(b, "paint:ink", f, PackedVector2Array([d * (0.27 if long else 0.3), d * 0.33]), 0.014 if long else 0.007)
 
 
 static func _switch(root: Node3D, i: int, px: float) -> void:
@@ -473,29 +475,29 @@ static func _switch(root: Node3D, i: int, px: float) -> void:
 	var a: KitMesh.Builder = Yard.builder(466)
 	for s: float in [-1.0, 1.0]:
 		Yard.box(a, "copper", Vector3(0.016, 0.37, 0.05), Yard.x(Vector3(s * 0.085, 0.16, 0)), 0.0)
-	Yard.box(a, "glaze", Vector3(0.25, 0.045, 0.05), Yard.x(Vector3(0, 0.355, 0)), 0.012)
-	Yard.bar(a, "glaze", Vector3(0, 0.355, 0.02), Vector3(0, 0.355, 0.17), 0.03, 10)
+	Yard.box(a, "ebonite", Vector3(0.25, 0.045, 0.05), Yard.x(Vector3(0, 0.355, 0)), 0.012)
+	Yard.bar(a, "ebonite", Vector3(0, 0.355, 0.02), Vector3(0, 0.355, 0.17), 0.03, 10)
 	Lamps.node(a, Lamps.part(node_, "Blade", Vector3(0, 0, 0.055)), "Knives", "yard", 160.0)
 
 
 static func _breaker(root: Node3D) -> void:
 	var at := Vector3(1.06, 2.3, 0.0)
 	var b: KitMesh.Builder = Yard.builder(467)
-	Yard.box(b, "paint:iron", Vector3(0.62, 0.58, 0.13), Yard.x(at + Vector3(0, 0, 0.065)), 0.03)
-	Yard.box(b, "paint:iron", Vector3(0.66, 0.05, 0.15), Yard.x(at + Vector3(0, 0.28, 0.075)), 0.015)
+	Yard.box(b, "paint:green_old", Vector3(0.62, 0.58, 0.13), Yard.x(at + Vector3(0, 0, 0.065)), 0.03)
+	Yard.box(b, "paint:green_old", Vector3(0.66, 0.05, 0.15), Yard.x(at + Vector3(0, 0.28, 0.075)), 0.015)
 	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 		b.add("steel", KitMesh.bolt(0.018, 0.016), Yard.x(at + Vector3(q.x * 0.26, q.y * 0.22, 0.13), Vector3(90, 0, 0)))
 	# The handle's way: green where it holds, red where it has fallen
-	var f: Transform3D = Yard.x(at + Vector3(0, -0.02, 0.131))
+	var f: Transform3D = Yard.x(at + Vector3(0, -0.06, 0.131))
 	Yard.brush(b, "paint:cream", f, Yard.oval(Vector2.ZERO, Vector2(0.19, 0.19), 100.0, -20.0, 12), 0.05)
 	Yard.brush(b, "paint:leaf", f * Yard.x(Vector3(0, 0, 0.002)), Yard.oval(Vector2.ZERO, Vector2(0.19, 0.19), 104.0, 72.0, 4), 0.056)
 	Yard.brush(b, "paint:red", f * Yard.x(Vector3(0, 0, 0.002)), Yard.oval(Vector2.ZERO, Vector2(0.19, 0.19), 12.0, -24.0, 4), 0.056)
-	Lamps.node(b, root, "BreakerCase", "yard", 160.0)
+	Lamps.node(b, root, "BreakerCase", "enamel", 160.0)
 	var h: KitMesh.Builder = Yard.builder(468)
 	h.add("steel", KitMesh.bevel_cylinder(0.07, 0.05, 0.01, 14), Yard.x(Vector3.ZERO, Vector3(90, 0, 0)))
-	Yard.box(h, "steel", Vector3(0.05, 0.24, 0.03), Yard.x(Vector3(0, 0.12, 0.04)), 0.008)
-	Yard.bar(h, "paint:red", Vector3(0, 0.22, 0.04), Vector3(0, 0.22, 0.18), 0.032, 10)
-	Lamps.node(h, Lamps.part(root, "Breaker", at + Vector3(0, -0.02, 0.14)), "Handle", "yard", 160.0)
+	Yard.box(h, "steel", Vector3(0.05, 0.22, 0.03), Yard.x(Vector3(0, 0.1, 0.04)), 0.008)
+	h.add("paint:red", KitMesh.lathe(PackedVector3Array([Vector3(0.026, 0, 0), Vector3(0.036, 0.05, 0), Vector3(0.042, 0.12, 0), Vector3(0.03, 0.155, 0), Vector3(0, 0.165, 0)]), 12), Yard.x(Vector3(0, 0.19, 0.04), Vector3(90, 0, 0)))
+	Lamps.node(h, Lamps.part(root, "Breaker", at + Vector3(0, -0.06, 0.14)), "Handle", "enamel", 160.0)
 
 
 ## An enamel plate, 0.36 m, with what the switch feeds drawn on it: lamp, pump, house, cup, note.
@@ -705,7 +707,7 @@ static func _climb(b: KitMesh.Builder, at: Vector3, y0: float, y1: float) -> voi
 	for k: int in n:
 		var s: float = 1.0 if k % 2 == 0 else -1.0
 		var y: float = y0 + k * 0.42
-		b.tube("rusty", PackedVector3Array([at + Vector3(s * 0.08, y, 0), at + Vector3(s * 0.27, y, 0), at + Vector3(s * 0.275, y + 0.05, 0)]), 0.012, 4)
+		b.tube("dark_steel", PackedVector3Array([at + Vector3(s * 0.08, y, 0), at + Vector3(s * 0.27, y, 0), at + Vector3(s * 0.275, y + 0.05, 0)]), 0.012, 4)
 
 
 ## What is left of the lines that came down: a stub of copper wire curling from its insulator.
@@ -747,7 +749,7 @@ static func _mast(b: KitMesh.Builder, h: float) -> void:
 					# One bar was lost: a plank wired in its place
 					Yard.plank(b, Vector3(0.09, a.distance_to(c), 0.03), Transform3D(turn * Basis(Vector3.BACK, -atan2(c.x - a.x, c.y - a.y)), turn * ((a + c) * 0.5 + Vector3(0, 0, 0.02))), "wood", 0.0)
 					continue
-				Yard.box(b, "paint:iron" if (k + face) % 5 != 2 else "rusty", Vector3(0.04, a.distance_to(c), 0.007), Transform3D(turn * Basis(Vector3.BACK, -atan2(c.x - a.x, c.y - a.y)), turn * ((a + c) * 0.5)), 0.0)
+				Yard.box(b, "paint:iron" if (k + face) % 5 != 2 else "paint:black", Vector3(0.04, a.distance_to(c), 0.007), Transform3D(turn * Basis(Vector3.BACK, -atan2(c.x - a.x, c.y - a.y)), turn * ((a + c) * 0.5)), 0.0)
 			if k > 0:
 				Yard.box(b, "paint:iron", Vector3(w0 * 2.0, 0.045, 0.008), Transform3D(turn, turn * Vector3(0, ys[k], w0 + 0.006)), 0.0)
 				for s: float in ([-1.0, 1.0] if face % 2 == 0 else []):
@@ -770,7 +772,7 @@ static func _joint_box(b: KitMesh.Builder, root: Node3D) -> void:
 		Yard.box(j, "paint:iron", Vector3(0.04, 0.46, 0.24), Yard.x(Vector3(s * 0.33, 0, 0.14)), 0.012)
 		Yard.box(j, "paint:iron", Vector3(0.7, 0.04, 0.24), Yard.x(Vector3(0, s * 0.21, 0.14)), 0.012)
 		var out := Yard.x(Vector3(s * 0.35, -0.04, 0.14), Vector3(0, 0, -90.0 * s))
-		j.add("brassrim", KitMesh.lathe(PackedVector3Array([Vector3(0.075, 0, 1), Vector3(0.075, 0.04, 1), Vector3(0.055, 0.05, 0), Vector3(0.05, 0.12, 0), Vector3(0.058, 0.13, 1), Vector3(0.034, 0.14, 1)]), 12), out)
+		j.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.075, 0, 1), Vector3(0.075, 0.04, 1), Vector3(0.055, 0.05, 0), Vector3(0.05, 0.12, 0), Vector3(0.058, 0.13, 1), Vector3(0.034, 0.14, 1)]), 12), out)
 		Yard.box(j, "copper", Vector3(0.05, 0.1, 0.05), Yard.x(Vector3(s * 0.12, -0.04, 0.12)), 0.008)
 		Lamps.part(box_, "In" if s < 0.0 else "Out", Vector3(s * 0.49, -0.04, 0.14))
 	Yard.box(j, "porcelain", Vector3(0.46, 0.16, 0.05), Yard.x(Vector3(0, -0.04, 0.06)), 0.012)

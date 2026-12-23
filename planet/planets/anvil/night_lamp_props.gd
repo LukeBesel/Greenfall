@@ -14,22 +14,24 @@ const SEE_M: float = 300.0
 const NEAR_M: float = 90.0        # small things: fuses, switches, handles
 const STEPS: int = 32             # a lamp warms up over this many shared materials
 const BULB := Color(1.0, 0.72, 0.4)
-const LAMP_RANGE: float = 11.0
-const LAMP_ENERGY: float = 2.4
+const LAMP_RANGE: float = 12.0
+const LAMP_ENERGY: float = 4.5
 
 ## Fired, split, glazed and tarred things. Object space, so nothing needs UVs: dark and light are the two
-## ends of the grain, grain its scale, jitter how far whole pieces differ, edge how pale worn edges are.
+## ends of the grain, grain its scale, cloudy how much of it shows, jitter how far whole pieces differ, edge how pale worn edges are.
 const STUFF: Dictionary = {
-	"slate": {"dark": "#23272b", "light": "#50585c", "grain": Vector3(1.6, 1.6, 1.6), "rough": 0.72, "jitter": 0.42, "edge": 0.1},
-	"slab": {"dark": "#252c2e", "light": "#38423f", "grain": Vector3(0.45, 2.6, 0.45), "rough": 0.42, "jitter": 0.06, "edge": 0.22},
-	"copper": {"dark": "#8a4a2a", "light": "#d08a58", "grain": Vector3(2.2, 2.2, 2.2), "rough": 0.36, "jitter": 0.12, "edge": 0.3, "metal": 0.75},
-	"brassrim": {"dark": "#7c5a26", "light": "#cda050", "grain": Vector3(1.8, 1.8, 1.8), "rough": 0.32, "jitter": 0.1, "edge": 0.3, "metal": 0.75},
-	"porcelain": {"dark": "#b9ae98", "light": "#e9e2d2", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.2, "jitter": 0.1, "edge": 0.0},
-	"glaze": {"dark": "#2e150c", "light": "#6a3820", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.17, "jitter": 0.2, "edge": 0.12},
-	"tar": {"dark": "#100d0a", "light": "#2a231c", "grain": Vector3(2.4, 0.7, 2.4), "rough": 0.42, "jitter": 0.1, "edge": 0.05},
-	"pole": {"dark": "#1f1812", "light": "#43362a", "grain": Vector3(9.0, 0.3, 9.0), "rough": 0.8, "jitter": 0.12, "edge": 0.12},
-	"lime": {"dark": "#857b6a", "light": "#aea48e", "grain": Vector3(0.7, 0.45, 0.7), "rough": 0.92, "jitter": 0.05, "edge": 0.1},
-	"dial": {"dark": "#c9bd9c", "light": "#e2d8bd", "grain": Vector3(1.0, 1.0, 1.0), "rough": 0.5, "jitter": 0.0, "edge": 0.0},
+	"slate": {"dark": "#24282c", "light": "#474f53", "grain": Vector3(1.6, 1.6, 1.6), "rough": 0.74, "jitter": 0.3, "edge": 0.05, "cloudy": 0.45},
+	"slab": {"dark": "#262d2f", "light": "#3a4442", "grain": Vector3(0.4, 1.9, 0.4), "rough": 0.42, "jitter": 0.06, "edge": 0.22, "cloudy": 0.5},
+	"copper": {"dark": "#7c4226", "light": "#b87448", "grain": Vector3(2.2, 2.2, 2.2), "rough": 0.38, "jitter": 0.12, "edge": 0.3, "metal": 0.6, "cloudy": 0.5},
+	"brassrim": {"dark": "#6e5226", "light": "#b08a48", "grain": Vector3(1.8, 1.8, 1.8), "rough": 0.36, "jitter": 0.1, "edge": 0.25, "metal": 0.6, "cloudy": 0.4},
+	"porcelain": {"dark": "#a89e8a", "light": "#d8d0bf", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.2, "jitter": 0.1, "edge": 0.0, "cloudy": 0.5},
+	"glaze": {"dark": "#25110a", "light": "#4c2717", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.17, "jitter": 0.2, "edge": 0.1, "cloudy": 0.6},
+	"ebonite": {"dark": "#14110f", "light": "#2b2522", "grain": Vector3(1.4, 1.4, 1.4), "rough": 0.3, "jitter": 0.05, "edge": 0.15, "cloudy": 0.5},
+	"tar": {"dark": "#0f0c0a", "light": "#241e19", "grain": Vector3(2.4, 0.7, 2.4), "rough": 0.42, "jitter": 0.1, "edge": 0.05, "cloudy": 0.8},
+	"pole": {"dark": "#1a1410", "light": "#3b2f25", "grain": Vector3(9.0, 0.3, 9.0), "rough": 0.8, "jitter": 0.12, "edge": 0.1, "cloudy": 0.75},
+	"clay": {"dark": "#4b2a20", "light": "#7a4733", "grain": Vector3(1.5, 1.5, 1.5), "rough": 0.92, "jitter": 0.28, "edge": 0.0, "cloudy": 0.7},
+	"lime": {"dark": "#7a7163", "light": "#a49b87", "grain": Vector3(0.7, 0.35, 0.7), "rough": 0.93, "jitter": 0.04, "edge": 0.05, "cloudy": 0.45},
+	"dial": {"dark": "#bfb497", "light": "#d6ccb2", "grain": Vector3(1.0, 1.0, 1.0), "rough": 0.5, "jitter": 0.0, "edge": 0.0, "cloudy": 0.3},
 }
 
 const STUFF_CODE: String = "shader_type spatial;
@@ -40,6 +42,7 @@ uniform float rough = 0.7;
 uniform float metal = 0.0;
 uniform float jitter = 0.1;
 uniform float edge = 0.1;
+uniform float cloudy = 0.5;
 uniform sampler2D cloud : repeat_enable, filter_linear_mipmap_anisotropic;
 varying vec3 at;
 varying vec3 way;
@@ -52,7 +55,9 @@ void fragment() {
 	w /= w.x + w.y + w.z;
 	vec3 p = at * grain + COLOR.b * vec3(7.1, 3.7, 5.3);
 	float n = texture(cloud, p.zy).r * w.x + texture(cloud, p.xz).r * w.y + texture(cloud, p.xy).r * w.z;
-	vec3 c = mix(dark, light, smoothstep(0.22, 0.8, n));
+	float fine = texture(cloud, (p.xy + p.zz) * 3.7).r;
+	n = mix(0.5, mix(n, fine, 0.3), cloudy);
+	vec3 c = mix(dark, light, smoothstep(0.1, 0.9, n));
 	c *= 1.0 + (fract(COLOR.b * 13.7) - 0.5) * 2.0 * jitter;
 	c = mix(c, light * 1.25, COLOR.r * edge);
 	ALBEDO = c * mix(0.62, 1.0, COLOR.g);
@@ -71,17 +76,14 @@ void fragment() {
 	EMISSION = mix(warm, vec3(1.0, 0.84, 0.58), mid * mid * 0.6) * level * mix(0.75, 1.35, mid);
 }"
 
-## A window somebody lives behind. COLOR.b says who: how far the curtains are drawn and what stands on
-## the sill. Dark it is dusty glass; lit, the lamp hangs in the room, not in the pane.
+## A window somebody lives behind. COLOR.b says who: how far the curtains are drawn and where the
+## lamp hangs. Dark it is dusty glass; lit, the lamp hangs in the room, not in the pane.
 const PANE_CODE: String = "shader_type spatial;
 uniform vec3 warm : source_color;
 uniform float level = 0.0;
 varying float who;
 void vertex() {
 	who = COLOR.b;
-}
-float disc(vec2 p, vec2 c, vec2 r) {
-	return 1.0 - smoothstep(0.9, 1.1, length((p - c) / r));
 }
 void fragment() {
 	vec2 p = vec2(UV.x, 1.0 - UV.y);
@@ -93,9 +95,7 @@ void fragment() {
 	float fold = 0.78 + 0.22 * sin(p.x * 64.0 + sin(p.y * 5.0) * 0.7);
 	vec2 lamp = vec2(0.5 + (b - 0.5) * 0.3, 0.72);
 	float room = 0.34 + 0.75 * exp(-3.2 * distance(p, lamp));
-	float pot = max(disc(p, vec2(0.3 + 0.4 * b, 0.2), vec2(0.09, 0.12)), step(abs(p.x - 0.3 - 0.4 * b), 0.05) * step(p.y, 0.12));
-	pot *= step(0.45, a) * (1.0 - cloth);
-	float shine = mix(room, 0.4 * fold * (0.7 + 0.5 * room), cloth) * (1.0 - pot * 0.86);
+	float shine = mix(room, 0.4 * fold * (0.7 + 0.5 * room), cloth);
 	vec3 tone = mix(warm, warm * vec3(1.0, 0.8, 0.62), cloth);
 	vec3 dull = mix(vec3(0.03, 0.036, 0.04), vec3(0.17, 0.15, 0.125) * fold, cloth * 0.8);
 	ALBEDO = mix(dull, tone * 0.12, level);
@@ -164,12 +164,10 @@ static func mat(key: String, look: String) -> Material:
 		return glow(key, 0.0)
 	if key in ["wood", "beam"]:  # weathered boards and tarred beams, finer in the grain than the yard's
 		if not _mats.has(key):
-			var w: StandardMaterial3D = Yard._wood(Color(0.13, 0.105, 0.08), Color(0.36, 0.3, 0.235)) if key == "wood" else Yard._wood(Color(0.07, 0.055, 0.045), Color(0.19, 0.15, 0.12))
+			var w: StandardMaterial3D = Yard._wood(Color(0.15, 0.122, 0.094), Color(0.3, 0.25, 0.195)) if key == "wood" else Yard._wood(Color(0.075, 0.06, 0.048), Color(0.165, 0.132, 0.105))
 			w.uv1_scale = Vector3(8.0, 0.3, 1.0)
 			_mats[key] = w
 		return _mats[key]
-	if key == "brick_new":
-		return AnvilHubs.mat("brick")
 	if key == "cable":
 		if not _mats.has(key):
 			var m := StandardMaterial3D.new()
@@ -292,7 +290,22 @@ static func street_lamp() -> Node3D:
 	Yard.box(b, "paint:enamel", Vector3(0.13, 0.17, 0.008), Yard.x(Vector3(0, 1.9, 0.068)), 0.0)
 	Yard.brush(b, "paint:ink", Yard.x(Vector3(0, 1.9, 0.072)), PackedVector2Array([Vector2(-0.02, 0.05), Vector2(0.012, 0.05), Vector2(-0.01, 0.0), Vector2(0.015, -0.03), Vector2(-0.02, -0.05)]), 0.016)
 	node(b, root, "Post")
-	light(root, Vector3(0, 4.05, 0.92), LAMP_RANGE, LAMP_ENERGY)
+	# The shade throws it down: a pool on the ground, the wall behind lit up to the lamp's height
+	var o := SpotLight3D.new()
+	o.position = TURN * Vector3(0, 4.42, 0.88)
+	o.rotation.x = -PI * 0.5 + 0.1
+	o.spot_range = LAMP_RANGE
+	o.spot_angle = 72.0
+	o.spot_attenuation = 0.8
+	o.spot_angle_attenuation = 0.7
+	o.light_color = BULB
+	o.light_energy = 0.0
+	o.visible = false
+	o.distance_fade_enabled = true
+	o.distance_fade_begin = 90.0
+	o.distance_fade_length = 30.0
+	o.set_meta("full", LAMP_ENERGY)
+	root.add_child(o)
 	return root
 
 
