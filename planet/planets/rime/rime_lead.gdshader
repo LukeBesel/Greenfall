@@ -125,5 +125,7 @@ void fragment() {
 	EMISSION = mix(vec3(0.42, 0.15, 0.04), warm_col, under) * under * glow_gain * k_water * (1.0 - k_plate * 0.85)
 		+ warm_col * glow * 0.05 * wt * wt * k_wall * (1.0 - k_water)
 		+ wall * 0.02 * k_wall * (1.0 - k_water);
+	// The crack starts as nothing: no blunt end where the ribbon begins.
+	reach *= smoothstep(0.6, 2.6, s);
 	ALPHA = reach * max(max(k_water, k_wall), max(k_lip, k_hair * 0.9));
 }

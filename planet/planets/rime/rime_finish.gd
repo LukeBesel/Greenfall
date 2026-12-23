@@ -30,7 +30,8 @@ const AURORA_SHADER := preload("res://planet/planets/rime/rime_aurora.gdshader")
 
 ## Where the camera stands during the beat (x to the camera's side, y up, z along the crack from
 ## its start): the same places as _camera()'s keys, checked when the crack's line is chosen.
-const CAM_SPOTS: Array[Vector3] = [Vector3(3.0, 1.6, -8.0), Vector3(4.5, 2.2, -5.0), Vector3(10.0, 4.0, 4.0), Vector3(11.0, 3.6, 1.0)]
+## y is the height over the ground under the camera, so a drift lifts it and never hides the view.
+const CAM_SPOTS: Array[Vector3] = [Vector3(3.5, 2.2, -7.0), Vector3(6.0, 3.0, -2.0), Vector3(13.0, 5.5, 9.0), Vector3(19.0, 5.5, 11.0)]
 
 # l10n:begin
 const LINES: Array[String] = [
@@ -74,6 +75,7 @@ var _waiting: bool = false  # restore: until the base's ground is there
 var _near: float = 1.0  # after the film: how much of the aurora shows from where Lumi is
 var _near_acc: float = 0.0
 var _dev_keys: Dictionary = {}
+var _cam_pts: Array[Vector3] = []  # CAM_SPOTS in the crack's frame, on their ground
 
 
 static func play(p_world: Node, p_ctx: Dictionary = {}) -> Node:
@@ -404,15 +406,16 @@ func _place() -> void:
 		for sgn: float in ([float(cand[3])] if float(cand[3]) != 0.0 else [1.0, -1.0]):
 			var blocked_n: float = 0.0
 			for cp: Vector3 in CAM_SPOTS:
-				var eye: Vector3 = o_c + right * (cp.x * sgn) + up * cp.y + dir * cp.z
+				var eye: Vector3 = _ground(o_c + right * (cp.x * sgn) + dir * cp.z, up)[0] + up * cp.y
 				if not _sees(mid_c, eye):
 					blocked_n += 2.0
 				# The water itself must show: a drift between the camera and the lead hides it.
-				for f: float in [0.25, 0.5, 0.75]:
+				for f: float in [0.15, 0.3, 0.5, 0.7, 0.85]:
 					var wp: Vector3 = _ground(from + dir * (lead_in + _len * f), up)[0] + up * 0.25
 					if not _sees(wp, eye):
 						blocked_n += 0.7
-				if not _sees(eye, eye + (dir * 60.0 + up * 22.0).normalized() * 40.0):
+				# And the sky over the far shore, where the last shot looks.
+				if not _sees(eye, eye + (right * (-sgn * 60.0) + up * 14.0).normalized() * 45.0):
 					blocked_n += 1.0
 			worst = minf(worst, blocked_n)
 		# Not under Lumi: the water opens beside her, never where she stands.
@@ -469,6 +472,12 @@ func _place() -> void:
 	_side = -1.0 if votes < 0.0 else 1.0
 	if float(best[3]) != 0.0:
 		_side = float(best[3])  # x points at the camp, so the camera stands on the far side
+	# The camera's places, each lifted by the ground under it.
+	for cp: Vector3 in CAM_SPOTS:
+		var flat := Vector3(cp.x * _side, 0.0, cp.z)
+		var hg: Array = _ground(_o + _fb * flat, up)
+		var gy: float = ((hg[0] as Vector3) - _o).dot(up) if hg[1] else 0.0
+		_cam_pts.append(Vector3(flat.x, maxf(gy, _path_at(clampf(cp.z, 0.0, _len)).y) + cp.y, cp.z))
 
 
 func _sees(from: Vector3, to: Vector3) -> bool:
@@ -720,7 +729,7 @@ func _build_aurora() -> void:
 		const ROWS := 5
 		var r: float = float(b.get("r", 500.0))
 		# az is measured from where the last shot looks, mirrored with the camera's side.
-		var az0: float = atan2(-_side * 17.0, 25.0) - _side * float(b.get("az", 0.0))
+		var az0: float = atan2(-_side * 33.0, 9.0) - _side * float(b.get("az", 0.0))
 		var span: float = float(b.get("span", 1.2))
 		var grid: Array = []
 		for i: int in SEG + 1:
@@ -804,16 +813,19 @@ func _camera(t: float) -> void:
 	if _cine == null or not is_instance_valid(_cine) or _cine.cam == null or not is_instance_valid(_cine.cam):
 		return
 	var sx: float = _side
+	var mid_z: float = _len * 0.5
 	var keys: Array = [
-		[0.0, CAM_SPOTS[0] * Vector3(sx, 1, 1), Vector3(-sx * 2.0, 0.3, 10.0), 50.0],
-		[_f("cam_k1_s", 10.0), CAM_SPOTS[1] * Vector3(sx, 1, 1), Vector3(0, 0.2, 13.0), 50.0],
-		[_f("cam_k2_s", 19.0), CAM_SPOTS[2] * Vector3(sx, 1, 1), Vector3(-sx * 3.0, 0.4, _len * 0.5), 54.0],
-		[_f("cam_k3_s", 30.0), CAM_SPOTS[3] * Vector3(sx, 1, 1), Vector3(-sx * 6.0, 9.0, _len * 0.75), 62.0],
-		[_total(), CAM_SPOTS[3] * Vector3(sx, 1, 1) + Vector3(sx * 0.3, 0.0, -0.5), Vector3(-sx * 6.0, 9.6, _len * 0.75), 62.0],
+		[0.0, _cam_pts[0], Vector3(-sx * 2.0, 0.3, 10.0), 50.0],
+		[_f("cam_k1_s", 10.0), _cam_pts[1], Vector3(-sx * 1.0, 0.2, 14.0), 50.0],
+		# Across the water, the camp behind it.
+		[_f("cam_k2_s", 19.0), _cam_pts[2], Vector3(-sx * 10.0, 0.5, mid_z + 2.0), 54.0],
+		# Up: the water at the foot of the picture, the camp's lamps, the sky over them.
+		[_f("cam_k3_s", 30.0), _cam_pts[3], Vector3(-sx * 14.0, _cam_pts[3].y + 3.2, mid_z + 3.0), 62.0],
+		[_total(), _cam_pts[3] + Vector3(sx * 0.4, 0.0, -0.3), Vector3(-sx * 14.0, _cam_pts[3].y + 3.8, mid_z + 3.0), 62.0],
 	]
 	if Settings.reduced_motion:  # one still place; only the look rises
 		for k: Array in keys:
-			k[1] = Vector3(sx * 10.5, 3.8, 1.0)
+			k[1] = _cam_pts[3]
 	var pos: Vector3 = keys[0][1]
 	var look: Vector3 = keys[0][2]
 	var fov: float = keys[0][3]
@@ -825,8 +837,7 @@ func _camera(t: float) -> void:
 			pos = (a[1] as Vector3).lerp(b[1], k)
 			look = (a[2] as Vector3).lerp(b[2], k)
 			fov = lerpf(a[3], b[3], k)
-	var base_y: float = (_lumi_at - _o).dot(_fb.y)
-	var eye: Vector3 = _o + _fb * (pos + Vector3(0, base_y, 0))
+	var eye: Vector3 = _o + _fb * pos
 	# A spring arm from the water: the camera stops short of a wall between it and the lead.
 	var anchor: Vector3 = _o + _fb * (_path_at(clampf(pos.z + 6.0, 1.0, _len - 1.0)) + Vector3(0, 1.4, 0))
 	var blocked: float = _first_hit(anchor, eye)
