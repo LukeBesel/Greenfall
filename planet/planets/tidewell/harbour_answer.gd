@@ -1,16 +1,27 @@
 extends Node3D
 ## The end of Tidewell's story: Lumi answers the harbour radio from the home base's signal tower.
 ## The card's last step (route.json tw_answer, a flag step with "at": "tower") puts the marker on the
-## tower. This node gives the tower one more thing to do with E while that step is on the card. The
-## reply goes up the mast in rings of light, then WREN says story.json "answer".
+## tower. This node gives the tower one more thing to do with E while the story stands on that step:
+## rings of light climb the mast, a light answers from the way of every island awake, and WREN says
+## story.json "answer".
 
 const STEP: String = "tw_answer"
 const FLAG: String = "tw_harbour_answered"
-const PULSES: int = 4
-const PULSE_S: float = 0.7
+const PULSES: int = 3
+const PULSE_S: float = 0.9
+## A light answers from the way of every island awake: how far off and how high it hangs, in metres.
+const REPLY_M: float = 230.0
+const REPLY_UP_M: float = 42.0
+const REPLY_GAP_S: float = 0.45
+const REPLY_HOLD_S: float = 9.0
+const REPLY_GLOW := Color(1.0, 0.74, 0.36)
+
+## Unit direction of each base from the planet's centre, by site (the hook's ctx.hubs).
+var hubs: Array[Vector3] = []
 
 var _wait: float = 0.0
 var _tower: SignalTower
+var _sending: bool = false
 
 
 func _init() -> void:
@@ -46,26 +57,119 @@ func open() -> bool:
 
 
 func _prompt() -> String:
-	return tr("%s   answer the harbour radio") % "E"
+	return "" if _sending else tr("%s   answer the harbour radio") % "E"
 
 
+## Light climbs the mast, the islands answer one by one, then the step is done and WREN has the last
+## word. The flag comes at the end: a quit on the way leaves the reply still to be given.
 func answer() -> void:
-	if GameState.flags.get(FLAG, false):
+	if _sending or not open():
 		return
+	_sending = true
+	Audio.play("beep", 0.8, -6.0)
+	for i: int in PULSES:
+		if is_instance_valid(_tower):
+			_climb(_tower.global_transform)
+			Audio.play("chime", 0.8 + i * 0.12, -6.0)
+		await get_tree().create_timer(PULSE_S).timeout
+	if is_instance_valid(_tower):
+		var top: Vector3 = _tower.global_position + _tower.global_basis.y.normalized() * _mast_m()
+		Vfx.burst("sparkle", top, SignalTower.GLOW, 2.0)
+	var sites: Array[int] = replying()
+	for i: int in sites.size():
+		if is_instance_valid(_tower):
+			_reply(_tower.global_position, hubs[sites[i]])
+			Audio.play("ding", 0.7 + i * 0.06, -9.0)
+		await get_tree().create_timer(REPLY_GAP_S).timeout
+	_done()
+
+
+func _done() -> void:
+	_sending = false
 	GameState.flags[FLAG] = true
 	var story: Dictionary = StoryArc.block(Homeward.planet_index("tidewell"))
 	var wren: Wren = get_parent().get("wren") as Wren
 	if wren != null:
 		for line: String in story.get("answer", []):
 			wren.speak(tr(line), wren.stage())
-	Audio.play("beep", 0.8, -6.0)
-	for i: int in PULSES:
-		if not is_instance_valid(_tower) or not _tower.is_inside_tree():
-			break
-		var up: Vector3 = _tower.global_basis.y.normalized()
-		Vfx.ring(_tower.global_position + up * 0.2, 4.0 + i * 5.0, SignalTower.GLOW, 1.2)
-		Vfx.burst("sparkle", _tower.global_position + up * (1.5 + i * 1.6), SignalTower.GLOW)
-		Audio.play("chime", 0.8 + i * 0.12, -6.0)
-		await get_tree().create_timer(PULSE_S).timeout
 	Audio.play("fanfare", 1.0, -8.0)
 	EventBus.toast.emit(tr(str(story.get("answer_toast", ""))), "reward")
+
+
+## The bases that answer: every one awake but the home base, whose tower asks.
+func replying() -> Array[int]:
+	var out: Array[int] = []
+	for site: int in range(1, hubs.size()):
+		if HubPlan.woken(site):
+			out.append(site)
+	return out
+
+
+func _mast_m() -> float:
+	return 3.0 + SignalTower.tier() * 1.6
+
+
+## One ring of light from the tower's foot to its tip, where it opens and fades.
+func _climb(at: Transform3D) -> void:
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.92
+	torus.outer_radius = 1.0
+	ring.mesh = torus
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat: StandardMaterial3D = _light_mat(SignalTower.GLOW)
+	ring.material_override = mat
+	add_child(ring)
+	ring.global_transform = at.orthonormalized()
+	var up: Vector3 = ring.global_basis.y
+	ring.global_position += up * 0.3
+	var t: Tween = ring.create_tween()
+	t.tween_property(ring, "global_position", ring.global_position + up * _mast_m(), 0.8).set_trans(Tween.TRANS_SINE)
+	t.tween_property(ring, "scale", Vector3(16.0, 3.0, 16.0), 1.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.parallel().tween_property(mat, "albedo_color:a", 0.0, 1.4)
+	t.tween_callback(ring.queue_free)
+
+
+## A signal light goes up over the sea the way the island lies, hangs there and fades.
+func _reply(from: Vector3, hub: Vector3) -> void:
+	var up: Vector3 = from.normalized()
+	var way: Vector3 = hub.slide(up).normalized()
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 26.0
+	var flare := MeshInstance3D.new()
+	flare.mesh = quad
+	flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat: StandardMaterial3D = _light_mat(REPLY_GLOW)
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_texture = _soft_dot()
+	flare.material_override = mat
+	add_child(flare)
+	flare.global_position = (from + way * REPLY_M).normalized() * from.length()  # on the sea there
+	var t: Tween = flare.create_tween()
+	t.tween_property(flare, "global_position", flare.global_position + up * REPLY_UP_M, 1.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	t.tween_interval(REPLY_HOLD_S)
+	t.tween_property(mat, "albedo_color:a", 0.0, 3.0)
+	t.tween_callback(flare.queue_free)
+
+
+func _light_mat(col: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.disable_fog = true
+	mat.albedo_color = col
+	return mat
+
+
+func _soft_dot() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.1, 0.3, 1.0])
+	g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.22), Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	return tex

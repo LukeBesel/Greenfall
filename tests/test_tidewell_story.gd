@@ -259,9 +259,19 @@ func test_the_tower_takes_the_reply_only_while_the_card_asks() -> void:
 	steps.step = steps.chain.size() - 1
 	assert_true(reply.call("open"))
 	assert_eq(steps.value_of(steps.current()), 0.0)
+	reply.set("hubs", [Vector3.UP, Vector3.RIGHT, Vector3.BACK] as Array[Vector3])
+	var plan: Variant = GameState.orbit.get("hub_plan")
+	GameState.orbit["hub_plan"] = {"1": {"woken": true}, "2": {"woken": false}}
+	assert_eq(reply.call("replying"), [1] as Array[int], "only islands awake answer")
 	reply.call("answer")
+	reply.call("answer")
+	assert_false(GameState.flags.get("tw_harbour_answered", false), "a quit on the way leaves it to be done")
+	await wait_seconds(5.0)
 	assert_true(GameState.flags.get("tw_harbour_answered", false))
 	assert_eq(steps.value_of(steps.current()), 1.0, "the step is done")
 	assert_false(reply.call("open"), "asked once")
-	await wait_seconds(3.2)
+	if plan == null:
+		GameState.orbit.erase("hub_plan")
+	else:
+		GameState.orbit["hub_plan"] = plan
 	GameState.flags = old

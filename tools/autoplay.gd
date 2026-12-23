@@ -323,8 +323,9 @@ func update(delta: float) -> void:
 		_mgmt_t = 0.0
 		_manage(p)
 		Hitch.mark("autoplay manage", ht)
-	if _arc(p):
-		return  # [v6pace] rocket in flight / the planet's exit
+	if _arc(p):  # [v6pace] rocket in flight / the planet's exit / a walk at a far base
+		_free_walk(p, delta)
+		return
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
 	if p._cubing > 0.0:
@@ -339,6 +340,18 @@ func update(delta: float) -> void:
 
 
 ## Wedged against something for a long time while trying to move: back off in a random direction.
+## A walk to a job at a far base frees itself like any other: without this the bot pushed at a heap
+## between it and an outpost until the base's time was up.
+func _free_walk(p: Patch, delta: float) -> void:
+	if not _task in ["far_walk", "far_build", "far_robot", "outpost", "landmark", "tower"]:
+		return
+	if _escape_t > 0.0:
+		_escape_t -= delta
+		_move = _escape_dir
+		return
+	_watch_stuck(p, delta)
+
+
 func _watch_stuck(p: Patch, delta: float) -> void:
 	# [pace2] Last resort: boxed in for 90 s (heaps or props all round): hop back to the yard, as a
 	# player would call for help, and log the spot so the world can be checked for traps.

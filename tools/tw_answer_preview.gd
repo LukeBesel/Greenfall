@@ -20,6 +20,13 @@ func _run() -> void:
 	while Loader.busy() or w.get("objectives") == null or w.get_node_or_null("SignalTower") == null:
 		await tree.process_frame
 	await tree.create_timer(3.0).timeout
+	var wren: Wren = w.get("wren") as Wren
+	for i: int in 60:  # the landing's banner and lines first
+		await tree.create_timer(1.0).timeout
+		if wren.queued() == 0 and i > 20:
+			break
+	for site: int in range(1, HubPlan.main_total("tidewell")):  # the story's islands are awake
+		HubPlan.state(site)["woken"] = true
 	var steps: Objectives = w.get("objectives") as Objectives
 	var tower: SignalTower = w.get_node("SignalTower") as SignalTower
 	while SignalTower.tier() < 3:
