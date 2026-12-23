@@ -60,6 +60,10 @@ func _draw() -> void:
 		"shard":
 			draw_colored_polygon(PackedVector2Array([u.call(0.5, 0.05), u.call(0.72, 0.4), u.call(0.55, 0.95), u.call(0.3, 0.45)]), c)
 			draw_colored_polygon(PackedVector2Array([u.call(0.5, 0.05), u.call(0.72, 0.4), u.call(0.52, 0.45)]), c2)
+		"disc":
+			draw_circle(u.call(0.5, 0.5), s * 0.42, c)
+			draw_circle(u.call(0.5, 0.5), s * 0.16, c2)
+			draw_circle(u.call(0.5, 0.5), s * 0.05, c.darkened(0.6))
 		"box":
 			draw_rect(Rect2(u.call(0.15, 0.35), Vector2(0.7, 0.5) * s), c)
 			draw_rect(Rect2(u.call(0.1, 0.25), Vector2(0.8, 0.14) * s), c2)

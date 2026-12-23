@@ -202,9 +202,32 @@ static func build(v: RobotVisual) -> void:
 	d["heel"] = 0.0
 	d["deck"] = deck
 	_pose(v, REST)
+	_pair(v, d)
 	v.emitter_point = _hoop_at(sh, [40.0, dip, 0.0, BOOM_L])
 	v.nozzle_point = v.emitter_point
 	v.fork_point = Vector3(0, deck, -0.62)
+
+
+## The middle mesh of every part build() made (assets/helpers/skimmer_mid.glb), in the order it made them.
+const MID_HULL := {
+	"restored": ["pontoon", "keel", "band", "deck", "chest", "walls", "frame", "body"],
+	"salvage": ["pontoon_one", "keel_one", "band_one", "drum", "lashings", "patch", "deck", "chest", "crate", "frame_crate", "body"],
+	"modern": ["pontoon", "keel", "band", "deck", "chest", "walls", "lights", "frame", "body"],
+	"hover": ["skirt", "cushion", "piping", "line", "", "deck", "chest", "walls_high", "duct", "frame_high", "body_high"],
+}
+
+
+static func _pair(v: RobotVisual, d: Dictionary) -> void:
+	var name_of := func(p: String) -> String: return "skp_" + p if p != "" else ""
+	var on := func(n: Node) -> Array: return n.get_children().filter(func(c: Node) -> bool: return c is MeshInstance3D)
+	v._pair_mids(on.call(v._body), ((MID_HULL[v.look] as Array) + ["wet", "drip", "drip"]).map(name_of))
+	var face: Array = ["r3_face_0_500_0_vc", "r3_face_0_500_1", "r3_face_0_500_3_vc", "r3_face_0_500_4", "skp_aerial", "skp_lamp"]
+	v._pair_mids(on.call(v._head), face + (["skp_crown"] if v.look == "salvage" else []))
+	v._pair_mids(on.call(d["yaw"]), ["skp_turret"])
+	v._pair_mids(on.call(d["lift"]), ["skp_spindle", "skp_sleeve"])
+	v._pair_mids(on.call(d["slide"]), ["skp_slide"])
+	v._pair_mids(on.call(d["hoop"]), ["skp_rim_oval", "skp_corks_oval", "skp_bag"] if v.look == "salvage" else ["skp_rim", "skp_corks", "skp_bag"])
+	v._pair_mids(on.call(v._rings[0] if v.hover else v._wheels[0]), ["skp_fan" if v.hover else "skp_paddle"])
 
 
 ## The crew's fittings (assets/helpers/skimmer.glb, the shared crew atlas) over the painted body, and

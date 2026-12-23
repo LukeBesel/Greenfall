@@ -1,6 +1,6 @@
 extends Node3D
 ## Title screen: Aurora hovering over a sunset junk lot, a slow orbiting camera and the front-end
-## menu (Continue or Play, the other profiles, New profile, Profiles, Settings, Quit).
+## menu (Continue or Play, Profiles, Settings, Quit).
 ## Any DevHooks flag (e.g. tools/shot.sh's --fresh --shot=...) skips straight to the game so the
 ## existing tooling keeps working; pass --menu to stay here (title screenshots), or
 ## --menu=settings|credits|confirm to open that sub-screen.
@@ -19,10 +19,8 @@ var _main: Control
 var _fade: ColorRect
 var _settings: SettingsPanel
 var _credits: Control
-var _continue: Button  # the active profile's button when it has a save (the walks click it)
+var _continue: Button  # plays the profile played last, once somebody has played (the walks click it)
 var _play: Button  # [v10ui] first launch: the one big button
-var _new_profile: Button  # [v10ui] a new game in an empty profile (only once somebody has played)
-var _profile_btns: Dictionary = {}  # [v10ui] slot -> the button that plays that profile
 var _first_btn: Button
 var _profiles_btn: Button  # [worlds2] save profiles, then worlds (ui/profile_picker.gd)
 var _picker: ProfilePicker  # [worlds2]
@@ -59,9 +57,12 @@ func _ready() -> void:
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
 	await ShaderPreheat.title()
-	process_mode = Node.PROCESS_MODE_INHERIT
-	_build_stage()
+	await TitleModels.fetch()
+	await _build_stage()
+	await BuildBudget.pause("title stage")
 	_build_ui()
+	await TitleModels.show_in_turn(self)
+	process_mode = Node.PROCESS_MODE_INHERIT
 	building = false
 	_offer_quality()
 
@@ -188,7 +189,9 @@ func _build_stage() -> void:
 		mi.rotation_degrees = spec[2]
 		add_child(mi)
 
+	await BuildBudget.pause("title props")
 	_scatter_junk()
+	await BuildBudget.pause("title litter")
 	if DevHooks.has("title-skyline"):  # [v7look] the plain box skyline read as big untextured blocks in the haze;
 		_build_skyline()                 # the horizon is the low sun's haze now
 
@@ -202,16 +205,18 @@ func _build_stage() -> void:
 		_model.set_variant(skin)
 	_model.set_happy(0.7)  # [v10ui] the round eyes Lumi has in play (0.9 rested between two shapes: doubled eyes)
 
+	await BuildBudget.pause("title Lumi")
 	_cam = Camera3D.new()
 	_cam.fov = 42.0
 	_cam.h_offset = -0.75  # shifts the robot to the right third, away from the menu
 	add_child(_cam)
+	TitleModels.hide_all(self)  # nothing is drawn without a camera, and then everything at once
 	_cam.current = true
 	_place_camera()
 	# [pod2] The slow title cinematic: high over the district, the crash site, down to Lumi cleaning.
 	_cine = TitleCinematic.new()
 	add_child(_cine)
-	_cine.setup(self, _cam, _pivot, _model)
+	await _cine.setup(self, _cam, _pivot, _model)
 
 
 ## A carpet of litter and a few heaped piles: the world Aurora has come to clean.
@@ -395,60 +400,46 @@ func _build_ui() -> void:
 		for n: int in range(2, int(DevHooks.get_f("sample-profiles", 3.0)) + 1):
 			ProfileSlots.dev_summaries[n] = ProfileSlots.summary_from({"name": ["", "", "Mira", "Dad"][n], "worlds": [{"name": "Verdance", "slot": 0}]},
 				{"stats": {"time_played": 2700.0 * n}, "currencies": {"cubes": BigNum.from_float(1200.0 * n).serialize()}}, n)
-	# [v10ui] Owner, 20 Nov: "Remove new game button if we have profiles thing." The title had
-	# Continue, New Game and Profiles: three ways into the same saves. Now the title lists the
-	# profiles themselves: one button per profile that has been played (the one played last is
-	# CONTINUE), and one way to start a new game: PLAY on a first launch, NEW PROFILE after that
-	# (while a slot is free). Starting over, renaming and deleting are per profile, on the
-	# Profiles page, each behind its own confirm step (ui/profile_picker.gd).
+	# Owner, 23 Dec: "Dont have new profiles on main screen. Just have profiles and you can add new
+	# there." CONTINUE plays the profile played last and says whose it is; a first launch has one big
+	# PLAY. Everything else about profiles (switching, adding, starting over, renaming, deleting) is
+	# on the Profiles page (ui/profile_picker.gd).
 	var active: int = SaveManager.profile_slot
-	var others: Array[int] = []
 	var active_played := not _save.is_empty() or (_played(active) and not DevHooks.has("menu-nosave"))
-	var free_slot: int = 0 if active_played else active
+	var last: int = active if active_played else 0
+	var last_unix: float = -1.0
+	var has_free_slot: bool = false
 	for n: int in range(1, SaveManager.PROFILES + 1):
-		if n == active:
-			continue
-		if not _played(n):
-			if free_slot == 0:
-				free_slot = n
-		else:
-			others.append(n)
-	var pname: String = ProfileSlots.display_name(CradleMode.profile, active)
-	if active_played:
-		var subs: Array[String] = [pname]
-		if not _save.is_empty():
-			subs = _save_summary_variants()
-		if not others.is_empty() and not _save.is_empty():  # several players: say whose this one is
-			var named: Array[String] = []
-			for v: String in subs:
-				named.append(pname + "  ·  " + v)
-			named.append(pname)
-			subs = named
-		_continue = _menu_button(tr("Continue"), _on_continue, subs)
+		has_free_slot = has_free_slot or ProfileSlots.is_free(n)
+		if not active_played and n != active and _played(n):  # the active one was deleted or started over
+			var saved: float = float(ProfileSlots.summary(n).get("saved_unix", 0.0))
+			if saved > last_unix:
+				last_unix = saved
+				last = n
+	if last > 0:
+		var pname: String = ProfileSlots.display_name(CradleMode.profile, active) if last == active else str(ProfileSlots.summary(last)["name"])
+		var details: Array[String] = []
+		if last != active:
+			details.append(ProfilePicker.summary_text(ProfileSlots.summary(last))[0])
+		elif not _save.is_empty():
+			details = _save_summary_variants()
+		var subs: Array[String] = []
+		for v: String in details:
+			subs.append(pname + "  ·  " + v)
+		subs.append(pname)
+		_continue = _menu_button(tr("Continue"), _play_profile.bind(last), subs)
 		_continue.name = "Continue"
-		_profile_btns[active] = _continue
 		buttons.append(_continue)
-	for n: int in others:
-		var sm: Dictionary = ProfileSlots.summary(n)
-		var line: String = ProfilePicker.summary_text(sm)[0]
-		var ob: Button = _menu_button(str(sm["name"]), _play_profile.bind(n), [line, ProfileSlots.hours(float(sm["time_s"]))])
-		ob.name = "Profile%d" % n
-		_profile_btns[n] = ob
-		buttons.append(ob)
-	if not active_played and others.is_empty():  # first launch: one big button
+	else:  # first launch: one big button
 		_play = _menu_button(tr("Play"), _play_profile.bind(active))
 		_play.name = "Play"
 		_play.add_theme_font_size_override("font_size", 30)
 		_play.set_meta("tall", true)
 		_play.custom_minimum_size.y = 76
-		_profile_btns[active] = _play
 		buttons.append(_play)
-	else:
-		if free_slot > 0:
-			_new_profile = _menu_button(tr("New profile"), _play_profile.bind(free_slot))
-			_new_profile.name = "NewProfile"
-			buttons.append(_new_profile)
-		_profiles_btn = _menu_button(tr("Profiles"), _open_profiles, tr("Rename, start over, delete"))
+	if last > 0:
+		var can_do: String = tr("Add new, rename, start over, delete") if has_free_slot else tr("Rename, start over, delete")
+		_profiles_btn = _menu_button(tr("Profiles"), _open_profiles, can_do)
 		_profiles_btn.name = "Profiles"
 		buttons.append(_profiles_btn)
 	_first_btn = buttons[0]
@@ -457,7 +448,6 @@ func _build_ui() -> void:
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
-	_all_buttons = buttons
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
 	spacer2.custom_minimum_size = Vector2(0, 26)
@@ -546,8 +536,7 @@ func _fit_title() -> void:
 		return
 	var h: float = _ui.size.y
 	var compact: bool = h < 680.0
-	# [v10ui] With a button per played profile the list can be taller than the room under the
-	# title: then the small-screen sizes are used on a normal screen too.
+	# A list taller than the room under the title uses the small-screen sizes on a normal screen too.
 	var rows_h: float = -10.0
 	for c: Node in _menu_box.get_children():
 		if c is Button:
@@ -566,43 +555,8 @@ func _fit_title() -> void:
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
 			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
-	_fit_rows(h, tiny)
 	_fit_subs()
 	_fit_song()
-
-
-## [g7] With three played profiles at the largest interface scale on a 720p screen the list was
-## taller than the screen even at the small sizes: SETTINGS was cut and QUIT fell off the bottom,
-## out of reach of the mouse. The other profiles and NEW PROFILE are all on the Profiles page too,
-## so they step back (last first) until the list fits; CONTINUE, PROFILES, SETTINGS and QUIT stay.
-## `--menu --title-walk` plays this case (tools/title_walk.gd, step 3b).
-var _all_buttons: Array[Button] = []
-var _rows_shown: int = -1
-
-
-func _fit_rows(h: float, tiny: bool) -> void:
-	var extra: Array[Button] = []
-	for n: int in _profile_btns:
-		var b: Button = _profile_btns[n]
-		if is_instance_valid(b) and b != _continue and b != _play:
-			extra.append(b)
-	if _new_profile != null:
-		extra.append(_new_profile)
-	for b: Button in extra:
-		b.visible = true
-	var head: float = (22.0 if tiny else 36.0) + (72.0 if tiny else 90.0) + 3.0 + 12.0 + 6.0 + 16.0
-	while not extra.is_empty() and head + _menu_box.get_combined_minimum_size().y > h:
-		var b: Button = extra.pop_back()
-		if b.has_focus() and _first_btn:
-			_first_btn.grab_focus()
-		b.visible = false
-	var shown: Array[Button] = []
-	for b: Button in _all_buttons:
-		if is_instance_valid(b) and b.visible:
-			shown.append(b)
-	if _rows_shown != shown.size():
-		_rows_shown = shown.size()
-		_chain_focus(shown)
 
 
 ## [v8ui] Owner item 76: the Continue line ("Verdance · 51m · 1.75K cubes · 8 Nov 19:30") ran out of
@@ -769,21 +723,11 @@ func _on_continue() -> void:
 	_go(true)
 
 
-## [v10ui] Whether somebody has played in profile n (a slot that was only renamed, or started over
-## and never played, is still free).
 static func _played(n: int) -> bool:
-	if ProfileSlots.dev_summaries.has(n):
-		return not bool(ProfileSlots.dev_summaries[n]["empty"])
-	var dir: String = SaveManager.profile_dir(n)
-	if not DirAccess.dir_exists_absolute(dir):  # never played: no folder yet (listing it logs an error)
-		return false
-	for nm: String in DirAccess.get_files_at(dir):
-		if nm.begins_with("slot_") and (nm.ends_with(".save") or nm.ends_with(".save.tmp")):
-			return true
-	return false
+	return ProfileSlots.played(n)
 
 
-## [v10ui] A profile's button on the title: continue it, or start a new game in it if it is empty
+## CONTINUE or PLAY on the title: continue profile n, or start a new game in it if it is empty
 ## (the opening film plays as for any new game). Other profiles are never touched.
 func _play_profile(n: int) -> void:
 	if not _played(n):
@@ -824,7 +768,7 @@ func _load_game() -> void:
 	Loader.goto(GAME_SCENE)
 
 
-## [worlds2] Save profiles: pick a profile (and then a world), start over in one, rename or delete.
+## [worlds2] Save profiles: pick a profile (and then a world), add one, start over in one, rename or delete.
 func _open_profiles() -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
