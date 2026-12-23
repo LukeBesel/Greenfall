@@ -77,7 +77,7 @@ func test_the_notice_stands_in_when_wren_cannot_be_read() -> void:
 
 func test_the_board_has_one_name() -> void:
 	var pot := FileAccess.get_file_as_string("res://locale/greenfall.pot")
-	assert_false("Request Board" in pot)
+	assert_false("Requests Board" in pot)
 	assert_false("Requests board" in pot)
 
 

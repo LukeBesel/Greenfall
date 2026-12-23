@@ -2504,7 +2504,7 @@ func trash_beam() -> Variant:
 		# The repair area extends beyond the nearby search. Guide to the
 		# remaining work without streaming distant pieces just for a beam.
 		_trash_h = _trash_in(f, p.global_position, _yard_cells.keys(), survey, _yard_cells, false)
-	elif _trash_h < 0 and not survey:
+	elif _trash_h < 0 and not survey and str(current().get("id", "")).begins_with("tower"):  # it only waits for money
 		_trash_h = _next_dirt(f, p.global_position)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
 
