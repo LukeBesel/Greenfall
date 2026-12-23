@@ -253,7 +253,7 @@ func steps(i: int) -> Array:
 				d["have"] = 1 if FarYard.is_built(i, str(d["id"])) else 0
 			"robot":  # this base's own robots, built at its Bot Bay
 				d["need"] = int(s.get("count", 1))
-				d["have"] = int(crew_summary(i).get("robots", 0))
+				d["have"] = robots_at(i)
 				d["kind"] = _asked_kind(s)
 				if d["kind"] != "":
 					d["have"] = _of_kind(i, str(d["kind"]))
@@ -495,6 +495,15 @@ func crew_summary(i: int) -> Dictionary:
 		if int(u.get("hub", -1)) == cell:
 			n += 1
 	return {"robots": n}
+
+
+## How many robots belong to base i, without the rest of crew_summary: that walks every waiting bale,
+## which made a long frame of it several times a minute late in the game.
+func robots_at(i: int) -> int:
+	var crew: SphereCrew = so.crews.crew if so and so.crews else null
+	if crew == null or i < 0 or i >= sm.sites.size():
+		return 0
+	return crew.hub_robots(int(sm.sites[i]["cell"])).size()
 
 
 func crew_line(i: int) -> String:

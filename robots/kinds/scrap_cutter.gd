@@ -373,7 +373,7 @@ static func build(v: RobotVisual) -> void:
 ## One track shoe, a plate face up, without the two sides nobody sees: the one on the belt and the
 ## one towards the hull (`out` is the side of the robot it is on).
 static func _shoe(w: float, out: float) -> ArrayMesh:
-	var arr: Array = ProcMesh.box(Vector3(w + 0.012, SHOE_H, SHOE_D * 0.6)).get_mesh_arrays()
+	var arr: Array = MeshData.arrays(ProcMesh.box(Vector3(w + 0.012, SHOE_H, SHOE_D * 0.6)), 0)
 	var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 	var keep := PackedInt32Array()
