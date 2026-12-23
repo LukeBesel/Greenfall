@@ -101,7 +101,7 @@ static func add_ticks(board: Node3D) -> Array[MeshInstance3D]:
 static func _lit(n: MeshInstance3D) -> MeshInstance3D:
 	var m: StandardMaterial3D = n.material_override
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = m.albedo_color.darkened(0.16)
+	m.albedo_color = m.albedo_color.darkened(0.05)
 	return n
 
 
@@ -132,6 +132,13 @@ static func model() -> Node3D:
 	face.name = "Face"
 	face.position = Vector3(0, cy, 0.045)
 	root.add_child(face)
+	# The slate itself: flat black, no shine, or the low suns turn it the colour of the sand.
+	var slate_mat: StandardMaterial3D = P.plain(Color("0b1210"), 1.0)
+	slate_mat.metallic_specular = 0.0
+	slate_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	var slate := QuadMesh.new()
+	slate.size = Vector2(W, H - 0.1)
+	face.add_child(P.node(slate, slate_mat, P.at(Vector3(0, 0, 0.004)), false))
 	P.letters(face, TranslationServer.translate("B SHIFT, TOMORROW"), P.at(Vector3(0, H * 0.5 - 0.31, 0)), 0.36, P.CHALK, W - 0.7, true, P.hand())
 	var lines: Array = [[Vector2(-W * 0.42, H * 0.5 - 0.53), Vector2(W * 0.4, H * 0.5 - 0.51)]]
 	for i: int in P.rows().size():
@@ -141,7 +148,7 @@ static func model() -> Node3D:
 			lines.append([Vector2(x + c[0] * 0.075, y + c[1] * 0.075), Vector2(x + c[2] * 0.075, y + c[3] * 0.075)])
 		P.letters(face, TranslationServer.translate(str((P.rows()[i] as Dictionary)["title"])), P.at(Vector3(x + 0.3, y, 0), Vector3(0, 0, [0.5, -0.4, 0.2, 0.7][i % 4])),
 			0.27, P.CHALK, W - 1.1, false, P.hand())
-	face.add_child(_lit(P.strokes_node(lines, 0.022, P.CHALK, Transform3D.IDENTITY)))
+	face.add_child(_lit(P.strokes_node(lines, 0.022, P.CHALK, P.at(Vector3(0, 0, 0.02)))))
 	# Only when all ten have their tick; by another hand.
 	var last: Label3D = P.letters(face, TranslationServer.translate("ALL DONE, SAM"), P.at(Vector3(0.9, -H * 0.5 + 0.26, 0), Vector3(0, 0, 1.5)), 0.32, P.CHALK_YELLOW, 2.4)
 	last.name = "Last"
@@ -149,7 +156,8 @@ static func model() -> Node3D:
 	for n: Node in face.get_children():
 		if n is Label3D:  # the lamp over the board keeps it readable with the suns behind it
 			(n as Label3D).shaded = false
-			(n as Label3D).modulate = (n as Label3D).modulate.darkened(0.16)
+			(n as Label3D).position.z = 0.02
+			(n as Label3D).modulate = (n as Label3D).modulate.darkened(0.05)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(W - 0.05, H - 0.1)
 	var dust: MeshInstance3D = P.node(quad, P.shader("marks_early_dust"), P.at(Vector3(0, 0, 0.05)), false)
