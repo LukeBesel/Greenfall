@@ -16,6 +16,8 @@ var label_text: String = ""
 var target := Vector3.ZERO
 var from := Vector3.ZERO
 var _t: float = 0.0
+var _held: bool = false  # built from an open screen: not shown yet
+var _quiet: bool = false
 var _pillar: MeshInstance3D
 var _pillar_mat: StandardMaterial3D
 var _label: Label3D
@@ -49,6 +51,16 @@ static func reveal(world: Node, name_: String, at: Vector3, toast: bool = true) 
 	if not toast:
 		return
 	EventBus.toast.emit(TranslationServer.translate("%s built.") % name_, "info")  # [v9c] no "follow the light": the light may be gone by the time a modal closes
+
+
+## [h4] Only the soft pillar, silent: one more changed place of a new base level (BaseReveal).
+static func light(world: Node, at: Vector3) -> void:
+	var r := MachineReveal.new()
+	r.name = "BaseLight"
+	r.target = at
+	r.from = at
+	r._quiet = true
+	world.add_child(r)
 
 
 func _ready() -> void:
@@ -85,7 +97,7 @@ func _ready() -> void:
 	var a: Vector3 = from - _up * (from - target).dot(_up)  # Lumi's spot, at the target's ground height
 	var b: Vector3 = target
 	var n: int = clampi(int(a.distance_to(b) / 1.2), 0, 40)
-	var dot_mesh: Mesh = ProcMesh.cyl(0.06, 0.06, 0.015, 10)
+	var dot_mesh: Mesh = ProcMesh.cyl(0.1, 0.1, 0.015, 12)
 	var dot_basis := Basis(Quaternion(Vector3.UP, _up))
 	for i: int in n:
 		var d := MeshInstance3D.new()
@@ -96,18 +108,36 @@ func _ready() -> void:
 		d.global_transform = Transform3D(dot_basis, a.lerp(b, (float(i) + 0.5) / float(n)) + _up * 0.05)
 		d.scale = Vector3.ZERO
 		_dots.append(d)
-	Audio.play("confirm", 1.0, -3.0)
-	Audio.play("whoosh", 0.8, -8.0)
+	if not _quiet:
+		Audio.play("confirm", 1.0, -3.0)
+		Audio.play("whoosh", 0.8, -8.0)
+
+
+## [h4] A thing bought at the workbench had its seven seconds behind the workbench: by the time the
+## player closed it the light was out and the new tower stood somewhere behind him. The show now
+## starts when the screen closes.
+func _waiting() -> bool:
+	var w: Node = get_parent()
+	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
 func _process(delta: float) -> void:
+	if _t <= 0.0 or _held:
+		var wait: bool = _waiting()
+		if wait:
+			_held = true
+			return
+		if _held:  # the first puff went up behind the screen too
+			_held = false
+			Vfx.burst("dust", target + _up * 0.3, FxPalette.dust(0.5), 1.6)
+			Audio.play("whoosh", 0.8, -8.0)
 	_t += delta
 	if DevHooks.has("reveal-hold"):  # screenshots on slow software renders: keep it lit
 		_t = minf(_t, LIFE * 0.5)
 	var fade_in: float = clampf(_t / 0.4, 0.0, 1.0)
 	var fade_out: float = clampf((LIFE - _t) / 1.2, 0.0, 1.0)
 	var a: float = fade_in * fade_out
-	_pillar_mat.albedo_color.a = 0.4 * a
+	_pillar_mat.albedo_color.a = (0.16 if _quiet else 0.4) * a
 	_pillar.scale = Vector3(1.0, fade_in, 1.0)
 	_label.modulate.a = a
 	_label.outline_modulate.a = a

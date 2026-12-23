@@ -41,7 +41,7 @@ func _on_scooped(type_id: String, pos: Vector3) -> void:
 	Vfx.burst("sparkle", pos + OrbitUp.up(pos) * 1.0, Color(0.7, 1.0, 0.55), 0.5)  # [orbB] local up (Vector3.UP flat)
 	Vfx.float_text(pos + OrbitUp.up(pos) * 1.7, tr("+1 SEED"), Color(0.7, 1.0, 0.6), 0.5, 0.7)
 	Audio.play("chime", 1.6, -12.0)
-	var hint := tr("A dry old seed, still sealed in its husk. Junk hides a few of these.")
+	var hint := tr("A dry old seed, still sealed in its husk. Trash hides some of these.")
 	# [O074] Spend the once flag only when the bar will show it (hints are cut before the first robot).
 	if not GameState.flags.get("seed_find_hint", false) and not Subtitles.cut(hint, "hint"):
 		GameState.flags["seed_find_hint"] = true

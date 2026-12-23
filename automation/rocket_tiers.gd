@@ -67,7 +67,7 @@ static func blocker() -> String:
 		var need := Currencies.need_text(nd.cost, true)
 		if not need.is_empty():
 			return need
-		return TranslationServer.translate("Not enough %s or parts") % Currencies.local_unit()  # [money] [planets-money]
+		return TranslationServer.translate("Not enough %s or Parts") % Currencies.local_unit()  # [money] [planets-money]
 	return ""
 
 

@@ -232,7 +232,7 @@ func test_amber_for_pieces_too_heavy() -> void:
 func test_bench_reasons() -> void:
 	Glim.set_found(true)
 	assert_eq(GlimBench.reason_text("auto"), TranslationServer.translate("Needs %s %d") % [TranslationServer.translate("Hex Scanner"), 1])
-	assert_eq(GlimBench.reason_text("light"), TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit())
+	assert_eq(GlimBench.reason_text("light"), TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit())
 	assert_true(HubBuilds.not_enough(GlimBench.reason_text("light")), "the row shows the short form")
 	_give(1.0e6, 1.0e5)
 	assert_eq(GlimBench.reason_text("light"), "")

@@ -126,13 +126,13 @@ func test_cannot_open_during_flights_and_cinematics() -> void:
 	YardBuilds.mark_built(CameraBot.ID)
 	assert_eq(pm.block_reason(), "")
 	w.launching = true
-	assert_string_contains(pm.block_reason(), "rocket")
+	assert_string_contains(pm.block_reason(), "after you land")
 	w.launching = false
 	w.intro.running = true
-	assert_string_contains(pm.block_reason(), "cinematic")
+	assert_string_contains(pm.block_reason(), "after this scene")
 	w.intro.running = false
 	w.hud.visible = false
-	assert_string_contains(pm.block_reason(true), "cinematic")
+	assert_string_contains(pm.block_reason(true), "after this scene")
 	w.hud.visible = true
 	w.modal = true
 	assert_eq(pm.block_reason(), "modal")

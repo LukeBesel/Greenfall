@@ -6,6 +6,7 @@ extends CanvasLayer
 ## Dev: --verdance-ending --ending-shots=PREFIX saves a picture of it.
 
 signal closed
+signal closing  ## it starts to fade
 
 const COUNT_S: float = 1.4  ## the numbers count up to their value in this long
 const READ_S: float = 0.6  ## a key still held from the film cannot close it before this
@@ -194,6 +195,7 @@ func close() -> void:
 	if _done:
 		return
 	_done = true
+	closing.emit()
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 0.0, 0.35)
 	tw.tween_callback(func() -> void:

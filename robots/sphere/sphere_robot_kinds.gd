@@ -27,8 +27,9 @@ const PROFILES: Dictionary = {
 
 ## Robots stand on the height of the land. A lake's surface lies SphereWater.BELOW_LAND under that,
 ## so a floating one comes down to it: its pontoons draw a few centimetres, its air cushion none.
-const AFLOAT: Array[String] = ["skimmer"]
+const AFLOAT: Array[String] = ["skimmer", "dredger"]
 const DRAUGHT_M: float = 0.03
+const DREDGER_DRAUGHT_M: float = 0.05  # its keel lies 9 cm under its middle: afloat to the bottom paint
 const CUSHION_M: float = 0.01
 const SETTLE_M_S: float = 0.25
 
@@ -36,9 +37,10 @@ const SETTLE_M_S: float = 0.25
 ## Moves `bot` toward the height it rides at here; at once when delta is 0.
 static func float_on(bot: SphereBot, on_water: bool, delta: float) -> void:
 	var lit: bool = bot.visual is RobotVisual and (bot.visual as RobotVisual).hover
-	var to: float = 0.06 if lit else 0.0
+	var dredger: bool = bot.visual is RobotVisual and (bot.visual as RobotVisual).type_id == "dredger"
+	var to: float = float(PROFILES["dredger"]["hover"]) if dredger else (0.06 if lit else 0.0)
 	if on_water:
-		to = (CUSHION_M if lit else -DRAUGHT_M) - SphereWater.BELOW_LAND
+		to = (CUSHION_M if lit else -(DREDGER_DRAUGHT_M if dredger else DRAUGHT_M)) - SphereWater.BELOW_LAND
 	bot.hover = to if delta <= 0.0 else move_toward(bot.hover, to, SETTLE_M_S * delta)
 
 

@@ -154,12 +154,16 @@ static func _follow_bridge(tree: SceneTree, p: Patch, ob: Objectives, bank: Stri
 		if guide.to != "place":
 			break
 		await _walk_to(tree, p, guide.pos, 32.0)
+		print("[walk-bellford]   leg %d to %s: %.1f m short, on the deck %s, east %s, beside %s" % [leg + 1, guide.pos, OrbitUp.ground_dist(p.global_position, guide.pos),
+			Bellford.deck_at(p.global_position), Bellford.on_east(p.global_position), WalkJourney._what_near(p)])
 	_check(Bellford.on_east(p.global_position) == (bank == "east") and not Bellford.deck_at(p.global_position)
 		and ob.step_target(ob.current()).to == "hex", "the guide leads across to a block on the %s bank" % bank)
 
 
 static func _walk_to(tree: SceneTree, p: Patch, to: Vector3, secs: float) -> void:
 	var t: float = 0.0
+	var was: Vector3 = p.global_position
+	var still: float = 0.0
 	while t < secs:
 		var u: Vector3 = p.global_position.normalized()
 		var d: Vector3 = to - p.global_position
@@ -169,6 +173,15 @@ static func _walk_to(tree: SceneTree, p: Patch, to: Vector3, secs: float) -> voi
 		WalkJourney._keys(p, d.normalized())
 		await tree.create_timer(0.1).timeout
 		t += 0.1
+		# Trash is solid and can be climbed: a person who is stopped by it hops onto it.
+		still = still + 0.1 if p.global_position.distance_to(was) < 0.15 else 0.0
+		was = p.global_position
+		if still > 0.6 and p.can_hop() and WalkJourney._solid_trash_ahead(p, d.normalized()):
+			still = 0.0
+			WalkTravel._send("jump", true)
+			await tree.create_timer(0.4).timeout
+			WalkTravel._send("jump", false)
+			t += 0.4
 	WalkJourney._release()
 	await tree.create_timer(0.3).timeout
 
