@@ -95,6 +95,21 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
 
+**Old saves in newer versions, 23 December 2026 (the pacing bot, no graphics card).** Each save was loaded, compared with what it held, and played on. No script errors in any.
+
+| Save | Loaded in | What happened |
+|---|---|---|
+| Just after landing on Ochre, Tidewell, Rime and Anvil (minute 4.5) | `7d2b2cfb` | Money and robots as saved; each was played to minute 20 and woke at least one more base |
+| Ochre, minute 165, the save that stood still at the stone | `fcb26ac8` | The last chapter is played to its end at minute 179.9 |
+| Tidewell, minute 85, six bases, from before the island jobs | `fcb26ac8` | Goes on to its seventh base |
+| Tidewell, minute 94, the end of its older story | `fcb26ac8` | Takes up the mail boat, then flies to base 10 of 12 |
+| Rime, minute 124, 15.0% clean, seven bases | `fcb26ac8` | Plays on to minute 136 |
+| Anvil, minute 55, four bases | `fcb26ac8` | Flies to its fifth base |
+
+UNTESTED: whether a base that was woken before it had its job shows the work as done on screen; the bot did not go back to one.
+
+A test that sets `SaveManager.dev_dir` switches the autosave on. If its minute runs out during the test, it writes the empty game over the test's save (one false failure in `test_remote_progress.gd`; its clock is now set back first).
+
 **Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
 
 | Left at | Points cleaned | Paid |
