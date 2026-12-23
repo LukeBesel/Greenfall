@@ -14,6 +14,10 @@ class Yard:
 	extends Node3D
 	var patch: Node3D
 	var interactables: Interactables
+	var at_bench: bool = false
+
+	func near_bench() -> bool:
+		return at_bench
 
 
 func before_each() -> void:
@@ -81,6 +85,17 @@ func test_a_new_game_plays_just_that_song_at_the_radio() -> void:
 	assert_false(Tunes.is_found(id), "playing it does not collect it")
 	assert_true(Radio.play(Tunes.OFF))
 	assert_eq(Radio.playing(), "", "stopping it leaves the first CD's music free to start")
+
+
+func test_on_the_deck_the_workbench_keeps_its_key() -> void:
+	var r := _yard()
+	var y := r.world as Yard
+	assert_ne(y.interactables.prompt(y.patch.global_position), "")
+	y.at_bench = true
+	assert_eq(y.interactables.prompt(y.patch.global_position), "", "E fixes the bench")
+	GameState.world["hub_level"] = 2
+	r.set_built(true, false)
+	assert_ne(y.interactables.prompt(y.patch.global_position), "", "beside the bench it answers in its own reach")
 
 
 func test_it_needs_lumi_beside_it() -> void:

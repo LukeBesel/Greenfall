@@ -4601,7 +4601,7 @@ msgstr "%s 骄傲地指着一个新花苞。"
 msgid "E   Play the CD in the radio"
 msgstr "E   播放收音机里的 CD"
 
-#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:588
+#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
 msgid "E   CD player: %s"
 msgstr "E   CD 播放机：%s"
 
@@ -4613,7 +4613,7 @@ msgstr "已停止"
 msgid "mood music"
 msgstr "氛围音乐"
 
-#: systems/extras/radio.gd:333
+#: systems/extras/radio.gd:339
 msgid "New song on the radio: %s"
 msgstr "收音机新歌：%s"
 
@@ -4642,7 +4642,7 @@ msgid "Scan %d times with Juno"
 msgstr "用 Juno 扫描 %d 次"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:377 ui/key_hints.gd:17 ui/key_hints.gd:21
+#: ui/juno_hub.gd:384 ui/key_hints.gd:17 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -5423,7 +5423,7 @@ msgstr "升级后储备金还差 %s。"
 msgid "This base"
 msgstr "这个基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:377 ui/photo_mode.gd:389
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:384 ui/photo_mode.gd:389
 #: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6632,7 +6632,7 @@ msgstr "灯笼机器人"
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:380
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:387
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -27649,6 +27649,9 @@ msgstr "Tidewell 达到 30%"
 #~ msgid "Rime. That ice was a lake once. I remember the sound of water under it."
 #~ msgstr "Rime。这里的冰曾是一座湖。我还记得冰下的流水声。"
 
+#~ msgid "Juno: music player"
+#~ msgstr "Juno：音乐播放器"
+
 #~ msgid "Press  {open_juno}  to see how much of the planet is clean"
 #~ msgstr "按  {open_juno}  看看星球有多少已经干净"
 
@@ -27666,6 +27669,3 @@ msgstr "Tidewell 达到 30%"
 
 #~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
 #~ msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_juno}  关闭"
-
-#~ msgid "Juno: music player"
-#~ msgstr "Juno：音乐播放器"

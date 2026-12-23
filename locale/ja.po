@@ -4601,7 +4601,7 @@ msgstr "%s は新しいつぼみを得意げに指さす。"
 msgid "E   Play the CD in the radio"
 msgstr "E   ラジオに入っているCDをかける"
 
-#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:588
+#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
 msgid "E   CD player: %s"
 msgstr "E   CDプレーヤー：%s"
 
@@ -4613,7 +4613,7 @@ msgstr "停止中"
 msgid "mood music"
 msgstr "ムード音楽"
 
-#: systems/extras/radio.gd:333
+#: systems/extras/radio.gd:339
 msgid "New song on the radio: %s"
 msgstr "ラジオに新しい曲：%s"
 
@@ -4642,7 +4642,7 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで %d 回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:377 ui/key_hints.gd:17 ui/key_hints.gd:21
+#: ui/juno_hub.gd:384 ui/key_hints.gd:17 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -5423,7 +5423,7 @@ msgstr "強化後は備蓄が%s不足します。"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:377 ui/photo_mode.gd:389
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:384 ui/photo_mode.gd:389
 #: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6632,7 +6632,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:380
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:387
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -27649,6 +27649,9 @@ msgstr "Tidewellを30%に"
 #~ msgid "Rime. That ice was a lake once. I remember the sound of water under it."
 #~ msgstr "Rime。この氷は昔、湖だった。氷の下の水音を覚えているよ。"
 
+#~ msgid "Juno: music player"
+#~ msgstr "Juno：音楽プレーヤー"
+
 #~ msgid "Press  {open_juno}  to see how much of the planet is clean"
 #~ msgstr "{open_juno}  を押すと、星がどれだけきれいか見られるよ"
 
@@ -27666,6 +27669,3 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
 #~ msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_juno}  閉じる"
-
-#~ msgid "Juno: music player"
-#~ msgstr "Juno：音楽プレーヤー"

@@ -236,7 +236,7 @@ func setup(p_world: Node) -> void:
 		(world.interactables as Interactables).register(anchor, REACH,
 			func() -> String: return tr("E   Play the CD in the radio") if _untouched() else tr("E   CD player: %s") % (tr("stopped") if playing() == Tunes.OFF else (tr(title(playing())) if playing() != "" else tr("mood music"))),  # [camp] owner: it is a CD player
 			_open_player,
-			func() -> bool: return visible)  # [camp] only once it's built
+			func() -> bool: return visible and not _bench_first())  # [camp] only once it's built
 	set_built(YardBuilds.built("radio"), false)  # [camp]
 	# Quietly catch up on songs earned before this build (no toast burst on load).
 	_note_here()
@@ -257,6 +257,12 @@ func _open_player() -> void:
 		Tunes.open_picker(world)
 	else:
 		ExtrasPanel.open_for(world, "radio")
+
+
+## On the deck the radio lies on the way to the workbench: E there belongs to the bench (its repair,
+## then its upgrades), however near the radio is.
+func _bench_first() -> bool:
+	return on_floor() and world.has_method("near_bench") and bool(world.call("near_bench"))
 
 
 ## The one CD is still waiting to be played: no song on, and no CD of Lumi's own yet.
