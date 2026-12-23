@@ -140,7 +140,7 @@ func test_the_edge_of_the_dirt_is_read_on_both_sides() -> void:
 ## a few metres longer.
 func test_the_ring_of_full_junk_is_smaller_on_low_only() -> void:
 	assert_eq(JunkLod.NEAR_RADIUS.slice(1), [32.0, 32.0, 44.0] as Array[float])
-	assert_eq(JunkLod.NEAR_RADIUS[0], 20.0)
+	assert_eq(JunkLod.NEAR_RADIUS[0], 23.0)
 	assert_gt(JunkLod.NEAR_RADIUS[0], JunkLod.HEAVY_RADIUS[0], "the ring of the heavy models lies inside")
 	var grid := SphereGrid.for_hex_size(5, 10.0)
 	var field := SphereField.new(grid, SphereTerrain.new(grid, 4471), SphereCells.new(grid.cell_count()), 4471)
@@ -151,9 +151,9 @@ func test_the_ring_of_full_junk_is_smaller_on_low_only() -> void:
 		var view := SphereJunkView.new()
 		add_child_autofree(view)
 		view.setup(field)
-		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 0), 0 if q == Settings.Quality.LOW else 1, "23 m off, preset %d" % q)
-		assert_eq(view._band_for(cell, at + at.normalized() * 23.0, 1), 1, "it was near: it stays so")
-		assert_ne(view._band_for(cell, at + at.normalized() * 18.0, 0), 0, "18 m off")
+		assert_eq(view._band_for(cell, at + at.normalized() * 25.0, 0), 0 if q == Settings.Quality.LOW else 1, "25 m off, preset %d" % q)
+		assert_eq(view._band_for(cell, at + at.normalized() * 25.0, 1), 1, "it was near: it stays so")
+		assert_ne(view._band_for(cell, at + at.normalized() * 21.0, 0), 0, "21 m off")
 
 
 ## A cloud layer Low leaves out counts as its mean, so there are as many clouds as before.
