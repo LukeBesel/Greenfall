@@ -11,3 +11,9 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(node)
 	node.call("setup", ctx)
 	return node
+
+
+## The finish moment at 100% clean (finish_film.gd): the tide comes in clean and the reef lights
+## up. ctx: planet, index, lumi, site. Returns a node with `signal finished`, emitted once.
+static func finish(world: Node, ctx: Dictionary) -> Node:
+	return (load("res://planet/planets/tidewell/finish_film.gd") as GDScript).call("play", world, ctx)
