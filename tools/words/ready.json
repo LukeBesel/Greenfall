@@ -7,6 +7,14 @@
   "pt_BR": "%s   responder ao rádio do porto",
   "zh_CN": "%s   回应港口的无线电"
  },
+ "%s   light every road": {
+  "de": "%s   alle Straßen beleuchten",
+  "es": "%s   iluminar todos los caminos",
+  "fr": "%s   éclairer toutes les routes",
+  "ja": "%s   すべての道を照らす",
+  "pt_BR": "%s   iluminar todas as estradas",
+  "zh_CN": "%s   点亮所有道路"
+ },
  "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
   "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
   "es": "Por ahora, %s cuenta como limpio al %d%%. Para el resto hace falta %s de %s. La basura que quites contará más adelante.",
@@ -86,6 +94,14 @@
   "ja": "Scrap Cutter 6台",
   "pt_BR": "6 Scrap Cutter",
   "zh_CN": "6 台 Scrap Cutter"
+ },
+ "8 Sand Sifters": {
+  "de": "8 Sand Sifter",
+  "es": "8 Sand Sifter",
+  "fr": "8 Sand Sifter",
+  "ja": "Sand Sifter 8台",
+  "pt_BR": "8 Sand Sifter",
+  "zh_CN": "8 台 Sand Sifter"
  },
  "8 research projects": {
   "de": "8 Forschungsprojekte",
@@ -438,6 +454,22 @@
   "ja": "ボットベイで作る。基地と基地の間の砂丘は、彼らの持ち場だ。",
   "pt_BR": "Na Baia de robôs. As dunas entre as bases são o território deles.",
   "zh_CN": "在机器人舱建造。基地之间的沙丘归它们负责。"
+ },
+ "At the Bot Bay. The next road runs through the dunes.": {
+  "de": "An der Bot-Bucht. Die nächste Straße führt durch die Dünen.",
+  "es": "En la Bahía de robots. El próximo camino cruza las dunas.",
+  "fr": "À la baie à robots. La prochaine route traverse les dunes.",
+  "ja": "ボットベイで作ろう。次の道は砂丘を通る。",
+  "pt_BR": "Na Baia de robôs. A próxima estrada passa pelas dunas.",
+  "zh_CN": "在机器人舱建造。下一条路要穿过沙丘。"
+ },
+ "At the depot's signal tower, press E.": {
+  "de": "Drück am Funkturm des Depots E.",
+  "es": "En la torre de señal del depósito, pulsa E.",
+  "fr": "À la tour radio du dépôt, appuie sur E.",
+  "ja": "資材置き場の信号塔でEを押そう。",
+  "pt_BR": "Na torre de sinal do depósito, aperte E.",
+  "zh_CN": "在仓库的信号塔旁按 E。"
  },
  "At the workbench, choose Bot Bay under Base.": {
   "de": "Wähle an der Werkbank unter „Basis“ die Bot-Bucht.",
@@ -1775,6 +1807,14 @@
   "pt_BR": "Todos os trilhos de Anvil se encontravam aqui. Desperte os sinais e poderemos segui-los.",
   "zh_CN": "Anvil 的每条铁路都在这里交汇。唤醒信号，我们就能沿着铁路走。"
  },
+ "Every road on Ochre is lit. Nobody gets lost here again.": {
+  "de": "Jede Straße auf Ochre ist beleuchtet. Hier verläuft sich niemand mehr.",
+  "es": "Todos los caminos de Ochre están iluminados. Aquí nadie volverá a perderse.",
+  "fr": "Toutes les routes d'Ochre sont éclairées. Plus personne ne se perdra ici.",
+  "ja": "Ochreのすべての道に明かりがついた。もう誰もここで迷わない。",
+  "pt_BR": "Todas as estradas de Ochre estão iluminadas. Ninguém mais se perde aqui.",
+  "zh_CN": "Ochre 的每条路都亮了。再也不会有人在这里迷路。"
+ },
  "Every shift ate at the Mess Hall. The cook's menu is still chalked on the board.": {
   "de": "Jede Schicht aß in der Kantine. Der Speiseplan steht noch mit Kreide an der Tafel.",
   "es": "Todos los turnos comían en el Comedor. El menú del cocinero sigue escrito con tiza en la pizarra.",
@@ -2271,6 +2311,14 @@
   "pt_BR": "Estrutura consertada. O fabricador de robôs está na bancada, em Base.",
   "zh_CN": "机架修复完毕。在工作台的“基地”分类中可以找到机器人制造机。"
  },
+ "From Mirror Field to the lit road by OH-7.": {
+  "de": "Vom Spiegelfeld bis zur beleuchteten Straße bei OH-7.",
+  "es": "Del Campo de Espejos al camino iluminado junto a OH-7.",
+  "fr": "Du Champ des Miroirs à la route éclairée près d'OH-7.",
+  "ja": "鏡の原から、OH-7のそばの明るい道まで。",
+  "pt_BR": "Do Campo de Espelhos até a estrada iluminada perto de OH-7.",
+  "zh_CN": "从镜场到 OH-7 旁已经点亮的路。"
+ },
  "Frozen Derrick": {
   "de": "Gefrorener Bohrturm",
   "es": "Torre helada",
@@ -2391,6 +2439,14 @@
   "pt_BR": "Metade de Tidewell, Lumi. Agora há peixes debaixo de cada píer, e algo maior depois do recife.",
   "zh_CN": "半个 Tidewell 了，Lumi。现在每座栈桥下面都有鱼，礁石外面还有更大的东西。"
  },
+ "Half the line is lit. The other half goes the long way round.": {
+  "de": "Die halbe Strecke leuchtet. Die andere Hälfte führt außen herum.",
+  "es": "Media línea está encendida. La otra mitad da toda la vuelta.",
+  "fr": "La moitié de la ligne est allumée. L'autre moitié fait le grand tour.",
+  "ja": "半分に明かりがついた。残りの半分は、ぐるっと遠回りだよ。",
+  "pt_BR": "Metade da linha está acesa. A outra metade dá a volta mais longa.",
+  "zh_CN": "灯线亮了一半。另一半要绕远路。"
+ },
  "Half the sea. Keep a crew and a Dredger at every base.": {
   "de": "Das halbe Meer. Lass an jeder Basis ein Team und einen Dredger.",
   "es": "La mitad del mar. Deja un equipo y un Dredger en cada base.",
@@ -2399,6 +2455,30 @@
   "pt_BR": "Metade do mar. Mantenha uma equipe e um Dredger em cada base.",
   "zh_CN": "一半的海。在每座基地都留一支队伍和一台 Dredger。"
  },
+ "Halfway to OH-7": {
+  "de": "Halber Weg nach OH-7",
+  "es": "A mitad de camino a OH-7",
+  "fr": "À mi-chemin d'OH-7",
+  "ja": "OH-7への道の半分",
+  "pt_BR": "Na metade até OH-7",
+  "zh_CN": "去 OH-7 的半路"
+ },
+ "Halfway to the mirrors": {
+  "de": "Halber Weg zu den Spiegeln",
+  "es": "A mitad de camino a los espejos",
+  "fr": "À mi-chemin des miroirs",
+  "ja": "鏡への道の半分",
+  "pt_BR": "Na metade até os espelhos",
+  "zh_CN": "去镜场的半路"
+ },
+ "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote.": {
+  "de": "Halbzeit. Sam hat hier einmal geschlafen, an das Rad eines Lasters gelehnt. Die beste Nacht im ganzen Job, hat er geschrieben.",
+  "es": "Mitad de camino. Sam durmió aquí una vez, apoyado en la rueda de un camión. La mejor noche del trabajo, escribió.",
+  "fr": "Mi-chemin. Sam a dormi ici une fois, contre la roue d'un camion. La plus belle nuit du métier, a-t-il écrit.",
+  "ja": "ちょうど半分。サムは一度ここで、トラックの車輪にもたれて眠った。「この仕事で最高の夜」と書いてある。",
+  "pt_BR": "Metade do caminho. O Sam dormiu aqui uma vez, encostado na roda de um caminhão. A melhor noite do trabalho, ele escreveu.",
+  "zh_CN": "走到一半了。萨姆曾靠着卡车轮子在这里睡过一晚。他写道：干这份活以来最棒的一夜。"
+ },
  "Hall Tank": {
   "de": "Kantinentank",
   "es": "Tanque del comedor",
@@ -2406,6 +2486,14 @@
   "ja": "食堂のタンク",
   "pt_BR": "Tanque do refeitório",
   "zh_CN": "食堂水箱"
+ },
+ "He wrote about rain in this one. It rained here once. He drew a star next to it.": {
+  "de": "In dieser hat er über Regen geschrieben. Hier hat es einmal geregnet. Er hat einen Stern danebengemalt.",
+  "es": "En esta escribió sobre la lluvia. Aquí llovió una vez. Dibujó una estrella al lado.",
+  "fr": "Dans celle-ci, il parle de la pluie. Il a plu ici, une fois. Il a dessiné une étoile à côté.",
+  "ja": "ここには雨のことが書いてある。一度だけ、ここに雨が降ったんだ。横に星の絵が描いてあるよ。",
+  "pt_BR": "Nesta ele escreveu sobre a chuva. Choveu aqui uma vez. Ele desenhou uma estrela do lado.",
+  "zh_CN": "这一盏里写的是雨。这里下过一次雨。他在旁边画了一颗星星。"
  },
  "Headframe": {
   "de": "Fördergerüst",
@@ -2495,6 +2583,14 @@
   "pt_BR": "Hoje contei os barcos lá da colina. Eram onze. Ano passado eram trinta. A mamãe diz que primeiro foram embora os peixes e depois as pessoas.",
   "zh_CN": "今天我在山上数了船。一共十一艘。去年有三十艘。妈妈说，先是鱼走了，然后人也走了。"
  },
+ "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust.": {
+  "de": "Ich habe Sams Karte gefunden, Lumi. Alle vierzig Schritte eine Lampe, damit sich niemand im Staub verlief.",
+  "es": "Encontré el mapa de Sam, Lumi. Una lámpara cada cuarenta pasos, para que nadie se perdiera en el polvo.",
+  "fr": "J'ai trouvé la carte de Sam, Lumi. Une lampe tous les quarante pas, pour que personne ne se perde dans la poussière.",
+  "ja": "サムの地図を見つけたよ、Lumi。砂ぼこりで誰も迷わないように、四十歩ごとにランプがあったんだ。",
+  "pt_BR": "Achei o mapa do Sam, Lumi. Uma lâmpada a cada quarenta passos, para ninguém se perder na poeira.",
+  "zh_CN": "我找到了萨姆的地图，Lumi。每隔四十步就有一盏灯，这样谁都不会在沙尘里迷路。"
+ },
  "I found the order to drain the heat. It came from the head office on Anvil.": {
   "de": "Ich habe den Befehl gefunden, die Wärme abzuzapfen. Er kam aus der Zentrale auf Anvil.",
   "es": "Encontré la orden de extraer el calor. Vino de la oficina central de Anvil.",
@@ -2567,6 +2663,62 @@
   "pt_BR": "Os moradores das ilhas tinham música em cada cais. A Barcaça de Minério ainda tem um CD a bordo.",
   "zh_CN": "岛上的人在每个码头都放着音乐。矿石驳船上还留着一张 CD。"
  },
+ "It stands where the haul road leaves the depot.": {
+  "de": "Sie steht dort, wo die Frachtstraße am Depot beginnt.",
+  "es": "Está donde el camino de carga sale del depósito.",
+  "fr": "Elle se trouve là où la route de transport quitte le dépôt.",
+  "ja": "運搬路が資材置き場から出るところに立っている。",
+  "pt_BR": "Fica onde a estrada de carga sai do depósito.",
+  "zh_CN": "它立在运输路离开仓库的地方。"
+ },
+ "It starts at Slag Dunes and climbs to the pit's rim.": {
+  "de": "Sie beginnt an den Schlackendünen und führt hinauf zum Grubenrand.",
+  "es": "Empieza en las Dunas de Escoria y sube hasta el borde de la mina.",
+  "fr": "Elle part des Dunes de Scories et monte jusqu'au bord de la mine.",
+  "ja": "鉱さいの砂丘から始まり、採掘場のふちまで登っていく。",
+  "pt_BR": "Começa nas Dunas de Escória e sobe até a borda da mina.",
+  "zh_CN": "从矿渣沙丘开始，一直爬到矿坑边缘。"
+ },
+ "It starts at Slag Dunes. The rocket meets you there.": {
+  "de": "Sie beginnt an den Schlackendünen. Die Rakete wartet dort auf dich.",
+  "es": "Empieza en las Dunas de Escoria. El cohete te espera allí.",
+  "fr": "Elle part des Dunes de Scories. La fusée t'y attend.",
+  "ja": "鉱さいの砂丘から始まる。ロケットはそこで待っている。",
+  "pt_BR": "Começa nas Dunas de Escória. O foguete espera você lá.",
+  "zh_CN": "从矿渣沙丘开始。火箭在那里等你。"
+ },
+ "It starts at Spring Terraces. Follow the marker.": {
+  "de": "Sie beginnt an den Quellterrassen. Folge der Markierung.",
+  "es": "Empieza en las Terrazas del Manantial. Sigue el marcador.",
+  "fr": "Elle part des Terrasses de la source. Suis le repère.",
+  "ja": "泉の段々畑から始まる。マーカーをたどろう。",
+  "pt_BR": "Começa nos Terraços da nascente. Siga o marcador.",
+  "zh_CN": "从泉水梯田开始。跟着标记走。"
+ },
+ "It starts at Sun-Glass Flats. Follow the marker.": {
+  "de": "Sie beginnt an der Sonnenglasebene. Folge der Markierung.",
+  "es": "Empieza en la Llanura de Vidrio Solar. Sigue el marcador.",
+  "fr": "Elle part de la Plaine du Verre Solaire. Suis le repère.",
+  "ja": "太陽ガラスの平原から始まる。マーカーをたどろう。",
+  "pt_BR": "Começa na Planície de Vidro Solar. Siga o marcador.",
+  "zh_CN": "从日光玻璃平原开始。跟着标记走。"
+ },
+ "It starts at Sun-Glass Flats. Take the rocket there.": {
+  "de": "Sie beginnt an der Sonnenglasebene. Flieg mit der Rakete hin.",
+  "es": "Empieza en la Llanura de Vidrio Solar. Ve en el cohete.",
+  "fr": "Elle part de la Plaine du Verre Solaire. Vas-y en fusée.",
+  "ja": "太陽ガラスの平原から始まる。ロケットで行こう。",
+  "pt_BR": "Começa na Planície de Vidro Solar. Vá de foguete.",
+  "zh_CN": "从日光玻璃平原开始。乘火箭过去。"
+ },
+ "It still works! Walk the road and the rest will wake. The rocket will meet you at the far end.": {
+  "de": "Sie geht noch! Geh die Straße entlang, dann wachen die anderen auf. Die Rakete wartet am anderen Ende auf dich.",
+  "es": "¡Todavía funciona! Recorre el camino y las demás despertarán. El cohete te esperará al otro extremo.",
+  "fr": "Elle marche encore ! Suis la route, et les autres se réveilleront. La fusée t'attendra à l'autre bout.",
+  "ja": "まだ動くよ！ 道を歩けば、残りも目を覚ます。ロケットは向こうの端で待っているよ。",
+  "pt_BR": "Ainda funciona! Siga pela estrada e as outras vão acordar. O foguete espera você na outra ponta.",
+  "zh_CN": "还能用！沿着路走，其他的灯也会醒来。火箭会在另一头等你。"
+ },
  "It was a long shift out on the rigs. They must have had something to listen to.": {
   "de": "Die Schichten auf den Plattformen waren lang. Irgendetwas müssen sie gehört haben.",
   "es": "Los turnos en las plataformas eran largos. Algo tenían que escuchar.",
@@ -2582,6 +2734,14 @@
   "ja": "あそこの氷は、こおった燃料。しかも、たっぷりある。",
   "pt_BR": "O gelo de lá é combustível congelado, e tem muito.",
   "zh_CN": "那里的冰是冻住的燃料，而且多得很。"
+ },
+ "Lamps wake as you pass. A buried one needs its hex clean.": {
+  "de": "Lampen gehen an, wenn du vorbeigehst. Ist eine verschüttet, mach ihr Hexfeld sauber.",
+  "es": "Las lámparas se encienden a tu paso. Si una está enterrada, limpia su hexágono.",
+  "fr": "Les lampes s'allument sur ton passage. Si l'une est enfouie, nettoie son hexagone.",
+  "ja": "そばを通るとランプがともる。埋もれているランプは、そのヘックスをきれいにしよう。",
+  "pt_BR": "As lâmpadas acendem quando você passa. Se uma estiver soterrada, limpe o hexágono dela.",
+  "zh_CN": "你经过时灯就会亮。被埋住的灯，要先清理它所在的六角格。"
  },
  "Lantern Lake": {
   "de": "Laternensee",
@@ -2631,6 +2791,22 @@
   "pt_BR": "Tire as redes fantasmas dos corais: %d / %d",
   "zh_CN": "把废弃渔网从珊瑚上揭开：%d / %d"
  },
+ "Light half the road to Mirror Field": {
+  "de": "Beleuchte die halbe Straße zum Spiegelfeld",
+  "es": "Ilumina la mitad del camino al Campo de Espejos",
+  "fr": "Éclaire la moitié de la route du Champ des Miroirs",
+  "ja": "鏡の原への道を半分照らそう",
+  "pt_BR": "Ilumine metade da estrada até o Campo de Espelhos",
+  "zh_CN": "点亮通往镜场的一半路程"
+ },
+ "Light half the road to OH-7": {
+  "de": "Beleuchte die halbe Straße nach OH-7",
+  "es": "Ilumina la mitad del camino a OH-7",
+  "fr": "Éclaire la moitié de la route d'OH-7",
+  "ja": "OH-7への道を半分照らそう",
+  "pt_BR": "Ilumine metade da estrada até OH-7",
+  "zh_CN": "点亮通往 OH-7 的一半路程"
+ },
  "Light the Canteen Sign, so the street knows someone is home.": {
   "de": "Schalte das Kantinenschild ein, damit die Straße weiß, dass jemand zu Hause ist.",
   "es": "Enciende el Letrero del comedor, para que la calle sepa que hay alguien en casa.",
@@ -2647,6 +2823,14 @@
   "pt_BR": "Acenda a Chaminé da fundição. A equipe dela pode tirar a rocha descartada das dunas.",
   "zh_CN": "点燃冶炼厂烟囱。那里的队伍能清掉沙丘上的废石。"
  },
+ "Light the first lamp": {
+  "de": "Zünde die erste Lampe an",
+  "es": "Enciende la primera lámpara",
+  "fr": "Allume la première lampe",
+  "ja": "最初のランプをともそう",
+  "pt_BR": "Acenda a primeira lâmpada",
+  "zh_CN": "点亮第一盏灯"
+ },
  "Light the lamp again, Lumi. Then your crew can find the lake in the dark.": {
   "de": "Zünde die Lampe wieder an, Lumi. Dann findet dein Team den See auch im Dunkeln.",
   "es": "Vuelve a encender la lámpara, Lumi. Así tu equipo encontrará el lago en la oscuridad.",
@@ -2655,6 +2839,14 @@
   "pt_BR": "Acenda a lâmpada de novo, Lumi. Aí sua equipe encontra o lago no escuro.",
   "zh_CN": "Lumi，把那盏灯重新点亮吧。这样你的队伍在黑暗中也能找到湖。"
  },
+ "Light the last road": {
+  "de": "Beleuchte die letzte Straße",
+  "es": "Ilumina el último camino",
+  "fr": "Éclaire la dernière route",
+  "ja": "最後の道を照らそう",
+  "pt_BR": "Ilumine a última estrada",
+  "zh_CN": "点亮最后一条路"
+ },
  "Light the mooring lamps along the shore: %d / %d": {
   "de": "Zünde die Hafenlampen am Ufer an: %d / %d",
   "es": "Enciende las lámparas de amarre de la orilla: %d / %d",
@@ -2662,6 +2854,62 @@
   "ja": "岸辺の係留灯をともそう：%d / %d",
   "pt_BR": "Acenda as lâmpadas de amarração ao longo da costa: %d / %d",
   "zh_CN": "点亮岸边的系泊灯：%d / %d"
+ },
+ "Light the road to Bench Cut": {
+  "de": "Beleuchte die Straße zum Stufenschnitt",
+  "es": "Ilumina el camino al Corte en Terrazas",
+  "fr": "Éclaire la route de La Taille en gradins",
+  "ja": "ベンチカットへの道を照らそう",
+  "pt_BR": "Ilumine a estrada até o Corte em degraus",
+  "zh_CN": "点亮通往台阶采面的路"
+ },
+ "Light the road to Mirror Field": {
+  "de": "Beleuchte die Straße zum Spiegelfeld",
+  "es": "Ilumina el camino al Campo de Espejos",
+  "fr": "Éclaire la route du Champ des Miroirs",
+  "ja": "鏡の原への道を照らそう",
+  "pt_BR": "Ilumine a estrada até o Campo de Espelhos",
+  "zh_CN": "点亮通往镜场的路"
+ },
+ "Light the road to Slag Dunes": {
+  "de": "Beleuchte die Straße zu den Schlackendünen",
+  "es": "Ilumina el camino a las Dunas de Escoria",
+  "fr": "Éclaire la route des Dunes de Scories",
+  "ja": "鉱さいの砂丘への道を照らそう",
+  "pt_BR": "Ilumine a estrada até as Dunas de Escória",
+  "zh_CN": "点亮通往矿渣沙丘的路"
+ },
+ "Light the road to Spring Terraces": {
+  "de": "Beleuchte die Straße zu den Quellterrassen",
+  "es": "Ilumina el camino a las Terrazas del Manantial",
+  "fr": "Éclaire la route des Terrasses de la source",
+  "ja": "泉の段々畑への道を照らそう",
+  "pt_BR": "Ilumine a estrada até os Terraços da nascente",
+  "zh_CN": "点亮通往泉水梯田的路"
+ },
+ "Light the road to Sun-Glass Flats": {
+  "de": "Beleuchte die Straße zur Sonnenglasebene",
+  "es": "Ilumina el camino a la Llanura de Vidrio Solar",
+  "fr": "Éclaire la route de la Plaine du Verre Solaire",
+  "ja": "太陽ガラスの平原への道を照らそう",
+  "pt_BR": "Ilumine a estrada até a Planície de Vidro Solar",
+  "zh_CN": "点亮通往日光玻璃平原的路"
+ },
+ "Light the road to Truck Stop OH-7": {
+  "de": "Beleuchte die Straße zum Rastplatz OH-7",
+  "es": "Ilumina el camino a la Parada de Camiones OH-7",
+  "fr": "Éclaire la route du Relais Routier OH-7",
+  "ja": "トラック休憩所OH-7への道を照らそう",
+  "pt_BR": "Ilumine a estrada até a Parada de Caminhões OH-7",
+  "zh_CN": "点亮通往卡车驿站 OH-7 的路"
+ },
+ "Light the road to the Fallen Wheel": {
+  "de": "Beleuchte die Straße zum Gefallenen Rad",
+  "es": "Ilumina el camino a la Rueda Caída",
+  "fr": "Éclaire la route de la Roue tombée",
+  "ja": "倒れた大車輪への道を照らそう",
+  "pt_BR": "Ilumine a estrada até a Roda Caída",
+  "zh_CN": "点亮通往倒下的巨轮的路"
  },
  "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming.": {
   "de": "Hör mal, Lumi. Wasser, das sich unter dem Eis bewegt. Noch kein See, aber er kommt.",
@@ -2798,6 +3046,14 @@
   "ja": "9つの島が目を覚ましたよ、Lumi。港の無線は、まだ「誰かいますか」と聞いている。帰って、教えてあげよう。",
   "pt_BR": "Nove ilhas estão despertas, Lumi. O rádio do porto ainda pergunta se tem alguém aí. Volte para casa e conte a ele.",
   "zh_CN": "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+ },
+ "No note in the next one. The mine closed before Sam got this far. It is ours to finish.": {
+  "de": "In der nächsten steht nichts. Die Mine hat geschlossen, bevor Sam so weit kam. Jetzt bringen wir es zu Ende.",
+  "es": "En la siguiente no hay nota. La mina cerró antes de que Sam llegara hasta aquí. Nos toca terminarla.",
+  "fr": "Pas de mot dans la suivante. La mine a fermé avant que Sam n'arrive jusqu'ici. C'est à nous de finir.",
+  "ja": "次のランプには何も書かれていない。サムがここまで来る前に、鉱山が閉じたんだ。続きは私たちが仕上げよう。",
+  "pt_BR": "Na próxima não há bilhete. A mina fechou antes de o Sam chegar até aqui. Cabe a nós terminar.",
+  "zh_CN": "下一盏里没有留言。萨姆还没做到这里，矿场就关了。剩下的由我们来完成。"
  },
  "North Headframe": {
   "de": "Nordfördergerüst",
@@ -3071,6 +3327,14 @@
   "pt_BR": "Ochre até 95%",
   "zh_CN": "Ochre 到 95%"
  },
+ "On from the halfway lamp. Follow the marker.": {
+  "de": "Weiter ab der Lampe auf halber Strecke. Folge der Markierung.",
+  "es": "Sigue desde la lámpara de mitad de camino. Sigue el marcador.",
+  "fr": "Continue après la lampe de mi-chemin. Suis le repère.",
+  "ja": "中間のランプから先へ。マーカーをたどろう。",
+  "pt_BR": "Continue a partir da lâmpada do meio do caminho. Siga o marcador.",
+  "zh_CN": "从半路的那盏灯继续走。跟着标记走。"
+ },
  "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would.": {
   "de": "Ein Fünftel des Meeres. Die Mangrovenwurzeln halten den Schlamm fest, wie das Radio es versprochen hat.",
   "es": "Una quinta parte del mar. Las raíces de los mangles sujetan el barro, como dijo la radio.",
@@ -3102,6 +3366,14 @@
   "ja": "一台だけ、出発しなかった鉱山ダンプがある。タンクはまだ満タン。",
   "pt_BR": "Um caminhão de mineração nunca partiu. O tanque ainda está cheio.",
   "zh_CN": "有一辆矿用卡车从没离开。它的油箱还是满的。"
+ },
+ "One job left on Sam's list, Lumi. The lamps along the haul roads.": {
+  "de": "Auf Sams Liste steht noch eine Aufgabe, Lumi. Die Lampen an den Frachtstraßen.",
+  "es": "Queda una tarea en la lista de Sam, Lumi. Las lámparas de los caminos de carga.",
+  "fr": "Il reste une tâche sur la liste de Sam, Lumi. Les lampes le long des routes de transport.",
+  "ja": "サムのリストに、仕事がひとつ残っているよ、Lumi。運搬路のランプだ。",
+  "pt_BR": "Falta uma tarefa na lista do Sam, Lumi. As lâmpadas das estradas de carga.",
+  "zh_CN": "萨姆的清单上还剩一件事，Lumi。运输路边的那些灯。"
  },
  "One more base. The boats here steered home by a bell.": {
   "de": "Noch eine Basis. Die Boote fanden hier nach dem Klang einer Glocke heim.",
@@ -3511,6 +3783,70 @@
   "pt_BR": "Trator de neve da estrada",
   "zh_CN": "公路雪地车"
  },
+ "Road lit: %s to %s": {
+  "de": "Straße beleuchtet: %s bis %s",
+  "es": "Camino iluminado: de %s a %s",
+  "fr": "Route éclairée : %s – %s",
+  "ja": "道に明かりがついた：%s〜%s",
+  "pt_BR": "Estrada iluminada: %s até %s",
+  "zh_CN": "道路已点亮：%s至%s"
+ },
+ "Road to Bench Cut": {
+  "de": "Straße zum Stufenschnitt",
+  "es": "Camino al Corte en Terrazas",
+  "fr": "Route de La Taille en gradins",
+  "ja": "ベンチカットへの道",
+  "pt_BR": "Estrada do Corte em degraus",
+  "zh_CN": "通往台阶采面的路"
+ },
+ "Road to OH-7": {
+  "de": "Straße nach OH-7",
+  "es": "Camino a OH-7",
+  "fr": "Route d'OH-7",
+  "ja": "OH-7への道",
+  "pt_BR": "Estrada de OH-7",
+  "zh_CN": "通往 OH-7 的路"
+ },
+ "Road to the Flats": {
+  "de": "Straße zur Ebene",
+  "es": "Camino a la llanura",
+  "fr": "Route de la plaine",
+  "ja": "平原への道",
+  "pt_BR": "Estrada da planície",
+  "zh_CN": "通往平原的路"
+ },
+ "Road to the dunes": {
+  "de": "Straße zu den Dünen",
+  "es": "Camino a las dunas",
+  "fr": "Route des dunes",
+  "ja": "砂丘への道",
+  "pt_BR": "Estrada das dunas",
+  "zh_CN": "通往沙丘的路"
+ },
+ "Road to the mirrors": {
+  "de": "Straße zu den Spiegeln",
+  "es": "Camino a los espejos",
+  "fr": "Route des miroirs",
+  "ja": "鏡への道",
+  "pt_BR": "Estrada dos espelhos",
+  "zh_CN": "通往镜场的路"
+ },
+ "Road to the spring": {
+  "de": "Straße zur Quelle",
+  "es": "Camino al manantial",
+  "fr": "Route de la source",
+  "ja": "泉への道",
+  "pt_BR": "Estrada da nascente",
+  "zh_CN": "通往泉水的路"
+ },
+ "Road to the wheel": {
+  "de": "Straße zum Rad",
+  "es": "Camino a la rueda",
+  "fr": "Route de la roue",
+  "ja": "大車輪への道",
+  "pt_BR": "Estrada da roda",
+  "zh_CN": "通往巨轮的路"
+ },
  "Robots press 500 bales": {
   "de": "Roboter pressen 500 Ballen",
   "es": "Los robots prensan 500 pacas",
@@ -3567,6 +3903,14 @@
   "pt_BR": "Tenha 6 Scrap Cutter trabalhando",
   "zh_CN": "运行 6 台 Scrap Cutter"
  },
+ "Run 8 Sand Sifters": {
+  "de": "Setz 8 Sand Sifter ein",
+  "es": "Ten 8 Sand Sifter en marcha",
+  "fr": "Fais tourner 8 Sand Sifter",
+  "ja": "Sand Sifterを8台動かそう",
+  "pt_BR": "Tenha 8 Sand Sifter trabalhando",
+  "zh_CN": "让 8 台 Sand Sifter 工作"
+ },
  "Run four Dredgers": {
   "de": "Setze vier Dredger ein",
   "es": "Pon en marcha cuatro Dredgers",
@@ -3622,6 +3966,30 @@
   "ja": "サムはここの日陰でお昼を食べていた。ゴーグルを忘れていったみたいだね。",
   "pt_BR": "O Sam almoçava aqui em cima, na sombra. Acho que ele esqueceu os óculos.",
   "zh_CN": "萨姆以前在这上面的阴凉处吃午饭。我想他把护目镜落下了。"
+ },
+ "Sam brought all of B shift down this road in the big storm. He counted them twice.": {
+  "de": "Im großen Sturm hat Sam die ganze B-Schicht über diese Straße heruntergebracht. Er hat sie zweimal gezählt.",
+  "es": "En la gran tormenta, Sam bajó a todo el turno B por este camino. Los contó dos veces.",
+  "fr": "Pendant la grande tempête, Sam a ramené toute l'équipe B par cette route. Il les a comptés deux fois.",
+  "ja": "大嵐の日、サムはB班の全員を連れてこの道を下りた。人数を二回数えたんだって。",
+  "pt_BR": "Na grande tempestade, o Sam trouxe todo o turno B por esta estrada. Ele contou todo mundo duas vezes.",
+  "zh_CN": "那场大风暴里，萨姆带着整个 B 班从这条路走下来。他把人数点了两遍。"
+ },
+ "Sam wrote inside the last lid. The Flats. Goggles on, even at night.": {
+  "de": "Sam hat innen in den letzten Deckel geschrieben. Die Ebene. Brille auf, auch nachts.",
+  "es": "Sam escribió dentro de la última tapa. La llanura. Gafas puestas, incluso de noche.",
+  "fr": "Sam a écrit dans le dernier couvercle. La plaine. Lunettes sur le nez, même la nuit.",
+  "ja": "最後のふたの裏に、サムが書いていた。「平原。夜でもゴーグルをつけること」。",
+  "pt_BR": "O Sam escreveu dentro da última tampa. A planície. Óculos no rosto, até de noite.",
+  "zh_CN": "萨姆在最后一盏灯的盖子里写了字：平原。戴好护目镜，晚上也要戴。"
+ },
+ "Sam's lamp line is whole.": {
+  "de": "Sams Lampenstrecke ist wieder ganz.",
+  "es": "La línea de lámparas de Sam está completa.",
+  "fr": "La ligne de lampes de Sam est complète.",
+  "ja": "サムのランプの道が、ひとつにつながった。",
+  "pt_BR": "A linha de lâmpadas do Sam está completa.",
+  "zh_CN": "萨姆的灯线完整了。"
  },
  "Scrap Cutter to Mk II": {
   "de": "Scrap Cutter auf Mk II",
@@ -3919,6 +4287,22 @@
   "pt_BR": "Planície de Vidro Solar, no foguete. Lá os sóis derreteram a areia e fizeram vidro.",
   "zh_CN": "在火箭上选日光玻璃平原。那里的沙子被太阳熔成了玻璃。"
  },
+ "Switch on Sam's lamp line": {
+  "de": "Schalte Sams Lampenstrecke ein",
+  "es": "Enciende la línea de lámparas de Sam",
+  "fr": "Allume la ligne de lampes de Sam",
+  "ja": "サムのランプの道に明かりを入れよう",
+  "pt_BR": "Ligue a linha de lâmpadas do Sam",
+  "zh_CN": "接通萨姆的灯线"
+ },
+ "Switch on the line": {
+  "de": "Strecke einschalten",
+  "es": "Encender la línea",
+  "fr": "Allumer la ligne",
+  "ja": "明かりを入れる",
+  "pt_BR": "Ligar a linha",
+  "zh_CN": "接通灯线"
+ },
  "Take the crate to the Ferry Crane: %d / %d": {
   "de": "Bring die Kiste zum Fährkran: %d / %d",
   "es": "Lleva la caja a la Grúa del transbordador: %d / %d",
@@ -3951,6 +4335,14 @@
   "pt_BR": "Andorinhas-do-mar faziam ninho nestes rochedos. Elas não pousam enquanto as redes estiverem aqui.",
   "zh_CN": "燕鸥以前在这些礁石上筑巢。只要渔网还在，它们就不会落下来。"
  },
+ "That is the high side lit. The long roads need more power than the depot has now.": {
+  "de": "Die obere Seite leuchtet. Für die langen Straßen hat das Depot noch nicht genug Strom.",
+  "es": "El lado alto ya está iluminado. Los caminos largos necesitan más energía de la que tiene ahora el depósito.",
+  "fr": "Le côté haut est éclairé. Les longues routes demandent plus de courant que le dépôt n'en a.",
+  "ja": "高い側はこれで全部ついた。長い道には、今の資材置き場より多くの電力がいるよ。",
+  "pt_BR": "O lado alto está iluminado. As estradas longas precisam de mais energia do que o depósito tem agora.",
+  "zh_CN": "高处这边都亮了。长路需要的电，仓库现在还供不上。"
+ },
  "That is the whole letter. Let's make this hill worth looking out from again.": {
   "de": "Das ist der ganze Brief. Sorgen wir dafür, dass sich der Blick von diesem Hügel wieder lohnt.",
   "es": "Esa es la carta entera. Hagamos que vuelva a valer la pena mirar desde esta colina.",
@@ -3958,6 +4350,14 @@
   "ja": "手紙はこれで全部だ。この丘を、また海をながめたくなる場所にしよう。",
   "pt_BR": "Essa é a carta inteira. Vamos fazer a vista desta colina valer a pena de novo.",
   "zh_CN": "信到这里就完整了。让这座小山重新变成值得远望的地方吧。"
+ },
+ "That was the last lamp. The switch for the line is at the depot's tower. Let's go home.": {
+  "de": "Das war die letzte Lampe. Der Schalter für die Strecke ist am Turm beim Depot. Gehen wir nach Hause.",
+  "es": "Esa era la última lámpara. El interruptor de la línea está en la torre del depósito. Vamos a casa.",
+  "fr": "C'était la dernière lampe. L'interrupteur de la ligne est à la tour du dépôt. Rentrons.",
+  "ja": "今ので最後のランプだ。スイッチは資材置き場の塔にあるよ。さあ、帰ろう。",
+  "pt_BR": "Essa foi a última lâmpada. O interruptor da linha fica na torre do depósito. Vamos para casa.",
+  "zh_CN": "那是最后一盏灯。灯线的开关在仓库的塔上。我们回家吧。"
  },
  "Thaw Springs": {
   "de": "Tauquellen",
@@ -4046,6 +4446,14 @@
   "ja": "出湯口。ひとつだけ、消えなかった炉だよ。",
   "pt_BR": "A Corrida do Forno. Um forno nunca se apagou.",
   "zh_CN": "出渣口。有一座熔炉从未熄灭。"
+ },
+ "The Sifters are out on the dune road. Let's follow them.": {
+  "de": "Die Sifter sind schon auf der Dünenstraße. Gehen wir ihnen nach.",
+  "es": "Los Sifter ya están en el camino de las dunas. Sigámoslos.",
+  "fr": "Les Sifter sont déjà sur la route des dunes. Suivons-les.",
+  "ja": "Sifterたちは砂丘の道に出たよ。ついていこう。",
+  "pt_BR": "Os Sifter já estão na estrada das dunas. Vamos atrás deles.",
+  "zh_CN": "Sifter 们已经在沙丘路上了。我们跟上去吧。"
  },
  "The Weather Hut wrote down the cold every day. I want to see when it began.": {
   "de": "Die Wetterhütte schrieb die Kälte jeden Tag auf. Ich will sehen, wann sie begann.",
@@ -4343,6 +4751,14 @@
   "pt_BR": "O cano de calor vira na Curva da Tubulação. Para longe dos acampamentos, rumo às plataformas de lançamento.",
   "zh_CN": "热力管道在管道弯头转了向。离开营地，通往发射台。"
  },
+ "The high roads are lit, from the depot to Bench Cut.": {
+  "de": "Die oberen Straßen sind beleuchtet, vom Depot bis zum Stufenschnitt.",
+  "es": "Los caminos altos están iluminados, del depósito al Corte en Terrazas.",
+  "fr": "Les routes du haut sont éclairées, du dépôt à La Taille en gradins.",
+  "ja": "資材置き場からベンチカットまで、高い側の道に明かりがついた。",
+  "pt_BR": "As estradas altas estão iluminadas, do depósito até o Corte em degraus.",
+  "zh_CN": "从仓库到台阶采面，高处的道路都亮了。"
+ },
  "The ice road ran from the drill rigs to the works. There's a halt halfway.": {
   "de": "Die Eisstraße führte von den Bohranlagen zum Werk. Auf halbem Weg liegt ein Halt.",
   "es": "El camino de hielo iba de las perforadoras a la planta. Hay una parada a medio camino.",
@@ -4358,6 +4774,14 @@
   "ja": "海藻の列を植え終わったよ。魚たちがきっと見つけてくれる。",
   "pt_BR": "As fileiras de algas estão plantadas. Os peixes vão encontrá-las.",
   "zh_CN": "一排排海带都种好了。鱼儿会找到它们的。"
+ },
+ "The lamp line": {
+  "de": "Die Lampenstrecke",
+  "es": "La línea de lámparas",
+  "fr": "La ligne de lampes",
+  "ja": "ランプの道",
+  "pt_BR": "A linha de lâmpadas",
+  "zh_CN": "灯线"
  },
  "The last furnace": {
   "de": "Der letzte Ofen",
@@ -4390,6 +4814,14 @@
   "ja": "海図の外にある、Corranが最後に建てたリグ。誰も取りに戻らなかった。",
   "pt_BR": "A última plataforma que Corran construiu, além das cartas. Ninguém voltou para buscá-la.",
   "zh_CN": "Corran 建的最后一座平台，在海图之外。没有人回来找过它。"
+ },
+ "The last road": {
+  "de": "Die letzte Straße",
+  "es": "El último camino",
+  "fr": "La dernière route",
+  "ja": "最後の道",
+  "pt_BR": "A última estrada",
+  "zh_CN": "最后一条路"
  },
  "The last shift left its lunch tins on the steps. Let's tidy up for them.": {
   "de": "Die letzte Schicht hat ihre Brotdosen auf den Stufen gelassen. Räumen wir für sie auf.",
@@ -4446,6 +4878,22 @@
   "ja": "どの班もそろって食事をした長い小屋。やかんはまだストーブの上にある。",
   "pt_BR": "O barracão comprido onde cada turno comia junto. A chaleira ainda está no fogão.",
   "zh_CN": "每个班次一起吃饭的长屋。水壶还搁在炉子上。"
+ },
+ "The longest road of all, Lumi. Sam says to bring a song for this one.": {
+  "de": "Die längste Straße von allen, Lumi. Sam sagt, für die soll man ein Lied mitnehmen.",
+  "es": "El camino más largo de todos, Lumi. Sam dice que para este hay que llevar una canción.",
+  "fr": "La plus longue route de toutes, Lumi. Sam dit d'emporter une chanson pour celle-là.",
+  "ja": "いちばん長い道だよ、Lumi。サムによると、ここには歌を一曲持っていくこと、だって。",
+  "pt_BR": "A estrada mais longa de todas, Lumi. O Sam diz para levar uma música nessa.",
+  "zh_CN": "这是最长的一条路，Lumi。萨姆说，走这条路要带上一首歌。"
+ },
+ "The longest road on Ochre. It starts at the depot.": {
+  "de": "Die längste Straße auf Ochre. Sie beginnt am Depot.",
+  "es": "El camino más largo de Ochre. Empieza en el depósito.",
+  "fr": "La plus longue route d'Ochre. Elle part du dépôt.",
+  "ja": "Ochreでいちばん長い道。資材置き場から始まる。",
+  "pt_BR": "A estrada mais longa de Ochre. Começa no depósito.",
+  "zh_CN": "Ochre 上最长的路。从仓库开始。"
  },
  "The mangroves are alive, and North Quay is awake.": {
   "de": "Die Mangroven leben, und der Nordkai ist wach.",
@@ -4631,6 +5079,14 @@
   "pt_BR": "Agora a plataforma tira lodo, e a barcaça parou de vazar.",
   "zh_CN": "平台现在捞的是淤泥，驳船也不再泄漏了。"
  },
+ "The road home": {
+  "de": "Der Weg nach Hause",
+  "es": "El camino a casa",
+  "fr": "Le chemin du retour",
+  "ja": "家へ帰る道",
+  "pt_BR": "O caminho de casa",
+  "zh_CN": "回家的路"
+ },
  "The rocket's pad on Rime. Every heat pipe on this moon starts at this camp.": {
   "de": "Der Landeplatz der Rakete auf Rime. Jedes Wärmerohr dieses Mondes beginnt in diesem Lager.",
   "es": "La plataforma del cohete en Rime. Todas las tuberías de calor de esta luna salen de este campamento.",
@@ -4679,6 +5135,14 @@
   "pt_BR": "Aqui a sucata é grande como uma casa. Um Scrap Cutter pode cortar tudo para você.",
   "zh_CN": "这里的废料像房子一样大。Scrap Cutter 能帮你把它切小。"
  },
+ "The second half runs down to the mirrors. Follow the marker.": {
+  "de": "Die zweite Hälfte führt hinunter zu den Spiegeln. Folge der Markierung.",
+  "es": "La segunda mitad baja hasta los espejos. Sigue el marcador.",
+  "fr": "La seconde moitié descend vers les miroirs. Suis le repère.",
+  "ja": "後半は鏡のところまで下っていく。マーカーをたどろう。",
+  "pt_BR": "A segunda metade desce até os espelhos. Siga o marcador.",
+  "zh_CN": "后半段一路下到镜场。跟着标记走。"
+ },
  "The shaft they drilled to the moon's warm heart.": {
   "de": "Diesen Schacht bohrten sie bis zum warmen Herzen des Mondes.",
   "es": "El pozo que perforaron hasta el cálido corazón de la luna.",
@@ -4719,6 +5183,14 @@
   "pt_BR": "Os montes de escória são a pior cicatriz de Anvil. Alguém colocou vasos de flores lá no alto.",
   "zh_CN": "矿渣堆是 Anvil 最深的伤疤。有人在顶上摆了一排花盆。"
  },
+ "The smelter. Warm your hands, then keep walking. He knew every lamp by heart.": {
+  "de": "Die Schmelzhütte. Wärm dir die Hände, dann geh weiter. Er kannte jede Lampe auswendig.",
+  "es": "La fundición. Caliéntate las manos y sigue andando. Se sabía cada lámpara de memoria.",
+  "fr": "La fonderie. Réchauffe-toi les mains, puis continue. Il connaissait chaque lampe par cœur.",
+  "ja": "製錬所。「手を温めたら、また歩け」。サムはどのランプも覚えていたんだね。",
+  "pt_BR": "A fundição. Aqueça as mãos e continue andando. Ele sabia cada lâmpada de cor.",
+  "zh_CN": "冶炼厂。暖暖手，然后继续走。每一盏灯他都记在心里。"
+ },
  "The spring is open, and grass is following it.": {
   "de": "Die Quelle ist offen, und das Gras folgt ihr.",
   "es": "El manantial está abierto y la hierba lo va siguiendo.",
@@ -4726,6 +5198,14 @@
   "ja": "泉が開いて、草があとを追っている。",
   "pt_BR": "A nascente está aberta, e a grama vai atrás dela.",
   "zh_CN": "泉水打开了，青草正跟着它生长。"
+ },
+ "The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead.": {
+  "de": "Die Quelle. Füll jede Flasche, hat er geschrieben. Als Nächstes kommt die Dünenstraße. Schick mehr Siebtrommeln voraus.",
+  "es": "El manantial. Llena todas las botellas, escribió. Ahora toca el camino de las dunas. Manda más tamices por delante.",
+  "fr": "La source. Remplis toutes les bouteilles, a-t-il écrit. Ensuite, c'est la route des dunes. Envoie d'autres tamis devant.",
+  "ja": "泉。「水筒を全部満たせ」と書いてある。次は砂丘の道だ。ふるいのドラムをもっと先に行かせよう。",
+  "pt_BR": "A nascente. Encha todas as garrafas, ele escreveu. Agora vem a estrada das dunas. Mande mais peneiras na frente.",
+  "zh_CN": "泉水。他写道：把每个瓶子都装满。接下来是沙丘路。先多派些筛沙滚筒过去吧。"
  },
  "The springs still had a spare coil. Your Heater can take it.": {
   "de": "Die Quellen hatten noch eine Ersatzspule. Deine Heizung kann sie aufnehmen.",
@@ -4806,6 +5286,14 @@
   "ja": "この惑星のゴミは片づけにくいので、%d%%の速さで掃除する。%sはそのために作られているので、全速で働く。",
   "pt_BR": "O lixo deste planeta é mais difícil de tirar, então ele limpa a %d%% da velocidade. O %s foi feito para isso e trabalha em velocidade máxima.",
   "zh_CN": "这颗星球上的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
+ },
+ "The truck stop. Say good night to the lizard, he wrote. So it was here all along.": {
+  "de": "Der Rastplatz. Sag der Eidechse gute Nacht, hat er geschrieben. Sie war also schon immer hier.",
+  "es": "La parada de camiones. Dale las buenas noches a la lagartija, escribió. Así que siempre estuvo aquí.",
+  "fr": "Le relais routier. Souhaite bonne nuit au lézard, a-t-il écrit. Il était donc là depuis toujours.",
+  "ja": "トラック休憩所。「トカゲにおやすみを言うこと」だって。あのトカゲ、ずっとここにいたんだね。",
+  "pt_BR": "A parada de caminhões. Dê boa-noite ao lagarto, ele escreveu. Então ele sempre esteve aqui.",
+  "zh_CN": "卡车驿站。他写道：跟蜥蜴道声晚安。原来它一直都在这里。"
  },
  "The truck's tank is still full. That fuel is for our last flight home.": {
   "de": "Der Tank des Lasters ist noch voll. Der Treibstoff ist für unseren letzten Heimflug.",
@@ -5718,6 +6206,14 @@
   "ja": "作業台の「アップグレード」タブ。ボーリング坑の氷が支払いの足しになる。",
   "pt_BR": "Bancada, aba Melhorias. O Gelo do Poço ajuda a pagar.",
   "zh_CN": "工作台的“升级”页签。钻井的冰能帮着付这笔钱。"
+ },
+ "Workbench, Upgrades tab. The long roads need its power.": {
+  "de": "Werkbank, Tab „Upgrades“. Die langen Straßen brauchen den Strom.",
+  "es": "Banco de trabajo, pestaña Mejoras. Los caminos largos necesitan su energía.",
+  "fr": "Établi, onglet Améliorations. Les longues routes ont besoin de son courant.",
+  "ja": "作業台の「アップグレード」タブ。長い道には資材置き場の電力がいる。",
+  "pt_BR": "Bancada, aba Melhorias. As estradas longas precisam da energia dele.",
+  "zh_CN": "工作台，“升级”页签。长路需要仓库供电。"
  },
  "Workbench, Upgrades tab. The outer islands are a long way over the water.": {
   "de": "Werkbank, Tab „Upgrades“. Die äußeren Inseln liegen weit draußen auf dem Wasser.",
