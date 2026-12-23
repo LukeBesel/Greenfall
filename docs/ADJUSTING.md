@@ -459,6 +459,20 @@ Rules the code keeps (planet/sphere/sphere_motor.gd, player/patch.gd):
 - No hop while pressing a bale, in a film, on the hover-sled, wading, or with a menu, the map or the Command view open. Carrying bales, a full chest and the scoop do not stop it.
 - The safety net: a moment after a hop lands, the game checks for a walking way out. If there is none and the player keeps trying to move for 6 s (`Patch.RESCUE_AFTER_S`), his thrusters lift him to the nearest open ground. Junk never counts as a wall for this.
 - The camera leaves out most of the rise (planet/sphere/sphere_cam.gd `HOP_KEEP_OUT`).
+- `onto_heaps` (true): a trash heap stops him on foot, and a hop puts him on it, where he walks and hops higher (Lucas, 23 Dec). false makes heaps walls in the air again.
+
+### Trash piles (data/trash_piles.json, 23 Dec)
+A pile is the hex's own pieces lying on each other: nothing is drawn that cannot be scooped, and what a hex holds and pays is the same with or without piles.
+- `sizes.*.share`: the part of the hex's pieces a pile takes. Changing it reshuffles what lies where in every hex (the piece draws shift), so check `tests/test_opening_pace.gd` after.
+- `repose` (0.7): the steepest a pile's side stands, rise per metre. Higher = taller, narrower piles.
+- `aspect` (2.0) and `bunch` (1.0): how narrow the pieces are dropped before they slide, and how much they are drawn to the middle.
+- `piece_scale` (1.6) and `fill_room` (0.85): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
+- `slide` (0.8): when a pile is first drawn its pieces slide sideways wherever they could lie lower by more than this per metre, so no thin towers stand. Lower = flatter piles.
+- What is drawn decides how pieces lie (`planet/orbit/heap_settle.gd`): each comes down until its real mesh rests on the real meshes under it. `tests/test_heap_settle.gd` measures every piece and fails when one hangs over 10 cm.
+- `skirt_pull` (2.2): how tightly the loose litter round a pile lies to its foot.
+- Pieces above settle when one under them goes, only near Lumi; far piles are settled when he comes near.
+- Big loose junk (a machine, a set, a full bag) is solid near Lumi too: `planet/orbit/junk_solids.gd`, `MIN_WIDE_M` and `MIN_BULK_M3` decide what counts as big, `BODIES` (12) how many at once.
+- Pictures of piles from the game: `-- --fresh --orbit --no-intro --pile-shots=/abs/folder [--pile-cam] [--pile-clear] [--pile-kinds=street,bags or cell numbers]` (tools/pile_shots.gd).
 
 After changing `height_m`, rerun `godot --headless --path . -- --fresh --orbit --no-intro --city-walk` and `--target-reach`. Both print what the hop adds (ground it opens, what he can get onto, what is just out of reach) and fail on any spot he could hop into and not out of, except small pockets on the ground (up to 6 m2, `JumpReach.POCKET_MAX_M2`) that the rescue lift covers (planet/sites/jump_reach.gd). A pocket they print in town coordinates can be looked at with `--orbit-hop=K --hop-skip --spot-probe=hubK:x,z`. `--jump-reach-h=0.8` tries a height without editing the file. Then `--walk-jump` (real keys) and `tests/test_jump.gd`.
 
@@ -491,6 +505,10 @@ sign with one pictogram and no words, so a small child can tell what it does.
 Machines: `workbench`, `trash_bin`, `baler`, `belt`, `composter`, `signal_tower`, `fabricator`, `recycler`.
 Code: `systems/camp/machine_art.gd` (signs, baler, belt drive, pod cart), `systems/camp/yard_art.gd`
 (the other machines). A new pictogram is a new case in `MachineArt._icon`.
+The data colours the picture: the face, the ink, the accent and the thin `rim` line round the face.
+The ring, hood, post and stalk that hold it are a model (`assets/yard/signs.glb`, built by
+`tools/yard_build/machines/signs.py`; `MachineArt.dress` hangs it under every sign and scales it
+to `size`). Look: `res://tools/yard_lineup.tscn -- --shots=signs,signs_close,signs_other,signs_far`.
 
 **Hub landmarks: `data/landmarks.json`.** Which hub has which landmark stays in
 `data/planets.json` (`hubs[].landmark.kind`, see "Hubs" above). This file is how each kind looks.

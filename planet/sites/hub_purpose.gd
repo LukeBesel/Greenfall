@@ -647,8 +647,7 @@ func _refresh() -> void:
 	# the landmark's mark and the woken landmark's glow step back while any beam draws.
 	# A title hides the mission marker. Do not briefly direct Lumi to
 	# the landmark while the first local job is still taking its place.
-	var hud := so.w.get("hud") as HUD
-	var beam_up := (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
+	var beam_up := beacon_waits()
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
 	# Reaching a block, lifting a bale or opening the Bay briefly hides
 	# the trail. Keep that pause quiet until the landmark is the next job.
@@ -726,6 +725,12 @@ func _card_says_it() -> bool:
 	# departure requirement (15%) during the 10% and 13% missions.
 	# Keep the main goal in charge through hints and price changes.
 	return not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet)
+
+
+## A title or the card's beam is guiding: the woken landmark's glow stays off.
+func beacon_waits() -> bool:
+	var hud := so.w.get("hud") as HUD
+	return (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:
