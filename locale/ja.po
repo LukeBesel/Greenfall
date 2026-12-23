@@ -725,7 +725,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
 #: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:501 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:242 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
@@ -4447,11 +4447,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1288
+#: scenes/slice_orbit.gd:1297
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1437 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -4652,6 +4652,18 @@ msgstr "Cradle号は軌道上で待機中。まだきみの助けが必要な星
 #: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "Cradle号は軌道上で待機中。五つの星すべてを緑にしよう。Mk Vオービタルドライブを作ればOchreとTidewellに行ける。行き先はマップ（{open_globe}）で選ぼう。"
+
+#: story/crew_finds.gd:142
+msgid "The crew turned something up."
+msgstr "作業班が何か見つけた。"
+
+#: story/crew_finds.gd:143
+msgid "Look for the orange flag, %s of you."
+msgstr "オレンジの旗が目印。%sの方向。"
+
+#: story/crew_finds.gd:320
+msgid "%d m %s"
+msgstr "%d m、%s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -5506,15 +5518,15 @@ msgstr "スペース  一時停止   ·   Esc  スキップ"
 msgid "Fly to %s for more trash to burn."
 msgstr "%sへ飛んで、燃やせるゴミをもっと集めよう。"
 
-#: story/treasures.gd:336 tools/walk_treasures.gd:182
+#: story/treasures.gd:351 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
-#: story/treasures.gd:337
+#: story/treasures.gd:352
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:492 systems/collection.gd:53 tools/walk_treasures.gd:111
+#: story/treasures.gd:507 systems/collection.gd:53 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "コレクションに追加：%s。図鑑（{open_juno}）で見られます。"
 
@@ -7712,8 +7724,8 @@ msgid "%s  BASE"
 msgstr "%s  基地"
 
 #: tools/walk_museum.gd:91 ui/codex_screen.gd:784 ui/codex_screen.gd:839
-#: ui/codex_screen.gd:956 ui/codex_screen.gd:978 ui/treasure_shelf.gd:134
-#: ui/treasure_shelf.gd:250
+#: ui/codex_screen.gd:956 ui/codex_screen.gd:978 ui/treasure_shelf.gd:143
+#: ui/treasure_shelf.gd:272
 msgid "Not found yet"
 msgstr "まだ見つかっていない"
 
@@ -11687,7 +11699,7 @@ msgstr "%sの持ち物"
 msgid "TREASURES"
 msgstr "宝物"
 
-#: ui/treasure_shelf.gd:106 ui/treasure_shelf.gd:116
+#: ui/treasure_shelf.gd:106 ui/treasure_shelf.gd:116 ui/treasure_shelf.gd:125
 msgid "%d of %d found"
 msgstr "%d / %d 見つけた"
 
@@ -11695,19 +11707,23 @@ msgstr "%d / %d 見つけた"
 msgid "Left behind by others"
 msgstr "ほかの人たちの忘れもの"
 
-#: ui/treasure_shelf.gd:130
+#: ui/treasure_shelf.gd:122
+msgid "Turned up by the crew"
+msgstr "作業班が見つけたもの"
+
+#: ui/treasure_shelf.gd:139
 msgid "Nothing to show yet."
 msgstr "まだ何もない。"
 
-#: ui/treasure_shelf.gd:139
+#: ui/treasure_shelf.gd:149
 msgid "Found in %s"
 msgstr "%sで見つけた"
 
-#: ui/treasure_shelf.gd:158
+#: ui/treasure_shelf.gd:168
 msgid "Read the letter"
 msgstr "手紙を読む"
 
-#: ui/treasure_shelf.gd:211
+#: ui/treasure_shelf.gd:233
 msgid "%s, base %d"
 msgstr "%s、基地%d"
 

@@ -115,6 +115,15 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		row2.add_child(t2)
 		row2.add_child(UITheme.label(_t("%d of %d found") % [tally.x, tally.y], 14, UITheme.GREEN if tally.x >= tally.y else LABEL_COL))
 		_grid(lv, pid, others, 3 if roomy else 2, set_first, rebuild, high)
+	var turned_up: Vector2i = Treasures.crew_tally(pid)
+	if turned_up.x > 0:  # the row opens with the crew's first find
+		var row3 := HBoxContainer.new()
+		lv.add_child(row3)
+		var t3: Label = UITheme.label(_t("Turned up by the crew").to_upper(), 14, LABEL_COL)
+		t3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row3.add_child(t3)
+		row3.add_child(UITheme.label(_t("%d of %d found") % [turned_up.x, turned_up.y], 14, UITheme.GREEN if turned_up.x >= turned_up.y else LABEL_COL))
+		_grid(lv, pid, Treasures.crew(pid), 3 if roomy else 2, set_first, rebuild, high)
 	# Right: the chosen treasure.
 	var right := PanelContainer.new()
 	right.add_theme_stylebox_override("panel", _glass(16))
@@ -132,11 +141,12 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var have: bool = Treasures.is_found(selected)
 	rv.add_child(_turntable(str(d0.get("kind", "")), (Vector2(BIG.x, 320) if tall else BIG) if roomy and view.y >= 600.0 else Vector2(240, 130), have, 0.22))
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
-	var base: String = base_label(pid, int(d0.get("site", 0)), selected)
+	var base: String = base_label(pid, site_of(d0), selected)
 	if have:
 		if d0.has("owner"):
 			rv.add_child(UITheme.label(_t(str(d0["owner"])), 14, UITheme.CREAM))
-		rv.add_child(UITheme.label(_t("Found in %s") % base, 14, LABEL_COL))
+		if base != "":
+			rv.add_child(UITheme.label(_t("Found in %s") % base, 14, LABEL_COL))
 		var note := PanelContainer.new()
 		note.add_theme_stylebox_override("panel", UITheme.box(Color(0.93, 0.9, 0.82, 0.92), Color(0, 0, 0, 0), 0, 2, 12))
 		rv.add_child(note)
@@ -203,8 +213,20 @@ static func shelf_planets(here: String) -> Array[String]:
 	return out
 
 
-## A base's name, or "Ochre, base 2" on a world without named bases.
+## The base a find belongs to. What the crew turns up has none of its own: the base it lay near,
+## -1 as long as it has not turned up.
+static func site_of(d: Dictionary) -> int:
+	if d.has("site"):
+		return int(d["site"])
+	var spots: Variant = GameState.flags.get("treasure_spots")
+	var spot: Variant = (spots as Dictionary).get(str(d["id"])) if spots is Dictionary else null
+	return int((spot as Dictionary).get("hub", -1)) if spot is Dictionary else -1
+
+
+## A base's name, or "Ochre, base 2" on a world without named bases ("" for no base, -1).
 static func base_label(pid: String, site: int, id: String = "") -> String:
+	if site < 0:
+		return ""
 	var n: String = HubPlan.hub_name(pid, site)
 	if n == "" and id != "":
 		n = Treasures.place(id)  # the base's town name, once Lumi has been there
@@ -251,7 +273,7 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable, height: float =
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_l)
-	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0)), id), 14, LABEL_COL)
+	var where: Label = UITheme.label(base_label(pid, site_of(d), id), 14, LABEL_COL)
 	where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	where.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(where)
