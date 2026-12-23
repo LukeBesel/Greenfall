@@ -131,7 +131,7 @@ func _follow() -> void:
 		await _shot_once("listen%d" % part)
 	if part < 3 and _song._is_found(part) and _song._sunk < 0.3:
 		await _shot_once("rise%d" % part)
-	if part == 4 and float(_song._state["m"]) > 330.0:
+	if part == 4 and _song._moving > 5.0 and _song._sunk < 0.12:
 		await _shot_once("lead")
 	var press: float = 6.0
 	if left < press and (part in [0, 1, 2, 3, 6] or part == 4 and goal.distance_to((_song._on_lead(_song.bell_m(_song._next_bell())) as Transform3D).origin) < 8.0):
@@ -197,6 +197,9 @@ func _shot_once(name_: String) -> void:
 	if not _pictures() or _seen.has(name_):
 		return
 	_seen[name_] = true
+	var to: Vector3 = _song.whale.global_position if not name_.begins_with("listen") and not name_ == "bell" else _song._goal()
+	((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame((to - _lumi.global_position).slide(_lumi.up()).normalized())
+	await get_tree().process_frame
 	await _picture(name_)
 
 

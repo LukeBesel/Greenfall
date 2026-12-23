@@ -759,7 +759,7 @@ msgstr "Répare le pont du Wend"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Appuie sur {interact} au bout ouest du pont."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4331
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4333
 msgid "Find Parts in trash on the west bank."
 msgstr "Cherche des pièces dans les déchets sur la rive ouest."
 
@@ -1371,19 +1371,27 @@ msgstr ""
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:651
+#: planet/planets/tidewell/song_run.gd:650
+msgid "Wait until it comes up."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:652
+msgid "Stay beside it."
+msgstr ""
+
+#: planet/planets/tidewell/song_run.gd:653
 msgid "%s   cut the net"
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:651
+#: planet/planets/tidewell/song_run.gd:653
 msgid "Slowly."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:676
+#: planet/planets/tidewell/song_run.gd:678
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:744
+#: planet/planets/tidewell/song_run.gd:746
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr ""
 
@@ -3568,7 +3576,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "Ton équipe peut nettoyer et vendre des balles sans toi."
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4328 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4330 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "Un Haul Bug de la baie à robots peut aussi vendre tes balles."
 
@@ -3608,7 +3616,7 @@ msgstr "Ramasse des déchets en métal pour obtenir des pièces."
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "Ramasse du métal pour les pièces. Vends des balles pour les cubes."
 
-#: story/objectives.gd:1142 story/objectives.gd:4319
+#: story/objectives.gd:1142 story/objectives.gd:4321
 msgid "Keep cleaning."
 msgstr "Continue de nettoyer."
 
@@ -3616,7 +3624,7 @@ msgstr "Continue de nettoyer."
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "Tu as de quoi payer la propulsion. Aide ton équipe à nettoyer le prochain hexagone."
 
-#: story/objectives.gd:1165 story/objectives.gd:4329
+#: story/objectives.gd:1165 story/objectives.gd:4331
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Construis un Scoopie dans la baie à robots de %s."
 
@@ -3787,35 +3795,35 @@ msgstr "Suis le repère orange pour rentrer, vers la colonne de fumée."
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Rien à ramasser ici. Va là où il y a plus de déchets."
 
-#: story/objectives.gd:4275
+#: story/objectives.gd:4277
 msgid "Fly to Garden Row"
 msgstr "Vole vers l'Allée des Jardins"
 
-#: story/objectives.gd:4276
+#: story/objectives.gd:4278
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Prends ta fusée pour l'Allée des Jardins. L'éolienne de pompage a une bobine de sustentation de rechange."
 
-#: story/objectives.gd:4286
+#: story/objectives.gd:4288
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Nettoie ici ou vole vers %s pour réveiller une autre base."
 
-#: story/objectives.gd:4397 story/objectives.gd:4469 story/waypoint_badge.gd:121
+#: story/objectives.gd:4399 story/objectives.gd:4471 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4419
+#: story/objectives.gd:4421
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "Le repère doré te guide vers %s. Les indices vert menthe des engrenages et roses des CD sont facultatifs."
 
-#: story/objectives.gd:4458
+#: story/objectives.gd:4460
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Tu es à mi-chemin, Lumi. Ton équipe a vendu un chargement à la base."
 
-#: story/objectives.gd:4462
+#: story/objectives.gd:4464
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Tu es à mi-chemin, Lumi. Je t'entends toujours."
 
-#: story/objectives.gd:4468 ui/rocket_picker.gd:182
+#: story/objectives.gd:4470 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f km"
 

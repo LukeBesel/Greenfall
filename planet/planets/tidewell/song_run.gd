@@ -360,7 +360,7 @@ func _dress_bell(n: Node3D, k: int) -> void:
 
 func _put_net(n: Node3D) -> void:
 	n.global_position = _alongside()
-	_use(n, float(cfg["cut_m"]), _net_words, _cut, func() -> bool: return part_now() == 3 and _drag_left <= 0.0)
+	_use(n, float(cfg["cut_m"]), _net_words, _cut, func() -> bool: return part_now() == 3)
 
 
 func _put_quay(n: Node3D) -> void:
@@ -393,8 +393,8 @@ func _listen(k: int, delta: float) -> void:
 	if _gauge == null:
 		_gauge = Props.song_buoy()
 		mail.boat.add_child(_gauge)
-		_gauge.position = Vector3(0.0, 0.55, -2.9)
-		_gauge.scale = Vector3.ONE * 0.5
+		_gauge.position = Vector3(0.72, 0.75, -2.5)
+		_gauge.scale = Vector3.ONE * 0.55
 	_gauge.visible = mail.boat.aboard
 	Props.set_loud(_gauge, _loud(m))
 	if not _is_found(k) and m < float(cfg["found_m"]):
@@ -647,7 +647,9 @@ func _alongside() -> Vector3:
 
 func _net_words() -> String:
 	if _shy_t > 0.0 or _sunk > 0.4:
-		return ""
+		return tr("Wait until it comes up.")
+	if _drag_left > 0.0:
+		return tr("Stay beside it.")
 	return tr("%s   cut the net") % "E" if _slow() else tr("Slowly.")
 
 
@@ -775,7 +777,7 @@ func _farewell(delta: float) -> void:
 	var end: Transform3D = _on_lead(_lead.length_m())
 	var p: Vector3 = mail.boat.lumi.global_position
 	var up: Vector3 = p.normalized()
-	var meet: Vector3 = end.origin - end.basis.z * 95.0
+	var meet: Vector3 = end.origin - end.basis.z * 55.0
 	for beat: Array in [[1.0, _answers.bind(meet)], [6.0, _answers.bind(meet)], [9.0, whale.blow], [14.5, _other.blow], [17.0, whale.breach]]:
 		if was < float(beat[0]) and _deep_t >= float(beat[0]):
 			(beat[1] as Callable).call()
@@ -927,8 +929,10 @@ func trail_target() -> Variant:
 	if not mail.boat.aboard:
 		return mail.boat.global_position
 	var now: int = part_now()
-	if now < PLACES and not _is_found(now) and not _helps() or _deep_t >= 0.0:
+	if now < PLACES and not _is_found(now) and not _helps():
 		return null  # he listens for it
+	if _deep_t >= 0.0:
+		return whale.global_position
 	return _goal()
 
 
@@ -946,6 +950,8 @@ func trail_way() -> Variant:
 ## The point to steer for now, over open water.
 func way_to_goal() -> Vector3:
 	var p: Vector3 = mail.boat.lumi.global_position
+	if _deep_t >= 0.0:
+		return p  # he looks on
 	var to: Vector3 = _goal()
 	if p.distance_to(to) < 40.0:
 		return to
