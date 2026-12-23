@@ -108,6 +108,16 @@ So it got slower while it drew less. That points to script time and not to drawi
 4. Bales run on every physics step, also when parked (`junk_cube.gd:124`).
 5. The autosave every 60 seconds loops over all 163,842 tiles (`sphere_field.gd:1043`).
 
+### For job 8: the Sled Post at far bases, plan ready
+
+It waits for PR 186. **Nothing is built yet.** From reading d29a0530 and `team/base-upgrades`:
+
+- **PR 186 does not merge cleanly into team/lead now** (tried without touching any branch): conflicts in `ui/bench_lists.gd` and all files in `locale/`.
+- **Where the work is:** mostly `planet/sites/far_yard.gd` and `systems/camp/sled_post.gd`, plus a price and one line in `data/builds.json`. The call itself needs no change, and old saves need no conversion.
+- **One trap:** `systems/camp/sled_post.gd:39` compares only the name of what was built. With several posts, building the one at home would make every far post appear.
+- **Question for the lead:** may I change `systems/camp/`, `data/builds.json` and `planet/sites/far_yard.gd` once PR 186 is merged? They are on the leave-alone list, and the list does not say when that ends.
+- **Tidewell, to check:** the decks there stand 0.75 m above the ground, but a called sled lands at ground height, so it may end up under the deck. That code is in `player/`.
+
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
 **Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
