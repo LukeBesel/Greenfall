@@ -380,7 +380,7 @@ class Kit:
 ## up a post needs about three times that to put the same light on the ground.
 ## The beat of a base coming alive when its workbench is fixed (the sound track times its cue to it):
 ## from the bench snapping upright, FIX_DARK_S of dark, then PowerFx.STUTTER (0.65 s: on 0.06, off
-## 0.12, dim 0.05, off 0.30, on 0.04, dim 0.08), steady light from 1.15 s.
+## 0.12, dim 0.05, off 0.30, then on), all of the base alight from 1.15 s.
 const FIX_DARK_S: float = 0.5
 static var events: YardLight = YardLight.new()
 
@@ -492,7 +492,8 @@ static func set_powered(root: Node, on: bool) -> void:
 
 
 ## The "it comes back on" moment for a Kit build (world3's stutter, planet/power_fx.gd): after
-## `delay` s a spark, a few stutters, then steady light.
+## `delay` s a spark, a few stutters (one fade when it is not its turn: PowerFx.may_stutter), then
+## steady light.
 ## quiet: no spark and no "clunk" of its own (the workbench's beat has one sound: Audio "bench_on").
 static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool = false) -> void:
 	if host == null or node == null:
@@ -506,6 +507,12 @@ static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool =
 		if node is Node3D and (node as Node3D).is_inside_tree():
 			Vfx.burst("sparkle", (node as Node3D).global_position + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.5), 0.4)
 		Audio.play("clunk", randf_range(1.6, 2.0), -14.0))
+	if not PowerFx.may_stutter(delay):
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(node):
+				set_powered(node, true)
+				_fade_lights(node))
+		return
 	for s: Array in PowerFx.STUTTER:
 		var on: bool = float(s[0]) > 0.5
 		tw.tween_callback(func() -> void:
@@ -513,6 +520,18 @@ static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool =
 				set_powered(node, on))
 		if float(s[1]) > 0.0:
 			tw.tween_interval(float(s[1]))
+
+
+## The lights under a lamp that was just switched on come up from dark (its glass is lit at once: the
+## Kit's lamps share their materials).
+static func _fade_lights(node: Node) -> void:
+	var list: Array[Node] = node.find_children("*", "Light3D", true, false)
+	if node is Light3D:
+		list.append(node)
+	for n: Node in list:
+		var l := n as Light3D
+		if l.visible and l.is_inside_tree() and l.has_meta("yard_light"):
+			l.create_tween().tween_property(l, "light_energy", l.light_energy, PowerFx.FADE_S).from(0.0)
 
 
 ## Re-paints every Kit mesh under `root` at a new wear (broken -> repaired): a new kit state.

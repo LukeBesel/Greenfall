@@ -171,19 +171,28 @@ func _physics_process(delta: float) -> void:
 	for i: int in _drums.size():
 		_drums[i].rotation.x = wrapf(_drums[i].rotation.x + delta * _drum_spin * (1.0 if i == 0 else -1.0), -PI, PI)  # [O060]
 	_glow = lerpf(_glow, 1.0 if _cur else 0.25, clampf(delta * (1.5 if _cur else 0.4), 0.0, 1.0))
-	var flicker: float = 0.85 + 0.15 * sin(_clock * 17.0) * sin(_clock * 5.3)
+	var calm: bool = Settings.calm_light()
+	var flicker: float = furnace_flicker(_clock, calm)
 	if _glow_mat:
 		_glow_mat.emission_energy_multiplier = 1.0 + _glow * 5.0 * flicker
 	if _glow_light:
 		_glow_light.light_energy = 0.3 + _glow * 2.2 * flicker
 	if _beacon:
-		_beacon.emission_energy_multiplier = (3.0 + 2.0 * sin(_clock * 10.0)) if busy() else 0.5
+		_beacon.emission_energy_multiplier = beacon_energy(_clock, calm) if busy() else 0.5
 	_steam_t -= delta
 	if _steam_t <= 0.0:
 		_steam_t = 0.5 if _cur else 2.6
 		Vfx.burst("steam", to_global(Vector3(-1.55, 3.55, -0.3)), Color(0.92, 0.92, 0.95, 0.35 if _cur else 0.18), 0.35 if _cur else 0.15)
 	if _cur:
 		_work(delta)
+
+
+static func furnace_flicker(t: float, calm: bool) -> float:
+	return 0.85 if calm else 0.85 + 0.15 * sin(t * 17.0) * sin(t * 5.3)
+
+
+static func beacon_energy(t: float, calm: bool) -> float:
+	return 3.0 if calm else 3.0 + 2.0 * sin(t * 10.0)
 
 
 func _set_active(c: JunkCube, elapsed: float) -> void:
