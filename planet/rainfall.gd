@@ -34,6 +34,11 @@ var _ice: bool = false
 var _mat: StandardMaterial3D
 var _snow_mat: ShaderMaterial
 var _held: bool = false
+# A planet's own rain (data/globe_skies/<planet>.json "weather"): "rain_tint" [r, g, b] over the
+# day's pale drops, "rain_soft" 0..1 how strong they show, "rain_fall" times the usual speed.
+var _tint := Color.WHITE
+var _soft: float = 1.0
+var _fall: float = 1.0
 
 
 static func attach(world: Node, p_sky: SkyDirector, p_ground: ShaderMaterial = null) -> Rainfall:
@@ -43,6 +48,10 @@ static func attach(world: Node, p_sky: SkyDirector, p_ground: ShaderMaterial = n
 	r.name = "Rainfall"
 	r.sky = p_sky
 	r._ice = p_sky.planet_sky.get("weather", {}).get("precipitation") == "snow"
+	var wx: Dictionary = p_sky.planet_sky.get("weather", {})
+	r._tint = SkyDirector._col(wx.get("rain_tint"), Color.WHITE)
+	r._soft = float(wx.get("rain_soft", 1.0))
+	r._fall = clampf(float(wx.get("rain_fall", 1.0)), 0.5, 1.5)
 	world.add_child(r)
 	if DevHooks.has("rain"):
 		r._held = true
@@ -119,8 +128,8 @@ func _process(delta: float) -> void:
 		return
 	# Lit by the sky it falls from: pale by day, a dim blue at night.
 	# (Looked at by night: at the day's strength the streaks read as beams of light.)
-	var c: Color = Color(0.86, 0.9, 0.95).lerp(Color(0.36, 0.42, 0.58), 1.0 - sky.daylight)
-	var alpha := ALPHA * amount * lerpf(0.7, 1.0, sky.daylight)
+	var c: Color = (Color(0.86, 0.9, 0.95) * _tint).lerp(Color(0.36, 0.42, 0.58), 1.0 - sky.daylight)
+	var alpha := ALPHA * _soft * amount * lerpf(0.7, 1.0, sky.daylight)
 	_mat.albedo_color = Color(c.r, c.g, c.b, alpha * (0.35 if Settings.reduced_motion else 1.0))
 
 
@@ -128,7 +137,7 @@ func _build() -> void:
 	drops = CPUParticles3D.new()
 	drops.name = "Flakes" if _ice else "Drops"
 	drops.amount = (360 if Settings.quality <= 0 else FLAKES) if _ice else DROPS
-	drops.lifetime = 6.8 if _ice else BOX.y * 2.0 / FALL_MPS
+	drops.lifetime = 6.8 if _ice else BOX.y * 2.0 / (FALL_MPS * _fall)
 	drops.preprocess = drops.lifetime if _held else 0.0
 	drops.local_coords = false
 	drops.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
@@ -148,8 +157,8 @@ func _build() -> void:
 		drops.emission_box_extents = Vector3(BOX.x, 0.5, BOX.z)
 		drops.direction = Vector3(0.06, -1.0, 0.02)
 		drops.spread = 1.5
-		drops.initial_velocity_min = FALL_MPS * 0.9
-		drops.initial_velocity_max = FALL_MPS * 1.1
+		drops.initial_velocity_min = FALL_MPS * _fall * 0.9
+		drops.initial_velocity_max = FALL_MPS * _fall * 1.1
 		drops.mesh = _streak_mesh()
 	drops.gravity = Vector3.ZERO
 	drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

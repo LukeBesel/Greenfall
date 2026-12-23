@@ -34,7 +34,7 @@ var left: float = 0.0  # seconds until it leaves, or until the next one comes
 ## How healed the weather is, 0..1: the planet's cleaned share, with a little of the land round Lumi.
 var clean: float = 0.0
 # What the layers share each frame.
-var walked := Vector3.ZERO   # how far the camera has moved in the layers' own axes
+var moved := Vector3.ZERO    # how far the camera moved this frame, in the layers' own axes
 var clock: float = 0.0
 var ground_y: float = -3.0
 var light := Color.WHITE
@@ -141,6 +141,15 @@ static func fits(when: String, daylight: float, time_of_day: float, wet: float, 
 	return true
 
 
+## Whether this spell suits the hour. "sun_height" [from, to] (sine of the sun's height), if given,
+## stands for the hour in "when": far from the equator the sun is low much of the day.
+func _hour_fits(s: Dictionary, wet: float, shower: float) -> bool:
+	if s.has("sun_height") and sky.sun and sky.player_fn.is_valid():
+		var h: float = sky.sun.global_basis.z.dot((sky.player_fn.call() as Vector3).normalized())
+		return h >= float(s["sun_height"][0]) and h <= float(s["sun_height"][1])
+	return fits(str(s.get("when", "any")), sky.daylight, sky.time_of_day, wet, shower)
+
+
 ## How likely a spell is on a planet this healed.
 static func weight_of(s: Dictionary, p_clean: float) -> float:
 	var w: float = float(s.get("weight", 1.0))
@@ -163,7 +172,7 @@ func _pick() -> String:
 		var w: float = weight_of(s, clean)
 		if shower > 0.3 and not bool(s.get("with_rain", false)):
 			continue
-		if w > 0.0 and fits(str(s.get("when", "any")), sky.daylight, sky.time_of_day, wet, shower):
+		if w > 0.0 and _hour_fits(s, wet, shower):
 			can.append(s)
 			total += w
 	var at: float = _rng.randf() * total
@@ -212,7 +221,7 @@ func turn(delta: float) -> void:
 		strength = move_toward(strength, 1.0, delta / EASE_S)
 		# An evening's spell doesn't stay on into noon.
 		var hour: String = str(_spells[spell].get("when", "any"))
-		if hour in ["day", "night", "low_sun"] and strength >= 1.0 and not fits(hour, sky.daylight, sky.time_of_day, 0.0, 0.0):
+		if hour in ["day", "night", "low_sun"] and strength >= 1.0 and not _hour_fits(_spells[spell], 0.0, 0.0):
 			left = minf(left, 5.0)
 		elif raining() > 0.3 and not bool(_spells[spell].get("with_rain", false)):
 			left = minf(left, 0.0)  # a shower takes over
@@ -304,10 +313,10 @@ func _follow(delta: float) -> void:
 	var up := e.normalized()
 	if _eye == Vector3.ZERO or _eye.distance_squared_to(e) > 40000.0:  # the first frame, or a flight
 		_axes = SphereGrid.frame(e)
+		moved = Vector3.ZERO
 	else:
 		_axes = (Basis(Quaternion(_axes.y, up)) * _axes).orthonormalized()
-		walked += _axes.inverse() * (e - _eye)
-	walked = Vector3(fposmod(walked.x, 7200.0), fposmod(walked.y, 7200.0), fposmod(walked.z, 7200.0))
+		moved = _axes.inverse() * (e - _eye)
 	_eye = e
 	global_transform = Transform3D(_axes, e)
 	if not Settings.reduced_motion:

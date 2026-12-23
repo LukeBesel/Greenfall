@@ -292,6 +292,9 @@ void sky() {
 			*(1.0-rain)*(0.48+0.52*night_seeing());
 	}
 	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift);
+	if (!AT_CUBEMAP_PASS) {
+		col = tide_rainbow(col, d, e, s1e);  // Tidewell, after rain
+	}
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	// The harbour palette and cloud rims are painted for the display.
 	// Restore contrast under linear lighting. Preserve the fog seam,

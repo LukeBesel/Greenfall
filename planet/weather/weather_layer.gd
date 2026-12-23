@@ -16,6 +16,8 @@ var mat: ShaderMaterial
 var amount: float = 0.0
 var box := Vector3.ONE
 var _travel := Vector3.ZERO
+var _walked := Vector3.ZERO  # how far the camera has moved, wrapped to this layer's own box
+var _above: float = -1.0
 var _tint := Color.WHITE
 var _tint_b := Color.WHITE
 var _tint_clean := Color.WHITE
@@ -49,6 +51,7 @@ func _build(id: String) -> void:
 		mat.shader = load(str(cfg["shader"]))
 	var b: Array = cfg.get("box", [45, 1, 45] if veil else [12, 6, 12])
 	box = Vector3(b[0], b[1], b[2])
+	_above = float(cfg.get("above", -1.0))
 	mat.set_shader_parameter("box", box)
 	# Plain numbers of the shader, by name.
 	for k: String in ["size", "stretch", "sway", "sway_speed", "shape", "glow", "glint", "clear_m", "ribbon", "rise"]:
@@ -107,7 +110,12 @@ func step(delta: float, p_amount: float, gust: float, clean: float, w: PlanetWea
 		_send_slow(gust, clean, w)
 	_travel += _drift * delta
 	mat.set_shader_parameter(&"travel", _travel)
-	mat.set_shader_parameter(&"anchor", w.walked.posmodv(box * 2.0))
+	_walked = (_walked + w.moved).posmodv(box * 2.0)
+	if _above >= 0.0:  # the box keeps to the ground, this many metres over it, not to the camera
+		position.y = w.ground_y + _above
+		mat.set_shader_parameter(&"anchor", (_walked + Vector3(0.0, w.ground_y, 0.0)).posmodv(box * 2.0))
+	else:
+		mat.set_shader_parameter(&"anchor", _walked)
 	mat.set_shader_parameter(&"clock", w.clock)
 	if veil and absf(w.ground_y - _ground_sent) > 0.002:
 		_ground_sent = w.ground_y
