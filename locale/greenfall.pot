@@ -745,71 +745,71 @@ msgstr ""
 msgid "Lake"
 msgstr ""
 
-#: planet/bellford/bellford.gd:167
+#: planet/bellford/bellford.gd:168
 msgid "West Bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:168
+#: planet/bellford/bellford.gd:169
 msgid "East Bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:222
+#: planet/bellford/bellford.gd:223
 msgid "Rocket parts recovered from both banks."
 msgstr ""
 
-#: planet/bellford/bellford.gd:237
+#: planet/bellford/bellford.gd:238
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr ""
 
-#: planet/bellford/bellford.gd:339
+#: planet/bellford/bellford.gd:340
 msgid "Repair the Wend Bridge"
 msgstr ""
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:341
 msgid "Use {interact} at the west end of the bridge."
 msgstr ""
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4444
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4444
 msgid "Find Parts in trash on the west bank."
 msgstr ""
 
-#: planet/bellford/bellford.gd:341
+#: planet/bellford/bellford.gd:342
 msgid "The controls are at the west end. Fix the bridge so your crew can cross."
 msgstr ""
 
-#: planet/bellford/bellford.gd:349 planet/bellford/bellford.gd:578
+#: planet/bellford/bellford.gd:350 planet/bellford/bellford.gd:579
 msgid "Clean the west bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:349
+#: planet/bellford/bellford.gd:350
 msgid "Clean the east bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:350
+#: planet/bellford/bellford.gd:351
 msgid "Clean hexes with your crew to find rocket parts."
 msgstr ""
 
-#: planet/bellford/bellford.gd:355
+#: planet/bellford/bellford.gd:356
 msgid "Clean hexes near your base to reach the bridge controls."
 msgstr ""
 
-#: planet/bellford/bellford.gd:356
+#: planet/bellford/bellford.gd:357
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr ""
 
-#: planet/bellford/bellford.gd:358
+#: planet/bellford/bellford.gd:359
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2696 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2696 systems/glim/glim_guide.gd:517
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr ""
 
-#: planet/bellford/bellford.gd:583
+#: planet/bellford/bellford.gd:584
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr ""
 
-#: planet/bellford/bellford.gd:605
+#: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr ""
 
@@ -3223,70 +3223,74 @@ msgstr ""
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:459
+#: planet/sites/hub_purpose.gd:461
 msgid "%s grows: level %d."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:526
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:525
+#: planet/sites/hub_purpose.gd:529
 msgid "%s · about %.1f hexes/min total"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:530
+#: planet/sites/hub_purpose.gd:534
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:552
+#: planet/sites/hub_purpose.gd:556
+msgid "All clean. The crew is waiting for you."
+msgstr ""
+
+#: planet/sites/hub_purpose.gd:558
 msgid "Home: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:554
+#: planet/sites/hub_purpose.gd:560
 msgid "Awake: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:556 ui/rocket_picker.gd:221
+#: planet/sites/hub_purpose.gd:562 ui/rocket_picker.gd:221
 msgid "New"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:559
+#: planet/sites/hub_purpose.gd:565
 msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:580 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
+#: planet/sites/hub_purpose.gd:586 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
 #: ui/globe_view.gd:887 ui/goals_page.gd:485 ui/system_map.gd:942
 msgid "%d of %d bases clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:583
+#: planet/sites/hub_purpose.gd:589
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:585 ui/hud.gd:550
+#: planet/sites/hub_purpose.gd:591 ui/hud.gd:550
 msgid "%s   %s%% CLEAN"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:719
+#: planet/sites/hub_purpose.gd:725
 msgid "This base is awake. Next: fly to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:726 tools/ui_audit_run.gd:907
+#: planet/sites/hub_purpose.gd:732 tools/ui_audit_run.gd:907
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1072
+#: planet/sites/hub_purpose.gd:1078
 msgid "100% restored"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1079
+#: planet/sites/hub_purpose.gd:1085
 msgid "%s · Base areas · %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1089
+#: planet/sites/hub_purpose.gd:1095
 msgid "%s  ·  the %s"
 msgstr ""
 
@@ -3484,7 +3488,7 @@ msgstr ""
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1718
+#: player/patch.gd:1721
 msgid "Found: %s"
 msgstr ""
 
@@ -4430,11 +4434,11 @@ msgstr ""
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1297
+#: scenes/slice_orbit.gd:1309
 msgid "The radio is by the workbench now, out of the way."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1458 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -4646,6 +4650,18 @@ msgstr ""
 
 #: story/crew_finds.gd:320
 msgid "%d m %s"
+msgstr ""
+
+#: story/duck_convoy.gd:284
+msgid "E   wake the duck"
+msgstr ""
+
+#: story/duck_convoy.gd:284
+msgid "E   squeeze a duck"
+msgstr ""
+
+#: story/duck_convoy.gd:733
+msgid "E   greet the ducks"
 msgstr ""
 
 #: story/egg_props.gd:187
@@ -5265,7 +5281,7 @@ msgstr ""
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr ""
 
-#: story/objectives.gd:1694 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
+#: story/objectives.gd:1694 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr ""
 
@@ -5486,6 +5502,19 @@ msgstr ""
 
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
+msgstr ""
+
+#. a hand-painted banner, hung upside down by robots. Short.
+#: story/town_evening_props.gd:285
+msgid "WELCOME HOME"
+msgstr ""
+
+#: story/town_evenings.gd:173
+msgid "%s is finished. The crew is waiting by the %s."
+msgstr ""
+
+#: story/town_evenings.gd:174
+msgid "%s is finished. The crew is waiting near the pad."
 msgstr ""
 
 #: story/treasures.gd:351 tools/walk_treasures.gd:182
@@ -7034,7 +7063,7 @@ msgstr ""
 msgid "Your map pin stays put."
 msgstr ""
 
-#: systems/camp/bot_bay.gd:129 ui/hud.gd:872
+#: systems/camp/bot_bay.gd:132 ui/hud.gd:872
 msgid "E   open the Bot Bay"
 msgstr ""
 
@@ -13516,6 +13545,50 @@ msgstr ""
 msgid "Well, not now."
 msgstr ""
 
+#: data/banter.json:moments[bin_burp].beats[0].lumi data/street_wakes.json:moments[hydrant].lumi
+msgid "Bless you."
+msgstr ""
+
+#: data/banter.json:moments[bin_spit].beats[0].juno
+msgid "The bin gave one back."
+msgstr ""
+
+#: data/banter.json:moments[bin_spit].beats[1].lumi
+msgid "It was being polite."
+msgstr ""
+
+#: data/banter.json:moments[bin_lick].beats[0].juno
+msgid "The bin just licked its rim clean."
+msgstr ""
+
+#: data/banter.json:moments[bin_lick].beats[1].lumi
+msgid "I'd do that too, if I had a tongue."
+msgstr ""
+
+#: data/banter.json:moments[receipt].beats[0].juno
+msgid "The scale printed a receipt. What does it say?"
+msgstr ""
+
+#: data/banter.json:moments[receipt].beats[1].lumi
+msgid "'Heavy.'"
+msgstr ""
+
+#: data/banter.json:moments[bay_claw].beats[0].juno
+msgid "Something waved at us from inside the bay."
+msgstr ""
+
+#: data/banter.json:moments[bay_claw].beats[1].lumi
+msgid "I waved back."
+msgstr ""
+
+#: data/banter.json:moments[drawer_duck].beats[0].lumi
+msgid "There's a duck in the drawer."
+msgstr ""
+
+#: data/banter.json:moments[drawer_duck].beats[1].juno
+msgid "Close it. He's working."
+msgstr ""
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr ""
@@ -15286,6 +15359,54 @@ msgstr ""
 
 #: data/designs.json:designs[patch].unlock.any[1].unit
 msgid "Mk"
+msgstr ""
+
+#: data/ducks.json:sights[queue].toast
+msgid "Five ducks at a bus stop. They think it is running late."
+msgstr ""
+
+#: data/ducks.json:sights[foreman].toast
+msgid "One duck has the hard hat. The others do what it says."
+msgstr ""
+
+#: data/ducks.json:sights[gnomes].toast
+msgid "Four gnomes and one duck in a hat. The gnomes have not noticed."
+msgstr ""
+
+#: data/ducks.json:sights[wall].toast
+msgid "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."
+msgstr ""
+
+#: data/ducks.json:sights[meeting].toast
+msgid "A meeting. Every duck was for it. Nobody wrote down what it was."
+msgstr ""
+
+#: data/ducks.json:sights[boot].toast
+msgid "The smallest duck, asleep in a boot. Something is coming to fetch it."
+msgstr ""
+
+#: data/ducks.json:chats.heard[0].juno
+msgid "Did you hear that?"
+msgstr ""
+
+#: data/ducks.json:chats.heard[1].lumi
+msgid "It squeaked. It wasn't me."
+msgstr ""
+
+#: data/ducks.json:chats.count[0].juno
+msgid "One, two, six, four... hold still."
+msgstr ""
+
+#: data/ducks.json:chats.count[1].juno
+msgid "Eleven. Definitely eleven."
+msgstr ""
+
+#: data/ducks.json:chats.count[2].lumi
+msgid "Forty-eight. And one late."
+msgstr ""
+
+#: data/ducks.json:chats.home[0].juno
+msgid "They live here now. Eleven. I told you."
 msgstr ""
 
 #: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
@@ -19031,6 +19152,182 @@ msgstr ""
 msgid "Restore rocket guidance"
 msgstr ""
 
+#: data/odd_finds.json:finds[trophy].line
+msgid "Second place. I wonder what the winner threw away."
+msgstr ""
+
+#: data/odd_finds.json:finds[boot_10].line
+msgid "Boot number ten. Left."
+msgstr ""
+
+#: data/odd_finds.json:finds[boot_11].line
+msgid "Boot eleven. Left. I checked twice."
+msgstr ""
+
+#: data/odd_finds.json:finds[boot_12].line
+msgid "Boot twelve. Left. Somebody out there only hops."
+msgstr ""
+
+#: data/odd_finds.json:finds[boot_right].line
+msgid "Wait. This one bends the other way."
+msgstr ""
+
+#: data/odd_finds.json:finds[umbrella].line
+msgid "It still opens. It was just waiting to be asked."
+msgstr ""
+
+#: data/odd_finds.json:finds[clock].line
+msgid "Good morning. You're about three hundred years late."
+msgstr ""
+
+#: data/odd_finds.json:finds[key].line
+msgid "That saves me trying it."
+msgstr ""
+
+#: data/odd_finds.json:finds[chicken].line
+msgid "It has one opinion, and it's loud."
+msgstr ""
+
+#: data/odd_finds.json:finds[card].line
+msgid "Happy birthday. To whoever is nearest."
+msgstr ""
+
+#: data/odd_finds.json:finds[jar].line
+msgid "Spare air. I'll keep it, just in case."
+msgstr ""
+
+#: data/odd_finds.json:finds[cone].line
+msgid "For very small road works."
+msgstr ""
+
+#: data/odd_finds.json:finds[globe].line
+msgid "The city in here is cleaner than mine."
+msgstr ""
+
+#: data/odd_finds.json:finds[remote].line
+msgid "It works a street lamp somewhere. Sorry, whoever that was."
+msgstr ""
+
+#: data/odd_finds.json:finds[glove].line
+msgid "A left glove. Juno has no hands. Juno wants it."
+msgstr ""
+
+#: data/odd_finds.json:finds[wet_paint].line
+msgid "It is, though. Still."
+msgstr ""
+
+#: data/odd_finds.json:finds[frame].line
+msgid "The founder looks very comfortable."
+msgstr ""
+
+#: data/odd_finds.json:finds[door].line
+msgid "I knocked. You never know."
+msgstr ""
+
+#: data/odd_finds.json:finds[dice].line
+msgid "Nothing but sixes. Somebody had a very good year."
+msgstr ""
+
+#: data/odd_finds.json:finds[page].line
+msgid "Step 40: 'Now turn it the right way up.'"
+msgstr ""
+
+#: data/odd_finds.json:finds[toy].line
+msgid "He's shorter than me. I've waited a long time for this."
+msgstr ""
+
+#: data/odd_finds.json:finds[bell].line
+msgid "I rang it. Then I came. I'm the service."
+msgstr ""
+
+#: data/odd_finds.json:finds[bulb].line
+msgid "It lights up when I hold it. I'm not asking why."
+msgstr ""
+
+#: data/odd_finds.json:finds[plant].line
+msgid "The only plant that never gave up. It's plastic."
+msgstr ""
+
+#: data/odd_finds.json:pair.line
+msgid "A left and a right. Somebody will be so pleased."
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "LOST AND FOUND"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "SIZE 42. TAKE THEM."
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "LEFT"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "RIGHT"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "2ND PLACE"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "NOT THIS ONE"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "SPARE AIR"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "WET PAINT"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "OUR FOUNDER"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "PAGE 9 OF 9"
+msgstr ""
+
+#: data/odd_finds.json:painted.words
+msgid "RING FOR SERVICE"
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[quack].line
+msgid "There's no duck in there. I'm almost sure."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[tick].line
+msgid "It's ticking. Something in there is still on time."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[hat].line
+msgid "Somebody in there is wearing a hat."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[umbrella].line
+msgid "This one packed for rain."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[teddy].line
+msgid "It waved. I waved back."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[mew].line
+msgid "It said meow. I'll put it down gently."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[round].line
+msgid "Look at those corners. I made those."
+msgstr ""
+
+#: data/odd_finds.json:bales.kinds[hum].line
+msgid "It knows the tune. I didn't teach it that."
+msgstr ""
+
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"
 msgstr ""
@@ -21595,6 +21892,72 @@ msgstr ""
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr ""
 
+#: data/road_folk.json:folk.gnome.prompt
+msgid "E   Take the gnome along"
+msgstr ""
+
+#: data/road_folk.json:folk.gnome.take[0].juno
+msgid "He's been waiting since before the roads closed."
+msgstr ""
+
+#: data/road_folk.json:folk.gnome.take[1].lumi
+msgid "Then he must be in a hurry."
+msgstr ""
+
+#: data/road_folk.json:folk.gnome.home[0].juno
+msgid "The gnome says this is his stop."
+msgstr ""
+
+#: data/road_folk.json:folk.gnome.home[1].lumi
+msgid "He never said a word."
+msgstr ""
+
+#: data/road_folk.json:folk.gnome.home[2].juno
+msgid "He's shy."
+msgstr ""
+
+#: data/road_folk.json:folk.scarecrow.say[0].juno
+msgid "It's supposed to scare the crows."
+msgstr ""
+
+#: data/road_folk.json:folk.scarecrow.say[1].lumi
+msgid "Does it know that?"
+msgstr ""
+
+#: data/road_folk.json:folk.scarecrow.say[2].juno
+msgid "Nobody has the heart to tell it."
+msgstr ""
+
+#: data/road_folk.json:folk.phone.say[0].lumi
+msgid "It's never for me."
+msgstr ""
+
+#: data/road_folk.json:folk.signs.others[0].front
+msgid ""
+"MORE LIKE\n"
+"{farther}"
+msgstr ""
+
+#: data/road_folk.json:folk.signs.others[0].back
+msgid "ROUGHLY"
+msgstr ""
+
+#: data/road_folk.json:folk.signs.others[1].front
+msgid ""
+"THIS SIGN\n"
+"IS NEW HERE"
+msgstr ""
+
+#: data/road_folk.json:folk.signs.others[1].back
+msgid ""
+"I ONLY JUST\n"
+"GOT HERE"
+msgstr ""
+
+#: data/road_folk.json:folk.robot.say[0].lumi
+msgid "I hope it packed a spare key."
+msgstr ""
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr ""
@@ -23839,6 +24202,50 @@ msgstr ""
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr ""
 
+#: data/street_wakes.json:moments[pigeons].juno
+msgid "It gave me a button. I'm keeping it."
+msgstr ""
+
+#: data/street_wakes.json:moments[pigeons].lumi
+msgid "A button. For me?"
+msgstr ""
+
+#: data/street_wakes.json:moments[light].juno
+msgid "There hasn't been a car in years. He's still waiting."
+msgstr ""
+
+#: data/street_wakes.json:moments[light].alone.lumi
+msgid "It's red. I suppose I wait."
+msgstr ""
+
+#: data/street_wakes.json:moments[tune].juno
+msgid "Nobody lives there. So who closed the curtain?"
+msgstr ""
+
+#: data/street_wakes.json:moments[tune].lumi
+msgid "Nobody lives there. Do they?"
+msgstr ""
+
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr ""
+
+#: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
+msgid "That spot is taken, then."
+msgstr ""
+
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr ""
+
+#: data/street_wakes.json:sign.label
+msgid "SORRY"
+msgstr ""
+
+#: data/street_wakes.json:sign.text
+msgid "WE ARE OPEN"
+msgstr ""
+
 #: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
 #: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group
 msgid "Colours"
@@ -24147,6 +24554,144 @@ msgstr ""
 
 #: data/telescope.json:desc
 msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
+msgstr ""
+
+#: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
+#: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt
+#: data/town_evenings.json:towns.lake_light.prompt
+msgid "E   Join the party"
+msgstr ""
+
+#: data/town_evenings.json:towns.landing_yard.juno
+msgid "They hung the welcome sign themselves. Nobody tell them."
+msgstr ""
+
+#: data/town_evenings.json:towns.landing_yard.half
+msgid "Half of Landing Yard is clean, and somebody did the washing. It's one sock."
+msgstr ""
+
+#: data/town_evenings.json:towns.landing_yard.caption
+msgid "Landing Yard. The sign is fine."
+msgstr ""
+
+#: data/town_evenings.json:towns.garden_row.juno
+msgid "The turnip won first prize. It was the only one that entered."
+msgstr ""
+
+#: data/town_evenings.json:towns.garden_row.half
+msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
+msgstr ""
+
+#: data/town_evenings.json:towns.garden_row.caption
+msgid "Garden Row. First prize, turnip."
+msgstr ""
+
+#: data/town_evenings.json:towns.gantry_works.juno
+msgid "One cupcake, one crane, six safety checks."
+msgstr ""
+
+#: data/town_evenings.json:towns.gantry_works.half
+msgid "Overalls on the line at Gantry Works. Nobody here has legs."
+msgstr ""
+
+#: data/town_evenings.json:towns.gantry_works.caption
+msgid "Gantry Works. The cupcake landed safely."
+msgstr ""
+
+#: data/town_evenings.json:towns.signal_heights.prompt
+msgid "E   Listen in"
+msgstr ""
+
+#: data/town_evenings.json:towns.signal_heights.juno
+msgid "One radio for everybody. They like the bit between the songs."
+msgstr ""
+
+#: data/town_evenings.json:towns.signal_heights.half
+msgid "That scarf is a signal. It says half done. Or it says soup."
+msgstr ""
+
+#: data/town_evenings.json:towns.signal_heights.caption
+msgid "Signal Heights. Shh."
+msgstr ""
+
+#: data/town_evenings.json:towns.fairground.juno
+msgid "Everybody won a duck. The ducks won too."
+msgstr ""
+
+#: data/town_evenings.json:towns.fairground.half
+msgid "Half the Fairground is clean. The striped towel is half of a tent."
+msgstr ""
+
+#: data/town_evenings.json:towns.fairground.caption
+msgid "Fairground. Everyone's a winner."
+msgstr ""
+
+#: data/town_evenings.json:towns.stack_works.juno
+msgid "The cake is a bale with a candle. They saved you the corner."
+msgstr ""
+
+#: data/town_evenings.json:towns.stack_works.half
+msgid "White washing at Stack Works, and it stayed white. That's new."
+msgstr ""
+
+#: data/town_evenings.json:towns.stack_works.caption
+msgid "Stack Works. Nobody finished their slice."
+msgstr ""
+
+#: data/town_evenings.json:towns.bus_depot.prompt
+msgid "E   Join the queue"
+msgstr ""
+
+#: data/town_evenings.json:towns.bus_depot.juno
+msgid "There is no bus. Please don't tell them, they're having a lovely time."
+msgstr ""
+
+#: data/town_evenings.json:towns.bus_depot.half
+msgid "Half the depot is clean. They washed the timetable. It's still wrong."
+msgstr ""
+
+#: data/town_evenings.json:towns.bus_depot.caption
+msgid "Bus Depot. Next one's ours."
+msgstr ""
+
+#: data/town_evenings.json:towns.crane_court.juno
+msgid "They kept adding floors to the cake. Stand on this side of it."
+msgstr ""
+
+#: data/town_evenings.json:towns.crane_court.half
+msgid "Crane Court is half clean. The other sock is still up the crane."
+msgstr ""
+
+#: data/town_evenings.json:towns.crane_court.caption
+msgid "Crane Court. Cake, nine floors."
+msgstr ""
+
+#: data/town_evenings.json:towns.tank_hill.prompt
+msgid "E   Taste the water"
+msgstr ""
+
+#: data/town_evenings.json:towns.tank_hill.juno
+msgid "It's a tasting. All five are water. The third one is their favourite."
+msgstr ""
+
+#: data/town_evenings.json:towns.tank_hill.half
+msgid "Tank Hill is half clean and very well rinsed."
+msgstr ""
+
+#: data/town_evenings.json:towns.tank_hill.caption
+msgid "Tank Hill. A good year for water."
+msgstr ""
+
+#: data/town_evenings.json:towns.lake_light.juno
+msgid "Nobody here can swim, so everybody came prepared."
+msgstr ""
+
+#: data/town_evenings.json:towns.lake_light.half
+msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
+msgstr ""
+
+#: data/town_evenings.json:towns.lake_light.caption
+msgid "Lake Light. No one got wet."
 msgstr ""
 
 #: data/trash_bin.json:levels[0].name
@@ -24851,6 +25396,10 @@ msgstr ""
 
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. It has sat through every storm I logged."
+msgstr ""
+
+#: data/wren_lines.json:duck_convoy
+msgid "A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."
 msgstr ""
 
 #: data/wren_lines.json:egg_jukebox
