@@ -154,10 +154,15 @@ func test_a_refused_settings_write_keeps_the_file_and_is_made_up_for() -> void:
 	assert_eq(Settings.fov, 70.0)
 
 
-func test_an_old_settings_file_without_the_last_key_still_loads() -> void:
-	_raw(CFG, "[camera]\n\nfov=77.0\n".to_utf8_buffer())
-	Settings.load_settings()
-	assert_eq(Settings.fov, 77.0)
+func test_a_short_or_hand_made_settings_file_still_counts() -> void:
+	for i: int in 2:
+		Settings.save_settings()  # a .bak is there
+	for text: String in ["[camera]\n\nfov=77.0\n", "[camera]\nfov=78.0"]:
+		_raw(CFG, text.to_utf8_buffer())
+		if not text.ends_with("\n"):
+			DirAccess.remove_absolute(CFG + SaveManager.BACKUP_EXT)
+		Settings.load_settings()
+		assert_eq(Settings.fov, 78.0 if not text.ends_with("\n") else 77.0)
 
 
 func test_a_lost_profile_choice_opens_the_profile_that_was_played() -> void:
@@ -306,3 +311,17 @@ func test_a_flag_left_over_after_the_flight_lets_go_and_saves() -> void:
 	yard.free()
 	assert_true(SaveManager.load_game())
 	assert_eq(_cubes(), 900.0)
+
+
+func test_a_first_landing_blanked_by_a_power_cut_can_be_flown_again() -> void:
+	_save(100.0)
+	Homeward.make_planet_world(1)
+	var i := CradleMode.worlds().size() - 1
+	var slot := int(CradleMode.worlds()[i]["slot"])
+	CradleMode.profile[CradleMode.CampaignParts.KEY] = {"rev": 3, "amount": [4.0, 2], "carry": 0.0, "slots": [0, slot]}
+	_raw(SaveManager.slot_path(slot), PackedByteArray())
+	assert_true(CradleMode.set_aside_cut_landing(i), "it held nothing, and the planet would stay shut for good")
+	assert_false(SaveManager.has_save(slot))
+	_raw(SaveManager.slot_path(slot), PackedByteArray())
+	CradleMode.worlds()[i]["last_unix"] = 5.0
+	assert_false(CradleMode.set_aside_cut_landing(i), "a planet that was lived on is never started over")

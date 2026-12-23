@@ -123,7 +123,7 @@ def full(a, user):
     """Every write refused from change K on; the game goes on. Then it dies, or the disk has room and it saves."""
     cases = []
     for scn in a.scn.split(","):
-        for mode in ("none", "enospc", "eacces"):
+        for mode in ("none", "enospc", "eacces", "held"):
             for k in range(1, 15) if mode != "none" else [1]:
                 for again in "01" if mode != "none" else "0":
                     name = "z%s%s%02d%s" % (scn, mode, k, again)
@@ -138,6 +138,8 @@ def full(a, user):
     bad = 0
     for name, scn, k, mode, again in cases:
         why = judge(scn, out[name], out["z%snone010" % scn])
+        if scn == "N" and " rc=1 " in said.get(name, "") and mode != "eacces" and out[name]["cont"]["cubes"] < 1000:
+            why = "New Game was refused, and the old game is gone"
         c = out[name].get("cont", {})
         bad += bool(why)
         print("%s %s cubes %s parts %s choice %s %s" % ("LOSS" if why else "ok  ", said.get(name, name), c.get("cubes"), c.get("parts"), out[name]["choice"], why or ""))

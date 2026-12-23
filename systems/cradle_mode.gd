@@ -1000,6 +1000,10 @@ static func reset_all(pilot_name: String = "") -> bool:
 		var was: float = float(_p().get("saved_unix", 0.0))
 		fresh["saved_unix"] = maxf(Time.get_unix_time_from_system(), was + 1.0 if is_finite(was) else 0.0)
 		if not SaveManager.write_dict(path, fresh):
+			# Refused at the last rename the fresh profile stays whole as .tmp, and the next start
+			# would take it for the newer one: the old game gone after a New Game that said no.
+			if FileAccess.file_exists(path + ".tmp"):
+				DirAccess.remove_absolute(path + ".tmp")
 			return false
 		for w: Dictionary in worlds():
 			var slot := int(w.get("slot", 0))

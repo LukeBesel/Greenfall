@@ -1,7 +1,7 @@
 // Save crash tool: an LD_PRELOAD shim that counts file changes (fclose of a written file, rename,
 // unlink, remove) under $O011_ROOT. From O011 / O019. Three uses:
 //   $O011_CRASH_AT=N      kill the process (exit 86) just before change N
-//   $O011_FAIL_FROM=N     with $O011_FAIL=enospc|eacces: every change from N on fails (full disk / read-only)
+//   $O011_FAIL_FROM=N     with $O011_FAIL=enospc|eacces|held: every change from N on fails (full disk / read-only)
 //   $O011_SNAP=DIR        copy the touched top folder under the root to DIR/<folder>/<N> before every
 //                         change: one run gives the disk as a kill at every single point leaves it
 // $O011_LOG=FILE logs every change. Build: gcc -shared -fPIC -O2 -o crashfs.so tools/save_crash/crashfs.c -ldl
@@ -94,6 +94,9 @@ static int failing(const char *mode) {
 	return f && k && atoi(f) > 0 && op_n >= atoi(f) && strcmp(k, mode) == 0;
 }
 
+// held: a virus scanner or sync client keeps the .save files themselves open (Windows).
+static int saved(const char *p) { size_t n = strlen(p); return n > 5 && strcmp(p + n - 5, ".save") == 0; }
+
 FILE *fopen(const char *path, const char *mode) {
 	static FILE *(*real)(const char *, const char *) = NULL;
 	if (!real) real = dlsym(RTLD_NEXT, "fopen");
@@ -135,17 +138,21 @@ int rename(const char *a, const char *b) {
 	if (!real) real = dlsym(RTLD_NEXT, "rename");
 	if (watched(a) || watched(b)) {
 		step("rename", a, b);
-		if (failing("eacces")) { logop("FAIL-eacces", a, b); errno = EACCES; return -1; }
+		if (failing("eacces") || (failing("held") && (saved(a) || saved(b)))) { logop("FAIL-eacces", a, b); errno = EACCES; return -1; }
 	}
 	return real(a, b);
 }
 
+// The driver starts a new case in the same process.
+static int reset(const char *a) { const char *e = a ? strrchr(a, '/') : NULL; return e && watched(a) && strcmp(e, "/reset_ops") == 0; }
+
 int unlink(const char *a) {
 	static int (*real)(const char *) = NULL;
 	if (!real) real = dlsym(RTLD_NEXT, "unlink");
-	if (watched(a) && access(a, F_OK) == 0) {
+	if (reset(a)) op_n = 0;
+	else if (watched(a) && access(a, F_OK) == 0) {
 		step("unlink", a, NULL);
-		if (failing("eacces")) { logop("FAIL-eacces", a, NULL); errno = EACCES; return -1; }
+		if (failing("eacces") || (failing("held") && saved(a))) { logop("FAIL-eacces", a, NULL); errno = EACCES; return -1; }
 	}
 	return real(a);
 }
@@ -153,11 +160,10 @@ int unlink(const char *a) {
 int remove(const char *a) {
 	static int (*real)(const char *) = NULL;
 	if (!real) real = dlsym(RTLD_NEXT, "remove");
-	const char *e = a ? strrchr(a, '/') : NULL;
-	if (e && watched(a) && strcmp(e, "/reset_ops") == 0) op_n = 0;  // the driver starts a new case in the same process
+	if (reset(a)) op_n = 0;
 	else if (watched(a) && access(a, F_OK) == 0) {
 		step("remove", a, NULL);
-		if (failing("eacces")) { logop("FAIL-eacces", a, NULL); errno = EACCES; return -1; }
+		if (failing("eacces") || (failing("held") && saved(a))) { logop("FAIL-eacces", a, NULL); errno = EACCES; return -1; }
 	}
 	return real(a);
 }

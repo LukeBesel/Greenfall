@@ -122,7 +122,7 @@ const MIGRATION_LOG: String = "profiles_migration.log"
 
 func read_profile_choice() -> int:
 	# Not the .bak of a cut file: that one names the profile before this one.
-	var cf := SafeCfg.read_whole(root_dir().path_join(PROFILES_CFG), CHOICE)
+	var cf := SafeCfg.read_whole(root_dir().path_join(PROFILES_CFG))
 	var n: Variant = cf.get_value(CHOICE[0], CHOICE[1], 0) if cf else 0
 	return clampi(int(n), 1, PROFILES) if _number(n) and int(n) > 0 else last_played_profile()
 
@@ -148,7 +148,7 @@ func _write_choice() -> void:
 	var cf := ConfigFile.new()
 	cf.set_value(CHOICE[0], CHOICE[1], profile_slot)
 	DirAccess.make_dir_recursive_absolute(root_dir())
-	_choice_unsaved = not SafeCfg.save_cfg(cf, root_dir().path_join(PROFILES_CFG), CHOICE)
+	_choice_unsaved = not SafeCfg.save_cfg(cf, root_dir().path_join(PROFILES_CFG))
 
 
 ## [worlds2] Switch to save profile n (1..3) and remember it. The caller reloads the Cradle profile.

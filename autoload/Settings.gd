@@ -368,8 +368,6 @@ func _deadzone_for(action: String) -> float:
 var no_write: bool = false
 
 
-## The last value save_settings writes: a file without it was cut off (SafeCfg).
-const LAST_KEY: Array = ["audio", "mix"]
 ## The disk refused the last write; SaveManager tries again after its next save.
 var unsaved: bool = false
 
@@ -425,12 +423,12 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
-	unsaved = not SafeCfg.save_cfg(cfg, settings_path, LAST_KEY)
+	unsaved = not SafeCfg.save_cfg(cfg, settings_path)
 	changed.emit()
 
 
 func load_settings() -> void:
-	var cfg := SafeCfg.load_cfg(settings_path, LAST_KEY)
+	var cfg := SafeCfg.load_cfg(settings_path)
 	if cfg == null:
 		cfg = ConfigFile.new()
 		auto_detect_display(cfg)  # [deck] first launch
@@ -1144,11 +1142,10 @@ const RENDERER_OVERRIDE: String = "user://renderer_override.cfg"
 ## 5 first launches. More workers than pipelines in the queue leave one free. Delete with Godot 4.8.
 const LIGHT_WORKERS: int = 24
 const _WORKERS_KEY: String = "worker_pool/max_threads"
-const _OVERRIDE_LAST: Array = ["threading", _WORKERS_KEY]
 
 
 func renderer_override() -> String:
-	var cfg := SafeCfg.load_cfg(RENDERER_OVERRIDE, _OVERRIDE_LAST)
+	var cfg := SafeCfg.load_cfg(RENDERER_OVERRIDE)
 	if cfg == null:
 		return ""
 	return str(cfg.get_value("rendering", "renderer/rendering_method", ""))
@@ -1161,7 +1158,7 @@ func set_renderer_override(method: String) -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("rendering", "renderer/rendering_method", method)
 	cfg.set_value("threading", _WORKERS_KEY, maxi(LIGHT_WORKERS, OS.get_processor_count() * 2))
-	SafeCfg.save_cfg(cfg, RENDERER_OVERRIDE, _OVERRIDE_LAST)
+	SafeCfg.save_cfg(cfg, RENDERER_OVERRIDE)
 
 
 ## A player who chose Light before LIGHT_WORKERS existed gets it from the next launch on.
