@@ -289,8 +289,13 @@ static func read_profile_copy(path: String) -> Dictionary:
 	return {}
 
 
+## The disk refused the last profile write: SaveManager tries again with its next save, and says so.
+static var unsaved: bool = false
+
+
 static func save_profile() -> bool:
 	if not persist:
+		unsaved = false
 		return false
 	DirAccess.make_dir_recursive_absolute(profile_path().get_base_dir())
 	# [worlds2] Steam Cloud: newest profile wins. [O110] Never behind the stamp it was loaded with.
@@ -300,6 +305,7 @@ static func save_profile() -> bool:
 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
 	# When another game wrote the profile this one's goes next to it, and the player is asked.
 	var ok: bool = SaveManager.write_profile(profile_path(), to_dict())
+	unsaved = not ok and not SaveManager.apart
 	if ok:
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
 	return ok
@@ -866,13 +872,22 @@ static func set_aside_cut_landing(i: int) -> bool:
 		return false
 	var w: Dictionary = worlds()[i]
 	var slot := int(w.get("slot", -1))
-	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix") \
-			or slot in CampaignParts.receipt(_p()).get("slots", []):
+	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix"):
 		return false
 	var path := SaveManager.slot_path(slot)
-	if FileAccess.file_exists(path) or FileAccess.file_exists(path + SaveManager.BACKUP_EXT) \
-			or not FileAccess.file_exists(path + ".tmp") or not SaveManager.read_world(path).is_empty():
+	# A power cut just after the landing leaves the file under its own name, but empty or without its end
+	# (SaveManager.SPARE_S). The Parts receipt can name the slot by then: the same slot is used again, so
+	# the arrival kit's Parts are not paid twice.
+	var cut: bool = FileAccess.file_exists(path) and not SaveManager.whole_file(path)
+	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(_p()).get("slots", [])):
 		return false
+	if FileAccess.file_exists(path + SaveManager.BACKUP_EXT) or not (cut or FileAccess.file_exists(path + ".tmp")) \
+			or not SaveManager.read_world(path).is_empty():
+		return false
+	if cut:
+		SaveManager.set_aside(path, path)
+		if not FileAccess.file_exists(path + ".tmp"):
+			return true
 	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
 	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
 	return true
@@ -1025,6 +1040,10 @@ static func reset_all(pilot_name: String = "") -> bool:
 		var was: float = float(_p().get("saved_unix", 0.0))
 		fresh["saved_unix"] = maxf(Time.get_unix_time_from_system(), was + 1.0 if is_finite(was) else 0.0)
 		if not SaveManager.write_dict(path, fresh):
+			# Refused at the last rename the fresh profile stays whole as .tmp, and the next start
+			# would take it for the newer one: the old game gone after a New Game that said no.
+			if FileAccess.file_exists(path + ".tmp"):
+				DirAccess.remove_absolute(path + ".tmp")
 			return false
 		for w: Dictionary in worlds():
 			var slot := int(w.get("slot", 0))
@@ -1040,6 +1059,7 @@ static func reset_all(pilot_name: String = "") -> bool:
 				start["slot"] = reserved
 		# Rotate the verified empty state into the backup too. A damaged
 		# first save must never revive a previous campaign's wallet.
+		DirAccess.remove_absolute(path + SaveManager.BACKUP_EXT)  # or it is kept as the older good copy
 		SaveManager.write_dict(path, fresh)
 		SteamService.on_saved(path)
 	profile = fresh

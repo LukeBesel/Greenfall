@@ -93,41 +93,65 @@ static func migrate_to_profiles(root: String) -> int:
 	# [O219] A move that stopped part way (a file held by another program, a crash) is finished on a
 	# later start: MIGRATION_LOG in p1 lists the files this migration already moved there.
 	var log_path: String = p1.path_join(MIGRATION_LOG)
-	var done: PackedStringArray = FileAccess.get_file_as_string(log_path).split("\n", false) if FileAccess.file_exists(log_path) else PackedStringArray()
-	if done.is_empty():
+	if not FileAccess.file_exists(log_path):
 		for nm: String in DirAccess.get_files_at(p1):
 			if nm.ends_with(".save"):
 				return 0  # p1 is in use already: leave the old files where they are
+		# Before the first move: a kill between two moves left no list, the next start took p1 for a
+		# profile in use, and the planets still in the root were never seen again.
+		var f := FileAccess.open(log_path, FileAccess.WRITE)
+		if f:
+			f.store_string("\n".join(legacy))
+			f.close()
 	var moved: int = 0
 	for nm: String in legacy:
 		if FileAccess.file_exists(p1.path_join(nm)):
 			continue  # never over a file in p1 (the game may have saved it since)
 		if DirAccess.rename_absolute(root.path_join(nm), p1.path_join(nm)) == OK:
 			moved += 1
-			done.append(nm)
 	var left: bool = false
 	for nm: String in DirAccess.get_files_at(root):
 		if (nm.ends_with(".save") or nm.ends_with(".save.tmp")) and not FileAccess.file_exists(p1.path_join(nm)):
 			left = true
-	if left and not done.is_empty():
-		var f := FileAccess.open(log_path, FileAccess.WRITE)
-		if f:
-			f.store_string("\n".join(done))
-	elif not left:
+	if not left or moved == 0 and _save_files(p1).is_empty():
 		DirAccess.remove_absolute(log_path)
 	print("[save] moved %d save files into the first profile (%s)" % [moved, p1])
 	return moved
 
 
-## [O219] In p1 while a migrate_to_profiles move is unfinished: the names it already moved.
+## [O219] In p1 while a migrate_to_profiles move is unfinished: the names it moves.
 const MIGRATION_LOG: String = "profiles_migration.log"
 
 
 func read_profile_choice() -> int:
+	# Not the .bak of a cut file: that one names the profile before this one.
+	var cf := SafeCfg.read_whole(root_dir().path_join(PROFILES_CFG))
+	var n: Variant = cf.get_value(CHOICE[0], CHOICE[1], 0) if cf else 0
+	return clampi(int(n), 1, PROFILES) if _number(n) and int(n) > 0 else last_played_profile()
+
+
+const CHOICE: Array = ["profiles", "current"]
+var _choice_unsaved: bool = false
+
+
+## Nothing says which profile was in use (the file was lost, or never could be written): the one whose
+## saves were written last, so the title never opens an empty profile as if the game were gone.
+func last_played_profile() -> int:
+	var best: int = 1
+	var newest: int = 0
+	for n: int in range(1, PROFILES + 1):
+		for nm: String in _save_files(profile_dir(n)):
+			if nm != ERASED_FILE and FileAccess.get_modified_time(profile_dir(n).path_join(nm)) > newest:
+				newest = FileAccess.get_modified_time(profile_dir(n).path_join(nm))
+				best = n
+	return best
+
+
+func _write_choice() -> void:
 	var cf := ConfigFile.new()
-	if cf.load(root_dir().path_join(PROFILES_CFG)) != OK:
-		return 1
-	return clampi(int(cf.get_value("profiles", "current", 1)), 1, PROFILES)
+	cf.set_value(CHOICE[0], CHOICE[1], profile_slot)
+	DirAccess.make_dir_recursive_absolute(root_dir())
+	_choice_unsaved = not SafeCfg.save_cfg(cf, root_dir().path_join(PROFILES_CFG))
 
 
 ## [worlds2] Switch to save profile n (1..3) and remember it. The caller reloads the Cradle profile.
@@ -137,10 +161,7 @@ func set_profile(n: int) -> void:
 	DirAccess.make_dir_recursive_absolute(save_dir())
 	if (DevHooks.has("fresh") or DevHooks.has("nosave")) and dev_dir == "":
 		return  # dev runs never change which profile the player last used
-	var cf := ConfigFile.new()
-	cf.set_value("profiles", "current", profile_slot)
-	DirAccess.make_dir_recursive_absolute(root_dir())
-	Settings.write_cfg(cf, root_dir().path_join(PROFILES_CFG))
+	_write_choice()
 
 
 ## [worlds2] Erase every save of profile n (its worlds and profile.save), locally and in the cloud.
@@ -197,14 +218,27 @@ static func import_demo_tree(src_root: String, dst_root: String) -> void:
 		return
 	DirAccess.make_dir_recursive_absolute(dst_root.path_join("p1"))
 	var gone := erased_record(dst_root.path_join("p1"))
+	var made: Array[String] = []
 	for nm: String in DirAccess.get_files_at(src_dir):
 		var dst: String = dst_root.path_join("p1").path_join(nm)  # [worlds2] into the first profile
 		if gone.has(nm) and _stamp_of(src_dir.path_join(nm)) <= float(gone[nm]):
 			continue  # erased here on purpose since (Delete takes the .demo_imported mark with it)
 		if nm.ends_with(".save") and not FileAccess.file_exists(dst) and not FileAccess.file_exists(dst + ".demo_imported"):
-			DirAccess.copy_absolute(src_dir.path_join(nm), dst)
-			FileAccess.open(dst + ".demo_imported", FileAccess.WRITE)
-			print("[save] imported demo save ", nm)
+			# Copied beside, checked, then named: a kill or a full disk half-way left a cut save under the
+			# real name, which was then never copied again. One bad copy undoes this start's copies.
+			var part: String = dst + ".importing"
+			if DirAccess.copy_absolute(src_dir.path_join(nm), part) != OK \
+					or FileAccess.get_file_as_bytes(part) != FileAccess.get_file_as_bytes(src_dir.path_join(nm)) \
+					or DirAccess.rename_absolute(part, dst) != OK:
+				DirAccess.remove_absolute(part)
+				for d: String in made:
+					DirAccess.remove_absolute(d)
+				push_error("[save] the demo's saves did not copy whole: trying again next start")
+				return
+			made.append(dst)
+	for d: String in made:
+		FileAccess.open(d + ".demo_imported", FileAccess.WRITE)
+		print("[save] imported demo save ", d.get_file())
 
 
 ## [v6flat] One-time import of the removed flat game's saves (user://saves pN) into the round
@@ -351,6 +385,7 @@ func _process(delta: float) -> void:
 	# which then paused the game again for good.
 	if apart and not write_failed and not get_tree().paused and Time.get_ticks_msec() >= _ask_from and _can_ask():
 		_ask_apart()
+	_watch.tick(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
@@ -363,6 +398,7 @@ func _process(delta: float) -> void:
 # into JSON, compressing it and writing the file (most of a 55 ms frame once a minute, more on a
 # late save) runs on a worker thread. Every other save (quit, focus loss, travel, the menu) is
 # synchronous as before, and first waits for a background write still in flight.
+var _watch := SaveWatch.new()
 var _write_task: int = -1
 var _write_box: Array = [false, false]  # written, and written to the side copy (_write_side)
 var _write_path: String = ""
@@ -691,14 +727,24 @@ func _failed() -> void:
 
 
 func _saved(path: String, parts: Dictionary) -> void:
-	_fail_quiet_until = 0
-	write_failed = false
 	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
 		# can repair a missed profile write on the next load.
 		CradleMode.profile[CradleMode.CampaignParts.KEY] = parts
 		CradleMode.save_profile()
+	elif CradleMode.unsaved:
+		CradleMode.save_profile()
+	# What a full disk refused earlier goes out with the next save that works.
+	if _choice_unsaved:
+		_write_choice()
+	if Settings.unsaved:
+		Settings.save_settings()
+	if CradleMode.unsaved:  # the planets, the drive and the Heirlooms live in the profile, not in the world
+		_failed()
+	else:
+		_fail_quiet_until = 0
+		write_failed = false
 	SteamService.on_saved(path)
 	EventBus.game_saved.emit()
 
@@ -1056,7 +1102,7 @@ static func write_dict(path: String, d: Dictionary, guard: bool = false) -> bool
 		DirAccess.remove_absolute(tmp)
 		return false
 	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
-	if FileAccess.file_exists(path):
+	if FileAccess.file_exists(path) and not (whole_file(path + BACKUP_EXT) and spare_kept(path)):
 		DirAccess.remove_absolute(path + BACKUP_EXT)
 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
 			# [O218] The rename was refused: keep the previous checkpoint as the backup by copying it
@@ -1069,6 +1115,31 @@ static func write_dict(path: String, d: Dictionary, guard: bool = false) -> bool
 		return false
 	saw(path, md5)  # this game's own file (see changed_outside)
 	return true
+
+
+## Godot never asks the disk to finish a write (no fsync; there is no call for it), so a power cut can
+## bring back a file written in the last half minute as empty or zeros, although its rename is there. Two
+## saves within seconds (focus loss, pause, quit; a planet trip writes the profile five times) made both
+## the save and its .bak that young, and the whole game was gone. So a file younger than SPARE_S is
+## replaced in place and the older .bak stays, for SPARE_MAX_MS at most while saves keep coming that fast.
+const SPARE_S: int = 45  # over Linux's 30 s write-back, under the autosave's 60
+const SPARE_MAX_MS: int = 600000
+static var _spare_since: Dictionary = {}
+static var _spare_lock := Mutex.new()  # the autosave writes on its own thread
+
+
+## True when the .bak beside `path` must stay because `path` itself was written only seconds ago.
+static func spare_kept(path: String) -> bool:
+	if not FileAccess.file_exists(path + BACKUP_EXT):
+		return false
+	var age: float = Time.get_unix_time_from_system() - FileAccess.get_modified_time(path)
+	var now: int = Time.get_ticks_msec()
+	_spare_lock.lock()
+	var keep: bool = age > -2.0 and age < SPARE_S and now - int(_spare_since.get_or_add(path, now)) < SPARE_MAX_MS
+	if not keep:
+		_spare_since.erase(path)
+	_spare_lock.unlock()
+	return keep
 
 
 ## [O207] The UTF-8 bytes of JSON.stringify(d), the same bytes, built one value at a time two levels
