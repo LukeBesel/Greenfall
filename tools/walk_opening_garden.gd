@@ -381,6 +381,14 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 				if nearby >= 0 and f.piece_hex[nearby] in hp.sm.regions[local]:
 					pid = nearby
 		if pid < 0:
+			if WalkOpening._ob.situation.contains("Too heavy") and GameState.level_of("lift_strength") < 2 \
+					and WalkOpening._wallet("cubes") >= Economy.upgrade_cost("lift_strength").to_float():
+				# The card says "Too heavy" and points to the bench: do what it says.
+				print("%s %s: the card says '%s'" % [TAG, label, WalkOpening._ob.situation])
+				await WalkOpening._open_bench()
+				await _improve({"lift_strength": 2})
+				await WalkOpening._close_bench()
+				continue
 			zero += 1
 			if zero == 2 or zero % 8 == 0:
 				var ob := WalkOpening._ob

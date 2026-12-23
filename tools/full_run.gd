@@ -232,6 +232,7 @@ static func _towns() -> bool:
 					await WalkOpening._close_bench()
 			await WalkOpening._close_bay(site)
 			await RandomPlayer._settle("base %d" % order)  # any other list, such as the home Bay's
+			await _clear_bale()
 			WalkOpening._fails.clear()
 		if not HubPlan.woken(site):
 			WalkOpening._check(false, "base %d did not wake in 4 tries" % order)
@@ -281,6 +282,29 @@ static func _depot_before_walk() -> void:
 		_ok("back over the bridge for the Depot")  # a slip here must not keep the shop from paying
 	await _shop({"kind": "bench", "tab": "patch", "id": "hub_level", "price": price})
 	_ok("the Depot before the walk")
+
+
+## A bale beside a machine takes the E meant for it. Carry it off and set it down, as a player would.
+static func _clear_bale() -> void:
+	var p := WalkOpening._p
+	if p.carried.is_empty() and p.nearest_loose_cube() != null:
+		await WalkOpening._tap("interact")
+		await WalkOpening._secs(0.6)
+	if p.carried.is_empty():
+		return
+	var from: Vector3 = p.global_position
+	for key: String in ["move_forward", "move_left", "move_back", "move_right"]:
+		WalkOpening._hold_action(key, true)
+		await WalkOpening._secs(2.5)
+		WalkOpening._release_all()
+		if WalkOpening._flat(p.global_position - from).length() > 8.0:
+			break
+	await WalkOpening._secs(0.6)
+	await WalkOpening._tap("interact")
+	await WalkOpening._secs(0.6)
+	var off: float = WalkOpening._flat(p.global_position - from).length()
+	await Towns._walk(from, "the spot he left with the bale")
+	print("%s carried a bale %.0f m out of the way, still held: %s" % [TAG, off, str(not p.carried.is_empty())])
 
 
 ## Bellford's west bank, up to the bridge, with the home bench and Bot Bay in use.
