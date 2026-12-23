@@ -346,7 +346,7 @@ def bird(d, flying, stance=None):
 		sol += web_foot(foot, lg["r"], lg["foot"])
 		if lg.get("thigh"):
 			sol.append(fb.capsule(hip + V(0, 0.01, 0), hip.lerp(knee, lg["thigh"][0]), lg["thigh"][1], lg["r"] * 1.2, segs=10))
-		parts.append(P2(nm, hip, sol, lambda co, n, h=hip, k=knee: lg["thigh"][2] if lg.get("thigh") and co.y > lerp(h.y, k.y, lg["thigh"][0] + 0.05) else (lg["knee_col"] if lg.get("knee_col") and abs(co.y - k.y) < lg["r"] * 2.2 else lg["col"]), 170))
+		parts.append(P2(nm, hip, sol, lambda co, n, h=hip, k=knee: lg["thigh"][2] if lg.get("thigh") and co.y > lerp(h.y, k.y, lg["thigh"][0] + 0.05) else (lg["knee_col"] if lg.get("knee_col") and abs(co.y - k.y) < lg["r"] * 2.2 else lg["col"]), 260 if lg.get("one") else 170))
 	return parts
 
 
