@@ -252,6 +252,7 @@ func _ground() -> void:
 	# Site pads can sit on any side of the sphere. Keep masks, grain and slope
 	# in the tangent frame of the camp, even when it is moved after construction.
 	ground_mat.set_shader_parameter("site_local", true)
+	ground_mat.set_shader_parameter("site_r", radius)
 	var gp := Vector3.ZERO
 	ground_mat.set_shader_parameter("moss_centre", Vector2(gp.x, gp.z))
 	ground_mat.set_shader_parameter("moss_off", 0.0)
@@ -439,7 +440,7 @@ func _pad_dressing() -> void:
 		if _in_flat(p, 0.45) or in_keep(p, 0.45):
 			continue
 		TideProps.pipe(a, o, bs, p + Vector3(0, -0.3, 0), p + Vector3(0, 2.2, 0), 0.04, TideProps.m(self, "orange"), 6)
-		TideProps.box(a, o, bs, p + Vector3(0.22, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), turn, 0.005)
+		TideProps.box(a, o, bs, p + Basis(Vector3.UP, deg_to_rad(turn.y)) * Vector3(0.22, 0, 0) + Vector3(0, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), turn, 0.005)  # its edge stays on the pole
 	TideProps.flush(self, a, "always")
 
 

@@ -29,7 +29,8 @@ const SOURCES: Dictionary = {
 	"shards_found": "shards", "eggs_found": "eggs",
 	"cats_petted": "fauna:cat", "fauna_cat_named": "fauna:cat", "album_shots": "node:PhotoAlbum", "seen_deer": "fauna:deer", "seen_fish": "fauna:fish",
 	"bales_recycled": "build:recycler", "air_filtered": "build:air_scrubber",
-	"radio_plays": "build:radio", "radio_songs": "build:radio", "robots_retired": "build:nursery", "nursery_visits": "build:nursery",
+	"radio_plays": "build:radio", "radio_songs": "build:radio",
+	"robots_retired": "closed:the nursery needs a planted seed and a flat Robot", "nursery_visits": "closed:no nursery on the round world",
 	"builder_parts_fitted": "core", "builder_full_custom": "core", "builder_maker_set": "core", "builder_toppers": "core",
 	"decor_placed": "core", "decor_kinds": "core", "decor_charm_best": "core",
 	"outposts_repaired": "core", "outpost_pads": "core",
@@ -168,6 +169,9 @@ static func achievement_problem(c: Dictionary, w: Node, closed: Dictionary) -> S
 		"hub_level":
 			if tgt > 5.0:
 				return "base levels stop at 5"
+		"curiosities":
+			if tgt > float(Achievements.curiosities(key).size()):
+				return "target %d: only %d such curiosities" % [int(tgt), Achievements.curiosities(key).size()]
 	return ""
 
 

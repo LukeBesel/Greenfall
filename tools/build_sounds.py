@@ -9,7 +9,7 @@ packs/<pack>/<file>. Needs ffmpeg, numpy and scipy.
 
 A recipe is a list of layers. Each layer: source, from (s), length (s), and options:
 at (s, where it starts in the mix), db, speed (0.5 = an octave down and twice as long), lo / hi
-(band kept, Hz), fin / fout (fade in / out, s), rev (play backwards).
+(band kept, Hz), fin / fout (fade in / out, s), rev (play backwards), side (0 or 1: only that channel).
 Every sound is then levelled: LEVEL is the loudest 100 ms, A-weighted, in dB. The levels are those
 of the synthesized sounds they replace, so the mix in data/sound.json still holds.
 """
@@ -22,6 +22,7 @@ from scipy.signal import butter, resample, sosfilt, sosfiltfilt
 SR = 44100
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX, UI = "packs/100-CC0-SFX_0/", "packs/UI_SFX_Set/"
+MONO = "mono"  # an OGG with one channel: small things close by
 _cache = {}
 
 
@@ -47,6 +48,8 @@ def layer(o):
     a = int(o["start"] * SR)
     n = len(x) - a if o["length"] is None else int(o["length"] * SR)
     x = x[a:a + n].copy()
+    if "side" in o:
+        x = np.repeat(x[:, o["side"]:o["side"] + 1], 2, 1)
     x /= np.abs(x).max() + 1e-9
     if o.get("rev"):
         x = x[::-1].copy()
@@ -383,11 +386,80 @@ def recipes():
     # Lumi watching over the lit water: calm lapping to the end.
     R["tidewell_watch"] = (-28, True, [[
         L(fs(464801), 8.0, 7.0, hi=3000, fin=1.5, fout=2.8), L(fs(824106), 40.0, 7.0, db=-9, lo=90, hi=1500, fin=2.0, fout=2.8)]])
+    # Rime's story chapters: the shared ice ----------------------------------------------------
+    # One clear ice note, every take on the same C6, so a puzzle can play a tune with pitch. The
+    # strikes are ice (a cube, a stone on pond ice, a snapped icicle); a plucked wine glass with
+    # nearly the same partials as the cube lets the note ring on.
+    glass = lambda at: L(fs(209581), at, 1.5, speed=C6 / 1140.0, db=-4, lo=500, hi=6000, fin=0.001, fout=1.0)
+    cube = lambda db: L(fs(206160), 0.374, 0.9, speed=C6 / 1124.5, db=db, lo=500, hi=6000, fin=0.001, fout=0.5)
+    R["ice_ring"] = (-25, MONO, [
+        [glass(25.2), cube(-1), L(fs(147894), 22.63, 0.32, speed=C6 / 1147.0, db=-8, lo=700, hi=6000, fout=0.2)],
+        [glass(19.51), cube(-5), L(fs(837691), 0.02, 0.45, speed=C6 / 1006.0, db=-5, lo=500, hi=6000, fout=0.3)],
+        [glass(13.92), cube(-4), L(fs(677717), 7.045, 0.4, speed=C6 / 2 / 543.0, db=-4, lo=300, hi=6000, fout=0.25)]])
+    # The lake sings: the long falling note a crack sends through real lake ice, then its moan.
+    # (613571 has a bird calling in places: these cuts keep clear of it. Its two sides are
+    # out of phase and would cancel on one speaker, so only one is used.)
+    R["ice_sing"] = (-23, True, [
+        [L(fs(737896), 22.8, 4.4, speed=1.25, lo=90, hi=4000, fin=0.02, fout=2.4), L(fs(613571), 44.4, 2.1, side=0, speed=0.8, at=1.6, db=-6, lo=130, hi=1500, fin=0.4, fout=1.4)],
+        [L(fs(613571), 35.4, 1.4, side=0, speed=0.55, lo=130, hi=2500, fin=0.02, fout=1.2), L(fs(613571), 139.3, 2.4, side=0, speed=0.85, at=1.5, db=-6, lo=130, hi=1500, fin=0.3, fout=1.2)],
+        [L(fs(613571), 117.35, 2.65, side=0, speed=0.72, lo=130, hi=2000, fin=0.05, fout=1.4), L(fs(737896), 22.9, 3.2, speed=1.7, at=0.1, db=-7, lo=120, hi=3500, fin=0.03, fout=1.6)]])
+    # One deep crack through the lake, answered from the far shore. (ice_crack is the long one the
+    # finish film cuts to, so this has its own name.)
+    R["lake_crack"] = (-20, True, [
+        [L(fs(737896), 39.9, 2.0, lo=80, hi=5000, fout=1.4), L(fs(426852), 14.62, 2.08, db=-5, at=0.02, lo=150, hi=5000, fout=1.2)],
+        [L(fs(737896), 52.33, 1.8, speed=0.9, lo=80, hi=5000, fout=1.3), L(fs(426852), 16.76, 1.7, db=-5, lo=150, hi=5000, fout=1.2)],
+        [L(fs(737896), 43.84, 2.6, lo=80, hi=5000, fin=0.01, fout=2.2), L(fs(426852), 10.98, 1.9, db=-4, lo=150, hi=5000, fout=1.4)]])
+    # A heavy lens turned one notch on its iron stand: a short rub of iron, then it drops in.
+    R["ice_turn"] = (-28, MONO, [
+        [L(fs(743262), a, 0.09, db=-13, lo=250, hi=3000, fin=0.02, fout=0.03), L(fs(386208), b, 0.07, speed=0.6, at=0.07, db=-7, lo=200, hi=4500, fout=0.05),
+         L(fs(848517), 0.044, 0.074, speed=v, at=0.07, db=-3, lo=150, hi=4500, fout=0.05), L(fs(268055), c, 0.3, at=0.07, db=-1, lo=90, hi=3000, fout=0.18)]
+        for a, b, v, c in ((0.02, 3.125, 0.6, 8.385), (0.10, 3.2, 0.52, 6.88), (0.18, 3.265, 0.68, 8.385))])
+    # Ice gives way to water: drips off thawing icicles, quicker, and a thin stream starts under them.
+    R["ice_thaw"] = (-27, True, [
+        [L(fs(217410), a, 3.4, db=-4, lo=900, hi=6000, fin=0.05, fout=1.6), L(fs(446019), b, 3.1, db=0, at=0.7, lo=300, hi=4500, fin=2.2, fout=0.9)]
+        for a, b in ((40.2, 23.0), (52.0, 26.0))])
+    # A heavy block breaks loose and starts to slide.
+    R["ice_push"] = (-25, MONO, [
+        [L(fs(558254), 0.03, 0.8, lo=120, hi=4000, fin=0.01, fout=0.2), L(fs(379329), 2.0, 0.7, db=-10, at=0.08, lo=300, hi=5000, fin=0.12, fout=0.3)],
+        [L(fs(466272), 0.04, 0.5, speed=0.8, lo=90, hi=4000, fin=0.01, fout=0.2), L(fs(844329), 5.55, 0.7, db=-3, at=0.05, lo=110, fin=0.1, fout=0.3)]])
+    # It comes to rest against the next one: two heavy stone blocks, with a rock on lake ice.
+    R["ice_stop"] = (-24, MONO, [
+        [L(fs(268055), a, 0.5, lo=80, hi=5000, fout=0.3), L(fs(591152), 0.005, 0.45, speed=v, db=-9, lo=150, hi=4000, fout=0.4)]
+        for a, v in ((5.395, 0.85), (1.63, 0.75), (2.93, 0.95))])
+    # The camp's bell: an old dinner bell, struck by hand outdoors.
+    R["camp_bell"] = (-24, True, [
+        [L(fs(574664), a, 3.8, lo=200, hi=5000, fin=0.002, fout=2.6)] for a in (8.05, 27.45)])
+    # A lamp comes on: the switch, then the gas catches softly.
+    R["lamp_on"] = (-30, MONO, [
+        [L(fs(631539), 0.65, 0.2, db=-2, lo=150, hi=4500, fout=0.12), L(fs(751151), 1.56, 0.5, db=-7, at=0.09, lo=110, hi=1100, fin=0.08, fout=0.3)],
+        [L(fs(139961), 4.985, 0.25, db=-2, lo=150, hi=4500, fout=0.15), L(fs(751151), 1.96, 0.55, db=-9, at=0.09, lo=110, hi=1100, fin=0.12, fout=0.35)]])
     return R
 
 
+# Loops recorded as OGG (Audio.loop plays them): name: (level dB, seconds, cross, layers). A block
+# sliding over ice: a stone slab for the weight, a skate's hiss for the ice. Skate blades gliding.
+def ogg_loops():
+    return {
+        "ice_slide": (-29, 3.2, 1.0, [L(fs(578491), 0.6, 4.4, hi=600, lo=100, fin=0, fout=0), L(fs(379329), 2.2, 4.4, db=-7, lo=300, hi=4500, fin=0, fout=0)]),
+        "skate_glide": (-32, 5.0, 1.5, [L(fs(379329), 0.9, 6.6, lo=200, hi=5000, fin=0, fout=0)])}
+
+
+def ogg_loop(want, seconds, cross, layers):
+    """Even in level all the way round, and no fade at the ends: it must join itself."""
+    x = mix(layers)
+    x = np.repeat(x.mean(1, keepdims=True), 2, 1)
+    x = loop(x, seconds, cross)
+    n = len(x)
+    slow = np.sqrt(uniform_filter1d((x ** 2).mean(1), int(0.35 * SR), mode="wrap"))
+    x *= (slow.mean() / slow)[:, None]
+    ring = lambda y: np.vstack([y[-SR // 2:], y, y[:SR // 2]])  # noqa: E731
+    for _ in range(4):
+        x = limit(ring(x * 10 ** ((want - loudness(ring(x))) / 20)), 0.4)[SR // 2:SR // 2 + n]
+    return x
+
+
 # Short hits start on the hit: nothing quiet before it.
-AT_ONCE = {"click", "tick", "focus", "dig", "zap", "clunk", "thunk", "thud", "crunch", "rubber_duck", "ding", "coin", "buy"}
+AT_ONCE = {"click", "tick", "focus", "dig", "zap", "clunk", "thunk", "thud", "crunch", "rubber_duck", "ding", "coin", "buy", "ice_ring", "ice_stop", "camp_bell", "lamp_on"}
 
 
 def from_onset(x):
@@ -398,11 +470,12 @@ def from_onset(x):
 def write(name, k, x, stereo):
     base = "%s_%d" % (name, k + 1)
     out = os.path.join(ROOT, "audio/sfx", base)
-    pcm = (np.clip(x if stereo else x.mean(1), -1, 1) * 32767).astype("<i2")
+    two = stereo and stereo != MONO
+    pcm = (np.clip(x if two else x.mean(1), -1, 1) * 32767).astype("<i2")
     if not stereo:
         wavfile.write(out + ".wav", SR, pcm)
         return base + ".wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "libvorbis",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2" if two else "1", "-i", "-", "-c:a", "libvorbis",
                     "-q:a", "6", "-map_metadata", "-1", "-fflags", "+bitexact", out + ".ogg"], input=pcm.tobytes(), check=True)
     return base + ".ogg"
 
@@ -420,7 +493,7 @@ def main():
         files = []
         for k, layers in enumerate(takes):
             x = mix(layers)
-            if not stereo:
+            if not stereo or stereo == MONO:
                 x = np.repeat(x.mean(1, keepdims=True), 2, 1)
             if name in AT_ONCE:
                 x = from_onset(x)
@@ -453,6 +526,13 @@ def main():
         data["loops"] = sorted(set(data.get("loops", [])) | {"lake_lap"})
         data["sounds"]["lake_lap"] = ["lake_lap_1.wav"]
         print("lake_lap loop: %.0f s, rms %.1f dBFS, peak %.2f" % (len(x) / SR, 10 * np.log10((x ** 2).mean()), np.abs(x).max()))
+    for name, spec in ogg_loops().items():
+        if only and name not in only:
+            continue
+        x = ogg_loop(*spec)
+        data["sounds"][name] = [write(name, 0, x, MONO)]
+        data["loops"] = sorted(set(data.get("loops", [])) | {name})
+        print("%s loop: %.2f s, loud %.1f, peak %.2f" % (name, len(x) / SR, loudness(x), np.abs(x).max()))
     print("note pitches: " + ", ".join("%s %.1f Hz" % kv for kv in _pitch.items()))
     json.dump(data, open(table, "w"), indent=1)
     open(table, "a").write("\n")

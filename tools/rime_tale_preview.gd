@@ -5,8 +5,9 @@ extends Node
 ##   godot --headless --path . -- --fresh --save-dir=rime_tale --planet-start=rime \
 ##       --orbit-planet=rime --no-intro --hop-skip --rocket-tier=9 --rime-tale=hall
 ## --rime-tale-from=STEP_ID    begins at that step (the ones before count as done)
-## --rime-tale-save=N          saves after N moves (an E, or the card's count going up) and quits; then the same line without --fresh and
-##                             with --rime-tale-resume plays on from the save
+## --rime-tale-save=N          saves after N moves (an E, or the card counting up) and quits; then the same line without --fresh
+##                             and --planet-start (that one lands on a new Rime), with
+##                             --rime-tale-resume, plays on from the save
 ## --rime-tale-shots=DIR       (rendered, xvfb) sets him down at each move instead of walking and
 ##                             takes a picture at every step and every 6th move; with
 ##                             --rime-tale-moves=N it stops after N moves
@@ -28,6 +29,7 @@ var _pressed: bool = false  # the last move was an E
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # an open page pauses the game: its clock stood, and no page was ever closed
 	_go.call_deferred()
 
 
@@ -98,6 +100,8 @@ func _play(trail: String, card: Objectives) -> void:
 		if _busy():
 			_steer(Vector3.ZERO)
 			still = _clock
+			if not get_tree().get_nodes_in_group(StoryScene.FILMS).is_empty():
+				await _picture("film")
 			if _clock - no_mark > 6.0 and _viewer_open():
 				await _picture("page")
 				(_world.get("doc_view") as DocumentView).close_doc()

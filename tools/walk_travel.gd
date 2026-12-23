@@ -489,7 +489,7 @@ static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 		if ob.situation.contains("scale"):
 			break
 	var bt: Variant = ob.waypoint_target()
-	_check(ob.situation == TranslationServer.translate("Carry your bale to this base's scale by its bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
+	_check(ob.situation == TranslationServer.translate("Carry your bale to the scale by this base's bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
 		"carrying a bale here: the card says '%s', the beam stands %s m from this base's scale" % [ob.situation, "%.1f" % (bt as Vector3).distance_to(dep.global_position) if bt is Vector3 else "nowhere,"])
 	var c0: float = GameState.get_currency("cubes").to_float()
 	var sold0: int = dep.cashed
@@ -979,6 +979,7 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _home_check(so, before, shown, "before leaving")
 	await _fly_by_click(so, site, true)
 	await _wait(tree, 6.0)  # long enough for a far town to be dropped
+	await _bin_spot(so, site)  # the card asks for the trash bin before it names a hex
 	# [v10base] Bales pressed here stay here (they used to rain onto Lumi after a flight or a Continue).
 	var p: Patch = w.get("patch") as Patch
 	for k: int in 12:
@@ -1954,6 +1955,7 @@ static func _at_outpost(so: SliceOrbit, site: int) -> int:
 	var o3: Vector3 = (ops.items[k].anchor if ops.items[k].anchor else ops.items[k]).global_position
 	_stand(so, p, o3 + SphereGrid.frame(o3.normalized()).x * 1.2, o3)
 	await _frames(w.get_tree(), 6)
+	await _wait(w.get_tree(), 0.2)  # his prompt is kept for 0.05 s (Patch.ANSWER_EVERY_S): the last place's would still show
 	return k
 
 

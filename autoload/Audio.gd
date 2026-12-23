@@ -20,6 +20,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
 var _rng := RandomNumberGenerator.new()
 var _loops: Dictionary = {}  # name -> AudioStreamWAV (looping)
+var _recorded_loops: Dictionary = {}  # name -> AudioStream (looping): data/sound_files.json "loops"
 var _loop_players: Dictionary = {}  # name -> AudioStreamPlayer
 
 const MusicSynth := preload("res://audio/music_synth.gd")
@@ -663,15 +664,16 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
-		if not _loops.has(sound):
+		if not _loops.has(sound) and not _recorded_loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
 		p.bus = SoundCfg.bus_of(sound)
 		p.name = "Loop_" + sound
-		p.stream = _loops[sound]
+		p.stream = _loops.get(sound, _recorded_loops.get(sound))
 		add_child(p)
 		_loop_players[sound] = p
-	AudioVol.set_db(p, linear_to_db(level) - 22.0)  # [qafix] crash fix: loops are re-levelled every frame
+	# A recorded loop is levelled in its file: level 1 plays it as it was mixed.
+	AudioVol.set_db(p, linear_to_db(level) - (22.0 if _loops.has(sound) else 0.0))  # [qafix] crash fix: loops are re-levelled every frame
 	# Each time a loop starts from silence it sits a little higher or lower (data/sound.json
 	# variety.pitch_spread, e.g. "beam_hum": 0.06). Late in a game the scoop's hum starts ten times
 	# a minute: the very same drone every time failed the repeat rule (one take, no pitch spread).
@@ -713,10 +715,15 @@ func _load_recorded() -> void:
 		if not takes.is_empty():
 			_sounds[sound] = takes
 	for sound: String in data.get("loops", []):
-		for wav: AudioStreamWAV in _sounds[sound]:
-			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			wav.loop_begin = 0
-			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		for stream: AudioStream in _sounds[sound]:
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).loop = true
+			elif stream is AudioStreamWAV:
+				var wav: AudioStreamWAV = stream
+				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				wav.loop_begin = 0
+				wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		_recorded_loops[sound] = _sounds[sound][0]
 
 
 func has_sound(sound: String) -> bool:

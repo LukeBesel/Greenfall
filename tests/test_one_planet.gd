@@ -261,7 +261,7 @@ func test_with_the_planets_open_everything_is_back() -> void:
 	assert_eq(Museum.exhibits().size(), (Museum.cfg()["exhibits"] as Array).size())
 	assert_eq(Tunes.listed(), Tunes.available())
 	assert_eq(Tunes.listed_artists().size(), Tunes.artists().size())
-	assert_eq(Tunes.where_found("sunbaked"), "ochre", "as before")
+	assert_eq(Tunes.where_found("sunbaked"), "verdance", "it lies by the start pad with the planets open too")
 	assert_eq(Tunes.credit("sunbaked"), "by Two Suns Tango Orchestra, from Ochre")
 	assert_eq(Research.shown_ids(), Research.ids())
 	assert_eq(Research.reason("observatory"), Research.reason("observatory"))

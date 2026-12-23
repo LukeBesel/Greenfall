@@ -342,9 +342,9 @@ func _reveal_card() -> void:
 	layer.add_child(root)
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.065, 0.92), Color(1, 1, 1, 0.14), 1, 12, 14))
-	pc.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	pc.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	pc.offset_top = 120
+	# [h4] Under the money in the left corner, never in the middle: it lay over Lumi and over the
+	# first robot as it rolled out.
+	pc.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(pc)
 	var hb := HBoxContainer.new()
@@ -366,9 +366,8 @@ func _reveal_card() -> void:
 		return first_card_text)
 	lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var room := get_viewport().get_visible_rect().size.x
-	lab.custom_minimum_size = Vector2(clampf(room - 780.0,230.0,420.0), 0)
-	if room < 1100.0:
-		pc.offset_top = 185.0
+	lab.custom_minimum_size = Vector2(clampf(room * 0.3 - 110.0, 190.0, 270.0), 0)
+	pc.position = _card_corner()
 	lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hb.add_child(lab)
 	root.modulate.a = 0.0
@@ -379,6 +378,14 @@ func _reveal_card() -> void:
 	tw.tween_interval(8.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(layer.queue_free)
+
+
+## [h4] The card's place: just below the HUD's money corner, inside its frame.
+func _card_corner() -> Vector2:
+	var corner: Control = world.hud.get("_top_left") as Control if world and world.get("hud") else null
+	if corner == null or not corner.is_inside_tree():
+		return Vector2(HudReadable.SAFE, 130.0)
+	return corner.get_global_rect().position + Vector2(HudReadable.SAFE, maxf(130.0, corner.get_combined_minimum_size().y))
 
 
 ## Where the first CD lies now (target audit); Vector3.INF when it is not out.
