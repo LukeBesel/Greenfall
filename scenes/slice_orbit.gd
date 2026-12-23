@@ -117,6 +117,7 @@ func build(p_world: Node3D) -> void:
 	globe.bellford_v = BellfordRiver.VERSION if od.is_empty() else int(od.get("bellford", 0))  # [bellford] a save keeps its river (or none)
 	if DevHooks.has("no-river"):  # dev: the start city without the Wend (before/after frames)
 		globe.bellford_v = 0
+	globe.mix = PlanetCfg.block(pid, "mix") if od.is_empty() else (od.get("mix", {}) as Dictionary)  # [planet-world] a save keeps its seas
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
 	BuildBudget.span(0.13, 0.15)
@@ -1141,7 +1142,7 @@ func _seat_builds() -> void:
 ## The home machines and crash site live on the slice, outside OrbitCrews' site prefabs.
 ## Collect once next frame so the Locker's deferred collision change has taken effect.
 func _queue_home_obstacles() -> void:
-	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or crews.crew.planet_id != "verdance":
+	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or not crews.crew.smart():
 		return
 	if not get_tree().process_frame.is_connected(_refresh_home_obstacles):
 		get_tree().process_frame.connect(_refresh_home_obstacles, CONNECT_ONE_SHOT)
@@ -1499,6 +1500,7 @@ func persist_save() -> void:
 		"cells": g.cells.to_dict(),
 		"pads": OrbitPlanet.PADS_V,  # [v10base]
 		"shore": g.shore_v,
+		"mix": g.mix,
 		"bellford": g.bellford_v,  # [bellford] the Wend and the bridge (BellfordRiver)  # [journey] JourneyGround: the start town's dry ground, the second base on the shore
 		"field": g.field.to_dict(),  # found parts, unlocked cells
 		"sites": OrbitSave.sites_to_array(g.sites),

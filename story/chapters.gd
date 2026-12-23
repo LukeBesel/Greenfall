@@ -2,15 +2,17 @@ class_name Chapters
 extends RefCounted
 ## [chapters] The journey in chapters (data/chapters.json, keyed by planet id, or data/planets/<id>/chapters.json), so the player always
 ## knows which part of it they are in. A chapter starts at a story step (data/objectives.json id)
-## or a goal (data/goals.json id) and lasts until the next one starts. The card's timeline is the
+## or a goal (data/goals.json id) and lasts until the next one starts. A planet with its own
+## data/planets/<id>/route.json uses the ids of that route instead, in its order, its hub steps
+## (hub_fly_N, hub_wake_N, rocket_tier_N) included. The card's timeline is the
 ## story chain first, then the goal chain in file order: a step or goal belongs to the last chapter
 ## whose start comes at or before it, so a goal off the main path (one left over from earlier)
 ## belongs to the chapter the card is already in. A planet with no entry has no chapters (-1).
 ## Static: Objectives asks for the chapter of its step, ObjectiveCard shows its label.
 
 static var _cfg: Dictionary = {}
-static var _story: Array = []
-static var _goals: Array = []
+static var _story: Dictionary = {}  # planet id -> its story steps' ids
+static var _goals: Dictionary = {}  # planet id -> its goals' ids
 
 
 static func cfg() -> Dictionary:
@@ -26,31 +28,36 @@ static func list(planet: String = "") -> Array:
 	return v if v is Array else []
 
 
-## The story steps' ids in data/objectives.json order (the default timeline).
-static func story_ids() -> Array:
-	if _story.is_empty():
-		for d: Variant in Economy.read_json("res://data/objectives.json").get("objectives", []):
-			_story.append(str((d as Dictionary).get("id", "")))
-	return _story
+## The planet's story steps' ids in card order (the default timeline): data/objectives.json, or the
+## planet's own route with its hub steps filled in.
+static func story_ids(planet: String = "") -> Array:
+	var p: String = planet if planet != "" else PlanetSteps.planet()
+	if not _story.has(p):
+		_story[p] = _ids(PlanetSteps.objectives(Economy.read_json("res://data/objectives.json").get("objectives", []), p))
+	return _story[p]
 
 
-## The goals' ids in data/goals.json order.
-static func goal_ids() -> Array:
-	if _goals.is_empty():
-		for d: Variant in Economy.read_json("res://data/goals.json").get("goals", []):
-			_goals.append(str((d as Dictionary).get("id", "")))
-	return _goals
+## The planet's goals' ids in file order (data/goals.json, or its own route's).
+static func goal_ids(planet: String = "") -> Array:
+	var p: String = planet if planet != "" else PlanetSteps.planet()
+	if not _goals.has(p):
+		_goals[p] = _ids(PlanetSteps.goals(Economy.read_json("res://data/goals.json").get("goals", []), p))
+	return _goals[p]
+
+
+static func _ids(steps: Array) -> Array:
+	return steps.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
 
 
 ## Where a chapter starts on the timeline: its story step's place in `steps`, else the number of
-## steps plus its goal's place in data/goals.json; -1 when its start is on neither list.
-static func start_pos(ch: Dictionary, steps: Array = []) -> int:
-	var ids: Array = steps if not steps.is_empty() else story_ids()
+## steps plus its goal's place among the goals; -1 when its start is on neither list.
+static func start_pos(ch: Dictionary, steps: Array = [], planet: String = "") -> int:
+	var ids: Array = steps if not steps.is_empty() else story_ids(planet)
 	var at: String = str(ch.get("starts_at", ""))
 	var s: int = ids.find(at)
 	if s >= 0:
 		return s
-	var g: int = goal_ids().find(at)
+	var g: int = goal_ids(planet).find(at)
 	return ids.size() + g if g >= 0 else -1
 
 
@@ -60,7 +67,7 @@ static func at_pos(pos: int, steps: Array = [], planet: String = "") -> int:
 	var best: int = -1
 	var best_at: int = -1
 	for i: int in l.size():
-		var sp: int = start_pos(l[i], steps)
+		var sp: int = start_pos(l[i], steps, planet)
 		if sp >= 0 and sp <= pos and sp >= best_at:
 			best = i
 			best_at = sp
@@ -68,16 +75,17 @@ static func at_pos(pos: int, steps: Array = [], planet: String = "") -> int:
 
 
 ## The chapter of story step `step` (its index in `steps`, the card's chain as ids; default
-## data/objectives.json).
+## the planet's story_ids).
 static func of_step(step: int, steps: Array = [], planet: String = "") -> int:
 	return at_pos(step, steps, planet)
 
 
 ## The chapter of a goal on the card after the story. "" = every goal done (the last chapter); a
-## goal not in data/goals.json counts as the last story step.
+## goal not on the planet's list counts as the last story step.
 static func of_goal(goal_id: String, steps: Array = [], planet: String = "") -> int:
-	var n: int = (steps if not steps.is_empty() else story_ids()).size()
-	var gi: int = goal_ids().size() if goal_id == "" else goal_ids().find(goal_id)
+	var n: int = (steps if not steps.is_empty() else story_ids(planet)).size()
+	var goals: Array = goal_ids(planet)
+	var gi: int = goals.size() if goal_id == "" else goals.find(goal_id)
 	return at_pos(n + gi if gi >= 0 else n - 1, steps, planet)
 
 

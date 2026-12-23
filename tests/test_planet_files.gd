@@ -56,3 +56,23 @@ func _assert_holds(whole: Dictionary, part: Dictionary, what: String) -> void:
 			_assert_holds(whole[k], part[k], "%s.%s" % [what, k])
 		else:
 			assert_eq(whole.get(k), part[k], "%s.%s" % [what, k])
+
+
+## [planet-world] No planet is a copy of another's map, and each has the sea its story says.
+func test_every_planet_has_its_own_map() -> void:
+	var seeds: Dictionary = {}
+	for id: String in ["verdance"] + NEW_PLANETS:
+		seeds[int(GlobeSpec.of(id).get("seed", 4471))] = id
+	assert_eq(seeds.size(), 5, "five seeds")
+	var wet: Dictionary = {}
+	var grid := GeoSphere.cached(5)
+	for id: String in ["verdance"] + NEW_PLANETS:
+		var p := PlanetData.new(int(GlobeSpec.of(id).get("seed", 4471)), 5, GlobeSpec.HEX_M, grid)
+		p.mix = PlanetCfg.block(id, "mix")
+		p.generate()
+		wet[id] = float(p.state.count(PlanetData.State.WATER)) / p.cell_count()
+		if id == "rime":
+			assert_gt(p.biome.count(PlanetData.BIOMES.find("frostcap")), int(p.land_count() * 0.6), "Rime is frozen from pole to pole, but for its towns")
+	assert_almost_eq(float(wet["verdance"]), 0.25, 0.01, "Verdance as before")
+	assert_gt(float(wet["tidewell"]), 0.5, "Tidewell is mostly sea")
+	assert_lt(float(wet["ochre"]), 0.12, "Ochre is dry")

@@ -100,3 +100,53 @@ func test_keep_out_version_bumps() -> void:
 	var v: int = _ko.version
 	_ko.add_world("later", [[_fr, Rect2(50, 50, 4, 4)]])
 	assert_gt(_ko.version, v, "callers can tell footprints were added")
+
+
+## [walkfreeze] The walk out looks at ground later and remembers its answers. This is the plain walk
+## it replaced: every answer, and so every beacon, must be the same.
+func _plain_escapes(d: Vector3) -> bool:
+	d = d.normalized()
+	if not _t.is_free(d):
+		return false
+	var f: Basis = SphereGrid.frame(d)
+	var lim: int = int(TargetReach.ESCAPE_M / TargetReach.STEP_M)
+	var seen: Dictionary = {Vector2i.ZERO: true}
+	var stack: Array[Vector2i] = [Vector2i.ZERO]
+	var n: int = 0
+	while not stack.is_empty() and n < TargetReach.MAX_FLOOD:
+		var at: Vector2i = stack.pop_back()
+		n += 1
+		if at.length_squared() >= lim * lim:
+			return true
+		for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var q: Vector2i = at + o
+			if seen.has(q):
+				continue
+			seen[q] = true
+			if _t.why_ground((d * _terrain.R + (f.x * q.x + f.z * q.y) * TargetReach.STEP_M).normalized()) == "":
+				stack.append(q)
+	return n >= TargetReach.MAX_FLOOD
+
+
+func test_quicker_walk_out_gives_the_same_answers() -> void:
+	var out: int = 0
+	var shut: int = 0
+	for x: int in range(-20, 48, 4):
+		for z: int in range(-16, 17, 4):
+			var d: Vector3 = _at(x, z).normalized()
+			var want: bool = _plain_escapes(d)
+			assert_eq(_t.escapes(d), want, "at %d, %d" % [x, z])
+			assert_eq(_t.escapes(d), want, "and again from memory at %d, %d" % [x, z])
+			out += 1 if want else 0
+			shut += 0 if want else 1
+	assert_gt(out, 0, "some places lead out")
+	assert_gt(shut, 0, "some do not")
+
+
+func test_a_new_building_is_noticed() -> void:
+	var c: Vector3 = _at(-60, 0)
+	assert_eq(_t.escapes(c.normalized()), _plain_escapes(c.normalized()))
+	_ko.add_world("later court", [
+		[_fr, Rect2(-72, -12, 24, 4)], [_fr, Rect2(-72, 8, 24, 4)],
+		[_fr, Rect2(-72, -12, 4, 24)], [_fr, Rect2(-52, -12, 4, 24)]])
+	assert_false(_t.escapes(c.normalized()), "walled in now, whatever was remembered")
