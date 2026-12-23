@@ -49,3 +49,28 @@ func test_a_deleted_profile_does_not_come_back_from_the_demo() -> void:
 	assert_true(SaveManager.write_dict(demo.path_join("slot_0.save"), d))
 	SaveManager.import_demo_tree(ROOT, full)
 	assert_true(FileAccess.file_exists(slot), "a demo played after that still comes along")
+
+
+func test_a_save_from_a_newer_version_says_so() -> void:
+	var d := GameState.to_dict()
+	d["version"] = GameState.SAVE_VERSION + 1
+	assert_true(SaveManager.write_dict(SaveManager.slot_path(), d))
+	assert_true(SaveManager.load_game())
+	assert_string_contains(SaveManager.damage_notice, tr("This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."))
+	SaveManager.damage_notice = ""
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.load_game())
+	assert_eq(SaveManager.damage_notice, "", "said once")
+
+
+func test_a_profile_from_a_newer_version_is_kept_aside() -> void:
+	CradleMode.persist = true
+	var d := CradleMode.default_profile()
+	d["version"] = CradleMode.PROFILE_VERSION + 1
+	d["new_thing"] = 5
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), d))
+	CradleMode.load_profile()
+	CradleMode.save_profile()
+	CradleMode.save_profile()
+	var kept := SaveManager.read_dict("%s.v%d" % [CradleMode.profile_path(), CradleMode.PROFILE_VERSION + 1])
+	assert_eq(int(kept.get("new_thing", 0)), 5)

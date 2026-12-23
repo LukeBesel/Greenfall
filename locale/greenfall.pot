@@ -64,24 +64,28 @@ msgstr ""
 msgid "Mk I"
 msgstr ""
 
-#: autoload/SaveManager.gd:351 autoload/SaveManager.gd:392 ui/pause_menu.gd:234
+#: autoload/SaveManager.gd:354 autoload/SaveManager.gd:395 ui/pause_menu.gd:234
 msgid "The game could not be saved. Check for free disk space."
 msgstr ""
 
-#: autoload/SaveManager.gd:393 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:396 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr ""
 
-#: autoload/SaveManager.gd:393 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:396 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr ""
 
-#: autoload/SaveManager.gd:513
+#: autoload/SaveManager.gd:516
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr ""
 
-#: autoload/SaveManager.gd:514
+#: autoload/SaveManager.gd:517
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
+msgstr ""
+
+#: autoload/SaveManager.gd:529
+msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr ""
 
 #: autoload/Settings.gd:15
@@ -220,75 +224,75 @@ msgstr ""
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:881
+#: autoload/Settings.gd:894
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:882
+#: autoload/Settings.gd:895
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:883
+#: autoload/Settings.gd:896
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:884
+#: autoload/Settings.gd:897
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:885
+#: autoload/Settings.gd:898
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:886
+#: autoload/Settings.gd:899
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:888 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:901 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:893
+#: autoload/Settings.gd:906
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:893
+#: autoload/Settings.gd:906
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:894
+#: autoload/Settings.gd:907
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:894
+#: autoload/Settings.gd:907
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:895
+#: autoload/Settings.gd:908
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:895
+#: autoload/Settings.gd:908
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:896
+#: autoload/Settings.gd:909
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:896
+#: autoload/Settings.gd:909
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:926
+#: autoload/Settings.gd:939
 msgid "Right-click"
 msgstr ""
 
-#: autoload/Settings.gd:930
+#: autoload/Settings.gd:943
 msgid "Bale"
 msgstr ""
 
-#: autoload/Settings.gd:931
+#: autoload/Settings.gd:944
 msgid "%s or %s"
 msgstr ""
 
@@ -2307,7 +2311,7 @@ msgstr ""
 msgid "Time played"
 msgstr ""
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:448
 msgid "Wishlist on Steam"
 msgstr ""
 
@@ -2319,7 +2323,7 @@ msgstr ""
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:685
 msgid "%dh %02dm"
 msgstr ""
 
@@ -3684,19 +3688,19 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: systems/cradle_mode.gd:478
+#: systems/cradle_mode.gd:483
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
-#: systems/cradle_mode.gd:535 systems/cradle_mode.gd:541
+#: systems/cradle_mode.gd:540 systems/cradle_mode.gd:546
 msgid "Fully grown"
 msgstr ""
 
-#: systems/cradle_mode.gd:542
+#: systems/cradle_mode.gd:547
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr ""
 
-#: systems/cradle_mode.gd:555
+#: systems/cradle_mode.gd:560
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
@@ -5233,7 +5237,7 @@ msgid "Base"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:451
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr ""
@@ -5248,7 +5252,7 @@ msgid "Watch the opening again"
 msgstr ""
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:431 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr ""
 
@@ -5277,12 +5281,12 @@ msgstr ""
 msgid "Erase and start"
 msgstr ""
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:808 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:449
+#: ui/main_menu.gd:809 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr ""
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:850
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr ""
@@ -5317,7 +5321,7 @@ msgstr ""
 msgid "Fly"
 msgstr ""
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:435
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr ""
@@ -6447,7 +6451,7 @@ msgstr ""
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr ""
 
-#: ui/credits_roll.gd:160 ui/main_menu.gd:863
+#: ui/credits_roll.gd:160 ui/main_menu.gd:864
 msgid "Music by Lucas"
 msgstr ""
 
@@ -7804,118 +7808,118 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: ui/main_menu.gd:82 ui/settings_panel.gd:12
+#: ui/main_menu.gd:83 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr ""
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr ""
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:85
 msgid "Keep {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:85
 msgid "Use {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:382
+#: ui/main_menu.gd:383
 msgid "One small robot. One very big cleanup."
 msgstr ""
 
-#: ui/main_menu.gd:386
+#: ui/main_menu.gd:387
 msgid "DEMO  ·  the first district"
 msgstr ""
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:442
 msgid "Add new, rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:442
 msgid "Rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:443
 msgid "Profiles"
 msgstr ""
 
-#: ui/main_menu.gd:457
+#: ui/main_menu.gd:458
 msgid "Made with Godot"
 msgstr ""
 
-#: ui/main_menu.gd:684
+#: ui/main_menu.gd:685
 msgid "%dm"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jan"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Feb"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Mar"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Apr"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "May"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jun"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jul"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Aug"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Sep"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Oct"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Nov"
 msgstr ""
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Dec"
 msgstr ""
 
-#: ui/main_menu.gd:808
+#: ui/main_menu.gd:809
 msgid "Credits"
 msgstr ""
 
-#: ui/main_menu.gd:834
+#: ui/main_menu.gd:835
 msgid "CREDITS"
 msgstr ""
 
-#: ui/main_menu.gd:862
+#: ui/main_menu.gd:863
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
 "\n"
 msgstr ""
 
-#: ui/main_menu.gd:866
+#: ui/main_menu.gd:867
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr ""
 
-#: ui/main_menu.gd:884
+#: ui/main_menu.gd:885
 msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 

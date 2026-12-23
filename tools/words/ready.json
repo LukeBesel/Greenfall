@@ -8390,5 +8390,13 @@
   "ja": "ポーズ > アークブリッジで、再生で解放した家宝を見られる。ガーデンモード（{open_juno}）も使える。",
   "pt_BR": "Pausa > Ponte da Arca mostra as relíquias que sua restauração liberou. O Modo jardim ({open_juno}) também está aberto.",
   "zh_CN": "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
+ },
+ "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.": {
+  "de": "Dieser Spielstand stammt aus einer neueren Version des Spiels, daher kann hier etwas davon fehlen. Eine Kopie bleibt erhalten.",
+  "es": "Esta partida es de una versión más nueva del juego, así que aquí puede faltar una parte. Se conserva una copia.",
+  "fr": "Cette sauvegarde vient d'une version plus récente du jeu : il peut en manquer une partie ici. Une copie est conservée.",
+  "ja": "このセーブは新しいバージョンのゲームで作られたため、一部が失われている場合があります。元のコピーは残してあります。",
+  "pt_BR": "Este jogo salvo é de uma versão mais nova do jogo, então parte dele pode faltar aqui. Uma cópia foi mantida.",
+  "zh_CN": "此存档来自更新版本的游戏，部分内容在这里可能会缺失。已保留一份副本。"
  }
 }

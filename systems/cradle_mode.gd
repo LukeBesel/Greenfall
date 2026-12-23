@@ -100,6 +100,11 @@ static func load_profile() -> void:
 	var d: Dictionary = read_profile_copy(profile_path())
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
+	if SaveManager._number(d.get("version")) and int(d["version"]) > PROFILE_VERSION:
+		# As for a world save (SaveManager.load_game): the next write drops what this build does not know.
+		var newer := "%s.v%d" % [profile_path(), int(d["version"])]
+		if not FileAccess.file_exists(newer):
+			DirAccess.copy_absolute(profile_path(), newer)
 	profile = from_dict(d)
 	# The game may have stopped after paying for a drive but before publishing
 	# its tier. Only the matching world checkpoint confirms this purchase.

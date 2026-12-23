@@ -525,6 +525,9 @@ func load_game() -> bool:
 		if not FileAccess.file_exists(newer):
 			DirAccess.copy_absolute(path, newer)
 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
+		if damage_notice == "":
+			damage_notice = tr("This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.")
+			_notice_wait = NOTICE_DELAY
 	GameState.from_dict(migrate(d))
 	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
 	# apply the other half of every settlement only one of them recorded. Before the shared Parts
