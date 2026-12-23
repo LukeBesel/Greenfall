@@ -1,7 +1,7 @@
 extends WakeAct
 ## The base's own lamps and windows come on one after another, outward from the landmark, each with
 ## the tick of its switch. One lamp in view is late: it tries, thinks about it, and comes on last.
-## It starts with everything dark, so give it "at": 0. A town whose street lamps are still earned
+## It starts with everything dark, so give it "when": 0. A town whose street lamps are still earned
 ## block by block (StreetPower) keeps them dark; there, lanterns on crooks stand up round the
 ## landmark, and stay.
 ## opts: "wait" s in the dark, "run" s for the wave, "far" m at most, "lanterns" (-1: as needed),
