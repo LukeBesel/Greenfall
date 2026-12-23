@@ -73,3 +73,7 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 | Long Metal creaking | AyaDrevis | https://freesound.org/people/AyaDrevis/sounds/878048/ |
 | 100 CC0 SFX (pack) | rubberduck | https://opengameart.org/content/100-cc0-sfx |
 | 51 UI sound effects (pack) | Kenney | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks |
+
+## Currency icons
+
+`assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
