@@ -3017,8 +3017,11 @@ func _rat_fix() -> Basis:
 
 
 func _put_glow(p: Vector3, a: float) -> void:
+	var far: float = 1.0
 	if a > 0.02 and is_instance_valid(_cam):  # close to the lens one would fill the view: it dims away there
-		a *= smoothstep(0.9, 3.2, _l(_cam.global_position).distance_to(p))
+		var off: float = _l(_cam.global_position).distance_to(p)
+		a *= smoothstep(0.9, 3.2, off)
+		far = clampf(off / 7.0, 1.0, 3.5)  # and across the street it must still be a point, not less than a pixel
 	if a <= 0.02:
 		return
 	if _glow == null:
@@ -3029,6 +3032,7 @@ func _put_glow(p: Vector3, a: float) -> void:
 		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		mat.billboard_keep_scale = true
 		mat.vertex_color_use_as_albedo = true
 		mat.no_depth_test = false
 		var g := Gradient.new()
@@ -3059,7 +3063,7 @@ func _put_glow(p: Vector3, a: float) -> void:
 		add_child(_glow)
 	if _glow_n >= _glow.multimesh.instance_count:
 		return
-	_glow.multimesh.set_instance_transform(_glow_n, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * (0.6 + 0.6 * a)), p))
+	_glow.multimesh.set_instance_transform(_glow_n, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * (0.6 + 0.4 * a) * far), p))
 	_glow.multimesh.set_instance_color(_glow_n, Color(1, 1, 1, a))
 	_glow_n += 1
 

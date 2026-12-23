@@ -70,9 +70,11 @@ void vertex() {
 	vec3 centre = (MODEL_MATRIX * vec4(off, 1.0)).xyz;
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
 	vec3 upv = INV_VIEW_MATRIX[1].xyz;
-	vec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow);
-	// Close to the lens one would fill the view as a ball: it dims away there.
-	glow *= smoothstep(0.9, 3.2, distance(centre, INV_VIEW_MATRIX[3].xyz));
+	// Close to the lens one would fill the view as a ball: it dims away there. Across the street it
+	// must still be a point, not less than a pixel.
+	float off_m = distance(centre, INV_VIEW_MATRIX[3].xyz);
+	vec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow) * clamp(off_m / 7.0, 1.0, 3.5);
+	glow *= smoothstep(0.9, 3.2, off_m);
 	// An instance with no size has no inverse: its corners would be NaN.
 	VERTEX = abs(determinant(mat3(MODEL_MATRIX))) > 1e-18 ? (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz : vec3(0.0);
 }

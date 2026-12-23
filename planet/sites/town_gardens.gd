@@ -10,7 +10,9 @@ const Town := preload("res://planet/sites/character/town_look.gd")
 const VIEW_M := 105.0
 const ROOF_FLOORS := 5  # taller roofs are not seen from the street
 const ROOF_RING := 2
-const PARASOLS: Array[String] = ["paint:awn_red", "paint:awn_cream", "paint:awn_teal", "paint:awn_ochre"]
+const PARASOLS: Array[String] = ["paint:awn_red", "paint:awn_teal"]
+## Rose, cream, marigold, violet, poppy: the colours of the town's own flower tubs.
+const PETAL: Array[Color] = [Color(0.80, 0.24, 0.42), Color(0.90, 0.86, 0.74), Color(0.92, 0.50, 0.07), Color(0.38, 0.27, 0.72), Color(0.74, 0.10, 0.06)]
 const PETALS := 3  # lots a town with leaves in the wind
 
 enum { KITCHEN, ORCHARD, FLOWERS, BASIN }
@@ -37,28 +39,35 @@ static func build(vs: VerdanceSite, key: Vector2i, beds: Array[Rect2], top: floa
 	var body: StaticBody3D = PropColliders.body(root)
 	var centre := Vector2(key) * CityLayout.PITCH
 	var orchard := Vector2.INF
-	if is_lot(block):
-		for i: int in beds.size():
-			var bed: Rect2 = beds[i]
-			if minf(bed.size.x, bed.size.y) < 4.0:
-				continue
-			_hedge(b, bed, centre, top)
-			var kind: int = kind_of(key, i)
-			match kind:
-				KITCHEN: _kitchen(b, body, bed, top)
-				ORCHARD: _orchard(b, body, bed, top)
-				FLOWERS: _flowers(b, body, bed, centre, top)
-				BASIN: _basin(b, body, bed, top)
-			if kind == ORCHARD:
-				orchard = bed.get_center()
-	else:
+	var lamps: Array[Vector3] = []
+	_heads = {}
+	for i: int in beds.size():
+		var bed: Rect2 = beds[i]
+		if minf(bed.size.x, bed.size.y) < 4.0:
+			continue
+		_hedge(b, bed, centre, top)
+		var kind: int = kind_of(key, i)
+		match kind:
+			KITCHEN: _kitchen(b, body, bed, top)
+			ORCHARD: _orchard(b, body, bed, top)
+			FLOWERS: _flowers(b, body, bed, centre, top)
+			BASIN: _basin(b, body, bed, top)
+		if kind == ORCHARD:
+			orchard = bed.get_center()
+		if i % 2 == 0:  # a lantern at the corner by the crossing of the paths
+			var inner: Vector2 = bed.get_center() - (bed.get_center() - centre).sign() * (bed.size * 0.5 - Vector2.ONE * 0.75)
+			_lantern(b, body, _at(inner, top))
+			lamps.append(Vector3(inner.x, top + 0.02, inner.y))
+	if not is_lot(block):
 		if maxi(absi(key.x), absi(key.y)) <= ROOF_RING:
 			for bd: Dictionary in block["buildings"]:
 				if roof_fits(bd):
 					_roof(b, bd)
 		for shop: Dictionary in (vs.dressing.terraces if vs.dressing else []):
 			if vs.layout.block_key_at(shop["c"].x + shop["face"].x * -1.0, shop["c"].y + shop["face"].y * -1.0) == key:
-				_terrace(b, body, vs, shop, beds, ctx)
+				if _terrace(b, body, vs, shop, beds, ctx):
+					var by: Vector2 = (shop["c"] as Vector2) + (shop["face"] as Vector2) * 1.6
+					lamps.append(Vector3(by.x, 0.045, by.y))
 	if b.tri_count() == 0:
 		root.free()
 		return null
@@ -67,19 +76,74 @@ static func build(vs: VerdanceSite, key: Vector2i, beds: Array[Rect2], top: floa
 	for i: int in mi.mesh.get_surface_count():
 		if (mi.mesh as ArrayMesh).surface_get_name(i) == "hedge_leaf":
 			mi.set_surface_override_material(i, FloraKit.material())
+		elif (mi.mesh as ArrayMesh).surface_get_name(i) == "glass":  # still water, not a lit window
+			mi.set_surface_override_material(i, KitMat.glass(false, "restored"))
 	mi.visibility_range_end = VIEW_M
 	mi.visibility_range_end_margin = 6.0
 	mi.set_meta("no_collide", true)
 	root.add_child(mi)
+	for kind: String in _heads:
+		root.add_child(_flower_heads(kind, _heads[kind]))
+	_heads = {}
+	if not lamps.is_empty():
+		root.add_child(_pools(lamps))
 	if with_petals and orchard != Vector2.INF:
 		root.add_child(_petals(orchard, top))
 	return root
+
+
+## The warm pools under the lanterns, in the street lamps' own shader: one draw a block, none by day.
+static func _pools(at: Array[Vector3]) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = StreetPower._pool_mesh()
+	mm.instance_count = at.size()
+	for i: int in at.size():
+		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(POOL_M, 1.0, POOL_M)), at[i]))
+	if _pool_mat == null:
+		_pool_mat = ShaderMaterial.new()
+		_pool_mat.shader = preload("res://art/shaders/lamp_pool.gdshader")
+		_pool_mat.set_shader_parameter("power", 1.0)
+		_pool_mat.set_shader_parameter("night", _night)
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "LanternPools"
+	mi.multimesh = mm
+	mi.material_override = _pool_mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 80.0
+	mi.visible = _night > 0.01
+	mi.add_to_group(&"garden_pools")
+	return mi
+
+
+const POOL_M: float = 7.0
+static var _pool_mat: ShaderMaterial
+static var _night: float = 0.0
+
+
+## TownLife's twice-a-second look at the sky, passed on.
+static func set_night(tree: SceneTree, night: float) -> void:
+	if is_equal_approx(night, _night):
+		return
+	_night = night
+	if _pool_mat:
+		_pool_mat.set_shader_parameter("night", night)
+	tree.set_group(&"garden_pools", "visible", night > 0.01)
 
 
 # --- The empty lots -------------------------------------------------------------------------------
 
 static func _at(p: Vector2, y: float, yaw: float = 0.0) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, y, p.y))
+
+
+## A low iron lantern for the gardens after dark.
+static func _lantern(b: KitMesh.Builder, body: StaticBody3D, t: Transform3D) -> void:
+	b.cyl("paint:iron", 0.11, 0.16, t, 0.02, 8)
+	b.rod("paint:iron", t * Vector3.ZERO, t * Vector3(0, 2.15, 0), 0.035, 6)
+	b.cyl("trim:warm", 0.085, 0.24, t * Transform3D(Basis(), Vector3(0, 2.17, 0)), 0.02, 8)
+	b.add("paint:iron", KitMesh.lathe(PackedVector3Array([Vector3(0.17, 2.4, 0), Vector3(0.15, 2.44, 0.3), Vector3(0, 2.58, 1)]), 8), t)
+	PropColliders.add_cyl(body, t.origin, 0.09, 2.3)
 
 
 ## Loose sprays over a shaded core along the two outer sides of a lawn, low enough to look over.
@@ -104,18 +168,40 @@ static func _row(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float) -> void:
 		b.add("hedge_leaf", Town._crown(i % 4), Transform3D(Basis(Vector3.UP, turn).scaled(Vector3(0.74, h * 1.1, 0.74) * s), p + Vector3.UP * h * 0.32), -1.0, 0.95)
 
 
-## Heads of flowers: small five-sided cups on the sprays.
-static func _blooms(b: KitMesh.Builder, at: Vector3, r: float, n: int, colour: String) -> void:
+## The kit's own flowers, gathered while a garden is laid out: mesh name -> [[place, colour]].
+static var _heads: Dictionary = {}
+
+
+## `n` flowers of one colour within `r` m of `at`, their heads about `h` m up.
+static func _blooms(b: KitMesh.Builder, at: Vector3, r: float, n: int, h: float, colour: int, kind: String = "flower_aster") -> void:
 	for i: int in n:
 		var a: float = i * 2.4 + b.rng.randf()
 		var d: float = r * sqrt((i + 0.5) / n)
-		var tilt := Basis(Vector3(sin(a), 0.0, -cos(a)), -0.5 * d / maxf(r, 0.01))
-		b.add(colour, _cup(), Transform3D(tilt.scaled(Vector3.ONE * b.rng.randf_range(0.8, 1.2)), at + Vector3(cos(a) * d, b.rng.randf_range(-0.05, 0.07), sin(a) * d)), -1.0, 0.0)
+		var s: float = h * b.rng.randf_range(0.85, 1.15)
+		if not _heads.has(kind):
+			_heads[kind] = []
+		var tint: Color = PETAL[colour % PETAL.size()]
+		(_heads[kind] as Array).append([Transform3D(Basis(Vector3.UP, b.rng.randf() * TAU).scaled(Vector3.ONE * s), at + Vector3(cos(a) * d, 0.0, sin(a) * d)),
+			Color(tint.r, tint.g, tint.b, b.rng.randf())])
 
 
-static func _cup() -> Array:
-	return KitMesh._prim("town_garden:cup", func() -> Array:
-		return KitMesh.lathe(PackedVector3Array([Vector3(0.0, 0.0, 0), Vector3(0.055, 0.035, 0.5), Vector3(0.0, 0.022, 1)]), 5))
+static func _flower_heads(kind: String, list: Array) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true  # Compatibility renderer needs colours to read custom data
+	mm.use_custom_data = true
+	mm.mesh = FloraKit.mesh(kind)
+	mm.instance_count = list.size()
+	for i: int in list.size():
+		mm.set_instance_transform(i, list[i][0])
+		mm.set_instance_custom_data(i, list[i][1])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Heads_" + kind
+	mi.multimesh = mm
+	mi.material_override = FloraKit.material()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 45.0
+	return mi
 
 
 ## Two raised timber beds with rows of leaves, and a rain barrel.
@@ -135,8 +221,6 @@ static func _kitchen(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, top: fl
 				var at := Vector3(-w * 0.5 + (i + 0.5) * w / n, 0.27, row)
 				var tall: float = 0.62 if k == 0 else 0.34
 				b.add("hedge_leaf", Town._crown(i % 4), t * Transform3D(Basis(Vector3.UP, b.rng.randf() * TAU).scaled(Vector3(0.36, tall, 0.36)), at), -1.0, 0.8)
-				if k == 0 and i % 2 == 0:
-					b.add("paint:fruit_a", _cup(), t * Transform3D(Basis().scaled(Vector3.ONE * 1.1), at + Vector3(0.12, 0.3, 0.13 * signf(row))), -1.0, 0.0)
 		PropColliders.add_box(body, t * Transform3D(Basis(), Vector3(0, 0.15, 0)), Vector3(w, 0.3, 1.3))
 	var q := Vector2(c.x + w * 0.5 + 0.7, c.y)
 	b.cyl("wood:#5d4632", 0.33, 0.85, _at(q, top), 0.03, 10)
@@ -156,17 +240,17 @@ static func _orchard(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, top: fl
 			var a: float = i * TAU / 5.0 + k
 			var foot := Vector3(p.x + cos(a) * 0.62, top, p.y + sin(a) * 0.62)
 			b.add("hedge_leaf", Green._verge(), Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.5, 0.32, 0.5)), foot))
-			_blooms(b, foot + Vector3.UP * 0.27, 0.16, 3, "paint:fruit_b")
+			_blooms(b, foot, 0.2, 2, 0.4, 1)
 
 
 ## The kit's fruit tree with all of its parts on the street trees' leaf surface.
 static func _fruit_tree(b: KitMesh.Builder, t: Transform3D, s: float) -> void:
 	var fork := Vector3(0, 1.4 * s, 0)
-	b.rod("wood:#4e3d2e", t * Vector3.ZERO, t * fork, 0.11 * s, 6)
+	b.rod("wood:#33271c", t * Vector3.ZERO, t * fork, 0.11 * s, 6)
 	for k: int in 5:
 		var a: float = TAU * k / 5.0 + b.rng.randf() * 0.6
 		var tip: Vector3 = fork + Vector3(cos(a) * 0.95, b.rng.randf_range(0.6, 1.25), sin(a) * 0.95) * s
-		b.rod("wood:#4e3d2e", t * fork, t * tip, 0.05 * s, 4)
+		b.rod("wood:#33271c", t * fork, t * tip, 0.05 * s, 4)
 		b.add("hedge_leaf", Town._crown(k % 4), t * Transform3D(Basis(Vector3.UP, a).scaled(Vector3(1.25, 1.0, 1.25) * s), tip), -1.0, 0.8)
 		b.add("hedge_leaf", Town._crown(Town.BLOSSOM if k % 2 == 0 else 1), t * Transform3D(Basis(Vector3.UP, a + 1.7).scaled(Vector3(0.95, 0.85, 0.95) * s), tip.lerp(fork + Vector3.UP * 1.5 * s, 0.5) + Vector3.UP * 0.3 * s), -1.0, 0.5)
 
@@ -175,14 +259,13 @@ static func _fruit_tree(b: KitMesh.Builder, t: Transform3D, s: float) -> void:
 static func _flowers(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, centre: Vector2, top: float) -> void:
 	var c: Vector2 = bed.get_center()
 	b.add("paint:earth", KitMesh.lathe(PackedVector3Array([Vector3(1.62, 0.0, 0), Vector3(1.35, 0.13, 0.5), Vector3(0, 0.2, 1)]), 14), _at(c, top))
-	var colours: Array[String] = ["paint:flower_a", "paint:flower_b", "paint:flower_c"]
 	var n: int = 13
 	for i: int in n:
 		var a: float = i * 2.39996
 		var d: float = 1.3 * sqrt((i + 0.4) / n)
 		var p := Vector3(c.x + cos(a) * d, top + 0.12, c.y + sin(a) * d)
-		b.add("hedge_leaf", Town._crown(i % 4), Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.42, 0.42, 0.42)), p), -1.0, 0.8)
-		_blooms(b, p + Vector3.UP * 0.34, 0.24, 4, colours[2 if d < 0.6 else (1 if d < 1.0 else 0)])
+		b.add("hedge_leaf", Town._crown(i % 4), Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.4, 0.34, 0.4)), p), -1.0, 0.8)
+		_blooms(b, p, 0.28, 2 if Settings.quality == Settings.Quality.LOW else 4, 0.62, 2 if d < 0.6 else (3 if d < 1.0 else 4), "flower_poppy" if i % 2 == 0 else "flower_aster")
 	var back: Vector2 = (c - centre).normalized()
 	var seat: Vector2 = c + back * 2.35
 	if bed.grow(-0.9).has_point(seat):
@@ -205,9 +288,9 @@ static func _bench(b: KitMesh.Builder, body: StaticBody3D, t: Transform3D) -> vo
 static func _basin(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, top: float) -> void:
 	var c: Vector2 = bed.get_center()
 	var t: Transform3D = _at(c, top)
-	b.add("paint:stone", KitMesh.lathe(PackedVector3Array([Vector3(1.6, 0, 0), Vector3(1.55, 0.42, 1), Vector3(1.62, 0.44, 0), Vector3(1.62, 0.54, 1), Vector3(1.28, 0.54, 0), Vector3(1.26, 0.3, 1)]), 18), t)
+	b.add("paint:#6c6659", KitMesh.lathe(PackedVector3Array([Vector3(1.6, 0, 0), Vector3(1.55, 0.42, 1), Vector3(1.62, 0.44, 0), Vector3(1.62, 0.54, 1), Vector3(1.28, 0.54, 0), Vector3(1.26, 0.3, 1)]), 18), t)
 	b.add("glass", KitMesh.lathe(PackedVector3Array([Vector3(1.3, 0.4, 0), Vector3(0, 0.4, 1)]), 18), t, -1.0, 0.0)
-	b.add("paint:stone", KitMesh.lathe(PackedVector3Array([Vector3(0.24, 0.3, 0), Vector3(0.15, 0.5, 0.4), Vector3(0.14, 0.86, 0.6), Vector3(0.5, 1.0, 1), Vector3(0.52, 1.06, 0), Vector3(0.44, 1.05, 1)]), 10), t)
+	b.add("paint:#6c6659", KitMesh.lathe(PackedVector3Array([Vector3(0.24, 0.3, 0), Vector3(0.15, 0.5, 0.4), Vector3(0.14, 0.86, 0.6), Vector3(0.5, 1.0, 1), Vector3(0.52, 1.06, 0), Vector3(0.44, 1.05, 1)]), 10), t)
 	b.add("glass", KitMesh.lathe(PackedVector3Array([Vector3(0.46, 1.03, 0), Vector3(0, 1.03, 1)]), 10), t, -1.0, 0.0)
 	PropColliders.add_cyl(body, Vector3(c.x, top, c.y), 1.6, 0.54)
 	for i: int in 9:
@@ -216,7 +299,7 @@ static func _basin(b: KitMesh.Builder, body: StaticBody3D, bed: Rect2, top: floa
 			continue  # places to step up to the water
 		var p := Vector3(c.x + cos(a) * 1.9, top, c.y + sin(a) * 1.9)
 		b.add("hedge_leaf", Town._crown(i % 4), Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.55, 0.46, 0.55)), p + Vector3.UP * 0.1), -1.0, 0.95)
-		_blooms(b, p + Vector3.UP * 0.42, 0.28, 3, "paint:flower_b" if i % 2 == 0 else "paint:flower_a")
+		_blooms(b, p, 0.35, 2, 0.6, i % 5)
 	for i: int in 5:
 		var a2: float = i * 2.4
 		b.add("paint:moss", _pad(), t * Transform3D(Basis(Vector3.UP, a2), Vector3(cos(a2) * 0.92, 0.408, sin(a2) * 0.92)), -1.0, 0.0)
@@ -262,13 +345,14 @@ static func _roof(b: KitMesh.Builder, bd: Dictionary) -> void:
 
 ## Tables in front of a cafe: a pair by the window under the awning and, where the front is deep
 ## enough, two more with parasols.
-static func _terrace(b: KitMesh.Builder, body: StaticBody3D, vs: VerdanceSite, shop: Dictionary, beds: Array[Rect2], ctx: Dictionary) -> void:
+static func _terrace(b: KitMesh.Builder, body: StaticBody3D, vs: VerdanceSite, shop: Dictionary, beds: Array[Rect2], ctx: Dictionary) -> bool:
 	var doors: Array = ShopBay.doors(vs.layout)
 	var c: Vector2 = shop["c"]
 	var face: Vector2 = shop["face"]
 	var along: Vector2 = shop["along"]
 	var width: float = shop["width"]
 	var parasols: int = 0
+	var set_out: bool = false
 	for deep: float in [1.0, 5.2, 7.4]:
 		for side: float in [-0.3, 0.3]:
 			var p: Vector2 = c + along * width * side * (1.0 if deep < 2.0 else 1.5) + face * deep
@@ -278,6 +362,8 @@ static func _terrace(b: KitMesh.Builder, body: StaticBody3D, vs: VerdanceSite, s
 				continue
 			_table(b, body, _at(p, 0.022, atan2(along.y, along.x)), PARASOLS[parasols % PARASOLS.size()] if deep > 2.0 else "")
 			parasols += 1 if deep > 2.0 else 0
+			set_out = true
+	return set_out
 
 
 ## Room for a table at p: on this side of the kerb, off the lawns, clear of doors, posts and stalls.
