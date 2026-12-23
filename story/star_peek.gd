@@ -117,6 +117,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		StoryScene.swallow(get_viewport(), event)
 
 
+## The eyepiece zooms in slowly; with Reduced motion it is there from the start.
+static func fov_at(t: float, still: bool) -> float:
+	return FOV_TO if still else lerpf(FOV_FROM, FOV_TO, smoothstep(0.0, 2.2, t))
+
+
 func _process(delta: float) -> void:
 	if _done or cam == null:
 		return
@@ -126,7 +131,7 @@ func _process(delta: float) -> void:
 		_closing = true
 	_open = move_toward(_open, 0.0 if _closing else 1.0, delta / 0.6)
 	var e: float = _open * _open * (3.0 - 2.0 * _open)
-	cam.fov = lerpf(FOV_FROM, FOV_TO, smoothstep(0.0, 2.2, _t))
+	cam.fov = fov_at(_t, Settings.reduced_motion)
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	mask.set_shader_parameter("open", e)
 	mask.set_shader_parameter("aspect", vs.x / maxf(vs.y, 1.0))

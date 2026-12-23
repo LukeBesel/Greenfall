@@ -1229,6 +1229,9 @@ static func _ease(u: float) -> float:
 	return lerpf(u, u * u * (3.0 - 2.0 * u), 0.75)
 
 
+const STILL_AT: float = 0.6
+
+
 func _camera() -> void:
 	var i: int = shot_at(t)
 	var s: Array = SHOTS[i]
@@ -1238,6 +1241,8 @@ func _camera() -> void:
 	if i == SHOTS.size() - 1:  # the last shot eases to rest and holds
 		var u: float = clampf((t - start) / WIDE_SETTLE_S, 0.0, 1.0)
 		k = 1.0 - (1.0 - u) * (1.0 - u)
+	if Settings.reduced_motion:  # every shot a still, taken well into its move; the last where it rests
+		k = 1.0 if i == SHOTS.size() - 1 else STILL_AT
 	view((s[2] as Vector3).lerp(s[3], k), (s[4] as Vector3).lerp(s[5], k), lerpf(float(s[6]), float(s[7]), k))
 
 

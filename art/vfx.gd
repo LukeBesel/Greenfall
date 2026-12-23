@@ -223,6 +223,10 @@ func _make(kind: String) -> CPUParticles3D:
 	return p
 
 
+## The share of a burst's bits that fly with Reduced motion (applied here, once for every caller).
+const STILL_SHARE: float = 0.4
+
+
 ## One-shot burst of a kind at a world position.
 func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale: float = 1.0) -> void:
 	if not _pools.has(kind):
@@ -250,6 +254,8 @@ func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale:
 	p.global_basis = bz
 	p.gravity = bz * (p.get_meta("g", p.gravity) as Vector3)
 	p.color = color
+	if Settings.reduced_motion:
+		amount_scale *= STILL_SHARE
 	p.amount = maxi(1, int(_base_amount(kind) * amount_scale * Settings.particle_scale()))  # [deck] fewer on Low
 	p.restart()
 	p.emitting = true

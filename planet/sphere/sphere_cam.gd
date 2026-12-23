@@ -159,7 +159,7 @@ var _lead_v := Vector3.ZERO
 ## not scooping), the view turns toward his heading at FOLLOW_RATE of the angle per second, never
 ## faster than FOLLOW_MAX rad/s; it eases in over about 1 / FOLLOW_EASE s. Only when he heads
 ## within FOLLOW_CONE_IN of the view (none past FOLLOW_CONE_OUT): walking sideways or toward the camera
-## never swings it round. Off with Reduced motion.
+## never swings it round. Off with Reduced motion; Settings.camera_follow scales it (0 = off).
 const FOLLOW_IDLE_S: float = 3.0
 const FOLLOW_RATE: float = 0.45
 const FOLLOW_MAX: float = 0.3
@@ -270,8 +270,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
-		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		_look_pending += SphereInput.mouse_look(m, inv) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
+		var signs: Vector2 = SphereInput.look_signs()
+		_look_pending += SphereInput.mouse_look(m, signs.y, signs.x) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
 		_looked()
 	elif event is InputEventPanGesture:  # [g9] two fingers on a trackpad
 		var pg: InputEventPanGesture = event
@@ -533,16 +533,17 @@ func _update_camera(delta: float) -> void:
 		if look != Vector2.ZERO:
 			_looked()
 		var ss: float = float(_setting("stick_sensitivity", 1.0))
-		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
+		var signs: Vector2 = SphereInput.look_signs()
 		# [g9] A small push of the stick turns slowly (fine aim), a full push as fast as before, and
 		# the turn eases in and out over about a tenth of a second instead of starting at full rate.
-		look *= lerpf(0.45, 1.0, minf(look.length(), 1.0))
+		look = SphereInput.look_curve(look)
 		_look_v = _look_v.lerp(look, SphereMath.damp(16.0, delta)) if delta > 0.0 else look
 		if _look_v.length_squared() < 1e-6:
 			_look_v = Vector2.ZERO
-		add_yaw(-_look_v.x * 2.6 * delta * ss)
-		look_yaw += -_look_v.x * 2.6 * delta * ss
-		pitch -= _look_v.y * 1.8 * delta * ss * inv
+		var turn: float = -_look_v.x * 2.6 * delta * ss * signs.x
+		add_yaw(turn)
+		look_yaw += turn
+		pitch -= _look_v.y * 1.8 * delta * ss * signs.y
 	else:
 		_look_v = Vector2.ZERO
 	if _look_pending != Vector2.ZERO:
@@ -557,7 +558,11 @@ func _update_camera(delta: float) -> void:
 		pitch = clampf(pitch, -0.9, 0.6)
 	else:
 		pitch = clampf(pitch, -1.35, -0.06)
-	# Boost: lazily swing behind the heading, pull back, widen the lens.
+	# Boost: lazily swing behind the heading, pull back, widen the lens. The player's own say in it:
+	# Camera follow (0: the view turns only by hand), Boost camera, and none of it with Reduced motion.
+	var still: bool = bool(_setting("reduced_motion", false))
+	var follow_k: float = maxf(0.0, float(_setting("camera_follow", 1.0)))
+	var boost_k: float = 0.0 if still else clampf(float(_setting("boost_camera", 1.0)), 0.0, 1.0)
 	var boost: float = 0.0
 	var spd: float = 0.0
 	# [g9] Lumi's motor is `sphere_motor` (the walker demo's is `motor`): the camera only knew the
@@ -578,20 +583,20 @@ func _update_camera(delta: float) -> void:
 	var head_ang: float = 0.0
 	if motor and spd > 1.0:
 		head_ang = (-vf.z).signed_angle_to(SphereMath.tangent_dir(motor.hv, u, -vf.z), u)
-	if motor and spd > 1.0 and _manual_t <= 0.0 and view == "follow" and boost > 0.05:
-		_turn_view(clampf(head_ang, -1.0, 1.0) * minf(1.0, follow_rate * boost * boost * delta) * _cone_w(head_ang, BOOST_CONE_IN, BOOST_CONE_OUT))
+	if motor and spd > 1.0 and _manual_t <= 0.0 and view == "follow" and boost > 0.05 and not still:
+		_turn_view(clampf(head_ang, -1.0, 1.0) * minf(1.0, follow_rate * follow_k * boost * boost * delta) * _cone_w(head_ang, BOOST_CONE_IN, BOOST_CONE_OUT))
 	# [lumicam] The lazy follow while he walks.
 	var lazy: bool = motor != null and delta > 0.0 and view == "follow" and not lens_view and input_enabled \
 			and boost <= 0.05 and spd > FOLLOW_MIN_SPEED and _since_look >= FOLLOW_IDLE_S and not _scooping() \
-			and not bool(_setting("reduced_motion", false))
+			and not still and follow_k > 0.0
 	_follow_w = move_toward(_follow_w, 1.0 if lazy else 0.0, delta * (FOLLOW_EASE if lazy else 4.0))
 	var rate_to: float = 0.0
 	if lazy:
-		rate_to = clampf(head_ang * FOLLOW_RATE, -FOLLOW_MAX, FOLLOW_MAX) * _cone_w(head_ang, FOLLOW_CONE_IN, FOLLOW_CONE_OUT) \
+		rate_to = follow_k * clampf(head_ang * FOLLOW_RATE, -FOLLOW_MAX, FOLLOW_MAX) * _cone_w(head_ang, FOLLOW_CONE_IN, FOLLOW_CONE_OUT) \
 				* clampf((spd - FOLLOW_MIN_SPEED) / 1.5, 0.0, 1.0)
 	rate_to *= smoothstep(0.0, 1.0, _follow_w)
 	_auto_rate = lerpf(_auto_rate, rate_to, SphereMath.damp(3.0, delta)) if delta > 0.0 else 0.0
-	if absf(_auto_rate) < 1e-5:
+	if absf(_auto_rate) < 1e-5 or follow_k <= 0.0:
 		_auto_rate = 0.0
 	_turn_view(_auto_rate * delta)
 	if stick == null:
@@ -631,14 +636,20 @@ func _update_camera(delta: float) -> void:
 		_lead_spring(lead_to, delta)
 		lead = SphereMath.tangent(lead, u)
 		_lead_v = SphereMath.tangent(_lead_v, u)
-	_mode_t = move_toward(_mode_t, 1.0 if view == "command" else 0.0, delta * 1.6) if delta > 0.0 else _mode_t
+	var mode_to: float = 1.0 if view == "command" else 0.0
+	var cut: bool = still and _mode_t != mode_to  # Reduced motion: the Command view is a cut, not a flight
+	if cut:
+		_mode_t = mode_to
+		_focus = want
+	elif delta > 0.0:
+		_mode_t = move_toward(_mode_t, mode_to, delta * 1.6)
 	var e: float = _mode_t * _mode_t * (3.0 - 2.0 * _mode_t)
 	var fu: Vector3 = surface.up_at(_focus)
 	if delta > 0.0:  # [g9] how fast the view is turning (rad/s, eased)
 		_yaw_rate = lerpf(_yaw_rate, clampf(_yaw_acc / delta, -6.0, 6.0), SphereMath.damp(20.0, delta))
 	_yaw_acc = 0.0
 	# Follow pose (spring-arm collision against walls and props, never below the ground).
-	var want_d: float = distance * (1.0 + BOOST_BACK * _boost_fx)
+	var want_d: float = distance * (1.0 + BOOST_BACK * _boost_fx * boost_k)
 	var flat_dir: Vector3 = (vf.z * cos(pitch) - vf.y * sin(pitch)).normalized()
 	if delta > 0.0 and view == "follow" and not lens_view:
 		# [v6feel] How much steeper the view must be for a usable arm (0 when the plain one is fine).
@@ -770,7 +781,11 @@ func _update_camera(delta: float) -> void:
 	if sh > 0.0005:
 		camera.global_transform = camera.global_transform * Transform3D(Basis(Vector3(0, 0, 1), sin(_noise_t * 0.9 + 5.0) * 0.03 * sh), Vector3.ZERO)
 	var base_fov: float = float(_setting("fov", fov))
-	camera.fov = lerpf(camera.fov, base_fov + BOOST_LENS * _boost_fx - 8.0 * e, SphereMath.damp(6.0, delta)) if delta > 0.0 else base_fov
+	var fov_to: float = base_fov + BOOST_LENS * _boost_fx * boost_k - 8.0 * e
+	if delta > 0.0:
+		camera.fov = fov_to if cut else lerpf(camera.fov, fov_to, SphereMath.damp(6.0, delta))
+	else:
+		camera.fov = base_fov
 
 
 ## Project the shelf onto the horizontal sight line. Ease the clearance

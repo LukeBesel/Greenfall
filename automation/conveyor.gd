@@ -229,10 +229,14 @@ func _physics_process(delta: float) -> void:
 		busy = busy or not line.items.is_empty()
 		_advance(line, v, delta)
 	if _lamp:
-		_lamp.emission_energy_multiplier = (2.5 + sin(_t * 9.0) * 1.5) if busy else 0.6
+		_lamp.emission_energy_multiplier = lamp_energy(_t, Settings.calm_light()) if busy else 0.6
 	_feed_t -= delta
 	if _pending == null and _feed_t <= 0.0:
 		_try_feed()
+
+
+static func lamp_energy(t: float, calm: bool) -> float:
+	return 2.5 if calm else 2.5 + sin(t * 9.0) * 1.5
 
 
 func _advance(line: Line, v: float, delta: float) -> void:

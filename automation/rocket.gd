@@ -764,9 +764,17 @@ func _once(key: String, at: float, f: Callable) -> void:
 		f.call()
 
 
+## With Less flashing the screen only pales.
+const CALM_FLASH_A: float = 0.15
+
+
+static func flash_alpha(a: float, calm: bool) -> float:
+	return minf(a, CALM_FLASH_A) if calm else a
+
+
 func _flash(c: Color, a: float) -> void:
 	if _fade:
-		_fade.color = Color(c.r, c.g, c.b, a)
+		_fade.color = Color(c.r, c.g, c.b, flash_alpha(a, Settings.calm_light()))
 
 
 func _soft_tex() -> GradientTexture2D:

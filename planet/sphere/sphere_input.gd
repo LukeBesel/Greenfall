@@ -78,16 +78,29 @@ static func _jb(b: JoyButton) -> InputEvent:
 
 
 ## [input] A captured mouse's look in screen pixels (on a Retina screen, in points), times `inv` on
-## y. `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
+## y and `inv_x` on x (look_signs gives both).
+## `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
 ## for the same hand movement and a 150% interface scale cut it by a third. A motion made in code
 ## with only `relative` set still counts.
-static func mouse_look(m: InputEventMouseMotion, inv: float) -> Vector2:
+static func mouse_look(m: InputEventMouseMotion, inv: float, inv_x: float = 1.0) -> Vector2:
 	var d: Vector2 = m.screen_relative
 	if d == Vector2.ZERO:
 		d = m.relative
 	else:
 		d /= maxf(DisplayServer.screen_get_scale(), 1.0)
-	return Vector2(d.x, d.y * inv)
+	return Vector2(d.x * inv_x, d.y * inv)
+
+
+## What a look is multiplied by, across and up and down: Invert look X and Y, and Vertical look speed.
+## Every view the player turns by looking takes it (the walk, photo mode, the map's stick, the telescope).
+static func look_signs() -> Vector2:
+	return Vector2(-1.0 if Settings.invert_x else 1.0, (-1.0 if Settings.invert_y else 1.0) * Settings.look_y_scale)
+
+
+## The look stick's answer to a push (its dead zone already taken out, 0..1 long): a small push turns
+## slowly, a full one at full speed, and it starts from nothing whatever the dead zone is.
+static func look_curve(push: Vector2) -> Vector2:
+	return push * lerpf(0.45, 1.0, minf(push.length(), 1.0))
 
 
 func _init() -> void:

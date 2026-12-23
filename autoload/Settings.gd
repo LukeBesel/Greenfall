@@ -289,6 +289,8 @@ func apply_accessibility() -> void:
 		return
 	ReadableUI.set_scale(text_factor(), get_tree())
 	ColorblindPalette.apply(get_tree())
+	# Shaders that flicker read this one (`global uniform float calm_light`): 1 = hold still.
+	RenderingServer.global_shader_parameter_set(&"calm_light", 1.0 if calm_light() else 0.0)
 
 
 ## [prompts] Which device the prompts follow: last real input wins, noise never flips it

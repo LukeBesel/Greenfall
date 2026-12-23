@@ -79,7 +79,8 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://art/shaders/vision_crt.gdshader") as Shader
 	_mat.set_shader_parameter("snow", 1.0)
-	_mat.set_shader_parameter("calm", 1.0 if Settings.reduced_motion else 0.0)
+	_still_picture()
+	Settings.changed.connect(_still_picture)
 	_vp = SubViewport.new()
 	_vp.size = SIZE
 	_vp.own_world_3d = true
@@ -117,6 +118,10 @@ func _ready() -> void:
 
 
 var _cover: Control
+
+
+func _still_picture() -> void:
+	_mat.set_shader_parameter("calm", 1.0 if Settings.calm_light() else 0.0)
 
 
 func _exit_tree() -> void:

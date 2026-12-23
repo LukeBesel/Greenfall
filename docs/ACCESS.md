@@ -6,7 +6,9 @@ To add one: a line in the table, a `var` in `autoload/Settings.gd`, a row, and t
 Every default keeps the game as it was. `tests/test_access_settings.gd` checks all of them.
 
 Ask these, not the fields, where the game reads them:
-- `Settings.calm_light()`: no flash and no flicker (Less flashing, or Reduced motion).
+- `Settings.calm_light()`: no flash and no flicker (Less flashing, or Reduced motion). A shader reads the same as
+  `global uniform float calm_light` (0 or 1).
 - `Settings.show_shapes()`: shapes beside colours (the option, or any colour-blind mode).
 - `Settings.hud_factor()`: how much larger the HUD is drawn, held against interface scale and text size.
 - `PuzzleHelp`: how forgiving a puzzle is and whether it may be skipped.
+- `SphereInput.look_signs()`: what a look is multiplied by (both inverts, vertical look speed), in every view.

@@ -43,6 +43,16 @@ var _old_mat: Material
 var _done: bool = false
 
 
+## How often the snow changes (times a second), and how far a speck is from mid grey: slow and pale
+## with Less flashing, as on the old sets in the ruins (story/vision_tvs.gd).
+static func snow_rate(calm: bool) -> float:
+	return 4.0 if calm else 30.0
+
+
+static func snow_grey(g: float, calm: bool) -> float:
+	return lerpf(0.3, 0.5, g) if calm else g
+
+
 static func caption(i: int) -> String:
 	return str(FRAMES[clampi(i, 0, FRAMES.size() - 1)]["caption"])
 
@@ -210,7 +220,7 @@ class _Picture extends Control:
 		# Scanlines and a light glitch band now and then (the caption stays readable).
 		for y: int in range(0, 240, 3):
 			draw_rect(Rect2(0, y, 320, 1), Color(0, 0, 0, 0.12))
-		if fmod(t, 2.3) < 0.12:
+		if fmod(t, 2.3) < 0.12 and not Settings.calm_light():
 			var gy: float = fmod(t * 97.0, 170.0)
 			draw_rect(Rect2(0, gy, 320, 6), Color(1, 1, 1, 0.12))
 		_snow(0.12)
@@ -279,11 +289,12 @@ class _Picture extends Control:
 		draw_string(f, Vector2(center.x - w * 0.5, center.y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
 
 	func _snow(amount: float) -> void:
-		rng.seed = int(tv._t * 30.0) * 7919 + 13
+		var calm: bool = Settings.calm_light()
+		rng.seed = int(tv._t * TvBroadcast.snow_rate(calm)) * 7919 + 13
 		if amount >= 1.0:
 			draw_rect(Rect2(0, 0, 320, 240), Color(0.2, 0.2, 0.22))
 		for k: int in int(900 * amount):
-			var g: float = rng.randf()
+			var g: float = TvBroadcast.snow_grey(rng.randf(), calm)
 			draw_rect(Rect2(rng.randf() * 320.0, rng.randf() * 240.0, rng.randf_range(1, 3), 1), Color(g, g, g, 0.8 if amount >= 1.0 else 0.35))
 
 	# --- frames ---
@@ -320,7 +331,7 @@ class _Picture extends Control:
 			draw_line(Vector2(cx - 18, y + 26), Vector2(cx - 26, y + 70), Color(0.2, 0.2, 0.22), 3.0)
 			draw_line(Vector2(cx + 18, y + 26), Vector2(cx + 26, y + 70), Color(0.2, 0.2, 0.22), 3.0)
 			draw_colored_polygon(PackedVector2Array([Vector2(cx - 6, y + 26), Vector2(cx + 6, y + 26), Vector2(cx, y + 62)]), Color(0.35, 0.33, 0.3))
-			draw_circle(Vector2(cx, y + 12), 3.0, Color(1.0, 0.2, 0.15) if fmod(t + k * 0.3, 1.0) < 0.6 else Color(0.5, 0.1, 0.08))
+			draw_circle(Vector2(cx, y + 12), 3.0, Color(1.0, 0.2, 0.15) if fmod(t + k * 0.3, 1.0) < 0.6 or Settings.calm_light() else Color(0.5, 0.1, 0.08))
 			draw_line(Vector2(cx, 0), Vector2(cx, y - 10), Color(0.15, 0.15, 0.17), 1.0)
 		_text(tr("BREAKING"), Vector2(160, 186), 12, Color(1.0, 0.85, 0.3))
 

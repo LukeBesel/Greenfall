@@ -12,6 +12,8 @@ uniform bool instance_seed = false;
 // [world3] Mains power, 0..1: 0 = dead (cold glass), 1 = lit. Scripts flicker it on
 // (planet/street_power.gd PowerFx); everything that never set it stays lit.
 uniform float power = 1.0;
+// 1 while the player asked for no flashing (Settings.calm_light).
+global uniform float calm_light;
 
 varying float v_seed;
 varying float v_state;
@@ -29,7 +31,7 @@ void fragment() {
 	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	float t = TIME;
 	float s = v_seed;
-	float buzz = 0.95 + 0.05 * sin(t * 113.0 + s * 41.0) * sin(t * 7.3 + s * 3.0);
+	float buzz = 0.95 + 0.05 * (1.0 - calm_light) * sin(t * 113.0 + s * 41.0) * sin(t * 7.3 + s * 3.0);
 	float breathe = 0.9 + 0.1 * sin(t * (0.6 + hash11(s) * 0.9) + s * 17.0);
 	float k = floor(t * 9.0 + s * 13.0);
 	float r = hash11(k + s * 7.77);
@@ -39,9 +41,9 @@ void fragment() {
 	} else if (v_state > 0.5) {
 		// failing: bursts of stutter every few seconds
 		float burst = step(0.72, hash11(floor(t * 0.45 + s * 5.0) + 3.1));
-		drop = burst * step(0.45, r) * 0.9;
+		drop = mix(burst * step(0.45, r) * 0.9, 0.45, calm_light);  // calm: dim, not stuttering
 	} else {
-		drop = step(0.997, r) * 0.6;                         // the odd blink
+		drop = step(0.997, r) * 0.6 * (1.0 - calm_light);                         // the odd blink
 	}
 	float f = mix(buzz * breathe, 0.85 + 0.15 * sin(t * (1.1 + hash11(s * 3.1) * 1.7) + s * 29.0), twinkle);
 	f *= 1.0 - drop;

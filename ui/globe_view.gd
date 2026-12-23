@@ -1125,6 +1125,12 @@ func _lat_long_mesh() -> ArrayMesh:
 	return m
 
 
+## The look stick on the map follows the look speed and both inverts. (Taking hold of the globe with
+## the mouse does not: it goes with the hand.)
+static func stick_turn(push: Vector2) -> Vector2:
+	return push * SphereInput.look_signs() * Settings.stick_sensitivity
+
+
 func _process(delta: float) -> void:
 	if not is_open:
 		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
@@ -1135,7 +1141,7 @@ func _process(delta: float) -> void:
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
 		_end_drag()
 	# [deck] Right stick spins and tilts the globe; the shoulders zoom (held, not per event).
-	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	var look: Vector2 = stick_turn(Input.get_vector("look_left", "look_right", "look_up", "look_down"))
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if look != Vector2.ZERO and free:
