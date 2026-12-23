@@ -10,6 +10,7 @@ extends RefCounted
 ##   hex    a hex a few pieces short of clean: the last pieces go and the hex finishes
 ##   robot  a Scoopie working next to Lumi
 ##   guide  the one guide (beam, ring, arrows) seen from 40, 18 and 6 m (add --orbit-time=T for the hour)
+##   mood   the reaction --machine-mood=ID of the bin, scale, bench or Bot Bay (story/machine_moods.gd), Lumi 3 m before it
 ## tools/fx_sheet.py makes contact sheets of the folder. Prints [fx-burst] lines.
 
 const TAG: String = "[fx-burst]"
@@ -83,8 +84,28 @@ static func run_dev(so: SliceOrbit) -> void:
 			"robot": await _robot()
 			"guide": await _guide()
 			"hexline": await _hexline()
+			"mood": await _mood()
 	print("%s done" % TAG)
 	WalkHome.tree.quit(0)
+
+
+static func _mood() -> void:
+	var id: String = DevHooks.get_s("machine-mood", "burp")
+	var moods := MachineMoods.live
+	moods._dev_t = INF
+	var m: Node3D = WalkHome.w.get("depot") as Node3D
+	if id in ["gnome", "duck", "spanner"]:
+		m = moods._nearest("yard_bench", 200.0)
+	elif id in ["knock", "claw"]:
+		m = BotBay.of(WalkHome.w)
+	var at: Vector3 = (m as Depot).bin_world() if m is Depot else m.global_position
+	var front: Vector3 = (m.global_position - at).normalized() if m is Depot else m.global_basis.z.normalized()
+	var side: Vector3 = front.cross(at.normalized())
+	WalkHome._stand(at + front * 3.0 + side * 1.1, at + side * 1.1)  # beside it, so that he does not hide it
+	_snap()
+	await WalkHome.tree.create_timer(1.5).timeout
+	moods.react(id, m)
+	await _grab(id, int(DevHooks.get_f("fx-burst-frames", 50.0)))
 
 
 ## Saves `n` frames (every `_every`th rendered frame) as <name>_NN.png.

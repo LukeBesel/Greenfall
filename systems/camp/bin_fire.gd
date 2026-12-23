@@ -155,6 +155,11 @@ func power_up(lumi: Node3D = null, delay: float = 0.0) -> void:
 	_power_tw.tween_method(_set_power, 0.0, 1.0, KINDLE_S).set_trans(Tween.TRANS_SINE)
 
 
+## Lumi is still charging it, or the fire is still coming up.
+func is_kindling() -> bool:
+	return _power_tw != null and _power_tw.is_running()
+
+
 func _exit_tree() -> void:  # flown off or upgraded again halfway: never left cold
 	if _power_tw and _power_tw.is_valid():
 		_power_tw.kill()

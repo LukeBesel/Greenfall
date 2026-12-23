@@ -39,6 +39,7 @@ var _knock_t: float = 2.0
 var _knocks: int = 0
 var _pass_t: float = 0.0
 var _was_open: bool = false
+var _bless_t: float = 0.0  # seconds Lumi's thought about the burp may still come in
 var _dev_t: float = 6.0
 
 
@@ -93,7 +94,7 @@ static func st() -> Dictionary:
 		for row: Array in [["burp", "junk_dumps", taught], ["too_far", "cubes_cashed", false], ["drawer", "bench_repaired", taught]]:
 			if row[2] or float(GameState.stats.get(row[1], 0)) > 0.0:
 				had.append(row[0])
-		s = {"done": had, "loads": 0, "load_at": 0, "sales": 0, "sale_at": 0, "visits": 0, "visit_at": 0, "glow_at": 0, "bin_turn": 0, "drawer_turn": 0}
+		s = {"done": had, "loads": 0, "load_at": 0, "sales": 0, "sale_at": 0, "visits": 0, "visit_at": 0, "glow_at": 3, "bin_turn": 0, "drawer_turn": 0}
 		GameState.flags[FLAG] = s
 	return s
 
@@ -210,6 +211,11 @@ func sees(machine: Node3D, within: float = -1.0) -> bool:
 	return cam != null and cam.is_position_in_frustum(machine.global_position + machine.global_basis.y.normalized())
 
 
+## A bin that has just been built is still lighting its fire.
+func _kindling(m: Node3D) -> bool:
+	return m is Depot and (m as Depot)._fire != null and (m as Depot)._fire.is_kindling()
+
+
 func _lumi() -> Patch:
 	return world.get("patch") as Patch if world else null
 
@@ -243,6 +249,11 @@ func step(dt: float) -> void:
 	if _was_open and not open:
 		_bench_left()
 	_was_open = open
+	if _bless_t > 0.0:
+		_bless_t -= dt
+		var b := world.get_node_or_null("Banter") as Banter if world else null
+		if b and b.at_once("bin_burp"):
+			_bless_t = 0.0
 	if not in_view():
 		return
 	for w: Dictionary in waiting.duplicate():
@@ -251,7 +262,7 @@ func step(dt: float) -> void:
 		var m: Variant = w["node"]
 		if not is_instance_valid(m) or (float(w["left"]) <= 0.0 and str(w["id"]) not in FIRSTS):
 			waiting.erase(w)
-		elif float(w["delay"]) <= 0.0 and not _busy.has(m) and sees(m):
+		elif float(w["delay"]) <= 0.0 and not _busy.has(m) and sees(m) and not _kindling(m):
 			waiting.erase(w)
 			react(w["id"], m)
 	if PlanetCfg.current_or("verdance") == "verdance":
@@ -386,14 +397,14 @@ func _bin(id: String, dep: Depot, still: bool) -> float:
 			dep._fire.purr()
 		if id == "burp":
 			_burp(body, mouth)
-			_bless.call_deferred()
+			_bless()
 		return 2.4
 	var tw := body.create_tween()
 	match id:
 		"burp":  # it swallows, thinks about it, and then
 			tw.tween_interval(0.95)
 			tw.tween_callback(_sound.bind("groan", dep, 0.75, 2.0))
-			rumble(tw, body, 0.75, 1.6)
+			rumble(tw, body, 0.75, 2.6)
 			tw.tween_interval(0.12)
 			tw.tween_callback(_burp.bind(body, mouth))
 			hop(tw, body, 0.32)
@@ -421,16 +432,25 @@ func _bin(id: String, dep: Depot, still: bool) -> float:
 func _burp(body: Node3D, mouth: Vector3) -> void:
 	_sound("rubber_duck", body, 0.4, -1.0)
 	_sound("steam", body, 0.7, -8.0)
-	var up: Vector3 = body.global_basis.y.normalized()
-	for i: int in 2:  # one round cloud, and a wisp that leaves it
-		Vfx.burst("dust", body.to_global(mouth) + up * (0.25 + 0.2 * i), Color(0.16, 0.145, 0.14, 0.9), 1.6)
-	Vfx.burst("steam", body.to_global(mouth), Color(0.16, 0.145, 0.14, 0.7), 0.6)
+	Vfx.burst("steam", body.to_global(mouth), Color(0.8, 0.77, 0.74, 0.8), 1.2)
+	if Settings.reduced_motion:
+		return
+	# One round puff, big and pale enough to be seen over Lumi's head from the play camera.
+	var puff := _prop("puff")
+	body.get_parent().add_child(puff)
+	puff.position = mouth
+	puff.scale = Vector3.ONE * 0.2
+	var tw := puff.create_tween()
+	tw.tween_property(puff, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(puff, "position", mouth + Vector3(0, 1.15, 0), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(puff, "position", mouth + Vector3(0.15, 1.9, 0), 1.0).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(puff, "rotation:y", 0.8, 1.0)
+	tw.parallel().tween_property(puff, "scale", Vector3.ONE * 0.05, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(puff.queue_free)
 
 
 func _bless() -> void:
-	var b := world.get_node_or_null("Banter") as Banter if world else null
-	if b:
-		b.at_once("bin_burp")
+	_bless_t = 5.0
 
 
 ## One bottle comes back up, turns over in the air and goes in again.
@@ -655,6 +675,11 @@ static func _prop_mesh(id: String) -> Mesh:
 			var green := Color(0.13, 0.42, 0.22)
 			p = [[ProcMesh.cyl(0.075, 0.08, 0.26, 12), Vector3.ZERO, Vector3.ZERO, green], [ProcMesh.cyl(0.028, 0.075, 0.09, 12), Vector3(0, 0.175, 0), Vector3.ZERO, green],
 				[ProcMesh.cyl(0.03, 0.03, 0.07, 10), Vector3(0, 0.25, 0), Vector3.ZERO, green], [ProcMesh.cyl(0.082, 0.082, 0.11, 12), Vector3(0, -0.01, 0), Vector3.ZERO, Color(0.9, 0.86, 0.74)]]
+		"puff":
+			var smoke := Color(0.72, 0.69, 0.66)
+			p = [[ProcMesh.sphere(0.27, 14, 8), Vector3.ZERO, Vector3.ZERO, smoke]]
+			for r: Array in [[0.19, Vector3(0.24, 0.02, 0.06)], [0.2, Vector3(-0.23, -0.03, 0.05)], [0.18, Vector3(0.06, 0.2, 0.02)], [0.17, Vector3(-0.05, 0.02, 0.23)], [0.16, Vector3(0.04, 0.0, -0.22)]]:
+				p.append([ProcMesh.sphere(r[0], 12, 7), r[1], Vector3.ZERO, smoke])
 		"tongue":
 			p = [[ProcMesh.capsule(0.085, 0.36), Vector3(0, -0.07, 0.02), Vector3(-12, 0, 0), Color(0.86, 0.2, 0.16)], [ProcMesh.capsule(0.02, 0.26), Vector3(0, -0.06, 0.095), Vector3(-12, 0, 0), Color(0.62, 0.1, 0.1)]]
 		"receipt":

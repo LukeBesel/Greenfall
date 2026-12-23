@@ -286,16 +286,17 @@ func play(m: Dictionary) -> void:
 ## One thought about what has just happened in front of Lumi, even during the restart lesson. It plays
 ## once a game, only while the message bar has nothing at all, and ends the moment something comes: it
 ## holds back no notice. It leaves the clock of the other moments alone.
-func at_once(id: String) -> void:
+func at_once(id: String) -> bool:
 	var m := _by_id(id)
 	if m.is_empty() or not playing.is_empty() or id in (st()["seen"] as Array):
-		return
+		return false
 	_aside = true
 	if play_free() and _bar_empty():
 		(st()["seen"] as Array).append(id)
 		play(m)
 	else:
 		_aside = false
+	return _aside
 
 
 func _bar_empty() -> bool:
