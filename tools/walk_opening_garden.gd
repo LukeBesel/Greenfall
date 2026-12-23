@@ -514,11 +514,15 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 		await _hire(fleet, "haulbug", "haul")
 	if not WalkOpening._fails.is_empty():
 		return
-	if fleet.crew_size("clean") < 1:
+	if Rusher.on() and fleet.crew_size("clean") < 1:
+		await _hire_offered(fleet)
+		if not WalkOpening._fails.is_empty():
+			return
+	if fleet.crew_size("clean") < 1 and not _enough(fleet, "scoopie"):
 		await _hire(fleet, "scoopie", "clean")
 	if not WalkOpening._fails.is_empty():
 		return
-	if fleet.crew_size("haul") < 1:
+	if fleet.crew_size("haul") < 1 and not _enough(fleet, "haulbug"):
 		await _hire(fleet, "haulbug", "haul")
 	if not WalkOpening._fails.is_empty():
 		return
@@ -563,6 +567,21 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 	await WalkOpening._secs(1.0)
 	WalkOpening._check(HubPlan.woken(_site), "E wakes the %s after a working local crew" % landmark)
 	_mark(landmark)
+
+
+## The rusher (tools/rusher.gd) short of Parts for a cleaner: any first robot does the base's job, so it
+## buys the one the goal card offers for what the wallet holds.
+static func _hire_offered(fleet: SphereFleet) -> void:
+	var offer := BenchBots.local_hire_offer(fleet, WalkOpening._so.sites.purpose.planet)
+	if fleet.crew.hub_robots(_local_cell).is_empty() and not offer.is_empty() and offer.id != "scoopie" \
+			and GameState.can_afford_all(offer.price):
+		await _hire(fleet, str(offer.id), Fleet.crew_of_type(str(offer.id)))
+
+
+## A rusher does not wait for a second robot it cannot pay: one robot here is all the goal asks.
+static func _enough(fleet: SphereFleet, model: String) -> bool:
+	return Rusher.on() and not fleet.crew.hub_robots(_local_cell).is_empty() and not GameState.can_afford_all(
+		{"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()})
 
 
 static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
