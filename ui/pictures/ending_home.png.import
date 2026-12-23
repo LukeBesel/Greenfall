@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do4ecvthoubjn"
-path="res://.godot/imported/ending_home.jpg-c8e9a9c797226bf1b896f9254d2ec944.ctex"
+uid="uid://dmwo3rfu0fx54"
+path="res://.godot/imported/ending_home.png-aa1c0f1cdcadb7533a8b8582b3759199.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/pictures/ending_home.jpg"
-dest_files=["res://.godot/imported/ending_home.jpg-c8e9a9c797226bf1b896f9254d2ec944.ctex"]
+source_file="res://ui/pictures/ending_home.png"
+dest_files=["res://.godot/imported/ending_home.png-aa1c0f1cdcadb7533a8b8582b3759199.ctex"]
 
 [params]
 

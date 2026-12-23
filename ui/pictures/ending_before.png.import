@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3ng0whke1wi8"
-path="res://.godot/imported/juno_pages.jpg-fb069202527faff477bc99565550968c.ctex"
+uid="uid://dayflt1xhn7j7"
+path="res://.godot/imported/ending_before.png-96801d0bdcff96a4789dbd7dd11c2d20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/ui/juno_pages.jpg"
-dest_files=["res://.godot/imported/juno_pages.jpg-fb069202527faff477bc99565550968c.ctex"]
+source_file="res://ui/pictures/ending_before.png"
+dest_files=["res://.godot/imported/ending_before.png-96801d0bdcff96a4789dbd7dd11c2d20.ctex"]
 
 [params]
 

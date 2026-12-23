@@ -657,8 +657,16 @@ func _input(event: InputEvent) -> void:
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
-			_end_capture()  # keyboard / mouse while waiting for a pad button: cancel
-			get_viewport().set_input_as_handled()
+			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
+			# row, tab or Back also does what it says (it was swallowed: the first click after a
+			# controller slot did nothing). The wheel scrolls the list and the slot keeps waiting.
+			var click := event as InputEventMouseButton
+			if click and _is_wheel(click):
+				return
+			var passes: bool = click != null and click.button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot()
+			_end_capture()
+			if not passes:
+				get_viewport().set_input_as_handled()
 			return
 	else:
 		if event is InputEventKey and event.is_pressed() and not (event as InputEventKey).echo:
