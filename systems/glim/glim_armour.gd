@@ -367,6 +367,7 @@ func _ribbon(begin: float, finish: float, near: float, far: float, color: Color)
 	arrays[Mesh.ARRAY_INDEX] = ids
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	AutoLod.later(mesh, [arrays])
 	frame.add(mesh,color,Vector3.ZERO)
 
 

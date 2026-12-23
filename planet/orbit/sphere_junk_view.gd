@@ -117,6 +117,10 @@ func _process(delta: float) -> void:
 		h = Hitch.t()
 		settle_shown()
 		Hitch.mark("junk heap settle", h)
+	if not _read_todo.is_empty():
+		h = Hitch.t()
+		_read_shapes()
+		Hitch.mark("junk heap shapes", h)
 	if not _far_todo.is_empty():
 		h = Hitch.t()
 		_build_far(_far_todo.pop_front())
@@ -301,15 +305,16 @@ func settle_pile(p: TrashPiles.Pile, on: PackedByteArray) -> PackedFloat32Array:
 
 
 ## Reads the drawn shape of every piece of heap `p` that has none yet (new, or bitten smaller).
-## False where the heap is not drawn.
-func _shapes_ready(p: TrashPiles.Pile) -> bool:
+## False where the heap is not drawn, or where it is not through by `until_us` (0 = no limit).
+func _shapes_ready(p: TrashPiles.Pile, until_us: int = 0) -> bool:
 	if not _shown_cells.has(p.cell):
 		return false
 	var n: int = p.pids.size()
 	if p.shapes.size() != n:
+		if p.ex_n == 0 or not p.shapes.is_empty():
+			HeapSettle.size(p)  # one seen before keeps its map, so nothing in it moves
 		p.shapes = []
 		p.shapes.resize(n)
-		HeapSettle.size(p)
 	var fi: Basis = SphereGrid.frame(sfield.grid.centers[p.cell]).inverse()
 	for i: int in n:
 		var pid: int = p.pids[i]
@@ -317,11 +322,42 @@ func _shapes_ready(p: TrashPiles.Pile) -> bool:
 			continue
 		if pid >= _grp.size() or _grp[pid] < 0:
 			return false  # not all of it has its mesh yet
+		if until_us > 0 and Time.get_ticks_usec() >= until_us:
+			_read_more = true
+			return false
 		var xf: Transform3D = _xf(pid, true)
 		var s: HeapSettle.Shape = HeapSettle.shape(p.ex_n, p.ex_half, _in_heap(p, fi, xf), HeapSettle.profile(_g_mm[_grp[pid] * 2].mesh, HeapSettle.lying_axis(fi * xf.basis)))
 		s.base = _heap_base(pid, xf)
 		p.shapes[i] = s
 	return true
+
+
+const READ_US: int = 800  # of a frame, for reading the shapes of heaps he comes back to
+var _read_todo: Array[int] = []
+var _read_more: bool = false
+
+
+## Heaps out of sight let their shapes go. A cell he comes near again has them read a little a frame,
+## so that taking its first piece costs no more than any other; then what crews took is stacked.
+func _read_shapes(all: bool = false) -> void:
+	var until: int = 0 if all else Time.get_ticks_usec() + READ_US
+	while not _read_todo.is_empty():
+		var c: int = _read_todo[0]
+		if _shown_cells.has(c):
+			for p: TrashPiles.Pile in sfield.piles_of(c):
+				_read_more = false
+				if p.spread and not _shapes_ready(p, until) and _read_more:
+					return
+			if sfield.piles_dirty(c):
+				for pid: int in sfield.resettle(c):
+					_set_xf(pid)
+				piles.refresh(c)
+		_read_todo.remove_at(0)
+
+
+func _read_soon(c: int) -> void:
+	if not _read_todo.has(c) and not (sfield.hex_piles[c] as Array).is_empty():
+		_read_todo.append(c)
 
 
 ## Where a piece drawn at `xf` lies in its heap's frame (fi: the inverse of its cell's frame).
@@ -367,6 +403,8 @@ func settle_shown(all: bool = false, most: int = SETTLE_JOBS) -> void:
 			_settle_jobs.append(job)
 		if one:
 			return
+	if all:
+		_read_shapes(true)
 
 
 ## What a worker needs to set down the cell's heaps that were not seen before (none: no parts).
@@ -433,7 +471,12 @@ func _take_job(job: HeapSettle.Job) -> void:
 		p.heights = part.copy.heights
 		p.top = part.copy.top
 		p.outline = part.hull
-	if again or (job.parts.is_empty() and not here.is_empty()) or sfield.piles_dirty(c):
+	if job.parts.is_empty():  # all seen before: one that nobody touched lies as it did
+		for p: TrashPiles.Pile in here:
+			p.dirty = p.dirty or not p.exact  # stacked by discs while it was out of sight
+		if sfield.piles_dirty(c) or int(_band.get(c, 0)) == 2:
+			_read_soon(c)
+	elif again or sfield.piles_dirty(c):
 		sfield.restack_cell(c)
 	for p: TrashPiles.Pile in here:  # all of it at once: some only moved sideways
 		for pid: int in p.pids:
@@ -458,12 +501,13 @@ var _settle_todo: Array[int] = []
 ## A piece of a heap is drawn anew (bitten smaller): what lies on it comes down with it.
 func _reshape(pid: int) -> void:
 	var p: TrashPiles.Pile = sfield.pile_of(pid)
-	if p == null or p.shapes.is_empty():
+	if p == null or not p.spread:
 		return
 	var i: int = p.pids.find(pid)
-	if i >= 0 and i < p.shapes.size():
-		p.shapes[i] = null
+	if i >= 0:
 		p.dirty = true
+		if i < p.shapes.size():
+			p.shapes[i] = null
 
 
 ## [junk2] How big a piece is drawn, times its own size: smaller with every bite taken, a short
@@ -738,7 +782,7 @@ func prepare_async() -> void:
 		var lm_tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
 		var warm_one := func(m: String) -> void:
 			var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-			var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
+			var fm: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm) > JunkLod.HEAVY_TRIS)
 			if not DevHooks.has("no-far-single"):
 				JunkFarSingle.single(fm)
 		if BuildBudget.threads_ok():
@@ -762,7 +806,7 @@ func prepare_async() -> void:
 			for m: String in todo:
 				var nm2: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
 				JunkLooks.dressed(nm2, m)
-				var fm2: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm2) > JunkLod.HEAVY_TRIS else 1))
+				var fm2: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm2) > JunkLod.HEAVY_TRIS)
 				if not DevHooks.has("no-far-single"):
 					JunkLooks.far(JunkFarSingle.single(fm2), m)
 				await BuildBudget.check("junk looks")
@@ -786,7 +830,7 @@ func _build_far(g: int) -> void:
 func _far_mesh_of(g: int) -> Mesh:
 	if _g_look[g] != "":  # [art3] a kit piece: its own light mesh, the kit's one material
 		return JunkLooks.look_mesh(_g_look[g], 1)
-	var fm: Mesh = JunkLod.far_mesh(_g_model[g], JunkLod.FAR_TRIS[quality] * (4 if _g_heavy[g] == 1 else 1))
+	var fm: Mesh = JunkLod.far_for(_g_model[g], quality, _g_heavy[g] == 1)
 	return fm if DevHooks.has("no-far-single") else JunkLooks.far(JunkFarSingle.single(fm), _g_model[g])  # [orbE] one draw per far model
 
 
@@ -878,6 +922,8 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 			_shown_cells.erase(c)
 			_band.erase(c)
 			_drop_extras(c)  # [O053] made again from the field when the cell comes back
+			for p: TrashPiles.Pile in sfield.piles_of(c):
+				p.shapes = []  # read again when a piece of it goes; its height map stays, its body is made from it
 			for pid: int in sfield.pieces_in(c):
 				_remove(pid)
 				done += 1
@@ -907,10 +953,8 @@ func update_bands(cam: Vector3) -> void:
 		if now == was:
 			continue
 		_band[c] = now
-		if now >= 1 and sfield.piles_dirty(c):  # robots took pieces while it was far: stack what is left
-			for pid: int in sfield.resettle(c):
-				_set_xf(pid)
-			piles.refresh(c)
+		if now == 2 or (now == 1 and sfield.piles_dirty(c)):  # robots took pieces while it was far: stack what is left
+			_read_soon(c)
 		piles.set_near(c, now == 2)
 		flips += 1
 		for pid: int in sfield.pieces_in(c):

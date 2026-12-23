@@ -702,8 +702,9 @@ func test_locker_perk_refreshes_parked_and_sweeping_robots_immediately() -> void
 	fleet.crew = crew
 	add_child_autofree(fleet)
 	YardBuilds.mark_built("locker")
-	var local := crew.spawn("scoopie", 0, HOME, HOME)
-	var far := crew.spawn("scoopie", 0, AWAY, AWAY)
+	GameState.flags["tier_scoopie"] = 1  # a Mk I is too rusty to paint: its design and the bonus wait
+	var local := crew.spawn("scoopie", 1, HOME, HOME)
+	var far := crew.spawn("scoopie", 1, AWAY, AWAY)
 	var bot: SphereBot = local["bot"]
 	var cruising := bot.speed
 	local["spd0"] = cruising

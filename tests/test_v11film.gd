@@ -24,6 +24,17 @@ class FirstShot:
 		skipped = true  # stop on the opening frame, before the dialogue
 
 
+class Teller:
+	extends Cine
+	var sent: Array[String] = []
+
+	func wren(t: String, _stage_n: int = 2) -> void:
+		sent.append(t)
+
+	func caption(_t: String) -> void:
+		pass
+
+
 class LongReply:
 	extends Cine
 	var sent: Array[String] = []
@@ -139,6 +150,33 @@ func test_cradle_answer_opens_only_the_exterior_and_respects_skip_during_fade() 
 	c.close_stage()
 	assert_false(get_viewport().disable_3d)
 	get_viewport().disable_3d = disabled
+
+
+## Robots left on Verdance can light its beacon while Lumi is on another planet.
+func test_the_cradle_does_not_introduce_worlds_to_someone_who_has_been_there(
+		been: int = use_parameters([0, 1, 4])) -> void:
+	var profile := CradleMode.profile
+	var subtitles := Settings.subtitles_enabled
+	var previous := Subtitles.current
+	Settings.subtitles_enabled = true
+	Subtitles.current = null
+	CradleMode.profile = CradleMode.default_profile()
+	for k: int in range(1, been + 1):
+		Homeward.make_planet_world(k)
+	var answer: CradleAnswers = autofree(CradleAnswers.new())
+	var film: Teller = autofree(Teller.new())
+	for i: int in 200:
+		if answer._advance_transmission(film, 1.0):
+			break
+	CradleMode.profile = profile
+	Settings.subtitles_enabled = subtitles
+	Subtitles.current = previous
+	assert_eq(film.sent.size(), CradleAnswers.LINES.size(), "every shot keeps its line")
+	var said := " ".join(film.sent)
+	assert_eq(said.contains("Ochre, Tidewell, Rime, Anvil"), been == 0)
+	assert_eq(said.contains("Only one world"), been == 0)
+	assert_eq(said.contains("You've been out there"), been > 0)
+	assert_true(said.contains("all five must live") and said.contains("last seed home"), "the goal is told either way")
 
 
 func test_cradle_cues_follow_the_bar_even_with_long_translations(

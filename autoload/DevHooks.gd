@@ -68,13 +68,15 @@ extends Node
 ##   --planet-env=ID    [planet-rime] a wild district dressed by a campaign planet env (data/planets.json, e.g. rime);
 ##                      Rime: --rime-cam=dist,pitch,yaw[,fov] --rime-nohud --rime-restore=0..1 (holds restoration)
 ##   --demo             [steam] run as the Steam demo build (Demo.is_demo()); --no-steam skips Steam init
+##   --no-physics-guard  the physics step waits for the workers again (systems/physics_guard.gd), to compare
 ##   --no-hud           [steam] hide HUD, toasts, subtitles and event banners (store screenshots, trailer)
 ##   --demo-end[=S]     [steam] show the end-of-demo screen after S seconds
 ##   [late] --post-finale (Verdance won), --world=N, --heirlooms=id:lv+.., --starseeds=N, --open=ark|garden,
 ##          --decor-sample, --new-world[=S], --no-banner; full list in systems/late_director.gd
 ##   [perf] --bench[=1] [--bench-scale=F]  the speed test (F9) once the game is up, then quit; --bench-shot=PNG shows its card and saves it
 ##   [perf] --tri-split[=DIR]  rendered: triangles and draw calls a group, picture and shadows apart, from the
-##          play camera and a street (tools/tri_split.gd; --tri-views=yard,street --tri-scale=0.67); headless lists the batches
+##          play camera and a street (tools/tri_split.gd; --tri-views=yard,street,cars --tri-scale=0.67 --tri-census); headless lists the batches;
+##          --no-auto-lod leaves out the far versions of meshes made in code (art/auto_lod.gd)
 ##   [perf] --pix-split[=DIR]  rendered: what a frame costs and whether by pixels, triangles, draw calls or scripts, one
 ##          thing switched at a time, both orders (tools/pix_split.gd; --pix-view=yard|street --pix-scale=F --pix-cases=a,b)
 ##   [kit] --kit-lineup  art kit lineup (docs/ART_KIT.md); with --out=PREFIX it renders every piece and quits
