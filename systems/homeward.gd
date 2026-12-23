@@ -182,6 +182,8 @@ static func sanitize(d: Variant) -> Dictionary:
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
+	if src.has("flights"):
+		out["flights"] = int(src["flights"])
 	for k: String in ["answered", "launched", "done"]:
 		out[k] = bool(src.get(k, false))
 	return out
@@ -1071,6 +1073,7 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 		return false
 	var cargo: Variant = GameState.flags.get("patch_cargo")
 	var wi: int = world_of(k)
+	var flown: int = flights()  # before the stats become the other planet's
 	# Capture the stamped departure, before the old world's crew and tower
 	# flags are swapped out. A visit, dev flight or failed purchase is not a first.
 	var debut := k == 1 and wi < 0 and current_planet() == 0 and drive() >= 5 \
@@ -1097,10 +1100,17 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 		print("[home] new planet %d %s seed=%d" % [k, planet_def(k).get("name", "?"), int(planet_def(k).get("seed", 0))])
 		CradleMode._change_scene(tree)
 	GameState.inc_stat("planet_flights")
+	state()["flights"] = flown + 1
 	queue_rocket_arrival(k, debut)
 	if cargo != null:
 		GameState.flags["patch_cargo"] = cargo
 	return true
+
+
+## Flights between planets so far, from every planet together. stats.planet_flights stays in each
+## planet's save and counts the arrivals there alone; an older profile starts from this planet's.
+static func flights() -> int:
+	return maxi(int(state().get("flights", 0)), int(GameState.stats.get("planet_flights", 0)))
 
 
 ## The paid launch is in the profile before Ochre has a checkpoint. If the

@@ -93,11 +93,10 @@ static func value_of(cond: Dictionary) -> float:
 			# Older crews could fly straight back before the first landing
 			# reached the slot. A named arrival memo proves a touchdown.
 			var count: float = float(v) if (v is float or v is int) else 0.0
-			if key == "planets_landed" and count < 1.0:
-				var beats: Array = CradleMode.profile.get("homeward", {}).get("beats", [])
-				for k: int in range(1, Homeward.planets().size()):
-					if "%s_arrive" % Homeward.planet_def(k)["id"] in beats:
-						return 1.0
+			if key == "planets_landed" and count < 1.0 and planets_reached() > 0:
+				return 1.0
+			if key == "planet_flights":
+				count = float(Homeward.flights())
 			# [o099] Curiosities: the page counts flags.eggs_found; never read the stat lower than that.
 			if key == "eggs_found":
 				count = maxf(count, float(EasterEggs.found_count()))
@@ -122,8 +121,23 @@ static func value_of(cond: Dictionary) -> float:
 			return float(unlocked_count())
 		"list":
 			var lv: Variant = GameState.flags.get(key, [])
-			return float((lv as Array).size()) if lv is Array else 0.0
+			var n: float = float((lv as Array).size()) if lv is Array else 0.0
+			# The list stays in each planet's save, and a planet has one wilderness biome: its own
+			# list never got past 1. Every later planet Lumi has landed on brought another.
+			if key == "biomes_visited":
+				n = maxf(n, float(planets_reached()))
+			return n
 	return 0.0
+
+
+## Planets after the first that Lumi has landed on, from the arrival memos in the profile.
+static func planets_reached() -> int:
+	var beats: Array = CradleMode.profile.get("homeward", {}).get("beats", [])
+	var n: int = 0
+	for k: int in range(1, Homeward.planets().size()):
+		if "%s_arrive" % Homeward.planet_def(k)["id"] in beats:
+			n += 1
+	return n
 
 
 static func progress(id: String) -> float:
