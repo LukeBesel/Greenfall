@@ -49,6 +49,13 @@ static func set_input(w: Node, on: bool) -> void:
 		(orbit as Object).call("set_input", on)
 
 
+## A screen opened from the pause menu over a picture (the Codex does not stop the game): the presses
+## are that screen's, and the picture waits.
+static func screen_over(w: Node) -> bool:
+	var so: Variant = w.get("orbit") if is_instance_valid(w) else null
+	return is_instance_valid(so) and (so as Object).has_method("any_screen_open") and bool((so as Object).call("any_screen_open"))
+
+
 ## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()

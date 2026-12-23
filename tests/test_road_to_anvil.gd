@@ -134,15 +134,16 @@ func test_one_save_walks_out_to_anvil_and_home_again(quick_exit: bool = use_para
 		GameState.orbit["road_marker"] = k
 		GameState.add_currency("cubes", BigNum.from_float(1000.0 + k))
 		if k < LAST:
-			Homeward.hud_override = 0.1499
-			show.record_survey(0.1499)
+			var share := Homeward.leave_pct(k)
+			Homeward.hud_override = share - 0.0001
+			show.record_survey(share - 0.0001)
 			if k == 2:
 				assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's gate")
-			assert_ne(SystemMap.launch_blocker(null, k + 1), "", "%s stays shut below 15%%" % Homeward.planet_name(k + 1))
+			assert_ne(SystemMap.launch_blocker(null, k + 1), "", "%s stays shut below its share" % Homeward.planet_name(k + 1))
 			show.world.launching = quick_exit
-			Homeward.hud_override = 0.15
+			Homeward.hud_override = share
 			Homeward.mark_beat(Homeward.leave_story_beat(k))
-			show.record_survey(0.15)
+			show.record_survey(share)
 			if k == 0:
 				_buy_drive(5)
 			elif k == 2:

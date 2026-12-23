@@ -192,6 +192,8 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 func test_cleaning_milestones_only_go_up() -> void:
 	var last: float = 0.0
 	for d: Dictionary in _chain() + _goals():
+		if str(d["id"]) == "ochre_pct_20":
+			last = 0.15  # the goals start again below the exit's 25%: these two already hold and are paid quietly
 		if str(d.get("type", "")) == "planet_pct":
 			assert_gt(float(d["target"]), last, "%s is further than the one before" % str(d["id"]))
 			if str(d["id"]) != "ochre_exit":  # two chapters lie before it, and the ground gets clean on the way

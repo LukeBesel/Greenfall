@@ -74,7 +74,7 @@ func _build_mesh() -> void:
 	sign.outline_size = 12
 	sign.outline_modulate = Color("#102432")
 	sign.modulate = Color("#90faff")
-	sign.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED  # FIXED_Y stands along the planet's axis, not this yard's up: it lay on its side
 	sign.position.y = 2.48
 	sign.visibility_range_end = 32.0
 	add_child(sign)

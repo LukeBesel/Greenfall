@@ -119,6 +119,8 @@ func test_an_unbuilt_locker_is_not_a_wall() -> void:
 		assert_false(lk.visible)
 		for c: Node in shapes:
 			assert_true((c as CollisionShape3D).disabled, "not built: nothing to walk into")
+	# FIXED_Y stands along the planet's axis: on the round world the sign lay on its side in the roof.
+	assert_eq((lk.get_node("LockerSign") as Label3D).billboard, BaseMaterial3D.BILLBOARD_ENABLED)
 	lk._show(true)
 	await wait_physics_frames(2)
 	for c: Node in shapes:
