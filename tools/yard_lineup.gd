@@ -37,6 +37,8 @@ const SHOTS: Dictionary = {
 	"lm_old_bus": [Vector3(427.0, 4.5, 213.0), Vector3(420.0, 1.6, 200.5)],
 	"lm_lighthouse": [Vector3(492.0, 7.0, 226.0), Vector3(480.0, 9.5, 200.0)],
 	"recycler": [Vector3(75.5, 3.6, 6.5), Vector3(71.3, 1.2, 0.0)],
+	"recycler_back": [Vector3(66.6, 3.0, -4.6), Vector3(71.2, 1.1, -0.2)],
+	"recycler_top": [Vector3(72.6, 3.4, 2.6), Vector3(72.0, 1.0, 0.2)],
 	# [v7pod] the crashed pod at each repair stage, in its crash pose (CrashSite), door toward +Z:
 	# pod_in<N> looks straight into the open hatch, pod_q<N> from a three-quarter angle.
 	"pod_in0": [Vector3(200.0, 1.25, 3.3), Vector3(200.0, 0.85, 0.0)],
