@@ -27,6 +27,7 @@ func _same(a: Variant, b: Variant) -> bool:
 	if typeof(a) != typeof(b) or a == null or a.size() != b.size() or a is PackedInt32Array:
 		return false
 	for i: int in a.size():
-		if not (absf(a[i] - b[i]) < 0.0001 if a[i] is float else a[i].is_equal_approx(b[i])):
+		var off: float = absf(a[i] - b[i]) if a[i] is float else (0.0 if a[i].is_equal_approx(b[i]) else (1.0 if a[i] is Color else a[i].distance_to(b[i])))
+		if off > 0.0005:  # packed normals differ by up to 0.00013 between a Mac and the cloud
 			return false
 	return true
