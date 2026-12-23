@@ -610,7 +610,10 @@ static func _pay(price: Dictionary, label: String, action: Callable = Callable()
 	if action.is_valid():
 		await action.call()
 	else:
+		var asked: String = WalkOpening._p.prompt
 		await WalkOpening._tap("interact")
+		await WalkOpening._secs(0.4)
+		print("%s E for %s: prompt '%s' -> '%s', carrying %d, %.1f m/s" % [TAG, label, asked, WalkOpening._p.prompt, WalkOpening._p.carried.size(), WalkOpening._p.velocity.length()])
 	await WalkOpening._secs(1.0)
 	EventBus.fabricator_order_paid.disconnect(automatic)
 	EventBus.currency_changed.disconnect(changed)

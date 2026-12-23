@@ -401,7 +401,8 @@ static func _next_buy() -> Dictionary:
 		var want: Dictionary = WANT_HOME if _at() == 0 else WANT
 		for model: String in want:
 			# --full-run-card-robots: at the river, only a robot the goal card asks for (a player who hires nobody unasked).
-			if DevHooks.has("full-run-card-robots") and _at() == 0 and not Bellford.bridge_fixed() and _card().get("bay", "") != "build_" + model:
+			if DevHooks.has("full-run-card-robots") and _at() == 0 and not Bellford.bridge_fixed() \
+					and _card().get("bay", "") != "build_" + model and not (model == "haulbug" and WalkOpening._ob.current().get("id") == "haul"):
 				continue
 			if fleet.can_build(model) and _local(model) < int(want[model]):
 				out.append({"kind": "robot", "id": "build_" + model, "price": {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}})
