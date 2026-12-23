@@ -1,0 +1,84 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/an_train.py. Sources: docs/sounds/an_train.md.",
+ "sounds": {
+  "an_train_cab_door": [
+   "an_train/an_train_cab_door_1.ogg"
+  ],
+  "an_train_sit": [
+   "an_train/an_train_sit_1.ogg"
+  ],
+  "an_train_lever": [
+   "an_train/an_train_lever_1.ogg",
+   "an_train/an_train_lever_2.ogg",
+   "an_train/an_train_lever_3.ogg"
+  ],
+  "an_train_regulator": [
+   "an_train/an_train_regulator_1.ogg",
+   "an_train/an_train_regulator_2.ogg",
+   "an_train/an_train_regulator_3.ogg"
+  ],
+  "an_train_brake": [
+   "an_train/an_train_brake_1.ogg",
+   "an_train/an_train_brake_2.ogg"
+  ],
+  "an_train_steam_off": [
+   "an_train/an_train_steam_off_1.ogg",
+   "an_train/an_train_steam_off_2.ogg",
+   "an_train/an_train_steam_off_3.ogg"
+  ],
+  "an_train_whistle": [
+   "an_train/an_train_whistle_1.ogg",
+   "an_train/an_train_whistle_2.ogg"
+  ],
+  "an_train_couple": [
+   "an_train/an_train_couple_1.ogg",
+   "an_train/an_train_couple_2.ogg",
+   "an_train/an_train_couple_3.ogg"
+  ],
+  "an_train_uncouple": [
+   "an_train/an_train_uncouple_1.ogg",
+   "an_train/an_train_uncouple_2.ogg"
+  ],
+  "an_train_points": [
+   "an_train/an_train_points_1.ogg",
+   "an_train/an_train_points_2.ogg",
+   "an_train/an_train_points_3.ogg"
+  ],
+  "an_train_joint": [
+   "an_train/an_train_joint_1.ogg",
+   "an_train/an_train_joint_2.ogg",
+   "an_train/an_train_joint_3.ogg",
+   "an_train/an_train_joint_4.ogg",
+   "an_train/an_train_joint_5.ogg",
+   "an_train/an_train_joint_6.ogg"
+  ],
+  "an_train_start": [
+   "an_train/an_train_start_1.ogg"
+  ],
+  "an_train_stop": [
+   "an_train/an_train_stop_1.ogg"
+  ],
+  "an_train_arrive_bell": [
+   "an_train/an_train_arrive_bell_1.ogg"
+  ],
+  "an_train_idle": [
+   "an_train/an_train_idle_1.ogg"
+  ],
+  "an_train_run_slow": [
+   "an_train/an_train_run_slow_1.ogg"
+  ],
+  "an_train_run_fast": [
+   "an_train/an_train_run_fast_1.ogg"
+  ],
+  "an_train_rails": [
+   "an_train/an_train_rails_1.ogg"
+  ]
+ },
+ "loops": [
+  "an_train_idle",
+  "an_train_rails",
+  "an_train_run_fast",
+  "an_train_run_slow"
+ ],
+ "gain_db": -8.0
+}

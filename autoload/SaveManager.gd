@@ -377,6 +377,7 @@ func _failed() -> void:
 		return
 	_fail_quiet_until = Time.get_ticks_msec() + FAIL_REPEAT_MS
 	EventBus.toast.emit(tr("The game could not be saved. Check for free disk space."), "warn")
+	Audio.play("buzz", 1.0, -8.0)
 
 
 func _saved(path: String, parts: Dictionary) -> void:

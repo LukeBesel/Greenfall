@@ -49,7 +49,7 @@ func _shots() -> void:
 		return
 	for i: int in 5:
 		_home.call("glow_ring", 4 - i, 1.0, step * 0.95)  # the widest hangs lowest
-		Audio.play("anvil_ring", 0.72 + 0.09 * i, -8.0)
+		Audio.film_cue("an_light_ring_%d" % (i + 1), 1.0, 0.0)
 		if i == 2:
 			film.wren(tr(str(Words.FILM["rings"])))
 		if await film.hold(step):
@@ -62,7 +62,7 @@ func _shots() -> void:
 	if await film.hold(2.8):
 		lamp.kill()
 		return
-	Audio.play("chime", 0.6, -7.0)
+	Audio.film_cue("an_light_lamp_wake", 1.0, 0.0)
 	film.wren(tr(str(Words.FILM["white"])))
 	if await film.hold(5.4):
 		lamp.kill()

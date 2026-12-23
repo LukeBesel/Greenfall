@@ -771,8 +771,8 @@ func _controls(root: Node) -> Array[Control]:
 			continue
 		if c is BaseButton and MenuNav._dead(c):
 			continue
-		if c is Button and (c as Button).text.ends_with("[%s]" % Settings.glyph("ui_cancel")):
-			continue  # "Close  [B]": the pad button it names does it
+		if c is CloseButton:
+			continue  # "Close" with B drawn in it: the pad button it names does it
 		if c is Button and (c as Button).text.ends_with("[%s]" % Settings.glyph("open_globe")):
 			continue
 		out.append(c)

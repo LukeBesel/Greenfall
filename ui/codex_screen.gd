@@ -96,10 +96,8 @@ func _ready() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(sp)
-	var close := Button.new()
+	var close := CloseButton.new()
 	_close_btn = close
-	Settings.bind_text(close, _close_text)  # [deck]
-	close.custom_minimum_size = Vector2(120, 40)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_screen)
 	header.add_child(close)
@@ -138,17 +136,23 @@ func _on_device(pad: bool) -> void:
 
 ## The book has a sensible size and stays in the middle. A short or narrow screen (UI scale 1.5) keeps every px. Juno's tabs stay clear on top.
 func _fit_margins() -> void:
-	var m: float = 40.0 if _root.size.y >= 600.0 and _root.size.x >= 1000.0 else 10.0
-	var side: float = maxf(m, (_root.size.x - MAX_SIZE.x) * 0.5)
-	var top: float = maxf(m, (_root.size.y - MAX_SIZE.y) * 0.5)
+	_close_btn.visible = JunoHub.inset <= 0.0  # Juno's bar has the key and the cross for every page
+	fit_book(_margins, _root.size, JunoHub.inset)
+
+
+## The margins of a book of pages (this one and the Keepsakes) in a view; `inset` stays free on top.
+static func fit_book(margins: MarginContainer, view: Vector2, inset: float = 0.0) -> void:
+	var m: float = 40.0 if view.y >= 600.0 and view.x >= 1000.0 else 10.0
+	var side: float = maxf(m, (view.x - MAX_SIZE.x) * 0.5)
+	var top: float = maxf(m, (view.y - MAX_SIZE.y) * 0.5)
 	var bottom: float = top
-	if JunoHub.inset > 0.0:
-		top = JunoHub.inset
-		bottom = maxf(m, _root.size.y - top - MAX_SIZE.y)
+	if inset > 0.0:
+		top = inset
+		bottom = maxf(m, view.y - top - MAX_SIZE.y)
 	for k: String in ["margin_left", "margin_right"]:
-		_margins.add_theme_constant_override(k, int(side))
-	_margins.add_theme_constant_override("margin_top", int(top))
-	_margins.add_theme_constant_override("margin_bottom", int(bottom))
+		margins.add_theme_constant_override(k, int(side))
+	margins.add_theme_constant_override("margin_top", int(top))
+	margins.add_theme_constant_override("margin_bottom", int(bottom))
 
 
 ## [g7] At the largest interface scale the six equal tabs were 86 px each and "Achievements" broke
@@ -178,16 +182,6 @@ func _fit_header() -> void:
 
 ## The exhibit the Collection opens at next: the plaque Lumi reads in the Museum (systems/museum.gd).
 static var wanted_exhibit: String = ""
-
-
-## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
-		_close_btn.text = _close_text()
-
-
-func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("open_juno" if not Settings.last_input_pad else "ui_cancel")
 
 
 func open_screen(tab: String = "") -> void:
@@ -348,7 +342,7 @@ func _scroll() -> ScrollContainer:
 const TILE_MAX: float = 300.0
 
 
-static func _fit_tiles(flow: HFlowContainer, base: float) -> void:
+static func _fit_tiles(flow: HFlowContainer, base: float, most: float = TILE_MAX) -> void:
 	var need: float = base
 	for b: Node in flow.get_children():
 		var tile := b as Button
@@ -356,8 +350,8 @@ static func _fit_tiles(flow: HFlowContainer, base: float) -> void:
 		var font := tile.get_theme_font("font")
 		var fs := tile.get_theme_font_size("font_size")
 		var w := ceilf(font.get_string_size(tile.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) + tile.get_theme_stylebox("normal").get_minimum_size().x + 4.0
-		need = maxf(need, minf(w, TILE_MAX))
-		if w > TILE_MAX:
+		need = maxf(need, minf(w, most))
+		if w > most:
 			tile.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var place := func() -> void:
 		var per_row := maxi(1, floori((flow.size.x + 8.0) / (need + 8.0)))
@@ -445,11 +439,11 @@ static func shelves(list: Control) -> Array:
 	return [flow_in(list), flow_in(list)]
 
 
-static func shelves_done(rows: Array, base: float) -> void:
+static func shelves_done(rows: Array, base: float, most: float = TILE_MAX) -> void:
 	for flow: HFlowContainer in rows:
 		flow.visible = flow.get_child_count() > 0
 	if (rows[0] as Control).visible:
-		_fit_tiles(rows[0], base)
+		_fit_tiles(rows[0], base, most)
 	# The arrow keys walk the small ones one after the other, whatever stands above them.
 	var small: Array[Node] = (rows[1] as Control).get_children()
 	for i: int in small.size() - 1:
@@ -527,7 +521,7 @@ func _wire(b: Button, show_: Callable) -> void:
 func _curio_detail(dv: VBoxContainer) -> void:
 	_c_pic = HBoxContainer.new()
 	dv.add_child(_c_pic)
-	_c_where = UITheme.label("", 13, UITheme.MUTED)
+	_c_where = UITheme.label("", 14, UITheme.MUTED)
 	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dv.add_child(_c_where)
 	_c_name = UITheme.label("", 22, UITheme.CREAM)
@@ -629,7 +623,7 @@ func _build_codex() -> Control:
 	_d_mark.custom_minimum_size = Vector2(0, 72)
 	_d_mark.visible = false
 	dv.add_child(_d_mark)
-	_d_cat = UITheme.label("", 13, UITheme.MUTED)
+	_d_cat = UITheme.label("", 14, UITheme.MUTED)
 	dv.add_child(_d_cat)
 	_d_name = UITheme.label("", 22, UITheme.CREAM)
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -684,7 +678,7 @@ func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
 	section(list, tr("Visions on old TVs"), count.x, count.y, "star")
 	for pid: String in planets:
 		if planets.size() > 1:
-			list.add_child(UITheme.label(Homeward.planet_name(Homeward.planet_index(pid)).to_upper(), 12, UITheme.MUTED))
+			list.add_child(UITheme.label(Homeward.planet_name(Homeward.planet_index(pid)).to_upper(), 14, UITheme.MUTED))
 		var rows: Array = shelves(list)
 		for v: Dictionary in VisionTvs.visions(pid):
 			var e: Dictionary = {"key": "vision:" + str(v["id"]), "cat": "visions", "id": str(v["id"]), "name": str(v["name"]), "desc": str(v["desc"]),
@@ -932,7 +926,7 @@ func _stamp(x: Dictionary) -> Button:
 	b.set_meta("exhibit", x)
 	if p.y > 1:
 		(b.get_child(0) as Control).offset_bottom = -16.0
-		var n := UITheme.label("%d / %d" % [p.x, p.y], 13, UITheme.GREEN if p.x >= p.y else UITheme.MUTED)
+		var n := UITheme.label("%d / %d" % [p.x, p.y], 14, UITheme.GREEN if p.x >= p.y else UITheme.MUTED)
 		n.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 		n.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		n.offset_bottom = -3.0
@@ -1065,14 +1059,14 @@ func _achievement_card(a: Dictionary) -> Button:
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(n)
-	var d := UITheme.label(tr(str(a.get("desc", ""))), 13, UITheme.MUTED)
+	var d := UITheme.label(tr(str(a.get("desc", ""))), 14, UITheme.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(d)
 	if got:
 		var stamp: Variant = Achievements.unlocked_map()[id]
 		var dated: bool = (stamp is float or stamp is int) and float(stamp) > 86400.0  # [o181] an old world's plain true has no date
-		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 13, UITheme.ICE)
+		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 14, UITheme.ICE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
 	else:
@@ -1090,7 +1084,7 @@ func _achievement_card(a: Dictionary) -> Button:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(bar)
 		var c: Dictionary = a.get("cond", {})
-		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.value_of(c)), _amount(c, float(c.get("target", 1)))], 13, UITheme.MUTED)
+		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.value_of(c)), _amount(c, float(c.get("target", 1)))], 14, UITheme.MUTED)
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pl)
 	UITheme.juice(b)

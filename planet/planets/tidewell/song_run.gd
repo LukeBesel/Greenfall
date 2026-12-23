@@ -560,7 +560,7 @@ func _read_page(k: int) -> void:
 
 
 func _page(k: int) -> void:
-	Audio.play("sweep", 1.3, -4.0)
+	Audio.play("tw_mail_page")
 	var viewer: DocumentView = get_parent().get("doc_view") as DocumentView
 	if viewer == null:
 		return
@@ -733,7 +733,7 @@ func _caught(delta: float, p: Vector3) -> float:
 	_calm_t = 3.0 if _drag_left > 0.0 else maxf(0.0, _calm_t - delta)
 	if near and fast > float(cfg["fast_ms"]) and _calm_t <= 0.0:
 		if _shy_t <= 0.0:
-			Audio.play("whoosh", 0.6, -10.0)
+			Audio.play("tw_song_shy")
 			if not _told_shy:
 				_told_shy = true
 				EventBus.toast.emit(tr("Too fast. It hides under the water when the boat rushes at it."), "info")
@@ -815,13 +815,13 @@ func _cut() -> void:
 	torn.global_transform = Transform3D(SphereGrid.frame(at.normalized()), _on_sea(at.normalized()))
 	torn.create_tween().tween_property(torn, "scale", Vector3.ONE * 0.05, 14.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	get_tree().create_timer(14.2).timeout.connect(torn.queue_free)
-	Audio.play("sweep", 0.7, -2.0)
 	Vfx.burst("puff", at, Color(0.85, 0.96, 1.0, 0.8), 1.6)
 	if _stat(FREE_STEP) < int(cfg["nets"]):
 		_drag_left = float(cfg["drag_m"])
+		Audio.play("tw_song_net_off")
 	else:
 		whale.blow()
-		Audio.play("ding", 0.7, -5.0)
+		Audio.play("tw_song_free")
 		EventBus.toast.emit(tr("The last net is off. It could swim anywhere now, but it stays by the boat."), "story")
 	_keep()
 
@@ -894,8 +894,7 @@ func _quiet(k: int) -> void:
 	GameState.stats[BELLS_STEP] = (_state["bells"] as Array).size()
 	_keep()
 	_dress_bell(_things["bell:%d" % k], k)
-	Audio.play("tidewell_bell", 0.8, -14.0)
-	Audio.play("sweep", 1.1, -4.0)
+	Audio.play("tw_song_bell_wrap")
 	whale.blow()
 	if part_now() == HORN:
 		EventBus.toast.emit(tr("The last bell is quiet. Listen to how still it is now."), "story")
@@ -910,7 +909,7 @@ func _clang(delta: float) -> void:
 		return
 	_clang_t = 2.3
 	var at: Vector3 = _on_lead(bell_m(_next_bell())).origin
-	Audio.play_at("clank", at, 0.55, -3.0, 0.12, "", 30.0, 260.0)
+	Audio.play_at("tw_song_wreck_bell", at, 1.0, 0.0, 0.0, "", 30.0, 260.0)
 
 
 # --- It breathes --------------------------------------------------------------------------------------
@@ -947,7 +946,7 @@ func _breathe(delta: float, p: Vector3) -> void:
 		elif off.length() < 5.5 and float(c["back"]) <= 0.0:
 			c["back"] = 7.0
 			_shy_t = 3.0
-			Audio.play("whoosh", 0.6, -10.0)
+			Audio.play("tw_song_shy")
 			if not _told_drift:
 				_told_drift = true
 				EventBus.toast.emit(tr("It ducks away from the trash. Catch the next one before it gets there."), "info")
@@ -1128,7 +1127,7 @@ func _sound_horn() -> void:
 ## The voice from far out, and its ring on the water beside the boat.
 func _call_back(loud: float) -> void:
 	var p: Vector3 = mail.boat.lumi.global_position
-	_say_far("song%d" % (_stat(HORN_STEP) % 3), p + _far_way() * 90.0, lerpf(-14.0, 2.0, loud), 0.84)
+	_say_far("tw_song_whale_far", p + _far_way() * 90.0, lerpf(-8.0, 0.0, loud), 0.84)
 	_ring_at(p + _far_way() * 13.0, lerpf(3.0, 9.0, loud), 2.0)
 
 
@@ -1136,7 +1135,12 @@ func _say_far(what: String, at: Vector3, db: float, pitch: float) -> void:
 	if _far == null:
 		_far = whale.call("_player", 60.0, 1500.0)
 		_far.reparent(self)
-	var s: AudioStream = (load("res://planet/planets/tidewell/whale_song.gd") as GDScript).call("stream", what)
+	var s: AudioStream
+	if Audio.has_sound(what):
+		var takes: Array = Audio.streams_of(what)
+		s = takes[Audio.pick_take(what, takes.size())]
+	else:  # the boat's horn
+		s = (load("res://planet/planets/tidewell/whale_song.gd") as GDScript).call("stream", what)
 	if s == null:
 		return
 	_far.global_position = at
@@ -1422,7 +1426,7 @@ func _keep_log() -> void:
 	if part_now() != LOG:
 		return
 	GameState.stats[LOG_STEP] = 1
-	Audio.play("thud", 1.1, -6.0)
+	Audio.play("tw_song_log")
 	mail.go_ashore()
 	_page(PLACES)
 
