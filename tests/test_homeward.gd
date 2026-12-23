@@ -157,6 +157,8 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_eq(Homeward.reach_blocker(1, 5, pcts), "", "Mk V reaches Ochre")
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "Tidewell needs Ochre's chart")
 	pcts[1] = 0.15  # [planets] Ochre 15% clean charts Tidewell
+	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "once its story has come that far too")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(Homeward.reach_blocker(2, 5, pcts), "")
 	pcts[2] = 0.6
 	assert_ne(Homeward.reach_blocker(3, 5, pcts), "", "Rime needs Mk VI")
@@ -321,6 +323,7 @@ func test_leave_each_planet_at_its_own_threshold() -> void:
 	for k: int in range(1, ids.size()):
 		assert_ne(Homeward.reach_blocker(k, 7, Homeward.pct_list()), "", "%s shut before %s's threshold" % [ids[k], ids[k - 1]])
 		pct[ids[k - 1]] = Homeward.leave_pct(k - 1)
+		Homeward.mark_beat(Homeward.leave_story_beat(k - 1))
 		while Homeward.drive() < int(Homeward.planet_def(k).get("nav", 0)):
 			assert_eq(Homeward.drive_blocker(), "", "drive for %s: %s" % [ids[k], Homeward.drive_blocker()])
 			assert_true(Homeward.buy_drive())
@@ -1254,24 +1257,25 @@ func test_a_way_that_was_open_before_stays_open() -> void:
 ## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
 func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
 	Homeward.make_planet_world(1)
-	CradleMode.profile["current"] = 1
+	Homeward.make_planet_world(2)
+	CradleMode.profile["current"] = 2
 	var show := _returning_director()
 	var wren := show.world.wren as Wren
 	GameState.flags["signal_tower"] = 0
-	show._late_word(1, 0.25)
+	show._late_word(2, 0.25)
 	assert_does_not_have(show._queue, "late", "WREN is silent until the tower stands")
 	GameState.flags["signal_tower"] = 1
-	show._late_word(1, 0.15)
+	show._late_word(2, 0.15)
 	assert_does_not_have(show._queue, "late")
 	show._late_word(0, 0.5)
 	assert_does_not_have(show._queue, "late", "Verdance's crews never slow")
-	show._late_word(1, 0.95)
+	show._late_word(2, 0.95)
 	assert_does_not_have(show._queue, "late", "too late to matter")
-	show._late_word(1, 0.25)
-	show._late_word(1, 0.26)
+	show._late_word(2, 0.25)
+	show._late_word(2, 0.26)
 	assert_eq(show._queue.count("late"), 1)
 	show._pump()
-	assert_true(Homeward.beat_done("ochre_late"))
+	assert_true(Homeward.beat_done("tidewell_late"))
 	assert_eq(wren.queued(), 1)
-	show._late_word(1, 0.4)
+	show._late_word(2, 0.4)
 	assert_does_not_have(show._queue, "late", "once per planet")

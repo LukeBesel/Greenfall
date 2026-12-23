@@ -3442,7 +3442,7 @@ static func way_label() -> String:
 	var step_id := str(Homeward.leave_def(k).get("story", "")) if k > 0 else ""
 	if step_id == "" or Homeward.beat_done(StoryArc.exit_beat(k)):
 		return ""
-	var pid := PlanetSteps.planet()
+	var pid := str(Homeward.planet_def(k)["id"])
 	var ids := Chapters.story_ids(pid)
 	var at := Chapters.of_step(ids.find(step_id), ids, pid)
 	if at < 0:

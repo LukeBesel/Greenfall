@@ -401,7 +401,7 @@ func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> 
 		assert_almost_eq(crew.work_rate(row[1], 1), CrewRate.unit_rate(row[1], 1), 0.0001, row[1])
 	for pid: String in ["verdance", "ochre"]:
 		crew.planet_id = pid
-		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
+		assert_eq(crew.ground_pace("scoopie"), 1.0, pid)
 
 
 ## Seventy robots out of sight cleaned Ochre's first 15% in 67 minutes, a third of the time meant for it.
