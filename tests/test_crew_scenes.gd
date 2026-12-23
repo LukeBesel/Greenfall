@@ -69,3 +69,18 @@ func test_only_a_robot_with_nothing_to_do_is_spare() -> void:
 		var busy: Dictionary = u.duplicate()
 		busy.merge(change, true)
 		assert_false(CrewScenes.spare(busy), str(change))
+
+
+class Quiet extends Wave:
+	func takes_place() -> bool:
+		return false
+
+
+func test_a_quiet_scene_takes_no_place() -> void:
+	var c := _playing(_unit())
+	assert_eq(c._busy(), 1)
+	var q := Quiet.new()
+	q.who = [_unit()]
+	c.on.append(q)
+	assert_eq(c._busy(), 1, "a night's rest keeps no other scene off")
+	assert_true(c.in_scene(q.who[0]), "its robots are still taken")

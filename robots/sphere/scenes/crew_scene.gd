@@ -40,6 +40,12 @@ func pause_s() -> float:
 	return 40.0
 
 
+## Whether it takes one of CrewScenes.MAX_ON places. false only for a quiet one that lasts for minutes
+## (the night's rest), or it would keep every other scene off; it must then keep its own number small.
+func takes_place() -> bool:
+	return true
+
+
 func body(i: int) -> SphereBot:
 	return who[i]["bot"] as SphereBot
 

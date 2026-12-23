@@ -52,12 +52,20 @@ func _process(delta: float) -> void:
 	for k: int in _wait.size():
 		_wait[k] = maxf(0.0, _wait[k] - delta)
 	_t -= delta
-	if _t > 0.0 or _kinds.is_empty() or on.size() >= MAX_ON or crew == null or not is_instance_valid(crew.focus):
+	if _t > 0.0 or _kinds.is_empty() or _busy() >= MAX_ON or crew == null or not is_instance_valid(crew.focus):
 		return
 	_t = LOOK_S
 	_next = (_next + 1) % _kinds.size()  # one kind a look, so a look costs little
 	if _wait[_next] <= 0.0:
 		_cast(_next)
+
+
+## The scenes that take one of the MAX_ON places.
+func _busy() -> int:
+	var n: int = 0
+	for s: CrewScene in on:
+		n += int(s.takes_place())
+	return n
 
 
 func _still(u: Dictionary, s: CrewScene) -> bool:
