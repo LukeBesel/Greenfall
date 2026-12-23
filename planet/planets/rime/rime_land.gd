@@ -15,12 +15,13 @@ const SMOOTH_COS: float = 0.8  # corners flatter than about 37 degrees are drawn
 static var _mats: Dictionary = {}
 
 
-static func material(ice: bool) -> ShaderMaterial:
-	var key: String = "ice" if ice else "rock"
+static func material(ice: bool, carved: bool = false) -> ShaderMaterial:
+	var key: String = "ice" if ice else ("carved" if carved else "rock")
 	if not _mats.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter("ice", 1.0 if ice else 0.0)
+		m.set_shader_parameter("carved", 1.0 if carved else 0.0)
 		m.set_shader_parameter("bands", 0.9 if ice else 0.62)
 		m.set_shader_parameter("rock_alb", AssetLib.tex("quarry_wall", "diff"))
 		m.set_shader_parameter("rock_nrm", AssetLib.tex("quarry_wall", "nor_gl"))
@@ -68,7 +69,7 @@ class Soup:
 			var own: Vector3 = face[i / 3].normalized()
 			var sum := Vector3.ZERO
 			for f: int in at[Vector3i((pts[i] * 200.0).round())]:
-				if face[f].normalized().dot(own) > SMOOTH_COS:
+				if face[f].normalized().dot(own) > (0.3 if cols[i].r > 0.5 else SMOOTH_COS):  # (snow is soft)
 					sum += face[f]
 			st.set_normal(sum.normalized() if sum.length_squared() > 0.0 else own)
 			st.set_color(cols[i])
@@ -115,7 +116,7 @@ static func _crag(s: Soup, sd: int, half: Vector2, h: float, beds: int, tip: flo
 	for b: int in beds:
 		var y1: float = float(b + 1) / beds
 		y1 = clampf(y1 + rng.randf_range(-0.25, 0.25) / beds, y0 + 0.4 / beds, 1.0) if b < beds - 1 else 1.0
-		wide = minf(wide - rng.randf_range(0.05, 0.2) * (1.0 - 0.45 * sharp), _girth(y0, sharp)) if b > 0 else 1.0
+		wide = minf(wide - rng.randf_range(0.05, 0.2) * (1.0 - 0.9 * sharp), _girth(y0, sharp)) if b > 0 else 1.0
 		lv.append([y0 + 0.07 / h, wide, 1.0, 0.0, 0.62])
 		lv.append([lerpf(y0, y1, 0.5), wide * 0.985 - 0.01, 1.15, 0.0, 0.95])
 		lv.append([y1 - 0.07 / h, lerpf(wide, minf(wide, _girth(y1, sharp)), 0.4), 1.0, 0.0, 1.0])
@@ -135,7 +136,7 @@ static func _crag(s: Soup, sd: int, half: Vector2, h: float, beds: int, tip: flo
 			var w: float = float(e[1])
 			if skirt:  # the drift: a tail on the lee side, scoured thin to windward
 				w = 1.0 + (w - 1.0) * (0.75 + 0.75 * smoothstep(-0.2, 1.0, dir.x) + 0.35 * lump)
-			var rr: float = r * w * (1.0 + 0.2 * lump + (0.1 * block[k] + 0.1 * fine) * float(e[2]))
+			var rr: float = r * w * (1.0 + 0.2 * lump + ((0.1 + 0.09 * sharp) * block[k] + 0.1 * fine) * (0.0 if skirt else float(e[2])))
 			var y: float
 			if skirt:
 				y = [-1.6, 0.1 + 0.12 * fine, 0.55 + 0.3 * lump + 0.3 * smoothstep(-0.3, 1.0, dir.x)][l]
@@ -145,10 +146,10 @@ static func _crag(s: Soup, sd: int, half: Vector2, h: float, beds: int, tip: flo
 			else:
 				var tilt: float = 1.0 + tip * cos(a - tip_at) * minf(1.0, w)
 				# Each joint block breaks off at its own height: a stepped skyline, not a lid.
-				y = float(e[0]) * h * tilt * (1.0 + (0.13 if beds > 3 else 0.3 * (1.0 - 0.5 * float(e[0]))) * block[k] * float(e[0]) + 0.05 * fine)
+				y = float(e[0]) * h * tilt * (1.0 + (0.13 if beds > 5 else 0.3 * (1.0 - 0.5 * float(e[0]))) * block[k] * float(e[0]) + 0.05 * fine)
 			# Sharp ones are not cones: three ridges run up them, and the top stands off to one side.
 			var up: float = clampf(float(e[0]), 0.0, 1.0)
-			rr *= 1.0 + sharp * (0.12 + 0.3 * up) * cos(3.0 * (a - arete) + 0.8 * sin(a))
+			rr *= 1.0 + (0.0 if skirt and l < 2 else sharp) * (0.16 + 0.34 * up) * cos(3.0 * (a - arete) + 0.8 * sin(a))
 			var off: Vector2 = lean * up * up
 			row.append(at * Vector3(dir.x * rr + off.x, y, dir.y * rr + off.y))
 		rows.append(row)
@@ -297,7 +298,7 @@ static func sastrugi(sd: int) -> ArrayMesh:
 	for i: int in 7:
 		var o := Vector3(rng.randf_range(-4.5, 3.0), 0, (i - 3) * 1.15 + rng.randf_range(-0.3, 0.3))
 		var ln: float = rng.randf_range(2.6, 5.2)
-		var h: float = rng.randf_range(0.22, 0.46)
+		var h: float = rng.randf_range(0.13, 0.27)
 		var wd: float = rng.randf_range(0.55, 0.95)
 		const N := 9
 		const M := 4

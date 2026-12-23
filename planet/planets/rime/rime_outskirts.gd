@@ -69,11 +69,12 @@ const LAND: Dictionary = {
 	K_CRAG_A: [9.0, 4.0, 520.0, 240.0], K_CRAG_B: [8.0, 4.0, 520.0, 240.0], K_CRAG_C: [9.0, 4.0, 520.0, 240.0],
 	K_HORN_A: [8.0, 5.0, 900.0, 260.0], K_HORN_B: [8.0, 5.0, 900.0, 260.0],
 	K_BERG_A: [8.0, 4.0, 520.0, 220.0], K_BERG_B: [8.5, 4.0, 520.0, 220.0], K_ARCH: [8.0, 2.4, 520.0, 420.0],
-	K_DERRICK: [6.5, 1.8, 900.0, 700.0], K_TANKS: [7.5, 2.0, 520.0, 600.0], K_CUTTER: [12.0, 2.0, 520.0, 800.0],
-	K_DOME: [8.5, 1.8, 520.0, 800.0], K_BOXES: [6.5, 1.8, 420.0, 420.0], K_SPARE: [6.0, 1.6, 360.0, 420.0],
+	K_DERRICK: [6.5, 2.4, 900.0, 560.0], K_TANKS: [7.5, 2.4, 520.0, 420.0], K_CUTTER: [12.0, 2.4, 520.0, 480.0],
+	K_DOME: [8.5, 2.2, 520.0, 480.0], K_BOXES: [6.5, 2.2, 420.0, 360.0], K_SPARE: [6.0, 2.0, 360.0, 360.0],
 }
 const LAND_TALL: Array[int] = [K_HORN_A, K_HORN_B, K_DERRICK]
-const LAND_NEAR: Array[int] = [K_CRAG_A, K_BERG_A, K_BOXES, K_CRAG_B, K_ARCH, K_SPARE, K_BERG_B, K_TANKS, K_CRAG_C, K_DOME, K_CUTTER]
+const LAND_NEAR: Array[int] = [K_CRAG_A, K_BERG_A, K_CRAG_B, K_ARCH, K_BERG_B, K_CRAG_C]
+const LAND_WORKS: Array[int] = [K_BOXES, K_CUTTER, K_TANKS, K_DOME, K_SPARE]
 const LAND_FAR_M: float = 120.0    # past this the heavy ones are drawn with a simpler version
 const SMALL_M: float = 240.0       # boulders and carved snow
 
@@ -555,8 +556,8 @@ func _plan_all() -> void:
 
 # --- What stands alone ------------------------------------------------------------------------
 
-## The land round base i, or beside run i - bases. Round a base: a near belt of ten, all different, that
-## closes the view from its yard, and tall ones behind that show over the near horizon. Beside a run:
+## The land round base i, or beside run i - bases. Round a base: a near belt of the mine's old works and
+## of rock and ice, that closes the view from its yard, and tall ones behind that show over the near horizon. Beside a run:
 ## something every 120 to 170 m on alternate sides, a tall one now and then further out.
 func _plan_land(i: int) -> void:
 	if DevHooks.has("rimeout-plain"):
@@ -567,16 +568,17 @@ func _plan_land(i: int) -> void:
 		var h: Vector3 = hub_dirs[i]
 		var f: Basis = SphereGrid.frame(h)
 		var turn: float = rng.randf() * TAU
-		var next: int = rng.randi() % LAND_NEAR.size()
-		for k: int in 15:
-			var tall: bool = k % 3 == 2
+		var next: Array[int] = [rng.randi() % LAND_WORKS.size(), rng.randi() % LAND_NEAR.size(), rng.randi() % LAND_TALL.size()]
+		for k: int in 21:
+			var belt: int = k % 3
+			var deck: Array[int] = [LAND_WORKS, LAND_NEAR, LAND_TALL][belt]
 			for attempt: int in 6:
-				var a: float = turn + TAU * (k + rng.randf_range(-0.35, 0.35)) / 15.0
-				var m: float = rng.randf_range(290.0, 420.0) if tall else (rng.randf_range(152.0, 205.0) if k % 3 == 0 else rng.randf_range(215.0, 290.0))
+				var a: float = turn + TAU * (k + rng.randf_range(-0.4, 0.4)) / 21.0
+				var m: float = [rng.randf_range(155.0, 250.0), rng.randf_range(175.0, 310.0), rng.randf_range(290.0, 420.0)][belt]
 				var d: Vector3 = (h * cos(m / R) + (f.x * cos(a) + f.z * sin(a)) * sin(m / R)).normalized()
-				var took: int = _stand_one(d, LAND_TALL if tall else LAND_NEAR, next, rng)
+				var took: int = _stand_one(d, deck, next[belt], rng)
 				if took >= 0:
-					next = took + 1
+					next[belt] = took + 1
 					break
 		return
 	var e: Dictionary = _edges[i - hub_dirs.size()]
@@ -588,7 +590,7 @@ func _plan_land(i: int) -> void:
 	while s < ln - HUB_FREE_M - 50.0:
 		for attempt: int in 4:
 			var lat: float = side * rng.randf_range(44.0, 85.0) + (TRACK_OFF if side > 0.0 else 0.0)
-			var took: int = _stand_one(_dir(e, s + rng.randf_range(-18.0, 18.0), lat), LAND_NEAR, at, rng)
+			var took: int = _stand_one(_dir(e, s + rng.randf_range(-18.0, 18.0), lat), LAND_WORKS if n % 3 == 1 else LAND_NEAR, at, rng)
 			if took >= 0:
 				at = took + 1
 				break
@@ -1105,9 +1107,9 @@ func _m_land(k: int) -> void:
 		K_CRAG_C:
 			m = Land.crags([[37, Vector2(3.6, 2.8), 4.6, -4.2, -0.6, 0.2], [41, Vector2(4.4, 3.4), 6.6, 0.6, 0.2, -0.2], [43, Vector2(2.6, 2.2), 3.2, 5.0, 0.8, 0.5]], 4, 0.45, 0.2, 28)
 		K_HORN_A:
-			m = Land.crags([[53, Vector2(6.4, 4.8), 26.0, 0.0, 0.0, 0.0], [59, Vector2(3.9, 3.2), 11.0, 4.6, 1.2, 0.5]], 7, 0.12, 0.8, 36)
+			m = Land.crags([[53, Vector2(6.4, 4.8), 26.0, 0.0, 0.0, 0.0], [59, Vector2(3.9, 3.2), 11.0, 4.6, 1.2, 0.5]], 4, 0.3, 0.8, 40)
 		K_HORN_B:
-			m = Land.crags([[61, Vector2(5.8, 4.8), 23.0, -1.4, 0.0, 0.3], [67, Vector2(4.4, 3.8), 14.0, 3.4, -0.6, -0.2]], 6, 0.2, 0.62, 36)
+			m = Land.crags([[61, Vector2(5.8, 4.8), 23.0, -1.4, 0.0, 0.3], [67, Vector2(4.4, 3.8), 14.0, 3.4, -0.6, -0.2]], 4, 0.3, 0.62, 40)
 		K_BERG_A:
 			m = Land.crags([[71, Vector2(5.0, 3.6), 9.0, -1.4, 0.0, 0.0], [72, Vector2(3.2, 2.8), 5.4, 3.6, 0.8, 0.4]], 2, 0.34, 0.2, 40)
 		K_BERG_B:
@@ -1122,7 +1124,7 @@ func _m_land(k: int) -> void:
 			m = Land.sastrugi(101)
 	if m != null:
 		var ice: bool = k in [K_BERG_A, K_BERG_B, K_ARCH]
-		m.surface_set_material(0, Land.material(ice))
+		m.surface_set_material(0, Land.material(ice, k == K_SASTRUGI))
 		_set_mesh(k, m, null, k != K_SASTRUGI, true)
 		if k == K_ARCH:  # (walked through)
 			_col[k] = [[Vector3(-4.75, 1.4, 0), Vector3(3.6, 5.0, 4.4)], [Vector3(4.75, 1.4, 0), Vector3(3.2, 5.0, 4.0)]]
@@ -1273,8 +1275,40 @@ func _decide_chunk(ch: int) -> void:
 	_register(ch)
 
 
+## The frozen lakes: glacier blocks caught in the ice, now and then an arch, and ridges of broken floes.
+## Only well out from the shore, off bases and off the heat main's crossings.
+func _lake_cell(c: int, out: Array) -> void:
+	var v: float = _hash01(c, 1)
+	if v < 0.94 or DevHooks.has("rimeout-plain"):
+		return
+	var d: Vector3 = grid.centers[c]
+	if _hub_m(d) < HUB_FREE_M + 22.0:
+		return
+	for o: int in grid.cells_around(c, 2):
+		if cells.state[o] != WATER or _line_cells.has(o) or cells.has_flag(o, SphereCells.F_SITE) or cells.has_flag(o, SphereCells.F_HUB) or (o != c and _hash01(o, 1) >= v):
+			return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, c, 31])
+	var f: Basis = SphereGrid.frame(d)
+	var roll: float = rng.randf()
+	if roll < 0.5:
+		var kind: int = K_ARCH if roll < 0.07 else (K_BERG_A if roll < 0.28 else K_BERG_B)
+		var sc: float = rng.randf_range(0.6, 1.25)
+		var b: Basis = f.rotated(d, rng.randf() * TAU) * Basis.from_scale(Vector3(sc, sc * rng.randf_range(0.75, 1.15), sc))
+		out.append([kind, Transform3D(b, _ground(d, -terrain.water_drop)), c])
+	elif roll < 0.85:
+		var from: int = out.size()
+		_ridge(c, d, f, rng, out)
+		for i: int in range(from, out.size()):
+			var xf: Transform3D = out[i][1]
+			out[i][1] = Transform3D(xf.basis, xf.origin - d * terrain.water_drop)
+
+
 func _decide_cell(c: int, out: Array) -> void:
-	if cells.state[c] == WATER or cells.has_flag(c, SphereCells.F_SITE) or cells.has_flag(c, SphereCells.F_HUB):
+	if cells.state[c] == WATER:
+		_lake_cell(c, out)
+		return
+	if cells.has_flag(c, SphereCells.F_SITE) or cells.has_flag(c, SphereCells.F_HUB):
 		return
 	var v: float = _hash01(c, 1)
 	if v < 0.9:
@@ -1595,7 +1629,7 @@ func _rebuild(pos: Vector3) -> void:
 		if _done.has(ch):
 			for e2: Array in _scat.get(ch, []):
 				var k3: int = e2[0]
-				if (e2[1] as Transform3D).origin.distance_squared_to(pos) < (small2 if k3 >= K_CRAG_A else (view2 if k3 >= K_PYLON else prop2)):
+				if (e2[1] as Transform3D).origin.distance_squared_to(pos) < (small2 if k3 >= K_CRAG_A and not LAND.has(k3) else (view2 if k3 >= K_PYLON else prop2)):
 					(lists[k3] as Array).append(e2[1])
 					_note_cell(k3, e2[2])
 	var drawn: int = 0
@@ -1675,7 +1709,7 @@ func _tell_clean() -> void:
 			for o: int in nb:
 				clean += 0.0 if cells.is_dirty(o) else 1.0
 			mm.set_instance_color(i, Color.WHITE)
-			mm.set_instance_custom_data(i, Color(1.0 if _dev_warm else clean / (nb.size() + 1.0), 0, 0, 0))
+			mm.set_instance_custom_data(i, Color(1.0 if _dev_warm else clean / (nb.size() + 1.0), 1.0 if cells.state[l[i]] == WATER else 0.0, 0, 0))
 
 
 ## A breath of steam at the vent of up to two warm valve stations near Lumi.

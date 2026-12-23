@@ -4,14 +4,17 @@ shader_type spatial;
 //   COLOR.r  1 where snow always lies (the drift at the foot)   COLOR.g  shade in the hollows
 //   INSTANCE_CUSTOM.r  0 to 1: how much of the ground round it is clean. Rock: the snow draws back
 //   and lichen shows. Ice: it clears and lets more light through.
+//   INSTANCE_CUSTOM.g  1 on a frozen lake: its snow is never sooty.
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform float ice = 0.0;           // 0 rock, 1 glacier ice
+uniform float carved = 0.0;        // 1: wind-carved snow, which only shows where the ground is clean
 uniform float bands = 0.75;        // layers a metre (old snowfalls in the ice, beds in the rock)
 uniform vec3 rock_tint : source_color = vec3(0.62, 0.66, 0.74);
 uniform vec3 ice_deep : source_color = vec3(0.13, 0.31, 0.44);
 uniform vec3 ice_pale : source_color = vec3(0.6, 0.74, 0.82);
 uniform vec3 snow_tint : source_color = vec3(0.86, 0.92, 0.98);
+uniform vec3 soot_tint : source_color = vec3(0.36, 0.35, 0.36);
 uniform sampler2D rock_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D snow_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -20,6 +23,7 @@ uniform sampler2D snow_nrm : hint_normal, filter_linear_mipmap_anisotropic, repe
 varying vec3 opos;
 varying vec3 onrm;
 varying float warm;
+varying float sooty;
 varying float away;
 varying mat3 to_view;
 
@@ -38,10 +42,14 @@ float vn3(vec3 p) {
 }
 
 void vertex() {
+	if (carved > 0.5) {
+		VERTEX.y = VERTEX.y * INSTANCE_CUSTOM.r - 0.35 * (1.0 - smoothstep(0.0, 0.6, INSTANCE_CUSTOM.r));
+	}
 	vec3 sc = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
 	opos = VERTEX * sc;
 	onrm = normalize(NORMAL / sc);
 	warm = INSTANCE_CUSTOM.r;
+	sooty = 1.0 - INSTANCE_CUSTOM.g;
 	away = fract(dot(MODEL_MATRIX[3].xyz, vec3(0.137, 0.071, 0.193))) * 17.0;
 	to_view = mat3(MODELVIEW_MATRIX[0].xyz / sc.x, MODELVIEW_MATRIX[1].xyz / sc.y, MODELVIEW_MATRIX[2].xyz / sc.z);
 }
@@ -116,7 +124,10 @@ void fragment() {
 	float snow = max(smoothstep(0.42, 0.58, hold), smoothstep(0.35, 0.65, COLOR.r + (mid - 0.5) * 0.5));
 	// A dusting blown into the rough of steeper faces.
 	snow = max(snow, 0.6 * smoothstep(0.52, 0.8, mid * 0.6 + broad * 0.5) * smoothstep(0.02, 0.4, n.y) * (1.0 - 0.7 * warm));
-	col = mix(col, st.rgb * snow_tint, snow);
+	// Where nobody has cleaned, the foot of the drift is as grey with soot and grit as the ground round it.
+	float soot = sooty * (1.0 - warm) * (1.0 - smoothstep(0.1, 1.5, opos.y + (mid - 0.5) * 0.9 + (broad - 0.5) * 0.7));
+	vec3 white = st.rgb * snow_tint * mix(1.0, 0.82, 1.0 - warm);
+	col = mix(col, mix(white, dot(st.rgb, vec3(0.33)) * soot_tint, soot * 0.88), snow);
 	nn = normalize(mix(nn, tri_n(snow_nrm, q * 0.45, w, n, 0.5), snow));
 	float shade = mix(1.0, COLOR.g, 0.8);
 	ALBEDO = col * shade;

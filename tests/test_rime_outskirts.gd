@@ -134,7 +134,7 @@ func test_a_wide_water_is_crossed_on_piers() -> void:
 	var on: Dictionary = _on_water(n, wet)
 	assert_gt(int(on.get("Pier", 0)), 3)
 	for nm: String in on:
-		assert_true(nm in ["Pier", "Pipe"], "only piers and pipe over water, not %s" % nm)
+		assert_true(nm in ["Pier", "Pipe", "BergA", "BergB", "Arch", "SlabA", "SlabB", "SlabC"], "only piers, pipe and ice over water, not %s" % nm)
 
 
 ## Free ground round `at` on a 0.5 m grid, `half` metres each way, with every collider box near
