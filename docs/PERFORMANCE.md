@@ -26,6 +26,9 @@ Where the 3.41M of the start yard were (picture + shadows, thousands):
 | **All passes, yard** | **3.41M, 1126 draws** | **2.98M, 1148 draws** |
 | **All passes, street** | **3.54M, 1159 draws** | **3.13M, 1188 draws** |
 
+23 Dec 2026: junk past 26 m draws from lighter shapes on Low (`JunkLod.lighter`, `FAR_OFF_M`): 680,000
+triangles became about 490,000 in the start yard (counted headless, copies x triangles). No more draw calls.
+
 What changed, on Low only:
 - **Parked vehicles** (`planet/street_vehicles.gd`): a batch has no culling of its own, so all 84
   cars were drawn and cast shadows wherever Lumi stood. A car past 42 m is now drawn from a lighter
