@@ -2,6 +2,7 @@ extends GutTest
 ## Bug hunt, 23 Dec: where a called hover-sled lands and how it gets there (player/sled_call.gd), on a
 ## real globe field with real colliders.
 ## - On a raised deck (Tidewell's bases, 0.75 m) it was set down at the globe's ground, in the boards.
+## - In a town it flew in on one straight line, through the houses.
 
 const DECK: float = 0.75
 
@@ -123,3 +124,28 @@ func test_a_crate_on_the_deck_is_not_landed_on() -> void:
 	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
 	assert_almost_eq(at.y, DECK, 0.05, "on the boards beside it")
 	assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)
+
+
+func test_it_flies_round_a_house_and_not_through_it() -> void:
+	_block(Vector3(11, 6, 0), Vector3(12, 12, 12))  # between the place it was left and Lumi
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	assert_eq(_fly(), 0, "never inside the house")
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, "and it lands where it was wanted")
+
+
+func test_between_houses_on_every_side_it_comes_from_above() -> void:
+	for at: Vector3 in [Vector3(11, 6, 0), Vector3(-11, 6, 0), Vector3(0, 6, 11), Vector3(0, 6, -11)]:
+		_block(at, Vector3(12 if at.x != 0.0 else 40, 12, 12 if at.z != 0.0 else 40))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	assert_eq(_fly(), 0)
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05)
+
+
+func test_with_the_way_clear_it_comes_from_where_it_was_left() -> void:
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	var from: Vector3 = _fr.affine_inverse() * _sled.global_position
+	assert_gt(from.x, 20.0, "it was left on this side")
+	assert_almost_eq(from.z, 0.0, 1.0)

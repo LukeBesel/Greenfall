@@ -98,14 +98,35 @@ func _send(want: Vector3, fwd: Vector3) -> bool:
 	var away: Vector3 = sled.global_position - spot
 	away -= up * away.dot(up)
 	away = away.normalized() if away.length() > 0.5 else -f
-	var start: Vector3 = spot + away * float(cfg().get("from_m", 26.0)) + up * float(cfg().get("drop_m", 16.0))
-	_from = Transform3D(SphereMath.basis_from_up_fwd(up, -away), start)
+	_from = _way_in(spot, up, away)
 	_t = 0.0
 	flying = true
 	sled.global_transform = _from
 	sled.set_calling(true)
 	Audio.play("whoosh", 1.2, -10.0)
 	return true
+
+
+## Where it starts from: `away` when nothing solid stands on that line, else the next side round that is
+## clear. In a town it came straight through the houses. With no side clear it comes from right above.
+const SIDES: Array[float] = [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+
+
+func _way_in(spot: Vector3, up: Vector3, away: Vector3) -> Transform3D:
+	var top: Vector3 = up * float(cfg().get("drop_m", 16.0))
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()  # as wide as the sled
+	ball.radius = 0.6
+	q.shape = ball
+	q.collision_mask = PhysLayers.SOLID
+	q.transform = Transform3D(Basis.IDENTITY, spot + up * 0.8)
+	var space := sites.so.w.get_world_3d().direct_space_state
+	for deg: float in SIDES:
+		var side: Vector3 = away.rotated(up, deg_to_rad(deg))
+		q.motion = side * float(cfg().get("from_m", 26.0)) + top
+		if space.cast_motion(q)[0] >= 1.0:
+			return Transform3D(SphereMath.basis_from_up_fwd(up, -side), spot + q.motion)
+	return Transform3D(SphereMath.basis_from_up_fwd(up, -away), spot + top)
 
 
 ## Where the sled comes down while it is `flying` (a save keeps this, not the spot in the air).
