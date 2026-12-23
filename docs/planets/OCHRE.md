@@ -304,13 +304,13 @@ What the player sees:
 | `tools/ochre_finish_stills.sh`, `tools/ochre_finish_render.sh`, `tools/ochre_finish_check.sh` | Pictures of single moments, the whole film as a contact sheet, and the "same world" check. |
 | `tests/test_ochre_finish.gd` | The shot table is whole, before and after share a view; played through, skipped, freed midway or while it is built, the film hands the screen back. |
 
-The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. The lamps in it are always all 332: a planet at 100% may still have some of Sam's line dark in the world itself.
+The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. The film always shows all 332 lamps lit; it does not look at how many the player has woken in the world, and it wakes none there.
 
 ### Changing it
 
 - **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 434 m (crest 42, bench 239-389, pond 427)`.
 - **Before and after:** `found` ends and `sundown` ends on the same camera, `still` and `green` share theirs. Change both or neither (the test looks).
-- **The hour and the air:** `light`. `day` holds every number; `found`, `gold` and `dusk` only what differs. A shot's `look` may be `[from, to]`.
+- **The hour and the air:** `light`. `day` holds every number; `spring`, `found`, `gold` and `dusk` only what differs. At sundown the still water passes from the low gold sky to the high blue one (`mirror_*`), which is what makes it read as water from across the pit. A shot's `look` may be `[from, to]`.
 - **Sound:** recorded takes from the planets' sound set (`ochre_seep`, `ochre_well`, `ochre_fall`, `ochre_stream`, `ochre_pond`, `ochre_pump`, `ochre_glint`, `ochre_swell`) over the planet's own warm wind; `beds` are loops, `sfx` are single sounds by name. Not yet judged by ear.
 - **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens.
 - **Reduced motion:** the camera stands still where each shot would have ended.
@@ -319,7 +319,7 @@ The film is not in the game world. It writes nothing to the save and moves nothi
 
 One picture at chosen seconds (about two minutes, through the render lock):
 
-    tools/ochre_finish_stills.sh 4.5,9,15,20,26,31,37
+    tools/ochre_finish_stills.sh 2,5,9,13,17,22,27,33,39,47
 
 The whole film as a contact sheet (one picture a second; 10 to 15 minutes on the shared box; `5` instead of `10` gives two a second on two sheets):
 
