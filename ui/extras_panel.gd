@@ -422,7 +422,7 @@ class BeforeAfterView extends Control:
 				draw_texture_rect(after, r, false)
 				_tag(font, after_label, Vector2(size.x - 10.0, 22.0), true)
 				return
-			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.MUTED)
+			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(16), UITheme.MUTED)
 			return
 		if after == null:
 			draw_texture_rect(before, r, false)
@@ -440,7 +440,8 @@ class BeforeAfterView extends Control:
 	func _tag(font: Font, text: String, at: Vector2, right: bool) -> void:
 		if text == "":
 			return
-		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var px: int = ReadableUI.px(12)
+		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		var x: float = at.x - tw - 12.0 if right else at.x
-		draw_rect(Rect2(x, at.y - 15.0, tw + 12.0, 20.0), Color(0, 0, 0, 0.55))
-		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+		draw_rect(Rect2(x, at.y - px - 3.0, tw + 12.0, px + 8.0), Color(0, 0, 0, 0.55))
+		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color.WHITE)

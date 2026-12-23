@@ -445,7 +445,7 @@ func _build_orrery() -> void:
 		var lab := Label3D.new()
 		lab.text = tr(str(en["name"])).to_upper()
 		lab.font_size = 40
-		lab.pixel_size = 0.03
+		lab.pixel_size = 0.03 * Settings.text_factor()
 		lab.outline_size = 0
 		lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		lab.modulate = Color(0.85, 0.93, 1.0, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)

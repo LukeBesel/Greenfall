@@ -211,6 +211,7 @@ class Pips extends Control:
 	## [g7] One compact level readout for any ladder length: the level's number and a short bar.
 	var meter: bool = false
 	const METER_W: float = 22.0
+	var _num_px: int = 14  # the meter's number, at the player's Text size
 
 	func _init(p_total: int = 3, p_bars: bool = false, p_col: Color = UITheme.GOLD) -> void:
 		bars = p_bars
@@ -220,13 +221,15 @@ class Pips extends Control:
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	func set_counts(p_filled: int, p_total: int) -> void:
-		if p_filled == filled and p_total == total and custom_minimum_size.x > 0.0:
+		var px: int = ReadableUI.px(14)
+		if p_filled == filled and p_total == total and px == _num_px and custom_minimum_size.x > 0.0:
 			return
+		_num_px = px
 		filled = p_filled
 		total = maxi(p_total, 0)
 		var w: float = (pip * (2.2 if bars else 1.0) + 7.0) * total
 		if meter:
-			w = METER_W + 20.0
+			w = METER_W + _num_px + 6.0
 		custom_minimum_size = Vector2(maxf(w, 1.0), pip + 4.0)
 		queue_redraw()
 
@@ -234,8 +237,8 @@ class Pips extends Control:
 		if meter:
 			var font: Font = get_theme_default_font()
 			var cy: float = size.y * 0.5
-			draw_string(font, Vector2(0, cy + 5.0), str(filled), HORIZONTAL_ALIGNMENT_RIGHT, 15.0, 14, col)
-			var track := Rect2(20.0, cy - 2.0, METER_W, 4.0)
+			draw_string(font, Vector2(0, cy + 5.0 + (_num_px - 14) * 0.36), str(filled), HORIZONTAL_ALIGNMENT_RIGHT, _num_px + 1.0, _num_px, col)
+			var track := Rect2(_num_px + 6.0, cy - 2.0, METER_W, 4.0)
 			draw_rect(track, Color(col, 0.22))
 			if total > 0 and filled > 0:
 				draw_rect(Rect2(track.position, Vector2(METER_W * clampf(float(filled) / float(total), 0.0, 1.0), 4.0)), col)

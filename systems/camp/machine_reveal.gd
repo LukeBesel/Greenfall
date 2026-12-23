@@ -70,7 +70,7 @@ func _ready() -> void:
 	_label = Label3D.new()
 	_label.text = label_text
 	_label.font_size = 40
-	_label.pixel_size = 0.006
+	_label.pixel_size = 0.006 * Settings.text_factor()
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.no_depth_test = true
 	_label.outline_size = 10

@@ -285,8 +285,8 @@ func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: fl
 			continue
 		if o.text == text and o.global_position.distance_to(pos) < 4.0:
 			return
-		if o.global_position.distance_to(pos + OrbitUp.up(pos) * lift) < 0.55 * maxf(size, o.scale.x):
-			lift += 0.55 * maxf(size, o.scale.x)
+		if o.global_position.distance_to(pos + OrbitUp.up(pos) * lift) < 0.55 * Settings.text_factor() * maxf(size, o.scale.x):
+			lift += 0.55 * Settings.text_factor() * maxf(size, o.scale.x)
 	pos += OrbitUp.up(pos) * lift
 	var l: Label3D = _texts[_text_idx]
 	_text_idx = (_text_idx + 1) % _texts.size()
@@ -299,6 +299,7 @@ func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: fl
 	pos = _clear_of_hud(pos, rise)
 	l.global_position = pos
 	l.scale = Vector3.ONE * size
+	l.pixel_size = 0.006 * Settings.text_factor()
 	l.modulate.a = 0.0
 	l.visible = true
 	var tw: Tween = create_tween()
@@ -511,6 +512,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		_heavy_ring.quaternion = Quaternion(SphereGrid.frame(pos.normalized()))
 	_heavy_ring.scale = Vector3(radius, 0.04, radius)
 	_heavy_label.global_position = pos + up * (radius + 0.9)
+	_heavy_label.pixel_size = 0.006 * Settings.text_factor()
 	_heavy_label.text = TranslationServer.translate("Needs Lift %d") % need
 	heavy_node.visible = true
 	_heavy_left = HEAVY_HOLD_S
