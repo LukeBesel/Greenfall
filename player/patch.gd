@@ -1510,7 +1510,14 @@ func _at_bay_controls() -> bool:
 
 ## The spots where E is the station's, whatever Lumi carries or has at his feet.
 func _at_controls() -> bool:
-	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self)
+	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
+
+
+## A marked build spot (a far base's Workbench, Locker, Bot Bay, the first rocket) that can be paid
+## for now. From its rim a bale can still be handled, as at the outposts.
+func _at_build_spot() -> bool:
+	var ia := world.get("interactables") as Interactables if world else null
+	return ia != null and ia.at_build(global_position, up(), PICKUP_RANGE - 0.25)
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
