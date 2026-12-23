@@ -1120,7 +1120,7 @@ msgstr "水深（米）"
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "N"
-msgstr "北"
+msgstr ""
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1274,17 +1274,17 @@ msgstr "一指宽"
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "E"
-msgstr "东"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "S"
-msgstr "南"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "W"
-msgstr "西"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
@@ -17189,179 +17189,179 @@ msgstr "特殊模块"
 
 #: data/planet_words.json:all
 msgid "First Green Ground"
-msgstr "第一片绿意"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "25 Thriving hexes anywhere on this planet."
-msgstr "这颗星球上任意地方的 25 个繁茂六角格。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Reach 25 Thriving hexes across one planet."
-msgstr "让一颗星球上的 25 个六角格达到繁茂。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Sell bales at the scale."
-msgstr "在磅秤上卖掉捆包。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Clean new hexes for Parts, and sell bales."
-msgstr "清理新的六角格获取零件，再卖掉捆包。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Scoop metal for Parts, and sell bales."
-msgstr "收集金属获取零件，再卖掉捆包。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Press bales. Your Haul Bug sells them."
-msgstr "压好捆包。Haul Bug 会卖掉它们。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Build the Request Board for paid jobs."
-msgstr "建造委托板，接有报酬的工作。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Claim paid jobs. Sort Pure bales with the press."
-msgstr "完成有报酬的委托。用压机压出纯净捆包。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
-msgstr "同样的价钱，提升最多。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {interact} to pick up. Finish selling for +%d."
-msgstr "完美！按{interact}拿起。完成销售后额外获得%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
-msgstr "出现对勾时按{cube}。做出一个完美捆包可多得%d，卖出%d个后领取。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Sell one more for +%d."
-msgstr "完美！按{cube}打包。再卖一个，额外获得%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Finish selling for +%d."
-msgstr "完美！按{cube}打包。完成销售后额外获得%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr "胸舱装满时自动压成捆包。自己动手压出的完美捆包还是更值钱。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to get paid."
-msgstr "Lumi 为线圈供能。扔进一个捆包就能拿到报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Two coils burn bales faster and pay more."
-msgstr "双线圈烧捆包更快，赚得也更多。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A hotter chamber gets more from each bale."
-msgstr "炉膛更热，每个捆包的收获更多。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A fusion core gets the most from each bale."
-msgstr "聚变核心能让每个捆包的收获达到最多。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Dump trash here to pay for a bigger chest."
-msgstr "在这里倒垃圾赚钱，换个更大的胸舱。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Start small, Lumi. Every load in the bin pays."
-msgstr "从小事做起，Lumi。每倒一次垃圾都有报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Empty your chest at the bin to get paid."
-msgstr "把胸舱里的垃圾倒进垃圾桶，领取报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Carry bales to the scale by the bin. Three of them pay well."
-msgstr "把捆包搬到垃圾桶旁边的磅秤上。三个捆包就能赚不少。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Claim your pay at the workbench. Open Requests."
-msgstr "在工作台打开“委托”，领取报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Request for pay"
-msgstr "有报酬的委托"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Waiting for money and Parts."
-msgstr "等待资金和零件。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 1,000 in total from what you sell."
-msgstr "靠卖东西总共赚到 1,000。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 100,000 in total from what you sell."
-msgstr "靠卖东西总共赚到 100,000。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 1,000,000 in total from what you sell."
-msgstr "靠卖东西总共赚到 1,000,000。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every piece you pick up is one less on this planet."
-msgstr "你每捡起一件，这颗星球上的垃圾就少一件。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The bin pays for every load of trash."
-msgstr "每倒一次垃圾，垃圾桶都会付报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The scale weighs your bale, recycles it and pays you."
-msgstr "磅秤会称出捆包的重量，把它回收，再付你报酬。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Big trash is worth the most. It takes strong arms."
-msgstr "大件垃圾最值钱。得有强壮的手臂才搬得动。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Big machines cost a great deal."
-msgstr "大机器要花很多钱。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Your robots turn trash into income while you do other things."
-msgstr "你忙别的事情时，机器人会把垃圾变成收入。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every strong base keeps its part of the planet clean."
-msgstr "每一座强大的基地都能让星球的一片地方保持干净。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
-msgstr "一只垃圾甲虫。朝它扔垃圾能得到奖励，也可以直接走开。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Start automatic orders at any Bot Bay on this planet."
-msgstr "在这颗星球的任意机器人舱启动自动生产。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "{robot} is working. The first new robot here in three hundred years."
-msgstr "{robot} 在干活了。三百年来这里的第一台新机器人。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every planet has its own colours under the trash. Let's see what these are."
-msgstr "每颗星球在垃圾下都有自己的颜色。我们来看看这里是什么颜色。"
+msgstr ""
 
 #: data/planet_words.json:ochre
 msgid "Shade Yard"
-msgstr "遮阴基地"
+msgstr ""
 
 #: data/planet_words.json:tidewell
 msgid "Harbour Yard"
-msgstr "海港基地"
+msgstr ""
 
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
-msgstr "融雪基地"
+msgstr ""
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
-msgstr "锻造基地"
+msgstr ""
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
@@ -25734,7 +25734,7 @@ msgstr "在 Rime 上寻找一件纪念品"
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].short data/planets/tidewell/route.json:objectives[tw_keepsake].short
 msgid "Find a keepsake"
-msgstr "找到一件纪念品"
+msgstr "寻找一件纪念品"
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].desc
 msgid "Someone called Drill Camp home. One of their things is under the trash."
@@ -25750,11 +25750,11 @@ msgstr "营地门边刻着“TOMAS”。Lumi，看看他有没有留下什么。
 
 #: data/planets/rime/route.json:objectives[rime_research3].text data/planets/tidewell/route.json:objectives[tw_research3].text
 msgid "Finish three research projects"
-msgstr "完成 3 个研究项目"
+msgstr "完成 3 项研究"
 
 #: data/planets/rime/route.json:objectives[rime_research3].short data/planets/tidewell/route.json:objectives[tw_research3].short
 msgid "3 research projects"
-msgstr "3 个研究项目"
+msgstr "3 项研究"
 
 #: data/planets/rime/route.json:objectives[rime_research3].desc
 msgid "Workbench, Research tab. A project runs on while you clean."
@@ -25858,11 +25858,11 @@ msgstr "他们一直钻到这颗卫星温暖的内核，一船一船地卖掉。
 
 #: data/planets/rime/route.json:objectives[rime_research8].text data/planets/tidewell/route.json:objectives[tw_research8].text
 msgid "Finish eight research projects"
-msgstr "完成 8 个研究项目"
+msgstr "完成 8 项研究"
 
 #: data/planets/rime/route.json:objectives[rime_research8].short data/planets/tidewell/route.json:objectives[tw_research8].short
 msgid "8 research projects"
-msgstr "8 个研究项目"
+msgstr "8 项研究"
 
 #: data/planets/rime/route.json:objectives[rime_research8].desc
 msgid "Workbench, Research tab. Keep one running while you fly."
@@ -27176,125 +27176,26 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
 
-#~ msgid "Clean 3% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 3%"
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
 
-#~ msgid "Tidewell to 3%"
-#~ msgstr "Tidewell 到 3%"
+#~ msgid "Build the Robot Nursery in the Build tab first."
+#~ msgstr "先在“建造”页签建好机器人苗圃。"
 
-#~ msgid "Clean 5% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 5%"
+#~ msgid "Want a bot that builds bots? Look in Build → Machines."
+#~ msgstr "想要一台会造机器人的机器人吗？看看“建造 → 机器”吧。"
 
-#~ msgid "Tidewell to 5%"
-#~ msgstr "Tidewell 到 5%"
+#~ msgid "Story"
+#~ msgstr "故事"
 
-#~ msgid "Clean 7% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 7%"
+#~ msgid "Yard"
+#~ msgstr "院子"
 
-#~ msgid "Tidewell to 7%"
-#~ msgstr "Tidewell 到 7%"
+#~ msgid "BUILT  %d"
+#~ msgstr "已建造  %d"
 
-#~ msgid "Clean 3% of Rime"
-#~ msgstr "把 Rime 清理到 3%"
-
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "把 Rime 清理到 10%"
-
-#~ msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-#~ msgstr "快到一颗卫星的十分之一了，Lumi。我数了两遍。这里的夜很长。"
-
-#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-#~ msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
-
-#~ msgid "The outer islands are awake, and Rime is on the chart."
-#~ msgstr "外围的岛屿都已唤醒，星图上也有了 Rime。"
-
-#~ msgid "One twentieth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "岛屿的二十分之一。从驳船上能看到浅滩正在变绿。"
-
-#~ msgid "Clean 9% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 9%"
-
-#~ msgid "Tidewell to 9%"
-#~ msgstr "Tidewell 到 9%"
-
-#~ msgid "Clean 12% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 12%"
-
-#~ msgid "Tidewell to 12%"
-#~ msgstr "Tidewell 达到 12%"
-
-#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
-#~ msgstr "继续清理任意基地附近的六角格。达到 15% 即可开启 Rime。"
-
-#~ msgid "Clean 15% of Tidewell"
-#~ msgstr "把 Tidewell 清理到 15%"
-
-#~ msgid "Tidewell to 15%"
-#~ msgstr "Tidewell 达到 15%"
-
-#~ msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-#~ msgstr "清理最后几个标记的六角格。Rime 会开放，但这里的岛屿仍然需要你。"
-
-#~ msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-#~ msgstr "百分之十五。剩下的交给队伍就行。Lumi，我在挖泥船的日志里发现了点东西。关于 Rime。"
-
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "把 Ochre 清理到 15%"
-
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre 到 15%"
-
-#~ msgid "All eight bases are awake, and WREN has a fix on the call."
-#~ msgstr "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
-
-#~ msgid "Clean 5% of Ochre"
-#~ msgstr "把 Ochre 清理到 5%"
-
-#~ msgid "Ochre to 5%"
-#~ msgstr "Ochre 到 5%"
-
-#~ msgid "Clean 8% of Ochre"
-#~ msgstr "把 Ochre 清理到 8%"
-
-#~ msgid "Ochre to 8%"
-#~ msgstr "Ochre 达到 8%"
-
-#~ msgid "Clean 11% of Ochre"
-#~ msgstr "把 Ochre 清理到 11%"
-
-#~ msgid "Ochre to 11%"
-#~ msgstr "Ochre 达到 11%"
-
-#~ msgid "Wake Tern Rocks"
-#~ msgstr "唤醒燕鸥礁"
-
-#~ msgid "Fly to Tern Rocks and light the Tern Light."
-#~ msgstr "飞到燕鸥礁，点亮燕鸥灯。"
-
-#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-#~ msgstr "光秃秃的礁石上，一盏小灯。为了一个能安心落脚的地方，海鸟愿意飞越整片大洋。"
-
-#~ msgid "Wake the Sunk Pier"
-#~ msgstr "唤醒沉没的栈桥"
-
-#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
-#~ msgstr "飞到沉没的栈桥，清理栈桥烟囱。"
-
-#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-#~ msgstr "鱼儿没了动静，罐头厂也就关了门。没过多久，栈桥就塌进了海里。"
-
-#~ msgid "Wake Far Rig"
-#~ msgstr "唤醒远海平台"
-
-#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-#~ msgstr "飞到远海平台，唤醒远海起重机。这是 Tidewell 的最后一座基地。"
-
-#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-#~ msgstr "Corran 的最后一座平台。他们走时没有关掉它，也没有人回来关。"
-
-#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
+#~ msgid "Distance rolled"
+#~ msgstr "行驶距离"
 
 #~ msgid "The Cradle is home."
 #~ msgstr "Cradle号到家了。"
@@ -27307,6 +27208,9 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 
 #~ msgid "Your crews are still tending the worlds below."
 #~ msgstr "你的队伍还在照料下方的星球。"
+
+#~ msgid "Build the Locker in the Build tab, then open it in the yard."
+#~ msgstr "在“建造”页签建好储物柜，然后在院子里打开它。"
 
 #~ msgid "Credits"
 #~ msgstr "制作人员"
@@ -27329,50 +27233,8 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "%s [color=#%s]by %s[/color]"
 #~ msgstr "%s [color=#%s]作者：%s[/color]"
 
-#~ msgid "Where: Wherever trash is still piled up."
-#~ msgstr "出没：垃圾还堆着的地方。"
-
-#~ msgid "Sell three bales for Ice"
-#~ msgstr "卖掉三个捆包换冰"
-
-#~ msgid "Clean 5% of Rime"
-#~ msgstr "把 Rime 清理到 5%"
-
-#~ msgid "Run two Frost Plows"
-#~ msgstr "运行 2 台 Frost Plow"
-
-#~ msgid "Two Frost Plows"
-#~ msgstr "2 台 Frost Plow"
-
-#~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
-#~ msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
-
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "找到 Verdance 上全部 29 件奇物。"
-
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "找到全部六件荒野奇物。"
-
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "造访三种不同生物群系中的荒野基地。"
-
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
-
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
-
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
-
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
-
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
-
-#~ msgid "Distance rolled"
-#~ msgstr "行驶距离"
+#~ msgid "Build the %s first (Build tab)"
+#~ msgstr "先建造%s（“建造”页签）"
 
 #~ msgid "Roll 1 km."
 #~ msgstr "行驶 1 公里。"
@@ -27383,6 +27245,18 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Roll 10 km."
 #~ msgstr "行驶 10 公里。"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "找到 Verdance 上全部 29 件奇物。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "找到全部六件荒野奇物。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "造访三种不同生物群系中的荒野基地。"
+
+#~ msgid "Where: Wherever trash is still piled up."
+#~ msgstr "出没：垃圾还堆着的地方。"
+
 #~ msgid "Swift Treads"
 #~ msgstr "疾行履带"
 
@@ -27392,17 +27266,14 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
 #~ msgstr "Lumi 等级 30。挂在履带上的黄铜铃铛。每次颠簸都会叮当作响。"
 
-#~ msgid "Tread Speed"
-#~ msgstr "履带速度"
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "你签下的第一份委托。笔顶有一片小小的叶子。"
 
-#~ msgid "Lumi rolls faster."
-#~ msgstr "Lumi 跑得更快。"
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
 
-#~ msgid "Jets under the treads. Lumi floats across lakes."
-#~ msgstr "履带下面的喷口。Lumi 能飘过湖面。"
-
-#~ msgid "It lies on the water off your first base. Follow the marker and press E."
-#~ msgstr "它就停在你第一座基地外的水面上。跟着标记走，然后按 E。"
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "委托完成。去工作台领取。"
@@ -27413,29 +27284,35 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Contract fulfilled. The board's lit up green."
 #~ msgstr "委托达成。面板亮绿灯了。"
 
-#~ msgid "At the depot's signal tower, press E."
-#~ msgstr "在仓库的信号塔旁按 E。"
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
 
-#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
-#~ msgstr "在卡车驿站 OH-7，走到老卡车前面按 E。"
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
 
-#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
-#~ msgstr "在矿渣沙丘，到小卡车旁边的每只箱子前按 E。"
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdance 的城镇里还有几台旧电视在闪烁。去调好它们。"
 
-#~ msgid "At Spring Terraces, press E at each pot beside the truck."
-#~ msgstr "在泉水梯田，到卡车旁边的每个花盆前按 E。"
+#~ msgid "Workbench, Build tab. Then WREN can talk to you."
+#~ msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
 
-#~ msgid "Press E at each round bed in front of the old truck."
-#~ msgstr "到老卡车前面的每个圆形花坛旁按 E。"
+#~ msgid "Build tab. He lights the dark and finds missed trash."
+#~ msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
 
-#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-#~ msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "在工作台的“建造”页签选择机器人舱。"
 
-#~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
-#~ msgstr "工作台，“升级”页签。在这片寸草不生的地方，建起一座花园院子。"
+#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
+#~ msgstr "机架修复完毕。在工作台的“建造 → 机器”中可以找到机器人制造机。"
 
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "按住 %s 扔垃圾  ·  %d/2"
+#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
+#~ msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
+
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "海图边缘，Corran 的最后一座平台。"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "轧钢厂的吊车还能用。清理钢卷堆场，启动吊车。"
@@ -27551,8 +27428,23 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Clear the street and light the canteen sign again."
 #~ msgstr "清理街道，让食堂的招牌重新亮起来。"
 
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "一片漂浮的四叶草。稀有：必须由机器人发现。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "捡垃圾时的稀有发现（扫描能力强的机器人）"
+
 #~ msgid "The miners' head office. Its big reactor has the last power we need."
 #~ msgstr "矿工们的总部。那里的大反应堆有我们还缺的最后一份电力。"
+
+#~ msgid "Tread Speed"
+#~ msgstr "履带速度"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumi 跑得更快。"
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "履带下面的喷口。Lumi 能飘过湖面。"
 
 #~ msgid "Clean 15% of Anvil"
 #~ msgstr "把 Anvil 清理到 15%"
@@ -27572,116 +27464,26 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
 
-#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
-#~ msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
-
 #~ msgid "Clean 10% of Ochre"
 #~ msgstr "把 Ochre 清理到 10%"
 
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
 
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "要完成 Verdance 最后3%的修复，需要用到 Rime 的这座信标。"
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "把 Ochre 清理到 15%"
 
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "要让 Verdance 的修复进度超过90%，需要用到 Anvil 的熔炉热能。"
+#~ msgid "Clean 2% of Rime"
+#~ msgstr "把 Rime 清理到 2%"
 
-#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-#~ msgstr "CD 藏在北码头、Corran 平台和矿石驳船。"
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "把 Rime 清理到 10%"
 
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
+#~ msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+#~ msgstr "快到一颗卫星的十分之一了，Lumi。我数了两遍。这里的夜很长。"
 
-#~ msgid "An old station off the route. Wake it for Parts."
-#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
-
-#~ msgid "An old station off the route. Wake it for Ice."
-#~ msgstr "航线之外的一座旧站点。唤醒它可以获得冰。"
-
-#~ msgid "An old station off the route. Wake it for parts."
-#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
-
-#~ msgid "Build the Robot Nursery in the Build tab first."
-#~ msgstr "先在“建造”页签建好机器人苗圃。"
-
-#~ msgid "Want a bot that builds bots? Look in Build → Machines."
-#~ msgstr "想要一台会造机器人的机器人吗？看看“建造 → 机器”吧。"
-
-#~ msgid "Story"
-#~ msgstr "故事"
-
-#~ msgid "Yard"
-#~ msgstr "院子"
-
-#~ msgid "BUILT  %d"
-#~ msgstr "已建造  %d"
-
-#~ msgid "Build the Locker in the Build tab, then open it in the yard."
-#~ msgstr "在“建造”页签建好储物柜，然后在院子里打开它。"
-
-#~ msgid "Build the %s first (Build tab)"
-#~ msgstr "先建造%s（“建造”页签）"
-
-#~ msgid "Workbench, Build tab. Then WREN can talk to you."
-#~ msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
-
-#~ msgid "Build tab. He lights the dark and finds missed trash."
-#~ msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
-
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "在工作台的“建造”页签选择机器人舱。"
-
-#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
-#~ msgstr "机架修复完毕。在工作台的“建造 → 机器”中可以找到机器人制造机。"
-
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "敲响浮标上的钟，整片大海都能听见。这是出发前的最后一站。"
-
-#~ msgid "One more base. The boats here steered home by a bell."
-#~ msgstr "还差一座基地。这里的船以前是跟着钟声回家的。"
-
-#~ msgid "The bell is ringing, and Rime is on the chart."
-#~ msgstr "钟声响起来了，Rime 也标在了海图上。"
-
-#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
-#~ msgstr "工作台，“建造”页签。没有它，WREN 联系不到 Tidewell。"
-
-#~ msgid "The tower is in the workbench's Build tab."
-#~ msgstr "信号塔在工作台的“建造”页签里。"
-
-#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
-#~ msgstr "岛上的人在每个码头都放着音乐。在你去过的基地周围找找看。"
-
-#~ msgid "Wake Pim's Hill"
-#~ msgstr "唤醒 Pim 的小山"
-
-#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
-#~ msgstr "飞到 Pim 的小山，唤醒山顶水泵。从山顶能看到整座港口。"
-
-#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
-#~ msgstr "那座小山漂来过一封瓶中信。写信的 Pim 才九岁。我们去看看 Pim 当时能看到什么。"
-
-#~ msgid "Wake the Old Ferry Dock"
-#~ msgstr "唤醒旧渡口"
-
-#~ msgid "Wake the Ferry Dock"
-#~ msgstr "唤醒渡口"
-
-#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
-#~ msgstr "飞到旧渡口，唤醒渡口起重机。"
-
-#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
-#~ msgstr "渡船以前开往这片海上的每座岛。时刻表还贴在墙上。"
-
-#~ msgid "Wake Kelp Shallows"
-#~ msgstr "唤醒海带浅滩"
-
-#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
-#~ msgstr "飞到海带浅滩，唤醒海带桅杆。"
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "海图边缘，Corran 的最后一座平台。"
+#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+#~ msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
 
 #~ msgid "Clean 10% of Tidewell"
 #~ msgstr "把 Tidewell 清理到 10%"
@@ -27692,11 +27494,68 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
 #~ msgstr "岛屿已经清理了十分之一。从驳船上能看见浅滩渐渐变绿。"
 
+#~ msgid "Clean 12% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 12%"
+
+#~ msgid "Tidewell to 12%"
+#~ msgstr "Tidewell 达到 12%"
+
 #~ msgid "Clean 14% of Tidewell"
 #~ msgstr "把 Tidewell 清理到 14%"
 
 #~ msgid "Tidewell to 14%"
 #~ msgstr "Tidewell 达到 14%"
+
+#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
+#~ msgstr "继续清理任意基地附近的六角格。达到 15% 即可开启 Rime。"
+
+#~ msgid "Clean 15% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 15%"
+
+#~ msgid "Tidewell to 15%"
+#~ msgstr "Tidewell 达到 15%"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "清理最后几个标记六角格，打开通往 Rime 的路。"
+
+#~ msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+#~ msgstr "百分之十五。剩下的交给队伍就行。Lumi，我在挖泥船的日志里发现了点东西。关于 Rime。"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "把 Rime 清理到 3%"
+
+#~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
+#~ msgstr "工作台的“建造”页签。看看你的队伍在其他星球上过得怎么样。"
+
+#~ msgid "At the workbench, choose the Telescope in the Build tab."
+#~ msgstr "在工作台的“建造”页签里选择望远镜。"
+
+#~ msgid "Recycle 20 bales"
+#~ msgstr "回收 20 个捆包"
+
+#~ msgid "Clean 5% of Rime"
+#~ msgstr "把 Rime 清理到 5%"
+
+#~ msgid "Sell three bales for Ice"
+#~ msgstr "卖掉三个捆包换冰"
+
+#~ msgid "Run two Frost Plows"
+#~ msgstr "运行 2 台 Frost Plow"
+
+#~ msgid "Two Frost Plows"
+#~ msgstr "2 台 Frost Plow"
+
+#~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
+
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
+
+#~ msgid "An old station off the route. Wake it for Ice."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得冰。"
+
+#~ msgid "An old station off the route. Wake it for parts."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "唤醒全部六座基地，达成离开 Verdance 的目标。"

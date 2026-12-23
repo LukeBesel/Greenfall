@@ -1120,7 +1120,7 @@ msgstr "水深（メートル）"
 #: planet/planets/tidewell/lost_chart.gd:776 planet/planets/tidewell/lost_chart_card.gd:100 planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "N"
-msgstr "北"
+msgstr ""
 
 #: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4419
 #: story/objectives.gd:4491 story/waypoint_badge.gd:121
@@ -1274,17 +1274,17 @@ msgstr "指1本"
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "E"
-msgstr "東"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "S"
-msgstr "南"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:466
 msgctxt "compass"
 msgid "W"
-msgstr "西"
+msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:566
 msgid "The hair line isn't on what the note describes yet."
@@ -17189,179 +17189,179 @@ msgstr "特殊モジュール"
 
 #: data/planet_words.json:all
 msgid "First Green Ground"
-msgstr "はじめての緑"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "25 Thriving hexes anywhere on this planet."
-msgstr "この惑星のどこかで繁栄ヘックス25個。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Reach 25 Thriving hexes across one planet."
-msgstr "ひとつの惑星で繁栄ヘックスを25個にする。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Sell bales at the scale."
-msgstr "はかりでベールを売ろう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Clean new hexes for Parts, and sell bales."
-msgstr "新しいヘックスを片付けてパーツを手に入れ、ベールを売ろう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Scoop metal for Parts, and sell bales."
-msgstr "金属を集めてパーツを入手し、ベールを売ろう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Press bales. Your Haul Bug sells them."
-msgstr "ベールを作ろう。Haul Bugが売ってくれるよ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Build the Request Board for paid jobs."
-msgstr "依頼ボードを作って、報酬のある仕事を受けよう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Claim paid jobs. Sort Pure bales with the press."
-msgstr "報酬のある依頼をこなそう。プレスでピュアベールを作れる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
-msgstr "値段に対していちばん効果が大きい。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {interact} to pick up. Finish selling for +%d."
-msgstr "パーフェクト！{interact}で拾おう。売り終えたら+%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
-msgstr "チェックで{cube}。パーフェクトなら%d加算。受け取りは%d個売った後。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Sell one more for +%d."
-msgstr "パーフェクト！{cube}で圧縮。あと1個売れば+%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Finish selling for +%d."
-msgstr "パーフェクト！{cube}で圧縮。売り終えたら+%d。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、価値は高い。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to get paid."
-msgstr "Lumiがコイルに電力を送る。ベールを入れて報酬をもらおう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Two coils burn bales faster and pay more."
-msgstr "2つのコイルでベールを速く燃やし、もっと稼げる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A hotter chamber gets more from each bale."
-msgstr "高温で燃やすと、ベール1個からもっと多くを取り出せる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A fusion core gets the most from each bale."
-msgstr "核融合コアで、ベール1個から最大限に取り出す。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Dump trash here to pay for a bigger chest."
-msgstr "ここにゴミを入れて稼ぎ、収納を大きくしよう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Start small, Lumi. Every load in the bin pays."
-msgstr "小さく始めよう、Lumi。ゴミ箱に入れるたびに報酬がもらえるよ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Empty your chest at the bin to get paid."
-msgstr "ゴミ箱で収納を空にして報酬をもらおう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Carry bales to the scale by the bin. Three of them pay well."
-msgstr "ベールをゴミ箱のそばのはかりへ運んで。3個あればいい稼ぎになるよ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Claim your pay at the workbench. Open Requests."
-msgstr "作業台の「依頼」で報酬を受け取ろう。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Request for pay"
-msgstr "報酬のある依頼"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Waiting for money and Parts."
-msgstr "お金とパーツを待っている。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 1,000 in total from what you sell."
-msgstr "売り上げで合計1,000稼ぐ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 100,000 in total from what you sell."
-msgstr "売り上げで合計100,000稼ぐ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Earn 1,000,000 in total from what you sell."
-msgstr "売り上げで合計1,000,000稼ぐ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every piece you pick up is one less on this planet."
-msgstr "ひとつ拾うたびに、この惑星のゴミがひとつ減る。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The bin pays for every load of trash."
-msgstr "ゴミ箱は、ゴミを入れるたびに報酬をくれる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "The scale weighs your bale, recycles it and pays you."
-msgstr "はかりがベールを量ってリサイクルし、報酬をくれる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Big trash is worth the most. It takes strong arms."
-msgstr "大きなゴミほど価値が高い。持ち上げるには強い腕がいる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Big machines cost a great deal."
-msgstr "大きな機械は、とても高い。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Your robots turn trash into income while you do other things."
-msgstr "ほかのことをしている間も、ロボットがゴミを稼ぎに変えてくれる。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every strong base keeps its part of the planet clean."
-msgstr "強い基地は、それぞれ惑星の受け持ちの場所をきれいに保つ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
-msgstr "ゴミ虫だ。ゴミを投げれば報酬が手に入るよ。そのまま離れてもいい。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Start automatic orders at any Bot Bay on this planet."
-msgstr "この惑星のどのボットベイでも自動製造を始められるよ。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "{robot} is working. The first new robot here in three hundred years."
-msgstr "{robot} が働いている。ここで三百年ぶりの、新しいロボット。"
+msgstr ""
 
 #: data/planet_words.json:all
 msgid "Every planet has its own colours under the trash. Let's see what these are."
-msgstr "どの惑星にも、ゴミの下に自分の色がある。ここの色を見てみよう。"
+msgstr ""
 
 #: data/planet_words.json:ochre
 msgid "Shade Yard"
-msgstr "日かげヤード"
+msgstr ""
 
 #: data/planet_words.json:tidewell
 msgid "Harbour Yard"
-msgstr "みなとヤード"
+msgstr ""
 
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
-msgstr "雪どけヤード"
+msgstr ""
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
-msgstr "かじ場ヤード"
+msgstr ""
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
@@ -27176,125 +27176,26 @@ msgstr "マングローブを植えた日は、雨だった。最後の船は、
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "育った姿は見られないと、みんな知っていたんだ。きみは見たよね、{name}。"
 
-#~ msgid "Clean 3% of Tidewell"
-#~ msgstr "Tidewellの3%をきれいにする"
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "%s長押しでゴミを投げる  ·  %d/2"
 
-#~ msgid "Tidewell to 3%"
-#~ msgstr "Tidewell 3%"
+#~ msgid "Build the Robot Nursery in the Build tab first."
+#~ msgstr "先に「建造」タブでロボットの苗床を建てよう。"
 
-#~ msgid "Clean 5% of Tidewell"
-#~ msgstr "Tidewellの5%をきれいにする"
+#~ msgid "Want a bot that builds bots? Look in Build → Machines."
+#~ msgstr "ロボットを作るロボットが欲しい？「建造 → 機械」を見てね。"
 
-#~ msgid "Tidewell to 5%"
-#~ msgstr "Tidewell 5%"
+#~ msgid "Story"
+#~ msgstr "ストーリー"
 
-#~ msgid "Clean 7% of Tidewell"
-#~ msgstr "Tidewellの7%をきれいにする"
+#~ msgid "Yard"
+#~ msgstr "庭"
 
-#~ msgid "Tidewell to 7%"
-#~ msgstr "Tidewell 7%"
+#~ msgid "BUILT  %d"
+#~ msgstr "建造済み  %d"
 
-#~ msgid "Clean 3% of Rime"
-#~ msgstr "Rimeの3%をきれいにする"
-
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "Rimeの10%をきれいにする"
-
-#~ msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
-#~ msgstr "もうすぐ月の10分の1だよ、Lumi。2回数えた。ここは夜が長いからね。"
-
-#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-#~ msgstr "目印のヘックスを片づけよう。15%になればAnvilへ飛べる。"
-
-#~ msgid "The outer islands are awake, and Rime is on the chart."
-#~ msgstr "外の島々が目を覚まし、星図にRimeが載った。"
-
-#~ msgid "One twentieth of the islands. You can see the shallows going green from the barge."
-#~ msgstr "島々の20分の1。運搬船から、浅瀬が緑になっていくのが見えるよ。"
-
-#~ msgid "Clean 9% of Tidewell"
-#~ msgstr "Tidewellの9%をきれいにする"
-
-#~ msgid "Tidewell to 9%"
-#~ msgstr "Tidewell 9%"
-
-#~ msgid "Clean 12% of Tidewell"
-#~ msgstr "Tidewellの12%をきれいにする"
-
-#~ msgid "Tidewell to 12%"
-#~ msgstr "Tidewellを12%に"
-
-#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
-#~ msgstr "どの基地の近くでもヘックスを片づけ続けよう。15%でRimeへの道が開く。"
-
-#~ msgid "Clean 15% of Tidewell"
-#~ msgstr "Tidewellの15%を片づける"
-
-#~ msgid "Tidewell to 15%"
-#~ msgstr "Tidewellを15%に"
-
-#~ msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-#~ msgstr "印のついた最後のヘックスを片づけよう。Rimeへの道が開くけれど、この島々にはまだきみが必要だ。"
-
-#~ msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-#~ msgstr "15パーセント。あとはクルーに任せられる。Lumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。"
-
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "Ochreの15%をきれいにする"
-
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre 15%"
-
-#~ msgid "All eight bases are awake, and WREN has a fix on the call."
-#~ msgstr "8つの基地がすべて目を覚まし、WRENが呼びかけの場所を突き止めた。"
-
-#~ msgid "Clean 5% of Ochre"
-#~ msgstr "Ochreの5%をきれいにする"
-
-#~ msgid "Ochre to 5%"
-#~ msgstr "Ochre 5%"
-
-#~ msgid "Clean 8% of Ochre"
-#~ msgstr "Ochreの8%をきれいにする"
-
-#~ msgid "Ochre to 8%"
-#~ msgstr "Ochreを8%に"
-
-#~ msgid "Clean 11% of Ochre"
-#~ msgstr "Ochreの11%をきれいにする"
-
-#~ msgid "Ochre to 11%"
-#~ msgstr "Ochreを11%に"
-
-#~ msgid "Wake Tern Rocks"
-#~ msgstr "アジサシ岩を起こす"
-
-#~ msgid "Fly to Tern Rocks and light the Tern Light."
-#~ msgstr "アジサシ岩へ飛んで、アジサシの灯りをともそう。"
-
-#~ msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-#~ msgstr "裸の岩に小さな灯り。安心して降りられる場所があれば、海鳥は大きな海も越えてくる。"
-
-#~ msgid "Wake the Sunk Pier"
-#~ msgstr "沈んだ桟橋を起こす"
-
-#~ msgid "Fly to the Sunk Pier and clear the Pier Stack."
-#~ msgstr "沈んだ桟橋へ飛んで、桟橋の煙突を片づけよう。"
-
-#~ msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-#~ msgstr "魚が静かになったころ、缶詰工場は閉まった。桟橋が海に落ちたのは、そのすぐあと。"
-
-#~ msgid "Wake Far Rig"
-#~ msgstr "沖のリグを起こす"
-
-#~ msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
-#~ msgstr "沖のリグへ飛んで、沖のクレーンを起こそう。Tidewellで最後の基地だ。"
-
-#~ msgid "Corran's last rig. They left it running and nobody came back to switch it off."
-#~ msgstr "Corranの最後のリグ。動かしたまま置いていかれて、止めに戻る人もいなかった。"
-
-#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
-#~ msgstr "Verdanceの町では、古いテレビがまだちらついている。チューニングしよう。"
+#~ msgid "Distance rolled"
+#~ msgstr "走った距離"
 
 #~ msgid "The Cradle is home."
 #~ msgstr "Cradle号は帰ってきた。"
@@ -27307,6 +27208,9 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 
 #~ msgid "Your crews are still tending the worlds below."
 #~ msgstr "仲間たちは今も星々を守っているよ。"
+
+#~ msgid "Build the Locker in the Build tab, then open it in the yard."
+#~ msgstr "「建造」タブでロッカーを建て、庭で開こう。"
 
 #~ msgid "Credits"
 #~ msgstr "クレジット"
@@ -27329,50 +27233,8 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "%s [color=#%s]by %s[/color]"
 #~ msgstr "%s [color=#%s]作者：%s[/color]"
 
-#~ msgid "Where: Wherever trash is still piled up."
-#~ msgstr "場所：ゴミがまだ積もっているところ。"
-
-#~ msgid "Sell three bales for Ice"
-#~ msgstr "ベールを3個売って氷をもらう"
-
-#~ msgid "Clean 5% of Rime"
-#~ msgstr "Rimeの5%をきれいにする"
-
-#~ msgid "Run two Frost Plows"
-#~ msgstr "Frost Plowを2台稼働させる"
-
-#~ msgid "Two Frost Plows"
-#~ msgstr "Frost Plow 2台"
-
-#~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
-#~ msgstr "ボットベイでもう1台作ろう。旅立ったあとも働きつづけてくれる。"
-
-#~ msgid "Find all 29 curiosities on Verdance."
-#~ msgstr "Verdanceの珍品29個をすべて見つける。"
-
-#~ msgid "Find all six wilderness curiosities."
-#~ msgstr "荒野の珍品6つをすべて見つける。"
-
-#~ msgid "Visit wilderness bases in three different biomes."
-#~ msgstr "3つの異なるバイオームで荒野の基地を訪れる。"
-
-#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
-#~ msgstr "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。"
-
-#~ msgid "Ten contracts done. Every box ticked, every box green."
-#~ msgstr "依頼を10件達成。どの項目もチェック済み、どの項目も緑。"
-
-#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
-#~ msgstr "依頼25件。王冠は曲がった缶。それでもかぶる。"
-
-#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
-#~ msgstr "ふわふわ浮かぶ四つ葉のクローバー。レア：ロボットが見つける必要がある。"
-
-#~ msgid "Rare salvage find (robots with a good Scan)"
-#~ msgstr "レアな回収品（スキャン性能の高いロボット）"
-
-#~ msgid "Distance rolled"
-#~ msgstr "走った距離"
+#~ msgid "Build the %s first (Build tab)"
+#~ msgstr "先に%sを建てよう（「建造」タブ）"
 
 #~ msgid "Roll 1 km."
 #~ msgstr "1 km走る。"
@@ -27383,6 +27245,18 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "Roll 10 km."
 #~ msgstr "10 km走る。"
 
+#~ msgid "Find all 29 curiosities on Verdance."
+#~ msgstr "Verdanceの珍品29個をすべて見つける。"
+
+#~ msgid "Find all six wilderness curiosities."
+#~ msgstr "荒野の珍品6つをすべて見つける。"
+
+#~ msgid "Visit wilderness bases in three different biomes."
+#~ msgstr "3つの異なるバイオームで荒野の基地を訪れる。"
+
+#~ msgid "Where: Wherever trash is still piled up."
+#~ msgstr "場所：ゴミがまだ積もっているところ。"
+
 #~ msgid "Swift Treads"
 #~ msgstr "快速キャタピラ"
 
@@ -27392,17 +27266,14 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
 #~ msgstr "Lumiレベル30。キャタピラにつける真ちゅうの鈴。でこぼこのたびにチリンと鳴る。"
 
-#~ msgid "Tread Speed"
-#~ msgstr "キャタピラの速さ"
+#~ msgid "Your first contract signed. The pen has a tiny leaf on top."
+#~ msgstr "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。"
 
-#~ msgid "Lumi rolls faster."
-#~ msgstr "Lumiが速く走る。"
+#~ msgid "Ten contracts done. Every box ticked, every box green."
+#~ msgstr "依頼を10件達成。どの項目もチェック済み、どの項目も緑。"
 
-#~ msgid "Jets under the treads. Lumi floats across lakes."
-#~ msgstr "キャタピラの下のジェット。Lumiが湖の上を浮いて進める。"
-
-#~ msgid "It lies on the water off your first base. Follow the marker and press E."
-#~ msgstr "最初の拠点の沖に浮かんでいるよ。マーカーをたどって、Eを押そう。"
+#~ msgid "Twenty-five contracts. The crown is a bent can. You wear it anyway."
+#~ msgstr "依頼25件。王冠は曲がった缶。それでもかぶる。"
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "依頼達成。作業台で受け取ろう。"
@@ -27413,29 +27284,35 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "Contract fulfilled. The board's lit up green."
 #~ msgstr "依頼完了。ボードが緑に光った。"
 
-#~ msgid "At the depot's signal tower, press E."
-#~ msgstr "資材置き場の信号塔でEを押そう。"
+#~ msgid "Verdance needs this beacon from Rime for its final 3%."
+#~ msgstr "Verdanceの最後の3%を復元するには、Rimeのこのビーコンが必要。"
 
-#~ msgid "At Truck Stop OH-7, press E in front of the old truck."
-#~ msgstr "トラック休憩所OH-7で、古いトラックの前に立ってEを押そう。"
+#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
+#~ msgstr "Verdanceの再生率を90%より上げるには、Anvilの炉の熱が必要。"
 
-#~ msgid "At Slag Dunes, press E at each crate beside the little truck."
-#~ msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつEを押そう。"
+#~ msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+#~ msgstr "Verdanceの町では、古いテレビがまだちらついている。チューニングしよう。"
 
-#~ msgid "At Spring Terraces, press E at each pot beside the truck."
-#~ msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつEを押そう。"
+#~ msgid "Workbench, Build tab. Then WREN can talk to you."
+#~ msgstr "作業台の建造タブ。建てるとWRENと話せるようになる。"
 
-#~ msgid "Press E at each round bed in front of the old truck."
-#~ msgstr "古いトラックの前にある丸い花壇で、ひとつずつEを押そう。"
+#~ msgid "Build tab. He lights the dark and finds missed trash."
+#~ msgstr "建造タブ。暗いところを照らして、見落としたゴミを見つけてくれる。"
 
-#~ msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-#~ msgstr "9つの島が目を覚ましたよ、Lumi。港の無線は、まだ「誰かいますか」と聞いている。帰って、教えてあげよう。"
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "作業台の「建造」タブでボットベイを選ぼう。"
 
-#~ msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
-#~ msgstr "作業台の「アップグレード」タブ。何も育たなかったこの場所に、庭のあるヤードを。"
+#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
+#~ msgstr "フレーム修理完了。ボットファブリケーターは作業台の「建造 → 機械」にあります。"
 
-#~ msgid "Hold %s to toss scrap  ·  %d/2"
-#~ msgstr "%s長押しでゴミを投げる  ·  %d/2"
+#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
+#~ msgstr "トラックに最後の飛行に使う燃料がある。起こせばOchre全域でベールの値段が上がるよ。"
+
+#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
+#~ msgstr "鐘付きブイを鳴らせば、海じゅうに響き渡る。出発前の最後の立ち寄り先だよ。"
+
+#~ msgid "Corran's last rig, at the edge of the charts."
+#~ msgstr "海図の端にあるCorran最後のリグ。"
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "工場のクレーンはまだ動くよ。コイル置き場を片づけて起動しよう。"
@@ -27551,8 +27428,23 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "Clear the street and light the canteen sign again."
 #~ msgstr "通りを片づけて、食堂の看板にもう一度明かりをともそう。"
 
+#~ msgid "A four-leaf clover that floats. Rare: a robot has to spot one."
+#~ msgstr "ふわふわ浮かぶ四つ葉のクローバー。レア：ロボットが見つける必要がある。"
+
+#~ msgid "Rare salvage find (robots with a good Scan)"
+#~ msgstr "レアな回収品（スキャン性能の高いロボット）"
+
 #~ msgid "The miners' head office. Its big reactor has the last power we need."
 #~ msgstr "採掘者たちの本社。大きな原子炉に、最後に必要な電力がある。"
+
+#~ msgid "Tread Speed"
+#~ msgstr "キャタピラの速さ"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumiが速く走る。"
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "キャタピラの下のジェット。Lumiが湖の上を浮いて進める。"
 
 #~ msgid "Clean 15% of Anvil"
 #~ msgstr "Anvilの15%をきれいにする"
@@ -27572,116 +27464,26 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 #~ msgstr "目印のヘックスを仕上げよう。帰るには5つの星すべてをきれいにしないと。"
 
-#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
-#~ msgstr "トラックに最後の飛行に使う燃料がある。起こせばOchre全域でベールの値段が上がるよ。"
-
 #~ msgid "Clean 10% of Ochre"
 #~ msgstr "Ochreの10%をきれいにする"
 
 #~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
 #~ msgstr "また泉が湧いてるよ、Lumi。あの風力ポンプがあれば、帰りの飛行に必要な電力を補えそうだ。"
 
-#~ msgid "Verdance needs this beacon from Rime for its final 3%."
-#~ msgstr "Verdanceの最後の3%を復元するには、Rimeのこのビーコンが必要。"
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Ochreの15%をきれいにする"
 
-#~ msgid "Verdance needs Anvil's forge heat to recover beyond 90%."
-#~ msgstr "Verdanceの再生率を90%より上げるには、Anvilの炉の熱が必要。"
+#~ msgid "Clean 2% of Rime"
+#~ msgstr "Rimeの2%をきれいにする"
 
-#~ msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-#~ msgstr "CDは北の岸壁、Corranのリグ、鉱石運搬船に隠されている。"
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "Rimeの10%をきれいにする"
 
-#~ msgid "Clear the last few marked hexes to open the way to Rime."
-#~ msgstr "残りの目印のヘックスを片づけて、Rimeへの道を開こう。"
+#~ msgid "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here."
+#~ msgstr "もうすぐ月の10分の1だよ、Lumi。2回数えた。ここは夜が長いからね。"
 
-#~ msgid "An old station off the route. Wake it for Parts."
-#~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"
-
-#~ msgid "An old station off the route. Wake it for Ice."
-#~ msgstr "ルートから外れた古い基地。起こすと氷が手に入る。"
-
-#~ msgid "An old station off the route. Wake it for parts."
-#~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"
-
-#~ msgid "Build the Robot Nursery in the Build tab first."
-#~ msgstr "先に「建造」タブでロボットの苗床を建てよう。"
-
-#~ msgid "Want a bot that builds bots? Look in Build → Machines."
-#~ msgstr "ロボットを作るロボットが欲しい？「建造 → 機械」を見てね。"
-
-#~ msgid "Story"
-#~ msgstr "ストーリー"
-
-#~ msgid "Yard"
-#~ msgstr "庭"
-
-#~ msgid "BUILT  %d"
-#~ msgstr "建造済み  %d"
-
-#~ msgid "Build the Locker in the Build tab, then open it in the yard."
-#~ msgstr "「建造」タブでロッカーを建て、庭で開こう。"
-
-#~ msgid "Build the %s first (Build tab)"
-#~ msgstr "先に%sを建てよう（「建造」タブ）"
-
-#~ msgid "Workbench, Build tab. Then WREN can talk to you."
-#~ msgstr "作業台の建造タブ。建てるとWRENと話せるようになる。"
-
-#~ msgid "Build tab. He lights the dark and finds missed trash."
-#~ msgstr "建造タブ。暗いところを照らして、見落としたゴミを見つけてくれる。"
-
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "作業台の「建造」タブでボットベイを選ぼう。"
-
-#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
-#~ msgstr "フレーム修理完了。ボットファブリケーターは作業台の「建造 → 機械」にあります。"
-
-#~ msgid "Ring the bell buoy and the whole sea hears it. The last stop before we can leave."
-#~ msgstr "鐘付きブイを鳴らせば、海じゅうに響き渡る。出発前の最後の立ち寄り先だよ。"
-
-#~ msgid "One more base. The boats here steered home by a bell."
-#~ msgstr "基地はあとひとつ。ここの船は鐘の音を頼りに帰ってきたんだ。"
-
-#~ msgid "The bell is ringing, and Rime is on the chart."
-#~ msgstr "鐘が鳴り、Rimeが海図に載った。"
-
-#~ msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
-#~ msgstr "作業台の建造タブ。これがないとWRENの声はTidewellに届かない。"
-
-#~ msgid "The tower is in the workbench's Build tab."
-#~ msgstr "塔は作業台の建造タブにある。"
-
-#~ msgid "Islanders kept music at every quay. Look round the bases you have visited."
-#~ msgstr "島の人たちは、どの岸壁にも音楽を置いていた。行ったことのある基地のまわりを探そう。"
-
-#~ msgid "Wake Pim's Hill"
-#~ msgstr "Pimの丘を起こす"
-
-#~ msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
-#~ msgstr "Pimの丘へ飛んで、丘のポンプを起こそう。上から港がすっかり見える。"
-
-#~ msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
-#~ msgstr "あの丘から、びんに入った手紙が届いた。Pimは9歳。Pimに何が見えていたのか、見に行こう。"
-
-#~ msgid "Wake the Old Ferry Dock"
-#~ msgstr "古い渡し場を起こす"
-
-#~ msgid "Wake the Ferry Dock"
-#~ msgstr "渡し場を起こす"
-
-#~ msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
-#~ msgstr "古い渡し場へ飛んで、渡し場のクレーンを起こそう。"
-
-#~ msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
-#~ msgstr "渡し船はこの海のすべての島を回っていた。時刻表がまだ壁に貼ってある。"
-
-#~ msgid "Wake Kelp Shallows"
-#~ msgstr "海藻の浅瀬を起こす"
-
-#~ msgid "Fly to Kelp Shallows and wake the Kelp Mast."
-#~ msgstr "海藻の浅瀬へ飛んで、海藻のマストを起こそう。"
-
-#~ msgid "Corran's last rig, at the edge of the charts."
-#~ msgstr "海図の端にあるCorran最後のリグ。"
+#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+#~ msgstr "目印のヘックスを片づけよう。15%になればAnvilへ飛べる。"
 
 #~ msgid "Clean 10% of Tidewell"
 #~ msgstr "Tidewellの10%を片づける"
@@ -27692,11 +27494,68 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "One tenth of the islands. You can see the shallows going green from the barge."
 #~ msgstr "島々の十分の一だね。はしけから浅瀬が緑になっていくのが見えるよ。"
 
+#~ msgid "Clean 12% of Tidewell"
+#~ msgstr "Tidewellの12%をきれいにする"
+
+#~ msgid "Tidewell to 12%"
+#~ msgstr "Tidewellを12%に"
+
 #~ msgid "Clean 14% of Tidewell"
 #~ msgstr "Tidewellの14%をきれいにする"
 
 #~ msgid "Tidewell to 14%"
 #~ msgstr "Tidewellを14%に"
+
+#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
+#~ msgstr "どの基地の近くでもヘックスを片づけ続けよう。15%でRimeへの道が開く。"
+
+#~ msgid "Clean 15% of Tidewell"
+#~ msgstr "Tidewellの15%を片づける"
+
+#~ msgid "Tidewell to 15%"
+#~ msgstr "Tidewellを15%に"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "残りの目印のヘックスを片づけて、Rimeへの道を開こう。"
+
+#~ msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+#~ msgstr "15パーセント。あとはクルーに任せられる。Lumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Rimeの3%をきれいにする"
+
+#~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
+#~ msgstr "作業台の「建造」タブ。ほかの惑星にいるクルーの様子を見てみよう。"
+
+#~ msgid "At the workbench, choose the Telescope in the Build tab."
+#~ msgstr "作業台の「建造」タブで望遠鏡を選ぼう。"
+
+#~ msgid "Recycle 20 bales"
+#~ msgstr "ベールを20個リサイクルする"
+
+#~ msgid "Clean 5% of Rime"
+#~ msgstr "Rimeの5%をきれいにする"
+
+#~ msgid "Sell three bales for Ice"
+#~ msgstr "ベールを3個売って氷をもらう"
+
+#~ msgid "Run two Frost Plows"
+#~ msgstr "Frost Plowを2台稼働させる"
+
+#~ msgid "Two Frost Plows"
+#~ msgstr "Frost Plow 2台"
+
+#~ msgid "Build another at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "ボットベイでもう1台作ろう。旅立ったあとも働きつづけてくれる。"
+
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"
+
+#~ msgid "An old station off the route. Wake it for Ice."
+#~ msgstr "ルートから外れた古い基地。起こすと氷が手に入る。"
+
+#~ msgid "An old station off the route. Wake it for parts."
+#~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"
 
 #~ msgid "Wake all six bases and reach Verdance's departure goal."
 #~ msgstr "6つの基地すべてを目覚めさせ、Verdanceの出発条件を満たそう。"
