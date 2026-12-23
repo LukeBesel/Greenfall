@@ -212,13 +212,15 @@ func _feed_player(d: Vector3) -> void:
 		if bin:
 			Pace.try_dump(patch, bin.global_position, Pace.BIN_RADIUS, bin)
 		else:
-			Pace.try_dump(patch, global_position, pad_radius, null, mouth_world())
+			var paid: float = Pace.try_dump(patch, global_position, pad_radius, null, mouth_world())
 			# [v9a] Goal audit: the beam for "empty your chest" stands on the bin's body, 3.3 m off the
 			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
 			if _chute:
-				Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS, null, mouth_world())
+				paid += Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS, null, mouth_world())
 				if not Pace.dump_allowed():
 					Pace.bin_refused_hint(patch, bin_world())
+			if paid > 0.0 and _fire:
+				get_tree().create_timer(LOOSE_FALL_S, false).timeout.connect(_fire.burn)
 
 
 func _swallow(cube: JunkCube) -> void:
@@ -259,6 +261,7 @@ func _swallow(cube: JunkCube) -> void:
 	tw.tween_callback(_finish_intake.bind(cube))
 
 
+const LOOSE_FALL_S: float = 0.34  # an emptied chest's scraps reach the fire (FeelFx.loose_sold)
 const LIFT_T: float = 0.37  # the share of the throw spent going up
 const LIP_CLEAR_M: float = 0.205
 
@@ -301,6 +304,8 @@ func _cash(cube: JunkCube) -> void:
 func _finish_intake(cube: JunkCube) -> void:
 	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
+	if _fire:
+		_fire.burn()
 	if _ram and not Settings.reduced_motion:  # [camp] the compactor presses each bale
 		var tw := create_tween()
 		tw.tween_property(_ram, "position:y", 1.35, 0.08)
@@ -312,6 +317,14 @@ func _finish_intake(cube: JunkCube) -> void:
 
 var _ram: Node3D  # level 4+: the compactor ram plate (bobs as a bale goes in)
 var _body_level: int = 0
+var _fire: BinFire
+
+
+## Lumi charges the bin's energy cells and the fire comes up: the last beat of placing it, and of
+## each upgrade. `delay`: seconds until the body has risen.
+func power_up(delay: float = 0.6) -> void:
+	if _fire:
+		_fire.power_up(patch, delay)
 
 
 func _on_bin_changed(l: int) -> void:
@@ -323,6 +336,7 @@ func _on_bin_changed(l: int) -> void:
 	Audio.play_machine("clunk", self, 0.7, -2.0)
 	_chute.scale = Vector3(1, 0.05, 1)
 	create_tween().tween_property(_chute, "scale", Vector3.ONE, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	power_up()
 
 
 func _build_body(l: int) -> void:
@@ -357,6 +371,8 @@ func _build_bin_art(l: int) -> Vector3:
 	fill.position = (b["fill"] as Array)[0]
 	fill.scale = (b["fill"] as Array)[1]
 	root.add_child(fill)
+	_fire = BinFire.make(l, float(b["mouth_y"]), (root.get_node("Hearth") as MeshInstance3D).material_override as StandardMaterial3D)
+	root.add_child(_fire)
 	# [yard] labels are kit decals on the body now (images, never 3D text)
 	_mouth_y = float(b["mouth_y"])
 	_chute_mouth = _chute.position + Vector3(0, _mouth_y, 0)
