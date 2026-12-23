@@ -13,6 +13,7 @@ extends Node3D
 ## boats brought in, finds: [k..] and beach: [..] (wind_shore.gd)}. The card counts GameState.stats
 ## tw_wind_warn, tw_wind_1 to 5 (units of the island in hand), tw_wind_watch, tw_wind_shore, tw_wind_lamp.
 
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const DIR: String = "res://planet/planets/tidewell/"
 const STATE: String = "tw_wind"
 const WARN: String = "tw_wind_warn"
@@ -63,6 +64,9 @@ func _process(delta: float) -> void:
 	_wait = POLL_S
 	if GameState.flags.get(ANSWERED, false) and not GameState.flags.has(STATE):
 		_skip()  # an older save whose story is over
+		return
+	if mail != null and mail.left_out:
+		_skip()
 		return
 	if mail == null or not mail.ready_ or purpose() == null:
 		return
@@ -186,6 +190,7 @@ func _skip() -> void:
 	for i: int in rows().size():
 		GameState.stats["tw_wind_%d" % (i + 1)] = units()
 	GameState.stats[SHORE] = 99
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 

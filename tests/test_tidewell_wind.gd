@@ -39,6 +39,7 @@ class Here extends Run:
 
 class Mail extends Node3D:
 	var ready_: bool = true
+	var left_out: bool = false
 	var hubs: Array[Vector3] = []
 	var lane := {"radius": 2387.0}
 	var flying: bool = false
@@ -213,6 +214,17 @@ func test_a_save_that_has_answered_has_the_wind_behind_it() -> void:
 		if str(d.get("part", "")) == "wind":
 			assert_gte(int(GameState.stats.get(d["key"], 0)), int(d["target"]), d["id"])
 	assert_false(GameState.flags.has(Run.STATE))
+	assert_false(run.is_processing())
+
+
+func test_without_a_mail_round_the_wind_is_left_out_too() -> void:
+	var run := _run()
+	run.mail.left_out = true
+	run.mail.ready_ = false
+	run._process(1.0)
+	for d: Dictionary in _route():
+		if str(d.get("part", "")) == "wind":
+			assert_gte(int(GameState.stats.get(d["key"], 0)), int(d["target"]), d["id"])
 	assert_false(run.is_processing())
 
 
