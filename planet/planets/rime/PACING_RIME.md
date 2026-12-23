@@ -89,9 +89,10 @@ and ten robots in that time.
 - **"Clean 25 hexes" is now 400** (`rime_hex25`). The landing crew passes 25 at minute 9, a quarter
   of an hour before the step is reached. At 400 the bot had still passed it (502 by base 3); it is
   harmless, but a count step this late will always be done already.
+  **Dropped later the same day** (story follow-up): the step is gone from the card and its id is
+  retired, since it could never be a real step.
 
-New English strings that need translating: "Clean 5% of Rime", "Clean 400 hexes on Rime",
-"Clean 400 hexes".
+New English string: "Clean 5% of Rime" (translated in the six languages with the rest of Rime's card).
 
 ## The card, step by step
 

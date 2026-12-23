@@ -419,7 +419,40 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave"], k + " is a key systems/story_arc.gd reads")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps"],
+				k + " is a key systems/story_arc.gd or story/planet_steps.gd reads")
+
+
+## "steps": {"hub_wake_3": {"why": "..."}}: Rime's own line for a generated base step
+## (PlanetSteps._by_planet; without one the card shows the shared line for every base).
+func test_every_base_and_rocket_step_has_its_own_line() -> void:
+	var steps: Dictionary = _json("story.json").get("steps", {})
+	var made: Array = _ids(PlanetSteps.steps_for(PLANET))
+	var said: Dictionary = {}
+	for id: String in steps:
+		assert_true(made.has(id), id + " is a step the game makes for Rime: %s" % [made])
+		assert_true(steps[id] is Dictionary and (steps[id] as Dictionary).keys() == ["why"], id + " holds one why line")
+		var why: String = str((steps[id] as Dictionary).get("why", ""))
+		_clean(why, id)
+		assert_lte(why.length(), LINE_MAX, "%s fits the bar (%d): %s" % [id, why.length(), why])
+		assert_false(said.has(why), "said once: " + why)
+		said[why] = true
+	for id: String in made:
+		if id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"):
+			assert_true(steps.has(id), id + " has Rime's own line")
+	# The rocket lines count bases: they must say what data/rockets.json gives.
+	for id: String in steps:
+		if not id.begins_with("rocket_tier_"):
+			continue
+		var tier: int = int(id.get_slice("_", 2))
+		var keeps: int = RocketTiers.hub_limit(tier - 1)
+		var word: String = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][keeps]
+		assert_true(str(steps[id].why).to_lower().contains(word), "%s says the %d bases the smaller rocket keeps" % [id, keeps])
+		var next: Dictionary = {}
+		for e: Dictionary in HubPlan.entries(PLANET):
+			if int(e["order"]) == keeps + 1:
+				next = e
+		assert_true(str(steps[id].why).contains(str(next.get("name", "?"))), "%s names the base it is for" % id)
 
 
 func test_nothing_is_said_twice_across_the_files() -> void:
@@ -438,6 +471,8 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 	for k: String in ["arrive", "leave"]:
 		for l: Variant in st.get(k, []):
 			all.append(str(l))
+	for id: String in st.get("steps", {}):
+		all.append(str(st["steps"][id]["why"]))
 	for l: String in all:
 		assert_false(said.has(l), "said once: " + l)
 		said[l] = true

@@ -133,7 +133,11 @@ func test_percent_steps_fit_the_measured_climb() -> void:
 	assert_true(str(_step("rime_pipes").get("text", "")).contains("%d%%" % roundi(pipes * 100.0)), "the card says the percent it asks for")
 
 
-func test_the_hex_step_is_not_done_on_arrival() -> void:
-	var s: Dictionary = _step("rime_hex25")
-	assert_gt(int(s.get("target", 0)), HEXES_AT_BASE_3, "the hex step asks for more than the crew has cleaned by base 3")
-	assert_true(str(s.get("text", "")).contains(str(int(s.get("target", 0)))), "the card says the number it asks for")
+## "Clean 400 hexes on Rime" (rime_hex25) was dropped: the arrival crew had cleaned 322 hexes by base
+## 3 and 502 when the step showed, so it was always done on arrival. A count step after the landing
+## cannot be a real step for a crew this size; the percent steps carry the middle of the card.
+func test_no_hex_count_step_after_the_landing() -> void:
+	for s: Dictionary in _json(DIR + "route.json").get("objectives", []):
+		assert_ne(str(s.get("id", "")), "rime_hex25", "the retired id is not used again")
+		if str(s.get("key", "")) == "hexes_cleaned":
+			assert_lt(int(s.get("target", 0)), 10, "%s: only the landing step counts hexes (the crew has %d by base 3)" % [str(s.get("id", "")), HEXES_AT_BASE_3])

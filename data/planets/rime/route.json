@@ -1,5 +1,5 @@
 {
-  "_doc": "[rime-story] Rime's own card (story/planet_steps.gd own_chain; same shape as data/chains/tidewell.json). Lumi lands with the crew, tools and research of Verdance, Ochre and Tidewell (data/homeward.json rime arrival), so nothing is taught again: the card gets WREN her tower, names Rime's money (Ice), fits the Heater, builds Rime's own robot (the Frost Plow) and follows the steam and the old heat pipes from base to base, to 15% of the base areas clean, where Anvil opens. {\"hub\": k} is base k's generated steps (a rocket upgrade first when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} is every main-path base not placed yet. IDs are permanent save keys: rime_camp, rime_pipes and rime_exit are named in story/objectives.gd (the landing count and the survey flights) and tests; `tower` is the id the shared tower code answers to. rime_plow carries needs_bench 2, so a bench without its Bots tab shows the hint and the Bot Bay's price instead of a dead row. goals is the card after the story steps (data/goals.json shape): things to aim for once Anvil is open.",
+  "_doc": "[rime-story] Rime's own card (story/planet_steps.gd own_chain; same shape as data/chains/tidewell.json). Lumi lands with the crew, tools and research of Verdance, Ochre and Tidewell (data/homeward.json rime arrival), so nothing is taught again: the card gets WREN her tower, names Rime's money (Ice), fits the Heater, builds Rime's own robot (the Frost Plow) and follows the steam and the old heat pipes from base to base, to 15% of the base areas clean, where Anvil opens. {\"hub\": k} is base k's generated steps (a rocket upgrade first when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} is every main-path base not placed yet. IDs are permanent save keys: rime_camp, rime_pipes and rime_exit are named in story/objectives.gd (the landing count and the survey flights) and tests; `tower` is the id the shared tower code answers to. rime_plow carries needs_bench 2, so a bench without its Bots tab shows the hint and the Bot Bay's price instead of a dead row. goals is the card after the story steps (data/goals.json shape): things to aim for once Anvil is open. The count step rime_hex25 (\"Clean 400 hexes on Rime\") was dropped on 23 Dec 2026: the landing crew had always passed it before it showed (PACING_RIME.md). Its id is retired: never use it for another step.",
   "objectives": [
     {"id": "rime_camp", "text": "Clean 3 hexes on Rime", "type": "stat", "key": "hexes_cleaned", "target": 3,
      "desc": "Follow the marker. Pick up all the trash in each hex.",
@@ -30,10 +30,6 @@
      "type": "robot", "key": "frost_plow", "target": 1, "needs_bench": 2,
      "lines": ["A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."]},
     {"hub": 3},
-    {"id": "rime_hex25", "text": "Clean 400 hexes on Rime", "short": "Clean 400 hexes",
-     "desc": "Clean ground near a base keeps its crew busy when you fly on.",
-     "type": "stat", "key": "hexes_cleaned", "target": 400,
-     "lines": ["There's moss under this frost, Lumi. It only wanted the trash off."]},
     {"hub": 4},
     {"id": "rime_pipes", "text": "Clean 5% of Rime", "type": "planet_pct", "target": 0.05,
      "desc": "Clean marked hexes near any base. Your robots help too.",

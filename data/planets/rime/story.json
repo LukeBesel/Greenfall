@@ -6,5 +6,15 @@
   "question": "Every mine memo is signed by a head office. Where is it?",
   "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
   "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.", "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."],
-  "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."]
+  "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."],
+  "steps": {
+    "hub_wake_2": {"why": "The pump house is full of spare Parts. A crew here can keep the springs clear."},
+    "hub_wake_3": {"why": "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."},
+    "rocket_tier_2": {"why": "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."},
+    "hub_wake_4": {"why": "Light the lamp again, Lumi. Then your crew can find the lake in the dark."},
+    "hub_wake_5": {"why": "The works still has its tools, Lumi. Wake it and the Parts are ours."},
+    "rocket_tier_3": {"why": "Five bases is all this rocket can supply. The Borehole needs a bigger one."},
+    "hub_wake_6": {"why": "The miners never collected their last pay. It is still in the winder house."},
+    "hub_wake_7": {"why": "Someone meant to come back for these seedlings. We can keep them warm instead."}
+  }
 }
