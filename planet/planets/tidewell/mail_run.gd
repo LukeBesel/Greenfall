@@ -38,6 +38,7 @@ var cfg: Dictionary = {}
 var lane: RefCounted
 var boat: Node3D
 var ready_: bool = false
+var left_out: bool = false       # there is no round on this sea: the later chapters are out too
 
 var _world: Node
 var _grid: SphereGrid
@@ -151,6 +152,7 @@ func _keep() -> void:
 ## An older save that has answered the radio already, or a sea without a way: the mail is out.
 func _skip() -> void:
 	_laying = false
+	left_out = true
 	GameState.stats[BOAT_STEP] = 1
 	for leg: int in legs():
 		GameState.stats[key_of(leg)] = spots_of(leg) + 1
@@ -569,9 +571,9 @@ func _part(def: Dictionary) -> Node:
 	return parts.get(str(def.get("part", "")))
 
 
-## The round is over: Lumi leaves the wheel by himself.
+## The round is over: Lumi leaves the wheel by himself, if he is at it.
 func go_ashore() -> void:
-	_ashore = true
+	_ashore = boat.aboard
 
 
 ## The base to fly to when Lumi is far from the boat (-1: no flight).

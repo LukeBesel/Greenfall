@@ -550,11 +550,11 @@ msgstr "太重了：需要举升力 %d。去工作台升级吧。"
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "这里装不下了。按 [%s] 压一个捆包。"
 
-#: core/pace.gd:315
+#: core/pace.gd:316
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:408 tools/walk_opening.gd:543
+#: core/pace.gd:409 tools/walk_opening.gd:543
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "垃圾桶现在只收捆包。按 [%s] 压一个，放到磅秤上。"
 
@@ -768,7 +768,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按 {interact}。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4391
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4394
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -920,19 +920,19 @@ msgstr "挂上吊钩"
 msgid "That one goes on later."
 msgstr "那一块要晚点再装。"
 
-#: planet/planets/tidewell/grove_run.gd:335
+#: planet/planets/tidewell/grove_run.gd:336
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"
 
-#: planet/planets/tidewell/grove_run.gd:454
+#: planet/planets/tidewell/grove_run.gd:455
 msgid "%s   load the young mangroves"
 msgstr "%s   装上红树苗"
 
-#: planet/planets/tidewell/grove_run.gd:455
+#: planet/planets/tidewell/grove_run.gd:456
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   挂上哈多先生的帽子"
 
-#: planet/planets/tidewell/grove_run.gd:466
+#: planet/planets/tidewell/grove_run.gd:467
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
 
@@ -1131,8 +1131,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4457
-#: story/objectives.gd:4529 story/waypoint_badge.gd:121
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4460
+#: story/objectives.gd:4532 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d 米"
 
@@ -1405,35 +1405,35 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:346
+#: planet/planets/tidewell/mail_run.gd:348
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:347
+#: planet/planets/tidewell/mail_run.gd:349
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:347
+#: planet/planets/tidewell/mail_run.gd:349
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:433
+#: planet/planets/tidewell/mail_run.gd:435
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:438
+#: planet/planets/tidewell/mail_run.gd:440
 msgid "%s   raise the bell buoy"
 msgstr "%s   立起钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:449
+#: planet/planets/tidewell/mail_run.gd:451
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:449
+#: planet/planets/tidewell/mail_run.gd:451
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:518
+#: planet/planets/tidewell/mail_run.gd:520
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -1647,122 +1647,214 @@ msgstr "“替我跟灯塔说声晚安。”"
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
 
-#: planet/planets/tidewell/song_run.gd:352
+#: planet/planets/tidewell/song_run.gd:440
 msgid "%s   read the page in the buoy"
 msgstr "%s   读浮标里的那一页"
 
-#: planet/planets/tidewell/song_run.gd:358
+#: planet/planets/tidewell/song_run.gd:446
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   绑住钟舌"
 
-#: planet/planets/tidewell/song_run.gd:374
+#: planet/planets/tidewell/song_run.gd:467
 msgid "%s   put the whale log in the box"
 msgstr "%s   把鲸鱼日志放进箱子"
 
-#: planet/planets/tidewell/song_run.gd:437
+#: planet/planets/tidewell/song_run.gd:535
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "一个黑黑的东西，比船还大。它呼了口气，然后就不见了。"
 
-#: planet/planets/tidewell/song_run.gd:438
+#: planet/planets/tidewell/song_run.gd:536
 msgid "There it is again. It pulls something behind it."
 msgstr "它又出现了。身后拖着什么东西。"
 
-#: planet/planets/tidewell/song_run.gd:438
+#: planet/planets/tidewell/song_run.gd:536
 msgid "It is tired. It hardly comes up any more."
 msgstr "它累了，几乎不再浮上来了。"
 
-#: planet/planets/tidewell/song_run.gd:514
+#: planet/planets/tidewell/song_run.gd:616
 msgid "Take the wheel of the mail boat."
 msgstr "去掌邮船的舵。"
 
-#: planet/planets/tidewell/song_run.gd:517
+#: planet/planets/tidewell/song_run.gd:619
 msgid "An old buoy from the school. There is a page in it."
 msgstr "学校的旧浮标。里面有一页纸。"
 
-#: planet/planets/tidewell/song_run.gd:519
+#: planet/planets/tidewell/song_run.gd:621
 msgid "It has to be over there. Follow the marker."
 msgstr "一定就在那边。跟着标记走。"
 
-#: planet/planets/tidewell/song_run.gd:521
+#: planet/planets/tidewell/song_run.gd:623
 msgid "Very loud now. It is right here somewhere."
 msgstr "现在很响了。就在这附近。"
 
-#: planet/planets/tidewell/song_run.gd:523
+#: planet/planets/tidewell/song_run.gd:625
 msgid "The song is getting louder."
 msgstr "歌声越来越响了。"
 
-#: planet/planets/tidewell/song_run.gd:524
+#: planet/planets/tidewell/song_run.gd:626
 msgid "The song is getting quieter. Turn the boat."
 msgstr "歌声越来越轻了。掉转船头。"
 
-#: planet/planets/tidewell/song_run.gd:525 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:627 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "一边航行一边听。水面的波纹来自歌声那边。"
 
-#: planet/planets/tidewell/song_run.gd:528
+#: planet/planets/tidewell/song_run.gd:630
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "它害怕船。等它再浮上来，然后慢慢靠近。"
 
-#: planet/planets/tidewell/song_run.gd:530
+#: planet/planets/tidewell/song_run.gd:632
 msgid "It drags the nets on. Stay beside it."
 msgstr "它拖着渔网往前游。待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:531
+#: planet/planets/tidewell/song_run.gd:633
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "把船慢慢靠到它身边，割断渔网。"
 
-#: planet/planets/tidewell/song_run.gd:535
+#: planet/planets/tidewell/song_run.gd:636
+msgid "It lies there all alone. Go back to it."
+msgstr "它孤零零地待在那里。回到它身边吧。"
+
+#: planet/planets/tidewell/song_run.gd:638
+msgid "It breathes. Stay close."
+msgstr "它在呼吸。待在它身边。"
+
+#: planet/planets/tidewell/song_run.gd:639
+msgid "Trash is drifting toward the whale. Catch it with the bow."
+msgstr "垃圾正朝鲸鱼漂去。用船头拦住它。"
+
+#: planet/planets/tidewell/song_run.gd:642
+msgid "Look at the water."
+msgstr "看看水面。"
+
+#: planet/planets/tidewell/song_run.gd:644
+msgid "Fish! Sail to the shoal and go round it."
+msgstr "有鱼！开到鱼群那里，绕着它转。"
+
+#: planet/planets/tidewell/song_run.gd:645
+msgid "Sail round and round the fish, so that they bunch up."
+msgstr "绕着鱼一圈又一圈地开，让它们聚拢起来。"
+
+#: planet/planets/tidewell/song_run.gd:648
 msgid "It can't hear where you are. Go back to it."
 msgstr "它听不见你在哪里。回到它身边去。"
 
-#: planet/planets/tidewell/song_run.gd:537
+#: planet/planets/tidewell/song_run.gd:650
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "它不肯从垃圾里游过去。用船头清出一条路。"
 
-#: planet/planets/tidewell/song_run.gd:539
-msgid "The bell frightens it. Tie the clapper."
-msgstr "钟声吓到它了。把钟舌绑住。"
-
-#: planet/planets/tidewell/song_run.gd:540 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:653 planet/planets/tidewell/song_run.gd:661 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "慢慢在前面开。它会跟着船。"
 
-#: planet/planets/tidewell/song_run.gd:542 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
-msgid "The last bit, out to deep water. It is right behind you."
-msgstr "最后一段，开到深水去。它就在你身后。"
-
-#: planet/planets/tidewell/song_run.gd:542
+#: planet/planets/tidewell/song_run.gd:655 planet/planets/tidewell/song_run.gd:663
 msgid "Listen."
 msgstr "听。"
 
-#: planet/planets/tidewell/song_run.gd:598
+#: planet/planets/tidewell/song_run.gd:657
+msgid "That is where it calls from. Sound the horn."
+msgstr "呼唤声就是从那里传来的。鸣响汽笛吧。"
+
+#: planet/planets/tidewell/song_run.gd:658
+msgid "It has to be over there. Point the bow at the marker."
+msgstr "一定在那边。把船头对准标记。"
+
+#: planet/planets/tidewell/song_run.gd:658
+msgid "Something calls back. Turn the bow until the dial is full."
+msgstr "有什么在回应。转动船头，直到表盘填满。"
+
+#: planet/planets/tidewell/song_run.gd:660
+msgid "The bell frightens it. Tie the clapper."
+msgstr "钟声吓到它了。把钟舌绑住。"
+
+#: planet/planets/tidewell/song_run.gd:663 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+msgid "The last bit, out to deep water. It is right behind you."
+msgstr "最后一段，开到深水去。它就在你身后。"
+
+#: planet/planets/tidewell/song_run.gd:727
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "太快了。船一冲过去，它就躲到水下。"
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:785
 msgid "Wait until it comes up."
 msgstr "等它浮上来。"
 
-#: planet/planets/tidewell/song_run.gd:658
+#: planet/planets/tidewell/song_run.gd:787
 msgid "Stay beside it."
 msgstr "待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:659
+#: planet/planets/tidewell/song_run.gd:788
 msgid "%s   cut the net"
 msgstr "%s   割断渔网"
 
-#: planet/planets/tidewell/song_run.gd:659
+#: planet/planets/tidewell/song_run.gd:788
 msgid "Slowly."
 msgstr "慢一点。"
 
-#: planet/planets/tidewell/song_run.gd:684
+#: planet/planets/tidewell/song_run.gd:813
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "最后一张网解开了。它现在想去哪儿都行，却还待在船边。"
 
-#: planet/planets/tidewell/song_run.gd:752
+#: planet/planets/tidewell/song_run.gd:889
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr "最后一口钟也安静了。听，现在多么宁静。"
+
+#: planet/planets/tidewell/song_run.gd:941
+msgid "It ducks away from the trash. Catch the next one before it gets there."
+msgstr "它潜下去躲开了垃圾。下一团要在漂到之前拦住。"
+
+#: planet/planets/tidewell/song_run.gd:960
+msgid "Its breath gets slower. More trash comes in with the current."
+msgstr "它的呼吸慢下来了。水流又带来了更多垃圾。"
+
+#: planet/planets/tidewell/song_run.gd:960
+msgid "Nearly there. It has opened its eye and looks at the boat."
+msgstr "快好了。它睁开了眼睛，正看着小船。"
+
+#: planet/planets/tidewell/song_run.gd:987
+msgid "It takes one long breath and lifts its head. It is ready to go."
+msgstr "它深深吸了一口气，抬起了头。它准备好出发了。"
+
+#: planet/planets/tidewell/song_run.gd:1025
+msgid "Not through them. Go round them, a little further out."
+msgstr "别从鱼群中间穿过去。绕着它们走，再靠外一点。"
+
+#: planet/planets/tidewell/song_run.gd:1066
+msgid "A whole mouthful. There is another shoal further on."
+msgstr "满满一大口。前面还有一群鱼。"
+
+#: planet/planets/tidewell/song_run.gd:1066
+msgid "That was good. It swims like a different whale now."
+msgstr "吃得真好。它现在游起来像换了一头鲸鱼。"
+
+#: planet/planets/tidewell/song_run.gd:1105
+msgid "%s   sound the horn"
+msgstr "%s   鸣响汽笛"
+
+#: planet/planets/tidewell/song_run.gd:1105
+msgid "Turn the bow to the song."
+msgstr "把船头转向歌声。"
+
+#: planet/planets/tidewell/song_run.gd:1155
+msgid "It heard you. It is still far away."
+msgstr "它听见你了。它还在很远的地方。"
+
+#: planet/planets/tidewell/song_run.gd:1155
+msgid "It has moved. It is much nearer now."
+msgstr "它移动了。现在近多了。"
+
+#: planet/planets/tidewell/song_run.gd:1155
+msgid "It is coming. Our whale can hardly wait."
+msgstr "它来了。我们的鲸鱼都等不及了。"
+
+#: planet/planets/tidewell/song_run.gd:1315
+msgid "The small one turns round. The others are calling it."
+msgstr "小家伙掉头了。其他鲸鱼在叫它。"
+
+#: planet/planets/tidewell/song_run.gd:1393
+msgid "There they are. They know the boat now."
+msgstr "它们在那儿。它们已经认识这艘小船了。"
 
 #: planet/planets/tidewell/song_words.gd:11
 msgid "Whale log of class two"
@@ -1838,31 +1930,31 @@ msgid ""
 "\n"
 "Whales seen:                    \n"
 "\n"
-"Under it, in fresh ink: two."
+"Under it, in fresh ink: three. One of them is small."
 msgstr ""
 "上学的最后一天。\n"
 "\n"
-"明天我们就要坐渡船走了。浮标留在这里继续听。总得有人听着。\n"
+"明天我们就要坐渡船走了。浮标会留在这里继续听。总得有人听着。\n"
 "\n"
-"这一页还剩一行。如果你看见我们的鲸鱼，请把它填上。\n"
+"这一页还剩一行。如果你看到我们的鲸鱼，请把它填上。\n"
 "\n"
-"看见的鲸鱼：                    \n"
+"见到的鲸鱼：                    \n"
 "\n"
-"下面是新写的墨迹：两头。"
+"下面是新写上的字：三头。其中一头很小。"
 
-#: planet/planets/tidewell/valve_play.gd:64
+#: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
 msgstr "看工头的告示板"
 
-#: planet/planets/tidewell/valve_play.gd:64
+#: planet/planets/tidewell/valve_play.gd:65
 msgid "read the board again"
 msgstr "再看一遍告示板"
 
-#: planet/planets/tidewell/valve_play.gd:83
+#: planet/planets/tidewell/valve_play.gd:84
 msgid "turn the valve with the %s"
 msgstr "转动“%s”阀门"
 
-#: planet/planets/tidewell/valve_play.gd:102
+#: planet/planets/tidewell/valve_play.gd:103
 msgid "It springs back. Not that one yet."
 msgstr "它弹回去了。还没轮到这个。"
 
@@ -1917,7 +2009,7 @@ msgstr "建好了：%s。它属于这座基地。"
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/hub_hop.gd:1072
+#: planet/sites/hub_hop.gd:1074
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度在掉。就降在龙门工厂吧。"
 
@@ -2235,75 +2327,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:482
+#: player/patch.gd:484
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:705
+#: player/patch.gd:707
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:929
+#: player/patch.gd:931
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:930
+#: player/patch.gd:932
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:977 player/patch.gd:1005
+#: player/patch.gd:979 player/patch.gd:1007
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:984
+#: player/patch.gd:986
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:988
+#: player/patch.gd:990
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:1007
+#: player/patch.gd:1009
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1009
+#: player/patch.gd:1011
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1010
+#: player/patch.gd:1012
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1011
+#: player/patch.gd:1013
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1382
+#: player/patch.gd:1384
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1444 ui/objective_card.gd:854
+#: player/patch.gd:1446 ui/objective_card.gd:854
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1446
+#: player/patch.gd:1448
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1448
+#: player/patch.gd:1450
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1452 ui/event_hud.gd:211 ui/event_hud.gd:374
+#: player/patch.gd:1454 ui/event_hud.gd:211 ui/event_hud.gd:374
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1453 ui/lens_overlay.gd:68
+#: player/patch.gd:1455 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1676
+#: player/patch.gd:1678
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -3869,7 +3961,7 @@ msgid "Other planets"
 msgstr "其他星球"
 
 #: story/objectives.gd:550 story/objectives.gd:815 story/objectives.gd:1745
-#: story/objectives.gd:4240 ui/ark_bridge.gd:168 ui/ark_bridge.gd:277
+#: story/objectives.gd:4243 ui/ark_bridge.gd:168 ui/ark_bridge.gd:277
 msgid "Back to %s"
 msgstr "返回%s"
 
@@ -3940,7 +4032,7 @@ msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:815 story/objectives.gd:4238
+#: story/objectives.gd:815 story/objectives.gd:4241
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "去停机坪上的火箭那里。列表第一项就是家。"
 
@@ -3984,7 +4076,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "你不在时，队伍也能自己清理、烧捆包。"
 
 #: story/objectives.gd:1034 story/objectives.gd:1163 story/objectives.gd:1232
-#: story/objectives.gd:4388 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4391 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "机器人舱造的 Haul Bug 也能帮你运捆包。"
 
@@ -4024,7 +4116,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "捡金属获取零件，烧掉捆包换取方块。"
 
-#: story/objectives.gd:1144 story/objectives.gd:4379
+#: story/objectives.gd:1144 story/objectives.gd:4382
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -4032,7 +4124,7 @@ msgstr "继续清理。"
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "推进器的钱够了。帮队伍清理下一个六角格吧。"
 
-#: story/objectives.gd:1167 story/objectives.gd:4389
+#: story/objectives.gd:1167 story/objectives.gd:4392
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -4118,7 +4210,7 @@ msgstr "清理 %d 个六角格（%s附近）。"
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2655 story/objectives.gd:4160 story/objectives.gd:4204
+#: story/objectives.gd:2655 story/objectives.gd:4160 story/objectives.gd:4207
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
@@ -4178,7 +4270,7 @@ msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:4159 story/objectives.gd:4193
+#: story/objectives.gd:4159 story/objectives.gd:4193 story/objectives.gd:4206
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
@@ -4194,44 +4286,44 @@ msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4229 ui/list_detail.gd:1054 ui/objective_card.gd:543
+#: story/objectives.gd:4232 ui/list_detail.gd:1054 ui/objective_card.gd:543
 #: ui/objective_card.gd:947
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡电子设备和金属，从里面找零件。"
 
-#: story/objectives.gd:4241
+#: story/objectives.gd:4244
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4249
+#: story/objectives.gd:4252
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4335
+#: story/objectives.gd:4338
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4336
+#: story/objectives.gd:4339
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4346
+#: story/objectives.gd:4349
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4479
+#: story/objectives.gd:4482
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "跟着金色的光去%s。其他的光可以不管。"
 
-#: story/objectives.gd:4518
+#: story/objectives.gd:4521
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "走到一半了，Lumi。家里的队伍刚烧掉一车捆包。"
 
-#: story/objectives.gd:4522
+#: story/objectives.gd:4525
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4528 ui/rocket_picker.gd:182
+#: story/objectives.gd:4531 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -6388,11 +6480,11 @@ msgstr "起飞"
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1488 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "火箭尚未就绪"
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1564 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "免费"
 
@@ -26235,8 +26327,8 @@ msgid "Listen to the radio, Lumi. Something is singing, and it isn't us."
 msgstr "听听无线电，Lumi。有什么在唱歌，而且不是我们。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
-msgid "Two whales are out in deep water, and they are not quiet about it."
-msgstr "两头鲸鱼游在深水里，一点儿也不安静。"
+msgid "Three whales are out in deep water, and they are not quiet about it."
+msgstr "三头鲸鱼在深水里，而且一点也不安静。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -26834,6 +26926,38 @@ msgstr "跟着浮标走。把船慢慢靠到它身边，割断渔网。"
 msgid "Those are Corran's nets. They hung them here and went home. Go gently, Lumi. It doesn't know yet that you're different."
 msgstr "那是 Corran 的渔网。他们把网挂在这儿，就回家了。轻一点，Lumi。它还不知道你和他们不一样。"
 
+#: data/planets/tidewell/route.json:objectives[tw_song_breath].text
+msgid "Keep the water clear while the whale breathes"
+msgstr "在鲸鱼呼吸时保持水面干净"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_breath].short
+msgid "Let it breathe"
+msgstr "让它喘口气"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_breath].desc
+msgid "Push the drifting trash away from the whale with the bow."
+msgstr "用船头把漂来的垃圾从鲸鱼身边推开。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_breath].lines
+msgid "It's worn out, Lumi. It has to lie still at the top and just breathe for a while. And look what the current is bringing, right at it. Can you keep the water clear?"
+msgstr "它累坏了，Lumi。它得在水面上静静躺一会儿，只管呼吸。可你看水流带来了什么，正冲着它去呢。你能让水面保持干净吗？"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_feed].text
+msgid "Herd the fish together for the whale"
+msgstr "替鲸鱼把鱼赶到一起"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_feed].short
+msgid "A meal"
+msgstr "一顿饭"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_feed].desc
+msgid "Sail round and round the shoal, so that the fish bunch up."
+msgstr "绕着鱼群一圈又一圈地开，让鱼聚拢起来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_feed].lines
+msgid "Fish, Lumi. A whole shoal! I bet it hasn't had a proper meal since the nets. It's too tired to chase them. But if you sail round them in circles, they'll bunch up."
+msgstr "是鱼，Lumi。整整一群！我敢打赌，自从被网缠住，它就没好好吃过一顿。它太累了，追不动。不过你要是绕着它们转圈，它们就会聚拢起来。"
+
 #: data/planets/tidewell/route.json:objectives[tw_song_bells].text
 msgid "Lead the whale past the old bells"
 msgstr "带鲸鱼穿过那些旧钟"
@@ -26846,6 +26970,22 @@ msgstr "给鲸鱼带路"
 msgid "It listens to find its way, and all it can hear is scrap. Every one of those wreck bells is clanging. Sail ahead, tie them up, and it will follow you out."
 msgstr "它靠听声音认路，可听到的全是破铜烂铁。那些沉船的钟全在哐哐响。你开在前面，把钟绑住，它就会跟着你出去。"
 
+#: data/planets/tidewell/route.json:objectives[tw_song_horn].text
+msgid "Answer the song with the boat's horn"
+msgstr "用小船的汽笛回应歌声"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_horn].short
+msgid "Sing back"
+msgstr "唱回去"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_horn].desc
+msgid "Turn the bow to where the answer comes from and sound the horn."
+msgstr "把船头转向回应传来的方向，然后鸣响汽笛。"
+
+#: data/planets/tidewell/route.json:objectives[tw_song_horn].lines
+msgid "That was the last bell. I can hear waves, Lumi. Only waves. And... did you hear that? Something called back! Point the boat at it and sound the horn, so it knows where we are."
+msgstr "那是最后一口钟了。我听见海浪声，Lumi。只有海浪声。还有……你听见了吗？有什么在回应！把船对准那边，鸣响汽笛，让它知道我们在哪儿。"
+
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].text
 msgid "Bring the whale to deep water"
 msgstr "带鲸鱼去深水"
@@ -26855,8 +26995,8 @@ msgid "Deep water"
 msgstr "深水"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
-msgid "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
-msgstr "那是最后一口钟。我听见海浪了，Lumi。只有海浪。带它去水深的地方吧。"
+msgid "It's coming, Lumi. It's really coming. Take our whale out to where it's deep."
+msgstr "它来了，Lumi。它真的来了。把我们的鲸鱼带到水深的地方去吧。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].text
 msgid "Take the whale log to North Quay"
@@ -26871,8 +27011,8 @@ msgid "The school's box still hangs on the landing at North Quay. Follow the flo
 msgstr "学校的箱子还挂在北码头的着陆平台上。跟着浮标走。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].lines
-msgid "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
-msgstr "原来有两头，Lumi。一直以来，一头在呼唤，另一头也在回应。"
+msgid "All that time one was calling, and the other one was calling back. And look, Lumi. The small one wants to race you."
+msgstr "一直以来，一头在呼唤，另一头在回应。你看，Lumi，小家伙想和你比赛呢。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].text
 msgid "Load the young mangroves at North Quay"
@@ -27269,6 +27409,36 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
+#~ msgid ""
+#~ "Last day of school.\n"
+#~ "\n"
+#~ "We are going on the ferry tomorrow. The buoys stay here and keep listening. Somebody has to.\n"
+#~ "\n"
+#~ "There is one line left on this page. If you see our whale, please fill it in.\n"
+#~ "\n"
+#~ "Whales seen:                    \n"
+#~ "\n"
+#~ "Under it, in fresh ink: two."
+#~ msgstr ""
+#~ "上学的最后一天。\n"
+#~ "\n"
+#~ "明天我们就要坐渡船走了。浮标留在这里继续听。总得有人听着。\n"
+#~ "\n"
+#~ "这一页还剩一行。如果你看见我们的鲸鱼，请把它填上。\n"
+#~ "\n"
+#~ "看见的鲸鱼：                    \n"
+#~ "\n"
+#~ "下面是新写的墨迹：两头。"
+
+#~ msgid "Two whales are out in deep water, and they are not quiet about it."
+#~ msgstr "两头鲸鱼游在深水里，一点儿也不安静。"
+
+#~ msgid "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+#~ msgstr "那是最后一口钟。我听见海浪了，Lumi。只有海浪。带它去水深的地方吧。"
+
+#~ msgid "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+#~ msgstr "原来有两头，Lumi。一直以来，一头在呼唤，另一头也在回应。"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "把 Rime 清理到 3%"
