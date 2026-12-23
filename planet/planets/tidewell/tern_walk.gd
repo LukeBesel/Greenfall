@@ -201,12 +201,26 @@ func _round_it() -> Array[Vector3]:
 	for c: int in way:
 		if not clean(c):
 			break
-		var from: Vector3 = out[-1]
-		var to: Vector3 = _foot(field.hex_center(c))
-		var parts: int = maxi(1, ceili(from.distance_to(to) / STEP_M))
-		for m: int in range(1, parts + 1):
-			out.append(_foot(from.lerp(to, float(m) / parts)))
+		var leg: Array[Vector3] = _leg(out[-1], c)
+		if out.size() == 1 and not _all_clean(leg):  # from a corner of the hex that line cuts through a third one
+			out.append_array(_leg(out[0], here))
+			leg = _leg(out[-1], c)
+		out.append_array(leg)
 	return out
+
+
+## Crumbs from a point to the middle of a hex.
+func _leg(from: Vector3, c: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var to: Vector3 = _foot(field.hex_center(c))
+	var parts: int = maxi(1, ceili(from.distance_to(to) / STEP_M))
+	for m: int in range(1, parts + 1):
+		out.append(_foot(from.lerp(to, float(m) / parts)))
+	return out
+
+
+func _all_clean(leg: Array[Vector3]) -> bool:
+	return leg.all(func(p: Vector3) -> bool: return clean(field.hex_at(p)))
 
 
 func _peeps() -> void:
