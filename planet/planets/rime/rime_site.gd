@@ -1064,7 +1064,8 @@ func _keep_trash_off(grounds: Array) -> void:
 	var clear := globe.call("outskirts_keep_out") as YardKeepOut
 	var items: Array = []
 	for g: Array in grounds:
-		items.append([global_transform * (g[0] as Transform3D), g[1]])
+		# 0.4 m round the ice. The full metre a building gets would bar more ways than the ice does.
+		items.append([global_transform * (g[0] as Transform3D), (g[1] as Rect2).grow(0.4 - YardKeepOut.FOOT_GROW_M)])
 	clear.add_world("rime_ice_%s" % hub.get("id", site_id), items)
 	var sites: OrbitSites = OrbitSites.of(globe.get_parent())
 	if sites:

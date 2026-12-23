@@ -10,7 +10,7 @@ var _site: RimeHubSite
 func before_each() -> void:
 	var root := Node3D.new()
 	add_child_autofree(root)
-	_site = RimeHubSite.place("hub_camp", root, 0, 0.0, {})
+	_site = RimeHubSite.place("hub_camp", root, 0, 0.0, {"seed": 70883})  # the game's own layout
 
 
 func _rect(r: Rect2) -> PackedVector2Array:

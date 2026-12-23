@@ -54,12 +54,16 @@ func after_each() -> void:
 	PlanetCfg.use_planet(_planet)
 
 
-func _hub_site(hub: int, surface: SphereSurface) -> SitePrefab:
+## The game's own layout (data/planets/rime/planet.json "seed").
+const RIME_SEED := 70883
+
+
+func _hub_site(hub: int, surface: SphereSurface, seed_v: int = 4471) -> SitePrefab:
 	var p := SitePrefab.new()
 	p.planet_id = "rime"
 	p.site_id = SiteBuilders.hub_prefab("rime", hub)
 	p.start_yard = hub == 0
-	SiteBuilders.configure(p, {"hub_index": hub, "seed": 4471})
+	SiteBuilders.configure(p, {"hub_index": hub, "seed": seed_v})
 	add_child_autofree(p)
 	var up := Vector3(0.4, 0.8, -0.3).normalized()
 	p.global_transform = Transform3D(SphereGrid.frame(up), surface.ground(up))
@@ -235,11 +239,11 @@ func _shut_in(walls: Array) -> PackedVector2Array:
 ## Lumi and the robots walked through ice as big as a cabin. What Lumi can't hover over is solid now,
 ## and none of it stands in a ploughed lane, at a machine, on the pad, against a building or at the
 ## landmark's foot.
-func test_big_ice_is_solid_and_stands_in_nobodys_way() -> void:
+func test_big_ice_is_solid_and_stands_in_nobodys_way(seed_v: int = use_parameters([RIME_SEED, 4471])) -> void:
 	PlanetCfg.use_planet("rime")
 	var surface := SphereSurface.new(2000.0)
 	for e: Dictionary in HubPlan.entries("rime"):
-		var p := await _hub_site(int(e["site"]), surface)
+		var p := await _hub_site(int(e["site"]), surface, seed_v)
 		var s := _rime_site(p)
 		var ice := s.find_child("SolidIce", true, false) as StaticBody3D
 		assert_not_null(ice, "%s: solid ice" % e["id"])
