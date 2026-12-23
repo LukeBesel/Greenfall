@@ -15,9 +15,9 @@ class MeasuredCrew extends SphereCrew:
 	var pocket_us := 0
 	var haul_map_us := 0
 
-	func _pocket_of(c: int) -> int:
+	func _strict_way(from: int, to: int) -> bool:
 		var start := Time.get_ticks_usec()
-		var result := super._pocket_of(c)
+		var result := super._strict_way(from, to)
 		pocket_us += Time.get_ticks_usec() - start
 		return result
 

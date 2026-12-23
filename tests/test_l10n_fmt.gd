@@ -16,11 +16,11 @@ func after_each() -> void:
 func test_reward_suffixes_english_plurals() -> void:
 	TranslationServer.set_locale("en")
 	assert_eq(L10nFmt.reward("cubes", 25), "+25 cubes")
-	assert_eq(L10nFmt.reward("parts", 1), "+1 part")
-	assert_eq(L10nFmt.rewards({"cubes": 25, "parts": 1}), "+25 cubes  +1 part")
+	assert_eq(L10nFmt.reward("parts", 1), "+1 Part")
+	assert_eq(L10nFmt.rewards({"cubes": 25, "parts": 1}), "+25 cubes  +1 Part")
 	# [money] legacy ids show as the currency they pay now (trinket = 150 cubes, bolt = 5 parts)
 	Currencies.warn_legacy = false
-	assert_eq(L10nFmt.reward("bolts", 2), "+10 parts")
+	assert_eq(L10nFmt.reward("bolts", 2), "+10 Parts")
 	assert_eq(L10nFmt.rewards({"cubes": 25, "trinkets": 1}), "+175 cubes")
 	Currencies.warn_legacy = true
 	assert_eq(L10nFmt.reward("mystery", 3), "+3 mystery", "unknown currency falls back")
@@ -38,10 +38,10 @@ func test_reward_suffixes_translate() -> void:
 
 func test_big_amounts() -> void:
 	TranslationServer.set_locale("en")
-	assert_eq(L10nFmt.amount("parts", 1.0, true), "+1 part")
+	assert_eq(L10nFmt.amount("parts", 1.0, true), "+1 Part")
 	assert_eq(L10nFmt.amount("cubes", 40.0), "40 cubes")
-	assert_eq(L10nFmt.amount("parts", 3.0), "3 parts")
-	assert_eq(L10nFmt.amount("sheet_metal", 3.0), "3 parts", "[money] old materials are parts")
+	assert_eq(L10nFmt.amount("parts", 3.0), "3 Parts")
+	assert_eq(L10nFmt.amount("sheet_metal", 3.0), "3 Parts", "[money] old materials are parts")
 	TranslationServer.set_locale("de")
 	assert_eq(L10nFmt.amount("parts", 1.0, true), "+1 Teil")
 
@@ -63,7 +63,7 @@ func test_research_effect_lines() -> void:
 	assert_true("+10% Scoopie speed" in Research.effect_lines("salvage_logic"), str(Research.effect_lines("salvage_logic")))
 	assert_eq(L10nFmt.stat_effect("2", false, "", "tank"), "+2 tank")
 	TranslationServer.set_locale("fr")
-	assert_eq(L10nFmt.stat_effect("10", true, "Scoopie", "vitesse"), "+10 % de vitesse pour Scoopie")
+	assert_eq(L10nFmt.stat_effect("10", true, "Scoopie", "vitesse"), "+10\u00a0% de vitesse pour Scoopie")
 	TranslationServer.set_locale("de")
 	var de: Array[String] = Research.effect_lines("salvage_logic")
 	assert_false(de.is_empty())

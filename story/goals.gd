@@ -115,7 +115,13 @@ func _offer_return_goal(share: float) -> void:
 
 
 func is_done(i: int) -> bool:
-	return _done.has(str(chain[i]["id"]))
+	return _done.has(str(chain[i]["id"])) or _too_late(i)
+
+
+## A Skimmer nets the trash off the lakes: with the whole planet clean there is none left to net, so
+## the card doesn't ask for one.
+func _too_late(i: int) -> bool:
+	return str(chain[i]["id"]) == "skimmer_1" and Homeward.stored_pct(maxi(Homeward.current_planet(), 0)) >= 1.0 - Homeward.SHARE_EPS
 
 
 func done_count() -> int:

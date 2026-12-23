@@ -108,16 +108,64 @@ func test_broken_and_old_saves_are_fine() -> void:
 
 
 func test_every_set_builds_and_frees() -> void:
-	for d: Dictionary in VisionTvs.visions():
-		var st: VisionScenes.Stage = VisionScenes.make(str(d["scene"]))
-		assert_not_null(st)
-		add_child(st)
-		for c: Callable in st.steps():
-			c.call()
-		for t: float in [0.0, 7.0, 20.0]:
-			st.tick(t)
-		assert_gt(st.get_child_count(), 6, "%s has its parts" % d["id"])
-		st.free()
+	for pid: String in VisionTvs.planets():
+		for d: Dictionary in VisionTvs.visions(pid):
+			_build(d)
+
+
+func _build(d: Dictionary) -> void:
+	var st: VisionScenes.Stage = VisionScenes.make(str(d["scene"]))
+	assert_not_null(st)
+	add_child(st)
+	for c: Callable in st.steps():
+		c.call()
+	for t: float in [0.0, 7.0, 20.0]:
+		st.tick(t)
+	assert_gt(st.get_child_count(), 6, "%s has its parts" % d["id"])
+	st.free()
+
+
+func test_every_later_planet_has_its_own() -> void:
+	var wren: Dictionary = Economy.read_json("res://data/wren_lines.json")
+	var ids: Dictionary = {}
+	assert_eq(VisionTvs.planets(), ["verdance", "ochre", "tidewell", "rime", "anvil"])
+	assert_eq(VisionTvs.total(), 17)
+	for pid: String in VisionTvs.planets():
+		var v: Array = VisionTvs.visions(pid)
+		assert_eq(VisionTvs.slots(pid).size(), v.size(), "%s: a TV for every vision" % pid)
+		assert_eq(VisionTvs.total(pid), v.size())
+		for i: int in v.size():
+			var d: Dictionary = v[i]
+			assert_false(ids.has(d["id"]), "one id once: %s" % d["id"])
+			ids[d["id"]] = true
+			assert_eq(int(d["age"]), i + 1, "listed oldest first")
+			if pid == "verdance":
+				continue
+			assert_false(wren.has("vision_" + str(d["id"])), "its line is in its own file")
+			for line: String in [d["name"], d["desc"]] + (d["wren"] as Array):
+				assert_false(line.contains("—") or line.contains("!"), line)
+			assert_lt(str(d["wren"][0]).length(), 90)
+			for p: String in VisionScenes.files(str(d["scene"])):
+				assert_true(ResourceLoader.exists(p), "%s reads %s" % [d["id"], p])
+			assert_gt(StorySfx.vision_beds(str(d["scene"])).size(), 0, "%s has a sound" % d["id"])
+
+
+func test_a_later_planets_tv_shows_its_own_place() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var own: Array[String] = []
+		for s: Dictionary in VisionTvs.slots(pid):
+			own.append(str(s["vision"]))
+			assert_eq(str(VisionTvs.vision(str(s["vision"])).get("planet", "")), pid)
+		for seed_v: int in SEEDS:
+			assert_eq(VisionTvs.order_for(seed_v, pid), own, "the seed never moves them")
+
+
+func test_finds_count_for_their_planet() -> void:
+	GameState.flags = {"visions_found": ["sea", "rime_lake", "rime_snow"]}
+	assert_eq(VisionTvs.found_ids("rime").size(), 2)
+	assert_eq(VisionTvs.found_ids("verdance"), ["sea"] as Array[String])
+	assert_eq(VisionTvs.found_ids("anvil").size(), 0)
+	assert_eq(VisionTvs.found_ids().size(), 3)
 
 
 # --- The real world --------------------------------------------------------------------------------

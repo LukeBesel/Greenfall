@@ -1,8 +1,35 @@
 {
-  "_doc": "How the crews of planets 2 to 5 slow down once a planet's story is on its way (robots/sphere/sphere_crew.gd late_pace). Up to 'from' of the planet clean they work at full speed, then ease down to 'pace' of it at 'full' and stay there: the trash that is left lies deeper. It follows the planet, not the crew, so one more robot always helps in full. Without it about 75 robots finished Ochre three hours of play before Lucas's goal for 100%. A planet.json can carry its own \"late_work\" block; Verdance has none and never slows.",
+  "_doc": "How fast the crews of planets 2 to 5 work by how clean their planet is (robots/sphere/sphere_crew.gd late_pace_at). Each point is a share of the planet clean; between two points the pace goes over evenly. 'way' holds until the planet's way onward is open, 'after' from then on. 'pace' is for robots in Lumi's sight, 'unseen' for robots out of sight, which spend most of their time driving from hex to hex, 'away' for the bases' own cleaning and for trips away. Lucas's hours count until the next planet opens: up to there the big crews work slowly out of sight, so the story and Lumi carry the way, and after it they clean faster. A planet.json can carry its own block as \"late_work\". Verdance's pace is always 1.",
   "late_work": {
-    "from": 0.15,
-    "full": 0.3,
-    "pace": 0.35
+    "way": [
+      {"at": 0.15, "pace": 1, "unseen": 1, "away": 1},
+      {"at": 0.3, "pace": 0.35, "unseen": 0.15, "away": 0.35}
+    ],
+    "after": [
+      {"at": 0.15, "pace": 1, "unseen": 1, "away": 1},
+      {"at": 0.3, "pace": 0.35, "unseen": 0.15, "away": 0.35}
+    ]
+  },
+  "planets": {
+    "ochre": {
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+        {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+        {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.25, "away": 0.35}
+      ]
+    },
+    "tidewell": {
+      "way": [
+        {"at": 0.15, "pace": 1, "unseen": 1, "away": 1},
+        {"at": 0.3, "pace": 0.35, "unseen": 0.2, "away": 0.35}
+      ],
+      "after": [
+        {"at": 0.15, "pace": 1, "unseen": 1, "away": 1},
+        {"at": 0.3, "pace": 0.35, "unseen": 0.2, "away": 0.35}
+      ]
+    }
   }
 }

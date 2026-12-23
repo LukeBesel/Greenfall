@@ -174,12 +174,15 @@ func upgrade() -> bool:
 	var next: Dictionary = level_def(level + 1)
 	if next.is_empty() or not pay(next.get("cost", {})):
 		return false
+	var show := BaseReveal.begin(get_parent())  # [h4] what stood before
 	level += 1
 	GameState.world["hub_level"] = level
 	_build_level(level, true)
 	level_changed.emit(level)
 	EventBus.toast.emit(_upgrade_line(tr(str(next["name"]))), "story")
 	leveled.emit(level)
+	if show:
+		show.show_change(tr(str(next["name"])))
 	return true
 
 
