@@ -1,0 +1,139 @@
+extends GutTest
+## [rime-pace] The pacing rules Rime's numbers were tuned to (planet/planets/rime/PACING_RIME.md).
+## Data only: Rime's own files (data/planets/rime/) over the shared far-hub block (data/hub.json),
+## merged the way Hub.far_cfg() does. Measured with the autoplay bot on 23 Dec 2026; if a rule here
+## fails after a deliberate change, measure again before changing the rule.
+
+const DIR: String = "res://data/planets/rime/"
+## Planet % the bot had when base 4 woke (run 2: 3.8%). A percent step before base 5 above this
+## plus a little is a wait with nothing on the card.
+const PCT_AT_BASE_4: float = 0.038
+## Hexes the arrival crew had cleaned when base 3 woke (run 2: 322).
+const HEXES_AT_BASE_3: int = 322
+
+
+func _json(path: String) -> Dictionary:
+	var f := FileAccess.open(path, FileAccess.READ)
+	assert_not_null(f, path)
+	if f == null:
+		return {}
+	var v: Variant = JSON.parse_string(f.get_as_text())
+	assert_true(v is Dictionary, path + " parses")
+	return v if v is Dictionary else {}
+
+
+func _far_cfg() -> Dictionary:
+	var c: Dictionary = (_json("res://data/hub.json").get("far_hub", {}) as Dictionary).duplicate()
+	c.merge(_json(DIR + "homeward.json").get("far_hub", {}) as Dictionary, true)
+	return c
+
+
+## Hub.far_cost(n) for Rime, without a running planet.
+func _wake(n: int) -> Dictionary:
+	var c: Dictionary = _far_cfg()
+	var ov: Variant = (c.get("cost_override", {}) as Dictionary).get(str(n))
+	if ov is Dictionary:
+		return ov
+	var out: Dictionary = {}
+	for k: String in c["cost_base"]:
+		out[k] = Hub.nice(float(c["cost_base"][k]) * pow(float((c["cost_growth"] as Dictionary).get(k, 1.0)), float(n)))
+	return out
+
+
+func _step(id: String) -> Dictionary:
+	for s: Dictionary in _json(DIR + "route.json").get("objectives", []):
+		if str(s.get("id", "")) == id:
+			return s
+	return {}
+
+
+func _main_path() -> int:
+	return int((_json(DIR + "planet.json").get("hub_defaults", {}) as Dictionary).get("main_path", 6))
+
+
+func test_the_kit_is_listed_once_and_pays_for_the_first_steps() -> void:
+	var f := FileAccess.open(DIR + "homeward.json", FileAccess.READ)
+	assert_eq(f.get_as_text().count("\"robot_tier\""), 1, "robot levels are listed once: a second list would replace the first")
+	var kit: Dictionary = _json(DIR + "homeward.json").get("arrival", {})
+	var heater: Dictionary = {}
+	for u: Dictionary in _json("res://data/upgrades.json").get("upgrades", []):
+		if str(u.get("id", "")) == "heater":
+			heater = u
+	assert_false(heater.is_empty(), "the Heater is an upgrade")
+	assert_gte(float(kit.get("cubes", 0.0)), float(heater.get("base_cost", 0.0)) + float(_wake(0).get("cubes", 0.0)),
+		"the landing Ice covers the Heater and the first base")
+	assert_gte(float(kit.get("parts", 0.0)), float(_wake(0).get("parts", 0.0)), "the landing Parts cover the first base")
+
+
+func test_wake_prices_keep_step_with_sales() -> void:
+	var c: Dictionary = _far_cfg()
+	var sell: float = float(c.get("sell_growth", 1.0))
+	var ov: Dictionary = c.get("cost_override", {})
+	assert_false(ov.has("4"), "Verdance's single-step price (200K for the fifth far base) is not inherited")
+	var last: int = _main_path() - 2
+	for k: String in ov:
+		assert_eq(int(k), last, "only the last wake has its own price: the planet passes 15% about then, so it must not be a long save")
+	var prev: float = 0.0
+	for n: int in range(0, _main_path() - 1):
+		var price: float = float(_wake(n).get("cubes", 0.0))
+		assert_gt(price, prev, "wake %d costs more than the one before" % (n + 2))
+		if prev > 0.0 and not ov.has(str(n)):
+			# Sales grow x sell_growth a base and the crew grows too (income rose about x5 between bases 4 and 5
+			# on sales alone staying flat), so a price curve at or under sell_growth is paid from pocket change.
+			assert_gte(price / prev, sell, "wake %d: the price keeps up with what a bale sells for (x%.1f a base)" % [n + 2, sell])
+			assert_lte(price / prev, sell * 1.5, "wake %d: the price does not run away from sales" % (n + 2))
+		prev = price
+
+
+func test_every_wake_is_reachable() -> void:
+	# Measured Ice a minute by the autoplay bot with n far bases awake (run 2 and run 3, the low end).
+	var income: Array[float] = [1200.0, 2700.0, 5600.0, 15000.0, 70000.0, 360000.0]
+	for n: int in range(0, _main_path() - 1):
+		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income[mini(n, income.size() - 1)]
+		assert_lte(minutes, 20.0, "wake %d is at most 20 minutes of the lowest income seen at that stage (%.1f min)" % [n + 2, minutes])
+		assert_lte(float(_wake(n).get("parts", 0.0)), 200.0, "wake %d asks for Parts a base's ground gives" % (n + 2))
+
+
+func test_gifts_never_pay_the_next_wake() -> void:
+	var hubs: Array = _json(DIR + "planet.json").get("hubs", [])
+	for h: Dictionary in hubs:
+		var order: int = int(h.get("order", 0))
+		var ice: float = float((h.get("gift", {}) as Dictionary).get("cubes", 0.0))
+		if order < 2 or order >= _main_path() or ice <= 0.0:
+			continue
+		# Base `order` is the (order - 1)th far base: the next wake is _wake(order - 1).
+		assert_lt(ice, float(_wake(order - 1).get("cubes", 0.0)), "%s's gift is less than the next base costs" % str(h.get("id", "")))
+
+
+func test_the_frost_plow_is_cheaper_than_the_step_before_it() -> void:
+	var plow: Dictionary = {}
+	for r: Dictionary in _json("res://data/robots.json").get("types", []):
+		if str(r.get("id", "")) == "frost_plow":
+			plow = r
+	assert_false(plow.is_empty(), "the Frost Plow is a robot")
+	var base3: Dictionary = {}
+	for l: Dictionary in _json("res://data/hub.json").get("levels", []):
+		if int(l.get("level", 0)) == 3:
+			base3 = l.get("cost", {})
+	assert_lt(float(plow.get("cost", 0.0)), float(base3.get("cubes", 0.0)), "the plow costs less Ice than base level 3, the step before it")
+	assert_lte(float(plow.get("parts", 0.0)), float((_json(DIR + "homeward.json").get("arrival", {}) as Dictionary).get("parts", 0.0)) * 0.25,
+		"the plow's Parts are a small share of the landing kit")
+	var ids: Array[String] = []
+	for s: Dictionary in _json(DIR + "route.json").get("objectives", []):
+		ids.append(str(s.get("id", s.get("hub", s.get("hubs", "")))))
+	assert_eq(ids.find("rime_plow"), ids.find("rime_base3") + 1, "the plow follows base level 3 (a crew slot for it)")
+
+
+func test_percent_steps_fit_the_measured_climb() -> void:
+	var leave: float = float((_json(DIR + "homeward.json").get("leave", {}) as Dictionary).get("pct", 0.0))
+	assert_almost_eq(float(_step("rime_exit").get("target", 0.0)), leave, 0.0001, "the card's last step is the leave point")
+	var pipes: float = float(_step("rime_pipes").get("target", 0.0))
+	assert_lt(pipes, leave, "the middle percent step comes before the leave point")
+	assert_lte(pipes, PCT_AT_BASE_4 + 0.02, "the percent step before base 5 is near where the planet is by then (3.8% measured)")
+	assert_true(str(_step("rime_pipes").get("text", "")).contains("%d%%" % roundi(pipes * 100.0)), "the card says the percent it asks for")
+
+
+func test_the_hex_step_is_not_done_on_arrival() -> void:
+	var s: Dictionary = _step("rime_hex25")
+	assert_gt(int(s.get("target", 0)), HEXES_AT_BASE_3, "the hex step asks for more than the crew has cleaned by base 3")
+	assert_true(str(s.get("text", "")).contains(str(int(s.get("target", 0)))), "the card says the number it asks for")
