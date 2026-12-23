@@ -51,10 +51,23 @@ CASE_TOP = 2.4
 SHELVES = (0.62, 1.22, 1.82)
 PLINTH = (1.0, 0.9, 0.9)
 
-SLOPE = math.degrees(math.atan2(RIDGE, HW))
-HALF = HW + 0.45
-RUN = HALF / math.cos(math.radians(SLOPE))
-_TAN = math.tan(math.radians(SLOPE))
+SMALL_WIDTH = 11.5   # one world's few finds (MuseumHall.SMALL_WIDTH); its parts end in "S"
+
+
+def set_width(w: float) -> None:
+    """The hall's width for the parts that span it: the whole hall, or the small one."""
+    global WIDTH, HW, SLOPE, HALF, RUN, _TAN, POST_X, F
+    WIDTH = w
+    HW = w / 2
+    SLOPE = math.degrees(math.atan2(RIDGE, HW))
+    HALF = HW + 0.45
+    RUN = HALF / math.cos(math.radians(SLOPE))
+    _TAN = math.tan(math.radians(SLOPE))
+    POST_X = 3.7 if w >= 17.5 else 1.95   # the door posts (MuseumHall.post_x)
+    F = w / 17.5
+
+
+set_width(17.5)
 
 ENAMEL = "paint:" + CREAM
 PANEL = "panel:" + CREAM
@@ -106,18 +119,33 @@ def sheet_y(x: float) -> float:
 PARTS = []
 
 
+SPANS = []  # the parts that span the hall's width: made again for the small hall
+
+
 def part(fn):
     PARTS.append(fn)
     return fn
 
 
+def spans(fn):
+    SPANS.append(fn)
+    return part(fn)
+
+
 def build(k: Kit) -> None:
     """Each part is shaded on its own: the modules share an origin in the file, not in the hall."""
     subs = []
-    for i, fn in enumerate(PARTS):
-        sub = Kit(k.lod, seed=SEED + i)
-        fn(sub)
-        subs.append(sub)
+    for w in (17.5, SMALL_WIDTH):
+        set_width(w)
+        for i, fn in enumerate(PARTS):
+            if w < 17.5 and fn not in SPANS:
+                continue  # walls, cases and plinths are the same in both halls: the game shifts them
+            sub = Kit(k.lod, seed=SEED + i)
+            fn(sub)
+            if w < 17.5:
+                sub.parts = {name + "S": p for name, p in sub.parts.items()}
+            subs.append(sub)
+    set_width(17.5)
 
     def bake() -> dict:
         out = {}
@@ -129,7 +157,7 @@ def build(k: Kit) -> None:
 
 # --- The front ----------------------------------------------------------------------------------
 
-@part
+@spans
 def front(k: Kit) -> None:
     k.part("Front")
     # The ramp: a slope, not a step (the game's collider is this slab).
@@ -142,7 +170,7 @@ def front(k: Kit) -> None:
         fb(k, (0.02, 0.3, 1.1), (s * (HW - 0.5), FLOOR - 0.2, 0.62), CONC, "X" if s > 0 else "x", (5.5, 0, 0), keep=1)
     fb(k, (WIDTH - 1.0, 0.02, 0.1), (0, FLOOR + 0.004, 0.02), PLATE, "YZ", keep=1)  # the threshold strip
     if not k.far:  # a tread-plate mat between the door posts
-        tiles(k, (-3.3, -0.62), (3.3, -0.06), "tread:" + STEEL_D, "y", FLOOR - 0.006, "Y", 2 if k.low else 6, keep=True)
+        tiles(k, (-POST_X + 0.4, -0.62), (POST_X - 0.4, -0.06), "tread:" + STEEL_D, "y", FLOOR - 0.006, "Y", 2 if k.low else 6, keep=True)
     for s in (-1, 1):
         # End pier: a concrete foot, cream panels in a steel edge, a teal cap.
         px = s * (HW - 0.49)
@@ -166,7 +194,7 @@ def front(k: Kit) -> None:
             for bx in (-0.078, 0.078):
                 k.box((0.012, 0.22, 0.012), (px + bx, 2.21, 0.135), FRAME_D, bevel=0, keep=False)
         # Door post: an H section on a bolted plate.
-        x = s * 3.7
+        x = s * POST_X
         h = 2.9 - FLOOR
         if k.far:
             fb(k, (0.2, h, 0.2), (x, FLOOR + h / 2, -0.2), FRAME, "xXzZ", keep=True)
@@ -180,7 +208,7 @@ def front(k: Kit) -> None:
                     k.cyl(0.016, 0.014, (x + bx * 0.14, FLOOR + 0.037, -0.2 + bz * 0.14), "steel:" + STEEL_M, seg=6, bevel=0, keep=False)
             k.box((0.26, 0.05, 0.26), (x, 2.875, -0.2), PLATE, bevel=0.008, keep=False)  # the cap plate the girder sits on
         # A bench outside each end: steel legs, three timber slats.
-        bx = s * 6.0
+        bx = s * (HW - 2.75)
         for kx in (-0.75, 0.75):
             if k.far:
                 continue
@@ -196,7 +224,7 @@ def front(k: Kit) -> None:
         for j in range(3):
             k.box((1.9, 0.05, 0.13), (bx, 0.43, 1.36 + j * 0.15), "wood:" + shade(TIMBER, 0.92 + 0.06 * j), bevel=0.012, keep=1)
     # The board that counts the collection (the game writes on its face at z -0.49).
-    bx, bz = -6.4, -0.52
+    bx, bz = 2.35 - HW, -0.52
     if k.far:
         fb(k, (2.0, 1.5, 0.05), (bx, 1.62, bz), BOARD, "zZ", keep=True)
         return
@@ -212,7 +240,7 @@ def front(k: Kit) -> None:
     fb(k, (1.9, 0.035, 0.02), (bx, 2.13, bz + 0.018), "paint:" + ORANGE, "Z", keep=1)
 
 
-@part
+@spans
 def front_top(k: Kit) -> None:
     k.part("FrontTop")
     k.ground_ao = False
@@ -240,7 +268,7 @@ def front_top(k: Kit) -> None:
         fb(k, (RUN, 0.22, 0.07), (0, -0.09, 0), FRAME, "yzZ", keep=True)
         k.pop()
     # The canopy over the middle bay: a steel tray hung on two rods, braced off the door posts.
-    cw, c0, c1, cy = 8.6, 0.07, 1.2, 2.76
+    cw, c0, c1, cy = POST_X * 2 + 1.2, 0.07, 1.2, 2.76
     if k.far:
         fb(k, (cw, 0.12, c1 - c0), (0, cy, (c0 + c1) / 2), FRAME, "xXyYZ", keep=True)
         return
@@ -256,7 +284,7 @@ def front_top(k: Kit) -> None:
     k.box((cw - 1.0, 0.025, 0.07), (0, cy - 0.062, c1 - 0.16), DARK, bevel=0, keep=1)
     k.lamp((cw - 1.3, 0.012, 0.045), (0, cy - 0.078, c1 - 0.16), "lamp:" + WARM, keep=1)
     for s in (-1, 1):
-        x = s * 3.7
+        x = s * POST_X
         k.tube([(x, WALL_H - 0.04, 0.07), (x, cy + 0.07, c1 - 0.1)], 0.016, "steel:" + STEEL_M, seg=6, keep=1)
         k.box((0.1, 0.06, 0.012), (x, WALL_H - 0.05, 0.066), PLATE, bevel=0, keep=False)
         k.box((0.1, 0.012, 0.1), (x, cy + 0.066, c1 - 0.1), PLATE, bevel=0, keep=False)
@@ -320,7 +348,7 @@ def side_post(k: Kit) -> None:
     fb(k, (0.012, SILL - FLOOR - 0.05, 0.09), (HW - WALL_T - 0.006, (SILL + FLOOR) / 2, 0), FRAME, "xzZ", keep=False)
 
 
-@part
+@spans
 def back(k: Kit) -> None:
     k.part("Back")
     if k.far:
@@ -337,7 +365,7 @@ def back(k: Kit) -> None:
     tiles(k, (-HW, 0.42), (HW, 1.5), DADO, "z", 0.01, "z", n_out, gap=0.02, keep=True)
     for j in range(2):
         tiles(k, (-HW, 1.5 + j * 1.0), (HW, 2.5 + j * 1.0), PANEL, "z", 0.01, "z", n_out, gap=0.02, keep=True, fit=not k.low)
-    for x in (-5.83, -2.92, 0.0, 2.92, 5.83):
+    for x in (-5.83 * F, -2.92 * F, 0.0, 2.92 * F, 5.83 * F):
         k.box((0.2, WALL_H - 0.42, 0.14), (x, (WALL_H + 0.42) / 2, -0.07), FRAME, bevel=0.02, keep=True)
         k.box((0.3, 0.1, 0.2), (x, 0.45, -0.09), FRAME_D, bevel=0.015, keep=False)
     fb(k, (WIDTH, 0.2, 0.06), (0, WALL_H - 0.1, -0.03), FRAME, "yz", keep=1)
@@ -360,7 +388,7 @@ def back(k: Kit) -> None:
             k.box((0.1, 0.035, 0.11), (x - s * 0.02, y, 0.5), PLATE, bevel=0, keep=False)
 
 
-@part
+@spans
 def back_top(k: Kit) -> None:
     k.part("BackTop")
     k.ground_ao = False
@@ -381,7 +409,7 @@ def back_top(k: Kit) -> None:
 
 # --- Floor and roof -----------------------------------------------------------------------------
 
-@part
+@spans
 def floor(k: Kit) -> None:
     k.part("Floor")
     m = FLOOR_M
@@ -400,7 +428,7 @@ def floor(k: Kit) -> None:
             fb(k, (b - a, 0.02, wz), ((a + b) / 2, FLOOR - 0.01, -m / 2 + (j + 0.5) * wz), "wood:" + shade(BOARDS, tone), "Y", keep=True)
 
 
-@part
+@spans
 def roof(k: Kit) -> None:
     k.part("Roof")
     k.ground_ao = False
@@ -418,7 +446,7 @@ def roof(k: Kit) -> None:
         fb(k, (RUN, 0.02, m), (0, -0.025, 0), LINER, "y", keep=True)
         fb(k, (0.02, 0.07, m), (s * RUN / 2, 0, 0), ZINC_D, "X" if s > 0 else "x", keep=False)
         if not k.far:
-            for px in (-3.6, -0.5, 2.6):  # purlins
+            for px in (-3.6 * F, -0.5 * F, 2.6 * F):  # purlins
                 fb(k, (0.07, 0.1, m), (s * px, -0.085, 0), FRAME_D, "xXy", keep=False)
         k.pop()
         fb(k, (0.13, 0.12, m), (s * (HALF + 0.02), WALL_H - 0.06, 0), FRAME, "xXyY" if k.near else "Xy", keep=1)  # gutter
@@ -429,7 +457,7 @@ def roof(k: Kit) -> None:
         k.cyl(0.035, m, (0, WALL_H + RIDGE + 0.125, 0), ZINC_D, (90, 0, 0), seg=6, bevel=0, keep=False)
 
 
-@part
+@spans
 def truss(k: Kit) -> None:
     k.part("Truss")
     k.ground_ao = False
@@ -453,10 +481,10 @@ def truss(k: Kit) -> None:
         ang = math.degrees(math.atan2(dy, qx))
         fb(k, (ln - 0.1, 0.07, t - 0.02), (s * qx / 2, WALL_H + dy / 2 + 0.02, 0), FRAME_D, "yYzZ", (0, 0, s * ang), keep=1)
         # from the queen post's foot out to the rafter
-        x1 = qx + 2.3
+        x1 = qx + 2.3 * F
         dy2 = under(x1) - WALL_H - 0.02
-        ln2 = math.hypot(2.3, dy2)
-        fb(k, (ln2 - 0.08, 0.06, t - 0.02), (s * (qx + 1.15), WALL_H + dy2 / 2 + 0.02, 0), FRAME_D, "yYzZ", (0, 0, s * math.degrees(math.atan2(dy2, 2.3))), keep=False)
+        ln2 = math.hypot(2.3 * F, dy2)
+        fb(k, (ln2 - 0.08, 0.06, t - 0.02), (s * (qx + 1.15 * F), WALL_H + dy2 / 2 + 0.02, 0), FRAME_D, "yYzZ", (0, 0, s * math.degrees(math.atan2(dy2, 2.3 * F))), keep=False)
     # Gusset plates at the joints.
     plates = [(0, WALL_H - 0.03, 0.44, 0.2), (0, under(0) - 0.03, 0.5, 0.26)]
     for s in (-1, 1):

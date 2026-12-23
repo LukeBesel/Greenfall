@@ -1,19 +1,21 @@
 class_name MuseumHall
 extends RefCounted
 ## The Museum's building and the way finds are set out in it (systems/museum.gd owns the rules).
-## An old civic hall put back up: cream panel walls on a concrete plinth, a teal steel frame, a timber
-## floor and a seamed metal roof, open to the yard at the front. The building, the plinths and the
-## wall cases are modelled parts joined into two meshes (systems/camp/machines/museum_model.gd); the
-## panes of glass are one more. Each find is baked down to one mesh as well (bake()).
+## An old works hall put back up: brick outside, plaster inside, a steel front open to the yard and a
+## seamed metal roof. Everything that never changes is merged into one mesh per material, so the hall
+## is a few dozen draw calls. Each find is baked down to one mesh as well (bake()).
 ## Hall-local space: the front edge is z 0, the back wall is at -depth, x runs across, y 0 is the yard.
 
-const WIDTH := 17.5
+const WIDTH := 17.5          # the full hall, up to eight plinths to a row
+const SMALL_WIDTH := 11.5    # one world's few finds, up to four to a row
 const ROW_GAP := 2.75
 const FIRST_ROW := 2.15      # from the front edge to the first row's centre
 const BACK_ROOM := 1.75      # from the last row's centre to the back wall
 const AISLE := 1.55          # the first plinth's centre, from the middle of the hall
 const PLINTH_GAP := 1.6
 const PLINTH := Vector3(1.0, 0.9, 0.9)
+const TERRACE_M := 2.1       # a raised hall: the terrace before the door, and its ramp
+const RAMP_M := 2.3
 const FLOOR := 0.08
 const WALL_H := 3.5
 const WALL_T := 0.3
@@ -23,8 +25,13 @@ const CASE_D := 0.55         # the wall cases' depth
 const CASE_SHELVES: Array[float] = [0.62, 1.22, 1.82]
 const CASE_TOP := 2.4
 
+const BRICK := Color(0.62, 0.56, 0.53)
+const PLASTER := Color(0.68, 0.73, 0.8)
+const STONE := Color(0.46, 0.49, 0.53)
 const GRAPHITE := Color("2b2d30")
 const CREAM := Color("d9d2c4")
+const ORANGE := Color("d9772b")
+const BRASS := Color(0.5, 0.465, 0.395)
 const INK := Color(0.1, 0.095, 0.09)
 const LAMP := Color(1.0, 0.86, 0.68)
 
@@ -35,6 +42,20 @@ static var _mats: Dictionary = {}
 
 static func depth(rows: int) -> float:
 	return FIRST_ROW + maxf(0.0, rows - 1) * ROW_GAP + BACK_ROOM
+
+
+## A row of up to four fits the small hall.
+static func width(longest_row: int) -> float:
+	return SMALL_WIDTH if longest_row <= 4 else WIDTH
+
+
+## The steel posts either side of the door, and the board that counts, from the middle.
+static func post_x(w: float) -> float:
+	return 3.7 if w >= WIDTH else 1.95
+
+
+static func board_x(w: float) -> float:
+	return 2.35 - w * 0.5
 
 
 ## Where a row's plinths stand. The aisle from the door stays clear: a row fills from it outwards,
@@ -50,8 +71,8 @@ static func row_points(row: int, count: int) -> Array[Vector3]:
 
 
 ## The front face of a side case: x, and the z it runs from and to. side -1 left, 1 right.
-static func case_span(d: float, side: float) -> Vector3:
-	return Vector3(side * (WIDTH * 0.5 - WALL_T - CASE_D), -1.6, -d + WALL_T + 1.3)
+static func case_span(w: float, d: float, side: float) -> Vector3:
+	return Vector3(side * (w * 0.5 - WALL_T - CASE_D), -1.6, -d + WALL_T + 1.3)
 
 
 # --- Materials -----------------------------------------------------------------------------------
@@ -61,6 +82,21 @@ static func mat(id: String) -> Material:
 		return _mats[id]
 	var m: StandardMaterial3D
 	match id:
+		"brick": m = AssetLib.pbr_material("brick_wall_02", 0.62, BRICK, true)
+		"plaster": m = AssetLib.pbr_material("concrete_wall_008", 0.34, PLASTER, true)
+		"floor": m = AssetLib.pbr_material("concrete_floor_worn_001", 0.32, Color(0.66, 0.63, 0.58), true)
+		"stone": m = AssetLib.pbr_material("concrete_wall_008", 0.7, STONE, true)
+		"roof": m = AssetLib.pbr_material("metal_plate", 0.5, Color(0.46, 0.49, 0.5), true)
+		"steel": m = _plain(GRAPHITE, 0.5, 0.35)
+		"card": m = _plain(Color(0.47, 0.455, 0.43), 0.85, 0.0)
+		"band": m = _plain(ORANGE, 0.6, 0.0)
+		"back": m = _plain(Color(0.25, 0.255, 0.26), 0.9, 0.0)
+		"brass": m = _plain(BRASS, 0.5, 0.45)
+		"lamp":
+			m = _plain(LAMP, 0.5, 0.0)
+			m.emission_enabled = true
+			m.emission = LAMP
+			m.emission_energy_multiplier = 1.7
 		"glass":  # the show glass and the windows: nearly clear, it is there for its edge and its shine
 			m = _plain(Color(0.62, 0.72, 0.75, 0.13), 0.06, 0.0)
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -97,9 +133,9 @@ static func _tinted(rough: float, metal: float) -> StandardMaterial3D:
 
 ## The hall without its finds. Its "Roof" child holds everything over head height, so the camera can
 ## see in while Lumi is inside. `rows` holds each row's plinth points, `glass` the ones under a
-## show glass; low: one lamp lights the room. The building and its furniture are modelled
-## (MuseumModel, assets/yard/museum.glb); only the panes of glass are made here.
-static func build(d: float, rows: Array, glass: Array[Vector3], low: bool) -> Node3D:
+## show glass, `cases` the side walls with one; `up` how far
+## the floor stands over the ground, on a stone terrace with a ramp; low: one lamp lights the room.
+static func build(w: float, d: float, up: float, rows: Array, glass: Array[Vector3], cases: Array[float], low: bool) -> Node3D:
 	var hall := Node3D.new()
 	hall.name = "Hall"
 	var roof := Node3D.new()
@@ -107,31 +143,56 @@ static func build(d: float, rows: Array, glass: Array[Vector3], low: bool) -> No
 	var points: Array[Vector3] = []
 	for pts: Array in rows:
 		points.append_array(pts)
-	MuseumModel.mount(hall, roof, d, points, glass)
+	# [yard] The building and its furniture are modelled (systems/camp/machines/museum_model.gd);
+	# built here: the glass, and the stone a raised hall stands on.
+	MuseumModel.mount(hall, roof, w, d, points, glass, cases)
 	var b := MeshBatch.new()
+	if up > 0.0:
+		_terrace(b, w, d, up)
 	for p: Vector3 in glass:
 		_box(b, "glass", Vector3(0.84, 0.62, 0.74), p + Vector3(0, PLINTH.y + 0.31, 0), Vector3.ZERO, false)
-	var hw: float = WIDTH * 0.5
+	var hw: float = w * 0.5
 	var bays: int = MuseumModel.side_bays(d)
 	var span: float = (d - MuseumModel.SIDE_FROM) / bays
 	for side: float in [-1.0, 1.0]:
-		var c: Vector3 = case_span(d, side)
-		_box(b, "glass", Vector3(0.01, CASE_TOP - 0.6, c.y - c.z), Vector3(c.x, (CASE_TOP + 0.58) * 0.5, (c.y + c.z) * 0.5), Vector3.ZERO, false)
+		if cases.has(side):
+			var c: Vector3 = case_span(w, d, side)
+			_box(b, "glass", Vector3(0.01, CASE_TOP - 0.6, c.y - c.z), Vector3(c.x, (CASE_TOP + 0.58) * 0.5, (c.y + c.z) * 0.5), Vector3.ZERO, false)
 		for i: int in bays:  # the strip of windows between the piers
 			_box(b, "glass", Vector3(0.02, WALL_H - SILL - 0.2, span - 0.4), Vector3(side * (hw - WALL_T * 0.5), (WALL_H + SILL) * 0.5 - 0.06, -MuseumModel.SIDE_FROM - (i + 0.5) * span), Vector3.ZERO, false)
 	b.flush(hall)
 	hall.add_child(roof)
 	var pane := PrismMesh.new()  # the front gable, between its bars
-	pane.size = Vector3(WIDTH - 0.3, RIDGE - 0.05, 0.02)
+	pane.size = Vector3(w - 0.3, RIDGE - 0.05, 0.02)
 	b.merge(pane, ProcMesh.xf(Vector3(0, WALL_H + RIDGE * 0.5, -0.2)), mat("glass"), false)
 	b.flush(roof)
 	_lights(hall, d, low)
-	_colliders(hall, d)
+	_colliders(hall, w, d, up, cases)
 	return hall
 
 
 static func _box(b: MeshBatch, m: String, size: Vector3, pos: Vector3, rot: Vector3 = Vector3.ZERO, shadow: bool = true) -> void:
 	b.merge(ProcMesh.box(size), ProcMesh.xf(pos, rot), mat(m), shadow)
+
+
+## The stone the hall stands on where the ground is uneven or wet: under the whole floor, a terrace
+## with the benches before the door, and a ramp as wide as the hall down to the ground.
+static func _terrace(b: MeshBatch, w: float, d: float, up: float) -> void:
+	var deep: float = up + 0.6
+	_box(b, "stone", Vector3(w + 0.5, deep, d + 0.35 + TERRACE_M), Vector3(0, -deep * 0.5, (TERRACE_M - d - 0.35) * 0.5))
+	b.merge(ProcMesh.box(_ramp_size(w, up)), _ramp_xf(up), mat("stone"), false)
+	_box(b, "steel", Vector3(w + 0.3, 0.02, 0.08), Vector3(0, 0.005, TERRACE_M - 0.06), Vector3.ZERO, false)
+
+
+static func _ramp_size(w: float, up: float) -> Vector3:
+	return Vector3(w - 0.6, 0.5, Vector2(RAMP_M + 0.5, up * (RAMP_M + 0.5) / RAMP_M).length())
+
+
+## The ramp's top runs from the terrace's edge to the ground RAMP_M further on, and a little into it.
+static func _ramp_xf(up: float) -> Transform3D:
+	var tilt := Basis(Vector3.RIGHT, atan2(up, RAMP_M))
+	var along: float = (RAMP_M + 0.5) * 0.5
+	return Transform3D(tilt, Vector3(0, -up * along / RAMP_M, TERRACE_M + along) - tilt.y * 0.25)
 
 
 static func _lights(hall: Node3D, d: float, low: bool) -> void:
@@ -147,22 +208,30 @@ static func _lights(hall: Node3D, d: float, low: bool) -> void:
 		hall.add_child(l)
 
 
-static func _colliders(hall: Node3D, d: float) -> void:
-	var hw: float = WIDTH * 0.5
-	EggProps.collider(hall, Vector3(WIDTH, 1.0, d), Vector3(0, FLOOR - 0.5, -d * 0.5))
+static func _colliders(hall: Node3D, w: float, d: float, up: float, cases: Array[float]) -> void:
+	var hw: float = w * 0.5
+	EggProps.collider(hall, Vector3(w, 1.0, d), Vector3(0, FLOOR - 0.5, -d * 0.5))
 	var sill := Node3D.new()
 	sill.transform = ProcMesh.xf(Vector3(0, FLOOR - 0.2, 0.62), Vector3(5.5, 0, 0))
 	hall.add_child(sill)
-	EggProps.collider(sill, Vector3(WIDTH - 1.0, 0.3, 1.1), Vector3.ZERO)
-	EggProps.collider(hall, Vector3(WIDTH, WALL_H, WALL_T), Vector3(0, WALL_H * 0.5, -d + WALL_T * 0.5))
+	EggProps.collider(sill, Vector3(w - 1.0, 0.3, 1.1), Vector3.ZERO)
+	if up > 0.0:
+		EggProps.collider(hall, Vector3(w + 0.5, up + 0.6, TERRACE_M), Vector3(0, -(up + 0.6) * 0.5, TERRACE_M * 0.5))
+		var ramp := Node3D.new()
+		ramp.transform = _ramp_xf(up)
+		hall.add_child(ramp)
+		EggProps.collider(ramp, _ramp_size(w, up), Vector3.ZERO)
+	EggProps.collider(hall, Vector3(w, WALL_H, WALL_T), Vector3(0, WALL_H * 0.5, -d + WALL_T * 0.5))
 	for side: float in [-1.0, 1.0]:
 		EggProps.collider(hall, Vector3(WALL_T, WALL_H, d), Vector3(side * (hw - WALL_T * 0.5), WALL_H * 0.5, -d * 0.5))
 		EggProps.collider(hall, Vector3(1.0, WALL_H, 0.42), Vector3(side * (hw - 0.5), WALL_H * 0.5, -0.2))
-		EggProps.collider(hall, Vector3(0.24, WALL_H, 0.24), Vector3(side * 3.7, WALL_H * 0.5, -0.2))
-		EggProps.collider(hall, Vector3(1.9, 0.46, 0.46), Vector3(side * 6.0, 0.23, 1.5))
-		var c: Vector3 = case_span(d, side)
+		EggProps.collider(hall, Vector3(0.24, WALL_H, 0.24), Vector3(side * post_x(w), WALL_H * 0.5, -0.2))
+		EggProps.collider(hall, Vector3(1.9, 0.46, 0.46), Vector3(side * (w * 0.5 - 2.75), 0.23, 1.5))
+		if not side in cases:
+			continue
+		var c: Vector3 = case_span(w, d, side)
 		EggProps.collider(hall, Vector3(CASE_D, CASE_TOP, c.y - c.z), Vector3(c.x + side * CASE_D * 0.5, CASE_TOP * 0.5, (c.y + c.z) * 0.5))
-	EggProps.collider(hall, Vector3(2.0, 2.3, 0.12), Vector3(-6.4, 1.15, -0.52))
+	EggProps.collider(hall, Vector3(2.0, 2.3, 0.12), Vector3(board_x(w), 1.15, -0.52))
 
 
 # --- Finds as one mesh -------------------------------------------------------------------------------

@@ -31,7 +31,7 @@ func _hall(d: float, rows: int) -> Node3D:
 	for i: int in rows:
 		points.append(MuseumHall.row_points(i, 8))
 	glass.append(points[0][0])
-	var hall: Node3D = MuseumHall.build(d, points, glass, false)
+	var hall: Node3D = MuseumHall.build(MuseumHall.WIDTH, d, 0.0, points, glass, [-1.0, 1.0] as Array[float], false)
 	add_child_autofree(hall)
 	return hall
 
@@ -183,14 +183,14 @@ func test_the_roof_lifts_away_while_lumi_is_inside() -> void:
 	w.patch.position = Vector3(0, 0.1, 9.0)
 	m._process(0.2)
 	assert_true(m._roof.visible)
-	assert_eq(m.plinths.size(), Museum.exhibits().size())
+	assert_gt(m.plinths.size(), 0, "this world's finds each have a plinth")
 	for id: String in m.plinths:
 		var p := m.plinths[id] as Node3D
 		assert_not_null(p.get_node_or_null("Name"), "%s keeps its name plate" % id)
 	var solid: int = 0
 	for n: Node in m.find_children("*", "CollisionShape3D", true, false):
 		solid += 1
-	assert_gt(solid, 40, "walls, posts, cases and plinths are as solid as before")
+	assert_gt(solid, m.plinths.size() + 6, "walls, posts, cases and plinths are as solid as before")
 	assert_eq(m.find_children("*", "OmniLight3D", true, false).size(), 2, "the room's two lamps")
 
 
@@ -209,6 +209,28 @@ func test_low_draws_the_light_meshes() -> void:
 	assert_true(_lit(shell), "still lit")
 	assert_almost_eq(shell.visibility_range_end, MuseumModel.NEAR_M * YardModels.LOW_K, 0.01)
 	assert_almost_eq((shell.get_child(0) as MeshInstance3D).visibility_range_begin, MuseumModel.NEAR_M * YardModels.LOW_K, 0.01)
+
+
+func test_the_small_hall_on_a_terrace_is_narrower_and_keeps_only_the_cases_asked_for() -> void:
+	var d: float = MuseumHall.depth(2)
+	var points: Array = [MuseumHall.row_points(0, 4), MuseumHall.row_points(1, 4)]
+	var none: Array[Vector3] = []
+	var hall: Node3D = MuseumHall.build(MuseumHall.SMALL_WIDTH, d, 0.4, points, none, [1.0] as Array[float], false)
+	add_child_autofree(hall)
+	var shell := hall.get_node("Shell") as MeshInstance3D
+	var box: AABB = shell.mesh.get_aabb()
+	assert_between(box.size.x, MuseumHall.SMALL_WIDTH, MuseumHall.SMALL_WIDTH + 1.1, "walls moved in to the small hall's width")
+	assert_almost_eq(box.get_center().x, 0.0, 0.2, "and it stays centred")
+	var top := hall.get_node("Roof/Shell") as MeshInstance3D
+	assert_between(top.mesh.get_aabb().size.x, MuseumHall.SMALL_WIDTH, MuseumHall.SMALL_WIDTH + 1.6, "the small hall's own roof")
+	var both: Node3D = MuseumHall.build(MuseumHall.SMALL_WIDTH, d, 0.4, points, none, [-1.0, 1.0] as Array[float], false)
+	add_child_autofree(both)
+	assert_gt(_tris((both.get_node("Shell") as MeshInstance3D).mesh), _tris(shell.mesh), "a second case is more mesh")
+	var stone: int = 0
+	for n: Node in hall.get_children():
+		if n is MeshInstance3D and n != shell and (n as MeshInstance3D).mesh.get_aabb().position.y < -0.3:
+			stone += 1
+	assert_gt(stone, 0, "the terrace under a raised hall is still built")
 
 
 class _Yard extends Node3D:

@@ -95,8 +95,10 @@ func blocks_local(q: Vector2) -> bool:
 	return _in_clear_box(q)
 
 
-func _in_clear_box(q: Vector2) -> bool:
+func _in_clear_box(q: Vector2, bare_only: bool = false) -> bool:
 	for bx: Array in boxes:  # [v8hex]
+		if bare_only and not bool(bx[4]):
+			continue
 		var dq: Vector2 = q - (bx[0] as Vector2)
 		var hb: Vector2 = bx[3]
 		if absf(dq.dot(bx[1])) < hb.x and absf(dq.dot(bx[2])) < hb.y:
@@ -111,12 +113,18 @@ func _in_clear_box(q: Vector2) -> bool:
 var boxes: Array = []
 
 
-func add_clear_box(xf: Transform3D, half: Vector2) -> void:
+## bare: a building the player placed stands here, so trash on it goes (SphereField.bare).
+func add_clear_box(xf: Transform3D, half: Vector2, bare: bool = false) -> void:
 	var o: Vector3 = xf_inv * xf.origin
 	var ax: Vector3 = xf_inv.basis * xf.basis.x
 	var az: Vector3 = xf_inv.basis * xf.basis.z
-	boxes.append([Vector2(o.x, o.z), Vector2(ax.x, ax.z).normalized(), Vector2(az.x, az.z).normalized(), half])
+	boxes.append([Vector2(o.x, o.z), Vector2(ax.x, ax.z).normalized(), Vector2(az.x, az.z).normalized(), half, bare])
 	version += 1
+
+
+## Whether a direction lies on ground a placed building took over (SphereField.bare).
+func bare_ground(dir: Vector3) -> bool:
+	return _in_clear_box(local(dir), true)
 
 
 func blocks(dir: Vector3) -> bool:
