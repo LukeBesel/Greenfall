@@ -3239,14 +3239,6 @@
   "pt_BR": "A plaqueta de turno dele está debaixo do lixo na Roda Caída.",
   "zh_CN": "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
  },
- "Hold %s to toss scrap  ·  %d/%d": {
-  "de": "Halte %s gedrückt, um Müll zu werfen  ·  %d/%d",
-  "es": "Mantén pulsado %s para lanzar basura  ·  %d/%d",
-  "fr": "Maintiens %s pour lancer des déchets  ·  %d/%d",
-  "ja": "%s長押しでゴミを投げる  ·  %d/%d",
-  "pt_BR": "Segure %s para jogar lixo  ·  %d/%d",
-  "zh_CN": "按住 %s 扔垃圾  ·  %d/%d"
- },
  "Home on Rime. The camp, the workbench and the first robots.": {
   "de": "Deine Basis auf Rime. Das Lager, die Werkbank und die ersten Roboter.",
   "es": "Tu base en Rime. El campamento, el banco de trabajo y los primeros robots.",
@@ -8206,5 +8198,21 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
+ },
+ "Hold %s to toss scrap  ·  %d/%d": {
+  "de": "Halte %s gedrückt, um Müll zu werfen  ·  %d/%d",
+  "es": "Mantén pulsado %s para lanzar basura  ·  %d/%d",
+  "fr": "Maintiens %s pour lancer des déchets  ·  %d/%d",
+  "ja": "%s長押しでゴミを投げる  ·  %d/%d",
+  "pt_BR": "Segure %s para jogar lixo  ·  %d/%d",
+  "zh_CN": "按住 %s 扔垃圾  ·  %d/%d"
+ },
+ "Robots need a way through here": {
+  "de": "Roboter brauchen hier einen Durchgang",
+  "es": "Los robots necesitan paso por aquí",
+  "fr": "Les robots doivent pouvoir passer ici",
+  "ja": "ここはロボットの通り道です",
+  "pt_BR": "Os robôs precisam passar por aqui",
+  "zh_CN": "这里要给机器人留出通道"
  }
 }
