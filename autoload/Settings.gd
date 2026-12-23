@@ -126,6 +126,9 @@ var quality_auto: bool = false
 var quality_note: String = ""
 ## The first-play frame-time probe (systems/quality_probe.gd) ran (it only steps down once).
 var quality_probe_done: bool = false
+## The preset is the player's own answer: picked in Settings, or given to the title's question
+## (quality_offer). Saves from before this key cannot tell a choice from the old High default.
+var quality_asked: bool = false
 ## Pad button art: 0 automatic (from the controller's name), 1 Xbox, 2 PlayStation, 3 Steam Deck.
 var glyph_style: int = 0
 ## Right-stick camera speed multiplier (0.5..2).
@@ -401,6 +404,7 @@ func save_settings() -> void:
 	cfg.set_value("display", "quality_auto", quality_auto)  # [deck]
 	cfg.set_value("display", "quality_note", quality_note)
 	cfg.set_value("display", "quality_probe_done", quality_probe_done)
+	cfg.set_value("display", "quality_asked", quality_asked)
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
@@ -470,6 +474,7 @@ func load_settings() -> void:
 	quality_auto = _flag(cfg, "display", "quality_auto", false)  # [deck]
 	quality_note = str(cfg.get_value("display", "quality_note", ""))
 	quality_probe_done = _flag(cfg, "display", "quality_probe_done", false)
+	quality_asked = _flag(cfg, "display", "quality_asked", false)
 	glyph_style = clampi(int(_num(cfg, "controls", "glyph_style", 0)), 0, 3)
 	stick_sensitivity = clampf(_num(cfg, "controls", "stick_sensitivity", 1.0), 0.5, 2.0)
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
@@ -1076,6 +1081,23 @@ func set_quality_manual(q: int) -> void:
 	quality = clampi(q, 0, 3)
 	quality_auto = false
 	quality_probe_done = true
+	quality_asked = true
+
+
+## The lower preset to offer this install once, -1 for none: High was the start preset on every
+## computer until built-in PC graphics moved to Low, and it runs there at 8 to 13 FPS.
+func quality_offer() -> int:
+	if DisplayServer.get_name() == "headless" or no_write or settings_path != SETTINGS_PATH:
+		return -1
+	return QualityDetect.offer(QualityDetect.pick(QualityDetect.probe_info()), quality, quality_asked)
+
+
+## The player's answer to that offer. A render scale of their own stays.
+func answer_quality_offer(picked: Dictionary, lower: bool) -> void:
+	if lower:
+		_detected_quality(picked, is_equal_approx(render_scale, 1.0))
+	quality_asked = true
+	save_settings()
 
 
 ## Particle count multiplier for the current preset (Low halves bursts and rain).

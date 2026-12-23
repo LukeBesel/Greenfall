@@ -3,7 +3,12 @@ extends RefCounted
 ## shows its one far mesh (RobotVisual._far) at any distance and rests its springs, so a crew of 26
 ## in one street costs little more than a crew of six.
 
-const MOST: Array[int] = [2, 4, 6, 6]  # by quality preset
+## By quality preset: this many robots have their full body wherever they stand.
+const MOST: Array[int] = [2, 4, 6, 6]
+## This near the light body shows, so every robot here has its full body, up to a crowd nobody
+## could draw (30 at one bay). On Low the cap holds at any distance.
+const CLOSE_M: float = 14.0
+const CLOSE_MOST: Array[int] = [2, 12, 16, 16]
 const EVERY_MS: int = 250
 ## A robot that already has its full body counts as this much closer, so two at the same distance
 ## do not trade places again and again.
@@ -43,10 +48,11 @@ static func rank() -> void:
 		if not views.has(cam):
 			views[cam] = []
 		(views[cam] as Array).append([d * (KEEP if v.full_body else 1.0), v])
-	var most: int = MOST[clampi(Settings.quality, 0, 3)]
+	var q: int = clampi(Settings.quality, 0, 3)
 	for cam: Camera3D in views:
 		var row: Array = views[cam]
-		if row.size() > most:
+		if row.size() > MOST[q]:
 			row.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 		for i: int in row.size():
-			(row[i][1] as RobotVisual).show_full_body(i < most)
+			var close: bool = float(row[i][0]) < CLOSE_M and i < CLOSE_MOST[q]
+			(row[i][1] as RobotVisual).show_full_body(i < MOST[q] or close)

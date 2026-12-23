@@ -123,6 +123,8 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	if _kind != null:
 		_kind.call("build", self)
 		RobotFarProxy.build(self)  # [planets] one cheap mesh from FAR_M on, as the workers
+		if type_id == "skimmer":
+			_kind.call("fittings", self)
 	elif base_type == "skimmer":
 		_skim()
 	else:
@@ -173,6 +175,7 @@ func _job_kit(t: String) -> void:
 	var shiny: bool = look in ["modern", "hover"]
 	match t:
 		"finder":
+			top.z += 0.08  # the scoop's throw passes in front of the mast
 			var sensor := top + Vector3(0, 0.35, 0)
 			_rod(_body, top, sensor, 0.035, Mats.metal("dark_steel"), 8)
 			_mi(_body, ProcMesh.cyl(0.16, 0.09, 0.09, 16), Mats.metal("steel"), sensor)
@@ -213,6 +216,7 @@ func _job_kit(t: String) -> void:
 ## Waterer kit per tier: a strapped plastic drum and garden hose (Mk I), a painted tank with a
 ## sight glass and spray bar (Mk II), a glossy capsule with a glowing level strip and boom (Mk III),
 ## a glass orb of glowing water with a ring nozzle (Mk IV). The level gauge follows the tank.
+## The hoses and nozzles run low past the shoulders, clear of the lift and the visor.
 func _drip_kit(top: Vector3) -> void:
 	var _steel: Material = Mats.metal("steel")
 	# [r3] The water glows the Drip's own pale blue (its eyes), never cyan; tanks and drums are
@@ -233,9 +237,9 @@ func _drip_kit(top: Vector3) -> void:
 			_fill_gauge(top + Vector3(-0.2, 0.255, 0.1), ProcMesh.cyl(0.048, 0.048, 0.15, 12), Mats.lamp(water, 1.1), 0.15)
 			# Garden hose to a pipe nozzle out front.
 			var hose: Material = Mats.rubber(Color(0.15, 0.55, 0.25))
-			_cable(_body, top + Vector3(-0.2, 0.04, -0.1), Vector3(-0.42, 0.62, -0.08), Vector3(-0.31, 0.6, -0.36), 0.018, hose)
-			_mi(_body, ProcMesh.cyl(0.03, 0.02, 0.08, 10), Mats.metal("brass"), Vector3(-0.31, 0.6, -0.39), Vector3(90, 0, 0))
-			nozzle_point = Vector3(-0.31, 0.6, -0.44)
+			_cable(_body, top + Vector3(-0.2, 0.04, -0.1), Vector3(-0.3, 0.5, 0.1), Vector3(-0.24, 0.49, -0.41), 0.018, hose)
+			_mi(_body, ProcMesh.cyl(0.03, 0.02, 0.08, 10), Mats.metal("brass"), Vector3(-0.24, 0.49, -0.44), Vector3(90, 0, 0))
+			nozzle_point = Vector3(-0.24, 0.49, -0.49)
 		"restored":
 			# Painted backpack tank with a sight glass on top, piped to a chrome spray bar out front.
 			var tank: Material = _worn(pale, 0.95, 0.2, 0.3, 0.0)
@@ -248,12 +252,12 @@ func _drip_kit(top: Vector3) -> void:
 			_fill_node = gauge
 			_mi(gauge, ProcMesh.box(Vector3(0.22, 0.01, 0.03)), Mats.lamp(water, 1.5), Vector3(0.11, 0, 0))
 			gauge.set_meta("axis", "x")
-			_cable(_body, bp + Vector3(0.24, 0.0, -0.1), Vector3(0.34, 0.7, 0.1), Vector3(0.24, 0.62, -0.44), 0.02, Mats.rubber(Color(0.12, 0.12, 0.13)))
-			_mi(_body, ProcMesh.cyl(0.018, 0.018, 0.5, 8), Mats.metal("chrome"), Vector3(0, 0.62, -0.45), Vector3(0, 0, 90))
+			_cable(_body, bp + Vector3(0.24, 0.0, -0.1), Vector3(0.3, 0.6, 0.1), Vector3(0.24, 0.49, -0.41), 0.02, Mats.rubber(Color(0.12, 0.12, 0.13)))
+			_mi(_body, ProcMesh.cyl(0.018, 0.018, 0.5, 8), Mats.metal("chrome"), Vector3(0, 0.49, -0.42), Vector3(0, 0, 90))
 			for x: float in [-0.14, 0.0, 0.14]:
-				_mi(_body, ProcMesh.cyl(0.015, 0.022, 0.05, 8), _glow(water, 1.0), Vector3(x * 1.5, 0.6, -0.47), Vector3(-60, 0, 0))
+				_mi(_body, ProcMesh.cyl(0.015, 0.022, 0.05, 8), _glow(water, 1.0), Vector3(x * 1.5, 0.47, -0.44), Vector3(-60, 0, 0))
 			_stencil(_body, "H2O", bp + Vector3(0, 0, 0.143), Vector3.ZERO, 30)
-			nozzle_point = Vector3(0, 0.6, -0.5)
+			nozzle_point = Vector3(0, 0.47, -0.47)
 		"modern":
 			# A glossy backpack tank behind the visor head, level strip on top, hose to a front nozzle ring.
 			var white: Material = _gloss(Color(0.95, 0.95, 0.94), 0.25, 0.0, 0.6)
@@ -267,10 +271,10 @@ func _drip_kit(top: Vector3) -> void:
 			_fill_node = strip
 			_mi(strip, ProcMesh.box(Vector3(0.32, 0.012, 0.035)), _glow(water, 1.6), Vector3(0.16, 0, 0))
 			strip.set_meta("axis", "x")
-			_cable(_body, bp + Vector3(0.24, -0.02, -0.08), Vector3(0.34, 0.7, 0.1), Vector3(0.29, 0.64, -0.34), 0.016, dk)
-			_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.08, 12), dk, Vector3(0.29, 0.64, -0.37), Vector3(90, 0, 0))
-			_mi(_body, ProcMesh.torus(0.025, 0.042, 16, 4), _glow(water, 1.8), Vector3(0.29, 0.64, -0.415), Vector3(90, 0, 0))
-			nozzle_point = Vector3(0.29, 0.64, -0.43)
+			_cable(_body, bp + Vector3(0.24, -0.02, -0.08), Vector3(0.3, 0.6, 0.1), Vector3(0.24, 0.49, -0.41), 0.016, dk)
+			_mi(_body, ProcMesh.cyl(0.03, 0.03, 0.08, 12), dk, Vector3(0.24, 0.49, -0.44), Vector3(90, 0, 0))
+			_mi(_body, ProcMesh.torus(0.025, 0.042, 16, 4), _glow(water, 1.8), Vector3(0.24, 0.49, -0.485), Vector3(90, 0, 0))
+			nozzle_point = Vector3(0.24, 0.49, -0.5)
 		_:
 			# Mk IV: a floating glass orb of glowing water above the crown.
 			var orb_c: Vector3 = hopper_point + Vector3(0, 0.42, 0.17)
@@ -423,7 +427,7 @@ func _cable(parent: Node3D, a: Vector3, mid: Vector3, b: Vector3, r: float, mat:
 	for i: int in range(1, 5):
 		var t: float = i / 4.0
 		var q: Vector3 = a.lerp(mid, t).lerp(mid.lerp(b, t), t)
-		_rod(parent, p, q, r, mat, 6)
+		_rod(parent, p, q, r, mat, 6).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		p = q
 
 
@@ -488,7 +492,9 @@ func _round_eye(parent: Node3D, pos: Vector3, r: float, col: Color, bezel: Mater
 const WORKERS_PATH := "res://art/models/robots/workers.glb"
 ## The scrap-built bodies laid over them, part by part under the same names (docs/ART_LOG.md, slots
 ## 39 and 40): bare metal wears the file's own "Forge" material, the rest the slots above.
-const CREW_PATHS: Array[String] = ["res://assets/helpers/scoopie.glb", "res://assets/helpers/haulbug.glb"]
+const CREW_PATHS: Array[String] = ["res://assets/helpers/scoopie.glb", "res://assets/helpers/haulbug.glb",
+	"res://assets/helpers/seedling.glb", "res://assets/helpers/drip.glb", "res://assets/helpers/finder.glb",
+	"res://assets/helpers/multibot.glb", "res://assets/helpers/skimmer.glb"]
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
 const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
@@ -693,6 +699,60 @@ func nod(strength: float = 1.0) -> void:
 	_happy_t = PlanetRobots.HAPPY_S
 
 
+## The light body's bar eyes become the family's rings, open toward the outer top, on the same glass.
+static func _far_ring_eyes(mesh: Mesh) -> Mesh:
+	var arr: Array = MeshData.arrays(mesh, 0)
+	if arr[Mesh.ARRAY_COLOR] == null or arr[Mesh.ARRAY_INDEX] == null:
+		return mesh
+	var pos: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var col: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var keep := PackedInt32Array()
+	var box: Dictionary = {}  # side: AABB of that eye's bar
+	for i: int in range(0, idx.size(), 3):
+		var eye := true
+		for c: int in 3:
+			var p: Vector3 = pos[idx[i + c]]
+			eye = eye and col[idx[i + c]].g > 0.95 and p.y > 0.6 and p.z < -0.3 and absf(p.x) < 0.2
+		if not eye:
+			keep.append_array(idx.slice(i, i + 3))
+			continue
+		var s: float = signf(pos[idx[i]].x)
+		for c: int in 3:
+			var p: Vector3 = pos[idx[i + c]]
+			box[s] = (box[s] as AABB).expand(p) if box.has(s) else AABB(p, Vector3.ZERO)
+	if box.size() != 2:
+		return mesh
+	arr[Mesh.ARRAY_INDEX] = keep
+	var body := ArrayMesh.new()
+	body.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var parts: Array = [{"mesh": body, "keep_colors": true}]
+	for s: float in box:
+		var b: AABB = box[s]
+		var r: float = b.size.y * 0.55
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		st.set_normal(Vector3.FORWARD)
+		for i: int in 9:  # 270 degrees; the gap is centred on the outer top
+			var a0: float = PI * 0.5 + i * PI / 6.0
+			for t: Vector2 in [Vector2(a0, 1.0), Vector2(a0 + PI / 6.0, 1.0), Vector2(a0 + PI / 6.0, 0.6), Vector2(a0, 1.0), Vector2(a0 + PI / 6.0, 0.6), Vector2(a0, 0.6)]:
+				st.add_vertex(Vector3(s * cos(t.x), sin(t.x), 0.0) * r * t.y)
+		# Wind both sides the same way: seen from the front (-Z) the triangles run clockwise.
+		var xf := Transform3D(Basis.from_euler(Vector3(0, -s * 0.2, 0)), Vector3(b.get_center().x, b.get_center().y, b.position.z - 0.012))
+		var ring: Array = st.commit_to_arrays()
+		if s < 0.0:
+			var v: PackedVector3Array = ring[Mesh.ARRAY_VERTEX]
+			for i: int in range(0, v.size(), 3):
+				var k: Vector3 = v[i + 1]
+				v[i + 1] = v[i + 2]
+				v[i + 2] = k
+			ring[Mesh.ARRAY_VERTEX] = v
+		var m := ArrayMesh.new()
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ring)
+		parts.append(ProcMesh.part(m, xf, Color(1.0, 1.0, 0.0)))
+	return ProcMesh.merge(parts)
+
+
 static func _load_wparts() -> void:
 	if not _wparts.is_empty():
 		return
@@ -700,7 +760,8 @@ static func _load_wparts() -> void:
 		var inst: Node = (load(path) as PackedScene).instantiate()
 		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
 			var mi: MeshInstance3D = n
-			_wparts[str(mi.name)] = mi.mesh
+			var part: String = str(mi.name)
+			_wparts[part] = _far_ring_eyes(mi.mesh) if part.contains("_far") and part.left(3) in ["sc_", "hb_"] else mi.mesh
 		inst.free()
 	# Fixed lamps (headlights, tail lights): their colour is in the vertex colours.
 	_lamp_mat = StandardMaterial3D.new()
@@ -805,6 +866,16 @@ func _wpart(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, shadow: b
 	return mi
 
 
+## The shell of a worker: each job on the Scoopie's chassis has its own, with its fittings on it.
+func _shell_part(pre: String) -> String:
+	match type_id:
+		"seedling", "finder", "multibot":
+			return "sc_body_" + type_id
+		"drip":
+			return "sc_body_drip_" + look
+	return pre + "body"
+
+
 func _build_worker(base_type: String) -> void:
 	_load_wparts()
 	_worker = true
@@ -886,7 +957,7 @@ func _build_worker(base_type: String) -> void:
 	var dark_trim: Material = _mats["trim"]
 	# (Settler livery: the panels stay shell white, so the band plates are the one colour.)
 	_mats["trim"] = _hero((role if settler_livery() else second).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
-	_wpart(_body, pre + "body")
+	_wpart(_body, _shell_part(pre))
 	_mats["trim"] = dark_trim
 	_wpart(_body, pre + "lamps", Vector3.ZERO, false)
 	if lit:
@@ -1056,6 +1127,7 @@ func _build_worker(base_type: String) -> void:
 	# are both the role colour, so a robot is told by its colour across the field.
 	_far_mat.set_shader_parameter("paint", role)
 	_far_mat.set_shader_parameter("accent", role.darkened(0.12))
+	_far_mat.set_shader_parameter("kit", second)
 	_far_mat.set_shader_parameter("glow", glow)
 	_far.material_override = _far_mat
 	_far.visibility_range_begin = FAR_M
@@ -1147,12 +1219,61 @@ func lift_bale(cargo: Node3D, source: MeshInstance3D = null) -> void:
 		_lift_strap.transform = _lift_bale.transform
 
 
+## The far mesh of a job robot carries its kit in a few blocks: the scanner, drum, tank or rack is
+## what tells it from a Scoopie. Merged into the one mesh, so it is still one draw.
+func _far_with_kit(part: String) -> Mesh:
+	if type_id not in ["finder", "seedling", "drip", "multibot"]:
+		return _wparts[part]
+	var key := "%s|%s|%s" % [part, type_id, look]
+	if _wparts.has(key):
+		return _wparts[key]
+	# Vertex colours as worker_far.gdshader reads them: R light, G which paint.
+	var pale := Color(1.0, 0.22, 0.0)
+	var dark := Color(1.0, 0.66, 0.0)
+	var lit := Color(1.0, 1.0, 0.0)
+	var shell := Color(1.0, 0.0, 0.0)
+	var lying := Vector3(0, 0, 90)
+	var top: Vector3 = hopper_point + Vector3(0, 0.08, 0.12)
+	var parts: Array = [{"mesh": _wparts[part], "keep_colors": true}]
+	match type_id:
+		"finder":
+			var at := top + Vector3(0, 0.35, 0.08)
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.035, 0.035, 0.35, 5), ProcMesh.xf(at - Vector3(0, 0.175, 0)), dark))
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.16, 0.09, 0.09, 9), ProcMesh.xf(at), dark))
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.15, 0.15, 0.02, 9), ProcMesh.xf(at + Vector3(0, 0.055, 0)), lit))
+		"seedling":
+			var at := top + Vector3(-0.07, 0.05, 0.1)
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.115, 0.135, 0.28, 9), ProcMesh.xf(at + Vector3(0, 0.14, 0)), pale))
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.115, 0.115, 0.02, 9), ProcMesh.xf(at + Vector3(0, 0.29, 0)), lit))
+			for s: float in [-1.0, 1.0]:
+				parts.append(ProcMesh.part(ProcMesh.sphere(0.06, 6, 3), ProcMesh.xf(at + Vector3(s * 0.06, 0.46, 0), Vector3(0, 0, -s * 28.0), Vector3(1.2, 0.4, 0.8)), shell))
+			parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.018, 0.18, 0.018)), ProcMesh.xf(at + Vector3(0, 0.37, 0)), shell))
+		"drip":
+			if hover:
+				parts.append(ProcMesh.part(ProcMesh.sphere(0.16, 9, 5), ProcMesh.xf(hopper_point + Vector3(0, 0.42, 0.17)), lit))
+			elif look == "salvage":
+				parts.append(ProcMesh.part(ProcMesh.cyl(0.14, 0.14, 0.42, 9), ProcMesh.xf(top + Vector3(0, 0.14, 0.02), lying), pale))
+			else:
+				parts.append(ProcMesh.part(ProcMesh.cyl(0.145, 0.145, 0.42, 9), ProcMesh.xf(back_point, lying), pale))
+				for s: float in [-1.0, 1.0]:
+					parts.append(ProcMesh.part(ProcMesh.cyl(0.06, 0.145, 0.07, 9), ProcMesh.xf(back_point + Vector3(s * 0.245, 0, 0), Vector3(0, 0, -s * 90.0)), pale))
+		"multibot":
+			var at := top + Vector3(0, 0.15, 0.12)
+			parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.6, 0.035, 0.2)), ProcMesh.xf(at), dark))
+			parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.3, 0.22, 0.03)), ProcMesh.xf(at - Vector3(0, 0.11, 0)), dark))
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.055, 0.055, 0.18, 7), ProcMesh.xf(at + Vector3(-0.22, 0.11, 0)), pale))
+			parts.append(ProcMesh.part(ProcMesh.cyl(0.055, 0.055, 0.2, 7), ProcMesh.xf(at + Vector3(0, 0.075, 0), lying), lit))
+			parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.11, 0.06, 0.13)), ProcMesh.xf(at + Vector3(0.22, 0.05, 0)), pale))
+	_wparts[key] = ProcMesh.merge(parts)
+	return _wparts[key]
+
+
 ## Far away the one mesh shows an empty bed or a full one.
 func _show_far_load(loaded: bool) -> void:
 	var part := ("sc_far" if _bucket != null else ("hb_far_carry" if loaded else "hb_far_open"))
 	if hover:
 		part = "sc_far_hover" if _bucket != null else ("hb_far_hover_carry" if loaded else "hb_far_hover")
-	_far.mesh = _wparts[part]
+	_far.mesh = _far_with_kit(part)
 
 
 func _bed_impulse(loading: bool) -> void:

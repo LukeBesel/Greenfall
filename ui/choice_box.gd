@@ -1,0 +1,115 @@
+class_name ChoiceBox
+extends CanvasLayer
+## A short question over whatever is on screen (a film, the pause menu, the title), with a few
+## buttons. It answers once with `chosen` and frees itself. Esc / B picks the first button, so that
+## one is always the safe answer. No key or stick reaches the screen behind it, and with `hold` the
+## game stands still too; what was paused before stays paused after.
+
+signal chosen(index: int)
+
+var buttons: Array[Button] = []
+var _hold: bool = false
+var _was_paused: bool = false
+var _was_mouse: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
+var _was_focus: Control
+var _done: bool = false
+
+
+## `options`: the button texts, the safe one first.
+static func ask(title: String, text: String, options: Array[String], hold: bool) -> ChoiceBox:
+	var box := ChoiceBox.new()
+	box._hold = hold
+	box._build(title, text, options)
+	(Engine.get_main_loop() as SceneTree).root.add_child(box)
+	return box
+
+
+func _build(title: String, text: String, options: Array[String]) -> void:
+	layer = 110  # over every film and screen, under the loading screen
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.theme = UITheme.get_theme()
+	add_child(root)
+	var dim := ColorRect.new()
+	dim.color = Color(0.03, 0.035, 0.04, 0.7)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", SettingsPanel.glass())
+	center.add_child(panel)
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(440, 0)
+	col.add_theme_constant_override("separation", 12)
+	panel.add_child(col)
+	if title != "":
+		col.add_child(_line(UITheme.label(title, 24, BenchKit.HOLO)))
+	col.add_child(_line(UITheme.label(text, 17)))
+	for i: int in options.size():
+		var b := Button.new()
+		b.text = options[i]
+		b.custom_minimum_size = Vector2(0, 46)
+		b.add_theme_font_size_override("font_size", 17)
+		Inst.tab(b, false)
+		b.pressed.connect(answer.bind(i))
+		col.add_child(b)
+		buttons.append(b)
+
+
+func _line(l: Label) -> Label:
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
+func _ready() -> void:
+	_was_focus = get_viewport().gui_get_focus_owner()
+	_was_mouse = Input.mouse_mode
+	_was_paused = get_tree().paused
+	if _hold:
+		get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	for i: int in buttons.size():
+		var b: Button = buttons[i]
+		var up: NodePath = b.get_path_to(buttons[wrapi(i - 1, 0, buttons.size())])
+		var down: NodePath = b.get_path_to(buttons[wrapi(i + 1, 0, buttons.size())])
+		b.focus_neighbor_top = up
+		b.focus_neighbor_left = up
+		b.focus_previous = up
+		b.focus_neighbor_bottom = down
+		b.focus_neighbor_right = down
+		b.focus_next = down
+	buttons[0].grab_focus()
+
+
+func _process(_delta: float) -> void:
+	if not _done and not get_viewport().gui_get_focus_owner() in buttons:
+		buttons[0].grab_focus()  # a screen behind took the focus while it opened
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		answer(0)
+
+
+## Whatever the buttons did not use stops here.
+func _unhandled_input(_event: InputEvent) -> void:
+	get_viewport().set_input_as_handled()
+
+
+func answer(i: int) -> void:
+	if _done:
+		return
+	_done = true
+	Audio.play("click", 1.0, -6.0)
+	if _hold:
+		get_tree().paused = _was_paused
+	Input.mouse_mode = _was_mouse
+	if is_instance_valid(_was_focus) and _was_focus.is_visible_in_tree():
+		_was_focus.grab_focus()
+	chosen.emit(i)
+	queue_free()

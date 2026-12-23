@@ -1004,7 +1004,7 @@ func _fire_cues(lt: float) -> void:
 
 
 func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "thud") -> void:
-	Audio.play(name_ if Audio.has_sound(name_) else fallback, pitch, db)
+	Audio.film_cue(name_ if Audio.has_sound(name_) else fallback, pitch, db)  # ends with the film on a skip
 
 
 ## True once every `every` seconds of the current shot (a steady, repeatable rhythm for puffs).
@@ -3114,6 +3114,7 @@ func skip() -> void:
 	if _pauser:
 		_pauser.set_paused(false)
 	_skipped = true
+	Audio.stop_film_cues()
 	_finish()
 
 
