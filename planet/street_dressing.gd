@@ -1133,55 +1133,81 @@ func _build_billboard(spot: Vector2) -> void:
 ## What the weather left of the last poster: a sun going down over hills, sun-bleached, in steel
 ## sheets on the frame's rails. Some sheets have blown off and most have torn edges, so the frame
 ## shows through and the board never reads as one dark slab. Boxes only: the sign is one batch.
+## Each layer stands a finger's width before the one behind it, in strips whose ends lean with the
+## outline, so the sun is round and the hills run smoothly from strip to strip.
 func _poster(x: float, y0: float, z: float, w: float, h: float) -> void:
-	var sky := Color(0.62, 0.64, 0.58, PAINT)
-	var haze := Color(0.7, 0.62, 0.5, PAINT)
-	var sun := Color(0.74, 0.5, 0.34, PAINT)
-	var hill := Color(0.4, 0.44, 0.36, PAINT)
-	var near := Color(0.3, 0.35, 0.31, PAINT)
-	var band := Color(0.47, 0.27, 0.22, PAINT)
+	var sky := Color(0.6, 0.64, 0.6, PLAST)
+	var haze := Color(0.73, 0.64, 0.5, PLAST)
+	var sun := Color(0.76, 0.47, 0.3, PLAST)
+	var hill := Color(0.45, 0.5, 0.4, PLAST)
+	var near := Color(0.3, 0.37, 0.32, PLAST)
+	var band := Color(0.5, 0.27, 0.21, PLAST)
 	var bare := Color(0.44, 0.42, 0.39, STEEL)
 	var top: float = y0 + h
 	if _garden_rail != Vector3.ZERO:
 		top = y0 + h * 0.62  # Leave the top bay free for the seed store's new solar rack.
 	const SHEETS: int = 10
 	const COLS: int = 4
+	const SUN_R: float = 1.7
 	# How much of each sheet is left, from its bottom and from its top (0 = whole, 1 = gone).
 	var low: Array[float] = [0.0, 0.0, 0.12, 1.0, 0.0, 0.0, 0.3, 0.0, 1.0, 0.0]
 	var high: Array[float] = [0.1, 0.0, 0.0, 1.0, 0.38, 0.0, 0.0, 0.05, 1.0, 0.22]
+	var fades: Array[float] = [0.0, 0.05, -0.03, 0.0, 0.08, 0.02, -0.04, 0.06, 0.0, 0.03]
 	var sheet_w: float = w / SHEETS
-	var centre := Vector2(x + w * 0.17, y0 + h * 0.5)
+	var strip: float = sheet_w / COLS
+	var sun_y: float = y0 + h * 0.5
+	var far_line := func(at: float) -> float: return y0 + h * (0.4 + 0.07 * sin((at - x) / w * 9.0 + 0.6))
+	var near_line := func(at: float) -> float: return y0 + h * (0.27 + 0.05 * sin((at - x) / w * 6.0 + 2.4))
+	var sun_half := func(at: float) -> float: return sqrt(maxf(SUN_R * SUN_R - pow(at - x - w * 0.17, 2.0), 0.0))
 	for i: int in SHEETS:
 		if low[i] >= 1.0:
 			continue
-		var fade: float = [0.0, 0.05, -0.03, 0.0, 0.08, 0.02, -0.04, 0.06, 0.0, 0.03][i]
 		for j: int in COLS:
-			var cx: float = x - w * 0.5 + (i + (j + 0.5) / COLS) * sheet_w
+			var l: float = x - w * 0.5 + (i * COLS + j) * strip
+			var r: float = l + strip
 			var tear: float = [0.0, 0.05, 0.02, 0.09][(i * 3 + j) % 4]
 			var b0: float = y0 + 0.05 + (h * (low[i] + tear) if low[i] > 0.0 else 0.0)
 			var b1: float = minf(top, y0 + h - 0.05 - (h * (high[i] + tear) if high[i] > 0.0 else 0.0))
-			var u: float = (cx - x) / w
-			var far_y: float = y0 + h * (0.4 + 0.07 * sin(u * 9.0 + 0.6))
-			var near_y: float = y0 + h * (0.27 + 0.05 * sin(u * 6.0 + 2.4))
-			var marks: Array = [[y0, bare], [y0 + 0.12, band], [y0 + h * 0.15, near], [near_y, hill], [far_y, haze]]
-			var dx: float = absf(cx - centre.x)
-			if dx < 1.7:
-				var half: float = sqrt(1.7 * 1.7 - dx * dx)
-				marks.append([maxf(centre.y - half, far_y), sun])
-				marks.append([maxf(centre.y + half, far_y), sky])
-			else:
-				marks.append([y0 + h * 0.62, sky])
-			for k: int in marks.size():
-				var a: float = maxf(float(marks[k][0]), b0)
-				var e: float = minf(float(marks[k + 1][0]) if k + 1 < marks.size() else y0 + h, b1)
-				if e - a < 0.01:
-					continue
-				var col: Color = (marks[k][1] as Color).lightened(maxf(fade, 0.0)).darkened(maxf(-fade, 0.0))
-				col.a = (marks[k][1] as Color).a
-				_deco.box(Transform3D(Basis(), Vector3(cx, (a + e) * 0.5, z - 0.19)), Vector3(sheet_w / COLS, e - a, 0.05), col)
+			var flat := func(_at: float) -> float: return b1
+			var layers: Array = [[flat, sky], [func(_at: float) -> float: return y0 + h * 0.62, haze],
+				[func(at: float) -> float: return sun_y + float(sun_half.call(at)), sun], [far_line, hill], [near_line, near],
+				[func(_at: float) -> float: return y0 + h * 0.13, band]]
+			for k: int in layers.size():
+				var line: Callable = layers[k][0]
+				var yl: float = line.call(l)
+				var yr: float = line.call(r)
+				var base: float = b0
+				if k == 2:
+					if maxf(yl, yr) - sun_y < 0.02:
+						continue
+					# The sun's lower half hides behind the far hill.
+					base = maxf(b0, minf(sun_y - 0.5 * (yl + yr - 2.0 * sun_y), float(far_line.call(l + strip * 0.5)) - 0.3))
+				if maxf(yl, yr) > b1:
+					yl = b1
+					yr = b1
+				_poster_strip(l, r, base, yl, yr, z - 0.19 + k * 0.012, _bleached(layers[k][1], fades[i]))
 		# The seam strip that holds the sheet's edge to the rails.
 		var s0: float = y0 + 0.05
-		_deco.box(Transform3D(Basis(), Vector3(x - w * 0.5 + i * sheet_w + 0.02, (s0 + top) * 0.5, z - 0.16)), Vector3(0.05, top - s0 - 0.05, 0.03), bare)
+		_deco.box(Transform3D(Basis(), Vector3(x - w * 0.5 + i * sheet_w + 0.02, (s0 + top) * 0.5, z - 0.12)), Vector3(0.05, top - s0 - 0.05, 0.05), bare)
+
+
+func _bleached(c: Color, fade: float) -> Color:
+	var out: Color = c.lightened(fade) if fade > 0.0 else c.darkened(-fade)
+	out.a = c.a
+	return out
+
+
+## One upright strip of the poster from `base` up to a top edge that runs from yl to yr.
+func _poster_strip(l: float, r: float, base: float, yl: float, yr: float, z: float, col: Color) -> void:
+	var tall: float = (yl + yr) * 0.5 - base
+	var lean: float = (yr - yl) / (r - l)
+	if tall < 0.02:
+		return
+	# The foot leans too; keep it from hanging below the sheet's edge.
+	if absf(yr - yl) * 0.5 > tall:
+		lean = 0.0
+	var shear := Basis(Vector3(1.0, lean, 0.0), Vector3.UP, Vector3.BACK)
+	_deco.box(Transform3D(shear, Vector3((l + r) * 0.5, base + tall * 0.5, z)), Vector3(r - l, tall, 0.05), col)
 
 
 ## When Garden Row wakes, reuse the old sign above the seed store.
