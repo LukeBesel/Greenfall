@@ -1,4 +1,12 @@
 {
+ "%s   answer OH-7": {
+  "de": "%s   OH-7 antworten",
+  "es": "%s   responder a OH-7",
+  "fr": "%s   répondre à OH-7",
+  "ja": "%s   OH-7に応答する",
+  "pt_BR": "%s   responder ao OH-7",
+  "zh_CN": "%s   回应 OH-7"
+ },
  "%s   answer the harbour radio": {
   "de": "%s   dem Hafenfunk antworten",
   "es": "%s   responder a la radio del puerto",
@@ -14,6 +22,54 @@
   "ja": "%s   すべての道を照らす",
   "pt_BR": "%s   iluminar todas as estradas",
   "zh_CN": "%s   点亮所有道路"
+ },
+ "%s   load the crate": {
+  "de": "%s   die Kiste aufladen",
+  "es": "%s   cargar la caja",
+  "fr": "%s   charger la caisse",
+  "ja": "%s   箱を積む",
+  "pt_BR": "%s   carregar a caixa",
+  "zh_CN": "%s   装上箱子"
+ },
+ "%s   load the plant": {
+  "de": "%s   die Pflanze aufladen",
+  "es": "%s   cargar la planta",
+  "fr": "%s   charger la plante",
+  "ja": "%s   苗を積む",
+  "pt_BR": "%s   carregar a planta",
+  "zh_CN": "%s   装上植物"
+ },
+ "%s   open the gate": {
+  "de": "%s   das Tor öffnen",
+  "es": "%s   abrir la verja",
+  "fr": "%s   ouvrir le portail",
+  "ja": "%s   門を開ける",
+  "pt_BR": "%s   abrir o portão",
+  "zh_CN": "%s   打开大门"
+ },
+ "%s   plant it here": {
+  "de": "%s   hier einpflanzen",
+  "es": "%s   plantarla aquí",
+  "fr": "%s   la planter ici",
+  "ja": "%s   ここに植える",
+  "pt_BR": "%s   plantar aqui",
+  "zh_CN": "%s   种在这里"
+ },
+ "%s   put the crate back": {
+  "de": "%s   die Kiste wieder aufladen",
+  "es": "%s   volver a subir la caja",
+  "fr": "%s   remettre la caisse en place",
+  "ja": "%s   箱を積み直す",
+  "pt_BR": "%s   pôr a caixa de volta",
+  "zh_CN": "%s   把箱子放回车上"
+ },
+ "%s   roll the stone aside": {
+  "de": "%s   den Stein zur Seite rollen",
+  "es": "%s   apartar la piedra",
+  "fr": "%s   rouler la pierre sur le côté",
+  "ja": "%s   石を転がしてどかす",
+  "pt_BR": "%s   rolar a pedra para o lado",
+  "zh_CN": "%s   把石头滚到一边"
  },
  "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
   "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
@@ -174,6 +230,14 @@
   "ja": "この丘から緑の海が見えたと、子どもの手紙に書いてある。見に行ってみよう。",
   "pt_BR": "A carta de uma criança diz que desta colina dava para ver um mar verde. Vamos olhar.",
   "zh_CN": "有个孩子在信里说，从这座小山上能看到绿色的大海。我们去看看吧。"
+ },
+ "A crate fell off the truck.": {
+  "de": "Eine Kiste ist vom Laster gefallen.",
+  "es": "Se ha caído una caja del camión.",
+  "fr": "Une caisse est tombée du camion.",
+  "ja": "トラックから箱がひとつ落ちた。",
+  "pt_BR": "Uma caixa caiu do caminhão.",
+  "zh_CN": "一只箱子从卡车上掉下来了。"
  },
  "A crew for the cold": {
   "de": "Ein Team für die Kälte",
@@ -415,6 +479,30 @@
   "pt_BR": "Outra das coisas do Edwin está debaixo do lixo na Laminadora.",
   "zh_CN": "埃德温的另一件东西在轧钢厂的垃圾下面。"
  },
+ "Another request done. Your reward is waiting.": {
+  "de": "Noch ein Auftrag erledigt. Deine Belohnung wartet.",
+  "es": "Otro encargo hecho. Tu recompensa te espera.",
+  "fr": "Encore une demande terminée. Ta récompense t'attend.",
+  "ja": "また依頼達成。報酬が待ってるよ。",
+  "pt_BR": "Mais um pedido feito. Sua recompensa está esperando.",
+  "zh_CN": "又完成一个委托。奖励在等你。"
+ },
+ "Answer OH-7": {
+  "de": "OH-7 antworten",
+  "es": "Responde a OH-7",
+  "fr": "Réponds à OH-7",
+  "ja": "OH-7に応答",
+  "pt_BR": "Responda ao OH-7",
+  "zh_CN": "回应 OH-7"
+ },
+ "Answer the call from OH-7": {
+  "de": "Beantworte den Ruf von OH-7",
+  "es": "Responde a la llamada de OH-7",
+  "fr": "Réponds à l'appel d'OH-7",
+  "ja": "OH-7の呼びかけに応えよう",
+  "pt_BR": "Atenda ao chamado do OH-7",
+  "zh_CN": "回应 OH-7 的呼叫"
+ },
  "Answer the harbour radio": {
   "de": "Antworte dem Hafenfunk",
   "es": "Responde a la radio del puerto",
@@ -495,6 +583,30 @@
   "pt_BR": "Com 25%, o calor da forja de Anvil pode ajudar Verdance a crescer de novo.",
   "zh_CN": "达到 25% 时，Anvil 的熔炉热能可以帮 Verdance 重新生长。"
  },
+ "At Slag Dunes, press {interact} at each crate beside the little truck.": {
+  "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster {interact}.",
+  "es": "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito.",
+  "fr": "Aux Dunes de Scories, appuie sur {interact} devant chaque caisse à côté du petit camion.",
+  "ja": "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho.",
+  "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
+ },
+ "At Spring Terraces, press {interact} at each pot beside the truck.": {
+  "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster {interact}.",
+  "es": "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión.",
+  "fr": "Aux Terrasses de la source, appuie sur {interact} devant chaque pot à côté du camion.",
+  "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão.",
+  "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
+ },
+ "At Truck Stop OH-7, press {interact} in front of the old truck.": {
+  "de": "Drück am Rastplatz OH-7 vor dem alten Laster {interact}.",
+  "es": "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo.",
+  "fr": "Au Relais Routier OH-7, appuie sur {interact} devant le vieux camion.",
+  "ja": "トラック休憩所OH-7で、古いトラックの前に立って{interact}を押そう。",
+  "pt_BR": "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho.",
+  "zh_CN": "在卡车驿站 OH-7，走到老卡车前面按 {interact}。"
+ },
  "At the Bot Bay, build a Frost Plow to thaw trash out of the ice.": {
   "de": "Bau in der Bot-Bucht einen Frost Plow, der den Müll aus dem Eis taut.",
   "es": "Construye un Frost Plow en la bahía de robots para descongelar la basura del hielo.",
@@ -543,13 +655,13 @@
   "pt_BR": "Na Baia de robôs. A próxima estrada passa pelas dunas.",
   "zh_CN": "在机器人舱建造。下一条路要穿过沙丘。"
  },
- "At the depot's signal tower, press E.": {
-  "de": "Drück am Funkturm des Depots E.",
-  "es": "En la torre de señal del depósito, pulsa E.",
-  "fr": "À la tour radio du dépôt, appuie sur E.",
-  "ja": "資材置き場の信号塔でEを押そう。",
-  "pt_BR": "Na torre de sinal do depósito, aperte E.",
-  "zh_CN": "在仓库的信号塔旁按 E。"
+ "At the depot's signal tower, press {interact}.": {
+  "de": "Drück am Funkturm des Depots {interact}.",
+  "es": "En la torre de señal del depósito, pulsa {interact}.",
+  "fr": "À la tour radio du dépôt, appuie sur {interact}.",
+  "ja": "資材置き場の信号塔で{interact}を押そう。",
+  "pt_BR": "Na torre de sinal do depósito, aperte {interact}.",
+  "zh_CN": "在仓库的信号塔旁按 {interact}。"
  },
  "At the workbench, choose Bot Bay under Base.": {
   "de": "Wähle an der Werkbank unter „Basis“ die Bot-Bucht.",
@@ -711,6 +823,14 @@
   "pt_BR": "Fornos-garrafa",
   "zh_CN": "瓶形窑"
  },
+ "Brass Bell": {
+  "de": "Messingglöckchen",
+  "es": "Campanita de latón",
+  "fr": "Clochette en laiton",
+  "ja": "真ちゅうの鈴",
+  "pt_BR": "Sininho de latão",
+  "zh_CN": "黄铜铃铛"
+ },
  "Brick and rail": {
   "de": "Ziegel und Gleise",
   "es": "Ladrillo y vías",
@@ -726,6 +846,38 @@
   "ja": "静かな中庭を囲むレンガの家々。ランタンが飾られている。",
   "pt_BR": "Casas de tijolos em volta de um pátio tranquilo, enfeitado com lanternas.",
   "zh_CN": "砖房围着一个安静的院子，挂满了灯笼。"
+ },
+ "Bring OH-3 to Mirror Field": {
+  "de": "Bring OH-3 zum Spiegelfeld",
+  "es": "Lleva a OH-3 al Campo de Espejos",
+  "fr": "Amène OH-3 au Champ des Miroirs",
+  "ja": "OH-3を鏡の原まで連れていこう",
+  "pt_BR": "Leve o OH-3 até o Campo de Espelhos",
+  "zh_CN": "带 OH-3 去镜场"
+ },
+ "Bring OH-3 to OH-7": {
+  "de": "Bring OH-3 zu OH-7",
+  "es": "Lleva a OH-3 hasta OH-7",
+  "fr": "Amène OH-3 à OH-7",
+  "ja": "OH-3をOH-7のところへ連れていこう",
+  "pt_BR": "Leve o OH-3 até o OH-7",
+  "zh_CN": "带 OH-3 去见 OH-7"
+ },
+ "Bring OH-3 to Spring Terraces": {
+  "de": "Bring OH-3 zu den Quellterrassen",
+  "es": "Lleva a OH-3 a las Terrazas del Manantial",
+  "fr": "Amène OH-3 aux Terrasses de la source",
+  "ja": "OH-3を泉の段々畑まで連れていこう",
+  "pt_BR": "Leve o OH-3 até os Terraços da nascente",
+  "zh_CN": "带 OH-3 去泉水梯田"
+ },
+ "Bring OH-3 to Sun-Glass Flats": {
+  "de": "Bring OH-3 zur Sonnenglasebene",
+  "es": "Lleva a OH-3 a la Llanura de Vidrio Solar",
+  "fr": "Amène OH-3 à la Plaine du Verre Solaire",
+  "ja": "OH-3を太陽ガラスの平原まで連れていこう",
+  "pt_BR": "Leve o OH-3 até a Planície de Vidro Solar",
+  "zh_CN": "带 OH-3 去日光玻璃平原"
  },
  "Bucket Bend is just down the canal.": {
   "de": "Die Schaufelkurve liegt ein Stück den Kanal hinunter.",
@@ -1711,6 +1863,14 @@
   "pt_BR": "Limpe o hexágono marcado para soltar uma caixa de carga.",
   "zh_CN": "清理标记的六角格，让货箱露出来。"
  },
+ "Clear the marked hex to reach the next lamp.": {
+  "de": "Mach das markierte Hexfeld sauber, um an die nächste Lampe zu kommen.",
+  "es": "Limpia el hexágono marcado para llegar a la siguiente lámpara.",
+  "fr": "Nettoie l'hexagone indiqué pour atteindre la prochaine lampe.",
+  "ja": "印の付いたヘックスを片付けて、次のランプまで行こう。",
+  "pt_BR": "Limpe o hexágono marcado para chegar à próxima lâmpada.",
+  "zh_CN": "清理标记的六角格，才能够到下一盏灯。"
+ },
  "Clear the marked hex to reach the next net.": {
   "de": "Mach das markierte Hexfeld sauber, um an das nächste Netz zu kommen.",
   "es": "Limpia el hexágono marcado para llegar a la siguiente red.",
@@ -1991,6 +2151,14 @@
   "pt_BR": "Torre Nove. Acorde a Torre de perfuração. Desta vez ela levanta gelo, não rocha.",
   "zh_CN": "九号钻塔。唤醒钻井架。这一次它吊起的是冰，不是岩石。"
  },
+ "Distance traveled": {
+  "de": "Zurückgelegte Strecke",
+  "es": "Distancia recorrida",
+  "fr": "Distance parcourue",
+  "ja": "移動した距離",
+  "pt_BR": "Distância percorrida",
+  "zh_CN": "行进距离"
+ },
  "Domes kept warm by the springs. The first green on Rime.": {
   "de": "Die Quellen halten die Kuppeln warm. Das erste Grün auf Rime.",
   "es": "Los manantiales calientan las cúpulas. El primer verdor de Rime.",
@@ -2230,6 +2398,14 @@
   "ja": "Ochreのすべての道に明かりがついた。もう誰もここで迷わない。",
   "pt_BR": "Todas as estradas de Ochre estão iluminadas. Ninguém mais se perde aqui.",
   "zh_CN": "Ochre 的每条路都亮了。再也不会有人在这里迷路。"
+ },
+ "Every road on Ochre, Sam. You can stop counting now.": {
+  "de": "Jede Straße auf Ochre, Sam. Du kannst jetzt aufhören zu zählen.",
+  "es": "Todos los caminos de Ochre, Sam. Ya puedes dejar de contar.",
+  "fr": "Toutes les routes d'Ochre, Sam. Tu peux arrêter de compter.",
+  "ja": "Ochreの道、ぜんぶだよ、サム。もう数えなくていいんだ。",
+  "pt_BR": "Todas as estradas de Ochre, Sam. Já pode parar de contar.",
+  "zh_CN": "萨姆，Ochre 上的每条路都亮了。现在你可以不用再数了。"
  },
  "Every shift ate at the Mess Hall. The cook's menu is still chalked on the board.": {
   "de": "Jede Schicht aß in der Kantine. Der Speiseplan steht noch mit Kreide an der Tafel.",
@@ -2807,6 +2983,14 @@
   "pt_BR": "Agora, a Rua dos Fornos. Era lá que os trabalhadores moravam.",
   "zh_CN": "下一站是熔炉街。工人们以前就住在那里。"
  },
+ "Gently now, OH-3. The palms have never been on a truck before.": {
+  "de": "Schön vorsichtig, OH-3. Die Palmen sind noch nie Laster gefahren.",
+  "es": "Con cuidado, OH-3. Las palmeras nunca han viajado en camión.",
+  "fr": "Doucement, OH-3. Les palmiers ne sont jamais montés dans un camion.",
+  "ja": "そっとね、OH-3。ヤシの木はトラックに乗るのが初めてなんだ。",
+  "pt_BR": "Devagar, OH-3. As palmeiras nunca andaram de caminhão.",
+  "zh_CN": "慢点开，OH-3。这些树还从来没坐过卡车呢。"
+ },
  "Geothermal pools with a bathhouse and boardwalk; frozen, then steaming.": {
   "de": "Erdwärmebecken mit Badehaus und Holzsteg; erst gefroren, dann dampfend.",
   "es": "Pozas geotérmicas con casa de baños y pasarela de madera; heladas y luego humeantes.",
@@ -2831,6 +3015,14 @@
   "pt_BR": "Parede de vidro",
   "zh_CN": "玻璃壁"
  },
+ "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop.": {
+  "de": "Glasziegel, für eine Mauer. Der Rest liegt an der Quelle. Geh voraus, Lumi, dann muss er nicht anhalten.",
+  "es": "Ladrillos de vidrio, para un muro. El resto está en el manantial. Ve delante, Lumi, y así no tendrá que parar.",
+  "fr": "Des briques de verre, pour un mur. Le reste est à la source. Marche devant, Lumi, et il n'aura pas à s'arrêter.",
+  "ja": "ガラスのれんが。壁に使うんだね。残りは泉にあるよ。先を歩いて、Lumi。そうすれば止まらずにすむから。",
+  "pt_BR": "Tijolos de vidro, para um muro. O resto está na nascente. Vá na frente, Lumi, e ele não vai precisar parar.",
+  "zh_CN": "是玻璃砖，用来砌墙的。剩下的在泉水那边。走在前面吧，Lumi，这样他就不用停车了。"
+ },
  "Glasshouse Ridge": {
   "de": "Gewächshauskamm",
   "es": "Loma de los Invernaderos",
@@ -2846,6 +3038,14 @@
   "ja": "温室の尾根。尾根のタンクを起こせば、ドームにまた温かい水が届くよ。",
   "pt_BR": "Serra das Estufas. Acorde o Tanque da serra e as cúpulas voltam a ter água quente.",
   "zh_CN": "温室山脊。唤醒山脊水箱，穹顶就又有温水了。"
+ },
+ "Go ahead and clear his road. He waits if you fall far behind.": {
+  "de": "Geh voraus und mach ihm den Weg frei. Er wartet, wenn du weit zurückfällst.",
+  "es": "Ve delante y despéjale el camino. Te espera si te quedas muy atrás.",
+  "fr": "Passe devant et dégage sa route. Il attend si tu restes loin derrière.",
+  "ja": "先に行って道をあけてあげよう。大きく遅れても、待っていてくれるよ。",
+  "pt_BR": "Vá na frente e libere o caminho dele. Ele espera se você ficar muito para trás.",
+  "zh_CN": "走在前面，替他清开路。要是你落后太远，他会等你。"
  },
  "Grandad planted a tree up here so there would be shade for looking at the sea. It only comes up to my knee. He says to give it time.": {
   "de": "Opa hat hier oben einen Baum gepflanzt, damit man im Schatten aufs Meer schauen kann. Er geht mir erst bis zum Knie. Opa sagt, er braucht nur Zeit.",
@@ -3023,6 +3223,14 @@
   "pt_BR": "Aquecedor nível 2",
   "zh_CN": "加热器 2 级"
  },
+ "Here it comes.": {
+  "de": "Jetzt geht es los.",
+  "es": "Ahí viene.",
+  "fr": "Ça arrive.",
+  "ja": "さあ、来るよ。",
+  "pt_BR": "Lá vem.",
+  "zh_CN": "来了。"
+ },
  "Hexes your crews and Dredgers clear count too.": {
   "de": "Hexfelder, die deine Teams und Dredger säubern, zählen auch.",
   "es": "Los hexágonos que limpian tus equipos y tus Dredger también cuentan.",
@@ -3086,6 +3294,14 @@
   "ja": "温泉",
   "pt_BR": "Fontes termais",
   "zh_CN": "温泉"
+ },
+ "Hover Speed": {
+  "de": "Schwebetempo",
+  "es": "Velocidad de vuelo",
+  "fr": "Vitesse de vol",
+  "ja": "ホバーの速さ",
+  "pt_BR": "Velocidade de voo",
+  "zh_CN": "悬浮速度"
  },
  "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work.": {
   "de": "Ich höre dich wieder, Lumi. In der Zentrale ist ein Fenster hell. Dort arbeitet noch jemand.",
@@ -3335,6 +3551,14 @@
   "pt_BR": "Último trator de neve",
   "zh_CN": "最后的雪地车"
  },
+ "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works.": {
+  "de": "Das letzte Stück, Lumi. OH-7 hat seine Scheinwerfer eingeschaltet. Einer geht noch.",
+  "es": "El último tramo, Lumi. OH-7 ha encendido los faros. Uno todavía funciona.",
+  "fr": "Dernière ligne droite, Lumi. OH-7 a allumé ses phares. L'un des deux marche encore.",
+  "ja": "あと少しだよ、Lumi。OH-7がヘッドライトをつけてくれた。片方はまだ光るんだ。",
+  "pt_BR": "Último trecho, Lumi. O OH-7 acendeu os faróis. Um deles ainda funciona.",
+  "zh_CN": "最后一段路了，Lumi。OH-7 打开了车灯。有一盏还亮着。"
+ },
  "Let's give Cinder Gate a crew. Then we find who kept that light on.": {
   "de": "Geben wir dem Schlackentor ein Team. Dann finden wir heraus, wer das Licht angelassen hat.",
   "es": "Démosle un equipo a la Puerta de Ceniza. Luego averiguaremos quién dejó esa luz encendida.",
@@ -3511,6 +3735,54 @@
   "pt_BR": "Carga 42",
   "zh_CN": "第 42 车"
  },
+ "Load 42 is delivered. OH-7 has a garden, and no more orders.": {
+  "de": "Ladung 42 ist abgeliefert. OH-7 hat einen Garten und keine Aufträge mehr.",
+  "es": "La carga 42 está entregada. OH-7 tiene un jardín y ya no le quedan encargos.",
+  "fr": "Le chargement 42 est livré. OH-7 a un jardin, et plus aucune commande.",
+  "ja": "積み荷42は届いた。OH-7には庭ができて、もう注文は残っていない。",
+  "pt_BR": "A carga 42 foi entregue. O OH-7 tem um jardim e nenhuma encomenda pendente.",
+  "zh_CN": "第 42 车送到了。OH-7 有了一座花园，也没有要送的单子了。"
+ },
+ "Load 42: delivered.": {
+  "de": "Ladung 42: abgeliefert.",
+  "es": "Carga 42: entregada.",
+  "fr": "Chargement 42 : livré.",
+  "ja": "積み荷42、配達完了。",
+  "pt_BR": "Carga 42: entregue.",
+  "zh_CN": "第 42 车：已送达。"
+ },
+ "Load six crates of Glass": {
+  "de": "Lade sechs Kisten Glas auf",
+  "es": "Carga seis cajas de Vidrio",
+  "fr": "Charge six caisses de Verre",
+  "ja": "ガラスを6箱積もう",
+  "pt_BR": "Carregue seis caixas de Vidro",
+  "zh_CN": "装上六箱玻璃"
+ },
+ "Load six young plants": {
+  "de": "Lade sechs junge Pflanzen auf",
+  "es": "Carga seis plantas jóvenes",
+  "fr": "Charge six jeunes plantes",
+  "ja": "苗を6つ積もう",
+  "pt_BR": "Carregue seis mudas",
+  "zh_CN": "装上六株幼苗"
+ },
+ "Load the Glass": {
+  "de": "Glas aufladen",
+  "es": "Carga el Vidrio",
+  "fr": "Charge le Verre",
+  "ja": "ガラスを積む",
+  "pt_BR": "Carregue o Vidro",
+  "zh_CN": "装上玻璃"
+ },
+ "Load the plants": {
+  "de": "Pflanzen aufladen",
+  "es": "Carga las plantas",
+  "fr": "Charge les plantes",
+  "ja": "苗を積む",
+  "pt_BR": "Carregue as mudas",
+  "zh_CN": "装上幼苗"
+ },
  "Loaded wagons still sit on the climb. Clear the bank and they can roll down.": {
   "de": "Auf der Steigung stehen noch beladene Wagen. Räum den Hang frei, dann können sie hinunterrollen.",
   "es": "Aún hay vagones cargados en la subida. Despeja la ladera y podrán bajar.",
@@ -3535,6 +3807,30 @@
   "pt_BR": "Torre de laços",
   "zh_CN": "活套塔"
  },
+ "Lumi Level 30. A little brass bell. It jingles on every bump.": {
+  "de": "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser.",
+  "es": "Nivel 30 de Lumi. Una campanita de latón. Tintinea en cada bache.",
+  "fr": "Niveau 30 de Lumi. Une clochette en laiton. Elle tinte à chaque bosse.",
+  "ja": "Lumiレベル30。小さな真ちゅうの鈴。でこぼこのたびにチリンと鳴る。",
+  "pt_BR": "Nível 30 de Lumi. Um sininho de latão. Tilinta a cada solavanco.",
+  "zh_CN": "Lumi 等级 30。小小的黄铜铃铛。每次颠簸都会叮当作响。"
+ },
+ "Lumi moves faster.": {
+  "de": "Lumi ist schneller unterwegs.",
+  "es": "Lumi se mueve más rápido.",
+  "fr": "Lumi se déplace plus vite.",
+  "ja": "Lumiが速く動く。",
+  "pt_BR": "Lumi se move mais rápido.",
+  "zh_CN": "Lumi 移动得更快。"
+ },
+ "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot.": {
+  "de": "Lumi, OH-7 hat die Lichter gesehen. Nach all den Jahren ruft der alte Laster das Depot.",
+  "es": "Lumi, OH-7 ha visto las luces. Después de tantos años, el viejo camión está llamando al depósito.",
+  "fr": "Lumi, OH-7 a vu les lumières. Après toutes ces années, le vieux camion appelle le dépôt.",
+  "ja": "Lumi、OH-7が灯りを見つけたよ。何年もたった今、あの古いトラックが資材置き場を呼んでる。",
+  "pt_BR": "Lumi, o OH-7 viu as luzes. Depois de tantos anos, o velho caminhão está chamando o depósito.",
+  "zh_CN": "Lumi，OH-7 看见灯光了。过了这么多年，这辆老卡车又在呼叫仓库了。"
+ },
  "Manifold Tree": {
   "de": "Verteilerbaum",
   "es": "Árbol de tuberías",
@@ -3542,6 +3838,14 @@
   "ja": "枝分かれの管",
   "pt_BR": "Árvore de canos",
   "zh_CN": "管道树"
+ },
+ "Marathon Robot": {
+  "de": "Marathonroboter",
+  "es": "Robot maratonista",
+  "fr": "Robot marathonien",
+  "ja": "マラソンロボット",
+  "pt_BR": "Robô maratonista",
+  "zh_CN": "马拉松机器人"
  },
  "Master": {
   "de": "Gesamtlautstärke",
@@ -3655,6 +3959,14 @@
   "pt_BR": "Falta pouco. Quero ver como fica este mar sem nada dentro dele.",
   "zh_CN": "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
  },
+ "New page in his log. Load 42: delivered.": {
+  "de": "Eine neue Seite in seinem Fahrtenbuch. Ladung 42: abgeliefert.",
+  "es": "Página nueva en su diario. Carga 42: entregada.",
+  "fr": "Une nouvelle page dans son journal. Chargement 42 : livré.",
+  "ja": "記録に新しいページができたよ。積み荷42、配達完了。",
+  "pt_BR": "Página nova no diário dele. Carga 42: entregue.",
+  "zh_CN": "他的日志有了新的一页。第 42 车：已送达。"
+ },
  "Nine bases awake, Lumi. The red dust is starting to settle.": {
   "de": "Neun Basen sind wach, Lumi. Der rote Staub legt sich langsam.",
   "es": "Nueve bases activas, Lumi. El polvo rojo empieza a posarse.",
@@ -3686,6 +3998,14 @@
   "ja": "十分の九。残るのは、製錬所のまわりの焼き固まった地面だけ。",
   "pt_BR": "Nove décimos. Só falta o chão cozido em volta da fundição.",
   "zh_CN": "十分之九了。只剩冶炼厂周围那片烤硬的地面。"
+ },
+ "No more orders, OH-7. You can rest now. We'll leave the lights on.": {
+  "de": "Keine Aufträge mehr, OH-7. Du kannst dich jetzt ausruhen. Wir lassen die Lichter an.",
+  "es": "Ya no hay más encargos, OH-7. Ahora puedes descansar. Dejaremos las luces encendidas.",
+  "fr": "Plus aucune commande, OH-7. Tu peux te reposer. On laisse les lumières allumées.",
+  "ja": "もう注文はないよ、OH-7。ゆっくり休んで。灯りはつけておくからね。",
+  "pt_BR": "Não há mais encomendas, OH-7. Agora você pode descansar. Vamos deixar as luzes acesas.",
+  "zh_CN": "没有要送的单子了，OH-7。你可以休息了。我们会把灯一直开着。"
  },
  "No note in the next one. The mine closed before Sam got this far. It is ours to finish.": {
   "de": "In der nächsten steht nichts. Die Mine hat geschlossen, bevor Sam so weit kam. Jetzt bringen wir es zu Ende.",
@@ -3734,6 +4054,14 @@
   "ja": "次はパワーだよ、Lumi。採掘場の風と、ふたつの太陽の光。",
   "pt_BR": "Agora a energia, Lumi. Vento da mina e luz de dois sóis.",
   "zh_CN": "现在该找能量了，Lumi。矿坑里的风，还有两个太阳的光。"
+ },
+ "OH-7 keeps asking where his load is. I told him: under the lights, and on its way.": {
+  "de": "OH-7 fragt ständig, wo seine Ladung bleibt. Ich habe ihm gesagt: unter den Lichtern und schon unterwegs.",
+  "es": "OH-7 no deja de preguntar dónde está su carga. Le he dicho: bajo las luces, y en camino.",
+  "fr": "OH-7 n'arrête pas de demander où est son chargement. Je lui ai dit : sous les lumières, et en route.",
+  "ja": "OH-7が、積み荷はどこだって何度も聞いてくるんだ。灯りの下を、そっちへ向かってるよって伝えておいた。",
+  "pt_BR": "O OH-7 não para de perguntar onde está a carga dele. Eu disse: embaixo das luzes, e a caminho.",
+  "zh_CN": "OH-7 老在问他的货到哪儿了。我告诉他：就在灯光下，已经在路上了。"
  },
  "OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi.": {
   "de": "Der Treibstoff von OH-7 ist an Bord, und die Zellen laden. Jetzt der Staub, Lumi.",
@@ -4063,6 +4391,14 @@
   "pt_BR": "Mais um nível para a torre de sinal. Bancada, em Base.",
   "zh_CN": "信号塔再升一级。工作台，“基地”分类。"
  },
+ "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can.": {
+  "de": "Ein Auftrag ist noch offen: Ladung 42. OH-7 kann nicht mehr rollen, aber sein kleiner Bruder OH-3 schon.",
+  "es": "Queda un encargo: la carga 42. OH-7 ya no puede rodar, pero su hermano pequeño OH-3 sí.",
+  "fr": "Il reste une commande : le chargement 42. OH-7 ne peut plus rouler, mais son petit frère OH-3, si.",
+  "ja": "注文がひとつ残ってる。積み荷42。OH-7はもう走れないけど、弟のOH-3なら走れるよ。",
+  "pt_BR": "Falta uma encomenda: a carga 42. O OH-7 não roda mais, mas o irmãozinho dele, o OH-3, roda.",
+  "zh_CN": "还剩一单：第 42 车。OH-7 已经开不动了，不过他的弟弟 OH-3 还能开。"
+ },
  "One shaft wasn't enough for them. They sank another in the north.": {
   "de": "Ein Schacht war ihnen nicht genug. Im Norden gruben sie noch einen.",
   "es": "Un pozo no les bastó. Abrieron otro en el norte.",
@@ -4207,6 +4543,22 @@
   "pt_BR": "Plante as árvores frutíferas: %d / %d",
   "zh_CN": "种下果树：%d / %d"
  },
+ "Plant the garden": {
+  "de": "Garten anlegen",
+  "es": "Planta el jardín",
+  "fr": "Plante le jardin",
+  "ja": "庭を作る",
+  "pt_BR": "Plante o jardim",
+  "zh_CN": "种下花园"
+ },
+ "Plant the garden at OH-7": {
+  "de": "Leg bei OH-7 den Garten an",
+  "es": "Planta el jardín junto a OH-7",
+  "fr": "Plante le jardin près d'OH-7",
+  "ja": "OH-7のそばに庭を作ろう",
+  "pt_BR": "Plante o jardim ao lado do OH-7",
+  "zh_CN": "在 OH-7 旁边种下花园"
+ },
  "Press a bale": {
   "de": "Press einen Ballen",
   "es": "Prensa una paca",
@@ -4246,6 +4598,14 @@
   "ja": "持っているものをベールにしよう。ここのはかりはインゴットで払ってくれるよ。",
   "pt_BR": "Prense em fardos o que você carrega. Aqui a balança paga em Lingotes.",
   "zh_CN": "把你带的东西压成捆包。这里的磅秤用铁锭付钱。"
+ },
+ "Press {interact} at each round bed in front of the old truck.": {
+  "de": "Drück an jedem runden Beet vor dem alten Laster {interact}.",
+  "es": "Pulsa {interact} junto a cada parterre redondo delante del camión viejo.",
+  "fr": "Appuie sur {interact} devant chaque parterre rond, face au vieux camion.",
+  "ja": "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Aperte {interact} em cada canteiro redondo na frente do caminhão velho.",
+  "zh_CN": "到老卡车前面的每个圆形花坛旁按 {interact}。"
  },
  "Pressed trash melts down into more Ingots than loose trash.": {
   "de": "Gepresster Müll ergibt mehr Barren als loser.",
@@ -4415,6 +4775,22 @@
   "pt_BR": "Serra do Retransmissor. Acorde o Mastro retransmissor e poderemos ler quem assinou as ordens.",
   "zh_CN": "中继山脊。唤醒中继桅杆，我们就能看到是谁签署了那些命令。"
  },
+ "Request complete. Collect at the workbench.": {
+  "de": "Auftrag erledigt. An der Werkbank abholen.",
+  "es": "Encargo completado. Recógelo en el banco de trabajo.",
+  "fr": "Demande terminée. À récupérer à l'établi.",
+  "ja": "依頼達成。作業台で受け取ろう。",
+  "pt_BR": "Pedido concluído. Receba na bancada.",
+  "zh_CN": "委托完成。去工作台领取。"
+ },
+ "Request done. The board's lit up green.": {
+  "de": "Auftrag erfüllt. Die Tafel leuchtet grün.",
+  "es": "Encargo cumplido. El tablero se ilumina en verde.",
+  "fr": "Demande honorée. Le tableau s'allume en vert.",
+  "ja": "依頼完了。ボードが緑に光った。",
+  "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
+  "zh_CN": "委托达成。面板亮绿灯了。"
+ },
  "Ribbon Mill. The steel there is as thin as paper.": {
   "de": "Das Bandwalzwerk. Der Stahl dort ist dünn wie Papier.",
   "es": "El Laminador de Flejes. Allí el acero es fino como el papel.",
@@ -4430,6 +4806,14 @@
   "ja": "尾根のタンク",
   "pt_BR": "Tanque da serra",
   "zh_CN": "山脊水箱"
+ },
+ "Right here, by his bumper. Leave the middle free. Somebody lives there.": {
+  "de": "Genau hier, an seiner Stoßstange. Lass die Mitte frei. Da wohnt jemand.",
+  "es": "Aquí mismo, junto a su parachoques. Deja libre el centro. Ahí vive alguien.",
+  "fr": "Juste ici, près de son pare-chocs. Laisse le milieu libre. Quelqu'un y habite.",
+  "ja": "ここだよ、バンパーのそば。真ん中はあけておいてね。誰かが住んでるから。",
+  "pt_BR": "Bem aqui, perto do para-choque dele. Deixe o meio livre. Alguém mora ali.",
+  "zh_CN": "就种在这里，保险杠旁边。中间留空，那里住着一位。"
  },
  "Rime": {
   "de": "Rime",
@@ -4590,6 +4974,14 @@
   "ja": "ロボットがベールを500個作る",
   "pt_BR": "Robôs prensam 500 fardos",
   "zh_CN": "机器人压制 500 个捆包"
+ },
+ "Roll the stones aside and open the gates.": {
+  "de": "Roll die Steine zur Seite und öffne die Tore.",
+  "es": "Aparta las piedras y abre las verjas.",
+  "fr": "Roule les pierres sur le côté et ouvre les portails.",
+  "ja": "石を転がしてどかし、門を開けよう。",
+  "pt_BR": "Role as pedras para o lado e abra os portões.",
+  "zh_CN": "把石头滚到一边，打开大门。"
  },
  "Roundhouse": {
   "de": "Ringlokschuppen",
@@ -4839,6 +5231,14 @@
   "pt_BR": "Assinado pela sede",
   "zh_CN": "总部的签名"
  },
+ "Signed for by one lizard.": {
+  "de": "Den Empfang bestätigt: eine Eidechse.",
+  "es": "Recibido por una lagartija.",
+  "fr": "Reçu et signé par un lézard.",
+  "ja": "受け取りのサインは、トカゲ1匹。",
+  "pt_BR": "Recebida e assinada por um lagarto.",
+  "zh_CN": "签收人：一只蜥蜴。"
+ },
  "Six Scrap Cutters. Any Bot Bay can build them.": {
   "de": "Sechs Scrap Cutter. Jede Bot-Bucht kann sie bauen.",
   "es": "Seis Scrap Cutter. Cualquier Bahía de robots puede construirlos.",
@@ -4903,6 +5303,14 @@
   "pt_BR": "Garagem dos Tratores. Acorde o Último trator de neve. Os galpões estão cheios de Peças de reposição.",
   "zh_CN": "雪地车站。唤醒最后的雪地车。棚屋里堆满了备用零件。"
  },
+ "So that is load 42. A garden! The truck stop's cook ordered it, for the shade.": {
+  "de": "Das ist also Ladung 42. Ein Garten! Der Koch vom Rastplatz hat ihn bestellt, wegen des Schattens.",
+  "es": "Así que eso es la carga 42. ¡Un jardín! Lo encargó quien cocinaba en la parada de camiones, para tener sombra.",
+  "fr": "Alors c'est ça, le chargement 42. Un jardin ! La cuisine du relais l'avait commandé, pour avoir de l'ombre.",
+  "ja": "積み荷42って、これだったんだ。庭だよ！休憩所の料理人が、日陰がほしくて注文したんだね。",
+  "pt_BR": "Então é isso a carga 42. Um jardim! Quem cozinhava na parada de caminhões encomendou, para ter sombra.",
+  "zh_CN": "原来第 42 车是这个。一座花园！是驿站的厨师订的，为了有个乘凉的地方。"
+ },
  "Some old works are still dark. Each one has a garden waiting.": {
   "de": "Einige alte Werke sind noch dunkel. In jedem wartet ein Garten.",
   "es": "Algunas fábricas viejas siguen a oscuras. En cada una espera un jardín.",
@@ -4910,6 +5318,14 @@
   "ja": "まだ暗い古い工場がある。どこも庭が待っている。",
   "pt_BR": "Algumas fábricas velhas ainda estão no escuro. Em cada uma, um jardim espera.",
   "zh_CN": "有些老工厂还是漆黑一片。每一座都有一个花园在等着。"
+ },
+ "Somebody saw the lights, Lumi. He is calling from the truck stop.": {
+  "de": "Jemand hat die Lichter gesehen, Lumi. Er ruft vom Rastplatz aus an.",
+  "es": "Alguien ha visto las luces, Lumi. Llama desde la parada de camiones.",
+  "fr": "Quelqu'un a vu les lumières, Lumi. Il appelle depuis le relais routier.",
+  "ja": "誰かが灯りを見つけたよ、Lumi。トラック休憩所から呼んでる。",
+  "pt_BR": "Alguém viu as luzes, Lumi. Ele está chamando da parada de caminhões.",
+  "zh_CN": "有人看见灯光了，Lumi。他正从卡车驿站呼叫我们。"
  },
  "Somebody swept the canteen steps this morning, Lumi. It wasn't one of ours.": {
   "de": "Jemand hat heute Morgen die Stufen der Kantine gefegt, Lumi. Es war keiner von uns.",
@@ -5095,6 +5511,14 @@
   "pt_BR": "Chaminé do depósito",
   "zh_CN": "仓库烟囱"
  },
+ "Stronger jets. Lumi floats across lakes.": {
+  "de": "Stärkere Düsen. Lumi schwebt über Seen.",
+  "es": "Jets más potentes. Lumi flota sobre los lagos.",
+  "fr": "Des jets plus puissants. Lumi flotte au-dessus des lacs.",
+  "ja": "より強いジェット。Lumiが湖の上を浮いて進める。",
+  "pt_BR": "Jatos mais fortes. Lumi flutua sobre os lagos.",
+  "zh_CN": "更强的喷口。Lumi 能飘过湖面。"
+ },
  "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass.": {
   "de": "Die Sonnenglasebene, wähl sie an der Rakete. Die Sonnen haben den Sand dort zu Glas geschmolzen.",
   "es": "Llanura de Vidrio Solar, en el cohete. Allí los soles fundieron la arena en vidrio.",
@@ -5102,6 +5526,14 @@
   "ja": "ロケットで太陽ガラスの平原を選ぼう。そこでは太陽が砂を溶かしてガラスにした。",
   "pt_BR": "Planície de Vidro Solar, no foguete. Lá os sóis derreteram a areia e fizeram vidro.",
   "zh_CN": "在火箭上选日光玻璃平原。那里的沙子被太阳熔成了玻璃。"
+ },
+ "Swift Jets": {
+  "de": "Flinke Düsen",
+  "es": "Jets veloces",
+  "fr": "Jets agiles",
+  "ja": "快速ジェット",
+  "pt_BR": "Jatos velozes",
+  "zh_CN": "疾行喷口"
  },
  "Switch on Sam's lamp line": {
   "de": "Schalte Sams Lampenstrecke ein",
@@ -5735,6 +6167,14 @@
   "pt_BR": "A última está debaixo do lixo na Rua dos Fornos. Siga o marcador.",
   "zh_CN": "最后一件在熔炉街的垃圾下面。跟着标记走。"
  },
+ "The last order": {
+  "de": "Der letzte Auftrag",
+  "es": "El último encargo",
+  "fr": "La dernière commande",
+  "ja": "最後の注文",
+  "pt_BR": "A última encomenda",
+  "zh_CN": "最后一单"
+ },
  "The last rig Corran built, past the edge of the charts. Nobody came back for it.": {
   "de": "Die letzte Plattform, die Corran gebaut hat, jenseits der Seekarten. Niemand kam sie holen.",
   "es": "La última plataforma que construyó Corran, más allá de las cartas. Nadie volvió a buscarla.",
@@ -5775,6 +6215,14 @@
   "pt_BR": "A última parada da linha do minério: oito vagas em volta de um girador.",
   "zh_CN": "矿石线的最后一站：八个车位围着一座转盘。"
  },
+ "The last stretch. The truck stop is at the end of the lights.": {
+  "de": "Das letzte Stück. Der Rastplatz liegt am Ende der Lichter.",
+  "es": "El último tramo. La parada de camiones está al final de las luces.",
+  "fr": "La dernière ligne droite. Le relais routier est au bout des lumières.",
+  "ja": "最後の道のり。灯りの終わりに、トラック休憩所があるよ。",
+  "pt_BR": "O último trecho. A parada de caminhões fica no fim das luzes.",
+  "zh_CN": "最后一段路。卡车驿站就在灯光的尽头。"
+ },
  "The live wire": {
   "de": "Das stromführende Kabel",
   "es": "El cable con corriente",
@@ -5814,6 +6262,14 @@
   "ja": "どの班もそろって食事をした長い小屋。やかんはまだストーブの上にある。",
   "pt_BR": "O barracão comprido onde cada turno comia junto. A chaleira ainda está no fogão.",
   "zh_CN": "每个班次一起吃饭的长屋。水壶还搁在炉子上。"
+ },
+ "The long way round. Go ahead and clear his road.": {
+  "de": "Der lange Weg außen herum. Geh voraus und mach ihm den Weg frei.",
+  "es": "El camino largo. Ve delante y despéjale el camino.",
+  "fr": "Le grand détour. Passe devant et dégage sa route.",
+  "ja": "ぐるりと遠回りの道。先に行って道をあけてあげよう。",
+  "pt_BR": "O caminho mais longo. Vá na frente e libere a estrada dele.",
+  "zh_CN": "这次要绕远路。走在前面，替他清开路。"
  },
  "The longest road of all, Lumi. Sam says to bring a song for this one.": {
   "de": "Die längste Straße von allen, Lumi. Sam sagt, für die soll man ein Lied mitnehmen.",
@@ -6711,6 +7167,38 @@
   "pt_BR": "Tidewell até 9%",
   "zh_CN": "Tidewell 到 9%"
  },
+ "To Mirror Field": {
+  "de": "Zum Spiegelfeld",
+  "es": "Al Campo de Espejos",
+  "fr": "Vers le Champ des Miroirs",
+  "ja": "鏡の原へ",
+  "pt_BR": "Para o Campo de Espelhos",
+  "zh_CN": "前往镜场"
+ },
+ "To Spring Terraces": {
+  "de": "Zu den Quellterrassen",
+  "es": "A las Terrazas del Manantial",
+  "fr": "Vers les Terrasses de la source",
+  "ja": "泉の段々畑へ",
+  "pt_BR": "Para os Terraços da nascente",
+  "zh_CN": "前往泉水梯田"
+ },
+ "To Sun-Glass Flats": {
+  "de": "Zur Sonnenglasebene",
+  "es": "A la Llanura de Vidrio Solar",
+  "fr": "Vers la Plaine du Verre Solaire",
+  "ja": "太陽ガラスの平原へ",
+  "pt_BR": "Para a Planície de Vidro Solar",
+  "zh_CN": "前往日光玻璃平原"
+ },
+ "To Truck Stop OH-7": {
+  "de": "Zum Rastplatz OH-7",
+  "es": "A la Parada de Camiones OH-7",
+  "fr": "Vers le Relais Routier OH-7",
+  "ja": "トラック休憩所OH-7へ",
+  "pt_BR": "Para a Parada de Caminhões OH-7",
+  "zh_CN": "前往卡车驿站 OH-7"
+ },
  "To whoever finds this,\n\nGrandad says the sea was green when he was small. I thought he made it up. But he never makes things up.": {
   "de": "An alle, die das hier finden:\n\nOpa sagt, das Meer war grün, als er klein war. Ich dachte, das hat er sich ausgedacht. Aber er denkt sich nie etwas aus.",
   "es": "Para quien encuentre esto:\n\nEl abuelo dice que el mar era verde cuando él era pequeño. Creí que se lo inventaba. Pero él nunca se inventa nada.",
@@ -6742,6 +7230,22 @@
   "ja": "ゴミ箱ができた。近づくと収納を空にできる。",
   "pt_BR": "Lixeira construída. Chegue perto para esvaziar seu baú.",
   "zh_CN": "垃圾桶建好了。走过去就能清空胸舱。"
+ },
+ "Travel 1 km.": {
+  "de": "Leg 1 km zurück.",
+  "es": "Recorre 1 km.",
+  "fr": "Parcours 1 km.",
+  "ja": "1 km移動する。",
+  "pt_BR": "Percorra 1 km.",
+  "zh_CN": "行进 1 公里。"
+ },
+ "Travel 10 km.": {
+  "de": "Leg 10 km zurück.",
+  "es": "Recorre 10 km.",
+  "fr": "Parcours 10 km.",
+  "ja": "10 km移動する。",
+  "pt_BR": "Percorra 10 km.",
+  "zh_CN": "行进 10 公里。"
  },
  "Turn the Sun Mirrors back to the suns. They fill the rest of our power.": {
   "de": "Dreh die Sonnenspiegel wieder zu den Sonnen. Sie liefern den Rest unserer Energie.",
@@ -7358,6 +7862,14 @@
   "ja": "線路の集まる場所",
   "pt_BR": "Onde os trilhos se encontram",
   "zh_CN": "铁路交汇的地方"
+ },
+ "Whoever is out there in the dust, there is a light to walk to.": {
+  "de": "Wer auch immer da draußen im Staub ist: Hier ist ein Licht, zu dem man gehen kann.",
+  "es": "A quien esté ahí fuera, entre el polvo: hay una luz hacia la que caminar.",
+  "fr": "À qui se trouve dehors, dans la poussière : il y a une lumière vers laquelle marcher.",
+  "ja": "砂ぼこりの中にいる誰かへ。ここに、目指して歩ける灯りがあるよ。",
+  "pt_BR": "Para quem estiver lá fora, na poeira: há uma luz para seguir.",
+  "zh_CN": "不管是谁还在外面的尘土里，这里有一盏灯，朝它走就好。"
  },
  "Wind and mirrors": {
   "de": "Wind und Spiegel",

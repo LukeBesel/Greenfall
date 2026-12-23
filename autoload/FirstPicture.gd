@@ -10,6 +10,9 @@ extends Node
 ## (ui/loading_screen.gd), which draws the same one, covers the window.
 ##
 ## This script must not name any other class or autoload of the game: that would compile them first.
+## Meanwhile the other cores read the models and pictures the title and the first world need
+## (data/first_files.json). A model makes its share of the graphics pipelines as it loads, so this is
+## most of what a load used to wait for.
 ## Headless runs (tests, tools) skip all of it: see BuildBudget.threads_ok. --no-first-picture too.
 
 const SHADER: String = "res://ui/loading_planet.gdshader"
@@ -21,8 +24,11 @@ const DARK := Color(0.018, 0.022, 0.032)  # the window's own colour before any p
 const BAR_W: float = 410.0  # LoadingScreen.BAR_W
 const FADE_S: float = 0.5
 const FRAME_MS: int = 12
+const MAX_SERVE_MS: int = 100
 ## Frames the picture stays once the game runs: the loading screen has then drawn itself under it.
 const KEEP_FRAMES: int = 3
+const FILES: String = "res://data/first_files.json"
+const FILE_LINE: String = "res://systems/file_line.gd"
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
 
 var _vp := RID()
@@ -36,6 +42,10 @@ var _t0: int = 0
 var _frames: int = 0
 var _longest: int = 0
 var _held: Array[Resource] = []
+## The files read beside the scripts (path -> Resource), until let_go(). Whoever loads one of them finds
+## it in memory.
+var early: Dictionary = {}
+var _line: GDScript
 
 
 func _init() -> void:
@@ -52,6 +62,10 @@ func _init() -> void:
 	_open()
 	_frame()
 	print("[first-picture] drawn %d ms after the engine started" % Time.get_ticks_msec())
+	if not "--no-first-files" in OS.get_cmdline_user_args():
+		_line = load(FILE_LINE)
+		for path: String in _files():
+			_line.call("ask", path)
 	var paths := _autoloads()
 	paths.append(_language_file(str(cfg.get_value("ui", "language", ""))))
 	for path: String in paths:
@@ -63,20 +77,44 @@ func _init() -> void:
 		if r:
 			_held.append(r)
 	var scripts_ms: int = Time.get_ticks_msec()
+	if _line:
+		_line.call("forget_next")  # the rest loads where it is used
+		while not (_line.get("_now") as Dictionary).is_empty():
+			_wait()
+		early = _line.call("take_all")
 	var audio := load(AUDIO) as GDScript
 	if audio:
 		var task: int = WorkerThreadPool.add_task(func() -> void: audio.call("make_early"), true, "sounds")
 		while not WorkerThreadPool.is_task_completed(task):
 			_wait()
 		WorkerThreadPool.wait_for_task_completion(task)
-	print("[first-picture] scripts ready at %d ms, sounds at %d ms, longest gap between two pictures %d ms" % [scripts_ms, Time.get_ticks_msec(), _longest])
+	print("[first-picture] scripts ready at %d ms, sounds and %d files at %d ms, longest gap between two pictures %d ms" % [scripts_ms, early.size(), Time.get_ticks_msec(), _longest])
 
 
-## Another picture while a thread works.
+## The files worth reading early, those the title needs first. Every one is asked for by the first world.
+static func _files() -> PackedStringArray:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILES))
+	return PackedStringArray((data as Dictionary).get("files", [])) if data is Dictionary else PackedStringArray()
+
+
+## The first world stands and holds what it uses.
+func let_go() -> void:
+	early.clear()
+
+
+## Another picture while a thread works. Between two of them the renderer takes the loader threads'
+## orders: each waits for its answer.
 func _wait() -> void:
 	var t: int = Time.get_ticks_msec()
 	_frame()
-	OS.delay_msec(FRAME_MS)
+	# At least as long as the picture took: with a slow one, or a screen that makes each picture wait for its
+	# turn, the threads would get one answer a picture, and a file needs many.
+	var drawn: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - drawn < maxi(FRAME_MS, mini(drawn - t, MAX_SERVE_MS)):
+		if _line:
+			_line.call("move")
+		RenderingServer.force_sync()
+		OS.delay_usec(200)
 	_longest = maxi(_longest, Time.get_ticks_msec() - t)
 
 

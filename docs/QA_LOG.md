@@ -28,7 +28,19 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82. For the same reason Rime stood still at 13.4%: home ground clean, 67 robots idle. The card named the next base, but the bot did not go; it now hires four robots at another base then.
 
-**Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. Tidewell is to be measured again when its new steps are in.
+**Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. This was before the slowdown after 15%.
+
+**Tidewell again with its new base crews (`06a5573b`):** 15% after 66.8 game minutes, 45 robots at seven bases (83.8 minutes and 58 robots with the old steps). By the game's estimate it then gains 23.6, 37.1, 42.8 and 43.1 points after 1 to 4 hours away; it was 0.7 and then nothing.
+
+**Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
+
+| Left at | Points cleaned | Paid |
+|---|---:|---:|
+| Ochre, 17.1% | 21.953 / 21.953 | 10.0 million Glass |
+| Tidewell, 15.0% | 30.536 / 30.547 | 372 million Salt |
+| Tidewell, 45.7% | 10.058 / 10.058 | 145 million Salt |
+
+Before PR 272 the landing left out the planet's own pace and gave more than the map said (Ochre left at 40.6%: 16.8 and 11.5). The pay is far more than Tidewell costs; the planets thread is lowering it. An older save whose robots all stand at a finished home base still gains nothing.
 
 **The credits to their own end:** with no key pressed they run 101 s and give the game back by themselves.
 
@@ -69,12 +81,14 @@ UNTESTED: how the ending looks and sounds, and cleaning whole planets by play.
 | Tool | Planet | Minutes there until the tool | Flight home | Verdance's limit |
 |---|---|---:|---|---|
 | Tide Pump | Tidewell | 121 | worked | 80 to 90% |
-| Cryo Beacon | Rime | 212 (the bot had nothing left in its area from minute 91 and stood idle) | worked | stays at 90%: Anvil's Heat Core is the 90% step |
-| Heat Core | Anvil | still running when this was written, 13% after 158 minutes | | |
+| Cryo Beacon | Rime | 212 (the bot had nothing left in its area from minute 91 and stood idle) | worked | stayed at 90% on that build; in today's order it gives 90 to 97% |
+| Heat Core | Anvil | 229 (first 193 on the older build, the rest on `06a5573b` with PR 241) | worked | 97 to 100%, all of it counted at once |
 
 **Rime's flight list did not open at first**, each time from the same save. Bales stood beside the rocket, and a bale in reach takes E before the rocket. The screen says so; my script read the rocket's own prompt instead. It walks to a free side now. A player may have to do the same.
 
-**For the planets thread:** the cards lead to Rime before Anvil, but Verdance needs Anvil's tool first (90 to 97%), so Rime's brings nothing home at once. PR 222 swaps the two steps; the limits in the table are from before that. On Rime the wallet rose from 2.8 to 74 million in 13 minutes while Lumi worked. The planets thread puts that down to the bot no longer paying for new bases (worked out, not run again). `heap_settle.gd` (lines 222 and 252) logged 365 "Out of bounds" errors in 66 minutes on Rime; the trash piles thread has it.
+**Anvil, PASS, and Verdance at 100% with tools earned for real.** The save opened on the newest game without an error (71 robots, 2.2 million Ingots kept). After the flight home all 61 robots of Verdance were there and nothing clean was lost. Closed and started again: 100%, 26,366 Parts as on landing, the finish moment is marked as played, Lumi takes input, the card says "Build the Museum" (`--full-run --full-clean` on that save). The minutes are a bot's and not a target: an earlier try stopped for good at 24.3% after 318 minutes, because the bot only cleaned at the fifth base and never built it up and woke it, so no further base opened. That was the script; the card named the step the whole time. Not looked at: the finish as a picture, since this ran without a screen.
+
+**The tool order** was wrong when the first two trips ran (the cards led to Rime, Verdance needed Anvil's tool first). It is fixed in `team/lead`. On Rime the wallet rose from 2.8 to 74 million in 13 minutes while Lumi worked. The planets thread puts that down to the bot no longer paying for new bases (worked out, not run again). `heap_settle.gd` (lines 222 and 252) logged 365 "Out of bounds" errors in 66 minutes on Rime; the trash piles thread has it.
 
 **Random keys, clicks, menus, pausing, saving and quitting at bad moments.** More than 4 hours of game time, from a new game and from a save after the ending, with other dice at each start. The game was closed or killed more than 50 times, often with a screen open; every start had everything the last save held, the controls always came back and there was no script error. Three alarms were the check's own: robots earn while the file is written, a save made between two bases starts at the nearest one, and a slow frame at 6 times speed is over a second of play time.
 

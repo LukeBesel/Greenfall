@@ -1090,7 +1090,7 @@ func _build_stats() -> Control:
 	])
 	var entries := _entry_counts()
 	_stat_card(grid, tr("Exploring"), "", [
-		[UITheme.CREAM, tr("Distance rolled"), _dist(float(st.get("distance_m", 0.0)))],
+		[UITheme.CREAM, tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
 		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
 		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],
