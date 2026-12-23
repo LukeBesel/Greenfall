@@ -880,18 +880,11 @@ static func event_label(ev: InputEvent) -> String:
 	return ""
 
 
-## On a Mac trackpad, teach the keys for scooping and timing a press
-## without requiring a held click or secondary click. Keep custom bindings
-## and the primary inputs shown in the rebinding screen intact.
-func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "macOS") -> InputEvent:
+## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+func prompt_binding(action: String, pad: bool) -> InputEvent:
 	var ev := binding(action, pad)
-	if ev == null:
-		ev = binding(action, not pad)
-	if mac and action in ["scoop", "cube"] and ev is InputEventMouseButton and same_event(ev, _defaults[action][0]):
-		for alt: InputEvent in InputMap.action_get_events(action):
-			if alt is InputEventKey:
-				return alt
-	return ev
+	return ev if ev != null else binding(action, not pad)
 
 
 ## A rebind replaces the first desktop control and may leave a second one.

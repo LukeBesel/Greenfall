@@ -278,15 +278,15 @@ msgstr "[ŔŠ ûþ ~]"
 msgid "RS down"
 msgstr "[ŔŠ ðôŵñ ~]"
 
-#: autoload/Settings.gd:914
+#: autoload/Settings.gd:907
 msgid "Right-click"
 msgstr "[Ŕîĝĥţ-çļîçķ ~]"
 
-#: autoload/Settings.gd:918
+#: autoload/Settings.gd:911
 msgid "Bale"
 msgstr "[Bàļé ~]"
 
-#: autoload/Settings.gd:919
+#: autoload/Settings.gd:912
 msgid "%s or %s"
 msgstr "[%s ôŕ %s ~]"
 
@@ -510,11 +510,11 @@ msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "[Ţéļéšçôþé bûîļţ. Ŵàļķ ûþ ţô îţ àñð þŕéšš {interact} ţô ļôôķ àçŕôšš ţĥé šýšţém. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: automation/telescope.gd:268 ui/telescope_panel.gd:11
+#: automation/telescope.gd:278 ui/telescope_panel.gd:11
 msgid "OBSERVATORY"
 msgstr "[ÔBŠÉŔVÀŢÔŔÝ ~]"
 
-#: automation/telescope.gd:322
+#: automation/telescope.gd:332
 msgid "E   Telescope: look across the system"
 msgstr "E   [Ţéļéšçôþé: ļôôķ àçŕôšš ţĥé šýšţém ~~~~~~~~~]"
 
@@ -706,13 +706,13 @@ msgstr "[ŢÔĜÉŢĤÉŔ ŴÉ BĻÔÔM ~~~]"
 msgid "LIGHT  WATER  LIFE"
 msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:489 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:314 planet/sites/orbit_sites.gd:489 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "[Bàšé %d ~]"
 
-#: planet/orbit_layers.gd:334
+#: planet/orbit_layers.gd:356
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "[Þŕéšš  {open_globe}  ţô šéé ĥôŵ mûçĥ ôƒ ţĥé þļàñéţ îš çļéàñ ~~~~~~~~~~~~~~~~~~]"
 
@@ -2150,27 +2150,27 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:552
+#: scenes/slice_orbit.gd:558
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "[Fôûñð %s þàîñţ! Ţŕý îţ àţ ţĥé Ļôçķéŕ bý ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:574 ui/objective_card.gd:843
+#: scenes/slice_orbit.gd:580 ui/objective_card.gd:843
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:654 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:654 systems/camp/camp.gd:213 ui/hud.gd:810
+#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:213 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1256
+#: scenes/slice_orbit.gd:1265
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1390 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1399 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -3643,96 +3643,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "[ÇŔÀÐĻÉ · ŠÛÞÞĻÝ ~~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "north"
 msgstr "[ñôŕţĥ ~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "north-east"
 msgstr "[ñôŕţĥ-éàšţ ~]"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "east"
 msgstr "[éàšţ ~]"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "south-east"
 msgstr "[šôûţĥ-éàšţ ~]"
 
-#: systems/events.gd:329
+#: systems/events.gd:331
 msgid "south"
 msgstr "[šôûţĥ ~]"
 
-#: systems/events.gd:329
+#: systems/events.gd:331
 msgid "south-west"
 msgstr "[šôûţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:330
+#: systems/events.gd:332
 msgid "west"
 msgstr "[ŵéšţ ~]"
 
-#: systems/events.gd:330
+#: systems/events.gd:332
 msgid "north-west"
 msgstr "[ñôŕţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:646 systems/lumi_level.gd:251
+#: systems/events.gd:648 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "[+%d šééðš ~]"
 
-#: systems/events.gd:796
+#: systems/events.gd:798
 msgid "%d pieces of trash left around the crate"
 msgstr "[%d þîéçéš ôƒ ţŕàšĥ ļéƒţ àŕôûñð ţĥé çŕàţé ~~~~~~~~~~~]"
 
-#: systems/events.gd:821
+#: systems/events.gd:823
 msgid "Supply crate opened: %s"
 msgstr "[Šûþþļý çŕàţé ôþéñéð: %s ~~~~~]"
 
-#: systems/events.gd:823
+#: systems/events.gd:825
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "[Ţĥé šûþþļý çŕàţé'š béàçôñ ţîméð ôûţ àñð à ðŕôñé ĥàûļéð îţ bàçķ ûþ. Àñôţĥéŕ ŵîļļ çômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:888
+#: systems/events.gd:890
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "[Ţĥé ŕàîñ môvéš ôñ. Ţĥé ĝŕôûñð šôàķéð îţ ûþ: %s ~~~~~~~~~~~~~]"
 
-#: systems/events.gd:916
+#: systems/events.gd:918
 msgid "E   fix %s's hiccup"
 msgstr "E   [ƒîx %s'š ĥîççûþ ~~]"
 
-#: systems/events.gd:943
+#: systems/events.gd:945
 msgid "%s is %d m away"
 msgstr "[%s îš %d m àŵàý ~~]"
 
-#: systems/events.gd:945
+#: systems/events.gd:947
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "[%s šĥôôķ ôƒƒ îţš ĥîççûþš ôñ îţš ôŵñ. Îţ ļôôķš émbàŕŕàššéð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:959
+#: systems/events.gd:961
 msgid "%s is fixed and back to work. %s"
 msgstr "[%s îš ƒîxéð àñð bàçķ ţô ŵôŕķ. %s ~~~~~~~~]"
 
-#: systems/events.gd:1022
+#: systems/events.gd:1024
 msgid "Wildlife Visit: %s"
 msgstr "[Ŵîļðļîƒé Vîšîţ: %s ~~~]"
 
-#: systems/events.gd:1023
+#: systems/events.gd:1025
 msgid "E   take a photo of the %s"
 msgstr "E   [ţàķé à þĥôţô ôƒ ţĥé %s ~~~~~]"
 
-#: systems/events.gd:1064
+#: systems/events.gd:1066
 msgid "%s, %d m away"
 msgstr "[%s, %d m àŵàý ~~]"
 
-#: systems/events.gd:1067
+#: systems/events.gd:1069
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "[Ţĥé %s ŵàñðéŕéð ôƒƒ. Îţ'ļļ bé bàçķ šôméŵĥéŕé ĝŕééñ. ~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1097
+#: systems/events.gd:1099
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~~~~]"
 
-#: systems/events.gd:1097
+#: systems/events.gd:1099
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 
@@ -4090,19 +4090,19 @@ msgstr "[Ķééþšàķéš ~]"
 msgid "EVERY PLANET"
 msgstr "[ÉVÉŔÝ ÞĻÀÑÉŢ ~]"
 
-#: systems/museum.gd:606
+#: systems/museum.gd:607
 msgid "E   salute the Gnome Patrol"
 msgstr "E   [šàļûţé ţĥé Ĝñômé Þàţŕôļ ~~~~~]"
 
-#: systems/museum.gd:606 tools/walk_museum.gd:85
+#: systems/museum.gd:607 tools/walk_museum.gd:85
 msgid "E   read the plaque"
 msgstr "E   [ŕéàð ţĥé þļàqûé ~~]"
 
-#: systems/museum.gd:718
+#: systems/museum.gd:719
 msgid "Every find of %s has its place in the Museum."
 msgstr "[Évéŕý ƒîñð ôƒ %s ĥàš îţš þļàçé îñ ţĥé Mûšéûm. ~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:977
+#: systems/museum.gd:978
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé: évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -4150,20 +4150,20 @@ msgstr "[Þŕôƒîļé %d ~]"
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "[Ļôŵ ~]"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:762
 msgid "Medium"
 msgstr "[Méðîûm ~]"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "[Ĥîĝĥ ~]"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "[Ûļţŕà ~]"
 
@@ -4175,27 +4175,27 @@ msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:632
+#: systems/remote_progress.gd:652
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš ķéþţ ŵôŕķîñĝ ôñ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:634
+#: systems/remote_progress.gd:654
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš çļéàñéð %s%% ôƒ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
+#: systems/remote_progress.gd:677 systems/remote_progress.gd:683
 msgid "No world in view."
 msgstr "[Ñô ŵôŕļð îñ vîéŵ. ~~~]"
 
-#: systems/remote_progress.gd:659
+#: systems/remote_progress.gd:679
 msgid "A care package is already on its way."
 msgstr "[À çàŕé þàçķàĝé îš àļŕéàðý ôñ îţš ŵàý. ~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:665
+#: systems/remote_progress.gd:685
 msgid "A care package won’t help this crew clean any faster."
 msgstr "[À çàŕé þàçķàĝé ŵôñ’ţ ĥéļþ ţĥîš çŕéŵ çļéàñ àñý ƒàšţéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:667
+#: systems/remote_progress.gd:687
 msgid "Needs %s."
 msgstr "[Ñééðš %s. ~]"
 
@@ -6693,27 +6693,27 @@ msgstr "[FŔÔÑŢÎÉŔŠ ~]"
 msgid "Unexplored  ·  bales sell x%d here"
 msgstr "[Ûñéxþļôŕéð  ·  bàļéš šéļļ x%d ĥéŕé ~~~~~~~~~]"
 
-#: ui/garden_placer.gd:114
+#: ui/garden_placer.gd:116
 msgid "Garden Mode opens when this base reaches level 5, or once the Cradle comes home."
 msgstr "[Ĝàŕðéñ Môðé ôþéñš ŵĥéñ ţĥîš bàšé ŕéàçĥéš ļévéļ 5, ôŕ ôñçé ţĥé Çŕàðļé çôméš ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/garden_placer.gd:237
+#: ui/garden_placer.gd:245
 msgid "charm +%.1f"
 msgstr "[çĥàŕm +%.1f ~]"
 
-#: ui/garden_placer.gd:240
+#: ui/garden_placer.gd:248
 msgid "%s here: %s to pick it up"
 msgstr "[%s ĥéŕé: %s ţô þîçķ îţ ûþ ~~~~~~]"
 
-#: ui/garden_placer.gd:243
+#: ui/garden_placer.gd:251
 msgid "GARDEN MODE   ·   Charm %.1f   ·   +%.1f%% plant growth here"
 msgstr "[ĜÀŔÐÉÑ MÔÐÉ   ·   Çĥàŕm %.1f   ·   +%.1f%% þļàñţ ĝŕôŵţĥ ĥéŕé ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/garden_placer.gd:244
+#: ui/garden_placer.gd:252
 msgid "[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done"
 msgstr "[[%s] þļàçé   [%s] ŕôţàţé   [%s / %s] îţém   [%s] þîçķ ûþ   [%s] ðôñé ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/garden_placer.gd:301
+#: ui/garden_placer.gd:309
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
 
@@ -9178,7 +9178,7 @@ msgstr "[Šçŕàţçĥéð ~]"
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "[Fîñð šçŕàţçĥéð ÇÐš îñ ţĥé ŕûbbļé. Éàçĥ ĥàš ôñé þļàý ļéƒţ. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738
+#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738 data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "[Fîñð à ÇÐ ~]"
 
@@ -14762,7 +14762,7 @@ msgstr "[Bàšé ţô ļévéļ 3 ~~]"
 msgid "Upgrade the base to level 4"
 msgstr "[Ûþĝŕàðé ţĥé bàšé ţô ļévéļ 4 ~~~~~~]"
 
-#: data/goals.json:goals[base_4].short
+#: data/goals.json:goals[base_4].short data/planets/tidewell/route.json:objectives[tw_base4].short
 msgid "Base to level 4"
 msgstr "[Bàšé ţô ļévéļ 4 ~~]"
 
@@ -15015,7 +15015,7 @@ msgstr "[Fîx ûþ ţĥé ñéŵ bàšé ţô ļévéļ 3 ~~~~~~~]"
 msgid "New base to level 3"
 msgstr "[Ñéŵ bàšé ţô ļévéļ 3 ~~~~]"
 
-#: data/goals.json:goals[hex_50].text
+#: data/goals.json:goals[hex_50].text data/planets/tidewell/route.json:objectives[tw_hex50].short
 msgid "Clean 50 hexes"
 msgstr "[Çļéàñ 50 ĥéxéš ~~]"
 
@@ -15031,7 +15031,7 @@ msgstr "[Fîñîšĥ 24 ŕéšéàŕçĥ þŕôĵéçţš ~~~~~~]"
 msgid "Clean 80 hexes"
 msgstr "[Çļéàñ 80 ĥéxéš ~~]"
 
-#: data/goals.json:goals[hex_100].text
+#: data/goals.json:goals[hex_100].text data/planets/tidewell/route.json:objectives[tw_hex100].short
 msgid "Clean 100 hexes"
 msgstr "[Çļéàñ 100 ĥéxéš ~~]"
 
@@ -15838,12 +15838,12 @@ msgid "Build the signal tower"
 msgstr "[Bûîļð ţĥé šîĝñàļ ţôŵéŕ ~~~~~]"
 
 #: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
-#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
+#: data/planets/rime/route.json:objectives[tower].desc
 msgid "Workbench, Build tab. Then WREN can talk to you."
 msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Ţĥéñ ŴŔÉÑ çàñ ţàļķ ţô ýôû. ~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
-#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
+#: data/planets/rime/route.json:objectives[tower].lines
 msgid "Build the tower, Lumi. Then I can stay with you."
 msgstr "[Bûîļð ţĥé ţôŵéŕ, Ļûmî. Ţĥéñ Î çàñ šţàý ŵîţĥ ýôû. ~~~~~~~~~~~~~~]"
 
@@ -15967,7 +15967,7 @@ msgstr "[Ŵàķé bàšé 3 ôƒ 6 ~~~]"
 msgid "Reinforce the rocket frame"
 msgstr "[Ŕéîñƒôŕçé ţĥé ŕôçķéţ ƒŕàmé ~~~~~~]"
 
-#: data/objectives.json:objectives[tower2].text
+#: data/objectives.json:objectives[tower2].text data/planets/tidewell/route.json:objectives[tw_tower2].text
 msgid "Boost the signal tower"
 msgstr "[Bôôšţ ţĥé šîĝñàļ ţôŵéŕ ~~~~~]"
 
@@ -16788,6 +16788,10 @@ msgstr "[Þàñ Ļîĝĥţ ~]"
 msgid "Home on Tidewell. Salt pans, a stilt yard and the rocket's pad."
 msgstr "[Ĥômé ôñ Ţîðéŵéļļ. Šàļţ þàñš, à šţîļţ ýàŕð àñð ţĥé ŕôçķéţ'š þàð. ~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[saltpan_landing].hint
+msgid "Home on Tidewell. The Pan Light shows the way back to the pad."
+msgstr "[Ĥômé ôñ Ţîðéŵéļļ. Ţĥé Þàñ Ļîĝĥţ šĥôŵš ţĥé ŵàý bàçķ ţô ţĥé þàð. ~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[north_quay].name
 msgid "North Quay"
 msgstr "[Ñôŕţĥ Qûàý ~]"
@@ -16904,6 +16908,10 @@ msgstr "[À ĝŕééñ ĥîļļ ôvéŕ ţĥé šéà. Ýôû çôûļð šéé 
 msgid "The hill in Pim's letter. From up here you can see how far the green has come."
 msgstr "[Ţĥé ĥîļļ îñ Þîm'š ļéţţéŕ. Fŕôm ûþ ĥéŕé ýôû çàñ šéé ĥôŵ ƒàŕ ţĥé ĝŕééñ ĥàš çômé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[pims_hill].reason
+msgid "A child's letter says you could see a green sea from this hill. Let's go and look."
+msgstr "[À çĥîļð'š ļéţţéŕ šàýš ýôû çôûļð šéé à ĝŕééñ šéà ƒŕôm ţĥîš ĥîļļ. Ļéţ'š ĝô àñð ļôôķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[ferry_dock].name
 msgid "Old Ferry Dock"
 msgstr "[Ôļð Féŕŕý Ðôçķ ~~]"
@@ -16915,6 +16923,14 @@ msgstr "[Féŕŕý Çŕàñé ~]"
 #: data/planets.json:tidewell.hubs[ferry_dock].desc
 msgid "The ferry that ran between the islands. Its raft is still tied up."
 msgstr "[Ţĥé ƒéŕŕý ţĥàţ ŕàñ béţŵééñ ţĥé îšļàñðš. Îţš ŕàƒţ îš šţîļļ ţîéð ûþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[ferry_dock].hint
+msgid "The ferry dock. Wake the Ferry Crane and the raft can carry bales between islands."
+msgstr "[Ţĥé ƒéŕŕý ðôçķ. Ŵàķé ţĥé Féŕŕý Çŕàñé àñð ţĥé ŕàƒţ çàñ çàŕŕý bàļéš béţŵééñ îšļàñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[ferry_dock].reason
+msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
+msgstr "[Ţĥé ƒéŕŕý ĵôîñéð ţĥéšé îšļàñðš ôñçé. Îţš ðôçķ îš ţĥé ŵàý ţô ţĥé ôûţéŕ ôñéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[kelp_shallows].name
 msgid "Kelp Shallows"
@@ -16928,6 +16944,14 @@ msgstr "[Ķéļþ Màšţ ~]"
 msgid "Shallow water where the kelp beds were dredged away."
 msgstr "[Šĥàļļôŵ ŵàţéŕ ŵĥéŕé ţĥé ķéļþ béðš ŵéŕé ðŕéðĝéð àŵàý. ~~~~~~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[kelp_shallows].hint
+msgid "The shallows. Wake the Kelp Mast and the crews can find the old kelp beds."
+msgstr "[Ţĥé šĥàļļôŵš. Ŵàķé ţĥé Ķéļþ Màšţ àñð ţĥé çŕéŵš çàñ ƒîñð ţĥé ôļð ķéļþ béðš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[kelp_shallows].reason
+msgid "Corran scraped the kelp off this seabed. Kelp grows back fast in clean water."
+msgstr "[Çôŕŕàñ šçŕàþéð ţĥé ķéļþ ôƒƒ ţĥîš šéàbéð. Ķéļþ ĝŕôŵš bàçķ ƒàšţ îñ çļéàñ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[tern_rocks].name
 msgid "Tern Rocks"
 msgstr "[Ţéŕñ Ŕôçķš ~]"
@@ -16939,6 +16963,14 @@ msgstr "[Ţéŕñ Ļîĝĥţ ~]"
 #: data/planets.json:tidewell.hubs[tern_rocks].desc
 msgid "Bare rocks with a small light. Seabirds nested here once."
 msgstr "[Bàŕé ŕôçķš ŵîţĥ à šmàļļ ļîĝĥţ. Šéàbîŕðš ñéšţéð ĥéŕé ôñçé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].hint
+msgid "The rocks. Light the Tern Light and the seabirds have somewhere to come back to."
+msgstr "[Ţĥé ŕôçķš. Ļîĝĥţ ţĥé Ţéŕñ Ļîĝĥţ àñð ţĥé šéàbîŕðš ĥàvé šôméŵĥéŕé ţô çômé bàçķ ţô. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[tern_rocks].reason
+msgid "Terns nested on these rocks. They won't land while the nets are here."
+msgstr "[Ţéŕñš ñéšţéð ôñ ţĥéšé ŕôçķš. Ţĥéý ŵôñ'ţ ļàñð ŵĥîļé ţĥé ñéţš àŕé ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[sunk_pier].name
 msgid "Sunk Pier"
@@ -16952,6 +16984,14 @@ msgstr "[Þîéŕ Šţàçķ ~]"
 msgid "A cannery pier that slid into the sea."
 msgstr "[À çàññéŕý þîéŕ ţĥàţ šļîð îñţô ţĥé šéà. ~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[sunk_pier].hint
+msgid "The cannery pier. Clear the Pier Stack and nothing more washes off it into the bay."
+msgstr "[Ţĥé çàññéŕý þîéŕ. Çļéàŕ ţĥé Þîéŕ Šţàçķ àñð ñôţĥîñĝ môŕé ŵàšĥéš ôƒƒ îţ îñţô ţĥé bàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[sunk_pier].reason
+msgid "The cannery slid into the sea with its stores. Cans are still washing out."
+msgstr "[Ţĥé çàññéŕý šļîð îñţô ţĥé šéà ŵîţĥ îţš šţôŕéš. Çàñš àŕé šţîļļ ŵàšĥîñĝ ôûţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[far_rig].name
 msgid "Far Rig"
 msgstr "[Fàŕ Ŕîĝ ~]"
@@ -16961,8 +17001,16 @@ msgid "Far Crane"
 msgstr "[Fàŕ Çŕàñé ~]"
 
 #: data/planets.json:tidewell.hubs[far_rig].desc
-msgid "Corran's last rig, at the edge of the charts."
-msgstr "[Çôŕŕàñ'š ļàšţ ŕîĝ, àţ ţĥé éðĝé ôƒ ţĥé çĥàŕţš. ~~~~~~~~~~~~~]"
+msgid "Corran's last dredging rig, at the edge of the charts."
+msgstr "[Çôŕŕàñ'š ļàšţ ðŕéðĝîñĝ ŕîĝ, àţ ţĥé éðĝé ôƒ ţĥé çĥàŕţš. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[far_rig].hint
+msgid "Corran's last rig. Wake the Far Crane and the furthest shallows get a crew."
+msgstr "[Çôŕŕàñ'š ļàšţ ŕîĝ. Ŵàķé ţĥé Fàŕ Çŕàñé àñð ţĥé ƒûŕţĥéšţ šĥàļļôŵš ĝéţ à çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:tidewell.hubs[far_rig].reason
+msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
+msgstr "[Ţĥé ļàšţ ŕîĝ Çôŕŕàñ bûîļţ, þàšţ ţĥé éðĝé ôƒ ţĥé çĥàŕţš. Ñôbôðý çàmé bàçķ ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.tagline
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
@@ -19195,6 +19243,34 @@ msgstr "[Ţîðéŵéļļ. Ýôû ķéþţ à šééð šàƒé ƒôŕ 300 ýé�
 #: data/story_arc.json:planets.tidewell.leave
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "[Ţĥé màñĝŕôvéš ĥàvé ñéŵ ļéàvéš. Î ƒôûñð šôméţĥîñĝ îñ ţĥé ļôĝš. Ţĥé mîñéŕš šôļð Ŕîmé’š ĥéàţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
+msgid "Wake the Quay Pump to push clean water through the mangroves."
+msgstr "[Ŵàķé ţĥé Qûàý Þûmþ ţô þûšĥ çļéàñ ŵàţéŕ ţĥŕôûĝĥ ţĥé màñĝŕôvéš. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_3.why
+msgid "Wake the Bucket Crane. It can lift silt off the reef instead of ore."
+msgstr "[Ŵàķé ţĥé Bûçķéţ Çŕàñé. Îţ çàñ ļîƒţ šîļţ ôƒƒ ţĥé ŕééƒ îñšţéàð ôƒ ôŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_4.why
+msgid "Clear the Barge Stack to stop the leak on the sandbar."
+msgstr "[Çļéàŕ ţĥé Bàŕĝé Šţàçķ ţô šţôþ ţĥé ļéàķ ôñ ţĥé šàñðbàŕ. ~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_5.why
+msgid "Wake the Reef Beacon so the fish can find the clean water."
+msgstr "[Ŵàķé ţĥé Ŕééƒ Béàçôñ šô ţĥé ƒîšĥ çàñ ƒîñð ţĥé çļéàñ ŵàţéŕ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.steps.hub_wake_6.why
+msgid "Ring the Bell Buoy. Every island on Tidewell will hear it."
+msgstr "[Ŕîñĝ ţĥé Béļļ Bûôý. Évéŕý îšļàñð ôñ Ţîðéŵéļļ ŵîļļ ĥéàŕ îţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_pad].lines
+msgid "Clear a little ground by the pad, Lumi. Then we listen."
+msgstr "[Çļéàŕ à ļîţţļé ĝŕôûñð bý ţĥé þàð, Ļûmî. Ţĥéñ ŵé ļîšţéñ. ~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "This radio only plays the harbour's old call. A tower would let WREN through."
+msgstr "[Ţĥîš ŕàðîô ôñļý þļàýš ţĥé ĥàŕbôûŕ'š ôļð çàļļ. À ţôŵéŕ ŵôûļð ļéţ ŴŔÉÑ ţĥŕôûĝĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
@@ -21721,6 +21797,90 @@ msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Àţ 15%, ŵé çàñ ƒļý �
 msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
 msgstr "[Ţĥé ĝļàšš îš ƒôĝĝîñĝ ûþ àĝàîñ, Ļûmî. Àñð ļôôķ àţ ţĥé ĥéàţ bîļļ. Àñvîļ bôûĝĥţ éñôûĝĥ ĥéàţ ƒôŕ à ŵĥôļé çîţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_radio].title
+msgid "The harbour radio"
+msgstr "[Ţĥé ĥàŕbôûŕ ŕàðîô ~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_radio].line
+msgid "The call came from this harbour. Start by the pad."
+msgstr "[Ţĥé çàļļ çàmé ƒŕôm ţĥîš ĥàŕbôûŕ. Šţàŕţ bý ţĥé þàð. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_radio].done
+msgid "The tower stands, and WREN can hear the harbour."
+msgstr "[Ţĥé ţôŵéŕ šţàñðš, àñð ŴŔÉÑ çàñ ĥéàŕ ţĥé ĥàŕbôûŕ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_under].title
+msgid "Under the water"
+msgstr "[Ûñðéŕ ţĥé ŵàţéŕ ~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_under].line
+msgid "I'm through, Lumi. Most of the trash here is under the water."
+msgstr "[Î'm ţĥŕôûĝĥ, Ļûmî. Môšţ ôƒ ţĥé ţŕàšĥ ĥéŕé îš ûñðéŕ ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_under].done
+msgid "A Dredger is lifting the seabed clean."
+msgstr "[À Ðŕéðĝéŕ îš ļîƒţîñĝ ţĥé šéàbéð çļéàñ. ~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_quay].title
+msgid "The north quay"
+msgstr "[Ţĥé ñôŕţĥ qûàý ~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_quay].line
+msgid "The radio asks about mangroves on the north quay."
+msgstr "[Ţĥé ŕàðîô àšķš àbôûţ màñĝŕôvéš ôñ ţĥé ñôŕţĥ qûàý. ~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_quay].done
+msgid "The mangroves are alive, and North Quay is awake."
+msgstr "[Ţĥé màñĝŕôvéš àŕé àļîvé, àñð Ñôŕţĥ Qûàý îš àŵàķé. ~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_corran].title
+msgid "Corran's rig"
+msgstr "[Çôŕŕàñ'š ŕîĝ ~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_corran].line
+msgid "Corran dredged this whole sea. Its rig is still out there."
+msgstr "[Çôŕŕàñ ðŕéðĝéð ţĥîš ŵĥôļé šéà. Îţš ŕîĝ îš šţîļļ ôûţ ţĥéŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_corran].done
+msgid "The rig lifts silt now, and the barge has stopped leaking."
+msgstr "[Ţĥé ŕîĝ ļîƒţš šîļţ ñôŵ, àñð ţĥé bàŕĝé ĥàš šţôþþéð ļéàķîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_reef].title
+msgid "The reef"
+msgstr "[Ţĥé ŕééƒ ~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_reef].line
+msgid "Clean water is reaching the reef. Let's see what is left of it."
+msgstr "[Çļéàñ ŵàţéŕ îš ŕéàçĥîñĝ ţĥé ŕééƒ. Ļéţ'š šéé ŵĥàţ îš ļéƒţ ôƒ îţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_reef].done
+msgid "There are fish under the pier at Coral Reach."
+msgstr "[Ţĥéŕé àŕé ƒîšĥ ûñðéŕ ţĥé þîéŕ àţ Çôŕàļ Ŕéàçĥ. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_bell].title
+msgid "The bell buoy"
+msgstr "[Ţĥé béļļ bûôý ~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_bell].line
+msgid "One more base. The boats here steered home by a bell."
+msgstr "[Ôñé môŕé bàšé. Ţĥé bôàţš ĥéŕé šţééŕéð ĥômé bý à béļļ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_bell].done
+msgid "The bell is ringing, and Rime is on the chart."
+msgstr "[Ţĥé béļļ îš ŕîñĝîñĝ, àñð Ŕîmé îš ôñ ţĥé çĥàŕţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].title
+msgid "The tide comes in"
+msgstr "[Ţĥé ţîðé çôméš îñ ~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
+msgid "The crews have the harbour. The rest of the sea is ours to finish."
+msgstr "[Ţĥé çŕéŵš ĥàvé ţĥé ĥàŕbôûŕ. Ţĥé ŕéšţ ôƒ ţĥé šéà îš ôûŕš ţô ƒîñîšĥ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+msgid "The tide came in clean, and the reef lit up."
+msgstr "[Ţĥé ţîðé çàmé îñ çļéàñ, àñð ţĥé ŕééƒ ļîţ ûþ. ~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
 msgstr "[Çļéàñ àŕôûñð ţĥé ļàñðîñĝ þàð ~~~~~~~]"
@@ -21733,9 +21893,21 @@ msgstr "[Çļéàñ bý ţĥé þàð ~~~]"
 msgid "Clear three hexes by the pad so we can find the harbour radio."
 msgstr "[Çļéàŕ ţĥŕéé ĥéxéš bý ţĥé þàð šô ŵé çàñ ƒîñð ţĥé ĥàŕbôûŕ ŕàðîô. ~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/route.json:objectives[tw_pad].lines
-msgid "Clear a little ground by the pad, Lumi. Then we listen."
-msgstr "[Çļéàŕ à ļîţţļé ĝŕôûñð bý ţĥé þàð, Ļûmî. Ţĥéñ ŵé ļîšţéñ. ~~~~~~~~~~~~~~~~]"
+#: data/planets/tidewell/route.json:objectives[tower].short
+msgid "Build the tower"
+msgstr "[Bûîļð ţĥé ţôŵéŕ ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tower].desc
+msgid "Workbench, Build tab. WREN can't reach Tidewell without it."
+msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. ŴŔÉÑ çàñ'ţ ŕéàçĥ Ţîðéŵéļļ ŵîţĥôûţ îţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tower].hint
+msgid "The tower is in the workbench's Build tab."
+msgstr "[Ţĥé ţôŵéŕ îš îñ ţĥé ŵôŕķbéñçĥ'š Bûîļð ţàb. ~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tower].lines
+msgid "Raise a tower by the salt pans, Lumi. Then I can stay with you."
+msgstr "[Ŕàîšé à ţôŵéŕ bý ţĥé šàļţ þàñš, Ļûmî. Ţĥéñ Î çàñ šţàý ŵîţĥ ýôû. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_salt].text
 msgid "Sell three bales for Salt"
@@ -21785,6 +21957,38 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. À bîĝĝéŕ bàšé ŕû�
 msgid "The pans can power more robots if you build the base up."
 msgstr "[Ţĥé þàñš çàñ þôŵéŕ môŕé ŕôbôţš îƒ ýôû bûîļð ţĥé bàšé ûþ. ~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].text
+msgid "Find a keepsake on Tidewell"
+msgstr "[Fîñð à ķééþšàķé ôñ Ţîðéŵéļļ ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].short
+msgid "Find a keepsake"
+msgstr "[Fîñð à ķééþšàķé ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
+msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
+msgstr "[Šôméôñé ļéƒţ ţĥéîŕ ţĥîñĝš béĥîñð ĥéŕé. Ţĥé ƒîŕšţ îš ûñðéŕ ţĥé ţŕàšĥ ñéàŕ Šàļţþàñ Ļàñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
+msgid "Clear the hexes round your base. Keepsakes lie under the trash."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ýôûŕ bàšé. Ķééþšàķéš ļîé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
+msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
+msgstr "[Šôméôñé ķéþţ ţĥàţ ŕàðîô ĝôîñĝ, Ļûmî. Î'ð ļîķé ţô ķñôŵ ŵĥô ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_tower2].short
+msgid "Boost the tower"
+msgstr "[Bôôšţ ţĥé ţôŵéŕ ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_tower2].desc
+msgid "Workbench, Upgrades tab. A stronger signal reaches the outer islands."
+msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. À šţŕôñĝéŕ šîĝñàļ ŕéàçĥéš ţĥé ôûţéŕ îšļàñðš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_tower2].lines
+msgid "Boost the tower, Lumi. I want to answer that harbour call on its own channel."
+msgstr "[Bôôšţ ţĥé ţôŵéŕ, Ļûmî. Î ŵàñţ ţô àñšŵéŕ ţĥàţ ĥàŕbôûŕ çàļļ ôñ îţš ôŵñ çĥàññéļ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_crew10].text
 msgid "Grow the crew to ten robots"
 msgstr "[Ĝŕôŵ ţĥé çŕéŵ ţô ţéñ ŕôbôţš ~~~~~~]"
@@ -21801,29 +22005,129 @@ msgstr "[Ţîðéŵéļļ îš bîĝ àñð môšţļý ŵàţéŕ. Môŕé ĥà
 msgid "Corran dug this seabed bare in a few years. We have more time than they did. Not much more."
 msgstr "[Çôŕŕàñ ðûĝ ţĥîš šéàbéð bàŕé îñ à ƒéŵ ýéàŕš. Ŵé ĥàvé môŕé ţîmé ţĥàñ ţĥéý ðîð. Ñôţ mûçĥ môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/route.json:objectives[tw_hex50].text
+msgid "Clean 50 hexes on Tidewell"
+msgstr "[Çļéàñ 50 ĥéxéš ôñ Ţîðéŵéļļ ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_hex50].desc
+msgid "Hexes your crews and Dredgers clear count too."
+msgstr "[Ĥéxéš ýôûŕ çŕéŵš àñð Ðŕéðĝéŕš çļéàŕ çôûñţ ţôô. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_hex50].lines
+msgid "Someone stayed behind to keep this radio on. Let's clean up their harbour."
+msgstr "[Šôméôñé šţàýéð béĥîñð ţô ķééþ ţĥîš ŕàðîô ôñ. Ļéţ'š çļéàñ ûþ ţĥéîŕ ĥàŕbôûŕ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_cd].text
+msgid "Find a CD on Tidewell"
+msgstr "[Fîñð à ÇÐ ôñ Ţîðéŵéļļ ~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_cd].desc
+msgid "Islanders kept music at every quay. Look round the bases you have visited."
+msgstr "[Îšļàñðéŕš ķéþţ mûšîç àţ évéŕý qûàý. Ļôôķ ŕôûñð ţĥé bàšéš ýôû ĥàvé vîšîţéð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_cd].hint
+msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
+msgstr "[ÇÐš àŕé ĥîððéñ àţ Ñôŕţĥ Qûàý, Çôŕŕàñ Ŕîĝ àñð ţĥé Ôŕé Bàŕĝé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_cd].lines
+msgid "It was a long shift out on the rigs. They must have had something to listen to."
+msgstr "[Îţ ŵàš à ļôñĝ šĥîƒţ ôûţ ôñ ţĥé ŕîĝš. Ţĥéý mûšţ ĥàvé ĥàð šôméţĥîñĝ ţô ļîšţéñ ţô. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger2].text
+msgid "Run two Dredgers"
+msgstr "[Ŕûñ ţŵô Ðŕéðĝéŕš ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger2].short
+msgid "Two Dredgers"
+msgstr "[Ţŵô Ðŕéðĝéŕš ~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger2].desc
+msgid "Build a second Dredger at the Bot Bay. Most of Tidewell is under water."
+msgstr "[Bûîļð à šéçôñð Ðŕéðĝéŕ àţ ţĥé Bôţ Bàý. Môšţ ôƒ Ţîðéŵéļļ îš ûñðéŕ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger2].lines
+msgid "Corran ran forty dredgers on this sea. Two of ours can start putting it back."
+msgstr "[Çôŕŕàñ ŕàñ ƒôŕţý ðŕéðĝéŕš ôñ ţĥîš šéà. Ţŵô ôƒ ôûŕš çàñ šţàŕţ þûţţîñĝ îţ bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pims_hill].text data/planets/tidewell/route.json:objectives[tw_pims_hill].short
+msgid "Wake Pim's Hill"
+msgstr "[Ŵàķé Þîm'š Ĥîļļ ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pims_hill].desc
+msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
+msgstr "[Fļý ţô Þîm'š Ĥîļļ àñð ŵàķé ţĥé Ĥîļļ Þûmþ. Ýôû çàñ šéé ţĥé ŵĥôļé ĥàŕbôûŕ ƒŕôm ţĥé ţôþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pims_hill].lines
+msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
+msgstr "[À ļéţţéŕ îñ à bôţţļé çàmé ƒŕôm ţĥàţ ĥîļļ. Ţĥé ŵŕîţéŕ ŵàš ñîñé. Ļéţ'š šéé ŵĥàţ Þîm çôûļð šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_hex100].text
+msgid "Clean 100 hexes on Tidewell"
+msgstr "[Çļéàñ 100 ĥéxéš ôñ Ţîðéŵéļļ ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_hex100].desc
+msgid "Work outward from any base. The Dredgers take the water, the crew takes the shore."
+msgstr "[Ŵôŕķ ôûţŵàŕð ƒŕôm àñý bàšé. Ţĥé Ðŕéðĝéŕš ţàķé ţĥé ŵàţéŕ, ţĥé çŕéŵ ţàķéš ţĥé šĥôŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_hex100].lines
+msgid "The barge's log says the tide used to bring driftwood. Now it brings drums. Let's change what it carries."
+msgstr "[Ţĥé bàŕĝé'š ļôĝ šàýš ţĥé ţîðé ûšéð ţô bŕîñĝ ðŕîƒţŵôôð. Ñôŵ îţ bŕîñĝš ðŕûmš. Ļéţ'š çĥàñĝé ŵĥàţ îţ çàŕŕîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 10% of Tidewell"
-msgstr "[Çļéàñ 10% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 5% of Tidewell"
+msgstr "[Çļéàñ 5% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 10%"
-msgstr "[Ţîðéŵéļļ ţô 10% ~~]"
+msgid "Tidewell to 5%"
+msgstr "[Ţîðéŵéļļ ţô 5% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ŕôbôţš àţ évéŕý bàšé ĥéļþ ţôô. ~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "One tenth of the islands. You can see the shallows going green from the barge."
-msgstr "[Ôñé ţéñţĥ ôƒ ţĥé îšļàñðš. Ýôû çàñ šéé ţĥé šĥàļļôŵš ĝôîñĝ ĝŕééñ ƒŕôm ţĥé bàŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "One twentieth of the islands. You can see the shallows going green from the barge."
+msgstr "[Ôñé ţŵéñţîéţĥ ôƒ ţĥé îšļàñðš. Ýôû çàñ šéé ţĥé šĥàļļôŵš ĝôîñĝ ĝŕééñ ƒŕôm ţĥé bàŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_ferry_dock].text
+msgid "Wake the Old Ferry Dock"
+msgstr "[Ŵàķé ţĥé Ôļð Féŕŕý Ðôçķ ~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_ferry_dock].short
+msgid "Wake the Ferry Dock"
+msgstr "[Ŵàķé ţĥé Féŕŕý Ðôçķ ~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_ferry_dock].desc
+msgid "Fly to the Old Ferry Dock and wake the Ferry Crane."
+msgstr "[Fļý ţô ţĥé Ôļð Féŕŕý Ðôçķ àñð ŵàķé ţĥé Féŕŕý Çŕàñé. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_ferry_dock].lines
+msgid "The ferry ran between every island on this sea. Its timetable is still on the wall."
+msgstr "[Ţĥé ƒéŕŕý ŕàñ béţŵééñ évéŕý îšļàñð ôñ ţĥîš šéà. Îţš ţîméţàbļé îš šţîļļ ôñ ţĥé ŵàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
+msgid "Run three Dredgers"
+msgstr "[Ŕûñ ţĥŕéé Ðŕéðĝéŕš ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_3].short
+msgid "Three Dredgers"
+msgstr "[Ţĥŕéé Ðŕéðĝéŕš ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_3].desc
+msgid "A third Dredger at the Bot Bay. The deep water takes the longest."
+msgstr "[À ţĥîŕð Ðŕéðĝéŕ àţ ţĥé Bôţ Bàý. Ţĥé ðééþ ŵàţéŕ ţàķéš ţĥé ļôñĝéšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
+msgid "Three Dredgers can work the deep channel between the islands."
+msgstr "[Ţĥŕéé Ðŕéðĝéŕš çàñ ŵôŕķ ţĥé ðééþ çĥàññéļ béţŵééñ ţĥé îšļàñðš. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 12% of Tidewell"
-msgstr "[Çļéàñ 12% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 9% of Tidewell"
+msgstr "[Çļéàñ 9% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 12%"
-msgstr "[Ţîðéŵéļļ ţô 12% ~~]"
+msgid "Tidewell to 9%"
+msgstr "[Ţîðéŵéļļ ţô 9% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -21833,13 +22137,53 @@ msgstr "[Fôļļôŵ ţĥé màŕķéŕ ţô môŕé ţŕàšĥ. Éàçĥ çļé
 msgid "A message from Coral Reach, Lumi. Someone spotted a blue fish under the pier. The first one back."
 msgstr "[À méššàĝé ƒŕôm Çôŕàļ Ŕéàçĥ, Ļûmî. Šôméôñé šþôţţéð à bļûé ƒîšĥ ûñðéŕ ţĥé þîéŕ. Ţĥé ƒîŕšţ ôñé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/route.json:objectives[tw_kelp_shallows].text data/planets/tidewell/route.json:objectives[tw_kelp_shallows].short
+msgid "Wake Kelp Shallows"
+msgstr "[Ŵàķé Ķéļþ Šĥàļļôŵš ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_kelp_shallows].desc
+msgid "Fly to Kelp Shallows and wake the Kelp Mast."
+msgstr "[Fļý ţô Ķéļþ Šĥàļļôŵš àñð ŵàķé ţĥé Ķéļþ Màšţ. ~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_kelp_shallows].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
+msgstr "[Ţĥé ðŕéðĝîñĝ šçĥéðûļé çàļļéð ţĥé ķéļþ béðš ôvéŕbûŕðéñ. Î çàļļ ţĥém à ñûŕšéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_base4].text
+msgid "Rebuild Saltpan Landing to level 4"
+msgstr "[Ŕébûîļð Šàļţþàñ Ļàñðîñĝ ţô ļévéļ 4 ~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_base4].desc
+msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
+msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ļévéļ 4 ôþéñš môŕé ţô bûîļð àţ ţĥé þàñš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_base4].lines
+msgid "The salt works ran three shifts once. Build it up and it can run ours."
+msgstr "[Ţĥé šàļţ ŵôŕķš ŕàñ ţĥŕéé šĥîƒţš ôñçé. Bûîļð îţ ûþ àñð îţ çàñ ŕûñ ôûŕš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_crew15].text
+msgid "Grow the crew to fifteen robots"
+msgstr "[Ĝŕôŵ ţĥé çŕéŵ ţô ƒîƒţééñ ŕôbôţš ~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_crew15].short
+msgid "Fifteen robots"
+msgstr "[Fîƒţééñ ŕôbôţš ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_crew15].desc
+msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
+msgstr "[Bûîļð ŕôbôţš àţ àñý Bôţ Bàý. Éàçĥ bàšé ķééþš îţš ôŵñ çŕéŵ ŵôŕķîñĝ ŵĥéñ ýôû ƒļý ôñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_crew15].lines
+msgid "Fifteen robots and one of you. The harbour had four hundred people and still lost the sea. We are doing better than they did."
+msgstr "[Fîƒţééñ ŕôbôţš àñð ôñé ôƒ ýôû. Ţĥé ĥàŕbôûŕ ĥàð ƒôûŕ ĥûñðŕéð þéôþļé àñð šţîļļ ļôšţ ţĥé šéà. Ŵé àŕé ðôîñĝ béţţéŕ ţĥàñ ţĥéý ðîð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 14% of Tidewell"
-msgstr "[Çļéàñ 14% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 12% of Tidewell"
+msgstr "[Çļéàñ 12% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 14%"
-msgstr "[Ţîðéŵéļļ ţô 14% ~~]"
+msgid "Tidewell to 12%"
+msgstr "[Ţîðéŵéļļ ţô 12% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. Rime opens at 15%."
@@ -21869,13 +22213,37 @@ msgstr "[Fîƒţééñ þéŕçéñţ. Ţĥé çŕéŵš çàñ çàŕŕý îţ 
 msgid "Build the Mk VI drive for Rime"
 msgstr "[Bûîļð ţĥé Mķ VÎ ðŕîvé ƒôŕ Ŕîmé ~~~~~~~]"
 
-#: data/planets/tidewell/route.json:goals[tw_dredger_3].text
-msgid "Run three Dredgers"
-msgstr "[Ŕûñ ţĥŕéé Ðŕéðĝéŕš ~~~]"
+#: data/planets/tidewell/route.json:goals[tw_drive_6].lines
+msgid "The chart for Rime is in the dredger logs. The drive is yours to build when you want it."
+msgstr "[Ţĥé çĥàŕţ ƒôŕ Ŕîmé îš îñ ţĥé ðŕéðĝéŕ ļôĝš. Ţĥé ðŕîvé îš ýôûŕš ţô bûîļð ŵĥéñ ýôû ŵàñţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/route.json:goals[tw_dredger_3].short
-msgid "Three Dredgers"
-msgstr "[Ţĥŕéé Ðŕéðĝéŕš ~~]"
+#: data/planets/tidewell/route.json:goals[tw_sea20].text
+msgid "Clean 20% of Tidewell"
+msgstr "[Çļéàñ 20% oƒ Ţîðéŵéļļ ~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].short
+msgid "Tidewell to 20%"
+msgstr "[Ţîðéŵéļļ ţô 20% ~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].desc
+msgid "Clear marked hexes near any base. The crews you leave keep working."
+msgstr "[Çļéàŕ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Ţĥé çŕéŵš ýôû ļéàvé ķééþ ŵôŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].lines
+msgid "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
+msgstr "[Ôñé ƒîƒţĥ ôƒ ţĥé šéà. Ţĥé màñĝŕôvé ŕôôţš àŕé ĥôļðîñĝ ţĥé mûð, ţĥé ŵàý ţĥé ŕàðîô šàîð ţĥéý ŵôûļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_tern_rocks].text data/planets/tidewell/route.json:goals[tw_tern_rocks].short
+msgid "Wake Tern Rocks"
+msgstr "[Ŵàķé Ţéŕñ Ŕôçķš ~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_tern_rocks].desc
+msgid "Fly to Tern Rocks and light the Tern Light."
+msgstr "[Fļý ţô Ţéŕñ Ŕôçķš àñð ļîĝĥţ ţĥé Ţéŕñ Ļîĝĥţ. ~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_tern_rocks].lines
+msgid "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
+msgstr "[À šmàļļ ļîĝĥţ ôñ bàŕé ŕôçķ. Šéàbîŕðš ŵîļļ çŕôšš à ŵĥôļé ôçéàñ ƒôŕ à šàƒé þļàçé ţô ļàñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
@@ -21884,3 +22252,83 @@ msgstr "[Çļéàñ 30% oƒ Ţîðéŵéļļ ~~~~]"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "[Ţîðéŵéļļ ţô 30% ~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_pct30].desc
+msgid "Clear marked hexes near any base. Robots at every base help too."
+msgstr "[Çļéàŕ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Ŕôbôţš àţ évéŕý bàšé ĥéļþ ţôô. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_pct30].lines
+msgid "The grey is going out of the water. From orbit the shallows look like glass."
+msgstr "[Ţĥé ĝŕéý îš ĝôîñĝ ôûţ ôƒ ţĥé ŵàţéŕ. Fŕôm ôŕbîţ ţĥé šĥàļļôŵš ļôôķ ļîķé ĝļàšš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sunk_pier].text data/planets/tidewell/route.json:goals[tw_sunk_pier].short
+msgid "Wake the Sunk Pier"
+msgstr "[Ŵàķé ţĥé Šûñķ Þîéŕ ~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sunk_pier].desc
+msgid "Fly to the Sunk Pier and clear the Pier Stack."
+msgstr "[Fļý ţô ţĥé Šûñķ Þîéŕ àñð çļéàŕ ţĥé Þîéŕ Šţàçķ. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sunk_pier].lines
+msgid "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
+msgstr "[Ţĥé çàññéŕý çļôšéð ŵĥéñ ţĥé ƒîšĥ ŵéñţ qûîéţ. Îţš þîéŕ ŵéñţ îñţô ţĥé šéà šôôñ àƒţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_far_rig].text data/planets/tidewell/route.json:goals[tw_far_rig].short
+msgid "Wake Far Rig"
+msgstr "[Ŵàķé Fàŕ Ŕîĝ ~]"
+
+#: data/planets/tidewell/route.json:goals[tw_far_rig].desc
+msgid "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell."
+msgstr "[Fļý ţô Fàŕ Ŕîĝ àñð ŵàķé ţĥé Fàŕ Çŕàñé. Îţ îš ţĥé ļàšţ bàšé ôñ Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_far_rig].lines
+msgid "Corran's last rig. They left it running and nobody came back to switch it off."
+msgstr "[Çôŕŕàñ'š ļàšţ ŕîĝ. Ţĥéý ļéƒţ îţ ŕûññîñĝ àñð ñôbôðý çàmé bàçķ ţô šŵîţçĥ îţ ôƒƒ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea50].text
+msgid "Clean 50% of Tidewell"
+msgstr "[Çļéàñ 50% oƒ Ţîðéŵéļļ ~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea50].short
+msgid "Tidewell to 50%"
+msgstr "[Ţîðéŵéļļ ţô 50% ~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea50].desc
+msgid "Half the sea. Keep a crew and a Dredger at every base."
+msgstr "[Ĥàļƒ ţĥé šéà. Ķééþ à çŕéŵ àñð à Ðŕéðĝéŕ àţ évéŕý bàšé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea50].lines
+msgid "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
+msgstr "[Ĥàļƒ ôƒ Ţîðéŵéļļ, Ļûmî. Ţĥéŕé àŕé ƒîšĥ ûñðéŕ évéŕý þîéŕ ñôŵ, àñð šôméţĥîñĝ bîĝĝéŕ þàšţ ţĥé ŕééƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].text
+msgid "Clean 75% of Tidewell"
+msgstr "[Çļéàñ 75% oƒ Ţîðéŵéļļ ~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].short
+msgid "Tidewell to 75%"
+msgstr "[Ţîðéŵéļļ ţô 75% ~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].desc
+msgid "Follow the marker to the trash that is left. Most of it is in deep water."
+msgstr "[Fôļļôŵ ţĥé màŕķéŕ ţô ţĥé ţŕàšĥ ţĥàţ îš ļéƒţ. Môšţ ôƒ îţ îš îñ ðééþ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
+msgstr "[Þîm ŵŕôţé ţĥàţ ýôû çôûļð šéé à ĝŕééñ šéà ƒŕôm ţĥé ĥîļļ. Ýôû çàñ šéé îţ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].text
+msgid "Clean 100% of Tidewell"
+msgstr "[Çļéàñ 100% oƒ Ţîðéŵéļļ ~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].short
+msgid "Tidewell to 100%"
+msgstr "[Ţîðéŵéļļ ţô 100% ~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].desc
+msgid "Clear every last hex. Then watch the tide come in."
+msgstr "[Çļéàŕ évéŕý ļàšţ ĥéx. Ţĥéñ ŵàţçĥ ţĥé ţîðé çômé îñ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
+msgstr "[Ñéàŕļý ţĥéŕé. Î ŵàñţ ţô šéé ŵĥàţ ţĥîš šéà ļôôķš ļîķé ŵîţĥ ñôţĥîñĝ ļéƒţ îñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"

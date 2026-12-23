@@ -102,37 +102,6 @@ func test_keep_out_version_bumps() -> void:
 	assert_gt(_ko.version, v, "callers can tell footprints were added")
 
 
-
-## A solid block of the planet's site, its foot at the ground at (x, z).
-func _block(host: Node3D, x: float, z: float, size: Vector3) -> void:
-	var b := StaticBody3D.new()
-	b.collision_layer = PhysLayers.SOLID
-	var cs := CollisionShape3D.new()
-	cs.shape = BoxShape3D.new()
-	(cs.shape as BoxShape3D).size = size
-	b.add_child(cs)
-	host.add_child(b)
-	b.global_transform = Transform3D(_fr.basis, _terrain.ground(_at(x, z).normalized())).translated_local(Vector3(0, size.y * 0.5 - 0.3, 0))
-
-
-## [planet-shared] Anvil: the rescue moved Lumi off raised slabs he could simply step down from.
-func test_a_slab_is_no_pocket_and_a_walled_pit_is_one() -> void:
-	var was: String = PlanetCfg.current
-	PlanetCfg.current = "anvil"
-	var host := Node3D.new()
-	add_child_autofree(host)
-	_block(host, 0.0, 22.0, Vector3(6, 1.1, 6))  # 0.8 m up
-	for w: Array in [[-25.0, 2.5, 6.0, 1.0], [-25.0, -2.5, 6.0, 1.0], [-22.5, 0.0, 1.0, 6.0], [-27.5, 0.0, 1.0, 6.0]]:
-		_block(host, w[0], w[1], Vector3(w[2], 2.6, w[3]))
-	for i: int in 3:
-		await get_tree().physics_frame
-	var t: TargetReach = TargetReach.for_field(_field, host.get_world_3d().direct_space_state)
-	assert_false(t.shut_in(_at(0.0, 22.0).normalized()), "he steps down off the slab")
-	assert_false(t.shut_in(_at(0.0, 27.0).normalized()), "beside it he walks away")
-	assert_true(t.shut_in(_at(-25.0, 0.0).normalized()), "four walls hold him")
-	PlanetCfg.current = was
-
-
 ## [walkfreeze] The walk out looks at ground later and remembers its answers. This is the plain walk
 ## it replaced: every answer, and so every beacon, must be the same.
 func _plain_escapes(d: Vector3) -> bool:
@@ -181,3 +150,33 @@ func test_a_new_building_is_noticed() -> void:
 		[_fr, Rect2(-72, -12, 24, 4)], [_fr, Rect2(-72, 8, 24, 4)],
 		[_fr, Rect2(-72, -12, 4, 24)], [_fr, Rect2(-52, -12, 4, 24)]])
 	assert_false(_t.escapes(c.normalized()), "walled in now, whatever was remembered")
+
+
+## A solid block of the planet's site, its foot at the ground at (x, z).
+func _block(host: Node3D, x: float, z: float, size: Vector3) -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.SOLID
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = size
+	b.add_child(cs)
+	host.add_child(b)
+	b.global_transform = Transform3D(_fr.basis, _terrain.ground(_at(x, z).normalized())).translated_local(Vector3(0, size.y * 0.5 - 0.3, 0))
+
+
+## [planet-shared] Anvil: the rescue moved Lumi off raised slabs he could simply step down from.
+func test_a_slab_is_no_pocket_and_a_walled_pit_is_one() -> void:
+	var was: String = PlanetCfg.current
+	PlanetCfg.current = "anvil"
+	var host := Node3D.new()
+	add_child_autofree(host)
+	_block(host, 0.0, 22.0, Vector3(6, 1.1, 6))  # 0.8 m up
+	for w: Array in [[-25.0, 2.5, 6.0, 1.0], [-25.0, -2.5, 6.0, 1.0], [-22.5, 0.0, 1.0, 6.0], [-27.5, 0.0, 1.0, 6.0]]:
+		_block(host, w[0], w[1], Vector3(w[2], 2.6, w[3]))
+	for i: int in 3:
+		await get_tree().physics_frame
+	var t: TargetReach = TargetReach.for_field(_field, host.get_world_3d().direct_space_state)
+	assert_false(t.shut_in(_at(0.0, 22.0).normalized()), "he steps down off the slab")
+	assert_false(t.shut_in(_at(0.0, 27.0).normalized()), "beside it he walks away")
+	assert_true(t.shut_in(_at(-25.0, 0.0).normalized()), "four walls hold him")
+	PlanetCfg.current = was
