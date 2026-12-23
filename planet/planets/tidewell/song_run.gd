@@ -14,6 +14,7 @@ extends Node3D
 
 const Whale := preload("res://planet/planets/tidewell/whale.gd")
 const Props := preload("res://planet/planets/tidewell/song_props.gd")
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const MailProps := preload("res://planet/planets/tidewell/mail_props.gd")
 const Words := preload("res://planet/planets/tidewell/song_words.gd")
 const MailLane := preload("res://planet/planets/tidewell/mail_lane.gd")
@@ -31,6 +32,7 @@ const PLACES: int = 3
 const POLL_S: float = 0.3
 const AHEAD_STEPS: int = 4       # so many steps before the first one the places are looked for
 const LOST_M: float = 180.0
+const LED_M: float = 60.0  # this near the whale's own way the boat needs no other (it came round to the quay meanwhile)
 const TRIES: int = 14            # places looked at before the chapter is left out
 const NEAR_M: float = 170.0      # "right here somewhere"
 const WIDE_M: float = 4.6        # the boat's middle keeps this far off the whale's back
@@ -153,6 +155,7 @@ func _skip() -> void:
 	GameState.stats[BELLS_STEP] = int(cfg["bells"])
 	GameState.stats[DEEP_STEP] = 1
 	GameState.stats[LOG_STEP] = 1
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 
@@ -860,10 +863,11 @@ func _goal() -> Vector3:
 func _tend_way() -> void:
 	_clang(POLL_S)
 	var now: int = part_now()
-	var shown: bool = mail.boat.aboard and begun() and (now == 6 or now == 3 or now < PLACES and _helps())
+	var led: bool = now in [4, 5] and _lead.off_m(mail.boat.lumi.global_position) < LED_M
+	var shown: bool = mail.boat.aboard and begun() and (now >= 3 and not led or now < PLACES and _helps())
 	if _floats != null:
 		_floats.visible = shown and _way != null and _way_to == _way_key()
-	if not mail.boat.aboard or not begun() or now in [4, 5] or _looking:
+	if not mail.boat.aboard or not begun() or led or _looking:
 		return
 	var p: Vector3 = mail.boat.lumi.global_position
 	if _way_to != _way_key() or _way != null and _way.off_m(p) > LOST_M:
@@ -955,7 +959,7 @@ func way_to_goal() -> Vector3:
 	var to: Vector3 = _goal()
 	if p.distance_to(to) < (60.0 if part_now() < PLACES else 40.0):
 		return to
-	if part_now() in [3, 4, 5] and _lead.off_m(p) < 60.0:
+	if part_now() in [3, 4, 5] and _lead.off_m(p) < LED_M:
 		var m: float = _lead.nearest_m(p)
 		return _lead.at(m + clampf(_lead.nearest_m(to) - m, -28.0, 28.0)) * p.length()
 	if _way == null or _way_to != _way_key():

@@ -154,7 +154,15 @@ func _skip() -> void:
 	GameState.stats[BOAT_STEP] = 1
 	for leg: int in legs():
 		GameState.stats[key_of(leg)] = spots_of(leg) + 1
+	pass_by(get_parent())
 	set_process(false)
+
+
+## A chapter that is left out is passed at once: its cards don't come up one after the other.
+static func pass_by(world: Node) -> void:
+	var card: Objectives = world.get("objectives") as Objectives if world != null else null
+	if card != null and card.revealed and card.current().has("trail"):
+		card._catch_up()
 
 
 # --- The round ------------------------------------------------------------------------------------
