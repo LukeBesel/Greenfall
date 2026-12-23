@@ -229,7 +229,7 @@ func test_radio_goes_first_and_a_changed_card_never_speaks_the_old_instruction()
 	assert_true(_spoken.is_empty(), "let the new target settle")
 	_settle()
 	assert_eq(_spoken.size(), 1)
-	assert_string_contains(bar.current_text(), "first helper")
+	assert_string_contains(bar.current_text(), "first robot")
 	assert_true(world.wren._bar_busy(), "a fresh radio cue can still expire before its turn")
 	assert_false((GameState.flags["glim_guide"] as Dictionary).has("bench2"))
 	bar.clear()
@@ -245,10 +245,10 @@ func test_first_helper_hint_returns_if_lumi_takes_longer_to_hire() -> void:
 	bar._clock = 14.0
 	_settle()
 	assert_true(_spoken.is_empty(), "leave the last start for a quick purchase")
-	assert_string_contains(director.guide.task_cue(card.current(), card.target, card).text, "first helper")
+	assert_string_contains(director.guide.task_cue(card.current(), card.target, card).text, "first robot")
 	bar._clock = Subtitles.PACE_WINDOW_S + 0.1
 	_settle()
-	assert_string_contains(bar.current_text(), "first helper")
+	assert_string_contains(bar.current_text(), "first robot")
 	assert_eq(bar._starts.size(), Subtitles.PACE_MAX - 1, "one start remains for the receipt")
 
 
@@ -303,7 +303,7 @@ func test_hiring_retires_only_the_first_helper_instruction(radio: bool = use_par
 	Glim.set_found()
 	card.step = 1
 	_settle()
-	assert_string_contains(bar.current_text(), "first helper")
+	assert_string_contains(bar.current_text(), "first robot")
 	bar.queue_line("Second page", "glim", "robot")
 	if radio:
 		bar.queue_line("A message from home.", "wren")
@@ -669,7 +669,7 @@ func test_live_radio_holds_both_speakers_and_rechecks_the_goal_after_close() -> 
 	bar._check_under_screen(false)
 	_settle()
 	assert_true(bar.visible)
-	assert_string_contains(bar.current_text(), "first helper")
+	assert_string_contains(bar.current_text(), "first robot")
 	picker.is_open = true
 	bar._on_modal(true)
 	bar._process(8.0)
@@ -1171,9 +1171,9 @@ func test_selling_advice_follows_the_driver_at_this_base() -> void:
 	crew.units.append({"type": "haulbug", "role": "haul", "hub": 21})
 	assert_string_contains(guide.next_cue(card).text, "to the scale")
 	crew.units.back().hub = 17
-	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells")
+	assert_string_contains(guide.next_cue(card).text, "Haul Bug burns")
 	PlanetCfg.current = "ochre"
-	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells them for glass")
+	assert_string_contains(guide.next_cue(card).text, "Haul Bug burns them for glass")
 	crew.units.back().hub = 21
 	assert_string_contains(guide.next_cue(card).text, "to the scale by the bin for glass")
 
@@ -1736,7 +1736,7 @@ func test_last_street_is_a_single_juno_line_while_the_tool_card_stays() -> void:
 		director.guide = GlimDirector.GuideVoice.new()
 		_settle()
 		assert_eq(_spoken.size(), 2, "one thank-you, including Continue %d" % visit)
-		assert_eq(_spoken.back(), tr("I checked twice, Lumi. We cleared the streets in all ten towns!"))
+		assert_eq(_spoken.back(), tr("I flew down every street, Lumi. They're clear in all ten towns!"))
 		assert_eq(card.current().text, StoryArc.tool_goal("deep_drill"))
 		assert_false(Homeward.restored(0))
 	assert_true(GameState.flags.glim_guide.has("home_restore/streets"))
@@ -1870,7 +1870,7 @@ func test_the_first_cd_card_holds_new_speech_then_juno_reads_the_current_task() 
 	finds.get_node("FirstCdCard").free()
 	_settle()
 	assert_eq(_spoken.size(), 1)
-	assert_string_contains(_spoken.back(), "first helper")
+	assert_string_contains(_spoken.back(), "first robot")
 
 
 func test_a_fast_bridge_repair_retires_only_the_finished_bank_instruction() -> void:
@@ -2318,7 +2318,7 @@ func test_crew_bale_mentions_a_sale_only_one_short_of_a_tracked_unpaid_goal() ->
 	var pending: Dictionary = guide.next_cue(card)
 	assert_eq(pending.id, "crew_bale")
 	assert_string_contains(pending.text, Settings.glyph("interact"))
-	assert_string_contains(pending.text, "10 sales")
+	assert_string_contains(pending.text, "10 burned")
 	assert_false("80" in pending.text, "the story can defer payment")
 	for count: int in [8, 10, 11]:
 		GameState.stats["cubes_cashed"] = count
@@ -2507,7 +2507,7 @@ func test_builder_plans_wait_for_a_funded_workbench_across_continue() -> void:
 	assert_true(_spoken.is_empty(), "protect the active job as well as the first order and reserve")
 	card.price = world.hub.level_def(3).cost
 	_settle()
-	assert_eq(_spoken, ["Want a bot that builds bots? Look under Base."] as Array[String])
+	assert_eq(_spoken, ["Want a robot that builds robots? Look under Base."] as Array[String])
 	assert_eq(card.step_target(card.current()), target)
 	assert_false(BotFabricator.built(world))
 	bar.clear()

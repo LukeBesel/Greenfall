@@ -859,7 +859,7 @@ func _locked_hint(slot: String,id: String) -> String:
 	if not Glim.can_style():
 		return tr("Build the Locker at the workbench.")
 	if slot == "hats":
-		return tr("Find hats in the rubble.")
+		return tr("Find hats in the trash.")
 	var hint := Glim.unlock_hint(slot,id)
 	return tr(str(hint[0])) % [hint[1]] if hint[0]!="" else tr("Locked")
 
