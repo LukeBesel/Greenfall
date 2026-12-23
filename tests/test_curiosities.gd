@@ -179,7 +179,7 @@ func test_hopscotch_walk_by_pays_once_and_leaves_the_briefing_alone() -> void:
 	watch_signals(EventBus)
 	eggs._process(0.16)
 	eggs._process(0.16)
-	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr("Hopscotch"), 2, eggs.defs.size(), L10nFmt.reward("cubes", 400)]
+	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr("Hopscotch"), 2, Codex.curiosities_total(), L10nFmt.reward("cubes", 400)]
 	assert_signal_emit_count(EventBus, "toast", 1)
 	assert_signal_emitted_with_parameters(EventBus, "toast", [receipt, "goal"])
 	assert_false(Subtitles.cut(receipt, "goal"))
