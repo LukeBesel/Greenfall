@@ -1,0 +1,1762 @@
+{
+ "Step off": {
+  "de": "Absteigen",
+  "es": "Bajarse",
+  "fr": "Descendre",
+  "ja": "おりる",
+  "pt_BR": "Descer",
+  "zh_CN": "下来"
+ },
+ "~ We have enough of that one. It goes back.": {
+  "de": "~ Davon haben wir genug. Das kommt zurück.",
+  "es": "~ De eso ya tenemos bastante. Vuelve a su sitio.",
+  "fr": "~ On en a assez de celui-là. Il retourne à sa place.",
+  "ja": "~ これはもう足りてる。戻そう。",
+  "pt_BR": "~ Disso já temos o bastante. Vai de volta.",
+  "zh_CN": "~ 这种已经够了。放回去吧。"
+ },
+ "~ Not for this ring. It goes back to its place.": {
+  "de": "~ Nicht für diesen Ring. Das kommt zurück an seinen Platz.",
+  "es": "~ No es para este anillo. Vuelve a su sitio.",
+  "fr": "~ Pas pour cet anneau. Il retourne à sa place.",
+  "ja": "~ この輪には使わない。元の場所に戻そう。",
+  "pt_BR": "~ Não é para este anel. Volta para o lugar dele.",
+  "zh_CN": "~ 这一环用不上。放回原处吧。"
+ },
+ "Hold: wind it on": {
+  "de": "Halten: aufdrehen",
+  "es": "Mantener: enroscar",
+  "fr": "Maintenir : visser",
+  "ja": "長押し：回してはめる",
+  "pt_BR": "Segurar: enroscar",
+  "zh_CN": "按住：旋上去"
+ },
+ "Drive the crane": {
+  "de": "Den Kran fahren",
+  "es": "Manejar la grúa",
+  "fr": "Conduire la grue",
+  "ja": "クレーンを動かす",
+  "pt_BR": "Operar o guindaste",
+  "zh_CN": "开动吊车"
+ },
+ "Hold: lower": {
+  "de": "Halten: senken",
+  "es": "Mantener: bajar",
+  "fr": "Maintenir : descendre",
+  "ja": "長押し：下ろす",
+  "pt_BR": "Segurar: baixar",
+  "zh_CN": "按住：放低"
+ },
+ "Hold: set down": {
+  "de": "Halten: absetzen",
+  "es": "Mantener: posar",
+  "fr": "Maintenir : poser",
+  "ja": "長押し：置く",
+  "pt_BR": "Segurar: pousar",
+  "zh_CN": "按住：放下"
+ },
+ "~ The derrick by the mast takes it from here": {
+  "de": "~ Ab hier übernimmt der Derrick am Mast",
+  "es": "~ De aquí se encarga la grúa del mástil",
+  "fr": "~ Le derrick du mât prend le relais",
+  "ja": "~ ここからはマストのデリックにまかせよう",
+  "pt_BR": "~ Daqui em diante é com o guindaste do mastro",
+  "zh_CN": "~ 接下来交给桅杆旁的吊架"
+ },
+ "E   Hold to wind the ring onto the mast": {
+  "de": "E   Halten, um den Ring auf den Mast zu drehen",
+  "es": "E   Mantén para enroscar el anillo en el mástil",
+  "fr": "E   Maintiens pour visser l'anneau sur le mât",
+  "ja": "E   長押しで輪をマストにはめる",
+  "pt_BR": "E   Segure para enroscar o anel no mastro",
+  "zh_CN": "E   按住，把圆环旋到桅杆上"
+ },
+ "E   Hold to wind the lamp onto the mast": {
+  "de": "E   Halten, um die Lampe auf den Mast zu drehen",
+  "es": "E   Mantén para enroscar la lámpara en el mástil",
+  "fr": "E   Maintiens pour visser la lampe sur le mât",
+  "ja": "E   長押しでランプをマストにはめる",
+  "pt_BR": "E   Segure para enroscar a lâmpada no mastro",
+  "zh_CN": "E   按住，把灯旋到桅杆上"
+ },
+ "E   Hold to set it down": {
+  "de": "E   Halten, um es abzusetzen",
+  "es": "E   Mantén para posarlo",
+  "fr": "E   Maintiens pour le poser",
+  "ja": "E   長押しで置く",
+  "pt_BR": "E   Segure para pousar",
+  "zh_CN": "E   按住放下"
+ },
+ "~ Bring it over the furnace": {
+  "de": "~ Bring es über den Ofen",
+  "es": "~ Llévalo encima del horno",
+  "fr": "~ Amène-le au-dessus du four",
+  "ja": "~ 炉の上まで運ぼう",
+  "pt_BR": "~ Leve até em cima do forno",
+  "zh_CN": "~ 把它移到炉子上方"
+ },
+ "~ Bring it to the mast": {
+  "de": "~ Bring es zum Mast",
+  "es": "~ Llévalo al mástil",
+  "fr": "~ Amène-le au mât",
+  "ja": "~ マストまで運ぼう",
+  "pt_BR": "~ Leve até o mastro",
+  "zh_CN": "~ 把它移到桅杆那里"
+ },
+ "~ Bring it to its place": {
+  "de": "~ Bring es an seinen Platz",
+  "es": "~ Llévalo a su sitio",
+  "fr": "~ Amène-le à sa place",
+  "ja": "~ 決まった場所へ運ぼう",
+  "pt_BR": "~ Leve até o lugar dele",
+  "zh_CN": "~ 把它移到该放的地方"
+ },
+ "E   Hold to lower the hook": {
+  "de": "E   Halten, um den Haken zu senken",
+  "es": "E   Mantén para bajar el gancho",
+  "fr": "E   Maintiens pour descendre le crochet",
+  "ja": "E   長押しでフックを下ろす",
+  "pt_BR": "E   Segure para baixar o gancho",
+  "zh_CN": "E   按住放下吊钩"
+ },
+ "~ Drive the hook over the casting": {
+  "de": "~ Fahr den Haken über das Gussstück",
+  "es": "~ Lleva el gancho encima de la pieza",
+  "fr": "~ Amène le crochet au-dessus de la pièce",
+  "ja": "~ フックを鋳物の上へ動かそう",
+  "pt_BR": "~ Leve o gancho até em cima da peça",
+  "zh_CN": "~ 把吊钩移到铸件上方"
+ },
+ "E   Hold to lower the magnet": {
+  "de": "E   Halten, um den Magneten zu senken",
+  "es": "E   Mantén para bajar el imán",
+  "fr": "E   Maintiens pour descendre l'aimant",
+  "ja": "E   長押しで磁石を下ろす",
+  "pt_BR": "E   Segure para baixar o ímã",
+  "zh_CN": "E   按住放下磁铁"
+ },
+ "~ Drive the magnet over a crate": {
+  "de": "~ Fahr den Magneten über eine Kiste",
+  "es": "~ Lleva el imán encima de una caja",
+  "fr": "~ Amène l'aimant au-dessus d'une caisse",
+  "ja": "~ 磁石を木箱の上へ動かそう",
+  "pt_BR": "~ Leve o ímã até em cima de uma caixa",
+  "zh_CN": "~ 把磁铁移到箱子上方"
+ },
+ "More air": {
+  "de": "Mehr Luft",
+  "es": "Más aire",
+  "fr": "Plus d'air",
+  "ja": "空気をふやす",
+  "pt_BR": "Mais ar",
+  "zh_CN": "加大风量"
+ },
+ "Less air": {
+  "de": "Weniger Luft",
+  "es": "Menos aire",
+  "fr": "Moins d'air",
+  "ja": "空気をへらす",
+  "pt_BR": "Menos ar",
+  "zh_CN": "减小风量"
+ },
+ "~ Just right. Melted: %d of 100": {
+  "de": "~ Genau richtig. Geschmolzen: %d von 100",
+  "es": "~ Justo así. Fundido: %d de 100",
+  "fr": "~ Parfait. Fondu : %d sur 100",
+  "ja": "~ ちょうどいい。溶けた量：%d / 100",
+  "pt_BR": "~ No ponto. Derretido: %d de 100",
+  "zh_CN": "~ 正好。已熔化：%d / 100"
+ },
+ "~ Good. The needle is on its way": {
+  "de": "~ Gut. Der Zeiger ist unterwegs",
+  "es": "~ Bien. La aguja va en camino",
+  "fr": "~ Bien. L'aiguille arrive",
+  "ja": "~ いいよ。針が動いてきた",
+  "pt_BR": "~ Bom. O ponteiro está a caminho",
+  "zh_CN": "~ 很好。指针正在过去"
+ },
+ "~ Too cold. Give it more air": {
+  "de": "~ Zu kalt. Gib mehr Luft",
+  "es": "~ Demasiado frío. Dale más aire",
+  "fr": "~ Trop froid. Donne plus d'air",
+  "ja": "~ 温度が低い。空気をふやそう",
+  "pt_BR": "~ Frio demais. Dê mais ar",
+  "zh_CN": "~ 太冷了。多送点风"
+ },
+ "~ Too hot. Give it less air": {
+  "de": "~ Zu heiß. Gib weniger Luft",
+  "es": "~ Demasiado caliente. Dale menos aire",
+  "fr": "~ Trop chaud. Donne moins d'air",
+  "ja": "~ 熱すぎる。空気をへらそう",
+  "pt_BR": "~ Quente demais. Dê menos ar",
+  "zh_CN": "~ 太热了。少送点风"
+ },
+ "Choose a vent": {
+  "de": "Klappe wählen",
+  "es": "Elegir una rejilla",
+  "fr": "Choisir un évent",
+  "ja": "通気口をえらぶ",
+  "pt_BR": "Escolher uma abertura",
+  "zh_CN": "选择通风口"
+ },
+ "Hold: let the air in": {
+  "de": "Halten: Luft einlassen",
+  "es": "Mantener: dejar entrar el aire",
+  "fr": "Maintenir : faire entrer l'air",
+  "ja": "長押し：空気を入れる",
+  "pt_BR": "Segurar: deixar o ar entrar",
+  "zh_CN": "按住：放风进去"
+ },
+ "Turn the mould": {
+  "de": "Die Form drehen",
+  "es": "Girar el molde",
+  "fr": "Tourner le moule",
+  "ja": "型を回す",
+  "pt_BR": "Girar o molde",
+  "zh_CN": "转动模具"
+ },
+ "Hold: pour": {
+  "de": "Halten: gießen",
+  "es": "Mantener: verter",
+  "fr": "Maintenir : verser",
+  "ja": "長押し：注ぐ",
+  "pt_BR": "Segurar: despejar",
+  "zh_CN": "按住：浇注"
+ },
+ "Roll the ladle": {
+  "de": "Die Pfanne rollen",
+  "es": "Mover la cuchara",
+  "fr": "Déplacer la poche",
+  "ja": "とりべを動かす",
+  "pt_BR": "Mover a panela",
+  "zh_CN": "推动浇包"
+ },
+ "~ This side is cool enough for now. Go to the brightest": {
+  "de": "~ Diese Seite ist erst mal kühl genug. Nimm die hellste",
+  "es": "~ Este lado ya está bastante frío por ahora. Ve al más brillante",
+  "fr": "~ Ce côté est assez froid pour l'instant. Va au plus brillant",
+  "ja": "~ こっちはもう冷えた。いちばん明るいところへ",
+  "pt_BR": "~ Este lado já esfriou por enquanto. Vá ao mais brilhante",
+  "zh_CN": "~ 这边暂时够凉了。去最亮的那边"
+ },
+ "~ Good. It is losing its glow": {
+  "de": "~ Gut. Das Glühen lässt nach",
+  "es": "~ Bien. Va perdiendo el brillo",
+  "fr": "~ Bien. Il perd son éclat",
+  "ja": "~ いいよ。赤みが引いてきた",
+  "pt_BR": "~ Bom. Está perdendo o brilho",
+  "zh_CN": "~ 很好。红光在变暗"
+ },
+ "E   Hold to let the air in": {
+  "de": "E   Halten, um Luft einzulassen",
+  "es": "E   Mantén para dejar entrar el aire",
+  "fr": "E   Maintiens pour faire entrer l'air",
+  "ja": "E   長押しで空気を入れる",
+  "pt_BR": "E   Segure para deixar o ar entrar",
+  "zh_CN": "E   按住，放风进去"
+ },
+ "~ The furnace fills the ladle": {
+  "de": "~ Der Ofen füllt die Pfanne",
+  "es": "~ El horno llena la cuchara",
+  "fr": "~ Le four remplit la poche",
+  "ja": "~ 炉がとりべを満たしている",
+  "pt_BR": "~ O forno enche a panela",
+  "zh_CN": "~ 炉子正在给浇包加料"
+ },
+ "~ Roll the ladle to the cup": {
+  "de": "~ Roll die Pfanne zum Trichter",
+  "es": "~ Lleva la cuchara hasta el embudo",
+  "fr": "~ Amène la poche jusqu'au godet",
+  "ja": "~ とりべを注ぎ口まで動かそう",
+  "pt_BR": "~ Leve a panela até o funil",
+  "zh_CN": "~ 把浇包推到浇口"
+ },
+ "~ This half is ahead. Let it settle and roll to the other cup": {
+  "de": "~ Diese Hälfte ist voraus. Lass sie ruhen und roll zum anderen Trichter",
+  "es": "~ Esta mitad va por delante. Deja que se asiente y ve al otro embudo",
+  "fr": "~ Cette moitié est en avance. Laisse-la reposer et va à l'autre godet",
+  "ja": "~ こっち側が先に進んでいる。落ち着かせて、もう片方の注ぎ口へ",
+  "pt_BR": "~ Esta metade está adiantada. Deixe assentar e vá ao outro funil",
+  "zh_CN": "~ 这一半快了些。让它静一静，去另一个浇口"
+ },
+ "~ Too much, it spits. Let it sink back a little": {
+  "de": "~ Zu viel, es spritzt. Lass es etwas absinken",
+  "es": "~ Demasiado, salpica. Deja que baje un poco",
+  "fr": "~ Trop, ça crache. Laisse redescendre un peu",
+  "ja": "~ 多すぎてはねてる。少し下がるのを待とう",
+  "pt_BR": "~ Demais, está respingando. Deixe baixar um pouco",
+  "zh_CN": "~ 太多了，会溅出来。等它降一点"
+ },
+ "~ This side is full. Turn the mould": {
+  "de": "~ Diese Seite ist voll. Dreh die Form",
+  "es": "~ Este lado está lleno. Gira el molde",
+  "fr": "~ Ce côté est plein. Tourne le moule",
+  "ja": "~ こっちはいっぱい。型を回そう",
+  "pt_BR": "~ Este lado está cheio. Gire o molde",
+  "zh_CN": "~ 这边满了。转动模具"
+ },
+ "~ A good stream. Filled: %d of 100": {
+  "de": "~ Ein guter Strahl. Gefüllt: %d von 100",
+  "es": "~ Buen chorro. Lleno: %d de 100",
+  "fr": "~ Beau jet. Rempli : %d sur 100",
+  "ja": "~ いい流れだ。入った量：%d / 100",
+  "pt_BR": "~ Bom fluxo. Cheio: %d de 100",
+  "zh_CN": "~ 流得不错。已填：%d / 100"
+ },
+ "~ A little more": {
+  "de": "~ Noch ein bisschen",
+  "es": "~ Un poco más",
+  "fr": "~ Encore un peu",
+  "ja": "~ もうちょっと",
+  "pt_BR": "~ Mais um pouquinho",
+  "zh_CN": "~ 再多一点"
+ },
+ "~ Hold it tipped until it runs": {
+  "de": "~ Halt sie gekippt, bis es läuft",
+  "es": "~ Mantenla inclinada hasta que corra",
+  "fr": "~ Garde-la penchée jusqu'à ce que ça coule",
+  "ja": "~ 流れ出すまでかたむけたままで",
+  "pt_BR": "~ Mantenha inclinada até escorrer",
+  "zh_CN": "~ 保持倾斜，直到流出来"
+ },
+ "%s   pull the cover off": {
+  "de": "%s   die Plane abziehen",
+  "es": "%s   quitar la lona",
+  "fr": "%s   retirer la bâche",
+  "ja": "%s   おおいを外す",
+  "pt_BR": "%s   tirar a lona",
+  "zh_CN": "%s   扯下罩布"
+ },
+ "%s   climb up to the crane": {
+  "de": "%s   zum Kran hinaufklettern",
+  "es": "%s   subir a la grúa",
+  "fr": "%s   monter à la grue",
+  "ja": "%s   クレーンにのぼる",
+  "pt_BR": "%s   subir no guindaste",
+  "zh_CN": "%s   爬上吊车"
+ },
+ "%s   tend the furnace": {
+  "de": "%s   den Ofen hüten",
+  "es": "%s   atender el horno",
+  "fr": "%s   surveiller le four",
+  "ja": "%s   炉の番をする",
+  "pt_BR": "%s   cuidar do forno",
+  "zh_CN": "%s   照看炉子"
+ },
+ "%s   take the ladle": {
+  "de": "%s   die Pfanne nehmen",
+  "es": "%s   tomar la cuchara",
+  "fr": "%s   prendre la poche",
+  "ja": "%s   とりべを持つ",
+  "pt_BR": "%s   pegar a panela",
+  "zh_CN": "%s   接过浇包"
+ },
+ "%s   cool the ring": {
+  "de": "%s   den Ring kühlen",
+  "es": "%s   enfriar el anillo",
+  "fr": "%s   refroidir l'anneau",
+  "ja": "%s   輪を冷やす",
+  "pt_BR": "%s   esfriar o anel",
+  "zh_CN": "%s   冷却圆环"
+ },
+ "%s   open the mould": {
+  "de": "%s   die Form öffnen",
+  "es": "%s   abrir el molde",
+  "fr": "%s   ouvrir le moule",
+  "ja": "%s   型を開ける",
+  "pt_BR": "%s   abrir o molde",
+  "zh_CN": "%s   打开模具"
+ },
+ "Somebody has greased these machines every spring, Lumi. I think I know who.": {
+  "de": "Jemand hat diese Maschinen jeden Frühling geschmiert, Lumi. Ich glaube, ich weiß, wer.",
+  "es": "Alguien ha engrasado estas máquinas cada primavera, Lumi. Creo que sé quién.",
+  "fr": "Quelqu'un a graissé ces machines chaque printemps, Lumi. Je crois savoir qui.",
+  "ja": "毎年春に、誰かがこの機械に油をさしていたんだ、Lumi。誰だか、わかる気がする。",
+  "pt_BR": "Alguém lubrificou estas máquinas toda primavera, Lumi. Acho que sei quem.",
+  "zh_CN": "每年春天都有人给这些机器上油，Lumi。我想我知道是谁。"
+ },
+ "Bellford has lit every lamp on the bridge. It is noon there, Lumi.": {
+  "de": "Bellford hat alle Lampen auf der Brücke angemacht. Dort ist gerade Mittag, Lumi.",
+  "es": "Bellford ha encendido todas las farolas del puente. Allí es mediodía, Lumi.",
+  "fr": "Bellford a allumé toutes les lampes du pont. Il est midi là-bas, Lumi.",
+  "ja": "Bellfordが橋の明かりを全部つけたよ。向こうは昼の12時なのにね、Lumi。",
+  "pt_BR": "Bellford acendeu todas as luzes da ponte. Lá é meio-dia, Lumi.",
+  "zh_CN": "Bellford 点亮了桥上的每一盏灯。那边现在是正午，Lumi。"
+ },
+ "They say you should see it anyway.": {
+  "de": "Sie sagen, du sollst es trotzdem sehen.",
+  "es": "Dicen que lo veas de todas formas.",
+  "fr": "Ils disent que tu dois voir ça quand même.",
+  "ja": "それでも見てほしいんだって。",
+  "pt_BR": "Dizem que você precisa ver mesmo assim.",
+  "zh_CN": "他们说，你还是该看一看。"
+ },
+ "That was OH-7's horn. Once to say thank you, and once because he likes the horn.": {
+  "de": "Das war die Hupe von OH-7. Einmal zum Dank, und einmal, weil er die Hupe mag.",
+  "es": "Esa era la bocina de OH-7. Una vez para dar las gracias y otra porque le gusta la bocina.",
+  "fr": "C'était le klaxon d'OH-7. Une fois pour dire merci, et une fois parce qu'il aime son klaxon.",
+  "ja": "今のはOH-7の警笛。1回はありがとう、もう1回は鳴らすのが好きだから。",
+  "pt_BR": "Essa foi a buzina do OH-7. Uma vez para agradecer, e outra porque ele gosta da buzina.",
+  "zh_CN": "那是 OH-7 的喇叭。一声是道谢，另一声是因为他喜欢按喇叭。"
+ },
+ "Tidewell is ringing the harbour bell. They kept one back, just for this.": {
+  "de": "Tidewell läutet die Hafenglocke. Eine haben sie behalten, nur für das hier.",
+  "es": "Tidewell está tocando la campana del puerto. Guardaron una solo para esto.",
+  "fr": "Tidewell sonne la cloche du port. Ils en ont gardé une, rien que pour ça.",
+  "ja": "Tidewellが港の鐘を鳴らしてる。このために、ひとつ取っておいたんだって。",
+  "pt_BR": "Tidewell está tocando o sino do porto. Guardaram um só para isto.",
+  "zh_CN": "Tidewell 正在敲港口的钟。他们特意留了一口，就为了这一刻。"
+ },
+ "Rime has no bell and no horn. They have put a lamp in every window instead.": {
+  "de": "Rime hat keine Glocke und keine Hupe. Dafür steht dort jetzt in jedem Fenster eine Lampe.",
+  "es": "Rime no tiene campana ni bocina. En su lugar han puesto una lámpara en cada ventana.",
+  "fr": "Rime n'a ni cloche ni klaxon. Ils ont mis une lampe à chaque fenêtre à la place.",
+  "ja": "Rimeには鐘も警笛もない。かわりに、窓という窓にランプを置いたんだ。",
+  "pt_BR": "Rime não tem sino nem buzina. Em vez disso, puseram uma luz em cada janela.",
+  "zh_CN": "Rime 没有钟，也没有喇叭。他们就在每扇窗里放了一盏灯。"
+ },
+ "It looks warm down there. I never thought I would say that.": {
+  "de": "Da unten sieht es warm aus. Ich hätte nie gedacht, dass ich das mal sage.",
+  "es": "Ahí abajo parece que se está calentito. Nunca pensé que diría eso.",
+  "fr": "Il a l'air de faire bon, en bas. Je n'aurais jamais cru dire ça.",
+  "ja": "あそこ、あったかそうだね。そんなことを言う日が来るとは思わなかった。",
+  "pt_BR": "Parece quentinho lá embaixo. Nunca pensei que diria isso.",
+  "zh_CN": "那下面看起来很暖和。没想到我会说出这句话。"
+ },
+ "The window in the head office has gone dark, and nobody is counting.": {
+  "de": "Das Fenster in der Zentrale ist dunkel geworden, und niemand zählt.",
+  "es": "La ventana de la oficina central se ha apagado y nadie está contando.",
+  "fr": "La fenêtre du siège s'est éteinte, et personne ne compte.",
+  "ja": "本社の窓の明かりが消えた。誰も数えていない。",
+  "pt_BR": "A janela da sede se apagou, e ninguém está contando.",
+  "zh_CN": "总部的那扇窗暗了，没有人在计数。"
+ },
+ "It's all right. He has only gone outside to look.": {
+  "de": "Alles gut. Er ist nur rausgegangen, um zu schauen.",
+  "es": "No pasa nada. Solo ha salido a mirar.",
+  "fr": "Tout va bien. Il est juste sorti regarder.",
+  "ja": "大丈夫。外へ見に行っただけだよ。",
+  "pt_BR": "Está tudo bem. Ele só saiu para olhar.",
+  "zh_CN": "没事。他只是出去看看。"
+ },
+ "One from each of them.": {
+  "de": "Einer von jedem.",
+  "es": "Uno de cada uno.",
+  "fr": "Un de chacun d'eux.",
+  "ja": "みんなから、ひとつずつ。",
+  "pt_BR": "Um de cada um deles.",
+  "zh_CN": "他们每个星球各送来一环。"
+ },
+ "Five colours, and together they come out white.": {
+  "de": "Fünf Farben, und zusammen werden sie weiß.",
+  "es": "Cinco colores, y juntos dan blanco.",
+  "fr": "Cinq couleurs, et ensemble elles donnent du blanc.",
+  "ja": "5つの色が、合わさると白になる。",
+  "pt_BR": "Cinco cores, e juntas elas viram branco.",
+  "zh_CN": "五种颜色，合在一起就是白色。"
+ },
+ "I can see it from the Cradle, Lumi. I don't even need the good telescope.": {
+  "de": "Ich sehe es von der Cradle aus, Lumi. Ich brauche nicht mal das gute Teleskop.",
+  "es": "Lo veo desde el Cradle, Lumi. Ni siquiera me hace falta el telescopio bueno.",
+  "fr": "Je la vois depuis le Cradle, Lumi. Je n'ai même pas besoin du bon télescope.",
+  "ja": "Cradle号から見えるよ、Lumi。いいほうの望遠鏡もいらない。",
+  "pt_BR": "Dá para ver da Cradle, Lumi. Nem preciso do telescópio bom.",
+  "zh_CN": "我在Cradle号上就能看见，Lumi。连那台好望远镜都用不着。"
+ },
+ "Leave it on, please.": {
+  "de": "Lass es bitte an.",
+  "es": "Déjala encendida, por favor.",
+  "fr": "Laisse-la allumée, s'il te plaît.",
+  "ja": "つけたままにしておいてね。",
+  "pt_BR": "Deixe acesa, por favor.",
+  "zh_CN": "请让它一直亮着。"
+ },
+ "The home light is lit.": {
+  "de": "Das Heimatlicht brennt.",
+  "es": "La luz del hogar está encendida.",
+  "fr": "La lumière du retour est allumée.",
+  "ja": "帰り道の明かりがともった。",
+  "pt_BR": "A luz de casa está acesa.",
+  "zh_CN": "归家灯亮了。"
+ },
+ "slide the shed doors open": {
+  "de": "die Schuppentore aufschieben",
+  "es": "abrir las puertas del cobertizo",
+  "fr": "ouvrir les portes du hangar",
+  "ja": "車庫の扉を開ける",
+  "pt_BR": "abrir as portas do galpão",
+  "zh_CN": "推开车库大门"
+ },
+ "put the fuse in": {
+  "de": "die Sicherung einsetzen",
+  "es": "poner el fusible",
+  "fr": "mettre le fusible",
+  "ja": "ヒューズを入れる",
+  "pt_BR": "colocar o fusível",
+  "zh_CN": "装上保险丝"
+ },
+ "let the brake off": {
+  "de": "die Bremse lösen",
+  "es": "soltar el freno",
+  "fr": "desserrer le frein",
+  "ja": "ブレーキをゆるめる",
+  "pt_BR": "soltar o freio",
+  "zh_CN": "松开刹车"
+ },
+ "climb into Engine Nine": {
+  "de": "in Lok Neun steigen",
+  "es": "subir a la Locomotora Nueve",
+  "fr": "monter dans la Locomotive Neuf",
+  "ja": "9号機関車に乗る",
+  "pt_BR": "subir na Locomotiva Nove",
+  "zh_CN": "登上九号机车"
+ },
+ "climb down": {
+  "de": "hinunterklettern",
+  "es": "bajar",
+  "fr": "descendre",
+  "ja": "おりる",
+  "pt_BR": "descer",
+  "zh_CN": "爬下来"
+ },
+ "read the waybill": {
+  "de": "den Frachtbrief lesen",
+  "es": "leer la carta de porte",
+  "fr": "lire la lettre de voiture",
+  "ja": "貨物の送り状を読む",
+  "pt_BR": "ler a guia de carga",
+  "zh_CN": "看货运单"
+ },
+ "read the potters' order": {
+  "de": "die Bestellung der Töpferei lesen",
+  "es": "leer el pedido de los alfareros",
+  "fr": "lire la commande des potiers",
+  "ja": "焼き物屋の注文書を読む",
+  "pt_BR": "ler o pedido dos oleiros",
+  "zh_CN": "看陶工的订单"
+ },
+ "read the driver's book": {
+  "de": "das Buch des Lokführers lesen",
+  "es": "leer el cuaderno del maquinista",
+  "fr": "lire le carnet du conducteur",
+  "ja": "運転士の日誌を読む",
+  "pt_BR": "ler o caderno do maquinista",
+  "zh_CN": "看司机的本子"
+ },
+ "let the last wagons go": {
+  "de": "die letzten Wagen abkuppeln",
+  "es": "soltar los últimos vagones",
+  "fr": "détacher les derniers wagons",
+  "ja": "後ろの貨車を切り離す",
+  "pt_BR": "soltar os últimos vagões",
+  "zh_CN": "松开最后几节车厢"
+ },
+ "hook the chain onto the pipe": {
+  "de": "die Kette ans Rohr haken",
+  "es": "enganchar la cadena al tubo",
+  "fr": "accrocher la chaîne au tuyau",
+  "ja": "鎖をパイプにかける",
+  "pt_BR": "prender a corrente no cano",
+  "zh_CN": "把链子挂到管子上"
+ },
+ "sound the horn": {
+  "de": "die Hupe betätigen",
+  "es": "tocar la bocina",
+  "fr": "faire sonner le klaxon",
+  "ja": "警笛を鳴らす",
+  "pt_BR": "tocar a buzina",
+  "zh_CN": "鸣笛"
+ },
+ "load the pots": {
+  "de": "die Töpfe verladen",
+  "es": "cargar las macetas",
+  "fr": "charger les pots",
+  "ja": "植木鉢を積む",
+  "pt_BR": "carregar os vasos",
+  "zh_CN": "装上花盆"
+ },
+ "hold to fill the water wagon": {
+  "de": "halten, um den Wasserwagen zu füllen",
+  "es": "mantén para llenar el vagón de agua",
+  "fr": "maintiens pour remplir le wagon-citerne",
+  "ja": "長押しで水の貨車を満たす",
+  "pt_BR": "segure para encher o vagão de água",
+  "zh_CN": "按住，给水车加水"
+ },
+ "leave the wagon here": {
+  "de": "den Wagen hier abstellen",
+  "es": "dejar el vagón aquí",
+  "fr": "laisser le wagon ici",
+  "ja": "貨車をここに置く",
+  "pt_BR": "deixar o vagão aqui",
+  "zh_CN": "把车厢留在这里"
+ },
+ "leave the coal wagon here": {
+  "de": "den Kohlewagen hier abstellen",
+  "es": "dejar aquí el vagón de carbón",
+  "fr": "laisser le wagon de charbon ici",
+  "ja": "石炭の貨車をここに置く",
+  "pt_BR": "deixar o vagão de carvão aqui",
+  "zh_CN": "把煤车留在这里"
+ },
+ "Hold forward to drive.": {
+  "de": "Halte vorwärts, um zu fahren.",
+  "es": "Mantén adelante para conducir.",
+  "fr": "Maintiens avant pour rouler.",
+  "ja": "前へ長押しで走る。",
+  "pt_BR": "Segure para a frente para andar.",
+  "zh_CN": "按住前进键行驶。"
+ },
+ "The line is clear. Drive on.": {
+  "de": "Die Strecke ist frei. Fahr weiter.",
+  "es": "La vía está libre. Sigue adelante.",
+  "fr": "La voie est libre. Continue.",
+  "ja": "線路は空いてる。進もう。",
+  "pt_BR": "A linha está livre. Siga em frente.",
+  "zh_CN": "线路畅通。继续开吧。"
+ },
+ "Set the points, then back up to the wagon.": {
+  "de": "Stell die Weiche und setz dann zum Wagen zurück.",
+  "es": "Cambia las agujas y luego retrocede hasta el vagón.",
+  "fr": "Règle l'aiguillage, puis recule jusqu'au wagon.",
+  "ja": "ポイントを切り替えて、貨車までバックしよう。",
+  "pt_BR": "Ajuste o desvio e depois dê ré até o vagão.",
+  "zh_CN": "扳好道岔，然后倒车到车厢那里。"
+ },
+ "Back up gently until it couples.": {
+  "de": "Setz sachte zurück, bis er einkuppelt.",
+  "es": "Retrocede despacio hasta que enganche.",
+  "fr": "Recule doucement jusqu'à l'accrochage.",
+  "ja": "つながるまで、ゆっくりバックしよう。",
+  "pt_BR": "Dê ré devagar até engatar.",
+  "zh_CN": "慢慢倒车，直到挂上。"
+ },
+ "Back into the siding, to the white mark.": {
+  "de": "Setz ins Abstellgleis zurück, bis zur weißen Marke.",
+  "es": "Retrocede por el apartadero hasta la marca blanca.",
+  "fr": "Recule sur la voie de garage, jusqu'au repère blanc.",
+  "ja": "待避線に、白い印までバックしよう。",
+  "pt_BR": "Dê ré no desvio até a marca branca.",
+  "zh_CN": "倒进侧线，直到白色标记处。"
+ },
+ "Set the points to the empty siding.": {
+  "de": "Stell die Weiche auf das leere Abstellgleis.",
+  "es": "Pon las agujas hacia el apartadero vacío.",
+  "fr": "Règle l'aiguillage vers la voie de garage vide.",
+  "ja": "ポイントを空いている待避線に向けよう。",
+  "pt_BR": "Ajuste as agulhas para o desvio vazio.",
+  "zh_CN": "把道岔扳向空着的侧线。"
+ },
+ "Pull forward, past the points.": {
+  "de": "Zieh vor, bis hinter die Weiche.",
+  "es": "Avanza hasta pasar las agujas.",
+  "fr": "Avance au-delà de l'aiguillage.",
+  "ja": "ポイントの先まで前へ出よう。",
+  "pt_BR": "Avance até passar das agulhas.",
+  "zh_CN": "往前开，驶过道岔。"
+ },
+ "Stop on the white mark.": {
+  "de": "Halt an der weißen Marke.",
+  "es": "Para en la marca blanca.",
+  "fr": "Arrête-toi au repère blanc.",
+  "ja": "白い印で止まろう。",
+  "pt_BR": "Pare na marca branca.",
+  "zh_CN": "停在白色标记处。"
+ },
+ "A little too far. Back up to the white mark.": {
+  "de": "Etwas zu weit. Setz zur weißen Marke zurück.",
+  "es": "Un poco de más. Retrocede hasta la marca blanca.",
+  "fr": "Un peu trop loin. Recule jusqu'au repère blanc.",
+  "ja": "少し行きすぎた。白い印までバックしよう。",
+  "pt_BR": "Passou um pouco. Dê ré até a marca branca.",
+  "zh_CN": "稍微开过了。倒回白色标记处。"
+ },
+ "Good. Climb down and hook the chain onto the pipe.": {
+  "de": "Gut. Steig ab und hak die Kette ans Rohr.",
+  "es": "Bien. Baja y engancha la cadena al tubo.",
+  "fr": "Bien. Descends et accroche la chaîne au tuyau.",
+  "ja": "よし。おりて、鎖をパイプにかけよう。",
+  "pt_BR": "Bom. Desça e prenda a corrente no cano.",
+  "zh_CN": "很好。下车，把链子挂到管子上。"
+ },
+ "Back up. The chain pulls the pipe off the rails.": {
+  "de": "Setz zurück. Die Kette zieht das Rohr von den Schienen.",
+  "es": "Retrocede. La cadena saca el tubo de la vía.",
+  "fr": "Recule. La chaîne tire le tuyau hors des rails.",
+  "ja": "バックしよう。鎖がパイプを線路からどけてくれる。",
+  "pt_BR": "Dê ré. A corrente tira o cano dos trilhos.",
+  "zh_CN": "倒车。链子会把管子拖离铁轨。"
+ },
+ "The signal is red. Set the points straight on.": {
+  "de": "Das Signal ist rot. Stell die Weiche geradeaus.",
+  "es": "La señal está en rojo. Pon las agujas rectas.",
+  "fr": "Le signal est rouge. Règle l'aiguillage tout droit.",
+  "ja": "信号は赤。ポイントをまっすぐに戻そう。",
+  "pt_BR": "O sinal está vermelho. Deixe as agulhas em linha reta.",
+  "zh_CN": "信号是红的。把道岔扳成直行。"
+ },
+ "A coal wagon has rolled out onto the line. Push it along, gently.": {
+  "de": "Ein Kohlewagen ist auf die Strecke gerollt. Schieb ihn sachte vor dir her.",
+  "es": "Un vagón de carbón ha rodado hasta la vía. Empújalo con suavidad.",
+  "fr": "Un wagon de charbon a roulé sur la voie. Pousse-le, doucement.",
+  "ja": "石炭の貨車が線路に出てきている。そっと押していこう。",
+  "pt_BR": "Um vagão de carvão rolou para a linha. Empurre-o devagar.",
+  "zh_CN": "一节煤车溜到了线路上。轻轻推着它走。"
+ },
+ "Set the points to the side track for the coal wagon.": {
+  "de": "Stell die Weiche für den Kohlewagen auf das Nebengleis.",
+  "es": "Pon las agujas hacia la vía lateral para el vagón de carbón.",
+  "fr": "Règle l'aiguillage vers la voie latérale pour le wagon de charbon.",
+  "ja": "石炭の貨車のために、ポイントを脇の線路に向けよう。",
+  "pt_BR": "Ajuste as agulhas para a linha lateral, para o vagão de carvão.",
+  "zh_CN": "把道岔扳向旁边的侧线，让煤车进去。"
+ },
+ "Push the coal wagon into the side track.": {
+  "de": "Schieb den Kohlewagen auf das Nebengleis.",
+  "es": "Empuja el vagón de carbón a la vía lateral.",
+  "fr": "Pousse le wagon de charbon sur la voie latérale.",
+  "ja": "石炭の貨車を脇の線路に押しこもう。",
+  "pt_BR": "Empurre o vagão de carvão para a linha lateral.",
+  "zh_CN": "把煤车推进侧线。"
+ },
+ "Back out, past the points.": {
+  "de": "Setz wieder heraus, bis hinter die Weiche.",
+  "es": "Sal marcha atrás hasta pasar las agujas.",
+  "fr": "Ressors en marche arrière, au-delà de l'aiguillage.",
+  "ja": "ポイントの先までバックで出よう。",
+  "pt_BR": "Saia de ré até passar das agulhas.",
+  "zh_CN": "倒出来，退过道岔。"
+ },
+ "Set the points straight on.": {
+  "de": "Stell die Weiche geradeaus.",
+  "es": "Pon las agujas rectas.",
+  "fr": "Règle l'aiguillage tout droit.",
+  "ja": "ポイントをまっすぐに戻そう。",
+  "pt_BR": "Deixe as agulhas em linha reta.",
+  "zh_CN": "把道岔扳成直行。"
+ },
+ "Bring an empty bay under the loader.": {
+  "de": "Bring ein leeres Fach unter den Lader.",
+  "es": "Coloca un hueco vacío bajo el cargador.",
+  "fr": "Amène un emplacement vide sous le chargeur.",
+  "ja": "空いている荷台を積み込み機の下へ。",
+  "pt_BR": "Ponha um espaço vazio embaixo do carregador.",
+  "zh_CN": "把一个空格位停到装载机下面。"
+ },
+ "Bring the water wagon under the crane.": {
+  "de": "Bring den Wasserwagen unter den Kran.",
+  "es": "Coloca el vagón de agua bajo la grúa.",
+  "fr": "Amène le wagon-citerne sous la grue.",
+  "ja": "水の貨車を給水クレーンの下へ。",
+  "pt_BR": "Ponha o vagão de água embaixo do guindaste.",
+  "zh_CN": "把水车停到加水塔下面。"
+ },
+ "Pull forward, over the points.": {
+  "de": "Zieh vor, über die Weiche.",
+  "es": "Avanza por encima de las agujas.",
+  "fr": "Avance, passe l'aiguillage.",
+  "ja": "ポイントを越えて前へ出よう。",
+  "pt_BR": "Avance por cima das agulhas.",
+  "zh_CN": "往前开，越过道岔。"
+ },
+ "Turn the table to the garden with the wagon's sign.": {
+  "de": "Dreh die Scheibe zum Garten mit dem Zeichen des Wagens.",
+  "es": "Gira la plataforma hacia el jardín con el signo del vagón.",
+  "fr": "Tourne la plaque vers le jardin qui porte le signe du wagon.",
+  "ja": "貨車と同じ印の庭へ、転車台を回そう。",
+  "pt_BR": "Gire o girador para o jardim com o símbolo do vagão.",
+  "zh_CN": "把转车台转向与车厢标志相同的花园。"
+ },
+ "Set the points to the turntable.": {
+  "de": "Stell die Weiche zur Drehscheibe.",
+  "es": "Pon las agujas hacia la plataforma giratoria.",
+  "fr": "Règle l'aiguillage vers la plaque tournante.",
+  "ja": "ポイントを転車台に向けよう。",
+  "pt_BR": "Ajuste as agulhas para o girador.",
+  "zh_CN": "把道岔扳向转车台。"
+ },
+ "Back the last wagon into its garden.": {
+  "de": "Setz den letzten Wagen in seinen Garten zurück.",
+  "es": "Lleva marcha atrás el último vagón a su jardín.",
+  "fr": "Recule le dernier wagon dans son jardin.",
+  "ja": "最後の貨車を、その庭へバックで入れよう。",
+  "pt_BR": "Leve de ré o último vagão até o jardim dele.",
+  "zh_CN": "把最后一节车厢倒进它的花园。"
+ },
+ "That is far enough. The work is behind you.": {
+  "de": "Das ist weit genug. Die Arbeit liegt hinter dir.",
+  "es": "Hasta ahí está bien. El trabajo está detrás de ti.",
+  "fr": "C'est assez loin. Le travail est derrière toi.",
+  "ja": "そこまででいいよ。仕事場は後ろだ。",
+  "pt_BR": "Já está longe o bastante. O trabalho ficou para trás.",
+  "zh_CN": "够远了。要做的事在你后面。"
+ },
+ "%s  %d m": {
+  "de": "%s  %d m",
+  "es": "%s  %d m",
+  "fr": "%s  %d m",
+  "ja": "%s  %d m",
+  "pt_BR": "%s  %d m",
+  "zh_CN": "%s  %d 米"
+ },
+ "drive, forward and back": {
+  "de": "fahren, vor und zurück",
+  "es": "conducir, adelante y atrás",
+  "fr": "rouler, avant et arrière",
+  "ja": "走る、前と後ろ",
+  "pt_BR": "andar, para a frente e para trás",
+  "zh_CN": "行驶，前进和后退"
+ },
+ "points ahead: left or right": {
+  "de": "Weiche voraus: links oder rechts",
+  "es": "agujas delante: izquierda o derecha",
+  "fr": "aiguillage devant : gauche ou droite",
+  "ja": "前のポイント：左か右",
+  "pt_BR": "agulhas à frente: esquerda ou direita",
+  "zh_CN": "前方道岔：左或右"
+ },
+ "turn the table": {
+  "de": "die Scheibe drehen",
+  "es": "girar la plataforma",
+  "fr": "tourner la plaque",
+  "ja": "転車台を回す",
+  "pt_BR": "girar o girador",
+  "zh_CN": "转动转车台"
+ },
+ "choose the coupling": {
+  "de": "die Kupplung wählen",
+  "es": "elegir el enganche",
+  "fr": "choisir l'attelage",
+  "ja": "連結器をえらぶ",
+  "pt_BR": "escolher o engate",
+  "zh_CN": "选择车钩"
+ },
+ "A bit fast. No harm done.": {
+  "de": "Etwas schnell. Nichts passiert.",
+  "es": "Un poco rápido. No ha pasado nada.",
+  "fr": "Un peu vite. Pas de mal.",
+  "ja": "ちょっと速かったね。でも大丈夫。",
+  "pt_BR": "Um pouco rápido. Não foi nada.",
+  "zh_CN": "有点快。不过没事。"
+ },
+ "The rails are clear.": {
+  "de": "Die Schienen sind frei.",
+  "es": "La vía está despejada.",
+  "fr": "Les rails sont dégagés.",
+  "ja": "線路が空いた。",
+  "pt_BR": "Os trilhos estão livres.",
+  "zh_CN": "铁轨清空了。"
+ },
+ "A bell answers from the garden.": {
+  "de": "Aus dem Garten antwortet eine Glocke.",
+  "es": "Una campana responde desde el jardín.",
+  "fr": "Une cloche répond depuis le jardin.",
+  "ja": "庭から鐘が答えている。",
+  "pt_BR": "Um sino responde do jardim.",
+  "zh_CN": "花园里传来一声钟响作答。"
+ },
+ "The water wagon is full.": {
+  "de": "Der Wasserwagen ist voll.",
+  "es": "El vagón de agua está lleno.",
+  "fr": "Le wagon-citerne est plein.",
+  "ja": "水の貨車がいっぱいになった。",
+  "pt_BR": "O vagão de água está cheio.",
+  "zh_CN": "水车满了。"
+ },
+ "All three bays are full.": {
+  "de": "Alle drei Fächer sind voll.",
+  "es": "Los tres huecos están llenos.",
+  "fr": "Les trois emplacements sont pleins.",
+  "ja": "3つの荷台がぜんぶいっぱいになった。",
+  "pt_BR": "Os três espaços estão cheios.",
+  "zh_CN": "三个格位都满了。"
+ },
+ "The coal wagon is out of the way.": {
+  "de": "Der Kohlewagen ist aus dem Weg.",
+  "es": "El vagón de carbón ya no estorba.",
+  "fr": "Le wagon de charbon ne gêne plus.",
+  "ja": "石炭の貨車がどいた。",
+  "pt_BR": "O vagão de carvão saiu do caminho.",
+  "zh_CN": "煤车让开了。"
+ },
+ "Engine Nine: every wagon delivered.": {
+  "de": "Lok Neun: alle Wagen ausgeliefert.",
+  "es": "Locomotora Nueve: todos los vagones entregados.",
+  "fr": "Locomotive Neuf : tous les wagons livrés.",
+  "ja": "9号機関車：すべての貨車を届けた。",
+  "pt_BR": "Locomotiva Nove: todos os vagões entregues.",
+  "zh_CN": "九号机车：所有车厢都已送达。"
+ },
+ "soil": {
+  "de": "Erde",
+  "es": "tierra",
+  "fr": "terre",
+  "ja": "土",
+  "pt_BR": "terra",
+  "zh_CN": "土"
+ },
+ "water": {
+  "de": "Wasser",
+  "es": "agua",
+  "fr": "eau",
+  "ja": "水",
+  "pt_BR": "água",
+  "zh_CN": "水"
+ },
+ "saplings": {
+  "de": "Setzlinge",
+  "es": "plantones",
+  "fr": "jeunes arbres",
+  "ja": "苗木",
+  "pt_BR": "mudas",
+  "zh_CN": "树苗"
+ },
+ "pots": {
+  "de": "Töpfe",
+  "es": "macetas",
+  "fr": "pots",
+  "ja": "植木鉢",
+  "pt_BR": "vasos",
+  "zh_CN": "花盆"
+ },
+ "Delivered: %s.": {
+  "de": "Ausgeliefert: %s.",
+  "es": "Entregado: %s.",
+  "fr": "Livré : %s.",
+  "ja": "届けたもの：%s。",
+  "pt_BR": "Entregue: %s.",
+  "zh_CN": "已送达：%s。"
+ },
+ "Coupled: %s.": {
+  "de": "Angekuppelt: %s.",
+  "es": "Enganchado: %s.",
+  "fr": "Attelé : %s.",
+  "ja": "つないだもの：%s。",
+  "pt_BR": "Engatado: %s.",
+  "zh_CN": "已挂上：%s。"
+ },
+ "There it is. Swept floor, oiled wheels. Somebody looked after this engine.": {
+  "de": "Da ist sie. Gefegter Boden, geölte Räder. Um diese Lok hat sich jemand gekümmert.",
+  "es": "Ahí está. Suelo barrido, ruedas engrasadas. Alguien ha cuidado de esta locomotora.",
+  "fr": "La voilà. Sol balayé, roues huilées. Quelqu'un a pris soin de cette locomotive.",
+  "ja": "あった。床は掃いてあるし、車輪には油。誰かがこの機関車を大事にしていたんだ。",
+  "pt_BR": "Aí está ela. Chão varrido, rodas lubrificadas. Alguém cuidou desta locomotiva.",
+  "zh_CN": "找到了。地面扫过，轮子上过油。有人一直在照料这台机车。"
+ },
+ "It starts at the first try. I have not said that about many things on Anvil.": {
+  "de": "Sie springt beim ersten Versuch an. Das habe ich auf Anvil noch nicht oft gesagt.",
+  "es": "Arranca a la primera. De pocas cosas en Anvil he podido decir eso.",
+  "fr": "Elle démarre du premier coup. Je n'ai pas dit ça de beaucoup de choses sur Anvil.",
+  "ja": "一発で動いたね。Anvilでは、そんなものはめったにない。",
+  "pt_BR": "Pegou de primeira. Não é de muita coisa em Anvil que eu digo isso.",
+  "zh_CN": "一次就发动了。在 Anvil，我可没对几样东西说过这话。"
+ },
+ "The sidings are a puzzle, Lumi. One of them is empty. I would use it.": {
+  "de": "Die Abstellgleise sind ein Rätsel, Lumi. Eins davon ist leer. Das würde ich nutzen.",
+  "es": "Los apartaderos son un rompecabezas, Lumi. Uno está vacío. Yo lo usaría.",
+  "fr": "Les voies de garage sont un casse-tête, Lumi. L'une d'elles est vide. À ta place, je m'en servirais.",
+  "ja": "待避線はパズルだね、Lumi。ひとつ空いている。わたしならそこを使う。",
+  "pt_BR": "Os desvios são um quebra-cabeça, Lumi. Um deles está vazio. Eu usaria esse.",
+  "zh_CN": "这些侧线像道谜题，Lumi。有一条是空的。换作我，就用那条。"
+ },
+ "That's the whole list. Off you go, garden train.": {
+  "de": "Das ist die ganze Liste. Ab mit dir, Gartenzug.",
+  "es": "Esa es toda la lista. En marcha, tren de los jardines.",
+  "fr": "La liste est complète. En route, train des jardins.",
+  "ja": "これで全部そろった。いってらっしゃい、庭の列車。",
+  "pt_BR": "É a lista inteira. Pode ir, trem dos jardins.",
+  "zh_CN": "单子上的都齐了。出发吧，花园列车。"
+ },
+ "A pipe across the rails. There is a chain on the front of the engine.": {
+  "de": "Ein Rohr quer über den Schienen. Vorn an der Lok hängt eine Kette.",
+  "es": "Un tubo atravesado en la vía. Hay una cadena en la parte delantera de la locomotora.",
+  "fr": "Un tuyau en travers des rails. Il y a une chaîne à l'avant de la locomotive.",
+  "ja": "線路の上にパイプが転がってる。機関車の前に鎖があるよ。",
+  "pt_BR": "Um cano atravessado nos trilhos. Há uma corrente na frente da locomotiva.",
+  "zh_CN": "铁轨上横着一根管子。机车前面有条链子。"
+ },
+ "Red again. There is a side track behind it. That will do for a coal wagon.": {
+  "de": "Wieder rot. Dahinter liegt ein Nebengleis. Für einen Kohlewagen reicht das.",
+  "es": "Otra vez en rojo. Detrás hay una vía lateral. Para un vagón de carbón servirá.",
+  "fr": "Encore rouge. Il y a une voie latérale derrière. Ça ira pour un wagon de charbon.",
+  "ja": "また赤だ。その先に脇の線路がある。石炭の貨車ならあそこでいい。",
+  "pt_BR": "Vermelho de novo. Há uma linha lateral logo atrás. Serve para um vagão de carvão.",
+  "zh_CN": "又是红灯。后面有条侧线。放一节煤车正合适。"
+ },
+ "Red. He stopped here every night, for nobody at all. Rules are rules.": {
+  "de": "Rot. Hier hat er jede Nacht gehalten, für gar niemanden. Vorschrift ist Vorschrift.",
+  "es": "Rojo. Aquí paraba cada noche, para nadie en absoluto. Las normas son las normas.",
+  "fr": "Rouge. Il s'arrêtait ici chaque nuit, pour personne. Le règlement, c'est le règlement.",
+  "ja": "赤だ。毎晩ここで、誰もいないのに止まっていたんだ。規則は規則だからね。",
+  "pt_BR": "Vermelho. Ele parava aqui toda noite, para ninguém. Regra é regra.",
+  "zh_CN": "红灯。他每晚都在这里停车，尽管一个人也没有。规矩就是规矩。"
+ },
+ "That coal wagon has gone for a walk. Take it with you to the next side track.": {
+  "de": "Der Kohlewagen da hat einen Spaziergang gemacht. Nimm ihn mit bis zum nächsten Nebengleis.",
+  "es": "Ese vagón de carbón se ha ido de paseo. Llévatelo hasta la próxima vía lateral.",
+  "fr": "Ce wagon de charbon est parti se promener. Emmène-le jusqu'à la prochaine voie latérale.",
+  "ja": "あの石炭の貨車、散歩に出てたみたいだ。次の脇の線路まで連れていこう。",
+  "pt_BR": "Aquele vagão de carvão saiu para passear. Leve-o até a próxima linha lateral.",
+  "zh_CN": "那节煤车自己散步去了。带上它，送到下一条侧线。"
+ },
+ "Look at that. Every light out there used to be a furnace. Now some of them are windows.": {
+  "de": "Sieh dir das an. Jedes Licht da draußen war mal ein Ofen. Jetzt sind manche davon Fenster.",
+  "es": "Mira eso. Cada luz de ahí fuera era un horno. Ahora algunas son ventanas.",
+  "fr": "Regarde ça. Chaque lumière, là-bas, était un four. Maintenant, certaines sont des fenêtres.",
+  "ja": "見てごらん。あの明かりは、昔はどれも炉だった。今は、いくつかが窓なんだ。",
+  "pt_BR": "Olhe só. Cada luz lá fora já foi um forno. Agora, algumas são janelas.",
+  "zh_CN": "看啊。外面的每一点光，从前都是炉火。如今有些已经是窗户了。"
+ },
+ "A gate, and nobody to open it. He must have had a way of asking.": {
+  "de": "Ein Tor, und niemand, der es öffnet. Irgendwie muss er sich gemeldet haben.",
+  "es": "Una verja, y nadie para abrirla. Debía de tener una forma de pedirlo.",
+  "fr": "Une barrière, et personne pour l'ouvrir. Il devait avoir une façon de demander.",
+  "ja": "門があるのに、開ける人がいない。何か合図があったはずだ。",
+  "pt_BR": "Um portão, e ninguém para abrir. Ele devia ter um jeito de pedir.",
+  "zh_CN": "一道门，却没人来开。他一定有什么打招呼的办法。"
+ },
+ "Did you hear that? Somebody hung a bell in that garden, just to answer him.": {
+  "de": "Hast du das gehört? Jemand hat in dem Garten eine Glocke aufgehängt, nur um ihm zu antworten.",
+  "es": "¿Has oído eso? Alguien colgó una campana en ese jardín, solo para responderle.",
+  "fr": "Tu as entendu ? Quelqu'un a accroché une cloche dans ce jardin, juste pour lui répondre.",
+  "ja": "今の聞こえた？ 返事をするためだけに、誰かがあの庭に鐘をつるしたんだ。",
+  "pt_BR": "Ouviu isso? Alguém pendurou um sino naquele jardim, só para responder a ele.",
+  "zh_CN": "听见了吗？有人在那座花园里挂了一口钟，就为了回应他。"
+ },
+ "Three hundred pots, all fired and never collected. They were waiting for a train.": {
+  "de": "Dreihundert Töpfe, fertig gebrannt und nie abgeholt. Sie haben auf einen Zug gewartet.",
+  "es": "Trescientas macetas, cocidas y nunca recogidas. Estaban esperando un tren.",
+  "fr": "Trois cents pots, cuits et jamais récupérés. Ils attendaient un train.",
+  "ja": "植木鉢が300個。焼き上がったまま、誰も取りに来なかった。列車を待っていたんだね。",
+  "pt_BR": "Trezentos vasos, queimados e nunca retirados. Estavam esperando um trem.",
+  "zh_CN": "三百个花盆，烧好了却没人来取。它们一直在等一列火车。"
+ },
+ "I would like to see what grows in those.": {
+  "de": "Ich möchte gern sehen, was darin wächst.",
+  "es": "Me gustaría ver qué crece en ellas.",
+  "fr": "J'aimerais bien voir ce qui va pousser dedans.",
+  "ja": "あの鉢で何が育つのか、見てみたいな。",
+  "pt_BR": "Eu gostaria de ver o que vai crescer neles.",
+  "zh_CN": "真想看看里面会长出什么。"
+ },
+ "The crane still has water. It has been running all this time, one drip a minute.": {
+  "de": "Der Kran hat noch Wasser. Er lief die ganze Zeit, ein Tropfen pro Minute.",
+  "es": "La grúa aún tiene agua. Ha seguido corriendo todo este tiempo, una gota por minuto.",
+  "fr": "La grue a encore de l'eau. Elle a coulé tout ce temps, une goutte par minute.",
+  "ja": "給水クレーン、まだ水が出る。ずっと流れていたんだ、1分に1滴ずつ。",
+  "pt_BR": "O guindaste ainda tem água. Ficou pingando esse tempo todo, uma gota por minuto.",
+  "zh_CN": "水塔里还有水。这么久以来它一直在滴，一分钟一滴。"
+ },
+ "Full. That is a lot of watering cans.": {
+  "de": "Voll. Das sind eine Menge Gießkannen.",
+  "es": "Lleno. Eso son muchas regaderas.",
+  "fr": "Plein. Ça en fait, des arrosoirs.",
+  "ja": "満タンだ。じょうろ何杯分だろうね。",
+  "pt_BR": "Cheio. Isso dá um monte de regadores.",
+  "zh_CN": "满了。这得装多少把洒水壶啊。"
+ },
+ "The dust is thinner here. I can almost see your wheels from up here, Lumi.": {
+  "de": "Hier ist der Staub dünner. Ich kann von hier oben fast deine Räder sehen, Lumi.",
+  "es": "Aquí hay menos polvo. Casi veo tus ruedas desde aquí arriba, Lumi.",
+  "fr": "La poussière est plus légère ici. D'en haut, je vois presque tes roues, Lumi.",
+  "ja": "このへんは砂ぼこりが薄いね。ここからでも、きみの車輪が見えそうだよ、Lumi。",
+  "pt_BR": "Aqui a poeira é mais fina. Quase consigo ver suas rodas daqui de cima, Lumi.",
+  "zh_CN": "这里的灰尘薄一些。我在上面几乎能看见你的车轮了，Lumi。"
+ },
+ "Another bell. There must be one in every garden along this line.": {
+  "de": "Noch eine Glocke. An dieser Strecke muss es in jedem Garten eine geben.",
+  "es": "Otra campana. Debe de haber una en cada jardín de esta línea.",
+  "fr": "Encore une cloche. Il doit y en avoir une dans chaque jardin de la ligne.",
+  "ja": "また鐘だ。この線路ぞいの庭には、どこにもひとつずつあるんだね。",
+  "pt_BR": "Outro sino. Deve haver um em cada jardim desta linha.",
+  "zh_CN": "又一声钟响。这条线上的每座花园里一定都有一口。"
+ },
+ "A little downhill from here. Heavy trains take their time to stop, so give it some.": {
+  "de": "Ab hier geht es leicht bergab. Schwere Züge bremsen langsam, also lass dir Platz.",
+  "es": "Desde aquí va un poco cuesta abajo. Los trenes pesados tardan en parar, así que deja margen.",
+  "fr": "Ça descend un peu à partir d'ici. Un train lourd met du temps à s'arrêter, alors prévois large.",
+  "ja": "ここからは少し下り坂。重い列車はなかなか止まれないから、余裕をもってね。",
+  "pt_BR": "Daqui em diante é uma descidinha. Trens pesados demoram a parar, então dê espaço.",
+  "zh_CN": "从这里开始有点下坡。重车停得慢，多留点余地。"
+ },
+ "Five tracks, five gardens. He built himself a railway station for vegetables.": {
+  "de": "Fünf Gleise, fünf Gärten. Er hat sich einen Bahnhof für Gemüse gebaut.",
+  "es": "Cinco vías, cinco jardines. Se construyó una estación de tren para verduras.",
+  "fr": "Cinq voies, cinq jardins. Il s'est construit une gare pour légumes.",
+  "ja": "線路が5本、庭が5つ。野菜のための駅を作ったんだね。",
+  "pt_BR": "Cinco trilhos, cinco jardins. Ele construiu para si uma estação de trem para verduras.",
+  "zh_CN": "五条轨道，五座花园。他给蔬菜建了一座火车站。"
+ },
+ "One home. The bed was already dug. It was only waiting for the soil.": {
+  "de": "Einer ist zu Hause. Das Beet war schon umgegraben. Es hat nur auf die Erde gewartet.",
+  "es": "Uno ya está en casa. El bancal ya estaba cavado. Solo esperaba la tierra.",
+  "fr": "Un de rentré. Le carré était déjà creusé. Il n'attendait plus que la terre.",
+  "ja": "ひとつ到着。花壇はもう掘ってあった。土を待つだけだったんだ。",
+  "pt_BR": "Um em casa. O canteiro já estava cavado. Só esperava a terra.",
+  "zh_CN": "一节到家了。花床早就挖好了，就等着土呢。"
+ },
+ "That was the last one. It is very quiet down there now. Nice quiet.": {
+  "de": "Das war der letzte. Da unten ist es jetzt ganz still. Schön still.",
+  "es": "Ese era el último. Ahora hay mucho silencio ahí abajo. Un silencio agradable.",
+  "fr": "C'était le dernier. C'est très calme en bas, maintenant. Un calme agréable.",
+  "ja": "今のが最後だ。下はとても静かになったね。いい静けさだ。",
+  "pt_BR": "Esse foi o último. Está bem quieto aí embaixo agora. Um silêncio bom.",
+  "zh_CN": "那是最后一节。下面现在很安静。是舒服的那种安静。"
+ },
+ "Look up, Lumi. The terraces.": {
+  "de": "Schau nach oben, Lumi. Die Terrassen.",
+  "es": "Mira arriba, Lumi. Las terrazas.",
+  "fr": "Lève les yeux, Lumi. Les terrasses.",
+  "ja": "見上げて、Lumi。段々のテラスを。",
+  "pt_BR": "Olhe para cima, Lumi. Os terraços.",
+  "zh_CN": "抬头看，Lumi。那些露台。"
+ },
+ "They must have waited for the train to come in. Now they are all putting their lights on.": {
+  "de": "Sie haben wohl auf den Zug gewartet. Jetzt machen sie alle ihre Lichter an.",
+  "es": "Debían de estar esperando a que llegara el tren. Ahora todos encienden sus luces.",
+  "fr": "Ils devaient attendre l'arrivée du train. Maintenant, ils allument tous leurs lumières.",
+  "ja": "列車が着くのを待っていたんだね。みんなが明かりをつけていく。",
+  "pt_BR": "Deviam estar esperando o trem chegar. Agora estão todos acendendo as luzes.",
+  "zh_CN": "他们一定在等火车进站。现在大家都亮起了灯。"
+ },
+ "One line a night, for years. He never wrote down why. I think he didn't know it was kindness.": {
+  "de": "Eine Zeile pro Nacht, jahrelang. Er hat nie aufgeschrieben, warum. Ich glaube, er wusste nicht, dass es Güte war.",
+  "es": "Una línea por noche, durante años. Nunca escribió por qué. Creo que no sabía que era bondad.",
+  "fr": "Une ligne par nuit, pendant des années. Il n'a jamais écrit pourquoi. Je crois qu'il ne savait pas que c'était de la gentillesse.",
+  "ja": "毎晩1行、何年も。理由は一度も書いていない。それがやさしさだとは、気づいていなかったんだと思う。",
+  "pt_BR": "Uma linha por noite, durante anos. Nunca escreveu o motivo. Acho que ele não sabia que era bondade.",
+  "zh_CN": "每晚一行，写了许多年。他从没写过为什么。我想，他并不知道那就是善意。"
+ },
+ "There are more pots than gardens on that list. So there are more gardens. Let's find them.": {
+  "de": "Auf der Liste stehen mehr Töpfe als Gärten. Also gibt es noch mehr Gärten. Suchen wir sie.",
+  "es": "En esa lista hay más macetas que jardines. Así que hay más jardines. Vamos a buscarlos.",
+  "fr": "Il y a plus de pots que de jardins sur cette liste. Il y a donc d'autres jardins. Trouvons-les.",
+  "ja": "あのリスト、庭より鉢のほうが多い。ということは、庭はまだある。探そう。",
+  "pt_BR": "Há mais vasos do que jardins nessa lista. Então há mais jardins. Vamos achá-los.",
+  "zh_CN": "单子上的花盆比花园多。那就是说还有别的花园。我们去找吧。"
+ },
+ "W A Y B I L L": {
+  "de": "F R A C H T B R I E F",
+  "es": "C A R T A   D E   P O R T E",
+  "fr": "L E T T R E   D E   V O I T U R E",
+  "ja": "貨 物 送 り 状",
+  "pt_BR": "G U I A   D E   C A R G A",
+  "zh_CN": "货 运 单"
+ },
+ "Night train, Engine Nine": {
+  "de": "Nachtzug, Lok Neun",
+  "es": "Tren nocturno, Locomotora Nueve",
+  "fr": "Train de nuit, Locomotive Neuf",
+  "ja": "夜行列車、9号機関車",
+  "pt_BR": "Trem noturno, Locomotiva Nove",
+  "zh_CN": "夜班列车，九号机车"
+ },
+ "Behind the engine, in this order:\n\n1. Soil\n2. Water\n3. Saplings\n4. Glass\n\nAt Kiln Street, add: pots.\n\nPurpose of journey: none entered.\nAuthorised by: none entered.\nWeight checked twice.": {
+  "de": "Hinter der Lok, in dieser Reihenfolge:\n\n1. Erde\n2. Wasser\n3. Setzlinge\n4. Glas\n\nIn der Ziegelgasse dazu: Töpfe.\n\nZweck der Fahrt: nicht eingetragen.\nGenehmigt von: nicht eingetragen.\nGewicht doppelt geprüft.",
+  "es": "Detrás de la locomotora, en este orden:\n\n1. Tierra\n2. Agua\n3. Plantones\n4. Vidrio\n\nEn la Calle del Tejar, añadir: macetas.\n\nMotivo del viaje: sin rellenar.\nAutorizado por: sin rellenar.\nPeso comprobado dos veces.",
+  "fr": "Derrière la locomotive, dans cet ordre :\n\n1. Terre\n2. Eau\n3. Jeunes arbres\n4. Verre\n\nRue des Fours, ajouter : pots.\n\nMotif du trajet : non renseigné.\nAutorisé par : non renseigné.\nPoids vérifié deux fois.",
+  "ja": "機関車のうしろに、この順で：\n\n1. 土\n2. 水\n3. 苗木\n4. ガラス\n\n窯通りで追加：植木鉢。\n\n運行の目的：記入なし。\n許可した人：記入なし。\n重さは2回確認ずみ。",
+  "pt_BR": "Atrás da locomotiva, nesta ordem:\n\n1. Terra\n2. Água\n3. Mudas\n4. Vidro\n\nNa Rua das Olarias, acrescentar: vasos.\n\nMotivo da viagem: não informado.\nAutorizado por: não informado.\nPeso conferido duas vezes.",
+  "zh_CN": "挂在机车后面，按此顺序：\n\n1. 土\n2. 水\n3. 树苗\n4. 玻璃\n\n在窑炉街加挂：花盆。\n\n行车目的：未填写。\n批准人：未填写。\n重量已核对两遍。"
+ },
+ "K I L N   S T R E E T   P O T T E R S": {
+  "de": "T Ö P F E R E I   Z I E G E L G A S S E",
+  "es": "A L F A R E R Í A   C A L L E   D E L   T E J A R",
+  "fr": "P O T I E R S   D E   L A   R U E   D E S   F O U R S",
+  "ja": "窯 通 り 焼 き 物 店",
+  "pt_BR": "O L E I R O S   D A   R U A   D A S   O L A R I A S",
+  "zh_CN": "窑 炉 街 陶 坊"
+ },
+ "Order, three hundred pots": {
+  "de": "Bestellung, dreihundert Töpfe",
+  "es": "Pedido, trescientas macetas",
+  "fr": "Commande, trois cents pots",
+  "ja": "注文、植木鉢300個",
+  "pt_BR": "Pedido, trezentos vasos",
+  "zh_CN": "订单，三百个花盆"
+ },
+ "Three hundred flower pots, plain, with a hole in the bottom.\n\nPlease press a number into each one, starting at 1.\n\nWhat for: the customer would not say.\nPaid: in full, in very small coins, all counted.\n\nNote for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked.": {
+  "de": "Dreihundert Blumentöpfe, schlicht, mit einem Loch im Boden.\n\nBitte in jeden eine Nummer drücken, angefangen bei 1.\n\nWofür: wollte der Kunde nicht sagen.\nBezahlt: vollständig, in sehr kleinen Münzen, alle abgezählt.\n\nHinweis für die Nachtschicht: auf dem Bahnsteig stehen lassen. Er kommt kurz nach Mitternacht. Er mag es nicht, wenn man sich bedankt.",
+  "es": "Trescientas macetas, lisas, con un agujero en el fondo.\n\nPor favor, marcar un número en cada una, empezando por el 1.\n\nPara qué: el cliente no quiso decirlo.\nPagado: todo, en monedas muy pequeñas, todas contadas.\n\nNota para el turno de noche: dejadlas en el andén. Viene justo después de medianoche. No le gusta que le den las gracias.",
+  "fr": "Trois cents pots de fleurs, simples, avec un trou au fond.\n\nMerci d'imprimer un numéro dans chacun, en commençant par 1.\n\nPour quoi faire : le client n'a pas voulu le dire.\nPayé : en totalité, en très petites pièces, toutes comptées.\n\nNote pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie.",
+  "ja": "植木鉢300個、かざりなし、底に穴ひとつ。\n\nひとつずつ、1から順に番号を押してください。\n\n使いみち：お客さんは教えてくれなかった。\n支払い：全額、とても小さな硬貨で、きっちり数えてあった。\n\n夜勤への連絡：ホームに置いておくこと。真夜中を過ぎたころに来る。お礼を言われるのは苦手らしい。",
+  "pt_BR": "Trezentos vasos de flores, simples, com um furo no fundo.\n\nFavor gravar um número em cada um, começando pelo 1.\n\nPara quê: o cliente não quis dizer.\nPago: tudo, em moedas bem pequenas, todas contadas.\n\nRecado para o turno da noite: deixem na plataforma. Ele vem logo depois da meia-noite. Não gosta que agradeçam.",
+  "zh_CN": "三百个花盆，素面，底部留一个孔。\n\n请在每个上压一个编号，从 1 开始。\n\n用途：客人不肯说。\n付款：全款，都是很小的硬币，全数过。\n\n给夜班的留言：放在站台上就好。他午夜刚过就来。他不喜欢别人道谢。"
+ },
+ "E N G I N E   N I N E": {
+  "de": "L O K   N E U N",
+  "es": "L O C O M O T O R A   N U E V E",
+  "fr": "L O C O M O T I V E   N E U F",
+  "ja": "9 号 機 関 車",
+  "pt_BR": "L O C O M O T I V A   N O V E",
+  "zh_CN": "九 号 机 车"
+ },
+ "The driver's book": {
+  "de": "Das Buch des Lokführers",
+  "es": "El cuaderno del maquinista",
+  "fr": "Le carnet du conducteur",
+  "ja": "運転士の日誌",
+  "pt_BR": "O caderno do maquinista",
+  "zh_CN": "司机的本子"
+ },
+ "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n\nNight 2. Garden still dry. Brought more water. Report tomorrow.\n\nNight 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n\nNight 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n\nNight 900. Asked for the number of gardens. Said I was still counting. This is true.\n\nNight 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n\nNight 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it.": {
+  "de": "Nacht 1. Einen Garten am Steinbruch gefunden. Zu melden. Er sah trocken aus. Erst Wasser gebracht.\n\nNacht 2. Garten noch trocken. Mehr Wasser gebracht. Melde es morgen.\n\nNacht 40. Vier Gärten. Erde gebracht. Lok steht nicht in den Büchern, also steht die Fahrt nicht in den Büchern.\n\nNacht 212. Zwei Minuten Verspätung. Jemand hatte eine Lampe für mich angelassen. Lampe nicht gezählt.\n\nNacht 900. Nach der Zahl der Gärten gefragt worden. Gesagt, ich zähle noch. Das stimmt.\n\nNacht 1.306. Dreihundert Töpfe bestellt. Es wird mehr Gärten geben, als ich Nummern habe. Gut.\n\nNacht 1.307. Zug halb zusammengestellt. Soll am Schreibtisch bleiben und zählen. Falls das jemand findet: Erde, Wasser, Setzlinge, Glas. Sie wissen, was damit zu tun ist.",
+  "es": "Noche 1. Un jardín encontrado en la cantera. Hay que informar. Parecía seco. Primero he llevado agua.\n\nNoche 2. El jardín sigue seco. He llevado más agua. Informaré mañana.\n\nNoche 40. Cuatro jardines. He llevado tierra. La locomotora no está en los libros, así que el viaje tampoco.\n\nNoche 212. Dos minutos de retraso. Alguien me había dejado una lámpara encendida. No he contado la lámpara.\n\nNoche 900. Me han preguntado el número de jardines. He dicho que aún estaba contando. Es verdad.\n\nNoche 1306. Trescientas macetas encargadas. Habrá más jardines que números tengo. Bien.\n\nNoche 1307. Tren a medio formar. Me ordenan quedarme en la mesa y contar. Si alguien encuentra esto: tierra, agua, plantones, vidrio. Allí saben qué hacer con ello.",
+  "fr": "Nuit 1. Un jardin trouvé à la carrière. À signaler. Il avait l'air sec. J'ai d'abord apporté de l'eau.\n\nNuit 2. Jardin toujours sec. Apporté plus d'eau. Je signalerai demain.\n\nNuit 40. Quatre jardins. Apporté de la terre. La locomotive n'est pas dans les registres, donc le trajet non plus.\n\nNuit 212. Deux minutes de retard. Quelqu'un m'avait laissé une lampe allumée. Pas compté la lampe.\n\nNuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n\nNuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n\nNuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire.",
+  "ja": "1日目の夜。採石場で庭をひとつ発見。要報告。乾いているようだった。先に水を運んだ。\n\n2日目の夜。庭はまだ乾いている。水を追加。報告は明日。\n\n40日目の夜。庭が4つ。土を運んだ。機関車は帳簿にない。だからこの運行も帳簿にない。\n\n212日目の夜。2分の遅れ。誰かが明かりをつけておいてくれた。明かりは数えなかった。\n\n900日目の夜。庭の数をきかれた。まだ数えていると答えた。これは本当だ。\n\n1,306日目の夜。植木鉢を300個注文。庭は、手持ちの番号より多くなるだろう。よろしい。\n\n1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。これを見つけた人へ：土、水、苗木、ガラス。使いかたは、向こうの人たちが知っている。",
+  "pt_BR": "Noite 1. Um jardim encontrado na pedreira. A relatar. Parecia seco. Levei água primeiro.\n\nNoite 2. Jardim ainda seco. Levei mais água. Relato amanhã.\n\nNoite 40. Quatro jardins. Levei terra. A locomotiva não está nos livros, então a viagem não está nos livros.\n\nNoite 212. Dois minutos de atraso. Alguém deixou uma luz acesa para mim. Não contei a luz.\n\nNoite 900. Perguntaram o número de jardins. Disse que ainda estava contando. É verdade.\n\nNoite 1.306. Trezentos vasos encomendados. Haverá mais jardins do que tenho números. Bom.\n\nNoite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Se alguém achar isto: terra, água, mudas, vidro. Eles sabem o que fazer.",
+  "zh_CN": "第 1 夜。在采石场发现一座花园。待上报。看上去很干。先送了水。\n\n第 2 夜。花园还是很干。又送了些水。明天再上报。\n\n第 40 夜。四座花园。送了土。机车不在账上，所以这趟车也不在账上。\n\n第 212 夜。晚点两分钟。有人为我留了一盏灯。没有把灯计入。\n\n第 900 夜。被问到花园的数量。我说还在数。这是实话。\n\n第 1,306 夜。订了三百个花盆。花园会比我手头的编号还多。很好。\n\n第 1,307 夜。列车编到一半。奉命留在桌前计数。如果有人找到这本子：土、水、树苗、玻璃。他们知道该怎么用。"
+ },
+ "Doors, fuse, brake. Then climb into the cab.": {
+  "de": "Tore, Sicherung, Bremse. Dann steig ins Führerhaus.",
+  "es": "Puertas, fusible, freno. Luego sube a la cabina.",
+  "fr": "Portes, fusible, frein. Puis monte dans la cabine.",
+  "ja": "扉、ヒューズ、ブレーキ。それから運転室へ。",
+  "pt_BR": "Portas, fusível, freio. Depois suba na cabine.",
+  "zh_CN": "开门、装保险丝、松刹车。然后爬进驾驶室。"
+ },
+ "The board by the points shows the order. Take your time.": {
+  "de": "Die Tafel an der Weiche zeigt die Reihenfolge. Lass dir Zeit.",
+  "es": "El cartel junto a las agujas muestra el orden. Tómate tu tiempo.",
+  "fr": "Le panneau près de l'aiguillage montre l'ordre. Prends ton temps.",
+  "ja": "ポイントのそばの板に順番が出ているよ。ゆっくりでいい。",
+  "pt_BR": "O quadro junto às agulhas mostra a ordem. Sem pressa.",
+  "zh_CN": "道岔旁的牌子上写着顺序。慢慢来。"
+ },
+ "Hold forward and let the plough do the work.": {
+  "de": "Halte vorwärts und lass den Pflug die Arbeit machen.",
+  "es": "Mantén adelante y deja que el arado haga el trabajo.",
+  "fr": "Maintiens avant et laisse la lame faire le travail.",
+  "ja": "前へ長押し。あとは排障板にまかせよう。",
+  "pt_BR": "Segure para a frente e deixe a lâmina fazer o trabalho.",
+  "zh_CN": "按住前进键，让推板来干活。"
+ },
+ "Slowly, Lumi. One bay at a time under the loader.": {
+  "de": "Langsam, Lumi. Ein Fach nach dem anderen unter den Lader.",
+  "es": "Despacio, Lumi. Un hueco cada vez bajo el cargador.",
+  "fr": "Doucement, Lumi. Un emplacement à la fois sous le chargeur.",
+  "ja": "ゆっくりね、Lumi。荷台をひとつずつ積み込み機の下へ。",
+  "pt_BR": "Devagar, Lumi. Um espaço de cada vez embaixo do carregador.",
+  "zh_CN": "慢点，Lumi。一次让一个格位停到装载机下。"
+ },
+ "The water crane is halfway. Roll up to it gently.": {
+  "de": "Der Wasserkran steht auf halbem Weg. Roll sachte heran.",
+  "es": "La grúa de agua está a medio camino. Acércate despacio.",
+  "fr": "La grue à eau est à mi-chemin. Approche doucement.",
+  "ja": "給水クレーンは道のりの半分あたり。そっと寄せよう。",
+  "pt_BR": "O guindaste de água fica no meio do caminho. Chegue devagar.",
+  "zh_CN": "加水塔在半路上。慢慢靠过去。"
+ },
+ "A heavy train takes a while to stop. Let go early.": {
+  "de": "Ein schwerer Zug braucht lange zum Halten. Lass früh los.",
+  "es": "Un tren pesado tarda en parar. Suelta pronto.",
+  "fr": "Un train lourd met du temps à s'arrêter. Relâche tôt.",
+  "ja": "重い列車はなかなか止まれない。早めにはなそう。",
+  "pt_BR": "Um trem pesado demora a parar. Solte cedo.",
+  "zh_CN": "重车要好一会儿才停得下。早点松开。"
+ },
+ "Every wagon has a sign, and so has every garden.": {
+  "de": "Jeder Wagen hat ein Zeichen, und jeder Garten auch.",
+  "es": "Cada vagón tiene un signo, y cada jardín también.",
+  "fr": "Chaque wagon a un signe, et chaque jardin aussi.",
+  "ja": "貨車にはそれぞれ印がある。庭にもね。",
+  "pt_BR": "Cada vagão tem um símbolo, e cada jardim também.",
+  "zh_CN": "每节车厢都有标志，每座花园也有。"
+ },
+ "There's a book on the seat in the cab.": {
+  "de": "Auf dem Sitz im Führerhaus liegt ein Buch.",
+  "es": "Hay un cuaderno en el asiento de la cabina.",
+  "fr": "Il y a un carnet sur le siège de la cabine.",
+  "ja": "運転室の座席に、日誌が置いてある。",
+  "pt_BR": "Há um caderno no banco da cabine.",
+  "zh_CN": "驾驶室的座位上有个本子。"
+ },
+ "Three covers to pull off. The yard is right beside The Pour.": {
+  "de": "Drei Planen sind abzuziehen. Der Hof liegt gleich neben dem Abstich.",
+  "es": "Hay tres lonas que quitar. El patio está justo al lado de La Colada.",
+  "fr": "Trois bâches à retirer. La cour est juste à côté de La Coulée.",
+  "ja": "おおいを3つ外そう。作業場は出湯口のすぐ隣だよ。",
+  "pt_BR": "São três lonas para tirar. O pátio fica bem ao lado da Corrida do Forno.",
+  "zh_CN": "有三块罩布要扯下来。场地就在出渣口旁边。"
+ },
+ "Crane first, then the furnace, then the ladle.": {
+  "de": "Erst der Kran, dann der Ofen, dann die Pfanne.",
+  "es": "Primero la grúa, luego el horno y después la cuchara.",
+  "fr": "D'abord la grue, puis le four, puis la poche.",
+  "ja": "まずクレーン、次に炉、それからとりべ。",
+  "pt_BR": "Primeiro o guindaste, depois o forno, depois a panela.",
+  "zh_CN": "先吊车，再炉子，最后浇包。"
+ },
+ "Glass likes it low and steady.": {
+  "de": "Glas mag es niedrig und gleichmäßig.",
+  "es": "Al vidrio le gusta el fuego bajo y constante.",
+  "fr": "Le verre aime une chaleur douce et régulière.",
+  "ja": "ガラスは、弱めの火でじっくりがいい。",
+  "pt_BR": "O vidro gosta de fogo baixo e constante.",
+  "zh_CN": "玻璃喜欢小火，要稳。"
+ },
+ "Three of copper, one of tin. I'll count with you.": {
+  "de": "Dreimal Kupfer, einmal Zinn. Ich zähle mit.",
+  "es": "Tres de cobre, una de estaño. Yo cuento contigo.",
+  "fr": "Trois de cuivre, une d'étain. Je compte avec toi.",
+  "ja": "銅が3つに、すずが1つ。いっしょに数えるよ。",
+  "pt_BR": "Três de cobre, uma de estanho. Eu conto junto.",
+  "zh_CN": "三份铜，一份锡。我陪你一起数。"
+ },
+ "Watch the colours. Cool the bright side first.": {
+  "de": "Achte auf die Farben. Kühl die helle Seite zuerst.",
+  "es": "Fíjate en los colores. Enfría primero el lado brillante.",
+  "fr": "Surveille les couleurs. Refroidis d'abord le côté brillant.",
+  "ja": "色をよく見て。明るいほうから冷やそう。",
+  "pt_BR": "Observe as cores. Esfrie primeiro o lado brilhante.",
+  "zh_CN": "留意颜色。先冷却亮的那边。"
+ },
+ "The big one. Follow the mould round.": {
+  "de": "Der große. Geh mit der Form mit, wenn sie sich dreht.",
+  "es": "El grande. Sigue el molde mientras gira.",
+  "fr": "Le grand. Suis le moule dans son tour.",
+  "ja": "大きいのだ。回る型についていこう。",
+  "pt_BR": "O grande. Acompanhe o molde enquanto ele gira.",
+  "zh_CN": "这是最大的一环。跟着模具转。"
+ },
+ "The lamp goes on top. The switch is at the foot of the mast.": {
+  "de": "Die Lampe kommt obendrauf. Der Schalter ist unten am Mast.",
+  "es": "La lámpara va arriba. El interruptor está al pie del mástil.",
+  "fr": "La lampe va tout en haut. L'interrupteur est au pied du mât.",
+  "ja": "ランプはてっぺんに。スイッチはマストの根元だよ。",
+  "pt_BR": "A lâmpada vai no topo. O interruptor fica ao pé do mastro.",
+  "zh_CN": "灯装在最上面。开关在桅杆脚下。"
+ },
+ "Engine Nine": {
+  "de": "Lok Neun",
+  "es": "Locomotora Nueve",
+  "fr": "Locomotive Neuf",
+  "ja": "9号機関車",
+  "pt_BR": "Locomotiva Nove",
+  "zh_CN": "九号机车"
+ },
+ "Eight engines in the book, and tracks from a ninth.": {
+  "de": "Acht Loks im Buch, und Spuren von einer neunten.",
+  "es": "Ocho locomotoras en el libro, y huellas de una novena.",
+  "fr": "Huit locomotives dans le registre, et les traces d'une neuvième.",
+  "ja": "帳簿には機関車が8台。なのに、9台目の跡がある。",
+  "pt_BR": "Oito locomotivas no livro, e marcas de uma nona.",
+  "zh_CN": "账上有八台机车，却有第九台的车辙。"
+ },
+ "The garden train has made its last delivery.": {
+  "de": "Der Gartenzug hat seine letzte Lieferung gemacht.",
+  "es": "El tren de los jardines ha hecho su última entrega.",
+  "fr": "Le train des jardins a fait sa dernière livraison.",
+  "ja": "庭の列車が、最後の荷物を届けた。",
+  "pt_BR": "O trem dos jardins fez sua última entrega.",
+  "zh_CN": "花园列车送完了最后一趟货。"
+ },
+ "The home light": {
+  "de": "Das Heimatlicht",
+  "es": "La luz del hogar",
+  "fr": "La lumière du retour",
+  "ja": "帰り道の明かり",
+  "pt_BR": "A luz de casa",
+  "zh_CN": "归家灯"
+ },
+ "Five metals from five planets, for one light.": {
+  "de": "Fünf Metalle von fünf Planeten, für ein Licht.",
+  "es": "Cinco metales de cinco planetas, para una sola luz.",
+  "fr": "Cinq métaux de cinq planètes, pour une seule lumière.",
+  "ja": "5つの惑星から5つの金属を、ひとつの明かりのために。",
+  "pt_BR": "Cinco metais de cinco planetas, para uma só luz.",
+  "zh_CN": "来自五颗星球的五种金属，只为一盏灯。"
+ },
+ "The Cradle has a light to steer by.": {
+  "de": "Die Cradle hat ein Licht, nach dem sie steuern kann.",
+  "es": "El Cradle tiene una luz que lo guíe.",
+  "fr": "Le Cradle a une lumière pour se guider.",
+  "ja": "Cradle号に、目印の明かりができた。",
+  "pt_BR": "A Cradle tem uma luz para se guiar.",
+  "zh_CN": "Cradle号有了一盏指路的灯。"
+ },
+ "Wake the ninth engine": {
+  "de": "Weck die neunte Lok",
+  "es": "Despierta la novena locomotora",
+  "fr": "Réveille la neuvième locomotive",
+  "ja": "9台目の機関車を起こす",
+  "pt_BR": "Desperte a nona locomotiva",
+  "zh_CN": "唤醒第九台机车"
+ },
+ "It stands in the shed past Roundhouse End. Follow the marker.": {
+  "de": "Sie steht im Schuppen hinter Endstation Lokschuppen. Folge der Markierung.",
+  "es": "Está en el cobertizo, más allá de Fin de Vía. Sigue el marcador.",
+  "fr": "Elle est dans le hangar, après le Terminus de la Rotonde. Suis le repère.",
+  "ja": "扇形車庫の終着駅の先にある車庫の中だよ。マーカーをたどろう。",
+  "pt_BR": "Está no galpão depois de Fim da Linha. Siga o marcador.",
+  "zh_CN": "它在机车库终点站再过去的车库里。跟着标记走。"
+ },
+ "The rail office lists eight engines. Those fresh wheel tracks belong to a ninth.": {
+  "de": "Das Bahnbüro führt acht Loks. Diese frischen Radspuren gehören zu einer neunten.",
+  "es": "La oficina del tren registra ocho locomotoras. Esas huellas recientes son de una novena.",
+  "fr": "Le bureau du rail recense huit locomotives. Ces traces de roues toutes fraîches sont celles d'une neuvième.",
+  "ja": "鉄道事務所の記録では機関車は8台。あの新しい車輪の跡は、9台目のものだ。",
+  "pt_BR": "O escritório da ferrovia lista oito locomotivas. Essas marcas recentes de rodas são de uma nona.",
+  "zh_CN": "铁路办公室登记了八台机车。那些新鲜的轮印属于第九台。"
+ },
+ "Make up the garden train": {
+  "de": "Stell den Gartenzug zusammen",
+  "es": "Forma el tren de los jardines",
+  "fr": "Forme le train des jardins",
+  "ja": "庭の列車を編成する",
+  "pt_BR": "Monte o trem dos jardins",
+  "zh_CN": "编好花园列车"
+ },
+ "Couple the wagons in the order on the board by the points.": {
+  "de": "Kupple die Wagen in der Reihenfolge an, die auf der Tafel an der Weiche steht.",
+  "es": "Engancha los vagones en el orden del cartel junto a las agujas.",
+  "fr": "Attelle les wagons dans l'ordre du panneau, près de l'aiguillage.",
+  "ja": "ポイントのそばの板にある順番で、貨車をつなごう。",
+  "pt_BR": "Engate os vagões na ordem do quadro junto às agulhas.",
+  "zh_CN": "按道岔旁牌子上的顺序挂好车厢。"
+ },
+ "Soil, water, saplings, glass. That is not a coal train, Lumi.": {
+  "de": "Erde, Wasser, Setzlinge, Glas. Das ist kein Kohlenzug, Lumi.",
+  "es": "Tierra, agua, plantones, vidrio. Eso no es un tren de carbón, Lumi.",
+  "fr": "Terre, eau, jeunes arbres, verre. Ce n'est pas un train de charbon, Lumi.",
+  "ja": "土、水、苗木、ガラス。石炭の列車じゃないね、Lumi。",
+  "pt_BR": "Terra, água, mudas, vidro. Isso não é um trem de carvão, Lumi.",
+  "zh_CN": "土、水、树苗、玻璃。这可不是运煤车，Lumi。"
+ },
+ "Drive the train to Kiln Street": {
+  "de": "Fahr den Zug zur Ziegelgasse",
+  "es": "Lleva el tren a la Calle del Tejar",
+  "fr": "Conduis le train à la Rue des Fours",
+  "ja": "列車を窯通りまで走らせる",
+  "pt_BR": "Leve o trem até a Rua das Olarias",
+  "zh_CN": "把列车开到窑炉街"
+ },
+ "Drive to Kiln Street": {
+  "de": "Zur Ziegelgasse",
+  "es": "A la Calle del Tejar",
+  "fr": "Vers la Rue des Fours",
+  "ja": "窯通りへ",
+  "pt_BR": "Até a Rua das Olarias",
+  "zh_CN": "开往窑炉街"
+ },
+ "Hold forward to drive. The plough pushes the trash aside.": {
+  "de": "Halte vorwärts, um zu fahren. Der Pflug schiebt den Müll beiseite.",
+  "es": "Mantén adelante para conducir. El arado aparta la basura.",
+  "fr": "Maintiens avant pour rouler. La lame écarte les déchets.",
+  "ja": "前へ長押しで走る。ゴミは排障板がどけてくれる。",
+  "pt_BR": "Segure para a frente para andar. A lâmina empurra o lixo para o lado.",
+  "zh_CN": "按住前进键行驶。推板会把垃圾推开。"
+ },
+ "His timetable says Kiln Street, just after midnight. Every night.": {
+  "de": "In seinem Fahrplan steht Ziegelgasse, kurz nach Mitternacht. Jede Nacht.",
+  "es": "Su horario dice Calle del Tejar, justo después de medianoche. Todas las noches.",
+  "fr": "Son horaire dit Rue des Fours, juste après minuit. Chaque nuit.",
+  "ja": "時刻表には、窯通り、真夜中すぎ、とある。毎晩だ。",
+  "pt_BR": "O horário dele diz Rua das Olarias, logo depois da meia-noite. Toda noite.",
+  "zh_CN": "他的时刻表上写着：窑炉街，午夜刚过。每晚如此。"
+ },
+ "Load the potters' pots": {
+  "de": "Lade die Töpfe der Töpferei",
+  "es": "Carga las macetas de los alfareros",
+  "fr": "Charge les pots des potiers",
+  "ja": "焼き物屋の植木鉢を積む",
+  "pt_BR": "Carregue os vasos dos oleiros",
+  "zh_CN": "装上陶工的花盆"
+ },
+ "Stop with an empty bay of the flat wagon under the loader.": {
+  "de": "Halt mit einem leeren Fach des Flachwagens unter dem Lader.",
+  "es": "Para con un hueco vacío del vagón plano bajo el cargador.",
+  "fr": "Arrête-toi avec un emplacement vide du wagon plat sous le chargeur.",
+  "ja": "平らな貨車の空いている荷台を、積み込み機の下に止めよう。",
+  "pt_BR": "Pare com um espaço vazio do vagão plano embaixo do carregador.",
+  "zh_CN": "停车时，让平板车的一个空格位对准装载机。"
+ },
+ "Somebody ordered three hundred pots there and never said what for.": {
+  "de": "Dort hat jemand dreihundert Töpfe bestellt und nie gesagt, wofür.",
+  "es": "Alguien encargó allí trescientas macetas y nunca dijo para qué.",
+  "fr": "Quelqu'un y a commandé trois cents pots sans jamais dire pourquoi.",
+  "ja": "誰かがあそこで植木鉢を300個注文した。何に使うかは言わずにね。",
+  "pt_BR": "Alguém encomendou trezentos vasos lá e nunca disse para quê.",
+  "zh_CN": "有人在那里订了三百个花盆，却从没说要做什么。"
+ },
+ "Fill the water wagon": {
+  "de": "Füll den Wasserwagen",
+  "es": "Llena el vagón de agua",
+  "fr": "Remplis le wagon-citerne",
+  "ja": "水の貨車を満たす",
+  "pt_BR": "Encha o vagão de água",
+  "zh_CN": "给水车加满水"
+ },
+ "Stop with the water wagon under the crane, halfway to the quarry.": {
+  "de": "Halt mit dem Wasserwagen unter dem Kran, auf halbem Weg zur Grube.",
+  "es": "Para con el vagón de agua bajo la grúa, a medio camino de la cantera.",
+  "fr": "Arrête-toi avec le wagon-citerne sous la grue, à mi-chemin de la carrière.",
+  "ja": "採石場への道のりの半分、給水クレーンの下に水の貨車を止めよう。",
+  "pt_BR": "Pare com o vagão de água embaixo do guindaste, no meio do caminho para a pedreira.",
+  "zh_CN": "去采石场的半路上，把水车停在加水塔下。"
+ },
+ "Dry gardens are no use to anyone. There is a water crane on the way.": {
+  "de": "Trockene Gärten nützen keinem. Unterwegs steht ein Wasserkran.",
+  "es": "Los jardines secos no le sirven a nadie. Hay una grúa de agua de camino.",
+  "fr": "Des jardins secs ne servent à personne. Il y a une grue à eau en chemin.",
+  "ja": "乾いた庭じゃ仕方がない。途中に給水クレーンがあるよ。",
+  "pt_BR": "Jardins secos não servem para ninguém. Há um guindaste de água no caminho.",
+  "zh_CN": "干巴巴的花园对谁都没用。路上有座加水塔。"
+ },
+ "Drive on to Slagback Quarry": {
+  "de": "Fahr weiter zur Schlackengrube",
+  "es": "Sigue hasta la Cantera de Escoria",
+  "fr": "Continue jusqu'à la Carrière de Scories",
+  "ja": "鉱さいの採石場まで進む",
+  "pt_BR": "Siga até a Pedreira de Escória",
+  "zh_CN": "继续开往矿渣采石场"
+ },
+ "Drive to Slagback Quarry": {
+  "de": "Zur Schlackengrube",
+  "es": "A la Cantera de Escoria",
+  "fr": "Vers la Carrière de Scories",
+  "ja": "鉱さいの採石場へ",
+  "pt_BR": "Até a Pedreira de Escória",
+  "zh_CN": "开往矿渣采石场"
+ },
+ "A heavy train rolls on for a while. Let go early.": {
+  "de": "Ein schwerer Zug rollt noch eine Weile weiter. Lass früh los.",
+  "es": "Un tren pesado sigue rodando un rato. Suelta pronto.",
+  "fr": "Un train lourd continue de rouler un moment. Relâche tôt.",
+  "ja": "重い列車は、しばらく転がり続ける。早めにはなそう。",
+  "pt_BR": "Um trem pesado continua rolando por um tempo. Solte cedo.",
+  "zh_CN": "重车会继续滑行一阵。早点松开。"
+ },
+ "The quarry next. That is where you found the first numbered pots.": {
+  "de": "Als Nächstes die Grube. Dort hast du die ersten nummerierten Töpfe gefunden.",
+  "es": "Ahora, la cantera. Allí encontraste las primeras macetas numeradas.",
+  "fr": "Ensuite, la carrière. C'est là que tu as trouvé les premiers pots numérotés.",
+  "ja": "次は採石場。番号つきの植木鉢を、きみが最初に見つけた場所だ。",
+  "pt_BR": "Agora, a pedreira. Foi lá que você achou os primeiros vasos numerados.",
+  "zh_CN": "接下来是采石场。你就是在那里找到第一批带编号的花盆的。"
+ },
+ "Bring each wagon to its garden": {
+  "de": "Bring jeden Wagen in seinen Garten",
+  "es": "Lleva cada vagón a su jardín",
+  "fr": "Amène chaque wagon à son jardin",
+  "ja": "貨車をそれぞれの庭へ届ける",
+  "pt_BR": "Leve cada vagão ao seu jardim",
+  "zh_CN": "把每节车厢送到它的花园"
+ },
+ "Wagons to the gardens": {
+  "de": "Wagen in die Gärten",
+  "es": "Vagones a los jardines",
+  "fr": "Wagons aux jardins",
+  "ja": "貨車を庭へ",
+  "pt_BR": "Vagões aos jardins",
+  "zh_CN": "送车厢到花园"
+ },
+ "Turn the turntable to the garden with the wagon's sign.": {
+  "de": "Dreh die Drehscheibe zum Garten mit dem Zeichen des Wagens.",
+  "es": "Gira la plataforma giratoria hacia el jardín con el signo del vagón.",
+  "fr": "Tourne la plaque tournante vers le jardin qui porte le signe du wagon.",
+  "ja": "貨車と同じ印の庭へ、転車台を向けよう。",
+  "pt_BR": "Vire o girador para o jardim com o símbolo do vagão.",
+  "zh_CN": "把转车台对准与车厢标志相同的花园。"
+ },
+ "Five wagons and five gardens. Someone planned this very carefully.": {
+  "de": "Fünf Wagen und fünf Gärten. Das hat jemand sehr sorgfältig geplant.",
+  "es": "Cinco vagones y cinco jardines. Alguien lo planeó con mucho cuidado.",
+  "fr": "Cinq wagons et cinq jardins. Quelqu'un a préparé ça avec beaucoup de soin.",
+  "ja": "貨車が5両、庭が5つ。とてもていねいに計画したんだね。",
+  "pt_BR": "Cinco vagões e cinco jardins. Alguém planejou isso com muito cuidado.",
+  "zh_CN": "五节车厢，五座花园。有人计划得非常仔细。"
+ },
+ "Read the driver's book": {
+  "de": "Lies das Buch des Lokführers",
+  "es": "Lee el cuaderno del maquinista",
+  "fr": "Lis le carnet du conducteur",
+  "ja": "運転士の日誌を読む",
+  "pt_BR": "Leia o caderno do maquinista",
+  "zh_CN": "读司机的本子"
+ },
+ "It lies in the cab of Engine Nine.": {
+  "de": "Es liegt im Führerhaus von Lok Neun.",
+  "es": "Está en la cabina de la Locomotora Nueve.",
+  "fr": "Il est dans la cabine de la Locomotive Neuf.",
+  "ja": "9号機関車の運転室にあるよ。",
+  "pt_BR": "Está na cabine da Locomotiva Nove.",
+  "zh_CN": "它就在九号机车的驾驶室里。"
+ },
+ "He must have kept a book. He counts everything else.": {
+  "de": "Er muss Buch geführt haben. Alles andere zählt er ja auch.",
+  "es": "Seguro que llevaba un cuaderno. Cuenta todo lo demás.",
+  "fr": "Il a forcément tenu un carnet. Il compte tout le reste.",
+  "ja": "日誌をつけていたはずだ。ほかのことは何でも数えているからね。",
+  "pt_BR": "Ele deve ter mantido um caderno. Conta todo o resto.",
+  "zh_CN": "他一定记了本子。别的东西他样样都数。"
+ },
+ "Open the casting yard": {
+  "de": "Öffne den Gießhof",
+  "es": "Abre el patio de fundición",
+  "fr": "Ouvre la cour de fonderie",
+  "ja": "鋳造場を開ける",
+  "pt_BR": "Abra o pátio de fundição",
+  "zh_CN": "打开铸造场"
+ },
+ "It lies beside The Pour. Pull the covers off the three machines.": {
+  "de": "Er liegt neben dem Abstich. Zieh die Planen von den drei Maschinen.",
+  "es": "Está junto a La Colada. Quita las lonas de las tres máquinas.",
+  "fr": "Elle est à côté de La Coulée. Retire les bâches des trois machines.",
+  "ja": "出湯口の隣だよ。3台の機械のおおいを外そう。",
+  "pt_BR": "Fica ao lado da Corrida do Forno. Tire as lonas das três máquinas.",
+  "zh_CN": "它在出渣口旁边。扯下三台机器的罩布。"
+ },
+ "He can rest now. There is one more thing I would like to build, Lumi. A light the Cradle can steer by.": {
+  "de": "Er kann sich jetzt ausruhen. Eins würde ich gern noch bauen, Lumi. Ein Licht, nach dem die Cradle steuern kann.",
+  "es": "Ya puede descansar. Me gustaría construir una cosa más, Lumi. Una luz que guíe al Cradle.",
+  "fr": "Il peut se reposer, maintenant. Il y a encore une chose que j'aimerais construire, Lumi. Une lumière pour guider le Cradle.",
+  "ja": "もう休んでいいんだよね。あとひとつ、作りたいものがあるんだ、Lumi。Cradle号の目印になる明かりを。",
+  "pt_BR": "Ele já pode descansar. Tem mais uma coisa que eu gostaria de construir, Lumi. Uma luz para guiar a Cradle.",
+  "zh_CN": "他可以休息了。我还想再造一样东西，Lumi。一盏能给Cradle号指路的灯。"
+ },
+ "Cast the copper ring": {
+  "de": "Gieß den Kupferring",
+  "es": "Funde el anillo de cobre",
+  "fr": "Coule l'anneau de cuivre",
+  "ja": "銅の輪を鋳る",
+  "pt_BR": "Funda o anel de cobre",
+  "zh_CN": "铸造铜环"
+ },
+ "Lift the copper into the furnace, melt it, pour it, set the ring.": {
+  "de": "Heb das Kupfer in den Ofen, schmilz es, gieß es, setz den Ring auf.",
+  "es": "Sube el cobre al horno, fúndelo, viértelo y coloca el anillo.",
+  "fr": "Mets le cuivre dans le four, fais-le fondre, coule-le, pose l'anneau.",
+  "ja": "銅を炉に入れて、溶かして、注いで、輪をはめよう。",
+  "pt_BR": "Ponha o cobre no forno, derreta, despeje e coloque o anel.",
+  "zh_CN": "把铜吊进炉子，熔化，浇注，装上圆环。"
+ },
+ "Five planets, five rings. Verdance sent copper from the old bridge in Bellford.": {
+  "de": "Fünf Planeten, fünf Ringe. Verdance hat Kupfer von der alten Brücke in Bellford geschickt.",
+  "es": "Cinco planetas, cinco anillos. Verdance ha enviado cobre del viejo puente de Bellford.",
+  "fr": "Cinq planètes, cinq anneaux. Verdance a envoyé du cuivre du vieux pont de Bellford.",
+  "ja": "5つの惑星に、5つの輪。Verdanceからは、Bellfordの古い橋の銅が届いた。",
+  "pt_BR": "Cinco planetas, cinco anéis. Verdance mandou cobre da velha ponte de Bellford.",
+  "zh_CN": "五颗星球，五个圆环。Verdance 送来了 Bellford 老桥上的铜。"
+ },
+ "Cast the glass ring": {
+  "de": "Gieß den Glasring",
+  "es": "Funde el anillo de vidrio",
+  "fr": "Coule l'anneau de verre",
+  "ja": "ガラスの輪を鋳る",
+  "pt_BR": "Funda o anel de vidro",
+  "zh_CN": "铸造玻璃环"
+ },
+ "Pick only the crates with the sun on them. Keep the heat low.": {
+  "de": "Nimm nur die Kisten mit der Sonne darauf. Halt die Hitze niedrig.",
+  "es": "Elige solo las cajas con el sol. Mantén el fuego bajo.",
+  "fr": "Prends seulement les caisses marquées d'un soleil. Garde un feu doux.",
+  "ja": "太陽の印の箱だけを選ぼう。火は弱めに。",
+  "pt_BR": "Pegue só as caixas com o sol. Mantenha o fogo baixo.",
+  "zh_CN": "只挑印着太阳的箱子。火要小。"
+ },
+ "Ochre sent broken mirrors. OH-7 brought them to the pad himself, he says.": {
+  "de": "Ochre hat zerbrochene Spiegel geschickt. OH-7 hat sie selbst zum Startplatz gebracht, sagt er.",
+  "es": "Ochre ha enviado espejos rotos. OH-7 los llevó él mismo a la plataforma, según dice.",
+  "fr": "Ochre a envoyé des miroirs brisés. OH-7 les a apportés lui-même à l'aire de lancement, à ce qu'il dit.",
+  "ja": "Ochreからは割れた鏡。OH-7が自分で発着場まで運んだんだって。",
+  "pt_BR": "Ochre mandou espelhos quebrados. O próprio OH-7 os levou até a plataforma, ele diz.",
+  "zh_CN": "Ochre 送来了碎镜子。OH-7 说，是他亲自运到发射台的。"
+ },
+ "Cast the bronze ring": {
+  "de": "Gieß den Bronzering",
+  "es": "Funde el anillo de bronce",
+  "fr": "Coule l'anneau de bronze",
+  "ja": "青銅の輪を鋳る",
+  "pt_BR": "Funda o anel de bronze",
+  "zh_CN": "铸造青铜环"
+ },
+ "Three crates of copper and one of tin make bronze.": {
+  "de": "Drei Kisten Kupfer und eine Kiste Zinn ergeben Bronze.",
+  "es": "Tres cajas de cobre y una de estaño dan bronce.",
+  "fr": "Trois caisses de cuivre et une d'étain font du bronze.",
+  "ja": "銅3箱とすず1箱で、青銅になる。",
+  "pt_BR": "Três caixas de cobre e uma de estanho fazem bronze.",
+  "zh_CN": "三箱铜加一箱锡，就成了青铜。"
+ },
+ "This one is from Tidewell. It was a bell once. It can be heard again, in a way.": {
+  "de": "Der hier ist aus Tidewell. Er war mal eine Glocke. Jetzt kann man sie wieder hören, gewissermaßen.",
+  "es": "Este es de Tidewell. Antes era una campana. Ahora se la puede volver a oír, en cierto modo.",
+  "fr": "Celui-ci vient de Tidewell. C'était une cloche. On pourra de nouveau l'entendre, d'une certaine façon.",
+  "ja": "これはTidewellから。もとは鐘だったんだ。ある意味、またその音が聞ける。",
+  "pt_BR": "Este é de Tidewell. Já foi um sino. De certo modo, vai poder ser ouvido de novo.",
+  "zh_CN": "这一环来自 Tidewell。它从前是一口钟。换个方式，人们又能听见它了。"
+ },
+ "Cast the ring from Rime": {
+  "de": "Gieß den Ring von Rime",
+  "es": "Funde el anillo de Rime",
+  "fr": "Coule l'anneau de Rime",
+  "ja": "Rimeの輪を鋳る",
+  "pt_BR": "Funda o anel de Rime",
+  "zh_CN": "铸造 Rime 的圆环"
+ },
+ "Open the vents where the ring still glows, so it cools evenly.": {
+  "de": "Öffne die Klappen dort, wo der Ring noch glüht, damit er gleichmäßig abkühlt.",
+  "es": "Abre las rejillas donde el anillo aún brilla, para que se enfríe por igual.",
+  "fr": "Ouvre les évents là où l'anneau rougeoie encore, pour qu'il refroidisse partout pareil.",
+  "ja": "まだ赤く光っているところの通気口を開けて、むらなく冷やそう。",
+  "pt_BR": "Abra as aberturas onde o anel ainda brilha, para ele esfriar por igual.",
+  "zh_CN": "圆环哪里还红着，就打开哪里的通风口，让它均匀冷却。"
+ },
+ "Rime sent a length of cold pipe. Anvil took their heat for years. They sent it anyway.": {
+  "de": "Rime hat ein Stück kaltes Rohr geschickt. Anvil hat jahrelang ihre Wärme genommen. Sie haben es trotzdem geschickt.",
+  "es": "Rime ha enviado un trozo de tubo frío. Anvil se llevó su calor durante años. Lo han enviado de todas formas.",
+  "fr": "Rime a envoyé un bout de tuyau froid. Anvil leur a pris leur chaleur pendant des années. Ils l'ont envoyé quand même.",
+  "ja": "Rimeからは、冷えたパイプが1本。Anvilは長年、あそこの熱を奪ってきた。それでも送ってくれたんだ。",
+  "pt_BR": "Rime mandou um pedaço de cano frio. Anvil tirou o calor deles por anos. Mandaram mesmo assim.",
+  "zh_CN": "Rime 送来了一截冷管子。Anvil 夺走他们的热量那么多年，他们还是送来了。"
+ },
+ "Cast the steel ring": {
+  "de": "Gieß den Stahlring",
+  "es": "Funde el anillo de acero",
+  "fr": "Coule l'anneau d'acier",
+  "ja": "鋼の輪を鋳る",
+  "pt_BR": "Funda o anel de aço",
+  "zh_CN": "铸造钢环"
+ },
+ "The big mould turns while you pour. Follow it round.": {
+  "de": "Die große Form dreht sich, während du gießt. Geh mit.",
+  "es": "El molde grande gira mientras viertes. Síguelo.",
+  "fr": "Le grand moule tourne pendant que tu verses. Suis-le.",
+  "ja": "大きな型は、注いでいるあいだも回る。ついていこう。",
+  "pt_BR": "O molde grande gira enquanto você despeja. Acompanhe-o.",
+  "zh_CN": "浇注时大模具会转动。跟着它走。"
+ },
+ "The last ring is Anvil's own. The furnace that never went out can do some good.": {
+  "de": "Der letzte Ring ist von Anvil selbst. Der Ofen, der nie ausging, kann mal etwas Gutes tun.",
+  "es": "El último anillo es del propio Anvil. El horno que nunca se apagó puede hacer algo bueno.",
+  "fr": "Le dernier anneau est celui d'Anvil. Le four qui ne s'est jamais éteint peut enfin faire du bien.",
+  "ja": "最後の輪は、Anvil自身のもの。一度も消えなかった炉が、いいことに使えるんだ。",
+  "pt_BR": "O último anel é do próprio Anvil. O forno que nunca se apagou pode fazer algo de bom.",
+  "zh_CN": "最后一环是 Anvil 自己的。那座从未熄灭的炉子，也能做点好事了。"
+ },
+ "Light the home light": {
+  "de": "Zünde das Heimatlicht an",
+  "es": "Enciende la luz del hogar",
+  "fr": "Allume la lumière du retour",
+  "ja": "帰り道の明かりをともす",
+  "pt_BR": "Acenda a luz de casa",
+  "zh_CN": "点亮归家灯"
+ },
+ "Set the lamp on the mast, then throw the switch.": {
+  "de": "Setz die Lampe auf den Mast und leg dann den Schalter um.",
+  "es": "Pon la lámpara en el mástil y acciona el interruptor.",
+  "fr": "Pose la lampe sur le mât, puis actionne l'interrupteur.",
+  "ja": "ランプをマストにつけて、スイッチを入れよう。",
+  "pt_BR": "Coloque a lâmpada no mastro e ligue o interruptor.",
+  "zh_CN": "把灯装上桅杆，然后合上开关。"
+ },
+ "Five rings on one mast. All it needs is a lamp.": {
+  "de": "Fünf Ringe an einem Mast. Jetzt fehlt nur noch eine Lampe.",
+  "es": "Cinco anillos en un mástil. Solo falta una lámpara.",
+  "fr": "Cinq anneaux sur un mât. Il ne manque plus qu'une lampe.",
+  "ja": "1本のマストに5つの輪。あとはランプだけだ。",
+  "pt_BR": "Cinco anéis em um mastro. Só falta uma lâmpada.",
+  "zh_CN": "一根桅杆，五个圆环。只差一盏灯了。"
+ }
+}

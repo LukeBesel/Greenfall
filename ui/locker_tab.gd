@@ -1,31 +1,40 @@
 extends Button
-## Labels only. Dim tabs are locked.
+## One tab of the Locker. A locked one carries a small lock and its tooltip says what opens it; it
+## takes the focus, so a controller gets that tip too, but it never opens.
 
-const WIDTH: float = 92.0
+const WIDTH: float = 100.0
+const LOCK_W: float = 24.0
+
+var _locked := false
 
 
-func _init(id: String, title: String, available: bool) -> void:
+func _init(id: String, title: String, available: bool, why := "") -> void:
 	set_meta("who", id)
 	text = title
-	disabled = not available
-	focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
+	_locked = not available
+	disabled = _locked
+	if _locked:
+		tooltip_text = why if why != "" else TranslationServer.translate("Locked")
 	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	custom_minimum_size = Vector2(WIDTH, 34)
-	add_theme_font_override("font", Inst.strong())
+	size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	custom_minimum_size = Vector2(WIDTH, 38)
 	add_theme_font_size_override("font_size", 16)
-	add_theme_color_override("font_disabled_color", Inst.MUTED)
-	add_theme_constant_override("outline_size", 0)
+	add_theme_color_override("font_disabled_color", Inst.DIM)
 	mark_selected(false)
 
 
 func mark_selected(on: bool) -> void:
 	Inst.tab(self, on)
-	add_theme_stylebox_override("disabled", Inst.box(Color("08141eb8"), Inst.LINE, 1, 6))
-	add_theme_stylebox_override("pressed", get_theme_stylebox("hover"))
-	for state: String in ["normal", "hover", "disabled"]:
+	add_theme_stylebox_override("disabled", Inst.box(Color(Inst.GRAPHITE, 0.4), Color(Inst.ICE, 0.08), 1, 6))
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		var plate := get_theme_stylebox(state) as StyleBoxFlat
-		plate.content_margin_left = 6
-		plate.content_margin_right = 6
+		plate.content_margin_left = LOCK_W if _locked else 8.0
+		plate.content_margin_right = 8
 		plate.content_margin_top = 4
 		plate.content_margin_bottom = 4
-	queue_redraw()
+
+
+func _draw() -> void:
+	if _locked:
+		draw_set_transform(Vector2(14, size.y * 0.5), 0.0, Vector2.ONE * 0.75)
+		HoloFrame.draw_lock(self, Vector2.ZERO)

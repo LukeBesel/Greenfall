@@ -75,11 +75,11 @@ const TOAST_KINDS: Dictionary = {
 ## (_still_true). They arrive as info, hint or story like any other line, and used to wait behind the
 ## rest of a burst until they were dropped. A sender may also use the kind "warn" itself.
 const WARNINGS: Dictionary = {
-	"%s is stuck in sand! Open Juno’s map and walk to Help.": "stuck",
-	"%s is stuck in mud! Open Juno’s map and walk to Help.": "stuck",
+	"%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.": "stuck",
+	"%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.": "stuck",
 	"%s has the hiccups. Walk over and press {interact}.": "hiccup",
-	"Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
-	"Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
+	"Too hot. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
+	"Too cold. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
 }
 ## A warning without a check of its own is dropped after this long.
 const WARN_STALE_S: float = 45.0
@@ -650,9 +650,22 @@ func _live_radio() -> bool:
 	return picker != null and picker.is_open
 
 
+## The Codex hides the layers under it itself, but not one that a page before it (Juno's music) had
+## hidden already: that one came back over the open page.
+func _codex_up() -> bool:
+	var book := world.get("codex") as CodexScreen if world else null
+	return book != null and book.is_open
+
+
+## The screen that closed lay over another one, which is still open.
+func _covered() -> bool:
+	var hud := world.get("hud") as HUD if world else null
+	return hud != null and hud.covered()
+
+
 func _check_under_screen(open: bool) -> void:
 	var was: bool = _under_screen
-	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio())
+	_under_screen = is_inside_tree() and ((get_tree().paused if open else _covered()) or _live_radio() or _codex_up())
 	if _under_screen:
 		visible = false
 	elif was:
@@ -1217,6 +1230,9 @@ func _place(_delta: float) -> void:
 		var hud := world.get("hud") as HUD if world else null
 		if hud and hud.now_playing.is_visible_in_tree():
 			receiver = message_with_music(view.size,receiver,sz,hud.now_playing.get_global_rect())
+		var map := world.get_node_or_null("SphereCommand") as SphereCommand if world else null
+		if map and map.overlay and SphereCommand.open_in(world):
+			receiver = clear_of_cards(view.size, receiver, sz, map.overlay.panels)
 		_mc.position = receiver.round()
 
 
@@ -1229,6 +1245,21 @@ static func message_with_music(view: Vector2, origin: Vector2, panel: Vector2, d
 	if middle.x+panel.x <= view.x-HudReadable.SAFE and middle.y >= view.y-152.0 and deck.end.y >= view.y-40:
 		return middle
 	return avoid_player(origin,panel,deck)
+
+
+## The robots' map has its own card where the bar goes on a small screen. The tool dock is away
+## there, so the bar takes the bottom row: in the corner, or beside the card if that reaches down to it.
+static func clear_of_cards(view: Vector2, origin: Vector2, panel: Vector2, cards: Array[Dictionary]) -> Vector2:
+	var low := view.y - HudReadable.SAFE - panel.y
+	var spots: Array[Vector2] = [origin, Vector2(HudReadable.SAFE, low)]
+	for c: Dictionary in cards:
+		spots.append(Vector2((c["rect"] as Rect2).end.x + 12.0, low))
+	spots.append(Vector2(view.x - HudReadable.SAFE - panel.x, low))
+	for at: Vector2 in spots:
+		var box := Rect2(at, panel)
+		if box.end.x <= view.x - 8.0 and not cards.any(func(c: Dictionary) -> bool: return box.grow(6.0).intersects(c["rect"])):
+			return at
+	return origin
 
 
 static func avoid_player(origin: Vector2, panel: Vector2, deck: Rect2) -> Vector2:

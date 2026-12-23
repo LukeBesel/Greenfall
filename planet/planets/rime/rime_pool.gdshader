@@ -76,7 +76,7 @@ void fragment() {
 		rim = mix(rim, vec3(0.77, 0.84, 0.89), smoothstep(0.84, 1.0, edge));
 		vec3 wcol = mix(deep * 0.34, shallow * 0.74, smoothstep(0.14, 0.74, edge));
 		wcol *= 0.78 + 0.22 * fault + 0.08 * grit;
-		col = mix(frozen, mix(rim, wcol, water), t);
+		col = mix(col, mix(rim, wcol, water), t);
 		vec2 vent = metres - vec2(0.55, -0.38);
 		float wave = sin(length(vent) * 9.0 - TIME * 2.1 + 1.4 * fault);
 		vec2 drift = vec2(vnoise(metres * 2.3 + TIME * vec2(0.31, 0.12)),

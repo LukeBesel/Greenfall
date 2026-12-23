@@ -386,7 +386,7 @@ static func secret_hint(id: String) -> String:
 		return ""
 	var flag := str(song(id)["secret"])
 	if secret_earned(id):
-		return TranslationServer.translate("Hidden CD! Find Sunbaked by the landing pad.") if not first_cd_found() else ""
+		return TranslationServer.translate("To get this CD, first find Sunbaked by the landing pad.") if not first_cd_found() else ""
 	match flag:
 		"jukebox_encore":
 			if bool(GameState.flags.get("egg_jukebox", false)):
@@ -476,10 +476,10 @@ static func credit(id: String) -> String:
 	return TranslationServer.translate("by %s, from %s") % [who, planet_name(home(id))]
 
 
-## The planet whose rubble holds the CD, for the lists. While the other planets are closed the
-## first CD counts as found where it lies (data/songs.json first_cd.planet: by the start pad).
+## The planet whose rubble holds the CD, for the lists. The first CD counts as found where it lies
+## (data/songs.json first_cd.planet: by the start pad), whichever planet its band comes from.
 static func where_found(id: String) -> String:
-	if OnePlanet.on() and id == first_cd_id():
+	if id == first_cd_id():
 		return str(first_cd_cfg().get("planet", found_on(id)))
 	return found_on(id)
 
@@ -766,8 +766,11 @@ static func first_cd_text(id: String, deck: Node = director()) -> String:
 	var credits := [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
 	var heading := TranslationServer.translate("New CD: %s by %s") % credits
 	if first_cd_playing(id, deck):
-		heading = TranslationServer.translate("New CD found – playing now!") + "\n" + TranslationServer.translate("%s by %s") % credits
-	return heading + "\n" + TranslationServer.translate("A song from before the disaster! Juno can play your CDs.") + "\n" + TranslationServer.translate("Replay or switch songs") + ("\n" if Settings.last_input_pad else "  ") + receiver_control()
+		heading = TranslationServer.translate("New CD found, playing now!") + "\n" + TranslationServer.translate("%s by %s") % credits
+	# The first CD can turn up minutes before Juno does: no word of him until he is on Lumi's shoulder.
+	var about := TranslationServer.translate("A song from three hundred years ago! Juno can play your CDs.") if Glim.is_found() \
+		else TranslationServer.translate("A song from three hundred years ago!")
+	return heading + "\n" + about + "\n" + TranslationServer.translate("Replay or switch songs") + ("\n" if Settings.last_input_pad else "  ") + receiver_control()
 
 
 ## A save made before the first-CD rule: one that has been played (a clean hex, or the songs it

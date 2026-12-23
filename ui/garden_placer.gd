@@ -4,7 +4,7 @@ extends CanvasLayer
 ## Opens from Juno's tabs or Pause > Garden Mode. While open Lumi stands still,
 ## the camera follows a cursor that the move stick / WASD slides over the ground, and a ghost of
 ## the selected decoration shows where it would go (green = fits, red = it doesn't, with why).
-##   Place: interact (E / A)      Rotate: cube (C / X)      Previous / next: 2 / 3, D-pad left / right
+##   Place: interact (E / A)      Rotate: cube (C / X)      Previous / next: mouse wheel, 2 / 3, D-pad left / right
 ##   Pick up (to move it) or remove: scoop (LMB, X / RT)      Leave: drop (Q / B) or pause
 ## A picked-up decoration is refunded and selected, so placing it again moves it for free.
 
@@ -32,7 +32,10 @@ var _title: Label
 var _name: Label
 var _info: Label
 var _reason: Label
-var _hint: Label
+var _count: Label
+var _charm: Label
+var _price: BenchKit.CostRow
+var _swipe: float = 0.0
 var _cam_target: Node3D
 var _cam_dist: float = 6.2
 var _cam_pitch: float = -0.3
@@ -48,7 +51,6 @@ func _ready() -> void:
 	_tile_mat.albedo_color = Color(0.7, 1.0, 0.75, 0.28)
 	_tile_mat.no_depth_test = false
 	_build_ui()
-	_root.visible = false
 
 
 static func _ghost_material(c: Color) -> StandardMaterial3D:
@@ -60,39 +62,65 @@ static func _ghost_material(c: Color) -> StandardMaterial3D:
 	return m
 
 
+## Built again on every opening, in the language of that moment.
 func _build_ui() -> void:
+	if _root:
+		_root.queue_free()
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = UITheme.get_theme()
+	_root.visible = false
 	add_child(_root)
-	var top := PanelContainer.new()
-	top.add_theme_stylebox_override("panel", Inst.panel(12))
-	top.position = Vector2(24, 22)
-	_root.add_child(top)
-	_title = UITheme.label("", 15, UITheme.GREEN)
-	top.add_child(_title)
-	# Under the title: at the bottom it lay over Lumi and the subtitles, and a taller text ran off
-	# the screen.
-	var info := PanelContainer.new()
-	info.add_theme_stylebox_override("panel", Inst.panel(14))
-	info.position = Vector2(24, 80)
-	info.custom_minimum_size.x = 400
-	_root.add_child(info)
+	# One panel at the top left: at the bottom it lay over Lumi and the subtitles.
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Inst.panel(16))
+	panel.position = Vector2(24, 24)
+	panel.custom_minimum_size.x = 400
+	_root.add_child(panel)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
-	info.add_child(vb)
-	_name = UITheme.label("", 20, UITheme.CREAM)
-	vb.add_child(_name)
-	_info = UITheme.label("", 13, UITheme.MUTED)
+	vb.add_theme_constant_override("separation", 8)
+	panel.add_child(vb)
+	vb.add_child(Inst.header(tr("Garden Mode")))
+	_title = Inst.text("", 14, UITheme.MUTED)
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(_title)
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.12), 1, 12))
+	vb.add_child(card)
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 4)
+	card.add_child(cv)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 12)
+	cv.add_child(line)
+	_name = Inst.text("", 18, UITheme.CREAM, UITheme.face("semibold"))
+	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.add_child(_name)
+	_count = Inst.text("", 14, UITheme.MUTED)
+	line.add_child(_count)
+	_info = Inst.text("", 15, UITheme.MUTED)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(_info)
-	_reason = UITheme.label("", 13, UITheme.GOLD)
+	cv.add_child(_info)
+	var pay := HBoxContainer.new()
+	pay.add_theme_constant_override("separation", 16)
+	cv.add_child(pay)
+	_price = BenchKit.CostRow.new(20, 16)
+	pay.add_child(_price)
+	_charm = Inst.text("", 15, UITheme.GREEN)
+	pay.add_child(_charm)
+	_reason = Inst.text("", 15, UITheme.GOLD)
 	_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_reason)
-	_hint = UITheme.label("", 12, UITheme.MUTED)
-	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(_hint)
+	# In the order they are needed: choose, turn, put down, take away, leave.
+	var keys := HFlowContainer.new()
+	keys.add_theme_constant_override("h_separation", 20)
+	keys.add_theme_constant_override("v_separation", 6)
+	vb.add_child(keys)
+	for k: String in [tr("{@move}  move"), tr("[k]{kbd:@look} scroll to change item[/k][p]{tool_plant}{tool_water}  change item[/p]"), tr("{cube}  turn"),
+			tr("{interact}  place"), tr("{scoop}  pick up"), tr("{ui_cancel}  done")]:
+		keys.add_child(PromptLabel.new(k, 14, UITheme.CREAM))
 
 
 func type_id() -> String:
@@ -144,6 +172,7 @@ func open() -> bool:
 	cam.set("target", _cursor)
 	cam.set("distance", 8.5)
 	cam.set("pitch", -0.62)
+	_build_ui()
 	_root.visible = true
 	if world.get("hud") != null:
 		world.hud.visible = false  # a clean view of the garden: only the placement panel
@@ -241,16 +270,18 @@ func _refresh() -> void:
 	_draw_tiles(t, why == "")
 	var d: Dictionary = Decor.def(t)
 	var ids: Array[String] = Decor.type_ids()
-	_name.text = "%s   %d / %d" % [tr(str(d.get("name", t))), sel % ids.size() + 1, ids.size()]
-	_info.text = "%s\n%s   ·   %s" % [tr(str(d.get("desc", ""))), Decor.cost_text(t), tr("charm +%.1f") % float(d.get("charm", 0.0))]
+	_name.text = tr(str(d.get("name", t)))
+	_count.text = "%d / %d" % [wrapi(sel, 0, ids.size()) + 1, ids.size()]
+	_info.text = tr(str(d.get("desc", "")))
+	_price.set_cost(Decor.cost(t))
+	_charm.text = tr("charm +%.1f") % float(d.get("charm", 0.0))
 	var under: int = decor.item_at(cell)
 	if under >= 0:
-		_reason.text = tr("%s here: %s to pick it up") % [tr(str(Decor.def(str(decor.items[under]["t"])).get("name", ""))), Settings.glyph("scoop")]
+		_reason.text = tr("Here: %s") % tr(str(Decor.def(str(decor.items[under]["t"])).get("name", "")))
 	else:
 		_reason.text = why if why != "" else buy
-	_title.text = tr("GARDEN MODE   ·   Charm %.1f   ·   +%.1f%% plant growth here") % [decor.charm(), Decor.charm_bonus(decor.charm()) * 100.0]
-	_hint.text = tr("[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done") % [Settings.glyph("interact"), Settings.glyph("cube"),
-		Settings.glyph("tool_plant"), Settings.glyph("tool_water"), Settings.glyph("scoop"), Settings.glyph("drop")]
+	_reason.visible = _reason.text != ""
+	_title.text = tr("Charm %.1f. Plants here grow %.1f%% faster.") % [decor.charm(), Decor.charm_bonus(decor.charm()) * 100.0]
 
 
 func _draw_tiles(t: String, ok: bool) -> void:
@@ -311,6 +342,29 @@ func pick_up() -> bool:
 	return true
 
 
+func _step(by: int) -> void:
+	sel = wrapi(sel + by, 0, Decor.type_ids().size())
+	Audio.play("click", 1.0, -8.0)
+	_refresh()
+
+
+## The wheel (two fingers on a trackpad) goes through the decorations, before the camera zooms on it.
+func _input(event: InputEvent) -> void:
+	if not is_open or get_tree().paused:
+		return
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if event.is_pressed():
+			_step(1 if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
+	elif event is InputEventPanGesture:
+		_swipe += (event as InputEventPanGesture).delta.y
+		if absf(_swipe) >= 2.0:
+			_step(1 if _swipe > 0.0 else -1)
+			_swipe = 0.0
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
@@ -322,13 +376,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		Audio.play("click", 1.3, -8.0)
 		_refresh()
 	elif event.is_action_pressed("tool_water"):
-		sel = wrapi(sel + 1, 0, Decor.type_ids().size())
-		Audio.play("click", 1.0, -8.0)
-		_refresh()
+		_step(1)
 	elif event.is_action_pressed("tool_plant"):
-		sel = wrapi(sel - 1, 0, Decor.type_ids().size())
-		Audio.play("click", 1.0, -8.0)
-		_refresh()
+		_step(-1)
 	elif event.is_action_pressed("scoop"):
 		pick_up()
 	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):

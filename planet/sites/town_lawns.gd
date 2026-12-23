@@ -3,6 +3,7 @@ extends Node3D
 ## border flowers. Individual plants, tree pits and garden saves stay independent.
 
 const TURF := preload("res://art/shaders/town_turf.gdshader")
+const TownGardens := preload("res://planet/sites/town_gardens.gd")
 const PATH_HALF := 1.2
 const DOOR_CLEAR := 1.65
 const VERGE_WIDTH := 0.48
@@ -22,12 +23,17 @@ var _ctx: Dictionary
 var _queue: Array[Vector2i] = []
 var _growing: Dictionary[Vector2i, Plot] = {}
 var _plots: Dictionary[Vector2i, Plot] = {}
+var _gardens: Dictionary[Vector2i, Node3D] = {}
+var _rising: Dictionary[Vector2i, Node3D] = {}  # gardens that come up with their block's repair
+var _petals: int = 0
+var _garden_root: Node3D
 
 
 static func attach(vs: VerdanceSite, tl: TownLife) -> Node3D:
-	var old := vs.get_node_or_null("TownLawns")
-	if old:
-		old.free()
+	for nm: String in ["TownLawns", "TownGardens"]:
+		var old := vs.get_node_or_null(nm)
+		if old:
+			old.free()
 	if not tl or not vs.layout or vs.layout.wild or DevHooks.has("town-green-off"):
 		return null
 	var lawns: Node3D = new()
@@ -59,7 +65,12 @@ func _changed(key: Vector2i, repaired: bool) -> void:
 		if _plots.has(key):
 			_plots[key].free()
 			_plots.erase(key)
-	elif key != Vector2i.ZERO and not _plots.has(key) and not _queue.has(key):
+		if _gardens.has(key):
+			_petals -= 1 if _gardens[key].has_node(^"Petals") else 0
+			_gardens[key].free()
+			_gardens.erase(key)
+			_rising.erase(key)
+	elif key != Vector2i.ZERO and not _plots.has(key) and not _gardens.has(key) and not _queue.has(key):
 		_queue.append(key)
 		set_process(true)
 
@@ -85,7 +96,13 @@ func _process(_delta: float) -> void:
 			turf.canopy.scale.y = maxf(0.01, smoothstep(0.72, 1.0, amount))
 		if amount >= 1.0:
 			_growing.erase(key)
-	if _queue.is_empty() and _growing.is_empty():
+	for key: Vector2i in _rising.keys():
+		var amount := life.repair_mix(key)
+		_rising[key].visible = amount > 0.6
+		_rising[key].scale.y = maxf(0.01, smoothstep(0.6, 1.0, amount))
+		if amount >= 1.0:
+			_rising.erase(key)
+	if _queue.is_empty() and _growing.is_empty() and _rising.is_empty():
 		set_process(false)
 
 
@@ -177,8 +194,17 @@ static func plan(vs: VerdanceSite, key: Vector2i, ctx: Dictionary, court: Rect2 
 		var bed := Rect2(center + corner * PATH_HALF, corner * (edge - PATH_HALF)).abs()
 		for mask: Rect2 in masks:
 			bed = _trim(bed, mask)
-		if bed.size.x >= 1.7 and bed.size.y >= 1.7 and _dry(vs, bed):
-			beds.append(bed)
+		if bed.size.x >= 1.7 and bed.size.y >= 1.7:
+			# The lane to the next base cuts some lots: what is left of a corner still gets its green.
+			for k: int in 3:
+				if _dry(vs, bed):
+					beds.append(bed)
+					break
+				if not block["buildings"].is_empty() or minf(bed.size.x, bed.size.y) * 0.72 < 2.6:
+					break
+				var far := bed.get_center() + corner * bed.size * 0.5
+				var less := bed.size * 0.72
+				bed = Rect2(far - corner * less, corner * less).abs()
 	if not beds.is_empty() or block["type"] != CityLayout.Block.BUILDINGS:
 		return beds
 
@@ -350,9 +376,19 @@ func _build(key: Vector2i) -> void:
 	if _ctx.is_empty():
 		_ctx = TownGreen.context_of(site)
 	var beds := plan(site, key, _ctx, life.edge_courts.get(key, Rect2()))
+	var top := Garden.PLATE_TOP + 0.02 if plated(site, key) else 0.047
+	var garden: Node3D = TownGardens.build(site, key, beds, top, _ctx, _petals < TownGardens.PETALS)
+	if garden:
+		_petals += 1 if garden.has_node(^"Petals") else 0
+		if not is_instance_valid(_garden_root):
+			_garden_root = Node3D.new()
+			_garden_root.name = "TownGardens"
+			site.add_child(_garden_root)
+		_garden_root.add_child(garden)
+		_gardens[key] = garden
+		_rising[key] = garden
 	if beds.is_empty():
 		return
-	var top := Garden.PLATE_TOP + 0.02 if plated(site, key) else 0.047
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var offset := 0

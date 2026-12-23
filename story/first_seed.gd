@@ -16,7 +16,7 @@ const LINES: Array[Array] = [
 	["Wait. Hold it up to the light.", 3.5],
 	["A seed tin! The Settlers left it here, long ago.", 4.5],
 	["Nothing grows here on its own any more. Somebody has to plant it.", 5.0],
-	["That somebody is you, Lumi. Small. Stubborn. Perfect.", 4.5],
+	["That somebody is you, Lumi. You kept our garden alive.", 4.5],
 	["Find clean ground. Plant the seed. Then water it.", 5.0],
 ]
 # l10n:end
@@ -210,7 +210,7 @@ func take_tin() -> void:
 	_tin.visible = false
 	var cfg: Dictionary = world.garden.cfg.get("first_seed", {})
 	_cinematic()
-	await get_tree().create_timer(_total_time() + 1.0).timeout
+	await StoryScene.wait(self, _total_time() + 1.0)
 	GameState.flags["seeds_unlocked"] = true
 	GameState.add_currency("seeds", BigNum.from_float(float(cfg.get("seeds_given", 1))))
 	world.patch.water = world.patch.water_cap()
@@ -262,7 +262,7 @@ func _cinematic() -> void:
 		cam.set("pitch", lerpf(-0.18, -0.42, v)), 0.0, 1.0, total)
 	for l: Array in LINES:
 		world.wren.line_started.emit(str(l[0]), 1)
-		await get_tree().create_timer(float(l[1])).timeout
+		await StoryScene.wait(self, float(l[1]))
 	for i: int in _bars.size():
 		var r: ColorRect = _bars[i]
 		var tw := create_tween()
@@ -308,7 +308,7 @@ func _sprout_moment(pos: Vector3) -> void:
 	Audio.play("chime", 0.7, -2.0)
 	Audio.play("fanfare", 0.8, -6.0)
 	world.wren.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
-	await get_tree().create_timer(4.5).timeout
+	await StoryScene.wait(self, 4.5)
 	world.wren.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
 	_card = ""  # [v7play]
 	EventBus.tutorial_changed.emit("")

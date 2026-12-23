@@ -125,6 +125,7 @@ var _parts_lbl: Label  # [money] the other two currencies, small, next to cubes
 var _seeds_lbl: Label
 var _tab_buttons: Array[Button] = []
 var _tab_row: Control  # hidden while there is only one tab to choose
+var _tab_hint: Control
 var _tab: String = "patch"
 var _refresh_t: float = 0.0
 var _trade_t: float = 0.0
@@ -188,10 +189,7 @@ func _ready() -> void:
 		var gap := Control.new()
 		gap.custom_minimum_size = Vector2(12, 0)
 		header.add_child(gap)
-	var close := Button.new()
-	Settings.bind_text(close, _close_text)  # [deck]
-	close.custom_minimum_size = Vector2(136, 34)
-	BenchKit.style_action(close, BenchKit.HOLO)
+	var close := CloseButton.new()
 	close.pressed.connect(close_screen)
 	_close_btn = close
 	header.add_child(close)
@@ -220,8 +218,9 @@ func _ready() -> void:
 		if fnt:
 			b.size_flags_stretch_ratio = maxf(1.0, (fnt.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x + 24.0) / 88.0)
 		_tab_buttons.append(b)
+	_tab_hint = PromptLabel.new("{ui_tab_prev}{ui_tab_next}", 14)  # [deck] a pad's bumpers; the keyboard's keys are not shown ones
+	tabs.add_child(_tab_hint)
 	_style_tabs()
-	tabs.add_child(PromptLabel.new("  {ui_tab_prev}{ui_tab_next}", 13))  # [deck] tab-switch glyphs
 	# [ui7] List tabs bring their own list + detail modules; the others sit on one glass page.
 	_list_host = VBoxContainer.new()
 	_list_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -355,6 +354,7 @@ func _populate() -> void:
 				ld.provider = func() -> Array: return _with_strips(BenchLists.research())
 				ld.categories = BenchLists.research_cats()
 				ld.counter = BenchLists.research_counter
+		ld.bench = true
 		ld.modules = true  # [ui7] list and detail float as their own glass modules
 		var tab := _tab
 		ld.acted.connect(func(id: String) -> void:
@@ -411,6 +411,7 @@ func _style_tabs() -> void:
 		Inst.tab(b, on)
 	# A machine's own screen has one list and no tabs ([v10pace]); a new workbench has one tab.
 	_tab_row.visible = solo == "" and shown > 1
+	_tab_hint.visible = Settings.last_input_pad
 
 
 ## Gives controller/keyboard players a focused control on every tab. The old tab's children are
@@ -471,7 +472,7 @@ func _first_focusable(root: Node, allow_disabled: bool) -> Control:
 
 
 func _relayout() -> void:
-	HoloFrame.fit_margins(_frame, _root.size)  # [ui7]
+	HoloFrame.fit_bench(_frame, _root.size)  # [ui7]
 	# Single-panel tabs fill the width; only card grids reflow.
 	if not _grid.get_children().any(func(c: Node) -> bool: return c is UpgradeCard or c is RobotCard):  # [ui7] every tab is one panel now
 		_grid.columns = 1
@@ -533,18 +534,12 @@ func _crew_tool_row(obj: Objectives) -> Array:
 	return ["patch", id] if tab_visible("patch", fleet.world) else []
 
 
-## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
-		_close_btn.text = _close_text()
-
-
-func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("open_globe")
+var _taps := TapGuard.new()
 
 
 func open_screen() -> void:
 	is_open = true
+	_taps.opened()
 	BenchLists.amount = 1
 	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
@@ -586,6 +581,9 @@ func open_screen() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _taps.takes(event):
+		get_viewport().set_input_as_handled()
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
 	if event.is_action_pressed("open_globe"):
@@ -631,7 +629,10 @@ func close_screen() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	# E opened a machine's own screen, which has no tabs for it to turn: it closes it too (a controller's
+	# A is E as well, and presses the focused button).
+	var opener: bool = solo != "" and event.is_action_pressed("interact") and not event.is_action("ui_accept")
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or opener:
 		close_screen()
 		get_viewport().set_input_as_handled()
 

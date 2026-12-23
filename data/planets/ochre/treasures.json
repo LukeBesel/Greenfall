@@ -1,0 +1,60 @@
+{
+  "_doc": "What people left at Ochre's later bases, one thing at each of sites 3 to 7 (Sam's three at sites 0 to 2 are in data/treasures.json). Same fields as there; owner = whose it was, for the label. kind = the model (story/things/ochre.gd). Text is English data; tr() at display.",
+  "treasures": [
+    {
+      "id": "peach_windmill",
+      "site": 3,
+      "kind": "peach_windmill",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The pump minder",
+      "name": "Peach Tin Windmill",
+      "note": "Made from two tins of peaches. If it ever stops turning, wake me up.",
+      "hint": "Under the trash at Bench Cut."
+    },
+    {
+      "id": "mirror_egg",
+      "site": 4,
+      "kind": "mirror_egg",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The mirror polisher",
+      "name": "Mirror-Fried Egg",
+      "note": "Mirror nineteen fries an egg in nine seconds. Ten is too many.",
+      "hint": "Under the trash at Mirror Field."
+    },
+    {
+      "id": "order_bell",
+      "site": 5,
+      "kind": "order_bell",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The truck stop's cook",
+      "name": "Order Bell",
+      "note": "One ding means food's up. The truck outside always flashed his lights. He never ate a thing.",
+      "hint": "Under the trash at Truck Stop OH-7."
+    },
+    {
+      "id": "furnace_clogs",
+      "site": 6,
+      "kind": "furnace_clogs",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "A furnace hand",
+      "name": "Furnace Clogs",
+      "note": "The floor melted our boots, so we wore wood. You could hear the whole shift walking home.",
+      "hint": "Under the trash at Slag Dunes."
+    },
+    {
+      "id": "rain_gauge",
+      "site": 7,
+      "kind": "rain_gauge",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The surveyor",
+      "name": "Rain Gauge",
+      "note": "Eleven years of nothing, then four drops. I drew a line so they'd believe me.",
+      "hint": "Under the trash at Sun-Glass Flats."
+    }
+  ]
+}

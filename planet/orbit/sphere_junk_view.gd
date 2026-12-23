@@ -37,6 +37,9 @@ var _where := PackedByteArray()    # pid -> 0 hidden, 1 near, 2 far
 var _slot := PackedInt32Array()    # pid -> index in its buffer
 var _grp := PackedInt32Array()     # pid -> group
 var _street_lift := PackedFloat32Array()  # cached visual offset in metres, INF until first draw
+var _lay := PackedVector3Array()   # a loose piece's ground as drawn: its slope (ZERO: as good as flat), x INF until first draw
+var _lay_up := PackedFloat32Array()  # and how much higher than its seat it is drawn for it (m)
+var _fans: Dictionary = {}         # cell -> its ground as drawn (_fan)
 var _streets: Dictionary = {}      # cell -> flat town and built walkways
 var _reseat: Array[int] = []       # visible cells that predated a streamed town
 var _band: Dictionary = {}         # shown cell -> 2 heavy band, 1 near, 0 far
@@ -196,6 +199,8 @@ func _grow_pid_arrays() -> void:
 		_slot.resize(n)
 		_grp.resize(n)
 		_street_lift.resize(n)
+		_lay.resize(n)
+		_lay_up.resize(n)
 		_vol0.resize(n)
 		_worn.resize(n)
 		for pid: int in range(old, n):
@@ -226,6 +231,7 @@ func _set_street(ids: PackedInt32Array, street: Dictionary, adding: bool) -> voi
 			_streets.erase(c)
 		else:
 			continue  # a replacement town is already on this pad
+		_fans.erase(c)
 		if _shown_cells.has(c):
 			_reseat.append(c)
 
@@ -258,6 +264,84 @@ func _street_offset(pid: int, g: int, xf: Transform3D) -> float:
 	return clampf(h + sink - overlap - drawn.position.y, 0.0, 0.12)
 
 
+const LAY_MAX_M: float = 0.15    # a piece further than this from the drawn ground does not lie on it
+const SUNK_M: float = 0.032      # the field's 20 mm and the shaders' 12
+const SUNK_SHARE: float = 0.35   # of its own height: the most of a thin thing that is under
+
+
+## The field seats a loose piece on the terrain's height, upright. The ground is drawn as triangles
+## of about five metres, up to 5 cm off that, and on a slope: a can hung over it, a wide box showed
+## air under one side, a keyboard lay wholly under. So it is drawn on the triangle under it,
+## leaning with it, and a thin thing keeps most of itself in sight. Worked out once a piece.
+func _lie(pid: int, g: int, xf: Transform3D) -> void:
+	_lay[pid] = Vector3.ZERO
+	_lay_up[pid] = 0.0
+	var c: int = sfield.piece_hex[pid]
+	if sfield.hex_water[c] != 0 or sfield.piece_embed[pid] > 0.0 or _street_lift[pid] > 0.0:
+		return
+	var d: Vector3 = xf.origin.normalized()
+	var ground: Plane = _face_under(c, d)
+	if ground.normal == Vector3.ZERO:
+		return
+	var up: float = ground.d / ground.normal.dot(d) - (sfield.piece_pos[pid].length() - sfield.piece_lift[pid])
+	if absf(up) > LAY_MAX_M:  # carried, thrown or on something else: not lying on the ground
+		return
+	var tall: float = (xf.basis.transposed() * d).abs().dot(_g_mm[g * 2].mesh.get_aabb().size)
+	_lay_up[pid] = up + maxf(0.0, SUNK_M - SUNK_SHARE * tall)
+	if ground.normal.dot(d) < 0.9998:
+		_lay[pid] = ground.normal
+
+
+## The triangle of the ground (SphereChunkJob, LOD 0) that direction `d` of cell `c` goes through.
+func _face_under(c: int, d: Vector3) -> Plane:
+	var grid: SphereGrid = sfield.grid
+	var fan: PackedVector3Array = _fans.get(c, PackedVector3Array())
+	if fan.is_empty():
+		if _fans.size() > 600:
+			_fans.clear()
+		fan = _fan(c)
+		_fans[c] = fan
+	var ctr: Vector3 = grid.centers[c]
+	var k: int = grid.nbr_count[c]
+	for i: int in k:
+		var j: int = (i + 1) % k
+		var w: Vector3 = Basis(ctr, grid.tri_center[grid.cell_tri[c * SphereGrid.MAX_N + i]], grid.tri_center[grid.cell_tri[c * SphereGrid.MAX_N + j]]).inverse() * d
+		if w.x < -0.001 or w.y < -0.001 or w.z < -0.001:
+			continue
+		var half: float = (w.x + w.y + w.z) * 0.5
+		var s0: Vector3 = fan[1 + i]
+		var s1: Vector3 = fan[1 + j]
+		var e: Vector3 = fan[1 + k * 2 + i]
+		var p: Plane
+		if w.x > half:
+			p = Plane(fan[0], s0, s1)
+		elif w.y > half:
+			p = Plane(s0, fan[1 + k + i], e)
+		elif w.z > half:
+			p = Plane(s1, e, fan[1 + k + j])
+		else:
+			p = Plane(s0, e, s1)
+		return p if p.normal.dot(d) > 0.0 else -p
+	return Plane(Vector3.ZERO, 0.0)
+
+
+## A cell's ground points: middle, half way to each corner, corners, middle of each edge.
+func _fan(c: int) -> PackedVector3Array:
+	var grid: SphereGrid = sfield.grid
+	var ctr: Vector3 = grid.centers[c]
+	var k: int = grid.nbr_count[c]
+	var out := PackedVector3Array()
+	out.resize(1 + k * 3)
+	out[0] = sfield.terrain.ground(ctr)
+	for i: int in k:
+		var a: Vector3 = grid.tri_center[grid.cell_tri[c * SphereGrid.MAX_N + i]]
+		var b: Vector3 = grid.tri_center[grid.cell_tri[c * SphereGrid.MAX_N + (i + 1) % k]]
+		out[1 + i] = sfield.terrain.ground(ctr + a)
+		out[1 + k + i] = sfield.terrain.ground(a)
+		out[1 + k * 2 + i] = sfield.terrain.ground(a + b)
+	return out
+
+
 ## [art3] Where a piece is DRAWN: its own transform, except a lying piece of a kit look, which is
 ## set down on the ground (the kit piece is not as deep as the model it stands in for) and, for a
 ## flat look (keyboard, paper), laid on its base again. The piece itself (SphereField) is untouched.
@@ -279,6 +363,15 @@ func _xf(pid: int, still: bool = false) -> Transform3D:
 		_street_lift[pid] = lift
 	if lift > 0.0:
 		xf.origin += xf.origin.normalized() * lift
+	if _lay[pid].x == INF:
+		_lie(pid, g, xf)
+	if _lay_up[pid] != 0.0:
+		xf.origin += xf.origin.normalized() * _lay_up[pid]
+	if _lay[pid] != Vector3.ZERO:  # leans about the point it stands on
+		var u: Vector3 = xf.origin.normalized()
+		var over: float = xf.origin.length() - (sfield.piece_pos[pid].length() - sfield.piece_lift[pid]) - _lay_up[pid]
+		var turn := Basis(Quaternion(u, _lay[pid]))
+		xf = Transform3D(turn * xf.basis, xf.origin + (_lay[pid] - u) * over)
 	if still:  # where it lies, without the tumble, dip or sinking it may be showing
 		var w: float = 1.0 - WEAR_SHRINK * _worn[pid]
 		return xf if w == 1.0 else _scaled_on_ground(xf, g, w, false)
@@ -856,6 +949,7 @@ func _dress(c: int) -> void:
 		if _grp[pid] < 0:
 			_grp[pid] = _group_for(model, sfield.piece_vol[pid], _loose_look(pid, key, offset))
 		_street_lift[pid] = lift
+		_lay[pid] = Vector3(INF, 0, 0)
 
 
 var _ahead: Dictionary = {}  # cell -> HeapSettle.Job: not drawn yet, its heaps being set down
@@ -1056,6 +1150,7 @@ func _reseat_piece(pid: int) -> void:
 	if pid >= _where.size() or _where[pid] == 0:
 		return
 	_street_lift[pid] = INF if _streets.has(sfield.piece_hex[pid]) else 0.0
+	_lay[pid] = Vector3(INF, 0, 0)
 	_set_xf(pid)
 
 
@@ -1320,7 +1415,7 @@ func _wall_is_clear(at: Transform3D, box: AABB, ko: YardKeepOut, near: Array, ow
 		var h: float = sfield.terrain.ground(d).length()
 		low = minf(low, h)
 		high = maxf(high, h)
-		if ko.blocks_local(ko.local(d)):
+		if ko.blocks_local(ko.local(d)) or ko.in_clear_box(d):
 			return false
 		for e: Array in near:
 			var lp: Vector3 = (e[0] as Transform3D) * (d * float(e[2]))

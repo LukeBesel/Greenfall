@@ -59,6 +59,8 @@ static func late_pace(planet_id: String) -> float:
 
 
 func _process(delta: float) -> void:
+	if Loader.active:  # as for the crews: nothing is cleaned or paid behind a loading screen
+		return
 	_t += delta
 	if _t < TICK_S:
 		GameState.orbit["keep_t"] = _t  # [opus O157]
@@ -77,7 +79,7 @@ func _process(delta: float) -> void:
 	for i: int in sm.sites.size():
 		if sm.built[i] == 0 or i == sm.nearest or (i == 0 and not home_too) or i >= sm.regions.size():
 			continue
-		var robots: int = int(sites.purpose.crew_summary(i).get("robots", 0)) if sites.purpose else 0
+		var robots: int = sites.purpose.robots_at(i) if sites.purpose else 0
 		var owed: float = float(_acc.get(i, 0.0)) + rate(sm.levels[i] if i < sm.levels.size() else 1, robots, c) * late * dt / 60.0
 		var n: int = int(owed)
 		_acc[i] = owed - float(n)

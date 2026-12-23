@@ -489,7 +489,7 @@ static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 		if ob.situation.contains("scale"):
 			break
 	var bt: Variant = ob.waypoint_target()
-	_check(ob.situation == TranslationServer.translate("Carry your bale to this base's scale by its bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
+	_check(ob.situation == TranslationServer.translate("Carry your bale to the scale by this base's bin.") and bt is Vector3 and (bt as Vector3).distance_to(dep.global_position) < 1.5,
 		"carrying a bale here: the card says '%s', the beam stands %s m from this base's scale" % [ob.situation, "%.1f" % (bt as Vector3).distance_to(dep.global_position) if bt is Vector3 else "nowhere,"])
 	var c0: float = GameState.get_currency("cubes").to_float()
 	var sold0: int = dep.cashed
@@ -587,6 +587,8 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 	await _tap(tree, "interact")
 	await _frames(tree, 4)
 	EventBus.currency_changed.disconnect(hold_b)
+	if not _said("needs"):
+		_press_report(so, p)
 	_check(not FarYard.is_built(site, id) and _said("needs"), "E without the price: not built, a line why (%s)" % _quote("needs"))
 	_set_money(maxf(float(keep[0]), float(cost.get("cubes", 0)) + 20.0), maxf(float(keep[1]), float(cost.get("parts", 0)) + 2.0))
 	var paid: Array = [0.0]  # the cubes taken in one go (the base's own income keeps coming in)
@@ -597,10 +599,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 			last[0] = amt.to_float()
 	EventBus.currency_changed.connect(watch)
 	_toasts.clear()
+	var first: bool = not Once.done("far_built")  # only the first build away from home says so
 	await _tap(tree, "interact")
 	await _wait(tree, 1.5)
 	EventBus.currency_changed.disconnect(watch)
-	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built"),
+	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built") == first,
 		"E with the price builds it there and takes the price (%.0f cubes; %s)" % [float(paid[0]), _quote("Built")])
 	# The marking looks twice a game second (BuildSpot.CHECK_S). _wait above counts real seconds, in
 	# which a slow machine may run only a few frames, so give it up to 3 game seconds more.
@@ -620,6 +623,8 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 			await _tap(tree, "interact")
 			await _wait(tree, 1.0)
 			var up: UpgradesScreen = w.get("upgrades") as UpgradesScreen
+			if up == null or not up.is_open:
+				_press_report(so, p)
 			_check(up != null and up.is_open, "E at this base's workbench opens it (prompt '%s')" % pr)
 			if up and up.is_open:
 				await _tap(tree, "ui_cancel")
@@ -648,6 +653,9 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		var bpr: String = ia.prompt(p.global_position) if ia else ""
 		await _tap(tree, "interact")
 		await _wait(tree, 1.0)
+		if not bay.is_open() and bool((w.get("core_charge") as CoreCharge).get("_busy")):
+			await _tap(tree, "interact")  # a Bloom Core film began in the same moment and took the key: E again after it
+			await _wait(tree, 1.0)
 		_check(bpr.contains("Bot Bay") and bay.is_open() and str(bay.screen.get("_tab")) == "bots", "E at this base's Bot Bay opens its own screen (prompt '%s')" % bpr)
 		if not bay.is_open():
 			return
@@ -979,6 +987,7 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _home_check(so, before, shown, "before leaving")
 	await _fly_by_click(so, site, true)
 	await _wait(tree, 6.0)  # long enough for a far town to be dropped
+	await _bin_spot(so, site)  # the card asks for the trash bin before it names a hex
 	# [v10base] Bales pressed here stay here (they used to rain onto Lumi after a flight or a Continue).
 	var p: Patch = w.get("patch") as Patch
 	for k: int in 12:
@@ -1954,6 +1963,7 @@ static func _at_outpost(so: SliceOrbit, site: int) -> int:
 	var o3: Vector3 = (ops.items[k].anchor if ops.items[k].anchor else ops.items[k]).global_position
 	_stand(so, p, o3 + SphereGrid.frame(o3.normalized()).x * 1.2, o3)
 	await _frames(w.get_tree(), 6)
+	await _wait(w.get_tree(), 0.2)  # his prompt is kept for 0.05 s (Patch.ANSWER_EVERY_S): the last place's would still show
 	return k
 
 
@@ -2193,10 +2203,12 @@ static func _frames(tree: SceneTree, n: int) -> void:
 
 
 static func _event(action: String) -> InputEvent:
-	var pad: bool = DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
+	var pad: bool = PadOnly.on or DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
-			return ev.duplicate()
+			var e: InputEvent = ev.duplicate()
+			e.device = PadOnly.device
+			return e
 		if not pad and (ev is InputEventMouseButton or ev is InputEventKey):
 			return ev.duplicate()
 	return null
@@ -2216,6 +2228,8 @@ static func _send(action: String, down: bool) -> void:
 	elif ev is InputEventJoypadMotion:
 		var jm: InputEventJoypadMotion = ev
 		jm.axis_value = (1.0 if jm.axis_value >= 0.0 else -1.0) if down else 0.0
+	if PadOnly.on and down:
+		PadOnly.count(_event(action))
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
 
@@ -2280,11 +2294,22 @@ static func _wait_beat(tree: SceneTree) -> void:
 static func _tap(tree: SceneTree, action: String) -> void:
 	if not action.begins_with("ui_"):
 		await _wait_beat(tree)
+	if InputGuard.away:  # another run's window came to the front: come back before the press
+		InputGuard.away = false
+		await _frames(tree, 6)
 	await tree.physics_frame
 	_send(action, true)
 	await tree.create_timer(0.1, true, false, true).timeout
 	_send(action, false)
 	await _frames(tree, 2)
+
+
+## E did nothing: who had the keys, and what was in reach.
+static func _press_report(so: SliceOrbit, p: Patch) -> void:
+	var inp := p.input as SphereInput
+	if inp:
+		print("%s   the press did nothing: input %s, given back %d ticks ago, a screen open %s, window away %s, bale press %.2f, prompt '%s', carried %d, toasts %s" % [TAG, inp.enabled,
+			Engine.get_physics_frames() - inp._enabled_at, so.any_screen_open(), InputGuard.away, float(p.get("_cubing")), p.prompt, p.carried.size(), str(_toasts)])
 
 
 static func _hold(tree: SceneTree, action: String, secs: float) -> void:

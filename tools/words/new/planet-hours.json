@@ -1,0 +1,138 @@
+{
+ "Clean 1% of Rime": {
+  "de": "Säubere 1 % von Rime",
+  "es": "Limpia el 1% de Rime",
+  "fr": "Nettoie 1 % de Rime",
+  "ja": "Rimeの1%をきれいにする",
+  "pt_BR": "Limpe 1% de Rime",
+  "zh_CN": "把 Rime 清理到 1%"
+ },
+ "Clean 4% of Rime": {
+  "de": "Säubere 4 % von Rime",
+  "es": "Limpia el 4% de Rime",
+  "fr": "Nettoie 4 % de Rime",
+  "ja": "Rimeの4%をきれいにする",
+  "pt_BR": "Limpe 4% de Rime",
+  "zh_CN": "把 Rime 清理到 4%"
+ },
+ "Clean 25% of Tidewell": {
+  "de": "Säubere 25 % von Tidewell",
+  "es": "Limpia el 25% de Tidewell",
+  "fr": "Nettoie 25 % de Tidewell",
+  "ja": "Tidewellの25%をきれいにする",
+  "pt_BR": "Limpe 25% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 25%"
+ },
+ "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here.": {
+  "de": "Ein Fünfundzwanzigstel Mond, Lumi. Ich habe zweimal gezählt. Die Nächte sind hier lang.",
+  "es": "La veinticincoava parte de una luna, Lumi. La conté dos veces. Aquí las noches son largas.",
+  "fr": "Un vingt-cinquième de lune, Lumi. J'ai compté deux fois. Les nuits sont longues ici.",
+  "ja": "月の25分の1だよ、Lumi。2回数えた。ここは夜が長いからね。",
+  "pt_BR": "Um vinte e cinco avos de uma lua, Lumi. Contei duas vezes. As noites são longas aqui.",
+  "zh_CN": "一颗卫星的二十五分之一，Lumi。我数了两遍。这里的夜很长。"
+ },
+ "Clear the marked hexes. Then we can fly to Anvil.": {
+  "de": "Säubere die markierten Hexfelder. Dann können wir nach Anvil fliegen.",
+  "es": "Despeja los hexágonos marcados. Después podremos volar a Anvil.",
+  "fr": "Dégage les hexagones marqués. Ensuite, on pourra partir pour Anvil.",
+  "ja": "目印のヘックスを片づけよう。そうすればAnvilへ飛べる。",
+  "pt_BR": "Limpe os hexágonos marcados. Depois podemos voar para Anvil.",
+  "zh_CN": "清理标记六角格。然后我们就能飞往 Anvil。"
+ },
+ "The outer islands are awake.": {
+  "de": "Die äußeren Inseln sind wach.",
+  "es": "Las islas exteriores están despiertas.",
+  "fr": "Les îles du large sont réveillées.",
+  "ja": "外の島々が目を覚ました。",
+  "pt_BR": "As ilhas de fora estão despertas.",
+  "zh_CN": "外围的岛屿都已唤醒。"
+ },
+ "The first islands are coming clean. You can see the shallows going green from the barge.": {
+  "de": "Die ersten Inseln werden sauber. Vom Kahn aus sieht man, wie die Untiefen grün werden.",
+  "es": "Las primeras islas van quedando limpias. Desde la barcaza se ve cómo los bajíos se vuelven verdes.",
+  "fr": "Les premières îles redeviennent propres. Depuis la péniche, on voit les hauts-fonds verdir.",
+  "ja": "最初の島々がきれいになってきた。運搬船から、浅瀬が緑になっていくのが見えるよ。",
+  "pt_BR": "As primeiras ilhas estão ficando limpas. Da barcaça dá para ver as águas rasas ficando verdes.",
+  "zh_CN": "最先的几座岛正在变干净。从驳船上能看到浅滩正在变绿。"
+ },
+ "Keep clearing hexes near any base. The crews keep going while you follow the story.": {
+  "de": "Säubere weiter Hexfelder in der Nähe einer Basis. Die Teams machen weiter, während du der Geschichte folgst.",
+  "es": "Sigue despejando hexágonos cerca de cualquier base. Los equipos siguen mientras tú sigues la historia.",
+  "fr": "Continue à dégager des hexagones près des bases. Les équipes continuent pendant que tu suis l'histoire.",
+  "ja": "どの基地の近くでもヘックスを片づけ続けよう。物語を進めている間も、クルーは働き続ける。",
+  "pt_BR": "Continue limpando hexágonos perto de qualquer base. As equipes continuam enquanto você segue a história.",
+  "zh_CN": "继续清理任意基地附近的六角格。你跟着故事走的时候，队伍也会继续干活。"
+ },
+ "Clear the marked hexes. The harbour is answered, so then we can fly to Rime.": {
+  "de": "Säubere die markierten Hexfelder. Der Hafen hat seine Antwort, also können wir dann nach Rime fliegen.",
+  "es": "Despeja los hexágonos marcados. El puerto ya tiene su respuesta, así que después podremos volar a Rime.",
+  "fr": "Dégage les hexagones marqués. Le port a eu sa réponse, alors ensuite on pourra partir pour Rime.",
+  "ja": "目印のヘックスを片づけよう。港への返事はすんだから、そうすればRimeへ飛べる。",
+  "pt_BR": "Limpe os hexágonos marcados. O porto já teve sua resposta, então depois podemos voar para Rime.",
+  "zh_CN": "清理标记六角格。港口已经得到回应，然后我们就能飞往 Rime。"
+ },
+ "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer.": {
+  "de": "Der Hafen weiß jetzt, dass wir hier sind. Und ich habe etwas in den Baggerprotokollen gefunden, Lumi. Über Rime. Hilf den Teams noch ein wenig.",
+  "es": "El puerto ya sabe que estamos aquí. Y he encontrado algo en los registros de las dragas, Lumi. Sobre Rime. Ayuda a los equipos un poco más.",
+  "fr": "Le port sait qu'on est là. Et j'ai trouvé quelque chose dans les journaux des dragues, Lumi. À propos de Rime. Aide encore un peu les équipes.",
+  "ja": "港は、ぼくたちがここにいると知っている。それとLumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。もう少しだけクルーを手伝って。",
+  "pt_BR": "O porto sabe que estamos aqui. E achei algo nos registros das dragas, Lumi. Sobre Rime. Ajude as equipes mais um pouco.",
+  "zh_CN": "港口知道我们在这里了。还有，Lumi，我在挖泥船的日志里发现了点东西。关于 Rime。再帮队伍一会儿吧。"
+ },
+ "Clean 2% of Tidewell": {
+  "de": "Säubere 2 % von Tidewell",
+  "es": "Limpia el 2% de Tidewell",
+  "fr": "Nettoie 2 % de Tidewell",
+  "ja": "Tidewellの2%をきれいにする",
+  "pt_BR": "Limpe 2% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 2%"
+ },
+ "Tidewell to 2%": {
+  "de": "Tidewell zu 2 %",
+  "es": "Tidewell al 2%",
+  "fr": "Tidewell à 2 %",
+  "ja": "Tidewell 2%",
+  "pt_BR": "Tidewell até 2%",
+  "zh_CN": "Tidewell 到 2%"
+ },
+ "Clean 4% of Tidewell": {
+  "de": "Säubere 4 % von Tidewell",
+  "es": "Limpia el 4% de Tidewell",
+  "fr": "Nettoie 4 % de Tidewell",
+  "ja": "Tidewellの4%をきれいにする",
+  "pt_BR": "Limpe 4% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 4%"
+ },
+ "Tidewell to 4%": {
+  "de": "Tidewell zu 4 %",
+  "es": "Tidewell al 4%",
+  "fr": "Tidewell à 4 %",
+  "ja": "Tidewell 4%",
+  "pt_BR": "Tidewell até 4%",
+  "zh_CN": "Tidewell 到 4%"
+ },
+ "Clean 6% of Tidewell": {
+  "de": "Säubere 6 % von Tidewell",
+  "es": "Limpia el 6% de Tidewell",
+  "fr": "Nettoie 6 % de Tidewell",
+  "ja": "Tidewellの6%をきれいにする",
+  "pt_BR": "Limpe 6% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 6%"
+ },
+ "Tidewell to 6%": {
+  "de": "Tidewell zu 6 %",
+  "es": "Tidewell al 6%",
+  "fr": "Tidewell à 6 %",
+  "ja": "Tidewell 6%",
+  "pt_BR": "Tidewell até 6%",
+  "zh_CN": "Tidewell 到 6%"
+ },
+ "Clean 8% of Rime": {
+  "de": "Säubere 8 % von Rime",
+  "es": "Limpia el 8% de Rime",
+  "fr": "Nettoie 8 % de Rime",
+  "ja": "Rimeの8%をきれいにする",
+  "pt_BR": "Limpe 8% de Rime",
+  "zh_CN": "把 Rime 清理到 8%"
+ }
+}

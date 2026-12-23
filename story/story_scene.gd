@@ -49,6 +49,13 @@ static func set_input(w: Node, on: bool) -> void:
 		(orbit as Object).call("set_input", on)
 
 
+## A screen opened from the pause menu over a picture (the Codex does not stop the game): the presses
+## are that screen's, and the picture waits.
+static func screen_over(w: Node) -> bool:
+	var so: Variant = w.get("orbit") if is_instance_valid(w) else null
+	return is_instance_valid(so) and (so as Object).has_method("any_screen_open") and bool((so as Object).call("any_screen_open"))
+
+
 ## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()
@@ -58,3 +65,29 @@ static func is_press(event: InputEvent) -> bool:
 static func swallow(vp: Viewport, event: InputEvent) -> void:
 	if is_press(event) and not (event.is_action_pressed("pause") and not event.is_action_pressed("ui_cancel")):
 		vp.set_input_as_handled()
+
+
+## `await StoryScene.frame(self)`: the next drawn frame, `await StoryScene.wait(self, s)`: s seconds.
+## Both end with the node. When the world is left in the middle of a scene, a wait on the tree's own
+## frame or timer wakes a script that has no tree any more, or is gone.
+const FRAME: StringName = &"story_frame"
+
+
+static func frame(n: Node) -> Signal:
+	if not n.has_meta(FRAME):
+		n.add_user_signal(FRAME)
+		n.set_meta(FRAME, n.emit_signal.bind(FRAME))
+	var wake: Callable = n.get_meta(FRAME)
+	var each: Signal = n.get_tree().process_frame
+	if not each.is_connected(wake):
+		each.connect(wake)
+		n.tree_exiting.connect(each.disconnect.bind(wake), CONNECT_ONE_SHOT)
+	return Signal(n, FRAME)
+
+
+## `paused_too`: runs on behind the pause menu, as the tree's own timers do.
+static func wait(n: Node, s: float, paused_too: bool = true) -> Signal:
+	var tw: Tween = n.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS if paused_too else Tween.TWEEN_PAUSE_STOP)
+	tw.tween_interval(s)
+	return tw.finished

@@ -502,6 +502,9 @@ func _register_bin() -> void:
 			func() -> void: build_bin(), func() -> bool: return not bin_ok()), true)
 
 
+const BIN_TELL_S: float = 2.0
+
+
 ## Builds the trash bin and its scale on their marked spot. Free: it is what earns the first cubes.
 func build_bin(animate: bool = true) -> void:
 	if bin_ok():
@@ -514,8 +517,10 @@ func build_bin(animate: bool = true) -> void:
 	var so: SliceOrbit = world.get("orbit") as SliceOrbit if world else null
 	if so and is_instance_valid(so.crews) and so.globe and so.globe.site_manager:  # robots go round the bay's lamp post now
 		so.crews.refresh_site(so.globe.site_manager.prefab(0))
-	if animate:
-		EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest."), "info")
+	if animate:  # a bin built beside a full Lumi empties his chest at once: then there is nothing to explain
+		await get_tree().create_timer(BIN_TELL_S, false).timeout
+		if is_inside_tree() and int(GameState.stats.get("junk_dumps", 0)) == 0:
+			EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest."), "info")
 
 
 func hub_level() -> int:
@@ -538,7 +543,7 @@ func bin_prompt() -> String:
 func use_bin() -> void:
 	if TrashBin.upgrade(hub_level()):
 		Audio.play("buy", 0.9, -2.0)
-		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales sell for %d%% here.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
+		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales are worth %d%% here.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
 	else:
 		Audio.play("buzz", 1.2, -8.0)
 		var why: String = TrashBin.block_reason(hub_level())

@@ -1,26 +1,67 @@
 class_name CreditsRoll
 extends CanvasLayer
-## [beat] End credits after the Cradle finale (story/bloom_finale.gd): fades to a dark, quiet
-## screen and scrolls the credits built from docs/CREDITS.md (assets grouped by author), then
-## fades back into the game, which keeps going (the Seed Ark loop). Skippable any time with
-## Esc / Space / Enter / click / pad A or B; the game is paused underneath while it rolls.
-## Plays once per save after the finale (flags.credits_seen); the title screen keeps its own
-## Credits page. Dev: --credits[=S] plays it S seconds after the district loads; --credits-hold[=PX]
-## freezes it PX pixels in (screenshots).
+## [beat] The last picture of an ending: the green planet among the stars, and from behind it the game's
+## title and slogan sink slowly until they rest below. No names (Lucas, 23 Dec 2026); the notices the game
+## has to carry are in Settings > Gameplay > Licenses (ui/licenses_page.gd). About 20 s, then it fades back
+## into the game. Any key, click or pad button skips it; the game is paused underneath.
+## Played by story/homecoming.gd, story/verdance_ending.gd and story/bloom_finale.gd, once per save.
+## Dev: --credits[=S] plays it S seconds after the district loads; --credits-hold[=S] stops its clock S
+## seconds in (screenshots).
 
 signal finished
 
-const SPEED: float = 60.0  ## px per second
 const FADE_S: float = 1.2
+const SLOGAN := "One small robot. One very big cleanup."  # l10n
+## Seconds from the first sight of the planet.
+const FALL_FROM: float = 1.2
+const FALL_S: float = 11.0
+## The slogan comes up once it is clear of the planet, not in pieces round it.
+const SLOGAN_AT: float = 8.4
+const END_S: float = 17.0
+const PLANET_R: float = 10.0
+const PLANET_FOV: float = 26.0
+## The planet's middle and radius, and where the title comes to rest, as shares of the screen's height.
+const PLANET_Y: float = 0.4
+const PLANET_SHARE: float = 0.27
+const REST_Y: float = 0.74
+const TITLE_INK := Color(1.0, 0.95, 0.86)
+const SLOGAN_INK := Color(0.92, 0.88, 0.8)
+## Hides the words where the planet is in front of them.
+const BEHIND_CODE := """
+shader_type canvas_item;
+render_mode unshaded;
+uniform vec2 middle;
+uniform float radius = 1.0;
+varying vec2 at;
+void vertex() {
+	at = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+void fragment() {
+	COLOR.a *= smoothstep(radius, radius * 1.05, distance(at, middle));
+}
+"""
 
 var _bg: ColorRect
-var _col: VBoxContainer
+var _veil: ColorRect
+var _stage: SpaceStage
+var _globe: PlanetGlobe
+var _words: VBoxContainer
+var _title: Label
+var _slogan: Label
+var _behind: ShaderMaterial
 var _hint: Label
-var _t: float = 0.0
+var _t: float = 0.0  ## real seconds since it opened
+var _show_t: float = -1.0  ## seconds since the planet came into view, -1 before
+var _warm: int = 0
 var _done: bool = false
+var _over: bool = false  ## the game has everything back
+var _from_black: bool = false
 var _was_paused: bool = false
-var _scroll_end: float = 0.0
-var _w: float = 760.0
+var _was_3d_off: bool = false
+var _world_hidden: bool = false
+var _had_sound: bool = false
+var _said_title: bool = false
+var _said_close: bool = false
 
 
 ## Rolls in the scene now. Objectives.guide_off asks every frame, and reads the world's children only then.
@@ -31,32 +72,41 @@ func _enter_tree() -> void:
 	playing += 1
 
 
-## Plays the roll over the current scene. Returns the node (await its `finished`).
-static func play(parent: Node) -> CreditsRoll:
+## Plays it over the current scene. Returns the node (await its `finished`). from_black: the film before it
+## left the screen black, so it starts black too and nothing of the game shows in between.
+static func play(parent: Node, from_black: bool = false) -> CreditsRoll:
 	var c := CreditsRoll.new()
+	c._from_black = from_black
 	parent.add_child(c)
 	return c
+
+
+## How green the planet is: all of it once the five worlds are done, else as Verdance's own film shows it.
+static func green() -> float:
+	return 1.0 if Homeward.all_restored() else VerdanceEnding.globe_green()
 
 
 func _ready() -> void:
 	layer = 40
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_was_paused = get_tree().paused
+	_had_sound = Audio.film_plays
+	Audio.film_plays = true  # the ending's music plays on though the game is stopped
 	get_tree().paused = true
-	_bg = ColorRect.new()
-	_bg.color = Color(0.015, 0.02, 0.025, 0.0)
-	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bg = _black(1.0 if _from_black else 0.0)
 	_bg.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_bg)
-	_col = VBoxContainer.new()
-	_col.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_col.add_theme_constant_override("separation", 6)
-	_col.modulate.a = 0.0
-	add_child(_col)
-	var vp: Vector2 = get_viewport().get_visible_rect().size
-	_w = minf(vp.x - 32.0, 760.0)
-	for e: Array in entries():
-		_col.add_child(_line(str(e[0]), str(e[1])))
+	_stage = SpaceStage.new()
+	_stage.only = "planet"
+	_stage.in_pieces = true
+	_stage.visible = false
+	add_child(_stage)
+	_stage.set_live(false)
+	_stage.raise()  # the stars are painted while the screen fades to black
+	_veil = _black(1.0)
+	_veil.visible = false
+	if _from_black:
+		_hide_world()
+	_build_words()
 	_hint = UITheme.label(tr("Esc  Skip"), 13, UITheme.MUTED)
 	_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_hint.offset_left = -140
@@ -66,120 +116,74 @@ func _ready() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint.modulate.a = 0.0
 	add_child(_hint)
-	var tw := create_tween()
-	tw.tween_property(_bg, "color:a", 0.97, FADE_S)
-	tw.parallel().tween_property(_hint, "modulate:a", 0.8, FADE_S)
-	tw.tween_property(_col, "modulate:a", 1.0, 0.6)
-	_layout.call_deferred()
+	print("[credits] title and slogan")
 
 
-func _layout() -> void:
+func _black(a: float) -> ColorRect:
+	var r := ColorRect.new()
+	r.color = Color(0, 0, 0, a)
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(r)
+	return r
+
+
+func _build_words() -> void:
+	var sh := Shader.new()
+	sh.code = BEHIND_CODE
+	_behind = ShaderMaterial.new()
+	_behind.shader = sh
+	_words = VBoxContainer.new()
+	_words.add_theme_constant_override("separation", 4)
+	_words.modulate.a = 0.0
+	_words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_words)
+	_title = UITheme.label("GREENFALL", 72, TITLE_INK)
+	_title.add_theme_font_override("font", UITheme.face("semibold", 22))
+	_words.add_child(_title)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.material = _behind
+	_slogan = UITheme.label(tr(SLOGAN), 22, SLOGAN_INK)
+	_slogan.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_slogan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_slogan.modulate.a = 0.0
+	_words.add_child(_slogan)
+
+
+## The planet in front of the stars, once the stage stands (the screen is black).
+func _raise_planet() -> void:
+	_globe = PlanetGlobe.new()
+	_globe.radius = PLANET_R
+	_globe.lod_fixed = 2
+	_globe.spin_scale = 0.0 if Settings.reduced_motion else 0.6
+	_stage.root_of("planet").add_child(_globe)
+	_globe.setup("verdance", green())
+	var suns: Dictionary = SolarSystem.suns_for("verdance", _stage.sun.global_basis.z)
+	_globe.set_sun_dirs(suns["a"]["dir"], suns["b"]["dir"])
+	# Far enough back for its radius to fill PLANET_SHARE of the height; the camera looks below its middle.
+	var half: float = tan(deg_to_rad(PLANET_FOV * 0.5))
+	var away: float = PLANET_R / (PLANET_SHARE * 2.0 * half)
+	_stage.set_cam(Transform3D(Basis(), Vector3(0.0, -(0.5 - PLANET_Y) * 2.0 * half * away, away)), PLANET_FOV)
+	_veil.visible = true
+	_stage.visible = true
+	_stage.set_live(true)
+
+
+## Share of the way down at second `t`: it starts and settles gently.
+static func fall(t: float) -> float:
+	return smoothstep(0.0, 1.0, clampf((t - FALL_FROM) / FALL_S, 0.0, 1.0))
+
+
+func _place_words() -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var w: float = _w
-	_col.custom_minimum_size = Vector2(w, 0)
-	_col.size = Vector2(w, 0)
-	_col.reset_size()
-	_col.position = Vector2((vp.x - w) * 0.5, vp.y + 20.0)
-	_scroll_end = -_col.get_combined_minimum_size().y - 20.0
-	print("[credits] %d rows, %.0f px" % [_col.get_child_count(), -_scroll_end])
-	if DevHooks.has("credits-hold"):  # screenshots: hold the roll at this many px scrolled
-		_col.position.y = vp.y * 0.18 - DevHooks.get_f("credits-hold", 0.0)
-
-
-func _line(kind: String, text: String) -> Control:
-	var l := Label.new()
-	l.text = text
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.custom_minimum_size = Vector2(_w, 0)  # autowrap needs a width up front
-	match kind:
-		"title":
-			l.add_theme_font_size_override("font_size", 54)
-			l.add_theme_color_override("font_color", UITheme.GOLD)
-		"sub":
-			l.add_theme_font_size_override("font_size", 18)
-			l.add_theme_color_override("font_color", UITheme.CREAM)
-		"head":
-			l.add_theme_font_size_override("font_size", 15)
-			l.add_theme_color_override("font_color", UITheme.GOLD)
-		"name":
-			l.add_theme_font_size_override("font_size", 19)
-			l.add_theme_color_override("font_color", UITheme.CREAM)
-		"small":
-			l.add_theme_font_size_override("font_size", 13)
-			l.add_theme_color_override("font_color", UITheme.MUTED)
-		"gap":
-			l.custom_minimum_size = Vector2(_w, 46)
-	return l
-
-
-## The roll as [kind, text] rows (pure: tests read it). Assets are grouped by author.
-static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
-	# [ending] After Verdance alone the Cradle is still on its way; it is home after all five worlds.
-	var home: bool = VerdanceEnding.step() == "" or Homeward.ends_here() or bool(GameState.flags.get("bloom_finale_seen", false))
-	var said_first: String = TranslationServer.translate("The Cradle is home.") if home else TranslationServer.translate(VerdanceEnding.ONWARD_TITLE) + "."
-	var out: Array = [["title", "GREENFALL"], ["sub", said_first], ["gap", ""]]
-	# [ending] By where they came from: Quaternius's animals stood under the Poly Haven heading.
-	var by_source: Dictionary = {"POLY HAVEN": {}, "QUATERNIUS": {}}
-	var intro: Array[String] = []
-	var tail: Array = []
-	var in_tail: bool = false
-	var f := FileAccess.open(md_path, FileAccess.READ)
-	while f != null and not f.eof_reached():
-		var line: String = f.get_line().strip_edges()
-		if line.begins_with("| ") and not line.begins_with("| Asset") and not line.begins_with("|---"):
-			var cells: PackedStringArray = line.split("|", false)
-			if cells.size() < 3:
-				continue
-			var asset: String = cells[0].strip_edges()
-			var paren: int = asset.find(" (`")
-			if paren > 0:
-				asset = asset.substr(0, paren)
-			var source: String = "QUATERNIUS" if line.contains("quaternius.com") else "POLY HAVEN"
-			var by_author: Dictionary = by_source[source]
-			for a: String in cells[2].strip_edges().split(","):
-				var who: String = a.strip_edges()
-				if who == "":
-					continue
-				if not by_author.has(who):
-					by_author[who] = []
-				(by_author[who] as Array).append(asset)
-		elif line.begins_with("## "):
-			in_tail = true
-			tail.append(["gap", ""])
-			tail.append(["head", line.substr(3).to_upper()])
-		elif in_tail and line != "":
-			tail.append(["small", credit_text(line)])
-		elif not in_tail and line != "" and not line.begins_with("#") and not line.begins_with("|") and not line.begins_with("Regenerated"):
-			var said: String = credit_text(line)
-			if said != "":
-				intro.append(said)
-	out.append(["head", TranslationServer.translate("MADE FROM TRASH, WITH CARE")])
-	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
-	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
-	out.append(["small", TranslationServer.translate("Built with the Godot Engine.")])
-	out.append(["gap", ""])
-	for s: String in intro:
-		out.append(["small", s])
-	for source: String in by_source:
-		var by_author: Dictionary = by_source[source]
-		if by_author.is_empty():
-			continue
-		out.append(["gap", ""])
-		# TRANSLATORS: a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
-		out.append(["head", TranslationServer.translate("MODELS AND TEXTURES FROM {source}").format({"source": source})])
-		out.append(["small", TranslationServer.translate("Free for everyone to use (CC0). Thank you.")])
-		for who: String in by_author:
-			out.append(["name", who])
-			out.append(["small", ", ".join(PackedStringArray(by_author[who]))])
-	out.append_array(tail)
-	out.append(["gap", ""])
-	out.append(["gap", ""])
-	out.append(["sub", TranslationServer.translate("Thank you for playing.")])
-	out.append(["small", TranslationServer.translate("Your crews are still tending the worlds below.")])
-	out.append(["gap", ""])
-	return out
+	_words.size = Vector2(vp.x - 32.0, 0.0)
+	var from: float = vp.y * PLANET_Y - _title.size.y * 0.5  # hidden behind the planet's middle
+	var k: float = 1.0 if Settings.reduced_motion else fall(_show_t)
+	_words.position = Vector2(16.0, lerpf(from, vp.y * REST_Y, k))
+	_words.modulate.a = smoothstep(FALL_FROM, FALL_FROM + 2.0, _show_t)
+	_slogan.modulate.a = smoothstep(SLOGAN_AT, SLOGAN_AT + 1.8, _show_t)
+	_behind.set_shader_parameter("middle", Vector2(vp.x * 0.5, vp.y * PLANET_Y))
+	_behind.set_shader_parameter("radius", vp.y * PLANET_SHARE)
 
 
 func _process(delta: float) -> void:
@@ -187,9 +191,33 @@ func _process(delta: float) -> void:
 		return
 	var dt: float = delta / maxf(Engine.time_scale, 0.001)  # real seconds, even in fast autoplay runs
 	_t += dt
-	if _t > FADE_S and not DevHooks.has("credits-hold"):
-		_col.position.y -= SPEED * dt * (6.0 if DevHooks.has("autoplay") else 1.0)
-	if _scroll_end < 0.0 and _col.position.y <= _scroll_end:
+	var k: float = clampf(_t / FADE_S, 0.0, 1.0)
+	_bg.color.a = 1.0 if _from_black else k
+	_hint.modulate.a = 0.8 * k
+	if k >= 1.0:
+		_hide_world()
+	if _show_t < 0.0:
+		if _globe == null:
+			if _bg.color.a >= 1.0 and _stage.has_set("planet"):
+				_raise_planet()
+			return
+		_warm += 1  # its first frames are slow: they are drawn under the black
+		if _warm < 4:
+			return
+		_show_t = 0.0
+		dt = 0.0
+	_show_t += dt * (6.0 if DevHooks.has("autoplay") else 1.0)
+	if DevHooks.has("credits-hold"):
+		_show_t = minf(_show_t, DevHooks.get_f("credits-hold", 0.0))
+	_veil.color.a = 1.0 - smoothstep(0.0, 1.8, _show_t)
+	_place_words()
+	Audio.loop("ending_drift", smoothstep(0.0, 3.0, _show_t) * (1.0 - smoothstep(END_S - 2.0, END_S, _show_t)))
+	if _show_t >= FALL_FROM and not _said_title:
+		_said_title = true
+		Audio.film_cue("ending_title", 1.0, 0.0)
+	if _show_t >= END_S - 1.0:
+		_say_close()
+	if _show_t >= END_S:
 		skip()
 
 
@@ -204,38 +232,61 @@ func _input(event: InputEvent) -> void:
 		skip()
 
 
-## Fades out and gives the game back.
+func _say_close() -> void:
+	if _said_close:
+		return
+	_said_close = true
+	Audio.play("ending_close", 1.0, 0.0, 0.0, "film")
+
+
+## Fades to black, then gives the game back.
 func skip() -> void:
 	if _done:
 		return
 	_done = true
+	Audio.loop("ending_drift", 0.0)
+	if _show_t >= 0.0:
+		_say_close()
+	_veil.visible = true
+	if _globe == null:  # still on the way to black: straight back
+		_veil.color.a = 0.0
 	var tw := create_tween()
-	tw.tween_property(_col, "modulate:a", 0.0, 0.5)
+	tw.tween_property(_veil, "color:a", 1.0 if _globe else 0.0, 0.8)
+	tw.parallel().tween_property(_words, "modulate:a", 0.0, 0.6)
 	tw.parallel().tween_property(_hint, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(func() -> void:
+		_bg.color.a = 1.0 if _globe else _bg.color.a
+		_veil.visible = false
+		_stage.queue_free()
+		_show_world())
 	tw.tween_property(_bg, "color:a", 0.0, FADE_S)
 	tw.tween_callback(func() -> void:
+		Audio.film_plays = _had_sound
 		get_tree().paused = _was_paused
+		_over = true
 		print("[credits] done")
 		finished.emit()
 		queue_free())
 
 
+## Nothing of the game is drawn while the screen is covered: an old Mac's graphics hung on it once.
+func _hide_world() -> void:
+	if not _world_hidden:
+		_world_hidden = true
+		_was_3d_off = get_viewport().disable_3d
+		get_viewport().disable_3d = true
+
+
+func _show_world() -> void:
+	if _world_hidden:
+		_world_hidden = false
+		get_viewport().disable_3d = _was_3d_off
+
+
 func _exit_tree() -> void:
 	playing -= 1
-	if not _done and get_tree():
+	_show_world()
+	if not _over:
+		Audio.film_plays = _had_sound
+	if not _over and get_tree():
 		get_tree().paused = _was_paused
-
-
-## A line of docs/CREDITS.md as it is read on screen: links and code marks go, and so do the notes
-## to the people who keep the file ("Review the ...", "The table below ...", file paths in brackets).
-static func credit_text(line: String) -> String:
-	var links := RegEx.create_from_string(r"\[([^\]]+)\]\([^)]+\)")
-	var paths := RegEx.create_from_string(r",? ?`[^`]*/[^`]*`( and `[^`]*`)?")
-	var t: String = links.sub(line, "$1", true).replace(" (https://polyhaven.com)", "")
-	var keep: PackedStringArray = []
-	for part: String in t.split(". ", false):
-		if part.begins_with("Review the") or part.begins_with("The table below"):
-			continue
-		keep.append(part)
-	t = paths.sub(". ".join(keep), "", true).replace(" in were ", " were ").replace("`", "").strip_edges()
-	return t

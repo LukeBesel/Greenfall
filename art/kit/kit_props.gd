@@ -278,7 +278,7 @@ static func lamp_post(b: KitMesh.Builder, t: Transform3D, height: float = 4.5, s
 	b.box("concrete", Vector3(0.6, 0.35, 0.6), t * _x(Vector3(0, 0.175, 0)), 0.06, 2)
 	var bend := Transform3D.IDENTITY
 	if state == "broken":
-		bend = Transform3D(Basis(Vector3(0.3, 0, 1).normalized(), deg_to_rad(14.0)), Vector3(0, 0.35, 0))
+		bend = Transform3D(Basis(Vector3(0.3, 0, 1).normalized(), deg_to_rad(14.0)), Vector3(0, -0.04, 0))  # leans in its foot
 	var pt: Transform3D = t * _x(Vector3(0, 0.35, 0)) * bend
 	var p := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.14, 0, 1), Vector3(0.14, 0.5, 0), Vector3(0.1, 0.62, 1), Vector3(0.075, 0.7, 0), Vector3(0.06, height, 0), Vector3(0, height + 0.02, 0)])
 	b.add("paint:pole", KitMesh.lathe(p, 12), pt)
@@ -303,7 +303,7 @@ static func crate(b: KitMesh.Builder, t: Transform3D, size: Vector3 = Vector3(0.
 
 ## Stack of n crates around t (seeded by the builder rng), toppled when broken.
 static func crate_stack(b: KitMesh.Builder, t: Transform3D, n: int = 4, state: String = "repaired") -> void:
-	var placed: Array[Vector3] = []
+	var low: Array[Vector3] = []  # the bottom row: x, top, 1 when it still stands straight
 	var keys: PackedStringArray = ["paint:crate", "paint:accent", "paint:crate", "dark_steel"]
 	for k: int in n:
 		var s := Vector3(b.rng.randf_range(0.6, 1.0), b.rng.randf_range(0.5, 0.8), b.rng.randf_range(0.6, 1.0))
@@ -312,12 +312,28 @@ static func crate_stack(b: KitMesh.Builder, t: Transform3D, n: int = 4, state: S
 		if k >= 3:
 			pos = Vector3(((k - 3) % 2 - 0.5) * 0.95, 0.75, 0)
 		var rot := Vector3(0, b.rng.randf_range(-12, 12), 0)
-		if state == "broken" and b.rng.randf() < 0.4:
+		var fell: bool = state == "broken" and b.rng.randf() < 0.4
+		if fell:
 			rot = Vector3(b.rng.randf_range(-20, 20), b.rng.randf() * 90, 70 if pos.y > 0 else 0)
 			pos.y = 0.0
 			pos.x += 1.0
+			# Its lowest corner lies on the ground, not its middle.
+			var turned: AABB = _x(Vector3.ZERO, rot) * AABB(Vector3(-s.x * 0.5, 0, -s.z * 0.5), s)
+			pos.y = -turned.position.y - 0.03
+		elif k >= 3:
+			pos.y = _crate_rest(low, pos.x)
+		if k < 3:
+			low.append(Vector3(pos.x, pos.y + s.y, 0.0 if fell else 1.0))
 		crate(b, t * _x(pos, rot), s, keys[k % keys.size()])
-		placed.append(pos)
+
+
+## How high a crate at x lies on the bottom row: on the taller of the two under it.
+static func _crate_rest(low: Array[Vector3], x: float) -> float:
+	var top: float = 0.0
+	for c: Vector3 in low:
+		if absf(c.x - x) < 0.75 and c.z > 0.5:
+			top = maxf(top, c.y)
+	return top
 
 
 ## Oil drum with ribs. tipped: lying on its side (broken sites).

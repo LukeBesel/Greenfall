@@ -12,6 +12,12 @@ extends Node3D
 ## The card's marker and Juno follow focus(). Looks: island_job_props.gd.
 
 const Props := preload("res://planet/planets/tidewell/island_job_props.gd")
+## Jobs with a play of their own (a step's "play"; outer_play.gd).
+const PLAYS: Dictionary = {
+	"terns": "res://planet/planets/tidewell/tern_walk.gd",
+	"valves": "res://planet/planets/tidewell/valve_play.gd",
+	"crane": "res://planet/planets/tidewell/crane_play.gd",
+}
 const POLL_S: float = 0.4
 const USE_M: float = 2.6
 const DOCK_M: float = 6.0  # from the landmark toward the pad; a step's "dock" replaces it
@@ -28,6 +34,7 @@ var _nodes: Array[Node3D] = []
 var _dock: Node3D
 var _dock_look: Node3D
 var _load: Node3D
+var _play: Node3D
 var _wait: float = 0.0
 var _laying_out: bool = false
 
@@ -51,7 +58,7 @@ func _process(delta: float) -> void:
 		_leave()
 		_site = _purpose.site
 		_step = _step_of(_site, planet)
-	if not _step.is_empty() and _nodes.is_empty() and _purpose.sm.prefab(_site) != null and not _purpose.landmark(_site).is_empty():
+	if not _step.is_empty() and _nodes.is_empty() and _play == null and _purpose.sm.prefab(_site) != null and not _purpose.landmark(_site).is_empty():
 		_arrive()
 
 
@@ -68,7 +75,10 @@ func _state() -> Dictionary:
 	return HubPlan.job_state(_site, str(_step["id"]))
 
 
+## A base woken before it had its job (an older save) shows the work as done.
 func _is_done(k: int) -> bool:
+	if HubPlan.woken(_site):
+		return true
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("done", []):
 		if int(v) == k:  # a loaded save has them as floats
 			return true
@@ -99,18 +109,33 @@ func _leave() -> void:
 	_dock = null
 	_dock_look = null
 	_load = null
+	if is_instance_valid(_play):
+		_play.process_mode = Node.PROCESS_MODE_DISABLED  # still in the tree this frame, and its step is gone
+		_play.queue_free()
+	_play = null
 
 
 func _arrive() -> void:
 	_laying_out = true
 	var site: int = _site
+	if _step.has("play"):
+		_play = (load(PLAYS[str(_step["play"])]) as GDScript).new()
+		_play.name = "Play"
+		add_child(_play)
+		_play.call("setup", self, _step)
+	var play: Node3D = _play
 	if not _state().get("spots") is Array:
-		var found: Array = await _plan_spots()
+		var found: Array = await play.call("plan") if play != null else await _plan_spots()
 		if _purpose == null or _purpose.site != site:
 			_laying_out = false
 			return  # flown on before it was done: laid out on the next visit
 		_state()["spots"] = found
 		print("[tw-jobs] %s: %d of %d spots" % [_step["id"], found.size(), int(_step["count"])])
+	if play != null:
+		if is_instance_valid(play):
+			play.call("lay_out")
+		_laying_out = false
+		return
 	var use: Interactables = get_parent().get("interactables") as Interactables
 	for k: int in (_state()["spots"] as Array).size():
 		var spot := Node3D.new()
@@ -198,6 +223,9 @@ func _plan_spots() -> Array:
 	if posts != null and posts.hub_index == _site:
 		for s: Dictionary in posts.spots:
 			taken[int(s["hex"])] = true
+	var tv: Dictionary = VisionTvs.saved_spot(_site)
+	if not tv.is_empty():
+		taken[int(tv["hex"])] = true  # an old TV stands there
 	var open: Array[int] = _candidates(field, pad, taken, _step.get("shore", false))
 	var want: int = int(_step["count"])
 	var gap: float = float(_step.get("gap", 14.0))
@@ -290,7 +318,11 @@ func _in_hex(field: SphereField, c: int) -> Vector3:
 
 ## See HubPurpose.job_focus.
 func focus() -> Dictionary:
-	if _purpose == null or _step.is_empty() or _laying_out or _nodes.is_empty() or _site != _purpose.site:
+	if _purpose == null or _step.is_empty() or _laying_out or _site != _purpose.site:
+		return {}
+	if is_instance_valid(_play):
+		return _play.call("focus")
+	if _nodes.is_empty():
 		return {}
 	if _wants_dock():
 		var key: String = "carry_text" if _step["carry"] == "bring" else "fetch_text"
@@ -368,7 +400,7 @@ func _use_spot(k: int) -> void:
 		return
 	if _step.get("carry", "") == "bring":
 		_state()["load"] = [k]
-		Audio.play("pop", 0.8, -4.0)
+		Audio.play("tw_mail_haul_in")
 		_dress(k)
 		_dress_load()
 		return
@@ -399,12 +431,15 @@ func _use_dock() -> void:
 		return
 	var left: int = _nodes.size() - (_state().get("done", []) as Array).size()
 	_state()["load"] = range(mini(int(_step.get("load", 3)), left))
-	Audio.play("sweep", 1.0, -4.0)
+	Audio.play("tw_mail_haul_in")
 	_dress_load()
 
 
 ## For the test player: does what E does at the focus.
 func use_focus() -> void:
+	if is_instance_valid(_play):
+		_play.call("use_focus")
+		return
 	var at: Dictionary = focus()
 	if at.has("dock"):
 		_use_dock()
@@ -413,14 +448,18 @@ func use_focus() -> void:
 
 
 func _finish(k: int) -> void:
-	var job: Dictionary = _state()
-	if not job.get("done") is Array:
-		job["done"] = []
-	(job["done"] as Array).append(k)
+	count_done(k)
 	var at: Vector3 = _nodes[k].global_position
 	_done_with(k)
 	Vfx.burst("dust", at + at.normalized() * 0.4, FxPalette.dust(0.4), 0.8)
 	_dress(k)
+
+
+func count_done(k: int) -> void:
+	var job: Dictionary = _state()
+	if not job.get("done") is Array:
+		job["done"] = []
+	(job["done"] as Array).append(k)
 	var count: Vector2i = HubPlan.job_count(_site, _step)
 	if count.x >= count.y:
 		EventBus.toast.emit(tr(str(_step["done"])), "story")
@@ -431,15 +470,15 @@ func _done_with(k: int) -> void:
 	match str(_step["id"]):
 		"nets":
 			_lift_net(_nodes[k].get_child(0).get_node_or_null("Net") as Node3D)
-			Audio.play("sweep", 0.7, -2.0)
+			Audio.play("tw_song_net_off")
 		"lamps":
 			Audio.play("ding", 0.7 + 0.05 * (_state()["done"] as Array).size(), -4.0)
 		"pages":
 			_read_page(k)
 		"freight":
-			Audio.play("thud", 0.9, -4.0)
+			Audio.play("tw_mail_haul_in")
 		"kelp":
-			Audio.play("sweep", 1.2, -3.0)
+			Audio.play("tw_grove_plant")
 
 
 ## The net comes up off the coral and is gone.
@@ -462,7 +501,7 @@ func _read_page(k: int) -> void:
 	var orbit: Node = get_parent().get("orbit") as Node
 	if orbit != null and orbit.has_method("set_input"):
 		orbit.call("set_input", false)
-	Audio.play("sweep", 1.3, -4.0)
+	Audio.play("tw_mail_page")
 	viewer.show_doc({"kind": "letter", "header": "A   L E T T E R", "title": tr(str(_step["page_title"])) % [k + 1, _nodes.size()], "body": tr(str(pages[k]))})
 
 
@@ -479,7 +518,8 @@ func _dress(k: int) -> void:
 func _dress_dock() -> void:
 	if is_instance_valid(_dock_look):
 		_dock_look.queue_free()
-	_dock_look = props.dock(str(_step["id"]), (_state().get("done", []) as Array).size())
+	var there: int = _nodes.size() if HubPlan.woken(_site) else (_state().get("done", []) as Array).size()
+	_dock_look = props.dock(str(_step["id"]), there)
 	_dock.add_child(_dock_look)
 
 

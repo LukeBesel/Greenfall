@@ -753,6 +753,13 @@ func _use(i: int, id: String) -> void:
 	build(i, id)
 
 
+## Said for the first build away from home only. Three in ten seconds at every base came up on the
+## message bar after the next one was already standing; the build itself and the card show it.
+func _say_built(id: String) -> void:
+	if Once.take("far_built"):
+		EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(id), "info")
+
+
 func _build_bin(i: int) -> bool:
 	if FarYard.is_built(i, BIN):
 		return false
@@ -763,7 +770,7 @@ func _build_bin(i: int) -> bool:
 	if _bays.has(i):
 		_show(_bays[i], true)
 	_block(i)
-	EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(BIN), "info")
+	_say_built(BIN)
 	print("[faryard] base %d: built %s" % [i, BIN])
 	built.emit(i, BIN)
 	return true
@@ -814,7 +821,7 @@ func build(i: int, id: String, free: bool = false) -> bool:
 		Audio.play_turn("chime", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	GameState.inc_stat("far_builds")
 	_block(i)
-	EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(id), "info")
+	_say_built(id)
 	print("[faryard] base %d: built %s" % [i, id])
 	built.emit(i, id)
 	return true

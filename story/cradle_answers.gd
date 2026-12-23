@@ -11,7 +11,7 @@ static var playing: bool = false
 
 # l10n:begin
 const LINES: Array[Array] = [
-	["Lumi. Look up. That star isn't moving like a star.", 4.0],
+	["Lumi. That star. It isn't moving like a star.", 4.0],
 	["CRADLE: LM-1, we see your beacon. Verdance is green.", 5.5],
 	["CRADLE: Landing denied. Only one world shows life.", 6.0],
 	["The charter says all five must live before the Settlers wake.", 6.0],
@@ -70,17 +70,17 @@ func play() -> void:
 	c.begin()
 	c.fade_to(1.0, 0.5)
 	c.prepare_stage("", true)
-	await get_tree().create_timer(0.55).timeout
+	await StoryScene.wait(self, 0.55)
 	await _show_system(c)
 	Homeward.state()["answered"] = true
 	GameState.flags["cradle_answered"] = true
+	Codex.unlock("homeward:charter")
+	Codex.unlock("homeward:buried_worlds")
 	Homeward.mirror_stats()
 	Homeward.save()
 	await c.end()
 	playing = false
 	EventBus.toast.emit(_next_step(), "story")
-	Codex.unlock("homeward:charter")
-	Codex.unlock("homeward:buried_worlds")
 	queue_free()
 
 
@@ -113,7 +113,7 @@ func _show_system(c: Cine) -> void:
 		if _next_line >= 5 and not panned and not pl.is_empty():
 			panned = true  # the rest of the system: four dusty worlds far off
 			st.shot(Vector3(20, 6, 44), Vector3(0, -2, 0), Vector3(6, 14, 30), pl[1].position, 9.0, 40.0, 30.0)
-		await get_tree().process_frame
+		await c.frame
 
 
 ## Give each shot its minimum time and let the bar finish every translated
@@ -150,5 +150,5 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 ## The beacon can light after Lumi has already flown to another planet.
 func _next_step() -> String:
 	if Homeward.drive() >= 5:
-		return tr("The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you.")
-	return tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.")
+		return tr("The Cradle is holding orbit. The system map ({open_globe}) shows which worlds still need you.")
+	return tr("The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe}).")

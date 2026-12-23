@@ -31,7 +31,7 @@ func _run() -> void:
 		if DevHooks.has("tw-jobs-at") and site != int(DevHooks.get_f("tw-jobs-at", 4.0)):
 			continue
 		for step: Dictionary in HubPlan.chain(hp.planet, site):
-			if step["do"] == "job":
+			if step["do"] == "job" and not step.has("play"):  # those with a play of their own: --tw-outer
 				_ended = false
 				await _visit(hp, site, step)
 				_say("%s: walked to the end" % step["id"], _ended)

@@ -259,6 +259,12 @@ static func small_fish() -> ArrayMesh:
 	return s.mesh()
 
 
+## Painted fur and cloth come out paler in Forward+ and Mobile than in Compatibility: the tone to lay
+## over them there (white, so nothing, in Compatibility).
+static func tone(c: Color) -> Color:
+	return Color.WHITE if RenderingServer.get_current_rendering_method() == "gl_compatibility" else c
+
+
 ## A Settler seen from afar: a coat or a dress, arms, legs, a head with hair. No face: they are
 ## only ever shapes against the lamps. kind: 0 trousers, 1 long skirt, 2 child, 3 sitting.
 static func settler(kind: int, coat: Color, low: Color, hair: Color, arms_up: float = 0.0) -> ArrayMesh:
@@ -468,11 +474,13 @@ static func many(mesh: Mesh, material: Material, xfs: Array[Transform3D], custom
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = not custom.is_empty()
+	mm.use_colors = mm.use_custom_data  # Compatibility reads the vertex colours as black with custom data alone
 	mm.mesh = mesh
 	mm.instance_count = xfs.size()
 	for i: int in xfs.size():
 		mm.set_instance_transform(i, xfs[i])
 		if not custom.is_empty():
+			mm.set_instance_color(i, Color.WHITE)
 			mm.set_instance_custom_data(i, custom[i])
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm

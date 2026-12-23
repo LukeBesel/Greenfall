@@ -6,7 +6,13 @@ render_mode diffuse_burley;
 uniform sampler2D transfers : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D patina : filter_linear_mipmap, repeat_enable;
 uniform sampler2D corrosion : source_color, filter_linear_mipmap, repeat_enable;
+// The same ground colours as the scans round them (data/junk_looks.json "ground").
+uniform vec3 dust : source_color = vec3(0.33, 0.30, 0.26);
+uniform vec3 dirt : source_color = vec3(0.085, 0.075, 0.065);
+uniform vec3 far_mean : source_color = vec3(0.17, 0.155, 0.135);
 varying vec3 local;
+varying float v_top;  // 1 on what faces the sky
+varying float v_far;
 varying float near_k;
 
 void vertex() {
@@ -38,6 +44,9 @@ void vertex() {
 	near_k = 1.0 - smoothstep(9.0, 23.0, distance(origin, CAMERA_POSITION_WORLD));
 	vec3 up = dot(origin, origin) > 400.0 ? normalize(origin) : vec3(0., 1., 0.);
 	// The same 12 mm seat as the flood litter that shares these pickups.
+	float d = distance(origin, CAMERA_POSITION_WORLD);
+	v_far = smoothstep(9.0, 48.0, d);
+	v_top = dot(normalize(mat3(MODEL_MATRIX) * NORMAL + vec3(1e-9)), up);
 	// A piece hidden with no size has no up of its own: normalize() of that gave NaN corners.
 	vec3 seat = up * mat3(MODEL_MATRIX);
 	VERTEX -= seat * inversesqrt(max(dot(seat, seat), 1e-12)) * (0.012 / max(0.001, length(MODEL_MATRIX[0].xyz)));
@@ -82,6 +91,18 @@ void fragment() {
 			float rim = pow(max(0.0, 1.0 - abs(dot(NORMAL, VIEW))), 3.0);
 			c += (0.27 * rim + 0.055 * UV2.x) * near_k;
 		}
+	}
+	// Years in the open: paint and plastic have faded, dust lies on what faces the sky, dirt has
+	// climbed from the ground. Lit cells and dials keep their colour.
+	float mottle = near_k > 0.0 ? texture(patina, (local.xz + local.y * vec2(0.43, 0.61)) * 1.3).g : 0.5;
+	float grey = dot(c, vec3(0.299, 0.587, 0.114));
+	float keep = finish == 4 ? 0.95 : finish == 7 ? 0.8 : 0.56;
+	c = mix(vec3(grey), c, keep - (finish == 4 ? 0.0 : 0.16 * v_far)) * (finish == 4 ? 1.0 : 0.84);
+	if (finish != 4) {
+		c = mix(c, dust, clamp(0.10 + 0.36 * smoothstep(0.1, 0.9, v_top) * (0.35 + 1.1 * mottle), 0.0, 0.5));
+		c = mix(c, dirt, (1.0 - smoothstep(0.0, 0.13, UV2.y + (mottle - 0.5) * 0.12)) * 0.62);
+		c = mix(c, far_mean, v_far * 0.45);
+		rough = max(rough, mix(0.42, 0.7, mottle));
 	}
 	float ground = smoothstep(0.0, 0.16, UV2.y);
 	c *= 0.56 + 0.44 * ground;

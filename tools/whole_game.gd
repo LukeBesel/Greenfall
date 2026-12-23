@@ -13,7 +13,8 @@ extends RefCounted
 ##       builds this planet's Museum from the workbench's list with the money that is there, then quit
 ##       and Continue.
 ##   --whole-game=visit --whole-game-to=0
-##       flies to a planet Lumi has been to, by the map, and checks its crew and pay.
+##       flies to a planet Lumi has been to, by the map, and checks its crew and pay. STAGED with
+##       --whole-game-away=SECONDS: that much more time away is counted before the flight.
 ##   --whole-game=clean [--whole-game-share=0.5]
 ##       STAGED: every hex that counts on this planet is handed over except one. Lumi clears that one with
 ##       the scoop key, then the planet's finish moment, quit and Continue. With a share, only that much
@@ -197,10 +198,14 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	if Homeward.world_of(to) < 0:
 		return
 	var world: Dictionary = CradleMode.worlds()[Homeward.world_of(to)]
+	if DevHooks.has("whole-game-away"):
+		RemoteProgress.add_away(world, DevHooks.get_f("whole-game-away", 0.0))
 	var crew: int = (RemoteProgress.snapshot(world).get("robots", []) as Array).size()
 	var clean: float = Homeward.clean_share(to)
 	var away: float = RemoteProgress.away_s(world)
 	print("%s %s before: %d robots, %.2f%% clean, %.0f s away" % [TAG, tn, crew, clean * 100.0, away])
+	var said: Dictionary = RemoteProgress.pending(RemoteProgress.snapshot(world), world)
+	print("%s the map promises %.3f points and %.0f money" % [TAG, float(said.get("gain", 0.0)) * 100.0, float(said.get("cubes", 0.0)) + float(said.get("waiting_value", 0.0))])
 	if not await WalkPlanets._choose_flight(so, to):
 		return
 	var orders: Array[String] = []  # the Bot Fabricator pays for the next robot the moment one is done

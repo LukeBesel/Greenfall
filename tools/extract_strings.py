@@ -12,8 +12,10 @@ Sources:
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
   * data/*.json and data/planets/<id>/*.json: player-facing fields listed in JSON_RULES below.
 
-Usage:  python3 tools/extract_strings.py [--check]
-  --check  exit 1 if the POT on disk is out of date (for CI), write nothing.
+Usage:  python3 tools/extract_strings.py [--check | --missing]
+  --check    exit 1 if the POT on disk is out of date (for CI), write nothing.
+  --missing  print the English texts that lack a translation, as JSON ready to fill in, write nothing.
+             Fill it, save it as tools/words/new/<branch>.json, test it with tools/words/check.py.
 """
 from __future__ import annotations
 
@@ -23,11 +25,14 @@ import re
 import sys
 from collections import OrderedDict
 
+import polish_words
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALE_DIR = os.path.join(ROOT, "locale")
 POT_PATH = os.path.join(LOCALE_DIR, "greenfall.pot")
 PSEUDO_PATH = os.path.join(LOCALE_DIR, "pseudo.po")
 READY_PATH = os.path.join(ROOT, "tools", "words", "ready.json")
+NEW_WORDS_DIR = os.path.join(ROOT, "tools", "words", "new")
 
 # Folders never scanned (dev tools, tests, vendored addons, store-art renderers).
 SKIP_DIRS = {".godot", "addons", "tests", "website", "builds", "build", "screenshots", ".git"}
@@ -47,20 +52,27 @@ JSON_RULES: dict[str, dict] = {
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
-                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast"}, "maps": {"juno"}},  # maps: {id: line}
+                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
+                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
-    "treasures.json": {"keys": COMMON_KEYS | {"note", "done"}},  # [treasures] the finds' notes and the set letter
+    "base_lines.json": {"keys": {"bin", "clear", "wake"}},  # Juno's own lines at each base (systems/glim/base_lines.gd)
+    "finds.json": {"keys": COMMON_KEYS | {"note", "done"}},  # what the robots turn up (story/crew_finds.gd)
+    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner"}},  # [treasures] the finds' notes and the set letter
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
     "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "twist"}},  # [v7play] the release gate ("closed"); [end] the ending
     # sites is the prefab registry for SiteBuilders. Only hubs have the
     # names, descriptions, landmarks and recovery lines shown in the game.
     "fabricator.json": {"pools": {"name", "desc"}},
-    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages"}, "skip_fields": {"sites"}},
+    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages",
+                                "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
+                                "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
+    "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
+    "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).
@@ -76,6 +88,11 @@ JSON_RULES: dict[str, dict] = {
 }
 # The shared files a planet's own file goes on top of (core/planet_files.gd). The planet's text is
 # listed under the shared file, where its block was before the planets had folders.
+# A whole folder under one rule: the file names there are ids.
+FOLDER_RULES = {
+    # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
+    "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
+}
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
@@ -255,7 +272,7 @@ def merge_planet_files(data: dict, name: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
-    rule = JSON_RULES.get(name, JSON_RULES["*"])
+    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) or JSON_RULES.get(name, JSON_RULES["*"])
     if rule.get("skip"):
         return
     keys = rule.get("keys", COMMON_KEYS)
@@ -304,7 +321,7 @@ def scan_json(cat: Catalog, path: str) -> None:
 
     if rule.get("all_top"):
         for k, x in data.items():
-            if not k.startswith("_"):
+            if not k.startswith("_") and k not in skip_fields:
                 take_all(x, r + ":" + k)
         return
     for k, x in data.items():
@@ -312,6 +329,8 @@ def scan_json(cat: Catalog, path: str) -> None:
             continue
         if k in pools:
             take_all(x, r + ":" + k)
+        elif k in keys and isinstance(x, str):
+            take_all(x, r + ":" + k, True)  # a file with one thing in it (data/telescope.json)
         else:
             walk(x, k)
 
@@ -487,10 +506,12 @@ def build() -> Catalog:
     data_dir = os.path.join(ROOT, "data")
     planets_dir = os.path.join(data_dir, "planets")
     planet_dirs = [os.path.join(planets_dir, d) for d in sorted(os.listdir(planets_dir))]
-    for folder in (data_dir, *planet_dirs):
+    rule_dirs = [d for d in (os.path.join(data_dir, name) for name in FOLDER_RULES) if os.path.isdir(d)]
+    for folder in (data_dir, *planet_dirs, *rule_dirs):
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
+    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
     return cat
 
 
@@ -500,13 +521,35 @@ POT_PREAMBLE = ("# Greenfall translation template. Generated by tools/extract_st
 
 
 def ready_words() -> dict:
-    """tools/words/ready.json: {msgid: {lang: text}}, translations made ahead of the branch that
-    brings their English text. They fill empty msgstrs only, so a finished .po line always wins,
+    """Translations made apart from the .po files: {msgid: {lang: text}} in tools/words/ready.json and
+    in tools/words/new/*.json. A branch with new texts brings a file of its own in new/, named like the
+    branch, so branches never clash. They fill empty msgstrs only, so a finished .po line always wins,
     and a locale merge conflict can be settled by rerunning this tool."""
-    if not os.path.exists(READY_PATH):
-        return {}
-    with open(READY_PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    out: dict = {}
+    files = [READY_PATH]
+    if os.path.isdir(NEW_WORDS_DIR):
+        files += [os.path.join(NEW_WORDS_DIR, f) for f in sorted(os.listdir(NEW_WORDS_DIR)) if f.endswith(".json")]
+    for p in files:
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as fh:
+            for msgid, langs in json.load(fh).items():
+                out[msgid] = {**langs, **out.get(msgid, {})}
+    return out
+
+
+def missing_words(cat) -> dict:
+    """{msgid: {lang: ""}} of every text without a context or a plural that some language lacks."""
+    ready, out = ready_words(), {}
+    for f in sorted(os.listdir(LOCALE_DIR)):
+        if not f.endswith(".po") or f == "pseudo.po":
+            continue
+        tr, head = read_po(os.path.join(LOCALE_DIR, f))
+        lang = head.get("Language", f[:-3])
+        for k, e in cat.entries.items():
+            if not k[0] and not e["plural"] and not tr.get(k) and not ready.get(k[1], {}).get(lang):
+                out.setdefault(k[1], {})[lang] = ""
+    return out
 
 
 def main() -> int:
@@ -519,6 +562,9 @@ def main() -> int:
             print("locale/greenfall.pot is out of date: run python3 tools/extract_strings.py")
             return 1
         print("POT up to date (%d strings)" % len(cat.entries))
+        return 0
+    if "--missing" in sys.argv:
+        print(json.dumps(missing_words(cat), ensure_ascii=False, indent=1))
         return 0
     os.makedirs(LOCALE_DIR, exist_ok=True)
     with open(POT_PATH, "w", encoding="utf-8") as fh:
@@ -543,6 +589,7 @@ def main() -> int:
         for k in cat.entries:
             if not tr.get(k) and not k[0] and lang in ready.get(k[1], {}):
                 tr[k] = ready[k[1]][lang]
+        polish_words.apply_translations(lang, tr)  # tools/words/polish/: edits win over the text they name
         obsolete = {k: v for k, v in tr.items() if k not in cat.entries}
         pre = []
         with open(p, encoding="utf-8") as fh:

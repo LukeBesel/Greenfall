@@ -26,7 +26,19 @@ static func bevel_box(size: Vector3) -> Mesh:
 	var key := Vector3i(roundi(size.x * 20.0), roundi(size.y * 20.0), roundi(size.z * 20.0))
 	if not _bevels.has(key):
 		var r: float = clampf(minf(size.x, minf(size.y, size.z)) * 0.18, 0.02, 0.12)
-		_bevels[key] = ProcMesh.rounded_box(size, r, 1)
+		# The kit's box keeps its faces flat; the shared rounded one shades a whole side like a drum.
+		# No index list: a Batch that mixes indexed and plain meshes drops the plain ones without a word.
+		var prim: Array = KitMesh.bevel_box(size, r)
+		var points: PackedVector3Array = prim[0]
+		var normals: PackedVector3Array = prim[1]
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i: int in prim[-1]:
+			st.set_color(Color.WHITE)
+			st.set_normal(normals[i])
+			st.add_vertex(points[i])
+		var m: ArrayMesh = st.commit()
+		_bevels[key] = m
 	return _bevels[key]
 
 
@@ -139,6 +151,10 @@ static func make_mat(env: AnvilEnv, key: String) -> Material:
 			var gv := AssetLib.pbr_material("dry_ground_rocks", 0.5, Color(0.62, 0.5, 0.46), false)
 			gv.metallic = 0.0
 			return gv
+		"ballast":  # a track bed: broken stone laid by the metre ("gravel" stretched one picture over 80 m)
+			var bl := AssetLib.pbr_material("rubble", 0.42, Color(0.56, 0.47, 0.43), true)
+			bl.metallic = 0.0
+			return bl
 		"ridge":
 			var rg: ShaderMaterial = env._terrain_material(0.55)
 			rg.set_shader_parameter("ember", 0.0)
@@ -186,11 +202,16 @@ static func make_mat(env: AnvilEnv, key: String) -> Material:
 		"tyre":
 			return Mats.rubber(Color(0.09, 0.06, 0.05))
 		"ore":
-			var o := StandardMaterial3D.new()
-			o.albedo_color = Color(0.2, 0.12, 0.09)
-			o.roughness = 0.8
-			o.metallic = 0.3
+			# Tipped ore and coke: broken lumps (one plain colour read as poured chocolate up close).
+			var o := AssetLib.pbr_material("dry_ground_rocks", 1.5, Color(0.42, 0.3, 0.25), true)
+			o.metallic = 0.0
+			o.normal_scale = 1.6
 			return o
+		"rust_heap":  # a heap's own space is one unit wide: "rust" stretched its picture over the whole pile
+			var rh := AssetLib.pbr_material("dry_ground_rocks", 1.7, Color(0.82, 0.62, 0.45), true)
+			rh.metallic = 0.0
+			rh.normal_scale = 1.4
+			return rh
 		"white":
 			var w := StandardMaterial3D.new()
 			w.albedo_color = Color(0.9, 0.9, 0.88)

@@ -90,7 +90,7 @@
       "set": {
         "title": "Last shift",
         "body": "We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n\nIf anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n\nSam, B shift",
-        "done": "Sam's things are safe on the shelf."
+        "done": "Sam's things are on the shelf. His tag came home too."
       },
       "treasures": [
         {
@@ -101,7 +101,7 @@
           "reveal": "clean",
           "name": "Sam's Lunch Tin",
           "note": "Sam Okafor, B shift. If you eat my sandwich I will know.",
-          "hint": "Under the trash near Ochre's first base."
+          "hint": "Under the trash near Old Haul Depot."
         },
         {
           "id": "shift_tally",
@@ -111,7 +111,7 @@
           "reveal": "clean",
           "name": "Shift Tally",
           "note": "Hang it on the board going down, take it off coming up. That's how they know you're out.",
-          "hint": "Under the trash at Ochre's second base."
+          "hint": "Under the trash at the Fallen Wheel."
         },
         {
           "id": "dust_goggles",
@@ -121,7 +121,7 @@
           "reveal": "clean",
           "name": "Dust Goggles",
           "note": "Second sun's up at ten. Don't look at either of them.",
-          "hint": "Under the trash at Ochre's third base."
+          "hint": "Under the trash at Spring Terraces."
         }
       ]
     },
@@ -135,7 +135,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "Leave the radio on",
-        "body": "The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n\nWe planted mangroves along the south shore. They hold the mud when the tide comes in.\n\nIf you can hear this, the islands are still here.\n\nRuth, Tidewell Light",
+        "body": "The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n\nWe planted mangroves along the north quay. They hold the mud when the tide comes in.\n\nIf you can hear this, the islands are still here.\n\nRuth, Tidewell Light",
         "done": "Ruth's things are safe. Her radio is still calling."
       },
       "treasures": [
@@ -182,7 +182,7 @@
       "set": {
         "title": "Where the heat went",
         "body": "We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n\nI kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n\nTomas",
-        "done": "Tomas's things are safe on the shelf."
+        "done": "Tomas's things are on the shelf, with room for a mitten."
       },
       "treasures": [
         {
@@ -193,7 +193,7 @@
           "reveal": "clean",
           "name": "Thermos",
           "note": "Coffee, black. Up top it goes cold in four minutes, so drink it below.",
-          "hint": "Under the trash near Rime's first base."
+          "hint": "Under the trash close to Drill Camp."
         },
         {
           "id": "mitten",
@@ -203,7 +203,7 @@
           "reveal": "clean",
           "name": "One Mitten",
           "note": "Lost the other one down borehole six. Don't go after it.",
-          "hint": "Under the trash at Rime's second base."
+          "hint": "Under the trash somewhere at Thaw Springs."
         },
         {
           "id": "pocket_thermometer",
@@ -213,7 +213,7 @@
           "reveal": "clean",
           "name": "Pocket Thermometer",
           "note": "The lake read 31 degrees the year I came. Look at it now.",
-          "hint": "Under the trash at Rime's third base."
+          "hint": "Under the trash somewhere at Derrick Nine."
         }
       ]
     },
@@ -227,7 +227,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "To whoever cleans up",
-        "body": "I worked in Accounts for thirty one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n\nI'm asking now. I'm sorry it's late.\n\nThe counting robot in the basement doesn't know the company closed. Please tell it it can stop.\n\nEdwin Marsh",
+        "body": "I worked in Accounts for thirty-one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n\nI'm asking now. I'm sorry it's late.\n\nThe counting robot downstairs doesn't know the company closed. Please tell him he can stop.\n\nEdwin Marsh",
         "done": "Edwin's things are safe. The counting can stop."
       },
       "treasures": [
@@ -239,7 +239,7 @@
           "reveal": "clean",
           "name": "Approved Stamp",
           "note": "I must have used it ten thousand times. I never once read what was under it.",
-          "hint": "Under the trash near Anvil's first base."
+          "hint": "Under the trash at Cinder Gate on Anvil."
         },
         {
           "id": "adding_roll",
@@ -249,7 +249,7 @@
           "reveal": "clean",
           "name": "Adding Machine Roll",
           "note": "Every world, added up. The total was always good.",
-          "hint": "Under the trash at Anvil's second base."
+          "hint": "Under the trash at Coilworks on Anvil."
         },
         {
           "id": "name_plate",
@@ -259,7 +259,7 @@
           "reveal": "clean",
           "name": "Desk Nameplate",
           "note": "E. Marsh, Accounts. Third floor, by the window that doesn't open.",
-          "hint": "Under the trash at Anvil's third base."
+          "hint": "Under the trash at Furnace Row on Anvil."
         }
       ]
     }

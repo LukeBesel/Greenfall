@@ -213,6 +213,8 @@ static func _start_builder(site: int) -> void:
 	if fresh:
 		WalkOpening._check(WalkOpening._sel(menu) == "fabricator" and fab.paused(),
 			"first Bay visit leads straight to the stopped builder")
+	elif menu and PadOnly.on:
+		await PadOnly.row(menu, "fabricator")
 	elif menu:
 		menu.select_id("fabricator")
 		await WalkOpening._frames(4)

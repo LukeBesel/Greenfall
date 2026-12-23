@@ -12,6 +12,8 @@ const FILES: Dictionary = {"rope": "wind_rope.gd", "shutters": "wind_shutters.gd
 const DIR: String = "res://planet/planets/tidewell/"
 const POLL_S: float = 0.4
 const RING_M: float = 5.0
+const SHORE_M: float = 3.0
+const DRY_M: float = 0.14
 const LOOK_USEC: int = 5000
 
 var run: Node3D
@@ -109,6 +111,7 @@ func _plan(at: int) -> Array:
 		var room: float = float(cfg["room"][spec["do"]])
 		var want: int = int(spec["n"]) if spec["do"] in ["rope", "flame"] else 1
 		var mine: Array = []
+		var on_beach: bool = spec["do"] in ["shutters", "chair"]  # these find the base's own beach under them
 		for loose: float in [1.0, 0.7, 0.45]:  # a crowded island: a little closer
 			var t0: int = Time.get_ticks_usec()
 			for e: Array in spots:
@@ -118,6 +121,8 @@ func _plan(at: int) -> Array:
 					await get_tree().process_frame
 					t0 = Time.get_ticks_usec()
 				var dir: Vector3 = e[1]
+				if not _dry(at, dir, on_beach):
+					continue
 				if spec["do"] == "flame" and not mine.is_empty() and not _in_step(dir, mine[-1], float(cfg["gap"]), loose, grid.radius_m):
 					continue
 				if _clear(dir, room * loose, took, reach, grid.radius_m):
@@ -131,6 +136,18 @@ func _plan(at: int) -> Array:
 				mine.append(mine[-1] if not mine.is_empty() else [up.x + side.x * 0.02, up.y + side.y * 0.02, up.z + side.z * 0.02])
 		out.append(mine)
 	return out
+
+
+## Off the sea a base draws round itself, which the globe's cells know nothing of.
+func _dry(at: int, dir: Vector3, on_beach: bool) -> bool:
+	for n: Node in run.purpose().sm.prefab(at).find_children("TideSite_*", "", true, false):
+		var isle: TideSite = n as TideSite
+		if isle == null:
+			continue
+		var p: Vector3 = isle.to_local(terrain().ground(dir))
+		if Vector2(p.x, p.z).length() < isle.radius + SHORE_M and not (on_beach and isle.bed_at(p.x, p.z).x > DRY_M):
+			return false
+	return true
 
 
 ## The next lamp lies a walk away from the last one, not across the island.

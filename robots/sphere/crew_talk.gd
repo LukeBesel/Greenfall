@@ -20,6 +20,7 @@ const PILE_PER_HAULER: int = 14
 const WORK_LINE: Dictionary = {"clean": "Cleaning this hex.", "plant": "Planting here.", "water": "Watering the plants.",
 	"find": "Looking for Parts in the trash.", "skim": "Taking trash off the lake."}
 const IDLE_LINE: Dictionary = {
+	"lights": "Looking at the lights.",
 	"zone clean": "No dirty ground left around this base.",
 	"islands": "Use Hover Jets to clean the islands.",
 	"zone done": "My zone is done. Paint more ground for me.",
@@ -181,7 +182,7 @@ static func hub_summary(crew: SphereCrew, hub: int) -> Dictionary:
 		# A Multibot can deliver between sweeps even while assigned to clean.
 		if u["role"] == "haul" or u["mode"] in ["to_bale", "to_depot"] or not (u.get("carry", []) as Array).is_empty():
 			delivers = true
-		var per_hour: float = hexes_per_hour(u) * crew.ground_pace(str(u["type"])) * crew.late_pace()
+		var per_hour: float = hexes_per_hour(u) * crew.ground_pace(str(u["type"])) * crew.late_pace_of(u)
 		rate += per_hour
 		if busy(u):  # [v8bot] a robot cleaning while bales pile up is working, not waiting
 			working += 1
