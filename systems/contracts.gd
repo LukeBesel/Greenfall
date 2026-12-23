@@ -165,7 +165,7 @@ static func press_tip(tpl: String) -> String:
 			return TranslationServer.translate("For Perfect bales, switch off Auto Bale under Upgrades → Lumi.")
 		return TranslationServer.translate("For a Perfect bale, press {cube} when the check appears.")
 	if tpl == "pure_bales":
-		return TranslationServer.translate("For a Pure bale, face scrap with an empty chest and press {cube}.")
+		return TranslationServer.translate("For a Pure bale, face trash with an empty chest and press {cube}.")
 	return ""
 
 
@@ -331,6 +331,7 @@ func _ready() -> void:
 	if unlocked() and (BenchTiers.tab_open("contracts") or GameState.flags.get("requests_unlocked", false)):  # [onboard] [v9b] once the bench has the board
 		GameState.flags["requests_unlocked"] = true
 		step(state(), 0.0, live_value, new_offer)  # a fresh board is filled right away
+	give_missed_parts()
 	if DevHooks.has("contracts-sample"):
 		_sample.call_deferred()
 
@@ -405,7 +406,7 @@ func _bench_hint() -> void:
 	if not Camp.bench_ok() or (is_instance_valid(Subtitles.current) and not Subtitles.current.story_toast_ready()):
 		return
 	GameState.flags["requests_bench_hint"] = true
-	EventBus.toast.emit(tr("The Requests board is ready to build: workbench, Upgrades tab, Request Board."), "story")
+	EventBus.toast.emit(tr("You can build the Request Board now: workbench, Upgrades tab."), "story")
 	Audio.play("chime", 1.1, -6.0)
 
 
@@ -417,7 +418,7 @@ func _announce_unlock() -> void:
 	EventBus.toast.emit(tr("New at the workbench: the Requests board. Small jobs, real rewards."), "story")
 	Audio.play("chime", 1.1, -6.0)
 	if world.get("wren") != null:
-		(world.wren as Wren).speak(tr("The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."), 1)
+		(world.wren as Wren).speak(tr("The signal tower picks up the Cradle's old work orders now. We may as well do them."), 1)
 
 
 ## [onboard] World events handled before the board opened don't count toward its reward track.
@@ -558,6 +559,18 @@ func grant_track(st: Dictionary) -> void:
 		# so a repeat also carries one missing curio until the set is full.
 		_grant_step({"kind": "part", "rarity": 3, "capsule": true}, "track_rep:%d" % (reps_before + k + 1))  # [x018]
 	st["track_done"] = maxi(granted, done)
+
+
+## A named robot part on a step this save has already passed (request 18 was a random crate before
+## it was the Lucky Clover). The Locker lists the part as that request's reward and sells it nowhere
+## else, so a save past the step gets it on load. "seen" remembers every part ever owned: once only.
+static func give_missed_parts() -> void:
+	var granted: int = int(state().get("track_done", 0))
+	for t: Dictionary in track():
+		var id: String = str(t.get("id", ""))
+		if str(t.get("kind", "")) == "builder" and int(t.get("n", 0)) <= granted \
+				and RobotBuilder.count(id) == 0 and not (id in RobotBuilder.st().get("seen", [])):
+			RobotBuilder.add_part(id)
 
 
 ## [x018] key: the one-shot receipt of a "part" step's Parts ("" pays as before).

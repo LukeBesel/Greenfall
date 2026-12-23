@@ -95,8 +95,11 @@ Format: **Decision** — reason. Items marked *(assumption)* are unverified unti
   path could play the finale early in an ordinary district, after which the Cradle Returns frontier
   ended in a dud, and the Cradle path never opened the Seed Ark.
 - **The finale is only "seen" once it has played through** (`flags.bloom_finale_seen` set at the end);
-  quitting mid-cinematic replays it on the next load. The end credits (ui/credits_roll.gd, built from
-  docs/CREDITS.md, skippable) roll once after the first finale; the game then simply carries on.
+  quitting mid-cinematic replays it on the next load. The end credits (ui/credits_roll.gd,
+  skippable) play once after the first finale; the game then simply carries on.
+- **The end credits are the title and slogan, no names** (Lucas, 23 Dec 2026): they sink slowly out from
+  behind the green planet and rest below it, about 20 s. The notices the game has to carry (engine, fonts,
+  docs/CREDITS.md) are in Settings > Gameplay > Licenses (ui/licenses_page.gd).
 - **Bloom Core charge follows the critical path** (`CoreCharge.campaign_progress`): bases at 5,
   frontiers visited / levelled / Growing, the Cradle pad and district. 100% only at the Cradle.
 - **Garden ramp at ~1 h** through research (Seedling/Drip blueprints dearer, Pollinator Survey adds

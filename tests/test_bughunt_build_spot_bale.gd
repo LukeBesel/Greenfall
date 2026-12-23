@@ -191,3 +191,31 @@ func test_the_landing_workbench_keeps_e(carrying: bool = use_parameters([true, f
 	yard.orbit = so
 	assert_true(p._at_build_spot(), "E is the workbench's")
 	assert_null(p.pickup_target(), "not the bale's")
+
+
+## At the mail boat's wheel (Lumi's meta "aboard") a second E while the sounding line ran out, or any
+## E under way, threw the bale in his arms into the sea.
+func test_e_at_a_boats_wheel_never_throws_the_bale_overboard() -> void:
+	var made: Array = _yard()
+	var yard: Yard = made[0]
+	var p := yard.patch
+	p.position.z = 20.0  # by nothing that could use E
+	p.set_meta("aboard", true)
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "", "nothing is offered")
+	_press_e(p)
+	assert_eq(p.carried.size(), 1, "the bale stays in his arms")
+	(p.input as FeelProbe.FeelInput).drop = true
+	p._handle_interact()
+	(p.input as FeelProbe.FeelInput).drop = false
+	assert_eq(p.carried.size(), 0, "its own key still puts it down")
+
+
+func test_ashore_e_still_puts_the_bale_down() -> void:
+	var yard: Yard = _yard()[0]
+	var p := yard.patch
+	p.position.z = 20.0
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place")
+	_press_e(p)
+	assert_eq(p.carried.size(), 0)

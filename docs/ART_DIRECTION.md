@@ -107,8 +107,8 @@ One warm key, a cool fill from the sky, and warm bounce from the ground. Never a
   grass in drifts with bare soil showing; then shrubs and a few trees. Growth is in clumps, never an even lawn of spikes.
 
 ## 7. Interface
-- One language: graphite glass panels (`UITheme.PLUM`), a hairline border, cream text (`CREAM`), amber for the one thing to do.
-  No cyan in interface chrome (it is Lumi's), no blue subtitle labels, no gradients, no glow, no rounded-toy buttons.
+- One language: smoky blue glass with a cyan hairline, cool white text, cyan for what is open or chosen, amber for the one
+  thing to do (Lucas, 15 and 23 Dec 2026). The rules are in [UI_STYLE.md](UI_STYLE.md).
 - In play: the cube count (top left), ONE goal card (top right, two short lines at most), the hotbar, one prompt at Lumi's feet.
   WREN speaks one line, 60 characters or fewer, said once. Never two messages at once; a toast and a WREN line never overlap.
 - Text is always whole words. Scrambled or "decoding" glyphs on a line (`play_yard_dusk`: "so we can 1$/k a0%") read as a bug.

@@ -218,7 +218,7 @@ static func _eye_dot(mi: MeshInstance3D, xf: Transform3D, eyes: Dictionary) -> v
 	if not _prim_cache.has(key):
 		var b := BoxMesh.new()
 		b.size = s
-		_prim_cache[key] = b.get_mesh_arrays()
+		_prim_cache[key] = MeshData.arrays(b, 0)
 	var arr: Array = _prim_cache[key]
 	_append(eyes, arr, xf * Transform3D(Basis.IDENTITY, lb.get_center()), Color.WHITE)
 
@@ -320,12 +320,12 @@ static func _coarse(mesh: Mesh) -> Array:
 	elif mesh is PrimitiveMesh:
 		key = "prim|%d" % mesh.get_instance_id()
 		if not _prim_cache.has(key):
-			_prim_cache[key] = mesh.surface_get_arrays(0) if mesh.get_surface_count() > 0 else []
+			_prim_cache[key] = MeshData.arrays(mesh, 0) if mesh.get_surface_count() > 0 else []
 	if key != "":
 		if stand != null:
 			if mesh is PrimitiveMesh and (mesh as PrimitiveMesh).flip_faces:
 				stand.flip_faces = true
-			_prim_cache[key] = stand.get_mesh_arrays()
+			_prim_cache[key] = MeshData.arrays(stand, 0)
 		return _prim_cache[key]
 	# A rounded box from RobotVisual._rbox: the same box with one bevel step.
 	for k: String in RobotVisual._rbox_cache:
@@ -333,7 +333,7 @@ static func _coarse(mesh: Mesh) -> Array:
 			var rk: String = "rbox|" + k
 			if not _prim_cache.has(rk):
 				var r: float = float(k.split("|")[1])
-				_prim_cache[rk] = ProcMesh.rounded_box(mesh.get_aabb().size, r, 1).surface_get_arrays(0)
+				_prim_cache[rk] = ProcMesh.rounded_arrays(mesh.get_aabb().size, r, 1)
 			return _prim_cache[rk]
 	return _clustered(mesh)
 
@@ -353,7 +353,7 @@ static func _clustered(mesh: Mesh) -> Array:
 	var pc := PackedColorArray()
 	var pi := PackedInt32Array()
 	for s: int in mesh.get_surface_count():
-		var a: Array = mesh.surface_get_arrays(s)
+		var a: Array = MeshData.plain(mesh, s)
 		if a.is_empty() or a[Mesh.ARRAY_VERTEX] == null:
 			continue
 		var sv: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
@@ -394,7 +394,7 @@ static func _clustered(mesh: Mesh) -> Array:
 		if (out[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 > CLUSTER_MAX:
 			var b := BoxMesh.new()
 			b.size = mesh.get_aabb().size
-			var ba: Array = b.get_mesh_arrays()
+			var ba: Array = MeshData.arrays(b, 0)
 			var off: Vector3 = mesh.get_aabb().get_center()
 			var bv: PackedVector3Array = ba[Mesh.ARRAY_VERTEX]
 			for k: int in bv.size():

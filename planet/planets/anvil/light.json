@@ -1,0 +1,35 @@
+{
+  "_doc": "Numbers of the home light (home_light.gd). Metres and seconds, places in the yard's own frame (x along the crane's rails, z toward the base, origin in the middle). place: how far from The Pour's middle the yard may stand (from, to, step) and how uneven its ground may be. stand: where Lumi presses E for a machine and steps off again. rings: one job for each machine (cast_crane.gd load, cast_furnace.gd heat, cast_ladle.gd pour and cool).",
+  "place": {"from": 63.0, "to": 84.0, "step": 3.0, "turns": 48, "uneven": 1.0, "gate_m": 3.5, "wait_s": 25.0, "apart_m": 34.0},
+  "stand": {"cover0": [-17.0, 12.4], "cover1": [-3.0, 2.4], "cover2": [8.0, 5.4], "crane": [-17.0, 12.2], "furnace": [-1.85, 1.4], "ladle": [2.4, -2.2], "vents": [8.0, 5.6], "mould": [4.0, 1.4], "switch": [17.0, 2.7]},
+  "after_s": 1.6,
+  "rings": {
+    "copper": {
+      "load": {"crates": [{"id": "copper1", "sign": "copper", "good": true}, {"id": "copper2", "sign": "copper", "good": true}, {"id": "copper3", "sign": "copper", "good": true}], "need": {"copper": 3}},
+      "heat": {"low": 0.5, "high": 0.72, "drift": 0.05, "hold_s": 27.0},
+      "pour": {"kind": "ring", "rate": [0.35, 0.65], "need": 1.0}
+    },
+    "glass": {
+      "load": {"crates": [{"id": "copper4", "sign": "copper", "good": false}, {"id": "glass1", "sign": "glass", "good": true}, {"id": "tin1", "sign": "tin", "good": false}, {"id": "glass2", "sign": "glass", "good": true}, {"id": "steel1", "sign": "steel", "good": false}], "need": {"glass": 2}},
+      "heat": {"low": 0.28, "high": 0.42, "drift": 0.07, "hold_s": 29.0},
+      "pour": {"kind": "ring", "rate": [0.25, 0.5], "need": 1.15}
+    },
+    "bronze": {
+      "load": {"crates": [{"id": "copper5", "sign": "copper", "good": true}, {"id": "tin2", "sign": "tin", "good": true}, {"id": "copper6", "sign": "copper", "good": true}, {"id": "tin3", "sign": "tin", "good": true}, {"id": "copper7", "sign": "copper", "good": true}, {"id": "glass4", "sign": "glass", "good": false}], "need": {"copper": 3, "tin": 1}},
+      "heat": {"low": 0.56, "high": 0.74, "drift": 0.06, "hold_s": 29.0},
+      "pour": {"kind": "two_gates", "rate": [0.35, 0.62], "need": 1.3}
+    },
+    "cold": {
+      "load": {"crates": [{"id": "cold1", "sign": "cold", "good": true}, {"id": "steel2", "sign": "steel", "good": false}, {"id": "cold2", "sign": "cold", "good": true}, {"id": "cold3", "sign": "cold", "good": true}], "need": {"cold": 3}},
+      "heat": {"low": 0.62, "high": 0.78, "drift": 0.08, "hold_s": 31.0},
+      "pour": {"kind": "ring", "rate": [0.35, 0.6], "need": 1.3},
+      "cool": {"kind": "cool", "vents": 4}
+    },
+    "steel": {
+      "load": {"crates": [{"id": "steel3", "sign": "steel", "good": true}, {"id": "steel4", "sign": "steel", "good": true}, {"id": "steel5", "sign": "steel", "good": true}], "need": {"steel": 3}},
+      "heat": {"low": 0.76, "high": 0.9, "drift": 0.09, "hold_s": 33.0},
+      "pour": {"kind": "turning", "rate": [0.35, 0.6], "need": 1.6}
+    }
+  },
+  "film": {"dusk": 0.765, "ring_s": 2.3}
+}

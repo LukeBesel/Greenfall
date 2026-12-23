@@ -86,6 +86,7 @@ func _build() -> void:
 	future.name = "FutureLayer"
 	w.add_child(future)
 	future.setup(g.grid, g.terrain, g.cells, g.streamer)
+	future.watch_sites(g.site_manager)  # its pots and lamps keep off the towns' roads
 	future.eye_fn = sky.eye_fn
 	future.sky = sky
 	if DevHooks.has("orbit-future"):

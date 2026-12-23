@@ -1,0 +1,29 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/core.py. Sources: docs/sounds/core.md.",
+ "sounds": {
+  "clank": [
+   "core/clank_1.ogg",
+   "core/clank_2.ogg",
+   "core/clank_3.ogg"
+  ],
+  "base_wake": [
+   "core/base_wake_1.ogg"
+  ],
+  "boost_on": [
+   "core/boost_on_1.ogg",
+   "core/boost_on_2.ogg",
+   "core/boost_on_3.ogg"
+  ],
+  "boost_loop": [
+   "core/boost_loop_1.ogg"
+  ],
+  "sled_loop": [
+   "core/sled_loop_1.ogg"
+  ]
+ },
+ "loops": [
+  "boost_loop",
+  "sled_loop"
+ ],
+ "gain_db": -8.0
+}

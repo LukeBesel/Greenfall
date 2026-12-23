@@ -1,0 +1,226 @@
+{
+ "Find the canteen's chairs: %d / %d": {
+  "de": "Finde die Stühle der Kantine: %d / %d",
+  "fr": "Trouve les chaises de la cantine : %d / %d",
+  "es": "Encuentra las sillas del comedor: %d / %d",
+  "pt_BR": "Encontre as cadeiras do refeitório: %d / %d",
+  "ja": "食堂の椅子を見つけよう：%d / %d",
+  "zh_CN": "找到食堂的椅子：%d / %d"
+ },
+ "Take the chair to the long table by the canteen: %d / %d": {
+  "de": "Bring den Stuhl zum langen Tisch bei der Kantine: %d / %d",
+  "fr": "Porte la chaise à la longue table près de la cantine : %d / %d",
+  "es": "Lleva la silla a la mesa larga junto al comedor: %d / %d",
+  "pt_BR": "Leve a cadeira até a mesa comprida perto do refeitório: %d / %d",
+  "ja": "食堂のそばの長いテーブルへ椅子を運ぼう：%d / %d",
+  "zh_CN": "把椅子搬到食堂旁的长桌边：%d / %d"
+ },
+ "pick up the chair": {
+  "de": "Stuhl aufheben",
+  "fr": "prendre la chaise",
+  "es": "recoger la silla",
+  "pt_BR": "pegar a cadeira",
+  "ja": "椅子を持つ",
+  "zh_CN": "拿起椅子"
+ },
+ "set the chair at the table": {
+  "de": "Stuhl an den Tisch stellen",
+  "fr": "mettre la chaise à la table",
+  "es": "poner la silla en la mesa",
+  "pt_BR": "pôr a cadeira na mesa",
+  "ja": "椅子をテーブルに置く",
+  "zh_CN": "把椅子放到桌边"
+ },
+ "Five chairs round one long table. It feels like someone lives here.": {
+  "de": "Fünf Stühle um einen langen Tisch. Es fühlt sich an, als ob hier jemand wohnt.",
+  "fr": "Cinq chaises autour d'une longue table. On dirait que quelqu'un vit ici.",
+  "es": "Cinco sillas en torno a una mesa larga. Parece que aquí vive alguien.",
+  "pt_BR": "Cinco cadeiras em volta de uma mesa comprida. Parece que alguém mora aqui.",
+  "ja": "長いテーブルに椅子が5つ。誰かが暮らしているみたいだね。",
+  "zh_CN": "一张长桌，五把椅子。感觉这里有人住着。"
+ },
+ "Wind the rail clocks: %d / %d": {
+  "de": "Zieh die Bahnhofsuhren auf: %d / %d",
+  "fr": "Remonte les horloges de la gare : %d / %d",
+  "es": "Da cuerda a los relojes de la estación: %d / %d",
+  "pt_BR": "Dê corda nos relógios da estação: %d / %d",
+  "ja": "駅の時計のねじを巻こう：%d / %d",
+  "zh_CN": "给车站的钟上发条：%d / %d"
+ },
+ "wind the clock": {
+  "de": "Uhr aufziehen",
+  "fr": "remonter l'horloge",
+  "es": "dar cuerda al reloj",
+  "pt_BR": "dar corda no relógio",
+  "ja": "時計のねじを巻く",
+  "zh_CN": "给钟上发条"
+ },
+ "Six clocks, all telling the same time. The rail crews would like that.": {
+  "de": "Sechs Uhren, und alle zeigen dieselbe Zeit. Das würde den Bahnleuten gefallen.",
+  "fr": "Six horloges, toutes à la même heure. Les cheminots seraient contents.",
+  "es": "Seis relojes, todos con la misma hora. A los ferroviarios les gustaría.",
+  "pt_BR": "Seis relógios, todos na mesma hora. Os ferroviários iam gostar.",
+  "ja": "6つの時計が、みんな同じ時刻を指している。鉄道の人たちも喜ぶね。",
+  "zh_CN": "六座钟，时间全都一样。铁路工人们会喜欢的。"
+ },
+ "Lay grass over the bare slag: %d / %d": {
+  "de": "Leg Gras über die kahle Schlacke: %d / %d",
+  "fr": "Pose de l'herbe sur le laitier nu : %d / %d",
+  "es": "Pon hierba sobre la escoria desnuda: %d / %d",
+  "pt_BR": "Ponha grama sobre a escória nua: %d / %d",
+  "ja": "むき出しのスラグに芝を敷こう：%d / %d",
+  "zh_CN": "在裸露的矿渣上铺草皮：%d / %d"
+ },
+ "Fetch rolls of grass by the Winch House: %d / %d": {
+  "de": "Hol Grasrollen beim Windenhaus: %d / %d",
+  "fr": "Va chercher des rouleaux d'herbe près du treuil : %d / %d",
+  "es": "Trae rollos de hierba de la caseta del cabrestante: %d / %d",
+  "pt_BR": "Busque rolos de grama perto da casa do guincho: %d / %d",
+  "ja": "巻き上げ小屋のそばで芝のロールを取ろう：%d / %d",
+  "zh_CN": "去绞车房旁取草皮卷：%d / %d"
+ },
+ "unroll the grass": {
+  "de": "Gras ausrollen",
+  "fr": "dérouler l'herbe",
+  "es": "desenrollar la hierba",
+  "pt_BR": "desenrolar a grama",
+  "ja": "芝を広げる",
+  "zh_CN": "铺开草皮"
+ },
+ "take three rolls of grass": {
+  "de": "drei Grasrollen nehmen",
+  "fr": "prendre trois rouleaux d'herbe",
+  "es": "tomar tres rollos de hierba",
+  "pt_BR": "pegar três rolos de grama",
+  "ja": "芝のロールを3つ取る",
+  "zh_CN": "拿三卷草皮"
+ },
+ "Six green patches on the slag. The flower pots have company now.": {
+  "de": "Sechs grüne Flecken auf der Schlacke. Jetzt haben die Blumentöpfe Gesellschaft.",
+  "fr": "Six carrés verts sur le laitier. Les pots de fleurs ont de la compagnie.",
+  "es": "Seis parches verdes en la escoria. Las macetas ya tienen compañía.",
+  "pt_BR": "Seis canteiros verdes na escória. Os vasos de flores já têm companhia.",
+  "ja": "スラグの上に緑が6か所。植木鉢にも仲間ができたね。",
+  "zh_CN": "矿渣上有了六块绿地。花盆们有伴了。"
+ },
+ "Open the valves along the pipes: %d / %d": {
+  "de": "Öffne die Ventile an den Rohren: %d / %d",
+  "fr": "Ouvre les vannes le long des tuyaux : %d / %d",
+  "es": "Abre las válvulas de las tuberías: %d / %d",
+  "pt_BR": "Abra as válvulas ao longo dos canos: %d / %d",
+  "ja": "パイプ沿いのバルブを開けよう：%d / %d",
+  "zh_CN": "打开管道沿线的阀门：%d / %d"
+ },
+ "open the valve": {
+  "de": "Ventil öffnen",
+  "fr": "ouvrir la vanne",
+  "es": "abrir la válvula",
+  "pt_BR": "abrir a válvula",
+  "ja": "バルブを開ける",
+  "zh_CN": "打开阀门"
+ },
+ "Six valves open, and the first water is running. Now for the pumps.": {
+  "de": "Sechs Ventile sind offen, und das erste Wasser läuft. Jetzt kommen die Pumpen dran.",
+  "fr": "Six vannes ouvertes, et la première eau coule. Au tour des pompes.",
+  "es": "Seis válvulas abiertas y ya corre la primera agua. Ahora, las bombas.",
+  "pt_BR": "Seis válvulas abertas, e a primeira água já corre. Agora, as bombas.",
+  "ja": "バルブが6つ開いて、最初の水が流れ出した。次はポンプだね。",
+  "zh_CN": "六个阀门都开了，第一股水流出来了。接下来是水泵。"
+ },
+ "Tie new ropes to the mooring posts: %d / %d": {
+  "de": "Binde neue Seile an die Poller: %d / %d",
+  "fr": "Attache des cordes neuves aux bittes : %d / %d",
+  "es": "Ata cuerdas nuevas a los postes de amarre: %d / %d",
+  "pt_BR": "Amarre cordas novas nos postes de atracação: %d / %d",
+  "ja": "係留柱に新しいロープを結ぼう：%d / %d",
+  "zh_CN": "给系船柱系上新绳子：%d / %d"
+ },
+ "Clear the marked hex. There's a mooring post under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter steht ein Poller.",
+  "fr": "Nettoie l'hexagone indiqué. Il y a une bitte dessous.",
+  "es": "Limpia el hexágono marcado. Debajo hay un poste de amarre.",
+  "pt_BR": "Limpe o hexágono marcado. Há um poste de atracação embaixo.",
+  "ja": "印の付いたヘックスを片づけよう。その下に係留柱があるよ。",
+  "zh_CN": "清理标记的六角格。下面有一根系船柱。"
+ },
+ "tie a new rope": {
+  "de": "neues Seil festbinden",
+  "fr": "attacher une corde neuve",
+  "es": "atar una cuerda nueva",
+  "pt_BR": "amarrar uma corda nova",
+  "ja": "新しいロープを結ぶ",
+  "zh_CN": "系上新绳子"
+ },
+ "Five posts, five new ropes. The barges have somewhere to tie up again.": {
+  "de": "Fünf Poller, fünf neue Seile. Die Kähne können wieder festmachen.",
+  "fr": "Cinq bittes, cinq cordes neuves. Les péniches peuvent s'amarrer de nouveau.",
+  "es": "Cinco postes, cinco cuerdas nuevas. Las barcazas ya tienen dónde amarrar.",
+  "pt_BR": "Cinco postes, cinco cordas novas. As barcaças têm onde atracar de novo.",
+  "ja": "柱が5本、新しいロープも5本。はしけがまたつなげるね。",
+  "zh_CN": "五根柱子，五条新绳子。驳船又有地方停靠了。"
+ },
+ "Five buckets, all back in a row. The wheel can clear the bend again.": {
+  "de": "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann die Biegung wieder frei machen.",
+  "fr": "Cinq godets, tous de nouveau alignés. La roue peut de nouveau dégager le coude.",
+  "es": "Cinco cangilones, todos en fila otra vez. La rueda ya puede volver a despejar la curva.",
+  "pt_BR": "Cinco caçambas, todas em fila de novo. A roda já pode limpar a curva outra vez.",
+  "ja": "バケットが5つ、またきれいに並んだ。これでホイールはまた曲がり角をきれいにできるね。",
+  "zh_CN": "五个矿斗，又排成一排了。斗轮可以重新清理河湾了。"
+ },
+ "Find the office logbooks: %d / %d": {
+  "de": "Finde die Bücher aus dem Büro: %d / %d",
+  "fr": "Trouve les registres du bureau : %d / %d",
+  "es": "Encuentra los libros de la oficina: %d / %d",
+  "pt_BR": "Encontre os livros do escritório: %d / %d",
+  "ja": "事務所の帳簿を見つけよう：%d / %d",
+  "zh_CN": "找到办公室的账簿：%d / %d"
+ },
+ "Clear the marked hex. One of the office logbooks is under it.": {
+  "de": "Mach das markierte Hexfeld sauber. Darunter liegt eins der Bücher aus dem Büro.",
+  "fr": "Nettoie l'hexagone indiqué. Un des registres du bureau est dessous.",
+  "es": "Limpia el hexágono marcado. Debajo hay uno de los libros de la oficina.",
+  "pt_BR": "Limpe o hexágono marcado. Um dos livros do escritório está embaixo.",
+  "ja": "印の付いたヘックスを片づけよう。その下に事務所の帳簿が1冊あるよ。",
+  "zh_CN": "清理标记的六角格。下面有一本办公室的账簿。"
+ },
+ "All six logbooks have gone up. The counting robot has his numbers back.": {
+  "de": "Alle sechs Bücher sind oben. Der Zählroboter hat seine Zahlen wieder.",
+  "fr": "Les six registres sont montés. Le robot compteur a retrouvé ses chiffres.",
+  "es": "Los seis libros ya están arriba. El robot contador ha recuperado sus números.",
+  "pt_BR": "Os seis livros já subiram. O robô contador tem seus números de volta.",
+  "ja": "六冊とも上に届いたよ。数えるロボットに数字が戻ったね。",
+  "zh_CN": "六本账簿都送上去了。计数机器人又有他的数字了。"
+ },
+ "The points are set. Now the wagons need a signal.": {
+  "de": "Die Weichen sind gestellt. Jetzt brauchen die Wagen ein Signal.",
+  "fr": "Les aiguillages sont réglés. Il faut maintenant un signal aux wagons.",
+  "es": "Las agujas están listas. Ahora los vagones necesitan una señal.",
+  "pt_BR": "Os desvios estão ajustados. Agora os vagões precisam de um sinal.",
+  "ja": "ポイントは全部切り替わった。あとは貨車に信号が必要だね。",
+  "zh_CN": "道岔都扳好了。现在货车需要一个信号。"
+ },
+ "Not one squeak left. Now they need their turntable.": {
+  "de": "Kein Quietschen mehr. Jetzt brauchen sie ihre Drehscheibe.",
+  "fr": "Plus un seul grincement. Il leur faut maintenant leur plaque tournante.",
+  "es": "Ni un chirrido. Ahora necesitan su plataforma giratoria.",
+  "pt_BR": "Nem um rangido. Agora elas precisam do girador.",
+  "ja": "もうどこもきしまない。あとは転車台が必要だね。",
+  "zh_CN": "一点吱嘎声都没有了。现在它们需要转车台。"
+ },
+ "Nine fruit trees among the pipes. It's a real orchard now.": {
+  "de": "Neun Obstbäume zwischen den Rohren. Jetzt ist es ein richtiger Obstgarten.",
+  "fr": "Neuf arbres fruitiers parmi les tuyaux. C'est un vrai verger, maintenant.",
+  "es": "Nueve frutales entre las tuberías. Ahora sí es un huerto de verdad.",
+  "pt_BR": "Nove árvores frutíferas entre os canos. Agora é um pomar de verdade.",
+  "ja": "パイプの間に果物の木が九本。これで本物の果樹園だね。",
+  "zh_CN": "管道之间有九棵果树。现在这里是真正的果园了。"
+ },
+ "This mill still rolls steel for nobody. Stop it, and its coils make good bales.": {
+  "de": "Dieses Werk walzt noch Stahl, für niemanden. Halt es an, dann werden aus den Rollen gute Ballen.",
+  "fr": "Ce laminoir roule encore de l'acier pour personne. Arrête-le : ses bobines feront de bonnes balles.",
+  "es": "Este laminador sigue haciendo acero para nadie. Páralo y sus bobinas darán buenas pacas.",
+  "pt_BR": "Esta laminadora ainda faz aço para ninguém. Pare-a, e as bobinas dão bons fardos.",
+  "ja": "この工場は誰のためでもなく鋼を作り続けている。止めれば、コイルがいいベールになるよ。",
+  "zh_CN": "这座工厂还在轧钢，却没人要。让它停下来，钢卷能压出好捆包。"
+ }
+}

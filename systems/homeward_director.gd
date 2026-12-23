@@ -290,7 +290,23 @@ func _process(delta: float) -> void:
 	# Only their work up to the boarding checkpoint belongs to this slot.
 	if world and world.get("launching") == true:
 		return
+	_mark_leave_story(Homeward.current_planet())
 	record_survey(Homeward.measure_current())
+
+
+## The card has come to the step this planet's way onward belongs to (Homeward.leave_story_told).
+func _mark_leave_story(k: int) -> void:
+	if k < 1 or Homeward.leave_story_told(k):
+		return
+	var card: Objectives = world.get("objectives") as Objectives if world else null
+	if card == null:
+		return
+	var step := str(Homeward.leave_def(k)["story"])
+	for i: int in card.chain.size():
+		if str(card.chain[i]["id"]) == step:
+			if card.step >= i:
+				Homeward.mark_beat(Homeward.leave_story_beat(k))
+			return
 
 
 func record_survey(share: float) -> void:
@@ -340,12 +356,12 @@ func record_survey(share: float) -> void:
 	_pump()
 
 
-## Past the first 15% the crews of planets 2 to 5 slow down (SphereCrew.late_pace). WREN says why,
+## Where a planet's robots slow down in Lumi's sight too (SphereCrew.late_pace_at "pace"), WREN says why,
 ## once per planet and after the way onward, so nobody takes it for a fault.
 func _late_word(k: int, clean: float) -> void:
 	if k <= 0 or clean > 0.9 or "late" in _queue or Homeward.beat_done("%s_late" % _pid(k)):
 		return
-	if SphereCrew.late_pace_at(_pid(k), clean) < LATE_TOLD and SignalTower.tier() > 0:
+	if SphereCrew.late_pace_at(_pid(k), clean, "pace") < LATE_TOLD and SignalTower.tier() > 0:
 		_queue.append("late")
 
 
@@ -1005,6 +1021,8 @@ func _build_home_site() -> void:
 		# Its parked rocket replaces the old flat district's separate gantry.
 		if Homeward.current_planet() != 0 or sites.sm == null or sites.sm.planet_id != str(Homeward.planet_def(0)["id"]):
 			return
+		if GameState.flags.get("home_last_seed", false):
+			Homeward.mark_beat(Homeward.SEED_BEAT)  # planted before the profile kept it
 		var yard: SitePrefab = sites.sm.prefab(0)
 		if yard:
 			_build_bed(yard, yard.anchor_local("rocket_pad") * Transform3D(Basis(), YARD_BED_OFFSET))
@@ -1111,6 +1129,7 @@ func _build_bed(parent: Node, at: Transform3D) -> void:
 func _use_bed() -> void:
 	if not GameState.flags.get("home_last_seed", false):
 		GameState.flags["home_last_seed"] = true
+		Homeward.mark_beat(Homeward.SEED_BEAT)
 		var sprout := _bed.get_node("Sprout") as Node3D
 		sprout.visible = true
 		if not Settings.reduced_motion:

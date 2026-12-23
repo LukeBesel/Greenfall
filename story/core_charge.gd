@@ -343,7 +343,7 @@ func _beat_memory() -> bool:
 			c.wren(tr("Remember the garden deck? You watered every bed twice, just to be sure."), 2)
 		if t > 5.8 and said == 1:
 			said = 2
-			c.wren(tr("Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."), 2)
+			c.wren(tr("Every patch you clean down there turns into a bed like these. You are bringing the garden back."), 2)
 		await c.frame
 	lumi.beam_at(null)
 	await c.end()
@@ -434,7 +434,7 @@ func _beat_ark_star() -> void:
 		if t > 2.5 and said == 0:
 			said = 1
 			c.caption("")
-			c.wren(tr("Lumi, look up. That light. West to east, steady, not twinkling."), 2)
+			c.wren(tr("There, Lumi, over the rooftops. West to east, steady, not twinkling."), 2)
 			if model:
 				model.set_happy(1.0)
 		if t > 7.0 and said == 1:

@@ -151,6 +151,10 @@ static func make_mat(env: AnvilEnv, key: String) -> Material:
 			var gv := AssetLib.pbr_material("dry_ground_rocks", 0.5, Color(0.62, 0.5, 0.46), false)
 			gv.metallic = 0.0
 			return gv
+		"ballast":  # a track bed: broken stone laid by the metre ("gravel" stretched one picture over 80 m)
+			var bl := AssetLib.pbr_material("rubble", 0.42, Color(0.56, 0.47, 0.43), true)
+			bl.metallic = 0.0
+			return bl
 		"ridge":
 			var rg: ShaderMaterial = env._terrain_material(0.55)
 			rg.set_shader_parameter("ember", 0.0)

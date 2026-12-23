@@ -239,6 +239,9 @@ func build(p_world: Node3D) -> void:
 	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
 	w.add_child(rain_bed)
 	rain_bed.setup(w)
+	var weather_sounds := WeatherSounds.new()  # quiet beds of the planet's weather (audio/weather_sounds.gd)
+	w.add_child(weather_sounds)
+	weather_sounds.setup(w)
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before hud")
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
@@ -251,6 +254,7 @@ func build(p_world: Node3D) -> void:
 	w.add_child(pm)
 	pm.closed.connect(on_modal_closed)
 	w.set("pause_menu", pm)
+	Settings.pad_lost.connect(_on_pad_lost)
 	BuildBudget.lap("orbit hud+pause")
 	BuildBudget.step("garden, green, HUD")
 	await BuildBudget.check("orbit hud")  # [orbE]
@@ -569,6 +573,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 			if paint != "":
 				var tint := LumiStyle.swatch(paint)
 				EventBus.toast.emit(tr("Found %s paint! Try it at the Locker by the workbench.") % tr(str(tint.name)), "reward")
+				Audio.play("find", 1.15, -8.0)
 				if not Settings.reduced_motion:
 					Vfx.burst("sparkle", center, LumiStyle.swatch_color(tint), 1.0)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
@@ -676,7 +681,9 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
+	if crews:
+		crews.speak(p)  # [v6crew] standing by a robot: it says what it is doing, or why it can't work
+	return ""
 
 
 func any_modal_open() -> bool:
@@ -1473,8 +1480,19 @@ func overlay_open() -> bool:
 	return sites != null and sites.picker != null and sites.picker.is_open
 
 
+func _pause() -> void:
+	(w.get("pause_menu") as PauseMenu).open_menu()
+	set_input(false)
+
+
+## The controller in use was unplugged or its battery died: the game stops, as Start would stop it.
+## Lumi walked on by himself with the stick's last push.
+func _on_pad_lost() -> void:
+	if w.is_inside_tree() and not any_screen_open() and not overlay_open():
+		_pause()
+
+
 func unhandled_input(event: InputEvent) -> void:
-	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
 	if event.is_action_pressed("ui_cancel") and cam.view == "command":
@@ -1485,8 +1503,7 @@ func unhandled_input(event: InputEvent) -> void:
 		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
-		pm.open_menu()
-		set_input(false)
+		_pause()
 		w.get_viewport().set_input_as_handled()
 	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

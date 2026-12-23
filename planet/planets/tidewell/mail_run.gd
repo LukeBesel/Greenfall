@@ -29,11 +29,16 @@ const AHEAD_STEPS: int = 5       # so many steps before the boat the lanes are l
 const BACK_M: float = 700.0      # further than this from the boat, the card sends Lumi to a base by it
 
 var hubs: Array[Vector3] = []
+## Later chapters that use the boat: a route step's "part" -> the node that answers for it with
+## trail_site(), trail_target(), trail_hex(), trail_way() and boat_stop(), the landing (index into
+## "stops") where the boat waits for Lumi while the chapter is on, -1 for none (grove_run.gd).
+var parts: Dictionary = {}
 var field_out: Node              # outskirts_field.gd, for what stands in the sea
 var cfg: Dictionary = {}
 var lane: RefCounted
 var boat: Node3D
 var ready_: bool = false
+var left_out: bool = false       # there is no round on this sea: the later chapters are out too
 
 var _world: Node
 var _grid: SphereGrid
@@ -66,7 +71,7 @@ func _process(delta: float) -> void:
 	if _world.get("objectives") == null or _world.get("interactables") == null or OrbitSites.of(_world) == null:
 		return
 	if not open():
-		if _ahead.is_empty() and _steps_to_go() <= AHEAD_STEPS:
+		if _ahead.is_empty() and steps_to(BOAT_STEP) <= AHEAD_STEPS:
 			_think_ahead()
 		return
 	if not ready_:
@@ -91,14 +96,14 @@ static func key_of(leg: int) -> String:
 
 ## Whether the story has come to the mail boat. Before that nothing of it is seen.
 func open() -> bool:
-	return GameState.flags.has(STATE) or _steps_to_go() <= 0
+	return GameState.flags.has(STATE) or steps_to(BOAT_STEP) <= 0
 
 
-## Steps on the card before the one that asks for the boat.
-func _steps_to_go() -> int:
+## Steps on the card before the one with this id.
+func steps_to(id: String) -> int:
 	var steps: Objectives = _world.get("objectives") as Objectives
 	for i: int in steps.chain.size():
-		if steps.chain[i].get("id") == BOAT_STEP:
+		if steps.chain[i].get("id") == id:
 			return i - steps.step
 	return 1 << 20
 
@@ -147,10 +152,28 @@ func _keep() -> void:
 ## An older save that has answered the radio already, or a sea without a way: the mail is out.
 func _skip() -> void:
 	_laying = false
+	left_out = true
 	GameState.stats[BOAT_STEP] = 1
 	for leg: int in legs():
 		GameState.stats[key_of(leg)] = spots_of(leg) + 1
+	pass_by(get_parent())
 	set_process(false)
+
+
+## A chapter that is left out is passed at once: its cards don't come up one after the other. When
+## the card is not there yet, it is passed as soon as the step before it is done.
+static func pass_by(world: Node) -> void:
+	var card: Objectives = world.get("objectives") as Objectives if world != null else null
+	if card == null:
+		return
+	_pass(card)
+	card.completed.connect(func(_i: int) -> void: _pass(card))
+
+
+static func _pass(card: Objectives) -> void:
+	var def: Dictionary = card.current() if card.revealed else {}
+	if def.has("trail") and card.value_of(def) >= card.target_of(def):
+		card._catch_up()
 
 
 # --- The round ------------------------------------------------------------------------------------
@@ -344,8 +367,7 @@ func _use_boat() -> void:
 	if not boat.running:
 		boat.running = true
 		GameState.stats[BOAT_STEP] = 1
-		Audio.play("clank", 0.8, -6.0)
-		Audio.play("tidewell_bell", 1.25, -9.0)
+		Audio.play("tw_mail_engine_start")
 	boat.board()
 	_keep()
 
@@ -399,6 +421,10 @@ func _stop_by(p: Vector3) -> int:
 func recall_stop() -> int:
 	var stops: Array = cfg["stops"]
 	var leg: int = leg_now()
+	for part: Node in parts.values() if leg >= legs() else []:
+		var at: int = part.call("boat_stop")
+		if at >= 0:
+			return at
 	if leg >= legs() or int(stops[leg]) < 0:  # from the big bell on: no base there, the lane's other end is home
 		return stops.size() - 1
 	return leg
@@ -419,7 +445,7 @@ func _put(id: String, leg: int, k: int) -> void:
 	n.add_child(Props.buoy(leg + k, done))
 	_lean(n, 0.0 if done else 1.0)
 	if not done:
-		_use(n, tr("%s   right the bell buoy") % "E", _right.bind(id, leg, k))
+		_use(n, tr("%s   raise the bell buoy") % "E", _right.bind(id, leg, k))
 
 
 func _put_landing(id: String, stop: int) -> void:
@@ -469,11 +495,11 @@ func _right(id: String, leg: int, k: int) -> void:
 	n.get_child(0).free()
 	n.add_child(Props.buoy(leg + k, true))
 	_lean(n, 1.0)
-	Audio.play("clank", 0.7, -8.0)
+	Audio.play("tw_mail_buoy_up")
 	Vfx.burst("puff", n.global_position, Color(0.9, 0.97, 1.0, 0.8), 2.0)
 	var tw: Tween = n.create_tween()
 	tw.tween_method(func(v: float) -> void: _lean(n, v), 1.0, 0.0, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_callback(func() -> void: Audio.play("tidewell_bell", 0.9 + 0.05 * (k % 5), -5.0))
+	tw.tween_callback(func() -> void: Audio.play("tw_mail_buoy_bell"))
 	_count(leg)
 
 
@@ -483,14 +509,14 @@ func _haul(id: String, leg: int, k: int) -> void:
 	(_state["done"] as Array).append(id)
 	var n: Node3D = _things[id]
 	(_world.get("interactables") as Interactables).unregister(n)
-	Audio.play("sweep", 0.8, -6.0)
+	Audio.play("tw_mail_haul")
 	var from: Transform3D = n.global_transform
 	var tw: Tween = n.create_tween()
 	tw.tween_method(func(v: float) -> void:
 		var to: Vector3 = boat.lumi.global_position + boat.lumi.up() * 0.4
 		n.global_transform = Transform3D(from.basis.scaled(Vector3.ONE * lerpf(1.0, 0.45, v)), from.origin.lerp(to, v) + from.basis.y * sin(v * PI) * 2.2), 0.0, 1.0, 0.8)
 	tw.tween_callback(func() -> void:
-		Audio.play("thud", 1.2, -8.0)
+		Audio.play("tw_mail_haul_in")
 		for c: Node in n.get_children():
 			c.queue_free())
 	@warning_ignore("integer_division")
@@ -511,9 +537,9 @@ func _post(id: String, stop: int) -> void:
 	var n: Node3D = _things[id]
 	(_world.get("interactables") as Interactables).unregister(n)
 	_dress_landing(n, stop)
-	Audio.play("clank", 1.3, -10.0)
+	Audio.play("tw_mail_post")
 	if int((cfg["stops"] as Array)[stop]) < 0:
-		Audio.play("tidewell_bell", 0.6, -2.0)
+		Audio.play("tw_mail_north_bell")
 	_count(leg)
 	_ashore = leg_now() >= legs()
 	var viewer: DocumentView = _world.get("doc_view") as DocumentView
@@ -549,8 +575,19 @@ func _tend_floats(leg: int) -> void:
 
 # --- For the card and the test player ---------------------------------------------------------------
 
+func _part(def: Dictionary) -> Node:
+	return parts.get(str(def.get("part", "")))
+
+
+## The round is over: Lumi leaves the wheel by himself, if he is at it.
+func go_ashore() -> void:
+	_ashore = boat.aboard
+
+
 ## The base to fly to when Lumi is far from the boat (-1: no flight).
-func trail_site(_def: Dictionary) -> int:
+func trail_site(def: Dictionary) -> int:
+	if _part(def) != null:
+		return _part(def).call("trail_site")
 	var sites: OrbitSites = OrbitSites.of(_world) if _world != null else null
 	if not ready_ or boat.aboard or sites == null or not sites.rocket_unlocked():
 		return -1
@@ -563,6 +600,8 @@ func trail_site(_def: Dictionary) -> int:
 
 ## What comes next: the boat, the first spot left on this leg, then its letter box.
 func trail_target(def: Dictionary) -> Variant:
+	if _part(def) != null:
+		return _part(def).call("trail_target")
 	if not ready_:
 		return null
 	if trail_site(def) >= 0:
@@ -584,8 +623,8 @@ func _next_spot(leg: int) -> int:
 	return -1
 
 
-func trail_hex(_def: Dictionary) -> int:
-	return -1
+func trail_hex(def: Dictionary) -> int:
+	return int(_part(def).call("trail_hex")) if _part(def) != null else -1
 
 
 func trail_press(_def: Dictionary) -> bool:
@@ -594,6 +633,8 @@ func trail_press(_def: Dictionary) -> bool:
 
 ## Aboard, the way to the marker follows the lane: the point to steer for now.
 func trail_way(def: Dictionary) -> Variant:
+	if _part(def) != null:
+		return _part(def).call("trail_way")
 	var to: Variant = trail_target(def)
 	if not ready_ or not boat.aboard or not to is Vector3:
 		return to

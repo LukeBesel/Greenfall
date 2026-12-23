@@ -1,7 +1,7 @@
 {
 	"_doc": "How junk LOOKS (planet/junk_looks.gd). Nothing here changes a piece: model ids, types, volumes, places and counts stay in junk.json and SphereField. looks: for a junk model, kit pieces (art/models/junk/junk_kit.glb and junk_kit_b.glb, built by build_junk.py; kit b is the colony's own hardware: power_cell, coolant_tank, hull_panel, cable_spool, solar_shard, drone_shell, servo_arm, work_helmet) or litter pieces (assets/litter: can_01..03, bottle_01..03, bag_01..03, tyre_01..03, cardboard_01..03, glass_01..03, food_01..03, scrap_01..03, and drum_01..03, whose files are barrel_01..03) or large junk (assets/junk: car, cart, washer, fridge, dumpster, tangle, crt, tower, hatch; always true size) that stand in for a share of its pieces, fitted into the model's own box. mesh = kit piece, share = 0..1 of that model's pieces, rot = degrees [x, y, z] before fitting, quat = the same as [x, y, z, w], scale = times the fitted size, size = times the true size instead of fitting, split = a tyre whose split is turned out of a heap, flat = never stood on its side, yaw = degrees turned after rot or quat, room = smallest heap radius in metres it may lie in (on open ground it takes free ground of its own size), works = loose only this many metres from an industrial base, landmark = only a landmark wears it, wall = stands at the end of a building's side wall, never at its front, rare = no second one within TrashPileView.RARE_APART_M, land / land_low = its pose as a landmark [x, y, z, w, lift in metres] (land_low on the Low preset), val = brightness. tone: per model (and 'default', and 'kit' / 'kit_b' / 'litter' / 'large' for the pieces of each kit, the litter set and large junk) sat = saturation kept, val = brightness kept, dust = share of dust colour. ground: dirt = the colour that climbs each piece from the ground, dust = the film on it, dirt_share = share of the piece's size the dirt climbs (at most dirt_max metres), far_mean / far_amt = the colour far pieces lean to and by how much.",
-	"_stride_doc": "Shift each successive instance of the same model through its weighted looks on a street. A random starting point per hex preserves proportions. The glass set visits all four silhouettes before repeating.",
-	"street_stride": {"wine_bottles_01": 0.25, "trashbag": 0.45, "cardboard_box_01": 0.4, "compost_bag_02": 0.37, "plastic_bottle_gallon": 0.45, "rubber_boots": 0.41},
+	"_stride_doc": "Shift each successive instance of the same model through its weighted looks on a street. A random starting point per hex preserves proportions. The glass set changes with every piece.",
+	"street_stride": {"wine_bottles_01": 0.381966, "trashbag": 0.45, "cardboard_box_01": 0.4, "compost_bag_02": 0.37, "plastic_bottle_gallon": 0.45, "rubber_boots": 0.41},
 	"looks": {
 		"Television_01": [{"mesh": "crt_monitor", "share": 0.0}, {"mesh": "drone_shell", "share": 0.15, "scale": 1.05, "flat": true}, {"mesh": "happy_tube", "share": 0.25, "scale": 1.12, "flat": true}, {"mesh": "crt", "share": 0.3, "size": 1.0, "flat": true}, {"mesh": "crt", "share": 0.15, "size": 1.0, "flat": true, "quat": [-0.707107, 0.0, 0.0, 0.707107]}],
 		"covered_car": [{"mesh": "car", "share": 0.25, "size": 1.0, "yaw": 90, "flat": true}, {"mesh": "car", "share": 0.2, "size": 1.0, "yaw": 90, "flat": true, "quat": [-0.724219, 0.0, 0.004116, 0.689558], "land": [-0.724219, 0, 0.004116, 0.689558, 0.91], "land_low": [-0.724219, 0, 0.004116, 0.689558, 0.897515]}, {"mesh": "car", "share": 0.25, "size": 1.0, "yaw": -90, "flat": true, "tint": [1.0, 0.72, 0.58]}, {"mesh": "car", "share": 0.15, "size": 1.0, "yaw": -90, "flat": true, "tint": [0.8, 0.76, 0.72], "quat": [-0.724219, 0.0, 0.004116, 0.689558], "land": [-0.724219, 0, 0.004116, 0.689558, 0.91], "land_low": [-0.724219, 0, 0.004116, 0.689558, 0.897515]}, {"mesh": "hatch", "share": 0.08, "size": 1.0, "yaw": 90, "flat": true, "rare": true}],
@@ -10,7 +10,7 @@
 		"electric_stove": [{"mesh": "washer", "share": 0.25, "size": 1.0, "flat": true}, {"mesh": "washer", "share": 0.2, "size": 1.0, "flat": true, "quat": [-0.011717, 0.0, 0.706153, 0.707962], "land": [0, 0, 0.707107, 0.707107, 0.305]}, {"mesh": "fridge", "share": 0.25, "size": 1.0, "flat": true}, {"mesh": "fridge", "share": 0.2, "size": 1.0, "flat": true, "quat": [-0.707107, 0.0, 0.0, 0.707107]}],
 		"vintage_microwave": [{"mesh": "crt_monitor", "share": 0.0}, {"mesh": "pc_case", "share": 0.0}, {"mesh": "servo_arm", "share": 0.28, "scale": 0.62, "flat": true}, {"mesh": "washer", "share": 0.15, "size": 1.0, "flat": true, "room": 2.0}, {"mesh": "washer", "share": 0.1, "size": 1.0, "flat": true, "room": 2.0, "quat": [-0.011717, 0.0, 0.706153, 0.707962]}, {"mesh": "tower", "share": 0.33, "size": 1.0, "flat": true}, {"mesh": "fridge", "share": 0.07, "size": 1.0, "flat": true, "room": 2.6}, {"mesh": "fridge", "share": 0.06, "size": 1.0, "flat": true, "room": 2.6, "quat": [-0.707107, 0.0, 0.0, 0.707107]}],
 		"classic_laptop": [{"mesh": "pc_case", "share": 0.4}, {"mesh": "crt_monitor", "share": 0.2}, {"mesh": "solar_shard", "share": 0.3, "scale": 0.95, "flat": true}],
-		"circuit_board": [{"mesh": "keyboard", "share": 0.37, "scale": 1.1, "flat": true}, {"mesh": "ewaste_pile", "share": 0.24, "flat": true}, {"mesh": "mix_tapes", "share": 0.28, "scale": 3.5, "flat": true}],
+		"circuit_board": [{"mesh": "keyboard", "share": 0.37, "scale": 1.1, "flat": true}, {"mesh": "ewaste_pile", "share": 0.24, "flat": true}, {"mesh": "mix_tapes", "share": 0.28, "scale": 2.0, "flat": true}],
 		"plastic_crate_01": [{"mesh": "crate_parts", "share": 0.55, "flat": true}, {"mesh": "bot_bin", "share": 0.35, "scale": 1.16, "flat": true}],
 		"plastic_jerrycan": [{"mesh": "crt_monitor", "share": 0.5, "scale": 1.25}],
 		"metal_jerrycan": [{"mesh": "pc_case", "share": 0.0, "rot": [0, 90, 0], "scale": 1.2}, {"mesh": "coolant_tank", "share": 0.35, "scale": 1.2}, {"mesh": "scrap_01", "share": 0.4, "size": 1.0, "flat": true}],
@@ -37,7 +37,7 @@
 		"rusted_wheel_rim_02": [{"mesh": "cable_spool", "share": 0.35, "rot": [90, 0, 0], "scale": 1.3}, {"mesh": "hull_panel", "share": 0.35, "rot": [90, 0, 0]}],
 		"rubber_boots": [{"mesh": "cable_spool", "share": 0.35, "scale": 1.2}, {"mesh": "boot_pair", "share": 0.65, "scale": 1.25, "flat": true}],
 		"boombox": [{"mesh": "wave_radio", "share": 0.45, "scale": 1.6, "flat": true}, {"mesh": "tower", "share": 0.35, "size": 1.0, "flat": true}],
-		"wine_bottles_01": [{"mesh": "solar_shard", "share": 0.25, "scale": 4.0, "flat": true, "pivot": true}, {"mesh": "bottle_carrier", "share": 0.25, "scale": 1.82, "flat": true, "pivot": true}, {"mesh": "spent_bottles", "share": 0.25, "scale": 4.35, "flat": true, "pivot": true}, {"mesh": "net_float", "share": 0.25, "scale": 4.0, "flat": true, "pivot": true}],
+		"wine_bottles_01": [{"mesh": "solar_shard", "share": 0.2, "scale": 4.0, "flat": true, "pivot": true}, {"mesh": "bottle_carrier", "share": 0.14, "scale": 1.82, "flat": true, "pivot": true}, {"mesh": "spent_bottles", "share": 0.16, "scale": 4.0, "flat": true, "pivot": true}, {"mesh": "net_float", "share": 0.1, "scale": 4.0, "flat": true, "pivot": true}, {"mesh": "glass_01", "share": 0.2, "size": 1.25, "flat": true, "pivot": true}, {"mesh": "glass_03", "share": 0.2, "size": 1.2, "flat": true, "pivot": true}],
 		"WetFloorSign_01": [{"mesh": "wash_pail", "share": 0.66, "scale": 1.07, "flat": true}],
 		"jug_01": [{"mesh": "glass_01", "share": 0.34, "size": 1.25, "flat": true}, {"mesh": "glass_02", "share": 0.33, "size": 1.2, "flat": true}, {"mesh": "glass_03", "share": 0.33, "size": 1.2, "flat": true}],
 		"dirty_football": [{"mesh": "work_helmet", "share": 0.6, "scale": 1.15}]
@@ -50,13 +50,14 @@
 		"large": {"sat": 0.95, "val": 0.95, "dust": 0.08},
 		"trashbag": {"sat": 0.8, "val": 1.0, "dust": 0.24},
 		"cardboard_box_01": {"sat": 0.9, "val": 0.67, "dust": 0.13},
+		"cement_bag": {"sat": 0.36, "val": 0.68, "dust": 0.32},
 		"WetFloorSign_01": {"sat": 0.5, "val": 0.75, "dust": 0.2},
-		"bleach_bottle": {"sat": 0.55, "val": 0.8, "dust": 0.18},
+		"bleach_bottle": {"sat": 0.42, "val": 0.8, "dust": 0.18},
 		"multi_cleaner_bottle": {"sat": 0.6, "val": 0.8, "dust": 0.18},
 		"all_purpose_cleaner": {"sat": 0.6, "val": 0.8, "dust": 0.18},
 		"drain_cleaner": {"sat": 0.6, "val": 0.8, "dust": 0.18},
 		"plastic_bottle_gallon": {"sat": 0.65, "val": 0.8, "dust": 0.18},
-		"rubber_duck_toy": {"sat": 0.85, "val": 0.85, "dust": 0.1}
+		"rubber_duck_toy": {"sat": 0.62, "val": 0.72, "dust": 0.2}
 	},
 	"ground": {
 		"dirt": [0.085, 0.075, 0.065],

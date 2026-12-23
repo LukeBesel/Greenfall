@@ -235,6 +235,7 @@ var _ground: float = 1.0
 var _late_for: String = "?"
 var _late_frame: int = -1
 var _late: float = 1.0
+var _late_seen: float = 1.0
 var _late_unseen: float = 1.0
 static var _late_cfg: Dictionary = {}
 
@@ -249,19 +250,20 @@ func ground_pace(type_id: String) -> float:
 	return 1.0 if _ground == 1.0 or PlanetRobots.planet_of(type_id) == planet_id else _ground
 
 
-## What is left of a crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance and
-## through the first 15%, then less, since the trash that is left lies deeper. One more robot helps
-## in full at any time. This is the pace of robots in sight, of the bases and of trips away.
+## A crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance. On a later planet
+## the big crews out of sight start slow, so the story and Lumi carry the way to the next planet, and
+## work faster once it is open. One more robot helps in full at any time. This is the pace of the bases
+## and of trips away.
 func late_pace() -> float:
 	_read_late()
 	return _late
 
 
-## The pace of one robot. Out of Lumi's sight it is lower: most of a robot's time goes into the way
-## from hex to hex, which no pace slows, and robots that slow would look broken up close.
+## The pace of one robot: its own in Lumi's sight ("pace"), else "unseen". Most of a robot's time goes
+## into the way from hex to hex, which no pace changes, so nothing seems to change as Lumi comes near.
 func late_pace_of(u: Dictionary) -> float:
 	_read_late()
-	return _late if u.get("bot") != null else _late_unseen
+	return _late_seen if u.get("bot") != null else _late_unseen
 
 
 func _read_late() -> void:
@@ -272,19 +274,34 @@ func _read_late() -> void:
 	_late_for = planet_id
 	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
 	_late = late_pace_at(planet_id, clean)
+	_late_seen = late_pace_at(planet_id, clean, "pace")
 	_late_unseen = late_pace_at(planet_id, clean, "unseen")
 
 
-## `key`: "pace" (in sight, bases, trips away) or "unseen".
-static func late_pace_at(pid: String, clean: float, key: String = "pace") -> float:
+## The points of a later planet's pace, by share clean: "way" until its way onward is open, "after"
+## from then on. From its planet.json "late_work", or data/crew_pace.json "planets", or the shared ones.
+static func late_points(pid: String) -> Array:
 	if pid == "verdance" or not PlanetCfg.has(pid):
-		return 1.0
+		return []
 	if _late_cfg.is_empty():
 		_late_cfg = Economy.read_json("res://data/crew_pace.json")
-	var c: Dictionary = (_late_cfg["late_work"] as Dictionary).merged((_late_cfg["planets"] as Dictionary).get(pid, {}) as Dictionary, true)
-	c.merge(PlanetCfg.value(pid, "late_work", {}) as Dictionary, true)
-	var from: float = float(c["from"])
-	return lerpf(1.0, clampf(float(c[key]), 0.05, 1.0), clampf((clean - from) / maxf(float(c["full"]) - from, 0.001), 0.0, 1.0))
+	var own: Dictionary = (_late_cfg["planets"] as Dictionary).get(pid, _late_cfg["late_work"])
+	own = PlanetCfg.value(pid, "late_work", own)
+	return own["after" if Homeward.beat_done("%s_exit" % pid) else "way"]
+
+
+## `key`: "pace" (robots in sight), "unseen" (robots out of sight) or "away" (bases and trips away).
+static func late_pace_at(pid: String, clean: float, key: String = "away") -> float:
+	var points := late_points(pid)
+	if points.is_empty():
+		return 1.0
+	var last: Dictionary = points[0]
+	for p: Dictionary in points:
+		if clean < float(p["at"]):
+			var from: float = float(last["at"])
+			return lerpf(float(last[key]), float(p[key]), clampf((clean - from) / maxf(float(p["at"]) - from, 0.0001), 0.0, 1.0))
+		last = p
+	return float(last[key])
 
 
 func work_rate(type_id: String, tier: int) -> float:
@@ -888,7 +905,7 @@ func _stop(u: Dictionary) -> void:
 ## Preflight before releasing the current job, its progress or its claim.
 ## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
 func order(u: Dictionary, cell: int, manual: bool = true) -> void:
-	if is_same(u, rescue):
+	if waits(u):
 		return
 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
 		return
@@ -1015,7 +1032,7 @@ static func task(u: Dictionary) -> String:
 func set_job(u: Dictionary, job: String) -> String:
 	if str(Economy.robots.get(str(u["type"]), {}).get("role", "")) != "any" or job not in SphereRobotKinds.JOBS:
 		return "only"
-	if is_same(u, rescue) or u["mode"] == "passenger" or not (u.get("carry", []) as Array).is_empty():
+	if waits(u) or u["mode"] == "passenger" or not (u.get("carry", []) as Array).is_empty():
 		return "busy"
 	if str(u["role"]) == job:
 		return ""
@@ -2297,7 +2314,7 @@ func zone_crew(role: String, hub: int) -> Dictionary:
 	var z: Dictionary = zone_for(role, hub)
 	var out: Dictionary = {"total": 0, "called": 0, "coming": 0, "working": 0}
 	for u: Dictionary in units:
-		if int(u["hub"]) != hub or str(u["role"]) != role or is_same(u, rescue):
+		if int(u["hub"]) != hub or str(u["role"]) != role or waits(u):
 			continue
 		out["total"] = int(out["total"]) + 1
 		if not is_called(u):
@@ -2343,7 +2360,7 @@ func _assign_zones() -> void:
 	for u: Dictionary in units:
 		was[u["name"]] = is_called(u)
 		u["called"] = false
-		if is_same(u, rescue):
+		if waits(u):
 			continue
 		var r: String = str(u["role"])
 		if r == "clean" and u.has("sweep_near"):
@@ -2468,6 +2485,30 @@ func _cleaners_at(hub: int) -> int:
 	return count
 
 
+## The robot with the hiccups (systems/events.gd): it stands still until Lumi comes or it passes.
+var hiccup: Dictionary = {}
+
+
+func start_hiccup(u: Dictionary) -> void:
+	_drop_job(u)
+	u["mode"] = "idle"
+	hiccup = u
+	_assign_dirty = true
+
+
+func end_hiccup() -> void:
+	if hiccup.is_empty():
+		return
+	hiccup["rescan"] = 0.0
+	hiccup = {}
+	_assign_dirty = true
+
+
+## Whether this robot stands still for Lumi (stuck in the mud, or the hiccups).
+func waits(u: Dictionary) -> bool:
+	return is_same(u, rescue) or is_same(u, hiccup)
+
+
 func _check_rescue() -> void:
 	if not rescue.is_empty():
 		var active: bool = units.any(func(u: Dictionary) -> bool: return is_same(u, rescue)) and rescue.hub == _rescue_hub and rescue.mode == "idle"
@@ -2502,8 +2543,8 @@ func _check_rescue() -> void:
 		_rescue_until = _t + 240.0
 		_drop_job(u)
 		_assign_dirty = true
-		var message := tr("%s is stuck in sand! Open Juno’s map and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Open Juno’s map and walk to Help.")
-		EventBus.toast.emit(message % u.name, "info")
+		var message := tr("%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.")
+		EventBus.toast.emit(Tutorial.glyphs(message % u.name), "info")
 		return
 
 
@@ -2577,17 +2618,19 @@ func _tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
-	# The robot waiting for Lumi's help does nothing but come into view and leave it.
-	if not rescue.is_empty():
-		var with_body: bool = rescue["bot"] != null
-		if not with_body and _focus_dist(unit_dir(rescue)) < PROMOTE_M and near_count() < max_near:
-			_promote(rescue)
-		elif with_body and _focus_dist(unit_dir(rescue)) > DEMOTE_M:
-			_demote(rescue)
+	# A robot waiting for Lumi's help does nothing but come into view and leave it.
+	for w: Dictionary in [rescue, hiccup]:
+		if w.is_empty():
+			continue
+		var with_body: bool = w["bot"] != null
+		if not with_body and _focus_dist(unit_dir(w)) < PROMOTE_M and near_count() < max_near:
+			_promote(w)
+		elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
+			_demote(w)
 	# Near robots, in roster order. A frame only touches them and the far group whose turn it
 	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
 	for u: Dictionary in _near_list.duplicate():
-		if is_same(u, rescue):
+		if waits(u):
 			continue
 		if _focus_dist(unit_dir(u)) > DEMOTE_M:
 			_demote(u)
@@ -2599,7 +2642,7 @@ func _tick(delta: float) -> void:
 		_group_far()
 	for turn: int in _far_due:
 		for u: Dictionary in _far_groups[(_far_first + turn) % _far_k]:
-			if u["bot"] != null or is_same(u, rescue):
+			if u["bot"] != null or waits(u):
 				continue
 			# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
 			# clock keeps the time, so the next step hands it all of it.
@@ -2773,6 +2816,7 @@ func _demote(u: Dictionary) -> void:
 	u.erase("brush_from")
 	var b: SphereBot = u["bot"]
 	_yard_drive.forget(b)
+	_yard_drive.leave(u, b)
 	var keep_cell: int = int((u["rec"] as Dictionary).get("cell", 0))
 	# The visible sweep slows for each pickup. Far work is by cell, so the
 	# temporary lane speed must never become the drive speed between jobs.
@@ -2840,6 +2884,7 @@ func _think(u: Dictionary, dt: float) -> void:
 		# Piece work: the stand points are outside the walls, so only the last couple of metres skip
 		# building avoidance (it would keep a robot off a piece lying against a wall).
 		b.avoid_static = not b.working or b.distance_to_goal() > 2.5
+		_yard_drive.guide(u, b, dt)
 	match str(u["mode"]):
 		"passenger":
 			return  # Reserved for this flight. Still at the departure yard in the launch save.
@@ -4317,7 +4362,7 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
-## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
+## [O061] The card asks Lumi to sell bales (Tidewell "Burn three bales for Salt", which lands with
 ## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
 ## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
 func _card_sells_bales() -> bool:

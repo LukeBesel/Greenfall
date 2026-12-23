@@ -349,7 +349,7 @@ static func _salt_works(site: TideSite) -> void:
 	var rng := _rng(site, 5)
 	var timber: String = "wood:" + TideProps.TIMBER
 	var timber2: String = "wood:" + TideProps.TIMBER2
-	var y0: float = BERM_H - 0.06
+	var y0: float = BERM_H + 0.03  # on the apron: 6 cm under its crest the floors and planks lay buried
 	# Crystalliser pans: a kerb of boards, a floor of crust (grey when ruined, white with a blush
 	# of brine pink once the works run again).
 	for k: int in 2:
@@ -383,7 +383,7 @@ static func _salt_works(site: TideSite) -> void:
 	# The barrow run: planks from the pans to the heaps, a barrow, sacks on pallets.
 	for k: int in 9:
 		a.box(timber if k % 3 else timber2, Vector3(0.46, 0.06, 1.5), Transform3D(Basis(Vector3.UP, PI * 0.5 + rng.randf_range(-0.03, 0.03)), Vector3(21.4 + k * 0.5, y0 + 0.03, -0.3)), 0.015)
-	var bt := Transform3D(Basis(Vector3.UP, 1.9), Vector3(23.2, y0 + 0.06, 0.7))
+	var bt := Transform3D(Basis(Vector3.UP, 1.9), Vector3(23.2, y0 - 0.03, 0.7))
 	a.box("paint:#6d7f86", Vector3(0.7, 0.34, 1.0), bt * KitMesh.xf(Vector3(0, 0.5, 0), Vector3(-8, 0, 0)), 0.05)
 	a.add("rubber", KitMesh.bevel_cylinder(0.24, 0.1, 0.03, 12), bt * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(0.05, 0.24, -0.62)))
 	for sd: float in [-1.0, 1.0]:
@@ -416,8 +416,8 @@ static func _salt_works(site: TideSite) -> void:
 	# Ruin: a split sack, a broken kerb board, crusted drums. Restored: a lamp over the works.
 	ruin.box("paint:#b9ad94", Vector3(0.56, 0.16, 0.9), KitMesh.xf(Vector3(24.0, y0 + 0.1, -1.6), Vector3(0, 40, 6)), 0.07)
 	ruin.box(timber2, Vector3(2.4, 0.3, 0.16), KitMesh.xf(Vector3(31.0, y0 + 0.12, -8.4), Vector3(0, 24, 14)), 0.03)
-	KitProps.barrel(ruin, KitMesh.xf(Vector3(24.4, y0, 9.4)), "paint:#6d7f86", true)
-	KitProps.barrel(ruin, KitMesh.xf(Vector3(25.3, y0, 9.9), Vector3(0, 50, 0)), "paint:#6d7f86")
+	KitProps.barrel(ruin, KitMesh.xf(Vector3(24.4, bed(site, 24.4, 9.4).x, 9.4)), "paint:#6d7f86", true)
+	KitProps.barrel(ruin, KitMesh.xf(Vector3(25.3, bed(site, 25.3, 9.9).x, 9.9), Vector3(0, 50, 0)), "paint:#6d7f86")
 	KitProps.lamp_post(grn, KitMesh.xf(Vector3(24.6, y0, -0.3)), 3.8, "restored", "warm")
 	grn.lights.append({"pos": Vector3(24.6, y0 + 3.6, -0.3), "color": KitMat.GLOW["warm"], "range": 9.0, "energy": 1.3})
 	_flush(site, a, "always", "SaltWorks")
@@ -819,6 +819,7 @@ static func _far_rig(site: TideSite) -> void:
 		var t := Transform3D(Basis(Vector3.UP, k * 1.1) * Basis(Vector3.FORWARD, 0.06 - k * 0.03), p)
 		a.add("paint:#22262a" if k % 2 else "paint:#e8c531", KitMesh.lathe(PackedVector3Array([Vector3(0, -0.5, 0), Vector3(0.9, -0.3, 1), Vector3(1.05, 0.4, 1), Vector3(0.7, 0.8, 1), Vector3(0.34, 1.0, 1), Vector3(0.3, 2.3, 1), Vector3(0, 2.3, 0)]), 14), t)
 		a.add("paint:#e8c531" if k % 2 else "paint:#22262a", KitMesh.lathe(PackedVector3Array([Vector3(0, 2.3, 0), Vector3(0.3, 2.3, 1), Vector3(0.26, 3.9, 1), Vector3(0, 3.9, 0)]), 14), t)
+		a.rod("paint:#22262a", t * Vector3(0, 3.8, 0), t * Vector3(0, 5.0, 0), 0.05, 6)  # the staff its topmarks sit on
 		for j: int in 2:
 			var up: bool = [[true, true], [false, true], [false, false], [true, false]][k][j]
 			a.add("paint:#22262a", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.36, 0, 1), Vector3(0, 0.5, 1)]) if up else PackedVector3Array([Vector3(0, 0, 0), Vector3(0.36, 0.5, 1), Vector3(0, 0.5, 0)]), 10), t * Transform3D(Basis(), Vector3(0, 4.0 + j * 0.6, 0)))
