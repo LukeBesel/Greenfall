@@ -18641,6 +18641,26 @@ msgstr "清理钢卷场，然后唤醒龙门吊。"
 msgid "This mill's crane still has power. A crew here can use it."
 msgstr "这座轧钢厂的吊车还有电。这里的队伍用得上它。"
 
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
+msgid "Find the canteen's chairs: %d / %d"
+msgstr "找到食堂的椅子：%d / %d"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].carry_text
+msgid "Take the chair to the long table by the canteen: %d / %d"
+msgstr "把椅子搬到食堂旁的长桌边：%d / %d"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].prompt
+msgid "pick up the chair"
+msgstr "拿起椅子"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].take_prompt
+msgid "set the chair at the table"
+msgstr "把椅子放到桌边"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].done
+msgid "Five chairs round one long table. It feels like someone lives here."
+msgstr "一张长桌，五把椅子。感觉这里有人住着。"
+
 #: data/planets.json:anvil.hubs[furnace_row].name
 msgid "Furnace Row"
 msgstr "熔炉街"
@@ -18660,6 +18680,18 @@ msgstr "清理小广场，然后点亮食堂招牌。"
 #: data/planets.json:anvil.hubs[furnace_row].reason
 msgid "The furnace workers lived on this street. Someone still sweeps the canteen steps."
 msgstr "熔炉工人以前就住在这条街上。现在还有人在扫食堂的台阶。"
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].text
+msgid "Wind the rail clocks: %d / %d"
+msgstr "给车站的钟上发条：%d / %d"
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].prompt
+msgid "wind the clock"
+msgstr "给钟上发条"
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].done
+msgid "Six clocks, all telling the same time. The rail crews would like that."
+msgstr "六座钟，时间全都一样。铁路工人们会喜欢的。"
 
 #: data/planets.json:anvil.hubs[tipple_junction].name
 msgid "Tipple Junction"
@@ -18681,6 +18713,26 @@ msgstr "清理侧线，然后唤醒信号架。"
 msgid "Every rail line on Anvil met here. Wake the signals and we can follow them."
 msgstr "Anvil 的每条铁路都在这里交汇。唤醒信号，我们就能沿着铁路走。"
 
+#: data/planets.json:anvil.hubs[slagback].chain[turf].text
+msgid "Lay grass over the bare slag: %d / %d"
+msgstr "在裸露的矿渣上铺草皮：%d / %d"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].fetch_text
+msgid "Fetch rolls of grass by the Winch House: %d / %d"
+msgstr "去绞车房旁取草皮卷：%d / %d"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].prompt
+msgid "unroll the grass"
+msgstr "铺开草皮"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].take_prompt
+msgid "take three rolls of grass"
+msgstr "拿三卷草皮"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].done
+msgid "Six green patches on the slag. The flower pots have company now."
+msgstr "矿渣上有了六块绿地。花盆们有伴了。"
+
 #: data/planets.json:anvil.hubs[slagback].name
 msgid "Slagback Quarry"
 msgstr "矿渣采石场"
@@ -18701,6 +18753,18 @@ msgstr "清理台地，然后唤醒卷扬机房。"
 msgid "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."
 msgstr "矿渣堆是 Anvil 最深的伤疤。有人在顶上摆了一排花盆。"
 
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].text
+msgid "Open the valves along the pipes: %d / %d"
+msgstr "打开管道沿线的阀门：%d / %d"
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].prompt
+msgid "open the valve"
+msgstr "打开阀门"
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].done
+msgid "Six valves open, and the first water is running. Now for the pumps."
+msgstr "六个阀门都开了，第一股水流出来了。接下来是水泵。"
+
 #: data/planets.json:anvil.hubs[stillwater].name
 msgid "Stillwater Towers"
 msgstr "静水塔群"
@@ -18720,6 +18784,22 @@ msgstr "沿着大管道走，然后唤醒水泵房。"
 #: data/planets.json:anvil.hubs[stillwater].reason
 msgid "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."
 msgstr "Rime 的热量就是从这些管道来的。唤醒水泵，Anvil 就有干净的水了。"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].text
+msgid "Tie new ropes to the mooring posts: %d / %d"
+msgstr "给系船柱系上新绳子：%d / %d"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].clear_text
+msgid "Clear the marked hex. There's a mooring post under it."
+msgstr "清理标记的六角格。下面有一根系船柱。"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].prompt
+msgid "tie a new rope"
+msgstr "系上新绳子"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].done
+msgid "Five posts, five new ropes. The barges have somewhere to tie up again."
+msgstr "五根柱子，五条新绳子。驳船又有地方停靠了。"
 
 #: data/planets.json:anvil.hubs[barge_cut].name
 msgid "Barge Cut"
@@ -18762,8 +18842,8 @@ msgid "hang the bucket on the rack"
 msgstr "把矿斗挂到架子上"
 
 #: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
-msgid "Five buckets, all back in a row. The wheel can dig again."
-msgstr "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+msgid "Five buckets, all back in a row. The wheel can clear the bend again."
+msgstr "五个矿斗，又排成一排了。斗轮可以重新清理河湾了。"
 
 #: data/planets.json:anvil.hubs[bucket_bend].name
 msgid "Bucket Bend"
@@ -18858,8 +18938,8 @@ msgid "throw the lever"
 msgstr "扳动拉杆"
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].done
-msgid "The points are set. The wagons can roll down now."
-msgstr "道岔都扳好了。货车现在可以滑下去了。"
+msgid "The points are set. Now the wagons need a signal."
+msgstr "道岔都扳好了。现在货车需要一个信号。"
 
 #: data/planets.json:anvil.hubs[switchback_yard].name
 msgid "Switchback Yard"
@@ -18890,8 +18970,8 @@ msgid "oil the wheels"
 msgstr "给车轮上油"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
-msgid "Not one squeak left. The engines can roll out now."
-msgstr "一点吱嘎声都没有了。机车可以开出去了。"
+msgid "Not one squeak left. Now they need their turntable."
+msgstr "一点吱嘎声都没有了。现在它们需要转车台。"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -18966,8 +19046,8 @@ msgid "take three young trees"
 msgstr "取三棵小树苗"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].done
-msgid "Nine fruit trees in a row. It's a real orchard now."
-msgstr "九棵果树排成一行。现在这里是真正的果园了。"
+msgid "Nine fruit trees among the pipes. It's a real orchard now."
+msgstr "管道之间有九棵果树。现在这里是真正的果园了。"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].name
 msgid "Pipe Orchard"
@@ -19062,16 +19142,16 @@ msgid "Clear the coil racks, then wake the Looping Tower."
 msgstr "清理钢卷架，然后唤醒活套塔。"
 
 #: data/planets.json:anvil.hubs[ribbon_mill].reason
-msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
-msgstr "这座工厂把钢轧得像丝带一样薄。这里的钢卷能压出好捆包。"
+msgid "This mill still rolls steel for nobody. Stop it, and its coils make good bales."
+msgstr "这座工厂还在轧钢，却没人要。让它停下来，钢卷能压出好捆包。"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
-msgid "Find Edwin's logbooks: %d / %d"
-msgstr "找到埃德温的账簿：%d / %d"
+msgid "Find the office logbooks: %d / %d"
+msgstr "找到办公室的账簿：%d / %d"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
-msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-msgstr "清理标记的六角格。下面有一本埃德温的账簿。"
+msgid "Clear the marked hex. One of the office logbooks is under it."
+msgstr "清理标记的六角格。下面有一本办公室的账簿。"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
 msgid "Take the logbook to the office hoist: %d / %d"
@@ -19086,8 +19166,8 @@ msgid "put the logbook in the hoist"
 msgstr "把账簿放进升降机"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
-msgid "All six logbooks have gone up. He can stop counting from memory."
-msgstr "六本账簿都送上去了。他不用再凭记忆数数了。"
+msgid "All six logbooks have gone up. The counting robot has his numbers back."
+msgstr "六本账簿都送上去了。计数机器人又有他的数字了。"
 
 #: data/planets.json:anvil.hubs[tallstack].name
 msgid "Tallstack"
@@ -27277,6 +27357,30 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
+#~ msgid "Five buckets, all back in a row. The wheel can dig again."
+#~ msgstr "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+
+#~ msgid "The points are set. The wagons can roll down now."
+#~ msgstr "道岔都扳好了。货车现在可以滑下去了。"
+
+#~ msgid "Not one squeak left. The engines can roll out now."
+#~ msgstr "一点吱嘎声都没有了。机车可以开出去了。"
+
+#~ msgid "Nine fruit trees in a row. It's a real orchard now."
+#~ msgstr "九棵果树排成一行。现在这里是真正的果园了。"
+
+#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+#~ msgstr "这座工厂把钢轧得像丝带一样薄。这里的钢卷能压出好捆包。"
+
+#~ msgid "Find Edwin's logbooks: %d / %d"
+#~ msgstr "找到埃德温的账簿：%d / %d"
+
+#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+#~ msgstr "清理标记的六角格。下面有一本埃德温的账簿。"
+
+#~ msgid "All six logbooks have gone up. He can stop counting from memory."
+#~ msgstr "六本账簿都送上去了。他不用再凭记忆数数了。"
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "地上画好了路线。Haul Bug 跑得更快，还能多运一个捆包。"

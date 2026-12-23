@@ -18670,6 +18670,26 @@ msgstr "Nettoie la cour des bobines, puis réveille le Pont roulant."
 msgid "This mill's crane still has power. A crew here can use it."
 msgstr "Le pont roulant de ce laminoir a encore du courant. Une équipe pourrait s'en servir."
 
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
+msgid "Find the canteen's chairs: %d / %d"
+msgstr "Trouve les chaises de la cantine : %d / %d"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].carry_text
+msgid "Take the chair to the long table by the canteen: %d / %d"
+msgstr "Porte la chaise à la longue table près de la cantine : %d / %d"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].prompt
+msgid "pick up the chair"
+msgstr "prendre la chaise"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].take_prompt
+msgid "set the chair at the table"
+msgstr "mettre la chaise à la table"
+
+#: data/planets.json:anvil.hubs[furnace_row].chain[chairs].done
+msgid "Five chairs round one long table. It feels like someone lives here."
+msgstr "Cinq chaises autour d'une longue table. On dirait que quelqu'un vit ici."
+
 #: data/planets.json:anvil.hubs[furnace_row].name
 msgid "Furnace Row"
 msgstr "Rue des Fourneaux"
@@ -18689,6 +18709,18 @@ msgstr "Nettoie la petite place, puis allume l'Enseigne de la cantine."
 #: data/planets.json:anvil.hubs[furnace_row].reason
 msgid "The furnace workers lived on this street. Someone still sweeps the canteen steps."
 msgstr "Les ouvriers des fourneaux habitaient cette rue. Quelqu'un balaie encore les marches de la cantine."
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].text
+msgid "Wind the rail clocks: %d / %d"
+msgstr "Remonte les horloges de la gare : %d / %d"
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].prompt
+msgid "wind the clock"
+msgstr "remonter l'horloge"
+
+#: data/planets.json:anvil.hubs[tipple_junction].chain[clocks].done
+msgid "Six clocks, all telling the same time. The rail crews would like that."
+msgstr "Six horloges, toutes à la même heure. Les cheminots seraient contents."
 
 #: data/planets.json:anvil.hubs[tipple_junction].name
 msgid "Tipple Junction"
@@ -18710,6 +18742,26 @@ msgstr "Nettoie les voies de garage, puis réveille le Portique de signalisation
 msgid "Every rail line on Anvil met here. Wake the signals and we can follow them."
 msgstr "Toutes les voies ferrées d'Anvil se rejoignaient ici. Réveille les signaux et nous pourrons les suivre."
 
+#: data/planets.json:anvil.hubs[slagback].chain[turf].text
+msgid "Lay grass over the bare slag: %d / %d"
+msgstr "Pose de l'herbe sur le laitier nu : %d / %d"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].fetch_text
+msgid "Fetch rolls of grass by the Winch House: %d / %d"
+msgstr "Va chercher des rouleaux d'herbe près du treuil : %d / %d"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].prompt
+msgid "unroll the grass"
+msgstr "dérouler l'herbe"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].take_prompt
+msgid "take three rolls of grass"
+msgstr "prendre trois rouleaux d'herbe"
+
+#: data/planets.json:anvil.hubs[slagback].chain[turf].done
+msgid "Six green patches on the slag. The flower pots have company now."
+msgstr "Six carrés verts sur le laitier. Les pots de fleurs ont de la compagnie."
+
 #: data/planets.json:anvil.hubs[slagback].name
 msgid "Slagback Quarry"
 msgstr "Carrière de Scories"
@@ -18730,6 +18782,18 @@ msgstr "Nettoie les terrasses, puis réveille le Local du treuil."
 msgid "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."
 msgstr "Les terrils de scories sont la pire cicatrice d'Anvil. Quelqu'un a posé des pots de fleurs tout en haut."
 
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].text
+msgid "Open the valves along the pipes: %d / %d"
+msgstr "Ouvre les vannes le long des tuyaux : %d / %d"
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].prompt
+msgid "open the valve"
+msgstr "ouvrir la vanne"
+
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].done
+msgid "Six valves open, and the first water is running. Now for the pumps."
+msgstr "Six vannes ouvertes, et la première eau coule. Au tour des pompes."
+
 #: data/planets.json:anvil.hubs[stillwater].name
 msgid "Stillwater Towers"
 msgstr "Tours des Eaux Calmes"
@@ -18749,6 +18813,22 @@ msgstr "Suis les gros tuyaux, puis réveille la Station de pompage."
 #: data/planets.json:anvil.hubs[stillwater].reason
 msgid "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."
 msgstr "La chaleur de Rime est passée par ces tuyaux. Réveille les pompes et Anvil aura de l'eau propre."
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].text
+msgid "Tie new ropes to the mooring posts: %d / %d"
+msgstr "Attache des cordes neuves aux bittes : %d / %d"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].clear_text
+msgid "Clear the marked hex. There's a mooring post under it."
+msgstr "Nettoie l'hexagone indiqué. Il y a une bitte dessous."
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].prompt
+msgid "tie a new rope"
+msgstr "attacher une corde neuve"
+
+#: data/planets.json:anvil.hubs[barge_cut].chain[moorings].done
+msgid "Five posts, five new ropes. The barges have somewhere to tie up again."
+msgstr "Cinq bittes, cinq cordes neuves. Les péniches peuvent s'amarrer de nouveau."
 
 #: data/planets.json:anvil.hubs[barge_cut].name
 msgid "Barge Cut"
@@ -18791,8 +18871,8 @@ msgid "hang the bucket on the rack"
 msgstr "accrocher le godet au râtelier"
 
 #: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
-msgid "Five buckets, all back in a row. The wheel can dig again."
-msgstr "Cinq godets, tous de nouveau alignés. La roue peut recommencer à creuser."
+msgid "Five buckets, all back in a row. The wheel can clear the bend again."
+msgstr "Cinq godets, tous de nouveau alignés. La roue peut de nouveau dégager le coude."
 
 #: data/planets.json:anvil.hubs[bucket_bend].name
 msgid "Bucket Bend"
@@ -18887,8 +18967,8 @@ msgid "throw the lever"
 msgstr "actionner le levier"
 
 #: data/planets.json:anvil.hubs[switchback_yard].chain[points].done
-msgid "The points are set. The wagons can roll down now."
-msgstr "Les aiguillages sont réglés. Les wagons peuvent descendre."
+msgid "The points are set. Now the wagons need a signal."
+msgstr "Les aiguillages sont réglés. Il faut maintenant un signal aux wagons."
 
 #: data/planets.json:anvil.hubs[switchback_yard].name
 msgid "Switchback Yard"
@@ -18919,8 +18999,8 @@ msgid "oil the wheels"
 msgstr "huiler les roues"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
-msgid "Not one squeak left. The engines can roll out now."
-msgstr "Plus un seul grincement. Les locomotives peuvent sortir maintenant."
+msgid "Not one squeak left. Now they need their turntable."
+msgstr "Plus un seul grincement. Il leur faut maintenant leur plaque tournante."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -18995,8 +19075,8 @@ msgid "take three young trees"
 msgstr "prendre trois jeunes arbres"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].done
-msgid "Nine fruit trees in a row. It's a real orchard now."
-msgstr "Neuf arbres fruitiers en rang. C'est un vrai verger, maintenant."
+msgid "Nine fruit trees among the pipes. It's a real orchard now."
+msgstr "Neuf arbres fruitiers parmi les tuyaux. C'est un vrai verger, maintenant."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].name
 msgid "Pipe Orchard"
@@ -19091,16 +19171,16 @@ msgid "Clear the coil racks, then wake the Looping Tower."
 msgstr "Dégage les supports de bobines, puis réveille la Tour à boucles."
 
 #: data/planets.json:anvil.hubs[ribbon_mill].reason
-msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
-msgstr "Ce laminoir faisait de l'acier fin comme un ruban. Ses bobines donnent de bonnes balles."
+msgid "This mill still rolls steel for nobody. Stop it, and its coils make good bales."
+msgstr "Ce laminoir roule encore de l'acier pour personne. Arrête-le : ses bobines feront de bonnes balles."
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
-msgid "Find Edwin's logbooks: %d / %d"
-msgstr "Trouve les registres d'Edwin : %d / %d"
+msgid "Find the office logbooks: %d / %d"
+msgstr "Trouve les registres du bureau : %d / %d"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
-msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-msgstr "Nettoie l'hexagone indiqué. Un des registres d'Edwin est dessous."
+msgid "Clear the marked hex. One of the office logbooks is under it."
+msgstr "Nettoie l'hexagone indiqué. Un des registres du bureau est dessous."
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
 msgid "Take the logbook to the office hoist: %d / %d"
@@ -19115,8 +19195,8 @@ msgid "put the logbook in the hoist"
 msgstr "mettre le registre dans le monte-charge"
 
 #: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
-msgid "All six logbooks have gone up. He can stop counting from memory."
-msgstr "Les six registres sont montés. Il n'a plus besoin de compter de mémoire."
+msgid "All six logbooks have gone up. The counting robot has his numbers back."
+msgstr "Les six registres sont montés. Le robot compteur a retrouvé ses chiffres."
 
 #: data/planets.json:anvil.hubs[tallstack].name
 msgid "Tallstack"
@@ -27306,6 +27386,30 @@ msgstr "Il pleuvait le jour où ils ont planté les palétuviers. Le dernier bat
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, {name}."
+
+#~ msgid "Five buckets, all back in a row. The wheel can dig again."
+#~ msgstr "Cinq godets, tous de nouveau alignés. La roue peut recommencer à creuser."
+
+#~ msgid "The points are set. The wagons can roll down now."
+#~ msgstr "Les aiguillages sont réglés. Les wagons peuvent descendre."
+
+#~ msgid "Not one squeak left. The engines can roll out now."
+#~ msgstr "Plus un seul grincement. Les locomotives peuvent sortir maintenant."
+
+#~ msgid "Nine fruit trees in a row. It's a real orchard now."
+#~ msgstr "Neuf arbres fruitiers en rang. C'est un vrai verger, maintenant."
+
+#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+#~ msgstr "Ce laminoir faisait de l'acier fin comme un ruban. Ses bobines donnent de bonnes balles."
+
+#~ msgid "Find Edwin's logbooks: %d / %d"
+#~ msgstr "Trouve les registres d'Edwin : %d / %d"
+
+#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+#~ msgstr "Nettoie l'hexagone indiqué. Un des registres d'Edwin est dessous."
+
+#~ msgid "All six logbooks have gone up. He can stop counting from memory."
+#~ msgstr "Les six registres sont montés. Il n'a plus besoin de compter de mémoire."
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "Des lignes peintes à suivre. Les Haul Bugs vont plus vite et portent une balle de plus."
