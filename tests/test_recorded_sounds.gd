@@ -76,3 +76,64 @@ func test_tidewells_finish_film_has_its_sounds() -> void:
 	for sound: String in starts:
 		assert_true(Audio.has_sound(sound), sound)
 		assert_lt(float(starts[sound]) + (Audio.streams_of(sound)[0] as AudioStream).get_length(), 34.0, sound)
+
+
+## Rime's story chapters (the shared ice): every sound is there at the length it was asked for.
+func test_rimes_chapters_have_their_sounds() -> void:
+	var want: Dictionary = {"ice_ring": [3, 0.5, 2.0], "ice_sing": [3, 3.0, 7.0], "lake_crack": [3, 1.5, 4.0], "ice_turn": [3, 0.1, 0.6],
+		"ice_thaw": [2, 2.0, 4.0], "ice_push": [2, 0.4, 0.9], "ice_stop": [3, 0.4, 1.0], "camp_bell": [2, 2.0, 4.0], "lamp_on": [2, 0.1, 1.0],
+		"ice_slide": [1, 2.0, 4.0], "skate_glide": [1, 3.0, 6.0]}
+	for sound: String in want:
+		var takes: Array = Audio.streams_of(sound)
+		assert_eq(takes.size(), int(want[sound][0]), sound)
+		for take: AudioStream in takes:
+			assert_between(take.get_length(), float(want[sound][1]), float(want[sound][2]), sound)
+
+
+## A recorded loop plays on through Audio.loop, also as an OGG, and level 1 is the level in its file.
+func test_recorded_loops_run_on() -> void:
+	for sound: String in ["ice_slide", "skate_glide"]:
+		var stream: AudioStreamOggVorbis = Audio.streams_of(sound)[0]
+		assert_true(stream.loop, "%s loops" % sound)
+		Audio.loop(sound, 1.0)
+		var p: AudioStreamPlayer = Audio._loop_players[sound]
+		assert_eq(p.stream, stream, sound)
+		assert_true(p.playing, sound)
+		assert_almost_eq(p.volume_db, 0.0, 0.01, sound)
+		Audio.loop(sound, 0.5)
+		assert_almost_eq(p.volume_db, linear_to_db(0.5), 0.01, sound)
+		Audio.loop(sound, 0.0)
+		assert_false(p.playing, "%s stops" % sound)
+	for sound: String in ["ice_ring", "camp_bell"]:
+		assert_false((Audio.streams_of(sound)[0] as AudioStreamOggVorbis).loop, "%s plays once" % sound)
+
+
+## The end of a loop meets its start: the jump over the seam is no bigger than between any two samples.
+func test_recorded_loops_have_no_bump() -> void:
+	for sound: String in ["ice_slide", "skate_glide"]:
+		var stream: AudioStreamOggVorbis = Audio.streams_of(sound)[0]
+		var rate: float = AudioServer.get_mix_rate()
+		var playback: AudioStreamPlayback = stream.instantiate_playback()
+		playback.start()
+		var n: int = int(stream.get_length() * rate)
+		var x: PackedVector2Array = playback.mix_audio(1.0, n * 2)
+		assert_eq(x.size(), n * 2, sound)
+		var most: float = 0.0
+		var seam: float = 0.0
+		for i: int in range(1, x.size()):
+			var step: float = absf(x[i].x - x[i - 1].x)
+			if absi(i - n) < 600:
+				seam = maxf(seam, step)
+			else:
+				most = maxf(most, step)
+		assert_gt(most, 0.0, "%s sounds" % sound)
+		assert_lt(seam, most * 1.05, "%s joins itself" % sound)
+		var before: float = _rms(x, n - 4410, n)
+		assert_between(_rms(x, n, n + 4410) / before, 0.6, 1.6, "%s keeps its level over the seam" % sound)
+
+
+func _rms(x: PackedVector2Array, from: int, to: int) -> float:
+	var sum: float = 0.0
+	for i: int in range(from, to):
+		sum += x[i].x * x[i].x
+	return sqrt(sum / (to - from))
