@@ -851,8 +851,10 @@ func _site_camp() -> void:
 	_cabin(a, grn, fut, Vector3(5.0, 0, -9.5), -0.2, Vector3(6.5, 2.6, 3.4), "cream")
 	_cabin(a, grn, fut, Vector3(11.0, 0, 1.0), -1.3, Vector3(6.0, 2.6, 3.4), "teal")
 	_dome(a, ruin, grn, Vector3(-10.0, 0, 8.0), 5.0)
-	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
-	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
+	# The fuel tanks stand out past the snowcat. South of the yard belongs to the landing pod
+	# (VerdanceSite.START_YARD_ANCHORS "pod"): a tank there pushed it aside and shut Lumi in between.
+	_tank(a, Vector3(14.0, 0, 12.5), -0.88, 6.0, 1.0, "red")
+	_tank(a, Vector3(17.0, 0, 10.0), -0.88, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
 	mark_landmark("radio_mast", Vector3(15.0, 0, -10.0), 14.0, 2.5)
 	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
