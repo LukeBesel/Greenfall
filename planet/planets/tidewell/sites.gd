@@ -512,8 +512,8 @@ func _mat(key: String) -> Material:
 			return cd
 		"skerry", "skerry_wet", "skerry_pale", "wrack":
 			# [tw-sites] Tern Rocks: wave-dark rock, dry rock, lime-pale caps, wrack.
-			var tint2: Color = {"skerry": Color(0.5, 0.5, 0.49), "skerry_wet": Color(0.2, 0.22, 0.23), "skerry_pale": Color(0.9, 0.89, 0.84), "wrack": Color(0.24, 0.2, 0.1)}[key]
-			var sk: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.4, tint2, true)
+			var tint2: Color = {"skerry": Color(0.5, 0.58, 0.64), "skerry_wet": Color(0.24, 0.3, 0.34), "skerry_pale": Color(0.9, 0.89, 0.84), "wrack": Color(0.24, 0.2, 0.1)}[key]
+			var sk: StandardMaterial3D = AssetLib.pbr_material("dry_decay_leaves" if key == "wrack" else "dirty_concrete", 0.4, tint2, true)
 			sk.metallic = 0.0
 			sk.roughness = 0.45 if key == "skerry_wet" else 0.95
 			_mats[key] = sk
