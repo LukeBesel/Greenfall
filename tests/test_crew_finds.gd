@@ -95,6 +95,8 @@ func test_uncovered_kept_and_the_same_after_a_reload() -> void:
 	assert_true(Treasures.is_found("t_one"))
 	assert_eq(again.placed.size(), 0)
 	assert_eq(_finds(w, pad).placed.size(), 0, "a kept find does not lie there again")
+	assert_eq(TreasureShelf.site_of(DATA[0]), again.hub_index, "the shelf names the base it lay near")
+	assert_eq(TreasureShelf.base_label(PID, TreasureShelf.site_of(DATA[1])), "", "and none for one still out there")
 
 
 func test_every_planets_data_is_whole() -> void:
