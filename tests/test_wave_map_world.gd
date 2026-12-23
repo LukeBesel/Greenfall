@@ -54,19 +54,24 @@ func _ticks(n: int) -> void:
 		await get_tree().physics_frame
 
 
-func _tap(action: String) -> void:
-	await get_tree().physics_frame
+func _key(action: String, down: bool) -> void:
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if ev is InputEventKey:
-			for down: bool in [true, false]:
-				var e: InputEventKey = ev.duplicate()
-				e.keycode = e.physical_keycode  # as a keyboard sends it: ui_cancel matches the key code
-				e.pressed = down
-				Input.parse_input_event(e)
-				Input.flush_buffered_events()
-				await _ticks(4)
+			var e: InputEventKey = ev.duplicate()
+			e.keycode = e.physical_keycode if e.physical_keycode != KEY_NONE else e.keycode
+			e.pressed = down
+			Input.parse_input_event(e)
+			Input.flush_buffered_events()
 			return
 	fail_test("no key bound to %s" % action)
+
+
+func _tap(action: String) -> void:
+	await get_tree().physics_frame
+	_key(action, true)
+	await _ticks(4)
+	_key(action, false)
+	await _ticks(4)
 
 
 func _close_all() -> void:
@@ -97,4 +102,31 @@ func test_the_map_key_does_nothing_during_a_flight() -> void:
 	await _close_all()
 	await _tap("open_globe")
 	assert_true(_globe().is_open, "and on the ground the same key opens it")
+	await _close_all()
+
+
+# --- From the solar system to the globe ---------------------------------------------------------------
+
+## "Choose a base" on the solar system page: it fades over to the globe in 0.85 s of real time.
+func _choose_a_base() -> void:
+	var m := _so().layers.system_map
+	m.open_map()
+	await _ticks(4)
+	assert_true(m.is_open and get_tree().paused, "the solar system page is up and the game waits")
+	m._hand_to_globe()
+
+
+func _after_the_fade() -> void:
+	await get_tree().create_timer(1.3, true, false, true).timeout
+	await _ticks(2)
+
+
+func test_escape_in_the_fade_does_not_let_the_game_run_under_the_globe() -> void:
+	await _close_all()
+	await _choose_a_base()
+	_key("ui_cancel", true)
+	_key("ui_cancel", false)
+	await _after_the_fade()
+	assert_true(_globe().is_open, "the globe comes as chosen")
+	assert_true(get_tree().paused, "and the game still waits behind it")
 	await _close_all()
