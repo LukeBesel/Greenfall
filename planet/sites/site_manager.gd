@@ -237,7 +237,11 @@ const SOLID_ABOVE_M: float = 1.0
 func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if cells == null or not SiteReach._alive(p) or prefab(i) != p:
 		return 0
-	await get_tree().physics_frame
+	# Behind the loading screen the world is disabled, which takes every body out of physics: after
+	# Continue a far base was searched without its buildings, and its yard was set out elsewhere.
+	var held: Array[CollisionObject3D] = _hold_bodies(p) if i > 0 else ([] as Array[CollisionObject3D])
+	for k: int in 2 if not held.is_empty() else 1:  # the signal comes before the step that takes them in
+		await get_tree().physics_frame
 	if not SiteReach._alive(p) or prefab(i) != p:
 		return 0
 	var n: int = probe_cells(i, p)
@@ -254,6 +258,9 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain, walk)  # [orbE] yields
 	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
 		return n  # the site (or the world) went away while the audit was spread over frames
+	for b: Variant in held:
+		if is_instance_valid(b):
+			(b as CollisionObject3D).disable_mode = CollisionObject3D.DISABLE_MODE_REMOVE
 	if DevHooks.has("load-report"):
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
@@ -268,6 +275,19 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if walk and walk.terrain == terrain and prefab(i) == p:
 		landing_walk_ready.emit(i, walk)
 	return n
+
+
+## Keeps a disabled site's bodies in physics; returns the ones it changed.
+static func _hold_bodies(p: SitePrefab) -> Array[CollisionObject3D]:
+	var out: Array[CollisionObject3D] = []
+	if p.can_process():
+		return out
+	for b: Node in p.find_children("*", "PhysicsBody3D", true, false):
+		var co := b as CollisionObject3D
+		if co.disable_mode == CollisionObject3D.DISABLE_MODE_REMOVE:
+			co.disable_mode = CollisionObject3D.DISABLE_MODE_KEEP_ACTIVE
+			out.append(co)
+	return out
 
 
 func take_startup_walk(i: int) -> SiteReach.LandingWalk:
