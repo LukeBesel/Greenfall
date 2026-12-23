@@ -180,7 +180,7 @@ func into_cell(cell: int, d: Vector3) -> Vector3:
 	var ctr: Vector3 = grid.centers[cell]
 	var off: Vector3 = d - ctr
 	var len_m: float = off.length() * grid.radius_m
-	if len_m < 0.01:
+	if len_m < 0.01 or len_m + INTO_MARGIN_M < _inner_m(cell):  # most spots: no need to ask the grid
 		return d
 	var pad: float = (len_m + INTO_MARGIN_M) / len_m
 	if grid.cell_at_exact((ctr + off * pad).normalized()) == cell:
@@ -191,6 +191,22 @@ func into_cell(cell: int, d: Vector3) -> Vector3:
 		if grid.cell_at_exact((ctr + off * (sc * pad)).normalized()) == cell:
 			return q
 	return ctr.normalized()
+
+
+## How far from its middle a cell surely reaches in every direction (m): half way to the nearest
+## of its neighbours' middles (a cell is what lies nearest its own middle), less a finger's width.
+func _inner_m(cell: int) -> float:
+	if cell != _inner_of:
+		_inner_of = cell
+		var least: float = INF
+		for nb: int in grid.neighbors(cell):
+			least = minf(least, grid.centers[cell].distance_to(grid.centers[nb]))
+		_inner_is = least * 0.5 * grid.radius_m - 0.02
+	return _inner_is
+
+
+var _inner_of: int = -1
+var _inner_is: float = 0.0
 
 
 ## [v9a] The hex under a point with a sharp edge (SphereGrid.cell_at_exact): for rules that must
@@ -838,14 +854,26 @@ func _move_to(pid: int, d: Vector3) -> void:
 var heap_settle: Callable
 
 
-## A heap's piece moves `by` m along the ground (cell frame) as the heap spreads (HeapSettle.spread).
-func shift_heap_piece(p: TrashPiles.Pile, i: int, by: Vector2) -> void:
-	var pid: int = p.pids[i]
-	p.at[i] += by
+## A heap set down by its drawn shapes for the first time (HeapSettle): each piece goes `moved` m
+## along the ground (cell frame) and lies `rests` high.
+func set_down(p: TrashPiles.Pile, moved: PackedVector2Array, rests: PackedFloat32Array) -> void:
 	var ctr: Vector3 = grid.centers[p.cell]
 	var f: Basis = SphereGrid.frame(ctr)
-	var to: Vector2 = Vector2(p.shape.x, p.shape.y) + p.at[i]
-	_move_to(pid, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+	var mid := Vector2(p.shape.x, p.shape.y)
+	p.reach = 0.0
+	for i: int in p.pids.size():
+		var pid: int = p.pids[i]
+		if piece_alive[pid] == 1 and _piece_pile.get(pid) == p:
+			piece_rest[pid] = rests[i]
+			if moved[i] != Vector2.ZERO:
+				p.at[i] += moved[i]
+				var to: Vector2 = mid + p.at[i]
+				_move_to(pid, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+			else:
+				_seat(pid, piece_pos[pid].normalized())
+		p.reach = maxf(p.reach, p.at[i].length() + p.foot[i])
+	p.exact = true
+	p.spread = true
 
 
 ## Every heap of the cell stacked again (the view has just shown it: by the drawn shapes now).
@@ -864,6 +892,7 @@ func restack_cell(cell: int) -> PackedInt32Array:
 func _restack(p: TrashPiles.Pile, lean: bool = false) -> PackedInt32Array:
 	var moved := PackedInt32Array()
 	p.dirty = false
+	p.outline = PackedVector3Array()
 	var on := PackedByteArray()
 	on.resize(p.pids.size())
 	for i: int in p.pids.size():
