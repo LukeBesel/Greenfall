@@ -6301,8 +6301,8 @@ msgid "Exploring"
 msgstr "[Éxþļôŕîñĝ ~]"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
-msgstr "[Ðîšţàñçé ŕôļļéð ~~]"
+msgid "Distance traveled"
+msgstr "[Ðîšţàñçé ţŕàvéļéð ~~~]"
 
 #: ui/codex_screen.gd:1094
 msgid "Memory shards read"
@@ -9782,16 +9782,16 @@ msgid "Long Way Round"
 msgstr "[Ļôñĝ Ŵàý Ŕôûñð ~~]"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "[Ŕôļļ 1 ķm. ~]"
+msgid "Travel 1 km."
+msgstr "[Ţŕàvéļ 1 ķm. ~]"
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "[Màŕàţĥôñ Ţŕéàðš ~~]"
+msgid "Marathon Robot"
+msgstr "[Màŕàţĥôñ Ŕôbôţ ~~]"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "[Ŕôļļ 10 ķm. ~]"
+msgid "Travel 10 km."
+msgstr "[Ţŕàvéļ 10 ķm. ~~]"
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12418,8 +12418,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "[Bàļéš šéļļ ƒôŕ 10% môŕé þéŕ ļévéļ. ~~~~~~~~~]"
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "[Šŵîƒţ Ţŕéàðš ~]"
+msgid "Swift Jets"
+msgstr "[Šŵîƒţ Ĵéţš ~]"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14362,12 +14362,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "[Ļûmî Ļévéļ 20. À ļîţţļé éñàméļ šþŕôûţ. Ţĥé àŕķ ĝàvé ţĥéšé ţô ţĥé Šéţţļéŕš ŵĥô ţéñðéð îţš šééðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "[Ţŕéàð Çĥàŕm ~]"
+msgid "Brass Bell"
+msgstr "[Bŕàšš Béļļ ~]"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "[Ļûmî Ļévéļ 30. À bŕàšš béļļ ƒôŕ ţĥé ţŕéàðš. Îţ ĵîñĝļéš ôñ évéŕý bûmþ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "[Ļûmî Ļévéļ 30. À ļîţţļé bŕàšš béļļ. Îţ ĵîñĝļéš ôñ évéŕý bûmþ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -21345,12 +21345,12 @@ msgid " m"
 msgstr " [m ~]"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "[Ţŕéàð Šþééð ~]"
+msgid "Hover Speed"
+msgstr "[Ĥôvéŕ Šþééð ~]"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "[Ļûmî ŕôļļš ƒàšţéŕ. ~~~]"
+msgid "Lumi moves faster."
+msgstr "[Ļûmî môvéš ƒàšţéŕ. ~~~]"
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21473,8 +21473,8 @@ msgid "Hover Jets"
 msgstr "[Ĥôvéŕ Ĵéţš ~]"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "[Ĵéţš ûñðéŕ ţĥé ţŕéàðš. Ļûmî ƒļôàţš àçŕôšš ļàķéš. ~~~~~~~~~~~~~~]"
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "[Šţŕôñĝéŕ ĵéţš. Ļûmî ƒļôàţš àçŕôšš ļàķéš. ~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."

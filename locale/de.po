@@ -6304,8 +6304,8 @@ msgid "Exploring"
 msgstr "Erkunden"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
-msgstr "Strecke gerollt"
+msgid "Distance traveled"
+msgstr "Zurückgelegte Strecke"
 
 #: ui/codex_screen.gd:1094
 msgid "Memory shards read"
@@ -9785,16 +9785,16 @@ msgid "Long Way Round"
 msgstr "Der lange Weg"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "Roll 1 km."
+msgid "Travel 1 km."
+msgstr "Leg 1 km zurück."
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "Marathon-Ketten"
+msgid "Marathon Robot"
+msgstr "Marathonroboter"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "Roll 10 km."
+msgid "Travel 10 km."
+msgstr "Leg 10 km zurück."
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12421,8 +12421,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "Ballen bringen pro Stufe 10 % mehr ein."
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "Flinke Ketten"
+msgid "Swift Jets"
+msgstr "Flinke Düsen"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14365,12 +14365,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "Lumi-Stufe 20. Ein kleiner Emaille-Spross. Die Arche gab sie den Siedlern, die ihre Samen hüteten."
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "Ketten-Glücksbringer"
+msgid "Brass Bell"
+msgstr "Messingglöckchen"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "Lumi-Stufe 30. Ein Messingglöckchen für die Ketten. Es bimmelt bei jeder Bodenwelle."
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser."
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -21348,12 +21348,12 @@ msgid " m"
 msgstr " m"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "Kettentempo"
+msgid "Hover Speed"
+msgstr "Schwebetempo"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "Lumi rollt schneller."
+msgid "Lumi moves faster."
+msgstr "Lumi ist schneller unterwegs."
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21476,8 +21476,8 @@ msgid "Hover Jets"
 msgstr "Schwebedüsen"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "Düsen unter den Ketten. Lumi schwebt über Seen."
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "Stärkere Düsen. Lumi schwebt über Seen."
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."
@@ -25142,6 +25142,36 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Distance rolled"
+#~ msgstr "Strecke gerollt"
+
+#~ msgid "Roll 1 km."
+#~ msgstr "Roll 1 km."
+
+#~ msgid "Marathon Treads"
+#~ msgstr "Marathon-Ketten"
+
+#~ msgid "Roll 10 km."
+#~ msgstr "Roll 10 km."
+
+#~ msgid "Swift Treads"
+#~ msgstr "Flinke Ketten"
+
+#~ msgid "Tread Charm"
+#~ msgstr "Ketten-Glücksbringer"
+
+#~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
+#~ msgstr "Lumi-Stufe 30. Ein Messingglöckchen für die Ketten. Es bimmelt bei jeder Bodenwelle."
+
+#~ msgid "Tread Speed"
+#~ msgstr "Kettentempo"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumi rollt schneller."
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "Düsen unter den Ketten. Lumi schwebt über Seen."
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "Auftrag erledigt. An der Werkbank abholen."

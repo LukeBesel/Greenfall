@@ -6279,8 +6279,8 @@ msgid "Exploring"
 msgstr "探索"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
-msgstr "走った距離"
+msgid "Distance traveled"
+msgstr "移動した距離"
 
 #: ui/codex_screen.gd:1094
 msgid "Memory shards read"
@@ -9756,16 +9756,16 @@ msgid "Long Way Round"
 msgstr "遠回り"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "1 km走る。"
+msgid "Travel 1 km."
+msgstr "1 km移動する。"
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "マラソンキャタピラ"
+msgid "Marathon Robot"
+msgstr "マラソンロボット"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "10 km走る。"
+msgid "Travel 10 km."
+msgstr "10 km移動する。"
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12392,8 +12392,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "レベルごとにベールの売値が10%上がる。"
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "快速キャタピラ"
+msgid "Swift Jets"
+msgstr "快速ジェット"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14336,12 +14336,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "Lumiレベル20。小さなエナメルの新芽。箱舟は種を守る入植者たちにこれを贈った。"
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "キャタピラのお守り"
+msgid "Brass Bell"
+msgstr "真ちゅうの鈴"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "Lumiレベル30。キャタピラにつける真ちゅうの鈴。でこぼこのたびにチリンと鳴る。"
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "Lumiレベル30。小さな真ちゅうの鈴。でこぼこのたびにチリンと鳴る。"
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -21319,12 +21319,12 @@ msgid " m"
 msgstr " m"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "キャタピラの速さ"
+msgid "Hover Speed"
+msgstr "ホバーの速さ"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "Lumiが速く走る。"
+msgid "Lumi moves faster."
+msgstr "Lumiが速く動く。"
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21447,8 +21447,8 @@ msgid "Hover Jets"
 msgstr "ホバージェット"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "キャタピラの下のジェット。Lumiが湖の上を浮いて進める。"
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "より強いジェット。Lumiが湖の上を浮いて進める。"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."
@@ -25113,6 +25113,36 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Distance rolled"
+#~ msgstr "走った距離"
+
+#~ msgid "Roll 1 km."
+#~ msgstr "1 km走る。"
+
+#~ msgid "Marathon Treads"
+#~ msgstr "マラソンキャタピラ"
+
+#~ msgid "Roll 10 km."
+#~ msgstr "10 km走る。"
+
+#~ msgid "Swift Treads"
+#~ msgstr "快速キャタピラ"
+
+#~ msgid "Tread Charm"
+#~ msgstr "キャタピラのお守り"
+
+#~ msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
+#~ msgstr "Lumiレベル30。キャタピラにつける真ちゅうの鈴。でこぼこのたびにチリンと鳴る。"
+
+#~ msgid "Tread Speed"
+#~ msgstr "キャタピラの速さ"
+
+#~ msgid "Lumi rolls faster."
+#~ msgstr "Lumiが速く走る。"
+
+#~ msgid "Jets under the treads. Lumi floats across lakes."
+#~ msgstr "キャタピラの下のジェット。Lumiが湖の上を浮いて進める。"
 
 #~ msgid "Contract complete. Collect at the workbench."
 #~ msgstr "依頼達成。作業台で受け取ろう。"

@@ -823,6 +823,14 @@
   "pt_BR": "Fornos-garrafa",
   "zh_CN": "瓶形窑"
  },
+ "Brass Bell": {
+  "de": "Messingglöckchen",
+  "es": "Campanita de latón",
+  "fr": "Clochette en laiton",
+  "ja": "真ちゅうの鈴",
+  "pt_BR": "Sininho de latão",
+  "zh_CN": "黄铜铃铛"
+ },
  "Brick and rail": {
   "de": "Ziegel und Gleise",
   "es": "Ladrillo y vías",
@@ -2135,6 +2143,14 @@
   "pt_BR": "Torre Nove. Acorde a Torre de perfuração. Desta vez ela levanta gelo, não rocha.",
   "zh_CN": "九号钻塔。唤醒钻井架。这一次它吊起的是冰，不是岩石。"
  },
+ "Distance traveled": {
+  "de": "Zurückgelegte Strecke",
+  "es": "Distancia recorrida",
+  "fr": "Distance parcourue",
+  "ja": "移動した距離",
+  "pt_BR": "Distância percorrida",
+  "zh_CN": "行进距离"
+ },
  "Domes kept warm by the springs. The first green on Rime.": {
   "de": "Die Quellen halten die Kuppeln warm. Das erste Grün auf Rime.",
   "es": "Los manantiales calientan las cúpulas. El primer verdor de Rime.",
@@ -3271,6 +3287,14 @@
   "pt_BR": "Fontes termais",
   "zh_CN": "温泉"
  },
+ "Hover Speed": {
+  "de": "Schwebetempo",
+  "es": "Velocidad de vuelo",
+  "fr": "Vitesse de vol",
+  "ja": "ホバーの速さ",
+  "pt_BR": "Velocidade de voo",
+  "zh_CN": "悬浮速度"
+ },
  "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work.": {
   "de": "Ich höre dich wieder, Lumi. In der Zentrale ist ein Fenster hell. Dort arbeitet noch jemand.",
   "es": "Vuelvo a oírte, Lumi. Hay una ventana encendida en la oficina central. Alguien sigue trabajando.",
@@ -3775,6 +3799,22 @@
   "pt_BR": "Torre de laços",
   "zh_CN": "活套塔"
  },
+ "Lumi Level 30. A little brass bell. It jingles on every bump.": {
+  "de": "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser.",
+  "es": "Nivel 30 de Lumi. Una campanita de latón. Tintinea en cada bache.",
+  "fr": "Niveau 30 de Lumi. Une clochette en laiton. Elle tinte à chaque bosse.",
+  "ja": "Lumiレベル30。小さな真ちゅうの鈴。でこぼこのたびにチリンと鳴る。",
+  "pt_BR": "Nível 30 de Lumi. Um sininho de latão. Tilinta a cada solavanco.",
+  "zh_CN": "Lumi 等级 30。小小的黄铜铃铛。每次颠簸都会叮当作响。"
+ },
+ "Lumi moves faster.": {
+  "de": "Lumi ist schneller unterwegs.",
+  "es": "Lumi se mueve más rápido.",
+  "fr": "Lumi se déplace plus vite.",
+  "ja": "Lumiが速く動く。",
+  "pt_BR": "Lumi se move mais rápido.",
+  "zh_CN": "Lumi 移动得更快。"
+ },
  "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot.": {
   "de": "Lumi, OH-7 hat die Lichter gesehen. Nach all den Jahren ruft der alte Laster das Depot.",
   "es": "Lumi, OH-7 ha visto las luces. Después de tantos años, el viejo camión está llamando al depósito.",
@@ -3790,6 +3830,14 @@
   "ja": "枝分かれの管",
   "pt_BR": "Árvore de canos",
   "zh_CN": "管道树"
+ },
+ "Marathon Robot": {
+  "de": "Marathonroboter",
+  "es": "Robot maratonista",
+  "fr": "Robot marathonien",
+  "ja": "マラソンロボット",
+  "pt_BR": "Robô maratonista",
+  "zh_CN": "马拉松机器人"
  },
  "Master": {
   "de": "Gesamtlautstärke",
@@ -5455,6 +5503,14 @@
   "pt_BR": "Chaminé do depósito",
   "zh_CN": "仓库烟囱"
  },
+ "Stronger jets. Lumi floats across lakes.": {
+  "de": "Stärkere Düsen. Lumi schwebt über Seen.",
+  "es": "Jets más potentes. Lumi flota sobre los lagos.",
+  "fr": "Des jets plus puissants. Lumi flotte au-dessus des lacs.",
+  "ja": "より強いジェット。Lumiが湖の上を浮いて進める。",
+  "pt_BR": "Jatos mais fortes. Lumi flutua sobre os lagos.",
+  "zh_CN": "更强的喷口。Lumi 能飘过湖面。"
+ },
  "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass.": {
   "de": "Die Sonnenglasebene, wähl sie an der Rakete. Die Sonnen haben den Sand dort zu Glas geschmolzen.",
   "es": "Llanura de Vidrio Solar, en el cohete. Allí los soles fundieron la arena en vidrio.",
@@ -5462,6 +5518,14 @@
   "ja": "ロケットで太陽ガラスの平原を選ぼう。そこでは太陽が砂を溶かしてガラスにした。",
   "pt_BR": "Planície de Vidro Solar, no foguete. Lá os sóis derreteram a areia e fizeram vidro.",
   "zh_CN": "在火箭上选日光玻璃平原。那里的沙子被太阳熔成了玻璃。"
+ },
+ "Swift Jets": {
+  "de": "Flinke Düsen",
+  "es": "Jets veloces",
+  "fr": "Jets agiles",
+  "ja": "快速ジェット",
+  "pt_BR": "Jatos velozes",
+  "zh_CN": "疾行喷口"
  },
  "Switch on Sam's lamp line": {
   "de": "Schalte Sams Lampenstrecke ein",
@@ -7158,6 +7222,22 @@
   "ja": "ゴミ箱ができた。近づくと収納を空にできる。",
   "pt_BR": "Lixeira construída. Chegue perto para esvaziar seu baú.",
   "zh_CN": "垃圾桶建好了。走过去就能清空胸舱。"
+ },
+ "Travel 1 km.": {
+  "de": "Leg 1 km zurück.",
+  "es": "Recorre 1 km.",
+  "fr": "Parcours 1 km.",
+  "ja": "1 km移動する。",
+  "pt_BR": "Percorra 1 km.",
+  "zh_CN": "行进 1 公里。"
+ },
+ "Travel 10 km.": {
+  "de": "Leg 10 km zurück.",
+  "es": "Recorre 10 km.",
+  "fr": "Parcours 10 km.",
+  "ja": "10 km移動する。",
+  "pt_BR": "Percorra 10 km.",
+  "zh_CN": "行进 10 公里。"
  },
  "Turn the Sun Mirrors back to the suns. They fill the rest of our power.": {
   "de": "Dreh die Sonnenspiegel wieder zu den Sonnen. Sie liefern den Rest unserer Energie.",
