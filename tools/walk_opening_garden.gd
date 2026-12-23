@@ -140,6 +140,13 @@ static func _walk(at: Vector3, label: String, radius: float = 1.5) -> void:
 		func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius,
 		label, radius * 0.8, 150.0)
 	await WalkOpening._secs(0.4)
+	for again: int in 2:  # a fast arrival slides past the spot: step back to it, as a player does
+		if WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius or not WalkOpening._fails.is_empty():
+			break
+		await WalkOpening._walk_to(func() -> Vector3: return at,
+			func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius * 0.6,
+			label, radius * 0.5, 30.0)
+		await WalkOpening._secs(0.6)
 
 
 ## Same buttons and normal prices. Count actual debits so a sale made by a
