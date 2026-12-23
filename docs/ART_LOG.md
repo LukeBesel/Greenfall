@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the trolley and estate car at the near edge of a litter cell on both sides of the 26 m and 32 m switches.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, finish the car’s 80-triangle window frame and verify the tipped model at the same four thresholds.
 
 ## Art handoff · after slot 53
 
@@ -290,6 +290,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | APPROVED |
 
 ## Large junk
+
+**29 · Trolley at the cell edge** — [Verdance](bakeoff/codex/production/cart53_game.jpg) · [Pile comparison](bakeoff/codex/production/cart53_kerb.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The last 80 triangles in [cart.res](../assets/junk/cart/cart.res) have a wider middle basket rail, braced supports and four recut casters. The orange seat, worn red corners, 2K maps, full model, collision and ten preceding levels stay in place. With the same tipped rotation on all seven field meshes, the difference between their lowest points fell from 36 to 15 mm before the game fits the mesh to its host.
+
+I staged the two trolley looks at the Verdance crossing using the Low chase camera at 62° and 7.25 m. In the comparison, 320 triangles are on the left and 80 on the right, at about 7 and 12 m from the camera. Fine wires still disappear at 80. The distance test uses each cell centre. Piles switch at 14 m in and 20 m out. Loose pieces switch at 26 m in and 32 m out. I checked both sides of each threshold and all 192 ground placements across four presets, two looks, standing and side rotations, three sizes, two surfaces and both distance bands. Neither look lifted off the ground.
 
 The lead approved slots 31–35 in [the third review](https://github.com/LukeBesel/Greenfall/commit/c57056c37). Street and pile placement is a separate step.
 

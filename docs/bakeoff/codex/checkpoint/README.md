@@ -8,6 +8,7 @@ Recheck the lead’s current assets and mount points before export. The last che
 
 | Source folder | What to reopen | Status and integration |
 |---|---|---|
+| [field](field/README.md) | Lightest field meshes | The original atlases, material, collision and landmark meshes stay in use. |
 | [mid](mid/README.md) | Worker light meshes, face sockets and eye bindings | Use the approved pivots. See the art log for status by role. |
 | [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Submitted in slot 46. Retain the repair animation. The source includes the revised far drawer pulls. |
 | [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
