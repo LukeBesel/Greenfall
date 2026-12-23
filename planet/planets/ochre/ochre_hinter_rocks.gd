@@ -337,7 +337,7 @@ static func _branch(b: KitMesh.Builder, rng: RandomNumberGenerator, from: Vector
 static func _scrub(b: KitMesh.Builder, seed_v: int, ruined: bool, h: float, blades: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
-	var cols: PackedStringArray = "scrub:7f6b47 scrub:665538 scrub:8e7850".split(" ") if ruined else "scrub:8c9a62 scrub:768658 scrub:a9a970".split(" ")
+	var cols: PackedStringArray = "scrub:7f6b47 scrub:665538 scrub:8e7850".split(" ") if ruined else "scrub:5f6d3c scrub:4c5a34 scrub:757a46".split(" ")
 	var n: int = 7 if OchreHinterProps.far else blades
 	for k: int in n:
 		var a: float = k * 2.4 + rng.randf() * 0.5
@@ -353,7 +353,7 @@ static func _scrub(b: KitMesh.Builder, seed_v: int, ruined: bool, h: float, blad
 			PackedVector3Array([nn, nn, nn, nn, nn]), PackedColorArray([Color(0, 1, 0.5), Color(0, 1, 0.5), Color(0.6, 1, 0.5), Color(0.6, 1, 0.5), Color(1, 1, 0.5)]),
 			PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]), PackedInt32Array([0, 1, 2, 1, 3, 2, 2, 3, 4])], Transform3D.IDENTITY, -1.0, 0.0)
 		if not ruined and k % 6 == 0 and not OchreHinterProps.far:
-			b.add("scrub:d9b04a", KitMesh.lathe(PackedVector3Array([Vector3(0.0, -0.03, 1), Vector3(0.03, 0, 1), Vector3(0, 0.03, 1)]), 5), KitMesh.xf(p2), -1.0, 0.0)
+			b.add("scrub:b8903a", KitMesh.lathe(PackedVector3Array([Vector3(0.0, -0.02, 1), Vector3(0.02, 0, 1), Vector3(0, 0.014, 1)]), 6), KitMesh.xf(p2), -1.0, 0.0)
 
 
 ## What the diggers found: the ribs of something big, half out of the bedrock, pegged and roped off.

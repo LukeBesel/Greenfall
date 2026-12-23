@@ -90,6 +90,9 @@ void fragment() {
 	col = mix(col, vec3(0.3, 0.215, 0.17) * (0.55 + 0.75 * hash(id + 5.0)), stone * 0.8);
 	// Dust settles on what is not driven.
 	col = mix(col, dust * (0.7 + 0.5 * tex.r), mix(0.42, 0.12, tidy) * (0.3 + 0.7 * vnoise(p * 0.4)) * (1.0 - 0.6 * rut));
+	// Swept and with grass beside it the bare red shouts: greyer then, and greener towards the edge.
+	col = mix(col, vec3(dot(col, vec3(0.3, 0.5, 0.2))) * vec3(1.08, 0.98, 0.88), 0.45 * tidy);
+	col = mix(col, vec3(0.085, 0.1, 0.05), tidy * 0.6 * smoothstep(0.62, 0.95, e + (rag - 0.5) * 0.5));
 	ALBEDO = out_as(col, OUTPUT_IS_SRGB);
 	ALPHA = thick * mix(0.94, 1.0, tidy);
 	ROUGHNESS = 1.0;
