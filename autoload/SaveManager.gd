@@ -321,6 +321,7 @@ func _process(delta: float) -> void:
 	_timer += delta
 	if _timer >= AUTOSAVE_INTERVAL:
 		_timer = 0.0
+		_saved_away = false  # should the notice of the player's return ever be missing
 		save_game(true, true)  # [v5load] the autosave writes its file on a worker thread
 
 

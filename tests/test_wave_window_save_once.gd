@@ -82,6 +82,18 @@ func test_leaving_the_window_saves_once_and_keeps_the_save_before() -> void:
 	assert_almost_eq(_cubes_in(path), 300.0, 0.01)
 
 
+func test_a_return_nobody_reported_does_not_end_these_saves() -> void:
+	_set_cubes(100.0)
+	_goes_away()
+	assert_almost_eq(_cubes_in(SaveManager.slot_path()), 100.0, 0.01)
+	SaveManager.set("_timer", SaveManager.AUTOSAVE_INTERVAL)  # a minute later, and no notice of the return
+	SaveManager._process(0.0)
+	SaveManager.finish_write()
+	_set_cubes(200.0)
+	_goes_away()
+	assert_almost_eq(_cubes_in(SaveManager.slot_path()), 200.0, 0.01, "leaving saves again")
+
+
 func test_a_refused_save_does_not_count() -> void:
 	_set_cubes(100.0)
 	assert_true(SaveManager.save_game(false))
