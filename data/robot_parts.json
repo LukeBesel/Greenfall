@@ -36,13 +36,13 @@
     {"id": "hover_skirt", "slot": "mobility", "name": "Hover Skirt", "desc": "A cushion of air and a soft glow underneath.", "source": {"kind": "haggle", "cubes": 1400, "parts": 50}},
     {"id": "maker_glider", "slot": "mobility", "name": "Settler Glider", "desc": "Twin levitation pods with a thin light seam. Part of the Settler set.", "set": "maker", "source": {"kind": "set", "parts": 350, "part": "locomotion", "min_rarity": 3}},
 
-    {"id": "wide_scoop", "slot": "tool", "name": "Wide Scoop", "desc": "A big, wide scoop.", "roles": ["clean", "skim"], "source": {"kind": "craft", "parts": 40, "part": "arm"}},
+    {"id": "wide_scoop", "slot": "tool", "name": "Wide Scoop", "desc": "A little wider than the robot itself.", "roles": ["clean", "skim"], "source": {"kind": "craft", "parts": 40, "part": "arm"}},
     {"id": "fine_sieve", "slot": "tool", "name": "Fine Sieve", "desc": "A sieve that shakes out the dirt.", "roles": ["clean", "skim"], "source": {"kind": "request", "requests": 6}},
-    {"id": "long_forks", "slot": "tool", "name": "Long Forks", "desc": "Extra-long forks.", "roles": ["haul"], "source": {"kind": "research", "research": "haul_routes", "parts": 60, "part": "arm"}},
+    {"id": "long_forks", "slot": "tool", "name": "Long Forks", "desc": "Two long prongs, each with a strip of light.", "roles": ["haul"], "source": {"kind": "research", "research": "haul_routes", "parts": 60, "part": "arm"}},
     {"id": "tow_hook", "slot": "tool", "name": "Tow Hook", "desc": "Winch and hook.", "roles": ["haul"], "source": {"kind": "haggle", "cubes": 800, "parts": 30}},
-    {"id": "seed_drill", "slot": "tool", "name": "Seed Drill", "desc": "An auger nose.", "roles": ["plant"], "source": {"kind": "research", "research": "pollinator_survey", "parts": 60, "part": "arm"}},
-    {"id": "mist_sprayer", "slot": "tool", "name": "Mist Sprayer", "desc": "A fan nozzle.", "roles": ["water"], "source": {"kind": "craft", "parts": 50, "part": "hopper"}},
-    {"id": "jet_nozzle", "slot": "tool", "name": "Jet Nozzle", "desc": "A strong, straight jet nozzle.", "roles": ["water"], "source": {"kind": "request", "requests": 9}},
+    {"id": "seed_drill", "slot": "tool", "name": "Seed Drill", "desc": "A shiny drill nose. It only spins at work.", "roles": ["plant"], "source": {"kind": "research", "research": "pollinator_survey", "parts": 60, "part": "arm"}},
+    {"id": "mist_sprayer", "slot": "tool", "name": "Mist Sprayer", "desc": "Five tiny nozzles in a row.", "roles": ["water"], "source": {"kind": "craft", "parts": 50, "part": "hopper"}},
+    {"id": "jet_nozzle", "slot": "tool", "name": "Jet Nozzle", "desc": "A slim pipe with a glowing blue ring.", "roles": ["water"], "source": {"kind": "request", "requests": 9}},
 
     {"id": "antenna", "slot": "topper", "name": "Bulb Antenna", "desc": "A springy antenna with a soft glowing bulb.", "source": {"kind": "craft", "parts": 10, "part": ""}},
     {"id": "top_hat", "slot": "topper", "name": "Tiny Top Hat", "desc": "For the robot who means business.", "source": {"kind": "haggle", "cubes": 300, "parts": 10}},
@@ -50,7 +50,7 @@
     {"id": "bobble_plant", "slot": "topper", "name": "Bobble Plant", "desc": "A sprout on a spring. Boings when it brakes.", "source": {"kind": "drop", "hint": "Comes with the Locker"}},
     {"id": "traffic_cone", "slot": "topper", "name": "Traffic Cone", "desc": "Found it, kept it, wears it.", "source": {"kind": "haggle", "cubes": 200, "parts": 5}},
     {"id": "propeller_cap", "slot": "topper", "name": "Propeller Cap", "desc": "Spins when it hurries. Does not help.", "source": {"kind": "request", "requests": 3}},
-    {"id": "lucky_clover", "slot": "topper", "name": "Lucky Clover", "desc": "A four-leaf clover that floats. Rare: a robot has to spot one.", "source": {"kind": "drop", "hint": "Rare salvage find (robots with a good Scan)"}},
+    {"id": "lucky_clover", "slot": "topper", "name": "Lucky Clover", "desc": "A four-leaf clover that floats.", "source": {"kind": "request", "requests": 18}},
     {"id": "maker_crest", "slot": "topper", "name": "Settler Crest", "desc": "A floating gold ring. Purely for show; the Settlers loved a show.", "source": {"kind": "set", "parts": 100, "part": "", "min_rarity": 0}}
   ],
   "traits": [

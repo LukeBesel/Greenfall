@@ -299,7 +299,7 @@ static func rest(p: TrashPiles.Pile, s: Shape, shift: int = 0) -> float:
 	else:
 		need.sort()
 		y = need[int((need.size() - 1) * (1.0 - (HELD if need.size() >= MIDDLE else HELD_MIDDLE)))]
-	return maxf(y - minf(SINK_M + SINK_K * (s.high - s.low), SINK_MAX_M), -s.low - UNDER_M)
+	return maxf(y - minf(SINK_M + SINK_K * (s.high - s.low), minf(SINK_MAX_M, (s.high - s.low) * 0.5)), -s.low - UNDER_M)
 
 
 ## Shape `s` comes down on the heap's map: returns how high its origin comes to lie over the

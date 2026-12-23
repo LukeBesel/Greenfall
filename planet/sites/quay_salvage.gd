@@ -544,6 +544,11 @@ func scoop_target(mouth: Vector3, direction: Vector3, reach: float, width: float
 	return best
 
 
+## True for no piece (-1) too: that answer stands until the next search.
+func has_piece(id: int) -> bool:
+	return id < 0 or _pieces.has(id)
+
+
 func piece_transform(id: int) -> Transform3D:
 	return global_transform * _pieces[id][2]
 

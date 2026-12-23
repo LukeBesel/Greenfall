@@ -79,6 +79,17 @@ All in `robots/sphere/sphere_crew.gd`.
    4.0 to 2.3 ms a frame (480 robots, 120 game seconds, same junk and sales). A real 2019 Intel
    MacBook measured 2.2 ms for six robots before this change.
 
+5. **One robot asking for a way surveyed the whole yard** (added 23 December). To know whether a wall
+   cuts two tiles apart, the crew flooded all the open land round the base: 16 to 19 ms in one frame, after
+   every change to the buildings. It now floods from both ends and stops where they meet, or when one
+   end has nowhere left to go (`_joined`): about 2 ms. Same answers as the full search (test_g11_robots).
+6. **A dozen robots got their bodies in one frame** when Lumi came to a busy base, about 2 ms each. Now one
+   robot a frame gets its body (`_next_body`), at 260 m from Lumi, so nobody sees them wait.
+
+   300 robots, 200 game seconds, two seeds: tiles cleaned the same (230), sales within the difference between
+   seeds. The longest crew frame was about 20 ms and is 13 to 17 ms; what is left is the bench's own doing:
+   it starts all robots in the same second, so they finish their tiles together.
+
 Tried and dropped: two savings in the robot body (one neighbour lookup instead of two, no ground
 lookup while standing still) measured as no gain, 85 microseconds a step either way.
 

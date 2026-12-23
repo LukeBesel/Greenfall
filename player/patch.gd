@@ -106,6 +106,7 @@ func _ready() -> void:
 	model.name = "Model"
 	add_child(model)
 	EventBus.upgrade_bought.connect(_refresh_chest_size)
+	EventBus.upgrade_bought.connect(func(_id: String, _level: int) -> void: _forget_stats())
 	pickup_fx = PickupFx.new()
 	pickup_fx.name = "PickupFx"
 	pickup_fx.model = model
@@ -403,7 +404,10 @@ func place_on_sphere(pos: Vector3, fwd: Vector3, keep_height: bool = false) -> v
 ## During his own physics ticks each stat is worked out once for each drawn frame: a tick asks for
 ## about 16, and a slow computer runs several ticks before each picture.
 var _tick_stats: Dictionary = {}
-var _stats_frame: int = -1
+## An upgrade's worth of rules stands behind every stat, and one tick asks for about fifteen. They
+## change only when something is bought, woken or worn: the answers stand for this long.
+const STATS_S: float = 0.1
+var _stats_left: float = 0.0
 var _in_tick: bool = false
 
 func stat(id: String) -> float:
@@ -414,6 +418,11 @@ func stat(id: String) -> float:
 		v = Economy.stat(id)
 		_tick_stats[id] = v
 	return v
+
+
+func _forget_stats() -> void:
+	_stats_left = STATS_S
+	_tick_stats.clear()
 
 
 func capacity() -> float:
@@ -436,13 +445,13 @@ func carry_cap() -> int:
 
 
 func _physics_process(delta: float) -> void:
-	input.update(delta)
 	var keys := input as SphereInput
 	if keys:
 		keys.hold_screens(true)
-	if _stats_frame != Engine.get_process_frames():
-		_stats_frame = Engine.get_process_frames()
-		_tick_stats.clear()
+	input.update(delta)
+	_stats_left -= delta
+	if _stats_left <= 0.0:
+		_forget_stats()
 	_in_tick = true
 	_tick(delta)
 	_in_tick = false
@@ -1944,6 +1953,7 @@ var _look_wait: float = 0.0
 var _look_pid: int = -1
 var _aim_wait: float = 0.0
 var _aim_pid: int = -1
+var _salvage_pid: int = -1  # the same on the landing deck, when the field has nothing in reach
 
 
 ## What only the picture shows (the prompt, the aim ring, where he looks). A slow computer runs
@@ -1953,11 +1963,22 @@ func _tick_hints(delta: float) -> void:
 	if _hint_frame == Engine.get_process_frames():
 		return
 	_hint_frame = Engine.get_process_frames()
-	_update_hints(_hint_dt)
+	# What stands in reach is asked for ANSWER_EVERY_S, and at once after a key that uses it.
+	_answer_wait -= _hint_dt
+	if input.interact_pressed() or input.drop_pressed():
+		_answer_wait = 0.0
+	_update_hints(_hint_dt, _answer_wait > 0.0)
 	_hint_dt = 0.0
 
 
-func _update_hints(delta: float) -> void:
+const ANSWER_EVERY_S: float = 0.05
+var _answer_wait: float = 0.0
+var _answer: String = ""      # what the world offered last
+var _answer_bill: Dictionary = {}
+
+
+## `keep`: the world's last answer still stands (only _tick_hints says so).
+func _update_hints(delta: float, keep: bool = false) -> void:
 	prompt_bill.clear()
 	if cine_hold:  # [v9intro]
 		prompt = ""
@@ -1990,7 +2011,13 @@ func _update_hints(delta: float) -> void:
 	if ride != "":
 		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
-		prompt = world.interact_prompt(self)
+		if keep:
+			prompt_bill.merge(_answer_bill)
+		else:
+			_answer = world.interact_prompt(self)
+			_answer_bill = prompt_bill.duplicate()
+			_answer_wait = ANSWER_EVERY_S
+		prompt = _answer
 	if _cubing > 0.0 and near_cube == null and not _at_build_spot():
 		prompt = ""
 	model.look_toward(look)
@@ -2032,15 +2059,19 @@ func _update_aim(delta: float = INF) -> void:
 	var reach := stat("scoop_reach")
 	var width := stat("scoop_width")
 	_aim_wait -= delta
-	if _aim_wait <= 0.0 or not _still_lies(_aim_pid):
+	var fresh: bool = _aim_wait <= 0.0 or not _still_lies(_aim_pid)
+	if fresh:
 		_aim_wait = AIM_EVERY_S
 		_aim_pid = Pace.find_scoop_target(world.field, origin, dir, reach, width, Pace.lift_class())
 	var pid: int = _aim_pid
 	if pid < 0:
+		# The loose salvage is a list of its own, looked through as rarely as the field.
 		source = get_tree().get_first_node_in_group(&"local_salvage")
 		if not source:
 			return
-		pid = source.scoop_target(origin, dir, reach, width)
+		if fresh or not source.has_piece(_salvage_pid):
+			_salvage_pid = source.scoop_target(origin, dir, reach, width)
+		pid = _salvage_pid
 		if pid < 0:
 			return
 	var xf: Transform3D = source.piece_transform(pid)
