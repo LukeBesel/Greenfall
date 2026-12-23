@@ -18,8 +18,8 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
 - The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
-- Done on 3876a68a: job 0 (the real Windows build).
-- Next: job 4 (opening film), then 5 (play Planet 1 past the rocket repair).
+- Done on 3876a68a: jobs 0 (the real Windows build) and 4 (opening film).
+- Next: job 5 (play Planet 1 past the rocket repair).
 
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
@@ -68,6 +68,24 @@ Closing took 0.42 s, 0.21 s and 0.19 s, by close message from the pause menu.
 - docs/BUILDS.md says the builds are made with `tools/make_builds.sh`. It should say that this needs a Mac.
 - Right in docs/BUILDS.md: the save folder, and the options after a lone `--`.
 - Not tried: joining the parts, the checksum, Extract All, `--rendering-driver opengl3`.
+
+### The opening film on Low
+
+Once, in the Windows build on 3876a68a: `Greenfall.exe -- --fresh --orbit --intro --quality=0`. Times come from the film's own log.
+
+**It never stopped.** The longest wait between two pictures was 0.19 s, in the shot "seal" (54.6 to 60.1 s). The log gives the longest wait per shot, not the exact second.
+
+| Shots | Film time | Longest wait | Pictures per second |
+|---|---|---|---|
+| planet to release | 0 to 65.9 s | 0.19 s | 34 to 51 |
+| apart to impact | 65.9 to 84.2 s | 0.15 s | 25 to 51 |
+| **dust to alone, in the city** | 84.2 to 118.7 s | 0.18 s | **22 to 26** |
+| handoff | 118.7 to 122.1 s | not measured | not measured |
+
+- The city shots look clearly less smooth than the shots in space.
+- The picture fades in from black at the start. No white or broken picture in 15 screenshots. No sound was checked.
+- I pressed Esc at 121.2 s by mistake, so the last second is UNTESTED.
+- 16.3 s of the load goes to drawing the film once ahead of time. It works: only 49 shader pipelines were made during the film.
 
 ## Session 4, 22 December 2026 (late night): the loading screen fix
 
