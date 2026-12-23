@@ -441,7 +441,7 @@ msgstr "空格 / Esc  跳过"
 msgid "Top tier"
 msgstr "最高阶"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:355 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:363 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "建造火箭"
 
@@ -449,7 +449,7 @@ msgstr "建造火箭"
 msgid "Needs the Rocket Cargo research"
 msgstr "需要研究“火箭货运”"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:872
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:880
 msgid "Not enough %s or parts"
 msgstr "%s或零件不足"
 
@@ -1036,7 +1036,7 @@ msgstr "在机器人舱建造机器人：%d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "先升级火箭，再唤醒：%s"
 
-#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:353
+#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:361
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
@@ -1863,7 +1863,7 @@ msgstr "你的机器人会先在这里干活。"
 msgid "Release here for the selection, or drag to a block."
 msgstr "在这里松开可指派到选区，也可以拖到某个街区。"
 
-#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:724
+#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:726
 msgid "Drag to a work hex."
 msgstr "拖到需要清理的六角格上。"
 
@@ -1908,48 +1908,48 @@ msgstr "已清理 %s%%"
 msgid "%s of %s hexes"
 msgstr "%s / %s 个六角格"
 
-#: robots/sphere/command_overlay.gd:453
+#: robots/sphere/command_overlay.gd:455
 msgid "%s · Goal %d%% clean"
 msgstr "%s · 目标：清理 %d%%"
 
-#: robots/sphere/command_overlay.gd:623 robots/sphere/command_overlay.gd:654
+#: robots/sphere/command_overlay.gd:625 robots/sphere/command_overlay.gd:656
 msgid "Goal area"
 msgstr "目标区域"
 
-#: robots/sphere/command_overlay.gd:625 ui/globe_view.gd:827
+#: robots/sphere/command_overlay.gd:627 ui/globe_view.gd:827
 msgid "Base areas"
 msgstr "基地周边"
 
-#: robots/sphere/command_overlay.gd:651 ui/globe_view.gd:268
+#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:664
+#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:664
 #: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
-#: robots/sphere/command_overlay.gd:728
+#: robots/sphere/command_overlay.gd:730
 msgid "Click to change its job."
 msgstr "点击更换工作。"
 
-#: robots/sphere/command_overlay.gd:730
+#: robots/sphere/command_overlay.gd:732
 msgid "%s to change its job."
 msgstr "%s：更换工作。"
 
-#: robots/sphere/command_overlay.gd:765
+#: robots/sphere/command_overlay.gd:767
 msgid "Help"
 msgstr "救援"
 
-#: robots/sphere/command_overlay.gd:980
+#: robots/sphere/command_overlay.gd:982
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  设置路标"
 
-#: robots/sphere/command_overlay.gd:983
+#: robots/sphere/command_overlay.gd:985
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  移动旗子，在原地再按一次即可清除"
 
-#: robots/sphere/command_overlay.gd:985
+#: robots/sphere/command_overlay.gd:987
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  移动路标     Shift + %s  ·  清除"
 
@@ -3956,59 +3956,59 @@ msgstr "将 %s 恢复到 %d%%（%d%%），或把一座基地升到 %d 级"
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "将另一颗星球恢复到 %d%%（最高 %d%%）"
 
-#: systems/homeward.gd:389
+#: systems/homeward.gd:397
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "已经够干净了。跟着卡片找到前进的路吧。"
 
-#: systems/homeward.gd:392
+#: systems/homeward.gd:400
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "清理基地周边的%d%%（当前%d%%）"
 
-#: systems/homeward.gd:460
+#: systems/homeward.gd:468
 msgid "Needs %s: found on %s"
 msgstr "需要 %s：在 %s 上找到"
 
-#: systems/homeward.gd:660
+#: systems/homeward.gd:668
 msgid "New tech: %s. %s"
 msgstr "新技术：%s。%s"
 
-#: systems/homeward.gd:725
+#: systems/homeward.gd:733
 msgid "Needs the %s drive"
 msgstr "需要 %s 推进器"
 
-#: systems/homeward.gd:729
+#: systems/homeward.gd:737
 msgid "No chart yet: restore %s to %d%%"
 msgstr "还没有星图：把 %s 恢复到 %d%%"
 
-#: systems/homeward.gd:752
+#: systems/homeward.gd:760
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "这台电脑上仍有 %s 的存档，但未关联到当前档案"
 
-#: systems/homeward.gd:849
+#: systems/homeward.gd:857
 msgid "The Homeward rocket is built"
 msgstr "归乡火箭已建成"
 
-#: systems/homeward.gd:852
+#: systems/homeward.gd:860
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Cradle号得先回应（“Cradle号归来”）"
 
-#: systems/homeward.gd:857
+#: systems/homeward.gd:865
 msgid "Needs full fuel and power. %s"
 msgstr "需要燃料和电力都满。%s"
 
-#: systems/homeward.gd:859
+#: systems/homeward.gd:867
 msgid "Needs %d planet relics (%d)"
 msgstr "需要 %d 件星球遗物（%d）"
 
-#: systems/homeward.gd:865
+#: systems/homeward.gd:873
 msgid "Restore every planet first (%d%%)"
 msgstr "先恢复每一个星球（%d%%）"
 
-#: systems/homeward.gd:867
+#: systems/homeward.gd:875
 msgid "Build it at Verdance's Landing Yard"
 msgstr "在 Verdance 的降落场建造"
 
-#: systems/homeward.gd:892
+#: systems/homeward.gd:900
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
@@ -24058,13 +24058,13 @@ msgstr "到老卡车前面的每个圆形花坛旁按 {interact}。"
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
 msgstr "就种在这里，保险杠旁边。中间留空，那里住着一位。"
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "把 Ochre 清理到 15%"
+#: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
+msgstr "把 Ochre 清理到 25%"
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].short
-msgid "Ochre to 15%"
-msgstr "Ochre 到 15%"
+#: data/planets/ochre/route.json:objectives[ochre_exit].short data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
+msgstr "Ochre 到 25%"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
@@ -24085,14 +24085,6 @@ msgstr "Ochre 到 20%"
 #: data/planets/ochre/route.json:goals[ochre_pct_20].why
 msgid "One fifth of the pit. The crews keep cleaning while you are away."
 msgstr "矿坑的五分之一。你不在的时候，队伍也会继续清理。"
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].text
-msgid "Clean 25% of Ochre"
-msgstr "把 Ochre 清理到 25%"
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].short
-msgid "Ochre to 25%"
-msgstr "Ochre 到 25%"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
@@ -25149,6 +25141,12 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "把 Ochre 清理到 15%"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre 到 15%"
 
 #~ msgid "All eight bases are awake, and WREN has a fix on the call."
 #~ msgstr "八个基地全部唤醒，WREN 也找到了呼叫的位置。"

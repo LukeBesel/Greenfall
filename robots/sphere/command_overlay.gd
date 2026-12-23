@@ -450,6 +450,8 @@ static func planet_lines(name: String, counts: Vector2i, goal: float, met: bool)
 	if goal <= 0.0 or met:
 		return [name, clean_text(counts)]
 	var need := ceili(goal * counts.y - 1e-9)
+	if counts.x >= need:  # clean enough: what is still missing (the story, a repair) is on the goals card
+		return [name, clean_text(counts)]
 	return [TranslationServer.translate("%s · Goal %d%% clean") % [name, roundi(goal * 100.0)],
 		_clean_line(float(counts.x) / counts.y, mini(counts.x, need), need)]
 

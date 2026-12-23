@@ -68,7 +68,7 @@ func test_the_globe_uses_its_own_terrain_and_keeps_tidewell_water_travel() -> vo
 func test_each_planet_but_the_last_has_a_departure_threshold() -> void:
 	var n: int = Homeward.planets().size()
 	for k: int in range(0, n - 1):
-		assert_almost_eq(Homeward.leave_pct(k), 0.15, 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
+		assert_almost_eq(Homeward.leave_pct(k), [0.15, 0.25, 0.15, 0.15][k], 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
 		var lv: Dictionary = Homeward.planet_def(k).get("leave", {})
 		assert_ne(str(lv.get("toast", "")), "", "%s has WREN's line for the moment" % Homeward.planet_name(k))
 	assert_eq(Homeward.leave_pct(n - 1), 0.0, "the last planet opens nothing")
@@ -251,10 +251,10 @@ func test_ochre_needs_the_drive_and_verdance_at_fifteen_percent() -> void:
 
 func test_the_chain_runs_planet_by_planet() -> void:
 	Homeward.state()["drive"] = 6
-	var pcts: Array = [0.15, 0.15, 0.1, 0.0, 0.0]
-	assert_false(Homeward.charted(2, pcts), "Ochre at 15% still waits for its story")
+	var pcts: Array = [0.15, 0.25, 0.1, 0.0, 0.0]
+	assert_false(Homeward.charted(2, pcts), "Ochre at 25% still waits for its story")
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
-	assert_true(Homeward.charted(2, pcts), "Ochre at 15% charts Tidewell")
+	assert_true(Homeward.charted(2, pcts), "Ochre at 25% charts Tidewell")
 	assert_false(Homeward.charted(3, pcts), "Tidewell at 10% does not chart Rime")
 	pcts[2] = 0.15
 	assert_true(Homeward.charted(3, pcts))

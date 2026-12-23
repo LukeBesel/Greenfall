@@ -897,7 +897,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.sm.regions[7] = PackedInt32Array(range(94, 100))
 	for h: int in 100:
 		yard.sm._region_of[h] = 5 if h < 88 else (6 if h < 94 else 7)
-		if h < 8:
+		if h < 18:
 			yard.sm.cells.set_junk(h, 0.0)
 	for i: int in range(1, 6):
 		HubPlan.state(i).merge({"seen": true, "woken": true})
@@ -922,7 +922,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	assert_eq(card.chapter_text(), "")
 	panel.expanded = true
 	card._process(0.1)
-	assert_eq(card.chapter_text(), "Clean 15% of base areas")
+	assert_eq(card.chapter_text(), "Clean 25% of base areas")
 	for h: int in range(88, 94):
 		yard.sm.cells.set_junk(h, 0.0)
 	assert_eq(o.step_price(), FarYard.cost("ochre", "bench"))
@@ -945,7 +945,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	HubPlan.state(7).merge({"seen": true, "base": 0})
 	o._refresh_route()
 	assert_eq(o.current().text, "Wake Sun-Glass Flats")
-	yard.sm.cells.set_junk(8, 0.0)
+	yard.sm.cells.set_junk(18, 0.0)
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
 	assert_gte(o.value_of(o.current()), o.target_of(o.current()))

@@ -441,7 +441,7 @@ msgstr "Space / Esc  スキップ"
 msgid "Top tier"
 msgstr "最高ランク"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:355 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:363 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "ロケットを作る"
 
@@ -449,7 +449,7 @@ msgstr "ロケットを作る"
 msgid "Needs the Rocket Cargo research"
 msgstr "研究「ロケット貨物」が必要"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:872
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:880
 msgid "Not enough %s or parts"
 msgstr "%sかパーツが足りない"
 
@@ -1036,7 +1036,7 @@ msgstr "ボットベイでロボットを作ろう：%d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "ロケットを強化してから%sを起こそう"
 
-#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:353
+#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:361
 msgid "Wake the %s (%s)"
 msgstr "%sを起こそう（%s）"
 
@@ -1863,7 +1863,7 @@ msgstr "ロボットはまずここで働くよ。"
 msgid "Release here for the selection, or drag to a block."
 msgstr "ここで離すと選択範囲へ。区画にドラッグしてもOK。"
 
-#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:724
+#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:726
 msgid "Drag to a work hex."
 msgstr "作業するヘックスへドラッグしよう。"
 
@@ -1908,48 +1908,48 @@ msgstr "清掃率 %s%%"
 msgid "%s of %s hexes"
 msgstr "%s / %s ヘックス"
 
-#: robots/sphere/command_overlay.gd:453
+#: robots/sphere/command_overlay.gd:455
 msgid "%s · Goal %d%% clean"
 msgstr "%s · 目標：清掃率%d%%"
 
-#: robots/sphere/command_overlay.gd:623 robots/sphere/command_overlay.gd:654
+#: robots/sphere/command_overlay.gd:625 robots/sphere/command_overlay.gd:656
 msgid "Goal area"
 msgstr "目標エリア"
 
-#: robots/sphere/command_overlay.gd:625 ui/globe_view.gd:827
+#: robots/sphere/command_overlay.gd:627 ui/globe_view.gd:827
 msgid "Base areas"
 msgstr "基地周辺"
 
-#: robots/sphere/command_overlay.gd:651 ui/globe_view.gd:268
+#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr "汚れあり"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:664
+#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:664
 #: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
 
-#: robots/sphere/command_overlay.gd:728
+#: robots/sphere/command_overlay.gd:730
 msgid "Click to change its job."
 msgstr "クリックで仕事を変える。"
 
-#: robots/sphere/command_overlay.gd:730
+#: robots/sphere/command_overlay.gd:732
 msgid "%s to change its job."
 msgstr "%s：仕事を変える。"
 
-#: robots/sphere/command_overlay.gd:765
+#: robots/sphere/command_overlay.gd:767
 msgid "Help"
 msgstr "救助"
 
-#: robots/sphere/command_overlay.gd:980
+#: robots/sphere/command_overlay.gd:982
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  目印を置く"
 
-#: robots/sphere/command_overlay.gd:983
+#: robots/sphere/command_overlay.gd:985
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  旗を移動。同じ場所でもう一度押すと消える"
 
-#: robots/sphere/command_overlay.gd:985
+#: robots/sphere/command_overlay.gd:987
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  目印を移動     Shift + %s  ·  消す"
 
@@ -3956,59 +3956,59 @@ msgstr "%s を %d%% まで再生（%d%%）するか、基地をLv %d にする"
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "ほかの惑星を %d%% まで再生（最高 %d%%）"
 
-#: systems/homeward.gd:389
+#: systems/homeward.gd:397
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "もうじゅうぶんきれいだよ。カードをたどって、先へ進む道を見つけよう。"
 
-#: systems/homeward.gd:392
+#: systems/homeward.gd:400
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "基地周辺を%d%%掃除しよう（現在%d%%）"
 
-#: systems/homeward.gd:460
+#: systems/homeward.gd:468
 msgid "Needs %s: found on %s"
 msgstr "%s が必要：%s で見つかる"
 
-#: systems/homeward.gd:660
+#: systems/homeward.gd:668
 msgid "New tech: %s. %s"
 msgstr "新技術：%s。%s"
 
-#: systems/homeward.gd:725
+#: systems/homeward.gd:733
 msgid "Needs the %s drive"
 msgstr "%s ドライブが必要"
 
-#: systems/homeward.gd:729
+#: systems/homeward.gd:737
 msgid "No chart yet: restore %s to %d%%"
 msgstr "まだ星図がない：%s を %d%% まで再生しよう"
 
-#: systems/homeward.gd:752
+#: systems/homeward.gd:760
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "%sのセーブデータがこのコンピューターに残っていますが、このプロフィールに紐づいていません"
 
-#: systems/homeward.gd:849
+#: systems/homeward.gd:857
 msgid "The Homeward rocket is built"
 msgstr "帰郷ロケットは完成した"
 
-#: systems/homeward.gd:852
+#: systems/homeward.gd:860
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "まずCradle号が応答する必要がある（Cradle号の帰還）"
 
-#: systems/homeward.gd:857
+#: systems/homeward.gd:865
 msgid "Needs full fuel and power. %s"
 msgstr "燃料と電力を満タンにする必要がある。%s"
 
-#: systems/homeward.gd:859
+#: systems/homeward.gd:867
 msgid "Needs %d planet relics (%d)"
 msgstr "惑星の遺物が %d 個必要（%d）"
 
-#: systems/homeward.gd:865
+#: systems/homeward.gd:873
 msgid "Restore every planet first (%d%%)"
 msgstr "まずすべての惑星を再生しよう（%d%%）"
 
-#: systems/homeward.gd:867
+#: systems/homeward.gd:875
 msgid "Build it at Verdance's Landing Yard"
 msgstr "Verdanceの着陸ヤードで造る"
 
-#: systems/homeward.gd:892
+#: systems/homeward.gd:900
 msgid "Rocket drive built: %s."
 msgstr "ロケットのドライブが完成：%s。"
 
@@ -24058,13 +24058,13 @@ msgstr "古いトラックの前にある丸い花壇で、ひとつずつ{inter
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
 msgstr "ここだよ、バンパーのそば。真ん中はあけておいてね。誰かが住んでるから。"
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "Ochreの15%をきれいにする"
+#: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
+msgstr "Ochre の25%をきれいにする"
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].short
-msgid "Ochre to 15%"
-msgstr "Ochre 15%"
+#: data/planets/ochre/route.json:objectives[ochre_exit].short data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
+msgstr "Ochre 25%"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
@@ -24085,14 +24085,6 @@ msgstr "Ochre 20%"
 #: data/planets/ochre/route.json:goals[ochre_pct_20].why
 msgid "One fifth of the pit. The crews keep cleaning while you are away."
 msgstr "採掘場の五分の一。きみがいないあいだも、仲間たちは掃除を続ける。"
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].text
-msgid "Clean 25% of Ochre"
-msgstr "Ochre の25%をきれいにする"
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].short
-msgid "Ochre to 25%"
-msgstr "Ochre 25%"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
@@ -25149,6 +25141,12 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Ochreの15%をきれいにする"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre 15%"
 
 #~ msgid "All eight bases are awake, and WREN has a fix on the call."
 #~ msgstr "8つの基地がすべて目を覚まし、WRENが呼びかけの場所を突き止めた。"

@@ -662,7 +662,7 @@ func test_campaign_cards_follow_the_local_route_and_inherited_rocket() -> void:
 				assert_eq(ob.value_of(d), 3.0, "the rocket comes with Lumi")
 			if d["type"] == "planet_pct":
 				assert_eq(ob.step_target(d)["to"], "hex", planet)
-				if float(d["target"]) == (0.2 if planet == "anvil" else 0.15):
+				if float(d["target"]) == (0.2 if planet == "anvil" else Homeward.leave_pct(Homeward.planet_index(planet))):
 					exit_share = true
 		assert_eq(wakes, HubPlan.main_total(planet) - 1, planet)
 		assert_true(exit_share, planet)
@@ -1772,13 +1772,13 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	assert_true(Objectives._onward_flight().is_empty(), "keep the first boarding lesson")
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
-	Homeward.hud_override = 0.149
+	Homeward.hud_override = Homeward.leave_pct(1) - 0.001
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Objectives._onward_flight().is_empty())
-	Homeward.hud_override = 0.15
+	Homeward.hud_override = Homeward.leave_pct(1)
 	var o: Objectives = autofree(Objectives.new())
 	o.revealed = true
-	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": 0.15}]
+	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": Homeward.leave_pct(1)}]
 	o._refresh_route()
 	assert_true(o._home_route.is_empty(), "finish the cleanup step first")
 	o.step = 1
