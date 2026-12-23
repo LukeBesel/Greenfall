@@ -33,6 +33,21 @@ const QUIET: Array[String] = ["drop", "tool_scoop", "tool_plant", "tool_water", 
 ## [v11jump] Pairs of gameplay actions that share a button on purpose (no conflict shown). A on a
 ## controller is "use" when there is something to use and the hop otherwise (Patch._use_takes_press).
 const SHARED_OK: Array = [["interact", "jump"]]
+## The other sets of actions a player can rebind (Controls > More controls), each used in its own
+## place: a button may do one thing in play and another in a menu, never two in the same set.
+const LOOK: Array[String] = ["look_up", "look_down", "look_left", "look_right"]
+const MENU: Array[String] = ["ui_accept", "ui_cancel", "ui_tab_next", "ui_tab_prev", "juno_tab_next", "juno_tab_prev", "buy_max", "pin_goal"]
+const COMMAND: Array[String] = ["cmd_paint", "cmd_erase", "cmd_send", "cmd_next_role", "cmd_fewer", "cmd_more", "cmd_pin", "cmd_job"]
+const PHOTO: Array[String] = ["photo_take", "photo_panel", "photo_hide", "photo_free", "photo_reset", "photo_closer", "photo_farther",
+	"photo_up", "photo_down", "photo_roll_left", "photo_roll_right", "photo_narrow", "photo_wide", "photo_fast"]
+## Actions of play and menus that also work inside those two views: nothing in the view may take their button.
+const ALSO_IN: Dictionary = {
+	"command": ["pause", "ui_cancel", "open_juno", "open_goals", "move_forward", "move_back", "move_left", "move_right", "zoom_in", "zoom_out"],
+	"photo": ["pause", "ui_cancel", "move_forward", "move_back", "move_left", "move_right", "look_up", "look_down", "look_left", "look_right"],
+}
+## A player without one of these is stuck: they change places, they are never left with nothing.
+const NEVER_EMPTY: Array[String] = ["move_forward", "move_back", "move_left", "move_right", "scoop", "cube", "interact", "jump", "open_juno",
+	"pause", "ui_accept", "ui_cancel", "cmd_paint", "cmd_erase", "photo_take"]
 # l10n:begin
 const JOY_NAMES: Dictionary = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
@@ -192,6 +207,15 @@ const MIN_FONT_PX: int = 12
 var _defaults: Dictionary = {}
 ## action -> full event list, for actions the player has rebound.
 var _overrides: Dictionary = {}
+## "action:pad" / "action:key" -> true, for what the player emptied on purpose (Controls > Clear).
+var _cleared: Dictionary = {}
+## The engine's own keys for confirm and back, read once before anything changes them.
+var _engine_events: Dictionary = {}
+## How far each controller axis was pushed before the event being handled, and with it ("device:axis").
+var _axis_before: Dictionary = {}
+var _axis_now: Dictionary = {}
+var _axis_event: InputEventJoypadMotion
+var _axis_event_value: float = 0.0
 
 ## Only rows on the named page. Capture the initial values before loading
 ## preferences so data-driven volumes and the declared defaults stay in sync.
@@ -226,6 +250,7 @@ func _ready() -> void:
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
+	get_tree().root.window_input.connect(_feel_axis)  # before any screen can swallow the event
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -306,6 +331,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	_feel_axis(event)
 	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
 	if _device.pad_device >= 0 and _device.pad_device != last_pad_device:
 		last_pad_device = _device.pad_device  # [deck]
@@ -314,6 +340,58 @@ func _input(event: InputEvent) -> void:
 	if now != InputDevice.NO_CHANGE:
 		last_input_pad = now == InputDevice.PAD
 		input_device_changed.emit(last_input_pad)
+
+
+## The slack a held trigger or stick has before it counts as let go (a finger is never quite still).
+const AXIS_SLACK: float = 0.1
+
+
+## Remembers how far an axis was pushed before this event. Asked again about the same event it
+## changes nothing, so it does not matter who sees the event first.
+func _feel_axis(event: InputEvent) -> void:
+	var m := event as InputEventJoypadMotion
+	if m == null or (m == _axis_event and m.axis_value == _axis_event_value):
+		return
+	var key := "%d:%d" % [m.device, m.axis]
+	var was: float = _axis_now.get(key, 0.0)
+	_axis_before[key] = was
+	var v: float = m.axis_value
+	if signf(v) == signf(was) and absf(v) < absf(was):
+		v = signf(v) * minf(absf(was), absf(v) + AXIS_SLACK)
+	_axis_now[key] = v
+	_axis_event = m
+	_axis_event_value = m.axis_value
+
+
+## Whether this event is on one of the Command view's own controls (pressed or let go).
+func is_order(event: InputEvent) -> bool:
+	return COMMAND.any(func(action: String) -> bool: return InputMap.has_action(action) and event.is_action(action))
+
+
+## The sticks and triggers being pushed now ("device:axis" -> true): Controls waits for them to be let go.
+func pushed_axes() -> Dictionary:
+	var out: Dictionary = {}
+	for key: String in _axis_now:
+		if absf(float(_axis_now[key])) > 0.3:
+			out[key] = true
+	return out
+
+
+## True for the one event that presses `action`. A trigger or a stick sends an event for every bit
+## of its travel, and event.is_action_pressed is true for all of them past the dead zone: ask this
+## for every action a player can rebind. A key held down (echo) never counts.
+func just_pressed(event: InputEvent, action: StringName) -> bool:
+	var m := event as InputEventJoypadMotion
+	_feel_axis(m)
+	if event == null or not InputMap.has_action(action) or not event.is_action_pressed(action):
+		return false
+	if m == null:
+		return true
+	var before := InputEventJoypadMotion.new()
+	before.device = m.device
+	before.axis = m.axis
+	before.axis_value = float(_axis_before.get("%d:%d" % [m.device, m.axis], 0.0))
+	return not before.is_action_pressed(action)
 
 
 ## [prompts] The controller in use went away and no other is connected: back to keyboard prompts.
@@ -362,6 +440,7 @@ func _renew_defaults() -> void:
 	for action: String in own:
 		_set_events(action, own[action])
 	_quiet_keys_yield()
+	_keep_a_pause()
 
 
 func _apply_deadzones() -> void:
@@ -400,11 +479,46 @@ func _register_default_actions() -> void:
 		"ui_tab_next": [_key(KEY_E), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"ui_tab_prev": [_key(KEY_Q), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"buy_max": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],
-		"pin_goal": [_key(KEY_G)],  # at the workbench: keep this price on screen (ui/bench_amount.gd); pad: X
+		"pin_goal": [_key(KEY_G), _joy(JOY_BUTTON_X)],  # at the workbench: keep this price on screen (ui/bench_amount.gd)
+		"juno_tab_next": [_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],  # Juno's tabs (ui/juno_hub.gd); the keyboard has 1 to 9
+		"juno_tab_prev": [_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
 		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan
 		"boost": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],  # [orbD] hover-boost on the globe (x4), also the sled's boost
 		"jump": [_key(KEY_SPACE), _joy(JOY_BUTTON_A)],  # [v11jump] Lumi's hop; A is shared with "interact" (SHARED_OK)
+		# The Command view (robots/sphere/sphere_command.gd). On a keyboard the mouse paints, as do scoop's and cube's keys.
+		"cmd_paint": [_joy(JOY_BUTTON_A)],
+		"cmd_erase": [_joy(JOY_BUTTON_X)],
+		"cmd_send": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
+		"cmd_next_role": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],
+		"cmd_fewer": [_key(KEY_MINUS), _key(KEY_KP_SUBTRACT), _joy(JOY_BUTTON_DPAD_LEFT)],
+		"cmd_more": [_key(KEY_EQUAL), _key(KEY_KP_ADD), _joy(JOY_BUTTON_DPAD_RIGHT)],
+		"cmd_pin": [_key(KEY_R), _joy(JOY_BUTTON_DPAD_UP)],
+		"cmd_job": [_key(KEY_N), _joy(JOY_BUTTON_DPAD_DOWN)],
+		# Photo mode (ui/photo_mode.gd); it moves and looks with the move and look controls.
+		"photo_take": [_key(KEY_C), _joy(JOY_BUTTON_X)],
+		"photo_panel": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],
+		"photo_hide": [_key(KEY_H)],
+		"photo_free": [_joy(JOY_BUTTON_BACK)],
+		"photo_reset": [_joy(JOY_BUTTON_RIGHT_STICK)],
+		"photo_closer": [_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],
+		"photo_farther": [_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
+		"photo_up": [_key(KEY_R), _joy(JOY_BUTTON_DPAD_UP)],
+		"photo_down": [_key(KEY_F), _joy(JOY_BUTTON_DPAD_DOWN)],
+		"photo_roll_left": [_key(KEY_Q), _joy(JOY_BUTTON_DPAD_LEFT)],
+		"photo_roll_right": [_key(KEY_E), _joy(JOY_BUTTON_DPAD_RIGHT)],
+		"photo_narrow": [_key(KEY_Z), _joy(JOY_BUTTON_LEFT_SHOULDER)],
+		"photo_wide": [_key(KEY_X), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
+		"photo_fast": [_key(KEY_SHIFT)],
 	}
+	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
+	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
+	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		if not _engine_events.has(pair[0]):
+			var own: Array = InputMap.action_get_events(pair[0]).duplicate()
+			if not own.any(func(e: InputEvent) -> bool: return same_event(e, _joy(pair[1]))):
+				own.append(_joy(pair[1]))
+			_engine_events[pair[0]] = own
+		_defaults[pair[0]] = _engine_events[pair[0]]
 	for action: String in _defaults:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action, 0.25)
@@ -412,15 +526,12 @@ func _register_default_actions() -> void:
 		for ev: InputEvent in _defaults[action]:
 			InputMap.action_add_event(action, ev)
 		InputMap.action_set_deadzone(action, _deadzone_for(action))
-	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
-	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
-	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
-		var has_btn: bool = false
-		for ev: InputEvent in InputMap.action_get_events(pair[0]):
-			if ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == pair[1]:
-				has_btn = true
-		if not has_btn:
-			InputMap.action_add_event(pair[0], _joy(pair[1]))
+	# The menus are walked with the stick that walks Lumi.
+	for step: Array in [["ui_left", move_x, -1.0], ["ui_right", move_x, 1.0], ["ui_up", move_y, -1.0], ["ui_down", move_y, 1.0]]:
+		for ev: InputEvent in InputMap.action_get_events(step[0]):
+			if ev is InputEventJoypadMotion:
+				InputMap.action_erase_event(step[0], ev)
+		InputMap.action_add_event(step[0], _axis(step[1], step[2]))
 
 
 ## [input] Dead zones (Input.get_vector averages an axis pair's, radially). A stick rests a few
@@ -470,6 +581,8 @@ func save_settings() -> void:
 			if not d.is_empty():
 				evs.append(d)
 		cfg.set_value("bindings", action, evs)
+	if not _cleared.is_empty():
+		cfg.set_value("controls", "cleared", _cleared.keys())
 	cfg.set_value("feel", "reduced_motion", reduced_motion)
 	cfg.set_value("controls", "hold_to_scoop", hold_to_scoop)
 	cfg.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
@@ -538,6 +651,11 @@ func load_settings() -> void:
 						evs.append(ev)
 			if not evs.is_empty():
 				_set_events(action, evs)
+	var emptied: Variant = cfg.get_value("controls", "cleared", [])
+	for mark: Variant in (emptied as Array) if emptied is Array else []:
+		var parts := str(mark).split(":")
+		if parts.size() == 2 and _defaults.has(parts[0]) and can_be_empty(parts[0]):
+			_empty(parts[0], parts[1] == "pad")
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
@@ -546,6 +664,7 @@ func load_settings() -> void:
 	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
 		_set_events("open_goals", [] as Array[InputEvent])
 	_quiet_keys_yield()
+	_keep_a_pause()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -696,8 +815,10 @@ func set_binding(action: String, ev: InputEvent) -> void:
 			evs.append(old)
 	if not replaced:
 		evs.append(ev)
+	_cleared.erase(_slot(action, pad))
 	_set_events(action, evs)
 	_quiet_keys_yield()
+	_keep_a_pause()
 
 
 ## A key the player gave to something shown leaves the unnamed action that had it, and comes back
@@ -712,10 +833,193 @@ func _quiet_keys_yield() -> void:
 		var from: Array = had if own else _defaults[quiet]
 		var evs: Array[InputEvent] = []
 		for ev: InputEvent in from:
+			if not own and _cleared.has(_slot(quiet, is_pad_event(ev))):
+				continue
 			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
 				evs.append(ev)
-		if evs.size() != had.size():
+		var moved: bool = evs.size() != had.size()
+		for i: int in mini(evs.size(), had.size()):
+			moved = moved or not same_event(evs[i], had[i])
+		if moved:
 			_set_events(quiet, evs)
+
+
+static func _slot(action: String, pad: bool) -> String:
+	return "%s:%s" % [action, "pad" if pad else "key"]
+
+
+## The set an action belongs to: only those can clash.
+func _set_of(action: String) -> Array[String]:
+	for list: Array[String] in [MENU, COMMAND, PHOTO]:
+		if action in list:
+			return list
+	var out: Array[String] = []
+	for e: Array in REBINDABLE:
+		out.append(str(e[0]))
+	out.append_array(LOOK)
+	return out
+
+
+func _shared(a: String, b: String) -> bool:
+	return SHARED_OK.has([a, b]) or SHARED_OK.has([b, a])
+
+
+func can_be_empty(action: String) -> bool:
+	return action not in NEVER_EMPTY
+
+
+func _bound(action: String, ev: InputEvent) -> bool:
+	return InputMap.has_action(action) and InputMap.action_get_events(action).any(func(o: InputEvent) -> bool: return same_event(o, ev))
+
+
+## `action` with `was` taken out and `now` in its place (null: nothing in its place).
+func _swap_event(action: String, was: InputEvent, now: InputEvent) -> void:
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if same_event(ev, was):
+			if now and not evs.any(func(e: InputEvent) -> bool: return same_event(e, now)):
+				evs.append(now)
+		elif now == null or not same_event(ev, now):
+			evs.append(ev)
+	_set_events(action, evs)
+
+
+## A binding the player chose in Settings. When something else has that key or button, the two change
+## places; if it only had it as a spare, it lets go of it. Hidden old keys (QUIET) give way as always.
+## The answer: {"ok", "others": the actions that changed too, "got": what they have now or null,
+## "why": when it is not possible, the action that is in the way}.
+func bind(action: String, ev: InputEvent) -> Dictionary:
+	var out := {"ok": true, "others": [] as Array[String], "got": null, "why": ""}
+	if ev == null or not InputMap.has_action(action):
+		out["ok"] = false
+		return out
+	var pad: bool = is_pad_event(ev)
+	var old := binding(action, pad)
+	if same_event(old, ev):
+		return out
+	for view: String in ALSO_IN:
+		if _set_of(action) == (COMMAND if view == "command" else PHOTO):
+			for held: String in ALSO_IN[view]:
+				if _bound(held, ev):
+					out["ok"] = false
+					out["why"] = held
+					return out
+	# Who has it now, and what each gets for it.
+	var gets: Dictionary = {}
+	for other: String in _set_of(action):
+		if other == action or _shared(action, other) or not _bound(other, ev):
+			continue
+		if other in QUIET and action not in QUIET:
+			continue
+		if other == "pause" and _is_start(ev) and _others_on_pad("pause", ev):
+			gets[other] = null
+			continue
+		if not same_event(binding(other, pad), ev):
+			gets[other] = null
+			continue
+		var give: InputEvent = old
+		# (Start stays with pause when pause moves: it is the way out that never goes away.)
+		if give and ((action == "pause" and _is_start(give)) or not _free_for(other, give, action)):
+			give = _spare(other, pad, ev)
+		if give == null and other in NEVER_EMPTY and InputMap.action_get_events(other).filter(func(o: InputEvent) -> bool: return is_pad_event(o) == pad).size() < 2:
+			out["ok"] = false
+			out["why"] = other
+			return out
+		gets[other] = give
+	for other: String in gets:
+		_swap_event(other, ev, gets[other])
+		(out["others"] as Array[String]).append(other)
+		if gets[other]:
+			out["got"] = gets[other]
+	if old == null:  # nothing to replace: the action had no key (or button) yet
+		_cleared.erase(_slot(action, pad))
+	set_binding(action, ev)
+	_views_give_way(action, old, ev)
+	for other: String in gets:
+		if gets[other]:
+			_views_give_way(other, ev, gets[other])
+	return out
+
+
+## Nothing but `leaving` (which is about to let go of it) has this in the set of `action`.
+func _free_for(action: String, ev: InputEvent, leaving: String = "") -> bool:
+	for other: String in _set_of(action):
+		if other != action and other != leaving and not _shared(action, other) and _bound(other, ev) and (other not in QUIET or action in QUIET):
+			return false
+	for held: String in ALSO_IN["command"] if action in COMMAND else (ALSO_IN["photo"] if action in PHOTO else []):
+		if held != leaving and _bound(held, ev):
+			return false
+	return true
+
+
+## A key or button nothing needs, for an action that has to have one.
+func _spare(action: String, pad: bool, taken: InputEvent) -> InputEvent:
+	var tries: Array[InputEvent] = []
+	if pad:
+		for button: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			tries.append(_joy(button))
+	else:
+		for key: Key in [KEY_H, KEY_B, KEY_N, KEY_K, KEY_L, KEY_O, KEY_P, KEY_U, KEY_I, KEY_Y]:
+			tries.append(_key(key))
+	for ev: InputEvent in tries:
+		if not same_event(ev, taken) and _free_for(action, ev):
+			return ev
+	return null
+
+
+## Takes the key (or button) away from an action that can do without.
+func clear_binding(action: String, pad: bool) -> bool:
+	if not can_be_empty(action) or not InputMap.has_action(action):
+		return false
+	_empty(action, pad)
+	_quiet_keys_yield()
+	_keep_a_pause()
+	return true
+
+
+func _empty(action: String, pad: bool) -> void:
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if is_pad_event(ev) != pad:
+			evs.append(ev)
+	_cleared[_slot(action, pad)] = true
+	_set_events(action, evs)
+
+
+## Back, pause and the rest also work in the Command view and in photo mode. One of them on a
+## button an order had: the order takes the button it left.
+func _views_give_way(action: String, old: InputEvent, ev: InputEvent) -> void:
+	for view: String in ALSO_IN:
+		if action not in ALSO_IN[view]:
+			continue
+		var list: Array[String] = COMMAND if view == "command" else PHOTO
+		for order: String in list:
+			if not _bound(order, ev):
+				continue
+			var fits: bool = old != null and _free_for(order, old)
+			_swap_event(order, ev, old if fits else _spare(order, is_pad_event(ev), ev))
+
+
+static func _is_start(ev: InputEvent) -> bool:
+	return ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == JOY_BUTTON_START
+
+
+func _others_on_pad(action: String, but: InputEvent) -> bool:
+	return InputMap.action_get_events(action).any(func(o: InputEvent) -> bool: return is_pad_event(o) and not same_event(o, but))
+
+
+## Start always pauses, beside whatever the player chose, until they give Start to something else.
+## (Only in the input map: it is not a choice of theirs, so it is not in the file.) With neither a
+## key nor a button left, pause has its own ones back.
+func _keep_a_pause() -> void:
+	var start := _joy(JOY_BUTTON_START)
+	var taken: bool = _set_of("pause").any(func(other: String) -> bool: return other != "pause" and _bound(other, start))
+	if not taken and not _bound("pause", start):
+		InputMap.action_add_event("pause", start)
+	elif taken and _bound("pause", start) and _others_on_pad("pause", start):
+		_swap_event("pause", start, null)
+	if binding("pause", false) == null and _free_for("pause", _key(KEY_ESCAPE)):
+		InputMap.action_add_event("pause", _key(KEY_ESCAPE))
 
 
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
@@ -819,15 +1123,10 @@ func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## Another play action that already uses an equivalent event, or "".
+## Another action of the same set (for "": a play action) that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:
-	var others: Array[String] = []
-	for e: Array in REBINDABLE:
-		others.append(str(e[0]))
-	for other: String in others:
-		if other == action or not InputMap.has_action(other):
-			continue
-		if SHARED_OK.has([action, other]) or SHARED_OK.has([other, action]):
+	for other: String in _set_of(action):
+		if other == action or not InputMap.has_action(other) or _shared(action, other):
 			continue
 		for o: InputEvent in InputMap.action_get_events(other):
 			if same_event(o, ev):
@@ -838,8 +1137,7 @@ func find_conflict(action: String, ev: InputEvent) -> String:
 ## Every pair of rebindable actions sharing a binding: action -> [other actions].
 func conflicts() -> Dictionary:
 	var out: Dictionary = {}
-	for e: Array in REBINDABLE:
-		var a: String = e[0]
+	for a: String in _set_of("") + MENU + COMMAND + PHOTO:
 		if not InputMap.has_action(a):
 			continue
 		for ev: InputEvent in InputMap.action_get_events(a):
@@ -855,6 +1153,7 @@ func conflicts() -> Dictionary:
 ## Back to the shipped bindings (other settings untouched).
 func reset_bindings() -> void:
 	_overrides.clear()
+	_cleared.clear()
 	_register_default_actions()
 
 
