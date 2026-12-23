@@ -17,6 +17,8 @@ const FAR_TRIS: Array[int] = [80, 120, 180, 240]
 ## band begins, 4 cm are one pixel of Low's picture on a 1080p screen; most of it lies 40 to 80 m away.
 const FAR_OFF_M: Array[float] = [0.16, 0.0, 0.0, 0.0]
 const LEAST_TRIS: int = 16
+const NEAR_TRIS: Array[int] = [320, 500, 700, 700]
+const LANDMARK_TRIS: Array[int] = [3000, 6000, 12000, 24000]
 ## Models whose near mesh stays heavy (importer LODs stall: the 10k-triangle plastic crate)
 ## switch closer, to a far mesh with 4x the usual budget.
 const HEAVY_TRIS: int = 3000
@@ -250,19 +252,28 @@ static var _far: Dictionary = {}
 ## importer's LOD generator, then vertex-clustered if that still stalls. Materials are kept.
 static func far_mesh(id: String, max_tris: int) -> Mesh:
 	var key: String = "%s@%d" % [id, max_tris]
-	if _far.has(key):
-		return _far[key]
-	var full: Mesh = AssetLib.model_mesh(id)
-	var lite: Mesh = AssetLib.model_mesh_lite(id, max_tris)
-	if _tris(lite) <= max_tris * 1.25:
-		_far[key] = lite
-		return lite
-	var out := ArrayMesh.new()
-	var ns: int = full.get_surface_count()
-	var total_full: int = _tris(full)
+	if not _far.has(key):
+		var light: Array = arrays_of(AssetLib.model_mesh_lite(id, max_tris))
+		_keep_far(id, max_tris, [] if light_enough(light, max_tris) else far_arrays(arrays_of(AssetLib.model_mesh(id)), light, max_tris))
+	return _far[key]
+
+
+static func _keep_far(id: String, max_tris: int, made: Array) -> void:
+	_far["%s@%d" % [id, max_tris]] = AssetLib.model_mesh_lite(id, max_tris) if made.is_empty() else _mesh_of(made, AssetLib.model_mesh(id))
+
+
+static func light_enough(light: Array, max_tris: int) -> bool:
+	return count(light) <= max_tris * 1.25
+
+
+## far_mesh()'s slow half: from the arrays of a model's surfaces and of its light mesh's, those of the
+## far mesh as [surface, arrays] pairs, or [] where the light mesh does. Plain data in and out, so a
+## worker thread may do it (JunkMeshes).
+static func far_arrays(full: Array, light: Array, max_tris: int) -> Array:
+	var total_full: int = count(full)
 	var made: Array = []
-	for s: int in ns:
-		var arrays: Array = AssetLib.surf_arrays(full, s)  # [v5load] no server read-back on a worker thread
+	for s: int in full.size():
+		var arrays: Array = full[s]
 		var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 		@warning_ignore("integer_division")
 		var share: float = float(idx.size() / 3) / maxf(float(total_full), 1.0)
@@ -284,14 +295,29 @@ static func far_mesh(id: String, max_tris: int) -> Mesh:
 		if best.size() < 3:
 			continue
 		welded[Mesh.ARRAY_INDEX] = best
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, welded)
-		made.append(welded)
-		out.surface_set_material(out.get_surface_count() - 1, full.surface_get_material(s))
-	AssetLib.surf_note(out, made)
-	if out.get_surface_count() == 0 or _tris(out) >= _tris(lite):
-		_far[key] = lite
-		return lite
-	_far[key] = out
+		made.append([s, welded])
+	return made if count(plain(made)) < count(light) else []
+
+
+## The arrays of [surface, arrays] pairs.
+static func plain(made: Array) -> Array:
+	return made.map(func(m: Array) -> Array: return m[1])
+
+
+## A mesh of [surface, arrays] pairs, each with that surface's material of mesh `of`.
+static func _mesh_of(made: Array, of: Mesh) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	for m: Array in made:
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, m[1])
+		out.surface_set_material(out.get_surface_count() - 1, of.surface_get_material(m[0]))
+	AssetLib.surf_note(out, plain(made))
+	return out
+
+
+static func arrays_of(mesh: Mesh) -> Array:
+	var out: Array = []
+	for s: int in mesh.get_surface_count():
+		out.append(AssetLib.surf_arrays(mesh, s))  # [v5load] no server read-back on a worker thread
 	return out
 
 
@@ -307,16 +333,33 @@ static func far_for(id: String, quality: int, heavy: bool = false) -> Mesh:
 	return _far[key]
 
 
+## far_for()'s mesh out of what a worker made: far_arrays() of the model, lighter_arrays() of that.
+static func keep_far_for(id: String, quality: int, tris: int, made: Array, light: Array) -> Mesh:
+	var key: String = "%s@%d" % [id, tris]
+	if not _far.has(key):
+		_keep_far(id, tris, made)
+	if FAR_OFF_M[quality] <= 0.0:
+		return _far[key]
+	if not _far.has(key + " light"):
+		_far[key + " light"] = _far[key] if light.is_empty() else _mesh_of(light, _far[key])
+	return _far[key + " light"]
+
+
 ## `mesh` with as few triangles as keep its shape within `off_m` metres; its texture seams hold.
 static func lighter(mesh: Mesh, off_m: float) -> Mesh:
 	if mesh == null or off_m <= 0.0:
 		return mesh
-	var out := ArrayMesh.new()
+	var made: Array = lighter_arrays(arrays_of(mesh), off_m)
+	return mesh if made.is_empty() else _mesh_of(made, mesh)
+
+
+## lighter()'s slow half, for any thread: [surface, arrays] pairs, or [] where nothing gets lighter.
+static func lighter_arrays(surfaces: Array, off_m: float) -> Array:
 	var made: Array = []
-	for s: int in mesh.get_surface_count():
-		var arrays: Array = AssetLib.surf_arrays(mesh, s).duplicate()
+	for s: int in surfaces.size() if off_m > 0.0 else 0:
+		var arrays: Array = (surfaces[s] as Array).duplicate()
 		if arrays[Mesh.ARRAY_INDEX] == null or (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
-			return mesh
+			return []
 		var im := ImporterMesh.new()
 		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		im.generate_lods(180.0, 180.0, [])
@@ -324,13 +367,8 @@ static func lighter(mesh: Mesh, off_m: float) -> Mesh:
 			if im.get_surface_lod_size(0, li) > off_m or im.get_surface_lod_indices(0, li).size() < LEAST_TRIS * 3:
 				break
 			arrays[Mesh.ARRAY_INDEX] = im.get_surface_lod_indices(0, li)
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		out.surface_set_material(s, mesh.surface_get_material(s))
-		made.append(arrays)
-	if _tris(out) >= _tris(mesh):
-		return mesh
-	AssetLib.surf_note(out, made)
-	return out
+		made.append([s, arrays])
+	return made if count(plain(made)) < count(surfaces) else []
 
 
 ## Unique positions only (first vertex's normal / UV / tangent wins); bones dropped.
@@ -445,9 +483,13 @@ static func _cluster(verts: PackedVector3Array, idx: PackedInt32Array, budget: i
 
 
 static func _tris(m: Mesh) -> int:
+	return count(arrays_of(m))
+
+
+## The triangles of these surfaces' arrays.
+static func count(surfaces: Array) -> int:
 	var t: int = 0
-	for s: int in m.get_surface_count():
-		var a: Array = AssetLib.surf_arrays(m, s)
+	for a: Array in surfaces:
 		if a[Mesh.ARRAY_INDEX] != null:
 			@warning_ignore("integer_division")
 			t += (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3

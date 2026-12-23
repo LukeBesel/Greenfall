@@ -156,7 +156,7 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 	_g_flat.append(1 if look != "" and JunkLooks.is_flat(look) else 0)
 	var near_mesh: Mesh = kit_mesh
 	if near_mesh == null and has:
-		near_mesh = JunkLooks.dressed(AssetLib.model_mesh_lite(model, [320, 500, 700, 700][quality]), model)
+		near_mesh = JunkLooks.dressed(AssetLib.model_mesh_lite(model, JunkLod.NEAR_TRIS[quality]), model)
 	if near_mesh == null:
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.4, 0.4, 0.4)
@@ -825,92 +825,19 @@ func prepare_async() -> void:
 			await BuildBudget.pause("junk meshes")
 		return
 	_prepared = 1
-	# The ring's models: their near (lite) and far meshes are mesh simplification, 50-200 ms each
-	# and not divisible. One worker task makes them all while the loader keeps drawing (nothing
-	# else builds meanwhile: the caller awaits this); the groups and _build_far below then find
-	# them cached.
+	# Every junk model, not only the first ring's: a model first met while walking made its light mesh in
+	# that frame and its far mesh in the next (30-150 ms each). Landmarks and looks too.
 	if BuildBudget.active():
-		# Every junk model, not only the first ring's: a model first met while walking made its
-		# lite mesh in that frame and its far mesh in the next (30-150 ms each). Landmarks too.
-		var todo: Array[String] = []
-		var marks: Array[String] = []
-		for tid: Variant in Economy.junk_types:
-			for md: Variant in (Economy.junk_types[tid] as Dictionary).get("models", []):
+		var own: Array[String] = []  # [planet-looks] the planet's own junk set (Verdance: none)
+		var sets: Dictionary = sfield.biome_set.get("models", {}) if sfield else {}
+		for tid: Variant in sets:
+			for md: Variant in (sets[tid] as Array):
 				var m: String = str((md as Dictionary).get("id", "")) if md is Dictionary else str(md)
-				if m != "" and not todo.has(m) and not _groups.has(m) and AssetLib.has_model(m):
-					todo.append(m)
-		if sfield and not sfield.biome_set.is_empty():  # [planet-looks] the planet's own junk set (Verdance: none)
-			for tid2: Variant in (sfield.biome_set.get("models", {}) as Dictionary):
-				for md2: Variant in (sfield.biome_set["models"][tid2] as Array):
-					var m2: String = str((md2 as Dictionary).get("id", "")) if md2 is Dictionary else str(md2)
-					if m2 != "" and not todo.has(m2) and not _groups.has(m2) and AssetLib.has_mesh(m2):
-						todo.append(m2)
-						if not AssetLib.has_model(m2):  # procedural: its surfaces for the worker below
-							AssetLib.snapshot_model(m2)
-		if not todo.has("trashbag") and AssetLib.has_model("trashbag"):
-			todo.append("trashbag")
-		for fl: Array in SphereField.FLOATERS:  # the lakes' floating junk
-			if not todo.has(str(fl[1])) and not _groups.has(str(fl[1])) and AssetLib.has_model(str(fl[1])):
-				todo.append(str(fl[1]))
-		var sets: Array = [Economy.landmarks]
-		for bk: Variant in Economy.biome_sets:
-			sets.append((Economy.biome_sets[bk] as Dictionary).get("landmarks", []))
-		for lst: Variant in sets:
-			for d: Variant in (lst as Array):
-				var lid: String = str((d as Dictionary).get("id", "")) if d is Dictionary else ""
-				if lid != "" and not marks.has(lid) and AssetLib.has_model(lid):
-					marks.append(lid)
-		# Main thread first: the models' surfaces and their materials' average colours (texture
-		# reads), so the worker below never asks the rendering server for anything.
-		var was_tracing: bool = AssetLib.tracing
-		AssetLib.tracing = false  # warmed here, not blocking loads
-		for m: String in todo + marks:
-			await OrbitPreload.snapshot(m)
-		for m: String in todo:
-			var fm0: Mesh = AssetLib.model_mesh(m)  # a cache hit for every model on the preload list
-			for s: int in fm0.get_surface_count():
-				JunkFarSingle.average_color(fm0.surface_get_material(s))
-			await BuildBudget.check("junk colours")
-		var q: int = quality
-		var lm_tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
-		var warm_one := func(m: String) -> void:
-			var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-			var fm: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm) > JunkLod.HEAVY_TRIS)
-			if not DevHooks.has("no-far-single"):
-				JunkFarSingle.single(fm)
-		if BuildBudget.threads_ok():
-			var warm := func() -> void:
-				for m: String in todo:
-					warm_one.call(m)
-				for m: String in marks:
-					AssetLib.model_mesh_lite(m, lm_tris)
-			await BuildBudget.run_mesh_task(warm, "junk meshes")
-		else:  # [perf] headless: on this thread (v12load), a model at a time so the frame stays short
-			for m: String in todo:
-				warm_one.call(m)
-				await BuildBudget.check("junk meshes")
-			for m: String in marks:
-				AssetLib.model_mesh_lite(m, lm_tris)
-				await BuildBudget.check("junk meshes")
-		# [art3] The looks, on the main thread (materials and small meshes): the scans in the piece
-		# shader, near and far, and the junk kit's pieces, so a model first met in play costs nothing.
-		if JunkLooks.enabled():
-			await JunkLooks.fetch()
-			for m: String in todo:
-				var nm2: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-				JunkLooks.dressed(nm2, m)
-				var fm2: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm2) > JunkLod.HEAVY_TRIS)
-				if not DevHooks.has("no-far-single"):
-					JunkLooks.far(JunkFarSingle.single(fm2), m)
-				await BuildBudget.check("junk looks")
-			for look: String in JunkLooks.all_looks():
-				if AssetLib.has_model(JunkLooks.host(look)):
-					JunkLooks.look_mesh(look, 0)
-					JunkLooks.look_mesh(look, 1)
-				if marks.has(JunkLooks.host(look)):
-					JunkLooks.landmark(look, lm_tris)
-				await BuildBudget.check("junk looks")
-		AssetLib.tracing = was_tracing
+				if m != "" and not own.has(m) and AssetLib.has_mesh(m):
+					own.append(m)
+					if not AssetLib.has_model(m):  # made in code: no file to copy its surfaces from
+						AssetLib.snapshot_model(m)
+		await JunkMeshes.make(own)
 	_prepared = 2
 
 
@@ -1244,7 +1171,7 @@ func _drop_extras(c: int) -> void:
 
 
 ## [orbE] Landmark triangle budget per quality preset (Low, Medium, High, Ultra).
-const LANDMARK_TRIS: Array[int] = [3000, 6000, 12000, 24000]
+const LANDMARK_TRIS: Array[int] = JunkLod.LANDMARK_TRIS
 const LANDMARK_APART_M: float = 80.0
 const ROOM_TRIES: int = 36
 const ROOM_REACH_M: float = 8.0  # how far a wreck may move from where it was rolled

@@ -256,7 +256,7 @@ func _fill_mesh(model: String, look: String, near: bool) -> Mesh:
 	if kit != null:
 		return kit
 	if near:
-		return JunkLooks.dressed(AssetLib.model_mesh_lite(model, [320, 500, 700, 700][quality]), model)
+		return JunkLooks.dressed(AssetLib.model_mesh_lite(model, JunkLod.NEAR_TRIS[quality]), model)
 	return JunkLooks.far(JunkFarSingle.single(JunkLod.far_mesh(model, JunkLod.FAR_TRIS[quality])), model)
 
 

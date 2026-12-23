@@ -17,6 +17,9 @@ const GAME: String = "res://scenes/slice.gd"
 const GAME_TOO: Array[String] = ["res://systems/perf_bench.gd", "res://systems/locker_items.gd", "res://ui/design_toast.gd",
 	"res://ui/loading_flight.gd"]
 
+## Compiled before GAME, in a moment: the loading screen can use it while GAME compiles (ui/title_ahead.gd).
+const GAME_FIRST: Array[String] = ["res://planet/orbit/junk_meshes.gd"]
+
 static var _line: PackedStringArray = []  # asked for; the first one compiles now
 static var _held: Array[Resource] = []  # for good: let go, they would have to be compiled again
 static var _in: Dictionary[String, bool] = {}  # compiled before what compiles now
@@ -108,8 +111,7 @@ static func start_game() -> void:
 		var t: int = Time.get_ticks_msec()
 		of(GAME)
 		DevHooks.not_counted(Time.get_ticks_msec() - t)
-	start(GAME)
-	for path: String in GAME_TOO:
+	for path: String in GAME_FIRST + [GAME] + GAME_TOO:
 		start(path)
 
 

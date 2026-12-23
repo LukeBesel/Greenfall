@@ -38,7 +38,7 @@ const SMALL: Array[String] = ["can_", "bottle_", "glass_", "food_", "crt", "towe
 const LITTER_DIR: String = "res://assets/litter/"
 const LITTER_NEAR_TRIS: Array[int] = [320, 500, 500, 500]  # by quality preset; far uses JunkLod.FAR_TRIS
 ## Large junk (docs/ART_LOG.md "Large junk"): a folder each, with its own maps. True size, and its
-## mesh also holds the reductions for landmarks (SphereJunkView.LANDMARK_TRIS).
+## mesh also holds the reductions for landmarks (JunkLod.LANDMARK_TRIS).
 const LARGE: Array[String] = ["car", "cart", "washer", "fridge", "dumpster", "tangle", "crt", "tower", "hatch"]
 const LARGE_DIR: String = "res://assets/junk/"
 const LARGE_NEAR_TRIS: Array[int] = [320, 500, 500, 700]
@@ -308,21 +308,39 @@ static func fetch() -> void:
 ## `scale`), its base on the host's base and centred on the host or its pickup
 ## pivot, so the piece's own transform and seat hold. lod 0 near, 1 far.
 static func look_mesh(look: String, lod: int) -> Mesh:
-	var sp: Dictionary = spec(look)
+	var key: String = _fit_key(look, lod)
+	if not _fit.has(key):
+		var job: Dictionary = fit_job(look, lod)
+		fit(job)
+		keep_fit(job)
+	return _fit[key]
+
+
+static func _far_off(look: String, lod: int) -> float:
+	return JunkLod.FAR_OFF_M[clampi(Settings.quality, 0, 3)] if lod == 1 and not is_large(str(spec(look).get("mesh", ""))) else 0.0
+
+
+static func _fit_key(look: String, lod: int) -> String:
 	var key: String = "%s|%d" % [look, lod]
-	var large: bool = is_large(str(sp.get("mesh", "")))
-	if large or is_litter(str(sp.get("mesh", ""))):
-		key += "|%d" % litter_tris(str(sp["mesh"]), lod)  # its reductions follow the quality preset
-	var off: float = JunkLod.FAR_OFF_M[clampi(Settings.quality, 0, 3)] if lod == 1 and not large else 0.0
-	if off > 0.0:
-		key += "|light"
+	var piece: String = str(spec(look).get("mesh", ""))
+	if is_large(piece) or is_litter(piece):
+		key += "|%d" % litter_tris(piece, lod)  # its reductions follow the quality preset
+	return key + "|light" if _far_off(look, lod) > 0.0 else key
+
+
+## look_mesh() in three parts, so that a worker thread can do the slow one, fit() (JunkMeshes). This one, and
+## keep_fit() after it, are for the main thread. Empty: made already, or no such piece.
+static func fit_job(look: String, lod: int) -> Dictionary:
+	var sp: Dictionary = spec(look)
+	var key: String = _fit_key(look, lod)
 	if _fit.has(key):
-		return _fit[key]
+		return {}
+	var large: bool = is_large(str(sp.get("mesh", "")))
 	var src0: Mesh = kit_mesh(str(sp.get("mesh", "")), 0)
 	var src: Mesh = kit_mesh(str(sp.get("mesh", "")), lod)
 	if src0 == null or src == null:
 		_fit[key] = null
-		return null
+		return {}
 	var hb: AABB = AssetLib.model_aabb(host(look))
 	var b: Basis = _turn(sp, "quat")
 	var vb: AABB = _turned_box(src0, b, sp.has("quat"))
@@ -343,7 +361,15 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 	_fit_box[look] = AABB(fb.position + xf.origin, fb.size)
 	if large and lod == 1:  # a tipped car's reductions rest on other corners: seat each on its own
 		xf.origin.y = hb.position.y - _turned_box(src, b, true).position.y * s
-	var arr: Array = MeshData.arrays(src, 0)
+	return {"look": look, "far": lod == 1, "key": key, "src": src, "arrays": MeshData.arrays(src, 0), "xf": xf, "turn": b, "off": _far_off(look, lod)}
+
+
+static func fit(job: Dictionary) -> void:
+	if job.is_empty():
+		return
+	var arr: Array = job["arrays"]
+	var xf: Transform3D = job["xf"]
+	var b: Basis = job["turn"]
 	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	for i: int in v.size():
 		v[i] = xf * v[i]
@@ -361,16 +387,40 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 			tg[i + 1] = t.y
 			tg[i + 2] = t.z
 		arr[Mesh.ARRAY_TANGENT] = tg
+	var light: Array = JunkLod.lighter_arrays([arr], job["off"])
+	job["arrays"] = arr if light.is_empty() else light[0][1]
+
+
+static func keep_fit(job: Dictionary) -> void:
+	if job.is_empty() or _fit.has(job["key"]):
+		return
 	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	MeshData.note(out, [arr])
-	var piece: String = sp["mesh"]
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, job["arrays"])
+	MeshData.note(out, [job["arrays"]])
+	var look: String = job["look"]
+	var piece: String = spec(look)["mesh"]
 	if Salvage.has_item(piece):
-		out.surface_set_material(0, src.surface_get_material(0))
+		out.surface_set_material(0, (job["src"] as Mesh).surface_get_material(0))
 	else:
-		out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(piece)))
-	_fit[key] = JunkLod.lighter(out, off)
-	return _fit[key]
+		out.surface_set_material(0, _kit_material(look, _fit_box[look], job["far"], kit_of(piece)))
+	_fit[job["key"]] = out
+
+
+## The lighter versions of litter and large pieces that the looks are made of, each once: [piece, triangles].
+## `marks`: models that stand as landmarks, which wear a finer one.
+static func reductions(marks: Array[String]) -> Array:
+	var out: Array = []
+	for look: String in all_looks():
+		var piece: String = str(spec(look).get("mesh", ""))
+		if not (is_litter(piece) or is_large(piece)):
+			continue
+		var tris: Array[int] = [litter_tris(piece, 0), litter_tris(piece, 1)]
+		if marks.has(host(look)) and spec(look).has("size"):
+			tris.append(JunkLod.LANDMARK_TRIS[clampi(Settings.quality, 0, 3)])
+		for n: int in tris:
+			if [piece, n] not in out:
+				out.append([piece, n])
+	return out
 
 
 ## How a look's piece is turned: "rot" in degrees or the quaternion named by `pose`, then "yaw".

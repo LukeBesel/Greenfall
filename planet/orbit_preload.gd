@@ -263,9 +263,11 @@ static func done() -> void:
 	AssetLib.surf_clear()
 
 
-## The loading screen may have asked already (TitleAhead.files()): what is still to come stays in _paths.
-static func start() -> int:
-	_waiting.clear()
+## `again`: the loading screen has asked already (TitleAhead.files()). What is still to come stays in _paths, and
+## somebody may be waiting for it (JunkMeshes).
+static func start(again: bool = false) -> int:
+	if not again:
+		_waiting.clear()
 	_serial.clear()
 	if DevHooks.has("orbit-no-preload"):  # A/B for load timing
 		return 0

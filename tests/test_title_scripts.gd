@@ -105,6 +105,16 @@ func _check(first: Array[String], most: int) -> void:
 	assert_lt(lines, most, "lines compiled before the title")
 
 
+## The loading screen makes the junk with these while the game compiles behind them: they must not be the game.
+func test_what_compiles_before_the_game_is_little() -> void:
+	var title: Dictionary = _with(_and([Later.TITLE]))
+	var lines: int = 0
+	for path: String in _with(_and([Later.TITLE] + Later.GAME_FIRST)):
+		if not title.has(path):
+			lines += FileAccess.get_file_as_string(path).count("\n")
+	assert_between(lines, 1, 6000)
+
+
 ## Every way there is to name something through Later. A class or a function that gets another name would
 ## only be missed in play, and is_a() would just say no.
 func test_what_later_reaches_is_there() -> void:
@@ -150,7 +160,7 @@ func _notes_out(text: String) -> String:
 ## A script used for the first time while the player plays would compile there, and the picture stand still.
 func test_nothing_compiles_in_the_middle_of_play() -> void:
 	var game: Array[String] = [Later.GAME, Later.TITLE]
-	game.append_array(Later.GAME_TOO)
+	game.append_array(Later.GAME_FIRST + Later.GAME_TOO)
 	var from: Dictionary = _with(game)
 	var use := RegEx.create_from_string("Later\\.of\\((?:\"([^\"]+)\"|([A-Z_]+))\\)")
 	for c: String in from:

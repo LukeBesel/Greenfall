@@ -91,12 +91,16 @@ func build(p_world: Node3D) -> void:
 	OrbitPreload.planet = pid
 	if BuildBudget.active():
 		BuildBudget.step("scene file")
+		if TitleAhead.reading:  # the models' files are on their way
+			JunkMeshes.make()  # not awaited: warm() waits for it
 		await ShaderPreheat.run(pid)
 		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
 		BuildBudget.ahead(build_files())
-	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
+	var preload_n: int = OrbitPreload.start(TitleAhead.reading)  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
+	if not TitleAhead.reading:
+		JunkMeshes.make()
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
 	var snd_out: Dictionary = {}
@@ -174,6 +178,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit crews")  # [orbE]
 	var tq: int = Time.get_ticks_msec()  # [orbE] load breakdown
 	BuildBudget.span(0.15, 0.40)
+	await JunkMeshes.over()
 	await OrbitPreload.warm()  # [v5load] the build's own models: files from the loader threads, meshes within budget
 	BuildBudget.span(0.40, 0.60)
 	var site: Node3D = await globe.build_start_site()

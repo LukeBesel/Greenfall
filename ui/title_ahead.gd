@@ -8,8 +8,11 @@ class_name TitleAhead
 const SHADERS: String = "res://data/shader_preheat.json"
 const FILES: String = "res://data/first_files.json"  # autoload/FirstPicture.gd had time for some of them
 const TOGETHER: int = 8  # files read at once; their meshes are then one worker task
+const JUNK: String = "res://planet/orbit/junk_meshes.gd"  # core/later.gd compiles it before the game
+const PREHEAT: String = "res://systems/shader_preheat.gd"  # the title's
 
 static var _held: Array[Resource] = []  # until the game stands
+static var reading: bool = false  # files() asked for the build's files
 
 
 ## `planet`: the one the player will land on. Resolves when the script `only` is in, or all of them.
@@ -20,6 +23,11 @@ static func while_waiting(planet: String, only: String = "") -> void:
 		OrbitPreload.planet = planet
 		await _shaders("", only)
 		await _models(only)
+		if Later.ready(JUNK) and not Later.over(only):
+			await Later.of(JUNK).make()
+		OrbitPreload.done()
+		if Later.ready(PREHEAT):
+			await _pipelines(only)
 	await Later.all_in(only)
 
 
@@ -35,6 +43,7 @@ static func first_launch() -> void:
 ## their shaders too, many in one frame. And only on Low: with a higher preset's effects
 ## ShaderPreheat.run() first touches every shader there is, and no loader thread may make one then.
 static func files(planet: String) -> void:
+	reading = false
 	if not BuildBudget.active() or not BuildBudget.threads_ok() or not _room() or OrbitPreload.one_at_a_time() \
 			or Settings.quality != Settings.Quality.LOW or DevHooks.has("no-title-ahead") or no_shaders():
 		return
@@ -42,6 +51,7 @@ static func files(planet: String) -> void:
 	OrbitPreload.start()
 	for path: String in _first_files(planet):
 		OrbitPreload._queue(path, false)
+	reading = true
 
 
 ## data/first_files.json lists the first world's files. Another planet has its own on the preload list.
@@ -88,10 +98,11 @@ static func _shaders(part: String, only: String) -> void:
 	for i: int in todo.size():
 		if Later.over(only):
 			return
-		var made: Resource = _shader(todo[i])
+		var key: String = JSON.stringify(todo[i], "", true)
+		var made: Resource = null if _made.has(key) else _shader(todo[i])
 		if made:
-			_held.append(made)
-		BuildBudget.sub(0.4 * (i + 1) / todo.size())
+			_made[key] = [made, todo[i]]
+		BuildBudget.sub(0.3 * (i + 1) / todo.size())
 		await BuildBudget.check("title shaders")
 
 
@@ -111,6 +122,39 @@ static func _shader(item: Variant) -> Resource:
 	return m
 
 
+static var _made: Dictionary[String, Array] = {}  # by _shaders(): [shader or material, its entry in the list]
+
+
+## Then those shaders' pipelines, most of ShaderPreheat.run()'s time: drawn as it draws them, out of sight.
+## run() does all of it again and finds it made. It cannot come here itself: it goes on when every worker
+## has nothing left to do, and one of them compiles the scripts until the end. The files were read in
+## between, so the shaders themselves are done.
+static func _pipelines(only: String) -> void:
+	if _made.is_empty() or Later.over(only) or no_shaders():  # on a first launch the shaders alone take longer
+		return
+	var heat: Variant = Later.of(PREHEAT)
+	var layouts: Dictionary = heat._layouts()
+	var view: SubViewport = await heat._hidden_view((Engine.get_main_loop() as SceneTree).root)
+	var n: int = 0
+	for made: Array in _made.values():
+		if Later.over(only):
+			break
+		var m: Material = made[0] as Material
+		if m == null:
+			m = ShaderMaterial.new()
+			(m as ShaderMaterial).shader = made[0]
+			_held.append(m)
+		heat._place(view, m, heat.OUT_OF_SIGHT)
+		for layout: String in layouts.get(heat._key(made[1]), []):
+			heat._place(view, m, heat.OUT_OF_SIGHT, heat.box_of(layout.hex_to_int()))
+		n += 1
+		if n % heat.BATCH == 0:
+			await BuildBudget.pause("title pipelines")
+			await heat._next_turn()
+		BuildBudget.sub(0.7 + 0.3 * n / _made.size())
+	view.queue_free()
+
+
 static func _models(only: String) -> void:
 	var todo: Array = OrbitPreload.listed()
 	for id: String in OrbitPreload.model_ids():
@@ -122,8 +166,7 @@ static func _models(only: String) -> void:
 		if Later.over(only):
 			break
 		await _some(todo.slice(from, from + TOGETHER))
-		BuildBudget.sub(0.4 + 0.6 * from / todo.size())
-	OrbitPreload.done()
+		BuildBudget.sub(0.3 + 0.3 * from / todo.size())
 
 
 ## These entries of the preload list: their files, a copy of their surfaces, their meshes (OrbitPreload.warm()).
@@ -160,3 +203,4 @@ static func file_of(entry: String) -> String:
 ## The game's scene holds what it uses.
 static func let_go() -> void:
 	_held.clear()
+	_made.clear()

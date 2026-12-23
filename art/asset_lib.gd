@@ -205,6 +205,19 @@ static func _lite_mesh(full: Mesh, max_tris: int, made: Array) -> Mesh:
 	return out
 
 
+## A model's light mesh out of arrays that a worker has thinned (_thin()), for model_mesh_lite() to find.
+static func keep_lite(id: String, max_tris: int, made: Array) -> Mesh:
+	var key: String = "%s@%d" % [id, max_tris]
+	if not _lite.has(key):
+		_lite[key] = keep_thin(model_mesh(id), max_tris, made)
+	return _lite[key]
+
+
+static func keep_thin(full: Mesh, max_tris: int, made: Array) -> Mesh:
+	var key: String = _lite_key(full, max_tris)
+	return _lite_by_rid[key] if _lite_by_rid.has(key) else _lite_mesh(full, max_tris, made)
+
+
 ## In play: gets model_mesh_lite(id, max_tris) ready without stopping the game. The file loads on a
 ## loader thread and the mesh is thinned on a worker (0.2-0.5 s for a dense plant); only the merge of its
 ## parts is left for the main thread. Await it, then model_mesh_lite() is a cache hit.
