@@ -17,7 +17,6 @@ extends RefCounted
 ##   PlanetCfg.use_planet(id)       points the per-planet lookups (life, hubs, sky, sound) at it
 ##   PlanetCfg.problems(id)         what a planet's data lacks or gets wrong ([] when fine)
 
-const PATH: String = "res://data/planets.json"
 const SITE_KITS: Array[String] = ["towns", "prefab"]
 const PLANET_THEMES := preload("res://audio/planet_themes.gd")  # the built-in scores
 
@@ -149,7 +148,7 @@ static func current_or(fallback: String = "verdance") -> String:
 static func problems(id: String) -> Array[String]:
 	var out: Array[String] = []
 	if not has(id):
-		out.append("%s: no block in %s" % [id, PATH])
+		out.append("%s: no block in %s" % [id, PlanetFiles.PLANETS])
 		return out
 	var own: Dictionary = all()[id]
 	var e: Dictionary = entry(id)
