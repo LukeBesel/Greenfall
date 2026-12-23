@@ -536,7 +536,7 @@ func _planter(b: PropBatch.Batch, p: Vector3, r: float) -> void:
 	for k: int in 5:
 		var o := Vector3(_rng.randf_range(-0.6, 0.6), 0.5, _rng.randf_range(-0.6, 0.6)) * r
 		var s: float = _rng.randf_range(0.25, 0.5)
-		b.add(_lumpy(5 + k % 3, 0.55, 3.0), _lxf(p + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(s, s * 0.9, s)), _mat("mangrove"))
+		b.add(_crown(k % 3), _lxf(p + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(s, s * 0.9, s)), _mat("crown"))
 
 
 func _mat(key: String) -> Material:
@@ -789,7 +789,7 @@ func _site_stilts() -> void:
 		if p == Vector3.INF:
 			continue
 		p.y = maxf(p.y, SEA_Y - 0.4)
-		_mangrove(nat_grn, p, srng.randf_range(0.8, 1.3), trunk_m, _mat("mangrove"))
+		_mangrove(nat_grn, p, srng.randf_range(0.8, 1.3), trunk_m)
 	for k: int in (3 if variant == "hill" else 7):
 		var p: Vector3 = TideSiteLooks.shore_spot(self, srng, 3.5, 15.0, 0.45, 2.2)
 		if p == Vector3.INF:
@@ -816,7 +816,7 @@ func _site_reef() -> void:
 		return  # [tw-sites] Kelp Shallows: no coral here, a kelp farm (TideSiteLooks)
 	var ruin: KitMesh.Builder = TideProps.builder(self, "ruin")
 	var grn: KitMesh.Builder = TideProps.builder(self, "green")
-	var live: Array[String] = ["paint:#f2785a", "paint:#ffb347", "paint:#c46bd6", "paint:#4fc3b0", "paint:#f25c8a", "paint:#ffd166"]
+	var live: Array[String] = ["coral:#c4664a", "coral:#c98a3e", "coral:#8a5f98", "coral:#4f9182", "coral:#b4596e", "coral:#bfa04e"]
 	for k: int in 22:
 		var a: float = _rng.randf() * TAU
 		var d: float = sqrt(_rng.randf()) * 24.0
@@ -828,7 +828,7 @@ func _site_reef() -> void:
 			continue
 		var c1: String = live[k % live.size()]
 		var c2: String = live[(k * 3 + 1) % live.size()]
-		for b: Array in [[ruin, "paint:#e9e3d3", "paint:#d8d0bf"], [grn, c1, c2]]:
+		for b: Array in [[ruin, "coral:#d3cbb8", "coral:#bcb29c"], [grn, c1, c2]]:
 			_coral_head(b[0], p, s, str(b[1]), str(b[2]), k)
 	# Floating garden rafts round the reef (restored).
 	for k: int in 5:
@@ -837,8 +837,8 @@ func _site_reef() -> void:
 		_decks.append(Vector3(gp.x, gp.z, 3.5))
 		var t := Transform3D(Basis(Vector3.UP, a + PI * 0.5), gp)
 		for sd: float in [-1.0, 1.0]:
-			grn.add("paint:orange", KitMesh.bevel_cylinder(0.42, 4.2, 0.1, 14), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(2.1, 0.05, sd * 1.1)))
-		grn.box("paint:" + TideProps.TIMBER, Vector3(4.6, 0.14, 3.0), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.04)
+			grn.add("paint:orange", KitMesh.bevel_cylinder(0.42, 4.2, 0.1, 14), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-2.1, 0.05, sd * 1.1)))
+		grn.box("wood:" + TideProps.TIMBER, Vector3(4.6, 0.14, 3.0), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.04)
 		KitProps.planter(grn, t * KitMesh.xf(Vector3(0, 0.57, -0.5)), 3.2, "restored")
 		KitProps.planter(grn, t * KitMesh.xf(Vector3(0, 0.57, 0.7)), 2.4, "restored")
 	TideProps.flush(self, ruin, "ruin")
@@ -849,35 +849,42 @@ func _site_reef() -> void:
 func _coral_head(b: KitMesh.Builder, p: Vector3, s: float, c1: String, c2: String, k: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 900 + k  # same shape ruined and restored
-	# Rock base and a brain dome.
-	TideProps.add_mesh(b, c2, _lumpy(k % 5, 0.35, 2.4), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1.6, 0.7, 1.3) * s), p))
+	# A knuckle of old reef rock with a brain coral on it.
+	TideProps.add_mesh(b, "coral:#6d675a", _lumpy(k % 5, 0.35, 2.4), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1.6, 0.7, 1.3) * s), p))
 	TideProps.add_mesh(b, c1, _lumpy((k + 2) % 5, 0.12, 6.0), Transform3D(Basis().scaled(Vector3(0.8, 0.55, 0.8) * s), p + Vector3(rng.randf_range(-0.6, 0.6), 0.5 * s, rng.randf_range(-0.6, 0.6))))
-	# Staghorn: forking rods with rounded tips.
+	# Staghorn: tapering, forking stems with pale growing tips.
 	for br: int in 3:
 		var base: Vector3 = p + Vector3(rng.randf_range(-0.9, 0.9), 0.4 * s, rng.randf_range(-0.9, 0.9)) * s
 		var dir := Vector3(rng.randf_range(-0.5, 0.5), 1.0, rng.randf_range(-0.5, 0.5)).normalized()
-		_branch(b, base, dir, 0.9 * s, 0.13 * s, 3, rng, c1)
-	# Table coral on a stalk, tube sponges.
+		for stem: int in 2:
+			_branch(b, base - dir * 0.25 * s, (dir + Vector3(stem * 0.55, 0.0, stem * -0.4)).normalized(), (0.8 - stem * 0.25) * s, 0.095 * s, 3, rng, c1)
+	# Table coral: two ragged plates on a stalk. Tube sponges with dark mouths.
 	if k % 3 == 0:
 		var tp: Vector3 = p + Vector3(rng.randf_range(-1.2, 1.2), 0.0, rng.randf_range(-1.2, 1.2)) * s
-		b.rod(c2, tp, tp + Vector3(0, 0.9 * s, 0), 0.12 * s, 8)
-		b.add(c2, KitMesh.bevel_cylinder(1.1 * s, 0.14 * s, 0.05, 18), Transform3D(Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)), tp + Vector3(0, 0.9 * s, 0)))
+		b.add(c2, KitMesh.lathe(PackedVector3Array([Vector3(0.2, -0.2, 0), Vector3(0.1, 0.45, 0), Vector3(0.16, 0.75, 0), Vector3(0.5, 0.92, 0)]), 10), Transform3D(Basis().scaled(Vector3.ONE * s), tp))
+		for t: int in 2:
+			var turn := Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)) * Basis(Vector3.UP, k + t * 2.0)
+			TideProps.add_mesh(b, c2, _blob_slab((k + t) % 4, 0.34, 1.0), Transform3D(turn.scaled(Vector3(1.05 - t * 0.45, 0.09, 0.95 - t * 0.4) * s), tp + Vector3(t * 0.25, 0.92 + t * 0.2, t * -0.15) * s))
 	for t: int in 3:
 		var sp: Vector3 = p + Vector3(rng.randf_range(-1.3, 1.3), 0.2 * s, rng.randf_range(-1.3, 1.3)) * s
 		var h: float = rng.randf_range(0.5, 1.0) * s
-		b.add(c1 if t % 2 else c2, KitMesh.bevel_cylinder(0.14 * s, h, 0.04, 10), Transform3D(Basis(Vector3.FORWARD, rng.randf_range(-0.3, 0.3)), sp))
-		b.add("dark_steel", KitMesh.bevel_cylinder(0.09 * s, 0.04, 0.01, 10), Transform3D(Basis(), sp + Vector3(0, h - 0.01, 0)))
+		var tube := Transform3D(Basis(Vector3.FORWARD, rng.randf_range(-0.3, 0.3)), sp)
+		b.add(c1 if t % 2 else c2, KitMesh.lathe(PackedVector3Array([Vector3(0.09 * s, -0.1, 0), Vector3(0.11 * s, h * 0.4, 0), Vector3(0.15 * s, h * 0.9, 0), Vector3(0.14 * s, h, 0), Vector3(0.1 * s, h, 0), Vector3(0.08 * s, h * 0.7, 0)]), 10), tube)
+		b.add("dark_steel", KitMesh.bevel_cylinder(0.085 * s, 0.02, 0.005, 10), tube * Transform3D(Basis(), Vector3(0, h * 0.72, 0)))
 
 
 func _branch(b: KitMesh.Builder, a: Vector3, dir: Vector3, ln: float, r: float, depth: int, rng: RandomNumberGenerator, key: String) -> void:
 	var c: Vector3 = a + dir * ln
-	b.rod(key, a, c, r, 6)
-	b.add(key, KitMesh.pebble(depth % 4), Transform3D(Basis().scaled(Vector3.ONE * r * 1.1), c))
+	var thin: float = r * (0.74 if depth > 0 else 0.45)
+	var tint: String = key if depth > 0 else "coral:#" + KitMat.color(key.substr(6)).lerp(Color(0.93, 0.89, 0.8), 0.5).to_html(false)
+	# One smooth stem, a little past its end so the forks grow out of it.
+	var stem := PackedVector3Array([Vector3(r, 0, 0), Vector3(lerpf(r, thin, 0.6), ln * 0.5, 0), Vector3(thin, ln, 0), Vector3(thin * 0.7, ln + thin * 0.75, 0), Vector3(0, ln + thin, 0)])
+	b.add(tint, KitMesh.lathe(stem, 7), KitMesh.look_y(a, dir))
 	if depth <= 0:
 		return
 	for f: int in 2:
 		var nd := (dir + Vector3(rng.randf_range(-0.7, 0.7), 0.25, rng.randf_range(-0.7, 0.7))).normalized()
-		_branch(b, c, nd, ln * 0.7, r * 0.75, depth - 1, rng, key)
+		_branch(b, c - dir * thin * 0.4, nd, ln * 0.7, thin * 0.95, depth - 1, rng, key)
 
 
 ## A buoy field ([p_seas] kit): rows of navigation buoys (lathe floats in red / white / yellow,
@@ -899,15 +906,8 @@ func _site_buoys() -> void:
 				pos[-1] = Vector3.INF
 				continue
 			var col: String = cols[(i + j) % cols.size()]
-			a.add(col, KitMesh.lathe(PackedVector3Array([Vector3(0, -0.4, 0), Vector3(0.7, -0.3, 1), Vector3(0.95, 0.2, 1), Vector3(0.95, 0.75, 1), Vector3(0.6, 1.0, 1), Vector3(0, 1.0, 0)]), 16), t)
-			a.add("paint:white" if col != "paint:white" else "paint:red", KitMesh.lathe(PackedVector3Array([Vector3(0, 0.35, 0), Vector3(0.97, 0.35, 1), Vector3(0.97, 0.6, 1), Vector3(0, 0.6, 0)]), 16), t)
-			for k: int in 3:
-				var ang: float = TAU * k / 3.0
-				a.rod("dark_steel", t * Vector3(cos(ang) * 0.45, 1.0, sin(ang) * 0.45), t * Vector3(cos(ang) * 0.18, 2.6, sin(ang) * 0.18), 0.04, 5)
-			a.add("dark_steel", KitMesh.bevel_cylinder(0.4, 0.06, 0.02, 12), t * Transform3D(Basis(), Vector3(0, 1.8, 0)))
-			a.add(col, KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.28, 0, 1), Vector3(0, 0.45, 1)]), 10), t * Transform3D(Basis(), Vector3(0, 2.75, 0)))
-			a.box("steel", Vector3(0.3, 0.3, 0.3), t * Transform3D(Basis.from_euler(Vector3(0.6, 0.6, 0)), Vector3(0, 2.2, 0)), 0.02)
-			grn.add("trim:warm", KitMesh.bevel_cylinder(0.12, 0.18, 0.02, 10), t * Transform3D(Basis(), Vector3(0, 2.58, 0)))
+			TideProps.bell_buoy(a, t, col, "paint:white" if col != "paint:white" else "paint:red")
+			grn.add("trim:warm", KitMesh.bevel_cylinder(0.115, 0.17, 0.02, 12), t * Transform3D(Basis(), Vector3(0, 2.565, 0)))
 			fut.add("trim:cool", KitMesh.bevel_cylinder(0.32, 0.03, 0.01, 14), t * Transform3D(Basis(), Vector3(0, 0.62, 0)))
 			TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3(0, -1.0, 0), Vector3(0, 1.0, 0), 1.0)
 			_decks.append(Vector3(p.x, p.z, 1.6))

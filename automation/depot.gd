@@ -55,6 +55,7 @@ func _build() -> void:
 	var post_at := Vector3(PAD_RADIUS * 1.05, 0.0, -PAD_RADIUS * 0.6)
 	_scale_post = DepotPadModel.scale_post(self)
 	_scale_post.position = post_at
+	_scale_post.add_to_group(&"yard_sight_post")  # [h4] beside the bench it filled the screen's edge
 	YardArt.set_powered(_scale_post, YardBuilds.built("generator"))  # [world3] [yard]
 	var pcs := CollisionShape3D.new()  # [world2] the dial post is solid (local frame, shared shape)
 	pcs.shape = PropColliders.cyl_shape(0.12, 1.4)
@@ -73,6 +74,10 @@ func _build() -> void:
 	add_child(face)
 	_needle = DepotPadModel.needle(self)  # painted, not lit; its origin is the pivot
 	_needle.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y, 0.13)
+	var hung: Array = [_needle, face]
+	for far: Node in _scale_post.find_children("*Far", "MeshInstance3D", true, false) + _needle.find_children("*Far", "MeshInstance3D", true, false):
+		hung.append(far)
+	_scale_post.set_meta("sight_parts", hung)
 	# [world3] A dead bulb (nothing works when you land) until the generator is built (Hub tab).
 	YardBuilds.events.built.connect(func(id: String) -> void:
 		if id == "generator" and is_inside_tree():
@@ -192,8 +197,11 @@ func _physics_process(delta: float) -> void:
 	# passing over a scale or bin must leave the cargo aboard.
 	if patch and patch.can_process() and _feed_timer <= 0.0:
 		var d := _local(patch.global_position)
+		_chest_wait -= delta
 		if _at_pad_height(d):
-			_feed_player(d)
+			_feed_player(d, _chest_wait <= 0.0)
+			if _chest_wait <= 0.0:
+				_chest_wait = CHEST_EVERY_S
 	# Ground deliveries still run while the pilot is away.
 	# [grow] Every bale in the world is looked at each tick, and most lie nowhere near this scale: one
 	# distance rules those out before pad_contains turns the point into the pad's frame.
@@ -207,7 +215,12 @@ func _physics_process(delta: float) -> void:
 			_swallow(c)
 
 
-func _feed_player(d: Vector3) -> void:
+## Emptying the chest looks for the bin and asks about its rules: not in every one of 120 ticks a second.
+const CHEST_EVERY_S: float = 0.05
+var _chest_wait: float = 0.0
+
+
+func _feed_player(d: Vector3, chest: bool = true) -> void:
 	if _over_plate(d) and patch.has_method("pop_carried_cube"):
 		var cube: JunkCube = patch.pop_carried_cube()
 		if cube:
@@ -217,7 +230,7 @@ func _feed_player(d: Vector3) -> void:
 			if cube.has_meta("crew_delivery"):
 				cube.remove_meta("crew_delivery")
 			_swallow(cube)
-	if not bare and _feed_timer <= 0.0:  # [pace] no Baler yet: empty the chest loose
+	if chest and not bare and _feed_timer <= 0.0:  # [pace] no Baler yet: empty the chest loose
 		var bin: Node3D = Pace.trash_bin(get_tree(), global_position)
 		if bin:
 			Pace.try_dump(patch, bin.global_position, Pace.BIN_RADIUS, bin)

@@ -3,7 +3,7 @@ extends GutTest
 ## (data/plants.json "planets", data/events.json "not_on") and what the Ark Bridge puts back.
 
 const OTHERS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
-const SELL: String = "Sell bales at the scale for cubes."
+const SELL: String = "Carry bales to the scale by the bin for cubes."
 
 var _was_planet: String
 var _was_locale: String

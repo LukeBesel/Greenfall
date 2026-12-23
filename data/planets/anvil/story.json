@@ -6,7 +6,7 @@
   "question": "Will Lumi make it back to WREN aboard the Cradle?",
   "half": ["The counting robot found 215 gardens. He wants to stop counting and sit in one."],
   "arrive": ["Anvil. One light in the whole office. Someone else has been keeping watch."],
-  "leave": ["There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."],
+  "leave": ["That light is the Cradle, Lumi. You can see home from here. Finish first. I can wait."],
   "_doc": "Anvil's block of data/story_arc.json (systems/story_arc.gd), plus Anvil's own text. steps: the why line of each generated step (hub_wake_k, rocket_tier_k; hub_fly_k says the base's reason from planet.json). juno: his line for the card's own steps and each flight (he reads the live repair during a wake). _counting_robot: writer's notes, how the player meets him; not shown.",
   "steps": {
     "rocket_tier_2": {"why": "Fit Mk II Glide at the workbench to supply Tipple Junction."},
@@ -24,10 +24,10 @@
     "hub_wake_12": {"why": "Wake the Roundhouse to give the engines a home again."},
     "hub_wake_13": {"why": "Wake the Glass Face and let the light through."},
     "hub_wake_14": {"why": "Wake the Manifold Tree to water every garden on the pipes."},
-    "hub_wake_15": {"why": "Wake the Flue Bridge so the two stacks stand together again."},
+    "hub_wake_15": {"why": "Wake the Flue Bridge now that its beams are back."},
     "hub_wake_16": {"why": "Wake the Looping Tower and roll one last clean strip of steel."},
     "hub_wake_17": {"why": "Wake the Foundry Tower. From its top you can see the head office."},
-    "hub_wake_18": {"why": "Wake the Great Lantern so he can see it from the office."},
+    "hub_wake_18": {"why": "Wake the Great Lantern so the counting robot can see it."},
     "hub_wake_19": {"why": "Wake the Lava Forge to turn the last furnace down and store its power."}
   },
   "juno": {
@@ -37,11 +37,11 @@
     "anvil_bay": "A Bot Bay next. Workbench, under Base.",
     "anvil_hex10": "Ten hexes. The crew's hexes count too.",
     "hub_fly_2": "The live wire runs to Coilworks. Board the rocket and choose it.",
-    "anvil_base2": "Upgrades tab. A bigger Cinder Gate runs a bigger crew.",
-    "hub_fly_3": "Furnace Row is next. That's where the workers lived.",
+    "anvil_base2": "Level 2 for Cinder Gate. Workbench, Upgrades tab.",
+    "hub_fly_3": "Furnace Row next. I wonder what the canteen served.",
     "anvil_base3": "One more level and there's room for a Scrap Cutter.",
     "anvil_cutter": "The Bot Bay can build a Scrap Cutter now. Watch the sparks.",
-    "hub_fly_4": "Every rail line meets at Tipple Junction. Let's fly there.",
+    "hub_fly_4": "Tipple Junction next. There are wagons on the sidings.",
     "hub_fly_5": "Slagback Quarry next. Look for flower pots on the slag.",
     "anvil_hex60": "Sixty hexes. Every base's crew is helping.",
     "hub_fly_6": "Follow the big pipes to Stillwater Towers.",
@@ -75,12 +75,12 @@
     "anvil_hex150": "A hundred and fifty hexes. The crews are well on their way.",
     "hub_fly_15": "Twin Flues. Two chimneys and one broken bridge.",
     "hub_fly_16": "Ribbon Mill. The steel there is as thin as paper.",
-    "hub_fly_17": "Tallstack. I want to see how far up it goes.",
+    "hub_fly_17": "Tallstack. My light doesn't reach the top of it.",
     "anvil_tower3": "One more level for the signal tower. Workbench, under Base.",
     "hub_fly_18": "Lantern Court. Let's light it up.",
     "anvil_base5": "Level 5. That's as big as Cinder Gate gets.",
-    "hub_fly_19": "The Pour. One furnace never went out.",
-    "anvil_count": "A little more green, Lumi. He's watching from the window."
+    "hub_fly_19": "The Pour. I can feel the heat from here.",
+    "anvil_count": "The counting robot is at his window. Wave, Lumi."
   },
   "_counting_robot": {"_doc": "The counting robot (COUNTING ROBOT 0001, 'he'). Never seen: no model, no voice, no new character. The player meets him through documents and places only. Each entry: where, what the player finds there, and which text carries it today.", "who": "The mine's last counting robot. Nobody told him the company closed, so he still walks his round and counts. Long ago he found a garden he was meant to report. He counted it and left it alone. Now there are 215.", "trail": [{"at": "Cinder Gate", "sign": "One window is lit in the head office."}, {"at": "Cinder Gate, Coilworks, Furnace Row", "sign": "Edwin Marsh's things. His letter asks someone to tell the counting robot it can stop."}, {"at": "Furnace Row", "sign": "The canteen steps are swept every morning."}, {"at": "Slagback Quarry, Blackglass Cut", "sign": "Flower pots along the slag, each with a number."}, {"at": "The signal tower, level 2", "sign": "WREN hears a second signal: counting."}, {"at": "Roundhouse End", "sign": "Fresh wheel tracks up to the last stop."}, {"at": "Pipe Orchard", "sign": "A fruit tree between the pipes."}, {"at": "Lantern Court", "sign": "Lanterns nobody lit. When they shine, the counting stops for a minute."}, {"at": "The Pour", "sign": "The last furnace, kept burning because nobody told him to stop."}, {"at": "100% clean", "sign": "The furnace goes out (the finish moment) and the clerk's letter comes."}], "props_wanted": ["Numbered clay pots on the Slagback terraces (art request, not built)", "A swept patch and a broom by the Furnace Row canteen (art request, not built)", "One lit window in the Cinder Gate office (art request, not built)"]}
 }

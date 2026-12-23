@@ -252,6 +252,8 @@ func test_ochre_needs_the_drive_and_verdance_at_fifteen_percent() -> void:
 func test_the_chain_runs_planet_by_planet() -> void:
 	Homeward.state()["drive"] = 6
 	var pcts: Array = [0.15, 0.15, 0.1, 0.0, 0.0]
+	assert_false(Homeward.charted(2, pcts), "Ochre at 15% still waits for its story")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Homeward.charted(2, pcts), "Ochre at 15% charts Tidewell")
 	assert_false(Homeward.charted(3, pcts), "Tidewell at 10% does not chart Rime")
 	pcts[2] = 0.15

@@ -196,8 +196,9 @@ func hold(s: float) -> bool:
 	return skipped
 
 
-## Fade out, hand everything back, fade in, free.
-func end() -> void:
+## Fade out, hand everything back, fade in, free. With reveal off the screen stays black and the beat is not
+## freed: the owner puts the next picture over it, then frees it.
+func end(reveal: bool = true) -> void:
 	if not running:
 		return
 	# The last shot can finish well before WREN's final caption. Keep the
@@ -215,6 +216,9 @@ func end() -> void:
 	fade_to(1.0, 0.35)
 	await get_tree().create_timer(0.4).timeout
 	_restore()
+	if not reveal:
+		ended.emit()
+		return
 	fade_to(0.0, 0.6)
 	for b: ColorRect in _bars:
 		b.visible = false

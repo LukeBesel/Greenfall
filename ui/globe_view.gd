@@ -1006,7 +1006,7 @@ func headline(cleaned: int, land: int) -> Array:
 		var f: float = clampf(float(planet_fraction_fn.call()), 0.0, 1.0)
 		return ["%s %%" % HUD.fmt_small_pct(100.0 * f), tr("of the ground around your bases is clean"), f]
 	var frac: float = float(cleaned) / maxf(land, 1)
-	return ["%.3f %%" % (100.0 * frac), tr("of the planet reclaimed  ·  %s of %s land hexes") % [_num(cleaned), _num(land)], frac]
+	return ["%.3f %%" % (100.0 * frac), tr("of the planet is clean  ·  %s of %s land hexes") % [_num(cleaned), _num(land)], frac]
 
 
 static func _num(n: int) -> String:

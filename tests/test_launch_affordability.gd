@@ -76,7 +76,8 @@ func _make_yards(k: int) -> void:
 	var yards: Array[Dictionary] = []
 	var hubs := PackedInt32Array()
 	var spots: Array[Vector3] = [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK,
-		Vector3(1, 1, 1), Vector3(-1, 1, -1), Vector3(1, -1, -1), Vector3(-1, -1, 1)]
+		Vector3(1, 1, 1), Vector3(-1, 1, -1), Vector3(1, -1, -1), Vector3(-1, -1, 1),
+		Vector3(1, 1, -1), Vector3(-1, 1, 1), Vector3(1, -1, 1), Vector3(-1, -1, -1)]
 	for direction: Vector3 in spots.slice(0, HubPlan.main_total(id)):
 		var hub := grid.cell_at(direction.normalized())
 		hubs.append(hub)

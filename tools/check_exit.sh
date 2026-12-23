@@ -218,6 +218,15 @@ job_walk_museum() {
 	run walk_museum_last -- --fresh --orbit --no-intro --open-planets --orbit-planet=anvil --walk-museum --museum-guide --save-dir=check_exit_museum_last_$$
 }
 
+job_walk_visions() {
+	# Every old TV of a planet flown to, tuned in, left with Esc and kept through a restart (tools/walk_visions.gd).
+	local pl
+	for pl in ochre tidewell rime anvil; do
+		run walk_visions_$pl -- --fresh --orbit --no-intro --planet-start=$pl --orbit-planet=$pl --walk-visions --save-dir=check_exit_visions_${pl}_$$
+		run walk_visions_${pl}_reload -- --orbit --no-intro --walk-visions=reload --save-dir=check_exit_visions_${pl}_$$
+	done
+}
+
 job_walk_home() {
 	# [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 	# with real keys and mouse clicks on the workbench (tools/walk_home.gd).
@@ -379,6 +388,13 @@ job_walk_pad_title() {
 	# [g4pad] The title on a controller alone: PLAY, CONTINUE, Settings, the Profiles page
 	# with a new profile, Delete behind its question and the Rename box a pad can leave.
 	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
+}
+
+job_walk_controller() {
+	# Every screen on a controller alone, from the title through a new game to Continue
+	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
+	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
+	run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
 }
 
 job_shore() {

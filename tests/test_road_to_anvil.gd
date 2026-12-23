@@ -141,6 +141,7 @@ func test_one_save_walks_out_to_anvil_and_home_again(quick_exit: bool = use_para
 			assert_ne(SystemMap.launch_blocker(null, k + 1), "", "%s stays shut below 15%%" % Homeward.planet_name(k + 1))
 			show.world.launching = quick_exit
 			Homeward.hud_override = 0.15
+			Homeward.mark_beat(Homeward.leave_story_beat(k))
 			show.record_survey(0.15)
 			if k == 0:
 				_buy_drive(5)
