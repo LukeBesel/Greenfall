@@ -72,7 +72,7 @@ func test_a_way_that_was_open_before_the_story_rule_stays_open() -> void:
 	assert_true(Homeward.leave_ready(1), "charted under the old rule, not flown to yet")
 	assert_eq(SystemMap.launch_blocker(null, 2), "")
 	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.14}, "drive": 5, "whole_cells": true}})
-	Homeward.state()["pct"]["ochre"] = 0.2
+	Homeward.state()["pct"]["ochre"] = Homeward.leave_pct(1) + 0.01
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	assert_false(Homeward.leave_ready(1), "the rule was there first: a reload does not go round it")
 	Homeward.mark_beat(Homeward.leave_story_beat(1))
@@ -169,7 +169,7 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_ne(Homeward.reach_blocker(1, 0, pcts), "", "no drive")
 	assert_eq(Homeward.reach_blocker(1, 5, pcts), "", "Mk V reaches Ochre")
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "Tidewell needs Ochre's chart")
-	pcts[1] = 0.15  # [planets] Ochre 15% clean charts Tidewell
+	pcts[1] = Homeward.leave_pct(1)  # [planets] Ochre clean enough charts Tidewell
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "once its story has come that far too")
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(Homeward.reach_blocker(2, 5, pcts), "")
@@ -1243,18 +1243,18 @@ func test_ochres_way_onward_needs_its_share_and_its_story() -> void:
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
 	Homeward.state()["drive"] = 7
-	Homeward.state()["pct"]["ochre"] = 0.2
+	Homeward.state()["pct"]["ochre"] = 0.3
 	assert_false(Homeward.leave_ready(1), "clean enough, the story isn't there yet")
 	assert_false(Homeward.charted(2, Homeward.pct_list()))
 	assert_string_contains(Homeward.departure_blocker(1), tr("Clean enough. Follow the card to find the way on."))
-	assert_string_contains(Objectives.way_label(), "15%", "the card names both parts")
-	assert_string_contains(Objectives.way_label(), "20%")
+	assert_string_contains(Objectives.way_label(), "25%", "the card names both parts")
+	assert_string_contains(Objectives.way_label(), "30%")
 	Homeward.mark_beat(Homeward.leave_story_beat(1))
 	assert_true(Homeward.leave_ready(1))
 	assert_true(Homeward.charted(2, Homeward.pct_list()))
 	Homeward.state()["pct"]["ochre"] = 0.1
 	assert_false(Homeward.leave_ready(1), "the story alone is not enough")
-	assert_eq(Homeward.leave_text(1), Homeward.planet_name(1) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [15, 10])
+	assert_eq(Homeward.leave_text(1), Homeward.planet_name(1) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [25, 10])
 
 
 func test_a_way_that_was_open_before_stays_open() -> void:

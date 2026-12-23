@@ -450,7 +450,7 @@ msgstr "Espacio / Esc  saltar"
 msgid "Top tier"
 msgstr "Rango máximo"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:357 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "Construye el cohete"
 
@@ -458,7 +458,7 @@ msgstr "Construye el cohete"
 msgid "Needs the Rocket Cargo research"
 msgstr "Requiere la investigación Carga de cohete"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:876
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:884
 msgid "Not enough %s or Parts"
 msgstr "Necesitas más %s o piezas"
 
@@ -2016,7 +2016,7 @@ msgstr "Construye robots en la Bahía de robots: %d / %d"
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Mejora el cohete y luego despierta «%s»"
 
-#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:355
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:363
 msgid "Wake the %s (%s)"
 msgstr "Despierta «%s» (%s)"
 
@@ -2854,7 +2854,7 @@ msgstr "Tus robots trabajarán aquí primero."
 msgid "Release here to work the selection, or drag to a hex."
 msgstr "Suelta aquí para trabajar en la selección o arrastra a un hexágono."
 
-#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:724
+#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:726
 msgid "Drag to a hex with work."
 msgstr "Arrastra a un hexágono con trabajo."
 
@@ -2899,48 +2899,48 @@ msgstr "%s%% limpio"
 msgid "%s of %s hexes"
 msgstr "%s de %s hexágonos"
 
-#: robots/sphere/command_overlay.gd:453
+#: robots/sphere/command_overlay.gd:455
 msgid "%s · Goal %d%% clean"
 msgstr "%s · Meta: %d%% limpio"
 
-#: robots/sphere/command_overlay.gd:623 robots/sphere/command_overlay.gd:654
+#: robots/sphere/command_overlay.gd:625 robots/sphere/command_overlay.gd:656
 msgid "Goal area"
 msgstr "Zona objetivo"
 
-#: robots/sphere/command_overlay.gd:625 ui/globe_view.gd:827
+#: robots/sphere/command_overlay.gd:627 ui/globe_view.gd:827
 msgid "Base areas"
 msgstr "Zonas de bases"
 
-#: robots/sphere/command_overlay.gd:651 ui/globe_view.gd:268
+#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr "Sucio"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
+#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:677
 #: ui/settings_panel.gd:1028 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpio"
 
-#: robots/sphere/command_overlay.gd:728
+#: robots/sphere/command_overlay.gd:730
 msgid "Click to change its job."
 msgstr "Haz clic para cambiar su tarea."
 
-#: robots/sphere/command_overlay.gd:730
+#: robots/sphere/command_overlay.gd:732
 msgid "%s to change its job."
 msgstr "%s: cambiar su tarea."
 
-#: robots/sphere/command_overlay.gd:765
+#: robots/sphere/command_overlay.gd:767
 msgid "Help"
 msgstr "Ayuda"
 
-#: robots/sphere/command_overlay.gd:980
+#: robots/sphere/command_overlay.gd:982
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Marcar destino"
 
-#: robots/sphere/command_overlay.gd:983
+#: robots/sphere/command_overlay.gd:985
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  Mueve el destino o vuelve a marcarlo para quitarlo"
 
-#: robots/sphere/command_overlay.gd:985
+#: robots/sphere/command_overlay.gd:987
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Mover destino     Mayús + %s  ·  Borrar"
 
@@ -5023,59 +5023,59 @@ msgstr "Restaura %s al %d%% (%d%%) o sube una base al nivel %d"
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr "Restaura otro planeta al %d%% (récord %d%%)"
 
-#: systems/homeward.gd:391
+#: systems/homeward.gd:399
 msgid "Clean enough. Follow the card to find the way on."
 msgstr "Ya está bastante limpio. Sigue la tarjeta para encontrar el camino."
 
-#: systems/homeward.gd:394
+#: systems/homeward.gd:402
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr "Limpia el %d%% de las zonas de bases (llevas %d%%)"
 
-#: systems/homeward.gd:462
+#: systems/homeward.gd:470
 msgid "Needs %s: found on %s"
 msgstr "Necesita %s: se encuentra en %s"
 
-#: systems/homeward.gd:662
+#: systems/homeward.gd:670
 msgid "New tech: %s. %s"
 msgstr "Nueva tecnología: %s. %s"
 
-#: systems/homeward.gd:729
+#: systems/homeward.gd:737
 msgid "Needs the %s drive"
 msgstr "Necesita el motor %s"
 
-#: systems/homeward.gd:733
+#: systems/homeward.gd:741
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Aún no hay carta: restaura %s al %d%%"
 
-#: systems/homeward.gd:756
+#: systems/homeward.gd:764
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "En este equipo aún hay una partida de %s, pero no está vinculada a este perfil"
 
-#: systems/homeward.gd:853
+#: systems/homeward.gd:861
 msgid "The Homeward rocket is built"
 msgstr "El cohete del Regreso está construido"
 
-#: systems/homeward.gd:856
+#: systems/homeward.gd:864
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "El Cradle tiene que responder primero (Regreso del Cradle)"
 
-#: systems/homeward.gd:861
+#: systems/homeward.gd:869
 msgid "Needs full fuel and power. %s"
 msgstr "Necesita el máximo de combustible y energía. %s"
 
-#: systems/homeward.gd:863
+#: systems/homeward.gd:871
 msgid "Needs %d planet relics (%d)"
 msgstr "Necesita %d reliquias planetarias (%d)"
 
-#: systems/homeward.gd:869
+#: systems/homeward.gd:877
 msgid "Restore every planet first (%d%%)"
 msgstr "Restaura primero todos los planetas (%d%%)"
 
-#: systems/homeward.gd:871
+#: systems/homeward.gd:879
 msgid "Build it at Verdance's Landing Yard"
 msgstr "Constrúyelo en el Patio de aterrizaje de Verdance"
 
-#: systems/homeward.gd:896
+#: systems/homeward.gd:904
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
@@ -25395,13 +25395,13 @@ msgstr "Pulsa {interact} junto a cada parterre redondo delante del camión viejo
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
 msgstr "Aquí mismo, junto a su parachoques. Deja libre el centro. Ahí vive alguien."
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "Limpia el 15% de Ochre"
+#: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
+msgstr "Limpia el 25% de Ochre"
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].short
-msgid "Ochre to 15%"
-msgstr "Ochre al 15%"
+#: data/planets/ochre/route.json:objectives[ochre_exit].short data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
+msgstr "Ochre al 25%"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
@@ -25422,14 +25422,6 @@ msgstr "Ochre al 20%"
 #: data/planets/ochre/route.json:goals[ochre_pct_20].why
 msgid "Crews at every step of the pit. They clean while you are away."
 msgstr "Equipos en cada escalón de la mina. Limpian mientras no estás."
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].text
-msgid "Clean 25% of Ochre"
-msgstr "Limpia el 25% de Ochre"
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].short
-msgid "Ochre to 25%"
-msgstr "Ochre al 25%"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
@@ -27306,6 +27298,12 @@ msgstr "Llovía el día en que plantaron los manglares. El último barco esperó
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Sabían que nunca los verían crecidos. Tú sí los has visto, {name}."
+
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Limpia el 15% de Ochre"
+
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre al 15%"
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "Líneas pintadas que seguir. Los Haul Bugs van más rápido y llevan una paca más."

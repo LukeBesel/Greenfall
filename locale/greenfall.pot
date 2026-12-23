@@ -449,7 +449,7 @@ msgstr ""
 msgid "Top tier"
 msgstr ""
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:357 data/objectives.json:objectives[shuttle].text
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr ""
 
@@ -457,7 +457,7 @@ msgstr ""
 msgid "Needs the Rocket Cargo research"
 msgstr ""
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:876
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:884
 msgid "Not enough %s or Parts"
 msgstr ""
 
@@ -1877,7 +1877,7 @@ msgstr ""
 msgid "Upgrade the rocket, then wake the %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:355
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:363
 msgid "Wake the %s (%s)"
 msgstr ""
 
@@ -2711,7 +2711,7 @@ msgstr ""
 msgid "Release here to work the selection, or drag to a hex."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:724
+#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:726
 msgid "Drag to a hex with work."
 msgstr ""
 
@@ -2756,48 +2756,48 @@ msgstr ""
 msgid "%s of %s hexes"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:453
+#: robots/sphere/command_overlay.gd:455
 msgid "%s · Goal %d%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:623 robots/sphere/command_overlay.gd:654
+#: robots/sphere/command_overlay.gd:625 robots/sphere/command_overlay.gd:656
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:625 ui/globe_view.gd:827
+#: robots/sphere/command_overlay.gd:627 ui/globe_view.gd:827
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:651 ui/globe_view.gd:268
+#: robots/sphere/command_overlay.gd:653 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
+#: robots/sphere/command_overlay.gd:654 ui/globe_view.gd:263 ui/hud.gd:677
 #: ui/settings_panel.gd:1028 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:728
+#: robots/sphere/command_overlay.gd:730
 msgid "Click to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:730
+#: robots/sphere/command_overlay.gd:732
 msgid "%s to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:765
+#: robots/sphere/command_overlay.gd:767
 msgid "Help"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:980
+#: robots/sphere/command_overlay.gd:982
 msgid "%s  ·  Set waypoint"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:983
+#: robots/sphere/command_overlay.gd:985
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:985
+#: robots/sphere/command_overlay.gd:987
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr ""
 
@@ -4871,59 +4871,59 @@ msgstr ""
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr ""
 
-#: systems/homeward.gd:391
+#: systems/homeward.gd:399
 msgid "Clean enough. Follow the card to find the way on."
 msgstr ""
 
-#: systems/homeward.gd:394
+#: systems/homeward.gd:402
 msgid "Clean %d%% of base areas (%d%% now)"
 msgstr ""
 
-#: systems/homeward.gd:462
+#: systems/homeward.gd:470
 msgid "Needs %s: found on %s"
 msgstr ""
 
-#: systems/homeward.gd:662
+#: systems/homeward.gd:670
 msgid "New tech: %s. %s"
 msgstr ""
 
-#: systems/homeward.gd:729
+#: systems/homeward.gd:737
 msgid "Needs the %s drive"
 msgstr ""
 
-#: systems/homeward.gd:733
+#: systems/homeward.gd:741
 msgid "No chart yet: restore %s to %d%%"
 msgstr ""
 
-#: systems/homeward.gd:756
+#: systems/homeward.gd:764
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr ""
 
-#: systems/homeward.gd:853
+#: systems/homeward.gd:861
 msgid "The Homeward rocket is built"
 msgstr ""
 
-#: systems/homeward.gd:856
+#: systems/homeward.gd:864
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr ""
 
-#: systems/homeward.gd:861
+#: systems/homeward.gd:869
 msgid "Needs full fuel and power. %s"
 msgstr ""
 
-#: systems/homeward.gd:863
+#: systems/homeward.gd:871
 msgid "Needs %d planet relics (%d)"
 msgstr ""
 
-#: systems/homeward.gd:869
+#: systems/homeward.gd:877
 msgid "Restore every planet first (%d%%)"
 msgstr ""
 
-#: systems/homeward.gd:871
+#: systems/homeward.gd:879
 msgid "Build it at Verdance's Landing Yard"
 msgstr ""
 
-#: systems/homeward.gd:896
+#: systems/homeward.gd:904
 msgid "Rocket drive built: %s."
 msgstr ""
 
@@ -24968,12 +24968,12 @@ msgstr ""
 msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
 msgstr ""
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
+#: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
 msgstr ""
 
-#: data/planets/ochre/route.json:objectives[ochre_exit].short
-msgid "Ochre to 15%"
+#: data/planets/ochre/route.json:objectives[ochre_exit].short data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
@@ -24994,14 +24994,6 @@ msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_20].why
 msgid "Crews at every step of the pit. They clean while you are away."
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].text
-msgid "Clean 25% of Ochre"
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_pct_25].short
-msgid "Ochre to 25%"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
