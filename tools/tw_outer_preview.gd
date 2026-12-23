@@ -135,6 +135,7 @@ func _heights() -> PackedStringArray:
 func _walk(now: Dictionary) -> bool:
 	var goal: Vector3 = now["pos"]
 	var best: float = INF
+	var t0: float = _now()
 	var still: float = _now()
 	var path: Array[Vector3] = []
 	var tries: int = 0
@@ -167,13 +168,14 @@ func _walk(now: Dictionary) -> bool:
 		if left < best - 0.5:
 			best = left
 			still = _now()
-		elif _now() - still > 90.0:
+		elif _now() - still > 90.0 or _now() - t0 > 300.0:
 			_say("stuck %.1f m from the marker (%s) at %s" % [left, now["text"], _lumi.global_position], false)
 			return false
 		elif _now() - maxf(still, looked) > 3.0:
 			looked = _now()
 			path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, goal, 90))
 			tries += 1
+			print("[tw-outer]     way %d: %.0f m left, %d points, the last %.0f m from it" % [tries, left, path.size(), left if path.is_empty() else path[-1].distance_to(goal)])
 			if path.is_empty():
 				var aside: Vector3 = (goal - _lumi.global_position).slide(_lumi.up()).normalized().rotated(_lumi.up(), PI * 0.6 * (1.0 if tries % 2 == 0 else -1.0))
 				var t1: float = _now()
