@@ -459,7 +459,7 @@ func _impact(at: Vector3) -> void:
 	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
 		var pay := reward()
-		GameState.add_currency(Currencies.CUBES, BigNum.from_float(pay))
+		GameState.award_scaled_cubes(pay)  # a find's reward, not production: it must not raise the next Request's pay
 		Audio.play("coin", 1.15, -5.0, 0.0)
 		CoinFlight.receipt(at, pay)
 		CoinFlight.fly(at, pay)
