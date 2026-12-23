@@ -392,6 +392,6 @@ func _busy_story() -> bool:
 	# Crews keep cleaning during local flights. Leave the camera and HUD
 	# with the shuttle until touchdown, then retry the earned transmission.
 	var hud := world.get("hud") as HUD
-	if SaveManager.in_flight() or (hud and hud.all_held()):
+	if SaveManager.in_flight() or (hud and hud.all_held()) or StoryScene.screen_up(world):
 		return true
 	return StoryScene.busy(world)
