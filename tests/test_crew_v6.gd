@@ -1314,3 +1314,23 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	assert_eq(cmd.count_now()[1], 2)
 	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
 	GameState.stats = saved
+
+
+## The robot's words stood across the robot itself, on the key prompt's line.
+func test_a_robots_words_are_never_over_it_or_over_lumi() -> void:
+	var view := Vector2(1920, 1080)
+	var box := Vector2(300, 90)
+	var bot_px := Rect2(0, 0, 150, 170)
+	var lumi := Rect2(860, 480, 200, 260)
+	for x: int in range(-60, 1960, 70):
+		for y: int in range(200, 800, 60):
+			bot_px.position = Vector2(x, y)
+			var at: Vector2 = BotSpeech.spot(bot_px, lumi, box, view)
+			if at.x < 0.0:
+				continue
+			var r := Rect2(at, box)
+			assert_false(r.intersects(lumi), "over Lumi with the robot at %d, %d" % [x, y])
+			assert_false(r.intersects(bot_px), "over the robot at %d, %d" % [x, y])
+			assert_true(Rect2(Vector2.ZERO, view).encloses(r), "on the screen")
+	bot_px.position = Vector2(500, 500)
+	assert_lt(BotSpeech.spot(bot_px, lumi, box, view).y, 500.0 - 90.0, "with room it is over the robot's head")
