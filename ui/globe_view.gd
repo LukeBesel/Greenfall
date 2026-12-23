@@ -1384,7 +1384,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("open_globe"):
+	if is_open and InputDevice.press(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 
