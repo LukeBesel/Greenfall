@@ -124,3 +124,24 @@ func test_frozen_sky_does_not_advance_night_cycle() -> void:
 	_sd._process_sphere(1.0)
 	assert_gt(_sd._sky_turns,start)
 	assert_eq(GameState.flags["sky_turns_"+_sd._sky_world],_sd._sky_turns)
+
+
+## Each new value has the graphics chip draw the sky's light map again (SkyDirector._put_sky).
+func test_on_low_the_sky_follows_ten_times_a_second_and_at_once_when_lumi_moves() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	_setup(0.5)
+	var clock := func() -> float: return float(_sd.sky_shader.get_shader_parameter("cloud_t"))
+	_sd._process(0.01)
+	var first: float = clock.call()
+	_sd._process(0.04)
+	assert_eq(clock.call(), first, "two frames later the sky is the one that was drawn")
+	_sd._process(0.07)
+	assert_almost_eq(clock.call(), first + 0.11, 0.001, "a tenth of a second later it has moved on")
+	_pos = _pos.rotated(Vector3.UP, 0.005)
+	_sd._process(0.01)
+	assert_almost_eq(clock.call(), first + 0.12, 0.001, "nine metres further")
+	Settings.quality = Settings.Quality.MEDIUM
+	_sd._process(0.01)
+	assert_almost_eq(clock.call(), first + 0.13, 0.001, "on Medium in every frame")
+	Settings.quality = was
