@@ -19602,8 +19602,8 @@ msgid "Haul Routes"
 msgstr "运输路线"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
-msgstr "地上画好了路线。Haul Bug 跑得更快，还能多运一个捆包。"
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "地上画好的线。Haul Bug 跑得更快，还能多运一个捆包。"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into Parts. That trash is gone for good."
@@ -27277,6 +27277,9 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
+#~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
+#~ msgstr "地上画好了路线。Haul Bug 跑得更快，还能多运一个捆包。"
 
 #~ msgid "%s is stuck in sand! Follow Help on Juno’s map."
 #~ msgstr "%s 陷进沙里了！跟着 Juno 地图上的“救援”标记走。"

@@ -19628,8 +19628,8 @@ msgid "Haul Routes"
 msgstr "[Ĥàûļ Ŕôûţéš ~]"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
-msgstr "[Þàîñţéð ļîñéš ţô ƒôļļôŵ. Ĥàûļ Bûĝš ðŕîvé ƒàšţéŕ àñð çàŕŕý ôñé môŕé. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "[Þàîñţéð ļîñéš ôñ ţĥé ĝŕôûñð. Ĥàûļ Bûĝš ðŕîvé ƒàšţéŕ àñð çàŕŕý ôñé môŕé bàļé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into Parts. That trash is gone for good."

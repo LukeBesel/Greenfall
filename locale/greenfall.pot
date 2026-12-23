@@ -19299,7 +19299,7 @@ msgid "Haul Routes"
 msgstr ""
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
 msgstr ""
 
 #: data/research.json:nodes[recycler].desc

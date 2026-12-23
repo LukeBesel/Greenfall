@@ -19631,8 +19631,8 @@ msgid "Haul Routes"
 msgstr "Itinéraires de transport"
 
 #: data/research.json:nodes[haul_routes].desc
-msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
-msgstr "Des lignes peintes à suivre. Les Haul Bugs vont plus vite et portent une balle de plus."
+msgid "Painted lines on the ground. Haul Bugs drive faster and carry one more bale."
+msgstr "Des lignes peintes au sol. Les Haul Bugs roulent plus vite et portent une balle de plus."
 
 #: data/research.json:nodes[recycler].desc
 msgid "Grinds bales into Parts. That trash is gone for good."
@@ -27306,6 +27306,9 @@ msgstr "Il pleuvait le jour où ils ont planté les palétuviers. Le dernier bat
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, {name}."
+
+#~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
+#~ msgstr "Des lignes peintes à suivre. Les Haul Bugs vont plus vite et portent une balle de plus."
 
 #~ msgid "%s is stuck in sand! Follow Help on Juno’s map."
 #~ msgstr "%s est coincé dans le sable ! Suis « Aide » sur la carte de Juno."
