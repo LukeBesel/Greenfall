@@ -15,6 +15,8 @@ const SEEN_M: float = 45.0          # further from Lumi nobody would see it
 
 var crew: SphereCrew
 var on: Array[CrewScene] = []
+var clock: float = 0.0              # seconds this stage has run
+var memory: Dictionary = {}         # what a kind of scene keeps between its scenes (CrewScene.watch)
 
 var _kinds: Array[GDScript] = []
 var _wait: PackedFloat32Array = []  # by kind: seconds before it may be cast again
@@ -43,6 +45,7 @@ func in_scene(u: Dictionary) -> bool:
 
 
 func _process(delta: float) -> void:
+	clock += delta
 	for i: int in range(on.size() - 1, -1, -1):
 		var s: CrewScene = on[i]
 		s.t += delta
@@ -52,9 +55,13 @@ func _process(delta: float) -> void:
 	for k: int in _wait.size():
 		_wait[k] = maxf(0.0, _wait[k] - delta)
 	_t -= delta
-	if _t > 0.0 or _kinds.is_empty() or on.size() >= MAX_ON or crew == null or not is_instance_valid(crew.focus):
+	if _t > 0.0 or _kinds.is_empty() or crew == null or not is_instance_valid(crew.focus):
 		return
 	_t = LOOK_S
+	for kind: GDScript in _kinds:
+		kind.call("watch", self)
+	if on.size() >= MAX_ON:
+		return
 	_next = (_next + 1) % _kinds.size()  # one kind a look, so a look costs little
 	if _wait[_next] <= 0.0:
 		_cast(_next)
