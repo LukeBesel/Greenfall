@@ -105,6 +105,6 @@ void fragment() {
 	float ice = 1.0 - foot;
 	vec3 e = body * inner * ice * COLOR.b * mix(0.2, 1.0, top) * (1.0 - 0.95 * sunk);
 	// The hint: light from inside, strongest low in the sides and in what is cut.
-	e += vec3(0.42, 0.82, 1.0) * glow * (ice * mix(0.42, 0.2, top) * (0.7 + 0.6 * cloud) * (0.4 + 0.6 * COLOR.b) + 0.1 * foot) * (1.0 - 0.9 * sunk);
+	e += vec3(0.42, 0.82, 1.0) * glow * (OUTPUT_IS_SRGB ? 1.0 : 0.42) * (ice * mix(0.42, 0.2, top) * (0.7 + 0.6 * cloud) * (0.4 + 0.6 * COLOR.b) + 0.1 * foot) * (1.0 - 0.9 * sunk);
 	EMISSION = e;
 }

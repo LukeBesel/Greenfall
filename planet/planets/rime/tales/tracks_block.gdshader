@@ -48,8 +48,11 @@ void fragment() {
 	float open = smoothstep(0.25, 0.75, vnoise(op.xy * 2.3 + op.z * 1.7 + 4.0));  // some joints are packed with snow
 	float seam = (COLOR.r * 0.75 + (1.0 - COLOR.r) * exp(-in_m * 16.0) * 0.6) * (0.12 + 0.88 * open);
 	vec3 lit = mix(vec3(0.72, 0.31, 0.05), vec3(1.0, 0.6, 0.2), near) * through * (0.35 + near) * (seam * 0.95 + (0.12 + 0.6 * seed * seed) * (0.4 + cloud) * 0.62);
-	ALBEDO *= 1.0 - 0.55 * clamp(lit.r * 1.4, 0.0, 1.0) * lamp;  // the night's blue is lost in it
+	ALBEDO *= 1.0 - (OUTPUT_IS_SRGB ? 0.55 : 0.8) * clamp(lit.r * 1.4, 0.0, 1.0) * lamp;  // the night's blue is lost in it
 	e += lit;
+	if (!OUTPUT_IS_SRGB) {
+		e = pow(e, vec3(1.0, 1.05, 1.5)) * 0.6;  // Forward+ keeps the brightness that Compatibility clips
+	}
 	EMISSION = e * lamp + col * vec3(0.03, 0.05, 0.08);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * (vec3(cloud, grit, vnoise(q * 11.0)) - 0.5) * 0.3) + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * vec3(0.0, stroke * 0.06, 0.0));
 	ROUGHNESS = 0.9;

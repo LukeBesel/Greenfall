@@ -485,6 +485,8 @@ static func puff() -> Node3D:
 		m.albedo_texture = fade
 		m.roughness = 1.0
 		m.metallic_specular = 0.0
+		m.proximity_fade_enabled = true  # no hard line where it meets the snow
+		m.proximity_fade_distance = 0.4
 		var q := QuadMesh.new()
 		q.size = Vector2(0.8, 0.8)
 		q.material = m
@@ -1051,7 +1053,7 @@ static func shelter(open: bool) -> Node3D:
 	var glow := MeshInstance3D.new()  # what falls out of the entrance on the snow
 	glow.name = "Spill"
 	glow.mesh = Lake._mesh("card_flat", Lake._card.bind(true))
-	glow.material_override = (Lake._glow_mat(true, Color(1.0, 0.53, 0.19), 0.42) as Material).duplicate()
+	glow.material_override = (Lake._glow_mat(true, Color(1.0, 0.61, 0.28), 0.42) as Material).duplicate()
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	glow.position = Vector3(0, 0.02, 3.3)
 	glow.scale = Vector3(1.15, 1, 1.7)

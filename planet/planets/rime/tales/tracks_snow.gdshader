@@ -44,5 +44,5 @@ void fragment() {
 	ALBEDO = col * (0.72 + 0.32 * tex);
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;
-	EMISSION = (heaped ? col * vec3(0.05, 0.08, 0.15) : vec3(0.0)) + vec3(0.55, 0.75, 1.0) * sparkle(metres, normalize(eye), px) * 0.55;
+	EMISSION = (heaped ? col * vec3(0.05, 0.08, 0.15) * (OUTPUT_IS_SRGB ? 1.0 : 0.35) : vec3(0.0)) + vec3(0.55, 0.75, 1.0) * sparkle(metres, normalize(eye), px) * 0.55;
 }
