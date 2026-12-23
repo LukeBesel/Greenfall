@@ -1,6 +1,6 @@
 extends GutTest
 ## Pause > Photo mode during a rocket flight between bases opened photo mode over the flight, which
-## the photo key refuses ("Photo mode isn't available during a rocket flight."). The entry is hidden
+## the photo key refuses ("Photo mode opens again after you land."). The entry is hidden
 ## while the rocket flies. Builds the real world once (scenes/slice.tscn, fresh, no film).
 
 var _world: Node3D

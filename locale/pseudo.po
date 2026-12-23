@@ -25901,8 +25901,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts out of all o
 msgstr "[Ðŕîļļ bîţš, çàbļé, ĥàļƒ à šţôvé. Ţĥé Ŕéçýçļéŕ çàñ màķé Þàŕţš ôûţ ôƒ àļļ ôƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "[Çļéàñ 3% oƒ Ŕîmé ~~~]"
+msgid "Clean 1% of Rime"
+msgstr "[Çļéàñ 1% oƒ Ŕîmé ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. A lot of it, by the size of the pipes."
@@ -26025,16 +26025,16 @@ msgid "Five plows could have that channel open by summer. I should check if Rime
 msgstr "[Fîvé þļôŵš çôûļð ĥàvé ţĥàţ çĥàññéļ ôþéñ bý šûmméŕ. Î šĥôûļð çĥéçķ îƒ Ŕîmé ĥàš ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "[Çļéàñ 10% oƒ Ŕîmé ~~~]"
+msgid "Clean 4% of Rime"
+msgstr "[Çļéàñ 4% oƒ Ŕîmé ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
 msgid "Clean marked hexes near any base. Every base you woke is helping."
 msgstr "[Çļéàñ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Évéŕý bàšé ýôû ŵôķé îš ĥéļþîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
-msgstr "[Ñéàŕļý à ţéñţĥ ôƒ à môôñ, Ļûmî. Ţĥé ñîĝĥţš àŕé ļôñĝ ĥéŕé. Î çôûñţ ĥéxéš. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "[À ţŵéñţý-ƒîƒţĥ ôƒ à môôñ, Ļûmî. Î çôûñţéð ţŵîçé. Ţĥé ñîĝĥţš àŕé ļôñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -26069,8 +26069,8 @@ msgid "Clean 15% of Rime"
 msgstr "[Çļéàñ 15% oƒ Ŕîmé ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Àţ 15%, ŵé çàñ ƒļý ţô Àñvîļ. ~~~~~~~~~~~~~~~]"
+msgid "Clear the marked hexes. Then we can fly to Anvil."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Ţĥéñ ŵé çàñ ƒļý ţô Àñvîļ. ~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
@@ -26213,8 +26213,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "[Ţĥŕéé môŕé îšļàñðš, Ļûmî. À çĥîļð ŵŕôţé ţô ûš ƒŕôm ţĥé ƒîŕšţ ôñé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake, and Rime is on the chart."
-msgstr "[Ţĥé ôûţéŕ îšļàñðš àŕé àŵàķé, àñð Ŕîmé îš ôñ ţĥé çĥàŕţ. ~~~~~~~~~~~~~~~~]"
+msgid "The outer islands are awake."
+msgstr "[Ţĥé ôûţéŕ îšļàñðš àŕé àŵàķé. ~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -26557,20 +26557,20 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "[Ţĥé ƒàŕ îšļàñðš ôñļý ŕéàçĥ mé àš à çŕàçķļé. À ţàļļéŕ ţôŵéŕ ŵôûļð ƒîx ţĥàţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 5% of Tidewell"
-msgstr "[Çļéàñ 5% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 2% of Tidewell"
+msgstr "[Çļéàñ 2% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 5%"
-msgstr "[Ţîðéŵéļļ ţô 5% ~~]"
+msgid "Tidewell to 2%"
+msgstr "[Ţîðéŵéļļ ţô 2% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ŕôbôţš àţ évéŕý bàšé ĥéļþ ţôô. ~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "The shallows by the barge are going green. I had to check it was not paint."
-msgstr "[Ţĥé šĥàļļôŵš bý ţĥé bàŕĝé àŕé ĝôîñĝ ĝŕééñ. Î ĥàð ţô çĥéçķ îţ ŵàš ñôţ þàîñţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The first islands are coming clean. You can see the shallows going green from the barge."
+msgstr "[Ţĥé ƒîŕšţ îšļàñðš àŕé çômîñĝ çļéàñ. Ýôû çàñ šéé ţĥé šĥàļļôŵš ĝôîñĝ ĝŕééñ ƒŕôm ţĥé bàŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
@@ -26617,12 +26617,12 @@ msgid "Four hundred people used to work this harbour. Fifteen robots and you wil
 msgstr "[Fôûŕ ĥûñðŕéð þéôþļé ûšéð ţô ŵôŕķ ţĥîš ĥàŕbôûŕ. Fîƒţééñ ŕôbôţš àñð ýôû ŵîļļ ĥàvé ţô ðô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 9% of Tidewell"
-msgstr "[Çļéàñ 9% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 4% of Tidewell"
+msgstr "[Çļéàñ 4% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 9%"
-msgstr "[Ţîðéŵéļļ ţô 9% ~~]"
+msgid "Tidewell to 4%"
+msgstr "[Ţîðéŵéļļ ţô 4% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26641,36 +26641,20 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "[Ţĥé ƒéŕŕý ŕàñ béţŵééñ évéŕý îšļàñð ôñ ţĥîš šéà. Îţš ţîméţàbļé îš šţîļļ ôñ ţĥé ŵàļļ. Ŵé çàñ ŕûñ ôñé ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 12% of Tidewell"
-msgstr "[Çļéàñ 12% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 6% of Tidewell"
+msgstr "[Çļéàñ 6% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 12%"
-msgstr "[Ţîðéŵéļļ ţô 12% ~~]"
+msgid "Tidewell to 6%"
+msgstr "[Ţîðéŵéļļ ţô 6% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
-msgid "Keep clearing hexes near any base. Rime opens at 15%."
-msgstr "[Ķééþ çļéàŕîñĝ ĥéxéš ñéàŕ àñý bàšé. Ŕîmé ôþéñš àţ 15%. ~~~~~~~~~~~~~~~~]"
+msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
+msgstr "[Ķééþ çļéàŕîñĝ ĥéxéš ñéàŕ àñý bàšé. Ţĥé çŕéŵš ķééþ ĝôîñĝ ŵĥîļé ýôû ƒôļļôŵ ţĥé šţôŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The bell buoy rang all night. I kept the channel open. It is good company."
 msgstr "[Ţĥé béļļ bûôý ŕàñĝ àļļ ñîĝĥţ. Î ķéþţ ţĥé çĥàññéļ ôþéñ. Îţ îš ĝôôð çômþàñý. ~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].text
-msgid "Clean 15% of Tidewell"
-msgstr "[Çļéàñ 15% oƒ Ţîðéŵéļļ ~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].short
-msgid "Tidewell to 15%"
-msgstr "[Ţîðéŵéļļ ţô 15% ~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr "[Çļéàŕ ţĥé ļàšţ ƒéŵ màŕķéð ĥéxéš. Ŕîmé ôþéñš, àñð ţĥé îšļàñðš ĥéŕé šţîļļ ñééð ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
-msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-msgstr "[À ļîţţļé môŕé, àñð ţĥé çŕéŵš çàñ çàŕŕý îţ ƒŕôm ĥéŕé. Î ƒôûñð šôméţĥîñĝ îñ ţĥé ðŕéðĝéŕ ļôĝš, Ļûmî. Àbôûţ Ŕîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
 msgid "Run four Dredgers"
@@ -27171,6 +27155,22 @@ msgstr "[Ţĥé ŕàðîô ĥàš bééñ çàļļîñĝ àļļ ţĥîš ţîmé
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
 msgstr "[Ţĥé màîļ îš ôûţ àñð ţĥé béļļš àŕé ŕîñĝîñĝ. Ţĥé ĥàŕbôûŕ ŕàðîô îš šţîļļ àšķîñĝ îƒ àñýôñé îš ţĥéŕé. Ĝô àñð ţéļļ îţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].text
+msgid "Clean 25% of Tidewell"
+msgstr "[Çļéàñ 25% oƒ Ţîðéŵéļļ ~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].short
+msgid "Tidewell to 25%"
+msgstr "[Ţîðéŵéļļ ţô 25% ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
+msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Ţĥé ĥàŕbôûŕ îš àñšŵéŕéð, šô ţĥéñ ŵé çàñ ƒļý ţô Ŕîmé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
+msgid "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
+msgstr "[Ţĥé ĥàŕbôûŕ ķñôŵš ŵé'ŕé ĥéŕé. Àñð Î ƒôûñð šôméţĥîñĝ îñ ţĥé ðŕéðĝéŕ ļôĝš, Ļûmî. Àbôûţ Ŕîmé. Ĥéļþ ţĥé çŕéŵš à ļîţţļé ļôñĝéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"

@@ -25875,8 +25875,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts out of all o
 msgstr "ドリルの刃、ケーブル、ストーブの半分。リサイクラーなら、どれもパーツにできるよ。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "Rimeの3%をきれいにする"
+msgid "Clean 1% of Rime"
+msgstr "Rimeの1%をきれいにする"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. A lot of it, by the size of the pipes."
@@ -25999,16 +25999,16 @@ msgid "Five plows could have that channel open by summer. I should check if Rime
 msgstr "Plowが5台あれば、夏までにあの水路を開けられる。Rimeに夏があるか、調べておかないとね。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "Rimeの10%をきれいにする"
+msgid "Clean 4% of Rime"
+msgstr "Rimeの4%をきれいにする"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
 msgid "Clean marked hexes near any base. Every base you woke is helping."
 msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。目覚めさせた基地はみんな手伝っている。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
-msgstr "もうすぐ月の10分の1だよ、Lumi。ここは夜が長い。だからヘックスを数えているんだ。"
+msgid "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "月の25分の1だよ、Lumi。2回数えた。ここは夜が長いからね。"
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -26043,8 +26043,8 @@ msgid "Clean 15% of Rime"
 msgstr "Rimeの15%をきれいにする"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "印の付いたヘックスを片づけよう。15%になればAnvilへ飛べる。"
+msgid "Clear the marked hexes. Then we can fly to Anvil."
+msgstr "目印のヘックスを片づけよう。そうすればAnvilへ飛べる。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
@@ -26187,8 +26187,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "島はあと3つだよ、Lumi。最初の島の子どもが、手紙を書いてくれていた。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake, and Rime is on the chart."
-msgstr "外の島々が目を覚まし、星図にRimeが載った。"
+msgid "The outer islands are awake."
+msgstr "外の島々が目を覚ました。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -26531,20 +26531,20 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "遠くの島々からは、雑音しか届かない。塔がもっと高ければ聞こえるのに。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 5% of Tidewell"
-msgstr "Tidewellの5%をきれいにする"
+msgid "Clean 2% of Tidewell"
+msgstr "Tidewellの2%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 5%"
-msgstr "Tidewellを5%に"
+msgid "Tidewell to 2%"
+msgstr "Tidewell 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "印の付いたヘックスを片づけよう。どの基地のロボットも手伝うよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "The shallows by the barge are going green. I had to check it was not paint."
-msgstr "運搬船のそばの浅瀬が緑になってきた。ペンキじゃないかと、確かめてしまったよ。"
+msgid "The first islands are coming clean. You can see the shallows going green from the barge."
+msgstr "最初の島々がきれいになってきた。運搬船から、浅瀬が緑になっていくのが見えるよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
@@ -26591,12 +26591,12 @@ msgid "Four hundred people used to work this harbour. Fifteen robots and you wil
 msgstr "昔は400人がこの港で働いていた。今は、ロボット15台ときみで何とかしよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 9% of Tidewell"
-msgstr "Tidewellの9%をきれいにする"
+msgid "Clean 4% of Tidewell"
+msgstr "Tidewellの4%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 9%"
-msgstr "Tidewellを9%に"
+msgid "Tidewell to 4%"
+msgstr "Tidewell 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26615,36 +26615,20 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "この海のすべての島を、渡し船が結んでいた。時刻表がまだ壁に残っている。わたしたちも走らせよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 12% of Tidewell"
-msgstr "Tidewellの12%をきれいにする"
+msgid "Clean 6% of Tidewell"
+msgstr "Tidewellの6%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 12%"
-msgstr "Tidewellを12%に"
+msgid "Tidewell to 6%"
+msgstr "Tidewell 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
-msgid "Keep clearing hexes near any base. Rime opens at 15%."
-msgstr "どの基地の近くでもヘックスを片づけ続けよう。15%でRimeへの道が開く。"
+msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
+msgstr "どの基地の近くでもヘックスを片づけ続けよう。物語を進めている間も、クルーは働き続ける。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The bell buoy rang all night. I kept the channel open. It is good company."
 msgstr "鐘付きブイがひと晩じゅう鳴っていた。通信はつないだままにしたよ。いい話し相手だ。"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].text
-msgid "Clean 15% of Tidewell"
-msgstr "Tidewellの15%をきれいにする"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].short
-msgid "Tidewell to 15%"
-msgstr "Tidewellを15%に"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr "印の付いた最後のヘックスを片づけよう。Rimeへの道が開くけれど、この島々にはまだきみが必要だ。"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
-msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-msgstr "あと少しで、ここはクルーに任せられる。浚渫船の記録で見つけたものがあるんだ、Lumi。Rimeのことだよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
 msgid "Run four Dredgers"
@@ -27146,6 +27130,22 @@ msgstr "無線はずっと呼びかけていた。最初の基地の信号塔へ
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
 msgstr "郵便は届いたし、鐘も鳴ってる。港の無線は、まだ「誰かいますか」と聞いているよ。教えてあげて、Lumi。"
 
+#: data/planets/tidewell/route.json:objectives[tw_pct25].text
+msgid "Clean 25% of Tidewell"
+msgstr "Tidewellの25%をきれいにする"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].short
+msgid "Tidewell to 25%"
+msgstr "Tidewellを25%に"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
+msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
+msgstr "目印のヘックスを片づけよう。港への返事はすんだから、そうすればRimeへ飛べる。"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
+msgid "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
+msgstr "港は、ぼくたちがここにいると知っている。それとLumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。もう少しだけクルーを手伝って。"
+
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
 msgstr "Rime行きのMk VIドライブを作る"
@@ -27269,6 +27269,57 @@ msgstr "マングローブを植えた日は、雨だった。最後の船は、
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "育った姿は見られないと、みんな知っていたんだ。きみは見たよね、{name}。"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Rimeの3%をきれいにする"
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "Rimeの10%をきれいにする"
+
+#~ msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
+#~ msgstr "もうすぐ月の10分の1だよ、Lumi。ここは夜が長い。だからヘックスを数えているんだ。"
+
+#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+#~ msgstr "印の付いたヘックスを片づけよう。15%になればAnvilへ飛べる。"
+
+#~ msgid "The outer islands are awake, and Rime is on the chart."
+#~ msgstr "外の島々が目を覚まし、星図にRimeが載った。"
+
+#~ msgid "Clean 5% of Tidewell"
+#~ msgstr "Tidewellの5%をきれいにする"
+
+#~ msgid "Tidewell to 5%"
+#~ msgstr "Tidewellを5%に"
+
+#~ msgid "The shallows by the barge are going green. I had to check it was not paint."
+#~ msgstr "運搬船のそばの浅瀬が緑になってきた。ペンキじゃないかと、確かめてしまったよ。"
+
+#~ msgid "Clean 9% of Tidewell"
+#~ msgstr "Tidewellの9%をきれいにする"
+
+#~ msgid "Tidewell to 9%"
+#~ msgstr "Tidewellを9%に"
+
+#~ msgid "Clean 12% of Tidewell"
+#~ msgstr "Tidewellの12%をきれいにする"
+
+#~ msgid "Tidewell to 12%"
+#~ msgstr "Tidewellを12%に"
+
+#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
+#~ msgstr "どの基地の近くでもヘックスを片づけ続けよう。15%でRimeへの道が開く。"
+
+#~ msgid "Clean 15% of Tidewell"
+#~ msgstr "Tidewellの15%をきれいにする"
+
+#~ msgid "Tidewell to 15%"
+#~ msgstr "Tidewellを15%に"
+
+#~ msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
+#~ msgstr "印の付いた最後のヘックスを片づけよう。Rimeへの道が開くけれど、この島々にはまだきみが必要だ。"
+
+#~ msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+#~ msgstr "あと少しで、ここはクルーに任せられる。浚渫船の記録で見つけたものがあるんだ、Lumi。Rimeのことだよ。"
 
 #~ msgid "Clean 15% of Ochre"
 #~ msgstr "Ochreの15%をきれいにする"
@@ -30542,9 +30593,6 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 
 #~ msgid "Clean a quarter of Tidewell"
 #~ msgstr "Tidewellの4分の1を片づける"
-
-#~ msgid "Tidewell to 25%"
-#~ msgstr "Tidewellを25%に"
 
 #~ msgid "At a quarter clean the crews can carry on alone, and Rime opens."
 #~ msgstr "4分の1がきれいになれば、後は仲間に任せてRimeへ向かえる。"

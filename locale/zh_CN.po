@@ -25875,8 +25875,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts out of all o
 msgstr "钻头、电缆、半个炉子。回收炉能把它们全变成零件。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "把 Rime 清理到 3%"
+msgid "Clean 1% of Rime"
+msgstr "把 Rime 清理到 1%"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. A lot of it, by the size of the pipes."
@@ -25999,16 +25999,16 @@ msgid "Five plows could have that channel open by summer. I should check if Rime
 msgstr "五台 Plow 到夏天就能打通那条水道。我该查查 Rime 有没有夏天。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
-msgid "Clean 10% of Rime"
-msgstr "把 Rime 清理到 10%"
+msgid "Clean 4% of Rime"
+msgstr "把 Rime 清理到 4%"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].desc
 msgid "Clean marked hexes near any base. Every base you woke is helping."
 msgstr "清理任意基地附近的标记六角格。你唤醒的每个基地都在帮忙。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].lines
-msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
-msgstr "快到一颗卫星的十分之一了，Lumi。这里的夜很长。我就数六角格。"
+msgid "A twenty-fifth of a moon, Lumi. I counted twice. The nights are long here."
+msgstr "一颗卫星的二十五分之一，Lumi。我数了两遍。这里的夜很长。"
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
@@ -26043,8 +26043,8 @@ msgid "Clean 15% of Rime"
 msgstr "把 Rime 清理到 15%"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
+msgid "Clear the marked hexes. Then we can fly to Anvil."
+msgstr "清理标记六角格。然后我们就能飞往 Anvil。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
@@ -26187,8 +26187,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "还有三座岛，Lumi。第一座岛上有个孩子给我们写过信。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake, and Rime is on the chart."
-msgstr "外围的岛屿都已唤醒，星图上也有了 Rime。"
+msgid "The outer islands are awake."
+msgstr "外围的岛屿都已唤醒。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -26531,20 +26531,20 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "远处岛屿传来的只有杂音。塔再高一些就好了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 5% of Tidewell"
-msgstr "把 Tidewell 清理到 5%"
+msgid "Clean 2% of Tidewell"
+msgstr "把 Tidewell 清理到 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 5%"
-msgstr "Tidewell 到 5%"
+msgid "Tidewell to 2%"
+msgstr "Tidewell 到 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "清理标记的六角格。各基地的机器人也会帮忙。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
-msgid "The shallows by the barge are going green. I had to check it was not paint."
-msgstr "驳船旁边的浅滩在变绿。我还特意查了一下，不是油漆。"
+msgid "The first islands are coming clean. You can see the shallows going green from the barge."
+msgstr "最先的几座岛正在变干净。从驳船上能看到浅滩正在变绿。"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
@@ -26591,12 +26591,12 @@ msgid "Four hundred people used to work this harbour. Fifteen robots and you wil
 msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 9% of Tidewell"
-msgstr "把 Tidewell 清理到 9%"
+msgid "Clean 4% of Tidewell"
+msgstr "把 Tidewell 清理到 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 9%"
-msgstr "Tidewell 到 9%"
+msgid "Tidewell to 4%"
+msgstr "Tidewell 到 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26615,36 +26615,20 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "渡船从前往来于这片海的每座岛。时刻表还挂在墙上。我们也可以开一条航线。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 12% of Tidewell"
-msgstr "把 Tidewell 清理到 12%"
+msgid "Clean 6% of Tidewell"
+msgstr "把 Tidewell 清理到 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 12%"
-msgstr "Tidewell 到 12%"
+msgid "Tidewell to 6%"
+msgstr "Tidewell 到 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
-msgid "Keep clearing hexes near any base. Rime opens at 15%."
-msgstr "继续清理任意基地附近的六角格。达到 15% 即可开启 Rime。"
+msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
+msgstr "继续清理任意基地附近的六角格。你跟着故事走的时候，队伍也会继续干活。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The bell buoy rang all night. I kept the channel open. It is good company."
 msgstr "钟浮标响了一整夜。我一直开着频道。有它作伴，挺好的。"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].text
-msgid "Clean 15% of Tidewell"
-msgstr "把 Tidewell 清理到 15%"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].short
-msgid "Tidewell to 15%"
-msgstr "Tidewell 到 15%"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr "清理最后几个标记的六角格。Rime 会开放，但这里的岛屿仍然需要你。"
-
-#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
-msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
-msgstr "再清理一点，剩下的就能交给队伍了。我在挖泥船的日志里发现了点东西，Lumi。关于 Rime。"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
 msgid "Run four Dredgers"
@@ -27146,6 +27130,22 @@ msgstr "电台一直在呼叫。去你第一座基地的信号塔，给它回音
 msgid "The mail is out and the bells are ringing. The harbour radio is still asking if anyone is there. Go and tell it, Lumi."
 msgstr "信都送到了，钟声也响起来了。港口电台还在问有没有人。去告诉它吧，Lumi。"
 
+#: data/planets/tidewell/route.json:objectives[tw_pct25].text
+msgid "Clean 25% of Tidewell"
+msgstr "把 Tidewell 清理到 25%"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].short
+msgid "Tidewell to 25%"
+msgstr "Tidewell达 25%"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].desc
+msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
+msgstr "清理标记六角格。港口已经得到回应，然后我们就能飞往 Rime。"
+
+#: data/planets/tidewell/route.json:objectives[tw_pct25].lines
+msgid "The harbour knows we're here. And I found something in the dredger logs, Lumi. About Rime. Help the crews a little longer."
+msgstr "港口知道我们在这里了。还有，Lumi，我在挖泥船的日志里发现了点东西。关于 Rime。再帮队伍一会儿吧。"
+
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
 msgstr "建造前往 Rime 的 Mk VI 推进器"
@@ -27269,6 +27269,57 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "把 Rime 清理到 3%"
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "把 Rime 清理到 10%"
+
+#~ msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
+#~ msgstr "快到一颗卫星的十分之一了，Lumi。这里的夜很长。我就数六角格。"
+
+#~ msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+#~ msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
+
+#~ msgid "The outer islands are awake, and Rime is on the chart."
+#~ msgstr "外围的岛屿都已唤醒，星图上也有了 Rime。"
+
+#~ msgid "Clean 5% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 5%"
+
+#~ msgid "Tidewell to 5%"
+#~ msgstr "Tidewell 到 5%"
+
+#~ msgid "The shallows by the barge are going green. I had to check it was not paint."
+#~ msgstr "驳船旁边的浅滩在变绿。我还特意查了一下，不是油漆。"
+
+#~ msgid "Clean 9% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 9%"
+
+#~ msgid "Tidewell to 9%"
+#~ msgstr "Tidewell 到 9%"
+
+#~ msgid "Clean 12% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 12%"
+
+#~ msgid "Tidewell to 12%"
+#~ msgstr "Tidewell 到 12%"
+
+#~ msgid "Keep clearing hexes near any base. Rime opens at 15%."
+#~ msgstr "继续清理任意基地附近的六角格。达到 15% 即可开启 Rime。"
+
+#~ msgid "Clean 15% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 15%"
+
+#~ msgid "Tidewell to 15%"
+#~ msgstr "Tidewell 到 15%"
+
+#~ msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
+#~ msgstr "清理最后几个标记的六角格。Rime 会开放，但这里的岛屿仍然需要你。"
+
+#~ msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+#~ msgstr "再清理一点，剩下的就能交给队伍了。我在挖泥船的日志里发现了点东西，Lumi。关于 Rime。"
 
 #~ msgid "Clean 15% of Ochre"
 #~ msgstr "把 Ochre 清理到 15%"
@@ -30542,9 +30593,6 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 
 #~ msgid "Clean a quarter of Tidewell"
 #~ msgstr "清理Tidewell的四分之一"
-
-#~ msgid "Tidewell to 25%"
-#~ msgstr "Tidewell达 25%"
 
 #~ msgid "At a quarter clean the crews can carry on alone, and Rime opens."
 #~ msgstr "清理四分之一后，伙伴们就能独立工作，通往Rime的航线也会开放。"
