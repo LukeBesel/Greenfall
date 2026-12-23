@@ -29,3 +29,24 @@ The load check keeps the game’s wheel-line drop limit of 63 mm including pitch
 Use sc_body_seedling in place of sc_body on this worker. The 770-triangle body contains the common chassis. Place the remaining seven meshes on the existing individual job mounts with their live overrides. The seedling_ suffixes in order are drum, rim, lid, stem, leaf_l, leaf_r and chute. Keep the existing leaf rotations and scales, the live SEEDS marking, the gauge, the lamp and the five-sided lower rod. All eight together store 916 triangles.
 
 The four specialist land workers use the 520 mm face set and Scoopie’s common drive, boom, arm, bucket, lights, whip and beacon. Omit Scoopie’s own head guard. To avoid the original antenna crossing the bucket, the proof uses a single additional (0, −0.020, +0.040) m translation of the complete whip under the moving head at assembly on Near and Mid. Keep the animated roll. These are visual test placements for the lead. There are no game logic changes.
+
+## Drip
+
+Use sc_body_drip_ followed by the finish in place of sc_body, then the matching drip_ finish and suffix on each original fitting. These 42 library meshes store 3,470 triangles across alternatives. Preserve instance overrides, the level pivot, live H2O marking, Hover floater and spray effect. The small pressure dial needle is fixed.
+
+| Finish | Mesh suffixes in rig order | Level axis |
+|---|---|---|
+| restored | tank, strap_l, strap_r, track, level, hose_0 through hose_3, bar, jet_l, jet_c, jet_r | X |
+| salvage | drum, strap_l, strap_r, cap, jar, level, hose_0 through hose_3, nozzle | Y |
+| modern | tank, strap_l, strap_r, track, level, hose_0 through hose_3, nozzle, rim | X |
+| hover | orb, level, halo | Y |
+
+The proof uses the clearance route from the approved Drip. Keep the start on the tank, the live quadratic cable rotations and the hose sections numbered from the tank. Apply the displacement to the entire outlet assembly and its spray origin once on Near and Mid.
+
+| Finish | Hose control (m) | Hose end (m) | Outlet displacement (m) | Final spray origin (m) |
+|---|---|---|---|---|
+| Restored | (0.30, 0.60, 0.10) | (0.24, 0.49, −0.41) | (0, −0.13, 0.03) | (0, 0.47, −0.47) |
+| Salvage | (−0.30, 0.50, 0.10) | (−0.24, 0.49, −0.41) | (0.07, −0.11, −0.05) | (−0.24, 0.49, −0.49) |
+| Modern | (0.30, 0.60, 0.10) | (0.24, 0.49, −0.41) | (−0.05, −0.15, −0.07) | (0.24, 0.49, −0.50) |
+
+Leave the hover outlet as built. The antenna clearance is the one described under Seedling.

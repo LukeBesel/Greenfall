@@ -1,8 +1,16 @@
 # Art log
 
-**Next step** — Inspect Drip’s tank, hoses and water level in all four finishes. Submit 42M, then Parts Finder 43M with the five-worker sheet, Multibot 44M, Skimmer 45M and the beetle 38M. Shop entry 52 follows.
+**Next step** — Check the amber panel under the Parts Finder dish from behind. Submit 43M with the five-worker comparison. Then finish 44M, 45M and 38M before the shop entrance.
 
 ## Laptop meshes · slots 38–45
+
+### 42M · Drip · READY FOR REVIEW
+
+[Drip](../assets/helpers/drip_mid.glb) · [Street](bakeoff/codex/production/crew42m_lane.jpg) · [Rear](bakeoff/codex/production/crew42m_back.jpg) · [Tank](bakeoff/codex/production/crew42m_rack.jpg) · [Details](bakeoff/codex/production/crew42m_detail.jpg) · [Working](bakeoff/codex/production/crew42m_work.jpg) · [Distance](bakeoff/codex/production/crew42m_range.jpg) · [Mounts](bakeoff/codex/checkpoint/mid/README.md)
+
+The blue waterer has a separate gauge, level mesh and spray assembly. Checked the drum, straps, side dial, moving level at 52% fill and Hover orb on Verdance. These comparisons use the proposed hose and antenna clearances on both levels. Street and working views show Near at left, Mid at right. Close views pair Near above Mid. The yellow scanner here is an earlier study for the next slot.
+
+Restored / Salvage / Modern / Hover go from 10,532 / 11,002 / 11,208 / 13,556 to **2,442 / 2,514 / 2,496 / 2,518** active triangles. Use 39M’s crew parts and 520 mm face. All four body choices and 38 fittings share the existing 2K maps. Keep the water and spray logic on the original pivots. Import and glTF validation passed.
 
 ### 41M · Seedling · READY FOR REVIEW
 
