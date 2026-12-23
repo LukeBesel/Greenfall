@@ -732,24 +732,31 @@ func _after_film() -> void:
 	queue_free()
 
 
-func _give_back() -> void:
+## `pointer`: the mouse goes back to the camera too. The numbers and the card show the pointer and
+## nothing took it away again: it lay on the picture until a click, for good on a controller.
+## Not when the world itself is going (the title screen wants the pointer).
+func _give_back(pointer: bool = true) -> void:
 	if not _wrapping:
 		return
 	_wrapping = false
 	BloomFinale.wrapping_up = false
 	if is_inside_tree():
 		get_tree().paused = false
-	_set_world_input(true)
+	_set_world_input(true, pointer)
 	EventBus.ui_modal_changed.emit(false)
 
 
-func _set_world_input(on: bool) -> void:
+func _set_world_input(on: bool, pointer: bool = false) -> void:
 	if not is_instance_valid(world):
 		return
 	if world.get("hud"):
 		world.hud.visible = on
 	var orb: SliceOrbit = world.get("orbit") as SliceOrbit
-	if orb:
+	if orb == null:
+		return
+	if on and pointer and is_instance_valid(orb.crews):
+		orb.on_modal_closed()  # the controls and the pointer, as every closed screen does
+	else:
 		orb.set_input(on)
 
 
@@ -806,4 +813,4 @@ func _exit_tree() -> void:
 	if playing and not _restored:
 		get_viewport().disable_3d = false
 		_restore()
-	_give_back()
+	_give_back(false)
