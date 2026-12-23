@@ -408,7 +408,7 @@ func _start(c: int, l: int) -> void:
 	job.stamp = _stamp
 	job.grid = grid
 	job.terrain = terrain
-	job.state = cells.state  # copy-on-write snapshot
+	job.state = cells.state.duplicate()  # a plain assignment hands over the live array itself
 	job.warp = _warp
 	job.want_collision = l == 0 and _wants_collision(c)
 	job.want_outlines = outlines and l == 0
