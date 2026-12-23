@@ -39,6 +39,24 @@ A very first start (no save folder, no caches): 33.0 and 33.6 s before, 23.4 s a
 
 Reading the last files beside the graphics preparation was tried too: 2.5 s less for the files, 2 s more for the preparation. Left out.
 
+## A new game: the world is made ready behind the film
+
+On an M5 Mac, a first start built 120 shader kinds in 103 s, one after another, and each lit one took about a second whatever it was. So the biggest saving is not to wait for them. The opening film's first 75 seconds are space scenes on a stage of their own, which never draw the world.
+
+A first start that leads into the film now waits for all the shaders (short), and for the pipelines of what the film shows. The world's pipelines are made while the film plays (`systems/behind_film.gd`).
+
+| Cloud, one run each | Loading screen waits | Made behind the film |
+| --- | ---: | ---: |
+| before | 24.3 s for 120 kinds | none |
+| after | 13.2 to 18.8 s for 54 kinds, and the shaders of the rest | the other 120, ready 25 s into the film |
+
+- **If the world isn't ready at 75 s**, the film holds its last space picture and says "The first start takes longer. After that it is quick." A skip goes to black and waits there.
+- **Continue, a start without the film, and any later start** are as before.
+- **The film's stage has no multisampling any more.** It made Godot build each of the stage's pipelines a second time, at first sight. On High and Ultra it draws 1.4 times as many pixels each way instead. Three moments compared on Low and High look the same.
+- **What the film's stage draws is listed** in `film_...` of `data/shader_preheat.json`, with its kinds of meshes.
+
+Not known yet: whether the film stays smooth on a Mac or the Dell while the world's pipelines are made. Here its longest gap in that time was 1.1 to 2.4 s, and the first pictures of the world took up to 29 s with no pipeline of the world left to make, which is software drawing. `--no-behind-film` gives the old way for comparison.
+
 ## What changed
 
 | Change | Where |
@@ -62,12 +80,14 @@ Reading the last files beside the graphics preparation was tried too: 2.5 s less
 | --- | --- |
 | The first world loads another file | `godot --headless --path . -s tools/first_start/files.gd` (`tests/test_first_picture.gd` fails until it is run) |
 | The code of a made-up sound | `godot --headless --path . -s tools/first_start/sounds.gd` (`tests/test_made_sounds.gd` says so) |
+| What the film shows in space | `godot --headless --path . res://tools/first_start/film.tscn -- --write` (`tests/test_behind_film.gd` fails until it is run) |
 | The game needs a developer tool | `DevHooks.tool("name")`, never the class name (`tests/test_start_scripts.gd`) |
 
 ## Measure it again
 
 ```
 greenfall -- --load-report --no-intro --fresh --new-game [--no-preheat] [--many-files] [--no-first-files]
+greenfall -- --load-report --intro --fresh --orbit [--no-behind-film]
 ```
 
-`[step]` lines give each step's time, the main thread's own share and what the rest waited for. `[file]` lines name a file that was waited for. `--no-preheat` leaves the graphics preparation out. `--many-files` makes a software renderer load files side by side, as a graphics card does. `--no-first-files` leaves out the reading beside the scripts.
+`[step]` lines give each step's time, the main thread's own share and what the rest waited for. `[file]` lines name a file that was waited for. `--no-preheat` leaves the graphics preparation out. `--many-files` makes a software renderer load files side by side, as a graphics card does. The second line plays the film: `[behind-film]` says how long the world took behind it, `[intro] ran` how each shot ran. `--no-first-files` leaves out the reading beside the scripts.

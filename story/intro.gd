@@ -852,8 +852,9 @@ func _log_frame() -> void:
 	_log["max"] = maxi(_log["max"], now - int(_log["last"]))
 	_log["last"] = now
 	if int(_log["si"]) != _si:
-		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, pipelines made: %d flat, %d mesh, %d surface, %d draw" % ([_shots[int(_log["si"])]["id"], _log["n"],
-			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000] + range(4).map(func(i: int) -> int: return made[i] - int(_log["made"][i])))
+		var kinds: Array = range(4).map(func(i: int) -> int: return made[i] - int(_log["made"][i]))
+		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, %d pipelines made (flat, mesh, surface, drawn: %s)" % [_shots[int(_log["si"])]["id"], _log["n"],
+			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000, kinds.reduce(func(a: int, b: int) -> int: return a + b), kinds])
 		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
 
 
