@@ -20,6 +20,7 @@ extends Node
 ##                                         the picture (or flat grey) stands behind the screens. By far the
 ##                                         fastest way to look at menus on a machine without a graphics card
 ##   --ui-audit-settle=S                   wait at least S seconds after opening a screen (3D views fade in slowly)
+##   --ui-audit-hologram                   with --ui-audit-still: draw the world for the map after all, as in play (slow)
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -147,6 +148,7 @@ func _backdrop() -> void:
 	var cl := CanvasLayer.new()
 	cl.layer = -100
 	add_child(cl)
+	_still = cl
 	var img: Image = Image.load_from_file(DevHooks.get_s("ui-audit-still", "")) if FileAccess.file_exists(DevHooks.get_s("ui-audit-still", "")) else null
 	if img == null:
 		img = Image.create(4, 4, false, Image.FORMAT_RGB8)
@@ -460,7 +462,11 @@ func _screens_pass() -> void:
 ## its own full-screen view instead, so the pictures show the globe. Returns the holder to put back.
 func _flat_map(gv: GlobeView) -> Node3D:
 	var hold: Node3D = gv.holder
-	if DevHooks.has("ui-audit-still"):
+	if DevHooks.has("ui-audit-hologram"):
+		get_tree().root.disable_3d = false
+		if _still:
+			_still.visible = false
+	elif DevHooks.has("ui-audit-still"):
 		gv.holder = null
 	return hold
 
@@ -468,6 +474,7 @@ func _flat_map(gv: GlobeView) -> Node3D:
 ## A later game for the map, the rocket's list and the planets: three bases awake, a fourth found,
 ## Ochre and Tidewell reached. In memory only; `_later(false)` puts the save back.
 var _kept: Array = []
+var _still: CanvasLayer
 
 
 func _later(on: bool) -> void:

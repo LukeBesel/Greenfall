@@ -330,6 +330,21 @@ func _passengers(hb: HBoxContainer, fly: Button, site: int, rides: Array) -> voi
 func _fit() -> void:
 	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - (200.0 if not _note.visible else 200.0 + _note.get_combined_minimum_size().y) - _foot.get_combined_minimum_size().y)
 	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y, room)
+	_show_row.call_deferred()
+
+
+## The whole row of the chosen flight is in view, not only its button.
+func _show_row() -> void:
+	await get_tree().process_frame
+	var f: Control = get_viewport().gui_get_focus_owner() if is_open else null
+	if f == null or not _list.is_ancestor_of(f):
+		return
+	for row: Node in _list.get_children():
+		if row.is_ancestor_of(f):
+			if row.get_index() == 0:
+				_scroll.scroll_vertical = 0
+			else:
+				_scroll.ensure_control_visible(row as Control)
 
 
 ## `go`: the next stop. Its Fly is the one amber button of the list.

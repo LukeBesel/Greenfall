@@ -452,7 +452,7 @@ func _build_orrery() -> void:
 		lab.no_depth_test = true
 		lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		lab.modulate = Color(0.85, 0.93, 1.0, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)
-		lab.position = Vector3(0, pr + 1.4, 0)
+		lab.position = Vector3(0, pr + 2.6, 0)
 		p.add_child(lab)
 		if bool(en["here"]):
 			var mark := MeshInstance3D.new()

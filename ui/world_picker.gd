@@ -34,7 +34,9 @@ func _ready() -> void:
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(sub)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 360)
+	var fit := func() -> void: scroll.custom_minimum_size.y = clampf(size.y - 210.0, 100.0, 460.0)  # Back stays on a low screen
+	resized.connect(fit)
+	fit.call()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
 	vb.add_child(scroll)
