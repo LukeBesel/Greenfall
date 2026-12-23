@@ -94,6 +94,7 @@ func add_bulbs(list: Array) -> void:
 		pmi.visibility_range_end_margin = StreetDressing.VIS_MARGIN
 		add_child(pmi)
 		_pool_mats.append(pmat)
+		_pools.append(pmi)
 		_last_sheen = -1.0
 		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m, pmat], "lights": [], "lamps": spots}])
 
@@ -105,6 +106,7 @@ const POOL_Y: float = 0.037  # 7 mm above the asphalt, below flattened packets a
 const OMNIS_Q: Array[int] = [2, 6, 12, 12]
 const OMNI_ENERGY: float = 2.4
 var _pool_mats: Array[ShaderMaterial] = []
+var _pools: Array[MultiMeshInstance3D] = []
 var _last_sheen: float = -1.0
 var _omnis: Array[OmniLight3D] = []
 var _omni_t: float = 0.0
@@ -151,6 +153,8 @@ func _process(delta: float) -> void:
 		_last_sheen = sheen
 		for m: ShaderMaterial in _pool_mats:
 			m.set_shader_parameter("night", sheen)
+		for p: MultiMeshInstance3D in _pools:
+			p.visible = sheen > 0.0  # by day they add black to the ground: a draw call each for nothing
 	var omnis: int = OMNIS_Q[clampi(Settings.quality, 0, 3)]
 	_omni_t -= delta
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null

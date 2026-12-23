@@ -209,6 +209,17 @@
    "confirm_1.wav",
    "confirm_2.wav",
    "confirm_3.wav"
+  ],
+  "lift_off_fails": [
+   "lift_off_fails_1.ogg"
+  ],
+  "engine_cough": [
+   "engine_cough_1.ogg",
+   "engine_cough_2.ogg",
+   "engine_cough_3.ogg"
+  ],
+  "hull_scrape": [
+   "hull_scrape_1.ogg"
   ]
  },
  "loops": [

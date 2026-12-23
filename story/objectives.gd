@@ -2976,6 +2976,8 @@ func _field_bench_pending() -> bool:
 ## [v6pace] The rocket's spot while Lumi is at another hub than home (the way home is a hop, not a
 ## walk), else null.
 func away_rocket() -> Variant:
+	if OrbitSites.grounded():
+		return null  # a wreck is no way home
 	var os_: OrbitSites = OrbitSites.of(world) if world else null
 	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or os_.rocket_spot == null or not os_.rocket_spot.visible:
 		return null
@@ -3360,7 +3362,7 @@ func home_pos() -> Variant:
 ## Pressing a bale in the field keeps the guide on the current block.
 func needs_home() -> bool:
 	var p: Patch = _patch()
-	if p == null:
+	if p == null or OrbitSites.grounded():  # Gantry Works has its own bin, scale and bench
 		return false
 	if not p.carried.is_empty() or (p.compartment and p.compartment.fill >= p.capacity() * 0.98 and Pace.dump_allowed()):
 		return true
@@ -3605,7 +3607,7 @@ static func arc_price(w: Node, key: String) -> Dictionary:
 		nf += 1 if os_.sm.built[i] != 0 else 0
 	if key == "rocket_tier" or nf + 2 > RocketTiers.hub_limit():
 		return (RocketTiers.next_def().get("cost", {}) as Dictionary).duplicate()
-	if key == "hubs_seen":  # the flight is free: the wake's price shows on the wake step, where it is paid
+	if key == "hubs_seen":  # the rocket's list shows the fare, and a short wallet still flies; the wake's price shows on the wake step
 		return {}
 	return Hub.far_cost(nf)
 
