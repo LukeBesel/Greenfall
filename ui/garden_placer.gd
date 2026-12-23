@@ -167,6 +167,7 @@ func close() -> void:
 	if _tiles:
 		_tiles.visible = false
 	var cam: Object = _cam()
+	cam.set("lens_view", false)  # its key works on the camera, also in here: Juno's button then only ended the lens
 	cam.set("target", _cam_target if is_instance_valid(_cam_target) else world.patch)
 	cam.set("distance", _cam_dist)
 	cam.set("pitch", _cam_pitch)
