@@ -155,13 +155,13 @@ void fragment() {
 	if (falling) {
 		// Filled shoreline to shoreline. Overlapping layers on different
 		// bearings break up the piles, dissolving before the horizon.
-		vec2 yard = n.xz * 80.0 + warp.xz * 1.75;
+		vec2 yard = n.xz * 190.0 + warp.xz * 4.0;
 		vec3 bank = mix(vec3(0.055, 0.054, 0.052), vec3(0.38, 0.27, 0.18), smoothstep(0.26, 0.7, fine1));
 		bank = mix(bank, junk, 0.23);
 		float cover = mix(0.4, 1.0, smoothstep(0.2, 0.65, fine1));
-		bank = mix(bank, salvage(bank, yard, fw * 80.0, 3.0), cover);
+		bank = mix(bank, salvage(bank, yard, fw * 190.0, 3.0), cover * 0.7);
 		yard = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * yard;
-		bank = salvage(bank, yard * 1.83 + 0.6, fw * 146.0, 18.0);
+		bank = mix(bank, salvage(bank, yard * 1.83 + 0.6, fw * 348.0, 18.0), 0.6);
 		col = mix(col, bank, (1.0 - green) * 0.89);
 	}
 
