@@ -630,7 +630,7 @@ func try_interact(p: Patch) -> void:
 		return
 	if near_bench():
 		var camp: Camp = w.get("camp")
-		if not Camp.bench_ok():
+		if not _bench_works():
 			if camp:
 				camp.repair_bench()
 			else:
@@ -657,6 +657,8 @@ func interact_prompt(p: Patch) -> String:
 	if sh and sh.nearby(p.global_position) >= 0:
 		return "shard"
 	if near_bench():
+		if _at_field_bench():
+			return tr("E   Open the workbench")
 		var camp: Camp = w.get("camp")
 		if camp:
 			return camp.bench_prompt()
@@ -1284,6 +1286,16 @@ func near_bench() -> bool:
 	return patch != null and patch.global_position.distance_to(bench_position()) < BENCH_RANGE
 
 
+## Whether bench_position() is a far base's own bench: it works from the day it is built.
+func _at_field_bench() -> bool:
+	return sites != null and sites.purpose != null and sites.purpose.bench_point() is Vector3
+
+
+## The bench Lumi is at: the landing yard's may still be broken, or not built (a later planet).
+func _bench_works() -> bool:
+	return _at_field_bench() or Camp.bench_ok()
+
+
 func _build_upgrades() -> void:
 	var up := UpgradesScreen.new()
 	up.fleet = w.get("fleet")
@@ -1299,7 +1311,7 @@ func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if pm.is_open or not (near_bench() or DevHooks.has("open")):
 		return
-	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
+	if not _bench_works() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
 		if camp:
 			camp.repair_bench()
