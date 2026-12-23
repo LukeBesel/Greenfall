@@ -40,7 +40,10 @@ func after_each() -> void:
 	Research.reload()
 	HubPlan.active_planet = _active
 	for site: int in _own_chains:
-		HubPlan.entry("ochre", site)["chain"] = _own_chains[site]
+		if _own_chains[site] == null:
+			HubPlan.entry("ochre", site).erase("chain")
+		else:
+			HubPlan.entry("ochre", site)["chain"] = _own_chains[site]
 	_own_chains.clear()
 	HubPlan.reload()
 
@@ -51,9 +54,8 @@ var _own_chains: Dictionary = {}
 
 func _plain_jobs(site: int) -> void:
 	var e: Dictionary = HubPlan.entry("ochre", site)
-	if e.has("chain"):
-		_own_chains[site] = e["chain"]
-		e.erase("chain")
+	_own_chains[site] = e.get("chain")
+	e["chain"] = [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}]  # HubPlan.chain adds the bin and the wake
 
 
 class LocalCrew extends HubPurpose:
@@ -406,6 +408,7 @@ func test_return_to_the_wheel_quotes_the_next_local_bill_after_the_last_hex() ->
 	CradleMode.profile.current = 1
 	PlanetCfg.current = "ochre"
 	HubPlan.active_planet = "ochre"
+	_plain_jobs(1)
 	GameState.flags = {"rocket_tier": 3}
 	var yard := _garden_row()
 	yard.planet = "ochre"

@@ -390,3 +390,13 @@ func test_a_find_at_another_base_is_known_by_its_base() -> void:
 	assert_eq(str(HubPlan.entry("ochre", 2)["name"]), "Spring Terraces")
 	GameState.flags["treasures"] = kept
 	GameState.orbit = orbit
+
+
+## The crews are what cleans a planet Lumi has left (robots stop when their base's ground is done).
+func test_every_later_base_gets_a_crew_of_its_own() -> void:
+	for e: Dictionary in HubPlan.entries("ochre"):
+		if HubPlan.is_home("ochre", int(e["site"])):
+			continue
+		var steps: Array = HubPlan.chain("ochre", int(e["site"]))
+		assert_true(steps.any(func(s: Dictionary) -> bool: return s.get("id", "") == "bot_bay"), "%s builds a Bot Bay" % e["name"])
+		assert_true(steps.any(func(s: Dictionary) -> bool: return s["do"] == "robot" and int(s["count"]) >= 1), "%s hires a robot" % e["name"])
