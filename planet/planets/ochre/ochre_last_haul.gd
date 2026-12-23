@@ -52,6 +52,7 @@ var _cargo: Array[Node3D] = []
 var _cab: Node3D
 var _fallen: Node3D
 var _busy: bool = false
+var _film_in: float = -1.0          # seconds until the last scene (-1: none is due)
 
 
 func setup(p_line: OchreLampLine) -> void:
@@ -265,6 +266,13 @@ func _process(delta: float) -> void:
 		_tend()
 	if truck != null:
 		_roll(delta)
+	if _film_in >= 0.0:
+		_film_in -= delta
+		if _film_in < 0.0:
+			if _may_film():
+				_farewell()
+			else:
+				_film_in = 0.3
 
 
 func _build_truck() -> void:
@@ -388,7 +396,7 @@ func _tend() -> void:
 					thing.add_child(_piece("glass" if part == "load_glass" else "pot", i))
 					_things["%s:%d" % [part, i]] = thing
 	if str(def.get("part")) == "garden" and not str(_state["garden"]).contains("0") and _things.has("garden:5") and not over and not _busy:
-		_farewell()  # the game was closed during the last scene
+		_end_soon()  # the game was closed during the last scene
 	if str(def.get("part")) == "garden" or str(_state["garden"]).contains("1") or over:
 		_tend_garden(use, str(def.get("part")) == "garden")
 
@@ -555,17 +563,32 @@ func _plant(i: int) -> void:
 	_show_cargo()
 	_save()
 	if bits.count("1") == PIECES:
-		_farewell()
+		_end_soon()
 	else:
 		GameState.stats["ochre_garden"] = bits.count("1")
 
 
+## The last plant stands a moment before the last scene.
+func _end_soon() -> void:
+	_busy = true
+	_film_in = 1.6
+
+
+## Not under an open screen: behind the pause menu the scene played out unseen, and the film's end then
+## left the HUD hidden for good. Not away from the garden either.
+func _may_film() -> bool:
+	var world: Node = line.get_parent()
+	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
+	if orbit != null and (orbit.any_screen_open() or (orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying)):
+		return false
+	var oh7: Variant = _on_stop(OH7)
+	return oh7 != null and (oh7 as Transform3D).origin.distance_to(line.land.focus.global_position) < 200.0 and not StoryScene.busy(world)
+
+
 ## The evening at the truck stop: OH-7, his garden and the lit road behind. The step is done when it ends.
 func _farewell() -> void:
-	_busy = true
 	var world: Node = line.get_parent()
 	var lines: Array = PlanetFiles.read("ochre", "story.json").get("load_42", [])
-	await get_tree().create_timer(1.6).timeout
 	var film := Cine.new()
 	film.world = world
 	add_child(film)

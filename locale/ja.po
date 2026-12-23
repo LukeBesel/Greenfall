@@ -848,39 +848,39 @@ msgstr "%s   すべての道を照らす"
 msgid "Sam's lamp line is whole."
 msgstr "サムのランプの道が、ひとつにつながった。"
 
-#: planet/planets/ochre/ochre_last_haul.gd:341
+#: planet/planets/ochre/ochre_last_haul.gd:349
 msgid "A crate fell off the truck."
 msgstr "トラックから箱がひとつ落ちた。"
 
-#: planet/planets/ochre/ochre_last_haul.gd:375
+#: planet/planets/ochre/ochre_last_haul.gd:383
 msgid "%s   answer OH-7"
 msgstr "%s   OH-7に応答する"
 
-#: planet/planets/ochre/ochre_last_haul.gd:386
+#: planet/planets/ochre/ochre_last_haul.gd:394
 msgid "%s   load the crate"
 msgstr "%s   箱を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:386
+#: planet/planets/ochre/ochre_last_haul.gd:394
 msgid "%s   load the plant"
 msgstr "%s   苗を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:438
+#: planet/planets/ochre/ochre_last_haul.gd:446
 msgid "%s   roll the stone aside"
 msgstr "%s   石を転がしてどかす"
 
-#: planet/planets/ochre/ochre_last_haul.gd:438
+#: planet/planets/ochre/ochre_last_haul.gd:446
 msgid "%s   open the gate"
 msgstr "%s   門を開ける"
 
-#: planet/planets/ochre/ochre_last_haul.gd:470
+#: planet/planets/ochre/ochre_last_haul.gd:478
 msgid "%s   put the crate back"
 msgstr "%s   箱を積み直す"
 
-#: planet/planets/ochre/ochre_last_haul.gd:535
+#: planet/planets/ochre/ochre_last_haul.gd:543
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:605
+#: planet/planets/ochre/ochre_last_haul.gd:628
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
@@ -4633,55 +4633,55 @@ msgstr "ビルダーの木箱"
 msgid "Curio Capsule"
 msgstr "珍品カプセル"
 
-#: systems/contracts.gd:370
+#: systems/contracts.gd:371
 msgid "A request ran out of time. No harm done; a new one will be posted soon."
 msgstr "依頼は時間切れ。だいじょうぶ、すぐに新しい依頼が来る。"
 
-#: systems/contracts.gd:374
+#: systems/contracts.gd:375
 msgid "Request complete: %s. Claim it at the workbench."
 msgstr "依頼達成：%s。作業台で受け取ろう。"
 
-#: systems/contracts.gd:374
+#: systems/contracts.gd:375
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "依頼を達成！作業台で報酬を受け取ろう。"
 
-#: systems/contracts.gd:408
+#: systems/contracts.gd:409
 msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "依頼ボードを作れるようになったよ：作業台の「アップグレード」タブ。"
 
-#: systems/contracts.gd:417
+#: systems/contracts.gd:418
 msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
 
-#: systems/contracts.gd:420
+#: systems/contracts.gd:421
 msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 msgstr "信号塔がCradle号の古い作業指示を拾うようになった。せっかくだから、片づけていこう。"
 
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr "依頼完了：%s。"
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:583
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーでロボットに塗ろう。"
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:586
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーで取り付けよう。"
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:590 systems/contracts.gd:609
 msgid "Requests reward: %s."
 msgstr "依頼の報酬：%s。"
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:617
 msgid "Unknown item"
 msgstr "不明なアイテム"
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:630
 msgid "Unlocks after %d requests"
 msgstr "依頼%d件で解放"
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:631 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"

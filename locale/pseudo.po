@@ -845,39 +845,39 @@ msgstr "[%s   ļîĝĥţ évéŕý ŕôàð ~~~~]"
 msgid "Sam's lamp line is whole."
 msgstr "[Šàm'š ļàmþ ļîñé îš ŵĥôļé. ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:341
+#: planet/planets/ochre/ochre_last_haul.gd:349
 msgid "A crate fell off the truck."
 msgstr "[À çŕàţé ƒéļļ ôƒƒ ţĥé ţŕûçķ. ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:375
+#: planet/planets/ochre/ochre_last_haul.gd:383
 msgid "%s   answer OH-7"
 msgstr "[%s   àñšŵéŕ ÔĤ-7 ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:386
+#: planet/planets/ochre/ochre_last_haul.gd:394
 msgid "%s   load the crate"
 msgstr "[%s   ļôàð ţĥé çŕàţé ~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:386
+#: planet/planets/ochre/ochre_last_haul.gd:394
 msgid "%s   load the plant"
 msgstr "[%s   ļôàð ţĥé þļàñţ ~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:438
+#: planet/planets/ochre/ochre_last_haul.gd:446
 msgid "%s   roll the stone aside"
 msgstr "[%s   ŕôļļ ţĥé šţôñé àšîðé ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:438
+#: planet/planets/ochre/ochre_last_haul.gd:446
 msgid "%s   open the gate"
 msgstr "[%s   ôþéñ ţĥé ĝàţé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:470
+#: planet/planets/ochre/ochre_last_haul.gd:478
 msgid "%s   put the crate back"
 msgstr "[%s   þûţ ţĥé çŕàţé bàçķ ~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:535
+#: planet/planets/ochre/ochre_last_haul.gd:543
 msgid "%s   plant it here"
 msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:605
+#: planet/planets/ochre/ochre_last_haul.gd:628
 msgid "Load 42: delivered."
 msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
 
@@ -4639,55 +4639,55 @@ msgstr "[Bûîļðéŕ Çŕàţé ~~]"
 msgid "Curio Capsule"
 msgstr "[Çûŕîô Çàþšûļé ~~]"
 
-#: systems/contracts.gd:370
+#: systems/contracts.gd:371
 msgid "A request ran out of time. No harm done; a new one will be posted soon."
 msgstr "[À ŕéqûéšţ ŕàñ ôûţ ôƒ ţîmé. Ñô ĥàŕm ðôñé; à ñéŵ ôñé ŵîļļ bé þôšţéð šôôñ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:374
+#: systems/contracts.gd:375
 msgid "Request complete: %s. Claim it at the workbench."
 msgstr "[Ŕéqûéšţ çômþļéţé: %s. Çļàîm îţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:374
+#: systems/contracts.gd:375
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "[Ŕéqûéšţš çômþļéţé. Çļàîm ýôûŕ ŕéŵàŕðš àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:408
+#: systems/contracts.gd:409
 msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "[Ýôû çàñ bûîļð ţĥé Ŕéqûéšţ Bôàŕð ñôŵ: ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:417
+#: systems/contracts.gd:418
 msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "[Ñéŵ àţ ţĥé ŵôŕķbéñçĥ: ţĥé Ŕéqûéšţš bôàŕð. Šmàļļ ĵôbš, ŕéàļ ŕéŵàŕðš. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:420
+#: systems/contracts.gd:421
 msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 msgstr "[Ţĥé šîĝñàļ ţôŵéŕ þîçķš ûþ ţĥé Çŕàðļé'š ôļð ŵôŕķ ôŕðéŕš ñôŵ. Ŵé màý àš ŵéļļ ðô ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr "[Ŕéqûéšţ ðôñé: %s. ~~~]"
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:583
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "[Ŕéqûéšţš ŕéŵàŕð: %s. Þàîñţ ýôûŕ ŕôbôţš ŵîţĥ îţ îñ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:586
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "[Ŕéqûéšţš ŕéŵàŕð: %s. Fîţ îţ îñ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~]"
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:590 systems/contracts.gd:609
 msgid "Requests reward: %s."
 msgstr "[Ŕéqûéšţš ŕéŵàŕð: %s. ~~~~]"
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:617
 msgid "Unknown item"
 msgstr "[Ûñķñôŵñ îţém ~]"
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:630
 msgid "Unlocks after %d requests"
 msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:631 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"
