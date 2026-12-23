@@ -675,7 +675,7 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
-			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+			if _is_wheel(event as InputEventMouseButton):
 				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
 				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
