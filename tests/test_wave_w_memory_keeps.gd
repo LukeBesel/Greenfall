@@ -52,3 +52,25 @@ func test_another_planet_makes_its_own_wrecks_ready() -> void:
 	var ready_now := await _made_ready([{"id": "small_lpg_tank", "count": 4}])
 	assert_has(ready_now, "small_lpg_tank")
 	assert_does_not_have(ready_now, "covered_car", "not among this planet's wrecks")
+
+
+func test_a_flight_lets_go_of_the_last_planets_machines() -> void:
+	var planet: String = OrbitPreload.planet
+	var held: Array[Resource] = OrbitPreload._held
+	var files: Dictionary = YardModels._files
+	OrbitPreload._held = []
+	YardModels._files = {}
+	var stay: Array = [YardModels.PATHS[0]] + YardModels.PLANET_PATHS["anvil"]
+	for path: String in stay + YardModels.PLANET_PATHS["ochre"]:
+		var r := Resource.new()
+		r.set_path_cache(path)
+		OrbitPreload._held.append(r)
+		YardModels._files[path] = {}
+	OrbitPreload.planet = "anvil"
+	OrbitPreload.start()
+	var paths: Array = OrbitPreload._held.map(func(r: Resource) -> String: return r.resource_path)
+	assert_eq(paths, stay, "Ochre's truck and excavator are not held on Anvil")
+	assert_eq(YardModels._files.keys(), stay, "nor are their meshes")
+	OrbitPreload.planet = planet
+	OrbitPreload._held = held
+	YardModels._files = files
