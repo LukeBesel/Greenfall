@@ -9,9 +9,7 @@ extends CanvasLayer
 ##                 above it the interact prompt and a contextual readout (hex %, part signal,
 ##                 carried bales) that only shows while relevant
 ##   bottom-left   one notification stack for toasts, achievements and story lines (ui/notify_stack.gd)
-##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes, Full mode, or
-##                 while Tab is held away from the workbench [onboard]
-##   left          the progress globe, on Tab away from the workbench (ui/progress_globe.gd)
+##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes or Full mode [onboard]
 ## Settings.hud_mode: FULL (no auto-fade), MINIMAL (default: extras fade after a few seconds without
 ## change), HIDDEN (only prompts and notifications).
 ## [hudpro] Every corner keeps HudReadable.SAFE from the screen edge and, on screens wider than
@@ -64,7 +62,6 @@ var _context: Label
 var _notify: NotifyStack
 var _hints: KeyHints  # [onboard] was a 12 px muted label
 var _goals_panel: GoalsPanel  # legacy name (same node as `goals`)
-var progress := ProgressGlobe.new()
 var _district_sig: String = ""
 var _district_idle: float = 0.0
 var _context_sig: String = ""
@@ -109,8 +106,6 @@ func _ready() -> void:
 	_build_bottom()
 	_build_notify()
 	_build_hints()
-	progress.hud = self
-	_safe.add_child(progress)
 	EventBus.compartment_changed.connect(_on_compartment)
 	EventBus.toast.connect(show_toast)
 	if lumi:
@@ -130,8 +125,6 @@ func _on_modal(open: bool) -> void:
 	# old interaction back on screen, including on that very first frame.
 	if not open:
 		_refresh_prompt()
-	else:
-		progress.shut()
 	_root.visible = not open
 
 
@@ -394,7 +387,7 @@ func guide_panels() -> Array[Rect2]:
 	if not is_node_ready():
 		return []
 	var panels: Array[Rect2] = [top_left_rect(), corner_rect()]
-	var controls: Array[Control] = [hotbar, _hints, _context, now_playing, progress]
+	var controls: Array[Control] = [hotbar, _hints, _context, now_playing]
 	# During radio the timed press draws its key and check without label text.
 	if _prompt.text != "" or _prompt.press_painter.is_valid():
 		controls.append(_prompt)
@@ -419,23 +412,6 @@ func guide_panels() -> Array[Rect2]:
 		if home.has_area():
 			panels.append(home)
 	return panels
-
-
-## What the bottom of the screen holds now, for the progress globe to stay above.
-func bottom_panels() -> Array[Rect2]:
-	var out: Array[Rect2] = [hotbar.get_global_rect()]
-	if now_playing.is_visible_in_tree():
-		out.append(now_playing.get_global_rect())
-	var radio := Subtitles.current
-	if is_instance_valid(radio) and not radio.hushed() and radio.pill().is_visible_in_tree():
-		out.append(radio.pill().get_global_rect())
-	return out
-
-
-## Tab away from the workbench: the progress globe, and the full key list for a few seconds as before.
-func toggle_progress() -> void:
-	if progress.press():
-		_hints.peek(3.0)
 
 
 func _apply_mode() -> void:

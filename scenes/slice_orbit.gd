@@ -1196,7 +1196,6 @@ func reseat_yard() -> void:
 # --- Hub and workbench (the start site) ---------------------------------------------------
 
 const BENCH_RANGE: float = 3.2
-const BENCH_CLOSE: float = 15.0  # in the yard: "move closer", not "head back"
 
 
 ## The base: hub.json levels, costs and scrubbers, logic only (the site prefab shows each level).
@@ -1246,19 +1245,10 @@ func _build_upgrades() -> void:
 	w.set("upgrades", up)
 
 
-## slice.gd's open_upgrades: only at the bench (Tab elsewhere shows the progress globe).
+## slice.gd's open_upgrades: only at the bench (E; Tab is the map).
 func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if pm.is_open:
-		return
-	if not near_bench() and not DevHooks.has("open"):
-		var hud := w.get("hud") as HUD
-		if hud:
-			hud.toggle_progress()
-		var pilot: Patch = w.get("patch")
-		if not GameState.flags.get("bench_hint_seen", false) and pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE:
-			GameState.flags["bench_hint_seen"] = true
-			EventBus.toast.emit(tr("Move closer to the workbench."), "info")
+	if pm.is_open or not (near_bench() or DevHooks.has("open")):
 		return
 	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
@@ -1406,14 +1396,11 @@ func unhandled_input(event: InputEvent) -> void:
 	# Keep pause and the flight's own skip available. Opening Command
 	# mid-hop took the chase camera and left movement off on landing.
 	if (sites and sites.hop and sites.hop.flying) or bool(w.get("launching")):
-		if event.is_action_pressed("open_command") or event.is_action_pressed("open_codex") or event.is_action_pressed("open_upgrades"):
+		if event.is_action_pressed("open_command") or event.is_action_pressed("open_codex"):
 			w.get_viewport().set_input_as_handled()
 			return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
-		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_upgrades"):
-		open_upgrades()
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("open_command"):
 		cam.view = "follow" if cam.view == "command" else "command"

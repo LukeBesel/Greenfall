@@ -88,7 +88,7 @@ func test_codex_key_does_nothing_under_the_map() -> void:
 	var so: SliceOrbit = _so()
 	var cx: CodexScreen = _world.get("codex")
 	await _tap("open_globe")
-	assert_true(so.layers.survey.is_open, "M opens the map")
+	assert_true(so.layers.survey.is_open, "Tab opens the map")
 	await _tap("open_codex")
 	assert_false(cx.is_open, "the Codex key does not open the Codex on top of the map")
 	assert_true(so.layers.survey.is_open, "the map is still open")
@@ -101,7 +101,7 @@ func test_command_view_key_does_nothing_under_the_map() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
 	await _tap("open_globe")
-	assert_true(so.layers.survey.is_open, "M opens the map")
+	assert_true(so.layers.survey.is_open, "Tab opens the map")
 	await _tap("open_command")
 	assert_eq(so.cam.view, "follow", "the Command view key does not switch the camera under the map")
 	await _close_all()
@@ -139,69 +139,35 @@ func test_the_keys_still_work_in_play() -> void:
 	await _close_all()
 
 
-func test_tab_shows_the_progress_globe_and_play_goes_on() -> void:
+## Lucas, 22 Dec: the map is on Tab, and it says how much of the whole planet is left.
+func test_tab_opens_and_shuts_the_map_even_at_the_workbench() -> void:
 	await _close_all()
 	var so := _so()
+	var map := so.layers.survey
 	var pilot: Patch = _world.get("patch")
 	var spot := pilot.global_position
-	var panel := (_world.get("hud") as HUD).progress
-	pilot.global_position = spot + (so.globe.grid.centers[0] - spot.normalized()).slide(spot.normalized()).normalized() * 12.0
-	assert_false(so.near_bench())
-	await _tap("open_upgrades")
-	assert_true(panel.is_open, "a tap opens it")
-	assert_false(so.any_screen_open(), "it is not a screen: nothing stops")
-	assert_true(pilot.input.enabled and not get_tree().paused)
-	assert_false(_world.upgrades.is_open)
-	var t0 := Time.get_ticks_msec()
-	while not panel.sheet.ready() and Time.get_ticks_msec() - t0 < 60000:
-		await get_tree().process_frame
-	assert_true(panel.sheet.ready(), "the globe's pictures arrive")
-	gut.p("full count on its thread: %.0f ms" % (panel.sheet.last_us / 1000.0))
-	# The same numbers as the map on M.
-	so.layers.survey._refresh_progress()
-	assert_string_contains(so.layers.survey._pct.text, str(so.layers.survey.reading().area.pct))
-	assert_eq((panel._rows[0].value as Label).text, so.layers.survey._pct.text)
-	assert_string_contains(so.layers.survey._areas_lbl.text, str(so.layers.survey.reading().planet.pct))
-	assert_string_contains((panel._rows[1].value as Label).text, str(so.layers.survey.reading().planet.pct))
-	# Cleaning a hex lights it.
-	var cells := so.globe.cells
-	var shell := so.layers.survey.shell
-	var cell := -1
-	for c: int in so.globe.site_manager.regions[0]:
-		if cells.is_dirty(c) and not (cells.flags[c] & SphereCells.F_HUB):
-			cell = c
-			break
-	var before := panel.sheet.share_of(shell.owner_of(cell))
-	assert_almost_eq(before.b, 1.0, 0.5, "the start area counts")
-	assert_gt(before.g, 0.0, "and is the area Lumi is in")
-	var junk := cells.junk[cell]
-	cells.junk[cell] = 0.0
-	cells.cell_changed.emit(cell)
-	panel.sheet.sync()
-	assert_gt(panel.sheet.share_of(shell.owner_of(cell)).r, before.r)
-	cells.junk[cell] = junk
-	cells.cell_changed.emit(cell)
-	panel.sheet.sync()
-	await _tap("open_upgrades")
-	assert_false(panel.is_open, "a second tap shuts it")
-	assert_false(cells.cell_changed.is_connected(panel.sheet._on_cell), "shut, it follows nothing")
+	pilot.global_position = so.bench_position()
 	await get_tree().physics_frame
-	_key("open_upgrades", true)
-	await get_tree().create_timer(0.7).timeout
-	assert_true(panel.is_open, "held, it stays")
-	_key("open_upgrades", false)
-	await get_tree().create_timer(0.2).timeout
-	assert_false(panel.is_open, "let go, it shuts")
-	await _tap("open_upgrades")
-	assert_true(panel.is_open)
+	assert_true(so.near_bench())
 	await _tap("open_globe")
-	assert_false(panel.is_open, "a full screen takes over")
-	await _close_all()
-	await _tap("open_upgrades")
-	await _tap("open_command")
-	assert_false(panel.is_open, "so does the Command view")
-	await _close_all()
+	assert_true(map.is_open, "Tab is the map at the bench too; E is the bench")
+	assert_false(_world.upgrades.is_open)
+	map._find_btn.grab_focus()  # Tab would move on from a focused button
+	var counts := so.globe.site_manager.live_counts()
+	assert_string_contains(map._world_left.text, GlobeView._num(counts.y - counts.x))
+	assert_string_contains(map._world_pct.text, HUD.fmt_small_pct(100.0 * counts.x / counts.y))
+	assert_true(map._world_row.is_visible_in_tree() and map._world_left.is_visible_in_tree())
+	await _tap("open_globe")
+	assert_false(map.is_open)
+	so.open_upgrades()
+	if not _world.upgrades.is_open:  # the first use mends the bench
+		so.open_upgrades()
+	if _world.upgrades.is_open:
+		await _tap("open_globe")
+		assert_false(_world.upgrades.is_open, "Tab still shuts the workbench")
+		assert_false(map.is_open, "and the same press opens nothing else")
 	pilot.global_position = spot
+	await _close_all()
 
 
 func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> void:
@@ -209,22 +175,23 @@ func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> voi
 	var so := _so()
 	var cmd := _world.get_node("SphereCommand") as SphereCommand
 	await _tap("open_command")
-	GameState.flags.erase("bench_hint_seen")
-	await _tap("open_upgrades")  # physical Tab, as bound by default
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Tab belongs to the job selector")
+	await _tap("open_globe")  # physical Tab, as bound by default
+	assert_false(so.layers.survey.is_open, "Tab belongs to the job selector")
 	var y := InputEventJoypadButton.new()
 	y.button_index = JOY_BUTTON_Y
 	for down: bool in [true, false]:
 		y.pressed = down
 		get_viewport().push_input(y, true)
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Y does not also ask for a workbench")
+	assert_false(so.layers.survey.is_open, "Y does not also open the map")
 	assert_true(cmd.using_pad)
 	var a := InputEventJoypadButton.new()
 	a.button_index = JOY_BUTTON_A
 	a.pressed = true
 	get_viewport().push_input(a, true)
 	assert_eq(cmd._pad_paint, 1)
-	await _tap("open_globe")
+	so.layers.open_survey()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	assert_true(so.layers.survey.is_open)
 	assert_eq(cmd._pad_paint, 0, "opening the map ends the held brush")
 	assert_false(cmd.overlay.visible)
@@ -261,7 +228,7 @@ func test_junos_live_receiver_blocks_gameplay_keys_and_releases_the_player() -> 
 	var clock := float(_world._t)
 	await _tap("open_codex")
 	await _tap("open_command")
-	await _tap("open_upgrades")
+	await _tap("open_globe")
 	assert_true(picker.is_open)
 	assert_gt(float(_world._t), clock, "The actual world advances behind the settings")
 	assert_false(_world.codex.is_open)

@@ -1,8 +1,7 @@
 class_name KeyHints
 extends PanelContainer
-## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   B  command ..."), large
-## enough to read over any scene. Visible by default. Hold Tab away from the
-## workbench to peek even when disabled. Pause also shows the full list.
+## [onboard] The key-hint strip: a soft dark pill with key caps ("Tab  map   B  command ..."), large
+## enough to read over any scene. Visible by default. Pause shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
 ## the pad family's buttons; the goals on a pad are "hold View" with a fill). An action with no
 ## binding on the device in use is left out (photo mode on a pad: it is in the pause menu). It
@@ -19,7 +18,7 @@ const KEY_PX: int = 13
 const SHORT: Array = [["open_globe", "map"], ["lens_view", "lens"], ["toggle_goals", "goals"]]
 const FULL: Array = [
 	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
-	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
+	["tool_scoop", "tools"], ["open_globe", "map"],
 	["open_command", "Juno"], ["lens_view", "lens"], ["toggle_goals", "goals"], ["photo_mode", "photo"],
 ]
 # l10n:end
@@ -29,7 +28,7 @@ const FULL: Array = [
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
 	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
-		tr("workbench"), tr("photo"), tr("jump"), tr("progress")]
+		tr("photo"), tr("jump")]
 
 var mode: int = Mode.HUD
 var world: Node
@@ -95,11 +94,6 @@ func _on_settings() -> void:
 		_rebuild()
 
 
-## Show the full list for a few seconds (Tab tapped away from the workbench).
-func peek(seconds: float = 3.0) -> void:
-	_peek = maxf(_peek, seconds)
-
-
 ## Pure: should the HUD strip show?
 static func want_shown(hud_mode: int, enabled: bool, peeking: bool) -> bool:
 	return peeking or (enabled and hud_mode != Settings.HudMode.HIDDEN)
@@ -141,9 +135,6 @@ func _glyph_actions(action: String) -> Array[String]:
 
 func _name_of(it: Array) -> String:
 	var label := tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
-	# The one key opens the workbench beside it and the progress globe anywhere else.
-	if it[0] == "open_upgrades":
-		return tr("progress") if mode == Mode.HUD else "%s / %s" % [tr("progress"), label]
 	# Map and Goals share one button on a pad. Make the distinction
 	# legible before the player presses it, including in the pause menu.
 	if it[0] == PadHold.LONG_ACTION and Settings.last_input_pad:
@@ -282,10 +273,8 @@ func _process(delta: float) -> void:
 		visible = false
 		return
 	_peek = maxf(0.0, _peek - delta)
-	if DevHooks.has("hints-full"):  # dev: the held-Tab list (shots)
+	if DevHooks.has("hints-full"):  # dev: the full list (shots)
 		_peek = 1.0
-	if Input.is_action_pressed("open_upgrades") and not _bench_or_modal():
-		_peek = maxf(_peek, 0.3)
 	var peeking: bool = _peek > 0.0
 	if peeking != _full:
 		_full = peeking
@@ -301,11 +290,3 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and mode == Mode.HUD:
 		_alpha = 0.0
 		visible = false
-
-
-func _bench_or_modal() -> bool:
-	if world == null:
-		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
-		return true
-	return world.has_method("near_bench") and bool(world.call("near_bench"))

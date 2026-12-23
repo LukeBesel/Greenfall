@@ -280,10 +280,17 @@ static func _toggle_goals() -> void:
 	if not _pad:
 		await _tap("toggle_goals")
 		return
-	_send(PadHold.SHORT_ACTION, true)
+	_hold_view(true)
 	await _secs(PadHold.HOLD_S + 0.25)
-	_send(PadHold.SHORT_ACTION, false)
+	_hold_view(false)
 	await _frames(6)
+
+
+static func _hold_view(down: bool) -> void:
+	var e := PadHold.button().duplicate() as InputEventJoypadButton
+	e.pressed = down
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
 
 
 ## Test the bindings on the device that actually moves Lumi.
@@ -294,7 +301,7 @@ static func _key_strip() -> void:
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
 		var hold := _pad and action == PadHold.LONG_ACTION
-		var ev := _event(PadHold.SHORT_ACTION if hold else action)
+		var ev := PadHold.button() if hold else _event(action)
 		var key := ""
 		if _pad and ev != null:
 			key = PadGlyphs.event_name(ev)
@@ -1814,9 +1821,9 @@ static func _close_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if not scr.is_open:
 		return
-	await _tap("open_upgrades")  # Tab on the keyboard, Y on a pad
+	await _tap("open_globe")  # Tab on the keyboard, Y on a pad
 	await _secs(0.6)
-	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_upgrades"))
+	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
 static func _ld(site: int = -1) -> ListDetail:
@@ -1889,9 +1896,9 @@ static func _close_bay(site: int = -1) -> void:
 	var bay: BotBay = BotBay.of(_w, str(site)) if site >= 0 else BotBay.of(_w)
 	if bay == null or not bay.is_open():
 		return
-	await _tap("open_upgrades")
+	await _tap("open_globe")
 	await _secs(0.6)
-	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_upgrades"))
+	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
 static func _sel(ld: ListDetail) -> String:

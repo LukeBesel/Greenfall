@@ -67,7 +67,7 @@ static func has_binding(p_action: String, use_pad: bool) -> bool:
 	if p_action.begins_with("#"):
 		return use_pad
 	if p_action == PadHold.LONG_ACTION and use_pad:
-		return Settings.binding(PadHold.SHORT_ACTION, true) != null
+		return PadHold.button() != null
 	return Settings.binding(p_action, use_pad) != null
 
 
@@ -88,7 +88,7 @@ static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 		jb.button_index = int(p_action.substr(1)) as JoyButton
 		return PadGlyphs.badge(jb)
 	if p_action == PadHold.LONG_ACTION and use_pad:  # [orbD] the goals on a pad: hold the map button
-		var mb: InputEvent = Settings.binding(PadHold.SHORT_ACTION, true)
+		var mb: InputEvent = PadHold.button()
 		if mb:
 			var hs: Dictionary = PadGlyphs.badge(mb)
 			hs["hold"] = true

@@ -286,7 +286,7 @@ func _map_area(sm: SiteManager, i: int, plan: bool, here: bool, announced := fal
 		kind = "asleep"
 	var nm := HubPlan.hub_name(sm.planet_id, i) if plan else tr("Base %d") % (i + 1)
 	var counted := sm.all_regions_count() or (i < sm.built.size() and sm.built[i] != 0)
-	return {"name": "?" if kind == "locked" else nm, "ok": rc.x, "n": rc.y, "kind": kind, "here": here, "counted": counted, "site": i}
+	return {"name": "?" if kind == "locked" else nm, "ok": rc.x, "n": rc.y, "kind": kind, "here": here, "counted": counted}
 
 
 ## The map has room for the main route. Extra bases still contribute to
@@ -341,6 +341,10 @@ func open_survey() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_globe") and not survey.is_open:
+		# In the Command view Tab and Y are the next job (robots/sphere/sphere_command.gd).
+		if so.cam.view == "command" and ((event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_TAB) \
+				or (event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == JOY_BUTTON_Y)):
+			return
 		open_survey()
 		get_viewport().set_input_as_handled()
 

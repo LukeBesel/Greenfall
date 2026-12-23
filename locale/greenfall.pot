@@ -129,14 +129,10 @@ msgid "Tool: water"
 msgstr ""
 
 #: autoload/Settings.gd:19
-msgid "Progress / workbench"
-msgstr ""
-
-#: autoload/Settings.gd:19
 msgid "Command view"
 msgstr ""
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:218
+#: autoload/Settings.gd:19 ui/globe_view.gd:224
 msgid "Map"
 msgstr ""
 
@@ -234,79 +230,79 @@ msgstr ""
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:796
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:797
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:798
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:799
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:800
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:801
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:803 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:808
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:808
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:809
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:809
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:810
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:810
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:811
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:811
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:848
 msgid "Right-click"
 msgstr ""
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:852
 msgid "Bale"
 msgstr ""
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:853
 msgid "%s or %s"
 msgstr ""
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:863 tools/walk_opening.gd:310
 msgid "hold %s"
 msgstr ""
 
@@ -558,7 +554,7 @@ msgstr ""
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr ""
 
-#: core/pace.gd:401 tools/walk_opening.gd:523
+#: core/pace.gd:401 tools/walk_opening.gd:530
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr ""
 
@@ -1017,7 +1013,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:791 ui/system_map.gd:917
+#: ui/globe_view.gd:822 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr ""
 
@@ -1025,7 +1021,7 @@ msgstr ""
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:542 ui/hud.gd:514
+#: planet/sites/hub_purpose.gd:542 ui/hud.gd:490
 msgid "%s   %s%% CLEAN"
 msgstr ""
 
@@ -1041,7 +1037,7 @@ msgstr ""
 msgid "100% restored"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:782
+#: planet/sites/hub_purpose.gd:1028
 msgid "%s · Base areas · %s%% clean"
 msgstr ""
 
@@ -1081,7 +1077,7 @@ msgstr ""
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:530 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:551 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -1390,7 +1386,7 @@ msgstr ""
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:677
+#: ui/bench_bots.gd:398 ui/globe_view.gd:698
 msgid "Not enough %s"
 msgstr ""
 
@@ -1795,12 +1791,12 @@ msgstr ""
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:774 ui/globe_view.gd:784
-#: ui/progress_globe.gd:206 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:793 ui/globe_view.gd:805
+#: ui/globe_view.gd:815 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:775
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:806
 msgid "%s of %s hexes"
 msgstr ""
 
@@ -1812,15 +1808,15 @@ msgstr ""
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:790
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:821
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:251
+#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:272
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:668
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:267 ui/hud.gd:644
 #: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
@@ -2150,15 +2146,11 @@ msgstr ""
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:814
+#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:790
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1261
-msgid "Move closer to the workbench."
-msgstr ""
-
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1351 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2219,7 +2211,7 @@ msgstr ""
 msgid "%dh %02dm"
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:978 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:987 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr ""
 
@@ -2731,7 +2723,7 @@ msgid "Fly to %s"
 msgstr ""
 
 #: story/objectives.gd:387 story/objectives.gd:673 story/objectives.gd:1525
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:315 ui/locker_editors.gd:318
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr ""
@@ -3001,7 +2993,7 @@ msgstr ""
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1366
+#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1373
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
@@ -3102,7 +3094,7 @@ msgstr ""
 msgid "A memory shard lay under the trash."
 msgstr ""
 
-#: story/signal_tower.gd:36 ui/hud.gd:561
+#: story/signal_tower.gd:36 ui/hud.gd:537
 msgid "WREN SIGNAL   %d%%"
 msgstr ""
 
@@ -3194,7 +3186,7 @@ msgstr ""
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr ""
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:377 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:384 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr ""
 
@@ -3541,7 +3533,7 @@ msgid "Unlocks after %d requests"
 msgstr ""
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:931 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:940 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr ""
@@ -4464,7 +4456,7 @@ msgid "by %s, from %s"
 msgstr ""
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
-#: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
+#: ui/glim_bench.gd:13 ui/key_hints.gd:22 ui/key_hints.gd:30
 #: ui/locker_panel.gd:268 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr ""
@@ -4509,7 +4501,7 @@ msgstr ""
 msgid "Your map pin stays put."
 msgstr ""
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
+#: systems/camp/bot_bay.gd:105 ui/hud.gd:780
 msgid "E   open the Bot Bay"
 msgstr ""
 
@@ -5012,7 +5004,7 @@ msgid "Machines"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:459
+#: tools/walk_opening.gd:1179 tools/walk_pad.gd:573 ui/main_menu.gd:459
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr ""
@@ -5075,15 +5067,15 @@ msgstr ""
 msgid "Build the drive"
 msgstr ""
 
-#: tools/walk_map.gd:80 ui/hud.gd:639
+#: tools/walk_map.gd:80 ui/hud.gd:615
 msgid "%s  BASE"
 msgstr ""
 
-#: tools/walk_opening.gd:393 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:400 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:482
+#: tools/walk_opening.gd:554 ui/objective_card.gd:482
 msgid "Optional bench upgrades"
 msgstr ""
 
@@ -5204,7 +5196,7 @@ msgstr ""
 msgid "The Cradle has to come home first."
 msgstr ""
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
+#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:564
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr ""
@@ -5390,7 +5382,7 @@ msgstr ""
 msgid "Build next"
 msgstr ""
 
-#: ui/bench_bots.gd:520 ui/globe_view.gd:218 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:520 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr ""
@@ -5438,7 +5430,7 @@ msgstr ""
 msgid "You’ll need %s to refill the reserve."
 msgstr ""
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:780
+#: ui/bench_bots.gd:761 ui/globe_view.gd:811
 msgid "This base"
 msgstr ""
 
@@ -6645,7 +6637,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1296
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305
 msgid "%s  close"
 msgstr ""
 
@@ -6752,117 +6744,123 @@ msgstr ""
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr ""
 
-#: ui/globe_view.gd:246 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:267 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr ""
 
-#: ui/globe_view.gd:246
+#: ui/globe_view.gd:267
 msgid "Green"
 msgstr ""
 
-#: ui/globe_view.gd:251
+#: ui/globe_view.gd:272
 msgid "In progress"
 msgstr ""
 
-#: ui/globe_view.gd:251 ui/globe_view.gd:263 ui/system_map.gd:806
+#: ui/globe_view.gd:272 ui/globe_view.gd:284 ui/system_map.gd:806
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr ""
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:282
 msgid "Not cleaned yet"
 msgstr ""
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:282
 msgid "Cleaned"
 msgstr ""
 
-#: ui/globe_view.gd:262
+#: ui/globe_view.gd:283
 msgid "Greening"
 msgstr ""
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:283 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr ""
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:283 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr ""
 
-#: ui/globe_view.gd:263
+#: ui/globe_view.gd:284
 msgid "Cities"
 msgstr ""
 
-#: ui/globe_view.gd:264
+#: ui/globe_view.gd:285
 msgid "Bases"
 msgstr ""
 
-#: ui/globe_view.gd:279 ui/late_menu.gd:22
+#: ui/globe_view.gd:300 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr ""
 
-#: ui/globe_view.gd:294
+#: ui/globe_view.gd:315
 msgid "Travel between bases"
 msgstr ""
 
-#: ui/globe_view.gd:319
+#: ui/globe_view.gd:340
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:326 ui/globe_view.gd:1303
+#: ui/globe_view.gd:347 ui/globe_view.gd:1312
 msgid "Find Lumi"
 msgstr ""
 
-#: ui/globe_view.gd:540
+#: ui/globe_view.gd:561
 msgid "%d sectors away"
 msgstr ""
 
-#: ui/globe_view.gd:711
+#: ui/globe_view.gd:732
 msgid "%s HEXES CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:734
 msgid "Map made %s ago%s"
 msgstr ""
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:734
 msgid "   ·   OUTDATED"
 msgstr ""
 
-#: ui/globe_view.gd:714
+#: ui/globe_view.gd:735
 msgid "New map      %s"
 msgstr ""
 
-#: ui/globe_view.gd:736
+#: ui/globe_view.gd:757
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr ""
 
-#: ui/globe_view.gd:767 ui/globe_view.gd:785 ui/system_map.gd:925
+#: ui/globe_view.gd:795
+msgid "%s hex left"
+msgid_plural "%s hexes left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/globe_view.gd:796 ui/globe_view.gd:816 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
-#: ui/globe_view.gd:811
+#: ui/globe_view.gd:842
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:960
+#: ui/globe_view.gd:969
 msgid "of the ground around your bases is clean"
 msgstr ""
 
-#: ui/globe_view.gd:962
+#: ui/globe_view.gd:971
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1292
+#: ui/globe_view.gd:1301
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr ""
 
-#: ui/globe_view.gd:1293
+#: ui/globe_view.gd:1302
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr ""
 
-#: ui/globe_view.gd:1302
+#: ui/globe_view.gd:1311
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
@@ -6984,108 +6982,100 @@ msgstr ""
 msgid "All built"
 msgstr ""
 
-#: ui/hud.gd:118
+#: ui/hud.gd:113
 msgid "Lumi reached level %d%s"
 msgstr ""
 
-#: ui/hud.gd:229
+#: ui/hud.gd:222
 msgid "OLD TOWN   0%"
 msgstr ""
 
-#: ui/hud.gd:632
+#: ui/hud.gd:608
 msgid "HEX  %d%% CLEAN"
 msgstr ""
 
-#: ui/hud.gd:659
+#: ui/hud.gd:635
 msgid "CARRYING %d/%d"
 msgstr ""
 
-#: ui/hud.gd:751
+#: ui/hud.gd:727
 msgid "HEX  CLEAN"
 msgstr ""
 
-#: ui/hud.gd:755
+#: ui/hud.gd:731
 msgid "HEX  %s"
 msgstr ""
 
-#: ui/hud.gd:758
+#: ui/hud.gd:734
 msgid "  SUSTAIN %d%%"
 msgstr ""
 
-#: ui/hud.gd:760
+#: ui/hud.gd:736
 msgid "  THIRSTY"
 msgstr ""
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:848
+#: ui/hud.gd:824
 msgid "%s   pick up bale"
 msgstr ""
 
-#: ui/hud.gd:849
+#: ui/hud.gd:825
 msgid "%s   read memory shard"
 msgstr ""
 
-#: ui/hud.gd:850
+#: ui/hud.gd:826
 msgid "%s   pick up the seed tin"
 msgstr ""
 
-#: ui/hud.gd:851
+#: ui/hud.gd:827
 msgid "%s   set bale down"
 msgstr ""
 
-#: ui/hud.gd:852
+#: ui/hud.gd:828
 msgid "%s   workbench"
 msgstr ""
 
-#: ui/key_hints.gd:21
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "map"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "lens"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "goals"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "scoop"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "use"
 msgstr ""
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "drop"
 msgstr ""
 
-#: ui/key_hints.gd:32
-msgid "workbench"
-msgstr ""
-
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:31
 msgid "photo"
 msgstr ""
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:31
 msgid "jump"
 msgstr ""
 
-#: ui/key_hints.gd:32 ui/key_hints.gd:146
-msgid "progress"
-msgstr ""
-
-#: ui/key_hints.gd:143
+#: ui/key_hints.gd:137
 msgid "tools"
 msgstr ""
 
-#: ui/key_hints.gd:150 ui/settings_panel.gd:535
+#: ui/key_hints.gd:141 ui/settings_panel.gd:535
 msgid "Hold"
 msgstr ""
 

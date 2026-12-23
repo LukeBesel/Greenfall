@@ -3,8 +3,8 @@ extends Node
 ## [orbD] Long-press on the pad's map button (View / Back by default): a short press opens the
 ## globe map as before; holding it HOLD_S toggles the goal tracker ("toggle_goals"), so the goals
 ## work on any pad, Xbox included (every standard button already has a job).
-## It intercepts the joypad button bound to "open_globe" (whatever it is rebound to) before any
-## other node sees it, and re-sends the right action as an InputEventAction. Keyboard M and the
+## It intercepts the last joypad button bound to "open_globe" (button()) before any
+## other node sees it, and re-sends the right action as an InputEventAction. The keyboard and the
 ## other toggle_goals bindings (G, touchpad, paddle 1) are untouched.
 ## It keeps itself the root's last child, so its _input runs first (input goes last child first).
 ## [prompts] It also keeps the hold's progress for the prompts (progress(): the goals glyph fills
@@ -55,7 +55,17 @@ static func install(tree: SceneTree) -> void:
 
 ## True for a pad button event that is bound to the map action.
 static func is_hold_button(event: InputEvent) -> bool:
-	return event is InputEventJoypadButton and InputMap.has_action(SHORT_ACTION) and event.is_action(SHORT_ACTION, true)
+	return event is InputEventJoypadButton and Settings.same_event(event, button())
+
+
+## The pad button that does both: the map's last one (View; Y opens the map at once), or null.
+static func button() -> InputEvent:
+	var out: InputEvent = null
+	if InputMap.has_action(SHORT_ACTION):
+		for ev: InputEvent in InputMap.action_get_events(SHORT_ACTION):
+			if ev is InputEventJoypadButton:
+				out = ev
+	return out
 
 
 func _ready() -> void:

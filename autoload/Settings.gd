@@ -16,7 +16,7 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_upgrades", "Progress / workbench"], ["open_command", "Command view"], ["open_globe", "Map"],
+	["open_command", "Command view"], ["open_globe", "Map"],
 	["lens_view", "Lens view"], ["open_codex", "Codex"], ["pause", "Pause"],
 	["toggle_goals", "Show more goals"],  # [hud]
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
@@ -296,12 +296,11 @@ func _register_default_actions() -> void:
 		"cube": [_mouse(MOUSE_BUTTON_RIGHT), _key(KEY_C), _joy(JOY_BUTTON_X)],
 		"interact": [_key(KEY_E), _joy(JOY_BUTTON_A)],
 		"drop": [_key(KEY_Q), _joy(JOY_BUTTON_B)],
-		"open_upgrades": [_key(KEY_TAB), _key(KEY_U), _joy(JOY_BUTTON_Y)],
 		"pause": [_key(KEY_ESCAPE), _joy(JOY_BUTTON_START)],
 		"zoom_in": [_mouse(MOUSE_BUTTON_WHEEL_UP), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"zoom_out": [_mouse(MOUSE_BUTTON_WHEEL_DOWN), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
-		"open_globe": [_key(KEY_M), _joy(JOY_BUTTON_BACK)],
+		"open_globe": [_key(KEY_TAB), _joy(JOY_BUTTON_Y), _joy(JOY_BUTTON_BACK)],  # Lucas, 22 Dec: the map is on Tab (it was M); the key also shuts the bench screens
 		"open_command": [_key(KEY_B), _joy(JOY_BUTTON_DPAD_DOWN)],
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
@@ -859,7 +858,7 @@ func bale_prompt(touch: bool = DisplayServer.is_touchscreen_available() or OS.ha
 ## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
 func glyph(action: String) -> String:
 	if action == PadHold.LONG_ACTION and last_input_pad:  # [orbD] on a pad the goals are "hold View"
-		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
+		var mb: InputEvent = PadHold.button()
 		if mb and is_pad_event(mb):
 			return tr("hold %s") % PadGlyphs.event_name(mb)
 	var ev := prompt_binding(action, last_input_pad)

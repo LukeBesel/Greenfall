@@ -711,7 +711,7 @@ static func _axis(axis: JoyAxis, value: float) -> void:
 
 ## View held for `s` seconds of real time (ui/pad_hold.gd counts process time), then let go.
 static func _hold_view(s: float) -> void:
-	var ev: InputEvent = Settings.binding("open_globe", true)
+	var ev := PadHold.button()
 	if not (ev is InputEventJoypadButton):
 		_check(false, "no pad button on the map action")
 		return

@@ -155,11 +155,6 @@ func owner_of(fine_cell: int) -> int:
 	return _owner[fine_cell]
 
 
-## The fine cells under big hex c.
-func members_of(c: int) -> PackedInt32Array:
-	return _members.slice(_start[c], _start[c + 1])
-
-
 func _aggregate(c: int) -> void:
 	# [orbE] Load time: local packed arrays and a fixed vote array (no Dictionary, no per-cell
 	# property lookups): the first pass over Anvil's 655k cells was ~2 s. Same results.

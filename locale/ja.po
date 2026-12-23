@@ -130,14 +130,10 @@ msgid "Tool: water"
 msgstr "ツール：水やり"
 
 #: autoload/Settings.gd:19
-msgid "Progress / workbench"
-msgstr "進行状況 / 作業台"
-
-#: autoload/Settings.gd:19
 msgid "Command view"
 msgstr "指揮ビュー"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:218
+#: autoload/Settings.gd:19 ui/globe_view.gd:224
 msgid "Map"
 msgstr "マップ"
 
@@ -235,79 +231,79 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:796
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:797
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:798
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:799
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:800
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:801
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:803 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:808
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:808
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:809
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:809
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:810
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:810
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:811
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:811
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:848
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:852
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:853
 msgid "%s or %s"
 msgstr "%s または %s"
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:863 tools/walk_opening.gd:310
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -559,7 +555,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:401 tools/walk_opening.gd:523
+#: core/pace.gd:401 tools/walk_opening.gd:530
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "もうバラのゴミは入れられないよ。[%s] でベールを作って、はかりにのせよう。"
 
@@ -1016,7 +1012,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:791 ui/system_map.gd:917
+#: ui/globe_view.gd:822 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地が清掃済み"
 
@@ -1024,7 +1020,7 @@ msgstr "%d / %d 基地が清掃済み"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:542 ui/hud.gd:514
+#: planet/sites/hub_purpose.gd:542 ui/hud.gd:490
 msgid "%s   %s%% CLEAN"
 msgstr "%s   清掃率 %s%%"
 
@@ -1040,7 +1036,7 @@ msgstr "基地%dか所がすべてそろった。ロケットでドライブを�
 msgid "100% restored"
 msgstr "再生率100%"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:782
+#: planet/sites/hub_purpose.gd:1028
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周辺 · %s%%清掃済み"
 
@@ -1080,7 +1076,7 @@ msgstr "次の目的地"
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:530 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:551 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1393,7 +1389,7 @@ msgstr "パーツが足りない"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:677
+#: ui/bench_bots.gd:398 ui/globe_view.gd:698
 msgid "Not enough %s"
 msgstr "%sが足りない"
 
@@ -1796,12 +1792,12 @@ msgstr "%sを押し込んで最寄りのロボットを送る"
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:774 ui/globe_view.gd:784
-#: ui/progress_globe.gd:206 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:793 ui/globe_view.gd:805
+#: ui/globe_view.gd:815 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "清掃率 %s%%"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:775
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:806
 msgid "%s of %s hexes"
 msgstr "%s / %s ヘックス"
 
@@ -1813,15 +1809,15 @@ msgstr "%s · 目標：清掃率%d%%"
 msgid "Goal area"
 msgstr "目標エリア"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:790
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:821
 msgid "Base areas"
 msgstr "基地周辺"
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:251
+#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:272
 msgid "Dirty"
 msgstr "汚れあり"
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:668
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:267 ui/hud.gd:644
 #: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
@@ -2146,15 +2142,11 @@ msgstr "マイルストーン：きれいなヘックス %d 個！"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:814
+#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:790
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1261
-msgid "Move closer to the workbench."
-msgstr "作業台にもっと近づこう。"
-
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1351 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2215,7 +2207,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:978 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:987 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2736,7 +2728,7 @@ msgid "Fly to %s"
 msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:387 story/objectives.gd:673 story/objectives.gd:1525
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:315 ui/locker_editors.gd:318
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
@@ -3006,7 +2998,7 @@ msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1366
+#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1373
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -3107,7 +3099,7 @@ msgstr "基地%d/%dを目覚めさせよう"
 msgid "A memory shard lay under the trash."
 msgstr "ゴミの下に、メモリーの破片があった。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:561
+#: story/signal_tower.gd:36 ui/hud.gd:537
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN信号   %d%%"
 
@@ -3199,7 +3191,7 @@ msgstr "作業台に向かう"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "短く押すとゴミ拾いを開始・停止  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:377 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:384 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "もっと大きな収納を買う"
 
@@ -3546,7 +3538,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:931 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:940 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "ロック中"
@@ -4455,7 +4447,7 @@ msgid "by %s, from %s"
 msgstr "%s（%s出身）"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
-#: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
+#: ui/glim_bench.gd:13 ui/key_hints.gd:22 ui/key_hints.gd:30
 #: ui/locker_panel.gd:268 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
@@ -4500,7 +4492,7 @@ msgstr "Junoのピンに向かって区画を掃除しよう。"
 msgid "Your map pin stays put."
 msgstr "マップのピンはそのままだよ。"
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
+#: systems/camp/bot_bay.gd:105 ui/hud.gd:780
 msgid "E   open the Bot Bay"
 msgstr "E   ボットベイを開く"
 
@@ -5003,7 +4995,7 @@ msgid "Machines"
 msgstr "機械"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:459
+#: tools/walk_opening.gd:1179 tools/walk_pad.gd:573 ui/main_menu.gd:459
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "終了"
@@ -5066,15 +5058,15 @@ msgstr "閉じる"
 msgid "Build the drive"
 msgstr "ドライブを建造"
 
-#: tools/walk_map.gd:80 ui/hud.gd:639
+#: tools/walk_map.gd:80 ui/hud.gd:615
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_opening.gd:393 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:400 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "ここに運ぶたび、ベーラーの費用が貯まるよ。"
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:482
+#: tools/walk_opening.gd:554 ui/objective_card.gd:482
 msgid "Optional bench upgrades"
 msgstr "作業台で追加強化も可能"
 
@@ -5195,7 +5187,7 @@ msgstr "新しい世界に種をまく"
 msgid "The Cradle has to come home first."
 msgstr "まずはCradle号が帰ってこないと。"
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
+#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:564
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "発射"
@@ -5380,7 +5372,7 @@ msgstr "レベル"
 msgid "Build next"
 msgstr "優先製造"
 
-#: ui/bench_bots.gd:520 ui/globe_view.gd:218 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:520 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
@@ -5428,7 +5420,7 @@ msgstr "%sの残り時間"
 msgid "You’ll need %s to refill the reserve."
 msgstr "強化後は備蓄が%s不足します。"
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:780
+#: ui/bench_bots.gd:761 ui/globe_view.gd:811
 msgid "This base"
 msgstr "この基地"
 
@@ -6635,7 +6627,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1296
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6742,117 +6734,122 @@ msgstr "Lumiとおそろい"
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "ドラッグで回転  ·  ホイールでズーム"
 
-#: ui/globe_view.gd:246 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:267 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "ゴミ"
 
-#: ui/globe_view.gd:246
+#: ui/globe_view.gd:267
 msgid "Green"
 msgstr "緑"
 
-#: ui/globe_view.gd:251
+#: ui/globe_view.gd:272
 msgid "In progress"
 msgstr "進行中"
 
-#: ui/globe_view.gd:251 ui/globe_view.gd:263 ui/system_map.gd:806
+#: ui/globe_view.gd:272 ui/globe_view.gd:284 ui/system_map.gd:806
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "再生済み"
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:282
 msgid "Not cleaned yet"
 msgstr "未清掃"
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:282
 msgid "Cleaned"
 msgstr "清掃済み"
 
-#: ui/globe_view.gd:262
+#: ui/globe_view.gd:283
 msgid "Greening"
 msgstr "緑化中"
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:283 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "植え付け済み"
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:283 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "成長中"
 
-#: ui/globe_view.gd:263
+#: ui/globe_view.gd:284
 msgid "Cities"
 msgstr "都市"
 
-#: ui/globe_view.gd:264
+#: ui/globe_view.gd:285
 msgid "Bases"
 msgstr "基地"
 
-#: ui/globe_view.gd:279 ui/late_menu.gd:22
+#: ui/globe_view.gd:300 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "星系"
 
-#: ui/globe_view.gd:294
+#: ui/globe_view.gd:315
 msgid "Travel between bases"
 msgstr "基地間を移動"
 
-#: ui/globe_view.gd:319
+#: ui/globe_view.gd:340
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:326 ui/globe_view.gd:1303
+#: ui/globe_view.gd:347 ui/globe_view.gd:1312
 msgid "Find Lumi"
 msgstr "Lumiをさがす"
 
-#: ui/globe_view.gd:540
+#: ui/globe_view.gd:561
 msgid "%d sectors away"
 msgstr "%d セクター先"
 
-#: ui/globe_view.gd:711
+#: ui/globe_view.gd:732
 msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:734
 msgid "Map made %s ago%s"
 msgstr "%s前にマップ作成%s"
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:734
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:714
+#: ui/globe_view.gd:735
 msgid "New map      %s"
 msgstr "新しいマップ      %s"
 
-#: ui/globe_view.gd:736
+#: ui/globe_view.gd:757
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "清掃済み %d%%  ·  %sの再生率 %d%%"
 
-#: ui/globe_view.gd:767 ui/globe_view.gd:785 ui/system_map.gd:925
+#: ui/globe_view.gd:795
+msgid "%s hex left"
+msgid_plural "%s hexes left"
+msgstr[0] "残り%sヘックス"
+
+#: ui/globe_view.gd:796 ui/globe_view.gd:816 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:811
+#: ui/globe_view.gd:842
 msgid "%s   %d%% CLEAN"
 msgstr "%s   清掃率 %d%%"
 
-#: ui/globe_view.gd:960
+#: ui/globe_view.gd:969
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれい"
 
-#: ui/globe_view.gd:962
+#: ui/globe_view.gd:971
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "この星で取り戻した土地  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1292
+#: ui/globe_view.gd:1301
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 
-#: ui/globe_view.gd:1293
+#: ui/globe_view.gd:1302
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "ドラッグで星を回す。スクロールでズーム。"
 
-#: ui/globe_view.gd:1302
+#: ui/globe_view.gd:1311
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
@@ -6976,108 +6973,100 @@ msgstr ""
 msgid "All built"
 msgstr "すべて建設済み"
 
-#: ui/hud.gd:118
+#: ui/hud.gd:113
 msgid "Lumi reached level %d%s"
 msgstr "Lumiがレベル %d になった%s"
 
-#: ui/hud.gd:229
+#: ui/hud.gd:222
 msgid "OLD TOWN   0%"
 msgstr "旧市街   0%"
 
-#: ui/hud.gd:632
+#: ui/hud.gd:608
 msgid "HEX  %d%% CLEAN"
 msgstr "ヘックス  清掃率 %d%%"
 
-#: ui/hud.gd:659
+#: ui/hud.gd:635
 msgid "CARRYING %d/%d"
 msgstr "運搬中 %d/%d"
 
-#: ui/hud.gd:751
+#: ui/hud.gd:727
 msgid "HEX  CLEAN"
 msgstr "ヘックス  きれい"
 
-#: ui/hud.gd:755
+#: ui/hud.gd:731
 msgid "HEX  %s"
 msgstr "ヘックス  %s"
 
-#: ui/hud.gd:758
+#: ui/hud.gd:734
 msgid "  SUSTAIN %d%%"
 msgstr "  維持 %d%%"
 
-#: ui/hud.gd:760
+#: ui/hud.gd:736
 msgid "  THIRSTY"
 msgstr "  水不足"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:848
+#: ui/hud.gd:824
 msgid "%s   pick up bale"
 msgstr "%s   ベールを持つ"
 
-#: ui/hud.gd:849
+#: ui/hud.gd:825
 msgid "%s   read memory shard"
 msgstr "%s   メモリーの破片を読む"
 
-#: ui/hud.gd:850
+#: ui/hud.gd:826
 msgid "%s   pick up the seed tin"
 msgstr "%s   種の缶を拾う"
 
-#: ui/hud.gd:851
+#: ui/hud.gd:827
 msgid "%s   set bale down"
 msgstr "%s   ベールを置く"
 
-#: ui/hud.gd:852
+#: ui/hud.gd:828
 msgid "%s   workbench"
 msgstr "%s   作業台"
 
-#: ui/key_hints.gd:21
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr "ベールを圧縮"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "map"
 msgstr "マップ"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "lens"
 msgstr "レンズ"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "goals"
 msgstr "目標"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "scoop"
 msgstr "すくう"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "use"
 msgstr "使う"
 
-#: ui/key_hints.gd:31
+#: ui/key_hints.gd:30
 msgid "drop"
 msgstr "置く"
 
-#: ui/key_hints.gd:32
-msgid "workbench"
-msgstr "作業台"
-
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:31
 msgid "photo"
 msgstr "フォト"
 
-#: ui/key_hints.gd:32
+#: ui/key_hints.gd:31
 msgid "jump"
 msgstr "ジャンプ"
 
-#: ui/key_hints.gd:32 ui/key_hints.gd:146
-msgid "progress"
-msgstr "進行状況"
-
-#: ui/key_hints.gd:143
+#: ui/key_hints.gd:137
 msgid "tools"
 msgstr "ツール"
 
-#: ui/key_hints.gd:150 ui/settings_panel.gd:535
+#: ui/key_hints.gd:141 ui/settings_panel.gd:535
 msgid "Hold"
 msgstr "長押し"
 
@@ -20821,8 +20810,14 @@ msgstr "Tidewellの30%を片づける"
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
 
+#~ msgid "Move closer to the workbench."
+#~ msgstr "作業台にもっと近づこう。"
+
 #~ msgid "Upgrades need a workbench. Head back to the base."
 #~ msgstr "アップグレードには作業台が必要。基地に戻ろう。"
+
+#~ msgid "workbench"
+#~ msgstr "作業台"
 
 #~ msgid "Flying costs nothing."
 #~ msgstr "飛ぶのにお金はかからない。"

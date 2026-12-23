@@ -150,7 +150,7 @@ func test_the_worlds_keys_do_nothing_under_a_vision() -> void:
 	await _vision()
 	var goals: GoalsPanel = _world.find_children("*", "GoalsPanel", true, false)[0]
 	var spread: bool = goals.expanded
-	for a: String in ["toggle_goals", "open_command", "open_globe", "open_upgrades"]:
+	for a: String in ["toggle_goals", "open_command", "open_globe"]:
 		await _key(a)
 	var tap := InputEventAction.new()  # the View button's short tap (ui/pad_hold.gd)
 	tap.action = "open_globe"

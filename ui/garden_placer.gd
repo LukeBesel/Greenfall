@@ -330,7 +330,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pick_up()
 	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("garden_mode") or event.is_action_pressed("ui_cancel"):
 		close()
-	elif event.is_action_pressed("open_upgrades") or event.is_action_pressed("open_command") or event.is_action_pressed("open_globe") \
+	elif event.is_action_pressed("open_command") or event.is_action_pressed("open_globe") \
 			or event.is_action_pressed("open_codex") or event.is_action_pressed("photo_mode") or event.is_action_pressed("tool_scoop"):
 		pass  # swallowed while placing
 	else:

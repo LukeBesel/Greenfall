@@ -149,7 +149,7 @@ func _ready() -> void:
 	buttons.append(quit_btn)
 	_buttons = buttons
 	_link_focus()
-	# [onboard] The controls at a glance, under the menu (in game: hold Tab away from the workbench).
+	# [onboard] The controls at a glance, under the menu.
 	var keys_mc := MarginContainer.new()
 	keys_mc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)  # [ui4] full width: the strip wraps instead of running off a small screen
 	keys_mc.add_theme_constant_override("margin_left", 24)

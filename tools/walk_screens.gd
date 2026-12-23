@@ -9,7 +9,7 @@ extends RefCounted
 
 const TAG: String = "[walk-screens]"
 ## What a player can press in play to open something.
-const KEYS: Array[String] = ["open_globe", "open_codex", "open_upgrades", "pause", "open_command", "photo_mode", "open_radio", "garden_mode", "lens_view", "toggle_goals", "interact"]
+const KEYS: Array[String] = ["open_globe", "open_codex", "pause", "open_command", "photo_mode", "open_radio", "garden_mode", "lens_view", "toggle_goals", "interact"]
 
 static var _fails: Array[String] = []
 static var _tree: SceneTree
@@ -49,7 +49,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			continue
 		for key: String in KEYS:
 			await _combo(base, key, false)
-		for key: String in ["pause", "open_globe", "open_upgrades", "drop", "open_codex"]:
+		for key: String in ["pause", "open_globe", "drop", "open_codex"]:
 			await _combo(base, key, true)
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
 	_tree.quit(0 if _fails.is_empty() else 1)
@@ -72,7 +72,7 @@ static func _film() -> void:
 	_p = _w.get("patch") as Patch
 	await _secs(3.0)
 	for pad: bool in [false, true]:
-		for key: String in ["open_globe", "open_codex", "open_upgrades", "open_command", "photo_mode", "open_radio", "garden_mode", "toggle_goals", "interact"]:
+		for key: String in ["open_globe", "open_codex", "open_command", "photo_mode", "open_radio", "garden_mode", "toggle_goals", "interact"]:
 			if not it.running:
 				_check(false, "the film still plays before %s" % key)
 				break
