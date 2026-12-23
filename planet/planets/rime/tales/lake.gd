@@ -843,8 +843,8 @@ func _ring(q: Vector2, speed: float) -> void:
 
 
 func _crack(q: Vector2, db: float = -2.0) -> void:
-	Audio.play("ice_crack", 0.8, db)
-	_echoes.append([1.3 + q.length() * 0.02, "ice_crack", 0.7, db - 14.0])
+	Audio.play("lake_crack", 0.8, db)
+	_echoes.append([1.3 + q.length() * 0.02, "lake_crack", 0.7, db - 14.0])
 
 
 ## Shaved ice from the blades.
@@ -1150,7 +1150,7 @@ func _voice() -> void:
 		if i < said.size() - 1:
 			_frame(film.cam, bench, i + 1)
 		if i == 0:
-			_play("ice_crack", "", 0.75, -3.0)
+			_play("lake_crack", "", 0.75, -3.0)
 		elif i == 1:
 			_play("lake_lap", "", 1.0, -4.0)
 		if await film.hold(2.6):
