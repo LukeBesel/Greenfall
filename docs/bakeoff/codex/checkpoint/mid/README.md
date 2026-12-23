@@ -54,3 +54,7 @@ Leave the hover outlet as built. The antenna clearance is the one described unde
 ## Parts Finder
 
 Swap sc_body_finder for the common body on the individual worker. The shell includes the 702-triangle chassis and sensor mounting. Keep the three active scanner meshes at X 0 and Z 0.320 m. This includes the approved +0.080 m move from the original socket. Use the existing orientations, scales, metal and light overrides. The finder_mast, finder_dish and finder_ring centres are at Y 0.915, 1.090 and 1.140 m. Their 16, 36 and 60 triangles bring the library to 814. The amber shield stays attached to the deck while the live rim glows. The scanner cleared the head and arm sweeps across 425 sampled poses per finish with the earlier whip adjustment.
+
+## Multibot
+
+Use sc_body_multibot instead of sc_body. The 734-triangle casting includes 312 triangles in the tool rack. The seven job pieces add 148. Use the multibot_ keys post_l, post_r, tray, seed, water, tooth and strip on their original mounts. Preserve the capsule rotation, stencil offset, live glow and green, blue and yellow borrowed tool colours. The deck, cartridges and moving head are distinct. Maintain the whip clearance from the Seedling entry on both levels.

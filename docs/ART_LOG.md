@@ -1,8 +1,16 @@
 # Art log
 
-**Next step** — Finish the Multibot 44M rack handoff using the paired lift and rear views. Then submit the Skimmer 45M lake checks and beetle 38M before returning to the shop entrance.
+**Next step** — Submit Skimmer 45M after checking the four hulls, tipping net and variable load at the lake. Then check the beetle on live terrain for 38M and return to shop entry 52.
 
 ## Laptop meshes · slots 38–45
+
+### 44M · Multibot · READY FOR REVIEW
+
+[Multibot](../assets/helpers/multibot_mid.glb) · [Street](bakeoff/codex/production/crew41m_lane.jpg) · [Rack](bakeoff/codex/production/crew44m_rack.jpg) · [Rear](bakeoff/codex/production/crew41m_back.jpg) · [Lift](bakeoff/codex/production/crew41m_work.jpg) · [Details](bakeoff/codex/production/crew41m_detail.jpg) · [Distance](bakeoff/codex/production/crew41m_range.jpg) · [Mounts](bakeoff/codex/checkpoint/mid/README.md)
+
+The lilac worker is on the right of Lumi in the chase view. The green cartridge, blue pump, yellow tooth and lit strip stay on the back rack. The close rear sheet pairs Near above Mid. I checked the rack and moving arm together in Verdance. The chest plates are shallower on Mid. Restored / Salvage / Modern / Hover go from 10,772 / 11,322 / 11,420 / 13,580 to **2,358 / 2,422 / 2,592 / 2,656** active triangles, averaging 2,507.
+
+Use 39M’s shared drive, 520 mm face and 2K maps. The comparison includes the 41M whip clearance on both detail levels. Import and glTF checks passed. No change to the approved tools, collision or distant body.
 
 ### 43M · Parts Finder · READY FOR REVIEW
 
