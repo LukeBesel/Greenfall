@@ -37,7 +37,7 @@ static var sample: Dictionary = {}
 static var _snaps: Dictionary = {}
 ## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
 static var _gains: Dictionary = {}
-## eased_seconds per planet id: {"snap", "start", "sums", "paces"}, one entry per step already worked out.
+## eased_seconds per planet id: {"snap", "start", "points" (they change as the way onward opens), "sums", "paces"}, one entry per step already worked out.
 static var _eased: Dictionary = {}
 ## Seconds of play per step of eased_seconds(). A fixed length: more time away can then never give less.
 const EASE_STEP_S: float = 300.0
@@ -515,8 +515,8 @@ static func eased_seconds(snap: Dictionary, t: float) -> float:
 	# The steps before `t` never change while Lumi stays away, so they are worked out once per save: a
 	# map or goal card asks every second, and hours away took it 50 ms a planet each time.
 	var c: Dictionary = _eased.get(pid, {})
-	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start:
-		c = {"snap": snap, "start": start, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace]), "share": start}
+	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start or c["points"] != points:
+		c = {"snap": snap, "start": start, "points": points, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace]), "share": start}
 		_eased[pid] = c
 	var sums: PackedFloat64Array = c["sums"]
 	var paces: PackedFloat64Array = c["paces"]

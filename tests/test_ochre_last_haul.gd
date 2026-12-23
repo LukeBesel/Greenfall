@@ -13,6 +13,25 @@ class Steps extends Objectives:
 class World extends Node3D:
 	var objectives: Objectives
 	var interactables: Interactables
+	var orbit: SliceOrbit
+
+
+class Screens extends SliceOrbit:
+	var open: bool = false
+
+	func any_screen_open() -> bool:
+		return open
+
+
+## At the truck stop, with the last scene only counted.
+class AtStop extends OchreLastHaul:
+	var films: int = 0
+
+	func _on_stop(_local: Vector3) -> Variant:
+		return Transform3D(Basis(), line.land.focus.global_position)
+
+	func _farewell() -> void:
+		films += 1
 
 
 var world: World
@@ -182,6 +201,26 @@ func test_a_game_closed_while_the_last_piece_flies_counts_it() -> void:
 	GameState.stats["ochre_load_glass"] = 5.0  # this small globe has no roads, so setup counted it as brought
 	again._recount()
 	assert_eq(int(GameState.stats["ochre_load_glass"]), OchreLastHaul.PIECES, "nothing is left to load, so the step must be done")
+
+
+## The pause menu, opened right after the last plant: the scene played behind it, and the HUD never came back.
+func test_the_last_scene_waits_while_a_screen_is_open() -> void:
+	world.orbit = autofree(Screens.new())
+	var at_stop := AtStop.new()
+	line.add_child(at_stop)
+	at_stop.setup(line)
+	at_stop.set_process(false)
+	at_stop._state["garden"] = "111110"
+	at_stop._tend_garden(world.interactables, true)
+	(world.orbit as Screens).open = true
+	at_stop._plant(5)
+	for i: int in 40:
+		at_stop._process(0.1)
+	assert_eq(at_stop.films, 0, "not under the open screen")
+	(world.orbit as Screens).open = false
+	for i: int in 40:
+		at_stop._process(0.1)
+	assert_eq(at_stop.films, 1, "once, when it is closed")
 
 
 func test_the_middle_of_the_garden_stays_free_for_the_lizard() -> void:

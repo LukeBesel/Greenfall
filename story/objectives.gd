@@ -1994,7 +1994,7 @@ func complete() -> void:
 		step += 1
 	while step < chain.size() and _done_before(chain[step]):
 		step += 1
-	if offers_survey_flight(chain[i]):
+	if offers_survey_flight(chain[i]) or chain[i].has("trail"):  # after a planet's own chapter too: a base may have been woken before its turn
 		# Early flights and repairs already had their moment and their gift.
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
@@ -4211,6 +4211,9 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
+		# [h4] The first line on a new planet sent Lumi to a workbench that was not built yet.
+		if not far and Camp.bench_missing() and not field_bench() is Vector3:
+			return tr("Build the workbench on its marked spot first.")
 		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
 		var only_parts := parts_only_short(price)

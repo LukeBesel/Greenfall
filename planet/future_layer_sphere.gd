@@ -78,10 +78,19 @@ func _on_site_built(i: int, p: SitePrefab) -> void:
 		g["at"] = town.global_position
 		_towns[i] = g
 		for c: int in _chunks:
-			var mid: Vector3 = grid.centers[grid.chunk_cells[grid.chunk_start[c]]]
-			if grid.great_circle_m(town.global_position, mid) < town.town_r + grid.chunk_radius[c] * grid.radius_m:
+			if _in_reach(c, town):
 				_queue[c] = true
+		# The chunk being laid at this moment planned its first cells without these streets: start it over,
+		# so no pot is ever shown on the road.
+		if not _job.is_empty() and _in_reach(int(_job["c"]), town):
+			_queue[int(_job["c"])] = true
+			_job = {}
 		return
+
+
+func _in_reach(c: int, town: VerdanceSite) -> bool:
+	var mid: Vector3 = grid.centers[grid.chunk_cells[grid.chunk_start[c]]]
+	return grid.great_circle_m(town.global_position, mid) < town.town_r + grid.chunk_radius[c] * grid.radius_m
 
 
 func _town_at(p: Vector3) -> Dictionary:
