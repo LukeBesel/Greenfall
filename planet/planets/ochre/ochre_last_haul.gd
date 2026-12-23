@@ -566,6 +566,8 @@ func _farewell() -> void:
 	var world: Node = line.get_parent()
 	var lines: Array = PlanetFiles.read("ochre", "story.json").get("load_42", [])
 	await get_tree().create_timer(1.6).timeout
+	while not _free_for_the_evening(world):
+		await get_tree().create_timer(0.5, false).timeout
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
@@ -606,6 +608,14 @@ func _farewell() -> void:
 	Audio.play("fanfare", 1.0, -8.0)
 	await film.end()
 	_busy = false
+
+
+## Nothing else on screen and no flight. From a screen opened just now Lumi can fly off before the evening
+## comes: then it waits until the truck stop stands again.
+func _free_for_the_evening(world: Node) -> bool:
+	var home := HomewardDirector.of(world)
+	var juno := JunoHub.of(world)
+	return (home == null or home._quiet()) and (juno == null or not juno.is_open) and _stop_frame() != null
 
 
 ## Low before the garden, OH-7 behind it, slowly drawing back.
