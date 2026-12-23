@@ -34,6 +34,7 @@ static func from_bay() -> void:
 	var tutorial: Tutorial = w.get("tutorial")
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	if tutorial:
 		tutorial.step = Tutorial.STEPS.size()
 		tutorial._announce()

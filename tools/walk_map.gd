@@ -43,6 +43,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		return
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	await tree.create_timer(1.0).timeout
 	# 0b. [v15qa] No invisible walls round the start pad: nothing hidden is solid (the Locker's
 	# cabinet stood solid at (8.5, 0.2) before it was built: QA V12).

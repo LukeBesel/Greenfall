@@ -159,6 +159,7 @@ static func _leave_verdance(so: SliceOrbit) -> int:
 	GameState.flags["map_seen"] = true
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var fl: Variant = w.get("fleet")
 	if fl is SphereFleet:
 		for t: String in CREW:

@@ -68,6 +68,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		wr0.line_started.connect(func(t: String, _st: int) -> void: _wren.append(t))
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()
@@ -167,6 +168,8 @@ static func _station_two(so: SliceOrbit) -> void:
 	await _fly_by_click(so, site, true)
 	_check(GameState.stats.get("hubs_seen", 0) >= 1 and str(ob.current().get("id", "")) == "hub_wake_2",
 		"landed: hubs_seen 1, the card says '%s'" % ob.texts(ob.current())[0])
+	# 3b. The base is empty: its trash bin comes first.
+	await _bin_spot(so, site)
 	# 4. The station's first clean step, with the hex outlined.
 	for k: int in 12:  # the card's next-step beat first
 		await _wait(tree, 0.5)

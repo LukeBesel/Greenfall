@@ -392,6 +392,7 @@ static func _shot(name: String) -> void:
 static func _base_state() -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()  # the restart checklist is long done by now

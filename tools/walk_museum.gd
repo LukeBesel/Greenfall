@@ -101,6 +101,7 @@ func _reloaded(ob: Objectives) -> void:
 func _stage(ob: Objectives) -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(_w)
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()

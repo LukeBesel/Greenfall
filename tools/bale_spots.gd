@@ -28,6 +28,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		await tree.create_timer(0.5).timeout
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var hubs: int = int(DevHooks.get_f("bale-spots", 3.0))
 	for id: String in YardBuilds.IDS:  # the whole home yard stands: every machine a player gets there
 		if not YardBuilds.built(id):

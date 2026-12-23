@@ -67,6 +67,7 @@ func _ready() -> void:
 	brief_lines = (cfg.get("brief", {}) as Dictionary).get("lines", [])
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
+	_saved_hex = int(GameState.flags.get("outlined_hex", -1))
 	# [onboard2] Four early objectives (bin, Scoop Size, Compartment, Baler) were put in front: a save
 	# from before keeps its place in the chain; a save that never sold a bale starts at them.
 	if not GameState.flags.has("objectives_v2"):
@@ -2176,6 +2177,8 @@ func _scale_on_return(at: Vector3, reach: float) -> Dictionary:
 
 
 var _depot_blocked := false
+## The hex outlined when the game was saved: Continue outlines it again, not a neighbour. -1 once used.
+var _saved_hex: int = -1
 
 
 func _pick_hex(check_depot: bool = false) -> int:
@@ -2187,6 +2190,9 @@ func _pick_hex(check_depot: bool = false) -> int:
 	var at: Vector3 = p.global_position
 	var fh: int = p.focus_hex()
 	var h: int = target_hex
+	if h < 0 and _saved_hex >= 0:
+		h = _saved_hex
+		_saved_hex = -1
 	if _hex_ok(h):
 		if fh != h and _hex_ok(fh) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
 			h = fh
@@ -2376,6 +2382,7 @@ static func _trash_in(f: HexField, at: Vector3, candidates: Array, survey: SiteM
 
 func _set_hex(h: int) -> void:
 	target_hex = h
+	GameState.flags["outlined_hex"] = h
 	if not _west_scale.is_empty() and h != _west_scale.hex:
 		_west_scale = {}
 	if h >= 0:

@@ -487,6 +487,7 @@ static func _hidden_while(tag: String, open: Callable, close: Callable) -> void:
 static func _part_start() -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()

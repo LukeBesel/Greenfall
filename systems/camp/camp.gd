@@ -89,6 +89,15 @@ static func set_bin_ok(on: bool) -> void:
 	YardBuilds.state()["bin"] = on
 
 
+## Dev: a test that starts past the checklist has the bin the checklist builds.
+static func stage_bin(at: Node) -> void:
+	var camp: Camp = of(at)
+	if camp:
+		camp.build_bin(false)
+	else:
+		set_bin_ok(true)
+
+
 ## Old saves keep what they had: the radio and nursery count as built where the player could
 ## already use them (the radio was always on the bench; a nursery with caretakers in it).
 static func migrate() -> void:
