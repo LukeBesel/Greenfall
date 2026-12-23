@@ -122,28 +122,29 @@ void fragment() {
 		vec2 q = p + vec2(sin(TIME * 0.7 + p.y * 0.35), cos(TIME * 0.6 + p.x * 0.31)) * 0.14;
 		// Reef grounds some tens of metres across; in them coral heads a metre or three wide, each
 		// its own colour, with a soft spill of light in the water round it.
-		float zone = smoothstep(0.34, 0.58, fbm3(q * 0.055 + 11.0));
+		float zone = smoothstep(0.3, 0.52, fbm3(q * 0.055 + 11.0));
 		float hn = fbm3(q * 0.5 + 3.0);
-		float heads = smoothstep(0.47, 0.66, hn);
-		float spill = smoothstep(0.34, 0.6, hn) * 0.22;
-		float fine = detail > 0.5 ? 0.3 + 0.7 * smoothstep(0.3, 0.75, vnoise(q * 3.4) * 0.55 + vnoise(q * 7.3 + 2.0) * 0.45) : 0.7;
+		float heads = smoothstep(0.42, 0.62, hn);
+		float spill = smoothstep(0.3, 0.56, hn) * 0.3;
+		float fine = detail > 0.5 ? 0.45 + 0.55 * smoothstep(0.3, 0.75, vnoise(q * 3.4) * 0.55 + vnoise(q * 7.3 + 2.0) * 0.45) : 0.75;
 		float habitat = clamp(reefm * 0.8 + (1.0 - smoothstep(0.7, 5.0, depth)) * 0.4 + 0.5, 0.0, 1.0) * smoothstep(0.03, 0.3, depth);
-		float colony = (heads * fine + spill) * mix(0.16, 1.0, zone) * habitat;
+		float colony = (heads * fine + spill) * mix(0.25, 1.0, zone) * habitat;
 		float hue = vnoise(q * 0.21 + 21.0);
 		float hue2 = vnoise(q * 0.33 + 40.0);
 		vec3 pal = mix(mix(reef_a, reef_b, smoothstep(0.35, 0.65, hue2)), mix(reef_c, reef_d, smoothstep(0.35, 0.65, hue2)), smoothstep(0.42, 0.58, hue));
+		pal = mix(vec3(dot(pal, vec3(0.333))), pal, 1.35);  // deep colour, not pastel: it is seen through water
 		float rd = length(p - reef_from) + (fbm3(p * 0.07 + 30.0) - 0.5) * 10.0;
 		float lit = 1.0 - smoothstep(reef_r - 12.0, reef_r, rd);
 		float crest = exp(-pow((rd - reef_r + 3.0) / 5.5, 2.0));
 		float breathe = 0.86 + 0.14 * sin(TIME * 1.1 + vnoise(q * 0.4) * 6.283);
 		// From above the light comes up through the water; at a low angle the surface mirrors the sky instead.
-		float through = mix(0.35, 1.0, smoothstep(0.06, 0.45, clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0)));
+		float through = mix(0.5, 1.0, smoothstep(0.06, 0.4, clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0)));
 		float g = reef * (lit * breathe + crest * 0.8) * colony * clean * through;
 		// The wave's own soft front: a faint lift of the whole water as the light passes.
 		float wash = reef * crest * 0.2 * habitat * clean;
-		glow = pal * g * 0.85 * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
-		col = mix(col, pal * 0.55, clamp(g * 0.55, 0.0, 1.0));
-		a = max(a, clamp(g * 0.55 + wash * 0.5, 0.0, 0.6));
+		glow = pal * g * 0.32 * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
+		col = mix(col, pal * 0.62, clamp(g * 1.6, 0.0, 1.0));
+		a = max(a, clamp(g * 1.1 + wash * 0.5, 0.0, 0.86));
 	}
 
 	// --- Fish: a few schools, each a handful of dark backs that flick as they swim.

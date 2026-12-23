@@ -7,7 +7,7 @@
     ["tide", 6.0, [4.0, 12.5, 14.0], [1.5, 15.5, 18.0], [0.0, 0.0, -17.0], [0.0, 0.0, -12.0], 52.0, 50.0, 0],
     ["reef", 15.0, [-5.0, 5.6, -5.0], [-2.5, 4.4, -9.0], [1.0, 0.0, -20.0], [2.5, 0.0, -24.0], 44.0, 42.0, 0],
     ["lights", 22.5, [5.0, 2.0, -27.0], [3.6, 2.5, -31.0], [-1.5, 3.2, 0.0], [-1.5, 4.0, 0.0], 42.0, 40.0, 0],
-    ["watch", 28.5, [1.5, 1.6, 4.6], [1.15, 1.45, 3.8], [0.0, 0.9, -10.0], [0.0, 0.8, -14.0], 44.0, 41.0, 1]
+    ["watch", 28.5, [1.9, 3.7, 7.0], [1.5, 3.25, 6.0], [0.0, 0.6, -7.0], [0.0, 0.5, -10.0], 44.0, 41.0, 1]
   ],
   "sky": {"_doc": "The planet's hour through the film (0.5 noon; the sun is down at about 0.70 here and the night's aurora is up by 0.72): a low sun into dusk, so the lights have something to come on against. The clock goes back under the closing fade.", "hour_from": 0.682, "hour_to": 0.718},
   "film": {"_doc": "The last grey film on the water: seconds it takes to settle on the sea as the picture opens.", "in_s": 1.4},

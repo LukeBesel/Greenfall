@@ -32,6 +32,8 @@ const GLINT_SHADER := DIR + "finish_glint.gdshader"
 const BELL := "amb_buoy"  ## the bell buoy's toll (audio/ambience.gd, Tidewell's own bed)
 const SEA_NODE := "SiteSea"
 const SEA_REACH_M: float = 130.0  ## a sea patch counts as Lumi's base within this of its middle
+const SIDE_CLEAR_M: float = 0.2  ## a close camera stands over water or beach: ground no higher than this over the sea
+const SIDE_HIGH_M: float = 3.0
 const BUSY_WAIT_S: float = 12.0  ## how long the film waits for another story picture to end
 
 ## True while the film owns the screen.
@@ -61,6 +63,7 @@ var _reach: float = 40.0    # metres of water in front of Lumi
 var _bed: Image             # the sea's own bed map (R = metres of ground, in the site's plane)
 var _bed_size: float = 1.0
 var _sea_y: float = 0.14
+var _side: Dictionary = {}  # shot index -> radians the camera is swung round Lumi
 var _sheet: MeshInstance3D
 var _mat: ShaderMaterial
 var _schools: Array[Dictionary] = []
@@ -656,11 +659,14 @@ func _frame(t: float) -> void:
 	var e: float = u * u * (3.0 - 2.0 * u)
 	if Settings.reduced_motion:
 		e = 0.6
-	var pos: Vector3 = _c + _fb * _v3(s[2]).lerp(_v3(s[3]), e)
+	var yaw: float = _side_of(i)
+	var turn := Basis(Vector3.UP, yaw)
+	var pos: Vector3 = _c + _fb * (turn * _v3(s[2]).lerp(_v3(s[3]), e))
 	if s.size() > 8 and int(s[8]) == 1:
 		pos = _clear(pos)
 	pos = _over_ground(pos)
-	var look: Vector3 = _c + _fb * _v3(s[4]).lerp(_v3(s[5]), e)
+	# Swung round to Lumi's side the camera looks less far out, so he stays in the picture.
+	var look: Vector3 = _c + _fb * _v3(s[4]).lerp(_v3(s[5]), e).lerp(Vector3(0.0, 1.0, 0.0), minf(0.8, absf(yaw) / (PI * 0.5)))
 	if is_instance_valid(_cam):
 		_cam.global_position = pos
 		if not pos.is_equal_approx(look):
@@ -680,6 +686,35 @@ func _frame(t: float) -> void:
 	var fade: Dictionary = _d.get("fade", {})
 	if _fade:
 		_fade.color.a = smoothstep(_total - float(fade.get("out_s", 0.9)), _total - 0.05, t)
+
+
+## A close shot (one that keeps clear of walls) stands behind Lumi; where an islet rises there,
+## the camera is swung round him to the nearest side that has water under it. Radians, per shot.
+func _side_of(i: int) -> float:
+	if _side.has(i):
+		return _side[i]
+	var s: Array = _shots[i]
+	var best: float = 0.0
+	if _bed != null and s.size() > 8 and int(s[8]) == 1:
+		var least: float = INF
+		for deg: float in [0.0, 35.0, -35.0, 70.0, -70.0, 105.0, -105.0]:
+			var turn := Basis(Vector3.UP, deg_to_rad(deg))
+			var lift: float = -10.0
+			for v: Variant in [s[2], s[3]]:
+				if _v3(v).y > SIDE_HIGH_M:
+					continue  # up there no islet is in the way
+				for k: float in [1.0, 0.5]:  # under the camera, and half way to Lumi
+					var l: Vector3 = _sea_inv * (_c + _fb * (turn * _v3(v)) * k)
+					lift = maxf(lift, _ground(Vector2(l.x, l.z)))
+			if lift < least - 0.05:
+				least = lift
+				best = deg_to_rad(deg)
+			if lift <= SIDE_CLEAR_M:
+				break
+	_side[i] = best
+	if best != 0.0:
+		print("[tw-finish] shot %s: the camera swings %d degrees round Lumi (an islet behind him)" % [str(s[0]), int(round(rad_to_deg(best)))])
+	return best
 
 
 static func _v3(v: Variant) -> Vector3:
