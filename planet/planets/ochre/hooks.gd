@@ -10,9 +10,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(land)
 	land.setup(ctx["grid"], ctx["terrain"], ctx["cells"], ctx["hubs"], int(ctx.get("seed", 4471)), ctx.get("keep_out") as YardKeepOut)
 	land.focus = ctx.get("focus")
-	var sites := OrbitSites.of(host)
-	if sites != null and sites.so != null:
-		land.dev_hooks(sites.so)
+	# The dev flags (--ochre-land-walk, -goto, -tour, -report) need the slice, which is not
+	# reachable from the world while its sites are still being set up: one frame later it is.
+	land.get_tree().process_frame.connect(func() -> void:
+		var sites := OrbitSites.of(host)
+		if is_instance_valid(land) and sites != null and sites.so != null:
+			land.dev_hooks(sites.so), CONNECT_ONE_SHOT)
 	return land
 
 

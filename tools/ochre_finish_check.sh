@@ -20,7 +20,7 @@ ref=""
 for c in $cases; do
 	IFS=: read -r name skip pause <<<"$c"
 	log="screenshots/ochre_finish_check_${name}.log"
-	args="--fresh --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --all-tech --planet-restore=3 --ochre-finish-state --quit-after=${OCHRE_FINISH_QUIT:-150} --save-dir=ochre_finish_check_${name}_$$"
+	args="--fresh --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --all-tech --planet-restore=40 --ochre-finish-state --quit-after=${OCHRE_FINISH_QUIT:-200} --save-dir=ochre_finish_check_${name}_$$"
 	[ "$name" = "nofilm" ] && args="$args --ochre-finish-control"
 	[ "$skip" != "-1" ] && args="$args --ochre-finish-skip-at=$skip"
 	[ "$pause" != "-1" ] && args="$args --ochre-finish-pause-at=$pause --ochre-finish-skip-at=$((pause + 3))"
