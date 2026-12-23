@@ -673,7 +673,8 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 	if Homeward.current_planet() > 0:
 		# [planets] Lumi lands on a later planet knowing the job: Verdance's crash briefing (WREN's
 		# crackly first lines) and its first-minutes checklist do not play again; the card shows at
-		# once with the planet's own steps, and the bench at the landing yard works.
+		# once with the planet's own steps. Nothing stands at the landing yard: Lumi builds the bin
+		# and the workbench there, both free (systems/camp/camp.gd).
 		GameState.flags["onboard_brief"] = true
 		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 		# No mast stands here yet, and WREN is silent until Lumi builds one. Without the flag
@@ -681,7 +682,8 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
 		GameState.flags["signal_explained"] = true  # the detector's first-part line
-		YardBuilds.state()["bench"] = true
+		YardBuilds.state()["bin"] = false
+		YardBuilds.state()["bench"] = false
 	mirror_stats()
 
 

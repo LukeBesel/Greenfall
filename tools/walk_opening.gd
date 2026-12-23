@@ -333,6 +333,7 @@ static func _key_strip() -> void:
 static func _build_bin(tut: Tutorial) -> void:
 	var dep: Depot = _w.get("depot") as Depot
 	_check(not Camp.bin_ok() and not dep.standing and "trash_bin" not in Camp.of(_w).standing(), "checklist 3: no trash bin stands after the crash landing")
+	_check(not LockerCabinet.is_built(), "checklist 3: no Locker stands either (base level 2 opens it)")
 	_check(Settings.glyph("interact") in tut.current_text(), "checklist 3: the card says build the bin with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
 	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin's marked spot")
 	var dumps: int = int(GameState.stats.get("junk_dumps", 0))

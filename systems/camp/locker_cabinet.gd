@@ -1,7 +1,6 @@
 class_name LockerCabinet
 extends Node3D
-## The landing pod brings one Locker to Verdance. Distant yards still
-## build their own. The same cabinet edits Lumi, Juno and the working crew.
+## The Locker, a build at every base. The same cabinet edits Lumi, Juno and the working crew.
 
 const REACH: float = 2.2
 const POS := Vector3(-6.4, 0.0, 4.6)
@@ -25,16 +24,6 @@ static func owned() -> bool:
 		GameState.flags["locker_owned"] = true
 		return true
 	return false
-
-
-## Install before the yard registers its obstacles or builds a workbench
-## catalog. Continue from a pre-Locker save receives the same starter kit.
-static func provision_landing_yard(planet: String) -> void:
-	if planet != "verdance":
-		return
-	if not is_built():
-		YardBuilds.mark_built("locker")
-	GameState.flags["locker_owned"] = true
 
 
 func setup(p_world: Node) -> void:

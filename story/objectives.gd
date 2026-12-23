@@ -3843,6 +3843,8 @@ func situation_hint(dt: float = 0.0) -> String:
 		# on a ready trip, including the walk and the funded launch pad.
 		elif not keep_job and not (trip and step_target(active).get("to") == "place"):
 			situation_to = "bench"
+			if Camp.bench_missing() and not field_bench() is Vector3:
+				return tr("Build the workbench on its marked spot first.")
 			return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Buy Lift Strength at the workbench.")
 	var price: Dictionary = _step_price()
 	var short: bool = not price.is_empty() and not GameState.can_afford_all(price)
@@ -3872,6 +3874,11 @@ func situation_hint(dt: float = 0.0) -> String:
 		if far_base or far or float(GameState.stats.get("cubes_cashed", 0.0)) < BALE_LINE_SALES:
 			return _carry_line(fy, far)
 		situation_kind = ""
+	# A later planet's workbench is not built yet: the step that needs it says so first.
+	if not far and Camp.bench_missing() and str(step_target(current()).get("to", "")) == "bench":
+		situation_kind = "house"
+		situation_to = "bench"
+		return tr("Build the workbench on its marked spot first.")
 	# [v9c] At a far station with no hex the card can outline (none finishable with this Lift): say so.
 	# [o145] _none_near only means no finishable hex within 6 rings. Dirty ground further out (the
 	# last block of a far base the crew nearly cleaned, often not laid yet) is a walk, not a Lift

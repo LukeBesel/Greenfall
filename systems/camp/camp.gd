@@ -71,6 +71,12 @@ static func bench_ok() -> bool:
 	return bool(st["bench"])
 
 
+## The start yard has a broken workbench to repair. On every later planet there is none at all until
+## Lumi builds it on its marked spot (free, like the trash bin: everything else is bought there).
+static func bench_missing() -> bool:
+	return Homeward.current_planet() > 0 and not bench_ok()
+
+
 static func set_bench_ok(on: bool) -> void:
 	bin_ok()
 	YardBuilds.state()["bench"] = on
@@ -103,12 +109,14 @@ static func stage_bin(at: Node) -> void:
 static func migrate() -> void:
 	bin_ok()
 	var st: Dictionary = YardBuilds.state()
-	# CradleMode grants the working bench before the globe selects its own
-	# landing yard. Earlier visits saved a broken one there even after migration.
+	# A planet world saved before Lumi built his own bench there came with a working one, which
+	# CradleMode recorded before the globe selected its landing yard. That world keeps it.
 	if GameState.flat_world is Dictionary and GameState.current_hub == 0 and Homeward.current_planet() > 0:
 		var kit: Variant = GameState.flat_world.get("camp")
 		if kit is Dictionary and is_same(kit.get("bench"), true):
 			st["bench"] = true
+		elif kit is Dictionary and is_same(kit.get("bench"), false) and not st.has("bench"):
+			st["bench"] = false  # a new world: Lumi's upgrades from earlier planets don't mean a bench stands here
 	if st.has("migrated"):
 		return
 	st["migrated"] = true
@@ -179,6 +187,10 @@ func _setup() -> void:
 						Vector3(-0.9 + i * 0.55, 0.08 if i % 2 == 0 else 0.05, 0.75 + (i % 2) * 0.15))
 					broken = BROKEN_DELTA.affine_inverse() * rest
 				_tools.append([n, n.transform, broken])
+	if _bench and bench_missing():
+		var spot: Array = FarYard.SPOTS["bench"]
+		BuildSpot.mark(_bench.get_parent(), "bench", spot[2], func() -> bool: return bench_ok(),
+			func() -> bool: return not repairing, str(spot[3])).transform = _bench_xf
 	_apply_bench(bench_ok(), false)
 	var hub: Hub = world.get("hub") as Hub
 	BuildBudget.busy += 1  # [v5load]
@@ -239,7 +251,7 @@ func bench_prompt() -> String:
 	if repairing:
 		return ""
 	if not bench_ok():
-		return tr("E   Fix the workbench")  # [v3clear] verbs first, plain words
+		return tr("E   Build the workbench") if bench_missing() else tr("E   Fix the workbench")  # [v3clear] verbs first, plain words
 	return tr("E   Open the workbench")
 
 
@@ -247,6 +259,7 @@ func repair_bench() -> void:
 	if repairing or bench_ok():
 		return
 	repairing = true
+	var fresh: bool = bench_missing()
 	var patch: Node3D = world.get("patch") as Node3D
 	var p_in: Variant = patch.get("input") if patch else null
 	if p_in is PlayerInput:
@@ -284,8 +297,9 @@ func repair_bench() -> void:
 		repairing = false
 		if p_in is PlayerInput:
 			(p_in as PlayerInput).enabled = true
-		GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		if not fresh:
+			GameState.inc_stat("bench_repaired")
+		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Press %s at it to buy upgrades.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
 
 
 ## Instant repair, and the trash bin with it (autoplay, tests).
@@ -314,16 +328,28 @@ static func tool_path(from: Transform3D, to: Transform3D, over: Vector3, u: floa
 func _apply_bench(ok: bool, animate: bool) -> void:
 	if _bench == null:
 		return
+	if not ok and bench_missing():  # nothing stands there yet, only the marked spot
+		_bench.visible = false
+		_set_solid(_bench, false)
+		return
+	var rises: bool = not _bench.visible
+	if rises:
+		_bench.visible = true
+		_set_solid(_bench, true)
+		if animate:
+			var rise := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			rise.tween_method(func(k: float) -> void: _bench.transform = _bench_xf.scaled_local(Vector3(1, k, 1)), 0.05, 1.0, 0.7)
+			Vfx.burst("dust", _bench.global_position + OrbitUp.up(_bench.global_position) * 0.3, Color(0.7, 0.65, 0.6, 0.6), 1.2)
 	var bxf: Transform3D = _bench_xf if ok else _bench_xf * BROKEN_DELTA
 	if not animate:
 		_bench.transform = bxf
-	else:
+	elif not rises:
 		create_tween().tween_property(_bench, "transform", bxf, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var i: int = 0
 	for t: Array in _tools:
 		var n: Node3D = t[0]
 		var xf: Transform3D = t[1] if ok else t[2]
-		if not animate:
+		if not animate or rises:
 			n.transform = xf
 		else:
 			var tw := create_tween()
@@ -336,7 +362,7 @@ func _apply_bench(ok: bool, animate: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	if bench_ok() or repairing or _bench == null:
+	if bench_ok() or repairing or _bench == null or not _bench.visible:
 		return
 	# Broken: now and then a short spits sparks from under the top.
 	_spark_t -= delta
@@ -544,7 +570,9 @@ func points() -> Array:
 ## [camp2] What visibly stands in the yard right now (the bench always; every other structure only
 ## once built). A fresh base lists exactly ["workbench"].
 func standing() -> Array[String]:
-	var out: Array[String] = ["workbench"]
+	var out: Array[String] = []
+	if not bench_missing():
+		out.append("workbench")
 	if bin_ok():
 		out.append("trash_bin")
 	var bits: Dictionary = world.get("_ruin_bits")

@@ -1089,7 +1089,6 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 ## built state in the hub's dict, and the bin's reach is the start site's "bin" anchor. The
 ## yard models on the anchors are orbD's / yard's; Camp shows and hides what exists.
 func _attach_camp() -> void:
-	LockerCabinet.provision_landing_yard(str(globe.spec.get("id", "")))
 	var sp0: SitePrefab = globe.site_manager.prefab(0) if globe.site_manager else null  # [orbD] the yard's models on the anchors
 	if sp0:
 		var ys: YardSite = YardSite.build(w, sp0, bench)

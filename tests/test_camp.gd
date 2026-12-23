@@ -182,25 +182,20 @@ func test_yard_keeps_off_the_crash_site() -> void:
 			assert_gt(Vector2(p.x - c.x, p.z - c.z).length(), r + float(z[1]), "%s clear of the crash site at (%.1f, %.1f)" % [k, c.x, c.z])
 
 
-func test_landing_locker_is_ready_once_without_charging_or_unlocking_the_fleet() -> void:
-	LockerCabinet.provision_landing_yard("ochre")
+func test_the_locker_is_built_at_level_two_not_handed_out_on_landing() -> void:
+	Camp.migrate()
 	assert_false(LockerCabinet.is_built())
-	LockerCabinet.provision_landing_yard("verdance")
-	assert_true(LockerCabinet.is_built())
+	assert_false(LockerCabinet.owned())
+	assert_false(YardBuilds.build("locker", 1), "it waits for the Workshop")
+	YardBuilds.mark_built("locker")
 	assert_true(LockerCabinet.owned())
-	assert_false(YardBuilds.built("bot_bay"))
-	assert_false(YardBuilds.build("locker", 5))
-	var saved := GameState.world.duplicate(true)
-	LockerCabinet.provision_landing_yard("verdance")
-	assert_eq(GameState.world, saved)
-	assert_true(GameState.currencies.is_empty())
 	for id: String in ["pearl", "graphite", "slate", "cyan", "orange"]:
 		assert_true(LumiStyle.swatch_unlocked(id))
 	assert_false(LumiStyle.swatch_unlocked("white"))
 
 
 func test_exploration_paints_skip_owned_colours_and_cannot_charge_again() -> void:
-	LockerCabinet.provision_landing_yard("verdance")
+	YardBuilds.mark_built("locker")
 	GameState.flags.style_bought = ["swatch:copper"]
 	GameState.currencies["parts"] = BigNum.from_float(500)
 	var found: Array[String] = []

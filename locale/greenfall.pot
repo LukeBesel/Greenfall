@@ -498,7 +498,7 @@ msgid "Requires base level %d or research: %s."
 msgstr ""
 
 #: automation/telescope.gd:117 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:122
-#: systems/camp/camp.gd:516 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:542 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:259 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -540,7 +540,7 @@ msgstr ""
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr ""
 
-#: core/pace.gd:401 tools/walk_opening.gd:536
+#: core/pace.gd:401 tools/walk_opening.gd:537
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr ""
 
@@ -708,7 +708,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:473 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:475 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -829,7 +829,7 @@ msgstr ""
 msgid "Bot Bay"
 msgstr ""
 
-#: planet/sites/far_yard.gd:556 systems/camp/camp.gd:472
+#: planet/sites/far_yard.gd:556 systems/camp/camp.gd:498
 msgid "E   Build the trash bin"
 msgstr ""
 
@@ -841,7 +841,7 @@ msgstr ""
 msgid "The rocket needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:730 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:241
+#: planet/sites/far_yard.gd:730 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr ""
 
@@ -1047,39 +1047,39 @@ msgstr ""
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:213
+#: planet/sites/orbit_sites.gd:215
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:245 tools/walk_opening_garden.gd:750
+#: planet/sites/orbit_sites.gd:247 tools/walk_opening_garden.gd:750
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:250
 msgid "You can fly with what you have."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:304
+#: planet/sites/orbit_sites.gd:306
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:309
+#: planet/sites/orbit_sites.gd:311
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:399
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:397 planet/sites/orbit_sites.gd:452 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:399 planet/sites/orbit_sites.gd:454 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:399 story/objectives.gd:1602
+#: planet/sites/orbit_sites.gd:401 story/objectives.gd:1602
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:474 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -2144,19 +2144,19 @@ msgstr ""
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:242 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:254 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:243 ui/hud.gd:810
+#: scenes/slice_orbit.gd:652 systems/camp/camp.gd:255 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1254
+#: scenes/slice_orbit.gd:1253
 msgid "The radio is by the workbench now, out of the way."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1388 systems/camp/camp.gd:288
+#: scenes/slice_orbit.gd:1387 systems/camp/camp.gd:302
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgstr ""
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:767 story/objectives.gd:3912
+#: story/objectives.gd:767 story/objectives.gd:3919
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
@@ -2987,7 +2987,7 @@ msgstr ""
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2480 story/objectives.gd:3846 story/objectives.gd:3883
+#: story/objectives.gd:2480 story/objectives.gd:3848 story/objectives.gd:3890
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
@@ -2999,7 +2999,7 @@ msgstr ""
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3289 story/objectives.gd:3809 tools/walk_opening.gd:1379
+#: story/objectives.gd:3289 story/objectives.gd:3809 tools/walk_opening.gd:1380
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
@@ -3039,64 +3039,68 @@ msgstr ""
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:3857
+#: story/objectives.gd:3847 story/objectives.gd:3881
+msgid "Build the workbench on its marked spot first."
+msgstr ""
+
+#: story/objectives.gd:3859
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:3861
+#: story/objectives.gd:3863
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:3865
+#: story/objectives.gd:3867
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:3865
+#: story/objectives.gd:3867
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3903 ui/list_detail.gd:1053 ui/objective_card.gd:528
+#: story/objectives.gd:3910 ui/list_detail.gd:1053 ui/objective_card.gd:528
 #: ui/objective_card.gd:905
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:3913
+#: story/objectives.gd:3920
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3921
+#: story/objectives.gd:3928
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:4005
+#: story/objectives.gd:4012
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:4006
+#: story/objectives.gd:4013
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:4016
+#: story/objectives.gd:4023
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4082 story/objectives.gd:4154 story/waypoint_badge.gd:121
+#: story/objectives.gd:4089 story/objectives.gd:4161 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr ""
 
-#: story/objectives.gd:4104
+#: story/objectives.gd:4111
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr ""
 
-#: story/objectives.gd:4143
+#: story/objectives.gd:4150
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr ""
 
-#: story/objectives.gd:4147
+#: story/objectives.gd:4154
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4153 ui/rocket_picker.gd:179
+#: story/objectives.gd:4160 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr ""
 
@@ -3204,7 +3208,7 @@ msgstr ""
 msgid "Build the trash bin  {interact}"
 msgstr ""
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:390 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:391 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr ""
 
@@ -4524,19 +4528,27 @@ msgstr ""
 msgid "E   open the Bot Bay"
 msgstr ""
 
-#: systems/camp/camp.gd:489
+#: systems/camp/camp.gd:254
+msgid "E   Build the workbench"
+msgstr ""
+
+#: systems/camp/camp.gd:302
+msgid "Workbench built! Press %s at it to buy upgrades."
+msgstr ""
+
+#: systems/camp/camp.gd:515
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr ""
 
-#: systems/camp/camp.gd:500
+#: systems/camp/camp.gd:526
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr ""
 
-#: systems/camp/camp.gd:506
+#: systems/camp/camp.gd:532
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr ""
 
-#: systems/camp/camp.gd:512
+#: systems/camp/camp.gd:538
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr ""
 
@@ -4568,7 +4580,7 @@ msgstr ""
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr ""
 
-#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:75
+#: systems/camp/locker_cabinet.gd:74 ui/locker_panel.gd:75
 msgid "LOCKER"
 msgstr ""
 
@@ -5041,7 +5053,7 @@ msgid "Base"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1185 tools/walk_pad.gd:579 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1186 tools/walk_pad.gd:579 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr ""
@@ -5112,11 +5124,11 @@ msgstr ""
 msgid "Duck on Duty"
 msgstr ""
 
-#: tools/walk_opening.gd:406 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:407 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
-#: tools/walk_opening.gd:560 ui/objective_card.gd:519
+#: tools/walk_opening.gd:561 ui/objective_card.gd:519
 msgid "Optional bench upgrades"
 msgstr ""
 
