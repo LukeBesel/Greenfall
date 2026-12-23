@@ -739,6 +739,9 @@ func _move(delta: float) -> void:
 		var cell_s: float = stat("boost_seconds")
 		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
 			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		# Frost or heat has stopped the booster (systems/thermal_control.gd): a held key runs nothing,
+		# so it costs no charge and the charge refills meanwhile.
+		boost = boost and thermal.reset_left <= 0.0
 		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
