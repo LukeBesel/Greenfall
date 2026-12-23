@@ -79,7 +79,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH or _bench_open()):
+	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH and (lumi.sphere_motor == null or lumi.sphere_motor.grounded) or _bench_open()):
 		_got_off = false
 	_own_t -= delta
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
@@ -338,11 +338,13 @@ func _clear_step() -> Vector3:
 		return b.x * 1.6
 	var space := lumi.get_world_3d().direct_space_state
 	var u: Vector3 = lumi.up()
-	var deck: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
+	var deck: Vector3 = _under_him()
+	# In the air every spot was too deep below him, and he came down on top of the sled.
+	var aloft: bool = (lumi.global_position - deck).dot(u) > lumi.sphere_motor.ride_height + STEP_DROP
 	var wet: bool = lumi._water_at(lumi.global_position)
 	var hover: bool = lumi.stat("hover_water") >= 1.0 or (lumi.world != null and lumi.world.has_meta("hover_water"))
 	for d: Vector3 in _steps(b, u):
-		if _step_fits(space, u, deck, d, wet or hover):
+		if _step_fits(space, u, deck, d, wet or hover) and not (aloft and lumi.test_move(lumi.global_transform, d)):
 			return d
 	return Vector3.ZERO
 

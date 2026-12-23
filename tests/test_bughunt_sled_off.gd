@@ -232,3 +232,20 @@ func test_on_trash_the_sled_is_left_on_the_ground_under_it() -> void:
 	_lumi.global_position = Vector3.UP * (R + 0.8 + HoverSled.RIDE_LIFT)
 	_sled.dismount()
 	assert_almost_eq(_high(), 0.0, 0.1, "trash is scooped away: the sled would hang where it lay")
+
+
+func test_off_in_the_air_he_comes_down_beside_the_sled_and_the_bench_keeps_e() -> void:
+	_world.bench = _lumi.global_position + Vector3(0, 0, -2)
+	_sled.mount()
+	_run(0.5)
+	_lumi.global_position += _lumi.up() * 4.0
+	_lumi.sphere_motor.grounded = false
+	_lumi._move(DT)
+	_sled.dismount()
+	for i: int in 120:
+		_lumi._move(DT)
+		_sled._process(DT)
+	assert_true(_lumi.sphere_motor.grounded, "(set-up) he is down")
+	assert_between(_lumi.global_position.distance_to(_sled.global_position), 1.0, HoverSled.REACH, "beside the sled, not on top of it")
+	assert_true(_world.near_bench())
+	assert_false(_sled.takes_e(), "the way down is no walk away: the workbench still has E")
