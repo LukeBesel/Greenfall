@@ -1284,6 +1284,8 @@ var _walk_best: float = INF
 var _walk_still_t: float = 0.0
 var _walk_snags: int = 0
 var _far_picked_up: bool = false
+var _price_trip: bool = false
+var _price_wait: float = 0.0
 var _far_wait: float = 0.0
 
 
@@ -1388,6 +1390,15 @@ func _arc(p: Patch) -> bool:
 			# landmark), done the way a player does it, so the time per station is measured. Capped at
 			# --far-chain-max game seconds (default 2700; a stuck chain is logged and woken anyway).
 			# --far-dwell=S keeps the old stand-in: wait S seconds and wake.
+			if _price_trip:  # out for the next base's price, not for this base's chain
+				if _now() - _hop_t > 1500.0 or Hub.can_pay(Hub.far_cost(_far_restored(os_))):
+					print("[arc] %.1f min  has the next base's price  parts=%.0f" % [_now() / 60.0, GameState.get_currency("parts").to_float()])
+					_price_trip = false
+					_hop_state = 3
+					_hop_t = _now()
+					os_.hop_to(0)
+					return true
+				return _far_work(p, os_)
 			if DevHooks.has("far-dwell"):
 				if _now() - _hop_t < DevHooks.get_f("far-dwell", 240.0):
 					return true
@@ -1575,6 +1586,27 @@ func _arc(p: Patch) -> bool:
 			_event("launch", {"to": _hop_to})
 			os_.hop_to(_hop_to)
 			_mark.call_deferred("hop_%d_s" % (nf + 2))  # [v7play] --stop-at=hop_N_s: save and quit mid-flight
+			return true
+	# Nothing left to clean at home and the next base's price still short (mostly Parts, which Lumi finds in
+	# the trash): off to the newest base, whose ground is still full of it.
+	_price_wait = _price_wait + _dt if want_hub and _task == "idle" and not Hub.can_pay(fc) else 0.0
+	if _price_wait > 20.0 and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building:
+		var dirty: int = 0
+		for e: Dictionary in HubPlan.entries(os_.sm.planet_id):
+			if int(e["site"]) > 0 and os_.sm.built[int(e["site"])] != 0:
+				dirty = int(e["site"])
+		if dirty > 0:
+			if not _at_base(p):
+				_go(p, os_.sm.pad_xf(0).origin, 3.0)
+				return true
+			_price_wait = 0.0
+			_price_trip = true
+			_hop_state = 1
+			_hop_t = _now()
+			_hop_to = dirty
+			_focus_hex = -1
+			print("[arc] %.1f min  home is clean: off to site %d for the next base's price  parts=%.0f" % [_now() / 60.0, dirty, GameState.get_currency("parts").to_float()])
+			os_.hop_to(dirty)
 			return true
 	if str(d.get("key", "")) == "drive_tier" and Homeward.drive() < int(d.get("target", 5)) and Homeward.drive_blocker(false) == "":
 		if Homeward.buy_drive(false):
