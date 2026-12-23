@@ -1384,7 +1384,7 @@ func _handle_cubing(delta: float) -> void:
 		start_cube()
 
 
-## The Request Board adds a precision option without slowing ordinary sweeps.
+## The Requests Board adds a precision option without slowing ordinary sweeps.
 ## With an empty chest, the first lock selects a material. A single pulse can
 ## use the remaining locks on that material only. Normal flight, weight and
 ## payment rules still apply, including to partial bites of a heavy piece.

@@ -767,7 +767,10 @@ static func first_cd_text(id: String, deck: Node = director()) -> String:
 	var heading := TranslationServer.translate("New CD: %s by %s") % credits
 	if first_cd_playing(id, deck):
 		heading = TranslationServer.translate("New CD found – playing now!") + "\n" + TranslationServer.translate("%s by %s") % credits
-	return heading + "\n" + TranslationServer.translate("A song from before the disaster! Juno can play your CDs.") + "\n" + TranslationServer.translate("Replay or switch songs") + ("\n" if Settings.last_input_pad else "  ") + receiver_control()
+	# The first CD can turn up minutes before Juno does: no word of him until he is on Lumi's shoulder.
+	var about := TranslationServer.translate("A song from before the disaster! Juno can play your CDs.") if Glim.is_found() \
+		else TranslationServer.translate("A song from before the disaster!")
+	return heading + "\n" + about + "\n" + TranslationServer.translate("Replay or switch songs") + ("\n" if Settings.last_input_pad else "  ") + receiver_control()
 
 
 ## A save made before the first-CD rule: one that has been played (a clean hex, or the songs it

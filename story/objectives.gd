@@ -922,7 +922,7 @@ func _survey_keepsake(route: Dictionary, patient: bool = false) -> void:
 			_keepsake_hex = h
 			route["_survey_cell"] = h
 			route["_buried"] = true
-			line = tr(str(item.name)) + "  ·  " + tr(str(item.hint))
+			line = tr("Keepsake nearby: %s. %s") % [tr(str(item.name)), tr(str(item.hint))]
 		route["desc"] = line
 		route["_launch_work"] = {"cue": "keepsake", "why": line}
 		return
@@ -1235,7 +1235,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	if launch_ready and LaunchJobs.can_build_board(world):
 		var price := BenchTiers.next_cost()
 		if float(price.get("cubes", 0)) <= budget and float(price.get("parts", 0)) <= spare:
-			return {"why": tr("Build the Request Board to earn cubes."), "bench": "bench_tier"}
+			return {"why": tr("Build the Requests Board to earn cubes."), "bench": "bench_tier"}
 	for tool: String in ["compartment_size", "multi_lock"]:
 		var needed := 2 if tool == "compartment_size" else 1
 		if GameState.level_of(tool) < needed and Economy.is_unlocked(tool) and Economy.upgrade_cost(tool).to_float() <= budget:
@@ -2037,7 +2037,7 @@ func _complete_goal() -> void:
 	var g: Goals = goals()
 	if gi < 0 or g == null:
 		return
-	var text: String = tr(str(g.chain[gi].get("text", "")))
+	var text: String = task_title(g.chain[gi])  # the card's own words
 	var rw: String = GoalsPanel.reward_text(g.reward_of(gi), 1.0)
 	var ch0: int = chapter()  # [chapters]
 	# The Big Wheel and Tall Stack are goal steps. Their wake already
@@ -4457,7 +4457,7 @@ func discovery_hint(usual: String) -> String:
 	if _exploration_hint_for == destination:
 		return ""
 	_exploration_hint_for = destination
-	return tr("Gold leads to %s. Mint gear and pink CD clues are optional.") % destination
+	return tr("The gold light leads to %s. Mint and pink lights are optional: gear and CD clues.") % destination
 
 
 var _walk_start := Vector2(-1.0, -1.0)

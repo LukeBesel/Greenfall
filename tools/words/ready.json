@@ -10494,5 +10494,173 @@
   "ja": "セーブファイルが見つかりませんでした。ひとつ前の控えを読み込みました。",
   "pt_BR": "Um arquivo de salvamento estava faltando. A cópia anterior foi carregada.",
   "zh_CN": "缺少一个存档文件。已载入之前保存的副本。"
+ },
+ "Build the Requests Board for jobs while we clean.": {
+  "de": "Baue das Auftragsbrett für Aufträge beim Aufräumen.",
+  "es": "Construye el tablón de encargos para hacer encargos mientras limpiamos.",
+  "fr": "Construis le tableau des demandes pour gagner des récompenses en nettoyant.",
+  "ja": "依頼ボードを作って、掃除しながら依頼をこなそう。",
+  "pt_BR": "Monte o quadro de pedidos para fazer tarefas enquanto limpamos.",
+  "zh_CN": "建造委托板，边清理边做任务。"
+ },
+ "Build the Requests Board to earn cubes.": {
+  "de": "Baue das Auftragsbrett, um Würfel zu verdienen.",
+  "es": "Construye el tablón de encargos para ganar cubos.",
+  "fr": "Construis le tableau des demandes pour gagner des cubes.",
+  "ja": "依頼ボードを作ってキューブを稼ごう。",
+  "pt_BR": "Monte o quadro de pedidos para ganhar cubos.",
+  "zh_CN": "建造委托板，赚取方块。"
+ },
+ "Build the Requests Board for paid jobs.": {
+  "de": "Baue das Auftragsbrett für bezahlte Aufträge.",
+  "es": "Construye el tablón de encargos para tener trabajos pagados.",
+  "fr": "Construis le tableau des demandes pour des missions payées.",
+  "ja": "依頼ボードを作って、報酬のある仕事を受けよう。",
+  "pt_BR": "Monte o quadro de pedidos para ter trabalhos pagos.",
+  "zh_CN": "建造委托板，接有报酬的工作。"
+ },
+ "Workbench Mk IV: Requests Board": {
+  "de": "Werkbank Mk IV: Auftragsbrett",
+  "es": "Banco de trabajo Mk IV: Tablón de encargos",
+  "fr": "Établi Mk IV : Tableau des demandes",
+  "ja": "作業台Mk IV：依頼ボード",
+  "pt_BR": "Bancada Mk IV: Quadro de pedidos",
+  "zh_CN": "工作台 Mk IV：委托板"
+ },
+ "At the workbench, add the Requests Board in the Upgrades tab.": {
+  "de": "Bau an der Werkbank im Tab „Upgrades“ das Auftragsbrett an.",
+  "es": "En el banco de trabajo, añade el Tablón de encargos en la pestaña Mejoras.",
+  "fr": "À l'établi, ajoute le Tableau des demandes dans l'onglet Améliorations.",
+  "ja": "作業台の「アップグレード」タブで依頼ボードを追加しよう。",
+  "pt_BR": "Na bancada, adicione o Quadro de pedidos na aba Melhorias.",
+  "zh_CN": "在工作台的“升级”页签里加装委托板。"
+ },
+ "New at the workbench: the Requests Board. Small jobs, real rewards.": {
+  "de": "Neu an der Werkbank: das Auftragsbrett. Kleine Jobs, echte Belohnungen.",
+  "es": "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, premios de verdad.",
+  "fr": "Nouveau à l'établi : le tableau des demandes. Petits boulots, vraies récompenses.",
+  "ja": "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。",
+  "pt_BR": "Novo na bancada: o quadro de pedidos. Trabalhos pequenos, recompensas de verdade.",
+  "zh_CN": "工作台新功能：委托板。小活儿，真奖励。"
+ },
+ "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale.": {
+  "de": "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage.",
+  "es": "Hasta que tengamos un Haul Bug, pulsa [%s] junto a una paca y llévala a la báscula.",
+  "fr": "En attendant le Haul Bug, appuie sur [%s] près d'une balle et porte-la à la balance.",
+  "ja": "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。",
+  "pt_BR": "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a balança.",
+  "zh_CN": "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到磅秤上。"
+ },
+ "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known she helped)": {
+  "de": "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n\nWarm gehalten. Es geht ihnen gut. Mehr als gut.\n\n— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)",
+  "es": "[Bajo la nota del día 30, una línea nueva con tinta brillante:]\n\nLos mantuvimos calientes. Están bien. Más que bien.\n\n— LM-1 (y WREN, que quiere que conste que ayudó)",
+  "fr": "[Sous le mot du jour 30, une nouvelle ligne à l'encre vive :]\n\nGardés au chaud. Ils vont bien. Plus que bien.\n\n— LM-1 (et WREN, qui tient à préciser qu'elle a aidé)",
+  "ja": "［30日目のメモの下に、明るいインクで新しい1行：］\n\n温めておいたよ。元気だよ。元気すぎるくらい。\n\n— LM-1（と、手伝ったことを知っておいてほしい WREN）",
+  "pt_BR": "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n\nMantivemos aquecidas. Estão bem. Mais do que bem.\n\n— LM-1 (e WREN, que faz questão de dizer que ajudou)",
+  "zh_CN": "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n\n一直让它们暖着。它们很好。好得不得了。\n\n— LM-1（还有 WREN，她希望大家知道她帮了忙）"
+ },
+ "You can build the Requests Board now: workbench, Upgrades tab.": {
+  "de": "Du kannst jetzt das Auftragsbrett bauen: Werkbank, Tab Upgrades.",
+  "es": "Ya puedes construir el tablón de encargos: banco de trabajo, pestaña Mejoras.",
+  "fr": "Tu peux construire le tableau des demandes : établi, onglet Améliorations.",
+  "ja": "依頼ボードを作れるようになったよ：作業台、アップグレードタブ。",
+  "pt_BR": "Você já pode construir o quadro de pedidos: bancada, aba Melhorias.",
+  "zh_CN": "现在可以建造委托板了：工作台，“升级”页签。"
+ },
+ "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench.": {
+  "de": "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Kleine Arbeiten, und sie werden noch bezahlt. Sie hängen am Auftragsbrett an der Werkbank.",
+  "es": "La torre de señal ya capta las viejas órdenes de trabajo del Cradle. Son trabajos pequeños y todavía se pagan. Están en el tablón de encargos del banco de trabajo.",
+  "fr": "La tour radio capte maintenant les vieux ordres de travail du Cradle. De petits travaux, encore payés. Ils sont sur le tableau des demandes, à l'établi.",
+  "ja": "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。",
+  "pt_BR": "A torre de sinal já capta as velhas ordens de serviço da Cradle. São trabalhos pequenos e ainda pagam. Elas estão no quadro de pedidos, na bancada.",
+  "zh_CN": "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+ },
+ "Juno scans by himself. Each level scans more often.": {
+  "de": "Juno scannt von selbst. Mit jeder Stufe scannt er öfter.",
+  "es": "Juno escanea solo. Con cada nivel lo hace más a menudo.",
+  "fr": "Juno scanne tout seul. Chaque niveau le fait scanner plus souvent.",
+  "ja": "Junoが自分でスキャンする。レベルが上がるほど回数が増える。",
+  "pt_BR": "Juno escaneia sozinho. Cada nível faz isso com mais frequência.",
+  "zh_CN": "Juno 会自己扫描。等级越高，扫描越频繁。"
+ },
+ "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave.": {
+  "de": "Saatarche-Welle %d gepflanzt. Wenn genug Blumen blühen, schickt die Cradle neue Samen und ein Geschenk herunter. Die Karte ({open_globe}) zählt die nächste Welle.",
+  "es": "Oleada %d del Arca de Semillas plantada. Cuando florecen suficientes flores, el Cradle envía más semillas y un regalo. El mapa ({open_globe}) cuenta la próxima oleada.",
+  "fr": "Vague %d de l'Arche à graines plantée. Quand assez de fleurs ont éclos, le Cradle envoie d'autres graines et un cadeau. La carte ({open_globe}) compte la prochaine vague.",
+  "ja": "シードアーク第%d波が植えられた。花が十分に咲くと、Cradle号が新しい種と贈り物を送ってくれる。次の波はマップ（{open_globe}）で数えられる。",
+  "pt_BR": "Onda %d da Arca de Sementes plantada. Quando flores suficientes desabrocham, a Cradle envia mais sementes e um presente. O mapa ({open_globe}) conta a próxima onda.",
+  "zh_CN": "种子方舟第 %d 波已种下。开的花够多时，Cradle号会送来更多种子和一份礼物。地图（{open_globe}）会记录下一波的进度。"
+ },
+ "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench.": {
+  "de": "Juno hält sich noch an deiner Kapsel fest, Lumi. Klein, mit einer Lampe. Reparier ihn an der Werkbank.",
+  "es": "Juno sigue agarrado a tu cápsula, Lumi. Es pequeño y lleva una lámpara. Repáralo en el banco de trabajo.",
+  "fr": "Juno s'accroche encore à ta capsule, Lumi. Il est petit, avec une lampe. Répare-le à l'établi.",
+  "ja": "Junoがまだきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。",
+  "pt_BR": "Juno ainda está se segurando na sua cápsula, Lumi. Ele é pequeno e tem uma lâmpada. Conserte-o na bancada.",
+  "zh_CN": "Juno 还抓着你的逃生舱，Lumi。他小小的，带着一盏灯。到工作台把他修好吧。"
+ },
+ "WREN reaches you through the signal tower. Each level makes her clearer.": {
+  "de": "WREN erreicht dich über den Funkturm. Mit jeder Stufe hörst du sie klarer.",
+  "es": "WREN te habla a través de la torre de señal. Con cada nivel se le oye mejor.",
+  "fr": "WREN te parle par la tour radio. Chaque niveau rend sa voix plus claire.",
+  "ja": "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。",
+  "pt_BR": "WREN chega até você pela torre de sinal. Cada nível a deixa mais clara.",
+  "zh_CN": "WREN 通过信号塔联系你。每升一级，她的声音就更清楚。"
+ },
+ "A song from before the disaster!": {
+  "de": "Ein Lied von vor der Katastrophe!",
+  "es": "¡Una canción de antes del desastre!",
+  "fr": "Une chanson d'avant la catastrophe !",
+  "ja": "災害が起きる前の曲だ！",
+  "pt_BR": "Uma música de antes do desastre!",
+  "zh_CN": "这是灾难前的歌！"
+ },
+ "There are rocket parts on both banks of the river. Start on this side of the Wend.": {
+  "de": "An beiden Ufern des Flusses liegen Raketenteile. Fang auf dieser Seite des Wend an.",
+  "es": "Hay piezas del cohete en ambas orillas del río. Empieza en este lado del Wend.",
+  "fr": "Il y a des pièces de fusée sur les deux rives du fleuve. Commence de ce côté du Wend.",
+  "ja": "川の両岸にロケットの部品があるよ。まずはWend川のこちら側から。",
+  "pt_BR": "Há peças do foguete nas duas margens do rio. Comece deste lado do Wend.",
+  "zh_CN": "河的两岸都有火箭零件。先从 Wend 河这边找起。"
+ },
+ "%s is awake. %s keeps cleaning after you leave.": {
+  "de": "%s ist wach. %s räumt weiter auf, wenn du weiterziehst.",
+  "es": "%s ha despertado. %s seguirá limpiando cuando te vayas.",
+  "fr": "%s est réveillé. %s continue de nettoyer quand tu repars.",
+  "ja": "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。",
+  "pt_BR": "%s despertou. %s continua limpando quando você seguir viagem.",
+  "zh_CN": "%s 醒来了。你离开以后，%s 会继续清理。"
+ },
+ "Build the Orbital drive": {
+  "de": "Bau den Orbitalantrieb",
+  "es": "Construye el motor Orbital",
+  "fr": "Construis la propulsion orbitale",
+  "ja": "オービタルドライブを作る",
+  "pt_BR": "Construa o propulsor Orbital",
+  "zh_CN": "建造轨道推进器"
+ },
+ "Keepsake nearby: %s. %s": {
+  "de": "Andenken in der Nähe: %s. %s",
+  "es": "Recuerdo cerca: %s. %s",
+  "fr": "Souvenir à proximité : %s. %s",
+  "ja": "近くに思い出の品：%s。%s",
+  "pt_BR": "Lembrança por perto: %s. %s",
+  "zh_CN": "附近有纪念品：%s。%s"
+ },
+ "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues.": {
+  "de": "Das goldene Licht führt zu %s. Mintgrüne und rosa Lichter sind optional: Ausrüstung und CD-Hinweise.",
+  "es": "La luz dorada lleva a %s. Las luces verde menta y rosas son opcionales: equipo y pistas de CD.",
+  "fr": "La lumière dorée mène à %s. Les lumières vert menthe et roses sont facultatives : équipement et indices de CD.",
+  "ja": "金色の光は%sへの道しるべ。薄緑とピンクの光は寄り道：装備とCDのヒント。",
+  "pt_BR": "A luz dourada leva a %s. As luzes verde-menta e rosas são opcionais: equipamento e pistas de CDs.",
+  "zh_CN": "金色的光通往%s。薄荷绿和粉色的光可去可不去：装备和 CD 线索。"
+ },
+ "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots.": {
+  "de": "Rahmen repariert. Der Bot-Fabrikator (Werkbank, „Basis“) baut neue Roboter.",
+  "es": "Armazón reparado. El fabricador de robots (banco de trabajo, Base) crea robots.",
+  "fr": "Châssis réparé. Le Fabricateur de robots (établi, sous Base) crée des robots.",
+  "ja": "フレーム修理完了。ボットファブリケーター（作業台の「基地」）が新しいロボットを作る。",
+  "pt_BR": "Estrutura consertada. O fabricador de robôs (bancada, Base) cria novos robôs.",
+  "zh_CN": "机架修复完毕。机器人制造机（工作台“基地”分类）会造新机器人。"
  }
 }

@@ -512,7 +512,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:545 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -793,8 +793,8 @@ msgid "Clear blocks near home to reach the bridge controls."
 msgstr "清理基地附近的街区，找到桥的控制台。"
 
 #: planet/bellford/bellford.gd:356
-msgid "There are rocket parts on both banks. Start on this side of the Wend."
-msgstr "两岸都有火箭零件。先从 Wend 河这边找起。"
+msgid "There are rocket parts on both banks of the river. Start on this side of the Wend."
+msgstr "河的两岸都有火箭零件。先从 Wend 河这边找起。"
 
 #: planet/bellford/bellford.gd:358
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
@@ -1181,11 +1181,11 @@ msgstr "%s：先唤醒这座基地。"
 msgid "E   Build here: %s  (%s)"
 msgstr "E   在这里建造：%s  (%s)"
 
-#: planet/sites/far_yard.gd:766 planet/sites/far_yard.gd:817
+#: planet/sites/far_yard.gd:760
 msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
-#: planet/sites/far_yard.gd:785
+#: planet/sites/far_yard.gd:792
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
@@ -1312,8 +1312,8 @@ msgid "Waking the %s needs %s."
 msgstr "唤醒%s需要 %s。"
 
 #: planet/sites/hub_purpose.gd:416
-msgid "%s is awake. %s keeps cleaning when you fly on."
-msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+msgid "%s is awake. %s keeps cleaning after you leave."
+msgstr "%s 醒来了。你离开以后，%s 会继续清理。"
 
 #: planet/sites/hub_purpose.gd:456
 msgid "%s grows: level %d."
@@ -2517,11 +2517,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1281
+#: scenes/slice_orbit.gd:1283
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1430 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1432 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -3126,7 +3126,7 @@ msgid "Add an arm at the Bot Bay. %s → %s per bot."
 msgstr "在机器人舱加装机械臂。每台耗时 %s → %s。"
 
 #: story/launch_jobs.gd:255
-msgid "Build the Request Board for jobs while we clean."
+msgid "Build the Requests Board for jobs while we clean."
 msgstr "建造委托板，边清理边做任务。"
 
 #: story/objectives.gd:313
@@ -3228,6 +3228,10 @@ msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 #: story/objectives.gd:860 story/vision_tvs.gd:396
 msgid "E   Tune in the old TV"
 msgstr "E   调好这台老电视"
+
+#: story/objectives.gd:925
+msgid "Keepsake nearby: %s. %s"
+msgstr "附近有纪念品：%s。%s"
 
 #: story/objectives.gd:970
 msgid "Perfect! {interact} to pick up. Finish selling for +%d cubes."
@@ -3334,7 +3338,7 @@ msgid "Sell full bales to pay for the Orbital drive."
 msgstr "卖掉装满的捆包，攒钱购买轨道推进器。"
 
 #: story/objectives.gd:1238
-msgid "Build the Request Board to earn cubes."
+msgid "Build the Requests Board to earn cubes."
 msgstr "建造委托板，赚取方块。"
 
 #: story/objectives.gd:1243 systems/glim/glim_guide.gd:776
@@ -3501,8 +3505,8 @@ msgid "%d m"
 msgstr "%d 米"
 
 #: story/objectives.gd:4460
-msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
-msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
+msgid "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues."
+msgstr "金色的光通往%s。薄荷绿和粉色的光可去可不去：装备和 CD 线索。"
 
 #: story/objectives.gd:4499
 msgid "Halfway, Lumi. Your crew sold a load back home."
@@ -3744,35 +3748,35 @@ msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重�
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:91
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi，火箭坠落时，你救下了种子盘。我还以为你会去抓操纵杆。"
 
-#: story/wren.gd:93
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "我又听见你给种子唱歌了。要我把这支曲子传给别的星球吗？"
 
-#: story/wren.gd:95
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi，你给种子唱的那首歌……摩天轮以前每晚都放。"
 
-#: story/wren.gd:97
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Lumi，你在我们的航图上标了五座花园。每个星球一座。我们去种吧。"
 
-#: story/wren.gd:191
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi？找到你了。Verdance 的引力比我算的还要强。"
 
-#: story/wren.gd:194
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "要进入轨道，我们还需要加固机架、制导系统、燃料电池和推进器。先飞短途，一件件凑齐。"
 
-#: story/wren.gd:350
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Lumi，我在轨道上都能听见你的队伍干活。刚才基地的磅秤响了一声。"
 
-#: story/wren.gd:359
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。"
 
@@ -3804,11 +3808,15 @@ msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 msgid "Wilderness: %s."
 msgstr "荒野：%s。"
 
-#: systems/bloom.gd:313
+#: systems/bloom.gd:325
+msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
+msgstr "种子方舟第 %d 波已种下。开的花够多时，Cradle号会送来更多种子和一份礼物。地图（{open_globe}）会记录下一波的进度。"
+
+#: systems/bloom.gd:328
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:349
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 
@@ -3926,43 +3934,43 @@ msgstr "委托完成：%s。到工作台领取。"
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "委托已完成。前往工作台领取奖励。"
 
-#: systems/contracts.gd:408
-msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
-msgstr "委托板可以建造了：工作台，“升级”页签，委托板。"
+#: systems/contracts.gd:406
+msgid "You can build the Requests Board now: workbench, Upgrades tab."
+msgstr "现在可以建造委托板了：工作台，“升级”页签。"
 
-#: systems/contracts.gd:417
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#: systems/contracts.gd:419
+msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench."
+msgstr "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+
+#: systems/contracts.gd:421
+msgid "New at the workbench: the Requests Board. Small jobs, real rewards."
 msgstr "工作台新功能：委托板。小活儿，真奖励。"
 
-#: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
-msgstr "信号塔现在能收到Cradle号的旧工作单了。它们在工作台的委托板上。"
-
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr "委托完成：%s。"
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:571
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "委托奖励：%s。在储物柜里用它给机器人涂装。"
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:574
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "委托奖励：%s。去储物柜装上。"
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:578 systems/contracts.gd:597
 msgid "Requests reward: %s."
 msgstr "委托奖励：%s。"
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:605
 msgid "Unknown item"
 msgstr "未知物品"
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:618
 msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:619 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"
@@ -4351,43 +4359,43 @@ msgstr "火箭推进器已建成：%s。"
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
 
-#: systems/homeward_director.gd:573
+#: systems/homeward_director.gd:574
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
-#: systems/homeward_director.gd:610
+#: systems/homeward_director.gd:611
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:666
+#: systems/homeward_director.gd:667
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:749
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整整五颗星球。"
 
-#: systems/homeward_director.gd:750
+#: systems/homeward_director.gd:751
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整颗星球。"
 
-#: systems/homeward_director.gd:834
+#: systems/homeward_director.gd:835
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:837
+#: systems/homeward_director.gd:838
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:1128
+#: systems/homeward_director.gd:1129
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
@@ -4998,11 +5006,15 @@ msgstr "发现新 CD，正在播放！"
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:771
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "这是灾难前的歌！Juno 能播放你的 CD。"
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:772
+msgid "A song from before the disaster!"
+msgstr "这是灾难前的歌！"
+
+#: systems/tunes.gd:773
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
 
@@ -5038,19 +5050,19 @@ msgstr "E   建造工作台"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "工作台建好了！在旁边按 %s 购买升级。"
 
-#: systems/camp/camp.gd:518
+#: systems/camp/camp.gd:523
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "垃圾桶建好了。走过去就能清空胸舱。"
 
-#: systems/camp/camp.gd:529
+#: systems/camp/camp.gd:534
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（%d 级）：已满级"
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:540
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:546
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "垃圾桶已升级：%s。这里的捆包售价为 %d%%。"
 
@@ -5063,7 +5075,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d级"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
 #: systems/camp/hub_builds.gd:222
@@ -5294,7 +5306,7 @@ msgid "Want a bot that builds bots? Look under Base."
 msgstr "想要一台会造机器人的机器人吗？看看“基地”吧。"
 
 #: systems/glim/glim_guide.gd:471
-msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到磅秤上。"
 
 #: systems/glim/glim_guide.gd:484
@@ -5661,11 +5673,11 @@ msgstr "起飞"
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1485 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "火箭尚未就绪"
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1561 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "免费"
 
@@ -6190,7 +6202,7 @@ msgstr "先把基地重建到 %d 级。"
 msgid "Not yet. Keep playing."
 msgstr "还不行。继续玩吧。"
 
-#: ui/bench_tiers.gd:144
+#: ui/bench_tiers.gd:147
 msgid "%s built. New workbench tab: %s"
 msgstr "%s已建造。工作台新页签：%s"
 
@@ -14843,18 +14855,6 @@ msgstr "最高连击。铲子在唱歌。"
 msgid "Look at you go."
 msgstr "看看你多厉害。"
 
-#: data/events.json:wren
-msgid "Request complete. Collect at the workbench."
-msgstr "委托完成。去工作台领取。"
-
-#: data/events.json:wren
-msgid "Another request done. Your reward is waiting."
-msgstr "又完成一个委托。奖励在等你。"
-
-#: data/events.json:wren
-msgid "Request done. The board's lit up green."
-msgstr "委托达成。面板亮绿灯了。"
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
 msgstr "自动制造机器人。在“机器人舱 → 制造机”中启动和升级。每台都用盈余资金建造。"
@@ -14900,8 +14900,8 @@ msgid "Auto-Scan"
 msgstr "自动扫描"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself every few seconds."
-msgstr "Juno 每隔几秒就会自己扫描一次。"
+msgid "Juno scans by himself. Each level scans more often."
+msgstr "Juno 会自己扫描。等级越高，扫描越频繁。"
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -15314,8 +15314,8 @@ msgid "Build the Mk V Orbital drive"
 msgstr "建造 Mk V 轨道推进器"
 
 #: data/goals.json:goals[home_drive_5].short
-msgid "Build the Mk V drive"
-msgstr "建造 Mk V 推进器"
+msgid "Build the Orbital drive"
+msgstr "建造轨道推进器"
 
 #: data/goals.json:goals[home_land_1].text
 msgid "Fly to another planet"
@@ -16024,13 +16024,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known he helped)"
+"— LM-1 (and WREN, who wants it known she helped)"
 msgstr ""
 "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
 "\n"
 "一直让它们暖着。它们很好。好得不得了。\n"
 "\n"
-"—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
+"— LM-1（还有 WREN，她希望大家知道她帮了忙）"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -16336,8 +16336,8 @@ msgid "Under Base. He lights the dark and finds missed trash."
 msgstr "“基地”分类。他能照亮黑夜，还能找到漏掉的垃圾。"
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
-msgstr "还有个东西抓着你的逃生舱，Lumi。小小的，带着一盏灯。到工作台把他修好吧。"
+msgid "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+msgstr "Juno 还抓着你的逃生舱，Lumi。他小小的，带着一盏灯。到工作台把他修好吧。"
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -16613,7 +16613,7 @@ msgid "Press bales. Your Haul Bug sells them."
 msgstr "压好捆包。Haul Bug 会卖掉它们。"
 
 #: data/planet_words.json:all
-msgid "Build the Request Board for paid jobs."
+msgid "Build the Requests Board for paid jobs."
 msgstr "建造委托板，接有报酬的工作。"
 
 #: data/planet_words.json:all
@@ -16813,8 +16813,8 @@ msgid "Reinforced Frame"
 msgstr "加固机架"
 
 #: data/planets.json:verdance.hubs[gantry_works].piece.line
-msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
-msgstr "机架修复完毕。在工作台的“基地”分类中可以找到机器人制造机。"
+msgid "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots."
+msgstr "机架修复完毕。机器人制造机（工作台“基地”分类）会造新机器人。"
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane still stands."
@@ -22002,7 +22002,7 @@ msgid "Adds a research desk. Study your finds to unlock new machines."
 msgstr "增加研究桌。研究找到的物品，解锁新机器。"
 
 #: data/workbench.json:tiers[3].name
-msgid "Workbench Mk IV: Request Board"
+msgid "Workbench Mk IV: Requests Board"
 msgstr "工作台 Mk IV：委托板"
 
 #: data/workbench.json:tiers[3].desc
@@ -25026,7 +25026,7 @@ msgid "Workbench, Requests tab. Do the job, then claim the pay there."
 msgstr "工作台的“委托”页签。完成工作，再回到那里领取报酬。"
 
 #: data/planets/rime/route.json:objectives[rime_requests].hint
-msgid "At the workbench, add the Request Board in the Upgrades tab."
+msgid "At the workbench, add the Requests Board in the Upgrades tab."
 msgstr "在工作台的“升级”页签里加装委托板。"
 
 #: data/planets/rime/route.json:objectives[rime_requests].lines
@@ -25933,6 +25933,85 @@ msgstr "清理最后一个六角格。然后看着潮水涨起来。"
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
 
+#~ msgid "The gold light leads to %s. Mint and pink lights are extras: gear and CD clues."
+#~ msgstr "金色的光通往%s。薄荷绿和粉色的光是额外发现：装备和 CD 线索。"
+
+#~ msgid "Frame repaired. New at the workbench under Base: the Bot Fabricator. It builds robots by itself."
+#~ msgstr "机架修复完毕。工作台的“基地”分类里新增了机器人制造机，它会自己造机器人。"
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s 醒来了。你飞走以后，%s 会继续清理。"
+
+#~ msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
+#~ msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
+
+#~ msgid "Build the Mk V drive"
+#~ msgstr "建造 Mk V 推进器"
+
+#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
+#~ msgstr "机架修复完毕。在工作台的“基地”分类中可以找到机器人制造机。"
+
+#~ msgid "There are rocket parts on both banks. Start on this side of the Wend."
+#~ msgstr "两岸都有火箭零件。先从 Wend 河这边找起。"
+
+#~ msgid "Build the Request Board for jobs while we clean."
+#~ msgstr "建造委托板，边清理边做任务。"
+
+#~ msgid "Build the Request Board to earn cubes."
+#~ msgstr "建造委托板，赚取方块。"
+
+#~ msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
+#~ msgstr "委托板可以建造了：工作台，“升级”页签，委托板。"
+
+#~ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#~ msgstr "工作台新功能：委托板。小活儿，真奖励。"
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
+#~ msgstr "信号塔现在能收到Cradle号的旧工作单了。它们在工作台的委托板上。"
+
+#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+#~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
+
+#~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+#~ msgstr "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到磅秤上。"
+
+#~ msgid "Request complete. Collect at the workbench."
+#~ msgstr "委托完成。去工作台领取。"
+
+#~ msgid "Another request done. Your reward is waiting."
+#~ msgstr "又完成一个委托。奖励在等你。"
+
+#~ msgid "Request done. The board's lit up green."
+#~ msgstr "委托达成。面板亮绿灯了。"
+
+#~ msgid "Juno scans by himself every few seconds."
+#~ msgstr "Juno 每隔几秒就会自己扫描一次。"
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known he helped)"
+#~ msgstr ""
+#~ "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
+#~ "\n"
+#~ "一直让它们暖着。它们很好。好得不得了。\n"
+#~ "\n"
+#~ "—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
+
+#~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+#~ msgstr "还有个东西抓着你的逃生舱，Lumi。小小的，带着一盏灯。到工作台把他修好吧。"
+
+#~ msgid "Build the Request Board for paid jobs."
+#~ msgstr "建造委托板，接有报酬的工作。"
+
+#~ msgid "Workbench Mk IV: Request Board"
+#~ msgstr "工作台 Mk IV：委托板"
+
+#~ msgid "At the workbench, add the Request Board in the Upgrades tab."
+#~ msgstr "在工作台的“升级”页签里加装委托板。"
+
 #~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 #~ msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
@@ -26436,9 +26515,6 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 
 #~ msgid "Flying costs nothing."
 #~ msgstr "飞行不花钱。"
-
-#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-#~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
 #~ msgid "BURIED PART  %s  ·  %.1f m"
 #~ msgstr "埋藏零件  %s  ·  %.1f 米"
@@ -27496,19 +27572,6 @@ msgstr "就快完成了。我想看看这片海里什么垃圾都没有的样子
 
 #~ msgid "Clean Verdance to 25%"
 #~ msgstr "把Verdance清理到25%"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known she helped)"
-#~ msgstr ""
-#~ "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
-#~ "\n"
-#~ "一直让它们暖着。它们很好。好得不得了。\n"
-#~ "\n"
-#~ "— LM-1（还有 WREN，她希望大家知道她帮了忙）"
 
 #~ msgid "Lumi, the Cradle can hear you! Testing your pod for the flight home."
 #~ msgstr "Lumi，Cradle号收到信号了！我来试试你的逃生舱能不能飞回家。"

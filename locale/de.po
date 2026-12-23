@@ -512,7 +512,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Erfordert Basisstufe %d oder Forschung: %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:545 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -793,8 +793,8 @@ msgid "Clear blocks near home to reach the bridge controls."
 msgstr "Säubere die Blocks nahe der Basis, um zur Brückensteuerung zu gelangen."
 
 #: planet/bellford/bellford.gd:356
-msgid "There are rocket parts on both banks. Start on this side of the Wend."
-msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
+msgid "There are rocket parts on both banks of the river. Start on this side of the Wend."
+msgstr "An beiden Ufern des Flusses liegen Raketenteile. Fang auf dieser Seite des Wend an."
 
 #: planet/bellford/bellford.gd:358
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
@@ -1181,11 +1181,11 @@ msgstr "%s: Weck zuerst diese Basis."
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Hier bauen: %s  (%s)"
 
-#: planet/sites/far_yard.gd:766 planet/sites/far_yard.gd:817
+#: planet/sites/far_yard.gd:760
 msgid "Built: %s. It belongs to this base."
 msgstr "Gebaut: %s. Gehört zu dieser Basis."
 
-#: planet/sites/far_yard.gd:785
+#: planet/sites/far_yard.gd:792
 msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
@@ -1313,8 +1313,8 @@ msgid "Waking the %s needs %s."
 msgstr "Zum Wecken (%s) fehlen: %s."
 
 #: planet/sites/hub_purpose.gd:416
-msgid "%s is awake. %s keeps cleaning when you fly on."
-msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterfliegst."
+msgid "%s is awake. %s keeps cleaning after you leave."
+msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterziehst."
 
 #: planet/sites/hub_purpose.gd:456
 msgid "%s grows: level %d."
@@ -2526,11 +2526,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1281
+#: scenes/slice_orbit.gd:1283
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1430 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1432 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -3135,7 +3135,7 @@ msgid "Add an arm at the Bot Bay. %s → %s per bot."
 msgstr "Montiere einen Arm in der Bot-Bucht. %s → %s pro Roboter."
 
 #: story/launch_jobs.gd:255
-msgid "Build the Request Board for jobs while we clean."
+msgid "Build the Requests Board for jobs while we clean."
 msgstr "Baue das Auftragsbrett für Aufträge beim Aufräumen."
 
 #: story/objectives.gd:313
@@ -3237,6 +3237,10 @@ msgstr "Die Rakete wartet auf der Startrampe. Zuhause steht ganz oben auf ihrer 
 #: story/objectives.gd:860 story/vision_tvs.gd:396
 msgid "E   Tune in the old TV"
 msgstr "E   Alten Fernseher einstellen"
+
+#: story/objectives.gd:925
+msgid "Keepsake nearby: %s. %s"
+msgstr "Andenken in der Nähe: %s. %s"
 
 #: story/objectives.gd:970
 msgid "Perfect! {interact} to pick up. Finish selling for +%d cubes."
@@ -3343,7 +3347,7 @@ msgid "Sell full bales to pay for the Orbital drive."
 msgstr "Verkaufe volle Ballen für den Orbitalantrieb."
 
 #: story/objectives.gd:1238
-msgid "Build the Request Board to earn cubes."
+msgid "Build the Requests Board to earn cubes."
 msgstr "Baue das Auftragsbrett, um Würfel zu verdienen."
 
 #: story/objectives.gd:1243 systems/glim/glim_guide.gd:776
@@ -3510,8 +3514,8 @@ msgid "%d m"
 msgstr "%d m"
 
 #: story/objectives.gd:4460
-msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
-msgstr "Gold führt zu %s. Die mintgrünen Zahnrad- und rosa CD-Hinweise sind freiwillig."
+msgid "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues."
+msgstr "Das goldene Licht führt zu %s. Mintgrüne und rosa Lichter sind optional: Ausrüstung und CD-Hinweise."
 
 #: story/objectives.gd:4499
 msgid "Halfway, Lumi. Your crew sold a load back home."
@@ -3753,35 +3757,35 @@ msgstr "Vision gespeichert: %s (%d von %d). Im Kodex ({open_juno}) kannst du sie
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:91
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi, als die Rakete fiel, hast du die Saatschale gerettet. Ich dachte, du greifst nach der Steuerung."
 
-#: story/wren.gd:93
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "Ich habe dich wieder für die Samen singen hören. Soll ich das Lied zu den anderen Welten schicken?"
 
-#: story/wren.gd:95
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi, das Lied, das du den Samen singst … das Riesenrad hat es früher jeden Abend gespielt."
 
-#: story/wren.gd:97
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Du hast fünf Gärten auf unserer Flugkarte markiert, Lumi. Auf jeder Welt einen. Pflanzen wir sie."
 
-#: story/wren.gd:191
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi? Da bist du ja. Verdances Schwerkraft ist stärker als berechnet."
 
-#: story/wren.gd:194
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Für die Umlaufbahn brauchen wir einen stärkeren Rahmen, ein Leitsystem, eine Brennstoffzelle und Triebwerke. Ein kurzer Flug nach dem anderen."
 
-#: story/wren.gd:350
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ich höre dein Team bis hier oben, Lumi. Gerade hat die Waage im Hof geklingelt."
 
-#: story/wren.gd:359
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Erinnerst du dich an den ersten Grashalm, Lumi? Schau jetzt mal auf deine Karte [%s]."
 
@@ -3813,11 +3817,15 @@ msgstr "Saatarche-Welle %d  ·  %d / %d Blüten planetenweit"
 msgid "Wilderness: %s."
 msgstr "Wildnis: %s."
 
-#: systems/bloom.gd:313
+#: systems/bloom.gd:325
+msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
+msgstr "Saatarche-Welle %d gepflanzt. Wenn genug Blumen blühen, schickt die Cradle neue Samen und ein Geschenk herunter. Die Karte ({open_globe}) zählt die nächste Welle."
+
+#: systems/bloom.gd:328
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Saatarche-Welle %d auf ganz Verdance gepflanzt. Die Cradle wirft ein Geschenk ab. Nächste Welle: %d Blüten."
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:349
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance-Blüte: %s. %s"
 
@@ -3935,43 +3943,43 @@ msgstr "Auftrag erledigt: %s. Hol dir den Lohn an der Werkbank."
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "Aufträge erledigt. Hol dir deine Belohnungen an der Werkbank."
 
-#: systems/contracts.gd:408
-msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
-msgstr "Das Auftragsbrett kann gebaut werden: Werkbank, Tab Upgrades, Auftragsbrett."
+#: systems/contracts.gd:406
+msgid "You can build the Requests Board now: workbench, Upgrades tab."
+msgstr "Du kannst jetzt das Auftragsbrett bauen: Werkbank, Tab Upgrades."
 
-#: systems/contracts.gd:417
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#: systems/contracts.gd:419
+msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench."
+msgstr "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Kleine Arbeiten, und sie werden noch bezahlt. Sie hängen am Auftragsbrett an der Werkbank."
+
+#: systems/contracts.gd:421
+msgid "New at the workbench: the Requests Board. Small jobs, real rewards."
 msgstr "Neu an der Werkbank: das Auftragsbrett. Kleine Jobs, echte Belohnungen."
 
-#: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
-msgstr "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Sie hängen am Auftragsbrett an der Werkbank."
-
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr "Auftrag erledigt: %s."
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:571
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "Auftragsbelohnung: %s. Lackiere damit deine Roboter im Spind."
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:574
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "Auftragsbelohnung: %s. Bau es im Spind an."
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:578 systems/contracts.gd:597
 msgid "Requests reward: %s."
 msgstr "Auftragsbelohnung: %s."
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:605
 msgid "Unknown item"
 msgstr "Unbekannter Gegenstand"
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:618
 msgid "Unlocks after %d requests"
 msgstr "Frei nach %d Aufträgen"
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:619 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"
@@ -4360,43 +4368,43 @@ msgstr "Raketenantrieb gebaut: %s."
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "Der lose Müll ist weg. Was noch da ist, liegt tiefer, deshalb braucht jetzt jeder Roboter länger. Jeder neue Roboter hilft trotzdem."
 
-#: systems/homeward_director.gd:573
+#: systems/homeward_director.gd:574
 msgid "Codex  [%s]"
 msgstr "Kodex  [%s]"
 
-#: systems/homeward_director.gd:610
+#: systems/homeward_director.gd:611
 msgid "Intercepted: %s"
 msgstr "Abgefangen: %s"
 
-#: systems/homeward_director.gd:666
+#: systems/homeward_director.gd:667
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:749
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Ich hab ein Licht für dich brennen lassen, Lumi. Du hast fünf ganze Welten zum Leuchten gebracht."
 
-#: systems/homeward_director.gd:750
+#: systems/homeward_director.gd:751
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Ich hab ein Licht für dich brennen lassen, Lumi. Du hast einen ganzen Planeten zum Leuchten gebracht."
 
-#: systems/homeward_director.gd:834
+#: systems/homeward_director.gd:835
 msgid "%s is restored. System: %d%%."
 msgstr "%s ist wiederhergestellt. System: %d %%."
 
-#: systems/homeward_director.gd:837
+#: systems/homeward_director.gd:838
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relikt: %s. Ein Erbstück mehr wählbar (Archenbrücke)."
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   launch home"
 msgstr "E   nach Hause starten"
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   plant the last seed"
 msgstr "E   den letzten Samen pflanzen"
 
-#: systems/homeward_director.gd:1128
+#: systems/homeward_director.gd:1129
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "Der letzte Samen ist in der Erde. Alles ist bereit. Drück hier noch einmal {interact}, um nach Hause zu starten."
 
@@ -5021,11 +5029,15 @@ msgstr "Neue CD gefunden – läuft jetzt!"
 msgid "%s by %s"
 msgstr "%s von %s"
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:771
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "Ein Lied von vor der Katastrophe! Juno kann deine CDs abspielen."
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:772
+msgid "A song from before the disaster!"
+msgstr "Ein Lied von vor der Katastrophe!"
+
+#: systems/tunes.gd:773
 msgid "Replay or switch songs"
 msgstr "Nochmal hören oder Titel wechseln"
 
@@ -5061,19 +5073,19 @@ msgstr "E   Werkbank bauen"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "Werkbank gebaut! Drück dort %s, um Upgrades zu kaufen."
 
-#: systems/camp/camp.gd:518
+#: systems/camp/camp.gd:523
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Mülltonne gebaut. Geh hin, um dein Brustfach zu leeren."
 
-#: systems/camp/camp.gd:529
+#: systems/camp/camp.gd:534
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Stufe %d): voll ausgebaut"
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:540
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Stufe %d): Ausbau zu %s für %s"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:546
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "Mülltonne verbessert: %s. Ballen bringen hier %d %%."
 
@@ -5086,7 +5098,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "Mülltonne, Stufe %d von %d"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer."
 
 #: systems/camp/hub_builds.gd:222
@@ -5317,7 +5329,7 @@ msgid "Want a bot that builds bots? Look under Base."
 msgstr "Lust auf einen Roboter, der Roboter baut? Schau unter „Basis“."
 
 #: systems/glim/glim_guide.gd:471
-msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage."
 
 #: systems/glim/glim_guide.gd:484
@@ -5684,11 +5696,11 @@ msgstr "Fliegen"
 msgid "Play"
 msgstr "Spielen"
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1485 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "Rakete nicht bereit"
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1561 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "Gratis"
 
@@ -6214,7 +6226,7 @@ msgstr "Bau zuerst die Basis auf Stufe %d aus."
 msgid "Not yet. Keep playing."
 msgstr "Noch nicht. Spiel weiter."
 
-#: ui/bench_tiers.gd:144
+#: ui/bench_tiers.gd:147
 msgid "%s built. New workbench tab: %s"
 msgstr "%s gebaut. Neuer Werkbank-Tab: %s"
 
@@ -14872,18 +14884,6 @@ msgstr "Maximale Serie. Die Schaufel singt."
 msgid "Look at you go."
 msgstr "Du bist ja nicht zu bremsen."
 
-#: data/events.json:wren
-msgid "Request complete. Collect at the workbench."
-msgstr "Auftrag erledigt. An der Werkbank abholen."
-
-#: data/events.json:wren
-msgid "Another request done. Your reward is waiting."
-msgstr "Noch ein Auftrag erledigt. Deine Belohnung wartet."
-
-#: data/events.json:wren
-msgid "Request done. The board's lit up green."
-msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
 msgstr "Baut automatisch Roboter. Start und Ausbau in Bot-Bucht → Fabrikator. Bezahlt wird pro Roboter aus dem Überschuss."
@@ -14929,8 +14929,8 @@ msgid "Auto-Scan"
 msgstr "Auto-Scan"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself every few seconds."
-msgstr "Juno scannt alle paar Sekunden von selbst."
+msgid "Juno scans by himself. Each level scans more often."
+msgstr "Juno scannt von selbst. Mit jeder Stufe scannt er öfter."
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -15343,8 +15343,8 @@ msgid "Build the Mk V Orbital drive"
 msgstr "Baue den Mk-V-Orbitalantrieb"
 
 #: data/goals.json:goals[home_drive_5].short
-msgid "Build the Mk V drive"
-msgstr "Bau den Mk-V-Antrieb"
+msgid "Build the Orbital drive"
+msgstr "Bau den Orbitalantrieb"
 
 #: data/goals.json:goals[home_land_1].text
 msgid "Fly to another planet"
@@ -16053,13 +16053,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known he helped)"
+"— LM-1 (and WREN, who wants it known she helped)"
 msgstr ""
 "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
 "\n"
 "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
 "\n"
-"— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)"
+"— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -16365,8 +16365,8 @@ msgid "Under Base. He lights the dark and finds missed trash."
 msgstr "Unter „Basis“. Er leuchtet im Dunkeln und findet übersehenen Müll."
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
-msgstr "An deiner Kapsel hält sich noch etwas fest, Lumi. Klein, mit einer Lampe. Reparier ihn an der Werkbank."
+msgid "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+msgstr "Juno hält sich noch an deiner Kapsel fest, Lumi. Klein, mit einer Lampe. Reparier ihn an der Werkbank."
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -16642,7 +16642,7 @@ msgid "Press bales. Your Haul Bug sells them."
 msgstr "Presse Ballen. Dein Haul Bug verkauft sie."
 
 #: data/planet_words.json:all
-msgid "Build the Request Board for paid jobs."
+msgid "Build the Requests Board for paid jobs."
 msgstr "Baue das Auftragsbrett für bezahlte Aufträge."
 
 #: data/planet_words.json:all
@@ -16842,8 +16842,8 @@ msgid "Reinforced Frame"
 msgstr "Verstärkter Rahmen"
 
 #: data/planets.json:verdance.hubs[gantry_works].piece.line
-msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
-msgstr "Rahmen repariert. Bot-Fabrikator an der Werkbank unter „Basis“."
+msgid "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots."
+msgstr "Rahmen repariert. Der Bot-Fabrikator (Werkbank, „Basis“) baut neue Roboter."
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane still stands."
@@ -22031,7 +22031,7 @@ msgid "Adds a research desk. Study your finds to unlock new machines."
 msgstr "Fügt einen Forschungstisch hinzu. Untersuche deine Funde, um neue Maschinen freizuschalten."
 
 #: data/workbench.json:tiers[3].name
-msgid "Workbench Mk IV: Request Board"
+msgid "Workbench Mk IV: Requests Board"
 msgstr "Werkbank Mk IV: Auftragsbrett"
 
 #: data/workbench.json:tiers[3].desc
@@ -25055,7 +25055,7 @@ msgid "Workbench, Requests tab. Do the job, then claim the pay there."
 msgstr "Werkbank, Tab „Aufträge“. Erledige den Auftrag und hol dir dort den Lohn ab."
 
 #: data/planets/rime/route.json:objectives[rime_requests].hint
-msgid "At the workbench, add the Request Board in the Upgrades tab."
+msgid "At the workbench, add the Requests Board in the Upgrades tab."
 msgstr "Bau an der Werkbank im Tab „Upgrades“ das Auftragsbrett an."
 
 #: data/planets/rime/route.json:objectives[rime_requests].lines
@@ -25962,6 +25962,85 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
 
+#~ msgid "The gold light leads to %s. Mint and pink lights are extras: gear and CD clues."
+#~ msgstr "Das goldene Licht führt zu %s. Mintgrüne und rosa Lichter sind Extras: Ausrüstung und CD-Hinweise."
+
+#~ msgid "Frame repaired. New at the workbench under Base: the Bot Fabricator. It builds robots by itself."
+#~ msgstr "Rahmen repariert. Neu an der Werkbank unter „Basis“: der Bot-Fabrikator. Er baut von selbst Roboter."
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterfliegst."
+
+#~ msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
+#~ msgstr "Gold führt zu %s. Die mintgrünen Zahnrad- und rosa CD-Hinweise sind freiwillig."
+
+#~ msgid "Build the Mk V drive"
+#~ msgstr "Bau den Mk-V-Antrieb"
+
+#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
+#~ msgstr "Rahmen repariert. Bot-Fabrikator an der Werkbank unter „Basis“."
+
+#~ msgid "There are rocket parts on both banks. Start on this side of the Wend."
+#~ msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
+
+#~ msgid "Build the Request Board for jobs while we clean."
+#~ msgstr "Baue das Auftragsbrett für Aufträge beim Aufräumen."
+
+#~ msgid "Build the Request Board to earn cubes."
+#~ msgstr "Baue das Auftragsbrett, um Würfel zu verdienen."
+
+#~ msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
+#~ msgstr "Das Auftragsbrett kann gebaut werden: Werkbank, Tab Upgrades, Auftragsbrett."
+
+#~ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#~ msgstr "Neu an der Werkbank: das Auftragsbrett. Kleine Jobs, echte Belohnungen."
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
+#~ msgstr "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Sie hängen am Auftragsbrett an der Werkbank."
+
+#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+#~ msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer."
+
+#~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+#~ msgstr "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage."
+
+#~ msgid "Request complete. Collect at the workbench."
+#~ msgstr "Auftrag erledigt. An der Werkbank abholen."
+
+#~ msgid "Another request done. Your reward is waiting."
+#~ msgstr "Noch ein Auftrag erledigt. Deine Belohnung wartet."
+
+#~ msgid "Request done. The board's lit up green."
+#~ msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
+
+#~ msgid "Juno scans by himself every few seconds."
+#~ msgstr "Juno scannt alle paar Sekunden von selbst."
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known he helped)"
+#~ msgstr ""
+#~ "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
+#~ "\n"
+#~ "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
+#~ "\n"
+#~ "— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)"
+
+#~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+#~ msgstr "An deiner Kapsel hält sich noch etwas fest, Lumi. Klein, mit einer Lampe. Reparier ihn an der Werkbank."
+
+#~ msgid "Build the Request Board for paid jobs."
+#~ msgstr "Baue das Auftragsbrett für bezahlte Aufträge."
+
+#~ msgid "Workbench Mk IV: Request Board"
+#~ msgstr "Werkbank Mk IV: Auftragsbrett"
+
+#~ msgid "At the workbench, add the Request Board in the Upgrades tab."
+#~ msgstr "Bau an der Werkbank im Tab „Upgrades“ das Auftragsbrett an."
+
 #~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 #~ msgstr "%s steckt im Sand fest! Öffne Junos Karte und geh zu „Hilfe“."
 
@@ -26465,9 +26544,6 @@ msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts me
 
 #~ msgid "Flying costs nothing."
 #~ msgstr "Fliegen kostet nichts."
-
-#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-#~ msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer."
 
 #~ msgid "BURIED PART  %s  ·  %.1f m"
 #~ msgstr "VERGRABENES TEIL  %s  ·  %.1f m"
@@ -27526,19 +27602,6 @@ msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts me
 
 #~ msgid "Clean Verdance to 25%"
 #~ msgstr "Verdance zu 25 % säubern"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known she helped)"
-#~ msgstr ""
-#~ "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
-#~ "\n"
-#~ "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
-#~ "\n"
-#~ "— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)"
 
 #~ msgid "Lumi, the Cradle can hear you! Testing your pod for the flight home."
 #~ msgstr "Lumi, die Wiege empfängt dich! Ich teste deine Kapsel für den Heimflug."
