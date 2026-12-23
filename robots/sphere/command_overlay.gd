@@ -701,14 +701,15 @@ func _draw() -> void:
 	var hint_width := maxf(maxf(w0, w1), w2)
 	var bw := hint_width + 36.0
 	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
-	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 83 if w2 > 0 else 62))
+	var top := JunoHub.inset  # under Juno's tabs
+	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 83 if w2 > 0 else 62))
 	draw_style_box(_box, hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
-	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36), 7.0, zcol)
-	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
-	draw_string(face, Vector2(mid_x - w1 * 0.5, 67), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
+	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
+	draw_string(face, Vector2(mid_x - w1 * 0.5, 67 + top), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	if w2 > 0:
-		draw_string(face, Vector2(mid_x - w2 * 0.5, 88), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+		draw_string(face, Vector2(mid_x - w2 * 0.5, 88 + top), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	# The robot under the cursor says what it is doing.
 	if cmd.drag_role == "" and cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit

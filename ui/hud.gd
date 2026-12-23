@@ -199,6 +199,11 @@ func _build_top_left() -> void:
 	_top_left.add_child(_currency)
 
 
+## The goal card moves down by `px`, under Juno's tabs.
+func lower_goals(px: float) -> void:
+	_top_right.add_theme_constant_override("margin_top", maxi(HudReadable.SAFE, int(px)))
+
+
 func _build_top_right() -> void:
 	_top_right = _margin(Control.PRESET_TOP_RIGHT)
 	var vb := VBoxContainer.new()
@@ -388,6 +393,8 @@ func guide_panels() -> Array[Rect2]:
 	if not is_node_ready():
 		return []
 	var panels: Array[Rect2] = [top_left_rect(), corner_rect()]
+	if JunoHub.inset > 0.0:  # Juno's tabs have the top: the heading tape rests
+		panels.append(Rect2(0.0, 0.0, _root.size.x, JunoHub.inset))
 	var controls: Array[Control] = [hotbar, _hints, _context, now_playing]
 	# During radio the timed press draws its key and check without label text.
 	if _prompt.text != "" or _prompt.press_painter.is_valid():

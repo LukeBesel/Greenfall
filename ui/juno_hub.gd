@@ -245,6 +245,7 @@ func _open_page(id: String) -> void:
 			so.set_input(false)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_goals().set_expanded(true)
+			(world.get("hud") as HUD).lower_goals(inset)
 			_shade.visible = true
 		"music":
 			_music().open()
@@ -265,6 +266,7 @@ func _close_page(id: String) -> void:
 			so.set_command_view(false)
 		"goals":
 			_goals().set_expanded(false)
+			(world.get("hud") as HUD).lower_goals(0.0)
 			_shade.visible = false
 			so.on_modal_closed()
 		"music":
@@ -373,6 +375,7 @@ func _process(_delta: float) -> void:
 		_set_bar(false)
 		if gone == "goals":
 			_shade.visible = false
+			(world.get("hud") as HUD).lower_goals(0.0)
 
 
 # --- The bar ------------------------------------------------------------------------------------------
