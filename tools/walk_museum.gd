@@ -4,7 +4,8 @@ extends Node
 ## Sets up a save just past the ending, with a part of the collection and the money for it. Then: WREN's
 ## lines, the goal card, its row at the workbench, the purchase, the walk in through the door on the
 ## real keys, E at a plaque, a find that comes in later, and the save. Prints [walk-museum] lines and
-## exits 1 on a failure. Rendered with --walk-museum-shots=/abs/dir it saves a picture at each step.
+## exits 1 on a failure. Its save, loaded again without --fresh and with --walk-museum=reload, checks that
+## the hall and its finds came back. Rendered with --walk-museum-shots=/abs/dir it saves a picture at each step.
 
 var _w: Node
 var _fails: Array[String] = []
@@ -24,6 +25,9 @@ func _run() -> void:
 	await _wait(3.0)
 	var ob: Objectives = _w.get("objectives")
 	var orbit: SliceOrbit = _w.get("orbit")
+	if DevHooks.get_s("walk-museum", "") == "reload":
+		await _reloaded(ob)
+		return
 	var guide: MuseumGuide = _w.get_node_or_null("MuseumGuide")
 	_check(guide != null, "the guide is in the world")
 	_stage(ob)
@@ -76,6 +80,19 @@ func _run() -> void:
 	_check(await _until(func() -> bool: return (m.plinths["harmonica"].get_node("Top") as Node).get_child_count() == 1, 5.0), "a new find takes its place by itself")
 	_check(m._count.text != before, "and the board counts it: %s" % m._count.text)
 	_check(bool(GameState.flags.get("museum_built", false)), "the save knows")
+	_check(SaveManager.save_game(), "saved")
+	_done()
+
+
+## The second launch, on the first one's save.
+func _reloaded(ob: Objectives) -> void:
+	var m: Museum = _w.get_node_or_null("Museum")
+	_check(m != null and Museum.built(), "after a restart the hall stands")
+	if m != null:
+		_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "its finds are set out again")
+		_check((m.plinths["harmonica"].get_node("Top") as Node).get_child_count() == 1, "the late find too")
+	_check(not HubBuilds.listed(_w, "museum"), "it is not for sale again")
+	_check(str(ob.current().get("id", "")) != "museum" and not MuseumGuide.offer, "and the card does not ask for it again")
 	_done()
 
 
