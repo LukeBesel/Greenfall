@@ -128,6 +128,7 @@ func test_single_tilted_hall_displays_late_finds_and_survives_a_reload() -> void
 	assert_same(hall.plinths["seed_tin"], neighbour)
 	assert_eq(hall._count.text, tr("%d / %d complete") % [1, Museum.exhibits().size()])
 	var reloaded := Museum.attach(_yard())
+	reloaded.fill_all()
 	assert_not_null(reloaded.plinths["tin_rocket"].find_child("Treasure_tin_rocket", true, false))
 	assert_eq(int(GameState.stats["museum_built"]), 1)
 
@@ -170,6 +171,12 @@ func test_each_keepsake_counts_and_completion_happens_once() -> void:
 	GameState.flags["museum_eggs"] = Codex.egg_defs().map(func(e: Dictionary): return e["id"])
 	GameState.flags["trinkets"] = Collection.defs().map(func(d: Dictionary): return d["id"])
 	GameState.flags["shards_found"] = Economy.read_json("res://data/shards.json")["shards"].map(func(d: Dictionary): return d["id"])
+	GameState.flags["visions_found"] = VisionTvs.visions().map(func(d: Dictionary): return d["id"])
+	for d: Dictionary in Museum.FieldRelics.catalog():
+		Codex.unlock("relics:" + str(d["id"]))
+	for id: String in Tunes.listed():
+		if not Tunes.is_found(id):
+			(Tunes.st()["found"] as Array).append(id)
 	for x: Dictionary in Museum.exhibits():
 		if x["kind"] == "relic":
 			Homeward.relics().append(x["ref"])
@@ -217,12 +224,14 @@ func test_constellation_uses_the_yards_local_sky() -> void:
 func test_large_sets_give_every_pickup_a_marker() -> void:
 	var m := Museum.new()
 	add_child_autofree(m)
-	for id: String in ["trinkets", "curiosities", "shards"]:
-		var x := Museum.exhibit(id)
-		var total := Museum.progress(x).y
-		var tray := m._piece(x, Vector2i(total, total))
-		assert_eq(tray.get_child_count(), total + 1, "one tray and one marker per find")
-		tray.free()
+	var x := Museum.exhibit("shards")
+	var total := Museum.progress(x).y
+	var tray := m._piece(x, Vector2i(total, total))
+	assert_eq(tray.get_child_count(), total + 1, "one tray and one marker per find")
+	tray.free()
+	for id: String in ["trinkets", "curiosities", "cds"]:  # these have a case or a wall with a place for each
+		var each := Museum.exhibit(id)
+		assert_eq(Museum.case_slots(str(each["kind"]), 13.3).size(), Museum.progress(each).y)
 
 
 func test_every_curiosity_is_in_the_campaign_plan() -> void:

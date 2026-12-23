@@ -19,8 +19,8 @@ const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
 const STUCK_S := 2.0
 const RIDE_M := 0.57
-## Its body near and far: the same named parts on the same pivots. docs/ART_LOG.md, slot 38.
-const RIGS: Array[String] = ["res://assets/critters/beetle/beetle.glb", "res://assets/critters/beetle/beetle_far.glb"]
+## Its body near, further off and far: the same named parts on the same pivots. docs/ART_LOG.md, slot 38.
+const RIGS: Array[String] = ["res://assets/critters/beetle/beetle.glb", "res://assets/critters/beetle/beetle_mid.glb", "res://assets/critters/beetle/beetle_far.glb"]
 
 enum Mood { REST, NOTICE, HUNT, BACK, HOME }
 
@@ -434,7 +434,7 @@ func _impact(at: Vector3) -> void:
 	if claim(GameState.flags, cell):
 		var pay := int(num("reward_parts"))
 		GameState.add_currency("parts", BigNum.from_float(pay))
-		FeelFx.parts_paid(lumi, pay)
+		CoinFlight.fly_parts(at, pay)
 		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
@@ -685,7 +685,7 @@ func _model() -> void:
 	add_child(_beetle)
 	_rig = Node3D.new()
 	_beetle.add_child(_rig)
-	var parts := {}  # part name -> its pivot, shared by the near and the far mesh
+	var parts := {}  # part name -> its pivot, shared by its meshes
 	var metal: StandardMaterial3D = null
 	var eyes: StandardMaterial3D = null
 	var tips: StandardMaterial3D = null
@@ -703,10 +703,8 @@ func _model() -> void:
 				parts[part] = pivot
 			var seen := MeshInstance3D.new()
 			seen.mesh = src.mesh
-			if level == 0:
-				seen.visibility_range_end = num("far_from_m")
-			else:
-				seen.visibility_range_begin = num("far_from_m")
+			seen.visibility_range_begin = [0.0, num("mid_from_m"), num("far_from_m")][level]
+			seen.visibility_range_end = [num("mid_from_m"), num("far_from_m"), 0.0][level]
 			if part.begins_with("Feeler"):
 				seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if metal == null:  # one set for both bodies; the eyes are this beetle's alone, for its warning flash

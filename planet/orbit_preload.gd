@@ -21,13 +21,21 @@ static func _serial_imports(driver: String, adapter_type: int, adapter: String) 
 	return adapter_type == RenderingDevice.DEVICE_TYPE_CPU or "llvmpipe" in name or "lavapipe" in name or "swiftshader" in name
 
 
+static func one_at_a_time() -> bool:
+	return _serial_imports(
+		RenderingServer.get_current_rendering_driver_name(),
+		RenderingServer.get_video_adapter_type(),
+		RenderingServer.get_video_adapter_name()
+	)
+
+
 static func _queue(path: String, serial: bool) -> void:
 	if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
 		return
 	if serial:
 		if not _serial.has(path):
 			_serial.append(path)
-	elif ResourceLoader.load_threaded_request(path, "", false) == OK:
+	elif FileLine.ask(path):
 		_paths.append(path)
 
 
@@ -118,9 +126,9 @@ static func warm() -> void:
 	for tp: String in _paths.duplicate():  # the build's textures: wait for them, then hold them
 		if not tp.contains("/textures/"):
 			continue
-		while BuildBudget.active() and ResourceLoader.load_threaded_get_status(tp) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		while BuildBudget.active() and FileLine.busy(tp):
 			await BuildBudget.pause("preload texture")
-		var r: Resource = ResourceLoader.load_threaded_get(tp)
+		var r: Resource = FileLine.take(tp)
 		if r:
 			_held.append(r)
 		_paths.remove_at(_paths.find(tp))
@@ -170,40 +178,76 @@ static func warm() -> void:
 
 ## Main thread: waits (yielding) for a model's file, then copies its surfaces for worker use.
 static var _snapped: Dictionary = {}
+static var _waiting: Dictionary = {}  # ids whose file snapshot() waits for
+
+
+## Before the main thread builds beside them: every file start() and BuildBudget.ahead() asked for.
+static func files_in() -> void:
+	await BuildBudget.files_in(_paths)
+	ShaderPreheat.release()
+
+
+## Not awaited: the surface copies warm() and the junk need, as their files come in.
+static func snapshot_ahead() -> void:
+	if not BuildBudget.active() or not BuildBudget.threads_ok() or _paths.is_empty() or DevHooks.has("record-preload"):
+		return
+	var ids := PackedStringArray()
+	for e: Variant in listed().filter(_needs_mesh):
+		var id: String = _model_of(str(e))
+		if id != "" and not ids.has(id) and (_paths.has(AssetLib.MODEL_DIR % [id, id]) or AssetLib._meshes.has(id)):
+			ids.append(id)  # any other would be a plain load() beside the loader threads
+	for id: String in ids:
+		if not BuildBudget.active():
+			return
+		await snapshot(id)
+
+
+static func _model_of(entry: String) -> String:
+	if entry.begins_with("tex:"):
+		return ""
+	if entry.begins_with("lite:"):
+		return entry.substr(5).get_slice("@", 0)
+	if entry.begins_with("part:"):
+		return entry.substr(5).get_slice("::", 0)
+	return entry
 
 
 static func snapshot(id: String) -> void:
+	if _snapped.get(id, true) == null:  # the other caller is waiting for its file
+		while BuildBudget.active() and _snapped.get(id, true) == null and _waiting.has(id):
+			await BuildBudget.pause("preload " + id)
+		return
 	if _snapped.has(id) or not AssetLib.has_model(id):
 		return
+	_waiting[id] = true
 	_snapped[id] = null
 	var path: String = AssetLib.MODEL_DIR % [id, id]
-	while BuildBudget.active() and _paths.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	while BuildBudget.active() and _paths.has(path) and FileLine.busy(path):
 		await BuildBudget.pause("preload " + id)
 	# A biome landmark may be absent from the initial preload list.
 	# Keep its scene beside the surface copies until done(). Otherwise
 	# the worker reopens the file and waits for fresh renderer readbacks.
 	_snapped[id] = AssetLib.snapshot_model(id)
+	_waiting.erase(id)
 	await BuildBudget.check("preload snapshot")
 
 
 ## The loader is done with its worker mesh tasks: drop the surface copies.
 static func done() -> void:
 	_snapped.clear()
+	_waiting.clear()
 	AssetLib.surf_clear()
 
 
 static func start() -> int:
 	_paths.clear()
+	_waiting.clear()
 	_serial.clear()
 	if DevHooks.has("orbit-no-preload"):  # A/B for load timing
 		return 0
 	if not BuildBudget.threads_ok():  # [v12load] headless: loader threads must not make meshes beside the build's
 		return 0
-	var serial := _serial_imports(
-		RenderingServer.get_current_rendering_driver_name(),
-		RenderingServer.get_video_adapter_type(),
-		RenderingServer.get_video_adapter_name()
-	)
+	var serial := one_at_a_time()
 	for path: String in YardModels.PATHS:
 		_queue(path, serial)
 	var ids: PackedStringArray = PackedStringArray()
@@ -234,9 +278,9 @@ static func start() -> int:
 static func finish() -> void:
 	await _open_serial()  # recording or an abbreviated build can skip warm()
 	for path: String in _paths:
-		while BuildBudget.active() and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		while BuildBudget.active() and FileLine.busy(path):
 			await BuildBudget.pause("preload wait")  # [v5load] never block a frame on a slow disk
-		var r: Resource = ResourceLoader.load_threaded_get(path)
+		var r: Resource = FileLine.take(path)
 		if r:
 			_held.append(r)
 	_paths.clear()
