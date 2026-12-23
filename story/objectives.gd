@@ -2695,6 +2695,9 @@ func step_target(def: Dictionary) -> Dictionary:
 			if crew_job.has("bay"):  # across the river the card tells of the robot, the beam stays on the block
 				crossing["row"] = ["bots", crew_job.bay]
 				return crossing
+			if crew_job.has("bench"):
+				crossing["row"] = ["patch", crew_job.bench]
+				return crossing
 			if def.get("id") == "wend_approach" and crossing.get("to") == "hex":
 				var tool := _river_tool()
 				if not tool.is_empty():
@@ -2756,7 +2759,7 @@ func step_target(def: Dictionary) -> Dictionary:
 		return _resolve(out)
 	var arc: Variant = _arc_beam(def, key)  # [v7play] station and drive steps: the rocket or the landmark
 	if arc is Vector3:
-		return _resolve({"to": "place", "pos": arc, "row": []})
+		return _resolve({"to": "place", "pos": arc, "row": ["patch", "hub_level"] if def.has("_depot_row") else []})
 	if arc is String:  # saving up for it: out to the junk
 		return _resolve({"to": str(arc), "row": []})
 	if not def.has("_goal") and not def.has("_planet"):  # Verdance has individual step targets
@@ -4364,7 +4367,7 @@ func _travel_step(def: Dictionary) -> Dictionary:
 	if os_ == null or not os_.rocket_unlocked():
 		if Bellford.crossing_due() and not Hub.rocket_built():
 			return _bank_crew(Bellford.inst.crossing_task())
-		return def
+		return _depot_first(def)
 	var flight := def.duplicate()
 	flight["text"] = GARDEN_FLIGHT
 	flight["short"] = GARDEN_FLIGHT
@@ -4392,6 +4395,8 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 			task["_launch_work"] = {"cue": "assembling", "why": status.text + "  ·  " + tr("Keep cleaning.")}
 		else:
 			task["_launch_work"] = {"cue": "release", "why": status.desc, "bay": "build_" + str(order.type), "site": "0"}
+	elif not _depot_price().is_empty():
+		task["_launch_work"] = {"bench": "hub_level", "upgrade_cost": _depot_price(), "why": tr(DEPOT_LINE)}
 	elif _bank_t >= BANK_TIP_S:
 		var model := "haulbug" if fleet.crew_size("haul") == 0 and fleet.crew_size("clean") > 0 else "scoopie"
 		var price := {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}
@@ -4405,6 +4410,34 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 	if task.has("_launch_work"):
 		task["desc"] = task["_launch_work"]["why"]
 	return task
+
+
+## [late] From the bridge to Garden Row nothing was bought for 8 to 15 minutes in every logged full
+## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
+## the bridge is open the card offers it while it can be paid, on the east bank and before the long
+## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
+const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
+const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
+
+func _depot_price() -> Dictionary:
+	var hub := world.get("hub") as Hub if world else null
+	if hub == null or hub.level != 2 or not Bellford.active() or not Bellford.bridge_fixed() or not Camp.bench_ok():
+		return {}
+	var price: Dictionary = hub.level_def(3).get("cost", {})
+	return price if not price.is_empty() and GameState.can_afford_all(price) else {}
+
+
+func _depot_first(def: Dictionary) -> Dictionary:
+	if value_of(def) >= target_of(def) or _depot_price().is_empty():
+		return def
+	var pilot := world.get("patch") as Node3D
+	var bench: Variant = _bench_pos()
+	if pilot == null or not bench is Vector3 or pilot.global_position.distance_to(bench) > DEPOT_NEAR_M:
+		return def
+	var out := def.duplicate()
+	out["desc"] = tr(DEPOT_LINE)
+	out["_depot_row"] = true
+	return out
 
 
 ## How long the bank or the optional stop has been on the card (play time only).
