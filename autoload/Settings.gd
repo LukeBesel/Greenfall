@@ -22,6 +22,7 @@ const REBINDABLE: Array = [
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["photo_mode", "Photo mode"],  # [photo]
 	["glim_scan", "Juno: scan (hold: upgrades)"],  # [buddy]
+	["open_radio", "Juno: music player"],  # the radio, from the first CD on
 	["boost", "Hover boost"],  # [orbD] hold on the walkable globe (SphereInput)
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
@@ -314,7 +315,7 @@ func _register_default_actions() -> void:
 		"open_codex": [_key(KEY_K), _joy(JOY_BUTTON_MISC1)],
 		"toggle_goals": [_key(KEY_G), _joy(JOY_BUTTON_TOUCHPAD), _joy(JOY_BUTTON_PADDLE1)],  # [hud] expand the goal tracker; [orbD] pad: hold View (ui/pad_hold.gd), or touchpad / paddle 1
 		"photo_mode": [_key(KEY_P)],  # [photo] pad: via the pause menu
-		"open_radio": [_key(KEY_N)],  # [v10snd] the radio, from the first CD on (ui/tunes_picker.gd); pad: via the pause menu
+		"open_radio": [_key(KEY_J)],  # [v10snd] the radio, from the first CD on (ui/tunes_picker.gd); pad: via the pause menu
 		"garden_mode": [_key(KEY_H)],  # [late] Garden Mode (ui/garden_placer.gd); pad: via the pause menu
 		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan, hold: Glim panel
 		"boost": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],  # [orbD] hover-boost on the globe (x4), also the sled's boost
@@ -453,6 +454,7 @@ func load_settings() -> void:
 			if not evs.is_empty():
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
+	_yield_juno_key()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -649,14 +651,25 @@ func _drop_space_from_old_scoop() -> void:
 	save_settings()
 
 
+## Juno's music player moved from N to J. A player who already gave J to something else keeps it
+## there: Juno's then stays on N, or on the first free key, so that one key never does two things.
+func _yield_juno_key() -> void:
+	if _overrides.has("open_radio") or find_conflict("open_radio", _key(KEY_J)) == "":
+		return
+	for key: Key in [KEY_N, KEY_I, KEY_O, KEY_L, KEY_Y]:
+		if find_conflict("open_radio", _key(key)) == "":
+			_set_events("open_radio", [_key(key)] as Array[InputEvent])
+			return
+
+
 func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## [g4] Play actions with a key of their own that is not in the rebind list (the radio's N, Garden
+## [g4] Play actions with a key of their own that is not in the rebind list (Garden
 ## Mode's H): a key given to another action must not silently double with them (found by qa/bugs:
 ## "Jump" rebound to N also opened the radio, with no conflict shown).
-const FIXED_KEYS: Array[String] = ["open_radio", "garden_mode"]
+const FIXED_KEYS: Array[String] = ["garden_mode"]
 
 ## Another play action (rebindable, or one of FIXED_KEYS) that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:

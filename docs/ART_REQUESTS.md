@@ -12,7 +12,11 @@ Thank you for the clean delivery: valid GLBs, named parts and studio views. Use 
 Budgets are the ones in Codex's own brief. Sizes are real-world metres.
 **Import setting (22 Dec):** use compress/high_quality=false in every texture's .import file. The slow setting made a fresh copy take 10 minutes to open instead of one, with no visible difference. tests/test_import_time.gd checks it.
 
-**NEXT, START HERE (22 Dec, evening): the yard machines that still have the old look.** The new
+**TAKEN, 22 Dec: Codex, please skip this part.** Codex is out of usage for now, so Claude does the
+yard machines below on team/machine-looks and the robots' scrap looks on team/robot-tiers. When
+Codex is back: pull team/lead, then take the first item further down that ART_LOG doesn't list.
+
+**TAKEN (was: next): the yard machines that still have the old look.** The new
 incinerator, workbench, charger, signal tower, shop front and Bot Bay are in the game, and beside
 them these look like they come from another game. Slot numbers go on from the last one in ART_LOG.
    - **First:** Locker, Bot Fabricator, baler, conveyor, recycler, the roof over the workbench.
