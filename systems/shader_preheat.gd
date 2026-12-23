@@ -102,7 +102,7 @@ static func title() -> void:
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 ## film: the opening film comes first. Then a first launch waits only for the shaders and for what the film
 ## shows; the world's pipelines are made while it plays (systems/behind_film.gd). Not on a slow computer
-## (begin_title): a 2019 MacBook stopped the film some 30 times for over a second.
+## (begin_title): on a 2019 MacBook the film stopped for up to 14 s at a time.
 static func run(p_planet: String = "", film: bool = false) -> void:
 	BehindFilm.choose(false)
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():

@@ -50,7 +50,7 @@ A first launch now shows the menu over a still picture of the stage (`ui/title_p
 - **A loading screen gives up on the shaders after 45 s without progress**, not after 45 s. On that MacBook they took 165 s, so the game went on without most of them and then stood still for up to 62 s at a time.
 
 ### Quick and slow computers
-Measured on the 2019 MacBook, truly cold, High: the menu came at 90 s instead of 170 s and the film at 369 s instead of about 607 s. But the menu then stood still for up to 16 s at a time, and the 122 s film took 250 s with about 30 stops over a second. A computer that slow is better off waiting first.
+Measured on the 2019 MacBook, truly cold, High: the menu came at 90 s instead of 170 s and the film at 369 s instead of about 607 s. But the menu then stood still for up to 16 s at a time, and the film stopped for 14.0, 8.5, 5.9 and 5.3 s. (`--hitch`, used for that run, stops the picture itself for 0.7 to 1 s when it looks for new materials and leaves that out of its numbers, so shorter stops and the film's time on the clock say nothing.) A computer that slow is better off waiting first.
 
 So the first four shader kinds are made one at a time behind the loading picture and timed. At more than 0.7 s each on average the computer counts as slow: it keeps the loading picture until the title is ready, and makes the world before the film. Otherwise the menu shows at once, still with one kind at a time, because Metal makes them in the order asked and the menu's own next one waits behind them. `--slow-start` counts any computer as slow; `--load-report` prints `[preheat] a kind takes`. **Whether 0.7 s is the right line has not been measured on a fast Mac.** A wrong guess there costs waiting, not stops.
 
