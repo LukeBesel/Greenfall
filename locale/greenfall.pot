@@ -2165,7 +2165,7 @@ msgctxt "compass"
 msgid "N"
 msgstr ""
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4470
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4470
 #: story/objectives.gd:4542 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr ""
@@ -2226,71 +2226,71 @@ msgstr ""
 msgid "FERRY"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:465
+#: planet/planets/tidewell/lost_run.gd:467
 msgid "%s   read the ferry's log"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:466
+#: planet/planets/tidewell/lost_run.gd:468
 msgid "%s   hang up the Marigold's bell"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:480
+#: planet/planets/tidewell/lost_run.gd:482
 msgid "The Marigold's bell hangs at the dock again. Everyone on her list got home."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:532
+#: planet/planets/tidewell/lost_run.gd:534
 msgid "%s   look through the spyglass"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:533
+#: planet/planets/tidewell/lost_run.gd:535
 msgid "%s   spread out the sea chart"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:692
+#: planet/planets/tidewell/lost_run.gd:694
 msgid "Sail into the ring."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:694
+#: planet/planets/tidewell/lost_run.gd:696
 msgid "Stop to lower the line."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:697
+#: planet/planets/tidewell/lost_run.gd:699
 msgid "Lower the line here."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:697
+#: planet/planets/tidewell/lost_run.gd:699
 msgid "Try another place."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Shallower. Getting closer."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Deeper. Wrong way."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "As deep as the last one."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:721
+#: planet/planets/tidewell/lost_run.gd:723
 msgid "%s   lower the sounding line"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:723
+#: planet/planets/tidewell/lost_run.gd:725
 msgid "%s   look down through the water glass"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:797
+#: planet/planets/tidewell/lost_run.gd:799
 msgid "%d m, and a knock on wood. That is her deck."
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:799
+#: planet/planets/tidewell/lost_run.gd:801
 msgid "%d m. On the lead: %s"
 msgstr ""
 
-#: planet/planets/tidewell/lost_run.gd:801
+#: planet/planets/tidewell/lost_run.gd:803
 msgid "A shoal of fish stands still over one spot. The marker shows it."
 msgstr ""
 
@@ -2420,35 +2420,35 @@ msgid ""
 "All off. Counted twice. They took us straight to the big ship. Let the old girl have her rest."
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:348
+#: planet/planets/tidewell/mail_run.gd:357
 msgid "%s   step off"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:349
+#: planet/planets/tidewell/mail_run.gd:358
 msgid "%s   get the mail boat going"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:349
+#: planet/planets/tidewell/mail_run.gd:358
 msgid "%s   take the wheel"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:435
+#: planet/planets/tidewell/mail_run.gd:444
 msgid "%s   haul the sack aboard"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:440
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   raise the bell buoy"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:451
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   open the letter box"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:451
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   post the letter"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:520
+#: planet/planets/tidewell/mail_run.gd:529
 msgid "A postcard: %s"
 msgstr ""
 
