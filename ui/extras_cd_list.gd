@@ -146,7 +146,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	if not Tunes.can_play(Tunes.SHUFFLE):
 		right.add_child(_wrap(access_hint(), 14, UITheme.GOLD))
 	elif Tunes.glim_music():
-		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
+		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(JunoHub.ACTION), 13, UITheme.GREEN))  # [v10snd]
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
 	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 13, UITheme.GREEN))

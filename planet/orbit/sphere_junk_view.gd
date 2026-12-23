@@ -453,7 +453,25 @@ func flush() -> void:
 ## [v5load] rebuild() + flush() behind the loading screen, yielding between cells, plus the far
 ## meshes the first live frames would otherwise build one a frame (JunkLod.far_mesh is slow).
 func rebuild_async(near: PackedInt32Array) -> void:
+	await prepare_async()
 	_queue_ring(near)
+	while not _queue.is_empty() or not _reseat.is_empty():
+		_pump(40)
+		await BuildBudget.check("junk pieces")
+	while not _far_todo.is_empty():
+		_build_far(_far_todo.pop_front())
+		await BuildBudget.check("junk far mesh")
+
+
+var _prepared: int = 0  # 1 under way, 2 done
+
+## The meshes rebuild_async() needs. The build starts this while it waits for the ground's chunks.
+func prepare_async() -> void:
+	if _prepared > 0:
+		while _prepared == 1 and BuildBudget.active():
+			await BuildBudget.pause("junk meshes")
+		return
+	_prepared = 1
 	# The ring's models: their near (lite) and far meshes are mesh simplification, 50-200 ms each
 	# and not divisible. One worker task makes them all while the loader keeps drawing (nothing
 	# else builds meanwhile: the caller awaits this); the groups and _build_far below then find
@@ -540,12 +558,7 @@ func rebuild_async(near: PackedInt32Array) -> void:
 					JunkLooks.landmark(look, lm_tris)
 				await BuildBudget.check("junk looks")
 		AssetLib.tracing = was_tracing
-	while not _queue.is_empty() or not _reseat.is_empty():
-		_pump(40)
-		await BuildBudget.check("junk pieces")
-	while not _far_todo.is_empty():
-		_build_far(_far_todo.pop_front())
-		await BuildBudget.check("junk far mesh")
+	_prepared = 2
 
 
 func _build_far(g: int) -> void:

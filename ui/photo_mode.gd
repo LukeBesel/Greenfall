@@ -1,7 +1,7 @@
 class_name PhotoMode
 extends CanvasLayer
 ## [photo] Photo mode (also what Steam screenshots are made with).
-## Opens from the pause menu or the rebindable "photo_mode" action (P / LS click). The world is
+## Opens from Juno's tabs or the pause menu. The world is
 ## paused, but Lumi keeps animating so poses preview live. A dedicated photo camera renders into
 ## its own SubViewport (the main viewport's 3D is switched off meanwhile), so captures contain
 ## the graded image, letterbox and logo stamp but never the HUD or this panel, and 2x captures
@@ -764,7 +764,7 @@ func _input(event: InputEvent) -> void:
 			KEY_C:
 				capture()
 			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("photo_mode") or event.is_action_pressed("ui_cancel"):
+				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
 					close()
 				else:
 					return
@@ -796,7 +796,7 @@ func _input(event: InputEvent) -> void:
 				else:
 					return
 			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("photo_mode") or event.is_action_pressed("ui_cancel"):
+				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
 					close()
 				else:
 					return
@@ -805,9 +805,6 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
-		if event.is_action_pressed("photo_mode"):
-			if try_open():
-				get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event

@@ -145,9 +145,7 @@ static func introduce(found: Array[String]) -> String:
 static func lesson_text(item: Dictionary) -> String:
 	if item.is_empty():
 		return ""
-	var control := Settings.glyph("open_codex")
-	if Settings.last_input_pad:
-		control = TranslationServer.translate("Pause") + " > " + TranslationServer.translate("Codex")
+	var control := Settings.glyph("open_juno")
 	return TranslationServer.translate("You found %s! The Codex keeps your discoveries. Open it with %s.") % [TranslationServer.translate(item["name"]), control]
 
 

@@ -4,13 +4,12 @@ extends CanvasLayer
 ##   top-left      main currency (Cubes) with a count-up and rate; other currencies as brief chips
 ##                 (ui/currency_cluster.gd)
 ##   top-right     district line (fades when unchanged) and the compact goal tracker with the
-##                 restart checklist (ui/goals_panel.gd; G / L3 expands)
+##                 restart checklist (ui/goals_panel.gd; Juno's Goals page expands it)
 ##   bottom-centre hotbar with the Lumi Level bar above and the hopper gauge below (ui/hotbar.gd);
 ##                 above it the interact prompt and a contextual readout (hex %, part signal,
 ##                 carried bales) that only shows while relevant
 ##   bottom-left   one notification stack for toasts, achievements and story lines (ui/notify_stack.gd)
-##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes, Full mode, or
-##                 while Tab is held away from the workbench [onboard]
+##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes or Full mode [onboard]
 ## Settings.hud_mode: FULL (no auto-fade), MINIMAL (default: extras fade after a few seconds without
 ## change), HIDDEN (only prompts and notifications).
 ## [hudpro] Every corner keeps HudReadable.SAFE from the screen edge and, on screens wider than
@@ -39,6 +38,8 @@ var goals: GoalsPanel
 var lumi: LumiLevel
 
 var _root: Control
+var _plate_skin := ""
+var _plate_style: Variant
 var _currency: CurrencyCluster
 var _district: VBoxContainer
 const PinnedGoal := preload("res://ui/pinned_goal.gd")
@@ -199,6 +200,11 @@ func _build_top_left() -> void:
 	_top_left.add_child(_currency)
 
 
+## The goal card moves down by `px`, under Juno's tabs.
+func lower_goals(px: float) -> void:
+	_top_right.add_theme_constant_override("margin_top", maxi(HudReadable.SAFE, int(px)))
+
+
 func _build_top_right() -> void:
 	_top_right = _margin(Control.PRESET_TOP_RIGHT)
 	var vb := VBoxContainer.new()
@@ -206,7 +212,7 @@ func _build_top_right() -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top_right.add_child(vb)
 	_district_card = PanelContainer.new()
-	ObjectiveCard.frame(_district_card, true)
+	ObjectiveCard.quiet_frame(_district_card)
 	_district_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_district_card.custom_minimum_size = Vector2(ChecklistCard.W, 0)
 	_district_card.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -388,6 +394,8 @@ func guide_panels() -> Array[Rect2]:
 	if not is_node_ready():
 		return []
 	var panels: Array[Rect2] = [top_left_rect(), corner_rect()]
+	if JunoHub.inset > 0.0:  # Juno's tabs have the top: the heading tape rests
+		panels.append(Rect2(0.0, 0.0, _root.size.x, JunoHub.inset))
 	var controls: Array[Control] = [hotbar, _hints, _context, now_playing]
 	# During radio the timed press draws its key and check without label text.
 	if _prompt.text != "" or _prompt.press_painter.is_valid():
@@ -413,11 +421,6 @@ func guide_panels() -> Array[Rect2]:
 		if home.has_area():
 			panels.append(home)
 	return panels
-
-
-## [onboard] Tab away from the workbench: the full key list for a few seconds (scenes/slice.gd).
-func peek_hints() -> void:
-	_hints.peek(3.0)
 
 
 func _apply_mode() -> void:
@@ -446,7 +449,7 @@ func show_toast(text: String, kind: String = "info") -> void:
 		_notify.push(text, kind)
 
 
-## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_codex})",
+## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_juno})",
 ## read "([K])". Drops the parentheses, in every language.
 static func _bare_keys(text: String) -> String:
 	return RegEx.create_from_string("[(（](\\{[a-z0-9_]+\\})[)）]").sub(text, "$1", true)
@@ -506,8 +509,19 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 	Hitch.mark("hud planet %", ht)
 
 
+## The plates' underline is Lumi's own light: draw it again when the player changes the look.
+func _match_look() -> void:
+	var style: Variant = GameState.flags.get("lumi_style")
+	var skin := Designs.current()
+	if skin != _plate_skin or not is_same(style, _plate_style):
+		_plate_skin = skin
+		_plate_style = style
+		get_tree().call_group(ObjectiveCard.QUIET, "queue_redraw")
+
+
 func _process(delta: float) -> void:
 	_fit_safe()
+	_match_look()
 	_pinned.call("tick", delta)
 	_lift_laid = _prompt_lift  # [hud2] set last frame, laid out since: the prompt's rect shows it now
 	if _prompt is WorldPrompt:  # [hud2] a long prompt wraps inside the safe frame, never past it

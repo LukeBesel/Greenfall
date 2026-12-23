@@ -69,13 +69,14 @@ func test_salt_reads_different_from_cubes_on_the_hud() -> void:
 	var cube := Currencies.local_color("verdance")
 	var salt := Currencies.local_color("tidewell")
 	var parts := CurrencyIcon.tint("parts")
-	assert_eq(parts, Color.html("#ffbd3b"))
-	assert_gt(parts.r - parts.b, 0.5, "warm gold, including in a price")
+	assert_eq(parts, Color.html("#ff9478"))
+	assert_gt(parts.r - parts.b, 0.5, "the gear's ember, including in a price")
+	assert_gt(parts.g, 0.5, "far lighter than the red that means no")
 	assert_gt(cube.b - cube.r, 0.6, "the blue core is more saturated than ice or salt")
 	assert_gt(salt.r - cube.r, 0.5)
 	assert_ne(CurrencyIcon.CUBE, CurrencyIcon.PARTS)
-	assert_eq(CurrencyIcon.CUBE.get_size(), Vector2(128, 128))
-	assert_eq(CurrencyIcon.PARTS.get_size(), Vector2(128, 128))
+	assert_eq(CurrencyIcon.CUBE.resource_path, "res://assets/currency/cube.png")
+	assert_eq(CurrencyIcon.PARTS.resource_path, "res://assets/currency/parts.png")
 	assert_ne(Currencies.local_icon("tidewell"), Currencies.local_icon("verdance"))
 
 
@@ -212,3 +213,19 @@ func test_title_profile_line_uses_that_worlds_money() -> void:
 	var s: Dictionary = ProfileSlots.summary_from(prof, save, 1)
 	assert_eq(str(s["planet"]), "rime")
 	assert_string_contains(ProfilePicker.summary_text(s)[1], " ice")
+
+
+## Lucas, 22 Dec: the underline on the play screen's plates is Lumi's own light, never white.
+func test_the_plates_take_lumis_light_and_never_white() -> void:
+	var was: Variant = GameState.flags.get("lumi_style")
+	var blue := PatchModel.glow_of("aurora")
+	GameState.flags["lumi_style"] = LumiStyle.preset(Designs.current())
+	assert_true(LumiStyle.hud_light().is_equal_approx(LumiStyle.col(LumiStyle.current(), "glow")), "the worn look's light")
+	var pale := LumiStyle.preset(Designs.current())
+	LumiStyle.set_value(pale, "glow", Color(0.97, 0.98, 1.0))
+	GameState.flags["lumi_style"] = pale
+	assert_true(LumiStyle.hud_light().is_equal_approx(blue), "a white light falls back to light blue")
+	if was == null:
+		GameState.flags.erase("lumi_style")
+	else:
+		GameState.flags["lumi_style"] = was

@@ -294,6 +294,8 @@ static func _built_kind(hp: HubPurpose, i: int) -> String:
 		var dr: Variant = c.get("dressing")
 		if dr is StreetDressing and (dr as StreetDressing).is_inside_tree():
 			return str((dr as StreetDressing).landmark_info()["kind"])
+		if c.has_method("landmark_info"):  # a prefab planet's site
+			return str((c.call("landmark_info") as Dictionary).get("kind", ""))
 	return ""
 
 
