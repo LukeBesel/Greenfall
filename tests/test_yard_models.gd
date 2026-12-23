@@ -3,6 +3,18 @@ extends GutTest
 ## meshes are what is drawn, near and far, in both states; nothing of the Kit-built ones they replaced
 ## is left; and power, repair, the tools' way back and the robots' ride over the deck still hold.
 
+var _quality: int
+
+
+func before_each() -> void:  # the full meshes; the tests of Low ask for it
+	_quality = Settings.quality
+	Settings.quality = Settings.Quality.HIGH
+
+
+func after_each() -> void:
+	Settings.quality = _quality
+	YardModels._on_settings()
+
 
 func _bench() -> Node3D:
 	var bench := Node3D.new()
@@ -208,10 +220,12 @@ func _crossings(tm: TriangleMesh, l: int, pads: Array, old: bool) -> int:
 
 func test_a_bale_goes_over_the_rim_not_through_it() -> void:
 	var pads: Array = [Vector3(-3.3, 0.34, 0), Vector3(-3.3, 0.34, 1.2), Vector3(-2.2, 0.34, -1.0), Vector3(0, 0.34, 2.7), Vector3(1.2, 0.34, 2.7)]
-	for l: int in range(1, 6):
-		var tm: TriangleMesh = (_chamber(l).get_node("Body") as MeshInstance3D).mesh.generate_triangle_mesh()
-		gut.p("level %d: %d crossings on the old arc, %d now" % [l, _crossings(tm, l, pads, true), _crossings(tm, l, pads, false)])
-		assert_eq(_crossings(tm, l, pads, false), 0, "level %d" % l)
+	for q: int in [Settings.Quality.HIGH, Settings.Quality.LOW]:
+		Settings.quality = q
+		for l: int in range(1, 6):
+			var tm: TriangleMesh = (_chamber(l).get_node("Body") as MeshInstance3D).mesh.generate_triangle_mesh()
+			gut.p("level %d: %d crossings on the old arc, %d now" % [l, _crossings(tm, l, pads, true), _crossings(tm, l, pads, false)])
+			assert_eq(_crossings(tm, l, pads, false), 0, "level %d" % l)
 	var end: Vector3 = Depot.lift_path(pads[0], Vector3(0, 1.65, 0), 1.0)
 	assert_true(end.is_equal_approx(Vector3(0, 1.65 + Depot.LIP_CLEAR_M, 0)))
 	assert_true(Depot.lift_path(pads[0], Vector3(0, 1.65, 0), 0.0).is_equal_approx(pads[0]))
@@ -283,3 +297,34 @@ func test_joined_meshes_need_no_pipeline_of_their_own() -> void:
 		var m: ArrayMesh = YardModels._joined[key]
 		for s: int in m.get_surface_count():
 			assert_eq(m.surface_get_format(s), own.surface_get_format(0), key)
+
+
+func test_low_shows_the_light_parts_and_high_gets_its_own_back() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	var bench := _bench()
+	var bay := Node3D.new()
+	add_child_autofree(bay)
+	var pad: MeshInstance3D = YardModels.bot_bay(bay)[1]
+	YardArt.bench_state(bench, false, false)
+	assert_eq(_tris(_shown(bench, false)), 2642, "broken bench")
+	YardArt.bench_state(bench, true, false)  # repair and power pick the mesh again: it must stay light
+	assert_eq(_tris(_shown(bench, false)), 2450, "fixed bench")
+	assert_eq(_tris(_shown(bay, false)), 3208, "bay, idle")
+	YardArt.set_powered(pad, true)
+	assert_eq(_tris(_shown(bay, false)), 3316, "bay, building")
+	var light: Array[int] = [1408, 1510, 1578, 2014, 2026]
+	var full: Array[int] = [5660, 6424, 6504, 7932, 7956]
+	for l: int in range(1, 6):
+		var root := _chamber(l)
+		Settings.quality = Settings.Quality.LOW
+		YardModels._on_settings()
+		assert_eq(_tris(_shown(root, false)), light[l - 1], "level %d on Low" % l)
+		assert_eq((root.get_node("Induction") as MeshInstance3D).material_override, root.plasma)
+		Settings.quality = Settings.Quality.HIGH
+		YardModels._on_settings()
+		assert_eq(_tris(_shown(root, false)), full[l - 1], "level %d back on High" % l)
+	assert_eq(_tris(_shown(bench, false)), 9134)
+	assert_eq(_tris(_shown(bay, false)), 12822)
+	Settings.quality = was
+	YardModels._on_settings()
