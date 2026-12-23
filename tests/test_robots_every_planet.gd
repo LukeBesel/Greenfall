@@ -30,6 +30,30 @@ class Yard extends Node3D:
 	var launching := false
 
 
+class Card extends RefCounted:
+	var step: Dictionary = {}
+
+	func current() -> Dictionary:
+		return step
+
+
+class CardYard extends Node:
+	var objectives: Card
+
+
+class CountedFleet extends SphereFleet:
+	var owned := 0
+
+	func crew_size(_role: String) -> int:
+		return 7
+
+	func crew_cap() -> int:
+		return 7
+
+	func count(_type: String) -> int:
+		return owned
+
+
 var grid: SphereGrid
 var crew: SphereCrew
 var _keep: Array
@@ -347,3 +371,24 @@ func test_the_line_keeps_the_drives_parts_before_its_money_is_saved() -> void:
 	_give(float(bot.cubes), float(bot.parts))
 	assert_true(GameState.can_afford_all(f._required("scoopie")), "an early yard is not held up")
 	assert_eq(BotFabricator.drive_hold("verdance"), {})
+
+
+## A Rime test play filled its cleaning crew with Mops before the card asked for a Frost Plow, and
+## then stood on that step for the rest of the run.
+func test_a_full_crew_still_takes_the_robot_the_card_asks_for() -> void:
+	var card := Card.new()
+	var yard := CardYard.new()
+	add_child_autofree(yard)
+	yard.objectives = card
+	var fleet := CountedFleet.new()
+	yard.add_child(fleet)
+	fleet.world = yard
+	assert_eq(fleet.join_crew("scoopie"), "", "the crew is full")
+	assert_eq(fleet.join_crew("frost_plow"), "", "and stays full while the card asks for nothing")
+	card.step = {"type": "robot", "key": "frost_plow", "target": 1}
+	assert_eq(fleet.join_crew("frost_plow"), Fleet.crew_of_type("frost_plow"))
+	assert_eq(fleet.join_crew("scoopie"), "", "only the robot on the card gets the extra place")
+	fleet.owned = 1
+	assert_eq(fleet.join_crew("frost_plow"), "", "one was asked for, one is here")
+	card.step = {"type": "robot", "key": "scoopie", "target": 9}
+	assert_eq(fleet.join_crew("scoopie"), "", "Verdance's robots keep the crew limit")
