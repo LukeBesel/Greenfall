@@ -886,6 +886,9 @@ static func _p_leaking_joint(c: Ctx) -> void:
 static func _road(c: Ctx, length: float) -> void:
 	var b: KitMesh.Builder = c.b
 	var nx: int = int(length / 4.0)
+	# The hardcore the slabs were laid on, down into the ground: on a rise or a dip the road
+	# stands on its bed (the slabs alone are 0.44 m thick and showed daylight under their ends).
+	b.add("ballast", AnvilHubs.prism(PackedVector2Array([Vector2(-3.5, -1.15), Vector2(3.5, -1.15), Vector2(2.95, -0.2), Vector2(-2.95, -0.2)]), length), Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO))
 	for k: int in nx:
 		for sz: float in [-1.0, 1.0]:
 			var p := Vector3(-length * 0.5 + 2.0 + k * 4.0, -0.12, sz * 1.31)
