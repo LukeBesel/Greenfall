@@ -166,6 +166,8 @@ func _build() -> void:
 	await BuildBudget.check("layers lumi lod")
 	if TickRate.wanted():
 		add_child(TickRate.new())
+	if DevHooks.has("script-cost"):
+		add_child((load("res://tools/script_cost.gd") as GDScript).new())
 	if DisplayServer.get_name() != "headless":
 		var low := LowDetail.new()
 		low.sites = g.site_manager

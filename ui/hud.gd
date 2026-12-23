@@ -552,8 +552,10 @@ func _process(delta: float) -> void:
 				var f: HexField = world.field
 				_field_frac = float(f.cleaned_count) / maxf(f.junk_hex_count, 1)
 				field_txt = "%s   %d%%" % [str(world.district_name).to_upper(), floori(_field_frac * 100.0)]
+		var field_was: float = _field_shown
 		_field_shown = _field_frac if absf(_field_shown - _field_frac) < 0.001 else lerpf(_field_shown, _field_frac, clampf(delta * 6.0, 0.0, 1.0))  # [hudpro] eases, no snap
-		_field_bar.queue_redraw()
+		if _field_shown != field_was:
+			_field_bar.queue_redraw()
 		var relay_txt: String = tr("WREN SIGNAL   %d%%") % SignalTower.signal_pct()
 		_planet_label.visible = planet_vis
 		_relay_label.visible = SignalTower.tier() > 0  # [v3clear] hide what isn't relevant yet: no 0% before the tower
@@ -727,7 +729,9 @@ func _update_context(delta: float, minimal: bool) -> void:
 		if _prompt.self_modulate.a <= 0.01:
 			_prompt_lift = want_lift
 			_home_fade = false
-	_prompt_mc.add_theme_constant_override("margin_bottom", 168 + int(round(_prompt_lift)))
+	var under: int = 168 + int(round(_prompt_lift))
+	if _prompt_mc.get_theme_constant("margin_bottom") != under:  # setting it lays the prompt out again
+		_prompt_mc.add_theme_constant_override("margin_bottom", under)
 	if not _home_fade:
 		_prompt.self_modulate.a = move_toward(_prompt.self_modulate.a, 1.0, delta * 8.0)
 
