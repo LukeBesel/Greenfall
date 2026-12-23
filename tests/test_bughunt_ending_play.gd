@@ -54,6 +54,7 @@ func after_all() -> void:
 	DevHooks.args = _args
 	SaveManager.enabled = _was_enabled
 	GameState.new_game()
+	Audio.set_music_mood("explore")  # the film leaves "homecoming", which holds other songs back until a world starts
 
 
 func _so() -> SliceOrbit:

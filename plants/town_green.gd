@@ -164,7 +164,7 @@ func _ready() -> void:
 	cells.cell_changed.connect(_on_cell)
 	_order_plans()
 	if DevHooks.has("town-green-tour") and manager and manager.globe:
-		TownGreenTour.run(manager.globe.get_parent(), manager.globe as OrbitPlanet, site.hub_index)
+		DevHooks.tool("town_green_tour").run(manager.globe.get_parent(), manager.globe as OrbitPlanet, site.hub_index)
 
 
 func _exit_tree() -> void:

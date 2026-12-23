@@ -343,11 +343,11 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
 	if DevHooks.has("tri-split"):  # dev: triangles a group, picture and shadows apart (tools/tri_split.gd)
-		var ts := TriSplit.new()
+		var ts: Node = DevHooks.tool("tri_split").new()
 		ts.so = self
 		w.add_child(ts)
 	if DevHooks.has("pix-split"):  # dev: what a frame costs, pixels or triangles or draws (tools/pix_split.gd)
-		var ps := PixSplit.new()
+		var ps: Node = DevHooks.tool("pix_split").new()
 		ps.so = self
 		w.add_child(ps)
 	if DevHooks.has("motion-shots"):
@@ -370,7 +370,7 @@ func build(p_world: Node3D) -> void:
 	if not bool(w.get("building")):  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
-		UIAuditRun.attach(self)
+		DevHooks.tool("ui_audit_run").attach(self)
 	if DevHooks.has("yard-probe"):  # [v1yard] junk distance from the pad and pod, what stands at the start
 		YardProbe.attach(self)
 	if DevHooks.has("ground-probe"):  # [v3qa] floating / sunken props and junk around Lumi
@@ -378,9 +378,10 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("hex-audit"):  # [v8hex] start-area hexes that can't be cleared with the starter tools
 		HexAudit.attach(self)
 	LifeDev.attach(self)  # [v6life] --life-clean / --life-report
-	LightTour.attach(self)  # [light] --light-tour (tools/light_tour.gd)
+	if DevHooks.has("light-tour"):  # [light] (tools/light_tour.gd)
+		DevHooks.tool("light_tour").attach(self)
 	if DevHooks.has("feel"):  # [v6feel] scripted feel checks (tools/feel_probe.gd)
-		FeelProbe.attach(self)
+		DevHooks.tool("feel_probe").attach(self)
 	if DevHooks.has("walk-homecoming"):
 		(load("res://tools/walk_homecoming.gd") as GDScript).call("run_dev", self)
 
@@ -420,7 +421,7 @@ func _build_patch(fresh: bool) -> void:
 		"-":
 			patch.input = SphereInput.new()
 			if DevHooks.has("autoplay"):  # the pacing bot (tools/autoplay.gd), moving along the ground
-				var ab := AutoplayBot.new(w)
+				var ab: InputSource = DevHooks.tool("autoplay").new(w)
 				ab.world_space = true
 				patch.input = ab
 				w.set("bot", ab)
@@ -738,7 +739,7 @@ func _build_story() -> void:
 	w.add_child(tut)
 	w.set("tutorial", tut)
 	if DevHooks.has("clarity-log"):  # [v3clear] what the player is told, over time (tools/clarity_log.gd)
-		w.add_child(ClarityLog.new(w))
+		w.add_child(DevHooks.tool("clarity_log").new(w))
 	var ct := Contracts.new()
 	ct.name = "Contracts"
 	ct.world = w
@@ -1595,8 +1596,8 @@ func restore_world() -> void:
 	patch.restore_cargo(ld.get("cargo", {}))
 	if sites:  # [orbD]
 		sites.load_state(od.get("site_state", {}))
-	if ClockCheck.wanted():  # dev: --clock-check / --work-watch (tools/clock_check.gd)
-		ClockCheck.before_restore(self)
+	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):  # dev: --clock-check / --work-watch (tools/clock_check.gd)
+		DevHooks.tool("clock_check").before_restore(self)
 	crews.restore_crew(self, od)  # [orbC] the crew as saved: no time is made up for a closed game (item 110)
 	# Landing from another planet: this planet's crews are paid for the play time spent elsewhere.
 	var remote: Dictionary = RemoteProgress.arrive(crews)
@@ -1610,8 +1611,8 @@ func restore_world() -> void:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(arrival_line, "story"))
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
 		HomewardDirector.of(w).check_soon()
-	if ClockCheck.wanted():
-		ClockCheck.after_restore(self)
+	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):
+		DevHooks.tool("clock_check").after_restore(self)
 
 
 ## A save made at a far base: its town (pad, rocket, bin, bench) is built behind the loading screen.
