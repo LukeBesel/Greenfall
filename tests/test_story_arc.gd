@@ -200,7 +200,7 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	assert_eq(StoryArc.meter(), g)
 	var meter: String = "Home: fuel %d/%d, power %d/%d" % [g.x, n.x, g.y, n.y]
 	assert_eq(StoryArc.meter_text(), meter)
-	assert_true(meter in toasts, "the exit beat shows the meters: %s" % str(toasts))
+	assert_false(meter in toasts, "WREN gives the numbers below; the notice does not say them first: %s" % str(toasts))
 	var said: Array = []
 	for l: Dictionary in wr._queue:
 		said.append(str(l["text"]))
@@ -213,6 +213,26 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	assert_lt(said.size(), 6, "the exit beat stays short")
 	assert_eq(StoryArc.gives_text(0), "Gave fuel %d and power %d" % [g.x, g.y])
 	assert_eq(StoryArc.gives_text(1), "Gives fuel %d and power %d" % [StoryArc.gives(1).x, StoryArc.gives(1).y])
+
+
+func test_the_meter_notice_stands_in_when_speech_is_off() -> void:
+	var bag := StoryBag.new()
+	bag.wren = Wren.new()
+	bag.add_child(bag.wren)
+	add_child_autofree(bag)
+	var d := HomewardDirector.new()
+	d.world = bag
+	add_child_autofree(d)
+	d.set_process(false)
+	var toasts: Array = []
+	var cb := func(t: String, _kind: String) -> void: toasts.append(t)
+	var shown := Settings.subtitles_enabled
+	Settings.subtitles_enabled = false
+	EventBus.toast.connect(cb)
+	d._exit_beat(0)
+	EventBus.toast.disconnect(cb)
+	Settings.subtitles_enabled = shown
+	assert_true(StoryArc.meter_text() in toasts, str(toasts))
 
 
 func test_campaign_planets_tell_only_their_own_story() -> void:

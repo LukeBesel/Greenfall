@@ -123,7 +123,7 @@ func prepare_stage(only: String = "", orbit_only: bool = false) -> void:
 ## Waits until this set stands. True if the beat was skipped.
 func stage_built(id: String) -> bool:
 	while not skipped and not stage.has_set(id):
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 	return skipped
 
 
@@ -142,7 +142,7 @@ func open_stage(orbit_only: bool = false) -> SpaceStage:
 func settle() -> void:
 	for i: int in 3:
 		if not skipped:
-			await get_tree().process_frame
+			await StoryScene.frame(self)
 
 
 func _add_stage(only: String, orbit_only: bool, in_pieces: bool) -> void:
@@ -214,7 +214,7 @@ func end(reveal: bool = true) -> void:
 	_pauser.set_paused(false)
 	running = false
 	fade_to(1.0, 0.35)
-	await get_tree().create_timer(0.4).timeout
+	await StoryScene.wait(self, 0.4)
 	_restore()
 	if not reveal:
 		ended.emit()
@@ -224,7 +224,7 @@ func end(reveal: bool = true) -> void:
 		b.visible = false
 	_cap.visible = false
 	_vignette.visible = false
-	await get_tree().create_timer(0.65).timeout
+	await StoryScene.wait(self, 0.65)
 	_release_rewards()
 	ended.emit()
 	queue_free()
@@ -256,9 +256,19 @@ func _release_rewards() -> void:
 
 
 func _exit_tree() -> void:
+	# The scene is out of the tree for a frame before it is freed: a beat woken then has no tree to ask.
+	if get_tree().process_frame.is_connected(frame.emit):
+		get_tree().process_frame.disconnect(frame.emit)
 	_release_rewards()
 	if running and not _restored:
 		_restore()
+
+
+## Keys and buttons come here before any screen's _unhandled_input. A film made by a node that is older
+## than the world's screens heard them last: the map opened over it. A screen that is up keeps its own.
+func _shortcut_input(event: InputEvent) -> void:
+	if not StoryScene.screen_over(world):
+		_unhandled_input(event)
 
 
 func _unhandled_input(event: InputEvent) -> void:

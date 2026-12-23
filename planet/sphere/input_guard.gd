@@ -169,11 +169,12 @@ static func bound_down(action: String) -> bool:
 	return false
 
 
-## The controllers to look at: the connected ones, and device 0 (a pad's events can arrive before
-## it is listed, and a headless run lists none).
+## The controllers to look at: the connected ones, device 0 and the one in use (a pad's events can
+## arrive before it is listed, and a headless run lists none).
 static func _pads() -> Array[int]:
 	var out: Array[int] = []
 	out.assign(Input.get_connected_joypads())
-	if not out.has(0):
-		out.append(0)
+	for d: int in [0, Settings.last_pad_device]:
+		if not out.has(d):
+			out.append(d)
 	return out

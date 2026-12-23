@@ -2485,7 +2485,16 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 	elif walks and _now() - _job_near_t > 10.0:  # a deck or a building in between: look for the way round
 		_job_near_t = _now()
 		_job_best = away
-		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at)
+		# Far enough to see past a quarry's terraces: half-metre steps, the spot itself inside the search.
+		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at, clampi(ceili(away * 2.0) + 24, 41, 130))
+	if walks and DevHooks.has("bot-debug") and _now() - _job_said > 20.0:
+		_job_said = _now()
+		var held: Array[String] = []
+		for q: int in p.get_slide_collision_count():
+			var by: Object = p.get_slide_collision(q).get_collider()
+			held.append(str((by as Node).get_path()).right(70) if by is Node else str(by))
+		print("[bot-far] %.1f min  job: %.1f m left, way round %d marks to %.1f m from it, touches %s" % [_now() / 60.0, away, _job_path.size(),
+			_job_path[-1].distance_to(at) if not _job_path.is_empty() else -1.0, held])
 	while not _job_path.is_empty() and _job_path[0].distance_to(p.global_position) < 0.9:
 		_job_path.pop_front()
 		_job_near_t = _now()
@@ -2515,6 +2524,7 @@ var _job_at := Vector3.ZERO
 var _job_t: float = 0.0
 var _job_best: float = 0.0
 var _job_near_t: float = 0.0
+var _job_said: float = 0.0
 var _job_path: Array[Vector3] = []
 
 

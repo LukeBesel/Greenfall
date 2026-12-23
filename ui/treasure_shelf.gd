@@ -63,9 +63,10 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var tabs: Array[String] = shelf_planets(here)
 	var pid: String = shown if shown in tabs else here
 	var items: Array = Treasures.list(pid)
+	var others: Array = Treasures.others(pid)
 	if selected == "" or Treasures.planet_of(selected) != pid:
 		selected = ""
-		for d: Dictionary in items:  # start on the newest find, else the first card
+		for d: Dictionary in items + others:  # start on the newest find, else the first card
 			if Treasures.is_found(str(d["id"])):
 				selected = str(d["id"])
 		if selected == "" and not items.is_empty():
@@ -86,7 +87,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		lv.add_child(row)
 		for t_pid: String in tabs:
 			var pb := Button.new()
-			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), Treasures.found_on(t_pid), Treasures.total_on(t_pid)]
+			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), Treasures.found_on(t_pid) + Treasures.others_tally(t_pid).x, Treasures.all(t_pid).size()]
 			pb.custom_minimum_size = Vector2(0, 30)
 			pb.add_theme_font_size_override("font_size", 14)
 			Inst.tab(pb, t_pid == pid)
@@ -103,17 +104,17 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
 	head.add_child(UITheme.label(_t("%d of %d found") % [Treasures.found_on(pid), Treasures.total_on(pid)], 14, UITheme.GREEN if Treasures.set_done(pid) else LABEL_COL))
-	var grid := GridContainer.new()
-	grid.columns = 3 if roomy else 2  # (the panel builds again when the window changes)
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	lv.add_child(grid)
-	for d: Dictionary in items:
-		var b: Button = _card(pid, d, rebuild, 240.0 if tall and roomy else CARD.y)
-		grid.add_child(b)
-		if str(d["id"]) == selected:
-			set_first.call(b)
+	var high: float = 240.0 if tall and roomy else CARD.y
+	_grid(lv, pid, items, 3 if roomy else 2, set_first, rebuild, high)
+	if not others.is_empty():
+		var tally: Vector2i = Treasures.others_tally(pid)
+		var row2 := HBoxContainer.new()
+		lv.add_child(row2)
+		var t2: Label = UITheme.label(_t("Left behind by others").to_upper(), 14, LABEL_COL)
+		t2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row2.add_child(t2)
+		row2.add_child(UITheme.label(_t("%d of %d found") % [tally.x, tally.y], 14, UITheme.GREEN if tally.x >= tally.y else LABEL_COL))
+		_grid(lv, pid, others, 3 if roomy else 2, set_first, rebuild, high)
 	# Right: the chosen treasure.
 	var right := PanelContainer.new()
 	right.add_theme_stylebox_override("panel", _glass(16))
@@ -133,6 +134,8 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
 	var base: String = base_label(pid, int(d0.get("site", 0)), selected)
 	if have:
+		if d0.has("owner"):
+			rv.add_child(UITheme.label(_t(str(d0["owner"])), 14, UITheme.CREAM))
 		rv.add_child(UITheme.label(_t("Found in %s") % base, 14, LABEL_COL))
 		var note := PanelContainer.new()
 		note.add_theme_stylebox_override("panel", UITheme.box(Color(0.93, 0.9, 0.82, 0.92), Color(0, 0, 0, 0), 0, 2, 12))
@@ -163,6 +166,20 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		rv.add_child(rb)
 
 
+static func _grid(into: Control, pid: String, items: Array, cols: int, set_first: Callable, rebuild: Callable, height: float) -> void:
+	var grid := GridContainer.new()
+	grid.columns = cols  # (the panel builds again when the window changes)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	into.add_child(grid)
+	for d: Dictionary in items:
+		var b: Button = _card(pid, d, rebuild, height)
+		grid.add_child(b)
+		if str(d["id"]) == selected:
+			set_first.call(b)
+
+
 ## The planet whose shelf shows: where Lumi is, else the first planet with treasures.
 static func _shown_planet() -> String:
 	var tree := Engine.get_main_loop() as SceneTree
@@ -179,7 +196,7 @@ static func _shown_planet() -> String:
 static func shelf_planets(here: String) -> Array[String]:
 	var out: Array[String] = []
 	for p: String in Treasures.planets():
-		if p == here or Treasures.found_on(p) > 0:
+		if p == here or Treasures.found_on(p) + Treasures.others_tally(p).x > 0:
 			out.append(p)
 	if out.is_empty():
 		out.append(here)
@@ -227,7 +244,7 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable, height: float =
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_theme_constant_override("separation", 2)
 	b.add_child(vb)
-	var view: Control = _turntable(str(d.get("kind", "")), Vector2(CARD.x - 16, height - 66.0), have, 0.0 if not on else 0.16)
+	var view: Control = _view(d, Vector2(CARD.x - 16, height - 66.0), have)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(view)
 	var name_l: Label = UITheme.label(_t(str(d.get("name", ""))) if have else _t("Not found yet"), 15, UITheme.CREAM if have else UITheme.MUTED)
@@ -246,6 +263,19 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable, height: float =
 		selected = id
 		rebuild.call())
 	return b
+
+
+## What a card shows: the find's photograph, or its dark shape while it is missing.
+static func _view(d: Dictionary, size: Vector2, have: bool) -> Control:
+	var key: String = "treasure:" + str(d["id"])
+	if not have or not CodexArt.has(key):
+		return picture(str(d.get("kind", "")), have, size.y)
+	var pic := TextureRect.new()
+	pic.texture = CodexArt.picture(key)
+	pic.custom_minimum_size = size
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	return pic
 
 
 ## A small lit stage with the model on it. Found: in its own colours, turning slowly (spin: turns
