@@ -600,6 +600,7 @@ func test_gantry_tracks_the_crew_clearing_the_ruin_then_charges_for_the_repair()
 	HubPlan.state(o.plan_site(2))["woken"] = true
 	_visit(site)
 	HubPlan.state(site)["clean_best"] = 4
+	FarYard.mark_built(site, FarYard.BIN)
 	FarYard.mark_built(site, "bench")
 	FarYard.mark_built(site, "bot_bay")
 	_crew.spawn("scoopie", 0, _crew.hubs[site], _crew.hubs[site])
@@ -792,6 +793,7 @@ func _awaiting_drive() -> Node3D:
 	GameState.orbit["rocket_owned"] = true
 	GameState.orbit["rocket_site"] = site
 	GameState.upgrades["compartment_size"] = 1
+	FarYard.mark_built(site, FarYard.BIN)
 	FarYard.mark_built(site, "bench")
 	FarYard.mark_built(site, "bot_bay")
 	Research.grant("haul_rig")

@@ -8,7 +8,7 @@ extends RefCounted
 ## API
 ##   TrashBin.level() -> int                 current level here (1..max_level())
 ##   TrashBin.max_level() -> int
-##   TrashBin.level_def(l) -> Dictionary      {name, desc, cost, requires_level, value_mult, feed_interval}
+##   TrashBin.level_def(l) -> Dictionary      {name, desc, cost, value_mult, feed_interval}
 ##   TrashBin.next_def() -> Dictionary        the next level's def ({} when maxed)
 ##   TrashBin.next_cost() -> Dictionary       its cost ({} when maxed)
 ##   TrashBin.block_reason(hub_level) -> String   "" when the next level can be bought now
@@ -28,6 +28,8 @@ class TrashBinEvents:
 	extends RefCounted
 	@warning_ignore("unused_signal")
 	signal changed(level: int)
+	@warning_ignore("unused_signal")
+	signal built()  ## the home yard's bin was built on its marked spot (Camp.build_bin)
 
 
 static func cfg() -> Dictionary:
@@ -80,7 +82,7 @@ static func block_reason(hub_level: int) -> String:
 	var nd: Dictionary = next_def()
 	if nd.is_empty():
 		return TranslationServer.translate("Fully upgraded.")
-	var req: int = int(nd.get("requires_level", 1))
+	var req: int = HubBuilds.base_level("trash_bin", level() + 1)
 	if hub_level < req:
 		return TranslationServer.translate("Requires base level %d.") % req
 	if not Hub.can_pay(nd.get("cost", {})):
