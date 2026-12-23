@@ -22,6 +22,14 @@ uniform vec3 far_dark = vec3(0.07, 0.07, 0.08);
 uniform vec3 far_mid = vec3(0.4, 0.31, 0.22);
 uniform vec3 far_pale = vec3(0.6, 0.56, 0.48);
 uniform float frost_cover = 0.55;
+// More of a planet's own ground, off by default. Patches on trashed ground (rgb as drawn, a = strength):
+// `drift` lies in pale wind-combed streaks (ash, snow, sand), `stain` in dark blots and round every
+// base (soot). Clean ground: the first comers' colour (moss on Verdance) and a second plant in
+// thickets of the sward (a = its share).
+uniform vec4 ground_drift = vec4(0.0);
+uniform vec4 ground_stain = vec4(0.0);
+uniform vec3 moss_col = vec3(0.17, 0.25, 0.08);
+uniform vec4 ground_scrub = vec4(0.0);
 uniform float ice = 0.0;  // 1: open water is a sheet of pale ice (Rime)
 uniform sampler2D tex_paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool town_paving = false;
@@ -176,6 +184,18 @@ void fragment() {
 	// grime, lighter; SWEPT = dark damp earth (this `clean`), darker than the dirt it was under, so
 	// the reward reads at a glance; then moss in the cracks, then grass (verd, below).
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
+	if (ground_drift.a + ground_stain.a > 0.0) {
+		// [anvil-look] World-space, so the patches cross cell borders and stay put. The drift noise
+		// is squeezed along the planet's axis: streaks run east-west, as a steady wind lays them.
+		float sz = vnoise3(wpos * 0.011 + 3.0) * 0.65 + vnoise3(wpos * 0.043 + 9.0) * 0.35;
+		float fray = vnoise3(wpos * 0.21 + 5.0);  // ragged edges and thin places, so no patch is a flat blot
+		float stain_k = max(smoothstep(0.5, 0.8, sz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.16) * mix(0.55, 1.0, fray), in_town * 0.85) * ground_stain.a;
+		dirt = mix(dirt, ground_stain.rgb * (0.55 + n), stain_k);
+		vec3 sp = vec3(wpos.x * 0.3, wpos.y, wpos.z * 0.3);
+		float dz = vnoise3(sp * 0.035) * 0.6 + vnoise3(sp * 0.11 + 7.0) * 0.4;
+		float drift_k = smoothstep(0.48, 0.74, dz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.14) * mix(0.5, 1.0, fray) * ground_drift.a;
+		dirt = mix(dirt, ground_drift.rgb * (0.66 + 0.75 * n), drift_k);
+	}
 	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
@@ -216,7 +236,7 @@ void fragment() {
 		float crack = (1.0 - smoothstep(0.004, 0.022, abs(vnoise3(wpos * 0.8 + 7.3) - 0.5))) * smoothstep(0.35, 0.7, vnoise3(wpos * 0.31 + 2.0));
 		float damp = (1.0 - smoothstep(0.25, 0.5, m)) * smoothstep(0.45, 0.75, clump);
 		float pion = smoothstep(-0.6, -0.12, k) * smoothstep(0.0, 0.06, verd) * (1.0 - gcov) * near_k;
-		clean = mix(clean, vec3(0.17, 0.25, 0.08) * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp * 0.75) * pion * 0.85);  // [light] moss green (it read as oil stains)
+		clean = mix(clean, moss_col * (0.6 + 0.9 * fine) * tint_grass, max(crack, damp * 0.75) * pion * 0.85);  // [light] moss green (it read as oil stains)
 		// [art7] Under the grass clumps the sward is deep and shaded, not lime: the plants of the flora
 		// kit carry the light greens. Far off, where no plants are drawn, the land that would carry
 		// bushes and trees darkens in crown-sized blots, so a restored district reads wooded from afar.
@@ -224,6 +244,11 @@ void fragment() {
 		float wood = smoothstep(0.5, 1.0, k) * smoothstep(60.0, 110.0, dist);
 		float crown = smoothstep(0.48, 0.66, vnoise3(wpos * 0.19 + 3.1) * 0.7 + vnoise3(wpos * 0.53) * 0.3);
 		gcol = mix(gcol, gcol * vec3(0.5, 0.62, 0.48), wood * crown * 0.8);
+		if (ground_scrub.a > 0.0) {
+			// [anvil-look] A second plant in thickets among the first green (red-leaf scrub on Anvil).
+			float thick = smoothstep(0.5, 0.64, vnoise3(wpos * 0.09 + 5.0) * 0.65 + vnoise3(wpos * 0.37 + 1.0) * 0.35);
+			gcol = mix(gcol, ground_scrub.rgb * (0.35 + 1.6 * gl) * mix(0.7, 1.15, clump), thick * ground_scrub.a);
+		}
 	}
 	green = max(green, gcov);
 	vec3 col = mix(mix(clean, gcol, green), dirt, dirty);

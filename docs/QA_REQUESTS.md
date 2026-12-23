@@ -20,3 +20,5 @@
 12. **Base 3 took no payment twice.** In a scripted run at minutes 71.4 and 72.6 the ruined outpost paid "0 of 450 cubes / 0 of 26 parts", then accepted the payment at about 75. Can a player hit that, or is it the script?
 13. After the ending the money grows from 2 to 42 million cubes in 64 idle minutes. Lucas wants the robots to go on cleaning by themselves: slow the money, not the cleaning.
 14. From base 6 to the ending are 23 minutes of percent goals with no new place or machine. Suggest one beat for the middle of it that uses what exists.
+15. **Time the first hour again** on `f346e5058` or later: boost, the called sled, simple keys and robot levels are in. Compare with docs/PACING.md.
+16. A crew with a Seedling or Drip earned 60% more on landing than the map said; it now earns what the map says (PR 214). Is money still enough at bases 3 to 6?

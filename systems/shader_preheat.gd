@@ -33,6 +33,8 @@ static var first_time: bool = false
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
 static var _begun: bool = false
+static var _planet: String = ""
+static var _planets_done: Array[String] = []
 static var _ready: bool = false  # all the opening needs
 static var _share: float = 0.0  # of that, done
 static var _title: bool = false  # this start began on the title
@@ -55,8 +57,13 @@ static func title() -> void:
 ## Behind the loading screen, before the build: waits until everything the opening needs is ready,
 ## MAX_MS at most. Not beside the build: its own worker tasks then wait in the same queue, and the
 ## main thread with them (frames of 3-4 s).
-static func run() -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _ready:
+## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
+static func run(p_planet: String = "") -> void:
+	if DisplayServer.get_name() == "headless" or not BuildBudget.active():
+		return
+	_planet = p_planet
+	if _ready:
+		await _next_planet()
 		return
 	_go = true
 	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
@@ -116,7 +123,8 @@ static func _work() -> void:
 	while not _go:
 		await _tree().process_frame
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var first: Array = _listed("").filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
+	_planets_done.append(_planet)
+	var first: Array = (_listed("") + _of_planet(_planet)).filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
 	while _hold and BuildBudget.active():
 		await _tree().process_frame
 	await _compile(vp, first)
@@ -127,6 +135,7 @@ static func _work() -> void:
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
 		await _compile(vp, [item])
+	await RobotsAhead.draw(vp)
 	vp.queue_free()
 	first_time = false
 
@@ -181,6 +190,30 @@ static func _listed(part: String) -> Array:
 		else:
 			out.erase(idle)
 	return out
+
+
+## What only planet `id` draws: "shaders" and "materials" of data/planets/<id>/preload.json, without
+## what the shared list has.
+static func _of_planet(id: String) -> Array:
+	var own: Dictionary = PlanetFiles.read(id, "preload.json")
+	var shared: Dictionary = {}
+	for item: Variant in _listed(""):
+		shared[JSON.stringify(item, "", true)] = true
+	return ((own.get("shaders", []) as Array) + (own.get("materials", []) as Array)).filter(
+		func(item: Variant) -> bool: return not shared.has(JSON.stringify(item, "", true)))
+
+
+## A flight to another planet, long after the start: only its own part is left to compile.
+static func _next_planet() -> void:
+	if _planet in _planets_done:
+		return
+	_planets_done.append(_planet)
+	var items: Array = _of_planet(_planet)
+	if items.is_empty():
+		return
+	var vp: SubViewport = await _hidden_view(_tree().root)
+	await _compile(vp, items)
+	vp.queue_free()
 
 
 static func _is_first() -> bool:
