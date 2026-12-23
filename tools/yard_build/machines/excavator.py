@@ -23,12 +23,12 @@ def _look(style: str) -> dict:
     if style == "ruin":
         sand = mix(YELLOW, "c9a56a", 0.4)
         return {"body": "rusty:" + sand, "body2": "rusty:" + shade(sand, 0.86), "trim": "rusty:" + mix(YELLOW_D, "a98a5c", 0.4), "frame": "rust:" + mix(RUST, GRAPHITE, 0.4), "cast": "rust:" + mix(RUST, STEEL_D, 0.55),
-            "deck": "rust:" + mix(RUST, STEEL_M, 0.4), "rail": "rusty:" + mix(YELLOW_D, "a98a5c", 0.4), "track": "rust:" + mix(RUST, "6f5a48", 0.6), "bright": "rust:" + mix(RUST, STEEL_M, 0.55), "glass": "steel:1c2226", "ruin": True}
+            "deck": "rust:" + mix(RUST, STEEL_M, 0.4), "rail": "rusty:" + mix(YELLOW_D, "a98a5c", 0.4), "track": "rust:" + mix(RUST, "6f5a48", 0.6), "bright": "rust:" + mix(RUST, STEEL_M, 0.55), "glass": "steel:1c2226", "bucket": "rusty:" + mix(YELLOW_D, "a98a5c", 0.4), "ruin": True}
     if style == "future":
         return {"body": "paint:e6decd", "body2": "paint:d6cdb9", "trim": "paint:" + TEAL, "frame": "paint:" + STEEL_D, "cast": "worn:" + STEEL_M,
-            "deck": "tread:" + STEEL, "rail": "paint:" + TEAL, "track": "worn:" + STEEL_D, "bright": "steel:" + STEEL, "glass": "steel:2b3d47", "ruin": False}
+            "deck": "tread:" + STEEL, "rail": "paint:" + TEAL, "track": "worn:" + STEEL_D, "bright": "steel:" + STEEL, "glass": "steel:2b3d47", "bucket": "paint:d6cdb9", "ruin": False}
     return {"body": "worn:" + YELLOW, "body2": "worn:" + shade(YELLOW, 0.88), "trim": "worn:" + YELLOW_D, "frame": "worn:" + shade(GRAPHITE, 1.2), "cast": "worn:" + STEEL_D,
-        "deck": "tread:" + STEEL_M, "rail": "paint:" + YELLOW_D, "track": "worn:" + shade(STEEL_D, 0.85), "bright": "steel:" + STEEL, "glass": "steel:26343c", "ruin": False}
+        "deck": "tread:" + STEEL_M, "rail": "paint:" + YELLOW_D, "track": "worn:" + shade(STEEL_D, 0.85), "bright": "steel:" + STEEL, "glass": "steel:26343c", "bucket": "worn:" + STEEL_D, "ruin": False}
 
 
 def _rail(k: Kit, a, b, m: dict, step=1.9, h=1.1) -> None:
@@ -376,10 +376,12 @@ def _bucket(k: Kit, m: dict, bucket: str) -> None:
 
 
 def _wheel(k: Kit, part: str, style: str) -> None:
-    m = _look(style)
     k.part(part)
-    ruin = m["ruin"]
-    bucket = m["cast"] if style == "clean" else (m["trim"] if style == "ruin" else m["body2"])
+    _wheel_into(k, _look(style))
+
+
+def _wheel_into(k: Kit, m: dict) -> None:
+    ruin, bucket = m["ruin"], m["bucket"]
     lost = (2, 3, 7, 12) if ruin else ()
     for s in (-1, 1):
         _ring(k, R - 0.52, R + 0.06, 0.30, s * 1.30, m["body"])

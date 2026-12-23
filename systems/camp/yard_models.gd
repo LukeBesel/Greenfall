@@ -21,6 +21,7 @@ const PATHS: Array[String] = [BENCH, BAY, BIN, CHARGER, SIGNAL, LOCKER, "res://a
 ## Machines only one planet has: read behind the loading screen when that planet loads.
 const PLANET_PATHS: Dictionary = {
 	"ochre": ["res://assets/yard/haul_truck.glb", "res://assets/yard/excavator.glb"],
+	"anvil": ["res://assets/yard/reclaimer.glb"],
 }
 ## How far away (m) the near parts are drawn: about 70 pixels across on a 1080p screen. On Low
 ## LOW_K of that.

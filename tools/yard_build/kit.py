@@ -138,8 +138,11 @@ class Kit:
         self._part = self.parts.setdefault(name, Part(name))
         return self
 
-    def push(self, pos=(0, 0, 0), rot=(0, 0, 0)) -> None:
-        self._stack.append(self._stack[-1] @ xform(pos, rot))
+    def push(self, pos=(0, 0, 0), rot=(0, 0, 0), scale=1.0) -> None:
+        """Moves, turns and (evenly) scales what follows, until pop()."""
+        m = xform(pos, rot)
+        m[:3, :3] *= scale
+        self._stack.append(self._stack[-1] @ m)
 
     def pop(self) -> None:
         self._stack.pop()
@@ -217,7 +220,8 @@ class Kit:
         jitter = 1.0 if surf != "Yard" else 1.0 + (self._rng.random() - 0.5) * 0.05
         c.col = np.tile(srgb_to_linear(hexs) * jitter, (len(pw), 1))
         c.ao = np.full(len(pw), ao)
-        c.obb = (m[:3, 3].copy(), m[:3, :3].copy(), np.asarray(half, dtype=np.float64)) if half is not None else None
+        size = float(np.linalg.norm(m[:3, 0]))
+        c.obb = (m[:3, 3].copy(), m[:3, :3] / size, np.asarray(half, dtype=np.float64) * size) if half is not None else None
         self._part.chunks.append(c)
 
     # --- primitives --------------------------------------------------------------------------
