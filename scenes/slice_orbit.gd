@@ -1477,14 +1477,14 @@ func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
-	if event.is_action_pressed("ui_cancel") and cam.view == "command":
+	if Settings.just_pressed(event, "ui_cancel") and cam.view == "command":
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+	elif Settings.just_pressed(event, "ui_cancel") and cam.lens_view:
 		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause"):
+	elif Settings.just_pressed(event, "pause"):
 		pm.open_menu()
 		set_input(false)
 		w.get_viewport().set_input_as_handled()

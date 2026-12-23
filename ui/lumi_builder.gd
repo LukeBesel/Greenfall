@@ -836,15 +836,15 @@ func _input(event: InputEvent) -> void:
 				_preview.demo_beam()
 				get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_done()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_globe"):
+	elif Settings.just_pressed(event, "open_globe"):
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = maxi(0, _order.find(_slot))
 		var n: int = _order.size()
-		var nxt: String = _order[(i + (1 if event.is_action_pressed("ui_tab_next") else n - 1)) % n]
+		var nxt: String = _order[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else n - 1)) % n]
 		_select(nxt, false)
 		(_side_btns[nxt] as Button).grab_focus()
 		get_viewport().set_input_as_handled()

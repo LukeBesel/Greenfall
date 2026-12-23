@@ -143,7 +143,7 @@ func _set_lit(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if lumi == null or not event.is_action_pressed("interact"):
+	if lumi == null or not Settings.just_pressed(event, "interact"):
 		return
 	if lumi.input is PlayerInput and not (lumi.input as PlayerInput).enabled:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled

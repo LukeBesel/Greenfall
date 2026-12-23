@@ -50,12 +50,12 @@ static func hint() -> String:
 static func is_pause_event(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		return (event as InputEventKey).keycode == KEY_SPACE
-	return event.is_action_pressed("ui_accept")
+	return Settings.just_pressed(event, "ui_accept")
 
 
 ## True for skip (Esc, pad B, the pause action).
 static func is_skip_event(event: InputEvent) -> bool:
-	return event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")
+	return Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")
 
 
 func toggle() -> void:

@@ -56,5 +56,5 @@ static func is_press(event: InputEvent) -> bool:
 
 ## Keeps presses from the world, but not a controller's Start: the pause menu opens over the picture.
 static func swallow(vp: Viewport, event: InputEvent) -> void:
-	if is_press(event) and not (event.is_action_pressed("pause") and not event.is_action_pressed("ui_cancel")):
+	if is_press(event) and not (Settings.just_pressed(event, "pause") and not Settings.just_pressed(event, "ui_cancel")):
 		vp.set_input_as_handled()

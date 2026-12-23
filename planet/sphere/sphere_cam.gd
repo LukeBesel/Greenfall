@@ -281,14 +281,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mg: InputEventMagnifyGesture = event
 		if not _gesture_twice(Vector2(mg.factor, 0.0)):
 			_zoom_by(1.0 / clampf(mg.factor, 0.5, 2.0))
-	elif InputMap.has_action("lens_view") and event.is_action_pressed("lens_view") and view == "follow":  # [orbE]
+	elif InputMap.has_action("lens_view") and Settings.just_pressed(event, "lens_view") and view == "follow":  # [orbE]
 		lens_view = not lens_view
-	elif event.is_action_pressed("zoom_in"):
+	elif Settings.just_pressed(event, "zoom_in"):
 		if view == "command":
 			command_height = maxf(min_command, command_height * 0.85)
 		else:
 			distance = maxf(min_distance, distance * 0.88)
-	elif event.is_action_pressed("zoom_out"):
+	elif Settings.just_pressed(event, "zoom_out"):
 		if view == "command":
 			command_height = minf(max_command, command_height * 1.18)
 		else:

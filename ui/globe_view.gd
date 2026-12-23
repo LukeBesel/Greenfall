@@ -1384,7 +1384,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("open_globe"):
+	if is_open and Settings.just_pressed(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 
@@ -1392,17 +1392,17 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("lens_view"):
+	if Settings.just_pressed(event, "lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return
 		close_view()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventKey and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
-		_zoom_by(0.9 if event.is_action_pressed("zoom_in") else 1.1)
+	elif event is InputEventKey and (Settings.just_pressed(event, "zoom_in") or Settings.just_pressed(event, "zoom_out")):
+		_zoom_by(0.9 if Settings.just_pressed(event, "zoom_in") else 1.1)
 		get_viewport().set_input_as_handled()
 	# (Controller spin / zoom: polled in _process.)
 

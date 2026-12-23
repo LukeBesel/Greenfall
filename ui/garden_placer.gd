@@ -315,25 +315,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	var used: bool = true
-	if event.is_action_pressed("interact"):
+	if Settings.just_pressed(event, "interact"):
 		try_place()
-	elif event.is_action_pressed("cube"):
+	elif Settings.just_pressed(event, "cube"):
 		rot = (rot + 1) % 4
 		Audio.play("click", 1.3, -8.0)
 		_refresh()
-	elif event.is_action_pressed("tool_water"):
+	elif Settings.just_pressed(event, "tool_water"):
 		sel = wrapi(sel + 1, 0, Decor.type_ids().size())
 		Audio.play("click", 1.0, -8.0)
 		_refresh()
-	elif event.is_action_pressed("tool_plant"):
+	elif Settings.just_pressed(event, "tool_plant"):
 		sel = wrapi(sel - 1, 0, Decor.type_ids().size())
 		Audio.play("click", 1.0, -8.0)
 		_refresh()
-	elif event.is_action_pressed("scoop"):
+	elif Settings.just_pressed(event, "scoop"):
 		pick_up()
-	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "drop") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "ui_cancel"):
 		close()
-	elif event.is_action_pressed("open_globe") or event.is_action_pressed("tool_scoop"):
+	elif Settings.just_pressed(event, "open_globe") or Settings.just_pressed(event, "tool_scoop"):
 		pass  # swallowed while placing
 	else:
 		used = false

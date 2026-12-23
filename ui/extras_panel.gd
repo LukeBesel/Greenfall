@@ -391,13 +391,13 @@ func _build_nursery() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_panel()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var tabs: Array[String] = open_tabs()  # [qafix] only the tabs that are there
 		var i: int = maxi(tabs.find(tab), 0)
-		_set_tab(tabs[(i + (1 if event.is_action_pressed("ui_tab_next") else tabs.size() - 1)) % tabs.size()])
+		_set_tab(tabs[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else tabs.size() - 1)) % tabs.size()])
 		get_viewport().set_input_as_handled()
 
 
