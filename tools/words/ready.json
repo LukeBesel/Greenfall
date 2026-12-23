@@ -143,6 +143,14 @@
   "pt_BR": "Trilhos em zigue-zague sobem o barranco de tijolos, ainda com vagões.",
   "zh_CN": "之字形的铁轨爬上砖坡，车厢还停在上面。"
  },
+ "All eight bases are awake, and WREN has a fix on the call.": {
+  "de": "Alle acht Basen sind wach, und WREN hat den Ruf geortet.",
+  "es": "Las ocho bases están despiertas y WREN ha localizado la llamada.",
+  "fr": "Les huit bases sont réveillées, et WREN a localisé l'appel.",
+  "ja": "8つの基地がすべて目を覚まし、WRENが呼びかけの場所を突き止めた。",
+  "pt_BR": "As oito bases estão despertas, e o WREN localizou o chamado.",
+  "zh_CN": "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
+ },
  "All of Edwin's things": {
   "de": "Alle Sachen von Edwin",
   "es": "Todas las cosas de Edwin",
@@ -206,6 +214,14 @@
   "ja": "ボットベイで作る。Sifterが鏡のまわりの砂を片づける。",
   "pt_BR": "Na Baia de robôs. Os Sifter tiram a areia em volta dos espelhos.",
   "zh_CN": "在机器人舱建造。Sifter 会清掉镜子周围的沙子。"
+ },
+ "At the Bot Bay. The dunes between the bases are theirs.": {
+  "de": "In der Bot-Bucht. Die Dünen zwischen den Basen sind ihr Revier.",
+  "es": "En la Bahía de robots. Las dunas entre las bases son su terreno.",
+  "fr": "À la baie à robots. Les dunes entre les bases sont leur domaine.",
+  "ja": "ボットベイで作る。基地と基地の間の砂丘は、彼らの持ち場だ。",
+  "pt_BR": "Na Baia de robôs. As dunas entre as bases são o território deles.",
+  "zh_CN": "在机器人舱建造。基地之间的沙丘归它们负责。"
  },
  "Barge Cut is next. The canal runs to the last furnace.": {
   "de": "Als Nächstes der Kahnkanal. Er führt zum letzten Ofen.",
@@ -1639,6 +1655,14 @@
   "pt_BR": "Agora a energia, Lumi. Vento da mina e luz de dois sóis.",
   "zh_CN": "现在该找能量了，Lumi。矿坑里的风，还有两个太阳的光。"
  },
+ "OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi.": {
+  "de": "Der Treibstoff von OH-7 ist an Bord, und die Zellen laden. Jetzt der Staub, Lumi.",
+  "es": "El combustible de OH-7 está a bordo y las celdas se están cargando. Ahora el polvo, Lumi.",
+  "fr": "Le carburant d'OH-7 est à bord et les cellules se rechargent. Maintenant la poussière, Lumi.",
+  "ja": "OH-7の燃料は積み込んだし、電池も充電中だ。次は砂ぼこりだよ、Lumi。",
+  "pt_BR": "O combustível do OH-7 está a bordo e as células estão carregando. Agora a poeira, Lumi.",
+  "zh_CN": "OH-7 的燃料已经装好，电池也在充电。现在该对付灰尘了，Lumi。"
+ },
  "OH-7's fuel is aboard, and WREN has a fix on the call.": {
   "de": "Der Treibstoff von OH-7 ist an Bord, und WREN hat den Ruf geortet.",
   "es": "El combustible de OH-7 está a bordo y WREN ha localizado la llamada.",
@@ -1646,6 +1670,14 @@
   "ja": "OH-7の燃料を積み込み、WRENが呼びかけの場所を突き止めた。",
   "pt_BR": "O combustível do OH-7 está a bordo, e o WREN localizou o chamado.",
   "zh_CN": "OH-7 的燃料已经装上火箭，WREN 也找到了呼叫的位置。"
+ },
+ "OH-7's fuel is aboard, and the depot runs on the suns.": {
+  "de": "Der Treibstoff von OH-7 ist an Bord, und das Depot läuft mit Sonnenkraft.",
+  "es": "El combustible de OH-7 está a bordo y el depósito funciona con los soles.",
+  "fr": "Le carburant d'OH-7 est à bord, et le dépôt tourne grâce aux soleils.",
+  "ja": "OH-7の燃料を積み込み、資材置き場は太陽の力で動いている。",
+  "pt_BR": "O combustível do OH-7 está a bordo, e o depósito funciona com a luz dos sóis.",
+  "zh_CN": "OH-7 的燃料已经装上火箭，仓库也用上了太阳能。"
  },
  "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune.": {
   "de": "Ochre hat einen eigenen Roboter. Weiche Reifen, damit er in keiner Düne einsinkt.",
@@ -2191,6 +2223,14 @@
   "pt_BR": "Dunas de Escória, no foguete. A velha fundição de lá fez cada tijolo de Vidro.",
   "zh_CN": "在火箭上选矿渣沙丘。那里的老冶炼厂造出了每一块玻璃砖。"
  },
+ "Slag and glass": {
+  "de": "Schlacke und Glas",
+  "es": "Escoria y vidrio",
+  "fr": "Scories et verre",
+  "ja": "鉱さいとガラス",
+  "pt_BR": "Escória e vidro",
+  "zh_CN": "矿渣与玻璃"
+ },
  "Slag cooled into black glass along the wall of the cut.": {
   "de": "Schlacke, an der Wand des Einschnitts zu schwarzem Glas erstarrt.",
   "es": "Escoria enfriada en vidrio negro a lo largo de la pared del corte.",
@@ -2639,6 +2679,14 @@
   "pt_BR": "A sede da mineradora. O último forno tem a energia que ainda falta.",
   "zh_CN": "矿业公司的总部。最后一座熔炉里有我们还缺的能量。"
  },
+ "The mirrors have light to spare. Give the depot a roof that makes power.": {
+  "de": "Die Spiegel haben Licht übrig. Gib dem Depot ein Dach, das Strom macht.",
+  "es": "A los espejos les sobra luz. Ponle al depósito un techo que dé energía.",
+  "fr": "Les miroirs ont de la lumière à revendre. Donne au dépôt un toit qui produit de l'énergie.",
+  "ja": "鏡の光はまだ余っている。資材置き場に、電気を作る屋根をつけよう。",
+  "pt_BR": "Os espelhos têm luz de sobra. Dê ao depósito um telhado que gere energia.",
+  "zh_CN": "镜子的光还有富余。给仓库装一个能发电的屋顶吧。"
+ },
  "The mirrors stand knee deep in sand. Sifters can clear it without a scratch.": {
   "de": "Die Spiegel stehen knietief im Sand. Sifter räumen ihn weg, ohne einen Kratzer zu machen.",
   "es": "Los espejos están hundidos en arena hasta la rodilla. Los Sifter pueden quitarla sin hacer ni un rasguño.",
@@ -2758,6 +2806,14 @@
   "ja": "泉が開いて、草があとを追っている。",
   "pt_BR": "A nascente está aberta, e a grama vai atrás dela.",
   "zh_CN": "泉水打开了，青草正跟着它生长。"
+ },
+ "The stack is lit, and the dunes round it are loose. Five drums could keep up.": {
+  "de": "Der Schlot brennt, und die Dünen ringsum sind locker. Fünf Trommeln könnten das schaffen.",
+  "es": "La chimenea está encendida y las dunas de alrededor están sueltas. Cinco tambores podrían con todo.",
+  "fr": "La cheminée est allumée, et les dunes autour sont meubles. Cinq tambours pourraient suivre.",
+  "ja": "煙突に火が入ったけど、まわりの砂丘は崩れやすい。ドラムが5台あれば追いつけそうだ。",
+  "pt_BR": "A chaminé está acesa, e as dunas em volta estão soltas. Cinco tambores dariam conta.",
+  "zh_CN": "烟囱点着了，周围的沙丘很松。有五台滚筒就能跟上。"
  },
  "The survey mast saw the whole mine once. Raise it and it sees all eight bases.": {
   "de": "Vom Vermessungsmast sah man einst die ganze Mine. Richte ihn auf, dann sieht er alle acht Basen.",
@@ -3006,6 +3062,14 @@
   "ja": "Dredger 2台",
   "pt_BR": "Dois Dredger",
   "zh_CN": "两台 Dredger"
+ },
+ "Two bases left, Lumi. The smelter, and the glass past it.": {
+  "de": "Noch zwei Basen, Lumi. Die Schmelzhütte und dahinter das Glas.",
+  "es": "Quedan dos bases, Lumi. La fundición y, más allá, el vidrio.",
+  "fr": "Il reste deux bases, Lumi. La fonderie, et le verre au-delà.",
+  "ja": "残る基地はふたつだよ、Lumi。製錬所と、その先のガラスの平原。",
+  "pt_BR": "Faltam duas bases, Lumi. A fundição e, depois dela, o vidro.",
+  "zh_CN": "还剩两个基地，Lumi。冶炼厂，还有它后面的玻璃平原。"
  },
  "Two matched stacks, joined by a bridge high up.": {
   "de": "Zwei gleiche Schornsteine, hoch oben durch eine Brücke verbunden.",
@@ -3399,6 +3463,14 @@
   "pt_BR": "Bancada, aba Melhorias. Espaço para mais um robô.",
   "zh_CN": "工作台，“升级”页签。可以多放一台机器人。"
  },
+ "Workbench, Upgrades tab. Sun panels for the depot's roof.": {
+  "de": "Werkbank, Tab „Upgrades“. Solarpaneele für das Dach des Depots.",
+  "es": "Banco de trabajo, pestaña Mejoras. Paneles solares para el techo del depósito.",
+  "fr": "Établi, onglet Améliorations. Des panneaux solaires pour le toit du dépôt.",
+  "ja": "作業台の「アップグレード」タブ。資材置き場の屋根に太陽光パネルを付ける。",
+  "pt_BR": "Bancada, aba Melhorias. Painéis solares para o telhado do depósito.",
+  "zh_CN": "工作台的“升级”页签。给仓库屋顶装上太阳能板。"
+ },
  "Workbench, Upgrades tab. The spring can water a real depot.": {
   "de": "Werkbank, Tab „Upgrades“. Die Quelle kann ein richtiges Depot versorgen.",
   "es": "Banco de trabajo, pestaña Mejoras. El manantial puede dar agua a un depósito de verdad.",
@@ -3406,6 +3478,14 @@
   "ja": "作業台のアップグレードタブ。泉の水で、ちゃんとした資材置き場にできる。",
   "pt_BR": "Bancada, aba Melhorias. A nascente consegue abastecer um depósito de verdade.",
   "zh_CN": "工作台，“升级”页签。泉水足够供应一座真正的仓库。"
+ },
+ "Workbench, under Base. The depot needs its own workshop.": {
+  "de": "Werkbank, unter „Basis“. Das Depot braucht eine eigene Werkstatt.",
+  "es": "Banco de trabajo, en Base. El depósito necesita su propio taller.",
+  "fr": "Établi, sous Base. Le dépôt a besoin de son propre atelier.",
+  "ja": "作業台の「基地」。資材置き場にも専用の作業場がいる。",
+  "pt_BR": "Bancada, em Base. O depósito precisa da própria oficina.",
+  "zh_CN": "工作台，“基地”分类。仓库需要一个自己的工坊。"
  },
  "You can see this stack from every base. Let's see Anvil from the top.": {
   "de": "Diesen Schornstein sieht man von jeder Basis. Schauen wir uns Anvil von oben an.",
