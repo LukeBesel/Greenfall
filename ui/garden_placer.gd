@@ -315,7 +315,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	var used: bool = true
-	if event.is_action_pressed("interact"):
+	if event is InputEventJoypadMotion and _pull_goes_on(event):
+		pass  # one turn, item or try a pull, also with these on a trigger
+	elif event.is_action_pressed("interact"):
 		try_place()
 	elif event.is_action_pressed("cube"):
 		rot = (rot + 1) % 4
@@ -339,6 +341,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		used = false
 	if used:
 		get_viewport().set_input_as_handled()
+
+
+## The rest of a trigger's way after the event that pressed it: it still reads as pressed.
+static func _pull_goes_on(event: InputEvent) -> bool:
+	for action: String in ["interact", "cube", "tool_water", "tool_plant", "scoop"]:
+		if event.is_action_pressed(action):
+			return not InputDevice.press(event, action)
+	return false
 
 
 ## Something else has the screen or the camera: a rocket flight (leaving Garden Mode gave Lumi the

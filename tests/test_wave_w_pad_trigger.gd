@@ -136,3 +136,47 @@ func test_the_map_takes_one_close_a_pull() -> void:
 	await _pull()
 	map.is_open = false
 	assert_eq(map.closes, 1)
+
+
+class CountingPlacer extends GardenPlacer:
+	var places: int = 0
+	var picks: int = 0
+
+	func _ready() -> void:
+		pass
+
+	func _process(_delta: float) -> void:
+		pass
+
+	func _refresh() -> void:
+		pass
+
+	func try_place() -> bool:
+		places += 1
+		return true
+
+	func pick_up() -> bool:
+		picks += 1
+		return true
+
+
+func test_garden_mode_takes_one_step_a_pull() -> void:
+	var garden := CountingPlacer.new()
+	add_child_autofree(garden)
+	garden.is_open = true
+	_bind("cube")
+	await _pull()
+	assert_eq(garden.rot, 1, "a quarter turn a pull")
+	await _pull()
+	assert_eq(garden.rot, 2)
+	InputMap.action_erase_event("cube", _lt)
+	_bind("tool_water")
+	await _pull()
+	assert_eq(garden.sel, 1, "the next decoration")
+	InputMap.action_erase_event("tool_water", _lt)
+	_bind("interact")
+	await _pull()
+	assert_eq(garden.places, 1, "one try to place it: the second buzzed, the spot was taken")
+	await _pull(JOY_AXIS_TRIGGER_RIGHT)
+	assert_eq(garden.picks, 1, "RT, as it is from the start, still picks up")
+	garden.is_open = false
