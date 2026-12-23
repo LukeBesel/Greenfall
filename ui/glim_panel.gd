@@ -89,6 +89,7 @@ var _panel_box: PanelContainer
 var _foot: HBoxContainer
 var _hero := preload("res://ui/receiver_avatar.gd").new()
 var _shoulder: GlimBot
+var _awake: bool = false
 
 
 func _under_bar() -> bool:
@@ -112,6 +113,8 @@ func _fit() -> void:  # [v6screens]
 	var rest := _panel_box.get_combined_minimum_size().y - _track_scroll.custom_minimum_size.y
 	_track_scroll.custom_minimum_size.y = minf(_tracks.get_combined_minimum_size().y, maxf(160.0, page.size.y - rest))
 	_panel_box.reset_size()
+	if is_open:
+		_wake_hero()
 	_panel_box.position = Vector2(page.end.x - w if _hero.visible else roundf((vs.x - w) * 0.5), page.position.y)
 
 
@@ -121,12 +124,6 @@ func open_panel() -> void:
 	is_open = true
 	_rebuild()
 	_fit()
-	if _hero.visible:
-		_hero.show_bot(true)
-	# One Juno at a time: the close-up here, or the one at Lumi's shoulder.
-	if director and is_instance_valid(director.bot) and director.bot.visible and _hero.visible:
-		_shoulder = director.bot
-		_shoulder.set_in_receiver(true)
 	_root.visible = true
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
@@ -142,11 +139,23 @@ func close_panel() -> void:
 	is_open = false
 	_restore_shoulder()
 	_hero.sleep()
+	_awake = false
 	_root.visible = false
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
 	if world and world.has_method("_on_modal_closed"):
 		world._on_modal_closed()
+
+
+## One Juno at a time: the close-up here, or the one at Lumi's shoulder.
+func _wake_hero() -> void:
+	if not _hero.visible or _awake:
+		return
+	_awake = true
+	_hero.show_bot(true)
+	if director and is_instance_valid(director.bot) and director.bot.visible:
+		_shoulder = director.bot
+		_shoulder.set_in_receiver(true)
 
 
 func _restore_shoulder() -> void:

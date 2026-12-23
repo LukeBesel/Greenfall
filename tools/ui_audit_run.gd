@@ -502,13 +502,16 @@ func _extra_screens() -> Array[Dictionary]:
 	if hud:  # the small music player on the HUD
 		out.append({"name": "playing", "root": func() -> Node: return hud,
 			"open": func() -> void:
-				Audio.music_enabled = true
-				Radio.play("sunbaked")
-				for i: int in 240:
-					if hud.now_playing.visible:
-						break
-					await _wait_s(0.1),
-			"close": func() -> void: Radio.play(Tunes.OFF), "is_open": func() -> bool: return hud.now_playing.visible})
+				# By hand: without a sound device nothing is on the air.
+				var row: Control = hud.now_playing
+				row.set_process(false)
+				row.song = "sunbaked"
+				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
+				row._name.text = tr(Tunes.title(row.song))
+				row._fraction = 0.4
+				row._fit((row.get_parent() as Control).size)
+				row.show(),
+			"close": func() -> void: hud.now_playing.set_process(true), "is_open": func() -> bool: return hud.now_playing.visible})
 	var lens: Array[Node] = w.find_children("*", "LensOverlay", true, false)
 	if not lens.is_empty():
 		out.append({"name": "lens", "root": func() -> Node: return lens[0],
