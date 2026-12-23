@@ -102,7 +102,7 @@ const OUT_PALETTE: Dictionary = {"main": "#5b4c44", "accent": "#8e3a2c", "pipe":
 const PALETTE: Dictionary = {"dust": [0.56, 0.2, 0.1], "soot": [0.06, 0.05, 0.045], "lichen": [0.44, 0.54, 0.3],
 	"redleaf": [0.62, 0.12, 0.1], "green": [0.3, 0.52, 0.2], "line": [1.0, 0.88, 0.7]}
 const RUSTS: Array[String] = ["paint:main", "paint:accent", "paint:pipe", "paint:pole", "paint:rail"]
-const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron"]
+const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet"]
 const HUB_KEYS: Array[String] = ["brick", "roofing", "slate", "cobble", "water"]
 
 static var _cache: Dictionary = {}
@@ -316,6 +316,9 @@ static func mat(key: String, soot: bool) -> Material:
 	match key:
 		"brick", "roofing", "slate", "cobble", "water":
 			m = AnvilHubs.mat(id)
+		"sheet":
+			# Fence sheet: old corrugated iron in every look (clean roofing read as new cream panels).
+			m = AnvilHubs.mat("roofing_soot")
 		"iron":
 			m = AssetLib.pbr_material("rusty_metal_02", 0.5, Color(0.6, 0.42, 0.34), true)
 			(m as StandardMaterial3D).metallic = 0.25
@@ -1198,7 +1201,7 @@ static func _p_pump_shed(c: Ctx) -> void:
 
 
 static func _sheet(c: Ctx, px: float, pz: float, w: float, lean: float, yaw: float = 0.0) -> void:
-	c.bx("roofing", Vector3(w - 0.06, 2.1, 0.05), x(Vector3(px, 1.1, pz), Vector3(lean, yaw, c.rng.randf_range(-1.2, 1.2) if not c.restored else 0.0)), 0.01)
+	c.bx("sheet", Vector3(w - 0.06, 2.1, 0.05), x(Vector3(px, 1.1, pz), Vector3(lean, yaw, c.rng.randf_range(-1.2, 1.2) if not c.restored else 0.0)), 0.01)
 
 
 static func _fence(c: Ctx, x0: float, x1: float) -> void:
@@ -1211,7 +1214,7 @@ static func _fence(c: Ctx, x0: float, x1: float) -> void:
 		var roll: float = c.rng.randf()
 		if c.derelict and roll < 0.22:
 			# A sheet down in front of its bay.
-			c.bx("roofing", Vector3(w - 0.1, 0.05, 2.1), x(Vector3(x0 + (k + 0.5) * w, 0.05, 1.2), Vector3(0, c.rng.randf_range(-14, 14), 0)), 0.01)
+			c.bx("sheet", Vector3(w - 0.1, 0.05, 2.1), x(Vector3(x0 + (k + 0.5) * w, 0.05, 1.2), Vector3(0, c.rng.randf_range(-14, 14), 0)), 0.01)
 			continue
 		_sheet(c, x0 + (k + 0.5) * w, 0.06, w, (c.rng.randf_range(4, 11) if roll < 0.5 else 0.0) if c.derelict else 0.0)
 	if not c.far:
@@ -1399,7 +1402,8 @@ static func _p_chimney_stump(c: Ctx) -> void:
 	var sides: int = 8
 	var h: float = 6.2 + c.variant * 0.5
 	var t: Transform3D = x(Vector3(sx, 0, 0), Vector3(0, 22.5, 0))
-	c.cyl("concrete", 2.6, 1.9, t * x(Vector3(0, -1.0, 0)), 0.12, sides)
+	# (A brick plinth: a plain concrete drum read as a white tub once the land was restored.)
+	c.cyl("brick", 2.6, 1.9, t * x(Vector3(0, -1.0, 0)), 0.12, sides)
 	var prof := PackedVector3Array([Vector3(0, 0.9, 0), Vector3(2.15, 0.9, 1), Vector3(2.05, 1.3, 0), Vector3(1.78, h, 0), Vector3(1.78, h + 0.01, 1), Vector3(1.3, h + 0.01, 1), Vector3(1.3, h - 2.4, 0), Vector3(0, h - 2.4, 0)])
 	b.add("brick", KitMesh.lathe(prof, sides), t)
 	# The broken top: courses standing to different heights round the rim.
