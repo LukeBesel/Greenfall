@@ -3,9 +3,18 @@ extends "res://planet/sites/character/town_look.gd"
 ## carousel under a striped canopy, stalls with striped awnings round it, a ticket booth facing
 ## the yard, lantern posts with bunting to the carousel's crown. On the harbour side a timber pier
 ## with lamp posts runs out over the water (c.wet). The Big Wheel (the landmark) stands in the yard.
-## Faded and torn while broken; whole, bright and lit when restored.
+## Faded and torn while broken; whole, bright and lit when restored. [V04] Woken in play, the ticket
+## booth opens and lights, then the carousel's lamps come on and it turns half a round and stops
+## (fairground_wake.gd).
 
 var _fair: Vector2i = Vector2i(99, 99)
+## [V04] The fair's wake (fairground_wake.gd): the parts it moves and lights.
+var wake: FairWake
+var _rotor: Node3D
+var _shutter: Node3D
+var _booth_lamp: MeshInstance3D
+var _carousel_parts: Array = []  # [horse crank groups, crown lamp quarters]
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -32,6 +41,7 @@ func build(c: BaseCharacter) -> void:
 		var bt := Batch.new(c.rng.seed + 3)
 		_fairground(c, bt, r)
 		flush(c, bt, "fair")
+		_make_wake(c)
 		await BuildBudget.check("site:character")
 	var bt2 := Batch.new(c.rng.seed + 5)
 	var pier: bool = _pier(c, bt2)
@@ -79,12 +89,21 @@ func _fairground(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 
 
 ## A carousel: platform, centre drum, a striped cone canopy on a crown ring, horses on poles.
-## Returns the crown point (site space) for the bunting.
+## Returns the crown point (site space) for the bunting. [V04] The turning part (deck, drum, poles,
+## crown, canopy), the horses (three crank groups) and the crown's lamps (four quarters) are their
+## own meshes under a rotor node, so the fair's wake (fairground_wake.gd) can turn the carousel once;
+## only the stone plinth and the collider stand in the site.
 func carousel(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> Vector3:
-	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
-	var b: KitMesh.Builder = bt.g("all")
+	var ts := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
 	var rr: float = 5.0
-	b.cyl("stone", rr + 0.3, 0.25, t, 0.05, 28)
+	bt.g("all").cyl("stone", rr + 0.3, 0.25, ts, 0.05, 28)
+	_rotor = Node3D.new()
+	_rotor.name = "CarouselRotor"
+	_rotor.transform = ts
+	c.add_child(_rotor)
+	var rb := Batch.new(c.rng.seed + 11)
+	var t := Transform3D.IDENTITY  # the rotor's own frame
+	var b: KitMesh.Builder = rb.g("all")
 	b.cyl("paint:wood", rr, 0.5, t * _x(Vector3(0, 0.25, 0)), 0.05, 28)
 	b.cyl("paint:awn_cream", 1.3, 3.6, t * _x(Vector3(0, 0.75, 0)), 0.06, 16)
 	for k: int in 8:
@@ -94,7 +113,7 @@ func carousel(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> Vector3:
 	b.cyl("paint:awn_ochre", rr + 0.15, 0.45, t * _x(Vector3(0, 4.0, 0)), 0.05, 28)
 	var cone_h: float = 2.4
 	for grp: String in ["alive", "broken"]:
-		var g: KitMesh.Builder = bt.g(grp)
+		var g: KitMesh.Builder = rb.g(grp)
 		for k: int in 16:
 			if grp == "broken" and k % 4 == 1:
 				continue
@@ -105,29 +124,50 @@ func carousel(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> Vector3:
 				g.box(key, Vector3(1.9, 0.4, 0.03), t * Transform3D(_yaw(TAU * (k + 0.5) / 16.0), Vector3(0, 4.05, 0)) * _x(Vector3(0, 0, rr + 0.36)), 0.005)
 	b.rod("paint:iron", t * Vector3(0, 4.4 + cone_h, 0), t * Vector3(0, 5.6 + cone_h, 0), 0.05, 6)
 	b.add("paint:awn_ochre", KitMesh.pebble(1), t * Transform3D(Basis().scaled(Vector3.ONE * 0.22), Vector3(0, 5.6 + cone_h, 0)))
-	# lamps round the crown (lit when the base has power)
-	for k: int in 16:
-		var a: float = TAU * (k + 0.5) / 16.0
-		b.box("trim:warm", Vector3(0.1, 0.1, 0.1), t * Transform3D(_yaw(a), Vector3(0, 4.22, 0)) * _x(Vector3(0, 0, rr + 0.17)), 0.02)
-	# horses on brass poles, in two rings
+	# lamps round the crown, a quarter of the ring per mesh (lit by the wake, not the paint pass)
+	var lamps: Array[MeshInstance3D] = []
+	for q: int in 4:
+		var lb := KitMesh.Builder.new(c.rng.seed + 40 + q, PALETTE)
+		for k: int in range(q * 4, q * 4 + 4):
+			var a: float = TAU * (k + 0.5) / 16.0
+			lb.box("trim:warm", Vector3(0.1, 0.1, 0.1), t * Transform3D(_yaw(a), Vector3(0, 4.22, 0)) * _x(Vector3(0, 0, rr + 0.17)), 0.02)
+		var lmi: MeshInstance3D = c.add_kit(lb, Transform3D.IDENTITY)
+		lmi.name = "CrownLamps%d" % q
+		_move_under(lmi, _rotor)
+		lamps.append(lmi)
+	# horses on brass poles, in two rings; each horse rides its crank group's slider (k % 3)
+	var hb: Array[Batch] = [Batch.new(c.rng.seed + 21), Batch.new(c.rng.seed + 22), Batch.new(c.rng.seed + 23)]
 	for k: int in 12:
 		var a: float = TAU * k / 12.0
 		var rad: float = 3.6 if k % 2 == 0 else 2.5
 		var ht: Transform3D = t * Transform3D(_yaw(a), Vector3(0, 0.75, 0)) * _x(Vector3(rad, 0, 0))
 		b.rod("paint:awn_ochre", ht * Vector3(0, 0, 0), ht * Vector3(0, 3.25, 0), 0.03, 6)
+		var h: KitMesh.Builder = hb[k % 3].g("all")
 		var hy: float = 1.0 + (k % 3) * 0.2
 		var hk: String = "paint:awn_cream" if k % 3 else "paint:clock"
-		b.box(hk, Vector3(0.32, 0.38, 1.05), ht * _x(Vector3(0, hy, 0)), 0.08, 2)
-		b.box(hk, Vector3(0.24, 0.5, 0.26), ht * _x(Vector3(0, hy + 0.3, 0.52), Vector3(-30, 0, 0)), 0.06)
-		b.box("paint:awn_red", Vector3(0.36, 0.08, 0.4), ht * _x(Vector3(0, hy + 0.22, -0.05)), 0.02)
+		h.box(hk, Vector3(0.32, 0.38, 1.05), ht * _x(Vector3(0, hy, 0)), 0.08, 2)
+		h.box(hk, Vector3(0.24, 0.5, 0.26), ht * _x(Vector3(0, hy + 0.3, 0.52), Vector3(-30, 0, 0)), 0.06)
+		h.box("paint:awn_red", Vector3(0.36, 0.08, 0.4), ht * _x(Vector3(0, hy + 0.22, -0.05)), 0.02)
+		h.cyl("paint:awn_ochre", 0.045, 0.5, ht * _x(Vector3(0, hy - 0.05, 0)), 0.01, 8)  # the pole's sleeve through the saddle
 		for lx: float in [-0.11, 0.11]:
 			for lz: float in [-0.4, 0.4]:
-				b.box(hk, Vector3(0.07, 0.48, 0.07), ht * _x(Vector3(lx, hy - 0.4, lz), Vector3(lz * 40.0, 0, 0)), 0.01)
+				h.box(hk, Vector3(0.07, 0.48, 0.07), ht * _x(Vector3(lx, hy - 0.4, lz), Vector3(lz * 40.0, 0, 0)), 0.01)
+	_flush_under(c, rb, "carousel", _rotor)
+	var groups: Array[Node3D] = []
+	for gi: int in 3:
+		var gn := Node3D.new()
+		gn.name = "Horses%d" % gi
+		_rotor.add_child(gn)
+		_flush_under(c, hb[gi], "horses%d" % gi, gn)
+		groups.append(gn)
+	_carousel_parts = [groups, lamps]
 	c.solid(Vector3(p.x, 0, p.y), Vector3(rr * 1.6, 3.5, rr * 1.6), yaw)
-	return t * Vector3(0, 4.3 + cone_h * 0.62, 0)
+	return ts * Vector3(0, 4.3 + cone_h * 0.62, 0)
 
 
 ## A ticket booth: a small timber kiosk with a window and a striped pointed roof, facing +Z.
+## [V04] A roller shutter in side guides closes the window while the fair sleeps (it rolls up into
+## the box under the sign on the wake); the lamp over the window is lit by the wake.
 func ticket_booth(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
 	var b: KitMesh.Builder = bt.g("all")
@@ -141,8 +181,77 @@ func ticket_booth(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 		var prof := PackedVector3Array([Vector3(1.35, 2.3, 1), Vector3(0.04, 3.5, 0)])
 		b.add(key, KitMesh.lathe(prof, 1, 45.0), t * Transform3D(_yaw(TAU * k / 8.0 + PI * 0.25), Vector3.ZERO))
 	b.add("paint:awn_ochre", KitMesh.pebble(2), t * Transform3D(Basis().scaled(Vector3.ONE * 0.12), Vector3(0, 3.5, 0)))
-	b.box("trim:warm", Vector3(0.5, 0.06, 0.06), t * _x(Vector3(0, 2.25, 0.84)), 0.01)
+	# the shutter's guides and its roll box under the sign
+	for sx: float in [-0.61, 0.61]:
+		b.box("dark_steel", Vector3(0.06, 0.86, 0.07), t * _x(Vector3(sx, 1.5, 0.85)), 0.01)
+	b.box("dark_steel", Vector3(1.3, 0.13, 0.12), t * _x(Vector3(0, 1.955, 0.87)), 0.02)
+	# the shutter: slats hanging from the roll box's lip, scaled up into it as it rolls
+	_shutter = Node3D.new()
+	_shutter.name = "BoothShutter"
+	_shutter.transform = t * _x(Vector3(0, 1.89, 0.86))
+	c.add_child(_shutter)
+	var sb := Batch.new(c.rng.seed + 31)
+	var s: KitMesh.Builder = sb.g("all")
+	for k: int in 10:
+		s.box("steel", Vector3(1.16, 0.075, 0.025), _x(Vector3(0, -0.04 - k * 0.079, 0)), 0.005)
+	s.box("dark_steel", Vector3(1.18, 0.05, 0.04), _x(Vector3(0, -0.79, 0)), 0.01)  # bottom bar
+	s.box("dark_steel", Vector3(0.12, 0.03, 0.05), _x(Vector3(0, -0.77, 0.03)), 0.005)  # handle
+	_flush_under(c, sb, "shutter", _shutter)
+	var lb := KitMesh.Builder.new(c.rng.seed + 32, PALETTE)
+	lb.box("trim:warm", Vector3(0.5, 0.06, 0.06), t * _x(Vector3(0, 2.25, 0.84)), 0.01)
+	_booth_lamp = c.add_kit(lb, Transform3D.IDENTITY)
+	_booth_lamp.name = "BoothLamp"
 	c.solid(Vector3(p.x, 0, p.y), Vector3(1.9, 2.4, 1.7), yaw)
+
+
+# --- [V04] The fair's wake (fairground_wake.gd) ---------------------------------------------------
+
+## Commits a batch and puts its meshes under `parent` (they were built in its frame). They stay in
+## the paint pass (set_state).
+func _flush_under(c: BaseCharacter, bt: Batch, label: String, parent: Node3D) -> void:
+	var n0: int = _parts.size()
+	flush(c, bt, label)
+	for k: int in range(n0, _parts.size()):
+		_move_under(_parts[k][0], parent)
+
+
+static func _move_under(mi: MeshInstance3D, parent: Node3D) -> void:
+	if mi.get_parent():
+		mi.get_parent().remove_child(mi)
+	mi.transform = Transform3D.IDENTITY
+	parent.add_child(mi)
+
+
+func _make_wake(c: BaseCharacter) -> void:
+	if _rotor == null and _shutter == null:
+		return
+	wake = FairWake.new()
+	wake.name = "FairWake"
+	c.add_child(wake)
+	var groups: Array[Node3D] = []
+	var lamps: Array[MeshInstance3D] = []
+	if not _carousel_parts.is_empty():
+		groups = _carousel_parts[0]
+		lamps = _carousel_parts[1]
+	wake.setup(_rotor, groups, lamps, _shutter, _booth_lamp)
+	wake.show_broken()
+	WakeShots.maybe_start(wake, c)  # dev: --wake-shots (tools/claude/wake_shots.gd)
+
+
+## The paint pass, then the wake: played once on a live broken -> powered change (the base woken in
+## play); a load, a base streamed back in or a repeated update shows the settled pose at once.
+func set_state(c: BaseCharacter, state: String, level: int) -> void:
+	super.set_state(c, state, level)
+	if wake == null or not is_instance_valid(wake):
+		return
+	var powered: bool = level >= 2 and state != "broken"
+	if not powered:
+		wake.show_broken()
+	elif _last_state == "broken" and wake.is_inside_tree():
+		wake.play()
+	elif not wake.playing:
+		wake.show_settled()
+	_last_state = state
 
 
 ## The pier: from the nearest shore out over the water, a timber deck on pilings with a rail and
