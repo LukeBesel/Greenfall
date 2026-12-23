@@ -1013,8 +1013,17 @@ func save_state() -> Dictionary:
 	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
 		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
 		# long walk from where he got off (direction + height above the ground, then its basis).
-		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
+		var at: Transform3D = sled_rest()
+		d["sled_at"] = so.globe.to_dirh(at.origin) + SliceOrbit._basis_arr(at.basis)
 	return d
+
+
+## Where the parked sled is, for a save. Called (player/sled_call.gd) and still in the air, that is
+## where it is going to land: a save made in those seconds left it hanging in the sky after
+## Continue, out of E's reach.
+func sled_rest() -> Transform3D:
+	var c: SledCall = get_node_or_null("SledCall") as SledCall
+	return c.landing() if c != null and c.flying else sled.global_transform
 
 
 func load_state(d: Dictionary) -> void:
