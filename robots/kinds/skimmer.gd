@@ -100,7 +100,7 @@ static func build(v: RobotVisual) -> void:
 	match lk:
 		"salvage":
 			body = v._worn(RobotVisual.scrap(CORAL), 0.51, 1.0, 0.8, 0.15)
-			hull = _stained(v, RobotVisual.scrap(CORAL), 0.52, 1.0, 0.95, 0.15, -0.07, 0.14)
+			hull = _stained(v, RobotVisual.scrap(CREAM.darkened(0.45)), 0.52, 1.0, 0.95, 0.15, -0.07, 0.14)
 			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.16), 0.55, 0.85, 0.95, 0.2)
