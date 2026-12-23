@@ -836,7 +836,25 @@ static func migrate(d: Dictionary) -> Dictionary:
 		v = 7
 	d["version"] = v
 	unique_finds(d)  # [O190] every load, after the renames above
+	rename_jobs(d)
 	return d
+
+
+## [oldsaves] A base's own job whose id changed while the job stayed the same (data/planets/*/planet.json
+## hubs[].chain): what was already found and carried counts on under the new id. old id -> new id.
+const RENAMED_JOBS: Dictionary = {"ledgers": "logbooks"}  # Anvil's Tallstack, 23 December
+static func rename_jobs(d: Dictionary) -> void:
+	var plan: Variant = (d["orbit"] as Dictionary).get("hub_plan") if d.get("orbit") is Dictionary else null
+	if not (plan is Dictionary):
+		return
+	for site: Variant in (plan as Dictionary).values():
+		var jobs: Variant = (site as Dictionary).get("jobs") if site is Dictionary else null
+		if not (jobs is Dictionary):
+			continue
+		for old: String in RENAMED_JOBS:
+			if jobs.has(old) and not jobs.has(RENAMED_JOBS[old]):
+				jobs[RENAMED_JOBS[old]] = jobs[old]
+				jobs.erase(old)
 
 
 ## [O190] Owned-find lists hold each id once. A legacy save can repeat one (a v4 save with both the

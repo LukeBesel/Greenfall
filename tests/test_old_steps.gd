@@ -322,3 +322,17 @@ func test_the_other_version_6_keeps_its_research_running() -> void:
 	var main: Dictionary = SaveManager.migrate({"version": 6, "saved_unix": at, "stats": {"time_played": 3000.0},
 		"flags": {"research": {"done": [], "queue": [], "active": {"id": "salvage_logic", "start": 2960.0, "dur": 100.0}}}})
 	assert_almost_eq(float(main["flags"]["research"]["active"]["start"]), 2960.0, 0.001)
+
+
+## Edwin's six ledgers became logbooks on 23 December: four already found stay found. And every base
+## job in the data keeps its id, or says what it is called now.
+func test_a_half_done_base_job_goes_on_under_its_new_name() -> void:
+	var d: Dictionary = SaveManager.migrate({"version": 7, "orbit": {"hub_plan": {"9": {"seen": true, "jobs": {"ledgers": {"spots": [1, 2, 3, 4, 5, 6], "done": [0, 1, 2, 3]}}}}}})
+	PlanetCfg.current = "anvil"
+	HubPlan.active_planet = "anvil"
+	GameState.orbit = d["orbit"]
+	var step: Dictionary = {}
+	for s: Dictionary in HubPlan.chain("anvil", 9):
+		if str(s.get("do", "")) == "job":
+			step = s
+	assert_eq(HubPlan.job_count(9, step), Vector2i(4, 6))
