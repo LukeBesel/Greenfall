@@ -34,6 +34,7 @@ var _door: Node3D
 var _carried: Node3D
 var _cab: Node3D
 var _beam: Node3D
+var _shade: Node3D  # on the ground, right under the hook
 var _eye: Node3D  # what the camera follows while he works the crane
 var _at: Vector2 = Vector2(6.0, 0.0)  # the hook over the ground, in the crane's own x and z
 var _speed: Vector2 = Vector2.ZERO
@@ -164,6 +165,8 @@ func lay_out() -> void:
 	_hook.add_child(Props.hook())
 	_rope = Props.rope()
 	_crane.add_child(_rope)
+	_shade = Props.hook_shade()
+	_crane.add_child(_shade)
 	_eye = Node3D.new()
 	_crane.add_child(_eye)
 	_cab = Node3D.new()
@@ -353,7 +356,10 @@ func _board() -> void:
 	_aboard = true
 	_speed = Vector2.ZERO
 	var cam: SphereCam = _cam()
-	_saved["distance"] = cam.distance
+	for k: String in ["distance", "collide_mask", "prop_mask"]:
+		_saved[k] = cam.get(k)
+	cam.collide_mask = 0  # the crane's own tower doesn't pull the view in
+	cam.prop_mask = 0
 	_place()
 	cam.target = _eye
 	cam.distance = VIEW_M
@@ -374,7 +380,8 @@ func _leave() -> void:
 	var cam: SphereCam = _cam()
 	if is_instance_valid(cam) and cam.target == _eye:
 		cam.target = lumi
-		cam.distance = _saved["distance"]
+		for k: String in ["distance", "collide_mask", "prop_mask"]:
+			cam.set(k, _saved[k])
 
 
 func _exit_tree() -> void:
@@ -449,7 +456,10 @@ func _place() -> void:
 	_hook.rotation = Vector3(sway.y + sin(_t * 1.7) * 0.012, 0, -sway.x + sin(_t * 1.3) * 0.012)
 	_rope.position = Vector3(_at.x, y, _at.y)
 	_rope.scale.y = maxf(Props.CRANE_H - y, 0.1)
-	_eye.position = Vector3(_at.x, 0.5, _at.y)
+	_eye.position = Vector3(_at.x, 1.6, _at.y)
+	_shade.visible = _aboard
+	var under: Vector3 = _crane.to_global(Vector3(_at.x, 0, _at.y))
+	_shade.position = Vector3(_at.x, _crane.to_local(top(under, field.hex_at(under))).y + 0.06, _at.y)
 
 
 ## The hook's height while it travels: what hangs on it clears the tower built so far.

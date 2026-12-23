@@ -156,7 +156,7 @@ func _walk(now: Dictionary) -> bool:
 		if left < best - 0.5:
 			best = left
 			still = _now()
-		elif _now() - still > 40.0:
+		elif _now() - still > 90.0:
 			_say("stuck %.1f m from the marker (%s) at %s" % [left, now["text"], _lumi.global_position], false)
 			return false
 		elif _now() - maxf(still, looked) > 3.0:
@@ -230,7 +230,7 @@ func _picture(name_: String) -> void:
 	if not _pictures():
 		return
 	_took[name_] = int(_took.get(name_, 0)) + 1
-	if int(_took[name_]) > 3:
+	if int(_took[name_]) > 3 and not (name_ == "lifted" and int(_took[name_]) in [11, 14]):  # the tower half built, the last piece on it
 		return
 	_shots += 1
 	RenderingServer.render_loop_enabled = true

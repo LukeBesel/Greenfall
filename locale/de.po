@@ -883,31 +883,31 @@ msgstr "Da. Hörst du das, Lumi? So klingt ein See."
 msgid "And look up. The sky came out to listen."
 msgstr "Und schau nach oben. Der Himmel ist gekommen, um zuzuhören."
 
-#: planet/planets/tidewell/crane_play.gd:210
+#: planet/planets/tidewell/crane_play.gd:213
 msgid "pick up the lens"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:215
+#: planet/planets/tidewell/crane_play.gd:218
 msgid "put the lens in"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:319
+#: planet/planets/tidewell/crane_play.gd:322
 msgid "take the crane's lever"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:323
+#: planet/planets/tidewell/crane_play.gd:326
 msgid "set it down"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:326
+#: planet/planets/tidewell/crane_play.gd:329
 msgid "let go of the lever"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:327
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "hook it"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:327
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "That one goes on later."
 msgstr ""
 

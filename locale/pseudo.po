@@ -880,31 +880,31 @@ msgstr "[Ţĥéŕé. Ĥéàŕ ţĥàţ, Ļûmî? Ţĥàţ îš ŵĥàţ à ļà�
 msgid "And look up. The sky came out to listen."
 msgstr "[Àñð ļôôķ ûþ. Ţĥé šķý çàmé ôûţ ţô ļîšţéñ. ~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/crane_play.gd:210
+#: planet/planets/tidewell/crane_play.gd:213
 msgid "pick up the lens"
 msgstr "[þîçķ ûþ ţĥé ļéñš ~~~]"
 
-#: planet/planets/tidewell/crane_play.gd:215
+#: planet/planets/tidewell/crane_play.gd:218
 msgid "put the lens in"
 msgstr "[þûţ ţĥé ļéñš îñ ~~]"
 
-#: planet/planets/tidewell/crane_play.gd:319
+#: planet/planets/tidewell/crane_play.gd:322
 msgid "take the crane's lever"
 msgstr "[ţàķé ţĥé çŕàñé'š ļévéŕ ~~~~~]"
 
-#: planet/planets/tidewell/crane_play.gd:323
+#: planet/planets/tidewell/crane_play.gd:326
 msgid "set it down"
 msgstr "[šéţ îţ ðôŵñ ~]"
 
-#: planet/planets/tidewell/crane_play.gd:326
+#: planet/planets/tidewell/crane_play.gd:329
 msgid "let go of the lever"
 msgstr "[ļéţ ĝô ôƒ ţĥé ļévéŕ ~~~~]"
 
-#: planet/planets/tidewell/crane_play.gd:327
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "hook it"
 msgstr "[ĥôôķ îţ ~]"
 
-#: planet/planets/tidewell/crane_play.gd:327
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "That one goes on later."
 msgstr "[Ţĥàţ ôñé ĝôéš ôñ ļàţéŕ. ~~~~~]"
 

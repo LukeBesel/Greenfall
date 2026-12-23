@@ -391,6 +391,25 @@ static func hook() -> Node3D:
 	return _done(root, b, 400.0)
 
 
+## The dark round patch right under the hook: where a load comes down.
+static func hook_shade() -> MeshInstance3D:
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.75
+	disc.bottom_radius = 0.75
+	disc.height = 0.02
+	disc.radial_segments = 24
+	disc.rings = 1
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.0, 0.02, 0.04, 0.5)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var n := MeshInstance3D.new()
+	n.mesh = disc
+	n.material_override = mat
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n
+
+
 static func piece_h(k: int) -> float:
 	return float(PIECES[k][0])
 
