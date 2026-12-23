@@ -457,7 +457,8 @@ func _build_graphics(p: VBoxContainer) -> void:
 	if Settings.quality_note != "":  # [deck] auto-detected preset
 		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
 			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		hint += tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
+		# Some translations end without the space of the English line.
+		hint = hint.strip_edges() + " " + tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]

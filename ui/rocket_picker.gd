@@ -97,6 +97,9 @@ func _ready() -> void:
 	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 12)
 	_hint.align_center = true
 	vb.add_child(_hint)
+	get_viewport().size_changed.connect(func() -> void:  # the window or the interface scale changed under the open list
+		if is_open:
+			_fit.call_deferred())
 
 
 func open(prefer_planets: bool = false) -> void:
