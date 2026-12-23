@@ -91,3 +91,7 @@ Every command-line check, screenshot tool and walk in the repo. Moved out of AGE
 
 ## December integration checks
 Run `tools/check_planet_one.sh` after importing. Use the station and homecoming walks in docs/TASKS.md for actual inputs. Capture only one rendered process at a time. The first run on software GL can take over two minutes.
+
+## Graphics chip probe
+
+`tools/gpu_lamp_probe.gd` counts wrong answers from the graphics chip in the steps of Godot's Forward+ lamp code that can hang AMD RDNA1 chips. It needs no game; how to run it is at its top. `--selftest` must end in WRONG. CLEAN only means that none was seen in that time.
