@@ -339,6 +339,8 @@ func test_the_close_button_is_only_there_for_the_mouse_alone() -> void:
 	assert_true(c.visible)
 	(c.get_child(0) as Button).pressed.emit()
 	assert_eq(hits[0], 1)
+	c._input(_mouse(MOUSE_BUTTON_RIGHT))
+	assert_eq(hits[0], 2, "a right click too")
 	host.visible = false
 	c._process(0.0)
 	assert_false(c.visible, "it goes with what it closes")

@@ -55,6 +55,15 @@ func _ready() -> void:
 	add_child(b)
 
 
+## A right click does the same: the hints name it for "use", which closes these on a keyboard. Not over
+## Juno's tabs (a bar over a page: there the right button is the page's own).
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if visible and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT and not get_parent() is Container:
+		get_viewport().set_input_as_handled()
+		_pressed()
+
+
 func _pressed() -> void:
 	if _on_press.is_valid():
 		_on_press.call()
