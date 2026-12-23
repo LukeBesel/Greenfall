@@ -44,20 +44,23 @@ func _ready() -> void:
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 0)
 	_panel.add_child(outer)
-	var strip := UITheme.hazard_strip(5)
-	outer.add_child(strip)
 	var head := MarginContainer.new()
 	for s: String in ["margin_left", "margin_right"]:
 		head.add_theme_constant_override(s, 14)
 	head.add_theme_constant_override("margin_top", 10)
 	head.add_theme_constant_override("margin_bottom", 6)
 	outer.add_child(head)
-	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 0)
+	var hv := HBoxContainer.new()
 	head.add_child(hv)
-	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, UITheme.MUTED))
-	var title := UITheme.label(tr("PHOTO MODE"), 22, Color.WHITE)
+	var title := Inst.header(tr("PHOTO MODE"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hv.add_child(title)
+	var hide_ := Button.new()  # the panel folds away to a small tab in the corner
+	hide_.text = tr("Hide")
+	hide_.custom_minimum_size = Vector2(64, 32)
+	hide_.add_theme_font_size_override("font_size", 14)
+	hide_.pressed.connect(func() -> void: set_collapsed(true))
+	hv.add_child(hide_)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -99,7 +102,7 @@ func _ready() -> void:
 	close.custom_minimum_size = Vector2(84, 42)
 	close.pressed.connect(func() -> void: close_pressed.emit())
 	fh.add_child(close)
-	_hint = UITheme.label("", 11, UITheme.MUTED)
+	_hint = UITheme.label("", 13, UITheme.MUTED)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fv.add_child(_hint)
 	# Collapsed tab (shown instead of the panel).
@@ -127,11 +130,10 @@ func section(name_: String, open: bool = true) -> VBoxContainer:
 	var hb := Button.new()
 	hb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	hb.custom_minimum_size = Vector2(0, 30)
-	hb.add_theme_font_size_override("font_size", 13)
+	hb.add_theme_font_size_override("font_size", 14)
 	hb.add_theme_stylebox_override("normal", UITheme.box(Color(1, 1, 1, 0.0), Color(0, 0, 0, 0), 0, 3, 6))
 	hb.add_theme_stylebox_override("hover", UITheme.box(Color(1, 1, 1, 0.05), Color(0, 0, 0, 0), 0, 3, 6))
-	hb.add_theme_stylebox_override("focus", UITheme.box(Color(1, 0.7, 0.26, 0.08), UITheme.GOLD, 1, 3, 6))
-	hb.add_theme_color_override("font_color", UITheme.GOLD)
+	hb.add_theme_color_override("font_color", UITheme.ICE)
 	_body.add_child(hb)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 2)
@@ -159,8 +161,8 @@ func open_section(name_: String, open: bool) -> void:
 
 func _row(p: VBoxContainer, text: String, ctl: Control, focus_ctl: Control = null) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 5)
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 5)
+	var idle: StyleBoxFlat = UITheme.box(Color(Inst.GRAPHITE, 0.45), Color(0, 0, 0, 0), 0, 4, 5)
+	var lit: StyleBoxFlat = UITheme.box(Color(UITheme.ICE, 0.08), Color(UITheme.ICE, 0.45), 1, 4, 5)
 	idle.content_margin_left = 9
 	lit.content_margin_left = 9
 	row.add_theme_stylebox_override("panel", idle)
@@ -194,8 +196,10 @@ func slider(p: VBoxContainer, text: String, key: String, lo: float, hi: float, s
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.custom_minimum_size = Vector2(0, 26)
 	s.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	for part: String in ["grabber_area", "grabber_area_highlight"]:  # a value, not a thing to do: cyan
+		s.add_theme_stylebox_override(part, UITheme.box(Color(UITheme.ICE, 0.85), Color(0, 0, 0, 0), 0, 1, 2))
 	hb.add_child(s)
-	var val := UITheme.label(fmt.call(s.value), 13, UITheme.GOLD)
+	var val := UITheme.label(fmt.call(s.value), 14, UITheme.CREAM)
 	val.custom_minimum_size = Vector2(46, 0)
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hb.add_child(val)
@@ -209,7 +213,7 @@ func slider(p: VBoxContainer, text: String, key: String, lo: float, hi: float, s
 func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(176, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 14)
 	b.clip_text = false  # [v6screens] "Orbite autour de Lumi" was cut: the panel widens instead
 	var show_: Callable = func() -> void: b.text = "‹  %s  ›" % tr(str(options[clampi(int(owner_mode.get_value(key)), 0, options.size() - 1)]))
 	var step: Callable = func(d: int) -> void:
@@ -235,11 +239,9 @@ func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void
 func toggle(p: VBoxContainer, text: String, key: String) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(176, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 14)
 	b.toggle_mode = true
 	b.button_pressed = bool(owner_mode.get_value(key))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(0.22, 0.15, 0.05, 0.92), UITheme.GOLD, 1, 2, 8))
-	b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
 	b.text = tr("On") if b.button_pressed else tr("Off")
 	b.toggled.connect(func(v: bool) -> void:
 		b.text = tr("On") if v else tr("Off")
@@ -257,7 +259,7 @@ func action(p: VBoxContainer, text: String, cb: Callable) -> void:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(0, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 14)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -10.0)
 		cb.call())
@@ -331,5 +333,5 @@ func _update_hints() -> void:
 		_hint.text = tr("RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit")
 		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Y")
 	else:
-		_hint.text = tr("Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit")
-		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Tab")
+		_hint.text = tr("Drag to look round · Wheel: closer or farther · WASD moves · Esc goes back")
+		(_tab.get_child(0) as Label).text = tr("PHOTO MODE")
