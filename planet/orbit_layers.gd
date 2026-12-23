@@ -116,6 +116,7 @@ func _build() -> void:
 	survey.hub_count = func() -> int: return g.site_manager.sites.size() if g.site_manager else g.planet.hubs.size()  # [v2map] the legend counted the flat hubs
 	survey.areas_fn = map_areas
 	survey.survey_fn = map_survey
+	survey.spots_fn = func() -> Array: return FreePlay.last_spots(g.site_manager)  # [last-tenth]
 	w.add_child(survey)
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)

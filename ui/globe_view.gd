@@ -776,6 +776,7 @@ func _refresh_progress() -> void:
 	# The first visit can be long before WREN names the next yard.
 	if _glyphs and hub_names.is_valid() and _placed_names != hub_names.call():
 		_place_glyphs()
+	_place_spots()
 	var pr := survey_progress()
 	var areas: Array = pr["rows"]
 	# [v15qa] Play-test: a new player's first look said "0% clean, 1 of 4,955 hexes" after he had
@@ -855,6 +856,45 @@ func _refresh_progress() -> void:
 		_area_rows.add_child(_area_row(a))
 	if _pin:  # the globe shows the same states
 		_place_glyphs()
+
+
+## [last-tenth] Near the end of a planet: a mark and its number of blocks on each patch still dirty
+## (FreePlay.last_spots), so nobody has to turn the globe looking for the odd dark tile.
+var spots_fn: Callable = Callable()
+var _spots: Array = []
+var _spot_marks: Node3D = null
+const SPOT_PX: float = GLYPH_PX * 0.6
+
+
+func _place_spots() -> void:
+	var now: Array = spots_fn.call() if spots_fn.is_valid() and progress_mode() else []
+	if now == _spots and (_spot_marks != null or now.is_empty()):
+		return
+	_spots = now.duplicate()
+	if _spot_marks:
+		_spot_marks.queue_free()
+		_spot_marks = null
+	if now.is_empty() or _pivot == null:
+		return
+	_spot_marks = Node3D.new()
+	_spot_marks.name = "LastSpots"
+	_pivot.add_child(_spot_marks)
+	for s: Dictionary in now:
+		var g: Sprite3D = MapGlyphs.sprite("dirty", SPOT_PX)
+		g.position = (s["dir"] as Vector3) * 1.006
+		_spot_marks.add_child(g)
+		var l := Label3D.new()
+		l.text = str(int(s["n"]))
+		l.font_size = 26
+		l.outline_size = 12
+		l.modulate = Color(1.0, 0.97, 0.88)
+		l.outline_modulate = Color(0.02, 0.05, 0.06)
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.pixel_size = GLYPH_PX
+		l.offset = Vector2(24, 18)
+		l.render_priority = 3
+		l.outline_render_priority = 2
+		g.add_child(l)
 
 
 ## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.
