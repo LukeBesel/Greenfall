@@ -111,7 +111,7 @@ func close() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _t > 0.6 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
+	if _t > 0.6 and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
 	else:

@@ -245,7 +245,7 @@ func _open_settings() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed(JunoHub.ACTION):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, JunoHub.ACTION):
 		close_panel()
 		get_viewport().set_input_as_handled()
 
@@ -364,6 +364,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_initial.text_changed.connect(_try_initial)
 		_initial.text_submitted.connect(func(_text: String) -> void: _save_initial())
 		_monogram.add_child(_initial)
+		LetterGrid.attach(_initial)
 		_apply_letter = Button.new()
 		_apply_letter.text = tr("Apply")
 		_apply_letter.disabled = true

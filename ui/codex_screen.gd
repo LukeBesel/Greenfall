@@ -257,12 +257,12 @@ func _set_tab(id: String) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	if Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = 0
 		for k: int in TABS.size():
 			if TABS[k]["id"] == _tab:
 				i = k
-		var step: int = 1 if event.is_action_pressed("ui_tab_next") else TABS.size() - 1
+		var step: int = 1 if Settings.just_pressed(event, "ui_tab_next") else TABS.size() - 1
 		_set_tab(str(TABS[(i + step) % TABS.size()]["id"]))
 		get_viewport().set_input_as_handled()
 
@@ -270,7 +270,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 

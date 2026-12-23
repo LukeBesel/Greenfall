@@ -99,6 +99,6 @@ var _hidden_hud: Array[CanvasLayer] = []
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_doc()
 		get_viewport().set_input_as_handled()

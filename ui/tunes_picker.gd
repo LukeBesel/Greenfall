@@ -285,10 +285,10 @@ func _scroll_by(step: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed(JunoHub.ACTION) and not event.is_echo():
+	if is_open and Settings.just_pressed(event, JunoHub.ACTION) and not event.is_echo():
 		close()
 		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_cancel"):
+	elif is_open and Settings.just_pressed(event, "ui_cancel"):
 		if not _armed.is_empty():
 			_disarm()
 		else:

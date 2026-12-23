@@ -350,6 +350,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	# "ui_accept" (press the focused Fly): it closed the list before the button saw it, so a
 	# controller could not fly at all. A presses the button; B or Start closes.
 	var accept: bool = event.is_action("ui_accept")
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or (event.is_action_pressed("interact") and not accept):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause") or (Settings.just_pressed(event, "interact") and not accept):
 		close()
 		get_viewport().set_input_as_handled()

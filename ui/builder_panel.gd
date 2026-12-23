@@ -160,6 +160,7 @@ func _build_mid() -> void:
 		if _sel and _name_edit.text != _sel.robot_name:
 			_rename(_name_edit.text))
 	nr.add_child(_name_edit)
+	LetterGrid.attach(_name_edit, _rename)
 	var reroll := Button.new()
 	reroll.text = tr("New name")
 	reroll.custom_minimum_size = Vector2(0, 38)

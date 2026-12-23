@@ -64,14 +64,14 @@ static func has_binding(p_action: String, use_pad: bool) -> bool:
 static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 	match p_action:
 		"@move":
-			return {"shape": "stick", "text": "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
+			return {"shape": "stick", "text": "R" if Settings.swap_sticks else "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "key", "text": move_keys(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
 		"@boost":
 			if not use_pad and double_tap() != "":
 				return {"shape": "key", "text": double_tap(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
 			return spec_for("boost", use_pad)
 		"@look":
-			return {"shape": "stick", "text": "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
+			return {"shape": "stick", "text": "L" if Settings.swap_sticks else "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "mouse", "button": "", "text": "", "color": UITheme.CREAM, "dir": Vector2.ZERO}
 		"@dpad":
 			return {"shape": "dpad", "text": "", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \

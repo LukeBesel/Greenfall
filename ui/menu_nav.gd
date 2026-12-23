@@ -24,7 +24,7 @@ const STICK_SCREENS: Array[String] = ["GlobeView", "PhotoMode", "GardenPlacer", 
 const DIRS: Array[String] = ["ui_left", "ui_right", "ui_up", "ui_down"]
 const HISTORY: int = 12
 
-var _stick: Dictionary = {}  # device -> Vector2 (left stick)
+var _stick: Dictionary = {}  # device -> Vector2 (the walking stick)
 var _stick_dir: String = ""
 var _pad_dir: String = ""  # held d-pad direction
 var _next_ms: int = 0
@@ -75,9 +75,12 @@ func _input(event: InputEvent) -> void:
 			break
 	if event is InputEventJoypadMotion:
 		var jm: InputEventJoypadMotion = event as InputEventJoypadMotion
-		if jm.axis == JOY_AXIS_LEFT_X or jm.axis == JOY_AXIS_LEFT_Y:
+		# The stick that walks Lumi walks the menus (Settings > Swap sticks).
+		var stick_x: JoyAxis = JOY_AXIS_RIGHT_X if Settings.swap_sticks else JOY_AXIS_LEFT_X
+		var stick_y: JoyAxis = JOY_AXIS_RIGHT_Y if Settings.swap_sticks else JOY_AXIS_LEFT_Y
+		if jm.axis == stick_x or jm.axis == stick_y:
 			var v: Vector2 = _stick.get(jm.device, Vector2.ZERO)
-			if jm.axis == JOY_AXIS_LEFT_X:
+			if jm.axis == stick_x:
 				v.x = jm.axis_value
 			else:
 				v.y = jm.axis_value

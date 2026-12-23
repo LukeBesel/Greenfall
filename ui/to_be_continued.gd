@@ -220,12 +220,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if _next >= 0:  # [ending] the buttons take Enter / A and clicks; Esc / B stays; nothing else gets through
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 			_answer(false)
 		get_viewport().set_input_as_handled()
 		return
-	var back: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")  # B / Esc: at once
-	var press: bool = _t >= 1.2 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") \
+	var back: bool = Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")  # B / Esc: at once
+	var press: bool = _t >= 1.2 and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "ui_accept") \
 		or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed))  # a moment to read before a held key closes it
 	if back or press:
 		close_card()

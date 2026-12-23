@@ -219,10 +219,10 @@ func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void
 	show_.call()
 	b.pressed.connect(func() -> void: step.call(1))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if e.is_action_pressed("ui_left"):
+		if Settings.just_pressed(e, "ui_left"):
 			step.call(-1)
 			b.accept_event()
-		elif e.is_action_pressed("ui_right"):
+		elif Settings.just_pressed(e, "ui_right"):
 			step.call(1)
 			b.accept_event()
 		elif e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
@@ -246,8 +246,8 @@ func toggle(p: VBoxContainer, text: String, key: String) -> void:
 		owner_mode.set_value(key, v)
 		Audio.play("click", 1.1 if v else 0.9, -10.0))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
-			b.button_pressed = e.is_action_pressed("ui_right")
+		if Settings.just_pressed(e, "ui_left") or Settings.just_pressed(e, "ui_right"):
+			b.button_pressed = Settings.just_pressed(e, "ui_right")
 			b.accept_event())
 	_rows[key] = {"kind": "toggle", "ctl": b}
 	_row(p, text, b)
@@ -327,9 +327,31 @@ func flash_capture() -> void:
 func _update_hints() -> void:
 	if _hint == null:
 		return
-	if Settings.last_input_pad:
-		_hint.text = tr("RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit")
-		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Y")
+	var own: bool = (Settings.PHOTO + Settings.LOOK + ["move_forward", "move_left"]).any(func(a: String) -> bool: return Settings.is_rebound(a))
+	if Settings.last_input_pad or own:
+		_hint.text = _live_hint()
+		(_tab.get_child(0) as Label).text = tr("PHOTO MODE") + "   " + Settings.glyph("photo_panel")
 	else:
 		_hint.text = tr("Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit")
 		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Tab")
+
+
+## The controls as they are bound now, each with what it does; one without a key or button is left out.
+func _live_hint() -> String:
+	var pad: bool = Settings.last_input_pad
+	var parts: PackedStringArray = []
+	if pad:
+		parts.append((tr("Left stick") if Settings.swap_sticks else tr("Right stick")) + " " + tr("orbit"))
+	else:
+		parts.append(tr("Drag orbit/look"))
+	for row: Array in [[["photo_farther", "photo_closer"], tr("distance")], [["photo_narrow", "photo_wide"], tr("zoom")],
+			[["photo_up", "photo_down"], tr("height")], [["photo_roll_left", "photo_roll_right"], tr("roll")],
+			[["photo_take"], tr("capture")], [["photo_panel"], tr("hide panel")], [["photo_hide"], tr("hide UI")],
+			[["photo_free"], tr("orbit/free")], [["ui_cancel"], tr("exit")]]:
+		var names: PackedStringArray = []
+		for action: String in row[0]:
+			if Settings.binding(action, pad):
+				names.append(Settings.glyph(action))
+		if not names.is_empty():
+			parts.append("/".join(names) + " " + str(row[1]))
+	return " · ".join(parts)

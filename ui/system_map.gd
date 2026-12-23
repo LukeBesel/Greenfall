@@ -1162,11 +1162,11 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open or _locked or _handing_over:
 		return
-	if event.is_action_pressed("ui_left"):
+	if Settings.just_pressed(event, "ui_left"):
 		_cycle(-1)
-	elif event.is_action_pressed("ui_right"):
+	elif Settings.just_pressed(event, "ui_right"):
 		_cycle(1)
-	elif event.is_action_pressed("ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
+	elif Settings.just_pressed(event, "ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
 		_select(selected, true)
 	else:
 		return
@@ -1183,7 +1183,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select(k, true)
 			get_viewport().set_input_as_handled()
 			return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _zoom_planet >= 0 and not OnePlanet.on():
 			_unzoom()
 		else:

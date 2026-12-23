@@ -382,7 +382,7 @@ func _input(event: InputEvent) -> void:
 	if _t < 0.25 and phase == Phase.TUNE:
 		return  # the press that tuned it in
 	for a: String in ["interact", "ui_cancel"]:
-		if event.is_action_pressed(a):
+		if Settings.just_pressed(event, a):
 			get_viewport().set_input_as_handled()
 			close()
 			return

@@ -387,7 +387,7 @@ func close_menu() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and not _settings.is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and not _settings.is_open and (Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_menu()
 		get_viewport().set_input_as_handled()
 

@@ -164,6 +164,6 @@ func close_picker() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if visible and Settings.just_pressed(event, "ui_cancel"):
 		close_picker()
 		get_viewport().set_input_as_handled()

@@ -74,7 +74,7 @@ func _style() -> void:
 	var parts: PackedStringArray = []
 	if levels:
 		parts.append("{buy_max}  " + tr("amount"))
-	parts.append("{kbd:pin_goal}{pad:#%d}  " % JOY_BUTTON_X + (tr("unpin") if pinned else tr("pin")))
+	parts.append("{pin_goal}  " + (tr("unpin") if pinned else tr("pin")))
 	_hint.set_template("     ".join(parts))
 
 
@@ -99,10 +99,9 @@ func toggle_pin() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo():
 		return
-	var pad := event as InputEventJoypadButton
-	if levels and event.is_action_pressed("buy_max"):
+	if levels and Settings.just_pressed(event, "buy_max"):
 		set_amount(AMOUNTS[(AMOUNTS.find(BenchLists.amount) + 1) % AMOUNTS.size()])
-	elif (event is InputEventKey and event.is_action_pressed("pin_goal")) or (pad and pad.pressed and pad.button_index == JOY_BUTTON_X):
+	elif Settings.just_pressed(event, "pin_goal"):
 		toggle_pin()
 	else:
 		return

@@ -82,7 +82,7 @@ func _on_finished() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "ui_cancel"):
 		_scene.skip()
-	elif event.is_action_pressed("ui_accept"):
+	elif Settings.just_pressed(event, "ui_accept"):
 		_scene.play()

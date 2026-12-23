@@ -814,7 +814,7 @@ func _on_sub_closed(which: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _leaving or _ui == null:
 		return
-	if event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "ui_cancel"):
 		if _credits.visible:
 			_on_sub_closed(1)
 			get_viewport().set_input_as_handled()
