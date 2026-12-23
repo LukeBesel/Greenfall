@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Check the reduced Seedling hopper against its chute and the Multibot rack at full lift. Submit Seedling 41M next. Drip, Parts Finder, Multibot, Skimmer and the beetle follow before shop entry 52.
+**Next step** — Inspect Drip’s tank, hoses and water level in all four finishes. Submit 42M, then Parts Finder 43M with the five-worker sheet, Multibot 44M, Skimmer 45M and the beetle 38M. Shop entry 52 follows.
 
 ## Laptop meshes · slots 38–45
+
+### 41M · Seedling · READY FOR REVIEW
+
+[Seedling](../assets/helpers/seedling_mid.glb) · [Chase camera](bakeoff/codex/production/crew41m_lane.jpg) · [Rear](bakeoff/codex/production/crew41m_back.jpg) · [Lift](bakeoff/codex/production/crew41m_work.jpg) · [Distance](bakeoff/codex/production/crew41m_range.jpg) · [Details](bakeoff/codex/production/crew41m_detail.jpg) · [Mounts and sources](bakeoff/codex/checkpoint/mid/README.md)
+
+Seedling is green. The paired Verdance frames show Near at left and Mid at right, except for the detail sheet where each Near row sits above its Mid match. Look for the split leaves, light rim, recessed hopper and three metal bands. I checked both drives and the lift from the 7.25 m chase camera, plus close and distance views. The fifth side on the lower chute matters. A four-sided trial caught the linkage. The revised chute cleared all 2,441 sampled lift angles.
+
+With 39M and its 520 mm face, Restored / Salvage / Modern / Hover go from 10,482 / 11,032 / 11,130 / 13,290 to **2,392 / 2,456 / 2,626 / 2,690** active triangles, averaging 2,541. The highest two finishes exceed the approximate 2,500 target to retain the moving drives and hopper outline. Fresh import and validation passed. The private comparison shifts the entire antenna under the head 20 mm down and 40 mm back on both detail levels. Please keep this clearance when integrating these four specialist land jobs.
+
+Each worker reuses the 2048 × 2048 crew colour, normal and ORM maps. The middle meshes are optional supplements. All previously approved full and distant models stay available.
 
 ### 40M · Haul Bug · READY FOR REVIEW
 
