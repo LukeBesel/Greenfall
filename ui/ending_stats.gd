@@ -11,9 +11,13 @@ signal closing  ## it starts to fade
 const COUNT_S: float = 1.4  ## the numbers count up to their value in this long
 const READ_S: float = 0.6  ## a key still held from the film cannot close it before this
 const COLUMNS: int = 4
+const TILE := Vector2(236, 116)
+const GAP: float = 12.0
+const EDGE: float = 16.0  ## the least space left and right of the tiles
 
 var _root: Control
 var _button: Button
+var _grid: GridContainer
 var _tiles: Array[Dictionary] = []  # {label, value, format}
 var _t: float = 0.0
 var _done: bool = false
@@ -90,11 +94,14 @@ func _ready() -> void:
 	col.add_child(_head())
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
-	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("h_separation", int(GAP))
 	grid.add_theme_constant_override("v_separation", 12)
 	col.add_child(grid)
 	for v: Array in values():
 		grid.add_child(_tile(str(v[1]), float(v[2]), str(v[3])))
+	_grid = grid
+	_fit()
+	get_viewport().size_changed.connect(_fit)
 	col.add_child(_survey())
 	_button = Button.new()
 	_button.text = tr("Continue")
@@ -112,6 +119,14 @@ func _ready() -> void:
 	_count(1.0 if Settings.reduced_motion else 0.0)
 
 
+## Four tiles of full width are wider than a small window at a big interface scale (853 px at
+## 1280x720 and 150%): the last column ran off the right edge.
+func _fit() -> void:
+	var room: float = get_viewport().get_visible_rect().size.x - EDGE * 2.0 - GAP * (COLUMNS - 1)
+	for tile: Control in _grid.get_children():
+		tile.custom_minimum_size.x = minf(TILE.x, floorf(room / COLUMNS))
+
+
 func _head() -> Control:
 	var h: Control = Inst.header(Homeward.planet_name(maxi(Homeward.current_planet(), 0)))
 	h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -121,7 +136,7 @@ func _head() -> Control:
 func _tile(label: String, value: float, format: String) -> Control:
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", Inst.panel(16))
-	pc.custom_minimum_size = Vector2(236, 116)
+	pc.custom_minimum_size = TILE
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 4)

@@ -1,6 +1,8 @@
 extends GutTest
 ## [scope] Remote progress maths (systems/remote_progress.gd) and its caps.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 const FLEET: Array = [{"type": "scoopie", "tier": 1}, {"type": "scoopie", "tier": 0}, {"type": "haulbug", "tier": 0}]
 
 var _keep_cubes: BigNum
@@ -822,6 +824,7 @@ func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
 			"dirty": 8500, "dirty_units": 8500.0 * SphereWork.UNITS_PER_CELL, "steps": [], "runs": []}]}
 	Homeward.state()["pct"]["tidewell"] = 0.15
 	RemoteProgress._eased.clear()
+	Ways.slow_after_fifteen()
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 200.0), 200.0, 0.01, "a short trip is as before")
 	var last := 0.0
 	for t: float in [600.0, 3600.0, 3601.0, 7200.0, 30000.0, RemoteProgress.CAP_S]:
@@ -843,6 +846,7 @@ func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
 	Homeward.state()["pct"]["verdance"] = 0.2
 	snap["planet_id"] = "verdance"
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "Verdance never slows")
+	SphereCrew._late_cfg.clear()
 	CradleMode.profile = before
 
 

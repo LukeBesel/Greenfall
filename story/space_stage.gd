@@ -14,7 +14,7 @@ const PLANET_R := 420.0
 ## [v9intro] The glow shell's radius over the planet's (the shader needs the same number).
 const ATMO_K := 1.07
 const VAULT_AT := Vector3(0, 0, 4000)
-const GARDEN_AT := Vector3(0, 0, -4000)
+const GARDEN_AT := Vector3(0, 4000, 0)  # above the centre: the plants take "up" from it (plants/flora.gdshader)
 
 var vp: SubViewport
 var cam: Camera3D
@@ -170,7 +170,7 @@ func _build(id: String) -> void:
 		"vault":
 			await _build_vault()
 		"garden":
-			_build_garden()
+			await _build_garden()
 		"planet":
 			_new_set("planet")
 	_sets[id].visible = _set == id
@@ -950,53 +950,82 @@ static func build_tray() -> Node3D:
 	return t
 
 
+## [h9look] The ark's garden deck, planted with the game's own plants (plants/flora_kit.gd): lawn, raised
+## flower beds along a paved walk, trees under the ribbed glass. (It was balls on sticks and coloured
+## dots, the one toy-like picture in the story.)
 func _build_garden() -> void:
 	var root: Node3D = _new_set("garden", GARDEN_AT)
 	if only == "garden":  # else the vault's Lumi comes over
 		lumi = PatchModel.new()
 		root.add_child(lumi)
-	var grass := StandardMaterial3D.new()
-	grass.albedo_color = Color(0.32, 0.55, 0.22)
-	grass.roughness = 0.95
-	_mesh(root, ProcMesh.cyl(30.0, 30.0, 0.4, 64), grass, Vector3(0, -0.2, 0))
-	var path := StandardMaterial3D.new()
-	path.albedo_color = Color(0.78, 0.72, 0.6)
-	path.roughness = 0.9
-	var pm := _mesh(root, ProcMesh.box(Vector3(1.6, 0.02, 40.0)), path, Vector3(1.4, 0.01, 0))
+	_mesh(root, ProcMesh.cyl(30.0, 30.0, 0.4, 64), AssetLib.pbr_material("leafy_grass", 0.35, Color(0.52, 0.76, 0.46), true), Vector3(0, -0.2, 0))
+	var pm := _mesh(root, ProcMesh.box(Vector3(1.6, 0.05, 40.0)), AssetLib.pbr_material("concrete_pavement", 0.4, Color(0.95, 0.88, 0.76), true), Vector3(1.4, 0.0, 0))
 	pm.rotation.y = 0.25
-	var pond_m := Mats.glass(Color(0.2, 0.45, 0.55, 1.0), 0.02)
-	var pond := _mesh(root, ProcMesh.cyl(3.2, 3.2, 0.03, 40), pond_m, Vector3(-4.5, 0.02, -6.0))
-	pond.scale = Vector3(1.4, 1, 1)
+	await _piece()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var bark := StandardMaterial3D.new()
-	bark.albedo_color = Color(0.36, 0.26, 0.18)
-	var leaves: Array[StandardMaterial3D] = []
-	for c: Color in [Color(0.25, 0.5, 0.18), Color(0.35, 0.6, 0.2), Color(0.2, 0.42, 0.2), Color(0.5, 0.65, 0.25)]:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = c
-		m.roughness = 0.85
-		leaves.append(m)
-	for i: int in 46:
+	var plants: Dictionary = {}  # mesh name -> Array of [Transform3D, Color]
+	# Trees, none in the walk, in the beds or between the camera and Lumi.
+	var a0 := Vector2(7.5, 10.0)
+	var a1 := Vector2(-0.6, -1.0)
+	for i: int in 60:
 		var a: float = rng.randf() * TAU
-		var r: float = rng.randf_range(5.0, 26.0)
+		var r: float = rng.randf_range(8.0, 26.0)
 		var p := Vector3(cos(a) * r, 0, sin(a) * r)
-		if absf(p.x - 1.4 - p.z * 0.25) < 2.0:
+		var flat := Vector2(p.x, p.z)
+		if _off_walk(p) < 2.6 or flat.distance_to(Geometry2D.get_closest_point_to_segment(flat, a0, a1)) < 5.0:
 			continue
-		var h: float = rng.randf_range(2.5, 6.0)
-		_mesh(root, ProcMesh.cyl(0.12, 0.22, h, 8), bark, p + Vector3(0, h * 0.5, 0))
-		var crown := _mesh(root, ProcMesh.sphere(rng.randf_range(1.2, 2.4), 14, 8), leaves[rng.randi() % leaves.size()], p + Vector3(0, h + 0.6, 0))
-		crown.scale = Vector3(1.0, rng.randf_range(0.8, 1.2), 1.0)
-	# Flower beds.
-	var petals: Array[Color] = [Color(1.0, 0.8, 0.2), Color(1.0, 0.45, 0.55), Color(0.6, 0.6, 1.0), Color(1, 1, 1)]
-	for i: int in 160:
-		var p := Vector3(rng.randf_range(-12, 12), 0.15, rng.randf_range(-12, 8))
-		var m := StandardMaterial3D.new()
-		m.albedo_color = petals[rng.randi() % petals.size()]
-		m.emission_enabled = true
-		m.emission = m.albedo_color
-		m.emission_energy_multiplier = 0.15
-		_mesh(root, ProcMesh.sphere(0.09, 6, 3), m, p)
+		_plant(plants, FloraKit.tree(rng.randi() % 4, 2 if r > 11.0 else 1, false), p, rng.randf_range(0.8, 1.15), rng, Color.WHITE)
+	# The beds: two rows beside the walk, each bed one kind of flower.
+	var soil := StandardMaterial3D.new()
+	soil.albedo_color = Color(0.11, 0.085, 0.065)
+	soil.roughness = 1.0
+	var trough := StandardMaterial3D.new()
+	trough.albedo_color = Color(0.17, 0.18, 0.19)
+	trough.roughness = 0.5
+	trough.metallic = 0.5
+	var rim := ProcMesh.rounded_box(Vector3(1.1, 0.3, 2.6), 0.045, 2)
+	var top := ProcMesh.rounded_box(Vector3(0.96, 0.06, 2.46), 0.025, 2)
+	var petals: Array[Color] = [Color(1.0, 0.8, 0.25), Color(0.95, 0.36, 0.34), Color(0.95, 0.93, 0.88), Color(0.55, 0.5, 0.95), Color(0.95, 0.6, 0.75)]
+	var turn := Basis(Vector3.UP, 0.25)
+	var bed: int = 0
+	for row: float in [-1.75, 1.75, -3.6]:
+		for j: int in 6:
+			var c: Vector3 = Vector3(1.4, 0, 0) + turn * Vector3(row, 0, -1.6 - j * 3.1)
+			bed += 1
+			_mesh(root, rim, trough, c + Vector3(0, 0.15, 0)).basis = turn
+			_mesh(root, top, soil, c + Vector3(0, 0.29, 0)).basis = turn
+			for f: int in 26:
+				var at: Vector3 = c + turn * Vector3(rng.randf_range(-0.42, 0.42), 0.31, rng.randf_range(-1.15, 1.15))
+				_plant(plants, FloraKit.FLOWERS[bed % FloraKit.FLOWERS.size()], at, rng.randf_range(0.38, 0.6), rng, petals[bed % petals.size()])
+	# The lawn: thick near the camera, thinner toward the glass.
+	for i: int in 2600:
+		var r2: float = 22.0 * pow(rng.randf(), 0.8)
+		var b: float = rng.randf() * TAU
+		var q := Vector3(1.0 + cos(b) * r2, 0, sin(b) * r2)
+		if _off_walk(q) < 1.0 or (q.z < 0.6 and _off_walk(q) < 4.6 and q.z > -19.0):
+			continue
+		_plant(plants, "grass_a" if rng.randf() < 0.5 else "grass_b", q, rng.randf_range(0.35, 0.65), rng, Color.WHITE)
+	await _piece()
+	for nm: String in plants:
+		var list: Array = plants[nm]
+		if FloraKit.mesh(nm) == null:
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = FloraKit.mesh(nm)
+		mm.instance_count = list.size()
+		for i: int in list.size():
+			mm.set_instance_transform(i, list[i][0])
+			mm.set_instance_custom_data(i, list[i][1])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = FloraKit.material()
+		if nm.begins_with("grass"):
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(mmi)
+	await _piece()
 	# The great glass dome overhead with white ribs.
 	var dome := SphereMesh.new()
 	dome.radius = 30.0
@@ -1007,6 +1036,7 @@ func _build_garden() -> void:
 	dome.flip_faces = true
 	var dm := Mats.glass(Color(0.6, 0.85, 0.95, 0.12), 0.02)
 	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	dm.disable_receive_shadows = true  # the trees' shadows stood on the glass as black discs
 	var dmi := _mesh(root, dome, dm, Vector3.ZERO)
 	dmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var rib_m := StandardMaterial3D.new()
@@ -1021,6 +1051,18 @@ func _build_garden() -> void:
 	warm.omni_range = 14.0
 	warm.position = Vector3(2, 5, 4)
 	root.add_child(warm)
+
+
+## Metres from the middle of the garden's walk.
+static func _off_walk(p: Vector3) -> float:
+	return absf((Basis(Vector3.UP, -0.25) * (p - Vector3(1.4, 0, 0))).x)
+
+
+static func _plant(into: Dictionary, nm: String, at: Vector3, size: float, rng: RandomNumberGenerator, petal: Color) -> void:
+	if not into.has(nm):
+		into[nm] = []
+	var pose := Basis(Vector3.UP, rng.randf() * TAU).scaled_local(Vector3.ONE * size)
+	(into[nm] as Array).append([Transform3D(pose, at), Color(petal.r, petal.g, petal.b, rng.randf() * 0.98)])
 
 
 func _mesh(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3) -> MeshInstance3D:

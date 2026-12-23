@@ -20,6 +20,7 @@ extends Node3D
 class ChaseFocus extends Node3D:
 	## Ease out the chase lag as a landing passes the view back to the pilot.
 	var settle := 0.0
+	var boards := false  # [h4] the arm stays in front of a name sign on posts (the ship leaving its pad)
 
 
 var target: Node3D
@@ -763,6 +764,11 @@ func _update_camera(delta: float) -> void:
 				var room := _shelter_limit(chest, raised, 0.0)
 				p_follow = chest.move_toward(raised, room) if is_finite(room) else raised
 			look_follow = chest.lerp(look_follow, smoothstep(1.5, 3.0, _shelter_reach))
+	elif follow and chasing and (target as ChaseFocus).boards:
+		var keel := tp - u * 1.5  # the ship's lower half: the view above it already looks over the board
+		_shelter_reach = _shelter_limit(keel, p_follow, delta)
+		if is_finite(_shelter_reach):
+			p_follow = _focus.lerp(p_follow, minf(1.0, _shelter_reach / maxf(0.1, keel.distance_to(p_follow))))
 	else:
 		_shelter_reach = INF
 	_hide_target(follow)

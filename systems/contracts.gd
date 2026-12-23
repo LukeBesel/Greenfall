@@ -331,6 +331,7 @@ func _ready() -> void:
 	if unlocked() and (BenchTiers.tab_open("contracts") or GameState.flags.get("requests_unlocked", false)):  # [onboard] [v9b] once the bench has the board
 		GameState.flags["requests_unlocked"] = true
 		step(state(), 0.0, live_value, new_offer)  # a fresh board is filled right away
+	give_missed_parts()
 	if DevHooks.has("contracts-sample"):
 		_sample.call_deferred()
 
@@ -558,6 +559,18 @@ func grant_track(st: Dictionary) -> void:
 		# so a repeat also carries one missing curio until the set is full.
 		_grant_step({"kind": "part", "rarity": 3, "capsule": true}, "track_rep:%d" % (reps_before + k + 1))  # [x018]
 	st["track_done"] = maxi(granted, done)
+
+
+## A named robot part on a step this save has already passed (request 18 was a random crate before
+## it was the Lucky Clover). The Locker lists the part as that request's reward and sells it nowhere
+## else, so a save past the step gets it on load. "seen" remembers every part ever owned: once only.
+static func give_missed_parts() -> void:
+	var granted: int = int(state().get("track_done", 0))
+	for t: Dictionary in track():
+		var id: String = str(t.get("id", ""))
+		if str(t.get("kind", "")) == "builder" and int(t.get("n", 0)) <= granted \
+				and RobotBuilder.count(id) == 0 and not (id in RobotBuilder.st().get("seen", [])):
+			RobotBuilder.add_part(id)
 
 
 ## [x018] key: the one-shot receipt of a "part" step's Parts ("" pays as before).
