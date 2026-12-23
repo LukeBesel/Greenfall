@@ -16,7 +16,9 @@ extends PlayerInput
 ##   a bale press) still uses it when it turns up (interact_buffer_s). The hop keeps its own press
 ##   buffer and coyote time on the motor (data/patch.json "jump");
 ## - a screen or a film taking the keys drops every press held in memory and lets go of any action
-##   that reads as down with nothing bound to it down (no stuck key); keys really held stay held.
+##   that reads as down with nothing bound to it down (no stuck key); keys really held stay held;
+## - three options for playing with less (docs/ACCESS.md): the boost as a toggle, the full hop from a
+##   tap, and the mouse alone. See "One hand, or the mouse alone" below.
 
 ## The gameplay actions this source reads (and sweeps for stuck presses).
 const OWN_ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right",
@@ -115,10 +117,13 @@ func _init() -> void:
 func update(delta: float) -> void:
 	_upd_frame = Engine.get_physics_frames()
 	_sync()
+	_take_asked()
 	_update_scoop(delta)
 	_update_interact(delta)
 	_update_sprint(delta)
 	_sample_move()
+	_update_boost(delta)
+	_update_hop(delta)
 
 
 # --- the double tap ---------------------------------------------------------------------------
@@ -155,6 +160,8 @@ func _update_sprint(delta: float) -> void:
 	if down and not _fwd_down:
 		var c: Dictionary = InputFeel.cfg()
 		_sprint = _fwd_tapped and _fwd_since <= float(c.get("sprint_tap_s", 0.3))
+		if _sprint and not Settings.hold_to_boost:
+			_set_boost(true)  # the same toggle as the boost button's
 		_fwd_since = 0.0
 		_fwd_held = 0.0
 		_fwd_tapped = false
@@ -235,6 +242,7 @@ func _drop_latched() -> void:
 	_interact_now = false
 	_stick.reset()
 	_move_v = Vector2.ZERO
+	clear_toggles()
 
 
 func _update_scoop(delta: float) -> void:
@@ -252,14 +260,15 @@ func _update_scoop(delta: float) -> void:
 	_scoop_on = down and enabled and not _scoop_block and (not back or _back_t >= InputFeel.num("scoop_tap_s"))
 	if _scoop_on:
 		_scoop_press_t += delta
-	if Settings.hold_to_scoop:
+	if _scoop_holds():
 		return
 	if _scoop_on and not was:
 		_scoop_press_t = _back_t
 		_press_turned_on = not _scoop_toggled
 		_scoop_toggled = not _scoop_toggled
 	elif was and not _scoop_on:
-		if _press_turned_on and _scoop_press_t >= InputFeel.num("scoop_tap_s"):
+		# With the mouse alone every click is a toggle: a slow click is not a hold.
+		if _press_turned_on and _scoop_press_t >= InputFeel.num("scoop_tap_s") and not Settings.mouse_only:
 			_scoop_toggled = false  # held: it worked as a hold
 		_press_turned_on = false
 
@@ -269,7 +278,7 @@ func _update_interact(delta: float) -> void:
 	if not enabled:
 		_interact_left = 0.0
 		return
-	if _fresh() and Input.is_action_just_pressed("interact"):
+	if _ask_now.has("interact") or (_fresh() and Input.is_action_just_pressed("interact")):
 		_interact_now = true
 		_interact_left = 0.0
 		# Nothing to use yet: the press is kept a moment for what turns up. Not when the same button
@@ -337,6 +346,11 @@ func _sample_move() -> void:
 	var dt: float = 1.0 / Engine.physics_ticks_per_second if _move_frame < 0 else float(f - _move_frame) / Engine.physics_ticks_per_second
 	_move_frame = f
 	var raw: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back", 0.0)
+	if _walk_on:  # added here, never pressed: InputGuard lets go of an action with nothing down
+		if raw.y > 0.5:
+			_walk_on = false  # the back key stops him
+		else:
+			raw = (raw + Vector2(0.0, -1.0)).limit_length(1.0)
 	_move_v = _stick.feed(raw, dt) if enabled else Vector2.ZERO
 
 
@@ -361,8 +375,8 @@ func scoop_held() -> bool:
 	if not enabled:
 		return false
 	if _upd_frame < 0:  # update() never ran: the plain reading
-		return Input.is_action_pressed("scoop") if Settings.hold_to_scoop else false
-	return _scoop_on if Settings.hold_to_scoop else _scoop_toggled
+		return Input.is_action_pressed("scoop") if _scoop_holds() else false
+	return _scoop_on if _scoop_holds() else _scoop_toggled
 
 
 func interact_pressed() -> bool:
@@ -372,13 +386,235 @@ func interact_pressed() -> bool:
 
 
 func boost_held() -> bool:
-	return enabled and (Input.is_action_pressed("boost") or _sprint)
+	return enabled and (_boost_on or (Settings.hold_to_boost and (Input.is_action_pressed("boost") or _sprint)))
 
 
 func jump_pressed() -> bool:
-	return _fresh() and Input.is_action_just_pressed("jump")
+	return _ask_now.has("jump") or (_fresh() and Input.is_action_just_pressed("jump"))
+
+
+## The right button is the mouse's own while it plays alone (mouse_event): it asks for the bale itself,
+## or uses something, and its plain press must not bale as well.
+func cube_pressed() -> bool:
+	if _ask_now.has("cube"):
+		return true
+	if not super():
+		return false
+	if not Settings.mouse_only or not mouse_free(MOUSE_BUTTON_RIGHT):
+		return true
+	return not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and Engine.get_physics_frames() - _right_tick > 2
 
 
 ## [v11jump] The hop button is down (a hold makes the full hop, letting go early a small one).
 func jump_held() -> bool:
-	return enabled and Input.is_action_pressed("jump")
+	return enabled and (Input.is_action_pressed("jump") or _hop_left > 0.0)
+
+
+# --- One hand, or the mouse alone -----------------------------------------------------------------
+
+## Settings.hold_to_boost off: a press of the boost button (or the double tap) starts the boost, the
+## next one ends it, and so do standing still for boost_idle_s and an empty charge.
+## Settings.full_hop_on_tap: a tap counts as held for full_hop_s. For that long only: a hop button that
+## reads as down also tells Lumi's pocket watch that the player is trying to get away (Patch._move).
+## Settings.mouse_only: ui/mouse_bar.gd hands the mouse's events to mouse_event().
+## None of this is saved, and clear_toggles() ends all of it: a screen, a film, leaving the window,
+## getting on or off the sled, boarding and landing.
+
+## What mouse_event() did with an event: nothing (it goes on to the others), took it, or the action
+## bar is wanted.
+enum Took { NO, YES, BAR }
+
+## What each button does by default in play. One the player bound to anything else is left alone.
+const MOUSE_MEANS: Dictionary = {
+	MOUSE_BUTTON_MIDDLE: "", MOUSE_BUTTON_RIGHT: "cube",
+	MOUSE_BUTTON_WHEEL_UP: "zoom_in", MOUSE_BUTTON_WHEEL_DOWN: "zoom_out",
+}
+
+var _walk_on: bool = false
+var _boost_on: bool = false
+var _boost_idle: float = 0.0
+var _hop_left: float = 0.0
+## Presses asked for from outside (the mouse, the bar): each counts as pressed for one whole tick,
+## the first one in which play listens again.
+var _asked: Array[String] = []
+var _ask_now: Array[String] = []
+var _right_tick: int = -100   # the tick of the right button's last press
+var _wheel_ms: int = -100000  # the wheel's last step
+var _swipe: float = 0.0
+var _swiped: bool = false     # this swipe has already done its one thing
+
+
+func clear_toggles() -> void:
+	_walk_on = false
+	_boost_on = false
+	_boost_idle = 0.0
+	_hop_left = 0.0
+	_asked = []
+	_ask_now = []
+	if Settings.mouse_only:
+		_scoop_toggled = false
+		_press_turned_on = false
+
+
+func _scoop_holds() -> bool:
+	return Settings.hold_to_scoop and not Settings.mouse_only
+
+
+func _set_boost(on: bool) -> void:
+	_boost_on = on
+	_boost_idle = 0.0
+
+
+func _update_boost(delta: float) -> void:
+	if (not Settings.hold_to_boost or _boost_on) and _fresh() and Input.is_action_just_pressed("boost"):
+		_set_boost(not _boost_on)
+	if not _boost_on:
+		return
+	_boost_idle = _boost_idle + delta if _move_v.length_squared() < 0.0025 else 0.0
+	var charge: BoostCharge = null
+	if _find_body() != null:
+		charge = body.get("boost_charge") as BoostCharge
+	if not enabled or _boost_idle >= InputFeel.num("boost_idle_s") or (charge != null and charge.dry):
+		_set_boost(false)
+
+
+func _update_hop(delta: float) -> void:
+	_hop_left = maxf(0.0, _hop_left - delta)
+	var tap: bool = Settings.full_hop_on_tap and _fresh() and Input.is_action_just_pressed("jump")
+	if tap and _interact_now and _find_body() != null and _usable_now():
+		tap = false  # A on a controller: "use" took the press
+	if tap or _ask_now.has("jump"):  # the wheel can't be held: always the full hop
+		_hop_left = InputFeel.num("full_hop_s")
+
+
+func _take_asked() -> void:
+	_ask_now = []
+	if not _asked.is_empty() and _fresh():
+		_ask_now = _asked
+		_asked = []
+
+
+## One press of "interact", "cube" or "jump" for the next tick, without a key.
+func ask(action: String) -> void:
+	if enabled and not _asked.has(action):
+		_asked.append(action)
+
+
+## "Use" as E does it: the sled first (it reads the key's event itself), then Lumi.
+func ask_use() -> void:
+	var sled := _sled()
+	if sled == null or not sled.use():
+		ask("interact")
+
+
+## Lumi can be played right now: not under a screen, in a film or aboard the rocket.
+func in_play() -> bool:
+	if not enabled:
+		return false
+	var b: Node = _find_body()
+	return b == null or (b.process_mode != Node.PROCESS_MODE_DISABLED and b.get("cine_hold") != true)
+
+
+## Whether the mouse alone may use button `b`: nothing the player chose is on it.
+static func mouse_free(b: int) -> bool:
+	if not MOUSE_MEANS.has(b):
+		return false
+	for e: Array in Settings.REBINDABLE:
+		var action: String = str(e[0])
+		if action == MOUSE_MEANS[b] or not InputMap.has_action(action):
+			continue
+		for ev: InputEvent in InputMap.action_get_events(action):
+			if ev is InputEventMouseButton and int((ev as InputEventMouseButton).button_index) == b:
+				return false
+	return true
+
+
+## The mouse alone: middle click walks and stops, right click uses or bales, the wheel hops (up) or
+## opens the bar (down). A trackpad has neither: there two fingers swiped up or down are the wheel, and
+## a right click with the left button held opens the bar too (the bar has Walk). The left button is the
+## scoop's own (_update_scoop).
+func mouse_event(event: InputEvent) -> int:
+	if not Settings.mouse_only or not in_play():
+		return Took.NO
+	if event is InputEventPanGesture:
+		return _turn_wheel((event as InputEventPanGesture).delta.y)
+	var mb := event as InputEventMouseButton
+	if mb == null or not mouse_free(mb.button_index):
+		return Took.NO
+	if not mb.pressed or InputGuard.click_back:  # the click that brought the window back does nothing
+		return Took.YES
+	match mb.button_index:
+		MOUSE_BUTTON_MIDDLE:
+			_walk_on = not _walk_on
+		MOUSE_BUTTON_RIGHT:
+			_right_tick = Engine.get_physics_frames()
+			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				if _scoop_on:
+					_scoop_toggled = not _press_turned_on  # the left click was for the bar: undone
+				return Took.BAR
+			_use_or_bale()
+		MOUSE_BUTTON_WHEEL_UP:
+			return _turn_wheel(-InputFeel.num("swipe_min"))
+		MOUSE_BUTTON_WHEEL_DOWN:
+			return _turn_wheel(InputFeel.num("swipe_min"))
+	return Took.YES
+
+
+## One thing per turn of the wheel, however many steps it has (up is negative, as in a pan gesture).
+func _turn_wheel(by: float) -> int:
+	var now: int = Time.get_ticks_msec()
+	if now - _wheel_ms >= roundi(InputFeel.num("wheel_rest_s") * 1000.0):
+		_swipe = 0.0
+		_swiped = false
+	_wheel_ms = now
+	_swipe += by
+	if _swiped or absf(_swipe) < InputFeel.num("swipe_min"):
+		return Took.YES
+	_swiped = true
+	if _swipe > 0.0:
+		return Took.BAR
+	ask("jump")
+	return Took.YES
+
+
+## On the sled a right click bales, as it always did there, and gets off only with an empty chest
+## (the bar's Use gets off at any time).
+func _use_or_bale() -> void:
+	var sled := _sled()
+	if sled != null and sled.mounted:
+		var chest: Variant = body.get("compartment")
+		if chest is Object and float((chest as Object).call("reserved_fill")) > 0.0001:
+			ask("cube")
+		else:
+			sled.use()
+	elif sled != null and sled.takes_e():
+		sled.use()
+	else:
+		ask("interact" if _find_body() != null and _usable_now() else "cube")
+
+
+## Lumi's hover-sled: under him while he rides, else parked in the world.
+func _sled() -> HoverSled:
+	var b: Node = _find_body()
+	if b == null:
+		return null
+	var ridden := b.get_node_or_null("HoverSled") as HoverSled
+	if ridden != null:
+		return ridden
+	var w: Variant = b.get("world")
+	if not is_instance_valid(w) or not w is Node:
+		return null
+	return (w as Node).get_node_or_null("HoverSled") as HoverSled
+
+
+## What goes on now, for the bar to put back when it closes (it takes the keys as a screen does).
+func keep() -> Dictionary:
+	return {"walk": _walk_on, "boost": _boost_on, "scoop": _scoop_toggled, "epoch": InputGuard.focus_epoch}
+
+
+func resume(kept: Dictionary) -> void:
+	if not enabled or int(kept.get("epoch", -1)) != InputGuard.focus_epoch:
+		return  # the window was left meanwhile, or nothing was kept
+	_walk_on = bool(kept.get("walk", false))
+	_set_boost(bool(kept.get("boost", false)))
+	_scoop_toggled = bool(kept.get("scoop", false))

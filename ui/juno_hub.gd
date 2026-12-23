@@ -69,6 +69,7 @@ func _ready() -> void:
 	_bar.offset_top = BAR_TOP
 	_bar.visible = false
 	add_child(_bar)
+	CloseButton.add(_bar, tr("Close"), close, true)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	_bar.add_child(row)

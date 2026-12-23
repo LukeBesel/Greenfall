@@ -14,6 +14,10 @@ Ask these, not the fields, where the game reads them:
 - `ReadableUI.px(n)`: the size for text drawn with `draw_string` (Labels follow Text size by themselves).
 - `ReadableUI.drawn()`: how much larger a HUD part that is drawn whole is (dock, compass, markers): both sizes.
 - What stands beside the tool dock asks `Hotbar.level_w()` and `Hotbar.band_half_w()`, not the constants.
+- Boost as a toggle, the full jump from a tap and the mouse alone live in `planet/sphere/sphere_input.gd`
+  ("One hand, or the mouse alone"); the mouse's action bar is `ui/mouse_bar.gd`. Anything that takes Lumi
+  away without a screen calls `SphereInput.clear_toggles()`. Never fake a key with `Input.action_press`.
+- `CloseButton.add(...)` (`ui/close_button.gd`): the Close or Skip button of a screen that only a key closes.
 - `PuzzleHelp`: how forgiving a puzzle is and whether it may be skipped.
 - `SphereInput.look_signs()`: what a look is multiplied by (both inverts, vertical look speed), in every view.
 
