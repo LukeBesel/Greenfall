@@ -1,7 +1,9 @@
 extends Node
-## Plays the Museum from the end of Verdance's ending on the real globe (systems/museum_guide.gd loads it):
+## Plays a planet's Museum on the real globe (systems/museum_guide.gd loads it):
 ##   godot [--headless] --path . -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum
-## Sets up a save just past the ending, with a part of the collection and the money for it. Then: WREN's
+##     [--orbit-planet=ochre|tidewell|rime|anvil]
+## First nothing may offer it. Then it sets up a save that has been to the next planet, with a part of the
+## collection and the money for it: the note about the planet before, WREN's
 ## lines, the goal card, its row at the workbench, the purchase, the walk in through the door on the
 ## real keys, E at a plaque, a find that comes in later, and the save. Prints [walk-museum] lines and
 ## exits 1 on a failure. Its save, loaded again without --fresh and with --walk-museum=reload, checks that
@@ -31,10 +33,14 @@ func _run() -> void:
 		return
 	var guide: MuseumGuide = _w.get_node_or_null("MuseumGuide")
 	_check(guide != null, "the guide is in the world")
+	_check(Museum.whole() or (not HubBuilds.listed(_w, "museum") and not MuseumGuide.due()), "no word of it before the next planet")
 	_stage(ob)
 	if _dir != "":  # a software-rendered run is too slow to wait for WREN's quiet moment
 		GameState.flags[MuseumGuide.TOLD] = true
-	_check(not Museum.built() and HubBuilds.listed(_w, "museum"), "after the ending the Build list offers the Museum")
+		GameState.flags[MuseumGuide.NOTED] = true
+	_check(not Museum.built() and HubBuilds.listed(_w, "museum"), "now the Build list offers the Museum")
+	if Museum.here() != "verdance" and _dir == "":
+		_check(await _until(func() -> bool: return bool(GameState.flags.get(MuseumGuide.NOTED, false)), 120.0), "a note says the planet before can have one")
 	_check(await _until(func() -> bool: return bool(GameState.flags.get(MuseumGuide.TOLD, false)), 120.0), "WREN speaks of it in a quiet moment")
 	_check(await _until(func() -> bool: return MuseumGuide.offer and str(ob.current().get("id", "")) == "museum", 20.0), "the goal card offers it")
 	var to: Dictionary = ob.step_target(ob.current())
@@ -50,7 +56,12 @@ func _run() -> void:
 		return
 	_place(m, orbit, Vector3(0, 0, 7.0))
 	_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "every find is set out")
-	_check(_intruders(m) == "", "nothing of the yard stands in the hall %s" % _intruders(m))
+	for level: int in [1, 3, 5]:  # the base grows round it
+		orbit.globe.site_manager.set_level(0, level)
+		await _wait(1.0)
+		var there: String = _intruders(m)
+		_check(there == "", "nothing of the base stands in the hall at level %d %s" % [level, there])
+	orbit.globe.site_manager.set_level(0, 1)
 	await _shot("front", 4.0)
 	# In through the door on the real keys.
 	Input.action_press("move_forward")
@@ -66,20 +77,22 @@ func _run() -> void:
 	await _shot("wall", 1.0)
 	_place(m, orbit, Vector3(0, 0, -0.6))
 	await _shot("inside", 2.0)
-	_place(m, orbit, (m.plinths["duck"] as Node3D).position + Vector3(0, 0, 1.1))
-	_check(await _until(func() -> bool: return m._focus_id == "duck", 5.0), "the plaque in front of Lumi: %s" % m._focus_id)
-	await _shot("duck", 2.0)
+	var first: String = Museum.rows()[0][-1]
+	_place(m, orbit, (m.plinths[first] as Node3D).position + Vector3(0, 0, 1.1))
+	_check(await _until(func() -> bool: return m._focus_id == first, 5.0), "the plaque in front of Lumi: %s" % m._focus_id)
+	await _shot("plinth", 2.0)
 	var items: Interactables = _w.get("interactables")
 	_check(items.prompt((_w.get("patch") as Node3D).global_position) == tr("E   read the plaque"), "E reads it")
 	items.try_use((_w.get("patch") as Node3D).global_position)
 	await _wait(0.5)
 	var codex: CodexScreen = _w.get("codex")
-	_check(codex.is_open and codex._c_name.text == tr("Duck on Duty"), "its page opens: %s" % codex._c_name.text)
+	_check(codex.is_open and (codex._c_name.text == tr(str(m._x(first)["name"])) or codex._c_name.text == tr("Not found yet")), "its page opens: %s" % codex._c_name.text)
 	await _shot("page", 1.0)
 	codex.close_screen()
 	var before: String = m._count.text
-	Treasures.keep("harmonica")
-	_check(await _until(func() -> bool: return (m.plinths["harmonica"].get_node("Top") as Node).get_child_count() == 1, 5.0), "a new find takes its place by itself")
+	var late: String = _late()
+	Treasures.keep(late)
+	_check(await _until(func() -> bool: return (m.plinths[late].get_node("Top") as Node).get_child_count() == 1, 5.0), "a new find takes its place by itself")
 	_check(m._count.text != before, "and the board counts it: %s" % m._count.text)
 	_check(bool(GameState.flags.get("museum_built", false)), "the save knows")
 	_check(SaveManager.save_game(), "saved")
@@ -92,13 +105,22 @@ func _reloaded(ob: Objectives) -> void:
 	_check(m != null and Museum.built(), "after a restart the hall stands")
 	if m != null:
 		_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "its finds are set out again")
-		_check((m.plinths["harmonica"].get_node("Top") as Node).get_child_count() == 1, "the late find too")
+		_check((m.plinths[_late()].get_node("Top") as Node).get_child_count() == 1, "the late find too")
 	_check(not HubBuilds.listed(_w, "museum"), "it is not for sale again")
 	_check(str(ob.current().get("id", "")) != "museum" and not MuseumGuide.offer, "and the card does not ask for it again")
 	_done()
 
 
+## The planet's last keepsake: the one dev_sample leaves out.
+func _late() -> String:
+	return str(Treasures.list(Museum.here())[-1]["id"])
+
+
 func _stage(ob: Objectives) -> void:
+	# Been to every planet up to the next one: the profile knows each as a world.
+	for k: int in mini(Homeward.planet_index(Museum.here()) + 2, Homeward.planets().size()):
+		if Homeward.world_of(k) < 0:
+			CradleMode.worlds().append({"index": CradleMode.worlds().size(), "planet": str(Homeward.planet_def(k)["id"])})
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
@@ -124,7 +146,7 @@ func _stage(ob: Objectives) -> void:
 
 ## The first piece of the yard or heap of junk standing between the hall's walls, "" for none.
 func _intruders(m: Museum) -> String:
-	var room := AABB(Vector3(-MuseumHall.WIDTH * 0.5, 0.45, -m._depth), Vector3(MuseumHall.WIDTH, 2.8, m._depth))
+	var room := AABB(Vector3(-m._w * 0.5, 0.45, -m._depth), Vector3(m._w, 2.8, m._depth))
 	var to_hall: Transform3D = m.global_transform.affine_inverse()
 	for n: Node in _w.get_node("Globe/Sites/StartSite").find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
