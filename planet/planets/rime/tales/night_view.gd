@@ -299,7 +299,7 @@ func _scratch() -> void:
 	mi.name = "Scratches"
 	mi.multimesh = mm
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.8, 0.92, 1.0, 0.3)
+	m.albedo_color = Color(0.86, 0.95, 1.0, 0.45)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mi.material_override = m
