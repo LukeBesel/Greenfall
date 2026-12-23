@@ -8,7 +8,9 @@ extends RefCounted
 ## an inner box + radius, giving soft toy-like edges.
 static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color = Color.WHITE) -> ArrayMesh:
 	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, rounded_arrays(size, radius, seg, color))
+	var arrays: Array = rounded_arrays(size, radius, seg, color)
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	MeshData.made(out, arrays)
 	return out
 
 
@@ -72,6 +74,7 @@ static func merge(parts: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	var arrays: Array = merged_arrays(parts)
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	MeshData.made(out, arrays)
 	AutoLod.later(out, [arrays])
 	return out
 
@@ -88,7 +91,7 @@ static func merged_arrays(parts: Array) -> Array:
 		var basis_n: Basis = xf_.basis.inverse().transposed()
 		var even: bool = basis_n.is_conformal() and is_equal_approx(basis_n.x.length_squared(), 1.0)  # lengths stay as they are
 		for s: int in MeshData.count(mesh):
-			var arr: Array = MeshData.arrays(mesh, s)
+			var arr: Array = MeshData.plain(mesh, s)
 			if arr.is_empty() or arr[Mesh.ARRAY_VERTEX] == null or arr[Mesh.ARRAY_NORMAL] == null:
 				continue  # [main] empty surface (a zero-size piece): nothing to merge
 			var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]

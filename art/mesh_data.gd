@@ -7,8 +7,10 @@ extends RefCounted
 ##   MeshData.arrays(mesh, s)      in place of mesh.surface_get_arrays(s)
 ##   st.append_from(MeshData.source(mesh), s, xf)   SurfaceTool reads the mesh too
 ##   MeshData.of(arrays)           a mesh that is only ever merged: it never goes to the chip
-## Outside a build nothing is kept and the first two do what the plain call does. BuildBudget.end()
-## lets go of everything. Only for meshes that do not change once they are made.
+## In play only the simple shapes' models are kept, and a mesh made with ProcMesh carries its own
+## arrays (made). BuildBudget.end() lets go of everything else. Only for meshes that do not change once they are made.
+
+const MADE := &"made_from"  # on a mesh made in play: its surface's arrays
 
 static var _kept: Dictionary = {}     # Mesh -> Array of its surfaces' arrays (null: not read yet)
 static var _sources: Dictionary = {}  # Mesh -> Source
@@ -25,10 +27,12 @@ static func _shared(mesh: Mesh, s: int) -> Array:
 	if mesh is Source:
 		return (mesh as Source)._surface_get_arrays(s)
 	if BuildBudget.current == null:
-		# In play too, a simple shape is worked out here instead of being read back from the chip.
-		var simple := mesh as PrimitiveMesh
-		if simple and not simple.flip_faces and not simple.add_uv2:
-			return simple.get_mesh_arrays()
+		# In play too: a robot out of the Bot Bay is merged from dozens of small shapes, and each one
+		# read back made its frame half a millisecond longer (get_mesh_arrays() reads back as well).
+		if mesh is PrimitiveMesh and _main():
+			var known: Array = _shape(mesh)
+			if not known.is_empty():
+				return known
 		return mesh.surface_get_arrays(s)
 	if not _main():  # a worker task: AssetLib has copies for those
 		return mesh.surface_get_arrays(s)
@@ -52,6 +56,20 @@ static func _shared(mesh: Mesh, s: int) -> Array:
 static func note(mesh: Mesh, surfaces: Array) -> void:
 	if BuildBudget.current != null and _main():
 		_kept[mesh] = surfaces
+
+
+## A mesh ProcMesh makes in play (a robot, a machine) carries its arrays itself, for the next merge.
+static func made(mesh: Mesh, surface: Array) -> void:
+	if BuildBudget.current == null:
+		mesh.set_meta(MADE, surface)
+
+
+## Like arrays(), for who needs only points, normals, colours and indices: what made() left has no
+## tangents, which a mesh read back does.
+static func plain(mesh: Mesh, s: int) -> Array:
+	if s == 0 and mesh.has_meta(MADE):
+		return (mesh.get_meta(MADE) as Array).duplicate()
+	return arrays(mesh, s)
 
 
 static func _main() -> bool:
