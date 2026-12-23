@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4fj7da4ka0fg"
-path.bptc="res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.bptc.ctex"
-path.astc="res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.astc.ctex"
+path.s3tc="res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.s3tc.ctex"
+path.etc2="res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/car/car_color.png"
-dest_files=["res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.bptc.ctex", "res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.astc.ctex"]
+dest_files=["res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.s3tc.ctex", "res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721eee.etc2.ctex"]
 
 [params]
 

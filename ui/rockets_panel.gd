@@ -82,7 +82,7 @@ func refresh() -> void:
 		return here.angle_to(planet.grid.centers[planet.hubs[a]]) < here.angle_to(planet.grid.centers[planet.hubs[b]]))
 	for i: int in order.filter(func(x: int) -> bool: return x != here_i).slice(0, 7):  # [biomes]
 		var cell: int = planet.hubs[i]
-		var nm: String = tr(str(planet.cities[planet.city[cell]]["name"])) if planet.city[cell] >= 0 else PlanetData.BIOMES[planet.biome[cell]].capitalize().replace("_", " ") + " site"
+		var nm: String = tr(str(planet.cities[planet.city[cell]]["name"])) if planet.city[cell] >= 0 else tr("%s site") % PlanetData.biome_name(planet.biome[cell])
 		var km: float = here.angle_to(planet.grid.centers[cell]) * planet.radius_m / 1000.0
 		var visited: bool = GameState.districts.has(i) and not (GameState.districts[i] as Dictionary).is_empty()
 		var row := PanelContainer.new()

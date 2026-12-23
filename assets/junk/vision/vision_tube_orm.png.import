@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdub7v2rsjes3"
-path.bptc="res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.bptc.ctex"
-path.astc="res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.astc.ctex"
+path.s3tc="res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.s3tc.ctex"
+path.etc2="res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/vision/vision_tube_orm.png"
-dest_files=["res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.bptc.ctex", "res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.astc.ctex"]
+dest_files=["res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.s3tc.ctex", "res://.godot/imported/vision_tube_orm.png-45d34b3d1dfc9a0a3c575a3f2fb0da1b.etc2.ctex"]
 
 [params]
 

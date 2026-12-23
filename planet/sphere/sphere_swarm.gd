@@ -95,7 +95,28 @@ var _obs_buckets: Dictionary = {}  # Vector3i -> PackedInt32Array of indices int
 var _obs_rmax: float = 0.0
 
 
+## A robot asks about the same waypoint every frame until it gets there: the last answers are kept
+## until the crew hands over a new list. Callers only read them.
+const KEPT_ANSWERS: int = 256
+var _answers: Dictionary = {}  # Vector4(direction, radius) -> the obstacles
+var _answers_src: Array = []
+var _answers_n: int = -1
+
+
 func obstacles_near(d: Vector3, radius_m: float) -> Array:
+	if not is_same(_answers_src, obstacles) or _answers_n != obstacles.size() or _answers.size() >= KEPT_ANSWERS:
+		_answers_src = obstacles
+		_answers_n = obstacles.size()
+		_answers.clear()
+	var key := Vector4(d.x, d.y, d.z, radius_m)
+	var known: Variant = _answers.get(key)
+	if known == null:
+		known = _find_near(d, radius_m)
+		_answers[key] = known
+	return known
+
+
+func _find_near(d: Vector3, radius_m: float) -> Array:
 	var out: Array = []
 	var lim: float = radius_m / surface.radius
 	if obstacles.size() <= OBS_LINEAR or d.length_squared() < 1e-12:

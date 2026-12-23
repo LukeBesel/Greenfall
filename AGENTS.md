@@ -40,6 +40,7 @@ This section wins over anything older below or in other docs where they conflict
 | Play | `$GODOT --path .` |
 | Start a fresh game without touching saves | `$GODOT --path . -- --fresh --orbit --no-intro` |
 | All tests and walks (about 20 minutes) | `tools/run_tests.sh` |
+| Before handing out any build: export it, start it, read its log | `tools/check_export.sh $GODOT` (needs the export templates; the exported game is stricter with scripts than the editor) |
 | One walk | `tools/check_exit.sh --only=walk_map` (`--list` names them) |
 | Everything else | [docs/TOOLS.md](docs/TOOLS.md) |
 

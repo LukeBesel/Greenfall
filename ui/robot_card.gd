@@ -190,7 +190,7 @@ func _refresh_ups() -> void:
 		var b: Button = r["btn"]
 		if Economy.is_maxed(uid):
 			(r["val"] as Label).text = tr("Lv %d  ·  %s%s (max)") % [lv, _num(now), unit]
-			b.text = tr("Max")
+			b.text = tr("Max", "fully upgraded")
 			b.disabled = true
 		else:
 			(r["val"] as Label).text = "Lv %d%s  ·  %s → %s%s" % [lv, ("/%d" % mx) if mx > 0 else "", _num(now), _num(Economy.stat_with_upgrade_level(uid, lv + 1)), unit]

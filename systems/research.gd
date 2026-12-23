@@ -512,7 +512,7 @@ static func effect_lines(id: String) -> Array[String]:
 		elif e.has("unlock_robot"):
 			out.append(TranslationServer.translate("Unlocks the %s robot") % TranslationServer.translate(str(Economy.robots.get(str(e["unlock_robot"]), {}).get("name", e["unlock_robot"]))))
 		elif e.has("unlock_plant"):
-			out.append(TranslationServer.translate("Unlocks %s seeds") % str(e["unlock_plant"]).capitalize())
+			out.append(TranslationServer.translate("Unlocks %s seeds") % TranslationServer.translate(str((Codex.cfg().get("plants", {}) as Dictionary).get(str(e["unlock_plant"]), {}).get("name", str(e["unlock_plant"]).capitalize()))))
 		elif e.has("flag"):
 			out.append(TranslationServer.translate("Unlocks: %s") % TranslationServer.translate(str(project.get("name", id))))
 	return out
