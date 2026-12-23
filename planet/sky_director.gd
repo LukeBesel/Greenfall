@@ -492,7 +492,9 @@ func _process_sphere(delta: float) -> void:
 		clouds = move_toward(clouds, _cloud_target, delta * 0.004)
 		GameState.flags["orbit_clouds"] = clouds
 		weather_storm = move_toward(weather_storm, _storm_target, delta * 0.006)
+	_sky_rests = _may_rest(delta, film is Intro and (film as Intro).busy())
 	_apply_sphere()
+	_sky_rests = false
 
 
 # The two slow cycles drift in and out of phase. Quiet nights remain common.
@@ -530,6 +532,31 @@ func _apply_sphere() -> void:
 	storm = maxf(storm, weather_storm)
 	_apply_sphere_inner()
 	storm = storm_keep
+
+
+## A new value in the sky's material makes the graphics chip draw the whole sky again, clouds and all,
+## on the six sides of its light map. On Low the values follow ten times a second instead of in every
+## frame. In a film, on a flight and wherever Lumi moves fast they follow at once.
+const SKY_EVERY_S: float = 0.1
+const SKY_MOVED: float = 0.0015  # radians round the planet: about 3 m
+var _sky_rests: bool = false
+var _sky_wait: float = 0.0
+var _sky_eye := Vector3.ZERO
+
+
+func _may_rest(delta: float, film_on: bool) -> bool:
+	_sky_wait -= delta
+	var eye: Vector3 = (eye_fn.call() as Vector3 if eye_fn.is_valid() else _player_pos()).normalized()
+	if _sky_wait > 0.0 and LowDetail.wanted() and not film_on and film_dust <= 0.0 and eye.distance_squared_to(_sky_eye) < SKY_MOVED * SKY_MOVED:
+		return true
+	_sky_wait = SKY_EVERY_S
+	_sky_eye = eye
+	return false
+
+
+func _put_sky(what: StringName, value: Variant) -> void:
+	if not _sky_rests:
+		sky_shader.set_shader_parameter(what, value)
 
 
 func _apply_sphere_inner() -> void:
@@ -574,31 +601,31 @@ func _apply_sphere_inner() -> void:
 	moon.visible = moon.light_energy > 0.01
 	var e: Vector3 = eye_fn.call() if eye_fn.is_valid() else p
 	var space: bool = bool(space_fn.call()) if space_fn.is_valid() else false
-	sky_shader.set_shader_parameter("up_dir", e.normalized())
-	sky_shader.set_shader_parameter("eye_pos", e)
-	sky_shader.set_shader_parameter("sun1_dir", s1)
-	sky_shader.set_shader_parameter("sun2_dir", s2)
-	sky_shader.set_shader_parameter("moon_dir", m)
-	sky_shader.set_shader_parameter("day", day)
-	sky_shader.set_shader_parameter("star_phi", spin)
-	sky_shader.set_shader_parameter("solar_wind",night_activity(_sky_world,_sky_turns))
-	sky_shader.set_shader_parameter("still_night",Settings.reduced_motion)
-	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
-	sky_shader.set_shader_parameter("haze", haze)
-	sky_shader.set_shader_parameter("clarity", clarity)
-	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
-	sky_shader.set_shader_parameter("clouds", clouds)
+	_put_sky("up_dir", e.normalized())
+	_put_sky("eye_pos", e)
+	_put_sky("sun1_dir", s1)
+	_put_sky("sun2_dir", s2)
+	_put_sky("moon_dir", m)
+	_put_sky("day", day)
+	_put_sky("star_phi", spin)
+	_put_sky("solar_wind",night_activity(_sky_world,_sky_turns))
+	_put_sky("still_night",Settings.reduced_motion)
+	_put_sky("space", 1.0 if space else 0.0)
+	_put_sky("haze", haze)
+	_put_sky("clarity", clarity)
+	_put_sky("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
+	_put_sky("clouds", clouds)
 	# [O060] Shader floats are 32-bit. Twinkle, aurora and meteors (21 s period) take a wrapped
 	# clock (a multiple of 21 s, < 1 ms resolution); the cloud wind keeps an unwrapped offset.
-	sky_shader.set_shader_parameter("cloud_t", fposmod(_cloud_t, CLOUD_T_WRAP))
-	sky_shader.set_shader_parameter("cloud_wind", Vector3(3.0, 0.35, 1.4) * _cloud_t)
-	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
-	sky_shader.set_shader_parameter("rain", clampf(rain + snow * 0.35, 0.0, 1.0))
+	_put_sky("cloud_t", fposmod(_cloud_t, CLOUD_T_WRAP))
+	_put_sky("cloud_wind", Vector3(3.0, 0.35, 1.4) * _cloud_t)
+	_put_sky("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+	_put_sky("rain", clampf(rain + snow * 0.35, 0.0, 1.0))
 	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:
 	# film_dust is 0 outside the film, and the film zeroes it when it ends or is skipped).
-	sky_shader.set_shader_parameter("film_sun_soft", clampf(film_dust * 1.5, 0.0, 1.0))
-	sky_shader.set_shader_parameter("night_lift", night_lift())
-	sky_shader.set_shader_parameter("night_dark", clampf(night_dark, 0.0, 1.0))
+	_put_sky("film_sun_soft", clampf(film_dust * 1.5, 0.0, 1.0))
+	_put_sky("night_lift", night_lift())
+	_put_sky("night_dark", clampf(night_dark, 0.0, 1.0))
 	# Ambient and exposure: the night side keeps a readable blue fill (owner: nights not too dark).
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	# [art1] The fill is the sky's radiance map: blue from above, the ground's warm bounce from
@@ -721,7 +748,7 @@ func _apply_sphere_inner() -> void:
 	# Slightly wider existing filter on long shadows. No extra samples,
 	# shadow splits or changes to the player's shadow distance.
 	sun.shadow_blur = _shadow_blur * lerpf(1.0, float(light_grade.get("golden_blur", 1.0)), clear_air)
-	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
+	_put_sky("fog_col", env.fog_light_color)  # [v5look]
 
 
 # One 128 KiB lookup across every visit and camera on Verdance. For each
@@ -783,9 +810,9 @@ func _apply_planet_light(day: float, night: float, k: float) -> void:
 			var a: Variant = _uniform_value(sh.get(base, sh[key]))
 			var b: Variant = _uniform_value(sh[key])
 			if a is Vector3:
-				sky_shader.set_shader_parameter(base, (a as Vector3).lerp(b, k))
+				_put_sky(base, (a as Vector3).lerp(b, k))
 			else:
-				sky_shader.set_shader_parameter(base, lerpf(float(a), float(b), k))
+				_put_sky(base, lerpf(float(a), float(b), k))
 	var lt: Dictionary = planet_sky.get("light", {})
 	if lt.is_empty():
 		return
