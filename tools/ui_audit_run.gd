@@ -640,6 +640,9 @@ func _cards_pass(w: Node, hud: HUD) -> void:
 	await _wait_s(1.0)
 	await _each_size("cards/thought", func(cfg: String) -> void: _audit(cfg, "cards", [thought], false))
 	thought.queue_free()
+	Subtitles.current._queue.clear()  # the banner waits for a free message bar
+	Subtitles.current.show_now("")
+	await _wait_s(0.6)
 	var roots: Array = [hud] + ([ev.hud] if ev and ev.hud else [])
 	await _each_size("cards/event", func(cfg: String) -> void: _audit(cfg, "cards", roots, false))
 	var hp: HubPurpose = so.get("sites").get("purpose") as HubPurpose if so.get("sites") else null

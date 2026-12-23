@@ -46,12 +46,18 @@ var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
 var _shown_id: String = ""
+var _screen_up: bool = false
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
 
 
 func _ready() -> void:
 	layer = 6
+	# At once and not in the next frame: a screen that stops the game left the banner behind it.
+	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
+		_screen_up = open
+		if open:
+			_root.visible = false)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -281,7 +287,7 @@ func _process(delta: float) -> void:
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _screen_up and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs
