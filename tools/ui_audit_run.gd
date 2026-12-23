@@ -32,7 +32,8 @@ extends Node
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts"]
+const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts", "fabricator", "stations", "requests", "launchpad", "ark"]
+const YardScreens := preload("res://tools/ui_audit_yard.gd")  # the machines' screens
 const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
@@ -515,6 +516,7 @@ func _extra_screens() -> Array[Dictionary]:
 			out.append({"name": "document", "root": func() -> Node: return dv,
 				"open": func() -> void: dv.call("show_doc", doc), "close": func() -> void: dv.call("close_doc"),
 				"is_open": func() -> bool: return bool(dv.get("is_open"))})
+	out.append_array(YardScreens.screens(so))
 	return out
 
 
