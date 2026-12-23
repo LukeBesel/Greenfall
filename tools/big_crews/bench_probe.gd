@@ -175,7 +175,7 @@ func outcome() -> Dictionary:
 
 
 func _bench(n: int) -> void:
-	seed(251251)
+	seed(int(arg("bc-seed", "251251")))
 	var k := 0
 	while live.units.size() < n:
 		var hub: int = live.hubs[k % live.hubs.size()]
@@ -184,7 +184,10 @@ func _bench(n: int) -> void:
 		k += 1
 	if arg("bc-far-work", "") != "":  # A/B: 0.25 is the old step for far cleaners
 		live.far_work_every = float(arg("bc-far-work", "2"))
+	if arg("bc-bale-lists", "") != "":  # A/B: 0 searches every waiting bale on the planet
+		live.bale_lists = arg("bc-bale-lists", "1") != "0"
 	_out["far_work_every"] = live.far_work_every
+	_out["bale_lists"] = live.bale_lists
 	_out["n"] = live.units.size()
 	_say("spawned n=%d near=%d" % [live.units.size(), live.near_count()])
 	live.set_process(false)

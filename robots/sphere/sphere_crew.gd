@@ -972,7 +972,7 @@ func hub_robots(hub: int) -> Array[Dictionary]:
 ## hiring advice stops at its threshold. The Bay displays the full count.
 func bales_waiting(hub: int, enough: int = 0) -> int:
 	var n: int = 0
-	for b: Dictionary in bales:
+	for b: Dictionary in hub_bales(hub):
 		if str(b.get("claimed", "")) != "":
 			continue  # A Haul Bug is already on its way.
 		if can_pick_up_bale(hub, int(b["cell"])):
@@ -2867,6 +2867,7 @@ func _arrive(u: Dictionary) -> void:
 					(u["carry"] as Array).append(float(bales[bi]["value"]))
 					if u["bot"]:
 						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, bales[bi].get("info", {}))
+				_unlist_bale(bales[bi])
 				bales.remove_at(bi)
 			u["bale"] = -1
 			u["mode"] = "idle"
@@ -3031,7 +3032,9 @@ func _far_work_wait(u: Dictionary, c: int) -> void:
 	var rate: float = CrewRate.unit_rate(str(u["type"]), int(u["tier"]))
 	if rate <= 0.0:
 		return
-	var wait: float = minf(far_work_every, minf(junk_left(c) * units_per(c), _capacity(u) - float(u["hopper"])) / rate)
+	# The tile is done once only a crumb is left (SphereCells.CLEAN_LEFT), not at zero.
+	var left: float = maxf(0.0, junk_left(c) - SphereCells.CLEAN_LEFT) * units_per(c)
+	var wait: float = minf(far_work_every, minf(left, _capacity(u) - float(u["hopper"])) / rate)
 	if wait > far_every:
 		u["work_due"] = _t + wait
 		u["work_job"] = c
@@ -3746,7 +3749,11 @@ func _shore_of(c: int, hub: int = -1) -> Vector3:
 ## Lumi or a machine took this bale first. Release its driver on that
 ## handoff rather than searching the entire queue every movement tick.
 func bale_taken(bale: Dictionary) -> void:
-	bales.erase(bale)
+	for i: int in bales.size():  # this very bale, not one that looks the same
+		if is_same(bales[i], bale):
+			_unlist_bale(bale)
+			bales.remove_at(i)
+			break
 	if str(bale.get("claimed", "")) == "":
 		return
 	for u: Dictionary in units:
@@ -3842,11 +3849,96 @@ func _east_trip(u: Dictionary, here: int, cap: int) -> EastTrip:
 	return EastTrip.LOCAL
 
 
+## Waiting bales by base, so a driver looks through its own yard's pile and not the planet's
+## (thousands of bales with hundreds of drivers was 17 ms a search). A base's list holds every
+## bale it might fetch and every one lying beside such a bale, in the order of `bales`; the exact
+## rules (can_pick_up_bale, the spread between drivers) are still applied to each. The lists
+## follow `bales` by themselves: new bales are at its end with a higher id, a removal anywhere
+## changes the count, and anything else that could change a list rebuilds them all.
+var _hub_bales: Dictionary = {}  # hub -> Array[Dictionary]
+var _hub_bales_key: Array = []
+var _hub_bales_n: int = 0
+var _hub_bales_last: int = 0
+var _hub_bales_t: Dictionary = {}  # hub -> crew time its list was last filled from `bales`
+var bale_lists: bool = true  # false: every search reads the whole of `bales`, as before (the bench's control)
+const BALE_LIST_REFRESH_S: float = 10.0
+const BALE_LIST_MARGIN_M: float = 60.0  # past can_haul's reach: the spread and a bale that rolled
+
+
+func hub_bales(hub: int) -> Array:
+	if not bale_lists:
+		return bales
+	var key: Array = [hubs.size(), _surveys.size(), rings, crossing != null, hub_cell]
+	if key != _hub_bales_key or _hub_bales_n > bales.size() or (bales.is_empty() and _hub_bales_n != 0):
+		_hub_bales_key = key
+		_hub_bales.clear()
+		_hub_bales_n = 0
+		_hub_bales_last = 0
+	if _hub_bales_n < bales.size():
+		# Appended since the last look: the tail with newer ids. A removal as well (the count
+		# no longer adds up) means start again.
+		var first: int = bales.size()
+		while first > 0 and int(bales[first - 1]["id"]) > _hub_bales_last:
+			first -= 1
+		if first != _hub_bales_n:
+			_hub_bales.clear()
+			first = 0
+		for i: int in range(first, bales.size()):
+			_list_bale(bales[i])
+		_hub_bales_n = bales.size()
+		_hub_bales_last = int(bales[-1]["id"]) if not bales.is_empty() else 0
+	if _t - float(_hub_bales_t.get(hub, _t)) > BALE_LIST_REFRESH_S:
+		_hub_bales.erase(hub)  # a bale that rolled a long way since it was listed
+	if not _hub_bales.has(hub):
+		# A base nobody asked about yet (or after a rebuild): fill its list from every bale.
+		_hub_bales_t[hub] = _t + fmod(float(hub), BALE_LIST_REFRESH_S)  # not every base in one frame
+		var list: Array[Dictionary] = []
+		for b: Dictionary in bales:
+			if _bale_in_reach(hub, int(b["cell"])):
+				list.append(b)
+		_hub_bales[hub] = list
+	return _hub_bales[hub]
+
+
+func _list_bale(b: Dictionary) -> void:
+	for hub: int in _hub_bales:
+		if _bale_in_reach(hub, int(b["cell"])):
+			(_hub_bales[hub] as Array).append(b)
+
+
+## Every removal from `bales` goes through here, so the lists lose the same bale.
+func _unlist_bale(b: Dictionary) -> void:
+	_hub_bales_n -= 1
+	for hub: int in _hub_bales:
+		var list: Array = _hub_bales[hub]
+		for i: int in list.size():
+			if is_same(list[i], b):
+				list.remove_at(i)
+				break
+
+
+## can_haul's reach and a margin, without its land test. Never narrower than can_haul.
+func _bale_in_reach(hub: int, cell: int) -> bool:
+	if hubs.size() <= 1 or grid.distance_m(cell, hub) <= region_m() + 60.0 + BALE_LIST_MARGIN_M:
+		return true
+	if crossing != null and hub == hub_cell:
+		for c: int in grid.cells_around(cell, 3):
+			if crossing.includes(c):
+				return true
+	var survey: Dictionary = _surveys.get(hub, {})
+	if not survey.is_empty():
+		for c: int in grid.cells_around(cell, 3):
+			if survey.has(c):
+				return true
+	return false
+
+
 func _find_haul(u: Dictionary, here: int) -> bool:
 	var carry: Array = u["carry"]
 	var cap := SphereRobotKinds.bale_limit(str(u["type"]), int(u["tier"]))
 	var best: int = -1
 	var best_d: float = INF
+	var pile: Array = bales  # this base's waiting bales, in queue order
 	if carry.size() < cap:
 		# Beside a working scale, finish this pile and unload before
 		# driving to another block, even with space left on the fork.
@@ -3867,33 +3959,34 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 		var oldest_street := -1
 		var before_best := -1
 		var taken: Array[Vector3] = []  # [v6crew] bales other Haul Bugs are going for
-		for o: Dictionary in bales:
+		pile = hub_bales(int(u["hub"]))
+		for o: Dictionary in pile:
 			if str(o["claimed"]) != "" and str(o["claimed"]) != str(u["name"]):
 				if east_due and crossing.east.has(int(o["cell"])):
 					east_due = false
 				taken.append(o.get("dir", grid.centers[int(o["cell"])]))
-		for i: int in bales.size():
-			if str(bales[i]["claimed"]) != "":
+		for i: int in pile.size():
+			if str(pile[i]["claimed"]) != "":
 				continue
-			var bc := int(bales[i]["cell"])
+			var bc := int(pile[i]["cell"])
 			if not can_pick_up_bale(int(u["hub"]), bc):
 				continue
 			if nearby_pad != Vector3.ZERO:
-				var bd: Vector3 = bales[i].get("dir", grid.centers[bc])
+				var bd: Vector3 = pile[i].get("dir", grid.centers[bc])
 				if minf(nearby_pad.angle_to(bd), at.angle_to(bd)) * surface.radius > SPREAD_M:
 					continue
 			# Even a distant driver can target a bale beside Lumi before the next display sync.
-			if bale_view and not bale_view.still_owned(int(bales[i]["id"])):
+			if bale_view and not bale_view.still_owned(int(pile[i]["id"])):
 				continue
 			# Count eligible bales by hex during the ordinary route search.
 			# Each pair holds the first queue position and the available count.
 			if east_due and crossing.east.has(bc):
-				var pile: Vector2i = east_piles.get(bc, Vector2i(i, 0))
-				pile.y += 1
-				east_piles[bc] = pile
-				if pile.y == cap and (oldest_east < 0 or pile.x < oldest_east):
-					oldest_east = pile.x
-			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
+				var heap: Vector2i = east_piles.get(bc, Vector2i(i, 0))
+				heap.y += 1
+				east_piles[bc] = heap
+				if heap.y == cap and (oldest_east < 0 or heap.x < oldest_east):
+					oldest_east = heap.x
+			var d: float = _haul_score(u, here, pile[i], carry.size(), taken)
 			if d < best_d:
 				best_d = d
 				best = i
@@ -3911,16 +4004,16 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 		# The extra crossing needs four eligible loads and a full, older
 		# pile. Small scattered jobs stay on the ordinary rotation.
 		var enough := trip == EastTrip.OLDER_STREET or bank_count.y >= EAST_BACKLOG_LOADS * cap
-		if enough and oldest_east >= 0 and oldest_east < best and not crossing.east.has(int(bales[best]["cell"])):
+		if enough and oldest_east >= 0 and oldest_east < best and not crossing.east.has(int(pile[best]["cell"])):
 			best = oldest_east
 		elif trip == EastTrip.OLDER_STREET and before_best >= 0:
 			best = before_best
 	if best >= 0:
-		bales[best]["claimed"] = u["name"]
-		u["bale"] = int(bales[best]["id"])
-		if _route_pickup(u, here, bales[best]):
+		pile[best]["claimed"] = u["name"]
+		u["bale"] = int(pile[best]["id"])
+		if _route_pickup(u, here, pile[best]):
 			return true
-		bales[best]["claimed"] = ""
+		pile[best]["claimed"] = ""
 		u["bale"] = -1
 		if carry.is_empty():
 			return false
