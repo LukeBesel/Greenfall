@@ -1,9 +1,10 @@
 extends Node3D
 ## Every robot kind at each upgrade level, one picture per kind: Mk I, II, III, IV from left to right.
 ##   xvfb-run -a -s "-screen 0 1600x640x24" godot --path . --rendering-driver opengl3 --resolution 1600x640 \
-##     res://tools/robot_tier_board.tscn -- --fresh --quality=2 --out=/abs/dir [--types=scoopie,drip] [--theme=bolt] [--far]
+##     res://tools/robot_tier_board.tscn -- --fresh --quality=2 --out=/abs/dir [--types=scoopie,drip] [--theme=bolt] [--far] [--middle] [--shop]
 ## Writes DIR/<type>.png. --theme paints them in one of the Locker's designs. --far shows the one
 ## mesh a robot is drawn with in the distance. --shop shows the shop's own pictures instead.
+## --middle shows the lighter jointed bodies used a few metres away.
 
 const GAP: float = 1.75
 
@@ -76,6 +77,10 @@ func _process(delta: float) -> void:
 		v.build(_types[_i], look)
 		if DevHooks.has("theme"):
 			_wear(v, look)
+		if DevHooks.has("middle"):
+			RobotVisual.load_mids()
+			v._lod_t = INF
+			v.show_middle(true)
 		if DevHooks.has("shop"):
 			_shop(n)
 		if DevHooks.has("far"):

@@ -82,13 +82,24 @@ func test_a_saved_robot_shows_the_level_it_was_saved_with() -> void:
 
 func test_a_part_made_for_one_level_stands_in_at_that_level_only() -> void:
 	RobotVisual._load_wparts()
+	RobotVisual.load_mids()
 	var own := BoxMesh.new()
-	RobotVisual._wparts["sc_bucket_salvage"] = own
-	var junk := _robot("scoopie", "salvage")
-	var mended := _robot("scoopie", "restored")
-	RobotVisual._wparts.erase("sc_bucket_salvage")
-	assert_eq((junk._bucket.get_child(0) as MeshInstance3D).mesh, own)
+	var light := BoxMesh.new()
+	for part: String in ["sc_bucket_salvage", "seedling_drum_salvage"]:
+		assert_false(RobotVisual._wparts.has(part), "the art now has %s: check a robot wears it, then drop this" % part)
+		RobotVisual._wparts[part] = own
+		RobotVisual._mids[part] = light
+	var junk := _robot("seedling", "salvage")
+	var mended := _robot("seedling", "restored")
+	var bucket := junk._bucket.get_child(0) as MeshInstance3D
+	assert_eq(bucket.mesh, own)
+	assert_eq(junk._mid_parts.filter(func(p: Array) -> bool: return p[1] == "seedling_drum")[0][0].mesh, own, "a job's fitting too")
 	assert_eq((mended._bucket.get_child(0) as MeshInstance3D).mesh, RobotVisual._wparts["sc_bucket"])
+	junk.show_middle(true)
+	assert_eq(bucket.mesh, light, "and its light version further off")
+	for part: String in ["sc_bucket_salvage", "seedling_drum_salvage"]:
+		RobotVisual._wparts.erase(part)
+		RobotVisual._mids.erase(part)
 
 
 func test_the_shop_has_a_picture_of_every_kind_at_every_level() -> void:
@@ -101,3 +112,16 @@ func test_the_shop_has_a_picture_of_every_kind_at_every_level() -> void:
 	assert_eq(seen.size(), Economy.robot_order.size() * LOOKS.size())
 	assert_eq(ItemPicture._robot_of("frost_plow_hover"), ["frost_plow", "hover"])
 	assert_eq(ItemPicture._robot_of("bot_bay"), [])
+
+
+func test_a_robot_without_lighter_eyes_keeps_its_own() -> void:
+	RobotVisual._load_wparts()
+	RobotVisual.load_mids()
+	for type: String in ["frost_plow", "sand_sifter", "dredger", "scrap_cutter"]:
+		var v := _robot(type, "salvage")
+		var eyes: Array = PlanetRobots._face_eyes(v)
+		var had: Array = eyes.map(func(e: MeshInstance3D) -> Mesh: return e.mesh)
+		assert_gt(eyes.size(), 0, type)
+		v.show_middle(true)
+		assert_eq(eyes.map(func(e: MeshInstance3D) -> Mesh: return e.mesh), had, type)
+		assert_true(PlanetRobots.express(v, "open"), type)
