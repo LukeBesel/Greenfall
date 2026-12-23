@@ -1005,9 +1005,11 @@ func headline(cleaned: int, land: int) -> Array:
 
 static func _num(n: int) -> String:
 	var s: String = str(n)
+	# A comma is a decimal point in most of the other languages.
+	var sep: String = "," if TranslationServer.get_locale().begins_with("en") else "\u00a0"
 	var out: String = ""
 	while s.length() > 3:
-		out = "\u00a0" + s.substr(s.length() - 3) + out  # as the wallet: a comma is a decimal point in half the languages
+		out = sep + s.substr(s.length() - 3) + out
 		s = s.substr(0, s.length() - 3)
 	return s + out
 

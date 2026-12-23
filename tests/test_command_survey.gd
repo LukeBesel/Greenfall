@@ -39,6 +39,18 @@ func test_planet_line_counts_toward_the_goal_until_it_is_met() -> void:
 		["Anvil", "10% clean  ·  1 of 10 hexes"] as Array[String])
 
 
+## 1,000 reads as one in French, German, Spanish and Portuguese.
+func test_large_counts_have_no_comma_outside_english() -> void:
+	var was: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("fr")
+	assert_eq(GlobeView._num(12345), "12\u00a0345")
+	assert_eq(CodexScreen._group(-1234567), "-1\u00a0234\u00a0567")
+	TranslationServer.set_locale("en")
+	assert_eq(GlobeView._num(12345), "12,345")
+	assert_eq(CodexScreen._group(-1234567), "-1,234,567")
+	TranslationServer.set_locale(was)
+
+
 func test_world_counts_include_wilderness_and_track_land_changes_and_reload() -> void:
 	var cells := SphereCells.new(6)
 	assert_eq(cells.world_counts, Vector2i(0, 6))

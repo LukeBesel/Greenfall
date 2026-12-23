@@ -1142,9 +1142,11 @@ static func _int(v: Variant) -> String:
 
 static func _group(n: int) -> String:
 	var s: String = str(absi(n))
+	# A comma is a decimal point in most of the other languages.
+	var sep: String = "," if TranslationServer.get_locale().begins_with("en") else "\u00a0"
 	var out: String = ""
 	while s.length() > 3:
-		out = "\u00a0" + s.substr(s.length() - 3) + out
+		out = sep + s.substr(s.length() - 3) + out
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + out
 

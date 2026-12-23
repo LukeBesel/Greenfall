@@ -93,6 +93,8 @@ static func _check_start(label: String) -> void:
 	for k: String in was:
 		if k in ["planet", "min"]:
 			continue
+		if k == "site" and float(was[k]) < 0.0:  # saved between two bases: the game starts at the nearest
+			continue
 		# The crews earn on while the file is written, so the books can be a few frames ahead of it.
 		var same: bool = float(now[k]) >= float(was[k]) * 0.999 - 1.0 if k in GROWS else was[k] == now.get(k)
 		if not same:

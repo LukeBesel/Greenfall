@@ -738,6 +738,8 @@ static func _reload(label: String) -> void:
 		var same: bool = was[k] == now.get(k)
 		if k in ["cubes", "Parts", "clean"]:  # the crews have worked for the seconds since: more is right, less is a loss
 			same = int(now[k]) >= int(was[k])
+		elif k == "site" and int(was[k]) < 0:  # saved between two bases: the game starts at the nearest
+			same = true
 		if not same:
 			diff.append("%s %s -> %s" % [k, str(was[k]), str(now.get(k))])
 	print("%s reload at %s: %d -> %d cubes, %s" % [TAG, label, int(was.get("cubes", 0)), int(now["cubes"]), FullRunLog.status(WalkOpening._so)])
