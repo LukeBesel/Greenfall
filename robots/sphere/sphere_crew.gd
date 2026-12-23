@@ -63,6 +63,8 @@ var far_per_turn: int = 240
 ## A far cleaner on a tile with no real pieces is stepped when its tile or hopper is due to
 ## finish, and at least this often (_far_work_wait). far_every or less: every far step, as before.
 var far_work_every: float = 2.0
+const FAR_WORK_CREW: int = 500
+const FAR_WORK_MAX_S: float = 8.0
 const FAR_TURNS_MAX := 16
 var units: Array[Dictionary] = []
 var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
@@ -147,6 +149,9 @@ var _next_delivery_fx := 0.0
 var _report_done: bool = false
 var _names: int = 0
 var _near_n: int = 0
+var _near_list: Array[Dictionary] = []  # the robots with a body, in roster order (_promote, _demote)
+var _far_groups: Array[Array] = []  # this round's far groups: the roster by slot % _far_k
+var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
 var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
@@ -2422,39 +2427,43 @@ func tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
-	for u: Dictionary in units:
-		var near: bool = u["bot"] != null
+	# The robot waiting for Lumi's help does nothing but come into view and leave it.
+	if not rescue.is_empty():
+		var with_body: bool = rescue["bot"] != null
+		if not with_body and _focus_dist(unit_dir(rescue)) < PROMOTE_M and near_count() < max_near:
+			_promote(rescue)
+		elif with_body and _focus_dist(unit_dir(rescue)) > DEMOTE_M:
+			_demote(rescue)
+	# Near robots, in roster order. A frame only touches them and the far group whose turn it
+	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
+	for u: Dictionary in _near_list.duplicate():
 		if is_same(u, rescue):
-			if not near and _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
-				_promote(u)
-			elif near and _focus_dist(unit_dir(u)) > DEMOTE_M:
-				_demote(u)
 			continue
-		if near:
-			var d: float = _focus_dist(unit_dir(u))
-			if d > DEMOTE_M:
-				_demote(u)
-				near = false
-			else:
-				_think(u, delta)
-				_float(u, delta)
-				_update_centre(u)
+		if _focus_dist(unit_dir(u)) > DEMOTE_M:
+			_demote(u)
+		else:
+			_think(u, delta)
+			_float(u, delta)
+			_update_centre(u)
+	if _far_due > 0 and (_far_first == 0 or _far_groups.size() != _far_k or _far_groups_n != units.size()):
+		_group_far()
+	for turn: int in _far_due:
+		for u: Dictionary in _far_groups[(_far_first + turn) % _far_k]:
+			if u["bot"] != null or is_same(u, rescue):
 				continue
-		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
-			continue
-		# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
-		# clock keeps the time, so the next step hands it all of it.
-		if _t < float(u.get("work_due", 0.0)) and u["mode"] == "work" and int(u["job"]) == int(u["work_job"]) \
-				and not (_near_n < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M):
-			continue
-		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
-		u["far_t"] = _t
-		if far_dt <= 0.0:
-			continue
-		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
-		_think(u, far_dt)
-		if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
-			_promote(u)
+			# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
+			# clock keeps the time, so the next step hands it all of it.
+			if _t < float(u.get("work_due", 0.0)) and u["mode"] == "work" and int(u["job"]) == int(u["work_job"]) \
+					and not (_near_n < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M):
+				continue
+			var far_dt: float = _t - float(u.get("far_t", _t - far_every))
+			u["far_t"] = _t
+			if far_dt <= 0.0:
+				continue
+			SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
+			_think(u, far_dt)
+			if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
+				_promote(u)
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
@@ -2477,6 +2486,22 @@ func _far_turn(delta: float) -> void:
 		return
 	_far_acc = 0.0  # as before: the remainder is not carried (each robot's own clock keeps its time)
 	_far_next = (_far_next + _far_due) % _far_k
+
+
+## The roster split into this round's far groups by slot. A robot built during a round joins at
+## the next one; its own clock hands it the time it waited.
+func _group_far() -> void:
+	_far_groups.clear()
+	for i: int in _far_k:
+		_far_groups.append([])
+	for u: Dictionary in units:
+		(_far_groups[int(u.get("slot", 0)) % _far_k] as Array).append(u)
+	_far_groups_n = units.size()
+
+
+## Robots with a body, in roster order.
+func near_units() -> Array[Dictionary]:
+	return _near_list
 
 
 ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
@@ -2542,6 +2567,10 @@ func _promote(u: Dictionary) -> void:
 	_float(u, 0.0)
 	u.erase("spd0")
 	_near_n += 1
+	var at: int = _near_list.size()
+	while at > 0 and int(_near_list[at - 1].get("slot", 0)) > int(u.get("slot", 0)):
+		at -= 1
+	_near_list.insert(at, u)
 	SphereBales.dress_cargo(b, (u["carry"] as Array).size(), u.get("manual_info", {}))
 	_show_hopper(u)
 	u["stall_best"] = INF
@@ -2582,6 +2611,10 @@ func _demote(u: Dictionary) -> void:
 	u.erase("work_due")
 	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
 	_near_n -= 1
+	for i: int in _near_list.size():
+		if is_same(_near_list[i], u):
+			_near_list.remove_at(i)
+			break
 	if streamer:
 		streamer.remove_centre("bot:" + str(u["name"]))
 
@@ -3034,7 +3067,10 @@ func _far_work_wait(u: Dictionary, c: int) -> void:
 		return
 	# The tile is done once only a crumb is left (SphereCells.CLEAN_LEFT), not at zero.
 	var left: float = maxf(0.0, junk_left(c) - SphereCells.CLEAN_LEFT) * units_per(c)
-	var wait: float = minf(far_work_every, minf(left, _capacity(u) - float(u["hopper"])) / rate)
+	# Small crews keep far_work_every; past FAR_WORK_CREW far robots the tiles in between are
+	# written less often, so the writes per second stop growing with the crew.
+	var every: float = clampf(far_work_every * float(units.size() - _near_n) / float(FAR_WORK_CREW), far_work_every, maxf(far_work_every, FAR_WORK_MAX_S))
+	var wait: float = minf(every, minf(left, _capacity(u) - float(u["hopper"])) / rate)
 	if wait > far_every:
 		u["work_due"] = _t + wait
 		u["work_job"] = c
@@ -4267,6 +4303,8 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			_demote(u)
 	units.clear()
+	_near_list.clear()
+	_far_groups.clear()  # no record of the old roster is stepped again
 	tending.from_dict(d.get("tended"))
 	searched.clear()
 	for cell: Variant in d.get("searched", []):
