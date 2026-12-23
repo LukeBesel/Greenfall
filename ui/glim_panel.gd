@@ -66,6 +66,7 @@ func _ready() -> void:
 	vb.add_child(_track_scroll)
 	_panel_box = pc
 	_root.resized.connect(_fit)
+	_tracks.minimum_size_changed.connect(func() -> void: _fit.call_deferred())  # the lines wrap a frame later
 	# Only without Juno's bar, which has the Music tab and the cross.
 	_foot = HBoxContainer.new()
 	vb.add_child(_foot)

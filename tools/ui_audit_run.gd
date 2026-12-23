@@ -509,7 +509,11 @@ func _extra_screens() -> Array[Dictionary]:
 				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
 				row._name.text = tr(Tunes.title(row.song))
 				row._fraction = 0.4
-				row._fit((row.get_parent() as Control).size)
+				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
+					b.focus_mode = Control.FOCUS_NONE
+				var refit := func() -> void: row._fit((row.get_parent() as Control).size)
+				refit.call()
+				(row.get_parent() as Control).resized.connect(refit)
 				row.show(),
 			"close": func() -> void: hud.now_playing.set_process(true), "is_open": func() -> bool: return hud.now_playing.visible})
 	var lens: Array[Node] = w.find_children("*", "LensOverlay", true, false)
