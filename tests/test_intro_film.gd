@@ -157,3 +157,78 @@ func test_standalone_opening_keeps_its_captions_above_the_black_bars() -> void:
 	assert_true(subs._is_low())
 	film.running = false
 	assert_false(subs._is_low())
+
+
+func _shot(id: String) -> Dictionary:
+	return Intro.timeline(Intro.load_table()).filter(func(s: Dictionary) -> bool: return s["id"] == id)[0]
+
+
+func test_the_strike_on_the_engines_is_in_the_picture() -> void:
+	var storm := _shot("storm")
+	var cam: Dictionary = storm["cam"]
+	assert_eq(str(cam["anchor"]), "ark", "the camera keeps up with the ship")
+	assert_eq(str(cam["look_anchor"]), "ark")
+	var hit: float = float((storm["cues"] as Array).filter(func(c: Variant) -> bool: return c[1] == "engine_hit")[0][0])
+	var engine := Vector3(-22.6, 0, 0)  # the main bell, from the ship's middle (it flies along +X)
+	for t: float in [hit - 0.4, hit, hit + 1.0]:
+		var e: float = Intro.eased(str(cam["ease"]), t / float(storm["d"]))
+		var eye: Vector3 = Intro._v3(cam["from"]).lerp(Intro._v3(cam["to"]), e)
+		var look: Vector3 = Intro._v3(cam["look_from"]).lerp(Intro._v3(cam["look_to"]), e)
+		assert_lt(rad_to_deg((look - eye).angle_to(engine - eye)), 18.0, "the engines are well inside the frame at %.1f s" % t)
+		assert_lt(eye.x, engine.x - 10.0, "seen from behind the ship: nothing stands in front of them")
+
+
+func test_the_fall_stays_above_the_planets_shell_of_air() -> void:
+	# The air is drawn from outside only: a camera inside the shell sees it vanish in one frame.
+	var fall := _shot("reentry")
+	var p: Dictionary = fall["p"]
+	var shell: float = SpaceStage.PLANET_R * float(p["planet_scale"]) * (SpaceStage.ATMO_K - 1.0)
+	var cam: Dictionary = fall["cam"]
+	var low: float = minf(float(cam["from"][1]), float(cam["to"][1]))
+	var bottom: float = float(p["pod_from"][1]) + float(p["pod_vel"][1]) * float(fall["d"]) + low
+	assert_gt(bottom, shell + 5.0)
+
+
+func test_the_pod_never_comes_between_the_camera_and_lumi() -> void:
+	var cam: Dictionary = _shot("look")["cam"]
+	var pod_back: float = absf(float(Intro.load_table()["door_spot"][2]))
+	for i: int in 21:
+		var e: float = Intro.eased(str(cam["ease"]), i / 20.0)
+		var a: float = deg_to_rad(lerpf(float(cam["angle"][0]), float(cam["angle"][1]), e))
+		var eye: Vector2 = Vector2(cos(a), sin(a)) * lerpf(float(cam["radius"][0]), float(cam["radius"][1]), e)
+		var pod := Vector2(-pod_back, 0.0)  # behind Lumi, who looks along +X here
+		var near: Vector2 = Geometry2D.get_closest_point_to_segment(pod, Vector2.ZERO, eye)
+		assert_gt(near.distance_to(pod), 1.9, "the hull stays out of the line of sight at step %d" % i)
+
+
+func test_yard_marks_are_out_of_the_picture_and_come_back_as_they_were() -> void:
+	var film: Intro = add_child_autofree(Intro.new())
+	var spot := BuildSpot.new()
+	var hidden := BuildSpot.new()
+	add_child_autofree(spot)
+	add_child_autofree(hidden)
+	hidden.visible = false
+	film._hide_yard_marks()
+	assert_false(spot.visible)
+	assert_eq(spot.process_mode, Node.PROCESS_MODE_DISABLED, "its own clock must not show it again")
+	film._show_yard_marks()
+	assert_true(spot.visible)
+	assert_false(hidden.visible, "one that was hidden stays hidden")
+	assert_eq(spot.process_mode, Node.PROCESS_MODE_INHERIT)
+
+
+func test_thrown_trash_flies_and_comes_to_rest() -> void:
+	var film: Intro = add_child_autofree(Intro.new())
+	film._throw_junk()
+	assert_gt(film._thrown.size(), 10)
+	var highest: float = 0.0
+	for i: int in 60 * 5:
+		film._fly_thrown(1.0 / 60.0)
+		for p: Dictionary in film._thrown:
+			highest = maxf(highest, (p["at"] as Vector3).y)
+	assert_gt(highest, 0.8)
+	for p: Dictionary in film._thrown:
+		assert_eq(p["vel"], Vector3.ZERO, "every piece lies still in the end")
+		assert_almost_eq((p["at"] as Vector3).y, 0.05, 0.001)
+	film._clear_fx()
+	assert_true(film._thrown.is_empty())

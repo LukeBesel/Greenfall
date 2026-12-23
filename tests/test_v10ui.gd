@@ -268,6 +268,7 @@ func test_new_install_starts_on_high() -> void:
 
 func test_hardware_that_cannot_run_high_keeps_low() -> void:
 	for pc: Dictionary in [_info("Intel(R) Graphics", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "Windows", {"arch": "x86_64"}),
+			_info("AMD Radeon Pro 5300M", RenderingDevice.DEVICE_TYPE_DISCRETE_GPU, "macOS", {"arch": "x86_64"}),
 			_info("Intel(R) Iris(TM) Plus Graphics", RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "macOS", {"arch": "x86_64"})]:
 		assert_eq(QualityDetect.first_run_quality(QualityDetect.pick(pc)), QualityDetect.LOW, "built-in PC graphics: %s on %s" % [pc["adapter"], pc["os"]])
 	var soft: Dictionary = QualityDetect.pick(_info("llvmpipe (LLVM 15.0.7, 256 bits)", RenderingDevice.DEVICE_TYPE_CPU, "Linux", {"arch": "x86_64"}))
