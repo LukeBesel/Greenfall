@@ -81,6 +81,8 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	p_site = RimeBases.resolve(p_site, s.hub)
 	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
@@ -98,6 +100,8 @@ static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoratio
 	p_site = RimeBases.resolve(p_site, s.hub)
 	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
