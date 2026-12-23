@@ -1084,7 +1084,12 @@ func _hand_to_globe() -> void:
 		g.focus_on(world.planet_cell_at(world.patch.global_position))
 	g.closed.connect(func() -> void:
 		g.holder = holder
-		if world and is_instance_valid(world) and not bool(world.get("launching")):
+		if not is_instance_valid(world) or bool(world.get("launching")):
+			return
+		var juno := JunoHub.of(world)
+		if juno and juno.is_open:  # J or G on the globe: on to that page. This one came back over it
+			get_tree().paused = false
+		else:
 			open_map(true), CONNECT_ONE_SHOT)
 
 
