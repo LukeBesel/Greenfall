@@ -597,10 +597,11 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 			last[0] = amt.to_float()
 	EventBus.currency_changed.connect(watch)
 	_toasts.clear()
+	var first: bool = not Once.done("far_built")  # only the first build away from home says so
 	await _tap(tree, "interact")
 	await _wait(tree, 1.5)
 	EventBus.currency_changed.disconnect(watch)
-	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built"),
+	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built") == first,
 		"E with the price builds it there and takes the price (%.0f cubes; %s)" % [float(paid[0]), _quote("Built")])
 	# The marking looks twice a game second (BuildSpot.CHECK_S). _wait above counts real seconds, in
 	# which a slow machine may run only a few frames, so give it up to 3 game seconds more.

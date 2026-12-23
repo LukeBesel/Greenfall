@@ -300,6 +300,9 @@ func _process(delta: float) -> void:
 	_report_waves()
 
 
+const ARK_TELL_EVERY: int = 5
+
+
 ## The crew keeps planting during the Cradle's answer. Pay every wave
 ## now, but let the broadcast finish before announcing the latest total.
 func _report_waves() -> void:
@@ -309,12 +312,23 @@ func _report_waves() -> void:
 		return
 	if waves == 0 and not _wave_notice:
 		return
-	var w: int = int(ark_state()["wave"])
+	_wave_notice = false
+	var st: Dictionary = ark_state()
+	var w: int = int(st["wave"])
+	# The first wave explains itself; after that one in ARK_TELL_EVERY speaks. A big crew plants a wave
+	# every few minutes, and the map keeps the count.
+	var told: int = int(st.get("told", 0))
+	if told > 0 and w - told < ARK_TELL_EVERY:
+		return
+	st["told"] = w
+	if told == 0:
+		EventBus.toast.emit(tr("Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave.") % w, "story")
+		Audio.play("fanfare", 1.1, -8.0)
+		return
 	EventBus.toast.emit(tr("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)], "story")
 	Audio.play("fanfare", 1.1, -8.0)
-	if not _wave_notice and world and world.get("wren") != null:
+	if world and world.get("wren") != null:
 		world.wren.say("ark_wave", 1.0, true)
-	_wave_notice = false
 
 
 func _celebrate(id: String) -> void:
@@ -335,8 +349,7 @@ func _celebrate(id: String) -> void:
 		var label := tr("Verdance Bloom: %s. %s") % [title, detail]
 		if planet != "verdance":
 			label = tr(PlanetCfg.name_of(planet)) + "  ·  " + title + "  ·  " + detail
-		EventBus.toast.emit(label, "story")
-		EventBus.toast.emit(reward, "hint")
+		EventBus.toast.emit(label + "\n" + reward, "story")
 		Audio.play("fanfare", 0.9, -4.0)
 	if world and world.get("patch") != null:
 		var bp: Vector3 = (world.patch as Node3D).global_position

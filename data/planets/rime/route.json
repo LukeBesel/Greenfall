@@ -60,7 +60,7 @@
      "lines": ["Melt Works filled a tanker a day from this ice. We only need one rocket's worth."]},
     {"id": "rime_requests", "text": "Fill three requests", "short": "Fill 3 requests",
      "desc": "Workbench, Requests tab. Do the job, then claim the pay there.",
-     "hint": "At the workbench, add the Request Board in the Upgrades tab.",
+     "hint": "At the workbench, add the Requests Board in the Upgrades tab.",
      "type": "stat", "key": "contracts_done", "target": 3, "needs_bench": 4,
      "lines": ["The mine's job board still works. Nobody told it that the miners left."]},
     {"hub": 6},

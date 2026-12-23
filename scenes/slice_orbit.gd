@@ -745,6 +745,8 @@ func _build_story() -> void:
 	w.set("tutorial", tut)
 	if DevHooks.has("clarity-log"):  # [v3clear] what the player is told, over time (tools/clarity_log.gd)
 		w.add_child(DevHooks.tool("clarity_log").new(w))
+	if DevHooks.has("read-log"):  # every text on screen, in the order it comes up (tools/read_log.gd)
+		DevHooks.tool("read_log").attach(w.get_tree() if w.is_inside_tree() else Engine.get_main_loop() as SceneTree)
 	var ct := Contracts.new()
 	ct.name = "Contracts"
 	ct.world = w

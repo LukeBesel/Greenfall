@@ -557,13 +557,14 @@ func _pump() -> void:
 
 ## [v7arc] A planet's exit beat (owner items 58, 72): its fuel and power go into the home meters,
 ## WREN says the planet's leave toast (v6pace), then how far home is, the planet's leave lines and
-## the reason to fly on (data/story_arc.json), each once; the meters show as a toast.
+## the reason to fly on (data/story_arc.json), each once. The meters are a toast only when her lines are off.
 func _exit_beat(k: int) -> void:
 	Homeward.mark_beat(StoryArc.exit_beat(k))
 	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
 	StoryArc.speak(world, StoryArc.exit_lines(k, m))
-	EventBus.toast.emit(StoryArc.format_meter(m), "story")
+	if world.get("wren") == null or not Settings.subtitles_enabled:  # else WREN has just said these numbers
+		EventBus.toast.emit(StoryArc.format_meter(m), "story")
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
 
 

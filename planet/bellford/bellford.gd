@@ -353,7 +353,7 @@ func crossing_task() -> Dictionary:
 		result["stage"] = maxi(1, int(cfgv("starter", {}).get(key + "_stage", 1)))
 	if not bridge_fixed():
 		result.desc = tr("Clear blocks near home to reach the bridge controls.")
-		result.lines = [tr("There are rocket parts on both banks. Start on this side of the Wend.")]
+		result.lines = [tr("There are rocket parts on both banks of the river. Start on this side of the Wend.")]
 	elif not west:
 		result.lines = [tr("Cross the bridge, Lumi. Your crew can bring the bales back.")]
 		if Pace.lift_class() < Pace.SIZE_LARGE:

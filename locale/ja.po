@@ -512,7 +512,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "基地レベル %d または研究「%s」が必要。"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:545 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -793,7 +793,7 @@ msgid "Clear blocks near home to reach the bridge controls."
 msgstr "基地近くの区画を片付けて橋の操作盤にたどり着こう。"
 
 #: planet/bellford/bellford.gd:356
-msgid "There are rocket parts on both banks. Start on this side of the Wend."
+msgid "There are rocket parts on both banks of the river. Start on this side of the Wend."
 msgstr "川の両岸にロケットの部品があるよ。まずはWend川のこちら側から。"
 
 #: planet/bellford/bellford.gd:358
@@ -1181,11 +1181,11 @@ msgstr "%s：先にこの基地を起動しよう。"
 msgid "E   Build here: %s  (%s)"
 msgstr "E   ここに建てる：%s  (%s)"
 
-#: planet/sites/far_yard.gd:766 planet/sites/far_yard.gd:817
+#: planet/sites/far_yard.gd:760
 msgid "Built: %s. It belongs to this base."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/far_yard.gd:785
+#: planet/sites/far_yard.gd:792
 msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
@@ -1312,7 +1312,7 @@ msgid "Waking the %s needs %s."
 msgstr "%sを起こすには%sが必要。"
 
 #: planet/sites/hub_purpose.gd:416
-msgid "%s is awake. %s keeps cleaning when you fly on."
+msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。"
 
 #: planet/sites/hub_purpose.gd:456
@@ -2517,11 +2517,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1281
+#: scenes/slice_orbit.gd:1283
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1430 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1432 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -3126,7 +3126,7 @@ msgid "Add an arm at the Bot Bay. %s → %s per bot."
 msgstr "ボットベイでアームを追加しよう。1台あたり%s → %s。"
 
 #: story/launch_jobs.gd:255
-msgid "Build the Request Board for jobs while we clean."
+msgid "Build the Requests Board for jobs while we clean."
 msgstr "依頼ボードを作って、掃除しながら依頼をこなそう。"
 
 #: story/objectives.gd:313
@@ -3228,6 +3228,10 @@ msgstr "ロケットは発着場で待っている。リストの一番上がホ
 #: story/objectives.gd:860 story/vision_tvs.gd:396
 msgid "E   Tune in the old TV"
 msgstr "E   古いテレビを合わせる"
+
+#: story/objectives.gd:925
+msgid "Keepsake nearby: %s. %s"
+msgstr "近くに思い出の品：%s。%s"
 
 #: story/objectives.gd:970
 msgid "Perfect! {interact} to pick up. Finish selling for +%d cubes."
@@ -3334,7 +3338,7 @@ msgid "Sell full bales to pay for the Orbital drive."
 msgstr "満杯のベールを売ってオービタルドライブの資金を貯めよう。"
 
 #: story/objectives.gd:1238
-msgid "Build the Request Board to earn cubes."
+msgid "Build the Requests Board to earn cubes."
 msgstr "依頼ボードを作ってキューブを稼ごう。"
 
 #: story/objectives.gd:1243 systems/glim/glim_guide.gd:776
@@ -3501,8 +3505,8 @@ msgid "%d m"
 msgstr "%d m"
 
 #: story/objectives.gd:4460
-msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
-msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
+msgid "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues."
+msgstr "金色の光は%sへの道しるべ。薄緑とピンクの光は寄り道：装備とCDのヒント。"
 
 #: story/objectives.gd:4499
 msgid "Halfway, Lumi. Your crew sold a load back home."
@@ -3744,35 +3748,35 @@ msgstr "幻を記録しました：%s（%d / %d）。図鑑（{open_juno}）で�
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:91
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi、ロケットが落ちたとき、きみは種のトレイを守った。操縦レバーに手を伸ばすと思っていたのに。"
 
-#: story/wren.gd:93
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "また種に歌っていたね。その歌、ほかの星にも届けようか？"
 
-#: story/wren.gd:95
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi、きみが種に歌うあの歌…昔、観覧車が毎晩流していた曲だよ。"
 
-#: story/wren.gd:97
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Lumi、航路図に庭の印が5つ。どの星にも1つずつ。さあ、植えに行こう。"
 
-#: story/wren.gd:191
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi？ そこにいたんだね。Verdanceの重力は計算よりも強かった。"
 
-#: story/wren.gd:194
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "軌道に乗るには強化フレーム、誘導システム、燃料電池、スラスターが必要だよ。短い距離を飛んで一つずつ集めよう。"
 
-#: story/wren.gd:350
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "軌道上まで仲間の音が届いたよ、Lumi。今、ヤードのはかりが鳴った。"
 
-#: story/wren.gd:359
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？ 今のマップを見てみて [%s]。"
 
@@ -3804,11 +3808,15 @@ msgstr "シードアーク第%d波  ·  星全体で %d / %d の花"
 msgid "Wilderness: %s."
 msgstr "荒野：%s。"
 
-#: systems/bloom.gd:313
+#: systems/bloom.gd:325 tools/ui_audit_run.gd:415
+msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
+msgstr "シードアーク第%d波が植えられた。花が十分に咲くと、Cradle号が新しい種と贈り物を送ってくれる。次の波はマップ（{open_globe}）で数えられる。"
+
+#: systems/bloom.gd:328
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "シードアーク第%d波がVerdanceじゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花 %d 輪。"
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:349
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdanceブルーム：%s。%s"
 
@@ -3926,43 +3934,43 @@ msgstr "依頼達成：%s。作業台で受け取ろう。"
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "依頼を達成！作業台で報酬を受け取ろう。"
 
-#: systems/contracts.gd:408
-msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
-msgstr "依頼ボードを作れるようになったよ：作業台、アップグレードタブ、依頼ボード。"
+#: systems/contracts.gd:406
+msgid "You can build the Requests Board now: workbench, Upgrades tab."
+msgstr "依頼ボードを作れるようになったよ：作業台、アップグレードタブ。"
 
-#: systems/contracts.gd:417
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#: systems/contracts.gd:419
+msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench."
+msgstr "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。"
+
+#: systems/contracts.gd:421
+msgid "New at the workbench: the Requests Board. Small jobs, real rewards."
 msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
 
-#: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
-msgstr "信号塔がCradle号の古い作業指示を拾えるようになったよ。作業台の依頼ボードにある。"
-
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr "依頼完了：%s。"
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:571
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーでロボットに塗ろう。"
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:574
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーで取り付けよう。"
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:578 systems/contracts.gd:597
 msgid "Requests reward: %s."
 msgstr "依頼の報酬：%s。"
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:605
 msgid "Unknown item"
 msgstr "不明なアイテム"
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:618
 msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:619 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"
@@ -4351,43 +4359,43 @@ msgstr "ロケットのドライブが完成：%s。"
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。"
 
-#: systems/homeward_director.gd:573
+#: systems/homeward_director.gd:574
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
-#: systems/homeward_director.gd:610
+#: systems/homeward_director.gd:611
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:666
+#: systems/homeward_director.gd:667
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:749
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは五つの星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:750
+#: systems/homeward_director.gd:751
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:834
+#: systems/homeward_director.gd:835
 msgid "%s is restored. System: %d%%."
 msgstr "%s が再生した。星系：%d%%。"
 
-#: systems/homeward_director.gd:837
+#: systems/homeward_director.gd:838
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択権 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1128
+#: systems/homeward_director.gd:1129
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 
@@ -5058,11 +5066,15 @@ msgstr "新しいCDを発見！再生中"
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:771
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "災害が起きる前の曲だ！JunoがCDを再生してくれるよ。"
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:772
+msgid "A song from before the disaster!"
+msgstr "災害が起きる前の曲だ！"
+
+#: systems/tunes.gd:773
 msgid "Replay or switch songs"
 msgstr "もう一度聴く・曲を変える"
 
@@ -5098,19 +5110,19 @@ msgstr "E   作業台を建てる"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "作業台が完成！そばで %s を押すとアップグレードを買える。"
 
-#: systems/camp/camp.gd:518
+#: systems/camp/camp.gd:523
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "ゴミ箱ができた。近づくと収納を空にできる。"
 
-#: systems/camp/camp.gd:529
+#: systems/camp/camp.gd:534
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（Lv %d）：アップグレード完了"
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:540
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（Lv %d）：%s にアップグレード（%s）"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:546
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "ゴミ箱をアップグレード：%s。ここではベールが %d%% で売れる。"
 
@@ -5123,7 +5135,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "ゴミ箱 レベル%d / %d"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
 
 #: systems/camp/hub_builds.gd:222
@@ -5354,7 +5366,7 @@ msgid "Want a bot that builds bots? Look under Base."
 msgstr "ロボットを作るロボットが欲しい？「基地」を見てね。"
 
 #: systems/glim/glim_guide.gd:471
-msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。"
 
 #: systems/glim/glim_guide.gd:484
@@ -5721,11 +5733,11 @@ msgstr "飛ぶ"
 msgid "Play"
 msgstr "あそぶ"
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1485 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "ロケットの準備ができていない"
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1561 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "無料"
 
@@ -6250,7 +6262,7 @@ msgstr "まず基地をレベル %d に再建しよう。"
 msgid "Not yet. Keep playing."
 msgstr "まだだよ。プレイを続けよう。"
 
-#: ui/bench_tiers.gd:144
+#: ui/bench_tiers.gd:147
 msgid "%s built. New workbench tab: %s"
 msgstr "%sを建造。作業台の新しいタブ：%s"
 
@@ -14887,18 +14899,6 @@ msgstr "最大コンボ。スコップが歌ってる。"
 msgid "Look at you go."
 msgstr "いい調子だね。"
 
-#: data/events.json:wren
-msgid "Request complete. Collect at the workbench."
-msgstr "依頼達成。作業台で受け取ろう。"
-
-#: data/events.json:wren
-msgid "Another request done. Your reward is waiting."
-msgstr "また依頼達成。報酬が待ってるよ。"
-
-#: data/events.json:wren
-msgid "Request done. The board's lit up green."
-msgstr "依頼完了。ボードが緑に光った。"
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
 msgstr "ロボットを自動製造。「ボットベイ → ファブリケーター」で起動・強化。予備資金を残して1台ずつ支払う。"
@@ -14944,8 +14944,8 @@ msgid "Auto-Scan"
 msgstr "オートスキャン"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself every few seconds."
-msgstr "Junoが数秒ごとに自分でスキャンする。"
+msgid "Juno scans by himself. Each level scans more often."
+msgstr "Junoが自分でスキャンする。レベルが上がるほど回数が増える。"
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -15358,8 +15358,8 @@ msgid "Build the Mk V Orbital drive"
 msgstr "Mk Vオービタルドライブを作る"
 
 #: data/goals.json:goals[home_drive_5].short
-msgid "Build the Mk V drive"
-msgstr "Mk Vドライブを作る"
+msgid "Build the Orbital drive"
+msgstr "オービタルドライブを作る"
 
 #: data/goals.json:goals[home_land_1].text
 msgid "Fly to another planet"
@@ -16068,13 +16068,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known he helped)"
+"— LM-1 (and WREN, who wants it known she helped)"
 msgstr ""
 "［30日目のメモの下に、明るいインクで新しい1行：］\n"
 "\n"
 "温めておいたよ。元気だよ。元気すぎるくらい。\n"
 "\n"
-"— LM-1（と、手伝ったことを知っておいてほしいWREN）"
+"— LM-1（と、手伝ったことを知っておいてほしい WREN）"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -16380,8 +16380,8 @@ msgid "Under Base. He lights the dark and finds missed trash."
 msgstr "「基地」の中。暗いところを照らして、見落としたゴミを見つけてくれる。"
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
-msgstr "まだ何かがきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。"
+msgid "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+msgstr "Junoがまだきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。"
 
 #: data/objectives.json:objectives[hex].text
 msgid "Clean the glowing hex"
@@ -16657,7 +16657,7 @@ msgid "Press bales. Your Haul Bug sells them."
 msgstr "ベールを作ろう。Haul Bugが売ってくれるよ。"
 
 #: data/planet_words.json:all
-msgid "Build the Request Board for paid jobs."
+msgid "Build the Requests Board for paid jobs."
 msgstr "依頼ボードを作って、報酬のある仕事を受けよう。"
 
 #: data/planet_words.json:all
@@ -16857,8 +16857,8 @@ msgid "Reinforced Frame"
 msgstr "強化フレーム"
 
 #: data/planets.json:verdance.hubs[gantry_works].piece.line
-msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
-msgstr "フレーム修理完了。ボットファブリケーターは作業台の「基地」にあります。"
+msgid "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots."
+msgstr "フレーム修理完了。ボットファブリケーター（作業台の「基地」）が新しいロボットを作る。"
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane still stands."
@@ -22046,7 +22046,7 @@ msgid "Adds a research desk. Study your finds to unlock new machines."
 msgstr "研究デスクを追加。見つけた物を研究して新しい機械を解放しよう。"
 
 #: data/workbench.json:tiers[3].name
-msgid "Workbench Mk IV: Request Board"
+msgid "Workbench Mk IV: Requests Board"
 msgstr "作業台Mk IV：依頼ボード"
 
 #: data/workbench.json:tiers[3].desc
@@ -25070,7 +25070,7 @@ msgid "Workbench, Requests tab. Do the job, then claim the pay there."
 msgstr "作業台の「依頼」タブ。仕事をすませたら、そこで報酬を受け取ろう。"
 
 #: data/planets/rime/route.json:objectives[rime_requests].hint
-msgid "At the workbench, add the Request Board in the Upgrades tab."
+msgid "At the workbench, add the Requests Board in the Upgrades tab."
 msgstr "作業台の「アップグレード」タブで依頼ボードを追加しよう。"
 
 #: data/planets/rime/route.json:objectives[rime_requests].lines
@@ -25977,6 +25977,85 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
 
+#~ msgid "The gold light leads to %s. Mint and pink lights are extras: gear and CD clues."
+#~ msgstr "金色の光は%sへの道しるべ。薄緑とピンクの光は寄り道：装備とCDのヒント。"
+
+#~ msgid "Frame repaired. New at the workbench under Base: the Bot Fabricator. It builds robots by itself."
+#~ msgstr "フレーム修理完了。作業台の「基地」に新登場：ボットファブリケーター。自分でロボットを作ってくれる。"
+
+#~ msgid "%s is awake. %s keeps cleaning when you fly on."
+#~ msgstr "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。"
+
+#~ msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
+#~ msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
+
+#~ msgid "Build the Mk V drive"
+#~ msgstr "Mk Vドライブを作る"
+
+#~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
+#~ msgstr "フレーム修理完了。ボットファブリケーターは作業台の「基地」にあります。"
+
+#~ msgid "There are rocket parts on both banks. Start on this side of the Wend."
+#~ msgstr "川の両岸にロケットの部品があるよ。まずはWend川のこちら側から。"
+
+#~ msgid "Build the Request Board for jobs while we clean."
+#~ msgstr "依頼ボードを作って、掃除しながら依頼をこなそう。"
+
+#~ msgid "Build the Request Board to earn cubes."
+#~ msgstr "依頼ボードを作ってキューブを稼ごう。"
+
+#~ msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
+#~ msgstr "依頼ボードを作れるようになったよ：作業台、アップグレードタブ、依頼ボード。"
+
+#~ msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#~ msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
+#~ msgstr "信号塔がCradle号の古い作業指示を拾えるようになったよ。作業台の依頼ボードにある。"
+
+#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+#~ msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
+
+#~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+#~ msgstr "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。"
+
+#~ msgid "Request complete. Collect at the workbench."
+#~ msgstr "依頼達成。作業台で受け取ろう。"
+
+#~ msgid "Another request done. Your reward is waiting."
+#~ msgstr "また依頼達成。報酬が待ってるよ。"
+
+#~ msgid "Request done. The board's lit up green."
+#~ msgstr "依頼完了。ボードが緑に光った。"
+
+#~ msgid "Juno scans by himself every few seconds."
+#~ msgstr "Junoが数秒ごとに自分でスキャンする。"
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known he helped)"
+#~ msgstr ""
+#~ "［30日目のメモの下に、明るいインクで新しい1行：］\n"
+#~ "\n"
+#~ "温めておいたよ。元気だよ。元気すぎるくらい。\n"
+#~ "\n"
+#~ "— LM-1（と、手伝ったことを知っておいてほしいWREN）"
+
+#~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+#~ msgstr "まだ何かがきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。"
+
+#~ msgid "Build the Request Board for paid jobs."
+#~ msgstr "依頼ボードを作って、報酬のある仕事を受けよう。"
+
+#~ msgid "Workbench Mk IV: Request Board"
+#~ msgstr "作業台Mk IV：依頼ボード"
+
+#~ msgid "At the workbench, add the Request Board in the Upgrades tab."
+#~ msgstr "作業台の「アップグレード」タブで依頼ボードを追加しよう。"
+
 #~ msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 #~ msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
@@ -26480,9 +26559,6 @@ msgstr "もう少し。何も落ちていないこの海がどう見えるか、
 
 #~ msgid "Flying costs nothing."
 #~ msgstr "飛ぶのにお金はかからない。"
-
-#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-#~ msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
 
 #~ msgid "BURIED PART  %s  ·  %.1f m"
 #~ msgstr "埋もれたパーツ  %s  ·  %.1f m"
@@ -27540,19 +27616,6 @@ msgstr "もう少し。何も落ちていないこの海がどう見えるか、
 
 #~ msgid "Clean Verdance to 25%"
 #~ msgstr "Verdanceを25%きれいにする"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known she helped)"
-#~ msgstr ""
-#~ "［30日目のメモの下に、明るいインクで新しい1行：］\n"
-#~ "\n"
-#~ "温めておいたよ。元気だよ。元気すぎるくらい。\n"
-#~ "\n"
-#~ "— LM-1（と、手伝ったことを知っておいてほしい WREN）"
 
 #~ msgid "Lumi, the Cradle can hear you! Testing your pod for the flight home."
 #~ msgstr "Lumi、Cradle号まで声が届いたよ！ 帰れるかどうか、ポッドをテストするね。"

@@ -511,7 +511,7 @@ msgid "Requires base level %d or research: %s."
 msgstr ""
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:545 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -792,7 +792,7 @@ msgid "Clear blocks near home to reach the bridge controls."
 msgstr ""
 
 #: planet/bellford/bellford.gd:356
-msgid "There are rocket parts on both banks. Start on this side of the Wend."
+msgid "There are rocket parts on both banks of the river. Start on this side of the Wend."
 msgstr ""
 
 #: planet/bellford/bellford.gd:358
@@ -1127,11 +1127,11 @@ msgstr ""
 msgid "E   Build here: %s  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:766 planet/sites/far_yard.gd:817
+#: planet/sites/far_yard.gd:760
 msgid "Built: %s. It belongs to this base."
 msgstr ""
 
-#: planet/sites/far_yard.gd:785
+#: planet/sites/far_yard.gd:792
 msgid "Building it needs %s."
 msgstr ""
 
@@ -1259,7 +1259,7 @@ msgid "Waking the %s needs %s."
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:416
-msgid "%s is awake. %s keeps cleaning when you fly on."
+msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:456
@@ -2468,11 +2468,11 @@ msgstr ""
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1281
+#: scenes/slice_orbit.gd:1283
 msgid "The radio is by the workbench now, out of the way."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1430 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1432 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -3068,7 +3068,7 @@ msgid "Add an arm at the Bot Bay. %s → %s per bot."
 msgstr ""
 
 #: story/launch_jobs.gd:255
-msgid "Build the Request Board for jobs while we clean."
+msgid "Build the Requests Board for jobs while we clean."
 msgstr ""
 
 #: story/objectives.gd:313
@@ -3169,6 +3169,10 @@ msgstr ""
 
 #: story/objectives.gd:860 story/vision_tvs.gd:396
 msgid "E   Tune in the old TV"
+msgstr ""
+
+#: story/objectives.gd:925
+msgid "Keepsake nearby: %s. %s"
 msgstr ""
 
 #: story/objectives.gd:970
@@ -3276,7 +3280,7 @@ msgid "Sell full bales to pay for the Orbital drive."
 msgstr ""
 
 #: story/objectives.gd:1238
-msgid "Build the Request Board to earn cubes."
+msgid "Build the Requests Board to earn cubes."
 msgstr ""
 
 #: story/objectives.gd:1243 systems/glim/glim_guide.gd:776
@@ -3443,7 +3447,7 @@ msgid "%d m"
 msgstr ""
 
 #: story/objectives.gd:4460
-msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
+msgid "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues."
 msgstr ""
 
 #: story/objectives.gd:4499
@@ -3686,35 +3690,35 @@ msgstr ""
 msgid "CD"
 msgstr ""
 
-#: story/wren.gd:91
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr ""
 
-#: story/wren.gd:93
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr ""
 
-#: story/wren.gd:95
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr ""
 
-#: story/wren.gd:97
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr ""
 
-#: story/wren.gd:191
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr ""
 
-#: story/wren.gd:194
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr ""
 
-#: story/wren.gd:350
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:359
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -3746,11 +3750,15 @@ msgstr ""
 msgid "Wilderness: %s."
 msgstr ""
 
-#: systems/bloom.gd:313
+#: systems/bloom.gd:325 tools/ui_audit_run.gd:415
+msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
+msgstr ""
+
+#: systems/bloom.gd:328
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr ""
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:349
 msgid "Verdance Bloom: %s. %s"
 msgstr ""
 
@@ -3868,43 +3876,43 @@ msgstr ""
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr ""
 
-#: systems/contracts.gd:408
-msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
+#: systems/contracts.gd:406
+msgid "You can build the Requests Board now: workbench, Upgrades tab."
 msgstr ""
 
-#: systems/contracts.gd:417
-msgid "New at the workbench: the Requests board. Small jobs, real rewards."
+#: systems/contracts.gd:419
+msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench."
 msgstr ""
 
-#: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
+#: systems/contracts.gd:421
+msgid "New at the workbench: the Requests Board. Small jobs, real rewards."
 msgstr ""
 
-#: systems/contracts.gd:525
+#: systems/contracts.gd:526
 msgid "Request done: %s."
 msgstr ""
 
-#: systems/contracts.gd:570
+#: systems/contracts.gd:571
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr ""
 
-#: systems/contracts.gd:573
+#: systems/contracts.gd:574
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr ""
 
-#: systems/contracts.gd:577 systems/contracts.gd:596
+#: systems/contracts.gd:578 systems/contracts.gd:597
 msgid "Requests reward: %s."
 msgstr ""
 
-#: systems/contracts.gd:604
+#: systems/contracts.gd:605
 msgid "Unknown item"
 msgstr ""
 
-#: systems/contracts.gd:617
+#: systems/contracts.gd:618
 msgid "Unlocks after %d requests"
 msgstr ""
 
-#: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
+#: systems/contracts.gd:619 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:869
 msgid "Locked"
@@ -4293,43 +4301,43 @@ msgstr ""
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr ""
 
-#: systems/homeward_director.gd:573
+#: systems/homeward_director.gd:574
 msgid "Codex  [%s]"
 msgstr ""
 
-#: systems/homeward_director.gd:610
+#: systems/homeward_director.gd:611
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:666
+#: systems/homeward_director.gd:667
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:749
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:750
+#: systems/homeward_director.gd:751
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:834
+#: systems/homeward_director.gd:835
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:837
+#: systems/homeward_director.gd:838
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1107
+#: systems/homeward_director.gd:1108
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1128
+#: systems/homeward_director.gd:1129
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
@@ -5014,11 +5022,15 @@ msgstr ""
 msgid "%s by %s"
 msgstr ""
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:771
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr ""
 
-#: systems/tunes.gd:770
+#: systems/tunes.gd:772
+msgid "A song from before the disaster!"
+msgstr ""
+
+#: systems/tunes.gd:773
 msgid "Replay or switch songs"
 msgstr ""
 
@@ -5054,19 +5066,19 @@ msgstr ""
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr ""
 
-#: systems/camp/camp.gd:518
+#: systems/camp/camp.gd:523
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr ""
 
-#: systems/camp/camp.gd:529
+#: systems/camp/camp.gd:534
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr ""
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:540
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr ""
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:546
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr ""
 
@@ -5079,7 +5091,7 @@ msgid "Trash bin, level %d of %d"
 msgstr ""
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 msgstr ""
 
 #: systems/camp/hub_builds.gd:222
@@ -5310,7 +5322,7 @@ msgid "Want a bot that builds bots? Look under Base."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:471
-msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
+msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:484
@@ -5677,11 +5689,11 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1485 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr ""
 
-#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1561 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr ""
 
@@ -6207,7 +6219,7 @@ msgstr ""
 msgid "Not yet. Keep playing."
 msgstr ""
 
-#: ui/bench_tiers.gd:144
+#: ui/bench_tiers.gd:147
 msgid "%s built. New workbench tab: %s"
 msgstr ""
 
@@ -14758,18 +14770,6 @@ msgstr ""
 msgid "Look at you go."
 msgstr ""
 
-#: data/events.json:wren
-msgid "Request complete. Collect at the workbench."
-msgstr ""
-
-#: data/events.json:wren
-msgid "Another request done. Your reward is waiting."
-msgstr ""
-
-#: data/events.json:wren
-msgid "Request done. The board's lit up green."
-msgstr ""
-
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
 msgstr ""
@@ -14815,7 +14815,7 @@ msgid "Auto-Scan"
 msgstr ""
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself every few seconds."
+msgid "Juno scans by himself. Each level scans more often."
 msgstr ""
 
 #: data/glim.json:tracks[magnet].name
@@ -15229,7 +15229,7 @@ msgid "Build the Mk V Orbital drive"
 msgstr ""
 
 #: data/goals.json:goals[home_drive_5].short
-msgid "Build the Mk V drive"
+msgid "Build the Orbital drive"
 msgstr ""
 
 #: data/goals.json:goals[home_land_1].text
@@ -15879,7 +15879,7 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known he helped)"
+"— LM-1 (and WREN, who wants it known she helped)"
 msgstr ""
 
 #: data/homeward.json:docs.anvil_arrive.header
@@ -16167,7 +16167,7 @@ msgid "Under Base. He lights the dark and finds missed trash."
 msgstr ""
 
 #: data/objectives.json:objectives[glim].lines
-msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+msgid "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 msgstr ""
 
 #: data/objectives.json:objectives[hex].text
@@ -16444,7 +16444,7 @@ msgid "Press bales. Your Haul Bug sells them."
 msgstr ""
 
 #: data/planet_words.json:all
-msgid "Build the Request Board for paid jobs."
+msgid "Build the Requests Board for paid jobs."
 msgstr ""
 
 #: data/planet_words.json:all
@@ -16644,7 +16644,7 @@ msgid "Reinforced Frame"
 msgstr ""
 
 #: data/planets.json:verdance.hubs[gantry_works].piece.line
-msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
+msgid "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
@@ -21730,7 +21730,7 @@ msgid "Adds a research desk. Study your finds to unlock new machines."
 msgstr ""
 
 #: data/workbench.json:tiers[3].name
-msgid "Workbench Mk IV: Request Board"
+msgid "Workbench Mk IV: Requests Board"
 msgstr ""
 
 #: data/workbench.json:tiers[3].desc
@@ -24754,7 +24754,7 @@ msgid "Workbench, Requests tab. Do the job, then claim the pay there."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_requests].hint
-msgid "At the workbench, add the Request Board in the Upgrades tab."
+msgid "At the workbench, add the Requests Board in the Upgrades tab."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_requests].lines

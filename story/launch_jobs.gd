@@ -252,7 +252,7 @@ static func funded(world: Node, id: String, cost: Dictionary, bench: bool, bay: 
 	if bench and can_build_board(world):
 		var price := BenchTiers.next_cost()
 		if spare(cost, price):
-			return {"upgrade_cost": price, "why": TranslationServer.translate("Build the Request Board for jobs while we clean."), "bench": "bench_tier"}
+			return {"upgrade_cost": price, "why": TranslationServer.translate("Build the Requests Board for jobs while we clean."), "bench": "bench_tier"}
 	if not at_bay:
 		return {}
 	# A shared upgrade has value across all six bases. Offer one tier per

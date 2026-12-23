@@ -412,7 +412,7 @@ func _screens_pass() -> void:
 	if _want("command"):
 		await _command_pass()
 	if _want("toasts") and hud:  # the longest things the corner says, two at once
-		for t: String in [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"], FreePlay.limit_line(0)]:
+		for t: String in [TranslationServer.translate("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.") % ["Lantern Court", "Garden Row"], FreePlay.limit_line(0), TranslationServer.translate("Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave.") % 1]:
 			EventBus.toast.emit(t, "story")
 		await _wait_s(1.0)
 		await _each_size("toasts", func(cfg: String) -> void: _audit(cfg, "toasts", [hud], false))
