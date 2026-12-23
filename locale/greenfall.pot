@@ -2391,15 +2391,23 @@ msgstr ""
 msgid "CRADLE: Holding orbit. We'll wait for you, little robot."
 msgstr ""
 
-#: story/cradle_answers.gd:110
+#: story/cradle_answers.gd:26
+msgid "CRADLE: Landing denied. Your work out there is not done."
+msgstr ""
+
+#: story/cradle_answers.gd:27
+msgid "You've been out there. You know what's left to do."
+msgstr ""
+
+#: story/cradle_answers.gd:128
 msgid "Cradle Returns  ·  the ark answers"
 msgstr ""
 
-#: story/cradle_answers.gd:135
+#: story/cradle_answers.gd:153
 msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
 msgstr ""
 
-#: story/cradle_answers.gd:136
+#: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr ""
 

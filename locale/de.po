@@ -2396,15 +2396,23 @@ msgstr "Dann bauen wir eine Rakete und fliegen den letzten Samen nach Hause."
 msgid "CRADLE: Holding orbit. We'll wait for you, little robot."
 msgstr "CRADLE: Wir bleiben im Orbit. Wir warten auf dich, kleiner Roboter."
 
-#: story/cradle_answers.gd:110
+#: story/cradle_answers.gd:26
+msgid "CRADLE: Landing denied. Your work out there is not done."
+msgstr "CRADLE: Landung verweigert. Deine Arbeit da draußen ist noch nicht getan."
+
+#: story/cradle_answers.gd:27
+msgid "You've been out there. You know what's left to do."
+msgstr "Du warst da draußen. Du weißt, was noch zu tun ist."
+
+#: story/cradle_answers.gd:128
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "Cradle-Rückkehr  ·  die Arche antwortet"
 
-#: story/cradle_answers.gd:135
+#: story/cradle_answers.gd:153
 msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
 msgstr "Die Cradle hält ihre Umlaufbahn. Auf der Sonnensystemkarte ({open_globe}) siehst du, welche Welten dich noch brauchen."
 
-#: story/cradle_answers.gd:136
+#: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Die Cradle hält ihre Umlaufbahn. Stelle das ganze System wieder her: Die Sonnensystemkarte ist im Hologramm ({open_globe}). Baue den Mk-V-Orbitalantrieb, um Ochre und Tidewell zu erreichen."
 
