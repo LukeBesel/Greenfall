@@ -597,7 +597,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		OchreExcavator.truck_detail(site, t2, kit_state(stage), 2)
 	# Hub builds.
 	if stage >= 2:
-		_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0, stage, 51, 1.55)  # the hero: site office
+		_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
 		_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
 		if variant == "" or start:
 			_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
