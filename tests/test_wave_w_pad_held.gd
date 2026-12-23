@@ -97,6 +97,23 @@ func test_a_dpad_held_from_play_leaves_the_first_button() -> void:
 	assert_gt(_at(), 2, "a press made on the screen repeats")
 
 
+func test_a_dpad_tap_does_not_wake_the_stick_held_from_walking() -> void:
+	_stick(1.0)
+	await _wait(0.45)
+	_open()
+	await _wait(0.1)
+	_dpad(true)
+	await _wait(0.05)
+	_dpad(false)
+	await _wait(0.6)
+	assert_eq(_at(), 1, "one tap, one step")
+	_stick(0.0)
+	await _wait(0.05)
+	_dpad(true)
+	await _wait(0.7)
+	assert_gt(_at(), 3, "with the stick let go the d-pad repeats")
+
+
 func test_a_held_push_goes_on_when_the_focus_is_gone_for_a_moment() -> void:
 	_open()
 	_stick(1.0)

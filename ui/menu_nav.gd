@@ -98,7 +98,8 @@ func _input(event: InputEvent) -> void:
 		if d != "":
 			if jb.pressed:
 				_pad_dir = d
-				_from_play = false
+				if _stick_dir == "":  # a stick still pushed from walking goes on being left out
+					_from_play = false
 				_next_ms = Time.get_ticks_msec() + int(FIRST_REPEAT * 1000.0)
 			elif d == _pad_dir:
 				_pad_dir = ""
