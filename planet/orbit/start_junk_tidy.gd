@@ -88,10 +88,13 @@ func _queue(c: int) -> void:
 func _process(_dt: float) -> void:
 	if not _ready_to_run:
 		return
+	var share: int = FrameShare.take(&"tidy", 2000) if not _q.is_empty() else 2000
+	if share == 0:
+		return
 	var t0: int = Time.get_ticks_usec()
 	var did: bool = not _q.is_empty()
 	var n: int = 0
-	while not _q.is_empty() and not BuildBudget.slice_over(t0, 2000, n):
+	while not _q.is_empty() and not BuildBudget.slice_over(t0, share, n):
 		n += 1
 		var c: int = _q.pop_front()
 		_queued.erase(c)
@@ -99,6 +102,7 @@ func _process(_dt: float) -> void:
 		tidy_cell(c)
 		worst_ms = maxf(worst_ms, (Time.get_ticks_usec() - t1) / 1000.0)
 	if did:
+		FrameShare.used(&"tidy", Time.get_ticks_usec() - t0)
 		Hitch.mark("start junk tidy", t0 if Hitch.on else 0)
 	if _q.is_empty() and not _healed:
 		_healed = true
@@ -113,7 +117,7 @@ func tidy_cell(c: int) -> int:
 	var f: SphereField = g.field
 	if f.materialized[c] == 0 or f.hex_clean[c] == 1:
 		return 0
-	var r: Array = f.relocate_blocked(c, hl.covered)
+	var r: Array = f.relocate_blocked(c, hl.covered if hl.anything_in(c) else Callable())
 	var n: int = (r[0] as PackedInt32Array).size() + (r[1] as PackedInt32Array).size()
 	if n == 0:
 		return 0

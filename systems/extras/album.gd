@@ -210,6 +210,12 @@ func _thriving_share() -> float:
 	if hl.sparse:  # [orbE] the globe: only tracked cells have levels, so count those (same result;
 		# the full pass walked all 164k-655k cells every 3 s, a ~270 ms hitch on Anvil). The land
 		# count changes only with hub ground: refreshed every 30 s over the packed arrays.
+		for h: Variant in hl.levels:
+			var hi: int = int(h)
+			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
+				thr += 1
+		if thr == 0:
+			return 0.0  # most of a game: the land need not be counted
 		var now: int = Time.get_ticks_msec()
 		if now >= _land_next_ms:
 			_land_next_ms = now + 30000
@@ -220,10 +226,6 @@ func _thriving_share() -> float:
 				if wat[h] == 0 and hub[h] == 0:
 					_land_n += 1
 		land = _land_n
-		for h: Variant in hl.levels:
-			var hi: int = int(h)
-			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
-				thr += 1
 		return float(thr) / float(land) if land > 0 else 0.0
 	for h: int in f.hex_count():
 		if f.is_water(h) or f.hex_hub[h] != 0:

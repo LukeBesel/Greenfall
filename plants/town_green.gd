@@ -828,8 +828,14 @@ func _process(delta: float) -> void:
 	var loading: bool = BuildBudget.active() and BuildBudget.current.play_slice_us == 0
 	var filling: bool = not _filled
 	var budget: int = maxi(LOAD_BUDGET_US if loading else (FILL_BUDGET_US if filling else BUDGET_US), rush_us)
-	_drain(t0 + budget)
+	if not _has_work():
+		budget = 0
+	elif not loading and rush_us == 0:
+		budget = FrameShare.take(&"town green", budget)
+	if budget > 0:
+		_drain(t0 + budget)
 	var used: int = Time.get_ticks_usec() - t0
+	FrameShare.used(&"town green", used)
 	var stat: String = "load_us_max" if loading else ("fill_us_max" if filling else "build_us_max")
 	stats[stat] = maxi(int(stats.get(stat, 0)), used)
 	if filling and is_finite(_lumi.x) and _todo.is_empty() and _dirty_cells.is_empty() and _ref_i >= _ref_q.size() and _near_planned():
@@ -980,6 +986,10 @@ func _block_stage(b: Block) -> float:
 				best = maxf(best, (_blocks[int(nb)] as Block).st)
 		return best
 	return CellVerdure.stage_of(sum / float(n))
+
+
+func _has_work() -> bool:
+	return _ref_i < _ref_q.size() or not _dirty_cells.is_empty() or not _todo.is_empty() or _plan_i < _plan_order.size()
 
 
 func _drain(deadline: int) -> void:

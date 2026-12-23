@@ -28,6 +28,7 @@ const COLLIDE_M: float = 70.0
 const REBUILD_M: float = 45.0
 const HUB_CLEAR_M: float = 345.0
 const CELLS_PER_FRAME: int = 600
+const DECIDE_US: int = 4000  # and at most this long
 
 ## Archetypes: [name, width (along X), depth (Z), floors, style].
 const ARCH: Array = [
@@ -455,9 +456,32 @@ func _decide(c: int) -> Array:
 			continue  # the neighbour is the one that yields
 		for e: Array in solid:
 			for t: Array in theirs:
-				if rect_gap(e[1], e[2], t[1], t[2]) < MIN_GAP_M:
+				if closer_than(e[1], e[2], t[1], t[2], MIN_GAP_M):
 					return mine.filter(func(x: Array) -> bool: return int(x[0]) == K_TRACK)  # the road stays
 	return mine
+
+
+## Whether rect_gap is under `gap`, without measuring it for two that stand well apart: a circle
+## round each footprint is farther than that in both ground planes.
+static func closer_than(a_xf: Transform3D, a_size: Vector2, b_xf: Transform3D, b_size: Vector2, gap: float) -> bool:
+	var d: Vector3 = b_xf.origin - a_xf.origin
+	var reach: float = gap + (a_size.length() + b_size.length()) * 0.5
+	for b: Basis in [a_xf.basis, b_xf.basis]:
+		if Vector2(d.dot(b.x.normalized()), d.dot(b.z.normalized())).length_squared() < reach * reach:
+			return rect_gap(a_xf, a_size, b_xf, b_size) < gap
+	return false
+
+
+## Points round the edge of a footprint of half size 1: 11 on each side.
+static var _edge: PackedVector2Array = _edge_points()
+
+
+static func _edge_points() -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for k: int in 44:
+		var t: float = float(k % 11) / 10.0 * 2.0 - 1.0
+		out.append([Vector2(t, -1.0), Vector2(t, 1.0), Vector2(-1.0, t), Vector2(1.0, t)][k / 11])
+	return out
 
 
 ## Gap in metres between two footprints (Transform3D on the ground, size x by z), 0 when they
@@ -471,12 +495,12 @@ static func rect_gap(a_xf: Transform3D, a_size: Vector2, b_xf: Transform3D, b_si
 		var ohs: Vector2 = (pair[3] as Vector2) * 0.5
 		var ox: Vector3 = oxf.basis.x.normalized()
 		var oz: Vector3 = oxf.basis.z.normalized()
-		for k: int in 44:
-			var t: float = float(k % 11) / 10.0 * 2.0 - 1.0
-			var lp: Vector2 = [Vector2(t * hs.x, -hs.y), Vector2(t * hs.x, hs.y), Vector2(-hs.x, t * hs.y), Vector2(hs.x, t * hs.y)][int(k / 11.0)]
-			var w: Vector3 = pxf.origin + pxf.basis.x.normalized() * lp.x + pxf.basis.z.normalized() * lp.y - oxf.origin
-			var ex := Vector2(maxf(absf(w.dot(ox)) - ohs.x, 0.0), maxf(absf(w.dot(oz)) - ohs.y, 0.0))
-			best = minf(best, ex.length())
+		var px: Vector3 = pxf.basis.x.normalized() * hs.x
+		var pz: Vector3 = pxf.basis.z.normalized() * hs.y
+		var from: Vector3 = pxf.origin - oxf.origin
+		for e: Vector2 in _edge:
+			var w: Vector3 = from + px * e.x + pz * e.y
+			best = minf(best, Vector2(maxf(absf(w.dot(ox)) - ohs.x, 0.0), maxf(absf(w.dot(oz)) - ohs.y, 0.0)).length())
 	return best
 
 
@@ -656,6 +680,9 @@ func _process(_delta: float) -> void:
 		return
 	var pos: Vector3 = focus.global_position
 	if _pending_at < _pending.size():
+		var share: int = FrameShare.take(&"hinterland", DECIDE_US)
+		if share == 0:
+			return
 		var t0: int = Time.get_ticks_usec()
 		var end: int = mini(_pending.size(), _pending_at + CELLS_PER_FRAME)
 		for i: int in range(_pending_at, end):
@@ -665,7 +692,7 @@ func _process(_delta: float) -> void:
 				_decided[c] = lst
 				stats["cells"] += 1
 				_register(c, lst)
-			if Time.get_ticks_usec() - t0 > 4000:
+			if Time.get_ticks_usec() - t0 > share:
 				end = i + 1
 				break
 		_pending_at = end
@@ -680,6 +707,7 @@ func _process(_delta: float) -> void:
 			var h: int = Hitch.t()
 			_rebuild(pos)
 			Hitch.mark("hinterland rebuild", h)
+		FrameShare.used(&"hinterland", Time.get_ticks_usec() - t0)
 		return
 	if _last_pos == Vector3.INF or pos.distance_to(_last_pos) > REBUILD_M:
 		_last_pos = pos
