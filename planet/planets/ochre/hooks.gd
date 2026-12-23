@@ -14,7 +14,7 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	var line := OchreLampLine.new()
 	line.land = land
 	host.add_child(line)
-	if DevHooks.has("ochre-switch") or DevHooks.has("ochre-lamp-walk") or DevHooks.has("ochre-lamp-shots"):
+	if DevHooks.has("ochre-switch") or DevHooks.has("ochre-lamp-walk") or DevHooks.has("ochre-lamp-shots") or DevHooks.has("ochre-haul") or DevHooks.has("ochre-haul-shots"):
 		var dev: Node = (load("res://tools/ochre_switch_preview.gd") as GDScript).new()
 		dev.set("line", line)
 		host.add_child(dev)

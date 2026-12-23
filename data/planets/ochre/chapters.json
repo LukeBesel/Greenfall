@@ -65,6 +65,13 @@
       "done": "Every road on Ochre is lit. Nobody gets lost here again."
     },
     {
+      "id": "last_order",
+      "title": "The last order",
+      "starts_at": "ochre_haul_call",
+      "line": "Somebody saw the lights, Lumi. He is calling from the truck stop.",
+      "done": "Load 42 is delivered. OH-7 has a garden, and no more orders."
+    },
+    {
       "id": "whole_pit",
       "title": "The whole pit",
       "starts_at": "ochre_pct_20",
