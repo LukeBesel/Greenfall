@@ -17,7 +17,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 **The charger's contact is loose, and that spoils measurements.** Windows' own log shows the power changing 16 to 60 times a minute, all day. While the screen is off, Windows also goes into standby and back each time: 585 times between 15:00 and 15:50.
 
 - **Correction to the robot test and the first starts below:** the run with 1,000 robots was in standby 91 times, 72 of its 409 seconds. So its averages come out too low, and its longest frames of 1 to 3 s may be the standby and not the game. The frames of over 20 s and of 38 s are not explained by it: no single standby lasted longer than 3.3 s.
-- **Also the speed test of job 0** (418a4040f): the screen was on, so there was no standby, but the power changed 175 times between 11:40 and 11:54. What that did to the 24.6 frames a second is unknown.
+- **Also the speed test of job 0** (418a4040f): the screen was on, so there was no standby, but the power changed 175 times between 11:40 and 11:54. The longest frame of that test was 196 ms, so no stall is in the 24.6 frames a second.
 - What is not affected: whether a start reaches play, and whether all robots are there after Continue.
 - The robot test, the first starts and the speed test get repeated when the charger holds and the screen stays on. Only a person at the laptop can see to that. I change no power settings.
 
@@ -97,13 +97,26 @@ No gain to be seen from sun shadow, FXAA, fog, decals, lamps, particles and near
 
 ### Where to pick up
 
-Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
+Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first. State on 23 December, 16:05, with the job numbers of 4d873be9:
 
-- Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
-- The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
-- Done on 3876a68a: jobs 0 (the real Windows build) and 4 (opening film).
-- The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), `team/playtest-saves` (job 6), and playing Planet 1 by hand (job 4, on 3da44a1a).
-- **For the lead: the laptop cannot open pull requests yet**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text here. Please open them from the branches.
+| Job | State |
+|---|---|
+| 0 newest version | 418a4040f measured by hand (below). 4d873be9 is being built; its times and the first ten minutes by hand need an unlocked screen |
+| 1 timed first game | Not begun, needs an unlocked screen. The helpers keep story details in separate files, so that it is still played like a new person |
+| 2 saves | Pushed. One more test turn has run and one is in line. Two real windows need an unlocked screen |
+| 3 loading | In progress on the laptop, 10 of 336 tests failed at the last run, 3 of them unexplained. The branch gets pushed today, marked "in progress" |
+| 4 frame rate | List of costs pushed. Fixes for the graphics chip are written, their measurement is next in line |
+| 5 sled and boost | Pushed, 15 faults fixed. The tests after merging 4d873be9 are in line |
+| 6 Sled Post | Pushed, tests in line |
+| 8 windows, screens; 15 forced closes; 18 languages; 24 hitches branch | Being worked on by helpers |
+| 16 robots, 17 first starts | Half done, see below. To be repeated once the charger holds |
+| 23 whole test suite | In line behind everything else, runs overnight in pieces |
+| 7, 9 to 13, 19 to 22 | By hand, need an unlocked screen |
+| 14 one hour, 25 smooth for hours | Need a charger that holds |
+
+Besides these jobs, smaller bugs in other parts of the game were found by reading and fixed, each with a test: about 100 small commits in 18 sets. They are being reviewed by a second helper and get tested together on 4d873be9. Only what passes gets pushed, one small branch per bug.
+
+**For the lead: the laptop cannot open pull requests**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text into `docs/playtest`. Please open them from the branches.
 
 ### Ready for a pull request
 
@@ -111,8 +124,7 @@ This laptop cannot open pull requests, so please open them from here. The base i
 
 | Job | Branch | Commit | Text | Still open |
 |---|---|---|---|---|
-| 1, Windows build script | `team/playtest-windows-build` | ec70c754 | [pr_windows_build.md](playtest/pr_windows_build.md) | Played by hand: not yet. Run on a real Mac: no |
-| 6, saves with two windows | `team/playtest-saves` | 1a8f5f46 | [pr_saves.md](playtest/pr_saves.md) | Both points of the code review are fixed. 48 more test files are running now, then two real windows. **Please wait for those two results** |
+| 2, saves with two windows | `team/playtest-saves` | 1a8f5f46 | [pr_saves.md](playtest/pr_saves.md) | Both points of the code review are fixed. 48 more test files are running now, then two real windows. **Please wait for those two results** |
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
