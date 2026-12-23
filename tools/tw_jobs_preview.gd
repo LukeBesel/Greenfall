@@ -1,6 +1,7 @@
 extends Node
 ## Dev: walks the islands' own jobs (planet/planets/tidewell/island_jobs.gd) without playing up to
-## them. Added to the world by `--tw-jobs[=DIR]`; DIR (absolute) gets pictures of each job. Flies to
+## them. Added to the world by `--tw-jobs[=DIR]`; DIR (absolute) gets pictures of each job's
+## first spots and leaves out the rest. Flies to
 ## each island with a job (`--tw-jobs-at=SITE`: only that one), sets the steps before the job done,
 ## then follows the card's marker spot by spot: clears a hex in the way, stands Lumi there, presses E.
 ##   godot --headless --path . -- --fresh --save-dir=tw_jobs --planet-start=tidewell \
@@ -57,7 +58,8 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 	var pad: Vector3 = hp.sm.pad_xf(site).origin
 	var last: Vector3 = pad
 	var walk: float = 0.0
-	for turn: int in 60:
+	var turns: int = 60 if DevHooks.get_s("tw-jobs", "1") == "1" else 4  # pictures: the first few spots only
+	for turn: int in turns:
 		var at: Dictionary = hp.job_focus()
 		if at.is_empty():
 			break
@@ -66,7 +68,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		walk += last.distance_to(pos)
 		last = pos
 		if turn == 0:
-			_say("%s: the card says '%s'" % [name_, card.current().get("desc", "")], str(card.current().get("desc", "")) == str(at["text"]))
+			_say("%s: the card says '%s'" % [name_, card.current().get("desc", "")], str(at["text"]).begins_with(str(card.current().get("desc", "?"))))
 			var marker: Variant = card.waypoint_target()
 			_say("%s: the marker stands on the spot" % name_, marker is Vector3 and (marker as Vector3).distance_to(pos) < 1.0)
 		if at.has("hex"):
@@ -82,7 +84,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		var side: Vector3 = (pad - pos).slide(up).normalized()
 		lumi.global_position = pos + side * FREE_M + up * 0.3
 		await _seconds(0.8)
-		if turn < 2:
+		if turn < 4:
 			var use: Interactables = _world.get("interactables") as Interactables
 			print("[tw-jobs]   %s | %s" % [at["text"], use.prompt(lumi.global_position)])
 			await _picture("%s_%d_before" % [name_, turn], pos)
@@ -94,7 +96,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 				await _picture("%s_page" % name_, pos)
 			viewer.close_doc()
 			await _seconds(0.5)
-		if turn < 2 or HubPlan.job_count(site, job).x == asked.y:
+		if turn < 4 or HubPlan.job_count(site, job).x == asked.y:
 			await _seconds(1.0)
 			await _picture("%s_%d_after" % [name_, turn], pos)
 		var now: Dictionary = hp.job_focus()
@@ -102,6 +104,8 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 			_say("%s: E at %s did something" % [name_, str(at)], false)
 			return
 	print("[tw-jobs]   %s: %.0f m from spot to spot" % [name_, walk])
+	if turns < 60:
+		return
 	_say("%s: finished, next is '%s'" % [name_, hp.current_step(site).get("do", "")], HubPlan.job_count(site, job).x == asked.y and hp.current_step(site).get("do") != "job")
 
 

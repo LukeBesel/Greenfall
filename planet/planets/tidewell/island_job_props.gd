@@ -87,11 +87,11 @@ static func _coral(b: KitMesh.Builder, index: int, alive: bool) -> void:
 	rng.seed = 700 + index  # the same head before and after
 	var main: String = LIVE_CORAL[index % LIVE_CORAL.size()] if alive else BLEACHED[0]
 	var second: String = LIVE_CORAL[(index * 3 + 1) % LIVE_CORAL.size()] if alive else BLEACHED[1]
-	b.add(second, KitMesh.pebble(index % 4), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1.15, 0.4, 0.95)), Vector3(0, 0.12, 0)))
+	b.add(second, KitMesh.pebble(index % 4), Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1.0, 0.62, 0.9)), Vector3(0, 0.15, 0)))
 	b.add(main, KitMesh.pebble((index + 1) % 4), Transform3D(Basis().scaled(Vector3(0.5, 0.42, 0.5)), Vector3(0.45, 0.5, -0.3)))
-	for k: int in 4:
-		var foot := Vector3(rng.randf_range(-0.7, 0.4), 0.35, rng.randf_range(-0.5, 0.6))
-		_branch(b, foot, Vector3(rng.randf_range(-0.4, 0.4), 1.0, rng.randf_range(-0.4, 0.4)).normalized(), 0.45, 0.075, 2, rng, main)
+	for k: int in 6:
+		var foot := Vector3(rng.randf_range(-0.7, 0.4), 0.5, rng.randf_range(-0.5, 0.6))
+		_branch(b, foot, Vector3(rng.randf_range(-0.4, 0.4), 1.0, rng.randf_range(-0.4, 0.4)).normalized(), 0.5, 0.1, 2, rng, main)
 	for k: int in 3:
 		var tube := Vector3(rng.randf_range(-0.9, 0.9), 0.1, rng.randf_range(-0.8, 0.8))
 		b.cyl(second, 0.09, rng.randf_range(0.4, 0.8), Transform3D(Basis(Vector3.FORWARD, rng.randf_range(-0.25, 0.25)), tube), 0.03, 10)
@@ -108,7 +108,7 @@ static func _branch(b: KitMesh.Builder, from: Vector3, dir: Vector3, length: flo
 		_branch(b, tip, next, length * 0.72, r * 0.78, depth - 1, rng, key)
 
 
-## The ghost net over a coral head: a sagging dome of the sea's own net shader. Named, so that the
+## The ghost net over a coral head: a sagging dome (coral_net.gdshader). Named, so that the
 ## job can lift it off.
 static func _net() -> MeshInstance3D:
 	const RINGS: int = 7
@@ -121,7 +121,7 @@ static func _net() -> MeshInstance3D:
 			var a: float = TAU * k / SIDES
 			var sag: float = 1.0 + 0.1 * sin(a * 3.0 + 0.7) * out
 			st.set_uv(Vector2(0.5 + cos(a) * out * 0.42, 0.5 + sin(a) * out * 0.42))
-			st.add_vertex(Vector3(cos(a) * out * NET_R * sag, 1.55 * (1.0 - out * out) * (1.0 + 0.12 * sin(a * 4.0)) + 0.04, sin(a) * out * NET_R * sag))
+			st.add_vertex(Vector3(cos(a) * out * NET_R * sag, 1.95 * (1.0 - out * out) * (1.0 + 0.12 * sin(a * 4.0)) + 0.04, sin(a) * out * NET_R * sag))
 	for ring: int in RINGS:
 		for k: int in SIDES:
 			var a0: int = ring * SIDES + k
@@ -130,7 +130,7 @@ static func _net() -> MeshInstance3D:
 				st.add_index(v)
 	st.generate_normals()
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://planet/planets/tidewell/net.gdshader")
+	mat.shader = load("res://planet/planets/tidewell/coral_net.gdshader")
 	var net := MeshInstance3D.new()
 	net.name = "Net"
 	net.mesh = st.commit()

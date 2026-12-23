@@ -1690,6 +1690,9 @@ func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
 	return def
 
 
+static var _count_tail := RegEx.create_from_string("\\s*[:：]\\s*\\d+ / \\d+$")  # ": 3 / 8" at the end of a line
+
+
 ## [v13goals] Far-bases helper: "Wake base N of 6" said nothing while its hexes were cleaned. On a
 ## wake step, standing at that far base before it is woken: {text, have, need} of the base's current
 ## step (HubPurpose.step_text: "Dig the landmark out. Clean hexes here: 3 / 8", the outpost, the
@@ -1754,7 +1757,8 @@ func _far_step(def: Dictionary) -> Dictionary:
 	if st["do"] == "job":  # the marker goes from spot to spot; a hex in the way is cleared first
 		var spot := hp.job_focus()
 		var in_way := spot.has("hex")
-		return {"text": str(spot.get("text", txt)), "outpost": spot,
+		var said := _count_tail.sub(str(spot.get("text", txt)), "")  # the bar has the count
+		return {"text": said, "outpost": spot,
 			"have": int(spot["have"] if in_way else st["have"]), "need": int(spot["need"] if in_way else st["need"])}
 	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
 		return {"text": txt}
