@@ -25,9 +25,23 @@ uniform float strata = 1.0;
 uniform float ripple = 0.6;
 uniform vec3 ember_col = vec3(1.0, 0.32, 0.08);
 uniform float ember = 0.0;      // glowing cracks in slag (fades as restored)
+// [anvil-look] A site on the globe stands at any tilt, so its ground is worked out in the site's
+// own frame (the kit sets site_inv: world to site, +Y up). Identity = world space (the flat field).
+uniform mat4 site_inv = mat4(1.0);
+// A works' own ground (site_zone 1): soot and clinker round the works out to about works_r, the
+// rust plain beyond, pale ash combed into drifts by the wind. Cleaning lifts the soot.
+uniform float site_zone = 0.0;
+uniform float works_r = 30.0;
+uniform vec2 site_shift = vec2(0.0);   // per site: moves the noise so no two yards match
+uniform vec3 soot_col = vec3(0.06, 0.05, 0.045);
+uniform vec3 ash_col = vec3(0.6, 0.56, 0.52);
+// The planet's ground past the site's rim (rim_r > 0): the disc eases into it.
+uniform float rim_r = 0.0;
+uniform vec3 rim_col = vec3(0.3, 0.15, 0.1);
 
-varying vec3 wpos;
+varying vec3 wpos;   // site frame (world when site_inv is identity)
 varying vec3 wnrm;
+varying float cam_d;
 
 float h21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -69,18 +83,20 @@ vec3 nrm_ws(sampler2D t, vec2 p, float s, vec3 n, float k) {
 }
 
 void vertex() {
-	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wpos = (site_inv * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((site_inv * MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	cam_d = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 }
 
 void fragment() {
-	vec2 p = wpos.xz;
+	vec2 site_p = wpos.xz;
+	vec2 p = site_p + site_shift;
 	vec3 n = normalize(wnrm);
 	float slope = 1.0 - clamp(n.y, 0.0, 1.0);
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.06 + 11.0);
 	float n3 = fbm(p * 0.23 + 5.0);
-	float dist = length(CAMERA_POSITION_WORLD - wpos);
+	float dist = cam_d;
 	// Dust: the texture's detail, recoloured.
 	float la = lum(two_scale(tex_a, p, scale_a));
 	vec3 dust = dust_col * la * 1.9 * mix(0.86, 1.1, n2);
@@ -105,6 +121,26 @@ void fragment() {
 	float ph = ws.x * 2.0 + fbm(p * 0.09) * 9.0;
 	float rk = ripple * (1.0 - mb) * (1.0 - smoothstep(30.0, 140.0, dist));
 	alb *= 1.0 + sin(ph) * 0.04 * rk;
+	if (site_zone > 0.001 && slag < 0.999) {
+		float zr = length(site_p);
+		float flat_k = (1.0 - mb) * site_zone * (1.0 - slag);
+		// Soot and clinker: thick round the works, in spills and tongues beyond, thinning as the
+		// base is cleaned (the rain and the brooms get most of it; some stays in the hollows).
+		float reach = zr + (n2 - 0.5) * 26.0 + (n1 - 0.5) * 18.0;
+		float sootk = 1.0 - smoothstep(works_r * 0.45, works_r * 1.15, reach);
+		sootk = max(sootk, smoothstep(0.6, 0.78, n2 * 0.55 + n1 * 0.45 + n3 * 0.12) * 0.75);
+		sootk *= flat_k * (1.0 - 0.7 * smoothstep(0.1, 0.8, restore));
+		vec3 soot = soot_col * (0.7 + 1.5 * la) + rock_col * 0.08 * n3;
+		float clinker = smoothstep(0.58, 0.8, n3);
+		alb = mix(alb, mix(soot, soot * 1.9 + rock_col * 0.1, clinker * 0.5), sootk * 0.94);
+		rough = mix(rough, mix(0.96, 0.5, clinker), sootk);
+		// Ash: pale drifts lying along the wind, mostly out on the plain, a dusting on the soot.
+		float comb = fbm(vec2(ws.x * 0.022, ws.y * 0.13) + 31.0);
+		float out_k = smoothstep(works_r * 0.5, works_r * 1.3, zr + (n2 - 0.5) * 12.0);
+		float drift = smoothstep(0.44, 0.64, comb * 0.7 + st * 0.3 + (n3 - 0.5) * 0.16) * mix(0.35, 1.0, out_k);
+		alb = mix(alb, ash_col * (0.62 + 0.75 * la) * mix(0.9, 1.08, n3), drift * 0.82 * flat_k);
+		rough = mix(rough, 0.97, drift * flat_k);
+	}
 	if (slag > 0.001) {
 		vec3 sl = vec3(0.07, 0.055, 0.05) * (0.7 + 0.7 * n3) + rock_col * 0.1 * la;
 		alb = mix(alb, sl, slag * (1.0 - 0.35 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
@@ -134,10 +170,14 @@ void fragment() {
 		rough = mix(rough, 0.82, max(red, green));
 	}
 	alb *= mix(0.84, 1.06, n1);
+	if (rim_r > 0.0) {
+		alb = mix(alb, rim_col * (0.7 + 0.6 * la) * mix(0.9, 1.08, n2), smoothstep(rim_r * 0.72, rim_r * 0.98, length(site_p) + (n3 - 0.5) * 6.0) * (1.0 - slag) * (1.0 - 0.75 * restore));  // a green base keeps its green to the edge
+	}
 	float nk = 0.6 * (1.0 - smoothstep(60.0, 260.0, dist));
 	vec3 wn = mix(nrm_ws(nrm_a, p, scale_a, n, nk), nrm_ws(nrm_b, p, scale_b, n, nk * tw.y), mb);
 	ALBEDO = alb;
-	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
+	// Back from the site's frame to the world (site_inv has no scale), then to view space.
+	NORMAL = normalize((VIEW_MATRIX * vec4(transpose(mat3(site_inv)) * wn, 0.0)).xyz);
 	ROUGHNESS = rough;
 	SPECULAR = spec;
 	EMISSION = em;

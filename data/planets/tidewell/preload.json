@@ -1,0 +1,8 @@
+{
+ "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/).",
+ "shaders": [
+  "res://planet/planets/tidewell/finish_tide.gdshader",
+  "res://planet/planets/tidewell/finish_glint.gdshader",
+  "res://planet/planets/tidewell/outskirts_track.gdshader"
+ ]
+}

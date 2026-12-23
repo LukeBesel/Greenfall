@@ -282,16 +282,16 @@ static func furnace(b: KitMesh.Builder, t: Transform3D) -> void:
 
 
 ## A ladle gantry crane over a channel: two A-frame legs, a hazard-striped girder, a trolley,
-## cables down to a lathed ladle.
-static func crane(b: KitMesh.Builder, c: Vector3, span: float, height: float, yaw: float) -> void:
+## cables down to a lathed ladle. inset moves the -x leg in under the girder.
+static func crane(b: KitMesh.Builder, c: Vector3, span: float, height: float, yaw: float, inset: float = 0.0) -> void:
 	var basis := Basis(Vector3.UP, yaw)
 	for sgn: float in [-1.0, 1.0]:
-		var leg: Vector3 = c + basis * Vector3(sgn * span * 0.5, 0, 0)
+		var leg: Vector3 = c + basis * Vector3(sgn * span * 0.5 + (inset if sgn < 0.0 else 0.0), 0, 0)
 		for dz: float in [-2.0, 2.0]:
 			b.rod("paint:accent", leg + basis * Vector3(0, 0.4, dz), leg + Vector3(0, height, 0), 0.32, 8)
 			b.box("concrete", Vector3(1.4, 0.8, 1.4), x(leg + basis * Vector3(0, 0.4, dz)), 0.12)
 		b.rod("paint:main", leg + basis * Vector3(0, height * 0.4, -1.2), leg + basis * Vector3(0, height * 0.4, 1.2), 0.14, 6)
-	b.box("hazard", Vector3(span + 1.6, 1.1, 0.9), Transform3D(basis, c + Vector3(0, height + 0.5, 0)), 0.12)
+	b.box("hazard", Vector3(span + 1.6 - inset, 1.1, 0.9), Transform3D(basis, c + basis * Vector3(inset * 0.5, height + 0.5, 0)), 0.12)
 	b.box("dark_steel", Vector3(1.6, 0.9, 1.6), Transform3D(basis, c + Vector3(0, height - 0.4, 0)), 0.1)
 	for dx: float in [-0.3, 0.3]:
 		b.rod("rubber", c + basis * Vector3(dx, height - 0.8, 0), c + basis * Vector3(dx, 6.6, 0), 0.035, 5)

@@ -135,7 +135,13 @@ static func hub_world() -> Dictionary:
 	for k: String in HUB_WORLD_KEYS:
 		if src.has(k):
 			out[k] = (src[k] as Variant)
-	return out.duplicate(true)
+	out = out.duplicate(true)
+	# Every yard had its trash bin then. The played ground that shows it ("field") stays behind.
+	if src.has("field"):
+		var camp: Dictionary = out.get_or_add("camp", {})
+		if not camp.has("bin"):
+			camp["bin"] = true
+	return out
 
 
 ## Lumi's cargo from the flat district he was in ({compartment, carried}); his position is not

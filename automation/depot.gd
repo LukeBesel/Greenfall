@@ -142,8 +142,7 @@ func set_standing(on: bool, animate: bool = false) -> void:
 	for c: Node in get_children():
 		if c is Node3D and c != _spot:
 			(c as Node3D).visible = on
-	for c: Node in find_children("*", "CollisionShape3D", true, false):
-		(c as CollisionShape3D).disabled = not on
+	_set_solid(on)
 	if not on and _spot == null and not bare:
 		_spot = BuildSpot.mark(self, "trash_bin", SPOT_SIZE, func() -> bool: return standing, Callable(), "trash_bin")
 		_seat_spot()
@@ -159,6 +158,11 @@ func set_standing(on: bool, animate: bool = false) -> void:
 			n.scale = Vector3(1, 0.05, 1)
 			rise.tween_property(n, "scale", Vector3.ONE, 0.6)
 	power_up()
+
+
+func _set_solid(on: bool) -> void:
+	for c: Node in find_children("*", "CollisionShape3D", true, false):
+		(c as CollisionShape3D).disabled = not on
 
 
 ## The marked spot covers the scale's place and the bin's, and faces the way the scale does.
@@ -346,6 +350,9 @@ func _on_bin_changed(l: int) -> void:
 	if bare or not is_inside_tree() or l == _body_level:
 		return
 	_build_body(l)
+	if not standing:  # still a marked spot: the new body waits, unseen and not solid, until it is built
+		_set_solid(false)
+		return
 	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
 	Vfx.burst("sparkle", mouth_world() + Vector3(0, 0.4, 0), Color(1.0, 0.85, 0.5), 0.8)
 	Audio.play_machine("clunk", self, 0.7, -2.0)

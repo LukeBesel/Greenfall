@@ -96,6 +96,8 @@
    0.38
   ]
  },
+ "_doc_site_ground": "[anvil-look] A base's own ground (anvil_terrain.gdshader through AnvilEnv.kit): soot and clinker round the works out to about works_r metres, pale ash in wind-combed drifts on the rust beyond, and from rim_r metres the disc eases into the planet's ground colour (rim; keep it near data/planets.json anvil.look.ground). dust: the rust itself here (leave out for the palette's). amount 0 = the plain dust as before.",
+ "site_ground": {"amount": 1.0, "works_r": 30.0, "soot": [0.06, 0.05, 0.045], "ash": [0.6, 0.56, 0.52], "rim_r": 48.0, "rim": [0.3, 0.14, 0.09], "dust": [0.47, 0.19, 0.1]},
  "ground_layers": {
   "4": "mud_cracked_dry_03",
   "5": "brown_mud_dry",

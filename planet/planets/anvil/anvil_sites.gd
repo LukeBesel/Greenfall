@@ -19,6 +19,9 @@ extends RefCounted
 ##   cooling_towers  hub: squat hyperboloid cooling towers, big pipes, brick pump house
 ##   furnace_row     hub: a workers' town street, brick terraces, the canteen, a little square
 ##   ore_dock        hub: canal with ore barges, ship loader, hopper bins, bucket-wheel reclaimer
+## [anvil-looks] Bases 11-20 (switchback_yard, raincatch, kiln_street, bucket_bend, twin_flues,
+## ribbon_mill, blackglass_cut, roundhouse_end, pipe_orchard, lantern_court) keep their prefab id
+## in data/planets.json but build a design of their own, picked by opts.hub.id (AnvilHubs.LOOKS).
 ## Hubs take an optional opts {"seed"} / {"hub_index"}: build(site_root, id, stage, r, opts).
 ## Every site is fully trashed while ruined (junk MultiMeshes with the rust/soot coat, scrap
 ## mounds); restoration clears the trash, cools the lava, greens the ground and plants it, and
@@ -39,13 +42,17 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	match site_id:
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks] bases 11-20: their own design
+	match site_id if look == "" else "":
+		"":
+			for step: Callable in AnvilHubs.steps(look, kit, root, stage, restoration, opts):
+				step.call()
 		"foundry_yard":
 			_foundry_yard(kit, root, stage, restoration)
 		"foundry_tower":
-			_foundry_tower(kit, root, stage, restoration)
+			_foundry_tower(kit, root, stage, restoration, opts.has("hub"))
 		"lava_forge":
-			_lava_forge(kit, root, stage, restoration)
+			_lava_forge(kit, root, stage, restoration, opts.has("hub"))
 		"ruined_smelter":
 			_ruined_smelter(kit, root, stage, restoration)
 		_:
@@ -54,10 +61,11 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 					step.call()
 			else:
 				push_warning("AnvilSites: unknown site " + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
@@ -66,6 +74,8 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 ## [orbE] build() behind the globe's loading screen: the hub yard yields between its steps
 ## (BuildBudget) so no frame runs over ~1 s; the landmarks build at once, as before. Same result.
 static func build_async(site_root: Node3D, site_id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	if DevHooks.has("anvil-tour"):  # dev: Anvil's bases on the globe in one run (anvil_tour.gd)
+		(load("res://planet/planets/anvil/anvil_tour.gd") as GDScript).call("maybe_start", site_root)
 	if not is_hub(site_id) or not BuildBudget.active():
 		return build(site_root, site_id, stage, restoration, opts)
 	var kit: AnvilEnv = AnvilEnv.kit()
@@ -76,14 +86,16 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" else AnvilHubs.steps(site_id, kit, root, stage, restoration, opts)
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks]
+	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" and look == "" else AnvilHubs.steps(site_id if look == "" else look, kit, root, stage, restoration, opts)
 	for step: Callable in steps:
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
@@ -688,19 +700,22 @@ static func _landing_pad(root: Node3D, b: KitMesh.Builder, site_id: String) -> v
 			b.box("hazard", Vector3(0.2, 0.012, 1.4), pad.translated_local(Vector3(x * 3.7, 0.006, z * 2.9)), 0)
 
 
-static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
+static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, base: bool = false) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
 	var b := _b(stage, 21, AnvilKit.FOUNDRY)
 	_landing_pad(root, b, "foundry_tower")
-	# Wake the tower at the east edge of its base, facing the landing.
-	root.set_meta("landmark", {"pos": Vector3(10.0, 0, -2.0), "top": Vector3(0, 122, 0)})
+	# [anvil-old] Wake the tower from open ground off its plinth's south-east side, beside the landing
+	# (the old spot was inside the plinth's concrete).
+	root.set_meta("landmark", {"pos": Vector3(12.5, 0, 6.5), "top": Vector3(0, 122, 0)})
 	ground_patch(kit, root, 42.0, 202)
 	_kit_patch(root, Vector2(28, 28), stage, 9, Vector3.ZERO, 20.0)
+	if base:  # [anvil-old] the player's yard is paved like every other base's, up to the landing pad
+		_kit_patch(root, Vector2(15, 22), stage, 10, Vector3(29.0, 0, -2.0))
 	AnvilKit.stack(b, AnvilKit.x(Vector3.ZERO), 118.0, 7.0, 3)
 	# Buttresses: four lattice legs braced to the first gallery, on concrete feet.
 	for k: int in 4:
-		var a: float = TAU * k / 4.0 + 0.4
+		var a: float = TAU * k / 4.0 + PI * 0.25  # [anvil-old] square to the yard: one foot stood 0.4 m inside its clear core
 		var d := Vector3(cos(a), 0, sin(a))
 		var side := Vector3(-d.z, 0, d.x)
 		var foot: Vector3 = d * 21.0
@@ -715,22 +730,22 @@ static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration:
 		b.decal("chevrons", Vector2(2.2, 0.8), AnvilKit.x(foot + d * 2.76 + Vector3(0, 0.9, 0), Vector3(0, rad_to_deg(atan2(d.x, d.z)), 0)))
 	# Pipes snaking out of the plinth into the ground.
 	for k: int in 4:
-		var a2: float = 0.9 + k * 0.4
+		var a2: float = 1.03 + k * 0.34
 		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(cos(a2) * 10.5, 2.2, sin(a2) * 10.5), Vector3(cos(a2) * 18.0, 2.2, sin(a2) * 18.0), Vector3(cos(a2) * 22.0, 0.3, sin(a2) * 22.0)]), 0.45, "paint:pipe")
 	if stage == 1:
 		b.add("paint:main", KitMesh.bevel_cylinder(3.6, 18.0, 0.3, 28), Transform3D(Basis(Vector3.UP, 2.2) * Basis(Vector3.FORWARD, PI * 0.5 + 0.06), Vector3(-26, 3.4, 18)))
 		KitProps.debris(b, AnvilKit.x(Vector3(-20, 0, 22)), 6.0, 18)
-	_clutter(b, [Vector3(14, 0, 14), Vector3(-15, 0, 12), Vector3(16, 0, -14), Vector3(-12, 0, -16)], [Vector3(11, 0, 9), Vector3(-11, 0, -9)])
-	AnvilKit.node(b, root, "Tower", pw)
+	_clutter(b, [Vector3(-3, 0, 25), Vector3(-22, 0, 4), Vector3(6, 0, -20), Vector3(-20, 0, -3)], [Vector3(11, 0, 10), Vector3(-11, 0, -10)])
+	AnvilHubs.node(b, root, "Tower", pw)
 	AnvilKit.building(root, "module_medium", stage, 22, AnvilKit.HABITAT, Vector3(24, 0, 16), -40.0, 1.15)
-	AnvilKit.building(root, "machine_housing", stage, 23, AnvilKit.FOUNDRY, Vector3(-23, 0, -16), 130.0, 1.2)
+	AnvilKit.building(root, "machine_housing", stage, 23, AnvilKit.FOUNDRY, Vector3(-27, 0, -15), 120.0, 1.2)
 	var sb := Batch.new()
 	for k: int in 3:
 		var a3: float = 3.6 + k * 0.9
 		sb.add(AnvilProps.slag_mesh(30 + k), Transform3D(Basis(Vector3.UP, a3) * Basis.from_scale(Vector3(8.0, 4.0 + k, 6.5)), Vector3(cos(a3) * 30.0, -0.2, sin(a3) * 30.0)), kit.slag_mat)
 	sb.flush(root)
 	if stage >= 3:
-		AnvilKit.building(root, "dome", stage, 62, AnvilKit.HABITAT, Vector3(28, 0, -20), 80.0, 1.00)
+		AnvilKit.building(root, "dome", stage, 62, AnvilKit.HABITAT, Vector3(29, 0, -23), 80.0, 1.00)
 	if stage >= 4:
 		turbine(root, stage, Vector3(-34, 0, 22), 1.7, 2)
 	edge_ring(kit, root, 40.0, r, 1503)
@@ -738,7 +753,99 @@ static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration:
 	ground_cover(kit, root, 40.0, 15.0, r, 603)
 
 
-static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
+## [anvil-old] What makes The Pour the last and greatest furnace: three domed hot-blast stoves on an
+## arc behind it, their great pipe round to the bustle main, the charging bridge up to its throat
+## with two skips on it, a lit gallery round its crown. All of it stands behind the furnace; the
+## furnace, tap, channel, pool, ladle crane and chimney (which the finish moment films) are where
+## they always were. f = the furnace's foot.
+static func _forge_works(b: KitMesh.Builder, f: Vector3) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	var shell: String = "rusty" if broken else "paint:main"
+	var stoves: Array[Vector3] = [Vector3(-24, 0, -23), Vector3(-18, 0, -32.5), Vector3(-7, 0, -37)]
+	var main_pts := PackedVector3Array()
+	for k: int in stoves.size():
+		var c: Vector3 = stoves[k]
+		var h: float = 21.0 + k * 2.5
+		var r: float = 3.6
+		var t: Transform3D = AnvilKit.x(c)
+		b.add("concrete", KitMesh.bevel_cylinder(r + 0.9, 1.2, 0.15, 12), t)
+		var p := PackedVector3Array([Vector3(r, 1.0, 1), Vector3(r, h, 0)])
+		if broken and k == 1:  # its dome has fallen in
+			p.append_array(PackedVector3Array([Vector3(r, h + 0.1, 1), Vector3(r - 0.3, h + 0.1, 1), Vector3(r - 0.3, h - 5.0, 0), Vector3(0, h - 5.0, 0)]))
+			b.add(shell, KitMesh.lathe(p, 28), t)
+		else:
+			b.add(shell, KitMesh.lathe(p, 28), t)
+			var dome := PackedVector3Array([Vector3(r + 0.35, h - 0.3, 1), Vector3(r + 0.35, h + 0.2, 1)])
+			for q: int in 6:
+				var qa: float = PI * 0.5 * (q + 1) / 6.0
+				dome.append(Vector3(cos(qa) * (r + 0.2), h + 0.2 + sin(qa) * 2.9, 0))
+			b.add("rusty" if broken else "paint:#b9743c", KitMesh.lathe(dome, 28), t)
+			b.add("dark_steel", KitMesh.bevel_cylinder(0.5, 1.4, 0.05, 10), t * AnvilKit.x(Vector3(0, h + 2.9, 0)))
+		for q2: int in 4:
+			b.add("paint:accent", KitMesh.bevel_cylinder(r + 0.14, 0.7, 0.08, 28), t * AnvilKit.x(Vector3(0, 2.6 + q2 * (h - 4.6) / 3.0, 0)))
+		b.add("dark_steel", KitMesh.bevel_cylinder(r + 1.3, 0.22, 0.05, 24), t * AnvilKit.x(Vector3(0, h - 3.4, 0)))
+		for q3: int in 12:
+			if broken and q3 % 3 == 0:
+				continue
+			var a0: float = TAU * q3 / 12.0
+			var a1: float = TAU * (q3 + 1) / 12.0
+			KitProps.railing(b, t, Vector3(cos(a0) * (r + 1.2), h - 3.2, sin(a0) * (r + 1.2)), Vector3(cos(a1) * (r + 1.2), h - 3.2, sin(a1) * (r + 1.2)), 1.0, "paint:rail", st)
+		b.add("trim:warm", KitMesh.bevel_cylinder(r + 0.08, 0.14, 0.03, 28), t * AnvilKit.x(Vector3(0, h - 2.2, 0)))
+		var d: Vector3 = Vector3(f.x - c.x, 0, f.z - c.z).normalized()
+		main_pts.append(c + d * 6.2 + Vector3(0, 9.0, 0))
+		if not (broken and k == 1):
+			b.rod("paint:pipe", c + d * (r - 0.2) + Vector3(0, 9.0, 0), c + d * 6.2 + Vector3(0, 9.0, 0), 0.8, 12)
+		b.rod("dark_steel", c + d * 6.2 + Vector3(0, 0.2, 0), c + d * 6.2 + Vector3(0, 8.4, 0), 0.24, 8)
+		if st == "restored":
+			b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(r + 0.05, 3.6, 1), Vector3(r + 0.4, 4.0, 0), Vector3(r + 0.4, 8.0, 0), Vector3(r + 0.05, 8.4, 1)]), 28), t)
+	# The hot-blast main past all three, then down onto the bustle ring.
+	var into: Vector3 = f + Vector3(2.0, 6.2, -9.0)
+	b.tube("paint:pipe", PackedVector3Array([main_pts[0], main_pts[1], main_pts[2], into + Vector3(0, 2.8, -1.5), into]), 1.0, 14, 2.4)
+	# A lit gallery round the crown, on brackets.
+	var gy: float = 13.0
+	b.add("dark_steel", AnvilHubs.ring(4.7, 6.7, gy - 0.2, gy, 32), AnvilKit.x(f))
+	b.add("hazard", AnvilHubs.ring(6.7, 6.76, gy - 0.24, gy + 0.04, 32), AnvilKit.x(f))
+	for q4: int in 16:
+		var b0: float = TAU * q4 / 16.0
+		var b1: float = TAU * (q4 + 1) / 16.0
+		if not (broken and q4 % 4 == 1):
+			KitProps.railing(b, AnvilKit.x(f), Vector3(cos(b0) * 6.6, gy, sin(b0) * 6.6), Vector3(cos(b1) * 6.6, gy, sin(b1) * 6.6), 1.0, "paint:rail", st)
+		if q4 % 2 == 0:
+			b.rod("paint:accent", f + Vector3(cos(b0) * 6.3, gy - 2.6, sin(b0) * 6.3), f + Vector3(cos(b0) * 6.5, gy - 0.2, sin(b0) * 6.5), 0.12, 6)
+	b.add("trim:warm", AnvilHubs.ring(6.2, 6.34, gy - 0.36, gy - 0.24, 32), AnvilKit.x(f))
+	# The charging bridge: a lattice incline from the stock yard up to the throat, two skips on it.
+	var foot := Vector3(23.0, 1.0, -39.0)
+	var head: Vector3 = f + Vector3(3.6, 17.6, -2.6)
+	var run: Vector3 = head - foot
+	var bs := Basis.looking_at(run.normalized(), Vector3.UP)
+	var n: int = 11
+	for sx: float in [-1.5, 1.5]:
+		var o: Vector3 = bs.x * sx
+		b.rod("paint:accent", foot + o, head + o, 0.22, 8)
+		b.rod("paint:accent", foot + o + bs.y * 2.2, head + o + bs.y * 2.2, 0.18, 8)
+		for q5: int in n:
+			var p0: Vector3 = foot + o + run * (float(q5) / n)
+			var p1: Vector3 = foot + o + run * (float(q5 + 1) / n)
+			b.rod("dark_steel", p0, p1 + bs.y * 2.2, 0.09, 5)
+			b.rod("dark_steel", p1, p1 + bs.y * 2.2, 0.09, 5)
+	b.box("dark_steel", Vector3(3.0, 0.2, run.length()), Transform3D(bs, foot + run * 0.5 + bs.y * 0.1), 0.03)
+	for q6: int in 3:
+		var at: Vector3 = foot + run * (0.28 + 0.26 * q6)
+		for sx2: float in [-1.0, 1.0]:
+			b.rod("paint:main", Vector3(at.x, 0.4, at.z) + bs.x * sx2 * 3.0, at + bs.x * sx2 * 1.5, 0.28, 8)
+			b.box("concrete", Vector3(1.6, 0.9, 1.6), AnvilKit.x(Vector3(at.x, 0.45, at.z) + bs.x * sx2 * 3.0), 0.1)
+		b.rod("paint:main", Vector3(at.x, at.y * 0.5, at.z) - bs.x * 2.2, Vector3(at.x, at.y * 0.5, at.z) + bs.x * 2.2, 0.14, 6)
+	for q7: int in 2:
+		var sk: Vector3 = foot + run * ([0.16, 0.7][q7] if not broken else [0.05, 0.36][q7]) + bs.y * 1.2
+		b.box("paint:accent" if not broken else "rusty", Vector3(2.2, 1.7, 3.0), Transform3D(bs, sk), 0.12)
+		b.box("rusty", Vector3(1.9, 0.5, 2.6), Transform3D(bs, sk + bs.y * 0.8), 0.15)
+	if st != "broken":
+		for sx3: float in [-1.0, 1.0]:
+			b.add("trim:warm", KitMesh.bevel_box(Vector3(0.1, 0.1, run.length() - 1.0), 0.02), Transform3D(bs, foot + run * 0.5 + bs.x * sx3 * 1.74 + bs.y * 0.1))
+
+
+static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, base: bool = false) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
 	var b := _b(stage, 31, AnvilKit.FOUNDRY)
@@ -750,6 +857,8 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	var lava: ShaderMaterial = lava_material(heat)
 	var f := Vector3(-6, 0, -18)
 	_kit_patch(root, Vector2(24, 12), stage, 13, f + Vector3(0, 0, 14))
+	if base:  # [anvil-old] the player's yard is paved like every other base's (the finish moment keeps bare ground)
+		_kit_patch(root, Vector2(21, 15), stage, 14, Vector3(-7.0, 0, 19.2))
 	AnvilKit.furnace(b, AnvilKit.x(f))
 	# The pour: a channel winding out to a cooling pool, a ladle crane straddling it.
 	var pts := PackedVector3Array()
@@ -771,9 +880,10 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		sb.add(AnvilProps.slag_mesh(120 + k), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(2.6, 1.2, 2.0)), pool_c + Vector3(cos(a) * 7.6, -0.2, sin(a) * 6.2)), kit.slag_mat)
 	sb.flush(root)
 	var cc: Vector3 = pts[14]
-	AnvilKit.crane(b, Vector3(cc.x, 0, cc.z), 15.0, 12.0, 0.35)
-	_clutter(b, [Vector3(-20, 0, -2), Vector3(-16, 0, 8), Vector3(6, 0, -24), Vector3(-24, 0, -18)], [Vector3(-12, 0, 2), Vector3(4, 0, -6)])
-	AnvilKit.node(b, root, "Forge", pw)
+	AnvilKit.crane(b, Vector3(cc.x, 0, cc.z), 15.0, 12.0, 0.35, 1.2)  # [anvil-old] its yard leg stands 1.2 m in: it was inside the clear core
+	_forge_works(b, f)
+	_clutter(b, [Vector3(-20, 0, -2), Vector3(-21, 0, 9), Vector3(6, 0, -24), Vector3(-24, 0, -18)], [Vector3(-12, 0, 2), Vector3(4, 0, -6)])
+	AnvilHubs.node(b, root, "Forge", pw)
 	# The tap hole: lava light, whatever the power state.
 	var hole := StandardMaterial3D.new()
 	hole.albedo_color = Color(0.2, 0.05, 0.02)
@@ -798,36 +908,113 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	ground_cover(kit, root, 44.0, 10.0, r, 605)
 
 
+## Old Smelt's hall: its middle, north of the yard's clear core.
+const HALL_Z: float = -24.5
+
+
 static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
+	# [anvil-old] White ironwork: from the air Old Smelt is the pale frame with a garden on it.
+	var pal: Dictionary = AnvilKit.FOUNDRY.duplicate()
+	pal["main"] = "#cfd3cb"
+	pal["accent"] = "#3f7d5c"
+	pal["broken_main"] = "#6a5c50"
+	pal["broken_accent"] = "#3b4a3e"
+	var b := _b(stage, 41, pal)
+	_landing_pad(root, b, "ruined_smelter")
+	root.set_meta("landmark", {"pos": Vector3(12.2, 0, -8.6), "top": Vector3(0, 22, -24)})
 	ground_patch(kit, root, 42.0, 404)
-	_kit_patch(root, Vector2(38, 24), stage, 17, Vector3(0, 0, -4), -6.0)
-	var b := _b(stage, 41, AnvilKit.FOUNDRY)
+	_kit_patch(root, Vector2(24, 20), stage, 17, Vector3(0, 0, 0), -6.0)
 	var broken: bool = stage == 1
+	var restored: bool = stage >= 4
 	var key: String = "rusty" if broken else "paint:main"
 	var basis := Basis(Vector3.UP, -0.1)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 404
-	# The hall's frame: I-beam columns standing, leaning or snapped; roof girders, some fallen.
+	AnvilHubs.floor_node(root, stage, 43, pal, "HallFloor", func(fb: KitMesh.Builder) -> void:
+		fb.box("cinder", Vector3(39.0, 0.1, 22.0), Transform3D(basis, Vector3(0, 0, HALL_Z)), 0.02))
+	# The Smelter Frame: the hall's columns and arched trusses, north of the yard. (It stood round the
+	# yard's middle before: five columns were inside the ground the player builds on.) Standing,
+	# leaning or snapped when ruined, half the trusses down.
+	var hgt0: float = 13.0
+	var rise: float = 6.0
+	var ridge: Array[Vector3] = []
 	for k: int in 8:
+		var tops: Array[Vector3] = []
 		for side: float in [-1.0, 1.0]:
-			var base: Vector3 = basis * Vector3(-17.5 + k * 5.0, 0, side * 10.0) + Vector3(0, 0, -4)
-			var hgt: float = 11.0 if (not broken or rng.randf() > 0.3) else rng.randf_range(3.0, 7.0)
-			var lean := Vector3(rng.randf_range(-1.2, 1.2), 0, rng.randf_range(-1.2, 1.2)) if (broken and rng.randf() < 0.4) else Vector3.ZERO
-			AnvilKit.i_beam(b, base, base + lean + Vector3(0, hgt, 0), 0.55, key)
-			b.box("concrete", Vector3(1.2, 0.5, 1.2), AnvilKit.x(base + Vector3(0, 0.25, 0)), 0.1)
-			if hgt > 10.0 and k % 2 == 0 and (not broken or rng.randf() < 0.6):
-				var top: Vector3 = base + lean + Vector3(0, hgt, 0)
-				AnvilKit.i_beam(b, top, top + basis * Vector3(0, 1.4, -side * 10.0), 0.45, key)
-			if stage >= 4:
-				KitProps.planter(b, AnvilKit.x(base + Vector3(0.9, 0, 0), Vector3(0, 90, 0)), 1.4, "restored")
-				b.add("trim:warm", KitMesh.bevel_box(Vector3(0.05, 0.05, 1.6), 0.02), AnvilKit.x(base + Vector3(0, 3.0, 0.32)))
+			var base: Vector3 = basis * Vector3(-17.5 + k * 5.0, 0, side * 10.0) + Vector3(0, 0, HALL_Z)
+			var hgt: float = hgt0 if (not broken or rng.randf() > 0.3) else rng.randf_range(4.0, 8.0)
+			var lean := Vector3(rng.randf_range(-1.4, 1.4), 0, rng.randf_range(-1.4, 1.4)) if (broken and rng.randf() < 0.4) else Vector3.ZERO
+			AnvilKit.i_beam(b, base, base + lean + Vector3(0, hgt, 0), 0.75, key)
+			b.box("concrete", Vector3(1.6, 0.7, 1.6), AnvilKit.x(base + Vector3(0, 0.35, 0)), 0.1)
+			tops.append(base + lean + Vector3(0, hgt, 0) if hgt > 10.0 else Vector3.INF)
+			if restored:
+				# Vines up every column, a warm lamp line at head height.
+				b.box("leaves", Vector3(1.0, hgt0 * 0.72, 1.1), AnvilKit.x(base + Vector3(0, hgt0 * 0.38 + 0.6, 0)), 0.3)
+				b.add("trim:warm", KitMesh.bevel_box(Vector3(0.12, hgt0 * 0.8, 0.12), 0.03), AnvilKit.x(base + basis * Vector3(0.6, hgt0 * 0.5, 0.6 * -side)))
+		# Arched truss: a curved top chord, a straight tie, webs. In the ruin only some still span.
+		var span: bool = tops[0].is_finite() and tops[1].is_finite() and (not broken or k in [0, 2, 3, 6])
+		if not span:
+			if broken and tops[0].is_finite():
+				AnvilKit.i_beam(b, tops[0], tops[0] + basis * Vector3(0.4, 1.8, 6.0), 0.5, key)  # snapped short
+			continue
+		var prev := Vector3.ZERO
+		for q: int in 9:
+			var u: float = q / 8.0
+			var tie: Vector3 = tops[0].lerp(tops[1], u)
+			var crown: Vector3 = tie + Vector3(0, 0.5 + sin(PI * u) * rise, 0)
+			if q > 0:
+				b.rod(key, prev, crown, 0.26, 6)
+				if q < 8:
+					b.rod(key, tie, crown, 0.1, 5)
+			prev = crown
+			if q == 4:
+				ridge.append(crown)
+		b.rod(key, tops[0], tops[1], 0.16, 6)
+	# Purlins along the arch, and the roof garden trained over them once restored: alternate strips,
+	# so the frame still reads through the green.
+	if not broken:
+		for q2: int in [0, 2, 4, 6, 8]:
+			var u2: float = q2 / 8.0
+			var pa: Vector3 = basis * Vector3(-17.5, hgt0 + 0.55 + sin(PI * u2) * rise, lerpf(-10.0, 10.0, u2)) + Vector3(0, 0, HALL_Z)
+			var pc: Vector3 = pa + basis * Vector3(35.0, 0, 0)
+			b.rod("paint:accent", pa, pc, 0.2, 6)
+		if restored:
+			for k2: int in 7:
+				for q3: int in 8:
+					if (k2 + q3 / 2) % 2 == 1:
+						continue
+					var u0: float = q3 / 8.0
+					var u1: float = (q3 + 1) / 8.0
+					var g0 := Vector2(lerpf(-10.0, 10.0, u0), hgt0 + 0.8 + sin(PI * u0) * rise)
+					var g1 := Vector2(lerpf(-10.0, 10.0, u1), hgt0 + 0.8 + sin(PI * u1) * rise)
+					var gm: Vector2 = (g0 + g1) * 0.5
+					b.box("leaves", Vector3(4.5, 0.55, (g1 - g0).length() + 0.25), Transform3D(basis, Vector3(0, 0, HALL_Z)) * Transform3D(Basis(Vector3.RIGHT, -atan2(g1.y - g0.y, g1.x - g0.x)), Vector3(-15.0 + k2 * 5.0, gm.y, gm.x)), 0.18)
+			for sz: float in [-1.0, 1.0]:
+				b.add("trim:warm", KitMesh.bevel_box(Vector3(35.0, 0.12, 0.12), 0.03), Transform3D(basis, Vector3(0, 0, HALL_Z)) * AnvilKit.x(Vector3(0, hgt0 - 0.5, sz * 10.5)))
+		# The old charging crane still rides the hall's rails, its pot over the middle bay.
+		for sz2: float in [-1.0, 1.0]:
+			b.box("paint:accent", Vector3(35.4, 0.8, 0.5), Transform3D(basis, Vector3(0, 0, HALL_Z)) * AnvilKit.x(Vector3(0, hgt0 - 2.2, sz2 * 9.3)), 0.06)
+		b.box("hazard", Vector3(1.4, 1.2, 18.6), Transform3D(basis, Vector3(0, 0, HALL_Z)) * AnvilKit.x(Vector3(0, hgt0 - 1.4, 0)), 0.08)
+		for dx: float in [-1.4, 1.4]:
+			b.rod("rubber", basis * Vector3(dx * 0.3, hgt0 - 2.0, 2.0) + Vector3(0, 0, HALL_Z), basis * Vector3(dx, 6.4, 2.0) + Vector3(0, 0, HALL_Z), 0.07, 5)
+		AnvilKit.pot(b, Transform3D(basis * Basis.from_scale(Vector3.ONE * 0.62), basis * Vector3(0, 3.0, 2.0) + Vector3(0, 0, HALL_Z)))
+		b.lights.append({"pos": Vector3(-9.0, 8.0, HALL_Z), "color": KitMat.GLOW["warm"], "range": 18.0, "energy": 1.8})
+		b.lights.append({"pos": Vector3(9.0, 8.0, HALL_Z), "color": KitMat.GLOW["warm"], "range": 18.0, "energy": 1.8})
 	if broken:
-		for k: int in 4:
-			var p: Vector3 = basis * Vector3(rng.randf_range(-15, 15), 0, rng.randf_range(-7, 7)) + Vector3(0, 0, -4)
-			AnvilKit.i_beam(b, p + Vector3(0, 0.3, 0), p + Vector3(rng.randf_range(-6, 6), rng.randf_range(0.5, 3.0), rng.randf_range(-6, 6)), 0.45, "rusty")
-		KitProps.debris(b, AnvilKit.x(Vector3(-6, 0, -2)), 8.0, 24)
+		for k3: int in 5:
+			var p: Vector3 = basis * Vector3(rng.randf_range(-15, 15), 0, rng.randf_range(-7, 5)) + Vector3(0, 0, HALL_Z)
+			AnvilKit.i_beam(b, p + Vector3(0, 0.3, 0), p + Vector3(rng.randf_range(-6, 6), rng.randf_range(0.5, 3.0), rng.randf_range(-5, 5)), 0.5, "rusty")
+		# A whole truss lies where it fell, its arch across the hall floor.
+		var fp := Vector3.ZERO
+		for q4: int in 9:
+			var fa: float = PI * q4 / 8.0
+			var fq: Vector3 = basis * Vector3(cos(fa) * 9.0 + 2.0, 0.7 + 0.25 * (q4 % 2), 4.0 - sin(fa) * 6.0) + Vector3(0, 0, HALL_Z)
+			if q4 > 0:
+				b.rod("rusty", fp, fq, 0.26, 6)
+			fp = fq
+		KitProps.debris(b, AnvilKit.x(Vector3(-6, 0, HALL_Z + 2.0)), 8.0, 24)
 	# Smelting pots: upright, tipped, and one spilled with a frozen slag tongue.
 	var pots: Array = [[Vector3(-10, 0, 16), 0.0], [Vector3(2, 0, 18), 0.6 if broken else 0.0], [Vector3(13, 0, 15), 1.45 if broken else 0.0]]
 	for k: int in pots.size():
@@ -836,19 +1023,19 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 		AnvilKit.pot(b, Transform3D(Basis(Vector3.UP, k * 1.7) * Basis(Vector3.RIGHT, tilt), pp + Vector3(0, 0.6 + (2.6 if tilt > 1.0 else 0.0), 0)))
 	# The toppled stack (broken) or a short restored stack.
 	if broken:
-		AnvilKit.stack(b, Transform3D(Basis(Vector3.UP, 0.3) * Basis(Vector3.FORWARD, PI * 0.5 - 0.04), Vector3(-30, 3.2, -28)), 22.0, 2.6, 6)
+		AnvilKit.stack(b, Transform3D(Basis(Vector3.UP, PI * 0.5 + 0.1) * Basis(Vector3.FORWARD, PI * 0.5 - 0.04), Vector3(-29, 3.2, 14)), 22.0, 2.6, 6)
 	else:
-		AnvilKit.stack(b, AnvilKit.x(Vector3(-26, 0, -30)), 26.0, 2.6, 6)
-	_clutter(b, [Vector3(-22, 0, 4), Vector3(20, 0, -2), Vector3(-4, 0, 14), Vector3(22, 0, 10)], [Vector3(-18, 0, 9), Vector3(18, 0, 9)])
-	AnvilKit.node(b, root, "Smelter", pw)
+		AnvilKit.stack(b, AnvilKit.x(Vector3(-28, 0, -26)), 30.0, 2.8, 6)
+	_clutter(b, [Vector3(-19, 0, 5), Vector3(20, 0, -1), Vector3(-4, 0, 17), Vector3(22, 0, 9)], [Vector3(-15, 0, -9), Vector3(16, 0, 9)])
+	AnvilHubs.node(b, root, "Smelter", pw)
 	var sb := Batch.new()
 	sb.add(AnvilProps.slag_mesh(310), Transform3D(Basis(Vector3.UP, 0.4) * Basis.from_scale(Vector3(8.0, 1.0, 4.0)), Vector3(18, -0.1, 17)), kit.slag_mat)
-	sb.add(AnvilProps.slag_mesh(332), Transform3D(Basis.from_scale(Vector3(6.0, 3.5, 5.0)), Vector3(26, -0.2, -20)), kit.slag_mat)
+	sb.add(AnvilProps.slag_mesh(332), Transform3D(Basis.from_scale(Vector3(6.0, 3.5, 5.0)), Vector3(31, -0.2, -20)), kit.slag_mat)
 	sb.flush(root)
 	if stage >= 3:
 		AnvilKit.building(root, "dome", stage, 64, AnvilKit.HABITAT, Vector3(26, 0, 24), 160.0, 1.00)
 	if stage >= 4:
 		turbine(root, stage, Vector3(-34, 0, 18), 1.6, 4)
 	edge_ring(kit, root, 40.0, r, 1507)
-	trash(kit, root, 40.0, 6.0, 700, r, 507)
-	ground_cover(kit, root, 40.0, 6.0, r, 607)
+	trash(kit, root, 40.0, 13.0, 700, r, 507)
+	ground_cover(kit, root, 40.0, 13.0, r, 607)

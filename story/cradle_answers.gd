@@ -20,13 +20,30 @@ const LINES: Array[Array] = [
 	["Then we build a rocket and fly the last seed home.", 5.5],
 	["CRADLE: Holding orbit. We'll wait for you, little robot.", 5.0],
 ]
+## Said in place of LINES[key] when Lumi has already landed on another planet: robots left at home can
+## bring the beacon up while Lumi is away, and then nobody needs those worlds introduced.
+const TRAVELLED: Dictionary[int, Array] = {
+	2: ["CRADLE: Landing denied. Your work out there is not done.", 6.0],
+	5: ["You've been out there. You know what's left to do.", 5.0],
+}
 # l10n:end
 
 var world: Node
 
 var _mine: bool = false  # this node set `playing`
 var _next_line := -1  # the opening title comes before WREN
+var _lines: Array[Array] = []  # lines(), read once as the transmission opens
 var _remaining := 0.0
+
+
+static func lines() -> Array[Array]:
+	var out: Array[Array] = LINES.duplicate()
+	for k: int in range(1, Homeward.planets().size()):
+		if Homeward.world_of(k) >= 0:
+			for i: int in TRAVELLED:
+				out[i] = TRAVELLED[i]
+			break
+	return out
 
 
 func mark_playing() -> void:
@@ -107,6 +124,7 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 	if dt <= 0.0:
 		return false
 	if _next_line < 0:
+		_lines = lines()
 		c.caption(tr("Cradle Returns  ·  the ark answers") if Settings.subtitles_enabled else "")
 		_next_line = 0
 		_remaining = 0.5
@@ -116,9 +134,9 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 		return false
 	if Settings.subtitles_enabled and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy():
 		return false
-	if _next_line == LINES.size():
+	if _next_line == _lines.size():
 		return true
-	var line: Array = LINES[_next_line]
+	var line: Array = _lines[_next_line]
 	if Settings.subtitles_enabled:
 		c.wren(tr(str(line[0])).format({"name": GameState.flags.get("patch_name", "Lumi")}), 2)
 	else:

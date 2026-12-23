@@ -88,6 +88,9 @@ static func bin_ok() -> bool:
 	var st: Dictionary = YardBuilds.state()
 	if not st.has("bin"):
 		st["bin"] = st.has("bench") or GameState.world.has("field") or int(GameState.world.get("hub_level", 1)) > 1
+		# The oldest saves reach the globe with an empty yard record: bales were sold on Verdance, so its bin stood.
+		if not st["bin"] and Homeward.current_planet() == 0 and int(GameState.stats.get("cubes_cashed", 0)) > 0:
+			st["bin"] = true
 	return bool(st["bin"])
 
 

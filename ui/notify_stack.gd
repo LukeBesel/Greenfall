@@ -21,6 +21,10 @@ const LIFE: Dictionary = {"info": 3.5, "hint": 5.0, "story": 5.0, "goal": 3.8, "
 const GAP_S: float = 1.8
 const LIVE_MAX: int = 2
 const QUEUE_MAX: int = 4
+## A message longer than ROW_LINES comes in two or more rows, cut between sentences: the next one waits
+## until this one has been read for PAGE_S. It used to be cut off with "…".
+const ROW_LINES: int = 2
+const PAGE_S: float = 3.6
 const PRIO: Dictionary = {"story": 3, "hint": 2, "goal": 2, "level": 1, "info": 1}
 
 var _rows: Array[Dictionary] = []
@@ -107,13 +111,13 @@ func _pump() -> void:
 		var live: int = live_count()
 		if live >= LIVE_MAX:
 			return
-		if not _rows.is_empty() and live > 0 and float(_rows[-1]["age"]) < GAP_S:
-			return
 		var best: int = 0
 		for i: int in _queue.size():  # story first, then oldest
 			if int(_queue[i]["prio"]) > int(_queue[best]["prio"]):
 				best = i
 		var q: Dictionary = _queue[best]
+		if not _rows.is_empty() and live > 0 and float(_rows[-1]["age"]) < float(q.get("wait", GAP_S)):
+			return
 		_queue.remove_at(best)
 		_show(str(q["text"]), str(q["kind"]), str(q["src"]), int(q["count"]))
 
@@ -130,11 +134,17 @@ func _show(text: String, kind: String, src: String, count: int) -> void:
 	var back := TransmissionPanel.new()
 	back.configure(Color(TransmissionPanel.INK, 0.83), pic, GAP, true)
 	back.tint(back.ink, light)
+	var face: Font = UITheme.face("medium")
+	var room: float = WIDTH - back.get_theme_stylebox("panel").get_minimum_size().x - pic.custom_minimum_size.x - GAP
+	var parts := pages(text, face, HudReadable.PX_BODY, room)
+	if parts.size() > 1:
+		text = parts[0]
+		_queue.push_front({"text": parts[1], "kind": kind, "src": src, "count": 1, "prio": maxi(int(PRIO.get(kind, 1)), 2), "wait": PAGE_S})
 	var l := UITheme.label(text if count <= 1 else "%s   x%d" % [text, count], HudReadable.PX_BODY, Color("#eff7ff"))
-	l.add_theme_font_override("font", UITheme.face("medium"))
+	l.add_theme_font_override("font", face)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(WIDTH - back.get_theme_stylebox("panel").get_minimum_size().x - pic.custom_minimum_size.x - GAP, 0)
-	l.max_lines_visible = 2  # [vqa]
+	l.custom_minimum_size = Vector2(room, 0)
+	l.max_lines_visible = ROW_LINES + 1  # [vqa] one long sentence in a long language may take a third
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(l)
 	back.add_child(row)
@@ -147,6 +157,20 @@ func _show(text: String, kind: String, src: String, count: int) -> void:
 		if is_instance_valid(n):
 			n.queue_free()
 	_retire_over_budget(1 if text.length() <= 32 else 2)  # ~32 characters fit one line beside the icon
+
+
+## [what fits in one row, the rest], or [text] when it fits or is a single sentence.
+static func pages(text: String, face: Font, px: int, width: float) -> PackedStringArray:
+	var most: float = face.get_height(px) * (ROW_LINES + 0.5)
+	var fits := func(t: String) -> bool: return face.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, width, px).y <= most
+	if fits.call(text):
+		return [text]
+	var cut: int = 0
+	for i: int in range(1, text.length()):
+		var ends: bool = text[i - 1] in "。！？" or (text[i] == " " and text[i - 1] in ".!?")
+		if ends and (cut == 0 or fits.call(text.left(i))):
+			cut = i
+	return [text] if cut == 0 or text.substr(cut).strip_edges() == "" else [text.left(cut), text.substr(cut).strip_edges()]
 
 
 func _process(delta: float) -> void:

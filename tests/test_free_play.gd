@@ -93,3 +93,26 @@ func test_the_map_shows_the_marks_and_takes_them_away() -> void:
 		assert_null(map._spot_marks)
 	else:
 		fail_test("the map is not in progress mode")
+
+
+func test_a_long_message_comes_in_two_rows_and_loses_nothing() -> void:
+	var stack := NotifyStack.new()
+	add_child_autofree(stack)
+	var line := "Verdance counts as 68% clean for now. The rest needs Deep Drill from Ochre. Trash you clear still counts later."
+	stack.push(line, "story")
+	var said: String = (stack._rows[0]["label"] as Label).text
+	assert_false(said.contains("still counts"), "the first row holds what fits: %s" % said)
+	stack._process(NotifyStack.GAP_S + 0.1)
+	assert_eq(stack.count(), 1, "the first row gets its reading time")
+	stack._process(NotifyStack.PAGE_S - NotifyStack.GAP_S)
+	assert_eq(stack.count(), 2)
+	said += " " + (stack._rows[1]["label"] as Label).text
+	assert_eq(said, line)
+	assert_eq(stack.pending(), 0)
+
+
+func test_short_messages_and_single_sentences_stay_whole() -> void:
+	var face := UITheme.face("medium")
+	assert_eq(NotifyStack.pages("Base upgraded: Harbour Yard.", face, 16, 220.0).size(), 1)
+	assert_eq(NotifyStack.pages("One very long sentence that goes on and on without a stop until it needs far more than two lines of the row", face, 16, 220.0).size(), 1)
+	assert_eq(NotifyStack.pages("地面还没有清理干净，请继续清理这里的垃圾，机器人会帮忙，请继续清理。清理过的垃圾以后仍然有效，机器人会帮忙，请继续清理。", face, 16, 220.0).size(), 2)

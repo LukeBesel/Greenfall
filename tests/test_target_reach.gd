@@ -181,3 +181,34 @@ func test_a_new_building_is_noticed() -> void:
 		[_fr, Rect2(-72, -12, 24, 4)], [_fr, Rect2(-72, 8, 24, 4)],
 		[_fr, Rect2(-72, -12, 4, 24)], [_fr, Rect2(-52, -12, 4, 24)]])
 	assert_false(_t.escapes(c.normalized()), "walled in now, whatever was remembered")
+
+
+## A base on stilts (Tidewell): its deck is ground to stand on. The guide beam for the Workbench stood
+## 6 m beside its marked spot, because the probe at the globe's ground was inside the deck.
+func test_a_deck_is_ground_and_a_bench_on_it_is_not() -> void:
+	var fr := Transform3D(SphereGrid.frame(_dir), _terrain.ground(_dir)) * Transform3D(Basis.IDENTITY, Vector3(0, 0, 25))
+	var d: Vector3 = fr.origin.normalized()
+	fr = Transform3D(SphereGrid.frame(d), _terrain.ground(d))
+	_body(fr * Vector3(0, 0.4, 0), fr.basis, Vector3(12, 0.8, 12))
+	_body(fr * Vector3(3.5, 1.3, 0), fr.basis, Vector3(2.2, 1.0, 0.8))
+	await wait_physics_frames(2)
+	var t := TargetReach.for_field(_field, get_viewport().world_3d.direct_space_state)
+	assert_eq(t.why(d), "", "the deck's middle is free ground")
+	assert_eq(t.why(fr * Vector3(0, 0, 5.2)), "", "so is a spot by its edge")
+	assert_eq(t.why(fr * Vector3(3.5, 0, 0)), "solid", "a bench on the deck is not")
+	var alone := fr * Vector3(0, 0, -14)
+	_body(alone + d * 0.5, fr.basis, Vector3(2.2, 1.0, 0.8))
+	await wait_physics_frames(2)
+	assert_eq(t.why(alone), "solid", "nor is a bench on the ground")
+
+
+func _body(at: Vector3, b: Basis, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.WORLD
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	body.add_child(cs)
+	add_child_autofree(body)
+	body.global_transform = Transform3D(b, at)
