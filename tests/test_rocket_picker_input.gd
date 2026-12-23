@@ -696,7 +696,7 @@ func test_return_rewards_and_passengers_fit_at_large_scale_in_each_language() ->
 		var rows := []
 		for i: int in [0, 6, 5, 1, 3]:
 			var row := {"site": i, "km": 1.2, "name": HubPlan.hub_name("verdance", i),
-				"town": HubPlan.town_name("verdance", i), "state": tr("New"),
+				"fare": 33000.0 if i > 0 else 0.0, "town": HubPlan.town_name("verdance", i), "state": tr("New"),
 				"offer": tr(str(HubPlan.entry("verdance", i).get("desc", "")))}
 			if i > 0:
 				row.gift = HubPlan.entry("verdance", i).gift
@@ -708,7 +708,7 @@ func test_return_rewards_and_passengers_fit_at_large_scale_in_each_language() ->
 	_p.open_planets = func() -> void: pass
 	_p.planets_open = func() -> bool: return true
 	_p.planet_line_fn = func() -> String:
-		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [6, 6], tr("Flying costs nothing.")]
+		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [6, 6], tr("You can fly with what you have.")]
 	for lang: String in ["en", "de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
 		TranslationServer.set_locale(lang)
 		await _open()

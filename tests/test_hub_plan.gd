@@ -1547,7 +1547,7 @@ func test_ochre_truck_funding_survives_a_sale_trip_to_the_mirrors() -> void:
 	scale.show()
 	yard.site = 4
 	GameState.orbit.rocket_site = 4
-	assert_true(o.step_price().is_empty(), "the return flight is free")
+	assert_true(o.step_price().is_empty(), "the return flight never waits for money")
 	assert_string_contains(o.current().get("desc", ""), "Truck Stop OH-7")
 	assert_eq(o.step_target(o.current()).get("pos"), yard.sm.pad_xf(4).origin)
 	GameState.currencies["cubes"] = BigNum.from_float(200000)

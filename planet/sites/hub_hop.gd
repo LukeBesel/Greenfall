@@ -223,6 +223,11 @@ static func first_diversion(planet: String, from_i: int, to_i: int) -> bool:
 	return launch_base >= 0 and HubPlan.woken(launch_base) and HubPlan.entry(planet, to_i).get("id", "") == "gantry_works"
 
 
+## Cubes for this flight. The first climb ends in a crash, so it is free.
+static func fare(planet: String, from_i: int, to_i: int) -> float:
+	return 0.0 if from_i == to_i or first_diversion(planet, from_i, to_i) else Hub.flight_cost()
+
+
 ## Handles coincident and antipodal anchors without normalizing a zero axis.
 static func flight_axis(origin: Vector3, destination: Vector3) -> Vector3:
 	var axis := origin.cross(destination)
