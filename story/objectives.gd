@@ -2171,6 +2171,11 @@ func _hex_ok(h: int, lift: int = -1) -> bool:
 ## Moves to the hex Lumi is working on once that one is clearly further along, or when Lumi has
 ## wandered off; otherwise the most-cleared unfinished hex near him.
 var _none_near: bool = false  # [v9c] _pick_hex looked 6 rings out and found no finishable hex
+## Laid blocks within 6 rings that only a stronger Lift can finish, counted while none can be outlined.
+## A walk into Garden Row with Lift level 1 stops at such ground, 200 m short of the pad's light blocks
+## (data/start_area.json station_radius_m): "Clean 1 hex first" stood there with no outline.
+var _heavy_near: int = 0
+const HEAVY_BLOCKS := 12
 
 
 ## When a crew reaches 10% or 13% elsewhere, keep Lumi's unfinished block
@@ -2291,6 +2296,7 @@ var _saved_hex: int = -1
 
 func _pick_hex(check_depot: bool = false) -> int:
 	_depot_blocked = false
+	_heavy_near = 0
 	var f: HexField = world.field
 	var p: Patch = world.patch
 	if f == null or p == null:
@@ -2338,6 +2344,8 @@ func _pick_hex(check_depot: bool = false) -> int:
 						# A block still streaming is not evidence for buying a tool.
 						if check_depot and not _depot_blocked and _hex_ok(hid, Pace.SIZE_LARGE) and not Pace.hex_clearable(f, hid, Pace.SIZE_MEDIUM):
 							_depot_blocked = true
+						if h < 0 and _heavy_near < HEAVY_BLOCKS and _hex_ok(hid, Pace.SIZE_LARGE):
+							_heavy_near += 1
 						continue
 					bd = dd
 					h = hid
@@ -2431,6 +2439,10 @@ func trash_beam() -> Variant:
 	if p == null or f == null:
 		return null
 	var survey := _survey if not _funding else null
+	if _all_heavy():  # loose scrap here is no way on: the town's light blocks are
+		var light := _light_near(f, p.global_position)
+		if light >= 0:
+			return f.hex_center(light)
 	if ((not survey and _yard_cells.is_empty()) or _beam_cell_active(f, target_hex)) and Pace.liftable_near(f, p.global_position, EMPTY_R):
 		_trash_h = -1
 		_trash_t = -100000
@@ -2449,6 +2461,43 @@ func trash_beam() -> Variant:
 		# remaining work without streaming distant pieces just for a beam.
 		_trash_h = _trash_in(f, p.global_position, _yard_cells.keys(), survey, _yard_cells, false)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
+
+
+func _all_heavy() -> bool:
+	return target_hex < 0 and _heavy_near >= HEAVY_BLOCKS and not _survey and not _funding
+
+
+## The nearest dirty block that is laid without anything heavy (the start's and every pad's), if it is in
+## the same town. Known from its cell alone, so it can be named before its pieces are there.
+const LIGHT_REACH_M := 500.0
+var _light_h: int = -1
+var _light_t: int = -100000
+
+
+## _light_hex, looked up twice a second: the beam asks every frame.
+func _light_near(f: HexField, at: Vector3) -> int:
+	var now := Time.get_ticks_msec()
+	if now - _light_t >= 500 or (_light_h >= 0 and f.is_clean(_light_h)):
+		_light_t = now
+		_light_h = _light_hex(f, at)
+	return _light_h
+
+
+func _light_hex(f: HexField, at: Vector3) -> int:
+	var best := -1
+	var near := LIGHT_REACH_M
+	for list: String in ["small_only", "lift1_only"]:
+		var cells: Variant = f.get(list)
+		if not cells is Dictionary or (list == "lift1_only" and Pace.lift_class() < Pace.SIZE_MEDIUM):
+			continue
+		for h: int in cells:
+			if f.is_clean(h) or f.hex_hub[h] != 0 or f.is_water(h) or f.locked.has(h) or not _bank_allows(h):
+				continue
+			var d := OrbitUp.ground_dist(at, f.hex_center(h))
+			if d < near:
+				near = d
+				best = h
+	return best
 
 
 ## The nearest dirty land hex within `rings` of `at` that holds a piece Lumi can lift now (-1: none).
@@ -2495,6 +2544,7 @@ func _set_hex(h: int) -> void:
 		_west_scale = {}
 	if h >= 0:
 		_none_near = false
+		_heavy_near = 0
 	if outline:
 		outline.set_hex(-1 if _checklist_active() else h)
 
@@ -4016,8 +4066,10 @@ func situation_hint(dt: float = 0.0) -> String:
 	# [o145] _none_near only means no finishable hex within 6 rings. Dirty ground further out (the
 	# last block of a far base the crew nearly cleaned, often not laid yet) is a walk, not a Lift
 	# problem: while trash_beam() still has a place with trash, keep that beam and say nothing.
-	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
-			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and trash_beam() == null:
+	# Unless a whole neighbourhood is laid and none of it can be finished, nor any light block of this town.
+	var all_heavy: bool = _all_heavy() and _light_near(f, p.global_position) < 0
+	if target_hex < 0 and (_none_near or all_heavy) and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
+			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
 		return tr("Too heavy. Buy Lift Strength at the workbench.")

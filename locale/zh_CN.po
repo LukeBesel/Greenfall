@@ -221,75 +221,75 @@ msgstr "触摸板"
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:862
+#: autoload/Settings.gd:880
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:863
+#: autoload/Settings.gd:881
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:864
+#: autoload/Settings.gd:882
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:865
+#: autoload/Settings.gd:883
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:866
+#: autoload/Settings.gd:884
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:867
+#: autoload/Settings.gd:885
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:869 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:887 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:892
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:892
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:893
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:893
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:894
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:894
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:895
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:895
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:907
+#: autoload/Settings.gd:925
 msgid "Right-click"
 msgstr "右键"
 
-#: autoload/Settings.gd:911
+#: autoload/Settings.gd:929
 msgid "Bale"
 msgstr "打包"
 
-#: autoload/Settings.gd:912
+#: autoload/Settings.gd:930
 msgid "%s or %s"
 msgstr "%s 或 %s"
 
@@ -457,7 +457,7 @@ msgstr "%s或零件不足"
 msgid "Rocket upgraded: %s."
 msgstr "火箭已升级：%s。"
 
-#: automation/stations.gd:125 automation/telescope.gd:111 robots/fabricator/bot_fabricator.gd:145
+#: automation/stations.gd:125 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
 #: systems/camp/yard_builds.gd:96
 msgid "Built."
 msgstr "已建造。"
@@ -498,26 +498,26 @@ msgstr "每 3 个捆包送 1 个去回收炉"
 msgid "Every %dth bale to the recycler"
 msgstr "每 %d 个捆包送 1 个去回收炉"
 
-#: automation/telescope.gd:115
+#: automation/telescope.gd:116
 msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
-#: automation/telescope.gd:117 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
+#: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
 #: systems/camp/camp.gd:542 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "材料不足。"
 
-#: automation/telescope.gd:128
+#: automation/telescope.gd:129
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "望远镜已建成。走过去按 {interact}，眺望整个星系。"
 
-#: automation/telescope.gd:283 ui/telescope_panel.gd:11
+#: automation/telescope.gd:242 ui/telescope_panel.gd:11
 msgid "OBSERVATORY"
 msgstr "天文台"
 
-#: automation/telescope.gd:337
+#: automation/telescope.gd:292
 msgid "E   Telescope: look across the system"
 msgstr "E   望远镜：眺望整个星系"
 
@@ -759,7 +759,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4206
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4258
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -791,7 +791,7 @@ msgstr "两岸都有火箭零件。先从 Wend 河这边找起。"
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，Lumi。队员们能把捆包运回来。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2575 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2625 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买举升力 II。"
 
@@ -803,17 +803,25 @@ msgstr "E   修理 Wend 桥  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
-#: planet/orbit/orbit_crews.gd:242
+#: planet/orbit/orbit_crews.gd:244
 msgid "Since your last visit to %s"
 msgstr "自上次到访%s以来"
 
-#: planet/orbit/orbit_crews.gd:289
+#: planet/orbit/orbit_crews.gd:291
 msgid "Your robot cleaned a hex."
 msgstr "你的机器人清理了一格。"
 
-#: planet/orbit/orbit_crews.gd:302
+#: planet/orbit/orbit_crews.gd:304
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "区域已清理！在机器人指挥界面标记新地点，或让队伍继续工作。"
+
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr "听到了吗，Lumi？这就是湖的声音。"
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr "再抬头看看。天空也出来听了。"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -1090,15 +1098,15 @@ msgstr "先升级火箭"
 msgid "%s site"
 msgstr "%s地点"
 
-#: planet/sites/scrap_beetles.gd:263
+#: planet/sites/scrap_beetles.gd:264
 msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
 msgstr "一只垃圾甲虫。朝它扔垃圾能得到方块，也可以直接走开。"
 
-#: planet/sites/scrap_beetles.gd:440
+#: planet/sites/scrap_beetles.gd:441
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "按住 %s 扔垃圾  ·  %d/2"
 
-#: planet/sites/scrap_beetles.gd:467
+#: planet/sites/scrap_beetles.gd:468
 msgid "Scrap beetle cleared!"
 msgstr "赶走了垃圾甲虫！"
 
@@ -1570,7 +1578,7 @@ msgstr "这里不能建造"
 msgid "Not on the lake"
 msgstr "不能建在湖上"
 
-#: robots/water_net.gd:141 systems/decor.gd:213
+#: robots/water_net.gd:141 systems/decor.gd:217
 msgid "Clean this hex first"
 msgstr "先清理这个六角格"
 
@@ -2116,15 +2124,15 @@ msgstr "没有空闲机器人能到那里。试试近一点的街区。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d台"
 
-#: robots/sphere/sphere_crew.gd:2404
+#: robots/sphere/sphere_crew.gd:2414
 msgid "%s is free! Back to work."
 msgstr "%s脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2426
+#: robots/sphere/sphere_crew.gd:2436
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2426
+#: robots/sphere/sphere_crew.gd:2436
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开 Juno 的地图，走到“救援”标记处。"
 
@@ -2771,7 +2779,7 @@ msgstr "飞往%s"
 
 #: story/objectives.gd:415 story/objectives.gd:723 story/objectives.gd:1627
 #: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
-#: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:279 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
 
@@ -2852,7 +2860,7 @@ msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:802 story/objectives.gd:4057
+#: story/objectives.gd:802 story/objectives.gd:4109
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
@@ -2886,7 +2894,7 @@ msgid "need %s"
 msgstr "还差%s"
 
 #: story/objectives.gd:995 story/objectives.gd:1056 story/objectives.gd:1093
-#: story/objectives.gd:1741 story/objectives.gd:3893 story/survey_route.gd:203
+#: story/objectives.gd:1741 story/objectives.gd:3943 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "在磅秤上卖掉捆包，赚取方块。"
@@ -2896,7 +2904,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "你不在时，队伍也能自己清理和出售捆包。"
 
 #: story/objectives.gd:1017 story/objectives.gd:1146 story/objectives.gd:1215
-#: story/objectives.gd:4203 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4255 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 
@@ -2910,7 +2918,7 @@ msgstr "清理新的六角格获取零件，卖掉捆包赚取方块。"
 
 #: story/objectives.gd:1032 story/objectives.gd:1035 story/objectives.gd:1040
 #: story/objectives.gd:1058 story/objectives.gd:1097 story/objectives.gd:1183
-#: story/objectives.gd:3799 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3849 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
@@ -2928,7 +2936,7 @@ msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1095 story/objectives.gd:3797 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1095 story/objectives.gd:3847 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
@@ -2936,7 +2944,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "收集金属获取零件，卖掉捆包赚取方块。"
 
-#: story/objectives.gd:1127 story/objectives.gd:4194
+#: story/objectives.gd:1127 story/objectives.gd:4246
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -2944,7 +2952,7 @@ msgstr "继续清理。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "推进器的钱攒够了。帮队伍清理下一个六角格。"
 
-#: story/objectives.gd:1150 story/objectives.gd:4204
+#: story/objectives.gd:1150 story/objectives.gd:4256
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -3030,120 +3038,120 @@ msgstr "清理%d个六角格，就在%s附近。"
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2576 story/objectives.gd:3981 story/objectives.gd:4023
+#: story/objectives.gd:2626 story/objectives.gd:4031 story/objectives.gd:4075
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:3234
+#: story/objectives.gd:3284
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍。"
 
-#: story/objectives.gd:3384
+#: story/objectives.gd:3434
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3421 story/objectives.gd:3942 tools/walk_opening.gd:1382
+#: story/objectives.gd:3471 story/objectives.gd:3992 tools/walk_opening.gd:1382
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3794
+#: story/objectives.gd:3844
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "趁队伍卖捆包时，收集金属获取零件。"
 
-#: story/objectives.gd:3899
+#: story/objectives.gd:3949
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:3900 ui/settings_panel.gd:974
+#: story/objectives.gd:3950 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
-#: story/objectives.gd:3915
+#: story/objectives.gd:3965
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "先建造垃圾桶。旁边的秤会收购你的捆包。"
 
-#: story/objectives.gd:3917
+#: story/objectives.gd:3967
 msgid "Walk onto the outpost scale to sell."
 msgstr "走上前哨站的磅秤就能卖出捆包。"
 
-#: story/objectives.gd:3919 tools/walk_travel.gd:490
+#: story/objectives.gd:3969 tools/walk_travel.gd:490
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把捆包搬到这座基地垃圾桶旁的磅秤上。"
 
-#: story/objectives.gd:3921
+#: story/objectives.gd:3971
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：磅秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:3943
+#: story/objectives.gd:3993
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 
-#: story/objectives.gd:3944
+#: story/objectives.gd:3994
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:3980 story/objectives.gd:4014
+#: story/objectives.gd:4030 story/objectives.gd:4064
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
-#: story/objectives.gd:3992
+#: story/objectives.gd:4042
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的胸舱满了。%s 也有垃圾桶。"
 
-#: story/objectives.gd:3996
+#: story/objectives.gd:4046
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把捆包带到 %s。那里有磅秤。"
 
-#: story/objectives.gd:4000
+#: story/objectives.gd:4050
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 
-#: story/objectives.gd:4000
+#: story/objectives.gd:4050
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4048 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4100 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:908
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡起电子设备和金属来寻找零件。"
 
-#: story/objectives.gd:4058
+#: story/objectives.gd:4110
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4066
+#: story/objectives.gd:4118
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4150
+#: story/objectives.gd:4202
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4151
+#: story/objectives.gd:4203
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4161
+#: story/objectives.gd:4213
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4272 story/objectives.gd:4344 story/waypoint_badge.gd:121
+#: story/objectives.gd:4324 story/objectives.gd:4396 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d 米"
 
-#: story/objectives.gd:4294
+#: story/objectives.gd:4346
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
 
-#: story/objectives.gd:4333
+#: story/objectives.gd:4385
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "走到一半了，Lumi。你的队伍在基地卖掉了一车货。"
 
-#: story/objectives.gd:4337
+#: story/objectives.gd:4389
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4343 ui/rocket_picker.gd:179
+#: story/objectives.gd:4395 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -3594,7 +3602,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "未解锁"
@@ -3624,27 +3632,28 @@ msgstr "需要 %d 件收藏品（目前 %d 件）"
 msgid "Needs %s"
 msgstr "需要 %s"
 
-#: systems/decor.gd:202 systems/decor.gd:206
-msgid "Too close to the base machines"
-msgstr "离基地的机器太近了"
-
-#: systems/decor.gd:204 systems/decor.gd:219
+#: systems/decor.gd:202 systems/decor.gd:208 systems/decor.gd:223
+#: systems/decor.gd:225
 msgid "Something is already here"
 msgstr "这里已经有东西了"
 
-#: systems/decor.gd:209
+#: systems/decor.gd:206 systems/decor.gd:210
+msgid "Too close to the base machines"
+msgstr "离基地的机器太近了"
+
+#: systems/decor.gd:213
 msgid "Too far from the base"
 msgstr "离基地太远"
 
-#: systems/decor.gd:211
+#: systems/decor.gd:215
 msgid "That's water"
 msgstr "那是水面"
 
-#: systems/decor.gd:215
+#: systems/decor.gd:219
 msgid "Frozen in"
 msgstr "被冻住了"
 
-#: systems/decor.gd:217
+#: systems/decor.gd:221
 msgid "A building is in the way"
 msgstr "有建筑挡着"
 
@@ -4074,51 +4083,51 @@ msgstr "花费%s购买"
 msgid "Reach the next planet first."
 msgstr "先到达下一颗星球。"
 
-#: systems/museum.gd:413
+#: systems/museum.gd:422
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物馆建好了。Lumi 找到的一切都有了归处，留给后来的人。"
 
-#: systems/museum.gd:439
+#: systems/museum.gd:448
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "归来博物馆"
 
-#: systems/museum.gd:439
+#: systems/museum.gd:448
 msgid "THE MUSEUM OF %s"
 msgstr "%s 博物馆"
 
-#: systems/museum.gd:441
+#: systems/museum.gd:450
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:441
+#: systems/museum.gd:450
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumi 在这里找到的东西，为后来的人保存"
 
-#: systems/museum.gd:512 ui/codex_screen.gd:291 ui/codex_screen.gd:734
+#: systems/museum.gd:521 ui/codex_screen.gd:291 ui/codex_screen.gd:734
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: systems/museum.gd:526 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:535 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: systems/museum.gd:539 ui/codex_screen.gd:898
+#: systems/museum.gd:548 ui/codex_screen.gd:898
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: systems/museum.gd:607
+#: systems/museum.gd:620
 msgid "E   salute the Gnome Patrol"
 msgstr "E   向地精巡逻队敬礼"
 
-#: systems/museum.gd:607 tools/walk_museum.gd:85
+#: systems/museum.gd:620 tools/walk_museum.gd:85
 msgid "E   read the plaque"
 msgstr "E   阅读铭牌"
 
-#: systems/museum.gd:719
+#: systems/museum.gd:732
 msgid "Every find of %s has its place in the Museum."
 msgstr "在 %s 找到的一切，都在博物馆里有了位置。"
 
-#: systems/museum.gd:978
+#: systems/museum.gd:991
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
@@ -4685,31 +4694,31 @@ msgstr "只有 Mk I-II 机器人可以提前退休。%s 还要 %d 分钟才能�
 msgid "%s retires to the nursery garden. +%d parts, and the flowers get a caretaker."
 msgstr "%s 退休去了苗圃花园。+%d 零件，花儿也有了园丁。"
 
-#: systems/extras/nursery.gd:197
+#: systems/extras/nursery.gd:198 tools/yard_lineup.gd:284
 msgid "NURSERY"
 msgstr "苗圃"
 
-#: systems/extras/nursery.gd:221
+#: systems/extras/nursery.gd:222
 msgid "E   Say hi to %s"
 msgstr "E   和 %s 打招呼"
 
-#: systems/extras/nursery.gd:279
+#: systems/extras/nursery.gd:280
 msgid "CARETAKER · %s"
 msgstr "园丁 · %s"
 
-#: systems/extras/nursery.gd:326
+#: systems/extras/nursery.gd:327
 msgid "%s beeps hello and shows Lumi the marigolds."
 msgstr "%s 哔哔地打招呼，给 Lumi 看金盏花。"
 
-#: systems/extras/nursery.gd:327
+#: systems/extras/nursery.gd:328
 msgid "%s is busy with the watering can, but waves anyway."
 msgstr "%s 正忙着拿洒水壶，但还是挥了挥手。"
 
-#: systems/extras/nursery.gd:328
+#: systems/extras/nursery.gd:329
 msgid "%s hums to the seedlings. Retirement suits it."
 msgstr "%s 对着幼苗哼歌。退休生活很适合它。"
 
-#: systems/extras/nursery.gd:329
+#: systems/extras/nursery.gd:330
 msgid "%s points proudly at a new bud."
 msgstr "%s 骄傲地指着一个新花苞。"
 
@@ -4758,8 +4767,8 @@ msgid "Scan %d times with Juno"
 msgstr "用 Juno 扫描 %d 次"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:465 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -5118,7 +5127,7 @@ msgid "Base"
 msgstr "基础"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:542 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1188 tools/walk_pad.gd:577 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1188 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "退出"
@@ -5276,7 +5285,8 @@ msgstr "世界"
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "传家宝  ·  每个世界都保留"
 
-#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:267 ui/system_map.gd:902
+#: ui/ark_bridge.gd:163 ui/juno_hub.gd:469 ui/rocket_picker.gd:267
+#: ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  确认"
 
@@ -5391,7 +5401,7 @@ msgid "Models"
 msgstr "型号"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:448 ui/bench_bots.gd:722
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:273
+#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -5565,7 +5575,7 @@ msgstr "升级后储备金还差 %s。"
 msgid "This base"
 msgstr "这个基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
 #: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:999
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6746,7 +6756,7 @@ msgstr "灯笼机器人"
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:470
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  关闭"
@@ -7162,7 +7172,7 @@ msgstr "镜头"
 msgid "Garden"
 msgstr "花园"
 
-#: ui/juno_hub.gd:319
+#: ui/juno_hub.gd:325
 msgid "Juno called the hover-sled."
 msgstr "Juno 呼叫了悬浮雪橇。"
 
@@ -7524,7 +7534,7 @@ msgstr "锈得太重，%s起才能上色"
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"
 
-#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:230
 msgid "Build the Locker at the workbench, then open it in the yard."
 msgstr "在工作台建好储物柜，然后在院子里打开它。"
 
@@ -7553,23 +7563,23 @@ msgstr "解锁并穿上"
 msgid "Plain"
 msgstr "纯色"
 
-#: ui/locker_panel.gd:165
+#: ui/locker_panel.gd:170
 msgid "Previous category"
 msgstr "上一类别"
 
-#: ui/locker_panel.gd:165
+#: ui/locker_panel.gd:170
 msgid "Next category"
 msgstr "下一类别"
 
-#: ui/locker_panel.gd:224
+#: ui/locker_panel.gd:229
 msgid "The Locker"
 msgstr "储物柜"
 
-#: ui/locker_panel.gd:226
+#: ui/locker_panel.gd:231
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "装扮 Lumi 和每台机器人：颜色、眼睛、头饰、顶饰、机器人涂装。新部件会在游戏中逐步解锁。"
 
-#: ui/locker_panel.gd:275
+#: ui/locker_panel.gd:280
 msgid "Pets"
 msgstr "宠物"
 
@@ -14771,7 +14781,8 @@ msgstr "清理 20 个六角格"
 msgid "Upgrade the base to level 3"
 msgstr "将基地升到 3 级"
 
-#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/tidewell/route.json:objectives[tw_base3].short
+#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/rime/route.json:objectives[rime_base3].short
+#: data/planets/tidewell/route.json:objectives[tw_base3].short
 msgid "Base to level 3"
 msgstr "基地升到 3 级"
 
@@ -14779,7 +14790,7 @@ msgstr "基地升到 3 级"
 msgid "Upgrade the base to level 4"
 msgstr "将基地升到 4 级"
 
-#: data/goals.json:goals[base_4].short
+#: data/goals.json:goals[base_4].short data/planets/rime/route.json:objectives[rime_base4].short
 msgid "Base to level 4"
 msgstr "基地升到 4 级"
 
@@ -14808,7 +14819,7 @@ msgstr "火箭升到 Mk III"
 msgid "Upgrade the base to level 5"
 msgstr "将基地升到 5 级"
 
-#: data/goals.json:goals[base_5].short
+#: data/goals.json:goals[base_5].short data/planets/rime/route.json:goals[rime_base_5].short
 msgid "Base to level 5"
 msgstr "基地升到 5 级"
 
@@ -15837,7 +15848,7 @@ msgstr "把胸舱里的垃圾倒进垃圾桶，赚取方块。"
 msgid "With a Baler, you can pack each load on the spot, Lumi."
 msgstr "Lumi，有了打包机，你就能就地打包了。"
 
-#: data/objectives.json:objectives[power].text data/planets/tidewell/route.json:objectives[tw_salt].short
+#: data/objectives.json:objectives[power].text data/planets/rime/route.json:objectives[rime_ice].short data/planets/tidewell/route.json:objectives[tw_salt].short
 msgid "Sell 3 bales"
 msgstr "卖掉 3 个捆包"
 
@@ -15884,7 +15895,7 @@ msgstr "捡起轮廓里的垃圾。干净的地面会变绿。"
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr "清出那片地。我想看看还有什么活着。"
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr "在工作台的“基地”分类选择机器人舱。"
 
@@ -16488,6 +16499,14 @@ msgstr "营地桅杆"
 msgid "Home on Rime. The camp, the workbench and the first robots."
 msgstr "你在 Rime 的基地。这里有营地、工作台和第一批机器人。"
 
+#: data/planets.json:rime.hubs[drill_camp].reason
+msgid "The rocket's pad on Rime. Every heat pipe on this moon starts at this camp."
+msgstr "火箭在 Rime 的发射台。这颗卫星上的每条热力管道都从这座营地出发。"
+
+#: data/planets.json:rime.hubs[drill_camp].hint
+msgid "Drill Camp. Home for now. The Camp Mast can carry my voice once you build a tower."
+msgstr "钻探营地。暂时的家。等你建好信号塔，营地桅杆就能传送我的声音。"
+
 #: data/planets.json:rime.hubs[thaw_springs].name
 msgid "Thaw Springs"
 msgstr "融雪泉"
@@ -16499,6 +16518,14 @@ msgstr "温泉水箱"
 #: data/planets.json:rime.hubs[thaw_springs].desc
 msgid "Warm water still runs under the ice. Wake it and the camp has heat."
 msgstr "冰下还有温水流过。启动温泉，营地就有暖气了。"
+
+#: data/planets.json:rime.hubs[thaw_springs].reason
+msgid "Steam on the horizon, Lumi. Something under Thaw Springs is still warm."
+msgstr "Lumi，地平线上有蒸汽。融雪泉下面还有东西是暖的。"
+
+#: data/planets.json:rime.hubs[thaw_springs].hint
+msgid "Thaw Springs. Wake the Spring Tank and warm water runs to the camp again."
+msgstr "融雪泉。唤醒温泉水箱，温水就会重新流向营地。"
 
 #: data/planets.json:rime.hubs[derrick_nine].name
 msgid "Derrick Nine"
@@ -16512,6 +16539,14 @@ msgstr "钻井架"
 msgid "The ninth drill rig. Its sledges still hold ice for fuel."
 msgstr "第九座钻机。雪橇上还有用来制造燃料的冰。"
 
+#: data/planets.json:rime.hubs[derrick_nine].reason
+msgid "Derrick Nine cut ice for the fuel works. Its sledges are still loaded."
+msgstr "九号钻塔曾为燃料厂切冰。它的雪橇上还装着货。"
+
+#: data/planets.json:rime.hubs[derrick_nine].hint
+msgid "Derrick Nine. Wake the Drill Derrick. This time it lifts ice, not rock."
+msgstr "九号钻塔。唤醒钻井架。这一次它吊起的是冰，不是岩石。"
+
 #: data/planets.json:rime.hubs[lantern_lake].name
 msgid "Lantern Lake"
 msgstr "灯笼湖"
@@ -16523,6 +16558,14 @@ msgstr "灯笼塔"
 #: data/planets.json:rime.hubs[lantern_lake].desc
 msgid "Fishing huts on a frozen lake. Under the ice, the water moves."
 msgstr "结冰的湖面上有几间钓鱼小屋。冰层下，湖水还在流动。"
+
+#: data/planets.json:rime.hubs[lantern_lake].reason
+msgid "Someone kept a lamp lit at Lantern Lake. Fishing huts, on a mining moon."
+msgstr "有人在灯笼湖一直点着一盏灯。采矿的卫星上，竟然有钓鱼小屋。"
+
+#: data/planets.json:rime.hubs[lantern_lake].hint
+msgid "Lantern Lake. Wake the Lantern Tower. Under the huts, the water still moves."
+msgstr "灯笼湖。唤醒灯笼塔。小屋下面，湖水还在流动。"
 
 #: data/planets.json:rime.hubs[melt_works].name
 msgid "Melt Works"
@@ -16536,6 +16579,14 @@ msgstr "融冰炉烟囱"
 msgid "Where the miners turned ice into rocket fuel. Wake it for Parts."
 msgstr "矿工们在这里把冰制成火箭燃料。启动工厂就能获得零件。"
 
+#: data/planets.json:rime.hubs[melt_works].reason
+msgid "The old heat pipes all lead to Melt Works. That's where ice becomes fuel."
+msgstr "旧热力管道全都通向融冰厂。冰就是在那里变成燃料的。"
+
+#: data/planets.json:rime.hubs[melt_works].hint
+msgid "Melt Works. Wake the Melt Stack and we can fill the rocket from the ice."
+msgstr "融冰厂。唤醒融冰炉烟囱，我们就能用冰给火箭加满燃料。"
+
 #: data/planets.json:rime.hubs[the_borehole].name
 msgid "The Borehole"
 msgstr "钻井"
@@ -16547,6 +16598,14 @@ msgstr "提升井架"
 #: data/planets.json:rime.hubs[the_borehole].desc
 msgid "The shaft they drilled to the moon's warm heart."
 msgstr "他们挖出的这口竖井直通这颗卫星温暖的内核。"
+
+#: data/planets.json:rime.hubs[the_borehole].reason
+msgid "The Borehole goes down to where this moon's warm heart was. I want to see."
+msgstr "钻井一直通到这颗卫星温暖内核曾在的地方。我想去看看。"
+
+#: data/planets.json:rime.hubs[the_borehole].hint
+msgid "The Borehole. Wake the Headframe. The drill logs say what they took."
+msgstr "钻井。唤醒提升井架。钻探记录里写着他们拿走了什么。"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].name
 msgid "Glasshouse Ridge"
@@ -16560,6 +16619,14 @@ msgstr "山脊水箱"
 msgid "Domes kept warm by the springs. The first green on Rime."
 msgstr "温泉为穹顶供暖。Rime 最早的绿意就在这里。"
 
+#: data/planets.json:rime.hubs[glasshouse_ridge].reason
+msgid "A keeper's diary says seedlings were left at Glasshouse Ridge. In a coat."
+msgstr "一位守护者的日记说，有幼苗留在了温室山脊。裹在一件外套里。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].hint
+msgid "Glasshouse Ridge. Wake the Ridge Tank and the domes get warm water again."
+msgstr "温室山脊。唤醒山脊水箱，穹顶就又有温水了。"
+
 #: data/planets.json:rime.hubs[snowcat_depot].name
 msgid "Snowcat Depot"
 msgstr "雪地车站"
@@ -16568,9 +16635,17 @@ msgstr "雪地车站"
 msgid "Last Snowcat"
 msgstr "最后的雪地车"
 
-#: data/planets.json:rime.hubs[snowcat_depot].desc data/planets.json:rime.hubs[ice_road].desc data/planets.json:rime.hubs[pipe_bend].desc
-msgid "An old station off the route. Wake it for Parts."
-msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
+#: data/planets.json:rime.hubs[snowcat_depot].desc
+msgid "The garage for the camp's snowcats. One never left its bay."
+msgstr "营地雪地车的车库。有一辆始终没有离开车位。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].reason
+msgid "The crews parked their snowcats at the depot and took the last shuttle out."
+msgstr "工人们把雪地车停进车库，搭最后一班穿梭机离开了。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].hint
+msgid "Snowcat Depot. Wake the Last Snowcat. The sheds are full of spare Parts."
+msgstr "雪地车站。唤醒最后的雪地车。棚屋里堆满了备用零件。"
 
 #: data/planets.json:rime.hubs[relay_ridge].name
 msgid "Relay Ridge"
@@ -16580,10 +16655,17 @@ msgstr "中继山脊"
 msgid "Relay Mast"
 msgstr "中继桅杆"
 
-#: data/planets.json:rime.hubs[relay_ridge].desc data/planets.json:rime.hubs[cold_store].desc data/planets.json:rime.hubs[north_shaft].desc
-#: data/planets.json:rime.hubs[weather_hut].desc
-msgid "An old station off the route. Wake it for Ice."
-msgstr "航线之外的一座旧站点。唤醒它可以获得冰。"
+#: data/planets.json:rime.hubs[relay_ridge].desc
+msgid "A radio mast on the high ridge. Every mine memo passed through it."
+msgstr "高高山脊上的一座无线电桅杆。矿场的每份通告都经它转发。"
+
+#: data/planets.json:rime.hubs[relay_ridge].reason
+msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
+msgstr "中继山脊转发过矿场发出的每份通告。也许还留着副本。"
+
+#: data/planets.json:rime.hubs[relay_ridge].hint
+msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
+msgstr "中继山脊。唤醒中继桅杆，我们就能看到是谁签署了那些命令。"
 
 #: data/planets.json:rime.hubs[cold_store].name
 msgid "Cold Store"
@@ -16593,6 +16675,18 @@ msgstr "冷库"
 msgid "Store Stack"
 msgstr "仓库烟囱"
 
+#: data/planets.json:rime.hubs[cold_store].desc
+msgid "Sheds cut into the ice, where the camp kept a winter of food."
+msgstr "凿进冰层的棚屋，营地在这里存放过一整个冬天的食物。"
+
+#: data/planets.json:rime.hubs[cold_store].reason
+msgid "The Cold Store fed every crew on Rime. They left the shelves full."
+msgstr "冷库供应过 Rime 上每一支队伍的伙食。他们走时，货架还是满的。"
+
+#: data/planets.json:rime.hubs[cold_store].hint
+msgid "Cold Store. Wake the Store Stack. The sheds are still stacked with Ice."
+msgstr "冷库。唤醒仓库烟囱。棚屋里还堆着冰。"
+
 #: data/planets.json:rime.hubs[mess_hall].name
 msgid "Mess Hall"
 msgstr "食堂"
@@ -16601,9 +16695,17 @@ msgstr "食堂"
 msgid "Hall Tank"
 msgstr "食堂水箱"
 
-#: data/planets.json:rime.hubs[mess_hall].desc data/planets.json:rime.hubs[ferry_cut].desc
-msgid "An old station off the route. Wake it for parts."
-msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
+#: data/planets.json:rime.hubs[mess_hall].desc
+msgid "The long hut where every shift ate together. The kettle is still on the stove."
+msgstr "每个班次一起吃饭的长屋。水壶还搁在炉子上。"
+
+#: data/planets.json:rime.hubs[mess_hall].reason
+msgid "Every shift ate at the Mess Hall. The cook's menu is still chalked on the board."
+msgstr "每个班次都在食堂吃饭。厨师用粉笔写的菜单还留在板子上。"
+
+#: data/planets.json:rime.hubs[mess_hall].hint
+msgid "Mess Hall. Wake the Hall Tank and the kitchen has hot water again."
+msgstr "食堂。唤醒食堂水箱，厨房就又有热水了。"
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -16613,6 +16715,18 @@ msgstr "冰路驿站"
 msgid "Road Snowcat"
 msgstr "公路雪地车"
 
+#: data/planets.json:rime.hubs[ice_road].desc
+msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
+msgstr "横穿冰原的雪地车道上的一处驿站。几只燃料桶，一间候车小屋。"
+
+#: data/planets.json:rime.hubs[ice_road].reason
+msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
+msgstr "冰路从钻机一直通到工厂。半路上有一处驿站。"
+
+#: data/planets.json:rime.hubs[ice_road].hint
+msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
+msgstr "冰路驿站。唤醒公路雪地车。养路队在小屋里留下了零件。"
+
 #: data/planets.json:rime.hubs[north_shaft].name
 msgid "North Shaft"
 msgstr "北部竖井"
@@ -16620,6 +16734,18 @@ msgstr "北部竖井"
 #: data/planets.json:rime.hubs[north_shaft].landmark.name
 msgid "North Headframe"
 msgstr "北部井架"
+
+#: data/planets.json:rime.hubs[north_shaft].desc
+msgid "A second shaft, sunk when the first ran cold. One was not enough."
+msgstr "第二口竖井，在第一口冷下来之后开凿。一口还不够。"
+
+#: data/planets.json:rime.hubs[north_shaft].reason
+msgid "One shaft wasn't enough for them. They sank another in the north."
+msgstr "一口竖井满足不了他们。他们在北边又开了一口。"
+
+#: data/planets.json:rime.hubs[north_shaft].hint
+msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
+msgstr "北部竖井。唤醒北部井架。他们用粉笔把每一车货都记在了墙上。"
 
 #: data/planets.json:rime.hubs[ferry_cut].name
 msgid "Ferry Cut"
@@ -16629,6 +16755,18 @@ msgstr "渡船水道"
 msgid "Ferry Lantern"
 msgstr "渡口提灯"
 
+#: data/planets.json:rime.hubs[ferry_cut].desc
+msgid "A channel sawn through the lake ice, kept open for the supply ferry."
+msgstr "在湖冰上锯出的一条水道，一直为补给渡船保持畅通。"
+
+#: data/planets.json:rime.hubs[ferry_cut].reason
+msgid "They sawed a channel through the lake ice for a ferry. Then it froze over."
+msgstr "他们为渡船在湖冰上锯出一条水道。后来它又冻上了。"
+
+#: data/planets.json:rime.hubs[ferry_cut].hint
+msgid "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again."
+msgstr "渡船水道。唤醒渡口提灯。总有一天，渡船能再次过湖。"
+
 #: data/planets.json:rime.hubs[weather_hut].name
 msgid "Weather Hut"
 msgstr "气象小屋"
@@ -16637,6 +16775,18 @@ msgstr "气象小屋"
 msgid "Weather Mast"
 msgstr "气象桅杆"
 
+#: data/planets.json:rime.hubs[weather_hut].desc
+msgid "A small hut and a mast that logged the cold. Colder every year."
+msgstr "一间小屋和一根记录寒冷的桅杆。一年比一年冷。"
+
+#: data/planets.json:rime.hubs[weather_hut].reason
+msgid "The Weather Hut wrote down the cold every day. I want to see when it began."
+msgstr "气象小屋每天都记下寒冷的程度。我想看看它是从哪天开始的。"
+
+#: data/planets.json:rime.hubs[weather_hut].hint
+msgid "Weather Hut. Wake the Weather Mast. The log has the day the lakes froze."
+msgstr "气象小屋。唤醒气象桅杆。记录里有湖泊结冰的那一天。"
+
 #: data/planets.json:rime.hubs[pipe_bend].name
 msgid "Pipe Bend"
 msgstr "管道弯头"
@@ -16644,6 +16794,18 @@ msgstr "管道弯头"
 #: data/planets.json:rime.hubs[pipe_bend].landmark.name
 msgid "Pipe Derrick"
 msgstr "管道井架"
+
+#: data/planets.json:rime.hubs[pipe_bend].desc
+msgid "Where the main heat pipe turns toward the launch pads. Valves as big as doors."
+msgstr "主热力管道在这里转向发射台。阀门有门那么大。"
+
+#: data/planets.json:rime.hubs[pipe_bend].reason
+msgid "The heat pipe turns at Pipe Bend. Away from the camps, toward the launch pads."
+msgstr "热力管道在管道弯头转了向。离开营地，通往发射台。"
+
+#: data/planets.json:rime.hubs[pipe_bend].hint
+msgid "Pipe Bend. Wake the Pipe Derrick. The heat went up this pipe and off the moon."
+msgstr "管道弯头。唤醒管道井架。热量就是顺着这条管道被送离了这颗卫星。"
 
 #: data/planets.json:ochre.tagline
 msgid "The miners' first open-pit strip mine, closest to the twin suns."
@@ -19225,9 +19387,49 @@ msgstr "有人用外套裹住了这些幼苗。以前你也这样给小苗盖被
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
 msgstr "Rime。你以前总问我湖是什么声音。我们把这片湖唤醒，让你听听。"
 
+#: data/story_arc.json:planets.rime.arrive
+msgid "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."
+msgstr "Lumi，这些冰全是冻住的燃料。融化之后，火箭就能喝了。"
+
 #: data/story_arc.json:planets.rime.leave
 msgid "I found the order to drain the heat. It came from the head office on Anvil."
 msgstr "我找到了抽取热量的命令，来自 Anvil 的总部。"
+
+#: data/story_arc.json:planets.rime.leave
+msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
+msgstr "听，Lumi。冰层下有水在流动。还算不上湖，但快了。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_2.why
+msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
+msgstr "泵房里堆满了备用零件。在这里留一支队伍，就能让温泉保持干净。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_3.why
+msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
+msgstr "Lumi，那些雪橇上的冰我们可以拿来花。在这里留一支队伍，还能切出更多。"
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "Lumi，这枚火箭只能补给三座基地。灯笼湖会是第四座。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_4.why
+msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
+msgstr "Lumi，把那盏灯重新点亮吧。这样你的队伍在黑暗中也能找到湖。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_5.why
+msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
+msgstr "Lumi，工厂的工具都还在。唤醒它，那些零件就归我们了。"
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "这枚火箭最多只能补给五座基地。要去钻井，得换一枚更大的。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_6.why
+msgid "The miners never collected their last pay. It is still in the winder house."
+msgstr "矿工们一直没来领最后一笔工钱。它还放在绞车房里。"
+
+#: data/story_arc.json:planets.rime.steps.hub_wake_7.why
+msgid "Someone meant to come back for these seedlings. We can keep them warm instead."
+msgstr "有人本打算回来接这些幼苗。那就由我们来替他给它们保暖吧。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -21706,6 +21908,90 @@ msgstr "趁 WREN 追踪信号时，帮各支队伍扫清尘土。"
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
 msgstr "杂音里有人说话。看看能不能找到信号源。"
 
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
+msgid "The frozen camp"
+msgstr "冰封的营地"
+
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].line
+msgid "Cold down there, Lumi. Start close to the camp."
+msgstr "下面很冷，Lumi。先从营地附近开始吧。"
+
+#: data/planets/rime/chapters.json:chapters[rime_frozen_camp].done
+msgid "Drill Camp has a voice, a Heater and a little Ice."
+msgstr "钻探营地有了声音、加热器，还有一点冰。"
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].title
+msgid "Steam on the horizon"
+msgstr "地平线上的蒸汽"
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].line
+msgid "See that steam? Something at Thaw Springs is still warm."
+msgstr "看到那股蒸汽了吗？融雪泉还有东西是暖的。"
+
+#: data/planets/rime/chapters.json:chapters[rime_steam].done
+msgid "Thaw Springs is awake, and the camp has heat."
+msgstr "融雪泉醒来了，营地有了暖气。"
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].title
+msgid "A crew for the cold"
+msgstr "不怕冷的队伍"
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].line
+msgid "This frost holds on to its trash. We need a plow."
+msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
+
+#: data/planets/rime/chapters.json:chapters[rime_crew].done
+msgid "A Frost Plow is working the ice at Drill Camp."
+msgstr "一台 Frost Plow 正在钻探营地的冰面上干活。"
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].title
+msgid "Ice for the rocket"
+msgstr "给火箭的冰"
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].line
+msgid "This ice is frozen fuel, Lumi. Derrick Nine used to cut it."
+msgstr "Lumi，这些冰是冻住的燃料。九号钻塔从前负责切冰。"
+
+#: data/planets/rime/chapters.json:chapters[rime_fuel].done
+msgid "Derrick Nine and Lantern Lake are awake."
+msgstr "九号钻塔和灯笼湖都醒来了。"
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].title
+msgid "Follow the pipes"
+msgstr "沿着管道走"
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].line
+msgid "Every pipe here runs the same way. Let's see where."
+msgstr "这里的每条管道都朝同一个方向。我们去看看通向哪里。"
+
+#: data/planets/rime/chapters.json:chapters[rime_follow].done
+msgid "Melt Works can turn ice into fuel again."
+msgstr "融冰厂又能把冰变成燃料了。"
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].title
+msgid "The warm heart"
+msgstr "温暖的内核"
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].line
+msgid "The Borehole goes all the way down. I want to see why."
+msgstr "钻井一路通到最深处。我想知道为什么。"
+
+#: data/planets/rime/chapters.json:chapters[rime_heart].done
+msgid "We know what the miners took, and the domes are warm."
+msgstr "我们知道矿工们拿走了什么，穹顶也暖起来了。"
+
+#: data/planets/rime/chapters.json:chapters[rime_office].title
+msgid "Signed by head office"
+msgstr "总部的签名"
+
+#: data/planets/rime/chapters.json:chapters[rime_office].line
+msgid "Every memo on this moon has the same stamp. Whose is it?"
+msgstr "这颗卫星上的每份通告都盖着同一个印章。是谁的？"
+
+#: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Rime is warming, and the way to Anvil is open."
+msgstr "Rime 正在回暖，通往 Anvil 的路打开了。"
+
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
 msgstr "在 Rime 上清理 3 个六角格"
@@ -21718,13 +22004,105 @@ msgstr "跟着标记走。捡起每个六角格里的全部垃圾。"
 msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
 msgstr "我还以为这颗卫星早就冻透了。Lumi，快看那股蒸汽！"
 
+#: data/planets/rime/route.json:objectives[rime_ice].text
+msgid "Sell three bales for Ice"
+msgstr "卖掉三个捆包换冰"
+
+#: data/planets/rime/route.json:objectives[rime_ice].desc
+msgid "Carry bales to the scale by the bin. On Rime it pays in Ice."
+msgstr "把捆包搬到垃圾桶旁边的磅秤上。在 Rime，它用冰结账。"
+
+#: data/planets/rime/route.json:objectives[rime_ice].lines
+msgid "The miners paid each other in Ice. Clear bricks, cut from meltwater."
+msgstr "矿工们彼此用冰付账。那是用融水冻成后切出的透明冰砖。"
+
+#: data/planets/rime/route.json:objectives[rime_heater].text data/planets/rime/route.json:objectives[rime_heater].short
+msgid "Fit the Heater"
+msgstr "安装加热器"
+
+#: data/planets/rime/route.json:objectives[rime_heater].desc
+msgid "Workbench, Upgrades tab. It keeps the cold off you for longer."
+msgstr "工作台的“升级”页签。它能让你更久不受寒冷影响。"
+
+#: data/planets/rime/route.json:objectives[rime_heater].lines
+msgid "You'll frost over out there, Lumi. Fit a Heater before you go far."
+msgstr "Lumi，你在外面会结霜的。走远之前先装上加热器。"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].text
+msgid "Upgrade the Heater to level 2"
+msgstr "将加热器升到 2 级"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].short
+msgid "Heater level 2"
+msgstr "加热器 2 级"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].desc
+msgid "Workbench, Upgrades tab. At level 2 the cold can't slow you down."
+msgstr "工作台的“升级”页签。到了 2 级，寒冷就拖慢不了你了。"
+
+#: data/planets/rime/route.json:objectives[rime_heater2].lines
+msgid "The springs still had a spare coil. Your Heater can take it."
+msgstr "温泉那里还有一个备用线圈。你的加热器正好能装上。"
+
+#: data/planets/rime/route.json:objectives[rime_base3].text
+msgid "Rebuild Drill Camp to level 3"
+msgstr "把钻探营地重建到 3 级"
+
+#: data/planets/rime/route.json:objectives[rime_base3].desc data/planets/tidewell/route.json:objectives[tw_base3].desc
+msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
+msgstr "工作台的“升级”页签。基地越大，能供电的机器人就越多。"
+
+#: data/planets/rime/route.json:objectives[rime_base3].lines
+msgid "Your crew was built for grass, Lumi. Make room at the camp for one more."
+msgstr "Lumi，你的队伍是为草地造的。在营地里再腾一个位置吧。"
+
+#: data/planets/rime/route.json:objectives[rime_plow].text data/planets/rime/route.json:objectives[rime_plow].short
+msgid "Build a Frost Plow"
+msgstr "建造一台 Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow].desc
+msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
+msgstr "在机器人舱建造 Frost Plow，把垃圾从冰里化出来。"
+
+#: data/planets/rime/route.json:objectives[rime_plow].lines
+msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
+msgstr "Frost Plow 有一片温热的铲刃。它把垃圾化开，身后留下捆包。"
+
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 10% of Rime"
-msgstr "把 Rime 清理到 10%"
+msgid "Clean 5% of Rime"
+msgstr "把 Rime 清理到 5%"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
 msgstr "矿工们从冰层下取热。这些旧管道通往融冰厂。"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].text
+msgid "Run two Frost Plows"
+msgstr "运行 2 台 Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].short
+msgid "Two Frost Plows"
+msgstr "2 台 Frost Plow"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].desc
+msgid "Build another at the Bot Bay. Plows keep working when you fly on."
+msgstr "去机器人舱再造一台。你飞走以后，它们会继续干活。"
+
+#: data/planets/rime/route.json:objectives[rime_plow2].lines
+msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
+msgstr "融冰厂每天能用这些冰装满一艘运输船。我们只需要够一枚火箭用的量。"
+
+#: data/planets/rime/route.json:objectives[rime_base4].text
+msgid "Rebuild Drill Camp to level 4"
+msgstr "把钻探营地重建到 4 级"
+
+#: data/planets/rime/route.json:objectives[rime_base4].desc
+msgid "Workbench, Upgrades tab. The Borehole's Ice helps pay for it."
+msgstr "工作台的“升级”页签。钻井的冰能帮着付这笔钱。"
+
+#: data/planets/rime/route.json:objectives[rime_base4].lines
+msgid "They drilled down to this moon's warm heart and sold it by the tanker. So the lakes froze."
+msgstr "他们一直钻到这颗卫星温暖的内核，一船一船地卖掉。湖泊就这样冻住了。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 15% of Rime"
@@ -21737,6 +22115,34 @@ msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
 #: data/planets/rime/route.json:objectives[rime_exit].lines
 msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
 msgstr "Lumi，玻璃又起雾了。再看看供暖账单。Anvil 买的热量够一整座城用。"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].text
+msgid "Run three Frost Plows"
+msgstr "运行 3 台 Frost Plow"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].short
+msgid "Three Frost Plows"
+msgstr "3 台 Frost Plow"
+
+#: data/planets/rime/route.json:goals[rime_base_5].text
+msgid "Rebuild Drill Camp to level 5"
+msgstr "把钻探营地重建到 5 级"
+
+#: data/planets/rime/route.json:goals[rime_pct30].text
+msgid "Clean 30% of Rime"
+msgstr "把 Rime 清理到 30%"
+
+#: data/planets/rime/route.json:goals[rime_pct30].short
+msgid "Rime to 30%"
+msgstr "Rime 达到 30%"
+
+#: data/planets/rime/route.json:goals[rime_pct50].text
+msgid "Clean 50% of Rime"
+msgstr "把 Rime 清理到 50%"
+
+#: data/planets/rime/route.json:goals[rime_pct50].short
+msgid "Rime to 50%"
+msgstr "Rime 达到 50%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
@@ -21793,10 +22199,6 @@ msgstr "红树林还活着。小小一片，但还活着。有人知道了一定
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "把 Saltpan Landing 重建至 3 级"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].desc
-msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
-msgstr "工作台的“升级”页签。基地越大，能供电的机器人就越多。"
 
 #: data/planets/tidewell/route.json:objectives[tw_base3].lines
 msgid "The pans can power more robots if you build the base up."
@@ -21902,6 +22304,21 @@ msgstr "把 Tidewell 清理到 30%"
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
 
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "在工作台的“建造”页签选择机器人舱。"
+
+#~ msgid "An old station off the route. Wake it for Parts."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
+
+#~ msgid "An old station off the route. Wake it for Ice."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得冰。"
+
+#~ msgid "An old station off the route. Wake it for parts."
+#~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
+
+#~ msgid "Clean 10% of Rime"
+#~ msgstr "把 Rime 清理到 10%"
+
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "先在“建造”页签建好机器人苗圃。"
 
@@ -21928,9 +22345,6 @@ msgstr "Tidewell 达到 30%"
 
 #~ msgid "Build tab. He lights the dark and finds missed trash."
 #~ msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
-
-#~ msgid "At the workbench, choose Bot Bay in the Build tab."
-#~ msgstr "在工作台的“建造”页签选择机器人舱。"
 
 #~ msgid "Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines."
 #~ msgstr "机架修复完毕。在工作台的“建造 → 机器”中可以找到机器人制造机。"

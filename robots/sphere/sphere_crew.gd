@@ -154,6 +154,7 @@ var _far_groups: Array[Array] = []  # this round's far groups: the roster by slo
 var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
+var _steer_only: Dictionary = {}  # keys of _site_obs that close no hex (set_obstacles close_hexes false)
 var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
 var blocked: Dictionary = {}  # cell -> true
 ## Near bales as real JunkCubes (only with visuals).
@@ -1747,16 +1748,25 @@ func release(c: int) -> void:
 
 ## The solid shapes of a site (or any building group) under `key`: routes and claims avoid the
 ## cells under them, near robots steer round them. Pass [] to clear.
-func set_obstacles(key: Variant, circles: Array) -> void:
+## `close_hexes` false: small things in open ground (a garden statue). Robots steer round them the
+## same, but they close no hex to routes: one statue near a hex's middle shut the whole 17 m hex.
+func set_obstacles(key: Variant, circles: Array, close_hexes: bool = true) -> void:
 	_yard_drive.invalidate()
 	_yard_walls.clear()
 	if circles.is_empty():
 		_site_obs.erase(key)
+		_steer_only.erase(key)
 	else:
 		_site_obs[key] = circles
+		if close_hexes:
+			_steer_only.erase(key)
+		else:
+			_steer_only[key] = true
 	var before := blocked.duplicate()
 	blocked.clear()
 	for k: Variant in _site_obs:
+		if _steer_only.has(k):
+			continue
 		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
 			blocked[c] = true
 	for shore: ShoreField in _shores.values():

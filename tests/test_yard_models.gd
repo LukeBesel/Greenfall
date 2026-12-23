@@ -267,7 +267,7 @@ func test_the_signal_tower_has_one_mast_and_one_sign_on_every_preset() -> void:
 		Settings.quality = Settings.Quality.HIGH
 		YardModels._on_settings()
 		assert_eq(_tris([mast.get_node("Tower")] as Array[MeshInstance3D]), full[t - 1])
-		assert_eq(_shown(mast, false).size(), 2, "mast and live sign")
+		assert_eq(_shown(mast, false).size(), 3, "mast, live sign and its ring (assets/yard/signs.glb)")
 		assert_true((mast.get_node("Sign") as Node3D).visible)
 		Settings.quality = Settings.Quality.LOW
 		YardModels._on_settings()

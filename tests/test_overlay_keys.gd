@@ -269,7 +269,10 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	await get_tree().process_frame
 	assert_true((_world.get_node("SphereCommand") as SphereCommand).overlay.visible)
 	hub.step(-1)
-	assert_eq(hub.page, "map", "round the end")
+	assert_eq([hub.page, hub._pick], ["robots", "lens"], "round the end: a tab that starts something is only marked")
+	hub.step(-1)
+	hub.step(-1)
+	assert_eq([hub.page, hub._pick], ["map", ""], "and the page before those")
 	hub.close()
 	GameState.flags = flags
 	await get_tree().process_frame

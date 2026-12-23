@@ -162,3 +162,21 @@ func test_a_crew_leaves_home_and_comes_back() -> void:
 		assert_gte(sides, 6, "%s: a robot leaves the base on (nearly) every side and can come back" % nm)
 		p.free()
 	assert_eq(seen_n, want.size(), "every named base was built")
+
+
+## The landing pod comes down in the south of the home yard. Two fuel tanks stood there: the pod was
+## pushed in between them, and Lumi was shut in on the first walk.
+func test_nothing_of_the_camp_stands_where_the_pod_lands() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	RimeHubSite.place("hub_camp", root, 0, 0.0, {})
+	var pod: Vector3 = VerdanceSite.START_YARD_ANCHORS["pod"][0]
+	var seen: int = 0
+	for c: CollisionShape3D in root.find_children("*", "CollisionShape3D", true, false):
+		if c.shape is ConcavePolygonShape3D:
+			continue  # the ground
+		seen += 1
+		var box: AABB = c.global_transform * c.shape.get_debug_mesh().get_aabb()
+		var near := Vector2(clampf(pod.x, box.position.x, box.end.x), clampf(pod.z, box.position.z, box.end.z))
+		assert_gt(near.distance_to(Vector2(pod.x, pod.z)), 3.5, "%s at %s leaves the pod room" % [c.get_parent().name, box.get_center()])
+	assert_gt(seen, 10, "the camp's walls were looked at")
