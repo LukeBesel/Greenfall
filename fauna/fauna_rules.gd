@@ -57,6 +57,8 @@ static func _add_planets() -> void:
 		var own: Dictionary = PlanetFiles.read(pid, "fauna.json")
 		if own.is_empty():
 			continue
+		for d: Dictionary in own.get("species", []):
+			d["planet"] = pid  # its Codex page waits until that planet is open (OnePlanet)
 		(_cfg["species"] as Array).append_array(own.get("species", []))
 		own.erase("species")
 		PlanetCfg.deep_merge(tags.get_or_add(pid, {}) as Dictionary, own)

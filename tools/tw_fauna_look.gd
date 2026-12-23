@@ -123,9 +123,25 @@ func _stop(stop: String, k: int) -> void:
 			_watch(sea0, str(o["watch"]))
 	var fa: Fauna = world.get("fauna") as Fauna
 	print("[tw-fauna] stop %d %s: %s" % [k, stop, str(fa.census()) if fa else "no base near: no animals"])
+	if DevHooks.has("tw-fauna-why") and fa:  # the ground near Lumi as the rules see it
+		fa._rp_scan = null
+		fa._rp_contexts()
+		var sum: Dictionary = {}
+		for c: Dictionary in fa._rp_ctxs:
+			var what: String = "water" if c["water"] else ("yard" if c["hub"] else ("dirty" if not c["clean"] else "clean l%d area %.1f %s" % [c["level"], c["area"], "near" if fa._rp_fd[c["hex"]] < 55.0 else "far"]))
+			sum[what] = int(sum.get(what, 0)) + 1
+		print("[tw-fauna] stop %d ground: regions %s, spawned %d, waiting %d; %s" % [k, fa.regs, fa.animals.size(), fa._cooldown.size(), sum])
 	var sea: Node = get_tree().get_first_node_in_group("sea_life")
 	if sea:
 		print("[tw-fauna] stop %d sea: %s" % [k, str(sea.call("census"))])
+		if DevHooks.has("tw-fauna-cost"):
+			var t0: int = Time.get_ticks_usec()
+			var most: int = 0
+			for i: int in 300:
+				var t1: int = Time.get_ticks_usec()
+				sea.call("_process", 0.0167)
+				most = maxi(most, Time.get_ticks_usec() - t1)
+			print("[tw-fauna] stop %d sea: %.2f ms a frame, %.2f the longest" % [k, (Time.get_ticks_usec() - t0) / 300000.0, most / 1000.0])
 		if DevHooks.has("tw-fauna-open") and not (sea.get("_wet") as PackedInt32Array).is_empty():  # how much of the water round Lumi is free of floating trash
 			for r: float in [0.6, 1.0, 1.5, 2.0, 3.0]:
 				var wet: PackedInt32Array = sea.get("_wet")
