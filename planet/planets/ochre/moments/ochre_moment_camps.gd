@@ -33,7 +33,7 @@ const TUNE: Array[int] = [0, 2, 4, 2, 5, 4, 2, 0, 1, 2, 4, 5, 4, 2, 1, 0]  # the
 
 var camps: Array[Dictionary] = []
 
-var _carry: int = -1             # the firewood on Lumi's back
+var _carry: int = -1             # the firewood on Lumi's head
 var _tune_at: int = 0
 
 
@@ -568,7 +568,7 @@ func _ready() -> void:
 	set_process(false)
 
 
-## Only while he carries wood: it rides on his back.
+## Only while he carries wood: it rides on his head.
 func _process(_delta: float) -> void:
 	for c: Dictionary in camps:
 		if c["kind"] == "kettle" and _carry >= 0 and c.has("root") and is_instance_valid(all.land.focus):
@@ -576,7 +576,7 @@ func _process(_delta: float) -> void:
 			(c["n"]["wood%d" % _carry] as Node3D).global_transform = f * Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * 0.8), CARRY_AT)
 
 
-const CARRY_AT := Vector3(0, 1.42, -0.05)
+const CARRY_AT := Vector3(0, 1.25, -0.15)  # on top of his head, behind the antenna
 
 
 func _stoke(c: Dictionary) -> void:
