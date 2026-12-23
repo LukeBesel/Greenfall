@@ -101,7 +101,8 @@ class Animal:
 	var act: String = ""  # what FaunaLife has it doing
 	var act_t: float = 0.0
 	var look_t: float = 0.0
-	var mate: Animal  # the other one in a chase
+	var mate: Animal  # the other one in a chase (cleared by FaunaLife.end, _remove and on the way out)
+	var robot := Vector3.INF  # the robot it looks at
 	var wet := Vector3.ZERO  # the way to the water it drinks from
 	var voice: String = ""  # its own recorded call
 
@@ -147,6 +148,12 @@ var robots_until: float = -1.0
 var voice_next: float = 0.0  # the age before which no animal uses its own voice again
 var _town: TownLife
 var _just_repaired := Vector2i.MAX
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for a: Animal in animals:
+			a.mate = null  # two that hold each other are never freed
 
 
 func setup(p_world: Node) -> void:
@@ -251,11 +258,18 @@ func clarity() -> float:
 
 ## Re-make the plan and start/stop animals to match it.
 func replan() -> void:
+	_read_planet_clean()
 	_rp_scan = null
 	_rp_contexts()
 	_rp_make_plan()
 	_rp_apply()
 	_rp_spawn(0)
+
+
+## For "min_planet". A world beyond the campaign has no stored share: what the HUD counts.
+func _read_planet_clean() -> void:
+	var k: int = Homeward.current_planet()
+	FaunaRules.planet_clean = 1.0 if not _globe else (Homeward.clean_share(k) if k >= 0 else maxf(Homeward.hud_fraction(), 0.0))
 
 
 # [v5load] replan() in four parts, so that in play on the globe it can run a part a frame
@@ -1190,7 +1204,7 @@ func _attach_rig(a: Animal, model: String) -> void:
 ## [fauna2] Poses a rigged animal from its state: the action, its speed, eyes and head look.
 func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 	var r: FaunaRig = a.rig
-	r.transform = xf if a.kind == "cat" else Transform3D(xf.basis, Vector3(xf.origin.x, a.pos.y + (a.bob if a.state == St.SLEEP else 0.0), xf.origin.z))  # the gallop has its own bounds
+	r.transform = xf if a.kind == "cat" else Transform3D(xf.basis, Vector3(xf.origin.x, a.pos.y + minf(a.bob, 0.0), xf.origin.z))  # the gallop has its own bounds
 	var spd: float = 0.0
 	if a.rig_prev != Vector3.INF and dt > 0.0001:
 		spd = Vector2(a.pos.x - a.rig_prev.x, a.pos.z - a.rig_prev.z).length() / dt
@@ -1257,6 +1271,7 @@ func _count_state(sid: String, st: int) -> int:
 func _leave(a: Animal) -> void:
 	if a.hold:
 		return  # dev: a posed animal stays for its frame (tools/fauna_tour.sh)
+	FaunaLife.end(a)
 	a.state = St.LEAVE
 	a.t = 0.0
 	if a.block != Vector2i.MAX:
@@ -1289,6 +1304,7 @@ func _remove(a: Animal) -> void:
 			ints.call("unregister", a.anchor)
 		a.anchor.queue_free()
 		a.anchor = null
+	a.mate = null
 	_close.erase(a)
 	animals.erase(a)
 
@@ -1387,7 +1403,7 @@ func _process(delta: float) -> void:
 		if _globe and not dense and not DevHooks.has("fauna-look"):
 			if _rp_phase == 0:
 				_rp_phase = 1  # [v5load] a part a frame
-				FaunaRules.planet_clean = Homeward.clean_share(Homeward.current_planet())
+				_read_planet_clean()
 		else:
 			replan()
 	if _rp_phase > 0:
@@ -1411,7 +1427,7 @@ func _process(delta: float) -> void:
 			if _globe and (far or not third) and a.pos.distance_to(_lumi_pos) > 10.0 \
 					and not (cam_d < IN_VIEW_M and _cam != null and _cam.is_position_in_frustum(_w(a.pos))):
 				continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
-			if turn % 2 == 1 and cam_d > CALM_M and (a.state in CALM or (a.state == St.WALK and (a.kind == "bird" or a.like == "mossback"))):
+			if turn % 2 == 1 and cam_d > CALM_M and a.mate == null and (a.state in CALM or (a.state == St.WALK and (a.kind == "bird" or a.like == "mossback"))):
 				continue
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
@@ -1508,8 +1524,15 @@ func _relax_head(a: Animal, dt: float) -> void:
 func _scared(a: Animal, r: float) -> bool:
 	if a.fed_t > 0.0:
 		return false
+	if a.act == "to_watch":
+		r = minf(r, float(a.life.get("watch_m", 3.0)) - 0.4)  # it comes nearer than it lets him come
 	var d: float = Vector2(a.pos.x - _lumi_pos.x, a.pos.z - _lumi_pos.z).length()
 	return d < r or (_lumi_speed > 3.0 and d < r * 1.9)
+
+
+## Dry ground at p for a land animal (one that already stands in water may go anywhere).
+func _dry(a: Animal, p: Vector3, from: Vector3) -> bool:
+	return a.kind in ["heron", "frog", "swim"] or not world.field.is_water(_hex_at(p)) or world.field.is_water(_hex_at(from))
 
 
 func _flee_target(a: Animal, dist: float) -> Vector3:
@@ -1520,7 +1543,7 @@ func _flee_target(a: Animal, dist: float) -> Vector3:
 	for k: int in 7:
 		var ang: float = (k + 1) / 2 * 0.5 * (1.0 if k % 2 == 0 else -1.0)
 		var p: Vector3 = a.pos + away.rotated(Vector3.UP, ang) * dist
-		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and spot_free(p, a.sp, a.kind, a, a.size):
+		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and _dry(a, p, a.pos) and spot_free(p, a.sp, a.kind, a, a.size):
 			p.y = _ground_y(p)
 			return p
 	return a.pos + away * 1.5
@@ -1531,7 +1554,7 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 	for k: int in 6:
 		var p: Vector3 = a.home + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
 		var mid: Vector3 = (p + a.pos) * 0.5
-		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and not near_outpost(p) \
+		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and _dry(a, p, a.pos) and _dry(a, mid, a.pos) and not near_outpost(p) \
 				and spot_free(p, a.sp, a.kind, a, a.size) and not space.blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
 			p.y = _ground_y(p)
 			return p
@@ -1547,6 +1570,8 @@ func _update(a: Animal, dt: float) -> void:
 		_hold_pose(a, dt)
 		return
 	if a.state == St.LEAVE:
+		if not a.life.is_empty():
+			FaunaLife.settle(a, dt)
 		_update_leave(a, dt)
 		return
 	if a.has_meta("arrive") and FaunaArrival.step(self, a, dt):  # [wildlife] still walking in to its spot
@@ -1561,6 +1586,7 @@ func _update(a: Animal, dt: float) -> void:
 					_leave(a)
 					return
 			elif not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+				FaunaLife.end(a)
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":

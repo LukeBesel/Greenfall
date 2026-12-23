@@ -17,6 +17,7 @@ extends RefCounted
 ## "watch", "flee_play", "chase", "aside".
 
 const BUSY: Array[int] = [Fauna.St.FLEE, Fauna.St.FLY, Fauna.St.SOAR, Fauna.St.LEAVE, Fauna.St.PET, Fauna.St.FOLLOW]
+const NONE: Array[String] = ["school", "swarm", "drift", "surfacer", "soarer"]  # kinds with no such habits
 const CHOOSE_S := Vector2(5.0, 11.0)  # seconds between two choices
 const LOOK_S: float = 0.4  # seconds between two looks at the herd and the robots
 const WATER_M: float = 13.0  # how far it goes for a drink
@@ -32,8 +33,13 @@ const VOICE_GAP_S: float = 14.0  # between any two animals' own voices
 ## True when it has posed the animal and the kind's own update should not run.
 static func step(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	var l: Dictionary = a.life
-	if l.is_empty() or a.block != Vector2i.MAX:
+	if a.act != "sleep":
+		_voice(fa, a)
+	if l.is_empty() or a.block != Vector2i.MAX or a.kind in NONE:
 		return false
+	if a.fed_t > 0.0 and a.act != "":
+		end(a)  # crumbs come first
+	settle(a, dt)
 	a.act_t -= dt
 	a.look_t -= dt
 	if a.state in BUSY:
@@ -48,9 +54,11 @@ static func step(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 			return false
 		if _robot(fa, a):
 			return false
-	_voice(fa, a)
 	match a.act:
 		"":
+			if a.robot != Vector3.INF and a.state == Fauna.St.IDLE:  # it only turns its head
+				var way: Vector3 = a.robot - a.pos
+				a.head_yaw = lerpf(a.head_yaw, clampf(wrapf(atan2(-way.x, -way.z) - a.yaw, -PI, PI), -1.1, 1.1), minf(dt * 6.0, 1.0))
 			if a.act_t <= 0.0 and a.fed_t <= 0.0:
 				a.act_t = fa._rng.randf_range(CHOOSE_S.x, CHOOSE_S.y)
 				_choose(fa, a)
@@ -82,6 +90,16 @@ static func end(a: Fauna.Animal) -> void:
 		a.t = 1.5
 
 
+## What sleep or a look left in its pose goes: most kinds never set these back themselves.
+static func settle(a: Fauna.Animal, dt: float) -> void:
+	if a.act == "sleep" or a.act == "watch":
+		return
+	if a.bob < 0.0:
+		a.bob = lerpf(a.bob, 0.0, minf(dt * 3.0, 1.0))
+	if a.kind != "cat" and (a.state != Fauna.St.IDLE or (a.robot == Vector3.INF and a.kind in ["hopper", "frog", "skitter"])):
+		a.head_yaw = lerpf(a.head_yaw, 0.0, minf(dt * 3.0, 1.0))
+
+
 ## Is it this species' time to sleep? (Pure.) asleep: it sleeps now, and gets up a little later.
 static func bedtime(l: Dictionary, night: float, asleep: bool) -> bool:
 	match str(l.get("sleep", "")):
@@ -95,6 +113,7 @@ static func bedtime(l: Dictionary, night: float, asleep: bool) -> bool:
 static func _go(a: Fauna.Animal, act: String, to: Vector3, limit_s: float) -> void:
 	a.act = act
 	a.act_t = limit_s
+	a.mate = null
 	a.target = to
 	a.state = Fauna.St.WALK
 
@@ -115,7 +134,7 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	if watch > 0.0 and fa._still_t > 2.0 and dl < 14.0 and dl > float(l.get("watch_m", 3.0)) + 0.8 and r < watch:
 		var to: Vector3 = fa._lumi_pos + (a.pos - fa._lumi_pos).normalized() * float(l.get("watch_m", 3.0))
 		to.y = fa._ground_y(to)
-		if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) and fa.spot_free(to, a.sp, a.kind, a, a.size):
+		if _path_ok(fa, a, to):
 			_go(a, "to_watch", to, 14.0)
 			return
 	r = fa._rng.randf()
@@ -171,6 +190,8 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	var bird: bool = a.kind in ["bird", "heron", "swim"]
 	if not a.perch and a.kind != "swim":
 		a.state = Fauna.St.TUCK if a.like == "mossback" else Fauna.St.SLEEP
+	elif a.kind == "swim":
+		a.state = Fauna.St.SWIM  # not tail up
 	var k: float = minf(dt * 1.6, 1.0)
 	a.gait = lerpf(a.gait, 0.0, k)
 	a.tail = lerpf(a.tail, 0.0, k)
@@ -220,7 +241,7 @@ static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	if not FaunaRules.spot_ok(f, fa._w(to), 0.3) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
 		return false
 	var n: int = maxi(1, int(a.pos.distance_to(to) / 1.2))
-	for i: int in range(1, n):
+	for i: int in range(1, n + 1):
 		var p: Vector3 = a.pos.lerp(to, float(i) / n)
 		if f.is_water(fa._hex_at(p)) or not FaunaRules.spot_ok(f, fa._w(p), 0.25) or fa.space.blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
 			return false
@@ -255,7 +276,7 @@ static func _drink(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 # --- Lumi ---------------------------------------------------------------------------------------
 
 static func _watch(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
-	if a.act_t <= 0.0 or fa._lumi_speed > 1.4:
+	if a.act_t <= 0.0 or fa._lumi_speed > 1.4 or fa._scared(a, float(a.life.get("watch_m", 3.0)) * 0.75):
 		end(a)
 		return false
 	a.state = Fauna.St.IDLE
@@ -271,7 +292,7 @@ static func _watch(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 
 static func _friend(fa: Fauna, a: Fauna.Animal) -> Fauna.Animal:
 	for o: Fauna.Animal in fa.animals:
-		if o != a and o.sp == a.sp and o.act == "" and not (o.state in BUSY) and not o.perch and o.pos.distance_to(a.pos) < 8.0:
+		if o != a and o.sp == a.sp and o.act == "" and not (o.state in BUSY) and not o.perch and not o.has_meta("arrive") and o.pos.distance_to(a.pos) < 8.0:
 			return o
 	return null
 
@@ -294,7 +315,12 @@ static func _play(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 			a.target = a.pos
 	if a.act == "flee_play" and a.pos.distance_to(a.target) < 0.5:
 		a.target = fa._wander_target(a, 5.0)
+	var was: Vector3 = a.pos
 	_run(fa, a, dt, run * (1.12 if a.act == "chase" else 1.0))
+	if not fa._dry(a, a.pos, was):  # not through the lake
+		a.pos = was
+		a.target = was
+		a.act_t = 0.0
 	return true
 
 
@@ -363,6 +389,7 @@ static func _robot(fa: Fauna, a: Fauna.Animal) -> bool:
 		if d < bd:
 			bd = d
 			best = p
+	a.robot = best
 	if best == Vector3.INF:
 		return false
 	if bd < ROBOT_M + fa._girth(a) and a.act != "aside":
@@ -375,9 +402,6 @@ static func _robot(fa: Fauna, a: Fauna.Animal) -> bool:
 			if _path_ok(fa, a, to):
 				_go(a, "aside", to, 5.0)
 				return true
-	elif a.act == "" and a.state == Fauna.St.IDLE:  # it only turns its head
-		var way: Vector3 = best - a.pos
-		a.head_yaw = lerpf(a.head_yaw, clampf(wrapf(atan2(-way.x, -way.z) - a.yaw, -PI, PI), -1.1, 1.1), 0.5)
 	return false
 
 

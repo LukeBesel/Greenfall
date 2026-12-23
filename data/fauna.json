@@ -44,7 +44,7 @@
       "coats": ["#c3c7cc", "#a39a90", "#d6d0c4"]},
     {"id": "gull", "min_area": 0.3, "name": "Herring Gull", "kind": "bird", "regions": ["frozen_port", "sunken_city", "wild_coast", "coast"], "sea_shore_on_coast": true, "where": "land", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "day", "per_hex": [2, 4], "chance": 0.4, "cap": 10, "scale": 1.0, "soar": 3,
       "coats": ["#ffffff"]},
-    {"id": "arctic_fox", "life": {"drink": 0.06, "play": 0.2, "watch": 0.4, "watch_m": 3.8, "run": 3.0, "shy": 3.2}, "min_area": 0.5, "name": "Arctic Fox", "kind": "quad", "regions": ["frozen_port", "wild_frost"], "where": "land", "levels": [2, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.25, "cap": 2, "scale": 1.0,
+    {"id": "arctic_fox", "life": {"drink": 0.06, "play": 0.2, "watch": 0.4, "watch_m": 4.2, "run": 3.0, "shy": 3.2}, "min_area": 0.5, "name": "Arctic Fox", "kind": "quad", "regions": ["frozen_port", "wild_frost"], "where": "land", "levels": [2, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.25, "cap": 2, "scale": 1.0,
       "coats": ["#ffffff"]},
     {"id": "heron", "min_area": 0.3, "name": "Grey Heron", "kind": "heron", "regions": ["sunken_city", "wild", "cradle_landing"], "where": "shore", "levels": [1, 5], "junk": false, "time": "day", "per_hex": [1, 1], "chance": 0.35, "cap": 3, "scale": 1.0,
       "coats": ["#ffffff"]},
