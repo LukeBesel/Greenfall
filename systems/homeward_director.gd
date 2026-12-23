@@ -490,6 +490,8 @@ func _restore_records() -> void:
 ## What WREN still owes after a quit: the halfway reply of this planet, and exit lines cut short.
 ## The beats themselves are in the profile the moment they happen, so nothing else brings them back.
 func _owed_words(here: int) -> void:
+	if Homeward.beat_done(Homecoming.CREDITS_DUE) and "credits" not in _queue:
+		_queue.push_front("credits")
 	if here > 0 and Homeward.beat_done(_half_due(here)) and "half" not in _queue:
 		_queue.append("half")
 	if here > 0 and Homeward.beat_done(_late_due(here)) and "late" not in _queue:
@@ -588,6 +590,8 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b == "credits":  # closed while they rolled
+		await Homecoming.roll_credits(world)
 	elif b.begins_with("words:"):
 		_exit_words(int(b.get_slice(":", 1)))
 	elif b == "late":

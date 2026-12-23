@@ -98,3 +98,22 @@ func test_exit_lines_are_dropped_once_the_next_planet_was_seen() -> void:
 	d = _start()
 	assert_false("words:1" in d._queue)
 	assert_false(Homeward.beat_done(d._exit_due(1)))
+
+
+## Homecoming marks the game done before its credits roll. Closed while they rolled, they were gone.
+func test_credits_cut_short_roll_again_after_continue_and_only_then() -> void:
+	(Homeward.state()["beats"] as Array).append("homecoming_credits_due")  # as Homecoming.play leaves it
+	var d := _start()
+	assert_true("credits" in d._queue, "owed after Continue")
+	d._pump()
+	await wait_process_frames(2)
+	var rolls: Array[Node] = d.world.find_children("*", "CreditsRoll", true, false)
+	assert_eq(rolls.size(), 1, "they roll")
+	assert_true(Homeward.beat_done("homecoming_credits_due"), "still owed while they roll")
+	if rolls.size() == 1:
+		rolls[0].call("skip")
+		await rolls[0].tree_exited
+	await wait_process_frames(2)
+	assert_false(Homeward.beat_done("homecoming_credits_due"))
+	d = _start()
+	assert_false("credits" in d._queue)

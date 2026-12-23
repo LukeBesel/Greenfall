@@ -11,6 +11,7 @@ extends Node
 ## Dev: --homecoming[=S] plays it S seconds after the district loads.
 
 static var playing: bool = false
+const CREDITS_DUE := "homecoming_credits_due"  # profile beat: the roll has not run to its end yet
 
 # l10n:begin
 const SPACE_LINES: Array[Array] = [
@@ -105,13 +106,24 @@ func play() -> void:
 	# only then the profile's "done": a quit between the two writes must
 	# leave the ending to replay, never "done" with no finale or credits.
 	SaveManager.save_game()
+	if credits_due and not Homeward.beat_done(CREDITS_DUE):
+		(Homeward.state()["beats"] as Array).append(CREDITS_DUE)
 	Homeward.save()
 	Audio.music_sting("level_up")
 	if credits_due:
-		var roll: CreditsRoll = CreditsRoll.play(world)
-		await roll.finished
+		await roll_credits(world)
 	playing = false
 	queue_free()
+
+
+## The roll, and that it is still owed until it has run or was skipped: a game closed while it
+## rolls shows it on the next load (HomewardDirector._owed_words).
+static func roll_credits(w: Node) -> void:
+	var roll: CreditsRoll = CreditsRoll.play(w)
+	await roll.finished
+	if Homeward.beat_done(CREDITS_DUE):
+		(Homeward.state()["beats"] as Array).erase(CREDITS_DUE)
+		Homeward.save()
 
 
 func _say(lines: Array, i: int) -> void:
