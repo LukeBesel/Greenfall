@@ -31,7 +31,7 @@ extends Node3D
 
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25}
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "jackdaw": 0.55}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
@@ -1168,6 +1168,11 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.yaw = atan2(-to.x, -to.z)
 	else:
 		FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
+	if a.sp in AnvilFauna.OWN and not AnvilFauna.begin(self, a):  # Anvil's bats, moths, kestrels ... find their chimney or lamp
+		if a.rig:
+			a.rig.queue_free()
+		_cooldown[key] = 20.0
+		return false
 	animals.append(a)
 	return true
 
@@ -1542,6 +1547,8 @@ func _update(a: Animal, dt: float) -> void:
 	a.t -= dt
 	a.fed_t = maxf(0.0, a.fed_t - dt)
 	a.sound_t -= dt
+	if a.sp in AnvilFauna.OWN and AnvilFauna.step(self, a, dt):
+		return
 	# Dev: hold a posed animal still for screenshots.
 	if a.hold:
 		_hold_pose(a, dt)
@@ -2934,6 +2941,8 @@ func _draw_pass() -> void:
 				a.rig.visible = false
 				a.rig_dt = 0.0
 			continue
+		if a.kind == "swarm" and AnvilFauna.draw(self, a, s):
+			continue
 		match a.kind:
 			"school":
 				_slot(a, a.sp)
@@ -3151,6 +3160,7 @@ func _sightings() -> void:
 		var reach: float = 14.0 if a.kind in ["swarm", "school", "frog", "lizard", "rat", "drift", "skitter"] else 26.0  # [wildlife] drift, skitter
 		if a.kind in ["soarer", "surfacer"]:
 			reach = 60.0
+		reach = float(FaunaRules.def(a.sp).get("sight_m", reach))
 		if a.kind == "surfacer" and a.state != St.SWIM:
 			continue  # [wildlife] seen only while it is up
 		if a.kind == "swarm" and a.like == "firefly" and _night < 0.5:
@@ -3193,6 +3203,8 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 
 
 func _body_size(a: Animal) -> float:
+	if FaunaRules.def(a.sp).has("body_m"):
+		return float(FaunaRules.def(a.sp)["body_m"])
 	match a.kind:
 		"surfacer": return 4.0  # [wildlife]
 		"deer", "heron", "soarer": return 1.2

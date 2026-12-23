@@ -187,6 +187,9 @@ func scan_step(budget_us: int) -> bool:
 		elif node is MeshInstance3D:
 			var mi := node as MeshInstance3D
 			var mxf: Transform3D = frame * mi.global_transform  # [orbB] frame
+			if mi.material_override is ShaderMaterial and str((mi.material_override as ShaderMaterial).shader.resource_path).ends_with("_lava.gdshader"):
+				_stamp_flat(mi.mesh, mxf)  # molten slag: flat, so no prop, but no place to walk
+				continue
 			if mi.mesh and (reach == INF or Vector2(mxf.origin.x, mxf.origin.z).distance_to(center) <= reach):
 				var bb2: AABB = mxf * mi.mesh.get_aabb()
 				if perch_sized(bb2):
@@ -199,6 +202,22 @@ func scan_step(budget_us: int) -> bool:
 			_stack.append(c)
 	_skip = []
 	return true
+
+
+## Every triangle of a flat thing, half a metre wider.
+func _stamp_flat(m: Mesh, xf: Transform3D) -> void:
+	var f: PackedVector3Array = m.get_faces()
+	for i: int in range(0, f.size() - 2, 3):
+		var a: Vector3 = xf * f[i]
+		var b: Vector3 = xf * f[i + 1]
+		var c: Vector3 = xf * f[i + 2]
+		if Vector2(a.x, a.z).distance_to(center) > reach:
+			continue
+		# Along both long edges: a wedge of a pool is thin, its box is not.
+		for k: int in 9:
+			for q: Vector3 in [a.lerp(b, k / 8.0), a.lerp(c, k / 8.0), b.lerp(c, k / 8.0)]:
+				add_disc(Vector2(q.x, q.z), 0.5)
+	_n += 1
 
 
 ## Something a small bird could sit on top of: tall and slim, or a roof crown up high.
