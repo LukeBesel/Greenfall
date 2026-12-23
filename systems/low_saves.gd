@@ -5,8 +5,8 @@ extends RefCounted
 ## (tools/low_split.gd) switches them one at a time in the running game. The other presets save nothing.
 ## Shaders read the global value `low_saves` (project.godot, [shader_globals]): one bit a name.
 
-const NAMES: Array[String] = ["aniso"]
-const BITS: Dictionary = {}  # the names a shader looks at
+const NAMES: Array[String] = ["aniso", "ground"]
+const BITS: Dictionary = {"ground": 1}  # the names a shader looks at
 
 static var held: Dictionary = {}  # names put back while the game runs (tools/low_split.gd)
 static var bits: int = 0          # what the shaders were told last

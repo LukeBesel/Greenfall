@@ -1299,3 +1299,4 @@ from the code until that has run on such a laptop; a saving that shows nothing t
 | Name | What Low leaves out | What changes in the picture | Guess |
 |---|---|---|---|
 | aniso | textures seen at a slant are read 2 times at most, not 4 | ground and roads a little softer far ahead | 0.5 to 2 ms |
+| ground | texture sides worth under 2%, clean earth and grass under a full cover of dirt, paving where none shows: about 28 reads a pixel in a dirty yard become about 13 | nothing to be seen, by the sums | 0.5 to 2 ms |

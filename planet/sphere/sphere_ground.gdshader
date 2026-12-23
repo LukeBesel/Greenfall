@@ -49,6 +49,8 @@ uniform float far_shell = 0.0;
 // [art3] Owner's world target (art/concept/world_target.jpg): dark, damp ground with puddles that
 // mirror the sky, not pale dry dirt. 0 = dry (as before), 1 = after rain.
 uniform float wetness = 0.85;
+// Bit 1: Low reads no texture that cannot be seen (systems/low_saves.gd, "ground").
+global uniform int low_saves;
 // Debug: tint each LOD (0 = off).
 uniform float lod_tint = 0.0;
 uniform vec3 lod_color = vec3(1.0);
@@ -138,12 +140,25 @@ float verd_mask(vec3 p) {
 }
 
 vec3 tri(sampler2D t, vec3 p, vec3 w) {
+	if ((low_saves & 1) != 0) {
+		// A side leaves the mix at nothing (fragment), so its edge shows no seam.
+		vec3 c = vec3(0.0);
+		if (w.x > 0.0) { c += texture(t, p.yz).rgb * w.x; }
+		if (w.y > 0.0) { c += texture(t, p.xz).rgb * w.y; }
+		if (w.z > 0.0) { c += texture(t, p.xy).rgb * w.z; }
+		return c;
+	}
 	return texture(t, p.yz).rgb * w.x + texture(t, p.xz).rgb * w.y + texture(t, p.xy).rgb * w.z;
 }
 
 void fragment() {
 	vec3 w = pow(abs(wnrm), vec3(4.0));
 	w /= dot(w, vec3(1.0));
+	bool thrift = (low_saves & 1) != 0;
+	if (thrift) {
+		w = max(w - 0.02, vec3(0.0));  // a side worth under 2% is left out
+		w /= dot(w, vec3(1.0));
+	}
 	float sc = mix(tex_scale, tex_scale * 0.02, far_shell);
 	vec3 p = wpos * sc;
 	float junk = st.r;
@@ -196,8 +211,12 @@ void fragment() {
 		float drift_k = smoothstep(0.48, 0.74, dz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.14) * mix(0.5, 1.0, fray) * ground_drift.a;
 		dirt = mix(dirt, ground_drift.rgb * (0.66 + 0.75 * n), drift_k);
 	}
-	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
-	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
+	vec3 clean = vec3(0.0);
+	vec3 grass = vec3(0.0);
+	if (!thrift || dirty < 0.999) {  // under a full cover of dirt neither shows
+		clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
+		grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
+	}
 	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
 	// self-greening hex it laid a hard-edged lawn over the whole cell the moment its first plant came up.
 	float green = smoothstep(1.5, 2.5, state + (n - 0.45)) * (1.0 - smoothstep(0.0, 0.012, verd));
@@ -401,12 +420,15 @@ void fragment() {
 	float paving = 0.0;
 	float surface = 0.0;
 	if (town_paving && far_shell < 0.5) {
-		vec3 asphalt = tri(tex_paving, wpos * 0.155, w);
+		float undergrowth = smoothstep(0.45, 0.99, green);
+		surface = (1.0 - smoothstep(0.29, 0.50, wet)) * (1.0 - far_k) * (1.0 - undergrowth);
+		vec3 asphalt = vec3(0.0);
+		if (!thrift || surface > 0.0) {
+			asphalt = tri(tex_paving, wpos * 0.155, w);
+		}
 		float exposure = OUTPUT_IS_SRGB ? 4.4 : 22.5;
 		float stone = dot(asphalt, vec3(0.26, 0.53, 0.21)) * exposure;
 		float broken = smoothstep(0.25, 0.77, tl2 + (tl - 0.4) * 0.6);
-		float undergrowth = smoothstep(0.45, 0.99, green);
-		surface = (1.0 - smoothstep(0.29, 0.50, wet)) * (1.0 - far_k) * (1.0 - undergrowth);
 		float extent = smoothstep(0.12, 0.85, in_town + (broken - 0.5) * 0.28);
 		float deposits = clamp(0.55 * broken + 0.45 * smoothstep(0.075, 0.26, grain), 0.0, 1.0);
 		float salt = clamp(1.0 + (stone - 1.0) * (OUTPUT_IS_SRGB ? 1.56 : 0.82), 0.43, 2.05);
