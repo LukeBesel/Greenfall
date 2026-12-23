@@ -524,7 +524,7 @@ func objective_row() -> Array:
 ## delivering bales. Offer the first extra grab on a voluntary bench visit.
 ## Leave the street marked and the Bot Bay and mission rows untouched.
 func _crew_tool_row(obj: Objectives) -> Array:
-	if _offered_crew_tool or solo != "" or not fleet is SphereFleet or PlanetCfg.current != "verdance":
+	if _offered_crew_tool or solo != "" or not fleet is SphereFleet or not BotFabricator.feature(PlanetCfg.current, "crew_smarts"):
 		return []
 	var sf := fleet as SphereFleet
 	if not sf.crew or sf.here_hub() != sf.crew.hub_cell or GameState.crew_sale_rate() <= 0.0:
