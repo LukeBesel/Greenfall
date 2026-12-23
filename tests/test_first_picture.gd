@@ -74,3 +74,28 @@ func test_a_language_is_read_when_it_is_chosen() -> void:
 			assert_true(have.has(e[0]), "headless runs have %s" % e[0])
 	assert_false(FileAccess.get_file_as_string("res://project.godot").contains("locale/translations="), "every language at every start")
 
+
+
+func test_only_the_chips_that_can_hang_start_again_with_the_light_renderer() -> void:
+	var none := PackedStringArray()
+	for bad: String in ["AMD Radeon Pro 5300M", "AMD Radeon Pro 5500M", "AMD Radeon Pro 5600M", "AMD Radeon RX 5700 XT",
+			"AMD Radeon RX 5600 XT", "AMD Radeon RX 5500M", "AMD Radeon Pro W5700", "AMD Radeon RX 5700 XT (RADV NAVI10)"]:
+		assert_true(FirstPicture.light_needed(bad, "forward_plus", none), bad)
+		assert_false(FirstPicture.light_needed(bad, "mobile", none), "already light")
+		assert_false(FirstPicture.light_needed(bad, "forward_plus", PackedStringArray(["--rendering-method", "forward_plus"])), "asked for by hand")
+	for fine: String in ["AMD Radeon RX 570", "AMD Radeon RX 580", "AMD Radeon RX 6700 XT", "AMD Radeon RX 7600", "AMD Radeon Pro 560X",
+			"AMD Radeon Pro 555X", "AMD Radeon HD 5700", "Apple M5", "Intel(R) Graphics", "NVIDIA GeForce RTX 5070", "Radeon RX 6800 (RADV NAVI21)"]:
+		assert_false(FirstPicture.light_needed(fine, "forward_plus", none), fine)
+	assert_eq(FirstPicture.RENDERER_FILE, Settings.RENDERER_OVERRIDE)
+
+
+func test_choosing_the_standard_renderer_is_remembered() -> void:
+	var path: String = Settings.RENDERER_OVERRIDE
+	var had: String = FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+	Settings.set_renderer_override("forward_plus")
+	assert_true(FileAccess.file_exists(path), "or the next start would pick the light one again")
+	assert_eq(Settings.renderer_override(), "forward_plus")
+	Settings.set_renderer_override("")
+	assert_false(FileAccess.file_exists(path))
+	if had != "":
+		FileAccess.open(path, FileAccess.WRITE).store_string(had)

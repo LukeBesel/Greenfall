@@ -24,6 +24,9 @@ const FRAME_MS: int = 12
 ## Frames the picture stays once the game runs: the loading screen has then drawn itself under it.
 const KEEP_FRAMES: int = 3
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
+const RENDERER_FILE: String = "user://renderer_override.cfg"  # Settings.RENDERER_OVERRIDE
+## AMD's first RDNA chips: Radeon RX and Pro 5300 to 5700, W5500, W5700.
+const RDNA1: String = "radeon (rx |pro )?w?5[3567]00|navi ?1[024]"
 
 var _vp := RID()
 var _canvas := RID()
@@ -40,6 +43,8 @@ var _held: Array[Resource] = []
 
 func _init() -> void:
 	if DisplayServer.get_name() == "headless" or "--no-first-picture" in OS.get_cmdline_user_args():
+		return
+	if _light_instead():
 		return
 	_t0 = Time.get_ticks_msec()
 	if RenderingServer.get_current_rendering_driver_name() == "vulkan":
@@ -70,6 +75,43 @@ func _init() -> void:
 			_wait()
 		WorkerThreadPool.wait_for_task_completion(task)
 	print("[first-picture] scripts ready at %d ms, sounds at %d ms, longest gap between two pictures %d ms" % [scripts_ms, Time.get_ticks_msec(), _longest])
+
+
+## The standard renderer can hang these graphics chips in the engine's own lamp code (Godot issue
+## 122671), and the light one has no such code. The renderer is fixed once the engine runs, so the
+## choice goes into the file the engine reads first and the game starts again: once, before anything
+## is loaded. Any file already there is the player's choice in Settings, or this one: never a loop.
+func _light_instead() -> bool:
+	var user_args := OS.get_cmdline_user_args()
+	var adapter: String = RenderingServer.get_video_adapter_name()
+	var pretend: bool = false
+	for a: String in user_args:
+		if a.begins_with("--pretend-gpu="):  # to try this path on another computer
+			adapter = a.get_slice("=", 1)
+			pretend = true
+	if not (OS.has_feature("template") or pretend) or FileAccess.file_exists(RENDERER_FILE):
+		return false
+	if not light_needed(adapter, RenderingServer.get_current_rendering_method(), OS.get_cmdline_args()):
+		return false
+	var cfg := ConfigFile.new()
+	cfg.set_value("rendering", "renderer/rendering_method", "mobile")
+	if cfg.save(RENDERER_FILE) != OK:
+		return false
+	var args := OS.get_cmdline_args()
+	if not user_args.is_empty():
+		args.append("--")
+		args.append_array(user_args)
+	print("[first-picture] %s: starting again with the light renderer" % adapter)
+	if OS.create_instance(args) < 0:
+		return false  # it applies from the next start
+	OS.kill(OS.get_process_id())
+	return true
+
+
+static func light_needed(adapter: String, method: String, args: PackedStringArray) -> bool:
+	if method != "forward_plus" or "--rendering-method" in args or "--rendering-driver" in args:
+		return false
+	return RegEx.create_from_string(RDNA1).search(adapter.to_lower()) != null
 
 
 ## Another picture while a thread works.
