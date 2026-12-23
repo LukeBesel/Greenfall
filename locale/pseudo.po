@@ -17207,6 +17207,10 @@ msgstr "[Çļéàñ ŵàţéŕ ŕéàçĥéš ţĥé ŕééƒ ƒŕôm ĥéŕé. 
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "[Ļîĝĥţ ţĥé môôŕîñĝ ļàmþš àļôñĝ ţĥé šĥôŕé: %d / %d ~~~~~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx ţô ŕéàçĥ ţĥé ñéxţ ļàmþ. ~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
 msgstr "[ļîĝĥţ ţĥé môôŕîñĝ ļàmþ ~~~~~]"

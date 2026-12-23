@@ -17181,6 +17181,10 @@ msgstr "清水从这里流向珊瑚礁，鱼儿也会跟着水流过去。"
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "点亮岸边的系泊灯：%d / %d"
 
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "清理标记的六角格，才能够到下一盏灯。"
+
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
 msgstr "点亮系泊灯"
