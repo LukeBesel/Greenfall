@@ -46,6 +46,15 @@ func _setup() -> void:
 		sled.global_transform = Transform3D(at.basis, so.globe.terrain.ground(at.origin.normalized()))
 	if DevHooks.has("orbit-sled"):
 		sled.mount()
+	var caller := SledCall.new()  # calling a sled that was left behind (Juno, the Sled Post)
+	caller.name = "SledCall"
+	caller.sites = self
+	add_child(caller)
+	if p:  # the call spot by the pad, a yard build (systems/camp/sled_post.gd)
+		var post := SledPost.new()
+		p.add_child(post)
+		post.transform = p.anchor_local("rocket_pad") * Transform3D(Basis(), SledPost.POST)
+		post.setup(self)
 	hop = HubHop.new()
 	hop.name = "HubHop"
 	so.w.add_child(hop)
@@ -111,6 +120,8 @@ func _setup() -> void:
 		WalkMap.run_dev(so)
 	if DevHooks.has("step-shots"):  # [v9d] dev: a rendered frame as each story step starts (tools/step_shots.gd)
 		StepShots.run_dev(so)
+	if DevHooks.has("walk-sled"):  # dev: the boost charge, the sled's levels and calling it (tools/walk_sled.gd)
+		WalkSled.run_dev(so)
 	if DevHooks.has("walk-jump"):  # [v11jump] dev: Lumi's hop played with real keys (tools/walk_jump.gd)
 		WalkJump.run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
@@ -996,6 +1007,11 @@ func save_state() -> Dictionary:
 	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
 	if sled != null and sled.mounted:
 		d["sled_mounted"] = true
+	elif sled != null and HoverSled.owned_tier() > 0 and sled.is_inside_tree():
+		# Parked where he left it (it used to be back at the start pad after every Continue).
+		var o: Vector3 = sled.global_position
+		var f: Vector3 = -sled.global_basis.z
+		d["sled_at"] = [o.x, o.y, o.z, f.x, f.y, f.z]
 	return d
 
 
@@ -1008,6 +1024,13 @@ func load_state(d: Dictionary) -> void:
 		var patch: Patch = so.w.get("patch")
 		if patch != null:
 			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
+	else:
+		var sa: Variant = d.get("sled_at")
+		if sa is Array and (sa as Array).size() >= 6 and sled != null and not sled.mounted:
+			var o := Vector3(float(sa[0]), float(sa[1]), float(sa[2]))
+			var f := Vector3(float(sa[3]), float(sa[4]), float(sa[5]))
+			if o.length() > 1.0 and f.length() > 0.01:
+				sled.global_transform = Transform3D(SphereMath.basis_from_up_fwd(o.normalized(), f), so.globe.terrain.ground(o.normalized()))
 	_unstrand_on_load()  # [X001] saves from before the key: the sled is still at the pad
 
 
