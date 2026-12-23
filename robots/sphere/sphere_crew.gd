@@ -3889,12 +3889,14 @@ func _east_trip(u: Dictionary, here: int, cap: int) -> EastTrip:
 ## (thousands of bales with hundreds of drivers was 17 ms a search). A base's list holds every
 ## bale it might fetch and every one lying beside such a bale, in the order of `bales`; the exact
 ## rules (can_pick_up_bale, the spread between drivers) are still applied to each. The lists
-## follow `bales` by themselves: new bales are at its end with a higher id, a removal anywhere
-## changes the count, and anything else that could change a list rebuilds them all.
+## follow `bales` by themselves: new bales are at its end, a removal goes through _unlist_bale
+## (one that did not shows in the count or the last bale), and every list is filled afresh
+## every BALE_LIST_REFRESH_S. Piles up to BALE_LIST_FROM are read whole, as before.
 var _hub_bales: Dictionary = {}  # hub -> Array[Dictionary]
 var _hub_bales_key: Array = []
 var _hub_bales_n: int = 0
-var _hub_bales_last: int = 0
+var _hub_bales_last: Dictionary = {}  # the last bale listed
+const BALE_LIST_FROM: int = 200
 var _hub_bales_t: Dictionary = {}  # hub -> crew time its list was last filled from `bales`
 var bale_lists: bool = true  # false: every search reads the whole of `bales`, as before (the bench's control)
 const BALE_LIST_REFRESH_S: float = 10.0
@@ -3902,27 +3904,27 @@ const BALE_LIST_MARGIN_M: float = 60.0  # past can_haul's reach: the spread and 
 
 
 func hub_bales(hub: int) -> Array:
-	if not bale_lists:
-		return bales
-	var key: Array = [hubs.size(), _surveys.size(), rings, crossing != null, hub_cell]
-	if key != _hub_bales_key or _hub_bales_n > bales.size() or (bales.is_empty() and _hub_bales_n != 0):
-		_hub_bales_key = key
+	# A pile this small is read whole, exactly as before.
+	if not bale_lists or bales.size() <= BALE_LIST_FROM:
 		_hub_bales.clear()
 		_hub_bales_n = 0
-		_hub_bales_last = 0
-	if _hub_bales_n < bales.size():
-		# Appended since the last look: the tail with newer ids. A removal as well (the count
-		# no longer adds up) means start again.
-		var first: int = bales.size()
-		while first > 0 and int(bales[first - 1]["id"]) > _hub_bales_last:
-			first -= 1
-		if first != _hub_bales_n:
-			_hub_bales.clear()
-			first = 0
-		for i: int in range(first, bales.size()):
-			_list_bale(bales[i])
+		return bales
+	var key: Array = [hubs.size(), _surveys.size(), rings, crossing != null, hub_cell]
+	if key != _hub_bales_key or _hub_bales_n > bales.size() or _hub_bales.is_empty():
+		_hub_bales_key = key
+		_hub_bales.clear()
 		_hub_bales_n = bales.size()
-		_hub_bales_last = int(bales[-1]["id"]) if not bales.is_empty() else 0
+		_hub_bales_last = bales[-1]
+	elif _hub_bales_n < bales.size() or not is_same(_hub_bales_last, bales[-1]):
+		# Appended since the last look: everything after the last bale listed. If that bale is
+		# not where the count says (something was removed as well), start again.
+		if _hub_bales_n > 0 and is_same(bales[_hub_bales_n - 1], _hub_bales_last):
+			for i: int in range(_hub_bales_n, bales.size()):
+				_list_bale(bales[i])
+		else:
+			_hub_bales.clear()
+		_hub_bales_n = bales.size()
+		_hub_bales_last = bales[-1]
 	if _t - float(_hub_bales_t.get(hub, _t)) > BALE_LIST_REFRESH_S:
 		_hub_bales.erase(hub)  # a bale that rolled a long way since it was listed
 	if not _hub_bales.has(hub):
@@ -3944,7 +3946,14 @@ func _list_bale(b: Dictionary) -> void:
 
 ## Every removal from `bales` goes through here, so the lists lose the same bale.
 func _unlist_bale(b: Dictionary) -> void:
+	if _hub_bales.is_empty():
+		return
 	_hub_bales_n -= 1
+	if is_same(b, _hub_bales_last):
+		if bales.size() < 2 or not is_same(bales[-1], b):
+			_hub_bales.clear()  # the marker is lost: the next look starts again
+			return
+		_hub_bales_last = bales[-2]
 	for hub: int in _hub_bales:
 		var list: Array = _hub_bales[hub]
 		for i: int in list.size():
