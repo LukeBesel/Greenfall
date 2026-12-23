@@ -300,6 +300,7 @@ func _take(t: Dictionary) -> void:
 	var secs := float(t["secs"])
 	var frames := roundi(secs * _fps)
 	var stills := int(_arg("trailer-stills", "0"))
+	var every := maxi(1, int(_arg("trailer-every", "1")))  # 2 = every second picture, for a quick rough cut
 	var want: Dictionary = {}
 	for k: int in stills:
 		want[roundi((frames - 1) * (float(k) + 0.5) / stills)] = true
@@ -316,7 +317,8 @@ func _take(t: Dictionary) -> void:
 			keep = f / _fps >= span.x - 0.001 and f / _fps <= span.y
 			if f / _fps > span.y:
 				break
-		RenderingServer.render_loop_enabled = keep or f == 0 or want.has(f + 1) or (stills == 0 and f % 4 == 0)
+			keep = keep and f % every == 0
+		RenderingServer.render_loop_enabled = keep or f == 0 or want.has(f + 1) or (stills == 0 and every == 1 and f % 4 == 0)
 		_drive(l, f / _fps)
 		_aim(t, f / _fps)
 		await process_frame
