@@ -757,12 +757,9 @@ func _build_wheel() -> void:
 	_ends["2:1"] = m
 	_colours = MeshInstance3D.new()
 	_colours.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var cm := StandardMaterial3D.new()
-	cm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cm.vertex_color_use_as_albedo = true
-	cm.vertex_color_is_srgb = true
-	cm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var cm := ShaderMaterial.new()
+	cm.shader = preload("res://planet/planets/ochre/moments/ochre_moment_mirrors_colours.gdshader")
+	cm.render_priority = 1
 	_colours.material_override = cm
 	stand.add_child(_colours)
 	_wheel_turn = float(int(state().get("c", 0)))
@@ -810,7 +807,7 @@ func _turn_wheel(v: float) -> void:
 			var dim: Color = GLASS_COLOURS[s]
 			dim.a = 0.0
 			var full: Color = GLASS_COLOURS[s]
-			full.a = 0.7
+			full.a = 0.55
 			var i0: Vector2 = Vector2.from_angle(a)
 			var i1: Vector2 = Vector2.from_angle(a2)
 			for p: Array in [[Vector2.ZERO, full], [i0 * 0.8, full], [i1 * 0.8, full], [i0 * 0.8, full], [i0 * 1.05, dim], [i1 * 0.8, full], [i1 * 0.8, full], [i0 * 1.05, dim], [i1 * 1.05, dim]]:

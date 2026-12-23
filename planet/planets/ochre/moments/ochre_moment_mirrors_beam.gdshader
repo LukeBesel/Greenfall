@@ -5,8 +5,8 @@ shader_type spatial;
 // Mixed, not added: added light is lost on pale sand at noon.
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled, skip_vertex_transform;
 
-uniform vec3 tint : source_color = vec3(1.0, 0.6, 0.12);
-uniform vec3 core : source_color = vec3(1.0, 0.9, 0.5);
+uniform vec3 tint : source_color = vec3(1.0, 0.5, 0.16);
+uniform vec3 core : source_color = vec3(1.0, 0.84, 0.55);
 uniform float strength = 1.0;
 
 varying float power;
