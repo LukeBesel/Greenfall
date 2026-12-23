@@ -128,3 +128,21 @@ func test_a_half_lit_road_goes_on_from_its_dark_end() -> void:
 	for i: int in int(road["n"]) - 1:
 		line._lit[int(road["from"]) + i] = 1
 	assert_eq(line._start_base(def, ends.x), ends.y)
+
+
+func test_the_card_goes_on_where_an_old_save_has_no_such_road() -> void:
+	assert_eq(line._road_of({"key": "ochre_road_4_7"}), -1, "this small globe has no such road")
+	assert_eq(int(GameState.stats["ochre_road_4_7"]), 60, "its step counts as done")
+	assert_eq(int(GameState.stats["ochre_road_0_5"]), 65, "a road asked for in halves too")
+
+
+func test_a_short_road_meets_the_card_when_all_of_it_is_lit() -> void:
+	var road: Dictionary = line.roads[0]
+	road["key"] = "ochre_road_0_5"
+	road["n"] = mini(int(road["n"]), 9)
+	GameState.stats.erase("ochre_road_0_5")
+	for i: int in int(road["n"]) - 1:
+		line._wake(int(road["from"]) + i)
+	assert_eq(int(GameState.stats["ochre_road_0_5"]), int(road["n"]) - 1)
+	line._wake(int(road["from"]) + int(road["n"]) - 1)
+	assert_eq(int(GameState.stats["ochre_road_0_5"]), 65)

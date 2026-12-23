@@ -91,7 +91,10 @@ func _build(n: int) -> void:
 				_dir.append(land._off(line[i], line[i].cross(along).normalized() * SIDE_M))
 				_road.append(r)
 			var ends: Vector2i = land.road_ends[r]
-			roads.append({"ends": ends, "key": road_key(ends), "from": from, "n": _dir.size() - from})
+			var key: String = road_key(ends)
+			while roads.any(func(o: Dictionary) -> bool: return o["key"] == key):
+				key += "b"  # a second road between the same two bases (the ground of old saves)
+			roads.append({"ends": ends, "key": key, "from": from, "n": _dir.size() - from})
 	var stop: int = mini(_built + n, _dir.size())
 	for k: int in range(_built, stop):
 		var line2: PackedVector3Array = land.roads[_road[k]]
@@ -194,7 +197,19 @@ func _load() -> void:
 		for k: int in mini(bits.length(), int(roads[r]["n"])):
 			_lit[int(roads[r]["from"]) + k] = 1 if bits[k] == "1" else 0
 		_count(r)
+	_fit_card()
 	_show_glow()
+
+
+## A save from before the planet's own ground lies on other roads: a step whose road is not there
+## counts as done, and one that asks for more lamps than its road has is met by all of them.
+func _fit_card() -> void:
+	for def: Dictionary in PlanetFiles.read("ochre", "route.json").get("objectives", []):
+		if def.get("trail") != "road":
+			continue
+		var r: int = _road_of(def)
+		if r < 0 or (_count(r) == int(roads[r]["n"]) and int(def["target"]) > int(roads[r]["n"])):
+			GameState.stats[def["key"]] = maxi(int(GameState.stats.get(def["key"], 0)), int(def["target"]))
 
 
 func _count(r: int) -> int:
@@ -246,6 +261,7 @@ func _wake(k: int) -> void:
 	_lit[k] = 1
 	var r: int = _road[k]
 	var n: int = _count(r)
+	_fit_card()
 	_store(r)
 	_show_glow()
 	Audio.play("chime", 0.8 + 0.4 * float(n) / float(roads[r]["n"]), -9.0)
