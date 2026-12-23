@@ -175,6 +175,24 @@ func test_the_mirror_stands_under_the_camera() -> void:
 	assert_eq(_set._mirror_cam.cull_mask & VerdanceFinishSet.WATER_LAYER, 0, "the water is not in its own reflection")
 
 
+func test_low_quality_and_reduced_motion() -> void:
+	var was: Array = [Settings.quality, Settings.reduced_motion]
+	Settings.quality = 0
+	Settings.reduced_motion = true
+	var low := VerdanceFinishSet.new()
+	add_child(low)
+	await low.build(get_tree().process_frame)
+	low.apply(31.0)
+	var at: Vector3 = low.camera.position
+	low.apply(41.0)
+	assert_eq(low.camera.position, at, "with reduced motion every shot stands still")
+	var tris := func(s: VerdanceFinishSet) -> int: return (s._site.get_node("Town_west") as MeshInstance3D).mesh.surface_get_array_len(0)
+	assert_lt(tris.call(low), tris.call(_set), "less town on Low")
+	low.free()
+	Settings.quality = was[0]
+	Settings.reduced_motion = was[1]
+
+
 func test_the_games_clock_and_planet_are_left_alone() -> void:
 	var planet: String = PlanetCfg.current
 	GameState.flags["time_of_day"] = 0.31

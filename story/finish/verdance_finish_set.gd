@@ -826,6 +826,7 @@ func _move_animals(t: float) -> void:
 		_ducks.set_instance_custom_data(i, Fauna.pack_custom(0.0, 0.0, 0.25 * sin(t * 0.6 + i * 2.0), 0.0, 0, 0.0))
 		at.append(Vector4(p.x, p.y, atan2(dir.y, dir.x), 1.0))
 	_water.set_shader_parameter("swimmers", at)
+	_birds.visible_instance_count = 9 if str(cfg["shots"][shot_at(t)]["id"]) == "whole_city" else 0
 	for i: int in 9:
 		# A wedge of ducks going home over the roofs in the last shot.
 		var arm: float = ceilf(i * 0.5) * (1.0 if i % 2 == 0 else -1.0)
