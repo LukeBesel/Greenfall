@@ -29,6 +29,7 @@ This laptop cannot open pull requests, so please open them from here. The base i
 | Job | Branch | Commit | Text | Still open |
 |---|---|---|---|---|
 | 1, Windows build script | `team/playtest-windows-build` | ec70c754 | [pr_windows_build.md](playtest/pr_windows_build.md) | Played by hand: not yet. Run on a real Mac: no |
+| 6, saves with two windows | `team/playtest-saves` | f812d713 | [pr_saves.md](playtest/pr_saves.md) | **Draft.** Two real windows with the fix: not tried yet. 48 more test files and a code review are under way |
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
@@ -60,6 +61,8 @@ One command made the zip, unpacked it elsewhere and started the game from there:
 - **Good:** the key hints at the bottom right now say Tab for the map, J for goals and V for the lens.
 
 ### For job 6: a save can probably be lost with two copies open
+
+**Confirmed on 23 December, and fixed on `team/playtest-saves`** (see "Ready for a pull request"). With two real windows of the unfixed game, the older one wrote 1,000 cubes over the newer one's 10,000, and soon the backup was gone too.
 
 Found by reading code, not reproduced yet. Nothing stops a second copy of the game, and saving never checks what is on disk (`autoload/SaveManager.gd`). So an older window can write over a newer save, and over its backup. I had two copies open by accident today. A fix is being made on `team/playtest-saves`.
 
