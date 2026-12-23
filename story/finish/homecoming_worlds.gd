@@ -111,6 +111,8 @@ func _thing(g: PlanetGlobe, d: Dictionary) -> ShaderMaterial:
 		"rime":
 			return _aurora(g)
 		"anvil":
+			for embers: MultiMeshInstance3D in g._multis:
+				embers.visible = false  # one drifted past the camera as a red blur
 			return _shell(g, 1.02, preload("res://story/finish/homecoming_smog.gdshader"))
 	return null
 
