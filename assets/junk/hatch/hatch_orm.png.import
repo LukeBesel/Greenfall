@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ijoli1rw6b3x"
-path.bptc="res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.bptc.ctex"
-path.astc="res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.astc.ctex"
+path.s3tc="res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.s3tc.ctex"
+path.etc2="res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/hatch/hatch_orm.png"
-dest_files=["res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.bptc.ctex", "res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.astc.ctex"]
+dest_files=["res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.s3tc.ctex", "res://.godot/imported/hatch_orm.png-16e77769250a440912cfc483f1bd6206.etc2.ctex"]
 
 [params]
 

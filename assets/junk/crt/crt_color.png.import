@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://disjxxm6yrexk"
-path.bptc="res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.bptc.ctex"
-path.astc="res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.astc.ctex"
+path.s3tc="res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.s3tc.ctex"
+path.etc2="res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/crt/crt_color.png"
-dest_files=["res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.bptc.ctex", "res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.astc.ctex"]
+dest_files=["res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.s3tc.ctex", "res://.godot/imported/crt_color.png-11365febfd4ba3b73a07438a16c54d24.etc2.ctex"]
 
 [params]
 

@@ -1,12 +1,16 @@
 # Art log
 
-**Next step** — Refresh both branches and read the review queue. At ten pending, check the older litter and large junk texture imports against a clean Godot import. When a place opens, test pavement 54 at the kerb, 15.8 m in front of the doorway on seed 4041482507.
+**Next step** — Check the latest review on both branches. With ten pending, verify the helper mounting notes and the apartment seams. When a place opens, test pavement 54 at the kerb, 15.8 m ahead of the doorway on seed 4041482507.
 
 ## Art handoff · after slot 53
 
 **Done** — The lead approved 1–51, including 27 litter pieces, the large junk and TV, beetle, seven helpers, the workbench, Bot Bay, five incinerator tiers, charger, signal tower and display window. The existing Lumi and Juno stay in the game. The seven lighter helpers, lighter beetle, shop doorway and upper apartment are pushed for review. Ten pending, none returned.
 
 **In progress** — The [shop](bakeoff/codex/checkpoint/shop/README.md) pavement and room and the [mill](bakeoff/codex/checkpoint/factory/README.md) window and door have editable studies in both conditions. The room appears in the doorway tests. Those four modules still need their own placement checks, level comparisons and submissions. Keep the shutter, pots and hanging signs out of the entrance. The lead owns runtime integration.
+
+**Import check · slots 1–37** — A clean Godot 4.7.2 import regenerated 24 stale colour and ORM destination lists. The desktop paths now use S3TC and the mobile paths use ETC2. Only the format names in the import records changed. Source pixels, UIDs, meshes and compression settings are unchanged.
+
+I inspected [all 27 litter pieces](bakeoff/codex/production/import53_litter.jpg) and [nine landmarks plus the Vision TV](bakeoff/codex/production/import53_landmarks.jpg) staged in Verdance at 62°, 7.25 m, Low. The litter strips are enlarged 2×. The nine large pieces were also checked as ordinary street junk. Across the 36 junk and litter variants, all 144 colour and ORM lookups for near and far resolved. The TV uses its separate game builder. These were desktop captures.
 
 **Remaining** — After 54–57, work through young and grown vegetation, the remaining stations, ground materials and decals, then icons from the approved models. Check each against the game camera before submitting. The [source index](bakeoff/codex/checkpoint/README.md) links to the working files.
 
@@ -142,7 +146,7 @@ I checked a temporary mesh swap on the real Verdance landing pad, including the 
 
 [Model](../assets/yard/charger.glb) · [Follow camera](bakeoff/codex/production/charger49_game.jpg) · [Service views](bakeoff/codex/production/charger49_detail.jpg) · [Full and Low](bakeoff/codex/production/charger49_low.jpg) · [Low detail](bakeoff/codex/production/charger49_lowdetail.jpg) · [Terrain fit](bakeoff/codex/production/charger49_terrain.jpg) · [Distance comparison](bakeoff/codex/production/charger49_range.jpg) · [Mesh sources and sockets](bakeoff/codex/checkpoint/charger/README.md)
 
-The level 3 charger lives at `Outpost.CHARGER` in `automation/outpost.gd`. This checkout has no separate landing charger. Original geometry, **3,992 triangles near, 1,056 Low and 640 far** and one 44-triangle post proxy (5,732 stored). Uses the shared 2,048² yard colour, normal and ORM maps. Keep the local `ChargerDeck`, `ChargerPost` and `ChargerTip` pivots, or their `Low` or `Far` counterparts. Keep the original field, label, amber lens and charge light. Bind the deck and post `Flux` surfaces to the same pulsing material. Keep the live post collider only.
+The level 3 charger lives at `Outpost.CHARGER` in `automation/outpost.gd`. This checkout has no separate landing charger. Original geometry, **3,992 triangles near, 1,056 Low and 640 far** and one 44-triangle post proxy (5,732 stored). Uses the shared 2,048² yard colour, normal and ORM maps. Keep the local `ChargerDeck`, `ChargerPost` and `ChargerTip` pivots, or their `Low` or `Far` counterparts. Keep the original field, label, amber lens and charge light. On Full and Low bind the deck and post `Flux` surfaces by name to the same pulsing material. The deck moves from slot 0 to 1 on Low. The post stays at slot 1. The tip has `Element` on both levels. Far has only `Yard` on all three parts. Keep the live post collider only.
 
 I checked the 2 → 3 upgrade at Verdance outpost 0 using a temporary model swap. At all three detail levels the same single post cylinder kept the deck clear. The station retained all ten fitted shapes. The deck and post pulsed between 1.4 and 3.6. The light varied between 0.6 and 1.5. The first rim sank into the uphill approach. The revised skirt and tread meet all 6,105 sampled terrain points across the three stations at all three levels of detail. The terrain comparison shows the original trial on the left. The deck pivot remains at ground level. Some scattered rubbish can still mask the approach. The Low comparison uses the same follow camera, first full on the left and then Low on the right. The distance pair uses full and far at 18.2 m. Khronos validation passed with zero errors or warnings.
 
