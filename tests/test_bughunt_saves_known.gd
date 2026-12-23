@@ -109,3 +109,18 @@ func test_o099_a_finished_research_left_active_is_not_finished_twice() -> void:
 	assert_eq(float(GameState.stats.get("research_done", 0.0)), n, "counted once")
 	assert_eq(Research.done_list().count(id), 1)
 	assert_true(Research.active().is_empty())
+
+
+## O169: a profile that rolled back (its .bak, an older copy) lists a stay the world already paid.
+func test_o169_a_rolled_back_profile_does_not_pay_the_away_stay_again() -> void:
+	var w := {}
+	RemoteProgress.add_away(w, 1350.0)
+	var first := RemoteProgress.landing_claim(w, 0, -1.0)
+	assert_almost_eq(float(first.get("seconds", 0.0)), 1350.0, 0.01, "the landing pays the stay once")
+	# The world saved that payment (landing_claim_id 1, paid up to 1350 s); the profile is the old copy.
+	assert_true(RemoteProgress.landing_claim(w, 1, float(first["upto"])).is_empty(), "the same stay is not paid twice")
+	w.erase("landing_claim")
+	assert_true(RemoteProgress.landing_claim(w, 0, float(first["upto"])).is_empty(),
+		"nor when the world's claim count is behind too: the paid-up-to mark caps it")
+	RemoteProgress.add_away(w, 200.0)
+	assert_almost_eq(float(RemoteProgress.landing_claim(w, 1, float(first["upto"])).get("seconds", 0.0)), 200.0, 0.01, "only the new time away is owed")
