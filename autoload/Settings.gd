@@ -559,9 +559,12 @@ func _load_translation(locale: String) -> void:
 ## [l10n] Applies the language to TranslationServer. Controls showing a plain msgid update at once;
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
+	var was: String = TranslationServer.get_locale()
 	_load_translation(resolved_locale())
 	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
+	if Engine.get_process_frames() > 0 and is_inside_tree():  # not at the start: nothing is built yet
+		(load("res://ui/relabel.gd") as GDScript).call("swap", get_tree().root, was, resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
 
