@@ -179,6 +179,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var start_m: float = OrbitUp.ground_dist(p.global_position, pad)
 	var best: float = start_m
 	var still: float = 0.0
+	var hopping: float = 0.0
+	var hops: int = 0
 	var snags: Array[String] = []
 	var detours: int = 0
 	var same: int = 0
@@ -262,6 +264,15 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			anchor = p.global_position
 		else:
 			still += dt
+		# Trash is solid and can be climbed (PR 223): a person who is stopped by it hops onto it.
+		if hopping > 0.0:
+			hopping -= dt
+			if hopping <= 0.0:
+				WalkTravel._send("jump", false)
+		elif still > 0.6 and p.can_hop() and _solid_trash_ahead(p, dir):
+			hopping = 0.4
+			hops += 1
+			WalkTravel._send("jump", true)
 		if still > 3.0:
 			# A snag is Lumi held in place (under 1.5 m in those 3 s). Walking round a fence or a mound
 			# without getting nearer is a detour, not a snag: the walked/crow-flies check below
@@ -303,6 +314,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			await _full_chest(so, pad)
 	Engine.time_scale = old_scale
 	_release()
+	WalkTravel._send("jump", false)
+	print("%s   %d hops onto trash in the way" % [TAG, hops])
 	_check(saw_home, "a bearing back to the first yard appeared during travel")
 	if use_boost:
 		var mean_speed := boosted_m / boosted_s if boosted_s > 0.0 else 0.0
@@ -462,6 +475,16 @@ static func _rocket(so: SliceOrbit, site: int) -> void:
 
 
 # --- Keys and steering -------------------------------------------------------------------------------
+
+## A piece or pile of trash he pushes against on his way.
+static func _solid_trash_ahead(p: Patch, dir: Vector3) -> bool:
+	var up: Vector3 = p.global_position.normalized()
+	for hit: KinematicCollision3D in p.sphere_motor.hits:
+		var body := hit.get_collider() as Node
+		if body and str(body.get_path()).contains("/Junk/") and absf(hit.get_normal().dot(up)) < 0.8 and hit.get_normal().dot(dir) < -0.2:
+			return true
+	return false
+
 
 static func _keys(p: Patch, dir: Vector3) -> void:
 	var cam: Node = p.get("sphere_cam")

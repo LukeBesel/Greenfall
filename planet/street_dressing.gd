@@ -545,6 +545,7 @@ class Geo:
 		arr[Mesh.ARRAY_TEX_UV] = u
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		AutoLod.later(m, [arr])
 		return m
 
 
@@ -1861,6 +1862,7 @@ func _flush() -> void:
 	if LowMerge.wanted() and not _weeds.is_empty():
 		merged = LowMerge.new()
 		merged.name = "WeedsMerged"
+		merged.cell_m = WEED_SQUARE_M
 		_cur.add_child(merged)
 	for id: String in _weeds:
 		var wm: Mesh = AssetLib.model_mesh_lite(id, 400)
@@ -1881,6 +1883,7 @@ func _flush() -> void:
 		merged.build()
 
 
+const WEED_SQUARE_M: float = 24.0
 const WEED_CHUNK: int = 600  # [v6qa]
 
 

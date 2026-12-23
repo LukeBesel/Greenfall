@@ -1,5 +1,12 @@
 # Pacing sheet · 13 December 2026
 
+## Solid trash does not make Planet 1 longer, 23 December 2026
+
+Free play after the ending, new game, normal player: 124.3 to 127.9 minutes in four runs before trash was solid (PR 223),
+121.9 and 129.5 after it, 123.0 with PR 252 (one hop is enough) merged in. The walk to Garden Row was the slow spot:
+355 and 428 seconds instead of 215 to 291, and 274 again once the player hops and PR 252 is in.
+Every step is in [QA_LOG.md](QA_LOG.md).
+
 ## The last tenth takes 30 minutes instead of 101, 23 December 2026
 
 From 90% of a planet on, the crews of clean bases ride to where trash is left (data/robots.json `move_on`).

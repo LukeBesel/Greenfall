@@ -98,6 +98,10 @@ the limit. That makes this laptop the best place to find it.
 outside the table above. Branch `team/playtest-fps`.
 **Done when** the list is in the report and Low is at least 30 FPS at 1280x720, or the report says what stands in the way.
 
+**Lighter trash and models on Low (added 23 December).** PRs 260 and 262 draw far fewer triangles on Low. Measure the
+frame rate on Low in the start yard and on an open Bellford street, on a version before both and a version with both:
+same place, same view, three runs each, and give the middle one.
+
 ### 4. Play Planet 1 from the start, by hand
 
 Keyboard and mouse, on Low, a new game, no shortcuts. Play past the crash at Gantry Works and the
