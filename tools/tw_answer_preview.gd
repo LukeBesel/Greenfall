@@ -23,7 +23,7 @@ func _run() -> void:
 	var wren: Wren = w.get("wren") as Wren
 	for i: int in 60:  # the landing's banner and lines first
 		await tree.create_timer(1.0).timeout
-		if wren.queued() == 0 and i > 20:
+		if wren.queued() == 0 and i > 8:
 			break
 	for site: int in range(1, HubPlan.main_total("tidewell")):  # the story's islands are awake
 		HubPlan.state(site)["woken"] = true
@@ -57,7 +57,7 @@ func _run() -> void:
 		ev.pressed = down
 		Input.parse_input_event(ev)
 		await tree.create_timer(0.15).timeout
-	for i: int in 24:
+	for i: int in 26:
 		await _picture()
 	_say("the reply is saved", GameState.flags.get("tw_harbour_answered", false))
 	_say("the card moves on: %s" % steps.current().get("id"), str(steps.current().get("id")) != "tw_answer")

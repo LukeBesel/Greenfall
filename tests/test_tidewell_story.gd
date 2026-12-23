@@ -266,7 +266,10 @@ func test_the_tower_takes_the_reply_only_while_the_card_asks() -> void:
 	reply.call("answer")
 	reply.call("answer")
 	assert_false(GameState.flags.get("tw_harbour_answered", false), "a quit on the way leaves it to be done")
-	await wait_seconds(5.0)
+	for c: Node in reply.get_children():  # Esc: the reply still counts
+		if c is Cine:
+			(c as Cine).skipped = true
+	await wait_seconds(1.6)
 	assert_true(GameState.flags.get("tw_harbour_answered", false))
 	assert_eq(steps.value_of(steps.current()), 1.0, "the step is done")
 	assert_false(reply.call("open"), "asked once")

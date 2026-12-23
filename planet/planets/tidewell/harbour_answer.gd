@@ -2,19 +2,21 @@ extends Node3D
 ## The end of Tidewell's story: Lumi answers the harbour radio from the home base's signal tower.
 ## The card's last step (route.json tw_answer, a flag step with "at": "tower") puts the marker on the
 ## tower. This node gives the tower one more thing to do with E while the story stands on that step:
-## rings of light climb the mast, a light answers from the way of every island awake, and WREN says
+## rings of light climb the mast, a light answers for every island awake, and WREN says
 ## story.json "answer".
 
 const STEP: String = "tw_answer"
 const FLAG: String = "tw_harbour_answered"
 const PULSES: int = 3
 const PULSE_S: float = 0.9
-## A light answers from the way of every island awake: how far off and how high it hangs, in metres.
+## A light answers for every island awake: how far off and how high it hangs (metres), and how far to
+## each side of the mast (radians).
+const REPLY_SPREAD: float = 0.42
 const REPLY_M: float = 230.0
 const REPLY_UP_M: float = 42.0
 const REPLY_GAP_S: float = 0.45
-const REPLY_HOLD_S: float = 9.0
-const REPLY_GLOW := Color(1.0, 0.74, 0.36)
+const REPLY_HOLD_S: float = 12.0
+const REPLY_GLOW := Color(2.6, 1.3, 0.5)
 
 ## Unit direction of each base from the planet's centre, by site (the hook's ctx.hubs).
 var hubs: Array[Vector3] = []
@@ -60,40 +62,73 @@ func _prompt() -> String:
 	return "" if _sending else tr("%s   answer the harbour radio") % "E"
 
 
-## Light climbs the mast, the islands answer one by one, then the step is done and WREN has the last
-## word. The flag comes at the end: a quit on the way leaves the reply still to be given.
+## The camera steps back and looks out to sea: light climbs the mast, the islands answer one by one
+## and WREN has the last word (story/cine.gd: Esc skips it). The flag comes with the end: a quit on
+## the way leaves the reply still to be given.
 func answer() -> void:
 	if _sending or not open():
 		return
 	_sending = true
-	Audio.play("beep", 0.8, -6.0)
-	for i: int in PULSES:
-		if is_instance_valid(_tower):
-			_climb(_tower.global_transform)
-			Audio.play("chime", 0.8 + i * 0.12, -6.0)
-		await get_tree().create_timer(PULSE_S).timeout
-	if is_instance_valid(_tower):
-		var top: Vector3 = _tower.global_position + _tower.global_basis.y.normalized() * _mast_m()
-		Vfx.burst("sparkle", top, SignalTower.GLOW, 2.0)
-	var sites: Array[int] = replying()
-	for i: int in sites.size():
-		if is_instance_valid(_tower):
-			_reply(_tower.global_position, hubs[sites[i]])
-			Audio.play("ding", 0.7 + i * 0.06, -9.0)
-		await get_tree().create_timer(REPLY_GAP_S).timeout
-	_done()
-
-
-func _done() -> void:
+	var world: Node = get_parent()
+	var story: Dictionary = StoryArc.block(Homeward.planet_index("tidewell"))
+	var from: Transform3D = _tower.global_transform.orthonormalized()
+	var up: Vector3 = from.origin.normalized()
+	var out: Vector3 = _seaward(from.origin, up)
+	var film := Cine.new()
+	film.world = world
+	add_child(film)
+	film.begin()
+	_frame(film.cam, from.origin, up, out)
+	await _show(film, from, up, out, story.get("answer", []))
 	_sending = false
 	GameState.flags[FLAG] = true
-	var story: Dictionary = StoryArc.block(Homeward.planet_index("tidewell"))
-	var wren: Wren = get_parent().get("wren") as Wren
-	if wren != null:
-		for line: String in story.get("answer", []):
-			wren.speak(tr(line), wren.stage())
-	Audio.play("fanfare", 1.0, -8.0)
 	EventBus.toast.emit(tr(str(story.get("answer_toast", ""))), "reward")
+	film.end()
+
+
+## From the middle of the home yard out past the tower.
+func _seaward(at: Vector3, up: Vector3) -> Vector3:
+	var out: Vector3 = (at.normalized() - hubs[0]).slide(up) if not hubs.is_empty() else Vector3.ZERO
+	return out.normalized() if out.length() > 0.0001 else up.cross(Vector3.RIGHT).normalized()
+
+
+## Behind and above the yard's edge, the whole mast on the left third, then a slow move in.
+func _frame(cam: Camera3D, at: Vector3, up: Vector3, out: Vector3) -> void:
+	var side: Vector3 = out.cross(up).normalized()
+	cam.fov = 60.0
+	cam.global_position = at - out * 19.0 + side * 5.0 + up * 5.5
+	cam.look_at(at + out * 40.0 + side * 9.0 + up * 9.0, up)
+	cam.create_tween().tween_property(cam, "global_position", cam.global_position + out * 3.0 + up * 0.8, 16.0) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _show(film: Cine, from: Transform3D, up: Vector3, out: Vector3, lines: Array) -> void:
+	Audio.play("beep", 0.8, -6.0)
+	if await film.hold(0.8):
+		return
+	for i: int in PULSES:
+		_climb(from)
+		Audio.play("chime", 0.8 + i * 0.12, -6.0)
+		if await film.hold(PULSE_S):
+			return
+	Vfx.burst("sparkle", from.origin + up * _mast_m(), SignalTower.GLOW, 2.0)
+	var n: int = replying().size()
+	for i: int in n:
+		if i == 1 and not lines.is_empty():
+			film.wren(tr(str(lines[0])))
+		# One after the other from the left, all inside the picture.
+		_reply(from.origin, out.rotated(up, lerpf(REPLY_SPREAD, -REPLY_SPREAD * 1.4, (i + 0.5) / n)))
+		Audio.play("ding", 0.7 + i * 0.06, -9.0)
+		if await film.hold(REPLY_GAP_S):
+			return
+	if await film.hold(2.0):
+		return
+	for k: int in range(1, lines.size()):
+		film.wren(tr(str(lines[k])))
+		if k == lines.size() - 1:
+			Audio.play("fanfare", 1.0, -8.0)
+		if await film.hold(4.2):
+			return
 
 
 ## The bases that answer: every one awake but the home base, whose tower asks.
@@ -106,7 +141,7 @@ func replying() -> Array[int]:
 
 
 func _mast_m() -> float:
-	return 3.0 + SignalTower.tier() * 1.6
+	return YardModels.TIP_Y[clampi(SignalTower.tier(), 1, YardModels.TIP_Y.size()) - 1]
 
 
 ## One ring of light from the tower's foot to its tip, where it opens and fades.
@@ -122,6 +157,7 @@ func _climb(at: Transform3D) -> void:
 	add_child(ring)
 	ring.global_transform = at.orthonormalized()
 	var up: Vector3 = ring.global_basis.y
+	ring.scale = Vector3(1.6, 5.0, 1.6)
 	ring.global_position += up * 0.3
 	var t: Tween = ring.create_tween()
 	t.tween_property(ring, "global_position", ring.global_position + up * _mast_m(), 0.8).set_trans(Tween.TRANS_SINE)
@@ -130,10 +166,9 @@ func _climb(at: Transform3D) -> void:
 	t.tween_callback(ring.queue_free)
 
 
-## A signal light goes up over the sea the way the island lies, hangs there and fades.
-func _reply(from: Vector3, hub: Vector3) -> void:
+## A signal light goes up over the sea, hangs there and fades.
+func _reply(from: Vector3, way: Vector3) -> void:
 	var up: Vector3 = from.normalized()
-	var way: Vector3 = hub.slide(up).normalized()
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * 26.0
 	var flare := MeshInstance3D.new()
@@ -141,6 +176,7 @@ func _reply(from: Vector3, hub: Vector3) -> void:
 	flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat: StandardMaterial3D = _light_mat(REPLY_GLOW)
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX  # an added light is lost against a bright sky
 	mat.albedo_texture = _soft_dot()
 	flare.material_override = mat
 	add_child(flare)
