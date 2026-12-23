@@ -8,7 +8,7 @@ const DIR: String = "res://tests/fixtures/old_saves/real/"
 const DEV: String = "old_real_test"
 
 ## Case -> the story step today's game goes on with.
-const STEPS: Dictionary = {"v1107_flat_verdance": "glim", "v1107b_flat_oldtown": "glim", "v1117_verdance": "power",
+const STEPS: Dictionary = {"v1107_flat_verdance": "glim", "v1107b_flat_oldtown": "glim", "v1117_verdance": "power", "v1111_verdance": "hub_fly_4", "v1117_verdance_crew": "hub_fly_3", "v1208_verdance": "hub_fly_3",
 	"v1223a_tidewell": "tw_dredger", "v1223e_ochre": "ochre_sam_1", "v1223e_rime": "hub_wake_2"}
 
 ## Flags older builds kept that today's game ends on purpose (planting, the ledger story).
