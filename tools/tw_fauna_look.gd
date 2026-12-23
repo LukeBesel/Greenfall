@@ -11,7 +11,7 @@ extends Node
 ##       flags=a+b  story flags or stats set to 1 first      woken=8  that base is awake
 ##       drive=9  Lumi glides ahead at so many metres a second while it waits and takes its pictures
 ##       close=a+b  a camera of its own beside the nearest of each, PREFIX_<n>_<id>.png; m=6.6 metres off, off=0.6 its
-##                angle from Lumi's side of it (radians), high=0.25 its height, fov=38
+##                angle from Lumi's side of it (radians), high=0.25 its height, fov=38, shots=1 step=4 pictures and the frames between
 ##       watch=ID   prints what the first of that kind out on the sea does, twice a second for the wait
 ## Prints the wet and dry hexes round each base (--tw-fauna-map) and who is there after each wait.
 
@@ -205,11 +205,14 @@ func _sky(patch: Patch, tod: float) -> void:
 ## The place and heading, of a few hundred near Lumi, with the most animals 5 to 26 metres in front.
 func _best_view(fa: Fauna, sea: Node, patch: Patch, cam: SphereCam, f: SphereField) -> void:
 	var them: Array[Vector3] = []
+	var worth: Array[float] = []
 	for a: Fauna.Animal in fa.animals:
 		if a.kind != "swarm" and a.kind != "school" and a.fade > 0.9:
 			them.append(fa._w(a.pos))
+			worth.append(2.5 if a.sp in ["flamingo", "pelican", "seal", "heron", "cormorant"] else 1.0)
 	for one: RefCounted in (sea.get("ones") if sea else []):
 		them.append(sea.call("_at", one))
+		worth.append(1.0)
 	var at0: Vector3 = patch.global_position
 	var up0: Vector3 = at0.normalized()
 	var fr: Basis = SphereGrid.frame(up0)
@@ -223,11 +226,11 @@ func _best_view(fa: Fauna, sea: Node, patch: Patch, cam: SphereCam, f: SphereFie
 		for h: int in 16:
 			var way: Vector3 = fr.x.slide(p.normalized()).normalized().rotated(p.normalized(), h * TAU / 16.0)
 			var score: float = 0.0
-			for q: Vector3 in them:
-				var to: Vector3 = q - p
+			for n: int in them.size():
+				var to: Vector3 = them[n] - p
 				var m: float = to.length()
-				if m > 5.0 and m < 26.0 and to.normalized().dot(way) > 0.8:
-					score += 1.0 + 5.0 / m
+				if m > 4.0 and m < 22.0 and to.normalized().dot(way) > 0.8:
+					score += worth[n] * (0.4 + 6.0 / m)
 			if score > best:
 				best = score
 				pose = [p, way]
@@ -316,7 +319,7 @@ func _close(id: String, o: Dictionary, fa: Fauna, sea: Node, k: int) -> void:
 	cam.far = 4000.0
 	cam.make_current()
 	for shot: int in int(o.get("shots", 1)):
-		for i: int in 4:
+		for i: int in int(o.get("step", 4)):
 			it = _find(id, fa, sea)
 			if it.is_empty():
 				break
