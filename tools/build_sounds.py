@@ -227,6 +227,20 @@ def recipes():
         for s, t in ((0.3, 1.2), (2.4, 7.6), (4.3, 19.2))])
     R["lift_off"] = (-15, True, [[
         L(fs(182794), 7.35, 5.6, fin=0.02, fout=2.6, lo=70), L(burn, 0.2, 5.4, db=-2, fin=0.35, fout=2.8, lo=70), L(fs(235968), 0.38, 3.2, db=-8, fout=1.8)]])
+    # The first rocket's engine fails 1.63 s after lift-off (hub_hop.gd FAN_FAIL): it chokes with a bang and runs down.
+    R["lift_off_fails"] = (-13.5, True, [[
+        L(fs(182794), 7.35, 1.62, db=-5, fin=0.02, fout=0.2, lo=70), L(burn, 0.2, 1.62, db=-7, fin=0.35, fout=0.2, lo=70), L(fs(235968), 0.38, 1.5, db=-13, fout=0.6),
+        L(fs(105351), 0.0, 1.6, db=-1, at=1.62, lo=70, fout=1.0), L(fs(329516), 0.05, 1.4, db=-10, at=1.64, speed=0.8, fout=0.8),
+        L(burn, 2.0, 1.5, db=-13, at=1.75, speed=0.7, fin=0.1, fout=1.6, lo=70)]])
+    # It catches and dies again: a backfire and a short burst of flame.
+    R["engine_cough"] = (-21, True, [
+        [L(fs(385935), 0.19, 0.3, speed=s, fout=0.12), L(fs(105351), 0.0, 0.8, db=-5, speed=s, lo=80, fout=0.6), L(burn, b, 0.55, db=-3, at=0.03, fin=0.05, fout=0.4, lo=90)]
+        for s, b in ((0.8, 0.6), (0.7, 2.6), (0.9, 4.5))])
+    # The wreck slides 0.66 s on its bent wing (hub_hop.gd IMPACT_S), bouncing at 0.33 s: plate on concrete, then bits settling.
+    R["hull_scrape"] = (-18, True, [[
+        L(fs(641048), 0.12, 0.95, db=3, speed=0.85, fout=0.55, lo=200, hi=8000), L(fs(385939), 0.4, 0.95, db=-5, fin=0.01, fout=0.4, lo=90),
+        L(fs(340608), 1.7, 0.85, db=-4, fout=0.45, hi=8000), L(fs(237375), 0.42, 0.9, db=-9, speed=0.8, fout=0.6),
+        L(fs(640204), 0.21, 0.4, db=-5, at=0.32, lo=80), L(met(8), 0.02, 0.7, db=-11, at=0.62, speed=0.7, fout=0.3), L(fs(703248), 0.3, 2.0, db=-11, at=0.35, fout=1.4)]])
     # The Cradle comes down over the town: a big engine far off, near, then idling.
     R["ark_arrive"] = (-24, True, [[L(fs(455042), 2.0, 18.0, fin=6.0, fout=8.0, lo=70), L(fs(347576), 1.0, 18.0, db=-4, fin=7.0, fout=8.0, lo=60)]])
     R["siren"] = (-24, False, [[L(fs(536727), 2.6, 2.6, fin=0.3, fout=0.7)]])

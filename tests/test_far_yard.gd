@@ -1290,3 +1290,16 @@ func test_the_renewal_card_leaves_the_windows_visible_in_every_language() -> voi
 	assert_eq(restored.custom_minimum_size.x, bounds, "longer lines can use normal width and wrap")
 	town.show_title(0)
 	assert_eq(town.title_node().custom_minimum_size.x, bounds, "ordinary arrivals keep their room")
+
+
+func test_the_crash_sounds_fit_the_flight() -> void:
+	for sound: String in ["lift_off_fails", "engine_cough", "hull_scrape"]:
+		assert_true(Audio.has_sound(sound), sound)
+	var leg_t := HubHop.leg_s() + HubHop.fade_s()
+	assert_almost_eq(HubHop.FAN_FAIL * leg_t, 1.63, 0.05, "lift_off_fails chokes at 1.63 s")
+	assert_gt((Audio._sounds["hull_scrape"][0] as AudioStream).get_length(), HubHop.IMPACT_S, "the scrape outlasts the slide")
+	var coughs := 0
+	for i: int in range(1, 421):
+		if HubHop.sputter((i - 1) / 100.0) < HubHop.COUGH_AT and HubHop.sputter(i / 100.0) >= HubHop.COUGH_AT:
+			coughs += 1
+	assert_between(coughs, 4, 8, "the engine coughs on the way in, without rattling")

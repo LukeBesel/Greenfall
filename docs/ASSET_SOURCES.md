@@ -66,6 +66,11 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 | Rubber Duck | Slothfully_So | https://freesound.org/people/Slothfully_So/sounds/685067/ |
 | Big falling debris (crash) | xkeril | https://freesound.org/people/xkeril/sounds/703247/ |
 | Fall debris (crash) | xkeril | https://freesound.org/people/xkeril/sounds/703248/ |
+| Metallic Scrape 2 (sharp, slight clipping) | magnuswaker | https://freesound.org/people/magnuswaker/sounds/641048/ |
+| S023_Metal_Rail_Scrape_Mono.wav | Pól | https://freesound.org/people/P%C3%B3l/sounds/385939/ |
+| Steel_Disk_Scraping_Concrete_2.wav | mickyman5000 | https://freesound.org/people/mickyman5000/sounds/340608/ |
+| BACKFIRE.ogg | CeebFrack | https://freesound.org/people/CeebFrack/sounds/105351/ |
+| S012_Engine_Backfire_Mono.wav | Pól | https://freesound.org/people/P%C3%B3l/sounds/385935/ |
 | LargeGlassHobSplashSheildSmashedByHammer01 | butt.chiara17 | https://freesound.org/people/butt.chiara17/sounds/721363/ |
 | Deep Whoosh Speed Ramp | oMzig | https://freesound.org/people/oMzig/sounds/789075/ |
 | Lab Door Open and Close Industrial Sci-Fi Games | kentspublicdomain | https://freesound.org/people/kentspublicdomain/sounds/799198/ |
