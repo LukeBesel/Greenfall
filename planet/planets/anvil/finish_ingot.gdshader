@@ -8,8 +8,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform vec3 metal : source_color = vec3(0.82, 0.63, 0.44);
 uniform float heat = 0.0;
 uniform vec2 stamp_at = vec2(0.0, 0.37);   // the seed's middle on the ring's top (x, z)
-uniform float stamp_len = 0.3;
-uniform float stamp_wid = 0.15;
+uniform float stamp_len = 0.34;
+uniform float stamp_wid = 0.17;
 uniform float stamp_turn = 0.0;            // radians
 uniform float top_y = 0.13;
 

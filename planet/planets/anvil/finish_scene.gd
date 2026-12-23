@@ -2,17 +2,21 @@ class_name AnvilFinish
 extends Node3D
 ## [anvil-finish] Anvil's finish moment: the last furnace goes out and the sky clears. Thirty calm
 ## seconds at The Pour (AnvilSites "lava_forge", the restored set), five shots, no shake, no flash:
-##   1. pour   from down the channel: the last pour leaves the tap and runs toward us;
-##   2. cool   over the pool, looking back: the pour cools from orange to dark and the first green
-##             and red-leaf come up along the channel;
-##   3. sky    up the furnace's chimney: the last smoke drifts off and the rust haze thins to blue;
-##   4. ingot  close: the foundry's last metal, a plain ring with a seed stamped in it, cooling in
-##             its mould (Lumi and Juno beside it, their own models and idle motion, untouched);
-##   5. wide   high and held: The Pour under a clear sky, and one line.
-## It is a set of its own (its own site, sky, suns and camera): nothing in the game world is read
-## or changed, no save flag, no sound. It is not the game's ending and shows nothing of it.
+##   1. pour   from down the channel: a bright stream falls from the furnace mouth and the last
+##             pour runs toward us (a hot core, a soft glow on the ground and the air beside it);
+##   2. cool   over the pool, looking back: the pour crusts over from orange to dark and lichen,
+##             red-leaf and the first green come up along the channel;
+##   3. sky    low under the chimney: the last smoke drifts off and the brown lid of smog thins to
+##             the planet's clean sky, blue with white cloud and a low warm sun;
+##   4. ingot  close: the foundry's last metal, a bronze ring with a seed struck into it, in its
+##             sand mould (Lumi and Juno beside it, their own models and idle motion, untouched);
+##   5. wide   high and held: The Pour green under a clear evening sky, and one line.
+## It is a set of its own (its own site, sky, suns and camera, on a globe of Anvil's size so the
+## game's round-planet sky can light it): nothing in the game world is read or changed, no save
+## flag, no sound. It is not the game's ending and shows nothing of it. In play it is shown by
+## finish_show.gd (AnvilFinish.hook, at the end of this file).
 ##
-## Interface (for the shared finish-film frame, story/finish/):
+## Interface (for the frame that shows it, finish_show.gd):
 ##   var scene := AnvilFinish.build(parent, opts)   # adds the set under `parent` (a Node3D in the
 ##                                                  # tree; in play: inside a SubViewport with its
 ##                                                  # own World3D, as story/space_stage.gd does)
@@ -33,8 +37,9 @@ extends Node3D
 ##   "caption" true   draw the closing line itself (a CanvasLayer in this viewport); false when the
 ##                    frame draws it from the `line` signal
 ##   "cast"    true   Lumi and Juno stand by the ingot
-##   "hour"    0.4    the set's time of day (0.5 = noon)
-## Skipping, pausing, letterbox, fade and music belong to the frame. Preview and stills:
+##   "hour"    0.715  the set's time of day (0.5 = noon, 0.75 = sunset)
+## Skipping, pausing, letterbox, fade and music belong to the frame (finish_show.gd). On Low the
+## set has about half the plants and smoke; nothing in it needs screen glow. Preview and stills:
 ## finish_preview.tscn (finish_preview.gd).
 
 signal finished
@@ -56,8 +61,8 @@ const LINE_FADE_S: float = 1.2
 const SHOTS: Array[Array] = [
 	["pour", 0.0, Vector3(3.2, 1.25, 3.4), Vector3(4.0, 1.7, 5.0), Vector3(-4.6, 2.3, -9.0), Vector3(-4.2, 2.2, -8.4), 52.0, 50.0],
 	["cool", 8.0, Vector3(27.0, 8.6, 39.0), Vector3(25.4, 9.6, 40.6), Vector3(11.0, 0.8, 12.0), Vector3(10.0, 1.0, 10.0), 46.0, 46.0],
-	["sky", 14.5, Vector3(18.0, 1.4, -6.0), Vector3(17.0, 1.4, -7.5), Vector3(-6.0, 14.0, -18.0), Vector3(-6.0, 18.5, -18.0), 68.0, 66.0],
-	["ingot", 20.5, Vector3(8.55, 1.5, 24.3), Vector3(8.84, 1.95, 23.15), Vector3(9.6, 0.75, 20.5), Vector3(9.26, 0.3, 21.3), 36.0, 27.0],
+	["sky", 14.5, Vector3(21.0, 1.4, 2.0), Vector3(20.0, 1.4, 0.6), Vector3(-6.0, 15.0, -18.0), Vector3(-6.0, 19.5, -18.0), 68.0, 66.0],
+	["ingot", 20.5, Vector3(8.55, 1.5, 24.3), Vector3(8.8, 1.75, 23.3), Vector3(9.6, 0.75, 20.5), Vector3(9.45, 0.55, 20.8), 36.0, 32.0],
 	["wide", 25.0, Vector3(32.2, 12.8, 54.2), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 8.6, -4.0), Vector3(1.0, 9.2, -4.0), 50.0, 50.0],
 ]
 ## The last shot's drift comes to rest this many seconds after it starts, then holds.
@@ -88,7 +93,7 @@ const LUMI_AT := Vector3(10.75, 0.0, 19.3)
 ## The mould is turned so two of its sides take the low sun, and the seed stamp sits on the ring
 ## where the close shot's camera comes to rest.
 const MOULD_YAW: float = -0.6435
-const STAMP_FACES := Vector3(8.84, 0.0, 23.15)
+const STAMP_FACES := Vector3(8.8, 0.0, 23.3)
 ## The site's ground cover before the film greens it (the built set's own value comes back by the end).
 const BARE_COVER: float = 0.22
 ## How far out from the channel the green has spread by the end (m).
@@ -399,6 +404,7 @@ func _hook_site() -> void:
 	_pool.set_shader_parameter("pool", 1.0)
 	if pool:
 		pool.material_override = _pool
+		pool.position.y += 0.07  # clear of the site's ground, which lies level with it in places
 		_pool_at = pool.position
 	var tap: MeshInstance3D = _site.get_node_or_null("TapHole") as MeshInstance3D
 	_tap = ShaderMaterial.new()
