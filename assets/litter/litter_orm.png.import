@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2osp581qomxy"
-path.bptc="res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.bptc.ctex"
-path.astc="res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.astc.ctex"
+path.s3tc="res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.s3tc.ctex"
+path.etc2="res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/litter/litter_orm.png"
-dest_files=["res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.bptc.ctex", "res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.astc.ctex"]
+dest_files=["res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.s3tc.ctex", "res://.godot/imported/litter_orm.png-ca4a573f56682c624f44bb01e1804a88.etc2.ctex"]
 
 [params]
 

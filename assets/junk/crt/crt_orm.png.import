@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nhpgpgd5c75s"
-path.bptc="res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.bptc.ctex"
-path.astc="res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.astc.ctex"
+path.s3tc="res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.s3tc.ctex"
+path.etc2="res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/crt/crt_orm.png"
-dest_files=["res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.bptc.ctex", "res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.astc.ctex"]
+dest_files=["res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.s3tc.ctex", "res://.godot/imported/crt_orm.png-71a688d5632388b827c211a48d543e89.etc2.ctex"]
 
 [params]
 

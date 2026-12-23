@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbf5h4lag8mng"
-path.bptc="res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.bptc.ctex"
-path.astc="res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.astc.ctex"
+path.s3tc="res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.s3tc.ctex"
+path.etc2="res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/critters/beetle/beetle_color.png"
-dest_files=["res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.bptc.ctex", "res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.astc.ctex"]
+dest_files=["res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.s3tc.ctex", "res://.godot/imported/beetle_color.png-bbc30f96ebb326e2c11785ced5b97a30.etc2.ctex"]
 
 [params]
 

@@ -163,3 +163,105 @@ func test_launch_note_names_the_origin_for_a_stack_partial_or_incoming_load() ->
 	map._locked = true
 	assert_eq(map._cargo_note(), "", "the in-flight label takes over")
 	CradleMode.profile = old
+
+
+class OutpostYard extends Yard:
+	var outposts: Outposts
+
+	func interact_prompt(p: Patch) -> String:
+		return interactables.prompt(p.global_position, p.prompt_bill)
+
+
+class ClearedOutposts extends Outposts:
+	func clean_fraction(_i: int) -> float:
+		return 1.0
+
+
+## The payment and the level are what E must reach, not the building animation.
+class PlainRuin extends Outpost:
+	func set_level(new_level: int, _animate: bool, _done: Callable = Callable()) -> void:
+		level = new_level
+
+
+## Lumi 1.3 m from the sign of a ruined outpost whose ground is clear, with a bale in his arms.
+func _outpost_yard() -> OutpostYard:
+	var yard := OutpostYard.new()
+	add_child_autofree(yard)
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	yard.orbit = autofree(SliceOrbit.new())
+	yard.orbit.w = yard
+	yard.depot = Depot.new()
+	yard.depot.bare = true
+	yard.depot.position = Vector3(40, 0, 0)
+	yard.add_child(yard.depot)
+	yard.depot.set_physics_process(false)
+	var posts := ClearedOutposts.new()
+	posts.world = yard
+	posts.cfg = Outposts.load_cfg()
+	posts.spots = [{"hex": 0, "pos": Vector3.ZERO, "yaw": 0.0}]
+	yard.outposts = posts
+	yard.add_child(posts)
+	var ruin := PlainRuin.new()
+	posts.add_child(ruin)
+	ruin.anchor = Node3D.new()
+	ruin.add_child(ruin.anchor)
+	posts.items.append(ruin)
+	var cubes := Node3D.new()
+	cubes.name = "Cubes"
+	yard.add_child(cubes)
+	yard.interactables.register(ruin.anchor, 3.0, posts.prompt.bind(0), posts.use.bind(0), Callable(), posts.prompt_cost.bind(0))
+	yard.patch = Patch.new()
+	yard.patch.world = yard
+	yard.patch.input = FeelProbe.FeelInput.new()
+	yard.add_child(yard.patch)
+	yard.patch.set_physics_process(false)
+	yard.patch.position = Vector3(0, 0, 1.3)
+	var bale := JunkCube.create(BigNum.from_float(65.0), {})
+	yard.add_child(bale)
+	yard.patch.pick_up(bale)
+	return yard
+
+
+func _press_e(p: Patch) -> void:
+	(p.input as FeelProbe.FeelInput).interact = true
+	p._handle_interact()
+	(p.input as FeelProbe.FeelInput).interact = false
+	p._update_hints(0.01)
+
+
+func test_a_bale_does_not_take_e_from_a_payable_outpost_repair(carrying: bool = use_parameters([true, false])) -> void:
+	var purse := GameState.currencies.duplicate()
+	var saved_world := GameState.world
+	var stats := GameState.stats.duplicate(true)
+	GameState.currencies = {}
+	GameState.world = {}
+	var yard := _outpost_yard()
+	var p := yard.patch
+	var bale: JunkCube = p.carried.front()
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place", "too poor to repair: E still handles the bale")
+	if not carrying:
+		_press_e(p)
+		await wait_until(func() -> bool: return not bale.carried, 1.0)
+		bale.freeze = true
+		bale.global_position = Vector3(0, 0, 0.8)
+		p._update_hints(0.01)
+		assert_eq(p.prompt, "pick_up", "too poor to repair: the loose bale keeps E")
+	for id: String in yard.outposts.repair_cost(0):
+		GameState.add_currency(id, BigNum.from_float(1000.0))
+	p.position.z = 1.8
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place" if carrying else "pick_up", "from the rim the bale can still be handled")
+	p.position.z = 1.3
+	p._update_hints(0.01)
+	assert_eq(p.prompt, yard.outposts.prompt(0))
+	var before := GameState.get_currency("cubes").to_float()
+	var price := float(yard.outposts.repair_cost(0)["cubes"])
+	_press_e(p)
+	assert_eq(before - GameState.get_currency("cubes").to_float(), price, "the first E pays")
+	assert_eq(yard.outposts.level_of(0), 1)
+	assert_eq(p.carried.size(), 1 if carrying else 0, "the bale stays where it was")
+	GameState.currencies = purse
+	GameState.world = saved_world
+	GameState.stats = stats

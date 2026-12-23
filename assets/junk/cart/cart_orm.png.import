@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b48f84q2ofrm6"
-path.bptc="res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.bptc.ctex"
-path.astc="res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.astc.ctex"
+path.s3tc="res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.s3tc.ctex"
+path.etc2="res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/cart/cart_orm.png"
-dest_files=["res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.bptc.ctex", "res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.astc.ctex"]
+dest_files=["res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.s3tc.ctex", "res://.godot/imported/cart_orm.png-8ce1ce46fbc814d6fe9232b23571951e.etc2.ctex"]
 
 [params]
 
