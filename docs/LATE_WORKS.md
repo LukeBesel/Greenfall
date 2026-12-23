@@ -38,8 +38,11 @@ static func build(stage: int, opts: Dictionary) -> Node3D
 ## A ride (`systems/late/late_ride.gd`)
 
 A work whose model root has `ride_path() -> Curve3D` and `ride_lift() -> Array[Vector3]` (local space: where Lumi
-gets on at the bottom, points on the way up, the top) and optionally `ride_car() -> Node3D` (what he sits in or
-on). E at the start takes Lumi up and down the path; the camera chases him. E or Esc ends it early at the end of
+gets on at the bottom, points on the way up, the top) can be ridden. Optional: `ride_car() -> Node3D` (what he sits
+in or on), `ride_lift_car() -> Node3D` (what carries him up), `ride_lift_cam(k) -> Vector3` (where the camera is
+on the way up, k 0 to 1), `ride_speed() -> Dictionary` (min, max, gravity, drag, friction, end), `ride_look() -> Dictionary`
+(distance, pitch, fov, ahead, pipe), `ride_bank(s) -> float`, `ride_prompt() -> String` (already through `tr()`) and
+`ride_at(s, speed, on)` (every frame of the way down). The head of `late_ride.gd` has the details. E at the start takes Lumi up and down the path; the camera chases him. E or Esc ends it early at the end of
 the path. Lumi's save place during a ride is its start.
 
 ## Look at a model without the game
@@ -52,3 +55,9 @@ tools/late_view.sh planet/late/ochre/night_sun.gd /tmp/shots 1,2,3,4 "far:180,8,
 A cam is `name:distance,pitch,yaw[,x,y,z]` in degrees and metres, looking at `x,y,z` (default: half the
 height). yaw 0 looks from +Z, the yard's side. Pictures: `OUT/s<stage>_<cam>.png`; the log prints draw calls,
 triangles and build time. Flags: `--night=1`, `--low=1`, `--planet=ochre`.
+
+## Checks and pictures
+
+`tools/walk_late_works.gd` buys everything in the real game; its head lists the commands (every purchase, reload,
+a crash in a purchase film, a trip to another planet, the rides, pictures and clips). `tools/late_ride_test.tscn`
+runs a ride on round test ground. `tests/test_late_works.gd` checks the data and the rules.

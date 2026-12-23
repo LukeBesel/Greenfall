@@ -8,7 +8,7 @@ extends Node3D
 ## from the workbench (Upgrades, Base: rows()). A purchase is paid and saved first; then a short film
 ## shows the new stage rise, as soon as no screen is open. A quit during it keeps the purchase.
 ## State: GameState.flags["late_works"] = {work id: stages bought}, in the planet's own world save.
-## Dev: --walk-late-works[=reload|trip], --late-works-shots=DIR, --late-works-probe (tools/walk_late_works.gd),
+## Dev: --walk-late-works[=reload|trip], --late-works-shots=DIR, --late-works-beauty=DIR, --late-works-clip=DIR, --late-works-probe (tools/walk_late_works.gd),
 ## --late-works=night_sun:4,palm_house:2 (these stand from the start), --late-works-open.
 
 const PATH := "res://data/late_works.json"
@@ -131,7 +131,7 @@ func _setup() -> void:
 		works[id] = {"def": d, "frame": frame_at(d["pos"]), "root": null, "body": null, "stage": 0, "ride": null}
 		if stage(id) > 0:
 			_clear_ground(id, false)
-	if ["walk-late-works", "late-works-shots", "late-works-probe"].any(DevHooks.has):
+	if ["walk-late-works", "late-works-shots", "late-works-probe", "late-works-beauty", "late-works-clip"].any(DevHooks.has):
 		var dev: Node = (load("res://tools/walk_late_works.gd") as GDScript).new()
 		dev.set("late", self)
 		add_child(dev)

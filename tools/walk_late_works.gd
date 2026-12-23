@@ -31,10 +31,11 @@ func _ready() -> void:
 
 func _run() -> void:
 	_w = late.world
-	var pictures: bool = DevHooks.has("late-works-beauty") or DevHooks.has("late-works-clip")
-	_draw(not pictures)  # nothing is drawn while a picture run only waits: a frame takes seconds without a graphics card
 	while Loader.busy() or bool(_w.get("building")) or _w.get("objectives") == null or _w.get("fleet") == null:
 		await get_tree().process_frame
+	# Nothing is drawn while a picture run only waits (after the shader warm-up, which turns drawing back on): a frame
+	# takes seconds without a graphics card.
+	_draw(not (DevHooks.has("late-works-beauty") or DevHooks.has("late-works-clip")))
 	await _wait(2.0)
 	if DevHooks.has("late-works-probe"):
 		await _probe()
