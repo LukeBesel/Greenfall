@@ -57,7 +57,7 @@ void vertex() {
 
 void fragment() {
 	vec2 q = UV * 2.0 - 1.0;  // y down
-	float dot_a = 1.0 - smoothstep(0.1, 0.8, dot(q, q));
+	float dot_a = 0.75 * (1.0 - smoothstep(0.05, 0.5, dot(q, q)));
 	float a = 0.0;
 	vec3 col = paint.rgb;
 	if (shape < 0.5) {
