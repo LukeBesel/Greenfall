@@ -34,6 +34,7 @@ const CREAM := Color(0.95, 0.92, 0.85)
 const BAR_W: float = 410.0
 const TITLE_TOP: float = 28.0  # [qafix] px between the screen top and the title's cap line
 const MIN_SHOW_S: float = 1.1
+const TITLE_SCENE := "res://scenes/main_menu.tscn"
 const LUMI_SCALE: float = 1.6
 const ANIM_DT_MAX: float = 1.0 / 30.0  # [v1menu] most animation per frame: no jumps after a stall
 const PLANET_R: float = 64.0
@@ -108,6 +109,9 @@ var _orbit_a: float = 0.0
 var _blink: float = 0.0
 var _blink_wait: float = 2.0
 var _scene_changed: bool = false
+## [O118] Where a scene that will not open sends the player instead (tests point it elsewhere).
+var fallback: String = TITLE_SCENE
+var _old_mode: int = Node.PROCESS_MODE_INHERIT
 var _tip: int = 0
 var _vignette: LoadingVignette
 var _sky: ColorRect
@@ -127,7 +131,6 @@ var planet_id: String = ""
 var flight_destination: String = ""
 var first_orbit := false
 var _flight: Flight
-static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -214,6 +217,8 @@ func goto(path: String) -> void:
 		_warm = null
 	var cur: Node = get_tree().current_scene
 	if cur and not _is_boot():
+		if cur.process_mode != Node.PROCESS_MODE_DISABLED:
+			_old_mode = cur.process_mode
 		cur.process_mode = Node.PROCESS_MODE_DISABLED  # the old scene stops while it is covered
 	active = true
 	_fading_out = false
@@ -259,6 +264,27 @@ func goto(path: String) -> void:
 	print("[loader] loading %s" % path)
 
 
+## [O118] The scene would not open (a damaged install): the cover used to wait for it for good,
+## over a stopped game. Anything but the title falls back to the title (the game's state may
+## already be another world's); a title that will not open gives the old scene back.
+func _load_failed(err: int) -> void:
+	push_error("[loader] could not open %s (error %d)" % [_path, err])
+	BuildBudget.end()
+	_stage = 0
+	if _path != fallback and fallback != "":
+		SaveManager.enabled = false  # as on the title: nothing half-loaded is written over a slot
+		goto(fallback)
+		return
+	var cur: Node = get_tree().current_scene
+	if cur and not _is_boot():
+		cur.process_mode = _old_mode as Node.ProcessMode
+		var pm: Variant = cur.get("pause_menu")  # Quit left the game unpaused with Lumi's keys off
+		if pm is Object and (pm as Object).has_method("open_menu"):
+			(pm as Object).call("open_menu")
+	_stage = 4
+	_fading_out = true
+
+
 func _is_boot() -> bool:
 	var cur: Node = get_tree().current_scene
 	return cur != null and cur.scene_file_path == "res://scenes/boot.tscn"
@@ -276,8 +302,7 @@ static func opening_flight(id: String, destination: String, flags: Dictionary) -
 
 # The new world processes hotkeys before the loading curtain releases
 # mouse input. Keep its overlays shut until both input paths are usable.
-const COVERED_ACTIONS := [&"pause", &"open_command", &"open_globe", &"open_codex",
-	&"open_upgrades", &"toggle_goals", &"photo_mode", &"lens_view"]
+const COVERED_ACTIONS := [&"pause", &"open_juno", &"open_globe", &"lens_view"]
 
 
 func blocks_shortcut(event: InputEvent) -> bool:
@@ -440,10 +465,9 @@ func _process(delta: float) -> void:
 			_build_t0 = Time.get_ticks_msec()
 			_build_frames = -1
 			_build_still = 0
-			if ps:
-				tree.change_scene_to_packed(ps)
-			else:
-				tree.change_scene_to_file(_path)
+			var err: int = tree.change_scene_to_packed(ps) if ps else ERR_CANT_OPEN
+			if err != OK:
+				_load_failed(err)
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
@@ -639,11 +663,7 @@ func set_planet(id: String) -> void:
 
 ## data/planets.json "<id>"."look"."loader", or {} (the key is optional; any shape is tolerated).
 static func _data_look(id: String) -> Dictionary:
-	if _planets_json.is_empty():
-		_planets_json = Economy.read_json("res://data/planets.json")
-		if _planets_json.is_empty():
-			_planets_json = {"_": {}}
-	var p: Variant = _planets_json.get(id)
+	var p: Variant = PlanetFiles.planets().get(id)
 	var look: Variant = (p as Dictionary).get("look") if p is Dictionary else null
 	var ld: Variant = (look as Dictionary).get("loader") if look is Dictionary else null
 	return ld if ld is Dictionary else {}

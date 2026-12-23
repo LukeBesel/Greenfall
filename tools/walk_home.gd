@@ -155,6 +155,19 @@ static func _snap() -> Dictionary:
 		"_pos": p.global_position if p else Vector3.ZERO, "_hub": GameState.current_hub, "_price": ob._step_price()}
 
 
+## True while the card's hex picker still has ground to lay before it can say "no hex here": a
+## dirty hex within its 6 rings whose pieces aren't made yet (the rule of Objectives._pick_hex).
+static func _outline_streaming() -> bool:
+	var f: HexField = so.globe.field as HexField
+	var mz: Variant = f.get("materialized") if f else null
+	if p == null or not (mz is PackedByteArray) or str(ob.step_target(ob.current()).get("to", "")) != "hex":
+		return false
+	for hid: int in f.hexes_near(p.global_position, 6):
+		if (mz as PackedByteArray)[hid] == 0 and ob._bank_allows(hid) and not f.is_clean(hid) and f.hex_hub[hid] == 0 and not f.is_water(hid) and not f.locked.has(hid):
+			return true
+	return false
+
+
 ## Saves and loads the game the way a player does, then checks the step came back the same.
 ## `extra` returns part-specific values to compare too (floats within 5%, keys ending in "_s" within
 ## 3 minutes, as a clock moves on). Returns false if the world did not come back.
@@ -248,12 +261,23 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 	await tree.create_timer(3.0).timeout  # the card fades in
 	# [main] The new card shows a step's reason first and its hint a few seconds later (ui/objective_card.gd):
 	# give the loaded card that long to show the same lines before comparing.
-	for k: int in 40:
+	var waited: float = 0.0
+	for k: int in 400:
 		# The outline is picked from pieces already laid: at a far base they stream in for a few
 		# seconds after the load (Objectives._pick_hex lays the nearest hex a little each refresh).
-		if str(_card().slice(0, 3)) == str((a["card"] as Array).slice(0, 3)) and (int(a["hex"]) < 0 or ob.target_hex >= 0):
+		# Where every hex near Lumi is too heavy for his Lift, the hexes further out are laid and
+		# judged one by one on a wall-clock budget (2.5 ms a refresh): 18 s on a busy runner for the
+		# third one (Garden Row's town, walk_treasures), which 12 s of waiting called "outline gone".
+		# So: 12 s as before, then on for as long as the picker still has a hex to lay (2 minutes at most).
+		var same_card: bool = str(_card().slice(0, 3)) == str((a["card"] as Array).slice(0, 3))
+		if same_card and (int(a["hex"]) < 0 or ob.target_hex >= 0):
+			break
+		if k >= 40 and not (same_card and _outline_streaming()):
 			break
 		await tree.create_timer(0.3).timeout
+		waited += 0.3
+	if waited > 12.0:
+		print("[walk-home] note: %s: the outline came after %.0f s (hexes near Lumi were laid first); now hex %d" % [tag, waited + 3.0, ob.target_hex])
 	var b: Dictionary = _snap()
 	print("[walk-home] trace %s: load: step %s card %s count %s cubes %.1f on load, %.1f compared" % [tag, str(b["step"]), str(b["card"]), str(b["pr"]), cubes_loaded, float(b["_cubes"])])
 	if GameState.current_hub != hub0 or (w.get_node_or_null("SignalTower") != null) != tower0:

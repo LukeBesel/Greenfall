@@ -1,6 +1,6 @@
 class_name SphereInput
 extends PlayerInput
-## [smove] PlayerInput plus the two planet-walk intents: hover-boost (hold) and jump (press).
+## [smove] PlayerInput plus the two planet-walk intents: hover-boost (hold, or double-tap forward and keep it down) and jump (press).
 ## Actions "boost" / "jump" are registered here if the project doesn't define them yet
 ## (Shift / left trigger, Space / A); Settings defines both in the game.
 ## [input] How the controls feel in play (numbers: data/patch.json "input"; the pieces:
@@ -104,7 +104,60 @@ func update(delta: float) -> void:
 	_sync()
 	_update_scoop(delta)
 	_update_interact(delta)
+	_update_sprint(delta)
 	_sample_move()
+
+
+# --- the double tap ---------------------------------------------------------------------------
+
+## Lucas, 23 Dec: "boost like sprint for minecraft ... double tap w". Two quick presses of the
+## forward KEY (whatever is bound to "move_forward" in Controls; not the stick) start the boost,
+## and it runs while that key stays down. Letting go ends it, and so does an empty charge (Patch).
+## Holding the boost button (Shift / left trigger) works as before.
+## A double tap counts when the first press was a tap (down under sprint_first_tap_s) and the
+## second came within sprint_tap_s of the first: steps nudged one after the other by the bench are
+## slower than that, and a boost begun by accident ends with the key (data/patch.json "input").
+var _sprint: bool = false
+var _fwd_down: bool = false
+var _fwd_since: float = 99.0   # seconds since the last press of the forward key
+var _fwd_held: float = 0.0     # how long that press lasted (or has lasted)
+var _fwd_tapped: bool = false  # that press was a tap
+
+
+func _forward_key_down() -> bool:
+	for e: InputEvent in InputMap.action_get_events("move_forward"):
+		var k := e as InputEventKey
+		if k == null:
+			continue
+		if k.physical_keycode != KEY_NONE and Input.is_physical_key_pressed(k.physical_keycode):
+			return true
+		if k.keycode != KEY_NONE and Input.is_key_pressed(k.keycode):
+			return true
+	return false
+
+
+func _update_sprint(delta: float) -> void:
+	var down: bool = enabled and not keys_withheld() and (_forward_key_down() if sprint_key.is_null() else bool(sprint_key.call()))
+	_fwd_since += delta
+	if down and not _fwd_down:
+		var c: Dictionary = InputFeel.cfg()
+		_sprint = _fwd_tapped and _fwd_since <= float(c.get("sprint_tap_s", 0.3))
+		_fwd_since = 0.0
+		_fwd_held = 0.0
+		_fwd_tapped = false
+	elif down:
+		_fwd_held += delta
+	elif _fwd_down:
+		_fwd_tapped = not _sprint and _fwd_held <= float(InputFeel.cfg().get("sprint_first_tap_s", 0.22))
+		_sprint = false
+	_fwd_down = down
+	if not enabled:
+		_sprint = false
+		_fwd_tapped = false
+
+
+## Tests: stands in for the forward key (a Callable that returns whether it is down).
+var sprint_key: Callable = Callable()
 
 
 ## A full screen is still up, or the window is in the background, where a controller goes on
@@ -300,7 +353,7 @@ func interact_pressed() -> bool:
 
 
 func boost_held() -> bool:
-	return enabled and Input.is_action_pressed("boost")
+	return enabled and (Input.is_action_pressed("boost") or _sprint)
 
 
 func jump_pressed() -> bool:

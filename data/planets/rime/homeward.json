@@ -1,0 +1,6 @@
+{"id": "rime", "name": "Rime", "type": "ice_moon", "seed": 70883, "mods": ["long_nights", "thin_soil"], "nav": 6, "needs_tech": [["heat_core", 0.8]],
+  "arrival": {"research_tier": 4, "robots": ["scoopie", "scoopie", "haulbug", "scoopie", "scoopie", "haulbug", "haulbug"], "robot_tier": {"scoopie": 1, "haulbug": 2}, "cubes": 10000, "parts": 1000},
+  "thriving": 160, "bases": 2, "relic": "rime_core",
+  "leave": {"pct": 0.15, "toast": "Rime is warming, slowly. Anvil is open."},
+  "twist": "A moon core-mined until its heat ran out and it froze. Long nights, thin soil, lakes under the ice.",
+  "color": [0.84, 0.9, 0.96], "orbit": 2.95}

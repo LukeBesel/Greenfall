@@ -2,6 +2,47 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## Triangles on Low (22 Dec 2026)
+
+M5, 1920x1080, Low, 3D at 67%, `--fresh --orbit --no-intro --quality=0 --tri-split=DIR`.
+
+`tools/tri_split.gd` (`--tri-split`) hides one group of the scene at a time and reads what the
+renderer drew without it, the picture and the shadow pass apart, after culling and automatic LODs,
+from the play camera at the start ("yard") and from a street. Headless it lists every batch as
+copies x triangles. The numbers are single counts (a 432-copy batch of 60 triangles reads 25,920).
+
+Where the 3.41M of the start yard were (picture + shadows, thousands):
+
+| Group | Before | After |
+|---|---|---|
+| Junk, far band (11,000 pieces, 60 to 80 triangles each) | 666 + 1 | same |
+| Junk, near band (1,400 pieces to 26 m) | 306 + 62 | same |
+| Trash heaps (4,000 far padding pieces, the cores) | 341 + 12 | same |
+| Parked vehicles (84 in the town) | 222 + 149 | 105 + 0 |
+| Street furniture | 324 + 0 | 161 + 0 |
+| Town buildings and props | 216 + 100 | same |
+| Lots, outskirts, the rest of the town | 260 + 77 | same |
+| Litter 110, terrain 108, hinterland 93, crash site 78 + 24, weeds 78, Lumi 26 + 49 | | same |
+| **All passes, yard** | **3.41M, 1126 draws** | **2.98M, 1148 draws** |
+| **All passes, street** | **3.54M, 1159 draws** | **3.13M, 1188 draws** |
+
+What changed, on Low only:
+- **Parked vehicles** (`planet/street_vehicles.gd`): a batch has no culling of its own, so all 84
+  cars were drawn and cast shadows wherever Lumi stood. A car past 42 m is now drawn from a lighter
+  model (the same shell, glass, pillars, lamps and bumpers; no trim under 6 cm thick or 25 cm long;
+  wheels of 72 triangles for 234) in a second set of batches that casts no shadow: the sun's
+  shadows on Low end at 35 m. It returns to the full model at 37 m.
+- **Street furniture** (`planet/street_furniture.gd`): batched in 48 m squares in place of 144 m.
+  The yard stands where four large squares met, so the whole town's furniture was drawn whichever
+  way Lumi looked.
+
+What it did not reach, and why. Junk and heaps are 1.39M of the 3.41M and were left alone (the pile
+and junk code was being changed elsewhere). The far band is the place to cut: one batch a model
+round the whole ring, so every far piece is drawn whether in view or not. Tried here and taken out
+again: a far heap's padding from 32-triangle meshes (262k to about 130k). A mesh LOD threshold of 3
+or 4 saves under 10k: the heavy groups are made in code and have no LODs. Merged weeds in 48 m
+squares saved 4k in the yard for 20 more draws, so that was taken out too.
+
 ## First launch and High on a Mac (22 Dec 2026)
 
 M5, 1920x1080, High, Metal, `--fresh --orbit --no-intro --autoplay --perf --load-report`.

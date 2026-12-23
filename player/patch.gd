@@ -23,6 +23,8 @@ var world: Node  # the slice scene: field, view, collect_piece(), depot
 var cam_yaw_provider: Callable = func() -> float: return 0.0
 
 var thermal := preload("res://systems/thermal_control.gd").new()
+## The boost's charge: drains while he boosts on foot, refills by itself (player/boost_charge.gd).
+var boost_charge := BoostCharge.new()
 var compartment := Compartment.new()
 var carried: Array[JunkCube] = []
 var model: PatchModel
@@ -247,9 +249,14 @@ func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
 func _pocket_watch(delta: float, trying: bool) -> void:
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
-	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position) and _is_shut():
-		_rescue()
-		return
+	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
+		if _is_shut():
+			_rescue()
+			return
+		# [bughunt] Not a pocket, but an islet with the sled left out over the lake: it comes to him.
+		var os_: OrbitSites = OrbitSites.of(world)
+		if os_ != null and (os_.unstrand() or os_.fetch_wet_sled()):
+			return
 	if _shut_check > 0.0:
 		_shut_check -= delta
 		if _shut_check <= 0.0 and not sphere_motor.grounded:
@@ -723,6 +730,12 @@ func _move(delta: float) -> void:
 		# [O081] The scoop sets the pace while it runs: the boost (x4 on foot) no longer multiplies
 		# scoop_walk / scoop_work / scoop_crawl, which let a boosted sweep outrun the scoop.
 		boost = boost and scoop_k >= 1.0
+		# The charge: empty = a normal walk (or the sled's cruise). speed_mult is the sled's, 1.0 on
+		# foot: the sled's bigger cell makes the same charge last `sled_mult` times as long.
+		var cell_s: float = stat("boost_seconds")
+		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
+			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
 			var ready := thermal.tick(delta, world, global_position, here, pushing, _scoop_busy > 0.0 or _cubing > 0.0)
@@ -736,7 +749,7 @@ func _move(delta: float) -> void:
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_aim_scoop(delta, wish)
-		_pocket_watch(delta, wish.length() > 0.3 or sphere_motor.jump_hold)
+		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold)
 	else:
 		var target: Vector3 = wish * speed
 		var hv := Vector3(velocity.x, 0.0, velocity.z)
@@ -1510,7 +1523,14 @@ func _at_bay_controls() -> bool:
 
 ## The spots where E is the station's, whatever Lumi carries or has at his feet.
 func _at_controls() -> bool:
-	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self)
+	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
+
+
+## A marked build spot (a far base's Workbench, Locker, Bot Bay, the first rocket) that can be paid
+## for now. From its rim a bale can still be handled, as at the outposts.
+func _at_build_spot() -> bool:
+	var ia := world.get("interactables") as Interactables if world else null
+	return ia != null and ia.at_build(global_position, up(), PICKUP_RANGE - 0.25)
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.

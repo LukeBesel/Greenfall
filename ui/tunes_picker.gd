@@ -3,7 +3,6 @@ extends CanvasLayer
 ## Juno's receiver. The surrounding district and crew keep running. The
 ## live controls and inventory share one source of truth with the Locker.
 
-const ACTION := "open_radio"
 const Row := preload("res://ui/disc_row.gd")
 const Art := preload("res://ui/album_art.gd")
 const Glass := preload("res://ui/deck_glass.gd")
@@ -262,9 +261,10 @@ func _chassis() -> void:
 
 
 func _fit() -> void:
-	var k := maxf(0.1,minf((_root.size.x-28)/W, (_root.size.y-24)/H))
+	var top := JunoHub.inset
+	var k := maxf(0.1,minf((_root.size.x-28)/W, (_root.size.y-24-top)/H))
 	_card.scale = Vector2.ONE*k
-	_card.position = ((_root.size-_card.size*k)*0.5).round()
+	_card.position = ((_root.size-_card.size*k+Vector2(0,top))*0.5).round()
 
 
 func _wheel(event: InputEvent) -> void:
@@ -278,13 +278,8 @@ func _scroll_by(step: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(ACTION) and not event.is_echo():
-		if is_open:
-			close()
-		elif can_open():
-			open()
-		else:
-			return
+	if is_open and event.is_action_pressed(JunoHub.ACTION) and not event.is_echo():
+		close()
 		get_viewport().set_input_as_handled()
 	elif is_open and event.is_action_pressed("ui_cancel"):
 		if not _armed.is_empty():
@@ -299,8 +294,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## There is something to play or to look at here.
+func has_music() -> bool:
+	return Tunes.radio_open() or Tunes.glim_built() or Tunes.radio_disc_ready()
+
+
 func can_open() -> bool:
-	if is_open or not (Tunes.radio_open() or Tunes.glim_built() or Tunes.radio_disc_ready()) or get_tree().paused:
+	if is_open or not has_music() or get_tree().paused:
 		return false
 	if not world:
 		return true
@@ -323,8 +323,9 @@ func open() -> void:
 	var so := world.get("orbit") as SliceOrbit if world else null
 	if so:
 		so.set_input(false)
+	_fit()
 	_title.text = tr("Juno").to_upper() if Tunes.glim_built() else tr("Lumi").to_upper()
-	_hint.tooltip_text = tr("%s / Esc  close") % Settings.glyph(ACTION)
+	_hint.tooltip_text = tr("%s / Esc  close") % Settings.glyph(JunoHub.ACTION)
 	_hint.accessibility_name = tr("Close")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
 	_volume.set_value_no_signal(roundf(Settings.music_volume*100))

@@ -7,6 +7,7 @@
     "pickup_count": 1.0,
     "scoop_rate": 3.0,
     "move_speed": 4.6,
+    "boost_seconds": 5.0,
     "carry_stack": 1,
     "cube_value_mult": 1.0,
     "auto_compactor": 0,
@@ -45,6 +46,24 @@
     "compartment_size": 4,
     "scoop_speed": 5
   },
+  "boost": {
+    "_doc": "Lumi's boost charge (player/boost_charge.gd). A full charge lasts stats.boost_seconds of boost on foot (the Boost Cell upgrade adds to it). Let go and after refill_delay_s it refills by itself: empty to full takes refill_s + refill_per_second x its seconds. Run dry, the boost stays off until the share `restart` is back. gauge_linger_s: how long the dock keeps the bar up once it is full again. sled_mult: riding the hover-sled, the same charge lasts this many times as long.",
+    "sled_mult": 2.0,
+    "refill_s": 5.0,
+    "refill_per_second": 0.2,
+    "refill_delay_s": 0.6,
+    "restart": 0.3,
+    "gauge_linger_s": 1.0
+  },
+  "sled_call": {
+    "_doc": "Calling the hover-sled (player/sled_call.gd): from Juno, or at the Sled Post in the yard (data/camp.json builds.sled_post). Free. min_m: no call while the parked sled is this close to where it is wanted. cooldown_s: between calls. The sled comes down from drop_m up and from_m away and lands in arrive_s seconds, side_m beside Lumi (or the post).",
+    "min_m": 12.0,
+    "cooldown_s": 6.0,
+    "arrive_s": 2.4,
+    "drop_m": 16.0,
+    "from_m": 26.0,
+    "side_m": 2.6
+  },
   "move": {
     "_doc": "[v6feel] How Lumi meets things on a round planet. max_step: kerbs, steps and low planters up to this high (m) are hovered over. round_keep: the share of his speed kept while rounding a prop he clipped nearly head-on (0 = a plain slide). [g9] A little mass: accel / decel (m/s2) are the hardest he speeds up and slows down; ease_rate (1/s): close to the speed asked for the push fades with what is left (never under ease_floor m/s2), so he eases onto his top speed and settles to a stop (0 = plain ramps). turn_rate (1/s) and turn_max (rad/s): how fast his body turns to face the way he goes, and the cap on it. boost_mult / boost_ramp: the hover-boost's top speed (x walk) and the seconds to reach it. scoop_walk: the share of his walking speed he keeps with the scoop running; scoop_work: the share while the scoop is taking trash in (till 0.2 s after the last take): scoop_crawl: the share while trash lies within a metre of the scoop's mouth (he waits for it instead of walking over it). Together: a walk with the scoop held leaves a clean path at any scoop rate (--feel=sweep --feel-sweep-walk --feel-left measures what is left). tools/feel_probe.gd --feel=numbers prints what these come to.",
     "max_step": 0.45,
@@ -77,7 +96,7 @@
     "land_db": -14.0
   },
   "input": {
-    "_doc": "[input] How the controls feel in play (planet/sphere/sphere_input.gd with input_feel.gd and input_guard.gd; tools/input_probe.gd prints what these come to). stick_inner / stick_outer: the move stick's radial dead zone and its full-speed edge (stick length 0..1: below inner nothing, from outer on full speed, the direction always kept). stick_curve: the response between them (1 = straight, above 1 = finer slow walking). snapback_s: after a strong push is let go, how long a push back the other way under half travel (the spring overshooting the centre) reads as nothing. trigger_press / trigger_release: a trigger (RT scoops) counts from press deep and lets go under release. interact_buffer_s: use (E) pressed this long before there is something to use still uses it when it turns up (walking up to the bench, a bale finishing its press); not A on a pad, which hops when there is nothing to use. scoop_tap_s: Toggle scoop: a press shorter than this flips it on or off, a longer one works as a hold. settle_s: after the window gets focus back or the mouse is captured, mouse moves this long are dropped (the cursor's jump back to the middle swung the camera). focus_click_s: a click this soon after the window came back is the one that brought it back: as a tap it does nothing, held for scoop_tap_s it scoops. The hop's own press buffer and coyote time are jump buffer_s / coyote_s. Dead zones of the actions themselves (camera stick, menus, triggers): autoload/Settings.gd STICK_DEADZONE / TRIGGER_DEADZONE.",
+    "_doc": "[input] How the controls feel in play (planet/sphere/sphere_input.gd with input_feel.gd and input_guard.gd; tools/input_probe.gd prints what these come to). stick_inner / stick_outer: the move stick's radial dead zone and its full-speed edge (stick length 0..1: below inner nothing, from outer on full speed, the direction always kept). stick_curve: the response between them (1 = straight, above 1 = finer slow walking). snapback_s: after a strong push is let go, how long a push back the other way under half travel (the spring overshooting the centre) reads as nothing. trigger_press / trigger_release: a trigger (RT scoops) counts from press deep and lets go under release. interact_buffer_s: use (E) pressed this long before there is something to use still uses it when it turns up (walking up to the bench, a bale finishing its press); not A on a pad, which hops when there is nothing to use. scoop_tap_s: Toggle scoop: a press shorter than this flips it on or off, a longer one works as a hold. settle_s: after the window gets focus back or the mouse is captured, mouse moves this long are dropped (the cursor's jump back to the middle swung the camera). focus_click_s: a click this soon after the window came back is the one that brought it back: as a tap it does nothing, held for scoop_tap_s it scoops. sprint_tap_s / sprint_first_tap_s: the double tap that starts the boost (like sprinting): the forward key tapped (down under sprint_first_tap_s) and pressed again within sprint_tap_s of the first press, then held. The hop's own press buffer and coyote time are jump buffer_s / coyote_s. Dead zones of the actions themselves (camera stick, menus, triggers): autoload/Settings.gd STICK_DEADZONE / TRIGGER_DEADZONE.",
     "stick_inner": 0.16,
     "stick_outer": 0.92,
     "stick_curve": 1.35,
@@ -87,6 +106,8 @@
     "interact_buffer_s": 0.15,
     "scoop_tap_s": 0.3,
     "settle_s": 0.06,
-    "focus_click_s": 0.15
+    "focus_click_s": 0.15,
+    "sprint_tap_s": 0.3,
+    "sprint_first_tap_s": 0.22
   }
 }

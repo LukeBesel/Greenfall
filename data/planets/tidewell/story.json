@@ -1,0 +1,10 @@
+{
+  "gives": {"fuel": 3, "power": 1},
+  "from": "Fuel from sea water, split at the harbour's fuel works. Power from the tide pumps.",
+  "reason": "Its sea water can be made into fuel. And someone is calling.",
+  "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
+  "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
+  "half": ["I recorded your song beside the mangroves. I’ll send it back on their radio channel."],
+  "arrive": ["Tidewell. You kept a seed safe for 300 years, Lumi. Hear that radio? The gardeners left a message."],
+  "leave": ["The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."]
+}
