@@ -1,0 +1,120 @@
+extends GutTest
+## Where a bale goes when Lumi puts it down on the round world (Patch._put_down_spot). It went 1.25 m
+## ahead whatever stood there: into the wall he faced, over the fence, onto the roof over his head.
+
+const R: float = 1840.0
+
+var lumi: Patch
+var _yard: Node3D
+var _was: float
+
+
+func before_each() -> void:
+	_was = JunkCube.planet_radius
+	JunkCube.planet_radius = 0.0
+	_yard = Node3D.new()
+	add_child_autofree(_yard)
+	var cubes := Node3D.new()
+	cubes.name = "Cubes"
+	_yard.add_child(cubes)
+	lumi = Patch.new()
+	lumi.input = FeelProbe.FeelInput.new()
+	lumi.enable_sphere(SphereSurface.new(R), null)
+	add_child_autofree(lumi)
+	lumi.place_on_sphere(Vector3.UP * R, SphereMath.any_perpendicular(Vector3.UP))
+
+
+func after_each() -> void:
+	JunkCube.planet_radius = _was
+
+
+## A solid box, its middle this far ahead of Lumi and this high over the ground.
+func _box(size: Vector3, ahead: float, height: float, layer: int) -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = layer
+	b.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var s := BoxShape3D.new()
+	s.size = size
+	cs.shape = s
+	b.add_child(cs)
+	_yard.add_child(b)
+	b.global_transform = Transform3D(Basis.looking_at(lumi.forward(), Vector3.UP), Vector3.UP * (R + height) + lumi.forward() * ahead)
+
+
+func _bale() -> JunkCube:
+	var c := JunkCube.create(BigNum.from_float(10.0), {"fill": 1.0, "colors": [Color(0.5, 0.45, 0.4)]})
+	_yard.get_node("Cubes").add_child(c)
+	c.freeze = true
+	c.global_position = lumi.global_position + Vector3.UP * 3.0
+	return c
+
+
+## Puts a bale down and says where it will lie: x = metres ahead of him, y = its middle over the
+## ground, z = metres from him.
+func _put_down() -> Vector3:
+	for k: int in 3:
+		await get_tree().physics_frame
+	var c := _bale()
+	lumi.pick_up(c)
+	var fwd: Vector3 = lumi.forward()
+	var from: Vector3 = lumi.global_position
+	lumi.world = _yard  # only for the call: the yard has nothing else a world has
+	lumi.place_top_cube()
+	lumi.world = null
+	var at: Vector3 = (c.get_meta(Patch.DROP_POSE) as Transform3D).origin
+	c.free()
+	return Vector3((at - from).dot(fwd), at.length() - R, (at - from).slide(Vector3.UP).length())
+
+
+func _size() -> float:
+	var c := _bale()
+	var s: float = c.size
+	c.free()
+	return s
+
+
+func test_on_open_ground_it_goes_ahead_as_always() -> void:
+	var at: Vector3 = await _put_down()
+	assert_almost_eq(at.x, 1.25, 0.03)
+	assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03)
+
+
+func test_facing_a_wall_it_does_not_go_into_the_wall() -> void:
+	for layer: int in [PhysLayers.WORLD, PhysLayers.PROP]:
+		_box(Vector3(6, 4, 3), 2.3, 2.0, layer)  # its face 0.8 m ahead
+		var at: Vector3 = await _put_down()
+		assert_lt(at.x + _size() * 0.5, 0.85, "clear of the wall (layer %d)" % layer)
+		assert_lt(at.z, Patch.PICKUP_RANGE - 0.4, "still in reach")
+		assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03, "on the ground")
+		_yard.get_child(1).free()
+
+
+func test_a_fence_in_between_keeps_it_on_his_side() -> void:
+	_box(Vector3(6, 1.2, 0.08), 0.75, 0.6, PhysLayers.PROP)
+	var at: Vector3 = await _put_down()
+	assert_lt(at.x, 0.75, "not over the fence")
+
+
+func test_under_a_low_roof_it_goes_on_the_ground() -> void:
+	_box(Vector3(3, 0.1, 3), 2.4, 2.1, PhysLayers.WORLD)
+	var at: Vector3 = await _put_down()
+	assert_almost_eq(at.y, _size() * 0.5 + 0.02, 0.03, "not on the roof")
+	assert_almost_eq(at.x, 1.25, 0.03)
+
+
+func test_a_low_plate_carries_it() -> void:
+	_box(Vector3(1.4, 0.3, 1.0), 1.25, 0.15, PhysLayers.PROP)
+	var at: Vector3 = await _put_down()
+	assert_almost_eq(at.y, 0.3 + _size() * 0.5 + 0.02, 0.03, "on top of it, not inside")
+	assert_almost_eq(at.x, 1.25, 0.03)
+
+
+func test_a_tower_grows_also_close_to_a_wall() -> void:
+	var first := _bale()
+	first.global_position = lumi.global_position + lumi.forward() * 1.25 + Vector3.UP * first.size * 0.5
+	first.global_basis = Basis.looking_at(lumi.forward(), Vector3.UP)
+	_box(Vector3(6, 4, 1), 1.25 + first.size * 0.53 + 0.5, 2.0, PhysLayers.WORLD)
+	var at: Vector3 = await _put_down()
+	assert_almost_eq(at.x, 1.25, 0.03)
+	assert_almost_eq(at.y, first.size * 1.5 + 0.02, 0.05, "on the bale that lies there")
