@@ -16,6 +16,7 @@ var _count: Label
 var _rate: Label
 var _icon: Control
 var _parts_frame: PanelContainer
+var _parts_icon: CurrencyIcon
 var _parts_count: Label
 var _chips: VBoxContainer
 var _chip_map: Dictionary = {}  # id -> {node, icon, label, delta_label, delta, left, age, turn}
@@ -31,6 +32,9 @@ var _source_label: String = ""
 var _warm: float = 1.5
 ## [first] Cubes still flying into the counter (ui/coin_flight.gd); the readout counts up as they land.
 var in_flight: float = 0.0
+## Found Parts still flying in. They are in the wallet already; only the readout waits for them.
+var parts_in_flight: float = 0.0
+var _bump_before := -1.0  # the glow before this frame's gain, for a gain that turns out to fly in
 
 
 ## Keep the two token centres on the same axis even though the gear is smaller.
@@ -81,7 +85,8 @@ func _ready() -> void:
 	parts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parts.add_theme_constant_override("separation", 6)
 	_parts_frame.add_child(parts)
-	parts.add_child(CurrencyIcon.new(Currencies.PARTS, PARTS_PX))
+	_parts_icon = CurrencyIcon.new(Currencies.PARTS, PARTS_PX)
+	parts.add_child(_parts_icon)
 	_parts_count = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	ObjectiveCard.lettering(_parts_count)
 	parts.add_child(_parts_count)
@@ -117,8 +122,12 @@ func _draw_icon() -> void:
 	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, CUBE_PX * 0.47, _bump, Color("#77efff"))
 
 
+func _parts_shown() -> float:
+	return maxf(0.0, GameState.get_currency(Currencies.PARTS).to_float() - parts_in_flight)
+
+
 func _refresh_parts() -> void:
-	var amount := Currencies.have_text(GameState.get_currency(Currencies.PARTS).to_float())
+	var amount := Currencies.have_text(_parts_shown())
 	_parts_count.text = "%s  %s" % [Currencies.short_name(Currencies.PARTS), amount]
 
 
@@ -127,15 +136,20 @@ func _on_currency(id: String, amount: BigNum) -> void:
 	var before: float = float(_prev.get(id, 0.0))
 	_prev[id] = v
 	if id == Currencies.CUBES and _warm <= 0 and in_flight <= 0 and Currencies.have_units(v) > Currencies.have_units(before):
+		_bump_before = _bump
 		_bump = 1.0
+	var landed := 0.0
 	if id == Currencies.PARTS:
+		if v < before:  # a purchase counts everything found so far, also what is still in the air
+			landed = parts_in_flight
+			parts_in_flight = 0.0
 		_refresh_parts()
 	if not (id in CHIP_IDS) or (_warm > 0.0 and not _chip_map.has(id)):
 		return
-	var d := Currencies.have_units(v) - Currencies.have_units(before)
+	var d := Currencies.have_units(v) - Currencies.have_units(before) + landed
 	if d == 0.0:
 		return
-	_chip(id, Currencies.have_text(v), d)
+	_chip(id, Currencies.have_text(_parts_shown() if id == Currencies.PARTS else v), d)
 
 
 func _chip(id: String, amount_text: String, delta: float, note: String = "") -> void:
@@ -168,6 +182,11 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 	c["delta"] = dv
 	c["left"] = CHIP_LIFE
 	c["turn"] = 1.0 if delta > 0.0 and not Settings.reduced_motion else 0.0
+	_write_chip(id, c, amount_text, note)
+
+
+func _write_chip(id: String, c: Dictionary, amount_text: String, note: String = "") -> void:
+	var dv: float = c["delta"]
 	c.amount_text = amount_text
 	(c["label"] as Label).text = "%s  %s" % [Currencies.short_name(id), amount_text]
 	var dl2: Label = c["delta_label"]
@@ -243,6 +262,7 @@ var _demo_t: float = 0.0
 
 
 func _process(delta: float) -> void:
+	_bump_before = -1.0
 	_warm = maxf(0.0, _warm - delta)
 	if DevHooks.has("money-chips") and _warm <= 0.0:  # [money] screenshots: keep the Parts chip up
 		_demo_t -= delta
@@ -275,7 +295,7 @@ func _process(delta: float) -> void:
 		_u = 1.0
 		_count.text = Currencies.have_text(target)
 	if is_visible_in_tree():
-		Currencies.hud_shows(_shown)
+		Currencies.hud_shows(_shown, parts_in_flight)
 	_since_cash += delta
 	if _bump > 0.0:
 		_bump = maxf(0.0, _bump - delta * 2.5)
@@ -322,10 +342,7 @@ func _process(delta: float) -> void:
 		icon.rotation = -PI * 0.25 * smoothstep(0.0, 1.0, float(c["turn"]))
 		c.delta_label.modulate.a = minf(clampf(float(c["age"]) / 0.25, 0.0, 1.0), clampf(float(c["left"]) / 0.7, 0.0, 1.0))
 		if float(c["left"]) <= 0.0:
-			n.hide()
-			_parts_frame.show()
-			n.queue_free()
-			_chip_map.erase(id)
+			_drop_chip(id)
 
 
 ## The first sale behind Lumi briefly identifies who moved the counter.
@@ -362,6 +379,55 @@ func chip_count() -> int:
 ## [first] Screen point the flying coins aim at (the cube icon).
 func icon_center() -> Vector2:
 	return _icon.get_global_rect().get_center()
+
+
+## Screen point found gears aim at. The plain Parts row and its receipt share this spot.
+func parts_center() -> Vector2:
+	return _parts_icon.get_global_rect().get_center()
+
+
+## Cubes just paid are flying in: the number and its glow wait for them.
+func hold(amount: float) -> void:
+	in_flight += amount
+	if _bump_before >= 0.0:
+		_bump = _bump_before
+		_bump_before = -1.0
+
+
+## The same for Parts, which show their gain the moment they are paid: take that back until the
+## gear lands. False while the counter is still settling after a load.
+func hold_parts(amount: float) -> bool:
+	if _warm > 0.0:
+		return false
+	parts_in_flight += amount
+	_refresh_parts()
+	var c: Dictionary = _chip_map.get(Currencies.PARTS, {})
+	if c.is_empty():
+		return true
+	c["delta"] = float(c["delta"]) - amount
+	c["turn"] = 0.0
+	if c["delta"] == 0.0 and c["age"] == 0.0 and not c.has("order"):
+		_drop_chip(Currencies.PARTS)
+	else:
+		_write_chip(Currencies.PARTS, c, Currencies.have_text(_parts_shown()))
+	return true
+
+
+func land_parts(amount: float) -> void:
+	amount = minf(amount, parts_in_flight)  # a purchase may have counted it already
+	if amount <= 0.0:
+		return
+	parts_in_flight -= amount
+	_refresh_parts()
+	_chip(Currencies.PARTS, Currencies.have_text(_parts_shown()), amount)
+
+
+func _drop_chip(id: String) -> void:
+	var n: Control = _chip_map[id]["node"]
+	n.hide()
+	_parts_frame.show()
+	n.queue_free()
+	_chip_map.erase(id)
 
 
 ## [first] One flying coin arrived: release its share and give the icon a pop.

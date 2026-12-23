@@ -434,7 +434,7 @@ func _impact(at: Vector3) -> void:
 	if claim(GameState.flags, cell):
 		var pay := int(num("reward_parts"))
 		GameState.add_currency("parts", BigNum.from_float(pay))
-		FeelFx.parts_paid(lumi, pay)
+		CoinFlight.fly_parts(at, pay)
 		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
