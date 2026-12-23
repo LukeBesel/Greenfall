@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lagwafyoylyw"
-path="res://.godot/imported/ending_before.jpg-4bfdb9758b1a9ac618e8e4b439a4bc85.ctex"
+uid="uid://bgu6c28evqd7p"
+path="res://.godot/imported/seedling_restored.png-27fd7a60dca8c24348e53a727d12124e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/pictures/ending_before.jpg"
-dest_files=["res://.godot/imported/ending_before.jpg-4bfdb9758b1a9ac618e8e4b439a4bc85.ctex"]
+source_file="res://ui/pictures/seedling_restored.png"
+dest_files=["res://.godot/imported/seedling_restored.png-27fd7a60dca8c24348e53a727d12124e.ctex"]
 
 [params]
 

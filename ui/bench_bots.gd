@@ -412,7 +412,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 				var here := sf.here_hub()
 				if here >= 0 and sf.crew != null and CrewTalk.needs_hauler(sf.crew, here):
 					desc = CrewTalk.pile_line(sf.crew, here)
-			var item := {"id": "build_" + rid, "cat": "build", "icon": icon, "name": name_, "desc": desc,
+			var item := {"id": "build_" + rid, "cat": "build", "icon": icon, "picture": ItemPicture.robot(rid, t), "name": name_, "desc": desc,
 				"lv": mini(in_crew, cap), "max": cap if cap <= 10 else 0, "price": cost,
 				"state": "ready" if why == "" else ("short" if short or n > 0 else "locked"),  # owned types keep their name
 				"table": table, "requires": "" if short else why, "reason": "" if short else why,
@@ -442,7 +442,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 				if not drives:
 					table.append([_tr("Robots"), str(n)])
 				table.append([_tr("Cost"), Currencies.cost_text(tc)])
-				out.append({"id": "tier_" + rid, "cat": "tiers", "icon": icon, "name": "%s  ·  %s" % [name_, _tr(str(nt["name"]))],
+				out.append({"id": "tier_" + rid, "cat": "tiers", "icon": icon, "picture": ItemPicture.robot(rid, t + 1), "name": "%s  ·  %s" % [name_, _tr(str(nt["name"]))],
 					"desc": desc, "lv": t + 1, "max": tiers_n, "price": tc, "table": table,
 					"state": "ready" if bool(req["ok"]) else "short",
 					"requires": "", "action": _tr("Upgrade to %s") % _tr(str(nt["name"])),
@@ -486,7 +486,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		var summary := _tr("Robots built") + "  %d" % fab.built_count()
 		var next := fab.upcoming(1)
 		var current := str(BotFabricator.state(fab.planet_id).get("cur", ""))
-		var image := current if ItemPicture.texture(current) else "bot_fabricator"
+		var image := ItemPicture.robot(current, fleet.tier_of(current)) if ItemPicture.texture(current) else "bot_fabricator"
 		if not next.is_empty() and fab.fleet_size() + int(current != "") < fab.cap_now():
 			summary += "  ·  " + _tr("Next") + "  " + _tr(str(Economy.robots[next[0]].name))
 		out.append({"id": "fabricator", "counter": summary.to_upper(), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui", "picture": image, "name": _tr("Bot Fabricator"),
@@ -573,7 +573,7 @@ class Delivery extends HBoxContainer:
 			draw_rect(Rect2(0, 3, 3, size.y - 6), ObjectiveCard.ICE)
 
 	func show_order(pid: String, order: Dictionary) -> void:
-		image.texture = ItemPicture.texture(str(order.type))
+		image.texture = ItemPicture.texture(ItemPicture.robot(str(order.type), int(GameState.flags.get("tier_" + str(order.type), 0))))
 		worker.text = str(order.name)
 		model.text = HubPlan.hub_name(pid, int(order["from"])) if order.has("from") else tr(str(Economy.robots.get(str(order.type), {}).get("name", order.type)))
 		destination.text = HubPlan.hub_name(pid, int(order.site))

@@ -868,7 +868,7 @@ func test_garden_walk_teaches_the_bound_boost_once_and_does_not_repeat_wrens_cre
 	var guide := director.guide
 	var d := walk.current()
 	Settings.last_input_pad = false
-	assert_string_contains(guide.next_cue(walk).text, "Hold [%s] to boost" % Settings.glyph("boost"))
+	assert_string_contains(guide.next_cue(walk).text, "Double-tap [%s] to boost" % Settings.glyph("move_forward"))
 	var usual := "This way to Garden Row. I'll stay close."
 	assert_eq(guide._walk_line(walk, d, "Garden Row", true), usual, "touch has no boost button")
 	Settings.last_input_pad = true

@@ -352,7 +352,7 @@ class Priority extends VBoxContainer:
 		row.add_theme_constant_override("separation", 8)
 		add_child(row)
 		var pic := TextureRect.new()
-		pic.texture = ItemPicture.texture(id)
+		pic.texture = ItemPicture.texture(ItemPicture.robot(id, int(GameState.flags.get("tier_" + id, 0))))
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.custom_minimum_size = Vector2(44, 44)

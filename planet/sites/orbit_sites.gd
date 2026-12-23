@@ -124,6 +124,8 @@ func _setup() -> void:
 		WalkSled.run_dev(so)
 	if DevHooks.has("walk-jump"):  # [v11jump] dev: Lumi's hop played with real keys (tools/walk_jump.gd)
 		WalkJump.run_dev(so)
+	if DevHooks.has("walk-islet"):  # [bughunt] dev: off the sled over a lake, onto an islet and back (tools/walk_islet.gd)
+		WalkIslet.run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
 		WalkScreens.run_dev(so)
 	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
@@ -132,6 +134,8 @@ func _setup() -> void:
 		WalkRadio.run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		WalkTreasures.run_dev(so)
+	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
+		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
 		BaleSpots.run_dev(so)
 	if DevHooks.has("mesh-at"):  # [v15qa] dev: what is drawn and what is solid at a spot (tools/mesh_at.gd)
@@ -1007,11 +1011,10 @@ func save_state() -> Dictionary:
 	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
 	if sled != null and sled.mounted:
 		d["sled_mounted"] = true
-	elif sled != null and HoverSled.owned_tier() > 0 and sled.is_inside_tree():
-		# Parked where he left it (it used to be back at the start pad after every Continue).
-		var o: Vector3 = sled.global_position
-		var f: Vector3 = -sled.global_basis.z
-		d["sled_at"] = [o.x, o.y, o.z, f.x, f.y, f.z]
+	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
+		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
+		# long walk from where he got off (direction + height above the ground, then its basis).
+		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
 	return d
 
 
@@ -1024,14 +1027,20 @@ func load_state(d: Dictionary) -> void:
 		var patch: Patch = so.w.get("patch")
 		if patch != null:
 			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
-	else:
-		var sa: Variant = d.get("sled_at")
-		if sa is Array and (sa as Array).size() >= 6 and sled != null and not sled.mounted:
-			var o := Vector3(float(sa[0]), float(sa[1]), float(sa[2]))
-			var f := Vector3(float(sa[3]), float(sa[4]), float(sa[5]))
-			if o.length() > 1.0 and f.length() > 0.01:
-				sled.global_transform = Transform3D(SphereMath.basis_from_up_fwd(o.normalized(), f), so.globe.terrain.ground(o.normalized()))
+	elif sled != null and not sled.mounted and HoverSled.owned_tier() > 0 and sled_spot_ok(d.get("sled_at")):
+		var at: Array = d["sled_at"]
+		sled.global_transform = Transform3D(SliceOrbit._arr_basis(at.slice(4)) if at.size() >= 13 else sled.global_basis, so.globe.from_dirh(at))
 	_unstrand_on_load()  # [X001] saves from before the key: the sled is still at the pad
+
+
+## A saved parked-sled spot that can be used: a direction (not zero) and a height, all numbers.
+static func sled_spot_ok(v: Variant) -> bool:
+	if not (v is Array) or (v as Array).size() < 4:
+		return false
+	for x: Variant in (v as Array):
+		if not ((x is float or x is int) and is_finite(float(x))):
+			return false
+	return Vector3(float(v[0]), float(v[1]), float(v[2])).length() > 0.5
 
 
 ## [X001] A save made on the sled before it was remembered (O222) left Lumi, after Continue, on dry
@@ -1047,28 +1056,52 @@ var unstrand_us: int = 0  # cost of the last check (dev probes read it)
 
 
 func _unstrand_on_load() -> void:
+	unstrand()
+
+
+## [bughunt] Also in play (Patch._pocket_watch, after seconds of pushing with no way on): Lumi got
+## off the sled over a lake, waded onto an islet and the sled stayed out over the water, past the
+## shore the lake rule stops him at. True when it moved the sled or him.
+func unstrand() -> bool:
 	var patch: Patch = so.w.get("patch") as Patch
 	if patch == null or sm == null or so.globe.field == null or patch.can_hover_water():
-		return
+		return false
 	if sled != null and (sled.mounted or sled.global_position.distance_to(patch.global_position) < HoverSled.REACH):
-		return
+		return false
 	var t0: int = Time.get_ticks_usec()
 	var n: int = stranded_land(patch.global_position)
 	unstrand_us = Time.get_ticks_usec() - t0
 	if n <= 0:
-		return
+		return false
 	if sled != null and HoverSled.owned_tier() > 0:
 		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)
 		if p == null:
-			return
+			return false
 		var at: Vector3 = (p.global_transform * Transform3D(Basis(), p.anchor_local("rocket_pad").origin + Vector3(7.0, 0, -2.0))).origin
 		patch.place_on_sphere(so.globe.terrain.ground(at.normalized()), patch.forward())
 		so.cam.reset_frame(patch.forward())
 		so.cam.snap()
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+	return true
+
+
+## [bughunt] A sled he got off over a lake stays out there, and from any shore the lake rule keeps
+## him off the water: it was gone until the next load (which parks it back at the start pad). When
+## he pushes on with no way ahead (Patch._pocket_watch), a sled parked over water comes to him.
+func fetch_wet_sled() -> bool:
+	var patch: Patch = so.w.get("patch") as Patch
+	if patch == null or sled == null or sled.mounted or HoverSled.owned_tier() <= 0 or so.globe.field == null:
+		return false
+	if patch.can_hover_water() or patch._water_at(patch.global_position) or not patch._water_at(sled.global_position):
+		return false
+	if sled.global_position.distance_to(patch.global_position) < HoverSled.REACH:
+		return false
+	sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)
+	print("[unstrand] the sled was parked over water out of Lumi's reach: it is beside him now")
+	return true
 
 
 ## [X001] Cells of the dry land under `at` when it is cut off: closed inside water within
