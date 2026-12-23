@@ -686,10 +686,10 @@ static func _part_green() -> void:
 	_stand(yard + _north(yard) * 4.0, yard)
 	Engine.time_scale = 8.0
 	var t0: int = Time.get_ticks_msec()
-	# [green] Up to 320 game s (40 s at x8 on a quick box), counted in game time: a busy runner gets
+	# [green] Up to 600 game s (75 s at x8 on a quick box; the first plant is a matter of chance, mostly by 250), counted in game time: a busy runner gets
 	# through far less game time in 40 real seconds (no plant had come up yet). Real cap 4 min.
 	var gs: float = 0.0
-	while gs < 320.0 and Time.get_ticks_msec() - t0 < 240000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
+	while gs < 600.0 and Time.get_ticks_msec() - t0 < 240000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
 		await tree.create_timer(4.0, true, false, false).timeout
 		gs += 4.0
 	Engine.time_scale = 1.0

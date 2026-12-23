@@ -229,6 +229,10 @@ var _shut_try: float = 0.0
 var rescues: int = 0
 var _stalled_at := Vector3.INF
 var _stalled_for := 0.0
+var _hung_at := Vector3.INF
+var _hung_for := 0.0
+var _hung_way := Vector3.ZERO  # the first way he tried from there
+var _hung_back := false        # and he has tried the other way too
 
 
 ## A site can close around a walker without a hop, including on load.
@@ -247,7 +251,24 @@ func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
 	return true
 
 
-func _pocket_watch(delta: float, trying: bool) -> void:
+## Off the ground, and no nearer to anywhere after RESCUE_AFTER_S of trying, one way and then back
+## the other: he hangs between two walls or in a notch. Pushing at one wall from a crate is not that.
+func _hang_due(delta: float, wish: Vector3, at: Vector3) -> bool:
+	if at.distance_squared_to(_hung_at) > 0.25 or sphere.altitude(at) - sphere_motor.ride_height < 0.45:
+		_hung_at = at
+		_hung_for = 0.0
+		_hung_way = Vector3.ZERO
+		_hung_back = false
+	if wish.length() < 0.3:
+		return false
+	if _hung_way == Vector3.ZERO:
+		_hung_way = wish.normalized()
+	_hung_back = _hung_back or wish.normalized().dot(_hung_way) < -0.3
+	_hung_for += delta
+	return _hung_back and _hung_for >= RESCUE_AFTER_S
+
+
+func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> void:
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
 	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
@@ -258,6 +279,10 @@ func _pocket_watch(delta: float, trying: bool) -> void:
 		var os_: OrbitSites = OrbitSites.of(world)
 		if os_ != null and (os_.unstrand() or os_.fetch_wet_sled()):
 			return
+	# Hung up in a notch on top of something: he is not on the ground, so neither look sees it.
+	if not cine_hold and _hang_due(delta, wish, global_position) and can_hop():
+		_rescue()
+		return
 	if _shut_check > 0.0:
 		_shut_check -= delta
 		if _shut_check <= 0.0 and not sphere_motor.grounded:
@@ -296,6 +321,7 @@ func _rescue() -> void:
 	_shut = false
 	_shut_try = 0.0
 	_shut_check = 0.0
+	_hung_at = Vector3.INF
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
 		return
@@ -765,7 +791,7 @@ func _move(delta: float) -> void:
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_aim_scoop(delta, wish)
-		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold)
+		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold, raw)
 	else:
 		var target: Vector3 = wish * speed
 		var hv := Vector3(velocity.x, 0.0, velocity.z)
