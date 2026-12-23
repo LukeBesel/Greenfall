@@ -1024,10 +1024,11 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	for a: Dictionary in animals:  # [v15qa] the saved visit: the same animal
 		if str(a["id"]) == str(_resume.get("animal_id", "")):
 			pick = a
-	var c: Vector3 = world.field.hex_center(best)
-	var at: Vector3 = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.35)
+	var at: Vector3 = _visit_spot(best, 0.35)
 	if _resume.get("pos") is Array:  # [v15qa] where it stood
 		at = _gp(_saved_v3(_resume, "pos", at))
+	if at == Vector3.INF:  # a building fills that hex
+		return false
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -1046,6 +1047,32 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	active["name"] = tr("Wildlife Visit: %s") % tr(str(pick["name"]))
 	world.interactables.register(an, 3.4, tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
 	return true
+
+
+## A random spot in the visitor's hex, within `share` of its size of the middle. On the globe a green
+## hex can have a house on it: then further out (it may fill the middle), never inside one, and none
+## on the straight way from `from`. Without such a spot the visitor stays at `from` (INF: no visit).
+func _visit_spot(hex: int, share: float, from: Vector3 = Vector3.INF) -> Vector3:
+	var c: Vector3 = world.field.hex_center(hex)
+	var size: float = world.field.hex_size
+	var f: SphereField = world.field as SphereField
+	if f == null:
+		return _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * share)
+	var ko: YardKeepOut = f.keep_out.get_object() as YardKeepOut if f.keep_out.is_valid() else null
+	var b: Basis = SphereGrid.frame(c.normalized())
+	for k: int in 24:
+		var at: Vector3 = _gp(c + b * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * lerpf(share, 0.7, minf(k / 8.0, 1.0)))
+		if ko == null:
+			return at
+		# (One that stands in a building already, in an older save, may walk out of it.)
+		var a: Vector3 = at if from == Vector3.INF or ko.in_building(from) else from
+		var steps: int = maxi(ceili(a.distance_to(at) * 2.0), 1)
+		var free: bool = true
+		for i: int in steps + 1:
+			free = free and not ko.in_building(a.lerp(at, float(i) / steps))
+		if free:
+			return at
+	return from
 
 
 func _update_wildlife(delta: float) -> void:
@@ -1082,8 +1109,7 @@ func _update_wildlife(delta: float) -> void:
 		tail.rotation.y = sin(_anim_t * 3.0) * 0.4
 	if _tick_t > rng.randf_range(3.0, 6.0):
 		_tick_t = 0.0
-		var c: Vector3 = world.field.hex_center(int(active["hex"]))
-		active["goal"] = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.45)
+		active["goal"] = _visit_spot(int(active["hex"]), 0.45, an.global_position)
 	active["pos"] = an.global_position
 	active["progress"] = tr("%s, %d m away") % [str(active["animal_name"]), int(an.global_position.distance_to(world.patch.global_position))]
 	if float(active["left"]) <= 0.0:

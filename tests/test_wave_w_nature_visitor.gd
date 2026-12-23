@@ -1,5 +1,6 @@
 extends GutTest
-## The visiting animal on the round world: it leaves along the ground.
+## The visiting animal on the round world: it leaves along the ground, and never stands in a house or
+## walks through one.
 
 class FakeDesk extends Node:
 	func register(_n: Node3D, _r: float, _p: Variant, _c: Callable, _w: Callable = Callable()) -> void:
@@ -18,6 +19,7 @@ var _stats: Dictionary
 var _radius: float
 var _grid: SphereGrid
 var _field: SphereField
+var _ko: YardKeepOut  # (the field's callable does not hold it)
 
 
 func before_all() -> void:
@@ -71,6 +73,53 @@ func _visit(ev: WorldEvents, c: int) -> bool:
 	w.hex_levels.levels.clear()
 	w.hex_levels.levels[c] = 5
 	return ev.start("wildlife_visit")
+
+
+## A house (its ground without the metre the keep-out adds) in the middle of cell c.
+func _house(c: int, size: Vector2) -> void:
+	var d: Vector3 = _grid.centers[c]
+	_ko = YardKeepOut.new()
+	_ko.radius = _grid.radius_m
+	_ko.add_world("house", [[Transform3D(SphereGrid.frame(d).rotated(d, 0.6), d * _grid.radius_m), Rect2(-size * 0.5, size)]])
+	_field.keep_out = _ko.blocks
+
+
+## A green hex may have a house on it. The visitor came up inside, where nobody could take its photo,
+## and later walked through the walls.
+func test_the_visitor_keeps_out_of_the_house_on_its_hex() -> void:
+	var ev := _events()
+	var c: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	_house(c, Vector2(9, 8))
+	var inside: int = 0
+	var through: int = 0
+	var walks: int = 0
+	for n: int in 12:
+		assert_true(_visit(ev, c), "there is room beside the house")
+		var an: Node3D = ev.active["animal"]
+		inside += int(_ko.in_building(an.global_position))
+		for k: int in 8:
+			ev._tick_t = 100.0
+			ev._update_wildlife(0.0)  # it picks where to go next
+			var from: Vector3 = an.global_position
+			var to: Vector3 = ev.active["goal"]
+			walks += int(from.distance_to(to) > 0.5)
+			for i: int in 21:
+				if _ko.in_building(from.lerp(to, i / 20.0)):
+					through += 1
+					break
+			an.global_position = to
+		ev.cancel()
+	assert_eq(inside, 0, "it never comes up inside the house")
+	assert_eq(through, 0, "and never walks through it")
+	assert_gt(walks, 12, "but it does walk about")
+
+
+func test_no_visit_on_a_hex_that_a_hall_fills() -> void:
+	var ev := _events()
+	var c: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	_house(c, Vector2(26, 26))
+	assert_false(_visit(ev, c))
+	assert_true(ev.active.is_empty())
 
 
 ## Its way off was a step in the world's own x and z: at most places on the globe that led up into
