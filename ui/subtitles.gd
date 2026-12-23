@@ -317,10 +317,22 @@ static func beeps_for(speaker: String, first_chunk: bool) -> int:
 	return 1 if speaker in PACED_SPEAKERS and first_chunk else 0
 
 
-## Seconds a line (or chunk) stays fully visible.
-static func duration_for(text: String) -> float:
+## Seconds a line (or chunk) stays fully visible. `stay`: the player's own multiplier (hold_now).
+static func duration_for(text: String, stay: float = 1.0) -> float:
 	var p: String = plain(text)
-	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S)
+	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S) * stay
+
+
+## How much longer spoken lines stay now (Settings.subtitle_hold; unseen lines keep the usual time).
+static func hold_now() -> float:
+	return Settings.subtitle_hold if Settings.subtitles_enabled else 1.0
+
+
+## The time a film gives a line: what it planned, or more when the player's lines stay longer, so
+## they never pile up behind the picture.
+static func film_slot(text: String, planned: float) -> float:
+	var stay: float = hold_now()
+	return planned if stay <= 1.0 else maxf(planned, total_time(text, stay))
 
 
 ## [a11y] A chunk longer than one subtitle line on two balanced lines: the break goes at the space
@@ -438,10 +450,10 @@ static func _balance(parts: PackedStringArray) -> PackedStringArray:
 
 
 ## Total screen time of a queued line: every chunk's hold plus its fades and the gaps.
-static func total_time(text: String) -> float:
+static func total_time(text: String, stay: float = 1.0) -> float:
 	var t: float = 0.0
 	for c: String in chunks(text):
-		t += duration_for(c) + FADE_S * 2.0 + GAP_S
+		t += duration_for(c, stay) + FADE_S * 2.0 + GAP_S
 	return t
 
 
@@ -1034,7 +1046,7 @@ func _next() -> void:
 	_calm_drawn = false
 	_app_t = 0.0
 	_noise_t = 0.0
-	_hold = duration_for(_chars)
+	_hold = duration_for(_chars, Settings.subtitle_hold if toast else hold_now())
 	_phase = 1
 	_pt = 0.0
 	# Speech with subtitles switched off still runs its timing (cutscenes wait on it), unseen.

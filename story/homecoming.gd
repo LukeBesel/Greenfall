@@ -119,13 +119,18 @@ func _say(lines: Array, i: int) -> void:
 	_c.wren(tr(str(lines[i][0])).format({"name": name_s}), 2)
 
 
-## Plays a line list over `extra` seconds while f(t) runs each frame. Returns true if skipped.
-func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
-	var total: float = extra
+static func _slot(l: Array) -> float:
+	return Subtitles.film_slot(TranslationServer.translate(str(l[0])), float(l[1]))
+
+
+## Plays a line list over `extra` seconds while f(t) runs each frame. `lead`: seconds before the
+## first line, for one that is already up. Returns true if skipped.
+func _run(lines: Array, f: Callable, extra: float = 0.0, lead: float = 0.0) -> bool:
+	var total: float = extra + lead
 	for l: Array in lines:
-		total += float(l[1])
+		total += _slot(l)
 	var t: float = 0.0
-	var next_line: float = 0.6
+	var next_line: float = 0.6 + lead
 	var li: int = 0
 	while t < total:
 		if _c.skipped:
@@ -138,7 +143,7 @@ func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
 		HomewardDirector.shot_tick(dt)
 		if t >= next_line and li < lines.size():
 			_say(lines, li)
-			next_line += float(lines[li][1])
+			next_line += _slot(lines[li])
 			li += 1
 		f.call(t, total, dt)
 		await get_tree().process_frame
@@ -248,7 +253,7 @@ func _space() -> void:
 		if k >= 1.0 and not rocket.has_meta("docked"):
 			rocket.set_meta("docked", true)
 			Audio.play("bay_release", 0.9, -6.0)
-			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5)
+			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5, Subtitles.film_slot(tr("Homecoming"), 0.0))
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.6)
@@ -291,7 +296,7 @@ func _vault() -> void:
 	var placed: Array[bool] = [false]
 	var first_reply := 1.2
 	for i: int in VAULT_LINES.size() - 1:
-		first_reply += float(VAULT_LINES[i][1])
+		first_reply += _slot(VAULT_LINES[i])
 	var skipped: bool = await _run(VAULT_LINES, func(t: float, _total: float, dt: float) -> void:
 		lumi.transform = vault_pose(t)
 		lumi.look_toward(table + Vector3.UP * 0.2 if t < TRAY_DOWN_S + 2.0 else st.cam.global_position)

@@ -292,7 +292,7 @@ func _next_beat() -> void:
 	if speaker == null:
 		stop()
 		return
-	_left = read_s(text)
+	_left = read_s(text) * Settings.subtitle_hold
 	bubble.show_line(text, who, speaker)
 	if who == "juno":
 		Audio.play("blip", 1.78 * rng.randf_range(0.95, 1.05), Subtitles.CHIRP_DB, 0.0)

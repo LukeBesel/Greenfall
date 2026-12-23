@@ -473,7 +473,7 @@ static func line_time(key: String) -> float:
 	var text: String = str(l[0])
 	if l.size() > 2 and str(l[2]) == "tail":
 		text = glitch_tail(text)
-	return Subtitles.total_time(text)
+	return Subtitles.total_time(text, Subtitles.hold_now())
 
 
 ## The table's shots with their real times: "d" (the length, grown where the shot's lines need
