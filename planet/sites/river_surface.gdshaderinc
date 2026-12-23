@@ -39,6 +39,7 @@ uniform float moon_vis = 0.0;
 // 250 m, High 400 m). Wave numbers and speeds are constants now (they were a division and a
 // square root per wave per pixel), and the scum noise is skipped on clean water.
 // [water] The shore waves and the oil film follow the same limit (the swell is two more sines).
+uniform float ice = 0.0;  // [planet-world] 1: a sheet of pale ice (Rime), as the far lakes in sphere_ground.gdshader
 uniform float ripple_far = 250.0;
 
 // [water] Lakes blue-green, the ocean a deeper blue-teal; murky water grey-green with a brown cast.
@@ -373,4 +374,13 @@ void fragment() {
 	float a_sh = mix(0.88, 0.4, c);
 	float a_dp = mix(0.97, mix(0.93, 0.96, s), c);  // [water] deep clean water: its own colour, not the mud bed
 	ALPHA = clamp(mix(a_sh, a_dp, smoothstep(0.0, 0.7, deep)) + fres * 0.25 + foam * 0.4 + lap * 0.08, 0.0, 1.0);
+	if (ice > 0.0) {
+		float drifted = smoothstep(0.42, 0.7, vnoise(wpos * 0.045) * 0.7 + vnoise(wpos * 0.21) * 0.3);
+		float crack = 1.0 - smoothstep(0.0, 0.02, abs(vnoise(wpos * 0.16 + 7.0) - 0.5));
+		vec3 sheet = mix(vec3(0.42, 0.62, 0.78), vec3(0.16, 0.36, 0.56), deep * mix(0.5, 1.0, c));
+		sheet = mix(sheet, vec3(0.75, 0.86, 0.94), crack * 0.5);
+		ALBEDO = mix(ALBEDO, mix(sheet, vec3(0.8, 0.87, 0.94), drifted * 0.8), ice);
+		EMISSION *= 1.0 - 0.75 * ice;
+		ALPHA = mix(ALPHA, 1.0, ice);
+	}
 }

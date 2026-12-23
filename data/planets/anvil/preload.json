@@ -1,0 +1,61 @@
+{
+ "_doc": "What only Anvil's first load needs (core/planet_files.gd).",
+ "models": [
+  "tex:res://art/vendor/polyhaven/textures/red_laterite_soil_stones/red_laterite_soil_stones_diff_1k.jpg",
+  "tex:res://art/vendor/polyhaven/textures/mud_cracked_dry_03/mud_cracked_dry_03_diff_1k.jpg",
+  "tex:res://art/vendor/polyhaven/textures/sand_01/sand_01_diff_1k.jpg",
+  "tex:res://art/vendor/polyhaven/textures/sand_01/sand_01_nor_gl_1k.jpg",
+  "tex:res://art/vendor/polyhaven/textures/leafy_grass/leafy_grass_diff_1k.jpg",
+  "lite:rusted_wheel_rim_02@420",
+  "rusted_wheel_rim_02",
+  "lite:Barrel_01@420",
+  "lite:old_tyre@420",
+  "lite:tire_pump@420",
+  "tire_pump",
+  "lite:wooden_crate_02@420",
+  "lite:metal_jerrycan@420",
+  "lite:can_rusted@420",
+  "can_rusted",
+  "lite:oil_tin@420",
+  "lite:propane_tank@420",
+  "propane_tank",
+  "tex:res://art/vendor/polyhaven/textures/rusty_painted_metal/rusty_painted_metal_diff_1k.jpg",
+  "barrel_03",
+  "lite:plastic_crate_01@120"
+ ],
+ "shaders": [
+  "res://art/kit/sash.gdshader",
+  "res://art/shaders/worker_far.gdshader",
+  "res://planet/orbit/junk_coat.gdshader",
+  "res://planet/planets/anvil/anvil_coat.gdshader",
+  "res://planet/planets/anvil/anvil_grass.gdshader",
+  "res://planet/planets/anvil/anvil_lava.gdshader",
+  "res://planet/planets/anvil/anvil_terrain.gdshader",
+  "res://planet/sites/sphere_water.gdshader",
+  "res://robots/worker_tool.gdshader"
+ ],
+ "materials": [
+  {
+   "ao_enabled": true,
+   "metallic_texture_channel": 2,
+   "normal_enabled": true,
+   "roughness_texture_channel": 1
+  },
+  {
+   "billboard_keep_scale": true,
+   "billboard_mode": 1,
+   "cull_mode": 2,
+   "shading_mode": 0,
+   "transparency": 1,
+   "vertex_color_is_srgb": true,
+   "vertex_color_use_as_albedo": true
+  },
+  {
+   "cull_mode": 2,
+   "shading_mode": 0,
+   "transparency": 2,
+   "vertex_color_is_srgb": true,
+   "vertex_color_use_as_albedo": true
+  }
+ ]
+}

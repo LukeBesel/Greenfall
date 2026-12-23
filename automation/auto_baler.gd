@@ -343,18 +343,16 @@ func held_dicts() -> Array:
 # --- Construction -------------------------------------------------------------------
 
 func _build() -> void:
-	# [v6yard] The model is MachineArt's kit press (systems/camp/machine_art.gd): one body mesh, the
-	# platen and the gate on their own nodes. Colours and the sign: data/machine_art.json.
+	# The model is assets/yard/baler.glb (systems/camp/machines/baler_model.gd, docs/ART_PIPELINE.md):
+	# one body mesh, the platen and the gate on their own nodes. The sign: data/machine_art.json.
 	var hw: float = CHAMBER.x * 0.5
 	var hd: float = CHAMBER.z * 0.5
-	var body: MeshInstance3D = MachineArt.baler_body().mi(0.15, "Body")
-	add_child(body)
-	YardArt.set_powered(body, true)
+	BalerModel.body(self)
 	_platen = Node3D.new()
 	_platen.name = "Platen"
 	_platen.position.y = PLATEN_TOP
 	add_child(_platen)
-	_platen.add_child(MachineArt.baler_platen().mi(0.15, "Head"))
+	BalerModel.head(_platen)
 	# Chamber contents: loose junk waiting to be pressed.
 	_mound = MeshInstance3D.new()
 	_mound.mesh = FieldView._mound_mesh()
@@ -367,7 +365,7 @@ func _build() -> void:
 	_gate.name = "Gate"
 	_gate.position = Vector3(0, 1.95, hd + 0.05)
 	add_child(_gate)
-	_gate.add_child(MachineArt.baler_gate().mi(0.15, "Bars"))
+	BalerModel.bars(_gate)
 	# Fill gauge on the right column and a status beacon on the crosshead (both change colour live).
 	_gauge = Node3D.new()
 	_gauge.position = Vector3(hw + 0.14, 0.52, hd + 0.135)

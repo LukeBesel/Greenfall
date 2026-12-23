@@ -260,6 +260,8 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 			for key: String in ["unit_rate", "efficiency"]:
 				if r.has(key):
 					e[key] = r[key]
+			if not e.has("unit_rate") and e["role"] in CrewTending.ROLES:
+				e["unit_rate"] = 0.0  # a save from before the rate was written: as the landing counts it
 			robots.append(e)
 			if not by_hub.has(e["hub"]):
 				by_hub[e["hub"]] = []
@@ -559,9 +561,27 @@ static func landing_claim(w: Dictionary, saved_id: int, paid_upto: float = -1.0)
 	return {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs), "upto": away_total(w)}
 
 
+## [o169] A record that counts fewer away seconds than this slot's last landing paid for is from
+## an older profile (a cloud copy, a restored backup). Everything it still lists was paid by that
+## landing: drop it and start the count at the mark. landing_claim already refused to pay it
+## again, but the stale seconds stayed in the record and the mark stayed ahead, so the next stay
+## was paid short by the gap (900 s away paid as 300 s).
+static func _drop_paid_seconds(w: Dictionary, saved_id: int, paid_upto: float) -> void:
+	if not w.has("away_total_s") or not is_finite(paid_upto) or paid_upto <= away_total(w):
+		return
+	var last: Variant = w.get("landing_claim", {})
+	if last is Dictionary and int((last as Dictionary).get("id", 0)) > saved_id:
+		return  # a landing this slot has not saved yet is still owed
+	w["away_total_s"] = paid_upto
+	for k: String in ["away_s", "boost_used_s"]:
+		w.erase(k)
+	_dirty = true
+
+
 ## Called once when a world is up after its saved crews have been restored.
 static func arrive(crews: OrbitCrews) -> Dictionary:
 	var w: Dictionary = CradleMode.current_world()
+	_drop_paid_seconds(w, int(GameState.flags.get("landing_claim_id", 0)), float(GameState.flags.get("landing_paid_upto", -1.0)))
 	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)), float(GameState.flags.get("landing_paid_upto", -1.0)))
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
@@ -594,7 +614,7 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
-		fleet.append({"type": u["type"], "tier": u["tier"], "role": u["role"]})
+		fleet.append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0

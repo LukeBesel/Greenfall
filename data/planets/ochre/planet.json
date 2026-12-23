@@ -1,6 +1,7 @@
 {
   "climate": {"module": "air_conditioner", "exposure_s": 52, "night_heat": 0.0},
-  "globe": {"radius": 0.85, "frequency": 109, "hub_count": 8},
+  "mix": {"water_fraction": 0.08, "city_count": 20, "frost_lat": 0.96, "dust_m": 0.15, "dust_lat": 0.9, "marsh_m": 0.8},
+  "globe": {"seed": 51207, "radius": 0.85, "frequency": 109, "hub_count": 8},
   "id": "ochre",
   "name": "Ochre",
   "world_type": "desert",
@@ -84,6 +85,7 @@
   "_doc_hubs": "[planet-ochre] Ochre's eight bases (thread 'Make Ochre worth the trip'). Each names its own prefab from sites.list; 'variant' is read by OchreSites through the per-hub opts. The landmark is part of the prefab (OchreSites sets the site's 'landmark' meta for HubPurpose; the kit ones are HubLandmarks windpump, smokestack, radio_mast in data/landmarks.json planets.ochre colours), so no landmark.kind. The story: power from the sun mirrors and the wind pump, fuel from the parked haul truck OH-7 (data/story_arc.json ochre).",
   "look": {
     "ground": {
+      "far": {"dark": [0.16, 0.09, 0.06], "mid": [0.55, 0.33, 0.17], "pale": [0.78, 0.6, 0.4], "rust": [0.56, 0.25, 0.12], "clean": [0.74, 0.5, 0.3]},
       "dirt_tex": "red_laterite_soil_stones",
       "rubble_tex": "rubble",
       "clean_tex": "terrain_red_01",

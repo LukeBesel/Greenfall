@@ -2,6 +2,7 @@ extends Node3D
 ## The Museum's hall on a plain yard, without loading a planet:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
 ##     res://tools/museum_preview.tscn -- --out=screenshots/museum/a [--shots=front,aisle] [--fill=all|some|none] [--night]
+##     [--museum-planet=anvil]
 ## Writes <out>_<shot>.png and prints what the hall costs to build and draw. The save is not touched.
 
 ## Hall-local camera and target: the front edge is z 0 and the back wall is at -z.
