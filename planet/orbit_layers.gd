@@ -211,7 +211,7 @@ func _journey(sm: SiteManager) -> Dictionary:
 	var card := ob.current()
 	if card.has("_survey_stop"):
 		return {"destination": card["_survey_stop"]}
-	if sm.planet_id != "verdance" or card.get("_supply_upgrade", false):
+	if not PlanetSteps.guided(sm.planet_id) or card.get("_supply_upgrade", false):
 		return {}
 	var id := str(card.get("id", ""))
 	var trip := id.begins_with("hub_fly_")
@@ -242,7 +242,7 @@ func map_names() -> Array:
 		return []
 	var pid := sm.planet_id
 	var rocket := so.sites != null and so.sites.rocket_unlocked()
-	var trip := -1 if rocket or pid != "verdance" else int(_journey(sm).get("site", -1))
+	var trip := -1 if rocket or not PlanetSteps.guided(pid) else int(_journey(sm).get("site", -1))
 	var names := []
 	for i: int in sm.sites.size():
 		var known := i == trip or hub_named(pid, i, rocket)
@@ -269,7 +269,7 @@ func map_areas() -> Array:
 		idx = range(sm.sites.size())
 	var out: Array = []
 	var here := _map_site(sm)
-	var trip := int(_journey(sm).get("site", -1)) if pid == "verdance" else -1
+	var trip := int(_journey(sm).get("site", -1)) if PlanetSteps.guided(pid) else -1
 	for i: int in idx:
 		out.append(_map_area(sm, i, plan, i == here and i != trip, i == trip))
 	return out
@@ -308,7 +308,7 @@ func map_survey() -> Dictionary:
 	# Count the same network as the rocket, keeping the six route rows.
 	# A sleeping town still needs a complete survey to earn its tick.
 	var pid := sm.planet_id
-	if pid == "verdance" and HubPlan.awake_progress(pid).y > HubPlan.main_total(pid):
+	if PlanetSteps.guided(pid) and HubPlan.awake_progress(pid).y > HubPlan.main_total(pid):
 		var sides := []
 		for entry: Dictionary in HubPlan.entries(pid):
 			var site := int(entry.site)
