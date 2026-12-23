@@ -82,19 +82,19 @@ static func sheet(b: KitMesh.Builder, key: String, w: float, l: float, t: Transf
 
 
 static func _sheet(w: float, l: float) -> Array:
-	var n: int = maxi(4, roundi(w / 0.055))
+	var n: int = maxi(4, roundi(w / 0.0825))
 	var v := PackedVector3Array()
 	var nn := PackedVector3Array()
 	var c := PackedColorArray()
 	var uv := PackedVector2Array()
 	var idx := PackedInt32Array()
-	var amp: float = 0.019
+	var amp: float = 0.024
 	for side: float in [1.0, -1.0]:
 		var base: int = v.size()
 		for i: int in n + 1:
 			var x: float = w * (float(i) / n - 0.5)
-			var a: float = x / 0.165 * TAU
-			var nrm: Vector3 = Vector3(sin(a) * amp * TAU / 0.165, 1.0, 0.0).normalized() * side
+			var a: float = x / 0.247 * TAU
+			var nrm: Vector3 = Vector3(sin(a) * amp * TAU / 0.247, 1.0, 0.0).normalized() * side
 			for j: int in 3:
 				v.append(Vector3(x, cos(a) * amp - (0.004 if side < 0.0 else 0.0), l * (0.5 * j - 0.5)))
 				nn.append(nrm)
@@ -601,7 +601,7 @@ static func ribs(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 		var y: float = 0.55 + 0.34 * k
 		board(b, WOOD if k % 2 == 0 else key, Vector3(0.06, 0.28, len_m * (0.5 - 0.09 * k)), lean * X(Vector3(1.32 + 0.2 * k, y, -len_m * 0.12), Vector3(0, -2, -46 + 9 * k)))
 	b.box(WOOD_D, Vector3(0.24, 2.9, 0.3), lean * X(Vector3(0, 1.3, len_m * 0.5 + 0.3), Vector3(17, 0, 0)), 0.03)
-	if restored:
+	if restored and not _lite(b):
 		for k: int in 5:
 			KitProps.bush(b, X(Vector3(-0.6 + 0.35 * (k % 3), 0.05, -2.6 + 1.3 * k)), 0.34)
 
