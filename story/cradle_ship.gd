@@ -613,7 +613,9 @@ func _build_pods() -> void:
 		if c:
 			c.free()
 	rack.position = Vector3(0, -EscapePod.HEIGHT * 0.5, 0)
-	rack.rotation.y = PI * 0.5  # doors face the ship's side
+	# Doors face the ship's side, turned a little so one pod's landing legs pass between its
+	# neighbour's (square on, a foot of each pod stood inside the next one's).
+	rack.rotation.y = PI * 0.5 + deg_to_rad(40.0)
 	for k: int in 6:
 		var holder := Node3D.new()
 		holder.position = Vector3(0, POD_Y, POD_Z0 + k * POD_DZ)

@@ -1,5 +1,5 @@
 extends GutTest
-## [orbB] Field parity on the globe: parts, piles, landmarks, locked cells, floating junk
+## [orbB] Field parity on the globe: piles, landmarks, locked cells, floating junk
 ## (planet/orbit/sphere_field.gd), all per cell id and deterministic.
 
 var _grid: SphereGrid
@@ -25,39 +25,16 @@ func _patch_of_cells(n: int) -> PackedInt32Array:
 	return ring.slice(0, n)
 
 
-func before_each() -> void:
-	# Nothing is buried in the game; the roll itself still lives in planet/orbit/sphere_field.gd.
-	SphereField.BURY_PARTS = true
-
-
-func after_each() -> void:
-	SphereField.BURY_PARTS = false
-
-
-func test_parts_rate_and_detector() -> void:
+func test_an_old_saves_dug_up_parts_are_kept_as_they_came() -> void:
+	var cs: PackedInt32Array = _patch_of_cells(40)
+	var old := PackedInt32Array([cs[0] * 4, cs[3] * 4 + 1])
+	old.sort()
 	var f := _field()
-	var cs: PackedInt32Array = _patch_of_cells(400)
+	assert_true(f.apply_dict({"seed": 4471, "parts_found": Marshalls.raw_to_base64(old.to_byte_array())}))
 	for c: int in cs:
 		f.materialize(c)
-	var rate: float = float(f.part_pos.size()) / cs.size()
-	assert_almost_eq(rate, float(Economy.parts.get("chance_per_hex", 0.45)), 0.12, "parts per hex like the flat field")
-	assert_gt(f.part_pos.size(), 0)
-	var p: Vector3 = f.part_pos[0]
-	var up: Vector3 = p.normalized()
-	var near: Vector3 = p + SphereGrid.frame(up).x * 3.0 + up * 0.5
-	var i: int = f.nearest_part(near, 16.0)
-	assert_ne(i, -1, "the detector finds a part 3 m away")
-	assert_almost_eq(f.part_distance(i, near), 3.0, 0.6, "measured along the ground, not through it")
-	# Found parts persist by cell key, even before their cell materializes again.
-	f.part_found[0] = 1
-	var d: Dictionary = f.to_dict()
-	var g := _field()
-	g.apply_dict(d)
-	for c: int in cs:
-		g.materialize(c)
-	assert_eq(g.part_pos.size(), f.part_pos.size(), "deterministic per cell")
-	assert_eq(g.part_found[0], 1, "found stays found")
-	assert_eq(g.part_found.count(1), 1)
+	assert_eq(f.part_pos.size(), 0, "nothing is buried")
+	assert_eq(Marshalls.base64_to_raw(str(f.to_dict()["parts_found"])).to_int32_array(), old)
 
 
 func test_piles_hold_pieces_and_settle() -> void:

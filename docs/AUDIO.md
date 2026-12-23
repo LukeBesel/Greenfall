@@ -20,6 +20,9 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 - Only the film and the ships use `meteor_pass`, `air_out`, `ship_alarm`, `pod_door`, `reentry`, `pod_fall`,
   `incoming`, `pod_hatch`, `lift_off` and `ark_arrive`. `radio` is Juno's line opening. `zap`, `error` and
   `upgrade` were played by the game before but had no sound.
+- The first rocket's crash (`planet/sites/hub_hop.gd`): `lift_off_fails` chokes 1.63 s in, where the flight
+  fails (`FAN_FAIL`); `engine_cough` plays each time `sputter()` rises, so the flame and the sound start
+  together; `hull_scrape` is as long as the slide (`IMPACT_S`). Change those times and the mixes must follow.
 - Measured in the cloud, not heard. Lucas judges by ear.
 
 ## Where sounds play

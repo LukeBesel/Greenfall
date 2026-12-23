@@ -139,7 +139,7 @@ static func _station_two(so: SliceOrbit) -> void:
 	_check(site == 9, "the next station is Garden Row (site %d)" % site)
 	_apply_state(S2)
 	var cost: Dictionary = HubPlan.wake_cost(hp.planet)
-	# 1. Short of the base's wake price: the flight is free, so the beam stands on the rocket all the
+	# 1. Short of the base's wake price: a short wallet still flies, so the beam stands on the rocket all the
 	# same and the fly step shows no price (play-tester: "cubes 61K / 200K" on "Fly to the next base"
 	# read as the flight's price; the wake step carries it, where it is paid).
 	_set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
@@ -990,6 +990,8 @@ static func _midflight(so: SliceOrbit) -> void:
 	await _wait(tree, 2.0)
 	var site: int = HubPlan.next_site(hp.planet)
 	SaveManager.save_game()
+	# The fare is paid at lift-off, after the save, so a quit in the air brings it back.
+	var stock: Array = _stock()
 	# 1. Out of the pad: the pause key in the air.
 	if not await _lift_off(so, site):
 		return
@@ -1009,7 +1011,6 @@ static func _midflight(so: SliceOrbit) -> void:
 	_check(pm != null and not pm.is_open and hop.flying and not p.visible and p.process_mode == Node.PROCESS_MODE_DISABLED,
 		"closing the pause menu in the air: the flight goes on, Lumi stays aboard (flying %s, shown %s, mode %d)" % [hop.flying, p.visible, p.process_mode])
 	# 2. Quit and Continue on the way out.
-	var stock: Array = _stock()
 	so = await _reload(so, "quit mid-flight", true)
 	if so == null:
 		return
@@ -1017,6 +1018,7 @@ static func _midflight(so: SliceOrbit) -> void:
 	# 3. Fly on from wherever that left the rocket, and quit during the landing.
 	var os_: OrbitSites = so.sites
 	var dest: int = 0 if os_.rocket_site() != 0 else site
+	stock = _stock()
 	if not await _lift_off(so, dest):
 		return
 	hop = os_.hop
@@ -1025,7 +1027,6 @@ static func _midflight(so: SliceOrbit) -> void:
 			break
 		await tree.create_timer(0.02).timeout
 	_check(hop.flying and hop.progress >= 0.75, "the landing is under way (progress %.2f)" % hop.progress)
-	stock = _stock()
 	so = await _reload(so, "quit during the landing", true)
 	if so == null:
 		return
@@ -1440,6 +1441,19 @@ static func _late(so: SliceOrbit) -> void:
 	print("%s end: %s, save %s" % [TAG, ob.texts(ob.current())[0] if not ob.current().is_empty() else "", str(SaveManager.save_game())])
 
 
+## The crashed rocket: its line is on screen, and E opens nothing.
+static func _wreck_stays(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	var os_: OrbitSites = so.sites
+	await _stand_at_rocket(so)
+	await _wait(tree, 1.5)
+	var shown: Label = so.w.get("hud").get("_prompt") as Label
+	_check(shown != null and shown.text == OrbitSites.grounded_text(), "by the wreck the screen says how to repair it ('%s')" % (shown.text if shown else "-"))
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	_check(not os_.picker.is_open and not os_.hop.flying and (so.w.get("patch") as Patch).input.enabled, "E at the wreck opens no flight list")
+
+
 # --- Steps ---------------------------------------------------------------------------------------
 
 ## E at the rocket, a click on the station's Fly button, E skips the flight; checks the landing.
@@ -1492,11 +1506,10 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 	_check(os_.picker.is_open, "E at the rocket opens its list (the prompt at the press: '%s'; flying %s, modal %s, input %s)" % [at_press, os_.hop.flying, so.any_modal_open(), (p.input as PlayerInput).enabled])
 	_check(Subtitles.current == null or Subtitles.current.hushed(), "while the rocket's list is open no WREN line shows through it")
 	await _shot(tree, "picker_%d" % to_site)
-	# What a flight costs is said before the click: nothing.
-	var free_said: bool = false
-	for l: Node in os_.picker.find_children("*", "Label", true, false):
-		free_said = free_said or (l as Label).text.contains(TranslationServer.translate("Flying costs nothing."))
-	_check(free_said, "the rocket's list says that flying costs nothing")
+	# What a flight costs is said before the click.
+	var fare: float = HubHop.fare(hp.planet, os_.rocket_site(), to_site)
+	var fare_text: String = Settings.fmt(BigNum.from_float(Currencies.display_price(fare))) if fare > 0.0 else TranslationServer.translate("Free")
+	_check(_row_has(os_.picker, HubPlan.hub_name(hp.planet, to_site), fare_text), "the row shows what the flight costs: %s" % fare_text)
 	for i: int in range(1, os_.sm.sites.size()):
 		if not HubPlan.woken(i) and _row_of(os_.picker, HubPlan.hub_name(hp.planet, i)) != null:
 			_check(not _row_has(os_.picker, HubPlan.hub_name(hp.planet, i), "No robots"), "the rocket's list, %s (asleep): no line about robots" % HubPlan.hub_name(hp.planet, i))
@@ -1548,7 +1561,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = _stock()
-	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5, "the trip cost nothing (money and Parts %s -> %s)" % [str(stock0), str(stock1)])
+	_check(stock1[0] >= stock0[0] - fare - 0.5 and stock1[1] >= stock0[1] - 0.5, "the trip cost no more than its fare of %.0f (money and Parts %s -> %s)" % [fare, str(stock0), str(stock1)])
 	_check(p.global_position.distance_to(os_.sm.pad_xf(to_site).origin) < 12.0, "Lumi stands by the pad (%.1f m)" % p.global_position.distance_to(os_.sm.pad_xf(to_site).origin))
 	if to_site > 0 and first:
 		await _shot(tree, "landed_%d" % to_site)
@@ -1834,11 +1847,14 @@ static func _outpost_no_parts(so: SliceOrbit, site: int) -> void:
 	print("%s   no Parts: station card '%s', objective card hint '%s', prompt '%s'" % [TAG, hp.card_text, ob.situation, so.interact_prompt(w.get("patch"))])
 	var have0: int = int(hp.current_step(site).get("have", 0))
 	var clean0: int = hp.cleaned_here(site)
-	await _fly_by_click(so, 0, false)
-	await _fly_by_click(so, site, false)
+	if OrbitSites.grounded():
+		await _wreck_stays(so)
+	else:
+		await _fly_by_click(so, 0, false)
+		await _fly_by_click(so, site, false)
 	await _wait(tree, 1.2)
 	_check(str(hp.current_step(site).get("do", "")) == "outposts" and int(hp.current_step(site).get("have", 0)) == have0 and hp.cleaned_here(site) >= clean0,
-		"flown home and back: the chain is where it was (outpost %d, %d hexes)" % [int(hp.current_step(site).get("have", 0)), hp.cleaned_here(site)])
+		"after the rocket (flown home and back, or grounded as a wreck): the chain is where it was (outpost %d, %d hexes)" % [int(hp.current_step(site).get("have", 0)), hp.cleaned_here(site)])
 	await _outpost_repair(so, site)
 	await _wait(tree, 1.2)
 	_check(str(hp.current_step(site).get("do", "")) == "wake", "the outpost counts: the chain moves to the wake")

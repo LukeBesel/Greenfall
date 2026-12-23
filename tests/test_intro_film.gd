@@ -232,3 +232,61 @@ func test_thrown_trash_flies_and_comes_to_rest() -> void:
 		assert_almost_eq((p["at"] as Vector3).y, 0.05, 0.001)
 	film._clear_fx()
 	assert_true(film._thrown.is_empty())
+
+
+## Every corner of a pod's solid parts, in the pod's own frame.
+func _corners(n: Node, inv: Transform3D, out: PackedVector3Array) -> void:
+	if n.name in [&"Spill", &"Scorch"]:
+		return  # flat light and soot, only for the ground
+	if n is Node3D and not (n as Node3D).visible:
+		return  # repair parts, not fitted yet
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh:
+		var x: Transform3D = inv * (n as Node3D).global_transform
+		for v: Vector3 in (n as MeshInstance3D).mesh.get_faces():
+			out.append(x * v)
+	for c: Node in n.get_children():
+		_corners(c, inv, out)
+
+
+## Shortest corner to corner distance between two pods, looking only near the gap between them.
+func _gap(pts: PackedVector3Array, a: Transform3D, b: Transform3D) -> float:
+	var axis: Vector3 = b.origin - a.origin
+	var mid: float = axis.length() * 0.5
+	axis = axis.normalized()
+	var near_a: Dictionary = {}
+	var near_b: Dictionary = {}
+	for p: Vector3 in pts:
+		var pa: Vector3 = a * p
+		var pb: Vector3 = b * p
+		if (pa - a.origin).dot(axis) > mid - 0.4:
+			near_a[pa.snappedf(0.02)] = true
+		if (b.origin - pb).dot(axis) > mid - 0.4:
+			near_b[pb.snappedf(0.02)] = true
+	var best: float = INF
+	for pa: Vector3 in near_a:
+		for pb: Vector3 in near_b:
+			best = minf(best, pa.distance_squared_to(pb))
+	return sqrt(best)
+
+
+## Lucas, 23 Dec: "the pod when escaping clips through other pods".
+func test_the_freed_pod_never_touches_the_pods_beside_it() -> void:
+	var ark := CradleShip.new()
+	add_child_autofree(ark)
+	ark.rotation.y = -PI * 0.5  # as the film flies it
+	var pts := PackedVector3Array()
+	var home: Transform3D = ark.pod_xform(2)
+	_corners(ark._pods[2].get_child(0), home.affine_inverse(), pts)
+	assert_gt(pts.size(), 1000, "the pod's own shape is measured")
+	var least: float = INF
+	for f: int in 29:  # up to 2.8 s: past there it is more than two metres under the rack
+		var tau: float = f * 0.1
+		var at: Transform3D = home
+		at.origin += Intro.release_offset(tau)
+		at.basis = Basis(Vector3(1, 0, 0.4).normalized(), Intro.release_tilt(tau)) * home.basis
+		for k: int in [1, 3]:
+			least = minf(least, _gap(pts, at, ark.pod_xform(k)))
+	assert_between(least, 0.2, 1.0, "always air between the freed pod and the next ones (%.2f m)" % least)
+	assert_lt(Intro.release_offset(2.0).y, -EscapePod.HEIGHT, "it is under the others before it drops behind")
+	for f: int in 21:
+		assert_eq(Intro.release_offset(f * 0.1).x, 0.0, "straight down until then")
