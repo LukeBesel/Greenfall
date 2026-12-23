@@ -877,36 +877,40 @@ msgstr ""
 msgid "Harbour town"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:156
+#: planet/sites/hub_plan.gd:20
+msgid "Dredging rig"
+msgstr ""
+
+#: planet/sites/hub_plan.gd:157
 msgid "landmark"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:361
+#: planet/sites/hub_plan.gd:362
 msgid "Everything sells for x%s now."
 msgstr ""
 
-#: planet/sites/hub_plan.gd:416
+#: planet/sites/hub_plan.gd:417
 msgid "Signal: %d of %d bases"
 msgstr ""
 
 #. a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: planet/sites/hub_plan.gd:443
+#: planet/sites/hub_plan.gd:444
 msgid "+{amount} {money}"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:452
+#: planet/sites/hub_plan.gd:453
 msgid "+%d Parts"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:454
+#: planet/sites/hub_plan.gd:455
 msgid "+%d Seeds"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:458
+#: planet/sites/hub_plan.gd:459
 msgid "New: %s"
 msgstr ""
 
-#: planet/sites/hub_plan.gd:462
+#: planet/sites/hub_plan.gd:463
 msgid "New Lumi design: %s"
 msgstr ""
 
@@ -1379,7 +1383,7 @@ msgstr ""
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:97 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:114 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:665 ui/bench_bots.gd:716 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -2108,31 +2112,31 @@ msgstr ""
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:100
+#: robots/sphere/sphere_fleet.gd:117
 msgid "Your Parts Finder is already on duty."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:103
+#: robots/sphere/sphere_fleet.gd:120
 msgid "A Parts Finder is already on order."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:122
+#: robots/sphere/sphere_fleet.gd:139
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:134 story/objectives.gd:1629
+#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1629
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:263 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:282 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:266
+#: robots/sphere/sphere_fleet.gd:285
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:268
+#: robots/sphere/sphere_fleet.gd:287
 msgid "%s %s is built. It starts cleaning."
 msgstr ""
 
