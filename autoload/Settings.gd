@@ -425,7 +425,9 @@ func save_settings() -> void:
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(settings_path) != OK:
+	# A damaged line stops the reading there. What stood above it still counts: the player's keys,
+	# sizes and volumes were all gone, and built-in graphics were back on High.
+	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
