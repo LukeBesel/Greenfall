@@ -356,3 +356,22 @@ func test_a_spot_well_inside_a_cell_is_its_own() -> void:
 			var a: float = rng.randf() * TAU
 			var r: float = f._inner_m(c) * rng.randf()
 			assert_eq(_grid.cell_at_exact((ctr + (b.x * cos(a) + b.z * sin(a)) * (r / _grid.radius_m)).normalized()), c)
+
+
+## A heap spreads over a few frames. When a robot takes a piece of it in between, the field stacks it
+## by discs on a coarser map; the spreading then went on past that map's end, every frame.
+func test_a_heap_stacked_again_while_it_spreads_starts_over() -> void:
+	var view := _view()
+	var p: TrashPiles.Pile = _heaps(view.sfield, 1)[0]
+	var on := PackedByteArray()
+	on.resize(p.pids.size())
+	on.fill(1)
+	p.spread = false
+	p.spread_at = 0
+	HeapSettle.spread(p, on, 0.5, p.ex_half - 0.3, 1)
+	assert_between(p.spread_at, 1, p.pids.size() - 1, "partly spread")
+	TrashPiles.stack(p, on)
+	assert_ne(p.n, p.ex_n, "the discs' map has other cells")
+	HeapSettle.spread(p, on, 0.5, p.ex_half - 0.3)
+	assert_eq(p.spread_at, p.pids.size(), "it spreads to its last piece")
+	assert_eq(p.heights.size(), p.ex_n * p.ex_n, "on the map its shapes are laid on")
