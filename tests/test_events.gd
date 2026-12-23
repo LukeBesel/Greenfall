@@ -576,9 +576,9 @@ func test_the_puddles_of_a_shower_share_one_unlit_material() -> void:
 	assert_almost_eq(b.scale.x, 1.3, 0.001, "the size is the node's own")
 	var code: String = (a.material_override as ShaderMaterial).shader.code
 	assert_string_contains(code, "render_mode unshaded")
-	EventProps.light_puddles({"sky_day": 0.25})
-	assert_eq(float((b.material_override as ShaderMaterial).get_shader_parameter("sky_day")), 0.25)
-	EventProps.light_puddles({"sky_day": 1.0})
+	EventProps.light_puddles({"sky_hor": Vector3(0.1, 0.2, 0.3)})
+	assert_eq((b.material_override as ShaderMaterial).get_shader_parameter("sky_hor"), Vector3(0.1, 0.2, 0.3))
+	EventProps.light_puddles({"sky_hor": Vector3(0.6, 0.66, 0.74)})
 	var first: Node3D = autofree(EventProps.rain())
 	var second: Node3D = autofree(EventProps.rain())
 	for part: String in ["Drops", "Splash"]:

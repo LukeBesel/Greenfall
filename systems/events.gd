@@ -843,6 +843,8 @@ func _start_rain(_d: Dictionary, _force: bool) -> bool:
 		var p: Vector3 = pp + frame * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(2.5, 14.0)
 		if world.field.layout and world.field.layout.surface_at(p.x, p.z) == CityLayout.Surface.BUILDING:
 			continue
+		if puddles.any(func(o: MeshInstance3D) -> bool: return o.global_position.distance_to(_gp(p)) < 2.6):
+			continue  # two that overlap would show their outlines
 		var radius: float = rng.randf_range(0.5, 1.3)
 		var pd: MeshInstance3D = EventProps.puddle(radius)
 		add_child(pd)

@@ -336,7 +336,7 @@ static func puddle_material() -> ShaderMaterial:
 static func light_puddles(sky: Dictionary) -> void:
 	var m := puddle_material()
 	m.set_shader_parameter("shimmer", 0.0 if Settings.reduced_motion else 1.0)
-	for k: String in ["sky_hor", "sky_zen", "sky_day"]:
+	for k: String in ["sky_hor", "sky_zen"]:
 		if sky.has(k):
 			m.set_shader_parameter(k, sky[k])
 
