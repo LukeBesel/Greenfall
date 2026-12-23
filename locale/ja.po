@@ -65,32 +65,32 @@ msgstr "基地レベル %d が必要"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
-#: ui/profile_picker.gd:288
+#: autoload/SaveManager.gd:381 autoload/SaveManager.gd:422 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:290 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "ゲームを保存できませんでした。ディスクの空き容量を確認してください。"
 
-#: autoload/SaveManager.gd:421 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:423 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "プレイを続ける"
 
-#: autoload/SaveManager.gd:421 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:423 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "セーブせずに終了"
 
-#: autoload/SaveManager.gd:541
+#: autoload/SaveManager.gd:544
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "セーブファイルが壊れていて開けませんでした。ファイルは残してあります。新しいゲームを始めました。"
 
-#: autoload/SaveManager.gd:542
+#: autoload/SaveManager.gd:545
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "セーブファイルが壊れていました。ひとつ前の控えを読み込みました。壊れたファイルは残してあります。"
 
-#: autoload/SaveManager.gd:548
+#: autoload/SaveManager.gd:551
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "セーブファイルが見つかりませんでした。ひとつ前の控えを読み込みました。"
 
-#: autoload/SaveManager.gd:558
+#: autoload/SaveManager.gd:561
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "このセーブは新しいバージョンのゲームで作られたため、一部が失われている場合があります。元のコピーは残してあります。"
 
@@ -2163,7 +2163,7 @@ msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
 #: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:800 ui/globe_view.gd:811
-#: ui/globe_view.gd:821 ui/system_map.gd:721
+#: ui/globe_view.gd:821 ui/system_map.gd:721 ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "清掃率 %s%%"
 
@@ -2566,7 +2566,7 @@ msgstr "作ったロボット"
 msgid "Time played"
 msgstr "プレイ時間"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:448
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:468
 msgid "Wishlist on Steam"
 msgstr "Steamでウィッシュリストに追加"
 
@@ -2578,7 +2578,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:685
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:705
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -3968,19 +3968,19 @@ msgstr "依頼 %d 件で解放"
 msgid "Locked"
 msgstr "ロック中"
 
-#: systems/cradle_mode.gd:491
+#: systems/cradle_mode.gd:498
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝を解放：%s、レベル %d。Lumiといっしょにどの世界へも旅をする。"
 
-#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
+#: systems/cradle_mode.gd:555 systems/cradle_mode.gd:561
 msgid "Fully grown"
 msgstr "最大レベル"
 
-#: systems/cradle_mode.gd:555
+#: systems/cradle_mode.gd:562
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "惑星を再生すると家宝を選べる。箱舟の節目でも解放（次：%s、復興度 %d）"
 
-#: systems/cradle_mode.gd:568
+#: systems/cradle_mode.gd:575
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝：%s、レベル %d。Lumiといっしょにどの世界へも旅をする。"
 
@@ -4603,6 +4603,18 @@ msgstr "%sのホームベースに、専用の博物館を建てられるよう�
 msgid "F9: speed test"
 msgstr "F9：スピードテスト"
 
+#: systems/profile_echo.gd:57
+msgid "%s %d%% clean"
+msgstr "%s 清掃率 %d%%"
+
+#: systems/profile_echo.gd:62
+msgid "Your profile file was lost. Restored from your planets: %s."
+msgstr "プロフィールのファイルが失われていました。惑星のデータから復元：%s。"
+
+#: systems/profile_echo.gd:64
+msgid "Your name was not in them. You can set it again under Profiles."
+msgstr "名前は残っていませんでした。「プロフィール」でもう一度付けられます。"
+
 #: systems/profile_slots.gd:57 ui/world_picker.gd:138
 msgid "Profile %d"
 msgstr "プロフィール %d"
@@ -4610,6 +4622,54 @@ msgstr "プロフィール %d"
 #: systems/profile_slots.gd:170
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
+
+#: systems/profile_slots.gd:177
+msgid "Jan"
+msgstr "1月"
+
+#: systems/profile_slots.gd:177
+msgid "Feb"
+msgstr "2月"
+
+#: systems/profile_slots.gd:177
+msgid "Mar"
+msgstr "3月"
+
+#: systems/profile_slots.gd:178
+msgid "Apr"
+msgstr "4月"
+
+#: systems/profile_slots.gd:178
+msgid "May"
+msgstr "5月"
+
+#: systems/profile_slots.gd:178
+msgid "Jun"
+msgstr "6月"
+
+#: systems/profile_slots.gd:179
+msgid "Jul"
+msgstr "7月"
+
+#: systems/profile_slots.gd:179
+msgid "Aug"
+msgstr "8月"
+
+#: systems/profile_slots.gd:179
+msgid "Sep"
+msgstr "9月"
+
+#: systems/profile_slots.gd:180
+msgid "Oct"
+msgstr "10月"
+
+#: systems/profile_slots.gd:180
+msgid "Nov"
+msgstr "11月"
+
+#: systems/profile_slots.gd:180
+msgid "Dec"
+msgstr "12月"
 
 #: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "Low"
@@ -5118,7 +5178,7 @@ msgstr "繁栄"
 msgid "Base level 5"
 msgstr "基地レベル 5"
 
-#: systems/extras/album.gd:274
+#: systems/extras/album.gd:296
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "アルバム：%s の「アフター」写真（%s）。"
 
@@ -5514,8 +5574,8 @@ msgstr "予約する"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:481 ui/fabricator_panel.gd:456
-#: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
-#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
+#: ui/lumi_builder.gd:206 ui/profile_picker.gd:304 ui/profile_picker.gd:376
+#: ui/profile_picker.gd:402 ui/profile_picker.gd:419 ui/settings_panel.gd:248
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -5572,7 +5632,7 @@ msgid "Base"
 msgstr "基本"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:451
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:471
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "終了"
@@ -5587,7 +5647,7 @@ msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:431 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:451 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "つづきから"
 
@@ -5603,7 +5663,7 @@ msgstr "名前変更"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:93 tools/title_walk.gd:98
 #: tools/title_walk.gd:99 tools/walk_pad_title.gd:106 tools/walk_pad_title.gd:121
-#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:327
+#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:329
 msgid "Delete"
 msgstr "削除"
 
@@ -5612,22 +5672,22 @@ msgstr "削除"
 msgid "New profile"
 msgstr "新しいプロフィール"
 
-#: tools/title_walk.gd:108 ui/profile_picker.gd:265
+#: tools/title_walk.gd:108 ui/profile_picker.gd:267
 msgid "Erase and start"
 msgstr "消去して始める"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:449
-#: ui/main_menu.gd:809 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:469
+#: ui/main_menu.gd:827 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "設定"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:850
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:868
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
 
-#: tools/ui_audit_run.gd:375 ui/locker_panel.gd:81 ui/profile_picker.gd:366
-#: ui/telescope_view.gd:387 ui/tunes_picker.gd:337
+#: tools/ui_audit_run.gd:375 ui/locker_panel.gd:81 ui/profile_picker.gd:376
+#: ui/telescope_view.gd:387 ui/tunes_picker.gd:337 ui/version_choice.gd:22
 msgid "Close"
 msgstr "閉じる"
 
@@ -5656,8 +5716,8 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:435
-#: ui/profile_picker.gd:302 ui/tunes_picker.gd:579
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:455
+#: ui/profile_picker.gd:304 ui/tunes_picker.gd:579
 msgid "Play"
 msgstr "あそぶ"
 
@@ -6785,7 +6845,7 @@ msgstr "ゴミから、ていねいに作りました"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "コード、プロシージャルメッシュ、合成した音楽と効果音、テキストはGreenfallのオリジナルです。"
 
-#: ui/credits_roll.gd:160 ui/main_menu.gd:864
+#: ui/credits_roll.gd:160 ui/main_menu.gd:882
 msgid "Music by Lucas"
 msgstr "音楽：Lucas"
 
@@ -8146,107 +8206,59 @@ msgstr "クリア"
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: ui/main_menu.gd:83 ui/settings_panel.gd:12
+#: ui/main_menu.gd:103 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "グラフィック"
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:104
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "グラフィック設定は「{now}」です。このパソコンには重めです。「{low}」のほうがなめらかに動きます。設定でいつでも変更できます。"
 
-#: ui/main_menu.gd:85
+#: ui/main_menu.gd:105
 msgid "Keep {preset}"
 msgstr "「{preset}」のままにする"
 
-#: ui/main_menu.gd:85
+#: ui/main_menu.gd:105
 msgid "Use {preset}"
 msgstr "「{preset}」にする"
 
-#: ui/main_menu.gd:383
+#: ui/main_menu.gd:403
 msgid "One small robot. One very big cleanup."
 msgstr "小さなロボット。とても大きなお片づけ。"
 
-#: ui/main_menu.gd:387
+#: ui/main_menu.gd:407
 msgid "DEMO  ·  the first district"
 msgstr "体験版  ·  最初の地区"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:462
 msgid "Add new, rename, start over, delete"
 msgstr "新規作成、名前変更、最初から、削除"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:462
 msgid "Rename, start over, delete"
 msgstr "名前変更、最初から、削除"
 
-#: ui/main_menu.gd:443
+#: ui/main_menu.gd:463
 msgid "Profiles"
 msgstr "プロフィール"
 
-#: ui/main_menu.gd:458
+#: ui/main_menu.gd:478
 msgid "Made with Godot"
 msgstr "Godotで制作"
 
-#: ui/main_menu.gd:685
+#: ui/main_menu.gd:705
 msgid "%dm"
 msgstr "%d分"
 
-#: ui/main_menu.gd:696
-msgid "Jan"
-msgstr "1月"
-
-#: ui/main_menu.gd:696
-msgid "Feb"
-msgstr "2月"
-
-#: ui/main_menu.gd:696
-msgid "Mar"
-msgstr "3月"
-
-#: ui/main_menu.gd:696
-msgid "Apr"
-msgstr "4月"
-
-#: ui/main_menu.gd:696
-msgid "May"
-msgstr "5月"
-
-#: ui/main_menu.gd:696
-msgid "Jun"
-msgstr "6月"
-
-#: ui/main_menu.gd:696
-msgid "Jul"
-msgstr "7月"
-
-#: ui/main_menu.gd:696
-msgid "Aug"
-msgstr "8月"
-
-#: ui/main_menu.gd:696
-msgid "Sep"
-msgstr "9月"
-
-#: ui/main_menu.gd:696
-msgid "Oct"
-msgstr "10月"
-
-#: ui/main_menu.gd:696
-msgid "Nov"
-msgstr "11月"
-
-#: ui/main_menu.gd:696
-msgid "Dec"
-msgstr "12月"
-
-#: ui/main_menu.gd:809
+#: ui/main_menu.gd:827
 msgid "Credits"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:835
+#: ui/main_menu.gd:853
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:863
+#: ui/main_menu.gd:881
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -8256,11 +8268,11 @@ msgstr ""
 "コード、プロシージャルメッシュ、合成オーディオ、テキストはGreenfallのオリジナルです。\n"
 "\n"
 
-#: ui/main_menu.gd:867
+#: ui/main_menu.gd:885
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:885
+#: ui/main_menu.gd:903
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
@@ -8585,91 +8597,95 @@ msgstr "プロフィールごとに進行状況が別々。設定は共通。"
 msgid "Recover a planet"
 msgstr "惑星を復元"
 
-#: ui/profile_picker.gd:157 ui/profile_picker.gd:255
+#: ui/profile_picker.gd:151
+msgid "Other version"
+msgstr "別のバージョン"
+
+#: ui/profile_picker.gd:159 ui/profile_picker.gd:257
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "セーブデータを読み込めませんでした。ファイルは変更されていません。"
 
-#: ui/profile_picker.gd:159
+#: ui/profile_picker.gd:161
 msgid "Empty slot"
 msgstr "空きスロット"
 
 #. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:162
+#: ui/profile_picker.gd:164
 msgid "%s  ·  %s  ·  on %s"
 msgstr "%s  ·  %s  ·  %s にいる"
 
-#: ui/profile_picker.gd:163
+#: ui/profile_picker.gd:165
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] "%d 個の惑星"
 
 #. Save profile summary: play time and the planet's name.
-#: ui/profile_picker.gd:166
+#: ui/profile_picker.gd:168
 msgid "%s  ·  on %s"
 msgstr "%s  ·  %s にいる"
 
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:171
+#: ui/profile_picker.gd:173
 msgid "Bloom %d%%"
 msgstr "ブルーム %d%%"
 
-#: ui/profile_picker.gd:263
+#: ui/profile_picker.gd:265
 msgid "START OVER IN %s?"
 msgstr "%s でやり直す？"
 
-#: ui/profile_picker.gd:264
+#: ui/profile_picker.gd:266
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "このプロフィールのすべてが消去される。ほかのプロフィールはそのまま。"
 
-#: ui/profile_picker.gd:281
+#: ui/profile_picker.gd:283
 msgid "Choose your name"
 msgstr "名前を決めよう"
 
-#: ui/profile_picker.gd:325
+#: ui/profile_picker.gd:327
 msgid "DELETE %s?"
 msgstr "%s を削除する？"
 
-#: ui/profile_picker.gd:326
+#: ui/profile_picker.gd:328
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "このプロフィールの進行状況が消去される。元に戻せない。"
 
-#: ui/profile_picker.gd:342
+#: ui/profile_picker.gd:352
 msgid "RECOVER A PLANET"
 msgstr "惑星を復元"
 
-#: ui/profile_picker.gd:343
+#: ui/profile_picker.gd:353
 msgid "These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."
 msgstr "これらのセーブデータはこのコンピューターにありますが、このプロフィールのワールド一覧にはありません。選ぶまで何も追加されません。"
 
-#: ui/profile_picker.gd:351
+#: ui/profile_picker.gd:361
 msgid "%s · saved %s · played %s"
 msgstr "%s · 保存 %s · プレイ %s"
 
-#: ui/profile_picker.gd:353
+#: ui/profile_picker.gd:363
 msgid "(another save claims this planet too)"
 msgstr "（別のセーブデータもこの惑星を使っています）"
 
-#: ui/profile_picker.gd:356
+#: ui/profile_picker.gd:366
 msgid "RECOVER %s?"
 msgstr "%sを復元しますか？"
 
-#: ui/profile_picker.gd:357
+#: ui/profile_picker.gd:367
 msgid "This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."
 msgstr "このセーブデータをそのままワールド一覧に戻します。アイテム、パーツ、家宝は追加されません。現在のワールドは変わりません。"
 
-#: ui/profile_picker.gd:358
+#: ui/profile_picker.gd:368
 msgid "Recover"
 msgstr "復元"
 
-#: ui/profile_picker.gd:362
+#: ui/profile_picker.gd:372
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr "セーブデータを復元できませんでした。ファイルは変更されていません。"
 
-#: ui/profile_picker.gd:378
+#: ui/profile_picker.gd:388
 msgid "RENAME PROFILE"
 msgstr "プロフィール名を変更"
 
-#: ui/profile_picker.gd:392
+#: ui/profile_picker.gd:402
 msgid "Save"
 msgstr "保存"
 
@@ -9730,6 +9746,34 @@ msgstr "作業台"
 #: ui/upgrades_screen.gd:329
 msgid "Not open yet. Keep playing."
 msgstr "まだ開いていない。プレイを続けよう。"
+
+#: ui/version_choice.gd:14
+msgid "Keep this version"
+msgstr "このバージョンを続ける"
+
+#: ui/version_choice.gd:16
+msgid "Open the backup"
+msgstr "バックアップを開く"
+
+#: ui/version_choice.gd:17
+msgid "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles."
+msgstr "このプロフィールは2台のパソコンでプレイされています。どちらのバージョンで遊びますか？もう一方は「プロフィール」にバックアップとして残ります。"
+
+#: ui/version_choice.gd:18
+msgid "Nothing is lost: the version you don't play stays as a backup here."
+msgstr "何も失われません。選ばなかったバージョンは、ここにバックアップとして残ります。"
+
+#: ui/version_choice.gd:19
+msgid "Two versions of %s"
+msgstr "%s：2つのバージョン"
+
+#: ui/version_choice.gd:32
+msgid "This computer"
+msgstr "このパソコン"
+
+#: ui/version_choice.gd:32
+msgid "Steam Cloud"
+msgstr "Steam Cloud"
 
 #: ui/world_banner.gd:46 ui/world_banner.gd:136
 msgid "PLANET %d OF %d"

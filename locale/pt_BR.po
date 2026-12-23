@@ -65,32 +65,32 @@ msgstr "Requer base nível %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:379 autoload/SaveManager.gd:420 ui/pause_menu.gd:234
-#: ui/profile_picker.gd:288
+#: autoload/SaveManager.gd:381 autoload/SaveManager.gd:422 ui/pause_menu.gd:234
+#: ui/profile_picker.gd:290 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disco."
 
-#: autoload/SaveManager.gd:421 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:423 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Continuar jogando"
 
-#: autoload/SaveManager.gd:421 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:423 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "Sair sem salvar"
 
-#: autoload/SaveManager.gd:541
+#: autoload/SaveManager.gd:544
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Um arquivo de salvamento estava danificado e não pôde ser aberto. Ele foi mantido, e um novo jogo começou."
 
-#: autoload/SaveManager.gd:542
+#: autoload/SaveManager.gd:545
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "Um arquivo de salvamento estava danificado. A cópia anterior foi carregada e o arquivo danificado foi mantido."
 
-#: autoload/SaveManager.gd:548
+#: autoload/SaveManager.gd:551
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "Um arquivo de salvamento estava faltando. A cópia anterior foi carregada."
 
-#: autoload/SaveManager.gd:558
+#: autoload/SaveManager.gd:561
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "Este jogo salvo é de uma versão mais nova do jogo, então parte dele pode faltar aqui. Uma cópia foi mantida."
 
@@ -2167,7 +2167,7 @@ msgid "%s · Next job"
 msgstr "%s · Próxima tarefa"
 
 #: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:800 ui/globe_view.gd:811
-#: ui/globe_view.gd:821 ui/system_map.gd:721
+#: ui/globe_view.gd:821 ui/system_map.gd:721 ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s%% limpo"
 
@@ -2575,7 +2575,7 @@ msgstr "Robôs construídos"
 msgid "Time played"
 msgstr "Tempo de jogo"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:448
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:468
 msgid "Wishlist on Steam"
 msgstr "Adicionar à lista de desejos na Steam"
 
@@ -2587,7 +2587,7 @@ msgstr "Tela de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:685
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:705
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -3977,19 +3977,19 @@ msgstr "Libera após %d pedidos"
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: systems/cradle_mode.gd:491
+#: systems/cradle_mode.gd:498
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "Relíquia liberada: %s, nível %d. Ela viaja com Lumi para todos os mundos."
 
-#: systems/cradle_mode.gd:548 systems/cradle_mode.gd:554
+#: systems/cradle_mode.gd:555 systems/cradle_mode.gd:561
 msgid "Fully grown"
 msgstr "No máximo"
 
-#: systems/cradle_mode.gd:555
+#: systems/cradle_mode.gd:562
 msgid "Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)"
 msgstr "Restaure um planeta para ganhar uma escolha ou libere com os marcos da Arca (próximo: %s, com %d de restauração)"
 
-#: systems/cradle_mode.gd:568
+#: systems/cradle_mode.gd:575
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "Relíquia: %s, nível %d. Ela viaja com Lumi para todos os mundos."
 
@@ -4626,6 +4626,18 @@ msgstr "%s já pode ter seu próprio museu, na base principal."
 msgid "F9: speed test"
 msgstr "F9: teste de velocidade"
 
+#: systems/profile_echo.gd:57
+msgid "%s %d%% clean"
+msgstr "%s %d%% limpo"
+
+#: systems/profile_echo.gd:62
+msgid "Your profile file was lost. Restored from your planets: %s."
+msgstr "O arquivo do seu perfil se perdeu. Recuperado dos seus planetas: %s."
+
+#: systems/profile_echo.gd:64
+msgid "Your name was not in them. You can set it again under Profiles."
+msgstr "Seu nome não estava neles. Você pode colocá-lo de novo em Perfis."
+
 #: systems/profile_slots.gd:57 ui/world_picker.gd:138
 msgid "Profile %d"
 msgstr "Perfil %d"
@@ -4633,6 +4645,54 @@ msgstr "Perfil %d"
 #: systems/profile_slots.gd:170
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
+
+#: systems/profile_slots.gd:177
+msgid "Jan"
+msgstr "jan."
+
+#: systems/profile_slots.gd:177
+msgid "Feb"
+msgstr "fev."
+
+#: systems/profile_slots.gd:177
+msgid "Mar"
+msgstr "mar."
+
+#: systems/profile_slots.gd:178
+msgid "Apr"
+msgstr "abr."
+
+#: systems/profile_slots.gd:178
+msgid "May"
+msgstr "mai."
+
+#: systems/profile_slots.gd:178
+msgid "Jun"
+msgstr "jun."
+
+#: systems/profile_slots.gd:179
+msgid "Jul"
+msgstr "jul."
+
+#: systems/profile_slots.gd:179
+msgid "Aug"
+msgstr "ago."
+
+#: systems/profile_slots.gd:179
+msgid "Sep"
+msgstr "set."
+
+#: systems/profile_slots.gd:180
+msgid "Oct"
+msgstr "out."
+
+#: systems/profile_slots.gd:180
+msgid "Nov"
+msgstr "nov."
+
+#: systems/profile_slots.gd:180
+msgid "Dec"
+msgstr "dez."
 
 #: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "Low"
@@ -5141,7 +5201,7 @@ msgstr "Próspero"
 msgid "Base level 5"
 msgstr "Base nível 5"
 
-#: systems/extras/album.gd:274
+#: systems/extras/album.gd:296
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "Álbum: uma foto de \"depois\" de %s (%s)."
 
@@ -5537,8 +5597,8 @@ msgstr "Pôr na fila"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:481 ui/fabricator_panel.gd:456
-#: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
-#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
+#: ui/lumi_builder.gd:206 ui/profile_picker.gd:304 ui/profile_picker.gd:376
+#: ui/profile_picker.gd:402 ui/profile_picker.gd:419 ui/settings_panel.gd:248
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -5595,7 +5655,7 @@ msgid "Base"
 msgstr "Base"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:451
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:471
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Sair"
@@ -5610,7 +5670,7 @@ msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:431 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:451 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "Continuar"
 
@@ -5626,7 +5686,7 @@ msgstr "Renomear"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:93 tools/title_walk.gd:98
 #: tools/title_walk.gd:99 tools/walk_pad_title.gd:106 tools/walk_pad_title.gd:121
-#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:327
+#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:329
 msgid "Delete"
 msgstr "Excluir"
 
@@ -5635,22 +5695,22 @@ msgstr "Excluir"
 msgid "New profile"
 msgstr "Novo perfil"
 
-#: tools/title_walk.gd:108 ui/profile_picker.gd:265
+#: tools/title_walk.gd:108 ui/profile_picker.gd:267
 msgid "Erase and start"
 msgstr "Apagar e começar"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:449
-#: ui/main_menu.gd:809 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:469
+#: ui/main_menu.gd:827 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "Configurações"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:850
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:868
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Voltar"
 
-#: tools/ui_audit_run.gd:375 ui/locker_panel.gd:81 ui/profile_picker.gd:366
-#: ui/telescope_view.gd:387 ui/tunes_picker.gd:337
+#: tools/ui_audit_run.gd:375 ui/locker_panel.gd:81 ui/profile_picker.gd:376
+#: ui/telescope_view.gd:387 ui/tunes_picker.gd:337 ui/version_choice.gd:22
 msgid "Close"
 msgstr "Fechar"
 
@@ -5679,8 +5739,8 @@ msgstr "Bancada · Melhorias opcionais"
 msgid "Fly"
 msgstr "Voar"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:435
-#: ui/profile_picker.gd:302 ui/tunes_picker.gd:579
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:455
+#: ui/profile_picker.gd:304 ui/tunes_picker.gd:579
 msgid "Play"
 msgstr "Jogar"
 
@@ -6812,7 +6872,7 @@ msgstr "FEITO DE LIXO, COM CARINHO"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "Código, malhas procedurais, música e sons sintetizados e os textos são originais de Greenfall."
 
-#: ui/credits_roll.gd:160 ui/main_menu.gd:864
+#: ui/credits_roll.gd:160 ui/main_menu.gd:882
 msgid "Music by Lucas"
 msgstr "Música de Lucas"
 
@@ -8174,107 +8234,59 @@ msgstr "Limpar"
 msgid "Unsaved changes"
 msgstr "Alterações não salvas"
 
-#: ui/main_menu.gd:83 ui/settings_panel.gd:12
+#: ui/main_menu.gd:103 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:104
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Os gráficos estão em “{now}”, o que é pesado para este computador. “{low}” roda melhor. Você pode mudar isso nas configurações."
 
-#: ui/main_menu.gd:85
+#: ui/main_menu.gd:105
 msgid "Keep {preset}"
 msgstr "Manter “{preset}”"
 
-#: ui/main_menu.gd:85
+#: ui/main_menu.gd:105
 msgid "Use {preset}"
 msgstr "Usar “{preset}”"
 
-#: ui/main_menu.gd:383
+#: ui/main_menu.gd:403
 msgid "One small robot. One very big cleanup."
 msgstr "Um robozinho. Uma faxina enorme."
 
-#: ui/main_menu.gd:387
+#: ui/main_menu.gd:407
 msgid "DEMO  ·  the first district"
 msgstr "DEMO  ·  o primeiro distrito"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:462
 msgid "Add new, rename, start over, delete"
 msgstr "Adicionar, renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:462
 msgid "Rename, start over, delete"
 msgstr "Renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:443
+#: ui/main_menu.gd:463
 msgid "Profiles"
 msgstr "Perfis"
 
-#: ui/main_menu.gd:458
+#: ui/main_menu.gd:478
 msgid "Made with Godot"
 msgstr "Feito com Godot"
 
-#: ui/main_menu.gd:685
+#: ui/main_menu.gd:705
 msgid "%dm"
 msgstr "%d min"
 
-#: ui/main_menu.gd:696
-msgid "Jan"
-msgstr "jan."
-
-#: ui/main_menu.gd:696
-msgid "Feb"
-msgstr "fev."
-
-#: ui/main_menu.gd:696
-msgid "Mar"
-msgstr "mar."
-
-#: ui/main_menu.gd:696
-msgid "Apr"
-msgstr "abr."
-
-#: ui/main_menu.gd:696
-msgid "May"
-msgstr "mai."
-
-#: ui/main_menu.gd:696
-msgid "Jun"
-msgstr "jun."
-
-#: ui/main_menu.gd:696
-msgid "Jul"
-msgstr "jul."
-
-#: ui/main_menu.gd:696
-msgid "Aug"
-msgstr "ago."
-
-#: ui/main_menu.gd:696
-msgid "Sep"
-msgstr "set."
-
-#: ui/main_menu.gd:696
-msgid "Oct"
-msgstr "out."
-
-#: ui/main_menu.gd:696
-msgid "Nov"
-msgstr "nov."
-
-#: ui/main_menu.gd:696
-msgid "Dec"
-msgstr "dez."
-
-#: ui/main_menu.gd:809
+#: ui/main_menu.gd:827
 msgid "Credits"
 msgstr "Créditos"
 
-#: ui/main_menu.gd:835
+#: ui/main_menu.gd:853
 msgid "CREDITS"
 msgstr "CRÉDITOS"
 
-#: ui/main_menu.gd:863
+#: ui/main_menu.gd:881
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -8284,11 +8296,11 @@ msgstr ""
 "Código, malhas procedurais, áudio sintetizado e textos são originais de Greenfall.\n"
 "\n"
 
-#: ui/main_menu.gd:867
+#: ui/main_menu.gd:885
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "Recursos de terceiros: CC0, Poly Haven (polyhaven.com)."
 
-#: ui/main_menu.gd:885
+#: ui/main_menu.gd:903
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]por %s[/color]"
 
@@ -8613,92 +8625,96 @@ msgstr "Cada perfil tem seu próprio progresso. As configurações são comparti
 msgid "Recover a planet"
 msgstr "Recuperar um planeta"
 
-#: ui/profile_picker.gd:157 ui/profile_picker.gd:255
+#: ui/profile_picker.gd:151
+msgid "Other version"
+msgstr "Outra versão"
+
+#: ui/profile_picker.gd:159 ui/profile_picker.gd:257
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "Não foi possível ler este jogo salvo. Seus arquivos continuam intactos."
 
-#: ui/profile_picker.gd:159
+#: ui/profile_picker.gd:161
 msgid "Empty slot"
 msgstr "Espaço vazio"
 
 #. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:162
+#: ui/profile_picker.gd:164
 msgid "%s  ·  %s  ·  on %s"
 msgstr "%s  ·  %s  ·  em %s"
 
-#: ui/profile_picker.gd:163
+#: ui/profile_picker.gd:165
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] "%d planeta"
 msgstr[1] "%d planetas"
 
 #. Save profile summary: play time and the planet's name.
-#: ui/profile_picker.gd:166
+#: ui/profile_picker.gd:168
 msgid "%s  ·  on %s"
 msgstr "%s  ·  em %s"
 
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:171
+#: ui/profile_picker.gd:173
 msgid "Bloom %d%%"
 msgstr "Florada %d%%"
 
-#: ui/profile_picker.gd:263
+#: ui/profile_picker.gd:265
 msgid "START OVER IN %s?"
 msgstr "RECOMEÇAR EM %s?"
 
-#: ui/profile_picker.gd:264
+#: ui/profile_picker.gd:266
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "Tudo neste perfil será apagado. Os outros perfis ficam como estão."
 
-#: ui/profile_picker.gd:281
+#: ui/profile_picker.gd:283
 msgid "Choose your name"
 msgstr "Escolha seu nome"
 
-#: ui/profile_picker.gd:325
+#: ui/profile_picker.gd:327
 msgid "DELETE %s?"
 msgstr "EXCLUIR %s?"
 
-#: ui/profile_picker.gd:326
+#: ui/profile_picker.gd:328
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "O progresso deste perfil será apagado. Isso não pode ser desfeito."
 
-#: ui/profile_picker.gd:342
+#: ui/profile_picker.gd:352
 msgid "RECOVER A PLANET"
 msgstr "RECUPERAR UM PLANETA"
 
-#: ui/profile_picker.gd:343
+#: ui/profile_picker.gd:353
 msgid "These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."
 msgstr "Estes jogos salvos estão neste computador, mas não na lista de mundos deste perfil. Nada é adicionado até você escolher um."
 
-#: ui/profile_picker.gd:351
+#: ui/profile_picker.gd:361
 msgid "%s · saved %s · played %s"
 msgstr "%s · salvo: %s · jogado: %s"
 
-#: ui/profile_picker.gd:353
+#: ui/profile_picker.gd:363
 msgid "(another save claims this planet too)"
 msgstr "(outro jogo salvo também reivindica este planeta)"
 
-#: ui/profile_picker.gd:356
+#: ui/profile_picker.gd:366
 msgid "RECOVER %s?"
 msgstr "RECUPERAR %s?"
 
-#: ui/profile_picker.gd:357
+#: ui/profile_picker.gd:367
 msgid "This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."
 msgstr "Isto devolve o jogo salvo à lista de mundos como estava. Nenhum item, peça ou relíquia é adicionado. Seu mundo atual não muda."
 
-#: ui/profile_picker.gd:358
+#: ui/profile_picker.gd:368
 msgid "Recover"
 msgstr "Recuperar"
 
-#: ui/profile_picker.gd:362
+#: ui/profile_picker.gd:372
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr "Não foi possível recuperar este jogo salvo. Seus arquivos continuam intactos."
 
-#: ui/profile_picker.gd:378
+#: ui/profile_picker.gd:388
 msgid "RENAME PROFILE"
 msgstr "RENOMEAR PERFIL"
 
-#: ui/profile_picker.gd:392
+#: ui/profile_picker.gd:402
 msgid "Save"
 msgstr "Salvar"
 
@@ -9759,6 +9775,34 @@ msgstr "BANCADA"
 #: ui/upgrades_screen.gd:329
 msgid "Not open yet. Keep playing."
 msgstr "Ainda não abriu. Continue jogando."
+
+#: ui/version_choice.gd:14
+msgid "Keep this version"
+msgstr "Manter esta versão"
+
+#: ui/version_choice.gd:16
+msgid "Open the backup"
+msgstr "Abrir a cópia"
+
+#: ui/version_choice.gd:17
+msgid "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles."
+msgstr "Este perfil foi jogado em dois computadores. Com qual versão você quer jogar? A outra fica como cópia em Perfis."
+
+#: ui/version_choice.gd:18
+msgid "Nothing is lost: the version you don't play stays as a backup here."
+msgstr "Nada se perde: a versão que você não jogar fica aqui como cópia."
+
+#: ui/version_choice.gd:19
+msgid "Two versions of %s"
+msgstr "Duas versões de %s"
+
+#: ui/version_choice.gd:32
+msgid "This computer"
+msgstr "Este computador"
+
+#: ui/version_choice.gd:32
+msgid "Steam Cloud"
+msgstr "Steam Cloud"
 
 #: ui/world_banner.gd:46 ui/world_banner.gd:136
 msgid "PLANET %d OF %d"
