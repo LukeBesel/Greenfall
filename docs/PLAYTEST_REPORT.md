@@ -17,8 +17,8 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
 
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
-- The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts) and 2 (closing).
-- Next: job 3 (speed), 4 (opening film) and 5 (play Planet 1 past the rocket repair).
+- The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
+- Next: job 0 (the real Windows build) on 3876a68a or newer, then 4 (opening film) and 5 (play Planet 1 past the rocket repair).
 
 ## Session 4, 22 December 2026 (late night): the loading screen fix
 
@@ -79,6 +79,25 @@ This computer never stood still on 76c06353 either (0 of 10). It has 12 processo
 | Continue brought it back | yes: same place, 14 m from the goal | yes: 47 cubes, 12 Parts, chest 14 / 17, area 11% clean, same place |
 
 As in session 3, I sent the close message that the X sends, from the pause menu. These were not mouse clicks.
+
+### Speed at 1920x1080
+
+One run each. **The charger dropped out during all four**, most in the late-game runs, so read these as low estimates. The Claude window covered the game while they ran.
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **18** | **11** | **15** | **11** |
+| Slowest 1% | 6 | 4 | 5 | 5 |
+| Longest frame, all while opening the map | 400 ms | 454 ms | 367 ms | 360 ms |
+| Memory, most seen | 3.3 GB | 3.7 GB | 3.7 GB | 3.8 GB |
+| Beside the biggest trash pile | 20 | 13 | none on the route | none on the route |
+| Graphics chip time per frame | 31 to 55 ms | 62 to 106 ms | 28 to 49 ms | 56 to 83 ms |
+| Load | 36.0 s | 37.2 s | 37.3 s | 35.8 s |
+| Charger connected | 19 of 21 checks | 16 of 21 | 10 of 20 | 13 of 21 |
+| Average FPS on 76c06353, charger always on | 18 | 10 | 14 | 10 |
+
+- About the same as 76c06353, on worse power. Still far below 60 FPS.
+- On Low the game now draws less: 1,025 draw calls on average against 1,233, and the graphics chip needs less time per frame.
 
 ## Session 3, 22 December 2026 (night): the lead's job list
 
