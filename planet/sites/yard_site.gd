@@ -35,7 +35,7 @@ var _bench_sign: Node3D  # [v6yard]
 var _roof_sign: Node3D
 ## Where the Air Scrubbers stand (site-local): a bank on the pad's east edge between the signal
 ## tower and the Locker, facing the yard. Three along the kerb first, then three in front of them.
-const SCRUBBER_AT := Vector3(9.55, 0, -5.2)
+const SCRUBBER_AT := Vector3(9.45, 0, -5.2)
 const SCRUBBER_STEP := Vector2(1.95, 1.6)  # a row further into the yard, the next unit along the kerb
 const SIGN_ON_BENCH := Vector3(-0.35, 1.84, -0.32)   # in the bench's "Upper": on the pegboard's top shelf
 const SIGN_ON_ROOF := Vector3(0.0, 2.55, 1.27)       # shack-local: on the roof's raised front edge
