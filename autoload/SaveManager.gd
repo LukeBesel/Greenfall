@@ -686,7 +686,10 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 	f.close()
 	# The compressed file reaches the disk at close(), which reports nothing: read it back. A write
 	# that did not land whole (disk full) must never replace the save that is there.
-	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	# The file's own length and end first: reading a cut file back can hand out the very bytes just written,
+	# still lying in freed memory (one cut write in four passed the comparison below).
+	var complete: bool = SteamCloud.complete_save(FileAccess.get_file_as_bytes(tmp))
+	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if complete else null
 	if back == null or back.get_length() != bytes.size() or back.get_buffer(bytes.size()) != bytes:
 		push_error("Save did not reach the disk whole, the last save is kept: %s" % tmp)
 		back = null

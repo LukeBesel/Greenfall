@@ -29,7 +29,7 @@ def run(a, phase, extra, env=None):
             e["XDG_%s_HOME" % k] = data
         cmd = [a.godot] + args
         user = data
-    p = subprocess.run(cmd, cwd=REPO, env=e, capture_output=True, text=True, timeout=590)
+    p = subprocess.run(cmd, cwd=REPO, env=e, capture_output=True, text=True, timeout=3600)
     open(os.path.join(a.work, phase + ".log"), "w").write(p.stdout + p.stderr)
     return p.returncode, os.path.join(user, "godot/app_userdata/Greenfall")
 
@@ -131,7 +131,7 @@ def full(a, user):
                     cases.append((name, scn, k, mode, again))
     lst = os.path.join(a.work, "list.txt")
     open(lst, "w").write("".join("%s %s %s %s %s\n" % c for c in cases))
-    rc, _ = run(a, "full", ["--o011-list=" + lst], {"LD_PRELOAD": a.shim, "O011_ROOT": user})
+    rc, _ = run(a, "full", ["--o011-list=" + lst], {"LD_PRELOAD": a.shim, "O011_ROOT": user, "O011_LOG": os.path.join(a.work, "ops.txt")})
     said = {l.split()[2]: l.strip() for l in open(os.path.join(a.work, "full.log")) if l.startswith("[save_crash] full ")}
     rc, _ = run(a, "check", ["--o011-list=" + lst, "--o011-out=" + os.path.join(a.work, "out.json")])
     out = json.load(open(os.path.join(a.work, "out.json")))

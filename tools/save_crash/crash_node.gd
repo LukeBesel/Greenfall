@@ -60,6 +60,14 @@ func _run() -> void:
 				OS.set_environment("O011_FAIL", "")
 				var again := w[4] == "1" and SaveManager.save_game(false)
 				print("[save_crash] full %s rc=%d told=%s again=%s failed=%s" % [line, rc, told, again, SaveManager.write_failed])
+		"cut":  # every write is cut in half (O011_FAIL=enospc from 1): how many were called whole?
+			var said := 0
+			for i: int in 400:
+				var d := {"n": i, "a": "x%d" % (i * 7919)}
+				for k: int in (i % 40) * (1 + (i >> 5)):  # up to some 13 KB, as profile.save, then a small world
+					d["k%d" % k] = hash(k * i)
+				said += int(SaveManager.write_dict(SaveManager.root_dir().path_join("cut.save"), d))
+			print("[save_crash] cut writes taken for whole: %d of 400" % said)
 		"check":
 			var out := {}
 			for line: String in FileAccess.get_file_as_string(_arg("list")).split("\n", false):
