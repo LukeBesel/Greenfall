@@ -100,7 +100,8 @@ func _play_step() -> bool:
 			continue
 		if not is_instance_valid(_lumi) or get_tree().paused or bool(_world.call("any_screen_open")):
 			continue
-		var to: Variant = _trail.call("trail_target", def)
+		var asked: Node = _trail if not DevHooks.has("chapter-shots") else (_trail.get("chapters") as Dictionary)[str(def["trail"])]
+		var to: Variant = asked.call("trail_target", def)  # the trail itself shows the rocket when it is far
 		if not to is Vector3:
 			continue
 		var site: int = int(_trail.call("trail_site", def))
