@@ -22699,6 +22699,42 @@ msgstr "[Î ƒôûñð ţĥé ôŕðéŕ ţô ðŕàîñ ţĥé ĥéàţ. Îţ �
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
 msgstr "[Ļîšţéñ, Ļûmî. Ŵàţéŕ, môvîñĝ ûñðéŕ ţĥé îçé. Ñôţ à ļàķé ýéţ, bûţ îţ'š çômîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.rime.hall
+msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
+msgstr "[Ôñçé à ýéàŕ ţĥéý šàţ ĥéŕé àñð ñôbôðý ţàļķéð àbôûţ ŵôŕķ. Ţĥéŕé îš ñô mémô àbôûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.hall
+msgid "This is the sky they came out to look at. It never sent anyone a bill."
+msgstr "[Ţĥîš îš ţĥé šķý ţĥéý çàmé ôûţ ţô ļôôķ àţ. Îţ ñévéŕ šéñţ àñýôñé à bîļļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.hall
+msgid "The door stays open. If anyone comes back, they will see the light from the ridge."
+msgstr "[Ţĥé ðôôŕ šţàýš ôþéñ. Îƒ àñýôñé çôméš bàçķ, ţĥéý ŵîļļ šéé ţĥé ļîĝĥţ ƒŕôm ţĥé ŕîðĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
+msgstr "[Ţĥéŕé. Ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. Î ĥàð àļmôšţ ƒôŕĝôţţéñ îţ mýšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
+msgstr "[Ýôû àšķéð mé évéŕý ñîĝĥţ, Ļûmî. Î àļŵàýš šàîð ţômôŕŕôŵ. Ţĥîš îš ţômôŕŕôŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "We can stay a while. Nobody is waiting, and it has a lot to say."
+msgstr "[Ŵé çàñ šţàý à ŵĥîļé. Ñôbôðý îš ŵàîţîñĝ, àñð îţ ĥàš à ļôţ ţô šàý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.light
+msgid "There. They think it is morning."
+msgstr "[Ţĥéŕé. Ţĥéý ţĥîñķ îţ îš môŕñîñĝ. ~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.light
+msgid "He did this every night for eleven years, so that something here would be green."
+msgstr "[Ĥé ðîð ţĥîš évéŕý ñîĝĥţ ƒôŕ éļévéñ ýéàŕš, šô ţĥàţ šôméţĥîñĝ ĥéŕé ŵôûļð bé ĝŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.light
+msgid "I said it was a long night, Lumi. I never said it was a bad one."
+msgstr "[Î šàîð îţ ŵàš à ļôñĝ ñîĝĥţ, Ļûmî. Î ñévéŕ šàîð îţ ŵàš à bàð ôñé. ~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
 msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
 msgstr "[Ţĥé þûmþ ĥôûšé îš ƒûļļ ôƒ šþàŕé Þàŕţš. À çŕéŵ ĥéŕé çàñ ķééþ ţĥé šþŕîñĝš çļéàŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -27737,8 +27773,8 @@ msgid "Light the lantern"
 msgstr "[Ļîĝĥţ ţĥé ļàñţéŕñ ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_lamp].desc
-msgid "A lantern stands on the ice near Glasshouse Ridge. Press E at it."
-msgstr "[À ļàñţéŕñ šţàñðš ôñ ţĥé îçé ñéàŕ Ĝļàššĥôûšé Ŕîðĝé. Þŕéšš É àţ îţ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "An old lantern stands on the ice. Press {interact} at it."
+msgstr "[Àñ ôļð ļàñţéŕñ šţàñðš ôñ ţĥé îçé. Þŕéšš {interact} àţ îţ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_lamp].hint
 msgid "Follow the marker out onto the ice. The lantern is at the near end of it."
@@ -27757,8 +27793,8 @@ msgid "The first glass bed"
 msgstr "[Ţĥé ƒîŕšţ ĝļàšš béð ~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_1].desc
-msgid "Press E at the lens to turn it. Send the light onto the bed."
-msgstr "[Þŕéšš É àţ ţĥé ļéñš ţô ţûŕñ îţ. Šéñð ţĥé ļîĝĥţ ôñţô ţĥé béð. ~~~~~~~~~~~~~~~~~~]"
+msgid "Press {interact} at the lens to turn it. Send the light onto the bed."
+msgstr "[Þŕéšš {interact} àţ ţĥé ļéñš ţô ţûŕñ îţ. Šéñð ţĥé ļîĝĥţ ôñţô ţĥé béð. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_1].hint
 msgid "The light leaves the lens where its brass hood points."
@@ -27857,8 +27893,8 @@ msgid "Move a lens"
 msgstr "[Môvé à ļéñš ~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_6].desc
-msgid "E lifts it, E sets it down. The light leaves away from you."
-msgstr "[É ļîƒţš îţ, É šéţš îţ ðôŵñ. Ţĥé ļîĝĥţ ļéàvéš àŵàý ƒŕôm ýôû. ~~~~~~~~~~~~~~~~~~]"
+msgid "{interact} lifts it and sets it down. The light leaves away from you."
+msgstr "[{interact} ļîƒţš îţ àñð šéţš îţ ðôŵñ. Ţĥé ļîĝĥţ ļéàvéš àŵàý ƒŕôm ýôû. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_6].hint
 msgid "Thaw the lens with the rope handle first. Then carry it to an empty stand."
@@ -27897,8 +27933,8 @@ msgid "The last lamp"
 msgstr "[Ţĥé ļàšţ ļàmþ ~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_dawn].desc
-msgid "It stands beside the glasshouse. Press E at it."
-msgstr "[Îţ šţàñðš béšîðé ţĥé ĝļàššĥôûšé. Þŕéšš É àţ îţ. ~~~~~~~~~~~~~]"
+msgid "It stands beside the glasshouse. Press {interact} at it."
+msgstr "[Îţ šţàñðš béšîðé ţĥé ĝļàššĥôûšé. Þŕéšš {interact} àţ îţ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_light_dawn].hint
 msgid "The glasshouse is at the far end of the last ice."
@@ -27953,8 +27989,8 @@ msgid "At Ferry Cut, by the ice. The ferry crew left them on a rack."
 msgstr "[Àţ Féŕŕý Çûţ, bý ţĥé îçé. Ţĥé ƒéŕŕý çŕéŵ ļéƒţ ţĥém ôñ à ŕàçķ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_skates].hint
-msgid "They hang on the rack at the edge of the ice. Press E there."
-msgstr "[Ţĥéý ĥàñĝ ôñ ţĥé ŕàçķ àţ ţĥé éðĝé ôƒ ţĥé îçé. Þŕéšš É ţĥéŕé. ~~~~~~~~~~~~~~~~~~]"
+msgid "They hang on the rack at the edge of the ice. Press {interact} there."
+msgstr "[Ţĥéý ĥàñĝ ôñ ţĥé ŕàçķ àţ ţĥé éðĝé ôƒ ţĥé îçé. Þŕéšš {interact} ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_skates].lines
 msgid "The ferry crew never owned a drill, Lumi. The log says they opened the lake on skates."
@@ -27973,8 +28009,8 @@ msgid "Go through each pair of poles. Push, then let the skates run."
 msgstr "[Ĝô ţĥŕôûĝĥ éàçĥ þàîŕ ôƒ þôļéš. Þûšĥ, ţĥéñ ļéţ ţĥé šķàţéš ŕûñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_1].hint
-msgid "Let the keys go and you glide on. Steer back to brake."
-msgstr "[Ļéţ ţĥé ķéýš ĝô àñð ýôû ĝļîðé ôñ. Šţééŕ bàçķ ţô bŕàķé. ~~~~~~~~~~~~~~~~]"
+msgid "Let go and you glide on. Steer the other way to brake."
+msgstr "[Ļéţ ĝô àñð ýôû ĝļîðé ôñ. Šţééŕ ţĥé ôţĥéŕ ŵàý ţô bŕàķé. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_1].lines
 msgid "The crew hung these so nobody lost the way in the dark. Take your time. I have plenty."
@@ -28093,8 +28129,8 @@ msgid "From shore to shore, with speed. The water follows behind you."
 msgstr "[Fŕôm šĥôŕé ţô šĥôŕé, ŵîţĥ šþééð. Ţĥé ŵàţéŕ ƒôļļôŵš béĥîñð ýôû. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_7].lines
-msgid "This is the last line in their log. Forty years ago nobody was left to skate it."
-msgstr "[Ţĥîš îš ţĥé ļàšţ ļîñé îñ ţĥéîŕ ļôĝ. Fôŕţý ýéàŕš àĝô ñôbôðý ŵàš ļéƒţ ţô šķàţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "This is the last line in their log. After it there was nobody left to skate one."
+msgstr "[Ţĥîš îš ţĥé ļàšţ ļîñé îñ ţĥéîŕ ļôĝ. Àƒţéŕ îţ ţĥéŕé ŵàš ñôbôðý ļéƒţ ţô šķàţé ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_lake_voice].text
 msgid "Sit down by the lake and listen"
@@ -28181,8 +28217,8 @@ msgid "Lay the footings"
 msgstr "[Ļàý ţĥé ƒôôţîñĝš ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_hall_1].desc
-msgid "Push a block with E. It slides until something stops it."
-msgstr "[Þûšĥ à bļôçķ ŵîţĥ É. Îţ šļîðéš ûñţîļ šôméţĥîñĝ šţôþš îţ. ~~~~~~~~~~~~~~~~~]"
+msgid "Push a block with {interact}. It slides until something stops it."
+msgstr "[Þûšĥ à bļôçķ ŵîţĥ {interact}. Îţ šļîðéš ûñţîļ šôméţĥîñĝ šţôþš îţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_hall_1].lines
 msgid "They had the blocks cut. Then the shuttle came early. We have time, Lumi."
@@ -28309,8 +28345,8 @@ msgid "Light five lamps"
 msgstr "[Ļîĝĥţ ƒîvé ļàmþš ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_hall_lamps].desc
-msgid "Walk in through the door and press E at each lamp."
-msgstr "[Ŵàļķ îñ ţĥŕôûĝĥ ţĥé ðôôŕ àñð þŕéšš É àţ éàçĥ ļàmþ. ~~~~~~~~~~~~~~~]"
+msgid "Walk in through the door and press {interact} at each lamp."
+msgstr "[Ŵàļķ îñ ţĥŕôûĝĥ ţĥé ðôôŕ àñð þŕéšš {interact} àţ éàçĥ ļàmþ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_hall_lamps].lines
 msgid "Everyone brought the lamp from their own door. Light them all, Lumi."
@@ -29627,3 +29663,83 @@ msgstr "[Îţ ŕàîñéð ôñ ţĥé ðàý ţĥéý þļàñţéð ţĥé mà
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "[Ţĥéý ķñéŵ ţĥéý ŵôûļð ñévéŕ šéé ţĥém ĝŕôŵñ. Ýôû ĥàvé, {name}. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/hall.json:notes[0].title
+msgid "To whoever cuts next"
+msgstr "[Ţô ŵĥôévéŕ çûţš ñéxţ ~~~~]"
+
+#: planet/planets/rime/tales/hall.json:notes[0].body
+msgid ""
+"Same size of block as every year. Do not trust the smooth side. It goes further than you think.\n"
+"\n"
+"If one ends up in the wrong place, leave it a while. Somebody may need it there.\n"
+"\n"
+"Marit"
+msgstr ""
+"[Šàmé šîžé ôƒ bļôçķ àš évéŕý ýéàŕ. Ðô ñôţ ţŕûšţ ţĥé šmôôţĥ šîðé. Îţ ĝôéš ƒûŕţĥéŕ ţĥàñ ýôû ţĥîñķ.\n"
+"\n"
+"Îƒ ôñé éñðš ûþ îñ ţĥé ŵŕôñĝ þļàçé, ļéàvé îţ à ŵĥîļé. Šômébôðý màý ñééð îţ ţĥéŕé.\n"
+"\n"
+"Màŕîţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/hall.json:notes[1].title
+msgid "Supper list"
+msgstr "[Šûþþéŕ ļîšţ ~]"
+
+#: planet/planets/rime/tales/hall.json:notes[1].body
+msgid ""
+"Soup: Tomas\n"
+"Bread: the winder house\n"
+"Lamps: everyone brings one\n"
+"Fiddle: Inger, three strings\n"
+"Speeches: none, please"
+msgstr ""
+"[Šôûþ: Ţômàš\n"
+"Bŕéàð: ţĥé ŵîñðéŕ ĥôûšé\n"
+"Ļàmþš: évéŕýôñé bŕîñĝš ôñé\n"
+"Fîððļé: Îñĝéŕ, ţĥŕéé šţŕîñĝš\n"
+"Šþééçĥéš: ñôñé, þļéàšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/hall.json:notes[2].title
+msgid "The shuttle is early"
+msgstr "[Ţĥé šĥûţţļé îš éàŕļý ~~~~]"
+
+#: planet/planets/rime/tales/hall.json:notes[2].body
+msgid ""
+"They moved the shuttle to Thursday. We asked for two more days. They said the seats were paid for.\n"
+"\n"
+"The roof was next. I left the keystone where it lay. It is a good one.\n"
+"\n"
+"Tomas"
+msgstr ""
+"[Ţĥéý môvéð ţĥé šĥûţţļé ţô Ţĥûŕšðàý. Ŵé àšķéð ƒôŕ ţŵô môŕé ðàýš. Ţĥéý šàîð ţĥé šéàţš ŵéŕé þàîð ƒôŕ.\n"
+"\n"
+"Ţĥé ŕôôƒ ŵàš ñéxţ. Î ļéƒţ ţĥé ķéýšţôñé ŵĥéŕé îţ ļàý. Îţ îš à ĝôôð ôñé.\n"
+"\n"
+"Ţômàš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/hall.json:guest_book
+msgid ""
+"Tomas Berg, Drill Camp. Made the soup.\n"
+"Marit, Derrick Nine. Cut the door.\n"
+"Inger, the winder house. Three strings are enough.\n"
+"Ole and Sanna, Thaw Springs. Slept in the hall. Cold. Would do it again.\n"
+"\n"
+"This year's page is ruled and empty. If you got the hall up without us, please use it.\n"
+"\n"
+"Lumi, Drill Camp. Finished the hall.\n"
+"\n"
+"And room for one more:\n"
+"______________________"
+msgstr ""
+"[Ţômàš Béŕĝ, Ðŕîļļ Çàmþ. Màðé ţĥé šôûþ.\n"
+"Màŕîţ, Ðéŕŕîçķ Ñîñé. Çûţ ţĥé ðôôŕ.\n"
+"Îñĝéŕ, ţĥé ŵîñðéŕ ĥôûšé. Ţĥŕéé šţŕîñĝš àŕé éñôûĝĥ.\n"
+"Ôļé àñð Šàññà, Ţĥàŵ Šþŕîñĝš. Šļéþţ îñ ţĥé ĥàļļ. Çôļð. Ŵôûļð ðô îţ àĝàîñ.\n"
+"\n"
+"Ţĥîš ýéàŕ'š þàĝé îš ŕûļéð àñð émþţý. Îƒ ýôû ĝôţ ţĥé ĥàļļ ûþ ŵîţĥôûţ ûš, þļéàšé ûšé îţ.\n"
+"\n"
+"Ļûmî, Ðŕîļļ Çàmþ. Fîñîšĥéð ţĥé ĥàļļ.\n"
+"\n"
+"Àñð ŕôôm ƒôŕ ôñé môŕé:\n"
+"______________________ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"

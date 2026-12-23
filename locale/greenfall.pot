@@ -22260,6 +22260,42 @@ msgstr ""
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
 msgstr ""
 
+#: data/story_arc.json:planets.rime.hall
+msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.hall
+msgid "This is the sky they came out to look at. It never sent anyone a bill."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.hall
+msgid "The door stays open. If anyone comes back, they will see the light from the ridge."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.lake_voice
+msgid "We can stay a while. Nobody is waiting, and it has a lot to say."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.light
+msgid "There. They think it is morning."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.light
+msgid "He did this every night for eleven years, so that something here would be green."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.light
+msgid "I said it was a long night, Lumi. I never said it was a bad one."
+msgstr ""
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
 msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
 msgstr ""
@@ -27267,7 +27303,7 @@ msgid "Light the lantern"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_lamp].desc
-msgid "A lantern stands on the ice near Glasshouse Ridge. Press E at it."
+msgid "An old lantern stands on the ice. Press {interact} at it."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_lamp].hint
@@ -27287,7 +27323,7 @@ msgid "The first glass bed"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_1].desc
-msgid "Press E at the lens to turn it. Send the light onto the bed."
+msgid "Press {interact} at the lens to turn it. Send the light onto the bed."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_1].hint
@@ -27387,7 +27423,7 @@ msgid "Move a lens"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_6].desc
-msgid "E lifts it, E sets it down. The light leaves away from you."
+msgid "{interact} lifts it and sets it down. The light leaves away from you."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_6].hint
@@ -27427,7 +27463,7 @@ msgid "The last lamp"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_dawn].desc
-msgid "It stands beside the glasshouse. Press E at it."
+msgid "It stands beside the glasshouse. Press {interact} at it."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_light_dawn].hint
@@ -27483,7 +27519,7 @@ msgid "At Ferry Cut, by the ice. The ferry crew left them on a rack."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_skates].hint
-msgid "They hang on the rack at the edge of the ice. Press E there."
+msgid "They hang on the rack at the edge of the ice. Press {interact} there."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_skates].lines
@@ -27503,7 +27539,7 @@ msgid "Go through each pair of poles. Push, then let the skates run."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_1].hint
-msgid "Let the keys go and you glide on. Steer back to brake."
+msgid "Let go and you glide on. Steer the other way to brake."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_1].lines
@@ -27623,7 +27659,7 @@ msgid "From shore to shore, with speed. The water follows behind you."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_7].lines
-msgid "This is the last line in their log. Forty years ago nobody was left to skate it."
+msgid "This is the last line in their log. After it there was nobody left to skate one."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_lake_voice].text
@@ -27711,7 +27747,7 @@ msgid "Lay the footings"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_hall_1].desc
-msgid "Push a block with E. It slides until something stops it."
+msgid "Push a block with {interact}. It slides until something stops it."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_hall_1].lines
@@ -27839,7 +27875,7 @@ msgid "Light five lamps"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_hall_lamps].desc
-msgid "Walk in through the door and press E at each lamp."
+msgid "Walk in through the door and press {interact} at each lamp."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_hall_lamps].lines
@@ -29156,4 +29192,58 @@ msgstr ""
 
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[0].title
+msgid "To whoever cuts next"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[0].body
+msgid ""
+"Same size of block as every year. Do not trust the smooth side. It goes further than you think.\n"
+"\n"
+"If one ends up in the wrong place, leave it a while. Somebody may need it there.\n"
+"\n"
+"Marit"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[1].title
+msgid "Supper list"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[1].body
+msgid ""
+"Soup: Tomas\n"
+"Bread: the winder house\n"
+"Lamps: everyone brings one\n"
+"Fiddle: Inger, three strings\n"
+"Speeches: none, please"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[2].title
+msgid "The shuttle is early"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:notes[2].body
+msgid ""
+"They moved the shuttle to Thursday. We asked for two more days. They said the seats were paid for.\n"
+"\n"
+"The roof was next. I left the keystone where it lay. It is a good one.\n"
+"\n"
+"Tomas"
+msgstr ""
+
+#: planet/planets/rime/tales/hall.json:guest_book
+msgid ""
+"Tomas Berg, Drill Camp. Made the soup.\n"
+"Marit, Derrick Nine. Cut the door.\n"
+"Inger, the winder house. Three strings are enough.\n"
+"Ole and Sanna, Thaw Springs. Slept in the hall. Cold. Would do it again.\n"
+"\n"
+"This year's page is ruled and empty. If you got the hall up without us, please use it.\n"
+"\n"
+"Lumi, Drill Camp. Finished the hall.\n"
+"\n"
+"And room for one more:\n"
+"______________________"
 msgstr ""

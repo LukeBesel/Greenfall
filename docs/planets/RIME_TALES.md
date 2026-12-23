@@ -31,6 +31,7 @@ cleaning and not waiting.
 - Text: English through `tr()`, plain and short. WREN is tired, kind and dry, few contractions, no "!".
   Lumi never speaks; Lumi, Juno and WREN are "he". Card `text` starts with a verb and fits the card
   (about 34 letters; `short` about 22), `desc` under 70 letters, a WREN line under 90.
+  A key is never named: write `{interact}`, not E (tests/test_keys_in_text.gd).
   Not used on Rime: station, outpost, cubes, credits, garbage.
 
 ## Running it
