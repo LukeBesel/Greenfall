@@ -837,7 +837,7 @@ func _use(e: Dictionary) -> void:
 	match str(d.get("trigger", "")):
 		"night":
 			if _night_amount() < 0.5:
-				EventBus.toast.emit(tr("The radio hisses quietly. Nothing up there is awake yet. Come back after dark.") if kind == "radio" \
+				EventBus.toast.emit(tr("The radio only hisses. Nobody up there is awake yet. Come back after dark.") if kind == "radio" \
 					else tr("Through the telescope: just a bright, dusty sky. Come back after dark."), "info")
 				Audio.play("click", 0.8, -8.0)
 				return
