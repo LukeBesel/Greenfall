@@ -354,8 +354,11 @@ static func _terrace(b: KitMesh.Builder, body: StaticBody3D, vs: VerdanceSite, s
 	var parasols: int = 0
 	var set_out: bool = false
 	for deep: float in [1.0, 5.2, 7.4]:
-		for side: float in [-0.3, 0.3]:
-			var p: Vector2 = c + along * width * side * (1.0 if deep < 2.0 else 1.5) + face * deep
+		# By the wall between two bays: a bay's door or window is in its middle.
+		var bays: int = roundi(width / CityView.BAY)
+		var seams: Array = [0.0, CityView.BAY] if bays % 2 == 0 else [-CityView.BAY * 0.5, CityView.BAY * 0.5]
+		for at_m: float in seams if deep < 2.0 else [-width * 0.45, width * 0.45]:
+			var p: Vector2 = c + along * at_m + face * deep
 			if not seat_free(vs, p, beds, ctx, doors, 0.95 if deep < 2.0 else 1.35):
 				continue
 			if deep > 2.0 and parasols >= 2:
