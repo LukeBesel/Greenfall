@@ -2117,7 +2117,7 @@ msgid "Dirty"
 msgstr ""
 
 #: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
-#: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:1028 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
@@ -2492,15 +2492,15 @@ msgid "Bales made"
 msgstr ""
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1087 ui/ending_stats.gd:39
 msgid "Robots built"
 msgstr ""
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1096 ui/ending_stats.gd:34
 msgid "Time played"
 msgstr ""
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:446
 msgid "Wishlist on Steam"
 msgstr ""
 
@@ -2925,11 +2925,6 @@ msgstr ""
 msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
 msgstr ""
 
-#: story/homecoming.gd:234 data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name
-#: data/radio.json:songs[homecoming].name
-msgid "Homecoming"
-msgstr ""
-
 #: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
 msgstr ""
@@ -3332,7 +3327,7 @@ msgstr ""
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:4026 ui/settings_panel.gd:975
+#: story/objectives.gd:4026 ui/settings_panel.gd:1003
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
@@ -4470,20 +4465,20 @@ msgstr ""
 msgid "%d:%02d h"
 msgstr ""
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Low"
 msgstr ""
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
-#: ui/settings_panel.gd:763
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
+#: ui/settings_panel.gd:791
 msgid "Medium"
 msgstr ""
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "High"
 msgstr ""
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Ultra"
 msgstr ""
 
@@ -5369,7 +5364,7 @@ msgstr ""
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:481 ui/fabricator_panel.gd:456
 #: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
-#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
+#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:249
 msgid "Cancel"
 msgstr ""
 
@@ -5426,7 +5421,7 @@ msgid "Base"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:449
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr ""
@@ -5441,7 +5436,7 @@ msgid "Watch the opening again"
 msgstr ""
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:100 ui/main_menu.gd:429 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr ""
 
@@ -5470,13 +5465,13 @@ msgstr ""
 msgid "Erase and start"
 msgstr ""
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:808 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:447
+#: ui/main_menu.gd:798 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr ""
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
-#: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/licenses_page.gd:47
+#: ui/profile_picker.gd:50 ui/settings_panel.gd:249 ui/world_picker.gd:53
 msgid "Back"
 msgstr ""
 
@@ -5510,7 +5505,7 @@ msgstr ""
 msgid "Fly"
 msgstr ""
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:433
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr ""
@@ -5843,14 +5838,14 @@ msgstr ""
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:873
+#: ui/settings_panel.gd:901
 msgid "On"
 msgstr ""
 
 #: ui/bench_bots.gd:707 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:873
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:901
 msgid "Off"
 msgstr ""
 
@@ -5880,7 +5875,7 @@ msgid "This base"
 msgstr ""
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1000
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1028
 #: ui/tunes_picker.gd:334 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr ""
@@ -6425,7 +6420,7 @@ msgstr ""
 msgid "Cleaning"
 msgstr ""
 
-#: ui/codex_screen.gd:1072 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1072 ui/ending_stats.gd:36
 msgid "Hexes restored"
 msgstr ""
 
@@ -6459,7 +6454,7 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr ""
 
-#: ui/codex_screen.gd:1082 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1082 ui/ending_stats.gd:40
 msgid "Plants grown"
 msgstr ""
 
@@ -6624,45 +6619,12 @@ msgstr ""
 msgid "Locked: %s"
 msgstr ""
 
-#: ui/credits_roll.gd:60
+#: ui/credits_roll.gd:14 ui/main_menu.gd:381
+msgid "One small robot. One very big cleanup."
+msgstr ""
+
+#: ui/credits_roll.gd:108
 msgid "Esc  Skip"
-msgstr ""
-
-#: ui/credits_roll.gd:121
-msgid "The Cradle is home."
-msgstr ""
-
-#: ui/credits_roll.gd:158
-msgid "MADE FROM TRASH, WITH CARE"
-msgstr ""
-
-#: ui/credits_roll.gd:159
-msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
-msgstr ""
-
-#: ui/credits_roll.gd:160 ui/main_menu.gd:863
-msgid "Music by Lucas"
-msgstr ""
-
-#: ui/credits_roll.gd:161
-msgid "Built with the Godot Engine."
-msgstr ""
-
-#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
-#: ui/credits_roll.gd:171
-msgid "MODELS AND TEXTURES FROM {source}"
-msgstr ""
-
-#: ui/credits_roll.gd:172
-msgid "Free for everyone to use (CC0). Thank you."
-msgstr ""
-
-#: ui/credits_roll.gd:179
-msgid "Thank you for playing."
-msgstr ""
-
-#: ui/credits_roll.gd:180
-msgid "Your crews are still tending the worlds below."
 msgstr ""
 
 #: ui/crew_board.gd:75 ui/crew_board.gd:113
@@ -6742,24 +6704,24 @@ msgstr ""
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr ""
 
-#: ui/ending_stats.gd:36
+#: ui/ending_stats.gd:37
 msgid "Trash cleaned"
 msgstr ""
 
-#: ui/ending_stats.gd:37
+#: ui/ending_stats.gd:38
 msgid "Cubes earned"
 msgstr ""
 
-#: ui/ending_stats.gd:40
+#: ui/ending_stats.gd:41
 msgid "Things found"
 msgstr ""
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:42
 msgid "Songs collected"
 msgstr ""
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:149
+#: ui/ending_stats.gd:150
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr ""
 
@@ -7511,7 +7473,7 @@ msgstr ""
 msgid "jump"
 msgstr ""
 
-#: ui/key_names.gd:14 ui/settings_panel.gd:247
+#: ui/key_names.gd:14 ui/settings_panel.gd:248
 msgid "Confirm"
 msgstr ""
 
@@ -7691,6 +7653,31 @@ msgstr ""
 
 #: ui/lens_overlay.gd:117
 msgid "Block repair · %d hexes left"
+msgstr ""
+
+#: ui/licenses_page.gd:36 ui/settings_panel.gd:750
+msgid "Licenses"
+msgstr ""
+
+#: ui/licenses_page.gd:150
+msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
+msgstr ""
+
+#: ui/licenses_page.gd:151
+msgid "Music by Lucas"
+msgstr ""
+
+#: ui/licenses_page.gd:152
+msgid "Built with the Godot Engine."
+msgstr ""
+
+#. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
+#: ui/licenses_page.gd:162
+msgid "MODELS AND TEXTURES FROM {source}"
+msgstr ""
+
+#: ui/licenses_page.gd:163
+msgid "Free for everyone to use (CC0). Thank you."
 msgstr ""
 
 #: ui/list_detail.gd:106
@@ -7997,43 +7984,39 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: ui/main_menu.gd:82 ui/settings_panel.gd:12
+#: ui/main_menu.gd:81 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr ""
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:82
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr ""
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:83
 msgid "Keep {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:84
+#: ui/main_menu.gd:83
 msgid "Use {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:382
-msgid "One small robot. One very big cleanup."
-msgstr ""
-
-#: ui/main_menu.gd:386
+#: ui/main_menu.gd:385
 msgid "DEMO  ·  the first district"
 msgstr ""
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:440
 msgid "Add new, rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:440
 msgid "Rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:441
 msgid "Profiles"
 msgstr ""
 
-#: ui/main_menu.gd:457
+#: ui/main_menu.gd:456
 msgid "Made with Godot"
 msgstr ""
 
@@ -8087,29 +8070,6 @@ msgstr ""
 
 #: ui/main_menu.gd:695
 msgid "Dec"
-msgstr ""
-
-#: ui/main_menu.gd:808
-msgid "Credits"
-msgstr ""
-
-#: ui/main_menu.gd:834
-msgid "CREDITS"
-msgstr ""
-
-#: ui/main_menu.gd:862
-msgid ""
-"[b][color=#%s]GREENFALL[/color][/b]\n"
-"Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
-"\n"
-msgstr ""
-
-#: ui/main_menu.gd:866
-msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
-msgstr ""
-
-#: ui/main_menu.gd:884
-msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 
 #: ui/objective_card.gd:266
@@ -8252,7 +8212,7 @@ msgstr ""
 msgid "Photo mode isn't available during a cinematic."
 msgstr ""
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:522
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:528
 msgid "Camera"
 msgstr ""
 
@@ -8260,7 +8220,7 @@ msgstr ""
 msgid "Mode"
 msgstr ""
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:530
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:536
 msgid "Field of view"
 msgstr ""
 
@@ -8806,357 +8766,369 @@ msgstr ""
 msgid "Accessibility"
 msgstr ""
 
-#: ui/settings_panel.gd:77
+#: ui/settings_panel.gd:78
 msgid "SETTINGS"
 msgstr ""
 
-#: ui/settings_panel.gd:80
+#: ui/settings_panel.gd:81
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr ""
 
-#: ui/settings_panel.gd:84 ui/system_map.gd:895
+#: ui/settings_panel.gd:85 ui/system_map.gd:895
 msgid "{ui_cancel}  back"
 msgstr ""
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Reset %s?"
 msgstr ""
 
-#: ui/settings_panel.gd:246
+#: ui/settings_panel.gd:247
 msgid "Changes are saved automatically."
 msgstr ""
 
-#: ui/settings_panel.gd:247
+#: ui/settings_panel.gd:248
 msgid "Reset to defaults"
 msgstr ""
 
-#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+#: ui/settings_panel.gd:343 ui/settings_panel.gd:446
 msgid "Master"
 msgstr ""
 
-#: ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: ui/settings_panel.gd:350 ui/settings_panel.gd:468
 msgid "Quality preset"
 msgstr ""
 
-#: ui/settings_panel.gd:345 ui/settings_panel.gd:479
+#: ui/settings_panel.gd:351 ui/settings_panel.gd:485
 msgid "Fullscreen"
 msgstr ""
 
-#: ui/settings_panel.gd:351
+#: ui/settings_panel.gd:357
 msgid "Look speed"
 msgstr ""
 
-#: ui/settings_panel.gd:361 ui/settings_panel.gd:724
+#: ui/settings_panel.gd:367 ui/settings_panel.gd:730
 msgid "System default"
 msgstr ""
 
-#: ui/settings_panel.gd:362 ui/settings_panel.gd:721 ui/settings_panel.gd:725
+#: ui/settings_panel.gd:368 ui/settings_panel.gd:727 ui/settings_panel.gd:731
 msgid "Language"
 msgstr ""
 
-#: ui/settings_panel.gd:367
+#: ui/settings_panel.gd:373
 msgid "More settings"
 msgstr ""
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Everything else"
 msgstr ""
 
-#: ui/settings_panel.gd:375
+#: ui/settings_panel.gd:381
 msgid "Graphics, controls, subtitles and accessibility."
 msgstr ""
 
-#: ui/settings_panel.gd:425
+#: ui/settings_panel.gd:431
 msgid "Sound effects"
 msgstr ""
 
-#: ui/settings_panel.gd:429
+#: ui/settings_panel.gd:435
 msgid "Reward sounds"
 msgstr ""
 
-#: ui/settings_panel.gd:433
+#: ui/settings_panel.gd:439
 msgid "Wind and animals"
 msgstr ""
 
-#: ui/settings_panel.gd:439
+#: ui/settings_panel.gd:445
 msgid "Volume"
 msgstr ""
 
-#: ui/settings_panel.gd:447 ui/settings_panel.gd:730
+#: ui/settings_panel.gd:453 ui/settings_panel.gd:736
 msgid "Interface"
 msgstr ""
 
-#: ui/settings_panel.gd:454
+#: ui/settings_panel.gd:460
 msgid "Rendering"
 msgstr ""
 
-#: ui/settings_panel.gd:455 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:461 ui/settings_panel.gd:467
 msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
 msgstr ""
 
-#: ui/settings_panel.gd:456
+#: ui/settings_panel.gd:462
 msgid "This renderer always uses the Low preset."
 msgstr ""
 
-#: ui/settings_panel.gd:458
+#: ui/settings_panel.gd:464
 msgid "Detected: %s for %s. "
 msgstr ""
 
-#: ui/settings_panel.gd:459
+#: ui/settings_panel.gd:465
 msgid "Your choice (hardware: %s). "
 msgstr ""
 
-#: ui/settings_panel.gd:467
+#: ui/settings_panel.gd:473
 msgid "Renderer"
 msgstr ""
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Standard"
 msgstr ""
 
-#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
+#: ui/settings_panel.gd:473 ui/settings_panel.gd:475
 msgid "Light"
 msgstr ""
 
-#: ui/settings_panel.gd:469
+#: ui/settings_panel.gd:475
 msgid "Light suits older integrated graphics. Restart the game to change it (now: %s)."
 msgstr ""
 
-#: ui/settings_panel.gd:475
+#: ui/settings_panel.gd:481
 msgid "Render scale"
 msgstr ""
 
-#: ui/settings_panel.gd:477
+#: ui/settings_panel.gd:483
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr ""
 
-#: ui/settings_panel.gd:478
+#: ui/settings_panel.gd:484
 msgid "Display"
 msgstr ""
 
-#: ui/settings_panel.gd:482
+#: ui/settings_panel.gd:488
 msgid "V-Sync"
 msgstr ""
 
-#: ui/settings_panel.gd:488 ui/settings_panel.gd:517
+#: ui/settings_panel.gd:494 ui/settings_panel.gd:523
 msgid "Bindings"
 msgstr ""
 
-#: ui/settings_panel.gd:491
+#: ui/settings_panel.gd:497
 msgid "ACTION   (select a binding to rebind it)"
 msgstr ""
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "KEYBOARD / MOUSE"
 msgstr ""
 
-#: ui/settings_panel.gd:494
+#: ui/settings_panel.gd:500
 msgid "CONTROLLER"
 msgstr ""
 
-#: ui/settings_panel.gd:510
+#: ui/settings_panel.gd:516
 msgid "Reset bindings"
 msgstr ""
 
-#: ui/settings_panel.gd:517
+#: ui/settings_panel.gd:523
 msgid "Restore every key and controller binding."
 msgstr ""
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:525
 msgid "Button prompts"
 msgstr ""
 
-#: ui/settings_panel.gd:521
+#: ui/settings_panel.gd:527
 msgid "Controller art: Automatic follows the connected pad."
 msgstr ""
 
-#: ui/settings_panel.gd:523
+#: ui/settings_panel.gd:529
 msgid "Mouse sensitivity"
 msgstr ""
 
-#: ui/settings_panel.gd:526
+#: ui/settings_panel.gd:532
 msgid "Stick look speed"
 msgstr ""
 
-#: ui/settings_panel.gd:529
+#: ui/settings_panel.gd:535
 msgid "Invert look Y"
 msgstr ""
 
-#: ui/settings_panel.gd:533
+#: ui/settings_panel.gd:539
 msgid "Mouse smoothing"
 msgstr ""
 
-#: ui/settings_panel.gd:534
+#: ui/settings_panel.gd:540
 msgid "Eases mouse look over a few frames."
 msgstr ""
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:541
 msgid "Scooping"
 msgstr ""
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Scoop button"
 msgstr ""
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Hold"
 msgstr ""
 
-#: ui/settings_panel.gd:536
+#: ui/settings_panel.gd:542
 msgid "Toggle"
 msgstr ""
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a button…"
 msgstr ""
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:583
 msgid "press a key…"
 msgstr ""
 
-#: ui/settings_panel.gd:587
+#: ui/settings_panel.gd:593
 msgid "Also: %s"
 msgstr ""
 
-#: ui/settings_panel.gd:609
+#: ui/settings_panel.gd:615
 msgid "Conflict: %s is used by both %s and %s."
 msgstr ""
 
-#: ui/settings_panel.gd:733
+#: ui/settings_panel.gd:739
 msgid "Show control hints"
 msgstr ""
 
-#: ui/settings_panel.gd:735
+#: ui/settings_panel.gd:741
 msgid "Lumi and Juno's chats"
 msgstr ""
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:742
 msgid "Now and then they share a thought. Just for fun."
 msgstr ""
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "HUD"
 msgstr ""
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgctxt "HUD mode"
 msgid "Full"
 msgstr ""
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Minimal"
 msgstr ""
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:743
 msgid "Hidden"
 msgstr ""
 
-#: ui/settings_panel.gd:738
+#: ui/settings_panel.gd:744
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr ""
 
 #: ui/settings_panel.gd:745
-msgid "Text"
+msgid "About"
+msgstr ""
+
+#: ui/settings_panel.gd:747
+msgid "Read"
 msgstr ""
 
 #: ui/settings_panel.gd:750
+msgid "Notices for the engine, fonts, models and textures."
+msgstr ""
+
+#: ui/settings_panel.gd:773
+msgid "Text"
+msgstr ""
+
+#: ui/settings_panel.gd:778
 msgid "Text size"
 msgstr ""
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:779
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:785
 msgid "Interface scale"
 msgstr ""
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:787
 msgid "Size of menus, HUD and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:760 ui/settings_panel.gd:761
+#: ui/settings_panel.gd:788 ui/settings_panel.gd:789
 msgid "Subtitles"
 msgstr ""
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:790
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr ""
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Subtitle size"
 msgstr ""
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Small"
 msgstr ""
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Large"
 msgstr ""
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:791
 msgid "Extra large"
 msgstr ""
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Subtitle backing"
 msgstr ""
 
-#: ui/settings_panel.gd:765 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:793 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr ""
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Soft"
 msgstr ""
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:793
 msgid "Solid"
 msgstr ""
 
-#: ui/settings_panel.gd:766
+#: ui/settings_panel.gd:794
 msgid "The dark band behind subtitle text."
 msgstr ""
 
-#: ui/settings_panel.gd:768
+#: ui/settings_panel.gd:796
 msgid "Colour"
 msgstr ""
 
-#: ui/settings_panel.gd:769
+#: ui/settings_panel.gd:797
 msgid "Colour-blind mode"
 msgstr ""
 
-#: ui/settings_panel.gd:770
+#: ui/settings_panel.gd:798
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr ""
 
-#: ui/settings_panel.gd:772
+#: ui/settings_panel.gd:800
 msgid "Motion"
 msgstr ""
 
-#: ui/settings_panel.gd:773
+#: ui/settings_panel.gd:801
 msgid "Reduced motion"
 msgstr ""
 
-#: ui/settings_panel.gd:774
+#: ui/settings_panel.gd:802
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr ""
 
-#: ui/settings_panel.gd:775
+#: ui/settings_panel.gd:803
 msgid "Camera shake"
 msgstr ""
 
-#: ui/settings_panel.gd:971
+#: ui/settings_panel.gd:999
 msgid "WREN"
 msgstr ""
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Next step"
 msgstr ""
 
-#: ui/settings_panel.gd:1000
+#: ui/settings_panel.gd:1028
 msgid "Can't / danger"
 msgstr ""
 
@@ -10372,6 +10344,10 @@ msgstr ""
 
 #: data/achievements.json:achievements[home_drive_6].desc
 msgid "Build the Mk VI Interplanetary drive."
+msgstr ""
+
+#: data/achievements.json:achievements[home_homecoming].name data/codex.json:homeward.homecoming.name data/radio.json:songs[homecoming].name
+msgid "Homecoming"
 msgstr ""
 
 #: data/achievements.json:achievements[home_homecoming].desc
