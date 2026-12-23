@@ -905,7 +905,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	o.world.objectives = o
 	yard.so = o.world.orbit
 	o.chain = PlanetSteps.objectives([], "ochre")
-	o.step = o.chain.size() - 1
+	o.step = o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("ochre_exit")
 	GameState.flags["objective_step"] = o.step
 	var survey := o.step
 	yard.site = 6

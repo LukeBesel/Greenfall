@@ -10,8 +10,9 @@ const STEP: String = "ochre_switch"
 const DUSK: float = 0.79        # the hour of the film (SkyDirector.time_of_day)
 const RUN_M: float = 5200.0     # the longest way along the roads, and a little more
 const RUN_S: float = 15.0
-const BEAM_M: float = 190.0
-const BEAM_R: float = 5.0
+const HIGH_M: float = 2700.0     # the camera at the end: the whole mine in the picture
+const BEAM_M: float = 260.0
+const BEAM_R: float = 6.0
 
 var line: OchreLampLine
 
@@ -100,22 +101,39 @@ func _evening(film: Cine, world: Node) -> Array:
 	return out
 
 
-## Low behind the tower, looking out along the depot's two roads.
+## From the yard past the tower, away from the silo and the roof: the mast on the left, the open pit behind it.
 func _frame_yard(cam: Camera3D) -> void:
-	var up: Vector3 = _tower.global_position.normalized()
-	var out: Vector3 = _roads_way(up)
-	cam.fov = 58.0
-	var from: Vector3 = _tower.global_position - out * 30.0 + up * 9.0
-	cam.look_at_from_position(from, _tower.global_position + out * 70.0 + up * 6.0, up)
-	cam.create_tween().tween_property(cam, "global_position", from + up * 5.0 - out * 4.0, 5.0).set_trans(Tween.TRANS_SINE)
+	var at: Vector3 = _tower.global_position
+	var up: Vector3 = at.normalized()
+	var out: Vector3 = (up - line.land.hub_dirs[0]).slide(up).normalized()
+	var side: Vector3 = out.cross(up)
+	cam.fov = 60.0
+	var from: Vector3 = at - out * 17.0 + side * 5.0 + up * 5.0
+	cam.look_at_from_position(from, at + out * 40.0 + side * 9.0 + up * 6.0, up)
+	cam.create_tween().tween_property(cam, "global_position", from + out * 2.5 + up * 0.8, 4.6).set_trans(Tween.TRANS_SINE)
 
 
-## Between the depot's roads, where most of the mine lies.
-func _roads_way(up: Vector3) -> Vector3:
+## The middle of the eight bases.
+func _middle() -> Vector3:
 	var sum := Vector3.ZERO
 	for d: Vector3 in line.land.hub_dirs:
-		sum += d.slide(up)
+		sum += d
 	return sum.normalized()
+
+
+## k 0: low over the depot, looking the way the roads go. k 1: high over the middle of the mine, straight down.
+func _frame_mine(cam: Camera3D, home: Vector3, mid: Vector3, k: float) -> void:
+	var ground_m: float = line.land.terrain.R
+	var e: float = smoothstep(0.0, 1.0, k)
+	var way: Vector3 = (mid - home).slide(home).normalized()
+	var start: Vector3 = (home * ground_m - way * 330.0).normalized()
+	var over: Vector3 = start.slerp(mid, e)
+	var ahead: Vector3 = (mid - over).slide(over)
+	ahead = ahead.normalized() if ahead.length() > 0.02 else way.slide(over).normalized()
+	var at: Vector3 = over * (ground_m + lerpf(300.0, HIGH_M, pow(e, 1.4)))
+	var look: Vector3 = (home * ground_m + way * 120.0).lerp(mid * ground_m * 0.4, e)
+	cam.fov = lerpf(56.0, 50.0, e)
+	cam.look_at_from_position(at, look, way.slide(over).normalized())
 
 
 func _show(film: Cine) -> void:
@@ -128,19 +146,14 @@ func _show(film: Cine) -> void:
 	_say(film, lines, 0)
 	if await film.hold(3.2):
 		return
-	# Up over the depot: the light runs out along the roads to the edge of the world.
-	var up: Vector3 = _tower.global_position.normalized()
-	var out: Vector3 = _roads_way(up)
-	var a: Vector3 = _tower.global_position - out * 260.0 + up * 240.0
-	var b: Vector3 = _tower.global_position + out * 420.0 + up * 1500.0
-	var look: Vector3 = _tower.global_position + out * 420.0
+	# Up over the depot and out until the whole mine lies below: the light runs out along the roads.
+	var home: Vector3 = _tower.global_position.normalized()
+	var mid: Vector3 = _middle()
 	var lit: Dictionary = {0: true}
 	var t: float = 0.0
 	while t < RUN_S:
 		var k: float = t / RUN_S
-		var rise: float = smoothstep(0.15, 1.0, k)
-		var at: Vector3 = a.lerp(b, rise)
-		film.cam.look_at_from_position(at, look.lerp(_tower.global_position + out * 1000.0, rise), out.slerp(up, 1.0 - rise * 0.7))
+		_frame_mine(film.cam, home, mid, k)
 		var run: float = lerpf(150.0, RUN_M, k * k * (3.0 - 2.0 * k) if k < 1.0 else 1.0)
 		line.set_wave(run)
 		for site: int in line.land.hub_dirs.size():
@@ -157,7 +170,7 @@ func _show(film: Cine) -> void:
 			_say(film, lines, 1)
 	Audio.play("fanfare", 1.0, -8.0)
 	_say(film, lines, 2)
-	await film.hold(4.5)
+	await film.hold(5.0)
 
 
 func _say(film: Cine, lines: Array, i: int) -> void:

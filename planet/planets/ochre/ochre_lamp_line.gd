@@ -372,7 +372,25 @@ func trail_site(def: Dictionary) -> int:
 	var k: int = next_lamp(def) if str(def.get("trail")) != "switch" else -1
 	if k >= 0 and _xf[k].origin.distance_to(pos) < 700.0:
 		return -1
-	return site
+	return _start_base(def, site)
+
+
+## The end of the road with a dark lamp near it: `from`, unless Lumi left the road half lit from there.
+func _start_base(def: Dictionary, from: int) -> int:
+	var r: int = _road_of(def)
+	if r < 0:
+		return from
+	var ends: Vector2i = roads[r]["ends"]
+	var other: int = ends.y if ends.x == from else ends.x
+	return other if _dark_gap(r, other) < _dark_gap(r, from) - 300.0 else from
+
+
+func _dark_gap(r: int, site: int) -> float:
+	var best: float = INF
+	for k: int in range(int(roads[r]["from"]), int(roads[r]["from"]) + int(roads[r]["n"])):
+		if _lit[k] == 0:
+			best = minf(best, _to_base(_xf[k].origin, site))
+	return best
 
 
 func trail_target(def: Dictionary) -> Variant:

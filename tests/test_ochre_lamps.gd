@@ -118,3 +118,13 @@ func test_the_light_runs_out_from_the_depot() -> void:
 		assert_between(line.base_wave(site), 200.0, 2500.0)
 	var first: int = line.roads[0]["from"]
 	assert_lt(line._wave[first], line._wave[first + int(line.roads[0]["n"]) - 1], "the first road leaves the depot")
+
+
+func test_a_half_lit_road_goes_on_from_its_dark_end() -> void:
+	var road: Dictionary = line.roads[0]
+	var ends: Vector2i = road["ends"]
+	var def := {"trail": "road", "key": road["key"], "from": ends.x}
+	assert_eq(line._start_base(def, ends.x), ends.x, "a dark road starts where the card says")
+	for i: int in int(road["n"]) - 1:
+		line._lit[int(road["from"]) + i] = 1
+	assert_eq(line._start_base(def, ends.x), ends.y)

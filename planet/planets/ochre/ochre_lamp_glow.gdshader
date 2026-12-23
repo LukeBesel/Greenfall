@@ -14,7 +14,7 @@ varying float v_on;
 void vertex() {
 	vec3 at = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	float far_m = distance(at, CAMERA_POSITION_WORLD);
-	float size = 1.0 + 0.25 * full + far_m * 0.0042;
+	float size = 1.0 + 0.25 * full + min(far_m * 0.008, 12.0);
 	v_on = wave_m < 0.0 ? 1.0 : 1.0 - smoothstep(wave_m - 60.0, wave_m, INSTANCE_CUSTOM.x);
 	// The newest lamps of the wave flare a little.
 	float front = wave_m < 0.0 ? 0.0 : smoothstep(wave_m - 260.0, wave_m - 60.0, INSTANCE_CUSTOM.x) * v_on;
@@ -28,6 +28,6 @@ void fragment() {
 	float core = 1.0 - smoothstep(0.05, 0.2, r);
 	float halo = pow(max(0.0, 1.0 - r), 2.6);
 	float a = core + halo * mix(0.35, 0.75, dark) * (1.0 + 0.3 * full);
-	ALBEDO = mix(warm, vec3(1.0, 0.93, 0.76), core) * mix(1.6, 2.6, core);
+	ALBEDO = mix(warm, vec3(1.0, 0.86, 0.6), core) * mix(1.6, 2.6, core);
 	ALPHA = clamp(a, 0.0, 1.0) * v_on;
 }

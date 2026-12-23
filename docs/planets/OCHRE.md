@@ -424,10 +424,12 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 40 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
 | 41 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
 | 42 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
-| 43 | 9. The road home | `ochre_road_truck` | Light the road to Truck Stop OH-7 | the next dark lamp, or the rocket | The longest road on Ochre. It starts at the depot. | The longest road of all, Lumi. Sam says to bring a song for this one. |
-| 44 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Take the rocket there. | The truck stop. Say good night to the lizard, he wrote. So it was here all along. |
-| 45 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
-| 46 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
+| 43 | 9. The road home | `ochre_road_truck_half` | Light half the road to OH-7 | the next dark lamp, or the rocket | The longest road on Ochre. It starts at the depot. | The longest road of all, Lumi. Sam says to bring a song for this one. |
+| 44 | 9. The road home | `ochre_road_truck` | Light the road to Truck Stop OH-7 | the next dark lamp, or the rocket | On from the halfway lamp. Follow the marker. | Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote. |
+| 45 | 9. The road home | `ochre_road_far_half` | Light half the road to Mirror Field | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Take the rocket there. | The truck stop. Say good night to the lizard, he wrote. So it was here all along. |
+| 46 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | The second half runs down to the mirrors. Follow the marker. | He wrote about rain in this one. It rained here once. He drew a star next to it. |
+| 47 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
+| 48 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
 
 Planet-% steps show the engine's own title on the card ("Clean 5% of base areas").
 
@@ -446,7 +448,8 @@ and every base answers with a light that stays.
   `OchreHinterProps` kind `lamp`.
 - A step with `"trail"` in route.json is done by this node (`PlanetSteps.trail`): `lamp`, `road` (its `key` is
   the road, `ochre_road_<base>_<base>`, counted in lamps) or `switch`. `from` is the base to fly to when Lumi is
-  far from the road. `target` is the road's lamp count: if the globe's seed, the bases or `EVERY` change, run the
+  far from the road. `target` is the road's lamp count (the two
+  longest roads are asked for in halves): if the globe's seed, the bases or `EVERY` change, run the
   check below, which prints both numbers.
 - Saved: `GameState.flags.ochre_lamps` (a digit a lamp) and `ochre_line_lit`.
 - Check and pictures: `godot --headless --path . -- --fresh --save-dir=lamps --planet-start=ochre

@@ -81,7 +81,11 @@ func _throw(w: Node, steps: Objectives, tower: SignalTower) -> void:
 		line._store(r)
 	line._show_glow()
 	_to_step(steps, OchreLampSwitch.STEP)
-	await get_tree().create_timer(2.0).timeout
+	var wren: Wren = w.get("wren") as Wren
+	for i: int in 60:  # the landing's banner and lines first
+		await get_tree().create_timer(1.0).timeout
+		if wren.queued() == 0 and i > 12:
+			break
 	_say("the card asks for the switch", str(steps.current().get("id")) == OchreLampSwitch.STEP)
 	var to: Dictionary = steps.step_target(steps.current())
 	_say("the marker stands on the tower", to.get("pos") is Vector3 and (to["pos"] as Vector3).distance_to(tower.global_position) < 0.5)

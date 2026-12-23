@@ -405,18 +405,20 @@ func test_every_later_base_gets_a_crew_of_its_own() -> void:
 		assert_true(steps.any(func(s: Dictionary) -> bool: return s["do"] == "robot" and int(s["count"]) >= 1), "%s hires a robot" % e["name"])
 
 
-## The lamp roads (planet/planets/ochre/ochre_lamp_line.gd): every one of the eight is asked for once,
-## from a base it touches, and only after the base it starts from is lit or can be flown to.
-func test_every_lamp_road_is_asked_for_once() -> void:
-	var asked: Array = _own_steps().filter(func(d: Dictionary) -> bool: return d.get("trail") == "road")
-	assert_eq(asked.size(), 8)
-	var keys: Dictionary = {}
+## The lamp roads (planet/planets/ochre/ochre_lamp_line.gd): the card asks for each of the eight, from a
+## base it touches, and for the two longest in halves.
+func test_every_lamp_road_is_asked_for() -> void:
+	var lamps: Dictionary = {}
 	var pairs: Array = [[0, 7], [7, 2], [2, 6], [6, 1], [6, 3], [0, 5], [5, 4], [4, 7]]
-	for d: Dictionary in asked:
+	for d: Dictionary in _own_steps():
+		if d.get("trail") != "road":
+			continue
 		var key: String = str(d["key"])
-		assert_false(keys.has(key), "%s once" % key)
-		keys[key] = true
+		assert_gt(float(d["target"]), float(lamps.get(key, 0.0)), "%s: more than the step before it" % d["id"])
+		assert_lte(float(d["target"]) - float(lamps.get(key, 0.0)), 45.0, "%s: not a longer walk than this in one go" % d["id"])
+		lamps[key] = float(d["target"])
 		var ends := [int(key.get_slice("_", 2)), int(key.get_slice("_", 3))]
 		assert_has(pairs, ends, "%s is one of the land's haul roads" % key)
 		assert_has(ends, int(d["from"]), "%s starts at one of its own bases" % key)
-	assert_eq(int(asked.reduce(func(sum: float, d: Dictionary) -> float: return sum + float(d["target"]), 0.0)), 332, "every lamp on Ochre")
+	assert_eq(lamps.size(), 8)
+	assert_eq(int(lamps.values().reduce(func(sum: float, n: float) -> float: return sum + n, 0.0)), 332, "every lamp on Ochre")
