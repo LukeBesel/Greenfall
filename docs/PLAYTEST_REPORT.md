@@ -30,7 +30,6 @@ What the chip spends its time on: b5526428 from source, start yard, one thing sw
 | Part of the picture | ms a frame |
 |---|---|
 | The whole 3D picture | 18.0 |
-| Drawing solid things twice, depth first | 10.1 |
 | Start town | 7.9 |
 | Sky and lights changing every frame (one pair only) | 7.1 |
 | Trash lying about (one pair only), of it the far ring 6.3 | 6.8 |
@@ -39,6 +38,8 @@ What the chip spends its time on: b5526428 from source, start yard, one thing sw
 | Light and shade on surfaces | 3.9 |
 | Light from the sky | 3.8 |
 | Sky behind it all | 2.8 |
+
+**Correction, 16:05:** an earlier version of this table had "drawing solid things twice, depth first, 10.1 ms". That number was wrong: switching the depth pass off in a running game leaves solid things out of the picture. It gets measured again with the setting off from the start.
 
 No gain to be seen from sun shadow, FXAA, fog, decals, lamps, particles and near trash. **Not measured yet:** scripts one by one, d3d12 and opengl3 (d3d12 starts, but its first load took 151 s against 45 s and the run ended before a result), before and after PRs 260 and 262, 1920x1080, many robots. The full list with its conditions is `docs/playtest/fps_costs.md` on `team/playtest-fps`.
 
