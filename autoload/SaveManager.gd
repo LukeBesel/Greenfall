@@ -36,7 +36,7 @@ func _ready() -> void:
 	var unit_tests: bool = " ".join(OS.get_cmdline_args()).contains("gut_cmdln")
 	if not unit_tests and (dev_dir != "" or not ("--fresh" in ua or "--nosave" in ua)):  # dev runs and tests leave the player's saves alone
 		import_flat_tree(old_flat_root(), root_dir())  # [v6flat] old flat-world saves, once (before the profile choice: it may come along)
-		heal_profiles()
+		restore_profiles()
 	profile_slot = read_profile_choice()
 	DirAccess.make_dir_recursive_absolute(save_dir())
 	import_demo_save()  # [steam]
@@ -138,7 +138,7 @@ func set_profile(n: int) -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("profiles", "current", profile_slot)
 	DirAccess.make_dir_recursive_absolute(root_dir())
-	cf.save(root_dir().path_join(PROFILES_CFG))
+	Settings.write_cfg(cf, root_dir().path_join(PROFILES_CFG))
 
 
 ## [worlds2] Erase every save of profile n (its worlds and profile.save), locally and in the cloud.
@@ -192,8 +192,11 @@ static func import_demo_tree(src_root: String, dst_root: String) -> void:
 	if not DirAccess.dir_exists_absolute(src_dir):
 		return
 	DirAccess.make_dir_recursive_absolute(dst_root.path_join("p1"))
+	var gone := erased_record(dst_root.path_join("p1"))
 	for nm: String in DirAccess.get_files_at(src_dir):
 		var dst: String = dst_root.path_join("p1").path_join(nm)  # [worlds2] into the first profile
+		if gone.has(nm) and _stamp_of(src_dir.path_join(nm)) <= float(gone[nm]):
+			continue  # erased here on purpose since (Delete takes the .demo_imported mark with it)
 		if nm.ends_with(".save") and not FileAccess.file_exists(dst) and not FileAccess.file_exists(dst + ".demo_imported"):
 			DirAccess.copy_absolute(src_dir.path_join(nm), dst)
 			FileAccess.open(dst + ".demo_imported", FileAccess.WRITE)
@@ -260,6 +263,57 @@ static func import_flat_tree(src_root: String, dst_root: String) -> int:
 	if not copied.is_empty():
 		print("[save] imported %d old flat-world saves into %s: %s" % [copied.size(), dst_root, ", ".join(copied)])
 	return copied.size()
+
+
+## Saves put back from their backup at this start: load_game tells the player.
+var _from_backup: PackedStringArray = []
+
+
+## Before anything reads a save: the start and the title.
+func restore_profiles() -> void:
+	for n: int in range(1, PROFILES + 1):
+		_from_backup.append_array(restore_missing(profile_dir(n)))
+
+
+## A world whose own file is gone (removed by a virus scanner or by hand, or by a game cut off between
+## the renames of keep_this_game) while a whole copy lies beside it: the title called that profile
+## empty, and PLAY started a new game over the backup. The newest copy, the backup or a side copy, is
+## copied back, unless the player erased that game (erased.save). Returns the saves put back.
+static func restore_missing(dir: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	if not DirAccess.dir_exists_absolute(dir):
+		return out
+	var best: Dictionary = {}  # save path -> [copy, its stamp]
+	for nm: String in DirAccess.get_files_at(dir):
+		var at := nm.find(".save")
+		if not nm.begins_with("slot_") or at < 0:
+			continue
+		var main := nm.left(at + 5)
+		var ext := nm.substr(at + 5)
+		if ext != BACKUP_EXT and (not ext.begins_with(OTHER_EXT) or ext.ends_with(".tmp") or ext.ends_with(BACKUP_EXT)):
+			continue
+		var path := dir.path_join(main)
+		if FileAccess.file_exists(path + ".tmp") or FileAccess.file_exists(path) or main == "slot_%d.save" % CradleMode.LEGACY_CHALLENGE_SLOT:
+			continue
+		var d := read_dict(dir.path_join(nm))
+		if d.is_empty() or not well_formed(d):
+			continue
+		var stamp := float(d["saved_unix"]) if _number(d.get("saved_unix")) else 0.0
+		var gone := erased_at(dir, main)
+		if gone > 0.0 and stamp <= gone:
+			continue
+		if not best.has(path) or stamp > float(best[path][1]):
+			best[path] = [dir.path_join(nm), stamp]
+	for path: String in best:
+		if FileAccess.file_exists(path):  # another window was between its two renames
+			continue
+		var copy := str(best[path][0])
+		if DirAccess.copy_absolute(copy, path) == OK and md5_of(path) == md5_of(copy):
+			out.append(path)
+			push_warning("[save] %s was gone: %s is the save again" % [path, copy.get_file()])
+		else:
+			DirAccess.remove_absolute(path)
+	return out
 
 
 static func _save_files(dir: String) -> Array[String]:
@@ -808,11 +862,15 @@ func load_game() -> bool:
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
 	if damaged:
 		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
-			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
+			else tr("A save file was damaged, so the save before it was loaded. The damaged file is kept.")
 		_notice_wait = NOTICE_DELAY
 	if d.is_empty():
 		saw_none(path)
 		return false
+	if _from_backup.has(path):
+		_from_backup.remove_at(_from_backup.find(path))
+		damage_notice = tr("A save file was missing. The copy saved before it was loaded.")
+		_notice_wait = NOTICE_DELAY
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
 		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
 		# and its next save would drop the rest for good. The newer file stays next to the slot.
@@ -820,6 +878,9 @@ func load_game() -> bool:
 		if not FileAccess.file_exists(newer):
 			DirAccess.copy_absolute(path, newer)
 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
+		if damage_notice == "":
+			damage_notice = tr("This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.")
+			_notice_wait = NOTICE_DELAY
 	GameState.from_dict(migrate(d))
 	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
 	# apply the other half of every settlement only one of them recorded. Before the shared Parts
@@ -908,53 +969,6 @@ static func record_erased(dir: String, names: Array, newest: float = 0.0) -> voi
 ## damaged file). <name>.broken is an unreadable file moved out of the way by load_game.
 const BACKUP_EXT: String = ".bak"
 const BROKEN_EXT: String = ".broken"
-
-
-## Before anything reads a save (the start, the title): see heal_lone_backups.
-func heal_profiles() -> void:
-	for n: int in range(1, PROFILES + 1):
-		heal_lone_backups(profile_dir(n))
-
-
-## A world whose save file is gone while its backup is whole looks like an empty slot everywhere, and
-## a new game there deletes the backup. The newest copy (the backup, or a side copy of keep_this_game
-## cut off between its renames) goes back to the save's name, unless it is what is left of a game
-## erased on purpose (ERASED_FILE). Returns how many came back.
-static func heal_lone_backups(dir: String) -> int:
-	if not DirAccess.dir_exists_absolute(dir):
-		return 0
-	var best: Dictionary = {}  # save path -> [copy, its stamp]
-	for nm: String in DirAccess.get_files_at(dir):
-		var at := nm.find(".save")
-		if not nm.begins_with("slot_") or at < 0:
-			continue
-		var main := nm.left(at + 5)
-		var ext := nm.substr(at + 5)
-		if ext != BACKUP_EXT and (not ext.begins_with(OTHER_EXT) or ext.ends_with(".tmp") or ext.ends_with(BACKUP_EXT)):
-			continue
-		var path := dir.path_join(main)
-		if FileAccess.file_exists(path + ".tmp") or FileAccess.file_exists(path) or main == "slot_%d.save" % CradleMode.LEGACY_CHALLENGE_SLOT:
-			continue
-		var d := read_dict(dir.path_join(nm))
-		if d.is_empty() or not well_formed(d):
-			continue
-		var stamp := float(d["saved_unix"]) if _number(d.get("saved_unix")) else 0.0
-		var gone := erased_at(dir, main)
-		if gone > 0.0 and stamp <= gone:
-			continue
-		if not best.has(path) or stamp > float(best[path][1]):
-			best[path] = [dir.path_join(nm), stamp]
-	var n := 0
-	for path: String in best:
-		if FileAccess.file_exists(path):  # another window was between its two renames
-			continue
-		var copy := str(best[path][0])
-		if DirAccess.copy_absolute(copy, path) == OK and md5_of(path) == md5_of(copy):
-			n += 1
-			push_warning("[save] %s was gone: %s is the save again" % [path, copy.get_file()])
-		else:
-			DirAccess.remove_absolute(path)
-	return n
 
 
 ## [O126] Moves an unreadable file out of the way as <save>.broken, or <save>.broken.2, .3, ...

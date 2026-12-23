@@ -41,7 +41,7 @@ static func reason_text(id: String) -> String:
 		return TranslationServer.translate(why)
 	if not GameState.can_afford_all(Glim.next_cost(id)):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
+		return TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit()
 	return ""
 
 

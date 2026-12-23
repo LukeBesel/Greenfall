@@ -29,9 +29,11 @@ func _ready() -> void:
 		b.pressed.connect(activate.bind(step))
 		buttons.append(b)
 		add_child(b)
+	Settings.input_device_changed.connect(func(_pad: bool) -> void: _tips())
 
 
 func sync(deck: Node, interactive: bool) -> void:
+	var was := [latched, scratched]
 	latched = bool(deck.listening_paused)
 	scratched = deck.scratch_busy()
 	var can_step := not scratched and not Tunes.adjacent(deck.current(), 1).is_empty()
@@ -41,8 +43,15 @@ func sync(deck: Node, interactive: bool) -> void:
 		b.disabled = i != 1 and not can_step
 		b.focus_mode = FOCUS_ALL if interactive else FOCUS_NONE
 		b.accessibility_name = labels[i]
-		b.tooltip_text = labels[i] + "  " + keys[i]
-		b.queue_redraw()
+		if was != [latched, scratched]:  # a hover, focus or disabled change draws itself
+			b.queue_redraw()
+	_tips()
+
+
+## The keys [ \\ ] are for a keyboard: a controller presses the button it stands on.
+func _tips() -> void:
+	for i in buttons.size():
+		buttons[i].tooltip_text = buttons[i].accessibility_name + ("" if Settings.last_input_pad else "  " + keys[i])
 
 
 func key_step(event: InputEvent) -> int:

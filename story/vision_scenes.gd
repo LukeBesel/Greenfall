@@ -1,6 +1,6 @@
 class_name VisionScenes
 extends RefCounted
-## The five visions the old TVs show (story/vision_player.gd plays them): small 3D sets of
+## The five visions the old TVs of Verdance show (story/vision_player.gd plays them): small 3D sets of
 ## Verdance as it was, oldest first. Each is built in short steps while the static plays, moves by
 ## its own clock (tick(t) sets everything for second t, so any moment can be looked at), and is
 ## freed when the static takes it back. Sizes are metres; nothing here touches the real planet.
@@ -16,11 +16,28 @@ static func make(kind: String) -> Stage:
 		"birds": return Birds.new()
 		"town": return Town.new()
 		"leaving": return Leaving.new()
-	return null
+	var own: GDScript = own_script(kind)
+	return own.make() if own else null
+
+
+## The later planets' visions have a file each, story/visions/<scene>.gd:
+##   static func make() -> VisionScenes.Stage
+##   static func files() -> PackedStringArray     everything it loads
+##   const BEDS: Array                            its sounds, as StorySfx.VISION_BEDS has them
+##   static func bed(id: String, rng: RandomNumberGenerator) -> AudioStreamWAV
+##       makes one of them on a worker thread; null for one StorySfx already knows
+static func own_script(kind: String) -> GDScript:
+	var path: String = "res://story/visions/%s.gd" % kind
+	return load(path) as GDScript if ResourceLoader.exists(path) else null
 
 
 ## What a vision reads from disk, for the loader threads to fetch while Lumi walks up to the set.
 static func files(kind: String) -> PackedStringArray:
+	var own: GDScript = own_script(kind)
+	if own:
+		var l: PackedStringArray = own.files()
+		l.append("res://art/shaders/vision_crt.gdshader")
+		return l
 	var out := PackedStringArray([VisionKit.FROND, VisionKit.BEAST, VisionKit.SKY, VisionKit.SHAFT, "res://art/shaders/vision_crt.gdshader"])
 	var tex: Array = {"sea": ["damp_sand"], "ferns": ["leafy_grass"], "birds": ["leafy_grass"], "town": ["concrete_pavement", "concrete_wall_008", "dirt"], "leaving": ["concrete_pavement", "concrete_wall_008"]}.get(kind, [])
 	for t: String in tex:
@@ -124,6 +141,7 @@ class Stage extends Node3D:
 class Sea extends Stage:
 	const TOP := 24.0
 	const WATER := Color(0.075, 0.34, 0.36)
+	const STONES: Array = [[-4.6, -8.2, 1.5], [-6.1, -9.4, 0.9], [-3.1, -7.3, 0.55], [5.2, -11.5, 1.2], [6.6, -12.6, 1.9], [3.9, -10.6, 0.5], [-0.6, -17.5, 0.8], [0.6, -18.4, 1.3], [-13.0, -22.0, 2.4], [13.0, -27.0, 2.8], [-6.0, -34.0, 2.2]]
 	var _giants: Array[Dictionary] = []
 	var _shoal: MultiMeshInstance3D
 	var _fish: Array[Vector4] = []
@@ -143,12 +161,12 @@ class Sea extends Stage:
 		return 1.1 * sin(x * 0.07 + 0.6) * cos(z * 0.06) + 0.45 * sin(x * 0.21 + z * 0.13) + 0.09 * sin(z * 1.7 + sin(x * 0.4) * 1.5 + x * 0.3)
 
 	func steps() -> Array[Callable]:
-		return [_sand, _surface, _kelp, _giant_mesh, _small, _rays]
+		return [_sand, _stones, _surface, _kelp, _giant_mesh, _small, _rays]
 
 	func _sand() -> void:
 		var m := VisionKit.mat(VisionKit.GROUND, {
-			"tex": AssetLib.tex("damp_sand", "diff"), "nrm": AssetLib.tex("damp_sand", "nor_gl"), "tex_m": 5.0, "tint": Color(0.4, 0.66, 0.72), "tint_b": Color(0.24, 0.46, 0.52),
-			"caustics": 2.6, "steep_at": 0.2, "patch_m": 9.0})
+			"tex": AssetLib.tex("damp_sand", "diff"), "nrm": AssetLib.tex("damp_sand", "nor_gl"), "tex_m": 5.0, "tint": Color(0.35, 0.6, 0.66), "tint_b": Color(0.19, 0.38, 0.44),
+			"caustics": 2.0, "steep_at": 0.2, "patch_m": 9.0})
 		add_child(VisionKit.node(VisionKit.ground(150.0, 74, _floor, Vector2(0, -45)), m))
 		var q := PlaneMesh.new()  # the floor goes on into the dark, under the swells
 		q.size = Vector2(900, 900)
@@ -163,6 +181,17 @@ class Sea extends Stage:
 		fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		fm.albedo_color = WATER
 		add_child(VisionKit.node(far, fm))
+
+	## Worn stones half in the sand, the nearest ones low in the picture's corners.
+	func _stones() -> void:
+		var s := VisionKit.Soup.new()
+		s.loft([[Vector3(0, -0.1, -1.0), 0.25, 0.2], [Vector3(0.05, 0.0, -0.7), 0.72, 0.5], [Vector3(-0.08, 0.06, -0.1), 0.95, 0.72], [Vector3(0.1, 0.0, 0.5), 0.75, 0.5], [Vector3(0, -0.1, 0.95), 0.25, 0.2]],
+			Vector3.RIGHT, 12, Vector2.ZERO, Vector2.ZERO, 0.0)
+		var xfs: Array[Transform3D] = []
+		for p: Array in STONES:  # [x, z, size]
+			xfs.append(Transform3D(Basis(Vector3.UP, float(p[0]) * 2.3).scaled(Vector3(1.0, 0.75, 1.1) * float(p[2])), Vector3(p[0], _floor(p[0], p[1]) - 0.12 * float(p[2]), p[1])))
+		add_child(VisionKit.many(s.mesh(), VisionKit.mat(VisionKit.GROUND, {"tex": AssetLib.tex("damp_sand", "diff"), "nrm": AssetLib.tex("damp_sand", "nor_gl"), "tex_m": 1.7, "tint": Color(0.23, 0.37, 0.37), "tint_b": Color(0.14, 0.26, 0.22),
+			"caustics": 1.6, "steep": Color(0.05, 0.1, 0.1), "steep_at": 0.35, "patch_m": 1.2}), xfs))
 
 	func _surface() -> void:
 		var q := PlaneMesh.new()
@@ -190,7 +219,11 @@ class Sea extends Stage:
 			var z: float = r(-58, 1)
 			if sin(x * 0.23) * cos(z * 0.19 + 1.0) < -0.1:
 				continue
-			gx.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3(1, 1.3, 1) * r(0.5, 1.2)), Vector3(x, _floor(x, z) - 0.05, z)))
+			if i % 3 == 0:  # a third of it grows in the lee of the stones
+				var by: Array = STONES[floori(i / 3.0) % STONES.size()]
+				x = float(by[0]) + r(-1.5, 1.5) * float(by[2])
+				z = float(by[1]) + r(-0.4, 1.7) * float(by[2])
+			gx.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3(1, 1.7, 1) * r(0.5, 1.2)), Vector3(x, _floor(x, z) - 0.05, z)))
 		add_child(VisionKit.many(grass, gm, gx))
 
 	func _giant_mesh() -> void:
@@ -350,6 +383,10 @@ class Ferns extends Stage:
 			if absf(z + 19.5) < 3.6 or (absf(x) < 3.4 and z > -3.2):
 				continue
 			xfs.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.3, 1.15)), Vector3(x, _land(x, z) + 0.05, z)))
+		for i: int in 48:  # and low ones over the bare ground at our feet
+			var x: float = r(-5.0, 7.0)
+			var z: float = r(-5.2, -1.2)
+			xfs.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.2, 0.42)), Vector3(x, _land(x, z) + 0.02, z)))
 		add_child(VisionKit.many(VisionKit.fern_crown(12, 1.7, 21, 15, 0.8), _leaf(Color(0.12, 0.22, 0.05), Color(0.29, 0.36, 0.09), 0.12, 0.45), xfs, PackedColorArray(), true))
 
 	func _beasts() -> void:
@@ -504,6 +541,8 @@ class Birds extends Stage:
 			xfs.append(Transform3D())
 			cu.append(Color(0, 0, 0, 0))
 		_flock = VisionKit.many(mesh, m, xfs, cu)
+		for i: int in _seat.size():  # against the light: dark birds, so that the pale wings are not lost in the sky
+			_flock.multimesh.set_instance_color(i, Color(0.55, 0.52, 0.52))
 		_flock.custom_aabb = AABB(Vector3(-300, -20, -700), Vector3(600, 200, 900))
 		add_child(_flock)
 		var xf2: Array[Transform3D] = []
@@ -512,6 +551,8 @@ class Birds extends Stage:
 			xf2.append(Transform3D())
 			cu2.append(Color(0, 0, 0, 0))
 		_far = VisionKit.many(mesh, m, xf2, cu2)
+		for i: int in 60:
+			_far.multimesh.set_instance_color(i, Color(0.5, 0.47, 0.5))
 		_far.custom_aabb = _flock.custom_aabb
 		add_child(_far)
 
@@ -555,6 +596,8 @@ class Street extends Stage:
 	var _walls: ShaderMaterial
 	var _lit: float = 0.8
 	var _night: float = 1.0
+	var _road := Color(1.05, 1.02, 0.99)
+	var _road_rough: float = 1.0
 	var _body: BuildingDetail.Geo
 	var _det: BuildingDetail.Geo
 	var _detail: BuildingDetail
@@ -594,7 +637,8 @@ class Street extends Stage:
 			add_child(VisionKit.node(g.mesh(), _walls, Vector3.ZERO, true))
 
 	func _street_floor() -> void:
-		var road := AssetLib.pbr_material("concrete_pavement", 0.35, Color(1.05, 1.02, 0.99), true)
+		var road := AssetLib.pbr_material("concrete_pavement", 0.35, _road, true)
+		road.roughness = _road_rough
 		var walk := AssetLib.pbr_material("concrete_wall_008", 0.35, Color(1.1, 1.04, 0.96), true)
 		var b := BoxMesh.new()
 		b.size = Vector3(40, 0.4, LONG + 60)
@@ -604,7 +648,7 @@ class Street extends Stage:
 			w.size = Vector3(HALF - KERB + 0.6, 0.3, LONG + 40)
 			add_child(VisionKit.node(w, walk, Vector3(sd * (KERB + (HALF - KERB + 0.6) * 0.5), -0.15, -LONG * 0.5 + 10.0)))
 
-	func _street_trees(dry: float) -> void:
+	func _street_trees(dry: float, gain: float) -> void:
 		var xfs: Array[Transform3D] = []
 		var cu := PackedColorArray()
 		for sd: float in [-1.0, 1.0]:
@@ -612,7 +656,9 @@ class Street extends Stage:
 				var z: float = -7.0 - i * 15.0 - (6.0 if sd > 0.0 else 0.0)
 				xfs.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.72, 0.92)), Vector3(sd * (KERB + 0.75), -0.02, z)))
 				cu.append(Color(1, 1, 1, floorf(dry * 8.0) + 0.4))
-		add_child(VisionKit.many(FloraKit.mesh("tree_oak_1"), leaves(0.5), xfs, cu, true))
+		var m := leaves(gain)
+		m.set_shader_parameter("gain", 1.3)  # the bark a little lighter
+		add_child(VisionKit.many(FloraKit.mesh("tree_oak_1"), m, xfs, cu, true))
 
 	## Strings across the street: [points for bulbs, transforms for flags].
 	func _strings(from_z: float, step: float, count: int, droop: float) -> Array:
@@ -679,7 +725,7 @@ class Town extends Street:
 
 	func steps() -> Array[Callable]:
 		var out: Array[Callable] = _house_steps()
-		out.append_array([_sky, _greens, _lights, _tables, _people_a, _people_b, _people_c, _glows])
+		out.append_array([_sky, _greens, _lights, _tables, _doorsteps, _people_a, _people_b, _people_c, _glows])
 		return out
 
 	func _sky() -> void:
@@ -687,7 +733,7 @@ class Town extends Street:
 			"sun_power": 5.0, "sun_size": 0.03, "cloud": 0.5, "cloud_lit": Color(1.0, 0.6, 0.48), "cloud_dark": Color(0.33, 0.27, 0.42)})))
 
 	func _greens() -> void:
-		_street_trees(0.0)
+		_street_trees(0.0, 0.45)
 
 	func _lights() -> void:
 		var st: Array = _strings(-3.0, 5.2, 14, 0.75)
@@ -728,7 +774,7 @@ class Town extends Street:
 			for k: int in 3:
 				lamps.append(Transform3D(Basis(), Vector3(x + r(-0.15, 0.15), 0.86, z - 1.3 + k * 1.3)))
 		var b := BoxMesh.new()
-		for l: Array in [[tops, wood], [cloths, cloth], [benches, wood], [legs, wood]]:
+		for l: Array in [[tops + benches + legs, wood], [cloths, cloth]]:
 			add_child(VisionKit.many(b, l[1], _typed(l[0]), PackedColorArray(), true))
 		var c := CylinderMesh.new()
 		c.top_radius = 0.045
@@ -749,6 +795,67 @@ class Town extends Street:
 		pl.rings = 1
 		add_child(VisionKit.many(pl, cloth, plates))
 
+	## The near street: tubs of flowers along the kerbs, and what the children drew before supper.
+	func _doorsteps() -> void:
+		var tubs: Array[Transform3D] = []
+		var green: Array[Transform3D] = []
+		var bloom: Array[Transform3D] = []
+		var gc := PackedColorArray()
+		var bc := PackedColorArray()
+		for p: Array in [[4.75, -8.0, 0.85], [4.85, -9.2, 0.7], [-4.8, -9.3, 0.9], [-4.75, -12.3, 1.0], [4.8, -17.0, 1.0], [-4.8, -19.5, 0.9]]:  # [x, z, size]
+			var k: float = p[2]
+			var at := Vector3(p[0], 0.0, p[1])
+			tubs.append(Transform3D(Basis.from_scale(Vector3.ONE * k), at + Vector3(0, 0.21 * k, 0)))
+			green.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3(0.36, 0.34, 0.36) * k), at + Vector3(0, 0.4 * k, 0)))
+			gc.append(Color(1, 1, 1, _rng.randf() * 0.99))
+			for i: int in 5:
+				bloom.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.42, 0.6) * k), at + Vector3(r(-0.2, 0.2), 0.42, r(-0.2, 0.2)) * k))
+				bc.append(Color([Color(0.85, 0.42, 0.16), Color(0.85, 0.66, 0.5), Color(0.75, 0.24, 0.2)][i % 3], _rng.randf() * 0.99))
+		var tub := CylinderMesh.new()
+		tub.top_radius = 0.32
+		tub.bottom_radius = 0.25
+		tub.height = 0.42
+		tub.radial_segments = 14
+		tub.rings = 1
+		add_child(VisionKit.many(tub, AssetLib.pbr_material("dirt", 0.6, Color(0.95, 0.6, 0.42), true), tubs, PackedColorArray(), true))
+		add_child(VisionKit.many(FloraKit.mesh("bush_a"), leaves(0.55), green, gc, true))
+		add_child(VisionKit.many(FloraKit.mesh("flower_daisy"), leaves(0.55), bloom, bc))
+		var s := VisionKit.Soup.new()
+		var o := Vector3(1.5, -0.13, -6.6)
+		var z: float = 0.0
+		for n: int in [1, 1, 2, 1, 2, 1]:  # a hopping game
+			for i: int in n:
+				var x: float = (i - (n - 1) * 0.5) * 0.5
+				_chalk(s, [o + Vector3(x - 0.24, 0, z), o + Vector3(x + 0.25, 0, z - 0.02), o + Vector3(x + 0.23, 0, z - 0.47), o + Vector3(x - 0.25, 0, z - 0.45), o + Vector3(x - 0.24, 0, z)])
+			z -= 0.5
+		for sn: Array in [[Vector3(-0.1, -0.13, -7.7), 0.3], [Vector3(0.6, -0.13, -8.3), 0.17]]:  # and the two suns
+			var ring: Array = []
+			for i: int in 15:
+				var d := Vector3(cos(TAU * i / 14.0), 0, sin(TAU * i / 14.0))
+				ring.append((sn[0] as Vector3) + d * float(sn[1]) * (1.0 + 0.05 * sin(i * 2.0)))
+				if i % 2 == 0 and i < 14:
+					_chalk(s, [(sn[0] as Vector3) + d * float(sn[1]) * 1.3, (sn[0] as Vector3) + d * float(sn[1]) * (1.75 + 0.15 * sin(i * 3.0))])
+			_chalk(s, ring)
+		var cm := StandardMaterial3D.new()
+		cm.albedo_color = Color(0.95, 0.88, 0.78, 0.6)
+		cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		cm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		cm.roughness = 1.0
+		add_child(VisionKit.node(s.mesh(), cm))
+
+	## One stroke of chalk, flat on the street.
+	func _chalk(s: VisionKit.Soup, pts: Array) -> void:
+		for i: int in pts.size() - 1:
+			var a: Vector3 = pts[i]
+			var b: Vector3 = pts[i + 1]
+			var w: Vector3 = (b - a).cross(Vector3.UP).normalized() * 0.022
+			var q: int = s.vert(a - w, Vector3.UP, Color.WHITE)
+			s.vert(a + w, Vector3.UP, Color.WHITE)
+			s.vert(b + w, Vector3.UP, Color.WHITE)
+			s.vert(b - w, Vector3.UP, Color.WHITE)
+			s.tri(q, q + 2, q + 1)
+			s.tri(q, q + 3, q + 2)
+
 	func _typed(a: Array) -> Array[Transform3D]:
 		var out: Array[Transform3D] = []
 		out.assign(a)
@@ -759,7 +866,7 @@ class Town extends Street:
 	const HAIRS: Array[Color] = [Color(0.06, 0.045, 0.035), Color(0.15, 0.09, 0.05), Color(0.3, 0.28, 0.26), Color(0.24, 0.14, 0.06)]
 
 	func _people_mat() -> ShaderMaterial:
-		return VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 1.7, "back": Color(1, 1, 1), "mottle": 0.0, "rough": 0.9, "rim": 0.25})
+		return VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 1.7, "back": Color(1.7, 1.62, 1.55), "mottle": 0.0, "rough": 0.85, "rim": 0.8})
 
 	func _folk(kind: int, k: int, spots: Array, arms: float = 0.0) -> void:
 		var xfs: Array[Transform3D] = []
@@ -805,13 +912,13 @@ class Town extends Street:
 			_walkers.append({"n": mi, "p": w[2], "v": w[3]})
 
 	func _glows() -> void:
-		for z: float in [-9.0, -19.0, -31.0]:
+		for p: Vector3 in [Vector3(-0.8, 2.6, -7.0), Vector3(0.2, 3.4, -15.5), Vector3(0.0, 3.9, -28.0)]:  # the first a little before the tables, on the sides we see
 			var l := OmniLight3D.new()
 			l.light_color = Color(1.0, 0.68, 0.38)
-			l.light_energy = 2.6
+			l.light_energy = 4.2
 			l.omni_range = 13.0
 			l.omni_attenuation = 1.1
-			l.position = Vector3(0.0, 3.9, z)
+			l.position = p
 			add_child(l)
 		var xfs: Array[Transform3D] = []
 		for i: int in 40:
@@ -850,6 +957,7 @@ class Town extends Street:
 class Leaving extends Street:
 	const PAD := Vector3(-7.0, -10.0, -400.0)
 	const LIFT_OFF := 1.0
+	const DAWN := Color(0.52, 0.6, 0.76)
 	var _rocket: Node3D
 	var _plume: Array[ShaderMaterial] = []
 	var _puff_mat: ShaderMaterial
@@ -863,24 +971,40 @@ class Leaving extends Street:
 		_rng.seed = 77
 		_lit = 0.0
 		_night = 0.25
-		ambient(Color(0.52, 0.6, 0.76), 0.7)
+		_road = Color(1.02, 0.98, 1.0)
+		_road_rough = 0.7  # still damp from the night: it takes the sky and the fire
+		ambient(DAWN, 0.8)
 		fog(Color(0.5, 0.48, 0.52), 0.0017, 0.15)
-		light_from(Vector3(-0.8, 0.35, -0.55), Color(1.0, 0.84, 0.7), 0.9)
+		light_from(Vector3(-0.8, 0.62, -0.75), Color(1.0, 0.8, 0.64), 1.3)
 		env.adjustment_saturation = 0.82
 		env.adjustment_contrast = 1.12
 		env.tonemap_exposure = 1.35
 
 	func steps() -> Array[Callable]:
 		var out: Array[Callable] = _house_steps()
-		out.append_array([_sky, _greens, _old_strings, _ship, _smoke, _litter, _litter_b])
+		out.append_array([_sky, _greens, _weeds, _old_strings, _ship, _smoke, _litter, _litter_b])
 		return out
 
 	func _sky() -> void:
-		add_child(VisionKit.dome(VisionKit.mat(VisionKit.SKY, {"sky_top": Color(0.17, 0.22, 0.34), "sky_mid": Color(0.4, 0.4, 0.48), "sky_low": Color(0.9, 0.58, 0.42), "sun_dir": Vector3(-0.8, 0.12, -0.75), "sun2_dir": Vector3(-0.66, 0.08, -0.8),
-			"sun_power": 2.0, "cloud": 0.75, "cloud_lit": Color(0.86, 0.8, 0.76), "cloud_dark": Color(0.5, 0.5, 0.55)})))
+		add_child(VisionKit.dome(VisionKit.mat(VisionKit.SKY, {"sky_top": Color(0.13, 0.21, 0.4), "sky_mid": Color(0.5, 0.44, 0.56), "sky_low": Color(1.0, 0.58, 0.38), "sun_dir": Vector3(-0.8, 0.12, -0.75), "sun2_dir": Vector3(-0.66, 0.08, -0.8),
+			"sun_power": 2.0, "cloud": 0.5, "cloud_lit": Color(1.0, 0.8, 0.7), "cloud_dark": Color(0.45, 0.42, 0.55)})))
 
 	func _greens() -> void:
-		_street_trees(0.3)
+		_street_trees(0.4, 0.62)
+
+	## Grass nobody pulls up any more, along the kerbs and in the joints of the street.
+	func _weeds() -> void:
+		var xfs: Array[Transform3D] = []
+		var cu := PackedColorArray()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		for i: int in 54:
+			var kerb: bool = i % 4 != 0
+			var x: float = (-1.0 if i % 2 == 0 else 1.0) * (KERB - rng.randf_range(0.02, 0.16)) if kerb else rng.randf_range(-3.6, 3.6)
+			var z: float = -2.5 - 34.0 * pow(rng.randf(), 1.5)
+			xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3.ONE * (rng.randf_range(0.28, 0.55) if kerb else rng.randf_range(0.14, 0.24))), Vector3(x, -0.15, z)))
+			cu.append(Color(1, 1, 1, 3.0 + rng.randf() * 0.99))
+		add_child(VisionKit.many(FloraKit.mesh("grass_b"), leaves(0.8), xfs, cu))
 
 	func _old_strings() -> void:
 		var st: Array = _strings(-4.0, 6.5, 4, 1.0)
@@ -948,8 +1072,8 @@ class Leaving extends Street:
 		_flame = OmniLight3D.new()
 		_flame.light_color = Color(1.0, 0.7, 0.42)
 		_flame.omni_range = 120.0
+		_flame.omni_attenuation = 0.4
 		_flame.light_energy = 0.0
-		_flame.position = Vector3(-4, 18, -96)
 		add_child(_flame)
 
 	func _litter() -> void:
@@ -999,7 +1123,11 @@ class Leaving extends Street:
 		for m: ShaderMaterial in _plume:
 			m.set_shader_parameter("power", pw)
 		_puff_mat.set_shader_parameter("now", t)
-		_flame.light_energy = 1.6 * pw * (1.0 - smoothstep(2.0, 9.0, s))
+		# Its fire comes up the street over some seconds, on the fronts, the leaves and the damp stones, and goes with it.
+		var fire: float = smoothstep(-0.4, 4.5, s) * (1.0 - smoothstep(5.0, 13.0, s))
+		_flame.position = Vector3(-2.5, 13.0 + 1.6 * maxf(s, 0.0), -52.0)
+		_flame.light_energy = 4.5 * fire
+		env.ambient_light_color = DAWN.lerp(Color(0.92, 0.66, 0.5), 0.4 * fire)
 		var gust: float = maxf(t - 5.0, 0.0)
 		for i: int in _paper.size():
 			var p: Vector4 = _paper[i]

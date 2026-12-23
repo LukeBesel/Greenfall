@@ -235,6 +235,8 @@ var _ground: float = 1.0
 var _late_for: String = "?"
 var _late_frame: int = -1
 var _late: float = 1.0
+var _late_seen: float = 1.0
+var _late_unseen: float = 1.0
 static var _late_cfg: Dictionary = {}
 
 
@@ -248,26 +250,58 @@ func ground_pace(type_id: String) -> float:
 	return 1.0 if _ground == 1.0 or PlanetRobots.planet_of(type_id) == planet_id else _ground
 
 
-## What is left of a crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance and
-## through the first 15%, then less, since the trash that is left lies deeper. One more robot helps
-## in full at any time.
+## A crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance. On a later planet
+## the big crews out of sight start slow, so the story and Lumi carry the way to the next planet, and
+## work faster once it is open. One more robot helps in full at any time. This is the pace of the bases
+## and of trips away.
 func late_pace() -> float:
-	var frame := Engine.get_process_frames()
-	if _late_frame != frame or _late_for != planet_id:
-		_late_frame = frame
-		_late_for = planet_id
-		_late = late_pace_at(planet_id, Homeward.stored_pct(Homeward.planet_index(planet_id)))
+	_read_late()
 	return _late
 
 
-static func late_pace_at(pid: String, clean: float) -> float:
+## The pace of one robot: its own in Lumi's sight ("pace"), else "unseen". Most of a robot's time goes
+## into the way from hex to hex, which no pace changes, so nothing seems to change as Lumi comes near.
+func late_pace_of(u: Dictionary) -> float:
+	_read_late()
+	return _late_seen if u.get("bot") != null else _late_unseen
+
+
+func _read_late() -> void:
+	var frame := Engine.get_process_frames()
+	if _late_frame == frame and _late_for == planet_id:
+		return
+	_late_frame = frame
+	_late_for = planet_id
+	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
+	_late = late_pace_at(planet_id, clean)
+	_late_seen = late_pace_at(planet_id, clean, "pace")
+	_late_unseen = late_pace_at(planet_id, clean, "unseen")
+
+
+## The points of a later planet's pace, by share clean: "way" until its way onward is open, "after"
+## from then on. From its planet.json "late_work", or data/crew_pace.json "planets", or the shared ones.
+static func late_points(pid: String) -> Array:
 	if pid == "verdance" or not PlanetCfg.has(pid):
-		return 1.0
+		return []
 	if _late_cfg.is_empty():
-		_late_cfg = (Economy.read_json("res://data/crew_pace.json") as Dictionary)["late_work"]
-	var c: Dictionary = _late_cfg.merged(PlanetCfg.value(pid, "late_work", {}) as Dictionary, true)
-	var from: float = float(c["from"])
-	return lerpf(1.0, clampf(float(c["pace"]), 0.1, 1.0), clampf((clean - from) / maxf(float(c["full"]) - from, 0.001), 0.0, 1.0))
+		_late_cfg = Economy.read_json("res://data/crew_pace.json")
+	var own: Dictionary = (_late_cfg["planets"] as Dictionary).get(pid, _late_cfg["late_work"])
+	own = PlanetCfg.value(pid, "late_work", own)
+	return own["after" if Homeward.beat_done("%s_exit" % pid) else "way"]
+
+
+## `key`: "pace" (robots in sight), "unseen" (robots out of sight) or "away" (bases and trips away).
+static func late_pace_at(pid: String, clean: float, key: String = "away") -> float:
+	var points := late_points(pid)
+	if points.is_empty():
+		return 1.0
+	var last: Dictionary = points[0]
+	for p: Dictionary in points:
+		if clean < float(p["at"]):
+			var from: float = float(last["at"])
+			return lerpf(float(last[key]), float(p[key]), clampf((clean - from) / maxf(float(p["at"]) - from, 0.0001), 0.0, 1.0))
+		last = p
+	return float(last[key])
 
 
 func work_rate(type_id: String, tier: int) -> float:
@@ -1651,53 +1685,33 @@ func _land_route(from: int, to: int, role: String) -> PackedInt32Array:
 	return loose
 
 
-## [g11] The pockets the blocked cells cut the land into (see route): a number per open land hex,
-## flooded on demand and kept until the buildings change. Two hexes in different pockets have no
-## strict route, and finding that out by searching cost 6000 hexes each time: single frames of
+## [g11] The pockets the blocked cells cut the land into (see route). Two hexes in different pockets have
+## no strict route, and finding that out by searching cost 6000 hexes each time: single frames of
 ## 30-130 ms, 19 in 150 s on a 104-minute save with five Haul Bugs.
-var _pocket: Dictionary = {}  # cell -> pocket number
+## Asking floods from both hexes in turns and stops where the floods meet, or when one of them has
+## nowhere left to go: that one is a whole pocket, and is kept here until the buildings change.
+## Flooding the open land round a yard to its end read thousands of hexes in one frame (17 ms).
+var _pocket: Dictionary = {}  # cell -> pocket number (whole pockets only)
 var _pocket_n: int = 0
 var _pocket_blocked: int = -1
 
 
-func _pocket_of(c: int) -> int:
+func _fresh_pockets() -> void:
 	if _pocket_blocked != blocked.size():
 		_pocket.clear()
 		_pocket_blocked = blocked.size()
-	if cells.state[c] == 5 or blocked.has(c):
-		return -1
-	if _pocket.has(c):
-		return int(_pocket[c])
-	_pocket_n += 1
-	_pocket[c] = _pocket_n
-	var o: Vector3 = grid.centers[nearest_hub(grid.centers[c])]
-	var lim: float = (maxf(region_m(), 600.0) + 600.0) / surface.radius
-	var q: PackedInt32Array = PackedInt32Array([c])
-	var i: int = 0
-	while i < q.size():
-		var cur: int = q[i]
-		i += 1
-		for k: int in grid.nbr_count[cur]:
-			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
-			if _pocket.has(nb) or cells.state[nb] == 5 or blocked.has(nb) or o.angle_to(grid.centers[nb]) > lim:
-				continue
-			_pocket[nb] = _pocket_n
-			q.append(nb)
-	return _pocket_n
 
 
-## The pockets a route can leave from or end in at `c`: its own, or for a blocked or lake hex
-## (a route may start and end on one) those of the open hexes round it.
-func _pockets_at(c: int) -> Array[int]:
-	var out: Array[int] = []
-	var own: int = _pocket_of(c)
-	if own >= 0:
-		out.append(own)
-		return out
+## The open hexes a route can leave from or end in at `c`: itself, or for a blocked or lake hex
+## (a route may start and end on one) the open ones round it.
+func _doors(c: int) -> PackedInt32Array:
+	if cells.state[c] != 5 and not blocked.has(c):
+		return PackedInt32Array([c])
+	var out := PackedInt32Array()
 	for k: int in grid.nbr_count[c]:
-		var id: int = _pocket_of(grid.nbr[c * SphereGrid.MAX_N + k])
-		if id >= 0 and not out.has(id):
-			out.append(id)
+		var nb: int = grid.nbr[c * SphereGrid.MAX_N + k]
+		if cells.state[nb] != 5 and not blocked.has(nb):
+			out.append(nb)
 	return out
 
 
@@ -1706,10 +1720,47 @@ func _strict_way(from: int, to: int) -> bool:
 	for k: int in grid.nbr_count[from]:
 		if grid.nbr[from * SphereGrid.MAX_N + k] == to:
 			return true
-	var a: Array[int] = _pockets_at(from)
-	for id: int in _pockets_at(to):
-		if a.has(id):
-			return true
+	_fresh_pockets()
+	var goals: PackedInt32Array = _doors(to)
+	for a: int in _doors(from):
+		for b: int in goals:
+			if _joined(a, b):
+				return true
+	return false
+
+
+## Whether two open hexes lie in one pocket.
+func _joined(a: int, b: int) -> bool:
+	if a == b:
+		return true
+	if _pocket.has(a) or _pocket.has(b):
+		return _pocket.get(a, -1) == _pocket.get(b, -2)
+	var o: Vector3 = grid.centers[nearest_hub(grid.centers[a])]
+	# The land round the yard, wide enough for both hexes.
+	var near: float = cos(minf(PI, maxf((maxf(region_m(), 600.0) + 600.0) / surface.radius,
+			maxf(o.angle_to(grid.centers[a]), o.angle_to(grid.centers[b])) + 0.01)))
+	var side: Dictionary = {a: 0, b: 1}
+	var qs: Array[PackedInt32Array] = [PackedInt32Array([a]), PackedInt32Array([b])]
+	var at: Array[int] = [0, 0]
+	while true:
+		for s: int in 2:
+			if at[s] >= qs[s].size():
+				_pocket_n += 1
+				for c: int in qs[s]:
+					_pocket[c] = _pocket_n
+				return false
+			var cur: int = qs[s][at[s]]
+			at[s] += 1
+			for k: int in grid.nbr_count[cur]:
+				var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
+				if side.has(nb):
+					if side[nb] != s:
+						return true
+					continue
+				if cells.state[nb] == 5 or blocked.has(nb) or o.dot(grid.centers[nb]) < near:
+					continue
+				side[nb] = s
+				qs[s].append(nb)
 	return false
 
 
@@ -2468,8 +2519,8 @@ func _check_rescue() -> void:
 		_rescue_until = _t + 240.0
 		_drop_job(u)
 		_assign_dirty = true
-		var message := tr("%s is stuck in sand! Open Juno’s map and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Open Juno’s map and walk to Help.")
-		EventBus.toast.emit(message % u.name, "info")
+		var message := tr("%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.")
+		EventBus.toast.emit(Tutorial.glyphs(message % u.name), "info")
 		return
 
 
@@ -2504,7 +2555,7 @@ func _stat(type_id: String, stat_id: String, tier: int) -> float:
 
 ## CrewRate.unit_rate and SphereRobotKinds.stat_speed, by way of _stat.
 func _unit_rate(u: Dictionary) -> float:
-	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"])) * late_pace()
+	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"])) * late_pace_of(u)
 
 
 func _stat_speed(u: Dictionary) -> float:
@@ -2578,8 +2629,9 @@ func _tick(delta: float) -> void:
 				continue
 			SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
 			_think(u, far_dt)
-			if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
-				_promote(u)
+			if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near and not _coming.has(u["slot"]):
+				_coming[u["slot"]] = u
+	_next_body()
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
@@ -2633,6 +2685,29 @@ func run_far(seconds: float, step_s: float = 1.0) -> void:
 				_think(u, dt)
 	for u: Dictionary in units:
 		u["far_t"] = _t  # [X005] run_far already handed this time on
+
+
+## Far robots Lumi has come close to, waiting for a body: slot -> unit.
+var _coming: Dictionary = {}
+
+
+## A body costs about 2 ms, and landing beside a big crew asked for a dozen in one frame (22 ms).
+## So one robot a frame gets its body; the others go on as far ones until their turn.
+func _next_body() -> void:
+	while not _coming.is_empty():
+		var key: Variant = _coming.keys()[0]
+		var u: Dictionary = _coming[key]
+		_coming.erase(key)
+		if u["bot"] == null and near_count() < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M and _in_roster(u):
+			_promote(u)
+			return
+
+
+func _in_roster(u: Dictionary) -> bool:
+	for v: Dictionary in units:
+		if is_same(u, v):
+			return true
+	return false
 
 
 ## Demote the farthest near robots while there are more than max_near.
@@ -2715,6 +2790,7 @@ func _demote(u: Dictionary) -> void:
 	u.erase("brush_from")
 	var b: SphereBot = u["bot"]
 	_yard_drive.forget(b)
+	_yard_drive.leave(u, b)
 	var keep_cell: int = int((u["rec"] as Dictionary).get("cell", 0))
 	# The visible sweep slows for each pickup. Far work is by cell, so the
 	# temporary lane speed must never become the drive speed between jobs.
@@ -2782,6 +2858,7 @@ func _think(u: Dictionary, dt: float) -> void:
 		# Piece work: the stand points are outside the walls, so only the last couple of metres skip
 		# building avoidance (it would keep a robot off a piece lying against a wall).
 		b.avoid_static = not b.working or b.distance_to_goal() > 2.5
+		_yard_drive.guide(u, b, dt)
 	match str(u["mode"]):
 		"passenger":
 			return  # Reserved for this flight. Still at the departure yard in the launch save.
@@ -4259,7 +4336,7 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
-## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
+## [O061] The card asks Lumi to sell bales (Tidewell "Burn three bales for Salt", which lands with
 ## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
 ## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
 func _card_sells_bales() -> bool:

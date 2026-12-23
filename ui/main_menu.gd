@@ -3,7 +3,7 @@ extends Node3D
 ## menu (Continue or Play, Profiles, Settings, Quit).
 ## Any DevHooks flag (e.g. tools/shot.sh's --fresh --shot=...) skips straight to the game so the
 ## existing tooling keeps working; pass --menu to stay here (title screenshots), or
-## --menu=settings|credits|confirm to open that sub-screen.
+## --menu=settings|licenses|confirm to open that sub-screen.
 ##   xvfb-run ... godot --path . --rendering-driver vulkan -- --menu --shot=screenshots/title.png --shot-delay=30 --quit-after=34
 
 const GAME_SCENE: String = "res://scenes/slice.tscn"
@@ -18,7 +18,6 @@ var _menu_box: VBoxContainer
 var _main: Control
 var _fade: ColorRect
 var _settings: SettingsPanel
-var _credits: Control
 var _continue: Button  # plays the profile played last, once somebody has played (the walks click it)
 var _play: Button  # [v10ui] first launch: the one big button
 var _first_btn: Button
@@ -49,7 +48,8 @@ func _ready() -> void:
 	SaveManager.enabled = false
 	SaveManager.rejoin()
 	if CradleMode.persist:
-		SaveManager.heal_profiles()
+		SaveManager.restore_profiles()
+	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
@@ -339,7 +339,25 @@ func _focus_first() -> void:
 
 # --- UI -------------------------------------------------------------------------------
 
+var _ui_locale: String = ""  # the language the menu was built in
+
+
+## Another language was chosen in Settings: the menu is built again in it, at once and without the
+## fade of the first time. CONTINUE, PROFILES and QUIT stayed in the old one until the next start.
+func _rebuild_ui() -> void:
+	_ui.get_parent().queue_free()
+	_fit_refs.clear()
+	_continue = null
+	_play = null
+	_profiles_btn = null
+	_build_ui()
+	_fade.color.a = 0.0
+	_main.modulate.a = 1.0
+	_intro_ms = -1
+
+
 func _build_ui() -> void:
+	_ui_locale = TranslationServer.get_locale()
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_ui = Control.new()
@@ -449,7 +467,7 @@ func _build_ui() -> void:
 	if Demo.is_demo():  # [steam]
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
-	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
+	# [v1menu] No Credits button (owner, 2026-11-08): the notices are in Settings > Gameplay > Licenses.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
@@ -470,7 +488,6 @@ func _build_ui() -> void:
 	_settings = SettingsPanel.new()
 	_settings.closed.connect(_on_sub_closed.bind(2))
 	_ui.add_child(_settings)
-	_build_credits()
 	_picker = ProfilePicker.new()  # [worlds2]
 	_picker.go.connect(func() -> void: _go(true))
 	_picker.closed.connect(_on_profiles_closed)
@@ -483,12 +500,14 @@ func _build_ui() -> void:
 	_ui.add_child(_fade)
 	_main.modulate.a = 0.0
 	_intro_ms = Time.get_ticks_msec()
-	# --menu=settings / --menu=credits / --menu=confirm open a sub-screen (screenshots).
+	# --menu=settings / --menu=licenses / --menu=confirm open a sub-screen (screenshots).
 	match DevHooks.get_s("menu", ""):
 		"settings":
 			_open_settings.call_deferred()
 			_settings.select_tab(int(DevHooks.get_f("tab", 0.0)))
-		"credits": _open_credits.call_deferred()
+		"licenses":
+			_open_settings.call_deferred()
+			_settings.open_licenses.call_deferred()
 		"confirm":  # the start-over confirm of the active profile
 			_dev_start_over.call_deferred()
 		"round-new", "round-continue":  # [orbB] dev / export checks: New Game or Continue from the title
@@ -793,109 +812,15 @@ func _open_settings() -> void:
 	_settings.open_panel()
 
 
-func _open_credits() -> void:
-	_main.process_mode = Node.PROCESS_MODE_DISABLED
-	_main.visible = false
-	_credits.visible = true
-	_credits.modulate.a = 0.0
-	create_tween().tween_property(_credits, "modulate:a", 1.0, 0.2)
-	(_credits.get_meta("back") as Button).call_deferred("grab_focus")
-
-
-## Back from a sub-screen (1 = credits, 2 = settings, 4 = profiles): refocus the right button.
+## Back from a sub-screen (2 = settings, 4 = profiles): refocus the right button.
 func _on_sub_closed(which: int) -> void:
-	_credits.visible = false
+	if which == 2 and _ui_locale != TranslationServer.get_locale():
+		_rebuild_ui()
 	_main.process_mode = Node.PROCESS_MODE_INHERIT
 	_main.visible = true
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
 	for c: Node in _menu_box.get_children():
 		var b: Button = c as Button
-		if b and ((which == 1 and b.text == tr("Credits").to_upper()) or (which == 2 and b.text == tr("Settings").to_upper())):
+		if b and which == 2 and b.text.to_upper() == tr("Settings").to_upper():
 			target = b
 	target.grab_focus()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if _leaving or _ui == null:
-		return
-	if event.is_action_pressed("ui_cancel"):
-		if _credits.visible:
-			_on_sub_closed(1)
-			get_viewport().set_input_as_handled()
-
-
-func _build_credits() -> void:
-	_credits = CenterContainer.new()
-	_credits.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_credits.visible = false
-	_ui.add_child(_credits)
-	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(720, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.88), UITheme.RUST, 1, 6, 22))
-	_credits.add_child(pc)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	pc.add_child(vb)
-	vb.add_child(UITheme.label(tr("CREDITS"), 30, UITheme.GOLD))
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 420)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vb.add_child(scroll)
-	var rt := RichTextLabel.new()
-	rt.bbcode_enabled = true
-	rt.fit_content = true
-	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rt.add_theme_font_size_override("normal_font_size", 15)
-	rt.add_theme_font_size_override("bold_font_size", 17)
-	rt.add_theme_color_override("default_color", UITheme.CREAM)
-	rt.text = _credits_bbcode()
-	scroll.add_child(rt)
-	var back := Button.new()
-	back.text = tr("Back")
-	back.custom_minimum_size = Vector2(150, 44)
-	back.size_flags_horizontal = Control.SIZE_SHRINK_END
-	back.pressed.connect(_on_sub_closed.bind(1))
-	UITheme.juice(back)
-	vb.add_child(back)
-	_credits.set_meta("back", back)
-
-
-## docs/CREDITS.md condensed: intro paragraphs, then "Asset - author" per table row, by type.
-func _credits_bbcode() -> String:
-	var gold: String = UITheme.GOLD.to_html(false)
-	var muted: String = UITheme.MUTED.to_html(false)
-	var out: String = tr("[b][color=#%s]GREENFALL[/color][/b]\nCode, procedural meshes, synthesized audio and writing are original to Greenfall.\n\n") % gold
-	out += tr("Music by Lucas") + "\n\n"  # [tunes]
-	var f := FileAccess.open("res://docs/CREDITS.md", FileAccess.READ)
-	if f == null:
-		return out + tr("Third-party assets: CC0, Poly Haven (polyhaven.com).")
-	var by_type: Dictionary = {}
-	var order: Array[String] = []
-	var tail: Array[String] = []
-	var in_tail: bool = false
-	while not f.eof_reached():
-		var line: String = f.get_line().strip_edges()
-		if line.begins_with("| ") and not line.begins_with("| Asset") and not line.begins_with("|---"):
-			var cells: PackedStringArray = line.split("|", false)
-			if cells.size() >= 3:
-				var asset: String = cells[0].strip_edges()
-				var paren: int = asset.find(" (`")
-				if paren > 0:
-					asset = asset.substr(0, paren)
-				var kind: String = cells[1].strip_edges().capitalize()
-				if not by_type.has(kind):
-					by_type[kind] = []
-					order.append(kind)
-				(by_type[kind] as Array).append(tr("%s [color=#%s]by %s[/color]") % [asset, muted, cells[2].strip_edges()])
-		elif line.begins_with("## "):
-			in_tail = true
-			tail.append("[b][color=#%s]%s[/color][/b]" % [gold, line.substr(3).to_upper()])
-		elif in_tail and line != "":
-			tail.append(line)
-		elif line.begins_with("All third-party"):
-			out += line.replace("(https://polyhaven.com)", "(polyhaven.com)") + "\n\n"
-	for kind: String in order:
-		out += "[b][color=#%s]%sS[/color][/b]\n" % [gold, kind.to_upper()]
-		out += "\n".join(PackedStringArray(by_type[kind])) + "\n\n"
-	out += "\n".join(PackedStringArray(tail))
-	return out

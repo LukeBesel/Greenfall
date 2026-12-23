@@ -14,6 +14,7 @@ func before_each() -> void:
 		CradleMode.persist, CradleMode.path_override, get_tree().auto_accept_quit]
 	SaveManager.dev_dir = "two_games_test"
 	_wipe(SaveManager.root_dir())
+	SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)  # nothing left of an earlier test's focus loss
 	CradleMode.path_override = ""
 	CradleMode.persist = true
 	SaveManager.set_profile(1)
@@ -35,6 +36,8 @@ func after_each() -> void:
 	if SaveManager.has_method("rejoin"):
 		SaveManager.call("rejoin")
 	SaveManager.write_failed = false
+	SaveManager.damage_notice = ""
+	SaveManager._from_backup = PackedStringArray()
 	_wipe(SaveManager.root_dir())
 	SaveManager.dev_dir = _keep[0]
 	SaveManager.profile_slot = _keep[1]
@@ -286,8 +289,7 @@ func test_a_file_damaged_while_playing_is_no_other_game() -> void:
 # --- Only the backup is left ----------------------------------------------------------------------
 
 func _start_again() -> void:
-	if SaveManager.has_method("heal_lone_backups"):
-		SaveManager.call("heal_lone_backups", SaveManager.save_dir())
+	SaveManager._from_backup = SaveManager.restore_missing(SaveManager.save_dir())
 
 
 func test_a_lone_backup_is_the_players_save() -> void:

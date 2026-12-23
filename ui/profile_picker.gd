@@ -171,7 +171,7 @@ static func summary_text(s: Dictionary) -> Array[String]:
 	parts.append(TranslationServer.translate("Bloom %d%%") % int(s["bloom_pct"]))
 	# Only the game's two currencies: Cubes and Parts.
 	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
-	# "%s part" / "%s parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
+	# "%s Part" / "%s Parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
 	parts.append(L10nFmt.amount("parts", float(s.get("parts", 0.0))))
 	return [a, "  ·  ".join(parts)]
 
@@ -286,7 +286,7 @@ func _ask_name(n: int) -> void:
 	_limit_name(entry)
 	entry.custom_minimum_size = Vector2(380, 48)
 	box.add_child(entry)
-	var error := UITheme.label(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
+	var error := UITheme.label(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
 	error.hide()
 	box.add_child(error)
 	var prompt := _dialog
@@ -341,7 +341,7 @@ func _recoverable() -> Array:
 func _recover(n: int) -> void:
 	_close_dialog()
 	var box: VBoxContainer = _dialog_box(tr("RECOVER A PLANET"))
-	var intro := UITheme.label(tr("These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."), 14)
+	var intro := UITheme.label(tr("These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."), 14)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro.custom_minimum_size = Vector2(440, 0)
 	box.add_child(intro)
@@ -355,7 +355,7 @@ func _recover(n: int) -> void:
 		var pick := c.duplicate()
 		_btn_in(box, text, func() -> void:
 			_confirm(tr("RECOVER %s?") % Homeward.planet_name(k).to_upper(),
-				tr("This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."),
+				tr("This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."),
 				tr("Recover"), func() -> void:
 					if CradleMode.restore_orphan(int(pick["slot"]), pick["status"] == "tie"):
 						_changed = true
