@@ -224,8 +224,8 @@ static func _open_nodes() -> Array[Node]:
 	var bays: Array[Node] = out.filter(func(o: Node) -> bool: return o is BotBay)
 	for b: Node in bays:
 		out.erase((b as BotBay).screen)
-	# Juno's bar lies over a page that is a screen of its own. Only his Goals page is not.
-	return out.filter(func(o: Node) -> bool: return not (o is JunoHub) or (o as JunoHub).holds_play())
+	# Juno's bar lies over a page that is a screen of its own. His Goals page is counted as the bar.
+	return out.filter(func(o: Node) -> bool: return not (o is GoalsPage) and (not (o is JunoHub) or (o as JunoHub).holds_play()))
 
 
 static func _open() -> Array[String]:

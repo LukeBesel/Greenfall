@@ -154,7 +154,7 @@ msgstr ""
 msgid "Lens view"
 msgstr ""
 
-#: autoload/Settings.gd:22 ui/extras_panel.gd:327 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:22 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
 msgid "Pause"
 msgstr ""
 
@@ -3330,8 +3330,8 @@ msgstr ""
 msgid "Build a %s at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
-#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr ""
 
@@ -9161,99 +9161,99 @@ msgstr ""
 msgid "KEEPSAKES"
 msgstr ""
 
-#: ui/extras_panel.gd:289 ui/globe_view.gd:297
+#: ui/extras_panel.gd:306 ui/globe_view.gd:297
 msgid "Bases"
 msgstr ""
 
-#: ui/extras_panel.gd:291
+#: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr ""
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:312
 msgid "Before only"
 msgstr ""
 
-#: ui/extras_panel.gd:303
+#: ui/extras_panel.gd:320
 msgid "PHOTOS  ·  %d"
 msgstr ""
 
-#: ui/extras_panel.gd:316 ui/juno_hub.gd:20
+#: ui/extras_panel.gd:333 ui/juno_hub.gd:20
 msgid "Photo"
 msgstr ""
 
-#: ui/extras_panel.gd:326
+#: ui/extras_panel.gd:343
 msgid "Photos you take in photo mode show up here."
 msgstr ""
 
-#: ui/extras_panel.gd:327 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
 msgid "Photo mode"
 msgstr ""
 
-#: ui/extras_panel.gd:331
+#: ui/extras_panel.gd:348
 msgid "PHOTO MODE"
 msgstr ""
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
+#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
 msgid "No picture yet"
 msgstr ""
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:362
 msgid "No pictures yet."
 msgstr ""
 
-#: ui/extras_panel.gd:356
+#: ui/extras_panel.gd:373
 msgid "BEFORE"
 msgstr ""
 
-#: ui/extras_panel.gd:371
+#: ui/extras_panel.gd:388
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr ""
 
-#: ui/extras_panel.gd:379
+#: ui/extras_panel.gd:396
 msgid "not yet"
 msgstr ""
 
-#: ui/extras_panel.gd:391
+#: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr ""
 
-#: ui/extras_panel.gd:408
+#: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
 msgstr ""
 
-#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
+#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr ""
 
-#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
+#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
 msgid "No robots at this base."
 msgstr ""
 
-#: ui/extras_panel.gd:433
+#: ui/extras_panel.gd:450
 msgid "The garden is waiting for its first caretaker"
 msgstr ""
 
-#: ui/extras_panel.gd:437
+#: ui/extras_panel.gd:454
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr ""
 
-#: ui/extras_panel.gd:439
+#: ui/extras_panel.gd:456
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr ""
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:470
 msgid "CARETAKERS  ·  %d"
 msgstr ""
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:471
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr ""
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Press again to retire (+%d Parts)"
 msgstr ""
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Retire  (+%d Parts)"
 msgstr ""
 

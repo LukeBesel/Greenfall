@@ -155,7 +155,7 @@ msgstr "地图"
 msgid "Lens view"
 msgstr "镜头视角"
 
-#: autoload/Settings.gd:22 ui/extras_panel.gd:327 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:22 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
 msgid "Pause"
 msgstr "暂停"
 
@@ -3515,8 +3515,8 @@ msgstr "在标记的位置建造：%s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "在机器人舱建造一台 %s"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
-#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "在机器人舱建造一台机器人"
 
@@ -9336,99 +9336,99 @@ msgstr "苗圃"
 msgid "KEEPSAKES"
 msgstr "纪念品"
 
-#: ui/extras_panel.gd:289 ui/globe_view.gd:297
+#: ui/extras_panel.gd:306 ui/globe_view.gd:297
 msgid "Bases"
 msgstr "基地"
 
-#: ui/extras_panel.gd:291
+#: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi 到达每座基地时会拍一张照片，基地变干净后还会拍“之后”的照片。"
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:312
 msgid "Before only"
 msgstr "只有“之前”"
 
-#: ui/extras_panel.gd:303
+#: ui/extras_panel.gd:320
 msgid "PHOTOS  ·  %d"
 msgstr "照片  ·  %d"
 
-#: ui/extras_panel.gd:316 ui/juno_hub.gd:20
+#: ui/extras_panel.gd:333 ui/juno_hub.gd:20
 msgid "Photo"
 msgstr "照片"
 
-#: ui/extras_panel.gd:326
+#: ui/extras_panel.gd:343
 msgid "Photos you take in photo mode show up here."
 msgstr "在拍照模式中拍的照片会出现在这里。"
 
-#: ui/extras_panel.gd:327 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
 msgid "Photo mode"
 msgstr "拍照模式"
 
-#: ui/extras_panel.gd:331
+#: ui/extras_panel.gd:348
 msgid "PHOTO MODE"
 msgstr "拍照模式"
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
+#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
 msgid "No picture yet"
 msgstr "还没有照片"
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:362
 msgid "No pictures yet."
 msgstr "还没有照片。"
 
-#: ui/extras_panel.gd:356
+#: ui/extras_panel.gd:373
 msgid "BEFORE"
 msgstr "之前"
 
-#: ui/extras_panel.gd:371
+#: ui/extras_panel.gd:388
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "这张照片不见了。你仍然可以在拍照模式里自己拍。"
 
-#: ui/extras_panel.gd:379
+#: ui/extras_panel.gd:396
 msgid "not yet"
 msgstr "还没拍"
 
-#: ui/extras_panel.gd:391
+#: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "基地周围的土地清理过半时会拍下“之后”的照片。"
 
-#: ui/extras_panel.gd:408
+#: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
 msgstr "让机器人退休"
 
-#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
+#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "退休会返还一些零件，机器人会带着自己的名字和个性留在苗圃里。"
 
-#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
+#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
 msgid "No robots at this base."
 msgstr "这座基地没有机器人。"
 
-#: ui/extras_panel.gd:433
+#: ui/extras_panel.gd:450
 msgid "The garden is waiting for its first caretaker"
 msgstr "花园正等待第一位园丁"
 
-#: ui/extras_panel.gd:437
+#: ui/extras_panel.gd:454
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "老机器人或 Mk I-II 机器人可以在这里退休，照料苗圃花园。"
 
-#: ui/extras_panel.gd:439
+#: ui/extras_panel.gd:456
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "每位园丁让植物生长加快 %d%%，最多 %d%%。"
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:470
 msgid "CARETAKERS  ·  %d"
 msgstr "园丁  ·  %d"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:471
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "花园加成：植物生长快 %d%%（最多 %d%%）。"
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Press again to retire (+%d Parts)"
 msgstr "再按一次确认退休（+%d 零件）"
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Retire  (+%d Parts)"
 msgstr "退休  （+%d 零件）"
 

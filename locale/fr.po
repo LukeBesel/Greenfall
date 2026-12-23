@@ -155,7 +155,7 @@ msgstr "Carte"
 msgid "Lens view"
 msgstr "Vue optique"
 
-#: autoload/Settings.gd:22 ui/extras_panel.gd:327 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:22 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
 msgid "Pause"
 msgstr "Pause"
 
@@ -3516,8 +3516,8 @@ msgstr "Construis sur l'emplacement marqué : %s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "Construis à la baie à robots : %s"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
-#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "Construis un robot à la baie à robots"
 
@@ -9363,99 +9363,99 @@ msgstr "Pépinière"
 msgid "KEEPSAKES"
 msgstr "SOUVENIRS"
 
-#: ui/extras_panel.gd:289 ui/globe_view.gd:297
+#: ui/extras_panel.gd:306 ui/globe_view.gd:297
 msgid "Bases"
 msgstr "Bases"
 
-#: ui/extras_panel.gd:291
+#: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi prend une photo de chaque base à son arrivée, puis des photos « après » quand elle devient propre."
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:312
 msgid "Before only"
 msgstr "Avant seulement"
 
-#: ui/extras_panel.gd:303
+#: ui/extras_panel.gd:320
 msgid "PHOTOS  ·  %d"
 msgstr "PHOTOS  ·  %d"
 
-#: ui/extras_panel.gd:316 ui/juno_hub.gd:20
+#: ui/extras_panel.gd:333 ui/juno_hub.gd:20
 msgid "Photo"
 msgstr "Photo"
 
-#: ui/extras_panel.gd:326
+#: ui/extras_panel.gd:343
 msgid "Photos you take in photo mode show up here."
 msgstr "Les photos prises en mode photo apparaissent ici."
 
-#: ui/extras_panel.gd:327 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
 msgid "Photo mode"
 msgstr "Mode photo"
 
-#: ui/extras_panel.gd:331
+#: ui/extras_panel.gd:348
 msgid "PHOTO MODE"
 msgstr "MODE PHOTO"
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
+#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
 msgid "No picture yet"
 msgstr "Pas encore de photo"
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:362
 msgid "No pictures yet."
 msgstr "Pas encore de photos."
 
-#: ui/extras_panel.gd:356
+#: ui/extras_panel.gd:373
 msgid "BEFORE"
 msgstr "AVANT"
 
-#: ui/extras_panel.gd:371
+#: ui/extras_panel.gd:388
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "Cette photo manque. Tu peux toujours prendre les tiennes en mode photo."
 
-#: ui/extras_panel.gd:379
+#: ui/extras_panel.gd:396
 msgid "not yet"
 msgstr "pas encore"
 
-#: ui/extras_panel.gd:391
+#: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "La photo « après » vient quand les terres autour de la base sont à moitié propres."
 
-#: ui/extras_panel.gd:408
+#: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
 msgstr "METTRE UN ROBOT À LA RETRAITE"
 
-#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
+#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "La retraite rend quelques pièces, et le robot garde son nom et sa personnalité à la pépinière."
 
-#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
+#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
 msgid "No robots at this base."
 msgstr "Aucun robot dans cette base."
 
-#: ui/extras_panel.gd:433
+#: ui/extras_panel.gd:450
 msgid "The garden is waiting for its first caretaker"
 msgstr "Le jardin attend son premier jardinier"
 
-#: ui/extras_panel.gd:437
+#: ui/extras_panel.gd:454
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "Les vieux robots et les Mk I-II peuvent prendre leur retraite ici et s'occuper du jardin de la pépinière."
 
-#: ui/extras_panel.gd:439
+#: ui/extras_panel.gd:456
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "Avec chaque jardinier, les plantes poussent %d %% plus vite, jusqu'à %d %%."
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:470
 msgid "CARETAKERS  ·  %d"
 msgstr "JARDINIERS  ·  %d"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:471
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "Bonus du jardin : les plantes poussent %d %% plus vite (jusqu'à %d %%)."
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Press again to retire (+%d Parts)"
 msgstr "Appuie encore pour la retraite (+%d pièces)"
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Retire  (+%d Parts)"
 msgstr "Retraite  (+%d pièces)"
 

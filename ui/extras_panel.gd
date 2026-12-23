@@ -194,6 +194,23 @@ func _rebuild() -> void:
 	if _first == null:  # a page with nothing to press: its own tab has the focus
 		_first = _tab_btns[tab] if _tab_row.visible else _close_btn
 	_focus_current.call_deferred(_first)
+	_show_focus()
+
+
+## A new page is focused before its rows have their places, and its list then scrolls to a wrong one.
+func _show_focus() -> void:
+	for k: int in 2:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var at: Control = get_viewport().gui_get_focus_owner() if is_open else null
+	if at == null or not _body.is_ancestor_of(at):
+		return
+	var up: Node = at.get_parent()
+	while up != _body:
+		if up is ScrollContainer:
+			(up as ScrollContainer).ensure_control_visible(at)
+		up = up.get_parent()
 
 
 func _focus_current(control: Control) -> void:
