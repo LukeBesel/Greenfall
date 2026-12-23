@@ -132,6 +132,8 @@ static func way(ice: String, a: Vector2, b: Vector2) -> PackedVector2Array:
 	var path: PackedVector2Array = grid.get_point_path(_free(grid, a), _free(grid, b))
 	if path.is_empty():
 		return PackedVector2Array([b])
+	if path[0].distance_to(a) < GRID_M:  # he stands on it
+		path.remove_at(0)
 	path.append(b)
 	var out := PackedVector2Array()
 	var from: Vector2 = a
@@ -151,7 +153,8 @@ static func way(ice: String, a: Vector2, b: Vector2) -> PackedVector2Array:
 static func clear(ice: String, a: Vector2, b: Vector2) -> bool:
 	for w: Array in data()["ices"][ice]["white"]:
 		var c := Vector2(w[0], w[1])
-		if Geometry2D.get_closest_point_to_segment(c, a, b).distance_to(c) < float(w[2]) + 0.8:
+		# (standing nearer than that already, he may go away from it)
+		if Geometry2D.get_closest_point_to_segment(c, a, b).distance_to(c) < minf(float(w[2]) + 0.8, a.distance_to(c) - 0.02):
 			return false
 	return true
 

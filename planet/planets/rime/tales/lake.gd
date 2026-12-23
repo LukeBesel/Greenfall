@@ -52,6 +52,7 @@ var _speed: float = 0.0
 var _under: String = ""         # the line under him
 var _under_i: int = -1
 var _still: float = 0.0
+var _slow: int = 0              # ticks on a line that wants more speed
 var _glide: PackedVector2Array  # his own line since the last hole
 var _glide_mesh: MeshInstance3D
 var _glide_drawn: int = 0
@@ -176,7 +177,7 @@ func _count_lines(id: String) -> void:
 # --- What stands on the ice -------------------------------------------------------------------------
 
 func _tend() -> void:
-	var at: int = at_step()
+	var at: int = at_step() if lumi() is Patch else STEPS.size()  # the picture stage asks for any ice
 	ice("cut", 13, float(Lines.data()["ices"]["cut"]["radius"]))
 	if at >= STEPS.find("rime_lake_3"):  # found early: it is seen from the first one
 		ice("old", 13, float(Lines.data()["ices"]["old"]["radius"]))
@@ -195,7 +196,7 @@ func _dress(it: Ice, id: String) -> void:
 	var mat := it.sheet.material_override as ShaderMaterial
 	mat.set_shader_parameter("ice", Color(0.17, 0.27, 0.36))  # dark all over: this ice rings, only the white is dead
 	mat.set_shader_parameter("frozen_spec", 0.35)
-	mat.set_shader_parameter("frost_from", 0.9)
+	mat.set_shader_parameter("frost_from", 0.96)
 	var spots: Array = []
 	for kind: String in ["black", "white"]:
 		for p: Array in d[kind]:
@@ -422,6 +423,8 @@ func _physics_process(delta: float) -> void:
 	var may: bool = on != "" and bool(state["on"]) and not p.cine_hold and not _busy and p.can_process() \
 		and p.get_node_or_null("HoverSled") == null and get_tree().get_nodes_in_group(StoryScene.FILMS).is_empty()
 	if not may:
+		if on != "" and _now() != "" and on == ICE_OF[_now()] and p.get_node_or_null("HoverSled") != null:
+			_tell("sled", tr("The sled leaves no mark on this ice. Get off and skate."), 40.0)
 		if skates.on:
 			skates.take_off()
 		_leave_ice()
@@ -528,6 +531,7 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 	if best.is_empty():
 		return
 	if fresh > 0:
+		_slow = 0
 		_progress()
 		_ring_m += fresh * Lines.STEP_M
 		if _ring_m > RING_M:
@@ -542,7 +546,11 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 	if (_lines[best_key] as Lines.Line).done[_under_i] == 1:
 		return
 	match str(best["why"]):
-		"slow": _tell("slow", tr("Too slow. This ice only lets go at speed."), 14.0)
+		"slow":
+			_slow += 1
+			if _slow > 150:  # not while he only gathers speed
+				_slow = 0
+				_tell("slow", tr("Too slow. This ice only lets go at speed."), 14.0)
 		"white":
 			_tell("white", tr("White ice. This line is dead from here on.") if id == "rime_lake_4" else tr("White ice. The blades find nothing here."), 14.0)
 
@@ -1000,9 +1008,21 @@ func trail_bot(def: Dictionary) -> Dictionary:
 			side *= 1.0 if side.dot(q - Vector2(n.position.x, n.position.z)) > 0.0 else -1.0
 			return {"pos": it.at(q + side * 3.0), "near": 0.3, "press": false}
 	match id:
-		"rime_lake_1": return _bot_gate(it, q)
+		"rime_lake_1": return _bot_brake(it, q, _bot_gate(it, q))
 		"rime_lake_6": return _bot_hole(it, q)
-	return _bot_line(it, q, id)
+	return _bot_brake(it, q, _bot_line(it, q, id))
+
+
+## A near mark beside his way: at speed he would circle it for ever, so he brakes first, as anybody does.
+func _bot_brake(it: Ice, q: Vector2, move: Dictionary) -> Dictionary:
+	if _speed < 2.5 or not move.has("pos") or _under != "":
+		return move
+	var hv: Vector3 = it.global_basis.inverse() * (lumi() as Patch).sphere_motor.hv
+	var to: Vector2 = it.on(move["pos"]) - q
+	var ahead := Vector2(hv.x, hv.z)
+	if to.length() < 7.0 and absf(ahead.angle_to(to)) > 0.8:
+		return {"pos": it.at(q - ahead.normalized() * 5.0), "near": 0.3, "press": false}
+	return move
 
 
 func _bot_to(it: Ice, q: Vector2, to: Vector2, near: float, press: bool) -> Dictionary:
@@ -1013,6 +1033,8 @@ func _bot_to(it: Ice, q: Vector2, to: Vector2, near: float, press: bool) -> Dict
 ## Through the gate from the side he is on: first before it, then between the poles.
 func _bot_gate(it: Ice, q: Vector2) -> Dictionary:
 	var to: Vector2 = _near_gate(q)
+	if to.distance_to(q) > 7.0:
+		return _bot_to(it, q, to, 6.0, false)
 	for g: Array in Lines.data()["gates"]:
 		if Vector2(g[0], g[1]).is_equal_approx(to):
 			var l: Vector2 = (q - to).rotated(-deg_to_rad(float(g[2])))
@@ -1052,12 +1074,15 @@ func _bot_line(it: Ice, q: Vector2, id: String) -> Dictionary:
 		var way: int = (1 if l.way_at(i).dot(along) > 0.0 else -1) if along != Vector2.ZERO \
 			else (1 if up >= 0 and (down < 0 or posmod(up - i, l.done.size()) <= posmod(i - down, l.done.size())) else -1)
 		var next: int = up if way > 0 else down
-		if next >= 0 and (posmod((next - i) * way, l.done.size()) < 40 or l.closed):
+		if next >= 0:
 			return {"pos": it.at(_beyond(l, i + 8 * way)), "near": 0.3, "press": false}
 	var g: Vector2i = _gap(l, q)
 	_bot_way = 1 if l.points[g.x].distance_to(q) <= l.points[g.y + 1].distance_to(q) else -1
 	var from: int = g.x if _bot_way > 0 else g.y
-	var start: Vector2 = _beyond(l, from - RUN * _bot_way)
+	var run: int = RUN
+	while run > 2 and Lines.to_white(ICE_OF[id], _beyond(l, from - run * _bot_way)) < 1.2:
+		run -= 1
+	var start: Vector2 = _beyond(l, from - run * _bot_way)
 	if start.distance_to(q) > 1.6 and not _before(l, q, from):
 		return _bot_to(it, q, start, 1.5, false)
 	return {"pos": it.at(_beyond(l, from + 3 * _bot_way)), "near": 0.3, "press": false}
@@ -1159,9 +1184,9 @@ func _frame(cam: Camera3D, bench: Node3D, shot: int) -> void:
 	var look: Vector3
 	match shot:
 		0:
-			a = f * Vector3(3.4, 1.9, -4.2)
-			z = f * Vector3(1.6, 2.3, -5.4)
-			look = f * Vector3(-1.0, 0.4, 12.0)
+			a = f * Vector3(-3.0, 1.8, -4.0)
+			z = f * Vector3(-1.6, 2.3, -5.2)
+			look = f * Vector3(1.0, 0.4, 12.0)
 		1:
 			var l: PackedVector2Array = (_lines["rime_lake_7:0"] as Lines.Line).points
 			a = it.at(l[212] + Vector2(0.5, 0.0), 0.75)
