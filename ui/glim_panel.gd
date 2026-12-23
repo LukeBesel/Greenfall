@@ -70,7 +70,7 @@ func _ready() -> void:
 	foot.add_child(_gear)
 	var hint: Label = UITheme.label("", 13, UITheme.MUTED)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Settings.bind_text(hint, func() -> String: return tr("%s  close") % Settings.glyph("pause"))
+	Settings.bind_text(hint, func() -> String: return tr("%s  close") % Settings.glyph("ui_cancel"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	foot.add_child(hint)
 	_root.visible = false

@@ -540,7 +540,7 @@ func _notification(what: int) -> void:
 
 
 func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("open_globe")
+	return tr("Close  [%s]") % Settings.glyph("open_globe" if not Settings.last_input_pad else "ui_cancel")
 
 
 func open_screen() -> void:
@@ -631,7 +631,10 @@ func close_screen() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	# E opened a machine's own screen, which has no tabs for it to turn: it closes it too (a controller's
+	# A is E as well, and presses the focused button).
+	var opener: bool = solo != "" and event.is_action_pressed("interact") and not event.is_action("ui_accept")
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or opener:
 		close_screen()
 		get_viewport().set_input_as_handled()
 

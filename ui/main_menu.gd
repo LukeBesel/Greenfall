@@ -850,8 +850,15 @@ func _build_credits() -> void:
 	back.custom_minimum_size = Vector2(150, 44)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_END
 	back.pressed.connect(_on_sub_closed.bind(1))
+	# Back is the only stop on this page: up and down scroll the names (only the wheel could).
+	back.gui_input.connect(func(e: InputEvent) -> void:
+		var way: int = int(e.is_action_pressed("ui_down", true)) - int(e.is_action_pressed("ui_up", true))
+		if way != 0:
+			scroll.scroll_vertical += way * 60
+			back.accept_event())
 	UITheme.juice(back)
 	vb.add_child(back)
+	scroll.set_meta("pad_scroll", true)
 	_credits.set_meta("back", back)
 
 

@@ -111,6 +111,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	cl.set_meta("shut", shut)
 	var catcher := _OverlayInput.new()
 	catcher.on_close = shut
+	catcher.on_tab = lp.next_tab
 	cl.add_child(catcher)
 	(w if w and w.is_inside_tree() else tree.root).add_child(cl)
 	tree.paused = true
@@ -126,6 +127,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 
 class _OverlayInput extends Node:
 	var on_close: Callable
+	var on_tab: Callable
 
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
@@ -133,6 +135,9 @@ class _OverlayInput extends Node:
 	func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 			on_close.call()
+			get_viewport().set_input_as_handled()
+		elif not get_parent().has_meta("closing") and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
+			on_tab.call(1 if event.is_action_pressed("ui_tab_next") else -1)
 			get_viewport().set_input_as_handled()
 
 
@@ -307,6 +312,14 @@ func _cycle_category(step: int, sc: ScrollContainer) -> void:
 				sc.ensure_control_visible(btn)
 				return
 		return
+
+
+## LB / RB (and their keys): the next open tab, with the focus on it: the old page's controls are gone.
+func next_tab(step: int) -> void:
+	_cycle_category(step, _list.get_parent() as ScrollContainer)
+	for b: Button in _who_btns:
+		if str(b.get_meta("who")) == _who:
+			b.grab_focus()
 
 
 func _available(id: String) -> bool:
