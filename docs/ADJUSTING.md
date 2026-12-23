@@ -305,6 +305,33 @@ current targets, shorter GUT checks and timing a fresh player run.
 | Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes`, `clean_before_crew` | Clean 1, build the bench, Bot Bay and robot, then reach 4 total | Each local clear counts once, even when a save already has 4. Gantry Works also needs its outpost. |
 | Goal rewards | `data/goals.json` goal `reward` | | Paid when the step completes. |
 
+## What each base level opens
+
+The home base has one list at the workbench, **Upgrades → Base**: what can be built at this level, the next base level with what it opens, then a look at two of the things it opens. Everything is still paid for and built one at a time.
+
+| Base level | Opens at the workbench | Research it opens |
+|---|---|---|
+| 1 Lean-to | Signal Tower and its Mk II, Juno's repair, Bot Bay, Lean-to, Generator, Yard Lamps, Sled Post (once a hover-sled is owned), Twin Incinerator | |
+| 2 Workshop | Locker, CD Player (not on Verdance, where the start radio moves to the workbench by itself), Blink (or after 25 minutes of play), Air Scrubbers, Research Desk, Plasma Incinerator | Conveyor |
+| 3 Depot | Request Board, Core Press, Signal Tower Mk III | Auto-Baler |
+| 4 Solar Yard | Fusion Incinerator, Telescope (or its research) | Recycler |
+| 5 Garden Yard | Signal Tower Mk IV | |
+| Story, no level | the rocket (Garden Row's pad), the Bot Fabricator (Gantry Works awake), the Museum (after Verdance's ending) | |
+
+A far base is level 1 on arrival (Workbench, Bot Bay) and level 2 once its landmark is woken, which opens its Locker.
+
+Nothing stands after a landing. The start yard has the crashed pod, a broken workbench (E repairs it, free) and a marked spot for the trash bin. Every far base has marked spots only: the trash bin first (it is the first step of every base's chain, `HubPlan.chain`), then the Workbench and the Bot Bay. The Locker is not handed out either: base level 2 opens it. The landing yard on Ochre, Tidewell, Rime and Anvil has marked spots for the trash bin and the workbench, and both are free (`Camp.bench_missing`, played by `--planet-start=ochre --walk-landing`). The trash bin and its scale are free everywhere, because nothing can be earned before they stand. A save from before keeps its workbench, its Locker, and the bin at its start yard and at every base already visited (`Camp.bin_ok`, `FarYard._keep_old_bins`).
+
+| What | Where | Note |
+|---|---|---|
+| The level that opens a build | `data/builds.json` `base_level`, or `base_levels` with one entry per tier | The only place for it. The systems read it through `HubBuilds.base_level()`. What already stands stays, whatever the level. |
+| The level that opens a machine's research | `data/research.json` `min_base_level` | A researched machine can be built at any level. |
+| The Research Desk and Request Board | `data/workbench.json` `tiers[].requires` | |
+| A far base's spots | `data/builds.json` `far` | 1 on arrival, 2 after the wake. |
+| Order in the list | the order of `data/builds.json` | At most two locked rows show per group. |
+
+Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
+
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 

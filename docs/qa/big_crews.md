@@ -72,6 +72,16 @@ All in `robots/sphere/sphere_crew.gd`.
 3. **Every frame walked the whole roster** to find the 48 near robots and the far group whose turn
    it was: 2.6 ms at 3,000. The crew now keeps the near robots in a list and the far groups per round.
 
+4. **A cleaner at work looked up its stats five times a frame.** `Economy.robot_stat` builds the
+   stat's name and runs it through upgrades, research, designs and base boosts on every call.
+   The crew now works each (type, stat, tier) out once per tick (`_stat`). This is the cost of
+   the few robots round Lumi, not of the far crew: with 48 near robots the crew tick went from
+   4.0 to 2.3 ms a frame (480 robots, 120 game seconds, same junk and sales). A real 2019 Intel
+   MacBook measured 2.2 ms for six robots before this change.
+
+Tried and dropped: two savings in the robot body (one neighbour lookup instead of two, no ground
+lookup while standing still) measured as no gain, 85 microseconds a step either way.
+
 Tried and dropped: a limit on far job searches per frame. It removed the worst frames but starved
 the crew (12% less junk at 1,000 robots), because most searches are the cheap "nothing here" kind.
 
@@ -79,8 +89,9 @@ the crew (12% less junk at 1,000 robots), because most searches are the cheap "n
 
 - The worst 1% of frames at 3,000 robots is still 21 ms of crew time: several robots finishing a
   tile and searching for the next in the same frame (a search is 0.5 to 2 ms).
-- 48 near bodies cost about 5 ms a frame outside the crew tick (their own movement and looks),
-  the same at 1,000 and 3,000.
+- A robot body costs about 0.085 ms a step on the cloud box: steering round its neighbours and
+  walls, then its animation (about 40% of it). That is how robots move and look, so it was left.
+  48 of them are about 2 ms a frame here and more on a slow laptop.
 - `SphereBales.sync` reads every bale three times a second.
 
 ## Not measured here

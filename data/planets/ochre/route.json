@@ -4,7 +4,7 @@
      "desc": "Clear the old depot so we can trace the miners' tracks.",
      "lines": ["A trail of slag leads from the depot to a wheel as tall as a house."]},
     {"id": "tower", "text": "Build the signal tower", "type": "tower", "target": 1,
-     "desc": "Workbench, Build tab. Then WREN can talk to you.",
+     "desc": "Workbench, under Base. Then WREN can talk to you.",
      "lines": ["Build the tower, Lumi. Then I can stay with you."]},
     {"hub": 2}, {"hub": 3},
     {"id": "ochre_power", "text": "Clean 10% of Ochre", "type": "planet_pct", "target": 0.1, "radio": true,

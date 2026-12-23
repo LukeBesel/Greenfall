@@ -416,6 +416,7 @@ static func _shot(name: String) -> void:
 static func _base_state() -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()  # the restart checklist is long done by now
@@ -494,6 +495,10 @@ static func _part_hex2() -> void:
 		return
 	var c: Array[String] = _card()
 	_check(c[0] == "Clean 3 hexes" and c[3] == "1 / 3", "hex2: the card says Clean 3 hexes, 1 / 3 (%s)" % str(c))
+	for k: int in 8:  # the pick can come a moment after the step changes (a busy computer): 2 s at most
+		if ob.target_hex >= 0:
+			break
+		await tree.create_timer(0.25).timeout
 	_check(ob.target_hex >= 0, "hex2: a hex is outlined on the ground (%d)" % ob.target_hex)
 	await _face_target()
 	await _shot("hex2_start")
@@ -1188,7 +1193,7 @@ static func _part_shuttle() -> void:
 	GameState.flags.erase("shuttle_plans")
 	await tree.create_timer(1.0).timeout
 	_check(not Hub.rocket_built() and not os_.rocket_unlocked() and not os_.rocket_spot.visible, "shuttle: no rocket stands on the pad")
-	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the Build tab does not list it")
+	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the workbench does not list it")
 	var spot: Node3D = w.get_node_or_null("BuildSpot_shuttle") as Node3D
 	_check(spot == null or not spot.visible, "shuttle: no spot is marked on the home pad")
 	var ids: Array = ob.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
@@ -1337,6 +1342,7 @@ static func _part_base3() -> void:
 	_check(moved, "base3 done: the card moves on (%s)" % _step_id())
 	await tree.create_timer(1.5).timeout
 	# (13 Dec) Contracts._bench_hint waits until the board can be paid: base 3 takes the whole purse.
+	_toasts.assign(_toasts.filter(func(t: String) -> bool: return not t.begins_with("Base upgraded: ")))  # that one lists what the level opens
 	_check(not _said("New at the workbench") and not _said("Request Board"), "base3: no Requests line while the Request Board can't be paid (%s)" % str(_toasts))
 	cost = BenchTiers.next_cost()
 	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))
