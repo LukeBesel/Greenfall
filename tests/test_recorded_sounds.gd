@@ -38,3 +38,13 @@ func test_the_film_only_asks_for_sounds_that_exist() -> void:
 	for shot: Dictionary in film["shots"]:
 		for x: Array in shot.get("sfx", []):
 			assert_true(Audio.has_sound(str(x[1])), "%s in %s" % [x[1], shot["id"]])
+
+
+## [finish-sounds] Rime's finish moment (the ice opens): its five recorded sounds are there to play,
+## and the open-water lapping loops on.
+func test_rimes_finish_moment_has_its_sounds() -> void:
+	for sound: String in ["ice_groan", "ice_crack", "steam_breath", "aurora_shimmer", "lake_lap"]:
+		assert_true(Audio.has_sound(sound), sound)
+	assert_between((Audio.streams_of("ice_crack")[0] as AudioStream).get_length(), 8.0, 10.0, "the crack runs from 2 to 11 s")
+	var lap: AudioStreamWAV = Audio.streams_of("lake_lap")[0]
+	assert_eq(lap.loop_mode, AudioStreamWAV.LOOP_FORWARD, "the lapping loops on")

@@ -110,10 +110,17 @@ func select(id: String) -> void:
 func open() -> bool:
 	if is_open or world == null or decor == null or StoryScene.busy(world):
 		return false
+	if _taken():
+		return false
 	if not Decor.unlocked():
 		EventBus.toast.emit(tr("Garden Mode opens when this base reaches level 5, or once the Cradle comes home."), "info")
 		Audio.play("buzz", 1.2, -10.0)
 		return false
+	var so := world.get("orbit") as SliceOrbit
+	if so and so.cam and so.cam.view == "command":
+		# From the pause menu in the Command view (a controller's Start): placing is done from the
+		# follow camera, and leaving gave Lumi the move keys back under the Command view.
+		so.set_command_view(false)
 	is_open = true
 	var patch: Node3D = world.patch
 	var fwd: Vector3 = -patch.global_transform.basis.z
@@ -160,6 +167,7 @@ func close() -> void:
 	if _tiles:
 		_tiles.visible = false
 	var cam: Object = _cam()
+	cam.set("lens_view", false)  # its key works on the camera, also in here: Juno's button then only ended the lens
 	cam.set("target", _cam_target if is_instance_valid(_cam_target) else world.patch)
 	cam.set("distance", _cam_dist)
 	cam.set("pitch", _cam_pitch)
@@ -331,6 +339,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		used = false
 	if used:
 		get_viewport().set_input_as_handled()
+
+
+## Something else has the screen or the camera: a rocket flight (leaving Garden Mode gave Lumi the
+## keys back in the air), the map, the rocket's list.
+func _taken() -> bool:
+	if bool(world.get("launching")):
+		return true
+	var so := world.get("orbit") as SliceOrbit
+	if so == null:
+		return false
+	return so.overlay_open() or (so.sites != null and so.sites.hop != null and so.sites.hop.flying)
 
 
 # --- [orbB] The globe: the placer works in the decor's hub frame; the camera is the SphereCam ----

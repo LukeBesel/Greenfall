@@ -11,6 +11,16 @@ static func _open(sm: SiteManager, i: int) -> bool:
 	return HubPlan.woken(i) and FarYard.is_built(i, "bot_bay")
 
 
+## Bases whose Bot Bay is open: the yards a worker can ride between.
+static func open_bases(sites: Node) -> int:
+	var sm := sites.get("sm") as SiteManager if sites else null
+	var n := 0
+	if sm:
+		for i: int in sm.sites.size():
+			n += int(_open(sm, i))
+	return n
+
+
 static func _room(fleet: SphereFleet, hub: int, role: String) -> bool:
 	var left := fleet.crew_cap()
 	for u: Dictionary in fleet.crew.units:
@@ -86,10 +96,11 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 ## worker moves, so the next dispatch sees the new crew and any new claims.
 static func redeploy(sites: Node) -> Dictionary:
 	var sm := sites.get("sm") as SiteManager if sites else null
-	if not sm or sm.planet_id != "verdance":
+	# [planet-features] "crew_shuttle": on every planet unless its data switches it off.
+	if not sm or not BotFabricator.feature(sm.planet_id, "crew_shuttle"):
 		return {}
 	var fleet := _fleet(sites)
-	if not fleet or fleet.crew.planet_id != "verdance":
+	if not fleet or fleet.crew.planet_id != sm.planet_id:
 		return {}
 	var crew := fleet.crew
 	var staff := {}

@@ -226,6 +226,26 @@ says `"hub_steps": "shared"`. Every other planet gets `"_default".hub_steps`, wh
   every planet. A planet that needs a different early chain still needs a per-planet objectives
   list (to do, with v6pace).
 
+### Step 7c. Guidance on the planet's own route
+
+`PlanetSteps.guided(id)` is on for every planet (planet.json `"features": {"guidance": false}` turns it
+off). With it the card and Juno give a new planet what Verdance has: crew and Parts tips in local
+money, funded actions, planet-wide markers on percent steps, side bases, return visits.
+
+Steps can be added, moved or dropped at any time: the save keeps the route's step ids, and an older save
+goes back to the first step it has neither met nor done. Never rename an id or reuse one for another step.
+
+In `data/planets/<id>/route.json`:
+- a step may have a `"hint"`: shown after the player has stood still on it for 50 s, or while it waits
+  (`wait_flag`, `needs_bench`);
+- the generated base steps take their line from `story.json`: `"steps": {"hub_wake_3": {"why": "..."}}`
+  (also `hub_fly_N`, `rocket_tier_N`);
+- a goal may have its own `"why"`, shown above its reward;
+- a `planet_pct` step with bases still to come after it also offers the flight to the next one.
+
+`data/planets/<id>/chapters.json` is `{"chapters": [{id, title, starts_at, line, done}]}`. `starts_at` is
+a step or goal id of that route, or `hub_fly_N` / `hub_wake_N`.
+
 ### Step 8. Translations
 
 Every player-facing string in the new blocks (`name`, hub `name`, `desc`, `hint`, `reason`,
@@ -237,8 +257,12 @@ the extractor, so Testworld's strings stay English and out of the catalog.
 ### Step 8b. The planet's own folder and scenes
 
 - **Data**: a planet's blocks may live in its own folder, `data/planets/<id>/` (`planet.json`,
-  `homeward.json`, `story.json`, `chapters.json`, `route.json`), which go on top of the shared files
-  named in the steps above. The shared file still needs the planet's empty block, which sets the
+  `homeward.json`, `story.json`, `chapters.json`, `route.json`, `life.json`), which go on top of the shared files
+  named in the steps above. `life.json` has the shape of one planet's block in `data/life.json`.
+  `preload.json` (`models`, `shaders`, `materials`) lists what only this planet's first load needs;
+  a start on the planet with `--record-preload` prints the models.
+- **Juno**: `"juno": {"<step id>": "..."}` in `story.json` is what he says for the route's own steps
+  and for `hub_fly_N`. At a base's repair (`hub_wake_N`) he reads the live job instead. The shared file still needs the planet's empty block, which sets the
   order. Read them through `PlanetFiles` (core/planet_files.gd) only.
 - **Museum**: every planet has one at its home base. `museum.json` in the same folder (or the planet's
   entry in `data/museum.json`) says where it stands, what it costs and which finds stand in which

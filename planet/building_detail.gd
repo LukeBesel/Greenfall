@@ -266,6 +266,18 @@ class Geo:
 		var z: Vector3 = x.cross(y).normalized()
 		box(Transform3D(Basis(x, y, z), (a + b) * 0.5), Vector3(l, r * 2.0, r * 2.0))
 
+	## Takes away the side of the box made last that faces `nrm`.
+	func drop_last_box_side(nrm: Vector3) -> void:
+		for i: int in range(v.size() - 6, maxi(v.size() - 42, -1), -6):
+			if n[i].dot(nrm) > 0.9:
+				var keep: int = v.size() - i - 6
+				v = v.slice(0, i) + v.slice(i + 6, i + 6 + keep)
+				n = n.slice(0, i) + n.slice(i + 6, i + 6 + keep)
+				c = c.slice(0, i) + c.slice(i + 6, i + 6 + keep)
+				u = u.slice(0, i) + u.slice(i + 6, i + 6 + keep)
+				u2 = u2.slice(0, i) + u2.slice(i + 6, i + 6 + keep)
+				return
+
 	func empty() -> bool:
 		return v.is_empty()
 
@@ -298,6 +310,7 @@ class Geo:
 # --- Builders --------------------------------------------------------------------------------
 
 var rng := RandomNumberGenerator.new()
+var way_in := Vector2.ZERO  # from and to, metres along the next kit front: no room panel on its ground floor there
 ## CityView supplies a removable layer for the current block. Outskirts
 ## and standalone models keep the same pieces in their ordinary batches.
 var roof_damage: Geo
@@ -1155,7 +1168,15 @@ func _kit_front(body: Geo, det: Geo, r: Rect2, face: Vector2, height: float, fac
 	var offset := _bay_uv(r, seed_v & 0xffff)
 	body.uv = Vector2(offset.y if absf(face.x) > 0.5 else offset.x, NO_WALL)
 	body.mat(K_ROOM, Color.WHITE)
-	body.quad(left, right, right + up, left + up, f)
+	if way_in == Vector2.ZERO:
+		body.quad(left, right, right + up, left + up, f)
+	else:  # open at the foot of one bay (ShopBay's room)
+		var p0 := left + a * (way_in.x - 0.03)
+		var p1 := left + a * (way_in.y - 0.03)
+		var over := Vector3.UP * (FLOOR_H - 0.04)
+		body.quad(left, p0, p0 + up, left + up, f)
+		body.quad(p1, right, right + up, p1 + up, f)
+		body.quad(p0 + over, p1 + over, p1 + up, p0 + up, f)
 	body.uv = saved_uv
 
 	# Rain hopper, cast-iron downpipe and straps along a masonry joint. Keep the street

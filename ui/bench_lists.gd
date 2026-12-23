@@ -340,19 +340,19 @@ static func upgrades_counter() -> String:
 # --- Build --------------------------------------------------------------------------------
 
 ## The Bay shows the same example as the workbench before the machine is built.
-static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool) -> Dictionary:
+static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool, pid: String = "verdance") -> Dictionary:
 	var table := []
 	var warning := ""
 	var ready_note := ""
 	# Only the table is charged at checkout. Show an example job
 	# and its separate reserve before the player commits to it.
-	var config := BotFabricator.settings("verdance")
+	var config := BotFabricator.settings(pid)
 	var example := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
-	var reserve := BotFabricator.reserve_for(world, "verdance")
+	var reserve := BotFabricator.reserve_for(world, pid)
 	if example != "":
 		var model := _tr(str(Economy.robots[example].name))
 		var label := model + " · " + _tr("%ds") % roundi(config.build_s)
-		var worker := BotFabricator.robot_cost(example, "verdance")
+		var worker := BotFabricator.robot_cost(example, pid)
 		table.append([label, Currencies.cost_text(worker, 1.0, true), worker, "cost"])
 		if show_balance:
 			var gaps := PackedStringArray()
@@ -365,7 +365,7 @@ static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool)
 				warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
 			else:
 				ready_note = _tr("Enough for the table, %s and reserve.") % model
-	var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
+	var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive(pid) else _tr("Keep in reserve")
 	table.append([caption, Currencies.cost_text(reserve, 1.0, true), reserve, "cost"])
 	return {"rows": table, "warning": warning, "ready": ready_note}
 
@@ -379,8 +379,8 @@ static func builds(world: Node) -> Array:
 		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
 		var warning := ""
 		var ready_note := ""
-		if id == "bot_fabricator" and BotFabricator.planet_of(world) == "verdance":
-			var quote := fabricator_quote(world, e.cost, reason == "")
+		if id == "bot_fabricator" and BotFabricator.local_orders(BotFabricator.planet_of(world)):
+			var quote := fabricator_quote(world, e.cost, reason == "", BotFabricator.planet_of(world))
 			table.append_array(quote.rows)
 			warning = quote.warning
 			ready_note = quote.ready
