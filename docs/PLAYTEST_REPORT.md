@@ -33,6 +33,14 @@ This laptop cannot open pull requests, so please open them from here. The base i
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
+### State on 23 December, 11:00
+
+- **The laptop was restarted at 10:38.** Nothing ran from about 07:40 until then. The Windows service that held several gigabytes is back to 0.07 GB, but only about 2 GB of 16 were free ten minutes after the restart.
+- **Next: job 0, version `418a4040f`.** It is being built now and gets measured before anything else. No other game or test runs meanwhile.
+- **After that:** the robot test (job 10), the helpers' tests by turns, the timed first game (job 0b) and the hour without stopping (job 11).
+- **The new table of owners answers two questions below:** the loading branch now takes its lines in others' files, except the one in `systems/shader_preheat.gd`. The Sled Post branch goes on too. The bugs of the hover-sled and the boost get a branch as well, `team/playtest-sled-bugs`.
+- **About the ten first starts below:** they chose Light with `--rendering-method mobile`, which you have ruled out since. c93c7528 is older than PR 263, so there was no fix to skip, but the 15 starts you ask for will be done as you describe, with Light chosen in the settings.
+
 ### State on 23 December, 07:30
 
 **Loading time (job 2): faster, not at the goal, and not pushed yet.** Exported build, 1280x720, Low. Both versions ran by turns between 06:59 and 07:11, three starts each. All six starts reached the opening film.
