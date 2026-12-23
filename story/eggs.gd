@@ -1083,7 +1083,7 @@ func _play_jukebox() -> void:
 	if _jukebox_player == null:
 		_jukebox_player = AudioStreamPlayer3D.new()
 		_jukebox_player.finished.connect(_stop_jukebox.bind(false))  # [eggs2]
-		_jukebox_player.bus = "SFX"
+		_jukebox_player.bus = "Jukebox"  # follows the Music slider, but not the hush it asks for
 		_jukebox_player.unit_size = 6.0
 		_jukebox_player.max_distance = 45.0
 		_jukebox_player.volume_db = 2.0

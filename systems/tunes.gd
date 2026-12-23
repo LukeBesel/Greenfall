@@ -593,7 +593,7 @@ static func play_count(id: String) -> int:
 
 ## Muting either slider must not silently spend the only listen.
 static func scratch_muted() -> bool:
-	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.music_volume <= 0.0001 \
+	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.songs_volume <= 0.0001 \
 		or no_sound_device(AudioServer.get_driver_name(), DisplayServer.get_name())
 
 

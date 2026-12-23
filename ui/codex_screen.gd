@@ -214,7 +214,7 @@ func open_screen(tab: String = "") -> void:
 	_build_tab()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 1.5, -14.0)
+	Audio.play("whoosh", 1.5, -14.0, 0.04, "menu")
 	if _tween:
 		_tween.kill()
 	_root.modulate.a = 0.0

@@ -133,6 +133,10 @@ func _ready() -> void:
 		_loops = _early["loops"]
 		_rng.state = _early["rng"]
 	_load_recorded()
+	# The same takes under names of their own, so bus_of gives them their own slider. Not in
+	# _generate_all(): what that makes is shipped as a file (audio/made_sounds.gd).
+	_sounds["speech"] = _sounds["blip"]
+	_sounds["robot_hello"] = _sounds["robot_start"]
 	for i: int in 24:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
@@ -190,7 +194,8 @@ func _exit_tree() -> void:
 func _setup_buses() -> void:
 	# [v6sound] One bus per slider: Music (and Songs, audio/tunes_director.gd), Ambience, SFX, UI.
 	# [v10snd] Jingles: the reward sounds (fanfare, chime, upgrade and level-up stingers), their own slider.
-	for bus_name: String in ["Music", "SFX", "Ambience", "UI", "Jingles"]:
+	# Voices, Robots and Jukebox stand beside the SFX bus they came from, with the same small room.
+	for bus_name: String in ["Music", "SFX", "Ambience", "UI", "Jingles", "Voices", "Robots", "Jukebox"]:
 		if AudioServer.get_bus_index(bus_name) == -1:
 			AudioServer.add_bus()
 			var idx: int = AudioServer.bus_count - 1
@@ -206,15 +211,21 @@ func _setup_buses() -> void:
 			mhp.cutoff_hz = hp_hz
 			mhp.resonance = 0.5
 			AudioServer.add_bus_effect(0, mhp)
+		# Mono sound (Settings.mono_audio): no difference left between the ears. Before the limiter,
+		# so that still has the last word. apply_volumes() turns it on.
+		var mono := AudioEffectStereoEnhance.new()
+		mono.pan_pullout = 0.0
+		AudioServer.add_bus_effect(0, mono)
 		var mlim := AudioEffectHardLimiter.new()
 		mlim.ceiling_db = -0.5
 		AudioServer.add_bus_effect(0, mlim)
-	var sfx: int = AudioServer.get_bus_index("SFX")
-	if AudioServer.get_bus_effect_count(sfx) == 0:
-		var rev := AudioEffectReverb.new()
-		rev.room_size = 0.25
-		rev.wet = 0.08
-		AudioServer.add_bus_effect(sfx, rev)
+	for bus_name: String in ["SFX", "Voices", "Robots", "Jukebox"]:
+		var sfx: int = AudioServer.get_bus_index(bus_name)
+		if AudioServer.get_bus_effect_count(sfx) == 0:
+			var rev := AudioEffectReverb.new()
+			rev.room_size = 0.25
+			rev.wet = 0.08
+			AudioServer.add_bus_effect(sfx, rev)
 	var jin: int = AudioServer.get_bus_index("Jingles")
 	if AudioServer.get_bus_effect_count(jin) == 0:  # the same small room as the SFX
 		var jrev := AudioEffectReverb.new()
@@ -246,17 +257,41 @@ func _setup_buses() -> void:
 
 func apply_volumes() -> void:
 	# [sound] A slider at 0 mutes its bus (linear_to_db(0) is -inf); the duck rides on top.
-	# [v6sound] Four sliders under Master, each with its own bus; trims and the duck are data/sound.json.
-	_set_bus_level(0, Settings.master_volume, 0.0)
+	# [v6sound] The sliders under Master, each with its own bus; trims and the duck are data/sound.json.
+	_set_bus_level(0, 0.0 if _in_background and Settings.mute_unfocused else Settings.master_volume, 0.0)
+	for i: int in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectStereoEnhance and AudioServer.is_bus_effect_enabled(0, i) != Settings.mono_audio:
+			AudioServer.set_bus_effect_enabled(0, i, Settings.mono_audio)
 	_set_bus_level(AudioServer.get_bus_index("SFX"), Settings.sfx_volume, SoundCfg.bus_trim_db("SFX"))
+	_set_bus_level(AudioServer.get_bus_index("Voices"), Settings.voice_volume, SoundCfg.bus_trim_db("Voices"))
+	_set_bus_level(AudioServer.get_bus_index("Robots"), Settings.robot_volume, SoundCfg.bus_trim_db("Robots"))
 	_set_bus_level(AudioServer.get_bus_index("UI"), Settings.ui_volume, SoundCfg.bus_trim_db("UI"))
 	_set_bus_level(AudioServer.get_bus_index("Jingles"), Settings.jingle_volume, SoundCfg.bus_trim_db("Jingles"))
-	var music_level: float = 0.0 if _loading_music_muted else Settings.music_volume * (1.0 - _hush)
+	_set_bus_level(AudioServer.get_bus_index("Jukebox"), Settings.music_volume, SoundCfg.bus_trim_db("Jukebox"))
+	var music_open: float = 0.0 if _loading_music_muted else 1.0 - _hush
 	var music_duck_db: float = SoundCfg.duck("music_db", DUCK_MUSIC_DB) * _duck
-	for bus_name: String in ["Music", "Songs"]:
-		_set_bus_level(AudioServer.get_bus_index(bus_name), music_level, SoundCfg.bus_trim_db(bus_name) + music_duck_db)
+	_set_bus_level(AudioServer.get_bus_index("Music"), Settings.music_volume * music_open, SoundCfg.bus_trim_db("Music") + music_duck_db)
+	_set_bus_level(AudioServer.get_bus_index("Songs"), Settings.songs_volume * music_open, SoundCfg.bus_trim_db("Songs") + music_duck_db)
 	_set_bus_level(AudioServer.get_bus_index("Ambience"), Settings.ambience_volume,
 		SoundCfg.bus_trim_db("Ambience") + SoundCfg.duck("ambience_db", DUCK_AMB_DB) * _duck)
+
+
+## Another program's window is in front (Settings.mute_unfocused). Only the application's own focus
+## counts: a window's is also lost to the game's own menus and pop-ups.
+var _in_background: bool = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_set_background(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_set_background(false)
+
+
+func _set_background(on: bool) -> void:
+	if _in_background != on:
+		_in_background = on
+		apply_volumes()
 
 
 func _set_bus_level(idx: int, linear: float, offset_db: float) -> void:
@@ -431,7 +466,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.stream = list[pick_take(sound, list.size())]
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
 	p.volume_db = volume_db + trim
-	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
+	p.bus = SoundCfg.bus_of(sound, tag)  # UI sounds, voices, robots and animal calls have their own sliders
 	p.play()
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
@@ -1101,6 +1136,9 @@ func _turn_play(now_s: float) -> void:
 
 func _process(delta: float) -> void:
 	_sync_world_pause()  # [v8pause]
+	# A focus notice that never came must not leave the game silent.
+	if _in_background and DisplayServer.get_name() != "headless" and DisplayServer.window_is_focused():
+		_set_background(false)
 	var loading := Loader.busy()
 	if _loading_music_muted != loading:
 		_loading_music_muted = loading

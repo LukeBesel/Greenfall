@@ -117,8 +117,8 @@ A new planet: add a block with its id there (and a folder if you like).
 | To change | Edit |
 |---|---|
 | Where the six sliders in Settings start for a new player (Master, Music, Sound effects, Reward sounds, Wind and animals, Interface) | `volumes` (0 to 1): `master`, `music`, `sfx`, `jingles`, `ambience`, `ui` |
-| A fixed trim under a slider (Music, Songs, Ambience, SFX, UI, Jingles) | `bus_trim_db` |
-| Which slider a sound follows (menu clicks: Interface; animal calls and wind: Wind and animals; fanfare, chime, ding, coin, sparkle, buy: Reward sounds; the rest: Sound effects) | `bus_of` |
+| A fixed trim under a slider (Music, Songs, Ambience, SFX, Voices, Robots, UI, Jingles, Jukebox) | `bus_trim_db` |
+| Which slider a sound follows (menu clicks: Interface; animal calls and wind: Wind and animals; fanfare, chime, ding, coin, sparkle, buy: Reward sounds; the rest: Sound effects) | `bus_of`; for every sound with a tag (`robot`, `menu`) `bus_of_tag` |
 | How loud the score's stingers are (upgrade, level up, robot built, hex clean; they follow Reward sounds) | `sting_db` |
 | The shortest time between two of the same stinger (buying upgrades fast no longer stacks them) | `sting_gap_s`: `"upgrade": 0.8` |
 | One sound louder or quieter everywhere | `sound_db`: `"chime": -3` |

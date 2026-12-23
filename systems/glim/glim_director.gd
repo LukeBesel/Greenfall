@@ -250,8 +250,8 @@ func play_repair() -> void:
 		_moment = false
 		return
 	Vfx.burst("big_sparkle", at, Color(0.5, 0.95, 1.0))
-	Audio.play("blip", 1.7, -12.0)  # a happy two-note chirp
-	get_tree().create_timer(0.13).timeout.connect(func() -> void: Audio.play("blip", 2.15, -12.0))
+	Audio.play("speech", 1.7, -12.0)  # a happy two-note chirp
+	get_tree().create_timer(0.13).timeout.connect(func() -> void: Audio.play("speech", 2.15, -12.0))
 	at = stuck.global_position
 	var rot: Basis = stuck.global_basis
 	stuck.queue_free()

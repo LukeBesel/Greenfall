@@ -347,7 +347,7 @@ def check_mix(path, seg):
     # seventh, C#5 and D5 ring 33 Hz apart (measured: depth 0.57 for 1.5 s after an upgrade
     # stinger). That is harmony, not a rotor. The reward one-shots themselves are held to it at
     # the source: a sparkle's notes are at least 150 Hz apart (autoload/Audio.gd).
-    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs", "jingles")
+    beats = os.path.basename(path).split(".")[0] not in ("master", "music", "songs", "jingles", "jukebox")
     fails = 0
     n = int(seg * rate)
     for s in range(0, len(x), n):

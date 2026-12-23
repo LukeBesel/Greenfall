@@ -30,7 +30,7 @@ static func _times(v: float) -> String:
 
 static func audio(panel: SettingsPanel, p: VBoxContainer) -> void:
 	_volume(panel, p, _t("Voices"), "voice_volume", "speech")
-	_volume(panel, p, _t("Robots"), "robot_volume", "")
+	_volume(panel, p, _t("Robots"), "robot_volume", "robot_hello")
 	_volume(panel, p, _t("CD songs"), "songs_volume", "")
 	panel._section(p, _t("Listening"))
 	panel._toggle(p, _t("Mono sound"), Settings.mono_audio, func(v: bool) -> void:

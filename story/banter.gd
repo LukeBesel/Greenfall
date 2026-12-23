@@ -295,7 +295,7 @@ func _next_beat() -> void:
 	_left = read_s(text)
 	bubble.show_line(text, who, speaker)
 	if who == "juno":
-		Audio.play("blip", 1.78 * rng.randf_range(0.95, 1.05), Subtitles.CHIRP_DB, 0.0)
+		Audio.play("speech", 1.78 * rng.randf_range(0.95, 1.05), Subtitles.CHIRP_DB, 0.0)
 		if beat == (playing["beats"] as Array).size() - 1:
 			_juno().celebrate(1.5)
 

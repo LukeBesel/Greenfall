@@ -170,7 +170,7 @@ func _step(u: Dictionary, role: String, c: int) -> void:
 	if seen and role == "plant":
 		var at := b.global_position - b.global_basis.z * 0.7
 		Vfx.burst("soil", at + b.dir * 0.05, Color(0.36, 0.27, 0.2), 0.5)
-		Audio.play_at("dig", at, 1.15, -16.0)
+		Audio.play_at("dig", at, 1.15, -16.0, 0.04, "robot")
 	if k + 1 != PLANT_STEPS and k + 1 != DONE:
 		return
 	var plant := role == "plant"

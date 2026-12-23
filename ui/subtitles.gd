@@ -1293,7 +1293,7 @@ func _process(delta: float) -> void:
 		if _beep_t <= 0.0:
 			_beeps_left -= 1
 			_beep_t = randf_range(0.07, 0.13)
-			Audio.play("blip", _beep_pitch * randf_range(0.95, 1.05), CHIRP_DB, 0.0)
+			Audio.play("speech", _beep_pitch * randf_range(0.95, 1.05), CHIRP_DB, 0.0)
 	if _phase in [1, 2, 3]:
 		_glitch(delta)
 	match _phase:

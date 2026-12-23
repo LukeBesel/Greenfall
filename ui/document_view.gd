@@ -83,7 +83,7 @@ func show_doc(doc: Dictionary) -> void:
 	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [g7] the goal card was cut by the paper's edge
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	Audio.play("whoosh", 1.4, -12.0)
+	Audio.play("whoosh", 1.4, -12.0, 0.04, "menu")
 
 
 func close_doc() -> void:

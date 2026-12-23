@@ -157,7 +157,7 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 	if world and world.get("hud") != null:
 		world.hud.visible = false
 	Codex.unlock("homeward:binary_suns")
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 
 
 func _rocket_destination(here: int) -> int:
@@ -1051,7 +1051,7 @@ func _select(k: int, zoom: bool = false) -> void:
 	if k != selected:
 		selected = k
 		_rebuild_cards()
-		Audio.play("blip", 1.2, -12.0)
+		Audio.play("blip", 1.2, -12.0, 0.04, "menu")
 	if not _locked and (zoom or (_zoom_planet >= 0 and k != _zoom_planet)):
 		_zoom_to(k)
 
