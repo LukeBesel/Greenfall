@@ -7,6 +7,7 @@ extends GutTest
 const SHADERS: Dictionary = {
 	"ground": ["planet/sphere/sphere_ground.gdshader"],
 	"sky": ["planet/orbit/orbit_sky.gdshader"],
+	"facades": ["art/shaders/building_city.gdshader"],
 }
 
 var _was: int = 0
