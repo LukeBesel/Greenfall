@@ -162,16 +162,20 @@ static func _stand(at: Vector3, toward: Vector3) -> Transform3D:
 func _dock_point(foot: Vector3) -> Vector3:
 	var toward: Vector3 = (_purpose.sm.pad_xf(_site).origin - foot).slide(foot.normalized()).normalized()
 	var reach: TargetReach = TargetReach.for_world(get_parent(), true)
-	return _on_deck(reach.open_spot(foot + toward * float(_step.get("dock", DOCK_M))))
+	var at: Vector3 = foot + toward * float(_step.get("dock", DOCK_M))
+	var deck: Variant = _deck_over(at)
+	return deck if deck is Vector3 else reach.open_spot(at)
 
 
-## The same point on the base's deck, where one lies over it (the raft's stands knee-high over the ground).
-func _on_deck(at: Vector3) -> Vector3:
+## The point on the base's deck over this one, null on open ground. (The reach map knows the ground
+## only: it would move the point off the raft, into the water beside it.)
+func _deck_over(at: Vector3) -> Variant:
 	var up: Vector3 = at.normalized()
-	var ray := PhysicsRayQueryParameters3D.create(at + up * DECK_UP_M, at, PhysLayers.WORLD)
+	var ground: Vector3 = (get_parent().get("field") as SphereField).terrain.ground(up)
+	var ray := PhysicsRayQueryParameters3D.create(ground + up * DECK_UP_M, ground + up * 0.2, PhysLayers.WORLD)
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
 	if hit.is_empty() or not _purpose.sm.prefab(_site).is_ancestor_of(hit["collider"] as Node):
-		return at
+		return null
 	return hit["position"]
 
 
