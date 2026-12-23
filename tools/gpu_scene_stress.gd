@@ -17,18 +17,19 @@ const PHASES: Array[String] = ["puddles", "streaks_lit", "streaks_unlit", "boxes
 const PHASE_S: float = 20.0
 const FRAME_S: float = 0.04
 const HALL := Vector3(40.0, 12.0, 40.0)
-const LAMPS: int = 300
-const DECALS: int = 80
-const MAX_STREAKS: int = 60000
-const MAX_PUDDLES: int = 400
+const LAMPS: int = 480  # Godot takes 512 of a kind at most
+const DECALS: int = 400
+const MAX_STREAKS: int = 600000
+const MAX_PUDDLES: int = 6000
 const BOXES: int = 600
+const MAX_BLOCKS: int = 40000  # more boxes, half of them see-through
 
 var _seconds: float = 600.0
 var _only: String = ""
 var _t: float = 0.0
 var _said: float = 0.0
 var _frames: int = 0
-var _load: float = 0.1  # share of the streaks and puddles that is drawn
+var _load: float = 0.1  # share of the streaks, puddles and blocks that is drawn
 var _slowest: float = 0.0
 var _phase: String = ""
 var _cam: Camera3D
@@ -38,6 +39,8 @@ var _lit: MultiMeshInstance3D
 var _unlit: MultiMeshInstance3D
 var _puddles: MultiMeshInstance3D
 var _boxes: Node3D
+var _blocks: MultiMeshInstance3D
+var _glass: MultiMeshInstance3D
 var _rng := RandomNumberGenerator.new()
 
 
@@ -123,6 +126,8 @@ func _build() -> void:
 		b.rotation = Vector3(_rng.randf(), _rng.randf(), _rng.randf()) * TAU
 		b.scale = Vector3(_rng.randf_range(0.05, 2.0), _rng.randf_range(0.05, 2.0), _rng.randf_range(0.05, 2.0))
 		_boxes.add_child(b)
+	_blocks = _many(box, _material(false, true, 0.3), MAX_BLOCKS / 2, false, 1.2)
+	_glass = _many(box, _material(true, true, 0.1), MAX_BLOCKS / 2, false, 1.2)
 	var streak := QuadMesh.new()
 	streak.size = Vector2(0.038, 0.6)
 	_lit = _many(streak, _material(true, true, 0.3, true), MAX_STREAKS, false)
@@ -153,7 +158,7 @@ func _material(clear: bool, lit: bool, rough: float, board: bool = false) -> Sta
 	return m
 
 
-func _many(mesh: Mesh, mat: Material, count: int, flat: bool) -> MultiMeshInstance3D:
+func _many(mesh: Mesh, mat: Material, count: int, flat: bool, size: float = 0.0) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
@@ -162,8 +167,10 @@ func _many(mesh: Mesh, mat: Material, count: int, flat: bool) -> MultiMeshInstan
 		var at := _spot()
 		var b := Basis.IDENTITY
 		if flat:
-			at.y = 0.05 + i * 0.012
+			at.y = 0.05 + (i % 400) * 0.012
 			b = Basis.from_scale(Vector3(_rng.randf_range(1, 5), 1, _rng.randf_range(1, 5)))
+		elif size > 0.0:
+			b = Basis.from_euler(Vector3(_rng.randf(), _rng.randf(), _rng.randf()) * TAU) * Basis.from_scale(Vector3(_rng.randf(), _rng.randf(), _rng.randf()) * size)
 		mm.set_instance_transform(i, Transform3D(b, at))
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
@@ -184,15 +191,19 @@ func _process(delta: float) -> bool:
 		_phase = phase
 		_load = 0.1
 		print("[stress] %d s: phase %s" % [int(_t), phase])
-	_load = clampf(_load * (1.03 if delta < FRAME_S else 0.9), 0.01, 1.0)
+	_load = clampf(_load * (1.03 if delta < FRAME_S else 0.9), 0.002, 1.0)
 	var all: bool = phase == "all"
 	_lit.visible = all or phase == "streaks_lit"
 	_unlit.visible = all or phase == "streaks_unlit"
 	_puddles.visible = all or phase == "puddles"
 	_boxes.visible = all or phase == "boxes"
+	_blocks.visible = _boxes.visible
+	_glass.visible = _boxes.visible
 	_lit.multimesh.visible_instance_count = int(MAX_STREAKS * _load)
 	_unlit.multimesh.visible_instance_count = int(MAX_STREAKS * _load)
 	_puddles.multimesh.visible_instance_count = maxi(1, int(MAX_PUDDLES * _load))
+	_blocks.multimesh.visible_instance_count = int(MAX_BLOCKS / 2 * _load)
+	_glass.multimesh.visible_instance_count = int(MAX_BLOCKS / 2 * _load)
 	# Lamps come and go in waves: a screen cell with none beside one with many.
 	for i: int in _movers.size():
 		var n: Node3D = _movers[i]
@@ -201,7 +212,7 @@ func _process(delta: float) -> bool:
 	_cam.position = Vector3(sin(_t * 0.23) * 26.0, 3.5 + sin(_t * 0.5) * 2.0, cos(_t * 0.17) * 26.0)
 	_cam.look_at(Vector3(sin(_t * 0.31) * 8.0, 1.0, cos(_t * 0.4) * 8.0))
 	if _t - _said >= 5.0:
-		print("[stress] %d s: %s, %.0f frames a second, slowest %d ms, load %d%%" % [int(_t), phase, _frames / (_t - _said), int(_slowest * 1000.0), int(_load * 100.0)])
+		print("[stress] %d s: %s, %.0f frames a second, slowest %d ms, load %.1f%%" % [int(_t), phase, _frames / (_t - _said), int(_slowest * 1000.0), _load * 100.0])
 		_said = _t
 		_frames = 0
 		_slowest = 0.0
