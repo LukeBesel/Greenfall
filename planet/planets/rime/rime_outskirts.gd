@@ -13,6 +13,11 @@ extends Node3D
 ##     fire ring, a sledge, a lamp).
 ##   the open ice away from the trail: fields of ice spires, pressure ridges of shoved-up slabs,
 ##     and lone survey drill pylons.
+##   what stands alone (rime_land.gd): rock crags and tall horns, glacier blocks, ice arches and the
+##     mine's worn-out works. A ring of them round every base and a line beside every run, so there is
+##     always something on the near horizon, more of them out where no pipe runs, and glacier blocks and
+##     ridges frozen into the lakes. Boulders between. Snow at their feet is as sooty as the ground
+##     until it is clean; then lichen shows on the rock.
 ##   warmth: where the ground round a lamp or valve has been cleaned, the lamp is lit and the
 ##     valve breathes a little steam. Nothing else moves.
 ## Cost: every kind is one baked mesh in one MultiMesh, filled for the ring round Lumi and
@@ -561,8 +566,6 @@ func _plan_all() -> void:
 ## of rock and ice, that closes the view from its yard, and tall ones behind that show over the near horizon. Beside a run:
 ## something every 120 to 170 m on alternate sides, a tall one now and then further out.
 func _plan_land(i: int) -> void:
-	if DevHooks.has("rimeout-plain"):
-		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, i, 501])
 	if i < hub_dirs.size():
@@ -674,8 +677,6 @@ func _wind(d: Vector3) -> float:
 
 ## A few boulders on an otherwise empty hex.
 func _small(c: int, out: Array) -> void:
-	if DevHooks.has("rimeout-plain"):
-		return
 	if _hash01(c, 21) < 0.88 or _line_cells.has(c):
 		return
 	var d: Vector3 = grid.centers[c]
@@ -1286,7 +1287,7 @@ func _decide_chunk(ch: int) -> void:
 ## Only well out from the shore, off bases and off the heat main's crossings.
 func _lake_cell(c: int, out: Array) -> void:
 	var v: float = _hash01(c, 1)
-	if v < 0.94 or DevHooks.has("rimeout-plain"):
+	if v < 0.94:
 		return
 	var d: Vector3 = grid.centers[c]
 	if _hub_m(d) < HUB_FREE_M + 22.0:
@@ -1364,8 +1365,6 @@ func _decide_cell(c: int, out: Array) -> void:
 ## Far from bases and the heat main: a crag, a horn or a glacier block, seldom something the mine left,
 ## so there is always one on the horizon to walk towards.
 func _lone(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array) -> void:
-	if DevHooks.has("rimeout-plain"):
-		return
 	for o: int in grid.cells_around(c, 2):
 		if cells.has_flag(o, SphereCells.F_SITE) or cells.has_flag(o, SphereCells.F_HUB):
 			return

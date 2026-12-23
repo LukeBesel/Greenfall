@@ -1,5 +1,5 @@
 extends Node3D
-## [rime] Dev: the things of rime_land.gd by themselves, in a row on snow, one picture each.
+## [rime] Dev: the things of rime_land.gd by themselves on snow, one picture each.
 ##   godot --path . res://planet/planets/rime/land_preview.tscn -- --land-out=/tmp/land [--land-only=CragA,Dome]
 ##     [--land-yaw=35] [--land-back=2.4] [--land-warm]   (warm: as on clean ground)
 

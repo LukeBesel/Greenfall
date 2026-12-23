@@ -124,13 +124,15 @@ static func _crag(s: Soup, sd: int, half: Vector2, h: float, beds: int, tip: flo
 		lv.append([y1 - 0.07 / h, lerpf(wide, minf(wide, _girth(y1, sharp)), 0.4), 1.0, 0.0, 1.0])
 		y0 = y1
 	lv.append([1.0, minf(wide, _girth(1.0, sharp)) * 0.6, 0.6, 0.0, 1.0])
+	var twist: float = clampf(h / (beds * 4.0) - 0.15, 0.15, 1.0)
 	var rows: Array[PackedVector3Array] = []
 	for l: int in lv.size():
 		var e: Array = lv[l]
 		var row := PackedVector3Array()
 		var skirt: bool = drift and l < 3
 		for k: int in sides:
-			var a: float = TAU * k / sides
+			# (each bed is turned a little on the last, so no edge runs ruler-straight from foot to top)
+			var a: float = TAU * k / sides + twist * (0.085 * sin(l * 2.3 + sd) + 0.03 * sin(k * 1.7 + l * 1.3))
 			var dir := Vector2(cos(a), sin(a))
 			var r: float = 1.0 / pow(pow(absf(dir.x) / half.x, 2.6) + pow(absf(dir.y) / half.y, 2.6), 1.0 / 2.6)
 			var lump: float = nz.get_noise_2d(dir.x * 1.1 + 5.0, dir.y * 1.1)
