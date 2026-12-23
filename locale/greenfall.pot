@@ -4649,23 +4649,23 @@ msgstr ""
 msgid "%s points proudly at a new bud."
 msgstr ""
 
-#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
+#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:590
 msgid "E   Play the CD in the radio"
 msgstr ""
 
-#: systems/extras/radio.gd:237
+#: systems/extras/radio.gd:238
 msgid "E   CD player: %s"
 msgstr ""
 
-#: systems/extras/radio.gd:237
+#: systems/extras/radio.gd:238
 msgid "stopped"
 msgstr ""
 
-#: systems/extras/radio.gd:237
+#: systems/extras/radio.gd:238
 msgid "mood music"
 msgstr ""
 
-#: systems/extras/radio.gd:339
+#: systems/extras/radio.gd:347
 msgid "New song on the radio: %s"
 msgstr ""
 
