@@ -294,6 +294,7 @@ func _next_beat() -> void:
 		return
 	_left = read_s(text) * Settings.subtitle_hold
 	bubble.show_line(text, who, speaker)
+	SaidLately.add(text, who)
 	if who == "juno":
 		Audio.play("blip", 1.78 * rng.randf_range(0.95, 1.05), Subtitles.CHIRP_DB, 0.0)
 		if beat == (playing["beats"] as Array).size() - 1:

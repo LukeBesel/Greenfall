@@ -758,12 +758,14 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 	text = tr(text) if text != "" else text  # [l10n] raw data lines (formatted ones arrive translated)
 	if text.strip_edges() == "":
 		return
+	SaidLately.add(text, speaker)
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
 	for i: int in cs.size():
 		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock})
 		if not guide_id.is_empty():
 			items[i]["guide"] = guide_id
+	items[0]["line"] = text  # in full, to take it off the list of what was said if it is dropped
 	_enqueue(items)
 	var speech: int = 0
 	for q: Dictionary in _queue:
@@ -783,6 +785,7 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 				seen_first = true
 		if from < 0:
 			break
+		SaidLately.forget(str(_queue[from].get("line", "")))
 		_queue.remove_at(from)
 		speech -= 1
 		while from < _queue.size() and int(_queue[from]["prio"]) >= 3 and not bool(_queue[from].get("first", true)):
@@ -811,6 +814,9 @@ func on_read(speaker: String, receipt: Callable) -> bool:
 func dismiss_guide(id: String) -> void:
 	if id.is_empty():
 		return
+	for q: Dictionary in _queue:
+		if q.get("guide", "") == id and q.get("first", true):
+			SaidLately.forget(str(q.get("line", "")))
 	_queue = _queue.filter(func(q: Dictionary) -> bool: return q.get("guide", "") != id)
 	if _cur.get("guide", "") == id:
 		_beeps_left = 0
