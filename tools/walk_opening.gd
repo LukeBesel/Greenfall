@@ -2157,6 +2157,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		_hold_action("move_back", z > n * 0.4)
 		_hold_action("move_forward", z < -n * 0.4)
 		_hold_action("scoop", scoop and d.length() < 3.0)
+		if DevHooks.has("walk-boost"):  # a player in a hurry: boost held on open stretches, let go near things
+			_hold_action("boost", d.length() > 10.0 and side <= 0.0)
 		if _full:
 			_hold_action("jump", _gt() < hop_until)
 		if scoop:
