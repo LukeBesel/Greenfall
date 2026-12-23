@@ -22,7 +22,7 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82. For the same reason Rime stood still at 13.4%: home ground clean, 67 robots idle. The card named the next base, but the bot did not go; it now hires four robots at another base then.
 
-**The real ending, same save (STAGED ground, on `c93c7528` with PR 247's sled fix).** All counted hexes were handed over except one per planet, which Lumi cleaned with the scoop key, the very last one on Anvil:
+**The real ending, same save (STAGED ground, on `c93c7528` with the sled fix, and the way home and the ending again on `8f02ad6e`).** All counted hexes were handed over except one per planet, which Lumi cleaned with the scoop key, the very last one on Anvil:
 
 - Rime, Tidewell, Verdance and Anvil went to 100% on that hex (98, 161, 173 and 291 pieces), each with its finish moment and relic, and stayed at 100% after Continue.
 - Ochre was fully clean before the other planets' tools were on board. It counted 75%, and finished by itself when Lumi came back with the Tide Pump and the Heat Core. The tools never block each other: Heat Core, Cryo Beacon, Tide Pump, Deep Drill is an order that works.

@@ -282,6 +282,10 @@ static func _crews(so: SliceOrbit) -> void:
 		var now: Dictionary = RemoteProgress.pending(snap, w)
 		print("%s %s: %.1f min away, %.2f%% clean when left, +%.2f%% since, %.0f to be paid" % [TAG, str(snap.get("name", "?")),
 			RemoteProgress.away_s(w) / 60.0, float(snap.get("share", 0.0)) * 100.0, float(now.get("gain", 0.0)) * 100.0, float(now.get("cubes", 0.0))])
+		var hours: PackedStringArray = []
+		for n: int in range(1, 5):
+			hours.append("%.2f" % (float(RemoteProgress.estimate(snap, {"away_s": 3600.0 * n})["gain"]) * 100.0))
+		print("%s   points gained after 1, 2, 3 and 4 hours away: %s" % [TAG, ", ".join(hours)])
 		for h: Dictionary in snap.get("hubs", []):
 			print("%s   base at cell %d: %d robots, %d dirty cells in reach, %.0f units on land, %.0f on water" % [TAG, int(h["cell"]),
 				(h["robots"] as Array).size(), int(h["dirty"]), float(h["land_units"]), float(h["water_units"])])

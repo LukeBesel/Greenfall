@@ -91,7 +91,8 @@ static func plant_and_fly(so: SliceOrbit, bed: Node3D) -> bool:
 		var flags: Dictionary = saved.get("flags", {})
 		if not _check(tree, flags.get("home_last_seed", false) and flags.get("credits_seen", false), "world checkpoint includes the final seed and credits"):
 			return false
-	await WalkTravel._wait(tree, 1.0)
+	while is_instance_valid(roll) and roll._t < 1.0:  # its own clock: it takes no key at first, and falls behind on a busy box
+		await tree.process_frame
 	await WalkTravel._tap(tree, "ui_accept")
 	for i: int in 80:
 		if not is_instance_valid(roll):
