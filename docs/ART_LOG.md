@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. With a review slot free, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. If full, measure duplicate vertices in the imported worker shells and check whether sharing them preserves the finish and moving parts.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the trolley and estate car at the near edge of a litter cell on both sides of the 26 m and 32 m switches.
 
 ## Art handoff · after slot 53
 
@@ -23,6 +23,12 @@ I inspected [all 27 litter pieces](bakeoff/codex/production/import53_litter.jpg)
 **Remaining** — After 54–57, work through young and grown vegetation, the remaining stations, ground materials and decals, then icons from the approved models. Check each against the game camera before submitting. The [source index](bakeoff/codex/checkpoint/README.md) links to the working files.
 
 ## Laptop meshes · slots 38–45
+
+**Shared vertices · 39–44 and 45M** — The six [land worker shells and tools](bakeoff/codex/production/crew53_seams.jpg) and the [Mid Skimmer](bakeoff/codex/production/crew53_skimmer.jpg) now share duplicate vertices within individual surfaces. This brings the combined Godot import from 90,419 to 79,313 vertices and removes 481,068 bytes from the seven GLBs. Triangle counts, UV seams, materials, part names, pivots and collisions are unchanged. This measures stored data, not frame rate.
+
+The glTF validator and a fresh Godot import passed. On all 135 visible surfaces I compared every triangle and its corner attributes after import, including 176 generated detail levels. The 52,118 base triangles and 32,599 generated triangles matched. The largest change to a generated detail threshold was below 0.0000002.
+
+I inspected the paired shots, original at left and optimized at right, on Verdance at 62° and 7.25 m plus a closer shot over the lake. The four land crops match pixel for pixel. The lake surface moved between shots. The Skimmer kept all four finishes, with 2,152 / 2,270 / 2,176 / 2,130 active triangles at rest on one set of fittings.
 
 **Specialist antenna · 41M–44M** — The old 20 mm down, 40 mm back placement alone could still catch the bucket. At the same offset the new test used a uniform 1.25 scale on the complete antenna and beacon. The [dip and return](bakeoff/codex/production/crew53_arm.jpg) compare Near on the left with Mid on the right. The [side views](bakeoff/codex/production/crew53_travel.jpg) show the hardware at the throw. Keep the shift on these four jobs only. Scoopie folds its own antenna.
 

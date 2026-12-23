@@ -75,6 +75,8 @@ The 4,628 stored triangles cover the different hulls and equipment. Use skimmer_
 
 ### Trim on the original pivots
 
+The current Skimmer builder mounts these four pieces through its own fittings call. Rebind the existing sockets to the Mid meshes when changing levels. A second set over the originals adds 4,046 triangles on the Salvage finish.
+
 Use four trim pieces at zero local offset with the shared Forge surface, shadows off and the existing near visibility range. Select sk_salvage, sk_restored (also Modern) or sk_hover below the body. Attach sk_head to the head, sk_lift to the lift pivot and sk_hoop to the hoop. These are separate from the hull, face and net surfaces below.
 
 ### Hull choices
