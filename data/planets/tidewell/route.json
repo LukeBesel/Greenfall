@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct15, tw_pct20 and tw_pct25 now stand for 12%, 14% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along.",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%).",
   "objectives": [
     {
       "id": "tw_pad",
@@ -133,40 +133,130 @@
       "hub": 4
     },
     {
+      "id": "tw_pims_hill",
+      "text": "Wake Pim's Hill",
+      "short": "Wake Pim's Hill",
+      "desc": "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top.",
+      "type": "flag",
+      "key": "hub_woken_6",
+      "target": 1,
+      "site": 6,
+      "optional": true,
+      "lines": [
+        "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
+      ]
+    },
+    {
+      "id": "tw_hex100",
+      "text": "Clean 100 hexes on Tidewell",
+      "short": "Clean 100 hexes",
+      "desc": "Work outward from any base. The Dredgers take the water, the crew takes the shore.",
+      "type": "stat",
+      "key": "hexes_cleaned",
+      "target": 100,
+      "radio": true,
+      "lines": [
+        "The barge's log says the tide used to bring driftwood. Now it brings drums. Let's change what it carries."
+      ]
+    },
+    {
       "id": "tw_pct10",
-      "text": "Clean 10% of Tidewell",
-      "short": "Tidewell to 10%",
+      "text": "Clean 5% of Tidewell",
+      "short": "Tidewell to 5%",
       "desc": "Clear the marked hex. Robots at every base help too.",
       "type": "planet_pct",
-      "target": 0.1,
+      "target": 0.05,
       "lines": [
-        "One tenth of the islands. You can see the shallows going green from the barge."
+        "One twentieth of the islands. You can see the shallows going green from the barge."
       ]
     },
     {
       "hub": 5
     },
     {
+      "id": "tw_ferry_dock",
+      "text": "Wake the Old Ferry Dock",
+      "short": "Wake the Ferry Dock",
+      "desc": "Fly to the Old Ferry Dock and wake the Ferry Crane.",
+      "type": "flag",
+      "key": "hub_woken_7",
+      "target": 1,
+      "site": 7,
+      "optional": true,
+      "lines": [
+        "The ferry ran between every island on this sea. Its timetable is still on the wall."
+      ]
+    },
+    {
+      "id": "tw_dredger_3",
+      "text": "Run three Dredgers",
+      "short": "Three Dredgers",
+      "type": "robot",
+      "key": "dredger",
+      "target": 3,
+      "desc": "A third Dredger at the Bot Bay. The deep water takes the longest.",
+      "lines": [
+        "Three Dredgers can work the deep channel between the islands."
+      ]
+    },
+    {
       "id": "tw_pct15",
-      "text": "Clean 12% of Tidewell",
-      "short": "Tidewell to 12%",
+      "text": "Clean 9% of Tidewell",
+      "short": "Tidewell to 9%",
       "desc": "Follow the marker to more trash. Each clean hex helps the reef.",
       "type": "planet_pct",
-      "target": 0.12,
+      "target": 0.09,
       "lines": [
         "A message from Coral Reach, Lumi. Someone spotted a blue fish under the pier. The first one back."
+      ]
+    },
+    {
+      "id": "tw_kelp_shallows",
+      "text": "Wake Kelp Shallows",
+      "short": "Wake Kelp Shallows",
+      "desc": "Fly to Kelp Shallows and wake the Kelp Mast.",
+      "type": "flag",
+      "key": "hub_woken_8",
+      "target": 1,
+      "site": 8,
+      "optional": true,
+      "lines": [
+        "The dredging schedule called the kelp beds overburden. I call them a nursery."
+      ]
+    },
+    {
+      "id": "tw_base4",
+      "text": "Rebuild Saltpan Landing to level 4",
+      "short": "Base to level 4",
+      "desc": "Workbench, Upgrades tab. Level 4 opens more to build at the pans.",
+      "type": "hub_level",
+      "target": 4,
+      "lines": [
+        "The salt works ran three shifts once. Build it up and it can run ours."
       ]
     },
     {
       "hubs": "rest"
     },
     {
+      "id": "tw_crew15",
+      "text": "Grow the crew to fifteen robots",
+      "short": "Fifteen robots",
+      "desc": "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on.",
+      "type": "robot",
+      "key": "any",
+      "target": 15,
+      "lines": [
+        "Fifteen robots and one of you. The harbour had four hundred people and still lost the sea. We are doing better than they did."
+      ]
+    },
+    {
       "id": "tw_pct20",
-      "text": "Clean 14% of Tidewell",
-      "short": "Tidewell to 14%",
+      "text": "Clean 12% of Tidewell",
+      "short": "Tidewell to 12%",
       "desc": "Keep clearing hexes near any base. Rime opens at 15%.",
       "type": "planet_pct",
-      "target": 0.14,
+      "target": 0.12,
       "lines": [
         "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
       ]
@@ -199,40 +289,6 @@
       ]
     },
     {
-      "id": "tw_pims_hill",
-      "text": "Wake Pim's Hill",
-      "short": "Wake Pim's Hill",
-      "desc": "Fly to Pim's Hill and wake the Hill Pump. It is not needed for Rime.",
-      "type": "flag",
-      "key": "hub_woken_6",
-      "target": 1,
-      "site": 6,
-      "optional": true,
-      "reward": {
-        "parts": 150
-      },
-      "lines": [
-        "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
-      ]
-    },
-    {
-      "id": "tw_ferry_dock",
-      "text": "Wake the Old Ferry Dock",
-      "short": "Wake the Ferry Dock",
-      "desc": "Fly to the Old Ferry Dock and wake the Ferry Crane.",
-      "type": "flag",
-      "key": "hub_woken_7",
-      "target": 1,
-      "site": 7,
-      "optional": true,
-      "reward": {
-        "parts": 150
-      },
-      "lines": [
-        "The ferry ran between every island on this sea. Its timetable is still on the wall."
-      ]
-    },
-    {
       "id": "tw_sea20",
       "text": "Clean 20% of Tidewell",
       "short": "Tidewell to 20%",
@@ -245,38 +301,6 @@
       },
       "lines": [
         "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
-      ]
-    },
-    {
-      "id": "tw_dredger_3",
-      "text": "Run three Dredgers",
-      "short": "Three Dredgers",
-      "type": "robot",
-      "key": "dredger",
-      "target": 3,
-      "reward": {
-        "cubes": 20000
-      },
-      "desc": "A third Dredger at the Bot Bay. The deep water takes the longest.",
-      "lines": [
-        "Three Dredgers can work the deep channel between the islands."
-      ]
-    },
-    {
-      "id": "tw_kelp_shallows",
-      "text": "Wake Kelp Shallows",
-      "short": "Wake Kelp Shallows",
-      "desc": "Fly to Kelp Shallows and wake the Kelp Mast.",
-      "type": "flag",
-      "key": "hub_woken_8",
-      "target": 1,
-      "site": 8,
-      "optional": true,
-      "reward": {
-        "parts": 150
-      },
-      "lines": [
-        "The dredging schedule called the kelp beds overburden. I call them a nursery."
       ]
     },
     {

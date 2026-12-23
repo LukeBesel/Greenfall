@@ -49,8 +49,8 @@ func test_step_ids_are_unique_and_keep_the_save_keys() -> void:
 		at = story.find(id)
 	var goals: Array = _steps(_route()["goals"]).map(func(d: Dictionary) -> String: return d["id"])
 	assert_eq(goals.front(), "tw_drive_6", "the drive for Rime is the first goal")
-	for id: String in LEGACY_GOALS:
-		assert_true(goals.has(id), id)
+	for id: String in LEGACY_GOALS:  # a step may move from the goals onto the story, never away
+		assert_true(goals.has(id) or story.has(id), id)
 
 
 func test_every_step_has_card_text_and_a_known_type() -> void:
@@ -123,9 +123,9 @@ func test_tower_comes_before_wrens_first_line() -> void:
 			assert_false(ln.contains("I'm") or ln.contains("I'll") or ln.contains("I "), "%s: no first person before the tower" % id)
 
 
-func test_optional_bases_each_have_a_goal() -> void:
+func test_optional_bases_each_have_a_step() -> void:
 	var by_site: Dictionary = {}
-	for g: Dictionary in _steps(_route()["goals"]):
+	for g: Dictionary in _steps(_route()["objectives"]) + _steps(_route()["goals"]):
 		if g["type"] == "flag":
 			assert_eq(str(g["key"]), "hub_woken_%d" % int(g["site"]), g["id"])
 			by_site[int(g["site"])] = g
