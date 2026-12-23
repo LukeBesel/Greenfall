@@ -209,7 +209,7 @@ func start(from_top: bool = false) -> bool:
 	if state != IDLE or _curve == null or _len < 1.0 or not is_inside_tree():
 		return false
 	_lumi = _find_lumi()
-	if _lumi == null or _lumi.sphere_motor == null:
+	if _lumi == null or _lumi.sphere_motor == null or _lumi.has_meta("aboard"):  # on Tidewell's boat or at its crane
 		return false
 	_cam = _lumi.sphere_cam as SphereCam
 	_at_top = from_top

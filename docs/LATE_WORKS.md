@@ -18,7 +18,8 @@ static func build(stage: int, opts: Dictionary) -> Node3D
   Later stages may replace things of earlier ones.
 - Local space: metres, +Y up, origin on the ground in the middle of the work, **+Z faces the base's yard**. The
   ground falls away a little (the planet is round) and is uneven by up to 0.6 m: carry footings 1.5 m down.
-- `opts`: `low` (bool, Low quality: fewer triangles, no lights beyond two), `seed`.
+- `opts`: `low` (bool, Low quality: fewer triangles, no lights beyond two), `seed`, `ground` (Callable, a local point -> the real
+  ground's local y there; missing in the viewer): for loose things far from the middle, such as lanterns under a flight.
 - Things that are new in this stage go under a child node named `New` (the purchase film raises it); the rest
   directly under the root.
 - What stands solid gets a collider from its mesh (`SitePrefab.collision_for`); `set_meta("no_collide", true)`

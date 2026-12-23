@@ -5,6 +5,7 @@
       "_prices": "23 Dec 2026, from the planets thread: Ochre earns 25M Glass a minute late and the purse is full, so 40M a minute is counted. First stage 5 minutes, last ones 20 to 35, all nine 5.9 billion or about 2.5 hours. No Parts: late players lack them.",
       "_places": "From --late-works-probe: the tower (290 degrees, 78 m) with its slide coming down to 27 m from the pad's middle, and the palm house (10 degrees, 66 m), are the flattest spots with no building, road, lamp, wreck or big junk mound on them.",
       "opens": {"bases": "main"},
+      "lines": ["We have more glass than we need, Lumi.", "The miners left drawings on the pad. None of it is work. Build it if you like it."],
       "beauty": [
         {"work": "night_sun", "from": [95, 34, 120], "at": [5, 32, 8]},
         {"work": "night_sun", "from": [95, 34, 120], "at": [5, 32, 8], "hour": 0.92},
@@ -14,7 +15,6 @@
         {"work": "palm_house", "from": [0, 4.6, 11], "at": [0, 3.4, -10]},
         {"work": "palm_house", "from": [60, 45, 90], "at": [-40, 18, 10], "hour": 0.8}
       ],
-      "lines": ["We have more glass than we need, Lumi.", "The miners left drawings on the pad. None of it is work. Build it if you like it."],
       "works": [
         {
           "id": "night_sun", "name": "The Night Sun", "model": "res://planet/late/ochre/night_sun.gd", "base": 0,
@@ -48,6 +48,58 @@
           "stages": [
             {"name": "The Slide", "desc": "Amber and teal glass all the way down, and a lift to the top.", "cost": {"cubes": 600000000}, "caption": "I would hold on, if I had hands."},
             {"name": "The Lights", "desc": "Lamps along the whole slide, for riding at night.", "cost": {"cubes": 800000000}, "caption": "Go on. One more time.", "hour": 0.92}
+          ]
+        }
+      ]
+    },
+    "tidewell": {
+      "_prices": "23 Dec 2026, from the planets thread: Tidewell earns about 400M Salt a minute with all bases awake and the test player had 55 billion in hand then. First stage 5 to 10 minutes, the last ones up to about 50, all nine 114 billion, or about 2.5 hours on top of a full purse. No Parts: late players lack them.",
+      "opens": {"bases": "main"},
+      "lines": ["The pans are full of salt, Lumi. I have run out of places to put it.", "Someone left sketches on the pad. Not work, just nice. Build them if you like."],
+      "_places": "From --late-works-probe: the Rain Tree and the Reef Hall on the flattest free ground beside the pad, the mast of the Kite Flight between the pad and the nearest sea, so that the glider goes out over the water. Clear of the Museum, the Pan Light and the mail boat's landing.",
+      "beauty": [
+        {"work": "rain_tree", "from": [20, 20, 62], "at": [0, 24, 0]},
+        {"work": "rain_tree", "from": [20, 20, 62], "at": [0, 24, 0], "hour": 0.92},
+        {"work": "rain_tree", "from": [-7.4, 6.8, 20.9], "at": [0, 5, 8]},
+        {"work": "reef_hall", "from": [25, 8.5, 31], "at": [0, 6.5, 2]},
+        {"work": "reef_hall", "from": [25, 8.5, 31], "at": [0, 6.5, 2], "hour": 0.92},
+        {"work": "reef_hall", "from": [-4.4, 2.8, 8.0], "at": [1.6, 4.4, 1.5]},
+        {"work": "reef_hall", "from": [0, 2.7, 1.6], "at": [0, 2.6, -8]},
+        {"work": "kite_flight", "from": [47, 14, 70], "at": [0, 20, 0]},
+        {"work": "kite_flight", "from": [24.5, 3.6, 36], "at": [14.5, 3, 22], "hour": 0.92}
+      ],
+      "works": [
+        {
+          "id": "rain_tree", "name": "The Rain Tree", "model": "res://planet/late/tidewell/rain_tree.gd", "base": 0,
+          "desc": "A great tree of sea glass and old pipe that lets the rain fall in curtains.",
+          "pos": [42.0, 67.0], "size": [34.0, 33.0], "clear": [], "board": [12.0, 12.0],
+          "sketch": [[0.44, 0.08, 0.47, 0.6], [0.56, 0.08, 0.53, 0.6], [0.2, 0.08, 0.8, 0.08], [0.12, 0.56, 0.3, 0.48, 0.47, 0.56, 0.3, 0.6, 0.12, 0.56], [0.88, 0.56, 0.7, 0.48, 0.53, 0.56, 0.7, 0.6, 0.88, 0.56], [0.24, 0.76, 0.38, 0.68, 0.5, 0.74, 0.38, 0.8, 0.24, 0.76], [0.76, 0.76, 0.62, 0.68, 0.5, 0.74, 0.62, 0.8, 0.76, 0.76], [0.42, 0.88, 0.5, 0.94, 0.58, 0.88, 0.5, 0.84, 0.42, 0.88], [0.18, 0.5, 0.18, 0.14], [0.28, 0.46, 0.28, 0.14], [0.72, 0.46, 0.72, 0.14], [0.82, 0.5, 0.82, 0.14]],
+          "stages": [
+            {"name": "The Roots", "desc": "A round basin on arching roots of old pipe, with a ring of low jets.", "cost": {"cubes": 4000000000}, "caption": "Those pipes used to carry silt."},
+            {"name": "The Trunk", "desc": "A braided trunk, 30 metres tall, with a channel of water winding down it.", "cost": {"cubes": 8000000000}, "caption": "The water takes the long way down."},
+            {"name": "The Branches", "desc": "Five broad leaves of sea glass, each letting a curtain of water fall.", "cost": {"cubes": 15000000000}, "caption": "You can stand behind the rain now, Lumi."},
+            {"name": "The Crown", "desc": "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night.", "cost": {"cubes": 22000000000}, "caption": "It has never once been late with the rain.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "reef_hall", "name": "The Reef Hall", "model": "res://planet/late/tidewell/reef_hall.gd", "base": 0,
+          "desc": "A hall like an upturned boat, with a living reef behind the glass.",
+          "pos": [54.0, -21.5], "size": [30.0, 44.0], "clear": [], "board": [-6.0, 13.0],
+          "sketch": [[0.08, 0.2, 0.12, 0.45, 0.28, 0.66, 0.5, 0.74, 0.72, 0.66, 0.88, 0.45, 0.92, 0.2], [0.04, 0.2, 0.96, 0.2], [0.3, 0.2, 0.34, 0.64], [0.7, 0.2, 0.66, 0.64], [0.5, 0.2, 0.5, 0.4], [0.4, 0.2, 0.42, 0.4, 0.58, 0.4, 0.6, 0.2], [0.15, 0.32, 0.2, 0.36, 0.25, 0.32, 0.2, 0.28, 0.15, 0.32], [0.76, 0.34, 0.81, 0.38, 0.86, 0.34, 0.81, 0.3, 0.76, 0.34], [0.16, 0.2, 0.16, 0.08], [0.84, 0.2, 0.84, 0.08], [0.02, 0.12, 0.12, 0.14, 0.22, 0.12, 0.32, 0.14], [0.68, 0.14, 0.78, 0.12, 0.88, 0.14, 0.98, 0.12]],
+          "stages": [
+            {"name": "The Upturned Hull", "desc": "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside.", "cost": {"cubes": 4000000000}, "caption": "Somebody built a boat upside down. It still holds water."},
+            {"name": "The Reef Tunnel", "desc": "The hall grows longer, and a glass tunnel runs under the water below a round skylight.", "cost": {"cubes": 10000000000}, "caption": "You can walk under the sea now. Your feet stay dry."},
+            {"name": "The Living Garden", "desc": "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder.", "cost": {"cubes": 19000000000}, "caption": "The jellyfish have the best view. They have not said so.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "kite_flight", "name": "The Kite Flight", "model": "res://planet/late/tidewell/kite_flight.gd", "base": 0,
+          "desc": "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes.",
+          "pos": [-51.5, -71.0], "size": [18.0, 18.0], "clear": [[16.0, 25.0, 12.0, 14.0], [12.0, 0.0, 18.0, 42.0]], "board": [18.0, 6.0],
+          "sketch": [[0.2, 0.08, 0.24, 0.8], [0.34, 0.08, 0.3, 0.8], [0.22, 0.3, 0.32, 0.4], [0.23, 0.5, 0.31, 0.6], [0.16, 0.7, 0.46, 0.66], [0.5, 0.78, 0.72, 0.86, 0.94, 0.78, 0.72, 0.74, 0.5, 0.78], [0.72, 0.74, 0.7, 0.66], [0.46, 0.66, 0.62, 0.5, 0.8, 0.4, 0.92, 0.28, 0.84, 0.16, 0.66, 0.12], [0.54, 0.08, 0.7, 0.08], [0.05, 0.08, 0.95, 0.08]],
+          "stages": [
+            {"name": "The Launch Mast", "desc": "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard.", "cost": {"cubes": 12000000000}, "caption": "It has no engine. I checked twice."},
+            {"name": "The Night Rigging", "desc": "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water.", "cost": {"cubes": 20000000000}, "caption": "The flags say something. Probably hello.", "hour": 0.92}
           ]
         }
       ]
