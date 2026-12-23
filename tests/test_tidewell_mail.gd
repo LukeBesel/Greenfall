@@ -156,6 +156,62 @@ func test_the_last_legs_start_again_from_a_base() -> void:
 	assert_eq(int(stops[run.recall_stop()]), 0, "afterwards the boat lies at home")
 
 
+class Globe extends Node:
+	var terrain: SphereTerrain
+
+
+class Orbit extends Node:
+	var globe: Globe
+
+
+class Sea extends Node3D:
+	var orbit: Orbit
+	var patch: Patch
+	var interactables: Interactables
+
+
+## He rode the sled up to the boat and got off: the next E put him on the sled again.
+func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
+	HoverSled.register_upgrade()
+	var upgrades: Dictionary = GameState.upgrades
+	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+	var w := Sea.new()
+	w.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w)
+	w.orbit = Orbit.new()
+	w.add_child(w.orbit)
+	w.orbit.globe = Globe.new()
+	w.orbit.add_child(w.orbit.globe)
+	w.orbit.globe.terrain = SphereTerrain.new(SphereGrid.for_freq(24, GlobeSpec.HEX_M))
+	w.interactables = Interactables.new()
+	w.add_child(w.interactables)
+	w.patch = Patch.new()
+	w.patch.sphere_motor = SphereMotor.new()
+	w.patch.world = w
+	w.add_child(w.patch)
+	var run: Node3D = Run.new()
+	run._world = w
+	run._state = {"at": [0.0, 1.0, 0.0], "look": [0.0, 0.0, -1.0]}
+	w.add_child(run)
+	run._build_boat()
+	var e: Dictionary = w.interactables._items[0]
+	e["enabled"] = Callable()  # no rocket in this small world
+	var sled := HoverSled.new()
+	sled.lumi = w.patch
+	w.add_child(sled)
+	w.patch.global_position = run.boat.global_position + Vector3(2, 0, 0)
+	sled.mount()
+	sled.dismount()
+	assert_lt(sled.global_position.distance_to(w.patch.global_position), HoverSled.REACH, "the sled is right beside him")
+	assert_eq(w.interactables.nearest(w.patch.global_position), e, "and so is the boat")
+	assert_false(sled.takes_e(), "he came for the boat: E is the wheel's")
+	w.patch.global_position = run.boat.global_position + Vector3(9, 0, 0)
+	sled._process(0.1)
+	w.patch.global_position = sled.global_position + Vector3(1, 0, 0)
+	assert_true(sled.takes_e(), "back at the sled, he rides again")
+	GameState.upgrades = upgrades
+
+
 func test_each_story_line_comes_at_its_moment() -> void:
 	var beats: Array = (Homeward.state()["beats"] as Array)
 	var had: Array = beats.duplicate()
