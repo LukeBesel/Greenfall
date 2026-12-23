@@ -4,7 +4,7 @@ extends GutTest
 
 const TAGS: Array[String] = ["juno", "idle", "walking", "full", "music", "night", "tower", "robots", "hauler",
 	"verdance", "greener", "grounded", "metal", "plastic", "glass", "rubber", "electronics", "paper", "bale",
-	"cleaned", "upgrade", "new_robot", "rained", "hiccup", "hops", "landed"]
+	"cleaned", "upgrade", "new_robot", "rained", "hiccup", "hops", "landed", "bin_spit", "bin_lick", "receipt", "bay_claw", "drawer_duck"]
 
 var _saved: Dictionary
 
