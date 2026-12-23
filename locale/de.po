@@ -10142,6 +10142,69 @@ msgstr "Vier Pfoten auf Tour"
 msgid "Walk 1 km together with a pet."
 msgstr "Geh 1 km zusammen mit einem Haustier."
 
+#: data/anvil_route.json:objectives[anvil_gate].text data/planets/anvil/route.json:objectives[anvil_gate].text
+msgid "Clean 3 hexes on Anvil"
+msgstr "Säubere 3 Hexfelder auf Anvil"
+
+#: data/anvil_route.json:objectives[anvil_gate].desc data/planets/anvil/route.json:objectives[anvil_gate].desc
+msgid "Follow the marker. Clear all the trash from each hex."
+msgstr "Folge der Markierung. Räum allen Müll aus jedem Hexfeld."
+
+#: data/anvil_route.json:objectives[anvil_gate].lines data/planets/anvil/route.json:objectives[anvil_gate].lines
+msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
+msgstr "Am Schaltpult von Cinder Gate steht noch eine Leitung unter Strom. Sie führt zum Walzwerk."
+
+#: data/anvil_route.json:objectives[tower].text data/objectives.json:objectives[tower].text data/ochre_route.json:objectives[tower].text
+#: data/rime_route.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
+#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
+msgid "Build the signal tower"
+msgstr "Bau den Funkturm"
+
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
+#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
+msgid "Workbench, Build tab. Then WREN can talk to you."
+msgstr "Werkbank, Tab „Bauen“. Dann kann WREN mit dir reden."
+
+#: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
+#: data/rime_route.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
+#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
+msgid "Build the tower, Lumi. Then I can stay with you."
+msgstr "Bau den Turm, Lumi. Dann kann ich bei dir bleiben."
+
+#: data/anvil_route.json:objectives[anvil_trail].text data/planets/anvil/route.json:objectives[anvil_trail].text
+msgid "Clean 15% of Anvil"
+msgstr "Säubere 15 % von Anvil"
+
+#: data/anvil_route.json:objectives[anvil_trail].desc data/rime_route.json:objectives[rime_pipes].desc data/planets/anvil/route.json:objectives[anvil_trail].desc
+#: data/planets/rime/route.json:objectives[rime_pipes].desc
+msgid "Clean marked hexes near any base. Your robots help too."
+msgstr "Säubere markierte Hexfelder bei einer Basis. Deine Roboter helfen mit."
+
+#: data/anvil_route.json:objectives[anvil_trail].lines data/planets/anvil/route.json:objectives[anvil_trail].lines
+msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
+msgstr "Hierher haben sie die Wärme von Rime geleitet. Die Kühltürme brauchen sauberes Wasser."
+
+#: data/anvil_route.json:objectives[anvil_power].text data/planets/anvil/route.json:objectives[anvil_power].text
+msgid "Clean 50% of Anvil"
+msgstr "Säubere 50 % von Anvil"
+
+#: data/anvil_route.json:objectives[anvil_power].desc data/planets/anvil/route.json:objectives[anvil_power].desc
+msgid "Clear marked hexes with your crew to power the drive home."
+msgstr "Räum mit deinem Team die markierten Hexfelder frei, um den Antrieb für den Heimflug mit Energie zu versorgen."
+
+#: data/anvil_route.json:objectives[anvil_power].lines data/planets/anvil/route.json:objectives[anvil_power].lines
+msgid "The last furnace is quiet. Let's put that power into our drive."
+msgstr "Der letzte Ofen ist aus. Leiten wir die Energie in unseren Antrieb."
+
+#: data/anvil_route.json:objectives[anvil_restore].text data/planets/anvil/route.json:objectives[anvil_restore].text
+msgid "Finish cleaning Anvil"
+msgstr "Säubere Anvil vollständig"
+
+#: data/anvil_route.json:objectives[anvil_restore].desc data/planets/anvil/route.json:objectives[anvil_restore].desc
+msgid "Finish the marked hexes. We need all five worlds clean to fly home."
+msgstr "Mach die markierten Hexfelder fertig. Alle fünf Welten müssen sauber sein, damit wir heimfliegen können."
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 blühende Hexfelder irgendwo auf Verdance."
@@ -15040,21 +15103,6 @@ msgstr "Mit {cube} pressen. Ein Haken bringt 50 % mehr."
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "Trag Ballen zur Waage neben der Tonne. Drei davon geben schon viele Würfel."
 
-#: data/objectives.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
-#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
-msgid "Build the signal tower"
-msgstr "Bau den Funkturm"
-
-#: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
-#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "Werkbank, Tab „Bauen“. Dann kann WREN mit dir reden."
-
-#: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
-#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
-msgid "Build the tower, Lumi. Then I can stay with you."
-msgstr "Bau den Turm, Lumi. Dann kann ich bei dir bleiben."
-
 #: data/objectives.json:objectives[glim].desc
 msgid "Build tab. He lights the dark and finds missed trash."
 msgstr "Tab „Bauen“. Er leuchtet im Dunkeln und findet übersehenen Müll."
@@ -15234,6 +15282,42 @@ msgstr "Weck Basis 4 von 6"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "Setz das Raketenleitsystem instand"
+
+#: data/ochre_route.json:objectives[ochre_depot].text data/planets/ochre/route.json:objectives[ochre_depot].text
+msgid "Clean 3 hexes on Ochre"
+msgstr "Säubere 3 Hexfelder auf Ochre"
+
+#: data/ochre_route.json:objectives[ochre_depot].desc data/planets/ochre/route.json:objectives[ochre_depot].desc
+msgid "Clear the old depot so we can trace the miners' tracks."
+msgstr "Räum das alte Depot frei, damit wir den Spuren der Bergleute folgen können."
+
+#: data/ochre_route.json:objectives[ochre_depot].lines data/planets/ochre/route.json:objectives[ochre_depot].lines
+msgid "A trail of slag leads from the depot to a wheel as tall as a house."
+msgstr "Eine Spur aus Schlacke führt vom Depot zu einem haushohen Rad."
+
+#: data/ochre_route.json:objectives[ochre_power].text data/planets/ochre/route.json:objectives[ochre_power].text
+msgid "Clean 10% of Ochre"
+msgstr "Säubere 10 % von Ochre"
+
+#: data/ochre_route.json:objectives[ochre_power].desc data/planets/ochre/route.json:objectives[ochre_power].desc
+msgid "Fly to new bases. Each one you wake cleans while you’re away."
+msgstr "Flieg zu neuen Basen. Jede geweckte Basis räumt in deiner Abwesenheit auf."
+
+#: data/ochre_route.json:objectives[ochre_power].lines data/planets/ochre/route.json:objectives[ochre_power].lines
+msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
+msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
+
+#: data/ochre_route.json:objectives[ochre_exit].text data/planets/ochre/route.json:objectives[ochre_exit].text
+msgid "Clean 15% of Ochre"
+msgstr "Säubere 15 % von Ochre"
+
+#: data/ochre_route.json:objectives[ochre_exit].desc data/planets/ochre/route.json:objectives[ochre_exit].desc
+msgid "Help the crews clear the dust while WREN traces the signal."
+msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
+
+#: data/ochre_route.json:objectives[ochre_exit].lines data/planets/ochre/route.json:objectives[ochre_exit].lines
+msgid "There's a voice under the static. Let's see if we can get a fix on it."
+msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"
@@ -16791,6 +16875,38 @@ msgstr "Arche-Leuchtfeuer"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "Optionale Studie zum Signal der Arche. Du kannst auch ohne sie nach Hause fliegen."
+
+#: data/rime_route.json:objectives[rime_camp].text data/planets/rime/route.json:objectives[rime_camp].text
+msgid "Clean 3 hexes on Rime"
+msgstr "Säubere 3 Hexfelder auf Rime"
+
+#: data/rime_route.json:objectives[rime_camp].desc data/planets/rime/route.json:objectives[rime_camp].desc
+msgid "Follow the marker. Pick up all the trash in each hex."
+msgstr "Folge der Markierung. Heb in jedem Hexfeld allen Müll auf."
+
+#: data/rime_route.json:objectives[rime_camp].lines data/planets/rime/route.json:objectives[rime_camp].lines
+msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
+msgstr "Ich dachte, dieser Mond wäre völlig durchgefroren. Sieh dir den Dampf an, Lumi."
+
+#: data/rime_route.json:objectives[rime_pipes].text data/planets/rime/route.json:objectives[rime_pipes].text
+msgid "Clean 10% of Rime"
+msgstr "Säubere 10 % von Rime"
+
+#: data/rime_route.json:objectives[rime_pipes].lines data/planets/rime/route.json:objectives[rime_pipes].lines
+msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
+msgstr "Die Bergleute holten Wärme unter dem Eis hervor. Die alten Rohre führen zum Schmelzwerk."
+
+#: data/rime_route.json:objectives[rime_exit].text data/planets/rime/route.json:objectives[rime_exit].text
+msgid "Clean 15% of Rime"
+msgstr "Säubere 15 % von Rime"
+
+#: data/rime_route.json:objectives[rime_exit].desc data/planets/rime/route.json:objectives[rime_exit].desc
+msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+msgstr "Säubere die markierten Hexfelder. Bei 15 % können wir nach Anvil fliegen."
+
+#: data/rime_route.json:objectives[rime_exit].lines data/planets/rime/route.json:objectives[rime_exit].lines
+msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
+msgstr "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft."
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
@@ -20624,118 +20740,6 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
-
-#: data/planets/anvil/route.json:objectives[anvil_gate].text
-msgid "Clean 3 hexes on Anvil"
-msgstr "Säubere 3 Hexfelder auf Anvil"
-
-#: data/planets/anvil/route.json:objectives[anvil_gate].desc
-msgid "Follow the marker. Clear all the trash from each hex."
-msgstr "Folge der Markierung. Räum allen Müll aus jedem Hexfeld."
-
-#: data/planets/anvil/route.json:objectives[anvil_gate].lines
-msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
-msgstr "Am Schaltpult von Cinder Gate steht noch eine Leitung unter Strom. Sie führt zum Walzwerk."
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].text
-msgid "Clean 15% of Anvil"
-msgstr "Säubere 15 % von Anvil"
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].desc data/planets/rime/route.json:objectives[rime_pipes].desc
-msgid "Clean marked hexes near any base. Your robots help too."
-msgstr "Säubere markierte Hexfelder bei einer Basis. Deine Roboter helfen mit."
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].lines
-msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
-msgstr "Hierher haben sie die Wärme von Rime geleitet. Die Kühltürme brauchen sauberes Wasser."
-
-#: data/planets/anvil/route.json:objectives[anvil_power].text
-msgid "Clean 50% of Anvil"
-msgstr "Säubere 50 % von Anvil"
-
-#: data/planets/anvil/route.json:objectives[anvil_power].desc
-msgid "Clear marked hexes with your crew to power the drive home."
-msgstr "Räum mit deinem Team die markierten Hexfelder frei, um den Antrieb für den Heimflug mit Energie zu versorgen."
-
-#: data/planets/anvil/route.json:objectives[anvil_power].lines
-msgid "The last furnace is quiet. Let's put that power into our drive."
-msgstr "Der letzte Ofen ist aus. Leiten wir die Energie in unseren Antrieb."
-
-#: data/planets/anvil/route.json:objectives[anvil_restore].text
-msgid "Finish cleaning Anvil"
-msgstr "Säubere Anvil vollständig"
-
-#: data/planets/anvil/route.json:objectives[anvil_restore].desc
-msgid "Finish the marked hexes. We need all five worlds clean to fly home."
-msgstr "Mach die markierten Hexfelder fertig. Alle fünf Welten müssen sauber sein, damit wir heimfliegen können."
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].text
-msgid "Clean 3 hexes on Ochre"
-msgstr "Säubere 3 Hexfelder auf Ochre"
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].desc
-msgid "Clear the old depot so we can trace the miners' tracks."
-msgstr "Räum das alte Depot frei, damit wir den Spuren der Bergleute folgen können."
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].lines
-msgid "A trail of slag leads from the depot to a wheel as tall as a house."
-msgstr "Eine Spur aus Schlacke führt vom Depot zu einem haushohen Rad."
-
-#: data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 10% of Ochre"
-msgstr "Säubere 10 % von Ochre"
-
-#: data/planets/ochre/route.json:objectives[ochre_power].desc
-msgid "Fly to new bases. Each one you wake cleans while you’re away."
-msgstr "Flieg zu neuen Basen. Jede geweckte Basis räumt in deiner Abwesenheit auf."
-
-#: data/planets/ochre/route.json:objectives[ochre_power].lines
-msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
-msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "Säubere 15 % von Ochre"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].desc
-msgid "Help the crews clear the dust while WREN traces the signal."
-msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].lines
-msgid "There's a voice under the static. Let's see if we can get a fix on it."
-msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
-
-#: data/planets/rime/route.json:objectives[rime_camp].text
-msgid "Clean 3 hexes on Rime"
-msgstr "Säubere 3 Hexfelder auf Rime"
-
-#: data/planets/rime/route.json:objectives[rime_camp].desc
-msgid "Follow the marker. Pick up all the trash in each hex."
-msgstr "Folge der Markierung. Heb in jedem Hexfeld allen Müll auf."
-
-#: data/planets/rime/route.json:objectives[rime_camp].lines
-msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
-msgstr "Ich dachte, dieser Mond wäre völlig durchgefroren. Sieh dir den Dampf an, Lumi."
-
-#: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 10% of Rime"
-msgstr "Säubere 10 % von Rime"
-
-#: data/planets/rime/route.json:objectives[rime_pipes].lines
-msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
-msgstr "Die Bergleute holten Wärme unter dem Eis hervor. Die alten Rohre führen zum Schmelzwerk."
-
-#: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
-msgstr "Säubere 15 % von Rime"
-
-#: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "Säubere die markierten Hexfelder. Bei 15 % können wir nach Anvil fliegen."
-
-#: data/planets/rime/route.json:objectives[rime_exit].lines
-msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
-msgstr "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft."
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
