@@ -1621,130 +1621,130 @@ msgstr "新しい：%s"
 msgid "New Lumi design: %s"
 msgstr "Lumiの新デザイン：%s"
 
-#: planet/sites/hub_purpose.gd:296 story/objectives.gd:1809 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1809 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "まずヘックスを%d個片づけよう。"
 
-#: planet/sites/hub_purpose.gd:299
+#: planet/sites/hub_purpose.gd:301
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "ここのヘックスをきれいにして%sを起こそう：%d / %d"
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:303
 msgid "Repair an outpost here: %d / %d"
 msgstr "ここの前哨基地を修理：%d / %d"
 
-#: planet/sites/hub_purpose.gd:304
+#: planet/sites/hub_purpose.gd:306
 msgid "Build the trash bin on the marked spot."
 msgstr "印のある場所にゴミ箱を建てよう。"
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:307
 msgid "Build on the marked spot: %s (%s)"
 msgstr "しるしの場所に建てよう：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:308
+#: planet/sites/hub_purpose.gd:310
 msgid "Build a %s at the Bot Bay"
 msgstr "ボットベイで%sを作ろう"
 
-#: planet/sites/hub_purpose.gd:310 robots/sphere/command_overlay.gd:155
+#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:155
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:313
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "ボットベイでロボットを作ろう：%d / %d"
 
-#: planet/sites/hub_purpose.gd:316
+#: planet/sites/hub_purpose.gd:318
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "ロケットを強化してから%sを起こそう"
 
-#: planet/sites/hub_purpose.gd:317 systems/homeward.gd:332
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:332
 msgid "Wake the %s (%s)"
 msgstr "%sを起こそう（%s）"
 
-#: planet/sites/hub_purpose.gd:368 tools/ui_audit_run.gd:774
+#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:774
 msgid "E   Wake the %s  (%s)"
 msgstr "E   %sを起こす  （%s）"
 
-#: planet/sites/hub_purpose.gd:369
+#: planet/sites/hub_purpose.gd:371
 msgid "%s: asleep. %s"
 msgstr "%s：眠っている。%s"
 
-#: planet/sites/hub_purpose.gd:374
+#: planet/sites/hub_purpose.gd:376
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "ロケットが物資を届けられる基地は %d つまで。作業台でロケットを強化しよう。"
 
-#: planet/sites/hub_purpose.gd:390
+#: planet/sites/hub_purpose.gd:392
 msgid "Waking the %s needs %s."
 msgstr "%sを起こすには%sが必要。"
 
-#: planet/sites/hub_purpose.gd:416
+#: planet/sites/hub_purpose.gd:418
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。"
 
-#: planet/sites/hub_purpose.gd:456
+#: planet/sites/hub_purpose.gd:458
 msgid "%s grows: level %d."
 msgstr "%s が成長：レベル %d。"
 
-#: planet/sites/hub_purpose.gd:510
+#: planet/sites/hub_purpose.gd:512
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自動でそうじ中 · 毎分%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:513
+#: planet/sites/hub_purpose.gd:515
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合計で毎分約%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:518
+#: planet/sites/hub_purpose.gd:520
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "ロボット %d 台が作業中"
 
-#: planet/sites/hub_purpose.gd:540
+#: planet/sites/hub_purpose.gd:542
 msgid "Home: %s%% clean"
 msgstr "ホーム：清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:542
+#: planet/sites/hub_purpose.gd:544
 msgid "Awake: %s%% clean"
 msgstr "目を覚ました基地：清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:544
+#: planet/sites/hub_purpose.gd:546
 msgid "New"
 msgstr "新規"
 
-#: planet/sites/hub_purpose.gd:547
+#: planet/sites/hub_purpose.gd:549
 msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
-#: planet/sites/hub_purpose.gd:568 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:703
+#: planet/sites/hub_purpose.gd:570 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:703
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地が清掃済み"
 
-#: planet/sites/hub_purpose.gd:571
+#: planet/sites/hub_purpose.gd:573
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:573 ui/hud.gd:510
+#: planet/sites/hub_purpose.gd:575 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:707
+#: planet/sites/hub_purpose.gd:709
 msgid "This base is awake. Next: fly to %s."
 msgstr "この基地は目を覚ました。次は %s へ飛ぼう。"
 
-#: planet/sites/hub_purpose.gd:714
+#: planet/sites/hub_purpose.gd:716
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "基地%dか所がすべてそろった。ロケットでドライブを建造しよう。"
 
-#: planet/sites/hub_purpose.gd:1063
+#: planet/sites/hub_purpose.gd:1065
 msgid "100% restored"
 msgstr "再生率100%"
 
-#: planet/sites/hub_purpose.gd:1070
+#: planet/sites/hub_purpose.gd:1072
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周辺 · %s%%清掃済み"
 
-#: planet/sites/hub_purpose.gd:1080
+#: planet/sites/hub_purpose.gd:1082
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -2100,7 +2100,7 @@ msgstr "ロック中 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:116 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:728 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -2823,31 +2823,31 @@ msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」ま
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_fleet.gd:119
+#: robots/sphere/sphere_fleet.gd:137
 msgid "Your Parts Finder is already on duty."
 msgstr "パーツ探査機はもう作業中。"
 
-#: robots/sphere/sphere_fleet.gd:122
+#: robots/sphere/sphere_fleet.gd:140
 msgid "A Parts Finder is already on order."
 msgstr "パーツ探査機は注文済み。"
 
-#: robots/sphere/sphere_fleet.gd:141
+#: robots/sphere/sphere_fleet.gd:168
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "組み立てに1分かかるよ。その間も掃除できるよ。"
 
-#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1683
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1683
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%sが完成！ボットベイに戻って出発させよう。"
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:52
+#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "%s を建てた。"
 
-#: robots/sphere/sphere_fleet.gd:287
+#: robots/sphere/sphere_fleet.gd:314
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "こちらは%s！ 最初のScoopieがお掃除を始めるよ。"
 
-#: robots/sphere/sphere_fleet.gd:289
+#: robots/sphere/sphere_fleet.gd:316
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s ができた。そうじを始める。"
 
@@ -2925,7 +2925,7 @@ msgstr "作ったロボット"
 msgid "Time played"
 msgstr "プレイ時間"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:446
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr "Steamでウィッシュリストに追加"
 
@@ -2937,7 +2937,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:685
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -5845,7 +5845,7 @@ msgid "Base"
 msgstr "基本"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:449
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "終了"
@@ -5860,7 +5860,7 @@ msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:100 ui/main_menu.gd:429 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:100 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "つづきから"
 
@@ -5889,8 +5889,8 @@ msgstr "新しいプロフィール"
 msgid "Erase and start"
 msgstr "消去して始める"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:447
-#: ui/main_menu.gd:798 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:799 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "設定"
 
@@ -5929,7 +5929,7 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:433
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr "あそぶ"
@@ -7042,7 +7042,7 @@ msgstr "解放済み。押すと着替える。"
 msgid "Locked: %s"
 msgstr "ロック中：%s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:381
+#: ui/credits_roll.gd:14 ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr "小さなロボット。とても大きなお片づけ。"
 
@@ -7107,11 +7107,11 @@ msgstr "{name} を中止。{money}を返却。"
 msgid "Bale bonus"
 msgstr "ベールボーナス"
 
-#: ui/design_toast.gd:58
+#: ui/design_toast.gd:67
 msgid "NEW DESIGN UNLOCKED"
 msgstr "新しいデザインを解放"
 
-#: ui/design_toast.gd:66 ui/tunes_picker.gd:911
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:911
 msgid "Wear it at the Locker"
 msgstr "ロッカーで着替えよう"
 
@@ -8411,91 +8411,91 @@ msgstr "クリア"
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: ui/main_menu.gd:81 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "グラフィック"
 
-#: ui/main_menu.gd:82
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "グラフィック設定は「{now}」です。このパソコンには重めです。「{low}」のほうがなめらかに動きます。設定でいつでも変更できます。"
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "「{preset}」のままにする"
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "「{preset}」にする"
 
-#: ui/main_menu.gd:385
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "体験版  ·  最初の地区"
 
-#: ui/main_menu.gd:440
+#: ui/main_menu.gd:441
 msgid "Add new, rename, start over, delete"
 msgstr "新規作成、名前変更、最初から、削除"
 
-#: ui/main_menu.gd:440
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr "名前変更、最初から、削除"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:442
 msgid "Profiles"
 msgstr "プロフィール"
 
-#: ui/main_menu.gd:456
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr "Godotで制作"
 
-#: ui/main_menu.gd:684
+#: ui/main_menu.gd:685
 msgid "%dm"
 msgstr "%d分"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Dec"
 msgstr "12月"
 

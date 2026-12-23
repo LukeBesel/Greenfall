@@ -1621,132 +1621,132 @@ msgstr "Novo: %s"
 msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
-#: planet/sites/hub_purpose.gd:296 story/objectives.gd:1809 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1809 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Limpe %d hexágono primeiro."
 msgstr[1] "Limpe %d hexágonos primeiro."
 
-#: planet/sites/hub_purpose.gd:299
+#: planet/sites/hub_purpose.gd:301
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "Limpe hexágonos aqui para acordar: %s. %d / %d"
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:303
 msgid "Repair an outpost here: %d / %d"
 msgstr "Conserte um posto aqui: %d / %d"
 
-#: planet/sites/hub_purpose.gd:304
+#: planet/sites/hub_purpose.gd:306
 msgid "Build the trash bin on the marked spot."
 msgstr "Construa a lixeira no local marcado."
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:307
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construa no lugar marcado: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:308
+#: planet/sites/hub_purpose.gd:310
 msgid "Build a %s at the Bot Bay"
 msgstr "Construa na Baia de robôs: %s"
 
-#: planet/sites/hub_purpose.gd:310 robots/sphere/command_overlay.gd:155
+#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:155
 msgid "Build a robot at the Bot Bay"
 msgstr "Construa um robô na Baia de robôs"
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:313
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "Construa robôs na Baia de robôs: %d / %d"
 
-#: planet/sites/hub_purpose.gd:316
+#: planet/sites/hub_purpose.gd:318
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Melhore o foguete e depois desperte: %s"
 
-#: planet/sites/hub_purpose.gd:317 systems/homeward.gd:332
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:332
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:368 tools/ui_audit_run.gd:774
+#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:774
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:369
+#: planet/sites/hub_purpose.gd:371
 msgid "%s: asleep. %s"
 msgstr "%s: dormindo. %s"
 
-#: planet/sites/hub_purpose.gd:374
+#: planet/sites/hub_purpose.gd:376
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "O foguete consegue levar suprimentos a %d bases. Melhore-o na bancada."
 
-#: planet/sites/hub_purpose.gd:390
+#: planet/sites/hub_purpose.gd:392
 msgid "Waking the %s needs %s."
 msgstr "Para despertar (%s) faltam %s."
 
-#: planet/sites/hub_purpose.gd:416
+#: planet/sites/hub_purpose.gd:418
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s despertou. %s continua limpando quando você seguir viagem."
 
-#: planet/sites/hub_purpose.gd:456
+#: planet/sites/hub_purpose.gd:458
 msgid "%s grows: level %d."
 msgstr "%s cresce: nível %d."
 
-#: planet/sites/hub_purpose.gd:510
+#: planet/sites/hub_purpose.gd:512
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Limpa sozinha · %.1f hexágonos/min"
 
-#: planet/sites/hub_purpose.gd:513
+#: planet/sites/hub_purpose.gd:515
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · cerca de %.1f hexágonos/min no total"
 
-#: planet/sites/hub_purpose.gd:518
+#: planet/sites/hub_purpose.gd:520
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robô trabalhando"
 msgstr[1] "%d robôs trabalhando"
 
-#: planet/sites/hub_purpose.gd:540
+#: planet/sites/hub_purpose.gd:542
 msgid "Home: %s%% clean"
 msgstr "Casa: %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:542
+#: planet/sites/hub_purpose.gd:544
 msgid "Awake: %s%% clean"
 msgstr "Desperta: %s%% limpa"
 
-#: planet/sites/hub_purpose.gd:544
+#: planet/sites/hub_purpose.gd:546
 msgid "New"
 msgstr "Novo"
 
-#: planet/sites/hub_purpose.gd:547
+#: planet/sites/hub_purpose.gd:549
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormindo: %d de %d hexágonos limpos"
 
-#: planet/sites/hub_purpose.gd:568 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:703
+#: planet/sites/hub_purpose.gd:570 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:703
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpas"
 
-#: planet/sites/hub_purpose.gd:571
+#: planet/sites/hub_purpose.gd:573
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:573 ui/hud.gd:510
+#: planet/sites/hub_purpose.gd:575 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPO"
 
-#: planet/sites/hub_purpose.gd:707
+#: planet/sites/hub_purpose.gd:709
 msgid "This base is awake. Next: fly to %s."
 msgstr "Esta base despertou. A seguir: voe para %s."
 
-#: planet/sites/hub_purpose.gd:714
+#: planet/sites/hub_purpose.gd:716
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:1063
+#: planet/sites/hub_purpose.gd:1065
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1070
+#: planet/sites/hub_purpose.gd:1072
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Áreas das bases · %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:1080
+#: planet/sites/hub_purpose.gd:1082
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -2102,7 +2102,7 @@ msgstr "Bloqueado · pesquisa %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:116 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:728 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -2832,31 +2832,31 @@ msgstr "%s ficou preso na areia! Abra o mapa de Juno e vá até Ajuda."
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s ficou preso na lama! Abra o mapa de Juno e vá até Ajuda."
 
-#: robots/sphere/sphere_fleet.gd:119
+#: robots/sphere/sphere_fleet.gd:137
 msgid "Your Parts Finder is already on duty."
 msgstr "Seu Busca-peças já está trabalhando."
 
-#: robots/sphere/sphere_fleet.gd:122
+#: robots/sphere/sphere_fleet.gd:140
 msgid "A Parts Finder is already on order."
 msgstr "Você já encomendou um Busca-peças."
 
-#: robots/sphere/sphere_fleet.gd:141
+#: robots/sphere/sphere_fleet.gd:168
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "Montagem em 1 min. Continue limpando."
 
-#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1683
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1683
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s pronto! Volte à Baia de robôs para liberá-lo."
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:52
+#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "%s construído."
 
-#: robots/sphere/sphere_fleet.gd:287
+#: robots/sphere/sphere_fleet.gd:314
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "Conheça %s! Seu primeiro Scoopie já está na limpeza."
 
-#: robots/sphere/sphere_fleet.gd:289
+#: robots/sphere/sphere_fleet.gd:316
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s está pronto. Já começou a limpar."
 
@@ -2934,7 +2934,7 @@ msgstr "Robôs construídos"
 msgid "Time played"
 msgstr "Tempo de jogo"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:446
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr "Adicionar à lista de desejos na Steam"
 
@@ -2946,7 +2946,7 @@ msgstr "Tela de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:685
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -5868,7 +5868,7 @@ msgid "Base"
 msgstr "Base"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:449
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Sair"
@@ -5883,7 +5883,7 @@ msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:100 ui/main_menu.gd:429 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:100 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "Continuar"
 
@@ -5912,8 +5912,8 @@ msgstr "Novo perfil"
 msgid "Erase and start"
 msgstr "Apagar e começar"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:447
-#: ui/main_menu.gd:798 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:799 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "Configurações"
 
@@ -5952,7 +5952,7 @@ msgstr "Bancada · Melhorias opcionais"
 msgid "Fly"
 msgstr "Voar"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:433
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr "Jogar"
@@ -7069,7 +7069,7 @@ msgstr "Desbloqueado. Aperte para usar."
 msgid "Locked: %s"
 msgstr "Bloqueado: %s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:381
+#: ui/credits_roll.gd:14 ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr "Um robozinho. Uma faxina enorme."
 
@@ -7134,11 +7134,11 @@ msgstr "{name} cancelada. Reembolso: {money}."
 msgid "Bale bonus"
 msgstr "Bônus por fardo"
 
-#: ui/design_toast.gd:58
+#: ui/design_toast.gd:67
 msgid "NEW DESIGN UNLOCKED"
 msgstr "NOVO VISUAL DESBLOQUEADO"
 
-#: ui/design_toast.gd:66 ui/tunes_picker.gd:911
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:911
 msgid "Wear it at the Locker"
 msgstr "Vista no Armário"
 
@@ -8439,91 +8439,91 @@ msgstr "Limpar"
 msgid "Unsaved changes"
 msgstr "Alterações não salvas"
 
-#: ui/main_menu.gd:81 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: ui/main_menu.gd:82
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Os gráficos estão em “{now}”, o que é pesado para este computador. “{low}” roda melhor. Você pode mudar isso nas configurações."
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "Manter “{preset}”"
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "Usar “{preset}”"
 
-#: ui/main_menu.gd:385
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "DEMO  ·  o primeiro distrito"
 
-#: ui/main_menu.gd:440
+#: ui/main_menu.gd:441
 msgid "Add new, rename, start over, delete"
 msgstr "Adicionar, renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:440
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr "Renomear, recomeçar, apagar"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:442
 msgid "Profiles"
 msgstr "Perfis"
 
-#: ui/main_menu.gd:456
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr "Feito com Godot"
 
-#: ui/main_menu.gd:684
+#: ui/main_menu.gd:685
 msgid "%dm"
 msgstr "%d min"
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jan"
 msgstr "jan."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Feb"
 msgstr "fev."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Mar"
 msgstr "mar."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Apr"
 msgstr "abr."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "May"
 msgstr "mai."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jun"
 msgstr "jun."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Jul"
 msgstr "jul."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Aug"
 msgstr "ago."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Sep"
 msgstr "set."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Oct"
 msgstr "out."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Nov"
 msgstr "nov."
 
-#: ui/main_menu.gd:695
+#: ui/main_menu.gd:696
 msgid "Dec"
 msgstr "dez."
 
