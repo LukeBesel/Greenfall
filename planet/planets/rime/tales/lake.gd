@@ -1010,6 +1010,8 @@ func trail_bot(def: Dictionary) -> Dictionary:
 	match id:
 		"rime_lake_1": return _bot_brake(it, q, _bot_gate(it, q))
 		"rime_lake_6": return _bot_hole(it, q)
+	if _idle > 18.0 and fmod(_idle, 18.0) < 5.0:  # going round and round beside a short piece: off to the middle, then a fresh start
+		return _bot_brake(it, q, _bot_to(it, q, q * 0.4, 1.0, false))
 	return _bot_brake(it, q, _bot_line(it, q, id))
 
 
@@ -1079,8 +1081,10 @@ func _bot_line(it: Ice, q: Vector2, id: String) -> Dictionary:
 			return {"pos": it.at(_beyond(l, i + 8 * way)), "near": 0.3, "press": false}
 	var g: Vector2i = _gap(l, q)
 	_bot_way = 1 if l.points[g.x].distance_to(q) <= l.points[g.y + 1].distance_to(q) else -1
+	if int(_idle / 18.0) % 2 == 1:  # that end has not worked: from the other one
+		_bot_way = -_bot_way
 	var from: int = g.x if _bot_way > 0 else g.y
-	var run: int = RUN
+	var run: int = RUN + 6 * (int(_idle / 18.0) % 3)
 	while run > 2 and Lines.to_white(ICE_OF[id], _beyond(l, from - run * _bot_way)) < 1.2:
 		run -= 1
 	var start: Vector2 = _beyond(l, from - run * _bot_way)
