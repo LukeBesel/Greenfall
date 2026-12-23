@@ -25669,8 +25669,8 @@ msgid "Hat Islet"
 msgstr "[Ĥàţ Îšļéţ ~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find what is left of Mr. Haddow."
-msgstr "[Ţĥé ļàšţ ôñé, çļôšé ţô ţĥé qûàý. Çļéàŕ ţĥé màŕķéð ĥéxéš, þļàñţ, àñð ƒîñð ŵĥàţ îš ļéƒţ ôƒ Mŕ. Ĥàððôŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+msgstr "[Ţĥé ļàšţ ôñé, çļôšé ţô ţĥé qûàý. Çļéàŕ ţĥé màŕķéð ĥéxéš, þļàñţ, àñð ƒîñð ţĥé ļàšţ ţĥîñĝ Mŕ. Ĥàððôŵ ļéƒţ béĥîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."

@@ -25294,7 +25294,7 @@ msgid "Hat Islet"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find what is left of Mr. Haddow."
+msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
