@@ -177,8 +177,6 @@ static func listed(world: Node, id: String) -> bool:
 		return false
 	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
 		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
-	if id == SledPost.ID and FarYard.at_far_base(world):
-		return false  # bought at that base's own marked spot: from this list it would go up in the start yard
 	match id:
 		"trash_bin":  # its first level is built on the marked spot in the yard
 			return Camp.bin_ok()
@@ -200,6 +198,13 @@ static func listed(world: Node, id: String) -> bool:
 		"bot_fabricator":  # Gantry Works or the later campaign unlock
 			return BotFabricator.unlocked(world)
 	return YardBuilds.listed(id, _hub_level(world))
+
+
+## False at a far base for what has a marked spot of its own there (the Locker, the Sled Post): bought
+## from this list it would go up in the start yard. The Bot Bay stays on the list: buying the start
+## yard's is also the workbench's second tier (BenchTiers), which no far base's Bay brings.
+static func sold_here(world: Node, id: String) -> bool:
+	return id == "bot_bay" or not FarYard.SPOTS.has(id) or not FarYard.at_far_base(world)
 
 
 static func entry(world: Node, id: String) -> Dictionary:
@@ -280,7 +285,7 @@ static func entry(world: Node, id: String) -> Dictionary:
 static func available(world: Node, kind: String = "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id: String in ids():
-		if listed(world, id) and (kind == "" or kind_now(id) == kind):
+		if listed(world, id) and sold_here(world, id) and (kind == "" or kind_now(id) == kind):
 			out.append(entry(world, id))
 	return out
 
@@ -300,7 +305,7 @@ static func built_names(world: Node) -> Array[String]:
 
 ## Builds (or raises a tier of) `id`. Pays, puts it in the world and reveals it.
 static func build(world: Node, id: String) -> bool:
-	if not listed(world, id):
+	if not listed(world, id) or not sold_here(world, id):
 		return false
 	var e: Dictionary = entry(world, id)
 	if str(e["reason"]) != "":

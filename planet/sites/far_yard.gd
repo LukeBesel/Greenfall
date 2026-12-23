@@ -154,7 +154,7 @@ static func level_locked(planet_id: String, site: int, id: String) -> bool:
 
 ## Whether spot `id` is marked and sold at all: the Sled Post's waits for a hover-sled to call, as at home.
 static func offered(id: String) -> bool:
-	return id != SledPost.ID or HoverSled.owned_tier() > 0
+	return id != SledPost.ID or GameState.level_of(HoverSled.UPGRADE_ID) > 0  # asked every frame: not owned_tier(), which works out the whole stat
 
 
 static func cost(planet_id: String, id: String) -> Dictionary:
@@ -282,7 +282,8 @@ func spot_node(i: int, id: String) -> Node3D:
 	return r.get_node_or_null("Spot_%s/BuildSpot_%s" % [id, id]) as Node3D if r else null
 
 
-## Whether base i's yard has ground for `id`. Only the Sled Post is left out of a prefab yard without room (pick_spots).
+## Whether base i's yard has ground for `id`. Only the Sled Post is left out of a prefab yard without room
+## (pick_spots), and never one that is paid for (_make).
 func has_room(i: int, id: String) -> bool:
 	return not layouts.has(i) or (layouts[i] as Dictionary).has(id)
 
@@ -571,6 +572,11 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 				root.queue_free()
 			_roots.erase(i)
 			return
+		if not lay.has(SledPost.ID) and FarYard.is_built(i, SledPost.ID):
+			# Paid for at a base level that had room, and this one has none: by the rocket, not gone.
+			var kept: Transform3D = sm.prefab(i).anchor_local("rocket_pad") * Transform3D(Basis(), SledPost.POST)
+			kept.origin.y = FarYard.floor_y(sm.prefab(i), so.globe.terrain, kept.origin)
+			lay[SledPost.ID] = kept
 		layouts[i] = lay
 		dep_xf = lay["depot"]
 		bin_xf = lay["bin"]
@@ -898,6 +904,11 @@ func _dev_look(i: int) -> void:
 		await DevHooks.wait_wall_for(3.0)
 	var looks: Array = [["rocket", pad * Vector3(4.5, 0, 3.0), pad.origin],
 		["pad", root.global_transform * Vector3(4.0, 0, 9.5), root.global_transform * Vector3(-6.0, 0, 1.0)]]
+	if has_room(i, SledPost.ID):  # its marked spot, which shows only once a sled is owned
+		GameState.upgrades[HoverSled.UPGRADE_ID] = maxi(1, GameState.level_of(HoverSled.UPGRADE_ID))
+		var se: Node3D = _e["%d:%s" % [i, SledPost.ID]]
+		var sh: Vector3 = (se.get_parent() as Node3D).global_position
+		looks.append(["sled_spot", se.global_position + (se.global_position - sh).normalized() * 1.2, sh])
 	for lk: Array in looks:
 		_dev_stand(p, cam, lk[1], lk[2])
 		await DevHooks.wait_wall_for(3.0)

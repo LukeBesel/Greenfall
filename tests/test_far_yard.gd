@@ -644,11 +644,12 @@ func test_a_far_sled_post_needs_a_sled_and_is_paid_for_once() -> void:
 	assert_false(YardBuilds.built(SLED_POST), "nor does the home yard get one")
 
 
-## A workbench lists the start yard's builds wherever it stands. With a sled and no post at home, a far
-## base's sold the start yard's Sled Post while the marked spot beside the player stayed empty.
-func test_a_far_workbench_does_not_sell_the_start_yards_sled_post() -> void:
+## A workbench lists the start yard's builds wherever it stands: a far base's sold the start yard's Sled
+## Post and Locker while the marked spots beside the player stayed empty.
+func test_a_far_workbench_does_not_sell_what_has_a_spot_there() -> void:
 	var was: Dictionary = GameState.world
-	GameState.world = {}
+	GameState.world = {"hub_level": 2}
+	GameState.flags["bench_tier"] = 1
 	Camp.set_bench_ok(true)
 	GameState.flags[SledPost.FLAG] = true
 	GameState.currencies = {"cubes": BigNum.from_float(5000.0), "parts": BigNum.from_float(500.0)}
@@ -656,17 +657,21 @@ func test_a_far_workbench_does_not_sell_the_start_yards_sled_post() -> void:
 	var yard := _yards([9])
 	var w: Node = yard.so.w
 	yard.so.hub_frame = autofree(HubFrame.new())
-	var sold := func() -> bool: return BenchLists._base(w).any(func(r: Dictionary) -> bool: return r["id"] == SLED_POST)
-	yard.so.hub_frame.hub = 0
-	assert_true(sold.call(), "the start yard's workbench has its own")
+	var rows := func() -> Array: return BenchLists._base(w).map(func(r: Dictionary) -> String: return str(r["id"]))
+	for id: String in [SLED_POST, "locker"]:
+		yard.so.hub_frame.hub = 0
+		assert_has(rows.call(), id, "the start yard's workbench has its own")
+		yard.so.hub_frame.hub = 9
+		assert_eq(yard.site(), 9)
+		assert_does_not_have(rows.call(), id, "base 9's leaves it to the marked spot there")
+		var cubes := GameState.get_currency("cubes").to_float()
+		assert_false(HubBuilds.build(w, id))
+		assert_false(YardBuilds.built(id), "nothing goes up in the start yard")
+		assert_eq(GameState.get_currency("cubes").to_float(), cubes, "no charge")
+		yard.so.hub_frame.hub = 0
+		assert_true(HubBuilds.build(w, id), "at home it is still for sale")
 	yard.so.hub_frame.hub = 9
-	assert_eq(yard.site(), 9)
-	assert_false(sold.call(), "base 9's leaves it to the marked spot there")
-	assert_false(HubBuilds.build(w, SLED_POST))
-	assert_false(YardBuilds.built(SLED_POST), "nothing goes up in the start yard")
-	assert_eq(GameState.get_currency("cubes").to_float(), 5000.0, "no charge")
-	yard.so.hub_frame.hub = 0
-	assert_true(HubBuilds.build(w, SLED_POST), "at home it is still for sale")
+	assert_true(HubBuilds.available(w).any(func(e: Dictionary) -> bool: return e["id"] == "bot_bay"), "the start yard's Bot Bay is the workbench's tier 2: it stays")
 	GameState.world = was
 
 
@@ -756,6 +761,101 @@ func test_a_prefab_yard_without_room_has_no_sled_post() -> void:
 	assert_false(lay.has(SLED_POST), "none rather than one inside a wall")
 	assert_true((lay["far"] as PackedStringArray).has(SLED_POST + "(no room)"), "and the log says so")
 	assert_true(lay.has("bot_bay"), "the machines a base needs stay on their anchors")
+
+
+class GivenWalk extends SiteReach.LandingWalk:
+	func grid_for(_p: SitePrefab, _ground: SphereTerrain) -> Dictionary:
+		return grid
+
+
+## A prefab base's buildings change with its level, and its yard is laid out again on every load.
+func test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room() -> void:
+	HubPlan.active_planet = "ochre"
+	_own_sled(1)
+	var sg := SphereGrid.new()
+	sg.radius_m = 3681.0
+	var terrain := SphereTerrain.new(sg)
+	terrain.set_noise(0.0, 1.0, 0.0, 1.0)
+	var up := Vector3(0.3, 0.8, 0.2).normalized()
+	var shut: Array = _grid([[-61.0, -61.0, 61.0, 61.0]])
+	for paid: bool in [false, true]:
+		GameState.orbit = {"schema": 1}
+		if paid:
+			FarYard.mark_built(1, SLED_POST)
+		var yard := _yards([])
+		yard.planet = "ochre"
+		yard.so.globe = autofree(OrbitPlanet.new())
+		yard.so.globe.terrain = terrain
+		var p := SitePrefab.new()
+		yard.so.w.add_child(p)
+		p.global_transform = Transform3D(SphereGrid.frame(up), up * terrain.R)
+		p.build()
+		yard.sm.prefabs[1] = p
+		yard.sm.sites[1] = {"transform": p.global_transform}
+		yard.sm.probed[1] = true
+		var walk := GivenWalk.new()
+		walk.grid = {"state": shut[0], "n": shut[1]}
+		yard.prepare_landing(1, walk)
+		for k: int in 120:
+			if yard._models.has("1:bench") and yard._e.has("1:bot_bay"):
+				break
+			await get_tree().process_frame
+		await get_tree().process_frame
+		assert_not_null(yard._models.get("1:bench"), "the yard is laid out")
+		var post := yard._models.get("1:" + SLED_POST) as Node3D
+		if not paid:
+			assert_null(post, "no room and none bought: no spot for one")
+		elif post == null:
+			fail_test("the Sled Post that was paid for is gone")
+		else:
+			assert_true(post.visible, "the one that was paid for still stands")
+			var at: Vector3 = p.to_local(post.global_position)
+			var want: Vector3 = p.anchor_local("rocket_pad") * SledPost.POST
+			assert_lt(Vector2(at.x - want.x, at.z - want.z).length(), 0.05, "by the rocket")
+
+
+## What `p` draws inside `box` (site-local), by mesh. Kit clutter has no collider: only its faces show it.
+static func drawn_in(p: Node3D, box: AABB) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var inv: Transform3D = p.global_transform.affine_inverse()
+	for mi: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		var xf: Transform3D = inv * mi.global_transform
+		if not (xf * mi.mesh.get_aabb()).intersects(box):
+			continue
+		for v: Vector3 in mi.mesh.get_faces():
+			if box.has_point(xf * v):
+				out.append("%s at %s" % [mi.name, str((xf * v).snapped(Vector3.ONE * 0.1))])
+				break
+	return out
+
+
+## The site-local box over spot `id` of a Verdance yard, from above the pad's paint and kerbs.
+static func spot_box(id: String) -> AABB:
+	var sp: Array = FarYard.SPOTS[id]
+	var size: Vector2 = sp[2]
+	if absf(sin(float(sp[1]))) > 0.5:
+		size = Vector2(size.y, size.x)
+	return AABB((sp[0] as Vector3) + Vector3(-size.x * 0.5, 0.2, -size.y * 0.5), Vector3(size.x, 2.0, size.y))
+
+
+## A stack of crates lay across the edge of the Sled Post's spot at levels 1 to 3 of every Verdance base.
+func test_nothing_is_drawn_on_a_verdance_yards_build_spots() -> void:
+	var up := Vector3(0.3, 0.8, 0.2).normalized()
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var p: SitePrefab = PlanetEnvs.build_site(root, {"planet": "verdance", "hub_index": 9, "transform": Transform3D(SphereGrid.frame(up), up * 3681.0)}, 1, 0.0)
+	if not p.is_built:
+		await p.rebuilt
+	assert_gt(drawn_in(p, AABB(Vector3(-11.7, 0.2, -9.7), Vector3(3, 2, 3))).size(), 0, "the crates that are left are found this way")
+	for level: int in [1, 3, 5]:
+		if level > 1:
+			p.set_state(level, 1.0)
+			if not p.is_built:
+				await p.rebuilt
+		for id: String in FarYard.ORDER:
+			assert_eq(", ".join(drawn_in(p, spot_box(id))), "", "level %d, on the %s spot" % [level, id])
 
 
 # --- Prefab planets (Ochre, Tidewell, Rime, Anvil): the yard from the prefab's anchors ----------
