@@ -17158,6 +17158,10 @@ msgstr "Daqui, a água limpa chega ao recife. Os peixes seguem a correnteza."
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "Acenda as lâmpadas de amarração ao longo da costa: %d / %d"
 
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "Limpe o hexágono marcado para chegar à próxima lâmpada."
+
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
 msgstr "acender a lâmpada de amarração"
