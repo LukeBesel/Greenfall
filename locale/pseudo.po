@@ -148,7 +148,7 @@ msgstr "[Ļéñš vîéŵ ~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:750
+#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:764
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "[Þàûšé ~]"
@@ -417,23 +417,23 @@ msgstr "[Bàļéš +%d%% ~]"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   [Ûþĝŕàðé ôûţþôšţ: %s · %s%s ~~~~~~]"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "[Ôûţþôšţ %d: %s ~~]"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "[Ôûţþôšţ %d ûþĝŕàðé: %s ~~~~~]"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "[Ôûţþôšţ %d: %s. Bàļéš šéļļ ƒôŕ +%d%% ĥéŕé; ŕôbôţš çŕôššîñĝ ţĥé þàð ĝéţ à šþééð çĥàŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "[ÔÛŢÞÔŠŢ %d  ŔÛÎÑÉÐ · ŕéþàîŕ àţ %d%% çļéàŕ ~~~~~~~~~~~]"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "[ÔÛŢÞÔŠŢ %d  %s ~~]"
 
@@ -470,7 +470,7 @@ msgid "Rocket upgraded: %s."
 msgstr "[Ŕôçķéţ ûþĝŕàðéð: %s. ~~~~]"
 
 #: automation/stations.gd:125 automation/telescope.gd:106 robots/fabricator/bot_fabricator.gd:118
-#: systems/camp/yard_builds.gd:94
+#: systems/camp/yard_builds.gd:96
 msgid "Built."
 msgstr "[Bûîļţ. ~]"
 
@@ -478,7 +478,7 @@ msgstr "[Bûîļţ. ~]"
 msgid "Requires research: %s."
 msgstr "[Ŕéqûîŕéš ŕéšéàŕçĥ: %s. ~~~~~]"
 
-#: automation/stations.gd:132 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:99
+#: automation/stations.gd:132 automation/trash_bin.gd:85 systems/camp/yard_builds.gd:101
 msgid "Requires base level %d."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d. ~~~~~]"
 
@@ -520,7 +520,7 @@ msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d ôŕ ŕéšéàŕçĥ: %s. ~~~~~~~
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:122
 #: systems/camp/camp.gd:465 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:152
-#: systems/camp/hub_builds.gd:162 systems/camp/hub_builds.gd:191 systems/camp/yard_builds.gd:104
+#: systems/camp/hub_builds.gd:162 systems/camp/hub_builds.gd:191 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
@@ -537,7 +537,7 @@ msgstr "[ÔBŠÉŔVÀŢÔŔÝ ~]"
 msgid "E   Telescope: look across the system"
 msgstr "E   [Ţéļéšçôþé: ļôôķ àçŕôšš ţĥé šýšţém ~~~~~~~~~]"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "[Ýôû šţîļļ ñééð %s. ~~~]"
 
@@ -866,11 +866,11 @@ msgstr "[Bûîļðîñĝ îţ ñééðš %s. ~~~~]"
 msgid "Built: %s. It belongs to this base."
 msgstr "[Bûîļţ: %s. Îţ béļôñĝš ţô ţĥîš bàšé. ~~~~~~~~~]"
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "[{interact}  šķîþ ~~~]"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "[Ļôšîñĝ ĥéîĝĥţ. Šéţ ðôŵñ àţ Ĝàñţŕý Ŵôŕķš. ~~~~~~~~~~~]"
 
@@ -1238,7 +1238,7 @@ msgstr "[ŠŢŔÉÀĶ ~]"
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
@@ -1557,7 +1557,7 @@ msgstr "[Ŵàţéŕ Ţàñķ þļàçéð. Ŵàţéŕéŕš ñéàŕbý ŵîļļ
 msgid "WATER"
 msgstr "[ŴÀŢÉŔ ~]"
 
-#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:102
+#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:104
 msgid "Not yet."
 msgstr "[Ñôţ ýéţ. ~]"
 
@@ -2153,15 +2153,19 @@ msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1226
+msgid "The radio is by the workbench now, out of the way."
+msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
+
+#: scenes/slice_orbit.gd:1270
 msgid "Move closer to the workbench."
 msgstr "[Môvé çļôšéŕ ţô ţĥé ŵôŕķbéñçĥ. ~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1270
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1370 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -3138,7 +3142,7 @@ msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ çàñ ŕéàçĥ ýôû. ~~~~~~~~]"
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ îš çļéàŕéŕ ñôŵ. ~~~~~~~~~]"
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:563
+#: story/story_pause.gd:30 ui/tunes_picker.gd:571
 msgid "Paused"
 msgstr "[Þàûšéð ~]"
 
@@ -3554,7 +3558,7 @@ msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
 #: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:288
-#: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
+#: ui/pinned_goal.gd:154 ui/tunes_picker.gd:856
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
 
@@ -4100,20 +4104,20 @@ msgstr "[Þŕôƒîļé %d ~]"
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "[Ļôŵ ~]"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "[Méðîûm ~]"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "[Ĥîĝĥ ~]"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "[Ûļţŕà ~]"
 
@@ -4125,27 +4129,27 @@ msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš ķéþţ ŵôŕķîñĝ ôñ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš çļéàñéð %s%% ôƒ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "[Ñô ŵôŕļð îñ vîéŵ. ~~~]"
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "[À çàŕé þàçķàĝé îš àļŕéàðý ôñ îţš ŵàý. ~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "[À çàŕé þàçķàĝé ŵôñ’ţ ĥéļþ ţĥîš çŕéŵ çļéàñ àñý ƒàšţéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "[Ñééðš %s. ~]"
 
@@ -4459,7 +4463,7 @@ msgstr "[Þŕéšš %s àţ ţĥé ÇÐ þļàýéŕ. Ĵûñô’š Mûšîç û
 msgid "Press %s to play it anywhere."
 msgstr "[Þŕéšš %s ţô þļàý îţ àñýŵĥéŕé. ~~~~~~~]"
 
-#: systems/tunes.gd:463 systems/tunes.gd:756
+#: systems/tunes.gd:463 systems/tunes.gd:770
 msgid "New CD: %s by %s"
 msgstr "[Ñéŵ ÇÐ: %s bý %s ~~~]"
 
@@ -4475,29 +4479,29 @@ msgstr "[bý %s ~]"
 msgid "by %s, from %s"
 msgstr "[bý %s, ƒŕôm %s ~~]"
 
-#: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
+#: systems/tunes.gd:763 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
 #: ui/locker_panel.gd:268 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "[Ĵûñô ~]"
 
-#: systems/tunes.gd:749 ui/key_names.gd:15
+#: systems/tunes.gd:763 ui/key_names.gd:15
 msgid "Radio"
 msgstr "[Ŕàðîô ~]"
 
-#: systems/tunes.gd:758
+#: systems/tunes.gd:772
 msgid "New CD found – playing now!"
 msgstr "[Ñéŵ ÇÐ ƒôûñð – þļàýîñĝ ñôŵ! ~~~~~~]"
 
-#: systems/tunes.gd:758
+#: systems/tunes.gd:772
 msgid "%s by %s"
 msgstr "[%s bý %s ~]"
 
-#: systems/tunes.gd:759
+#: systems/tunes.gd:773
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "[À šôñĝ ƒŕôm béƒôŕé ţĥé ðîšàšţéŕ! Ĵûñô çàñ þļàý ýôûŕ ÇÐš. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/tunes.gd:759
+#: systems/tunes.gd:773
 msgid "Replay or switch songs"
 msgstr "[Ŕéþļàý ôŕ šŵîţçĥ šôñĝš ~~~~~]"
 
@@ -4569,11 +4573,11 @@ msgstr "[À ĥàļļ ŵîţĥ à þļîñţĥ ƒôŕ évéŕýţĥîñĝ Ļûmî
 msgid "LOCKER"
 msgstr "[ĻÔÇĶÉŔ ~]"
 
-#: systems/camp/yard_builds.gd:96
+#: systems/camp/yard_builds.gd:98
 msgid "Repair the workbench first."
 msgstr "[Ŕéþàîŕ ţĥé ŵôŕķbéñçĥ ƒîŕšţ. ~~~~~~]"
 
-#: systems/camp/yard_builds.gd:102
+#: systems/camp/yard_builds.gd:104
 msgid "Grow your first seed first."
 msgstr "[Ĝŕôŵ ýôûŕ ƒîŕšţ šééð ƒîŕšţ. ~~~~~~]"
 
@@ -4637,19 +4641,23 @@ msgstr "[%s ĥûmš ţô ţĥé šééðļîñĝš. Ŕéţîŕéméñţ šûîţ
 msgid "%s points proudly at a new bud."
 msgstr "[%s þôîñţš þŕôûðļý àţ à ñéŵ bûð. ~~~~~~~~]"
 
-#: systems/extras/radio.gd:198 tools/orbit_roundtrip.gd:588
+#: systems/extras/radio.gd:237
+msgid "E   Play the CD in the radio"
+msgstr "E   [Þļàý ţĥé ÇÐ îñ ţĥé ŕàðîô ~~~~~]"
+
+#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:588
 msgid "E   CD player: %s"
 msgstr "E   [ÇÐ þļàýéŕ: %s ~~]"
 
-#: systems/extras/radio.gd:198
+#: systems/extras/radio.gd:237
 msgid "stopped"
 msgstr "[šţôþþéð ~]"
 
-#: systems/extras/radio.gd:198
+#: systems/extras/radio.gd:237
 msgid "mood music"
 msgstr "[môôð mûšîç ~]"
 
-#: systems/extras/radio.gd:282
+#: systems/extras/radio.gd:333
 msgid "New song on the radio: %s"
 msgstr "[Ñéŵ šôñĝ ôñ ţĥé ŕàðîô: %s ~~~~~~]"
 
@@ -5060,7 +5068,7 @@ msgid "Delete"
 msgstr "[Ðéļéţé ~]"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:439 ui/profile_picker.gd:134
-#: ui/profile_picker.gd:299 ui/tunes_picker.gd:558
+#: ui/profile_picker.gd:299 ui/tunes_picker.gd:566
 msgid "Play"
 msgstr "[Þļàý ~]"
 
@@ -5850,8 +5858,8 @@ msgstr "[Šţàţš ~]"
 msgid "Curiosities"
 msgstr "[Çûŕîôšîţîéš ~]"
 
-#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:461
-#: ui/tunes_picker.gd:565
+#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:467
+#: ui/tunes_picker.gd:573
 msgid "Collection"
 msgstr "[Çôļļéçţîôñ ~]"
 
@@ -6323,11 +6331,11 @@ msgstr "[Bàļé bôñûš ~]"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "[ÑÉŴ ÐÉŠÎĜÑ ÛÑĻÔÇĶÉÐ ~~~~]"
 
-#: ui/design_toast.gd:66 ui/tunes_picker.gd:895
+#: ui/design_toast.gd:66 ui/tunes_picker.gd:903
 msgid "Wear it at the Locker"
 msgstr "[Ŵéàŕ îţ àţ ţĥé Ļôçķéŕ ~~~~]"
 
-#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:558
+#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:566
 msgid "1 PLAY"
 msgstr "[1 ÞĻÀÝ ~]"
 
@@ -6392,7 +6400,7 @@ msgstr "[Ûšé ţĥé ÇÐ þļàýéŕ àţ bàšé ôŕ ƒîţ Ĵûñô’š 
 msgid "Hidden under the trash in %s"
 msgstr "[Ĥîððéñ ûñðéŕ ţĥé ţŕàšĥ îñ %s ~~~~~~~]"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:543
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:551
 msgid "Found on %s"
 msgstr "[Fôûñð ôñ %s ~]"
 
@@ -6424,11 +6432,11 @@ msgstr "[Ñôŵ þļàýîñĝ: %s bý %s ~~~~]"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "[ÇÐ ÇÀŠÉ  ·  ŠÇŔÀŢÇĤÉÐ, ÔÑÉ ÞĻÀÝ ÉÀÇĤ  ·  %d / %d ~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:672
+#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:680
 msgid "Play once: %s"
 msgstr "[Þļàý ôñçé: %s ~~]"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:563
+#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:571
 msgid "NOW PLAYING"
 msgstr "[ÑÔŴ ÞĻÀÝÎÑĜ ~]"
 
@@ -6685,7 +6693,7 @@ msgid "Design %d / %d"
 msgstr "[Ðéšîĝñ %d / %d ~~]"
 
 #: ui/glim_panel.gd:437 ui/glim_panel.gd:611 ui/lumi_builder.gd:607
-#: ui/tunes_picker.gd:895
+#: ui/tunes_picker.gd:903
 msgid "Equipped"
 msgstr "[Éqûîþþéð ~]"
 
@@ -6697,7 +6705,7 @@ msgstr "[Éqûîþ ~]"
 msgid "Wear hat"
 msgstr "[Ŵéàŕ ĥàţ ~]"
 
-#: ui/glim_panel.gd:476 ui/glim_panel.gd:721 ui/tunes_picker.gd:858
+#: ui/glim_panel.gd:476 ui/glim_panel.gd:721 ui/tunes_picker.gd:866
 msgid "Remove hat"
 msgstr "[Ŕémôvé ĥàţ ~]"
 
@@ -6709,15 +6717,15 @@ msgstr "[Þŕévîôûš ĥàţ ~]"
 msgid "Next hat"
 msgstr "[Ñéxţ ĥàţ ~]"
 
-#: ui/glim_panel.gd:525 ui/locker_cats.gd:127 ui/tunes_picker.gd:713
+#: ui/glim_panel.gd:525 ui/locker_cats.gd:127 ui/tunes_picker.gd:721
 msgid "Forward"
 msgstr "[Fôŕŵàŕð ~]"
 
-#: ui/glim_panel.gd:525 ui/locker_cats.gd:127 ui/tunes_picker.gd:713
+#: ui/glim_panel.gd:525 ui/locker_cats.gd:127 ui/tunes_picker.gd:721
 msgid "Backward"
 msgstr "[Bàçķŵàŕð ~]"
 
-#: ui/glim_panel.gd:537 ui/tunes_picker.gd:846
+#: ui/glim_panel.gd:537 ui/tunes_picker.gd:854
 msgid "Find hats in the rubble."
 msgstr "[Fîñð ĥàţš îñ ţĥé ŕûbbļé. ~~~~~]"
 
@@ -6746,7 +6754,7 @@ msgid "Shell"
 msgstr "[Šĥéļļ ~]"
 
 #: ui/glim_panel.gd:674 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:869 ui/tunes_picker.gd:875
+#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:877 ui/tunes_picker.gd:883
 msgid "Glow"
 msgstr "[Ĝļôŵ ~]"
 
@@ -8350,7 +8358,7 @@ msgstr "[Ýôûŕ ÇÐ çàšé îš ƒûļļ (%d). ~~~~~~]"
 msgid "Juno: I can play this just once. Listen now?"
 msgstr "[Ĵûñô: Î çàñ þļàý ţĥîš ĵûšţ ôñçé. Ļîšţéñ ñôŵ? ~~~~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
+#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:465 ui/tunes_picker.gd:541
 msgid "A scratched CD breaks after one play."
 msgstr "[À šçŕàţçĥéð ÇÐ bŕéàķš àƒţéŕ ôñé þļàý. ~~~~~~~~~~]"
 
@@ -8358,11 +8366,11 @@ msgstr "[À šçŕàţçĥéð ÇÐ bŕéàķš àƒţéŕ ôñé þļàý. ~~~~
 msgid "Leave it here and come back later."
 msgstr "[Ļéàvé îţ ĥéŕé àñð çômé bàçķ ļàţéŕ. ~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:655
+#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:663
 msgid "Turn up the volume to play this CD."
 msgstr "[Ţûŕñ ûþ ţĥé vôļûmé ţô þļàý ţĥîš ÇÐ. ~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:655 ui/tunes_picker.gd:664
+#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:663 ui/tunes_picker.gd:672
 msgid "Wait for the current disc to finish."
 msgstr "[Ŵàîţ ƒôŕ ţĥé çûŕŕéñţ ðîšç ţô ƒîñîšĥ. ~~~~~~~~~~]"
 
@@ -9070,24 +9078,28 @@ msgstr "[Šķîñš ~]"
 msgid "Wings"
 msgstr "[Ŵîñĝš ~]"
 
-#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:461 ui/tunes_picker.gd:565
-#: ui/tunes_picker.gd:592
+#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:467 ui/tunes_picker.gd:573
+#: ui/tunes_picker.gd:600
 msgid "Scratched"
 msgstr "[Šçŕàţçĥéð ~]"
 
-#: ui/tunes_picker.gd:452 ui/tunes_picker.gd:458
+#: ui/tunes_picker.gd:458 ui/tunes_picker.gd:464
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "[Fîñð šçŕàţçĥéð ÇÐš îñ ţĥé ŕûbbļé. Éàçĥ ĥàš ôñé þļàý ļéƒţ. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:458 ui/tunes_picker.gd:729
+#: ui/tunes_picker.gd:464 ui/tunes_picker.gd:737
 msgid "Find a CD"
 msgstr "[Fîñð à ÇÐ ~]"
 
-#: ui/tunes_picker.gd:541
+#: ui/tunes_picker.gd:545
+msgid "Somebody left this CD in the radio."
+msgstr "[Šômébôðý ļéƒţ ţĥîš ÇÐ îñ ţĥé ŕàðîô. ~~~~~~~~~]"
+
+#: ui/tunes_picker.gd:549
 msgid "Juno can play your collection anywhere."
 msgstr "[Ĵûñô çàñ þļàý ýôûŕ çôļļéçţîôñ àñýŵĥéŕé. ~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:844
+#: ui/tunes_picker.gd:852
 msgid "Build the Locker at the workbench."
 msgstr "[Bûîļð ţĥé Ļôçķéŕ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~]"
 

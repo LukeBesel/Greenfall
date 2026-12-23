@@ -1,0 +1,155 @@
+extends GutTest
+## The radio on Verdance's landing deck: one CD somebody left in it, playable from the first minute,
+## and stood beside the workbench by the first base upgrade.
+
+const Quay := preload("res://planet/sites/quay_salvage.gd")
+
+var _flags: Dictionary
+var _world: Dictionary
+var _hub: int
+var _old_deck: Node
+
+
+class Yard:
+	extends Node3D
+	var patch: Node3D
+	var interactables: Interactables
+
+
+func before_each() -> void:
+	_flags = GameState.flags
+	_world = GameState.world
+	_hub = GameState.current_hub
+	GameState.flags = {}
+	GameState.world = {}
+	GameState.current_hub = 0
+	_old_deck = Tunes.director()
+	_old_deck.set_context("play")
+	_old_deck.set_radio("")
+
+
+func after_each() -> void:
+	_old_deck.set_radio("")
+	_old_deck.set_context("none")
+	_old_deck.set("radio_source", null)
+	_old_deck.set("listener", null)
+	GameState.flags = _flags
+	GameState.world = _world
+	GameState.current_hub = _hub
+
+
+## A flat yard with Lumi `away` metres from the radio.
+func _yard(away: float = 0.0) -> Radio:
+	var y := Yard.new()
+	add_child_autofree(y)
+	y.patch = Node3D.new()
+	y.add_child(y.patch)
+	y.interactables = Interactables.new()
+	y.add_child(y.interactables)
+	var r := Radio.new()
+	y.add_child(r)
+	r.setup(y)
+	y.patch.global_position = r._anchor.global_position + Vector3(away, 0, 0)
+	return r
+
+
+func test_the_disc_is_one_of_our_own_songs_and_is_not_the_first_cd() -> void:
+	var id := Tunes.radio_disc()
+	assert_ne(id, "")
+	assert_ne(id, Tunes.first_cd_id())
+	assert_false(Tunes.is_start(id))
+	assert_false(Tunes.is_secret(id))
+	var rights: String = FileAccess.get_file_as_string("res://audio/songs/README.md")
+	assert_true(id in rights, "its source is logged")
+	assert_eq(Tunes.path(id).get_extension(), "ogg", "not one of the seven free-plan songs, which are all mp3")
+
+
+func test_a_new_game_plays_just_that_song_at_the_radio() -> void:
+	var r := _yard()
+	var id := Tunes.radio_disc()
+	assert_true(r.starter)
+	assert_true(r.visible, "it lies there from the start")
+	assert_true(r.on_floor())
+	assert_false(YardBuilds.built("radio"))
+	assert_false(YardBuilds.listed("radio", 2), "nothing to buy")
+	assert_true(Tunes.radio_disc_ready())
+	assert_false(Tunes.can_play("greenfall_main"))
+	assert_false(Tunes.can_play(Tunes.SHUFFLE))
+	r._open_player()
+	assert_eq(Radio.playing(), id)
+	assert_eq(Tunes.radio_mode(), id)
+	assert_false(Tunes.is_found(id), "playing it does not collect it")
+	assert_true(Radio.play(Tunes.OFF))
+	assert_eq(Radio.playing(), "", "stopping it leaves the first CD's music free to start")
+
+
+func test_it_needs_lumi_beside_it() -> void:
+	_yard(8.0)
+	assert_false(Tunes.radio_disc_ready())
+	assert_false(Radio.play(Tunes.radio_disc()))
+
+
+func test_the_player_lists_only_the_disc_before_the_first_cd() -> void:
+	_yard()
+	var picker := TunesPicker.new()
+	add_child_autofree(picker)
+	assert_true(picker.can_open())
+	picker.open()
+	assert_eq(picker._list.get_child_count(), 1)
+	assert_not_null(picker.row(Tunes.radio_disc()))
+	picker.close()
+
+
+func test_finding_its_own_cd_is_still_a_find() -> void:
+	_yard()
+	var id := Tunes.radio_disc()
+	GameState.flags["songs"] = {"found": [Tunes.first_cd_id()], "first_cd": true}
+	assert_false(id in Tunes.shuffle_pool())
+	assert_false(Tunes.can_play_anywhere(id))
+	assert_true(Tunes.grant(id, true))
+	assert_true(id in Tunes.shuffle_pool())
+
+
+func test_the_first_upgrade_moves_it_and_old_saves_get_it_moved() -> void:
+	var r := _yard()
+	assert_false(r.is_tidy())
+	GameState.world["hub_level"] = 2
+	assert_true(YardBuilds.built("radio"))
+	r.set_built(true, false)
+	assert_true(r.is_tidy())
+	assert_false(r.on_floor())
+	var bought := _yard()
+	assert_true(bought.is_tidy(), "a base already upgraded loads with it beside the workbench")
+
+
+func test_a_saved_song_comes_back_on() -> void:
+	GameState.flags["radio"] = {"unlocked": [], "song": Tunes.radio_disc()}
+	_yard()
+	assert_eq(Tunes.radio_mode(), Tunes.radio_disc())
+
+
+func test_the_random_songs_take_over_once_lumi_is_far_away() -> void:
+	var r := _yard()
+	var id := Tunes.radio_disc()
+	assert_true(Radio.play(id))
+	(r.world as Yard).patch.global_position += Vector3(60, 0, 0)
+	_old_deck._drive_radio({"id": "", "t": 0.0, "len": 0.0}, true, 4.0)
+	assert_eq(Radio.playing(), id, "before the first CD it stays on for the way back")
+	GameState.flags["songs"] = {"found": [Tunes.first_cd_id()], "first_cd": true}
+	_old_deck._drive_radio({"id": "", "t": 0.0, "len": 0.0}, true, 4.0)
+	assert_eq(Radio.playing(), "")
+
+
+func test_other_planets_still_buy_theirs() -> void:
+	GameState.current_hub = 1
+	var r := _yard()
+	assert_false(r.starter)
+	assert_false(r.visible)
+	assert_true(YardBuilds.listed("radio", 2))
+
+
+func test_the_radio_is_not_litter() -> void:
+	var deck: Node3D = Quay.new()
+	add_child_autofree(deck)
+	for id: int in deck._pieces:
+		assert_ne(Quay.SCRAPS[id][0], "wave_radio")

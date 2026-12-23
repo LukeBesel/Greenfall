@@ -58,6 +58,8 @@ func test_all_finds_still_sweep_once_retain_their_values_and_stay_gone_on_reload
 		if not Models.ITEMS.has(name_id):
 			continue
 		found[name_id] = true
+		if name_id == "wave_radio":
+			continue  # it stays and plays (tests/test_landing_radio.gd)
 		var point := Vector3(row[1], Quay.DECK, row[2])
 		var payload: Dictionary = deck.take_near(point, Vector3.FORWARD, 0.13, 0.13)
 		assert_false(payload.is_empty(), name_id)
@@ -79,7 +81,7 @@ func test_all_finds_still_sweep_once_retain_their_values_and_stay_gone_on_reload
 	GameState.flags = old_flags
 	for id: int in saved:
 		assert_false(restored._pieces.has(id), str(id) + " stays collected")
-	assert_eq(restored._pieces.size(), Quay.SCRAPS.size() - saved.size())
+	assert_eq(restored._pieces.size(), Quay.SCRAPS.size() - saved.size() - 1, "the radio is not a scrap")
 	assert_eq(restored._ink, deck._ink, "removal and load retain the exact same overlapping footprints")
 	assert_same(board.get_shader_parameter("salvage_contact"), restored._shade)
 	restored.hide()
@@ -168,7 +170,7 @@ func test_first_sweep_reaches_the_music_pair_and_preserves_the_pod_exit() -> voi
 	yard.add_child(lumi)
 	lumi.set_physics_process(false)
 	lumi.transform = Transform3D(Basis.looking_at(heading), stop)
-	for item: String in ["mix_tapes", "wave_radio"]:
+	for item: String in ["mix_tapes"]:
 		var left: int = deck._pieces.size()
 		lumi._update_aim()
 		lumi._update_aim()

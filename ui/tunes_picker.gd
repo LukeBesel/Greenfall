@@ -300,7 +300,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func can_open() -> bool:
-	if is_open or not (Tunes.radio_open() or Tunes.glim_built()) or get_tree().paused:
+	if is_open or not (Tunes.radio_open() or Tunes.glim_built() or Tunes.radio_disc_ready()) or get_tree().paused:
 		return false
 	if not world:
 		return true
@@ -343,7 +343,7 @@ func open() -> void:
 	_active = Tunes.now_playing()
 	_last_paused = false
 	_root.visible = true
-	if Tunes.glim_built() and not Tunes.radio_open():
+	if Tunes.glim_built() and not Tunes.radio_open() and not Tunes.radio_disc_ready():
 		_styles("shells")
 	else:
 		var deck := Tunes.director()
@@ -404,7 +404,7 @@ func _top(slot: String, broken := false) -> void:
 		_style(_tabs[id],slot==id)
 	for id: String in _modes:
 		_style(_modes[id],Radio.playing()==id)
-		_modes[id].visible = slot.is_empty() and Tunes.radio_open()
+		_modes[id].visible = slot.is_empty() and (Tunes.radio_open() or (id == Tunes.OFF and Radio.playing() == Tunes.radio_disc()))
 	for c in [_track,_credit,_position,_duration,_sleeve]:
 		c.visible = slot == ""
 	_remote.visible = false
@@ -433,6 +433,12 @@ func _choose(broken: bool) -> void:
 	if first in cds and not broken:
 		cds.erase(first)
 		cds.push_front(first)
+	var left := Tunes.radio_disc()  # the CD somebody left in the landing radio
+	if not broken and Tunes.radio_disc_ready():
+		if not Tunes.radio_open():
+			cds.clear()
+		if left not in cds:
+			cds.push_front(left)
 	var focus: Button
 	for id: String in cds:
 		var item := Row.new()
@@ -535,6 +541,8 @@ func _preview(id: String) -> void:
 		_where.text = tr("A scratched CD breaks after one play.")
 	elif blocked:
 		_where.text = ExtrasCdList.access_hint()
+	elif id == Tunes.radio_disc() and not Tunes.is_found(id):
+		_where.text = tr("Somebody left this CD in the radio.")
 	elif Tunes.is_secret(id):
 		_where.text = Tunes.secret_source(id)
 	elif Tunes.glim_music():
