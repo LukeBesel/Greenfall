@@ -27,6 +27,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	song.set("mail", mail)
 	(mail.get("parts") as Dictionary)["song"] = song
 	host.add_child(song)
+	var lost: Node3D = (load("res://planet/planets/tidewell/lost_run.gd") as GDScript).new()
+	lost.set("mail", mail)
+	(mail.get("parts") as Dictionary)["ferry"] = lost
+	host.add_child(lost)
+	if DevHooks.has("autoplay") or DevHooks.has("tw-lost"):  # dev: a test player's hands on its screens
+		host.add_child((load("res://tools/tw_lost_hands.gd") as GDScript).new())
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
@@ -41,6 +47,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_outer_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-song"):  # dev: plays the song under the water (tools/tw_song_preview.gd)
 		host.add_child((load("res://tools/tw_song_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-lost"):  # dev: plays the lost ferry (tools/tw_lost_preview.gd)
+		host.add_child((load("res://tools/tw_lost_preview.gd") as GDScript).new())
 	return node
 
 

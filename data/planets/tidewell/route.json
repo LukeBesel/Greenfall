@@ -692,6 +692,118 @@
       ]
     },
     {
+      "id": "tw_lost_log",
+      "text": "Read the ferry's log at the Old Ferry Dock",
+      "short": "The ferry's log",
+      "desc": "It lies open on the landing. The mail boat comes along.",
+      "type": "stat",
+      "key": "tw_lost_log",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "Pim's letter keeps coming back to me, Lumi. They left on the last ferry. I have looked through every harbour book on this sea, and nobody wrote down that it came in."
+      ]
+    },
+    {
+      "id": "tw_lost_1",
+      "text": "Take a bearing from Red Cape",
+      "short": "Bearing: Red Cape",
+      "desc": "Sail to the lookout and look through the spyglass. Find the sea mark its note describes.",
+      "type": "stat",
+      "key": "tw_lost_1",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "Three people saw her lamp. If we know which way each of them was looking, we know where she was. The first lookout is on Red Cape."
+      ]
+    },
+    {
+      "id": "tw_lost_2",
+      "text": "Take a bearing from Long Neck",
+      "short": "Bearing: Long Neck",
+      "desc": "The second lookout. Look for the two white posts out at sea.",
+      "type": "stat",
+      "key": "tw_lost_2",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "One line on the chart. She was somewhere along it. A second line will cross it, and then we have a place."
+      ]
+    },
+    {
+      "id": "tw_lost_3",
+      "text": "Take a bearing from Gull Head",
+      "short": "Bearing: Gull Head",
+      "desc": "The last lookout. This note counts in fingers, and the spyglass shows them.",
+      "type": "stat",
+      "key": "tw_lost_3",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "Two lines cross in open water. I would like to be sure, though. The last lookout had two people in it. They will have argued about it."
+      ]
+    },
+    {
+      "id": "tw_lost_chart",
+      "text": "Mark the crossing on the sea chart",
+      "short": "Mark the crossing",
+      "desc": "The chart lies at the lookout on Gull Head. Mark the spot where the lines meet.",
+      "type": "stat",
+      "key": "tw_lost_chart",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "All three meet, Lumi. Mark the spot."
+      ]
+    },
+    {
+      "id": "tw_lost_sound",
+      "text": "Find the wreck with the sounding line",
+      "short": "The sounding line",
+      "desc": "Sail into the ring of floats and stop. Lower the line in different places. The shallower, the closer.",
+      "type": "stat",
+      "key": "tw_lost_sound",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "That is where they saw her, not where she lies. She may have drifted. There is a sounding line on the boat: a lead weight and a lot of rope. The sea floor should rise where she is."
+      ]
+    },
+    {
+      "id": "tw_lost_raise",
+      "text": "Bring up what the Marigold left behind",
+      "short": "The Marigold",
+      "desc": "Stop over the wreck and look down through the water glass. Three things to lift with the hook.",
+      "type": "stat",
+      "key": "tw_lost_raise",
+      "target": 3,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "Wood. That is her deck, Lumi. I am not going to guess what is down there. You have a hook and a steady hand. Look for her bell, and for the purser's box."
+      ]
+    },
+    {
+      "id": "tw_lost_home",
+      "text": "Hang the Marigold's bell at the Old Ferry Dock",
+      "short": "Hang up the bell",
+      "desc": "Bring the bell and the list home to the ferry's own landing.",
+      "type": "stat",
+      "key": "tw_lost_home",
+      "target": 1,
+      "trail": "mail",
+      "part": "ferry",
+      "lines": [
+        "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
+      ]
+      },
+      {
       "hub": 12
     },
     {
