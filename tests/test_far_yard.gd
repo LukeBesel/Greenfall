@@ -630,7 +630,9 @@ func test_failed_climb_carries_the_bad_wing_and_heading_through_the_cut() -> voi
 	assert_gt(drop.y, 0.2, "nose down after losing lift")
 	assert_lt(drop.z, -0.25, "the weak right fan drops that wing")
 	assert_true(HubHop.diversion_motion(1.0, true, land).is_equal_approx(HubHop.diversion_motion(0.0, false, land)))
-	assert_true(HubHop.diversion_motion(1.0, false, land).is_zero_approx())
+	var hit := HubHop.diversion_motion(1.0, false, land)
+	assert_true(hit.is_equal_approx(HubHop.CONTACT), "it meets the pad still out of true")
+	assert_lt(hit.z, -0.15, "on the bad wing")
 	for outbound: bool in [true, false]:
 		var last := 0.0
 		var peak := 0.0
@@ -713,19 +715,83 @@ func test_orbit_lights_the_earned_thrusters_where_the_gantry_climb_failed() -> v
 	Settings.reduced_motion = reduced
 
 
-func test_forced_touchdown_reaches_the_exact_pad_with_weight_then_settles() -> void:
-	var land := 0.68
-	var normal := HubHop.flight_height(0.99, false, land, 3.0, 13.0, 8.0, 45.0)
-	var forced := HubHop.flight_height(0.99, false, land, 3.0, 13.0, 8.0, 45.0, true)
-	assert_gt(forced - 3.0, 5.0 * (normal - 3.0), "harder contact than a normal flare")
-	assert_almost_eq(HubHop.flight_height(1.0, false, land, 3.0, 13.0, 8.0, 45.0, true), 3.0, 0.001)
+func test_the_crash_comes_in_low_hits_with_way_on_and_stops_on_the_exact_pad() -> void:
+	var span := 260.0
+	var leg_t := 4.2
+	var speed := 2.0 * HubHop.SKID_M / HubHop.IMPACT_S
+	assert_almost_eq(HubHop.crash_run(0.0, span, HubHop.SKID_M, leg_t), 0.0, 0.0001)
+	var end := HubHop.crash_run(1.0, span, HubHop.SKID_M, leg_t)
+	assert_almost_eq((1.0 - end) * span, HubHop.SKID_M, 0.01, "it hits short of its place")
+	var before := HubHop.crash_run(0.99, span, HubHop.SKID_M, leg_t)
+	assert_almost_eq((end - before) * span / (0.01 * leg_t), speed, 1.5, "no jolt between the flight and the slide")
+	var last := -1.0
+	for i: int in range(101):
+		var e := HubHop.crash_run(i / 100.0, span, HubHop.SKID_M, leg_t)
+		assert_gte(e, last, "never backwards")
+		last = e
+	var normal := HubHop.flight_height(0.8, false, 0.68, 3.0, 13.0, 10.0, 45.0)
+	var low := HubHop.crash_height(0.8, 3.0, 3.0, 45.0)
+	assert_lt(low, normal, "lower than an ordinary approach")
+	assert_almost_eq(HubHop.crash_height(1.0, 3.0, 3.0, 45.0), 3.0, 0.001)
 	var pad := Transform3D(SphereGrid.frame(Vector3(0.7, -0.2, 0.4)), Vector3(1240, -720, 730))
-	assert_true(HubHop.impact_pose(pad, 0.0).is_equal_approx(pad))
-	assert_true(HubHop.impact_pose(pad, 1.0).is_equal_approx(pad))
-	var bounce := HubHop.impact_pose(pad, 0.25)
-	assert_gt((bounce.origin - pad.origin).dot(pad.basis.y), 0.1)
-	assert_lt(bounce.basis.x.dot(pad.basis.y), 0.0)
-	assert_lt(bounce.origin.distance_to(pad.origin), 0.2)
+	var from := Transform3D(pad.basis * Basis(Vector3.UP, 0.4), pad.origin - pad.basis.z * HubHop.SKID_M)
+	assert_true(HubHop.impact_pose(pad, 0.0, from).is_equal_approx(from))
+	assert_true(HubHop.impact_pose(pad, 1.0, from).is_equal_approx(pad))
+	var gone := 0.0
+	for i: int in range(1, 21):
+		var pose := HubHop.impact_pose(pad, i / 20.0, from)
+		var along := (pose.origin - from.origin).dot(pad.basis.z)
+		assert_gte(along, gone, "it only slides on")
+		gone = along
+		assert_between((pose.origin - pad.origin).dot(pad.basis.y), -0.001, 0.35, "on the ground or just off it")
+
+
+func test_the_crash_glide_still_clears_the_roofs_on_its_way() -> void:
+	var tops := PackedFloat32Array()
+	tops.resize(66)
+	for i: int in [40, 41, 42]:
+		tops[i] = 9.0
+	var need := HubHop.crash_heights(tops, 4.0, 0.0)
+	assert_eq(need[0], 0.0, "open ground asks for nothing")
+	assert_gte(need[41], 9.0 + HubHop.CRASH_CLEAR_M)
+	assert_eq(need[65], 0.0, "and none of it is left at the pad")
+	for i: int in range(65):
+		var e := i / 65.0
+		var k := 0.0
+		while k < 1.0 and HubHop.crash_run(k, 260.0, HubHop.SKID_M, 4.2) < e:
+			k += 0.002
+		if tops[i] > 0.0:
+			assert_gt(HubHop.crash_height(k, 0.0, need[i], 45.0), tops[i] + 1.0)
+
+
+func test_the_failing_engine_coughs_but_never_strobes() -> void:
+	var catches := 0
+	var on := false
+	var low := 1.0
+	var high := 0.0
+	for i: int in range(1200):
+		var v := HubHop.sputter(i / 120.0)
+		low = minf(low, v)
+		high = maxf(high, v)
+		if v > 0.3 and not on:
+			catches += 1
+		on = v > 0.3 if not on else v > 0.15
+	assert_lt(low, 0.05, "it cuts out")
+	assert_gt(high, 0.7, "and catches again")
+	assert_between(catches, 6, 20, "ten seconds: at most two a second")
+
+
+func test_the_wreck_leans_inside_its_own_frame() -> void:
+	var ship := ShipModel.new()
+	add_child_autofree(ship)
+	ship.set_look(1, PackedStringArray(), ShipModel.COND_WRECK)
+	assert_eq(ship.transform, Transform3D.IDENTITY, "the pad, the prompt and the save see no change")
+	var lean := ship.get_node("Lean") as Node3D
+	assert_lt(lean.basis.x.y, -0.05, "down on the bent right wing")
+	assert_lt(lean.basis.z.y, -0.05, "nose down")
+	assert_true((ship.find_child("Smoke", true, false) as CPUParticles3D).emitting)
+	ship.set_look(1, PackedStringArray(), ShipModel.COND_PATCHED)
+	assert_null(ship.get_node_or_null("Lean"), "it stands level again once it can fly")
 
 
 func test_hop_keeps_a_valid_heading_across_globe() -> void:

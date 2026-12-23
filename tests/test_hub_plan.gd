@@ -500,7 +500,7 @@ func test_gantry_repair_and_later_components_stay_fitted_on_the_real_ship() -> v
 	GameState.flags["rocket_frame_bent"] = true
 	ship.refit(1)
 	assert_eq(ship.condition, ShipModel.COND_WRECK)
-	assert_not_null(ship.get_node_or_null("WreckBits"))
+	assert_not_null(ship.find_child("WreckBits", true, false))
 	ship.refit(1, true)
 	assert_ne(ship.condition, ShipModel.COND_WRECK, "the coil can still get Lumi home for supplies")
 	assert_true(ship.pieces.is_empty(), "a detour is not a free repair")
