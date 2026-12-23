@@ -1,5 +1,22 @@
 # Pacing sheet · 13 December 2026
 
+## Still on target on the newest version, 23 December 2026 (evening)
+
+One run each on `706e8315`, game minutes. "Steady" uses the same opening flags as the older runs, so compare that one. "Normal" stands idle early on.
+
+| Milestone | Steady | Older runs | Normal | Slow player | Older slow | Careless buyer |
+|---|---:|---:|---:|---:|---:|---:|
+| First robot | 8.8 | 8.6 to 8.8 | 9.5 | 13.8 | 15.6 | 9.5 |
+| Haul Bug | 16.4 | 16.1 to 16.3 | 18.4 | 32.0 | 24.4 | 18.4 |
+| West bank done | 39.5 | 38.1 to 40.9 | 45.3 | 60.8 | 51.5 | 50.6 |
+| Base 6 awake | 99.1 | 91.0 to 95.1 | 104.1 | 132.2 | 121.6 | 142.4 |
+| 15% clean | 121.8 | 118.5 to 123.3 | 130.2 | 156.7 | 149.9 | 139.3 |
+| Free play | 125.4 | 121.6 to 126.6 | 133.0 | 160.9 | 153.7 | 147.5 |
+| 100% of the ground | not run | 269 to 275 | 277.3 | 351.6 | 340.2 | not run |
+
+For a person at 1.5 times (a guess): 3.0 to 3.3 hours to 15%, 6.9 hours to 100%. The one weak spot is luck: 3 of 23 openings waited 5 to 10
+minutes for the Haul Bug's 40 Parts.
+
 ## Planet 1 is on Lucas's targets, 23 December 2026
 
 Measured with everything merged up to batch thirteen: 15% at minutes 118.5 to 126 (slow player 151), 100% of the ground at 269 and 275 (slow player 340).

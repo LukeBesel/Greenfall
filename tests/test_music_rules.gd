@@ -217,7 +217,7 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	Settings.last_input_pad = true
 	var pad := Tunes.first_cd_text("sunbaked")
 	assert_string_contains(pad, "Sunbaked")
-	assert_string_contains(pad, "before the disaster")
+	assert_string_contains(pad, "three hundred years ago")
 	assert_true(pad.ends_with("\n" + Settings.glyph("open_juno")))
 	Settings.last_input_pad = previous_pad
 	var saved: String = JSON.stringify(GameState.flags)

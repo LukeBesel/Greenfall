@@ -109,6 +109,13 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## `event` starts a press of `action`. A stick sends a stream of values for one push, and its events'
+## own is_action_pressed() says yes to each of them: a picker ran on several values, the workbench
+## list through several categories. Only the event that crosses the dead zone counts here.
+static func pressed(event: InputEvent, action: StringName) -> bool:
+	return event.is_action_pressed(action) and (not event is InputEventJoypadMotion or Input.is_action_just_pressed_by_event(action, event))
+
+
 static func _dpad_action(b: JoyButton) -> String:
 	match b:
 		JOY_BUTTON_DPAD_LEFT: return "ui_left"

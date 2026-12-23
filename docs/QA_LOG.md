@@ -1,5 +1,24 @@
 # QA log (second Claude owns this file)
 
+## Seven testers side by side, 23 December 2026 (branch `team/p1-checks`)
+
+All on `706e8315` (team/lead with PRs 288 and 291). No run got stuck for good. The fixes are in the pull request of this branch, each with a test that fails without it.
+
+| Area | What ran | Result |
+|---|---|---|
+| Full runs | 4 players, 2 of them to 100% of the ground | nobody blocked; times in [PACING.md](PACING.md) |
+| Quit and continue | 121 quit points from a new game to free play, about 150 loads, 40 kills during a write (`tools/quit_check.sh`) | nothing earned lost or paid twice; 2 small bugs fixed |
+| Controller | `--walk-controller`, `--walk-controller-more`, `--walk-pad`, `--walk-pad-screens`, `--walk-pad-title` | 5 bugs fixed, 2 of them serious |
+| Odd order | 7 live runs with a temporary script that places Lumi and gives money | no dead end; one wrong arrow fixed |
+| Texts | every string read against code and data, no line seen live | about 20 fixed in six languages |
+| Story code | read for dead ends, flights and new game at 10 frames a second | 2 safety fixes |
+| Saves | 17 damage cases, full and read-only disk, 3 profiles, 14 older saves | 7 bugs fixed, 3 of them serious |
+
+**Open after this round:** the wait for the Haul Bug's Parts after unlucky finds; a gap at Gantry Works yard (32.9, -16.3) that Lumi only left
+with a hop; "DONE" instead of the reward on "Clean 5 hexes" (`--walk-opening-full` exits 1 for it); no arrow on "Boost the signal tower" with no
+money and clean ground around; Steam Cloud picks the newest save without telling the player; the credits say "Esc" on a controller.
+**UNTESTED:** a real person, a real controller, real Steam Cloud, Windows and Mac file locks, looks, sound, frame rate.
+
 ## Planet 1's hours against Lucas's targets, and a new player on batch thirteen, 23 December 2026
 
 Four new games, nothing handed over, seed 4471, game minutes, no graphics card. N1, N2 and the slow player ran on `06a5573b`, N3 on `418a4040f` (batch thirteen). Between those two only planets 2 to 5 changed.
@@ -64,6 +83,17 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 **Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. This was before the slowdown after 15%.
 
 **Tidewell again with its new base crews (`06a5573b`):** 15% after 66.8 game minutes, 45 robots at seven bases (83.8 minutes and 58 robots with the old steps). By the game's estimate it then gains 23.6, 37.1, 42.8 and 43.1 points after 1 to 4 hours away; it was 0.7 and then nothing.
+
+**Tidewell's whole story from the earned landing (`bbeaa18e` with PR 286, one run of the pacing bot, no graphics card).** It has the longer island jobs, but not yet the chapter "The last mail". The save starts with 754 Parts and the hand tools earned on Verdance and Ochre.
+
+| Milestone | Game minute on Tidewell | Planet clean | Robots |
+|---|---:|---:|---:|
+| Seventh of nine bases awake | 66.2 | 16.8% | 47 |
+| Eighth base awake | 81.5 | 26.8% | 65 |
+| Ninth base awake | 91.7 | 33.4% | 78 |
+| The harbour radio answered, the story ends | 92.3 | 33.8% | 79 |
+
+15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
 
 **Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
 

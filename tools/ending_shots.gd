@@ -79,17 +79,17 @@ func _steps() -> void:
 	var stats: EndingStats = film.get_node_or_null("EndingStats") as EndingStats if is_instance_valid(film) else null
 	if stats:
 		stats.close()
-	await _wait(9.0)
-	await _shot("credits_top")
-	for n: Node in _w.get_children():
-		if n is CreditsRoll:
-			(n as CreditsRoll)._col.position.y -= 1100.0
-			await _wait(0.5)
-			await _shot("credits_mid")
-			(n as CreditsRoll)._col.position.y = (n as CreditsRoll)._scroll_end + 420.0
-			await _wait(0.5)
-			await _shot("credits_end")
-			(n as CreditsRoll).skip()
+	var roll: CreditsRoll = null
+	while is_instance_valid(film) and roll == null:
+		for n: Node in _w.get_children():
+			roll = n as CreditsRoll if n is CreditsRoll else roll
+		await get_tree().process_frame
+	for at: Array in [["credits_planet", 1.2], ["credits_falling", 7.0], ["credits_rest", 14.0]]:
+		while is_instance_valid(roll) and roll._show_t < float(at[1]):
+			await get_tree().process_frame
+		await _shot(str(at[0]))
+	if is_instance_valid(roll):
+		roll.skip()
 	var card: ToBeContinued = null
 	while is_instance_valid(film) and (card == null or card._t < 1.5):
 		for n: Node in film.get_children():

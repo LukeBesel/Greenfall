@@ -165,7 +165,7 @@ static func press_tip(tpl: String) -> String:
 			return TranslationServer.translate("For Perfect bales, switch off Auto Bale under Upgrades → Lumi.")
 		return TranslationServer.translate("For a Perfect bale, press {cube} when the check appears.")
 	if tpl == "pure_bales":
-		return TranslationServer.translate("For a Pure bale, face scrap with an empty chest and press {cube}.")
+		return TranslationServer.translate("For a Pure bale, face trash with an empty chest and press {cube}.")
 	return ""
 
 
@@ -405,7 +405,7 @@ func _bench_hint() -> void:
 	if not Camp.bench_ok() or (is_instance_valid(Subtitles.current) and not Subtitles.current.story_toast_ready()):
 		return
 	GameState.flags["requests_bench_hint"] = true
-	EventBus.toast.emit(tr("The Requests board is ready to build: workbench, Upgrades tab, Request Board."), "story")
+	EventBus.toast.emit(tr("You can build the Request Board now: workbench, Upgrades tab."), "story")
 	Audio.play("chime", 1.1, -6.0)
 
 
@@ -417,7 +417,7 @@ func _announce_unlock() -> void:
 	EventBus.toast.emit(tr("New at the workbench: the Requests board. Small jobs, real rewards."), "story")
 	Audio.play("chime", 1.1, -6.0)
 	if world.get("wren") != null:
-		(world.wren as Wren).speak(tr("The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."), 1)
+		(world.wren as Wren).speak(tr("The signal tower picks up the Cradle's old work orders now. We may as well do them."), 1)
 
 
 ## [onboard] World events handled before the board opened don't count toward its reward track.

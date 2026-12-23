@@ -278,6 +278,11 @@ static func _local_skimming_work(fleet: Fleet) -> bool:
 static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
 	if not fleet:
 		return {}
+	var sites := OrbitSites.of(fleet.world) if fleet.world else null
+	if sites and sites.purpose and sites.purpose.planet == planet:
+		var kind := str(sites.purpose.current_step(sites.purpose.site).get("kind", ""))
+		if kind != "":  # the base's own step names the robot it needs
+			return {"id": kind, "price": {"cubes": fleet.build_cost(kind).to_float(), "parts": fleet.build_parts(kind).to_float()}}
 	var first := {}
 	var affordable := {}
 	for id: String in Economy.robot_order:
@@ -397,7 +402,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		else:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
 			var why: String = fleet.build_block_reason(rid)
-			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough %s") % Currencies.local_unit()
+			var short: bool = why == _tr("Not enough Parts") or why == _tr("Not enough %s") % Currencies.local_unit()
 			if rid == "finder":
 				cap = 1
 				in_crew = n
@@ -411,9 +416,9 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and not own_kinds.is_empty():
 				var pace := (fleet as SphereFleet).crew.ground_pace(rid)
 				if pace < 1.0:  # why a planet's own robot is worth its Parts
-					desc += "\n" + _tr("The trash is harder to clear on this planet, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
-			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and (fleet as SphereFleet).crew.late_pace() < 1.0:
-				desc += "\n" + _tr("The trash that is left lies deeper. Every robot here needs longer for it now.")
+					desc += "\n" + _tr("The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.") % [roundi(pace * 100.0), _tr(str(Economy.robots[own_kinds[0]].get("name", "")))]
+			if str(def.get("role", "")) in ["clean", "skim", "any"] and fleet is SphereFleet and (fleet as SphereFleet).crew and (fleet as SphereFleet).crew.late_pace_of({"bot": true}) < 1.0:  # in sight
+				desc += "\n" + _tr("The trash left here lies deeper, so every robot works slower now.")
 			if rid == "haulbug" and why == "" and fleet is SphereFleet:
 				var sf := fleet as SphereFleet
 				var here := sf.here_hub()
@@ -662,7 +667,7 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 	var on := fab.shuttle_on()
 	var seconds := int(BotFabricator.settings(fab.planet_id).get("shuttle_s", 60.0))
 	var action := _tr("Use shuttle")
-	var desc := _tr("Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait.") % seconds
+	var desc := _tr("Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait.") % seconds
 	if on:
 		action = _tr("Resume hiring")
 		desc = _tr("The Fabricator charges for each new robot as soon as work starts.")

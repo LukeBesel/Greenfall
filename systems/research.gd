@@ -497,6 +497,12 @@ static func effect_lines(id: String) -> Array[String]:
 	if bool(project.get("study_only", false)):
 		out.append(TranslationServer.translate("Counts as one research project"))
 		return out
+	if bool(project.get("all_robots", false)):  # the same bonus for every model: one line, not eleven
+		var each: Dictionary = (project["effects"] as Array)[0]
+		var what: String = str(each["stat"]).get_slice(".", 1)
+		out.append(TranslationServer.translate("+{amount}% {stat} for all robots").format({"amount": int(round(float(each["amount"]) * 100.0)),
+				"stat": TranslationServer.translate(str(STAT_NAMES.get(what, what)))}))
+		return out
 	for e: Dictionary in project.get("effects", []):
 		if e.has("stat"):
 			var sid: String = str(e["stat"])

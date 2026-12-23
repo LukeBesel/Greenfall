@@ -158,7 +158,7 @@ func block_reason(id: String) -> String:
 	var d: Dictionary = def(id)
 	if not Hub.can_pay(d.get("cost", {})):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money]
+		return tr("Not enough %s or Parts.") % Currencies.local_unit()  # [money] [planets-money]
 	return ""
 
 
@@ -179,13 +179,13 @@ func build(id: String) -> bool:
 			st["recycler"] = true
 			_spawn_recycler()
 			recycler.build_in()
-			EventBus.toast.emit(tr("Recycler lit. Bales that go in here are gone for good."), "story")
+			EventBus.toast.emit(tr("Recycler lit. Bales that go in here come out as Parts."), "story")
 			MachineReveal.reveal(world, tr(str(def("recycler").get("name", "Recycler"))), recycler_at, false)  # [camp]
 		"auto_baler":
 			var p := _baler_destination(true)
 			_spawn_baler(p, true)
 			st["baler"] = baler.to_dict()
-			EventBus.toast.emit(tr("Auto-baler dropped at the cleaning frontier. Cleaners will tip their hoppers into it."), "story")
+			EventBus.toast.emit(tr("Auto-baler placed where the trash starts. Cleaners will tip their loads into it."), "story")
 			MachineReveal.reveal(world, tr(str(def("auto_baler").get("name", "Auto-baler"))), p, false)  # [camp] it lands out at the frontier: follow the trail
 	Audio.play("buy", 1.0, -2.0)
 	return true

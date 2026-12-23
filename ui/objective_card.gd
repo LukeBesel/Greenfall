@@ -33,6 +33,7 @@ var objectives: Objectives
 var _cap: Label
 var _chapter: Label  # [chapters]
 var _chapter_locale: String = ""
+var _way: Label  # both parts of a later planet's way onward (Objectives.way_label)
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
@@ -243,6 +244,12 @@ func _ready() -> void:
 	_why.visible_characters_behavior = TextServer.VC_CHARS_BEFORE_SHAPING
 	_why.custom_minimum_size = Vector2(tw, 0)
 	vb.add_child(_why)
+	_way = UITheme.label("", 13, CHAPTER)
+	lettering(_way, "semibold")
+	_way.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_way.custom_minimum_size = Vector2(tw, 0)
+	_way.visible = false
+	vb.add_child(_way)
 	_reward_row = HBoxContainer.new()
 	_reward_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reward_row.add_theme_constant_override("separation", 4)
@@ -263,7 +270,7 @@ func _ready() -> void:
 func show_scale_hint(eligible: bool) -> void:
 	scale_hint.visible = eligible and not _busy and substep.is_empty()
 	if scale_hint.visible:
-		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count.")
+		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count.")
 
 
 func bind(o: Objectives) -> void:
@@ -279,6 +286,7 @@ var _displayed_step: String = ""
 
 
 func refresh(animate: bool) -> void:
+	_looked_at = []
 	if objectives == null or _busy:
 		return
 	var def: Dictionary = objectives.current()
@@ -435,7 +443,7 @@ func _yard_sale_hint() -> String:
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
 		return ""
 	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
-		return tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+		return tr("Clean new hexes for Parts. Burn bales for cubes.") if Currencies.local_is_cubes() \
 			else tr("Clean new hexes for Parts.") + " " + Objectives.sell_tip()
 	return Objectives.sell_tip()
 
@@ -454,10 +462,15 @@ func _bridge_preview() -> String:
 	var crossing := town.crossing_task()
 	match crossing.get("id"):
 		"wend_approach":
-			return tr("Next · Wend Bridge (%d / %d west bank blocks)") % [crossing.have, crossing.need]
+			return tr("Next · Wend Bridge (%d / %d west bank hexes)") % [crossing.have, crossing.need]
 		"wend_repair":
 			return tr("Next · Wend Bridge repair (%s)") % Outposts.cost_text(town.cost())
 	return ""
+
+
+func _ink_why(color: Color) -> void:
+	if _why.get_theme_color("font_color") != color:  # setting it lays the text out and draws it again
+		_why.add_theme_color_override("font_color", color)
 
 
 func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
@@ -473,13 +486,13 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		set_title(substep)
 		_pic.set_kind(substep_pic if substep_pic != "" else picture_of(def))
 		_set_why(raw)
-		_why.add_theme_color_override("font_color", HINT)
+		_ink_why(HINT)
 		_why.visible = not brief and expanded() and raw != ""
 		_hint.visible = false
 		_hint_row.visible = false
 		_chips.visible = false
 		return
-	_why.add_theme_color_override("font_color", WHY)
+	_ink_why(WHY)
 	var t: Array[String] = Objectives.texts(def)
 	var big: bool = not brief and expanded()
 	# Use the same quote for the chips and the opening instruction. Earning
@@ -529,7 +542,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Scoop electronics and metal to find Parts.")
 		else:
-			t[1] = tr("Sell bales at the scale for cubes.")
+			t[1] = tr("Carry bales to the scale by the bin for cubes.")
 	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
 		# Both are one payment. Retain the actual cost when the last
 		# sale arrives, even on a long walk to the breaker. Let the
@@ -881,12 +894,35 @@ func _on_completed(_i: int) -> void:
 		refresh(true))
 
 
+## The card is worked out again ten times a second, and at once when its step, its hint or the space it
+## has changes or its bar is still filling. In every picture it was the HUD's largest cost on a slow
+## computer, for a card that stands still nearly all the time.
+const LOOK_S: float = 0.0999
+var _owed_s: float = 0.0
+var _looked_at: Array = []
+
+
 func _process(delta: float) -> void:
 	if not visible:
+		_looked_at = []
 		return
+	_owed_s += delta
+	var now: Array = [substep, substep_progress, Hotbar.radio_active(), expanded(), _busy, objectives,
+		objectives.step, objectives.situation, objectives.situation_kind, objectives.situation_price] if objectives else []
+	if _owed_s < LOOK_S and now == _looked_at and absf(_shown - maxf(_progress, 0.0)) < 0.001:
+		return
+	_looked_at = now
+	var owed: float = _owed_s
+	_owed_s = 0.0
+	_look(owed)
+
+
+func _look(delta: float) -> void:
 	_fit_title()
 	var brief := Hotbar.radio_active()
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
+	_way.text = Objectives.way_label() if expanded() and not brief else ""
+	_way.visible = _way.text != ""
 	# The completion tick and fade can overlap a fresh transmission too.
 	if brief and _busy:
 		_why.visible = false
@@ -980,8 +1016,14 @@ func _process(delta: float) -> void:
 	_bar.visible = show_progress and _pip_n == 0 and _progress >= 0.0 and (_progress > 0.0 or label != "")
 	_count.text = label if show_progress else ""
 	_count.visible = _count.text != ""
-	_bar.queue_redraw()
-	_pips.queue_redraw()
+	var drawn: Array = [_shown, _flash, _bank_slots, _bank_done, _bank_work, _displayed_step, _pip_n, _pip_have]
+	if drawn != _bar_drawn:
+		_bar_drawn = drawn
+		_bar.queue_redraw()
+		_pips.queue_redraw()
+
+
+var _bar_drawn: Array = []
 
 
 ## Each small stretch lights one segment. The last stretch may be shorter.
@@ -1074,6 +1116,7 @@ class CostChip extends HBoxContainer:
 	var need: float = 0.0
 	var _l: Label
 	var _line: Control
+	var _set: Array = []  # what it shows now
 
 	func _init(cur: String) -> void:
 		currency = cur
@@ -1110,6 +1153,9 @@ class CostChip extends HBoxContainer:
 	func set_need(n: float) -> void:
 		need = n
 		var have: float = Currencies.shown(currency)  # [v10ui] the HUD's number, floored the same way
+		if _set == [have, need, TranslationServer.get_locale()]:
+			return
+		_set = [have, need, TranslationServer.get_locale()]
 		_l.text = amount_line(have, need)
 		_l.add_theme_color_override("font_color", UITheme.GREEN if have >= need else HINT)
 		_line.queue_redraw()

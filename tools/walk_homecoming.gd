@@ -77,13 +77,31 @@ static func plant_and_fly(so: SliceOrbit, bed: Node3D) -> bool:
 		await WalkTravel._wait(tree, 1.0)
 		await WalkTravel._tap(tree, "ui_cancel")
 	var roll: CreditsRoll
-	for i: int in 600:
+	var bare: int = 0  # frames with the yard on screen between the film and the title
+	var from: int = Time.get_ticks_msec()
+	var dark_from: int = 0
+	var darkest: int = 0  # longest unbroken black, in ms
+	while roll == null and Time.get_ticks_msec() - from < 150000:
+		var black: bool = false
 		for child: Node in w.get_children():
 			if child is CreditsRoll:
 				roll = child
-		if roll != null:
-			break
-		await WalkTravel._wait(tree, 0.25)
+				black = roll._bg.color.a >= 1.0
+			elif child is Homecoming:
+				var film: Cine = (child as Homecoming)._c
+				black = film != null and (not film._restored or film._fade.color.a >= 1.0)
+				if film == null or film._fade.color.a < 0.99:
+					dark_from = Time.get_ticks_msec()
+				elif dark_from > 0:
+					darkest = maxi(darkest, Time.get_ticks_msec() - dark_from)
+		if not black:
+			bare += 1
+		await tree.process_frame
+	if not _check(tree, bare == 0, "nothing of the yard shows between the film and the title (%d frames)" % bare):
+		return false
+	print("[walk-homecoming] film %.1f s, longest black %.1f s" % [(Time.get_ticks_msec() - from) / 1000.0, darkest / 1000.0])
+	if DevHooks.has("watch-homecoming") and not _check(tree, darkest < 4000, "black lasts only a moment"):
+		return false
 	if not _check(tree, roll != null and Homeward.done() and tree.paused, "home reached and credits running"):
 		return false
 	if SaveManager.dev_dir != "":

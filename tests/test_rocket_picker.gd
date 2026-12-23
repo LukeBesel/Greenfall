@@ -42,7 +42,7 @@ func test_map_view_has_no_launch() -> void:
 	m._select(1)
 	m._rebuild_cards()
 	assert_true(m.travel)
-	assert_false(_texts(m._cards).has("Launch from the rocket pad"), "travel mode offers the real launch")
+	assert_false(_texts(m._cards).has("Fly from the launch pad"), "travel mode offers the real launch")
 	m.close_map()
 
 
@@ -80,6 +80,7 @@ func test_travel_prioritizes_the_drive_then_the_only_destination_and_keeps_the_s
 	assert_eq(m.selected, 0, "the ordinary map opens on the local world")
 	m.close_map()
 	Homeward.state().pct.ochre = 0.30
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	m.open_map(false, true)
 	assert_eq(m.selected, 0, "multiple destinations leave the choice to the player")
 	m.close_map()
@@ -102,6 +103,7 @@ func test_telescope_sighting_keeps_the_only_flight_until_the_next_chart() -> voi
 		assert_false(m._first.disabled)
 		m.close_map()
 	Homeward.state().pct.ochre = 824.0 / 5499.0
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(m._rocket_destination(1), 0)
 	m.open_map(false, true)
 	m._select(2, true)
@@ -139,6 +141,7 @@ func test_onward_card_selects_the_unlocked_world_until_the_player_chooses() -> v
 	Homeward.make_planet_world(1)
 	CradleMode.profile.current = 1
 	Homeward.state().drive = 5
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	var w := DepartureWorld.new()
 	add_child_autofree(w)
 	w.objectives = autofree(Objectives.new())

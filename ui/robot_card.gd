@@ -246,7 +246,7 @@ func refresh() -> void:
 	if _ups.visible:
 		_refresh_ups()
 	var why: String = fleet.build_block_reason(type_id)
-	_build.text = tr("Build") if n > 0 else tr("Build first")
+	_build.text = tr("Build") if n > 0 else tr("Build one")
 	_build.disabled = why != ""
 	var bcost: Dictionary = {"cubes": fleet.build_cost(type_id).to_float(), "parts": fleet.build_parts(type_id).to_float()}
 	_build_cost.set_cost(bcost)

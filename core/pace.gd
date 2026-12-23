@@ -405,7 +405,7 @@ static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 		return
 	_hint_t = now
 	Audio.play("buzz", 1.2, -12.0)
-	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt(), Color(1.0, 0.85, 0.5), 0.45, 0.8)
+	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt(), Color(1.0, 0.85, 0.5), 0.45, 0.8)
 
 
 ## Per-frame check from the depot (and anything else Lumi can empty into): dumps when Lumi is

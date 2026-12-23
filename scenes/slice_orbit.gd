@@ -251,6 +251,7 @@ func build(p_world: Node3D) -> void:
 	w.add_child(pm)
 	pm.closed.connect(on_modal_closed)
 	w.set("pause_menu", pm)
+	Settings.pad_lost.connect(_on_pad_lost)
 	BuildBudget.lap("orbit hud+pause")
 	BuildBudget.step("garden, green, HUD")
 	await BuildBudget.check("orbit hud")  # [orbE]
@@ -961,10 +962,11 @@ func _build_hub_frame() -> void:
 		w.set("eggs", eg as EasterEggs if eg else null)
 		var op: Node = hub_frame.node("Outposts")
 		w.set("outposts", op as Outposts if op else null))
-	hub_frame.host("Fauna", func(f: HubFrame, _hub: int) -> Node:  # ambient animals return as hexes are restored
+	hub_frame.host("Fauna", func(f: HubFrame, hub: int) -> Node:  # ambient animals return as hexes are restored
 		var fa := Fauna.new()
 		f.add_child(fa)
 		fa.frame_cells = f.region()
+		fa.base_index = hub
 		fa.setup(w)
 		return fa)
 	await BuildBudget.check("hub frame:fauna")  # [v5load]
@@ -1472,8 +1474,19 @@ func overlay_open() -> bool:
 	return sites != null and sites.picker != null and sites.picker.is_open
 
 
+func _pause() -> void:
+	(w.get("pause_menu") as PauseMenu).open_menu()
+	set_input(false)
+
+
+## The controller in use was unplugged or its battery died: the game stops, as Start would stop it.
+## Lumi walked on by himself with the stick's last push.
+func _on_pad_lost() -> void:
+	if w.is_inside_tree() and not any_screen_open() and not overlay_open():
+		_pause()
+
+
 func unhandled_input(event: InputEvent) -> void:
-	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
 	if event.is_action_pressed("ui_cancel") and cam.view == "command":
@@ -1484,8 +1497,7 @@ func unhandled_input(event: InputEvent) -> void:
 		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
-		pm.open_menu()
-		set_input(false)
+		_pause()
 		w.get_viewport().set_input_as_handled()
 	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
