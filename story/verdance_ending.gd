@@ -109,12 +109,16 @@ const STILL := "res://ui/pictures/ending_before.png"
 ## looks at, and where it drifts to once the old yard is gone. The picture was rendered from here.
 const YARD_CAM := Vector3(17.0, 7.5, 17.0)
 const YARD_LOOK := Vector3(-6.0, 3.0, -8.0)
-const YARD_RISE := Vector3(19.0, 12.0, 20.0)
+const YARD_RISE := Vector3(10.0, 14.0, 26.0)  # off the corner: the lamp mast there stood in the middle of the picture
 const YARD_FOV: float = 58.0
+## The first shot: the camera behind Lumi, in his own frame, and where it ends.
+const LOOK_FROM := Vector3(1.3, 1.25, 4.6)
+const LOOK_TO := Vector3(1.0, 1.15, 3.9)
 const HOME_R: float = 45.0  ## Lumi counts as in the yard within this many metres of the pad
 
 var world: Node
 var onward: bool = false
+var _look_b := Basis()  # the first shot's own heading (_look_side), unset until it is drawn
 var _parts: Array[Array] = []  # [id, start, end]
 var _lines: Array[Array] = LINES
 var _title_at: float = TITLE_AT
@@ -475,7 +479,7 @@ func _build_onward() -> void:
 	_globe.setup("verdance", 0.0)
 	var suns: Dictionary = SolarSystem.suns_for("verdance", _stage.sun.global_basis.z)
 	_globe.set_sun_dirs(suns["a"]["dir"], suns["b"]["dir"])
-	_stage.ark.position = Vector3(30, 17, -62)
+	_stage.ark.position = Vector3(27, 15, -62)
 	_stage.ark.rotation = Vector3(0.05, -2.2, 0.0)
 	_stage.ark.thrust = 0.2
 
@@ -517,7 +521,9 @@ func _frame_onward(t: float) -> void:
 		(_still.material as ShaderMaterial).set_shader_parameter("k", 0.0 if id == "before" else 1.14 * smoothstep(0.0, 1.0, float(now[2]) / WIPE_S))
 	match id:
 		"look":
-			_aim(_clear(_c + _fb * Vector3(1.3, 1.25, 4.6).lerp(Vector3(1.0, 1.15, 3.9), e)), _c + _fb * Vector3(0, 1.3, -8).lerp(Vector3(-1.0, 2.2, -14), e), _fb.y, lerpf(46.0, 42.0, e))
+			if _look_b == Basis():
+				_look_b = _look_side()
+			_aim(_clear(_c + _look_b * LOOK_FROM.lerp(LOOK_TO, e)), _c + _look_b * Vector3(0, 1.3, -8).lerp(Vector3(-1.0, 2.2, -14), e), _fb.y, lerpf(46.0, 42.0, e))
 		"before", "now":
 			var up: Vector3 = WorldUp.at(world, yard_point(world, Vector3.ZERO))
 			var rise: float = 0.0
@@ -526,7 +532,7 @@ func _frame_onward(t: float) -> void:
 			_aim(yard_point(world, YARD_CAM.lerp(YARD_RISE, rise)), yard_point(world, YARD_LOOK), up, YARD_FOV)
 		"space":
 			_globe.set_restoration(globe_green() * smoothstep(0.38, 0.86, u))
-			_stage.aim(Vector3(4, 5, 34).lerp(Vector3(1, 3, 20), e), Vector3(4, -2, -78), 46.0)
+			_stage.aim(Vector3(4, 5, 34).lerp(Vector3(2, 3.5, 25), e), Vector3(4, -2, -78).lerp(Vector3(6, 0.5, -78), e), 46.0)  # the whole ship stays inside the bars
 		"rest":
 			_aim(_clear(_c + _fb * Vector3(-0.35, 0.95, -2.3).lerp(Vector3(-1.2, 1.7, -4.8), e)), _c + _fb.y * lerpf(1.0, 1.25, e), _fb.y, lerpf(34.0, 44.0, e))
 	var model: PatchModel = (world.get("patch") as Node).get("model") as PatchModel
@@ -575,6 +581,29 @@ func _look_point(v: Variant, lumi_head: Vector3) -> Vector3:
 	if str(v) == "ark":
 		return _ark.global_position
 	return lumi_head.lerp(_ark.global_position, 0.35 if str(v) == "low" else 0.5)
+
+
+## The heading of the first shot: straight behind Lumi, or turned round him to the nearest side with
+## room for the camera. (Where he lands in the yard the pod is right behind him: the film opened inside it.)
+func _look_side() -> Basis:
+	var space: PhysicsDirectSpaceState3D = _cam.get_world_3d().direct_space_state
+	var ball := SphereShape3D.new()
+	ball.radius = 0.6
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	var patch_n: Node = world.get("patch") as Node
+	if patch_n is CollisionObject3D:
+		q.exclude = [(patch_n as CollisionObject3D).get_rid()]
+	for deg: float in [0.0, 35.0, -35.0, 70.0, -70.0, 105.0, -105.0, 140.0, -140.0, 180.0]:
+		var b: Basis = Basis(_fb.y.normalized(), deg_to_rad(deg)) * _fb
+		var free := true
+		for k: float in [0.4, 0.6, 0.8, 1.0]:
+			for end: Vector3 in [LOOK_FROM, LOOK_TO]:
+				q.transform = Transform3D(Basis(), _c + b * Vector3(0, 1.2, 0).lerp(end, k))
+				free = free and space.intersect_shape(q, 1).is_empty()
+		if free:
+			return b
+	return _fb
 
 
 ## The camera pulled in to just before the first collider between Lumi and where it wants to stand.

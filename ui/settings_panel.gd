@@ -459,7 +459,7 @@ func _build_audio(p: VBoxContainer) -> void:
 func _build_graphics(p: VBoxContainer) -> void:
 	_section(p, tr("Rendering"))
 	var hint: String = tr("Low runs fastest. Ultra looks best and needs a strong graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
-		else tr("This renderer always uses the Low preset.")
+		else tr("The Light renderer always uses Low.")
 	if Settings.quality_note != "":  # [deck] auto-detected preset
 		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
 			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
@@ -480,7 +480,7 @@ func _build_graphics(p: VBoxContainer) -> void:
 			idx = k
 	_cycler(p, tr("Render scale"), ["50%", "67%", "75%", "85%", "100%"], idx, func(i: int) -> void:
 		Settings.render_scale = scales[i]
-		Settings.apply_display(), tr("Lower renders 3D at a smaller size; the interface stays sharp."))
+		Settings.apply_display(), tr("Lower runs faster but blurs the 3D view. Menus stay sharp."))
 	_section(p, tr("Display"))
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
@@ -524,7 +524,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_refresh_bindings()
 	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
 		Settings.glyph_style = i
-		_refresh_bindings(), tr("Controller art: Automatic follows the connected pad."))
+		_refresh_bindings(), tr("Button icons. Automatic matches your controller."))
 	_section(p, tr("Camera"))
 	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
@@ -537,7 +537,7 @@ func _build_controls(p: VBoxContainer) -> void:
 		func(v: float) -> String: return "%d°" % roundi(v),
 		func(v: float) -> void: Settings.fov = v)
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
-		tr("Eases mouse look over a few frames."))
+		tr("Smoother mouse look, slight delay."))
 	_section(p, tr("Scooping"))
 	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
 		Settings.hold_to_scoop = i == 0)
@@ -612,7 +612,7 @@ func _refresh_bindings() -> void:
 					if Settings.find_conflict(action, o) == other:
 						shared = Settings.event_label(o)
 						break
-				lines.append(tr("Conflict: %s is used by both %s and %s.") % [shared, Settings.display_name(action), Settings.display_name(other)])
+				lines.append(tr("%s does both %s and %s. Change one.") % [shared, Settings.display_name(action), Settings.display_name(other)])
 		_bind_warning.text = "\n".join(lines)
 		_bind_warning.visible = not lines.is_empty()
 
@@ -881,10 +881,10 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		var click := e as InputEventMouseButton
 		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
-		elif e.is_action_pressed("ui_left"):
+		elif MenuNav.pressed(e, &"ui_left"):
 			step.call(-1)
 			b.accept_event()
-		elif e.is_action_pressed("ui_right"):
+		elif MenuNav.pressed(e, &"ui_right"):
 			step.call(1)
 			b.accept_event())
 	_row(p, text, b, hint)

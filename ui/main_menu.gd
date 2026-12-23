@@ -46,6 +46,7 @@ func _ready() -> void:
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
+	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
@@ -335,7 +336,25 @@ func _focus_first() -> void:
 
 # --- UI -------------------------------------------------------------------------------
 
+var _ui_locale: String = ""  # the language the menu was built in
+
+
+## Another language was chosen in Settings: the menu is built again in it, at once and without the
+## fade of the first time. CONTINUE, PROFILES and QUIT stayed in the old one until the next start.
+func _rebuild_ui() -> void:
+	_ui.get_parent().queue_free()
+	_fit_refs.clear()
+	_continue = null
+	_play = null
+	_profiles_btn = null
+	_build_ui()
+	_fade.color.a = 0.0
+	_main.modulate.a = 1.0
+	_intro_ms = -1
+
+
 func _build_ui() -> void:
+	_ui_locale = TranslationServer.get_locale()
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_ui = Control.new()
@@ -790,11 +809,13 @@ func _open_settings() -> void:
 
 ## Back from a sub-screen (2 = settings, 4 = profiles): refocus the right button.
 func _on_sub_closed(which: int) -> void:
+	if which == 2 and _ui_locale != TranslationServer.get_locale():
+		_rebuild_ui()
 	_main.process_mode = Node.PROCESS_MODE_INHERIT
 	_main.visible = true
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
 	for c: Node in _menu_box.get_children():
 		var b: Button = c as Button
-		if b and which == 2 and b.text == tr("Settings").to_upper():
+		if b and which == 2 and b.text.to_upper() == tr("Settings").to_upper():
 			target = b
 	target.grab_focus()

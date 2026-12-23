@@ -21,8 +21,8 @@ const NOTED := "museum_noted"   ## this planet told Lumi about the Museum of the
 const LINES: Array[String] = ["There is room for a museum by the pad, Lumi.", "Somewhere for all the things you kept."]
 const CARD := "Build the Museum"
 const WHY := "A place for everything Lumi found on this planet."
-const LAST_LINES: Array[String] = ["There is room for all of it here, Lumi.", "One hall for every world you woke."]
-const LAST_WHY := "One hall for every find of every planet."
+const LAST_LINES: Array[String] = ["There is room for all of it here, Lumi.", "All five worlds, under one roof."]
+const LAST_WHY := "Room for everything Lumi found on all five planets."
 const NOTE := "%s can have a museum of its own now, at its home base."
 # l10n:end
 

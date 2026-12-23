@@ -26,6 +26,13 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
+## Six days on your own (23 to 29 December)
+
+The lead's account is out of usage until 29 December, 19:00 UTC. **You go on, and you don't need an answer from anyone.** There is work here for all six days:
+jobs 0 to 19, then the big ones, 20 to 25. While the others are paused you may fix a bug in **any** file: one small branch for each bug, with a test, and a
+line in the report. Don't rebuild or restyle what others own: their branches come back. `team/lead` won't move, so
+start every branch from it and keep each one small. That way they can all be merged on the 29th. Push at least every hour.
+
 ## Answers to your report (23 December, 19:25 UTC)
 
 - **Thank you for job 0 on `418a4040f`.** From 406 s to 80 s, and 24.6 FPS on Low: that is the first real proof on Windows.
@@ -62,15 +69,14 @@ Windows, and everything below. Nobody else has a Windows computer, so these resu
 
 ## The jobs
 
-### 0. FIRST: the new version, `e2ab43ff1` (added 23 December, 90 minutes)
+### 0. FIRST: the new version, the newest `team/lead` (added 23 December, 90 minutes)
 
-**Where to get it:** [this commit](https://github.com/LukeBesel/Greenfall/commit/e2ab43ff1c0d0dd83d0e89351cf721e5920f2cd1). Build it with your own script: `git fetch`,
-`git checkout --detach e2ab43ff1`, take `tools/make_builds.sh` and `tools/check_export.sh` from `team/lead` (your version is merged), run the one
-command, then go back to your branch. There is no download link: a big file on the public page
+**Where to get it:** the newest [`team/lead`](https://github.com/LukeBesel/Greenfall/tree/team/lead). `git fetch`, `git checkout --detach origin/team/lead`,
+run `tools/make_builds.sh` (your Windows way is merged), then go back to your branch. Write the commit in the report. There is no download link: a big file on the public page
 would replace the version Lucas's Mac installs.
-**New in it since `418a4040f`:** the opening and Verdance's bases look different, more bases on Rime and Anvil have a job of their own, Tidewell has
+**New in it since `418a4040f`:** old TVs that show flashbacks, six more chapters on Tidewell, better texts in every language; the opening and Verdance's bases look different, more bases on Rime and Anvil have a job of their own, Tidewell has
 letters by boat, the music player has a wavy line, and the ending shows only the title and a slogan.
-**Measure,** as last time: a very first start (rename `shader_cache`, `--save-dir=first_e2ab`), a second and a third one, then the speed test (F9) on Low, Medium and
+**Measure,** as last time: a very first start (rename `shader_cache`, `--save-dir=first_new`), a second and a third one, then the speed test (F9) on Low, Medium and
 High, each after two real minutes of walking. Also: which quality does a new player get on this graphics chip, with no saved settings?
 **Look** at the first ten minutes by hand. What looks wrong, flickers, floats or is black on Windows? Pictures of the worst five.
 **Done when** the numbers stand beside the old ones at the top of the report, and it is pushed.
@@ -227,6 +233,35 @@ with pictures: a thread owns the screens.
 
 From your own game of job 1 when it reaches 15%, without skipping: the film, the numbers, the title and slogan, the "Next: Ochre" card, and an hour of play after it.
 Then fly to Ochre in the same save. Does it feel finished? What was missing?
+
+### 20. Ochre to its end, by hand (one day)
+
+A new save on Ochre as in job 10, normal pace, until its last chapter and its ending. Table of minutes like job 1: each base, each chapter, every time you were
+stuck, bored or waiting, and the best moments. Fix the bugs that stop you, in any file. Text and design wishes go in the report.
+
+### 21. Tidewell to its end, by hand (one day)
+
+The same. It got the most new chapters and a mail boat, and nobody has played them by hand yet.
+
+### 22. Rime and Anvil to their ends, by hand (two days)
+
+The same, one after the other. At Anvil go on after base 16: that part of the story has never been played to its end.
+
+### 23. The whole test suite on Windows (half a day, can run overnight)
+
+`godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`, with nothing else running. Which tests fail on Windows and not on a Mac or in the
+cloud? Look for paths, capital letters in file names, line ends and slow starts. Fix the game if it is a real bug, else the test.
+
+### 24. Finish what the lead's helpers had to leave (two days)
+
+Branches `team/wip-*`, saved in the middle of the work, nothing proven. Begin with `team/wip-hitches` (single long frames when a robot or machine is first built). Read
+the whole difference to `team/lead`, throw out trial files, finish it, measure before and after on this laptop, run the tests, and look at pictures. Push the result
+as `team/playtest-hitches`. Then the others, in the same way. If one looks wrong or has no clear aim, leave it and say why.
+
+### 25. A game that stays smooth for hours
+
+Take the save with the most bases and robots that you have by then. List the ten most expensive things per frame (job 4's tools), then fix them from the top. Lucas's
+aim is that an ordinary laptop plays this game well, also after ten hours.
 
 ### When everything is done
 

@@ -397,28 +397,26 @@ func test_a_full_crew_still_takes_the_robot_the_card_asks_for() -> void:
 func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> void:
 	for row: Array in [["tidewell", "dredger"], ["rime", "frost_plow"], ["anvil", "scrap_cutter"]]:
 		crew.planet_id = row[0]
-		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * 0.7, 0.0001, row[0])
-		assert_almost_eq(crew.work_rate(row[1], 1), CrewRate.unit_rate(row[1], 1), 0.0001, row[1])
+		assert_almost_eq(crew.ground_pace("scoopie"), 0.7, 0.0001, row[0])
+		assert_almost_eq(crew.ground_pace(row[1]), 1.0, 0.0001, row[1])
 	for pid: String in ["verdance", "ochre"]:
 		crew.planet_id = pid
-		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
+		assert_eq(crew.ground_pace("scoopie"), 1.0, pid)
 
 
-## Ochre was fully clean after about three hours of play, half the time meant for it. Late ground is
-## slower for the whole crew, however many robots there are; the first 15% and Verdance are not.
-func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -> void:
-	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
-		assert_eq(SphereCrew.late_pace_at(pid, 0.0), 1.0, pid)
-		assert_eq(SphereCrew.late_pace_at(pid, 0.15), 1.0, pid + ": the way opens at full speed")
-		var last := 1.0
-		for pct: float in [0.2, 0.25, 0.3]:
-			assert_lt(SphereCrew.late_pace_at(pid, pct), last, "%s at %.2f" % [pid, pct])
-			last = SphereCrew.late_pace_at(pid, pct)
-		assert_eq(SphereCrew.late_pace_at(pid, 0.95), last, pid + ": it never stops easing into nothing")
-		assert_gt(last, 0.25)
+## Seventy robots out of sight cleaned Ochre's first 15% in 67 minutes, a third of the time meant for it.
+## Up to the way onward they work slowly, after it faster; robots in Lumi's sight never change.
+func test_big_crews_leave_the_way_onward_to_the_story_and_speed_up_after_it() -> void:
 	assert_eq(SphereCrew.late_pace_at("verdance", 0.9), 1.0)
 	assert_eq(SphereCrew.late_pace_at("verdance", 0.9, "unseen"), 1.0)
-	assert_eq(SphereCrew.late_pace_at("ochre", 0.15, "unseen"), 1.0)
+	for pct: float in [0.0, 0.05, 0.15, 0.6, 1.0]:
+		assert_eq(SphereCrew.late_pace_at("ochre", pct, "pace"), 1.0, "in sight, at %.2f" % pct)
+	assert_almost_eq(SphereCrew.late_pace_at("ochre", 0.04, "unseen"), 0.075, 0.001, "even between two points")
+	var slow := SphereCrew.late_pace_at("ochre", 0.2, "unseen")
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		for key: String in ["pace", "unseen", "away"]:
+			for pct: float in [0.0, 0.1, 0.2, 0.9]:
+				assert_between(SphereCrew.late_pace_at(pid, pct, key), 0.05, 1.0, "%s %s at %.1f" % [pid, key, pct])
 	var before := CradleMode.profile
 	var persist := CradleMode.persist
 	CradleMode.persist = false
@@ -429,7 +427,9 @@ func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -
 	assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * SphereCrew.late_pace_at("ochre", 0.6), 0.0001)
 	var far := {"type": "scoopie", "tier": 1, "role": "clean", "bot": null}
 	assert_almost_eq(crew._unit_rate(far) / crew.work_rate("scoopie", 1),
-		SphereCrew.late_pace_at("ochre", 0.6, "unseen") / SphereCrew.late_pace_at("ochre", 0.6), 0.001, "slower only out of sight")
+		SphereCrew.late_pace_at("ochre", 0.6, "unseen") / SphereCrew.late_pace_at("ochre", 0.6), 0.001, "slower out of sight")
+	Homeward.mark_beat("ochre_exit")
+	assert_gt(SphereCrew.late_pace_at("ochre", 0.2, "unseen"), slow, "the way is open: the crews speed up")
 	CradleMode.profile = before
 	CradleMode.persist = persist
 	crew._late_frame = -1

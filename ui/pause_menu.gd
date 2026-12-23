@@ -267,7 +267,7 @@ func open_menu() -> void:
 	(_menu.find_child("SkipTutorialBtn", true, false) as Button).visible = tut != null and not tut.done()
 	var pb: Button = _menu.find_child("PhotoBtn", true, false) as Button  # [camp3]
 	if pb:
-		pb.visible = CameraBot.available() and not StoryScene.busy(get_parent())  # paused over an old TV's vision
+		pb.visible = CameraBot.available() and not StoryScene.busy(get_parent()) and not _flying()  # paused over an old TV's vision
 	var rb: Button = _menu.find_child("RadioBtn", true, false) as Button  # [v10snd]
 	if rb:
 		rb.visible = Tunes.radio_open() or Tunes.glim_built()
@@ -281,6 +281,13 @@ func open_menu() -> void:
 	_link_focus()
 	_fit()
 	_first.call_deferred("grab_focus")
+
+
+## In the rocket: photo mode's key says it can't open there, and Lumi is not in the picture.
+func _flying() -> bool:
+	var w: Node = get_parent()
+	var so := w.get("orbit") as SliceOrbit if w else null
+	return (w != null and w.get("launching") == true) or (so != null and so.sites != null and so.sites.hop != null and so.sites.hop.flying)
 
 
 func _refit() -> void:

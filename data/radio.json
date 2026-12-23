@@ -3,15 +3,15 @@
   "songs": [
     {"id": "verdance_sprout", "name": "Sprout Step", "desc": "Kalimba and bells, the first green on Verdance."},
     {"id": "verdance_sweep", "name": "Clean Sweep", "desc": "Marimba and a four-on-the-floor kick: cleaning music.", "hint": "Clean 10 hexes", "cond": {"type": "stat", "key": "hexes_cleaned", "target": 10}},
-    {"id": "ochre_sunbaked", "name": "Sunbaked", "desc": "A sunny marimba hook over a lute ostinato.", "hint": "Land on Ochre", "cond": {"type": "planet_seen", "key": "ochre", "target": 1}},
-    {"id": "ochre_caravan", "name": "Dune Caravan", "desc": "A winding pluck line over a loping frame drum.", "hint": "A base on Ochre at level 3", "cond": {"type": "planet_level", "key": "ochre", "target": 3}},
+    {"id": "ochre_sunbaked", "name": "Sunbaked", "desc": "A sunny marimba tune over a looping lute.", "hint": "Land on Ochre", "cond": {"type": "planet_seen", "key": "ochre", "target": 1}},
+    {"id": "ochre_caravan", "name": "Dune Caravan", "desc": "A winding plucked tune over a loping frame drum.", "hint": "A base on Ochre at level 3", "cond": {"type": "planet_level", "key": "ochre", "target": 3}},
     {"id": "ochre_mirage", "name": "Mirage", "desc": "Kalimba and bells shimmering in the heat.", "hint": "A base on Ochre at level 5", "cond": {"type": "planet_level", "key": "ochre", "target": 5}},
     {"id": "tidewell_tradewinds", "name": "Tradewinds", "desc": "Steel pans skipping over the waves.", "hint": "Land on Tidewell", "cond": {"type": "planet_seen", "key": "tidewell", "target": 1}},
     {"id": "tidewell_tidepools", "name": "Tidepools", "desc": "A harp melody over rolling arpeggios.", "hint": "A base on Tidewell at level 3", "cond": {"type": "planet_level", "key": "tidewell", "target": 3}},
     {"id": "tidewell_skipper", "name": "Skipping Stones", "desc": "A bouncy marimba shuffle.", "hint": "A base on Tidewell at level 5", "cond": {"type": "planet_level", "key": "tidewell", "target": 5}},
     {"id": "rime_hoarfrost", "name": "Hoarfrost", "desc": "Glass bells that slowly gather warmth.", "hint": "Land on Rime", "cond": {"type": "planet_seen", "key": "rime", "target": 1}},
     {"id": "rime_aurora", "name": "Aurora", "desc": "Piano doubled by glass under the northern lights.", "hint": "A base on Rime at level 5", "cond": {"type": "planet_level", "key": "rime", "target": 5}},
-    {"id": "anvil_foundry", "name": "Foundry Heart", "desc": "A dark, groovy forge that learns to hope.", "hint": "Land on Anvil", "cond": {"type": "planet_seen", "key": "anvil", "target": 1}},
+    {"id": "anvil_foundry", "name": "Foundry Heart", "desc": "A dark, groovy beat that ends up hopeful.", "hint": "Land on Anvil", "cond": {"type": "planet_seen", "key": "anvil", "target": 1}},
     {"id": "anvil_ash", "name": "Ash Choir", "desc": "An eerie choir over brass and embers.", "hint": "A base on Anvil at level 3", "cond": {"type": "planet_level", "key": "anvil", "target": 3}},
     {"id": "anvil_engine", "name": "Red Engine", "desc": "Sub bass and metal hits, the furnaces running clean.", "hint": "A base on Anvil at level 5", "cond": {"type": "planet_level", "key": "anvil", "target": 5}},
     {"id": "homecoming", "name": "Homecoming", "desc": "The ark's theme, for the journey home.", "hint": "Bring the Cradle home", "cond": {"type": "stat", "key": "homecoming", "target": 1}}
