@@ -46,6 +46,8 @@ func setup() -> void:
 		var p: Dictionary = _saved_spot(spots, id)
 		if not p.is_empty():
 			_show(p, d)
+	if DevHooks.has("treasure-at") and not placed.is_empty():
+		_dev_go.call_deferred(DevHooks.get_s("treasure-at", ""))
 	_connect_crew()
 
 
@@ -138,6 +140,8 @@ func uncover(d: Dictionary, cells: PackedInt32Array) -> bool:
 	_sfx("find_near", 1.0, -8.0, "chime", 1.2, -14.0)
 	var what: String = str(d.get("hint", "The crew turned something up."))  # l10n
 	EventBus.toast.emit("%s %s" % [tr(what), tr("Look for the orange flag, %s of you.") % _way_to(pos)], "story")
+	if DevHooks.has("treasure-at"):  # dev: with --crew-finds, puts Lumi beside what turns up (--treasure-use presses E)
+		_dev_go.call_deferred(id)
 	print("[finds] %s turned up at base %d, hex %d" % [id, hub_index, int(p["hex"])])
 	return true
 
