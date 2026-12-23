@@ -65,6 +65,18 @@ static func find_spot(world: Node, key: String) -> Variant:
 	return best
 
 
+## The base where the next missing keepsake or CD of this planet lies, for a step that asks for one while
+## Lumi is somewhere else: the first in list order at a base she has been to. -1: none.
+static func find_site(key: String) -> int:
+	var p := planet()
+	var all: Array = Treasures.cds(p) if key == "cds_found" else Treasures.list(p)
+	for d: Dictionary in all:
+		var site: int = int(d.get("site", 0))
+		if not Treasures.is_kept(str(d["id"])) and (HubPlan.is_home(p, site) or HubPlan.woken(site) or HubPlan.seen(site)):
+			return site
+	return -1
+
+
 ## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,
 ## funded actions, pay shown on the card). On for every planet unless its planet.json says
 ## "features": {"guidance": false}. What only belongs to Verdance's own story asks for its id.

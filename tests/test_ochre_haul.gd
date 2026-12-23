@@ -93,7 +93,12 @@ func test_old_haul_depot_can_reach_the_eleven_earned_bales() -> void:
 
 func test_fallen_wheel_keeps_the_assembly_solid_and_the_lane_open() -> void:
 	_dress(1)
-	var beyond := _at(59, 0)
-	assert_false(crew._dry_street(_at(26, 0), beyond), "the bucket wheel still blocks a straight run")
-	assert_true(crew._dry_street(_at(26, -16), _at(55, -16)), "the lane beside the rig is open")
-	_round_trip(beyond)
+	# The digger lies along the north side of the yard, its wheel at the east end.
+	var wheel: Vector3 = Vector3.INF
+	for n: Node in yard.find_children("*", "Node3D", true, false):
+		if n.has_meta("wheel_at"):
+			wheel = n.get_meta("wheel_at")
+	assert_true(wheel.is_finite(), "the site says where its wheel lies")
+	assert_false(crew._dry_street(_at(wheel.x, wheel.z + 14.0), _at(wheel.x, wheel.z - 14.0)), "the bucket wheel still blocks a straight run")
+	assert_true(crew._dry_street(_at(26, 0), _at(55, 0)), "the lane beside the rig is open")
+	_round_trip(_at(wheel.x, wheel.z - 14.0))

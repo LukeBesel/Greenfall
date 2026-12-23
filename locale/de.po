@@ -759,7 +759,7 @@ msgstr "Repariere die Wendbrücke"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drücke am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4275
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4288
 msgid "Find Parts in trash on the west bank."
 msgstr "Suche am Westufer im Müll nach Teilen."
 
@@ -818,6 +818,10 @@ msgstr "Dein Roboter hat ein Hexfeld geräumt."
 #: planet/orbit/orbit_crews.gd:327
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Gebiet sauber! Markiere ein neues Ziel in der Roboterzentrale oder lass dein Team weitermachen."
+
+#: planet/planets/ochre/hubs.gd:283 data/planets/ochre/chapters.json:chapters[load_42].title
+msgid "Load 42"
+msgstr "Ladung 42"
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -1739,6 +1743,7 @@ msgid "No robots here yet."
 msgstr "Hier gibt es noch keine Roboter."
 
 #: robots/sphere/command_overlay.gd:154 story/objectives.gd:751 data/objectives.json:objectives[bench2].text
+#: data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "Bau die Bot-Bucht"
 
@@ -2881,7 +2886,7 @@ msgstr "Die Forschung läuft. Hilf beim Säubern des nächsten Hexfelds."
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:814 story/objectives.gd:4126
+#: story/objectives.gd:814 story/objectives.gd:4139
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf der Startrampe. Zuhause steht ganz oben auf ihrer Liste."
 
@@ -2915,7 +2920,7 @@ msgid "need %s"
 msgstr "fehlt %s"
 
 #: story/objectives.gd:1011 story/objectives.gd:1072 story/objectives.gd:1109
-#: story/objectives.gd:1757 story/objectives.gd:3960 story/survey_route.gd:203
+#: story/objectives.gd:1757 story/objectives.gd:3973 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "Verkauf Ballen an der Waage für Würfel."
@@ -2925,7 +2930,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "Dein Team räumt auf und verkauft Ballen, auch ohne dich."
 
 #: story/objectives.gd:1033 story/objectives.gd:1162 story/objectives.gd:1231
-#: story/objectives.gd:4272 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4285 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "Ein Haul Bug aus der Bot-Bucht kann auch deine Ballen verkaufen."
 
@@ -2939,7 +2944,7 @@ msgstr "Säubere neue Hexfelder für Teile. Verkauf Ballen für Würfel."
 
 #: story/objectives.gd:1048 story/objectives.gd:1051 story/objectives.gd:1056
 #: story/objectives.gd:1074 story/objectives.gd:1113 story/objectives.gd:1199
-#: story/objectives.gd:3866 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3879 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
@@ -2957,7 +2962,7 @@ msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1111 story/objectives.gd:3864 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1111 story/objectives.gd:3877 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
@@ -2965,7 +2970,7 @@ msgstr "Sammle Altmetall für Teile."
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "Sammle Metall für Teile. Verkauf Ballen für Würfel."
 
-#: story/objectives.gd:1143 story/objectives.gd:4263
+#: story/objectives.gd:1143 story/objectives.gd:4276
 msgid "Keep cleaning."
 msgstr "Mach weiter."
 
@@ -2973,7 +2978,7 @@ msgstr "Mach weiter."
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "Der Antrieb ist bezahlbar. Hilf dem Team beim nächsten Hexfeld."
 
-#: story/objectives.gd:1166 story/objectives.gd:4273
+#: story/objectives.gd:1166 story/objectives.gd:4286
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Baue in der Bot-Bucht von %s einen Scoopie."
 
@@ -3059,124 +3064,124 @@ msgstr "Räum %d Hexfelder bei %s."
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:2642 story/objectives.gd:4048 story/objectives.gd:4092
+#: story/objectives.gd:2642 story/objectives.gd:4061 story/objectives.gd:4105
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:3301
+#: story/objectives.gd:3314
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeiten."
 
-#: story/objectives.gd:3451
+#: story/objectives.gd:3464
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3488 story/objectives.gd:4009 tools/walk_opening.gd:1384
+#: story/objectives.gd:3501 story/objectives.gd:4022 tools/walk_opening.gd:1384
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3861
+#: story/objectives.gd:3874
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Sammle Metall für Teile, während dein Team Ballen verkauft."
 
-#: story/objectives.gd:3966
+#: story/objectives.gd:3979
 msgid "Stack another bale or sell at the scale."
 msgstr "Stapel noch einen Ballen oder verkaufe an der Waage."
 
-#: story/objectives.gd:3967 ui/settings_panel.gd:974
+#: story/objectives.gd:3980 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:3982
+#: story/objectives.gd:3995
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "Bau zuerst die Mülltonne. An ihrer Waage verkaufst du Ballen."
 
-#: story/objectives.gd:3984
+#: story/objectives.gd:3997
 msgid "Walk onto the outpost scale to sell."
 msgstr "Geh zum Verkaufen auf die Waage am Außenposten."
 
-#: story/objectives.gd:3986 tools/walk_travel.gd:490
+#: story/objectives.gd:3999 tools/walk_travel.gd:490
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:3988
+#: story/objectives.gd:4001
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4010
+#: story/objectives.gd:4023
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "Dein Brustfach ist voll. Bau die Mülltonne, um es zu leeren."
 
-#: story/objectives.gd:4011
+#: story/objectives.gd:4024
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:4047 story/objectives.gd:4081
+#: story/objectives.gd:4060 story/objectives.gd:4094
 msgid "Build the workbench on its marked spot first."
 msgstr "Baue zuerst die Werkbank auf ihrem markierten Platz."
 
-#: story/objectives.gd:4059
+#: story/objectives.gd:4072
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Brustfach ist voll. %s hat auch eine Tonne."
 
-#: story/objectives.gd:4063
+#: story/objectives.gd:4076
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:4067
+#: story/objectives.gd:4080
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Brustfach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 
-#: story/objectives.gd:4067
+#: story/objectives.gd:4080
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4117 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4130 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:910
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Sammle Elektronik und Metall, um Teile zu finden."
 
-#: story/objectives.gd:4127
+#: story/objectives.gd:4140
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Folge der gelben Markierung nach Hause zur hohen Rauchsäule."
 
-#: story/objectives.gd:4135
+#: story/objectives.gd:4148
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:4219
+#: story/objectives.gd:4232
 msgid "Fly to Garden Row"
 msgstr "Zur Gartenzeile fliegen"
 
-#: story/objectives.gd:4220
+#: story/objectives.gd:4233
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Ersatz-Hubspule."
 
-#: story/objectives.gd:4230
+#: story/objectives.gd:4243
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Räume hier auf oder fliege nach %s und wecke eine weitere Basis."
 
-#: story/objectives.gd:4341 story/objectives.gd:4413 story/waypoint_badge.gd:121
+#: story/objectives.gd:4354 story/objectives.gd:4426 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4363
+#: story/objectives.gd:4376
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "Gold führt zu %s. Die mintgrünen Zahnrad- und rosa CD-Hinweise sind freiwillig."
 
-#: story/objectives.gd:4402
+#: story/objectives.gd:4415
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Halbzeit, Lumi. Dein Team hat zu Hause eine Ladung verkauft."
 
-#: story/objectives.gd:4406
+#: story/objectives.gd:4419
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:4412 ui/rocket_picker.gd:179
+#: story/objectives.gd:4425 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:105
+#: story/planet_steps.gd:117
 msgid "Wake base %d of %d"
 msgstr "Weck Basis %d von %d"
 
@@ -9242,7 +9247,7 @@ msgstr "Zerkratzt"
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "Im Schutt findest du zerkratzte CDs. Jede lässt sich noch einmal abspielen."
 
-#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738
+#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738 data/planets/ochre/route.json:goals[ochre_cd_1].short
 msgid "Find a CD"
 msgstr "Finde eine CD"
 
@@ -14758,7 +14763,7 @@ msgstr "Kauf 5 Upgrades"
 msgid "Sell 10 bales"
 msgstr "Verkauf 10 Ballen"
 
-#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text
+#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text data/planets/ochre/route.json:objectives[ochre_depot].short
 msgid "Clean 3 hexes"
 msgstr "Säubere 3 Hexfelder"
 
@@ -14818,7 +14823,7 @@ msgstr "Säubere 15 Hexfelder"
 msgid "Clean 17 hexes"
 msgstr "Säubere 17 Hexfelder"
 
-#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text
+#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text data/planets/ochre/route.json:objectives[ochre_hex20].short
 msgid "Clean 20 hexes"
 msgstr "Säubere 20 Hexfelder"
 
@@ -16868,7 +16873,7 @@ msgstr "Erzsilo"
 msgid "Home on Ochre. The miners' depot, the ore silo and your landing pad."
 msgstr "Deine Basis auf Ochre. Das Depot der Bergleute, das Erzsilo und dein Landeplatz."
 
-#: data/planets.json:ochre.hubs[fallen_wheel].name
+#: data/planets.json:ochre.hubs[fallen_wheel].name data/planets/ochre/chapters.json:chapters[fallen_wheel].title
 msgid "The Fallen Wheel"
 msgstr "Das gefallene Rad"
 
@@ -16961,8 +16966,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "Seit Jahren steht hier ein vollgetankter Muldenkipper. Darunter wohnt eine Eidechse."
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
-msgstr "Der Laster hat Treibstoff für unseren letzten Flug. Weck ihn, dann bringen Ballen auf ganz Ochre mehr."
+msgid "The truck's tank is still full. That fuel is for our last flight home."
+msgstr "Der Tank des Lasters ist noch voll. Der Treibstoff ist für unseren letzten Heimflug."
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -16980,6 +16985,10 @@ msgstr "Hüttenschlot"
 msgid "Dunes of waste rock round the old smelter."
 msgstr "Dünen aus Abraum um die alte Schmelzhütte."
 
+#: data/planets.json:ochre.hubs[slag_dunes].reason
+msgid "The old smelter made every brick of Glass. Light it and the dunes get a crew."
+msgstr "Die alte Hütte hat jeden Ziegel Glas gemacht. Zünde sie an, dann bekommen die Dünen ein Team."
+
 #: data/planets.json:ochre.hubs[slag_dunes].hint
 msgid "Slag Dunes. Light the old smelter stack again."
 msgstr "Schlackendünen. Heiz den alten Hüttenschlot wieder an."
@@ -16995,6 +17004,10 @@ msgstr "Vermessungsmast"
 #: data/planets.json:ochre.hubs[glass_flats].desc
 msgid "Sand melted to glass by the two suns. The miners' survey mast still stands."
 msgstr "Die beiden Sonnen schmolzen den Sand zu Glas. Der Vermessungsmast der Bergleute steht noch."
+
+#: data/planets.json:ochre.hubs[glass_flats].reason
+msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+msgstr "Vom Vermessungsmast sah man einst die ganze Mine. Richte ihn auf, dann sieht er alle acht Basen."
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in."
@@ -19403,6 +19416,50 @@ msgstr "Zwei Sonnen über Ochre. Genug Licht für einen Garten. Von hier kannst 
 #: data/story_arc.json:planets.ochre.leave
 msgid "That call for help is from Tidewell. You heard it before I did."
 msgstr "Der Hilferuf kommt von Tidewell. Du hast ihn vor mir gehört."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+msgstr "Räum das Schaufelrad frei und weck es. Es mahlt Schlacke zu Sand, den ein Sifter säubern kann."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
+msgid "Open the Spring Dome. The first green on Ochre starts at the water."
+msgstr "Öffne die Quellkuppel. Das erste Grün auf Ochre beginnt am Wasser."
+
+#: data/story_arc.json:planets.ochre.steps.rocket_tier_2.why
+msgid "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim."
+msgstr "Bau an der Werkbank Mk II Glide ein, um den Stufenschnitt oben am Rand der Grube zu erreichen."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_4.why
+msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
+msgstr "Weck die Windpumpe auf der obersten Stufe. Sie liefert die erste Energie für den Heimflug."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_5.why
+msgid "Turn the Sun Mirrors back to the suns. They fill the rest of our power."
+msgstr "Dreh die Sonnenspiegel wieder zu den Sonnen. Sie liefern den Rest unserer Energie."
+
+#: data/story_arc.json:planets.ochre.steps.rocket_tier_3.why
+msgid "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
+msgstr "Bau an der Werkbank Mk III Halo ein. Der Rastplatz OH-7 liegt weit draußen."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_6.why
+msgid "Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper."
+msgstr "Räum den Muldenkipper OH-7 frei und zapf seinen Tank an. Pass auf die Eidechse unter der Stoßstange auf."
+
+#: data/story_arc.json:planets.ochre.steps.hub_fly_7.why
+msgid "Slag Dunes, at the rocket. The old smelter there made every brick of Glass."
+msgstr "Die Schlackendünen, wähl sie an der Rakete. Die alte Hütte dort hat jeden Ziegel Glas gemacht."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_7.why
+msgid "Light the Smelter Stack. Its crew can clear the dunes of waste rock."
+msgstr "Zünde den Hüttenschlot an. Sein Team kann das Abraumgestein von den Dünen räumen."
+
+#: data/story_arc.json:planets.ochre.steps.hub_fly_8.why
+msgid "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass."
+msgstr "Die Sonnenglasebene, wähl sie an der Rakete. Die Sonnen haben den Sand dort zu Glas geschmolzen."
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_8.why
+msgid "Raise the Survey Mast. From the flats it can see all eight bases."
+msgstr "Richte den Vermessungsmast auf. Von der Ebene aus sieht er alle acht Basen."
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
@@ -21917,6 +21974,94 @@ msgstr "Säubere Anvil vollständig"
 msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 msgstr "Mach die markierten Hexfelder fertig. Alle fünf Welten müssen sauber sein, damit wir heimfliegen können."
 
+#: data/planets/ochre/chapters.json:chapters[two_suns].title
+msgid "Two suns"
+msgstr "Zwei Sonnen"
+
+#: data/planets/ochre/chapters.json:chapters[two_suns].line
+msgid "Two suns up, Lumi. Start where the miners stopped."
+msgstr "Zwei Sonnen am Himmel, Lumi. Fang dort an, wo die Bergleute aufgehört haben."
+
+#: data/planets/ochre/chapters.json:chapters[two_suns].done
+msgid "The old depot is clear, and WREN is on the air."
+msgstr "Das alte Depot ist sauber, und WREN ist auf Sendung."
+
+#: data/planets/ochre/chapters.json:chapters[fallen_wheel].line
+msgid "The big wheel fell the day the mine closed. It can still turn."
+msgstr "Das große Rad blieb liegen, als die Mine schloss. Es kann sich noch drehen."
+
+#: data/planets/ochre/chapters.json:chapters[fallen_wheel].done
+msgid "The Bucket Wheel is turning again."
+msgstr "Das Schaufelrad dreht sich wieder."
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].title
+msgid "A depot of our own"
+msgstr "Unser eigenes Depot"
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].line
+msgid "They left this depot as it fell. Let's make it ours."
+msgstr "Sie haben das Depot einfach verfallen lassen. Machen wir es zu unserem."
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].done
+msgid "The depot has a Bot Bay, a roof and a Sand Sifter."
+msgstr "Das Depot hat eine Bot-Bucht, ein Dach und einen Sand Sifter."
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].title
+msgid "Water under glass"
+msgstr "Wasser unter Glas"
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].line
+msgid "There is water under Ochre. I can hear it in the old pipes."
+msgstr "Unter Ochre gibt es Wasser. Ich höre es in den alten Rohren."
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].done
+msgid "The spring is open, and grass is following it."
+msgstr "Die Quelle ist offen, und das Gras folgt ihr."
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].title
+msgid "Wind and mirrors"
+msgstr "Wind und Spiegel"
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].line
+msgid "Now the power, Lumi. Wind from the pit and light from two suns."
+msgstr "Jetzt die Energie, Lumi. Wind aus der Grube und Licht von zwei Sonnen."
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].done
+msgid "The wind pump and the mirrors are charging the rocket."
+msgstr "Die Windpumpe und die Spiegel laden die Rakete auf."
+
+#: data/planets/ochre/chapters.json:chapters[load_42].line
+msgid "One haul truck never left. Its tank is still full."
+msgstr "Ein Muldenkipper ist nie weggefahren. Sein Tank ist noch voll."
+
+#: data/planets/ochre/chapters.json:chapters[load_42].done
+msgid "OH-7's fuel is aboard, and the depot runs on the suns."
+msgstr "Der Treibstoff von OH-7 ist an Bord, und das Depot läuft mit Sonnenkraft."
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].title
+msgid "Slag and glass"
+msgstr "Schlacke und Glas"
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].line
+msgid "Two bases left, Lumi. The smelter, and the glass past it."
+msgstr "Noch zwei Basen, Lumi. Die Schmelzhütte und dahinter das Glas."
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].done
+msgid "All eight bases are awake, and WREN has a fix on the call."
+msgstr "Alle acht Basen sind wach, und WREN hat den Ruf geortet."
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].title
+msgid "The whole pit"
+msgstr "Die ganze Grube"
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].line
+msgid "The crews can hold Ochre now. Every hex from here is a gift."
+msgstr "Die Teams können Ochre jetzt allein halten. Jedes Hexfeld ab hier ist ein Geschenk."
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].done
+msgid "Ochre is clean. The spring runs across the pit."
+msgstr "Ochre ist sauber. Die Quelle fließt quer durch die Grube."
+
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
 msgstr "Säubere 3 Hexfelder auf Ochre"
@@ -21929,21 +22074,237 @@ msgstr "Räum das alte Depot frei, damit wir den Spuren der Bergleute folgen kö
 msgid "A trail of slag leads from the depot to a wheel as tall as a house."
 msgstr "Eine Spur aus Schlacke führt vom Depot zu einem haushohen Rad."
 
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].text
+msgid "Find one of Sam's things"
+msgstr "Finde eine von Sams Sachen"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].short
+msgid "Find Sam's lunch tin"
+msgstr "Finde Sams Brotdose"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].desc
+msgid "His lunch tin is under the trash near the depot."
+msgstr "Seine Brotdose liegt unter dem Müll beim Depot."
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].lines
+msgid "Someone left a lunch tin out here, Lumi. There's still a name on the lid."
+msgstr "Hier hat jemand eine Brotdose liegen lassen, Lumi. Auf dem Deckel steht noch ein Name."
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].text
+msgid "Find two of Sam's things"
+msgstr "Finde zwei von Sams Sachen"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].short
+msgid "Find Sam's shift tally"
+msgstr "Finde Sams Schichtliste"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
+msgid "His shift tally is under the trash at the Fallen Wheel."
+msgstr "Seine Schichtmarke liegt unter dem Müll am Gefallenen Rad."
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
+msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
+msgstr "Sam Okafor, B-Schicht. Er hängte seine Marke jeden Morgen ans Rad."
+
+#: data/planets/ochre/route.json:objectives[ochre_bay].desc
+msgid "Workbench, under Base. The depot needs its own workshop."
+msgstr "Werkbank, unter „Basis“. Das Depot braucht eine eigene Werkstatt."
+
+#: data/planets/ochre/route.json:objectives[ochre_bay].lines
+msgid "The miners left their robot workshop in its crate. Let's unpack it."
+msgstr "Die Bergleute haben ihre Roboterwerkstatt in der Kiste gelassen. Packen wir sie aus."
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].text
+msgid "Rebuild the depot to level 2"
+msgstr "Bau das Depot auf Stufe 2 aus"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].short
+msgid "Depot to level 2"
+msgstr "Depot auf Stufe 2"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].desc
+msgid "Workbench, Upgrades tab. Room for one more robot."
+msgstr "Werkbank, Tab „Upgrades“. Platz für einen Roboter mehr."
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].lines
+msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
+msgstr "Setz dem alten Depot ein Dach auf, Lumi. Das Team wird den Schatten brauchen."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].text
+msgid "Build a Sand Sifter"
+msgstr "Bau einen Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].desc
+msgid "At the Bot Bay. Its drum sifts trash out of the sand."
+msgstr "In der Bot-Bucht. Seine Trommel siebt Müll aus dem Sand."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].lines
+msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
+msgstr "Ochre hat einen eigenen Roboter. Weiche Reifen, damit er in keiner Düne einsinkt."
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].text
+msgid "Clean 20 hexes on Ochre"
+msgstr "Säubere 20 Hexfelder auf Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].desc
+msgid "Follow the marker. Your Sand Sifter's hexes count too."
+msgstr "Folge der Markierung. Die Hexfelder deines Sand Sifter zählen auch."
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].lines
+msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+msgstr "Das Rad hat die Schlacke fein gemahlen. Überlass dem Sifter den Sand und nimm du den Rest."
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].text
+msgid "Find all three of Sam's things"
+msgstr "Finde alle drei Sachen von Sam"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].short
+msgid "Find Sam's goggles"
+msgstr "Finde Sams Schutzbrille"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
+msgid "His dust goggles are under the trash at Spring Terraces."
+msgstr "Seine Staubbrille liegt unter dem Müll an den Quellterrassen."
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
+msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
+msgstr "Sam hat hier oben im Schatten gegessen. Ich glaube, er hat seine Brille vergessen."
+
+#: data/planets/ochre/route.json:objectives[ochre_green].text
+msgid "Clean 2% of Ochre"
+msgstr "Säubere 2 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].short
+msgid "Ochre to 2%"
+msgstr "Ochre zu 2 %"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].desc
+msgid "Clean the marked hexes. Grass follows the water downhill."
+msgstr "Säubere die markierten Hexfelder. Das Gras folgt dem Wasser bergab."
+
+#: data/planets/ochre/route.json:objectives[ochre_green].lines
+msgid "Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed."
+msgstr "Sieh dir die Terrassen an, Lumi. Das ist das erste Grün auf Ochre, seit die Mine geschlossen hat."
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].text
+msgid "Rebuild the depot to level 3"
+msgstr "Bau das Depot auf Stufe 3 aus"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].short
+msgid "Depot to level 3"
+msgstr "Depot auf Stufe 3"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].desc
+msgid "Workbench, Upgrades tab. The spring can water a real depot."
+msgstr "Werkbank, Tab „Upgrades“. Die Quelle kann ein richtiges Depot versorgen."
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].lines
+msgid "There is water on Ochre now. The depot can grow with it."
+msgstr "Auf Ochre gibt es jetzt Wasser. Das Depot kann mitwachsen."
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].text
+msgid "Clean 5% of Ochre"
+msgstr "Säubere 5 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].short
+msgid "Ochre to 5%"
+msgstr "Ochre zu 5 %"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].desc
+msgid "Clean marked hexes near any base. Your crews help too."
+msgstr "Säubere markierte Hexfelder nahe einer beliebigen Basis. Deine Teams helfen mit."
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].lines
+msgid "The wind used to carry dust across the whole pit. Today it carried a seed."
+msgstr "Früher trug der Wind Staub durch die ganze Grube. Heute trug er einen Samen."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].text
+msgid "Run 3 Sand Sifters"
+msgstr "Setze 3 Sand Sifter ein"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].short
+msgid "3 Sand Sifters"
+msgstr "3 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
+msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+msgstr "In der Bot-Bucht. Sifter räumen den Sand rund um die Spiegel weg."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].lines
+msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+msgstr "Die Spiegel stehen knietief im Sand. Sifter räumen ihn weg, ohne einen Kratzer zu machen."
+
 #: data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 10% of Ochre"
-msgstr "Säubere 10 % von Ochre"
+msgid "Clean 8% of Ochre"
+msgstr "Säubere 8 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_power].short
+msgid "Ochre to 8%"
+msgstr "Ochre auf 8 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].desc
 msgid "Fly to new bases. Each one you wake cleans while you’re away."
 msgstr "Flieg zu neuen Basen. Jede geweckte Basis räumt in deiner Abwesenheit auf."
 
 #: data/planets/ochre/route.json:objectives[ochre_power].lines
-msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
-msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
+msgid "Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank."
+msgstr "Wind und zwei Sonnen, Lumi. Das ist die ganze Energie von Ochre. Jetzt brauchen wir einen vollen Tank."
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].text
+msgid "Rebuild the depot to level 4"
+msgstr "Bau das Depot auf Stufe 4 aus"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].short
+msgid "Depot to level 4"
+msgstr "Depot auf Stufe 4"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].desc
+msgid "Workbench, Upgrades tab. Sun panels for the depot's roof."
+msgstr "Werkbank, Tab „Upgrades“. Solarpaneele für das Dach des Depots."
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].lines
+msgid "The mirrors have light to spare. Give the depot a roof that makes power."
+msgstr "Die Spiegel haben Licht übrig. Gib dem Depot ein Dach, das Strom macht."
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].text
+msgid "Clean 11% of Ochre"
+msgstr "Säubere 11 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].short
+msgid "Ochre to 11%"
+msgstr "Ochre auf 11 %"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].desc
+msgid "Clean marked hexes near any base. Every crew counts."
+msgstr "Säubere markierte Hexfelder nahe einer beliebigen Basis. Jedes Team zählt."
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].lines
+msgid "OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi."
+msgstr "Der Treibstoff von OH-7 ist an Bord, und die Zellen laden. Jetzt der Staub, Lumi."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].text
+msgid "Run 5 Sand Sifters"
+msgstr "Setze 5 Sand Sifter ein"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].short
+msgid "5 Sand Sifters"
+msgstr "5 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].desc
+msgid "At the Bot Bay. The dunes between the bases are theirs."
+msgstr "In der Bot-Bucht. Die Dünen zwischen den Basen sind ihr Revier."
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].lines
+msgid "The stack is lit, and the dunes round it are loose. Five drums could keep up."
+msgstr "Der Schlot brennt, und die Dünen ringsum sind locker. Fünf Trommeln könnten das schaffen."
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].text
 msgid "Clean 15% of Ochre"
 msgstr "Säubere 15 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].short
+msgid "Ochre to 15%"
+msgstr "Ochre zu 15 %"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
@@ -21952,6 +22313,154 @@ msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
 #: data/planets/ochre/route.json:objectives[ochre_exit].lines
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
 msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
+
+#: data/planets/ochre/route.json:goals[ochre_pct_20].text
+msgid "Clean 20% of Ochre"
+msgstr "Säubere 20 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_20].short
+msgid "Ochre to 20%"
+msgstr "Ochre zu 20 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
+msgstr "Säubere 25 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
+msgstr "Ochre zu 25 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_30].text
+msgid "Clean 30% of Ochre"
+msgstr "Säubere 30 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_30].short
+msgid "Ochre to 30%"
+msgstr "Ochre zu 30 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].text
+msgid "Clean 35% of Ochre"
+msgstr "Säubere 35 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].short
+msgid "Ochre to 35%"
+msgstr "Ochre zu 35 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_40].text
+msgid "Clean 40% of Ochre"
+msgstr "Säubere 40 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_40].short
+msgid "Ochre to 40%"
+msgstr "Ochre zu 40 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_45].text
+msgid "Clean 45% of Ochre"
+msgstr "Säubere 45 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_45].short
+msgid "Ochre to 45%"
+msgstr "Ochre zu 45 %"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].text
+msgid "Find a CD on Ochre"
+msgstr "Finde eine CD auf Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_50].text
+msgid "Clean 50% of Ochre"
+msgstr "Säubere 50 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_50].short
+msgid "Ochre to 50%"
+msgstr "Ochre zu 50 %"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].text
+msgid "Rebuild the depot to level 5"
+msgstr "Bau das Depot auf Stufe 5 aus"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].short
+msgid "Depot to level 5"
+msgstr "Depot auf Stufe 5"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_55].text
+msgid "Clean 55% of Ochre"
+msgstr "Säubere 55 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_55].short
+msgid "Ochre to 55%"
+msgstr "Ochre zu 55 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].text
+msgid "Clean 60% of Ochre"
+msgstr "Säubere 60 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].short
+msgid "Ochre to 60%"
+msgstr "Ochre zu 60 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_65].text
+msgid "Clean 65% of Ochre"
+msgstr "Säubere 65 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_65].short
+msgid "Ochre to 65%"
+msgstr "Ochre zu 65 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].text
+msgid "Clean 70% of Ochre"
+msgstr "Säubere 70 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].short
+msgid "Ochre to 70%"
+msgstr "Ochre zu 70 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_75].text
+msgid "Clean 75% of Ochre"
+msgstr "Säubere 75 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_75].short
+msgid "Ochre to 75%"
+msgstr "Ochre zu 75 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].text
+msgid "Clean 80% of Ochre"
+msgstr "Säubere 80 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].short
+msgid "Ochre to 80%"
+msgstr "Ochre zu 80 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_85].text
+msgid "Clean 85% of Ochre"
+msgstr "Säubere 85 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_85].short
+msgid "Ochre to 85%"
+msgstr "Ochre zu 85 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].text
+msgid "Clean 90% of Ochre"
+msgstr "Säubere 90 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].short
+msgid "Ochre to 90%"
+msgstr "Ochre zu 90 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_95].text
+msgid "Clean 95% of Ochre"
+msgstr "Säubere 95 % von Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_95].short
+msgid "Ochre to 95%"
+msgstr "Ochre zu 95 %"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].text
+msgid "Clean all of Ochre"
+msgstr "Säubere ganz Ochre"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].short
+msgid "Ochre to 100%"
+msgstr "Ochre zu 100 %"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
@@ -22348,6 +22857,15 @@ msgstr "Säubere 30 % von Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30 %"
+
+#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
+#~ msgstr "Der Laster hat Treibstoff für unseren letzten Flug. Weck ihn, dann bringen Ballen auf ganz Ochre mehr."
+
+#~ msgid "Clean 10% of Ochre"
+#~ msgstr "Säubere 10 % von Ochre"
+
+#~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
+#~ msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
 
 #~ msgid "At the workbench, choose Bot Bay in the Build tab."
 #~ msgstr "Wähle an der Werkbank unter „Bauen“ die Bot-Bucht."
@@ -22796,9 +23314,6 @@ msgstr "Tidewell auf 30 %"
 
 #~ msgid "Twenty hexes next. The haze over your town is thinner already."
 #~ msgstr "Als Nächstes zwanzig Hexfelder. Der Dunst über deiner Stadt ist schon dünner."
-
-#~ msgid "Clean 25% of Ochre"
-#~ msgstr "Säubere 25 % von Ochre"
 
 #~ msgid "Plans for the base press and Lumi’s Auto Bale. Fit it at Chest Size 6."
 #~ msgstr "Pläne für die Basispresse und Lumis Auto-Ballen. Ab Brustfachgröße 6 einbauen."

@@ -26,6 +26,18 @@ static func _path_angle(a: float) -> float:
 static var _mats: Dictionary = {}
 ## Footprints to keep palms and scrap off (hero buildings, the silo, the dome): [Vector2 xz, radius].
 static var _avoid: Array = []
+## The terrain material of the site being built (the bench wall and other ground-like parts share it).
+static var _tmat: ShaderMaterial
+## How much of the usual planting the site being built gets (the glass flats and the slag stay sparse).
+static var _green: float = 1.0
+## Palms in the usual planting (the glass flats keep to low desert plants).
+static var _palms: bool = true
+## The ground patch of the site being built (its vertices, ring by ring along each spoke), so
+## tracks, slabs and rails can lie on the drifts instead of cutting through them: ground_y().
+static var _gv := PackedVector3Array()
+static var _g_rings: int = 0
+static var _g_spokes: int = 0
+static var _g_radius: float = 1.0
 
 
 static func build(id: String, root: Node3D, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
@@ -47,6 +59,11 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	tmat.set_shader_parameter("local_up", frame.basis.y.normalized())
 	tmat.set_shader_parameter("local_origin", frame.origin)
 	_avoid.clear()
+	_tmat = tmat
+	_green = {"glass": 0.36, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
+	_palms = variant != "glass"
+	_gv = PackedVector3Array()
+	ground_look(tmat, id, variant, st, r)
 	if start:
 		site.set_meta("keep_clear", Museum.ground("ochre"))  # built later: no boulder or crate on its floor
 	var lm: Dictionary = {}
@@ -61,8 +78,9 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 				lm = OchreHubs.truck_stop(site, st, r, rng)
 			else:
 				_toppled(site, st, r, rng)
-				lm = {"pos": Vector3(9.0, 0, 13.0), "top": Vector3(-6.0, 12.0, 2.0)}
-			_scatter(site, 46.0, 4.0 if variant != "truck" else 15.0, st, r, rng, 1100)
+				var wa: Vector3 = site.get_meta("wheel_at", Vector3(30.0, 10.0, 0.0))
+				lm = {"pos": Vector3(wa.x - 9.0, 0, wa.z + 13.5), "top": Vector3(wa.x, wa.y + 10.5, wa.z)}
+			_scatter(site, 46.0, 13.0 if variant != "truck" else 15.0, st, r, rng, 1100)
 		"pit_fragment":
 			_pit(site, tmat, st, r, rng)
 		"oasis":
@@ -71,9 +89,38 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 			_scatter(site, 38.0, 17.0, st, r, rng, 800)
 		_:
 			push_warning("OchreSites: unknown site %s" % id)
+	if st == 2 or st == 3:
+		_clean_repaired(site)
 	if not lm.is_empty():
 		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
 	return site
+
+
+## Each base's own ground, so two bases built from one prefab do not share a floor: Bench Cut
+## stands on the pit's red gravel, Mirror Field on a pale salt floor, Slag Dunes on dark clinker,
+## Sun-Glass Flats on sheets of fused glass with no crops, the truck stop on oil-darkened sand.
+static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: int, restore: float) -> void:
+	match variant:
+		"bench":
+			m.set_shader_parameter("ground_tint", Vector3(1.0, 0.8, 0.7))
+		"mirrors":
+			m.set_shader_parameter("salt_floor", 0.8)
+			m.set_shader_parameter("c_salt", Vector3(0.66, 0.6, 0.5))
+		"slag":
+			m.set_shader_parameter("slag_amt", lerpf(0.95, 0.55, restore) if stage <= 3 else 0.5)
+		"glass":
+			# Ruined: sheets of dull glass in a salt crust. Cleaned: the crust gives way to pale
+			# swept ground (never the pit's red gravel), the sheets stay.
+			m.set_shader_parameter("glass_amt", lerpf(0.8, 0.42, clampf(restore * 1.6, 0.0, 1.0)))
+			m.set_shader_parameter("crop_amt", 0.0)
+			m.set_shader_parameter("salt_floor", clampf(restore * 1.6, 0.0, 1.0))
+			m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62).lerp(Vector3(0.86, 0.74, 0.58), clampf(restore * 1.6, 0.0, 1.0)))
+			m.set_shader_parameter("ground_tint", Vector3(1.0, 1.0, 1.0).lerp(Vector3(1.06, 1.0, 0.92), restore))
+		"truck":
+			m.set_shader_parameter("ground_tint", Vector3(0.9, 0.86, 0.82))
+		_:
+			if id == "toppled_excavator":
+				m.set_shader_parameter("ground_tint", Vector3(1.0, 0.9, 0.82))
 
 
 # --- Materials (static, shared by every site) -------------------------------------------------------
@@ -174,6 +221,49 @@ static func mat(key: String) -> Material:
 			m = sail_mat(_pal("cream", Color(0.9, 0.8, 0.62)).lightened(0.25), 0.0, 0.0, 0.0)
 		"rubber":
 			m = Mats.rubber()
+		"ballast":  # the rail bed: crushed red stone
+			var bl: StandardMaterial3D = AssetLib.pbr_material("red_laterite_soil_stones", 0.45, Color(0.62, 0.5, 0.44), true)
+			bl.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = bl
+		"apron":  # poured concrete laid on the sand: the truck stop's forecourt, the depot's loading strip
+			var ap: StandardMaterial3D = AssetLib.pbr_material("dirty_concrete", 0.16, Color(0.66, 0.6, 0.54), true)
+			ap.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = ap
+		"stack_brick":
+			var sb: StandardMaterial3D = (AssetLib.pbr_material("red_brick", 0.45, Color(0.5, 0.33, 0.28), true) as StandardMaterial3D).duplicate()
+			m = sb
+		"mirror":
+			var mr := StandardMaterial3D.new()
+			mr.albedo_color = Color(0.82, 0.9, 0.96)
+			mr.metallic = 1.0
+			mr.roughness = 0.06
+			mr.metallic_specular = 0.9
+			mr.emission_enabled = true
+			mr.emission = _pal("line", Color(0.78, 0.94, 1.0))
+			mr.emission_energy_multiplier = 0.12
+			m = mr
+		"mirror_dusty":
+			var md := StandardMaterial3D.new()
+			md.albedo_color = Color(0.52, 0.42, 0.32)
+			md.albedo_texture = AssetLib.tex("sand_01", "diff")
+			md.uv1_triplanar = true
+			md.uv1_scale = Vector3.ONE * 0.5
+			md.metallic = 0.25
+			md.roughness = 0.7
+			m = md
+		"glass_lake":
+			var gk := StandardMaterial3D.new()
+			gk.albedo_color = Color(0.16, 0.42, 0.37)
+			gk.albedo_texture = AssetLib.tex("mud_cracked_dry_03", "diff")
+			gk.uv1_triplanar = true
+			gk.uv1_scale = Vector3.ONE * 0.12
+			gk.metallic = 0.35
+			gk.roughness = 0.07
+			gk.metallic_specular = 0.9
+			gk.emission_enabled = true
+			gk.emission = Color(0.1, 0.3, 0.26)
+			gk.emission_energy_multiplier = 0.2
+			m = gk
 		"water":
 			var wm := ShaderMaterial.new()
 			wm.shader = preload("res://planet/planets/ochre/ochre_water.gdshader")
@@ -225,6 +315,10 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: int = 26
 	var spokes: int = 72
+	_gv = PackedVector3Array()
+	_g_rings = rings
+	_g_spokes = spokes
+	_g_radius = radius
 	for j: int in spokes + 1:
 		var a: float = TAU * float(j % spokes) / spokes
 		var bank := smoothstep(0.10, 0.24, _path_angle(a)) if in_mine > 0.5 else 1.0
@@ -238,6 +332,7 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
 			st.add_vertex(p)
+			_gv.append(p)
 	for j: int in spokes:
 		for i: int in rings:
 			var a0: int = j * (rings + 1) + i
@@ -250,6 +345,204 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	mi.mesh = st.commit()
 	mi.material_override = tmat
 	site.add_child(mi)
+
+
+## The height of the site's ground patch at a site-local (x, z): the same triangles the patch
+## draws, so anything laid at this height lies on the sand. 0 where there is no patch.
+static func ground_y(x: float, z: float) -> float:
+	if _gv.is_empty():
+		return 0.0
+	var a: float = fposmod(atan2(z, x), TAU)
+	var j: int = mini(int(a / TAU * _g_spokes), _g_spokes - 1)
+	var w: int = _g_rings + 1
+	var i0: int = int(Vector2(x, z).length() / _g_radius * _g_rings)
+	var from := Vector3(x, 60.0, z)
+	for i: int in range(maxi(i0 - 4, 0), mini(i0 + 5, _g_rings)):
+		var a0: Vector3 = _gv[j * w + i]
+		var a1: Vector3 = _gv[j * w + i + 1]
+		var b0: Vector3 = _gv[(j + 1) * w + i]
+		var b1: Vector3 = _gv[(j + 1) * w + i + 1]
+		var hit: Variant = Geometry3D.ray_intersects_triangle(from, Vector3.DOWN, a0, a1, b0)
+		if hit == null:
+			hit = Geometry3D.ray_intersects_triangle(from, Vector3.DOWN, b0, a1, b1)
+		if hit != null:
+			return (hit as Vector3).y
+	return _gv[j * w + clampi(i0, 0, _g_rings)].y
+
+
+## Marks on the ground (tyre ruts, oil, slab joints): thin, see-through, tinted by vertex colour,
+## one draw call a site. They follow the ground and never collide.
+static func marks_mat() -> StandardMaterial3D:
+	if _mats.has("marks"):
+		return _mats["marks"]
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.9
+	m.metallic_specular = 0.2
+	m.render_priority = 1
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_mats["marks"] = m
+	return m
+
+
+static func marks_begin() -> SurfaceTool:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return st
+
+
+## A ribbon on the ground along `pts` (site-local x, z), `half` wide each side, fading in and out
+## over `fade` metres at its ends. `lift` keeps it clear of the sand.
+static func mark_ribbon(st: SurfaceTool, pts: PackedVector2Array, half: float, col: Color, fade: float = 3.0, lift: float = 0.05) -> void:
+	var fine := PackedVector2Array()
+	for k: int in pts.size() - 1:
+		var n: int = maxi(1, int(ceil(pts[k].distance_to(pts[k + 1]) / 0.8)))
+		for s: int in n:
+			fine.append(pts[k].lerp(pts[k + 1], float(s) / n))
+	fine.append(pts[pts.size() - 1])
+	var total: float = 0.0
+	for k: int in fine.size() - 1:
+		total += fine[k].distance_to(fine[k + 1])
+	var run: float = 0.0
+	var prev: Array = []
+	for k: int in fine.size():
+		var dir: Vector2 = (fine[mini(k + 1, fine.size() - 1)] - fine[maxi(k - 1, 0)]).normalized()
+		var side := Vector2(-dir.y, dir.x) * half
+		if k > 0:
+			run += fine[k].distance_to(fine[k - 1])
+		var al: float = col.a * clampf(minf(run, total - run) / maxf(fade, 0.01), 0.0, 1.0) if fade > 0.0 else col.a
+		var l2: Vector2 = fine[k] + side
+		var r2: Vector2 = fine[k] - side
+		var cur: Array = [Vector3(l2.x, ground_y(l2.x, l2.y) + lift, l2.y), Vector3(r2.x, ground_y(r2.x, r2.y) + lift, r2.y), Color(col.r, col.g, col.b, al)]
+		if k > 0:
+			_mark_quad(st, prev[0], prev[1], cur[1], cur[0], prev[2], cur[2])
+		prev = cur
+
+
+## A blot on the ground (an oil stain, a scorch): a ragged disc, darkest in the middle.
+static func mark_blot(st: SurfaceTool, at: Vector2, radius: float, col: Color, seed_v: int, lift: float = 0.045) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var c := Vector3(at.x, ground_y(at.x, at.y) + lift, at.y)
+	var n: int = 11
+	var rim: Array[Vector3] = []
+	for k: int in n:
+		var a: float = TAU * k / n
+		var r: float = radius * rng.randf_range(0.68, 1.15)
+		var q := at + Vector2(cos(a), sin(a)) * r
+		rim.append(Vector3(q.x, ground_y(q.x, q.y) + lift, q.y))
+	var edge := Color(col.r, col.g, col.b, 0.0)
+	for k: int in n:
+		var p0: Vector3 = rim[k]
+		var p1: Vector3 = rim[(k + 1) % n]
+		var m0: Vector3 = c.lerp(p0, 0.55)
+		var m1: Vector3 = c.lerp(p1, 0.55)
+		_tri_up(st, c, m1, m0, col, col, col)
+		_tri_up(st, m0, m1, p1, col, col, edge)
+		_tri_up(st, m0, p1, p0, col, edge, edge)
+
+
+static func _mark_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, col0: Color, col1: Color) -> void:
+	# a, b on the earlier edge (left, right), c, d on the later one (right, left).
+	_tri_up(st, a, d, c, col0, col1, col1)
+	_tri_up(st, a, c, b, col0, col1, col0)
+
+
+## One triangle facing up whatever order its corners come in (front faces wind clockwise from above).
+static func _tri_up(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Color, cc: Color) -> void:
+	var flip: bool = (b - a).cross(c - a).y > 0.0
+	for v: Array in ([[a, ca], [c, cc], [b, cb]] if flip else [[a, ca], [b, cb], [c, cc]]):
+		st.set_color(v[1])
+		st.set_normal(Vector3.UP)
+		st.add_vertex(v[0])
+
+
+static func marks_commit(site: Node3D, st: SurfaceTool, name_: String = "GroundMarks") -> void:
+	var mesh: ArrayMesh = st.commit()
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = name_
+	mi.mesh = mesh
+	mi.material_override = marks_mat()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 320.0
+	mi.set_meta("no_collide", true)
+	site.add_child(mi)
+
+
+## A paved apron on the ground: a grid of cells `cell` metres wide over the rectangle `half` in the
+## frame `t`, each lying on the sand (so it never floats over a drift) and skipped where `keep`
+## says no. Drawn with `m`; too thin to collide.
+static func apron(site: Node3D, t: Transform3D, half: Vector2, cell: float, m: Material, keep: Callable = Callable(), lift: float = 0.035) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx: int = int(ceil(half.x * 2.0 / cell))
+	var nz: int = int(ceil(half.y * 2.0 / cell))
+	var at := func(ix: int, iz: int) -> Vector3:
+		var p: Vector3 = t * Vector3(-half.x + half.x * 2.0 * ix / nx, 0, -half.y + half.y * 2.0 * iz / nz)
+		return Vector3(p.x, ground_y(p.x, p.z) + lift, p.z)
+	for ix: int in nx:
+		for iz: int in nz:
+			if keep.is_valid() and not bool(keep.call(ix, iz, nx, nz)):
+				continue
+			var a: Vector3 = at.call(ix, iz)
+			var b: Vector3 = at.call(ix + 1, iz)
+			var c: Vector3 = at.call(ix + 1, iz + 1)
+			var d: Vector3 = at.call(ix, iz + 1)
+			_tri_up(st, a, b, c, Color.WHITE, Color.WHITE, Color.WHITE)
+			_tri_up(st, a, c, d, Color.WHITE, Color.WHITE, Color.WHITE)
+	var mesh: ArrayMesh = st.commit()
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = "Apron"
+	mi.mesh = mesh
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 700.0
+	mi.set_meta("no_collide", true)
+	site.add_child(mi)
+
+
+## Stage 2-3 ("repaired") reads cleaner than ruined: the art kit's repaired wear is half rust,
+## which on Ochre's pale paint looked as bad as the ruin. Every kit surface of a repaired site
+## gets a twin of its material with the rust, grime and streaks turned well down (patched and
+## dusty, not corroded). Twins are shared, so surfaces still batch.
+static func _clean_repaired(site: Node3D) -> void:
+	for n: Node in site.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null:
+			continue
+		for s: int in mi.mesh.get_surface_count():
+			var m: Material = mi.get_surface_override_material(s)
+			if m == null and mi.material_override == null:
+				m = mi.mesh.surface_get_material(s)
+			var twin: Material = _clean_twin(m)
+			if twin:
+				mi.set_surface_override_material(s, twin)
+
+
+static func _clean_twin(m: Material) -> Material:
+	var sm: ShaderMaterial = m as ShaderMaterial
+	if sm == null or sm.shader != KitMat.SHADER or sm.resource_name.begins_with("rusty"):
+		return null
+	var key: String = "clean:%d" % sm.get_instance_id()
+	if _mats.has(key):
+		return _mats[key]
+	var rust: Variant = sm.get_shader_parameter("rust")
+	if rust == null or float(rust) < 0.25 or float(rust) > 0.6:
+		_mats[key] = null
+		return null
+	var c: ShaderMaterial = sm.duplicate()
+	for pair: Array in [["rust", 0.26], ["grime", 0.55], ["streaks", 0.36], ["patch_wear", 0.3], ["edge_wear", 0.7], ["dust", 0.7], ["fade", 0.6]]:
+		var v: Variant = sm.get_shader_parameter(pair[0])
+		if v != null:
+			c.set_shader_parameter(pair[0], float(v) * float(pair[1]))
+	_mats[key] = c
+	return c
+
 
 
 ## Junk, scrap and boulders over the whole patch (fully trashed at restoration 0, clearing as it
@@ -284,6 +577,8 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 		var yaw := rng.randf() * TAU
 		if site.has_meta("terrace_gates") and _path_angle(a) * d < 2.0 + s:
 			continue
+		if _avoided(Vector2(cos(a) * d, sin(a) * d)):
+			continue  # no boulder in a building, on a lane or on the rails
 		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -s * 0.15, sin(a) * d)))
 	for k: int in 3:
 		_mm(site, OchreProps.boulder(k + 1), rocks[k], 500.0, true, _pal(["ochre", "terracotta", "cream"][k], Color(0.8, 0.5, 0.3)).lerp(Color(0.8, 0.6, 0.42), 0.25))
@@ -304,13 +599,13 @@ static func _plants(site: Node3D, radius: float, clear_r: float, restore: float,
 	var lists: Array = []
 	for k: Array in kinds:
 		lists.append([])
-	var n: int = int(70.0 * restore)
+	var n: int = int(70.0 * restore * _green)
 	for i: int in n:
 		var a: float = rng.randf() * TAU
 		var d: float = lerpf(clear_r + 1.0, radius * 0.95, sqrt(rng.randf()))
 		if _avoided(Vector2(cos(a) * d, sin(a) * d)):
 			continue
-		var r: float = rng.randf()
+		var r: float = rng.randf() if _palms else rng.randf_range(0.23, 1.0)
 		var k: int = 0
 		var acc: float = 0.0
 		for j: int in kinds.size():
@@ -540,18 +835,19 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	match variant:
 		"mirrors":
 			lm = OchreHubs.mirror_field(site, b, stage)
-		"bench", "slag":
-			lm = OchreHubs.kit_landmark(site, "windpump" if variant == "bench" else "smokestack", Vector3(19.0, 0, -13.0), stage, 4100 + hash(variant) % 97)
-			_avoid.append([Vector2(19.0, -13.0), 8.0])
-			if variant == "bench":
-				OchreHubs.bench_wall(site, b, stage, _rng)
-			else:
-				OchreHubs.slag_heaps(site, stage, _rng)
+		"bench":
+			lm = OchreHubs.bench_wall(site, stage, _rng)
+		"slag":
+			var sp := Vector3(19.0, 0, -13.0)
+			lm = OchreLandmarks.smelter_stack(site, sp, atan2(-sp.x, -sp.z), stage)
+			_avoid.append([Vector2(sp.x, sp.z), 13.0])
+			OchreHubs.slag_heaps(site, stage, _rng)
 		_:
 			if start:
 				ore_silo(b, KitMesh.xf(Vector3(17.0, 0, -18.0), Vector3(0, 180, 0)), stage)
 				_avoid.append([Vector2(17.0, -18.0), 7.0])
 				lm = {"pos": Vector3(15.5, 0, -12.0), "top": Vector3(17.0, 19.5, -18.0)}
+				OchreHubs.depot_works(site, b, stage)
 			else:
 				ore_silo(b, KitMesh.xf(Vector3(19.0, 0, -12.0)), stage)
 				_avoid.append([Vector2(19.0, -12.0), 7.0])
@@ -565,7 +861,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	for k: int in 5:
 		KitProps.barrel(b, KitMesh.xf(Vector3(-13.5 + k * 0.75, 0, bz)), "paint:barrel", stage <= 1 and k % 2 == 1)
 	if not start:  # the start yard has its own corner lamps (lamps_0..3)
-		for p: Vector3 in [Vector3(-14.5, 0, 11.5), Vector3(14.5, 0, -11.0), Vector3(14.0, 0, 11.5)]:
+		for p: Vector3 in [Vector3(-14.5, 0, 11.5), Vector3(14.5, 0, -11.0) if variant == "" else Vector3(-14.5, 0, -11.0), Vector3(14.0, 0, 11.5)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
 	var hz: float = 12.6 if not start else 14.2
 	for k: int in 6:
@@ -575,7 +871,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	if stage >= 4:
 		for k: int in 4:
 			KitProps.planter(b, KitMesh.xf(Vector3(-9.0 + k * 3.0, 0, 11.0 if not start else 15.5)), 2.2, st)
-		if variant != "mirrors":
+		if variant == "" or variant == "bench":
 			for k: int in 6:
 				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0, 0, -2.0 + k * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 1.2)
 		if not start:
@@ -585,23 +881,40 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	# Every depot has the same pad and step-off. Keep the camera lane clear even before repair.
 	var t1 := Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
 	var t2 := Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0)) if start else Transform3D(Basis(Vector3.UP, -1.59), Vector3(-7.0, 0.0, -21.0))
+	# The depot keeps both haul trucks; the other bases have one each, or none among the mirrors,
+	# so their own landmark is what the eye finds.
+	var parked: bool = variant == "" or variant == "slag"
+	var wrecked: bool = stage <= 3 and (variant == "" or variant == "bench")
 	var tb := OchreProps.Batch.new()
-	OchreSites.truck(tb, t1, _paint(stage), stage <= 1)
-	if stage <= 3:
+	if parked:
+		OchreSites.truck(tb, t1, _paint(stage), stage <= 1)
+	if wrecked:
 		# The chassis runs along X. Roll onto the intact wheels and sink the hubs into the dust.
 		var wreck := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 2.85, 0))
 		OchreSites.truck(tb, t2 * wreck if stage <= 1 else t2, _paint(stage), stage <= 1)
 	tb.flush(site, true, 700.0)
-	OchreExcavator.truck_detail(site, t1, kit_state(stage), 1)
-	if stage <= 3 and stage >= 2:
+	if parked:
+		OchreExcavator.truck_detail(site, t1, kit_state(stage), 1)
+	if wrecked and stage >= 2:
 		OchreExcavator.truck_detail(site, t2, kit_state(stage), 2)
-	# Hub builds.
+	# Hub builds (stage 2+). Each base gets the buildings its work needs, not one fixed set.
 	if stage >= 2:
-		_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
-		_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
-		if variant == "" or start:
-			_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
-		_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
+		match variant:
+			"bench":  # a field office, and a greenhouse for the bench farms
+				_kb(site, "module_medium", Vector3(-20.0, 0, -15.0), 15.0, stage, 51, 1.3)
+				_kb(site, "greenhouse", Vector3(21.0, 0, 15.0), -100.0, stage, 52)
+			"mirrors":  # the control room and the power house
+				_kb(site, "module_large", Vector3(-20.0, 0, -15.0), 15.0, stage, 51, 1.4)
+				_kb(site, "machine_housing", Vector3(-21.0, 0, 15.0), 70.0, stage, 53, 1.25)
+			"slag":  # the smelter office, the casting shed, the quench tanks
+				_kb(site, "module_medium", Vector3(-21.0, 0, -14.0), 15.0, stage, 51, 1.3)
+				_kb(site, "hangar", Vector3(20.0, 0, 15.0), -100.0, stage, 52)
+				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0), 70.0, stage, 54)
+			_:
+				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
+				_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
+				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
+				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
 	return lm
 
 
@@ -661,16 +974,15 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var fut := Node3D.new()
 	fut.visible = stage >= 4
 	site.add_child(fut)
-	var xf := Transform3D(Basis(Vector3.UP, 0.3) * Basis.from_scale(Vector3.ONE * 0.9), Vector3(-6.0, -0.3, 2.0))
-	_avoid.append([Vector2(-6.0, 2.0), 16.0])
-	OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
-	for n: Node in site.find_children("WheelFuture", "Node3D", true, false):
-		(n as Node3D).visible = stage >= 4
-	# Ground scars: dark gouges where the boom slid.
-	var g := OchreProps.Batch.new()
-	for k: int in 3:
-		g.box(Vector3(10.0 + k * 3.0, 0.02, 10.0 + k * 1.5), Vector3(14.0, 0.06, 1.6), mat("dark"), Basis(Vector3.UP, 0.2))
-	g.flush(site, false, 300.0)
+	# The machine lies along the north side, clear of the landing pad and the yard's own spots in
+	# the middle (it used to sit on them: the door spot was cut off).
+	var xf := Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(0.0, -0.3, -25.0))
+	_avoid.append([Vector2(0.0, -25.0), 16.0])
+	var ex: Dictionary = OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
+	site.set_meta("wheel_at", ex.get("wheel_at", Vector3(30.0, 10.0, 0.0)))
+	if stage <= 1:
+		var wa: Vector3 = site.get_meta("wheel_at")
+		OchreLandmarks.drifts(site, Vector3(wa.x, 0, wa.z), 5.5, 7, 311, 3.4)
 	# Kit dressing: a cordon round the wreck, salvage clutter, a salvage hut and lamps once
 	# the site is worked, planters at the futuristic stage.
 	var st: String = kit_state(stage)
@@ -680,15 +992,15 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 		var p := Vector3(cos(a) * 34.0, 0, sin(a) * 30.0)
 		var tilt: float = (_rng.randf_range(-35.0, 35.0) if stage <= 1 and k % 3 == 0 else 0.0)
 		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
-	KitProps.crate_stack(b, KitMesh.xf(Vector3(18.0, 0, -14.0), Vector3(0, 30, 0)), 5, st)
+	KitProps.crate_stack(b, KitMesh.xf(Vector3(16.0, 0, -5.0), Vector3(0, 30, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(Vector3(20.0 + k * 0.8, 0, -10.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
+		KitProps.barrel(b, KitMesh.xf(Vector3(18.0 + k * 0.8, 0, -1.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
 	if stage <= 1:
 		KitProps.debris(b, KitMesh.xf(Vector3(4.0, 0, 6.0)), 18.0, 50)
 	else:
 		for p: Vector3 in [Vector3(26.0, 0, -6.0), Vector3(-24.0, 0, 16.0), Vector3(6.0, 0, 27.0)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
-		_kb(site, "module_small", Vector3(24.0, 0, -20.0), -40.0, stage, 61)
+		_kb(site, "module_small", Vector3(-25.0, 0, 11.0), 60.0, stage, 61)
 	if stage >= 4:
 		for k: int in 5:
 			KitProps.planter(b, KitMesh.xf(Vector3(-14.0 + k * 3.0, 0, 22.0), Vector3(0, 10, 0)), 2.2, st)
@@ -860,7 +1172,10 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
 	wm.set_shader_parameter("clean", clampf(restore * 2.0, 0.0, 1.0) if stage >= 2 else 0.05)
 	pond.material_override = wm
-	site.add_child(pond)
+	if variant == "glass":  # Sun-Glass Flats: the pan is one sheet of fused glass, not water (OchreHubs.glass_works)
+		pond.free()
+	else:
+		site.add_child(pond)
 	var ost: String = kit_state(stage)
 	var okb := KitMesh.Builder.new(6100 + stage, KIT_PALETTE, ost)
 	# Rim stones and three low terrace rings of bevelled block walls (garden beds when restored).
@@ -879,8 +1194,8 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			if i in TERRACE_PATHS or i + 1 in TERRACE_PATHS or (i + k * 3) % 13 == 0:
 				openings.append(Vector2.from_angle(a) * r0)
 				continue
-			okb.box("concrete" if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
-			if restore > 0.3 and (i + k) % 2 == 0:
+			okb.box(("paint:#cdb994" if variant == "glass" else "concrete") if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
+			if restore > 0.3 and (i + k) % 2 == 0 and variant != "glass":
 				b.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(cos(a) * (r0 + 1.6), 0.45 + k * 0.5, sin(a) * (r0 + 1.6)), Vector3.ZERO, Vector3(1.3, 0.6, 1.3)), mat("leaf"))
 	# The projection follows these same gaps, including the second oasis.
 	site.set_meta("terrace_gates", openings)
@@ -889,6 +1204,8 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	for i: int in 4:
 		var a: float = TAU * i / 4.0 + 0.4 + rng.randf_range(-0.15, 0.15)
 		var p := Vector3(cos(a) * 13.2, 0, sin(a) * 13.2)
+		if variant == "glass":
+			continue
 		if restore < 0.15 or stage <= 1:
 			b.add(OchreProps.kcyl(0.2, 0.3, rng.randf_range(0.6, 2.6), 7), ProcMesh.xf(p + Vector3(0, 0.6, 0), Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))), mat("dark"))
 		else:
@@ -910,20 +1227,31 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	# the beds and planters when restored, lamps; scrap barrels in the dry pan while ruined.
 	var lm: Dictionary = {}
 	if variant == "glass":  # [planet-ochre] Sun-Glass Flats: the survey mast instead of the dome, glass shards in the pan
-		lm = OchreHubs.kit_landmark(site, "radio_mast", Vector3(-26.0, 0, 12.0), stage, 6177)
-		_avoid.append([Vector2(-26.0, 12.0), 9.0])
-		OchreHubs.glass_shards(site, stage, restore, rng)
+		var mp := Vector3(-27.0, 0, 13.0)
+		lm = OchreLandmarks.survey_mast(site, mp, atan2(-mp.x, -mp.z), stage)
+		_avoid.append([Vector2(mp.x, mp.z), 14.0])
+		# The kit builder's own dice decide where the pan's scrap lies below; the racks must not
+		# reshuffle it (the yard's build spots were laid out round that scrap).
+		var dice: int = okb.rng.state
+		OchreHubs.glass_works(site, okb, stage, restore, rng)
+		okb.rng.state = dice
 	else:
 		greenhouse(okb, KitMesh.xf(Vector3(-27.0, 0, 13.0), Vector3(0, 60, 0)) * Transform3D(Basis.from_scale(Vector3.ONE * 1.45), Vector3.ZERO), stage, site)  # the hero
 		_avoid.append([Vector2(-27.0, 13.0), 14.0])
 		lm = {"pos": Vector3(-17.5, 0, 6.5), "top": Vector3(-27.0, 13.5, 13.0)}
+		if stage <= 1:
+			OchreLandmarks.drifts(site, Vector3(-27.0, 0, 13.0), 11.5, 9, 611, 3.0)
+		elif stage >= 3:
+			# The spring runs: from the dome's wall down a stone flume into the pool.
+			var out := Vector3(27.0, 0, -13.0).normalized()
+			OchreLandmarks.flume(site, okb, Vector3(-27.0, 0, 13.0) + out * 11.3, out * -10.4, 2.3, 0.9)
 	if stage >= 2:
 		_kb(site, "module_small", Vector3(30.0, 0, -12.0), -110.0, stage, 81)
 		KitProps.tank(okb, KitMesh.xf(Vector3(25.0, 0, 2.0)), 1.6, 4.0, "paint:main", ost)
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 1.2
 			KitProps.lamp_post(okb, KitMesh.xf(Vector3(cos(a) * 32.0, 0, sin(a) * 32.0)), 4.5, ost)
-	if stage >= 4:
+	if stage >= 4 and variant != "glass":  # the flats have no beds to water
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 0.2
 			KitProps.pipe_run(okb, Transform3D.IDENTITY, PackedVector3Array([Vector3(25.0, 0.4, 2.0), Vector3(cos(a) * 22.0, 0.4, sin(a) * 22.0), Vector3(cos(a) * 12.5, 0.4, sin(a) * 12.5)]), 0.12, "paint:pipe")

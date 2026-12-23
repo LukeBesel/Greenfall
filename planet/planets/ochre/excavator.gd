@@ -161,7 +161,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 			var brk: Vector3 = PIVOT + Vector3(cos(deg_to_rad(-12.0)), sin(deg_to_rad(-12.0)), 0) * 14.0
 			_truss(bb, PIVOT, brk, 1.7, paint, steel, 1.55)
 			root = brk + Vector3(1.0, -1.5, 1.5)
-			tip = Vector3(root.x + 27.0, 1.6, root.z + 8.0)
+			tip = Vector3(root.x + 16.0, 1.6, root.z + 5.0)
 		_truss(bb, root, tip, 1.7, paint, steel, 1.2)
 		bb.box(tip + Vector3(-1.0, 0, 1.4), Vector3(4.0, 3.0, 1.2), steel)
 		if kind != "fallen":
@@ -172,23 +172,32 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		for mi: MeshInstance3D in bb.flush(nodes[g], true, 1600.0):
 			if mi.material_override == paint:
 				(out["paint"] as Array).append(mi)
-		var wheel := Node3D.new()
+		var woken: bool = str(mats.get("kit_state", "repaired")) != "broken"
+		var wheel: Node3D = OchreMotion.spinner(Vector3.BACK, -0.1) if kind == "fallen" and woken else Node3D.new()
 		wheel.name = "Wheel"
 		wheel.position = tip + Vector3(0, 0, 3.6)
 		if kind == "fallen":
-			wheel.position = tip + Vector3(3.0, 1.2, 4.0)
-			wheel.rotation = Vector3(deg_to_rad(84.0), deg_to_rad(10.0), 0.0)
-			# The teeth and planter rims extend beyond the ring. The two
-			# warning boards beside them stand another four metres out.
+			# The Fallen Wheel: the wheel did not fall flat. While the base is ruined it stands on
+			# its rim where the boom dropped it, a third of it under the sand, leaning. Woken, it
+			# hangs clear of the ground in a cradle of two A-frames and turns, about a minute a turn.
+			var lift: float = WHEEL_R + 3.1 if woken else WHEEL_R * 0.55
+			wheel.position = Vector3(tip.x + 4.5, lift, tip.z + 4.2)
+			wheel.rotation = Vector3.ZERO if woken else Vector3(deg_to_rad(-13.0), deg_to_rad(6.0), deg_to_rad(8.0))
+			out["wheel_at"] = xf * wheel.position
+			# The buckets reach past the rim; leave room for Lumi to pass beside them.
 			(groups[g] as Node3D).set_meta("guide_disc", {
-				"center": xf * wheel.position, "radius": (WHEEL_R + 2.25) * xf.basis.x.length() + 4.0})
+				"center": xf * Vector3(wheel.position.x, 0, wheel.position.z), "radius": (WHEEL_R + 2.25) * xf.basis.x.length() + 2.0})
+			if woken:
+				_cradle(nodes[g], wheel.position, mats)
 		(nodes[g] as Node3D).add_child(wheel)
-		_wheel(wheel, mats, kind == "fallen" or g == "ruin", rng)
+		_wheel(wheel, mats, (kind == "fallen" and not woken) or g == "ruin", rng)
+		if kind == "fallen" and woken:
+			for mi: Node in wheel.get_children():
+				mi.set_meta("no_collide", true)  # it turns: a still collider would not match it
+			(nodes[g] as Node3D).add_child(_wheel_block(wheel.position))
 		if g == "up":
 			(out["wheels"] as Array).append(wheel)
 			_wheel_future(wheel, mats, true)
-		if kind == "fallen":
-			_wheel_future(wheel, mats, false)
 	# Futuristic: wind-catcher tower, roof planters, vines along the raised boom.
 	var fb := OchreProps.Batch.new()
 	var terra: Material = mats["terra"]
@@ -215,6 +224,66 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 			fb.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(x - 1.4 + k * 1.4, y + 1.1, 4.4), Vector3.ZERO, Vector3(1.0, 0.8, 0.8)), mats["leaf"])
 	fb.flush(nodes["future"], true, 1200.0)
 	return out
+
+
+## The woken wheel's cradle: an A-frame each side of the wheel carrying the axle in a bearing
+## block, cross-tied at the feet, on concrete pads. Painted like the machine.
+static func _cradle(node: Node3D, hub: Vector3, mats: Dictionary) -> void:
+	var b := OchreProps.Batch.new()
+	for side: float in [-1.0, 1.0]:
+		var top: Vector3 = hub + Vector3(0, 0, side * 3.0)
+		for sx: float in [-1.0, 1.0]:
+			var foot := Vector3(hub.x + sx * 5.2, 0.5, hub.z + side * 4.4)
+			b.beam(foot, top, 0.7, mats["paint"])
+			b.box(Vector3(foot.x, 0.25, foot.z), Vector3(2.2, 1.0, 2.2), mats["concrete"])
+		b.beam(Vector3(hub.x - 5.2, 0.9, hub.z + side * 4.4), Vector3(hub.x + 5.2, 0.9, hub.z + side * 4.4), 0.4, mats["steel"])
+		b.beam(Vector3(hub.x - 2.6, WHEEL_R * 0.5 + 0.9, hub.z + side * 3.7), Vector3(hub.x + 2.6, WHEEL_R * 0.5 + 0.9, hub.z + side * 3.7), 0.35, mats["steel"])
+		b.box(top, Vector3(2.0, 2.0, 1.3), mats["steel"])
+		b.add(OchreProps.kcyl(0.75, 0.75, 1.6, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), top), mats["dark"])
+	b.add(OchreProps.kcyl(0.5, 0.5, 6.4, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), hub), mats["dark"])
+	b.flush(node, true, 1600.0)
+
+
+## What stops Lumi and the robots at the turning wheel (its own meshes turn, so they carry no
+## collider): a still slab the wheel's size and thickness, square below the axle so there is no
+## wedge to roll into under the rim, and a block over the cradle's feet and ties so nothing can
+## get in between the wheel and its frames. Solid from both sides; never drawn (no render layer).
+static func _wheel_block(hub: Vector3) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r: float = WHEEL_R + 2.3
+	var half: float = 1.9
+	var ring := PackedVector2Array([Vector2(hub.x + r, -1.5)])
+	for k: int in 13:
+		var a: float = PI * k / 12.0
+		ring.append(Vector2(hub.x + cos(a) * r, hub.y + sin(a) * r))
+	ring.append(Vector2(hub.x - r, -1.5))
+	var tri := func(a: Vector3, b: Vector3, c: Vector3) -> void:
+		for v: Vector3 in [a, b, c, a, c, b]:
+			st.add_vertex(v)
+	for k: int in ring.size():
+		var p: Vector2 = ring[k]
+		var q: Vector2 = ring[(k + 1) % ring.size()]
+		for sz: float in [-half, half]:
+			tri.call(Vector3(hub.x, hub.y, hub.z + sz), Vector3(p.x, p.y, hub.z + sz), Vector3(q.x, q.y, hub.z + sz))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z - half), Vector3(q.x, q.y, hub.z + half))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z + half), Vector3(p.x, p.y, hub.z + half))
+	# The block over the cradle's feet.
+	var lo := Vector3(hub.x - 6.5, -1.5, hub.z - 5.7)
+	var hi := Vector3(hub.x + 6.5, 1.5, hub.z + 5.7)
+	var c8: Array[Vector3] = []
+	for i: int in 8:
+		c8.append(Vector3(hi.x if i & 1 else lo.x, hi.y if i & 2 else lo.y, hi.z if i & 4 else lo.z))
+	for f: Array in [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]:
+		tri.call(c8[f[0]], c8[f[1]], c8[f[2]])
+		tri.call(c8[f[0]], c8[f[2]], c8[f[3]])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "WheelBlock"
+	mi.mesh = st.commit()
+	mi.layers = 0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 
 ## The wheel: two rims, spokes, a hub and the buckets (a few lost while ruined).

@@ -552,17 +552,40 @@ func _do_bench(p: Patch) -> bool:
 ## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
 ## first, when the card asks or at a far base (the bot does not fly back for a CD).
 func _do_find(p: Patch) -> bool:
-	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
+	if PlanetSteps.finds_here("treasures_found") < 0:
 		return false
 	var asked: String = _card_key()
+	# The find the card asks for lies at another base: fly there with the rocket, and home again after it.
+	var os2: OrbitSites = OrbitSites.of(world)
+	if os2 != null and os2.purpose != null and _hop_state == 0 and os2.rocket_unlocked() and _now() > _find_fly_t:
+		var to: int = PlanetSteps.find_site(asked) if asked in ["treasures_found", "cds_found"] else (0 if _find_trip else -1)
+		if to >= 0 and to != os2.purpose.site:
+			_find_fly_t = _now() + 15.0
+			_find_trip = to != 0
+			_focus_hex = -1
+			_target_piece = -1
+			print("[arc] %.1f min  flying to site %d for a find (card %s)" % [_now() / 60.0, to, asked])
+			os2.hop_to(to)
+			return true
+	if not p.carried.is_empty():
+		return false
 	for key: String in ["treasures_found", "cds_found"]:
 		var spot: Variant = PlanetSteps.find_spot(world, key)
 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
-			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+			var off: float = world.field.hex_center(h).distance_to(p.global_position)
+			if key == asked and off > 14.0:
+				_skip_hex.erase(h)  # skipped from afar (its pieces only load near Lumi): worth a look up close
+			if (key == asked or (_at_far() and off < 14.0)) and not _skip_hex.has(h) and not _far_given_up.has(h):
 				_focus_hex = h
+				if key == asked and off > 12.0 and float(_find_t.get(h, 0.0)) < 150.0:  # walk over first
+					_find_t[h] = float(_find_t.get(h, 0.0)) + _dt
+					_far_cells[h] = true
+					_set_task("find")
+					_go(p, world.field.hex_center(h), 3.0)
+					return true
 				_far_cells[h] = true  # kept by _far_focus too
 			continue
 		if key != asked and p.global_position.distance_to(spot) > 40.0:
@@ -577,6 +600,8 @@ func _do_find(p: Patch) -> bool:
 
 
 var _find_t: Dictionary = {}
+var _find_fly_t: float = 0.0
+var _find_trip: bool = false
 
 
 func _do_shard(p: Patch) -> bool:
