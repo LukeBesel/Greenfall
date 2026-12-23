@@ -12,10 +12,13 @@ signal closed
 const TABS: Array[String] = ["Basics", "Audio", "Graphics", "Controls", "Gameplay", "Accessibility"]  # l10n
 const ROW_W: float = 300.0
 const BIND_W: float = 190.0
+const CLEAR_W: float = 64.0
 const LIST_H: float = 510.0  # the list at full height
 const EDGE: float = 18.0  # clear space kept above and below the panel
 ## Seconds a rebind capture waits before giving up (pad-only players have no Esc).
 const CAPTURE_TIMEOUT: float = 8.0
+## Held this long while a slot waits, the controller's Back button cancels; a tap binds it.
+const HOLD_TO_CANCEL: float = 1.0
 const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.5]
 
 ## Darken whatever is behind the panel (off when the host already dims).
@@ -38,6 +41,16 @@ var _bind_warning: Label
 var _capture_action: String = ""
 var _capture_pad: bool = false
 var _capture_t: float = 0.0
+## Sticks and triggers that were already pushed when the slot began to wait: they bind nothing until let go.
+var _capture_held: Dictionary = {}
+var _back_down: InputEventJoypadButton
+var _back_t: float = 0.0
+## What the last binding changed besides itself, or why it was not possible.
+var _bind_says: String = ""
+## "More controls": built when unfolded, gone when folded.
+var _fold: VBoxContainer
+var _fold_button: Button
+var _fold_open: bool = false
 ## [ui2] The full tabs (everything but Basics) show once "More settings" is pressed.
 var _more: bool = false
 var _tabs_hint: Control
@@ -274,11 +287,11 @@ func _back_pressed() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_back_pressed()
 		get_viewport().set_input_as_handled()
-	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
-		var step: int = 1 if event.is_action_pressed("ui_tab_next") else -1
+	elif _more and (Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
+		var step: int = 1 if Settings.just_pressed(event, "ui_tab_next") else -1
 		var i: int = wrapi(_tab + step, 0, TABS.size())
 		_tab_buttons[i].button_pressed = true
 		_tab_buttons[i].grab_focus()
@@ -497,6 +510,9 @@ func _build_controls(p: VBoxContainer) -> void:
 		h.custom_minimum_size = Vector2(BIND_W, 0)
 		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		head.add_child(h)
+	var over_clear := Control.new()
+	over_clear.custom_minimum_size = Vector2(CLEAR_W, 0)
+	head.add_child(over_clear)
 	var hm := MarginContainer.new()
 	hm.add_theme_constant_override("margin_left", 8)
 	hm.add_theme_constant_override("margin_right", 8)
@@ -511,6 +527,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	reset.text = tr("Reset bindings")
 	reset.pressed.connect(func() -> void:
 		_end_capture()
+		_bind_says = ""
 		Settings.reset_bindings()
 		Settings.save_settings()
 		_refresh_bindings()
@@ -538,6 +555,36 @@ func _build_controls(p: VBoxContainer) -> void:
 	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
 		Settings.hold_to_scoop = i == 0)
 	AccessRows.holding(self, p)
+	_fold_button = _value_button()
+	_fold_button.pressed.connect(func() -> void:
+		_unfold(not _fold_open)
+		Audio.play("click", 1.0, -8.0))
+	_row(p, tr("More controls"), _fold_button, tr("Old keys, menus, robot orders and photo mode."))
+	_fold = VBoxContainer.new()
+	_fold.add_theme_constant_override("separation", 4)
+	p.add_child(_fold)
+	_unfold(_fold_open)
+
+
+## The rest of the controls. Few keys are shown (Lucas, 23 Dec): these are named nowhere else.
+func _unfold(on: bool) -> void:
+	_end_capture()
+	_fold_open = on
+	_fold_button.text = tr("Hide") if on else tr("Show")
+	for c: Node in _fold.get_children():
+		_fold.remove_child(c)
+		c.queue_free()
+	for action: String in Settings.QUIET + Settings.LOOK + Settings.MENU + Settings.COMMAND + Settings.PHOTO:
+		_bind_buttons.erase(action)
+	if on:
+		for group: Array in [[tr("In play"), Settings.QUIET + Settings.LOOK], [tr("In menus"), Settings.MENU],
+				[tr("Robot orders"), Settings.COMMAND], [tr("Photo mode"), Settings.PHOTO]]:
+			_section(_fold, group[0])
+			for action: String in group[1]:
+				_binding_row(_fold, action, Settings.display_name(action))
+		_refresh_bindings()
+	if _back:  # not while the panel is being built: it links its rows itself
+		_link_focus()
 
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
@@ -566,6 +613,22 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	btns[0].set_meta("row_ctl", true)
 	btns[0].focus_neighbor_right = btns[0].get_path_to(btns[1])
 	btns[1].focus_neighbor_left = btns[1].get_path_to(btns[0])
+	if Settings.can_be_empty(action):
+		var clear := Button.new()
+		clear.text = tr("Clear", "remove a key")
+		clear.tooltip_text = tr("Leaves it without a key and a button.")
+		clear.custom_minimum_size = Vector2(CLEAR_W, 32)
+		clear.add_theme_font_size_override("font_size", 13)
+		clear.pressed.connect(clear_binding.bind(action))
+		clear.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
+		clear.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
+		hb.add_child(clear)
+		btns[1].focus_neighbor_right = btns[1].get_path_to(clear)
+		clear.focus_neighbor_left = clear.get_path_to(btns[1])
+	else:
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(CLEAR_W, 0)
+		hb.add_child(gap)
 	_bind_buttons[action] = btns
 
 
@@ -597,6 +660,10 @@ func _refresh_bindings() -> void:
 			b.add_theme_color_override("font_color", col)
 	if _bind_warning:
 		var lines: Array[String] = []
+		if _capture_action != "" and _capture_pad:
+			lines.append(tr("Hold %s to cancel.") % Settings.glyph("ui_cancel"))
+		elif _bind_says != "":
+			lines.append(_bind_says)
 		var seen: Dictionary = {}
 		for action: String in conf:
 			for other: String in conf[action]:
@@ -612,12 +679,18 @@ func _refresh_bindings() -> void:
 				lines.append(tr("Conflict: %s is used by both %s and %s.") % [shared, Settings.display_name(action), Settings.display_name(other)])
 		_bind_warning.text = "\n".join(lines)
 		_bind_warning.visible = not lines.is_empty()
+		if _footer_note and not _confirm_reset:  # the line above the list is out of sight from the rows further down
+			_footer_note.text = lines[0] if not lines.is_empty() and _tab == TABS.find("Controls") else tr("Changes are saved automatically.")
 
 
 func _begin_capture(action: String, pad: bool) -> void:
 	_capture_action = action
 	_capture_pad = pad
 	_capture_t = 0.0
+	_capture_held = Settings.pushed_axes()
+	_back_down = null
+	_back_t = 0.0
+	_bind_says = ""
 	_refresh_bindings()
 	Audio.play("click", 1.1, -8.0)
 
@@ -626,6 +699,7 @@ func _end_capture() -> void:
 	if _capture_action == "":
 		return
 	_capture_action = ""
+	_back_down = null
 	_refresh_bindings()
 
 
@@ -633,16 +707,22 @@ func _process(delta: float) -> void:
 	if _capture_action == "":
 		return
 	_capture_t += delta
-	if _capture_t > CAPTURE_TIMEOUT:
+	if _back_down:
+		_back_t += delta
+	if _capture_t > CAPTURE_TIMEOUT or _back_t >= HOLD_TO_CANCEL:
 		_end_capture()
 
 
 ## Rebind capture: grabs the next key / mouse button (keyboard slot) or pad button / stick /
-## trigger (controller slot) before the GUI sees it. Esc cancels.
+## trigger (controller slot) before the GUI sees it. Esc cancels, except on the rows it belongs to.
 func _input(event: InputEvent) -> void:
 	if _capture_action == "" or not is_open:
 		return
-	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+	if event is InputEventAction:  # a held stick repeating (MenuNav) would walk off the waiting slot
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and KeyNames.code_of(event as InputEventKey) == KEY_ESCAPE \
+			and (_capture_pad or _capture_action not in ["pause", "ui_cancel"]):
 		if event.is_pressed():
 			_end_capture()
 		get_viewport().set_input_as_handled()
@@ -651,15 +731,25 @@ func _input(event: InputEvent) -> void:
 		return
 	var got: InputEvent = null
 	if _capture_pad:
-		if event is InputEventJoypadButton and event.is_pressed():
-			var j := InputEventJoypadButton.new()
-			j.button_index = (event as InputEventJoypadButton).button_index
-			got = j
-		elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.6:
-			var m := InputEventJoypadMotion.new()
-			m.axis = (event as InputEventJoypadMotion).axis
-			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
-			got = m
+		if event is InputEventJoypadButton:
+			var button := event as InputEventJoypadButton
+			if _back_down:
+				# The Back button waits for its release: a tap binds it, a long press cancels.
+				if not button.pressed and button.button_index == _back_down.button_index:
+					got = Settings._joy(button.button_index)
+			elif button.pressed and button.is_action("ui_cancel"):
+				_back_down = button
+				_back_t = 0.0
+			elif button.pressed:
+				got = Settings._joy(button.button_index)
+		elif event is InputEventJoypadMotion:
+			var motion := event as InputEventJoypadMotion
+			var axis := "%d:%d" % [motion.device, motion.axis]
+			if absf(motion.axis_value) < 0.3:
+				_capture_held.erase(axis)
+				return  # the menus must see the stick come back too
+			elif absf(motion.axis_value) > 0.6 and not _capture_held.has(axis):
+				got = Settings._axis(motion.axis, signf(motion.axis_value))
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
 			# row, tab or Back also does what it says (it was swallowed: the first click after a
@@ -679,22 +769,27 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
-			if _is_wheel(event as InputEventMouseButton):
+			if _is_wheel(event as InputEventMouseButton) and not (_capture_action in ["zoom_in", "zoom_out"] and _on_capture_slot()):
 				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
 				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
+				return
+			if _capture_action in Settings.COMMAND or _capture_action in Settings.PHOTO:
+				_end_capture()  # in those two views the mouse points and drags
+				get_viewport().set_input_as_handled()
 				return
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
 	if got == null:
-		if Settings.is_pad_event(event) != _capture_pad or event is InputEventKey:
+		if _capture_pad or Settings.is_pad_event(event) or event is InputEventKey:
 			get_viewport().set_input_as_handled()
 		return
 	get_viewport().set_input_as_handled()
 	var action: String = _capture_action
 	var btn: Button = _bind_buttons[action][1 if _capture_pad else 0]
 	_capture_action = ""
+	_back_down = null
 	apply_binding(action, got)
 	btn.grab_focus()
 
@@ -710,13 +805,43 @@ static func _is_wheel(mb: InputEventMouseButton) -> bool:
 	return mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
 
 
-## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
-## clash with another gameplay action is shown as a warning.
+## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows. What had it
+## before takes the old one in exchange (Settings.bind), and the warning line says so.
 func apply_binding(action: String, ev: InputEvent) -> void:
-	Settings.set_binding(action, ev)
+	var done: Dictionary = Settings.bind(action, ev)
+	_bind_says = _bind_story(action, ev, done)
 	Settings.save_settings()
 	_refresh_bindings()
-	Audio.play("click", 1.2, -8.0)
+	Audio.play("click" if done["ok"] else "buzz", 1.2, -8.0)
+
+
+static func _name_of(ev: InputEvent) -> String:
+	return PadGlyphs.event_name(ev) if Settings.is_pad_event(ev) else Settings.event_label(ev)
+
+
+func _bind_story(action: String, ev: InputEvent, done: Dictionary) -> String:
+	var why: String = done["why"]
+	if why != "":
+		if Settings._bound(why, ev) and why not in Settings._set_of(action):
+			return tr("%s is already %s there. Choose another one.") % [_name_of(ev), Settings.display_name(why)]
+		return tr("%s would be left without a button. Give it another one first.") % Settings.display_name(why)
+	var others: Array = (done["others"] as Array).map(func(other: String) -> String: return Settings.display_name(other))
+	if others.is_empty():
+		return ""
+	if done["got"]:
+		return tr("%s was used by %s, which is on %s now.") % [_name_of(ev), ", ".join(PackedStringArray(others)), _name_of(done["got"])]
+	return tr("%s is not used by %s any more.") % [_name_of(ev), ", ".join(PackedStringArray(others))]
+
+
+## Both the key and the button go; one of them alone is a matter of choosing the other again.
+func clear_binding(action: String) -> void:
+	_end_capture()
+	for pad: bool in [false, true]:
+		Settings.clear_binding(action, pad)
+	_bind_says = ""
+	Settings.save_settings()
+	_refresh_bindings()
+	Audio.play("click", 0.9, -8.0)
 
 
 func _build_gameplay(p: VBoxContainer) -> void:
@@ -861,10 +986,10 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		var click := e as InputEventMouseButton
 		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
-		elif e.is_action_pressed("ui_left"):
+		elif Settings.just_pressed(e, "ui_left"):
 			step.call(-1)
 			b.accept_event()
-		elif e.is_action_pressed("ui_right"):
+		elif Settings.just_pressed(e, "ui_right"):
 			step.call(1)
 			b.accept_event())
 	_row(p, text, b, hint)
@@ -888,8 +1013,8 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 		Settings.save_settings()
 		Audio.play("click", 1.1 if v else 0.9, -8.0))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
-			b.button_pressed = e.is_action_pressed("ui_right")
+		if Settings.just_pressed(e, "ui_left") or Settings.just_pressed(e, "ui_right"):
+			b.button_pressed = Settings.just_pressed(e, "ui_right")
 			b.accept_event())
 	_row(p, text, b, hint)
 
