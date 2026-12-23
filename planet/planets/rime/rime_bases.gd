@@ -190,6 +190,17 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var ang: float = TAU * (k + 0.5) / 24.0
 		if k % 2 == 0:
 			TideProps.box(a, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 3.9 + Vector3(0, 0.13, 0), Vector3(0.35, 0.03, 0.95), "hazard", Vector3(0, -rad_to_deg(ang), 0), 0.01)
+	# Welded from eight plates round a middle one: seams with a row of bolts, so it reads as a made deck.
+	for k: int in 8:
+		var ang: float = TAU * k / 8.0
+		var out := Vector3(cos(ang), 0, sin(ang))
+		TideProps.box(a, rp, Basis(Vector3.UP, -ang), Vector3(2.6, 0.122, 0), Vector3(2.7, 0.012, 0.1), M("steel"), Vector3.ZERO, 0.004)
+		var next := Vector3(cos(ang + TAU / 8.0), 0, sin(ang + TAU / 8.0))
+		var chord: Vector3 = (next - out) * 1.25
+		TideProps.box(a, rp, Basis(Vector3.UP, atan2(-chord.z, chord.x)), Basis(Vector3.UP, atan2(-chord.z, chord.x)).inverse() * ((out + next) * 0.625 + Vector3(0, 0.122, 0)), Vector3(chord.length() + 0.04, 0.012, 0.1), M("steel"), Vector3.ZERO, 0.004)
+		for j: int in 5:
+			for sd: float in [-0.16, 0.16]:
+				a.add(M("steel"), KitMesh.bolt(0.03, 0.02), Transform3D(Basis(), rp + out * (1.55 + j * 0.55) + Vector3(-out.z, 0, out.x) * sd + Vector3(0, 0.12, 0)))
 	for k: int in 4:
 		var ang: float = TAU * k / 4.0 + PI * 0.25
 		TideProps.pipe(a, rp, Basis(), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.12, 0), Vector3(cos(ang), 0, sin(ang)) * 3.3 + Vector3(0, 0.2, 0), 0.12, M("steel"), 8)

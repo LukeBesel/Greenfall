@@ -260,7 +260,7 @@ func _ground() -> void:
 	for i: int in 8:
 		sv.append(Vector4(gp.x, gp.z, pad_r * 1.5, 0.7) if i == 0 and site_id in ["derrick", "borehole"] else Vector4(0, 0, -1, 0))
 	ground_mat.set_shader_parameter("sites", sv)
-	var rings: int = 40
+	var rings: int = RINGS
 	# Spend vertices on the pressure ridges where the old angular spacing
 	# exceeded two metres. Each band doubles its predecessor at a shared seam.
 	var inner := 0
@@ -269,20 +269,20 @@ func _ground() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# A single centre avoids collapsed triangles and divergent normals at spawn.
-	# A shallow crown separates snow from the tangent globe at spawn.
+	# The snow lies SNOW_LIFT_M over the globe's own ground (_snow_vertex).
 	var centre := _hm(0,0)
 	st.set_color(Color(centre[1],centre[2],centre[3],centre[4]))
-	st.add_vertex(Vector3(0,centre[0]+0.018,0))
+	st.add_vertex(Vector3(0,centre[0]+SNOW_LIFT_M,0))
 	for i: int in range(1,rings+1):
-		var spokes := 18 if i <= 4 else (36 if i <= 10 else (72 if i <= 21 else 144))
-		var rr: float = radius * pow(float(i) / rings, 0.85)
+		var spokes := _spokes(i)
+		var rr: float = radius * pow(float(i) / rings, RING_POW)
 		for j: int in spokes:
 			var ang: float = TAU * float(j) / spokes
 			var x: float = cos(ang) * rr
 			var z: float = sin(ang) * rr
 			var a: Array = _hm(x, z)
 			st.set_color(Color(float(a[1]), float(a[2]), float(a[3]), float(a[4])))
-			st.add_vertex(Vector3(x, float(a[0])+0.018*(1.0-smoothstep(5.0,pad_r,rr)), z))
+			st.add_vertex(Vector3(x, _snow_vertex(float(a[0]), rr), z))
 		if previous == 0:
 			for j in spokes:
 				st.add_index(0)
@@ -328,8 +328,65 @@ func set_night(v: float) -> void:
 		ground_mat.set_shader_parameter("night", clampf(v, 0.0, 1.0))
 
 
+## Rings of the snow mesh, and how they spread out from the middle.
+const RINGS: int = 40
+const RING_POW: float = 0.85
+## The snow lies this far over the globe's ground. Level snow used to lie exactly on it (and crevasses
+## under it), so the dark ground came through in saw teeth round every building.
+const SNOW_LIFT_M: float = 0.025
+
+
+static func _spokes(ring: int) -> int:
+	return 18 if ring <= 4 else (36 if ring <= 10 else (72 if ring <= 21 else 144))
+
+
+func _snow_vertex(h: float, rr: float) -> float:
+	var inside: float = 1.0 - smoothstep(radius * 0.9, radius, rr)
+	return lerpf(h, maxf(h, 0.0) + SNOW_LIFT_M, inside)
+
+
+## Height of the snow as it is drawn at local x, z. It reads the mesh's own corners: the smooth height
+## between them can be half a metre higher on a peak, and things set on it hung in the air.
 func ground_y(x: float, z: float) -> float:
-	return float(_hm(x, z)[0])
+	var d: float = Vector2(x, z).length()
+	if d <= pad_r:
+		return float(_hm(x, z)[0])
+	var ring: int = clampi(int(RINGS * pow(minf(d / radius, 1.0), 1.0 / RING_POW)), 1, RINGS - 1)
+	var at := Vector2(x, z)
+	var step: float = TAU / _spokes(ring)
+	var k: float = floorf(fposmod(at.angle(), TAU) / step)
+	# The cell of _ground's mesh around the point: its corners inside, then outside (three where the
+	# spokes double).
+	var left := _corner(ring, k * step)
+	var right := _corner(ring, (k + 1.0) * step)
+	var rim: Array[Vector3] = [_corner(ring + 1, k * step), _corner(ring + 1, (k + 1.0) * step)]
+	var tris: Array = [[left, rim[0], right], [right, rim[0], rim[1]]]
+	if _spokes(ring + 1) != _spokes(ring):
+		var mid := _corner(ring + 1, (k + 0.5) * step)
+		tris = [[left, rim[0], mid], [left, mid, right], [right, mid, rim[1]]]
+	# The rings are straight between their corners, so a point can lie a little outside its cell:
+	# the triangle that holds it best answers.
+	var best: float = -INF
+	var h: float = 0.0
+	for t: Array in tris:
+		var a: Vector3 = t[0]
+		var u := Vector2(t[1].x - a.x, t[1].z - a.z)
+		var v := Vector2(t[2].x - a.x, t[2].z - a.z)
+		var q := at - Vector2(a.x, a.z)
+		var area: float = u.cross(v)
+		var wu: float = q.cross(v) / area
+		var wv: float = u.cross(q) / area
+		var held: float = minf(minf(wu, wv), 1.0 - wu - wv)
+		if held > best:
+			best = held
+			h = a.y + (t[1].y - a.y) * wu + (t[2].y - a.y) * wv
+	return h
+
+
+## A corner of the snow mesh: ring, and angle round the middle.
+func _corner(ring: int, ang: float) -> Vector3:
+	var rr: float = radius * pow(float(ring) / RINGS, RING_POW)
+	return Vector3(cos(ang) * rr, _snow_vertex(_hm(cos(ang) * rr, sin(ang) * rr)[0], rr), sin(ang) * rr)
 
 
 func _ice_mat(key: String) -> ShaderMaterial:
@@ -340,7 +397,7 @@ func _ice_mat(key: String) -> ShaderMaterial:
 	s.set_shader_parameter("site_local", true)
 	s.set_shader_parameter("site_from_world", global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY)
 	if key == "clear":
-		s.set_shader_parameter("snow_top", 0.15)
+		s.set_shader_parameter("snow_top", 0.5)
 	if key == "frost":
 		s.set_shader_parameter("rough_add", 0.3)
 	_mats["ice:" + key] = s
