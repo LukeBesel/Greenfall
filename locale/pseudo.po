@@ -2518,35 +2518,35 @@ msgstr ""
 "\n"
 "Àļļ ôƒƒ. Çôûñţéð ţŵîçé. Ţĥéý ţôôķ ûš šţŕàîĝĥţ ţô ţĥé bîĝ šĥîþ. Ļéţ ţĥé ôļð ĝîŕļ ĥàvé ĥéŕ ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:357
+#: planet/planets/tidewell/mail_run.gd:358
 msgid "%s   step off"
 msgstr "[%s   šţéþ ôƒƒ ~~]"
 
-#: planet/planets/tidewell/mail_run.gd:358
+#: planet/planets/tidewell/mail_run.gd:359
 msgid "%s   get the mail boat going"
 msgstr "[%s   ĝéţ ţĥé màîļ bôàţ ĝôîñĝ ~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:358
+#: planet/planets/tidewell/mail_run.gd:359
 msgid "%s   take the wheel"
 msgstr "[%s   ţàķé ţĥé ŵĥééļ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:443
+#: planet/planets/tidewell/mail_run.gd:444
 msgid "%s   haul the sack aboard"
 msgstr "[%s   ĥàûļ ţĥé šàçķ àbôàŕð ~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:448
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   raise the bell buoy"
 msgstr "[%s   ŕàîšé ţĥé béļļ bûôý ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:459
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   open the letter box"
 msgstr "[%s   ôþéñ ţĥé ļéţţéŕ bôx ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:459
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   post the letter"
 msgstr "[%s   þôšţ ţĥé ļéţţéŕ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:528
+#: planet/planets/tidewell/mail_run.gd:529
 msgid "A postcard: %s"
 msgstr "[À þôšţçàŕð: %s ~~]"
 
