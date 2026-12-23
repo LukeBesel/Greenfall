@@ -80,6 +80,14 @@ func _ready() -> void:
 	_root.add_child(_flash)
 	if events:
 		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = 1.0)
+	EventBus.ui_modal_changed.connect(_on_modal)
+
+
+## The pause menu stops the game in the same moment it opens, and _process with it: the banner, its
+## marker and the streak lay under the menu until it closed. _process brings them back.
+func _on_modal(open: bool) -> void:
+	if open:
+		_root.visible = false
 
 
 func _build_banner() -> void:
