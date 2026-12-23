@@ -1,6 +1,8 @@
 extends GutTest
-## Closed with Esc while the mouse button was held to turn the view, the telescope never heard the
-## button's release. Opened again, it turned with every move of the mouse until the next click.
+## The telescope's view turns with the mouse only while the button is held, also when the button's release
+## never reaches it: closed with the button down, or let go in another window. The events are handed to
+## the view directly here. In the game the engine sends a release of its own in both cases, so this
+## guards the view's own flag and does not show a fault a player has met.
 
 var _profile: Dictionary
 var _persist: bool
@@ -50,3 +52,13 @@ func test_a_new_look_through_the_telescope_starts_with_no_button_held() -> void:
 	assert_eq(_turned(view), 0.0, "opened again, the mouse is free")
 	_button(view, true)
 	assert_gt(_turned(view), 0.1, "and holding the button turns it as before")
+
+
+func test_a_button_let_go_in_another_window_turns_nothing() -> void:
+	var view: TelescopeView = add_child_autofree(TelescopeView.new())
+	view._build()
+	for away: int in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_button(view, true)
+		assert_gt(_turned(view), 0.1, "with the button held it turns")
+		view.notification(away)
+		assert_eq(_turned(view), 0.0, "back in the game the mouse is free")
