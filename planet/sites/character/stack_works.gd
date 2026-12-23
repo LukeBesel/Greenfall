@@ -6,6 +6,9 @@ extends BaseLook
 ## crane over red plates, and unlike the brick downtown.
 ## Broken: soot-black stack tops and furnace roof, rust, lamps dark. Restored: clean paint, warm
 ## lamps on the tower platforms, red obstruction lights on the stacks, no smoke.
+## [V05] A feed conveyor climbs to a chute in the furnace house's side wall, a load of salvage asleep
+## on its tail. Woken in play, the belt takes up that first load and tips it into the furnace, whose
+## charging door then glows (stack_works_feed.gd).
 
 const WORKS_LOT: int = 7  # a block type no town pass dresses (see gantry_works.gd)
 const STACK_H: float = 31.0
@@ -27,6 +30,9 @@ var _slab: MeshInstance3D  # the works' own concrete: darker, oil-stained (reads
 var _broken_only: Array[Node3D] = []
 var _restored_only: Array[Node3D] = []
 var _lights: Array[OmniLight3D] = []
+## [V05] The furnace's feed conveyor and its first load (stack_works_feed.gd).
+var feed: StackFeed
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -182,6 +188,7 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 		b.tube("dark_steel", PackedVector3Array([a, Vector3(sp2.x, 4.6, sp2.y) - Vector3(sp2.x - fh.x, 0, sp2.y - fh.y).normalized() * 1.3]), 0.55, 12)
 	soot.box("rubber", Vector3(6.5, 0.06, 5.1), Transform3D(fbas, Vector3(fh.x, 5.53, fh.y)), 0.0)
 	c.solid(Vector3(fh.x + pc.x, 0, fh.y + pc.y), Vector3(6.4, 5.5, 6.4), atan2(side.x, side.y))
+	_feed(c, pc, away, side)
 	# Cracking tower: a tall column on a plinth with platforms, a caged ladder and nozzles.
 	var tp: Vector2 = -away * 5.4 + side * 2.4
 	var t0 := Vector3(tp.x, 0, tp.y)
@@ -238,6 +245,94 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 	c.add_child(l)
 	_lights.append(l)
 
+
+
+# --- [V05] The feed conveyor: salvage up an inclined belt into the furnace (stack_works_feed.gd) ----
+
+## The conveyor stands off the furnace house's -side wall (the door's wall), beside the door on the
+## pad's side, and climbs to a chute into that wall: from the pad the play camera sees it side on.
+## Its frame: origin on the ground under the tail drum, +z towards the wall.
+func _feed(c: BaseCharacter, pc: Vector2, away: Vector2, side: Vector2) -> void:
+	var run: float = 7.2
+	var head_y: float = 4.6
+	var tail_y: float = 0.9
+	var wall_gap: float = 0.7  # head drum's axis to the wall
+	var o2: Vector2 = pc - away * 1.5 - side * (2.3 + wall_gap + run)
+	var dir2: Vector2 = -side
+	var yaw: float = atan2(dir2.x, dir2.y)
+	# Its footprint must be open ground (the town's buildings and props, the lake, the yard).
+	for fz: float in [0.0, 1.8, 3.6, 5.2]:  # (the furnace's own collider reaches 0.9 m past its wall)
+		var q2: Vector2 = o2 + dir2 * fz
+		if not c.is_free(Rect2(q2 - Vector2(0.8, 0.8), Vector2(1.6, 1.6)), 0.1):
+			print("[base-look] stack_works: no room for the feed conveyor (at %.1f m)" % fz)
+			return
+	var xf := Transform3D(Basis(Vector3.UP, yaw), Vector3(o2.x, 0, o2.y))
+	feed = StackFeed.new()
+	feed.name = "FeedConveyor"
+	feed.run = run
+	feed.head_y = head_y
+	feed.tail_y = tail_y
+	feed.transform = xf
+	c.add_child(feed)
+	feed.setup(func(sd: int) -> KitMesh.Builder: return _new(sd), func(bb: KitMesh.Builder, x2: Transform3D) -> MeshInstance3D: return _kit(c, bb, x2), c.hub_index * 17 + 40)
+	var deck: Transform3D = feed.deck
+	var bl: float = feed.belt_len
+	var r: float = StackFeed.R_DRUM
+	var b := _new(c.hub_index * 17 + 45)
+	# Stringers (channels) the drums and idlers sit in, the belt's top and return runs.
+	for sx: float in [-0.53, 0.53]:
+		b.box("paint:pipe_c", Vector3(0.08, 0.3, bl + 0.5), deck * Transform3D(Basis(), Vector3(sx, 0, bl * 0.5)), 0.01)
+		for zz: float in [0.0, bl]:  # bearing blocks on the drum axles
+			b.box("dark_steel", Vector3(0.12, 0.16, 0.22), deck * Transform3D(Basis(), Vector3(sx * 1.08, 0, zz)), 0.01)
+	b.box("rubber", Vector3(0.9, 0.025, bl), deck * Transform3D(Basis(), Vector3(0, r + 0.0125, bl * 0.5)), 0.0)
+	b.box("rubber", Vector3(0.9, 0.025, bl), deck * Transform3D(Basis(), Vector3(0, -r - 0.0125, bl * 0.5)), 0.0)
+	# Idlers under the top run, from stringer to stringer, every metre.
+	var zi: float = 0.8
+	while zi < bl - 0.5:
+		b.cyl("steel", 0.06, 0.98, deck * Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(0.49, r - 0.06, zi)), 0.005, 8)
+		zi += 1.0
+	# Skirt boards over the tail (where the load is put on) and a flared feed hopper.
+	for sx2: float in [-0.44, 0.44]:
+		b.box("paint:accent", Vector3(0.05, 0.34, 1.9), deck * Transform3D(Basis(), Vector3(sx2, r + 0.19, 0.85)), 0.01)
+		b.box("paint:accent", Vector3(0.05, 0.4, 0.7), deck * Transform3D(Basis(Vector3.FORWARD, signf(sx2) * 0.5), Vector3(sx2 + signf(sx2) * 0.1, r + 0.5, 0.45)), 0.01)
+	b.box("paint:accent", Vector3(0.95, 0.36, 0.05), deck * Transform3D(Basis(), Vector3(0, r + 0.2, -0.22)), 0.01)  # back board
+	# Legs: braced trestles down to footings, straight under the stringers.
+	var tan_a: float = (head_y - tail_y) / run
+	for lz: float in [0.35, 3.1, 5.8]:
+		var top: float = tail_y + lz * tan_a - 0.17
+		for sx3: float in [-0.53, 0.53]:
+			b.box("dark_steel", Vector3(0.1, top, 0.1), Transform3D(Basis(), Vector3(sx3, top * 0.5, lz)), 0.01)
+			b.box("concrete", Vector3(0.36, 0.14, 0.36), Transform3D(Basis(), Vector3(sx3, 0.07, lz)), 0.02)
+		b.box("dark_steel", Vector3(1.16, 0.08, 0.08), Transform3D(Basis(), Vector3(0, top * 0.55, lz)), 0.01)
+		if top > 1.6:
+			b.rod("steel", Vector3(-0.53, 0.25, lz), Vector3(0.53, top * 0.5, lz), 0.025, 5)
+	# Drive: a geared motor on a bracket at the head drum's end, a guard over the coupling.
+	var hd: Transform3D = deck * Transform3D(Basis(), Vector3(0, 0, bl))
+	b.box("dark_steel", Vector3(0.5, 0.06, 0.5), hd * Transform3D(Basis(), Vector3(0.85, -0.28, 0)), 0.01)
+	b.cyl("paint:pipe_c", 0.17, 0.42, hd * Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(1.12, -0.05, 0)), 0.02, 12)
+	b.box("paint:pipe_c", Vector3(0.26, 0.3, 0.3), hd * Transform3D(Basis(), Vector3(0.78, -0.08, 0)), 0.02)
+	b.box("hazard", Vector3(0.18, 0.2, 0.26), hd * Transform3D(Basis(), Vector3(0.62, 0, 0)), 0.01)
+	# Head hood over the drum and the chute down into the furnace wall; the charging door below it.
+	var wz: float = run + wall_gap
+	b.box("paint:pipe_c", Vector3(1.12, 0.06, 0.8), Transform3D(Basis(), Vector3(0, head_y + 0.42, run + 0.25)), 0.01)
+	for sx4: float in [-0.56, 0.56]:
+		b.box("paint:pipe_c", Vector3(0.05, 0.7, 0.8), Transform3D(Basis(), Vector3(sx4, head_y + 0.08, run + 0.25)), 0.01)
+	_beam(b, "dark_steel", Vector3(0, head_y - 0.05, run + 0.45), Vector3(0, head_y - 0.75, wz - 0.02), 1.0, 0.5)
+	b.box("dark_steel", Vector3(1.3, 0.75, 0.08), Transform3D(Basis(), Vector3(0, head_y - 1.75, wz - 0.04)), 0.02)
+	b.box("dark_steel", Vector3(1.45, 0.08, 0.22), Transform3D(Basis(), Vector3(0, head_y - 2.16, wz - 0.11)), 0.01)  # sill
+	_kit(c, b, xf)
+	var gb := _new(c.hub_index * 17 + 46)
+	gb.box("trim:warm", Vector3(1.0, 0.45, 0.02), Transform3D(Basis(), Vector3(0, head_y - 1.75, wz - 0.09)), 0.0)
+	var glow: MeshInstance3D = c.add_kit(gb, xf, "", PAL)  # not in _meshes: the wake lights it
+	glow.name = "FurnaceDoorGlow"
+	feed.set_glow(glow)
+	# Colliders: the low tail half and the high head half (Lumi walks round it, not under it).
+	var mid_lo: Vector3 = xf * Vector3(0, 0, 1.45)
+	var mid_hi: Vector3 = xf * Vector3(0, 0, 5.4)
+	c.solid(Vector3(mid_lo.x, 0, mid_lo.z), Vector3(1.6, tail_y + 2.9 * tan_a + 0.6, 4.3), yaw)
+	c.solid(Vector3(mid_hi.x, 0, mid_hi.z), Vector3(1.6, head_y + 0.5, 3.6), yaw)
+	feed.show_broken()
+	WakeShots.maybe_start(feed, c)  # dev: --wake-shots (tools/claude/wake_shots.gd)
 
 func _ring_rail_at(b: KitMesh.Builder, at: Vector3, r: float, y: float, n: int) -> void:
 	for i: int in n:
@@ -436,3 +531,13 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	for l: OmniLight3D in _lights:
 		if is_instance_valid(l):
 			l.visible = state == "restored"
+	# [V05] The feed belt: played once on a live broken -> powered change; a load, a base streamed
+	# back in or a repeated update shows the settled pose at once.
+	if is_instance_valid(feed):
+		if not powered:
+			feed.show_broken()
+		elif _last_state == "broken" and feed.is_inside_tree():
+			feed.play()
+		elif not feed.playing:
+			feed.show_settled()
+	_last_state = state
