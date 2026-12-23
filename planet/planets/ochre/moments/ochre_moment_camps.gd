@@ -50,11 +50,24 @@ func plan() -> void:
 		c["kind"] = KINDS[i]
 		var xf: Transform3D = c["xf"]
 		keep_free(KINDS[i], xf * Transform3D(Basis(), Vector3(0, 0, 0.9)), HALF + Vector2(0.4, 1.4))
+		_keep_wrecks_off(xf)
 		if KINDS[i] == "kettle":
 			c["woods"] = _wood_places(c)
 			for w: int in (c["woods"] as Array).size():
 				keep_free("wood%d" % w, c["woods"][w], Vector2(0.9, 0.9))
 	_recount()
+
+
+## The big wrecks of the trash (drums, barriers, cars) do not ask keep_free(): they have a list of their own.
+func _keep_wrecks_off(xf: Transform3D) -> void:
+	var s: OrbitSites = all.sites()
+	var field: SphereField = s.so.globe.get("field") as SphereField if s != null and s.so != null and s.so.globe != null else null
+	if field != null:
+		for x: float in [-3.4, 0.0, 3.4]:
+			var changed: PackedInt32Array = field.clear_piles_near(xf * Vector3(x, 0, 1.0), 3.0)
+			var view: Object = all.world.get("view")
+			for cell: int in changed if view != null and view.has_method("piles_changed") else PackedInt32Array():
+				view.call("piles_changed", cell)
 
 
 ## Five camps with free ground before their shacks: near a base, apart from each other, on different
@@ -323,7 +336,7 @@ func tend(lumi: Vector3) -> void:
 		if not c.has("root"):
 			continue
 		if _finished(c["kind"]):
-			(c["light"] as OmniLight3D).light_energy = 2.6 * dark
+			(c["light"] as OmniLight3D).light_energy = 5.0 * sqrt(dark)
 			(c["light"] as OmniLight3D).visible = dark > 0.03
 		for h: MeshInstance3D in c["halos"]:
 			((h.mesh as QuadMesh).material as ShaderMaterial).set_shader_parameter("dark", dark)
@@ -388,7 +401,7 @@ func _block(c: Dictionary, at: Vector3, size: Vector3) -> void:
 func _make_lantern(c: Dictionary, at: Vector3, glass: bool) -> void:
 	var l := OmniLight3D.new()
 	l.light_color = OchreLampLine.WARM
-	l.omni_range = 11.0
+	l.omni_range = 13.0
 	l.shadow_enabled = false
 	l.visible = false
 	_add(c, "", l, Transform3D(Basis(), at + Vector3(0, 0, 0.3)))
@@ -402,8 +415,8 @@ func _lantern(c: Dictionary) -> void:
 	if not c.has("root"):
 		return
 	var on: bool = _finished(c["kind"])
-	for h: Node3D in c["halos"] if c.has("glass") else []:
-		h.visible = on
+	if c.has("glass"):
+		(c["halos"][0] as Node3D).visible = on
 	(c["light"] as Node3D).visible = false  # tend() lights it by the hour
 	if c.has("glass"):
 		_glow(c, "lantern", c["glass"], on)
@@ -563,7 +576,7 @@ func _process(_delta: float) -> void:
 			(c["n"]["wood%d" % _carry] as Node3D).global_transform = f * Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * 0.8), CARRY_AT)
 
 
-const CARRY_AT := Vector3(0, 1.0, 0)
+const CARRY_AT := Vector3(0, 1.42, -0.05)
 
 
 func _stoke(c: Dictionary) -> void:
@@ -708,7 +721,8 @@ func _make_radio(c: Dictionary) -> void:
 	needle.mesh = bar
 	_add(c, "needle", needle)
 	for i: int in 5:
-		_add(c, "bar%d" % i, Props.bulb(0.07, Color(0.55, 1.0, 0.4), false), Transform3D(Basis(), Vector3(-0.48 + 0.24 * i, 1.73, 0)))
+		_add(c, "bar%d" % i, Props.bulb(0.085, Color(0.35, 1.0, 0.2), false), Transform3D(Basis(), Vector3(-0.48 + 0.24 * i, 1.75, 0)))
+		(c["halos"] as Array).append(_add(c, "halo%d" % i, Props.halo(Color(0.45, 1.0, 0.3), 0.7), Transform3D(Basis(), Vector3(-0.48 + 0.24 * i, 1.75, 0))))
 	_block(c, Vector3.ZERO, Vector3(2.1, 1.68, 0.78))
 	_block(c, Vector3(Props.MAST_X, 0, 0), Vector3(0.5, 2.4, 0.4))
 
@@ -721,6 +735,7 @@ func _show_radio(c: Dictionary, moving: bool) -> void:
 	var lit: int = strength(_dial(), _aerial()) if _radio_on() else 0
 	for i: int in 5:
 		_glow(c, "bar%d" % i, c["n"]["bar%d" % i], i < lit, moving)
+		(c["n"]["halo%d" % i] as Node3D).visible = i < lit
 	var m: StandardMaterial3D = Props.bulb_mat(c["n"]["scale"])
 	m.emission_energy_multiplier = (1.5 if _finished("radio") else 0.7) if _radio_on() else 0.05
 	var at: Vector3 = Props.SCALE_AT + Vector3((_dial() - 2.5) * Props.NOTCH_M, 0.02, 0.008)
@@ -934,6 +949,8 @@ func demo(preview: Node) -> void:
 		if seen != c["kind"]:
 			if seen != "":
 				await preview.call("wait", 2.5)
+				var last: OmniLight3D = _nearest(false)["light"]
+				print("[ochre-moment] light: dark %.2f, energy %.1f, %s" % [_dark(), last.light_energy, "on" if last.is_visible_in_tree() else "off"])
 				await preview.call("picture", self)
 			seen = c["kind"]
 			presses = 0
@@ -945,7 +962,7 @@ func demo(preview: Node) -> void:
 		preview.call("check", "%s: a prompt at the marker: %s" % [seen, words], words != "")
 		await preview.call("press")
 		presses += 1
-		if presses == 2:
+		if presses == (1 if seen == "kettle" else 2):
 			await preview.call("picture", self)
 		await preview.call("wait", 0.9)
 
