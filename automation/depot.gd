@@ -211,6 +211,7 @@ func _cash(cube: JunkCube) -> void:
 	v = v.mul_f(sell_factor())
 	var delivered := cube.has_meta("crew_delivery")
 	if delivered:
+		v = BigNum.from_float(Currencies.crew_pay(v.to_float()))
 		# Lumi may already be at another yard when the belt arrives.
 		var fleet := world.get("fleet") as SphereFleet if world else null
 		if fleet and fleet.crew and fleet.crew.surface:

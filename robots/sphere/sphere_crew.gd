@@ -3986,7 +3986,7 @@ func record_sale(hub: int, paid: float) -> void:
 
 func cash(value: float, hub: int = -1, bot: Node3D = null, weighed: float = 0.0) -> void:
 	# Receipts from a physical scale already include the restored towns' trade multiplier.
-	value = value * Hub.trade_mult() + weighed
+	value = Currencies.crew_pay(value * Hub.trade_mult() + weighed)
 	if value <= 0.0:
 		return
 	var sale_hub: int = hub if hub >= 0 else hub_cell
