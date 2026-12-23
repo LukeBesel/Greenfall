@@ -80,8 +80,9 @@ func _block(at: Vector3, size: Vector3) -> void:
 	b.global_transform = Transform3D(_fr.basis, _fr * at)
 
 
-## Flies the call to its end. How many of its steps had the sled inside something solid.
-func _fly() -> int:
+## Flies the call to its end. How many of its steps had the sled inside something solid (`shape`: inside
+## that shape of its body only).
+func _fly(shape: int = -1) -> int:
 	var inside: int = 0
 	var q := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
@@ -91,7 +92,8 @@ func _fly() -> int:
 	for i: int in 200:
 		_call._process(1.0 / 60.0)
 		q.transform = _sled.global_transform.translated_local(Vector3(0, 0.5, 0))
-		inside += 1 if not _world.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty() else 0
+		var hits := _world.get_world_3d().direct_space_state.intersect_shape(q, 8)
+		inside += 1 if hits.any(func(h: Dictionary) -> bool: return shape < 0 or int(h["shape"]) == shape) else 0
 		if not _call.flying:
 			break
 	assert_false(_call.flying, "(set-up) it has landed")
@@ -184,3 +186,30 @@ func test_on_the_repaired_wend_bridge_it_lands_on_the_deck() -> void:
 	assert_almost_eq(at.y, b.deck_y, 0.1, "on the deck, not on the river bed (%.1f m under it)" % (b.deck_y - b.to_local(yard.globe.terrain.ground(mid.normalized())).y))
 	Bellford.inst = previous
 	yard.free_all()
+
+
+## A base's meshes are all shapes of one body (SitePrefab.collision_for), and one of them may stand right
+## beside the spot.
+func test_a_house_in_one_body_with_a_post_beside_the_spot_still_counts() -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.WORLD
+	for box: AABB in [AABB(Vector3(5, 0, -6), Vector3(12, 12, 12)), AABB(Vector3(-0.7, 0, -0.1), Vector3(0.2, 1.2, 0.2))]:
+		var cs := CollisionShape3D.new()
+		cs.shape = BoxShape3D.new()
+		(cs.shape as BoxShape3D).size = box.size
+		cs.position = box.get_center()
+		b.add_child(cs)
+	_world.add_child(b)
+	b.global_transform = _fr
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	assert_almost_eq(_call.landing().origin.distance_to(_fr.origin), 0.0, 0.05, "(set-up) the post leaves the spot free")
+	assert_eq(_fly(0), 0, "never inside the house")
+
+
+func test_under_a_wide_roof_it_does_not_come_through_it() -> void:
+	_block(Vector3(0, 5, 0), Vector3(60, 0.4, 60))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	assert_eq(_fly(), 0)
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05)
