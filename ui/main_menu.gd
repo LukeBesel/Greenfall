@@ -29,6 +29,13 @@ var _save: Dictionary = {}
 ## Intro fade start (wall clock: the first frames can be very slow while shaders compile, and
 ## engine delta is clamped then, so a tween could still be dark seconds later).
 var _intro_ms: int = -1
+const PICTURE: String = "res://ui/title_picture.png"  # the stage as the title opens on it (tools/first_start/title_picture.gd)
+const PLAY_SLICE_US: int = 6000
+var _picture: TextureRect  # over the stage while that is made, on a first launch
+var force_picture: bool = false  # tests
+var _budget: BuildBudget
+var _longest_ms: int = 0
+var _last_ms: int = 0
 var building: bool = false  # a first launch compiles the title's shaders first; the loader waits (ui/loading_screen.gd)
 
 
@@ -56,6 +63,9 @@ func _ready() -> void:
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
+	if force_picture or ShaderPreheat.title_behind():
+		await _open_on_picture()
+		return
 	await ShaderPreheat.title()
 	await TitleModels.fetch()
 	await _build_stage()
@@ -65,6 +75,79 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	building = false
 	_offer_quality()
+
+
+## A first launch: making what the stage draws takes a minute or more on many computers. So the menu comes
+## first, over a picture of the stage, and works; the stage then fades in from behind the picture.
+func _open_on_picture() -> void:
+	get_viewport().disable_3d = true
+	await ShaderPreheat.begin_title()
+	_build_ui()
+	_picture = TextureRect.new()
+	_picture.texture = load(PICTURE)
+	_picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_picture)
+	_ui.move_child(_picture, 0)
+	process_mode = Node.PROCESS_MODE_INHERIT
+	building = false
+	_offer_quality()
+	_bring_to_life()
+
+
+func _bring_to_life() -> void:
+	while Loader.busy():
+		await get_tree().process_frame
+	var t0: int = Time.get_ticks_msec()
+	_longest_ms = 0
+	await ShaderPreheat.title_made()
+	if _leaving:
+		return
+	var t1: int = Time.get_ticks_msec()
+	_budget = BuildBudget.begin_play(get_tree(), PLAY_SLICE_US)
+	await TitleModels.fetch()
+	if _leaving:
+		return
+	await _build_stage()
+	if _leaving:
+		return
+	await TitleModels.show_in_turn(self)
+	var t2: int = Time.get_ticks_msec()
+	await ShaderPreheat.ask_world(get_viewport())
+	if _leaving:
+		return
+	var t3: int = Time.get_ticks_msec()
+	var longest: int = _longest_ms
+	TitleModels.hide_all(self)
+	get_viewport().disable_3d = false
+	await TitleModels.show_in_turn(self)
+	_close_budget()
+	for i: int in 4:
+		await get_tree().process_frame
+	if DevHooks.has("load-report"):
+		print("[title] behind its picture: shaders %d ms, stage %d ms, its own pipelines %d ms, first pictures %d ms; longest gap between two pictures %d ms, with the stage's first ones %d ms" % [
+			t1 - t0, t2 - t1, t3 - t2, Time.get_ticks_msec() - t3, longest, _longest_ms])
+	if _leaving:
+		return
+	var tw: Tween = create_tween()
+	tw.tween_property(_picture, "modulate:a", 0.0, 1.2)
+	tw.tween_callback(func() -> void:
+		_picture.queue_free()
+		_picture = null)
+
+
+func _close_budget() -> void:
+	if _budget and BuildBudget.current == _budget:
+		BuildBudget.end()
+	_budget = null
+
+
+func _exit_tree() -> void:
+	_close_budget()
+	if _picture:
+		get_viewport().disable_3d = false
 
 
 ## An install from before built-in graphics started on Low still runs on High. Its settings file does
@@ -206,6 +289,8 @@ func _build_stage() -> void:
 	_model.set_happy(0.7)  # [v10ui] the round eyes Lumi has in play (0.9 rested between two shapes: doubled eyes)
 
 	await BuildBudget.pause("title Lumi")
+	if _leaving:
+		return
 	_cam = Camera3D.new()
 	_cam.fov = 42.0
 	_cam.h_offset = -0.75  # shifts the robot to the right third, away from the menu
@@ -303,17 +388,24 @@ func _place_camera() -> void:
 
 func _process(delta: float) -> void:
 	_fit_song()  # [v6screens] the song's name changes as songs change
-	if _cam == null:
+	_fade_in()
+	var now: int = Time.get_ticks_msec()
+	_longest_ms = maxi(_longest_ms, now - _last_ms)
+	_last_ms = now
+	if _cam == null or (_cine and not _cine.built):
 		return
 	_t += delta
 	if _cine:
-		_cine.step(delta)  # [pod2] camera and Lumi
+		_cine.step(0.0 if _picture else delta)  # [pod2] camera and Lumi; the picture shows the first moment
 	else:
 		_pivot.position.y = 0.32 + sin(_t * 1.3) * 0.06
 		_pivot.rotation.y = sin(_t * 0.35) * 0.35
 		_pivot.rotation.z = sin(_t * 0.9) * 0.025
 		_model.look_toward(_cam.global_position)
 		_place_camera()
+
+
+func _fade_in() -> void:
 	if _intro_ms >= 0 and not _leaving and Loader.busy():
 		# The loading picture fades to this black, and only then does the title come up: the two are
 		# never on screen at once.
@@ -765,6 +857,7 @@ func _go(fade: bool) -> void:
 ## window) wrote the title's blank state over the player's slot.
 func _load_game() -> void:
 	SaveManager.enabled = not (DevHooks.has("fresh") or DevHooks.has("nosave"))
+	_close_budget()
 	Loader.goto(GAME_SCENE)
 
 

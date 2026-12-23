@@ -40,6 +40,7 @@ var cam: Camera3D
 var pivot: Node3D
 var model: PatchModel
 var juno: GlimBot
+var built := false  # setup() is done; on a first launch the title already runs meanwhile
 
 var _t: float = 0.0
 var _site: CrashSite
@@ -92,6 +93,7 @@ func setup(menu_: Node3D, cam_: Camera3D, pivot_: Node3D, model_: PatchModel) ->
 	menu.add_child(juno)
 	juno.set_light(2.5, 0.5)
 	juno.snap_to_target()
+	built = true
 	step(0.0)
 
 

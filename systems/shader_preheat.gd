@@ -18,7 +18,7 @@ const PACKED: String = "res://shader_cache"
 const BATCH: int = 4
 const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled"]
 const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
-const MAX_MS: int = 45000  # then the game goes on loading, and what is missing stops it where it is used
+const MAX_MS: int = 45000  # without any progress: then the game goes on loading, and what is missing stops it where it is used
 const SETTLE_MS: int = 20000
 const LATER_S: float = 8.0
 const COLD_SHARE: float = 0.6  # of the build's progress bar on a first launch
@@ -47,7 +47,29 @@ static var _made: bool = false  # every shader of the opening, and what the film
 static var _behind: bool = false  # the pipelines wait for the film: make_world()
 
 
-## Before the title screen builds, on a first launch: what the title itself draws. The loading
+## A first launch: the title opens at once over a picture of itself, with its menu, and what its stage
+## draws is made behind that (ui/main_menu.gd _open_on_picture). True too when the menu is built again meanwhile.
+static func title_behind() -> bool:
+	if DevHooks.has("no-preheat") or DevHooks.has("no-title-picture") or DisplayServer.get_name() == "headless":
+		return false
+	return not _title_ready if _begun else _is_first()
+
+
+## The hidden view comes first, behind the loading screen: it stops the picture for a moment. Then the title may show.
+static func begin_title() -> void:
+	if _begun:
+		return
+	_title = true
+	_work()
+	await _wait(func() -> bool: return _viewed)
+
+
+static func title_made() -> void:
+	while not _title_ready:
+		await _tree().process_frame
+
+
+## Without that picture: before the title screen builds, what the title itself draws. The loading
 ## picture keeps moving meanwhile; the title's first frame would stand still for it (15-20 s).
 static func title() -> void:
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
@@ -106,9 +128,14 @@ static func finish() -> void:
 
 static func _wait(done: Callable) -> void:
 	var t0: int = Time.get_ticks_msec()
+	var moved: int = t0
+	var share: float = _share
 	if first_time:
 		BuildBudget.current.reserve(COLD_SHARE)
-	while not done.call() and BuildBudget.active() and Time.get_ticks_msec() - t0 < MAX_MS:
+	while not done.call() and BuildBudget.active() and Time.get_ticks_msec() - moved < MAX_MS:
+		if _share != share:
+			share = _share
+			moved = Time.get_ticks_msec()
 		await BuildBudget.pause("shaders")
 		if BuildBudget.active():  # quit or gave up meanwhile
 			BuildBudget.current.reserved(_share)
@@ -126,10 +153,11 @@ static func _work() -> void:
 	_viewed = true
 	var known: Dictionary = {}  # done with the title
 	if _title:
-		await _compile(vp, _listed("title_"))
+		await _compile(vp, _listed("title_"), _layouts(), 0.0, 0.4)
 		for item: Variant in _listed("title_"):
 			known[JSON.stringify(item, "", true)] = true
-		_share = 0.0
+	var base: float = 0.4 if _go and _title else 0.0  # the bar already showed this much
+	_share = base
 	_title_ready = true
 	# Not while the title shows: one shader at a time still cost it frames of 110-170 ms, and more at
 	# once a frame of 19 s (Metal compiles in the order asked, so the title's own next one waits).
@@ -151,16 +179,16 @@ static func _work() -> void:
 		var shapes: Dictionary = _layouts("film_layouts")
 		if _title:  # their shaders are there; the film draws them on other kinds of meshes
 			film += _listed("title_").filter(func(item: Variant) -> bool: return shapes.has(_key(item)))
-		await _compile(vp, film, film_layouts())
-		await _make(first + last)
+		await _compile(vp, film, film_layouts(), base, lerpf(base, 1.0, 0.7))
+		await _make(first + last, {}, lerpf(base, 1.0, 0.7), 1.0)
 		_share = 1.0
 		_made = true
 		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		while _behind:
 			await _tree().process_frame
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var split: float = float(first.size()) / maxi(1, first.size() + last.size())
-	await _compile(vp, first, _layouts(), 0.0, split)
+	var split: float = lerpf(base, 1.0, float(first.size()) / maxi(1, first.size() + last.size()))
+	await _compile(vp, first, _layouts(), base, split)
 	await _compile(vp, last, _layouts(), split, 1.0)
 	_ready = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
@@ -252,6 +280,23 @@ static func _of_planet(id: String) -> Array:
 		shared[JSON.stringify(item, "", true)] = true
 	return ((own.get("shaders", []) as Array) + (own.get("materials", []) as Array)).filter(
 		func(item: Variant) -> bool: return not shared.has(JSON.stringify(item, "", true)))
+
+
+## A tiny view of the world of `vp` that shows nothing: the engine asks for all the pipelines of that world, and
+## they are made while the real picture goes on.
+static func ask_world(vp: Viewport) -> void:
+	var ask := SubViewport.new()
+	ask.size = Vector2i(64, 64)
+	ask.world_3d = vp.find_world_3d()
+	var cam := Camera3D.new()
+	cam.cull_mask = 0
+	ask.add_child(cam)
+	_tree().root.add_child(ask)
+	ask.render_target_update_mode = SubViewport.UPDATE_ONCE
+	for i: int in 2:  # a frame to ask, one to hand the work out
+		await _tree().process_frame
+	await _settled()
+	ask.queue_free()
 
 
 ## A flight to another planet, long after the start: only its own part is left to compile.

@@ -48,7 +48,7 @@ func _make() -> void:
 	var t_own: int = Time.get_ticks_msec()
 	await ShaderPreheat.make_world()
 	var t1: int = Time.get_ticks_msec()
-	await _ask_world()
+	await ShaderPreheat.ask_world(get_viewport())  # what the list does not have
 	if DevHooks.has("load-report"):
 		print("[behind-film] the film's %d short shaders after %d ms, %d more while the world's were made" % [own, t_own - t0, _short_ones() - own])
 		print("[behind-film] pipelines in %d ms, the world's own in %d ms, longest gap between two pictures %d ms" % [t1 - t_own, Time.get_ticks_msec() - t1, _longest])
@@ -58,22 +58,6 @@ func _make() -> void:
 
 static func _short_ones() -> int:
 	return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION)
-
-
-## What the list does not have: a view of the world that shows nothing makes the engine ask for all of it.
-func _ask_world() -> void:
-	var ask := SubViewport.new()
-	ask.size = Vector2i(64, 64)
-	ask.world_3d = get_viewport().find_world_3d()
-	var cam := Camera3D.new()
-	cam.cull_mask = 0
-	ask.add_child(cam)
-	add_child(ask)
-	ask.render_target_update_mode = SubViewport.UPDATE_ONCE
-	for i: int in 2:  # a frame to ask, one to hand the work out
-		await get_tree().process_frame
-	await ShaderPreheat._settled()
-	ask.queue_free()
 
 
 ## True while the film must stay where it is. After a moment it says why.

@@ -39,6 +39,16 @@ A very first start (no save folder, no caches): 33.0 and 33.6 s before, 23.4 s a
 
 Reading the last files beside the graphics preparation was tried too: 2.5 s less for the files, 2 s more for the preparation. Left out.
 
+## The title opens at once, over a picture of itself
+
+On the 2019 MacBook a truly cold start took 170 s to the title, and 93 s of that were the title's own loading (54 s of shaders, 34 s of building). Of its 39 shader kinds, 35 are in its first picture, so nothing could be left out.
+
+A first launch now shows the menu over a still picture of the stage (`ui/title_picture.png`), and the menu works. The stage is built behind it, a few milliseconds a frame, and fades in when it can be drawn. Play pressed before that leads on as usual: what is done by then is done, and the loading screen waits for the rest.
+
+- **In the cloud** the menu is there 1.3 s after the scripts. The stage's shaders, build and pipelines took 23 s behind it. Its first pictures then took 59 to 65 s, one of them 45 s: software drawing, so **a Mac has to show whether the menu stops at that moment**. `--load-report` prints it as `[title] behind its picture`.
+- **Later launches** are as before. `--no-title-picture` gives the old way on a first one.
+- **A loading screen gives up on the shaders after 45 s without progress**, not after 45 s. On that MacBook they took 165 s, so the game went on without most of them and then stood still for up to 62 s at a time.
+
 ## A new game: the world is made ready behind the film
 
 On an M5 Mac, a first start built 120 shader kinds in 103 s, one after another, and each lit one took about a second whatever it was. So the biggest saving is not to wait for them. The opening film's first 75 seconds are space scenes on a stage of their own, which never draw the world.
@@ -82,13 +92,15 @@ Not known yet: whether the film stays smooth on a Mac or the Dell while the worl
 | The first world loads another file | `godot --headless --path . -s tools/first_start/files.gd` (`tests/test_first_picture.gd` fails until it is run) |
 | The code of a made-up sound | `godot --headless --path . -s tools/first_start/sounds.gd` (`tests/test_made_sounds.gd` says so) |
 | What the film shows in space | `godot --headless --path . res://tools/first_start/film.tscn -- --write` (`tests/test_behind_film.gd` fails until it is run) |
+| The title's stage, its camera or its light | `tools/first_start/title_picture.tscn` takes the picture again (the command is in its script) |
 | The game needs a developer tool | `DevHooks.tool("name")`, never the class name (`tests/test_start_scripts.gd`) |
 
 ## Measure it again
 
 ```
 greenfall -- --load-report --no-intro --fresh --new-game [--no-preheat] [--many-files] [--no-first-files]
+greenfall -- --load-report --menu [--no-title-picture]
 greenfall -- --load-report --intro --fresh --orbit [--no-behind-film]
 ```
 
-`[step]` lines give each step's time, the main thread's own share and what the rest waited for. `[file]` lines name a file that was waited for. `--no-preheat` leaves the graphics preparation out. `--many-files` makes a software renderer load files side by side, as a graphics card does. The second line plays the film: `[behind-film]` says how long the world took behind it, `[intro] ran` how each shot ran. `--no-first-files` leaves out the reading beside the scripts.
+`[step]` lines give each step's time, the main thread's own share and what the rest waited for. `[file]` lines name a file that was waited for. `--no-preheat` leaves the graphics preparation out. `--many-files` makes a software renderer load files side by side, as a graphics card does. The second line stops at the title, the third plays the film: `[behind-film]` says how long the world took behind it, `[intro] ran` how each shot ran. `--no-first-files` leaves out the reading beside the scripts.
