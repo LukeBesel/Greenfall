@@ -516,7 +516,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("open_command"):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno"):
 		cancel_stroke()
 		return  # The world handles closing Command or opening Pause.
 	if event is InputEventKey:
@@ -769,7 +769,7 @@ static func job_binding(pad: bool) -> InputEvent:
 	if pad:
 		var down := Settings._joy(JOY_BUTTON_DPAD_DOWN)
 		return down if Settings.find_conflict("tool_scoop", down).is_empty() else null
-	for key: Key in [KEY_J, KEY_K, KEY_U, KEY_N]:
+	for key: Key in [KEY_N, KEY_J, KEY_K, KEY_U]:
 		var ev := Settings._key(key)
 		if Settings.find_conflict("", ev).is_empty() and not Settings.same_event(ev, pin_binding(false)):
 			return ev

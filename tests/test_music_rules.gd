@@ -207,19 +207,18 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	assert_false(Glim.is_found())
 	assert_true(Tunes.can_play_anywhere("sunbaked"), "the first song plays without Juno or a CD player")
 	assert_false(Tunes.find_first_cd(), "once")
-	# A controller walk can run immediately before this suite. The first
-	# disc predates Juno, so Pause still calls this entry Radio.
+	# A controller walk can run immediately before this suite.
 	var previous_pad := Settings.last_input_pad
 	Settings.last_input_pad = false
 	var keyboard := Tunes.first_cd_text("sunbaked")
 	assert_string_contains(keyboard, "Sunbaked")
-	assert_string_contains(keyboard, Settings.glyph("open_radio"))
+	assert_string_contains(keyboard, Settings.glyph("open_juno"))
 	assert_string_contains(keyboard, "Juno")
 	Settings.last_input_pad = true
 	var pad := Tunes.first_cd_text("sunbaked")
 	assert_string_contains(pad, "Sunbaked")
 	assert_string_contains(pad, "before the disaster")
-	assert_true(pad.ends_with("\nPause > Radio"))
+	assert_true(pad.ends_with("\n" + Settings.glyph("open_juno")))
 	Settings.last_input_pad = previous_pad
 	var saved: String = JSON.stringify(GameState.flags)
 	GameState.flags = JSON.parse_string(saved)

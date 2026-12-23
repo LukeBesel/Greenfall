@@ -158,7 +158,7 @@ func test_goal_tracker_compact_and_expandable() -> void:
 	var gp := GoalsPanel.new()
 	add_child_autofree(gp)
 	assert_false(gp.expanded)
-	gp.toggle()
+	gp.set_expanded(true)
 	assert_true(gp.expanded)
 	gp.set_checklist("Hold  LMB  to scoop   2/8")
 	assert_true(gp.checklist.visible)
@@ -175,7 +175,7 @@ func test_hud_mode_setting_persists() -> void:
 	assert_eq(Settings.hud_mode, Settings.HudMode.FULL)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Settings.settings_path))
 	Settings.settings_path = path
-	assert_true(InputMap.has_action("toggle_goals"), "goal tracker toggle is bound")
+	assert_true(InputMap.has_action("open_juno"), "the way to the goals is bound")
 
 
 func test_first_clean_blocks_count_in_the_hud_and_map_before_one_percent() -> void:

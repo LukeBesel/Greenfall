@@ -94,7 +94,6 @@ func _ready() -> void:
 	var codex_btn: Button = _button(vb, tr("Codex"), func() -> void:
 		close_menu()
 		codex_requested.emit())
-	Settings.bind_text(codex_btn, func() -> String: return _tagged(tr("Codex  [%s]"), "open_codex"))  # [deck]
 	buttons.append(codex_btn)
 	# [v11film] Owner: "add rewatch option to cut scene for a little bit after it happens". Shown
 	# for the first half hour of play while Lumi is near the pod (Intro.rewatch_offered); after
@@ -113,7 +112,7 @@ func _ready() -> void:
 			tut.skip())
 	skip_btn.name = "SkipTutorialBtn"  # only while the opening checklist runs
 	buttons.append(skip_btn)
-	var photo_btn: Button = _button(vb, tr("Photo mode  [%s]") % Settings.glyph("photo_mode"), func() -> void:  # [photo]
+	var photo_btn: Button = _button(vb, tr("Photo mode"), func() -> void:  # [photo]
 		close_menu()
 		photo_requested.emit()
 		# [g4pad] Nobody listened to that signal since the flat world went: the button closed the
@@ -122,16 +121,14 @@ func _ready() -> void:
 		if ph is PhotoMode and photo_requested.get_connections().is_empty():
 			(ph as PhotoMode).open.call_deferred(true))
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
-	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
 	buttons.append(photo_btn)
-	var radio_btn: Button = _button(vb, tr("Radio  [%s]") % Settings.glyph(TunesPicker.ACTION), func() -> void:  # [v10snd]
+	var radio_btn: Button = _button(vb, tr("Music"), func() -> void:  # [v10snd]
 		close_menu()
 		var w: Node = get_tree().current_scene
 		var pk: Node = w.find_child("TunesPicker", true, false) if w else null
 		if pk:
 			pk.call_deferred("open"))
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
-	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
 	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery
@@ -149,7 +146,7 @@ func _ready() -> void:
 	buttons.append(quit_btn)
 	_buttons = buttons
 	_link_focus()
-	# [onboard] The controls at a glance, under the menu (in game: hold Tab away from the workbench).
+	# [onboard] The controls at a glance, under the menu.
 	var keys_mc := MarginContainer.new()
 	keys_mc.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)  # [ui4] full width: the strip wraps instead of running off a small screen
 	keys_mc.add_theme_constant_override("margin_left", 24)
@@ -194,15 +191,6 @@ func _dev_open() -> void:
 	await DevHooks.wait_wall(DevHooks.get_f("pause-at", maxf(1.0, DevHooks.get_f("shot-delay", 6.0) - 4.0)))
 	if is_inside_tree() and not is_open:
 		open_menu()
-
-
-## [g4pad] "Photo mode  [P]": the key in brackets is a keyboard shortcut. On a controller the
-## menu itself is the way in, so the name stands alone (it showed "[P]", "[N]" and "[Share]" to a
-## pad player: keys he does not have).
-static func _tagged(text: String, action: String) -> String:
-	if Settings.last_input_pad:
-		return text.substr(0, text.find("[")).strip_edges() if "[" in text else text
-	return text % Settings.glyph(action)
 
 
 ## Up and down move between the buttons that are shown (some come and go: Photo mode, Keepsakes,
@@ -283,7 +271,6 @@ func open_menu() -> void:
 	var rb: Button = _menu.find_child("RadioBtn", true, false) as Button  # [v10snd]
 	if rb:
 		rb.visible = Tunes.radio_open() or Tunes.glim_built()
-		rb.text = PromptGlyph.shortcut(tr("Juno")+"  [%s]" if Tunes.glim_built() else tr("Radio  [%s]"), TunesPicker.ACTION)
 	var kb: Button = _menu.find_child("KeepsakesBtn", true, false) as Button  # [v6screens]
 	if kb:
 		kb.visible = not ExtrasPanel.open_tabs().is_empty()

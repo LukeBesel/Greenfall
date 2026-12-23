@@ -451,7 +451,7 @@ static func grant(id: String, quiet: bool = false) -> bool:
 
 
 static func discovery_text(id: String) -> String:
-	var key := Settings.glyph("open_radio")
+	var key := Settings.glyph("open_juno")
 	var hint := TranslationServer.translate("Press %s at the CD player. Juno’s Music upgrade lets you play anywhere.") % key
 	if glim_music():
 		hint = TranslationServer.translate("Press %s to play it anywhere.") % key
@@ -759,10 +759,7 @@ static func first_cd_playing(id: String, deck: Node = director()) -> bool:
 
 
 static func receiver_control() -> String:
-	if Settings.last_input_pad:
-		var item := TranslationServer.translate("Juno") if glim_built() else TranslationServer.translate("Radio")
-		return TranslationServer.translate("Pause") + " > " + item
-	return Settings.glyph("open_radio")
+	return Settings.glyph("open_juno")
 
 
 static func first_cd_text(id: String, deck: Node = director()) -> String:

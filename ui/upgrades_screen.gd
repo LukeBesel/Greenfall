@@ -545,7 +545,7 @@ func _notification(what: int) -> void:
 
 
 func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("open_upgrades")
+	return tr("Close  [%s]") % Settings.glyph("open_globe")
 
 
 func open_screen() -> void:
@@ -593,7 +593,7 @@ func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
-	if event.is_action_pressed("open_upgrades"):
+	if event.is_action_pressed("open_globe"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 		return

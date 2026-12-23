@@ -2162,8 +2162,15 @@ func _next_robot() -> String:
 	return ""
 
 
+var _land_left: float = 0.0  # kept for the tick: _manage() asks dozens of times, over every hex
+var _land_left_tick: int = -1
+
+
 ## Share of the land junk volume still on the ground.
 func _land_left_frac() -> float:
+	if _land_left_tick == Engine.get_physics_frames():
+		return _land_left
+	_land_left_tick = Engine.get_physics_frames()
 	var f: HexField = world.field
 	var left: float = 0.0
 	var total: float = 0.0
@@ -2172,7 +2179,8 @@ func _land_left_frac() -> float:
 			total += f.hex_total[h]
 			if not f.is_clean(h):
 				left += f.hex_left[h]
-	return left / maxf(total, 1.0)
+	_land_left = left / maxf(total, 1.0)
+	return _land_left
 
 
 func _lake_dirty() -> bool:
