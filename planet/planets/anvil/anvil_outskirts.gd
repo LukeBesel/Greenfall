@@ -1615,3 +1615,8 @@ static func _try(out: Array[Dictionary], used: Array, piece: String, along: floa
 	out.append(e)
 	used.append(r)
 	return true
+
+
+## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "outskirts"). Not wired yet.
+static func hook(_host: Node3D, _ctx: Dictionary) -> Node3D:
+	return null

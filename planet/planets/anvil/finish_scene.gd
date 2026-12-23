@@ -702,3 +702,8 @@ func _camera() -> void:
 	var xf := Transform3D(Basis.IDENTITY, pos).looking_at(look, Vector3.UP)
 	camera.transform = _site_root.transform * _site.transform * xf
 	camera.fov = lerpf(float(s[6]), float(s[7]), k)
+
+
+## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "finish"). Not wired yet.
+static func hook(_world: Node, _ctx: Dictionary) -> Node:
+	return null
