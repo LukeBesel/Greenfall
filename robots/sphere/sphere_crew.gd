@@ -2829,6 +2829,8 @@ func _think(u: Dictionary, dt: float) -> void:
 			b.stop_m = 0.5
 	if b:
 		b.working = u["mode"] == "work"
+		if u["mode"] != "hello":  # called away in the middle of its look round it went on spinning
+			b.look_turn = 0.0
 		if u.has("spd0") and u["mode"] != "work":  # [g11] off the lane: its own speed again
 			b.speed = float(u["spd0"])
 			u.erase("spd0")
