@@ -1291,14 +1291,14 @@ func _arc(p: Patch) -> bool:
 							return true
 						fy.build(_hop_to, bid)
 						return true
-					return false  # earn its price here
+					return _far_work(p, os_)  # earn its price here
 				if stp == "robot":  # the base's first robot: walk to its Bot Bay, pay, build
 					_set_far_step("robot")
 					var bay: BotBay = BotBay.of(world, str(_hop_to))
 					var fl: Fleet = world.get("fleet") as Fleet
 					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
 					if not order.is_empty() and float(order["left"]) > 0.0:
-						return false  # paid: clean here while the Bay builds it
+						return _far_work(p, os_)  # paid: clean here while the Bay builds it
 					var rid: String = str(order.get("type", ""))
 					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
@@ -1310,14 +1310,14 @@ func _arc(p: Patch) -> bool:
 							_go(p, bay.stand_point(), 1.0)
 							return true
 						return hire(fl, bay, rid)
-					return false  # earn its price here
+					return _far_work(p, os_)  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
 					# [playtest] Earn the wake's price here first, as for a build: a wake it couldn't pay
 					# failed and the bot went on as if woken (at Garden Row: on to the rocket step, which
 					# only comes after the wake, so it cleaned there for the rest of the run).
 					if not HubPlan.at_limit(os_.purpose.planet) and not GameState.can_afford_all(HubPlan.wake_cost(os_.purpose.planet)):
-						return false
+						return _far_work(p, os_)
 					var lm: Dictionary = os_.purpose.landmark(_hop_to)
 					if not lm.is_empty() and p.global_position.distance_to(lm["pos"]) > 9.0 and _task_t < 60.0:
 						_set_task("landmark")
@@ -1358,6 +1358,14 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
+	if d.get("at", "") == "tower" and os_.purpose.site == 0:  # a card step done with E at the home signal tower
+		var mast: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		if mast != null and p_ok(p) and p.carried.is_empty():
+			_set_task("tower")
+			if _go(p, mast.global_position, 1.4) < 2.1 and _cooldown <= 0.0:
+				_interact = true
+				_cooldown = 1.0
+			return true
 	if d.has("_ending") and Homeward.ending_open() and p_ok(p):
 		# [playtest] "Go home": walk to the card's beam (the home base's signal tower) and wait there, as a
 		# player does; the finale starts once Lumi is within HomewardDirector.HOME_R of it. The bench
@@ -1871,6 +1879,17 @@ func _far_steps_line() -> String:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)
+
+
+## Work at the far base Lumi is at while its next step waits for money or a robot. The normal rounds
+## only know the home base's ground: they walked the bot off to the far side of the planet.
+func _far_work(p: Patch, os_: OrbitSites) -> bool:
+	_far_focus(p, os_)
+	if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+		_set_task("far_walk")
+		_go(p, world.field.hex_center(_focus_hex), 3.0)
+		return true
+	return false
 
 
 ## [v6pace] Aim the cleaning at the nearest dirty cell the station counts (its region, not water,

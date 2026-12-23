@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows (bases 7 to 9 of the main path now).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at 15% clean, during it; the story ends with tw_answer after the last main base (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows (bases 7 to 9 of the main path now).",
   "objectives": [
     {
       "id": "tw_pad",
@@ -320,6 +320,28 @@
       ]
     },
     {
+      "id": "tw_pct20",
+      "text": "Clean 12% of Tidewell",
+      "short": "Tidewell to 12%",
+      "desc": "Keep clearing hexes near any base. Rime opens at 15%.",
+      "type": "planet_pct",
+      "target": 0.12,
+      "lines": [
+        "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
+      ]
+    },
+    {
+      "id": "tw_pct25",
+      "text": "Clean 15% of Tidewell",
+      "short": "Tidewell to 15%",
+      "desc": "Clear the last few marked hexes. Rime opens, and the islands here still need you.",
+      "type": "planet_pct",
+      "target": 0.15,
+      "lines": [
+        "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+      ]
+    },
+    {
       "hub": 9
     },
     {
@@ -335,28 +357,20 @@
       ]
     },
     {
-      "id": "tw_pct20",
-      "text": "Clean 12% of Tidewell",
-      "short": "Tidewell to 12%",
-      "desc": "Keep clearing hexes near any base. Rime opens at 15%.",
-      "type": "planet_pct",
-      "target": 0.12,
-      "lines": [
-        "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
-      ]
-    },
-    {
       "hubs": "rest"
     },
     {
-      "id": "tw_pct25",
-      "text": "Clean 15% of Tidewell",
-      "short": "Tidewell to 15%",
-      "desc": "Clear the last few marked hexes to open the way to Rime.",
-      "type": "planet_pct",
-      "target": 0.15,
+      "id": "tw_answer",
+      "text": "Answer the harbour radio from the signal tower",
+      "short": "Answer the harbour radio",
+      "desc": "The radio has been calling all this time. Go to the signal tower at your first base and reply.",
+      "type": "flag",
+      "key": "tw_harbour_answered",
+      "target": 1,
+      "at": "tower",
+      "radio": true,
       "lines": [
-        "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+        "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
       ]
     }
   ],

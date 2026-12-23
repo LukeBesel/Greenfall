@@ -2811,6 +2811,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place", "pos": (world.first_seed as FirstSeed).greenhouse_point(), "row": []}
 			elif key == "seen_deer":  # [clarity] a deer is met, not walked to
 				out["to"] = ""
+			elif def.get("at", "") == "tower":  # done with E at the home base's signal tower (Tidewell's last step)
+				out = _tower_target()
 			else:
 				out["to"] = "hex"
 		"stat":
@@ -3164,6 +3166,16 @@ func away_rocket() -> Variant:
 	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or os_.rocket_spot == null or not os_.rocket_spot.visible:
 		return null
 	return os_.rocket_spot.global_position
+
+
+## The home base's signal tower; from another base the rocket, which flies there.
+func _tower_target() -> Dictionary:
+	var at: Variant = away_rocket()
+	var sites := OrbitSites.of(world)
+	if at == null and (sites == null or sites.purpose == null or sites.purpose.site == 0):
+		var tower: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		at = tower.global_position if tower else null
+	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
 
 
 ## The recorders are all near the starting yard. Only recommend a hop
