@@ -19,6 +19,9 @@ extends RefCounted
 ##   cooling_towers  hub: squat hyperboloid cooling towers, big pipes, brick pump house
 ##   furnace_row     hub: a workers' town street, brick terraces, the canteen, a little square
 ##   ore_dock        hub: canal with ore barges, ship loader, hopper bins, bucket-wheel reclaimer
+## [anvil-looks] Bases 11-20 (switchback_yard, raincatch, kiln_street, bucket_bend, twin_flues,
+## ribbon_mill, blackglass_cut, roundhouse_end, pipe_orchard, lantern_court) keep their prefab id
+## in data/planets.json but build a design of their own, picked by opts.hub.id (AnvilHubs.LOOKS).
 ## Hubs take an optional opts {"seed"} / {"hub_index"}: build(site_root, id, stage, r, opts).
 ## Every site is fully trashed while ruined (junk MultiMeshes with the rust/soot coat, scrap
 ## mounds); restoration clears the trash, cools the lava, greens the ground and plants it, and

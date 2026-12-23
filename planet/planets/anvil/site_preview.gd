@@ -4,6 +4,11 @@ extends Node3D
 ## (shared SkyDirector + BinarySun), a dust backdrop and the site, without loading the game world.
 ##   godot --path . res://planet/planets/anvil/site_preview.tscn -- --anvil-site=id,stage,restoration
 ##     --planet-view=x,y,z,lx,ly,lz[,fov] --time=0.4 [--quality=1 --shot=... --shot-delay=S --quit-after=S]
+## [anvil-looks] More flags: --anvil-hub=<hub id> builds that base as the globe does (its own design
+## when it has one; a design's id also works as the site id, e.g. --anvil-site=lantern_court,5,1),
+## --anvil-seed=N turns it like a placed base, --anvil-stats prints its cost and what stands in
+## the core, --anvil-board=DIR --anvil-list=id,id,.. [--anvil-board-frames=N] saves one picture
+## per listed site in a single run (DIR/<id>_s<stage>.png) and quits.
 ## Properties named like the slice's (_env, _sun, sky_director) so AnvilEnv's sky code works here.
 
 var _env: Environment

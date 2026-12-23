@@ -26,12 +26,33 @@ func _build(prefab: String, hub: Dictionary, index: int, stage: int) -> Dictiona
 		if c is MeshInstance3D:
 			names.append(String(c.name))
 	names.sort()
-	var out: Dictionary = {"ok": built != null, "children": built.get_child_count(), "stage": int(built.get_meta("stage")),
+	var lm_hits: int = 0
+	if built.has_meta("landmark"):
+		lm_hits = _solid_near(built, (built.get_meta("landmark") as Dictionary)["pos"], 1.4)
+	var out: Dictionary = {"lm_hits": lm_hits, "ok": built != null, "children": built.get_child_count(), "stage": int(built.get_meta("stage")),
 		"look": str(built.get_meta("look", "")), "landmark": built.get_meta("landmark", {}), "names": names,
 		"stats": PREVIEW.stats(built)}
 	site_root.free()
 	_made[key] = out
 	return out
+
+
+## Corners and centres of collidable triangles (SitePrefab's rule: meshes 0.9 m tall or more, not
+## the ground) standing 0.45 to 2.5 m up within r of a site-local spot: 0 means Lumi can stand there.
+func _solid_near(built: Node3D, spot: Vector3, r: float) -> int:
+	var hits: int = 0
+	var inv: Transform3D = built.global_transform.affine_inverse()
+	for n: Node in built.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		if mi.mesh == null or not mi.visible or mi.mesh.get_aabb().size.y < 0.9 or mi.has_meta("no_collide") or String(mi.name) == "Ground":
+			continue
+		var xf: Transform3D = inv * mi.global_transform
+		var f: PackedVector3Array = mi.mesh.get_faces()
+		for k: int in range(0, f.size(), 3):
+			for p: Vector3 in [xf * f[k], xf * f[k + 1], xf * f[k + 2], xf * ((f[k] + f[k + 1] + f[k + 2]) / 3.0)]:
+				if p.y > 0.45 and p.y < 2.5 and Vector2(p.x - spot.x, p.z - spot.z).length() < r:
+					hits += 1
+	return hits
 
 
 func test_every_base_builds_ruined_and_restored() -> void:
@@ -75,6 +96,8 @@ func test_ten_extra_bases_have_their_own_design() -> void:
 		var pos: Vector3 = lm["pos"]
 		assert_gt(Vector2(pos.x, pos.z).length(), 13.0, id + ": the landmark spot is outside the core")
 		assert_gt((lm["top"] as Vector3).y, 7.0, id + ": the landmark stands tall")
+		for stage: int in [1, 5]:
+			assert_eq(int(_build(str(hub["prefab"]), hub, i, stage)["lm_hits"]), 0, "%s stage %d: something solid stands on the landmark spot" % [id, stage])
 		var look: Dictionary = AnvilHubs.LOOKS[id]
 		assert_false(seen.has(look["landmark"]), id + ": landmark name used twice")
 		seen[look["landmark"]] = true
@@ -111,3 +134,14 @@ func test_cost_stays_in_line() -> void:
 					assert_lte(int(s[k]), int(worst_old[k]), "%s stage %d: %s over the heaviest older base" % [hub["id"], stage, k])
 	for row: String in rows:
 		print(row)
+
+
+func test_ten_designs_build_at_every_stage() -> void:
+	var hubs: Array = _hubs()
+	for i: int in range(10, 20):
+		var hub: Dictionary = hubs[i]
+		for stage: int in [2, 3, 4]:
+			var built: Dictionary = _build(str(hub["prefab"]), hub, i, stage)
+			assert_true(bool(built["ok"]) and int(built["stage"]) == stage, "%s stage %d builds" % [hub["id"], stage])
+			assert_eq(int(built["stats"]["core_hits"]), 0, "%s stage %d: the core is clear: %s" % [hub["id"], stage, str(built["stats"]["core_where"])])
+			assert_eq(int(built["lm_hits"]), 0, "%s stage %d: the landmark spot is free" % [hub["id"], stage])

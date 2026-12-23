@@ -1873,9 +1873,10 @@ static func rain_funnel(b: KitMesh.Builder, c: Vector3, h: float, rr: float, mod
 	b.rod("paint:pipe", t * Vector3(r0 + 0.25, neck - 0.3, 0), t * Vector3(r0 + 0.25, 0.9, 0), 0.2, 8)
 	KitProps.ladder(b, t * x(Vector3(0, 0.6, r0 + 0.05)), neck - 0.8)
 	if restored:
-		var y1: float = neck + (h - neck) * 0.62
-		var r1: float = r0 + (rr - r0) * pow(0.62, 1.45)
-		b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(r1 + 0.04, y1, 1), Vector3(r1 + 0.3, y1 - 0.25, 0), Vector3(rr - 0.1, h - 0.8, 0), Vector3(rr - 0.3, h - 0.55, 1)]), 28), t)
+		# A planter round the foot, a warm line under the rim.
+		for k3: int in 3:
+			var a3: float = TAU * k3 / 3.0 + 0.5 + PI / 3.0
+			KitProps.planter(b, t * Transform3D(Basis(Vector3.UP, -a3 + PI * 0.5), Vector3(cos(a3), 0, sin(a3)) * (r0 * 2.2 + 1.0)), 2.2, "restored")
 		b.add("trim:warm", ring(rr + 0.12, rr + 0.2, h - 0.2, h - 0.12, 32), t)
 
 
@@ -2859,7 +2860,7 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 			var f: float = float(i) / ny
 			var y: float = top * f
 			var out: float = rng.randf_range(0.0, 0.75) * (1.0 if i > 0 and i < ny else 0.3)
-			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f - out))
+			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j: int in nx:
@@ -2944,7 +2945,7 @@ static func _blackglass_cut(kit: AnvilEnv, root: Node3D, stage: int, restoration
 		face.name = "GlassFace"
 		face.mesh = glass_face_mesh(60.0, 8.8, -2.3, 1715)
 		face.material_override = glass
-		face.position = Vector3(0, 0, zc - 4.4)
+		face.position = Vector3(0, 0, zc - 4.15)
 		root.add_child(face)
 		var sb := Batch.new()
 		var rng := RandomNumberGenerator.new()
