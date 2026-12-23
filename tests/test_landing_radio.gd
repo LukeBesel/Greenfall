@@ -16,8 +16,13 @@ class Yard:
 	var interactables: Interactables
 	var at_bench: bool = false
 
+	var bench := Vector3.ZERO
+
 	func near_bench() -> bool:
 		return at_bench
+
+	func bench_pos() -> Vector3:
+		return bench
 
 
 func before_each() -> void:
@@ -95,7 +100,12 @@ func test_on_the_deck_the_workbench_keeps_its_key() -> void:
 	assert_eq(y.interactables.prompt(y.patch.global_position), "", "E fixes the bench")
 	GameState.world["hub_level"] = 2
 	r.set_built(true, false)
-	assert_ne(y.interactables.prompt(y.patch.global_position), "", "beside the bench it answers in its own reach")
+	# Beside the bench (2.8 m from it, as in the yard) it answers in front of itself, and not near the bench.
+	var front := r._anchor.global_position
+	y.bench = front + Vector3(0, 0, 2.8)
+	assert_ne(y.interactables.prompt(front), "", "in front of the radio")
+	y.patch.global_position = front + Vector3(0, 0, 1.0)  # 1.8 m from the bench, and nearer to the radio
+	assert_eq(y.interactables.prompt(y.patch.global_position), "", "the bench keeps E close by")
 
 
 func test_it_needs_lumi_beside_it() -> void:
