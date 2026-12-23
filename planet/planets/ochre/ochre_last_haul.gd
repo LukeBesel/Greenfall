@@ -608,7 +608,7 @@ func _farewell() -> void:
 	_busy = false
 
 
-## Low before the garden, OH-7 behind it, slowly drawing back.
+## Low before the garden, OH-7 behind it, slowly drawing back (Reduced motion: one still, half way).
 func _frame_garden(cam: Camera3D) -> void:
 	var f: Transform3D = _stop_frame()
 	var b := Basis(Vector3.UP, OH7_YAW)
@@ -617,6 +617,9 @@ func _frame_garden(cam: Camera3D) -> void:
 	var z: Vector3 = f * (OH7 + b * Vector3(38.0, 6.5, 15.0))
 	var at: Vector3 = f * (OH7 + b * Vector3(6.0, 4.0, 0.0))
 	cam.fov = 52.0
+	if Settings.reduced_motion:
+		cam.look_at_from_position(a.lerp(z, 0.5), at, up)
+		return
 	cam.look_at_from_position(a, at, up)
 	cam.create_tween().tween_method(func(k: float) -> void:
 		cam.look_at_from_position(a.lerp(z, k), at, up), 0.0, 1.0, 20.0).set_trans(Tween.TRANS_SINE)

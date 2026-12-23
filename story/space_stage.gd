@@ -1573,6 +1573,11 @@ static func shake_offset(t: float, amount: float) -> Vector3:
 	return Vector3(sin(t * 23.0) + sin(t * 37.3 + 1.3) * 0.6, sin(t * 29.1 + 0.7) + sin(t * 41.7) * 0.6, sin(t * 19.7 + 2.1)) * amount
 
 
+## How much of a hit's shake reaches the film's camera: Camera shake, and none with Reduced motion.
+static func shake_share() -> float:
+	return 0.0 if Settings.reduced_motion else Settings.shake_intensity
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _dur > 0.0:
@@ -1582,7 +1587,7 @@ func _process(delta: float) -> void:
 		cam.global_transform = _from.interpolate_with(_to, e)
 		cam.fov = lerpf(_fov_from, _fov_to, e)
 	if shake > 0.0:
-		var o: Vector3 = shake_offset(_t, shake)
+		var o: Vector3 = shake_offset(_t, shake * shake_share())
 		cam.global_position += o * 0.12
 		cam.rotate_object_local(Vector3(0, 0, 1), o.z * 0.006)
 		shake = maxf(0.0, shake - delta * 0.8)

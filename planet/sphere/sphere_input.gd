@@ -78,7 +78,8 @@ static func _jb(b: JoyButton) -> InputEvent:
 
 
 ## [input] A captured mouse's look in screen pixels (on a Retina screen, in points), times `inv` on
-## y (`inv_x` on x: look_signs gives both). `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
+## y and `inv_x` on x (look_signs gives both).
+## `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
 ## for the same hand movement and a 150% interface scale cut it by a third. A motion made in code
 ## with only `relative` set still counts.
 static func mouse_look(m: InputEventMouseMotion, inv: float, inv_x: float = 1.0) -> Vector2:
