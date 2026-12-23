@@ -1,5 +1,5 @@
 {
-	"_doc": "Rare old TVs that show Verdance as it was (story/vision_tvs.gd, vision_player.gd, vision_scenes.gd). slots: one TV per town on the way to the ending, in the order the player usually reaches them (site = town number, minute = about when, min_m / max_m = metres from that town's landing pad). Which vision a slot shows is shuffled by the save's seed. visions: oldest first; age numbers them in the Codex, scene picks the set, line is WREN's one line after it. The later planets' are in data/planets/<id>/visions.json, where a slot names its own vision.",
+	"_doc": "Rare old TVs that show Verdance as it was (story/vision_tvs.gd, vision_player.gd, vision_scenes.gd). slots: one TV per town on the way to the ending, in the order the player usually reaches them (site = town number, minute = about when, min_m / max_m = metres from that town's landing pad). Which vision a slot shows is shuffled by the save's seed. visions: oldest first; age numbers them in the Codex, scene picks the set, line is WREN's one line after it. The later planets' are in data/planets/<id>/visions.json, where a slot names its own vision and may keep ground free for something else (free: boxes [x, z, x, z] in metres, in the base's own frame).",
 	"length_s": 20.0,
 	"tune_in_s": 1.6,
 	"fade_s": 1.4,
