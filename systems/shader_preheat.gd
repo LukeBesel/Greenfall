@@ -16,6 +16,11 @@ const CACHE: String = "user://shader_cache"
 ## compiles as usual.
 const PACKED: String = "res://shader_cache"
 const BATCH: int = 4
+## The menu waits for a kind that is being made as soon as it needs one itself (Metal makes them in the
+## order asked). Four at once stopped it for up to 16 s on a 2019 MacBook. The first TRY kinds, made
+## behind the loading picture, tell whether one at a time is quick enough.
+const TRY: int = 4
+const MENU_WAIT_MS: int = 700
 const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled"]
 const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
 const MAX_MS: int = 45000  # without any progress: then the game goes on loading, and what is missing stops it where it is used
@@ -40,6 +45,10 @@ static var _ready: bool = false  # all the opening needs
 static var _share: float = 0.0  # of that, done
 static var _title: bool = false  # this start began on the title
 static var _title_ready: bool = false
+static var _menu: bool = false  # the title's menu is to be used meanwhile: one kind at a time
+static var _tried: int = 0  # kinds made that way
+static var _try_ms: int = 0
+static var _slow: bool = false  # too slow for that here: the loading picture stays, and the world is made before the film
 static var _go: bool = false  # the opening is next
 static var _viewed: bool = false  # the hidden view stands
 static var _hold: bool = false  # files are being read: see release()
@@ -55,13 +64,21 @@ static func title_behind() -> bool:
 	return not _title_ready if _begun else _is_first()
 
 
-## The hidden view comes first, behind the loading screen: it stops the picture for a moment. Then the title may show.
-static func begin_title() -> void:
+## The hidden view comes first, behind the loading screen: it stops the picture for a moment. Then a few kinds
+## to see how fast this computer is. True: the menu may show now. False: it would keep stopping, so all of the
+## title's kinds were made behind the loading picture.
+static func begin_title() -> bool:
 	if _begun:
-		return
+		return not _slow
 	_title = true
+	_menu = true
 	_work()
-	await _wait(func() -> bool: return _viewed)
+	await _wait(func() -> bool: return _tried >= TRY or _title_ready)
+	if _tried < TRY:
+		_slow = true
+	if _slow:
+		await _wait(func() -> bool: return _title_ready)
+	return not _slow
 
 
 static func title_made() -> void:
@@ -84,7 +101,8 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 ## film: the opening film comes first. Then a first launch waits only for the shaders and for what the film
-## shows; the world's pipelines are made while it plays (systems/behind_film.gd).
+## shows; the world's pipelines are made while it plays (systems/behind_film.gd). Not on a slow computer
+## (begin_title): a 2019 MacBook stopped the film some 30 times for over a second.
 static func run(p_planet: String = "", film: bool = false) -> void:
 	BehindFilm.choose(false)
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
@@ -94,7 +112,7 @@ static func run(p_planet: String = "", film: bool = false) -> void:
 		await _next_planet()
 		return
 	_go = true
-	BehindFilm.choose(film and (first_time or not _begun and _is_first()))
+	BehindFilm.choose(film and not _slow and (first_time or not _begun and _is_first()))
 	_behind = BehindFilm.on
 	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
 	# the compiles into play: 20 frames over 100 ms in the first quarter minute instead of 11.
@@ -156,6 +174,7 @@ static func _work() -> void:
 		await _compile(vp, _listed("title_"), _layouts(), 0.0, 0.4)
 		for item: Variant in _listed("title_"):
 			known[JSON.stringify(item, "", true)] = true
+	_menu = false
 	var base: float = 0.4 if _go and _title else 0.0  # the bar already showed this much
 	_share = base
 	_title_ready = true
@@ -215,15 +234,29 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 	var forms: Dictionary = await _make(items, layouts, from, mid)
 	var made: Array = forms.keys()
 	var t1: int = Time.get_ticks_msec()
-	for i: int in range(0, made.size(), BATCH):
-		for r: Resource in made.slice(i, i + BATCH):
+	var i: int = 0
+	while i < made.size():
+		var single: bool = _menu and not _slow and not _go
+		var many: int = 1 if single else BATCH
+		var t2: int = Time.get_ticks_msec()
+		for r: Resource in made.slice(i, i + many):
 			var m: Material = _material_of(r)
 			_place(vp, m, OUT_OF_SIGHT)
 			for layout: String in forms[r]:
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
 		await _tree().process_frame
-		await _next_turn()
-		_share = lerpf(mid, to, minf(1.0, float(i + BATCH) / made.size()))
+		if single:
+			await _settled()
+			_try_ms += Time.get_ticks_msec() - t2
+			_tried += 1
+			if _tried == TRY:
+				_slow = _try_ms > TRY * MENU_WAIT_MS or DevHooks.has("slow-start")
+				if DevHooks.has("load-report"):
+					print("[preheat] a kind takes %d ms: the menu %s" % [_try_ms / TRY, "waits" if _slow else "shows now"])
+		else:
+			await _next_turn()
+		i += many
+		_share = lerpf(mid, to, minf(1.0, float(i) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])

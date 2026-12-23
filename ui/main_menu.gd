@@ -63,7 +63,7 @@ func _ready() -> void:
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
-	if force_picture or ShaderPreheat.title_behind():
+	if force_picture or ShaderPreheat.title_behind() and await ShaderPreheat.begin_title():
 		await _open_on_picture()
 		return
 	await ShaderPreheat.title()
@@ -81,7 +81,6 @@ func _ready() -> void:
 ## first, over a picture of the stage, and works; the stage then fades in from behind the picture.
 func _open_on_picture() -> void:
 	get_viewport().disable_3d = true
-	await ShaderPreheat.begin_title()
 	_build_ui()
 	_picture = TextureRect.new()
 	_picture.texture = load(PICTURE)

@@ -76,3 +76,11 @@ func test_later_launches_wait_for_nothing() -> void:
 	ShaderPreheat._begun = true
 	ShaderPreheat._title_ready = true
 	assert_false(ShaderPreheat.title_behind())
+
+
+func test_a_slow_computer_keeps_the_loading_picture() -> void:
+	ShaderPreheat._begun = true
+	ShaderPreheat._slow = true
+	assert_false(await ShaderPreheat.begin_title(), "a menu that keeps stopping is worse")
+	ShaderPreheat._slow = false
+	assert_true(await ShaderPreheat.begin_title())
